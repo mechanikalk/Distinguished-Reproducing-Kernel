@@ -444,6 +444,17 @@ theorem modelKernel_diag_eq (z : P.Point) :
   pulledBackComplexEuclideanBallPowerLawKernel_diag_eq
     D.dimension D.exponent D.identify z
 
+/-- The Euclidean closed-form model kernel has the intrinsic-radius diagonal
+formula. -/
+theorem modelKernel_diag_eq_intrinsicRadius (z : P.Point) :
+    D.modelKernel z z =
+      ((1 : Complex) -
+          ((‖(D.identify z : ComplexEuclideanSpace D.dimension)‖ ^ 2 : ℝ) :
+            Complex)) ^
+        (-(D.exponent : Int)) :=
+  complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
+    D.dimension D.exponent (D.identify z)
+
 /-- The reproduction kernel has nonzero diagonal values when it is identified
 with the Euclidean closed-form complex-ball power-law model. -/
 theorem kernel_diag_ne_zero (D : ClosedFormEuclideanBergmanPowerLawData P)
@@ -462,6 +473,18 @@ theorem kernel_diag_eq_closedForm (D : ClosedFormEuclideanBergmanPowerLawData P)
         (-(D.exponent : Int)) := by
   rw [kernel_eq_model D]
   exact D.modelKernel_diag_eq z
+
+/-- The reproduction kernel has the intrinsic-radius Euclidean closed-form
+diagonal formula. -/
+theorem kernel_diag_eq_intrinsicRadius
+    (D : ClosedFormEuclideanBergmanPowerLawData P) (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((‖(D.identify z : ComplexEuclideanSpace D.dimension)‖ ^ 2 : ℝ) :
+            Complex)) ^
+        (-(D.exponent : Int)) := by
+  rw [kernel_eq_model D]
+  exact D.modelKernel_diag_eq_intrinsicRadius z
 
 /-- The Euclidean closed-form model kernel is normalized on the left at its
 center. -/

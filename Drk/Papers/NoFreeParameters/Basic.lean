@@ -273,6 +273,20 @@ theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq
   BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_closedForm
     D z
 
+/-- The Euclidean closed-form curvature-normalization route retains the raw
+intrinsic-radius diagonal formula for the reproduction kernel. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadius
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((‖(D.identify z : Upstream.ComplexEuclideanSpace D.dimension)‖ ^ 2 : ℝ) :
+            Complex)) ^
+        (-(D.exponent : Int)) :=
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_intrinsicRadius
+    D z
+
 /-- Data for the global complex-hyperbolic identification stage.
 
 The global power-law kernel and the global topology/domain package are imported

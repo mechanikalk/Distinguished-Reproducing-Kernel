@@ -267,7 +267,11 @@ boundary obstruction to the Bergman/power-law class.
 - `ClosedFormEuclideanBergmanPowerLawData.modelKernel_hermitian`
 - `ClosedFormEuclideanBergmanPowerLawData.kernel_hermitian`
 - `ClosedFormEuclideanBergmanPowerLawData.modelKernel_diag_ne_zero`
+- `ClosedFormEuclideanBergmanPowerLawData.modelKernel_diag_eq`
+- `ClosedFormEuclideanBergmanPowerLawData.modelKernel_diag_eq_intrinsicRadius`
 - `ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero`
+- `ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_closedForm`
+- `ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_intrinsicRadius`
 - `ClosedFormEuclideanBergmanPowerLawData.kernel_center_center`
 - `ClosedFormEuclideanBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
 - `ClosedFormEuclideanBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
