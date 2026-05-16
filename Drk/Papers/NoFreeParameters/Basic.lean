@@ -877,5 +877,31 @@ theorem rejectsConstantFirstVariation
 
 end SelectionHypotheses
 
+/-- Build the FPL selection-hypothesis package from the companion-owned scalar,
+boundary Bergman, and local rigidity outputs. -/
+theorem selection_hypotheses_of_companions {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionHypotheses.{u, v} P where
+  nonProjectiveExact := hExact
+  scalarOnly := hScalar
+  hyperbolicBergman :=
+    hyperbolic_bergman_class_of_companions hBoundary hLocal
+
+/-- Build the FPL selection-hypothesis package directly from the BSO
+boundary-rigidity theorem package and the SOR local-rigidity output. -/
+theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionHypotheses.{u, v} P :=
+  selection_hypotheses_of_companions hExact hBoundary.scalarBoundary
+    (BoundaryScalarObstruction.boundary_selection_of_bergman_class hBoundary)
+    hLocal
+
 end NoFreeParameters
 end Drk
