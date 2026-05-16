@@ -1393,6 +1393,19 @@ theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
   selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
     (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
 
+/-- Build the proposition-level FPL selection hypotheses directly from BSO
+boundary rigidity and the full SOR monomial-rigidity proof package. -/
+theorem selection_hypotheses_of_boundary_rigidity_monomialRigidityProofData
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionHypotheses.{u, v} P :=
+  selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
+      hBoundary sorData)
+
 /-- Data-carrying version of the final FPL selection hypotheses.
 
 The proposition-level `SelectionHypotheses` is convenient for theorem

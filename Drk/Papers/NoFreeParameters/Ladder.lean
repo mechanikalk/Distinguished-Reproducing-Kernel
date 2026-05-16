@@ -1598,6 +1598,25 @@ noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall_data
     exteriorAbsorption globalTopology closedForm
     (selection_hypotheses_of_boundary_rigidity hExact hBoundary hLocal)
 
+/-- Closed-form Euclidean-ball route from BSO boundary rigidity and the full
+SOR monomial-rigidity proof package to the structured final selection data. -/
+noncomputable def
+    selection_from_boundary_rigidity_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_closedFormEuclideanBall_data channelSelection
+    exteriorAbsorption globalTopology closedForm
+    (selection_hypotheses_of_boundary_rigidity_monomialRigidityProofData
+      hExact hBoundary sorData)
+
 /-- Closed-form Euclidean-ball route from BSO boundary rigidity and SOR local
 rigidity directly to the paper-facing canonical `CH²` normalization. -/
 noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall
@@ -1614,6 +1633,25 @@ noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall
   (selection_from_boundary_rigidity_closedFormEuclideanBall_data
     channelSelection exteriorAbsorption globalTopology closedForm hExact
     hBoundary hLocal).canonical
+
+/-- Closed-form Euclidean-ball route from BSO boundary rigidity and the full
+SOR monomial-rigidity proof package to the paper-facing canonical `CH²`
+normalization. -/
+noncomputable def
+    selection_from_boundary_rigidity_closedFormEuclideanBall_of_monomialRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundary_rigidity_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    channelSelection exteriorAbsorption globalTopology closedForm hExact
+    hBoundary sorData).canonical
 
 /-- The BSO/SOR closed-form final-selection route retains the Section 6
 Hermitian-contrast kernel formula. -/
@@ -1738,6 +1776,26 @@ noncomputable def
     globalTopology closedForm
     (selection_hypotheses_of_boundary_rigidity hExact hBoundary hLocal)
 
+/-- Fully packaged companion route: BSO boundary rigidity, the full SOR
+monomial-rigidity proof package, Section 8 exterior absorption, and the
+closed-form Euclidean ball produce the structured final selection data. -/
+noncomputable def
+    selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
+    globalTopology closedForm
+    (selection_hypotheses_of_boundary_rigidity_monomialRigidityProofData
+      hExact hBoundary sorData)
+
 /-- Fully packaged companion route to the paper-facing canonical `CH²`
 normalization. -/
 noncomputable def
@@ -1754,6 +1812,23 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data
     hAbs globalTopology closedForm hExact hBoundary hLocal).canonical
+
+/-- Fully packaged companion route with the full SOR monomial-rigidity proof
+package to the paper-facing canonical `CH²` normalization. -/
+noncomputable def
+    selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_of_monomialRigidityProofData
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    hAbs globalTopology closedForm hExact hBoundary sorData).canonical
 
 /-- The fully packaged companion plus Section 8 closed-form route retains the
 Section 6 Hermitian-contrast kernel formula. -/
