@@ -558,6 +558,51 @@ theorem global_ch2_identification_ofBergmanKernel_potential_eq_log_kernel_diagon
   (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
     globalTopology K hK).potential_eq_log_kernel_diagonal z
 
+/-- Build the global complex-hyperbolic identification directly from a
+Hermitian positive kernel with strictly positive diagonal. -/
+noncomputable def global_ch2_identification_ofHermitianKernel
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    GloballyIdentifiedCH2.{u, v} P :=
+  global_ch2_identification curvature hyperbolicBergman globalTopology
+    (ReproductionGeometry.ofHermitianKernel K hdiag hK)
+
+@[simp]
+theorem global_ch2_identification_ofHermitianKernel_geometry
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    (global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
+      globalTopology K hdiag hK).geometry =
+      ReproductionGeometry.ofHermitianKernel K hdiag hK :=
+  rfl
+
+/-- The Hermitian-kernel global-identification constructor exposes the
+log-diagonal potential formula. -/
+theorem global_ch2_identification_ofHermitianKernel_potential_eq_log_kernel_diagonal
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (z : P.Point) :
+    (global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
+      globalTopology K hdiag hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
+    globalTopology K hdiag hK).potential_eq_log_kernel_diagonal z
+
 /-- Rigidity fixes canonical complex hyperbolic geometry. -/
 abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
   CanonicalCH2NormalizationData.{u, v} P
@@ -808,6 +853,53 @@ theorem canonical_ch2_normalization_ofBergmanKernel_potential_eq_log_kernel_diag
       Real.log (Complex.re (P.Kernel z z)) :=
   (canonical_ch2_normalization_ofBergmanKernel curvature hyperbolicBergman
     globalTopology K hK).potential_eq_log_kernel_diagonal z
+
+/-- Direct canonical normalization route from a Hermitian positive kernel with
+strictly positive diagonal. -/
+noncomputable def canonical_ch2_normalization_ofHermitianKernel
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    CanonicallyNormalizedCH2.{u, v} P :=
+  canonical_ch2_normalization
+    (global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
+      globalTopology K hdiag hK)
+
+@[simp]
+theorem canonical_ch2_normalization_ofHermitianKernel_globalIdentification
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    (canonical_ch2_normalization_ofHermitianKernel curvature hyperbolicBergman
+      globalTopology K hdiag hK).globalIdentification =
+      global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
+        globalTopology K hdiag hK :=
+  rfl
+
+/-- The Hermitian-kernel canonical route retains the log-diagonal potential
+formula. -/
+theorem canonical_ch2_normalization_ofHermitianKernel_potential_eq_log_kernel_diagonal
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (z : P.Point) :
+    (canonical_ch2_normalization_ofHermitianKernel curvature hyperbolicBergman
+      globalTopology K hdiag hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (canonical_ch2_normalization_ofHermitianKernel curvature hyperbolicBergman
+    globalTopology K hdiag hK).potential_eq_log_kernel_diagonal z
 
 /-- The package of theorem-ladder hypotheses consumed by the final selection
 composition. -/

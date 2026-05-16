@@ -148,6 +148,65 @@ theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
     complexDimension boundaryContactDegree
     boundaryContactDegree_eq_absorber).geometry.potential_eq_log_kernel_diagonal z
 
+/-- Build a section-absorption form directly from a Hermitian positive kernel
+with strictly positive diagonal. -/
+noncomputable def ofHermitianKernel
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree) :
+    SectionAbsorptionForm P where
+  geometry := ReproductionGeometry.ofHermitianKernel K hdiag hK
+  channel := channel
+  absorber := absorber
+  absorber_channel_eq := absorber_channel_eq
+  complexDimension := complexDimension
+  boundaryContactDegree := boundaryContactDegree
+  boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
+
+@[simp]
+theorem ofHermitianKernel_geometry
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree) :
+    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber).geometry =
+      ReproductionGeometry.ofHermitianKernel K hdiag hK :=
+  rfl
+
+/-- The section-absorption form built from a Hermitian positive kernel exposes
+the log-diagonal potential formula through its geometry field. -/
+theorem ofHermitianKernel_potential_eq_log_kernel_diagonal
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (z : P.Point) :
+    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber).geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
+    complexDimension boundaryContactDegree
+    boundaryContactDegree_eq_absorber).geometry.potential_eq_log_kernel_diagonal z
+
 end SectionAbsorptionForm
 
 /-- Exterior rank data attached to a section absorption form.
@@ -292,6 +351,92 @@ theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
       Real.log (Complex.re (P.Kernel z z)) :=
   SectionAbsorptionForm.ofBergmanKernel_potential_eq_log_kernel_diagonal
     K hK channel absorber absorber_channel_eq complexDimension
+    boundaryContactDegree boundaryContactDegree_eq_absorber z
+
+/-- Assemble theorem-ready exterior-absorption data directly from a Hermitian
+positive kernel with strictly positive diagonal. -/
+noncomputable def ofHermitianKernel
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber)) :
+    ExteriorAbsorptionData P :=
+  ofSectionAbsorptionForm
+    (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+      absorber_channel_eq complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber)
+    contactCompatible rankOneExterior
+
+@[simp]
+theorem ofHermitianKernel_form
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber)) :
+    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior).form =
+      SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber :=
+  rfl
+
+/-- Exterior-absorption data assembled from a Hermitian positive kernel retains
+the log-diagonal potential formula through its section-absorption form. -/
+theorem ofHermitianKernel_potential_eq_log_kernel_diagonal
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (z : P.Point) :
+    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior).form.geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  SectionAbsorptionForm.ofHermitianKernel_potential_eq_log_kernel_diagonal
+    K hdiag hK channel absorber absorber_channel_eq complexDimension
     boundaryContactDegree boundaryContactDegree_eq_absorber z
 
 /-- The packaged exterior data supplies rank-one exterior nilpotence. -/
