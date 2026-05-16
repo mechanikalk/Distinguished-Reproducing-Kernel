@@ -1,5 +1,6 @@
 import Drk.Papers.NoFreeParameters.Normalization
 import Drk.Papers.NoFreeParameters.ScalarObstruction
+import Drk.Papers.BoundaryScalarObstruction.PowerLaw
 import Drk.Upstream.Analysis.Complex.UnitBall
 
 /-!
@@ -59,6 +60,73 @@ theorem apply_eq_profile (z w : ComplexEuclideanOpenUnitBall n) :
 
 end ContrastBallKernelForm
 
+/-- A complex-valued contrast-ball form.
+
+The paper's closed-form Bergman kernel is naturally a function of the Hermitian
+contrast `⟪z,w⟫`, not only of a real radial coordinate.  This structure records
+that off-diagonal form while leaving the older real-valued `ContrastBallKernelForm`
+available for purely radial/diagonal arguments. -/
+structure ComplexContrastBallKernelForm (n : Nat) where
+  kernel :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
+  contrast :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
+  profile : Complex -> Complex
+  kernel_eq_profile :
+    ∀ z w, kernel z w = profile (contrast z w)
+
+namespace ComplexContrastBallKernelForm
+
+variable {n : Nat} (F : ComplexContrastBallKernelForm n)
+
+@[simp]
+theorem apply_eq_profile (z w : ComplexEuclideanOpenUnitBall n) :
+    F.kernel z w = F.profile (F.contrast z w) :=
+  F.kernel_eq_profile z w
+
+end ComplexContrastBallKernelForm
+
+/-- The closed-form Euclidean Bergman power-law kernel as a complex
+Hermitian-contrast ball form. -/
+noncomputable def euclideanBergmanPowerLawComplexContrastBallForm
+    (n exponent : Nat) : ComplexContrastBallKernelForm n where
+  kernel :=
+    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+      n exponent
+  contrast := BoundaryScalarObstruction.complexEuclideanBallHermitian n
+  profile := fun ζ => ((1 : Complex) - ζ) ^ (-(exponent : Int))
+  kernel_eq_profile := by
+    intro z w
+    rfl
+
+namespace euclideanBergmanPowerLawComplexContrastBallForm
+
+@[simp]
+theorem kernel_eq
+    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
+    (euclideanBergmanPowerLawComplexContrastBallForm n exponent).kernel z w =
+      BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+        n exponent z w :=
+  rfl
+
+@[simp]
+theorem contrast_eq
+    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
+    (euclideanBergmanPowerLawComplexContrastBallForm n exponent).contrast z w =
+      BoundaryScalarObstruction.complexEuclideanBallHermitian n z w :=
+  rfl
+
+theorem kernel_eq_profile
+    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
+    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+        n exponent z w =
+      ((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian n z w) ^
+        (-(exponent : Int)) :=
+  rfl
+
+end euclideanBergmanPowerLawComplexContrastBallForm
+
 /-- The intrinsic radial realization of an abstract reproduction problem on a
 Euclidean complex ball. -/
 structure IntrinsicRadialForm (P : ReproductionProblem) where
@@ -86,10 +154,44 @@ theorem kernel_eq_profile (z w : P.Point) :
 
 end IntrinsicRadialForm
 
+/-- The complex Hermitian-contrast realization of an abstract reproduction
+problem on a Euclidean complex ball. -/
+structure ComplexIntrinsicRadialForm (P : ReproductionProblem) where
+  dimension : Nat
+  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
+  ballForm : ComplexContrastBallKernelForm dimension
+  kernel_eq_ball :
+    ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
+
+namespace ComplexIntrinsicRadialForm
+
+variable {P : ReproductionProblem} (F : ComplexIntrinsicRadialForm P)
+
+/-- The abstract kernel agrees with the selected complex-contrast ball-kernel
+model. -/
+theorem kernel_eq_ball_model (z w : P.Point) :
+    P.Kernel z w = F.ballForm.kernel (F.identify z) (F.identify w) :=
+  F.kernel_eq_ball z w
+
+/-- Evaluate the abstract kernel through the selected complex contrast
+profile. -/
+theorem kernel_eq_profile (z w : P.Point) :
+    P.Kernel z w =
+      F.ballForm.profile (F.ballForm.contrast (F.identify z) (F.identify w)) := by
+  rw [F.kernel_eq_ball]
+  exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify w)
+
+end ComplexIntrinsicRadialForm
+
 /-- Proposition 6.1: the problem kernel admits an intrinsic contrast-ball
 form. -/
 def ContrastBallForm (P : ReproductionProblem) : Prop :=
   Nonempty (IntrinsicRadialForm P)
+
+/-- Proposition 6.1 in the off-diagonal closed-form setting: the problem kernel
+admits a complex Hermitian-contrast ball form. -/
+def ComplexContrastBallForm (P : ReproductionProblem) : Prop :=
+  Nonempty (ComplexIntrinsicRadialForm P)
 
 namespace ContrastBallForm
 
@@ -133,6 +235,87 @@ radial data packages the contrast-ball form. -/
 theorem contrast_ball_form {P : ReproductionProblem}
     (F : IntrinsicRadialForm P) : ContrastBallForm P :=
   ⟨F⟩
+
+namespace ComplexContrastBallForm
+
+variable {P : ReproductionProblem} (h : ComplexContrastBallForm P)
+
+/-- Extract complex intrinsic radial data from the contrast-ball form package. -/
+noncomputable def form : ComplexIntrinsicRadialForm P :=
+  Classical.choice h
+
+/-- The dimension of the selected complex-contrast ball model. -/
+noncomputable def dimension : Nat :=
+  h.form.dimension
+
+/-- The selected identification of the abstract point space with the Euclidean
+ball model. -/
+noncomputable def identify :
+    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
+  h.form.identify
+
+/-- The selected complex-contrast ball kernel form. -/
+noncomputable def ballForm : ComplexContrastBallKernelForm h.dimension :=
+  h.form.ballForm
+
+/-- The complex-contrast package rewrites the abstract kernel through the
+selected ball-kernel model. -/
+theorem kernel_eq_ball_model (z w : P.Point) :
+    P.Kernel z w = h.ballForm.kernel (h.identify z) (h.identify w) :=
+  h.form.kernel_eq_ball_model z w
+
+/-- The complex-contrast package rewrites the kernel through its selected
+profile. -/
+theorem kernel_eq_profile (z w : P.Point) :
+    P.Kernel z w =
+      h.ballForm.profile (h.ballForm.contrast (h.identify z) (h.identify w)) :=
+  h.form.kernel_eq_profile z w
+
+end ComplexContrastBallForm
+
+/-- Proposition 6.1, complex Hermitian-contrast version: explicit complex
+intrinsic radial data packages the contrast-ball form. -/
+theorem complex_contrast_ball_form {P : ReproductionProblem}
+    (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
+  ⟨F⟩
+
+/-- Closed-form Euclidean Bergman power-law data supplies the off-diagonal
+complex Hermitian-contrast form used by Section 6. -/
+noncomputable def complexIntrinsicRadialForm_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    ComplexIntrinsicRadialForm P where
+  dimension := D.dimension
+  identify := D.identify
+  ballForm :=
+    euclideanBergmanPowerLawComplexContrastBallForm D.dimension D.exponent
+  kernel_eq_ball := by
+    intro z w
+    rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
+    rfl
+
+/-- Closed-form Euclidean Bergman power-law data gives the Section 6
+complex-contrast ball form directly. -/
+theorem complex_contrast_ball_form_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    ComplexContrastBallForm P :=
+  complex_contrast_ball_form
+    (complexIntrinsicRadialForm_of_closedFormEuclideanBall D)
+
+/-- The closed-form Euclidean route rewrites the reproduction kernel through
+the Hermitian contrast profile. -/
+theorem closedFormEuclideanBall_kernel_eq_complexContrastProfile
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    P.Kernel z w =
+      ((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.dimension (D.identify z) (D.identify w)) ^
+        (-(D.exponent : Int)) := by
+  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
+  rfl
 
 /-- Intrinsic radial divergence data.
 
