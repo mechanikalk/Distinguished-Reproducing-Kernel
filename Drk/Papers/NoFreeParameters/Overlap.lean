@@ -131,6 +131,11 @@ variable {P : ReproductionProblem.{u}} (D : KernelNormalizedOverlapData P)
 noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
   fun z w => P.Kernel z w / D.denominator z w
 
+/-- Pointwise kernel-over-denominator formula for the normalized overlap. -/
+theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
+    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
+  rfl
+
 /-- The denominator is nonzero on the diagonal. -/
 theorem denominator_diag_ne_zero (z : P.Point) :
     D.denominator z z ≠ 0 :=
@@ -171,6 +176,34 @@ noncomputable def ofClosedFormEuclideanBall
     (fun z =>
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
         D z)
+
+/-- Use a kernel-normalized overlap as holomorphic normalized-overlap data once
+the analytic layer supplies a concrete holomorphy certificate. -/
+noncomputable def toHolomorphicNormalizedOverlapData
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
+    HolomorphicNormalizedOverlapData P where
+  normalizedOverlap := D.normalizedOverlap
+  holomorphicCertificate := holomorphicCertificate
+  certificate := certificate
+
+/-- Use a kernel-normalized overlap as phase/contrast overlap data once the
+analytic layer supplies holomorphy and phase/contrast certificates. -/
+noncomputable def toPhaseContrastOverlapData
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    PhaseContrastOverlapData P where
+  holomorphicOverlap :=
+    D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate
+  phase := phase
+  contrast := contrast
+  contrastProfile := contrastProfile
+  phase_contrast_eq := phase_contrast_eq
 
 end KernelNormalizedOverlapData
 
