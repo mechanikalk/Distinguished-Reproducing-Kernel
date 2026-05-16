@@ -224,5 +224,19 @@ theorem complexBallHermitian_conj_symm (n : Nat)
     complexCoordinateHermitian_conj_symm n
       (z : ComplexCoordinateSpace n) (w : ComplexCoordinateSpace n)
 
+/-- The complex-ball Hermitian pairing is zero on the left at the ball center. -/
+@[simp]
+theorem complexBallHermitian_zero_left (n : Nat)
+    (w : ComplexOpenUnitBall n) :
+    complexBallHermitian n 0 w = 0 := by
+  simp [complexBallHermitian]
+
+/-- The complex-ball Hermitian pairing is zero on the right at the ball center. -/
+@[simp]
+theorem complexBallHermitian_zero_right (n : Nat)
+    (z : ComplexOpenUnitBall n) :
+    complexBallHermitian n z 0 = 0 := by
+  simp [complexBallHermitian]
+
 end Upstream
 end Drk

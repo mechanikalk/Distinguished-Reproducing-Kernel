@@ -48,8 +48,9 @@ boundary obstruction to the Bergman/power-law class.
   complex-ball Bergman power-law kernel
   `K_gamma(z,w) = (1 - sum_i star z_i * w_i)^(-gamma)`, pulls it back along an
   identification of an abstract reproduction problem with a complex ball,
-  proves the ball, pulled-back, and model kernels are Hermitian, and packages
-  the result as a `BoundaryBergmanPowerLawModel`.
+  proves the ball, pulled-back, and model kernels are Hermitian, exports the
+  center-normalization point and unit kernel identities, and packages the result
+  as a `BoundaryBergmanPowerLawModel`.
 - `BoundaryPowerLawKernelData` now packages the selected exponent, model
   kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
   rigidity hypotheses no longer carry those as separate loose fields.
@@ -217,15 +218,26 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryBergmanPowerLawClass.rejectsHolomorphicBoundaryDeformation`
 - `complexBallHermitian`
 - `complexBallHermitian_conj_symm`
+- `complexBallHermitian_zero_left`
+- `complexBallHermitian_zero_right`
 - `complexBallBergmanPowerLawKernel`
 - `complexBallBergmanPowerLawKernel_hermitian`
+- `complexBallBergmanPowerLawKernel_zero_left`
+- `complexBallBergmanPowerLawKernel_zero_right`
 - `pulledBackComplexBallPowerLawKernel`
 - `pulledBackComplexBallPowerLawKernel_hermitian`
 - `ClosedFormBergmanPowerLawData`
+- `ClosedFormBergmanPowerLawData.center`
+- `ClosedFormBergmanPowerLawData.identify_center`
 - `ClosedFormBergmanPowerLawData.modelKernel`
 - `ClosedFormBergmanPowerLawData.kernel_eq_model`
 - `ClosedFormBergmanPowerLawData.modelKernel_hermitian`
 - `ClosedFormBergmanPowerLawData.kernel_hermitian`
+- `ClosedFormBergmanPowerLawData.modelKernel_center_left`
+- `ClosedFormBergmanPowerLawData.modelKernel_center_right`
+- `ClosedFormBergmanPowerLawData.kernel_center_left`
+- `ClosedFormBergmanPowerLawData.kernel_center_right`
+- `ClosedFormBergmanPowerLawData.kernel_center_center`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
 - `BoundaryRigidityHypotheses`

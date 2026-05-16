@@ -41,11 +41,41 @@ theorem complexBallHermitian_conj_symm (n : Nat)
   simpa [complexBallHermitian] using
     Upstream.complexBallHermitian_conj_symm n z w
 
+/-- The closed-form ball pairing vanishes on the left at the ball center. -/
+@[simp]
+theorem complexBallHermitian_zero_left (n : Nat)
+    (w : ComplexOpenUnitBall n) :
+    complexBallHermitian n 0 w = 0 := by
+  simp [complexBallHermitian]
+
+/-- The closed-form ball pairing vanishes on the right at the ball center. -/
+@[simp]
+theorem complexBallHermitian_zero_right (n : Nat)
+    (z : ComplexOpenUnitBall n) :
+    complexBallHermitian n z 0 = 0 := by
+  simp [complexBallHermitian]
+
 /-- The closed-form Bergman power-law kernel on the complex unit ball:
 `(1 - ⟪z,w⟫)^(-exponent)`. -/
 noncomputable def complexBallBergmanPowerLawKernel (n exponent : Nat)
     (z w : ComplexOpenUnitBall n) : Complex :=
   ((1 : Complex) - complexBallHermitian n z w) ^ (-(exponent : Int))
+
+/-- The closed-form power-law kernel is normalized on the left at the ball
+center. -/
+@[simp]
+theorem complexBallBergmanPowerLawKernel_zero_left (n exponent : Nat)
+    (w : ComplexOpenUnitBall n) :
+    complexBallBergmanPowerLawKernel n exponent 0 w = 1 := by
+  simp [complexBallBergmanPowerLawKernel]
+
+/-- The closed-form power-law kernel is normalized on the right at the ball
+center. -/
+@[simp]
+theorem complexBallBergmanPowerLawKernel_zero_right (n exponent : Nat)
+    (z : ComplexOpenUnitBall n) :
+    complexBallBergmanPowerLawKernel n exponent z 0 = 1 := by
+  simp [complexBallBergmanPowerLawKernel]
 
 /-- The closed-form Bergman power-law kernel is Hermitian. -/
 theorem complexBallBergmanPowerLawKernel_hermitian (n exponent : Nat)
@@ -90,6 +120,17 @@ variable {P : ReproductionProblem} (D : ClosedFormBergmanPowerLawData P)
 noncomputable def modelKernel : P.Point -> P.Point -> Complex :=
   pulledBackComplexBallPowerLawKernel D.dimension D.exponent D.identify
 
+/-- The distinguished center point induced by the closed-form ball
+identification. -/
+noncomputable def center : P.Point :=
+  D.identify.symm 0
+
+/-- The center point maps to the center of the complex ball. -/
+@[simp]
+theorem identify_center :
+    D.identify D.center = 0 := by
+  simp [center]
+
 /-- The reproduction kernel agrees with the closed-form model kernel. -/
 theorem kernel_eq_model : P.Kernel = D.modelKernel :=
   D.kernel_eq_closedForm
@@ -110,6 +151,38 @@ theorem kernel_hermitian (D : ClosedFormBergmanPowerLawData P) (z w : P.Point) :
       modelKernel_hermitian D z w
     _ = star (P.Kernel z w) := by
       rw [kernel_eq_model D]
+
+/-- The closed-form model kernel is normalized on the left at its center. -/
+@[simp]
+theorem modelKernel_center_left (w : P.Point) :
+    D.modelKernel D.center w = 1 := by
+  simp [modelKernel, center, pulledBackComplexBallPowerLawKernel]
+
+/-- The closed-form model kernel is normalized on the right at its center. -/
+@[simp]
+theorem modelKernel_center_right (z : P.Point) :
+    D.modelKernel z D.center = 1 := by
+  simp [modelKernel, center, pulledBackComplexBallPowerLawKernel]
+
+/-- The reproduction kernel is normalized on the left at the closed-form center. -/
+@[simp]
+theorem kernel_center_left (w : P.Point) :
+    P.Kernel D.center w = 1 := by
+  rw [kernel_eq_model D]
+  simp
+
+/-- The reproduction kernel is normalized on the right at the closed-form center. -/
+@[simp]
+theorem kernel_center_right (z : P.Point) :
+    P.Kernel z D.center = 1 := by
+  rw [kernel_eq_model D]
+  simp
+
+/-- The reproduction kernel has unit diagonal at the closed-form center. -/
+@[simp]
+theorem kernel_center_center :
+    P.Kernel D.center D.center = 1 :=
+  D.kernel_center_left D.center
 
 /-- Package closed-form power-law data as boundary power-law kernel data. -/
 noncomputable def toBoundaryPowerLawKernelData :
