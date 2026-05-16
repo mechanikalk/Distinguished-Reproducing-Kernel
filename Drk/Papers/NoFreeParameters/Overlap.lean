@@ -962,9 +962,12 @@ theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
     D.normalizedOverlap z w ≠ 1 :=
   D.toExactNormalizedCoincidenceData.offDiagonal_ne_diagonalValue hzw
 
-/-- Closed-form Euclidean data supplies the normalized overlap denominator for
-an exact-coincidence package; only the analytic exact-coincidence criterion
-remains as an explicit input. -/
+/-- Closed-form Euclidean data supplies the lightweight left-diagonal
+normalized-overlap denominator for an exact-coincidence package.
+
+The exact-coincidence criterion is carried explicitly: the center-row theorem
+above records that it cannot be derived from this denominator alone on a
+nontrivial ball. -/
 noncomputable def ofClosedFormEuclideanBall
     (closedForm :
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
@@ -1086,9 +1089,9 @@ end KernelNormalizedCoincidenceData
 /-- Closed-form Euclidean normalized coincidence data.
 
 The closed-form Euclidean kernel supplies the denominator and diagonal value.
-This package keeps the remaining analytic exact-coincidence criterion together
-with the closed-form data, so downstream FPL statements consume a single
-witness instead of a closed-form object plus a loose proposition. -/
+This package keeps an analytic exact-coincidence witness together with the
+closed-form data, so downstream FPL statements consume a single witness instead
+of a closed-form object plus a loose proposition. -/
 structure ClosedFormEuclideanNormalizedCoincidenceData
     (P : ReproductionProblem.{u}) where
   closedForm :
@@ -1214,7 +1217,7 @@ theorem point_subsingleton
 end ClosedFormEuclideanNormalizedCoincidenceData
 
 /-- Build the closed-form Euclidean normalized-coincidence package from the
-closed-form kernel data and the remaining exact-coincidence criterion. -/
+closed-form kernel data and a supplied exact-coincidence witness. -/
 noncomputable def closedFormEuclideanNormalizedCoincidenceData
     {P : ReproductionProblem.{u}}
     (closedForm :
