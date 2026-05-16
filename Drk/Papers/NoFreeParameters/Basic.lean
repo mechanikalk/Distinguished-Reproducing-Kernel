@@ -571,6 +571,53 @@ noncomputable def curvature_normalization_of_closedFormEuclideanBall
     (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall D)
     complexDimension dimension_eq_two
 
+/-- The Euclidean closed-form curvature-normalization route stores the GBR
+closed-form global power-law package. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_globalPowerLaw
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_closedFormEuclideanBall D
+      complexDimension dimension_eq_two).globalPowerLaw =
+      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall D :=
+  rfl
+
+/-- The Euclidean closed-form curvature-normalization route stores the
+closed-form power-law data selected by GBR. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_globalPowerLaw_powerLaw
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_closedFormEuclideanBall D
+      complexDimension dimension_eq_two).globalPowerLaw.powerLaw =
+      GlobalBergmanRigidity.BergmanPowerLawData.ofClosedFormEuclideanBall D := by
+  rw [curvature_normalization_of_closedFormEuclideanBall_globalPowerLaw]
+  rfl
+
+/-- The Euclidean closed-form curvature-normalization route exposes the
+selected global power-law kernel equality. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_kernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    P.Kernel =
+      (curvature_normalization_of_closedFormEuclideanBall D
+        complexDimension dimension_eq_two).globalPowerLaw.powerLaw.modelKernel :=
+  (curvature_normalization_of_closedFormEuclideanBall D
+    complexDimension dimension_eq_two).kernel_eq_powerLaw
+
+/-- The Euclidean closed-form curvature-normalization route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_kernel_hermitian
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (complexDimension : Nat) (_dimension_eq_two : complexDimension = 2)
+    (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall D)
+    z w
+
 /-- The Euclidean closed-form curvature-normalization route retains nonzero
 diagonal values of the reproduction kernel. -/
 theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_ne_zero

@@ -301,6 +301,12 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_hermitian`,
   and
   `selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_diag_ne_zero`.
+- The Euclidean closed-form curvature-normalization route now exposes the same
+  GBR-selected package directly through
+  `curvature_normalization_of_closedFormEuclideanBall_globalPowerLaw`,
+  `curvature_normalization_of_closedFormEuclideanBall_globalPowerLaw_powerLaw`,
+  `curvature_normalization_of_closedFormEuclideanBall_kernel_eq_powerLaw`, and
+  `curvature_normalization_of_closedFormEuclideanBall_kernel_hermitian`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
   consume the data-carrying BSO proof package directly, including the fully
   packaged BSO/SOR route:
