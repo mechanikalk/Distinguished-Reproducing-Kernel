@@ -111,6 +111,58 @@ theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
       Real.log (Complex.re (P.Kernel z z)) :=
   (ofBergmanKernel K hK).potential_eq_log_kernel_diagonal z
 
+/-- Build the geometric realization from a Hermitian positive kernel with
+strictly positive diagonal.
+
+This is the upstream-facing constructor: it promotes the Hermitian kernel to a
+Bergman kernel and then uses the canonical Bergman logarithmic potential. -/
+noncomputable def ofHermitianKernel
+    (K : HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    ReproductionGeometry P :=
+  ofBergmanKernel (BergmanKernel.ofHermitian K hdiag) hK
+
+@[simp]
+theorem ofHermitianKernel_bergmanKernel
+    (K : HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    (ofHermitianKernel K hdiag hK).bergmanKernel =
+      BergmanKernel.ofHermitian K hdiag :=
+  rfl
+
+@[simp]
+theorem ofHermitianKernel_potential
+    (K : HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) :
+    (ofHermitianKernel K hdiag hK).potential =
+      KahlerPotential.fromBergmanKernel
+        (BergmanKernel.ofHermitian K hdiag) :=
+  rfl
+
+/-- The geometry built from a Hermitian positive kernel has the Bergman
+logarithmic potential by construction. -/
+theorem ofHermitianKernel_potential_eq_bergman
+    (K : HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) (z : P.Point) :
+    (ofHermitianKernel K hdiag hK).potential z =
+      (KahlerPotential.fromBergmanKernel
+        (BergmanKernel.ofHermitian K hdiag)) z :=
+  rfl
+
+/-- The Hermitian-kernel geometry constructor immediately gives the
+log-diagonal potential formula for the reproduction kernel. -/
+theorem ofHermitianKernel_potential_eq_log_kernel_diagonal
+    (K : HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K) (z : P.Point) :
+    (ofHermitianKernel K hdiag hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (ofHermitianKernel K hdiag hK).potential_eq_log_kernel_diagonal z
+
 end ReproductionGeometry
 
 /-- A closed reproduction state produced by exact DRK closure.
