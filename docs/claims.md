@@ -123,6 +123,16 @@ imported companion-paper outputs and structured FPL data.
   `SelectionHypotheses.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   `SelectionHypothesesData.exactClosedState`, and
   `SelectionHypothesesData.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`.
+- The final ladder output also exposes this selected closed-state witness via
+  `SelectionFromLadderData.exactClosedState`,
+  `SelectionFromLadderData.exactClosedState_stateClosure_inputState_eq_kernel_closedState`,
+  `SelectionFromLadderData.exactClosedState_closureOutput_eq_kernel_closedState`,
+  `SelectionFromLadderData.exactClosedState_kernelSubstate_ssubset_closedState`,
+  `SelectionFromLadderData.exactClosedState_kernelSubstate_ne_closedState`,
+  `SelectionFromLadderData.exactClosedState_has_extra_state`,
+  `SelectionFromLadderData.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  and
+  `SelectionFromLadderData.exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state`.
 - Data-carrying selection hypotheses now feed Section 8.1 and the final ladder
   without first forgetting to the proposition wrapper via
   `SelectionHypothesesData.toUnifiedExactNormalizationData`,
