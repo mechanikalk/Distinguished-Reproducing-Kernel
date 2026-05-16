@@ -4,6 +4,13 @@ Karl J. Kreder III, "No Free Parameters -- The Fixed Point Law: The
 Distinguished Reproducing Kernel and the Unique Selection of CH^2",
 April 26, 2026.
 
+## Repository
+
+This is the active FPL formalization workspace at
+`/Users/socrates/projects/physics/fpl`.  It collects the paper source,
+companion-paper claim tables, upstream-candidate primitives, and Lean files
+for the proof ladder toward the fixed point law.
+
 ## Contents
 
 - `source/No_Free_Parameters-19.pdf` - local copy of the source PDF.
