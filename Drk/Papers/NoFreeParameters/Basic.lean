@@ -740,15 +740,32 @@ theorem potential_eq_log_kernel_diagonal (z : P.Point) :
 theorem complete : G.globalTopology.complete :=
   G.globalTopology.toGlobalComplete
 
+/-- FPL 12.1, concrete-data form: the complete global model supplied by GBR. -/
+def completeModel :
+    GlobalBergmanRigidity.CompleteGlobalModel P :=
+  G.globalTopology.completeModel
+
 /-- FPL 12.1, mathlib-class form: the globally identified model is complete in
 the uniform structure supplied by GBR. -/
 theorem completeSpace :
     @CompleteSpace P.Point G.globalTopology.completeModel.pointUniformity :=
   G.globalTopology.completeSpace
 
+/-- The concrete complete model retained by the global identification carries
+the mathlib completeness witness. -/
+theorem completeModel_completeSpace :
+    @CompleteSpace P.Point G.completeModel.pointUniformity :=
+  G.completeSpace
+
 /-- FPL 12.3: the globally identified model is simply connected. -/
 theorem simplyConnected : G.globalTopology.simplyConnected :=
   G.globalTopology.toGlobalSimplyConnected
+
+/-- FPL 12.3, concrete-data form: the simply connected global model supplied by
+GBR. -/
+def simplyConnectedModel :
+    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
+  G.globalTopology.simplyConnectedModel
 
 /-- FPL 12.3, mathlib-class form: the globally identified model is simply
 connected in the topology supplied by GBR. -/
@@ -757,9 +774,21 @@ theorem simplyConnectedSpace :
       G.globalTopology.simplyConnectedModel.pointTopology :=
   G.globalTopology.simplyConnectedSpace
 
+/-- The concrete simply connected model retained by the global identification
+carries the mathlib simple-connectedness witness. -/
+theorem simplyConnectedModel_simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point G.simplyConnectedModel.pointTopology :=
+  G.simplyConnectedSpace
+
 /-- FPL 12.2: the normalized global domain is the unit ball. -/
 theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
   G.globalTopology.toNormalizedDomainIsBall
+
+/-- FPL 12.2, concrete-data form: the normalized Euclidean-ball model supplied
+by GBR. -/
+def normalizedBallModel :
+    GlobalBergmanRigidity.NormalizedBallModel P :=
+  G.globalTopology.normalizedBallModel
 
 /-- FPL 12.2, concrete-map form: the normalized global Euclidean-ball
 coordinate map. -/
@@ -1059,6 +1088,12 @@ statement. -/
 theorem complete : C.globalIdentification.globalTopology.complete :=
   C.globalIdentification.complete
 
+/-- The canonical model retains the concrete complete global model supplied by
+GBR. -/
+def completeModel :
+    GlobalBergmanRigidity.CompleteGlobalModel P :=
+  C.globalIdentification.completeModel
+
 /-- The canonical model is complete in the global topology package supplied by
 GBR. -/
 theorem completeSpace :
@@ -1066,10 +1101,22 @@ theorem completeSpace :
       C.globalIdentification.globalTopology.completeModel.pointUniformity :=
   C.globalIdentification.completeSpace
 
+/-- The concrete complete model retained by the canonical model carries the
+mathlib completeness witness. -/
+theorem completeModel_completeSpace :
+    @CompleteSpace P.Point C.completeModel.pointUniformity :=
+  C.completeSpace
+
 /-- The canonical model is simply connected as a proposition-level global
 topology statement. -/
 theorem simplyConnected : C.globalIdentification.globalTopology.simplyConnected :=
   C.globalIdentification.simplyConnected
+
+/-- The canonical model retains the concrete simply connected global model
+supplied by GBR. -/
+def simplyConnectedModel :
+    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
+  C.globalIdentification.simplyConnectedModel
 
 /-- The canonical model is simply connected in the global topology package
 supplied by GBR. -/
@@ -1078,11 +1125,23 @@ theorem simplyConnectedSpace :
       C.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   C.globalIdentification.simplyConnectedSpace
 
+/-- The concrete simply connected model retained by the canonical model carries
+the mathlib simple-connectedness witness. -/
+theorem simplyConnectedModel_simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point C.simplyConnectedModel.pointTopology :=
+  C.simplyConnectedSpace
+
 /-- The canonical model has normalized global domain identified with the
 Euclidean unit ball. -/
 theorem normalizedDomainIsBall :
     C.globalIdentification.globalTopology.normalizedDomainIsBall :=
   C.globalIdentification.normalizedDomainIsBall
+
+/-- The canonical model retains the concrete normalized Euclidean-ball model
+supplied by GBR. -/
+def normalizedBallModel :
+    GlobalBergmanRigidity.NormalizedBallModel P :=
+  C.globalIdentification.normalizedBallModel
 
 /-- The canonical normalized Euclidean-ball coordinate map. -/
 noncomputable def normalizedBallMap

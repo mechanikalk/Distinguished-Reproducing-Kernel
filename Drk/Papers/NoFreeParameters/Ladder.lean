@@ -1029,6 +1029,12 @@ theorem canonicalComplete :
     D.canonical.globalIdentification.globalTopology.complete :=
   D.canonical.complete
 
+/-- The final canonical model retained by the ladder exposes the concrete
+complete global model supplied by GBR. -/
+def canonicalCompleteModel :
+    GlobalBergmanRigidity.CompleteGlobalModel P :=
+  D.canonical.completeModel
+
 /-- The final canonical model retained by the ladder is complete as a
 mathlib-class witness. -/
 theorem canonicalCompleteSpace :
@@ -1036,10 +1042,22 @@ theorem canonicalCompleteSpace :
       D.canonical.globalIdentification.globalTopology.completeModel.pointUniformity :=
   D.canonical.completeSpace
 
+/-- The final canonical model's concrete complete model carries the mathlib
+completeness witness. -/
+theorem canonicalCompleteModel_completeSpace :
+    @CompleteSpace P.Point D.canonicalCompleteModel.pointUniformity :=
+  D.canonical.completeModel_completeSpace
+
 /-- The final canonical model retained by the ladder is simply connected. -/
 theorem canonicalSimplyConnected :
     D.canonical.globalIdentification.globalTopology.simplyConnected :=
   D.canonical.simplyConnected
+
+/-- The final canonical model retained by the ladder exposes the concrete
+simply connected global model supplied by GBR. -/
+def canonicalSimplyConnectedModel :
+    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
+  D.canonical.simplyConnectedModel
 
 /-- The final canonical model retained by the ladder is simply connected as a
 mathlib-class witness. -/
@@ -1048,11 +1066,23 @@ theorem canonicalSimplyConnectedSpace :
       D.canonical.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   D.canonical.simplyConnectedSpace
 
+/-- The final canonical model's concrete simply connected model carries the
+mathlib simple-connectedness witness. -/
+theorem canonicalSimplyConnectedModel_simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point D.canonicalSimplyConnectedModel.pointTopology :=
+  D.canonical.simplyConnectedModel_simplyConnectedSpace
+
 /-- The final canonical model retained by the ladder has normalized global
 domain identified with the Euclidean unit ball. -/
 theorem canonicalNormalizedDomainIsBall :
     D.canonical.globalIdentification.globalTopology.normalizedDomainIsBall :=
   D.canonical.normalizedDomainIsBall
+
+/-- The final canonical model retained by the ladder exposes the concrete
+normalized Euclidean-ball model supplied by GBR. -/
+def canonicalNormalizedBallModel :
+    GlobalBergmanRigidity.NormalizedBallModel P :=
+  D.canonical.normalizedBallModel
 
 /-- The canonical normalized Euclidean-ball coordinate map retained by the
 ladder. -/
@@ -1124,6 +1154,12 @@ theorem complete :
     D.globalIdentification.globalTopology.complete :=
   D.globalIdentification.complete
 
+/-- The global identification retained by the ladder exposes the concrete
+complete global model supplied by GBR. -/
+def completeModel :
+    GlobalBergmanRigidity.CompleteGlobalModel P :=
+  D.globalIdentification.completeModel
+
 /-- The global identification retained by the ladder is complete as a
 mathlib-class witness. -/
 theorem completeSpace :
@@ -1131,10 +1167,22 @@ theorem completeSpace :
       D.globalIdentification.globalTopology.completeModel.pointUniformity :=
   D.globalIdentification.completeSpace
 
+/-- The retained concrete complete model carries the mathlib completeness
+witness. -/
+theorem completeModel_completeSpace :
+    @CompleteSpace P.Point D.completeModel.pointUniformity :=
+  D.globalIdentification.completeModel_completeSpace
+
 /-- The global identification retained by the ladder is simply connected. -/
 theorem simplyConnected :
     D.globalIdentification.globalTopology.simplyConnected :=
   D.globalIdentification.simplyConnected
+
+/-- The global identification retained by the ladder exposes the concrete
+simply connected global model supplied by GBR. -/
+def simplyConnectedModel :
+    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
+  D.globalIdentification.simplyConnectedModel
 
 /-- The global identification retained by the ladder is simply connected as a
 mathlib-class witness. -/
@@ -1143,11 +1191,23 @@ theorem simplyConnectedSpace :
       D.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   D.globalIdentification.simplyConnectedSpace
 
+/-- The retained concrete simply connected model carries the mathlib
+simple-connectedness witness. -/
+theorem simplyConnectedModel_simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point D.simplyConnectedModel.pointTopology :=
+  D.globalIdentification.simplyConnectedModel_simplyConnectedSpace
+
 /-- The normalized global domain retained by the ladder is the Euclidean unit
 ball. -/
 theorem normalizedDomainIsBall :
     D.globalIdentification.globalTopology.normalizedDomainIsBall :=
   D.globalIdentification.normalizedDomainIsBall
+
+/-- The global identification retained by the ladder exposes the concrete
+normalized Euclidean-ball model supplied by GBR. -/
+def normalizedBallModel :
+    GlobalBergmanRigidity.NormalizedBallModel P :=
+  D.globalIdentification.normalizedBallModel
 
 /-- The normalized Euclidean-ball coordinate map retained by the ladder. -/
 noncomputable def normalizedBallMap :

@@ -81,6 +81,20 @@ imported companion-paper outputs and structured FPL data.
   `SelectionHypothesesData.toUnifiedExactNormalization`,
   and
   `selection_from_ladder_data_of_hypothesesData_unified`.
+- FPL Sections 12.1-12.3 now expose the concrete GBR topology/domain witnesses
+  directly through the global, canonical, and final ladder layers, including
+  `GlobalCH2IdentificationData.completeModel`,
+  `GlobalCH2IdentificationData.simplyConnectedModel`,
+  `GlobalCH2IdentificationData.normalizedBallModel`,
+  `CanonicalCH2NormalizationData.completeModel`,
+  `CanonicalCH2NormalizationData.simplyConnectedModel`,
+  `CanonicalCH2NormalizationData.normalizedBallModel`,
+  `SelectionFromLadderData.completeModel`,
+  `SelectionFromLadderData.simplyConnectedModel`,
+  `SelectionFromLadderData.normalizedBallModel`,
+  `SelectionFromLadderData.canonicalCompleteModel`,
+  `SelectionFromLadderData.canonicalSimplyConnectedModel`, and
+  `SelectionFromLadderData.canonicalNormalizedBallModel`.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:
