@@ -936,6 +936,95 @@ theorem boundary_selection_of_bergman_class {P : ReproductionProblem}
     BoundaryBergmanPowerLawClass.{u, v} P :=
   (boundary_selection_of_bergman_model h).toBoundaryBergmanPowerLawClassProp
 
+/-- Data package retaining the BSO.5-BSO.6 route from boundary-rigidity
+hypotheses to a constant deformation-factor theorem and the selected Bergman
+power-law boundary model. -/
+structure BoundaryRigidityProofData (P : ReproductionProblem) where
+  inputs : BoundaryRigidityHypotheses.{u, v} P
+  deformationConstant : BoundaryDeformationFactorConstant.{u, v} P
+  deformationConstant_eq :
+    deformationConstant = boundary_scalar_obstruction_rigidity inputs
+  boundaryModel : BoundaryBergmanPowerLawModel.{u, v} P
+  boundaryModel_eq :
+    boundaryModel = boundary_selection_of_bergman_model inputs
+
+/-- Build the data-carrying BSO boundary-rigidity proof package. -/
+def boundary_rigidity_proof_data {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    BoundaryRigidityProofData.{u, v} P where
+  inputs := h
+  deformationConstant := boundary_scalar_obstruction_rigidity h
+  deformationConstant_eq := rfl
+  boundaryModel := boundary_selection_of_bergman_model h
+  boundaryModel_eq := rfl
+
+@[simp]
+theorem boundary_rigidity_proof_data_inputs {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_rigidity_proof_data h).inputs = h :=
+  rfl
+
+namespace BoundaryRigidityProofData
+
+variable {P : ReproductionProblem} (D : BoundaryRigidityProofData.{u, v} P)
+
+/-- The package retains the scalar boundary obstruction input. -/
+theorem scalarBoundary (D : BoundaryRigidityProofData.{u, v} P) :
+    PurelyScalarBoundaryObstruction.{u, v} P :=
+  D.inputs.scalarBoundary
+
+/-- The package retains the contact residue input. -/
+def contactResidue (D : BoundaryRigidityProofData.{u, v} P) :
+    BoundaryContactResidue.{u, v} P :=
+  D.inputs.contactResidue
+
+/-- The package retains the boundary factorization input. -/
+def factorization (D : BoundaryRigidityProofData.{u, v} P) :
+    BoundaryFactorizationData.{u, v} P :=
+  D.inputs.factorization
+
+/-- The selected boundary model keeps the power-law kernel data supplied to
+the BSO inputs. -/
+theorem boundaryModel_powerLaw :
+    D.boundaryModel.powerLaw = D.inputs.powerLaw := by
+  rw [D.boundaryModel_eq]
+  rfl
+
+/-- The selected boundary model keeps the contact residue supplied to the BSO
+inputs. -/
+theorem boundaryModel_contactResidue :
+    D.boundaryModel.standardContactResidue = D.inputs.contactResidue := by
+  rw [D.boundaryModel_eq]
+  rfl
+
+/-- The selected boundary model has the expected power-law kernel equality. -/
+theorem boundaryModel_kernel_eq_powerLaw :
+    P.Kernel = D.boundaryModel.powerLaw.modelKernel :=
+  D.boundaryModel.kernel_eq_powerLaw
+
+/-- The package rejects non-radial boundary deformation factors via the
+retained deformation-constant theorem. -/
+theorem rejectsNonRadialBoundaryDeformation
+    (D : BoundaryRigidityProofData.{u, v} P)
+    (L : BoundaryDeformationFactor.{u, v} P) :
+    ¬ L.IsNonRadial :=
+  D.deformationConstant.rejectsNonRadial L
+
+/-- The package rejects holomorphic nonconstant boundary deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (D : BoundaryRigidityProofData.{u, v} P)
+    (H : HolomorphicBoundaryDeformation.{u, v} P) : False :=
+  D.deformationConstant.rejectsHolomorphicBoundaryDeformation H
+
+/-- Project the package to the proposition-level boundary Bergman power-law
+class. -/
+theorem toBoundaryBergmanPowerLawClass
+    (D : BoundaryRigidityProofData.{u, v} P) :
+    BoundaryBergmanPowerLawClass.{u, v} P :=
+  D.boundaryModel.toBoundaryBergmanPowerLawClassProp
+
+end BoundaryRigidityProofData
+
 /-- The new boundary-selected power-law package still exposes the older
 contact-residue-plus-constant-deformation interface. -/
 theorem boundary_selection_old_interface {P : ReproductionProblem}
