@@ -312,6 +312,61 @@ theorem kernel_hermitian (G : GlobalCH2IdentificationData.{u, v} P)
     P.Kernel w z = star (P.Kernel z w) :=
   CurvatureNormalizationData.kernel_hermitian G.curvature z w
 
+/-- Global `CH²` identification retains the boundary power-law companion
+output. -/
+theorem boundaryPowerLaw (G : GlobalCH2IdentificationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  HyperbolicBergmanClass.boundaryPowerLaw G.hyperbolicBergman
+
+/-- Global `CH²` identification exposes the selected boundary power-law
+model. -/
+noncomputable def boundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  G.hyperbolicBergman.boundaryPowerLawModel
+
+/-- Global `CH²` identification exposes the boundary-selected kernel
+equality. -/
+theorem boundaryKernel_eq_powerLaw :
+    P.Kernel = G.boundaryPowerLawModel.powerLaw.modelKernel :=
+  HyperbolicBergmanClass.boundaryKernel_eq_powerLaw G.hyperbolicBergman
+
+/-- Global `CH²` identification retains standard contact-volume normalization
+of the selected boundary contact residue. -/
+theorem boundaryContactResidue_standard :
+    G.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  HyperbolicBergmanClass.boundaryContactResidue_standard G.hyperbolicBergman
+
+/-- Global `CH²` identification retains boundary deformation constancy from
+the BSO companion output. -/
+theorem boundaryDeformationConstant (G : GlobalCH2IdentificationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  HyperbolicBergmanClass.boundaryDeformationConstant G.hyperbolicBergman
+
+/-- Global `CH²` identification rejects holomorphic nonconstant boundary
+deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (G : GlobalCH2IdentificationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  HyperbolicBergmanClass.rejectsHolomorphicBoundaryDeformation
+    G.hyperbolicBergman H
+
+/-- Global `CH²` identification retains the local scalar-obstruction rigidity
+companion output. -/
+theorem localScalarRigidity (G : GlobalCH2IdentificationData.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  HyperbolicBergmanClass.localScalarRigidity G.hyperbolicBergman
+
+/-- Global `CH²` identification rejects constant first variation at the first
+nonzero mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (G : GlobalCH2IdentificationData.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  HyperbolicBergmanClass.rejectsConstantFirstVariation
+    G.hyperbolicBergman perturbation
+
 /-- Global `CH²` identification retains the forced complex dimension. -/
 theorem complexDimension_forced :
     G.curvature.complexDimension = 2 :=
@@ -469,6 +524,63 @@ theorem kernel_hermitian (C : CanonicalCH2NormalizationData.{u, v} P)
     (z w : P.Point) :
     P.Kernel w z = star (P.Kernel z w) :=
   GlobalCH2IdentificationData.kernel_hermitian C.globalIdentification z w
+
+/-- The canonical model keeps the global power-law package selected by GBR. -/
+def globalPowerLaw :
+    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
+  C.globalIdentification.globalPowerLaw
+
+/-- The canonical model retains the boundary power-law companion output. -/
+theorem boundaryPowerLaw (C : CanonicalCH2NormalizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  GlobalCH2IdentificationData.boundaryPowerLaw C.globalIdentification
+
+/-- The canonical model exposes the selected boundary power-law model. -/
+noncomputable def boundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  C.globalIdentification.boundaryPowerLawModel
+
+/-- The canonical model exposes the boundary-selected kernel equality. -/
+theorem boundaryKernel_eq_powerLaw :
+    P.Kernel = C.boundaryPowerLawModel.powerLaw.modelKernel :=
+  GlobalCH2IdentificationData.boundaryKernel_eq_powerLaw C.globalIdentification
+
+/-- The canonical model retains standard contact-volume normalization of the
+selected boundary contact residue. -/
+theorem boundaryContactResidue_standard :
+    C.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  GlobalCH2IdentificationData.boundaryContactResidue_standard C.globalIdentification
+
+/-- The canonical model retains boundary deformation constancy from the BSO
+companion output. -/
+theorem boundaryDeformationConstant (C : CanonicalCH2NormalizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  GlobalCH2IdentificationData.boundaryDeformationConstant C.globalIdentification
+
+/-- The canonical model rejects holomorphic nonconstant boundary
+deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (C : CanonicalCH2NormalizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  GlobalCH2IdentificationData.rejectsHolomorphicBoundaryDeformation
+    C.globalIdentification H
+
+/-- The canonical model retains the local scalar-obstruction rigidity
+companion output. -/
+theorem localScalarRigidity (C : CanonicalCH2NormalizationData.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  GlobalCH2IdentificationData.localScalarRigidity C.globalIdentification
+
+/-- The canonical model rejects constant first variation at the first nonzero
+mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (C : CanonicalCH2NormalizationData.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  GlobalCH2IdentificationData.rejectsConstantFirstVariation
+    C.globalIdentification perturbation
 
 /-- The canonical model has the forced complex dimension. -/
 theorem complexDimension_forced :

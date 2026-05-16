@@ -319,6 +319,57 @@ theorem canonicalGeometry_eq :
   rw [D.canonicalGlobalIdentification_eq]
   exact D.globalIdentificationGeometry_eq
 
+/-- The final canonical model retains the boundary power-law companion
+output. -/
+theorem canonicalBoundaryPowerLaw :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  CanonicalCH2NormalizationData.boundaryPowerLaw D.canonical
+
+/-- The final canonical model exposes the selected boundary power-law model. -/
+noncomputable def canonicalBoundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  D.canonical.boundaryPowerLawModel
+
+/-- The final canonical model exposes the boundary-selected kernel equality. -/
+theorem canonicalBoundaryKernel_eq_powerLaw :
+    P.Kernel = D.canonicalBoundaryPowerLawModel.powerLaw.modelKernel :=
+  CanonicalCH2NormalizationData.boundaryKernel_eq_powerLaw D.canonical
+
+/-- The final canonical model retains standard contact-volume normalization of
+the selected boundary contact residue. -/
+theorem canonicalBoundaryContactResidue_standard :
+    D.canonicalBoundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  CanonicalCH2NormalizationData.boundaryContactResidue_standard D.canonical
+
+/-- The final canonical model retains boundary deformation constancy from the
+BSO companion output. -/
+theorem canonicalBoundaryDeformationConstant :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  CanonicalCH2NormalizationData.boundaryDeformationConstant D.canonical
+
+/-- The final canonical model rejects holomorphic nonconstant boundary
+deformations. -/
+theorem canonicalRejectsHolomorphicBoundaryDeformation
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  CanonicalCH2NormalizationData.rejectsHolomorphicBoundaryDeformation
+    D.canonical H
+
+/-- The final canonical model retains the local scalar-obstruction rigidity
+companion output. -/
+theorem canonicalLocalScalarRigidity :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  CanonicalCH2NormalizationData.localScalarRigidity D.canonical
+
+/-- The final canonical model rejects constant first variation at the first
+nonzero mode of a nontrivial perturbation. -/
+theorem canonicalRejectsConstantFirstVariation
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  CanonicalCH2NormalizationData.rejectsConstantFirstVariation
+    D.canonical perturbation
+
 /-- The final canonical model retains the logarithmic Bergman potential. -/
 theorem canonicalPotential_eq_log_kernel_diagonal (z : P.Point) :
     D.canonical.potential z = Real.log (Complex.re (P.Kernel z z)) := by
