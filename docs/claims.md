@@ -63,8 +63,9 @@ imported companion-paper outputs and structured FPL data.
   projections for the stored input state, closed state, kernel part,
   maintained kernel, state transform, and extra state.  The new
   `ExactClosedState.closedState_contains_kernel_and_extra` family records the
-  paper's point directly: `T_K(Σ) = (K, Σ')` preserves `K` inside `Σ'`, while
-  `Σ'` also contains a concrete representative outside the maintained-kernel
+  paper's point directly: `T_K(Σ) = (K, Σ')` preserves the maintained kernel
+  inside the closed state, while `Σ'` also contains a concrete representative
+  outside the maintained-kernel
   substate.
 - FPL 12.1-12.3 and GBR.7 now expose named global-topology constructors:
   `completeGlobalModel`, `simplyConnectedGlobalModel`,

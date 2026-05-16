@@ -15,7 +15,7 @@ boundary obstruction to the Bergman/power-law class.
 
 | ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
 | --- | --- | --- | --- | --- |
-| BSO.2 | Definition: purely scalar boundary obstruction | Defines scalar-only boundary residue as radiality of every extracted boundary/contact residue with structured standard contact-volume normalization data | `StandardContactVolumeData`, `BoundaryContactVolumeNormalization`, `BoundaryContactResidue`, `PurelyScalarBoundaryObstruction` in `Drk.Papers.BoundaryScalarObstruction.Basic` | Supports FPL 4.1-5.2 and 7.1 |
+| BSO.2 | Definition: purely scalar boundary obstruction | Defines scalar-only boundary residue as radiality of every extracted boundary/contact residue with structured standard contact-volume normalization data | `StandardContactVolumeData`, `BoundaryContactVolumeNormalization`, `BoundaryContactResidue`, `PurelyScalarBoundaryObstruction` | Supports FPL 4.1-5.2 and 7.1 |
 | BSO.3 | Lemma: off-diagonal rigidity of deformation factor | Holomorphic boundary deformation with a separating two-axis comparison gives fiberwise nonconstancy and non-radial angular dependence through named two-axis and fiberwise witnesses | `BoundaryHolomorphicData`, `BoundaryDeformationFactor.TwoAxisBoundaryFrame.toNonRadialWitness`, `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toIsNonRadial`, `HolomorphicBoundaryDeformation.fiberwiseNonconstantWitness`, `HolomorphicBoundaryDeformation.nonRadialWitness`, `HolomorphicBoundaryDeformation.isNonRadial`, `BoundaryDeformationFactor.offDiagonal_nonradial_of_witness` | Supports FPL 5.2 and 8.1 |
 | BSO.4 | Lemma: radial factors preserve scalar contact residue, non-radial factors do not | Separates radial scalar rescaling from angular obstruction inside an actual contact residue | `radial_factor_preserves_scalar_contact`, `nonradial_factor_spoils_pure_scalarity` | Supports FPL 5.1-5.2 |
 | BSO.5 | Theorem: boundary scalar-obstruction rigidity | Pure scalar contact residue plus explicit/formal boundary factorization forces boundary deformation factor constant | `BoundaryFactorizationFormula`, `BoundaryFactorizationData`, `BoundaryRigidityProofData`, `boundary_rigidity_proof_data`, `BoundaryRigidityProofData.rejectsNonRadialBoundaryDeformation`, `boundary_scalar_obstruction_rigidity` | Feeds FPL 3, 7.1, and 8.1 |
@@ -23,7 +23,7 @@ boundary obstruction to the Bergman/power-law class.
 
 ## Constructed Bridges
 
-- `Drk.Papers.BoundaryScalarObstruction.AxisModel` instantiates BSO.3 on the
+- The boundary scalar obstruction axis-model module instantiates BSO.3 on the
   concrete coordinate axes `e₁/e₂` in `ℂ²`, proves those axes lie in
   `ComplexUnitSphere 2`, packages the first-coordinate deformation as a
   holomorphic boundary deformation, and shows it separates the two
@@ -32,7 +32,7 @@ boundary obstruction to the Bergman/power-law class.
   proposition with a certificate object tied to the actual boundary value
   function. The axis and off-diagonal product models now provide closed-form
   coordinate-profile certificates.
-- `Drk.Papers.BoundaryScalarObstruction.Factorization` constructs canonical
+- The boundary scalar obstruction factorization module constructs canonical
   contact residues from deformation factors and contact-volume normalization
   data, supplies both explicit `BoundaryFactorizationFormula` objects and the
   corresponding `BoundaryFactorizationData`.
@@ -42,11 +42,11 @@ boundary obstruction to the Bergman/power-law class.
   standardness by containing this data, and contact residues/power-law models
   expose the stored standard-volume data directly without reopening a
   `Nonempty` wrapper.
-- `Drk.Papers.BoundaryScalarObstruction.OffDiagonal` records the paper-facing
+- The boundary scalar obstruction off-diagonal module records the paper-facing
   product formula `L_{z,w}(x) = leftProfile x * rightProfile x`, converts it to
   a deformation factor/contact residue, and instantiates it on the unit-sphere
   first-coordinate model.
-- `Drk.Papers.BoundaryScalarObstruction.PowerLaw` records the closed-form
+- The boundary scalar obstruction power-law module records the closed-form
   complex-ball Bergman power-law kernel
   `K_gamma(z,w) = (1 - sum_i star z_i * w_i)^(-gamma)`, pulls it back along an
   identification of an abstract reproduction problem with a complex ball,

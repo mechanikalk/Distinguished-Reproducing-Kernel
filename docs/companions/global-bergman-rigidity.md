@@ -17,7 +17,7 @@ final complex-hyperbolic identification.
 | --- | --- | --- | --- | --- |
 | GBR.1 | Theorem: global radial-weight rigidity | Global Bergman radial weight forces power-law kernel through a structured radial profile and reconstruction bridge | `RadialWeightPowerLawIdentity`, `BergmanRadialWeight.toGlobalBergmanPowerLaw`, `RadialWeightRigidityProofData`, `radial_weight_rigidity_proof_data`, `RadialWeightRigidityProofData.toGlobalBergmanPowerLaw`, `global_radial_weight_rigidity` | Supports FPL 10.1-11.1 |
 | GBR.2 | Remark: global problem reduces to proving Bergman radial weight | Records bridge from scalar obstruction to global radial-weight form | `GlobalRadialWeight`, `BergmanRadialWeight`, `RadialWeightPowerLawIdentity` | Supports FPL 10.1 |
-| GBR.3 | Lemma: convolution-size estimate | Finite coefficient convolution collapses to the leading order-`J` term once off-leading summands vanish | `FiniteCoefficientConvolution`, `ConvolutionSizeEstimate`, `TaylorPathForcingData.convolution_size_estimate` | Supports GBR.5 |
+| GBR.3 | Lemma: convolution-size estimate | Finite coefficient convolution collapses to the leading order-J term once off-leading summands vanish | `FiniteCoefficientConvolution`, `ConvolutionSizeEstimate`, `TaylorPathForcingData.convolution_size_estimate` | Supports GBR.5 |
 | GBR.4 | Lemma: order-J coefficient correction changes boundary deformation factor | Connects coefficient perturbation to nonconstant boundary factor | `OrderJCoefficientCorrection.changes_boundary_deformation` | Uses BSO.5/BSO.6 |
 | GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness routed through the BSO two-axis witness interface rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `OrderJBoundaryTransfer.twoAxisFrame`, `OrderJBoundaryTransfer.nonRadialWitness`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData`, `TaylorPathInductionHypotheses.boundaryTransfer_valuesSeparate`, `TaylorPathInductionHypotheses.boundaryTransfer_isNonRadial` | Supports GBR.6 |
 | GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.convolution_size_estimate`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw`, `TaylorPathRigidityProofData`, `taylor_path_rigidity_proof_data`, `TaylorPathRigidityProofData.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
@@ -25,10 +25,9 @@ final complex-hyperbolic identification.
 
 ## Constructed Bridges
 
-- `Drk.Papers.GlobalBergmanRigidity.Basic` now uses data-carrying interfaces
-  for global power-law kernels,
-  radial-weight selection, convolution estimates, order-`J` correction forcing,
-  and Taylor-path induction.
+- The global Bergman rigidity module now uses data-carrying interfaces for
+  global power-law kernels, radial-weight selection, convolution estimates,
+  order-J correction forcing, and Taylor-path induction.
 - `GlobalCH2TopologyData` packages the global completeness, simple
   connectedness, and normalized-domain-as-ball obligations imported by FPL
   claims 12.1-12.3.  These are no longer bare propositions: completeness is a
@@ -49,7 +48,7 @@ final complex-hyperbolic identification.
   identity, rather than unpacking an arbitrary proposition.
 - `TaylorPathInductionHypotheses.corrections_vanish` proves that every Taylor
   correction is zero from concrete `TaylorPathBoundaryTransferData`: a nonzero
-  correction produces an order-`J` coefficient correction, hence a non-radial
+  correction produces an order-J coefficient correction, hence a non-radial
   boundary deformation, contradicting the scalar boundary obstruction through
   the BSO factorization layer.
 - `TaylorPathCompletionData` packages the analytic reconstruction theorem for
@@ -60,13 +59,13 @@ final complex-hyperbolic identification.
   left and right finite coefficient profiles, a leading summand, and vanishing
   of all off-leading summands.  `FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient`
   uses Mathlib's `Finset.sum_eq_single` to collapse the finite convolution sum.
-- `ConvolutionSizeEstimate` is now indexed by the order `J` and carries this
+- `ConvolutionSizeEstimate` is now indexed by the order J and carries this
   finite convolution data, rather than an arbitrary proposition.
 - `OrderJBoundaryTransfer` is the mixed-coefficient witness for GBR.5: it
   records two equal-radius boundary points, a nonzero transfer coefficient, and
   value identities `value first = transferCoefficient * correctionAt J` and
   `value second = 0`.  Mathlib's `mul_ne_zero` then proves separated boundary
-  values from a nonzero order-`J` correction.
+  values from a nonzero order-J correction.
 - `TaylorPathBoundaryTransferData.toTaylorPathForcingData` turns these concrete
   orderwise transfer witnesses into the forcing data consumed by the
   Taylor-path induction.
