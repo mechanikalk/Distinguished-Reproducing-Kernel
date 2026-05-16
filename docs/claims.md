@@ -172,6 +172,19 @@ imported companion-paper outputs and structured FPL data.
   `TaylorPathRigidityProofData.orderJCoefficientCorrection_eq_boundaryTransfer`,
   and
   `TaylorPathRigidityProofData.orderJCoefficientCorrection_deformationFactor`.
+- The FPL final-selection layer now retains the GBR Taylor-path provenance of
+  the selected global power-law package through
+  `selection_from_ladder_data_globalPowerLaw`,
+  `selection_from_ladder_data_of_hypothesesData_globalPowerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_globalPowerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_correctionAt_eq_zero`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw`,
+  and
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_correctionAt_eq_zero`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
   consume the data-carrying BSO proof package directly, including the fully
   packaged BSO/SOR route:

@@ -1376,6 +1376,13 @@ noncomputable def selection_from_ladder
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
 
+/-- The structured final-selection output keeps the global power-law package
+stored in the theorem ladder. -/
+theorem selection_from_ladder_data_globalPowerLaw
+    (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_ladder_data L h).globalPowerLaw = L.globalPowerLaw :=
+  rfl
+
 /-- Data-preserving final-selection route from concrete selection-hypothesis
 data. -/
 noncomputable def selection_from_ladder_data_of_hypothesesData
@@ -1415,6 +1422,14 @@ theorem selection_from_ladder_data_of_hypothesesData_unified
     (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
     (selection_from_ladder_data_of_hypothesesData L h).unified =
       h.toUnifiedExactNormalizationData L.channelSelection :=
+  rfl
+
+/-- The data-preserving final-selection output keeps the global power-law
+package stored in the theorem ladder. -/
+theorem selection_from_ladder_data_of_hypothesesData_globalPowerLaw
+    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
+    (selection_from_ladder_data_of_hypothesesData L h).globalPowerLaw =
+      L.globalPowerLaw :=
   rfl
 
 /-- The data-preserving final-selection route retains the hyperbolic Bergman
@@ -1742,6 +1757,59 @@ noncomputable def selection_from_taylorPathRigidityProofData
   (selection_from_taylorPathRigidityProofData_data channelSelection
     exteriorAbsorption globalTopology taylorData h).canonical
 
+/-- The data-carrying GBR Taylor-path final-selection route keeps the global
+power-law package retained by the GBR proof data. -/
+theorem selection_from_taylorPathRigidityProofData_data_globalPowerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_taylorPathRigidityProofData_data channelSelection
+      exteriorAbsorption globalTopology taylorData h).globalPowerLaw =
+      taylorData.globalPowerLaw :=
+  rfl
+
+/-- The data-carrying GBR Taylor-path final-selection route keeps the Taylor
+base power-law as the selected global power-law data. -/
+theorem selection_from_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_taylorPathRigidityProofData_data channelSelection
+      exteriorAbsorption globalTopology taylorData h).globalPowerLaw.powerLaw =
+      taylorData.inputs.expansion.basePowerLaw := by
+  rw [selection_from_taylorPathRigidityProofData_data_globalPowerLaw,
+    taylorData.globalPowerLaw_powerLaw]
+
+/-- The data-carrying GBR Taylor-path final-selection route exposes the kernel
+equality obtained after all Taylor corrections vanish. -/
+theorem selection_from_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
+  taylorData.kernel_eq_basePowerLaw
+
+/-- The data-carrying GBR Taylor-path final-selection route keeps the pointwise
+Taylor-correction vanishing theorem. -/
+theorem selection_from_taylorPathRigidityProofData_data_correctionAt_eq_zero
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
+    taylorData.inputs.expansion.correctionAt J = 0 :=
+  taylorData.correctionAt_eq_zero J
+
 /-- Section 8 exterior-absorption plus GBR radial-weight route to structured
 final selection data. -/
 noncomputable def selection_from_exterior_absorption_globalRadialWeight_data
@@ -1855,6 +1923,63 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
     globalTopology taylorData h).canonical
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the global
+power-law package retained by the GBR proof data. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
+      globalTopology taylorData h).globalPowerLaw =
+      taylorData.globalPowerLaw :=
+  rfl
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the Taylor
+base power-law as the selected global power-law data. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
+      globalTopology taylorData h).globalPowerLaw.powerLaw =
+      taylorData.inputs.expansion.basePowerLaw := by
+  rw [selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw,
+    taylorData.globalPowerLaw_powerLaw]
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route exposes the kernel
+equality obtained after all Taylor corrections vanish. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
+  taylorData.kernel_eq_basePowerLaw
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the pointwise
+Taylor-correction vanishing theorem. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_correctionAt_eq_zero
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
+    taylorData.inputs.expansion.correctionAt J = 0 :=
+  taylorData.correctionAt_eq_zero J
 
 /-- Hermitian-kernel Section 8 route to the structured final selection data. -/
 noncomputable def selection_from_hermitianKernelExteriorAbsorption_data
