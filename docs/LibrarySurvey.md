@@ -41,6 +41,9 @@ Current Lean coverage:
   diagonal positivity, and normalization accessors.
 - Rank-one Hermitian kernels now expose their diagonal norm-square formula and
   the strict-positive-diagonal theorem for nonvanishing feature maps.
+- `ComplexCoordinateSpace` now carries the standard coordinate Hermitian
+  pairing `complexCoordinateHermitian`, and the complex ball exposes
+  `complexBallHermitian` with conjugate-symmetry and zero-coordinate lemmas.
 - `BergmanKernel` wraps Hermitian positive kernels with strictly positive
   diagonal, exposes normalized logarithmic potentials, and now has a canonical
   pullback operation preserving strict diagonal positivity and normalization.

@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.Basic
 
@@ -10,6 +11,8 @@ unit balls in complex normed spaces.
 
 namespace Drk
 namespace Upstream
+
+open scoped BigOperators ComplexConjugate
 
 universe u
 
@@ -171,6 +174,31 @@ end UnitSphere
 abbrev ComplexCoordinateSpace (n : Nat) :=
   Fin n -> Complex
 
+/-- The standard Hermitian pairing on finite complex coordinate space. -/
+noncomputable def complexCoordinateHermitian (n : Nat)
+    (z w : ComplexCoordinateSpace n) : Complex :=
+  ∑ i : Fin n, star (z i) * w i
+
+/-- The standard coordinate Hermitian pairing is conjugate symmetric. -/
+theorem complexCoordinateHermitian_conj_symm (n : Nat)
+    (z w : ComplexCoordinateSpace n) :
+    complexCoordinateHermitian n w z = star (complexCoordinateHermitian n z w) := by
+  simp [complexCoordinateHermitian, star_mul, mul_comm]
+
+/-- The standard coordinate Hermitian pairing is zero on the left at zero. -/
+@[simp]
+theorem complexCoordinateHermitian_zero_left (n : Nat)
+    (w : ComplexCoordinateSpace n) :
+    complexCoordinateHermitian n 0 w = 0 := by
+  simp [complexCoordinateHermitian]
+
+/-- The standard coordinate Hermitian pairing is zero on the right at zero. -/
+@[simp]
+theorem complexCoordinateHermitian_zero_right (n : Nat)
+    (z : ComplexCoordinateSpace n) :
+    complexCoordinateHermitian n z 0 = 0 := by
+  simp [complexCoordinateHermitian]
+
 /-- The open unit ball in `ℂ^n`, represented as functions `Fin n -> Complex`. -/
 abbrev ComplexOpenUnitBall (n : Nat) :=
   OpenUnitBall (ComplexCoordinateSpace n)
@@ -182,6 +210,19 @@ abbrev ComplexClosedUnitBall (n : Nat) :=
 /-- The unit sphere in `ℂ^n`, represented as functions `Fin n -> Complex`. -/
 abbrev ComplexUnitSphere (n : Nat) :=
   UnitSphere (ComplexCoordinateSpace n)
+
+/-- The standard Hermitian pairing restricted to the complex open unit ball. -/
+noncomputable def complexBallHermitian (n : Nat)
+    (z w : ComplexOpenUnitBall n) : Complex :=
+  complexCoordinateHermitian n z w
+
+/-- The complex-ball Hermitian pairing is conjugate symmetric. -/
+theorem complexBallHermitian_conj_symm (n : Nat)
+    (z w : ComplexOpenUnitBall n) :
+    complexBallHermitian n w z = star (complexBallHermitian n z w) := by
+  simpa [complexBallHermitian] using
+    complexCoordinateHermitian_conj_symm n
+      (z : ComplexCoordinateSpace n) (w : ComplexCoordinateSpace n)
 
 end Upstream
 end Drk

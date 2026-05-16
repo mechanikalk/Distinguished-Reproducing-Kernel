@@ -26,8 +26,20 @@ universe u v
 /-- The standard Hermitian pairing on the finite coordinate ball model. -/
 noncomputable def complexBallHermitian (n : Nat)
     (z w : ComplexOpenUnitBall n) : Complex :=
-  ∑ i : Fin n, star (((z : ComplexCoordinateSpace n) i)) *
-    ((w : ComplexCoordinateSpace n) i)
+  Upstream.complexBallHermitian n z w
+
+/-- The boundary-paper Hermitian pairing is the upstream complex-ball pairing. -/
+theorem complexBallHermitian_eq_upstream (n : Nat)
+    (z w : ComplexOpenUnitBall n) :
+    complexBallHermitian n z w = Upstream.complexBallHermitian n z w :=
+  rfl
+
+/-- The closed-form ball pairing is conjugate symmetric. -/
+theorem complexBallHermitian_conj_symm (n : Nat)
+    (z w : ComplexOpenUnitBall n) :
+    complexBallHermitian n w z = star (complexBallHermitian n z w) := by
+  simpa [complexBallHermitian] using
+    Upstream.complexBallHermitian_conj_symm n z w
 
 /-- The closed-form Bergman power-law kernel on the complex unit ball:
 `(1 - ⟪z,w⟫)^(-exponent)`. -/
