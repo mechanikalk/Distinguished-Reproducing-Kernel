@@ -105,6 +105,12 @@ final complex-hyperbolic identification.
 - `RadialWeightRigidityProofData.kernel_hermitian`
 - `radial_weight_rigidity_proof_data`
 - `radial_weight_rigidity_proof_data_inputs`
+- `radial_weight_rigidity_proof_data_radialWeight`
+- `radial_weight_rigidity_proof_data_globalPowerLaw`
+- `radial_weight_rigidity_proof_data_globalPowerLaw_powerLaw`
+- `radial_weight_rigidity_proof_data_toGlobalBergmanPowerLaw`
+- `radial_weight_rigidity_proof_data_kernel_eq_powerLaw`
+- `radial_weight_rigidity_proof_data_kernel_hermitian`
 - `CompleteGlobalModel`
 - `CompleteGlobalModel.toGlobalComplete`
 - `CompleteGlobalModel.completeSpace_holds`
@@ -238,5 +244,13 @@ final complex-hyperbolic identification.
 - `TaylorPathRigidityProofData.globalPowerLaw_kernel_eq_powerLaw`
 - `taylor_path_rigidity_proof_data`
 - `taylor_path_rigidity_proof_data_inputs`
+- `taylor_path_rigidity_proof_data_forcing`
+- `taylor_path_rigidity_proof_data_globalPowerLaw`
+- `taylor_path_rigidity_proof_data_globalPowerLaw_powerLaw`
+- `taylor_path_rigidity_proof_data_toGlobalBergmanPowerLaw`
+- `taylor_path_rigidity_proof_data_kernel_eq_basePowerLaw`
+- `taylor_path_rigidity_proof_data_kernel_eq_powerLaw`
+- `taylor_path_rigidity_proof_data_correctionAt_eq_zero`
+- `taylor_path_rigidity_proof_data_kernel_hermitian`
 - `global_radial_weight_rigidity`
 - `taylor_path_global_bergman_rigidity`

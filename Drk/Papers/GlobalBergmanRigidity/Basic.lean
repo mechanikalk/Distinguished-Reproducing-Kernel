@@ -553,6 +553,13 @@ theorem radial_weight_rigidity_proof_data_globalPowerLaw_powerLaw
       h.radialWeight.powerLaw :=
   rfl
 
+/-- The constructed GBR.1 proof package projects directly to the selected
+global Bergman power-law kernel. -/
+def radial_weight_rigidity_proof_data_toGlobalBergmanPowerLaw
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) :
+    GlobalBergmanPowerLaw P :=
+  (radial_weight_rigidity_proof_data h).globalPowerLaw
+
 /-- The constructed GBR.1 proof package identifies the reproduction kernel with
 the selected radial-weight power-law model kernel. -/
 theorem radial_weight_rigidity_proof_data_kernel_eq_powerLaw
@@ -1243,6 +1250,14 @@ theorem taylor_path_rigidity_proof_data_globalPowerLaw_powerLaw
       h.expansion.basePowerLaw :=
   rfl
 
+/-- The constructed Taylor-path proof package projects directly to the
+selected global Bergman power-law kernel. -/
+def taylor_path_rigidity_proof_data_toGlobalBergmanPowerLaw
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    GlobalBergmanPowerLaw P :=
+  (taylor_path_rigidity_proof_data h).globalPowerLaw
+
 /-- The constructed Taylor-path proof package identifies the reproduction
 kernel with the base power-law model after all corrections vanish. -/
 theorem taylor_path_rigidity_proof_data_kernel_eq_basePowerLaw
@@ -1250,6 +1265,15 @@ theorem taylor_path_rigidity_proof_data_kernel_eq_basePowerLaw
     (h : TaylorPathInductionHypotheses.{u, v} P) :
     P.Kernel = h.expansion.basePowerLaw.modelKernel :=
   h.kernel_eq_basePowerLaw
+
+/-- The constructed Taylor-path proof package identifies the reproduction
+kernel with the selected global power-law model kernel. -/
+theorem taylor_path_rigidity_proof_data_kernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    P.Kernel =
+      (taylor_path_rigidity_proof_data h).globalPowerLaw.powerLaw.modelKernel :=
+  (taylor_path_global_bergman_rigidity h).kernel_eq_powerLaw
 
 /-- The constructed Taylor-path proof package retains pointwise vanishing of
 every Taylor correction. -/
