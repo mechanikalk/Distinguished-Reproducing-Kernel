@@ -16,7 +16,7 @@ boundary obstruction to the Bergman/power-law class.
 | ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
 | --- | --- | --- | --- | --- |
 | BSO.2 | Definition: purely scalar boundary obstruction | Defines scalar-only boundary residue as radiality of every extracted boundary/contact residue with structured standard contact-volume normalization data | `StandardContactVolumeData`, `BoundaryContactVolumeNormalization`, `BoundaryContactResidue`, `PurelyScalarBoundaryObstruction` in `Drk.Papers.BoundaryScalarObstruction.Basic` | Supports FPL 4.1-5.2 and 7.1 |
-| BSO.3 | Lemma: off-diagonal rigidity of deformation factor | Holomorphic boundary deformation with a separating two-axis comparison gives fiberwise nonconstancy and non-radial angular dependence | `BoundaryHolomorphicData`, `HolomorphicBoundaryDeformation.isNonRadial`, `BoundaryDeformationFactor.offDiagonal_nonradial_of_witness` | Supports FPL 5.2 and 8.1 |
+| BSO.3 | Lemma: off-diagonal rigidity of deformation factor | Holomorphic boundary deformation with a separating two-axis comparison gives fiberwise nonconstancy and non-radial angular dependence through named two-axis and fiberwise witnesses | `BoundaryHolomorphicData`, `BoundaryDeformationFactor.TwoAxisBoundaryFrame.toNonRadialWitness`, `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toIsNonRadial`, `HolomorphicBoundaryDeformation.isNonRadial`, `BoundaryDeformationFactor.offDiagonal_nonradial_of_witness` | Supports FPL 5.2 and 8.1 |
 | BSO.4 | Lemma: radial factors preserve scalar contact residue, non-radial factors do not | Separates radial scalar rescaling from angular obstruction inside an actual contact residue | `radial_factor_preserves_scalar_contact`, `nonradial_factor_spoils_pure_scalarity` | Supports FPL 5.1-5.2 |
 | BSO.5 | Theorem: boundary scalar-obstruction rigidity | Pure scalar contact residue plus explicit/formal boundary factorization forces boundary deformation factor constant | `BoundaryFactorizationFormula`, `BoundaryFactorizationData`, `boundary_scalar_obstruction_rigidity` | Feeds FPL 3, 7.1, and 8.1 |
 | BSO.6 | Corollary: boundary selection of the Bergman class | Scalar Bergman/contact boundary obstruction selects a packaged Bergman power-law model | `BoundaryPowerLawKernelData`, `BoundaryBergmanPowerLawModel`, `boundary_selection_of_bergman_model`, `boundary_selection_of_bergman_model_kernel_eq_powerLaw`, `boundary_selection_of_bergman_model_rejectsHolomorphicBoundaryDeformation`, `boundary_selection_of_bergman_class` | Feeds FPL 3 and 8.1 |
@@ -110,9 +110,12 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryDeformationFactor.IsRadial`
 - `BoundaryDeformationFactor.IsNonRadial`
 - `BoundaryDeformationFactor.isNonRadial_of_witness`
+- `BoundaryDeformationFactor.not_radial_of_witness`
 - `BoundaryDeformationFactor.nonRadialWitness`
 - `BoundaryDeformationFactor.FiberwiseNonconstantWitness`
 - `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toNonRadialWitness`
+- `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toIsNonRadial`
+- `BoundaryDeformationFactor.FiberwiseNonconstantWitness.not_radial`
 - `BoundaryDeformationFactor.IsFiberwiseNonconstant`
 - `BoundaryDeformationFactor.isFiberwiseNonconstant_of_witness`
 - `BoundaryDeformationFactor.fiberwiseNonconstantWitness`
@@ -120,8 +123,10 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame`
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame.ValuesSeparate`
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame.toFiberwiseNonconstantWitness`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.toNonRadialWitness`
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame.isFiberwiseNonconstant_of_valuesSeparate`
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame.isNonRadial_of_valuesSeparate`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.not_radial_of_valuesSeparate`
 - `BoundaryDeformationFactor.nonconstant_deformation_has_nonradial_witness`
 - `BoundaryDeformationFactor.nonconstant_deformation_has_nonradial_witness_of_pair`
 - `BoundaryDeformationFactor.isFiberwiseNonconstant_iff_isNonRadial`

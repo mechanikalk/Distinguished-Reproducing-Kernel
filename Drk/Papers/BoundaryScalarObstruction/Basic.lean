@@ -278,6 +278,12 @@ theorem isNonRadial_of_witness (W : NonRadialWitness L.radius L.value) :
     L.IsNonRadial :=
   ⟨W⟩
 
+/-- A concrete non-radial witness rules out radiality of the deformation
+factor. -/
+theorem not_radial_of_witness (W : NonRadialWitness L.radius L.value) :
+    ¬ L.IsRadial :=
+  W.not_radial
+
 /-- Promote a concrete fiberwise nonconstancy witness to the proposition-level
 wrapper. -/
 theorem isFiberwiseNonconstant_of_witness
@@ -325,20 +331,30 @@ def toFiberwiseNonconstantWitness (h : F.ValuesSeparate) :
   same_radius := F.same_radius
   value_ne := h
 
+/-- A two-axis frame with separated values is directly a non-radial witness. -/
+def toNonRadialWitness (h : F.ValuesSeparate) :
+    NonRadialWitness L.radius L.value where
+  first := F.axisOne
+  second := F.axisTwo
+  same_radius := F.same_radius
+  value_ne := h
+
 /-- A two-axis frame with separated values makes the deformation factor
 fiberwise nonconstant. -/
 theorem isFiberwiseNonconstant_of_valuesSeparate (h : F.ValuesSeparate) :
     L.IsFiberwiseNonconstant :=
-  ⟨F.toFiberwiseNonconstantWitness h⟩
+  L.isFiberwiseNonconstant_of_witness (F.toFiberwiseNonconstantWitness h)
 
 /-- A two-axis frame with separated values gives the non-radial witness needed
 for BSO.3. -/
 theorem isNonRadial_of_valuesSeparate (h : F.ValuesSeparate) :
     L.IsNonRadial :=
-  ⟨{ first := F.axisOne
-     second := F.axisTwo
-     same_radius := F.same_radius
-     value_ne := h }⟩
+  L.isNonRadial_of_witness (F.toNonRadialWitness h)
+
+/-- A two-axis frame with separated values directly rules out radiality. -/
+theorem not_radial_of_valuesSeparate (h : F.ValuesSeparate) :
+    ¬ L.IsRadial :=
+  L.not_radial_of_witness (F.toNonRadialWitness h)
 
 end TwoAxisBoundaryFrame
 
@@ -355,6 +371,17 @@ def toNonRadialWitness (W : L.FiberwiseNonconstantWitness) :
   same_radius := W.same_radius
   value_ne := W.value_ne
 
+/-- A fiberwise nonconstancy witness gives the proposition-level non-radiality
+package without reopening an existential wrapper. -/
+theorem toIsNonRadial (W : L.FiberwiseNonconstantWitness) :
+    L.IsNonRadial :=
+  L.isNonRadial_of_witness W.toNonRadialWitness
+
+/-- A fiberwise nonconstancy witness directly contradicts radiality. -/
+theorem not_radial (W : L.FiberwiseNonconstantWitness) :
+    ¬ L.IsRadial :=
+  L.not_radial_of_witness W.toNonRadialWitness
+
 end FiberwiseNonconstantWitness
 
 /-- Constructor for BSO.3: two equal-radius boundary points with unequal
@@ -362,7 +389,7 @@ deformation values give a non-radial deformation witness. -/
 theorem nonconstant_deformation_has_nonradial_witness
     (h : L.IsFiberwiseNonconstant) : L.IsNonRadial := by
   rcases h with ⟨W⟩
-  exact ⟨W.toNonRadialWitness⟩
+  exact W.toIsNonRadial
 
 /-- Pointwise constructor for BSO.3 from the equal-radius off-diagonal pair
 used in the paper. -/
@@ -477,9 +504,8 @@ theorem isNonRadial :
 
 /-- The paper's nonconstant holomorphic deformation data rules out radiality. -/
 theorem not_radial :
-    ¬ H.factor.IsRadial := by
-  rcases H.isNonRadial with ⟨W⟩
-  exact W.not_radial
+    ¬ H.factor.IsRadial :=
+  H.twoAxisFrame.not_radial_of_valuesSeparate H.valuesSeparate
 
 end HolomorphicBoundaryDeformation
 
@@ -498,9 +524,8 @@ def toBoundaryAngularData : BoundaryAngularData P where
 /-- BSO.3: an explicit equal-radius unequal-value witness proves off-diagonal
 nonradiality of the deformation factor. -/
 theorem offDiagonal_nonradial_of_witness (h : L.IsNonRadial) :
-    ¬ L.IsRadial := by
-  rcases h with ⟨W⟩
-  exact W.not_radial
+    ¬ L.IsRadial :=
+  L.not_radial_of_nonradial h
 
 /-- The nonradiality witness is preserved when the deformation factor is viewed
 as boundary angular data. -/
