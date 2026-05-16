@@ -76,6 +76,14 @@ theorem valuesSeparate_toBoundaryDeformationFrame (h : A.ValuesSeparate) :
     A.toBoundaryDeformationFrame.ValuesSeparate :=
   h
 
+/-- A separating product-formula frame gives the generic non-radial witness for
+the resulting deformation factor. -/
+def toNonRadialWitness (h : A.ValuesSeparate) :
+    NonRadialWitness
+      F.toBoundaryDeformationFactor.radius F.toBoundaryDeformationFactor.value :=
+  A.toBoundaryDeformationFrame.toNonRadialWitness
+    (A.valuesSeparate_toBoundaryDeformationFrame h)
+
 /-- A separating product formula is fiberwise nonconstant. -/
 theorem isFiberwiseNonconstant_of_valuesSeparate (h : A.ValuesSeparate) :
     F.toBoundaryDeformationFactor.IsFiberwiseNonconstant :=
@@ -86,6 +94,13 @@ theorem isFiberwiseNonconstant_of_valuesSeparate (h : A.ValuesSeparate) :
 theorem isNonRadial_of_valuesSeparate (h : A.ValuesSeparate) :
     F.toBoundaryDeformationFactor.IsNonRadial :=
   A.toBoundaryDeformationFrame.isNonRadial_of_valuesSeparate
+    (A.valuesSeparate_toBoundaryDeformationFrame h)
+
+/-- A separating product formula directly rules out radiality of the resulting
+deformation factor. -/
+theorem not_radial_of_valuesSeparate (h : A.ValuesSeparate) :
+    ¬ F.toBoundaryDeformationFactor.IsRadial :=
+  A.toBoundaryDeformationFrame.not_radial_of_valuesSeparate
     (A.valuesSeparate_toBoundaryDeformationFrame h)
 
 end TwoAxisFrame
@@ -206,6 +221,11 @@ theorem isNonRadial :
     (sphereFirstCoordinateOffDiagonalFormula P).toBoundaryDeformationFactor.IsNonRadial :=
   (twoAxisFrame P).isNonRadial_of_valuesSeparate (valuesSeparate P)
 
+/-- The product-formula model is not radial. -/
+theorem not_radial :
+    ¬ (sphereFirstCoordinateOffDiagonalFormula P).toBoundaryDeformationFactor.IsRadial :=
+  (twoAxisFrame P).not_radial_of_valuesSeparate (valuesSeparate P)
+
 /-- The product formula packages as a holomorphic boundary deformation. -/
 def holomorphicDeformation :
     HolomorphicBoundaryDeformation P :=
@@ -216,6 +236,11 @@ def holomorphicDeformation :
 theorem holomorphicDeformation_isNonRadial :
     (holomorphicDeformation P).factor.IsNonRadial :=
   (holomorphicDeformation P).isNonRadial
+
+/-- The product-formula holomorphic deformation is not radial. -/
+theorem holomorphicDeformation_not_radial :
+    ¬ (holomorphicDeformation P).factor.IsRadial :=
+  (holomorphicDeformation P).not_radial
 
 end sphereFirstCoordinateOffDiagonalFormula
 

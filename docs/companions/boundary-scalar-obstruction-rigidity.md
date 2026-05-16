@@ -177,8 +177,10 @@ boundary obstruction to the Bergman/power-law class.
 - `OffDiagonalBoundaryFactorFormula.TwoAxisFrame`
 - `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.ValuesSeparate`
 - `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.toBoundaryDeformationFrame`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.toNonRadialWitness`
 - `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.isFiberwiseNonconstant_of_valuesSeparate`
 - `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.isNonRadial_of_valuesSeparate`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.not_radial_of_valuesSeparate`
 - `OffDiagonalBoundaryFactorFormula.toHolomorphicBoundaryDeformation`
 - `OffDiagonalBoundaryFactorFormula.toHolomorphicBoundaryDeformation_isNonRadial`
 - `OffDiagonalBoundaryFactorFormula.toContactResidue`
@@ -189,8 +191,10 @@ boundary obstruction to the Bergman/power-law class.
 - `sphereFirstCoordinateOffDiagonalFormula.valuesSeparate`
 - `sphereFirstCoordinateOffDiagonalFormula.isFiberwiseNonconstant`
 - `sphereFirstCoordinateOffDiagonalFormula.isNonRadial`
+- `sphereFirstCoordinateOffDiagonalFormula.not_radial`
 - `sphereFirstCoordinateOffDiagonalFormula.holomorphicDeformation`
 - `sphereFirstCoordinateOffDiagonalFormula.holomorphicDeformation_isNonRadial`
+- `sphereFirstCoordinateOffDiagonalFormula.holomorphicDeformation_not_radial`
 - `BoundaryFactorizationData`
 - `BoundaryFactorizationData.residue_has_nonradial_witness`
 - `BoundaryFactorizationFormula`

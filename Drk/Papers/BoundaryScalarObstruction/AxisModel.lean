@@ -97,8 +97,7 @@ theorem isNonRadial :
 radius equivalence. -/
 theorem not_radial :
     ¬ (firstCoordinateBoundaryDeformation P).IsRadial :=
-  (firstCoordinateBoundaryDeformation P).offDiagonal_nonradial_of_witness
-    (isNonRadial P)
+  (twoAxisFrame P).not_radial_of_valuesSeparate (valuesSeparate P)
 
 end firstCoordinateBoundaryDeformation
 
@@ -162,8 +161,7 @@ theorem isNonRadial :
 the boundary radius equivalence. -/
 theorem not_radial :
     ¬ (sphereFirstCoordinateBoundaryDeformation P).IsRadial :=
-  (sphereFirstCoordinateBoundaryDeformation P).offDiagonal_nonradial_of_witness
-    (isNonRadial P)
+  (twoAxisFrame P).not_radial_of_valuesSeparate (valuesSeparate P)
 
 /-- The unit-sphere first-coordinate deformation carries the closed-form
 boundary regularity certificate. -/
