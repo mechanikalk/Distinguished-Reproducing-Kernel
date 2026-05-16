@@ -39,6 +39,39 @@ structure PaperLadder (P : ReproductionProblem) where
   globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
 
+/-- Assemble the paper ladder from the norm-compatible Euclidean closed-form
+complex-ball power-law package.  This routes the global power-law field through
+the GBR constructor instead of requiring it as a separately assembled input. -/
+noncomputable def paper_ladder_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    PaperLadder P where
+  channelSelection := channelSelection
+  exteriorAbsorption := exteriorAbsorption
+  globalPowerLaw :=
+    GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+      closedForm
+  globalTopology := globalTopology
+
+/-- The closed-form Euclidean ball ladder constructor uses the GBR closed-form
+global power-law package as its global power-law field. -/
+theorem paper_ladder_of_closedFormEuclideanBall_globalPowerLaw
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    (paper_ladder_of_closedFormEuclideanBall channelSelection
+      exteriorAbsorption globalTopology closedForm).globalPowerLaw =
+      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+        closedForm :=
+  rfl
+
 /-- Structured output of the paper-level theorem ladder.
 
 The final `CH²` normalization is kept together with the intermediate formal
