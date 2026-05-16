@@ -267,6 +267,15 @@ theorem kernelProperSubstate :
   ExactFixedPoint.kernel_properSubstate
     (SelectionFromLadderData.exactFixedPoint D)
 
+/-- The ladder output keeps the exact pair output and strict state containment
+on the same closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  ExactFixedPoint.closure_output_eq_kernel_closedState_and_kernel_properSubstate
+    (SelectionFromLadderData.exactFixedPoint D)
+
 /-- The ladder output does not identify the maintained kernel with the whole
 closed state. -/
 theorem kernelDoesNotExhaustClosedState :

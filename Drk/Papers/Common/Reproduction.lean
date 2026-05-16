@@ -163,6 +163,13 @@ theorem kernelSubstate_ssubset_closedState :
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx
 
+/-- Exact closure outputs `(K, Σ')` and, for the same closed state witness,
+keeps the maintained kernel as a proper substate of `Σ'`. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset :
+    S.closureOutput = (P.Kernel, S.closedState) ∧
+      S.kernelSubstate ⊂ S.closedState :=
+  ⟨S.closureOutput_eq_kernel_closedState, S.kernelSubstate_ssubset_closedState⟩
+
 /-- The maintained kernel does not exhaust the exact closed state. -/
 theorem kernelSubstate_ne_closedState :
     S.kernelSubstate ≠ S.closedState := by
@@ -242,6 +249,16 @@ theorem kernel_properSubstate (h : ExactFixedPoint P) :
   rcases h with ⟨S⟩
   exact ⟨S, S.kernelSubstate_ssubset_closedState⟩
 
+/-- Exactness produces one closed-state witness where the exact closure output
+is `(K, Σ')` and the maintained kernel is properly contained in `Σ'`. -/
+theorem closure_output_eq_kernel_closedState_and_kernel_properSubstate
+    (h : ExactFixedPoint P) :
+    ∃ S : ExactClosedState.{u} P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState := by
+  rcases h with ⟨S⟩
+  exact ⟨S, S.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset⟩
+
 /-- Exactness never identifies the maintained-kernel substate with the whole
 closed state. -/
 theorem kernel_does_not_exhaust_closedState (h : ExactFixedPoint P) :
@@ -305,6 +322,15 @@ of the closed state. -/
 theorem kernel_properSubstate (h : NonProjectiveExact P) :
     ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
   h.exactFixedPoint.kernel_properSubstate
+
+/-- Non-projective exactness keeps the exact pair output and strict state
+containment on the same closed-state witness. -/
+theorem closure_output_eq_kernel_closedState_and_kernel_properSubstate
+    (h : NonProjectiveExact P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  h.exactFixedPoint.closure_output_eq_kernel_closedState_and_kernel_properSubstate
 
 /-- Non-projective exactness never identifies the maintained-kernel substate
 with the whole closed state. -/

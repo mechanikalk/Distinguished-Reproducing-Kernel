@@ -761,6 +761,15 @@ theorem kernelProperSubstate
     ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
   h.nonProjectiveExact.kernel_properSubstate
 
+/-- Selection hypotheses keep the exact pair output and strict state containment
+on the same closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  h.nonProjectiveExact.closure_output_eq_kernel_closedState_and_kernel_properSubstate
+
 /-- Selection hypotheses do not identify the maintained kernel with the whole
 closed state. -/
 theorem kernelDoesNotExhaustClosedState

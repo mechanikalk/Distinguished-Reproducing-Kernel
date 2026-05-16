@@ -124,6 +124,14 @@ theorem kernelProperSubstate :
     ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
   D.nonProjectiveExact.kernel_properSubstate
 
+/-- Unified normalization data keeps the exact pair output and strict state
+containment on the same closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_kernel_properSubstate
+
 /-- Unified normalization data does not identify the maintained kernel with the
 whole closed state. -/
 theorem kernelDoesNotExhaustClosedState :
@@ -232,6 +240,16 @@ theorem kernelProperSubstate
     ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState := by
   rcases h with ⟨hUnified⟩
   exact hUnified.kernelProperSubstate
+
+/-- Unified exact normalization keeps the exact pair output and strict state
+containment on the same closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.closureOutput_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- Unified exact normalization does not identify the maintained kernel with the
 whole closed state. -/
