@@ -23,6 +23,19 @@ April 26, 2026.
 Drk.NoFreeParameters
 ```
 
+## Current Primitive
+
+The FPL exact-closure primitive is formalized as a state-level transform
+
+```text
+T_K(Sigma) = (K, Sigma'), with K strictly contained in Sigma'
+```
+
+rather than as an identification of the maintained kernel with the whole
+closed state.  The Lean carrier is `ExactClosedState` in
+`Drk/Papers/Common/Reproduction.lean`, and the FPL claim table tracks the
+threaded exports in `docs/claims.md`.
+
 ## Build
 
 This paper package uses Lean `v4.29.1` and Lake-managed mathlib.
