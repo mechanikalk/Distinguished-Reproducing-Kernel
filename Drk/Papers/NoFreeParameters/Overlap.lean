@@ -541,6 +541,99 @@ theorem toPhaseContrastOverlapData_stored_compatible
 
 end KernelNormalizedOverlapData
 
+/-- A kernel-normalized overlap whose denominator is symmetric in the two
+points.
+
+This is the correct formal home for the paper's balanced normalized overlap
+(`K(z,w)` divided by a two-sided diagonal normalization). It avoids using the
+left-diagonal closed-form constructor, whose center row is identically one. -/
+structure BalancedKernelNormalizedOverlapData (P : ReproductionProblem.{u}) where
+  overlap : KernelNormalizedOverlapData P
+  denominator_comm :
+    ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z
+
+namespace BalancedKernelNormalizedOverlapData
+
+variable {P : ReproductionProblem.{u}} (D : BalancedKernelNormalizedOverlapData P)
+
+/-- The underlying kernel-normalized overlap package. -/
+def toKernelNormalizedOverlapData : KernelNormalizedOverlapData P :=
+  D.overlap
+
+/-- The balanced denominator. -/
+def denominator : P.Point -> P.Point -> Complex :=
+  D.overlap.denominator
+
+/-- The normalized overlap determined by the balanced denominator. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.overlap.normalizedOverlap
+
+/-- The balanced normalized overlap is still kernel divided by the stored
+denominator. -/
+theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
+    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
+  rfl
+
+/-- The balanced denominator is nonzero. -/
+theorem denominator_ne_zero (z w : P.Point) :
+    D.denominator z w ≠ 0 :=
+  D.overlap.denominator_ne_zero z w
+
+/-- The balanced denominator agrees with the kernel diagonal on diagonal
+pairs. -/
+theorem denominator_diag_eq_kernel_diag (z : P.Point) :
+    D.denominator z z = P.Kernel z z :=
+  D.overlap.denominator_diag_eq_kernel_diag z
+
+/-- The balanced denominator is symmetric in its two point arguments. -/
+theorem denominator_comm' (z w : P.Point) :
+    D.denominator z w = D.denominator w z :=
+  D.denominator_comm z w
+
+/-- The balanced normalized overlap has diagonal value one. -/
+theorem normalizedOverlap_diag_eq_one (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.overlap.normalizedOverlap_diag_eq_one z
+
+/-- The projection to a plain kernel-normalized overlap keeps the normalized
+overlap function. -/
+theorem toKernelNormalizedOverlapData_normalizedOverlap :
+    D.toKernelNormalizedOverlapData.normalizedOverlap = D.normalizedOverlap :=
+  rfl
+
+end BalancedKernelNormalizedOverlapData
+
+/-- Constructor for balanced kernel-normalized overlap data from an existing
+denominator package and a symmetry proof. -/
+def balancedKernelNormalizedOverlapData
+    {P : ReproductionProblem.{u}}
+    (overlap : KernelNormalizedOverlapData P)
+    (denominator_comm :
+      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
+    BalancedKernelNormalizedOverlapData P where
+  overlap := overlap
+  denominator_comm := denominator_comm
+
+@[simp]
+theorem balancedKernelNormalizedOverlapData_overlap
+    {P : ReproductionProblem.{u}}
+    (overlap : KernelNormalizedOverlapData P)
+    (denominator_comm :
+      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
+    (balancedKernelNormalizedOverlapData overlap denominator_comm).overlap =
+      overlap :=
+  rfl
+
+@[simp]
+theorem balancedKernelNormalizedOverlapData_denominator_comm
+    {P : ReproductionProblem.{u}}
+    (overlap : KernelNormalizedOverlapData P)
+    (denominator_comm :
+      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
+    (balancedKernelNormalizedOverlapData
+      overlap denominator_comm).denominator_comm = denominator_comm :=
+  rfl
+
 /-- Kernel-normalized overlap together with the analytic phase/contrast data
 needed by FPL 2.1 and 2.5.
 
@@ -1086,6 +1179,115 @@ theorem ofClosedFormEuclideanBall_offDiagonal_ne_one
 
 end KernelNormalizedCoincidenceData
 
+/-- Exact normalized coincidence for a balanced denominator.
+
+The exact-coincidence proof is stored against the balanced normalized overlap,
+so the package does not use the left-diagonal closed-form constructor. -/
+structure BalancedKernelNormalizedCoincidenceData
+    (P : ReproductionProblem.{u}) where
+  balancedOverlap : BalancedKernelNormalizedOverlapData P
+  exact_coincidence :
+    ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w
+
+namespace BalancedKernelNormalizedCoincidenceData
+
+variable {P : ReproductionProblem.{u}}
+    (D : BalancedKernelNormalizedCoincidenceData P)
+
+/-- The underlying plain kernel-normalized overlap. -/
+def overlap : KernelNormalizedOverlapData P :=
+  D.balancedOverlap.toKernelNormalizedOverlapData
+
+/-- The balanced denominator. -/
+def denominator : P.Point -> P.Point -> Complex :=
+  D.balancedOverlap.denominator
+
+/-- The normalized overlap carried by the balanced package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.balancedOverlap.normalizedOverlap
+
+/-- The balanced normalized overlap is kernel divided by its balanced
+denominator. -/
+theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
+    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
+  D.balancedOverlap.normalizedOverlap_eq_kernel_div_denominator z w
+
+/-- The balanced denominator is symmetric. -/
+theorem denominator_comm (z w : P.Point) :
+    D.denominator z w = D.denominator w z :=
+  D.balancedOverlap.denominator_comm' z w
+
+/-- Diagonal pairs have normalized value one. -/
+theorem diagonal_value (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.balancedOverlap.normalizedOverlap_diag_eq_one z
+
+/-- Projection to kernel-normalized coincidence data. -/
+noncomputable def toKernelNormalizedCoincidenceData :
+    KernelNormalizedCoincidenceData P where
+  overlap := D.overlap
+  exact_coincidence := D.exact_coincidence
+
+/-- Projection to exact normalized coincidence data. -/
+noncomputable def toExactNormalizedCoincidenceData :
+    ExactNormalizedCoincidenceData P :=
+  D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
+
+/-- Projection to kernel-normalized coincidence data keeps the balanced
+normalized overlap. -/
+theorem toKernelNormalizedCoincidenceData_normalizedOverlap :
+    D.toKernelNormalizedCoincidenceData.normalizedOverlap = D.normalizedOverlap :=
+  rfl
+
+/-- Balanced exact coincidence is diagonal. -/
+theorem exact_normalized_coincidence_is_diagonal :
+    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
+  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
+
+/-- Balanced exact coincidence gives the exact diagonal/off-diagonal
+criterion at normalized value one. -/
+theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
+    D.normalizedOverlap z w = 1 ↔ z = w :=
+  D.toKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal z w
+
+/-- Off-diagonal pairs cannot realize balanced normalized value one. -/
+theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
+    D.normalizedOverlap z w ≠ 1 :=
+  D.toKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
+
+end BalancedKernelNormalizedCoincidenceData
+
+/-- Constructor for balanced exact normalized coincidence. -/
+noncomputable def balancedKernelNormalizedCoincidenceData
+    {P : ReproductionProblem.{u}}
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    BalancedKernelNormalizedCoincidenceData P where
+  balancedOverlap := balancedOverlap
+  exact_coincidence := exact_coincidence
+
+@[simp]
+theorem balancedKernelNormalizedCoincidenceData_balancedOverlap
+    {P : ReproductionProblem.{u}}
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    (balancedKernelNormalizedCoincidenceData
+      balancedOverlap exact_coincidence).balancedOverlap = balancedOverlap :=
+  rfl
+
+@[simp]
+theorem balancedKernelNormalizedCoincidenceData_exact_coincidence
+    {P : ReproductionProblem.{u}}
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    (balancedKernelNormalizedCoincidenceData
+      balancedOverlap exact_coincidence).exact_coincidence =
+      exact_coincidence :=
+  rfl
+
 /-- Closed-form Euclidean normalized coincidence data.
 
 The closed-form Euclidean kernel supplies the denominator and diagonal value.
@@ -1215,6 +1417,146 @@ theorem point_subsingleton
     D.closedForm D.exact_coincidence
 
 end ClosedFormEuclideanNormalizedCoincidenceData
+
+/-- Closed-form Euclidean normalized coincidence data using a balanced
+denominator package.
+
+This is the preferred closed-form carrier for the paper's exact normalized
+coincidence claim: the closed-form kernel supplies the model, while the
+balanced denominator and the analytic equality case are stored separately from
+the lightweight left-diagonal constructor. -/
+structure ClosedFormEuclideanBalancedNormalizedCoincidenceData
+    (P : ReproductionProblem.{u}) where
+  closedForm :
+    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
+  balancedOverlap : BalancedKernelNormalizedOverlapData P
+  exact_coincidence :
+    ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w
+
+namespace ClosedFormEuclideanBalancedNormalizedCoincidenceData
+
+variable {P : ReproductionProblem.{u}}
+    (D : ClosedFormEuclideanBalancedNormalizedCoincidenceData P)
+
+/-- The balanced exact-coincidence package determined by the stored data. -/
+noncomputable def toBalancedKernelNormalizedCoincidenceData :
+    BalancedKernelNormalizedCoincidenceData P :=
+  balancedKernelNormalizedCoincidenceData
+    D.balancedOverlap D.exact_coincidence
+
+/-- The underlying plain kernel-normalized overlap. -/
+def overlap : KernelNormalizedOverlapData P :=
+  D.balancedOverlap.toKernelNormalizedOverlapData
+
+/-- The balanced denominator. -/
+def denominator : P.Point -> P.Point -> Complex :=
+  D.balancedOverlap.denominator
+
+/-- The balanced normalized overlap carried by the closed-form package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.balancedOverlap.normalizedOverlap
+
+/-- The balanced denominator is symmetric. -/
+theorem denominator_comm (z w : P.Point) :
+    D.denominator z w = D.denominator w z :=
+  D.balancedOverlap.denominator_comm' z w
+
+/-- The balanced normalized overlap is kernel divided by the balanced
+denominator. -/
+theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
+    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
+  D.balancedOverlap.normalizedOverlap_eq_kernel_div_denominator z w
+
+/-- The balanced normalized overlap is the closed-form model kernel divided by
+the balanced denominator. -/
+theorem normalizedOverlap_eq_modelKernel_div_denominator (z w : P.Point) :
+    D.normalizedOverlap z w =
+      D.closedForm.modelKernel z w / D.denominator z w := by
+  rw [normalizedOverlap_eq_kernel_div_denominator]
+  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model
+    D.closedForm]
+
+/-- Diagonal pairs have balanced normalized value one. -/
+theorem diagonal_value (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.balancedOverlap.normalizedOverlap_diag_eq_one z
+
+/-- Projection to exact normalized coincidence data. -/
+noncomputable def toExactNormalizedCoincidenceData :
+    ExactNormalizedCoincidenceData P :=
+  D.toBalancedKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
+
+/-- Closed-form balanced normalized coincidence is diagonal. -/
+theorem exact_normalized_coincidence_is_diagonal :
+    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
+  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
+
+/-- The balanced normalized coincidence criterion is exactly diagonal
+equality. -/
+theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
+    D.normalizedOverlap z w = 1 ↔ z = w :=
+  D.toBalancedKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal
+    z w
+
+/-- Off-diagonal pairs cannot realize balanced normalized value one. -/
+theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
+    D.normalizedOverlap z w ≠ 1 :=
+  D.toBalancedKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
+
+end ClosedFormEuclideanBalancedNormalizedCoincidenceData
+
+/-- Build the closed-form Euclidean balanced normalized-coincidence package
+from closed-form kernel data, a balanced denominator, and an analytic
+exact-coincidence witness. -/
+noncomputable def closedFormEuclideanBalancedNormalizedCoincidenceData
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    ClosedFormEuclideanBalancedNormalizedCoincidenceData P where
+  closedForm := closedForm
+  balancedOverlap := balancedOverlap
+  exact_coincidence := exact_coincidence
+
+@[simp]
+theorem closedFormEuclideanBalancedNormalizedCoincidenceData_closedForm
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    (closedFormEuclideanBalancedNormalizedCoincidenceData
+      closedForm balancedOverlap exact_coincidence).closedForm = closedForm :=
+  rfl
+
+@[simp]
+theorem closedFormEuclideanBalancedNormalizedCoincidenceData_balancedOverlap
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    (closedFormEuclideanBalancedNormalizedCoincidenceData
+      closedForm balancedOverlap exact_coincidence).balancedOverlap =
+      balancedOverlap :=
+  rfl
+
+@[simp]
+theorem closedFormEuclideanBalancedNormalizedCoincidenceData_exact_coincidence
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+    (closedFormEuclideanBalancedNormalizedCoincidenceData
+      closedForm balancedOverlap exact_coincidence).exact_coincidence =
+      exact_coincidence :=
+  rfl
 
 /-- Build the closed-form Euclidean normalized-coincidence package from the
 closed-form kernel data and a supplied exact-coincidence witness. -/
