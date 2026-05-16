@@ -2940,6 +2940,70 @@ theorem
     P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
   bsoData.boundaryModel.kernel_eq_powerLaw
 
+/-- The data-carrying BSO/SOR closed-form route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_rejectsHolomorphicBoundaryDeformation
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
+/-- The data-carrying BSO/SOR closed-form route keeps the supplied SOR local
+rigidity rejection of constant first variations. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_rejectsConstantFirstVariation_of_localRigidity
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  hLocal.rejectsConstantFirstVariation perturbation
+
+/-- The fully packaged BSO/SOR closed-form route exposes the retained BSO
+boundary-model kernel equality. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR closed-form route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
 /-- The fully packaged BSO/SOR closed-form route rejects constant first
 variation through the retained SOR monomial-rigidity proof data. -/
 theorem
@@ -3297,6 +3361,72 @@ theorem
     (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
   bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The data-carrying BSO/SOR plus Section 8 closed-form route rejects
+holomorphic nonconstant boundary deformations through the retained BSO proof
+data. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_rejectsHolomorphicBoundaryDeformation
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
+/-- The data-carrying BSO/SOR plus Section 8 closed-form route keeps the
+supplied SOR local-rigidity rejection of constant first variations. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_rejectsConstantFirstVariation_of_localRigidity
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  hLocal.rejectsConstantFirstVariation perturbation
+
+/-- The fully packaged BSO/SOR plus Section 8 closed-form route exposes the
+retained BSO boundary-model kernel equality. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR plus Section 8 closed-form route rejects
+holomorphic nonconstant boundary deformations through the retained BSO proof
+data. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
 
 /-- The fully packaged BSO/SOR plus Section 8 closed-form route rejects
 constant first variation through the retained SOR monomial-rigidity proof data. -/
