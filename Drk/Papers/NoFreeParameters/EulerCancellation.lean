@@ -151,7 +151,7 @@ def storedHolomorphicCertificate :
 /-- Euler-cancellation data retains phase/contrast compatibility as a reusable
 proposition. -/
 theorem phaseContrastCompatible : D.overlap.PhaseContrastCompatible :=
-  D.overlap.holomorphicity_phase_contrast_compatibility D.holomorphic
+  D.overlap.stored_phase_contrast_compatibility
 
 /-- On the realized branch, the Euler defect is the difference between the
 normalized overlap and its phase/contrast expression. -/
@@ -165,19 +165,25 @@ theorem eulerDefect_eq_overlap_sub_phaseContrast_on_branch
 
 /-- FPL 2.5: phase/contrast compatibility cancels the Euler defect on the
 realized branch. -/
-theorem euler_cancellation_on_realized_branch
-    (hHol : D.overlap.Holomorphic) :
+theorem euler_cancellation_from_phaseContrastCompatible
+    (hCompat : D.overlap.PhaseContrastCompatible) :
     D.VanishesOnRealizedBranch := by
   intro z w hBranch
-  have hCompat :=
-    D.overlap.holomorphicity_phase_contrast_compatibility hHol
   rw [D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch,
     hCompat z w, sub_self]
+
+/-- FPL 2.5: holomorphic phase/contrast data cancels the Euler defect on the
+realized branch. -/
+theorem euler_cancellation_on_realized_branch
+    (hHol : D.overlap.Holomorphic) :
+    D.VanishesOnRealizedBranch :=
+  D.euler_cancellation_from_phaseContrastCompatible
+    (D.overlap.holomorphicity_phase_contrast_compatibility hHol)
 
 /-- The stored holomorphy proof gives the paper-facing cancellation theorem. -/
 theorem euler_cancellation :
     D.VanishesOnRealizedBranch :=
-  D.euler_cancellation_on_realized_branch D.overlap.holomorphic
+  D.euler_cancellation_from_phaseContrastCompatible D.phaseContrastCompatible
 
 /-- Named theorem form of Euler cancellation on the realized branch. -/
 theorem vanishesOnRealizedBranch :
