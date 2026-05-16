@@ -741,6 +741,12 @@ theorem contradictsSelectionHypotheses
     (hSelection : SelectionHypotheses.{u, v} P) : False :=
   hSelection.rejectsResidualScalarClosure h.residualScalarClosure
 
+/-- Intrinsic radial divergence contradicts data-carrying top-level selection
+hypotheses without first forgetting the concrete hyperbolic data. -/
+theorem contradictsSelectionHypothesesData
+    (D : SelectionHypothesesData.{u, v} P) : False :=
+  D.rejectsResidualScalarClosureData h.residualScalarClosureData
+
 end IntrinsicRadialDivergence
 
 /-- Corollary 6.2: scalar divergence in intrinsic radius produces residual

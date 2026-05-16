@@ -459,6 +459,37 @@ theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   h.rejectsResidualScalarClosure R.toResidualScalarClosure
 
+end SelectionHypotheses
+
+namespace SelectionHypothesesData
+
+/-- Data-carrying selection hypotheses exclude residual scalar closure through
+their retained non-projective exactness field. -/
+theorem rejectsResidualScalarClosure
+    (D : SelectionHypothesesData.{u, v} P) :
+    ¬ ResidualScalarClosure P :=
+  exactness_exclusion D.nonProjectiveExact
+
+/-- Data-carrying selection hypotheses exclude named residual scalar closure
+witnesses. -/
+theorem rejectsResidualScalarClosureData
+    (D : SelectionHypothesesData.{u, v} P)
+    (R : ResidualScalarClosureData P) : False :=
+  D.rejectsResidualScalarClosure R.toResidualScalarClosure
+
+/-- The data-level rejection agrees with the proposition-level route obtained
+by forgetting to `SelectionHypotheses`. -/
+theorem rejectsResidualScalarClosure_eq_toSelectionHypotheses
+    (D : SelectionHypothesesData.{u, v} P)
+    (R : ResidualScalarClosureData P) :
+    D.rejectsResidualScalarClosureData R =
+      D.toSelectionHypotheses.rejectsResidualScalarClosureData R :=
+  rfl
+
+end SelectionHypothesesData
+
+namespace SelectionHypotheses
+
 /-- Selection hypotheses plus a channel selection produce the theorem-8.1
 unified exact-normalization data object. -/
 def toUnifiedExactNormalizationData
