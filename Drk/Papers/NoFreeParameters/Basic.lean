@@ -1329,11 +1329,75 @@ theorem exactFixedPoint
     (h : SelectionHypotheses.{u, v} P) : ExactFixedPoint P :=
   h.nonProjectiveExact.exactFixedPoint
 
+/-- Selection hypotheses retain the selected exact closed-state witness from
+their non-projective exactness input. -/
+noncomputable def exactClosedState
+    (h : SelectionHypotheses.{u, v} P) : ExactClosedState P :=
+  h.nonProjectiveExact.data
+
 /-- Selection hypotheses preserve the maintained kernel component. -/
 theorem closure_kernel_component_eq
     (h : SelectionHypotheses.{u, v} P) :
     P.Closure P.Kernel = P.Kernel :=
   h.nonProjectiveExact.closure_kernel_component_eq
+
+/-- The selected exact closed-state witness has the primitive state-transform
+form `T_K(Σ) = (K, Σ')`. -/
+theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.stateClosure h.exactClosedState.inputState =
+      (P.Kernel, h.exactClosedState.closedState) :=
+  h.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
+
+/-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.closureOutput =
+      (P.Kernel, h.exactClosedState.closedState) :=
+  h.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
+
+/-- The selected exact closed-state witness keeps the maintained kernel as a
+proper substate of the closed state. -/
+theorem exactClosedState_kernelSubstate_ssubset_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.kernelSubstate ⊂ h.exactClosedState.closedState :=
+  h.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
+
+/-- The selected exact closed-state witness does not identify the maintained
+kernel with the whole closed state. -/
+theorem exactClosedState_kernelSubstate_ne_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.kernelSubstate ≠ h.exactClosedState.closedState :=
+  h.nonProjectiveExact.data_kernelSubstate_ne_closedState
+
+/-- The selected exact closed-state witness contains content outside the
+maintained-kernel substate. -/
+theorem exactClosedState_has_extra_state
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ x : h.exactClosedState.State,
+      x ∈ h.exactClosedState.closedState ∧
+        x ∉ h.exactClosedState.kernelSubstate :=
+  h.nonProjectiveExact.data_has_extra_state
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and strict maintained-kernel containment. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.closureOutput =
+        (P.Kernel, h.exactClosedState.closedState) ∧
+      h.exactClosedState.kernelSubstate ⊂ h.exactClosedState.closedState :=
+  h.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and a concrete extra closed-state element. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
+    (h : SelectionHypotheses.{u, v} P) :
+    h.exactClosedState.closureOutput =
+        (P.Kernel, h.exactClosedState.closedState) ∧
+      ∃ x : h.exactClosedState.State,
+        x ∈ h.exactClosedState.closedState ∧
+          x ∉ h.exactClosedState.kernelSubstate :=
+  h.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
 
 /-- Selection hypotheses retain the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/
@@ -1579,11 +1643,75 @@ theorem exactFixedPoint
     (D : SelectionHypothesesData.{u, v} P) : ExactFixedPoint P :=
   D.nonProjectiveExact.1
 
+/-- The data package retains the selected exact closed-state witness from its
+non-projective exactness input. -/
+noncomputable def exactClosedState
+    (D : SelectionHypothesesData.{u, v} P) : ExactClosedState P :=
+  D.nonProjectiveExact.data
+
 /-- The data package preserves the maintained kernel component. -/
 theorem closure_kernel_component_eq
     (D : SelectionHypothesesData.{u, v} P) :
     P.Closure P.Kernel = P.Kernel :=
   D.nonProjectiveExact.closure_kernel_component_eq
+
+/-- The selected exact closed-state witness has the primitive state-transform
+form `T_K(Σ) = (K, Σ')`. -/
+theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.stateClosure D.exactClosedState.inputState =
+      (P.Kernel, D.exactClosedState.closedState) :=
+  D.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
+
+/-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.closureOutput =
+      (P.Kernel, D.exactClosedState.closedState) :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
+
+/-- The selected exact closed-state witness keeps the maintained kernel as a
+proper substate of the closed state. -/
+theorem exactClosedState_kernelSubstate_ssubset_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
+
+/-- The selected exact closed-state witness does not identify the maintained
+kernel with the whole closed state. -/
+theorem exactClosedState_kernelSubstate_ne_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.kernelSubstate ≠ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_kernelSubstate_ne_closedState
+
+/-- The selected exact closed-state witness contains content outside the
+maintained-kernel substate. -/
+theorem exactClosedState_has_extra_state
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ x : D.exactClosedState.State,
+      x ∈ D.exactClosedState.closedState ∧
+        x ∉ D.exactClosedState.kernelSubstate :=
+  D.nonProjectiveExact.data_has_extra_state
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and strict maintained-kernel containment. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.closureOutput =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and a concrete extra closed-state element. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
+    (D : SelectionHypothesesData.{u, v} P) :
+    D.exactClosedState.closureOutput =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      ∃ x : D.exactClosedState.State,
+        x ∈ D.exactClosedState.closedState ∧
+          x ∉ D.exactClosedState.kernelSubstate :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
 
 /-- The data package retains the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/

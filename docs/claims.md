@@ -115,6 +115,14 @@ imported companion-paper outputs and structured FPL data.
   `NonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   and
   `NonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state`.
+- Unified normalization and selection hypotheses now retain that same selected
+  closed-state witness through
+  `UnifiedExactNormalizationData.exactClosedState`,
+  `UnifiedExactNormalizationData.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  `SelectionHypotheses.exactClosedState`,
+  `SelectionHypotheses.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  `SelectionHypothesesData.exactClosedState`, and
+  `SelectionHypothesesData.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`.
 - Data-carrying selection hypotheses now feed Section 8.1 and the final ladder
   without first forgetting to the proposition wrapper via
   `SelectionHypothesesData.toUnifiedExactNormalizationData`,

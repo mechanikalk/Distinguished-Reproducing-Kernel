@@ -94,10 +94,66 @@ include D
 theorem exactFixedPoint : ExactFixedPoint P :=
   D.nonProjectiveExact.1
 
+/-- Unified normalization data retains the selected exact closed-state
+witness supplied by non-projective exactness. -/
+noncomputable def exactClosedState : ExactClosedState P :=
+  D.nonProjectiveExact.data
+
 /-- Unified normalization data preserves the maintained kernel component. -/
 theorem closure_kernel_component_eq :
     P.Closure P.Kernel = P.Kernel :=
   D.nonProjectiveExact.closure_kernel_component_eq
+
+/-- The selected exact closed-state witness has the primitive state-transform
+form `T_K(Σ) = (K, Σ')`. -/
+theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState :
+    D.exactClosedState.stateClosure D.exactClosedState.inputState =
+      (P.Kernel, D.exactClosedState.closedState) :=
+  D.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
+
+/-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState :
+    D.exactClosedState.closureOutput =
+      (P.Kernel, D.exactClosedState.closedState) :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
+
+/-- The selected exact closed-state witness keeps the maintained kernel as a
+proper substate of the closed state. -/
+theorem exactClosedState_kernelSubstate_ssubset_closedState :
+    D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
+
+/-- The selected exact closed-state witness does not identify the maintained
+kernel with the whole closed state. -/
+theorem exactClosedState_kernelSubstate_ne_closedState :
+    D.exactClosedState.kernelSubstate ≠ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_kernelSubstate_ne_closedState
+
+/-- The selected exact closed-state witness contains content outside the
+maintained-kernel substate. -/
+theorem exactClosedState_has_extra_state :
+    ∃ x : D.exactClosedState.State,
+      x ∈ D.exactClosedState.closedState ∧
+        x ∉ D.exactClosedState.kernelSubstate :=
+  D.nonProjectiveExact.data_has_extra_state
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and strict maintained-kernel containment. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
+    D.exactClosedState.closureOutput =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and a concrete extra closed-state element. -/
+theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state :
+    D.exactClosedState.closureOutput =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      ∃ x : D.exactClosedState.State,
+        x ∈ D.exactClosedState.closedState ∧
+          x ∉ D.exactClosedState.kernelSubstate :=
+  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
 
 /-- Unified normalization data has the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/
