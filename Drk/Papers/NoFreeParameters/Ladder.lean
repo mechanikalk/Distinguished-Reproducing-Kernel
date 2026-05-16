@@ -1227,6 +1227,19 @@ noncomputable def selection_from_ladder_data_of_boundary_rigidity
   selection_from_ladder_data_of_hypothesesData L
     (selection_hypotheses_data_of_boundary_rigidity hExact hBoundary hLocal)
 
+/-- Final-selection route directly from BSO boundary rigidity and the full SOR
+monomial-rigidity proof package. -/
+noncomputable def selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData L
+    (selection_hypotheses_data_of_boundary_rigidity_monomialRigidityProofData
+      hExact hBoundary sorData)
+
 /-- The BSO/SOR final-selection route exposes the boundary-rigidity
 power-law kernel equality through the ladder-level Section 8.6 package. -/
 theorem selection_from_ladder_data_of_boundary_rigidity_boundaryKernel_eq_powerLaw
@@ -1242,6 +1255,38 @@ theorem selection_from_ladder_data_of_boundary_rigidity_boundaryKernel_eq_powerL
     L hExact hBoundary.scalarBoundary
     (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
 
+/-- The packaged BSO/SOR final-selection route exposes the boundary-rigidity
+power-law kernel equality through the retained hyperbolic Bergman data. -/
+theorem
+    selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel =
+      (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
+        hBoundary sorData).boundaryPowerLawModel.powerLaw.modelKernel :=
+  selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
+    L hExact hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
+      hBoundary sorData)
+
+/-- The packaged BSO/SOR final-selection route rejects constant first
+variation through the retained SOR monomial-rigidity proof data. -/
+theorem
+    selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData_rejectsConstantFirstVariation
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (_hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  ScalarObstructionRigidity.MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode
+    sorData perturbation
+
 /-- Paper-facing canonical `CH²` normalization directly from BSO boundary
 rigidity and SOR local rigidity data. -/
 noncomputable def selection_from_ladder_of_boundary_rigidity
@@ -1253,6 +1298,18 @@ noncomputable def selection_from_ladder_of_boundary_rigidity
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data_of_boundary_rigidity L hExact hBoundary
     hLocal).canonical
+
+/-- Paper-facing canonical `CH²` normalization directly from BSO boundary
+rigidity and the full SOR monomial-rigidity proof package. -/
+noncomputable def selection_from_ladder_of_boundary_rigidity_monomialRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData
+    L hExact hBoundary sorData).canonical
 
 /-- GBR radial-weight route to the structured final selection data. -/
 noncomputable def selection_from_globalRadialWeight_data

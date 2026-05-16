@@ -81,3 +81,12 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_ladder_of_hyperbolicBergmanData`,
   `selection_from_ladder_data_of_boundary_rigidity`, and
   `selection_from_ladder_of_boundary_rigidity`.
+- The BSO/SOR boundary-rigidity route can now consume the full SOR monomial
+  proof package directly, retaining the route from SOR.2-SOR.7 instead of
+  accepting only a proposition-level local-rigidity projection:
+  `hyperbolic_bergman_class_data_of_monomialRigidityProofData`,
+  `hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData`,
+  `selection_hypotheses_data_of_boundary_rigidity_monomialRigidityProofData`,
+  `selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData`,
+  and
+  `selection_from_ladder_of_boundary_rigidity_monomialRigidityProofData`.
