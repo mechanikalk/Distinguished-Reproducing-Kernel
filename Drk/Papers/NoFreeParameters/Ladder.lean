@@ -108,6 +108,111 @@ theorem paper_ladder_of_closedFormEuclideanBall_globalPowerLaw
         closedForm :=
   rfl
 
+/-- Assemble the paper ladder from a Hermitian positive kernel and the
+Section 8 exterior-absorption witnesses it induces. -/
+noncomputable def paper_ladder_of_hermitianKernelExteriorAbsorption
+    {P : ReproductionProblem}
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    PaperLadder P where
+  channelSelection := channelSelection
+  exteriorAbsorption :=
+    ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
+      channelSelection.channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior
+  globalPowerLaw := globalPowerLaw
+  globalTopology := globalTopology
+
+/-- The Hermitian-kernel ladder constructor keeps the induced exterior
+absorption package as its exterior-absorption field. -/
+theorem paper_ladder_of_hermitianKernelExteriorAbsorption_exteriorAbsorption
+    {P : ReproductionProblem}
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
+      channelSelection absorber absorber_channel_eq complexDimension
+      boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior globalPowerLaw globalTopology).exteriorAbsorption =
+      ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+        contactCompatible rankOneExterior :=
+  rfl
+
+/-- The Hermitian-kernel ladder constructor retains the supplied global
+power-law package. -/
+theorem paper_ladder_of_hermitianKernelExteriorAbsorption_globalPowerLaw
+    {P : ReproductionProblem}
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
+      channelSelection absorber absorber_channel_eq complexDimension
+      boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior globalPowerLaw globalTopology).globalPowerLaw =
+      globalPowerLaw :=
+  rfl
+
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and
 the norm-compatible Euclidean closed-form complex-ball power-law package. -/
 noncomputable def paper_ladder_of_exterior_absorption_closedFormEuclideanBall
@@ -789,6 +894,110 @@ noncomputable def selection_from_ladder
     (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
+
+/-- Hermitian-kernel Section 8 route to the structured final selection data. -/
+noncomputable def selection_from_hermitianKernelExteriorAbsorption_data
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data
+    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
+      channelSelection absorber absorber_channel_eq complexDimension
+      boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior globalPowerLaw globalTopology)
+    h
+
+/-- Hermitian-kernel Section 8 route to the paper-facing canonical `CH²`
+normalization. -/
+noncomputable def selection_from_hermitianKernelExteriorAbsorption
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_hermitianKernelExteriorAbsorption_data K hdiag hK
+    channelSelection absorber absorber_channel_eq complexDimension
+    boundaryContactDegree boundaryContactDegree_eq_absorber contactCompatible
+    rankOneExterior globalPowerLaw globalTopology h).canonical
+
+/-- The Hermitian-kernel final-selection route retains the log-diagonal
+potential formula through the Section 8 geometry. -/
+theorem selection_from_hermitianKernelExteriorAbsorption_potential_eq_log_kernel_diagonal
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypotheses.{u, v} P) (z : P.Point) :
+    (selection_from_hermitianKernelExteriorAbsorption_data K hdiag hK
+      channelSelection absorber absorber_channel_eq complexDimension
+      boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior globalPowerLaw globalTopology h).geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) := by
+  simpa [selection_from_hermitianKernelExteriorAbsorption_data,
+    selection_from_ladder_data,
+    paper_ladder_of_hermitianKernelExteriorAbsorption] using
+    ExteriorAbsorptionData.ofHermitianKernel_potential_eq_log_kernel_diagonal
+      K hdiag hK channelSelection.channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior z
 
 /-- Closed-form Euclidean-ball route to the structured final selection data. -/
 noncomputable def selection_from_closedFormEuclideanBall_data
