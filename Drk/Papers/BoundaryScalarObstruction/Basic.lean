@@ -73,6 +73,13 @@ noncomputable def nonRadialWitness (h : A.HasNonRadialWitness) :
     NonRadialWitness A.radius A.factor :=
   Classical.choice h
 
+/-- Promote a concrete nonradial angular witness to the proposition-level
+package. -/
+theorem hasNonRadialWitness_of_witness
+    (W : NonRadialWitness A.radius A.factor) :
+    A.HasNonRadialWitness :=
+  ⟨W⟩
+
 /-- A witness to nonradial angular data rules out radiality. -/
 theorem not_radial_of_witness (h : A.HasNonRadialWitness) :
     ¬ A.IsRadial :=
@@ -126,10 +133,27 @@ contact-volume data. -/
 theorem isStandard : N.IsStandard :=
   ⟨N.standardContactVolume⟩
 
+/-- The stored standard contact-volume data is available directly, without
+reopening the proposition-level standardness wrapper. -/
+def storedStandardContactVolumeData : StandardContactVolumeData P :=
+  N.standardContactVolume
+
+/-- The stored standard contact-volume data is definitionally the normalization
+field. -/
+@[simp]
+theorem storedStandardContactVolumeData_eq :
+    N.storedStandardContactVolumeData = N.standardContactVolume :=
+  rfl
+
 /-- Extract standard contact-volume data from the standardness package. -/
 noncomputable def standardContactVolumeData (h : N.IsStandard) :
     StandardContactVolumeData P :=
   Classical.choice h
+
+/-- The stored standard contact volume has nonzero total volume. -/
+theorem storedStandardContactVolumeData_totalVolume_ne_zero :
+    N.storedStandardContactVolumeData.totalVolume ≠ 0 :=
+  N.storedStandardContactVolumeData.totalVolume_ne_zero
 
 /-- Access the nonzero leading boundary coefficient. -/
 theorem coefficient_ne_zero' : N.coefficient ≠ 0 :=
@@ -167,10 +191,33 @@ noncomputable def nonRadialWitness (h : R.HasNonRadialWitness) :
     NonRadialWitness R.angularData.radius R.angularData.factor :=
   R.angularData.nonRadialWitness h
 
+/-- Promote a concrete non-radial angular witness to the contact-residue
+wrapper. -/
+theorem hasNonRadialWitness_of_witness
+    (W : NonRadialWitness R.angularData.radius R.angularData.factor) :
+    R.HasNonRadialWitness :=
+  R.angularData.hasNonRadialWitness_of_witness W
+
+/-- A contact residue has standard contact volume because its normalization
+stores standard contact-volume data. -/
+theorem hasStandardContactVolume :
+    R.HasStandardContactVolume :=
+  R.contactVolume.isStandard
+
 /-- Extract standard contact-volume data carried by a contact residue. -/
 noncomputable def standardContactVolumeData (h : R.HasStandardContactVolume) :
     StandardContactVolumeData P :=
   R.contactVolume.standardContactVolumeData h
+
+/-- The stored standard contact-volume data carried by a contact residue. -/
+def storedStandardContactVolumeData : StandardContactVolumeData P :=
+  R.contactVolume.storedStandardContactVolumeData
+
+/-- The stored standard contact-volume data in a contact residue has nonzero
+total volume. -/
+theorem storedStandardContactVolumeData_totalVolume_ne_zero :
+    R.storedStandardContactVolumeData.totalVolume ≠ 0 :=
+  R.contactVolume.storedStandardContactVolumeData_totalVolume_ne_zero
 
 /-- Access the nonzero leading boundary coefficient of a contact residue. -/
 theorem contactVolume_coefficient_ne_zero :
@@ -224,6 +271,19 @@ structure FiberwiseNonconstantWitness where
 /-- The deformation factor is nonconstant along a radius fiber. -/
 def IsFiberwiseNonconstant : Prop :=
   Nonempty L.FiberwiseNonconstantWitness
+
+/-- Promote a concrete non-radial witness for the deformation factor to the
+proposition-level wrapper. -/
+theorem isNonRadial_of_witness (W : NonRadialWitness L.radius L.value) :
+    L.IsNonRadial :=
+  ⟨W⟩
+
+/-- Promote a concrete fiberwise nonconstancy witness to the proposition-level
+wrapper. -/
+theorem isFiberwiseNonconstant_of_witness
+    (W : L.FiberwiseNonconstantWitness) :
+    L.IsFiberwiseNonconstant :=
+  ⟨W⟩
 
 /-- Extract a non-radial witness from a non-radial deformation factor. -/
 noncomputable def nonRadialWitness (h : L.IsNonRadial) :
@@ -654,6 +714,20 @@ theorem kernel_eq_powerLaw (M : BoundaryBergmanPowerLawModel.{u, v} P) :
 theorem contactResidue_standard (M : BoundaryBergmanPowerLawModel.{u, v} P) :
     M.standardContactResidue.HasStandardContactVolume :=
   M.standardContactResidue_standard
+
+/-- The selected contact residue exposes its stored standard contact-volume
+data directly. -/
+def standardContactResidue_standardContactVolumeData
+    (M : BoundaryBergmanPowerLawModel.{u, v} P) :
+    StandardContactVolumeData P :=
+  M.standardContactResidue.storedStandardContactVolumeData
+
+/-- The selected contact residue's stored standard contact-volume data has
+nonzero total volume. -/
+theorem standardContactResidue_standardContactVolumeData_totalVolume_ne_zero
+    (M : BoundaryBergmanPowerLawModel.{u, v} P) :
+    (M.standardContactResidue_standardContactVolumeData).totalVolume ≠ 0 :=
+  M.standardContactResidue.storedStandardContactVolumeData_totalVolume_ne_zero
 
 /-- No non-radial boundary deformation factor survives in the selected model. -/
 theorem deformationConstant_holds (M : BoundaryBergmanPowerLawModel.{u, v} P) :

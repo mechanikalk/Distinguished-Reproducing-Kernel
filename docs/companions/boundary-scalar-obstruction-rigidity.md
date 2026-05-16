@@ -39,7 +39,9 @@ boundary obstruction to the Bergman/power-law class.
 - `StandardContactVolumeData` replaces the old free-standing standard-volume
   proposition with a boundary carrier, density, positive total volume, and
   nonzero-total-volume theorem. Contact-volume normalizations now prove
-  standardness by containing this data.
+  standardness by containing this data, and contact residues/power-law models
+  expose the stored standard-volume data directly without reopening a
+  `Nonempty` wrapper.
 - `Drk.Papers.BoundaryScalarObstruction.OffDiagonal` records the paper-facing
   product formula `L_{z,w}(x) = leftProfile x * rightProfile x`, converts it to
   a deformation factor/contact residue, and instantiates it on the unit-sphere
@@ -71,6 +73,7 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryAngularData`
 - `BoundaryAngularData.IsRadial`
 - `BoundaryAngularData.HasNonRadialWitness`
+- `BoundaryAngularData.hasNonRadialWitness_of_witness`
 - `BoundaryAngularData.nonRadialWitness`
 - `BoundaryAngularData.not_radial_of_witness`
 - `PurelyScalarBoundaryObstruction`
@@ -82,23 +85,32 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryContactVolumeNormalization`
 - `BoundaryContactVolumeNormalization.IsStandard`
 - `BoundaryContactVolumeNormalization.isStandard`
+- `BoundaryContactVolumeNormalization.storedStandardContactVolumeData`
+- `BoundaryContactVolumeNormalization.storedStandardContactVolumeData_eq`
+- `BoundaryContactVolumeNormalization.storedStandardContactVolumeData_totalVolume_ne_zero`
 - `BoundaryContactVolumeNormalization.standardContactVolumeData`
 - `BoundaryContactVolumeNormalization.coefficient_ne_zero'`
 - `BoundaryContactResidue`
 - `BoundaryContactResidue.IsScalar`
 - `BoundaryContactResidue.HasNonRadialWitness`
 - `BoundaryContactResidue.HasStandardContactVolume`
+- `BoundaryContactResidue.hasNonRadialWitness_of_witness`
+- `BoundaryContactResidue.hasStandardContactVolume`
 - `BoundaryContactResidue.nonRadialWitness`
+- `BoundaryContactResidue.storedStandardContactVolumeData`
+- `BoundaryContactResidue.storedStandardContactVolumeData_totalVolume_ne_zero`
 - `BoundaryContactResidue.standardContactVolumeData`
 - `BoundaryContactResidue.contactVolume_coefficient_ne_zero`
 - `BoundaryContactResidue.not_scalar_of_witness`
 - `BoundaryDeformationFactor`
 - `BoundaryDeformationFactor.IsRadial`
 - `BoundaryDeformationFactor.IsNonRadial`
+- `BoundaryDeformationFactor.isNonRadial_of_witness`
 - `BoundaryDeformationFactor.nonRadialWitness`
 - `BoundaryDeformationFactor.FiberwiseNonconstantWitness`
 - `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toNonRadialWitness`
 - `BoundaryDeformationFactor.IsFiberwiseNonconstant`
+- `BoundaryDeformationFactor.isFiberwiseNonconstant_of_witness`
 - `BoundaryDeformationFactor.fiberwiseNonconstantWitness`
 - `BoundaryDeformationFactor.not_radial_of_nonradial`
 - `BoundaryDeformationFactor.TwoAxisBoundaryFrame`
@@ -209,6 +221,8 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryBergmanPowerLawModel.exponent_ne_zero`
 - `BoundaryBergmanPowerLawModel.kernel_eq_powerLaw`
 - `BoundaryBergmanPowerLawModel.contactResidue_standard`
+- `BoundaryBergmanPowerLawModel.standardContactResidue_standardContactVolumeData`
+- `BoundaryBergmanPowerLawModel.standardContactResidue_standardContactVolumeData_totalVolume_ne_zero`
 - `BoundaryBergmanPowerLawModel.deformationConstant_holds`
 - `BoundaryBergmanPowerLawModel.rejectsNonRadialBoundaryDeformation`
 - `BoundaryBergmanPowerLawModel.rejectsHolomorphicBoundaryDeformation`
