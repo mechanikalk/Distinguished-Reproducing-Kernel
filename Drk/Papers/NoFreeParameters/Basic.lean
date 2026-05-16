@@ -383,6 +383,39 @@ theorem
       bsoData hLocal).boundaryPowerLawModel = bsoData.boundaryModel :=
   rfl
 
+/-- The BSO-proof-data hyperbolic package exposes the retained boundary-model
+kernel equality. -/
+theorem hyperbolic_bergman_class_data_of_boundaryRigidityProofData_boundaryKernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel =
+      (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
+        bsoData hLocal).boundaryPowerLawModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The BSO-proof-data hyperbolic package keeps the local scalar-rigidity input
+definitionally. -/
+theorem hyperbolic_bergman_class_data_of_boundaryRigidityProofData_localScalarRigidity
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
+      bsoData hLocal).localScalarRigidity = hLocal :=
+  rfl
+
+/-- The BSO-proof-data hyperbolic package rejects holomorphic nonconstant
+boundary deformations through the retained BSO proof data. -/
+theorem
+    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
+    bsoData hLocal).rejectsHolomorphicBoundaryDeformation H
+
 /-- Build the data-carrying FPL hyperbolic Bergman package directly from the
 data-carrying BSO and SOR proof packages. -/
 def hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
@@ -404,6 +437,43 @@ theorem
     (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
       bsoData sorData).boundaryPowerLawModel = bsoData.boundaryModel :=
   rfl
+
+/-- The fully packaged BSO/SOR hyperbolic route exposes the retained
+boundary-model kernel equality. -/
+theorem
+    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel =
+      (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
+        bsoData sorData).boundaryPowerLawModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR hyperbolic route keeps local scalar rigidity
+from the retained SOR monomial-rigidity proof package. -/
+theorem
+    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_localScalarRigidity
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
+      bsoData sorData).localScalarRigidity =
+      ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
+        sorData :=
+  rfl
+
+/-- The fully packaged BSO/SOR hyperbolic route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
+    bsoData sorData).rejectsHolomorphicBoundaryDeformation H
 
 /-- Data saying that the FPL curvature-forcing layer has selected the canonical
 complex-hyperbolic curvature normalization.

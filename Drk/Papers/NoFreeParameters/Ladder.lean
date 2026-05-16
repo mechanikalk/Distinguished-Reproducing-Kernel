@@ -1708,6 +1708,41 @@ noncomputable def
     (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
       hExact bsoData sorData)
 
+/-- The BSO-proof-data final-selection route exposes the retained BSO boundary
+model kernel equality. -/
+theorem selection_from_ladder_data_of_boundaryRigidityProofData_boundaryKernel_eq_powerLaw
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The BSO-proof-data final-selection route rejects holomorphic nonconstant
+boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_from_ladder_data_of_boundaryRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
+/-- The BSO-proof-data final-selection route keeps the supplied SOR local
+rigidity rejection of constant first variations. -/
+theorem
+    selection_from_ladder_data_of_boundaryRigidityProofData_rejectsConstantFirstVariation
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  hLocal.rejectsConstantFirstVariation perturbation
+
 /-- The fully packaged BSO/SOR final-selection route exposes the retained BSO
 boundary model kernel equality. -/
 theorem
@@ -1718,6 +1753,18 @@ theorem
     (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
     P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
   bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR final-selection route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
 
 /-- Paper-facing canonical `CH²` normalization directly from data-carrying BSO
 boundary-rigidity proof data and SOR local rigidity. -/
