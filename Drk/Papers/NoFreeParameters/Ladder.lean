@@ -498,6 +498,85 @@ theorem canonicalPotential_eq_log_kernel_diagonal (z : P.Point) :
     D.canonical.potential z = Real.log (Complex.re (P.Kernel z z)) := by
   exact D.canonical.potential_eq_log_kernel_diagonal z
 
+/-- The final canonical model retained by the ladder is complete. -/
+theorem canonicalComplete :
+    D.canonical.globalIdentification.globalTopology.complete :=
+  D.canonical.complete
+
+/-- The final canonical model retained by the ladder is complete as a
+mathlib-class witness. -/
+theorem canonicalCompleteSpace :
+    @CompleteSpace P.Point
+      D.canonical.globalIdentification.globalTopology.completeModel.pointUniformity :=
+  D.canonical.completeSpace
+
+/-- The final canonical model retained by the ladder is simply connected. -/
+theorem canonicalSimplyConnected :
+    D.canonical.globalIdentification.globalTopology.simplyConnected :=
+  D.canonical.simplyConnected
+
+/-- The final canonical model retained by the ladder is simply connected as a
+mathlib-class witness. -/
+theorem canonicalSimplyConnectedSpace :
+    @SimplyConnectedSpace P.Point
+      D.canonical.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
+  D.canonical.simplyConnectedSpace
+
+/-- The final canonical model retained by the ladder has normalized global
+domain identified with the Euclidean unit ball. -/
+theorem canonicalNormalizedDomainIsBall :
+    D.canonical.globalIdentification.globalTopology.normalizedDomainIsBall :=
+  D.canonical.normalizedDomainIsBall
+
+/-- The canonical normalized Euclidean-ball coordinate map retained by the
+ladder. -/
+noncomputable def canonicalNormalizedBallMap :
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
+  CanonicalCH2NormalizationData.normalizedBallMap D.canonical
+
+/-- The inverse canonical normalized Euclidean-ball coordinate map retained by
+the ladder. -/
+noncomputable def canonicalNormalizedBallInverse :
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
+  CanonicalCH2NormalizationData.normalizedBallInverse D.canonical
+
+/-- The canonical normalized ball coordinate map retained by the ladder has its
+recorded left inverse. -/
+theorem canonicalNormalizedBall_left_inv :
+    Function.LeftInverse
+      D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
+  D.canonical.normalizedBall_left_inv
+
+/-- The canonical normalized ball coordinate map retained by the ladder has its
+recorded right inverse. -/
+theorem canonicalNormalizedBall_right_inv :
+    Function.RightInverse
+      D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
+  D.canonical.normalizedBall_right_inv
+
+/-- The canonical normalized ball coordinate map retained by the ladder is
+bijective. -/
+theorem canonicalNormalizedBallMap_bijective :
+    Function.Bijective D.canonicalNormalizedBallMap :=
+  D.canonical.normalizedBallMap_bijective
+
+/-- The canonical normalized ball coordinate map retained by the ladder is
+continuous. -/
+theorem canonicalNormalizedBallMap_continuous :
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance D.canonicalNormalizedBallMap :=
+  D.canonical.normalizedBallMap_continuous
+
+/-- The inverse canonical normalized ball coordinate map retained by the ladder
+is continuous. -/
+theorem canonicalNormalizedBallInverse_continuous :
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
+      inferInstance
+      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      D.canonicalNormalizedBallInverse :=
+  D.canonical.normalizedBallInverse_continuous
+
 /-- The global identification retained by the ladder is complete. -/
 theorem complete :
     D.globalIdentification.globalTopology.complete :=
