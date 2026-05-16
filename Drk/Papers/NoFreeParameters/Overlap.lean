@@ -97,6 +97,12 @@ theorem holomorphicity_phase_contrast_compatibility
     D.PhaseContrastCompatible :=
   D.phase_contrast_eq
 
+/-- The stored holomorphy certificate and phase/contrast decomposition supply
+compatibility without reopening the holomorphicity wrapper. -/
+theorem stored_phase_contrast_compatibility :
+    D.PhaseContrastCompatible :=
+  D.holomorphicity_phase_contrast_compatibility D.holomorphicOverlap.holomorphic
+
 /-- The stored holomorphy proof is available to downstream overlap arguments. -/
 theorem holomorphic : D.Holomorphic :=
   D.holomorphicOverlap.holomorphic
@@ -348,6 +354,22 @@ theorem toPhaseContrastOverlapData_compatible
       contrast contrastProfile phase_contrast_eq)
     ((D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
       contrast contrastProfile phase_contrast_eq).holomorphic)
+
+/-- Converting kernel-normalized overlap to phase/contrast data exposes
+compatibility directly from the stored certificates. -/
+theorem toPhaseContrastOverlapData_stored_compatible
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).PhaseContrastCompatible :=
+  (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+    contrast contrastProfile phase_contrast_eq).stored_phase_contrast_compatibility
 
 end KernelNormalizedOverlapData
 
