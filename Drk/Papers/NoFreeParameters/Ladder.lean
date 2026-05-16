@@ -1,4 +1,5 @@
 import Drk.Papers.NoFreeParameters.Channels
+import Drk.Papers.NoFreeParameters.ContactResidue
 import Drk.Papers.NoFreeParameters.IntrinsicRadial
 import Drk.Papers.NoFreeParameters.Normalization
 
@@ -117,6 +118,36 @@ theorem noNonRadialBoundaryResidue
     (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
     ¬ R.HasNonRadialWitness :=
   D.scalarOnlyObstruction.noNonRadialBoundaryResidue R
+
+omit D
+
+/-- The concrete Section 5 contact residue is scalar. -/
+theorem contactResidue_scalar
+    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
+    C.contactResidue.IsScalar :=
+  C.contactResidue_isScalar
+
+/-- The concrete Section 5 contact residue has no non-radial witness. -/
+theorem contactResidue_noNonRadialWitness
+    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
+    ¬ C.contactResidue.HasNonRadialWitness :=
+  C.contactResidue_noNonRadialWitness
+
+/-- The Section 5 proof gives standard contact volume for the produced contact
+residue. -/
+theorem contactResidue_standardContactVolume
+    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
+    C.contactResidue.HasStandardContactVolume :=
+  C.residue_as_boundary_contact_volume
+
+/-- The Section 5 proof gives a nonzero coefficient for the produced contact
+residue. -/
+theorem contactResidue_coefficient_ne_zero
+    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
+    C.contactResidue.contactVolume.coefficient ≠ 0 :=
+  C.contactResidue_coefficient_ne_zero
+
+include D
 
 /-- The ladder output forces boundary deformation factors to be constant once
 boundary factorization data is available. -/
