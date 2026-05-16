@@ -220,9 +220,30 @@ namespace InducedMetricData
 
 variable {Ω : Type u} {φ : KahlerPotential Ω}
 
+/-- Build induced-metric data for a potential from a concrete lightweight
+metric tensor. -/
+def ofMetricTensor {Ω : Type u} (φ : KahlerPotential Ω)
+    (metricTensor : MetricTensorData Ω) : InducedMetricData φ where
+  metricTensor := metricTensor
+
+/-- The induced-metric constructor retains the supplied metric tensor
+definitionally. -/
+@[simp]
+theorem ofMetricTensor_metricTensor {Ω : Type u}
+    (φ : KahlerPotential Ω) (metricTensor : MetricTensorData Ω) :
+    (ofMetricTensor φ metricTensor).metricTensor = metricTensor :=
+  rfl
+
 /-- Promote concrete induced-metric data to the proposition-level wrapper. -/
 theorem toInducesMetric (M : InducedMetricData φ) : φ.InducesMetric :=
   ⟨M⟩
+
+/-- A concrete lightweight metric tensor supplies the proposition-level
+induced-metric wrapper. -/
+theorem ofMetricTensor_toInducesMetric {Ω : Type u}
+    (φ : KahlerPotential Ω) (metricTensor : MetricTensorData Ω) :
+    φ.InducesMetric :=
+  (ofMetricTensor φ metricTensor).toInducesMetric
 
 end InducedMetricData
 

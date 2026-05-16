@@ -66,7 +66,8 @@ Current Lean coverage:
   potentials, and a reusable `DiffersByConstant` relation with reflexive,
   symmetric, transitive, add-constant, and pullback lemmas. Its
   `InducesMetric` wrapper now requires concrete metric-tensor witness data
-  instead of being a vacuous proposition.
+  instead of being a vacuous proposition, and `InducedMetricData.ofMetricTensor`
+  retains the supplied tensor while projecting to the compatibility wrapper.
 
 ## Mathlib Coverage
 
