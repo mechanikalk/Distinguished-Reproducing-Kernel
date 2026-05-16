@@ -84,7 +84,10 @@ Current Lean coverage:
   `InducedMetricData.addConst_metricTensor`,
   `InducedMetricData.addConst_metricAt`,
   `InducesMetric.addConstData`, and
-  `InducesMetric.addConstData_metricTensor`.
+  `InducesMetric.addConstData_metricTensor`.  The same data-level pattern now
+  covers general constant-difference and pullback transport through
+  `InducesMetric.ofDiffersByConstantData`, `InducesMetric.pullbackData`, and
+  `InducedMetricData.pullback_metricAt`.
 - Positive scalar multiplication of a Bergman kernel is now connected to the
   Kähler-potential layer: `fromBergmanKernel_nnrealSMul` identifies the induced
   potential with an additive constant shift, and

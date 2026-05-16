@@ -307,6 +307,22 @@ theorem pullback_metricTensor {Ω Ω' : Type u} {φ : KahlerPotential Ω}
     (M.pullback f).metricTensor = M.metricTensor.pullback f :=
   rfl
 
+/-- Pullback induced-metric data uses the pulled-back tangent fiber. -/
+@[simp]
+theorem pullback_tangent {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (f : Ω' -> Ω) (z : Ω') :
+    (M.pullback f).tangent z = M.tangent (f z) :=
+  rfl
+
+/-- Pullback induced-metric data evaluates by the original metric tensor at
+the image point. -/
+@[simp]
+theorem pullback_metricAt {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (f : Ω' -> Ω) {z : Ω'}
+    (v w : (M.pullback f).tangent z) :
+    (M.pullback f).metricAt v w = M.metricAt v w :=
+  rfl
+
 end InducedMetricData
 
 /-- A Kähler potential induces a metric when it carries metric-level witness
@@ -401,18 +417,57 @@ theorem addConst (h : φ.InducesMetric) (c : ℝ) :
     (φ.addConst c).InducesMetric :=
   h.addConstData_toInducesMetric c
 
+/-- Data-level constant-difference transport from an induced-metric
+proposition. -/
+noncomputable def ofDiffersByConstantData {ψ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (hconst : φ.DiffersByConstant ψ) :
+    InducedMetricData ψ :=
+  h.data.ofDiffersByConstant hconst
+
+@[simp]
+theorem ofDiffersByConstantData_metricTensor {ψ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (hconst : φ.DiffersByConstant ψ) :
+    (h.ofDiffersByConstantData hconst).metricTensor = h.metricTensor :=
+  rfl
+
+/-- The data-level constant-difference transport projects back to the
+proposition-level induced-metric wrapper. -/
+theorem ofDiffersByConstantData_toInducesMetric {ψ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (hconst : φ.DiffersByConstant ψ) :
+    ψ.InducesMetric :=
+  (h.ofDiffersByConstantData hconst).toInducesMetric
+
 /-- Any potential differing by a constant from one with induced metric data
 also has induced metric data. -/
 theorem ofDiffersByConstant {ψ : KahlerPotential Ω}
     (h : φ.InducesMetric) (hconst : φ.DiffersByConstant ψ) :
     ψ.InducesMetric :=
-  h.data.ofDiffersByConstant_toInducesMetric hconst
+  h.ofDiffersByConstantData_toInducesMetric hconst
+
+/-- Data-level pullback transport from an induced-metric proposition. -/
+noncomputable def pullbackData {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (f : Ω' -> Ω) :
+    InducedMetricData (φ.pullback f) :=
+  h.data.pullback f
+
+@[simp]
+theorem pullbackData_metricTensor {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (f : Ω' -> Ω) :
+    (h.pullbackData f).metricTensor = h.metricTensor.pullback f :=
+  rfl
+
+/-- The data-level pullback transport projects back to the proposition-level
+induced-metric wrapper. -/
+theorem pullbackData_toInducesMetric {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (f : Ω' -> Ω) :
+    (φ.pullback f).InducesMetric :=
+  (h.pullbackData f).toInducesMetric
 
 /-- Pullback preserves existence of induced metric data. -/
 theorem pullback {Ω Ω' : Type u} {φ : KahlerPotential Ω}
     (h : φ.InducesMetric) (f : Ω' -> Ω) :
     (φ.pullback f).InducesMetric :=
-  h.data.pullback_toInducesMetric f
+  h.pullbackData_toInducesMetric f
 
 end InducesMetric
 
