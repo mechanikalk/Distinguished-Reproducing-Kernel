@@ -292,6 +292,41 @@ real-radius diagonal form. -/
 def DiagonalRadialForm (P : ReproductionProblem) : Prop :=
   Nonempty (DiagonalIntrinsicRadialForm P)
 
+namespace IntrinsicRadialForm
+
+variable {P : ReproductionProblem}
+
+/-- Concrete intrinsic radial data supplies the paper-facing contrast-ball
+package. -/
+theorem toContrastBallForm (F : IntrinsicRadialForm P) : ContrastBallForm P :=
+  ⟨F⟩
+
+end IntrinsicRadialForm
+
+namespace ComplexIntrinsicRadialForm
+
+variable {P : ReproductionProblem}
+
+/-- Concrete complex intrinsic radial data supplies the paper-facing
+complex-contrast package. -/
+theorem toComplexContrastBallForm
+    (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
+  ⟨F⟩
+
+end ComplexIntrinsicRadialForm
+
+namespace DiagonalIntrinsicRadialForm
+
+variable {P : ReproductionProblem}
+
+/-- Concrete diagonal intrinsic-radius data supplies the paper-facing diagonal
+radial package. -/
+theorem toDiagonalRadialForm
+    (F : DiagonalIntrinsicRadialForm P) : DiagonalRadialForm P :=
+  ⟨F⟩
+
+end DiagonalIntrinsicRadialForm
+
 namespace ContrastBallForm
 
 variable {P : ReproductionProblem} (h : ContrastBallForm P)
@@ -333,7 +368,7 @@ end ContrastBallForm
 radial data packages the contrast-ball form. -/
 theorem contrast_ball_form {P : ReproductionProblem}
     (F : IntrinsicRadialForm P) : ContrastBallForm P :=
-  ⟨F⟩
+  F.toContrastBallForm
 
 namespace ComplexContrastBallForm
 
@@ -376,7 +411,7 @@ end ComplexContrastBallForm
 intrinsic radial data packages the contrast-ball form. -/
 theorem complex_contrast_ball_form {P : ReproductionProblem}
     (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
-  ⟨F⟩
+  F.toComplexContrastBallForm
 
 namespace DiagonalRadialForm
 
@@ -419,7 +454,7 @@ end DiagonalRadialForm
 radial data packages the radial form. -/
 theorem diagonal_radial_form {P : ReproductionProblem}
     (F : DiagonalIntrinsicRadialForm P) : DiagonalRadialForm P :=
-  ⟨F⟩
+  F.toDiagonalRadialForm
 
 /-- Closed-form Euclidean Bergman power-law data supplies the off-diagonal
 complex Hermitian-contrast form used by Section 6. -/
