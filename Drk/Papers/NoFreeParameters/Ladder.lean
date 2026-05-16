@@ -1767,6 +1767,59 @@ noncomputable def selection_from_globalRadialWeight
   (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
     globalTopology globalWeight h).canonical
 
+/-- The direct GBR radial-weight final-selection route keeps the global
+power-law package selected by GBR.1. -/
+theorem selection_from_globalRadialWeight_data_globalPowerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
+      globalTopology globalWeight h).globalPowerLaw =
+      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
+  rfl
+
+/-- The direct GBR radial-weight final-selection route keeps the selected
+radial-weight power-law data. -/
+theorem selection_from_globalRadialWeight_data_globalPowerLaw_powerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
+      globalTopology globalWeight h).globalPowerLaw.powerLaw =
+      globalWeight.radialWeight.powerLaw := by
+  rw [selection_from_globalRadialWeight_data_globalPowerLaw]
+  rfl
+
+/-- The direct GBR radial-weight final-selection route exposes the selected
+power-law kernel equality. -/
+theorem selection_from_globalRadialWeight_data_kernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel =
+      (GlobalBergmanRigidity.global_radial_weight_rigidity
+        globalWeight).powerLaw.modelKernel :=
+  (GlobalBergmanRigidity.global_radial_weight_rigidity
+    globalWeight).kernel_eq_powerLaw
+
+/-- The direct GBR radial-weight final-selection route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem selection_from_globalRadialWeight_data_kernel_hermitian
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight) z w
+
 /-- Data-carrying GBR.1 radial-weight proof route to the structured final
 selection data. -/
 noncomputable def selection_from_radialWeightRigidityProofData_data
@@ -1867,6 +1920,86 @@ noncomputable def selection_from_taylorPathGlobalBergmanRigidity
     CanonicallyNormalizedCH2 P :=
   (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
     exteriorAbsorption globalTopology taylorPath h).canonical
+
+/-- The direct GBR Taylor-path final-selection route keeps the global
+power-law package selected by GBR.6. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
+      exteriorAbsorption globalTopology taylorPath h).globalPowerLaw =
+      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
+  rfl
+
+/-- The direct GBR Taylor-path final-selection route keeps the Taylor
+base power-law as the selected global power-law data. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw_powerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
+      exteriorAbsorption globalTopology taylorPath h).globalPowerLaw.powerLaw =
+      taylorPath.expansion.basePowerLaw := by
+  rw [selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw]
+  rfl
+
+/-- The direct GBR Taylor-path final-selection route exposes the kernel
+equality obtained after all Taylor corrections vanish. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_eq_basePowerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = taylorPath.expansion.basePowerLaw.modelKernel :=
+  taylorPath.kernel_eq_basePowerLaw
+
+/-- The direct GBR Taylor-path final-selection route exposes the selected
+global power-law kernel equality. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel =
+      (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity
+        taylorPath).powerLaw.modelKernel :=
+  taylorPath.toGlobalBergmanPowerLaw_kernel_eq_powerLaw
+
+/-- The direct GBR Taylor-path final-selection route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_hermitian
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath) z w
+
+/-- The direct GBR Taylor-path final-selection route keeps the pointwise
+Taylor-correction vanishing theorem. -/
+theorem selection_from_taylorPathGlobalBergmanRigidity_data_correctionAt_eq_zero
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
+    taylorPath.expansion.correctionAt J = 0 :=
+  taylorPath.correctionAt_eq_zero J
 
 /-- Data-carrying GBR Taylor-path proof route to the structured final
 selection data. -/
