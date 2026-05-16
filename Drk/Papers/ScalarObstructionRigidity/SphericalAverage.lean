@@ -917,6 +917,35 @@ noncomputable def toBoundaryLayerCutoffMomentData :
         (∫ z, complexSphereTotalMoment (n := n) z
           ∂complexBoundarySphereMeasure n μ))
 
+/-- The converted cutoff package keeps the separated coordinate moment. -/
+theorem toBoundaryLayerCutoffMomentData_cutoffCoordinateMoment (k : ι) :
+    B.toBoundaryLayerCutoffMomentData.cutoffCoordinateMoment k =
+      B.radialCoefficient k * coordinateAngularMoment B :=
+  rfl
+
+/-- The converted cutoff package keeps the separated total moment. -/
+theorem toBoundaryLayerCutoffMomentData_cutoffTotalMoment (k : ι) :
+    B.toBoundaryLayerCutoffMomentData.cutoffTotalMoment k =
+      B.radialCoefficient k * totalAngularMoment B :=
+  rfl
+
+/-- The converted cutoff package keeps the separated normalizer. -/
+theorem toBoundaryLayerCutoffMomentData_normalizer :
+    B.toBoundaryLayerCutoffMomentData.normalizer = B.normalizer :=
+  rfl
+
+/-- The converted cutoff package keeps the common boundary coefficient. -/
+theorem toBoundaryLayerCutoffMomentData_boundaryCoefficient :
+    B.toBoundaryLayerCutoffMomentData.boundaryCoefficient =
+      B.boundaryCoefficient :=
+  rfl
+
+/-- The converted cutoff package keeps the nonzero boundary coefficient
+witness. -/
+theorem toBoundaryLayerCutoffMomentData_boundaryCoefficient_ne_zero :
+    B.toBoundaryLayerCutoffMomentData.boundaryCoefficient ≠ 0 :=
+  B.boundaryCoefficient_ne_zero
+
 /-- The separated boundary-layer calculation closes the normalized SOR.3 cutoff
 defect. -/
 theorem normalized_cleared_defect_tendsto_zero :
@@ -959,6 +988,42 @@ noncomputable def toSeparatedBoundaryLayerCutoffData {n : Nat}
   boundaryCoefficient_ne_zero := A.boundaryCoefficient_ne_zero
   radial_boundary_tendsto := A.radial_boundary_tendsto
 
+/-- The scalar-asymptotic conversion keeps the radial coefficient. -/
+theorem toSeparatedBoundaryLayerCutoffData_radialCoefficient {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toSeparatedBoundaryLayerCutoffData
+      (n := n) (μ := μ) (D := D) (i := i)).radialCoefficient =
+      A.radialCoefficient :=
+  rfl
+
+/-- The scalar-asymptotic conversion keeps the normalizer. -/
+theorem toSeparatedBoundaryLayerCutoffData_normalizer {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toSeparatedBoundaryLayerCutoffData
+      (n := n) (μ := μ) (D := D) (i := i)).normalizer =
+      A.normalizer :=
+  rfl
+
+/-- The scalar-asymptotic conversion keeps the boundary coefficient. -/
+theorem toSeparatedBoundaryLayerCutoffData_boundaryCoefficient {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toSeparatedBoundaryLayerCutoffData
+      (n := n) (μ := μ) (D := D) (i := i)).boundaryCoefficient =
+      A.boundaryCoefficient :=
+  rfl
+
+/-- The scalar-asymptotic conversion keeps the nonzero boundary coefficient
+witness. -/
+theorem toSeparatedBoundaryLayerCutoffData_boundaryCoefficient_ne_zero {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toSeparatedBoundaryLayerCutoffData
+      (n := n) (μ := μ) (D := D) (i := i)).boundaryCoefficient ≠ 0 :=
+  A.boundaryCoefficient_ne_zero
+
 /-- Use the scalar expansion as the full boundary-layer cutoff moment package
 after the angular/contact data is supplied. -/
 noncomputable def toBoundaryLayerCutoffMomentData {n : Nat}
@@ -967,6 +1032,60 @@ noncomputable def toBoundaryLayerCutoffMomentData {n : Nat}
     BoundaryLayerCutoffMomentData l n μ D i :=
   (A.toSeparatedBoundaryLayerCutoffData
     (n := n) (μ := μ) (D := D) (i := i)).toBoundaryLayerCutoffMomentData
+
+/-- The scalar-asymptotic cutoff package keeps the separated coordinate
+moment formula. -/
+theorem toBoundaryLayerCutoffMomentData_cutoffCoordinateMoment {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} (k : ι) :
+    (A.toBoundaryLayerCutoffMomentData
+      (n := n) (μ := μ) (D := D) (i := i)).cutoffCoordinateMoment k =
+      A.radialCoefficient k *
+        SeparatedBoundaryLayerCutoffData.coordinateAngularMoment
+          (A.toSeparatedBoundaryLayerCutoffData
+            (n := n) (μ := μ) (D := D) (i := i)) :=
+  rfl
+
+/-- The scalar-asymptotic cutoff package keeps the separated total moment
+formula. -/
+theorem toBoundaryLayerCutoffMomentData_cutoffTotalMoment {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} (k : ι) :
+    (A.toBoundaryLayerCutoffMomentData
+      (n := n) (μ := μ) (D := D) (i := i)).cutoffTotalMoment k =
+      A.radialCoefficient k *
+        SeparatedBoundaryLayerCutoffData.totalAngularMoment
+          (A.toSeparatedBoundaryLayerCutoffData
+            (n := n) (μ := μ) (D := D) (i := i)) :=
+  rfl
+
+/-- The scalar-asymptotic cutoff package keeps the scalar normalizer. -/
+theorem toBoundaryLayerCutoffMomentData_normalizer {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toBoundaryLayerCutoffMomentData
+      (n := n) (μ := μ) (D := D) (i := i)).normalizer =
+      A.normalizer :=
+  rfl
+
+/-- The scalar-asymptotic cutoff package keeps the scalar boundary
+coefficient. -/
+theorem toBoundaryLayerCutoffMomentData_boundaryCoefficient {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toBoundaryLayerCutoffMomentData
+      (n := n) (μ := μ) (D := D) (i := i)).boundaryCoefficient =
+      A.boundaryCoefficient :=
+  rfl
+
+/-- The scalar-asymptotic cutoff package keeps the nonzero boundary
+coefficient witness. -/
+theorem toBoundaryLayerCutoffMomentData_boundaryCoefficient_ne_zero {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n} :
+    (A.toBoundaryLayerCutoffMomentData
+      (n := n) (μ := μ) (D := D) (i := i)).boundaryCoefficient ≠ 0 :=
+  A.boundaryCoefficient_ne_zero
 
 /-- The scalar expansion closes the normalized SOR.3 cutoff defect after the
 standard angular/contact average is supplied. -/
