@@ -127,6 +127,71 @@ theorem kernel_eq_profile
 
 end euclideanBergmanPowerLawComplexContrastBallForm
 
+/-- A diagonal intrinsic-radial form for a ball kernel.
+
+This is the real-radius part of the contrast story: on the diagonal the
+closed-form Bergman kernel depends only on the intrinsic radius `‖z‖`. -/
+structure DiagonalRadialBallKernelForm (n : Nat) where
+  kernel :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
+  radius : ComplexEuclideanOpenUnitBall n -> ℝ
+  profile : ℝ -> Complex
+  diagonal_eq_profile :
+    ∀ z, kernel z z = profile (radius z)
+
+namespace DiagonalRadialBallKernelForm
+
+variable {n : Nat} (F : DiagonalRadialBallKernelForm n)
+
+@[simp]
+theorem apply_diag_eq_profile (z : ComplexEuclideanOpenUnitBall n) :
+    F.kernel z z = F.profile (F.radius z) :=
+  F.diagonal_eq_profile z
+
+end DiagonalRadialBallKernelForm
+
+/-- The closed-form Euclidean Bergman power-law kernel as a diagonal
+intrinsic-radius form. -/
+noncomputable def euclideanBergmanPowerLawDiagonalRadialBallForm
+    (n exponent : Nat) : DiagonalRadialBallKernelForm n where
+  kernel :=
+    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+      n exponent
+  radius := intrinsicRadius n
+  profile := fun r => ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^ (-(exponent : Int))
+  diagonal_eq_profile := by
+    intro z
+    simpa [intrinsicRadius] using
+      BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
+        n exponent z
+
+namespace euclideanBergmanPowerLawDiagonalRadialBallForm
+
+@[simp]
+theorem kernel_eq
+    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
+    (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).kernel z w =
+      BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+        n exponent z w :=
+  rfl
+
+@[simp]
+theorem radius_eq
+    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
+    (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).radius z =
+      intrinsicRadius n z :=
+  rfl
+
+theorem diagonal_eq_profile
+    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
+    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
+        n exponent z z =
+      ((1 : Complex) - ((intrinsicRadius n z ^ 2 : ℝ) : Complex)) ^
+        (-(exponent : Int)) :=
+  (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).diagonal_eq_profile z
+
+end euclideanBergmanPowerLawDiagonalRadialBallForm
+
 /-- The intrinsic radial realization of an abstract reproduction problem on a
 Euclidean complex ball. -/
 structure IntrinsicRadialForm (P : ReproductionProblem) where
@@ -183,6 +248,35 @@ theorem kernel_eq_profile (z w : P.Point) :
 
 end ComplexIntrinsicRadialForm
 
+/-- A diagonal intrinsic-radius realization of an abstract reproduction problem
+on a Euclidean complex ball. -/
+structure DiagonalIntrinsicRadialForm (P : ReproductionProblem) where
+  dimension : Nat
+  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
+  ballForm : DiagonalRadialBallKernelForm dimension
+  kernel_eq_ball :
+    ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
+
+namespace DiagonalIntrinsicRadialForm
+
+variable {P : ReproductionProblem} (F : DiagonalIntrinsicRadialForm P)
+
+/-- The abstract kernel agrees with the selected diagonal radial ball-kernel
+model. -/
+theorem kernel_eq_ball_model (z w : P.Point) :
+    P.Kernel z w = F.ballForm.kernel (F.identify z) (F.identify w) :=
+  F.kernel_eq_ball z w
+
+/-- On the diagonal, the abstract kernel is the selected intrinsic-radius
+profile. -/
+theorem kernel_diag_eq_profile (z : P.Point) :
+    P.Kernel z z =
+      F.ballForm.profile (F.ballForm.radius (F.identify z)) := by
+  rw [F.kernel_eq_ball]
+  exact F.ballForm.diagonal_eq_profile (F.identify z)
+
+end DiagonalIntrinsicRadialForm
+
 /-- Proposition 6.1: the problem kernel admits an intrinsic contrast-ball
 form. -/
 def ContrastBallForm (P : ReproductionProblem) : Prop :=
@@ -192,6 +286,11 @@ def ContrastBallForm (P : ReproductionProblem) : Prop :=
 admits a complex Hermitian-contrast ball form. -/
 def ComplexContrastBallForm (P : ReproductionProblem) : Prop :=
   Nonempty (ComplexIntrinsicRadialForm P)
+
+/-- Proposition 6.1 on the diagonal: the problem kernel admits an intrinsic
+real-radius diagonal form. -/
+def DiagonalRadialForm (P : ReproductionProblem) : Prop :=
+  Nonempty (DiagonalIntrinsicRadialForm P)
 
 namespace ContrastBallForm
 
@@ -279,6 +378,49 @@ theorem complex_contrast_ball_form {P : ReproductionProblem}
     (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
   ⟨F⟩
 
+namespace DiagonalRadialForm
+
+variable {P : ReproductionProblem} (h : DiagonalRadialForm P)
+
+/-- Extract diagonal intrinsic radial data from the radial form package. -/
+noncomputable def form : DiagonalIntrinsicRadialForm P :=
+  Classical.choice h
+
+/-- The dimension of the selected diagonal radial ball model. -/
+noncomputable def dimension : Nat :=
+  h.form.dimension
+
+/-- The selected identification of the abstract point space with the Euclidean
+ball model. -/
+noncomputable def identify :
+    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
+  h.form.identify
+
+/-- The selected diagonal radial ball kernel form. -/
+noncomputable def ballForm : DiagonalRadialBallKernelForm h.dimension :=
+  h.form.ballForm
+
+/-- The diagonal radial package rewrites the abstract kernel through the
+selected ball-kernel model. -/
+theorem kernel_eq_ball_model (z w : P.Point) :
+    P.Kernel z w = h.ballForm.kernel (h.identify z) (h.identify w) :=
+  h.form.kernel_eq_ball_model z w
+
+/-- The diagonal radial package rewrites diagonal kernel values through its
+selected intrinsic-radius profile. -/
+theorem kernel_diag_eq_profile (z : P.Point) :
+    P.Kernel z z =
+      h.ballForm.profile (h.ballForm.radius (h.identify z)) :=
+  h.form.kernel_diag_eq_profile z
+
+end DiagonalRadialForm
+
+/-- Proposition 6.1, diagonal intrinsic-radius version: explicit diagonal
+radial data packages the radial form. -/
+theorem diagonal_radial_form {P : ReproductionProblem}
+    (F : DiagonalIntrinsicRadialForm P) : DiagonalRadialForm P :=
+  ⟨F⟩
+
 /-- Closed-form Euclidean Bergman power-law data supplies the off-diagonal
 complex Hermitian-contrast form used by Section 6. -/
 noncomputable def complexIntrinsicRadialForm_of_closedFormEuclideanBall
@@ -303,6 +445,30 @@ theorem complex_contrast_ball_form_of_closedFormEuclideanBall
   complex_contrast_ball_form
     (complexIntrinsicRadialForm_of_closedFormEuclideanBall D)
 
+/-- Closed-form Euclidean Bergman power-law data supplies the diagonal
+intrinsic-radius form used by Section 6. -/
+noncomputable def diagonalIntrinsicRadialForm_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    DiagonalIntrinsicRadialForm P where
+  dimension := D.dimension
+  identify := D.identify
+  ballForm :=
+    euclideanBergmanPowerLawDiagonalRadialBallForm D.dimension D.exponent
+  kernel_eq_ball := by
+    intro z w
+    rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
+    rfl
+
+/-- Closed-form Euclidean Bergman power-law data gives the Section 6 diagonal
+intrinsic-radius form directly. -/
+theorem diagonal_radial_form_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    DiagonalRadialForm P :=
+  diagonal_radial_form
+    (diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D)
+
 /-- The closed-form Euclidean route rewrites the reproduction kernel through
 the Hermitian contrast profile. -/
 theorem closedFormEuclideanBall_kernel_eq_complexContrastProfile
@@ -316,6 +482,21 @@ theorem closedFormEuclideanBall_kernel_eq_complexContrastProfile
         (-(D.exponent : Int)) := by
   rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
   rfl
+
+/-- The closed-form Euclidean route rewrites diagonal reproduction-kernel values
+through the intrinsic-radius profile. -/
+theorem closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius D.dimension (D.identify z) ^ 2 : ℝ) : Complex)) ^
+        (-(D.exponent : Int)) := by
+  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
+  simpa [intrinsicRadius] using
+    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
+      D.dimension D.exponent (D.identify z)
 
 /-- Intrinsic radial divergence data.
 

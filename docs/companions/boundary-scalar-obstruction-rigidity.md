@@ -251,9 +251,11 @@ boundary obstruction to the Bergman/power-law class.
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
 - `complexEuclideanBallHermitian`
 - `complexEuclideanBallHermitian_conj_symm`
+- `complexEuclideanBallHermitian_diag_eq_norm_sq`
 - `complexEuclideanBall_one_sub_diag_ne_zero`
 - `complexEuclideanBallBergmanPowerLawKernel`
 - `complexEuclideanBallBergmanPowerLawKernel_hermitian`
+- `complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius`
 - `complexEuclideanBallBergmanPowerLawKernel_diag_denominator_ne_zero`
 - `complexEuclideanBallBergmanPowerLawKernel_diag_ne_zero`
 - `pulledBackComplexEuclideanBallPowerLawKernel`

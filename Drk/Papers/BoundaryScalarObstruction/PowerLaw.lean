@@ -255,6 +255,15 @@ theorem complexEuclideanBallHermitian_zero_right (n : Nat)
     complexEuclideanBallHermitian n z 0 = 0 := by
   simp [complexEuclideanBallHermitian]
 
+/-- On the diagonal, the Euclidean closed-form ball pairing is the squared
+intrinsic norm. -/
+theorem complexEuclideanBallHermitian_diag_eq_norm_sq (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n z z =
+      ((‖(z : ComplexEuclideanSpace n)‖ ^ 2 : ℝ) : Complex) := by
+  simpa [complexEuclideanBallHermitian] using
+    Upstream.complexEuclideanBallHermitian_diag_eq_norm_sq n z
+
 /-- The Euclidean closed-form diagonal denominator is nonzero on the open ball. -/
 theorem complexEuclideanBall_one_sub_diag_ne_zero (n : Nat)
     (z : ComplexEuclideanOpenUnitBall n) :
@@ -275,6 +284,16 @@ theorem complexEuclideanBallBergmanPowerLawKernel_diag_eq
       ((1 : Complex) - complexEuclideanBallHermitian n z z) ^
         (-(exponent : Int)) :=
   rfl
+
+/-- Diagonal closed form in the intrinsic Euclidean radius. -/
+theorem complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
+    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallBergmanPowerLawKernel n exponent z z =
+      ((1 : Complex) -
+          ((‖(z : ComplexEuclideanSpace n)‖ ^ 2 : ℝ) : Complex)) ^
+        (-(exponent : Int)) := by
+  unfold complexEuclideanBallBergmanPowerLawKernel
+  rw [complexEuclideanBallHermitian_diag_eq_norm_sq]
 
 /-- The Euclidean closed-form power-law kernel is normalized on the left at the
 ball center. -/

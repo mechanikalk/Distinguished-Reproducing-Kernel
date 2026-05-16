@@ -298,6 +298,14 @@ theorem complexEuclideanBallHermitian_diag_re (n : Nat)
     (inner_self_eq_norm_sq (𝕜 := Complex)
       (x := (z : ComplexEuclideanSpace n)))
 
+/-- The diagonal Euclidean Hermitian pairing is the squared norm, coerced to
+the complex scalar field. -/
+theorem complexEuclideanBallHermitian_diag_eq_norm_sq (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n z z =
+      ((‖(z : ComplexEuclideanSpace n)‖ ^ 2 : ℝ) : Complex) := by
+  simp [complexEuclideanBallHermitian, inner_self_eq_norm_sq_to_K]
+
 /-- Points in the Euclidean open unit ball have Hermitian diagonal strictly
 less than one. -/
 theorem complexEuclideanBallHermitian_diag_re_lt_one (n : Nat)
