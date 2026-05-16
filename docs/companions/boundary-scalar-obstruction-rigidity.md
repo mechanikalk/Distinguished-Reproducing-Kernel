@@ -289,6 +289,11 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryRigidityProofData.toBoundaryBergmanPowerLawClass`
 - `boundary_rigidity_proof_data`
 - `boundary_rigidity_proof_data_inputs`
+- `boundary_rigidity_proof_data_deformationConstant`
+- `boundary_rigidity_proof_data_boundaryModel`
+- `boundary_rigidity_proof_data_boundaryModel_kernel_eq_powerLaw`
+- `boundary_rigidity_proof_data_rejectsHolomorphicBoundaryDeformation`
+- `boundary_rigidity_proof_data_toBoundaryBergmanPowerLawClass`
 - `BoundaryBergmanPowerLawClass`
 - `BoundaryBergmanPowerLawClass.model`
 - `BoundaryBergmanPowerLawClass.exponent_ne_zero`

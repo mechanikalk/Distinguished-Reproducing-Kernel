@@ -1148,6 +1148,51 @@ theorem toBoundaryBergmanPowerLawClass
 
 end BoundaryRigidityProofData
 
+/-- The constructed BSO proof package retains the deformation-constant theorem
+produced by BSO.5. -/
+@[simp]
+theorem boundary_rigidity_proof_data_deformationConstant
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_rigidity_proof_data h).deformationConstant =
+      boundary_scalar_obstruction_rigidity h :=
+  rfl
+
+/-- The constructed BSO proof package retains the selected boundary Bergman
+power-law model. -/
+@[simp]
+theorem boundary_rigidity_proof_data_boundaryModel
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_rigidity_proof_data h).boundaryModel =
+      boundary_selection_of_bergman_model h :=
+  rfl
+
+/-- The constructed BSO proof package exposes the selected boundary-model
+kernel equality. -/
+theorem boundary_rigidity_proof_data_boundaryModel_kernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    P.Kernel =
+      (boundary_rigidity_proof_data h).boundaryModel.powerLaw.modelKernel :=
+  (boundary_rigidity_proof_data h).boundaryModel_kernel_eq_powerLaw
+
+/-- The constructed BSO proof package rejects holomorphic nonconstant boundary
+deformations directly. -/
+theorem boundary_rigidity_proof_data_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P)
+    (H : HolomorphicBoundaryDeformation.{u, v} P) : False :=
+  (boundary_rigidity_proof_data h).rejectsHolomorphicBoundaryDeformation H
+
+/-- The constructed BSO proof package projects directly to the boundary
+Bergman power-law class. -/
+theorem boundary_rigidity_proof_data_toBoundaryBergmanPowerLawClass
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    BoundaryBergmanPowerLawClass.{u, v} P :=
+  (boundary_rigidity_proof_data h).toBoundaryBergmanPowerLawClass
+
 /-- The new boundary-selected power-law package still exposes the older
 contact-residue-plus-constant-deformation interface. -/
 theorem boundary_selection_old_interface {P : ReproductionProblem}
