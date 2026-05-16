@@ -193,4 +193,116 @@ theorem BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_coeffic
   A.boundaryCoefficient_ne_zero
 
 end ScalarObstructionRigidity
+
+namespace BoundaryScalarObstruction
+
+variable {ι : Type v} {l : Filter ι}
+
+/-- Companion-owned bridge from SOR scalar boundary-layer asymptotics to the
+BSO scalar contact-residue package.
+
+The asymptotic supplies the nonzero scalar boundary coefficient; the selected
+standard contact-volume data supplies the geometric normalization.  Keeping
+both inputs in one object gives FPL Section 5 a single companion-paper output
+to import instead of rebuilding the conversion locally. -/
+structure BoundaryLayerContactResidueData
+    (P : ReproductionProblem) (l : Filter ι) where
+  asymptotic : ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData l
+  standardContactVolume : StandardContactVolumeData P
+
+namespace BoundaryLayerContactResidueData
+
+variable {P : ReproductionProblem} (D : BoundaryLayerContactResidueData P l)
+
+/-- The contact-volume normalization determined by the scalar boundary-layer
+coefficient. -/
+noncomputable def contactVolume :
+    BoundaryContactVolumeNormalization P :=
+  D.asymptotic.toBoundaryContactVolumeNormalization
+    P D.standardContactVolume
+
+/-- The scalar contact residue determined by the same boundary-layer
+coefficient and standard contact-volume normalization. -/
+noncomputable def contactResidue :
+    BoundaryContactResidue.{0, 0} P :=
+  D.asymptotic.toScalarBoundaryContactResidue
+    P D.standardContactVolume
+
+/-- The companion bridge keeps the SOR boundary coefficient as the
+contact-volume coefficient. -/
+theorem contactVolume_coefficient :
+    D.contactVolume.coefficient = D.asymptotic.boundaryCoefficient :=
+  rfl
+
+/-- The contact-volume normalization contains the supplied standard
+contact-volume data. -/
+theorem contactVolume_standardContactVolume :
+    D.contactVolume.standardContactVolume = D.standardContactVolume :=
+  rfl
+
+/-- The contact-volume normalization is standard. -/
+theorem contactVolume_isStandard :
+    D.contactVolume.IsStandard :=
+  D.asymptotic.toBoundaryContactVolumeNormalization_isStandard
+    P D.standardContactVolume
+
+/-- The contact-volume coefficient is nonzero because the scalar
+boundary-layer coefficient is nonzero. -/
+theorem contactVolume_coefficient_ne_zero :
+    D.contactVolume.coefficient ≠ 0 :=
+  D.asymptotic.toBoundaryContactVolumeNormalization_coefficient_ne_zero
+    P D.standardContactVolume
+
+/-- The produced scalar contact residue uses the same contact-volume
+normalization. -/
+theorem contactResidue_contactVolume :
+    D.contactResidue.contactVolume = D.contactVolume :=
+  rfl
+
+/-- The produced contact residue is scalar: no angular dependence survives this
+boundary-layer channel. -/
+theorem contactResidue_isScalar :
+    D.contactResidue.IsScalar :=
+  D.asymptotic.toScalarBoundaryContactResidue_isScalar
+    P D.standardContactVolume
+
+/-- The produced scalar contact residue has standard contact-volume data. -/
+theorem contactResidue_isStandard :
+    D.contactResidue.HasStandardContactVolume :=
+  D.asymptotic.toScalarBoundaryContactResidue_isStandard
+    P D.standardContactVolume
+
+/-- The produced scalar contact residue records the same boundary coefficient
+as the scalar asymptotic data. -/
+theorem contactResidue_coefficient :
+    D.contactResidue.contactVolume.coefficient =
+      D.asymptotic.boundaryCoefficient :=
+  D.asymptotic.toScalarBoundaryContactResidue_coefficient
+    P D.standardContactVolume
+
+/-- The produced scalar contact residue has nonzero contact-volume
+coefficient. -/
+theorem contactResidue_coefficient_ne_zero :
+    D.contactResidue.contactVolume.coefficient ≠ 0 :=
+  D.asymptotic.toScalarBoundaryContactResidue_coefficient_ne_zero
+    P D.standardContactVolume
+
+/-- The produced scalar contact residue carries no non-radial angular witness. -/
+theorem contactResidue_noNonRadialWitness :
+    ¬ D.contactResidue.HasNonRadialWitness := by
+  intro h
+  exact D.contactResidue.not_scalar_of_witness h D.contactResidue_isScalar
+
+/-- The standard contact-volume data can be read back from the produced contact
+residue. -/
+theorem contactResidue_standardContactVolume :
+    D.contactResidue.contactVolume.standardContactVolume =
+      D.standardContactVolume := by
+  rw [D.contactResidue_contactVolume]
+  exact D.contactVolume_standardContactVolume
+
+end BoundaryLayerContactResidueData
+
+end BoundaryScalarObstruction
+
 end Drk

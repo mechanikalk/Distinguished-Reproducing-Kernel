@@ -33,18 +33,47 @@ namespace ContactResidueData
 variable {P : ReproductionProblem} {l : Filter ι}
     (D : ContactResidueData P l)
 
+/-- The companion-owned BSO/SOR bridge package underlying FPL Section 5. -/
+noncomputable def boundaryLayerContactResidueData :
+    BoundaryScalarObstruction.BoundaryLayerContactResidueData P l where
+  asymptotic := D.scalar.asymptotic
+  standardContactVolume := D.standardContactVolume
+
+/-- The retained companion bridge keeps the scalar asymptotic from FPL
+Section 4. -/
+theorem boundaryLayerContactResidueData_asymptotic :
+    D.boundaryLayerContactResidueData.asymptotic = D.scalar.asymptotic :=
+  rfl
+
+/-- The retained companion bridge keeps the selected standard contact-volume
+data. -/
+theorem boundaryLayerContactResidueData_standardContactVolume :
+    D.boundaryLayerContactResidueData.standardContactVolume =
+      D.standardContactVolume :=
+  rfl
+
 /-- The contact-volume normalization determined by the scalar boundary-layer
 coefficient. -/
 noncomputable def contactVolume :
     BoundaryScalarObstruction.BoundaryContactVolumeNormalization P :=
-  D.scalar.asymptotic.toBoundaryContactVolumeNormalization
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactVolume
 
 /-- The scalar boundary/contact residue determined by the same coefficient. -/
 noncomputable def contactResidue :
     BoundaryScalarObstruction.BoundaryContactResidue.{0, 0} P :=
-  D.scalar.asymptotic.toScalarBoundaryContactResidue
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactResidue
+
+/-- The FPL contact-volume normalization is exactly the companion bridge's
+contact-volume normalization. -/
+theorem contactVolume_eq_boundaryLayerContactResidueData :
+    D.contactVolume = D.boundaryLayerContactResidueData.contactVolume :=
+  rfl
+
+/-- The FPL contact residue is exactly the companion bridge's scalar contact
+residue. -/
+theorem contactResidue_eq_boundaryLayerContactResidueData :
+    D.contactResidue = D.boundaryLayerContactResidueData.contactResidue :=
+  rfl
 
 /-- FPL 5.1: the boundary/contact integral has the same coefficient as the
 scalar boundary-layer residue. -/
@@ -61,14 +90,13 @@ theorem standardContactVolume_totalVolume_ne_zero :
 volume data. -/
 theorem contactVolume_standardContactVolume :
     D.contactVolume.standardContactVolume = D.standardContactVolume :=
-  rfl
+  D.boundaryLayerContactResidueData.contactVolume_standardContactVolume
 
 /-- The contact-volume normalization produced from the scalar residue is
 standard. -/
 theorem contactVolume_isStandard :
     D.contactVolume.IsStandard :=
-  D.scalar.asymptotic.toBoundaryContactVolumeNormalization_isStandard
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactVolume_isStandard
 
 /-- The residue package uses exactly the contact-volume normalization produced
 from the scalar asymptotic. -/
@@ -87,15 +115,13 @@ theorem contactResidue_coefficient_eq_boundaryResidue :
 volume. -/
 theorem residue_as_boundary_contact_volume :
     D.contactResidue.HasStandardContactVolume :=
-  D.scalar.asymptotic.toScalarBoundaryContactResidue_isStandard
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactResidue_isStandard
 
 /-- The contact residue produced by the scalar boundary-layer data is scalar:
 no angular dependence survives this residue channel. -/
 theorem contactResidue_isScalar :
     D.contactResidue.IsScalar :=
-  D.scalar.asymptotic.toScalarBoundaryContactResidue_isScalar
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactResidue_isScalar
 
 /-- The produced scalar contact residue carries no non-radial angular witness. -/
 theorem contactResidue_noNonRadialWitness :
@@ -114,8 +140,7 @@ theorem contactResidue_standardContactVolume :
 nonzero. -/
 theorem contactVolume_coefficient_ne_zero :
     D.contactVolume.coefficient ≠ 0 :=
-  D.scalar.asymptotic.toBoundaryContactVolumeNormalization_coefficient_ne_zero
-    P D.standardContactVolume
+  D.boundaryLayerContactResidueData.contactVolume_coefficient_ne_zero
 
 /-- The produced contact residue has nonzero leading coefficient. -/
 theorem contactResidue_coefficient_ne_zero :

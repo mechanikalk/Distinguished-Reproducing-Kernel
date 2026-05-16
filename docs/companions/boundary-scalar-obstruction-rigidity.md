@@ -68,6 +68,9 @@ boundary obstruction to the Bergman/power-law class.
 - Scalar boundary-layer asymptotic data from SOR now produces a scalar
   contact-volume normalization and one-point contact residue through
   `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue`.
+  BSO also owns the combined `BoundaryLayerContactResidueData` package, so FPL
+  Section 5 can import the scalar residue, standard contact-volume witness,
+  scalarity, standardness, and nonzero coefficient as one companion output.
 
 ## Export Candidates
 
@@ -226,6 +229,20 @@ boundary obstruction to the Bergman/power-law class.
 - `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_coefficient`
 - `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_isStandard`
 - `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_coefficient_ne_zero`
+- `BoundaryLayerContactResidueData`
+- `BoundaryLayerContactResidueData.contactVolume`
+- `BoundaryLayerContactResidueData.contactVolume_coefficient`
+- `BoundaryLayerContactResidueData.contactVolume_standardContactVolume`
+- `BoundaryLayerContactResidueData.contactVolume_isStandard`
+- `BoundaryLayerContactResidueData.contactVolume_coefficient_ne_zero`
+- `BoundaryLayerContactResidueData.contactResidue`
+- `BoundaryLayerContactResidueData.contactResidue_contactVolume`
+- `BoundaryLayerContactResidueData.contactResidue_isScalar`
+- `BoundaryLayerContactResidueData.contactResidue_isStandard`
+- `BoundaryLayerContactResidueData.contactResidue_coefficient`
+- `BoundaryLayerContactResidueData.contactResidue_coefficient_ne_zero`
+- `BoundaryLayerContactResidueData.contactResidue_noNonRadialWitness`
+- `BoundaryLayerContactResidueData.contactResidue_standardContactVolume`
 - `radial_factor_preserves_scalar_contact`
 - `nonradial_factor_spoils_pure_scalarity`
 - `BoundaryDeformationFactorConstant`
