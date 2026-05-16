@@ -1112,6 +1112,95 @@ noncomputable def selection_from_ladder
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
 
+/-- Data-preserving final-selection route from a concrete hyperbolic Bergman
+package.  This avoids first hiding the BSO-selected boundary model behind the
+proposition-only selection-hypothesis wrapper. -/
+noncomputable def selection_from_ladder_data_of_hyperbolicBergmanData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data L
+    (selection_hypotheses_of_hyperbolicBergmanData hExact hScalar
+      hyperbolicData)
+
+/-- The data-preserving final-selection route retains the supplied hyperbolic
+Bergman data in its ladder-level Section 8.6 package. -/
+theorem
+    selection_from_ladder_data_of_hyperbolicBergmanData_section8_hyperbolicBergman
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    ((selection_from_ladder_data_of_hyperbolicBergmanData L hExact hScalar
+      hyperbolicData).singleChannelExteriorAbsorptionData
+        hyperbolicData).hyperbolicBergman = hyperbolicData :=
+  rfl
+
+/-- The data-preserving final-selection route exposes the supplied
+boundary-power-law kernel equality through the ladder-level Section 8.6
+package. -/
+theorem
+    selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (_hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    P.Kernel = hyperbolicData.boundaryPowerLawModel.powerLaw.modelKernel :=
+  hyperbolicData.boundaryKernel_eq_powerLaw
+
+/-- Paper-facing canonical `CH²` normalization from concrete hyperbolic
+Bergman data. -/
+noncomputable def selection_from_ladder_of_hyperbolicBergmanData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_hyperbolicBergmanData L hExact hScalar
+    hyperbolicData).canonical
+
+/-- Final-selection route directly from BSO boundary rigidity and SOR local
+rigidity data. -/
+noncomputable def selection_from_ladder_data_of_boundary_rigidity
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hyperbolicBergmanData L hExact
+    hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
+
+/-- The BSO/SOR final-selection route exposes the boundary-rigidity
+power-law kernel equality through the ladder-level Section 8.6 package. -/
+theorem selection_from_ladder_data_of_boundary_rigidity_boundaryKernel_eq_powerLaw
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel =
+      (hyperbolic_bergman_class_data_of_boundary_rigidity
+        hBoundary hLocal).boundaryPowerLawModel.powerLaw.modelKernel :=
+  selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
+    L hExact hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
+
+/-- Paper-facing canonical `CH²` normalization directly from BSO boundary
+rigidity and SOR local rigidity data. -/
+noncomputable def selection_from_ladder_of_boundary_rigidity
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_boundary_rigidity L hExact hBoundary
+    hLocal).canonical
+
 /-- GBR radial-weight route to the structured final selection data. -/
 noncomputable def selection_from_globalRadialWeight_data
     (channelSelection : ChannelSelection P)

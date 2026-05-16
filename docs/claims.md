@@ -68,3 +68,10 @@ imported companion-paper outputs and structured FPL data.
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass`,
   and
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_complexDimension_eq_two`.
+- FPL Section 13.1 now has direct data-preserving final-selection constructors
+  from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
+  route:
+  `selection_from_ladder_data_of_hyperbolicBergmanData`,
+  `selection_from_ladder_of_hyperbolicBergmanData`,
+  `selection_from_ladder_data_of_boundary_rigidity`, and
+  `selection_from_ladder_of_boundary_rigidity`.
