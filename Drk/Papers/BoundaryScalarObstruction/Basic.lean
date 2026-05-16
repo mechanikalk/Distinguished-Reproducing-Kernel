@@ -978,6 +978,24 @@ def contactResidue (D : BoundaryRigidityProofData.{u, v} P) :
     BoundaryContactResidue.{u, v} P :=
   D.inputs.contactResidue
 
+/-- The retained contact residue has the standard contact-volume witness
+supplied to the BSO inputs. -/
+theorem contactResidue_standard :
+    D.contactResidue.HasStandardContactVolume :=
+  D.inputs.contactResidue_standard
+
+/-- The retained contact residue exposes its stored standard contact-volume
+data directly. -/
+def contactResidue_standardContactVolumeData :
+    StandardContactVolumeData P :=
+  D.contactResidue.storedStandardContactVolumeData
+
+/-- The retained contact residue's standard contact-volume data has nonzero
+total volume. -/
+theorem contactResidue_standardContactVolumeData_totalVolume_ne_zero :
+    D.contactResidue_standardContactVolumeData.totalVolume ≠ 0 :=
+  D.contactResidue.storedStandardContactVolumeData_totalVolume_ne_zero
+
 /-- The package retains the boundary factorization input. -/
 def factorization (D : BoundaryRigidityProofData.{u, v} P) :
     BoundaryFactorizationData.{u, v} P :=
@@ -996,6 +1014,34 @@ theorem boundaryModel_contactResidue :
     D.boundaryModel.standardContactResidue = D.inputs.contactResidue := by
   rw [D.boundaryModel_eq]
   rfl
+
+/-- The selected boundary model keeps the standard contact-volume witness from
+the BSO inputs. -/
+theorem boundaryModel_contactResidue_standard :
+    D.boundaryModel.standardContactResidue.HasStandardContactVolume := by
+  rw [D.boundaryModel_contactResidue]
+  exact D.inputs.contactResidue_standard
+
+/-- The selected boundary model exposes the same stored standard contact-volume
+data as the retained contact-residue input. -/
+theorem boundaryModel_standardContactResidue_standardContactVolumeData :
+    D.boundaryModel.standardContactResidue.storedStandardContactVolumeData =
+      D.contactResidue_standardContactVolumeData := by
+  rw [D.boundaryModel_contactResidue]
+  rfl
+
+/-- The selected boundary model's standard contact-volume data has nonzero
+total volume. -/
+theorem boundaryModel_standardContactResidue_standardContactVolumeData_totalVolume_ne_zero :
+    D.boundaryModel.standardContactResidue.storedStandardContactVolumeData.totalVolume ≠ 0 := by
+  rw [D.boundaryModel_standardContactResidue_standardContactVolumeData]
+  exact D.contactResidue_standardContactVolumeData_totalVolume_ne_zero
+
+/-- The selected boundary model keeps the deformation-constant theorem produced
+by BSO.5. -/
+theorem boundaryModel_deformationConstant :
+    D.boundaryModel.deformationConstant = D.deformationConstant := by
+  rw [D.boundaryModel_eq, D.deformationConstant_eq]
 
 /-- The selected boundary model has the expected power-law kernel equality. -/
 theorem boundaryModel_kernel_eq_powerLaw :

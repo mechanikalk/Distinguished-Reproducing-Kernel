@@ -244,9 +244,16 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryRigidityProofData`
 - `BoundaryRigidityProofData.scalarBoundary`
 - `BoundaryRigidityProofData.contactResidue`
+- `BoundaryRigidityProofData.contactResidue_standard`
+- `BoundaryRigidityProofData.contactResidue_standardContactVolumeData`
+- `BoundaryRigidityProofData.contactResidue_standardContactVolumeData_totalVolume_ne_zero`
 - `BoundaryRigidityProofData.factorization`
 - `BoundaryRigidityProofData.boundaryModel_powerLaw`
 - `BoundaryRigidityProofData.boundaryModel_contactResidue`
+- `BoundaryRigidityProofData.boundaryModel_contactResidue_standard`
+- `BoundaryRigidityProofData.boundaryModel_standardContactResidue_standardContactVolumeData`
+- `BoundaryRigidityProofData.boundaryModel_standardContactResidue_standardContactVolumeData_totalVolume_ne_zero`
+- `BoundaryRigidityProofData.boundaryModel_deformationConstant`
 - `BoundaryRigidityProofData.boundaryModel_kernel_eq_powerLaw`
 - `BoundaryRigidityProofData.rejectsNonRadialBoundaryDeformation`
 - `BoundaryRigidityProofData.rejectsHolomorphicBoundaryDeformation`
