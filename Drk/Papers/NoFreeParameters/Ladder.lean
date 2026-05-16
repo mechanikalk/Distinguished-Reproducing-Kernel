@@ -223,14 +223,15 @@ theorem simplyConnectedSpace :
       D.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   D.globalIdentification.simplyConnectedSpace
 
-/-- The normalized ball coordinate map retained by the ladder. -/
+/-- The normalized Euclidean-ball coordinate map retained by the ladder. -/
 noncomputable def normalizedBallMap :
-    P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   D.globalIdentification.normalizedBallMap
 
-/-- The inverse normalized ball coordinate map retained by the ladder. -/
+/-- The inverse normalized Euclidean-ball coordinate map retained by the
+ladder. -/
 noncomputable def normalizedBallInverse :
-    Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
   GlobalCH2IdentificationData.normalizedBallInverse D.globalIdentification
 
 /-- The retained normalized ball coordinate map has its recorded left inverse. -/
@@ -250,14 +251,14 @@ theorem normalizedBallMap_bijective :
 
 /-- The retained normalized ball coordinate map is continuous. -/
 theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       D.globalIdentification.globalTopology.normalizedBallModel.pointTopology
       inferInstance D.normalizedBallMap :=
   D.globalIdentification.normalizedBallMap_continuous
 
 /-- The retained inverse normalized ball coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance
       D.globalIdentification.globalTopology.normalizedBallModel.pointTopology
       D.normalizedBallInverse :=

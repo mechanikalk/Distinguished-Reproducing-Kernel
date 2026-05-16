@@ -34,7 +34,7 @@ final complex-hyperbolic identification.
   claims 12.1-12.3.  These are no longer bare propositions: completeness is a
   `CompleteSpace` witness, simple connectedness is mathlib's
   `SimplyConnectedSpace`, and ball identification is a concrete homeomorphism
-  to `ComplexOpenUnitBall 2`.
+  to the norm-compatible `ComplexEuclideanOpenUnitBall 2`.
 - `RadialWeightPowerLawIdentity` closes the formal part of GBR.1: it records a
   radius, the actual radial weight, a radial profile, the selected power-law
   profile, the pointwise equality between those profiles, and the reconstruction

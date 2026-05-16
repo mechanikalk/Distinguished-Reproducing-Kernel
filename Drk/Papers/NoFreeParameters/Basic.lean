@@ -337,15 +337,17 @@ theorem simplyConnectedSpace :
 theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
   G.globalTopology.normalizedDomainIsBall_holds
 
-/-- FPL 12.2, concrete-map form: the normalized global ball coordinate map. -/
-noncomputable def normalizedBallMap : P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+/-- FPL 12.2, concrete-map form: the normalized global Euclidean-ball
+coordinate map. -/
+noncomputable def normalizedBallMap :
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   G.globalTopology.normalizedBallMap
 
-/-- FPL 12.2, concrete-map form: the inverse normalized global ball coordinate
-map. -/
+/-- FPL 12.2, concrete-map form: the inverse normalized global Euclidean-ball
+coordinate map. -/
 noncomputable def normalizedBallInverse
     (G : GlobalCH2IdentificationData.{u, v} P) :
-    Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
   GlobalBergmanRigidity.GlobalCH2TopologyData.normalizedBallInverse
     G.globalTopology
 
@@ -371,7 +373,7 @@ theorem normalizedBallMap_bijective :
 /-- FPL 12.2, concrete-map form: the normalized ball coordinate map is
 continuous. -/
 theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       G.globalTopology.normalizedBallModel.pointTopology inferInstance
       G.normalizedBallMap :=
   G.globalTopology.normalizedBallMap_continuous
@@ -379,7 +381,7 @@ theorem normalizedBallMap_continuous :
 /-- FPL 12.2, concrete-map form: the inverse normalized ball coordinate map is
 continuous. -/
 theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance G.globalTopology.normalizedBallModel.pointTopology
       (GlobalCH2IdentificationData.normalizedBallInverse G) :=
   G.globalTopology.normalizedBallInverse_continuous
@@ -462,16 +464,16 @@ theorem simplyConnectedSpace :
       C.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   C.globalIdentification.simplyConnectedSpace
 
-/-- The canonical normalized ball coordinate map. -/
+/-- The canonical normalized Euclidean-ball coordinate map. -/
 noncomputable def normalizedBallMap
     (C : CanonicalCH2NormalizationData.{u, v} P) :
-    P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   C.globalIdentification.normalizedBallMap
 
-/-- The inverse canonical normalized ball coordinate map. -/
+/-- The inverse canonical normalized Euclidean-ball coordinate map. -/
 noncomputable def normalizedBallInverse
     (C : CanonicalCH2NormalizationData.{u, v} P) :
-    Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
   GlobalCH2IdentificationData.normalizedBallInverse C.globalIdentification
 
 /-- The canonical normalized ball coordinate map has the recorded inverse on the
@@ -497,14 +499,14 @@ theorem normalizedBallMap_bijective :
 
 /-- The canonical normalized ball coordinate map is continuous. -/
 theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
       inferInstance (CanonicalCH2NormalizationData.normalizedBallMap C) :=
   C.globalIdentification.normalizedBallMap_continuous
 
 /-- The inverse canonical normalized ball coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance
       C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
       (CanonicalCH2NormalizationData.normalizedBallInverse C) :=

@@ -57,12 +57,12 @@ structure SimplyConnectedGlobalModel (P : ReproductionProblem) where
 /-- Ball-model data for the normalized global domain.
 
 The normalized-domain conclusion is represented by a concrete homeomorphism
-from the problem point space to the upstream complex open unit ball in
-dimension two. -/
+from the problem point space to the upstream Euclidean complex open unit ball
+in dimension two. -/
 structure NormalizedBallModel (P : ReproductionProblem) where
   pointTopology : TopologicalSpace P.Point
   normalizedBallHomeomorph :
-    @Homeomorph P.Point (Upstream.ComplexOpenUnitBall 2) pointTopology inferInstance
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2) pointTopology inferInstance
 
 /-- The global model is complete in the mathlib `CompleteSpace` sense. -/
 def GlobalComplete (P : ReproductionProblem) : Prop :=
@@ -73,7 +73,8 @@ sense. -/
 def GlobalSimplyConnected (P : ReproductionProblem) : Prop :=
   Nonempty (SimplyConnectedGlobalModel P)
 
-/-- The normalized global domain is the complex unit ball in dimension two. -/
+/-- The normalized global domain is the Euclidean complex unit ball in
+dimension two. -/
 def NormalizedDomainIsBall (P : ReproductionProblem) : Prop :=
   Nonempty (NormalizedBallModel P)
 
@@ -102,13 +103,15 @@ namespace NormalizedBallModel
 
 variable {P : ReproductionProblem} (M : NormalizedBallModel P)
 
-/-- The normalized coordinate map into the complex ball. -/
-noncomputable def normalizedBallMap : P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+/-- The normalized coordinate map into the Euclidean complex ball. -/
+noncomputable def normalizedBallMap :
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   M.normalizedBallHomeomorph
 
-/-- The inverse normalized coordinate map from the complex ball. -/
+/-- The inverse normalized coordinate map from the Euclidean complex ball. -/
 noncomputable def normalizedBallInverse
-    (M : NormalizedBallModel P) : Upstream.ComplexOpenUnitBall 2 -> P.Point := by
+    (M : NormalizedBallModel P) :
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point := by
   letI := M.pointTopology
   exact M.normalizedBallHomeomorph.invFun
 
@@ -136,14 +139,14 @@ theorem normalizedBallMap_bijective :
 
 /-- The normalized ball coordinate map is continuous in the supplied topology. -/
 theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       M.pointTopology inferInstance M.normalizedBallMap := by
   letI := M.pointTopology
   exact M.normalizedBallHomeomorph.continuous_toFun
 
 /-- The inverse normalized ball coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance M.pointTopology (NormalizedBallModel.normalizedBallInverse M) := by
   letI := M.pointTopology
   simpa [normalizedBallInverse] using
@@ -193,12 +196,14 @@ noncomputable def model
 
 /-- The normalized coordinate map from the extracted ball model. -/
 noncomputable def normalizedBallMap
-    (h : NormalizedDomainIsBall P) : P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+    (h : NormalizedDomainIsBall P) :
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   (h.model).normalizedBallMap
 
 /-- The inverse normalized coordinate map from the extracted ball model. -/
 noncomputable def normalizedBallInverse
-    (h : NormalizedDomainIsBall P) : Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+    (h : NormalizedDomainIsBall P) :
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
   NormalizedBallModel.normalizedBallInverse h.model
 
 /-- The extracted normalized ball coordinate map has its inverse on the left. -/
@@ -224,14 +229,14 @@ theorem normalizedBallMap_bijective
 /-- The extracted normalized ball coordinate map is continuous. -/
 theorem normalizedBallMap_continuous
     (h : NormalizedDomainIsBall P) :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       (h.model).pointTopology inferInstance h.normalizedBallMap :=
   (h.model).normalizedBallMap_continuous
 
 /-- The extracted inverse normalized ball coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous
     (h : NormalizedDomainIsBall P) :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance (h.model).pointTopology
       (NormalizedDomainIsBall.normalizedBallInverse h) :=
   NormalizedBallModel.normalizedBallInverse_continuous h.model
@@ -290,13 +295,16 @@ theorem simplyConnectedSpace :
     @SimplyConnectedSpace P.Point T.simplyConnectedModel.pointTopology :=
   T.simplyConnectedModel.simplyConnectedSpace_holds
 
-/-- The normalized coordinate map from the global model to the complex ball. -/
-noncomputable def normalizedBallMap : P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+/-- The normalized coordinate map from the global model to the Euclidean
+complex ball. -/
+noncomputable def normalizedBallMap :
+    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   T.normalizedBallModel.normalizedBallMap
 
-/-- The inverse normalized coordinate map from the complex ball. -/
+/-- The inverse normalized coordinate map from the Euclidean complex ball. -/
 noncomputable def normalizedBallInverse
-    (T : GlobalCH2TopologyData P) : Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+    (T : GlobalCH2TopologyData P) :
+    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
   NormalizedBallModel.normalizedBallInverse T.normalizedBallModel
 
 /-- The normalized coordinate map has the recorded inverse on the left. -/
@@ -318,13 +326,13 @@ theorem normalizedBallMap_bijective :
 
 /-- The normalized coordinate map is continuous in the supplied topology. -/
 theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
       T.normalizedBallModel.pointTopology inferInstance T.normalizedBallMap :=
   T.normalizedBallModel.normalizedBallMap_continuous
 
 /-- The inverse normalized coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
       inferInstance T.normalizedBallModel.pointTopology
       (GlobalCH2TopologyData.normalizedBallInverse T) :=
   NormalizedBallModel.normalizedBallInverse_continuous T.normalizedBallModel
