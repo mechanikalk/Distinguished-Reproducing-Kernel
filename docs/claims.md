@@ -63,11 +63,29 @@ imported companion-paper outputs and structured FPL data.
   route at the final ladder layer via
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData`,
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_selectedChannel_exact`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_formChannel_eq_selectedChannel`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_formAbsorberChannel_eq_selectedChannel`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_formBoundaryContactDegree_eq_one`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_absorberBoundaryContactDegree_eq_one`,
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toSingleChannelExteriorAbsorption`,
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toSingleNormalizationChannel`,
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass`,
   and
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_complexDimension_eq_two`.
+- The Section 8 exterior-absorption package now exposes its channel/form
+  compatibility and one-dimensional boundary/contact witnesses directly through
+  `SingleChannelExteriorAbsorptionData.form_channel_eq_selectedChannel`,
+  `SingleChannelExteriorAbsorptionData.form_absorberChannel_eq_selectedChannel`,
+  `SingleChannelExteriorAbsorptionData.formBoundaryContactDegree_eq_one`,
+  `SingleChannelExteriorAbsorptionData.absorberBoundaryContactDegree_eq_one`,
+  `ExteriorAbsorptionData.formBoundaryContactDegree_eq_one`, and
+  `ExteriorAbsorptionData.absorberBoundaryContactDegree_eq_one`, with final
+  ladder projections
+  `SelectionFromLadderData.exteriorAbsorptionFormChannel_eq_selectedChannel`,
+  `SelectionFromLadderData.exteriorAbsorptionAbsorberChannel_eq_selectedChannel`,
+  `SelectionFromLadderData.exteriorAbsorptionFormBoundaryContactDegree_eq_one`,
+  and
+  `SelectionFromLadderData.exteriorAbsorptionAbsorberBoundaryContactDegree_eq_one`.
 - `SelectionHypothesesData` now exposes the exact closed-state consequences
   directly, including
   `SelectionHypothesesData.stateClosure_inputState_eq_kernel_closedState`,

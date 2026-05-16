@@ -789,6 +789,23 @@ theorem singleChannelExteriorAbsorptionData_selectedChannel_exact
         hyperbolicData).selectedChannel.normalizedKernel = P.Kernel :=
   (D.singleChannelExteriorAbsorptionData hyperbolicData).selectedChannel_exact
 
+/-- The ladder-level Section 8.6 package uses the selected channel in its
+retained exterior absorption form. -/
+theorem singleChannelExteriorAbsorptionData_formChannel_eq_selectedChannel
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.channel =
+      D.selectedChannel :=
+  (D.singleChannelExteriorAbsorptionData hyperbolicData).form_channel_eq_selectedChannel
+
+/-- The ladder-level Section 8.6 package uses the selected channel in its
+retained exterior absorber. -/
+theorem singleChannelExteriorAbsorptionData_formAbsorberChannel_eq_selectedChannel
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.absorber.channel =
+      D.selectedChannel :=
+  (D.singleChannelExteriorAbsorptionData
+    hyperbolicData).form_absorberChannel_eq_selectedChannel
+
 /-- The ladder-level Section 8.6 package projects to the same
 single-channel exterior absorption object retained by the ladder. -/
 theorem singleChannelExteriorAbsorptionData_toSingleChannelExteriorAbsorption
@@ -838,10 +855,40 @@ theorem singleChannelExteriorAbsorptionData_complexDimension_eq_two
       2 :=
   (D.singleChannelExteriorAbsorptionData hyperbolicData).complexDimension_eq_two
 
+/-- The ladder-level Section 8.6 package identifies the retained form's
+boundary contact degree as one. -/
+theorem singleChannelExteriorAbsorptionData_formBoundaryContactDegree_eq_one
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData
+      hyperbolicData).form.boundaryContactDegree = 1 :=
+  (D.singleChannelExteriorAbsorptionData
+    hyperbolicData).formBoundaryContactDegree_eq_one
+
+/-- The ladder-level Section 8.6 package identifies the retained absorber's
+boundary contact degree as one. -/
+theorem singleChannelExteriorAbsorptionData_absorberBoundaryContactDegree_eq_one
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData
+      hyperbolicData).form.absorber.boundaryContactDegree = 1 :=
+  (D.singleChannelExteriorAbsorptionData
+    hyperbolicData).absorberBoundaryContactDegree_eq_one
+
 /-- The final ladder output retains the original Section 8 exterior absorption
 form. -/
 def exteriorAbsorptionForm : SectionAbsorptionForm P :=
   D.exteriorAbsorptionData.form
+
+/-- The retained Section 8 exterior absorption form uses the ladder-selected
+channel. -/
+theorem exteriorAbsorptionFormChannel_eq_selectedChannel :
+    D.exteriorAbsorptionForm.channel = D.selectedChannel :=
+  D.allChannels_eq_selected D.exteriorAbsorptionForm.channel
+
+/-- The retained Section 8 exterior absorber uses the ladder-selected channel. -/
+theorem exteriorAbsorptionAbsorberChannel_eq_selectedChannel :
+    D.exteriorAbsorptionForm.absorber.channel = D.selectedChannel :=
+  D.exteriorAbsorptionForm.absorberChannel_eq_channel.trans
+    D.exteriorAbsorptionFormChannel_eq_selectedChannel
 
 /-- The retained geometry is the geometry carried by the Section 8 exterior
 absorption form. -/
@@ -873,6 +920,25 @@ theorem exteriorAbsorptionContactCompatible :
 theorem exteriorAbsorptionRankOneExteriorNilpotent :
     D.exteriorAbsorptionForm.RankOneExteriorNilpotent :=
   D.exteriorAbsorptionData.rankOneExteriorNilpotent
+
+/-- The final ladder output retains the absorber boundary-contact degree
+recorded by the Section 8 exterior form. -/
+theorem exteriorAbsorptionBoundaryContactDegree_eq_absorberDegree :
+    D.exteriorAbsorptionForm.boundaryContactDegree =
+      D.exteriorAbsorptionForm.absorber.boundaryContactDegree :=
+  D.exteriorAbsorptionForm.boundaryContactDegree_eq_absorberDegree
+
+/-- The final ladder output identifies the retained form's boundary contact
+degree as one. -/
+theorem exteriorAbsorptionFormBoundaryContactDegree_eq_one :
+    D.exteriorAbsorptionForm.boundaryContactDegree = 1 :=
+  D.exteriorAbsorptionData.formBoundaryContactDegree_eq_one
+
+/-- The final ladder output identifies the retained absorber's boundary
+contact degree as one. -/
+theorem exteriorAbsorptionAbsorberBoundaryContactDegree_eq_one :
+    D.exteriorAbsorptionForm.absorber.boundaryContactDegree = 1 :=
+  D.exteriorAbsorptionData.absorberBoundaryContactDegree_eq_one
 
 /-- The final ladder output identifies the absorber's exterior rank as one. -/
 theorem exteriorAbsorptionAbsorberExteriorRank_eq_one :

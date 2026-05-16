@@ -466,6 +466,19 @@ theorem rankOneExteriorNilpotent :
     D.form.RankOneExteriorNilpotent :=
   rank_one_exterior_nilpotence D.rankOneExterior
 
+/-- The packaged exterior data identifies the form's boundary contact degree
+as one. -/
+theorem formBoundaryContactDegree_eq_one :
+    D.form.boundaryContactDegree = 1 :=
+  D.rankOneExterior.boundaryContactDegree_eq_one
+
+/-- The packaged exterior data identifies the absorber's boundary contact
+degree as one. -/
+theorem absorberBoundaryContactDegree_eq_one :
+    D.form.absorber.boundaryContactDegree = 1 :=
+  D.form.boundaryContactDegree_eq_absorberDegree.symm.trans
+    D.formBoundaryContactDegree_eq_one
+
 /-- The packaged exterior data supplies the contact-degree compatibility
 relation. -/
 theorem contactCompatible_holds :
@@ -541,6 +554,52 @@ theorem selectedChannel_exact :
 theorem allChannels_eq_selected (channel : ReproductionChannel P) :
     channel = D.selectedChannel :=
   (SingleChannelExteriorAbsorptionData.selection D).allChannels_eq_selected channel
+
+/-- The retained exterior absorption form uses the retained selected channel. -/
+theorem form_channel_eq_selectedChannel :
+    D.form.channel = D.selectedChannel :=
+  D.allChannels_eq_selected D.form.channel
+
+/-- The retained exterior absorber uses the retained selected channel. -/
+theorem form_absorberChannel_eq_selectedChannel :
+    D.form.absorber.channel = D.selectedChannel :=
+  D.form.absorberChannel_eq_channel.trans D.form_channel_eq_selectedChannel
+
+/-- The retained exterior absorption form records the absorber's boundary
+contact degree. -/
+theorem form_boundaryContactDegree_eq_absorberDegree :
+    D.form.boundaryContactDegree = D.form.absorber.boundaryContactDegree :=
+  D.form.boundaryContactDegree_eq_absorberDegree
+
+/-- The retained exterior absorption data supplies rank-one exterior
+nilpotence. -/
+theorem rankOneExteriorNilpotent :
+    D.form.RankOneExteriorNilpotent :=
+  D.exteriorAbsorption.rankOneExteriorNilpotent
+
+/-- The retained exterior absorption data identifies the form's boundary
+contact degree as one. -/
+theorem formBoundaryContactDegree_eq_one :
+    D.form.boundaryContactDegree = 1 :=
+  D.exteriorAbsorption.formBoundaryContactDegree_eq_one
+
+/-- The retained exterior absorption data identifies the absorber's boundary
+contact degree as one. -/
+theorem absorberBoundaryContactDegree_eq_one :
+    D.form.absorber.boundaryContactDegree = 1 :=
+  D.exteriorAbsorption.absorberBoundaryContactDegree_eq_one
+
+/-- The retained exterior absorption data identifies the absorber's exterior
+rank as one. -/
+theorem absorber_exteriorRank_eq_one :
+    D.form.absorber.exteriorRank = 1 :=
+  D.exteriorAbsorption.absorber_exteriorRank_eq_one
+
+/-- The retained exterior absorption data supplies the contact-degree
+compatibility relation. -/
+theorem contactCompatible_holds :
+    D.form.complexDimension - 1 = D.form.boundaryContactDegree :=
+  D.exteriorAbsorption.contactCompatible_holds
 
 /-- The retained channel selection supplies the proposition-level single
 normalization package. -/
