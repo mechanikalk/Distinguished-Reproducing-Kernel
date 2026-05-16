@@ -186,6 +186,22 @@ noncomputable def toHolomorphicNormalizedOverlapData
   holomorphicCertificate := holomorphicCertificate
   certificate := certificate
 
+/-- Converting kernel-normalized overlap to holomorphic overlap preserves the
+normalized-overlap function. -/
+theorem toHolomorphicNormalizedOverlapData_normalizedOverlap
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
+    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate).normalizedOverlap =
+      D.normalizedOverlap :=
+  rfl
+
+/-- Converting kernel-normalized overlap to holomorphic overlap retains the
+provided holomorphy certificate. -/
+theorem toHolomorphicNormalizedOverlapData_holomorphic
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
+    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate).IsHolomorphic :=
+  HolomorphicNormalizedOverlapData.holomorphic
+    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate)
+
 /-- Use a kernel-normalized overlap as phase/contrast overlap data once the
 analytic layer supplies holomorphy and phase/contrast certificates. -/
 noncomputable def toPhaseContrastOverlapData
@@ -204,6 +220,58 @@ noncomputable def toPhaseContrastOverlapData
   contrast := contrast
   contrastProfile := contrastProfile
   phase_contrast_eq := phase_contrast_eq
+
+/-- Converting kernel-normalized overlap to phase/contrast data preserves the
+normalized-overlap function. -/
+theorem toPhaseContrastOverlapData_normalizedOverlap
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).normalizedOverlap =
+      D.normalizedOverlap :=
+  rfl
+
+/-- Converting kernel-normalized overlap to phase/contrast data retains the
+provided holomorphy certificate. -/
+theorem toPhaseContrastOverlapData_holomorphic
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).Holomorphic :=
+  PhaseContrastOverlapData.holomorphic
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq)
+
+/-- Converting kernel-normalized overlap to phase/contrast data exposes the
+stored phase/contrast compatibility rewrite. -/
+theorem toPhaseContrastOverlapData_compatible
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).PhaseContrastCompatible :=
+  PhaseContrastOverlapData.holomorphicity_phase_contrast_compatibility
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq)
+    ((D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).holomorphic)
 
 end KernelNormalizedOverlapData
 
@@ -283,6 +351,23 @@ noncomputable def toExactNormalizedCoincidenceData :
   diagonalValue := 1
   diagonal_value := D.diagonal_value
   exact_coincidence := D.exact_coincidence
+
+/-- Kernel-normalized coincidence data proves that the normalized coincidence
+locus is diagonal. -/
+theorem exact_normalized_coincidence_is_diagonal :
+    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
+  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
+
+/-- Kernel-normalized coincidence data gives the exact diagonal/off-diagonal
+criterion at normalized value `1`. -/
+theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
+    D.normalizedOverlap z w = 1 ↔ z = w :=
+  D.toExactNormalizedCoincidenceData.normalized_coincidence_iff_diagonal z w
+
+/-- Off-diagonal pairs cannot realize normalized coincidence value `1`. -/
+theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
+    D.normalizedOverlap z w ≠ 1 :=
+  D.toExactNormalizedCoincidenceData.offDiagonal_ne_diagonalValue hzw
 
 end KernelNormalizedCoincidenceData
 

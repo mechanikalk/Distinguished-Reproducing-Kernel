@@ -72,6 +72,22 @@ variable (D : EulerCancellationData P)
 def VanishesOnRealizedBranch : Prop :=
   ∀ z w : P.Point, D.realizedBranch z w -> D.eulerDefect z w = 0
 
+/-- Euler-cancellation data retains the holomorphicity certificate of its
+phase/contrast overlap. -/
+theorem holomorphic : D.overlap.Holomorphic :=
+  D.overlap.holomorphic
+
+/-- Euler-cancellation data exposes the stored holomorphy certificate as
+concrete data. -/
+def storedHolomorphicCertificate :
+    D.overlap.holomorphicOverlap.holomorphicCertificate :=
+  D.overlap.storedHolomorphicCertificate
+
+/-- Euler-cancellation data retains phase/contrast compatibility as a reusable
+proposition. -/
+theorem phaseContrastCompatible : D.overlap.PhaseContrastCompatible :=
+  D.overlap.holomorphicity_phase_contrast_compatibility D.holomorphic
+
 /-- On the realized branch, the Euler defect is the difference between the
 normalized overlap and its phase/contrast expression. -/
 theorem eulerDefect_eq_overlap_sub_phaseContrast_on_branch
@@ -97,6 +113,11 @@ theorem euler_cancellation_on_realized_branch
 theorem euler_cancellation :
     D.VanishesOnRealizedBranch :=
   D.euler_cancellation_on_realized_branch D.overlap.holomorphic
+
+/-- Named theorem form of Euler cancellation on the realized branch. -/
+theorem vanishesOnRealizedBranch :
+    D.VanishesOnRealizedBranch :=
+  D.euler_cancellation
 
 /-- Pointwise form of FPL 2.5 on the realized branch. -/
 theorem eulerDefect_eq_zero
