@@ -237,6 +237,52 @@ noncomputable def curvature_normalization_of_global_powerLaw {P : ReproductionPr
   holomorphicSectionalCurvature := -1
   holomorphicSectionalCurvature_eq_neg_one := rfl
 
+/-- Construct the canonical curvature normalization directly from the GBR
+global radial-weight package. -/
+noncomputable def curvature_normalization_of_globalRadialWeight
+    {P : ReproductionProblem}
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P :=
+  curvature_normalization_of_global_powerLaw
+    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
+    complexDimension dimension_eq_two
+
+/-- The radial-weight curvature-normalization route stores the GBR.1
+power-law package. -/
+theorem curvature_normalization_of_globalRadialWeight_globalPowerLaw
+    {P : ReproductionProblem}
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_globalRadialWeight globalWeight
+      complexDimension dimension_eq_two).globalPowerLaw =
+      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
+  rfl
+
+/-- Construct the canonical curvature normalization directly from the GBR
+Taylor-path induction package. -/
+noncomputable def curvature_normalization_of_taylorPathGlobalBergmanRigidity
+    {P : ReproductionProblem}
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P :=
+  curvature_normalization_of_global_powerLaw
+    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
+    complexDimension dimension_eq_two
+
+/-- The Taylor-path curvature-normalization route stores the GBR.6 power-law
+package. -/
+theorem curvature_normalization_of_taylorPathGlobalBergmanRigidity_globalPowerLaw
+    {P : ReproductionProblem}
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_taylorPathGlobalBergmanRigidity taylorPath
+      complexDimension dimension_eq_two).globalPowerLaw =
+      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
+  rfl
+
 /-- Construct the canonical curvature normalization directly from the
 Euclidean closed-form complex-ball package.  This is the norm-compatible route
 for later diagonal and potential arguments. -/
