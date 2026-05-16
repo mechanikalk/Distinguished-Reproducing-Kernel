@@ -54,6 +54,11 @@ Current Lean coverage:
   and the resulting `ClosedFormBergmanPowerLawData.kernel_hermitian` theorem.
   It also exports center normalization through `ClosedFormBergmanPowerLawData.center`
   and the corresponding model/reproduction kernel unit lemmas.
+- A parallel Euclidean closed-form power-law package is available through
+  `complexEuclideanBallBergmanPowerLawKernel` and
+  `ClosedFormEuclideanBergmanPowerLawData`, reusing the norm-compatible
+  Euclidean ball and exporting Hermitian, center-normalization, and diagonal
+  denominator nonzero facts.
 - `BergmanKernel` wraps Hermitian positive kernels with strictly positive
   diagonal, exposes normalized logarithmic potentials, and now has a canonical
   pullback operation preserving strict diagonal positivity and normalization.

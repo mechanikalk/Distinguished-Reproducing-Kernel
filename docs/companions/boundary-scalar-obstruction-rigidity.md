@@ -50,7 +50,9 @@ boundary obstruction to the Bergman/power-law class.
   identification of an abstract reproduction problem with a complex ball,
   proves the ball, pulled-back, and model kernels are Hermitian, exports the
   center-normalization point and unit kernel identities, and packages the result
-  as a `BoundaryBergmanPowerLawModel`.
+  as a `BoundaryBergmanPowerLawModel`.  It now also provides the same package
+  for the norm-compatible Euclidean complex ball based on mathlib's
+  `EuclideanSpace Complex (Fin n)`.
 - `BoundaryPowerLawKernelData` now packages the selected exponent, model
   kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
   rigidity hypotheses no longer carry those as separate loose fields.
@@ -240,6 +242,22 @@ boundary obstruction to the Bergman/power-law class.
 - `ClosedFormBergmanPowerLawData.kernel_center_center`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
+- `complexEuclideanBallHermitian`
+- `complexEuclideanBallHermitian_conj_symm`
+- `complexEuclideanBall_one_sub_diag_ne_zero`
+- `complexEuclideanBallBergmanPowerLawKernel`
+- `complexEuclideanBallBergmanPowerLawKernel_hermitian`
+- `complexEuclideanBallBergmanPowerLawKernel_diag_denominator_ne_zero`
+- `pulledBackComplexEuclideanBallPowerLawKernel`
+- `pulledBackComplexEuclideanBallPowerLawKernel_hermitian`
+- `ClosedFormEuclideanBergmanPowerLawData`
+- `ClosedFormEuclideanBergmanPowerLawData.center`
+- `ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model`
+- `ClosedFormEuclideanBergmanPowerLawData.modelKernel_hermitian`
+- `ClosedFormEuclideanBergmanPowerLawData.kernel_hermitian`
+- `ClosedFormEuclideanBergmanPowerLawData.kernel_center_center`
+- `ClosedFormEuclideanBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
+- `ClosedFormEuclideanBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
 - `BoundaryRigidityHypotheses`
 - `boundary_scalar_obstruction_rigidity`
 - `boundary_selection_of_bergman_model`

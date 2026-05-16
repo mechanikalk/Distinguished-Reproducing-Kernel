@@ -462,6 +462,28 @@ noncomputable def GlobalBergmanPowerLaw.ofClosedFormBall {P : ReproductionProble
   kernel_eq_model :=
     BoundaryScalarObstruction.ClosedFormBergmanPowerLawData.kernel_eq_model D
 
+/-- Package a Euclidean closed-form complex-ball kernel as global Bergman
+power-law data. -/
+noncomputable def BergmanPowerLawData.ofClosedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    BergmanPowerLawData P where
+  exponent := D.exponent
+  exponent_ne_zero := D.exponent_ne_zero
+  modelKernel := D.modelKernel
+  modelKernel_hermitian :=
+    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.modelKernel_hermitian D
+
+/-- Euclidean closed-form complex-ball data gives the global Bergman power-law
+package. -/
+noncomputable def GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    GlobalBergmanPowerLaw P where
+  powerLaw := BergmanPowerLawData.ofClosedFormEuclideanBall D
+  kernel_eq_model :=
+    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D
+
 /-- A finite coefficient convolution at order `J`.
 
 The right coefficient may already include the complementary `J - i` indexing

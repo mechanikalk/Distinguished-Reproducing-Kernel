@@ -218,5 +218,234 @@ theorem toBoundaryBergmanPowerLawClass
 
 end ClosedFormBergmanPowerLawData
 
+/-- The standard Hermitian pairing on the finite Euclidean ball model. -/
+noncomputable def complexEuclideanBallHermitian (n : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) : Complex :=
+  Upstream.complexEuclideanBallHermitian n z w
+
+/-- The Euclidean boundary-paper Hermitian pairing is the upstream Euclidean
+complex-ball pairing. -/
+theorem complexEuclideanBallHermitian_eq_upstream (n : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n z w =
+      Upstream.complexEuclideanBallHermitian n z w :=
+  rfl
+
+/-- The Euclidean closed-form ball pairing is conjugate symmetric. -/
+theorem complexEuclideanBallHermitian_conj_symm (n : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n w z =
+      star (complexEuclideanBallHermitian n z w) := by
+  simpa [complexEuclideanBallHermitian] using
+    Upstream.complexEuclideanBallHermitian_conj_symm n z w
+
+/-- The Euclidean closed-form ball pairing vanishes on the left at the ball
+center. -/
+@[simp]
+theorem complexEuclideanBallHermitian_zero_left (n : Nat)
+    (w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n 0 w = 0 := by
+  simp [complexEuclideanBallHermitian]
+
+/-- The Euclidean closed-form ball pairing vanishes on the right at the ball
+center. -/
+@[simp]
+theorem complexEuclideanBallHermitian_zero_right (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n z 0 = 0 := by
+  simp [complexEuclideanBallHermitian]
+
+/-- The Euclidean closed-form diagonal denominator is nonzero on the open ball. -/
+theorem complexEuclideanBall_one_sub_diag_ne_zero (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    (1 : Complex) - complexEuclideanBallHermitian n z z ≠ 0 := by
+  simpa [complexEuclideanBallHermitian] using
+    Upstream.complexEuclideanBall_one_sub_diag_ne_zero n z
+
+/-- The closed-form Bergman power-law kernel on the Euclidean complex unit
+ball: `(1 - ⟪z,w⟫)^(-exponent)`. -/
+noncomputable def complexEuclideanBallBergmanPowerLawKernel (n exponent : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) : Complex :=
+  ((1 : Complex) - complexEuclideanBallHermitian n z w) ^ (-(exponent : Int))
+
+/-- The Euclidean closed-form power-law kernel is normalized on the left at the
+ball center. -/
+@[simp]
+theorem complexEuclideanBallBergmanPowerLawKernel_zero_left (n exponent : Nat)
+    (w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallBergmanPowerLawKernel n exponent 0 w = 1 := by
+  simp [complexEuclideanBallBergmanPowerLawKernel]
+
+/-- The Euclidean closed-form power-law kernel is normalized on the right at the
+ball center. -/
+@[simp]
+theorem complexEuclideanBallBergmanPowerLawKernel_zero_right (n exponent : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallBergmanPowerLawKernel n exponent z 0 = 1 := by
+  simp [complexEuclideanBallBergmanPowerLawKernel]
+
+/-- The Euclidean closed-form Bergman power-law kernel is Hermitian. -/
+theorem complexEuclideanBallBergmanPowerLawKernel_hermitian (n exponent : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallBergmanPowerLawKernel n exponent w z =
+      star (complexEuclideanBallBergmanPowerLawKernel n exponent z w) := by
+  unfold complexEuclideanBallBergmanPowerLawKernel
+  rw [star_zpow₀, star_sub, complexEuclideanBallHermitian_conj_symm n z w]
+  simp
+
+/-- The Euclidean closed-form power-law diagonal denominator is nonzero. -/
+theorem complexEuclideanBallBergmanPowerLawKernel_diag_denominator_ne_zero
+    (n : Nat) (z : ComplexEuclideanOpenUnitBall n) :
+    (1 : Complex) - complexEuclideanBallHermitian n z z ≠ 0 :=
+  complexEuclideanBall_one_sub_diag_ne_zero n z
+
+/-- Pull the Euclidean closed-form ball power-law kernel back to an abstract
+reproduction problem through a chosen identification with the Euclidean complex
+ball. -/
+noncomputable def pulledBackComplexEuclideanBallPowerLawKernel
+    {P : ReproductionProblem} (n exponent : Nat)
+    (identify : P.Point ≃ ComplexEuclideanOpenUnitBall n) :
+    P.Point -> P.Point -> Complex :=
+  fun z w =>
+    complexEuclideanBallBergmanPowerLawKernel n exponent (identify z) (identify w)
+
+/-- Pulling back the Euclidean closed-form ball power-law kernel preserves its
+Hermitian symmetry. -/
+theorem pulledBackComplexEuclideanBallPowerLawKernel_hermitian
+    {P : ReproductionProblem} (n exponent : Nat)
+    (identify : P.Point ≃ ComplexEuclideanOpenUnitBall n) (z w : P.Point) :
+    pulledBackComplexEuclideanBallPowerLawKernel n exponent identify w z =
+      star (pulledBackComplexEuclideanBallPowerLawKernel n exponent identify z w) :=
+  complexEuclideanBallBergmanPowerLawKernel_hermitian n exponent
+    (identify z) (identify w)
+
+/-- Data saying that a reproduction problem has the closed-form Euclidean
+complex-ball Bergman power-law kernel. -/
+structure ClosedFormEuclideanBergmanPowerLawData (P : ReproductionProblem) where
+  dimension : Nat
+  exponent : Nat
+  exponent_ne_zero : exponent ≠ 0
+  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
+  kernel_eq_closedForm :
+    P.Kernel =
+      pulledBackComplexEuclideanBallPowerLawKernel dimension exponent identify
+
+namespace ClosedFormEuclideanBergmanPowerLawData
+
+variable {P : ReproductionProblem}
+    (D : ClosedFormEuclideanBergmanPowerLawData P)
+
+/-- The Euclidean closed-form model kernel determined by the data. -/
+noncomputable def modelKernel : P.Point -> P.Point -> Complex :=
+  pulledBackComplexEuclideanBallPowerLawKernel
+    D.dimension D.exponent D.identify
+
+/-- The distinguished center point induced by the Euclidean closed-form ball
+identification. -/
+noncomputable def center : P.Point :=
+  D.identify.symm 0
+
+/-- The Euclidean center point maps to the center of the complex ball. -/
+@[simp]
+theorem identify_center :
+    D.identify D.center = 0 := by
+  simp [center]
+
+/-- The reproduction kernel agrees with the Euclidean closed-form model kernel. -/
+theorem kernel_eq_model : P.Kernel = D.modelKernel :=
+  D.kernel_eq_closedForm
+
+/-- The Euclidean closed-form model kernel determined by the data is Hermitian. -/
+theorem modelKernel_hermitian (z w : P.Point) :
+    D.modelKernel w z = star (D.modelKernel z w) :=
+  pulledBackComplexEuclideanBallPowerLawKernel_hermitian
+    D.dimension D.exponent D.identify z w
+
+/-- The reproduction kernel is Hermitian when it is identified with the
+Euclidean closed-form complex-ball power-law model. -/
+theorem kernel_hermitian (D : ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) := by
+  calc
+    P.Kernel w z = D.modelKernel w z := by
+      rw [kernel_eq_model D]
+    _ = star (D.modelKernel z w) :=
+      modelKernel_hermitian D z w
+    _ = star (P.Kernel z w) := by
+      rw [kernel_eq_model D]
+
+/-- The Euclidean closed-form model kernel is normalized on the left at its
+center. -/
+@[simp]
+theorem modelKernel_center_left (w : P.Point) :
+    D.modelKernel D.center w = 1 := by
+  simp [modelKernel, center, pulledBackComplexEuclideanBallPowerLawKernel]
+
+/-- The Euclidean closed-form model kernel is normalized on the right at its
+center. -/
+@[simp]
+theorem modelKernel_center_right (z : P.Point) :
+    D.modelKernel z D.center = 1 := by
+  simp [modelKernel, center, pulledBackComplexEuclideanBallPowerLawKernel]
+
+/-- The reproduction kernel is normalized on the left at the Euclidean
+closed-form center. -/
+@[simp]
+theorem kernel_center_left (w : P.Point) :
+    P.Kernel D.center w = 1 := by
+  rw [kernel_eq_model D]
+  simp
+
+/-- The reproduction kernel is normalized on the right at the Euclidean
+closed-form center. -/
+@[simp]
+theorem kernel_center_right (z : P.Point) :
+    P.Kernel z D.center = 1 := by
+  rw [kernel_eq_model D]
+  simp
+
+/-- The reproduction kernel has unit diagonal at the Euclidean closed-form
+center. -/
+@[simp]
+theorem kernel_center_center :
+    P.Kernel D.center D.center = 1 :=
+  D.kernel_center_left D.center
+
+/-- Package Euclidean closed-form power-law data as boundary power-law kernel
+data. -/
+noncomputable def toBoundaryPowerLawKernelData :
+    BoundaryPowerLawKernelData P where
+  exponent := D.exponent
+  exponent_ne_zero := D.exponent_ne_zero
+  modelKernel := D.modelKernel
+  kernel_eq_model := D.kernel_eq_model
+
+/-- Package Euclidean closed-form power-law data as the BSO boundary-selected
+model. -/
+noncomputable def toBoundaryBergmanPowerLawModel
+    (standardContactResidue : BoundaryContactResidue.{u, v} P)
+    (standardContactResidue_standard :
+      standardContactResidue.HasStandardContactVolume)
+    (deformationConstant : BoundaryDeformationFactorConstant.{u, v} P) :
+    BoundaryBergmanPowerLawModel.{u, v} P where
+  powerLaw := D.toBoundaryPowerLawKernelData
+  standardContactResidue := standardContactResidue
+  standardContactResidue_standard := standardContactResidue_standard
+  deformationConstant := deformationConstant
+
+/-- Euclidean closed-form power-law data, together with the BSO
+contact/deformation outputs, selects the BSO power-law class. -/
+theorem toBoundaryBergmanPowerLawClass
+    (D : ClosedFormEuclideanBergmanPowerLawData P)
+    (standardContactResidue : BoundaryContactResidue.{u, v} P)
+    (standardContactResidue_standard :
+      standardContactResidue.HasStandardContactVolume)
+    (deformationConstant : BoundaryDeformationFactorConstant.{u, v} P) :
+    BoundaryBergmanPowerLawClass.{u, v} P :=
+  ⟨ClosedFormEuclideanBergmanPowerLawData.toBoundaryBergmanPowerLawModel D
+    standardContactResidue standardContactResidue_standard deformationConstant⟩
+
+end ClosedFormEuclideanBergmanPowerLawData
+
 end BoundaryScalarObstruction
 end Drk

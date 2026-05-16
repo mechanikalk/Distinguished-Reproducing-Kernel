@@ -72,6 +72,10 @@ final complex-hyperbolic identification.
   `(1 - sum_i star z_i * w_i)^(-gamma)` model instead of duplicating it.
   The global power-law package now carries Hermitian symmetry of the selected
   model kernel and exports it back to the reproduction kernel.
+- `GlobalBergmanPowerLaw.ofClosedFormEuclideanBall` imports the parallel
+  Euclidean closed-form package from BSO, using the norm-compatible
+  `EuclideanSpace Complex (Fin n)` ball model and its nonzero diagonal
+  denominator theorem.
 
 ## Export Candidates
 
@@ -132,6 +136,8 @@ final complex-hyperbolic identification.
 - `BergmanRadialWeight.toGlobalBergmanPowerLaw`
 - `BergmanPowerLawData.ofClosedFormBall`
 - `GlobalBergmanPowerLaw.ofClosedFormBall`
+- `BergmanPowerLawData.ofClosedFormEuclideanBall`
+- `GlobalBergmanPowerLaw.ofClosedFormEuclideanBall`
 - `FiniteCoefficientConvolution`
 - `FiniteCoefficientConvolution.convolutionSum`
 - `FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient`
