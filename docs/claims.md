@@ -93,6 +93,18 @@ imported companion-paper outputs and structured FPL data.
   `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   `SelectionHypothesesData.kernelDoesNotExhaustClosedState`, and
   `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_closedStateHasExtraState`.
+- The common exactness layer now exposes a selected closed-state witness from
+  `ExactFixedPoint` through `ExactFixedPoint.data`, retaining same-witness
+  state-transform, pair-output, strict-containment, non-exhaustion, and
+  extra-state accessors:
+  `ExactFixedPoint.data_stateClosure_inputState_eq_kernel_closedState`,
+  `ExactFixedPoint.data_closureOutput_eq_kernel_closedState`,
+  `ExactFixedPoint.data_kernelSubstate_ssubset_closedState`,
+  `ExactFixedPoint.data_kernelSubstate_ne_closedState`,
+  `ExactFixedPoint.data_has_extra_state`,
+  `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  and
+  `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_has_extra_state`.
 - Data-carrying selection hypotheses now feed Section 8.1 and the final ladder
   without first forgetting to the proposition wrapper via
   `SelectionHypothesesData.toUnifiedExactNormalizationData`,

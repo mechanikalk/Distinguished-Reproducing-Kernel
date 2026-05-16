@@ -327,6 +327,66 @@ namespace ExactFixedPoint
 
 variable {P : ReproductionProblem}
 
+/-- Extract a concrete exact closed-state witness from exact fixed-point
+reproduction.  This keeps the primitive state-transform witness available when
+later arguments need to refer to the same `Σ'` rather than only an existential
+projection. -/
+noncomputable def data (h : ExactFixedPoint P) : ExactClosedState.{u} P :=
+  Classical.choice h
+
+/-- The selected exact closed-state witness preserves the maintained kernel. -/
+theorem data_maintainedKernel_eq (h : ExactFixedPoint P) :
+    h.data.maintainedKernel = P.Kernel :=
+  h.data.maintainedKernel_eq
+
+/-- The selected exact closed-state witness has the primitive state-transform
+form `T_K(Σ) = (K, Σ')`. -/
+theorem data_stateClosure_inputState_eq_kernel_closedState
+    (h : ExactFixedPoint P) :
+    h.data.stateClosure h.data.inputState = (P.Kernel, h.data.closedState) :=
+  h.data.stateClosure_inputState_eq_kernel_closedState
+
+/-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
+theorem data_closureOutput_eq_kernel_closedState (h : ExactFixedPoint P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) :=
+  h.data.closureOutput_eq_kernel_closedState
+
+/-- The selected exact closed-state witness keeps the maintained kernel as a
+proper substate of the closed state. -/
+theorem data_kernelSubstate_ssubset_closedState (h : ExactFixedPoint P) :
+    h.data.kernelSubstate ⊂ h.data.closedState :=
+  h.data.kernelSubstate_ssubset_closedState
+
+/-- The selected exact closed-state witness does not identify the maintained
+kernel with the whole closed state. -/
+theorem data_kernelSubstate_ne_closedState (h : ExactFixedPoint P) :
+    h.data.kernelSubstate ≠ h.data.closedState :=
+  h.data.kernelSubstate_ne_closedState
+
+/-- The selected exact closed-state witness contains content outside the
+maintained-kernel substate. -/
+theorem data_has_extra_state (h : ExactFixedPoint P) :
+    ∃ x : h.data.State,
+      x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
+  h.data.has_extra_state
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and strict maintained-kernel containment. -/
+theorem data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (h : ExactFixedPoint P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) ∧
+      h.data.kernelSubstate ⊂ h.data.closedState :=
+  h.data.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset
+
+/-- The selected exact closed-state witness simultaneously has pair output
+`(K, Σ')` and a concrete extra closed-state element. -/
+theorem data_closureOutput_eq_kernel_closedState_and_has_extra_state
+    (h : ExactFixedPoint P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) ∧
+      ∃ x : h.data.State,
+        x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
+  h.data.closureOutput_eq_kernel_closedState_and_has_extra_state
+
 /-- Exactness preserves the maintained kernel component. -/
 theorem maintained_kernel_eq (h : ExactFixedPoint P) :
     ∃ S : ExactClosedState.{u} P, S.maintainedKernel = P.Kernel := by
