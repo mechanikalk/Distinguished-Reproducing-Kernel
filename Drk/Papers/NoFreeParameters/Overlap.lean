@@ -194,6 +194,34 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_eq
       P.Kernel z w / P.Kernel z z :=
   rfl
 
+/-- The normalized overlap induced by closed-form Euclidean data is the
+closed-form model kernel divided by its left diagonal value. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
+      D.modelKernel z w / D.modelKernel z z := by
+  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq]
+  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
+
+/-- The closed-form Euclidean normalized overlap as a ratio of the Hermitian
+power-law numerator and its diagonal denominator. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_eq_powerLawRatio
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
+      (((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.dimension (D.identify z) (D.identify w)) ^
+        (-(D.exponent : Int))) /
+      (((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.dimension (D.identify z) (D.identify z)) ^
+        (-(D.exponent : Int))) := by
+  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div]
+  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.modelKernel_diag_eq]
+  rfl
+
 /-- The closed-form Euclidean normalized overlap has diagonal value one. -/
 theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
     (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
