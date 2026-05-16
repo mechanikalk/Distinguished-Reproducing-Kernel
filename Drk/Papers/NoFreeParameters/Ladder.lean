@@ -94,6 +94,92 @@ theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   D.unified.rejectsResidualScalarClosureData R
 
+/-- The ladder output retains the scalar-only boundary obstruction used in the
+normalization collapse. -/
+theorem scalarOnlyObstruction :
+    ScalarOnlyObstruction.{u, v} P :=
+  D.unified.scalarOnly
+
+/-- The ladder output says every boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  D.scalarOnlyObstruction.boundaryResidue_scalar R
+
+/-- The ladder output rules out non-radial boundary/contact residue witnesses. -/
+theorem noNonRadialBoundaryResidue
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness :=
+  D.scalarOnlyObstruction.noNonRadialBoundaryResidue R
+
+/-- The ladder output forces boundary deformation factors to be constant once
+boundary factorization data is available. -/
+theorem deformationConstant_of_factorization
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  D.scalarOnlyObstruction.deformationConstant_of_factorization F
+
+/-- The ladder output rejects holomorphic nonconstant boundary deformations
+once boundary factorization is available. -/
+theorem rejectsHolomorphicNonconstantDeformation
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  D.scalarOnlyObstruction.rejectsHolomorphicNonconstantDeformation F H
+
+/-- The ladder output retains the FPL hyperbolic Bergman class assembled from
+the companion papers. -/
+theorem hyperbolicBergman :
+    HyperbolicBergmanClass.{u, v} P :=
+  D.globalIdentification.hyperbolicBergman
+
+/-- The ladder output retains the boundary power-law companion output. -/
+theorem boundaryPowerLaw :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  D.hyperbolicBergman.boundaryPowerLaw
+
+/-- The ladder output exposes the selected boundary power-law model. -/
+noncomputable def boundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  D.hyperbolicBergman.boundaryPowerLawModel
+
+/-- The ladder output exposes the boundary-selected kernel equality. -/
+theorem boundaryKernel_eq_powerLaw :
+    P.Kernel = D.boundaryPowerLawModel.powerLaw.modelKernel :=
+  D.hyperbolicBergman.boundaryKernel_eq_powerLaw
+
+/-- The ladder output retains standard contact-volume normalization of the
+selected boundary contact residue. -/
+theorem boundaryContactResidue_standard :
+    D.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  D.hyperbolicBergman.boundaryContactResidue_standard
+
+/-- The ladder output includes boundary deformation constancy from the BSO
+companion output. -/
+theorem boundaryDeformationConstant :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  D.hyperbolicBergman.boundaryDeformationConstant
+
+/-- The ladder output rejects holomorphic nonconstant boundary deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  D.hyperbolicBergman.rejectsHolomorphicBoundaryDeformation H
+
+/-- The ladder output retains the local scalar-obstruction rigidity companion
+output. -/
+theorem localScalarRigidity :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  D.hyperbolicBergman.localScalarRigidity
+
+/-- The ladder output rejects constant first variation at the first nonzero
+mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  D.hyperbolicBergman.rejectsConstantFirstVariation perturbation
+
 /-- The maintained kernel component closes exactly back to the original kernel. -/
 theorem closure_kernel_component_eq :
     P.Closure P.Kernel = P.Kernel :=
