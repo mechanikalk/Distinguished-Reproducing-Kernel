@@ -95,10 +95,13 @@ final complex-hyperbolic identification.
 - `GlobalBergmanPowerLaw.kernel_eq_powerLaw`
 - `GlobalBergmanPowerLaw.kernel_hermitian`
 - `CompleteGlobalModel`
+- `CompleteGlobalModel.toGlobalComplete`
 - `CompleteGlobalModel.completeSpace_holds`
 - `SimplyConnectedGlobalModel`
+- `SimplyConnectedGlobalModel.toGlobalSimplyConnected`
 - `SimplyConnectedGlobalModel.simplyConnectedSpace_holds`
 - `NormalizedBallModel`
+- `NormalizedBallModel.toNormalizedDomainIsBall`
 - `NormalizedBallModel.normalizedBallMap`
 - `NormalizedBallModel.normalizedBallInverse`
 - `NormalizedBallModel.normalizedBall_left_inv`
