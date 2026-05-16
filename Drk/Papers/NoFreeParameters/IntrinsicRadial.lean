@@ -22,23 +22,28 @@ universe u v
 
 variable {ι : Type v}
 
-/-- The intrinsic radius of a point in the complex open unit ball. -/
-noncomputable def intrinsicRadius (n : Nat) (z : ComplexOpenUnitBall n) : ℝ :=
-  ‖(z : ComplexCoordinateSpace n)‖
+/-- The intrinsic radius of a point in the Euclidean complex open unit ball. -/
+noncomputable def intrinsicRadius
+    (n : Nat) (z : ComplexEuclideanOpenUnitBall n) : ℝ :=
+  ‖(z : ComplexEuclideanSpace n)‖
 
-theorem intrinsicRadius_nonneg (n : Nat) (z : ComplexOpenUnitBall n) :
+theorem intrinsicRadius_nonneg
+    (n : Nat) (z : ComplexEuclideanOpenUnitBall n) :
     0 ≤ intrinsicRadius n z :=
   norm_nonneg _
 
-theorem intrinsicRadius_lt_one (n : Nat) (z : ComplexOpenUnitBall n) :
+theorem intrinsicRadius_lt_one
+    (n : Nat) (z : ComplexEuclideanOpenUnitBall n) :
     intrinsicRadius n z < 1 :=
   z.property
 
 /-- A kernel on the ball is in contrast-ball form when it factors through a
 single intrinsic contrast coordinate. -/
 structure ContrastBallKernelForm (n : Nat) where
-  kernel : ComplexOpenUnitBall n -> ComplexOpenUnitBall n -> Complex
-  contrast : ComplexOpenUnitBall n -> ComplexOpenUnitBall n -> ℝ
+  kernel :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
+  contrast :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> ℝ
   profile : ℝ -> Complex
   kernel_eq_profile :
     ∀ z w, kernel z w = profile (contrast z w)
@@ -48,17 +53,17 @@ namespace ContrastBallKernelForm
 variable {n : Nat} (F : ContrastBallKernelForm n)
 
 @[simp]
-theorem apply_eq_profile (z w : ComplexOpenUnitBall n) :
+theorem apply_eq_profile (z w : ComplexEuclideanOpenUnitBall n) :
     F.kernel z w = F.profile (F.contrast z w) :=
   F.kernel_eq_profile z w
 
 end ContrastBallKernelForm
 
 /-- The intrinsic radial realization of an abstract reproduction problem on a
-complex ball. -/
+Euclidean complex ball. -/
 structure IntrinsicRadialForm (P : ReproductionProblem) where
   dimension : Nat
-  identify : P.Point ≃ ComplexOpenUnitBall dimension
+  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
   ballForm : ContrastBallKernelForm dimension
   kernel_eq_ball :
     ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
@@ -100,7 +105,8 @@ noncomputable def dimension : Nat :=
 
 /-- The selected identification of the abstract point space with the intrinsic
 ball model. -/
-noncomputable def identify : P.Point ≃ ComplexOpenUnitBall h.dimension :=
+noncomputable def identify :
+    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
   h.form.identify
 
 /-- The selected contrast-ball kernel form. -/
