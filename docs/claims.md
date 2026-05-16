@@ -100,10 +100,17 @@ imported companion-paper outputs and structured FPL data.
   `curvature_normalization_of_taylorPathRigidityProofData`,
   `paper_ladder_of_radialWeightRigidityProofData`,
   `paper_ladder_of_taylorPathRigidityProofData`,
+  `paper_ladder_of_exterior_absorption_radialWeightRigidityProofData`,
+  `paper_ladder_of_exterior_absorption_taylorPathRigidityProofData`,
   `selection_from_radialWeightRigidityProofData_data`,
   `selection_from_radialWeightRigidityProofData`,
   `selection_from_taylorPathRigidityProofData_data`, and
-  `selection_from_taylorPathRigidityProofData`.
+  `selection_from_taylorPathRigidityProofData`,
+  with Section 8 exterior-absorption variants
+  `selection_from_exterior_absorption_radialWeightRigidityProofData_data`,
+  `selection_from_exterior_absorption_radialWeightRigidityProofData`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data`, and
+  `selection_from_exterior_absorption_taylorPathRigidityProofData`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
   consume the data-carrying BSO proof package directly, including the fully
   packaged BSO/SOR route:
