@@ -696,6 +696,112 @@ theorem closedFormEuclideanIntrinsicRadialData_diagonalForm
       diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D :=
   rfl
 
+/-- The constructed Section 6 package gives the complex Hermitian-contrast
+form without reopening a proposition wrapper. -/
+theorem closedFormEuclideanIntrinsicRadialData_complexContrastBallForm
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    (closedFormEuclideanIntrinsicRadialData D).complexContrastBallForm =
+      complex_contrast_ball_form_of_closedFormEuclideanBall D :=
+  rfl
+
+/-- The constructed Section 6 package gives the diagonal intrinsic-radius form
+without reopening a proposition wrapper. -/
+theorem closedFormEuclideanIntrinsicRadialData_diagonalRadialForm
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    (closedFormEuclideanIntrinsicRadialData D).diagonalRadialForm =
+      diagonal_radial_form_of_closedFormEuclideanBall D :=
+  rfl
+
+/-- The constructed Section 6 package keeps the closed-form Euclidean dimension
+on its off-diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_complexForm_dimension
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    (closedFormEuclideanIntrinsicRadialData D).complexForm.dimension =
+      D.dimension :=
+  (closedFormEuclideanIntrinsicRadialData D).complexForm_dimension
+
+/-- The constructed Section 6 package keeps the closed-form Euclidean dimension
+on its diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_diagonalForm_dimension
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    (closedFormEuclideanIntrinsicRadialData D).diagonalForm.dimension =
+      D.dimension :=
+  (closedFormEuclideanIntrinsicRadialData D).diagonalForm_dimension
+
+/-- The constructed Section 6 package keeps the closed-form Hermitian contrast
+coordinate on its off-diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_complexForm_contrast_eq
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    (closedFormEuclideanIntrinsicRadialData D).complexForm.ballForm.contrast
+        ((closedFormEuclideanIntrinsicRadialData D).complexForm.identify z)
+        ((closedFormEuclideanIntrinsicRadialData D).complexForm.identify w) =
+      BoundaryScalarObstruction.complexEuclideanBallHermitian
+        D.dimension (D.identify z) (D.identify w) :=
+  (closedFormEuclideanIntrinsicRadialData D).complexForm_contrast_eq z w
+
+/-- The constructed Section 6 package keeps the closed-form power-law profile
+on its off-diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_complexForm_profile_eq
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (ζ : Complex) :
+    (closedFormEuclideanIntrinsicRadialData D).complexForm.ballForm.profile ζ =
+      ((1 : Complex) - ζ) ^ (-(D.exponent : Int)) :=
+  (closedFormEuclideanIntrinsicRadialData D).complexForm_profile_eq ζ
+
+/-- The constructed Section 6 package keeps the intrinsic radius of the
+closed-form Euclidean ball model on its diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_diagonalForm_radius_eq
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    (closedFormEuclideanIntrinsicRadialData D).diagonalForm.ballForm.radius
+        ((closedFormEuclideanIntrinsicRadialData D).diagonalForm.identify z) =
+      intrinsicRadius D.dimension (D.identify z) :=
+  (closedFormEuclideanIntrinsicRadialData D).diagonalForm_radius_eq z
+
+/-- The constructed Section 6 package keeps the intrinsic-radius power-law
+profile on its diagonal witness. -/
+theorem closedFormEuclideanIntrinsicRadialData_diagonalForm_profile_eq
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (r : ℝ) :
+    (closedFormEuclideanIntrinsicRadialData D).diagonalForm.ballForm.profile r =
+      ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^
+        (-(D.exponent : Int)) :=
+  (closedFormEuclideanIntrinsicRadialData D).diagonalForm_profile_eq r
+
+/-- The constructed Section 6 package rewrites the reproduction kernel through
+the concrete Hermitian contrast profile. -/
+theorem closedFormEuclideanIntrinsicRadialData_kernel_eq_complexContrastProfile
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    P.Kernel z w =
+      ((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.dimension (D.identify z) (D.identify w)) ^
+        (-(D.exponent : Int)) :=
+  (closedFormEuclideanIntrinsicRadialData D).kernel_eq_complexContrastProfile z w
+
+/-- The constructed Section 6 package rewrites diagonal reproduction-kernel
+values through the concrete intrinsic-radius profile. -/
+theorem closedFormEuclideanIntrinsicRadialData_kernel_diag_eq_intrinsicRadiusProfile
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius D.dimension (D.identify z) ^ 2 : ℝ) : Complex)) ^
+        (-(D.exponent : Int)) :=
+  (closedFormEuclideanIntrinsicRadialData D).kernel_diag_eq_intrinsicRadiusProfile z
+
 /-- Intrinsic radial divergence data.
 
 The scalar asymptotic is supplied by the Section 4 scalar-obstruction layer.

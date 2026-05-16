@@ -163,6 +163,16 @@ imported companion-paper outputs and structured FPL data.
   `ClosedFormEuclideanIntrinsicRadialData.complexForm_profile_eq`,
   `ClosedFormEuclideanIntrinsicRadialData.diagonalForm_radius_eq`, and
   `ClosedFormEuclideanIntrinsicRadialData.diagonalForm_profile_eq`.
+  The constructor route also exposes the same facts directly through
+  `closedFormEuclideanIntrinsicRadialData_complexForm_dimension`,
+  `closedFormEuclideanIntrinsicRadialData_diagonalForm_dimension`,
+  `closedFormEuclideanIntrinsicRadialData_complexForm_contrast_eq`,
+  `closedFormEuclideanIntrinsicRadialData_complexForm_profile_eq`,
+  `closedFormEuclideanIntrinsicRadialData_diagonalForm_radius_eq`,
+  `closedFormEuclideanIntrinsicRadialData_diagonalForm_profile_eq`,
+  `closedFormEuclideanIntrinsicRadialData_kernel_eq_complexContrastProfile`,
+  and
+  `closedFormEuclideanIntrinsicRadialData_kernel_diag_eq_intrinsicRadiusProfile`.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:
