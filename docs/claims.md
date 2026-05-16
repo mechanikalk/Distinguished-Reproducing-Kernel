@@ -68,6 +68,13 @@ imported companion-paper outputs and structured FPL data.
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass`,
   and
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData_complexDimension_eq_two`.
+- `SelectionHypothesesData` now exposes the exact closed-state consequences
+  directly, including
+  `SelectionHypothesesData.stateClosure_inputState_eq_kernel_closedState`,
+  `SelectionHypothesesData.closureOutput_eq_kernel_closedState`,
+  `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  `SelectionHypothesesData.kernelDoesNotExhaustClosedState`, and
+  `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_closedStateHasExtraState`.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:

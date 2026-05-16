@@ -1520,6 +1520,73 @@ theorem exactFixedPoint
     (D : SelectionHypothesesData.{u, v} P) : ExactFixedPoint P :=
   D.nonProjectiveExact.1
 
+/-- The data package preserves the maintained kernel component. -/
+theorem closure_kernel_component_eq
+    (D : SelectionHypothesesData.{u, v} P) :
+    P.Closure P.Kernel = P.Kernel :=
+  D.nonProjectiveExact.closure_kernel_component_eq
+
+/-- The data package retains the primitive state-transform form
+`T_K(Σ) = (K, Σ')`. -/
+theorem stateClosure_inputState_eq_kernel_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) :=
+  D.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState
+
+/-- The data package retains the full exact-closure pair output `(K, Σ')`. -/
+theorem closureOutput_eq_kernel_closedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P, S.closureOutput = (P.Kernel, S.closedState) :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState
+
+/-- The data package starts from an input state containing the
+maintained-kernel part. -/
+theorem kernelMemInputState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelPart ∈ S.inputState :=
+  D.nonProjectiveExact.kernel_mem_inputState
+
+/-- The data package keeps the maintained kernel as a proper substate of the
+closed state. -/
+theorem kernelProperSubstate
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
+  D.nonProjectiveExact.kernel_properSubstate
+
+/-- The data package keeps the exact pair output and strict state containment
+on the same closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_kernel_properSubstate
+
+/-- The data package does not identify the maintained kernel with the whole
+closed state. -/
+theorem kernelDoesNotExhaustClosedState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ≠ S.closedState :=
+  D.nonProjectiveExact.kernel_does_not_exhaust_closedState
+
+/-- The data package contains a concrete closed-state witness outside the
+maintained-kernel substate. -/
+theorem closedStateHasExtraState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  D.nonProjectiveExact.closedState_has_extra_state
+
+/-- The data package keeps the exact pair output and a concrete extra
+closed-state witness on the same closed state. -/
+theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
+    (D : SelectionHypothesesData.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+
 /-- The data package excludes projective scalar closure. -/
 theorem not_projectivelyClosed
     (D : SelectionHypothesesData.{u, v} P) : ¬ ProjectivelyClosed P :=
