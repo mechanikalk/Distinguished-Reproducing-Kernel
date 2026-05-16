@@ -58,6 +58,10 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryPowerLawKernelData` now packages the selected exponent, model
   kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
   rigidity hypotheses no longer carry those as separate loose fields.
+- `BoundaryBergmanPowerLawModel` now projects directly to the proposition-level
+  `BoundaryBergmanPowerLawClass`, so BSO.6 can route through the concrete
+  selected model rather than rebuilding the `Nonempty` wrapper at the theorem
+  site.
 - FPL now has a data-carrying `HyperbolicBergmanClassData` route that projects
   to the older proposition-level class while retaining the concrete
   `boundary_selection_of_bergman_model` selected by BSO.6 definitionally.
@@ -227,6 +231,7 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryBergmanPowerLawModel.rejectsNonRadialBoundaryDeformation`
 - `BoundaryBergmanPowerLawModel.rejectsHolomorphicBoundaryDeformation`
 - `BoundaryBergmanPowerLawModel.toBoundaryBergmanPowerLawClass`
+- `BoundaryBergmanPowerLawModel.toBoundaryBergmanPowerLawClassProp`
 - `BoundaryBergmanPowerLawClass`
 - `BoundaryBergmanPowerLawClass.model`
 - `BoundaryBergmanPowerLawClass.exponent_ne_zero`

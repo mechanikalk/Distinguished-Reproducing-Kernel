@@ -762,6 +762,19 @@ standard and no non-radial deformation factor survives at the boundary. -/
 def BoundaryBergmanPowerLawClass (P : ReproductionProblem) : Prop :=
   Nonempty (BoundaryBergmanPowerLawModel.{u, v} P)
 
+namespace BoundaryBergmanPowerLawModel
+
+variable {P : ReproductionProblem}
+
+/-- A concrete boundary-selected power-law model supplies the proposition-level
+boundary Bergman power-law class. -/
+theorem toBoundaryBergmanPowerLawClassProp
+    (M : BoundaryBergmanPowerLawModel.{u, v} P) :
+    BoundaryBergmanPowerLawClass.{u, v} P :=
+  ⟨M⟩
+
+end BoundaryBergmanPowerLawModel
+
 namespace BoundaryBergmanPowerLawClass
 
 variable {P : ReproductionProblem}
@@ -896,7 +909,7 @@ power-law boundary class. -/
 theorem boundary_selection_of_bergman_class {P : ReproductionProblem}
     (h : BoundaryRigidityHypotheses.{u, v} P) :
     BoundaryBergmanPowerLawClass.{u, v} P :=
-  ⟨boundary_selection_of_bergman_model h⟩
+  (boundary_selection_of_bergman_model h).toBoundaryBergmanPowerLawClassProp
 
 /-- The new boundary-selected power-law package still exposes the older
 contact-residue-plus-constant-deformation interface. -/
