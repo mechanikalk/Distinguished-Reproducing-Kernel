@@ -387,6 +387,51 @@ order. -/
 def MonomialPerturbationRigidity (P : ReproductionProblem) : Prop :=
   ∀ m : Nat, 1 ≤ m -> NonconstantFirstVariation P m
 
+/-- Data-carrying monomial perturbation rigidity.
+
+This keeps the concrete first-variation witness at each positive mode instead
+of immediately hiding it behind the `NonconstantFirstVariation` proposition. -/
+structure MonomialPerturbationRigidityData (P : ReproductionProblem) where
+  nonconstantData :
+    ∀ m : Nat, 1 ≤ m -> NonconstantFirstVariationData P m
+
+namespace MonomialPerturbationRigidityData
+
+variable {P : ReproductionProblem}
+
+/-- The data-carrying monomial-rigidity package projects to the paper-facing
+proposition. -/
+theorem toMonomialPerturbationRigidity
+    (D : MonomialPerturbationRigidityData P) :
+    MonomialPerturbationRigidity P := by
+  intro m hm
+  exact ⟨D.nonconstantData m hm⟩
+
+/-- The data package gives nonconstant first variation at any positive mode. -/
+theorem nonconstantAt
+    (D : MonomialPerturbationRigidityData P) {m : Nat} (hm : 1 ≤ m) :
+    NonconstantFirstVariation P m :=
+  ⟨D.nonconstantData m hm⟩
+
+/-- The retained first-variation witness has a nonzero mixed coefficient. -/
+theorem mixedCoefficient_ne_zero
+    (D : MonomialPerturbationRigidityData P) {m : Nat} (hm : 1 ≤ m) :
+    (D.nonconstantData m hm).mixedCoefficient ≠ 0 :=
+  (D.nonconstantData m hm).mixedCoefficient_ne_zero
+
+/-- The data package includes the linear-mode nonconstancy conclusion. -/
+theorem linearModeNonconstant
+    (D : MonomialPerturbationRigidityData P) : LinearModeNonconstant P :=
+  D.nonconstantAt (by decide)
+
+/-- The data package includes all higher-mode nonconstancy conclusions. -/
+theorem higherModeNonconstant
+    (D : MonomialPerturbationRigidityData P) : HigherModeNonconstant P := by
+  intro m hm
+  exact D.nonconstantAt (Nat.le_trans (by decide) hm)
+
+end MonomialPerturbationRigidityData
+
 namespace MonomialPerturbationRigidity
 
 variable {P : ReproductionProblem}
@@ -469,6 +514,27 @@ theorem toLocalScalarObstructionRigidity
   h.rejectsConstantFirstVariationAtLowestMode
 
 end MonomialPerturbationRigidity
+
+namespace MonomialPerturbationRigidityData
+
+variable {P : ReproductionProblem}
+
+/-- Data-carrying monomial rigidity rejects constant first variation at the
+first nonzero mode of a nontrivial holomorphic perturbation. -/
+theorem rejectsConstantFirstVariationAtLowestMode
+    (D : MonomialPerturbationRigidityData P)
+    (perturbation : NontrivialHolomorphicPerturbation P) :
+    ¬ ConstantFirstVariationAtLowestMode perturbation :=
+  D.toMonomialPerturbationRigidity.rejectsConstantFirstVariationAtLowestMode
+    perturbation
+
+/-- Data-carrying monomial rigidity gives local scalar-obstruction rigidity. -/
+theorem toLocalScalarObstructionRigidity
+    (D : MonomialPerturbationRigidityData P) :
+    LocalScalarObstructionRigidity P :=
+  D.toMonomialPerturbationRigidity.toLocalScalarObstructionRigidity
+
+end MonomialPerturbationRigidityData
 
 namespace LocalScalarObstructionRigidity
 
@@ -678,20 +744,46 @@ theorem higher_mode_nonconstant {P : ReproductionProblem}
   intro m hm
   exact higher_monomial_nonconstant h hm
 
+/-- SOR.6, data-carrying form: every positive monomial mode has a concrete
+nonconstant first-variation witness. -/
+def monomial_scalar_obstruction_rigidity_data {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) : MonomialPerturbationRigidityData P where
+  nonconstantData := by
+    intro m hm
+    cases m with
+    | zero =>
+      exact False.elim (Nat.not_succ_le_zero 0 hm)
+    | succ m =>
+      cases m with
+      | zero =>
+        exact linear_monomial_nonconstant_data h
+      | succ k =>
+        exact higher_monomial_nonconstant_data h (by simp)
+
+/-- The SOR.6 data package gives nonconstant first variation at any positive
+mode. -/
+theorem monomial_scalar_obstruction_rigidity_data_nonconstantAt
+    {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) {m : Nat} (hm : 1 ≤ m) :
+    NonconstantFirstVariation P m :=
+  (monomial_scalar_obstruction_rigidity_data h).nonconstantAt hm
+
 /-- SOR.6: monomial scalar-obstruction rigidity. -/
 theorem monomial_scalar_obstruction_rigidity {P : ReproductionProblem}
-    (h : MonomialRigidityInputs P) : MonomialPerturbationRigidity P := by
-  intro m hm
-  rcases eq_one_or_two_le_of_one_le hm with hOne | hHigher
-  · rw [hOne]
-    exact linear_monomial_nonconstant h
-  · exact higher_monomial_nonconstant h hHigher
+    (h : MonomialRigidityInputs P) : MonomialPerturbationRigidity P :=
+  (monomial_scalar_obstruction_rigidity_data h).toMonomialPerturbationRigidity
 
 /-- SOR.7: constant first variation forces only the trivial scalar direction. -/
 theorem local_scalar_obstruction_rigidity {P : ReproductionProblem}
     (h : MonomialPerturbationRigidity P) : LocalScalarObstructionRigidity P := by
   intro perturbation hConstant
   exact hConstant (h perturbation.lowestMode perturbation.lowestMode_pos)
+
+/-- SOR.7 from data-carrying monomial scalar-obstruction rigidity. -/
+theorem local_scalar_obstruction_rigidity_of_data {P : ReproductionProblem}
+    (h : MonomialPerturbationRigidityData P) :
+    LocalScalarObstructionRigidity P :=
+  h.toLocalScalarObstructionRigidity
 
 end ScalarObstructionRigidity
 end Drk
