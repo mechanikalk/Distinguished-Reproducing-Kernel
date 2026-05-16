@@ -18,7 +18,7 @@ universe u
 The field `eulerDefect_eq_overlap_sub_phaseContrast` records the local
 calculation of the Euler defect as the difference between the normalized overlap
 and its phase/contrast expression. -/
-structure EulerCancellationData (P : ReproductionProblem) where
+structure EulerCancellationData (P : ReproductionProblem.{u}) where
   overlap : PhaseContrastOverlapData P
   realizedBranch : P.Point -> P.Point -> Prop
   eulerDefect : P.Point -> P.Point -> Complex
@@ -30,7 +30,43 @@ structure EulerCancellationData (P : ReproductionProblem) where
 
 namespace EulerCancellationData
 
-variable {P : ReproductionProblem} (D : EulerCancellationData P)
+variable {P : ReproductionProblem.{u}}
+
+/-- Build Euler-cancellation data from a phase/contrast overlap by defining the
+Euler defect to be the overlap-minus-phase/contrast expression. -/
+noncomputable def ofPhaseContrastOverlap
+    (overlap : PhaseContrastOverlapData P)
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    EulerCancellationData P where
+  overlap := overlap
+  realizedBranch := realizedBranch
+  eulerDefect z w :=
+    overlap.normalizedOverlap z w -
+      overlap.phase z w * overlap.contrastProfile (overlap.contrast z w)
+  eulerDefect_eq_overlap_sub_phaseContrast := by
+    intro z w _hBranch
+    rfl
+
+/-- Build Euler-cancellation data directly from a kernel-normalized overlap,
+once the analytic layer supplies holomorphy and phase/contrast certificates. -/
+noncomputable def ofKernelNormalizedOverlap
+    (kernelOverlap : KernelNormalizedOverlapData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        kernelOverlap.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w))
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    EulerCancellationData P :=
+  ofPhaseContrastOverlap
+    (kernelOverlap.toPhaseContrastOverlapData
+      holomorphicCertificate certificate phase contrast contrastProfile phase_contrast_eq)
+    realizedBranch
+
+variable (D : EulerCancellationData P)
 
 /-- The Euler defect vanishes on the realized branch. -/
 def VanishesOnRealizedBranch : Prop :=
