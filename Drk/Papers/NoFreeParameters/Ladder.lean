@@ -602,6 +602,15 @@ theorem closedStateHasExtraState :
   ExactFixedPoint.closedState_has_extra_state
     (SelectionFromLadderData.exactFixedPoint D)
 
+/-- The ladder output keeps the exact pair output and a concrete extra
+closed-state witness on the same closed state. -/
+theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  ExactFixedPoint.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+    (SelectionFromLadderData.exactFixedPoint D)
+
 /-- The selected reproduction channel carried by the unified normalization
 inside the final ladder output. -/
 noncomputable def selectedChannel : ReproductionChannel P :=

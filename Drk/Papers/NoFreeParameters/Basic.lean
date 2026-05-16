@@ -1140,6 +1140,15 @@ theorem closedStateHasExtraState
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
   h.nonProjectiveExact.closedState_has_extra_state
 
+/-- Selection hypotheses keep the exact pair output and a concrete extra
+closed-state witness on the same closed state. -/
+theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  h.nonProjectiveExact.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+
 /-- Selection hypotheses exclude nontrivial projective scalar closure. -/
 theorem not_projectivelyClosed
     (h : SelectionHypotheses.{u, v} P) : ¬ ProjectivelyClosed P :=

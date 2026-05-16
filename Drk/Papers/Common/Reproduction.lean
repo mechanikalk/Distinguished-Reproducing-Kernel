@@ -294,6 +294,13 @@ theorem has_extra_state :
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx⟩
 
+/-- Exact closure outputs `(K, Σ')` and, for the same closed-state witness,
+exhibits content in `Σ'` outside the maintained kernel. -/
+theorem closureOutput_eq_kernel_closedState_and_has_extra_state :
+    S.closureOutput = (P.Kernel, S.closedState) ∧
+      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  ⟨S.closureOutput_eq_kernel_closedState, S.has_extra_state⟩
+
 end ExactClosedState
 
 /-- Exact fixed point reproduction in the DRK sense.
@@ -304,6 +311,17 @@ properly contained.
 -/
 def ExactFixedPoint (P : ReproductionProblem.{u}) : Prop :=
   Nonempty (ExactClosedState.{u} P)
+
+namespace ExactClosedState
+
+variable {P : ReproductionProblem}
+
+/-- A concrete exact closed-state witness gives the proposition-level exact
+fixed-point package. -/
+theorem toExactFixedPoint (S : ExactClosedState P) : ExactFixedPoint P :=
+  ⟨S⟩
+
+end ExactClosedState
 
 namespace ExactFixedPoint
 
@@ -380,6 +398,16 @@ theorem closedState_has_extra_state (h : ExactFixedPoint P) :
   rcases h with ⟨S⟩
   exact ⟨S, S.has_extra_state⟩
 
+/-- Exactness produces one closed-state witness where the exact closure output
+is `(K, Σ')` and `Σ'` contains content outside the maintained-kernel substate. -/
+theorem closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+    (h : ExactFixedPoint P) :
+    ∃ S : ExactClosedState.{u} P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate := by
+  rcases h with ⟨S⟩
+  exact ⟨S, S.closureOutput_eq_kernel_closedState_and_has_extra_state⟩
+
 end ExactFixedPoint
 
 /-- Failed projective closure of the maintained-kernel component: reproduction
@@ -391,6 +419,19 @@ def ProjectivelyClosed (P : ReproductionProblem) : Prop :=
 /-- The primitive fixed point law rules out nontrivial projective closure. -/
 def NonProjectiveExact (P : ReproductionProblem) : Prop :=
   ExactFixedPoint P ∧ ¬ ProjectivelyClosed P
+
+namespace ExactClosedState
+
+variable {P : ReproductionProblem}
+
+/-- A concrete exact closed-state witness plus projective exclusion gives the
+non-projective exactness package. -/
+theorem toNonProjectiveExact (S : ExactClosedState P)
+    (hnot : ¬ ProjectivelyClosed P) :
+    NonProjectiveExact P :=
+  ⟨S.toExactFixedPoint, hnot⟩
+
+end ExactClosedState
 
 namespace NonProjectiveExact
 
@@ -450,6 +491,15 @@ theorem closedState_has_extra_state (h : NonProjectiveExact P) :
     ∃ S : ExactClosedState P,
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
   h.exactFixedPoint.closedState_has_extra_state
+
+/-- Non-projective exactness keeps the exact pair output and an extra
+closed-state witness outside the maintained kernel on the same closed state. -/
+theorem closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+    (h : NonProjectiveExact P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  h.exactFixedPoint.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
 
 /-- Non-projective exactness rules out nontrivial projective closure. -/
 theorem not_projectivelyClosed (h : NonProjectiveExact P) :

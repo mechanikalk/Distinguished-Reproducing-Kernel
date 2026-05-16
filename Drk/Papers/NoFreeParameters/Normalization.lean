@@ -145,6 +145,14 @@ theorem closedStateHasExtraState :
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
   D.nonProjectiveExact.closedState_has_extra_state
 
+/-- Unified normalization data keeps the exact pair output and a concrete
+extra closed-state witness on the same closed state. -/
+theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+
 /-- Unified normalization data rules out nontrivial projective closure. -/
 theorem not_projectivelyClosed : ¬ ProjectivelyClosed P :=
   D.nonProjectiveExact.2
@@ -267,6 +275,16 @@ theorem closedStateHasExtraState
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate := by
   rcases h with ⟨hUnified⟩
   exact hUnified.closedStateHasExtraState
+
+/-- Unified exact normalization keeps the exact pair output and a concrete
+extra closed-state witness on the same closed state. -/
+theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.closureOutput = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
 
 /-- Unified exact normalization rules out nontrivial projective closure. -/
 theorem not_projectivelyClosed
