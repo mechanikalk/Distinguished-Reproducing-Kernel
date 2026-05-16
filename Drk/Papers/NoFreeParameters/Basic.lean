@@ -618,6 +618,21 @@ noncomputable def normalizedBallMap :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   G.globalTopology.normalizedBallMap
 
+/-- FPL 12.2, concrete-homeomorphism form: the normalized global domain is
+identified with the Euclidean unit ball by the GBR homeomorphism. -/
+noncomputable def normalizedBallHomeomorph :
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      G.globalTopology.normalizedBallModel.pointTopology inferInstance :=
+  G.globalTopology.normalizedBallHomeomorph
+
+/-- The retained normalized-ball homeomorphism has the ladder's normalized
+coordinate map as its forward function. -/
+theorem normalizedBallHomeomorph_toFun :
+    (G.normalizedBallHomeomorph :
+      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
+      G.normalizedBallMap :=
+  rfl
+
 /-- FPL 12.2, concrete-map form: the inverse normalized global Euclidean-ball
 coordinate map. -/
 noncomputable def normalizedBallInverse
@@ -925,6 +940,22 @@ noncomputable def normalizedBallMap
     (C : CanonicalCH2NormalizationData.{u, v} P) :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   C.globalIdentification.normalizedBallMap
+
+/-- The canonical normalized Euclidean-ball homeomorphism. -/
+noncomputable def normalizedBallHomeomorph
+    (C : CanonicalCH2NormalizationData.{u, v} P) :
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance :=
+  C.globalIdentification.normalizedBallHomeomorph
+
+/-- The canonical normalized-ball homeomorphism has the canonical normalized
+coordinate map as its forward function. -/
+theorem normalizedBallHomeomorph_toFun :
+    (CanonicalCH2NormalizationData.normalizedBallHomeomorph C :
+      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
+      CanonicalCH2NormalizationData.normalizedBallMap C :=
+  rfl
 
 /-- The inverse canonical normalized Euclidean-ball coordinate map. -/
 noncomputable def normalizedBallInverse

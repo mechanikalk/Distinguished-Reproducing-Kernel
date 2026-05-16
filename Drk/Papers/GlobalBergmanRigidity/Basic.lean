@@ -338,6 +338,21 @@ noncomputable def normalizedBallMap :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   T.normalizedBallModel.normalizedBallMap
 
+/-- The concrete homeomorphism identifying the normalized global domain with
+the Euclidean complex unit ball. -/
+noncomputable def normalizedBallHomeomorph :
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      T.normalizedBallModel.pointTopology inferInstance :=
+  T.normalizedBallModel.normalizedBallHomeomorph
+
+/-- The retained homeomorphism has the normalized coordinate map as its
+forward function. -/
+theorem normalizedBallHomeomorph_toFun :
+    (T.normalizedBallHomeomorph :
+      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
+      T.normalizedBallMap :=
+  rfl
+
 /-- The inverse normalized coordinate map from the Euclidean complex ball. -/
 noncomputable def normalizedBallInverse
     (T : GlobalCH2TopologyData P) :

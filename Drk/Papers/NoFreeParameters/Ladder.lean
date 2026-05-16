@@ -953,6 +953,22 @@ noncomputable def canonicalNormalizedBallMap :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   CanonicalCH2NormalizationData.normalizedBallMap D.canonical
 
+/-- The canonical normalized Euclidean-ball homeomorphism retained by the
+ladder. -/
+noncomputable def canonicalNormalizedBallHomeomorph :
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance :=
+  CanonicalCH2NormalizationData.normalizedBallHomeomorph D.canonical
+
+/-- The canonical normalized-ball homeomorphism has the retained canonical map
+as its forward function. -/
+theorem canonicalNormalizedBallHomeomorph_toFun :
+    (D.canonicalNormalizedBallHomeomorph :
+      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
+      D.canonicalNormalizedBallMap :=
+  rfl
+
 /-- The inverse canonical normalized Euclidean-ball coordinate map retained by
 the ladder. -/
 noncomputable def canonicalNormalizedBallInverse :
@@ -1030,6 +1046,21 @@ theorem normalizedDomainIsBall :
 noncomputable def normalizedBallMap :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
   D.globalIdentification.normalizedBallMap
+
+/-- The normalized Euclidean-ball homeomorphism retained by the ladder. -/
+noncomputable def normalizedBallHomeomorph :
+    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+      D.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance :=
+  D.globalIdentification.normalizedBallHomeomorph
+
+/-- The normalized-ball homeomorphism has the retained normalized coordinate
+map as its forward function. -/
+theorem normalizedBallHomeomorph_toFun :
+    (D.normalizedBallHomeomorph :
+      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
+      D.normalizedBallMap :=
+  rfl
 
 /-- The inverse normalized Euclidean-ball coordinate map retained by the
 ladder. -/
