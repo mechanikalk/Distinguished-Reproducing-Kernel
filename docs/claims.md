@@ -95,6 +95,14 @@ imported companion-paper outputs and structured FPL data.
   `SelectionFromLadderData.canonicalCompleteModel`,
   `SelectionFromLadderData.canonicalSimplyConnectedModel`, and
   `SelectionFromLadderData.canonicalNormalizedBallModel`.
+- FPL Section 6 now exposes the closed-form Euclidean intrinsic-radial witness
+  data directly from `ClosedFormEuclideanIntrinsicRadialData`, including
+  `ClosedFormEuclideanIntrinsicRadialData.complexForm_dimension`,
+  `ClosedFormEuclideanIntrinsicRadialData.diagonalForm_dimension`,
+  `ClosedFormEuclideanIntrinsicRadialData.complexForm_contrast_eq`,
+  `ClosedFormEuclideanIntrinsicRadialData.complexForm_profile_eq`,
+  `ClosedFormEuclideanIntrinsicRadialData.diagonalForm_radius_eq`, and
+  `ClosedFormEuclideanIntrinsicRadialData.diagonalForm_profile_eq`.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:

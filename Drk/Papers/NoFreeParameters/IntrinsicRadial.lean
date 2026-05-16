@@ -568,6 +568,54 @@ theorem diagonalRadialForm
 
 variable (D : ClosedFormEuclideanIntrinsicRadialData P)
 
+/-- The retained off-diagonal witness uses the closed-form Euclidean
+dimension. -/
+theorem complexForm_dimension :
+    D.complexForm.dimension = D.closedForm.dimension := by
+  rw [D.complexForm_eq_closedForm]
+  rfl
+
+/-- The retained diagonal witness uses the closed-form Euclidean dimension. -/
+theorem diagonalForm_dimension :
+    D.diagonalForm.dimension = D.closedForm.dimension := by
+  rw [D.diagonalForm_eq_closedForm]
+  rfl
+
+/-- The retained off-diagonal witness uses the closed-form Hermitian contrast
+coordinate. -/
+theorem complexForm_contrast_eq (z w : P.Point) :
+    D.complexForm.ballForm.contrast
+        (D.complexForm.identify z) (D.complexForm.identify w) =
+      BoundaryScalarObstruction.complexEuclideanBallHermitian
+        D.closedForm.dimension (D.closedForm.identify z)
+        (D.closedForm.identify w) := by
+  rw [D.complexForm_eq_closedForm]
+  rfl
+
+/-- The retained off-diagonal witness uses the closed-form power-law profile. -/
+theorem complexForm_profile_eq (ζ : Complex) :
+    D.complexForm.ballForm.profile ζ =
+      ((1 : Complex) - ζ) ^ (-(D.closedForm.exponent : Int)) := by
+  rw [D.complexForm_eq_closedForm]
+  rfl
+
+/-- The retained diagonal witness uses the intrinsic radius of the closed-form
+Euclidean ball model. -/
+theorem diagonalForm_radius_eq (z : P.Point) :
+    D.diagonalForm.ballForm.radius (D.diagonalForm.identify z) =
+      intrinsicRadius D.closedForm.dimension (D.closedForm.identify z) := by
+  rw [D.diagonalForm_eq_closedForm]
+  rfl
+
+/-- The retained diagonal witness uses the closed-form intrinsic-radius
+power-law profile. -/
+theorem diagonalForm_profile_eq (r : ℝ) :
+    D.diagonalForm.ballForm.profile r =
+      ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^
+        (-(D.closedForm.exponent : Int)) := by
+  rw [D.diagonalForm_eq_closedForm]
+  rfl
+
 /-- The retained off-diagonal witness rewrites the abstract kernel through its
 selected complex contrast profile. -/
 theorem complexForm_kernel_eq_profile (z w : P.Point) :
