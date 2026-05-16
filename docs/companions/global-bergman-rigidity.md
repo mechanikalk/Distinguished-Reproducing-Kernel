@@ -21,7 +21,7 @@ final complex-hyperbolic identification.
 | GBR.4 | Lemma: order-J coefficient correction changes boundary deformation factor | Connects coefficient perturbation to nonconstant boundary factor | `OrderJCoefficientCorrection.changes_boundary_deformation` | Uses BSO.5/BSO.6 |
 | GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness routed through the BSO two-axis witness interface rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `OrderJBoundaryTransfer.twoAxisFrame`, `OrderJBoundaryTransfer.nonRadialWitness`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData`, `TaylorPathInductionHypotheses.boundaryTransfer_valuesSeparate`, `TaylorPathInductionHypotheses.boundaryTransfer_isNonRadial` | Supports GBR.6 |
 | GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.convolution_size_estimate`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw`, `TaylorPathRigidityProofData`, `taylor_path_rigidity_proof_data`, `TaylorPathRigidityProofData.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
-| GBR.7 | Remark: global topology/domain package | Marks imported global-geometry obligations for FPL's final identification | `CompleteGlobalModel`, `SimplyConnectedGlobalModel`, `NormalizedBallModel`, `GlobalCH2TopologyData` | Supplies FPL 12.1-12.3 |
+| GBR.7 | Remark: global topology/domain package | Marks imported global-geometry obligations for FPL's final identification through named constructors and projection lemmas | `completeGlobalModel`, `simplyConnectedGlobalModel`, `normalizedBallModel`, `globalCH2TopologyData`, `GlobalCH2TopologyData.completeSpace`, `GlobalCH2TopologyData.simplyConnectedSpace`, `GlobalCH2TopologyData.normalizedBallHomeomorph` | Supplies FPL 12.1-12.3 |
 
 ## Constructed Bridges
 
@@ -35,6 +35,11 @@ final complex-hyperbolic identification.
   `CompleteSpace` witness, simple connectedness is mathlib's
   `SimplyConnectedSpace`, and ball identification is a concrete homeomorphism
   to the norm-compatible `ComplexEuclideanOpenUnitBall 2`.
+- `completeGlobalModel`, `simplyConnectedGlobalModel`, `normalizedBallModel`,
+  and `globalCH2TopologyData` are concrete constructors for the final global
+  topology package.  Their simp projection lemmas make FPL's downstream
+  imports use the actual mathlib structures without re-unpacking anonymous
+  witnesses.
 - `RadialWeightPowerLawIdentity` closes the formal part of GBR.1: it records a
   radius, the actual radial weight, a radial profile, the selected power-law
   profile, the pointwise equality between those profiles, and the reconstruction
@@ -112,12 +117,21 @@ final complex-hyperbolic identification.
 - `radial_weight_rigidity_proof_data_kernel_eq_powerLaw`
 - `radial_weight_rigidity_proof_data_kernel_hermitian`
 - `CompleteGlobalModel`
+- `completeGlobalModel`
+- `completeGlobalModel_pointUniformity`
+- `completeGlobalModel_completeSpace`
 - `CompleteGlobalModel.toGlobalComplete`
 - `CompleteGlobalModel.completeSpace_holds`
 - `SimplyConnectedGlobalModel`
+- `simplyConnectedGlobalModel`
+- `simplyConnectedGlobalModel_pointTopology`
+- `simplyConnectedGlobalModel_simplyConnectedSpace`
 - `SimplyConnectedGlobalModel.toGlobalSimplyConnected`
 - `SimplyConnectedGlobalModel.simplyConnectedSpace_holds`
 - `NormalizedBallModel`
+- `normalizedBallModel`
+- `normalizedBallModel_pointTopology`
+- `normalizedBallModel_normalizedBallHomeomorph`
 - `NormalizedBallModel.toNormalizedDomainIsBall`
 - `NormalizedBallModel.normalizedBallMap`
 - `NormalizedBallModel.normalizedBallInverse`
@@ -142,6 +156,10 @@ final complex-hyperbolic identification.
 - `NormalizedDomainIsBall.normalizedBallMap_continuous`
 - `NormalizedDomainIsBall.normalizedBallInverse_continuous`
 - `GlobalCH2TopologyData`
+- `globalCH2TopologyData`
+- `globalCH2TopologyData_completeModel`
+- `globalCH2TopologyData_simplyConnectedModel`
+- `globalCH2TopologyData_normalizedBallModel`
 - `GlobalCH2TopologyData.toGlobalComplete`
 - `GlobalCH2TopologyData.complete_holds`
 - `GlobalCH2TopologyData.completeSpace`

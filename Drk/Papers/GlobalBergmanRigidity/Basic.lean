@@ -78,6 +78,89 @@ dimension two. -/
 def NormalizedDomainIsBall (P : ReproductionProblem) : Prop :=
   Nonempty (NormalizedBallModel P)
 
+/-- Constructor for concrete global completeness data. -/
+def completeGlobalModel {P : ReproductionProblem}
+    (pointUniformity : UniformSpace P.Point)
+    (completeSpace : @CompleteSpace P.Point pointUniformity) :
+    CompleteGlobalModel P where
+  pointUniformity := pointUniformity
+  completeSpace := completeSpace
+
+@[simp]
+theorem completeGlobalModel_pointUniformity {P : ReproductionProblem}
+    (pointUniformity : UniformSpace P.Point)
+    (completeSpace : @CompleteSpace P.Point pointUniformity) :
+    (completeGlobalModel pointUniformity completeSpace).pointUniformity =
+      pointUniformity :=
+  rfl
+
+@[simp]
+theorem completeGlobalModel_completeSpace {P : ReproductionProblem}
+    (pointUniformity : UniformSpace P.Point)
+    (completeSpace : @CompleteSpace P.Point pointUniformity) :
+    (completeGlobalModel pointUniformity completeSpace).completeSpace =
+      completeSpace :=
+  rfl
+
+/-- Constructor for concrete global simple-connectedness data. -/
+def simplyConnectedGlobalModel {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (simplyConnectedSpace : @SimplyConnectedSpace P.Point pointTopology) :
+    SimplyConnectedGlobalModel P where
+  pointTopology := pointTopology
+  simplyConnectedSpace := simplyConnectedSpace
+
+@[simp]
+theorem simplyConnectedGlobalModel_pointTopology {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (simplyConnectedSpace : @SimplyConnectedSpace P.Point pointTopology) :
+    (simplyConnectedGlobalModel
+      pointTopology simplyConnectedSpace).pointTopology = pointTopology :=
+  rfl
+
+@[simp]
+theorem simplyConnectedGlobalModel_simplyConnectedSpace
+    {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (simplyConnectedSpace : @SimplyConnectedSpace P.Point pointTopology) :
+    (simplyConnectedGlobalModel
+      pointTopology simplyConnectedSpace).simplyConnectedSpace =
+      simplyConnectedSpace :=
+  rfl
+
+/-- Constructor for concrete normalized ball-domain data. -/
+def normalizedBallModel {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (normalizedBallHomeomorph :
+      @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+        pointTopology inferInstance) :
+    NormalizedBallModel P where
+  pointTopology := pointTopology
+  normalizedBallHomeomorph := normalizedBallHomeomorph
+
+@[simp]
+theorem normalizedBallModel_pointTopology {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (normalizedBallHomeomorph :
+      @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+        pointTopology inferInstance) :
+    (normalizedBallModel
+      pointTopology normalizedBallHomeomorph).pointTopology =
+      pointTopology :=
+  rfl
+
+@[simp]
+theorem normalizedBallModel_normalizedBallHomeomorph
+    {P : ReproductionProblem}
+    (pointTopology : TopologicalSpace P.Point)
+    (normalizedBallHomeomorph :
+      @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
+        pointTopology inferInstance) :
+    (normalizedBallModel
+      pointTopology normalizedBallHomeomorph).normalizedBallHomeomorph =
+      normalizedBallHomeomorph :=
+  rfl
+
 namespace CompleteGlobalModel
 
 variable {P : ReproductionProblem}
@@ -277,6 +360,46 @@ structure GlobalCH2TopologyData (P : ReproductionProblem) where
   completeModel : CompleteGlobalModel P
   simplyConnectedModel : SimplyConnectedGlobalModel P
   normalizedBallModel : NormalizedBallModel P
+
+/-- Constructor for the global `CH²` topology/domain package. -/
+def globalCH2TopologyData {P : ReproductionProblem}
+    (completeModel : CompleteGlobalModel P)
+    (simplyConnectedModel : SimplyConnectedGlobalModel P)
+    (normalizedBallModel : NormalizedBallModel P) :
+    GlobalCH2TopologyData P where
+  completeModel := completeModel
+  simplyConnectedModel := simplyConnectedModel
+  normalizedBallModel := normalizedBallModel
+
+@[simp]
+theorem globalCH2TopologyData_completeModel {P : ReproductionProblem}
+    (completeModel : CompleteGlobalModel P)
+    (simplyConnectedModel : SimplyConnectedGlobalModel P)
+    (normalizedBallModel : NormalizedBallModel P) :
+    (globalCH2TopologyData
+      completeModel simplyConnectedModel normalizedBallModel).completeModel =
+      completeModel :=
+  rfl
+
+@[simp]
+theorem globalCH2TopologyData_simplyConnectedModel {P : ReproductionProblem}
+    (completeModel : CompleteGlobalModel P)
+    (simplyConnectedModel : SimplyConnectedGlobalModel P)
+    (normalizedBallModel : NormalizedBallModel P) :
+    (globalCH2TopologyData
+      completeModel simplyConnectedModel
+      normalizedBallModel).simplyConnectedModel = simplyConnectedModel :=
+  rfl
+
+@[simp]
+theorem globalCH2TopologyData_normalizedBallModel {P : ReproductionProblem}
+    (completeModel : CompleteGlobalModel P)
+    (simplyConnectedModel : SimplyConnectedGlobalModel P)
+    (normalizedBallModel : NormalizedBallModel P) :
+    (globalCH2TopologyData
+      completeModel simplyConnectedModel
+      normalizedBallModel).normalizedBallModel = normalizedBallModel :=
+  rfl
 
 namespace GlobalCH2TopologyData
 
