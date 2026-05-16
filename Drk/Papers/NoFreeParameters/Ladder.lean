@@ -47,7 +47,12 @@ structure SelectionFromLadderData (P : ReproductionProblem) where
   unified : UnifiedExactNormalizationData.{u, v} P
   geometry : ReproductionGeometry P
   singleChannel : SingleNormalizationChannel P
+  exteriorAbsorptionData : ExteriorAbsorptionData P
+  geometry_eq_exteriorAbsorptionData_form :
+    geometry = exteriorAbsorptionData.form.geometry
   exteriorAbsorption : SingleChannelExteriorAbsorption
+  exteriorAbsorption_eq_data_projection :
+    exteriorAbsorption = exteriorAbsorptionData.toSingleChannelExteriorAbsorption
   dimension_eq_two : exteriorAbsorption.complexDimension = 2
   curvature : CurvatureNormalized P
   globalIdentification : GloballyIdentifiedCH2.{u, v} P
@@ -259,6 +264,53 @@ theorem singleChannel_selectedChannel_exact :
     P.Closure D.singleChannel.selectedChannel.normalizedKernel = P.Kernel :=
   D.singleChannel.selectedChannel_exact
 
+/-- The final ladder output retains the original Section 8 exterior absorption
+form. -/
+def exteriorAbsorptionForm : SectionAbsorptionForm P :=
+  D.exteriorAbsorptionData.form
+
+/-- The retained geometry is the geometry carried by the Section 8 exterior
+absorption form. -/
+theorem geometry_eq_exteriorAbsorptionGeometry :
+    D.geometry = D.exteriorAbsorptionForm.geometry :=
+  D.geometry_eq_exteriorAbsorptionData_form
+
+/-- The retained Section 8 exterior absorption form carries the ladder's
+geometry. -/
+theorem exteriorAbsorptionGeometry_eq :
+    D.exteriorAbsorptionForm.geometry = D.geometry :=
+  D.geometry_eq_exteriorAbsorptionGeometry.symm
+
+/-- The final ladder output records that its projected single-channel exterior
+absorption package comes from the full Section 8 exterior absorption data. -/
+theorem exteriorAbsorption_eq_dataProjection :
+    D.exteriorAbsorption =
+      D.exteriorAbsorptionData.toSingleChannelExteriorAbsorption :=
+  D.exteriorAbsorption_eq_data_projection
+
+/-- The final ladder output retains the Section 8 contact-degree compatibility
+relation. -/
+theorem exteriorAbsorptionContactCompatible :
+    D.exteriorAbsorptionForm.complexDimension - 1 =
+      D.exteriorAbsorptionForm.boundaryContactDegree :=
+  D.exteriorAbsorptionData.contactCompatible_holds
+
+/-- The final ladder output retains rank-one exterior nilpotence. -/
+theorem exteriorAbsorptionRankOneExteriorNilpotent :
+    D.exteriorAbsorptionForm.RankOneExteriorNilpotent :=
+  D.exteriorAbsorptionData.rankOneExteriorNilpotent
+
+/-- The final ladder output identifies the absorber's exterior rank as one. -/
+theorem exteriorAbsorptionAbsorberExteriorRank_eq_one :
+    D.exteriorAbsorptionForm.absorber.exteriorRank = 1 :=
+  D.exteriorAbsorptionData.absorber_exteriorRank_eq_one
+
+/-- The final ladder output keeps the numerical absorption relation
+`n - 1 = 1`. -/
+theorem exteriorAbsorptionBoundaryContactDegree_eq_one :
+    D.exteriorAbsorptionForm.complexDimension - 1 = 1 :=
+  D.exteriorAbsorptionData.boundaryContactDegree_eq_one
+
 /-- The canonical model produced by the ladder has four real dimensions. -/
 theorem canonicalRealDimension_eq_four :
     D.canonical.realDimension = 4 :=
@@ -274,6 +326,12 @@ theorem curvatureComplexDimension_eq :
 theorem exteriorAbsorptionDimension_eq_two :
     D.exteriorAbsorption.complexDimension = 2 :=
   D.dimension_eq_two
+
+/-- The retained full Section 8 exterior absorption data also forces complex
+dimension two. -/
+theorem exteriorAbsorptionDataDimension_eq_two :
+    D.exteriorAbsorptionForm.complexDimension = 2 :=
+  D.exteriorAbsorptionData.complexDimension_eq_two
 
 /-- The stored curvature normalization also has complex dimension two. -/
 theorem curvatureComplexDimension_eq_two :
@@ -472,7 +530,10 @@ noncomputable def selection_from_ladder_data
     { unified := hUnifiedData
       geometry := L.exteriorAbsorption.form.geometry
       singleChannel := hSingle
+      exteriorAbsorptionData := L.exteriorAbsorption
+      geometry_eq_exteriorAbsorptionData_form := rfl
       exteriorAbsorption := hAbs
+      exteriorAbsorption_eq_data_projection := rfl
       dimension_eq_two := hDim2
       curvature := hCurv
       globalIdentification := hGlobal
