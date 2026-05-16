@@ -497,6 +497,187 @@ theorem toPhaseContrastOverlapData_stored_compatible
 
 end KernelNormalizedOverlapData
 
+/-- Kernel-normalized overlap together with the analytic phase/contrast data
+needed by FPL 2.1 and 2.5.
+
+This package keeps the denominator construction, holomorphy certificate, phase,
+contrast coordinate, contrast profile, and pointwise phase/contrast rewrite as
+one object.  Later layers can therefore consume a single structured overlap
+witness instead of rebuilding a long list of compatible arguments. -/
+structure KernelPhaseContrastOverlapData (P : ReproductionProblem.{u}) where
+  kernelOverlap : KernelNormalizedOverlapData P
+  holomorphicCertificate : Type u
+  certificate : holomorphicCertificate
+  phase : P.Point -> P.Point -> Complex
+  contrast : P.Point -> P.Point -> ℝ
+  contrastProfile : ℝ -> Complex
+  phase_contrast_eq :
+    ∀ z w : P.Point,
+      kernelOverlap.normalizedOverlap z w =
+        phase z w * contrastProfile (contrast z w)
+
+namespace KernelPhaseContrastOverlapData
+
+variable {P : ReproductionProblem.{u}} (D : KernelPhaseContrastOverlapData P)
+
+/-- The normalized overlap carried by the structured package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.kernelOverlap.normalizedOverlap
+
+/-- The stored holomorphic normalized-overlap object. -/
+noncomputable def holomorphicOverlap :
+    HolomorphicNormalizedOverlapData P :=
+  D.kernelOverlap.toHolomorphicNormalizedOverlapData
+    D.holomorphicCertificate D.certificate
+
+/-- The stored phase/contrast overlap object. -/
+noncomputable def toPhaseContrastOverlapData :
+    PhaseContrastOverlapData P :=
+  D.kernelOverlap.toPhaseContrastOverlapData
+    D.holomorphicCertificate D.certificate
+    D.phase D.contrast D.contrastProfile D.phase_contrast_eq
+
+/-- Projection to phase/contrast data keeps the kernel-normalized overlap. -/
+theorem toPhaseContrastOverlapData_normalizedOverlap :
+    D.toPhaseContrastOverlapData.normalizedOverlap = D.normalizedOverlap :=
+  rfl
+
+/-- Projection to phase/contrast data keeps the stored holomorphic-overlap
+object. -/
+theorem toPhaseContrastOverlapData_holomorphicOverlap :
+    D.toPhaseContrastOverlapData.holomorphicOverlap = D.holomorphicOverlap :=
+  rfl
+
+/-- Projection to phase/contrast data keeps the supplied phase function. -/
+@[simp]
+theorem toPhaseContrastOverlapData_phase :
+    D.toPhaseContrastOverlapData.phase = D.phase :=
+  rfl
+
+/-- Projection to phase/contrast data keeps the supplied contrast coordinate. -/
+@[simp]
+theorem toPhaseContrastOverlapData_contrast :
+    D.toPhaseContrastOverlapData.contrast = D.contrast :=
+  rfl
+
+/-- Projection to phase/contrast data keeps the supplied contrast profile. -/
+@[simp]
+theorem toPhaseContrastOverlapData_contrastProfile :
+    D.toPhaseContrastOverlapData.contrastProfile = D.contrastProfile :=
+  rfl
+
+/-- The structured package exposes the pointwise phase/contrast rewrite. -/
+theorem normalizedOverlap_eq_phaseContrast (z w : P.Point) :
+    D.normalizedOverlap z w =
+      D.phase z w * D.contrastProfile (D.contrast z w) :=
+  D.phase_contrast_eq z w
+
+/-- The phase/contrast projection is holomorphic in the stored certificate
+sense. -/
+theorem holomorphic :
+    D.toPhaseContrastOverlapData.Holomorphic :=
+  D.toPhaseContrastOverlapData.holomorphic
+
+/-- The stored holomorphy certificate is available as concrete data. -/
+theorem storedHolomorphicCertificate :
+    D.toPhaseContrastOverlapData.storedHolomorphicCertificate =
+      D.certificate :=
+  rfl
+
+/-- The structured package directly exposes phase/contrast compatibility. -/
+theorem phaseContrastCompatible :
+    D.toPhaseContrastOverlapData.PhaseContrastCompatible :=
+  D.toPhaseContrastOverlapData.stored_phase_contrast_compatibility
+
+/-- The kernel-normalized overlap still has diagonal value one. -/
+theorem normalizedOverlap_diag_eq_one (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.kernelOverlap.normalizedOverlap_diag_eq_one z
+
+/-- Build structured phase/contrast data from closed-form Euclidean power-law
+data.  The closed form supplies the normalized-overlap denominator; the
+analytic layer supplies the holomorphy and phase/contrast certificates. -/
+noncomputable def ofClosedFormEuclideanBall
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    KernelPhaseContrastOverlapData P where
+  kernelOverlap := KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm
+  holomorphicCertificate := holomorphicCertificate
+  certificate := certificate
+  phase := phase
+  contrast := contrast
+  contrastProfile := contrastProfile
+  phase_contrast_eq := phase_contrast_eq
+
+/-- The closed-form Euclidean structured package keeps the closed-form
+kernel-normalized overlap. -/
+theorem ofClosedFormEuclideanBall_kernelOverlap
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).kernelOverlap =
+      KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm :=
+  rfl
+
+/-- The closed-form Euclidean structured package keeps the closed-form
+normalized-overlap function. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).normalizedOverlap =
+      (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap :=
+  rfl
+
+/-- The closed-form Euclidean structured package carries diagonal normalized
+value one. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w))
+    (z : P.Point) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).normalizedOverlap z z = 1 :=
+  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
+    closedForm z
+
+end KernelPhaseContrastOverlapData
+
 /-- Exact normalized coincidence data.
 
 The value `diagonalValue` is the normalized coincidence value.  The two fields

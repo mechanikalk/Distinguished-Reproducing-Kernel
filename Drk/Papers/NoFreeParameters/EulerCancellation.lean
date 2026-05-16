@@ -47,6 +47,40 @@ noncomputable def ofPhaseContrastOverlap
     intro z w _hBranch
     rfl
 
+/-- Build Euler-cancellation data from a structured kernel-normalized
+phase/contrast package. -/
+noncomputable def ofKernelPhaseContrastOverlapData
+    (overlapData : KernelPhaseContrastOverlapData P)
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    EulerCancellationData P :=
+  ofPhaseContrastOverlap overlapData.toPhaseContrastOverlapData realizedBranch
+
+/-- The structured-overlap Euler-cancellation constructor keeps the packaged
+phase/contrast overlap. -/
+theorem ofKernelPhaseContrastOverlapData_overlap
+    (overlapData : KernelPhaseContrastOverlapData P)
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap =
+      overlapData.toPhaseContrastOverlapData :=
+  rfl
+
+/-- The structured-overlap Euler-cancellation constructor keeps the packaged
+normalized-overlap function. -/
+theorem ofKernelPhaseContrastOverlapData_normalizedOverlap
+    (overlapData : KernelPhaseContrastOverlapData P)
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap.normalizedOverlap =
+      overlapData.normalizedOverlap :=
+  rfl
+
+/-- The structured-overlap Euler-cancellation constructor carries the packaged
+phase/contrast compatibility proof. -/
+theorem ofKernelPhaseContrastOverlapData_phaseContrastCompatible
+    (overlapData : KernelPhaseContrastOverlapData P)
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap.PhaseContrastCompatible :=
+  overlapData.phaseContrastCompatible
+
 /-- Build Euler-cancellation data directly from a kernel-normalized overlap,
 once the analytic layer supplies holomorphy and phase/contrast certificates. -/
 noncomputable def ofKernelNormalizedOverlap
@@ -61,9 +95,14 @@ noncomputable def ofKernelNormalizedOverlap
           phase z w * contrastProfile (contrast z w))
     (realizedBranch : P.Point -> P.Point -> Prop) :
     EulerCancellationData P :=
-  ofPhaseContrastOverlap
-    (kernelOverlap.toPhaseContrastOverlapData
-      holomorphicCertificate certificate phase contrast contrastProfile phase_contrast_eq)
+  ofKernelPhaseContrastOverlapData
+    { kernelOverlap := kernelOverlap
+      holomorphicCertificate := holomorphicCertificate
+      certificate := certificate
+      phase := phase
+      contrast := contrast
+      contrastProfile := contrastProfile
+      phase_contrast_eq := phase_contrast_eq }
     realizedBranch
 
 /-- Build Euler-cancellation data directly from closed-form Euclidean
@@ -84,10 +123,11 @@ noncomputable def ofClosedFormEuclideanBall
           phase z w * contrastProfile (contrast z w))
     (realizedBranch : P.Point -> P.Point -> Prop) :
     EulerCancellationData P :=
-  ofKernelNormalizedOverlap
-    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm)
-    holomorphicCertificate certificate phase contrast contrastProfile
-    phase_contrast_eq realizedBranch
+  ofKernelPhaseContrastOverlapData
+    (KernelPhaseContrastOverlapData.ofClosedFormEuclideanBall
+      closedForm holomorphicCertificate certificate phase contrast
+      contrastProfile phase_contrast_eq)
+    realizedBranch
 
 /-- The closed-form Euclidean Euler-cancellation constructor keeps the
 closed-form normalized overlap. -/
@@ -130,6 +170,28 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
       z z = 1 :=
   KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
     closedForm z
+
+/-- The closed-form Euclidean Euler-cancellation constructor factors through
+the structured kernel phase/contrast package. -/
+theorem ofClosedFormEuclideanBall_overlapData
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w))
+    (realizedBranch : P.Point -> P.Point -> Prop) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap =
+      (KernelPhaseContrastOverlapData.ofClosedFormEuclideanBall
+        closedForm holomorphicCertificate certificate phase contrast
+        contrastProfile phase_contrast_eq).toPhaseContrastOverlapData :=
+  rfl
 
 variable (D : EulerCancellationData P)
 
