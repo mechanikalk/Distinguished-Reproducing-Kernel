@@ -792,6 +792,12 @@ theorem standardContactResidue_standardContactVolumeData_totalVolume_ne_zero
     (M.standardContactResidue_standardContactVolumeData).totalVolume ≠ 0 :=
   M.standardContactResidue.storedStandardContactVolumeData_totalVolume_ne_zero
 
+/-- The selected contact residue has a nonzero contact-volume coefficient. -/
+theorem standardContactResidue_coefficient_ne_zero
+    (M : BoundaryBergmanPowerLawModel.{u, v} P) :
+    M.standardContactResidue.contactVolume.coefficient ≠ 0 :=
+  M.standardContactResidue.contactVolume_coefficient_ne_zero
+
 /-- No non-radial boundary deformation factor survives in the selected model. -/
 theorem deformationConstant_holds (M : BoundaryBergmanPowerLawModel.{u, v} P) :
     BoundaryDeformationFactorConstant.{u, v} P :=
@@ -1034,10 +1040,21 @@ theorem contactResidue_standardContactVolumeData_totalVolume_ne_zero :
     D.contactResidue_standardContactVolumeData.totalVolume ≠ 0 :=
   D.contactResidue.storedStandardContactVolumeData_totalVolume_ne_zero
 
+/-- The retained contact residue has a nonzero leading contact-volume
+coefficient. -/
+theorem contactResidue_coefficient_ne_zero :
+    D.contactResidue.contactVolume.coefficient ≠ 0 :=
+  D.contactResidue.contactVolume_coefficient_ne_zero
+
 /-- The package retains the boundary factorization input. -/
 def factorization (D : BoundaryRigidityProofData.{u, v} P) :
     BoundaryFactorizationData.{u, v} P :=
   D.inputs.factorization
+
+/-- The selected boundary model has a nonzero power-law exponent. -/
+theorem boundaryModel_exponent_ne_zero :
+    D.boundaryModel.powerLaw.exponent ≠ 0 :=
+  D.boundaryModel.exponent_ne_zero
 
 /-- The selected boundary model keeps the power-law kernel data supplied to
 the BSO inputs. -/
@@ -1075,6 +1092,13 @@ theorem boundaryModel_standardContactResidue_standardContactVolumeData_totalVolu
   rw [D.boundaryModel_standardContactResidue_standardContactVolumeData]
   exact D.contactResidue_standardContactVolumeData_totalVolume_ne_zero
 
+/-- The selected boundary model's contact residue has a nonzero leading
+contact-volume coefficient. -/
+theorem boundaryModel_standardContactResidue_coefficient_ne_zero :
+    D.boundaryModel.standardContactResidue.contactVolume.coefficient ≠ 0 := by
+  rw [D.boundaryModel_contactResidue]
+  exact D.contactResidue_coefficient_ne_zero
+
 /-- The selected boundary model keeps the deformation-constant theorem produced
 by BSO.5. -/
 theorem boundaryModel_deformationConstant :
@@ -1085,6 +1109,21 @@ theorem boundaryModel_deformationConstant :
 theorem boundaryModel_kernel_eq_powerLaw :
     P.Kernel = D.boundaryModel.powerLaw.modelKernel :=
   D.boundaryModel.kernel_eq_powerLaw
+
+/-- The selected boundary model rejects non-radial boundary deformation
+factors directly. -/
+theorem boundaryModel_rejectsNonRadialBoundaryDeformation
+    (D : BoundaryRigidityProofData.{u, v} P)
+    (L : BoundaryDeformationFactor.{u, v} P) :
+    ¬ L.IsNonRadial :=
+  D.boundaryModel.rejectsNonRadialBoundaryDeformation L
+
+/-- The selected boundary model rejects holomorphic nonconstant boundary
+deformations directly. -/
+theorem boundaryModel_rejectsHolomorphicBoundaryDeformation
+    (D : BoundaryRigidityProofData.{u, v} P)
+    (H : HolomorphicBoundaryDeformation.{u, v} P) : False :=
+  D.boundaryModel.rejectsHolomorphicBoundaryDeformation H
 
 /-- The package rejects non-radial boundary deformation factors via the
 retained deformation-constant theorem. -/

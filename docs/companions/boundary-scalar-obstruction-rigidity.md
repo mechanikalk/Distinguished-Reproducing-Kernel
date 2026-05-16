@@ -242,6 +242,7 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryBergmanPowerLawModel.contactResidue_standard`
 - `BoundaryBergmanPowerLawModel.standardContactResidue_standardContactVolumeData`
 - `BoundaryBergmanPowerLawModel.standardContactResidue_standardContactVolumeData_totalVolume_ne_zero`
+- `BoundaryBergmanPowerLawModel.standardContactResidue_coefficient_ne_zero`
 - `BoundaryBergmanPowerLawModel.deformationConstant_holds`
 - `BoundaryBergmanPowerLawModel.rejectsNonRadialBoundaryDeformation`
 - `BoundaryBergmanPowerLawModel.rejectsHolomorphicBoundaryDeformation`
@@ -253,14 +254,19 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryRigidityProofData.contactResidue_standard`
 - `BoundaryRigidityProofData.contactResidue_standardContactVolumeData`
 - `BoundaryRigidityProofData.contactResidue_standardContactVolumeData_totalVolume_ne_zero`
+- `BoundaryRigidityProofData.contactResidue_coefficient_ne_zero`
 - `BoundaryRigidityProofData.factorization`
+- `BoundaryRigidityProofData.boundaryModel_exponent_ne_zero`
 - `BoundaryRigidityProofData.boundaryModel_powerLaw`
 - `BoundaryRigidityProofData.boundaryModel_contactResidue`
 - `BoundaryRigidityProofData.boundaryModel_contactResidue_standard`
 - `BoundaryRigidityProofData.boundaryModel_standardContactResidue_standardContactVolumeData`
 - `BoundaryRigidityProofData.boundaryModel_standardContactResidue_standardContactVolumeData_totalVolume_ne_zero`
+- `BoundaryRigidityProofData.boundaryModel_standardContactResidue_coefficient_ne_zero`
 - `BoundaryRigidityProofData.boundaryModel_deformationConstant`
 - `BoundaryRigidityProofData.boundaryModel_kernel_eq_powerLaw`
+- `BoundaryRigidityProofData.boundaryModel_rejectsNonRadialBoundaryDeformation`
+- `BoundaryRigidityProofData.boundaryModel_rejectsHolomorphicBoundaryDeformation`
 - `BoundaryRigidityProofData.rejectsNonRadialBoundaryDeformation`
 - `BoundaryRigidityProofData.rejectsHolomorphicBoundaryDeformation`
 - `BoundaryRigidityProofData.toBoundaryBergmanPowerLawClass`
