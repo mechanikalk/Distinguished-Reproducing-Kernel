@@ -49,13 +49,15 @@ namespace SectionAbsorptionForm
 
 variable {P : ReproductionProblem} (A : SectionAbsorptionForm P)
 
-/-- The complex ball model associated to the absorption form's dimension. -/
+/-- The Euclidean complex ball model associated to the absorption form's
+dimension. -/
 abbrev BallModel :=
-  ComplexOpenUnitBall A.complexDimension
+  ComplexEuclideanOpenUnitBall A.complexDimension
 
-/-- The boundary sphere model associated to the absorption form's dimension. -/
+/-- The Euclidean boundary sphere model associated to the absorption form's
+dimension. -/
 abbrev BoundaryModel :=
-  ComplexUnitSphere A.complexDimension
+  ComplexEuclideanUnitSphere A.complexDimension
 
 /-- Compatibility between the boundary contact degree and the complex dimension. -/
 def BoundaryContactCompatible {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
