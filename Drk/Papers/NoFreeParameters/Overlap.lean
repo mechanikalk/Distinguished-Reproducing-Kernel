@@ -656,6 +656,142 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap
       (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap :=
   rfl
 
+/-- The closed-form Euclidean structured package keeps the supplied phase
+function. -/
+@[simp]
+theorem ofClosedFormEuclideanBall_phase
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).phase = phase :=
+  rfl
+
+/-- The closed-form Euclidean structured package keeps the supplied contrast
+coordinate. -/
+@[simp]
+theorem ofClosedFormEuclideanBall_contrast
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).contrast = contrast :=
+  rfl
+
+/-- The closed-form Euclidean structured package keeps the supplied contrast
+profile. -/
+@[simp]
+theorem ofClosedFormEuclideanBall_contrastProfile
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).contrastProfile =
+      contrastProfile :=
+  rfl
+
+/-- The closed-form Euclidean structured package is holomorphic in the stored
+certificate sense. -/
+theorem ofClosedFormEuclideanBall_holomorphic
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).toPhaseContrastOverlapData.Holomorphic :=
+  (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+    phase contrast contrastProfile phase_contrast_eq).holomorphic
+
+/-- The closed-form Euclidean structured package keeps the supplied
+holomorphy certificate as concrete data. -/
+theorem ofClosedFormEuclideanBall_storedHolomorphicCertificate
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile
+      phase_contrast_eq).toPhaseContrastOverlapData.storedHolomorphicCertificate =
+        certificate :=
+  rfl
+
+/-- The closed-form Euclidean structured package exposes the supplied
+pointwise phase/contrast rewrite. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_eq_phaseContrast
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w))
+    (z w : P.Point) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).normalizedOverlap z w =
+      phase z w * contrastProfile (contrast z w) :=
+  phase_contrast_eq z w
+
+/-- The closed-form Euclidean structured package carries phase/contrast
+compatibility directly. -/
+theorem ofClosedFormEuclideanBall_phaseContrastCompatible
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
+      phase contrast contrastProfile phase_contrast_eq).toPhaseContrastOverlapData.PhaseContrastCompatible := by
+  intro z w
+  exact phase_contrast_eq z w
+
 /-- The closed-form Euclidean structured package carries diagonal normalized
 value one. -/
 theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
