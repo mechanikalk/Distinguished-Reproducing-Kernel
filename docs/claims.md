@@ -119,6 +119,8 @@ imported companion-paper outputs and structured FPL data.
   closed-state witness through
   `UnifiedExactNormalizationData.exactClosedState`,
   `UnifiedExactNormalizationData.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  `UnifiedExactNormalization.exactClosedState`,
+  `UnifiedExactNormalization.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   `SelectionHypotheses.exactClosedState`,
   `SelectionHypotheses.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   `SelectionHypothesesData.exactClosedState`, and
