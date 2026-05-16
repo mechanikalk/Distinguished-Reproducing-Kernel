@@ -1937,6 +1937,31 @@ theorem selection_from_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw
     P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
   taylorData.kernel_eq_basePowerLaw
 
+/-- The data-carrying GBR Taylor-path final-selection route exposes the
+selected global power-law kernel equality. -/
+theorem selection_from_taylorPathRigidityProofData_data_kernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = taylorData.globalPowerLaw.powerLaw.modelKernel :=
+  taylorData.globalPowerLaw_kernel_eq_powerLaw
+
+/-- The data-carrying GBR Taylor-path final-selection route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem selection_from_taylorPathRigidityProofData_data_kernel_hermitian
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    taylorData.globalPowerLaw z w
+
 /-- The data-carrying GBR Taylor-path final-selection route keeps the pointwise
 Taylor-correction vanishing theorem. -/
 theorem selection_from_taylorPathRigidityProofData_data_correctionAt_eq_zero
@@ -2159,6 +2184,33 @@ theorem
     (_h : SelectionHypotheses.{u, v} P) :
     P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
   taylorData.kernel_eq_basePowerLaw
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route exposes the
+selected global power-law kernel equality. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_powerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = taylorData.globalPowerLaw.powerLaw.modelKernel :=
+  taylorData.globalPowerLaw_kernel_eq_powerLaw
+
+/-- The Section 8 plus data-carrying GBR Taylor-path route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem
+    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_hermitian
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    taylorData.globalPowerLaw z w
 
 /-- The Section 8 plus data-carrying GBR Taylor-path route keeps the pointwise
 Taylor-correction vanishing theorem. -/

@@ -254,6 +254,8 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_taylorPathRigidityProofData_data_globalPowerLaw`,
   `selection_from_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw`,
   `selection_from_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_kernel_eq_powerLaw`,
+  `selection_from_taylorPathRigidityProofData_data_kernel_hermitian`,
   `selection_from_taylorPathRigidityProofData_data_correctionAt_eq_zero`,
   `selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw`,
   `selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw_powerLaw`,
@@ -262,6 +264,8 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw`,
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw`,
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_powerLaw`,
+  `selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_hermitian`,
   and
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_correctionAt_eq_zero`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
