@@ -79,7 +79,12 @@ Current Lean coverage:
 - Kähler induced-metric data now transports directly: lightweight metric
   tensors pull back along maps, concrete `InducedMetricData` reuses the same
   tensor across potentials differing by constants, and both transports project
-  to the `InducesMetric` wrapper.
+  to the `InducesMetric` wrapper.  Constant-shift transport is also exposed at
+  data level through `InducedMetricData.addConst`,
+  `InducedMetricData.addConst_metricTensor`,
+  `InducedMetricData.addConst_metricAt`,
+  `InducesMetric.addConstData`, and
+  `InducesMetric.addConstData_metricTensor`.
 - Positive scalar multiplication of a Bergman kernel is now connected to the
   Kähler-potential layer: `fromBergmanKernel_nnrealSMul` identifies the induced
   potential with an additive constant shift, and

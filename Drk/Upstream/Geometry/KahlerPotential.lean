@@ -274,6 +274,27 @@ theorem ofDiffersByConstant_metricTensor {ψ : KahlerPotential Ω}
     (M.ofDiffersByConstant h).metricTensor = M.metricTensor :=
   rfl
 
+/-- Adding a constant to a Kähler potential preserves the same concrete
+induced metric tensor. -/
+def addConst (c : ℝ) : InducedMetricData (φ.addConst c) :=
+  M.ofDiffersByConstant (KahlerPotential.differsByConstant_addConst φ c)
+
+@[simp]
+theorem addConst_metricTensor (c : ℝ) :
+    (M.addConst c).metricTensor = M.metricTensor :=
+  rfl
+
+@[simp]
+theorem addConst_tangent (c : ℝ) (z : Ω) :
+    (M.addConst c).tangent z = M.tangent z :=
+  rfl
+
+@[simp]
+theorem addConst_metricAt (c : ℝ) {z : Ω}
+    (v w : (M.addConst c).tangent z) :
+    (M.addConst c).metricAt v w = M.metricAt v w :=
+  rfl
+
 /-- Pull back induced metric data along a map of underlying spaces. -/
 def pullback {Ω Ω' : Type u} {φ : KahlerPotential Ω}
     (M : InducedMetricData φ) (f : Ω' -> Ω) :
@@ -356,12 +377,29 @@ theorem metricTensor_symmetric (h : φ.InducesMetric) (z : Ω)
     (h.metricTensor).eval v w = (h.metricTensor).eval w v :=
   (h.metricTensor).eval_comm v w
 
+/-- Data-level constant-shift transport from an induced-metric proposition:
+use this when subsequent arguments need the concrete metric tensor rather than
+only the proposition wrapper. -/
+noncomputable def addConstData (h : φ.InducesMetric) (c : ℝ) :
+    InducedMetricData (φ.addConst c) :=
+  h.data.addConst c
+
+@[simp]
+theorem addConstData_metricTensor (h : φ.InducesMetric) (c : ℝ) :
+    (h.addConstData c).metricTensor = h.metricTensor :=
+  rfl
+
+/-- The data-level constant-shift transport projects back to the
+proposition-level induced-metric wrapper. -/
+theorem addConstData_toInducesMetric (h : φ.InducesMetric) (c : ℝ) :
+    (φ.addConst c).InducesMetric :=
+  (h.addConstData c).toInducesMetric
+
 /-- Adding a constant to a Kähler potential preserves existence of induced
 metric data. -/
 theorem addConst (h : φ.InducesMetric) (c : ℝ) :
     (φ.addConst c).InducesMetric :=
-  h.data.ofDiffersByConstant_toInducesMetric
-    (KahlerPotential.differsByConstant_addConst φ c)
+  h.addConstData_toInducesMetric c
 
 /-- Any potential differing by a constant from one with induced metric data
 also has induced metric data. -/
