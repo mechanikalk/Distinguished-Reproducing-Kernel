@@ -224,6 +224,17 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_exterior_absorption_radialWeightRigidityProofData`,
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data`, and
   `selection_from_exterior_absorption_taylorPathRigidityProofData`.
+- The GBR proof-data constructors now expose their selected global power-law
+  packages directly via
+  `radial_weight_rigidity_proof_data_globalPowerLaw`,
+  `radial_weight_rigidity_proof_data_globalPowerLaw_powerLaw`,
+  `radial_weight_rigidity_proof_data_kernel_eq_powerLaw`,
+  `radial_weight_rigidity_proof_data_kernel_hermitian`,
+  `taylor_path_rigidity_proof_data_globalPowerLaw`,
+  `taylor_path_rigidity_proof_data_globalPowerLaw_powerLaw`,
+  `taylor_path_rigidity_proof_data_kernel_eq_basePowerLaw`,
+  `taylor_path_rigidity_proof_data_correctionAt_eq_zero`, and
+  `taylor_path_rigidity_proof_data_kernel_hermitian`.
 - The GBR Taylor-path route now exposes the boundary-transfer origin of each
   forced coefficient correction directly through
   `TaylorPathBoundaryTransferData.toTaylorPathForcingData_coefficientCorrectionOfRadialCorrection`,

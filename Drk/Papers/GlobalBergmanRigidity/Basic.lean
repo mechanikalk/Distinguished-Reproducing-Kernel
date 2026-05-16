@@ -528,6 +528,46 @@ theorem radial_weight_rigidity_proof_data_inputs {P : ReproductionProblem}
     (radial_weight_rigidity_proof_data h).inputs = h :=
   rfl
 
+/-- The constructed GBR.1 proof package retains the radial-weight input
+definitionally. -/
+@[simp]
+theorem radial_weight_rigidity_proof_data_radialWeight
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) :
+    (radial_weight_rigidity_proof_data h).radialWeight = h.radialWeight :=
+  rfl
+
+/-- The constructed GBR.1 proof package retains the selected global Bergman
+power-law package definitionally. -/
+@[simp]
+theorem radial_weight_rigidity_proof_data_globalPowerLaw
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) :
+    (radial_weight_rigidity_proof_data h).globalPowerLaw =
+      global_radial_weight_rigidity h :=
+  rfl
+
+/-- The constructed GBR.1 proof package keeps the selected power-law data from
+the radial-weight calculation. -/
+theorem radial_weight_rigidity_proof_data_globalPowerLaw_powerLaw
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) :
+    (radial_weight_rigidity_proof_data h).globalPowerLaw.powerLaw =
+      h.radialWeight.powerLaw :=
+  rfl
+
+/-- The constructed GBR.1 proof package identifies the reproduction kernel with
+the selected radial-weight power-law model kernel. -/
+theorem radial_weight_rigidity_proof_data_kernel_eq_powerLaw
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) :
+    P.Kernel =
+      (radial_weight_rigidity_proof_data h).globalPowerLaw.powerLaw.modelKernel :=
+  (global_radial_weight_rigidity h).kernel_eq_powerLaw
+
+/-- The constructed GBR.1 proof package gives Hermitian symmetry of the
+selected reproduction kernel. -/
+theorem radial_weight_rigidity_proof_data_kernel_hermitian
+    {P : ReproductionProblem} (h : GlobalRadialWeight P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanPowerLaw.kernel_hermitian (global_radial_weight_rigidity h) z w
+
 namespace RadialWeightRigidityProofData
 
 variable {P : ReproductionProblem} (D : RadialWeightRigidityProofData P)
@@ -1175,6 +1215,58 @@ theorem taylor_path_rigidity_proof_data_inputs {P : ReproductionProblem}
     (h : TaylorPathInductionHypotheses.{u, v} P) :
     (taylor_path_rigidity_proof_data h).inputs = h :=
   rfl
+
+/-- The constructed Taylor-path proof package retains the forcing data
+definitionally. -/
+@[simp]
+theorem taylor_path_rigidity_proof_data_forcing {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    (taylor_path_rigidity_proof_data h).forcing = h.forcing :=
+  rfl
+
+/-- The constructed Taylor-path proof package retains the selected global
+Bergman power-law package definitionally. -/
+@[simp]
+theorem taylor_path_rigidity_proof_data_globalPowerLaw
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    (taylor_path_rigidity_proof_data h).globalPowerLaw =
+      taylor_path_global_bergman_rigidity h :=
+  rfl
+
+/-- The constructed Taylor-path proof package keeps the Taylor expansion's base
+power-law data as the selected global power-law data. -/
+theorem taylor_path_rigidity_proof_data_globalPowerLaw_powerLaw
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    (taylor_path_rigidity_proof_data h).globalPowerLaw.powerLaw =
+      h.expansion.basePowerLaw :=
+  rfl
+
+/-- The constructed Taylor-path proof package identifies the reproduction
+kernel with the base power-law model after all corrections vanish. -/
+theorem taylor_path_rigidity_proof_data_kernel_eq_basePowerLaw
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    P.Kernel = h.expansion.basePowerLaw.modelKernel :=
+  h.kernel_eq_basePowerLaw
+
+/-- The constructed Taylor-path proof package retains pointwise vanishing of
+every Taylor correction. -/
+theorem taylor_path_rigidity_proof_data_correctionAt_eq_zero
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) (J : Nat) :
+    h.expansion.correctionAt J = 0 :=
+  h.correctionAt_eq_zero J
+
+/-- The constructed Taylor-path proof package gives Hermitian symmetry of the
+selected reproduction kernel. -/
+theorem taylor_path_rigidity_proof_data_kernel_hermitian
+    {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanPowerLaw.kernel_hermitian
+    (taylor_path_global_bergman_rigidity h) z w
 
 namespace TaylorPathRigidityProofData
 
