@@ -147,6 +147,14 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData`,
   and
   `selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_of_monomialRigidityProofData`.
+- The SOR monomial proof package now identifies the final positive-mode
+  witness family with the earlier linear and higher nonconstancy stages through
+  `MonomialRigidityProofData.monomialRigidityData_eq_inputs`,
+  `MonomialRigidityProofData.monomialRigidityData_nonconstantData_one`,
+  `MonomialRigidityProofData.monomialRigidityData_nonconstantData_higher`,
+  `MonomialRigidityProofData.monomialRigidityData_linear_mixedCoefficient`,
+  and
+  `MonomialRigidityProofData.monomialRigidityData_higher_mixedCoefficient`.
 - FPL curvature and final-selection routes can now consume the data-carrying
   GBR proof packages directly:
   `curvature_normalization_of_radialWeightRigidityProofData`,

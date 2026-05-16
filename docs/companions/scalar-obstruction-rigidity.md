@@ -90,6 +90,11 @@ monomial perturbation calculations directly in the FPL namespace.
 - `MonomialRigidityProofData.higherNonconstantData_mixedCoefficient_ne_zero`
 - `MonomialRigidityProofData.monomialRigidityData_mixedCoefficient_ne_zero`
 - `MonomialRigidityProofData.monomialRigidityData_nonconstantAt`
+- `MonomialRigidityProofData.monomialRigidityData_eq_inputs`
+- `MonomialRigidityProofData.monomialRigidityData_nonconstantData_one`
+- `MonomialRigidityProofData.monomialRigidityData_nonconstantData_higher`
+- `MonomialRigidityProofData.monomialRigidityData_linear_mixedCoefficient`
+- `MonomialRigidityProofData.monomialRigidityData_higher_mixedCoefficient`
 - `MonomialRigidityProofData.toMonomialPerturbationRigidity`
 - `MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode`
 - `MonomialRigidityProofData.toLocalScalarObstructionRigidity`

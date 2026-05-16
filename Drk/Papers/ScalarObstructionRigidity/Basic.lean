@@ -1119,6 +1119,57 @@ theorem monomialRigidityData_nonconstantAt
     NonconstantFirstVariation P m :=
   MonomialPerturbationRigidityData.nonconstantAt D.monomialRigidityData hm
 
+/-- The packaged monomial-rigidity stage is the one constructed from the
+stored SOR inputs. -/
+theorem monomialRigidityData_eq_inputs :
+    D.monomialRigidityData =
+      monomial_scalar_obstruction_rigidity_data D.inputs :=
+  D.monomialRigidityData_eq
+
+/-- The positive-mode witness stored by monomial rigidity at mode `1` is the
+linear nonconstancy witness retained earlier in the proof package. -/
+theorem monomialRigidityData_nonconstantData_one :
+    D.monomialRigidityData.nonconstantData 1 (by decide) =
+      D.linearNonconstantData := by
+  rw [D.monomialRigidityData_eq, D.linearNonconstantData_eq]
+  rfl
+
+/-- The positive-mode witness stored by monomial rigidity at a higher mode is
+the higher nonconstancy witness retained earlier in the proof package. -/
+theorem monomialRigidityData_nonconstantData_higher
+    {m : Nat} (hm : 2 ≤ m) :
+    D.monomialRigidityData.nonconstantData m
+        (Nat.le_trans (by decide) hm) =
+      D.higherNonconstantData m hm := by
+  rw [D.monomialRigidityData_eq, D.higherNonconstantData_eq m hm]
+  cases m with
+  | zero =>
+      exact False.elim ((by decide : ¬ 2 ≤ 0) hm)
+  | succ m =>
+      cases m with
+      | zero =>
+          exact False.elim ((by decide : ¬ 2 ≤ 1) hm)
+      | succ k =>
+          rfl
+
+/-- The monomial-rigidity package keeps the same linear mixed coefficient as
+the stored linear nonconstancy stage. -/
+theorem monomialRigidityData_linear_mixedCoefficient :
+    (D.monomialRigidityData.nonconstantData 1 (by decide)).mixedCoefficient =
+      linearMixedCoefficient D.inputs.dimensionData := by
+  rw [D.monomialRigidityData_nonconstantData_one]
+  exact D.linearNonconstantData_mixedCoefficient
+
+/-- The monomial-rigidity package keeps the same higher mixed coefficient as
+the stored higher nonconstancy stage. -/
+theorem monomialRigidityData_higher_mixedCoefficient
+    {m : Nat} (hm : 2 ≤ m) :
+    (D.monomialRigidityData.nonconstantData m
+        (Nat.le_trans (by decide) hm)).mixedCoefficient =
+      higherMixedCoefficient D.inputs.dimensionData m := by
+  rw [D.monomialRigidityData_nonconstantData_higher hm]
+  exact D.higherNonconstantData_mixedCoefficient hm
+
 /-- Project the package to the paper-facing monomial-rigidity theorem. -/
 theorem toMonomialPerturbationRigidity
     (D : MonomialRigidityProofData P) :
