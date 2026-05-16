@@ -59,6 +59,60 @@ theorem ReproductionGeometry.potential_eq_log_kernel_diagonal
   simp [KahlerPotential.fromBergmanKernel, BergmanKernel.potential,
     BergmanKernel.diagonalReal, G.kernel_eq_bergman_apply z z]
 
+namespace ReproductionGeometry
+
+variable {P : ReproductionProblem}
+
+/-- Build the geometric realization from a Bergman kernel identified with the
+problem kernel.
+
+This constructor makes the logarithmic potential a consequence of the selected
+Bergman kernel, rather than a separately chosen field. -/
+noncomputable def ofBergmanKernel
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) :
+    ReproductionGeometry P where
+  bergmanKernel := K
+  kernel_eq_bergman := hK
+  potential := KahlerPotential.fromBergmanKernel K
+  potential_eq_bergman := rfl
+
+@[simp]
+theorem ofBergmanKernel_bergmanKernel
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) :
+    (ofBergmanKernel K hK).bergmanKernel = K :=
+  rfl
+
+/-- The constructor stores the supplied kernel equality unchanged. -/
+theorem ofBergmanKernel_kernel_eq_bergman
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) :
+    (ofBergmanKernel K hK).kernel_eq_bergman = hK :=
+  rfl
+
+@[simp]
+theorem ofBergmanKernel_potential
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) :
+    (ofBergmanKernel K hK).potential =
+      KahlerPotential.fromBergmanKernel K :=
+  rfl
+
+/-- The geometry built from a Bergman kernel has the Bergman logarithmic
+potential by construction. -/
+theorem ofBergmanKernel_potential_eq_bergman
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) (z : P.Point) :
+    (ofBergmanKernel K hK).potential z =
+      (KahlerPotential.fromBergmanKernel K) z :=
+  rfl
+
+/-- The geometry built from a Bergman kernel immediately gives the
+log-diagonal potential formula for the reproduction kernel. -/
+theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
+    (K : BergmanKernel P.Point) (hK : P.Kernel = K) (z : P.Point) :
+    (ofBergmanKernel K hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (ofBergmanKernel K hK).potential_eq_log_kernel_diagonal z
+
+end ReproductionGeometry
+
 /-- A closed reproduction state produced by exact DRK closure.
 
 The primitive output should be read as `T_K(Σ) = (K, Σ')`: the maintained
