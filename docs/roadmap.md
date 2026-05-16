@@ -4,7 +4,7 @@ Source PDF: `../source/No_Free_Parameters-19.pdf`
 
 Working TeX: `../source/no-free-parameters.tex`
 
-Claim table: `claims.md`
+Claim table: [claims.md](claims.md)
 
 ## Goal
 

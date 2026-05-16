@@ -29,8 +29,14 @@ monomial perturbation calculations directly in the FPL namespace.
 ## Export Candidates
 
 - `CutoffObstructionMeasure`
+- `CutoffObstructionMeasure.normalized_cleared_defect_tendsto_zero`
+- `CutoffObstructionMeasure.cleared_defect_div_normalizer_tendsto_zero`
 - `RadialTraceTerm`
+- `RadialTraceTerm.leadingCoefficient_ne_zero`
 - `ScalarClosureFirstVariation`
+- `ScalarClosureFirstVariation.data`
+- `ScalarClosureFirstVariation.mixedCoefficient_ne_zero`
+- `ScalarClosureFirstVariation.nonconstant`
 - `MonomialPerturbation`
 - `LocalScalarObstructionRigidity`
 - `RadialTraceBoundaryData`
@@ -150,9 +156,9 @@ argument.
   canonical swaps preserve the induced product `toSphere` boundary measure;
   `ofProductMeasureCoordinateSwaps` now builds `ComplexSphereContactMomentData`
   from coordinate integrability alone.
-- `Measure.measurePreserving_homeomorphUnitSphereProd` gives the polar
-  decomposition into sphere measure times the radial power measure, which is the
-  natural source for the radial cutoff integrands.
+- `Measure.toSphere_apply'` supplies the sphere-cone measure identity used to
+  transfer ambient coordinate symmetries to the boundary sphere; the separated
+  radial factor is recorded explicitly in `SeparatedBoundaryLayerCutoffData`.
 - `BoundaryLayerCutoffMomentData` captures the actual Lemma 3 mechanism:
   coordinate and total cutoff moments may diverge, but after division by a
   common boundary-layer blow-up scale their leading terms are the corresponding
@@ -173,7 +179,7 @@ argument.
   that statement, while the explicit one-dimensional singular cutoff supplies
   the scalar boundary-layer expansion used by the FPL scalar-obstruction bridge.
 - `NonconstantFirstVariation` is now witnessed by an explicit nonzero mixed
-  coefficient, so the monomial rigidity step no longer uses a vacuous `True`
+  coefficient, so the monomial rigidity step no longer uses a vacuous truth
   proposition for nonconstancy.
 - `NontrivialHolomorphicPerturbation` now records both the lowest nonzero
   monomial mode and the corresponding nonzero coefficient, so SOR.7 no longer

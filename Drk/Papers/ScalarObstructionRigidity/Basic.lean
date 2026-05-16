@@ -44,6 +44,21 @@ structure RadialTraceBoundaryData (_P : ReproductionProblem) (_m : Nat) where
   leadingCoefficient : Complex
   leadingCoefficient_ne_zero : leadingCoefficient ≠ 0
 
+/-- Paper-facing name for the radial trace term data used in SOR.2. -/
+abbrev RadialTraceTerm (P : ReproductionProblem) (m : Nat) :=
+  RadialTraceBoundaryData P m
+
+namespace RadialTraceTerm
+
+variable {P : ReproductionProblem} {m : Nat} (T : RadialTraceTerm P m)
+
+/-- The radial trace term has a nonzero leading boundary coefficient. -/
+theorem leadingCoefficient_ne_zero :
+    T.leadingCoefficient ≠ 0 :=
+  RadialTraceBoundaryData.leadingCoefficient_ne_zero T
+
+end RadialTraceTerm
+
 /-- The algebraic leading coefficient extracted from the boundary trace
 asymptotic.  We suppress harmless nonzero scalar factors and keep the part
 whose nonvanishing is forced by `m ≥ 1` and `n > 1`. -/
@@ -168,6 +183,11 @@ nonconstant in `(z,w)`. -/
 def NonconstantFirstVariation (P : ReproductionProblem) (m : Nat) : Prop :=
   Nonempty (NonconstantFirstVariationData P m)
 
+/-- Paper-facing name for the scalar closure first-variation obstruction at
+monomial mode `m`. -/
+def ScalarClosureFirstVariation (P : ReproductionProblem) (m : Nat) : Prop :=
+  NonconstantFirstVariation P m
+
 namespace NonconstantFirstVariation
 
 variable {P : ReproductionProblem} {m : Nat}
@@ -185,6 +205,33 @@ theorem mixedCoefficient_ne_zero
   (h.data).mixedCoefficient_ne_zero
 
 end NonconstantFirstVariation
+
+namespace ScalarClosureFirstVariation
+
+variable {P : ReproductionProblem} {m : Nat}
+
+/-- Extract the nonconstant first-variation witness from the paper-facing
+scalar-closure first variation package. -/
+noncomputable def data
+    (h : ScalarClosureFirstVariation P m) :
+    NonconstantFirstVariationData P m :=
+  NonconstantFirstVariation.data h
+
+/-- The paper-facing scalar-closure first variation has a nonzero mixed
+coefficient witness. -/
+theorem mixedCoefficient_ne_zero
+    (h : ScalarClosureFirstVariation P m) :
+    (h.data).mixedCoefficient ≠ 0 :=
+  (h.data).mixedCoefficient_ne_zero
+
+/-- Forget the paper-facing name to the core nonconstant first-variation
+predicate. -/
+theorem nonconstant
+    (h : ScalarClosureFirstVariation P m) :
+    NonconstantFirstVariation P m :=
+  h
+
+end ScalarClosureFirstVariation
 
 /-- Mixed-coefficient data for a first-variation calculation.
 
@@ -371,6 +418,10 @@ structure NontrivialHolomorphicPerturbation (_P : ReproductionProblem) where
   lowestMode_pos : 1 ≤ lowestMode
   lowestCoefficient : Complex
   lowestCoefficient_ne_zero : lowestCoefficient ≠ 0
+
+/-- Paper-facing name for a monomial perturbation with a lowest nonzero mode. -/
+abbrev MonomialPerturbation (P : ReproductionProblem) :=
+  NontrivialHolomorphicPerturbation P
 
 namespace NontrivialHolomorphicPerturbation
 

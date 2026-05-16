@@ -573,6 +573,14 @@ structure BoundaryLayerCutoffMomentData {ι : Type v} (l : Filter ι) (n : Nat)
         (∫ z, complexSphereTotalMoment (n := n) z
           ∂complexBoundarySphereMeasure n μ)))
 
+/-- Paper-facing name for the boundary cutoff obstruction measure package used
+in SOR.3.  The data is the same as `BoundaryLayerCutoffMomentData`: coordinate
+and total cutoff moments with a common boundary-layer normalizer. -/
+abbrev CutoffObstructionMeasure {ι : Type v} (l : Filter ι) (n : Nat)
+    (μ : Measure (Upstream.ComplexCoordinateSpace n))
+    (D : ComplexSphereContactMomentData n μ) (i : Fin n) :=
+  BoundaryLayerCutoffMomentData l n μ D i
+
 namespace BoundaryLayerCutoffMomentData
 
 variable {ι : Type v} {l : Filter ι} {n : Nat}
@@ -641,6 +649,35 @@ theorem cleared_defect_div_normalizer_tendsto_zero :
   exact B.normalized_cleared_defect_tendsto_zero
 
 end BoundaryLayerCutoffMomentData
+
+namespace CutoffObstructionMeasure
+
+variable {ι : Type v} {l : Filter ι} {n : Nat}
+    {μ : Measure (Upstream.ComplexCoordinateSpace n)}
+    {D : ComplexSphereContactMomentData n μ} {i : Fin n}
+    (B : CutoffObstructionMeasure l n μ D i)
+
+/-- The paper-facing cutoff obstruction package closes the normalized cleared
+SOR.3 defect. -/
+theorem normalized_cleared_defect_tendsto_zero :
+    Tendsto
+      (fun k =>
+        (n : Complex) * (B.cutoffCoordinateMoment k / B.normalizer k) -
+          B.cutoffTotalMoment k / B.normalizer k)
+      l (𝓝 0) :=
+  BoundaryLayerCutoffMomentData.normalized_cleared_defect_tendsto_zero B
+
+/-- The paper-facing cutoff obstruction package also closes the normalized
+cleared defect with the common normalizer factored outside. -/
+theorem cleared_defect_div_normalizer_tendsto_zero :
+    Tendsto
+      (fun k =>
+        ((n : Complex) * B.cutoffCoordinateMoment k - B.cutoffTotalMoment k) /
+          B.normalizer k)
+      l (𝓝 0) :=
+  BoundaryLayerCutoffMomentData.cleared_defect_div_normalizer_tendsto_zero B
+
+end CutoffObstructionMeasure
 
 /-- Scalar boundary-layer expansion for the radial coefficient.
 
