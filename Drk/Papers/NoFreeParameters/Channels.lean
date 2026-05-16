@@ -23,6 +23,28 @@ theorem reproduction_channel_uniqueness {P : ReproductionProblem}
     (h : ReproductionChannelUnique P) : SingleNormalizationChannel P :=
   h
 
+/-- Theorem 8.2, data-carrying route: a concrete channel selection already
+contains the single-channel normalization witness. -/
+theorem reproduction_channel_uniqueness_of_selection {P : ReproductionProblem}
+    (selection : ChannelSelection P) : SingleNormalizationChannel P :=
+  ⟨selection⟩
+
+/-- The concrete selected channel supplied to the data-carrying 8.2 route is
+exact. -/
+theorem reproduction_channel_uniqueness_of_selection_selectedChannel_exact
+    {P : ReproductionProblem}
+    (selection : ChannelSelection P) :
+    P.Closure selection.channel.normalizedKernel = P.Kernel :=
+  selection.selectedChannel_exact
+
+/-- Every reproduction channel agrees with the concrete selected channel
+supplied to the data-carrying 8.2 route. -/
+theorem reproduction_channel_uniqueness_of_selection_allChannels_eq_selected
+    {P : ReproductionProblem}
+    (selection : ChannelSelection P) (channel : ReproductionChannel P) :
+    channel = selection.channel :=
+  selection.allChannels_eq_selected channel
+
 /-- Section absorber data, before its numerical output is packaged as a section
 absorption form. -/
 structure SectionAbsorber (P : ReproductionProblem) where

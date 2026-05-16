@@ -503,6 +503,18 @@ end ChannelSelection
 def ReproductionChannelUnique (P : ReproductionProblem) : Prop :=
   Nonempty (ChannelSelection P)
 
+namespace ChannelSelection
+
+variable {P : ReproductionProblem}
+
+/-- A concrete channel selection gives the proposition-level uniqueness
+package. -/
+theorem toReproductionChannelUnique (S : ChannelSelection P) :
+    ReproductionChannelUnique P :=
+  ⟨S⟩
+
+end ChannelSelection
+
 namespace ReproductionChannelUnique
 
 variable {P : ReproductionProblem}
