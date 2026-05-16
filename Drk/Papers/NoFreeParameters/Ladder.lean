@@ -1367,6 +1367,65 @@ noncomputable def selection_from_ladder_of_boundary_rigidity_monomialRigidityPro
   (selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData
     L hExact hBoundary sorData).canonical
 
+/-- Final-selection route directly from data-carrying BSO boundary-rigidity
+proof data and SOR local rigidity. -/
+noncomputable def selection_from_ladder_data_of_boundaryRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData L
+    (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
+      hLocal)
+
+/-- Final-selection route directly from data-carrying BSO and SOR proof
+packages. -/
+noncomputable def
+    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData L
+    (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
+      hExact bsoData sorData)
+
+/-- The fully packaged BSO/SOR final-selection route exposes the retained BSO
+boundary model kernel equality. -/
+theorem
+    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    (_L : PaperLadder P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- Paper-facing canonical `CH²` normalization directly from data-carrying BSO
+boundary-rigidity proof data and SOR local rigidity. -/
+noncomputable def selection_from_ladder_of_boundaryRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_boundaryRigidityProofData L hExact bsoData
+    hLocal).canonical
+
+/-- Paper-facing canonical `CH²` normalization directly from data-carrying BSO
+and SOR proof packages. -/
+noncomputable def
+    selection_from_ladder_of_boundaryRigidityProofData_monomialRigidityProofData
+    (L : PaperLadder P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData
+    L hExact bsoData sorData).canonical
+
 /-- GBR radial-weight route to the structured final selection data. -/
 noncomputable def selection_from_globalRadialWeight_data
     (channelSelection : ChannelSelection P)

@@ -104,3 +104,14 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_radialWeightRigidityProofData`,
   `selection_from_taylorPathRigidityProofData_data`, and
   `selection_from_taylorPathRigidityProofData`.
+- FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
+  consume the data-carrying BSO proof package directly, including the fully
+  packaged BSO/SOR route:
+  `hyperbolic_bergman_class_data_of_boundaryRigidityProofData`,
+  `hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData`,
+  `selection_hypotheses_data_of_boundaryRigidityProofData`,
+  `selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData`,
+  `selection_from_ladder_data_of_boundaryRigidityProofData`,
+  `selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData`,
+  `selection_from_ladder_of_boundaryRigidityProofData`, and
+  `selection_from_ladder_of_boundaryRigidityProofData_monomialRigidityProofData`.
