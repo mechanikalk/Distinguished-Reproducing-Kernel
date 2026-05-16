@@ -47,12 +47,30 @@ noncomputable def complexBallBergmanPowerLawKernel (n exponent : Nat)
     (z w : ComplexOpenUnitBall n) : Complex :=
   ((1 : Complex) - complexBallHermitian n z w) ^ (-(exponent : Int))
 
+/-- The closed-form Bergman power-law kernel is Hermitian. -/
+theorem complexBallBergmanPowerLawKernel_hermitian (n exponent : Nat)
+    (z w : ComplexOpenUnitBall n) :
+    complexBallBergmanPowerLawKernel n exponent w z =
+      star (complexBallBergmanPowerLawKernel n exponent z w) := by
+  unfold complexBallBergmanPowerLawKernel
+  rw [star_zpow₀, star_sub, complexBallHermitian_conj_symm n z w]
+  simp
+
 /-- Pull the closed-form ball power-law kernel back to an abstract reproduction
 problem through a chosen identification with `ComplexOpenUnitBall n`. -/
 noncomputable def pulledBackComplexBallPowerLawKernel {P : ReproductionProblem}
     (n exponent : Nat) (identify : P.Point ≃ ComplexOpenUnitBall n) :
     P.Point -> P.Point -> Complex :=
   fun z w => complexBallBergmanPowerLawKernel n exponent (identify z) (identify w)
+
+/-- Pulling back the closed-form ball power-law kernel preserves its Hermitian
+symmetry. -/
+theorem pulledBackComplexBallPowerLawKernel_hermitian {P : ReproductionProblem}
+    (n exponent : Nat) (identify : P.Point ≃ ComplexOpenUnitBall n)
+    (z w : P.Point) :
+    pulledBackComplexBallPowerLawKernel n exponent identify w z =
+      star (pulledBackComplexBallPowerLawKernel n exponent identify z w) :=
+  complexBallBergmanPowerLawKernel_hermitian n exponent (identify z) (identify w)
 
 /-- Data saying that a reproduction problem has the closed-form complex-ball
 Bergman power-law kernel. -/
@@ -75,6 +93,23 @@ noncomputable def modelKernel : P.Point -> P.Point -> Complex :=
 /-- The reproduction kernel agrees with the closed-form model kernel. -/
 theorem kernel_eq_model : P.Kernel = D.modelKernel :=
   D.kernel_eq_closedForm
+
+/-- The closed-form model kernel determined by the data is Hermitian. -/
+theorem modelKernel_hermitian (z w : P.Point) :
+    D.modelKernel w z = star (D.modelKernel z w) :=
+  pulledBackComplexBallPowerLawKernel_hermitian D.dimension D.exponent D.identify z w
+
+/-- The reproduction kernel is Hermitian when it is identified with the
+closed-form complex-ball power-law model. -/
+theorem kernel_hermitian (D : ClosedFormBergmanPowerLawData P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) := by
+  calc
+    P.Kernel w z = D.modelKernel w z := by
+      rw [kernel_eq_model D]
+    _ = star (D.modelKernel z w) :=
+      modelKernel_hermitian D z w
+    _ = star (P.Kernel z w) := by
+      rw [kernel_eq_model D]
 
 /-- Package closed-form power-law data as boundary power-law kernel data. -/
 noncomputable def toBoundaryPowerLawKernelData :

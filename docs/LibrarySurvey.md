@@ -44,6 +44,9 @@ Current Lean coverage:
 - `ComplexCoordinateSpace` now carries the standard coordinate Hermitian
   pairing `complexCoordinateHermitian`, and the complex ball exposes
   `complexBallHermitian` with conjugate-symmetry and zero-coordinate lemmas.
+- The closed-form complex-ball power-law kernel now exposes Hermitian symmetry
+  through `complexBallBergmanPowerLawKernel_hermitian`, its pulled-back version,
+  and the resulting `ClosedFormBergmanPowerLawData.kernel_hermitian` theorem.
 - `BergmanKernel` wraps Hermitian positive kernels with strictly positive
   diagonal, exposes normalized logarithmic potentials, and now has a canonical
   pullback operation preserving strict diagonal positivity and normalization.

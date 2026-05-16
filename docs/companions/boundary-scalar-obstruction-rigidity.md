@@ -47,8 +47,9 @@ boundary obstruction to the Bergman/power-law class.
 - `Drk.Papers.BoundaryScalarObstruction.PowerLaw` records the closed-form
   complex-ball Bergman power-law kernel
   `K_gamma(z,w) = (1 - sum_i star z_i * w_i)^(-gamma)`, pulls it back along an
-  identification of an abstract reproduction problem with a complex ball, and
-  packages the result as a `BoundaryBergmanPowerLawModel`.
+  identification of an abstract reproduction problem with a complex ball,
+  proves the ball, pulled-back, and model kernels are Hermitian, and packages
+  the result as a `BoundaryBergmanPowerLawModel`.
 - `BoundaryPowerLawKernelData` now packages the selected exponent, model
   kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
   rigidity hypotheses no longer carry those as separate loose fields.
@@ -215,11 +216,16 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryBergmanPowerLawClass.rejectsNonRadialBoundaryDeformation`
 - `BoundaryBergmanPowerLawClass.rejectsHolomorphicBoundaryDeformation`
 - `complexBallHermitian`
+- `complexBallHermitian_conj_symm`
 - `complexBallBergmanPowerLawKernel`
+- `complexBallBergmanPowerLawKernel_hermitian`
 - `pulledBackComplexBallPowerLawKernel`
+- `pulledBackComplexBallPowerLawKernel_hermitian`
 - `ClosedFormBergmanPowerLawData`
 - `ClosedFormBergmanPowerLawData.modelKernel`
 - `ClosedFormBergmanPowerLawData.kernel_eq_model`
+- `ClosedFormBergmanPowerLawData.modelKernel_hermitian`
+- `ClosedFormBergmanPowerLawData.kernel_hermitian`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
 - `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
 - `BoundaryRigidityHypotheses`
