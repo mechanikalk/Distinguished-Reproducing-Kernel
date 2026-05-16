@@ -1793,6 +1793,55 @@ noncomputable def selection_from_radialWeightRigidityProofData
   (selection_from_radialWeightRigidityProofData_data channelSelection
     exteriorAbsorption globalTopology radialData h).canonical
 
+/-- The data-carrying GBR radial-weight final-selection route keeps the global
+power-law package retained by the GBR proof data. -/
+theorem selection_from_radialWeightRigidityProofData_data_globalPowerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_radialWeightRigidityProofData_data channelSelection
+      exteriorAbsorption globalTopology radialData h).globalPowerLaw =
+      radialData.globalPowerLaw :=
+  rfl
+
+/-- The data-carrying GBR radial-weight final-selection route keeps the
+radial-weight power law as the selected global power-law data. -/
+theorem selection_from_radialWeightRigidityProofData_data_globalPowerLaw_powerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_radialWeightRigidityProofData_data channelSelection
+      exteriorAbsorption globalTopology radialData h).globalPowerLaw.powerLaw =
+      radialData.radialWeight.powerLaw := by
+  rw [selection_from_radialWeightRigidityProofData_data_globalPowerLaw,
+    radialData.globalPowerLaw_powerLaw]
+
+/-- The data-carrying GBR radial-weight final-selection route exposes the
+kernel equality selected by the radial-weight rigidity proof. -/
+theorem selection_from_radialWeightRigidityProofData_data_kernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = radialData.globalPowerLaw.powerLaw.modelKernel :=
+  radialData.kernel_eq_powerLaw
+
+/-- The data-carrying GBR radial-weight final-selection route exposes
+Hermitian symmetry of the selected reproduction kernel. -/
+theorem selection_from_radialWeightRigidityProofData_data_kernel_hermitian
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  radialData.kernel_hermitian z w
+
 /-- GBR Taylor-path route to the structured final selection data. -/
 noncomputable def selection_from_taylorPathGlobalBergmanRigidity_data
     (channelSelection : ChannelSelection P)
@@ -1953,6 +2002,59 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
     globalTopology radialData h).canonical
+
+/-- The Section 8 plus data-carrying GBR radial-weight route keeps the global
+power-law package retained by the GBR proof data. -/
+theorem
+    selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
+      globalTopology radialData h).globalPowerLaw =
+      radialData.globalPowerLaw :=
+  rfl
+
+/-- The Section 8 plus data-carrying GBR radial-weight route keeps the
+radial-weight power law as the selected global power-law data. -/
+theorem
+    selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw_powerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
+      globalTopology radialData h).globalPowerLaw.powerLaw =
+      radialData.radialWeight.powerLaw := by
+  rw [selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw,
+    radialData.globalPowerLaw_powerLaw]
+
+/-- The Section 8 plus data-carrying GBR radial-weight route exposes the
+kernel equality selected by the radial-weight rigidity proof. -/
+theorem
+    selection_from_exterior_absorption_radialWeightRigidityProofData_data_kernel_eq_powerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = radialData.globalPowerLaw.powerLaw.modelKernel :=
+  radialData.kernel_eq_powerLaw
+
+/-- The Section 8 plus data-carrying GBR radial-weight route exposes
+Hermitian symmetry of the selected reproduction kernel. -/
+theorem
+    selection_from_exterior_absorption_radialWeightRigidityProofData_data_kernel_hermitian
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  radialData.kernel_hermitian z w
 
 /-- Section 8 exterior-absorption plus GBR Taylor-path route to structured
 final selection data. -/
