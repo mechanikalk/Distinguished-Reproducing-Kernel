@@ -903,5 +903,111 @@ theorem ofClosedFormEuclideanBall_offDiagonal_ne_one
 
 end KernelNormalizedCoincidenceData
 
+/-- Closed-form Euclidean normalized coincidence data.
+
+The closed-form Euclidean kernel supplies the denominator and diagonal value.
+This package keeps the remaining analytic exact-coincidence criterion together
+with the closed-form data, so downstream FPL statements consume a single
+witness instead of a closed-form object plus a loose proposition. -/
+structure ClosedFormEuclideanNormalizedCoincidenceData
+    (P : ReproductionProblem.{u}) where
+  closedForm :
+    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
+  exact_coincidence :
+    ∀ z w : P.Point,
+      (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+        z w = 1 -> z = w
+
+namespace ClosedFormEuclideanNormalizedCoincidenceData
+
+variable {P : ReproductionProblem.{u}}
+    (D : ClosedFormEuclideanNormalizedCoincidenceData P)
+
+/-- The kernel-normalized overlap determined by the closed-form Euclidean
+kernel. -/
+noncomputable def overlap : KernelNormalizedOverlapData P :=
+  KernelNormalizedOverlapData.ofClosedFormEuclideanBall D.closedForm
+
+/-- The kernel-normalized coincidence package determined by the closed-form
+Euclidean data and stored exact-coincidence criterion. -/
+noncomputable def toKernelNormalizedCoincidenceData :
+    KernelNormalizedCoincidenceData P :=
+  KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall
+    D.closedForm D.exact_coincidence
+
+/-- Projection to kernel-normalized coincidence data keeps the closed-form
+overlap. -/
+theorem toKernelNormalizedCoincidenceData_overlap :
+    D.toKernelNormalizedCoincidenceData.overlap = D.overlap :=
+  rfl
+
+/-- The normalized overlap carried by the closed-form coincidence package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.toKernelNormalizedCoincidenceData.normalizedOverlap
+
+/-- The closed-form coincidence package keeps the kernel-over-left-diagonal
+normalized-overlap formula. -/
+theorem normalizedOverlap_eq (z w : P.Point) :
+    D.normalizedOverlap z w = P.Kernel z w / P.Kernel z z :=
+  KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall_normalizedOverlap_eq
+    D.closedForm D.exact_coincidence z w
+
+/-- The closed-form coincidence package keeps the model-kernel ratio formula. -/
+theorem normalizedOverlap_eq_modelKernel_div (z w : P.Point) :
+    D.normalizedOverlap z w =
+      D.closedForm.modelKernel z w / D.closedForm.modelKernel z z :=
+  KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div
+    D.closedForm D.exact_coincidence z w
+
+/-- The closed-form coincidence package keeps the concrete Hermitian power-law
+ratio formula. -/
+theorem normalizedOverlap_eq_powerLawRatio (z w : P.Point) :
+    D.normalizedOverlap z w =
+      (((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.closedForm.dimension
+            (D.closedForm.identify z) (D.closedForm.identify w)) ^
+        (-(D.closedForm.exponent : Int))) /
+      (((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.closedForm.dimension
+            (D.closedForm.identify z) (D.closedForm.identify z)) ^
+        (-(D.closedForm.exponent : Int))) :=
+  KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall_normalizedOverlap_eq_powerLawRatio
+    D.closedForm D.exact_coincidence z w
+
+/-- Diagonal pairs have normalized value one. -/
+theorem diagonal_value (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.toKernelNormalizedCoincidenceData.diagonal_value z
+
+/-- Projection to exact normalized coincidence data. -/
+noncomputable def toExactNormalizedCoincidenceData :
+    ExactNormalizedCoincidenceData P :=
+  D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
+
+/-- The exact normalized coincidence package keeps the closed-form normalized
+overlap. -/
+theorem toExactNormalizedCoincidenceData_normalizedOverlap :
+    D.toExactNormalizedCoincidenceData.normalizedOverlap = D.normalizedOverlap :=
+  rfl
+
+/-- Closed-form Euclidean normalized coincidence is diagonal. -/
+theorem exact_normalized_coincidence_is_diagonal :
+    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
+  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
+
+/-- The normalized coincidence criterion is exactly diagonal equality. -/
+theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
+    D.normalizedOverlap z w = 1 ↔ z = w :=
+  D.toKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal z w
+
+/-- Off-diagonal pairs cannot realize normalized value one. -/
+theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
+    D.normalizedOverlap z w ≠ 1 :=
+  D.toKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
+
+end ClosedFormEuclideanNormalizedCoincidenceData
+
 end NoFreeParameters
 end Drk
