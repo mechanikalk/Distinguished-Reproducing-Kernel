@@ -1298,5 +1298,150 @@ theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
   selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
     (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
 
+/-- Data-carrying version of the final FPL selection hypotheses.
+
+The proposition-level `SelectionHypotheses` is convenient for theorem
+statements, but it hides the selected hyperbolic Bergman package behind a
+`HyperbolicBergmanClass`.  This structure keeps the concrete BSO/SOR
+hyperbolic data available for final-ladder routes that need definitional
+access to the selected boundary model. -/
+structure SelectionHypothesesData (P : ReproductionProblem) where
+  nonProjectiveExact : NonProjectiveExact P
+  scalarOnly : ScalarOnlyObstruction.{u, v} P
+  hyperbolicData : HyperbolicBergmanClassData.{u, v} P
+
+namespace SelectionHypothesesData
+
+variable {P : ReproductionProblem} (D : SelectionHypothesesData.{u, v} P)
+
+/-- Forget the concrete hyperbolic data to the proposition-level final
+selection hypotheses. -/
+theorem toSelectionHypotheses
+    (D : SelectionHypothesesData.{u, v} P) :
+    SelectionHypotheses.{u, v} P :=
+  selection_hypotheses_of_hyperbolicBergmanData D.nonProjectiveExact
+    D.scalarOnly D.hyperbolicData
+
+/-- The data package contains the primitive exact fixed-point law. -/
+theorem exactFixedPoint
+    (D : SelectionHypothesesData.{u, v} P) : ExactFixedPoint P :=
+  D.nonProjectiveExact.1
+
+/-- The data package excludes projective scalar closure. -/
+theorem not_projectivelyClosed
+    (D : SelectionHypothesesData.{u, v} P) : ¬ ProjectivelyClosed P :=
+  D.nonProjectiveExact.2
+
+/-- The data package keeps the scalar-only boundary obstruction. -/
+theorem scalarOnlyObstruction
+    (D : SelectionHypothesesData.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P :=
+  D.scalarOnly
+
+/-- The data package projects to the proposition-level hyperbolic Bergman
+class. -/
+theorem hyperbolicBergman
+    (D : SelectionHypothesesData.{u, v} P) :
+    HyperbolicBergmanClass.{u, v} P :=
+  D.hyperbolicData.toHyperbolicBergmanClass
+
+/-- The data package retains the concrete boundary-selected power-law model. -/
+def boundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  D.hyperbolicData.boundaryPowerLawModel
+
+/-- The retained boundary-selected model is exactly the model stored in the
+hyperbolic Bergman data. -/
+@[simp]
+theorem boundaryPowerLawModel_eq :
+    D.boundaryPowerLawModel = D.hyperbolicData.boundaryPowerLawModel :=
+  rfl
+
+/-- The data package keeps the selected boundary power-law kernel equality. -/
+theorem boundaryKernel_eq_powerLaw :
+    P.Kernel = D.boundaryPowerLawModel.powerLaw.modelKernel :=
+  D.hyperbolicData.boundaryKernel_eq_powerLaw
+
+/-- The data package keeps boundary deformation constancy. -/
+theorem boundaryDeformationConstant
+    (D : SelectionHypothesesData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  D.hyperbolicData.boundaryDeformationConstant
+
+/-- The data package rejects holomorphic nonconstant boundary deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (D : SelectionHypothesesData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  D.hyperbolicData.rejectsHolomorphicBoundaryDeformation H
+
+/-- The data package keeps the local scalar-obstruction rigidity output. -/
+theorem localScalarRigidity
+    (D : SelectionHypothesesData.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  D.hyperbolicData.localScalarRigidity_holds
+
+/-- The data package rejects constant first variation for nontrivial
+holomorphic perturbations. -/
+theorem rejectsConstantFirstVariation
+    (D : SelectionHypothesesData.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  D.hyperbolicData.rejectsConstantFirstVariation perturbation
+
+end SelectionHypothesesData
+
+/-- Build data-carrying FPL selection hypotheses from a concrete hyperbolic
+Bergman package. -/
+def selection_hypotheses_data_of_hyperbolicBergmanData
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionHypothesesData.{u, v} P where
+  nonProjectiveExact := hExact
+  scalarOnly := hScalar
+  hyperbolicData := hyperbolicData
+
+/-- The data-carrying selection-hypothesis constructor stores the supplied
+hyperbolic Bergman data definitionally. -/
+@[simp]
+theorem selection_hypotheses_data_of_hyperbolicBergmanData_hyperbolicData
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (selection_hypotheses_data_of_hyperbolicBergmanData hExact hScalar
+      hyperbolicData).hyperbolicData = hyperbolicData :=
+  rfl
+
+/-- Build data-carrying FPL selection hypotheses directly from the BSO
+boundary-rigidity theorem package and the SOR local-rigidity output. -/
+def selection_hypotheses_data_of_boundary_rigidity
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionHypothesesData.{u, v} P :=
+  selection_hypotheses_data_of_hyperbolicBergmanData hExact
+    hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
+
+/-- The boundary-rigidity data constructor stores the hyperbolic Bergman data
+assembled from the BSO/SOR companion outputs. -/
+@[simp]
+theorem selection_hypotheses_data_of_boundary_rigidity_hyperbolicData
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    (selection_hypotheses_data_of_boundary_rigidity hExact hBoundary
+      hLocal).hyperbolicData =
+      hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal :=
+  rfl
+
 end NoFreeParameters
 end Drk

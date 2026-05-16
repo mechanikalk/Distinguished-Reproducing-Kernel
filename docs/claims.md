@@ -71,6 +71,12 @@ imported companion-paper outputs and structured FPL data.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:
+  `SelectionHypothesesData`,
+  `SelectionHypothesesData.toSelectionHypotheses`,
+  `selection_hypotheses_data_of_hyperbolicBergmanData`,
+  `selection_hypotheses_data_of_boundary_rigidity`,
+  `selection_from_ladder_data_of_hypothesesData`,
+  `selection_from_ladder_of_hypothesesData`,
   `selection_from_ladder_data_of_hyperbolicBergmanData`,
   `selection_from_ladder_of_hyperbolicBergmanData`,
   `selection_from_ladder_data_of_boundary_rigidity`, and

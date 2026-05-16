@@ -1112,6 +1112,29 @@ noncomputable def selection_from_ladder
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
 
+/-- Data-preserving final-selection route from concrete selection-hypothesis
+data. -/
+noncomputable def selection_from_ladder_data_of_hypothesesData
+    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data L h.toSelectionHypotheses
+
+/-- The data-preserving final-selection route retains the hyperbolic Bergman
+data stored in the concrete selection-hypothesis package. -/
+theorem selection_from_ladder_data_of_hypothesesData_section8_hyperbolicBergman
+    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
+    ((selection_from_ladder_data_of_hypothesesData L h).singleChannelExteriorAbsorptionData
+      h.hyperbolicData).hyperbolicBergman =
+      h.hyperbolicData :=
+  rfl
+
+/-- Paper-facing canonical `CH²` normalization from concrete
+selection-hypothesis data. -/
+noncomputable def selection_from_ladder_of_hypothesesData
+    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_ladder_data_of_hypothesesData L h).canonical
+
 /-- Data-preserving final-selection route from a concrete hyperbolic Bergman
 package.  This avoids first hiding the BSO-selected boundary model behind the
 proposition-only selection-hypothesis wrapper. -/
@@ -1121,8 +1144,8 @@ noncomputable def selection_from_ladder_data_of_hyperbolicBergmanData
     (hScalar : ScalarOnlyObstruction.{u, v} P)
     (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data L
-    (selection_hypotheses_of_hyperbolicBergmanData hExact hScalar
+  selection_from_ladder_data_of_hypothesesData L
+    (selection_hypotheses_data_of_hyperbolicBergmanData hExact hScalar
       hyperbolicData)
 
 /-- The data-preserving final-selection route retains the supplied hyperbolic
@@ -1170,9 +1193,8 @@ noncomputable def selection_from_ladder_data_of_boundary_rigidity
       BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
     (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hyperbolicBergmanData L hExact
-    hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
+  selection_from_ladder_data_of_hypothesesData L
+    (selection_hypotheses_data_of_boundary_rigidity hExact hBoundary hLocal)
 
 /-- The BSO/SOR final-selection route exposes the boundary-rigidity
 power-law kernel equality through the ladder-level Section 8.6 package. -/
