@@ -503,6 +503,11 @@ theorem potential_eq_log_kernel_diagonal (z : P.Point) :
     C.potential z = Real.log (Complex.re (P.Kernel z z)) :=
   C.globalIdentification.potential_eq_log_kernel_diagonal z
 
+/-- The canonical model is complete as a proposition-level global topology
+statement. -/
+theorem complete : C.globalIdentification.globalTopology.complete :=
+  C.globalIdentification.complete
+
 /-- The canonical model is complete in the global topology package supplied by
 GBR. -/
 theorem completeSpace :
@@ -510,12 +515,23 @@ theorem completeSpace :
       C.globalIdentification.globalTopology.completeModel.pointUniformity :=
   C.globalIdentification.completeSpace
 
+/-- The canonical model is simply connected as a proposition-level global
+topology statement. -/
+theorem simplyConnected : C.globalIdentification.globalTopology.simplyConnected :=
+  C.globalIdentification.simplyConnected
+
 /-- The canonical model is simply connected in the global topology package
 supplied by GBR. -/
 theorem simplyConnectedSpace :
     @SimplyConnectedSpace P.Point
       C.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   C.globalIdentification.simplyConnectedSpace
+
+/-- The canonical model has normalized global domain identified with the
+Euclidean unit ball. -/
+theorem normalizedDomainIsBall :
+    C.globalIdentification.globalTopology.normalizedDomainIsBall :=
+  C.globalIdentification.normalizedDomainIsBall
 
 /-- The canonical normalized Euclidean-ball coordinate map. -/
 noncomputable def normalizedBallMap

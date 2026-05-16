@@ -325,16 +325,34 @@ theorem canonicalPotential_eq_log_kernel_diagonal (z : P.Point) :
   exact D.canonical.potential_eq_log_kernel_diagonal z
 
 /-- The global identification retained by the ladder is complete. -/
+theorem complete :
+    D.globalIdentification.globalTopology.complete :=
+  D.globalIdentification.complete
+
+/-- The global identification retained by the ladder is complete as a
+mathlib-class witness. -/
 theorem completeSpace :
     @CompleteSpace P.Point
       D.globalIdentification.globalTopology.completeModel.pointUniformity :=
   D.globalIdentification.completeSpace
 
 /-- The global identification retained by the ladder is simply connected. -/
+theorem simplyConnected :
+    D.globalIdentification.globalTopology.simplyConnected :=
+  D.globalIdentification.simplyConnected
+
+/-- The global identification retained by the ladder is simply connected as a
+mathlib-class witness. -/
 theorem simplyConnectedSpace :
     @SimplyConnectedSpace P.Point
       D.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
   D.globalIdentification.simplyConnectedSpace
+
+/-- The normalized global domain retained by the ladder is the Euclidean unit
+ball. -/
+theorem normalizedDomainIsBall :
+    D.globalIdentification.globalTopology.normalizedDomainIsBall :=
+  D.globalIdentification.normalizedDomainIsBall
 
 /-- The normalized Euclidean-ball coordinate map retained by the ladder. -/
 noncomputable def normalizedBallMap :
