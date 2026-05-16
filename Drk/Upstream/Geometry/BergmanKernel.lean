@@ -90,6 +90,45 @@ theorem potential_eq_zero_of_normalizedAt {Ω : Type u} {K : BergmanKernel Ω} {
     K.potential basePoint = 0 := by
   rw [potential, normalizedAt_diagonalReal h, Real.log_one]
 
+/-- The pointwise sum of Bergman kernels is again a Bergman kernel. -/
+protected def add {Ω : Type u} (K L : BergmanKernel Ω) : BergmanKernel Ω :=
+  ofHermitian (K.toHermitianKernel + L.toHermitianKernel)
+    (HermitianKernel.add_hasStrictlyPositiveDiagonal_left
+      K.toHermitianKernel L.toHermitianKernel K.diagonal_pos)
+
+instance {Ω : Type u} : Add (BergmanKernel Ω) where
+  add := BergmanKernel.add
+
+@[simp]
+theorem add_apply {Ω : Type u} (K L : BergmanKernel Ω) (z w : Ω) :
+    (K + L) z w = K z w + L z w :=
+  rfl
+
+/-- The real diagonal of a Bergman-kernel sum is the sum of real diagonals. -/
+theorem add_diagonalReal {Ω : Type u} (K L : BergmanKernel Ω) (z : Ω) :
+    (K + L).diagonalReal z = K.diagonalReal z + L.diagonalReal z :=
+  rfl
+
+/-- A positive nonnegative-real scalar multiple of a Bergman kernel is again a
+Bergman kernel. -/
+noncomputable def nnrealSMul {Ω : Type u} (r : NNReal) (K : BergmanKernel Ω)
+    (hr : 0 < r) : BergmanKernel Ω :=
+  ofHermitian (K.toHermitianKernel.nnrealSMul r)
+    (HermitianKernel.nnrealSMul_hasStrictlyPositiveDiagonal
+      r K.toHermitianKernel hr K.diagonal_pos)
+
+@[simp]
+theorem nnrealSMul_apply {Ω : Type u} (r : NNReal) (K : BergmanKernel Ω)
+    (hr : 0 < r) (z w : Ω) :
+    K.nnrealSMul r hr z w = (r : ℝ) * K z w :=
+  rfl
+
+/-- The real diagonal of a positive scalar multiple scales by the scalar. -/
+theorem nnrealSMul_diagonalReal {Ω : Type u} (r : NNReal)
+    (K : BergmanKernel Ω) (hr : 0 < r) (z : Ω) :
+    (K.nnrealSMul r hr).diagonalReal z = (r : ℝ) * K.diagonalReal z :=
+  HermitianKernel.nnrealSMul_diagonal_re r K.toHermitianKernel z
+
 /-- Pull a Bergman kernel back along a function, provided the pulled-back diagonal is strictly
 positive. The positivity hypothesis is explicit because arbitrary functions need not preserve
 nonemptiness or geometric domain assumptions in later specializations. -/

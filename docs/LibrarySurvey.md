@@ -66,6 +66,10 @@ Current Lean coverage:
 - `BergmanKernel` wraps Hermitian positive kernels with strictly positive
   diagonal, exposes normalized logarithmic potentials, and now has a canonical
   pullback operation preserving strict diagonal positivity and normalization.
+- `BergmanKernel` also lifts the reusable Hermitian-kernel operations to
+  Bergman kernels: pointwise sums and positive nonnegative-real scalar
+  multiples remain Bergman kernels, with diagonal-real formulas exposed for
+  future potential and metric calculations.
 - `KahlerPotential` includes zero, pullback, Bergman-kernel logarithmic
   potentials, and a reusable `DiffersByConstant` relation with reflexive,
   symmetric, transitive, add-constant, and pullback lemmas. Its
