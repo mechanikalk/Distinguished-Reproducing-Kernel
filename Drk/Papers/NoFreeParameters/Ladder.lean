@@ -833,6 +833,22 @@ theorem selection_from_closedFormEuclideanBall_kernel_eq_complexContrastProfile
         (-(closedForm.exponent : Int)) :=
   closedFormEuclideanBall_kernel_eq_complexContrastProfile closedForm z w
 
+/-- The closed-form Euclidean-ball final-selection route retains the Section 6
+diagonal intrinsic-radius kernel formula. -/
+theorem selection_from_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius closedForm.dimension (closedForm.identify z) ^ 2 : ℝ) :
+            Complex)) ^
+        (-(closedForm.exponent : Int)) :=
+  closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile closedForm z
+
 /-- Closed-form Euclidean-ball route from BSO boundary rigidity and SOR local
 rigidity directly to the structured final selection data. -/
 noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall_data
@@ -888,6 +904,27 @@ theorem
         (-(closedForm.exponent : Int)) :=
   closedFormEuclideanBall_kernel_eq_complexContrastProfile closedForm z w
 
+/-- The BSO/SOR closed-form final-selection route retains the Section 6
+diagonal intrinsic-radius kernel formula. -/
+theorem
+    selection_from_boundary_rigidity_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius closedForm.dimension (closedForm.identify z) ^ 2 : ℝ) :
+            Complex)) ^
+        (-(closedForm.exponent : Int)) :=
+  closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile closedForm z
+
 /-- Section 8 exterior-absorption plus closed-form Euclidean-ball route to the
 structured final selection data. -/
 noncomputable def selection_from_exterior_absorption_closedFormEuclideanBall_data
@@ -932,6 +969,23 @@ theorem
             closedForm.dimension (closedForm.identify z) (closedForm.identify w)) ^
         (-(closedForm.exponent : Int)) :=
   closedFormEuclideanBall_kernel_eq_complexContrastProfile closedForm z w
+
+/-- The Section 8 exterior-absorption plus closed-form route retains the
+Section 6 diagonal intrinsic-radius kernel formula. -/
+theorem
+    selection_from_exterior_absorption_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius closedForm.dimension (closedForm.identify z) ^ 2 : ℝ) :
+            Complex)) ^
+        (-(closedForm.exponent : Int)) :=
+  closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile closedForm z
 
 /-- Fully packaged companion route: BSO boundary rigidity, SOR local rigidity,
 Section 8 exterior absorption, and the closed-form Euclidean ball produce the
@@ -989,6 +1043,27 @@ theorem
             closedForm.dimension (closedForm.identify z) (closedForm.identify w)) ^
         (-(closedForm.exponent : Int)) :=
   closedFormEuclideanBall_kernel_eq_complexContrastProfile closedForm z w
+
+/-- The fully packaged companion plus Section 8 closed-form route retains the
+Section 6 diagonal intrinsic-radius kernel formula. -/
+theorem
+    selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          ((intrinsicRadius closedForm.dimension (closedForm.identify z) ^ 2 : ℝ) :
+            Complex)) ^
+        (-(closedForm.exponent : Int)) :=
+  closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile closedForm z
 
 end NoFreeParameters
 end Drk
