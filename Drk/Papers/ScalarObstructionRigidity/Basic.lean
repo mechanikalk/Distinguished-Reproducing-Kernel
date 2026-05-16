@@ -1010,6 +1010,41 @@ theorem monomial_rigidity_proof_data_inputs {P : ReproductionProblem}
     (monomial_rigidity_proof_data h).inputs = h :=
   rfl
 
+/-- The constructed SOR proof package retains the monomial-rigidity data built
+from the same inputs. -/
+@[simp]
+theorem monomial_rigidity_proof_data_monomialRigidityData
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (monomial_rigidity_proof_data h).monomialRigidityData =
+      monomial_scalar_obstruction_rigidity_data h :=
+  rfl
+
+/-- The constructed SOR proof package projects directly to monomial
+perturbation rigidity. -/
+theorem monomial_rigidity_proof_data_toMonomialPerturbationRigidity
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    MonomialPerturbationRigidity P :=
+  MonomialPerturbationRigidityData.toMonomialPerturbationRigidity
+    (monomial_rigidity_proof_data h).monomialRigidityData
+
+/-- The constructed SOR proof package rules out constant first variation at
+the lowest nonzero mode. -/
+theorem monomial_rigidity_proof_data_rejectsConstantFirstVariationAtLowestMode
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P)
+    (perturbation : NontrivialHolomorphicPerturbation P) :
+    ¬ ConstantFirstVariationAtLowestMode perturbation :=
+  MonomialPerturbationRigidityData.rejectsConstantFirstVariationAtLowestMode
+    (monomial_rigidity_proof_data h).monomialRigidityData
+    perturbation
+
+/-- The constructed SOR proof package projects directly to local
+scalar-obstruction rigidity. -/
+theorem monomial_rigidity_proof_data_toLocalScalarObstructionRigidity
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    LocalScalarObstructionRigidity P :=
+  MonomialPerturbationRigidityData.toLocalScalarObstructionRigidity
+    (monomial_rigidity_proof_data h).monomialRigidityData
+
 namespace MonomialRigidityProofData
 
 variable {P : ReproductionProblem} (D : MonomialRigidityProofData P)

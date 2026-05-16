@@ -133,6 +133,10 @@ monomial perturbation calculations directly in the FPL namespace.
 - `monomial_scalar_obstruction_rigidity_data_nonconstantAt`
 - `monomial_rigidity_proof_data`
 - `monomial_rigidity_proof_data_inputs`
+- `monomial_rigidity_proof_data_monomialRigidityData`
+- `monomial_rigidity_proof_data_toMonomialPerturbationRigidity`
+- `monomial_rigidity_proof_data_rejectsConstantFirstVariationAtLowestMode`
+- `monomial_rigidity_proof_data_toLocalScalarObstructionRigidity`
 - `local_scalar_obstruction_rigidity_of_data`
 - `LinearModeMixedCoefficient.data`
 - `LinearModeMixedCoefficient.coefficient_ne_zero`
