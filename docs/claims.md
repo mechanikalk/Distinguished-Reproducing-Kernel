@@ -115,3 +115,15 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData`,
   `selection_from_ladder_of_boundaryRigidityProofData`, and
   `selection_from_ladder_of_boundaryRigidityProofData_monomialRigidityProofData`.
+- The closed-form and Section 8 exterior-absorption FPL routes now also accept
+  data-carrying BSO proof packages directly, with SOR monomial proof-data
+  variants:
+  `selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data`,
+  `selection_from_boundaryRigidityProofData_closedFormEuclideanBall`,
+  `selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data_of_monomialRigidityProofData`,
+  `selection_from_boundaryRigidityProofData_closedFormEuclideanBall_of_monomialRigidityProofData`,
+  `selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data`,
+  `selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall`,
+  `selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData`,
+  and
+  `selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_of_monomialRigidityProofData`.

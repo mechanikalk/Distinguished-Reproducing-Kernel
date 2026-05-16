@@ -1822,6 +1822,111 @@ noncomputable def
     channelSelection exteriorAbsorption globalTopology closedForm hExact
     hBoundary sorData).canonical
 
+/-- Closed-form Euclidean-ball route from data-carrying BSO proof data and SOR
+local rigidity directly to the structured final selection data. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData
+    (paper_ladder_of_closedFormEuclideanBall channelSelection
+      exteriorAbsorption globalTopology closedForm)
+    (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
+      hLocal)
+
+/-- Closed-form Euclidean-ball route from data-carrying BSO and SOR proof
+packages directly to the structured final selection data. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData
+    (paper_ladder_of_closedFormEuclideanBall channelSelection
+      exteriorAbsorption globalTopology closedForm)
+    (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
+      hExact bsoData sorData)
+
+/-- Closed-form Euclidean-ball route from data-carrying BSO proof data and SOR
+local rigidity to the paper-facing canonical `CH²` normalization. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data
+    channelSelection exteriorAbsorption globalTopology closedForm hExact
+    bsoData hLocal).canonical
+
+/-- Closed-form Euclidean-ball route from data-carrying BSO and SOR proof
+packages to the paper-facing canonical `CH²` normalization. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_of_monomialRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundaryRigidityProofData_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    channelSelection exteriorAbsorption globalTopology closedForm hExact
+    bsoData sorData).canonical
+
+/-- The data-carrying BSO/SOR closed-form route exposes the retained BSO
+boundary-model kernel equality. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_boundaryKernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR closed-form route rejects constant first
+variation through the retained SOR monomial-rigidity proof data. -/
+theorem
+    selection_from_boundaryRigidityProofData_closedFormEuclideanBall_rejectsConstantFirstVariation
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  ScalarObstructionRigidity.MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode
+    sorData perturbation
+
 /-- The BSO/SOR closed-form final-selection route retains the Section 6
 Hermitian-contrast kernel formula. -/
 theorem
@@ -1998,6 +2103,113 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData
     hAbs globalTopology closedForm hExact hBoundary sorData).canonical
+
+/-- Fully packaged companion route from data-carrying BSO proof data, SOR local
+rigidity, Section 8 exterior absorption, and the closed-form Euclidean ball to
+the structured final selection data. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData
+    (paper_ladder_of_exterior_absorption_closedFormEuclideanBall hAbs
+      globalTopology closedForm)
+    (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
+      hLocal)
+
+/-- Fully packaged companion route from data-carrying BSO and SOR proof
+packages, Section 8 exterior absorption, and the closed-form Euclidean ball to
+the structured final selection data. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData
+    (paper_ladder_of_exterior_absorption_closedFormEuclideanBall hAbs
+      globalTopology closedForm)
+    (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
+      hExact bsoData sorData)
+
+/-- Fully packaged companion route from data-carrying BSO proof data, SOR local
+rigidity, Section 8 exterior absorption, and the closed-form Euclidean ball to
+the paper-facing canonical `CH²` normalization. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data
+    hAbs globalTopology closedForm hExact bsoData hLocal).canonical
+
+/-- Fully packaged companion route from data-carrying BSO and SOR proof
+packages, Section 8 exterior absorption, and the closed-form Euclidean ball to
+the paper-facing canonical `CH²` normalization. -/
+noncomputable def
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_of_monomialRigidityProofData
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData
+    hAbs globalTopology closedForm hExact bsoData sorData).canonical
+
+/-- The data-carrying BSO/SOR plus Section 8 closed-form route exposes the
+retained BSO boundary-model kernel equality. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_boundaryKernel_eq_powerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR plus Section 8 closed-form route rejects
+constant first variation through the retained SOR monomial-rigidity proof data. -/
+theorem
+    selection_from_boundaryRigidityProofData_exterior_absorption_closedFormEuclideanBall_rejectsConstantFirstVariation
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (_closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  ScalarObstructionRigidity.MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode
+    sorData perturbation
 
 /-- The fully packaged companion plus Section 8 closed-form route retains the
 Section 6 Hermitian-contrast kernel formula. -/
