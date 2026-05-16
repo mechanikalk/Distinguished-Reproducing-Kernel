@@ -77,6 +77,77 @@ theorem boundaryContactDegree_eq_absorberDegree :
     A.boundaryContactDegree = A.absorber.boundaryContactDegree :=
   A.boundaryContactDegree_eq_absorber
 
+/-- Build a section-absorption form directly from a Bergman kernel identified
+with the reproduction kernel.
+
+This constructor keeps the Section 8 absorption package on the same
+potential-ready route as the global `CH²` constructors: the geometry field is
+the canonical geometry induced by the selected Bergman kernel. -/
+noncomputable def ofBergmanKernel
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree) :
+    SectionAbsorptionForm P where
+  geometry := ReproductionGeometry.ofBergmanKernel K hK
+  channel := channel
+  absorber := absorber
+  absorber_channel_eq := absorber_channel_eq
+  complexDimension := complexDimension
+  boundaryContactDegree := boundaryContactDegree
+  boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
+
+@[simp]
+theorem ofBergmanKernel_geometry
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree) :
+    (ofBergmanKernel K hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber).geometry =
+      ReproductionGeometry.ofBergmanKernel K hK :=
+  rfl
+
+@[simp]
+theorem ofBergmanKernel_channel
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree) :
+    (ofBergmanKernel K hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber).channel = channel :=
+  rfl
+
+/-- The section-absorption form built from a Bergman kernel exposes the
+log-diagonal potential formula through its geometry field. -/
+theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (z : P.Point) :
+    (ofBergmanKernel K hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber).geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (ofBergmanKernel K hK channel absorber absorber_channel_eq
+    complexDimension boundaryContactDegree
+    boundaryContactDegree_eq_absorber).geometry.potential_eq_log_kernel_diagonal z
+
 end SectionAbsorptionForm
 
 /-- Exterior rank data attached to a section absorption form.
