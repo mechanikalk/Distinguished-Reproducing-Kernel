@@ -137,6 +137,33 @@ theorem paper_ladder_of_globalRadialWeight_globalPowerLaw
       GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
   rfl
 
+/-- Assemble the paper ladder from the data-carrying GBR.1 radial-weight proof
+package. -/
+def paper_ladder_of_radialWeightRigidityProofData
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
+    PaperLadder P where
+  channelSelection := channelSelection
+  exteriorAbsorption := exteriorAbsorption
+  globalPowerLaw := radialData.globalPowerLaw
+  globalTopology := globalTopology
+
+/-- The data-carrying radial-weight ladder constructor stores the GBR.1
+power-law package retained by the proof data. -/
+theorem paper_ladder_of_radialWeightRigidityProofData_globalPowerLaw
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
+    (paper_ladder_of_radialWeightRigidityProofData channelSelection
+      exteriorAbsorption globalTopology radialData).globalPowerLaw =
+      radialData.globalPowerLaw :=
+  rfl
+
 /-- Assemble the paper ladder from the GBR Taylor-path induction package. -/
 def paper_ladder_of_taylorPathGlobalBergmanRigidity
     {P : ReproductionProblem}
@@ -164,6 +191,35 @@ theorem paper_ladder_of_taylorPathGlobalBergmanRigidity_globalPowerLaw
     (paper_ladder_of_taylorPathGlobalBergmanRigidity channelSelection
       exteriorAbsorption globalTopology taylorPath).globalPowerLaw =
       GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
+  rfl
+
+/-- Assemble the paper ladder from the data-carrying GBR Taylor-path proof
+package. -/
+def paper_ladder_of_taylorPathRigidityProofData
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
+    PaperLadder P where
+  channelSelection := channelSelection
+  exteriorAbsorption := exteriorAbsorption
+  globalPowerLaw := taylorData.globalPowerLaw
+  globalTopology := globalTopology
+
+/-- The data-carrying Taylor-path ladder constructor stores the GBR.6
+power-law package retained by the proof data. -/
+theorem paper_ladder_of_taylorPathRigidityProofData_globalPowerLaw
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
+    (paper_ladder_of_taylorPathRigidityProofData channelSelection
+      exteriorAbsorption globalTopology taylorData).globalPowerLaw =
+      taylorData.globalPowerLaw :=
   rfl
 
 /-- Assemble the paper ladder from a Hermitian positive kernel and the
@@ -1336,6 +1392,32 @@ noncomputable def selection_from_globalRadialWeight
   (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
     globalTopology globalWeight h).canonical
 
+/-- Data-carrying GBR.1 radial-weight proof route to the structured final
+selection data. -/
+noncomputable def selection_from_radialWeightRigidityProofData_data
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data
+    (paper_ladder_of_radialWeightRigidityProofData channelSelection
+      exteriorAbsorption globalTopology radialData)
+    h
+
+/-- Data-carrying GBR.1 radial-weight proof route to the paper-facing canonical
+`CH²` normalization. -/
+noncomputable def selection_from_radialWeightRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_radialWeightRigidityProofData_data channelSelection
+    exteriorAbsorption globalTopology radialData h).canonical
+
 /-- GBR Taylor-path route to the structured final selection data. -/
 noncomputable def selection_from_taylorPathGlobalBergmanRigidity_data
     (channelSelection : ChannelSelection P)
@@ -1361,6 +1443,34 @@ noncomputable def selection_from_taylorPathGlobalBergmanRigidity
     CanonicallyNormalizedCH2 P :=
   (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
     exteriorAbsorption globalTopology taylorPath h).canonical
+
+/-- Data-carrying GBR Taylor-path proof route to the structured final
+selection data. -/
+noncomputable def selection_from_taylorPathRigidityProofData_data
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data
+    (paper_ladder_of_taylorPathRigidityProofData channelSelection
+      exteriorAbsorption globalTopology taylorData)
+    h
+
+/-- Data-carrying GBR Taylor-path proof route to the paper-facing canonical
+`CH²` normalization. -/
+noncomputable def selection_from_taylorPathRigidityProofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (h : SelectionHypotheses.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_taylorPathRigidityProofData_data channelSelection
+    exteriorAbsorption globalTopology taylorData h).canonical
 
 /-- Section 8 exterior-absorption plus GBR radial-weight route to structured
 final selection data. -/

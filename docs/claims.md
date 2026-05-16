@@ -94,3 +94,13 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_data_of_monomialRigidityProofData`,
   and
   `selection_from_boundary_rigidity_exterior_absorption_closedFormEuclideanBall_of_monomialRigidityProofData`.
+- FPL curvature and final-selection routes can now consume the data-carrying
+  GBR proof packages directly:
+  `curvature_normalization_of_radialWeightRigidityProofData`,
+  `curvature_normalization_of_taylorPathRigidityProofData`,
+  `paper_ladder_of_radialWeightRigidityProofData`,
+  `paper_ladder_of_taylorPathRigidityProofData`,
+  `selection_from_radialWeightRigidityProofData_data`,
+  `selection_from_radialWeightRigidityProofData`,
+  `selection_from_taylorPathRigidityProofData_data`, and
+  `selection_from_taylorPathRigidityProofData`.

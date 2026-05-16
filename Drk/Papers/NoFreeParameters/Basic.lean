@@ -450,6 +450,27 @@ theorem curvature_normalization_of_globalRadialWeight_globalPowerLaw
       GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
   rfl
 
+/-- Construct the canonical curvature normalization directly from the
+data-carrying GBR.1 radial-weight proof package. -/
+noncomputable def curvature_normalization_of_radialWeightRigidityProofData
+    {P : ReproductionProblem}
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P :=
+  curvature_normalization_of_global_powerLaw radialData.globalPowerLaw
+    complexDimension dimension_eq_two
+
+/-- The data-carrying radial-weight curvature route stores the GBR.1
+power-law package retained by the proof data. -/
+theorem curvature_normalization_of_radialWeightRigidityProofData_globalPowerLaw
+    {P : ReproductionProblem}
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_radialWeightRigidityProofData radialData
+      complexDimension dimension_eq_two).globalPowerLaw =
+      radialData.globalPowerLaw :=
+  rfl
+
 /-- Construct the canonical curvature normalization directly from the GBR
 Taylor-path induction package. -/
 noncomputable def curvature_normalization_of_taylorPathGlobalBergmanRigidity
@@ -472,6 +493,27 @@ theorem curvature_normalization_of_taylorPathGlobalBergmanRigidity_globalPowerLa
     (curvature_normalization_of_taylorPathGlobalBergmanRigidity taylorPath
       complexDimension dimension_eq_two).globalPowerLaw =
       GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
+  rfl
+
+/-- Construct the canonical curvature normalization directly from the
+data-carrying GBR Taylor-path proof package. -/
+noncomputable def curvature_normalization_of_taylorPathRigidityProofData
+    {P : ReproductionProblem}
+    (taylorData : GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P :=
+  curvature_normalization_of_global_powerLaw taylorData.globalPowerLaw
+    complexDimension dimension_eq_two
+
+/-- The data-carrying Taylor-path curvature route stores the GBR.6 power-law
+package retained by the proof data. -/
+theorem curvature_normalization_of_taylorPathRigidityProofData_globalPowerLaw
+    {P : ReproductionProblem}
+    (taylorData : GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    (curvature_normalization_of_taylorPathRigidityProofData taylorData
+      complexDimension dimension_eq_two).globalPowerLaw =
+      taylorData.globalPowerLaw :=
   rfl
 
 /-- Construct the canonical curvature normalization directly from the
