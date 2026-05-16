@@ -670,6 +670,14 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState :
       (P.Kernel, D.exactClosedState.closedState) :=
   D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState
 
+/-- The selected exact closed-state witness has primitive state-transform
+output `(K, Σ')` and strict maintained-kernel containment. -/
+theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate :
+    D.exactClosedState.stateClosure D.exactClosedState.inputState =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
+  D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
+
 /-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
 theorem exactClosedState_closureOutput_eq_kernel_closedState :
     D.exactClosedState.closureOutput =
@@ -696,6 +704,16 @@ theorem exactClosedState_has_extra_state :
         x ∉ D.exactClosedState.kernelSubstate :=
   D.unified.exactClosedState_has_extra_state
 
+/-- The selected exact closed-state witness has primitive state-transform
+output `(K, Σ')` and a concrete extra closed-state element. -/
+theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state :
+    D.exactClosedState.stateClosure D.exactClosedState.inputState =
+        (P.Kernel, D.exactClosedState.closedState) ∧
+      ∃ x : D.exactClosedState.State,
+        x ∈ D.exactClosedState.closedState ∧
+          x ∉ D.exactClosedState.kernelSubstate :=
+  D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
+
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and strict maintained-kernel containment. -/
 theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
@@ -721,6 +739,14 @@ theorem stateClosure_inputState_eq_kernel_closedState :
       S.stateClosure S.inputState = (P.Kernel, S.closedState) :=
   ExactFixedPoint.stateClosure_inputState_eq_kernel_closedState
     (SelectionFromLadderData.exactFixedPoint D)
+
+/-- The ladder output keeps the primitive state-transform output and strict
+state containment on the same closed-state witness. -/
+theorem stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
+        S.kernelSubstate ⊂ S.closedState :=
+  D.unified.stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The ladder output retains the full exact-closure pair output `(K, Σ')`. -/
 theorem closureOutput_eq_kernel_closedState :
@@ -764,6 +790,14 @@ theorem closedStateHasExtraState :
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
   ExactFixedPoint.closedState_has_extra_state
     (SelectionFromLadderData.exactFixedPoint D)
+
+/-- The ladder output keeps the primitive state-transform output and a concrete
+extra closed-state witness on the same closed state. -/
+theorem stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraState :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
+        ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  D.unified.stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraState
 
 /-- The ladder output keeps the exact pair output and a concrete extra
 closed-state witness on the same closed state. -/
