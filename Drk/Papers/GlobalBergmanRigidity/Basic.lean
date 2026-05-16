@@ -747,6 +747,15 @@ def orderJ_coefficient_correction {P : ReproductionProblem}
     OrderJCoefficientCorrection.{u, v} E J :=
   OrderJCoefficientCorrection.ofBoundaryTransfer R (D.transferAt J)
 
+/-- The concrete boundary-transfer package retains the convolution-size
+estimate attached to order `J`. -/
+theorem convolution_size_estimate {P : ReproductionProblem}
+    {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat) :
+    (D.convolutionEstimate J).convolution.convolutionSum =
+      (D.convolutionEstimate J).convolution.leadingCoefficient :=
+  (D.convolutionEstimate J).holds
+
 end TaylorPathBoundaryTransferData
 
 namespace TaylorPathForcingData
@@ -787,6 +796,44 @@ variable {P : ReproductionProblem} (H : TaylorPathInductionHypotheses.{u, v} P)
 the Taylor-path induction. -/
 def forcing : TaylorPathForcingData.{u, v} P H.expansion :=
   H.boundaryTransfer.toTaylorPathForcingData
+
+/-- The Taylor-path induction hypotheses retain the concrete boundary-transfer
+witness at order `J`. -/
+def boundaryTransferAt (J : Nat) :
+    OrderJBoundaryTransfer.{u, v} H.expansion J :=
+  H.boundaryTransfer.transferAt J
+
+/-- The Taylor-path induction hypotheses retain the convolution-size estimate
+at order `J`. -/
+theorem convolution_size_estimate (J : Nat) :
+    (H.boundaryTransfer.convolutionEstimate J).convolution.convolutionSum =
+      (H.boundaryTransfer.convolutionEstimate J).convolution.leadingCoefficient :=
+  H.boundaryTransfer.convolution_size_estimate J
+
+/-- A nonzero leading term in the order-`J` convolution makes the collapsed
+convolution nonzero. -/
+theorem convolution_ne_zero_of_leading_ne_zero (J : Nat)
+    (h :
+      (H.boundaryTransfer.convolutionEstimate J).convolution.leadingCoefficient ≠ 0) :
+    (H.boundaryTransfer.convolutionEstimate J).convolution.convolutionSum ≠ 0 :=
+  (H.boundaryTransfer.convolutionEstimate J).convolution_ne_zero_of_leading_ne_zero h
+
+/-- The retained order-`J` transfer witness separates its two boundary values
+whenever the radial correction at that order is nonzero. -/
+theorem boundaryTransfer_valuesSeparate (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    (H.boundaryTransferAt J).deformationFactor.value
+        (H.boundaryTransferAt J).first ≠
+      (H.boundaryTransferAt J).deformationFactor.value
+        (H.boundaryTransferAt J).second :=
+  (H.boundaryTransferAt J).valuesSeparate R
+
+/-- The retained order-`J` transfer witness produces a non-radial boundary
+deformation whenever the radial correction at that order is nonzero. -/
+theorem boundaryTransfer_isNonRadial (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    (H.boundaryTransferAt J).deformationFactor.IsNonRadial :=
+  (H.boundaryTransferAt J).isNonRadial R
 
 /-- The scalar boundary obstruction rules out every non-radial boundary
 deformation factor. -/

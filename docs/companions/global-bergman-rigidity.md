@@ -19,8 +19,8 @@ final complex-hyperbolic identification.
 | GBR.2 | Remark: global problem reduces to proving Bergman radial weight | Records bridge from scalar obstruction to global radial-weight form | `GlobalRadialWeight`, `BergmanRadialWeight`, `RadialWeightPowerLawIdentity` | Supports FPL 10.1 |
 | GBR.3 | Lemma: convolution-size estimate | Finite coefficient convolution collapses to the leading order-`J` term once off-leading summands vanish | `FiniteCoefficientConvolution`, `ConvolutionSizeEstimate`, `TaylorPathForcingData.convolution_size_estimate` | Supports GBR.5 |
 | GBR.4 | Lemma: order-J coefficient correction changes boundary deformation factor | Connects coefficient perturbation to nonconstant boundary factor | `OrderJCoefficientCorrection.changes_boundary_deformation` | Uses BSO.5/BSO.6 |
-| GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData` | Supports GBR.6 |
-| GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
+| GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData`, `TaylorPathInductionHypotheses.boundaryTransfer_valuesSeparate`, `TaylorPathInductionHypotheses.boundaryTransfer_isNonRadial` | Supports GBR.6 |
+| GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.convolution_size_estimate`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
 | GBR.7 | Remark: global topology/domain package | Marks imported global-geometry obligations for FPL's final identification | `CompleteGlobalModel`, `SimplyConnectedGlobalModel`, `NormalizedBallModel`, `GlobalCH2TopologyData` | Supplies FPL 12.1-12.3 |
 
 ## Constructed Bridges
@@ -163,9 +163,15 @@ final complex-hyperbolic identification.
 - `TaylorPathBoundaryTransferData`
 - `TaylorPathBoundaryTransferData.toTaylorPathForcingData`
 - `TaylorPathBoundaryTransferData.orderJ_coefficient_correction`
+- `TaylorPathBoundaryTransferData.convolution_size_estimate`
 - `TaylorPathForcingData.orderJ_radial_correction_forces_orderJ_coefficient_correction`
 - `TaylorPathForcingData.convolution_size_estimate`
 - `TaylorPathInductionHypotheses`
+- `TaylorPathInductionHypotheses.boundaryTransferAt`
+- `TaylorPathInductionHypotheses.convolution_size_estimate`
+- `TaylorPathInductionHypotheses.convolution_ne_zero_of_leading_ne_zero`
+- `TaylorPathInductionHypotheses.boundaryTransfer_valuesSeparate`
+- `TaylorPathInductionHypotheses.boundaryTransfer_isNonRadial`
 - `TaylorPathInductionHypotheses.boundaryDeformationConstant`
 - `TaylorPathInductionHypotheses.orderJCoefficientCorrection`
 - `TaylorPathInductionHypotheses.rejectsOrderJRadialCorrection`
