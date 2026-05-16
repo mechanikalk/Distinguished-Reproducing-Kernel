@@ -532,12 +532,36 @@ namespace RadialWeightRigidityProofData
 
 variable {P : ReproductionProblem} (D : RadialWeightRigidityProofData P)
 
+/-- The package retains the radial-weight input from the global radial-weight
+hypothesis. -/
+theorem radialWeight_eq_inputs :
+    D.radialWeight = D.inputs.radialWeight :=
+  D.radialWeight_eq
+
 /-- The package retains the concrete radial-weight calculation. -/
 theorem radialWeight_eq_powerLawProfile :
     ∀ z : P.Point,
       D.radialWeight.radialWeight z =
         D.radialWeight.identity.powerLawProfile (D.radialWeight.radius z) :=
   D.radialWeight.radialWeight_eq_powerLawProfile
+
+/-- The selected global power-law package keeps the power-law data from the
+retained radial-weight calculation. -/
+theorem globalPowerLaw_powerLaw :
+    D.globalPowerLaw.powerLaw = D.radialWeight.powerLaw := by
+  rw [D.globalPowerLaw_eq, D.radialWeight_eq]
+  rfl
+
+/-- The selected global power-law has nonzero exponent. -/
+theorem exponent_ne_zero :
+    D.globalPowerLaw.powerLaw.exponent ≠ 0 :=
+  D.globalPowerLaw.exponent_ne_zero
+
+/-- The selected global power-law model kernel is Hermitian. -/
+theorem modelKernel_hermitian (z w : P.Point) :
+    D.globalPowerLaw.powerLaw.modelKernel w z =
+      star (D.globalPowerLaw.powerLaw.modelKernel z w) :=
+  D.globalPowerLaw.modelKernel_hermitian z w
 
 /-- The package projects to the selected global Bergman power-law kernel. -/
 def toGlobalBergmanPowerLaw : GlobalBergmanPowerLaw P :=
@@ -1064,6 +1088,12 @@ namespace TaylorPathRigidityProofData
 
 variable {P : ReproductionProblem} (D : TaylorPathRigidityProofData.{u, v} P)
 
+/-- The package retains the Taylor forcing data produced by the induction
+hypotheses. -/
+theorem forcing_eq_inputs :
+    D.forcing = D.inputs.forcing :=
+  D.forcing_eq
+
 /-- The package retains the order-`J` boundary-transfer witness. -/
 def boundaryTransferAt (J : Nat) :
     OrderJBoundaryTransfer.{u, v} D.inputs.expansion J :=
@@ -1075,11 +1105,40 @@ theorem convolution_size_estimate (J : Nat) :
       (D.inputs.boundaryTransfer.convolutionEstimate J).convolution.leadingCoefficient :=
   D.inputs.convolution_size_estimate J
 
+/-- The retained forcing package has the same order-`J` convolution-size
+estimate. -/
+theorem forcing_convolution_size_estimate (J : Nat) :
+    (D.forcing.convolutionEstimate J).convolution.convolutionSum =
+      (D.forcing.convolutionEstimate J).convolution.leadingCoefficient := by
+  rw [D.forcing_eq]
+  exact D.inputs.forcing.convolution_size_estimate J
+
+/-- The package retains the concrete boundary-transfer value separation route. -/
+theorem boundaryTransfer_valuesSeparate (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    (D.boundaryTransferAt J).deformationFactor.value
+        (D.boundaryTransferAt J).first ≠
+      (D.boundaryTransferAt J).deformationFactor.value
+        (D.boundaryTransferAt J).second :=
+  D.inputs.boundaryTransfer_valuesSeparate J R
+
 /-- The package retains the concrete boundary-transfer non-radiality route. -/
 theorem boundaryTransfer_isNonRadial (J : Nat)
     (R : OrderJRadialCorrection D.inputs.expansion J) :
     (D.boundaryTransferAt J).deformationFactor.IsNonRadial :=
   D.inputs.boundaryTransfer_isNonRadial J R
+
+/-- The package retains the order-`J` coefficient-correction constructor. -/
+def orderJCoefficientCorrection (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    OrderJCoefficientCorrection.{u, v} D.inputs.expansion J :=
+  D.inputs.orderJCoefficientCorrection J R
+
+/-- The retained order-`J` coefficient correction is non-radial. -/
+theorem orderJCoefficientCorrection_isNonRadial (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    (D.orderJCoefficientCorrection J R).deformationFactor.IsNonRadial :=
+  (D.orderJCoefficientCorrection J R).deformation_nonradial
 
 /-- The package retains the proof that every Taylor correction vanishes. -/
 theorem corrections_vanish :
@@ -1100,6 +1159,24 @@ theorem kernel_eq_basePowerLaw :
 /-- The package projects to the selected global Bergman power-law kernel. -/
 def toGlobalBergmanPowerLaw : GlobalBergmanPowerLaw P :=
   D.globalPowerLaw
+
+/-- The selected global power-law package keeps the Taylor expansion's base
+power-law data. -/
+theorem globalPowerLaw_powerLaw :
+    D.globalPowerLaw.powerLaw = D.inputs.expansion.basePowerLaw := by
+  rw [D.globalPowerLaw_eq]
+  rfl
+
+/-- The selected Taylor global power-law has nonzero exponent. -/
+theorem globalPowerLaw_exponent_ne_zero :
+    D.globalPowerLaw.powerLaw.exponent ≠ 0 :=
+  D.globalPowerLaw.exponent_ne_zero
+
+/-- The selected Taylor global power-law model kernel is Hermitian. -/
+theorem globalPowerLaw_modelKernel_hermitian (z w : P.Point) :
+    D.globalPowerLaw.powerLaw.modelKernel w z =
+      star (D.globalPowerLaw.powerLaw.modelKernel z w) :=
+  D.globalPowerLaw.modelKernel_hermitian z w
 
 /-- The selected global Bergman power-law identifies the problem kernel with
 its selected model kernel. -/
