@@ -296,16 +296,30 @@ def normalizedDomainIsBall (_T : GlobalCH2TopologyData P) : Prop :=
   NormalizedDomainIsBall P
 
 /-- The global model is complete. -/
+theorem toGlobalComplete (T : GlobalCH2TopologyData P) : GlobalComplete P :=
+  CompleteGlobalModel.toGlobalComplete T.completeModel
+
+/-- The global model is simply connected. -/
+theorem toGlobalSimplyConnected
+    (T : GlobalCH2TopologyData P) : GlobalSimplyConnected P :=
+  SimplyConnectedGlobalModel.toGlobalSimplyConnected T.simplyConnectedModel
+
+/-- The normalized global domain is the ball. -/
+theorem toNormalizedDomainIsBall
+    (T : GlobalCH2TopologyData P) : NormalizedDomainIsBall P :=
+  NormalizedBallModel.toNormalizedDomainIsBall T.normalizedBallModel
+
+/-- The global model is complete. -/
 theorem complete_holds : T.complete :=
-  T.completeModel.toGlobalComplete
+  T.toGlobalComplete
 
 /-- The global model is simply connected. -/
 theorem simplyConnected_holds : T.simplyConnected :=
-  T.simplyConnectedModel.toGlobalSimplyConnected
+  T.toGlobalSimplyConnected
 
 /-- The normalized global domain is the ball. -/
 theorem normalizedDomainIsBall_holds : T.normalizedDomainIsBall :=
-  T.normalizedBallModel.toNormalizedDomainIsBall
+  T.toNormalizedDomainIsBall
 
 /-- The packaged global topology data directly supplies mathlib completeness. -/
 theorem completeSpace :

@@ -589,7 +589,7 @@ theorem potential_eq_log_kernel_diagonal (z : P.Point) :
 
 /-- FPL 12.1: the globally identified model is complete. -/
 theorem complete : G.globalTopology.complete :=
-  G.globalTopology.complete_holds
+  G.globalTopology.toGlobalComplete
 
 /-- FPL 12.1, mathlib-class form: the globally identified model is complete in
 the uniform structure supplied by GBR. -/
@@ -599,7 +599,7 @@ theorem completeSpace :
 
 /-- FPL 12.3: the globally identified model is simply connected. -/
 theorem simplyConnected : G.globalTopology.simplyConnected :=
-  G.globalTopology.simplyConnected_holds
+  G.globalTopology.toGlobalSimplyConnected
 
 /-- FPL 12.3, mathlib-class form: the globally identified model is simply
 connected in the topology supplied by GBR. -/
@@ -610,7 +610,7 @@ theorem simplyConnectedSpace :
 
 /-- FPL 12.2: the normalized global domain is the unit ball. -/
 theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
-  G.globalTopology.normalizedDomainIsBall_holds
+  G.globalTopology.toNormalizedDomainIsBall
 
 /-- FPL 12.2, concrete-map form: the normalized global Euclidean-ball
 coordinate map. -/

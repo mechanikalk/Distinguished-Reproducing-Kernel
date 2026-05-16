@@ -125,10 +125,13 @@ final complex-hyperbolic identification.
 - `NormalizedDomainIsBall.normalizedBallMap_continuous`
 - `NormalizedDomainIsBall.normalizedBallInverse_continuous`
 - `GlobalCH2TopologyData`
+- `GlobalCH2TopologyData.toGlobalComplete`
 - `GlobalCH2TopologyData.complete_holds`
 - `GlobalCH2TopologyData.completeSpace`
+- `GlobalCH2TopologyData.toGlobalSimplyConnected`
 - `GlobalCH2TopologyData.simplyConnected_holds`
 - `GlobalCH2TopologyData.simplyConnectedSpace`
+- `GlobalCH2TopologyData.toNormalizedDomainIsBall`
 - `GlobalCH2TopologyData.normalizedDomainIsBall_holds`
 - `GlobalCH2TopologyData.normalizedBallMap`
 - `GlobalCH2TopologyData.normalizedBallInverse`
