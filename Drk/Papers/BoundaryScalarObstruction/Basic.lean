@@ -491,21 +491,59 @@ separates the two frame values. -/
 theorem twoAxis_valuesSeparate : H.twoAxisFrame.ValuesSeparate :=
   H.valuesSeparate
 
+/-- The paper's two-axis comparison as a concrete fiberwise nonconstancy
+witness, without reopening the proposition-level wrapper. -/
+def fiberwiseNonconstantWitness :
+    H.factor.FiberwiseNonconstantWitness :=
+  H.twoAxisFrame.toFiberwiseNonconstantWitness H.valuesSeparate
+
+/-- The paper's two-axis comparison as a concrete non-radial witness, without
+reopening the proposition-level wrapper. -/
+def nonRadialWitness :
+    NonRadialWitness H.factor.radius H.factor.value :=
+  H.twoAxisFrame.toNonRadialWitness H.valuesSeparate
+
+/-- The concrete non-radial witness uses the first point of the stored
+two-axis frame. -/
+@[simp]
+theorem nonRadialWitness_first :
+    H.nonRadialWitness.first = H.twoAxisFrame.axisOne :=
+  rfl
+
+/-- The concrete non-radial witness uses the second point of the stored
+two-axis frame. -/
+@[simp]
+theorem nonRadialWitness_second :
+    H.nonRadialWitness.second = H.twoAxisFrame.axisTwo :=
+  rfl
+
+/-- The concrete non-radial witness retains the equal-radius relation. -/
+theorem nonRadialWitness_same_radius :
+    H.factor.radius H.nonRadialWitness.first =
+      H.factor.radius H.nonRadialWitness.second :=
+  H.nonRadialWitness.same_radius
+
+/-- The concrete non-radial witness retains the separated-value relation. -/
+theorem nonRadialWitness_value_ne :
+    H.factor.value H.nonRadialWitness.first ≠
+      H.factor.value H.nonRadialWitness.second :=
+  H.nonRadialWitness.value_ne
+
 /-- The paper's nonconstant holomorphic deformation data produces a fiberwise
 nonconstancy witness. -/
 theorem isFiberwiseNonconstant :
     H.factor.IsFiberwiseNonconstant :=
-  H.twoAxisFrame.isFiberwiseNonconstant_of_valuesSeparate H.valuesSeparate
+  H.factor.isFiberwiseNonconstant_of_witness H.fiberwiseNonconstantWitness
 
 /-- The paper's nonconstant holomorphic deformation data gives non-radiality. -/
 theorem isNonRadial :
     H.factor.IsNonRadial :=
-  H.twoAxisFrame.isNonRadial_of_valuesSeparate H.valuesSeparate
+  H.factor.isNonRadial_of_witness H.nonRadialWitness
 
 /-- The paper's nonconstant holomorphic deformation data rules out radiality. -/
 theorem not_radial :
     ¬ H.factor.IsRadial :=
-  H.twoAxisFrame.not_radial_of_valuesSeparate H.valuesSeparate
+  H.factor.not_radial_of_witness H.nonRadialWitness
 
 end HolomorphicBoundaryDeformation
 
