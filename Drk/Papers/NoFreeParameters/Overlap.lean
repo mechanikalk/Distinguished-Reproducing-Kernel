@@ -109,6 +109,71 @@ def storedHolomorphicCertificate :
 
 end PhaseContrastOverlapData
 
+/-- Kernel-normalized overlap data from a concrete nonzero denominator.
+
+The intended symmetric denominator in the paper is `sqrt (K z z * K w w)`;
+this interface records exactly the algebra FPL needs at this stage: the
+denominator is never zero and agrees with the kernel diagonal on diagonal
+pairs.  Concrete analytic models can later instantiate it with their preferred
+square-root branch or with another equivalent normalization. -/
+structure KernelNormalizedOverlapData (P : ReproductionProblem.{u}) where
+  denominator : P.Point -> P.Point -> Complex
+  denominator_ne_zero :
+    ∀ z w : P.Point, denominator z w ≠ 0
+  denominator_diag_eq_kernel_diag :
+    ∀ z : P.Point, denominator z z = P.Kernel z z
+
+namespace KernelNormalizedOverlapData
+
+variable {P : ReproductionProblem.{u}} (D : KernelNormalizedOverlapData P)
+
+/-- The normalized overlap determined by the denominator package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  fun z w => P.Kernel z w / D.denominator z w
+
+/-- The denominator is nonzero on the diagonal. -/
+theorem denominator_diag_ne_zero (z : P.Point) :
+    D.denominator z z ≠ 0 :=
+  D.denominator_ne_zero z z
+
+/-- The kernel diagonal is nonzero whenever the normalizing denominator agrees
+with it on the diagonal. -/
+theorem kernel_diag_ne_zero (D : KernelNormalizedOverlapData P) (z : P.Point) :
+    P.Kernel z z ≠ 0 := by
+  rw [← D.denominator_diag_eq_kernel_diag z]
+  exact D.denominator_diag_ne_zero z
+
+/-- The normalized overlap has diagonal value `1`. -/
+@[simp]
+theorem normalizedOverlap_diag_eq_one (z : P.Point) :
+    D.normalizedOverlap z z = 1 := by
+  unfold normalizedOverlap
+  rw [D.denominator_diag_eq_kernel_diag z]
+  exact div_self (kernel_diag_ne_zero D z)
+
+/-- A left-diagonal denominator gives a normalized overlap package from only
+nonzero kernel diagonal values.  This is a lightweight algebraic constructor;
+models needing the symmetric square-root denominator should instantiate
+`KernelNormalizedOverlapData` directly. -/
+noncomputable def ofKernelDiagonalNonzero
+    (hdiag : ∀ z : P.Point, P.Kernel z z ≠ 0) :
+    KernelNormalizedOverlapData P where
+  denominator z _w := P.Kernel z z
+  denominator_ne_zero z _w := hdiag z
+  denominator_diag_eq_kernel_diag _z := rfl
+
+/-- Euclidean closed-form power-law data supplies the nonzero diagonal needed
+for a kernel-normalized overlap package. -/
+noncomputable def ofClosedFormEuclideanBall
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    KernelNormalizedOverlapData P :=
+  ofKernelDiagonalNonzero
+    (fun z =>
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
+        D z)
+
+end KernelNormalizedOverlapData
+
 /-- Exact normalized coincidence data.
 
 The value `diagonalValue` is the normalized coincidence value.  The two fields
@@ -156,6 +221,37 @@ theorem offDiagonal_ne_diagonalValue {z w : P.Point} (hzw : z ≠ w) :
   exact hzw (D.exact_coincidence z w h)
 
 end ExactNormalizedCoincidenceData
+
+/-- Exact normalized coincidence, with the diagonal normalization proved from a
+kernel-normalized overlap denominator. -/
+structure KernelNormalizedCoincidenceData (P : ReproductionProblem.{u}) where
+  overlap : KernelNormalizedOverlapData P
+  exact_coincidence :
+    ∀ z w : P.Point, overlap.normalizedOverlap z w = 1 -> z = w
+
+namespace KernelNormalizedCoincidenceData
+
+variable {P : ReproductionProblem.{u}} (D : KernelNormalizedCoincidenceData P)
+
+/-- The normalized overlap underlying the coincidence package. -/
+noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
+  D.overlap.normalizedOverlap
+
+/-- Diagonal pairs have normalized value `1`. -/
+theorem diagonal_value (z : P.Point) :
+    D.normalizedOverlap z z = 1 :=
+  D.overlap.normalizedOverlap_diag_eq_one z
+
+/-- Kernel-normalized coincidence data gives the generic exact normalized
+coincidence package, with diagonal value proved rather than supplied. -/
+noncomputable def toExactNormalizedCoincidenceData :
+    ExactNormalizedCoincidenceData P where
+  normalizedOverlap := D.normalizedOverlap
+  diagonalValue := 1
+  diagonal_value := D.diagonal_value
+  exact_coincidence := D.exact_coincidence
+
+end KernelNormalizedCoincidenceData
 
 end NoFreeParameters
 end Drk
