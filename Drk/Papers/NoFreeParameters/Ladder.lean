@@ -1,4 +1,5 @@
 import Drk.Papers.NoFreeParameters.Channels
+import Drk.Papers.NoFreeParameters.IntrinsicRadial
 import Drk.Papers.NoFreeParameters.Normalization
 
 /-!
@@ -12,9 +13,10 @@ informal assumptions.
 namespace Drk
 namespace NoFreeParameters
 
-universe u v
+universe u v w
 
 variable {P : ReproductionProblem}
+variable {ι : Type w}
 
 theorem exact_of_nonProjectiveExact
     (h : NonProjectiveExact P) : ExactFixedPoint P :=
@@ -91,6 +93,12 @@ theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
 theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   D.unified.rejectsResidualScalarClosureData R
+
+/-- The ladder output rejects intrinsic-radial divergence, since such a
+divergence produces the forbidden residual scalar closure. -/
+theorem rejectsIntrinsicRadialDivergence
+    {l : Filter ι} (h : IntrinsicRadialDivergence P l) : False :=
+  D.rejectsResidualScalarClosureData h.residualScalarClosureData
 
 /-- The ladder output retains the scalar-only boundary obstruction used in the
 normalization collapse. -/

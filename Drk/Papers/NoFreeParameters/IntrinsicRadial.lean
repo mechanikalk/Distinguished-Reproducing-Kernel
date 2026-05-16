@@ -216,6 +216,12 @@ theorem contradictsUnifiedExactNormalization
     (hUnified : UnifiedExactNormalization.{u, v} P) : False :=
   hUnified.rejectsResidualScalarClosure h.residualScalarClosure
 
+/-- Intrinsic radial divergence contradicts data-carrying unified exact
+normalization. -/
+theorem contradictsUnifiedExactNormalizationData
+    (D : UnifiedExactNormalizationData.{u, v} P) : False :=
+  D.rejectsResidualScalarClosureData h.residualScalarClosureData
+
 /-- Intrinsic radial divergence contradicts the top-level selection hypotheses. -/
 theorem contradictsSelectionHypotheses
     (hSelection : SelectionHypotheses.{u, v} P) : False :=
