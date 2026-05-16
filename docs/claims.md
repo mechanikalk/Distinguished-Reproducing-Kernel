@@ -105,6 +105,16 @@ imported companion-paper outputs and structured FPL data.
   `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   and
   `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_has_extra_state`.
+- The non-projective exactness package now reuses that selected witness
+  directly through `NonProjectiveExact.data`,
+  `NonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState`,
+  `NonProjectiveExact.data_closureOutput_eq_kernel_closedState`,
+  `NonProjectiveExact.data_kernelSubstate_ssubset_closedState`,
+  `NonProjectiveExact.data_kernelSubstate_ne_closedState`,
+  `NonProjectiveExact.data_has_extra_state`,
+  `NonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
+  and
+  `NonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state`.
 - Data-carrying selection hypotheses now feed Section 8.1 and the final ladder
   without first forgetting to the proposition wrapper via
   `SelectionHypothesesData.toUnifiedExactNormalizationData`,

@@ -501,6 +501,66 @@ variable {P : ReproductionProblem}
 theorem exactFixedPoint (h : NonProjectiveExact P) : ExactFixedPoint P :=
   h.1
 
+/-- Extract the selected exact closed-state witness from non-projective
+exactness. -/
+noncomputable def data (h : NonProjectiveExact P) : ExactClosedState P :=
+  h.exactFixedPoint.data
+
+/-- The selected non-projective exact witness preserves the maintained
+kernel. -/
+theorem data_maintainedKernel_eq (h : NonProjectiveExact P) :
+    h.data.maintainedKernel = P.Kernel :=
+  h.exactFixedPoint.data_maintainedKernel_eq
+
+/-- The selected non-projective exact witness has the primitive
+state-transform form `T_K(Σ) = (K, Σ')`. -/
+theorem data_stateClosure_inputState_eq_kernel_closedState
+    (h : NonProjectiveExact P) :
+    h.data.stateClosure h.data.inputState = (P.Kernel, h.data.closedState) :=
+  h.exactFixedPoint.data_stateClosure_inputState_eq_kernel_closedState
+
+/-- The selected non-projective exact witness has pair output `(K, Σ')`. -/
+theorem data_closureOutput_eq_kernel_closedState
+    (h : NonProjectiveExact P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) :=
+  h.exactFixedPoint.data_closureOutput_eq_kernel_closedState
+
+/-- The selected non-projective exact witness keeps the maintained kernel as a
+proper substate of the closed state. -/
+theorem data_kernelSubstate_ssubset_closedState (h : NonProjectiveExact P) :
+    h.data.kernelSubstate ⊂ h.data.closedState :=
+  h.exactFixedPoint.data_kernelSubstate_ssubset_closedState
+
+/-- The selected non-projective exact witness does not identify the maintained
+kernel with the whole closed state. -/
+theorem data_kernelSubstate_ne_closedState (h : NonProjectiveExact P) :
+    h.data.kernelSubstate ≠ h.data.closedState :=
+  h.exactFixedPoint.data_kernelSubstate_ne_closedState
+
+/-- The selected non-projective exact witness contains content outside the
+maintained-kernel substate. -/
+theorem data_has_extra_state (h : NonProjectiveExact P) :
+    ∃ x : h.data.State,
+      x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
+  h.exactFixedPoint.data_has_extra_state
+
+/-- The selected non-projective exact witness simultaneously has pair output
+`(K, Σ')` and strict maintained-kernel containment. -/
+theorem data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+    (h : NonProjectiveExact P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) ∧
+      h.data.kernelSubstate ⊂ h.data.closedState :=
+  h.exactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+
+/-- The selected non-projective exact witness simultaneously has pair output
+`(K, Σ')` and a concrete extra closed-state element. -/
+theorem data_closureOutput_eq_kernel_closedState_and_has_extra_state
+    (h : NonProjectiveExact P) :
+    h.data.closureOutput = (P.Kernel, h.data.closedState) ∧
+      ∃ x : h.data.State,
+        x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
+  h.exactFixedPoint.data_closureOutput_eq_kernel_closedState_and_has_extra_state
+
 /-- Non-projective exactness preserves the maintained kernel component. -/
 theorem closure_kernel_component_eq (h : NonProjectiveExact P) :
     P.Closure P.Kernel = P.Kernel :=
