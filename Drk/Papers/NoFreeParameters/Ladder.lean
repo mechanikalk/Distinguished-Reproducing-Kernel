@@ -55,6 +55,7 @@ structure SelectionFromLadderData (P : ReproductionProblem) where
   curvature_complexDimension_eq :
     curvature.complexDimension = exteriorAbsorption.complexDimension
   globalIdentification_curvature_eq : globalIdentification.curvature = curvature
+  globalIdentification_geometry_eq : globalIdentification.geometry = geometry
   canonical_globalIdentification_eq :
     canonical.globalIdentification = globalIdentification
 
@@ -294,6 +295,12 @@ theorem globalIdentificationCurvature_eq :
     D.globalIdentification.curvature = D.curvature :=
   D.globalIdentification_curvature_eq
 
+/-- The stored global identification uses the geometric realization retained by
+the ladder. -/
+theorem globalIdentificationGeometry_eq :
+    D.globalIdentification.geometry = D.geometry :=
+  D.globalIdentification_geometry_eq
+
 /-- The stored canonical normalization is built on the stored global
 identification. -/
 theorem canonicalGlobalIdentification_eq :
@@ -305,6 +312,17 @@ theorem canonicalKernel_eq_powerLaw :
     P.Kernel =
       D.canonical.globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel :=
   D.canonical.kernel_eq_powerLaw
+
+/-- The final canonical model retains the ladder's geometric realization. -/
+theorem canonicalGeometry_eq :
+    D.canonical.globalIdentification.geometry = D.geometry := by
+  rw [D.canonicalGlobalIdentification_eq]
+  exact D.globalIdentificationGeometry_eq
+
+/-- The final canonical model retains the logarithmic Bergman potential. -/
+theorem canonicalPotential_eq_log_kernel_diagonal (z : P.Point) :
+    D.canonical.potential z = Real.log (Complex.re (P.Kernel z z)) := by
+  exact D.canonical.potential_eq_log_kernel_diagonal z
 
 /-- The global identification retained by the ladder is complete. -/
 theorem completeSpace :
@@ -380,7 +398,7 @@ noncomputable def selection_from_ladder_data
   let hCurv := curvature_normalization_of_global_powerLaw
     L.globalPowerLaw hAbs.complexDimension hDim2
   let hGlobal := global_ch2_identification.{u, v} hCurv h.hyperbolicBergman
-    L.globalTopology
+    L.globalTopology L.exteriorAbsorption.form.geometry
   exact
     { unified := hUnifiedData
       geometry := L.exteriorAbsorption.form.geometry
@@ -392,6 +410,7 @@ noncomputable def selection_from_ladder_data
       canonical := canonical_ch2_normalization hGlobal
       curvature_complexDimension_eq := rfl
       globalIdentification_curvature_eq := rfl
+      globalIdentification_geometry_eq := rfl
       canonical_globalIdentification_eq := rfl }
 
 /-- The paper-facing final theorem, projected from the structured ladder output. -/

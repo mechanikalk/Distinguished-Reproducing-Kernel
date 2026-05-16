@@ -276,12 +276,14 @@ theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq
 /-- Data for the global complex-hyperbolic identification stage.
 
 The global power-law kernel and the global topology/domain package are imported
-from the GBR companion layer; FPL adds the local hyperbolic Bergman class and
-the curvature normalization selected by the theorem ladder. -/
+from the GBR companion layer; FPL adds the local hyperbolic Bergman class, the
+geometric realization carrying the logarithmic potential, and the curvature
+normalization selected by the theorem ladder. -/
 structure GlobalCH2IdentificationData (P : ReproductionProblem) where
   curvature : CurvatureNormalizationData P
   hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
+  geometry : ReproductionGeometry P
 
 /-- The local/global model has been identified globally as complex hyperbolic. -/
 abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type :=
@@ -325,6 +327,23 @@ curvature. -/
 theorem holomorphicSectionalCurvature_forced :
     G.curvature.holomorphicSectionalCurvature = -1 :=
   G.curvature.holomorphicSectionalCurvature_forced
+
+/-- The Kähler potential retained by the global `CH²` identification. -/
+noncomputable def potential : Upstream.KahlerPotential P.Point :=
+  G.geometry.potential
+
+/-- The global `CH²` potential agrees with the Bergman-kernel logarithmic
+potential supplied by the geometric realization. -/
+theorem potential_eq_bergman (z : P.Point) :
+    G.potential z =
+      (Upstream.KahlerPotential.fromBergmanKernel G.geometry.bergmanKernel) z :=
+  G.geometry.potential_eq_bergman_apply z
+
+/-- The global `CH²` potential is the logarithmic potential of the reproduction
+kernel diagonal. -/
+theorem potential_eq_log_kernel_diagonal (z : P.Point) :
+    G.potential z = Real.log (Complex.re (P.Kernel z z)) :=
+  G.geometry.potential_eq_log_kernel_diagonal z
 
 /-- FPL 12.1: the globally identified model is complete. -/
 theorem complete : G.globalTopology.complete :=
@@ -414,16 +433,18 @@ structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
     globalIdentification.curvature.holomorphicSectionalCurvature = -1
 
 /-- Build the global complex-hyperbolic identification from the curvature
-normalization, the local hyperbolic Bergman class, and the global topology/domain
-inputs. -/
+normalization, the local hyperbolic Bergman class, the global topology/domain
+inputs, and the geometric realization carrying the Kähler potential. -/
 def global_ch2_identification {P : ReproductionProblem}
     (curvature : CurvatureNormalized P)
     (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (geometry : ReproductionGeometry P) :
     GloballyIdentifiedCH2.{u, v} P where
   curvature := curvature
   hyperbolicBergman := hyperbolicBergman
   globalTopology := globalTopology
+  geometry := geometry
 
 /-- Rigidity fixes canonical complex hyperbolic geometry. -/
 abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
@@ -463,6 +484,24 @@ theorem curvatureScale_forced :
 theorem holomorphicSectionalCurvature_forced :
     C.globalIdentification.curvature.holomorphicSectionalCurvature = -1 :=
   C.holomorphicSectionalCurvature_eq_neg_one
+
+/-- The Kähler potential retained by the canonical `CH²` model. -/
+noncomputable def potential : Upstream.KahlerPotential P.Point :=
+  C.globalIdentification.potential
+
+/-- The canonical potential agrees with the Bergman-kernel logarithmic
+potential supplied by the geometric realization. -/
+theorem potential_eq_bergman (z : P.Point) :
+    C.potential z =
+      (Upstream.KahlerPotential.fromBergmanKernel
+        C.globalIdentification.geometry.bergmanKernel) z :=
+  C.globalIdentification.potential_eq_bergman z
+
+/-- The canonical potential is the logarithmic potential of the reproduction
+kernel diagonal. -/
+theorem potential_eq_log_kernel_diagonal (z : P.Point) :
+    C.potential z = Real.log (Complex.re (P.Kernel z z)) :=
+  C.globalIdentification.potential_eq_log_kernel_diagonal z
 
 /-- The canonical model is complete in the global topology package supplied by
 GBR. -/
