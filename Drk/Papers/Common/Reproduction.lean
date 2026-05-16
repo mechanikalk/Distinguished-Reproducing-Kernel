@@ -50,6 +50,15 @@ theorem ReproductionGeometry.potential_eq_bergman_apply {P : ReproductionProblem
     G.potential z = (KahlerPotential.fromBergmanKernel G.bergmanKernel) z := by
   rw [G.potential_eq_bergman]
 
+/-- The stored potential is the logarithmic Bergman potential of the
+reproduction kernel diagonal. -/
+theorem ReproductionGeometry.potential_eq_log_kernel_diagonal
+    {P : ReproductionProblem} (G : ReproductionGeometry P) (z : P.Point) :
+    G.potential z = Real.log (Complex.re (P.Kernel z z)) := by
+  rw [G.potential_eq_bergman_apply z]
+  simp [KahlerPotential.fromBergmanKernel, BergmanKernel.potential,
+    BergmanKernel.diagonalReal, G.kernel_eq_bergman_apply z z]
+
 /-- A closed reproduction state produced by exact DRK closure.
 
 The primitive output should be read as `T_K(Σ) = (K, Σ')`: the maintained

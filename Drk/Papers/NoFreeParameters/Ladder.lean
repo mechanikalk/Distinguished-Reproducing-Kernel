@@ -45,6 +45,7 @@ by the final projection to `CanonicallyNormalizedCH2`.
 -/
 structure SelectionFromLadderData (P : ReproductionProblem) where
   unified : UnifiedExactNormalizationData.{u, v} P
+  geometry : ReproductionGeometry P
   singleChannel : SingleNormalizationChannel P
   exteriorAbsorption : SingleChannelExteriorAbsorption
   dimension_eq_two : exteriorAbsorption.complexDimension = 2
@@ -66,24 +67,15 @@ include D
 /-- The unified normalization proposition represented by the stored data. -/
 theorem unifiedExactNormalization :
     UnifiedExactNormalization.{u, v} P := by
-  rcases D with ⟨unified, _singleChannel, _exteriorAbsorption, _dimension_eq_two,
-    _curvature, _globalIdentification, _canonical, _curvature_complexDimension_eq,
-    _globalIdentification_curvature_eq, _canonical_globalIdentification_eq⟩
-  exact ⟨unified⟩
+  exact ⟨D.unified⟩
 
 /-- The ladder output preserves the primitive exact fixed-point law. -/
 theorem exactFixedPoint : ExactFixedPoint P := by
-  rcases D with ⟨unified, _singleChannel, _exteriorAbsorption, _dimension_eq_two,
-    _curvature, _globalIdentification, _canonical, _curvature_complexDimension_eq,
-    _globalIdentification_curvature_eq, _canonical_globalIdentification_eq⟩
-  exact unified.nonProjectiveExact.1
+  exact D.unified.nonProjectiveExact.1
 
 /-- The ladder output still rules out projective scalar closure. -/
 theorem not_projectivelyClosed : ¬ ProjectivelyClosed P := by
-  rcases D with ⟨unified, _singleChannel, _exteriorAbsorption, _dimension_eq_two,
-    _curvature, _globalIdentification, _canonical, _curvature_complexDimension_eq,
-    _globalIdentification_curvature_eq, _canonical_globalIdentification_eq⟩
-  exact unified.nonProjectiveExact.2
+  exact D.unified.nonProjectiveExact.2
 
 /-- The ladder output excludes residual scalar closure. -/
 theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
@@ -179,6 +171,23 @@ theorem rejectsConstantFirstVariation
       ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
     ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
   D.hyperbolicBergman.rejectsConstantFirstVariation perturbation
+
+/-- The Kähler potential retained by the ladder's geometric realization. -/
+noncomputable def potential : Upstream.KahlerPotential P.Point :=
+  D.geometry.potential
+
+/-- The retained potential agrees with the Bergman-kernel logarithmic
+potential supplied by the geometric realization. -/
+theorem potential_eq_bergman (z : P.Point) :
+    D.potential z =
+      (Upstream.KahlerPotential.fromBergmanKernel D.geometry.bergmanKernel) z :=
+  D.geometry.potential_eq_bergman_apply z
+
+/-- The retained potential is the logarithmic potential of the reproduction
+kernel diagonal. -/
+theorem potential_eq_log_kernel_diagonal (z : P.Point) :
+    D.potential z = Real.log (Complex.re (P.Kernel z z)) :=
+  D.geometry.potential_eq_log_kernel_diagonal z
 
 /-- The maintained kernel component closes exactly back to the original kernel. -/
 theorem closure_kernel_component_eq :
@@ -374,6 +383,7 @@ noncomputable def selection_from_ladder_data
     L.globalTopology
   exact
     { unified := hUnifiedData
+      geometry := L.exteriorAbsorption.form.geometry
       singleChannel := hSingle
       exteriorAbsorption := hAbs
       dimension_eq_two := hDim2
