@@ -708,6 +708,14 @@ namespace OrderJBoundaryTransfer
 variable {P : ReproductionProblem} {E : TaylorPathExpansion P} {J : Nat}
     (T : OrderJBoundaryTransfer.{u, v} E J)
 
+/-- The boundary-transfer data determines the two-axis frame used by the
+boundary scalar-obstruction interface. -/
+def twoAxisFrame :
+    T.deformationFactor.TwoAxisBoundaryFrame where
+  axisOne := T.first
+  axisTwo := T.second
+  same_radius := T.same_radius
+
 /-- A nonzero order-`J` correction separates the two boundary values recorded by
 the transfer witness.  The only algebraic input is Mathlib's `mul_ne_zero`. -/
 theorem valuesSeparate (R : OrderJRadialCorrection E J) :
@@ -715,12 +723,22 @@ theorem valuesSeparate (R : OrderJRadialCorrection E J) :
   rw [T.value_first_eq, T.value_second_eq]
   exact mul_ne_zero T.transferCoefficient_ne_zero R.correction_ne_zero
 
+/-- A nonzero order-`J` correction separates the stored two-axis frame. -/
+theorem twoAxisFrame_valuesSeparate (R : OrderJRadialCorrection E J) :
+    (T.twoAxisFrame).ValuesSeparate :=
+  T.valuesSeparate R
+
+/-- The concrete non-radial witness produced by an order-`J` transfer. -/
+def nonRadialWitness (R : OrderJRadialCorrection E J) :
+    BoundaryScalarObstruction.NonRadialWitness
+      T.deformationFactor.radius T.deformationFactor.value :=
+  (T.twoAxisFrame).toNonRadialWitness (T.twoAxisFrame_valuesSeparate R)
+
 /-- A transfer witness turns a nonzero order-`J` correction into a non-radial
 boundary deformation. -/
 theorem isNonRadial (R : OrderJRadialCorrection E J) :
     T.deformationFactor.IsNonRadial :=
-  T.deformationFactor.nonconstant_deformation_has_nonradial_witness_of_pair
-    T.first T.second T.same_radius (T.valuesSeparate R)
+  T.deformationFactor.isNonRadial_of_witness (T.nonRadialWitness R)
 
 end OrderJBoundaryTransfer
 
