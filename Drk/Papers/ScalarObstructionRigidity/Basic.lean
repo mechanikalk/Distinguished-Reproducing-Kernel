@@ -70,6 +70,19 @@ boundary behavior. -/
 def RadialTraceBoundaryAsymptotic (P : ReproductionProblem) (m : Nat) : Prop :=
   Nonempty (RadialTraceBoundaryData P m)
 
+namespace RadialTraceBoundaryData
+
+variable {P : ReproductionProblem} {m : Nat}
+
+/-- Concrete radial-trace boundary data supplies the paper-facing SOR.2
+asymptotic package. -/
+theorem toRadialTraceBoundaryAsymptotic
+    (D : RadialTraceBoundaryData P m) :
+    RadialTraceBoundaryAsymptotic P m :=
+  ⟨D⟩
+
+end RadialTraceBoundaryData
+
 namespace RadialTraceBoundaryAsymptotic
 
 variable {P : ReproductionProblem} {m : Nat}
@@ -136,6 +149,18 @@ def finiteSphericalMomentSystem (h : BergmanBranchDimensionData) :
 def CutoffMomentSphericalAverage (P : ReproductionProblem) : Prop :=
   Nonempty (CutoffMomentData P)
 
+namespace CutoffMomentData
+
+variable {P : ReproductionProblem}
+
+/-- Concrete cutoff-moment data supplies the paper-facing SOR.3 spherical
+average package. -/
+theorem toCutoffMomentSphericalAverage
+    (D : CutoffMomentData P) : CutoffMomentSphericalAverage P :=
+  ⟨D⟩
+
+end CutoffMomentData
+
 namespace CutoffMomentSphericalAverage
 
 variable {P : ReproductionProblem}
@@ -182,6 +207,19 @@ structure NonconstantFirstVariationData (_P : ReproductionProblem) (_m : Nat) wh
 nonconstant in `(z,w)`. -/
 def NonconstantFirstVariation (P : ReproductionProblem) (m : Nat) : Prop :=
   Nonempty (NonconstantFirstVariationData P m)
+
+namespace NonconstantFirstVariationData
+
+variable {P : ReproductionProblem} {m : Nat}
+
+/-- Concrete first-variation data supplies the paper-facing nonconstancy
+package. -/
+theorem toNonconstantFirstVariation
+    (D : NonconstantFirstVariationData P m) :
+    NonconstantFirstVariation P m :=
+  ⟨D⟩
+
+end NonconstantFirstVariationData
 
 /-- Paper-facing name for the scalar closure first-variation obstruction at
 monomial mode `m`. -/
@@ -245,6 +283,24 @@ structure MixedCoefficientData (P : ReproductionProblem) (m : Nat) where
   nonconstant_of_coefficient_ne_zero :
     coefficient ≠ 0 -> NonconstantFirstVariation P m
 
+namespace MixedCoefficientData
+
+variable {P : ReproductionProblem} {m : Nat}
+
+/-- A concrete mixed-coefficient witness detects nonconstant first variation. -/
+theorem toNonconstantFirstVariation
+    (D : MixedCoefficientData P m) : NonconstantFirstVariation P m :=
+  D.nonconstant_of_coefficient_ne_zero D.coefficient_ne_zero
+
+/-- A concrete mixed-coefficient witness also gives data for the nonconstant
+first variation by keeping the same coefficient. -/
+def toNonconstantFirstVariationData
+    (D : MixedCoefficientData P m) : NonconstantFirstVariationData P m where
+  mixedCoefficient := D.coefficient
+  mixedCoefficient_ne_zero := D.coefficient_ne_zero
+
+end MixedCoefficientData
+
 /-- The algebraic mixed coefficient for the special linear mode.
 
 In the paper this coefficient is proportional to `2α/n - 1`, with `α = n+1`.
@@ -272,6 +328,28 @@ def LinearModeMixedCoefficient (P : ReproductionProblem)
 def HigherModeMixedCoefficients (P : ReproductionProblem)
     (_h : BergmanBranchDimensionData) : Prop :=
   ∀ m : Nat, 2 ≤ m -> Nonempty (MixedCoefficientData P m)
+
+namespace MixedCoefficientData
+
+variable {P : ReproductionProblem}
+
+/-- Concrete linear mixed-coefficient data supplies the paper-facing SOR.5
+coefficient package. -/
+theorem toLinearModeMixedCoefficient
+    (D : MixedCoefficientData P 1) (hDim : BergmanBranchDimensionData) :
+    LinearModeMixedCoefficient P hDim :=
+  ⟨D⟩
+
+/-- Concrete higher-mode mixed-coefficient data for every higher mode supplies
+the paper-facing SOR.4 coefficient package. -/
+theorem toHigherModeMixedCoefficients
+    (D : ∀ m : Nat, 2 ≤ m -> MixedCoefficientData P m)
+    (hDim : BergmanBranchDimensionData) :
+    HigherModeMixedCoefficients P hDim := by
+  intro m hm
+  exact ⟨D m hm⟩
+
+end MixedCoefficientData
 
 namespace LinearModeMixedCoefficient
 
@@ -599,7 +677,7 @@ theorem radial_trace_boundary_data_leadingCoefficient
 theorem radial_trace_boundary_asymptotic {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) {m : Nat} (hm : 1 ≤ m) :
     RadialTraceBoundaryAsymptotic P m :=
-  ⟨radial_trace_boundary_data h hm⟩
+  (radial_trace_boundary_data h hm).toRadialTraceBoundaryAsymptotic
 
 /-- The spherical-average coefficient is nonzero in positive dimension. -/
 theorem sphericalAverageCoefficient_ne_zero
@@ -678,7 +756,7 @@ theorem cutoff_moment_data_cleared_spherical_average
 /-- SOR.3: cutoff moments converge to the expected spherical average. -/
 theorem cutoff_moment_spherical_average {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) : CutoffMomentSphericalAverage P :=
-  ⟨cutoff_moment_data h⟩
+  (cutoff_moment_data h).toCutoffMomentSphericalAverage
 
 /-- The linear mixed coefficient is nonzero in the perturbative dimension range. -/
 theorem linearMixedCoefficient_ne_zero
@@ -696,22 +774,21 @@ theorem higherMixedCoefficient_ne_zero
 /-- A nonzero mixed coefficient detects nonconstancy of the first variation. -/
 theorem nonconstant_of_mixed_coefficient {P : ReproductionProblem} {m : Nat}
     (h : MixedCoefficientData P m) : NonconstantFirstVariation P m :=
-  h.nonconstant_of_coefficient_ne_zero h.coefficient_ne_zero
+  h.toNonconstantFirstVariation
 
 /-- Data-carrying nonconstant first-variation witness extracted directly from
 a mixed coefficient. -/
 def nonconstant_first_variation_data_of_mixed_coefficient
     {P : ReproductionProblem} {m : Nat}
-    (h : MixedCoefficientData P m) : NonconstantFirstVariationData P m where
-  mixedCoefficient := h.coefficient
-  mixedCoefficient_ne_zero := h.coefficient_ne_zero
+    (h : MixedCoefficientData P m) : NonconstantFirstVariationData P m :=
+  h.toNonconstantFirstVariationData
 
 /-- The direct data extracted from a mixed coefficient gives the proposition
 wrapper used by the paper-facing statement. -/
 theorem nonconstant_first_variation_of_mixed_coefficient_data
     {P : ReproductionProblem} {m : Nat}
     (h : MixedCoefficientData P m) : NonconstantFirstVariation P m :=
-  ⟨nonconstant_first_variation_data_of_mixed_coefficient h⟩
+  (nonconstant_first_variation_data_of_mixed_coefficient h).toNonconstantFirstVariation
 
 /-- Data-carrying mixed coefficient witness for the special linear mode. -/
 def linear_mode_mixed_coefficient_data {P : ReproductionProblem}
@@ -737,7 +814,7 @@ theorem linear_mode_mixed_coefficient_data_coefficient
 theorem linear_mode_mixed_coefficient {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) :
     LinearModeMixedCoefficient P h.dimensionData :=
-  ⟨linear_mode_mixed_coefficient_data h⟩
+  (linear_mode_mixed_coefficient_data h).toLinearModeMixedCoefficient h.dimensionData
 
 /-- Data-carrying mixed coefficient witness for a higher monomial mode. -/
 def higher_mode_mixed_coefficient_data {P : ReproductionProblem}
@@ -763,9 +840,9 @@ theorem higher_mode_mixed_coefficient_data_coefficient
 /-- SOR.4 coefficient witnesses for every higher monomial mode. -/
 theorem higher_mode_mixed_coefficients {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) :
-    HigherModeMixedCoefficients P h.dimensionData := by
-  intro m hm
-  exact ⟨higher_mode_mixed_coefficient_data h hm⟩
+    HigherModeMixedCoefficients P h.dimensionData :=
+  MixedCoefficientData.toHigherModeMixedCoefficients
+    (fun m hm => higher_mode_mixed_coefficient_data h (m := m) hm) h.dimensionData
 
 /-- SOR.5: the linear monomial mode is nonconstant. -/
 def linear_monomial_nonconstant_data {P : ReproductionProblem}
@@ -784,7 +861,7 @@ theorem linear_monomial_nonconstant_data_mixedCoefficient
 /-- SOR.5: the linear monomial mode is nonconstant. -/
 theorem linear_monomial_nonconstant {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) : NonconstantFirstVariation P 1 :=
-  ⟨linear_monomial_nonconstant_data h⟩
+  (linear_monomial_nonconstant_data h).toNonconstantFirstVariation
 
 /-- SOR.4, data-carrying form: a higher monomial mode has a concrete
 nonconstant first-variation witness. -/
@@ -807,7 +884,7 @@ theorem higher_monomial_nonconstant_data_mixedCoefficient
 theorem higher_monomial_nonconstant {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) {m : Nat} (hm : 2 ≤ m) :
     NonconstantFirstVariation P m :=
-  ⟨higher_monomial_nonconstant_data h hm⟩
+  (higher_monomial_nonconstant_data h hm).toNonconstantFirstVariation
 
 /-- SOR.5, as a named conclusion predicate. -/
 theorem linear_mode_nonconstant {P : ReproductionProblem}
