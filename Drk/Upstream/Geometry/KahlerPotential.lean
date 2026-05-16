@@ -206,6 +206,25 @@ theorem eval_comm {z : Ω} (v w : g.tangent z) :
     g.eval v w = g.eval w v :=
   g.symmetric z v w
 
+/-- Pull back a lightweight metric tensor along a map of underlying spaces. -/
+def pullback {Ω Ω' : Type u} (g : MetricTensorData Ω) (f : Ω' -> Ω) :
+    MetricTensorData Ω' where
+  Tangent z := g.Tangent (f z)
+  metric z v w := g.metric (f z) v w
+  symmetric z v w := g.symmetric (f z) v w
+
+@[simp]
+theorem pullback_tangent {Ω Ω' : Type u} (g : MetricTensorData Ω)
+    (f : Ω' -> Ω) (z : Ω') :
+    (g.pullback f).tangent z = g.tangent (f z) :=
+  rfl
+
+@[simp]
+theorem pullback_eval {Ω Ω' : Type u} (g : MetricTensorData Ω)
+    (f : Ω' -> Ω) {z : Ω'} (v w : (g.pullback f).tangent z) :
+    (g.pullback f).eval v w = g.eval v w :=
+  rfl
+
 end MetricTensorData
 
 /-- Data witnessing that a Kähler potential has an induced metric-level object.
@@ -231,6 +250,41 @@ def metricAt {z : Ω} (v w : M.tangent z) : ℝ :=
 theorem metricAt_comm {z : Ω} (v w : M.tangent z) :
     M.metricAt v w = M.metricAt w v :=
   M.metricTensor.eval_comm v w
+
+/-- Reinterpret induced metric data for another potential on the same space,
+retaining the same lightweight metric tensor.  This is the data-level carrier
+behind invariance under adding constants to a Kähler potential. -/
+def forPotential (ψ : KahlerPotential Ω) : InducedMetricData ψ where
+  metricTensor := M.metricTensor
+
+@[simp]
+theorem forPotential_metricTensor (ψ : KahlerPotential Ω) :
+    (M.forPotential ψ).metricTensor = M.metricTensor :=
+  rfl
+
+/-- If two potentials differ by a constant, the same concrete metric tensor
+serves as induced-metric data for the second potential. -/
+def ofDiffersByConstant {ψ : KahlerPotential Ω}
+    (_h : φ.DiffersByConstant ψ) : InducedMetricData ψ :=
+  M.forPotential ψ
+
+@[simp]
+theorem ofDiffersByConstant_metricTensor {ψ : KahlerPotential Ω}
+    (h : φ.DiffersByConstant ψ) :
+    (M.ofDiffersByConstant h).metricTensor = M.metricTensor :=
+  rfl
+
+/-- Pull back induced metric data along a map of underlying spaces. -/
+def pullback {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (f : Ω' -> Ω) :
+    InducedMetricData (φ.pullback f) where
+  metricTensor := M.metricTensor.pullback f
+
+@[simp]
+theorem pullback_metricTensor {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (f : Ω' -> Ω) :
+    (M.pullback f).metricTensor = M.metricTensor.pullback f :=
+  rfl
 
 end InducedMetricData
 
@@ -261,6 +315,20 @@ theorem ofMetricTensor_metricTensor {Ω : Type u}
 theorem toInducesMetric (M : InducedMetricData φ) : φ.InducesMetric :=
   ⟨M⟩
 
+/-- Constant-shift transport of concrete induced-metric data promotes to the
+proposition-level wrapper. -/
+theorem ofDiffersByConstant_toInducesMetric {ψ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (h : φ.DiffersByConstant ψ) :
+    ψ.InducesMetric :=
+  (M.ofDiffersByConstant h).toInducesMetric
+
+/-- Pullback transport of concrete induced-metric data promotes to the
+proposition-level wrapper. -/
+theorem pullback_toInducesMetric {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (M : InducedMetricData φ) (f : Ω' -> Ω) :
+    (φ.pullback f).InducesMetric :=
+  (M.pullback f).toInducesMetric
+
 /-- A concrete lightweight metric tensor supplies the proposition-level
 induced-metric wrapper. -/
 theorem ofMetricTensor_toInducesMetric {Ω : Type u}
@@ -287,6 +355,26 @@ theorem metricTensor_symmetric (h : φ.InducesMetric) (z : Ω)
     (v w : (h.metricTensor).tangent z) :
     (h.metricTensor).eval v w = (h.metricTensor).eval w v :=
   (h.metricTensor).eval_comm v w
+
+/-- Adding a constant to a Kähler potential preserves existence of induced
+metric data. -/
+theorem addConst (h : φ.InducesMetric) (c : ℝ) :
+    (φ.addConst c).InducesMetric :=
+  h.data.ofDiffersByConstant_toInducesMetric
+    (KahlerPotential.differsByConstant_addConst φ c)
+
+/-- Any potential differing by a constant from one with induced metric data
+also has induced metric data. -/
+theorem ofDiffersByConstant {ψ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (hconst : φ.DiffersByConstant ψ) :
+    ψ.InducesMetric :=
+  h.data.ofDiffersByConstant_toInducesMetric hconst
+
+/-- Pullback preserves existence of induced metric data. -/
+theorem pullback {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    (h : φ.InducesMetric) (f : Ω' -> Ω) :
+    (φ.pullback f).InducesMetric :=
+  h.data.pullback_toInducesMetric f
 
 end InducesMetric
 
