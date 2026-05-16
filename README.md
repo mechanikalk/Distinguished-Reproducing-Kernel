@@ -28,7 +28,7 @@ Drk.NoFreeParameters
 This paper package uses Lean `v4.29.1` and Lake-managed mathlib.
 
 ```sh
-cd /Users/socrates/projects/drk/NoFreeParameters
+cd /Users/socrates/projects/physics/fpl
 lake update
 lake exe cache get
 lake build
