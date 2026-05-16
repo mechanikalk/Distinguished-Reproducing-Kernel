@@ -726,5 +726,66 @@ noncomputable def selection_from_ladder
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
 
+/-- Closed-form Euclidean-ball route to the structured final selection data. -/
+noncomputable def selection_from_closedFormEuclideanBall_data
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data
+    (paper_ladder_of_closedFormEuclideanBall channelSelection
+      exteriorAbsorption globalTopology closedForm)
+    h
+
+/-- Closed-form Euclidean-ball route to the paper-facing canonical `CH²`
+normalization. -/
+noncomputable def selection_from_closedFormEuclideanBall
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_closedFormEuclideanBall_data channelSelection
+    exteriorAbsorption globalTopology closedForm h).canonical
+
+/-- Closed-form Euclidean-ball route from BSO boundary rigidity and SOR local
+rigidity directly to the structured final selection data. -/
+noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall_data
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_closedFormEuclideanBall_data channelSelection
+    exteriorAbsorption globalTopology closedForm
+    (selection_hypotheses_of_boundary_rigidity hExact hBoundary hLocal)
+
+/-- Closed-form Euclidean-ball route from BSO boundary rigidity and SOR local
+rigidity directly to the paper-facing canonical `CH²` normalization. -/
+noncomputable def selection_from_boundary_rigidity_closedFormEuclideanBall
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (hExact : NonProjectiveExact P)
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_boundary_rigidity_closedFormEuclideanBall_data
+    channelSelection exteriorAbsorption globalTopology closedForm hExact
+    hBoundary hLocal).canonical
+
 end NoFreeParameters
 end Drk
