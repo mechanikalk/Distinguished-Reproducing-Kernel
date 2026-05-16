@@ -770,6 +770,53 @@ def boundary_selection_of_bergman_model {P : ReproductionProblem}
   standardContactResidue_standard := h.contactResidue_standard
   deformationConstant := boundary_scalar_obstruction_rigidity h
 
+/-- The BSO.6 selected model keeps the power-law kernel data supplied to the
+rigidity hypotheses. -/
+theorem boundary_selection_of_bergman_model_powerLaw {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_selection_of_bergman_model h).powerLaw = h.powerLaw :=
+  rfl
+
+/-- The BSO.6 selected model keeps the boundary/contact residue supplied to the
+rigidity hypotheses. -/
+theorem boundary_selection_of_bergman_model_contactResidue
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_selection_of_bergman_model h).standardContactResidue =
+      h.contactResidue :=
+  rfl
+
+/-- The BSO.6 selected model keeps the standard contact-volume witness supplied
+to the rigidity hypotheses. -/
+theorem boundary_selection_of_bergman_model_contactResidue_standard
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    (boundary_selection_of_bergman_model h).standardContactResidue.HasStandardContactVolume :=
+  h.contactResidue_standard
+
+/-- The BSO.6 selected model has the selected power-law kernel equality. -/
+theorem boundary_selection_of_bergman_model_kernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P) :
+    P.Kernel = (boundary_selection_of_bergman_model h).powerLaw.modelKernel :=
+  (boundary_selection_of_bergman_model h).kernel_eq_powerLaw
+
+/-- The BSO.6 selected model rejects non-radial boundary deformation factors. -/
+theorem boundary_selection_of_bergman_model_rejectsNonRadialBoundaryDeformation
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P)
+    (L : BoundaryDeformationFactor.{u, v} P) :
+    ¬ L.IsNonRadial :=
+  (boundary_selection_of_bergman_model h).rejectsNonRadialBoundaryDeformation L
+
+/-- The BSO.6 selected model rejects holomorphic nonconstant boundary
+deformations. -/
+theorem boundary_selection_of_bergman_model_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (h : BoundaryRigidityHypotheses.{u, v} P)
+    (H : HolomorphicBoundaryDeformation.{u, v} P) : False :=
+  (boundary_selection_of_bergman_model h).rejectsHolomorphicBoundaryDeformation H
+
 /-- BSO.6: scalar Bergman/contact boundary obstruction selects the Bergman
 power-law boundary class. -/
 theorem boundary_selection_of_bergman_class {P : ReproductionProblem}
