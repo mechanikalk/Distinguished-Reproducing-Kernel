@@ -602,15 +602,15 @@ first nonzero mode of a nontrivial holomorphic perturbation. -/
 theorem rejectsConstantFirstVariationAtLowestMode
     (D : MonomialPerturbationRigidityData P)
     (perturbation : NontrivialHolomorphicPerturbation P) :
-    ¬ ConstantFirstVariationAtLowestMode perturbation :=
-  D.toMonomialPerturbationRigidity.rejectsConstantFirstVariationAtLowestMode
-    perturbation
+    ¬ ConstantFirstVariationAtLowestMode perturbation := by
+  intro hConstant
+  exact hConstant (D.nonconstantAt perturbation.lowestMode_pos)
 
 /-- Data-carrying monomial rigidity gives local scalar-obstruction rigidity. -/
 theorem toLocalScalarObstructionRigidity
     (D : MonomialPerturbationRigidityData P) :
     LocalScalarObstructionRigidity P :=
-  D.toMonomialPerturbationRigidity.toLocalScalarObstructionRigidity
+  D.rejectsConstantFirstVariationAtLowestMode
 
 end MonomialPerturbationRigidityData
 

@@ -24,7 +24,7 @@ monomial perturbation calculations directly in the FPL namespace.
 | SOR.4 | Proposition: monomial modes `m ≥ 2` have nonconstant first variation | Shows higher monomial perturbations destroy scalar-only closure | `higher_mode_mixed_coefficient_data`, `higher_mode_mixed_coefficient_data_coefficient`, `higher_monomial_nonconstant_data`, `higher_monomial_nonconstant_data_mixedCoefficient`, `higher_monomial_nonconstant`, `MixedCoefficientData.toHigherModeMixedCoefficients`, `NonconstantFirstVariationData.toNonconstantFirstVariation` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal higher mixed-coefficient witnesses, with direct data route avoiding a proposition re-extraction |
 | SOR.5 | Proposition: linear monomial mode has nonconstant first variation | Handles the special `m = 1` perturbation | `linear_mode_mixed_coefficient_data`, `linear_mode_mixed_coefficient_data_coefficient`, `linear_monomial_nonconstant_data`, `linear_monomial_nonconstant_data_mixedCoefficient`, `linear_monomial_nonconstant`, `MixedCoefficientData.toLinearModeMixedCoefficient`, `NonconstantFirstVariationData.toNonconstantFirstVariation` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal linear mixed-coefficient witness, with direct data route avoiding a proposition re-extraction |
 | SOR.6 | Theorem: monomial rigidity | Every nontrivial monomial perturbation destroys scalar-only closure at first order | `MonomialPerturbationRigidityData`, `monomial_scalar_obstruction_rigidity_data`, `monomial_scalar_obstruction_rigidity` in `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3 and 8.1 with a data-carrying route that retains concrete modewise first-variation witnesses |
-| SOR.7 | Corollary: local scalar-obstruction rigidity | Constant first variation forces perturbation function constant | `local_scalar_obstruction_rigidity`, `local_scalar_obstruction_rigidity_of_data` in `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3, 7.1, and 8.1 |
+| SOR.7 | Corollary: local scalar-obstruction rigidity | Constant first variation forces perturbation function constant | `MonomialPerturbationRigidityData.rejectsConstantFirstVariationAtLowestMode`, `MonomialPerturbationRigidityData.toLocalScalarObstructionRigidity`, `local_scalar_obstruction_rigidity`, `local_scalar_obstruction_rigidity_of_data` in `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3, 7.1, and 8.1 through a direct data route from the stored first-variation witness at the perturbation's lowest mode |
 
 ## Export Candidates
 
@@ -78,6 +78,7 @@ monomial perturbation calculations directly in the FPL namespace.
 - `MonomialPerturbationRigidityData.nonconstantAt`
 - `MonomialPerturbationRigidityData.mixedCoefficient_ne_zero`
 - `MonomialPerturbationRigidityData.toLocalScalarObstructionRigidity`
+- `MonomialPerturbationRigidityData.rejectsConstantFirstVariationAtLowestMode`
 - `NontrivialHolomorphicPerturbation`
 - `MonomialPerturbationRigidity.nonconstantAt`
 - `MonomialPerturbationRigidity.rejectsConstantFirstVariationAtLowestMode`
