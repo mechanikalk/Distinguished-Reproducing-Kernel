@@ -187,6 +187,121 @@ structure ExactClosedState (P : ReproductionProblem.{u}) where
   extra_mem_closedState : extraState ∈ closedState
   extra_ne_kernelPart : extraState ≠ kernelPart
 
+/-- Paper-facing constructor for exact closed states.
+
+This is the structured form of the primitive law `T_K(Σ) = (K, Σ')` with the
+maintained kernel strictly contained in the closed state: the constructor keeps
+the state-transform value, the preserved kernel component, and a concrete
+extra closed-state witness in one package. -/
+def exactClosedState {P : ReproductionProblem.{u}}
+    (State : Type u)
+    (inputState closedState : Set State)
+    (kernelPart : State)
+    (maintainedKernel : P.Point -> P.Point -> Complex)
+    (stateClosure :
+      Set State -> (P.Point -> P.Point -> Complex) × Set State)
+    (closure_preserves_kernel_component :
+      P.Closure P.Kernel = maintainedKernel)
+    (stateClosure_inputState_eq :
+      stateClosure inputState = (maintainedKernel, closedState))
+    (maintainedKernel_eq : maintainedKernel = P.Kernel)
+    (kernel_mem_inputState : kernelPart ∈ inputState)
+    (kernel_mem_closedState : kernelPart ∈ closedState)
+    (extraState : State)
+    (extra_mem_closedState : extraState ∈ closedState)
+    (extra_ne_kernelPart : extraState ≠ kernelPart) :
+    ExactClosedState P where
+  State := State
+  inputState := inputState
+  closedState := closedState
+  kernelPart := kernelPart
+  maintainedKernel := maintainedKernel
+  stateClosure := stateClosure
+  closure_preserves_kernel_component := closure_preserves_kernel_component
+  stateClosure_inputState_eq := stateClosure_inputState_eq
+  maintainedKernel_eq := maintainedKernel_eq
+  kernel_mem_inputState := kernel_mem_inputState
+  kernel_mem_closedState := kernel_mem_closedState
+  extraState := extraState
+  extra_mem_closedState := extra_mem_closedState
+  extra_ne_kernelPart := extra_ne_kernelPart
+
+section ExactClosedStateConstructor
+
+variable {P : ReproductionProblem.{u}}
+variable (State : Type u)
+variable (inputState closedState : Set State)
+variable (kernelPart : State)
+variable (maintainedKernel : P.Point -> P.Point -> Complex)
+variable (stateClosure :
+  Set State -> (P.Point -> P.Point -> Complex) × Set State)
+variable (closure_preserves_kernel_component :
+  P.Closure P.Kernel = maintainedKernel)
+variable (stateClosure_inputState_eq :
+  stateClosure inputState = (maintainedKernel, closedState))
+variable (maintainedKernel_eq : maintainedKernel = P.Kernel)
+variable (kernel_mem_inputState : kernelPart ∈ inputState)
+variable (kernel_mem_closedState : kernelPart ∈ closedState)
+variable (extraState : State)
+variable (extra_mem_closedState : extraState ∈ closedState)
+variable (extra_ne_kernelPart : extraState ≠ kernelPart)
+
+@[simp]
+theorem exactClosedState_inputState :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).inputState = inputState :=
+  rfl
+
+@[simp]
+theorem exactClosedState_closedState :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).closedState = closedState :=
+  rfl
+
+@[simp]
+theorem exactClosedState_kernelPart :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).kernelPart = kernelPart :=
+  rfl
+
+@[simp]
+theorem exactClosedState_maintainedKernel :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).maintainedKernel = maintainedKernel :=
+  rfl
+
+@[simp]
+theorem exactClosedState_stateClosure :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).stateClosure = stateClosure :=
+  rfl
+
+@[simp]
+theorem exactClosedState_extraState :
+    (exactClosedState State inputState closedState kernelPart maintainedKernel
+      stateClosure closure_preserves_kernel_component
+      stateClosure_inputState_eq maintainedKernel_eq kernel_mem_inputState
+      kernel_mem_closedState extraState extra_mem_closedState
+      extra_ne_kernelPart).extraState = extraState :=
+  rfl
+
+end ExactClosedStateConstructor
+
 namespace ExactClosedState
 
 variable {P : ReproductionProblem} (S : ExactClosedState P)
@@ -241,6 +356,13 @@ theorem closureOutput_eq_kernel_closedState :
 /-- The singleton substate represented by the maintained kernel. -/
 def kernelSubstate : Set S.State :=
   {S.kernelPart}
+
+/-- The maintained-kernel representative belongs to the maintained-kernel
+singleton substate. -/
+@[simp]
+theorem kernelPart_mem_kernelSubstate :
+    S.kernelPart ∈ S.kernelSubstate := by
+  rw [kernelSubstate, Set.mem_singleton_iff]
 
 /-- The original kernel is contained in the closed state `Σ'`. -/
 theorem kernel_mem : S.kernelPart ∈ S.closedState :=
@@ -302,6 +424,28 @@ theorem has_extra_state :
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx⟩
 
+/-- The extra closed-state representative is not in the maintained-kernel
+singleton substate. -/
+theorem extraState_not_mem_kernelSubstate :
+    S.extraState ∉ S.kernelSubstate := by
+  intro hx
+  rw [kernelSubstate, Set.mem_singleton_iff] at hx
+  exact S.extra_ne_kernelPart hx
+
+/-- The maintained-kernel representative and the extra closed-state
+representative are distinct. -/
+theorem kernelPart_ne_extraState : S.kernelPart ≠ S.extraState :=
+  S.extra_ne_kernelPart.symm
+
+/-- The same closed state contains the maintained-kernel representative and a
+concrete extra representative outside the maintained-kernel substate. -/
+theorem closedState_contains_kernel_and_extra :
+    S.kernelPart ∈ S.closedState ∧
+      S.extraState ∈ S.closedState ∧
+        S.extraState ∉ S.kernelSubstate :=
+  ⟨S.kernel_mem_closedState, S.extra_mem_closedState,
+    S.extraState_not_mem_kernelSubstate⟩
+
 /-- The primitive state transform has output `(K, Σ')`, and the same closed
 state contains content outside the maintained kernel. -/
 theorem stateClosure_inputState_eq_kernel_closedState_and_has_extra_state :
@@ -315,6 +459,28 @@ theorem closureOutput_eq_kernel_closedState_and_has_extra_state :
     S.closureOutput = (P.Kernel, S.closedState) ∧
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
   ⟨S.closureOutput_eq_kernel_closedState, S.has_extra_state⟩
+
+/-- The primitive state transform has output `(K, Σ')`, while the same closed
+state contains both the maintained-kernel representative and an extra
+representative outside the maintained-kernel substate. -/
+theorem stateClosure_inputState_eq_kernel_closedState_and_contains_kernel_and_extra :
+    S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
+      S.kernelPart ∈ S.closedState ∧
+        S.extraState ∈ S.closedState ∧
+          S.extraState ∉ S.kernelSubstate :=
+  ⟨S.stateClosure_inputState_eq_kernel_closedState,
+    S.closedState_contains_kernel_and_extra⟩
+
+/-- Exact closure outputs `(K, Σ')`, while the same closed state contains both
+the maintained-kernel representative and an extra representative outside the
+maintained-kernel substate. -/
+theorem closureOutput_eq_kernel_closedState_and_contains_kernel_and_extra :
+    S.closureOutput = (P.Kernel, S.closedState) ∧
+      S.kernelPart ∈ S.closedState ∧
+        S.extraState ∈ S.closedState ∧
+          S.extraState ∉ S.kernelSubstate :=
+  ⟨S.closureOutput_eq_kernel_closedState,
+    S.closedState_contains_kernel_and_extra⟩
 
 end ExactClosedState
 
@@ -393,6 +559,15 @@ theorem data_has_extra_state (h : ExactFixedPoint P) :
     ∃ x : h.data.State,
       x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
   h.data.has_extra_state
+
+/-- The selected exact closed-state witness contains both the maintained-kernel
+representative and a concrete extra representative outside the maintained
+kernel. -/
+theorem data_closedState_contains_kernel_and_extra (h : ExactFixedPoint P) :
+    h.data.kernelPart ∈ h.data.closedState ∧
+      h.data.extraState ∈ h.data.closedState ∧
+        h.data.extraState ∉ h.data.kernelSubstate :=
+  h.data.closedState_contains_kernel_and_extra
 
 /-- The selected exact closed-state witness simultaneously has primitive
 state-transform output `(K, Σ')` and a concrete extra closed-state element. -/
@@ -609,6 +784,16 @@ theorem data_has_extra_state (h : NonProjectiveExact P) :
     ∃ x : h.data.State,
       x ∈ h.data.closedState ∧ x ∉ h.data.kernelSubstate :=
   h.exactFixedPoint.data_has_extra_state
+
+/-- The selected non-projective exact witness contains both the
+maintained-kernel representative and a concrete extra representative outside
+the maintained kernel. -/
+theorem data_closedState_contains_kernel_and_extra
+    (h : NonProjectiveExact P) :
+    h.data.kernelPart ∈ h.data.closedState ∧
+      h.data.extraState ∈ h.data.closedState ∧
+        h.data.extraState ∉ h.data.kernelSubstate :=
+  h.exactFixedPoint.data_closedState_contains_kernel_and_extra
 
 /-- The selected non-projective exact witness simultaneously has primitive
 state-transform output `(K, Σ')` and a concrete extra closed-state element. -/
