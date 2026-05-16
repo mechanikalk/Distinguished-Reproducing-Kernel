@@ -92,6 +92,13 @@ theorem selectedChannel_exact (h : SingleNormalizationChannel P) :
 
 end SingleNormalizationChannel
 
+/-- A concrete universal channel selection gives the FPL single-channel
+normalization proposition directly. -/
+theorem _root_.Drk.ChannelSelection.toSingleNormalizationChannel
+    {P : ReproductionProblem}
+    (S : ChannelSelection P) : SingleNormalizationChannel P :=
+  S.toReproductionChannelUnique
+
 /-- Admissibility forces the local hyperbolic Bergman class.  This now imports
 the local perturbative and boundary selection content from the companion papers. -/
 def HyperbolicBergmanClass (P : ReproductionProblem) : Prop :=

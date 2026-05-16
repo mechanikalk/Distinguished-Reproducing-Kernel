@@ -178,7 +178,7 @@ theorem toReproductionChannelUnique : ReproductionChannelUnique P :=
 /-- Unified normalization data projects directly to the FPL single-channel
 normalization proposition. -/
 theorem toSingleNormalizationChannel : SingleNormalizationChannel P :=
-  D.toReproductionChannelUnique
+  D.selection.toSingleNormalizationChannel
 
 /-- The concrete selected channel stored by unified normalization data. -/
 def selectedChannel : ReproductionChannel P :=
@@ -368,13 +368,13 @@ theorem selectedChannel_exact
 /-- Unified exact normalization implies reproduction-channel uniqueness. -/
 theorem channelUnique
     (h : UnifiedExactNormalization.{u, v} P) : ReproductionChannelUnique P :=
-  channelSelection h
+  h.selection.toReproductionChannelUnique
 
 /-- Unified exact normalization implies the FPL single-channel normalization
 proposition. -/
 theorem singleNormalizationChannel
     (h : UnifiedExactNormalization.{u, v} P) : SingleNormalizationChannel P :=
-  h.channelUnique
+  h.selection.toSingleNormalizationChannel
 
 end UnifiedExactNormalization
 

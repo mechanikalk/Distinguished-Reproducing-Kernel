@@ -27,7 +27,7 @@ theorem reproduction_channel_uniqueness {P : ReproductionProblem}
 contains the single-channel normalization witness. -/
 theorem reproduction_channel_uniqueness_of_selection {P : ReproductionProblem}
     (selection : ChannelSelection P) : SingleNormalizationChannel P :=
-  ⟨selection⟩
+  selection.toSingleNormalizationChannel
 
 /-- The concrete selected channel supplied to the data-carrying 8.2 route is
 exact. -/
