@@ -2629,6 +2629,79 @@ noncomputable def selection_from_closedFormEuclideanBall
   (selection_from_closedFormEuclideanBall_data channelSelection
     exteriorAbsorption globalTopology closedForm h).canonical
 
+/-- The closed-form Euclidean-ball final-selection route keeps the GBR global
+power-law package imported from the closed-form kernel. -/
+theorem selection_from_closedFormEuclideanBall_data_globalPowerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_closedFormEuclideanBall_data channelSelection
+      exteriorAbsorption globalTopology closedForm h).globalPowerLaw =
+      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+        closedForm :=
+  rfl
+
+/-- The closed-form Euclidean-ball final-selection route keeps the closed-form
+power-law data selected by GBR. -/
+theorem selection_from_closedFormEuclideanBall_data_globalPowerLaw_powerLaw
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_closedFormEuclideanBall_data channelSelection
+      exteriorAbsorption globalTopology closedForm h).globalPowerLaw.powerLaw =
+      GlobalBergmanRigidity.BergmanPowerLawData.ofClosedFormEuclideanBall
+        closedForm := by
+  rw [selection_from_closedFormEuclideanBall_data_globalPowerLaw]
+  rfl
+
+/-- The closed-form Euclidean-ball final-selection route exposes the selected
+global power-law kernel equality. -/
+theorem selection_from_closedFormEuclideanBall_data_kernel_eq_powerLaw
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel =
+      (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+        closedForm).powerLaw.modelKernel :=
+  (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+    closedForm).kernel_eq_powerLaw
+
+/-- The closed-form Euclidean-ball final-selection route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem selection_from_closedFormEuclideanBall_data_kernel_hermitian
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+      closedForm) z w
+
+/-- The closed-form Euclidean-ball final-selection route retains nonvanishing
+of the kernel diagonal. -/
+theorem selection_from_closedFormEuclideanBall_data_kernel_diag_ne_zero
+    (_channelSelection : ChannelSelection P)
+    (_exteriorAbsorption : ExteriorAbsorptionData P)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
+    closedForm z
+
 /-- The closed-form Euclidean-ball final-selection route retains the Section 6
 Hermitian-contrast kernel formula. -/
 theorem selection_from_closedFormEuclideanBall_kernel_eq_complexContrastProfile
@@ -2907,6 +2980,80 @@ noncomputable def selection_from_exterior_absorption_closedFormEuclideanBall
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
     globalTopology closedForm h).canonical
+
+/-- The Section 8 exterior-absorption plus closed-form route keeps the GBR
+global power-law package imported from the closed-form kernel. -/
+theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
+      globalTopology closedForm h).globalPowerLaw =
+      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+        closedForm :=
+  rfl
+
+/-- The Section 8 exterior-absorption plus closed-form route keeps the
+closed-form power-law data selected by GBR. -/
+theorem
+    selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw_powerLaw
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
+      globalTopology closedForm h).globalPowerLaw.powerLaw =
+      GlobalBergmanRigidity.BergmanPowerLawData.ofClosedFormEuclideanBall
+        closedForm := by
+  rw [selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw]
+  rfl
+
+/-- The Section 8 exterior-absorption plus closed-form route exposes the
+selected global power-law kernel equality. -/
+theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_eq_powerLaw
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) :
+    P.Kernel =
+      (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+        closedForm).powerLaw.modelKernel :=
+  (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+    closedForm).kernel_eq_powerLaw
+
+/-- The Section 8 exterior-absorption plus closed-form route exposes Hermitian
+symmetry of the selected reproduction kernel. -/
+theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_hermitian
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+      closedForm) z w
+
+/-- The Section 8 exterior-absorption plus closed-form route retains
+nonvanishing of the kernel diagonal. -/
+theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_diag_ne_zero
+    {A : SectionAbsorptionForm P}
+    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (_h : SelectionHypotheses.{u, v} P) (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
+    closedForm z
 
 /-- The Section 8 exterior-absorption plus closed-form route retains the
 Section 6 Hermitian-contrast kernel formula. -/

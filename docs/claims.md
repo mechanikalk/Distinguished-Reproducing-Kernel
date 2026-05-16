@@ -288,6 +288,19 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_hermitian`,
   and
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data_correctionAt_eq_zero`.
+- The closed-form Euclidean-ball final-selection routes now expose their GBR
+  global power-law packages and concrete kernel consequences through
+  `selection_from_closedFormEuclideanBall_data_globalPowerLaw`,
+  `selection_from_closedFormEuclideanBall_data_globalPowerLaw_powerLaw`,
+  `selection_from_closedFormEuclideanBall_data_kernel_eq_powerLaw`,
+  `selection_from_closedFormEuclideanBall_data_kernel_hermitian`,
+  `selection_from_closedFormEuclideanBall_data_kernel_diag_ne_zero`,
+  `selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw`,
+  `selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw_powerLaw`,
+  `selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_eq_powerLaw`,
+  `selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_hermitian`,
+  and
+  `selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_diag_ne_zero`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
   consume the data-carrying BSO proof package directly, including the fully
   packaged BSO/SOR route:
