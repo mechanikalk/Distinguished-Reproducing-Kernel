@@ -69,6 +69,12 @@ variable {P : ReproductionProblem.{u}} (D : PhaseContrastOverlapData P)
 def normalizedOverlap : P.Point -> P.Point -> Complex :=
   D.holomorphicOverlap.normalizedOverlap
 
+/-- The stored holomorphic-overlap object has the same normalized-overlap
+function exposed by the phase/contrast package. -/
+theorem holomorphicOverlap_normalizedOverlap :
+    D.holomorphicOverlap.normalizedOverlap = D.normalizedOverlap :=
+  rfl
+
 /-- The holomorphicity predicate exposed by the stored normalized-overlap
 certificate. -/
 def Holomorphic : Prop :=
@@ -304,6 +310,39 @@ theorem toPhaseContrastOverlapData_normalizedOverlap
   rfl
 
 /-- Converting kernel-normalized overlap to phase/contrast data retains the
+intermediate holomorphic-overlap object definitionally. -/
+theorem toPhaseContrastOverlapData_holomorphicOverlap
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile phase_contrast_eq).holomorphicOverlap =
+      D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate :=
+  rfl
+
+/-- The retained holomorphic-overlap object in the phase/contrast package uses
+the kernel-normalized overlap function. -/
+theorem toPhaseContrastOverlapData_holomorphicOverlap_normalizedOverlap
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile
+      phase_contrast_eq).holomorphicOverlap.normalizedOverlap =
+      D.normalizedOverlap :=
+  rfl
+
+/-- Converting kernel-normalized overlap to phase/contrast data retains the
 provided phase function. -/
 @[simp]
 theorem toPhaseContrastOverlapData_phase
@@ -401,6 +440,23 @@ theorem toPhaseContrastOverlapData_storedHolomorphicCertificate
           phase z w * contrastProfile (contrast z w)) :
     (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
       contrast contrastProfile phase_contrast_eq).storedHolomorphicCertificate =
+        certificate :=
+  rfl
+
+/-- The retained intermediate holomorphic-overlap object stores the supplied
+holomorphy certificate as concrete data. -/
+theorem toPhaseContrastOverlapData_holomorphicOverlap_storedHolomorphicCertificate
+    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
+    (phase : P.Point -> P.Point -> Complex)
+    (contrast : P.Point -> P.Point -> ℝ)
+    (contrastProfile : ℝ -> Complex)
+    (phase_contrast_eq :
+      ∀ z w : P.Point,
+        D.normalizedOverlap z w =
+          phase z w * contrastProfile (contrast z w)) :
+    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
+      contrast contrastProfile
+      phase_contrast_eq).holomorphicOverlap.storedHolomorphicCertificate =
         certificate :=
   rfl
 
