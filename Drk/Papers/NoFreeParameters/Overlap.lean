@@ -177,6 +177,30 @@ noncomputable def ofClosedFormEuclideanBall
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
         D z)
 
+/-- The closed-form Euclidean overlap uses the reproduction kernel diagonal as
+its lightweight denominator. -/
+theorem ofClosedFormEuclideanBall_denominator
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    (ofClosedFormEuclideanBall D).denominator z w = P.Kernel z z :=
+  rfl
+
+/-- The normalized overlap induced by closed-form Euclidean data is the kernel
+divided by the left diagonal value. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_eq
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z w : P.Point) :
+    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
+      P.Kernel z w / P.Kernel z z :=
+  rfl
+
+/-- The closed-form Euclidean normalized overlap has diagonal value one. -/
+theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    (ofClosedFormEuclideanBall D).normalizedOverlap z z = 1 :=
+  (ofClosedFormEuclideanBall D).normalizedOverlap_diag_eq_one z
+
 /-- Use a kernel-normalized overlap as holomorphic normalized-overlap data once
 the analytic layer supplies a concrete holomorphy certificate. -/
 noncomputable def toHolomorphicNormalizedOverlapData
@@ -368,6 +392,45 @@ theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
 theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
     D.normalizedOverlap z w ≠ 1 :=
   D.toExactNormalizedCoincidenceData.offDiagonal_ne_diagonalValue hzw
+
+/-- Closed-form Euclidean data supplies the normalized overlap denominator for
+an exact-coincidence package; only the analytic exact-coincidence criterion
+remains as an explicit input. -/
+noncomputable def ofClosedFormEuclideanBall
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w = 1 -> z = w) :
+    KernelNormalizedCoincidenceData P where
+  overlap := KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm
+  exact_coincidence := exact_coincidence
+
+/-- The exact-coincidence package built from closed-form Euclidean data keeps
+the closed-form normalized overlap. -/
+theorem ofClosedFormEuclideanBall_overlap
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w = 1 -> z = w) :
+    (ofClosedFormEuclideanBall closedForm exact_coincidence).overlap =
+      KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm :=
+  rfl
+
+/-- Closed-form Euclidean exact coincidence has diagonal value one. -/
+theorem ofClosedFormEuclideanBall_diagonal_value
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w = 1 -> z = w)
+    (z : P.Point) :
+    (ofClosedFormEuclideanBall closedForm exact_coincidence).normalizedOverlap z z = 1 :=
+  (ofClosedFormEuclideanBall closedForm exact_coincidence).diagonal_value z
 
 end KernelNormalizedCoincidenceData
 
