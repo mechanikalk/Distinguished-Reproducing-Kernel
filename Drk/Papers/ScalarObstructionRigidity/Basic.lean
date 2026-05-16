@@ -590,6 +590,21 @@ theorem nonconstant_of_mixed_coefficient {P : ReproductionProblem} {m : Nat}
     (h : MixedCoefficientData P m) : NonconstantFirstVariation P m :=
   h.nonconstant_of_coefficient_ne_zero h.coefficient_ne_zero
 
+/-- Data-carrying nonconstant first-variation witness extracted directly from
+a mixed coefficient. -/
+def nonconstant_first_variation_data_of_mixed_coefficient
+    {P : ReproductionProblem} {m : Nat}
+    (h : MixedCoefficientData P m) : NonconstantFirstVariationData P m where
+  mixedCoefficient := h.coefficient
+  mixedCoefficient_ne_zero := h.coefficient_ne_zero
+
+/-- The direct data extracted from a mixed coefficient gives the proposition
+wrapper used by the paper-facing statement. -/
+theorem nonconstant_first_variation_of_mixed_coefficient_data
+    {P : ReproductionProblem} {m : Nat}
+    (h : MixedCoefficientData P m) : NonconstantFirstVariation P m :=
+  ⟨nonconstant_first_variation_data_of_mixed_coefficient h⟩
+
 /-- Data-carrying mixed coefficient witness for the special linear mode. -/
 def linear_mode_mixed_coefficient_data {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) :
@@ -628,17 +643,29 @@ theorem higher_mode_mixed_coefficients {P : ReproductionProblem}
   exact ⟨higher_mode_mixed_coefficient_data h hm⟩
 
 /-- SOR.5: the linear monomial mode is nonconstant. -/
+def linear_monomial_nonconstant_data {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) : NonconstantFirstVariationData P 1 :=
+  nonconstant_first_variation_data_of_mixed_coefficient
+    (linear_mode_mixed_coefficient_data h)
+
+/-- SOR.5: the linear monomial mode is nonconstant. -/
 theorem linear_monomial_nonconstant {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) : NonconstantFirstVariation P 1 :=
-  let ⟨hCoeff⟩ := linear_mode_mixed_coefficient h
-  nonconstant_of_mixed_coefficient hCoeff
+  ⟨linear_monomial_nonconstant_data h⟩
+
+/-- SOR.4, data-carrying form: a higher monomial mode has a concrete
+nonconstant first-variation witness. -/
+def higher_monomial_nonconstant_data {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) {m : Nat} (hm : 2 ≤ m) :
+    NonconstantFirstVariationData P m :=
+  nonconstant_first_variation_data_of_mixed_coefficient
+    (higher_mode_mixed_coefficient_data h hm)
 
 /-- SOR.4: higher monomial modes are nonconstant. -/
 theorem higher_monomial_nonconstant {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) {m : Nat} (hm : 2 ≤ m) :
     NonconstantFirstVariation P m :=
-  let ⟨hCoeff⟩ := higher_mode_mixed_coefficients h m hm
-  nonconstant_of_mixed_coefficient hCoeff
+  ⟨higher_monomial_nonconstant_data h hm⟩
 
 /-- SOR.5, as a named conclusion predicate. -/
 theorem linear_mode_nonconstant {P : ReproductionProblem}
