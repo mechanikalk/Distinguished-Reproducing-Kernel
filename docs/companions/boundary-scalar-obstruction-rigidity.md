@@ -56,6 +56,9 @@ boundary obstruction to the Bergman/power-law class.
 - `BoundaryPowerLawKernelData` now packages the selected exponent, model
   kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
   rigidity hypotheses no longer carry those as separate loose fields.
+- FPL now has a data-carrying `HyperbolicBergmanClassData` route that projects
+  to the older proposition-level class while retaining the concrete
+  `boundary_selection_of_bergman_model` selected by BSO.6 definitionally.
 - Scalar boundary-layer asymptotic data from SOR now produces a scalar
   contact-volume normalization and one-point contact residue through
   `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue`.

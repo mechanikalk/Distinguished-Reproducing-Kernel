@@ -162,6 +162,81 @@ theorem rejectsConstantFirstVariation
 
 end HyperbolicBergmanClass
 
+/-- Data-carrying version of the FPL hyperbolic Bergman class.
+
+The proposition-level `HyperbolicBergmanClass` is useful as a theorem
+hypothesis, but it hides the selected boundary model behind a `Nonempty`
+wrapper.  This structure keeps the concrete BSO-selected model available for
+routes that need definitional access to the kernel, contact residue, or
+deformation-rigidity witnesses. -/
+structure HyperbolicBergmanClassData (P : ReproductionProblem) where
+  boundaryPowerLawModel :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P
+  localScalarRigidity : ScalarObstructionRigidity.LocalScalarObstructionRigidity P
+
+namespace HyperbolicBergmanClassData
+
+variable {P : ReproductionProblem}
+
+/-- The data-carrying hyperbolic Bergman package projects to the original
+proposition-level class. -/
+theorem toHyperbolicBergmanClass
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    HyperbolicBergmanClass.{u, v} P :=
+  ⟨⟨D.boundaryPowerLawModel⟩, D.localScalarRigidity⟩
+
+/-- The data package exposes the selected boundary power-law class. -/
+theorem boundaryPowerLaw
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  ⟨D.boundaryPowerLawModel⟩
+
+/-- The data package keeps the boundary-selected kernel equality without
+reopening a `Nonempty` wrapper. -/
+theorem boundaryKernel_eq_powerLaw
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    P.Kernel = D.boundaryPowerLawModel.powerLaw.modelKernel :=
+  D.boundaryPowerLawModel.kernel_eq_powerLaw
+
+/-- The data package keeps the standard contact-volume witness for the
+selected boundary contact residue. -/
+theorem boundaryContactResidue_standard
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    D.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  D.boundaryPowerLawModel.contactResidue_standard
+
+/-- The data package keeps boundary deformation constancy from the BSO
+companion output. -/
+theorem boundaryDeformationConstant
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  D.boundaryPowerLawModel.deformationConstant_holds
+
+/-- The data package rejects holomorphic nonconstant boundary deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (D : HyperbolicBergmanClassData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  D.boundaryPowerLawModel.rejectsHolomorphicBoundaryDeformation H
+
+/-- The data package keeps the local scalar-obstruction rigidity companion
+output. -/
+theorem localScalarRigidity_holds
+    (D : HyperbolicBergmanClassData.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  D.localScalarRigidity
+
+/-- The data package rejects constant first variation at the first nonzero mode
+of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (D : HyperbolicBergmanClassData.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  D.localScalarRigidity.rejectsConstantFirstVariation perturbation
+
+end HyperbolicBergmanClassData
+
 /-- Build the FPL hyperbolic Bergman class from the two companion-paper outputs
 that own its content. -/
 theorem hyperbolic_bergman_class_of_companions {P : ReproductionProblem}
@@ -170,6 +245,50 @@ theorem hyperbolic_bergman_class_of_companions {P : ReproductionProblem}
     (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     HyperbolicBergmanClass.{u, v} P :=
   ⟨hBoundary, hLocal⟩
+
+/-- Build the data-carrying FPL hyperbolic Bergman package from a concrete
+boundary-selected model and the SOR local-rigidity output. -/
+def hyperbolic_bergman_class_data_of_companions {P : ReproductionProblem}
+    (boundaryModel :
+      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    HyperbolicBergmanClassData.{u, v} P where
+  boundaryPowerLawModel := boundaryModel
+  localScalarRigidity := hLocal
+
+/-- The data-carrying companion constructor keeps the supplied boundary model
+definitionally. -/
+theorem hyperbolic_bergman_class_data_of_companions_boundaryPowerLawModel
+    {P : ReproductionProblem}
+    (boundaryModel :
+      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    (hyperbolic_bergman_class_data_of_companions boundaryModel hLocal).boundaryPowerLawModel =
+      boundaryModel :=
+  rfl
+
+/-- Build the data-carrying FPL hyperbolic Bergman package directly from the
+BSO boundary-rigidity theorem package. -/
+def hyperbolic_bergman_class_data_of_boundary_rigidity
+    {P : ReproductionProblem}
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    HyperbolicBergmanClassData.{u, v} P :=
+  hyperbolic_bergman_class_data_of_companions
+    (BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary)
+    hLocal
+
+/-- The boundary-rigidity data route keeps the concrete BSO-selected boundary
+model. -/
+theorem hyperbolic_bergman_class_data_of_boundary_rigidity_boundaryPowerLawModel
+    {P : ReproductionProblem}
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal).boundaryPowerLawModel =
+      BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary :=
+  rfl
 
 /-- Data saying that the FPL curvature-forcing layer has selected the canonical
 complex-hyperbolic curvature normalization.
@@ -1127,6 +1246,30 @@ theorem selection_hypotheses_of_companions {P : ReproductionProblem}
   hyperbolicBergman :=
     hyperbolic_bergman_class_of_companions hBoundary hLocal
 
+/-- Build the FPL selection-hypothesis package from the data-carrying
+hyperbolic Bergman package. -/
+theorem selection_hypotheses_of_hyperbolicBergmanData
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionHypotheses.{u, v} P where
+  nonProjectiveExact := hExact
+  scalarOnly := hScalar
+  hyperbolicBergman := hyperbolicData.toHyperbolicBergmanClass
+
+/-- The data-carrying selection-hypothesis constructor uses the class projected
+from the supplied hyperbolic Bergman data. -/
+theorem selection_hypotheses_of_hyperbolicBergmanData_hyperbolicBergman
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (selection_hypotheses_of_hyperbolicBergmanData hExact hScalar
+      hyperbolicData).hyperbolicBergman =
+      hyperbolicData.toHyperbolicBergmanClass :=
+  rfl
+
 /-- Build the FPL selection-hypothesis package directly from the BSO
 boundary-rigidity theorem package and the SOR local-rigidity output. -/
 theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
@@ -1135,9 +1278,8 @@ theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
       BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
     (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     SelectionHypotheses.{u, v} P :=
-  selection_hypotheses_of_companions hExact hBoundary.scalarBoundary
-    (BoundaryScalarObstruction.boundary_selection_of_bergman_class hBoundary)
-    hLocal
+  selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
+    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
 
 end NoFreeParameters
 end Drk
