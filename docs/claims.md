@@ -48,13 +48,13 @@ imported companion-paper outputs and structured FPL data.
 - [companions/global-bergman-rigidity.md](companions/global-bergman-rigidity.md) - global radial-weight and Bergman
   rigidity program, likely feeding FPL claims 10.1-13.1.
 
-## Ongoing Audit Targets
+## Maintenance Audit Gates
 
-1. Keep replacing remaining theorem-ladder inputs with named packages owned by
-   the appropriate FPL or companion module.
-2. Separate global analytic/topological inputs from formal composition layers so
-   upstream candidates are clear.
-3. Promote reusable structured inputs into upstream candidates once their
+1. New theorem-ladder inputs should enter as named packages owned by the
+   appropriate FPL or companion module.
+2. Global analytic/topological inputs should stay separate from formal
+   composition layers so upstream candidates remain clear.
+3. Reusable structured inputs should move toward upstream candidates once their
    owning paper layer no longer depends on FPL-specific vocabulary.
 
 ## Recent Integration Evidence

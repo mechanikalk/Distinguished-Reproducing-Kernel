@@ -20,9 +20,9 @@ to the selected geometry:
 canonical complex hyperbolic plane CH^2
 ```
 
-## First Formal Milestone
+## Formalization Status
 
-Build a Lean skeleton that states:
+The Lean development now contains data-carrying theorem packages for:
 
 1. An abstract reproduction problem.
 2. Exact fixed point reproduction as preservation of `K` inside a richer
@@ -33,8 +33,11 @@ Build a Lean skeleton that states:
 6. Hyperbolic Bergman class selection.
 7. Canonically normalized `CH^2` conclusion.
 
-The first pass should make every hidden dependency explicit. The goal is a
-clean statement graph, not a complete analytic proof.
+The original skeleton milestone is complete: hidden dependencies have been
+made explicit as named structures, constructors, and theorem routes. Current
+completion gates are the full `lake build`, the no-hole scan over `Drk`, the
+claim-target resolution audit generated from `claims.md` and the companion
+claim tables, and `git diff --check`.
 
 ## Dependency Ladder
 
@@ -59,15 +62,17 @@ Initial informal dependency blocks from the paper:
 - Selection: exterior absorption plus normalization forces complex dimension
   `2` and canonical holomorphic sectional curvature `-1`.
 
-## Working Strategy
+## Maintenance Strategy
 
-1. Transcribe the paper's theorem/proposition/lemma statements into
+1. Keep the paper's theorem/proposition/lemma statements synchronized with
    `claims.md`.
-2. Classify each statement as definitional, algebraic, analytic, geometric,
-   asymptotic, or normalization-specific.
-3. Mirror the claims into Lean declarations under
-   `../Drk/Papers/NoFreeParameters/`.
-4. Encode definitions first, even if they are abstract.
-5. State theorem stubs with exact hypotheses.
-6. Replace stubs from the bottom up with proofs when mathlib has enough
-   infrastructure.
+2. Keep each statement classified as definitional, algebraic, analytic,
+   geometric, asymptotic, or normalization-specific.
+3. Mirror new claims into Lean declarations under
+   `../Drk/Papers/NoFreeParameters/` or the owning companion module.
+4. Encode analytic or geometric dependencies as structured data packages with
+   named constructors and projection theorems.
+5. New theorem names should either be proved immediately or represented by
+   structured data packages whose fields are used by downstream proofs.
+6. Re-run the build, hole scan, claim-target audit, and diff check before
+   each checkpoint commit.
