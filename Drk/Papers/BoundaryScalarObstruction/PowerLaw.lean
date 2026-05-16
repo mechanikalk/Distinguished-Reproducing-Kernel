@@ -299,6 +299,14 @@ theorem complexEuclideanBallBergmanPowerLawKernel_diag_denominator_ne_zero
     (1 : Complex) - complexEuclideanBallHermitian n z z ≠ 0 :=
   complexEuclideanBall_one_sub_diag_ne_zero n z
 
+/-- The Euclidean closed-form power-law kernel has nonzero diagonal values. -/
+theorem complexEuclideanBallBergmanPowerLawKernel_diag_ne_zero
+    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallBergmanPowerLawKernel n exponent z z ≠ 0 := by
+  unfold complexEuclideanBallBergmanPowerLawKernel
+  exact zpow_ne_zero (-(exponent : Int))
+    (complexEuclideanBallBergmanPowerLawKernel_diag_denominator_ne_zero n z)
+
 /-- Pull the Euclidean closed-form ball power-law kernel back to an abstract
 reproduction problem through a chosen identification with the Euclidean complex
 ball. -/
@@ -318,6 +326,15 @@ theorem pulledBackComplexEuclideanBallPowerLawKernel_hermitian
       star (pulledBackComplexEuclideanBallPowerLawKernel n exponent identify z w) :=
   complexEuclideanBallBergmanPowerLawKernel_hermitian n exponent
     (identify z) (identify w)
+
+/-- Pulling back the Euclidean closed-form ball power-law kernel preserves
+nonzero diagonal values. -/
+theorem pulledBackComplexEuclideanBallPowerLawKernel_diag_ne_zero
+    {P : ReproductionProblem} (n exponent : Nat)
+    (identify : P.Point ≃ ComplexEuclideanOpenUnitBall n) (z : P.Point) :
+    pulledBackComplexEuclideanBallPowerLawKernel n exponent identify z z ≠ 0 :=
+  complexEuclideanBallBergmanPowerLawKernel_diag_ne_zero
+    n exponent (identify z)
 
 /-- Data saying that a reproduction problem has the closed-form Euclidean
 complex-ball Bergman power-law kernel. -/
@@ -373,6 +390,20 @@ theorem kernel_hermitian (D : ClosedFormEuclideanBergmanPowerLawData P)
       modelKernel_hermitian D z w
     _ = star (P.Kernel z w) := by
       rw [kernel_eq_model D]
+
+/-- The Euclidean closed-form model kernel has nonzero diagonal values. -/
+theorem modelKernel_diag_ne_zero (z : P.Point) :
+    D.modelKernel z z ≠ 0 :=
+  pulledBackComplexEuclideanBallPowerLawKernel_diag_ne_zero
+    D.dimension D.exponent D.identify z
+
+/-- The reproduction kernel has nonzero diagonal values when it is identified
+with the Euclidean closed-form complex-ball power-law model. -/
+theorem kernel_diag_ne_zero (D : ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z ≠ 0 := by
+  rw [kernel_eq_model D]
+  exact D.modelKernel_diag_ne_zero z
 
 /-- The Euclidean closed-form model kernel is normalized on the left at its
 center. -/

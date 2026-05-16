@@ -58,7 +58,7 @@ Current Lean coverage:
   `complexEuclideanBallBergmanPowerLawKernel` and
   `ClosedFormEuclideanBergmanPowerLawData`, reusing the norm-compatible
   Euclidean ball and exporting Hermitian, center-normalization, and diagonal
-  denominator nonzero facts.
+  denominator/kernel nonzero facts.
 - `BergmanKernel` wraps Hermitian positive kernels with strictly positive
   diagonal, exposes normalized logarithmic potentials, and now has a canonical
   pullback operation preserving strict diagonal positivity and normalization.

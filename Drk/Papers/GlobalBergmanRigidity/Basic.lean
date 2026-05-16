@@ -484,6 +484,15 @@ noncomputable def GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
   kernel_eq_model :=
     BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D
 
+/-- The global Bergman power-law package imported from Euclidean closed-form
+ball data has nonzero kernel diagonal. -/
+theorem GlobalBergmanPowerLaw.ofClosedFormEuclideanBall_kernel_diag_ne_zero
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero D z
+
 /-- A finite coefficient convolution at order `J`.
 
 The right coefficient may already include the complementary `J - i` indexing

@@ -75,7 +75,8 @@ final complex-hyperbolic identification.
 - `GlobalBergmanPowerLaw.ofClosedFormEuclideanBall` imports the parallel
   Euclidean closed-form package from BSO, using the norm-compatible
   `EuclideanSpace Complex (Fin n)` ball model and its nonzero diagonal
-  denominator theorem.
+  denominator theorem.  It also exports nonzero diagonal values for the
+  imported reproduction kernel.
 
 ## Export Candidates
 
@@ -138,6 +139,7 @@ final complex-hyperbolic identification.
 - `GlobalBergmanPowerLaw.ofClosedFormBall`
 - `BergmanPowerLawData.ofClosedFormEuclideanBall`
 - `GlobalBergmanPowerLaw.ofClosedFormEuclideanBall`
+- `GlobalBergmanPowerLaw.ofClosedFormEuclideanBall_kernel_diag_ne_zero`
 - `FiniteCoefficientConvolution`
 - `FiniteCoefficientConvolution.convolutionSum`
 - `FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient`
