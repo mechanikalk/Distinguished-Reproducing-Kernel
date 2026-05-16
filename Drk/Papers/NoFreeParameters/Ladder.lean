@@ -1254,8 +1254,42 @@ noncomputable def selection_from_ladder
 data. -/
 noncomputable def selection_from_ladder_data_of_hypothesesData
     (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data L h.toSelectionHypotheses
+    SelectionFromLadderData.{u, v} P := by
+  let hUnifiedData : UnifiedExactNormalizationData.{u, v} P :=
+    h.toUnifiedExactNormalizationData L.channelSelection
+  let hSingle := reproduction_channel_uniqueness hUnifiedData.channelUnique
+  let hAbs := single_channel_exterior_absorption_from_data.{u, v}
+    L.exteriorAbsorption hSingle h.hyperbolicData.toHyperbolicBergmanClass
+  let hDim2 := hAbs.complexDimension_eq_two
+  let hCurv := curvature_normalization_of_global_powerLaw
+    L.globalPowerLaw hAbs.complexDimension hDim2
+  let hGlobal := global_ch2_identification.{u, v} hCurv
+    h.hyperbolicData.toHyperbolicBergmanClass
+    L.globalTopology L.exteriorAbsorption.form.geometry
+  exact
+    { unified := hUnifiedData
+      geometry := L.exteriorAbsorption.form.geometry
+      singleChannel := hSingle
+      exteriorAbsorptionData := L.exteriorAbsorption
+      geometry_eq_exteriorAbsorptionData_form := rfl
+      exteriorAbsorption := hAbs
+      exteriorAbsorption_eq_data_projection := rfl
+      dimension_eq_two := hDim2
+      curvature := hCurv
+      globalIdentification := hGlobal
+      canonical := canonical_ch2_normalization hGlobal
+      curvature_complexDimension_eq := rfl
+      globalIdentification_curvature_eq := rfl
+      globalIdentification_geometry_eq := rfl
+      canonical_globalIdentification_eq := rfl }
+
+/-- The data-preserving final-selection route builds unified normalization
+directly from concrete selection-hypothesis data and the ladder channel. -/
+theorem selection_from_ladder_data_of_hypothesesData_unified
+    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
+    (selection_from_ladder_data_of_hypothesesData L h).unified =
+      h.toUnifiedExactNormalizationData L.channelSelection :=
+  rfl
 
 /-- The data-preserving final-selection route retains the hyperbolic Bergman
 data stored in the concrete selection-hypothesis package. -/

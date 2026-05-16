@@ -508,5 +508,50 @@ theorem toUnifiedExactNormalization
 
 end SelectionHypotheses
 
+namespace SelectionHypothesesData
+
+/-- Data-carrying selection hypotheses plus a channel selection produce the
+theorem-8.1 unified exact-normalization data object without first forgetting to
+the proposition-level wrapper. -/
+def toUnifiedExactNormalizationData
+    (D : SelectionHypothesesData.{u, v} P)
+    (selection : ChannelSelection P) :
+    UnifiedExactNormalizationData.{u, v} P :=
+  unified_exact_normalization_data D.nonProjectiveExact D.scalarOnly selection
+
+@[simp]
+theorem toUnifiedExactNormalizationData_selection
+    (D : SelectionHypothesesData.{u, v} P)
+    (selection : ChannelSelection P) :
+    (D.toUnifiedExactNormalizationData selection).selection = selection :=
+  rfl
+
+@[simp]
+theorem toUnifiedExactNormalizationData_selectedChannel
+    (D : SelectionHypothesesData.{u, v} P)
+    (selection : ChannelSelection P) :
+    (D.toUnifiedExactNormalizationData selection).selectedChannel =
+      selection.channel :=
+  rfl
+
+/-- The data-level unified-normalization constructor agrees definitionally with
+the route obtained after forgetting to proposition-level selection hypotheses. -/
+theorem toUnifiedExactNormalizationData_eq_toSelectionHypotheses
+    (D : SelectionHypothesesData.{u, v} P)
+    (selection : ChannelSelection P) :
+    D.toUnifiedExactNormalizationData selection =
+      D.toSelectionHypotheses.toUnifiedExactNormalizationData selection :=
+  rfl
+
+/-- Data-carrying selection hypotheses plus a channel selection produce unified
+exact normalization as a proposition. -/
+theorem toUnifiedExactNormalization
+    (D : SelectionHypothesesData.{u, v} P)
+    (selection : ChannelSelection P) :
+    UnifiedExactNormalization.{u, v} P :=
+  ⟨D.toUnifiedExactNormalizationData selection⟩
+
+end SelectionHypothesesData
+
 end NoFreeParameters
 end Drk

@@ -75,6 +75,12 @@ imported companion-paper outputs and structured FPL data.
   `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_kernelProperSubstate`,
   `SelectionHypothesesData.kernelDoesNotExhaustClosedState`, and
   `SelectionHypothesesData.closureOutput_eq_kernel_closedState_and_closedStateHasExtraState`.
+- Data-carrying selection hypotheses now feed Section 8.1 and the final ladder
+  without first forgetting to the proposition wrapper via
+  `SelectionHypothesesData.toUnifiedExactNormalizationData`,
+  `SelectionHypothesesData.toUnifiedExactNormalization`,
+  and
+  `selection_from_ladder_data_of_hypothesesData_unified`.
 - FPL Section 13.1 now has direct data-preserving final-selection constructors
   from concrete hyperbolic Bergman data and from the BSO/SOR boundary-rigidity
   route:
