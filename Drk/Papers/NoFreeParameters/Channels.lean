@@ -509,6 +509,144 @@ theorem complexDimension_eq_two :
 
 end ExteriorAbsorptionData
 
+/-- Data-carrying Section 8.6 package.
+
+The theorem-level output only needs the exterior absorption data to force
+`n - 1 = 1`, but the paper route also carries the selected reproduction
+channel and the realized hyperbolic Bergman class.  This package keeps those
+concrete witnesses available alongside the exterior absorption data. -/
+structure SingleChannelExteriorAbsorptionData (P : ReproductionProblem) where
+  exteriorAbsorption : ExteriorAbsorptionData P
+  selection : ChannelSelection P
+  hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P
+
+namespace SingleChannelExteriorAbsorptionData
+
+variable {P : ReproductionProblem} (D : SingleChannelExteriorAbsorptionData.{u, v} P)
+
+/-- The retained Section 8 exterior absorption form. -/
+def form : SectionAbsorptionForm P :=
+  D.exteriorAbsorption.form
+
+/-- The concrete selected reproduction channel. -/
+def selectedChannel : ReproductionChannel P :=
+  (SingleChannelExteriorAbsorptionData.selection D).channel
+
+/-- The selected channel closes exactly back to the problem kernel. -/
+theorem selectedChannel_exact :
+    P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
+  (SingleChannelExteriorAbsorptionData.selection D).selectedChannel_exact
+
+/-- Every reproduction channel agrees with the retained selected channel. -/
+theorem allChannels_eq_selected (channel : ReproductionChannel P) :
+    channel = D.selectedChannel :=
+  (SingleChannelExteriorAbsorptionData.selection D).allChannels_eq_selected channel
+
+/-- The retained channel selection supplies the proposition-level single
+normalization package. -/
+theorem toSingleNormalizationChannel
+    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
+    SingleNormalizationChannel P :=
+  ⟨SingleChannelExteriorAbsorptionData.selection D⟩
+
+/-- The retained hyperbolic Bergman data supplies the proposition-level class. -/
+theorem toHyperbolicBergmanClass
+    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
+    HyperbolicBergmanClass.{u, v} P :=
+  HyperbolicBergmanClassData.toHyperbolicBergmanClass
+    (SingleChannelExteriorAbsorptionData.hyperbolicBergman D)
+
+/-- The retained hyperbolic Bergman data exposes the selected boundary
+power-law kernel equality. -/
+theorem boundaryKernel_eq_powerLaw :
+    P.Kernel =
+      (SingleChannelExteriorAbsorptionData.hyperbolicBergman D).boundaryPowerLawModel.powerLaw.modelKernel :=
+  (SingleChannelExteriorAbsorptionData.hyperbolicBergman D).boundaryKernel_eq_powerLaw
+
+/-- Project the Section 8.6 package to the arithmetic absorption output. -/
+def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption :=
+  D.exteriorAbsorption.toSingleChannelExteriorAbsorption
+
+/-- The projected absorption output keeps the retained form's complex
+dimension. -/
+theorem toSingleChannelExteriorAbsorption_complexDimension :
+    D.toSingleChannelExteriorAbsorption.complexDimension =
+      D.form.complexDimension :=
+  rfl
+
+/-- The retained exterior absorption data supplies the numerical absorption
+relation. -/
+theorem boundaryContactDegree_eq_one :
+    D.form.complexDimension - 1 = 1 :=
+  D.exteriorAbsorption.boundaryContactDegree_eq_one
+
+/-- The retained data already forces complex dimension two. -/
+theorem complexDimension_eq_two :
+    D.form.complexDimension = 2 :=
+  D.exteriorAbsorption.complexDimension_eq_two
+
+end SingleChannelExteriorAbsorptionData
+
+/-- Build the data-carrying Section 8.6 package from concrete channel
+selection, exterior absorption, and hyperbolic Bergman data. -/
+def single_channel_exterior_absorption_data {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (selection : ChannelSelection P)
+    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
+    SingleChannelExteriorAbsorptionData.{u, v} P where
+  exteriorAbsorption := D
+  selection := selection
+  hyperbolicBergman := hyperbolicBergman
+
+@[simp]
+theorem single_channel_exterior_absorption_data_exteriorAbsorption
+    {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (selection : ChannelSelection P)
+    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
+    (single_channel_exterior_absorption_data D selection
+      hyperbolicBergman).exteriorAbsorption = D :=
+  rfl
+
+@[simp]
+theorem single_channel_exterior_absorption_data_selection
+    {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (selection : ChannelSelection P)
+    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
+    (single_channel_exterior_absorption_data D selection
+      hyperbolicBergman).selection = selection :=
+  rfl
+
+@[simp]
+theorem single_channel_exterior_absorption_data_hyperbolicBergman
+    {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (selection : ChannelSelection P)
+    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
+    (single_channel_exterior_absorption_data D selection
+      hyperbolicBergman).hyperbolicBergman = hyperbolicBergman :=
+  rfl
+
+/-- The data-carrying Section 8.6 package gives the single-channel exterior
+absorption output. -/
+def single_channel_exterior_absorption_from_selection_data
+    {P : ReproductionProblem}
+    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
+    SingleChannelExteriorAbsorption :=
+  D.toSingleChannelExteriorAbsorption
+
+/-- Data-carrying Section 8.6 route from concrete channel selection and
+hyperbolic Bergman data. -/
+def single_channel_exterior_absorption_from_selection
+    {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (selection : ChannelSelection P)
+    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
+    SingleChannelExteriorAbsorption :=
+  (single_channel_exterior_absorption_data D selection
+    hyperbolicBergman).toSingleChannelExteriorAbsorption
+
 /-- A compatibility theorem interface bundling the analytic/geometric inputs for
 Theorem 8.6.
 
