@@ -164,6 +164,14 @@ imported companion-paper outputs and structured FPL data.
   `selection_from_exterior_absorption_radialWeightRigidityProofData`,
   `selection_from_exterior_absorption_taylorPathRigidityProofData_data`, and
   `selection_from_exterior_absorption_taylorPathRigidityProofData`.
+- The GBR Taylor-path route now exposes the boundary-transfer origin of each
+  forced coefficient correction directly through
+  `TaylorPathBoundaryTransferData.toTaylorPathForcingData_coefficientCorrectionOfRadialCorrection`,
+  `TaylorPathInductionHypotheses.orderJCoefficientCorrection_eq_boundaryTransfer`,
+  `TaylorPathInductionHypotheses.orderJCoefficientCorrection_deformationFactor`,
+  `TaylorPathRigidityProofData.orderJCoefficientCorrection_eq_boundaryTransfer`,
+  and
+  `TaylorPathRigidityProofData.orderJCoefficientCorrection_deformationFactor`.
 - FPL hyperbolic-class, selection-hypothesis, and final-ladder routes can now
   consume the data-carrying BSO proof package directly, including the fully
   packaged BSO/SOR route:

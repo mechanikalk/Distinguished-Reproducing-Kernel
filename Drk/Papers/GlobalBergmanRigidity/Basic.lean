@@ -894,6 +894,54 @@ def orderJ_coefficient_correction {P : ReproductionProblem}
     OrderJCoefficientCorrection.{u, v} E J :=
   OrderJCoefficientCorrection.ofBoundaryTransfer R (D.transferAt J)
 
+/-- The forcing package built from boundary-transfer data uses the same
+convolution estimate at order `J`. -/
+theorem toTaylorPathForcingData_convolutionEstimate {P : ReproductionProblem}
+    {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat) :
+    D.toTaylorPathForcingData.convolutionEstimate J =
+      D.convolutionEstimate J :=
+  rfl
+
+/-- The forcing package built from boundary-transfer data uses the stored
+order-`J` transfer witness to produce coefficient corrections. -/
+theorem toTaylorPathForcingData_coefficientCorrectionOfRadialCorrection
+    {P : ReproductionProblem} {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat)
+    (R : OrderJRadialCorrection E J) :
+    D.toTaylorPathForcingData.coefficientCorrectionOfRadialCorrection J R =
+      OrderJCoefficientCorrection.ofBoundaryTransfer R (D.transferAt J) :=
+  rfl
+
+/-- The coefficient-correction constructor exported by the forcing package is
+the concrete boundary-transfer constructor. -/
+theorem toTaylorPathForcingData_orderJ_coefficient_correction
+    {P : ReproductionProblem} {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat)
+    (R : OrderJRadialCorrection E J) :
+    D.toTaylorPathForcingData.coefficientCorrectionOfRadialCorrection J R =
+      D.orderJ_coefficient_correction J R :=
+  rfl
+
+/-- The concrete order-`J` coefficient correction retains the radial correction
+that produced it. -/
+theorem orderJ_coefficient_correction_radialCorrection
+    {P : ReproductionProblem} {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat)
+    (R : OrderJRadialCorrection E J) :
+    (D.orderJ_coefficient_correction J R).radialCorrection = R :=
+  rfl
+
+/-- The concrete order-`J` coefficient correction retains the deformation
+factor from the order-`J` boundary-transfer witness. -/
+theorem orderJ_coefficient_correction_deformationFactor
+    {P : ReproductionProblem} {E : TaylorPathExpansion P}
+    (D : TaylorPathBoundaryTransferData.{u, v} P E) (J : Nat)
+    (R : OrderJRadialCorrection E J) :
+    (D.orderJ_coefficient_correction J R).deformationFactor =
+      (D.transferAt J).deformationFactor :=
+  rfl
+
 /-- The concrete boundary-transfer package retains the convolution-size
 estimate attached to order `J`. -/
 theorem convolution_size_estimate {P : ReproductionProblem}
@@ -944,11 +992,32 @@ the Taylor-path induction. -/
 def forcing : TaylorPathForcingData.{u, v} P H.expansion :=
   H.boundaryTransfer.toTaylorPathForcingData
 
+/-- The induction forcing package is exactly the one assembled from the
+concrete boundary-transfer witnesses. -/
+theorem forcing_eq_boundaryTransfer :
+    H.forcing = H.boundaryTransfer.toTaylorPathForcingData :=
+  rfl
+
 /-- The Taylor-path induction hypotheses retain the concrete boundary-transfer
 witness at order `J`. -/
 def boundaryTransferAt (J : Nat) :
     OrderJBoundaryTransfer.{u, v} H.expansion J :=
   H.boundaryTransfer.transferAt J
+
+/-- The induction forcing package uses the retained convolution estimate at
+order `J`. -/
+theorem forcing_convolutionEstimate_eq_boundaryTransfer (J : Nat) :
+    H.forcing.convolutionEstimate J =
+      H.boundaryTransfer.convolutionEstimate J :=
+  rfl
+
+/-- The induction forcing package uses the retained order-`J` boundary-transfer
+witness to construct coefficient corrections. -/
+theorem forcing_coefficientCorrection_eq_boundaryTransfer (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    H.forcing.coefficientCorrectionOfRadialCorrection J R =
+      OrderJCoefficientCorrection.ofBoundaryTransfer R (H.boundaryTransferAt J) :=
+  rfl
 
 /-- The Taylor-path induction hypotheses retain the convolution-size estimate
 at order `J`. -/
@@ -999,6 +1068,29 @@ def orderJCoefficientCorrection (J : Nat)
     (R : OrderJRadialCorrection H.expansion J) :
     OrderJCoefficientCorrection.{u, v} H.expansion J :=
   H.forcing.orderJ_radial_correction_forces_orderJ_coefficient_correction J R
+
+/-- The order-`J` coefficient correction retained by the induction hypotheses
+is the one built from the boundary-transfer witness. -/
+theorem orderJCoefficientCorrection_eq_boundaryTransfer (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    H.orderJCoefficientCorrection J R =
+      H.boundaryTransfer.orderJ_coefficient_correction J R :=
+  rfl
+
+/-- The retained order-`J` coefficient correction keeps the radial correction
+that produced it. -/
+theorem orderJCoefficientCorrection_radialCorrection (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    (H.orderJCoefficientCorrection J R).radialCorrection = R :=
+  rfl
+
+/-- The retained order-`J` coefficient correction keeps the deformation factor
+from the order-`J` boundary-transfer witness. -/
+theorem orderJCoefficientCorrection_deformationFactor (J : Nat)
+    (R : OrderJRadialCorrection H.expansion J) :
+    (H.orderJCoefficientCorrection J R).deformationFactor =
+      (H.boundaryTransferAt J).deformationFactor :=
+  rfl
 
 /-- Any order-`J` radial correction would produce a non-radial boundary
 deformation, contradicting scalar boundary rigidity. -/
@@ -1133,6 +1225,37 @@ def orderJCoefficientCorrection (J : Nat)
     (R : OrderJRadialCorrection D.inputs.expansion J) :
     OrderJCoefficientCorrection.{u, v} D.inputs.expansion J :=
   D.inputs.orderJCoefficientCorrection J R
+
+/-- The proof-data package keeps exactly the coefficient correction built by
+the stored Taylor-path induction hypotheses. -/
+theorem orderJCoefficientCorrection_eq_inputs (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    D.orderJCoefficientCorrection J R =
+      D.inputs.orderJCoefficientCorrection J R :=
+  rfl
+
+/-- The proof-data package keeps the boundary-transfer construction of the
+order-`J` coefficient correction. -/
+theorem orderJCoefficientCorrection_eq_boundaryTransfer (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    D.orderJCoefficientCorrection J R =
+      D.inputs.boundaryTransfer.orderJ_coefficient_correction J R :=
+  D.inputs.orderJCoefficientCorrection_eq_boundaryTransfer J R
+
+/-- The retained order-`J` coefficient correction keeps the radial correction
+that produced it. -/
+theorem orderJCoefficientCorrection_radialCorrection (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    (D.orderJCoefficientCorrection J R).radialCorrection = R :=
+  D.inputs.orderJCoefficientCorrection_radialCorrection J R
+
+/-- The retained order-`J` coefficient correction keeps the deformation factor
+from the stored order-`J` boundary-transfer witness. -/
+theorem orderJCoefficientCorrection_deformationFactor (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    (D.orderJCoefficientCorrection J R).deformationFactor =
+      (D.boundaryTransferAt J).deformationFactor :=
+  D.inputs.orderJCoefficientCorrection_deformationFactor J R
 
 /-- The retained order-`J` coefficient correction is non-radial. -/
 theorem orderJCoefficientCorrection_isNonRadial (J : Nat)
