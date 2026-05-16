@@ -170,6 +170,16 @@ theorem rejectsResidualScalarClosureData
 theorem channelSelectionNonempty : Nonempty (ChannelSelection P) :=
   ⟨D.selection⟩
 
+/-- Unified normalization data projects directly to reproduction-channel
+uniqueness. -/
+theorem toReproductionChannelUnique : ReproductionChannelUnique P :=
+  D.selection.toReproductionChannelUnique
+
+/-- Unified normalization data projects directly to the FPL single-channel
+normalization proposition. -/
+theorem toSingleNormalizationChannel : SingleNormalizationChannel P :=
+  D.toReproductionChannelUnique
+
 /-- The concrete selected channel stored by unified normalization data. -/
 def selectedChannel : ReproductionChannel P :=
   D.selection.channel
@@ -186,7 +196,7 @@ theorem selectedChannel_exact :
 
 /-- Unified normalization data implies reproduction-channel uniqueness. -/
 theorem channelUnique : ReproductionChannelUnique P :=
-  D.channelSelectionNonempty
+  D.toReproductionChannelUnique
 
 end UnifiedExactNormalizationData
 
@@ -194,6 +204,19 @@ end UnifiedExactNormalizationData
 universal reproduction channel. -/
 def UnifiedExactNormalization (P : ReproductionProblem) : Prop :=
   Nonempty (UnifiedExactNormalizationData.{u, v} P)
+
+namespace UnifiedExactNormalizationData
+
+variable {P : ReproductionProblem}
+
+/-- Concrete unified-normalization data supplies the paper-facing theorem 8.1
+package. -/
+theorem toUnifiedExactNormalization
+    (D : UnifiedExactNormalizationData.{u, v} P) :
+    UnifiedExactNormalization.{u, v} P :=
+  ⟨D⟩
+
+end UnifiedExactNormalizationData
 
 namespace UnifiedExactNormalization
 
@@ -347,6 +370,12 @@ theorem channelUnique
     (h : UnifiedExactNormalization.{u, v} P) : ReproductionChannelUnique P :=
   channelSelection h
 
+/-- Unified exact normalization implies the FPL single-channel normalization
+proposition. -/
+theorem singleNormalizationChannel
+    (h : UnifiedExactNormalization.{u, v} P) : SingleNormalizationChannel P :=
+  h.channelUnique
+
 end UnifiedExactNormalization
 
 /-- Data-carrying constructor for Theorem 8.1.
@@ -412,7 +441,8 @@ theorem unified_exact_normalization
     (hScalar : ScalarOnlyObstruction.{u, v} P)
     (hSelection : ChannelSelection P) :
     UnifiedExactNormalization.{u, v} P :=
-  ⟨unified_exact_normalization_data hExact hScalar hSelection⟩
+  (unified_exact_normalization_data hExact hScalar
+    hSelection).toUnifiedExactNormalization
 
 namespace SelectionHypotheses
 
