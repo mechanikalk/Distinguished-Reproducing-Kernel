@@ -1021,6 +1021,28 @@ theorem radialTraceData_leadingCoefficient {m : Nat} (hm : 1 ≤ m) :
   rw [D.radialTraceData_eq m hm]
   rfl
 
+/-- The packaged radial-trace stage retains a nonzero leading coefficient. -/
+theorem radialTraceData_leadingCoefficient_ne_zero
+    {m : Nat} (hm : 1 ≤ m) :
+    (D.radialTraceData m hm).leadingCoefficient ≠ 0 :=
+  (D.radialTraceData m hm).leadingCoefficient_ne_zero
+
+/-- The packaged cutoff-moment stage retains a nonzero total coefficient. -/
+theorem cutoffMomentData_totalMomentCoefficient_ne_zero :
+    D.cutoffMomentData.totalMomentCoefficient ≠ 0 :=
+  D.cutoffMomentData.totalMomentCoefficient_ne_zero
+
+/-- The packaged cutoff-moment stage retains a nonzero coordinate coefficient. -/
+theorem cutoffMomentData_coordinateMomentCoefficient_ne_zero :
+    D.cutoffMomentData.coordinateMomentCoefficient ≠ 0 :=
+  D.cutoffMomentData.coordinateMomentCoefficient_ne_zero
+
+/-- The packaged cutoff-moment stage retains a nonzero spherical-average
+coefficient. -/
+theorem cutoffMomentData_sphericalAverageCoefficient_ne_zero :
+    D.cutoffMomentData.sphericalAverageCoefficient ≠ 0 :=
+  D.cutoffMomentData.sphericalAverageCoefficient_ne_zero
+
 /-- The packaged cutoff-moment stage retains the cleared spherical-average
 identity. -/
 theorem cutoffMomentData_cleared_spherical_average :
@@ -1037,6 +1059,11 @@ theorem linearMixedCoefficientData_coefficient :
   rw [D.linearMixedCoefficientData_eq]
   rfl
 
+/-- The packaged linear mixed-coefficient stage keeps a nonzero coefficient. -/
+theorem linearMixedCoefficientData_coefficient_ne_zero :
+    D.linearMixedCoefficientData.coefficient ≠ 0 :=
+  D.linearMixedCoefficientData.coefficient_ne_zero
+
 /-- The packaged higher mixed-coefficient stage stores the expected
 coefficient. -/
 theorem higherMixedCoefficientData_coefficient {m : Nat} (hm : 2 ≤ m) :
@@ -1044,6 +1071,12 @@ theorem higherMixedCoefficientData_coefficient {m : Nat} (hm : 2 ≤ m) :
       higherMixedCoefficient D.inputs.dimensionData m := by
   rw [D.higherMixedCoefficientData_eq m hm]
   rfl
+
+/-- The packaged higher mixed-coefficient stage keeps a nonzero coefficient. -/
+theorem higherMixedCoefficientData_coefficient_ne_zero
+    {m : Nat} (hm : 2 ≤ m) :
+    (D.higherMixedCoefficientData m hm).coefficient ≠ 0 :=
+  (D.higherMixedCoefficientData m hm).coefficient_ne_zero
 
 /-- The packaged linear nonconstancy stage retains the linear mixed
 coefficient. -/
@@ -1053,6 +1086,11 @@ theorem linearNonconstantData_mixedCoefficient :
   rw [D.linearNonconstantData_eq]
   rfl
 
+/-- The packaged linear nonconstancy stage keeps a nonzero mixed coefficient. -/
+theorem linearNonconstantData_mixedCoefficient_ne_zero :
+    D.linearNonconstantData.mixedCoefficient ≠ 0 :=
+  D.linearNonconstantData.mixedCoefficient_ne_zero
+
 /-- The packaged higher nonconstancy stage retains the higher mixed
 coefficient. -/
 theorem higherNonconstantData_mixedCoefficient {m : Nat} (hm : 2 ≤ m) :
@@ -1060,6 +1098,19 @@ theorem higherNonconstantData_mixedCoefficient {m : Nat} (hm : 2 ≤ m) :
       higherMixedCoefficient D.inputs.dimensionData m := by
   rw [D.higherNonconstantData_eq m hm]
   rfl
+
+/-- The packaged higher nonconstancy stage keeps a nonzero mixed coefficient. -/
+theorem higherNonconstantData_mixedCoefficient_ne_zero
+    {m : Nat} (hm : 2 ≤ m) :
+    (D.higherNonconstantData m hm).mixedCoefficient ≠ 0 :=
+  (D.higherNonconstantData m hm).mixedCoefficient_ne_zero
+
+/-- The packaged monomial-rigidity stage keeps a nonzero mixed coefficient at
+every positive mode. -/
+theorem monomialRigidityData_mixedCoefficient_ne_zero
+    (D : MonomialRigidityProofData P) {m : Nat} (hm : 1 ≤ m) :
+    (D.monomialRigidityData.nonconstantData m hm).mixedCoefficient ≠ 0 :=
+  D.monomialRigidityData.mixedCoefficient_ne_zero hm
 
 /-- The packaged monomial-rigidity stage gives a nonconstant first variation
 at every positive mode. -/
