@@ -1,0 +1,168 @@
+# Global Bergman Rigidity Claims
+
+Source PDF: `../../source/companions/Global_Bergman_Rigidity-1.pdf`
+
+Paper: Karl J. Kreder III, "Toward Global Bergman Rigidity from Scalar
+Obstruction", April 23, 2026.
+
+## Role In The FPL Graph
+
+This paper should own the global step from radial-weight rigidity to Bergman
+power-law form. FPL should import its global rigidity output before proving the
+final complex-hyperbolic identification.
+
+## Claim Table
+
+| ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
+| --- | --- | --- | --- | --- |
+| GBR.1 | Theorem: global radial-weight rigidity | Global Bergman radial weight forces power-law kernel through a structured radial profile and reconstruction bridge | `RadialWeightPowerLawIdentity`, `BergmanRadialWeight.toGlobalBergmanPowerLaw`, `global_radial_weight_rigidity` | Supports FPL 10.1-11.1 |
+| GBR.2 | Remark: global problem reduces to proving Bergman radial weight | Records bridge from scalar obstruction to global radial-weight form | `GlobalRadialWeight`, `BergmanRadialWeight`, `RadialWeightPowerLawIdentity` | Supports FPL 10.1 |
+| GBR.3 | Lemma: convolution-size estimate | Finite coefficient convolution collapses to the leading order-`J` term once off-leading summands vanish | `FiniteCoefficientConvolution`, `ConvolutionSizeEstimate`, `TaylorPathForcingData.convolution_size_estimate` | Supports GBR.5 |
+| GBR.4 | Lemma: order-J coefficient correction changes boundary deformation factor | Connects coefficient perturbation to nonconstant boundary factor | `OrderJCoefficientCorrection.changes_boundary_deformation` | Uses BSO.5/BSO.6 |
+| GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData` | Supports GBR.6 |
+| GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
+| GBR.7 | Remark: global topology/domain package | Marks imported global-geometry obligations for FPL's final identification | `CompleteGlobalModel`, `SimplyConnectedGlobalModel`, `NormalizedBallModel`, `GlobalCH2TopologyData` | Supplies FPL 12.1-12.3 |
+
+## Constructed Bridges
+
+- `Drk.Papers.GlobalBergmanRigidity.Basic` now uses data-carrying interfaces
+  for global power-law kernels,
+  radial-weight selection, convolution estimates, order-`J` correction forcing,
+  and Taylor-path induction.
+- `GlobalCH2TopologyData` packages the global completeness, simple
+  connectedness, and normalized-domain-as-ball obligations imported by FPL
+  claims 12.1-12.3.  These are no longer bare propositions: completeness is a
+  `CompleteSpace` witness, simple connectedness is mathlib's
+  `SimplyConnectedSpace`, and ball identification is a concrete homeomorphism
+  to `ComplexOpenUnitBall 2`.
+- `RadialWeightPowerLawIdentity` closes the formal part of GBR.1: it records a
+  radius, the actual radial weight, a radial profile, the selected power-law
+  profile, the pointwise equality between those profiles, and the reconstruction
+  bridge from that pointwise power-law profile to kernel equality.
+- `global_radial_weight_rigidity` turns a `GlobalRadialWeight` package into a
+  `GlobalBergmanPowerLaw` package by applying the structured radial-profile
+  identity, rather than unpacking an arbitrary proposition.
+- `TaylorPathInductionHypotheses.corrections_vanish` proves that every Taylor
+  correction is zero from concrete `TaylorPathBoundaryTransferData`: a nonzero
+  correction produces an order-`J` coefficient correction, hence a non-radial
+  boundary deformation, contradicting the scalar boundary obstruction through
+  the BSO factorization layer.
+- `TaylorPathCompletionData` packages the analytic reconstruction theorem for
+  a Taylor path: it records the reconstructed kernel, equality with the problem
+  kernel, and the collapse to the base Bergman power-law model once every
+  correction coefficient is zero.
+- `FiniteCoefficientConvolution` closes the algebraic part of GBR.3: it records
+  left and right finite coefficient profiles, a leading summand, and vanishing
+  of all off-leading summands.  `FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient`
+  uses Mathlib's `Finset.sum_eq_single` to collapse the finite convolution sum.
+- `ConvolutionSizeEstimate` is now indexed by the order `J` and carries this
+  finite convolution data, rather than an arbitrary proposition.
+- `OrderJBoundaryTransfer` is the mixed-coefficient witness for GBR.5: it
+  records two equal-radius boundary points, a nonzero transfer coefficient, and
+  value identities `value first = transferCoefficient * correctionAt J` and
+  `value second = 0`.  Mathlib's `mul_ne_zero` then proves separated boundary
+  values from a nonzero order-`J` correction.
+- `TaylorPathBoundaryTransferData.toTaylorPathForcingData` turns these concrete
+  orderwise transfer witnesses into the forcing data consumed by the
+  Taylor-path induction.
+- `taylor_path_global_bergman_rigidity` then converts correction-vanishing into
+  global Bergman power-law form.
+- `GlobalBergmanPowerLaw.ofClosedFormBall` imports the closed-form complex-ball
+  kernel package from BSO, so the global paper can share the same
+  `(1 - sum_i star z_i * w_i)^(-gamma)` model instead of duplicating it.
+
+## Export Candidates
+
+- `BergmanPowerLawData`
+- `GlobalRadialWeight`
+- `BergmanRadialWeight`
+- `RadialWeightPowerLawIdentity`
+- `RadialWeightPowerLawIdentity.radialWeight_eq_powerLawProfile`
+- `RadialWeightPowerLawIdentity.kernel_eq_powerLaw`
+- `BergmanRadialWeight.radialWeight`
+- `BergmanRadialWeight.radius`
+- `BergmanRadialWeight.radialWeight_eq_powerLawProfile`
+- `GlobalBergmanPowerLaw`
+- `GlobalBergmanPowerLaw.exponent_ne_zero`
+- `GlobalBergmanPowerLaw.kernel_eq_powerLaw`
+- `CompleteGlobalModel`
+- `CompleteGlobalModel.completeSpace_holds`
+- `SimplyConnectedGlobalModel`
+- `SimplyConnectedGlobalModel.simplyConnectedSpace_holds`
+- `NormalizedBallModel`
+- `NormalizedBallModel.normalizedBallMap`
+- `NormalizedBallModel.normalizedBallInverse`
+- `NormalizedBallModel.normalizedBall_left_inv`
+- `NormalizedBallModel.normalizedBall_right_inv`
+- `NormalizedBallModel.normalizedBallMap_bijective`
+- `NormalizedBallModel.normalizedBallMap_continuous`
+- `NormalizedBallModel.normalizedBallInverse_continuous`
+- `GlobalComplete`
+- `GlobalComplete.model`
+- `GlobalComplete.completeSpace`
+- `GlobalSimplyConnected`
+- `GlobalSimplyConnected.model`
+- `GlobalSimplyConnected.simplyConnectedSpace`
+- `NormalizedDomainIsBall`
+- `NormalizedDomainIsBall.model`
+- `NormalizedDomainIsBall.normalizedBallMap`
+- `NormalizedDomainIsBall.normalizedBallInverse`
+- `NormalizedDomainIsBall.normalizedBall_left_inv`
+- `NormalizedDomainIsBall.normalizedBall_right_inv`
+- `NormalizedDomainIsBall.normalizedBallMap_bijective`
+- `NormalizedDomainIsBall.normalizedBallMap_continuous`
+- `NormalizedDomainIsBall.normalizedBallInverse_continuous`
+- `GlobalCH2TopologyData`
+- `GlobalCH2TopologyData.complete_holds`
+- `GlobalCH2TopologyData.completeSpace`
+- `GlobalCH2TopologyData.simplyConnected_holds`
+- `GlobalCH2TopologyData.simplyConnectedSpace`
+- `GlobalCH2TopologyData.normalizedDomainIsBall_holds`
+- `GlobalCH2TopologyData.normalizedBallMap`
+- `GlobalCH2TopologyData.normalizedBallInverse`
+- `GlobalCH2TopologyData.normalizedBall_left_inv`
+- `GlobalCH2TopologyData.normalizedBall_right_inv`
+- `GlobalCH2TopologyData.normalizedBallMap_bijective`
+- `GlobalCH2TopologyData.normalizedBallMap_continuous`
+- `GlobalCH2TopologyData.normalizedBallInverse_continuous`
+- `BergmanRadialWeight.toGlobalBergmanPowerLaw`
+- `BergmanPowerLawData.ofClosedFormBall`
+- `GlobalBergmanPowerLaw.ofClosedFormBall`
+- `FiniteCoefficientConvolution`
+- `FiniteCoefficientConvolution.convolutionSum`
+- `FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient`
+- `FiniteCoefficientConvolution.convolutionSum_ne_zero`
+- `ConvolutionSizeEstimate`
+- `ConvolutionSizeEstimate.holds`
+- `ConvolutionSizeEstimate.convolution_ne_zero_of_leading_ne_zero`
+- `TaylorPathExpansion`
+- `TaylorPathCompletionData`
+- `TaylorPathCompletionData.reconstructed_eq_base`
+- `TaylorPathCompletionData.kernel_eq_base_of_all_corrections_zero`
+- `TaylorPathExpansion.kernel_eq_base_of_all_corrections_zero`
+- `OrderJRadialCorrection`
+- `OrderJCoefficientCorrection`
+- `OrderJBoundaryTransfer`
+- `OrderJBoundaryTransfer.valuesSeparate`
+- `OrderJBoundaryTransfer.isNonRadial`
+- `OrderJCoefficientCorrection.changes_boundary_deformation`
+- `OrderJCoefficientCorrection.ofBoundaryTransfer`
+- `TaylorPathForcingData`
+- `TaylorPathBoundaryTransferData`
+- `TaylorPathBoundaryTransferData.toTaylorPathForcingData`
+- `TaylorPathBoundaryTransferData.orderJ_coefficient_correction`
+- `TaylorPathForcingData.orderJ_radial_correction_forces_orderJ_coefficient_correction`
+- `TaylorPathForcingData.convolution_size_estimate`
+- `TaylorPathInductionHypotheses`
+- `TaylorPathInductionHypotheses.boundaryDeformationConstant`
+- `TaylorPathInductionHypotheses.orderJCoefficientCorrection`
+- `TaylorPathInductionHypotheses.rejectsOrderJRadialCorrection`
+- `TaylorPathInductionHypotheses.correction_ne_zero_contradiction`
+- `TaylorPathInductionHypotheses.corrections_vanish`
+- `TaylorPathInductionHypotheses.correctionAt_eq_zero`
+- `TaylorPathInductionHypotheses.kernel_eq_basePowerLaw`
+- `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw`
+- `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw_powerLaw`
+- `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw_kernel_eq_powerLaw`
+- `global_radial_weight_rigidity`
+- `taylor_path_global_bergman_rigidity`

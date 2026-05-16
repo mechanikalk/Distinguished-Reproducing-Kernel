@@ -1,0 +1,647 @@
+import Drk.Papers.BoundaryScalarObstruction
+import Drk.Papers.GlobalBergmanRigidity
+import Drk.Papers.ScalarObstructionRigidity
+
+/-!
+# No Free Parameters: Basic Vocabulary
+
+This file starts the formal vocabulary for the fixed point law paper. The first
+goal is to make the dependency ladder precise, while postponing heavy analytic
+geometry to named hypotheses.
+-/
+
+namespace Drk
+namespace NoFreeParameters
+
+universe u v
+
+/-- The closure defect is scalar-only.  The ownership of this predicate is now
+the boundary scalar-obstruction companion paper. -/
+def ScalarOnlyObstruction (P : ReproductionProblem) : Prop :=
+  BoundaryScalarObstruction.PurelyScalarBoundaryObstruction.{u, v} P
+
+namespace ScalarOnlyObstruction
+
+variable {P : ReproductionProblem}
+
+/-- FPL scalar-only obstruction says every boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (h : ScalarOnlyObstruction.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  h R
+
+/-- FPL scalar-only obstruction rules out a non-radial boundary/contact
+residue. -/
+theorem noNonRadialBoundaryResidue
+    (h : ScalarOnlyObstruction.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness := by
+  intro hR
+  exact BoundaryScalarObstruction.nonradial_factor_spoils_pure_scalarity h R hR
+
+/-- Once boundary factorization is available, scalar-only obstruction forces
+every boundary deformation factor to be constant at the obstruction level. -/
+theorem deformationConstant_of_factorization
+    (h : ScalarOnlyObstruction.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P := by
+  intro L hL
+  exact BoundaryScalarObstruction.nonradial_factor_spoils_pure_scalarity h
+    (F.residueOf L) (F.residue_has_nonradial_witness L hL)
+
+/-- Scalar-only obstruction rejects a holomorphic nonconstant boundary
+deformation after boundary factorization. -/
+theorem rejectsHolomorphicNonconstantDeformation
+    (h : ScalarOnlyObstruction.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  (h.deformationConstant_of_factorization F) H.factor H.isNonRadial
+
+end ScalarOnlyObstruction
+
+/-- All normalization channels collapse to one channel. -/
+def SingleNormalizationChannel (P : ReproductionProblem) : Prop :=
+  ReproductionChannelUnique P
+
+namespace SingleNormalizationChannel
+
+variable {P : ReproductionProblem}
+
+/-- Extract the universal channel selection from single-channel normalization. -/
+noncomputable def selection (h : SingleNormalizationChannel P) :
+    ChannelSelection P :=
+  ReproductionChannelUnique.selection h
+
+/-- The selected reproduction channel. -/
+noncomputable def selectedChannel (h : SingleNormalizationChannel P) :
+    ReproductionChannel P :=
+  (h.selection).channel
+
+/-- Every reproduction channel agrees with the selected channel. -/
+theorem allChannels_eq_selected
+    (h : SingleNormalizationChannel P) (channel : ReproductionChannel P) :
+    channel = h.selectedChannel :=
+  ReproductionChannelUnique.allChannels_eq_selected h channel
+
+/-- The selected channel closes exactly back to the problem kernel. -/
+theorem selectedChannel_exact (h : SingleNormalizationChannel P) :
+    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
+  ReproductionChannelUnique.selectedChannel_exact h
+
+end SingleNormalizationChannel
+
+/-- Admissibility forces the local hyperbolic Bergman class.  This now imports
+the local perturbative and boundary selection content from the companion papers. -/
+def HyperbolicBergmanClass (P : ReproductionProblem) : Prop :=
+  BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P ∧
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P
+
+namespace HyperbolicBergmanClass
+
+variable {P : ReproductionProblem}
+
+/-- The boundary scalar-obstruction companion supplies the Bergman power-law
+class half of the FPL hyperbolic Bergman class. -/
+theorem boundaryPowerLaw
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  h.1
+
+/-- The boundary scalar-obstruction companion supplies a selected power-law
+model inside the FPL hyperbolic Bergman class. -/
+noncomputable def boundaryPowerLawModel
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  h.boundaryPowerLaw.model
+
+/-- The FPL hyperbolic Bergman class carries the boundary-selected kernel
+equality. -/
+theorem boundaryKernel_eq_powerLaw
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    P.Kernel = h.boundaryPowerLawModel.powerLaw.modelKernel :=
+  h.boundaryPowerLaw.kernel_eq_powerLaw
+
+/-- The selected boundary model has a standard contact residue. -/
+theorem boundaryContactResidue_standard
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    h.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+  h.boundaryPowerLaw.contactResidue_standard
+
+/-- The selected boundary class has constant boundary deformation factor at the
+obstruction level. -/
+theorem boundaryDeformationConstant
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  h.boundaryPowerLaw.deformationConstant
+
+/-- The selected boundary class rejects nonconstant holomorphic boundary
+deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (h : HyperbolicBergmanClass.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  h.boundaryDeformationConstant.rejectsHolomorphicBoundaryDeformation H
+
+/-- The scalar-obstruction companion supplies the local rigidity half of the FPL
+hyperbolic Bergman class. -/
+theorem localScalarRigidity
+    (h : HyperbolicBergmanClass.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  h.2
+
+/-- The selected local scalar-obstruction rigidity rejects constant first
+variation at the first nonzero mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (h : HyperbolicBergmanClass.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  h.localScalarRigidity.rejectsConstantFirstVariation perturbation
+
+end HyperbolicBergmanClass
+
+/-- Build the FPL hyperbolic Bergman class from the two companion-paper outputs
+that own its content. -/
+theorem hyperbolic_bergman_class_of_companions {P : ReproductionProblem}
+    (hBoundary :
+      BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    HyperbolicBergmanClass.{u, v} P :=
+  ⟨hBoundary, hLocal⟩
+
+/-- Data saying that the FPL curvature-forcing layer has selected the canonical
+complex-hyperbolic curvature normalization.
+
+The global Bergman power-law package is owned by the GBR companion paper; FPL
+adds the dimension-two and curvature-scale conclusions used by the final
+selection theorem. -/
+structure CurvatureNormalizationData (P : ReproductionProblem) where
+  globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
+  complexDimension : Nat
+  complexDimension_eq_two : complexDimension = 2
+  curvatureScale : ℝ
+  curvatureScale_eq : curvatureScale = (2 : ℝ) / 3
+  holomorphicSectionalCurvature : ℝ
+  holomorphicSectionalCurvature_eq_neg_one :
+    holomorphicSectionalCurvature = -1
+
+/-- The normalization fixes the canonical curvature scale. -/
+abbrev CurvatureNormalized (P : ReproductionProblem) : Type :=
+  CurvatureNormalizationData P
+
+namespace CurvatureNormalizationData
+
+variable {P : ReproductionProblem} (C : CurvatureNormalizationData P)
+
+/-- Curvature normalization includes the GBR-selected global Bergman power-law
+kernel. -/
+theorem kernel_eq_powerLaw :
+    P.Kernel = C.globalPowerLaw.powerLaw.modelKernel :=
+  C.globalPowerLaw.kernel_eq_powerLaw
+
+/-- Curvature normalization records the forced complex dimension. -/
+theorem complexDimension_forced : C.complexDimension = 2 :=
+  C.complexDimension_eq_two
+
+/-- Curvature normalization fixes the scale `2 / 3`. -/
+theorem curvatureScale_forced : C.curvatureScale = (2 : ℝ) / 3 :=
+  C.curvatureScale_eq
+
+/-- Curvature normalization fixes holomorphic sectional curvature `-1`. -/
+theorem holomorphicSectionalCurvature_forced :
+    C.holomorphicSectionalCurvature = -1 :=
+  C.holomorphicSectionalCurvature_eq_neg_one
+
+end CurvatureNormalizationData
+
+/-- Construct the canonical curvature normalization from the GBR global
+power-law package and the FPL dimension-forcing output. -/
+noncomputable def curvature_normalization_of_global_powerLaw {P : ReproductionProblem}
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P where
+  globalPowerLaw := globalPowerLaw
+  complexDimension := complexDimension
+  complexDimension_eq_two := dimension_eq_two
+  curvatureScale := (2 : ℝ) / 3
+  curvatureScale_eq := rfl
+  holomorphicSectionalCurvature := -1
+  holomorphicSectionalCurvature_eq_neg_one := rfl
+
+/-- Data for the global complex-hyperbolic identification stage.
+
+The global power-law kernel and the global topology/domain package are imported
+from the GBR companion layer; FPL adds the local hyperbolic Bergman class and
+the curvature normalization selected by the theorem ladder. -/
+structure GlobalCH2IdentificationData (P : ReproductionProblem) where
+  curvature : CurvatureNormalizationData P
+  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
+  globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
+
+/-- The local/global model has been identified globally as complex hyperbolic. -/
+abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type :=
+  GlobalCH2IdentificationData.{u, v} P
+
+namespace GlobalCH2IdentificationData
+
+variable {P : ReproductionProblem} (G : GlobalCH2IdentificationData.{u, v} P)
+
+/-- Global identification retains the GBR-selected global Bergman power-law
+kernel. -/
+def globalPowerLaw :
+    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
+  CurvatureNormalizationData.globalPowerLaw G.curvature
+
+/-- Global identification retains the kernel equality to the global power-law
+model. -/
+theorem kernel_eq_powerLaw :
+    P.Kernel = G.curvature.globalPowerLaw.powerLaw.modelKernel :=
+  G.curvature.kernel_eq_powerLaw
+
+/-- Global `CH²` identification retains the forced complex dimension. -/
+theorem complexDimension_forced :
+    G.curvature.complexDimension = 2 :=
+  G.curvature.complexDimension_forced
+
+/-- Global `CH²` identification retains the forced curvature scale. -/
+theorem curvatureScale_forced :
+    G.curvature.curvatureScale = (2 : ℝ) / 3 :=
+  G.curvature.curvatureScale_forced
+
+/-- Global `CH²` identification retains the forced holomorphic sectional
+curvature. -/
+theorem holomorphicSectionalCurvature_forced :
+    G.curvature.holomorphicSectionalCurvature = -1 :=
+  G.curvature.holomorphicSectionalCurvature_forced
+
+/-- FPL 12.1: the globally identified model is complete. -/
+theorem complete : G.globalTopology.complete :=
+  G.globalTopology.complete_holds
+
+/-- FPL 12.1, mathlib-class form: the globally identified model is complete in
+the uniform structure supplied by GBR. -/
+theorem completeSpace :
+    @CompleteSpace P.Point G.globalTopology.completeModel.pointUniformity :=
+  G.globalTopology.completeSpace
+
+/-- FPL 12.3: the globally identified model is simply connected. -/
+theorem simplyConnected : G.globalTopology.simplyConnected :=
+  G.globalTopology.simplyConnected_holds
+
+/-- FPL 12.3, mathlib-class form: the globally identified model is simply
+connected in the topology supplied by GBR. -/
+theorem simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point
+      G.globalTopology.simplyConnectedModel.pointTopology :=
+  G.globalTopology.simplyConnectedSpace
+
+/-- FPL 12.2: the normalized global domain is the unit ball. -/
+theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
+  G.globalTopology.normalizedDomainIsBall_holds
+
+/-- FPL 12.2, concrete-map form: the normalized global ball coordinate map. -/
+noncomputable def normalizedBallMap : P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+  G.globalTopology.normalizedBallMap
+
+/-- FPL 12.2, concrete-map form: the inverse normalized global ball coordinate
+map. -/
+noncomputable def normalizedBallInverse
+    (G : GlobalCH2IdentificationData.{u, v} P) :
+    Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+  GlobalBergmanRigidity.GlobalCH2TopologyData.normalizedBallInverse
+    G.globalTopology
+
+/-- FPL 12.2, concrete-map form: the normalized ball coordinate map has the
+recorded inverse on the left. -/
+theorem normalizedBall_left_inv :
+    Function.LeftInverse (GlobalCH2IdentificationData.normalizedBallInverse G)
+      (GlobalCH2IdentificationData.normalizedBallMap G) :=
+  G.globalTopology.normalizedBall_left_inv
+
+/-- FPL 12.2, concrete-map form: the normalized ball coordinate map has the
+recorded inverse on the right. -/
+theorem normalizedBall_right_inv :
+    Function.RightInverse (GlobalCH2IdentificationData.normalizedBallInverse G)
+      (GlobalCH2IdentificationData.normalizedBallMap G) :=
+  G.globalTopology.normalizedBall_right_inv
+
+/-- FPL 12.2, concrete-map form: the normalized ball coordinate map is bijective. -/
+theorem normalizedBallMap_bijective :
+    Function.Bijective G.normalizedBallMap :=
+  G.globalTopology.normalizedBallMap_bijective
+
+/-- FPL 12.2, concrete-map form: the normalized ball coordinate map is
+continuous. -/
+theorem normalizedBallMap_continuous :
+    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+      G.globalTopology.normalizedBallModel.pointTopology inferInstance
+      G.normalizedBallMap :=
+  G.globalTopology.normalizedBallMap_continuous
+
+/-- FPL 12.2, concrete-map form: the inverse normalized ball coordinate map is
+continuous. -/
+theorem normalizedBallInverse_continuous :
+    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+      inferInstance G.globalTopology.normalizedBallModel.pointTopology
+      (GlobalCH2IdentificationData.normalizedBallInverse G) :=
+  G.globalTopology.normalizedBallInverse_continuous
+
+end GlobalCH2IdentificationData
+
+/-- Data saying that the global complex-hyperbolic model has the canonical FPL
+normalization. -/
+structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
+  globalIdentification : GlobalCH2IdentificationData.{u, v} P
+  canonicalKernel_eq_powerLaw :
+    P.Kernel = globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel
+  curvatureScale_eq :
+    globalIdentification.curvature.curvatureScale = (2 : ℝ) / 3
+  holomorphicSectionalCurvature_eq_neg_one :
+    globalIdentification.curvature.holomorphicSectionalCurvature = -1
+
+/-- Build the global complex-hyperbolic identification from the curvature
+normalization, the local hyperbolic Bergman class, and the global topology/domain
+inputs. -/
+def global_ch2_identification {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    GloballyIdentifiedCH2.{u, v} P where
+  curvature := curvature
+  hyperbolicBergman := hyperbolicBergman
+  globalTopology := globalTopology
+
+/-- Rigidity fixes canonical complex hyperbolic geometry. -/
+abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
+  CanonicalCH2NormalizationData.{u, v} P
+
+namespace CanonicalCH2NormalizationData
+
+variable {P : ReproductionProblem} (C : CanonicalCH2NormalizationData.{u, v} P)
+
+/-- The real dimension associated to the canonical complex-hyperbolic model. -/
+def realDimension : Nat :=
+  2 * C.globalIdentification.curvature.complexDimension
+
+/-- The canonical model keeps the global power-law kernel equality. -/
+theorem kernel_eq_powerLaw :
+    P.Kernel =
+      C.globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel :=
+  C.canonicalKernel_eq_powerLaw
+
+/-- The canonical model has the forced complex dimension. -/
+theorem complexDimension_forced :
+    C.globalIdentification.curvature.complexDimension = 2 :=
+  C.globalIdentification.complexDimension_forced
+
+/-- The canonical model has the forced curvature scale. -/
+theorem curvatureScale_forced :
+    C.globalIdentification.curvature.curvatureScale = (2 : ℝ) / 3 :=
+  C.curvatureScale_eq
+
+/-- The canonical model has holomorphic sectional curvature `-1`. -/
+theorem holomorphicSectionalCurvature_forced :
+    C.globalIdentification.curvature.holomorphicSectionalCurvature = -1 :=
+  C.holomorphicSectionalCurvature_eq_neg_one
+
+/-- The canonical model is complete in the global topology package supplied by
+GBR. -/
+theorem completeSpace :
+    @CompleteSpace P.Point
+      C.globalIdentification.globalTopology.completeModel.pointUniformity :=
+  C.globalIdentification.completeSpace
+
+/-- The canonical model is simply connected in the global topology package
+supplied by GBR. -/
+theorem simplyConnectedSpace :
+    @SimplyConnectedSpace P.Point
+      C.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
+  C.globalIdentification.simplyConnectedSpace
+
+/-- The canonical normalized ball coordinate map. -/
+noncomputable def normalizedBallMap
+    (C : CanonicalCH2NormalizationData.{u, v} P) :
+    P.Point -> Upstream.ComplexOpenUnitBall 2 :=
+  C.globalIdentification.normalizedBallMap
+
+/-- The inverse canonical normalized ball coordinate map. -/
+noncomputable def normalizedBallInverse
+    (C : CanonicalCH2NormalizationData.{u, v} P) :
+    Upstream.ComplexOpenUnitBall 2 -> P.Point :=
+  GlobalCH2IdentificationData.normalizedBallInverse C.globalIdentification
+
+/-- The canonical normalized ball coordinate map has the recorded inverse on the
+left. -/
+theorem normalizedBall_left_inv :
+    Function.LeftInverse
+      (CanonicalCH2NormalizationData.normalizedBallInverse C)
+      (CanonicalCH2NormalizationData.normalizedBallMap C) :=
+  C.globalIdentification.normalizedBall_left_inv
+
+/-- The canonical normalized ball coordinate map has the recorded inverse on the
+right. -/
+theorem normalizedBall_right_inv :
+    Function.RightInverse
+      (CanonicalCH2NormalizationData.normalizedBallInverse C)
+      (CanonicalCH2NormalizationData.normalizedBallMap C) :=
+  C.globalIdentification.normalizedBall_right_inv
+
+/-- The canonical normalized ball coordinate map is bijective. -/
+theorem normalizedBallMap_bijective :
+    Function.Bijective (CanonicalCH2NormalizationData.normalizedBallMap C) :=
+  C.globalIdentification.normalizedBallMap_bijective
+
+/-- The canonical normalized ball coordinate map is continuous. -/
+theorem normalizedBallMap_continuous :
+    @Continuous P.Point (Upstream.ComplexOpenUnitBall 2)
+      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance (CanonicalCH2NormalizationData.normalizedBallMap C) :=
+  C.globalIdentification.normalizedBallMap_continuous
+
+/-- The inverse canonical normalized ball coordinate map is continuous. -/
+theorem normalizedBallInverse_continuous :
+    @Continuous (Upstream.ComplexOpenUnitBall 2) P.Point
+      inferInstance
+      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      (CanonicalCH2NormalizationData.normalizedBallInverse C) :=
+  C.globalIdentification.normalizedBallInverse_continuous
+
+/-- FPL 13.2: the canonical complex-hyperbolic model has four real dimensions. -/
+theorem realDimension_eq_four : C.realDimension = 4 := by
+  unfold realDimension
+  rw [C.globalIdentification.curvature.complexDimension_eq_two]
+
+end CanonicalCH2NormalizationData
+
+/-- The global complex-hyperbolic identification carries the canonical
+normalization data. -/
+def canonical_ch2_normalization {P : ReproductionProblem}
+    (globalIdentification : GloballyIdentifiedCH2.{u, v} P) :
+    CanonicallyNormalizedCH2.{u, v} P where
+  globalIdentification := globalIdentification
+  canonicalKernel_eq_powerLaw := globalIdentification.kernel_eq_powerLaw
+  curvatureScale_eq := globalIdentification.curvature.curvatureScale_eq
+  holomorphicSectionalCurvature_eq_neg_one :=
+    globalIdentification.curvature.holomorphicSectionalCurvature_eq_neg_one
+
+/-- The package of theorem-ladder hypotheses consumed by the final selection
+composition. -/
+structure SelectionHypotheses (P : ReproductionProblem) : Prop where
+  nonProjectiveExact : NonProjectiveExact P
+  scalarOnly : ScalarOnlyObstruction.{u, v} P
+  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
+
+namespace SelectionHypotheses
+
+variable {P : ReproductionProblem}
+
+/-- Selection hypotheses include the primitive exact fixed-point law. -/
+theorem exactFixedPoint
+    (h : SelectionHypotheses.{u, v} P) : ExactFixedPoint P :=
+  h.nonProjectiveExact.exactFixedPoint
+
+/-- Selection hypotheses preserve the maintained kernel component. -/
+theorem closure_kernel_component_eq
+    (h : SelectionHypotheses.{u, v} P) :
+    P.Closure P.Kernel = P.Kernel :=
+  h.nonProjectiveExact.closure_kernel_component_eq
+
+/-- Selection hypotheses retain the primitive state-transform form
+`T_K(Σ) = (K, Σ')`. -/
+theorem stateClosure_inputState_eq_kernel_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) :=
+  h.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState
+
+/-- Selection hypotheses retain the full exact-closure pair output `(K, Σ')`. -/
+theorem closureOutput_eq_kernel_closedState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P, S.closureOutput = (P.Kernel, S.closedState) :=
+  h.nonProjectiveExact.closure_output_eq_kernel_closedState
+
+/-- Selection hypotheses start from an input state containing the
+maintained-kernel part. -/
+theorem kernelMemInputState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelPart ∈ S.inputState :=
+  h.nonProjectiveExact.kernel_mem_inputState
+
+/-- Selection hypotheses keep the maintained kernel as a proper substate of the
+closed state. -/
+theorem kernelProperSubstate
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
+  h.nonProjectiveExact.kernel_properSubstate
+
+/-- Selection hypotheses do not identify the maintained kernel with the whole
+closed state. -/
+theorem kernelDoesNotExhaustClosedState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ≠ S.closedState :=
+  h.nonProjectiveExact.kernel_does_not_exhaust_closedState
+
+/-- Selection hypotheses contain a concrete closed-state witness outside the
+maintained-kernel substate. -/
+theorem closedStateHasExtraState
+    (h : SelectionHypotheses.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  h.nonProjectiveExact.closedState_has_extra_state
+
+/-- Selection hypotheses exclude nontrivial projective scalar closure. -/
+theorem not_projectivelyClosed
+    (h : SelectionHypotheses.{u, v} P) : ¬ ProjectivelyClosed P :=
+  h.nonProjectiveExact.not_projectivelyClosed
+
+/-- Selection hypotheses include the scalar-only boundary obstruction. -/
+theorem scalarOnlyObstruction
+    (h : SelectionHypotheses.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P :=
+  h.scalarOnly
+
+/-- Selection hypotheses say every boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (h : SelectionHypotheses.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  h.scalarOnly.boundaryResidue_scalar R
+
+/-- Selection hypotheses rule out non-radial boundary/contact residue
+witnesses. -/
+theorem noNonRadialBoundaryResidue
+    (h : SelectionHypotheses.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness :=
+  h.scalarOnly.noNonRadialBoundaryResidue R
+
+/-- Selection hypotheses force boundary deformation factors to be constant once
+the boundary factorization data is available. -/
+theorem deformationConstant_of_factorization
+    (h : SelectionHypotheses.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  h.scalarOnly.deformationConstant_of_factorization F
+
+/-- Selection hypotheses reject a holomorphic nonconstant boundary deformation
+once boundary factorization is available. -/
+theorem rejectsHolomorphicNonconstantDeformation
+    (h : SelectionHypotheses.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  h.scalarOnly.rejectsHolomorphicNonconstantDeformation F H
+
+/-- Selection hypotheses include the boundary power-law companion output. -/
+theorem boundaryPowerLaw
+    (h : SelectionHypotheses.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
+  h.hyperbolicBergman.boundaryPowerLaw
+
+/-- Selection hypotheses expose the selected boundary power-law model. -/
+noncomputable def boundaryPowerLawModel
+    (h : SelectionHypotheses.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
+  h.hyperbolicBergman.boundaryPowerLawModel
+
+/-- Selection hypotheses expose the boundary-selected kernel equality. -/
+theorem boundaryKernel_eq_powerLaw
+    (h : SelectionHypotheses.{u, v} P) :
+    P.Kernel = h.boundaryPowerLawModel.powerLaw.modelKernel :=
+  h.hyperbolicBergman.boundaryKernel_eq_powerLaw
+
+/-- Selection hypotheses include boundary deformation constancy from the BSO
+companion output. -/
+theorem boundaryDeformationConstant
+    (h : SelectionHypotheses.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  h.hyperbolicBergman.boundaryDeformationConstant
+
+/-- Selection hypotheses reject holomorphic nonconstant boundary deformations. -/
+theorem rejectsHolomorphicBoundaryDeformation
+    (h : SelectionHypotheses.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  h.hyperbolicBergman.rejectsHolomorphicBoundaryDeformation H
+
+/-- Selection hypotheses include the scalar-obstruction local rigidity output. -/
+theorem localScalarRigidity
+    (h : SelectionHypotheses.{u, v} P) :
+    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
+  h.hyperbolicBergman.localScalarRigidity
+
+/-- Selection hypotheses reject constant first variation at the first nonzero
+mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariation
+    (h : SelectionHypotheses.{u, v} P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  h.hyperbolicBergman.rejectsConstantFirstVariation perturbation
+
+end SelectionHypotheses
+
+end NoFreeParameters
+end Drk

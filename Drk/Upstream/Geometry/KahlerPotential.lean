@@ -1,0 +1,252 @@
+import Drk.Upstream.Geometry.BergmanKernel
+
+/-!
+# Kähler Potentials
+
+This file introduces a lightweight upstream-candidate wrapper for Kähler
+potentials. The differential-geometric metric construction is intentionally left
+for a later layer; this file records the reusable bridge from Bergman kernels to
+their logarithmic potentials.
+-/
+
+namespace Drk
+namespace Upstream
+
+universe u
+
+/-- A Kähler potential on a space `Ω`, represented at this stage as a real-valued function. -/
+structure KahlerPotential (Ω : Type u) where
+  toFun : Ω -> ℝ
+
+instance {Ω : Type u} : CoeFun (KahlerPotential Ω) (fun _ => Ω -> ℝ) where
+  coe φ := φ.toFun
+
+namespace KahlerPotential
+
+@[ext]
+theorem ext {Ω : Type u} {φ ψ : KahlerPotential Ω} (h : ∀ z, φ z = ψ z) : φ = ψ := by
+  cases φ
+  cases ψ
+  congr
+  funext z
+  exact h z
+
+/-- The zero Kähler potential. -/
+protected def zero {Ω : Type u} : KahlerPotential Ω where
+  toFun _ := 0
+
+instance {Ω : Type u} : Zero (KahlerPotential Ω) where
+  zero := KahlerPotential.zero
+
+@[simp]
+theorem zero_apply {Ω : Type u} (z : Ω) :
+    (0 : KahlerPotential Ω) z = 0 :=
+  rfl
+
+/-- A Kähler potential normalized to vanish at a distinguished point. -/
+def NormalizedAt {Ω : Type u} (φ : KahlerPotential Ω) (basePoint : Ω) : Prop :=
+  φ basePoint = 0
+
+theorem zero_normalizedAt {Ω : Type u} (basePoint : Ω) :
+    (0 : KahlerPotential Ω).NormalizedAt basePoint :=
+  rfl
+
+/-- Add a real constant to a Kähler potential. Kähler metrics are usually insensitive to this
+operation; the metric-level statement belongs in a later differential-geometric layer. -/
+def addConst {Ω : Type u} (φ : KahlerPotential Ω) (c : ℝ) : KahlerPotential Ω where
+  toFun z := φ z + c
+
+@[simp]
+theorem addConst_apply {Ω : Type u} (φ : KahlerPotential Ω) (c : ℝ) (z : Ω) :
+    φ.addConst c z = φ z + c :=
+  rfl
+
+theorem addConst_normalized_value {Ω : Type u} {φ : KahlerPotential Ω} {basePoint : Ω}
+    (h : φ.NormalizedAt basePoint) (c : ℝ) :
+    φ.addConst c basePoint = c := by
+  simp [addConst, NormalizedAt] at h ⊢
+  exact h
+
+/-- Pull back a Kähler potential along a function. -/
+def pullback {Ω Ω' : Type u} (φ : KahlerPotential Ω) (f : Ω' -> Ω) :
+    KahlerPotential Ω' where
+  toFun z := φ (f z)
+
+@[simp]
+theorem pullback_apply {Ω Ω' : Type u} (φ : KahlerPotential Ω) (f : Ω' -> Ω) (z : Ω') :
+    φ.pullback f z = φ (f z) :=
+  rfl
+
+theorem pullback_normalizedAt {Ω Ω' : Type u} {φ : KahlerPotential Ω}
+    {f : Ω' -> Ω} {basePoint : Ω'} (h : φ.NormalizedAt (f basePoint)) :
+    (φ.pullback f).NormalizedAt basePoint :=
+  h
+
+/-- The Kähler potential induced by a Bergman kernel: `z ↦ log K(z,z)`. -/
+noncomputable def fromBergmanKernel {Ω : Type u} (K : BergmanKernel Ω) : KahlerPotential Ω where
+  toFun := K.potential
+
+@[simp]
+theorem fromBergmanKernel_apply {Ω : Type u} (K : BergmanKernel Ω) (z : Ω) :
+    fromBergmanKernel K z = K.potential z :=
+  rfl
+
+theorem fromBergmanKernel_normalizedAt {Ω : Type u} {K : BergmanKernel Ω} {basePoint : Ω}
+    (h : K.NormalizedAt basePoint) :
+    (fromBergmanKernel K).NormalizedAt basePoint := by
+  exact BergmanKernel.potential_eq_zero_of_normalizedAt h
+
+@[simp]
+theorem fromBergmanKernel_one {Ω : Type u} :
+    fromBergmanKernel (1 : BergmanKernel Ω) = 0 := by
+  ext z
+  exact BergmanKernel.one_potential z
+
+theorem fromBergmanKernel_pullback {Ω Ω' : Type u} (K : BergmanKernel Ω) (f : Ω' -> Ω)
+    (hdiag : (K.toHermitianKernel.pullback f).HasStrictlyPositiveDiagonal) :
+    fromBergmanKernel (K.pullback f hdiag) = (fromBergmanKernel K).pullback f := by
+  ext z
+  rfl
+
+/-- Two Kähler potentials differing by an additive constant. This is the function-level
+equivalence relation that later metric constructions should quotient by or prove invariant under. -/
+def DiffersByConstant {Ω : Type u} (φ ψ : KahlerPotential Ω) : Prop :=
+  ∃ c : ℝ, ∀ z, ψ z = φ z + c
+
+theorem differsByConstant_refl {Ω : Type u} (φ : KahlerPotential Ω) :
+    φ.DiffersByConstant φ := by
+  refine ⟨0, ?_⟩
+  intro z
+  simp
+
+/-- Differing by a constant is symmetric. -/
+theorem differsByConstant_symm {Ω : Type u} {φ ψ : KahlerPotential Ω}
+    (h : φ.DiffersByConstant ψ) : ψ.DiffersByConstant φ := by
+  rcases h with ⟨c, hc⟩
+  refine ⟨-c, ?_⟩
+  intro z
+  have hz := hc z
+  linarith
+
+/-- Differing by a constant is transitive. -/
+theorem differsByConstant_trans {Ω : Type u} {φ ψ χ : KahlerPotential Ω}
+    (hφψ : φ.DiffersByConstant ψ) (hψχ : ψ.DiffersByConstant χ) :
+    φ.DiffersByConstant χ := by
+  rcases hφψ with ⟨c, hc⟩
+  rcases hψχ with ⟨d, hd⟩
+  refine ⟨c + d, ?_⟩
+  intro z
+  rw [hd z, hc z]
+  ring
+
+/-- Adding a constant produces a potential differing by a constant. -/
+theorem differsByConstant_addConst {Ω : Type u} (φ : KahlerPotential Ω) (c : ℝ) :
+    φ.DiffersByConstant (φ.addConst c) := by
+  refine ⟨c, ?_⟩
+  intro z
+  rfl
+
+/-- Pullback preserves the relation of differing by a constant. -/
+theorem differsByConstant_pullback {Ω Ω' : Type u}
+    {φ ψ : KahlerPotential Ω} (h : φ.DiffersByConstant ψ)
+    (f : Ω' -> Ω) :
+    (φ.pullback f).DiffersByConstant (ψ.pullback f) := by
+  rcases h with ⟨c, hc⟩
+  refine ⟨c, ?_⟩
+  intro z
+  exact hc (f z)
+
+/-- A lightweight metric-tensor carrier on a space `Ω`.
+
+The tangent fibers are kept abstract until a manifold model is selected. This is
+enough to make induced-metric hypotheses carry actual metric data rather than a
+vacuous proposition. -/
+structure MetricTensorData (Ω : Type u) where
+  Tangent : Ω -> Type u
+  metric : ∀ z, Tangent z -> Tangent z -> ℝ
+  symmetric : ∀ z v w, metric z v w = metric z w v
+
+namespace MetricTensorData
+
+variable {Ω : Type u} (g : MetricTensorData Ω)
+
+/-- The tangent fiber used by a lightweight metric tensor. -/
+def tangent (z : Ω) : Type u :=
+  g.Tangent z
+
+/-- Evaluate the metric tensor at a point. -/
+def eval {z : Ω} (v w : g.tangent z) : ℝ :=
+  g.metric z v w
+
+/-- The lightweight metric tensor is symmetric in its two tangent arguments. -/
+theorem eval_comm {z : Ω} (v w : g.tangent z) :
+    g.eval v w = g.eval w v :=
+  g.symmetric z v w
+
+end MetricTensorData
+
+/-- Data witnessing that a Kähler potential has an induced metric-level object.
+
+This deliberately avoids choosing the eventual mathlib manifold/Hessian API, but
+it is not vacuous: a caller must provide a concrete metric-tensor carrier. -/
+structure InducedMetricData {Ω : Type u} (_φ : KahlerPotential Ω) where
+  metricTensor : MetricTensorData Ω
+
+namespace InducedMetricData
+
+variable {Ω : Type u} {φ : KahlerPotential Ω} (M : InducedMetricData φ)
+
+/-- The tangent fiber supplied by induced-metric data. -/
+def tangent (z : Ω) : Type u :=
+  M.metricTensor.tangent z
+
+/-- The metric value supplied by induced-metric data. -/
+def metricAt {z : Ω} (v w : M.tangent z) : ℝ :=
+  M.metricTensor.eval v w
+
+/-- The induced metric data includes symmetry of the metric form. -/
+theorem metricAt_comm {z : Ω} (v w : M.tangent z) :
+    M.metricAt v w = M.metricAt w v :=
+  M.metricTensor.eval_comm v w
+
+end InducedMetricData
+
+/-- A Kähler potential induces a metric when it carries metric-level witness
+data. -/
+def InducesMetric {Ω : Type u} (φ : KahlerPotential Ω) : Prop :=
+  Nonempty (InducedMetricData φ)
+
+namespace InducedMetricData
+
+variable {Ω : Type u} {φ : KahlerPotential Ω}
+
+/-- Promote concrete induced-metric data to the proposition-level wrapper. -/
+theorem toInducesMetric (M : InducedMetricData φ) : φ.InducesMetric :=
+  ⟨M⟩
+
+end InducedMetricData
+
+namespace InducesMetric
+
+variable {Ω : Type u} {φ : KahlerPotential Ω}
+
+/-- Extract induced-metric data from the proposition wrapper. -/
+noncomputable def data (h : φ.InducesMetric) : InducedMetricData φ :=
+  Classical.choice h
+
+/-- The metric tensor attached to an induced-metric witness. -/
+noncomputable def metricTensor (h : φ.InducesMetric) : MetricTensorData Ω :=
+  h.data.metricTensor
+
+/-- The induced-metric witness supplies symmetric metric values. -/
+theorem metricTensor_symmetric (h : φ.InducesMetric) (z : Ω)
+    (v w : (h.metricTensor).tangent z) :
+    (h.metricTensor).eval v w = (h.metricTensor).eval w v :=
+  (h.metricTensor).eval_comm v w
+
+end InducesMetric
+
+end KahlerPotential
+
+end Upstream
+end Drk

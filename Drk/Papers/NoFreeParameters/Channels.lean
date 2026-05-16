@@ -1,0 +1,292 @@
+import Drk.Papers.NoFreeParameters.Dimension
+import Drk.Upstream.Analysis.Complex.UnitBall
+
+/-!
+# No Free Parameters: Reproduction Channels
+
+This file starts the formalization of the paper's channel/absorption layer.
+The main result here is the formal shape of Theorem 8.6: single-channel
+exterior absorption produces the exact absorption package consumed by the
+dimension-forcing theorem.
+-/
+
+namespace Drk
+namespace NoFreeParameters
+
+open Upstream
+
+universe u v
+
+/-- Theorem 8.2: reproduction-channel uniqueness collapses the normalization
+data to a single channel. -/
+theorem reproduction_channel_uniqueness {P : ReproductionProblem}
+    (h : ReproductionChannelUnique P) : SingleNormalizationChannel P :=
+  h
+
+/-- Section absorber data, before its numerical output is packaged as a section
+absorption form. -/
+structure SectionAbsorber (P : ReproductionProblem) where
+  channel : ReproductionChannel P
+  boundaryContactDegree : Nat
+  exteriorRank : Nat
+
+/-- A section absorption form records the numerical data that the exterior
+absorption argument extracts from a reproduction problem.
+
+It now carries the reproduction geometry, selected channel, and absorber data,
+while retaining the numerical fields consumed by the dimension-forcing layer.
+-/
+structure SectionAbsorptionForm (P : ReproductionProblem) where
+  geometry : ReproductionGeometry P
+  channel : ReproductionChannel P
+  absorber : SectionAbsorber P
+  absorber_channel_eq : absorber.channel = channel
+  complexDimension : Nat
+  boundaryContactDegree : Nat
+  boundaryContactDegree_eq_absorber : boundaryContactDegree = absorber.boundaryContactDegree
+
+namespace SectionAbsorptionForm
+
+variable {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+
+/-- The complex ball model associated to the absorption form's dimension. -/
+abbrev BallModel :=
+  ComplexOpenUnitBall A.complexDimension
+
+/-- The boundary sphere model associated to the absorption form's dimension. -/
+abbrev BoundaryModel :=
+  ComplexUnitSphere A.complexDimension
+
+/-- Compatibility between the boundary contact degree and the complex dimension. -/
+def BoundaryContactCompatible {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
+  A.complexDimension - 1 = A.boundaryContactDegree
+
+/-- Rank-one exterior nilpotence collapses the boundary contact degree to one. -/
+def RankOneExteriorNilpotent {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
+  A.boundaryContactDegree = 1
+
+/-- The absorber uses the selected section-absorption channel. -/
+theorem absorberChannel_eq_channel :
+    A.absorber.channel = A.channel :=
+  A.absorber_channel_eq
+
+/-- The boundary contact degree is the absorber's boundary contact degree. -/
+theorem boundaryContactDegree_eq_absorberDegree :
+    A.boundaryContactDegree = A.absorber.boundaryContactDegree :=
+  A.boundaryContactDegree_eq_absorber
+
+end SectionAbsorptionForm
+
+/-- Exterior rank data attached to a section absorption form.
+
+The paper's rank-one exterior argument identifies the boundary contact degree
+with the exterior rank and then proves that this rank is one.
+-/
+structure RankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionForm P) where
+  exteriorRank : Nat
+  boundaryContactDegree_eq_exteriorRank : A.boundaryContactDegree = exteriorRank
+  exteriorRank_eq_absorber : exteriorRank = A.absorber.exteriorRank
+  exteriorRank_eq_one : exteriorRank = 1
+
+/-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
+theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProblem}
+    {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
+    A.absorber.exteriorRank = 1 :=
+  h.exteriorRank_eq_absorber ▸ h.exteriorRank_eq_one
+
+/-- Rank-one exterior data identifies the boundary contact degree as one. -/
+theorem RankOneExteriorData.boundaryContactDegree_eq_one {P : ReproductionProblem}
+    {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
+    A.boundaryContactDegree = 1 :=
+  h.boundaryContactDegree_eq_exteriorRank.trans h.exteriorRank_eq_one
+
+/-- Theorem 8.5: rank-one exterior data implies exterior nilpotence. -/
+theorem rank_one_exterior_nilpotence {P : ReproductionProblem}
+    {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
+    A.RankOneExteriorNilpotent :=
+  h.boundaryContactDegree_eq_one
+
+/-- The section-absorption package produced by the FPL exterior argument.
+
+This is the theorem-ready form of the Section 8.4-8.6 data: a section
+absorption form, the contact-degree compatibility with dimension, and the
+rank-one exterior data that collapses the boundary contact degree.
+-/
+structure ExteriorAbsorptionData (P : ReproductionProblem) where
+  form : SectionAbsorptionForm P
+  contactCompatible : form.BoundaryContactCompatible
+  rankOneExterior : RankOneExteriorData form
+
+namespace ExteriorAbsorptionData
+
+variable {P : ReproductionProblem} (D : ExteriorAbsorptionData P)
+
+/-- The packaged exterior data supplies rank-one exterior nilpotence. -/
+theorem rankOneExteriorNilpotent :
+    D.form.RankOneExteriorNilpotent :=
+  rank_one_exterior_nilpotence D.rankOneExterior
+
+/-- The packaged exterior data supplies the contact-degree compatibility
+relation. -/
+theorem contactCompatible_holds :
+    D.form.complexDimension - 1 = D.form.boundaryContactDegree :=
+  D.contactCompatible
+
+/-- The packaged exterior data supplies the numerical absorption relation
+`n - 1 = 1`. -/
+theorem boundaryContactDegree_eq_one :
+    D.form.complexDimension - 1 = 1 :=
+  D.contactCompatible.trans D.rankOneExteriorNilpotent
+
+/-- The packaged exterior data uses the absorber's own exterior rank, and that
+rank is one. -/
+theorem absorber_exteriorRank_eq_one :
+    D.form.absorber.exteriorRank = 1 :=
+  D.rankOneExterior.absorber_exteriorRank_eq_one
+
+/-- The packaged exterior absorption data supplies the abstract output consumed
+by the arithmetic dimension-forcing theorem. -/
+def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption where
+  complexDimension := D.form.complexDimension
+  boundaryContactDegree_eq_one := D.boundaryContactDegree_eq_one
+
+/-- The single-channel absorption package keeps the exterior form's complex
+dimension. -/
+theorem toSingleChannelExteriorAbsorption_complexDimension :
+    D.toSingleChannelExteriorAbsorption.complexDimension = D.form.complexDimension :=
+  rfl
+
+/-- The single-channel absorption package keeps the exterior form's numerical
+absorption relation. -/
+theorem toSingleChannelExteriorAbsorption_boundaryContactDegree_eq_one :
+    D.toSingleChannelExteriorAbsorption.complexDimension - 1 = 1 :=
+  D.toSingleChannelExteriorAbsorption.boundaryContactDegree_eq_one
+
+/-- Packaged exterior absorption data already forces complex dimension two. -/
+theorem complexDimension_eq_two :
+    D.form.complexDimension = 2 :=
+  dimension_forcing D.toSingleChannelExteriorAbsorption
+
+end ExteriorAbsorptionData
+
+/-- A compatibility theorem interface bundling the analytic/geometric inputs for
+Theorem 8.6.
+
+The data-first interface is `ExteriorAbsorptionData`; this wrapper keeps the
+older theorem shape while exposing the same selected-channel, contact, rank-one,
+and dimension-forcing accessors. -/
+structure ExteriorAbsorptionHypotheses (P : ReproductionProblem)
+    (A : SectionAbsorptionForm P) where
+  singleChannel : SingleNormalizationChannel P
+  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
+  contactCompatible : A.BoundaryContactCompatible
+  rankOneExterior : RankOneExteriorData A
+
+namespace ExteriorAbsorptionHypotheses
+
+variable {P : ReproductionProblem} {A : SectionAbsorptionForm P}
+
+/-- Repackage the compatibility Section 8.6 hypotheses as theorem-ready exterior
+absorption data. -/
+def toExteriorAbsorptionData
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    ExteriorAbsorptionData P where
+  form := A
+  contactCompatible := h.contactCompatible
+  rankOneExterior := h.rankOneExterior
+
+/-- The compatibility interface uses the same section absorption form. -/
+theorem toExteriorAbsorptionData_form
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    h.toExteriorAbsorptionData.form = A :=
+  rfl
+
+/-- The compatibility interface carries the contact-degree compatibility
+relation. -/
+theorem contactCompatible_holds
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    A.complexDimension - 1 = A.boundaryContactDegree :=
+  h.contactCompatible
+
+/-- The compatibility interface supplies rank-one exterior nilpotence. -/
+theorem rankOneExteriorNilpotent
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    A.RankOneExteriorNilpotent :=
+  rank_one_exterior_nilpotence h.rankOneExterior
+
+/-- The compatibility interface identifies the boundary contact degree as one. -/
+theorem boundaryContactDegree_eq_one
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    A.complexDimension - 1 = 1 :=
+  h.contactCompatible.trans h.rankOneExteriorNilpotent
+
+/-- The compatibility interface keeps the selected single normalization
+channel. -/
+noncomputable def selectedChannel
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) : ReproductionChannel P :=
+  h.singleChannel.selectedChannel
+
+/-- Every channel agrees with the selected channel stored in the compatibility
+interface. -/
+theorem allChannels_eq_selected
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A)
+    (channel : ReproductionChannel P) :
+    channel = h.selectedChannel :=
+  h.singleChannel.allChannels_eq_selected channel
+
+/-- The selected channel closes exactly back to the problem kernel. -/
+theorem selectedChannel_exact
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
+  h.singleChannel.selectedChannel_exact
+
+/-- The compatibility interface projects to the same single-channel exterior
+absorption package as the data-first theorem. -/
+def toSingleChannelExteriorAbsorption
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    SingleChannelExteriorAbsorption :=
+  h.toExteriorAbsorptionData.toSingleChannelExteriorAbsorption
+
+/-- The projected single-channel absorption package keeps the section form's
+complex dimension. -/
+theorem toSingleChannelExteriorAbsorption_complexDimension
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    h.toSingleChannelExteriorAbsorption.complexDimension = A.complexDimension :=
+  rfl
+
+/-- The projected single-channel absorption package keeps the numerical
+absorption relation. -/
+theorem toSingleChannelExteriorAbsorption_boundaryContactDegree_eq_one
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    h.toSingleChannelExteriorAbsorption.complexDimension - 1 = 1 :=
+  h.boundaryContactDegree_eq_one
+
+/-- The compatibility interface also forces complex dimension two. -/
+theorem complexDimension_eq_two
+    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    A.complexDimension = 2 :=
+  dimension_forcing h.toSingleChannelExteriorAbsorption
+
+end ExteriorAbsorptionHypotheses
+
+/-- Theorem 8.6 through the compatibility hypothesis interface.
+
+The contact-degree compatibility and rank-one exterior data are first packaged
+as `ExteriorAbsorptionData`; the theorem then projects the standard
+single-channel absorption output consumed by `dimension_forcing`.
+-/
+def single_channel_exterior_absorption {P : ReproductionProblem}
+    (A : SectionAbsorptionForm P) (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    SingleChannelExteriorAbsorption :=
+  h.toSingleChannelExteriorAbsorption
+
+/-- Theorem 8.6, using the packaged Section 8 exterior absorption data. -/
+def single_channel_exterior_absorption_from_data {P : ReproductionProblem}
+    (D : ExteriorAbsorptionData P)
+    (_singleChannel : SingleNormalizationChannel P)
+    (_hyperbolicBergman : HyperbolicBergmanClass.{u, v} P) :
+    SingleChannelExteriorAbsorption :=
+  D.toSingleChannelExteriorAbsorption
+
+end NoFreeParameters
+end Drk

@@ -1,0 +1,180 @@
+# Scalar-Obstruction Rigidity Claims
+
+Source PDF: `../../source/companions/Rigidity_of_Berman-1.pdf`
+
+Paper: Karl J. Kreder III, "Scalar-Obstruction Rigidity and the Selection of
+the Hyperbolic Bergman Class: A perturbative note", April 21, 2026.
+
+Note: the source filename is `Rigidity_of_Berman-1.pdf`, but the paper title
+uses "Bergman". Treat the filename as historical unless the citation source says
+otherwise.
+
+## Role In The FPL Graph
+
+This paper should own local perturbative rigidity near the Bergman branch. FPL
+should import its scalar-obstruction rigidity theorem rather than encoding local
+monomial perturbation calculations directly in the FPL namespace.
+
+## Claim Table
+
+| ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
+| --- | --- | --- | --- | --- |
+| SOR.2 | Proposition: radial trace term has first-order nontrivial boundary behavior | Computes leading boundary behavior of monomial trace term | `Drk.Papers.ScalarObstructionRigidity.Basic` | algebraic nonvanishing proof from `m ≥ 1` and `n > 1` |
+| SOR.3 | Lemma: cutoff moment ratio tends to spherical average | Converts radial cutoff moments to boundary average | `Drk.Papers.ScalarObstructionRigidity.SphericalAverage` and `Basic` | paper uses boundary-layer dominance; formal route is `BoundaryLayerCutoffMomentData` plus angular `μ.toSphere` average |
+| SOR.4 | Proposition: monomial modes `m ≥ 2` have nonconstant first variation | Shows higher monomial perturbations destroy scalar-only closure | `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal higher mixed-coefficient witnesses |
+| SOR.5 | Proposition: linear monomial mode has nonconstant first variation | Handles the special `m = 1` perturbation | `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal linear mixed-coefficient witness |
+| SOR.6 | Theorem: monomial rigidity | Every nontrivial monomial perturbation destroys scalar-only closure at first order | `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3 and 8.1 |
+| SOR.7 | Corollary: local scalar-obstruction rigidity | Constant first variation forces perturbation function constant | `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3, 7.1, and 8.1 |
+
+## Export Candidates
+
+- `CutoffObstructionMeasure`
+- `RadialTraceTerm`
+- `ScalarClosureFirstVariation`
+- `MonomialPerturbation`
+- `LocalScalarObstructionRigidity`
+- `RadialTraceBoundaryData`
+- `CutoffMomentData`
+- `BergmanBranchDimensionData`
+- `SphericalMomentSystem`
+- `IntegralSphericalMomentData`
+- `SymmetricIntegralSphericalMomentData`
+- `ComplexBoundarySphere`
+- `complexBoundarySphereMeasure`
+- `complexSphereCoordinateMoment`
+- `complexSphereTotalMoment`
+- `ComplexSphereContactMomentData`
+- `BoundaryLayerCutoffMomentData`
+- `BoundaryLayerScalarAsymptoticData`
+- `singularPowerCutoffNormalizer`
+- `singularPowerCutoffCoefficient`
+- `singularPowerCutoff.density`
+- `singularPowerCutoff.epsilon`
+- `SeparatedBoundaryLayerCutoffData`
+- `RadialTraceBoundaryAsymptotic.data`
+- `RadialTraceBoundaryAsymptotic.leadingCoefficient_ne_zero`
+- `NonconstantFirstVariation`
+- `NonconstantFirstVariation.data`
+- `NonconstantFirstVariation.mixedCoefficient_ne_zero`
+- `MixedCoefficientData`
+- `CutoffMomentSphericalAverage.data`
+- `CutoffMomentSphericalAverage.cleared_spherical_average`
+- `MonomialRigidityInputs`
+- `NontrivialHolomorphicPerturbation`
+- `MonomialPerturbationRigidity.nonconstantAt`
+- `MonomialPerturbationRigidity.rejectsConstantFirstVariationAtLowestMode`
+- `MonomialPerturbationRigidity.toLocalScalarObstructionRigidity`
+- `LocalScalarObstructionRigidity.rejectsConstantFirstVariation`
+- `LocalScalarObstructionRigidity.contradiction`
+- `linearMixedCoefficient_ne_zero`
+- `higherMixedCoefficient_ne_zero`
+- `radial_trace_boundary_data`
+- `cutoff_moment_data`
+- `linear_mode_mixed_coefficient_data`
+- `higher_mode_mixed_coefficient_data`
+- `LinearModeMixedCoefficient.data`
+- `LinearModeMixedCoefficient.coefficient_ne_zero`
+- `LinearModeMixedCoefficient.nonconstant`
+- `HigherModeMixedCoefficients.data`
+- `HigherModeMixedCoefficients.coefficient_ne_zero`
+- `HigherModeMixedCoefficients.nonconstant`
+- `LinearModeNonconstant.nonconstant`
+- `LinearModeNonconstant.data`
+- `LinearModeNonconstant.mixedCoefficient_ne_zero`
+- `HigherModeNonconstant.nonconstantAt`
+- `HigherModeNonconstant.data`
+- `HigherModeNonconstant.mixedCoefficient_ne_zero`
+- `linear_mode_mixed_coefficient`
+- `higher_mode_mixed_coefficients`
+- `radialTraceLeadingCoefficient_ne_zero`
+- `sphericalAverageCoefficient_ne_zero`
+- `cutoffMoment_cleared_spherical_average`
+- `SphericalMomentSystem.cleared_coordinate_average`
+- `IntegralSphericalMomentData.cleared_coordinate_average`
+- `SymmetricIntegralSphericalMomentData.coordinate_integral_eq`
+- `SymmetricIntegralSphericalMomentData.cleared_coordinate_average`
+- `coordinatePermutationSphereMap`
+- `coordinatePermutationSphereMeasurableEquiv`
+- `coordinateSwapSphereMeasurableEquiv`
+- `coordinateSwapSphere_coordinateMoment`
+- `ComplexSphereContactMomentData.coordinate_integral_eq`
+- `ComplexSphereContactMomentData.cleared_coordinate_average`
+- `ComplexSphereContactMomentData.ofCoordinateSwapMeasurePreserving`
+- `BoundaryLayerCutoffMomentData.normalized_cleared_defect_tendsto_zero`
+- `BoundaryLayerCutoffMomentData.cleared_defect_div_normalizer_tendsto_zero`
+- `BoundaryLayerScalarAsymptoticData.radial_boundary_tendsto`
+- `BoundaryLayerScalarAsymptoticData.toSeparatedBoundaryLayerCutoffData`
+- `BoundaryLayerScalarAsymptoticData.toBoundaryLayerCutoffMomentData`
+- `BoundaryLayerScalarAsymptoticData.normalized_cleared_defect_tendsto_zero`
+- `BoundaryLayerScalarAsymptoticData.cleared_defect_div_normalizer_tendsto_zero`
+- `singularPowerCutoff.constant_isLittleO_normalizer`
+- `singularPowerCutoff.intervalIntegral_density_eq`
+- `singularPowerCutoff.coefficient_eq_intervalIntegral`
+- `singularPowerCutoff.toBoundaryLayerScalarAsymptoticData`
+- `singularPowerCutoff.radial_boundary_tendsto`
+- `SeparatedBoundaryLayerCutoffData.toBoundaryLayerCutoffMomentData`
+- `SeparatedBoundaryLayerCutoffData.normalized_cleared_defect_tendsto_zero`
+- `SeparatedBoundaryLayerCutoffData.cleared_defect_div_normalizer_tendsto_zero`
+- `radial_trace_boundary_asymptotic`
+- `cutoff_moment_spherical_average`
+- `linear_mode_nonconstant`
+- `higher_mode_nonconstant`
+- `MonomialPerturbationRigidity.linearModeNonconstant`
+- `MonomialPerturbationRigidity.higherModeNonconstant`
+- `monomial_scalar_obstruction_rigidity`
+- `local_scalar_obstruction_rigidity`
+
+## Mathlib Hooks
+
+## Paper Check
+
+The extracted text of Lemma 3 defines the cutoff obstruction measure as a
+singular boundary cutoff of the form `(1 - rho)^-(n+1)` times a cutoff near the
+boundary.  Its proof says the obstruction is "boundary-dominated" and the ratio
+tends to the spherical average because, at each fixed boundary radius, the
+average of `|z_1|^2` on the sphere is `1/n`.  This is a boundary-layer
+asymptotic argument, not an ordinary fixed-measure dominated-convergence
+argument.
+
+- `MeasurePreserving.integral_comp'` proves equality of Bochner integrals after
+  precomposition by a measure-preserving measurable equivalence.
+- `Measure.toSphere` in `Mathlib.MeasureTheory.Constructions.HaarToSphere`
+  defines the finite measure on the unit sphere induced by an additive Haar
+  measure.  The SOR.3 layer now exposes this as `complexBoundarySphereMeasure`.
+- The coordinate-symmetry map itself is no longer abstract:
+  `coordinateSwapSphereMeasurableEquiv` is the canonical coordinate swap on the
+  complex boundary sphere, and `coordinateSwapSphere_coordinateMoment` proves
+  pointwise that it transports the `j`th coordinate-square moment to the `i`th
+  one.  For any identical-factor ambient product measure,
+  `coordinateSwapSphere_productMeasure_measurePreserving` proves that these
+  canonical swaps preserve the induced product `toSphere` boundary measure;
+  `ofProductMeasureCoordinateSwaps` now builds `ComplexSphereContactMomentData`
+  from coordinate integrability alone.
+- `Measure.measurePreserving_homeomorphUnitSphereProd` gives the polar
+  decomposition into sphere measure times the radial power measure, which is the
+  natural source for the radial cutoff integrands.
+- `BoundaryLayerCutoffMomentData` captures the actual Lemma 3 mechanism:
+  coordinate and total cutoff moments may diverge, but after division by a
+  common boundary-layer blow-up scale their leading terms are the corresponding
+  angular sphere/contact moments times the same nonzero coefficient.
+- `BoundaryLayerScalarAsymptoticData` supplies the scalar asymptotic in the
+  form needed after polar decomposition: the radial coefficient is eventually
+  `boundaryCoefficient * normalizer + remainder`, with
+  `remainder = o(normalizer)`.
+- `singularPowerCutoff.toBoundaryLayerScalarAsymptoticData` proves this
+  expansion for the closed-form one-dimensional model
+  `C * integral_epsilon^1 t^(-d-1) dt = (C / d) * (epsilon^(-d) - 1)`,
+  represented along the sequence `epsilon = 1 / k`.
+- `singularPowerCutoff.intervalIntegral_density_eq` connects the closed-form
+  model to `intervalIntegral` by FTC for the real density `t^(-d-1)`;
+  `singularPowerCutoff.coefficient_eq_intervalIntegral` then lifts it to the
+  complex scalar coefficient.
+- `SeparatedBoundaryLayerCutoffData` records the post-polar factorization of
+  that statement, while the explicit one-dimensional singular cutoff supplies
+  the scalar boundary-layer expansion used by the FPL scalar-obstruction bridge.
+- `NonconstantFirstVariation` is now witnessed by an explicit nonzero mixed
+  coefficient, so the monomial rigidity step no longer uses a vacuous `True`
+  proposition for nonconstancy.
+- `NontrivialHolomorphicPerturbation` now records both the lowest nonzero
+  monomial mode and the corresponding nonzero coefficient, so SOR.7 no longer
+  treats "nontrivial" as a mode-index marker alone.

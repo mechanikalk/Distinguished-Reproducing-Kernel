@@ -1,0 +1,372 @@
+import Drk.Papers.NoFreeParameters.Basic
+
+/-!
+# No Free Parameters: Unified Normalization
+
+This file formalizes the first pass at Theorem 8.1.  The heavy scalar analysis
+is still supplied as an input to the theorem ladder, but the output is no longer
+an opaque proposition: it records the exact fixed-point law, the scalar-only
+obstruction, and a universal channel selection.
+-/
+
+namespace Drk
+namespace NoFreeParameters
+
+universe u v
+
+variable {P : ReproductionProblem}
+
+/-- A residual scalar closure is the forbidden projective fixed-point equation:
+the closure operator reproduces the kernel only after multiplication by a
+nontrivial scalar. -/
+def ResidualScalarClosure (P : ReproductionProblem) : Prop :=
+  ∃ c : Complex, c ≠ 1 ∧ P.Closure P.Kernel = fun z w => c * P.Kernel z w
+
+/-- Data witnessing a residual scalar closure with a named scalar. -/
+structure ResidualScalarClosureData (P : ReproductionProblem) where
+  scalar : Complex
+  scalar_ne_one : scalar ≠ 1
+  closure_eq : P.Closure P.Kernel = fun z w => scalar * P.Kernel z w
+
+namespace ResidualScalarClosureData
+
+variable {P : ReproductionProblem}
+
+/-- Forget named residual scalar data to the existential closure predicate. -/
+theorem toResidualScalarClosure (D : ResidualScalarClosureData P) :
+    ResidualScalarClosure P :=
+  ⟨D.scalar, D.scalar_ne_one, D.closure_eq⟩
+
+end ResidualScalarClosureData
+
+/-- If `c` is nonzero, then `1 + c` is a nontrivial scalar. -/
+theorem one_add_ne_one_of_ne_zero {c : Complex} (hc : c ≠ 0) :
+    1 + c ≠ 1 := by
+  intro h
+  have hzero : c = 0 := by
+    have hsub := congrArg (fun x : Complex => x - 1) h
+    simpa using hsub
+  exact hc hzero
+
+/-- Theorem 7.1: a residual nontrivial scalar closure is precisely a
+projective closure obstruction. -/
+theorem residual_scalar_obstruction
+    (h : ResidualScalarClosure P) : ProjectivelyClosed P :=
+  h
+
+/-- Theorem 7.1, data-carrying form. -/
+theorem residual_scalar_obstruction_of_data
+    (h : ResidualScalarClosureData P) : ProjectivelyClosed P :=
+  residual_scalar_obstruction h.toResidualScalarClosure
+
+/-- Corollary 7.2: exact non-projective reproduction excludes residual scalar
+freedom. -/
+theorem exactness_exclusion
+    (h : NonProjectiveExact P) : ¬ ResidualScalarClosure P := by
+  intro hResidual
+  exact h.2 (residual_scalar_obstruction hResidual)
+
+/-- A convenience form of Corollary 7.2 when the primitive exact law and
+projective exclusion have already been split apart. -/
+theorem exactness_exclusion_of_not_projectivelyClosed
+    (h : ¬ ProjectivelyClosed P) : ¬ ResidualScalarClosure P := by
+  intro hResidual
+  exact h (residual_scalar_obstruction hResidual)
+
+/-- Data carried by unified exact normalization.
+
+The selected channel is universal: every reproduction channel agrees with it.
+This is the reusable output consumed by the reproduction-channel uniqueness
+step.
+-/
+structure UnifiedExactNormalizationData (P : ReproductionProblem) where
+  nonProjectiveExact : NonProjectiveExact P
+  scalarOnly : ScalarOnlyObstruction.{u, v} P
+  selection : ChannelSelection P
+
+namespace UnifiedExactNormalizationData
+
+variable {P : ReproductionProblem} (D : UnifiedExactNormalizationData.{u, v} P)
+
+include D
+
+/-- Unified normalization data contains the primitive exact fixed-point law. -/
+theorem exactFixedPoint : ExactFixedPoint P :=
+  D.nonProjectiveExact.1
+
+/-- Unified normalization data preserves the maintained kernel component. -/
+theorem closure_kernel_component_eq :
+    P.Closure P.Kernel = P.Kernel :=
+  D.nonProjectiveExact.closure_kernel_component_eq
+
+/-- Unified normalization data has the primitive state-transform form
+`T_K(Σ) = (K, Σ')`. -/
+theorem stateClosure_inputState_eq_kernel_closedState :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) :=
+  D.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState
+
+/-- Unified normalization data carries the full exact-closure pair output
+`(K, Σ')`. -/
+theorem closureOutput_eq_kernel_closedState :
+    ∃ S : ExactClosedState P, S.closureOutput = (P.Kernel, S.closedState) :=
+  D.nonProjectiveExact.closure_output_eq_kernel_closedState
+
+/-- Unified normalization data starts from an input state containing the
+maintained-kernel part. -/
+theorem kernelMemInputState :
+    ∃ S : ExactClosedState P, S.kernelPart ∈ S.inputState :=
+  D.nonProjectiveExact.kernel_mem_inputState
+
+/-- Unified normalization data keeps the maintained kernel as a proper substate
+of the closed state. -/
+theorem kernelProperSubstate :
+    ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
+  D.nonProjectiveExact.kernel_properSubstate
+
+/-- Unified normalization data does not identify the maintained kernel with the
+whole closed state. -/
+theorem kernelDoesNotExhaustClosedState :
+    ∃ S : ExactClosedState P, S.kernelSubstate ≠ S.closedState :=
+  D.nonProjectiveExact.kernel_does_not_exhaust_closedState
+
+/-- Unified normalization data contains a concrete closed-state witness outside
+the maintained-kernel substate. -/
+theorem closedStateHasExtraState :
+    ∃ S : ExactClosedState P,
+      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
+  D.nonProjectiveExact.closedState_has_extra_state
+
+/-- Unified normalization data rules out nontrivial projective closure. -/
+theorem not_projectivelyClosed : ¬ ProjectivelyClosed P :=
+  D.nonProjectiveExact.2
+
+/-- Unified normalization data excludes any residual scalar closure. -/
+theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
+  exactness_exclusion D.nonProjectiveExact
+
+/-- Data-carrying residual scalar closures are also excluded. -/
+theorem rejectsResidualScalarClosureData
+    (R : ResidualScalarClosureData P) : False :=
+  D.rejectsResidualScalarClosure R.toResidualScalarClosure
+
+/-- The stored selected channel is a witness of reproduction-channel uniqueness. -/
+theorem channelSelectionNonempty : Nonempty (ChannelSelection P) :=
+  ⟨D.selection⟩
+
+/-- The concrete selected channel stored by unified normalization data. -/
+def selectedChannel : ReproductionChannel P :=
+  D.selection.channel
+
+/-- Every reproduction channel agrees with the selected channel. -/
+theorem allChannels_eq_selected (channel : ReproductionChannel P) :
+    channel = D.selectedChannel :=
+  D.selection.all_channels_eq channel
+
+/-- The selected channel closes exactly back to the problem kernel. -/
+theorem selectedChannel_exact :
+    P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
+  D.selectedChannel.exact
+
+/-- Unified normalization data implies reproduction-channel uniqueness. -/
+theorem channelUnique : ReproductionChannelUnique P :=
+  D.channelSelectionNonempty
+
+end UnifiedExactNormalizationData
+
+/-- Theorem 8.1 output: exact normalization has been unified into a single
+universal reproduction channel. -/
+def UnifiedExactNormalization (P : ReproductionProblem) : Prop :=
+  Nonempty (UnifiedExactNormalizationData.{u, v} P)
+
+namespace UnifiedExactNormalization
+
+/-- Extract data from unified exact normalization. -/
+noncomputable def data
+    (h : UnifiedExactNormalization.{u, v} P) :
+    UnifiedExactNormalizationData.{u, v} P :=
+  Classical.choice h
+
+/-- Unified exact normalization contains the primitive exact fixed-point law. -/
+theorem exactFixedPoint (h : UnifiedExactNormalization.{u, v} P) :
+    ExactFixedPoint P := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.exactFixedPoint
+
+/-- Unified exact normalization preserves the maintained kernel component. -/
+theorem closure_kernel_component_eq
+    (h : UnifiedExactNormalization.{u, v} P) :
+    P.Closure P.Kernel = P.Kernel := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.closure_kernel_component_eq
+
+/-- Unified exact normalization has the primitive state-transform form
+`T_K(Σ) = (K, Σ')`. -/
+theorem stateClosure_inputState_eq_kernel_closedState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      S.stateClosure S.inputState = (P.Kernel, S.closedState) := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.stateClosure_inputState_eq_kernel_closedState
+
+/-- Unified exact normalization carries the full exact-closure pair output
+`(K, Σ')`. -/
+theorem closureOutput_eq_kernel_closedState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P, S.closureOutput = (P.Kernel, S.closedState) := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.closureOutput_eq_kernel_closedState
+
+/-- Unified exact normalization starts from an input state containing the
+maintained-kernel part. -/
+theorem kernelMemInputState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelPart ∈ S.inputState := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.kernelMemInputState
+
+/-- Unified exact normalization keeps the maintained kernel as a proper substate
+of the closed state. -/
+theorem kernelProperSubstate
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.kernelProperSubstate
+
+/-- Unified exact normalization does not identify the maintained kernel with the
+whole closed state. -/
+theorem kernelDoesNotExhaustClosedState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P, S.kernelSubstate ≠ S.closedState := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.kernelDoesNotExhaustClosedState
+
+/-- Unified exact normalization contains a concrete closed-state witness outside
+the maintained-kernel substate. -/
+theorem closedStateHasExtraState
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ∃ S : ExactClosedState P,
+      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.closedStateHasExtraState
+
+/-- Unified exact normalization rules out nontrivial projective closure. -/
+theorem not_projectivelyClosed
+    (h : UnifiedExactNormalization.{u, v} P) : ¬ ProjectivelyClosed P := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.not_projectivelyClosed
+
+/-- Unified exact normalization excludes residual scalar closure. -/
+theorem rejectsResidualScalarClosure
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ¬ ResidualScalarClosure P := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.rejectsResidualScalarClosure
+
+/-- Unified exact normalization excludes data-carrying residual scalar closures. -/
+theorem rejectsResidualScalarClosureData
+    (h : UnifiedExactNormalization.{u, v} P)
+    (R : ResidualScalarClosureData P) : False := by
+  exact h.rejectsResidualScalarClosure R.toResidualScalarClosure
+
+/-- Unified exact normalization retains the scalar-only obstruction that forced
+the normalization collapse. -/
+theorem scalarOnly
+    (h : UnifiedExactNormalization.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.scalarOnly
+
+/-- The universal selected channel contained in a unified normalization. -/
+theorem channelSelection
+    (h : UnifiedExactNormalization.{u, v} P) : Nonempty (ChannelSelection P) := by
+  rcases h with ⟨hUnified⟩
+  exact hUnified.channelSelectionNonempty
+
+/-- The universal channel selection contained in unified exact normalization. -/
+noncomputable def selection
+    (h : UnifiedExactNormalization.{u, v} P) : ChannelSelection P :=
+  (h.data).selection
+
+/-- The concrete selected channel contained in unified exact normalization. -/
+noncomputable def selectedChannel
+    (h : UnifiedExactNormalization.{u, v} P) : ReproductionChannel P :=
+  (h.selection).channel
+
+/-- Every reproduction channel agrees with the unified selected channel. -/
+theorem allChannels_eq_selected
+    (h : UnifiedExactNormalization.{u, v} P)
+    (channel : ReproductionChannel P) :
+    channel = h.selectedChannel :=
+  (h.selection).all_channels_eq channel
+
+/-- The unified selected channel closes exactly back to the problem kernel. -/
+theorem selectedChannel_exact
+    (h : UnifiedExactNormalization.{u, v} P) :
+    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
+  h.selectedChannel.exact
+
+/-- Unified exact normalization implies reproduction-channel uniqueness. -/
+theorem channelUnique
+    (h : UnifiedExactNormalization.{u, v} P) : ReproductionChannelUnique P :=
+  channelSelection h
+
+end UnifiedExactNormalization
+
+/-- Data-carrying constructor for Theorem 8.1.
+
+Once the scalar analysis has produced a universal channel selection, the exact
+normalization package is a genuine object rather than an opaque marker.
+-/
+def unified_exact_normalization_data
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hSelection : ChannelSelection P) :
+    UnifiedExactNormalizationData.{u, v} P where
+  nonProjectiveExact := hExact
+  scalarOnly := hScalar
+  selection := hSelection
+
+/-- Theorem 8.1, proposition-facing form. -/
+theorem unified_exact_normalization
+    (hExact : NonProjectiveExact P)
+    (hScalar : ScalarOnlyObstruction.{u, v} P)
+    (hSelection : ChannelSelection P) :
+    UnifiedExactNormalization.{u, v} P :=
+  ⟨unified_exact_normalization_data hExact hScalar hSelection⟩
+
+namespace SelectionHypotheses
+
+/-- Selection hypotheses exclude residual scalar closure through their
+non-projective exactness field. -/
+theorem rejectsResidualScalarClosure
+    (h : SelectionHypotheses.{u, v} P) :
+    ¬ ResidualScalarClosure P :=
+  exactness_exclusion h.nonProjectiveExact
+
+/-- Selection hypotheses exclude data-carrying residual scalar closures. -/
+theorem rejectsResidualScalarClosureData
+    (h : SelectionHypotheses.{u, v} P)
+    (R : ResidualScalarClosureData P) : False :=
+  h.rejectsResidualScalarClosure R.toResidualScalarClosure
+
+/-- Selection hypotheses plus a channel selection produce the theorem-8.1
+unified exact-normalization data object. -/
+def toUnifiedExactNormalizationData
+    (h : SelectionHypotheses.{u, v} P)
+    (selection : ChannelSelection P) :
+    UnifiedExactNormalizationData.{u, v} P :=
+  unified_exact_normalization_data h.nonProjectiveExact h.scalarOnly selection
+
+/-- Selection hypotheses plus a channel selection produce unified exact
+normalization as a proposition. -/
+theorem toUnifiedExactNormalization
+    (h : SelectionHypotheses.{u, v} P)
+    (selection : ChannelSelection P) :
+    UnifiedExactNormalization.{u, v} P :=
+  ⟨h.toUnifiedExactNormalizationData selection⟩
+
+end SelectionHypotheses
+
+end NoFreeParameters
+end Drk

@@ -1,0 +1,229 @@
+# Boundary Scalar-Obstruction Rigidity Claims
+
+Source PDF: `../../source/companions/Boundary_Scalar_Obstruction_Rigidity-1.pdf`
+
+Paper: Karl J. Kreder III, "Boundary Scalar-Obstruction Rigidity and the
+Selection of the Bergman Power-Law Class", April 23, 2026.
+
+## Role In The FPL Graph
+
+This paper should own the boundary-contact part of the scalar obstruction story.
+FPL should import its outputs when justifying the transition from scalar
+boundary obstruction to the Bergman/power-law class.
+
+## Claim Table
+
+| ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
+| --- | --- | --- | --- | --- |
+| BSO.2 | Definition: purely scalar boundary obstruction | Defines scalar-only boundary residue as radiality of every extracted boundary/contact residue with structured standard contact-volume normalization data | `StandardContactVolumeData`, `BoundaryContactVolumeNormalization`, `BoundaryContactResidue`, `PurelyScalarBoundaryObstruction` in `Drk.Papers.BoundaryScalarObstruction.Basic` | Supports FPL 4.1-5.2 and 7.1 |
+| BSO.3 | Lemma: off-diagonal rigidity of deformation factor | Holomorphic boundary deformation with a separating two-axis comparison gives fiberwise nonconstancy and non-radial angular dependence | `BoundaryHolomorphicData`, `HolomorphicBoundaryDeformation.isNonRadial`, `BoundaryDeformationFactor.offDiagonal_nonradial_of_witness` | Supports FPL 5.2 and 8.1 |
+| BSO.4 | Lemma: radial factors preserve scalar contact residue, non-radial factors do not | Separates radial scalar rescaling from angular obstruction inside an actual contact residue | `radial_factor_preserves_scalar_contact`, `nonradial_factor_spoils_pure_scalarity` | Supports FPL 5.1-5.2 |
+| BSO.5 | Theorem: boundary scalar-obstruction rigidity | Pure scalar contact residue plus explicit/formal boundary factorization forces boundary deformation factor constant | `BoundaryFactorizationFormula`, `BoundaryFactorizationData`, `boundary_scalar_obstruction_rigidity` | Feeds FPL 3, 7.1, and 8.1 |
+| BSO.6 | Corollary: boundary selection of the Bergman class | Scalar Bergman/contact boundary obstruction selects a packaged Bergman power-law model | `BoundaryPowerLawKernelData`, `BoundaryBergmanPowerLawModel`, `boundary_selection_of_bergman_class` | Feeds FPL 3 and 8.1 |
+
+## Constructed Bridges
+
+- `Drk.Papers.BoundaryScalarObstruction.AxisModel` instantiates BSO.3 on the
+  concrete coordinate axes `e₁/e₂` in `ℂ²`, proves those axes lie in
+  `ComplexUnitSphere 2`, packages the first-coordinate deformation as a
+  holomorphic boundary deformation, and shows it separates the two
+  equal-boundary-radius sphere axes.
+- `BoundaryHolomorphicData` replaces the old raw holomorphic-on-boundary
+  proposition with a certificate object tied to the actual boundary value
+  function. The axis and off-diagonal product models now provide closed-form
+  coordinate-profile certificates.
+- `Drk.Papers.BoundaryScalarObstruction.Factorization` constructs canonical
+  contact residues from deformation factors and contact-volume normalization
+  data, supplies both explicit `BoundaryFactorizationFormula` objects and the
+  corresponding `BoundaryFactorizationData`.
+- `StandardContactVolumeData` replaces the old free-standing standard-volume
+  proposition with a boundary carrier, density, positive total volume, and
+  nonzero-total-volume theorem. Contact-volume normalizations now prove
+  standardness by containing this data.
+- `Drk.Papers.BoundaryScalarObstruction.OffDiagonal` records the paper-facing
+  product formula `L_{z,w}(x) = leftProfile x * rightProfile x`, converts it to
+  a deformation factor/contact residue, and instantiates it on the unit-sphere
+  first-coordinate model.
+- `Drk.Papers.BoundaryScalarObstruction.PowerLaw` records the closed-form
+  complex-ball Bergman power-law kernel
+  `K_gamma(z,w) = (1 - sum_i star z_i * w_i)^(-gamma)`, pulls it back along an
+  identification of an abstract reproduction problem with a complex ball, and
+  packages the result as a `BoundaryBergmanPowerLawModel`.
+- `BoundaryPowerLawKernelData` now packages the selected exponent, model
+  kernel, nonzero exponent proof, and kernel equality used by BSO.6, so the
+  rigidity hypotheses no longer carry those as separate loose fields.
+- Scalar boundary-layer asymptotic data from SOR now produces a scalar
+  contact-volume normalization and one-point contact residue through
+  `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue`.
+
+## Export Candidates
+
+- `RadialOn`
+- `NonRadialWitness`
+- `NonRadialWitness.not_radial`
+- `BoundaryAngularData`
+- `BoundaryAngularData.IsRadial`
+- `BoundaryAngularData.HasNonRadialWitness`
+- `BoundaryAngularData.nonRadialWitness`
+- `BoundaryAngularData.not_radial_of_witness`
+- `PurelyScalarBoundaryObstruction`
+- `PurelyScalarBoundaryObstruction.residue_scalar`
+- `PurelyScalarBoundaryObstruction.noNonRadialResidue`
+- `PurelyScalarBoundaryObstruction.deformationConstant_of_factorization`
+- `StandardContactVolumeData`
+- `StandardContactVolumeData.totalVolume_ne_zero`
+- `BoundaryContactVolumeNormalization`
+- `BoundaryContactVolumeNormalization.IsStandard`
+- `BoundaryContactVolumeNormalization.isStandard`
+- `BoundaryContactVolumeNormalization.standardContactVolumeData`
+- `BoundaryContactVolumeNormalization.coefficient_ne_zero'`
+- `BoundaryContactResidue`
+- `BoundaryContactResidue.IsScalar`
+- `BoundaryContactResidue.HasNonRadialWitness`
+- `BoundaryContactResidue.HasStandardContactVolume`
+- `BoundaryContactResidue.nonRadialWitness`
+- `BoundaryContactResidue.standardContactVolumeData`
+- `BoundaryContactResidue.contactVolume_coefficient_ne_zero`
+- `BoundaryContactResidue.not_scalar_of_witness`
+- `BoundaryDeformationFactor`
+- `BoundaryDeformationFactor.IsRadial`
+- `BoundaryDeformationFactor.IsNonRadial`
+- `BoundaryDeformationFactor.nonRadialWitness`
+- `BoundaryDeformationFactor.FiberwiseNonconstantWitness`
+- `BoundaryDeformationFactor.FiberwiseNonconstantWitness.toNonRadialWitness`
+- `BoundaryDeformationFactor.IsFiberwiseNonconstant`
+- `BoundaryDeformationFactor.fiberwiseNonconstantWitness`
+- `BoundaryDeformationFactor.not_radial_of_nonradial`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.ValuesSeparate`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.toFiberwiseNonconstantWitness`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.isFiberwiseNonconstant_of_valuesSeparate`
+- `BoundaryDeformationFactor.TwoAxisBoundaryFrame.isNonRadial_of_valuesSeparate`
+- `BoundaryDeformationFactor.nonconstant_deformation_has_nonradial_witness`
+- `BoundaryDeformationFactor.nonconstant_deformation_has_nonradial_witness_of_pair`
+- `BoundaryDeformationFactor.isFiberwiseNonconstant_iff_isNonRadial`
+- `BoundaryDeformationFactor.toBoundaryAngularData`
+- `BoundaryDeformationFactor.offDiagonal_nonradial_of_witness`
+- `BoundaryDeformationFactor.angular_witness_of_nonradial`
+- `BoundaryHolomorphicData`
+- `BoundaryHolomorphicData.IsHolomorphic`
+- `BoundaryHolomorphicData.holomorphicCertificateData`
+- `BoundaryHolomorphicData.holomorphic`
+- `BoundaryHolomorphicData.storedHolomorphicCertificate`
+- `HolomorphicBoundaryDeformation`
+- `HolomorphicBoundaryDeformation.HolomorphicOnBoundary`
+- `HolomorphicBoundaryDeformation.holomorphic_boundary_regular`
+- `HolomorphicBoundaryDeformation.holomorphicCertificateData`
+- `HolomorphicBoundaryDeformation.storedHolomorphicCertificate`
+- `HolomorphicBoundaryDeformation.twoAxis_valuesSeparate`
+- `HolomorphicBoundaryDeformation.isFiberwiseNonconstant`
+- `HolomorphicBoundaryDeformation.isNonRadial`
+- `HolomorphicBoundaryDeformation.not_radial`
+- `complexCoordinateAxis`
+- `complexCoordinateAxis_same`
+- `complexCoordinateAxis_zero_ne_one`
+- `complexCoordinateAxis_one_ne_zero`
+- `complexCoordinateAxis_norm_eq_one`
+- `complexUnitSphereAxis`
+- `twoAxisBoundaryRadius`
+- `firstCoordinateBoundaryDeformation`
+- `firstCoordinateBoundaryDeformation.twoAxisFrame`
+- `firstCoordinateBoundaryDeformation.valuesSeparate`
+- `firstCoordinateBoundaryDeformation.isFiberwiseNonconstant`
+- `firstCoordinateBoundaryDeformation.isNonRadial`
+- `firstCoordinateBoundaryDeformation.not_radial`
+- `twoAxisSphereBoundaryRadius`
+- `sphereFirstCoordinateBoundaryDeformation`
+- `sphereFirstCoordinateBoundaryDeformation.twoAxisFrame`
+- `sphereFirstCoordinateBoundaryDeformation.valuesSeparate`
+- `sphereFirstCoordinateBoundaryDeformation.isFiberwiseNonconstant`
+- `sphereFirstCoordinateBoundaryDeformation.isNonRadial`
+- `sphereFirstCoordinateBoundaryDeformation.not_radial`
+- `sphereFirstCoordinateBoundaryDeformation.holomorphicDeformation`
+- `sphereFirstCoordinateBoundaryDeformation.holomorphicDeformation_isFiberwiseNonconstant`
+- `sphereFirstCoordinateBoundaryDeformation.holomorphicDeformation_isNonRadial`
+- `sphereFirstCoordinateBoundaryDeformation.holomorphicDeformation_not_radial`
+- `OffDiagonalBoundaryFactorFormula`
+- `OffDiagonalBoundaryFactorFormula.value`
+- `OffDiagonalBoundaryFactorFormula.toBoundaryDeformationFactor`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.ValuesSeparate`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.toBoundaryDeformationFrame`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.isFiberwiseNonconstant_of_valuesSeparate`
+- `OffDiagonalBoundaryFactorFormula.TwoAxisFrame.isNonRadial_of_valuesSeparate`
+- `OffDiagonalBoundaryFactorFormula.toHolomorphicBoundaryDeformation`
+- `OffDiagonalBoundaryFactorFormula.toHolomorphicBoundaryDeformation_isNonRadial`
+- `OffDiagonalBoundaryFactorFormula.toContactResidue`
+- `OffDiagonalBoundaryFactorFormula.contactFactorizationResidue`
+- `OffDiagonalBoundaryFactorFormula.contactFactorizationResidue_angularData`
+- `sphereFirstCoordinateOffDiagonalFormula`
+- `sphereFirstCoordinateOffDiagonalFormula.twoAxisFrame`
+- `sphereFirstCoordinateOffDiagonalFormula.valuesSeparate`
+- `sphereFirstCoordinateOffDiagonalFormula.isFiberwiseNonconstant`
+- `sphereFirstCoordinateOffDiagonalFormula.isNonRadial`
+- `sphereFirstCoordinateOffDiagonalFormula.holomorphicDeformation`
+- `sphereFirstCoordinateOffDiagonalFormula.holomorphicDeformation_isNonRadial`
+- `BoundaryFactorizationData`
+- `BoundaryFactorizationData.residue_has_nonradial_witness`
+- `BoundaryFactorizationFormula`
+- `BoundaryFactorizationFormula.residueOf`
+- `BoundaryFactorizationFormula.toBoundaryFactorizationData`
+- `BoundaryFactorizationFormula.residueOf_angularData`
+- `BoundaryFactorizationFormula.residueOf_angularData_eq_deformation`
+- `BoundaryDeformationFactor.toContactResidue`
+- `BoundaryFactorizationData.ofContactVolumeNormalization`
+- `BoundaryFactorizationFormula.ofContactVolumeNormalization`
+- `BoundaryFactorizationFormula.ofContactVolumeNormalization_toData`
+- `BoundaryFactorizationData.ofContactVolumeNormalization_residue_angularData`
+- `BoundaryFactorizationData.ofContactVolumeNormalization_residue_has_nonradial_witness`
+- `scalarBoundaryAngularData`
+- `scalarBoundaryAngularData_isRadial`
+- `scalarBoundaryContactResidue`
+- `scalarBoundaryContactResidue_isScalar`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toBoundaryContactVolumeNormalization`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toBoundaryContactVolumeNormalization_isStandard`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toBoundaryContactVolumeNormalization_coefficient_ne_zero`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_isScalar`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_coefficient`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_isStandard`
+- `ScalarObstructionRigidity.BoundaryLayerScalarAsymptoticData.toScalarBoundaryContactResidue_coefficient_ne_zero`
+- `radial_factor_preserves_scalar_contact`
+- `nonradial_factor_spoils_pure_scalarity`
+- `BoundaryDeformationFactorConstant`
+- `BoundaryDeformationFactorConstant.rejectsNonRadial`
+- `BoundaryDeformationFactorConstant.contradiction`
+- `BoundaryDeformationFactorConstant.rejectsHolomorphicBoundaryDeformation`
+- `BoundaryPowerLawKernelData`
+- `BoundaryPowerLawKernelData.exponent_ne_zero'`
+- `BoundaryPowerLawKernelData.kernel_eq_powerLaw`
+- `BoundaryBergmanPowerLawModel`
+- `BoundaryBergmanPowerLawModel.has_contact_residue`
+- `BoundaryBergmanPowerLawModel.exponent_ne_zero`
+- `BoundaryBergmanPowerLawModel.kernel_eq_powerLaw`
+- `BoundaryBergmanPowerLawModel.contactResidue_standard`
+- `BoundaryBergmanPowerLawModel.deformationConstant_holds`
+- `BoundaryBergmanPowerLawModel.rejectsNonRadialBoundaryDeformation`
+- `BoundaryBergmanPowerLawModel.rejectsHolomorphicBoundaryDeformation`
+- `BoundaryBergmanPowerLawModel.toBoundaryBergmanPowerLawClass`
+- `BoundaryBergmanPowerLawClass`
+- `BoundaryBergmanPowerLawClass.model`
+- `BoundaryBergmanPowerLawClass.exponent_ne_zero`
+- `BoundaryBergmanPowerLawClass.kernel_eq_powerLaw`
+- `BoundaryBergmanPowerLawClass.contactResidue_standard`
+- `BoundaryBergmanPowerLawClass.deformationConstant`
+- `BoundaryBergmanPowerLawClass.rejectsNonRadialBoundaryDeformation`
+- `BoundaryBergmanPowerLawClass.rejectsHolomorphicBoundaryDeformation`
+- `complexBallHermitian`
+- `complexBallBergmanPowerLawKernel`
+- `pulledBackComplexBallPowerLawKernel`
+- `ClosedFormBergmanPowerLawData`
+- `ClosedFormBergmanPowerLawData.modelKernel`
+- `ClosedFormBergmanPowerLawData.kernel_eq_model`
+- `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawModel`
+- `ClosedFormBergmanPowerLawData.toBoundaryBergmanPowerLawClass`
+- `BoundaryRigidityHypotheses`
+- `boundary_scalar_obstruction_rigidity`
+- `boundary_selection_of_bergman_model`
+- `boundary_selection_of_bergman_class`
+- `boundary_selection_old_interface`

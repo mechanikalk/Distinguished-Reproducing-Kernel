@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\title{No Free Parameters --- The Fixed Point Law\\
+\large The Distinguished Reproducing Kernel and the Unique Selection of $\mathbf{CH}^2$}
+\author{Karl J. Kreder III}
+\date{April 26, 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Working transcription scaffold for formalization. The authoritative source for
+now is \texttt{No\_Free\_Parameters-19.pdf}; this file is a place to rebuild a
+clean TeX source aligned with the Lean theorem index.
+\end{abstract}
+
+\section{Formalization Notes}
+
+Primitive law:
+\[
+  T_K(\Sigma) = (K,\Sigma'),\qquad K \subsetneq \Sigma'.
+\]
+
+Here exact closure means that the maintained kernel component is preserved
+inside the closed state. It does not identify the maintained kernel with the
+whole closed state.
+
+In the Lean formalization, \texttt{ExactClosedState.stateClosure} is the
+paper-facing state transform $T_K$ at the input state $\Sigma$. The theorem
+\texttt{ExactClosedState.stateClosure\_inputState\_eq\_kernel\_closedState}
+records the primitive output equation. The map named \texttt{Closure} tracks
+only the maintained-kernel component used in scalar/projective closure
+arguments. The derived \texttt{ExactClosedState.closureOutput} exposes the same
+pair output, whose first component is $K$ and whose second component is the
+richer closed state $\Sigma'$.
+
+Failed projective case:
+\[
+  T_K = cK,\qquad c \ne 1.
+\]
+
+Target conclusion:
+\[
+  (\Sigma,g^\ast) \cong \mathbf{CH}^2.
+\]
+
+\section{Claim Inventory}
+
+The detailed claim inventory is maintained in
+\texttt{../docs/claims.md}. As each statement is transcribed cleanly from the
+PDF, it should be copied here as a theorem-like environment and mirrored by a
+Lean declaration under \texttt{../Drk/Papers/NoFreeParameters/}.
+
+\section{Initial Theorem Ladder}
+
+\begin{enumerate}
+  \item Exact non-projective reproduction rules out residual scalar closure.
+  \item Scalar-only obstruction forces unified exact normalization.
+  \item Unified normalization forces a single reproduction channel.
+  \item Single-channel exterior absorption forces complex dimension $2$.
+  \item The same normalization fixes holomorphic sectional curvature $-1$.
+  \item Completeness and simple connectedness identify the global geometry as
+        $\mathbf{CH}^2$.
+\end{enumerate}
+
+\end{document}

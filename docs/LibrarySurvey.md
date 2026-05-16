@@ -1,0 +1,93 @@
+# Library Survey
+
+This paper should separate reusable geometry from paper-specific fixed-point
+law formalization.
+
+## Upstream-Candidate Layer
+
+These are definitions and theorems that may eventually belong in mathlib or a
+mathlib-adjacent geometry library:
+
+- Hermitian positive kernels.
+- Reproducing kernel Hilbert space vocabulary.
+- Unit ball models in finite-dimensional complex inner product spaces.
+- Bergman kernels and Bergman metrics.
+- Kähler potentials induced by positive kernels.
+- Complex hyperbolic ball model geometry.
+
+Current local starting files:
+
+- `../Drk/Upstream/Geometry/HermitianKernel.lean`
+- `../Drk/Upstream/Geometry/BergmanKernel.lean`
+- `../Drk/Upstream/Geometry/KahlerPotential.lean`
+- `../Drk/Upstream/Analysis/Complex/UnitBall.lean`
+
+Near-term upstream agenda:
+
+1. Extend Hermitian positive kernels with reusable operations and Gram-matrix
+   lemmas.
+2. Treat Bergman kernels first as Hermitian positive kernels with positive
+   diagonal, then add concrete ball formulas once the needed analytic
+   prerequisites are identified.
+3. Treat Kähler potentials as the logarithmic potentials induced by positive
+   kernels before attempting a full Kähler metric/manifold API.
+4. Specialize the general ball model to finite-dimensional complex hyperbolic
+   space only after the reusable kernel and potential vocabulary is stable.
+
+Current Lean coverage:
+
+- `HermitianKernel` includes zero, addition, nonnegative real scaling,
+  rank-one kernels, constant-one kernels, Gram quadratic forms, pullbacks,
+  diagonal positivity, and normalization accessors.
+- Rank-one Hermitian kernels now expose their diagonal norm-square formula and
+  the strict-positive-diagonal theorem for nonvanishing feature maps.
+- `BergmanKernel` wraps Hermitian positive kernels with strictly positive
+  diagonal, exposes normalized logarithmic potentials, and now has a canonical
+  pullback operation preserving strict diagonal positivity and normalization.
+- `KahlerPotential` includes zero, pullback, Bergman-kernel logarithmic
+  potentials, and a reusable `DiffersByConstant` relation with reflexive,
+  symmetric, transitive, add-constant, and pullback lemmas. Its
+  `InducesMetric` wrapper now requires concrete metric-tensor witness data
+  instead of being a vacuous proposition.
+
+## Mathlib Coverage
+
+Mathlib already provides substantial foundations:
+
+- Complex numbers and complex analysis.
+- Inner product spaces and Hermitian matrices.
+- General manifolds and some complex-manifold/holomorphic-function APIs.
+- Metric balls and normed-space topology.
+- Upper-half-plane hyperbolic metric.
+
+Mathlib does not currently appear to provide a ready-made Bergman kernel API or
+a full Kähler manifold/metric API suitable for this paper.
+
+## Physlib
+
+Physlib is worth tracking, especially for physics-facing abstractions, but it
+should not be added as a dependency until we identify a concrete reusable module
+needed by this paper.
+
+## Paper-Specific Layer
+
+These notions should stay under `Drk.Papers.NoFreeParameters` unless they
+generalize cleanly:
+
+- Exact fixed point reproduction.
+- Non-projective exactness.
+- Scalar-only obstruction.
+- Unified normalization.
+- Single-channel exterior absorption.
+- The fixed-point-law theorem ladder.
+
+## Working Rule
+
+When adding a concept, first ask:
+
+1. Is it a general mathematical object independent of this paper?
+2. Can it be named and stated in a way that would make sense in mathlib?
+3. Does the paper-specific theorem need only an instance or hypothesis of it?
+
+If yes, put it in `Drk.Upstream`. Otherwise keep it in
+`Drk.Papers.NoFreeParameters`.
