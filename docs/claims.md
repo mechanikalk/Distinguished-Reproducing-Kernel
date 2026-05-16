@@ -56,3 +56,15 @@ imported companion-paper outputs and structured FPL data.
    upstream candidates are clear.
 3. Promote reusable structured inputs into upstream candidates once their
    owning paper layer no longer depends on FPL-specific vocabulary.
+
+## Recent Integration Evidence
+
+- FPL Sections 8.6 and 13.1 now retain the data-carrying exterior absorption
+  route at the final ladder layer via
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_selectedChannel_exact`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toSingleChannelExteriorAbsorption`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toSingleNormalizationChannel`,
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass`,
+  and
+  `SelectionFromLadderData.singleChannelExteriorAbsorptionData_complexDimension_eq_two`.

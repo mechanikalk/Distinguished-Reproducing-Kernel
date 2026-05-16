@@ -632,6 +632,105 @@ theorem singleChannel_selectedChannel_exact :
     P.Closure D.singleChannel.selectedChannel.normalizedKernel = P.Kernel :=
   D.singleChannel.selectedChannel_exact
 
+/-- Package the final ladder's concrete channel selection and exterior
+absorption data with supplied hyperbolic Bergman data, retaining the full
+Section 8.6 data-carrying route at the top FPL layer. -/
+def singleChannelExteriorAbsorptionData
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SingleChannelExteriorAbsorptionData.{u, v} P :=
+  single_channel_exterior_absorption_data D.exteriorAbsorptionData
+    D.unified.selection hyperbolicData
+
+/-- The ladder-level Section 8.6 package stores the ladder's exterior
+absorption data unchanged. -/
+theorem singleChannelExteriorAbsorptionData_exteriorAbsorption
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).exteriorAbsorption =
+      D.exteriorAbsorptionData :=
+  rfl
+
+/-- The ladder-level Section 8.6 package stores the unified channel selection
+unchanged. -/
+theorem singleChannelExteriorAbsorptionData_selection
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).selection =
+      D.unified.selection :=
+  rfl
+
+/-- The ladder-level Section 8.6 package stores the supplied hyperbolic
+Bergman data unchanged. -/
+theorem singleChannelExteriorAbsorptionData_hyperbolicBergman
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).hyperbolicBergman =
+      hyperbolicData :=
+  rfl
+
+/-- The ladder-level Section 8.6 package uses the same selected channel as the
+final unified normalization data. -/
+theorem singleChannelExteriorAbsorptionData_selectedChannel
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).selectedChannel =
+      D.selectedChannel :=
+  rfl
+
+/-- The selected channel in the ladder-level Section 8.6 package closes
+exactly back to the problem kernel. -/
+theorem singleChannelExteriorAbsorptionData_selectedChannel_exact
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    P.Closure
+      (D.singleChannelExteriorAbsorptionData
+        hyperbolicData).selectedChannel.normalizedKernel = P.Kernel :=
+  (D.singleChannelExteriorAbsorptionData hyperbolicData).selectedChannel_exact
+
+/-- The ladder-level Section 8.6 package projects to the same
+single-channel exterior absorption object retained by the ladder. -/
+theorem singleChannelExteriorAbsorptionData_toSingleChannelExteriorAbsorption
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData
+      hyperbolicData).toSingleChannelExteriorAbsorption =
+      D.exteriorAbsorption :=
+  D.exteriorAbsorption_eq_data_projection.symm
+
+/-- The ladder-level Section 8.6 package supplies the proposition-level
+single-channel normalization output. -/
+theorem singleChannelExteriorAbsorptionData_toSingleNormalizationChannel
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SingleNormalizationChannel P :=
+  SingleChannelExteriorAbsorptionData.toSingleNormalizationChannel
+    (D.singleChannelExteriorAbsorptionData hyperbolicData)
+
+/-- The ladder-level Section 8.6 package supplies the proposition-level
+hyperbolic Bergman class output from its retained hyperbolic data. -/
+theorem singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    HyperbolicBergmanClass.{u, v} P :=
+  SingleChannelExteriorAbsorptionData.toHyperbolicBergmanClass
+    (D.singleChannelExteriorAbsorptionData hyperbolicData)
+
+/-- The ladder-level Section 8.6 package retains the supplied boundary
+power-law kernel equality. -/
+theorem singleChannelExteriorAbsorptionData_boundaryKernel_eq_powerLaw
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    P.Kernel = hyperbolicData.boundaryPowerLawModel.powerLaw.modelKernel :=
+  (D.singleChannelExteriorAbsorptionData
+    hyperbolicData).boundaryKernel_eq_powerLaw
+
+/-- The ladder-level Section 8.6 package has the same exterior absorption form
+as the retained exterior absorption data. -/
+theorem singleChannelExteriorAbsorptionData_form
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).form =
+      D.exteriorAbsorptionData.form :=
+  rfl
+
+/-- The ladder-level Section 8.6 package carries the same forced complex
+dimension two conclusion as the retained exterior absorption data. -/
+theorem singleChannelExteriorAbsorptionData_complexDimension_eq_two
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.complexDimension =
+      2 :=
+  (D.singleChannelExteriorAbsorptionData hyperbolicData).complexDimension_eq_two
+
 /-- The final ladder output retains the original Section 8 exterior absorption
 form. -/
 def exteriorAbsorptionForm : SectionAbsorptionForm P :=
