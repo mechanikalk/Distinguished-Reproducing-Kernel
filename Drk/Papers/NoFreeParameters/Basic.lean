@@ -515,6 +515,49 @@ def global_ch2_identification {P : ReproductionProblem}
   globalTopology := globalTopology
   geometry := geometry
 
+/-- Build the global complex-hyperbolic identification directly from a
+Bergman kernel identified with the reproduction kernel.
+
+This is the potential-ready route: the geometry component is constructed from
+the Bergman kernel, so the logarithmic potential is no longer a separate input
+object for this constructor. -/
+noncomputable def global_ch2_identification_ofBergmanKernel
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
+    GloballyIdentifiedCH2.{u, v} P :=
+  global_ch2_identification curvature hyperbolicBergman globalTopology
+    (ReproductionGeometry.ofBergmanKernel K hK)
+
+@[simp]
+theorem global_ch2_identification_ofBergmanKernel_geometry
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
+    (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
+      globalTopology K hK).geometry =
+      ReproductionGeometry.ofBergmanKernel K hK :=
+  rfl
+
+/-- The Bergman-kernel global-identification constructor immediately exposes
+the log-diagonal potential formula. -/
+theorem global_ch2_identification_ofBergmanKernel_potential_eq_log_kernel_diagonal
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (z : P.Point) :
+    (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
+      globalTopology K hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
+    globalTopology K hK).potential_eq_log_kernel_diagonal z
+
 /-- Rigidity fixes canonical complex hyperbolic geometry. -/
 abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
   CanonicalCH2NormalizationData.{u, v} P
@@ -724,6 +767,47 @@ def canonical_ch2_normalization {P : ReproductionProblem}
   curvatureScale_eq := globalIdentification.curvature.curvatureScale_eq
   holomorphicSectionalCurvature_eq_neg_one :=
     globalIdentification.curvature.holomorphicSectionalCurvature_eq_neg_one
+
+/-- Direct canonical normalization route from a Bergman kernel identified with
+the reproduction kernel. -/
+noncomputable def canonical_ch2_normalization_ofBergmanKernel
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
+    CanonicallyNormalizedCH2.{u, v} P :=
+  canonical_ch2_normalization
+    (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
+      globalTopology K hK)
+
+@[simp]
+theorem canonical_ch2_normalization_ofBergmanKernel_globalIdentification
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
+    (canonical_ch2_normalization_ofBergmanKernel curvature hyperbolicBergman
+      globalTopology K hK).globalIdentification =
+      global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
+        globalTopology K hK :=
+  rfl
+
+/-- The Bergman-kernel canonical route retains the log-diagonal potential
+formula. -/
+theorem canonical_ch2_normalization_ofBergmanKernel_potential_eq_log_kernel_diagonal
+    {P : ReproductionProblem}
+    (curvature : CurvatureNormalized P)
+    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (z : P.Point) :
+    (canonical_ch2_normalization_ofBergmanKernel curvature hyperbolicBergman
+      globalTopology K hK).potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  (canonical_ch2_normalization_ofBergmanKernel curvature hyperbolicBergman
+    globalTopology K hK).potential_eq_log_kernel_diagonal z
 
 /-- The package of theorem-ladder hypotheses consumed by the final selection
 composition. -/
