@@ -166,7 +166,7 @@ theorem one_normalizedAt {Ω : Type u} (basePoint : Ω) :
 @[simp]
 theorem one_potential {Ω : Type u} (z : Ω) :
     (1 : BergmanKernel Ω).potential z = 0 := by
-  simpa using potential_eq_zero_of_normalizedAt (K := (1 : BergmanKernel Ω))
+  exact potential_eq_zero_of_normalizedAt (K := (1 : BergmanKernel Ω))
     (one_normalizedAt z)
 
 end BergmanKernel

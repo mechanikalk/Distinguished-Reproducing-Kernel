@@ -39,6 +39,10 @@ Current Lean coverage:
 - `HermitianKernel` includes zero, addition, nonnegative real scaling,
   rank-one kernels, constant-one kernels, Gram quadratic forms, pullbacks,
   diagonal positivity, and normalization accessors.
+- The Hermitian-kernel operation layer now records diagonal formulas for sums
+  and nonnegative-real scalar multiples, strict-positive-diagonal preservation
+  under adding positive kernels and positive scaling, and pullback preservation
+  of base-point normalization.
 - Rank-one Hermitian kernels now expose their diagonal norm-square formula and
   the strict-positive-diagonal theorem for nonvanishing feature maps.
 - `ComplexCoordinateSpace` now carries the standard coordinate Hermitian

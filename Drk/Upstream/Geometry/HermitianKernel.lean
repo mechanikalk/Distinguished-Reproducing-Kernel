@@ -181,6 +181,36 @@ theorem pullback_apply {α β : Type u} (K : HermitianKernel α) (f : β -> α) 
 def diagonal {α : Type u} (K : HermitianKernel α) (x : α) : Complex :=
   K x x
 
+@[simp]
+theorem diagonal_apply {α : Type u} (K : HermitianKernel α) (x : α) :
+    K.diagonal x = K x x :=
+  rfl
+
+@[simp]
+theorem add_diagonal {α : Type u} (K L : HermitianKernel α) (x : α) :
+    (K + L).diagonal x = K.diagonal x + L.diagonal x :=
+  rfl
+
+/-- The real diagonal of a sum is the sum of real diagonals. -/
+theorem add_diagonal_re {α : Type u} (K L : HermitianKernel α) (x : α) :
+    Complex.re ((K + L).diagonal x) =
+      Complex.re (K.diagonal x) + Complex.re (L.diagonal x) :=
+  rfl
+
+@[simp]
+theorem nnrealSMul_diagonal {α : Type u}
+    (r : NNReal) (K : HermitianKernel α) (x : α) :
+    (K.nnrealSMul r).diagonal x = (r : ℝ) * K.diagonal x :=
+  rfl
+
+/-- The real diagonal of a nonnegative real scalar multiple scales by that
+real scalar. -/
+theorem nnrealSMul_diagonal_re {α : Type u}
+    (r : NNReal) (K : HermitianKernel α) (x : α) :
+    Complex.re ((K.nnrealSMul r).diagonal x) =
+      (r : ℝ) * Complex.re (K.diagonal x) := by
+  rw [nnrealSMul_diagonal, Complex.re_ofReal_mul]
+
 /-- Positivity of the one-by-one Gram matrix gives nonnegative real diagonal. -/
 theorem diagonal_re_nonneg {α : Type u} (K : HermitianKernel α) (x : α) :
     0 ≤ Complex.re (K.diagonal x) := by
@@ -190,6 +220,33 @@ theorem diagonal_re_nonneg {α : Type u} (K : HermitianKernel α) (x : α) :
 potentials. -/
 def HasStrictlyPositiveDiagonal {α : Type u} (K : HermitianKernel α) : Prop :=
   ∀ x, 0 < Complex.re (K.diagonal x)
+
+/-- Adding any Hermitian positive kernel to one with strictly positive
+diagonal preserves strict diagonal positivity. -/
+theorem add_hasStrictlyPositiveDiagonal_left {α : Type u}
+    (K L : HermitianKernel α) (hK : K.HasStrictlyPositiveDiagonal) :
+    (K + L).HasStrictlyPositiveDiagonal := by
+  intro x
+  rw [add_diagonal_re]
+  exact add_pos_of_pos_of_nonneg (hK x) (L.diagonal_re_nonneg x)
+
+/-- Adding a Hermitian positive kernel with strictly positive diagonal on the
+right preserves strict diagonal positivity. -/
+theorem add_hasStrictlyPositiveDiagonal_right {α : Type u}
+    (K L : HermitianKernel α) (hL : L.HasStrictlyPositiveDiagonal) :
+    (K + L).HasStrictlyPositiveDiagonal := by
+  intro x
+  rw [add_diagonal_re]
+  exact add_pos_of_nonneg_of_pos (K.diagonal_re_nonneg x) (hL x)
+
+/-- Positive nonnegative-real scaling preserves strict diagonal positivity. -/
+theorem nnrealSMul_hasStrictlyPositiveDiagonal {α : Type u}
+    (r : NNReal) (K : HermitianKernel α) (hr : 0 < r)
+    (hK : K.HasStrictlyPositiveDiagonal) :
+    (K.nnrealSMul r).HasStrictlyPositiveDiagonal := by
+  intro x
+  rw [nnrealSMul_diagonal_re]
+  exact mul_pos (by exact_mod_cast hr : 0 < (r : ℝ)) (hK x)
 
 /-- The diagonal of a rank-one kernel is the norm square of the feature. -/
 theorem rankOne_diagonal {α : Type u} (f : α -> Complex) (x : α) :
@@ -228,6 +285,18 @@ theorem pullback_hasStrictlyPositiveDiagonal {α β : Type u}
 /-- A kernel normalized to have diagonal value `1` at a distinguished point. -/
 def NormalizedAt {α : Type u} (K : HermitianKernel α) (basePoint : α) : Prop :=
   K.diagonal basePoint = 1
+
+/-- The constant-one kernel is normalized at every base point. -/
+theorem one_normalizedAt {α : Type u} (basePoint : α) :
+    (1 : HermitianKernel α).NormalizedAt basePoint := by
+  simp [NormalizedAt, diagonal]
+
+/-- Normalization is preserved by pullback at a lifted base point. -/
+theorem pullback_normalizedAt {α β : Type u} {K : HermitianKernel α}
+    {f : β -> α} {basePoint : β}
+    (h : K.NormalizedAt (f basePoint)) :
+    (K.pullback f).NormalizedAt basePoint :=
+  h
 
 theorem normalizedAt_diagonal_re {α : Type u} {K : HermitianKernel α} {basePoint : α}
     (h : K.NormalizedAt basePoint) :
