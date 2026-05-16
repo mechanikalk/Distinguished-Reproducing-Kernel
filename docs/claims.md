@@ -59,6 +59,13 @@ imported companion-paper outputs and structured FPL data.
 
 ## Recent Integration Evidence
 
+- Claim 8.5 now has a named paper-facing constructor,
+  `rankOneExteriorData`, with simp projections for the exterior rank,
+  boundary-contact/exterior-rank equality, absorber-rank equality, and
+  rank-one proof. The direct consequences
+  `rankOneExteriorData_rank_one_exterior_nilpotence` and
+  `rankOneExteriorData_absorber_exteriorRank_eq_one` expose the nilpotence and
+  absorber-rank facts without unpacking the structure fields manually.
 - Claim 2.3 now records the obstruction to deriving exact coincidence from the
   lightweight left-diagonal closed-form normalizer:
   `KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left`

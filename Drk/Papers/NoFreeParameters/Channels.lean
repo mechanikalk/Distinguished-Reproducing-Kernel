@@ -242,6 +242,76 @@ structure RankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionFo
   exteriorRank_eq_absorber : exteriorRank = A.absorber.exteriorRank
   exteriorRank_eq_one : exteriorRank = 1
 
+/-- Paper-facing constructor for the Section 8.5 rank-one exterior package. -/
+def rankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    RankOneExteriorData A where
+  exteriorRank := exteriorRank
+  boundaryContactDegree_eq_exteriorRank := boundaryContactDegree_eq_exteriorRank
+  exteriorRank_eq_absorber := exteriorRank_eq_absorber
+  exteriorRank_eq_one := exteriorRank_eq_one
+
+@[simp]
+theorem rankOneExteriorData_exteriorRank {P : ReproductionProblem}
+    (A : SectionAbsorptionForm P) (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank =
+      exteriorRank :=
+  rfl
+
+@[simp]
+theorem rankOneExteriorData_boundaryContactDegree_eq_exteriorRank
+    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+      exteriorRank_eq_absorber
+      exteriorRank_eq_one).boundaryContactDegree_eq_exteriorRank =
+      boundaryContactDegree_eq_exteriorRank :=
+  rfl
+
+@[simp]
+theorem rankOneExteriorData_exteriorRank_eq_absorber
+    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank_eq_absorber =
+      exteriorRank_eq_absorber :=
+  rfl
+
+@[simp]
+theorem rankOneExteriorData_exteriorRank_eq_one
+    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank_eq_one =
+      exteriorRank_eq_one :=
+  rfl
+
 /-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
 theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
@@ -259,6 +329,35 @@ theorem rank_one_exterior_nilpotence {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
     A.RankOneExteriorNilpotent :=
   h.boundaryContactDegree_eq_one
+
+/-- The paper-facing rank-one exterior constructor proves exterior
+nilpotence directly. -/
+theorem rankOneExteriorData_rank_one_exterior_nilpotence
+    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    A.RankOneExteriorNilpotent :=
+  rank_one_exterior_nilpotence
+    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+      exteriorRank_eq_absorber exteriorRank_eq_one)
+
+/-- The paper-facing rank-one exterior constructor identifies the absorber's
+exterior rank as one. -/
+theorem rankOneExteriorData_absorber_exteriorRank_eq_one
+    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
+    (exteriorRank : Nat)
+    (boundaryContactDegree_eq_exteriorRank :
+      A.boundaryContactDegree = exteriorRank)
+    (exteriorRank_eq_absorber :
+      exteriorRank = A.absorber.exteriorRank)
+    (exteriorRank_eq_one : exteriorRank = 1) :
+    A.absorber.exteriorRank = 1 :=
+  (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
+    exteriorRank_eq_absorber exteriorRank_eq_one).absorber_exteriorRank_eq_one
 
 /-- The section-absorption package produced by the FPL exterior argument.
 
