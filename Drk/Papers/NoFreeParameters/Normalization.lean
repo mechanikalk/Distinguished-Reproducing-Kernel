@@ -256,6 +256,39 @@ theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   D.rejectsResidualScalarClosure R.toResidualScalarClosure
 
+/-- Unified normalization data retains the scalar-only obstruction that forced
+the normalization collapse. -/
+theorem scalarOnlyObstruction : ScalarOnlyObstruction.{u, v} P :=
+  D.scalarOnly
+
+/-- Unified normalization data says every boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  D.scalarOnlyObstruction.boundaryResidue_scalar R
+
+/-- Unified normalization data rules out non-radial boundary/contact residue
+witnesses. -/
+theorem noNonRadialBoundaryResidue
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness :=
+  D.scalarOnlyObstruction.noNonRadialBoundaryResidue R
+
+/-- Unified normalization data forces boundary deformation factors to be
+constant once boundary factorization data is available. -/
+theorem deformationConstant_of_factorization
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  D.scalarOnlyObstruction.deformationConstant_of_factorization F
+
+/-- Unified normalization data rejects holomorphic nonconstant boundary
+deformations once boundary factorization data is available. -/
+theorem rejectsHolomorphicNonconstantDeformation
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  D.scalarOnlyObstruction.rejectsHolomorphicNonconstantDeformation F H
+
 /-- The stored selected channel is a witness of reproduction-channel uniqueness. -/
 theorem channelSelectionNonempty : Nonempty (ChannelSelection P) :=
   ⟨D.selection⟩
@@ -529,6 +562,38 @@ theorem scalarOnly
     ScalarOnlyObstruction.{u, v} P := by
   rcases h with ⟨hUnified⟩
   exact hUnified.scalarOnly
+
+/-- Unified exact normalization says every boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (h : UnifiedExactNormalization.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  h.scalarOnly.boundaryResidue_scalar R
+
+/-- Unified exact normalization rules out non-radial boundary/contact residue
+witnesses. -/
+theorem noNonRadialBoundaryResidue
+    (h : UnifiedExactNormalization.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness :=
+  h.scalarOnly.noNonRadialBoundaryResidue R
+
+/-- Unified exact normalization forces boundary deformation factors to be
+constant once boundary factorization data is available. -/
+theorem deformationConstant_of_factorization
+    (h : UnifiedExactNormalization.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
+    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
+  h.scalarOnly.deformationConstant_of_factorization F
+
+/-- Unified exact normalization rejects holomorphic nonconstant boundary
+deformations once boundary factorization data is available. -/
+theorem rejectsHolomorphicNonconstantDeformation
+    (h : UnifiedExactNormalization.{u, v} P)
+    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  h.scalarOnly.rejectsHolomorphicNonconstantDeformation F H
 
 /-- The universal selected channel contained in a unified normalization. -/
 theorem channelSelection
