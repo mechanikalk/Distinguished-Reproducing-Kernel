@@ -190,13 +190,14 @@ proposition-level class. -/
 theorem toHyperbolicBergmanClass
     (D : HyperbolicBergmanClassData.{u, v} P) :
     HyperbolicBergmanClass.{u, v} P :=
-  ⟨⟨D.boundaryPowerLawModel⟩, D.localScalarRigidity⟩
+  ⟨D.boundaryPowerLawModel.toBoundaryBergmanPowerLawClassProp,
+    D.localScalarRigidity⟩
 
 /-- The data package exposes the selected boundary power-law class. -/
 theorem boundaryPowerLaw
     (D : HyperbolicBergmanClassData.{u, v} P) :
     BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  ⟨D.boundaryPowerLawModel⟩
+  D.boundaryPowerLawModel.toBoundaryBergmanPowerLawClassProp
 
 /-- The data package keeps the boundary-selected kernel equality without
 reopening a `Nonempty` wrapper. -/
