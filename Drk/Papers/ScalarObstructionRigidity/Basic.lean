@@ -586,6 +586,15 @@ def radial_trace_boundary_data {P : ReproductionProblem}
   leadingCoefficient_ne_zero :=
     radialTraceLeadingCoefficient_ne_zero h.dimensionData hm
 
+/-- The data-carrying SOR.2 constructor stores the algebraic radial-trace
+leading coefficient definitionally. -/
+theorem radial_trace_boundary_data_leadingCoefficient
+    {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) {m : Nat} (hm : 1 ≤ m) :
+    (radial_trace_boundary_data h hm).leadingCoefficient =
+      radialTraceLeadingCoefficient h.dimensionData m :=
+  rfl
+
 /-- SOR.2: radial trace boundary asymptotics for a nontrivial monomial mode. -/
 theorem radial_trace_boundary_asymptotic {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) {m : Nat} (hm : 1 ≤ m) :
@@ -632,6 +641,39 @@ def cutoff_moment_data {P : ReproductionProblem}
     sphericalAverageCoefficient_ne_zero h.dimensionData
   cleared_spherical_average :=
     cutoffMoment_cleared_spherical_average h.dimensionData
+
+/-- The data-carrying SOR.3 constructor stores the total moment coefficient
+definitionally. -/
+theorem cutoff_moment_data_totalMomentCoefficient
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (cutoff_moment_data h).totalMomentCoefficient =
+      cutoffTotalMomentCoefficient h.dimensionData :=
+  rfl
+
+/-- The data-carrying SOR.3 constructor stores the coordinate moment
+coefficient definitionally. -/
+theorem cutoff_moment_data_coordinateMomentCoefficient
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (cutoff_moment_data h).coordinateMomentCoefficient =
+      cutoffCoordinateMomentCoefficient h.dimensionData :=
+  rfl
+
+/-- The data-carrying SOR.3 constructor stores the spherical-average
+coefficient definitionally. -/
+theorem cutoff_moment_data_sphericalAverageCoefficient
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (cutoff_moment_data h).sphericalAverageCoefficient =
+      sphericalAverageCoefficient h.dimensionData :=
+  rfl
+
+/-- The data-carrying SOR.3 constructor stores the cleared spherical-average
+identity. -/
+theorem cutoff_moment_data_cleared_spherical_average
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (cutoff_moment_data h).sphericalAverageCoefficient *
+        (cutoff_moment_data h).coordinateMomentCoefficient =
+      (cutoff_moment_data h).totalMomentCoefficient :=
+  (cutoff_moment_data h).cleared_spherical_average
 
 /-- SOR.3: cutoff moments converge to the expected spherical average. -/
 theorem cutoff_moment_spherical_average {P : ReproductionProblem}
@@ -683,6 +725,14 @@ def linear_mode_mixed_coefficient_data {P : ReproductionProblem}
       ⟨{ mixedCoefficient := linearMixedCoefficient h.dimensionData
          mixedCoefficient_ne_zero := hCoeff }⟩
 
+/-- The data-carrying SOR.5 mixed-coefficient constructor stores the linear
+mixed coefficient definitionally. -/
+theorem linear_mode_mixed_coefficient_data_coefficient
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (linear_mode_mixed_coefficient_data h).coefficient =
+      linearMixedCoefficient h.dimensionData :=
+  rfl
+
 /-- SOR.5 coefficient witness for the special linear mode. -/
 theorem linear_mode_mixed_coefficient {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) :
@@ -701,6 +751,15 @@ def higher_mode_mixed_coefficient_data {P : ReproductionProblem}
       ⟨{ mixedCoefficient := higherMixedCoefficient h.dimensionData m
          mixedCoefficient_ne_zero := hCoeff }⟩
 
+/-- The data-carrying SOR.4 mixed-coefficient constructor stores the higher
+mixed coefficient definitionally. -/
+theorem higher_mode_mixed_coefficient_data_coefficient
+    {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) {m : Nat} (hm : 2 ≤ m) :
+    (higher_mode_mixed_coefficient_data h hm).coefficient =
+      higherMixedCoefficient h.dimensionData m :=
+  rfl
+
 /-- SOR.4 coefficient witnesses for every higher monomial mode. -/
 theorem higher_mode_mixed_coefficients {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) :
@@ -714,6 +773,14 @@ def linear_monomial_nonconstant_data {P : ReproductionProblem}
   nonconstant_first_variation_data_of_mixed_coefficient
     (linear_mode_mixed_coefficient_data h)
 
+/-- The data-carrying SOR.5 nonconstancy constructor stores the same linear
+mixed coefficient as the linear mixed-coefficient package. -/
+theorem linear_monomial_nonconstant_data_mixedCoefficient
+    {P : ReproductionProblem} (h : MonomialRigidityInputs P) :
+    (linear_monomial_nonconstant_data h).mixedCoefficient =
+      linearMixedCoefficient h.dimensionData :=
+  rfl
+
 /-- SOR.5: the linear monomial mode is nonconstant. -/
 theorem linear_monomial_nonconstant {P : ReproductionProblem}
     (h : MonomialRigidityInputs P) : NonconstantFirstVariation P 1 :=
@@ -726,6 +793,15 @@ def higher_monomial_nonconstant_data {P : ReproductionProblem}
     NonconstantFirstVariationData P m :=
   nonconstant_first_variation_data_of_mixed_coefficient
     (higher_mode_mixed_coefficient_data h hm)
+
+/-- The data-carrying SOR.4 nonconstancy constructor stores the same higher
+mixed coefficient as the higher mixed-coefficient package. -/
+theorem higher_monomial_nonconstant_data_mixedCoefficient
+    {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) {m : Nat} (hm : 2 ≤ m) :
+    (higher_monomial_nonconstant_data h hm).mixedCoefficient =
+      higherMixedCoefficient h.dimensionData m :=
+  rfl
 
 /-- SOR.4: higher monomial modes are nonconstant. -/
 theorem higher_monomial_nonconstant {P : ReproductionProblem}

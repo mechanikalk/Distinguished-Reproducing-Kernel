@@ -19,10 +19,10 @@ monomial perturbation calculations directly in the FPL namespace.
 
 | ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
 | --- | --- | --- | --- | --- |
-| SOR.2 | Proposition: radial trace term has first-order nontrivial boundary behavior | Computes leading boundary behavior of monomial trace term | `Drk.Papers.ScalarObstructionRigidity.Basic` | algebraic nonvanishing proof from `m ≥ 1` and `n > 1` |
-| SOR.3 | Lemma: cutoff moment ratio tends to spherical average | Converts radial cutoff moments to boundary average | `Drk.Papers.ScalarObstructionRigidity.SphericalAverage` and `Basic` | paper uses boundary-layer dominance; formal route is `BoundaryLayerCutoffMomentData` plus angular `μ.toSphere` average |
-| SOR.4 | Proposition: monomial modes `m ≥ 2` have nonconstant first variation | Shows higher monomial perturbations destroy scalar-only closure | `higher_monomial_nonconstant_data`, `higher_monomial_nonconstant` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal higher mixed-coefficient witnesses, with direct data route avoiding a proposition re-extraction |
-| SOR.5 | Proposition: linear monomial mode has nonconstant first variation | Handles the special `m = 1` perturbation | `linear_monomial_nonconstant_data`, `linear_monomial_nonconstant` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal linear mixed-coefficient witness, with direct data route avoiding a proposition re-extraction |
+| SOR.2 | Proposition: radial trace term has first-order nontrivial boundary behavior | Computes leading boundary behavior of monomial trace term | `radial_trace_boundary_data`, `radial_trace_boundary_data_leadingCoefficient` in `Drk.Papers.ScalarObstructionRigidity.Basic` | algebraic nonvanishing proof from `m ≥ 1` and `n > 1`, with the retained leading coefficient exposed definitionally |
+| SOR.3 | Lemma: cutoff moment ratio tends to spherical average | Converts radial cutoff moments to boundary average | `cutoff_moment_data`, `cutoff_moment_data_totalMomentCoefficient`, `cutoff_moment_data_coordinateMomentCoefficient`, `cutoff_moment_data_sphericalAverageCoefficient`, `cutoff_moment_data_cleared_spherical_average` in `Drk.Papers.ScalarObstructionRigidity.SphericalAverage` and `Basic` | paper uses boundary-layer dominance; formal route is `BoundaryLayerCutoffMomentData` plus angular `μ.toSphere` average, with finite coefficient witnesses retained |
+| SOR.4 | Proposition: monomial modes `m ≥ 2` have nonconstant first variation | Shows higher monomial perturbations destroy scalar-only closure | `higher_mode_mixed_coefficient_data`, `higher_mode_mixed_coefficient_data_coefficient`, `higher_monomial_nonconstant_data`, `higher_monomial_nonconstant_data_mixedCoefficient`, `higher_monomial_nonconstant` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal higher mixed-coefficient witnesses, with direct data route avoiding a proposition re-extraction |
+| SOR.5 | Proposition: linear monomial mode has nonconstant first variation | Handles the special `m = 1` perturbation | `linear_mode_mixed_coefficient_data`, `linear_mode_mixed_coefficient_data_coefficient`, `linear_monomial_nonconstant_data`, `linear_monomial_nonconstant_data_mixedCoefficient`, `linear_monomial_nonconstant` in `Drk.Papers.ScalarObstructionRigidity.Basic` | proved from internal linear mixed-coefficient witness, with direct data route avoiding a proposition re-extraction |
 | SOR.6 | Theorem: monomial rigidity | Every nontrivial monomial perturbation destroys scalar-only closure at first order | `MonomialPerturbationRigidityData`, `monomial_scalar_obstruction_rigidity_data`, `monomial_scalar_obstruction_rigidity` in `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3 and 8.1 with a data-carrying route that retains concrete modewise first-variation witnesses |
 | SOR.7 | Corollary: local scalar-obstruction rigidity | Constant first variation forces perturbation function constant | `local_scalar_obstruction_rigidity`, `local_scalar_obstruction_rigidity_of_data` in `Drk.Papers.ScalarObstructionRigidity.Basic` | Feeds FPL 3, 7.1, and 8.1 |
 
@@ -80,13 +80,22 @@ monomial perturbation calculations directly in the FPL namespace.
 - `linearMixedCoefficient_ne_zero`
 - `higherMixedCoefficient_ne_zero`
 - `radial_trace_boundary_data`
+- `radial_trace_boundary_data_leadingCoefficient`
 - `cutoff_moment_data`
+- `cutoff_moment_data_totalMomentCoefficient`
+- `cutoff_moment_data_coordinateMomentCoefficient`
+- `cutoff_moment_data_sphericalAverageCoefficient`
+- `cutoff_moment_data_cleared_spherical_average`
 - `linear_mode_mixed_coefficient_data`
+- `linear_mode_mixed_coefficient_data_coefficient`
 - `higher_mode_mixed_coefficient_data`
+- `higher_mode_mixed_coefficient_data_coefficient`
 - `nonconstant_first_variation_data_of_mixed_coefficient`
 - `nonconstant_first_variation_of_mixed_coefficient_data`
 - `linear_monomial_nonconstant_data`
+- `linear_monomial_nonconstant_data_mixedCoefficient`
 - `higher_monomial_nonconstant_data`
+- `higher_monomial_nonconstant_data_mixedCoefficient`
 - `monomial_scalar_obstruction_rigidity_data`
 - `monomial_scalar_obstruction_rigidity_data_nonconstantAt`
 - `local_scalar_obstruction_rigidity_of_data`
