@@ -259,6 +259,20 @@ theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_ne_zero
   GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall_kernel_diag_ne_zero
     D z
 
+/-- The Euclidean closed-form curvature-normalization route retains the raw
+power-law diagonal formula for the reproduction kernel. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z =
+      ((1 : Complex) -
+          BoundaryScalarObstruction.complexEuclideanBallHermitian
+            D.dimension (D.identify z) (D.identify z)) ^
+        (-(D.exponent : Int)) :=
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_closedForm
+    D z
+
 /-- Data for the global complex-hyperbolic identification stage.
 
 The global power-law kernel and the global topology/domain package are imported
