@@ -504,6 +504,59 @@ def global_radial_weight_rigidity {P : ReproductionProblem}
     (h : GlobalRadialWeight P) : GlobalBergmanPowerLaw P :=
   h.radialWeight.toGlobalBergmanPowerLaw
 
+/-- Data package retaining the full GBR.1 radial-weight rigidity route from a
+global radial-weight input to the selected global Bergman power-law kernel. -/
+structure RadialWeightRigidityProofData (P : ReproductionProblem) where
+  inputs : GlobalRadialWeight P
+  radialWeight : BergmanRadialWeight P
+  radialWeight_eq : radialWeight = inputs.radialWeight
+  globalPowerLaw : GlobalBergmanPowerLaw P
+  globalPowerLaw_eq : globalPowerLaw = global_radial_weight_rigidity inputs
+
+/-- Build the data-carrying GBR.1 radial-weight rigidity package. -/
+def radial_weight_rigidity_proof_data {P : ReproductionProblem}
+    (h : GlobalRadialWeight P) : RadialWeightRigidityProofData P where
+  inputs := h
+  radialWeight := h.radialWeight
+  radialWeight_eq := rfl
+  globalPowerLaw := global_radial_weight_rigidity h
+  globalPowerLaw_eq := rfl
+
+@[simp]
+theorem radial_weight_rigidity_proof_data_inputs {P : ReproductionProblem}
+    (h : GlobalRadialWeight P) :
+    (radial_weight_rigidity_proof_data h).inputs = h :=
+  rfl
+
+namespace RadialWeightRigidityProofData
+
+variable {P : ReproductionProblem} (D : RadialWeightRigidityProofData P)
+
+/-- The package retains the concrete radial-weight calculation. -/
+theorem radialWeight_eq_powerLawProfile :
+    ∀ z : P.Point,
+      D.radialWeight.radialWeight z =
+        D.radialWeight.identity.powerLawProfile (D.radialWeight.radius z) :=
+  D.radialWeight.radialWeight_eq_powerLawProfile
+
+/-- The package projects to the selected global Bergman power-law kernel. -/
+def toGlobalBergmanPowerLaw : GlobalBergmanPowerLaw P :=
+  D.globalPowerLaw
+
+/-- The selected global Bergman power-law identifies the problem kernel with
+its model kernel. -/
+theorem kernel_eq_powerLaw :
+    P.Kernel = D.globalPowerLaw.powerLaw.modelKernel :=
+  D.globalPowerLaw.kernel_eq_powerLaw
+
+/-- The selected global Bergman power-law has Hermitian reproduction kernel. -/
+theorem kernel_hermitian
+    (D : RadialWeightRigidityProofData P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanPowerLaw.kernel_hermitian D.globalPowerLaw z w
+
+end RadialWeightRigidityProofData
+
 /-- Package a closed-form complex-ball kernel as global Bergman power-law data. -/
 noncomputable def BergmanPowerLawData.ofClosedFormBall {P : ReproductionProblem}
     (D : BoundaryScalarObstruction.ClosedFormBergmanPowerLawData P) :
@@ -980,6 +1033,84 @@ def taylor_path_global_bergman_rigidity {P : ReproductionProblem}
     (h : TaylorPathInductionHypotheses.{u, v} P) :
     GlobalBergmanPowerLaw P :=
   h.toGlobalBergmanPowerLaw
+
+/-- Data package retaining the full Taylor-path route used by GBR.3-GBR.6:
+finite convolution estimates, boundary-transfer witnesses, correction
+vanishing, and the final global Bergman power-law package. -/
+structure TaylorPathRigidityProofData (P : ReproductionProblem) where
+  inputs : TaylorPathInductionHypotheses.{u, v} P
+  forcing : TaylorPathForcingData.{u, v} P inputs.expansion
+  forcing_eq : forcing = inputs.forcing
+  globalPowerLaw : GlobalBergmanPowerLaw P
+  globalPowerLaw_eq : globalPowerLaw = taylor_path_global_bergman_rigidity inputs
+
+/-- Build the data-carrying GBR Taylor-path rigidity package. -/
+def taylor_path_rigidity_proof_data {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    TaylorPathRigidityProofData.{u, v} P where
+  inputs := h
+  forcing := h.forcing
+  forcing_eq := rfl
+  globalPowerLaw := taylor_path_global_bergman_rigidity h
+  globalPowerLaw_eq := rfl
+
+@[simp]
+theorem taylor_path_rigidity_proof_data_inputs {P : ReproductionProblem}
+    (h : TaylorPathInductionHypotheses.{u, v} P) :
+    (taylor_path_rigidity_proof_data h).inputs = h :=
+  rfl
+
+namespace TaylorPathRigidityProofData
+
+variable {P : ReproductionProblem} (D : TaylorPathRigidityProofData.{u, v} P)
+
+/-- The package retains the order-`J` boundary-transfer witness. -/
+def boundaryTransferAt (J : Nat) :
+    OrderJBoundaryTransfer.{u, v} D.inputs.expansion J :=
+  D.inputs.boundaryTransferAt J
+
+/-- The package retains the order-`J` convolution-size estimate. -/
+theorem convolution_size_estimate (J : Nat) :
+    (D.inputs.boundaryTransfer.convolutionEstimate J).convolution.convolutionSum =
+      (D.inputs.boundaryTransfer.convolutionEstimate J).convolution.leadingCoefficient :=
+  D.inputs.convolution_size_estimate J
+
+/-- The package retains the concrete boundary-transfer non-radiality route. -/
+theorem boundaryTransfer_isNonRadial (J : Nat)
+    (R : OrderJRadialCorrection D.inputs.expansion J) :
+    (D.boundaryTransferAt J).deformationFactor.IsNonRadial :=
+  D.inputs.boundaryTransfer_isNonRadial J R
+
+/-- The package retains the proof that every Taylor correction vanishes. -/
+theorem corrections_vanish :
+    ∀ J : Nat, D.inputs.expansion.correctionAt J = 0 :=
+  D.inputs.corrections_vanish
+
+/-- The package retains the pointwise correction-vanishing theorem. -/
+theorem correctionAt_eq_zero (J : Nat) :
+    D.inputs.expansion.correctionAt J = 0 :=
+  D.inputs.correctionAt_eq_zero J
+
+/-- The package retains the kernel equality with the Taylor base power-law
+model. -/
+theorem kernel_eq_basePowerLaw :
+    P.Kernel = D.inputs.expansion.basePowerLaw.modelKernel :=
+  D.inputs.kernel_eq_basePowerLaw
+
+/-- The package projects to the selected global Bergman power-law kernel. -/
+def toGlobalBergmanPowerLaw : GlobalBergmanPowerLaw P :=
+  D.globalPowerLaw
+
+/-- The selected global Bergman power-law identifies the problem kernel with
+its selected model kernel. -/
+theorem globalPowerLaw_kernel_eq_powerLaw :
+    P.Kernel = D.globalPowerLaw.powerLaw.modelKernel := by
+  rw [D.globalPowerLaw_eq]
+  exact
+    TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw_kernel_eq_powerLaw
+      D.inputs
+
+end TaylorPathRigidityProofData
 
 end GlobalBergmanRigidity
 end Drk

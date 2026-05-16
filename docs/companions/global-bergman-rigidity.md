@@ -15,12 +15,12 @@ final complex-hyperbolic identification.
 
 | ID | Paper Statement | Informal Role | Likely Lean Target | FPL Dependency |
 | --- | --- | --- | --- | --- |
-| GBR.1 | Theorem: global radial-weight rigidity | Global Bergman radial weight forces power-law kernel through a structured radial profile and reconstruction bridge | `RadialWeightPowerLawIdentity`, `BergmanRadialWeight.toGlobalBergmanPowerLaw`, `global_radial_weight_rigidity` | Supports FPL 10.1-11.1 |
+| GBR.1 | Theorem: global radial-weight rigidity | Global Bergman radial weight forces power-law kernel through a structured radial profile and reconstruction bridge | `RadialWeightPowerLawIdentity`, `BergmanRadialWeight.toGlobalBergmanPowerLaw`, `RadialWeightRigidityProofData`, `radial_weight_rigidity_proof_data`, `RadialWeightRigidityProofData.toGlobalBergmanPowerLaw`, `global_radial_weight_rigidity` | Supports FPL 10.1-11.1 |
 | GBR.2 | Remark: global problem reduces to proving Bergman radial weight | Records bridge from scalar obstruction to global radial-weight form | `GlobalRadialWeight`, `BergmanRadialWeight`, `RadialWeightPowerLawIdentity` | Supports FPL 10.1 |
 | GBR.3 | Lemma: convolution-size estimate | Finite coefficient convolution collapses to the leading order-`J` term once off-leading summands vanish | `FiniteCoefficientConvolution`, `ConvolutionSizeEstimate`, `TaylorPathForcingData.convolution_size_estimate` | Supports GBR.5 |
 | GBR.4 | Lemma: order-J coefficient correction changes boundary deformation factor | Connects coefficient perturbation to nonconstant boundary factor | `OrderJCoefficientCorrection.changes_boundary_deformation` | Uses BSO.5/BSO.6 |
 | GBR.5 | Lemma: order-J radial correction forces order-J coefficient correction | Taylor-path forcing step, now through an explicit nonzero boundary-transfer witness routed through the BSO two-axis witness interface rather than an arbitrary forcing map | `OrderJRadialCorrection`, `OrderJBoundaryTransfer`, `OrderJBoundaryTransfer.twoAxisFrame`, `OrderJBoundaryTransfer.nonRadialWitness`, `TaylorPathBoundaryTransferData.toTaylorPathForcingData`, `TaylorPathInductionHypotheses.boundaryTransfer_valuesSeparate`, `TaylorPathInductionHypotheses.boundaryTransfer_isNonRadial` | Supports GBR.6 |
-| GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.convolution_size_estimate`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
+| GBR.6 | Theorem: Taylor-path induction scheme for global Bergman rigidity | Vanishing of all Taylor corrections gives global Bergman form through explicit Taylor-completion data | `TaylorPathCompletionData`, `TaylorPathInductionHypotheses.convolution_size_estimate`, `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw`, `TaylorPathRigidityProofData`, `taylor_path_rigidity_proof_data`, `TaylorPathRigidityProofData.toGlobalBergmanPowerLaw` | Feeds FPL 11.1-13.1 |
 | GBR.7 | Remark: global topology/domain package | Marks imported global-geometry obligations for FPL's final identification | `CompleteGlobalModel`, `SimplyConnectedGlobalModel`, `NormalizedBallModel`, `GlobalCH2TopologyData` | Supplies FPL 12.1-12.3 |
 
 ## Constructed Bridges
@@ -94,6 +94,13 @@ final complex-hyperbolic identification.
 - `GlobalBergmanPowerLaw.modelKernel_hermitian`
 - `GlobalBergmanPowerLaw.kernel_eq_powerLaw`
 - `GlobalBergmanPowerLaw.kernel_hermitian`
+- `RadialWeightRigidityProofData`
+- `RadialWeightRigidityProofData.radialWeight_eq_powerLawProfile`
+- `RadialWeightRigidityProofData.toGlobalBergmanPowerLaw`
+- `RadialWeightRigidityProofData.kernel_eq_powerLaw`
+- `RadialWeightRigidityProofData.kernel_hermitian`
+- `radial_weight_rigidity_proof_data`
+- `radial_weight_rigidity_proof_data_inputs`
 - `CompleteGlobalModel`
 - `CompleteGlobalModel.toGlobalComplete`
 - `CompleteGlobalModel.completeSpace_holds`
@@ -193,5 +200,16 @@ final complex-hyperbolic identification.
 - `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw`
 - `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw_powerLaw`
 - `TaylorPathInductionHypotheses.toGlobalBergmanPowerLaw_kernel_eq_powerLaw`
+- `TaylorPathRigidityProofData`
+- `TaylorPathRigidityProofData.boundaryTransferAt`
+- `TaylorPathRigidityProofData.convolution_size_estimate`
+- `TaylorPathRigidityProofData.boundaryTransfer_isNonRadial`
+- `TaylorPathRigidityProofData.corrections_vanish`
+- `TaylorPathRigidityProofData.correctionAt_eq_zero`
+- `TaylorPathRigidityProofData.kernel_eq_basePowerLaw`
+- `TaylorPathRigidityProofData.toGlobalBergmanPowerLaw`
+- `TaylorPathRigidityProofData.globalPowerLaw_kernel_eq_powerLaw`
+- `taylor_path_rigidity_proof_data`
+- `taylor_path_rigidity_proof_data_inputs`
 - `global_radial_weight_rigidity`
 - `taylor_path_global_bergman_rigidity`
