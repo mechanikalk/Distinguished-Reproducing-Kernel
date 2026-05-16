@@ -194,6 +194,106 @@ namespace ExteriorAbsorptionData
 
 variable {P : ReproductionProblem} (D : ExteriorAbsorptionData P)
 
+/-- Assemble theorem-ready exterior-absorption data from a section-absorption
+form and its two numerical witnesses. -/
+def ofSectionAbsorptionForm
+    (form : SectionAbsorptionForm P)
+    (contactCompatible : form.BoundaryContactCompatible)
+    (rankOneExterior : RankOneExteriorData form) :
+    ExteriorAbsorptionData P where
+  form := form
+  contactCompatible := contactCompatible
+  rankOneExterior := rankOneExterior
+
+@[simp]
+theorem ofSectionAbsorptionForm_form
+    (form : SectionAbsorptionForm P)
+    (contactCompatible : form.BoundaryContactCompatible)
+    (rankOneExterior : RankOneExteriorData form) :
+    (ofSectionAbsorptionForm form contactCompatible rankOneExterior).form =
+      form :=
+  rfl
+
+/-- Assemble theorem-ready exterior-absorption data directly from a Bergman
+kernel identified with the reproduction kernel. -/
+noncomputable def ofBergmanKernel
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber)) :
+    ExteriorAbsorptionData P :=
+  ofSectionAbsorptionForm
+    (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+      absorber_channel_eq complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber)
+    contactCompatible rankOneExterior
+
+@[simp]
+theorem ofBergmanKernel_form
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber)) :
+    (ofBergmanKernel K hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior).form =
+      SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber :=
+  rfl
+
+/-- Exterior-absorption data assembled from a Bergman kernel retains the
+log-diagonal potential formula through its section-absorption form. -/
+theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
+    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
+    (channel : ReproductionChannel P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+        absorber_channel_eq complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
+          absorber_channel_eq complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber))
+    (z : P.Point) :
+    (ofBergmanKernel K hK channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior).form.geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  SectionAbsorptionForm.ofBergmanKernel_potential_eq_log_kernel_diagonal
+    K hK channel absorber absorber_channel_eq complexDimension
+    boundaryContactDegree boundaryContactDegree_eq_absorber z
+
 /-- The packaged exterior data supplies rank-one exterior nilpotence. -/
 theorem rankOneExteriorNilpotent :
     D.form.RankOneExteriorNilpotent :=
