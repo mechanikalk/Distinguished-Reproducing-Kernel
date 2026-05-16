@@ -44,6 +44,11 @@ Current Lean coverage:
 - `ComplexCoordinateSpace` now carries the standard coordinate Hermitian
   pairing `complexCoordinateHermitian`, and the complex ball exposes
   `complexBallHermitian` with conjugate-symmetry and ball-center zero lemmas.
+- `ComplexEuclideanSpace` and `ComplexEuclideanOpenUnitBall` now wrap
+  mathlib's `EuclideanSpace Complex (Fin n)` for the `ell^2` ball model; the
+  associated Hermitian pairing has conjugate symmetry, center zero lemmas,
+  diagonal real part `‖z‖^2`, and nonzero diagonal denominator
+  `1 - <z,z>` on the open ball.
 - The closed-form complex-ball power-law kernel now exposes Hermitian symmetry
   through `complexBallBergmanPowerLawKernel_hermitian`, its pulled-back version,
   and the resulting `ClosedFormBergmanPowerLawData.kernel_hermitian` theorem.

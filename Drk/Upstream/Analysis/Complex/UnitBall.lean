@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
@@ -237,6 +238,96 @@ theorem complexBallHermitian_zero_right (n : Nat)
     (z : ComplexOpenUnitBall n) :
     complexBallHermitian n z 0 = 0 := by
   simp [complexBallHermitian]
+
+/-- Finite-dimensional complex Euclidean coordinate space with the `ℓ²`
+inner-product norm from mathlib. -/
+abbrev ComplexEuclideanSpace (n : Nat) :=
+  EuclideanSpace Complex (Fin n)
+
+/-- The open unit ball in finite-dimensional complex Euclidean space. -/
+abbrev ComplexEuclideanOpenUnitBall (n : Nat) :=
+  OpenUnitBall (ComplexEuclideanSpace n)
+
+/-- The closed unit ball in finite-dimensional complex Euclidean space. -/
+abbrev ComplexEuclideanClosedUnitBall (n : Nat) :=
+  ClosedUnitBall (ComplexEuclideanSpace n)
+
+/-- The unit sphere in finite-dimensional complex Euclidean space. -/
+abbrev ComplexEuclideanUnitSphere (n : Nat) :=
+  UnitSphere (ComplexEuclideanSpace n)
+
+/-- The standard Hermitian pairing on the Euclidean complex ball. -/
+noncomputable def complexEuclideanBallHermitian (n : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) : Complex :=
+  inner Complex (z : ComplexEuclideanSpace n) (w : ComplexEuclideanSpace n)
+
+/-- The Euclidean complex-ball Hermitian pairing is conjugate symmetric. -/
+theorem complexEuclideanBallHermitian_conj_symm (n : Nat)
+    (z w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n w z =
+      star (complexEuclideanBallHermitian n z w) := by
+  change inner Complex (w : ComplexEuclideanSpace n) (z : ComplexEuclideanSpace n) =
+    star (inner Complex (z : ComplexEuclideanSpace n) (w : ComplexEuclideanSpace n))
+  exact (inner_conj_symm (𝕜 := Complex)
+    (x := (w : ComplexEuclideanSpace n))
+    (y := (z : ComplexEuclideanSpace n))).symm
+
+/-- The Euclidean complex-ball Hermitian pairing is zero on the left at the
+ball center. -/
+@[simp]
+theorem complexEuclideanBallHermitian_zero_left (n : Nat)
+    (w : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n 0 w = 0 := by
+  simp [complexEuclideanBallHermitian]
+
+/-- The Euclidean complex-ball Hermitian pairing is zero on the right at the
+ball center. -/
+@[simp]
+theorem complexEuclideanBallHermitian_zero_right (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    complexEuclideanBallHermitian n z 0 = 0 := by
+  simp [complexEuclideanBallHermitian]
+
+/-- The real part of the diagonal Euclidean Hermitian pairing is the squared
+Euclidean norm. -/
+theorem complexEuclideanBallHermitian_diag_re (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    Complex.re (complexEuclideanBallHermitian n z z) =
+      ‖(z : ComplexEuclideanSpace n)‖ ^ 2 := by
+  simpa [complexEuclideanBallHermitian] using
+    (inner_self_eq_norm_sq (𝕜 := Complex)
+      (x := (z : ComplexEuclideanSpace n)))
+
+/-- Points in the Euclidean open unit ball have Hermitian diagonal strictly
+less than one. -/
+theorem complexEuclideanBallHermitian_diag_re_lt_one (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    Complex.re (complexEuclideanBallHermitian n z z) < 1 := by
+  rw [complexEuclideanBallHermitian_diag_re]
+  have hnorm_lt : ‖(z : ComplexEuclideanSpace n)‖ < 1 := z.property
+  have hnorm_nonneg : 0 ≤ ‖(z : ComplexEuclideanSpace n)‖ := norm_nonneg _
+  have hsq :
+      ‖(z : ComplexEuclideanSpace n)‖ * ‖(z : ComplexEuclideanSpace n)‖ < 1 * 1 :=
+    mul_lt_mul_of_lt_of_le_of_nonneg_of_pos hnorm_lt hnorm_lt.le hnorm_nonneg zero_lt_one
+  simpa [pow_two] using hsq
+
+/-- The diagonal denominator `1 - ⟪z,z⟫` has strictly positive real part on the
+Euclidean open unit ball. -/
+theorem complexEuclideanBall_one_sub_diag_re_pos (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    0 < Complex.re ((1 : Complex) - complexEuclideanBallHermitian n z z) := by
+  have hlt := complexEuclideanBallHermitian_diag_re_lt_one n z
+  simpa [Complex.sub_re] using sub_pos.mpr hlt
+
+/-- The diagonal denominator `1 - ⟪z,z⟫` is nonzero on the Euclidean open unit
+ball. -/
+theorem complexEuclideanBall_one_sub_diag_ne_zero (n : Nat)
+    (z : ComplexEuclideanOpenUnitBall n) :
+    (1 : Complex) - complexEuclideanBallHermitian n z z ≠ 0 := by
+  intro hzero
+  have hpos := complexEuclideanBall_one_sub_diag_re_pos n z
+  rw [hzero] at hpos
+  norm_num at hpos
 
 end Upstream
 end Drk
