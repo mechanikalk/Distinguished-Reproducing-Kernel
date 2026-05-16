@@ -70,6 +70,8 @@ final complex-hyperbolic identification.
 - `GlobalBergmanPowerLaw.ofClosedFormBall` imports the closed-form complex-ball
   kernel package from BSO, so the global paper can share the same
   `(1 - sum_i star z_i * w_i)^(-gamma)` model instead of duplicating it.
+  The global power-law package now carries Hermitian symmetry of the selected
+  model kernel and exports it back to the reproduction kernel.
 
 ## Export Candidates
 
@@ -84,7 +86,9 @@ final complex-hyperbolic identification.
 - `BergmanRadialWeight.radialWeight_eq_powerLawProfile`
 - `GlobalBergmanPowerLaw`
 - `GlobalBergmanPowerLaw.exponent_ne_zero`
+- `GlobalBergmanPowerLaw.modelKernel_hermitian`
 - `GlobalBergmanPowerLaw.kernel_eq_powerLaw`
+- `GlobalBergmanPowerLaw.kernel_hermitian`
 - `CompleteGlobalModel`
 - `CompleteGlobalModel.completeSpace_holds`
 - `SimplyConnectedGlobalModel`

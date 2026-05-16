@@ -30,6 +30,8 @@ structure BergmanPowerLawData (P : ReproductionProblem) where
   exponent : Nat
   exponent_ne_zero : exponent ≠ 0
   modelKernel : P.Point -> P.Point -> Complex
+  modelKernel_hermitian :
+    ∀ z w : P.Point, modelKernel w z = star (modelKernel z w)
 
 /-- The kernel has global Bergman power-law form. -/
 structure GlobalBergmanPowerLaw (P : ReproductionProblem) where
@@ -337,9 +339,26 @@ variable {P : ReproductionProblem} (G : GlobalBergmanPowerLaw P)
 theorem exponent_ne_zero : G.powerLaw.exponent ≠ 0 :=
   G.powerLaw.exponent_ne_zero
 
+/-- The selected power-law model kernel is Hermitian. -/
+theorem modelKernel_hermitian (z w : P.Point) :
+    G.powerLaw.modelKernel w z = star (G.powerLaw.modelKernel z w) :=
+  G.powerLaw.modelKernel_hermitian z w
+
 /-- The selected power-law kernel is the reproduction kernel. -/
 theorem kernel_eq_powerLaw : P.Kernel = G.powerLaw.modelKernel :=
   G.kernel_eq_model
+
+/-- The reproduction kernel is Hermitian once global Bergman power-law data
+identifies it with the selected model kernel. -/
+theorem kernel_hermitian (G : GlobalBergmanPowerLaw P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) := by
+  calc
+    P.Kernel w z = G.powerLaw.modelKernel w z := by
+      rw [G.kernel_eq_model]
+    _ = star (G.powerLaw.modelKernel z w) :=
+      G.modelKernel_hermitian z w
+    _ = star (P.Kernel z w) := by
+      rw [G.kernel_eq_model]
 
 end GlobalBergmanPowerLaw
 
@@ -432,6 +451,8 @@ noncomputable def BergmanPowerLawData.ofClosedFormBall {P : ReproductionProblem}
   exponent := D.exponent
   exponent_ne_zero := D.exponent_ne_zero
   modelKernel := D.modelKernel
+  modelKernel_hermitian :=
+    BoundaryScalarObstruction.ClosedFormBergmanPowerLawData.modelKernel_hermitian D
 
 /-- Closed-form complex-ball data gives the global Bergman power-law package. -/
 noncomputable def GlobalBergmanPowerLaw.ofClosedFormBall {P : ReproductionProblem}

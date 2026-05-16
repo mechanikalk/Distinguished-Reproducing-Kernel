@@ -201,6 +201,13 @@ theorem kernel_eq_powerLaw :
     P.Kernel = C.globalPowerLaw.powerLaw.modelKernel :=
   C.globalPowerLaw.kernel_eq_powerLaw
 
+/-- Curvature normalization inherits Hermitian symmetry of the selected global
+power-law kernel. -/
+theorem kernel_hermitian (C : CurvatureNormalizationData P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
+    C.globalPowerLaw z w
+
 /-- Curvature normalization records the forced complex dimension. -/
 theorem complexDimension_forced : C.complexDimension = 2 :=
   C.complexDimension_eq_two
@@ -259,6 +266,13 @@ model. -/
 theorem kernel_eq_powerLaw :
     P.Kernel = G.curvature.globalPowerLaw.powerLaw.modelKernel :=
   G.curvature.kernel_eq_powerLaw
+
+/-- Global `CH²` identification retains Hermitian symmetry of the selected
+kernel. -/
+theorem kernel_hermitian (G : GlobalCH2IdentificationData.{u, v} P)
+    (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  CurvatureNormalizationData.kernel_hermitian G.curvature z w
 
 /-- Global `CH²` identification retains the forced complex dimension. -/
 theorem complexDimension_forced :
@@ -390,6 +404,12 @@ theorem kernel_eq_powerLaw :
     P.Kernel =
       C.globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel :=
   C.canonicalKernel_eq_powerLaw
+
+/-- The canonical model keeps Hermitian symmetry of the selected kernel. -/
+theorem kernel_hermitian (C : CanonicalCH2NormalizationData.{u, v} P)
+    (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  GlobalCH2IdentificationData.kernel_hermitian C.globalIdentification z w
 
 /-- The canonical model has the forced complex dimension. -/
 theorem complexDimension_forced :
