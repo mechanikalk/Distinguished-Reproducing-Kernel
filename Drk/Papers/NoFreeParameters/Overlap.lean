@@ -241,6 +241,50 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
     (ofClosedFormEuclideanBall D).normalizedOverlap z z = 1 :=
   (ofClosedFormEuclideanBall D).normalizedOverlap_diag_eq_one z
 
+/-- The lightweight left-diagonal closed-form normalization is identically one
+along the center row.
+
+This is a useful guardrail: exact coincidence cannot be derived from this
+constructor alone on a nontrivial ball. A genuinely diagonal coincidence
+theorem must use a stronger normalization package or carry the analytic
+coincidence criterion explicitly. -/
+@[simp]
+theorem ofClosedFormEuclideanBall_normalizedOverlap_center_left
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (w : P.Point) :
+    (ofClosedFormEuclideanBall D).normalizedOverlap D.center w = 1 := by
+  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq]
+  simp
+
+/-- Any exact-coincidence criterion supplied for the lightweight left-diagonal
+closed-form normalization forces every point to equal the Euclidean center. -/
+theorem ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (ofClosedFormEuclideanBall D).normalizedOverlap z w = 1 -> z = w)
+    (w : P.Point) :
+    D.center = w :=
+  exact_coincidence D.center w
+    (ofClosedFormEuclideanBall_normalizedOverlap_center_left D w)
+
+/-- The lightweight left-diagonal closed-form exact-coincidence criterion
+collapses the whole point carrier to a subsingleton. -/
+theorem ofClosedFormEuclideanBall_exact_coincidence_subsingleton
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (ofClosedFormEuclideanBall D).normalizedOverlap z w = 1 -> z = w) :
+    Subsingleton P.Point := by
+  refine ⟨fun z w => ?_⟩
+  have hz : D.center = z :=
+    ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
+      D exact_coincidence z
+  have hw : D.center = w :=
+    ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
+      D exact_coincidence w
+  exact hz.symm.trans hw
+
 /-- Use a kernel-normalized overlap as holomorphic normalized-overlap data once
 the analytic layer supplies a concrete holomorphy certificate. -/
 noncomputable def toHolomorphicNormalizedOverlapData
@@ -1142,6 +1186,30 @@ theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
 theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
     D.normalizedOverlap z w ≠ 1 :=
   D.toKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
+
+/-- The closed-form package inherits the center-row constancy of the
+left-diagonal normalized overlap. -/
+@[simp]
+theorem normalizedOverlap_center_left (w : P.Point) :
+    D.normalizedOverlap D.closedForm.center w = 1 :=
+  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
+    D.closedForm w
+
+/-- The stored exact-coincidence criterion for the left-diagonal closed-form
+package forces every point to be the Euclidean center. -/
+theorem exact_coincidence_forces_center_eq (w : P.Point) :
+    D.closedForm.center = w :=
+  D.exact_coincidence D.closedForm.center w
+    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
+      D.closedForm w)
+
+/-- A left-diagonal closed-form coincidence package can only exist on a
+subsingleton point carrier. -/
+theorem point_subsingleton
+    (D : ClosedFormEuclideanNormalizedCoincidenceData P) :
+    Subsingleton P.Point :=
+  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_subsingleton
+    D.closedForm D.exact_coincidence
 
 end ClosedFormEuclideanNormalizedCoincidenceData
 

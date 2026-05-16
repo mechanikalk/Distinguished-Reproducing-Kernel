@@ -59,6 +59,17 @@ imported companion-paper outputs and structured FPL data.
 
 ## Recent Integration Evidence
 
+- Claim 2.3 now records the obstruction to deriving exact coincidence from the
+  lightweight left-diagonal closed-form normalizer:
+  `KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left`
+  proves the center row is identically one, while
+  `KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq`,
+  `KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_subsingleton`,
+  `ClosedFormEuclideanNormalizedCoincidenceData.exact_coincidence_forces_center_eq`,
+  and `ClosedFormEuclideanNormalizedCoincidenceData.point_subsingleton` show
+  that any exact-coincidence criterion for that left normalizer collapses the
+  point carrier. Exact coincidence therefore remains routed through an explicit
+  analytic witness or a stronger non-left normalization package.
 - FPL Sections 8.6 and 13.1 now retain the data-carrying exterior absorption
   route at the final ladder layer via
   `SelectionFromLadderData.singleChannelExteriorAbsorptionData`,
