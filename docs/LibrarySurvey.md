@@ -76,6 +76,11 @@ Current Lean coverage:
   `InducesMetric` wrapper now requires concrete metric-tensor witness data
   instead of being a vacuous proposition, and `InducedMetricData.ofMetricTensor`
   retains the supplied tensor while projecting to the compatibility wrapper.
+- Positive scalar multiplication of a Bergman kernel is now connected to the
+  Kähler-potential layer: `fromBergmanKernel_nnrealSMul` identifies the induced
+  potential with an additive constant shift, and
+  `fromBergmanKernel_nnrealSMul_differsByConstant` packages the invariant
+  relation.
 
 ## Mathlib Coverage
 

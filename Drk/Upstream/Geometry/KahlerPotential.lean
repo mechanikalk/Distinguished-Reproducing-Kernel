@@ -108,6 +108,20 @@ theorem fromBergmanKernel_pullback {Ω Ω' : Type u} (K : BergmanKernel Ω) (f :
   ext z
   rfl
 
+/-- Positive scalar multiplication of a Bergman kernel adds the logarithm of
+the scalar to the induced Kähler potential. -/
+theorem fromBergmanKernel_nnrealSMul {Ω : Type u} (r : NNReal)
+    (K : BergmanKernel Ω) (hr : 0 < r) :
+    fromBergmanKernel (K.nnrealSMul r hr) =
+      (fromBergmanKernel K).addConst (Real.log (r : ℝ)) := by
+  ext z
+  simp [fromBergmanKernel, BergmanKernel.potential,
+    addConst]
+  rw [Real.log_mul]
+  · ring
+  · exact ne_of_gt (by exact_mod_cast hr : 0 < (r : ℝ))
+  · exact ne_of_gt (K.diagonalReal_pos z)
+
 /-- Two Kähler potentials differing by an additive constant. This is the function-level
 equivalence relation that later metric constructions should quotient by or prove invariant under. -/
 def DiffersByConstant {Ω : Type u} (φ ψ : KahlerPotential Ω) : Prop :=
@@ -155,6 +169,15 @@ theorem differsByConstant_pullback {Ω Ω' : Type u}
   refine ⟨c, ?_⟩
   intro z
   exact hc (f z)
+
+/-- Positive scalar multiplication of a Bergman kernel does not change its
+induced Kähler potential except by an additive constant. -/
+theorem fromBergmanKernel_nnrealSMul_differsByConstant {Ω : Type u}
+    (r : NNReal) (K : BergmanKernel Ω) (hr : 0 < r) :
+    (fromBergmanKernel K).DiffersByConstant
+      (fromBergmanKernel (K.nnrealSMul r hr)) := by
+  rw [fromBergmanKernel_nnrealSMul]
+  exact differsByConstant_addConst (fromBergmanKernel K) (Real.log (r : ℝ))
 
 /-- A lightweight metric-tensor carrier on a space `Ω`.
 
