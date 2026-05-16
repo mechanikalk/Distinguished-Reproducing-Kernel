@@ -237,6 +237,28 @@ noncomputable def curvature_normalization_of_global_powerLaw {P : ReproductionPr
   holomorphicSectionalCurvature := -1
   holomorphicSectionalCurvature_eq_neg_one := rfl
 
+/-- Construct the canonical curvature normalization directly from the
+Euclidean closed-form complex-ball package.  This is the norm-compatible route
+for later diagonal and potential arguments. -/
+noncomputable def curvature_normalization_of_closedFormEuclideanBall
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
+    CurvatureNormalized P :=
+  curvature_normalization_of_global_powerLaw
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall D)
+    complexDimension dimension_eq_two
+
+/-- The Euclidean closed-form curvature-normalization route retains nonzero
+diagonal values of the reproduction kernel. -/
+theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_ne_zero
+    {P : ReproductionProblem}
+    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall_kernel_diag_ne_zero
+    D z
+
 /-- Data for the global complex-hyperbolic identification stage.
 
 The global power-law kernel and the global topology/domain package are imported
