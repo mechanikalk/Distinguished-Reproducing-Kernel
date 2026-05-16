@@ -2139,6 +2139,53 @@ theorem selection_hypotheses_data_of_boundaryRigidityProofData_hyperbolicData
       hyperbolic_bergman_class_data_of_boundaryRigidityProofData bsoData hLocal :=
   rfl
 
+/-- The BSO-proof-data selection-hypothesis route exposes the retained
+boundary model directly. -/
+@[simp]
+theorem selection_hypotheses_data_of_boundaryRigidityProofData_boundaryPowerLawModel
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
+      hLocal).boundaryPowerLawModel = bsoData.boundaryModel :=
+  rfl
+
+/-- The BSO-proof-data selection-hypothesis route exposes the retained
+boundary-model kernel equality. -/
+theorem selection_hypotheses_data_of_boundaryRigidityProofData_boundaryKernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The BSO-proof-data selection-hypothesis route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
+/-- The BSO-proof-data selection-hypothesis route keeps the supplied local
+scalar-rigidity rejection of constant first variations. -/
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_rejectsConstantFirstVariation
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  hLocal.rejectsConstantFirstVariation perturbation
+
 /-- Build data-carrying FPL selection hypotheses directly from the
 data-carrying BSO and SOR proof packages. -/
 def selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
@@ -2166,6 +2213,56 @@ theorem
       hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
         bsoData sorData :=
   rfl
+
+/-- The fully packaged BSO/SOR selection-hypothesis route exposes the retained
+boundary model directly. -/
+@[simp]
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryPowerLawModel
+    {P : ReproductionProblem}
+    (hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
+      hExact bsoData sorData).boundaryPowerLawModel = bsoData.boundaryModel :=
+  rfl
+
+/-- The fully packaged BSO/SOR selection-hypothesis route exposes the retained
+boundary-model kernel equality. -/
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryKernel_eq_powerLaw
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
+    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
+  bsoData.boundaryModel.kernel_eq_powerLaw
+
+/-- The fully packaged BSO/SOR selection-hypothesis route rejects holomorphic
+nonconstant boundary deformations through the retained BSO proof data. -/
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
+    False :=
+  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
+
+/-- The fully packaged BSO/SOR selection-hypothesis route keeps local scalar
+rigidity from the retained SOR monomial-rigidity proof package. -/
+theorem
+    selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsConstantFirstVariation
+    {P : ReproductionProblem}
+    (_hExact : NonProjectiveExact P)
+    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
+    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
+    (perturbation :
+      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
+    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
+  ScalarObstructionRigidity.MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode
+    sorData perturbation
 
 end NoFreeParameters
 end Drk
