@@ -396,6 +396,23 @@ theorem holomorphicSectionalCurvature_forced :
     D.curvature.holomorphicSectionalCurvature = -1 :=
   D.curvature.holomorphicSectionalCurvature_forced
 
+/-- The ladder output retains the GBR-selected global power-law package. -/
+def globalPowerLaw :
+    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
+  D.curvature.globalPowerLaw
+
+/-- The ladder output retains the kernel equality to the GBR global
+power-law model. -/
+theorem globalKernel_eq_powerLaw :
+    P.Kernel = D.globalPowerLaw.powerLaw.modelKernel :=
+  D.curvature.kernel_eq_powerLaw
+
+/-- The ladder output retains Hermitian symmetry inherited from the GBR global
+power-law package. -/
+theorem globalKernel_hermitian (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  D.curvature.kernel_hermitian z w
+
 /-- The stored global identification uses the stored curvature normalization. -/
 theorem globalIdentificationCurvature_eq :
     D.globalIdentification.curvature = D.curvature :=
