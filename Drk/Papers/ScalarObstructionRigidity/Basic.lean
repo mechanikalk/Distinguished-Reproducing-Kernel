@@ -938,5 +938,160 @@ theorem local_scalar_obstruction_rigidity_of_data {P : ReproductionProblem}
     LocalScalarObstructionRigidity P :=
   h.toLocalScalarObstructionRigidity
 
+/-- Data package retaining the whole monomial-rigidity route from a common
+set of SOR inputs.
+
+This keeps the radial trace, cutoff moment, mixed-coefficient, nonconstancy,
+monomial rigidity, and local scalar-obstruction rigidity stages linked to the
+same `MonomialRigidityInputs`, so downstream FPL imports can use the whole
+route without reconstructing intermediate witnesses. -/
+structure MonomialRigidityProofData (P : ReproductionProblem) where
+  inputs : MonomialRigidityInputs P
+  radialTraceData : ∀ m : Nat, 1 ≤ m -> RadialTraceBoundaryData P m
+  radialTraceData_eq :
+    ∀ m (hm : 1 ≤ m),
+      radialTraceData m hm = radial_trace_boundary_data inputs hm
+  cutoffMomentData : CutoffMomentData P
+  cutoffMomentData_eq :
+    cutoffMomentData = cutoff_moment_data inputs
+  linearMixedCoefficientData : MixedCoefficientData P 1
+  linearMixedCoefficientData_eq :
+    linearMixedCoefficientData = linear_mode_mixed_coefficient_data inputs
+  higherMixedCoefficientData :
+    ∀ m : Nat, 2 ≤ m -> MixedCoefficientData P m
+  higherMixedCoefficientData_eq :
+    ∀ m (hm : 2 ≤ m),
+      higherMixedCoefficientData m hm =
+        higher_mode_mixed_coefficient_data inputs hm
+  linearNonconstantData : NonconstantFirstVariationData P 1
+  linearNonconstantData_eq :
+    linearNonconstantData = linear_monomial_nonconstant_data inputs
+  higherNonconstantData :
+    ∀ m : Nat, 2 ≤ m -> NonconstantFirstVariationData P m
+  higherNonconstantData_eq :
+    ∀ m (hm : 2 ≤ m),
+      higherNonconstantData m hm =
+        higher_monomial_nonconstant_data inputs hm
+  monomialRigidityData : MonomialPerturbationRigidityData P
+  monomialRigidityData_eq :
+    monomialRigidityData = monomial_scalar_obstruction_rigidity_data inputs
+
+/-- Build the full SOR monomial-rigidity proof package from the analytic
+monomial-rigidity inputs. -/
+def monomial_rigidity_proof_data {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) : MonomialRigidityProofData P where
+  inputs := h
+  radialTraceData := fun m hm => radial_trace_boundary_data h hm
+  radialTraceData_eq := by
+    intro m hm
+    rfl
+  cutoffMomentData := cutoff_moment_data h
+  cutoffMomentData_eq := rfl
+  linearMixedCoefficientData := linear_mode_mixed_coefficient_data h
+  linearMixedCoefficientData_eq := rfl
+  higherMixedCoefficientData := fun m hm =>
+    higher_mode_mixed_coefficient_data h (m := m) hm
+  higherMixedCoefficientData_eq := by
+    intro m hm
+    rfl
+  linearNonconstantData := linear_monomial_nonconstant_data h
+  linearNonconstantData_eq := rfl
+  higherNonconstantData := fun m hm =>
+    higher_monomial_nonconstant_data h (m := m) hm
+  higherNonconstantData_eq := by
+    intro m hm
+    rfl
+  monomialRigidityData := monomial_scalar_obstruction_rigidity_data h
+  monomialRigidityData_eq := rfl
+
+@[simp]
+theorem monomial_rigidity_proof_data_inputs {P : ReproductionProblem}
+    (h : MonomialRigidityInputs P) :
+    (monomial_rigidity_proof_data h).inputs = h :=
+  rfl
+
+namespace MonomialRigidityProofData
+
+variable {P : ReproductionProblem} (D : MonomialRigidityProofData P)
+
+/-- The packaged radial-trace stage retains the expected leading coefficient. -/
+theorem radialTraceData_leadingCoefficient {m : Nat} (hm : 1 ≤ m) :
+    (D.radialTraceData m hm).leadingCoefficient =
+      radialTraceLeadingCoefficient D.inputs.dimensionData m := by
+  rw [D.radialTraceData_eq m hm]
+  rfl
+
+/-- The packaged cutoff-moment stage retains the cleared spherical-average
+identity. -/
+theorem cutoffMomentData_cleared_spherical_average :
+    D.cutoffMomentData.sphericalAverageCoefficient *
+        D.cutoffMomentData.coordinateMomentCoefficient =
+      D.cutoffMomentData.totalMomentCoefficient :=
+  D.cutoffMomentData.cleared_spherical_average
+
+/-- The packaged linear mixed-coefficient stage stores the expected
+coefficient. -/
+theorem linearMixedCoefficientData_coefficient :
+    D.linearMixedCoefficientData.coefficient =
+      linearMixedCoefficient D.inputs.dimensionData := by
+  rw [D.linearMixedCoefficientData_eq]
+  rfl
+
+/-- The packaged higher mixed-coefficient stage stores the expected
+coefficient. -/
+theorem higherMixedCoefficientData_coefficient {m : Nat} (hm : 2 ≤ m) :
+    (D.higherMixedCoefficientData m hm).coefficient =
+      higherMixedCoefficient D.inputs.dimensionData m := by
+  rw [D.higherMixedCoefficientData_eq m hm]
+  rfl
+
+/-- The packaged linear nonconstancy stage retains the linear mixed
+coefficient. -/
+theorem linearNonconstantData_mixedCoefficient :
+    D.linearNonconstantData.mixedCoefficient =
+      linearMixedCoefficient D.inputs.dimensionData := by
+  rw [D.linearNonconstantData_eq]
+  rfl
+
+/-- The packaged higher nonconstancy stage retains the higher mixed
+coefficient. -/
+theorem higherNonconstantData_mixedCoefficient {m : Nat} (hm : 2 ≤ m) :
+    (D.higherNonconstantData m hm).mixedCoefficient =
+      higherMixedCoefficient D.inputs.dimensionData m := by
+  rw [D.higherNonconstantData_eq m hm]
+  rfl
+
+/-- The packaged monomial-rigidity stage gives a nonconstant first variation
+at every positive mode. -/
+theorem monomialRigidityData_nonconstantAt
+    (D : MonomialRigidityProofData P) {m : Nat} (hm : 1 ≤ m) :
+    NonconstantFirstVariation P m :=
+  MonomialPerturbationRigidityData.nonconstantAt D.monomialRigidityData hm
+
+/-- Project the package to the paper-facing monomial-rigidity theorem. -/
+theorem toMonomialPerturbationRigidity
+    (D : MonomialRigidityProofData P) :
+    MonomialPerturbationRigidity P :=
+  MonomialPerturbationRigidityData.toMonomialPerturbationRigidity
+    D.monomialRigidityData
+
+/-- The package rules out constant first variation at the lowest nonzero
+mode of a nontrivial perturbation. -/
+theorem rejectsConstantFirstVariationAtLowestMode
+    (D : MonomialRigidityProofData P)
+    (perturbation : NontrivialHolomorphicPerturbation P) :
+    ¬ ConstantFirstVariationAtLowestMode perturbation :=
+  MonomialPerturbationRigidityData.rejectsConstantFirstVariationAtLowestMode
+    D.monomialRigidityData perturbation
+
+/-- Project the package to local scalar-obstruction rigidity. -/
+theorem toLocalScalarObstructionRigidity
+    (D : MonomialRigidityProofData P) :
+    LocalScalarObstructionRigidity P :=
+  MonomialPerturbationRigidityData.toLocalScalarObstructionRigidity
+    D.monomialRigidityData
+
+end MonomialRigidityProofData
+
 end ScalarObstructionRigidity
 end Drk
