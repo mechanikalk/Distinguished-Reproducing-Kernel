@@ -3,9 +3,10 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \sloppy
@@ -138,142 +139,141 @@ with \(K\) a proper substate of \(\SigmaClosed\).
 
 \begin{figure}[p]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.98\textwidth}{!}{%
 \begin{tikzpicture}[
   >=Latex,
-  font=\scriptsize,
-  box/.style={
-    draw,
-    rounded corners=1.5pt,
-    align=left,
-    text width=3.1cm,
-    inner sep=4pt,
-    minimum height=1.05cm
-  },
-  link/.style={->, line width=0.35pt},
-  soft/.style={->, dashed, line width=0.3pt}
+  font=\tiny,
+  box/.style={draw, rounded corners=1.5pt, align=center,
+    inner sep=2.2pt, minimum height=0.62cm, text width=3.45cm},
+  root/.style={box, fill=gray!8},
+  absorb/.style={box, fill=blue!5},
+  overlap/.style={box, fill=green!6},
+  boundary/.style={box, fill=orange!7},
+  perturb/.style={box, fill=red!5},
+  synth/.style={box, fill=cyan!6},
+  final/.style={box, fill=yellow!10},
+  edge/.style={->, line width=0.35pt},
+  crossedge/.style={->, line width=0.35pt, rounded corners=3pt}
 ]
-\node[box] (p1) at (0,0)
-  {\textbf{1. Primitive law}\\
-   \(T_K(\Sigma)=(K,\Sigma')\)\\
-   \(K\subsetneq \Sigma'\)};
-\node[box, below=0.45cm of p1] (p2)
-  {\textbf{2. Non-projective exactness}\\
-   reject \(T_K=cK,\ c\ne 1\)};
+\node[root] (p1) at (0,0)
+  {\textbf{1. Primitive law}\\Deps: none\\
+   \(T_K(\Sigma)=(K,\Sigma')\), \(K\subsetneq\Sigma'\)\\
+   Ref: FPL Sec. 1};
+\node[root] (p2) at (0,-1.35)
+  {\textbf{2. Non-projective exactness}\\Deps: 1\\
+   \(T_K \ne cK,\ c\ne1\)\\Ref: FPL Abs./Sec. 1};
 
-\node[box, right=0.9cm of p2] (a1)
-  {\textbf{A1. No residual scalar}\\
-   uncancelled scalar gives \(cK\)};
-\node[box, below=0.45cm of a1] (a2)
-  {\textbf{A2. Internal absorption}\\
-   scalar residue absorbed by the \(K\)-selected normalization};
-\node[box, below=0.45cm of a2] (a3)
-  {\textbf{A3. Single channel}\\
-   radial, volume, and contact channels cannot stay independent};
+\node[absorb] (a1) at (-6.2,-3.05)
+  {\textbf{A1. No residual scalar}\\Deps: 2\\
+   Uncancelled scalar gives \(cK\)\\Ref: FPL projective case};
+\node[absorb] (a2) at (-6.2,-4.35)
+  {\textbf{A2. Internal absorption}\\Deps: A1\\
+   Scalar residue absorbed by \(K\)-selected normalization\\Ref: FPL final ladder};
+\node[absorb] (a3) at (-6.2,-5.65)
+  {\textbf{A3. Single channel}\\Deps: A2\\
+   Radial, volume, contact channels collapse\\Ref: FPL absorption theorem};
 
-\node[box, above=0.45cm of a1] (b1)
-  {\textbf{B1. Section comparison}\\
-   exact reproduction compares sections};
-\node[box, above=0.45cm of b1] (b2)
-  {\textbf{B2. Normalized overlap}\\
-   \(\widehat\Phi=K/\sqrt{K(z,z)K(w,w)}\)};
-\node[box, above=0.45cm of b2] (b3)
-  {\textbf{B3. Contrast}\\
-   \(d=-\log|\widehat\Phi|\)};
-\node[box, above=0.45cm of b3] (b4)
-  {\textbf{B4. Phase split}\\
-   \(\log\widehat\Phi=-d+iS\)};
-\node[box, above=0.45cm of b4] (b5)
-  {\textbf{B5. \(J\)-structure pressure}\\
-   \(\nabla S=J\nabla d\)};
+\node[overlap] (b1) at (-2.05,-3.05)
+  {\textbf{B1. Section comparison}\\Deps: 1,2\\
+   Exact reproduction compares sections\\Ref: FPL Sec. 2};
+\node[overlap] (b2) at (-2.05,-4.35)
+  {\textbf{B2. Normalized overlap}\\Deps: B1\\
+   \(\widehat\Phi=K/\sqrt{K_{AA}K_{BB}}\)\\Ref: FPL Sec. 2};
+\node[overlap] (b3) at (-2.05,-5.65)
+  {\textbf{B3. Contrast}\\Deps: B2\\
+   \(d=-\log|\widehat\Phi|\)\\Ref: FPL Sec. 2};
+\node[overlap] (b4) at (-2.05,-6.95)
+  {\textbf{B4. Phase split}\\Deps: B2,B3\\
+   \(\log\widehat\Phi=-d+iS\)\\Ref: FPL Lem. 2.1};
+\node[overlap] (b5) at (-2.05,-8.25)
+  {\textbf{B5. \(J\)-structure pressure}\\Deps: B4\\
+   \(\nabla S=J\nabla d\)\\Ref: FPL Lem. 2.1};
 
-\node[box, right=0.9cm of a1] (c1)
-  {\textbf{C1. Closure defect}\\
-   exact closure produces cutoff boundary residue};
-\node[box, below=0.45cm of c1] (c2)
-  {\textbf{C2. Preserve kernel shape}\\
-   directional defect deforms \(K\)};
-\node[box, below=0.45cm of c2] (c3)
-  {\textbf{C3. Scalar-only defect}\\
-   only scalar obstruction can return exactly};
-\node[box, below=0.45cm of c3] (c4)
-  {\textbf{C4. Contact residue}\\
-   \(\theta\wedge(d\theta)^{n-1}\) channel};
-\node[box, below=0.45cm of c4] (c5)
-  {\textbf{C5. Boundary deformation test}\\
-   nonconstant \(L(u)\) creates angular data};
-\node[box, below=0.45cm of c5] (c6)
-  {\textbf{C6. Boundary rigidity}\\
-   scalar obstruction forces \(L\) constant};
+\node[boundary] (c1) at (2.25,-3.05)
+  {\textbf{C1. Closure defect}\\Deps: 2\\
+   Exact closure produces cutoff/boundary residue\\Ref: FPL obstruction computation};
+\node[boundary] (c2) at (2.25,-4.35)
+  {\textbf{C2. Preserve kernel shape}\\Deps: C1\\
+   Directional defect deforms \(K\)\\Ref: FPL exactness};
+\node[boundary] (c3) at (2.25,-5.65)
+  {\textbf{C3. Scalar-only defect}\\Deps: C2\\
+   Only scalar obstruction can return exactly\\Ref: boundary Def. 2};
+\node[boundary] (c4) at (2.25,-6.95)
+  {\textbf{C4. Contact residue}\\Deps: C3\\
+   \(\theta\wedge(d\theta)^{n-1}\) channel\\Ref: boundary Def. 2};
+\node[boundary] (c5) at (2.25,-8.25)
+  {\textbf{C5. Boundary deformation test}\\Deps: C3,C4\\
+   Nonconstant \(L(u)\) creates angular data\\Ref: boundary Lem. 3};
+\node[boundary] (c6) at (2.25,-9.55)
+  {\textbf{C6. Boundary rigidity}\\Deps: C5\\
+   Scalar obstruction forces \(L\) constant\\Ref: boundary Thm. 5};
 
-\node[box, right=0.9cm of c2] (d1)
-  {\textbf{D1. Perturbation test}\\
-   nonconstant holomorphic perturbations must preserve scalarity};
-\node[box, below=0.45cm of d1] (d2)
-  {\textbf{D2. Perturbative rigidity}\\
-   first variation becomes non-scalar};
-\node[box, below=0.45cm of d2] (f1)
-  {\textbf{F1. Bergman power-law pressure}\\
-   survivors are forced toward
-   \(c(1-\langle z,w\rangle)^{-\alpha}\)};
-\node[box, above=0.45cm of d1] (e1)
-  {\textbf{E1. Holomorphic/Kahler admissibility}\\
-   phase, scalar defect, and contact residue are compatible};
+\node[perturb] (d1) at (6.65,-8.25)
+  {\textbf{D1. Perturbation test}\\Deps: C3,B2\\
+   Nonconstant holomorphic perturbations must preserve scalar obstruction\\
+   Ref: perturbative Sec. 3};
+\node[perturb] (d2) at (6.65,-9.55)
+  {\textbf{D2. Perturbative rigidity}\\Deps: D1\\
+   First variation becomes non-scalar\\Ref: perturbative Thm. 6};
+\node[perturb] (f1) at (4.45,-10.75)
+  {\textbf{F1. Bergman power-law pressure}\\Deps: C6,D2\\
+   Survivors forced toward \(K=c(1-\langle z,w\rangle)^{-\alpha}\)\\
+   Ref: boundary + perturbative + global};
+\node[root] (e1) at (-1.15,-9.55)
+  {\textbf{E1. Holomorphic/Kahler admissibility}\\Deps: A3,B5,C4\\
+   Overlap phase, scalar defect, contact residue repair\\Ref: global Thm. 1};
 
-\node[box, right=0.9cm of d2] (h1)
-  {\textbf{H1. Hyperbolic Bergman/contact class}\\
-   common surviving intersection};
-\node[box, below=0.45cm of h1] (g1)
-  {\textbf{G1. Exact normalization compatibility}\\
-   radial, volume, and contact channels collapse into one};
-\node[box, below=0.45cm of g1] (g2)
-  {\textbf{G2. Dimension selection}\\
-   single-channel compatibility forces \(n=2\)};
-\node[box, right=0.9cm of g1] (g3)
-  {\textbf{G3. Curvature normalization}\\
-   canonical holomorphic sectional curvature fixed};
-\node[box, below=0.45cm of g3] (g4)
-  {\textbf{G4. Final selection}\\
-   \(\CH^2\)};
+\node[synth] (h1) at (1.0,-12.15)
+  {\textbf{H1. Hyperbolic Bergman/contact class}\\Deps: F1,E1\\
+   Common surviving intersection\\Ref: FPL theorem ladder; companions};
+\node[final] (g1) at (1.0,-13.55)
+  {\textbf{G1. Exact normalization compatibility}\\Deps: A3,H1\\
+   Radial, volume, contact channels collapse into one\\Ref: FPL final ladder};
+\node[final] (g2) at (1.0,-14.95)
+  {\textbf{G2. Dimension selection}\\Deps: G1\\
+   Single-channel compatibility forces \(n=2\)\\Ref: absorption};
+\node[final] (g3) at (1.0,-16.35)
+  {\textbf{G3. Curvature normalization}\\Deps: G1,G2\\
+   Canonical holomorphic sectional curvature fixed\\Ref: conclusion};
+\node[final] (g4) at (1.0,-17.75)
+  {\textbf{G4. Final selection}\\Deps: G2,G3\\
+   \(\CH^2\)\\Ref: conclusion};
 
-\draw[link] (p1) -- (p2);
-\draw[link] (p2) -- (a1);
-\draw[link] (a1) -- (a2);
-\draw[link] (a2) -- (a3);
-\draw[link] (p1) -- (b1);
-\draw[link] (b1) -- (b2);
-\draw[link] (b2) -- (b3);
-\draw[link] (b3) -- (b4);
-\draw[link] (b4) -- (b5);
-\draw[link] (p2) -- (c1);
-\draw[link] (c1) -- (c2);
-\draw[link] (c2) -- (c3);
-\draw[link] (c3) -- (c4);
-\draw[link] (c4) -- (c5);
-\draw[link] (c5) -- (c6);
-\draw[link] (c3) -- (d1);
-\draw[link] (b2) -- (d1);
-\draw[link] (d1) -- (d2);
-\draw[link] (c6) -- (f1);
-\draw[link] (d2) -- (f1);
-\draw[link] (a3) -- (e1);
-\draw[link] (b5) -- (e1);
-\draw[link] (c4) -- (e1);
-\draw[link] (f1) -- (h1);
-\draw[link] (e1) -- (h1);
-\draw[link] (h1) -- (g1);
-\draw[link] (a3) -- (g1);
-\draw[link] (g1) -- (g2);
-\draw[link] (g1) -- (g3);
-\draw[link] (g2) -- (g4);
-\draw[link] (g3) -- (g4);
-\draw[soft] (c6) to[bend right=8] (h1);
-\draw[soft] (d2) to[bend left=8] (h1);
+\draw[edge] (p1) -- (p2);
+\draw[edge] (p2) -- (a1);
+\draw[edge] (p2) -- (b1);
+\draw[edge] (p2) -- (c1);
+\draw[edge] (a1) -- (a2);
+\draw[edge] (a2) -- (a3);
+\draw[edge] (b1) -- (b2);
+\draw[edge] (b2) -- (b3);
+\draw[edge] (b3) -- (b4);
+\draw[edge] (b4) -- (b5);
+\draw[edge] (c1) -- (c2);
+\draw[edge] (c2) -- (c3);
+\draw[edge] (c3) -- (c4);
+\draw[edge] (c4) -- (c5);
+\draw[edge] (c5) -- (c6);
+\draw[crossedge] (c3.east) -- (4.35,-5.65) -- (4.35,-7.62) -- (d1.north west);
+\draw[edge] (d1) -- (d2);
+\draw[edge] (d2.south west) -- (f1.north east);
+\draw[edge] (c6.south east) -- (f1.north west);
+\draw[edge] (f1) -- (h1);
+\draw[edge] (e1) -- (h1);
+\draw[edge] (h1) -- (g1);
+\draw[edge] (g1) -- (g2);
+\draw[edge] (g2) -- (g3);
+\draw[edge] (g3) -- (g4);
+\draw[crossedge] (a3.west) -- ++(-0.75,0) |- (g1.west);
+\draw[crossedge] (a3.east) -- ++(0.45,0) |- (e1.west);
+\draw[crossedge] (b5.south) -- ++(0,-0.45) -| (e1.north);
+\draw[crossedge] (c4.west) -- ++(-0.55,0) |- (e1.east);
+\draw[crossedge] (b2.east) -- (0.25,-4.35) -- (0.25,-7.45) --
+  (4.55,-7.45) -- (4.55,-8.25) -- (d1.west);
 \end{tikzpicture}%
 }
-\caption{FPL dependency map, restored from the original manuscript and updated
-to show exact closure as preservation of \(K\) inside the larger closed state
-\(\Sigma'\).}
+\caption{FPL dependency map.  The primitive node is updated to the pair-valued
+exact-closure convention.}
 \label{fig:fpl-dependency-map}
 \end{figure}
 
@@ -428,6 +428,14 @@ direction, then the first variation of the scalar closure defect cannot remain
 constant.  Thus the Bergman branch is locally isolated among perturbations that
 preserve purely scalar obstruction.
 
+In the fixed-point-law program, exact non-projective reproduction requires
+scalar-only closure obstruction.  The present track addresses the rigidity
+part of that claim perturbatively: within the natural unitary-invariant
+holomorphic perturbation class on \(\B^n\), every nonconstant monomial
+deformation of the Bergman branch destroys scalar-only obstruction at first
+order.  The result is local; it is not a full global classification of all
+invariant holomorphic kernels.
+
 \section{Background Family and Perturbation Class}
 
 Let
@@ -463,6 +471,13 @@ that isolates the scalar divergence in the Bergman case:
   \widehat{\Phi}_\varepsilon(\zeta,w)
   K_\varepsilon(\zeta,\zeta)\,dV_{g_\varepsilon}(\zeta).
 \]
+
+\begin{remark}[Perturbative status]
+This track is perturbative and asymptotic.  It does not construct a full
+regularization theory for arbitrary \(K_\varepsilon\).  Its objective is to
+detect whether the scalar-only nature of the obstruction survives an
+infinitesimal unitary-invariant holomorphic deformation.
+\end{remark}
 
 \section{First Variation of the Closure Ratio}
 
@@ -766,6 +781,43 @@ Therefore a constant first variation can occur only if all nonconstant
 coefficients vanish.
 \end{proof}
 
+\section{Consequence for the Fixed Point Law}
+
+The perturbative result supplies the local selection principle used later by
+FPL:
+\[
+\begin{gathered}
+\text{exact non-projective reproduction}\\
+\Longrightarrow
+\text{scalar-only closure obstruction},\\
+\text{and near the Bergman branch scalar-only obstruction}\\
+\Longrightarrow
+\text{no nonconstant unitary-invariant holomorphic deformation}.
+\end{gathered}
+\]
+Thus, up to the trivial scalar rescaling direction, the hyperbolic Bergman
+family is the locally stable scalar-obstruction class near the Bergman branch.
+This is why the FPL synthesis may treat the realized hyperbolic class as a
+rigidity output rather than as a convenient ansatz.
+
+\section{Local Discussion}
+
+The local theorem leaves open the global question of whether a non-Bergman
+unitary-invariant holomorphic kernel
+\[
+  K(z,w)=c\,\varphi(1-\langle z,w\rangle)
+\]
+can possess scalar-only closure obstruction beyond infinitesimal order.  The
+boundary and global tracks answer this question only after adding their own
+hypotheses: boundary scalarity rules out nonconstant boundary deformation
+factors, and the Taylor-path package turns radial corrections into precisely
+such boundary deformations.  A full stand-alone classification would amount to
+deriving the scalarity functional equation globally and proving that it forces
+\[
+  \varphi(t)=t^{-\alpha}
+\]
+up to normalization.
+
 \part{Rigidity Track II: Boundary Scalar-Obstruction Rigidity}
 
 \section{Boundary Contact Rigidity}
@@ -798,6 +850,13 @@ where \(A>0\), \(\alpha>0\), and \(L\) is holomorphic and nonvanishing near
 \(0\).  The Bergman family is the special case \(L\equiv 1\).  This
 factorization separates the universal Bergman-type power law from the
 deformation factor \(L\).
+
+\begin{remark}[Meaning of the boundary factorization]
+The power law \(A u^{-\alpha}\) controls the leading divergence order at the
+boundary, while \(L\) measures deviation from the Bergman class.  Boundary
+rigidity is precisely the assertion that a nontrivial \(L\) cannot remain
+invisible to a purely scalar Bergman/contact residue.
+\end{remark}
 
 \section{Purely Scalar Boundary Obstruction}
 
@@ -925,6 +984,26 @@ asymptotic \(\varphi(u)\sim A u^{-\alpha}L(u)\), purely scalar
 Bergman/contact boundary obstruction is possible only when \(L\) is constant.
 \end{corollary}
 
+\begin{proof}
+This is the immediate specialization of boundary scalar-obstruction rigidity:
+pure scalarity forbids a nonconstant deformation factor, so the asymptotic
+reduces to the Bergman power-law form.
+\end{proof}
+
+\section{Boundary Discussion}
+
+The boundary theorem is a class-selection statement at the level of boundary
+asymptotics, not by itself a full global classification.  It shows that once
+the residue is represented by the standard contact-volume class
+\[
+  \theta\wedge(d\theta)^{n-1},
+\]
+any nonconstant holomorphic deformation factor creates angular boundary data.
+In combination with local scalar-obstruction rigidity and the global
+Taylor-path program, this is the boundary mechanism by which the Bergman
+family stops being an arbitrary starting ansatz and becomes the distinguished
+scalar-obstruction class.
+
 \part{Rigidity Track III: Global Bergman Rigidity}
 
 \section{Global Rigidity Layer}
@@ -936,6 +1015,18 @@ Bergman kernel.  Second, the Taylor-path induction shows that any nonzero
 orderwise correction would change the boundary deformation factor and hence
 contradict boundary scalar-obstruction rigidity.  The same layer also packages
 the global topology data used in the final \(\CH^2\) identification.
+
+\section{Global Motivation and Status}
+
+The scalar and boundary tracks establish complementary rigidity properties of
+the Bergman class: perturbative rigidity near the Bergman branch and boundary
+rigidity for the deformation factor.  The remaining global question is whether
+purely scalar Bergman/contact obstruction forces the kernel to be globally of
+Bergman power-law form.  The global track is therefore programmatic in a
+specific way: it proves the radial-weight ODE theorem outright, and it packages
+the remaining uniqueness problem into a Taylor-path induction scheme.  It does
+not claim an unconditional full global classification without the stated
+Taylor-path forcing input.
 
 \section{Invariant Kernel Class and Radial Weight}
 

@@ -13,3 +13,19 @@ Canonical Lean modules for this companion paper live under
 The paper also depends on shared primitives in `Drk.Papers.Common` and
 upstream candidates in `Drk.Upstream`.
 
+## Section Map
+
+- Pure scalar boundary obstruction:
+  `BoundaryAngularData`, `BoundaryContactResidue`,
+  `BoundaryContactVolumeNormalization`.
+- Standard contact-volume data:
+  `StandardContactVolumeData`.
+- Off-diagonal deformation factor:
+  `OffDiagonalBoundaryFactorFormula`.
+- Two-axis/non-radial witness:
+  `NonRadialWitness`, `TwoAxisFrame`, `AxisModel`.
+- Boundary factorization and power-law selection:
+  `Factorization.lean`, `PowerLaw.lean`.
+- Boundary scalar-obstruction rigidity:
+  the deformation-constant and no-nonradial-residue routes exported by
+  `Drk.Papers.BoundaryScalarObstruction`.
