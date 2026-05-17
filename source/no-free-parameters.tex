@@ -599,13 +599,21 @@ witnesses.  The principal constructors are \lean{selection_from_ladder},
 \lean{selection_from_global_boundary_scalar_rigidity}.
 \end{proof}
 
-\part{Companion I: Scalar-Obstruction Rigidity}
+\part{Scalar-Obstruction Rigidity}
 
-\section{Role of the Companion}
+\section{Local Perturbative Rigidity}
 
-Scalar-Obstruction Rigidity owns the local perturbative rigidity near the
-Bergman branch.  FPL imports its output rather than redoing local monomial
-calculations inside the FPL namespace.
+The scalar-obstruction layer studies perturbations of the Bergman branch before
+any global topology is used.  Its purpose is local and diagnostic: if a
+holomorphic perturbation changes the kernel in a nontrivial monomial direction,
+then the first variation of the scalar closure defect cannot remain constant.
+Thus the Bergman branch is locally isolated among perturbations that preserve
+purely scalar obstruction.
+
+This layer is deliberately separated from the FPL composition theorem.  The
+FPL argument only needs the exported rigidity package, while the local
+calculation owns the boundary-layer cutoff, spherical moment, and
+mixed-coefficient computations.
 
 \section{Boundary-Layer Cutoffs}
 
@@ -622,11 +630,17 @@ boundary-dominated convergence language.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The proof is routed through \lean{BoundaryLayerScalarAsymptoticData},
+The cutoff isolates a boundary layer and divides by the exact blow-up
+normalizer.  After that normalization, lower-order terms vanish and the
+remaining coefficient is the boundary coefficient.  In one real dimension the
+singular cutoff is connected to the interval integral by the fundamental
+theorem of calculus, so the coefficient can be computed explicitly.
+
+The formal route is \lean{BoundaryLayerScalarAsymptoticData},
 \lean{BoundaryLayerCutoffMomentData}, \lean{ComplexSphereContactMomentData},
-and the singular cutoff namespace.  The interval-integral and FTC connection is
-recorded by \lean{singularPowerCutoff.intervalIntegral_density_eq} and
-\lean{singularPowerCutoff.coefficient_eq_intervalIntegral}.
+and the singular cutoff namespace.  The interval-integral bridge is
+\lean{singularPowerCutoff.intervalIntegral_density_eq}; the coefficient
+identity is \lean{singularPowerCutoff.coefficient_eq_intervalIntegral}.
 \end{proof}
 
 \section{Spherical Moment and Mixed-Coefficient Witnesses}
@@ -638,8 +652,14 @@ construction, not a fixed-measure dominated-convergence argument.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The proof uses \lean{MeasureTheory.Measure.toSphere}, coordinate permutations
-and swaps, and measure-preserving integral transport through
+The angular part of the boundary layer is transferred to the sphere.  Symmetry
+of the sphere measure identifies the coordinate moments: coordinate swaps are
+measure-preserving, so all coordinate-square averages agree, and the cleared
+sum of the coordinates gives the total moment.  The quotient is therefore the
+spherical average appearing in the obstruction coefficient.
+
+Lean uses \lean{MeasureTheory.Measure.toSphere}, coordinate permutations and
+swaps, and measure-preserving integral transport through
 \lean{MeasureTheory.MeasurePreserving.integral_comp'}.  The exported data are
 \lean{cutoff_moment_data} and
 \lean{CutoffMomentData.toCutoffMomentSphericalAverage}.
@@ -652,7 +672,12 @@ perturbation is nontrivial.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The linear and higher routes are carried by
+The first variation contains explicit mixed coefficients.  In the linear mode
+there is a separate low-order witness; in the higher modes the same role is
+played by the higher mixed-coefficient family.  In both cases the retained
+coefficient is nonzero, so the first variation cannot be a constant scalar.
+
+The linear and higher formal routes are carried by
 \lean{linear_mode_mixed_coefficient_data},
 \lean{higher_mode_mixed_coefficient_data},
 \lean{linear_monomial_nonconstant_data}, and
@@ -665,8 +690,11 @@ order.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The data route is \lean{MonomialRigidityProofData},
-\lean{monomial_rigidity_proof_data}, and
+Choose the lowest nonzero monomial mode of the perturbation.  If it is the
+linear mode, use the linear mixed-coefficient witness; otherwise use the
+higher-mode witness.  The corresponding first variation is nonconstant, so
+scalar-only closure is destroyed at first order.  The data route is
+\lean{MonomialRigidityProofData}, \lean{monomial_rigidity_proof_data}, and
 \lean{monomial_scalar_obstruction_rigidity}.
 \end{proof}
 
@@ -680,13 +708,17 @@ The exported result is \lean{local_scalar_obstruction_rigidity_of_data} and
 the proposition-level wrapper \lean{local_scalar_obstruction_rigidity}.
 \end{proof}
 
-\part{Companion II: Boundary Scalar-Obstruction Rigidity}
+\part{Boundary Scalar-Obstruction Rigidity}
 
-\section{Role of the Companion}
+\section{Boundary Contact Rigidity}
 
-Boundary Scalar-Obstruction Rigidity owns the contact-boundary part of the
-scalar obstruction story.  Its output is the bridge from scalar contact residue
-to the Bergman power-law boundary class.
+The boundary layer of the scalar obstruction has two pieces: a scalar
+coefficient and angular boundary data.  The Bergman branch is characterized by
+the case in which the boundary residue is represented by the standard
+contact-volume class and carries no non-radial angular witness.  The boundary
+rigidity layer proves that any nonconstant holomorphic deformation introduces
+such a witness.  Therefore purely scalar contact obstruction forces the
+boundary deformation factor to be constant.
 
 \section{Purely Scalar Boundary Obstruction}
 
@@ -702,11 +734,11 @@ angular data are scalar relative to the standard contact-volume normalization
 and which has no non-radial witness.
 \end{definition}
 
-\begin{proof}[Proof sketch and formalization]
+\begin{remark}[Formalization]
 The relevant structures are \lean{StandardContactVolumeData},
 \lean{BoundaryContactVolumeNormalization}, \lean{BoundaryContactResidue}, and
 \lean{PurelyScalarBoundaryObstruction}.
-\end{proof}
+\end{remark}
 
 \section{Off-Diagonal Deformation}
 
@@ -717,6 +749,12 @@ boundary witness.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
+The two axes have the same boundary radius, so a radial boundary function would
+take the same value on them.  If the holomorphic deformation separates their
+values, that separation is a concrete witness that the deformation is
+fiberwise nonconstant.  Fiberwise nonconstancy gives non-radial angular data,
+which is incompatible with a purely scalar boundary contact residue.
+
 This is formalized through
 \lean{BoundaryDeformationFactor.TwoAxisBoundaryFrame.toNonRadialWitness},
 \lean{BoundaryDeformationFactor.FiberwiseNonconstantWitness.toIsNonRadial},
@@ -730,7 +768,12 @@ boundary deformation factor to be constant.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The data route is \lean{BoundaryFactorizationFormula},
+Factor the boundary integrand into the Bergman power-law contribution, a
+radial scalar correction, and the off-diagonal deformation factor.  The radial
+piece only rescales the standard contact-volume residue.  A nonconstant
+off-diagonal factor supplies non-radial angular data by the preceding theorem,
+contradicting pure scalarity.  Hence the deformation factor is constant.  The
+formal data route is \lean{BoundaryFactorizationFormula},
 \lean{BoundaryFactorizationData}, \lean{BoundaryRigidityProofData}, and
 \lean{boundary_scalar_obstruction_rigidity}.
 \end{proof}
@@ -741,18 +784,24 @@ obstruction selects a packaged Bergman power-law boundary model.
 \end{corollary}
 
 \begin{proof}[Proof sketch and formalization]
-The selected package is \lean{BoundaryBergmanPowerLawModel}.  The final
+Once the deformation factor is constant, the remaining boundary asymptotic is
+the Bergman power-law model up to the selected scalar normalization.  The
+selected formal package is \lean{BoundaryBergmanPowerLawModel}.  The final
 selection statements are \lean{boundary_selection_of_bergman_model} and
 \lean{boundary_selection_of_bergman_class}.
 \end{proof}
 
-\part{Companion III: Global Bergman Rigidity}
+\part{Global Bergman Rigidity}
 
-\section{Role of the Companion}
+\section{Global Rigidity Layer}
 
-Global Bergman Rigidity owns the global route from radial-weight data and
-Taylor-path forcing to global Bergman power-law form.  It also owns the global
-topology/domain package consumed by FPL's final identification stage.
+The global layer turns the locally and boundary-selected Bergman class into a
+global power-law kernel.  It has two independent jobs.  First, radial-weight
+rigidity converts a power-law radial profile into equality with the global
+Bergman kernel.  Second, the Taylor-path induction shows that any nonzero
+orderwise correction would change the boundary deformation factor and hence
+contradict boundary scalar-obstruction rigidity.  The same layer also packages
+the global topology data used in the final \(\CH^2\) identification.
 
 \section{Radial Weight Rigidity}
 
@@ -768,7 +817,10 @@ profile identity, then the kernel is globally of Bergman power-law form.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The theorem is \lean{global_radial_weight_rigidity}, carried by
+The radial-weight identity states that the radial profile agrees pointwise
+with the selected power-law profile.  The reconstruction bridge then transfers
+that profile identity to equality of kernels.  The theorem is
+\lean{global_radial_weight_rigidity}, carried by
 \lean{RadialWeightPowerLawIdentity} and \lean{RadialWeightRigidityProofData}.
 \end{proof}
 
@@ -780,8 +832,10 @@ all off-leading summands vanish.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The finite algebra is \lean{FiniteCoefficientConvolution}; the key proof uses
-Mathlib's finite sum machinery through
+All off-leading summands vanish by the induction hypotheses, so the finite sum
+has only one surviving term.  The formal algebra is
+\lean{FiniteCoefficientConvolution}; the key proof uses Mathlib's finite sum
+machinery through
 \lean{FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient}.
 \end{proof}
 
@@ -791,8 +845,12 @@ witness via the two-axis boundary-transfer package.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
-The package is \lean{OrderJBoundaryTransfer}; the conversion into forcing data
-is \lean{TaylorPathBoundaryTransferData.toTaylorPathForcingData}.
+The boundary-transfer package stores two equal-radius boundary points.  At the
+first point the boundary value is the nonzero transfer coefficient times the
+order-\(J\) correction; at the second point it is zero.  If the correction is
+nonzero, these values separate, so the boundary deformation is non-radial.  The
+package is \lean{OrderJBoundaryTransfer}; the conversion into forcing data is
+\lean{TaylorPathBoundaryTransferData.toTaylorPathForcingData}.
 \end{proof}
 
 \begin{theorem}[Taylor-path global Bergman rigidity]
@@ -802,6 +860,11 @@ vanishes and the kernel is globally Bergman power-law.
 \end{theorem}
 
 \begin{proof}[Proof sketch and formalization]
+Suppose a first nonzero Taylor correction occurs at order \(J\).  The finite
+convolution estimate isolates that order, and the boundary-transfer data turn
+it into a non-radial boundary deformation.  Boundary scalar-obstruction
+rigidity forbids this.  Hence every correction vanishes, and the completion
+data identify the reconstructed kernel with the base Bergman power-law model.
 The data route is \lean{TaylorPathCompletionData},
 \lean{TaylorPathBoundaryTransferData}, \lean{TaylorPathRigidityProofData}, and
 \lean{taylor_path_global_bergman_rigidity}.
