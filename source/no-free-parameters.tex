@@ -3,6 +3,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \sloppy
@@ -68,6 +71,13 @@ topology packages used in the final identification.  FPL itself is the
 composition layer: it records how these inputs collapse the normalization
 ladder to the canonical \(\CH^2\) model.
 
+The manuscript therefore does not append the companion papers as detachable
+notes.  It develops three tracks in sequence: local scalar-obstruction
+rigidity, boundary scalar-obstruction rigidity, and global Bergman rigidity.
+Only after those tracks are in place does the FPL synthesis assemble them with
+exact closure, exterior absorption, dimension forcing, and curvature
+normalization.
+
 A substantial change from the working PDFs is the treatment of exact closure.
 The primitive equation is not an equality between a full closed state and the
 kernel.  Rather, exact closure has two visible components: the maintained
@@ -126,7 +136,148 @@ of that transform.  Thus the full primitive law remains
 \]
 with \(K\) a proper substate of \(\SigmaClosed\).
 
-\part{The Fixed Point Law}
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\scriptsize,
+  box/.style={
+    draw,
+    rounded corners=1.5pt,
+    align=left,
+    text width=3.1cm,
+    inner sep=4pt,
+    minimum height=1.05cm
+  },
+  link/.style={->, line width=0.35pt},
+  soft/.style={->, dashed, line width=0.3pt}
+]
+\node[box] (p1) at (0,0)
+  {\textbf{1. Primitive law}\\
+   \(T_K(\Sigma)=(K,\Sigma')\)\\
+   \(K\subsetneq \Sigma'\)};
+\node[box, below=0.45cm of p1] (p2)
+  {\textbf{2. Non-projective exactness}\\
+   reject \(T_K=cK,\ c\ne 1\)};
+
+\node[box, right=0.9cm of p2] (a1)
+  {\textbf{A1. No residual scalar}\\
+   uncancelled scalar gives \(cK\)};
+\node[box, below=0.45cm of a1] (a2)
+  {\textbf{A2. Internal absorption}\\
+   scalar residue absorbed by the \(K\)-selected normalization};
+\node[box, below=0.45cm of a2] (a3)
+  {\textbf{A3. Single channel}\\
+   radial, volume, and contact channels cannot stay independent};
+
+\node[box, above=0.45cm of a1] (b1)
+  {\textbf{B1. Section comparison}\\
+   exact reproduction compares sections};
+\node[box, above=0.45cm of b1] (b2)
+  {\textbf{B2. Normalized overlap}\\
+   \(\widehat\Phi=K/\sqrt{K(z,z)K(w,w)}\)};
+\node[box, above=0.45cm of b2] (b3)
+  {\textbf{B3. Contrast}\\
+   \(d=-\log|\widehat\Phi|\)};
+\node[box, above=0.45cm of b3] (b4)
+  {\textbf{B4. Phase split}\\
+   \(\log\widehat\Phi=-d+iS\)};
+\node[box, above=0.45cm of b4] (b5)
+  {\textbf{B5. \(J\)-structure pressure}\\
+   \(\nabla S=J\nabla d\)};
+
+\node[box, right=0.9cm of a1] (c1)
+  {\textbf{C1. Closure defect}\\
+   exact closure produces cutoff boundary residue};
+\node[box, below=0.45cm of c1] (c2)
+  {\textbf{C2. Preserve kernel shape}\\
+   directional defect deforms \(K\)};
+\node[box, below=0.45cm of c2] (c3)
+  {\textbf{C3. Scalar-only defect}\\
+   only scalar obstruction can return exactly};
+\node[box, below=0.45cm of c3] (c4)
+  {\textbf{C4. Contact residue}\\
+   \(\theta\wedge(d\theta)^{n-1}\) channel};
+\node[box, below=0.45cm of c4] (c5)
+  {\textbf{C5. Boundary deformation test}\\
+   nonconstant \(L(u)\) creates angular data};
+\node[box, below=0.45cm of c5] (c6)
+  {\textbf{C6. Boundary rigidity}\\
+   scalar obstruction forces \(L\) constant};
+
+\node[box, right=0.9cm of c2] (d1)
+  {\textbf{D1. Perturbation test}\\
+   nonconstant holomorphic perturbations must preserve scalarity};
+\node[box, below=0.45cm of d1] (d2)
+  {\textbf{D2. Perturbative rigidity}\\
+   first variation becomes non-scalar};
+\node[box, below=0.45cm of d2] (f1)
+  {\textbf{F1. Bergman power-law pressure}\\
+   survivors are forced toward
+   \(c(1-\langle z,w\rangle)^{-\alpha}\)};
+\node[box, above=0.45cm of d1] (e1)
+  {\textbf{E1. Holomorphic/Kahler admissibility}\\
+   phase, scalar defect, and contact residue are compatible};
+
+\node[box, right=0.9cm of d2] (h1)
+  {\textbf{H1. Hyperbolic Bergman/contact class}\\
+   common surviving intersection};
+\node[box, below=0.45cm of h1] (g1)
+  {\textbf{G1. Exact normalization compatibility}\\
+   radial, volume, and contact channels collapse into one};
+\node[box, below=0.45cm of g1] (g2)
+  {\textbf{G2. Dimension selection}\\
+   single-channel compatibility forces \(n=2\)};
+\node[box, right=0.9cm of g1] (g3)
+  {\textbf{G3. Curvature normalization}\\
+   canonical holomorphic sectional curvature fixed};
+\node[box, below=0.45cm of g3] (g4)
+  {\textbf{G4. Final selection}\\
+   \(\CH^2\)};
+
+\draw[link] (p1) -- (p2);
+\draw[link] (p2) -- (a1);
+\draw[link] (a1) -- (a2);
+\draw[link] (a2) -- (a3);
+\draw[link] (p1) -- (b1);
+\draw[link] (b1) -- (b2);
+\draw[link] (b2) -- (b3);
+\draw[link] (b3) -- (b4);
+\draw[link] (b4) -- (b5);
+\draw[link] (p2) -- (c1);
+\draw[link] (c1) -- (c2);
+\draw[link] (c2) -- (c3);
+\draw[link] (c3) -- (c4);
+\draw[link] (c4) -- (c5);
+\draw[link] (c5) -- (c6);
+\draw[link] (c3) -- (d1);
+\draw[link] (b2) -- (d1);
+\draw[link] (d1) -- (d2);
+\draw[link] (c6) -- (f1);
+\draw[link] (d2) -- (f1);
+\draw[link] (a3) -- (e1);
+\draw[link] (b5) -- (e1);
+\draw[link] (c4) -- (e1);
+\draw[link] (f1) -- (h1);
+\draw[link] (e1) -- (h1);
+\draw[link] (h1) -- (g1);
+\draw[link] (a3) -- (g1);
+\draw[link] (g1) -- (g2);
+\draw[link] (g1) -- (g3);
+\draw[link] (g2) -- (g4);
+\draw[link] (g3) -- (g4);
+\draw[soft] (c6) to[bend right=8] (h1);
+\draw[soft] (d2) to[bend left=8] (h1);
+\end{tikzpicture}%
+}
+\caption{FPL dependency map, restored from the original manuscript and updated
+to show exact closure as preservation of \(K\) inside the larger closed state
+\(\Sigma'\).}
+\label{fig:fpl-dependency-map}
+\end{figure}
+
+\part{Fixed-Point Framework}
 
 \section{Primitive Exact Closure}
 
@@ -265,6 +416,746 @@ defect on the realized branch is defined as the difference between these two
 sides.  Substitution by the stored compatibility identity makes the defect
 zero.
 \end{proof}
+
+\part{Rigidity Track I: Scalar-Obstruction Rigidity}
+
+\section{Local Perturbative Rigidity}
+
+The scalar-obstruction track is local.  It studies perturbations of the
+Bergman branch before any global topology is used.  Its purpose is diagnostic:
+if a holomorphic perturbation changes the kernel in a nontrivial monomial
+direction, then the first variation of the scalar closure defect cannot remain
+constant.  Thus the Bergman branch is locally isolated among perturbations that
+preserve purely scalar obstruction.
+
+\section{Background Family and Perturbation Class}
+
+Let
+\[
+  \B^n=\{z\in \C^n:\|z\|<1\}.
+\]
+The background hyperbolic Bergman family is
+\[
+  K_0(z,w)=c(1-\langle z,w\rangle)^{-\alpha},\qquad \alpha=n+1.
+\]
+We consider unitary-invariant holomorphic perturbations
+\[
+  K_\varepsilon(z,w)=K_0(z,w)e^{\varepsilon h(\langle z,w\rangle)},
+\]
+where \(h\) is holomorphic near the unit disk and satisfies the Hermitian
+symmetry condition \(h(\bar t)=\overline{h(t)}\) on the relevant range.  The
+normalized overlap and induced metric are
+\[
+  \widehat{\Phi}_\varepsilon(z,w)
+  =
+  \frac{K_\varepsilon(z,w)}
+       {\sqrt{K_\varepsilon(z,z)K_\varepsilon(w,w)}},
+  \qquad
+  g_\varepsilon=\partial\bar\partial\log K_\varepsilon(z,z).
+\]
+The weighted closure expression is analyzed through the same boundary cutoff
+that isolates the scalar divergence in the Bergman case:
+\[
+  T K_\varepsilon(z,w)
+  =
+  \int_{\B^n}
+  \widehat{\Phi}_\varepsilon(z,\zeta)
+  \widehat{\Phi}_\varepsilon(\zeta,w)
+  K_\varepsilon(\zeta,\zeta)\,dV_{g_\varepsilon}(\zeta).
+\]
+
+\section{First Variation of the Closure Ratio}
+
+Write \(u=\langle z,w\rangle\).  Then
+\[
+  K_\varepsilon(z,w)=c(1-u)^{-\alpha}e^{\varepsilon h(u)}.
+\]
+On the diagonal,
+\[
+  \log K_\varepsilon(z,z)
+  =
+  \log c-\alpha\log(1-\|z\|^2)
+  +\varepsilon h(\|z\|^2),
+\]
+and therefore
+\[
+  g_\varepsilon
+  =
+  g_0+\varepsilon\,\partial\bar\partial h(\|z\|^2),
+  \qquad
+  g_0=\alpha\,\partial\bar\partial\bigl(-\log(1-\|z\|^2)\bigr).
+\]
+Consequently
+\[
+  dV_{g_\varepsilon}
+  =
+  dV_{g_0}\bigl(1+\varepsilon\tau_h(\zeta)+O(\varepsilon^2)\bigr),
+  \qquad
+  \tau_h(\zeta)=\operatorname{tr}_{g_0}
+  \bigl(\partial\bar\partial h(\|\zeta\|^2)\bigr).
+\]
+The normalized overlap has the expansion
+\[
+  \widehat{\Phi}_\varepsilon(z,\zeta)
+  =
+  \widehat{\Phi}_0(z,\zeta)
+  \bigl(1+\varepsilon A_h(z,\zeta)+O(\varepsilon^2)\bigr),
+\]
+where
+\[
+  A_h(z,\zeta)
+  =
+  h(\langle z,\zeta\rangle)
+  -\frac12 h(\|z\|^2)
+  -\frac12 h(\|\zeta\|^2).
+\]
+Combining the two overlap factors and the volume variation gives
+\[
+  T K_\varepsilon(z,w)
+  =
+  T K_0(z,w)+\varepsilon\,\delta T_h(z,w)+O(\varepsilon^2),
+\]
+with
+\[
+\begin{aligned}
+  \delta T_h(z,w)
+  =
+  \int_{\B^n}
+  I_h(z,\zeta,w)\,
+  \widehat{\Phi}_0(z,\zeta)\widehat{\Phi}_0(\zeta,w)
+  K_0(\zeta,\zeta)\,dV_{g_0}(\zeta),
+\end{aligned}
+\]
+and
+\[
+  I_h(z,\zeta,w)
+  =
+  h(\langle z,\zeta\rangle)+h(\langle\zeta,w\rangle)
+  -\frac12h(\|z\|^2)-\frac12h(\|w\|^2)
+  +\tau_h(\zeta).
+\]
+If \(T K_0/K_0=c_0\) is scalar at the obstruction level, the first variation of
+the closure ratio is
+\[
+  \delta R_h(z,w)
+  =
+  \left.\frac{d}{d\varepsilon}
+  \frac{T K_\varepsilon(z,w)}{K_\varepsilon(z,w)}
+  \right|_{\varepsilon=0}
+  =
+  \frac{\delta T_h(z,w)}{K_0(z,w)}
+  -c_0 h(\langle z,w\rangle).
+\]
+
+\section{Monomial Perturbations and the Trace Term}
+
+Take \(h(t)=t^m\), \(m\ge 1\), and set \(\rho=\|\zeta\|^2\).  Then
+\[
+  \partial\bar\partial \rho^m
+  =
+  m\rho^{m-1}I+m(m-1)\rho^{m-2}\bar\zeta\otimes\zeta.
+\]
+For the Bergman background,
+\[
+  g_0^{-1}
+  =
+  \frac{1-\rho}{\alpha}(I-\bar\zeta\otimes\zeta),
+\]
+and therefore
+\[
+  \tau_m(\zeta)
+  =
+  \frac{m\rho^{m-1}(1-\rho)(n+m-1-m\rho)}{\alpha}.
+\]
+
+\begin{proposition}[Trace boundary behavior]
+For every \(m\ge 1\) and \(n>1\),
+\[
+  \tau_m(\rho)
+  =
+  \frac{m(n-1)}{\alpha}(1-\rho)+O((1-\rho)^2),
+  \qquad \rho\to 1^-.
+\]
+In particular, the radial trace term is nontrivial and first order in the
+boundary defining function \(1-\rho\).
+\end{proposition}
+
+\begin{proof}
+Expand the explicit formula for \(\tau_m\) at \(\rho=1\).  Since
+\(\rho^{m-1}=1+O(1-\rho)\) and
+\[
+  n+m-1-m\rho=(n-1)+m(1-\rho),
+\]
+the stated leading coefficient follows.
+\end{proof}
+
+\section{Cutoff Moments}
+
+Introduce the cutoff obstruction measure
+\[
+  \nu_\varepsilon(d\zeta)
+  =
+  c(1-\rho)^{-(n+1)}
+  \mathbf{1}_{\{1-\rho\ge \varepsilon\}}\,dV_{\mathrm{flat}}(\zeta).
+\]
+For radial \(f(\rho)\), define
+\[
+  M_f(\varepsilon)=\int f(\rho)\,\nu_\varepsilon(d\zeta),
+  \qquad
+  M_{f,2}(\varepsilon)
+  =
+  \int f(\rho)|\zeta_1|^2\,\nu_\varepsilon(d\zeta).
+\]
+
+\begin{lemma}[Cutoff moment ratio]
+If \(f(\rho)\) is radial and nontrivial near the boundary, then
+\[
+  \frac{M_{f,2}(\varepsilon)}{M_f(\varepsilon)}
+  \longrightarrow \frac1n,
+  \qquad \varepsilon\to 0^+.
+\]
+\end{lemma}
+
+\begin{proof}
+The cutoff measure is \(U(n)\)-invariant.  At fixed boundary radius, the
+spherical average of \(|\zeta_1|^2\) on \(S^{2n-1}\) is \(1/n\).  The cutoff
+is a boundary-layer extraction, so the normalized moment ratio tends to the
+same spherical average in the limit.  Applying this to \(f=\tau_m\) gives
+\[
+  \frac{M_{\tau_m,2}(\varepsilon)}{M_{\tau_m}(\varepsilon)}
+  \longrightarrow \frac1n .
+\]
+\end{proof}
+
+\section{One-Parameter Orbit Calculation}
+
+Restrict to
+\[
+  z=re_1,\qquad w=se_1,\qquad 0<r,s<1.
+\]
+Then
+\[
+  \langle z,\zeta\rangle=r\bar\zeta_1,\qquad
+  \langle\zeta,w\rangle=s\zeta_1.
+\]
+For \(h(t)=t^m\),
+\[
+  I_m(r,s;\zeta)
+  =
+  r^m\bar\zeta_1^m+s^m\zeta_1^m
+  -\frac12 r^{2m}-\frac12 s^{2m}
+  +\tau_m(\rho).
+\]
+The background kernel factor expands as
+\[
+  (1-r\bar\zeta_1)^{-\alpha}(1-s\zeta_1)^{-\alpha}
+  =
+  1+\alpha r\bar\zeta_1+\alpha s\zeta_1
+  +\alpha^2rs|\zeta_1|^2+\cdots .
+\]
+
+\begin{proposition}[Higher monomial modes]
+For every \(m\ge 2\), the first variation \(\delta R_m(r,s)\) has a nonzero
+mixed \(rs\)-term and is therefore nonconstant in \((r,s)\).
+\end{proposition}
+
+\begin{proof}
+For \(m\ge 2\), the holomorphic pieces \(r^m\bar\zeta_1^m\) and
+\(s^m\zeta_1^m\) cannot contribute at order \(rs\) by symmetry.  The first
+mixed contribution comes from the radial trace term coupled to the
+\(\alpha^2rs|\zeta_1|^2\) term in the Bergman expansion.  The reciprocal of
+the background kernel on the orbit contributes
+\[
+  \frac{1}{K_0(re_1,se_1)}
+  =
+  \frac1c(1-rs)^\alpha
+  =
+  \frac1c(1-\alpha rs+\cdots).
+\]
+Thus
+\[
+  \delta R_m(r,s)
+  =
+  \delta R_m(0,0)
+  +\frac{\alpha}{c}
+  \bigl(\alpha M_{\tau_m,2}(\varepsilon)-M_{\tau_m}(\varepsilon)\bigr)rs
+  +\cdots .
+\]
+By the cutoff moment lemma,
+\[
+  \alpha M_{\tau_m,2}(\varepsilon)-M_{\tau_m}(\varepsilon)
+  \sim
+  M_{\tau_m}(\varepsilon)\left(\frac{\alpha}{n}-1\right).
+\]
+Since \(\alpha=n+1\), the factor \(\alpha/n-1=1/n\) is nonzero.  Therefore the
+mixed coefficient is nonzero.
+\end{proof}
+
+\begin{proposition}[Linear mode]
+For \(h(t)=t\), the first variation \(\delta R_1(r,s)\) has a nonzero mixed
+\(rs\)-term and is therefore nonconstant in \((r,s)\).
+\end{proposition}
+
+\begin{proof}
+For \(m=1\), the terms \(r\bar\zeta_1\) and \(s\zeta_1\) in \(I_1\) interact
+directly with the linear terms in the Bergman expansion.  One obtains
+\[
+  \delta R_1(r,s)
+  =
+  \delta R_1(0,0)+C_1(\varepsilon)rs+\cdots,
+\]
+with leading coefficient proportional to
+\[
+  \frac{M_0(\varepsilon)}{c}\left(\frac{2\alpha}{n}-1\right).
+\]
+Since \(\alpha=n+1\), this factor equals \(1+2/n\), hence is nonzero.
+\end{proof}
+
+\begin{theorem}[Monomial scalar-obstruction rigidity]
+For every monomial perturbation \(h(t)=t^m\), \(m\ge 1\), the first variation
+\[
+  \left.\frac{d}{d\varepsilon}
+  \frac{T K_\varepsilon(z,w)}{K_\varepsilon(z,w)}
+  \right|_{\varepsilon=0}
+\]
+is nonconstant in \((z,w)\).  Equivalently, every nontrivial monomial
+unitary-invariant holomorphic perturbation destroys scalar-only closure
+obstruction at first order.
+\end{theorem}
+
+\begin{proof}
+The case \(m=1\) is the linear-mode proposition, and the cases \(m\ge2\) are
+the higher-mode proposition.  In each case the restriction to the orbit
+\((re_1,se_1)\) has a nonzero mixed \(rs\)-term.  A scalar obstruction ratio
+would be constant in \((z,w)\), hence in particular constant on this orbit.
+The nonzero mixed term contradicts constancy, so the first variation is
+non-scalar for every nontrivial monomial mode.
+\end{proof}
+
+\section{General Holomorphic Perturbations}
+
+Let
+\[
+  h(t)=a_0+\sum_{m\ge 1}a_m t^m
+\]
+be holomorphic near the unit disk.  The constant term \(a_0\) is the trivial
+scalar direction.  If \(h\) is nonconstant, let \(m_0\ge 1\) be the smallest
+index with \(a_{m_0}\ne 0\).  Since the first variation is linear in \(h\),
+\[
+  \delta R_h=\sum_{m\ge 1} a_m\delta R_m.
+\]
+The term \(\delta R_{m_0}\) contributes the first nontrivial mixed term
+associated to the lowest nonzero mode, and no lower nontrivial mode exists to
+cancel it.
+
+\begin{corollary}[Local scalar-obstruction rigidity]
+If
+\[
+  K_\varepsilon(z,w)
+  =
+  c(1-\langle z,w\rangle)^{-\alpha}
+  e^{\varepsilon h(\langle z,w\rangle)}
+\]
+and the first variation of \(T K_\varepsilon(z,w)/K_\varepsilon(z,w)\) at
+\(\varepsilon=0\) is constant in \((z,w)\), then \(h\) is constant.
+\end{corollary}
+
+\begin{proof}
+Every nonconstant monomial mode contributes a nonconstant first variation.
+Therefore a constant first variation can occur only if all nonconstant
+coefficients vanish.
+\end{proof}
+
+\part{Rigidity Track II: Boundary Scalar-Obstruction Rigidity}
+
+\section{Boundary Contact Rigidity}
+
+The boundary layer of the scalar obstruction has two pieces: a scalar
+coefficient and angular boundary data.  The Bergman branch is characterized by
+the case in which the boundary residue is represented by the standard
+contact-volume class and carries no non-radial angular witness.  The boundary
+rigidity layer proves that any nonconstant holomorphic deformation introduces
+such a witness.  Therefore purely scalar contact obstruction forces the
+boundary deformation factor to be constant.
+
+\section{Invariant Kernel Class and Boundary Factorization}
+
+Let
+\[
+  K(z,w)=c\,\varphi(1-\langle z,w\rangle)
+\]
+be a unitary-invariant holomorphic kernel on \(\B^n\), with \(\varphi\)
+holomorphic near \((0,1]\) and positive on the real interval.  Near the
+boundary set
+\[
+  u=1-\|z\|^2,\qquad u\to 0^+.
+\]
+Assume the boundary asymptotic factorization
+\[
+  \varphi(u)\sim A u^{-\alpha}L(u),\qquad u\to 0^+,
+\]
+where \(A>0\), \(\alpha>0\), and \(L\) is holomorphic and nonvanishing near
+\(0\).  The Bergman family is the special case \(L\equiv 1\).  This
+factorization separates the universal Bergman-type power law from the
+deformation factor \(L\).
+
+\section{Purely Scalar Boundary Obstruction}
+
+\begin{definition}[Purely scalar boundary obstruction]
+A weighted closure obstruction is purely scalar at the boundary if, after
+radial cutoff
+\[
+  1-\|\zeta\|^2\ge \varepsilon,\qquad \varepsilon\to 0^+,
+\]
+the leading divergent boundary term has residue of the form
+\[
+  \text{(scalar depending on \(z,w\))}\cdot
+  \theta\wedge(d\theta)^{n-1},
+\]
+where \(\theta\) is the standard contact form on
+\(\partial\B^n\simeq S^{2n-1}\), and no additional angular boundary data
+survive in the residue.
+\end{definition}
+
+\begin{remark}
+The definition is intentionally data-carrying: it includes the selected
+standard contact-volume normalization, the scalar residue, and the assertion
+that no non-radial boundary witness is present.
+\end{remark}
+
+\section{The Off-Diagonal Deformation Factor}
+
+The deformation factor enters the weighted closure integrand through
+\[
+  L_{z,w}(\zeta)
+  =
+  \frac{
+    L(1-\langle z,\zeta\rangle)
+    L(1-\langle \zeta,w\rangle)}
+  {\sqrt{L(1-\|z\|^2)L(1-\|w\|^2)}}.
+\]
+
+\begin{lemma}[Off-diagonal rigidity of the deformation factor]
+If \(L\) is holomorphic and nonconstant near \(0\), then for generic
+\(z,w\in \B^n\), the function
+\(\zeta\mapsto L_{z,w}(\zeta)\) is not radial in \(\zeta\).  Consequently it
+cannot be absorbed into a radial boundary weight.
+\end{lemma}
+
+\begin{proof}
+It suffices to find two points of equal norm with unequal values.  After a
+unitary change of coordinates take
+\[
+  z=re_1,\qquad w=se_1,\qquad \zeta=\rho e_1,\qquad \zeta'=\rho e_2,
+\]
+with \(r,s,\rho\ne 0\).  Then
+\[
+  L_{z,w}(\zeta)
+  =
+  \frac{L(1-r\rho)L(1-s\rho)}
+       {\sqrt{L(1-r^2)L(1-s^2)}},
+  \qquad
+  L_{z,w}(\zeta')
+  =
+  \frac{L(1)^2}
+       {\sqrt{L(1-r^2)L(1-s^2)}}.
+\]
+Since \(L\) is nonconstant, these expressions differ for generic \(r,s,\rho\).
+\end{proof}
+
+\section{Radial Versus Angular Boundary Data}
+
+\begin{lemma}[Radial factors preserve scalar contact residue]
+Suppose the weighted closure integrand near the boundary has the form
+\[
+  I_{z,w}(\zeta)=B_{z,w}(\zeta)\,R(\|\zeta\|^2)\,A_{z,w}(\zeta),
+\]
+where \(R\) is radial.  If the residue is extracted by radial cutoff and is
+represented on \(\partial\B^n\) by the standard contact-volume class
+\[
+  \theta\wedge(d\theta)^{n-1},
+\]
+then radial factors change only the scalar coefficient, while non-radial
+factors contribute angular data and spoil pure scalarity.
+\end{lemma}
+
+\begin{proof}
+Write \(\zeta=r\xi\) with \(\xi\in S^{2n-1}\).  Radial extraction integrates
+in the \(r\)-variable.  A radial factor therefore rescales the resulting
+coefficient, while angular dependence in \(\xi\) survives as boundary data.
+\end{proof}
+
+\section{Boundary Scalar-Obstruction Rigidity}
+
+\begin{theorem}[Boundary scalar-obstruction rigidity]
+Let
+\[
+  K(z,w)=c\,\varphi(1-\langle z,w\rangle)
+\]
+be a unitary-invariant holomorphic kernel on \(\B^n\).  Suppose:
+\begin{enumerate}
+  \item the weighted closure obstruction is purely scalar at the boundary;
+  \item the extracted residue is represented by the standard contact-volume
+        class on \(\partial\B^n\);
+  \item the boundary asymptotic of \(\varphi\) has the form
+        \[
+          \varphi(u)\sim A u^{-\alpha}L(u),\qquad u\to 0^+,
+        \]
+        with \(A>0\), \(\alpha>0\), and \(L\) holomorphic and nonvanishing near
+        \(0\).
+\end{enumerate}
+Then \(L\) is constant.  Hence
+\[
+  \varphi(u)\sim A u^{-\alpha}.
+\]
+\end{theorem}
+
+\begin{proof}
+The weighted closure integrand splits into a Bergman power-law factor, a radial
+metric correction, and the off-diagonal deformation factor \(L_{z,w}(\zeta)\).
+If \(L\) is nonconstant, the off-diagonal factor is non-radial by the preceding
+lemma.  By radial-versus-angular separation, this non-radial factor contributes
+angular boundary data and spoils pure scalarity of the boundary residue.  Hence
+\(L\) must be constant.
+\end{proof}
+
+\begin{corollary}[Boundary selection of the Bergman power-law class]
+Within the class of unitary-invariant holomorphic kernels with boundary
+asymptotic \(\varphi(u)\sim A u^{-\alpha}L(u)\), purely scalar
+Bergman/contact boundary obstruction is possible only when \(L\) is constant.
+\end{corollary}
+
+\part{Rigidity Track III: Global Bergman Rigidity}
+
+\section{Global Rigidity Layer}
+
+The global layer turns the locally and boundary-selected Bergman class into a
+global power-law kernel.  It has two independent jobs.  First, radial-weight
+rigidity converts a power-law radial profile into equality with the global
+Bergman kernel.  Second, the Taylor-path induction shows that any nonzero
+orderwise correction would change the boundary deformation factor and hence
+contradict boundary scalar-obstruction rigidity.  The same layer also packages
+the global topology data used in the final \(\CH^2\) identification.
+
+\section{Invariant Kernel Class and Radial Weight}
+
+The global track works with the same unitary-invariant kernel class as the
+boundary track,
+\[
+  K(z,w)=c\,\varphi(1-\langle z,w\rangle),
+\]
+where \(\varphi\) is holomorphic near \((0,1]\) and positive on the real
+interval.  Set
+\[
+  \rho=\|z\|^2,\qquad
+  \psi(\rho)=\log \varphi(1-\rho).
+\]
+The induced radial Kahler density is
+\[
+  W_\varphi(\rho)
+  =
+  \bigl(\psi'(\rho)\bigr)^{n-1}
+  \bigl(\psi'(\rho)+\rho\psi''(\rho)\bigr).
+\]
+This is the quantity measured by the global radial-weight theorem.  It is
+global data, not merely boundary asymptotics.
+
+\begin{theorem}[Global radial-weight rigidity]
+If
+\[
+  W_\varphi(\rho)=C(1-\rho)^{-(n+1)}
+\]
+for some \(C>0\) and all \(0\le \rho<1\), then
+\[
+  \varphi(u)=A u^{-\alpha}
+\]
+for some \(A>0\) and \(\alpha>0\) satisfying \(\alpha^n=C\).
+\end{theorem}
+
+\begin{proof}
+Let \(y(\rho)=\psi'(\rho)\) and \(q(\rho)=y(\rho)^n\).  Then
+\[
+  W_\varphi(\rho)
+  =
+  y(\rho)^n+\rho\,y(\rho)^{n-1}y'(\rho)
+  =
+  q(\rho)+\frac{\rho}{n}q'(\rho).
+\]
+Thus \(q\) satisfies the first-order linear equation
+\[
+  q+\frac{\rho}{n}q'=C(1-\rho)^{-(n+1)}.
+\]
+The regular solution at \(\rho=0\) is
+\[
+  q(\rho)=\frac{C}{(1-\rho)^n}.
+\]
+Hence
+\[
+  \psi'(\rho)=\frac{\alpha}{1-\rho},\qquad \alpha^n=C.
+\]
+Integrating gives
+\[
+  \psi(\rho)=\log A-\alpha\log(1-\rho),
+\]
+and therefore \(\varphi(u)=A u^{-\alpha}\).
+\end{proof}
+
+\begin{remark}
+The theorem reduces the global Bergman problem to the problem of proving that
+purely scalar Bergman/contact obstruction forces the global radial weight
+itself to have Bergman form.
+\end{remark}
+
+\section{Taylor-Path Induction}
+
+Write a radial deformation of the Bergman weight as
+\[
+  W(\rho)=C(1-\rho)^{-(n+1)}Q(\rho),
+  \qquad
+  Q(\rho)=1+\sum_{J\ge 1}a_J(1-\rho)^J.
+\]
+Let
+\[
+  F(s)=\sum_{m\ge0}b_m s^m,\qquad
+  F_B(s)=(1-s)^{-\alpha}=\sum_{m\ge0}b^B_m s^m,
+  \qquad
+  b^B_m=\frac{(\alpha)_m}{m!}.
+\]
+The scalar-obstruction recurrence is taken in the form
+\[
+  \lambda_m b_m^2
+  =
+  \lambda'_m\sum_{k=0}^m b_k b_{m-k}.
+\]
+
+\begin{lemma}[Convolution-size estimate]
+If
+\[
+  b^B_k\sim c_\alpha k^{\alpha-1},
+  \qquad
+  \delta b_k=O(k^{\alpha-J-1}),
+\]
+with \(\alpha>0\) and \(\alpha-J>0\), then
+\[
+  \sum_{k=0}^m b^B_k\,\delta b_{m-k}
+  =
+  O(m^{2\alpha-J-1}).
+\]
+\end{lemma}
+
+\begin{proof}
+This is the standard discrete Beta-convolution estimate.  After rescaling
+\(k=mt\), the sum has the same order as
+\[
+  m^{2\alpha-J-1}
+  \int_0^1 t^{\alpha-1}(1-t)^{\alpha-J-1}\,dt,
+\]
+which is finite under the displayed hypotheses.
+\end{proof}
+
+\begin{lemma}[Order-\(J\) coefficient correction changes the boundary factor]
+If
+\[
+  b_m=b^B_m+\delta b_m,\qquad
+  \delta b_m\sim c_J m^{\alpha-J-1},\qquad c_J\ne0,
+\]
+then near \(s=1\),
+\[
+  F(s)
+  =
+  (1-s)^{-\alpha}
+  \bigl(A+L_J(1-s)^J+o((1-s)^J)\bigr),
+\]
+with \(L_J\ne0\).  Equivalently, for \(u=1-s\),
+\[
+  F(s)=u^{-\alpha}L(u),
+  \qquad
+  L(u)=A+L_Ju^J+o(u^J),
+\]
+so the boundary deformation factor is nonconstant.
+\end{lemma}
+
+\begin{proof}
+This is the usual singularity-coefficient correspondence at order \(J\):
+a coefficient correction of size \(m^{\alpha-J-1}\) is dual to an
+\((1-s)^J\) correction multiplying the leading singularity
+\((1-s)^{-\alpha}\).  Since \(c_J\ne0\), the corresponding coefficient
+\(L_J\) is nonzero.
+\end{proof}
+
+\begin{lemma}[Order-\(J\) radial correction forces an order-\(J\) coefficient correction]
+Assume
+\[
+  Q(\rho)=1+a_J(1-\rho)^J+O((1-\rho)^{J+1}),
+  \qquad a_J\ne0,
+\]
+with \(a_1=\cdots=a_{J-1}=0\).  If the scalar-obstruction recurrence continues
+to hold and the lower-order Bergman boundary class is preserved, then the
+first nontrivial coefficient correction occurs at scale
+\[
+  \delta b_m=O(m^{\alpha-J-1}),
+\]
+and cannot vanish identically.
+\end{lemma}
+
+\begin{proof}
+The order-\(J\) radial correction is the first nonzero forcing term in the
+cutoff-moment asymptotic tower.  Matching this forcing through the linearized
+recurrence and applying the convolution estimate gives the displayed
+coefficient scale.  If the correction vanished identically, the nonzero
+forcing term \(a_J\) would have no matching term in the recurrence, contrary
+to the assumed continuation of the scalar-obstruction recurrence.
+\end{proof}
+
+\begin{theorem}[Taylor-path induction scheme for global Bergman rigidity]
+Assume purely scalar Bergman/contact obstruction and the scalar-obstruction
+recurrence.  Suppose that the preceding order-\(J\) forcing lemma holds for
+every integer \(J\ge1\).  Then all coefficients \(a_J\) vanish.  Consequently
+\[
+  Q(\rho)\equiv1,\qquad
+  W_\varphi(\rho)=C(1-\rho)^{-(n+1)},
+\]
+and the global radial-weight theorem forces
+\[
+  \varphi(u)=A u^{-\alpha}
+\]
+globally.
+\end{theorem}
+
+\begin{proof}
+Induct on \(J\).  If \(a_J\ne0\) is the first nonzero Taylor correction, then
+the order-\(J\) forcing lemma gives a nonzero coefficient correction of scale
+\(m^{\alpha-J-1}\).  The boundary-factor lemma converts that correction into a
+nonconstant order-\(J\) boundary deformation factor.  Boundary
+scalar-obstruction rigidity forbids such a factor under purely scalar
+Bergman/contact obstruction.  Hence \(a_J=0\).  The induction gives
+\(a_J=0\) for all \(J\), so \(Q\equiv1\).  The global radial-weight theorem
+then identifies the kernel with the Bergman power-law kernel.
+\end{proof}
+
+\begin{remark}
+This is a conditional global-rigidity package.  It isolates the remaining
+bridge to full classification: the orderwise forcing lemma must be supplied
+for the Taylor path under consideration.  Once that bridge is present, the
+boundary rigidity theorem closes the global Bergman selection.
+\end{remark}
+
+\section{Global Topology Package}
+
+\begin{theorem}[Global topology/domain data]
+The global input to FPL consists of a complete model, a simply connected model,
+and a normalized-ball model.  These are stored together as the global topology
+package used by the final selection theorem.
+\end{theorem}
+
+\begin{proof}
+The package records the completeness witness, the simple-connectedness witness,
+and a concrete homeomorphism from the realized normalized domain to \(\B^2\).
+Those witnesses are then transported unchanged into the final \(\CH^2\)
+identification.
+\end{proof}
+
+\part{Fixed Point Law Synthesis}
 
 \section{The Hyperbolic Bergman Class}
 
@@ -537,251 +1428,6 @@ and supplies the topology data needed for the global \(\CH^2\) identification.
 The exterior absorption package then forces the complex dimension to be \(2\).
 The curvature and potential packages fix the canonical normalization.  These
 outputs together are exactly the canonical \(\CH^2\) data.
-\end{proof}
-
-\part{Scalar-Obstruction Rigidity}
-
-\section{Local Perturbative Rigidity}
-
-The scalar-obstruction layer studies perturbations of the Bergman branch before
-any global topology is used.  Its purpose is local and diagnostic: if a
-holomorphic perturbation changes the kernel in a nontrivial monomial direction,
-then the first variation of the scalar closure defect cannot remain constant.
-Thus the Bergman branch is locally isolated among perturbations that preserve
-purely scalar obstruction.
-
-This layer is deliberately separated from the FPL composition theorem.  The
-FPL argument only needs the exported rigidity package, while the local
-calculation owns the boundary-layer cutoff, spherical moment, and
-mixed-coefficient computations.
-
-\section{Boundary-Layer Cutoffs}
-
-\begin{definition}[Boundary-layer scalar asymptotic]
-A boundary-layer scalar asymptotic package stores a radial coefficient, a
-normalizer, a boundary coefficient, a nonzero proof for that boundary
-coefficient, and the normalized limit statement.
-\end{definition}
-
-\begin{theorem}[Singular cutoff asymptotic]
-The one-dimensional singular cutoff has a normalized scalar boundary limit
-with nonzero coefficient.  This is the formal replacement for informal
-boundary-dominated convergence language.
-\end{theorem}
-
-\begin{proof}
-The cutoff isolates a boundary layer and divides by the exact blow-up
-normalizer.  After that normalization, lower-order terms vanish and the
-remaining coefficient is the boundary coefficient.  In one real dimension the
-singular cutoff is connected to the interval integral by the fundamental
-theorem of calculus, so the coefficient can be computed explicitly.
-\end{proof}
-
-\section{Spherical Moment and Mixed-Coefficient Witnesses}
-
-\begin{theorem}[Cutoff moment ratio]
-The cleared cutoff moment ratio tends to the contact spherical average.  The
-formal proof uses boundary-layer cutoff data and the sphere measure
-construction, not a fixed-measure dominated-convergence argument.
-\end{theorem}
-
-\begin{proof}
-The angular part of the boundary layer is transferred to the sphere.  Symmetry
-of the sphere measure identifies the coordinate moments: coordinate swaps are
-measure-preserving, so all coordinate-square averages agree, and the cleared
-sum of the coordinates gives the total moment.  The quotient is therefore the
-spherical average appearing in the obstruction coefficient.
-\end{proof}
-
-\begin{theorem}[Mixed-coefficient witnesses]
-The linear mode and every higher monomial mode have nonzero mixed-coefficient
-witnesses.  Consequently the first variation is nonconstant whenever the
-perturbation is nontrivial.
-\end{theorem}
-
-\begin{proof}
-The first variation contains explicit mixed coefficients.  In the linear mode
-there is a separate low-order witness; in the higher modes the same role is
-played by the higher mixed-coefficient family.  In both cases the retained
-coefficient is nonzero, so the first variation cannot be a constant scalar.
-\end{proof}
-
-\begin{theorem}[Monomial scalar-obstruction rigidity]
-Every nontrivial monomial perturbation destroys scalar-only closure at first
-order.
-\end{theorem}
-
-\begin{proof}
-Choose the lowest nonzero monomial mode of the perturbation.  If it is the
-linear mode, use the linear mixed-coefficient witness; otherwise use the
-higher-mode witness.  The corresponding first variation is nonconstant, so
-scalar-only closure is destroyed at first order.
-\end{proof}
-
-\begin{corollary}[Local scalar-obstruction rigidity]
-If the first variation remains constant in the local perturbative class, then
-the perturbation is trivial up to scalar rescaling.
-\end{corollary}
-
-\begin{proof}
-Apply monomial scalar-obstruction rigidity to the lowest nontrivial mode of
-the perturbation.  A constant first variation would contradict the nonconstant
-mixed-coefficient witness, so no nontrivial perturbation survives.
-\end{proof}
-
-\part{Boundary Scalar-Obstruction Rigidity}
-
-\section{Boundary Contact Rigidity}
-
-The boundary layer of the scalar obstruction has two pieces: a scalar
-coefficient and angular boundary data.  The Bergman branch is characterized by
-the case in which the boundary residue is represented by the standard
-contact-volume class and carries no non-radial angular witness.  The boundary
-rigidity layer proves that any nonconstant holomorphic deformation introduces
-such a witness.  Therefore purely scalar contact obstruction forces the
-boundary deformation factor to be constant.
-
-\section{Purely Scalar Boundary Obstruction}
-
-\begin{definition}[Standard contact-volume data]
-Standard contact-volume data store the boundary carrier, density, total volume,
-positivity/nonzero facts, and the normalization used to identify a scalar
-contact residue with the standard contact-volume class.
-\end{definition}
-
-\begin{definition}[Purely scalar boundary obstruction]
-A purely scalar boundary obstruction is a boundary contact residue whose
-angular data are scalar relative to the standard contact-volume normalization
-and which has no non-radial witness.
-\end{definition}
-
-\begin{remark}
-The definition is intentionally data-carrying: it includes the selected
-standard contact-volume normalization, the scalar residue, and the assertion
-that no non-radial boundary witness is present.
-\end{remark}
-
-\section{Off-Diagonal Deformation}
-
-\begin{theorem}[Two-axis and fiberwise nonconstant witnesses]
-If a holomorphic boundary deformation separates two equal-radius boundary axes,
-then it supplies a fiberwise nonconstant witness and hence a non-radial
-boundary witness.
-\end{theorem}
-
-\begin{proof}
-The two axes have the same boundary radius, so a radial boundary function would
-take the same value on them.  If the holomorphic deformation separates their
-values, that separation is a concrete witness that the deformation is
-fiberwise nonconstant.  Fiberwise nonconstancy gives non-radial angular data,
-which is incompatible with a purely scalar boundary contact residue.
-\end{proof}
-
-\begin{theorem}[Boundary factorization obstruction]
-Purely scalar contact residue plus explicit boundary factorization forces the
-boundary deformation factor to be constant.
-\end{theorem}
-
-\begin{proof}
-Factor the boundary integrand into the Bergman power-law contribution, a
-radial scalar correction, and the off-diagonal deformation factor.  The radial
-piece only rescales the standard contact-volume residue.  A nonconstant
-off-diagonal factor supplies non-radial angular data by the preceding theorem,
-contradicting pure scalarity.  Hence the deformation factor is constant.
-\end{proof}
-
-\begin{corollary}[Boundary selection of the Bergman power-law class]
-Within the unitary-invariant boundary class, purely scalar Bergman/contact
-obstruction selects a packaged Bergman power-law boundary model.
-\end{corollary}
-
-\begin{proof}
-Once the deformation factor is constant, the remaining boundary asymptotic is
-the Bergman power-law model up to the selected scalar normalization.
-\end{proof}
-
-\part{Global Bergman Rigidity}
-
-\section{Global Rigidity Layer}
-
-The global layer turns the locally and boundary-selected Bergman class into a
-global power-law kernel.  It has two independent jobs.  First, radial-weight
-rigidity converts a power-law radial profile into equality with the global
-Bergman kernel.  Second, the Taylor-path induction shows that any nonzero
-orderwise correction would change the boundary deformation factor and hence
-contradict boundary scalar-obstruction rigidity.  The same layer also packages
-the global topology data used in the final \(\CH^2\) identification.
-
-\section{Radial Weight Rigidity}
-
-\begin{definition}[Radial weight power-law identity]
-A radial weight power-law identity stores a radius, a radial weight, a radial
-profile, a selected power-law profile, pointwise equality of the profiles, and
-the reconstruction bridge from the profile equality to kernel equality.
-\end{definition}
-
-\begin{theorem}[Global radial-weight rigidity]
-If the global radial weight is Bergman power-law through the structured radial
-profile identity, then the kernel is globally of Bergman power-law form.
-\end{theorem}
-
-\begin{proof}
-The radial-weight identity states that the radial profile agrees pointwise
-with the selected power-law profile.  The reconstruction bridge then transfers
-that profile identity to equality of kernels.
-\end{proof}
-
-\section{Taylor-Path Induction}
-
-\begin{theorem}[Finite convolution estimate]
-The finite coefficient convolution collapses to the leading order term when
-all off-leading summands vanish.
-\end{theorem}
-
-\begin{proof}
-All off-leading summands vanish by the induction hypotheses, so the finite sum
-has only one surviving term.
-\end{proof}
-
-\begin{theorem}[Order-\(J\) boundary transfer]
-A nonzero order-\(J\) correction produces a non-radial boundary deformation
-witness via the two-axis boundary-transfer package.
-\end{theorem}
-
-\begin{proof}
-The boundary-transfer package stores two equal-radius boundary points.  At the
-first point the boundary value is the nonzero transfer coefficient times the
-order-\(J\) correction; at the second point it is zero.  If the correction is
-nonzero, these values separate, so the boundary deformation is non-radial.
-\end{proof}
-
-\begin{theorem}[Taylor-path global Bergman rigidity]
-If every orderwise boundary transfer is incompatible with scalar boundary
-obstruction and the Taylor path completes analytically, then every correction
-vanishes and the kernel is globally Bergman power-law.
-\end{theorem}
-
-\begin{proof}
-Suppose a first nonzero Taylor correction occurs at order \(J\).  The finite
-convolution estimate isolates that order, and the boundary-transfer data turn
-it into a non-radial boundary deformation.  Boundary scalar-obstruction
-rigidity forbids this.  Hence every correction vanishes, and the completion
-data identify the reconstructed kernel with the base Bergman power-law model.
-\end{proof}
-
-\section{Global Topology Package}
-
-\begin{theorem}[Global topology/domain data]
-The global input to FPL consists of a complete model, a simply connected model,
-and a normalized-ball model.  These are stored together as the global topology
-package used by the final selection theorem.
-\end{theorem}
-
-\begin{proof}
-The package records the completeness witness, the simple-connectedness witness,
-and a concrete homeomorphism from the realized normalized domain to \(\B^2\).
-Those witnesses are then transported unchanged into the final \(\CH^2\)
-identification.
 \end{proof}
 
 \part{Conclusion}
