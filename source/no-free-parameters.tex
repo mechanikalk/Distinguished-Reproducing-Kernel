@@ -1,77 +1,766 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
 
-\title{No Free Parameters --- The Fixed Point Law\\
-\large The Distinguished Reproducing Kernel and the Unique Selection of $\mathbf{CH}^2$}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{No Free Parameters: The Fixed Point Law\\
+\large A Lean-Aligned Unified Manuscript}
 \author{Karl J. Kreder III}
-\date{April 26, 2026}
+\date{May 2026}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Working transcription scaffold for formalization. The authoritative source for
-now is \texttt{No\_Free\_Parameters-19.pdf}; this file is a place to rebuild a
-clean TeX source aligned with the Lean theorem index.
+This manuscript consolidates the Fixed Point Law paper with its three
+companion papers: Scalar-Obstruction Rigidity, Boundary Scalar-Obstruction
+Rigidity, and Global Bergman Rigidity.  It is written to match the current Lean
+formalization.  In particular, exact closure is not the scalar equation
+\(T_K(\Sigma)=K\).  The primitive exact-closure datum is the pair-valued state
+law
+\[
+  T_K(\Sigma)=(K,\SigmaClosed), \qquad K \subsetneq \SigmaClosed.
+\]
+The maintained reproducing kernel is preserved inside a richer closed state,
+but it does not exhaust that state.  Projective scalar closure \(T_K=cK\),
+\(c\ne 1\), remains the failed scalar branch.  The formal theorem proved by
+the Lean development is a data-carrying composition theorem: the primitive
+closed-state law, scalar/contact obstruction packages, boundary rigidity,
+local scalar rigidity, global Bergman rigidity, and exterior absorption data
+select the canonically normalized complex hyperbolic plane \(\CH^2\).
 \end{abstract}
 
-\section{Formalization Notes}
+\tableofcontents
 
-Primitive law:
+\section*{Manuscript Status}
+\addcontentsline{toc}{section}{Manuscript Status}
+
+This file is the unified TeX manuscript for the FPL project.  The original
+source PDFs remain in \lean{source/} as provenance artifacts.  The text below
+incorporates the Lean-alignment audit in \lean{docs/text-update-audit.md}; the
+theorem statements are intentionally phrased in terms of the structures and
+constructors that the Lean development actually exports.
+
+\part{The Fixed Point Law}
+
+\section{Primitive Exact Closure}
+
+\begin{definition}[Reproduction problem]
+A reproduction problem consists of a point type, a distinguished reproducing
+kernel \(K\), and a kernel-component closure operator.  The kernel-component
+closure operator is not, by itself, the whole closed-state transform.
+\end{definition}
+
+\begin{definition}[Exact closed state]
+An exact closed state for a reproduction problem consists of an input state
+\(\Sigma\), a closed state \(\SigmaClosed\), a maintained-kernel representative
+inside \(\SigmaClosed\), and a state transform \(T_K\) such that
 \[
-  T_K(\Sigma) = (K,\Sigma'),\qquad K \subsetneq \Sigma'.
+  T_K(\Sigma)=(K,\SigmaClosed).
+\]
+The maintained-kernel substate is proper:
+\[
+  K \subsetneq \SigmaClosed.
+\]
+\end{definition}
+
+\begin{remark}[Kernel component versus full state]
+The Lean field \lean{ExactClosedState.stateClosure} is the paper-facing
+state transform \(T_K\).  The separate field \lean{P.Closure} tracks only the
+maintained kernel component.  Thus \(\operatorname{Closure}(K)=K\) is a
+component statement, while \(T_K(\Sigma)=(K,\SigmaClosed)\) is the primitive
+closed-state statement.
+\end{remark}
+
+\begin{theorem}[Primitive exact-closure law]
+Exact non-projective reproduction is represented by a closed-state witness
+\[
+  T_K(\Sigma)=(K,\SigmaClosed), \qquad K\subsetneq \SigmaClosed,
+\]
+with the same witness carrying both preservation of \(K\) and the proper
+containment of the maintained-kernel substate in the closed state.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+This is the structure \lean{ExactClosedState} and constructor
+\lean{exactClosedState}.  The paper-facing output is exported by
+\lean{ExactClosedState.stateClosure_inputState_eq_kernel_closedState} and
+\lean{ExactClosedState.closureOutput_eq_kernel_closedState}; proper containment
+is exported by \lean{ExactClosedState.kernelSubstate_ssubset_closedState}.
+The same data are retained through \lean{ExactFixedPoint},
+\lean{NonProjectiveExact}, \lean{SelectionHypothesesData}, and
+\lean{SelectionFromLadderData}.
+\end{proof}
+
+\begin{definition}[Failed projective branch]
+The failed projective branch is a scalar collapse of the maintained kernel
+component,
+\[
+  T_K=cK,\qquad c\ne 1.
+\]
+It is not the primitive exact law.  It is the obstruction that remains when
+the scalar part of closure has not been absorbed into the full exact closed
+state.
+\end{definition}
+
+\section{Normalized Overlap and Phase/Contrast}
+
+Once \(K\) is fixed, one obtains normalized overlap data by dividing \(K(z,w)\)
+by a diagonal normalization.  The diagonal identity and the off-diagonal
+exclusion are distinct formal claims.
+
+\begin{definition}[Kernel-normalized overlap]
+A kernel-normalized overlap package stores a denominator \(D(z,w)\), proofs
+that the denominator is nonzero, the diagonal compatibility
+\[
+  D(z,z)=K(z,z),
+\]
+and the normalized overlap
+\[
+  \widehat{\Phi}(z,w)=\frac{K(z,w)}{D(z,w)}.
+\]
+\end{definition}
+
+\begin{proposition}[Diagonal normalization]
+For a kernel-normalized overlap package,
+\[
+  \widehat{\Phi}(z,z)=1.
+\]
+\end{proposition}
+
+\begin{proof}[Lean interface]
+This is \lean{KernelNormalizedOverlapData.normalizedOverlap_diag_eq_one}.
+\end{proof}
+
+\begin{definition}[Balanced normalized coincidence]
+A balanced normalized coincidence package stores a symmetric denominator and
+an exact-coincidence criterion:
+\[
+  \widehat{\Phi}(z,w)=1 \Longrightarrow z=w.
+\]
+The symmetry requirement separates the intended two-sided overlap from the
+left-normalized closed-form guardrail.
+\end{definition}
+
+\begin{theorem}[Exact normalized coincidence is diagonal]
+For a balanced exact normalized coincidence package,
+\[
+  \widehat{\Phi}(z,w)=1 \quad\Longleftrightarrow\quad z=w.
+\]
+In particular, off-diagonal pairs cannot realize normalized value \(1\).
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The formal route is \lean{BalancedKernelNormalizedOverlapData} and
+\lean{BalancedKernelNormalizedCoincidenceData}.  The equivalence is exported
+as \lean{BalancedKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal};
+the off-diagonal exclusion is
+\lean{BalancedKernelNormalizedCoincidenceData.offDiagonal_ne_one}.
+\end{proof}
+
+\begin{remark}[Closed-form guardrail]
+The left-normalized closed-form Euclidean ball constructor is useful for model
+rewrites, but it does not by itself prove exact coincidence.  Lean records the
+guardrail: its center row is identically one, so imposing exact coincidence on
+that left normalizer would collapse the point carrier.  The manuscript uses the
+balanced denominator route whenever the intended statement is two-sided exact
+coincidence.
+\end{remark}
+
+\begin{theorem}[Euler cancellation]
+On a realized phase/contrast-compatible branch, the Euler defect vanishes.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The cancellation is formalized inside \lean{PhaseContrastOverlapData},
+\lean{KernelPhaseContrastOverlapData}, and \lean{EulerCancellationData}.  The
+proof consumes stored phase/contrast compatibility; it does not derive that
+compatibility from an informal overlap expression at the theorem site.
+\end{proof}
+
+\section{The Hyperbolic Bergman Class}
+
+The hyperbolic Bergman class is not used as a free ansatz.  It is the common
+surviving class after local scalar rigidity, boundary scalar-obstruction
+rigidity, and global Bergman rigidity are imported as companion-owned
+interfaces.
+
+\begin{definition}[Hyperbolic Bergman data]
+A hyperbolic Bergman data package stores a boundary Bergman power-law model,
+the selected boundary kernel equality, rejection of holomorphic boundary
+deformations, and local scalar-obstruction rigidity.
+\end{definition}
+
+\begin{proposition}[Companion construction of the hyperbolic class]
+Boundary scalar-obstruction rigidity and scalar-obstruction rigidity assemble
+into a hyperbolic Bergman class package.
+\end{proposition}
+
+\begin{proof}[Lean interface]
+The construction is exported by
+\lean{hyperbolic_bergman_class_data_of_companions},
+\lean{hyperbolic_bergman_class_data_of_boundary_rigidity}, and the corresponding
+selection-hypotheses constructors.
+\end{proof}
+
+\section{Scalar Obstruction}
+
+The scalar obstruction is represented formally by a boundary-layer asymptotic
+package.  The divergent integral defining \(T_K\) is not used as an unstructured
+improper integral in the final theorem.  Instead, the scalar coefficient is
+normalized against a boundary blow-up normalizer and has a nonzero limit.
+
+\begin{definition}[Scalar obstruction integral data]
+For a filter \(l\), scalar obstruction integral data consist of a boundary-layer
+asymptotic package with normalized coefficient
+\[
+  a_i/N_i \longrightarrow R,
+\]
+where \(R\ne 0\).  The value \(R\) is the scalar boundary residue.
+\end{definition}
+
+\begin{theorem}[Scalar divergence]
+The normalized scalar coefficient tends to a nonzero boundary residue.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+This is \lean{ScalarObstructionIntegralData.integral_defining_TK_diverges}.
+The limit statement and nonzero residue are also exposed separately as
+\lean{ScalarObstructionIntegralData.asymptotic_scalar_divergence} and
+\lean{ScalarObstructionIntegralData.scalar_residue_ne_zero}.
+\end{proof}
+
+\begin{proposition}[Singular cutoff example]
+The one-dimensional singular cutoff supplies scalar obstruction integral data
+with residue \(C/d\), provided \(d\ne 0\) and \(C\ne 0\).
+\end{proposition}
+
+\begin{proof}[Lean interface]
+The constructor is \lean{scalarObstructionIntegralDataOfSingularPowerCutoff}.
+Its retained asymptotic, normalized coefficient, residue, and nonzero residue
+are exported by the corresponding
+\lean{scalarObstructionIntegralDataOfSingularPowerCutoff_*} theorems.
+\end{proof}
+
+\section{Boundary Contact Residue}
+
+The scalar residue has a boundary/contact interpretation only after choosing
+standard contact-volume normalization data.  FPL imports this as a bridge from
+the Boundary Scalar-Obstruction companion.
+
+\begin{definition}[Contact residue data]
+Contact residue data consist of scalar obstruction integral data together with
+standard contact-volume data.  They produce a boundary contact-volume
+normalization and a scalar boundary contact residue.
+\end{definition}
+
+\begin{theorem}[Residue as boundary contact volume]
+The boundary/contact coefficient agrees with the scalar boundary residue, and
+the produced contact-volume normalization is standard.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The bridge is \lean{ContactResidueData}.  The coefficient identity is
+\lean{ContactResidueData.boundary_contact_integral_identity}; standardness is
+\lean{ContactResidueData.contactVolume_isStandard}; scalarity and absence of
+non-radial witnesses are re-exposed through the final ladder data.
+\end{proof}
+
+\section{Intrinsic Radial and Hermitian Contrast Forms}
+
+The ball kernel has two formal faces.  Off diagonal it is a complex
+Hermitian-contrast form; on the diagonal it is an intrinsic-radius form.
+
+\begin{definition}[Complex contrast-ball form]
+A complex contrast-ball form is a kernel \(K(z,w)\), a complex contrast
+\(\chi(z,w)\), and a profile \(F\) such that
+\[
+  K(z,w)=F(\chi(z,w)).
+\]
+For the Euclidean complex ball, the Bergman power-law model has
+\[
+  \chi(z,w)=\langle z,w\rangle,\qquad
+  F(\zeta)=(1-\zeta)^{-\gamma}.
+\]
+\end{definition}
+
+\begin{definition}[Diagonal radial form]
+A diagonal radial form records only the diagonal dependence
+\[
+  K(z,z)=G(\|z\|).
+\]
+This is the correct home for intrinsic radial statements; it should not be
+confused with the off-diagonal Hermitian-contrast statement.
+\end{definition}
+
+\begin{proof}[Lean interface]
+The off-diagonal form is
+\lean{euclideanBergmanPowerLawComplexContrastBallForm}; the diagonal form is
+\lean{euclideanBergmanPowerLawDiagonalRadialBallForm}.  The packaged bridge is
+\lean{ClosedFormEuclideanIntrinsicRadialData}.
+\end{proof}
+
+\section{Residual Scalar Closure and Unified Normalization}
+
+An uncancelled scalar residue produces projective closure.  Exact
+non-projective closure therefore forces all scalar normalizations to be tied
+to the same exact closed-state witness.
+
+\begin{theorem}[Residual scalar obstruction]
+If radial and boundary/contact scalar pieces remain independently normalized,
+then the closure has a projective scalar residue.  Exact non-projective
+closure rejects this residual scalar branch.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The paper-facing route is \lean{ResidualScalarClosureData} and
+\lean{UnifiedExactNormalizationData}.  The same exact closed state is retained
+through \lean{SelectionHypothesesData.exactClosedState} and
+\lean{SelectionFromLadderData.exactClosedState}.
+\end{proof}
+
+\begin{corollary}[Unified exact normalization]
+Radial, boundary/contact, kernel-scale, and curvature normalizations collapse
+to one exact normalization package.
+\end{corollary}
+
+\section{Reproduction Channels and Exterior Absorption}
+
+Once exact normalization is unified, reproduction is mediated by one selected
+channel.  The boundary/contact residue must be absorbed through the same
+section channel.
+
+\begin{definition}[Section absorption form]
+A section absorption form stores the reproduction geometry, the selected
+channel, absorber data, the complex dimension \(n\), and the boundary contact
+degree.  Boundary contact compatibility identifies the boundary contact degree
+with \(n-1\).
+\end{definition}
+
+\begin{definition}[Rank-one exterior nilpotence]
+Rank-one exterior nilpotence is the assertion that the relevant exterior
+absorption rank is one.  In the section absorption form this gives boundary
+contact degree \(1\).
+\end{definition}
+
+\begin{theorem}[Single-channel exterior absorption]
+Single-channel exterior absorption produces a package with
+\[
+  n-1=1.
+\]
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The formal structures are \lean{SectionAbsorptionForm},
+\lean{RankOneExteriorData}, \lean{ExteriorAbsorptionData}, and
+\lean{SingleChannelExteriorAbsorptionData}.  The final proposition-level
+carrier is \lean{SingleChannelExteriorAbsorption}.
+\end{proof}
+
+\section{Dimension Forcing}
+
+\begin{theorem}[Complex dimension two]
+If single-channel exterior absorption gives \(n-1=1\), then \(n=2\).
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The arithmetic theorem is \lean{nat_eq_two_of_sub_one_eq_one}; the paper-facing
+dimension theorem is \lean{dimension_forcing}.
+\end{proof}
+
+\begin{corollary}[Four real dimensions]
+The selected complex dimension is \(2\), hence the selected real dimension is
+\(4\).
+\end{corollary}
+
+\section{Curvature and Potential}
+
+The curvature and potential layer uses upstreamable primitives for Hermitian
+kernels, Bergman kernels, Kahler potentials, and the complex unit ball.  This
+is deliberate: these notions are mathematical infrastructure rather than
+paper-specific bookkeeping.
+
+\begin{theorem}[Forced normalized potential]
+On the exact complex-hyperbolic branch, the normalized metric potential is the
+logarithm of the diagonal kernel, with the canonical complex-hyperbolic
+normalization.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The reusable infrastructure lives in
+\lean{Drk.Upstream.Geometry.HermitianKernel},
+\lean{Drk.Upstream.Geometry.BergmanKernel},
+\lean{Drk.Upstream.Geometry.KahlerPotential}, and
+\lean{Drk.Upstream.Analysis.Complex.UnitBall}.  The FPL route includes
+\lean{ReproductionGeometry.ofBergmanKernel} and
+\lean{SectionAbsorptionForm.ofBergmanKernel_potential_eq_log_kernel_diagonal}.
+\end{proof}
+
+\section{Global Domain and Topology}
+
+Completeness, simple connectedness, and normalized-domain identification are
+global inputs owned by the Global Bergman Rigidity layer.  FPL consumes them as
+structured data and transports their witnesses into the canonical
+\(\CH^2\) output.
+
+\begin{definition}[Global \(\CH^2\) topology data]
+Global \(\CH^2\) topology data consist of:
+\begin{enumerate}
+  \item a complete global model;
+  \item a simply connected global model;
+  \item a homeomorphism identifying the normalized domain with the complex
+        Euclidean open unit ball in dimension \(2\).
+\end{enumerate}
+\end{definition}
+
+\begin{proof}[Lean interface]
+The package is \lean{GlobalBergmanRigidity.GlobalCH2TopologyData}, built from
+\lean{completeGlobalModel}, \lean{simplyConnectedGlobalModel}, and
+\lean{normalizedBallModel}.  The final ladder exposes the transported witnesses
+through \lean{SelectionFromLadderData.completeSpace},
+\lean{SelectionFromLadderData.simplyConnectedSpace}, and
+\lean{SelectionFromLadderData.normalizedBallHomeomorph}.
+\end{proof}
+
+\section{Final Selection Theorem}
+
+\begin{theorem}[Fixed Point Law selection]
+Assume:
+\begin{enumerate}
+  \item primitive exact closed-state data
+        \(T_K(\Sigma)=(K,\SigmaClosed)\), \(K\subsetneq\SigmaClosed\);
+  \item scalar obstruction data with nonzero boundary residue;
+  \item standard contact-volume and boundary scalar-obstruction rigidity data;
+  \item local scalar-obstruction rigidity data for monomial perturbations;
+  \item global Bergman radial-weight and Taylor-path rigidity data;
+  \item global \(\CH^2\) topology data;
+  \item single-channel exterior absorption data.
+\end{enumerate}
+Then the exact non-projective branch selects the canonically normalized complex
+hyperbolic plane \(\CH^2\), and the selected real dimension is \(4\).
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The final data object is \lean{SelectionFromLadderData}.  It returns
+\lean{CanonicalCH2NormalizationData}, retaining the selected channel,
+exterior-absorption witnesses, curvature normalization, global power-law
+kernel equality, Hermitian kernel symmetry, logarithmic potential, global
+topology, normalized-ball homeomorphism, and companion-rigidity rejection
+witnesses.  The principal constructors are \lean{selection_from_ladder},
+\lean{selection_from_closedFormEuclideanBall}, and
+\lean{selection_from_global_boundary_scalar_rigidity}.
+\end{proof}
+
+\part{Companion I: Scalar-Obstruction Rigidity}
+
+\section{Role of the Companion}
+
+Scalar-Obstruction Rigidity owns the local perturbative rigidity near the
+Bergman branch.  FPL imports its output rather than redoing local monomial
+calculations inside the FPL namespace.
+
+\section{Boundary-Layer Cutoffs}
+
+\begin{definition}[Boundary-layer scalar asymptotic]
+A boundary-layer scalar asymptotic package stores a radial coefficient, a
+normalizer, a boundary coefficient, a nonzero proof for that boundary
+coefficient, and the normalized limit statement.
+\end{definition}
+
+\begin{theorem}[Singular cutoff asymptotic]
+The one-dimensional singular cutoff has a normalized scalar boundary limit
+with nonzero coefficient.  This is the formal replacement for informal
+boundary-dominated convergence language.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The proof is routed through \lean{BoundaryLayerScalarAsymptoticData},
+\lean{BoundaryLayerCutoffMomentData}, \lean{ComplexSphereContactMomentData},
+and the singular cutoff namespace.  The interval-integral and FTC connection is
+recorded by \lean{singularPowerCutoff.intervalIntegral_density_eq} and
+\lean{singularPowerCutoff.coefficient_eq_intervalIntegral}.
+\end{proof}
+
+\section{Spherical Moment and Mixed-Coefficient Witnesses}
+
+\begin{theorem}[Cutoff moment ratio]
+The cleared cutoff moment ratio tends to the contact spherical average.  The
+formal proof uses boundary-layer cutoff data and the sphere measure
+construction, not a fixed-measure dominated-convergence argument.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The proof uses \lean{MeasureTheory.Measure.toSphere}, coordinate permutations
+and swaps, and measure-preserving integral transport through
+\lean{MeasureTheory.MeasurePreserving.integral_comp'}.  The exported data are
+\lean{cutoff_moment_data} and
+\lean{CutoffMomentData.toCutoffMomentSphericalAverage}.
+\end{proof}
+
+\begin{theorem}[Mixed-coefficient witnesses]
+The linear mode and every higher monomial mode have nonzero mixed-coefficient
+witnesses.  Consequently the first variation is nonconstant whenever the
+perturbation is nontrivial.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The linear and higher routes are carried by
+\lean{linear_mode_mixed_coefficient_data},
+\lean{higher_mode_mixed_coefficient_data},
+\lean{linear_monomial_nonconstant_data}, and
+\lean{higher_monomial_nonconstant_data}.
+\end{proof}
+
+\begin{theorem}[Monomial scalar-obstruction rigidity]
+Every nontrivial monomial perturbation destroys scalar-only closure at first
+order.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The data route is \lean{MonomialRigidityProofData},
+\lean{monomial_rigidity_proof_data}, and
+\lean{monomial_scalar_obstruction_rigidity}.
+\end{proof}
+
+\begin{corollary}[Local scalar-obstruction rigidity]
+If the first variation remains constant in the local perturbative class, then
+the perturbation is trivial up to scalar rescaling.
+\end{corollary}
+
+\begin{proof}[Lean interface]
+The exported result is \lean{local_scalar_obstruction_rigidity_of_data} and
+the proposition-level wrapper \lean{local_scalar_obstruction_rigidity}.
+\end{proof}
+
+\part{Companion II: Boundary Scalar-Obstruction Rigidity}
+
+\section{Role of the Companion}
+
+Boundary Scalar-Obstruction Rigidity owns the contact-boundary part of the
+scalar obstruction story.  Its output is the bridge from scalar contact residue
+to the Bergman power-law boundary class.
+
+\section{Purely Scalar Boundary Obstruction}
+
+\begin{definition}[Standard contact-volume data]
+Standard contact-volume data store the boundary carrier, density, total volume,
+positivity/nonzero facts, and the normalization used to identify a scalar
+contact residue with the standard contact-volume class.
+\end{definition}
+
+\begin{definition}[Purely scalar boundary obstruction]
+A purely scalar boundary obstruction is a boundary contact residue whose
+angular data are scalar relative to the standard contact-volume normalization
+and which has no non-radial witness.
+\end{definition}
+
+\begin{proof}[Lean interface]
+The relevant structures are \lean{StandardContactVolumeData},
+\lean{BoundaryContactVolumeNormalization}, \lean{BoundaryContactResidue}, and
+\lean{PurelyScalarBoundaryObstruction}.
+\end{proof}
+
+\section{Off-Diagonal Deformation}
+
+\begin{theorem}[Two-axis and fiberwise nonconstant witnesses]
+If a holomorphic boundary deformation separates two equal-radius boundary axes,
+then it supplies a fiberwise nonconstant witness and hence a non-radial
+boundary witness.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+This is formalized through
+\lean{BoundaryDeformationFactor.TwoAxisBoundaryFrame.toNonRadialWitness},
+\lean{BoundaryDeformationFactor.FiberwiseNonconstantWitness.toIsNonRadial},
+\lean{HolomorphicBoundaryDeformation.fiberwiseNonconstantWitness}, and
+\lean{HolomorphicBoundaryDeformation.nonRadialWitness}.
+\end{proof}
+
+\begin{theorem}[Boundary factorization obstruction]
+Purely scalar contact residue plus explicit boundary factorization forces the
+boundary deformation factor to be constant.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The data route is \lean{BoundaryFactorizationFormula},
+\lean{BoundaryFactorizationData}, \lean{BoundaryRigidityProofData}, and
+\lean{boundary_scalar_obstruction_rigidity}.
+\end{proof}
+
+\begin{corollary}[Boundary selection of the Bergman power-law class]
+Within the unitary-invariant boundary class, purely scalar Bergman/contact
+obstruction selects a packaged Bergman power-law boundary model.
+\end{corollary}
+
+\begin{proof}[Lean interface]
+The selected package is \lean{BoundaryBergmanPowerLawModel}.  The final
+selection statements are \lean{boundary_selection_of_bergman_model} and
+\lean{boundary_selection_of_bergman_class}.
+\end{proof}
+
+\part{Companion III: Global Bergman Rigidity}
+
+\section{Role of the Companion}
+
+Global Bergman Rigidity owns the global route from radial-weight data and
+Taylor-path forcing to global Bergman power-law form.  It also owns the global
+topology/domain package consumed by FPL's final identification stage.
+
+\section{Radial Weight Rigidity}
+
+\begin{definition}[Radial weight power-law identity]
+A radial weight power-law identity stores a radius, a radial weight, a radial
+profile, a selected power-law profile, pointwise equality of the profiles, and
+the reconstruction bridge from the profile equality to kernel equality.
+\end{definition}
+
+\begin{theorem}[Global radial-weight rigidity]
+If the global radial weight is Bergman power-law through the structured radial
+profile identity, then the kernel is globally of Bergman power-law form.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The theorem is \lean{global_radial_weight_rigidity}, carried by
+\lean{RadialWeightPowerLawIdentity} and \lean{RadialWeightRigidityProofData}.
+\end{proof}
+
+\section{Taylor-Path Induction}
+
+\begin{theorem}[Finite convolution estimate]
+The finite coefficient convolution collapses to the leading order term when
+all off-leading summands vanish.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The finite algebra is \lean{FiniteCoefficientConvolution}; the key proof uses
+Mathlib's finite sum machinery through
+\lean{FiniteCoefficientConvolution.convolutionSum_eq_leadingCoefficient}.
+\end{proof}
+
+\begin{theorem}[Order-\(J\) boundary transfer]
+A nonzero order-\(J\) correction produces a non-radial boundary deformation
+witness via the two-axis boundary-transfer package.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The package is \lean{OrderJBoundaryTransfer}; the conversion into forcing data
+is \lean{TaylorPathBoundaryTransferData.toTaylorPathForcingData}.
+\end{proof}
+
+\begin{theorem}[Taylor-path global Bergman rigidity]
+If every orderwise boundary transfer is incompatible with scalar boundary
+obstruction and the Taylor path completes analytically, then every correction
+vanishes and the kernel is globally Bergman power-law.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The data route is \lean{TaylorPathCompletionData},
+\lean{TaylorPathBoundaryTransferData}, \lean{TaylorPathRigidityProofData}, and
+\lean{taylor_path_global_bergman_rigidity}.
+\end{proof}
+
+\section{Global Topology Package}
+
+\begin{theorem}[Global topology/domain data]
+The global input to FPL consists of a complete model, a simply connected model,
+and a normalized-ball model.  These are stored together as
+\lean{GlobalCH2TopologyData}.
+\end{theorem}
+
+\begin{proof}[Lean interface]
+The constructors are \lean{completeGlobalModel},
+\lean{simplyConnectedGlobalModel}, \lean{normalizedBallModel}, and
+\lean{globalCH2TopologyData}.  The package exports mathlib witnesses for
+completeness and simple connectedness and a concrete homeomorphism to
+\(\B^2\).
+\end{proof}
+
+\part{Formalization Map}
+
+\section{Composition of the Unified Manuscript}
+
+The unified proof graph is:
+\[
+\begin{array}{c}
+\text{Exact closed state} \\
+\downarrow \\
+\text{scalar obstruction and contact residue} \\
+\downarrow \\
+\text{boundary and local scalar rigidity} \\
+\downarrow \\
+\text{global Bergman power law and topology} \\
+\downarrow \\
+\text{single-channel exterior absorption} \\
+\downarrow \\
+\CH^2.
+\end{array}
 \]
 
-Here exact closure means that the maintained kernel component is preserved
-inside the closed state. It does not identify the maintained kernel with the
-whole closed state.
+Every arrow is represented by a named Lean structure or constructor.  This is
+the main textual change from the original PDFs: informal analytic steps have
+been replaced by explicit theorem interfaces.
 
-In the Lean formalization, \texttt{ExactClosedState.stateClosure} is the
-paper-facing state transform $T_K$ at the input state $\Sigma$. The theorem
-\texttt{ExactClosedState.stateClosure\_inputState\_eq\_kernel\_closedState}
-records the primitive output equation. The map named \texttt{Closure} tracks
-only the maintained-kernel component used in scalar/projective closure
-arguments. The derived \texttt{ExactClosedState.closureOutput} exposes the same
-pair output, whose first component is $K$ and whose second component is the
-richer closed state $\Sigma'$.
+\section{Principal Lean Targets}
 
-Failed projective case:
-\[
-  T_K = cK,\qquad c \ne 1.
-\]
+\begin{itemize}
+  \item Primitive law:
+        \lean{ExactClosedState},
+        \lean{ExactClosedState.closureOutput_eq_kernel_closedState},
+        \lean{ExactClosedState.kernelSubstate_ssubset_closedState}.
+  \item Overlap:
+        \lean{BalancedKernelNormalizedOverlapData},
+        \lean{BalancedKernelNormalizedCoincidenceData},
+        \lean{EulerCancellationData}.
+  \item Scalar/contact obstruction:
+        \lean{ScalarObstructionIntegralData},
+        \lean{BoundaryLayerScalarAsymptoticData},
+        \lean{ContactResidueData}.
+  \item Boundary rigidity:
+        \lean{BoundaryRigidityProofData},
+        \lean{BoundaryBergmanPowerLawModel}.
+  \item Local scalar rigidity:
+        \lean{MonomialRigidityProofData},
+        \lean{LocalScalarObstructionRigidity}.
+  \item Global rigidity:
+        \lean{RadialWeightRigidityProofData},
+        \lean{TaylorPathRigidityProofData},
+        \lean{GlobalCH2TopologyData}.
+  \item Final selection:
+        \lean{SelectionFromLadderData},
+        \lean{CanonicalCH2NormalizationData}.
+\end{itemize}
 
-Target conclusion:
-\[
-  (\Sigma,g^\ast) \cong \mathbf{CH}^2.
-\]
-
-\section{Claim Inventory}
-
-The detailed claim inventory is maintained in
-\texttt{../docs/claims.md}. As each statement is transcribed cleanly from the
-PDF, it should be copied here as a theorem-like environment and mirrored by a
-Lean declaration under \texttt{../Drk/Papers/NoFreeParameters/}.
-
-\section{Initial Theorem Ladder}
+\section{References}
 
 \begin{enumerate}
-  \item Exact non-projective reproduction rules out residual scalar closure.
-  \item Scalar-only obstruction forces unified exact normalization.
-  \item Unified normalization forces a single reproduction channel.
-  \item Single-channel exterior absorption forces complex dimension $2$.
-  \item The same normalization fixes holomorphic sectional curvature $-1$.
-  \item Completeness and simple connectedness identify the global geometry as
-        $\mathbf{CH}^2$.
+  \item Karl J. Kreder III, \emph{No Free Parameters: The Fixed Point Law},
+        source PDF \lean{source/No_Free_Parameters-19.pdf}.
+  \item Karl J. Kreder III, \emph{Scalar-Obstruction Rigidity and the
+        Selection of the Hyperbolic Bergman Class}, source PDF
+        \lean{source/companions/Rigidity_of_Berman-1.pdf}.
+  \item Karl J. Kreder III, \emph{Boundary Scalar-Obstruction Rigidity and the
+        Selection of the Bergman Power-Law Class}, source PDF
+        \lean{source/companions/Boundary_Scalar_Obstruction_Rigidity-1.pdf}.
+  \item Karl J. Kreder III, \emph{Toward Global Bergman Rigidity from Scalar
+        Obstruction}, source PDF
+        \lean{source/companions/Global_Bergman_Rigidity-1.pdf}.
 \end{enumerate}
 
 \end{document}
