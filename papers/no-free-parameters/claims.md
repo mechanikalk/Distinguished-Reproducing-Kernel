@@ -1,6 +1,6 @@
 # Claim And Dependency Table
 
-Source PDF: `../source/No_Free_Parameters-19.pdf`
+Source PDF: `pdf/No_Free_Parameters-19.pdf`
 
 This is the first working table. The immediate goal is to make the paper's
 proof graph explicit while progressively replacing local assumptions with
@@ -40,12 +40,12 @@ imported companion-paper outputs and structured FPL data.
 
 ## Companion Claim Tables
 
-- [companions/scalar-obstruction-rigidity.md](companions/scalar-obstruction-rigidity.md) - local perturbative scalar
+- [../scalar-obstruction-rigidity/claims.md](../scalar-obstruction-rigidity/claims.md) - local perturbative scalar
   obstruction rigidity, likely feeding FPL claims 3, 4.1-4.3, 7.1, and 8.1.
-- [companions/boundary-scalar-obstruction-rigidity.md](companions/boundary-scalar-obstruction-rigidity.md) - boundary/contact
+- [../boundary-scalar-obstruction-rigidity/claims.md](../boundary-scalar-obstruction-rigidity/claims.md) - boundary/contact
   scalar obstruction rigidity, likely feeding FPL claims 5.1-5.2, 7.1, and
   8.1.
-- [companions/global-bergman-rigidity.md](companions/global-bergman-rigidity.md) - global radial-weight and Bergman
+- [../global-bergman-rigidity/claims.md](../global-bergman-rigidity/claims.md) - global radial-weight and Bergman
   rigidity program, likely feeding FPL claims 10.1-13.1.
 
 ## Maintenance Audit Gates

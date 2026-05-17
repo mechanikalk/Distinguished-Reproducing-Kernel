@@ -1,10 +1,10 @@
 # No Free Parameters: Formalization Roadmap
 
-Source PDF: `../source/No_Free_Parameters-19.pdf`
+Source PDF: `../papers/no-free-parameters/pdf/No_Free_Parameters-19.pdf`
 
-Working TeX: `../source/no-free-parameters.tex`
+Working TeX: `../papers/no-free-parameters/tex/no-free-parameters.tex`
 
-Claim table: [claims.md](claims.md)
+Claim table: [../papers/no-free-parameters/claims.md](../papers/no-free-parameters/claims.md)
 
 ## Goal
 
@@ -36,8 +36,8 @@ The Lean development now contains data-carrying theorem packages for:
 The original skeleton milestone is complete: hidden dependencies have been
 made explicit as named structures, constructors, and theorem routes. Current
 completion gates are the full `lake build`, the no-hole scan over `Drk`, the
-claim-target resolution audit generated from `claims.md` and the companion
-claim tables, and `git diff --check`.
+claim-target resolution audit generated from the paper-local `claims.md` files,
+and `git diff --check`.
 
 ## Dependency Ladder
 
@@ -65,7 +65,7 @@ Initial informal dependency blocks from the paper:
 ## Maintenance Strategy
 
 1. Keep the paper's theorem/proposition/lemma statements synchronized with
-   `claims.md`.
+   the paper-local `claims.md`.
 2. Keep each statement classified as definitional, algebraic, analytic,
    geometric, asymptotic, or normalization-specific.
 3. Mirror new claims into Lean declarations under

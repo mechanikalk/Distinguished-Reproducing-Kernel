@@ -1,6 +1,6 @@
 # Scalar-Obstruction Rigidity Claims
 
-Source PDF: `../../source/companions/Rigidity_of_Berman-1.pdf`
+Source PDF: `pdf/Rigidity_of_Berman-1.pdf`
 
 Paper: Karl J. Kreder III, "Scalar-Obstruction Rigidity and the Selection of
 the Hyperbolic Bergman Class: A perturbative note", April 21, 2026.

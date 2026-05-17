@@ -10,11 +10,11 @@ arguments with the data packages that are now actually proved and exported.
 
 Reviewed sources:
 
-- `source/No_Free_Parameters-19.pdf`
-- `source/no-free-parameters.tex`
-- `source/companions/Boundary_Scalar_Obstruction_Rigidity-1.pdf`
-- `source/companions/Rigidity_of_Berman-1.pdf`
-- `source/companions/Global_Bergman_Rigidity-1.pdf`
+- `papers/no-free-parameters/pdf/No_Free_Parameters-19.pdf`
+- `papers/no-free-parameters/tex/no-free-parameters.tex`
+- `papers/boundary-scalar-obstruction-rigidity/pdf/Boundary_Scalar_Obstruction_Rigidity-1.pdf`
+- `papers/scalar-obstruction-rigidity/pdf/Rigidity_of_Berman-1.pdf`
+- `papers/global-bergman-rigidity/pdf/Global_Bergman_Rigidity-1.pdf`
 - Lean files under `Drk/Papers`, `Drk/Papers/NoFreeParameters`, and
   `Drk/Upstream`
 
@@ -503,8 +503,9 @@ Lean evidence:
 
 ## Source Availability
 
-- `source/no-free-parameters.tex` is only a scaffold and already contains the
-  corrected pair-valued exact-closure note.
+- `papers/no-free-parameters/tex/no-free-parameters.tex` is the unified
+  manuscript source and already contains the corrected pair-valued
+  exact-closure note.
 - The companion papers currently exist in the repo only as PDFs. To apply these
   edits directly, we should add or regenerate TeX sources for:
   `Boundary_Scalar_Obstruction_Rigidity`, `Rigidity_of_Berman`, and

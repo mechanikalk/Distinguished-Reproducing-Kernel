@@ -1,6 +1,6 @@
 # Boundary Scalar-Obstruction Rigidity Claims
 
-Source PDF: `../../source/companions/Boundary_Scalar_Obstruction_Rigidity-1.pdf`
+Source PDF: `pdf/Boundary_Scalar_Obstruction_Rigidity-1.pdf`
 
 Paper: Karl J. Kreder III, "Boundary Scalar-Obstruction Rigidity and the
 Selection of the Bergman Power-Law Class", April 23, 2026.

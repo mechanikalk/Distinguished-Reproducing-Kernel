@@ -13,13 +13,14 @@ for the proof ladder toward the fixed point law.
 
 ## Contents
 
-- `source/No_Free_Parameters-19.pdf` - local copy of the source PDF.
-- `source/companions/` - companion PDFs for scalar obstruction and Bergman
-  rigidity.
-- `source/no-free-parameters.tex` - working TeX transcription scaffold.
+- `papers/` - paper-first workspaces.  Each paper has `pdf/`, `tex/`,
+  `claims.md`, and `lean.md` where applicable.
+- `papers/no-free-parameters/tex/no-free-parameters.tex` - unified manuscript
+  source.
+- `papers/no-free-parameters/pdf/no-free-parameters-unified.pdf` - generated
+  unified manuscript PDF.
 - `docs/companion-papers.md` - index of companion sources and likely
   formalization targets.
-- `docs/claims.md` - proposed theorem and dependency table.
 - `docs/roadmap.md` - formalization roadmap.
 - `Drk/` and `Drk.lean` - Lean source files.
 - `lakefile.lean` and `lean-toolchain` - Lean package configuration.
@@ -41,7 +42,7 @@ T_K(Sigma) = (K, Sigma'), with K strictly contained in Sigma'
 rather than as an identification of the maintained kernel with the whole
 closed state.  The Lean carrier is `ExactClosedState` in
 `Drk/Papers/Common/Reproduction.lean`, and the FPL claim table tracks the
-threaded exports in `docs/claims.md`.
+threaded exports in `papers/no-free-parameters/claims.md`.
 
 ## Build
 

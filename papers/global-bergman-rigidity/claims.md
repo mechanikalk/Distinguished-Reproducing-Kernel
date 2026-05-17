@@ -1,6 +1,6 @@
 # Global Bergman Rigidity Claims
 
-Source PDF: `../../source/companions/Global_Bergman_Rigidity-1.pdf`
+Source PDF: `pdf/Global_Bergman_Rigidity-1.pdf`
 
 Paper: Karl J. Kreder III, "Toward Global Bergman Rigidity from Scalar
 Obstruction", April 23, 2026.
