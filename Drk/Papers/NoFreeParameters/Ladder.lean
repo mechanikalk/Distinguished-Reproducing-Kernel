@@ -39,6 +39,32 @@ structure PaperLadder (P : ReproductionProblem) where
   globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
 
+/-- Canonical constructor for the common four-field paper ladder source. -/
+def paper_ladder_of_globalPowerLaw
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
+    PaperLadder P where
+  channelSelection := channelSelection
+  exteriorAbsorption := exteriorAbsorption
+  globalPowerLaw := globalPowerLaw
+  globalTopology := globalTopology
+
+/-- The canonical four-field ladder constructor stores the supplied
+global power-law package. -/
+@[simp]
+theorem paper_ladder_of_globalPowerLaw_globalPowerLaw
+    {P : ReproductionProblem}
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
+    (paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+      globalTopology globalPowerLaw).globalPowerLaw = globalPowerLaw :=
+  rfl
+
 /-- Assemble the paper ladder from the Section 8 exterior-absorption
 hypothesis package.  The selected channel is extracted from the single-channel
 witness already stored in those hypotheses. -/
@@ -47,11 +73,9 @@ noncomputable def paper_ladder_of_exterior_absorption_hypotheses
     (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    PaperLadder P where
-  channelSelection := hAbs.singleChannel.selection
-  exteriorAbsorption := hAbs.toExteriorAbsorptionData
-  globalPowerLaw := globalPowerLaw
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw hAbs.singleChannel.selection
+    hAbs.toExteriorAbsorptionData globalTopology globalPowerLaw
 
 /-- The Section 8 ladder constructor uses the selected channel determined by
 the single-channel witness in the exterior-absorption hypotheses. -/
@@ -85,13 +109,11 @@ noncomputable def paper_ladder_of_closedFormEuclideanBall
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (closedForm :
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw :=
-    GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+    globalTopology
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+      closedForm)
 
 /-- The closed-form Euclidean ball ladder constructor uses the GBR closed-form
 global power-law package as its global power-law field. -/
@@ -117,12 +139,10 @@ def paper_ladder_of_globalRadialWeight
     (exteriorAbsorption : ExteriorAbsorptionData P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw :=
-    GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+    globalTopology
+    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
 
 /-- The radial-weight ladder constructor uses GBR.1 as its global power-law
 field. -/
@@ -145,11 +165,9 @@ def paper_ladder_of_radialWeightRigidityProofData
     (exteriorAbsorption : ExteriorAbsorptionData P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw := radialData.globalPowerLaw
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+    globalTopology radialData.globalPowerLaw
 
 /-- The data-carrying radial-weight ladder constructor stores the GBR.1
 power-law package retained by the proof data. -/
@@ -172,12 +190,10 @@ def paper_ladder_of_taylorPathGlobalBergmanRigidity
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (taylorPath :
       GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw :=
-    GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+    globalTopology
+    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
 
 /-- The Taylor-path ladder constructor uses GBR.6 as its global power-law
 field. -/
@@ -202,11 +218,9 @@ def paper_ladder_of_taylorPathRigidityProofData
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (taylorData :
       GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw := taylorData.globalPowerLaw
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+    globalTopology taylorData.globalPowerLaw
 
 /-- The data-carrying Taylor-path ladder constructor stores the GBR.6
 power-law package retained by the proof data. -/
@@ -248,15 +262,13 @@ noncomputable def paper_ladder_of_hermitianKernelExteriorAbsorption
           boundaryContactDegree_eq_absorber))
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption :=
-    ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
+    PaperLadder P :=
+  paper_ladder_of_globalPowerLaw channelSelection
+    (ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
       channelSelection.channel absorber absorber_channel_eq
       complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior
-  globalPowerLaw := globalPowerLaw
-  globalTopology := globalTopology
+      contactCompatible rankOneExterior)
+    globalTopology globalPowerLaw
 
 /-- The Hermitian-kernel ladder constructor keeps the induced exterior
 absorption package as its exterior-absorption field. -/

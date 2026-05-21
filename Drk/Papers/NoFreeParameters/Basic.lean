@@ -1115,6 +1115,12 @@ def globalPowerLaw :
     GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
   C.globalIdentification.globalPowerLaw
 
+/-- The canonical model keeps the global topology/domain package selected by
+GBR. -/
+def globalTopology :
+    GlobalBergmanRigidity.GlobalCH2TopologyData P :=
+  C.globalIdentification.globalTopology
+
 /-- The canonical model retains the boundary power-law companion output. -/
 theorem boundaryPowerLaw (C : CanonicalCH2NormalizationData.{u, v} P) :
     BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
@@ -1202,7 +1208,7 @@ theorem potential_eq_log_kernel_diagonal (z : P.Point) :
 
 /-- The canonical model is complete as a proposition-level global topology
 statement. -/
-theorem complete : C.globalIdentification.globalTopology.complete :=
+theorem complete : C.globalTopology.complete :=
   C.globalIdentification.complete
 
 /-- The canonical model retains the concrete complete global model supplied by
@@ -1214,8 +1220,7 @@ def completeModel :
 /-- The canonical model is complete in the global topology package supplied by
 GBR. -/
 theorem completeSpace :
-    @CompleteSpace P.Point
-      C.globalIdentification.globalTopology.completeModel.pointUniformity :=
+    @CompleteSpace P.Point C.globalTopology.completeModel.pointUniformity :=
   C.globalIdentification.completeSpace
 
 /-- The concrete complete model retained by the canonical model carries the
@@ -1226,7 +1231,7 @@ theorem completeModel_completeSpace :
 
 /-- The canonical model is simply connected as a proposition-level global
 topology statement. -/
-theorem simplyConnected : C.globalIdentification.globalTopology.simplyConnected :=
+theorem simplyConnected : C.globalTopology.simplyConnected :=
   C.globalIdentification.simplyConnected
 
 /-- The canonical model retains the concrete simply connected global model
@@ -1238,8 +1243,7 @@ def simplyConnectedModel :
 /-- The canonical model is simply connected in the global topology package
 supplied by GBR. -/
 theorem simplyConnectedSpace :
-    @SimplyConnectedSpace P.Point
-      C.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
+    @SimplyConnectedSpace P.Point C.globalTopology.simplyConnectedModel.pointTopology :=
   C.globalIdentification.simplyConnectedSpace
 
 /-- The concrete simply connected model retained by the canonical model carries
@@ -1250,8 +1254,7 @@ theorem simplyConnectedModel_simplyConnectedSpace :
 
 /-- The canonical model has normalized global domain identified with the
 Euclidean unit ball. -/
-theorem normalizedDomainIsBall :
-    C.globalIdentification.globalTopology.normalizedDomainIsBall :=
+theorem normalizedDomainIsBall : C.globalTopology.normalizedDomainIsBall :=
   C.globalIdentification.normalizedDomainIsBall
 
 /-- The canonical model retains the concrete normalized Euclidean-ball model
@@ -1270,8 +1273,7 @@ noncomputable def normalizedBallMap
 noncomputable def normalizedBallHomeomorph
     (C : CanonicalCH2NormalizationData.{u, v} P) :
     @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
-      inferInstance :=
+      C.globalTopology.normalizedBallModel.pointTopology inferInstance :=
   C.globalIdentification.normalizedBallHomeomorph
 
 /-- The canonical normalized-ball homeomorphism has the canonical normalized
@@ -1312,15 +1314,14 @@ theorem normalizedBallMap_bijective :
 /-- The canonical normalized ball coordinate map is continuous. -/
 theorem normalizedBallMap_continuous :
     @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
-      inferInstance (CanonicalCH2NormalizationData.normalizedBallMap C) :=
+      C.globalTopology.normalizedBallModel.pointTopology inferInstance
+      (CanonicalCH2NormalizationData.normalizedBallMap C) :=
   C.globalIdentification.normalizedBallMap_continuous
 
 /-- The inverse canonical normalized ball coordinate map is continuous. -/
 theorem normalizedBallInverse_continuous :
     @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
-      inferInstance
-      C.globalIdentification.globalTopology.normalizedBallModel.pointTopology
+      inferInstance C.globalTopology.normalizedBallModel.pointTopology
       (CanonicalCH2NormalizationData.normalizedBallInverse C) :=
   C.globalIdentification.normalizedBallInverse_continuous
 
@@ -1796,19 +1797,19 @@ theorem toSelectionHypotheses
 /-- The data package contains the primitive exact fixed-point law. -/
 theorem exactFixedPoint
     (D : SelectionHypothesesData.{u, v} P) : ExactFixedPoint P :=
-  D.nonProjectiveExact.1
+  D.toSelectionHypotheses.exactFixedPoint
 
 /-- The data package retains the selected exact closed-state witness from its
 non-projective exactness input. -/
 noncomputable def exactClosedState
     (D : SelectionHypothesesData.{u, v} P) : ExactClosedState P :=
-  D.nonProjectiveExact.data
+  D.toSelectionHypotheses.exactClosedState
 
 /-- The data package preserves the maintained kernel component. -/
 theorem closure_kernel_component_eq
     (D : SelectionHypothesesData.{u, v} P) :
     P.Closure P.Kernel = P.Kernel :=
-  D.nonProjectiveExact.closure_kernel_component_eq
+  D.toSelectionHypotheses.closure_kernel_component_eq
 
 /-- The selected exact closed-state witness has the primitive state-transform
 form `T_K(Σ) = (K, Σ')`. -/
@@ -1816,7 +1817,7 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     D.exactClosedState.stateClosure D.exactClosedState.inputState =
       (P.Kernel, D.exactClosedState.closedState) :=
-  D.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
+  D.toSelectionHypotheses.exactClosedState_stateClosure_inputState_eq_kernel_closedState
 
 /-- The selected exact closed-state witness has primitive state-transform
 output `(K, Σ')` and strict maintained-kernel containment. -/
@@ -1825,28 +1826,29 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kerne
     D.exactClosedState.stateClosure D.exactClosedState.inputState =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
+  D.toSelectionHypotheses
+    |>.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
 theorem exactClosedState_closureOutput_eq_kernel_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     D.exactClosedState.closureOutput =
       (P.Kernel, D.exactClosedState.closedState) :=
-  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
+  D.toSelectionHypotheses.exactClosedState_closureOutput_eq_kernel_closedState
 
 /-- The selected exact closed-state witness keeps the maintained kernel as a
 proper substate of the closed state. -/
 theorem exactClosedState_kernelSubstate_ssubset_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
+  D.toSelectionHypotheses.exactClosedState_kernelSubstate_ssubset_closedState
 
 /-- The selected exact closed-state witness does not identify the maintained
 kernel with the whole closed state. -/
 theorem exactClosedState_kernelSubstate_ne_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     D.exactClosedState.kernelSubstate ≠ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.data_kernelSubstate_ne_closedState
+  D.toSelectionHypotheses.exactClosedState_kernelSubstate_ne_closedState
 
 /-- The selected exact closed-state witness contains content outside the
 maintained-kernel substate. -/
@@ -1855,7 +1857,7 @@ theorem exactClosedState_has_extra_state
     ∃ x : D.exactClosedState.State,
       x ∈ D.exactClosedState.closedState ∧
         x ∉ D.exactClosedState.kernelSubstate :=
-  D.nonProjectiveExact.data_has_extra_state
+  D.toSelectionHypotheses.exactClosedState_has_extra_state
 
 /-- The selected exact closed-state witness has primitive state-transform
 output `(K, Σ')` and a concrete extra closed-state element. -/
@@ -1866,7 +1868,8 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_e
       ∃ x : D.exactClosedState.State,
         x ∈ D.exactClosedState.closedState ∧
           x ∉ D.exactClosedState.kernelSubstate :=
-  D.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
+  D.toSelectionHypotheses
+    |>.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
 
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and strict maintained-kernel containment. -/
@@ -1875,7 +1878,8 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSub
     D.exactClosedState.closureOutput =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+  D.toSelectionHypotheses
+    |>.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and a concrete extra closed-state element. -/
@@ -1886,7 +1890,7 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
       ∃ x : D.exactClosedState.State,
         x ∈ D.exactClosedState.closedState ∧
           x ∉ D.exactClosedState.kernelSubstate :=
-  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
+  D.toSelectionHypotheses.exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
 
 /-- The data package retains the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/
@@ -1894,7 +1898,7 @@ theorem stateClosure_inputState_eq_kernel_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) :=
-  D.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState
+  D.toSelectionHypotheses.stateClosure_inputState_eq_kernel_closedState
 
 /-- The data package keeps the primitive state-transform output and strict
 state containment on the same closed-state witness. -/
@@ -1903,27 +1907,28 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         S.kernelSubstate ⊂ S.closedState :=
-  D.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_kernel_properSubstate
+  D.toSelectionHypotheses
+    |>.stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The data package retains the full exact-closure pair output `(K, Σ')`. -/
 theorem closureOutput_eq_kernel_closedState
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P, S.closureOutput = (P.Kernel, S.closedState) :=
-  D.nonProjectiveExact.closure_output_eq_kernel_closedState
+  D.toSelectionHypotheses.closureOutput_eq_kernel_closedState
 
 /-- The data package starts from an input state containing the
 maintained-kernel part. -/
 theorem kernelMemInputState
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P, S.kernelPart ∈ S.inputState :=
-  D.nonProjectiveExact.kernel_mem_inputState
+  D.toSelectionHypotheses.kernelMemInputState
 
 /-- The data package keeps the maintained kernel as a proper substate of the
 closed state. -/
 theorem kernelProperSubstate
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P, S.kernelSubstate ⊂ S.closedState :=
-  D.nonProjectiveExact.kernel_properSubstate
+  D.toSelectionHypotheses.kernelProperSubstate
 
 /-- The data package keeps the exact pair output and strict state containment
 on the same closed-state witness. -/
@@ -1932,14 +1937,14 @@ theorem closureOutput_eq_kernel_closedState_and_kernelProperSubstate
     ∃ S : ExactClosedState P,
       S.closureOutput = (P.Kernel, S.closedState) ∧
         S.kernelSubstate ⊂ S.closedState :=
-  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_kernel_properSubstate
+  D.toSelectionHypotheses.closureOutput_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The data package does not identify the maintained kernel with the whole
 closed state. -/
 theorem kernelDoesNotExhaustClosedState
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P, S.kernelSubstate ≠ S.closedState :=
-  D.nonProjectiveExact.kernel_does_not_exhaust_closedState
+  D.toSelectionHypotheses.kernelDoesNotExhaustClosedState
 
 /-- The data package contains a concrete closed-state witness outside the
 maintained-kernel substate. -/
@@ -1947,7 +1952,7 @@ theorem closedStateHasExtraState
     (D : SelectionHypothesesData.{u, v} P) :
     ∃ S : ExactClosedState P,
       ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  D.nonProjectiveExact.closedState_has_extra_state
+  D.toSelectionHypotheses.closedStateHasExtraState
 
 /-- The data package keeps the primitive state-transform output and a concrete
 extra closed-state witness on the same closed state. -/
@@ -1956,7 +1961,8 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraSta
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  D.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_closedState_has_extra_state
+  D.toSelectionHypotheses
+    |>.stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraState
 
 /-- The data package keeps the exact pair output and a concrete extra
 closed-state witness on the same closed state. -/
@@ -1965,12 +1971,12 @@ theorem closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
     ∃ S : ExactClosedState P,
       S.closureOutput = (P.Kernel, S.closedState) ∧
         ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  D.nonProjectiveExact.closure_output_eq_kernel_closedState_and_closedState_has_extra_state
+  D.toSelectionHypotheses.closureOutput_eq_kernel_closedState_and_closedStateHasExtraState
 
 /-- The data package excludes projective scalar closure. -/
 theorem not_projectivelyClosed
     (D : SelectionHypothesesData.{u, v} P) : ¬ ProjectivelyClosed P :=
-  D.nonProjectiveExact.2
+  D.toSelectionHypotheses.not_projectivelyClosed
 
 /-- The data package keeps the scalar-only boundary obstruction. -/
 theorem scalarOnlyObstruction
