@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{Bell Inequality, Coupled Systems, and Experimental Verification\\
+\large Joint Signatures of Irreversible Sector Reduction}
+\author{Karl J. Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This outline develops the Bell and experimental-verification extension of the interaction-induced
+non-unitarity program. The focus is not to revive hidden-variable explanations. Instead, Bell-type
+experiments are treated as coupled-system probes of the distinction between subsystem-readable data
+and genuinely joint preserved information. The central technical tool is the marginal-null witness:
+two joint densities can agree on subsystem data while differing on joint observables. Bell-type
+settings then become apparatus-conditioned quotient choices whose completeness can be tested. The
+experimental focus is an off-path perturbation test: vary boundary conditions in the intermediate
+region between the two beams while keeping both beam paths untouched, and search for local stability
+with joint sensitivity.
+\end{abstract}
+
+\section{Purpose and firewall}
+
+The purpose is to use Bell-type experiments as tests of preserved quotient structure:
+\[
+\begin{aligned}
+\text{coupled source}+\text{setting-conditioned apparatus}
+&\to \text{joint preserved signature}\\
+&\to \text{experimental sector weights}.
+\end{aligned}
+\]
+
+\begin{remark}[Firewall]
+This paper should avoid presenting DRK sector reduction as a local hidden-variable theory. The main
+claim is about which joint information is preserved, compressed, and read by the experimental
+arrangement. A jointly extended structure is also not the same as an operational channel for
+superluminal signaling.
+\end{remark}
+
+\subsection*{Theorem spine}
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item Additive subsystem observables can miss marginal-null joint perturbations.
+\item Bell-type correlations require setting-conditioned joint sector data, not only subsystem
+marginals.
+\item Non-faithfulness of local reduction explains why Bell data should not be forced into a
+faithfully localized subsystem ontology.
+\item Each detector-setting pair defines an apparatus-conditioned quotient.
+\item Coincidence counts are amplified records of joint sector weights.
+\item Raw subsystem signatures are incomplete when they fail to factor through the joint
+setting-conditioned signature.
+\item An off-path perturbation in the intermediate region is a candidate refinement probe when it
+changes joint observables while leaving local singles and marginals stable.
+\item Experimental verification should search for the signature
+\[
+\Delta N_A\approx 0,\qquad
+\Delta N_B\approx 0,\qquad
+\Delta J\neq 0.
+\]
+\end{enumerate}
+
+\section{Imported upstream structure}
+
+This paper imports:
+\begin{enumerate}[label=(\alph*)]
+\item the two-channel witness family \(\rho_\pm\);
+\item marginal-null joint perturbations \(\chi(a,b)\);
+\item additive subsystem observables versus purely joint observables;
+\item apparatus-conditioned quotients from the measurement paper;
+\item interaction-signature completeness and refinement.
+\item the companion experimental proposal:
+\emph{Bell's Theorem, Joint Structure, and an Off-Path Perturbation Experiment}.
+\end{enumerate}
+
+\section{Local reduction and joint structure}
+
+\begin{definition}[Local reduced observables]
+Local reduced observables are observables readable from the two separated arms independently. In
+the experimental notation these include the singles and local marginal statistics
+\[
+N_A,\qquad N_B.
+\]
+\end{definition}
+
+\begin{definition}[Joint observable]
+A joint observable is an observable readable only from the combined experimental structure, such as
+a Bell statistic, a coincidence sector weight, or a coincidence-only interference pattern. We denote
+such an observable by
+\[
+J.
+\]
+\end{definition}
+
+\begin{proposition}[Bell correlations indicate non-faithful local reduction]
+If the primitive state space is irreducibly joint and the local subsystem descriptions are reduced
+quotients of that joint structure, then Bell-type correlations indicate the failure of faithful
+localization rather than the need for a later superluminal update.
+\end{proposition}
+
+\begin{remark}
+This proposition is interpretive at the outline stage. Its theorem-level version should be stated as
+a factorization claim: the joint coincidence law does not factor through the pair of local reduced
+quotients alone.
+\end{remark}
+
+\section{Bell setup as coupled apparatus-conditioned quotient}
+
+\begin{definition}[Setting-conditioned coupled configuration]
+Let
+\[
+\Sigma_{\mathrm{Bell}}=\Sigma_A\times\Sigma_B\times\Sigma_x\times\Sigma_y\times\Sigma_M
+\]
+where \(A,B\) are the two coupled output systems, \(x,y\) are detector settings, and \(M\) denotes
+the joint measurement record sector.
+\end{definition}
+
+\begin{definition}[Setting-conditioned preserved observable family]
+For each setting pair \((x,y)\), define
+\[
+\mathcal O_{x,y}=\{F_\lambda^{x,y}:\Sigma_{\mathrm{Bell}}\to\mathcal V_\lambda\}_{\lambda\in\Lambda}
+\]
+as the observables preserved and amplified by the apparatus arrangement at those settings.
+\end{definition}
+
+\begin{definition}[Bell preserved quotient]
+The Bell preserved quotient for settings \((x,y)\) is
+\[
+\Sigma_{x,y}:=\Sigma_{\mathrm{Bell}}/\!\sim_{x,y},
+\]
+where \(Y\sim_{x,y}Y'\) exactly when all observables in \(\mathcal O_{x,y}\) agree on \(Y\) and \(Y'\).
+\end{definition}
+
+\section{Coincidence sectors and CHSH weights}
+
+\begin{definition}[Coincidence sector family]
+For outcomes \(a,b\in\{-1,+1\}\), define readable coincidence sectors
+\[
+R_{ab}^{x,y}\subseteq\Sigma_{x,y}.
+\]
+\end{definition}
+
+\begin{definition}[Setting-conditioned sector weights]
+For a quotient density \(\rho_{x,y}\), define
+\[
+p_{ab}(x,y):=\rho_{x,y}(R_{ab}^{x,y}).
+\]
+\end{definition}
+
+\begin{definition}[CHSH correlator]
+The setting-conditioned correlator is
+\[
+E(x,y)=\sum_{a,b\in\{-1,+1\}}ab\,p_{ab}(x,y).
+\]
+\end{definition}
+
+\begin{theorem}[Theorem target: joint quotient requirement]
+Any account of Bell-violating sector weights must preserve setting-conditioned joint information not
+recoverable from independent subsystem quotients alone.
+\end{theorem}
+
+\section{Off-path perturbation experiment}
+
+\begin{definition}[Intermediate off-path region]
+In a two-arm Bell or coincidence experiment, the intermediate off-path region is the region between
+the localized beam envelopes that is strictly outside both beam paths.
+\end{definition}
+
+\begin{definition}[Off-path perturbator]
+An off-path perturbator is a tunable boundary-condition modifier placed in the intermediate off-path
+region. Candidate perturbators include conducting plates, slotted or grating-like structures,
+dielectric phase objects, or tunable structured boundaries, provided they remain outside both beam
+envelopes.
+\end{definition}
+
+\begin{definition}[Local-stability/joint-sensitivity signature]
+The target experimental signature is
+\[
+\Delta N_A\approx 0,\qquad
+\Delta N_B\approx 0,\qquad
+\Delta J\neq 0,
+\]
+where \(N_A,N_B\) are local singles or local marginal statistics and \(J\) is a genuinely joint
+observable such as a CHSH statistic, coincidence pattern, or joint-interference fringe.
+\end{definition}
+
+\begin{proposition}[Off-path perturbators test quotient completeness]
+If a perturbator outside both beam paths changes \(J\) while leaving \(N_A\) and \(N_B\) stable, then
+the local subsystem quotient is incomplete for the experimental arrangement.
+\end{proposition}
+
+\begin{proof}[Outline]
+Stability of \(N_A\) and \(N_B\) rules out a change detectable by the separate local reduced
+descriptions. A controlled change in \(J\) therefore detects a setting- or geometry-conditioned
+joint signature that does not factor through the local quotients.
+\end{proof}
+
+\begin{theorem}[Theorem target: off-path refinement witness]
+Under adequate optical and instrumental controls, an observed local-stability/joint-sensitivity
+signature supplies an experimental refinement witness for jointly extended structure beyond the
+localized subsystem paths.
+\end{theorem}
+
+\begin{remark}
+A null result does not refute joint structure. It may mean that the perturbator does not couple to
+the relevant joint sector, that the chosen intermediate region is not the relevant support region, or
+that the effect is below sensitivity.
+\end{remark}
+
+\section{Refinement witnesses}
+
+\begin{definition}[Experimental refinement witness]
+An experimental refinement witness is a setting-conditioned observable \(G^{x,y}\) that is preserved
+by the joint apparatus arrangement but does not factor through the raw subsystem signatures.
+\end{definition}
+
+\begin{proposition}[Subsystem incompleteness criterion]
+If an experimental refinement witness exists, then the raw subsystem quotient is incomplete for the
+Bell experiment.
+\end{proposition}
+
+\begin{theorem}[Theorem target: marginal-null Bell witness]
+The marginal-null perturbation class \(\chi(a,b)\) can be adapted to a Bell setting so that subsystem
+readout data remain fixed while setting-conditioned joint coincidence weights change.
+\end{theorem}
+
+\section{Concrete implementations}
+
+\subsection{Bell/CHSH implementation}
+
+\begin{enumerate}[label=(\arabic*)]
+\item prepare polarization-entangled photon pairs;
+\item send the photons to separated polarization-analysis stations;
+\item measure baseline singles \(N_A,N_B\) and Bell statistic \(S\);
+\item insert the off-path perturbator between the arms while keeping it outside both beam paths;
+\item compare \(\Delta N_A\), \(\Delta N_B\), and \(\Delta S\).
+\end{enumerate}
+
+\begin{definition}[CHSH perturbation signature]
+The CHSH version of the local-stability/joint-sensitivity signature is
+\[
+\Delta N_A\approx 0,\qquad
+\Delta N_B\approx 0,\qquad
+\Delta S\neq 0.
+\]
+\end{definition}
+
+\subsection{Coincidence-interference implementation}
+
+A more wave-structural implementation may use a coincidence-sensitive interference experiment, such
+as two-photon double-slit, ghost interference, Franson interferometry, or a quantum-eraser-style
+coincidence fringe. In this version \(J\) is the reconstructed coincidence-interference pattern rather
+than a single Bell statistic.
+
+\section{Controls and diagnostics}
+
+\begin{enumerate}[label=(\arabic*)]
+\item establish a no-perturbator baseline;
+\item place the perturbator outside both beam paths in the intended intermediate region;
+\item translate the perturbator farther from the midpoint while remaining off-path;
+\item place the perturbator near one arm while still outside the beam envelope;
+\item vary perturbator geometry: solid, slotted, grating-like, dielectric, or periodic;
+\item monitor beam imaging, alignment, singles rates, timing jitter, detector efficiency,
+polarization drift, thermal drift, mechanical stability, stray reflections, and electromagnetic
+pickup;
+\item compare no-signaling constraints with quotient completeness constraints;
+\item use delayed-choice, entanglement-swapping, or quantum-eraser variants as stress tests for
+quotient assignment.
+\end{enumerate}
+
+\section{Open problems}
+
+\begin{enumerate}[label=(\arabic*)]
+\item decide whether the paper should lead with CHSH or with coincidence-interference, which may
+couple more directly to the jointly extended wave-structure hypothesis;
+\item prove the marginal-null Bell witness with setting dependence included;
+\item model the perturbator as a boundary-condition modifier acting on joint signatures but not
+local beam envelopes;
+\item formulate a clean no-signaling theorem inside the quotient language;
+\item specify effect-size thresholds and statistical tests for distinguishing a genuine joint-only
+effect from instrumental drift;
+\item keep the paper visibly distinct from hidden-variable reconstructions.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{Measurement as Structured Irreversible Sector Reduction\\
+\large A DRK Account of Apparatus Readout}
+\author{Karl J. Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript develops a measurement theory within the Distinguished Reproducing Kernel by treating
+measurement as a structured specialization of irreversible sector reduction. The first part of the
+project established that interaction can produce non-faithful preserved quotients and hence effective
+non-unitarity at the reduced descriptive level. The present manuscript addresses the further question:
+what additional structure turns a reduced preserved quotient into a readable measurement signal? The
+central claim is that apparatus architecture contributes three ingredients absent from generic
+interaction alone: readable sector partitions, repeatability under re-readout, and amplification into
+stable output records. On that basis, the manuscript proposes a formal framework for apparatus-conditioned
+preserved observables, apparatus-conditioned quotients, readable sectors, amplification maps, and
+structured geometric readout. Boundary compression, detector response profiles, and channel-resolved
+apparatus couplings appear as concrete realizations of this general picture. The manuscript is organized
+as a theorem-oriented outline for the measurement extension of the non-unitary interaction paper.
+\end{abstract}
+
+\section{Purpose and scope}
+
+The purpose of this manuscript is to formulate a DRK account of measurement that begins from
+interaction-induced irreversible sector reduction rather than from a primitive observer or collapse
+axiom. The starting point is the result established in the non-unitary manuscript:
+\[
+\text{interaction} \to \text{preserved quotient} \to \text{non-faithfulness} \to \text{effective non-unitarity}.
+\]
+The present manuscript asks what extra structure turns such a reduced preserved quotient into a stable,
+readable apparatus signal.
+
+The central proposal is:
+\begin{quote}
+measurement is the structured case in which interaction-induced irreversible sector reduction is
+rendered readable, repeatable, and amplified by apparatus architecture.
+\end{quote}
+
+\subsection*{Theorem spine}
+
+The argument of the manuscript is intended to proceed through the following theorem ladder.
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item Generic interaction can produce a non-faithful preserved quotient and hence effective
+non-unitarity at the reduced level.
+
+\item An apparatus determines an apparatus-conditioned preserved observable family and therefore an
+apparatus-conditioned preserved quotient.
+
+\item A readable sector family is a sector partition whose sectors are stable, mutually distinguishable,
+and reproducible under repeated apparatus-conditioned readout.
+
+\item An amplification map turns reduced sector data into stable output observables without restoring the
+lost faithfulness of the full interacting structure.
+
+\item A measurement process is an apparatus-conditioned preserved quotient equipped with a readable
+sector family and an amplification law.
+
+\item An observer is a downstream system coupled to stable output records, not a primitive source of
+the sector reduction itself.
+
+\item Boundary compression and channel-resolved detector profiles provide concrete geometric realizations
+of structured readout.
+
+\item The remaining open problem is whether any further primitive actualization law is needed once
+measurement is treated entirely as structured irreversible sector reduction.
+\end{enumerate}
+
+\section{Imported upstream structure}
+
+This manuscript takes as upstream input the non-unitary interaction analysis:
+\begin{enumerate}[label=(\alph*)]
+\item composite reproducing structures;
+\item irreducible nonseparability;
+\item reduced and conditional realization densities;
+\item preserved-information maps;
+\item quotient-induced non-faithfulness and effective non-unitarity;
+\item interaction signatures and controlled preserved quotients.
+\end{enumerate}
+
+\begin{remark}[Firewall]
+The present manuscript does not revisit the claim that effective non-unitarity already appears at the
+level of generic interaction. Its purpose is narrower: to characterize the additional apparatus-specific
+structure that turns a reduced preserved quotient into a readable signal.
+\end{remark}
+
+\section{Apparatus-conditioned preserved observables}
+
+\begin{definition}[Apparatus-conditioned observable family]
+Let \(\Sigma_{\mathrm{out}}\) denote the outgoing composite configuration space. An apparatus-conditioned
+observable family is a collection
+\[
+\mathcal O_{\mathrm{app}}=\{F_\lambda:\Sigma_{\mathrm{out}}\to \mathcal V_\lambda\}_{\lambda\in\Lambda}
+\]
+whose values are preserved by the joint system--apparatus interaction and are accessible to the
+apparatus response structure.
+\end{definition}
+
+\begin{definition}[Apparatus-conditioned equivalence relation]
+The apparatus-conditioned equivalence relation is
+\[
+Y\sim_{\mathrm{app}}Y'
+\iff
+F_\lambda(Y)=F_\lambda(Y')
+\quad\text{for all }F_\lambda\in\mathcal O_{\mathrm{app}}.
+\]
+\end{definition}
+
+\begin{definition}[Apparatus-conditioned preserved quotient]
+The apparatus-conditioned preserved quotient is
+\[
+\Sigma_{\mathrm{app}}:=\Sigma_{\mathrm{out}}/\!\sim_{\mathrm{app}},
+\]
+with quotient map
+\[
+\Pi_{\mathrm{app}}:\Sigma_{\mathrm{out}}\to \Sigma_{\mathrm{app}}.
+\]
+\end{definition}
+
+\begin{proposition}[Canonical apparatus-conditioned preserved-information map]
+Given an outgoing density \(\rho_{\mathrm{out}}\), the apparatus-conditioned preserved-information map is
+canonically the quotient pushforward
+\[
+\mathcal I_{\mathrm{app}}[\rho_{\mathrm{out}}]:=(\Pi_{\mathrm{app}})_*\rho_{\mathrm{out}}.
+\]
+\end{proposition}
+
+\begin{proof}[Outline]
+Same quotient-pushforward logic as in the non-unitary manuscript, specialized to the apparatus-conditioned
+observable family.
+\end{proof}
+
+\section{Readable sector families}
+
+\begin{definition}[Readable sector family]
+A readable sector family is a partition
+\[
+\mathcal R=\{R_\alpha\}_{\alpha\in A}
+\]
+of the apparatus-conditioned preserved quotient satisfying:
+\begin{enumerate}[label=(\alph*)]
+\item distinguishability: \(R_\alpha\cap R_\beta=\varnothing\) for \(\alpha\neq\beta\), with observables
+that separate sectors;
+\item stability: small apparatus-conditioned perturbations do not expel a state from its sector;
+\item repeatability: repeated readout preserves the same sector label.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Repeatable readout map]
+A readout map
+\[
+\mathcal M:\Sigma_{\mathrm{app}}\to \Sigma_{\mathrm{app}}
+\]
+is repeatable on \(\mathcal R\) if
+\[
+x\in R_\alpha \implies \mathcal M(x)\in R_\alpha
+\]
+for every readable sector \(R_\alpha\).
+\end{definition}
+
+\begin{theorem}[Readable sectors define the structural core of measurement]
+If an apparatus-conditioned preserved quotient admits a readable sector family and a repeatable readout
+map, then it supports a stable measurement structure in the sense that readout becomes reproducible and
+sector-labeled.
+\end{theorem}
+
+\begin{proof}[Outline]
+The readable sector family provides the label structure; repeatability provides persistence under
+re-readout; together they define the minimal structure of a measurement record.
+\end{proof}
+
+\section{Amplification and stable output records}
+
+\begin{definition}[Amplification map]
+An amplification map is a map
+\[
+\mathcal A:\Sigma_{\mathrm{app}}\to \mathcal O_{\mathrm{mac}}
+\]
+from the apparatus-conditioned preserved quotient to a space of macroscopic output observables.
+\end{definition}
+
+\begin{definition}[Stable output record]
+A stable output record is a macroscopic observable \(M\in\mathcal O_{\mathrm{mac}}\) whose value is
+constant on each readable sector and robust under repeated readout.
+\end{definition}
+
+\begin{proposition}[Amplification does not restore faithfulness]
+If the apparatus-conditioned quotient is already non-faithful relative to the full interacting structure,
+then an amplification map cannot restore that lost faithfulness; it can only stabilize the reduced record.
+\end{proposition}
+
+\begin{proof}[Outline]
+Amplification acts on the quotient image, not on the discarded degrees of freedom. Therefore it cannot
+recover distinctions already forgotten by the quotient map.
+\end{proof}
+
+\begin{theorem}[Measurement as readable amplified reduction]
+A measurement process is an apparatus-conditioned preserved quotient equipped with:
+\begin{enumerate}[label=(\alph*)]
+\item a readable sector family;
+\item a repeatable readout map;
+\item an amplification map producing stable output records.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Outline]
+These three ingredients are exactly what turn reduced preserved data into a stable, readable apparatus
+signal.
+\end{proof}
+
+\section{Observers as downstream record-access systems}
+
+\begin{definition}[Observer-access map]
+An observer-access map is a map
+\[
+\mathcal O:\mathcal O_{\mathrm{mac}}\to \mathcal O_{\mathrm{obs}}
+\]
+from stable macroscopic output records to the observables available to a downstream observer system.
+\end{definition}
+
+\begin{definition}[Observer record equivalence]
+Two stable output records \(M,M'\in\mathcal O_{\mathrm{mac}}\) are observer-equivalent if
+\[
+\mathcal O(M)=\mathcal O(M').
+\]
+\end{definition}
+
+\begin{proposition}[Observers do not restore discarded structure]
+If amplification cannot restore distinctions lost in the apparatus-conditioned quotient, then a
+downstream observer-access map cannot restore them either.
+\end{proposition}
+
+\begin{proof}[Outline]
+The observer-access map acts after amplification, hence after quotient reduction has already discarded
+full interacting distinctions. It can classify, store, compare, or communicate stable records, but it
+does not invert the apparatus-conditioned quotient.
+\end{proof}
+
+\begin{theorem}[Observer as record-access refinement]
+An observer contributes a further record-access quotient of already amplified measurement data. Thus
+observation may refine the description of records available to an observer, but it is not the primitive
+source of measurement-induced sector reduction.
+\end{theorem}
+
+\begin{proof}[Outline]
+Measurement has already been defined by readable amplified reduction. An observer receives stable
+records produced by that process and imposes an additional access relation on them. Therefore observer
+structure is downstream of apparatus readout.
+\end{proof}
+
+\section{Boundary compression as a geometric readout model}
+
+\begin{definition}[Boundary compression map]
+Let the apparatus sector admit radial/contact coordinates
+\[
+m=(\rho,\xi),
+\qquad
+0\le \rho<1,
+\qquad
+\xi\in S^3.
+\]
+A boundary compression map is a map
+\[
+\mathcal B[\rho_{SM}](\xi)
+\]
+obtained by pushing bulk system--apparatus density toward the boundary \(\rho\to 1^{-}\).
+\end{definition}
+
+\begin{remark}
+Boundary compression is not the definition of measurement. It is a concrete geometric realization of
+apparatus readout once the abstract quotient-and-readable-sector structure is already in place.
+\end{remark}
+
+\begin{proposition}[Boundary compression yields a candidate readable signal family]
+Under suitable trace and normalization conditions, \(\mathcal B[\rho_{SM}]\) defines a normalized
+boundary signal density and hence a candidate readable signal family.
+\end{proposition}
+
+\begin{proof}[Outline]
+Boundary trace plus normalization produces a well-defined boundary density; readable sectors can then be
+induced by partitioning the boundary signal space.
+\end{proof}
+
+\section{Detector response profiles and channel-resolved readout}
+
+\begin{definition}[Detector response profile]
+A detector response profile is a nonnegative function
+\[
+W_{\mathrm{app}}(\rho,\xi)
+\]
+weighting the apparatus sensitivity to boundary-forming signal data.
+\end{definition}
+
+\begin{definition}[Channel-resolved response family]
+For a structured apparatus-coupling decomposition
+\[
+K_{SM}=K_{SM}^{(0)}+\sum_\alpha \lambda_\alpha K_{SM}^{(\alpha)},
+\]
+a channel-resolved response family is a collection
+\[
+W_{\mathrm{app}}^{(\alpha)}(\rho,\xi)
+\]
+associated with the asymptotic channel signatures.
+\end{definition}
+
+\begin{theorem}[Channel-resolved detector profiles refine apparatus-conditioned readout]
+If the apparatus coupling decomposes into channels with distinct asymptotic signatures, then the induced
+detector response profiles define a refined readable sector structure on the apparatus quotient.
+\end{theorem}
+
+\begin{proof}[Outline]
+Distinct channel signatures define distinguishable detector weights; these in turn induce refined sector
+partitions on the readout space.
+\end{proof}
+
+\section{Probabilistic sector weights and the Born-type question}
+
+\begin{definition}[Sector weight law]
+For a readable sector family \(\mathcal R=\{R_\alpha\}\), define sector weights
+\[
+p_\alpha := \mathcal I_{\mathrm{app}}[\rho_{\mathrm{out}}](R_\alpha).
+\]
+\end{definition}
+
+\begin{remark}
+At this stage the manuscript only identifies the natural reduced probabilistic law of readable sectors.
+Whether this law must take a specific Born-type form remains a separate theorem target.
+\end{remark}
+
+\begin{theorem}[Theorem target: Born-type weighting from apparatus-conditioned reduction]
+Under suitable compatibility conditions between the apparatus-conditioned quotient, normalized overlap,
+and readable sector partition, the reduced sector weight law is forced to take the standard squared-amplitude
+form.
+\end{theorem}
+
+\begin{remark}
+This statement is recorded as a theorem target rather than a completed theorem. The manuscript requires
+only the weaker point that measurement naturally carries a reduced sector weight law once readable
+sectors are defined.
+\end{remark}
+
+\section{Conceptual consequences}
+
+\begin{proposition}[Observer non-primacy]
+If measurement is apparatus-conditioned irreversible sector reduction, then no primitive observer axiom
+is required in the formal description of measurement.
+\end{proposition}
+
+\begin{proposition}[Measurement is downstream of generic non-unitarity]
+Measurement does not introduce effective non-unitarity. It is the case in which generic interaction-induced
+non-unitarity is rendered readable, repeatable, and amplified.
+\end{proposition}
+
+\section{Open problems}
+
+\begin{enumerate}[label=(\arabic*)]
+\item derive the apparatus-conditioned observable family directly from exact-closure-compatible
+interaction rather than specifying it abstractly;
+\item prove the readable-sector stability theorem in broader geometric classes;
+\item derive Born-type weighting from the normalized overlap and apparatus quotient;
+\item determine whether any primitive actualization law remains necessary once measurement is treated
+as structured irreversible sector reduction;
+\item compare the present framework to Bell-type and delayed-choice experiments in which joint
+observables and local observables respond differently to perturbation.
+\end{enumerate}
+
+\section{Conclusion}
+
+The manuscript organizes a measurement theory within the DRK by treating measurement as a structured
+specialization of irreversible sector reduction. The generic interaction analysis supplies the non-faithful
+preserved quotient and the resulting effective non-unitarity. Apparatus architecture contributes the
+further ingredients that transform reduced sector data into a readable signal: an apparatus-conditioned
+quotient, a readable sector family, repeatability, and amplification. Boundary compression and
+channel-resolved detector profiles supply concrete geometric realizations of this structure. The
+framework therefore replaces primitive collapse language with a theorem-oriented program in which
+measurement is an apparatus-conditioned refinement of interaction-induced reduction.
+
+\begin{thebibliography}{9}
+
+\bibitem{drk}
+Karl J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint.
+
+\bibitem{fpl}
+Karl J. Kreder III,
+\emph{The Fixed Point Law},
+preprint.
+
+\bibitem{nonunitary}
+Karl J. Kreder III,
+\emph{Irreversible Sector Reduction and Effective Non-Unitary Dynamics},
+preprint.
+
+\end{thebibliography}
+
+\end{document}

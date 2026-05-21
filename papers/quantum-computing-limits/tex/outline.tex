@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{Irreversible Sector Reduction and Limits of Quantum Computation\\
+\large From Ideal Unitary Circuits to Hardware-Level Preserved Quotients}
+\author{Karl J. Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This outline develops the quantum-computing extension of the non-unitary interaction program. Ideal
+quantum circuits are modeled as faithful unitary transformations on a chosen logical subspace. Real
+hardware, however, evolves through interactions among logical degrees of freedom, controls,
+environmental modes, leakage sectors, and measurement apparatus. The central question is when the
+hardware-level preserved quotient remains faithful to the logical computation and when non-faithful
+sector reduction creates limits not visible in the abstract circuit model.
+\end{abstract}
+
+\section{Purpose and firewall}
+
+The purpose is not to argue that quantum computation is impossible. It is to separate:
+\[
+\text{ideal logical unitarity}
+\quad\text{from}\quad
+\text{hardware-level preserved quotient dynamics}.
+\]
+
+\begin{remark}[Firewall]
+Fault-tolerant quantum computation already tolerates many non-unitary effective channels. The DRK
+question is narrower: which interaction-induced reductions are correctable, and which are non-faithful
+relative to the logical information that error correction needs to preserve?
+\end{remark}
+
+\subsection*{Theorem spine}
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item A circuit model defines a faithful target evolution on a logical sector.
+\item A hardware implementation embeds the logical sector into a larger composite reproducing
+structure.
+\item Hardware interactions define a preserved quotient over logical, leakage, control, environment,
+and readout sectors.
+\item Correctable noise corresponds to preserved quotients that remain faithful relative to the
+encoded logical information.
+\item Irreversible quotient loss occurs when distinct logical-relevant histories induce identical
+preserved syndrome and output data.
+\item Non-faithful hardware quotients impose limits on scalable computation beyond ideal gate
+unitarity.
+\item Experimental signatures include correlated leakage, syndrome incompleteness, control-sector
+memory, and environment-mediated joint perturbations.
+\end{enumerate}
+
+\section{Imported upstream structure}
+
+This paper imports:
+\begin{enumerate}[label=(\alph*)]
+\item preserved-information maps;
+\item non-faithful quotient reduction;
+\item marginal-null joint perturbation witnesses;
+\item apparatus-conditioned readout from the measurement paper;
+\item interaction-signature completeness and refinement.
+\end{enumerate}
+
+\section{Logical circuits and hardware embeddings}
+
+\begin{definition}[Ideal logical sector]
+Let \(\Sigma_L\) denote the logical computational sector, and let
+\[
+U_L:\Sigma_L\to\Sigma_L
+\]
+represent the ideal unitary circuit evolution.
+\end{definition}
+
+\begin{definition}[Hardware composite sector]
+The hardware sector is a composite space
+\[
+\Sigma_{\mathrm{hw}}=
+\Sigma_L\times\Sigma_C\times\Sigma_E\times\Sigma_{\mathrm{leak}}\times\Sigma_M,
+\]
+where \(C\) denotes controls, \(E\) environment, \(\mathrm{leak}\) leakage modes, and \(M\)
+measurement/readout apparatus.
+\end{definition}
+
+\begin{definition}[Logical projection]
+A logical projection is a map
+\[
+\Pi_L:\Sigma_{\mathrm{hw}}\to\Sigma_L
+\]
+that extracts the intended logical state description from the hardware configuration.
+\end{definition}
+
+\section{Correctability versus non-faithful loss}
+
+\begin{definition}[Hardware preserved quotient]
+A hardware preserved quotient is an equivalence relation
+\[
+Y\sim_{\mathrm{hw}}Y'
+\]
+whenever the hardware implementation, syndrome extraction, and readout architecture preserve the
+same reduced data for \(Y\) and \(Y'\).
+\end{definition}
+
+\begin{definition}[Logical faithfulness]
+The hardware quotient is logically faithful if equality in the preserved hardware quotient implies
+equality of all logical information required to continue the computation.
+\end{definition}
+
+\begin{proposition}[Correctability requires logical faithfulness]
+If an error-correction procedure restores the encoded logical state using only preserved syndrome
+and readout data, then the preserved hardware quotient must be faithful relative to the corrected
+logical information.
+\end{proposition}
+
+\begin{theorem}[Theorem target: non-faithful hardware loss]
+There exist interaction-induced hardware quotients in which distinct logical-relevant histories have
+identical preserved syndrome and output data. Such quotients are not correctable by any recovery map
+depending only on those preserved data.
+\end{theorem}
+
+\section{Witness model for leakage and joint perturbations}
+
+\begin{definition}[Logical-leakage witness pair]
+Let \(\rho_\pm(l,e)\) be a pair of hardware densities differing by a marginal-null joint deformation
+\[
+\rho_\pm(l,e)=\rho_0(l,e)\pm\epsilon\chi(l,e),
+\]
+where \(\chi\) is invisible to the preserved logical and environment marginals but visible to a joint
+logical-environment observable.
+\end{definition}
+
+\begin{proposition}[Syndrome invisibility criterion]
+If the syndrome map depends only on marginals that annihilate \(\chi\), then \(\rho_+\) and \(\rho_-\)
+have identical syndrome data while remaining distinct hardware histories.
+\end{proposition}
+
+\section{Computational limits}
+
+\begin{theorem}[Theorem target: limit from quotient incompleteness]
+If the hardware preserved quotient is incomplete for logical-relevant joint data, then increasing
+logical circuit depth eventually accumulates unrecoverable ambiguity unless additional refined
+signatures are measured or engineered.
+\end{theorem}
+
+\begin{remark}
+The theorem should be stated carefully. It should not claim a universal upper bound on all quantum
+computers until a concrete accumulation model is proved.
+\end{remark}
+
+\section{Open problems}
+
+\begin{enumerate}[label=(\arabic*)]
+\item define the smallest useful hardware witness model;
+\item compare logical faithfulness with standard quantum error-correction correctability conditions;
+\item identify when correlated noise is merely difficult versus quotient-theoretically unrecoverable;
+\item formulate experimental signatures in superconducting, ion-trap, or photonic platforms;
+\item decide whether the paper should include a complexity-theoretic section or remain physical.
+\end{enumerate}
+
+\end{document}
