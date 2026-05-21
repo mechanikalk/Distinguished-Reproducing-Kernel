@@ -294,30 +294,6 @@ noncomputable def toHolomorphicNormalizedOverlapData
   holomorphicCertificate := holomorphicCertificate
   certificate := certificate
 
-/-- Converting kernel-normalized overlap to holomorphic overlap preserves the
-normalized-overlap function. -/
-theorem toHolomorphicNormalizedOverlapData_normalizedOverlap
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
-    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate).normalizedOverlap =
-      D.normalizedOverlap :=
-  rfl
-
-/-- Converting kernel-normalized overlap to holomorphic overlap retains the
-provided holomorphy certificate. -/
-theorem toHolomorphicNormalizedOverlapData_holomorphic
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
-    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate).IsHolomorphic :=
-  HolomorphicNormalizedOverlapData.holomorphic
-    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate)
-
-/-- Converting kernel-normalized overlap to holomorphic overlap retains the
-provided certificate as concrete data. -/
-theorem toHolomorphicNormalizedOverlapData_storedHolomorphicCertificate
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
-    (D.toHolomorphicNormalizedOverlapData holomorphicCertificate
-      certificate).storedHolomorphicCertificate = certificate :=
-  rfl
-
 /-- Use a kernel-normalized overlap as phase/contrast overlap data once the
 analytic layer supplies holomorphy and phase/contrast certificates. -/
 noncomputable def toPhaseContrastOverlapData
@@ -336,46 +312,6 @@ noncomputable def toPhaseContrastOverlapData
   contrast := contrast
   contrastProfile := contrastProfile
   phase_contrast_eq := phase_contrast_eq
-
-section PhaseContrastProjection
-
-variable (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-variable (phase : P.Point -> P.Point -> Complex)
-variable (contrast : P.Point -> P.Point -> ℝ)
-variable (contrastProfile : ℝ -> Complex)
-variable
-  (phase_contrast_eq :
-    ∀ z w : P.Point,
-      D.normalizedOverlap z w =
-        phase z w * contrastProfile (contrast z w))
-
-/-- The phase/contrast package built from kernel-normalized overlap retains the
-supplied pointwise phase/contrast rewrite. -/
-theorem toPhaseContrastOverlapData_normalizedOverlap_eq_phaseContrast
-    (z w : P.Point) :
-    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
-      contrast contrastProfile phase_contrast_eq).normalizedOverlap z w =
-        phase z w * contrastProfile (contrast z w) :=
-  phase_contrast_eq z w
-
-/-- Converting kernel-normalized overlap to phase/contrast data retains the
-provided holomorphy certificate. -/
-theorem toPhaseContrastOverlapData_holomorphic :
-    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
-      contrast contrastProfile phase_contrast_eq).Holomorphic :=
-  PhaseContrastOverlapData.holomorphic
-    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
-      contrast contrastProfile phase_contrast_eq)
-
-/-- Converting kernel-normalized overlap to phase/contrast data exposes
-compatibility directly from the stored certificates. -/
-theorem toPhaseContrastOverlapData_stored_compatible :
-    (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
-      contrast contrastProfile phase_contrast_eq).PhaseContrastCompatible :=
-  (D.toPhaseContrastOverlapData holomorphicCertificate certificate phase
-    contrast contrastProfile phase_contrast_eq).stored_phase_contrast_compatibility
-
-end PhaseContrastProjection
 
 end KernelNormalizedOverlapData
 
@@ -636,16 +572,6 @@ noncomputable def toExactNormalizedCoincidenceData :
   diagonal_value := D.diagonal_value
   exact_coincidence := D.exact_coincidence
 
-/-- Projection to generic exact-coincidence data keeps the normalized overlap. -/
-theorem toExactNormalizedCoincidenceData_normalizedOverlap :
-    D.toExactNormalizedCoincidenceData.normalizedOverlap = D.normalizedOverlap :=
-  rfl
-
-/-- Projection to generic exact-coincidence data uses diagonal value one. -/
-theorem toExactNormalizedCoincidenceData_diagonalValue :
-    D.toExactNormalizedCoincidenceData.diagonalValue = 1 :=
-  rfl
-
 /-- Kernel-normalized coincidence data proves that the normalized coincidence
 locus is diagonal. -/
 theorem exact_normalized_coincidence_is_diagonal :
@@ -736,28 +662,6 @@ noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P :=
   D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
 
-/-- Projection to kernel-normalized coincidence data keeps the balanced
-normalized overlap. -/
-theorem toKernelNormalizedCoincidenceData_normalizedOverlap :
-    D.toKernelNormalizedCoincidenceData.normalizedOverlap = D.normalizedOverlap :=
-  rfl
-
-/-- Balanced exact coincidence is diagonal. -/
-theorem exact_normalized_coincidence_is_diagonal :
-    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
-  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
-
-/-- Balanced exact coincidence gives the exact diagonal/off-diagonal
-criterion at normalized value one. -/
-theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
-    D.normalizedOverlap z w = 1 ↔ z = w :=
-  D.toKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal z w
-
-/-- Off-diagonal pairs cannot realize balanced normalized value one. -/
-theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
-    D.normalizedOverlap z w ≠ 1 :=
-  D.toKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
-
 end BalancedKernelNormalizedCoincidenceData
 
 /-- Constructor for balanced exact normalized coincidence. -/
@@ -801,12 +705,6 @@ noncomputable def toKernelNormalizedCoincidenceData :
     KernelNormalizedCoincidenceData P :=
   KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall
     D.closedForm D.exact_coincidence
-
-/-- Projection to kernel-normalized coincidence data keeps the closed-form
-overlap. -/
-theorem toKernelNormalizedCoincidenceData_overlap :
-    D.toKernelNormalizedCoincidenceData.overlap = D.overlap :=
-  rfl
 
 /-- The normalized overlap carried by the closed-form coincidence package. -/
 noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
@@ -852,27 +750,6 @@ theorem diagonal_value (z : P.Point) :
 noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P :=
   D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
-
-/-- The exact normalized coincidence package keeps the closed-form normalized
-overlap. -/
-theorem toExactNormalizedCoincidenceData_normalizedOverlap :
-    D.toExactNormalizedCoincidenceData.normalizedOverlap = D.normalizedOverlap :=
-  rfl
-
-/-- Closed-form Euclidean normalized coincidence is diagonal. -/
-theorem exact_normalized_coincidence_is_diagonal :
-    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
-  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
-
-/-- The normalized coincidence criterion is exactly diagonal equality. -/
-theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
-    D.normalizedOverlap z w = 1 ↔ z = w :=
-  D.toKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal z w
-
-/-- Off-diagonal pairs cannot realize normalized value one. -/
-theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
-    D.normalizedOverlap z w ≠ 1 :=
-  D.toKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
 
 /-- The closed-form package inherits the center-row constancy of the
 left-diagonal normalized overlap. -/
@@ -967,23 +844,6 @@ theorem diagonal_value (z : P.Point) :
 noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P :=
   D.toBalancedKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
-
-/-- Closed-form balanced normalized coincidence is diagonal. -/
-theorem exact_normalized_coincidence_is_diagonal :
-    D.toExactNormalizedCoincidenceData.IsDiagonalCoincidence :=
-  D.toExactNormalizedCoincidenceData.exact_normalized_coincidence_is_diagonal
-
-/-- The balanced normalized coincidence criterion is exactly diagonal
-equality. -/
-theorem normalized_coincidence_iff_diagonal (z w : P.Point) :
-    D.normalizedOverlap z w = 1 ↔ z = w :=
-  D.toBalancedKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal
-    z w
-
-/-- Off-diagonal pairs cannot realize balanced normalized value one. -/
-theorem offDiagonal_ne_one {z w : P.Point} (hzw : z ≠ w) :
-    D.normalizedOverlap z w ≠ 1 :=
-  D.toBalancedKernelNormalizedCoincidenceData.offDiagonal_ne_one hzw
 
 end ClosedFormEuclideanBalancedNormalizedCoincidenceData
 

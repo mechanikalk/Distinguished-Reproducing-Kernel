@@ -264,17 +264,6 @@ def hyperbolic_bergman_class_data_of_companions {P : ReproductionProblem}
   boundaryPowerLawModel := boundaryModel
   localScalarRigidity := hLocal
 
-/-- The data-carrying companion constructor keeps the supplied boundary model
-definitionally. -/
-theorem hyperbolic_bergman_class_data_of_companions_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (boundaryModel :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    (hyperbolic_bergman_class_data_of_companions boundaryModel hLocal).boundaryPowerLawModel =
-      boundaryModel :=
-  rfl
-
 /-- Build the data-carrying FPL hyperbolic Bergman package from a concrete
 boundary-selected model and the full SOR monomial-rigidity proof package. -/
 def hyperbolic_bergman_class_data_of_monomialRigidityProofData
@@ -287,32 +276,6 @@ def hyperbolic_bergman_class_data_of_monomialRigidityProofData
     (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
       sorData)
 
-/-- The SOR-proof-data constructor keeps the supplied boundary model
-definitionally. -/
-theorem
-    hyperbolic_bergman_class_data_of_monomialRigidityProofData_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (boundaryModel :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    (hyperbolic_bergman_class_data_of_monomialRigidityProofData
-      boundaryModel sorData).boundaryPowerLawModel = boundaryModel :=
-  rfl
-
-/-- The SOR-proof-data constructor projects local scalar rigidity through the
-retained monomial-rigidity route. -/
-theorem
-    hyperbolic_bergman_class_data_of_monomialRigidityProofData_localScalarRigidity
-    {P : ReproductionProblem}
-    (boundaryModel :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    (hyperbolic_bergman_class_data_of_monomialRigidityProofData
-      boundaryModel sorData).localScalarRigidity =
-      ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-        sorData :=
-  rfl
-
 /-- Build the data-carrying FPL hyperbolic Bergman package directly from the
 BSO boundary-rigidity theorem package. -/
 def hyperbolic_bergman_class_data_of_boundary_rigidity
@@ -324,17 +287,6 @@ def hyperbolic_bergman_class_data_of_boundary_rigidity
   hyperbolic_bergman_class_data_of_companions
     (BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary)
     hLocal
-
-/-- The boundary-rigidity data route keeps the concrete BSO-selected boundary
-model. -/
-theorem hyperbolic_bergman_class_data_of_boundary_rigidity_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal).boundaryPowerLawModel =
-      BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary :=
-  rfl
 
 /-- Build the data-carrying FPL hyperbolic Bergman package directly from the
 BSO boundary-rigidity theorem package and the full SOR monomial-rigidity proof
@@ -349,19 +301,6 @@ def hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
     (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
       sorData)
 
-/-- The packaged BSO/SOR route keeps the BSO-selected boundary model
-definitionally. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
-      hBoundary sorData).boundaryPowerLawModel =
-      BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary :=
-  rfl
-
 /-- Build the data-carrying FPL hyperbolic Bergman package directly from the
 data-carrying BSO boundary-rigidity proof package and the SOR local-rigidity
 output. -/
@@ -371,50 +310,6 @@ def hyperbolic_bergman_class_data_of_boundaryRigidityProofData
     (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     HyperbolicBergmanClassData.{u, v} P :=
   hyperbolic_bergman_class_data_of_companions bsoData.boundaryModel hLocal
-
-/-- The BSO-proof-data route keeps the boundary model retained by the proof
-package. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
-      bsoData hLocal).boundaryPowerLawModel = bsoData.boundaryModel :=
-  rfl
-
-/-- The BSO-proof-data hyperbolic package exposes the retained boundary-model
-kernel equality. -/
-theorem hyperbolic_bergman_class_data_of_boundaryRigidityProofData_boundaryKernel_eq_powerLaw
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    P.Kernel =
-      (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
-        bsoData hLocal).boundaryPowerLawModel.powerLaw.modelKernel :=
-  bsoData.boundaryModel.kernel_eq_powerLaw
-
-/-- The BSO-proof-data hyperbolic package keeps the local scalar-rigidity input
-definitionally. -/
-theorem hyperbolic_bergman_class_data_of_boundaryRigidityProofData_localScalarRigidity
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
-      bsoData hLocal).localScalarRigidity = hLocal :=
-  rfl
-
-/-- The BSO-proof-data hyperbolic package rejects holomorphic nonconstant
-boundary deformations through the retained BSO proof data. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_rejectsHolomorphicBoundaryDeformation
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  (hyperbolic_bergman_class_data_of_boundaryRigidityProofData
-    bsoData hLocal).rejectsHolomorphicBoundaryDeformation H
 
 /-- Build the data-carrying FPL hyperbolic Bergman package directly from the
 data-carrying BSO and SOR proof packages. -/
@@ -426,54 +321,6 @@ def hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityP
   hyperbolic_bergman_class_data_of_boundaryRigidityProofData bsoData
     (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
       sorData)
-
-/-- The fully packaged BSO/SOR route keeps the boundary model retained by the
-BSO proof package. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryPowerLawModel
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-      bsoData sorData).boundaryPowerLawModel = bsoData.boundaryModel :=
-  rfl
-
-/-- The fully packaged BSO/SOR hyperbolic route exposes the retained
-boundary-model kernel equality. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryKernel_eq_powerLaw
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    P.Kernel =
-      (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-        bsoData sorData).boundaryPowerLawModel.powerLaw.modelKernel :=
-  bsoData.boundaryModel.kernel_eq_powerLaw
-
-/-- The fully packaged BSO/SOR hyperbolic route keeps local scalar rigidity
-from the retained SOR monomial-rigidity proof package. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_localScalarRigidity
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-      bsoData sorData).localScalarRigidity =
-      ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-        sorData :=
-  rfl
-
-/-- The fully packaged BSO/SOR hyperbolic route rejects holomorphic
-nonconstant boundary deformations through the retained BSO proof data. -/
-theorem
-    hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-    bsoData sorData).rejectsHolomorphicBoundaryDeformation H
 
 /-- Source data for the global Bergman power-law side of FPL.
 
@@ -1142,50 +989,10 @@ statement. -/
 theorem complete : C.globalTopology.complete :=
   C.globalIdentification.complete
 
-/-- The canonical model is complete in the global topology package supplied by
-GBR. -/
-theorem completeSpace :
-    @CompleteSpace P.Point C.globalTopology.completeModel.pointUniformity :=
-  C.globalIdentification.completeSpace
-
 /-- The canonical model is simply connected as a proposition-level global
 topology statement. -/
 theorem simplyConnected : C.globalTopology.simplyConnected :=
   C.globalIdentification.simplyConnected
-
-/-- The canonical model is simply connected in the global topology package
-supplied by GBR. -/
-theorem simplyConnectedSpace :
-    @SimplyConnectedSpace P.Point C.globalTopology.simplyConnectedModel.pointTopology :=
-  C.globalIdentification.simplyConnectedSpace
-
-/-- The canonical normalized Euclidean-ball coordinate map. -/
-noncomputable def normalizedBallMap
-    (C : CanonicalCH2NormalizationData.{u, v} P) :
-    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
-  C.globalIdentification.normalizedBallMap
-
-/-- The inverse canonical normalized Euclidean-ball coordinate map. -/
-noncomputable def normalizedBallInverse
-    (C : CanonicalCH2NormalizationData.{u, v} P) :
-    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
-  GlobalCH2IdentificationData.normalizedBallInverse C.globalIdentification
-
-/-- The canonical normalized ball coordinate map has the recorded inverse on the
-left. -/
-theorem normalizedBall_left_inv :
-    Function.LeftInverse
-      (CanonicalCH2NormalizationData.normalizedBallInverse C)
-      (CanonicalCH2NormalizationData.normalizedBallMap C) :=
-  C.globalIdentification.normalizedBall_left_inv
-
-/-- The canonical normalized ball coordinate map has the recorded inverse on the
-right. -/
-theorem normalizedBall_right_inv :
-    Function.RightInverse
-      (CanonicalCH2NormalizationData.normalizedBallInverse C)
-      (CanonicalCH2NormalizationData.normalizedBallMap C) :=
-  C.globalIdentification.normalizedBall_right_inv
 
 /-- FPL 13.2: the canonical complex-hyperbolic model has four real dimensions. -/
 theorem realDimension_eq_four : C.realDimension = 4 := by

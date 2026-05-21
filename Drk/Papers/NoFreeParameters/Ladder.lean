@@ -964,7 +964,7 @@ mathlib-class witness. -/
 theorem canonicalCompleteSpace :
     @CompleteSpace P.Point
       D.canonical.globalIdentification.globalTopology.completeModel.pointUniformity :=
-  D.canonical.completeSpace
+  D.canonical.globalIdentification.completeSpace
 
 /-- The final canonical model's concrete complete model carries the mathlib
 completeness witness. -/
@@ -988,7 +988,7 @@ mathlib-class witness. -/
 theorem canonicalSimplyConnectedSpace :
     @SimplyConnectedSpace P.Point
       D.canonical.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
-  D.canonical.simplyConnectedSpace
+  D.canonical.globalIdentification.simplyConnectedSpace
 
 /-- The final canonical model's concrete simply connected model carries the
 mathlib simple-connectedness witness. -/
@@ -1012,7 +1012,7 @@ def canonicalNormalizedBallModel :
 ladder. -/
 noncomputable def canonicalNormalizedBallMap :
     P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
-  CanonicalCH2NormalizationData.normalizedBallMap D.canonical
+  D.canonical.globalIdentification.normalizedBallMap
 
 /-- The canonical normalized Euclidean-ball homeomorphism retained by the
 ladder. -/
@@ -1034,21 +1034,21 @@ theorem canonicalNormalizedBallHomeomorph_toFun :
 the ladder. -/
 noncomputable def canonicalNormalizedBallInverse :
     Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
-  CanonicalCH2NormalizationData.normalizedBallInverse D.canonical
+  GlobalCH2IdentificationData.normalizedBallInverse D.canonical.globalIdentification
 
 /-- The canonical normalized ball coordinate map retained by the ladder has its
 recorded left inverse. -/
 theorem canonicalNormalizedBall_left_inv :
     Function.LeftInverse
       D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
-  D.canonical.normalizedBall_left_inv
+  D.canonical.globalIdentification.normalizedBall_left_inv
 
 /-- The canonical normalized ball coordinate map retained by the ladder has its
 recorded right inverse. -/
 theorem canonicalNormalizedBall_right_inv :
     Function.RightInverse
       D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
-  D.canonical.normalizedBall_right_inv
+  D.canonical.globalIdentification.normalizedBall_right_inv
 
 /-- The canonical normalized ball coordinate map retained by the ladder is
 bijective. -/

@@ -240,49 +240,6 @@ def unified_exact_normalization_data
   scalarOnly := hScalar
   selection := hSelection
 
-/-- The data constructor for Theorem 8.1 retains the supplied channel
-selection definitionally. -/
-theorem unified_exact_normalization_data_selection
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hSelection : ChannelSelection P) :
-    (unified_exact_normalization_data hExact hScalar hSelection).selection =
-      hSelection :=
-  rfl
-
-/-- The data constructor for Theorem 8.1 exposes the supplied selected channel
-definitionally. -/
-theorem unified_exact_normalization_data_selectedChannel
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hSelection : ChannelSelection P) :
-    (unified_exact_normalization_data hExact hScalar hSelection).selectedChannel =
-      hSelection.channel :=
-  rfl
-
-/-- The data constructor for Theorem 8.1 preserves the universal channel
-equality supplied by the selected channel package. -/
-theorem unified_exact_normalization_data_allChannels_eq_selected
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hSelection : ChannelSelection P)
-    (channel : ReproductionChannel P) :
-    channel =
-      (unified_exact_normalization_data hExact hScalar hSelection).selectedChannel :=
-  (unified_exact_normalization_data hExact hScalar hSelection).allChannels_eq_selected
-    channel
-
-/-- The data constructor for Theorem 8.1 preserves exactness of the supplied
-selected channel. -/
-theorem unified_exact_normalization_data_selectedChannel_exact
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hSelection : ChannelSelection P) :
-    P.Closure
-      (unified_exact_normalization_data hExact hScalar
-        hSelection).selectedChannel.normalizedKernel = P.Kernel :=
-  (unified_exact_normalization_data hExact hScalar hSelection).selectedChannel_exact
-
 /-- Theorem 8.1, proposition-facing form. -/
 theorem unified_exact_normalization
     (hExact : NonProjectiveExact P)
