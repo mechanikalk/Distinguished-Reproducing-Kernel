@@ -227,62 +227,6 @@ def rankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionForm P)
   exteriorRank_eq_absorber := exteriorRank_eq_absorber
   exteriorRank_eq_one := exteriorRank_eq_one
 
-@[simp]
-theorem rankOneExteriorData_exteriorRank {P : ReproductionProblem}
-    (A : SectionAbsorptionForm P) (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank =
-      exteriorRank :=
-  rfl
-
-@[simp]
-theorem rankOneExteriorData_boundaryContactDegree_eq_exteriorRank
-    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-      exteriorRank_eq_absorber
-      exteriorRank_eq_one).boundaryContactDegree_eq_exteriorRank =
-      boundaryContactDegree_eq_exteriorRank :=
-  rfl
-
-@[simp]
-theorem rankOneExteriorData_exteriorRank_eq_absorber
-    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank_eq_absorber =
-      exteriorRank_eq_absorber :=
-  rfl
-
-@[simp]
-theorem rankOneExteriorData_exteriorRank_eq_one
-    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-      exteriorRank_eq_absorber exteriorRank_eq_one).exteriorRank_eq_one =
-      exteriorRank_eq_one :=
-  rfl
-
 /-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
 theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
@@ -668,36 +612,6 @@ def single_channel_exterior_absorption_data {P : ReproductionProblem}
   exteriorAbsorption := D
   selection := selection
   hyperbolicBergman := hyperbolicBergman
-
-@[simp]
-theorem single_channel_exterior_absorption_data_exteriorAbsorption
-    {P : ReproductionProblem}
-    (D : ExteriorAbsorptionData P)
-    (selection : ChannelSelection P)
-    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
-    (single_channel_exterior_absorption_data D selection
-      hyperbolicBergman).exteriorAbsorption = D :=
-  rfl
-
-@[simp]
-theorem single_channel_exterior_absorption_data_selection
-    {P : ReproductionProblem}
-    (D : ExteriorAbsorptionData P)
-    (selection : ChannelSelection P)
-    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
-    (single_channel_exterior_absorption_data D selection
-      hyperbolicBergman).selection = selection :=
-  rfl
-
-@[simp]
-theorem single_channel_exterior_absorption_data_hyperbolicBergman
-    {P : ReproductionProblem}
-    (D : ExteriorAbsorptionData P)
-    (selection : ChannelSelection P)
-    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
-    (single_channel_exterior_absorption_data D selection
-      hyperbolicBergman).hyperbolicBergman = hyperbolicBergman :=
-  rfl
 
 /-- The data-carrying Section 8.6 package gives the single-channel exterior
 absorption output. -/

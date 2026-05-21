@@ -327,128 +327,17 @@ theorem toDiagonalRadialForm
 
 end DiagonalIntrinsicRadialForm
 
-namespace ContrastBallForm
-
-variable {P : ReproductionProblem} (h : ContrastBallForm P)
-
-/-- Extract intrinsic radial data from the contrast-ball form package. -/
-noncomputable def form : IntrinsicRadialForm P :=
-  Classical.choice h
-
-/-- The dimension of the selected intrinsic ball model. -/
-noncomputable def dimension : Nat :=
-  h.form.dimension
-
-/-- The selected identification of the abstract point space with the intrinsic
-ball model. -/
-noncomputable def identify :
-    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
-  h.form.identify
-
-/-- The selected contrast-ball kernel form. -/
-noncomputable def ballForm : ContrastBallKernelForm h.dimension :=
-  h.form.ballForm
-
-/-- The contrast-ball package rewrites the abstract kernel through the selected
-ball-kernel model. -/
-theorem kernel_eq_ball_model (z w : P.Point) :
-    P.Kernel z w = h.ballForm.kernel (h.identify z) (h.identify w) :=
-  h.form.kernel_eq_ball_model z w
-
-/-- The contrast-ball form package rewrites the kernel through the selected
-intrinsic contrast profile. -/
-theorem kernel_eq_profile (z w : P.Point) :
-    P.Kernel z w =
-      h.ballForm.profile (h.ballForm.contrast (h.identify z) (h.identify w)) :=
-  (h.form).kernel_eq_profile z w
-
-end ContrastBallForm
-
 /-- Proposition 6.1, at the current abstraction level: explicit intrinsic
 radial data packages the contrast-ball form. -/
 theorem contrast_ball_form {P : ReproductionProblem}
     (F : IntrinsicRadialForm P) : ContrastBallForm P :=
   F.toContrastBallForm
 
-namespace ComplexContrastBallForm
-
-variable {P : ReproductionProblem} (h : ComplexContrastBallForm P)
-
-/-- Extract complex intrinsic radial data from the contrast-ball form package. -/
-noncomputable def form : ComplexIntrinsicRadialForm P :=
-  Classical.choice h
-
-/-- The dimension of the selected complex-contrast ball model. -/
-noncomputable def dimension : Nat :=
-  h.form.dimension
-
-/-- The selected identification of the abstract point space with the Euclidean
-ball model. -/
-noncomputable def identify :
-    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
-  h.form.identify
-
-/-- The selected complex-contrast ball kernel form. -/
-noncomputable def ballForm : ComplexContrastBallKernelForm h.dimension :=
-  h.form.ballForm
-
-/-- The complex-contrast package rewrites the abstract kernel through the
-selected ball-kernel model. -/
-theorem kernel_eq_ball_model (z w : P.Point) :
-    P.Kernel z w = h.ballForm.kernel (h.identify z) (h.identify w) :=
-  h.form.kernel_eq_ball_model z w
-
-/-- The complex-contrast package rewrites the kernel through its selected
-profile. -/
-theorem kernel_eq_profile (z w : P.Point) :
-    P.Kernel z w =
-      h.ballForm.profile (h.ballForm.contrast (h.identify z) (h.identify w)) :=
-  h.form.kernel_eq_profile z w
-
-end ComplexContrastBallForm
-
 /-- Proposition 6.1, complex Hermitian-contrast version: explicit complex
 intrinsic radial data packages the contrast-ball form. -/
 theorem complex_contrast_ball_form {P : ReproductionProblem}
     (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
   F.toComplexContrastBallForm
-
-namespace DiagonalRadialForm
-
-variable {P : ReproductionProblem} (h : DiagonalRadialForm P)
-
-/-- Extract diagonal intrinsic radial data from the radial form package. -/
-noncomputable def form : DiagonalIntrinsicRadialForm P :=
-  Classical.choice h
-
-/-- The dimension of the selected diagonal radial ball model. -/
-noncomputable def dimension : Nat :=
-  h.form.dimension
-
-/-- The selected identification of the abstract point space with the Euclidean
-ball model. -/
-noncomputable def identify :
-    P.Point ≃ ComplexEuclideanOpenUnitBall h.dimension :=
-  h.form.identify
-
-/-- The selected diagonal radial ball kernel form. -/
-noncomputable def ballForm : DiagonalRadialBallKernelForm h.dimension :=
-  h.form.ballForm
-
-/-- The diagonal radial package rewrites the abstract kernel through the
-selected ball-kernel model. -/
-theorem kernel_eq_ball_model (z w : P.Point) :
-    P.Kernel z w = h.ballForm.kernel (h.identify z) (h.identify w) :=
-  h.form.kernel_eq_ball_model z w
-
-/-- The diagonal radial package rewrites diagonal kernel values through its
-selected intrinsic-radius profile. -/
-theorem kernel_diag_eq_profile (z : P.Point) :
-    P.Kernel z z =
-      h.ballForm.profile (h.ballForm.radius (h.identify z)) :=
-  h.form.kernel_diag_eq_profile z
-
-end DiagonalRadialForm
 
 /-- Proposition 6.1, diagonal intrinsic-radius version: explicit diagonal
 radial data packages the radial form. -/
@@ -863,7 +752,7 @@ theorem contradictsNonProjectiveExact
 /-- Intrinsic radial divergence contradicts unified exact normalization. -/
 theorem contradictsUnifiedExactNormalization
     (hUnified : UnifiedExactNormalization.{u, v} P) : False :=
-  hUnified.rejectsResidualScalarClosure h.residualScalarClosure
+  hUnified.data.rejectsResidualScalarClosure h.residualScalarClosure
 
 /-- Intrinsic radial divergence contradicts data-carrying unified exact
 normalization. -/
