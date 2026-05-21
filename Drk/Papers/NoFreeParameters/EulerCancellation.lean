@@ -96,13 +96,9 @@ noncomputable def ofKernelNormalizedOverlap
     (realizedBranch : P.Point -> P.Point -> Prop) :
     EulerCancellationData P :=
   ofKernelPhaseContrastOverlapData
-    { kernelOverlap := kernelOverlap
-      holomorphicCertificate := holomorphicCertificate
-      certificate := certificate
-      phase := phase
-      contrast := contrast
-      contrastProfile := contrastProfile
-      phase_contrast_eq := phase_contrast_eq }
+    (KernelPhaseContrastOverlapData.ofKernelOverlap kernelOverlap
+      holomorphicCertificate certificate phase contrast contrastProfile
+      phase_contrast_eq)
     realizedBranch
 
 /-- The kernel-normalized Euler-cancellation constructor keeps the packaged

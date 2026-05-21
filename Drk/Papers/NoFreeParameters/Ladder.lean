@@ -92,74 +92,6 @@ noncomputable def ofHermitianKernel
 
 end ExteriorAbsorptionSource
 
-/-- Source data for the global Bergman power-law side of the FPL ladder.
-
-Closed-form, radial-weight, and Taylor-path routes all reduce to this common
-object before the final FPL selection theorem is applied. -/
-structure GlobalPowerLawSource (P : ReproductionProblem) where
-  globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
-
-namespace GlobalPowerLawSource
-
-variable {P : ReproductionProblem}
-
-/-- Package an already-constructed global Bergman power law as a source. -/
-def ofGlobalPowerLaw
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
-    GlobalPowerLawSource P where
-  globalPowerLaw := globalPowerLaw
-
-/-- Closed-form Euclidean ball data provides a global power-law source. -/
-noncomputable def ofClosedFormEuclideanBall
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm)
-
-/-- GBR radial-weight rigidity provides a global power-law source. -/
-def ofGlobalRadialWeight
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
-
-/-- GBR radial-weight proof data carries a global power-law source. -/
-def ofRadialWeightRigidityProofData
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw radialData.globalPowerLaw
-
-/-- GBR Taylor-path rigidity provides a global power-law source. -/
-def ofTaylorPathGlobalBergmanRigidity
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
-
-/-- GBR Taylor-path proof data carries a global power-law source. -/
-def ofTaylorPathRigidityProofData
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw taylorData.globalPowerLaw
-
-/-- The selected global power-law source supplies the kernel equality needed by
-the final ladder. -/
-theorem kernel_eq_powerLaw (S : GlobalPowerLawSource P) :
-    P.Kernel = S.globalPowerLaw.powerLaw.modelKernel :=
-  S.globalPowerLaw.kernel_eq_powerLaw
-
-/-- The selected global power-law source supplies Hermitian symmetry of the
-model kernel. -/
-theorem kernel_hermitian (S : GlobalPowerLawSource P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  S.globalPowerLaw.kernel_hermitian z w
-
-end GlobalPowerLawSource
-
 /-- The paper-level theorem ladder as explicit named data.
 
 The analytic and geometric work is still represented by fields here, but the
@@ -201,18 +133,6 @@ def paper_ladder_of_sources
   globalSource := globalSource
   globalTopology := globalTopology
 
-/-- The source-record ladder constructor stores the supplied global power-law
-source. -/
-@[simp]
-theorem paper_ladder_of_sources_globalPowerLaw
-    {P : ReproductionProblem}
-    (exteriorSource : ExteriorAbsorptionSource P)
-    (globalSource : GlobalPowerLawSource P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    (paper_ladder_of_sources exteriorSource globalSource
-      globalTopology).globalPowerLaw = globalSource.globalPowerLaw :=
-  rfl
-
 /-- Compatibility constructor for callers that still provide the two sources as
 raw channel/exterior data plus a raw global power-law package. -/
 def paper_ladder_of_globalPowerLaw
@@ -227,19 +147,6 @@ def paper_ladder_of_globalPowerLaw
     (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
     globalTopology
 
-/-- The compatibility four-input ladder constructor stores the supplied global
-power-law package. -/
-@[simp]
-theorem paper_ladder_of_globalPowerLaw_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
-    (paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
-      globalTopology globalPowerLaw).globalPowerLaw = globalPowerLaw :=
-  rfl
-
 /-- Assemble the paper ladder from the Section 8 exterior-absorption
 hypothesis package.  The selected channel is extracted from the single-channel
 witness already stored in those hypotheses. -/
@@ -253,28 +160,6 @@ noncomputable def paper_ladder_of_exterior_absorption_hypotheses
     (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
     (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
     globalTopology
-
-/-- The Section 8 ladder constructor uses the selected channel determined by
-the single-channel witness in the exterior-absorption hypotheses. -/
-theorem paper_ladder_of_exterior_absorption_hypotheses_channelSelection
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    (paper_ladder_of_exterior_absorption_hypotheses hAbs globalPowerLaw
-      globalTopology).channelSelection = hAbs.singleChannel.selection :=
-  rfl
-
-/-- The Section 8 ladder constructor keeps the exterior-absorption data
-projected from the compatibility hypotheses. -/
-theorem paper_ladder_of_exterior_absorption_hypotheses_exteriorAbsorption
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    (paper_ladder_of_exterior_absorption_hypotheses hAbs globalPowerLaw
-      globalTopology).exteriorAbsorption = hAbs.toExteriorAbsorptionData :=
-  rfl
 
 /-- Assemble the paper ladder from the norm-compatible Euclidean closed-form
 complex-ball power-law package.  This routes the global power-law field through
@@ -292,21 +177,6 @@ noncomputable def paper_ladder_of_closedFormEuclideanBall
     (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
     globalTopology
 
-/-- The closed-form Euclidean ball ladder constructor uses the GBR closed-form
-global power-law package as its global power-law field. -/
-theorem paper_ladder_of_closedFormEuclideanBall_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    (paper_ladder_of_closedFormEuclideanBall channelSelection
-      exteriorAbsorption globalTopology closedForm).globalPowerLaw =
-      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm :=
-  rfl
-
 /-- Assemble the paper ladder from the GBR global radial-weight package.  This
 routes the global power-law field through the companion theorem instead of
 requiring it as a separately assembled input. -/
@@ -322,19 +192,6 @@ def paper_ladder_of_globalRadialWeight
     (GlobalPowerLawSource.ofGlobalRadialWeight globalWeight)
     globalTopology
 
-/-- The radial-weight ladder constructor uses GBR.1 as its global power-law
-field. -/
-theorem paper_ladder_of_globalRadialWeight_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
-    (paper_ladder_of_globalRadialWeight channelSelection exteriorAbsorption
-      globalTopology globalWeight).globalPowerLaw =
-      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
-  rfl
-
 /-- Assemble the paper ladder from the data-carrying GBR.1 radial-weight proof
 package. -/
 def paper_ladder_of_radialWeightRigidityProofData
@@ -348,19 +205,6 @@ def paper_ladder_of_radialWeightRigidityProofData
     (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
     (GlobalPowerLawSource.ofRadialWeightRigidityProofData radialData)
     globalTopology
-
-/-- The data-carrying radial-weight ladder constructor stores the GBR.1
-power-law package retained by the proof data. -/
-theorem paper_ladder_of_radialWeightRigidityProofData_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
-    (paper_ladder_of_radialWeightRigidityProofData channelSelection
-      exteriorAbsorption globalTopology radialData).globalPowerLaw =
-      radialData.globalPowerLaw :=
-  rfl
 
 /-- Assemble the paper ladder from the GBR Taylor-path induction package. -/
 def paper_ladder_of_taylorPathGlobalBergmanRigidity
@@ -376,20 +220,6 @@ def paper_ladder_of_taylorPathGlobalBergmanRigidity
     (GlobalPowerLawSource.ofTaylorPathGlobalBergmanRigidity taylorPath)
     globalTopology
 
-/-- The Taylor-path ladder constructor uses GBR.6 as its global power-law
-field. -/
-theorem paper_ladder_of_taylorPathGlobalBergmanRigidity_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
-    (paper_ladder_of_taylorPathGlobalBergmanRigidity channelSelection
-      exteriorAbsorption globalTopology taylorPath).globalPowerLaw =
-      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
-  rfl
-
 /-- Assemble the paper ladder from the data-carrying GBR Taylor-path proof
 package. -/
 def paper_ladder_of_taylorPathRigidityProofData
@@ -404,20 +234,6 @@ def paper_ladder_of_taylorPathRigidityProofData
     (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
     (GlobalPowerLawSource.ofTaylorPathRigidityProofData taylorData)
     globalTopology
-
-/-- The data-carrying Taylor-path ladder constructor stores the GBR.6
-power-law package retained by the proof data. -/
-theorem paper_ladder_of_taylorPathRigidityProofData_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
-    (paper_ladder_of_taylorPathRigidityProofData channelSelection
-      exteriorAbsorption globalTopology taylorData).globalPowerLaw =
-      taylorData.globalPowerLaw :=
-  rfl
 
 /-- Assemble the paper ladder from a Hermitian positive kernel and the
 Section 8 exterior-absorption witnesses it induces. -/
@@ -453,75 +269,6 @@ noncomputable def paper_ladder_of_hermitianKernelExteriorAbsorption
     (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
     globalTopology
 
-/-- The Hermitian-kernel ladder constructor keeps the induced exterior
-absorption package as its exterior-absorption field. -/
-theorem paper_ladder_of_hermitianKernelExteriorAbsorption_exteriorAbsorption
-    {P : ReproductionProblem}
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K)
-    (channelSelection : ChannelSelection P)
-    (absorber : SectionAbsorber P)
-    (absorber_channel_eq : absorber.channel = channelSelection.channel)
-    (complexDimension boundaryContactDegree : Nat)
-    (boundaryContactDegree_eq_absorber :
-      boundaryContactDegree = absorber.boundaryContactDegree)
-    (contactCompatible :
-      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-        channelSelection.channel absorber absorber_channel_eq
-        complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
-    (rankOneExterior :
-      RankOneExteriorData
-        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-          channelSelection.channel absorber absorber_channel_eq
-          complexDimension boundaryContactDegree
-          boundaryContactDegree_eq_absorber))
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
-      channelSelection absorber absorber_channel_eq complexDimension
-      boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior globalPowerLaw globalTopology).exteriorAbsorption =
-      ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
-        channelSelection.channel absorber absorber_channel_eq
-        complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-        contactCompatible rankOneExterior :=
-  rfl
-
-/-- The Hermitian-kernel ladder constructor retains the supplied global
-power-law package. -/
-theorem paper_ladder_of_hermitianKernelExteriorAbsorption_globalPowerLaw
-    {P : ReproductionProblem}
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K)
-    (channelSelection : ChannelSelection P)
-    (absorber : SectionAbsorber P)
-    (absorber_channel_eq : absorber.channel = channelSelection.channel)
-    (complexDimension boundaryContactDegree : Nat)
-    (boundaryContactDegree_eq_absorber :
-      boundaryContactDegree = absorber.boundaryContactDegree)
-    (contactCompatible :
-      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-        channelSelection.channel absorber absorber_channel_eq
-        complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
-    (rankOneExterior :
-      RankOneExteriorData
-        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-          channelSelection.channel absorber absorber_channel_eq
-          complexDimension boundaryContactDegree
-          boundaryContactDegree_eq_absorber))
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
-      channelSelection absorber absorber_channel_eq complexDimension
-      boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior globalPowerLaw globalTopology).globalPowerLaw =
-      globalPowerLaw :=
-  rfl
-
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and
 the norm-compatible Euclidean closed-form complex-ball power-law package. -/
 noncomputable def paper_ladder_of_exterior_absorption_closedFormEuclideanBall
@@ -536,20 +283,6 @@ noncomputable def paper_ladder_of_exterior_absorption_closedFormEuclideanBall
       closedForm)
     globalTopology
 
-/-- The Section 8 plus closed-form ladder constructor uses the GBR closed-form
-global power-law package as its global power-law field. -/
-theorem paper_ladder_of_exterior_absorption_closedFormEuclideanBall_globalPowerLaw
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    (paper_ladder_of_exterior_absorption_closedFormEuclideanBall hAbs
-      globalTopology closedForm).globalPowerLaw =
-      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm :=
-  rfl
-
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and
 the GBR radial-weight package. -/
 noncomputable def paper_ladder_of_exterior_absorption_globalRadialWeight
@@ -562,18 +295,6 @@ noncomputable def paper_ladder_of_exterior_absorption_globalRadialWeight
     (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
     globalTopology
 
-/-- The Section 8 plus radial-weight ladder constructor uses GBR.1 as its
-global power-law field. -/
-theorem paper_ladder_of_exterior_absorption_globalRadialWeight_globalPowerLaw
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
-    (paper_ladder_of_exterior_absorption_globalRadialWeight hAbs
-      globalTopology globalWeight).globalPowerLaw =
-      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
-  rfl
-
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses
 and the data-carrying GBR.1 radial-weight proof package. -/
 noncomputable def
@@ -585,18 +306,6 @@ noncomputable def
     PaperLadder P :=
   paper_ladder_of_exterior_absorption_hypotheses hAbs
     radialData.globalPowerLaw globalTopology
-
-/-- The Section 8 plus radial-weight proof-data ladder constructor stores the
-GBR.1 power-law package retained by the proof data. -/
-theorem
-    paper_ladder_of_exterior_absorption_radialWeightRigidityProofData_globalPowerLaw
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
-    (paper_ladder_of_exterior_absorption_radialWeightRigidityProofData hAbs
-      globalTopology radialData).globalPowerLaw = radialData.globalPowerLaw :=
-  rfl
 
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and
 the GBR Taylor-path induction package. -/
@@ -611,20 +320,6 @@ noncomputable def paper_ladder_of_exterior_absorption_taylorPathGlobalBergmanRig
     (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
     globalTopology
 
-/-- The Section 8 plus Taylor-path ladder constructor uses GBR.6 as its global
-power-law field. -/
-theorem
-    paper_ladder_of_exterior_absorption_taylorPathGlobalBergmanRigidity_globalPowerLaw
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
-    (paper_ladder_of_exterior_absorption_taylorPathGlobalBergmanRigidity hAbs
-      globalTopology taylorPath).globalPowerLaw =
-      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
-  rfl
-
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses
 and the data-carrying GBR Taylor-path proof package. -/
 noncomputable def
@@ -637,20 +332,6 @@ noncomputable def
     PaperLadder P :=
   paper_ladder_of_exterior_absorption_hypotheses hAbs
     taylorData.globalPowerLaw globalTopology
-
-/-- The Section 8 plus Taylor-path proof-data ladder constructor stores the
-GBR.6 power-law package retained by the proof data. -/
-theorem
-    paper_ladder_of_exterior_absorption_taylorPathRigidityProofData_globalPowerLaw
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
-    (paper_ladder_of_exterior_absorption_taylorPathRigidityProofData hAbs
-      globalTopology taylorData).globalPowerLaw =
-      taylorData.globalPowerLaw :=
-  rfl
 
 /-- Structured output of the paper-level theorem ladder.
 
@@ -2039,59 +1720,6 @@ noncomputable def selection_from_globalRadialWeight
   (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
     globalTopology globalWeight h).canonical
 
-/-- The direct GBR radial-weight final-selection route keeps the global
-power-law package selected by GBR.1. -/
-theorem selection_from_globalRadialWeight_data_globalPowerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
-      globalTopology globalWeight h).globalPowerLaw =
-      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
-  rfl
-
-/-- The direct GBR radial-weight final-selection route keeps the selected
-radial-weight power-law data. -/
-theorem selection_from_globalRadialWeight_data_globalPowerLaw_powerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_globalRadialWeight_data channelSelection exteriorAbsorption
-      globalTopology globalWeight h).globalPowerLaw.powerLaw =
-      globalWeight.radialWeight.powerLaw := by
-  rw [selection_from_globalRadialWeight_data_globalPowerLaw]
-  rfl
-
-/-- The direct GBR radial-weight final-selection route exposes the selected
-power-law kernel equality. -/
-theorem selection_from_globalRadialWeight_data_kernel_eq_powerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.global_radial_weight_rigidity
-        globalWeight).powerLaw.modelKernel :=
-  (GlobalBergmanRigidity.global_radial_weight_rigidity
-    globalWeight).kernel_eq_powerLaw
-
-/-- The direct GBR radial-weight final-selection route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_globalRadialWeight_data_kernel_hermitian
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight) z w
-
 /-- Data-carrying GBR.1 radial-weight proof route to the structured final
 selection data. -/
 noncomputable def selection_from_radialWeightRigidityProofData_data
@@ -2118,55 +1746,6 @@ noncomputable def selection_from_radialWeightRigidityProofData
   (selection_from_radialWeightRigidityProofData_data channelSelection
     exteriorAbsorption globalTopology radialData h).canonical
 
-/-- The data-carrying GBR radial-weight final-selection route keeps the global
-power-law package retained by the GBR proof data. -/
-theorem selection_from_radialWeightRigidityProofData_data_globalPowerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_radialWeightRigidityProofData_data channelSelection
-      exteriorAbsorption globalTopology radialData h).globalPowerLaw =
-      radialData.globalPowerLaw :=
-  rfl
-
-/-- The data-carrying GBR radial-weight final-selection route keeps the
-radial-weight power law as the selected global power-law data. -/
-theorem selection_from_radialWeightRigidityProofData_data_globalPowerLaw_powerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_radialWeightRigidityProofData_data channelSelection
-      exteriorAbsorption globalTopology radialData h).globalPowerLaw.powerLaw =
-      radialData.radialWeight.powerLaw := by
-  rw [selection_from_radialWeightRigidityProofData_data_globalPowerLaw,
-    radialData.globalPowerLaw_powerLaw]
-
-/-- The data-carrying GBR radial-weight final-selection route exposes the
-kernel equality selected by the radial-weight rigidity proof. -/
-theorem selection_from_radialWeightRigidityProofData_data_kernel_eq_powerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = radialData.globalPowerLaw.powerLaw.modelKernel :=
-  radialData.kernel_eq_powerLaw
-
-/-- The data-carrying GBR radial-weight final-selection route exposes
-Hermitian symmetry of the selected reproduction kernel. -/
-theorem selection_from_radialWeightRigidityProofData_data_kernel_hermitian
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  radialData.kernel_hermitian z w
-
 /-- GBR Taylor-path route to the structured final selection data. -/
 noncomputable def selection_from_taylorPathGlobalBergmanRigidity_data
     (channelSelection : ChannelSelection P)
@@ -2192,86 +1771,6 @@ noncomputable def selection_from_taylorPathGlobalBergmanRigidity
     CanonicallyNormalizedCH2 P :=
   (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
     exteriorAbsorption globalTopology taylorPath h).canonical
-
-/-- The direct GBR Taylor-path final-selection route keeps the global
-power-law package selected by GBR.6. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
-      exteriorAbsorption globalTopology taylorPath h).globalPowerLaw =
-      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
-  rfl
-
-/-- The direct GBR Taylor-path final-selection route keeps the Taylor
-base power-law as the selected global power-law data. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw_powerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_taylorPathGlobalBergmanRigidity_data channelSelection
-      exteriorAbsorption globalTopology taylorPath h).globalPowerLaw.powerLaw =
-      taylorPath.expansion.basePowerLaw := by
-  rw [selection_from_taylorPathGlobalBergmanRigidity_data_globalPowerLaw]
-  rfl
-
-/-- The direct GBR Taylor-path final-selection route exposes the kernel
-equality obtained after all Taylor corrections vanish. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_eq_basePowerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorPath.expansion.basePowerLaw.modelKernel :=
-  taylorPath.kernel_eq_basePowerLaw
-
-/-- The direct GBR Taylor-path final-selection route exposes the selected
-global power-law kernel equality. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_eq_powerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity
-        taylorPath).powerLaw.modelKernel :=
-  taylorPath.toGlobalBergmanPowerLaw_kernel_eq_powerLaw
-
-/-- The direct GBR Taylor-path final-selection route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_kernel_hermitian
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath) z w
-
-/-- The direct GBR Taylor-path final-selection route keeps the pointwise
-Taylor-correction vanishing theorem. -/
-theorem selection_from_taylorPathGlobalBergmanRigidity_data_correctionAt_eq_zero
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
-    taylorPath.expansion.correctionAt J = 0 :=
-  taylorPath.correctionAt_eq_zero J
 
 /-- Data-carrying GBR Taylor-path proof route to the structured final
 selection data. -/
@@ -2301,84 +1800,6 @@ noncomputable def selection_from_taylorPathRigidityProofData
   (selection_from_taylorPathRigidityProofData_data channelSelection
     exteriorAbsorption globalTopology taylorData h).canonical
 
-/-- The data-carrying GBR Taylor-path final-selection route keeps the global
-power-law package retained by the GBR proof data. -/
-theorem selection_from_taylorPathRigidityProofData_data_globalPowerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_taylorPathRigidityProofData_data channelSelection
-      exteriorAbsorption globalTopology taylorData h).globalPowerLaw =
-      taylorData.globalPowerLaw :=
-  rfl
-
-/-- The data-carrying GBR Taylor-path final-selection route keeps the Taylor
-base power-law as the selected global power-law data. -/
-theorem selection_from_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_taylorPathRigidityProofData_data channelSelection
-      exteriorAbsorption globalTopology taylorData h).globalPowerLaw.powerLaw =
-      taylorData.inputs.expansion.basePowerLaw := by
-  rw [selection_from_taylorPathRigidityProofData_data_globalPowerLaw,
-    taylorData.globalPowerLaw_powerLaw]
-
-/-- The data-carrying GBR Taylor-path final-selection route exposes the kernel
-equality obtained after all Taylor corrections vanish. -/
-theorem selection_from_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
-  taylorData.kernel_eq_basePowerLaw
-
-/-- The data-carrying GBR Taylor-path final-selection route exposes the
-selected global power-law kernel equality. -/
-theorem selection_from_taylorPathRigidityProofData_data_kernel_eq_powerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorData.globalPowerLaw.powerLaw.modelKernel :=
-  taylorData.globalPowerLaw_kernel_eq_powerLaw
-
-/-- The data-carrying GBR Taylor-path final-selection route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_taylorPathRigidityProofData_data_kernel_hermitian
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    taylorData.globalPowerLaw z w
-
-/-- The data-carrying GBR Taylor-path final-selection route keeps the pointwise
-Taylor-correction vanishing theorem. -/
-theorem selection_from_taylorPathRigidityProofData_data_correctionAt_eq_zero
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
-    taylorData.inputs.expansion.correctionAt J = 0 :=
-  taylorData.correctionAt_eq_zero J
-
 /-- Section 8 exterior-absorption plus GBR radial-weight route to structured
 final selection data. -/
 noncomputable def selection_from_exterior_absorption_globalRadialWeight_data
@@ -2404,60 +1825,6 @@ noncomputable def selection_from_exterior_absorption_globalRadialWeight
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_globalRadialWeight_data hAbs
     globalTopology globalWeight h).canonical
-
-/-- The Section 8 plus direct GBR radial-weight route keeps the global
-power-law package selected by GBR.1. -/
-theorem selection_from_exterior_absorption_globalRadialWeight_data_globalPowerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_globalRadialWeight_data hAbs
-      globalTopology globalWeight h).globalPowerLaw =
-      GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight :=
-  rfl
-
-/-- The Section 8 plus direct GBR radial-weight route keeps the selected
-radial-weight power-law data. -/
-theorem
-    selection_from_exterior_absorption_globalRadialWeight_data_globalPowerLaw_powerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_globalRadialWeight_data hAbs
-      globalTopology globalWeight h).globalPowerLaw.powerLaw =
-      globalWeight.radialWeight.powerLaw := by
-  rw [selection_from_exterior_absorption_globalRadialWeight_data_globalPowerLaw]
-  rfl
-
-/-- The Section 8 plus direct GBR radial-weight route exposes the selected
-power-law kernel equality. -/
-theorem selection_from_exterior_absorption_globalRadialWeight_data_kernel_eq_powerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.global_radial_weight_rigidity
-        globalWeight).powerLaw.modelKernel :=
-  (GlobalBergmanRigidity.global_radial_weight_rigidity
-    globalWeight).kernel_eq_powerLaw
-
-/-- The Section 8 plus direct GBR radial-weight route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_exterior_absorption_globalRadialWeight_data_kernel_hermitian
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight) z w
 
 /-- Section 8 exterior-absorption plus data-carrying GBR.1 radial-weight proof
 route to structured final selection data. -/
@@ -2486,59 +1853,6 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
     globalTopology radialData h).canonical
-
-/-- The Section 8 plus data-carrying GBR radial-weight route keeps the global
-power-law package retained by the GBR proof data. -/
-theorem
-    selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
-      globalTopology radialData h).globalPowerLaw =
-      radialData.globalPowerLaw :=
-  rfl
-
-/-- The Section 8 plus data-carrying GBR radial-weight route keeps the
-radial-weight power law as the selected global power-law data. -/
-theorem
-    selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw_powerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_radialWeightRigidityProofData_data hAbs
-      globalTopology radialData h).globalPowerLaw.powerLaw =
-      radialData.radialWeight.powerLaw := by
-  rw [selection_from_exterior_absorption_radialWeightRigidityProofData_data_globalPowerLaw,
-    radialData.globalPowerLaw_powerLaw]
-
-/-- The Section 8 plus data-carrying GBR radial-weight route exposes the
-kernel equality selected by the radial-weight rigidity proof. -/
-theorem
-    selection_from_exterior_absorption_radialWeightRigidityProofData_data_kernel_eq_powerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = radialData.globalPowerLaw.powerLaw.modelKernel :=
-  radialData.kernel_eq_powerLaw
-
-/-- The Section 8 plus data-carrying GBR radial-weight route exposes
-Hermitian symmetry of the selected reproduction kernel. -/
-theorem
-    selection_from_exterior_absorption_radialWeightRigidityProofData_data_kernel_hermitian
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  radialData.kernel_hermitian z w
 
 /-- Section 8 exterior-absorption plus GBR Taylor-path route to structured
 final selection data. -/
@@ -2570,92 +1884,6 @@ noncomputable def
   (selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data hAbs
     globalTopology taylorPath h).canonical
 
-/-- The Section 8 plus direct GBR Taylor-path route keeps the global power-law
-package selected by GBR.6. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_globalPowerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data hAbs
-      globalTopology taylorPath h).globalPowerLaw =
-      GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath :=
-  rfl
-
-/-- The Section 8 plus direct GBR Taylor-path route keeps the Taylor base
-power-law as the selected global power-law data. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_globalPowerLaw_powerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data hAbs
-      globalTopology taylorPath h).globalPowerLaw.powerLaw =
-      taylorPath.expansion.basePowerLaw := by
-  rw [selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_globalPowerLaw]
-  rfl
-
-/-- The Section 8 plus direct GBR Taylor-path route exposes the kernel
-equality obtained after all Taylor corrections vanish. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_kernel_eq_basePowerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorPath.expansion.basePowerLaw.modelKernel :=
-  taylorPath.kernel_eq_basePowerLaw
-
-/-- The Section 8 plus direct GBR Taylor-path route exposes the selected
-global power-law kernel equality. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_kernel_eq_powerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity
-        taylorPath).powerLaw.modelKernel :=
-  taylorPath.toGlobalBergmanPowerLaw_kernel_eq_powerLaw
-
-/-- The Section 8 plus direct GBR Taylor-path route exposes Hermitian symmetry
-of the selected reproduction kernel. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_kernel_hermitian
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath) z w
-
-/-- The Section 8 plus direct GBR Taylor-path route keeps the pointwise
-Taylor-correction vanishing theorem. -/
-theorem
-    selection_from_exterior_absorption_taylorPathGlobalBergmanRigidity_data_correctionAt_eq_zero
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
-    taylorPath.expansion.correctionAt J = 0 :=
-  taylorPath.correctionAt_eq_zero J
-
 /-- Section 8 exterior-absorption plus data-carrying GBR Taylor-path proof
 route to structured final selection data. -/
 noncomputable def
@@ -2685,90 +1913,6 @@ noncomputable def
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
     globalTopology taylorData h).canonical
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the global
-power-law package retained by the GBR proof data. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
-      globalTopology taylorData h).globalPowerLaw =
-      taylorData.globalPowerLaw :=
-  rfl
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the Taylor
-base power-law as the selected global power-law data. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw_powerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_taylorPathRigidityProofData_data hAbs
-      globalTopology taylorData h).globalPowerLaw.powerLaw =
-      taylorData.inputs.expansion.basePowerLaw := by
-  rw [selection_from_exterior_absorption_taylorPathRigidityProofData_data_globalPowerLaw,
-    taylorData.globalPowerLaw_powerLaw]
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route exposes the kernel
-equality obtained after all Taylor corrections vanish. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_basePowerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorData.inputs.expansion.basePowerLaw.modelKernel :=
-  taylorData.kernel_eq_basePowerLaw
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route exposes the
-selected global power-law kernel equality. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_eq_powerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel = taylorData.globalPowerLaw.powerLaw.modelKernel :=
-  taylorData.globalPowerLaw_kernel_eq_powerLaw
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_kernel_hermitian
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    taylorData.globalPowerLaw z w
-
-/-- The Section 8 plus data-carrying GBR Taylor-path route keeps the pointwise
-Taylor-correction vanishing theorem. -/
-theorem
-    selection_from_exterior_absorption_taylorPathRigidityProofData_data_correctionAt_eq_zero
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
-    (_h : SelectionHypotheses.{u, v} P) (J : Nat) :
-    taylorData.inputs.expansion.correctionAt J = 0 :=
-  taylorData.correctionAt_eq_zero J
 
 /-- Hermitian-kernel Section 8 route to the structured final selection data. -/
 noncomputable def selection_from_hermitianKernelExteriorAbsorption_data
@@ -2900,66 +2044,6 @@ noncomputable def selection_from_closedFormEuclideanBall
     CanonicallyNormalizedCH2 P :=
   (selection_from_closedFormEuclideanBall_data channelSelection
     exteriorAbsorption globalTopology closedForm h).canonical
-
-/-- The closed-form Euclidean-ball final-selection route keeps the GBR global
-power-law package imported from the closed-form kernel. -/
-theorem selection_from_closedFormEuclideanBall_data_globalPowerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_closedFormEuclideanBall_data channelSelection
-      exteriorAbsorption globalTopology closedForm h).globalPowerLaw =
-      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm :=
-  rfl
-
-/-- The closed-form Euclidean-ball final-selection route keeps the closed-form
-power-law data selected by GBR. -/
-theorem selection_from_closedFormEuclideanBall_data_globalPowerLaw_powerLaw
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_closedFormEuclideanBall_data channelSelection
-      exteriorAbsorption globalTopology closedForm h).globalPowerLaw.powerLaw =
-      GlobalBergmanRigidity.BergmanPowerLawData.ofClosedFormEuclideanBall
-        closedForm := by
-  rw [selection_from_closedFormEuclideanBall_data_globalPowerLaw]
-  rfl
-
-/-- The closed-form Euclidean-ball final-selection route exposes the selected
-global power-law kernel equality. -/
-theorem selection_from_closedFormEuclideanBall_data_kernel_eq_powerLaw
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm).powerLaw.modelKernel :=
-  (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-    closedForm).kernel_eq_powerLaw
-
-/-- The closed-form Euclidean-ball final-selection route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_closedFormEuclideanBall_data_kernel_hermitian
-    (_channelSelection : ChannelSelection P)
-    (_exteriorAbsorption : ExteriorAbsorptionData P)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm) z w
 
 /-- The closed-form Euclidean-ball final-selection route retains nonvanishing
 of the kernel diagonal. -/
@@ -3316,67 +2400,6 @@ noncomputable def selection_from_exterior_absorption_closedFormEuclideanBall
     CanonicallyNormalizedCH2 P :=
   (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
     globalTopology closedForm h).canonical
-
-/-- The Section 8 exterior-absorption plus closed-form route keeps the GBR
-global power-law package imported from the closed-form kernel. -/
-theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
-      globalTopology closedForm h).globalPowerLaw =
-      GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm :=
-  rfl
-
-/-- The Section 8 exterior-absorption plus closed-form route keeps the
-closed-form power-law data selected by GBR. -/
-theorem
-    selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw_powerLaw
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_exterior_absorption_closedFormEuclideanBall_data hAbs
-      globalTopology closedForm h).globalPowerLaw.powerLaw =
-      GlobalBergmanRigidity.BergmanPowerLawData.ofClosedFormEuclideanBall
-        closedForm := by
-  rw [selection_from_exterior_absorption_closedFormEuclideanBall_data_globalPowerLaw]
-  rfl
-
-/-- The Section 8 exterior-absorption plus closed-form route exposes the
-selected global power-law kernel equality. -/
-theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_eq_powerLaw
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (_h : SelectionHypotheses.{u, v} P) :
-    P.Kernel =
-      (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-        closedForm).powerLaw.modelKernel :=
-  (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-    closedForm).kernel_eq_powerLaw
-
-/-- The Section 8 exterior-absorption plus closed-form route exposes Hermitian
-symmetry of the selected reproduction kernel. -/
-theorem selection_from_exterior_absorption_closedFormEuclideanBall_data_kernel_hermitian
-    {A : SectionAbsorptionForm P}
-    (_hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (_globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (_h : SelectionHypotheses.{u, v} P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm) z w
 
 /-- The Section 8 exterior-absorption plus closed-form route retains
 nonvanishing of the kernel diagonal. -/
