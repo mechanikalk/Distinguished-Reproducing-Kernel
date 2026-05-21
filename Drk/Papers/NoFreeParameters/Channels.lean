@@ -125,21 +125,6 @@ noncomputable def ofBergmanKernel :
   boundaryContactDegree := boundaryContactDegree
   boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
 
-@[simp]
-theorem ofBergmanKernel_geometry :
-    (ofBergmanKernel K hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber).geometry =
-      ReproductionGeometry.ofBergmanKernel K hK :=
-  rfl
-
-@[simp]
-theorem ofBergmanKernel_channel :
-    (ofBergmanKernel K hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber).channel = channel :=
-  rfl
-
 /-- The section-absorption form built from a Bergman kernel exposes the
 log-diagonal potential formula through its geometry field. -/
 theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
@@ -177,14 +162,6 @@ noncomputable def ofHermitianKernel :
   complexDimension := complexDimension
   boundaryContactDegree := boundaryContactDegree
   boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
-
-@[simp]
-theorem ofHermitianKernel_geometry :
-    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber).geometry =
-      ReproductionGeometry.ofHermitianKernel K hdiag hK :=
-  rfl
 
 /-- The section-absorption form built from a Hermitian positive kernel exposes
 the log-diagonal potential formula through its geometry field. -/
@@ -300,15 +277,6 @@ def ofSectionAbsorptionForm
   contactCompatible := contactCompatible
   rankOneExterior := rankOneExterior
 
-@[simp]
-theorem ofSectionAbsorptionForm_form
-    (form : SectionAbsorptionForm P)
-    (contactCompatible : form.BoundaryContactCompatible)
-    (rankOneExterior : RankOneExteriorData form) :
-    (ofSectionAbsorptionForm form contactCompatible rankOneExterior).form =
-      form :=
-  rfl
-
 section BergmanKernelConstructor
 
 variable (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
@@ -337,16 +305,6 @@ noncomputable def ofBergmanKernel :
       absorber_channel_eq complexDimension boundaryContactDegree
       boundaryContactDegree_eq_absorber)
     contactCompatible rankOneExterior
-
-@[simp]
-theorem ofBergmanKernel_form :
-    (ofBergmanKernel K hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior).form =
-      SectionAbsorptionForm.ofBergmanKernel K hK channel absorber
-        absorber_channel_eq complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber :=
-  rfl
 
 /-- Exterior-absorption data assembled from a Bergman kernel retains the
 log-diagonal potential formula through its section-absorption form. -/
@@ -392,16 +350,6 @@ noncomputable def ofHermitianKernel :
       absorber_channel_eq complexDimension boundaryContactDegree
       boundaryContactDegree_eq_absorber)
     contactCompatible rankOneExterior
-
-@[simp]
-theorem ofHermitianKernel_form :
-    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior).form =
-      SectionAbsorptionForm.ofHermitianKernel K hdiag hK channel absorber
-        absorber_channel_eq complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber :=
-  rfl
 
 /-- Exterior-absorption data assembled from a Hermitian positive kernel retains
 the log-diagonal potential formula through its section-absorption form. -/
