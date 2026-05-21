@@ -14,19 +14,7 @@ namespace NoFreeParameters
 
 /-- The arithmetic content used by the dimension-forcing theorem. -/
 theorem nat_eq_two_of_sub_one_eq_one {n : Nat} (h : n - 1 = 1) : n = 2 := by
-  cases n with
-  | zero =>
-      simp at h
-  | succ n =>
-      cases n with
-      | zero =>
-          simp at h
-      | succ n =>
-          cases n with
-          | zero =>
-              rfl
-          | succ n =>
-              simp at h
+  omega
 
 /-- Abstract output of the single-channel exterior absorption theorem.
 

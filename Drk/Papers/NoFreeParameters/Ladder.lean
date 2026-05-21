@@ -668,7 +668,7 @@ form `T_K(Σ) = (K, Σ')`. -/
 theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState :
     D.exactClosedState.stateClosure D.exactClosedState.inputState =
       (P.Kernel, D.exactClosedState.closedState) :=
-  D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState
+  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
 
 /-- The selected exact closed-state witness has primitive state-transform
 output `(K, Σ')` and strict maintained-kernel containment. -/
@@ -676,25 +676,25 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kerne
     D.exactClosedState.stateClosure D.exactClosedState.inputState =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
+  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
 theorem exactClosedState_closureOutput_eq_kernel_closedState :
     D.exactClosedState.closureOutput =
       (P.Kernel, D.exactClosedState.closedState) :=
-  D.unified.exactClosedState_closureOutput_eq_kernel_closedState
+  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
 
 /-- The selected exact closed-state witness keeps the maintained kernel as a
 proper substate of the closed state. -/
 theorem exactClosedState_kernelSubstate_ssubset_closedState :
     D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.exactClosedState_kernelSubstate_ssubset_closedState
+  D.unified.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
 
 /-- The selected exact closed-state witness does not identify the maintained
 kernel with the whole closed state. -/
 theorem exactClosedState_kernelSubstate_ne_closedState :
     D.exactClosedState.kernelSubstate ≠ D.exactClosedState.closedState :=
-  D.unified.exactClosedState_kernelSubstate_ne_closedState
+  D.unified.nonProjectiveExact.data_kernelSubstate_ne_closedState
 
 /-- The selected exact closed-state witness contains content outside the
 maintained-kernel substate. -/
@@ -702,7 +702,7 @@ theorem exactClosedState_has_extra_state :
     ∃ x : D.exactClosedState.State,
       x ∈ D.exactClosedState.closedState ∧
         x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.exactClosedState_has_extra_state
+  D.unified.nonProjectiveExact.data_has_extra_state
 
 /-- The selected exact closed-state witness has primitive state-transform
 output `(K, Σ')` and a concrete extra closed-state element. -/
@@ -712,7 +712,7 @@ theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_e
       ∃ x : D.exactClosedState.State,
         x ∈ D.exactClosedState.closedState ∧
           x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
+  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
 
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and strict maintained-kernel containment. -/
@@ -720,7 +720,7 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSub
     D.exactClosedState.closureOutput =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and a concrete extra closed-state element. -/
@@ -730,7 +730,7 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
       ∃ x : D.exactClosedState.State,
         x ∈ D.exactClosedState.closedState ∧
           x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state
+  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
 
 /-- The ladder output retains the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/
@@ -746,7 +746,7 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate :
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         S.kernelSubstate ⊂ S.closedState :=
-  D.unified.stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
+  D.unified.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_kernel_properSubstate
 
 /-- The ladder output retains the full exact-closure pair output `(K, Σ')`. -/
 theorem closureOutput_eq_kernel_closedState :
@@ -797,7 +797,7 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraSta
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  D.unified.stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraState
+  D.unified.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_closedState_has_extra_state
 
 /-- The ladder output keeps the exact pair output and a concrete extra
 closed-state witness on the same closed state. -/
@@ -1429,19 +1429,18 @@ This is now a genuine composition proof: every nontrivial paper step is an
 explicit field of `PaperLadder`, and the dimension-forcing arithmetic theorem is
 used in the middle of the chain.
 -/
-noncomputable def selection_from_ladder_data
-    (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
+noncomputable def selection_from_ladder_data_core
+    (L : PaperLadder P)
+    (hUnifiedData : UnifiedExactNormalizationData.{u, v} P)
+    (hHyperbolic : HyperbolicBergmanClass.{u, v} P) :
     SelectionFromLadderData.{u, v} P := by
-  let hUnifiedData : UnifiedExactNormalizationData.{u, v} P :=
-    unified_exact_normalization_data h.nonProjectiveExact h.scalarOnly
-      L.channelSelection
   let hSingle := reproduction_channel_uniqueness hUnifiedData.channelUnique
   let hAbs := single_channel_exterior_absorption_from_data.{u, v}
-    L.exteriorAbsorption hSingle h.hyperbolicBergman
+    L.exteriorAbsorption hSingle hHyperbolic
   let hDim2 := hAbs.complexDimension_eq_two
   let hCurv := curvature_normalization_of_global_powerLaw
     L.globalPowerLaw hAbs.complexDimension hDim2
-  let hGlobal := global_ch2_identification.{u, v} hCurv h.hyperbolicBergman
+  let hGlobal := global_ch2_identification.{u, v} hCurv hHyperbolic
     L.globalTopology L.exteriorAbsorption.form.geometry
   exact
     { unified := hUnifiedData
@@ -1459,6 +1458,20 @@ noncomputable def selection_from_ladder_data
       globalIdentification_curvature_eq := rfl
       globalIdentification_geometry_eq := rfl
       canonical_globalIdentification_eq := rfl }
+
+/-- The current top-level selection theorem.
+
+This is now a genuine composition proof: every nontrivial paper step is an
+explicit field of `PaperLadder`, and the dimension-forcing arithmetic theorem is
+used in the middle of the chain.
+-/
+noncomputable def selection_from_ladder_data
+    (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_core L
+    (unified_exact_normalization_data h.nonProjectiveExact h.scalarOnly
+      L.channelSelection)
+    h.hyperbolicBergman
 
 /-- The paper-facing final theorem, projected from the structured ladder output. -/
 noncomputable def selection_from_ladder
@@ -1477,34 +1490,10 @@ theorem selection_from_ladder_data_globalPowerLaw
 data. -/
 noncomputable def selection_from_ladder_data_of_hypothesesData
     (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    SelectionFromLadderData.{u, v} P := by
-  let hUnifiedData : UnifiedExactNormalizationData.{u, v} P :=
-    h.toUnifiedExactNormalizationData L.channelSelection
-  let hSingle := reproduction_channel_uniqueness hUnifiedData.channelUnique
-  let hAbs := single_channel_exterior_absorption_from_data.{u, v}
-    L.exteriorAbsorption hSingle h.hyperbolicData.toHyperbolicBergmanClass
-  let hDim2 := hAbs.complexDimension_eq_two
-  let hCurv := curvature_normalization_of_global_powerLaw
-    L.globalPowerLaw hAbs.complexDimension hDim2
-  let hGlobal := global_ch2_identification.{u, v} hCurv
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_core L
+    (h.toUnifiedExactNormalizationData L.channelSelection)
     h.hyperbolicData.toHyperbolicBergmanClass
-    L.globalTopology L.exteriorAbsorption.form.geometry
-  exact
-    { unified := hUnifiedData
-      geometry := L.exteriorAbsorption.form.geometry
-      singleChannel := hSingle
-      exteriorAbsorptionData := L.exteriorAbsorption
-      geometry_eq_exteriorAbsorptionData_form := rfl
-      exteriorAbsorption := hAbs
-      exteriorAbsorption_eq_data_projection := rfl
-      dimension_eq_two := hDim2
-      curvature := hCurv
-      globalIdentification := hGlobal
-      canonical := canonical_ch2_normalization hGlobal
-      curvature_complexDimension_eq := rfl
-      globalIdentification_curvature_eq := rfl
-      globalIdentification_geometry_eq := rfl
-      canonical_globalIdentification_eq := rfl }
 
 /-- The data-preserving final-selection route builds unified normalization
 directly from concrete selection-hypothesis data and the ladder channel. -/
