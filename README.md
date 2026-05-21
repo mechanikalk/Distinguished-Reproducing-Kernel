@@ -1,40 +1,101 @@
-# No Free Parameters
+# Distinguished Reproducing Kernel
 
 Karl J. Kreder III, "No Free Parameters -- The Fixed Point Law: The
 Distinguished Reproducing Kernel and the Unique Selection of CH^2",
-April 26, 2026.
+May 2026.
 
-## Repository
+## Overview
 
-This is the active FPL formalization workspace at
-`/Users/socrates/projects/physics/fpl`.  It collects the paper source,
-companion-paper claim tables, upstream-candidate primitives, and Lean files
-for the proof ladder toward the fixed point law.
+A reproducing kernel usually starts as structure on a Hilbert space of
+functions.  The Distinguished Reproducing Kernel reverses that order.  It asks
+for a kernel \(K\) whose diagonal generates a geometry, whose geometry defines
+the natural function space, and whose induced function space has \(K\) as its
+own reproducing kernel.
 
-## Contents
+In other words, the kernel is not placed on a previously chosen geometry.  The
+kernel must reproduce itself under the geometry it generates:
 
-- `papers/` - paper-first workspaces.  Each paper has `pdf/`, `tex/`,
-  `claims.md`, and `lean.md` where applicable.
-- `papers/no-free-parameters/tex/no-free-parameters.tex` - unified manuscript
-  source.
+```text
+kernel K -> induced geometry g_K -> induced function space H_K(Sigma)
+         -> reproducing kernel of H_K(Sigma) is K again
+```
+
+The central thesis is uniqueness.  Among the kernels that survive the analytic
+and geometric consistency tests, exactly one kernel can reproduce itself in
+this way.  That kernel is the Distinguished Reproducing Kernel (DRK).
+
+## From DRK to the Fixed Point Law
+
+The Fixed Point Law is the selection principle produced by the DRK condition.
+It says that self-reproduction leaves no independent continuous normalization
+freedom.  If a scalar, radial, boundary-contact, kernel-scale, or curvature
+normalization could be chosen independently, then the kernel would not close
+back onto itself as the reproducing kernel of its own induced geometry.
+
+The FPL manuscript tracks this collapse through four layers:
+
+1. Scalar obstruction: an uncancelled scalar residue is detected as a failed
+   projective branch.
+2. Boundary contact rigidity: the boundary/contact residue must be standard
+   and cannot carry non-radial angular deformation data.
+3. Global Bergman rigidity: the surviving invariant kernel is forced into the
+   Bergman power-law class.
+4. Exterior absorption: the remaining contact degree is absorbed through a
+   single selected reproduction channel, forcing complex dimension \(2\).
+
+The resulting branch is the canonically normalized complex hyperbolic plane
+\(\mathbf{CH}^2\), hence real dimension four.
+
+## Exact Closure
+
+The formal closure datum used in the FPL proof keeps two pieces visible:
+
+```text
+T_K(Sigma) = (K, Sigma'), with K strictly contained in Sigma'
+```
+
+The maintained kernel \(K\) is preserved inside the closed state
+\(\Sigma'\), but it does not exhaust that state.  This distinction prevents
+the proof from collapsing the whole closed state into the kernel while still
+recording the kernel-level fixed point selected by the DRK condition.
+
+In Lean, this state-level primitive is represented by `ExactClosedState` in
+`Drk/Papers/Common/Reproduction.lean`.
+
+## Repository Layout
+
+This repository is the active DRK/FPL formalization workspace.  It collects the
+paper sources, generated PDFs, claim tables, Lean maps, upstream-candidate
+geometry primitives, and Lean files for the proof ladder.
+
+- `papers/no-free-parameters/tex/no-free-parameters.tex` - source for the
+  standalone FPL manuscript.
 - `papers/no-free-parameters/pdf/no-free-parameters-unified.pdf` - generated
-  unified manuscript PDF.
-- `papers/u2-stabilizer-selection/` - working-paper source, PDF, claim table,
-  and Lean map for the `CH^2 -> U(2)` compact local stabilizer result.
-- `papers/finite-boundary-load-cosmological-rebranching/` - downstream
-  cosmology paper workspace for finite `S^3` boundary/contact load and
-  metric-branch release.
-- `papers/manyverse-reorigin-covering/` - downstream cosmology paper workspace
-  for persistent reorigin nodes and radiation/contact covering.
-- `papers/inflation-s3-gate/` - downstream cosmology paper workspace for the
-  pre-radiative `S^3` gate and radiation-exclusion mechanism.
-- `docs/companion-papers.md` - index of companion sources and likely
-  formalization targets.
-- `docs/reference-set.md` - full local paper reference manifest for the
+  manuscript PDF.
+- `papers/` - paper-first workspaces.  Each active paper has `pdf/`, `tex/`,
+  `claims.md`, and `lean.md` where applicable.
+- `Drk/` and `Drk.lean` - Lean source files.
+- `Drk/Upstream/` - reusable primitives for Hermitian kernels, Bergman
+  kernels, Kahler potentials, the complex ball, and related infrastructure.
+- `docs/companion-papers.md` - index of FPL companion and downstream sources.
+- `docs/reference-set.md` - local paper reference manifest for the broader
   `~/projects/physics` corpus.
 - `docs/roadmap.md` - formalization roadmap.
-- `Drk/` and `Drk.lean` - Lean source files.
 - `lakefile.lean` and `lean-toolchain` - Lean package configuration.
+
+## Active Paper Tracks
+
+- `papers/no-free-parameters/` - the main FPL/DRK selection manuscript.
+- `papers/u2-stabilizer-selection/` - compact local stabilizer consequence of
+  the selected `CH^2` branch.
+- `papers/finite-boundary-load-cosmological-rebranching/` - finite `S^3`
+  boundary/contact load and metric-branch release.
+- `papers/manyverse-reorigin-covering/` - persistent reorigin nodes and
+  radiation/contact covering.
+- `papers/inflation-s3-gate/` - the pre-radiative `S^3` gate and
+  radiation-exclusion mechanism.
+- `papers/thermodynamics/` and `papers/thermodynamics-across-scales/` -
+  thermodynamic identities and scale-transfer targets.
 
 ## Lean Namespace
 
@@ -42,22 +103,13 @@ for the proof ladder toward the fixed point law.
 Drk.NoFreeParameters
 ```
 
-## Current Primitive
-
-The FPL exact-closure primitive is formalized as a state-level transform
-
-```text
-T_K(Sigma) = (K, Sigma'), with K strictly contained in Sigma'
-```
-
-rather than as an identification of the maintained kernel with the whole
-closed state.  The Lean carrier is `ExactClosedState` in
-`Drk/Papers/Common/Reproduction.lean`, and the FPL claim table tracks the
-threaded exports in `papers/no-free-parameters/claims.md`.
+The FPL claim table is tracked in `papers/no-free-parameters/claims.md`.
+Thermodynamic downstream primitives are currently exposed through
+`Drk.Papers.Thermodynamics`.
 
 ## Build
 
-This paper package uses Lean `v4.29.1` and Lake-managed mathlib.
+This package uses Lean `v4.29.1` and Lake-managed mathlib.
 
 ```sh
 cd /Users/socrates/projects/physics/fpl
