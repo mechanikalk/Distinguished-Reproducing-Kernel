@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+
+\title{\textbf{Inflation from the Distinguished Reproducing Kernel:}\\
+The $S^3$-Only Gate and Radiation-Exclusion Reorigin}
+\author{Karl J. Kreder III}
+\date{May 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Taking as upstream input the Distinguished Reproducing Kernel fixed-point law
+\[
+T_K(\Sigma)=K,
+\]
+together with the exact-closure interpretation that terminal zero-response states are inadmissible, this note develops an inflation theorem spine for the reorigin cosmology. The central proposal is that inflation is not primarily introduced as a scalar-field episode on an already ordinary radiation-filled spacetime. Rather, inflation is the $S^3$-only gate through which a persistent closure node re-instantiates a new metric branch. During this gate, radiation is not yet an admissible internal branch degree of freedom. External radiation/contact support from neighboring branches may contribute to the boundary load required for reorigin, but it is normalized through the $S^3$ contact channel and is not inherited as ordinary photons.
+
+The note separates formal closure statements from physical interpretation. We define a pre-radiative $S^3$ gate, a radiation-exclusion condition, and a branch-release map. The finite gate load is
+\[
+E_\partial(R_c)=2\pi^2\tau_KR_c^3.
+\]
+Inflation is then interpreted as the isolation and normalization interval between external overlap support and internal branch radiation. This explains why an early phase in which only $S^3$ closure is allowed is structurally important: it prevents neighboring radiation bubbles from contaminating the newborn branch while still allowing them to prevent nothingness and help trigger reorigin.
+
+The downstream observational conjecture is that the gate erases high-information external radiation data while potentially preserving only low angular modes as boundary-load anisotropy. Those modes may seed part of the primordial perturbation field and therefore enter low-multipole CMB residuals. The paper is a theorem-spine draft: its main outputs are the $S^3$-gate definition, radiation-exclusion postulate, clean-branch release corollary, and CMB boundary-imprint conjecture.
+\end{abstract}
+
+\section{Logical order and theorem spine}
+
+The logical order is:
+\begin{enumerate}[label=(\roman*)]
+    \item The primitive law is exact kernel self-reproduction,
+    \[
+    T_K(\Sigma)=K.
+    \]
+    \item Geometry, normalized overlap, contrast, and radial/contact normalization are inherited from the upstream DRK framework.
+    \item The Big-Bang/reorigin manuscript imports the finite $S^3$ boundary-load functional
+    \[
+    E_\partial(R_c)=2\pi^2\tau_KR_c^3.
+    \]
+    \item The Manyverse manuscript imports persistent reorigin nodes, radiation-overlap covering, and the no-nothingness condition.
+    \item The present note asks why a pre-radiative inflation-like phase is required if neighboring radiation bubbles already overlap the reorigin node.
+\end{enumerate}
+
+The answer developed here is that inflation is the $S^3$-only gate: a branch-isolating reset phase in which external radiation/contact support is converted into boundary/contact load rather than admitted as internal radiation.
+
+\subsection{Position in the cosmology sequence}
+
+This manuscript is the third paper in the cosmology block. The boundary-load paper supplies the finite $S^3$ load functional and branch radius-selection law. The Manyverse paper supplies persistent reorigin nodes and finite-multiplicity radiation/contact covering. The present paper explains why those ingredients require a pre-radiative gate: neighboring support may prevent unsupported reorigin, but a clean branch requires an isolation phase before internal radiation is admitted.
+
+\begin{remark}
+This manuscript does not attempt to reproduce the detailed phenomenology of slow-roll inflation. It isolates the closure-theoretic role of an inflation-like phase in the DRK reorigin model.
+\end{remark}
+
+\section{Reorigin nodes and external radiation support}
+
+\begin{definition}[Persistent reorigin node]
+A persistent reorigin node is a closure locus $x_i$ at which successive metric branches are emitted:
+\[
+\operatorname{origin}(\calB_i^{(k)})=x_i
+\]
+for every branch generation $k$.
+\end{definition}
+
+\begin{definition}[External radiation/contact environment]
+Let $x_i$ be a reorigin node. Its external radiation/contact environment is the nonnegative support field
+\[
+C_{\mathrm{ext},i}(x_i,t):=\sum_{j\neq i,k}C_{\gamma,j}^{(k)}(x_i,t),
+\]
+where $C_{\gamma,j}^{(k)}$ is the radiation/contact support contributed by neighboring branches.
+\end{definition}
+
+\begin{definition}[No-nothingness support condition]
+At reorigin, the node $x_i$ satisfies no-nothingness support if
+\[
+C_{\mathrm{old},i}(x_i,t)+C_{\mathrm{ext},i}(x_i,t)>0,
+\]
+where $C_{\mathrm{old},i}$ is the residual support of the old branch emitted from $x_i$.
+\end{definition}
+
+\begin{proposition}[External support is necessary but not sufficient]
+External radiation/contact overlap may prevent a reorigin node from becoming unsupported, but by itself it does not define a clean newborn branch.
+\end{proposition}
+
+\begin{proof}
+The no-nothingness support condition only asserts nonzero closure support at the node. It does not determine which data are internal to the new branch. If external radiation were admitted directly as internal radiation, the newborn branch would inherit uncontrolled neighboring-branch photon data. Therefore an additional normalization/isolation step is required.
+\end{proof}
+
+\section{The \texorpdfstring{$S^3$}{S3}-only gate}
+
+\begin{definition}[$S^3$-only gate]
+An $S^3$-only gate is a pre-radiative closure phase at a persistent reorigin node in which the admissible branch geometry is only the saturated contact geometry
+\[
+\partial_K\calB\cong S^3_{R_c},
+\]
+and internal radiation is not yet an admissible branch degree of freedom.
+\end{definition}
+
+\begin{definition}[Gate load]
+The finite load of the $S^3$ gate is
+\[
+E_\partial(R_c)=\tau_K\Vol(S^3_{R_c})=2\pi^2\tau_KR_c^3.
+\]
+If the boundary-load limit is Planck normalized, then
+\[
+\tau_K=\tau_P=\frac{c^7}{\hbar G^2}.
+\]
+\end{definition}
+
+\begin{postulate}[Radiation-exclusion postulate]
+During the $S^3$-only gate, external radiation/contact support may contribute to gate saturation but cannot enter the newborn branch as ordinary internal radiation. Symbolically,
+\[
+\gamma_{\mathrm{ext}}\mapsto E_\partial,
+\qquad
+\gamma_{\mathrm{ext}}\nrightarrow \gamma_{\mathrm{new}}.
+\]
+\end{postulate}
+
+\begin{theorem}[Clean-branch isolation]
+Assume the radiation-exclusion postulate. Then a newborn branch can receive closure support from neighboring radiation/contact fields without inheriting those fields as internal photon data.
+\end{theorem}
+
+\begin{proof}
+By hypothesis, the only admissible pre-release channel is the $S^3$ contact geometry. External support contributes to the scalar/contact gate load, not to internal branch radiation. Since internal radiation is not present until after release from the gate, external photon data have no direct internal representation during the reset. Thus support and contamination are separated.
+\end{proof}
+
+\begin{corollary}[Inflation as closure isolation]
+In the DRK reorigin model, inflation is the branch-isolation interval required to convert external overlap support into canonical $S^3$ boundary load before ordinary radiation appears internally.
+\end{corollary}
+
+\section{From gate to metric branch}
+
+\begin{definition}[Branch-release map]
+A branch-release map is an interpretive map
+\[
+\mathcal{R}_{\mathrm{gate}}: (S^3_{R_c},E_\partial)\longrightarrow (\calB,g_{\calB},\rho_\gamma,\rho_M),
+\]
+which sends the saturated $S^3$ gate into a metric-resolved branch with internal radiation and, during an early phase, matter or massive/timelike closure carriers.
+\end{definition}
+
+\begin{postulate}[Metric-release interpretation]
+The internal Big-Bang-like state of a branch is the metric release of the saturated $S^3$ gate. Radiation and matter inside the branch are produced by release of gate load, not by direct import of neighboring branch photons.
+\end{postulate}
+
+\begin{proposition}[Pre-radiative necessity]
+If external radiation/contact overlap is allowed to support reorigin but direct photon inheritance is forbidden, then the reorigin process must contain a pre-radiative phase.
+\end{proposition}
+
+\begin{proof}
+Support from neighboring branches must be admitted in some form to avoid zero support at the node. Direct photon inheritance is forbidden. Therefore the support must pass through a non-radiative admissible channel. By definition, the $S^3$-only gate supplies such a channel. Hence a pre-radiative phase is required.
+\end{proof}
+
+\section{Cycle efficiency and inflation}
+
+The boundary-load manuscript uses $\eta$ as a branch-projection parameter for a single resolved metric branch. The present manuscript uses $\eta_{\mathrm{gate}}$ for the complete gate ledger of a recurrence event. These are related but not identical quantities: a partial observed sector may have $\eta<1$ even when the full gate ledger is closed.
+
+For a single branch projection one may write
+\[
+E_{\mathrm{branch}}=\eta E_\partial.
+\]
+For an infinite sequence of reorigin events this cannot be a persistent leakage fraction.
+
+\begin{definition}[Inflationary gate efficiency]
+The gate efficiency of a complete reorigin event is
+\[
+\eta_{\mathrm{gate}}:=\frac{E_{\mathrm{accounted}}}{E_\partial},
+\]
+where $E_{\mathrm{accounted}}$ includes all branch-resolved, boundary, horizon, and exactly recycled contact contributions.
+\end{definition}
+
+\begin{theorem}[Unit gate efficiency for stationary recurrence]
+In an infinite stationary reorigin rhythm with no external sink, exact bounded closure requires
+\[
+\eta_{\mathrm{gate}}=1
+\]
+for the full gate ledger.
+\end{theorem}
+
+\begin{proof}
+If $\eta_{\mathrm{gate}}<1$ in each stationary cycle, then each cycle leaves residual load
+\[
+(1-\eta_{\mathrm{gate}})E_\partial>0.
+\]
+Over infinitely many cycles, this residual accumulates without bound unless an external sink is introduced. An external sink is not part of exact closure. Therefore bounded stationary recurrence forces $\eta_{\mathrm{gate}}=1$.
+\end{proof}
+
+\begin{remark}
+Observed fractions may still be less than one when only baryons, total matter, or another partial sector is counted. Unit efficiency applies to the complete closure ledger, not to a partial observational inventory.
+\end{remark}
+
+\section{Boundary-load anisotropy and primordial perturbations}
+
+\begin{definition}[External overlap anisotropy]
+The angular structure of the external support field at the gate is represented by
+\[
+\calA_i(\Omega,t)=\left|\sum_{j\neq i}a_j(t)e^{i\phi_j(t)}K_{ij}(\Omega,t)\right|^2.
+\]
+The non-isotropic part of the resulting gate load is
+\[
+\delta E_{\partial,i}(\Omega)=E_{\partial,i}(\Omega)-\langle E_{\partial,i}\rangle.
+\]
+\end{definition}
+
+\begin{postulate}[Low-mode gate memory]
+The $S^3$ gate erases detailed high-information external radiation data but may preserve a finite number of low angular modes of $\delta E_{\partial,i}$.
+\end{postulate}
+
+\begin{conjecture}[Inflationary CMB-imprint conjecture]
+If low-mode gate memory is transferred into the primordial curvature perturbation, then
+\[
+\zeta_{\ell m}=\mathcal{T}_{\ell}b_{\ell m}+\epsilon_{\ell m}
+\]
+for low $\ell$, where $b_{\ell m}$ are the low-mode coefficients of $\delta E_{\partial}$, $\mathcal{T}_\ell$ is the gate-to-curvature transfer, and $\epsilon_{\ell m}$ represents ordinary internal perturbations. The corresponding CMB coefficients satisfy
+\[
+a_{\ell m}^{T,E}=\mathcal{G}_{\ell}^{T,E}\zeta_{\ell m}+n_{\ell m}^{T,E}.
+\]
+Thus any Manyverse imprint should appear as a large-angle residual, not as direct observation of other-branch light.
+\end{conjecture}
+
+\section{Lean formalization targets}
+
+The first Lean pass should model the gate as a structural interface:
+\begin{enumerate}[label=(\arabic*)]
+    \item define external support, gate load, and internal radiation as separate data types or sectors;
+    \item state radiation exclusion as a factorization or non-inheritance property: external support maps to boundary/contact load but not directly to internal photon data;
+    \item prove clean-branch isolation from the radiation-exclusion assumption;
+    \item prove pre-radiative necessity from the conjunction of external support admission and direct photon-inheritance exclusion;
+    \item formalize full gate-ledger efficiency separately from branch-projection efficiency.
+\end{enumerate}
+
+Slow-roll dynamics, CMB transfer functions, and phenomenological residual tests should remain outside the first Lean core.
+
+\section{Summary of theorem targets}
+
+The theorem spine developed here is:
+\begin{enumerate}[label=(\arabic*)]
+    \item Neighboring radiation/contact fields may support a reorigin node but cannot by themselves define a clean newborn branch.
+    \item A clean reorigin event requires an $S^3$-only gate in which internal radiation is not yet admissible.
+    \item The gate converts external support into boundary/contact load rather than importing external photons.
+    \item Inflation is interpreted as this branch-isolation and normalization interval.
+    \item For infinite stationary recurrence, the full gate ledger must have unit efficiency.
+    \item Low angular modes of the external overlap field may survive the gate as boundary-load anisotropy and seed low-multipole CMB residuals.
+\end{enumerate}
+
+\section{Conclusion}
+
+In the DRK reorigin model, inflation is not merely an early fast-expansion epoch added to ordinary cosmology. It is the $S^3$-only reset gate that makes clean re-instantiation possible in a Manyverse filled with overlapping radiation/contact support. Neighboring radiation bubbles prevent nothingness and may help trigger reorigin, but the gate prevents their direct inheritance as internal radiation. The branch begins from normalized boundary/contact load; radiation appears only after metric release.
+
+This gives inflation a structural role. It is the isolation condition that allows persistent nodes to re-fire without contamination, the normalization condition that converts overlap support into canonical branch load, and the possible memory filter through which only low angular modes of the surrounding Manyverse environment could seed observable primordial anisotropy.
+
+\begin{thebibliography}{9}
+
+\bibitem{DRK}
+Karl J. Kreder III.
+\newblock \emph{The Distinguished Reproducing Kernel}.
+\newblock Preprint, 2026.
+
+\bibitem{FixedPoint}
+Karl J. Kreder III.
+\newblock \emph{No Free Parameters -- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$}.
+\newblock Preprint, 2026.
+
+\bibitem{BoundaryLoad}
+Karl J. Kreder III.
+\newblock \emph{Finite Boundary Load and Cosmological Rebranching on the Exact Closure Geometry}.
+\newblock Draft, 2026.
+
+\bibitem{Manyverse}
+Karl J. Kreder III.
+\newblock \emph{The Manyverse from the Distinguished Reproducing Kernel: Reorigin Covering and the CMB-Imprint Conjecture}.
+\newblock Draft, 2026.
+
+\bibitem{Guth}
+Alan H. Guth.
+\newblock Inflationary universe: A possible solution to the horizon and flatness problems.
+\newblock \emph{Physical Review D} 23, 347--356, 1981.
+
+\bibitem{Linde}
+A. D. Linde.
+\newblock A new inflationary universe scenario.
+\newblock \emph{Physics Letters B} 108, 389--393, 1982.
+
+\bibitem{PlanckParams}
+Planck Collaboration.
+\newblock Planck 2018 results. VI. Cosmological parameters.
+\newblock \emph{Astronomy \& Astrophysics} 641, A6, 2020. arXiv:1807.06209.
+
+\bibitem{PlanckIsotropy}
+Planck Collaboration.
+\newblock Planck 2018 results. VII. Isotropy and statistics of the CMB.
+\newblock \emph{Astronomy \& Astrophysics} 641, A7, 2020. arXiv:1906.02552.
+
+\end{thebibliography}
+
+\end{document}

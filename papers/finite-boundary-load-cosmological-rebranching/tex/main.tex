@@ -1,0 +1,581 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Robs}{R_{\rm obs}}
+\newcommand{\Eobs}{E_{\rm obs}}
+\newcommand{\Mobs}{M_{\rm obs}}
+\newcommand{\Mcrit}{M_{\rm crit,obs}}
+\newcommand{\Rc}{R_c}
+\newcommand{\tauK}{\tau_K}
+\newcommand{\tauP}{\tau_P}
+\newcommand{\EP}{E_P}
+\newcommand{\mP}{m_P}
+\newcommand{\ellP}{\ell_P}
+
+\title{Finite Boundary Load and Cosmological Rebranching on the Exact Closure Geometry\\
+\large The Big Bang as Metric-Branch Release from Saturated $S^3$ Closure Load}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Taking as upstream input the exact Distinguished Reproducing Kernel fixed-point law
+\[
+T_K(\Sigma)=K,
+\]
+together with the already-established selection of the canonically normalized realized branch
+\[
+(\Sigma,g_*)\cong \CH^2,
+\]
+and the downstream thermodynamic consequence that absolute zero is only a limiting concentrated state rather than a finite equilibrium state, this paper studies the cosmological closure consequences of indefinite expansion, entropy increase, and finite closure energy. We first formulate a late-time closure obstruction: a metric-resolved branch cannot have an exact asymptotic state in which temperature, density, and active radial/phase response vanish while the exact closure kernel remains conserved. Such a zero-response heat-death limit is not an admissible exact closure state.
+
+We then introduce the finite boundary/contact load of a saturated non-metric closure state. If the reclosed state is represented by an $S^3$ contact hypersurface of radius $\Rc$, its boundary load is
+\[
+E_\partial(\Rc)=2\pi^2\tauK \Rc^3.
+\]
+Equating the branch-resolved energy $\Eobs=\Mobs c^2$ with an efficiency factor $\eta$ times the saturated boundary load gives the radius-selection law
+\[
+\Rc=\left(\frac{\Mobs c^2}{2\pi^2\eta\tau_{\max}}\right)^{1/3}.
+\]
+Thus the contact radius is not assumed. It is selected by the observed branch energy, the boundary-load limit, and the branch-projection efficiency.
+
+For the Planck-normalized boundary-load limit
+\[
+\tau_{\max}=\tauP=\frac{c^7}{\hbar G^2},
+\]
+the selected radius is femtometer scale. Using standard observable-universe mass estimates gives $\Rc\approx 3.10\,\mathrm{fm}$ for the critical-density equivalent, $\Rc\approx 2.11\,\mathrm{fm}$ for total matter, and $\Rc\approx 1.14\,\mathrm{fm}$ for baryonic matter, when $\eta=1$. Hence a proton/QCD-scale contact radius appears as an output of finite $S^3$ boundary-load saturation, not as an input assumption. After physical interpretation, the resulting picture is that a Big-Bang-like origin is a metric-branch release from saturated boundary/contact closure rather than an initial singularity in a preexisting metric spacetime.
+\end{abstract}
+
+\tableofcontents
+
+\section{Logical order and imported upstream structure}
+
+The logical order of the present argument is as follows.
+\begin{enumerate}[label=(\roman*)]
+    \item The primitive law is the exact self-reproduction equation
+    \[
+    T_K(\Sigma)=K.
+    \]
+    \item Normalized overlap, contrast, radial response, and boundary/contact normalization are inherited from $K$ rather than assumed independently.
+    \item Exact non-projective closure forces the canonically normalized realized branch
+    \[
+    (\Sigma,g_*)\cong \CH^2,
+    \]
+    as proved upstream.
+    \item The thermodynamic paper then shows that the inherited one-point contrast profile generates a canonical one-parameter exponential family, that entropy monotonicity follows under admissible doubly stochastic evolution, and that absolute zero is a limiting concentrated state rather than a finite equilibrium state.
+    \item The present paper studies the cosmological closure consequences of these imported facts. In particular, it asks what happens if an expanding metric-resolved branch attempts to approach infinite dilution, zero response, entropy saturation, and conserved closure energy simultaneously.
+\end{enumerate}
+
+Thus the present paper is not another geometry-selection paper and not another derivation of thermodynamics. Geometry and thermodynamics are imported. The task here is to determine what cosmological closure consequences follow once the exact branch and its thermodynamic obstruction structure are already in place.
+
+\subsection{Position in the cosmology sequence}
+
+This paper is the first manuscript in the cosmology block. Its role is to establish the single-branch boundary-load and radius-selection statements. The Manyverse manuscript then adds persistent reorigin nodes and finite-multiplicity radiation/contact covering. The inflation manuscript then isolates the $S^3$-only gate that allows external support to contribute to reorigin without direct photon inheritance.
+
+Accordingly, the present paper does not assume a Manyverse cover, neighboring branch radiation, or an inflationary gate mechanism. It proves only the local closure-load calculation and records the Big-Bang interpretation as a downstream physical reading of metric-branch release.
+
+\begin{theorem}[Imported upstream input]
+Assume the exact fixed-point law
+\[
+T_K(\Sigma)=K.
+\]
+Then, on the realized hyperbolic branch, exact non-projective closure forces the canonically normalized realization
+\[
+(\Sigma,g_*)\cong \CH^2.
+\]
+Moreover the normalized overlap
+\[
+\widehat{\Phi}(A,B):=\frac{K(A,B)}{\sqrt{K(A,A)K(B,B)}}
+\]
+and contrast
+\[
+d(A,B):=-\log |\widehat{\Phi}(A,B)|
+\]
+are inherited from $K$, and exact normalized identity is diagonal:
+\[
+\widehat{\Phi}(A,B)=1 \Longleftrightarrow A=B,
+\qquad
+ d(A,B)=0 \Longleftrightarrow A=B.
+\]
+\end{theorem}
+
+\begin{remark}
+The imported diagonal identity is the cosmological analogue of the anchoring condition used in the thermodynamic paper. It prevents a zero-response limiting state from being treated as a harmless projective ambiguity. Exact closure requires an active, non-degenerate representation of the kernel data.
+\end{remark}
+
+\section{Metric-resolved branches and late-time closure admissibility}
+
+\begin{definition}[Metric-resolved cosmological branch]
+A \emph{metric-resolved cosmological branch} is an effective representation of exact closure data by a Lorentzian/radial metric sector together with branch variables
+\[
+(a(t),H(t),\rho(t),T(t),S(t)),
+\]
+where $a(t)$ is the scale factor, $H(t)$ the expansion parameter, $\rho(t)$ the resolved energy density, $T(t)$ the interpreted temperature, and $S(t)$ the interpreted entropy functional.
+\end{definition}
+
+\begin{definition}[Zero-response heat-death limit]
+A metric-resolved branch is said to approach a \emph{zero-response heat-death limit} if, along the effective branch evolution,
+\[
+T(t)\to 0,\qquad \rho(t)\to 0,\qquad V(t)\to\infty,
+\qquad S(t)\nearrow S_{\max},
+\]
+while the exact closure kernel $K$ is required to remain conserved and nontrivial.
+\end{definition}
+
+The relevant obstruction is not ordinary low temperature by itself. It is the simultaneous attempt to erase all active thermal, radial, and phase response channels while still requiring exact self-reproduction of the kernel.
+
+Let
+\[
+\Xi:=\log \widehat{\Phi}=-\Theta+i\vartheta
+\]
+denote the logarithmic overlap representative, with real contrast channel $\Theta$ and phase channel $\vartheta$.
+
+\begin{definition}[Active closure response]
+A branch has \emph{active closure response} at a state if the radial/contrast and phase directions inherited from $\Xi$ remain non-degenerate enough to maintain the exact kernel data under the branch representation.
+\end{definition}
+
+\begin{theorem}[Late-time closure obstruction]
+A metric-resolved branch cannot have an exact asymptotic state in which all active thermal, radial, and phase response channels vanish while the exact closure kernel remains conserved and nontrivial.
+
+Equivalently, if a proposed late-time limit forces
+\[
+T\to 0,\qquad \rho\to 0,
+\qquad \dd\Theta\to 0,
+\qquad \dd\vartheta\to 0,
+\]
+in such a way that $\Xi=\log \widehat{\Phi}$ can no longer maintain the active directions required by $T_K(\Sigma)=K$, then the metric-resolved branch is not an exact asymptotic closure state.
+\end{theorem}
+
+\begin{proof}
+The exact closure law requires that the kernel be self-reproduced as exact data, not merely as a projective or degenerate remnant. By the imported diagonal identity, exact normalized identity is localized at a unique state and the contrast profile is not removable by projective rescaling. Therefore a representation in which all contrast, radial, phase, and thermal response channels vanish cannot still distinguish the active kernel data needed to maintain $K$.
+
+If the proposed limiting branch eliminates these active directions while retaining the demand $T_K(\Sigma)=K$, then the effective metric representation has lost the degrees of freedom through which the inherited overlap and contrast can be maintained. The contradiction is between conserved exact kernel data and a limiting branch representation with no active response channels. Hence the proposed zero-response asymptote is not an admissible exact closure state.
+\end{proof}
+
+\begin{corollary}[No exact zero-response heat death]
+A universe represented by an exact metric-resolved branch cannot terminate in a state that is simultaneously infinitely diluted, exactly zero-temperature, zero-response, entropy-saturated, and exact-kernel-conserving.
+\end{corollary}
+
+\begin{remark}
+This theorem does not assert that standard cosmological expansion is false. It says only that an exact closure model cannot identify the final asymptote with a completely inert zero-response state. Either the branch retains a nonzero horizon/contact response, or the metric representation ceases to be the correct exact closure representation.
+\end{remark}
+
+\section{Boundary/contact reclosure}
+
+If a metric-resolved branch approaches a non-admissible zero-response limit, the exact closure data must be represented in another form. The natural candidate is a boundary/contact representation, because horizons and asymptotic boundaries already behave as the accessible limits of metric-resolved data.
+
+\begin{definition}[Boundary/contact closure state]
+A \emph{boundary/contact closure state} is a non-metric or pre-metric representation of exact closure data in which the active closure load is carried by a compact contact hypersurface rather than by an extended metric volume.
+\end{definition}
+
+\begin{definition}[$S^3$ contact representative]
+An $S^3$ contact representative of radius $R$ is a boundary/contact closure state whose contact hypersurface has the standard three-sphere measure
+\[
+\Vol(S^3_R)=2\pi^2R^3.
+\]
+\end{definition}
+
+\begin{definition}[Boundary/contact load density]
+The quantity $\tauK$ denotes the boundary/contact load density carried per unit $S^3$ contact measure. It has units of energy per volume,
+\[
+[\tauK]=\mathrm{J}/\mathrm{m}^3,
+\]
+because the contact hypersurface is three-dimensional.
+\end{definition}
+
+\begin{proposition}[Cubic $S^3$ boundary load]
+If a saturated boundary/contact closure state is represented by an $S^3$ contact hypersurface of radius $R$ and load density $\tauK$, then its total boundary/contact load is
+\[
+E_\partial(R)=\tauK\Vol(S^3_R)=2\pi^2\tauK R^3.
+\]
+\end{proposition}
+
+\begin{proof}
+The standard volume of a radius-$R$ three-sphere is $2\pi^2R^3$. Multiplying this contact measure by the load density $\tauK$ gives the stated expression.
+\end{proof}
+
+\begin{remark}
+The word ``surface'' is potentially misleading here if read as an ordinary two-dimensional surface. The relevant closure boundary is an $S^3$ contact hypersurface, so the boundary measure scales cubically.
+\end{remark}
+
+\section{Radius selection by finite boundary load}
+
+The preceding section defines the finite boundary-load functional. The central cosmological question is then whether an observed metric branch can be interpreted as the release of a finite fraction of this saturated closure load.
+
+\begin{definition}[Branch-projection efficiency]
+Let $\eta\in(0,1]$ denote the fraction of saturated boundary/contact load that resolves into a given metric-resolved branch. Thus $\eta=1$ means that all of the relevant saturated load is resolved into the observed branch, while $\eta<1$ means that some load remains boundary-retained, projects into inaccessible sectors, or belongs to other branch data.
+\end{definition}
+
+\begin{remark}[Projection efficiency versus gate-ledger efficiency]
+The efficiency $\eta$ in this paper is a branch-projection parameter for a single resolved metric branch. It is not the complete recurrence ledger efficiency used in the inflation-gate manuscript. Later, an infinite stationary recurrence may require unit efficiency for the full gate ledger while still allowing a partial observed sector, such as baryons or total matter, to represent only a fraction of the complete load.
+\end{remark}
+
+\begin{theorem}[Boundary-radius selection]
+Let $\Eobs$ be the total energy resolved into a metric branch. Suppose this energy arises from an $\eta$-fraction of a saturated $S^3$ boundary/contact load with limiting load density $\tau_{\max}$. Then
+\[
+\Eobs=\eta\,2\pi^2\tau_{\max}\Rc^3,
+\]
+and therefore the selected contact radius is
+\[
+\boxed{
+\Rc=\left(\frac{\Eobs}{2\pi^2\eta\tau_{\max}}\right)^{1/3}.
+}
+\]
+If $\Eobs=\Mobs c^2$, this becomes
+\[
+\boxed{
+\Rc=\left(\frac{\Mobs c^2}{2\pi^2\eta\tau_{\max}}\right)^{1/3}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+By the cubic $S^3$ boundary-load proposition, the saturated load is
+\[
+E_\partial(\Rc)=2\pi^2\tau_{\max}\Rc^3.
+\]
+By definition of branch-projection efficiency, the branch-resolved energy is
+\[
+\Eobs=\eta E_\partial(\Rc)=\eta\,2\pi^2\tau_{\max}\Rc^3.
+\]
+Solving algebraically for $\Rc$ gives the result.
+\end{proof}
+
+\begin{corollary}[Contact radius is an output]
+The selected contact radius $\Rc$ is not a microscopic input assumption. It is fixed by the observed branch energy, the boundary-load limit, and the branch-projection efficiency:
+\[
+\Rc=\Rc(\Eobs,\tau_{\max},\eta).
+\]
+\end{corollary}
+
+\begin{corollary}[Efficiency scaling]
+For fixed $\Eobs$ and $\tau_{\max}$,
+\[
+\Rc(\eta)=\Rc(1)\,\eta^{-1/3}.
+\]
+In particular, decreasing the branch-projection efficiency by a factor of $10^{-9}$ increases the selected contact radius by a factor of $10^3$.
+\end{corollary}
+
+\begin{proof}
+This follows immediately from the radius-selection formula.
+\end{proof}
+
+\section{Planck-normalized boundary-load calibration}
+
+The radius-selection theorem becomes numerically meaningful once the limiting load density is specified. The natural maximal contact-load density is the Planck-normalized load density
+\[
+\tauP:=\frac{\EP}{\ellP^3},
+\]
+where
+\[
+\EP=\mP c^2,
+\qquad
+\mP=\sqrt{\frac{\hbar c}{G}},
+\qquad
+\ellP=\sqrt{\frac{\hbar G}{c^3}}.
+\]
+Therefore
+\[
+\tauP
+=\frac{\mP c^2}{\ellP^3}
+=\frac{c^7}{\hbar G^2}.
+\]
+Using CODATA/NIST constants gives approximately
+\[
+\mP\approx 2.176434\times 10^{-8}\,\mathrm{kg},
+\qquad
+\ellP\approx 1.616255\times 10^{-35}\,\mathrm{m},
+\]
+\[
+\EP\approx 1.95608\times 10^{9}\,\mathrm{J},
+\qquad
+\tauP\approx 4.63295\times 10^{113}\,\mathrm{J/m^3}.
+\]
+
+\begin{postulate}[Planck boundary-load limit]
+The saturated boundary/contact load density is the Planck-normalized load density:
+\[
+\tau_{\max}=\tauP=\frac{c^7}{\hbar G^2}.
+\]
+\end{postulate}
+
+\begin{remark}
+This is the first place where a physical scale is inserted. The contact radius is still not assumed. Once $\tau_{\max}$ is fixed, the radius is selected by the observed energy and the efficiency factor.
+\end{remark}
+
+Under the Planck boundary-load limit, the radius-selection formula becomes
+\[
+\boxed{
+\Rc(\eta)=\left(\frac{\Mobs c^2}{2\pi^2\eta\tauP}\right)^{1/3}.
+}
+\]
+
+\subsection{Observable-universe calibration}
+
+For a numerical calibration, take
+\[
+H_0\approx 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}},
+\qquad
+\Robs\approx 46.5\,\mathrm{Gly}.
+\]
+Then
+\[
+\rho_c=\frac{3H_0^2}{8\pi G},
+\qquad
+\Mcrit=\rho_c\frac{4\pi}{3}\Robs^3.
+\]
+This gives
+\[
+\rho_c\approx 8.53\times 10^{-27}\,\mathrm{kg/m^3},
+\qquad
+\Mcrit\approx 3.04\times 10^{54}\,\mathrm{kg}.
+\]
+Using Planck 2018 values $\Omega_m\approx0.315$, $h\approx0.674$, and $\Omega_bh^2\approx0.0224$ gives
+\[
+M_m\approx \Omega_m\Mcrit\approx 9.59\times10^{53}\,\mathrm{kg},
+\]
+\[
+\Omega_b\approx\frac{0.0224}{0.674^2}\approx0.0493,
+\qquad
+M_b\approx\Omega_b\Mcrit\approx1.50\times10^{53}\,\mathrm{kg}.
+\]
+
+\begin{theorem}[Femtometer radius from observed mass and Planck boundary load]
+Assume the Planck boundary-load limit $\tau_{\max}=\tauP$ and unit branch efficiency $\eta=1$. Then the radius-selection law gives the following contact radii:
+\[
+\Rc^{\rm crit}\approx3.10\,\mathrm{fm},
+\qquad
+\Rc^{\rm matter}\approx2.11\,\mathrm{fm},
+\qquad
+\Rc^{\rm baryon}\approx1.14\,\mathrm{fm}.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the radius-selection formula
+\[
+\Rc=\left(\frac{\Mobs c^2}{2\pi^2\tauP}\right)^{1/3}
+\]
+to each of the three mass targets: critical-density equivalent, total matter, and baryonic matter. Substitution of the numerical values above gives the listed radii.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Energy target & Mass target & Selected $\Rc$ for $\eta=1$ \\
+\midrule
+Critical-density equivalent & $3.04\times10^{54}\,\mathrm{kg}$ & $3.10\,\mathrm{fm}$ \\
+Total matter & $9.59\times10^{53}\,\mathrm{kg}$ & $2.11\,\mathrm{fm}$ \\
+Baryons only & $1.50\times10^{53}\,\mathrm{kg}$ & $1.14\,\mathrm{fm}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{corollary}[Proton/QCD scale as an output]
+Under Planck-normalized boundary-load saturation and unit branch efficiency, the selected closure contact radius is femtometer scale:
+\[
+\Rc\sim10^{-15}\,\mathrm{m}.
+\]
+Thus the proton/QCD scale appears as the radius required for a saturated $S^3$ contact boundary to resolve the observed mass-energy of the universe. It is not an assumed initial bubble size.
+\end{corollary}
+
+\begin{remark}
+The numerical result is strongest when stated in this direction: observed cosmological mass-energy plus the finite Planck boundary-load limit selects a femtometer-scale $S^3$ contact radius. The proton-scale comparison is a posteriori.
+\end{remark}
+
+\section{Efficiency and alternative branch projections}
+
+If the branch-projection efficiency is not unity, the selected radius shifts according to
+\[
+\Rc(\eta)=\Rc(1)\eta^{-1/3}.
+\]
+For example, for the critical-density target,
+\[
+\Rc(1)\approx3.10\,\mathrm{fm}.
+\]
+If
+\[
+\eta=10^{-9},
+\]
+then
+\[
+\Rc(10^{-9})=10^3\Rc(1)\approx3.10\,\mathrm{pm}.
+\]
+
+\begin{proposition}[Efficiency-radius diagnostic]
+For fixed observed branch energy and fixed boundary-load limit, the pair $(\eta,\Rc)$ is constrained by
+\[
+\eta=\frac{\Mobs c^2}{2\pi^2\tau_{\max}\Rc^3}.
+\]
+Consequently, any independent derivation of the contact radius $\Rc$ determines the branch-projection efficiency $\eta$.
+\end{proposition}
+
+\begin{proof}
+Rearrange the branch-energy equation
+\[
+\Mobs c^2=\eta\,2\pi^2\tau_{\max}\Rc^3.
+\]
+\end{proof}
+
+\begin{remark}
+This is the most important open diagnostic. If exact closure independently forces a nuclear-scale contact radius, then $\eta$ is naturally order unity for the observed matter/critical mass targets. If exact closure instead forces a picometer-scale contact radius, then $\eta$ is closer to $10^{-9}$ for the critical-density target.
+\end{remark}
+
+\section{Interpretive postulates and cosmological corollaries}
+
+Up to this point, the paper has established formal and calibrated statements about closure obstruction, boundary/contact load, and radius selection. We now record the physical identifications.
+
+\begin{postulate}[Boundary-load interpretation]
+A saturated non-metric $S^3$ contact load represents the finite closure load of a branch that can no longer remain exactly metric-resolved.
+\end{postulate}
+
+\begin{postulate}[Metric-release interpretation]
+The release of boundary/contact load into a metric-resolved branch is interpreted by internal observers as an initially hot, dense cosmological state.
+\end{postulate}
+
+\begin{postulate}[Big-Bang interpretation]
+A Big-Bang-like origin is interpreted as metric-branch emergence from saturated boundary/contact closure, not as creation from nothing inside a preexisting metric spacetime.
+\end{postulate}
+
+\begin{corollary}[Rebranching]
+If a late-time metric-resolved branch approaches the zero-response closure obstruction and transitions to a saturated boundary/contact closure state, and if that state releases finite boundary load into a new metric-resolved branch, then observers inside the new branch interpret the release as a Big-Bang-like origin.
+\end{corollary}
+
+\begin{proof}
+By the late-time closure obstruction, the zero-response heat-death limit is not an exact closure state. By the boundary/contact reclosure interpretation, the exact data may instead be represented by a saturated $S^3$ contact state. By the metric-release interpretation, finite release of that contact load into a new metric branch appears internally as a hot dense origin. This is precisely the Big-Bang-like interpretation.
+\end{proof}
+
+\begin{corollary}[Finite-load origin]
+Under the Planck boundary-load limit and unit branch efficiency, the mass-energy of the observed branch is consistent with release from a saturated $S^3$ contact state whose selected radius is femtometer scale.
+\end{corollary}
+
+\begin{remark}
+This claim should not be read as saying that ordinary matter was packed into a proton-sized ball. The formal statement is that the closure boundary load of a Planck-normalized $S^3$ contact state with selected femtometer radius has the correct mass-energy scale to resolve into the observed branch.
+\end{remark}
+
+\section{Relation to standard cosmological observables}
+
+The present paper provides a closure-load radius-selection law and a rebranching interpretation. It does not by itself replace the standard early-universe observational program. To become a complete cosmological model, the framework must recover or reinterpret at least the following:
+\begin{enumerate}[label=(\roman*)]
+    \item the near-blackbody cosmic microwave background spectrum;
+    \item light-element abundances from primordial nucleosynthesis;
+    \item the acoustic peak structure of the CMB;
+    \item large-scale structure growth;
+    \item the observed expansion history $H(z)$;
+    \item the relationship among baryonic matter, dark matter, dark energy, and closure load.
+\end{enumerate}
+
+The radius-selection theorem is therefore not a complete cosmology. Its claim is narrower and more structural: finite $S^3$ boundary-load saturation, when Planck-normalized and matched to observed branch mass-energy, selects a proton/QCD-scale contact radius.
+
+\section{Lean formalization targets}
+
+The first Lean pass should avoid speculative physical identifications and focus on the algebraic spine:
+\begin{enumerate}[label=(\arabic*)]
+    \item define the $S^3$ contact measure as the formal volume law $\Vol(S^3_R)=2\pi^2R^3$;
+    \item define the boundary-load functional $E_\partial(R)=2\pi^2\tau_KR^3$;
+    \item prove the radius-selection identity from $E_{\rm obs}=\eta E_\partial(R_c)$;
+    \item prove the efficiency-radius scaling $R_c(\eta)=R_c(1)\eta^{-1/3}$ for positive parameters;
+    \item isolate the zero-response obstruction as an assumption-level theorem target, since its analytic content depends on upstream DRK closure structures.
+\end{enumerate}
+
+The Big-Bang interpretation, Planck-load postulate, and observational calibration should remain outside the initial Lean core until the formal load/radius layer is stable.
+
+\section{Conclusion}
+
+The cosmological consequences of exact closure may be summarized as follows.
+\begin{enumerate}[label=(\arabic*)]
+    \item Exact closure imports the realized branch forced by exact closure,
+    \[
+    (\Sigma,g_*)\cong\CH^2,
+    \]
+    together with inherited overlap, contrast, and thermodynamic obstruction structure.
+    \item A metric-resolved branch cannot have an exact asymptotic state in which all active thermal, radial, and phase response channels vanish while the exact closure kernel remains conserved.
+    \item Therefore an exact closure universe cannot end in a literal zero-response heat-death state. It must either retain a nonzero horizon/contact response or transition out of the metric-resolved representation.
+    \item A saturated boundary/contact representation over an $S^3$ contact hypersurface carries finite load
+    \[
+    E_\partial(R)=2\pi^2\tauK R^3.
+    \]
+    \item If a metric branch resolves an $\eta$-fraction of the saturated load, then the contact radius is selected by
+    \[
+    \Rc=\left(\frac{\Mobs c^2}{2\pi^2\eta\tau_{\max}}\right)^{1/3}.
+    \]
+    \item Under the Planck-normalized boundary-load limit
+    \[
+    \tau_{\max}=\tauP=\frac{c^7}{\hbar G^2},
+    \]
+    standard observable-universe mass estimates select
+    \[
+    \Rc\sim1\text{--}3\,\mathrm{fm}
+    \]
+    for $\eta=1$.
+    \item Thus the proton/QCD scale emerges as an output of the finite boundary-load calculation rather than as an assumed initial radius.
+    \item After physical interpretation, the Big Bang is naturally reframed as metric-branch release from saturated boundary/contact closure.
+\end{enumerate}
+
+The strongest theorem-level output of the paper is the radius-selection law. The strongest numerical output is that Planck-normalized $S^3$ boundary-load saturation, calibrated to observed mass-energy, selects a femtometer-scale contact radius. The strongest interpretive output is that a Big-Bang-like event may be understood as a branch-release phenomenon rather than as an absolute beginning.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederFPL}
+Karl J. Kreder III,
+\emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$},
+preprint, 2026.
+
+\bibitem{KrederDRK}
+Karl J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederThermo}
+Karl J. Kreder III,
+\emph{Exact Thermodynamic Laws on the Forced $\CH^2$ Geometry: Thermodynamic Consequences of the Distinguished Reproducing Kernel Fixed-Point Law},
+preprint, 2026.
+
+\bibitem{Planck2018}
+Planck Collaboration,
+\emph{Planck 2018 results. VI. Cosmological parameters},
+Astronomy \& Astrophysics \textbf{641}, A6, 2020.
+\url{https://arxiv.org/abs/1807.06209}
+
+\bibitem{NISTConstants}
+E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor,
+\emph{CODATA Recommended Values of the Fundamental Physical Constants},
+National Institute of Standards and Technology.
+\url{https://physics.nist.gov/cuu/Constants/}
+
+\bibitem{GibbonsHawking}
+G. W. Gibbons and S. W. Hawking,
+\emph{Cosmological event horizons, thermodynamics, and particle creation},
+Physical Review D \textbf{15}, 2738--2751, 1977.
+
+\end{thebibliography}
+
+\end{document}

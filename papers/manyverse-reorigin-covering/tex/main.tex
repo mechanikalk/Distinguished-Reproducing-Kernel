@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\frakM}{\mathfrak{M}}
+
+\title{\textbf{The Manyverse from the Distinguished Reproducing Kernel:}\\
+Reorigin Covering and the CMB-Imprint Conjecture}
+\author{Karl J. Kreder III}
+\date{May 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Taking as upstream input the Distinguished Reproducing Kernel fixed-point law
+\[
+T_K(\Sigma)=K,
+\]
+together with the already-developed interpretation of exact closure as forbidding terminal zero-response states, this note introduces a Manyverse-level extension of the cosmological closure program. The central revision is that re-instantiation need not occur on the expanding edge of an old metric branch. If a late-stage branch becomes radiation-only, then the terminal obstruction is not a material frontier condition but the loss of a massive/timelike reservoir together with radiative dilution. The admissible recurrence is therefore an origin-return or reorigin process: a persistent closure node periodically emits metric branches through an $S^3$-only reset gate.
+
+This changes the global geometry requirement. The Manyverse need not be a rigid close-packing or exact frontier lattice. It must instead be a locally finite family of persistent reorigin nodes whose radiation/contact support fields form a finite-multiplicity cover. Neighboring radiation bubbles prevent nothingness, while the $S^3$-only gate prevents contamination: external radiation/contact support may contribute to the boundary load of a new branch, but it is not admitted as internal radiation until after the reset completes. The resulting object is a rhythmic reorigin-covering complex rather than an edge-budding foam.
+
+After the formal definitions and closure lemmas, we formulate the CMB-imprint conjecture. If the $S^3$ gate erases high-information external radiation while preserving the lowest angular moments of the surrounding radiation/contact overlap field, then the resulting branch may inherit a compressed boundary-load anisotropy. This anisotropy could seed part of the primordial perturbation field and therefore appear, if at all, in low-multipole CMB temperature and polarization residuals. The claim is not that light from other universes is directly observed, but that the nearby Manyverse environment may be projected through the reorigin gate as a low-order boundary-condition imprint.
+\end{abstract}
+
+\section{Logical order and theorem spine}
+
+The logical order of the argument is deliberately parallel to the prior thermodynamic manuscript. Geometry selection and exact thermodynamics are not reproved here. They are treated as imported upstream structure. The task of the present note is to determine what global closure conditions follow if metric branches cannot terminate in a zero-response radiation-only asymptote.
+
+\subsection{Imported upstream structure}
+
+The imported structure is as follows.
+\begin{enumerate}[label=(\roman*)]
+    \item The primitive law is the exact self-reproduction equation
+    \[
+    T_K(\Sigma)=K.
+    \]
+    \item Normalized overlap, contrast, and phase/radial response are inherited from $K$ rather than imposed as independent physical data.
+    \item Exact non-projective closure selects the realized branch
+    \[
+    (\Sigma,g_*)\cong \CH^2
+    \]
+    in the upstream Distinguished Reproducing Kernel framework.
+    \item Thermodynamic interpretation on the realized branch treats absolute zero as a limiting concentrated state rather than a finite equilibrium state.
+    \item Cosmological interpretation then asks what happens to a metric-resolved branch whose massive reservoir disappears and whose remaining radiation/contact support redshifts or dilutes toward closure insufficiency.
+\end{enumerate}
+
+\begin{remark}
+This note is not a derivation of standard cosmology. It is a theorem-spine document for a speculative DRK cosmology extension. Its claims should be read as formal consequences, postulates, and conjectures internal to the closure framework, not as established empirical cosmology.
+\end{remark}
+
+\subsection{Position in the cosmology sequence}
+
+This manuscript sits between the finite boundary-load paper and the inflation-gate paper. It imports the local result that a saturated $S^3$ contact representative can carry finite branch load, but it does not rederive the radius-selection law. Its new task is global: replace edge-budding or rigid packing with persistent reorigin nodes whose radiation/contact supports form a finite-multiplicity cover.
+
+The inflation-gate manuscript then takes one mechanism introduced here--the $S^3$-only reset gate--and studies it directly. In this paper, the gate is needed only to separate external support from internal photon inheritance.
+
+\subsection{Theorem spine}
+
+The current theorem spine is:
+\begin{enumerate}[label=(\arabic*)]
+    \item Define a metric branch, a persistent reorigin node, and a sequence of metric branches emitted from the same node.
+    \item Replace edge-budding with origin-return recurrence: if the late obstruction is radiation-only dilution, re-instantiation localizes at the original closure node rather than at an expanding material edge.
+    \item State the no-nothingness condition as a radiation/contact covering condition over the Manyverse node set.
+    \item Prove the reorigin covering lemma: persistent reorigin plus finite-multiplicity radiation overlap removes the hard frontier-instantiation constraint.
+    \item Introduce the $S^3$-only gate: external radiation may support or trigger reorigin, but it is mapped into boundary/contact load, not inherited as internal radiation.
+    \item Derive the reduced geometry requirement: the Manyverse need not be a rigid HCP/FCC/BCC lattice; it must be a locally finite overlap cover, with regular lattices as special low-defect cases.
+    \item Formulate the CMB-imprint conjecture: low angular moments of the external overlap field may survive the $S^3$ gate as primordial boundary-load anisotropy.
+\end{enumerate}
+
+\section{Metric branches and persistent reorigin nodes}
+
+\begin{definition}[Metric-resolved branch]
+A metric-resolved branch is a realized cosmological solution
+\[
+\calB=(\Sigma_{\calB},g_{\calB},K_{\calB})
+\]
+whose effective degrees of freedom include a metric representation, a radiation/null carrier, and, during a finite phase, a massive/timelike reservoir.
+\end{definition}
+
+\begin{definition}[Persistent reorigin node]
+A persistent reorigin node is a closure locus $x_i$ at which a sequence of metric branches is emitted:
+\[
+\calB_i^{(0)},\calB_i^{(1)},\calB_i^{(2)},\ldots,
+\]
+with
+\[
+\operatorname{origin}(\calB_i^{(k)})=x_i
+\]
+for every generation $k$.
+\end{definition}
+
+\begin{definition}[Manyverse node set]
+The Manyverse node set is a locally finite set
+\[
+\calL=\{x_i\}_{i\in I}
+\]
+of persistent reorigin nodes. Local finiteness means that every compact closure region intersects only finitely many nodes above the chosen branch-load threshold.
+\end{definition}
+
+\begin{remark}
+The persistent-node formulation replaces the earlier edge-budding picture. New branches do not need to be born on the outer frontier of old branches. They may be born repeatedly at the same closure node.
+\end{remark}
+
+\section{Radiation-only late stages and the reorigin obstruction}
+
+\begin{definition}[Massive reservoir and radiative carrier]
+For a branch $\calB_i^{(k)}$, let $\rho_{M,i}^{(k)}(t)$ denote the effective massive/timelike reservoir density and let $\rho_{\gamma,i}^{(k)}(t)$ denote the effective radiation/null carrier density. The late radiation-only regime is the asymptotic regime in which
+\[
+\rho_{M,i}^{(k)}(t)\to 0,
+\qquad
+\rho_{\gamma,i}^{(k)}(t)>0,
+\qquad
+\rho_{\gamma,i}^{(k)}(t)\to 0
+\]
+under expansion or dilution.
+\end{definition}
+
+\begin{definition}[Radiative closure-inert threshold]
+A branch reaches the radiative closure-inert threshold at the first time $t_{\mathrm{inert}}$ for which its remaining radiative/null carrier no longer supplies the active response required by exact closure. Formally, this is the first time at which the branch response functional $\calC_i(t)$ satisfies
+\[
+\calC_i(t)\leq \calC_{\min},
+\]
+where $\calC_{\min}>0$ is the minimum admissible closure support.
+\end{definition}
+
+\begin{theorem}[Radiation-only closure obstruction]
+Let $\calB_i^{(k)}$ be a metric branch whose massive/timelike reservoir vanishes and whose remaining radiation/null carrier dilutes toward closure-inert response. If no neighboring radiation/contact field overlaps the node $x_i$ and no reorigin occurs before $t_{\mathrm{inert}}$, then $\calB_i^{(k)}$ cannot remain an exact closure state.
+\end{theorem}
+
+\begin{proof}
+Exact closure requires a nonzero active response channel. In the late radiation-only regime the massive/timelike reservoir no longer supplies such a channel. If the radiation/null carrier also becomes closure-inert, and if no neighboring support or reorigin process replaces it, then the total available response at the node falls below the admissible threshold. Thus the branch approaches a zero-response endpoint. Such an endpoint is excluded by the imported exact-closure and thermodynamic obstruction structure. Therefore the branch cannot remain an exact closure state.
+\end{proof}
+
+\begin{corollary}[Origin-return localization]
+If the terminal obstruction of a late branch is radiation-only dilution rather than material-frontier separation, then the natural localization of re-instantiation is the persistent origin node $x_i$, not the expanding edge of the branch.
+\end{corollary}
+
+\begin{proof}
+A material-frontier event would require a remaining material or edge-supported localization structure. In the radiation-only late regime, that structure is absent. The remaining distinguished closure datum is the origin node at which the branch was instantiated. Therefore the admissible re-instantiation locus is $x_i$.
+\end{proof}
+
+\section{Radiation-overlap covering}
+
+\begin{definition}[Radiation/contact support field]
+Each active or residual branch emitted from node $x_i$ determines a nonnegative support field
+\[
+C_{\gamma,i}^{(k)}(x,t)\geq 0,
+\]
+representing radiation/contact closure support at location $x$ and time $t$.
+\end{definition}
+
+\begin{definition}[No-nothingness covering condition]
+A Manyverse node set $\calL$ satisfies the no-nothingness covering condition over a closure domain $\Omega$ if
+\[
+\sum_{i,k} C_{\gamma,i}^{(k)}(x,t)>0
+\]
+for every $x\in\Omega$ and every admissible time $t$.
+\end{definition}
+
+\begin{definition}[Finite overlap multiplicity]
+The covering has finite overlap multiplicity if there exists $m_{\max}<\infty$ such that
+\[
+1\leq \#\{(i,k):C_{\gamma,i}^{(k)}(x,t)>0\}\leq m_{\max}
+\]
+for every $x\in\Omega$ and every admissible time $t$.
+\end{definition}
+
+\begin{lemma}[Reorigin covering lemma]
+Suppose $\calL$ is a locally finite set of persistent reorigin nodes. Suppose each node reoriginates before its own radiation/contact support becomes closure-inert, and suppose the collection of radiation/contact supports forms a finite-multiplicity cover. Then the Manyverse avoids both terminal null gaps and hard frontier-instantiation requirements.
+\end{lemma}
+
+\begin{proof}
+The no-nothingness covering condition ensures that every location in the closure domain has nonzero support from at least one radiation/contact field. Finite overlap multiplicity prevents the cover from degenerating into infinite pile-up. Since each node reoriginates before its own support becomes inert, no node must search for a new admissible frontier seed. The re-instantiation locus is already fixed by the persistent node. Hence the two failure modes--unsupported null regions and frontier seed-selection failure--are avoided.
+\end{proof}
+
+\begin{corollary}[Reduced geometric rigidity]
+Under reorigin covering, exact closure does not require the Manyverse node set to be a rigid close-packing or exact lattice. It requires only local finiteness, finite overlap multiplicity, and sufficient radiation/contact covering.
+\end{corollary}
+
+\section{The \texorpdfstring{$S^3$}{S3}-only reorigin gate}
+
+\begin{definition}[$S^3$-only gate]
+An $S^3$-only gate is the pre-metric or inflationary reset phase of a reorigin event during which the newborn branch admits only the saturated boundary/contact closure geometry
+\[
+\partial_K\calB\cong S^3_{R_c}
+\]
+and does not yet admit internal radiation as a branch degree of freedom.
+\end{definition}
+
+\begin{postulate}[External support but no photon inheritance]
+External radiation/contact fields from neighboring nodes may contribute to the reorigin threshold and to the boundary/contact load of the $S^3$ gate, but they are not transmitted as ordinary internal radiation of the newborn branch. Symbolically,
+\[
+\gamma_{\mathrm{ext}}\mapsto E_{\partial},
+\qquad
+\gamma_{\mathrm{ext}}\nrightarrow \gamma_{\mathrm{new}}.
+\]
+\end{postulate}
+
+\begin{proposition}[Branch-isolation role of the $S^3$ gate]
+The $S^3$-only gate separates support from contamination: neighboring radiation/contact fields may prevent zero-support failure, but the newborn branch remains individuated because external radiation is normalized through the boundary/contact channel before internal radiation appears.
+\end{proposition}
+
+\begin{proof}
+By the postulate, external radiation contributes only through the boundary/contact load during the $S^3$-only phase. Internal radiation is not an admissible branch degree of freedom until after the gate releases into a metric/radiative branch. Therefore external support can assist reorigin without becoming inherited photon data. This prevents direct contamination while preserving no-nothingness support.
+\end{proof}
+
+\begin{definition}[Boundary/contact load]
+The finite boundary/contact load of the $S^3$ gate is
+\[
+E_{\partial}(R_c)=\tau_K\Vol(S^3_{R_c})=2\pi^2\tau_KR_c^3.
+\]
+\end{definition}
+
+\begin{remark}
+In the earlier boundary-load manuscript, equating this load, up to efficiency, with observed branch mass-energy selected a femtometer-scale $R_c$ under Planck-normalized boundary load. In the present note that result is imported only as a motivation for the $S^3$ gate scale; the new question is how neighboring radiation/contact fields influence reorigin without entering directly as radiation.
+\end{remark}
+
+\section{Admissible Manyverse geometries}
+
+\begin{definition}[Reorigin covering complex]
+A reorigin covering complex is a tuple
+\[
+\frakM=(\calL,\{\phi_i\},\{\calB_i^{(k)}\},\{C_{\gamma,i}^{(k)}\}),
+\]
+where $\calL$ is a locally finite node set, $\phi_i$ are node phases, $\calB_i^{(k)}$ are successive branches emitted by node $x_i$, and $C_{\gamma,i}^{(k)}$ are radiation/contact support fields satisfying finite-multiplicity covering.
+\end{definition}
+
+\begin{definition}[Rhythmic admissibility]
+A node $x_i$ is rhythmically admissible if it has a phase variable $\phi_i(t)\in S^1$ and reorigin occurs at phase saturation,
+\[
+\phi_i(t)=2\pi n,
+\]
+before the node's own support becomes closure-inert.
+\end{definition}
+
+\begin{proposition}[Covering rather than packing]
+A reorigin covering complex is governed by a covering inequality, not by a packing inequality. The relevant condition is
+\[
+\sum_{i,k} C_{\gamma,i}^{(k)}(x,t)>0
+\]
+with finite overlap, rather than pairwise disjointness of branch domains.
+\end{proposition}
+
+\begin{proof}
+Pairwise disjointness would produce uncovered regions unless the domains tiled exactly. Exact tiling is an unnecessarily strong requirement and generally unstable under branch evolution. The closure requirement is instead that every point retain some nonzero support while avoiding infinite pile-up. This is precisely a finite-multiplicity covering condition.
+\end{proof}
+
+\begin{remark}[Regular geometries as special cases]
+Highly regular arrangements such as HCP, FCC/BCC dual lattices, or $S^3$ spherical-code configurations may still arise as low-defect or high-symmetry covers. They are not primitive requirements of the reorigin model. The primitive requirement is finite-multiplicity overlap covering.
+\end{remark}
+
+\begin{conjecture}[Manyverse geometry class]
+Under persistent reorigin, radiation-overlap closure, finite local branch load, and the $S^3$ gate condition, the admissible Manyverse geometries form the class of locally finite finite-multiplicity radiation/contact covers. Rigid crystalline node sets are special symmetric solutions, while quasiperiodic, statistically homogeneous, or weakly fractal covers may also be admissible if they satisfy the same no-nothingness and finite-overlap bounds.
+\end{conjecture}
+
+\section{External overlap field and the CMB-imprint conjecture}
+
+\begin{definition}[External overlap field at a reorigin node]
+Let $x_i$ be a reorigin node. The external radiation/contact environment of $x_i$ is encoded by an overlap field
+\[
+\calA_i(\Omega,t)=\left|\sum_{j\neq i} a_j(t)e^{i\phi_j(t)}K_{ij}(\Omega,t)\right|^2,
+\]
+where $\Omega$ denotes angular data on the $S^3$ gate or on its effective sky projection, $a_j$ are amplitudes, $\phi_j$ are phases, and $K_{ij}$ is the closure coupling kernel from node $x_j$ to the gate at $x_i$.
+\end{definition}
+
+\begin{definition}[Boundary-load anisotropy]
+The boundary-load anisotropy at the $S^3$ gate is the non-isotropic component of the gate load:
+\[
+\delta E_{\partial,i}(\Omega)
+=E_{\partial,i}(\Omega)-\langle E_{\partial,i}\rangle.
+\]
+It may be expanded as
+\[
+\delta E_{\partial,i}(\Omega)=\sum_{\ell,m} b_{\ell m}Y_{\ell m}(\Omega)
+\]
+in an effective angular harmonic basis.
+\end{definition}
+
+\begin{postulate}[Low-mode survival]
+The $S^3$ gate erases detailed high-information external radiation data but may preserve the lowest angular moments of the external overlap field as boundary-load anisotropy. Thus, for small $\ell$,
+\[
+ b_{\ell m}\approx \mathcal{P}_{\ell}\big[\calA_i\big]_{\ell m},
+\]
+where $\mathcal{P}_{\ell}$ is the low-mode projection associated with the gate.
+\end{postulate}
+
+\begin{conjecture}[CMB-imprint conjecture]
+If low-mode boundary-load anisotropy survives the $S^3$ gate and is transferred into the primordial curvature perturbation of the newborn branch, then the low-multipole CMB coefficients of that branch contain a compressed imprint of the local Manyverse environment near its reorigin node. Schematically,
+\[
+\zeta_{\ell m}=\mathcal{T}_{\ell}b_{\ell m}+\epsilon_{\ell m},
+\]
+and
+\[
+a_{\ell m}^{T,E}=\mathcal{G}_{\ell}^{T,E}\zeta_{\ell m}+\eta_{\ell m}^{T,E},
+\]
+where $\mathcal{T}_{\ell}$ is the gate-to-curvature transfer, $\mathcal{G}_{\ell}^{T,E}$ are standard temperature and polarization transfer responses, and $\epsilon_{\ell m},\eta_{\ell m}^{T,E}$ represent ordinary branch-internal perturbations and observational/systematic terms.
+\end{conjecture}
+
+\begin{remark}
+The conjecture is not that ordinary photons from another universe are observed. The conjecture is that the surrounding radiation/contact cover may bias the low-order boundary condition of the $S^3$ gate, and that this bias may later appear as a large-angle CMB residual.
+\end{remark}
+
+\section{Observational program}
+
+The empirical question is not whether the CMB directly images the Manyverse. It does not. The correct question is whether low-multipole residuals are better modeled as a small number of external-node boundary-load sources than as statistically isotropic Gaussian perturbations plus foregrounds and systematics.
+
+A minimal phenomenological model is
+\[
+\delta E_{\partial}(\Omega)=\sum_{j=1}^{N} A_j\,\mathcal{K}(\Omega,\Omega_j;\sigma_j,\phi_j),
+\]
+where $A_j$ are amplitudes, $\Omega_j$ are directions associated with neighboring node influence, $\sigma_j$ are angular widths, and $\phi_j$ are phases. The first observational tests should focus on:
+\begin{enumerate}[label=(\roman*)]
+    \item quadrupole/octopole alignment;
+    \item hemispherical power asymmetry;
+    \item low-multipole parity asymmetry;
+    \item localized large-angle residuals such as cold-spot-like features;
+    \item consistency between temperature and $E$-mode polarization.
+\end{enumerate}
+
+The Planck collaboration reports that the CMB is broadly consistent with the Gaussian predictions of the base $\Lambda$CDM model while also confirming several large-angular-scale anomalies in temperature. Planck polarization did not yield unambiguous corresponding detections of cosmological non-Gaussianity or anisotropy. Therefore any Manyverse-imprint test must be formulated as a residual-model comparison rather than as an asserted detection.
+
+\section{Lean formalization targets}
+
+The first Lean pass should treat the Manyverse as a structured cover before attempting any CMB phenomenology:
+\begin{enumerate}[label=(\arabic*)]
+    \item define a node index type, a branch-generation index, and a support predicate or support field $C_{\gamma,i}^{(k)}(x,t)$;
+    \item formalize local finiteness as a finite-support condition over compact or bounded test domains;
+    \item formalize finite overlap multiplicity as a uniform bound on the number of active support contributors at each point;
+    \item prove the covering lemma in a finite toy setting first: positive support everywhere plus bounded multiplicity excludes null gaps and infinite pile-up;
+    \item define the $S^3$-gate interface as an abstract map from external support data to boundary/contact load, without yet modeling photons or CMB transfer functions.
+\end{enumerate}
+
+The CMB-imprint conjecture should remain a later phenomenological layer. Its Lean role, at most initially, is to motivate the low-mode projection notation and the distinction between direct photon inheritance and compressed boundary-condition memory.
+
+\section{Summary of formal claims}
+
+The formal claims of this note are:
+\begin{enumerate}[label=(\arabic*)]
+    \item Late-stage radiation-only dilution creates a closure obstruction if no neighboring support or reorigin event intervenes.
+    \item If the obstruction is radiation-only rather than material-frontier based, re-instantiation localizes naturally at the persistent origin node.
+    \item Persistent reorigin nodes plus overlapping radiation/contact supports convert the global geometry requirement from rigid packing to finite-multiplicity covering.
+    \item The $S^3$-only gate allows external radiation/contact support to contribute to boundary load without direct photon inheritance.
+    \item The Manyverse is therefore a rhythmic reorigin-covering complex, not necessarily an exact HCP/FCC/BCC lattice or an edge-budding foam.
+    \item If the $S^3$ gate preserves low angular modes of the external overlap field, then the low-multipole CMB residuals of a branch may contain a compressed imprint of the local Manyverse neighborhood.
+\end{enumerate}
+
+\section{Conclusion}
+
+The Manyverse proposed here is not a collection of independent universes randomly nucleating at expanding edges. It is a locally finite system of persistent reorigin nodes whose radiation/contact supports overlap to prevent nothingness and whose branch cycles are isolated by an $S^3$-only reset gate. Reorigin changes the global problem. Exact closure no longer appears to require a single rigid packing topology. It requires a finite-multiplicity cover with rhythmic recurrence.
+
+This architecture also gives a plausible place for observational consequence. External radiation/contact fields cannot enter a new branch directly as photons, but the $S^3$ gate may preserve their lowest angular moments as boundary-load anisotropy. Such an imprint would not reconstruct the full Manyverse. At best it would encode the coarse local neighborhood of our reorigin node, and only through the largest angular modes of the CMB. This makes the low-$\ell$ sky, especially temperature-polarization consistency tests, the natural first arena for turning the conjecture into a quantitative model.
+
+\begin{thebibliography}{9}
+
+\bibitem{DRK}
+Karl J. Kreder III.
+\newblock \emph{The Distinguished Reproducing Kernel}.
+\newblock Preprint, 2026.
+
+\bibitem{FixedPoint}
+Karl J. Kreder III.
+\newblock \emph{No Free Parameters -- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$}.
+\newblock Preprint, 2026.
+
+\bibitem{Thermo}
+Karl J. Kreder III.
+\newblock \emph{Exact Thermodynamic Laws on the Forced $\CH^2$ Geometry: Thermodynamic Consequences of the Distinguished Reproducing Kernel Fixed-Point Law}.
+\newblock Preprint, 2026.
+
+\bibitem{PlanckParams}
+Planck Collaboration.
+\newblock Planck 2018 results. VI. Cosmological parameters.
+\newblock \emph{Astronomy \& Astrophysics} 641, A6, 2020. arXiv:1807.06209.
+
+\bibitem{PlanckIsotropy}
+Planck Collaboration.
+\newblock Planck 2018 results. VII. Isotropy and statistics of the CMB.
+\newblock \emph{Astronomy \& Astrophysics} 641, A7, 2020. arXiv:1906.02552.
+
+\bibitem{PlanckNG}
+Planck Collaboration.
+\newblock Planck 2018 results. IX. Constraints on primordial non-Gaussianity.
+\newblock \emph{Astronomy \& Astrophysics} 641, A9, 2020. arXiv:1905.05697.
+
+\end{thebibliography}
+
+\end{document}

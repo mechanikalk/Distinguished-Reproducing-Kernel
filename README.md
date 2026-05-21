@@ -19,8 +19,19 @@ for the proof ladder toward the fixed point law.
   source.
 - `papers/no-free-parameters/pdf/no-free-parameters-unified.pdf` - generated
   unified manuscript PDF.
+- `papers/u2-stabilizer-selection/` - working-paper source, PDF, claim table,
+  and Lean map for the `CH^2 -> U(2)` compact local stabilizer result.
+- `papers/finite-boundary-load-cosmological-rebranching/` - downstream
+  cosmology paper workspace for finite `S^3` boundary/contact load and
+  metric-branch release.
+- `papers/manyverse-reorigin-covering/` - downstream cosmology paper workspace
+  for persistent reorigin nodes and radiation/contact covering.
+- `papers/inflation-s3-gate/` - downstream cosmology paper workspace for the
+  pre-radiative `S^3` gate and radiation-exclusion mechanism.
 - `docs/companion-papers.md` - index of companion sources and likely
   formalization targets.
+- `docs/reference-set.md` - full local paper reference manifest for the
+  `~/projects/physics` corpus.
 - `docs/roadmap.md` - formalization roadmap.
 - `Drk/` and `Drk.lean` - Lean source files.
 - `lakefile.lean` and `lean-toolchain` - Lean package configuration.

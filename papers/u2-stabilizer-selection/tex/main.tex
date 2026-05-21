@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{importedresult}[theorem]{Imported Result}
+\newtheorem{principle}[theorem]{Principle}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb{C}\mathbb{H}}
+\newcommand{\RH}{\mathbb{R}\mathbb{H}}
+\newcommand{\CP}{\mathbb{C}\mathbb{P}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\FPL}{\mathrm{FPL}}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\Ball}{\mathbb B^2}
+\newcommand{\Heis}{\mathcal H_3}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{From $\CH^2$ to $U(2)$\\
+\large Non-Projective DRK Closure and the Forced Compact Local Stabilizer}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The distinguished reproducing kernel (DRK) framework supplies a kernel-intrinsic setting in which geometry is determined by exact self-reproduction. The fixed point law (FPL) is the non-projective closure condition
+\[
+T_K=K,
+\]
+not merely $T_K=cK$. We import the prior DRK/FPL result that exact non-projective closure forces the geometry to be complex hyperbolic two-space, $X=\CH^2$. This paper proves the downstream local consequence. A primitive finite DRK evaluation carries a centered local reproduction datum: the evaluation point, the induced Hermitian complex two-frame, its finite unit shell, and the circle-fibered link structure of that shell. Requiring a compact local symmetry to preserve this full datum gives the full compact local reproduction group
+\[
+\Aut_{\mathrm{cpt}}(\mathcal D_x)\cong U(2).
+\]
+The same group appears in the Hermitian projective model of $\CH^2$: the interior point stabilizer in $\PU(2,1)$ is $U(2)$ up to conjugacy. Consequently
+\[
+U(2)\cong \frac{SU(2)\times U(1)}{\mathbb Z_2},
+\]
+so the primitive $SU(2)$--$U(1)$ compact package appears as a consequence of finite local reproduction in the FPL-forced $\CH^2$ geometry, not as an assumed gauge group. Boundary, geodesic, real, and fibration structures are retained as partial reproductions, degenerations, restrictions, or residues of the full local $U(2)$ structure.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The DRK framework begins with a reproducing kernel as the primitive object of geometric self-consistency \cite{drk}. The FPL imposes exact non-projective closure,
+\[
+T_K=K,
+\]
+where equality is literal rather than projective. The prior FPL result proves that this exact closure forces the geometry to be $\CH^2$ \cite{fpl}. This paper does not rederive that theorem. Its purpose is to prove the next implication:
+\[
+\CH^2
+\quad\Longrightarrow\quad
+U(2)
+\]
+for the full compact local symmetry attached to a primitive finite DRK evaluation.
+
+The central argument is positive rather than exclusionary. The compact group $U(2)$ is forced by full local reproduction: a primitive evaluation must carry not only a point value, but the centered Hermitian local shell and the circle-fibered link structure determined by the complex two-frame. Degenerate and sectoral objects are then interpreted downstream as partial reproductions of this complete local package.
+
+The theorem spine is:
+\begin{enumerate}[label=(\arabic*)]
+  \item import the FPL result that exact non-projective closure selects $X=\CH^2$;
+  \item identify the centered finite local reproduction datum $\mathcal D_x$ of a primitive evaluation state $K_x$;
+  \item compute the compact automorphism group of $\mathcal D_x$ and obtain $U(2)$;
+  \item check the same result by the standard interior stabilizer computation in $\PU(2,1)$;
+  \item classify boundary, real, geodesic, and fiber structures as partial reproductions or degenerations of the full local datum;
+  \item extract the compact factorization $U(2)\cong(SU(2)\times U(1))/\mathbb Z_2$ while keeping gauge-physics interpretation downstream.
+\end{enumerate}
+
+\begin{remark}[Scope of the uniqueness claim]
+The claim is not that $U(2)$ has no proper compact subgroups or that no proper subgroup can act nontrivially on $\mathbb C^2$. For example, $SU(2)$ is a proper nondegenerate subgroup. The claim is sharper: before adding any extra datum, restriction, determinant normalization, chosen fiber, boundary point, or real slice, the full compact automorphism group of the primitive finite Hermitian reproduction datum is $U(2)$. Proper subgroups arise only after additional choices or as residues.
+\end{remark}
+
+\begin{remark}[Interpretation firewall]
+The result is a structural local-stabilizer theorem. It does not derive coupling constants, charge assignments, electroweak symmetry breaking, Higgs dynamics, mass spectra, $SU(3)$, generations, or the full Standard Model. The only physical reading allowed here is that the compact $SU(2)$--$U(1)$ package is exposed by the local geometry selected downstream of exact closure.
+\end{remark}
+
+\section{Imported DRK/FPL results}
+
+\begin{importedresult}[DRK setup]
+The DRK framework supplies a kernel-intrinsic geometry in which the local primitive is the evaluation operation associated with the reproducing kernel \cite{drk}.
+\end{importedresult}
+
+\begin{importedresult}[Geometry forced by the FPL]
+The prior FPL theorem proves that the exact non-projective fixed point law
+\[
+T_K=K
+\]
+forces the geometry to be
+\[
+X=\CH^2.
+\]
+This paper works downstream of that result \cite{fpl}.
+\end{importedresult}
+
+\begin{remark}[Role of non-projective normalization]
+The FPL is not the projective relation $T_K=cK$. Non-projective normalization is used in the prior result to force the geometry to be $\CH^2$. Once $\CH^2$ is imported, the stabilizer computation below depends on the local Hermitian geometry of finite interior evaluations. Positive scalar conventions in a displayed diagonal kernel do not change the interior locus or its compact stabilizer type.
+\end{remark}
+
+\section{The Hermitian projective model and the origin of PU(2,1)}
+
+The group $\PU(2,1)$ is not an additional gauge input. It appears downstream from the Hermitian projective model of $\CH^2$.
+
+Let $V=\mathbb C^3$ carry a Hermitian form of signature $(2,1)$,
+\[
+\langle Z,W\rangle
+=Z_1\overline W_1+Z_2\overline W_2-Z_3\overline W_3.
+\]
+Complex hyperbolic two-space is the set of negative complex lines,
+\[
+\CH^2
+=\bigl\{[Z]\in\mathbb P(V):\langle Z,Z\rangle<0\bigr\},
+\]
+and its ideal boundary is the set of null complex lines,
+\[
+\partial\CH^2
+=\bigl\{[Z]\in\mathbb P(V):\langle Z,Z\rangle=0\bigr\}.
+\]
+The linear transformations preserving $\langle\cdot,\cdot\rangle$ form $U(2,1)$. Since the geometry is projective, scalar matrices act trivially on lines. Therefore the holomorphic isometry group is
+\[
+\PU(2,1)=U(2,1)/U(1)_{\mathrm{center}},
+\]
+as in the standard theory of complex hyperbolic geometry \cite{goldman,parker-nchg}.
+
+\section{Primitive evaluation and local reproduction data}
+
+\begin{definition}[Kernel evaluation state]
+Let $K$ be the DRK kernel on the FPL-forced geometry $X=\CH^2$. A kernel evaluation state at $x\in X$ is
+\[
+K_x:=K(\cdot,x).
+\]
+\end{definition}
+
+\begin{principle}[Primitive evaluation principle]
+In a DRK kernel geometry, the primitive local probe is a single finite evaluation state $K_x$. Finite linear combinations, sector-supported states, distributional states, and boundary states are composite, restricted, or limiting constructions built from the primitive evaluation operation. They are not primitive local states for the local reproduction theorem.
+\end{principle}
+
+\begin{definition}[Hermitian local frame]
+Let $x\in\CH^2$ be represented by a negative line $L\subset V$. The positive Hermitian local frame is
+\[
+E_x:=L^\perp.
+\]
+Equivalently,
+\[
+T_x\CH^2\cong \operatorname{Hom}(L,L^\perp),
+\]
+and after choosing a unit representative of the negative line, this tangent frame is identified with the positive complex two-plane $E_x$. Thus $E_x$ carries the Hermitian two-frame attached to the finite interior evaluation.
+\end{definition}
+
+\begin{definition}[Centered local shell and link]
+The centered unit shell of the local Hermitian frame is
+\[
+S(E_x):=\{v\in E_x:\|v\|=1\}.
+\]
+Since $E_x\cong\mathbb C^2$, one has $S(E_x)\cong S^3$. Its complex lines define the Hopf link structure
+\[
+S^1\longrightarrow S(E_x)\longrightarrow \mathbb P(E_x)\cong\CP^1.
+\]
+This is the finite local shell/link attached to the interior evaluation state $K_x$.
+\end{definition}
+
+\begin{definition}[Centered local reproduction datum]
+The centered local reproduction datum attached to $K_x$ is the tuple
+\[
+\mathcal D_x:=\bigl(x,E_x,h_x,S(E_x),\pi_x:S(E_x)\to\mathbb P(E_x)\bigr),
+\]
+where $h_x$ is the Hermitian form on $E_x$ and $\pi_x$ is the complex-line projection whose fibers are circles. The datum records exactly the finite Hermitian local shell and its circle-fibered link structure.
+\end{definition}
+
+\begin{principle}[Full local reproduction]
+A primitive DRK evaluation is locally reproduced only by transformations preserving the full datum $\mathcal D_x$. Thus a local reproduction symmetry must preserve the center $x$, the complex vector-space structure of $E_x$, the Hermitian form $h_x$, the unit shell $S(E_x)$, and the complex-line fibration $\pi_x$. A transformation preserving only an isolated circle, boundary trace, real slice, null flag, or sector gives a partial reproduction rather than full local reproduction.
+\end{principle}
+
+\begin{remark}[Why this is not definitionally $U(2)$]
+The full local reproduction principle specifies the geometric datum to be reproduced; it does not name its automorphism group. The following theorem computes that group. The distinction matters: preserving only the bare real sphere $S^3$ would allow the larger real group $O(4)$, while preserving only one circle fiber would retain only a $U(1)$ residue. The datum $\mathcal D_x$ is the finite Hermitian shell/link package intrinsic to a DRK evaluation in $\CH^2$.
+\end{remark}
+
+\section{Full local reproduction forces U(2)}
+
+\begin{theorem}[Full local reproduction forces $U(2)$]
+Let the FPL force the DRK geometry to be $X=\CH^2$. Let $K_x$ be a primitive finite interior evaluation state, and let $\mathcal D_x$ be its centered local reproduction datum. The compact automorphism group of $\mathcal D_x$ is
+\[
+\Aut_{\mathrm{cpt}}(\mathcal D_x)=U(E_x)\cong U(2).
+\]
+\end{theorem}
+
+\begin{proof}
+An automorphism of $\mathcal D_x$ fixes the center $x$ and acts complex-linearly on the Hermitian two-frame $E_x$. Since it preserves the Hermitian form $h_x$, it is an element of $U(E_x)$.
+
+Conversely, every element of $U(E_x)$ preserves $h_x$, hence preserves the unit shell $S(E_x)$. It maps complex lines in $E_x$ to complex lines in $E_x$, and therefore maps the circle fibers of
+\[
+\pi_x:S(E_x)\to\mathbb P(E_x)
+\]
+to circle fibers. Thus every element of $U(E_x)$ preserves the entire datum $\mathcal D_x$.
+
+Therefore the compact automorphism group of the centered local reproduction datum is exactly $U(E_x)$. Since $E_x$ has complex dimension two, $U(E_x)\cong U(2)$.
+\end{proof}
+
+\begin{corollary}[Nondegeneracy as a consequence of full reproduction]
+Full local reproduction preserves a finite positive Hermitian complex two-frame. Hence nondegeneracy of the local compact frame is a consequence of the reproduction datum, not the primary criterion.
+\end{corollary}
+
+\section{Agreement with the interior stabilizer computation}
+
+The positive reproduction argument agrees with the standard stabilizer computation in the Hermitian projective model.
+
+\begin{theorem}[Interior stabilizer computation]
+For any interior point $x\in\CH^2$,
+\[
+\Stab_{\PU(2,1)}(x)\cong U(2),
+\]
+uniquely up to conjugacy.
+\end{theorem}
+
+\begin{proof}
+By transitivity of $\PU(2,1)$ on $\CH^2$, it is enough to compute the stabilizer of the origin $o=[0:0:1]$. Let $L=\mathbb C e_3$ be the corresponding negative line. An element of $U(2,1)$ stabilizing $L$ also preserves the positive Hermitian complement
+\[
+E=L^\perp\cong\mathbb C^2.
+\]
+Thus the stabilizer in $U(2,1)$ has block form
+\[
+U(2)\times U(1),
+\]
+where $U(2)$ acts on $E$ and $U(1)$ acts on $L$. Projectivization quotients by the common scalar center, giving
+\[
+P(U(2)\times U(1))\cong U(2).
+\]
+Therefore $\Stab_{\PU(2,1)}(o)\cong U(2)$. Since every interior point is conjugate to $o$, every interior stabilizer is conjugate to $U(2)$ \cite{goldman,parker-nchg}.
+\end{proof}
+
+\section{Finite interior localization as a consistency check}
+
+The preceding theorem is the primary positive argument. The usual finite/nondegenerate localization test is consistent with it and identifies the same interior locus.
+
+\begin{definition}[Ball model diagonal]
+Write
+\[
+\Ball=\{z\in\mathbb C^2:\|z\|<1\}.
+\]
+For the localization argument it is enough to use a positive radial diagonal form
+\[
+K(z,z)=C(1-\|z\|^2)^{-\alpha},
+\qquad C>0,
+\qquad \alpha>0.
+\]
+For the standard $\CH^2$ Bergman normalization, $\alpha=3$.
+\end{definition}
+
+\begin{lemma}[Finite diagonal locus]
+For the displayed diagonal form,
+\[
+K(z,z)<\infty
+\quad\Longleftrightarrow\quad
+\|z\|<1.
+\]
+Moreover $K(z,z)\to\infty$ as $\|z\|\to1^-$.
+\end{lemma}
+
+\begin{proof}
+This follows immediately from $C>0$, $\alpha>0$, and $1-\|z\|^2\to0^+$ at the boundary.
+\end{proof}
+
+\begin{lemma}[Full-rank Hermitian local frame]
+Where $\|z\|<1$,
+\[
+g_{i\bar j}(z):=\partial_i\partial_{\bar j}\log K(z,z)
+=\alpha\left(
+\frac{\delta_{ij}}{1-\|z\|^2}
++
+\frac{\bar z_i z_j}{(1-\|z\|^2)^2}
+\right).
+\]
+This form is finite, positive definite, and of full complex rank two.
+\end{lemma}
+
+\begin{proof}
+The formula follows by differentiating
+\[
+\log K(z,z)=\log C-\alpha\log(1-\|z\|^2).
+\]
+For any nonzero $v\in\mathbb C^2$,
+\[
+\sum_{i,j}g_{i\bar j}v_i\overline v_j
+=
+\alpha\left(
+\frac{\|v\|^2}{1-\|z\|^2}
++
+\frac{|\langle v,z\rangle|^2}{(1-\|z\|^2)^2}
+\right)>0,
+\]
+since $\alpha>0$ and $\|z\|<1$. Hence the local frame is positive definite and full rank.
+\end{proof}
+
+\section{Boundary and sectoral structures as partial reproductions}
+
+\begin{lemma}[Boundary quotient frame]
+Let $L\subset V$ be a null complex line, representing a boundary point $\xi\in\partial\CH^2$. Then
+\[
+L\subset L^\perp,
+\]
+and the quotient
+\[
+L^\perp/L
+\]
+is positive definite of complex dimension $1$. Consequently the compact unitary quotient-frame symmetry intrinsically available at the null line is only
+\[
+U(L^\perp/L)\cong U(1),
+\]
+not $U(2)$.
+\end{lemma}
+
+\begin{proof}
+Because $L$ is null, every vector in $L$ is orthogonal to $L$, so $L\subset L^\perp$. Since $V$ has complex dimension $3$, $L^\perp$ has complex dimension $2$, and $L^\perp/L$ has complex dimension $1$. The Hermitian form descends to a positive definite form on this quotient. Thus the residual compact quotient-frame symmetry is $U(1)$.
+\end{proof}
+
+\begin{theorem}[Boundary stabilizer degeneration]
+Let $\xi\in\partial\CH^2$ be a boundary point. Its stabilizer in $\PU(2,1)$ is parabolic. In a Heisenberg chart it has the form
+\[
+\Stab_{\PU(2,1)}(\xi)
+\cong
+\Heis\rtimes\bigl(\mathbb R_{>0}\times U(1)\bigr),
+\]
+up to projective conventions. Thus the boundary retains a $U(1)$ compact quotient-frame residue together with noncompact Heisenberg and dilation data.
+\end{theorem}
+
+\begin{proof}
+The stabilizer of a boundary point preserves a null line and therefore the null flag
+\[
+L\subset L^\perp\subset V.
+\]
+This is a parabolic stabilizer. The compact unitary part acts on the quotient $L^\perp/L$, which is a positive complex line by the preceding lemma, and is therefore $U(1)$. The remaining directions are the standard unipotent Heisenberg translations and the noncompact dilation factor of the boundary model \cite{goldman,kalane-parker}.
+\end{proof}
+
+\begin{definition}[Sectoral object]
+A sectoral object in or on $\CH^2$ is a proper geometric structure retained after imposing additional data beyond a finite interior evaluation. Relevant examples are
+\[
+\CH^1,
+\quad
+\RH^2,
+\quad
+\RH^1,
+\quad
+C\text{-circles},
+\quad
+R\text{-circles},
+\quad
+S^1\text{ Hopf fibers}.
+\]
+\end{definition}
+
+\begin{theorem}[Sector restriction theorem]
+Among the sectoral objects listed above, each is a partial reproduction of the full local $U(2)$ package: a complex-sector restriction, real-form restriction, one-dimensional descent, boundary trace, or phase residue. None is an alternative compact group supporting full centered local reproduction.
+\end{theorem}
+
+\begin{proof}
+A complex geodesic $\CH^1\subset\CH^2$ is determined by a signature $(1,1)$ complex two-plane $W\subset V$ and has stabilizer of $P(U(1,1)\times U(1))$-type; it preserves an extended holomorphic sector rather than a free Hermitian two-frame. A totally real Lagrangian plane $\RH^2$ imposes a real form and has stabilizer of $PO(2,1)$-type. A real geodesic $\RH^1$ further specifies an axis or endpoint pair. C-circles and R-circles are boundary traces of complex and real sectors. A Hopf fiber keeps only an $S^1\cong U(1)$ phase circle in a chosen boundary or local shell decomposition. Therefore each object preserves less than the full centered Hermitian shell/link datum $\mathcal D_x$.
+\end{proof}
+
+\section{Compact factor decomposition}
+
+\begin{theorem}[Compact factor decomposition]
+There is a canonical isomorphism
+\[
+U(2)\cong \frac{SU(2)\times U(1)}{\mathbb Z_2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+\Phi:SU(2)\times U(1)\longrightarrow U(2),
+\qquad
+\Phi(S,\zeta)=\zeta S.
+\]
+This is a homomorphism. It is surjective: if $A\in U(2)$, choose $\zeta\in U(1)$ with $\zeta^2=\det A$, and set $S=\zeta^{-1}A$. Then $S\in SU(2)$ and $A=\zeta S$.
+
+The kernel consists of pairs $(S,\zeta)$ with $\zeta S=I$. Thus $S=\zeta^{-1}I$, and the condition $\det S=1$ gives $\zeta^{-2}=1$. Hence $\zeta=\pm1$, and
+\[
+\ker\Phi=\{(I,1),(-I,-1)\}\cong\mathbb Z_2.
+\]
+The first isomorphism theorem gives
+\[
+U(2)\cong (SU(2)\times U(1))/\mathbb Z_2.
+\]
+\end{proof}
+
+\section{Gauge corollary}
+
+\begin{corollary}[Primitive compact gauge package]
+Let $x\in\CH^2$ be a primitive finite DRK evaluation and let $E_x$ be its Hermitian two-frame. The compact local reproduction group is
+\[
+G_{\mathrm{loc}}\cong U(E_x)\cong U(2),
+\]
+and hence
+\[
+G_{\mathrm{loc}}\cong \frac{SU(2)\times U(1)}{\mathbb Z_2}.
+\]
+Under the local-frame identification, the determinant character
+\[
+\det_{E_x}:U(E_x)\to U(1)
+\]
+exposes the phase factor, while its kernel is $SU(E_x)\cong SU(2)$.
+\end{corollary}
+
+\section{Conclusion}
+
+The DRK setup supplies kernel-intrinsic evaluation states, and the imported FPL theorem forces the geometry to be $\CH^2$. Once a primitive finite evaluation is required to reproduce its full centered Hermitian shell/link datum, the compact local reproduction group is forced to be
+\[
+U(2).
+\]
+This positive reproduction theorem agrees with the standard interior stabilizer computation
+\[
+\Stab_{\PU(2,1)}(x)\cong U(2),
+\]
+and it clarifies the role of boundary and sectoral structures as partial reproductions or degenerations. The compact factor decomposition
+\[
+U(2)\cong\frac{SU(2)\times U(1)}{\mathbb Z_2}
+\]
+then exposes the primitive $SU(2)$--$U(1)$ package downstream of non-projective closure, rather than as an external gauge postulate.
+
+\begin{thebibliography}{9}
+
+\bibitem{drk}
+Karl J. Kreder III,
+\textit{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{fpl}
+Karl J. Kreder III,
+\textit{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$},
+preprint, 2026.
+
+\bibitem{goldman}
+W. M. Goldman,
+\textit{Complex Hyperbolic Geometry},
+Oxford Mathematical Monographs, Oxford University Press, 1999.
+
+\bibitem{parker-nchg}
+J. R. Parker,
+\textit{Notes on Complex Hyperbolic Geometry},
+course notes.
+
+\bibitem{kalane-parker}
+A. Kalane and J. R. Parker,
+``The geometry of C-circles and R-circles in complex hyperbolic space,''
+\textit{Mathematische Zeitschrift} \textbf{303}, article 9, 2023.
+
+\end{thebibliography}
+
+\end{document}
