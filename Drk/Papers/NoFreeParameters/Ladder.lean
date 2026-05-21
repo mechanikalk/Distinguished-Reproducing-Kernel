@@ -27,6 +27,139 @@ theorem not_projectivelyClosed_of_nonProjectiveExact
     (h : NonProjectiveExact P) : ¬ ProjectivelyClosed P :=
   h.not_projectivelyClosed
 
+/-- Source data for the Section 8 exterior-absorption side of the FPL ladder.
+
+This separates the reusable library input from the paper-facing route names:
+any construction that supplies a channel selection and exterior absorption data
+can feed the same final-selection theorem. -/
+structure ExteriorAbsorptionSource (P : ReproductionProblem) where
+  channelSelection : ChannelSelection P
+  exteriorAbsorption : ExteriorAbsorptionData P
+
+namespace ExteriorAbsorptionSource
+
+variable {P : ReproductionProblem}
+
+/-- Package already-constructed channel-selection and exterior-absorption
+data as a reusable ladder source. -/
+def ofData
+    (channelSelection : ChannelSelection P)
+    (exteriorAbsorption : ExteriorAbsorptionData P) :
+    ExteriorAbsorptionSource P where
+  channelSelection := channelSelection
+  exteriorAbsorption := exteriorAbsorption
+
+/-- The source keeps the exterior-absorption form. -/
+def form (S : ExteriorAbsorptionSource P) : SectionAbsorptionForm P :=
+  S.exteriorAbsorption.form
+
+/-- Section 8 compatibility hypotheses provide an exterior-absorption source. -/
+noncomputable def ofExteriorAbsorptionHypotheses
+    {A : SectionAbsorptionForm P}
+    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A) :
+    ExteriorAbsorptionSource P :=
+  ofData hAbs.singleChannel.selection hAbs.toExteriorAbsorptionData
+
+/-- A Hermitian positive kernel with its Section 8 witnesses provides an
+exterior-absorption source. -/
+noncomputable def ofHermitianKernel
+    (K : Upstream.HermitianKernel P.Point)
+    (hdiag : K.HasStrictlyPositiveDiagonal)
+    (hK : P.Kernel = K)
+    (channelSelection : ChannelSelection P)
+    (absorber : SectionAbsorber P)
+    (absorber_channel_eq : absorber.channel = channelSelection.channel)
+    (complexDimension boundaryContactDegree : Nat)
+    (boundaryContactDegree_eq_absorber :
+      boundaryContactDegree = absorber.boundaryContactDegree)
+    (contactCompatible :
+      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+        channelSelection.channel absorber absorber_channel_eq
+        complexDimension boundaryContactDegree
+        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
+    (rankOneExterior :
+      RankOneExteriorData
+        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
+          channelSelection.channel absorber absorber_channel_eq
+          complexDimension boundaryContactDegree
+          boundaryContactDegree_eq_absorber)) :
+    ExteriorAbsorptionSource P :=
+  ofData channelSelection
+    (ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
+      channelSelection.channel absorber absorber_channel_eq
+      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+      contactCompatible rankOneExterior)
+
+end ExteriorAbsorptionSource
+
+/-- Source data for the global Bergman power-law side of the FPL ladder.
+
+Closed-form, radial-weight, and Taylor-path routes all reduce to this common
+object before the final FPL selection theorem is applied. -/
+structure GlobalPowerLawSource (P : ReproductionProblem) where
+  globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
+
+namespace GlobalPowerLawSource
+
+variable {P : ReproductionProblem}
+
+/-- Package an already-constructed global Bergman power law as a source. -/
+def ofGlobalPowerLaw
+    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
+    GlobalPowerLawSource P where
+  globalPowerLaw := globalPowerLaw
+
+/-- Closed-form Euclidean ball data provides a global power-law source. -/
+noncomputable def ofClosedFormEuclideanBall
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
+    GlobalPowerLawSource P :=
+  ofGlobalPowerLaw
+    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
+      closedForm)
+
+/-- GBR radial-weight rigidity provides a global power-law source. -/
+def ofGlobalRadialWeight
+    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
+    GlobalPowerLawSource P :=
+  ofGlobalPowerLaw
+    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
+
+/-- GBR radial-weight proof data carries a global power-law source. -/
+def ofRadialWeightRigidityProofData
+    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
+    GlobalPowerLawSource P :=
+  ofGlobalPowerLaw radialData.globalPowerLaw
+
+/-- GBR Taylor-path rigidity provides a global power-law source. -/
+def ofTaylorPathGlobalBergmanRigidity
+    (taylorPath :
+      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
+    GlobalPowerLawSource P :=
+  ofGlobalPowerLaw
+    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
+
+/-- GBR Taylor-path proof data carries a global power-law source. -/
+def ofTaylorPathRigidityProofData
+    (taylorData :
+      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
+    GlobalPowerLawSource P :=
+  ofGlobalPowerLaw taylorData.globalPowerLaw
+
+/-- The selected global power-law source supplies the kernel equality needed by
+the final ladder. -/
+theorem kernel_eq_powerLaw (S : GlobalPowerLawSource P) :
+    P.Kernel = S.globalPowerLaw.powerLaw.modelKernel :=
+  S.globalPowerLaw.kernel_eq_powerLaw
+
+/-- The selected global power-law source supplies Hermitian symmetry of the
+model kernel. -/
+theorem kernel_hermitian (S : GlobalPowerLawSource P) (z w : P.Point) :
+    P.Kernel w z = star (P.Kernel z w) :=
+  S.globalPowerLaw.kernel_hermitian z w
+
+end GlobalPowerLawSource
+
 /-- The paper-level theorem ladder as explicit named data.
 
 The analytic and geometric work is still represented by fields here, but the
@@ -34,26 +167,68 @@ top-level selection theorem composes the named FPL theorem outputs directly
 rather than hiding steps behind an arbitrary implication.
 -/
 structure PaperLadder (P : ReproductionProblem) where
-  channelSelection : ChannelSelection P
-  exteriorAbsorption : ExteriorAbsorptionData P
-  globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
+  exteriorSource : ExteriorAbsorptionSource P
+  globalSource : GlobalPowerLawSource P
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
 
-/-- Canonical constructor for the common four-field paper ladder source. -/
+namespace PaperLadder
+
+variable {P : ReproductionProblem}
+
+/-- The ladder's selected reproduction channel. -/
+def channelSelection (L : PaperLadder P) : ChannelSelection P :=
+  L.exteriorSource.channelSelection
+
+/-- The ladder's Section 8 exterior-absorption source. -/
+def exteriorAbsorption (L : PaperLadder P) : ExteriorAbsorptionData P :=
+  L.exteriorSource.exteriorAbsorption
+
+/-- The ladder's global Bergman power-law source. -/
+def globalPowerLaw (L : PaperLadder P) :
+    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
+  L.globalSource.globalPowerLaw
+
+end PaperLadder
+
+/-- Canonical constructor for the source-record paper ladder. -/
+def paper_ladder_of_sources
+    {P : ReproductionProblem}
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    PaperLadder P where
+  exteriorSource := exteriorSource
+  globalSource := globalSource
+  globalTopology := globalTopology
+
+/-- The source-record ladder constructor stores the supplied global power-law
+source. -/
+@[simp]
+theorem paper_ladder_of_sources_globalPowerLaw
+    {P : ReproductionProblem}
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
+    (paper_ladder_of_sources exteriorSource globalSource
+      globalTopology).globalPowerLaw = globalSource.globalPowerLaw :=
+  rfl
+
+/-- Compatibility constructor for callers that still provide the two sources as
+raw channel/exterior data plus a raw global power-law package. -/
 def paper_ladder_of_globalPowerLaw
     {P : ReproductionProblem}
     (channelSelection : ChannelSelection P)
     (exteriorAbsorption : ExteriorAbsorptionData P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
-    PaperLadder P where
-  channelSelection := channelSelection
-  exteriorAbsorption := exteriorAbsorption
-  globalPowerLaw := globalPowerLaw
-  globalTopology := globalTopology
+    PaperLadder P :=
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
+    globalTopology
 
-/-- The canonical four-field ladder constructor stores the supplied
-global power-law package. -/
+/-- The compatibility four-input ladder constructor stores the supplied global
+power-law package. -/
 @[simp]
 theorem paper_ladder_of_globalPowerLaw_globalPowerLaw
     {P : ReproductionProblem}
@@ -74,8 +249,10 @@ noncomputable def paper_ladder_of_exterior_absorption_hypotheses
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw hAbs.singleChannel.selection
-    hAbs.toExteriorAbsorptionData globalTopology globalPowerLaw
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
+    globalTopology
 
 /-- The Section 8 ladder constructor uses the selected channel determined by
 the single-channel witness in the exterior-absorption hypotheses. -/
@@ -110,10 +287,10 @@ noncomputable def paper_ladder_of_closedFormEuclideanBall
     (closedForm :
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
     globalTopology
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm)
 
 /-- The closed-form Euclidean ball ladder constructor uses the GBR closed-form
 global power-law package as its global power-law field. -/
@@ -140,9 +317,10 @@ def paper_ladder_of_globalRadialWeight
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofGlobalRadialWeight globalWeight)
     globalTopology
-    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
 
 /-- The radial-weight ladder constructor uses GBR.1 as its global power-law
 field. -/
@@ -166,8 +344,10 @@ def paper_ladder_of_radialWeightRigidityProofData
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
-    globalTopology radialData.globalPowerLaw
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofRadialWeightRigidityProofData radialData)
+    globalTopology
 
 /-- The data-carrying radial-weight ladder constructor stores the GBR.1
 power-law package retained by the proof data. -/
@@ -191,9 +371,10 @@ def paper_ladder_of_taylorPathGlobalBergmanRigidity
     (taylorPath :
       GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofTaylorPathGlobalBergmanRigidity taylorPath)
     globalTopology
-    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
 
 /-- The Taylor-path ladder constructor uses GBR.6 as its global power-law
 field. -/
@@ -219,8 +400,10 @@ def paper_ladder_of_taylorPathRigidityProofData
     (taylorData :
       GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection exteriorAbsorption
-    globalTopology taylorData.globalPowerLaw
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofTaylorPathRigidityProofData taylorData)
+    globalTopology
 
 /-- The data-carrying Taylor-path ladder constructor stores the GBR.6
 power-law package retained by the proof data. -/
@@ -263,12 +446,12 @@ noncomputable def paper_ladder_of_hermitianKernelExteriorAbsorption
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
     PaperLadder P :=
-  paper_ladder_of_globalPowerLaw channelSelection
-    (ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
-      channelSelection.channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior)
-    globalTopology globalPowerLaw
+  paper_ladder_of_sources
+    (ExteriorAbsorptionSource.ofHermitianKernel K hdiag hK channelSelection
+      absorber absorber_channel_eq complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber contactCompatible rankOneExterior)
+    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
+    globalTopology
 
 /-- The Hermitian-kernel ladder constructor keeps the induced exterior
 absorption package as its exterior-absorption field. -/
@@ -1491,6 +1674,25 @@ noncomputable def selection_from_ladder
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data L h).canonical
 
+/-- Library-style final selection from the two reusable source records. -/
+noncomputable def selection_from_sources_data
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data
+    (paper_ladder_of_sources exteriorSource globalSource globalTopology) h
+
+/-- Paper-facing canonical normalization from reusable source records. -/
+noncomputable def selection_from_sources
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypotheses.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_sources_data exteriorSource globalSource globalTopology h).canonical
+
 /-- The structured final-selection output keeps the global power-law package
 stored in the theorem ladder. -/
 theorem selection_from_ladder_data_globalPowerLaw
@@ -1538,6 +1740,28 @@ noncomputable def selection_from_ladder_of_hypothesesData
     (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
     CanonicallyNormalizedCH2 P :=
   (selection_from_ladder_data_of_hypothesesData L h).canonical
+
+/-- Library-style final selection from reusable source records and concrete
+selection-hypothesis data. -/
+noncomputable def selection_from_sources_data_of_hypothesesData
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypothesesData.{u, v} P) :
+    SelectionFromLadderData.{u, v} P :=
+  selection_from_ladder_data_of_hypothesesData
+    (paper_ladder_of_sources exteriorSource globalSource globalTopology) h
+
+/-- Paper-facing canonical normalization from reusable source records and
+concrete selection-hypothesis data. -/
+noncomputable def selection_from_sources_of_hypothesesData
+    (exteriorSource : ExteriorAbsorptionSource P)
+    (globalSource : GlobalPowerLawSource P)
+    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
+    (h : SelectionHypothesesData.{u, v} P) :
+    CanonicallyNormalizedCH2 P :=
+  (selection_from_sources_data_of_hypothesesData exteriorSource globalSource
+    globalTopology h).canonical
 
 /-- Data-preserving final-selection route from a concrete hyperbolic Bergman
 package.  This avoids first hiding the BSO-selected boundary model behind the
@@ -1798,10 +2022,10 @@ noncomputable def selection_from_globalRadialWeight_data
     (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_globalRadialWeight channelSelection exteriorAbsorption
-      globalTopology globalWeight)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofGlobalRadialWeight globalWeight)
+    globalTopology h
 
 /-- GBR radial-weight route to the paper-facing canonical `CH²`
 normalization. -/
@@ -1877,10 +2101,10 @@ noncomputable def selection_from_radialWeightRigidityProofData_data
     (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_radialWeightRigidityProofData channelSelection
-      exteriorAbsorption globalTopology radialData)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofRadialWeightRigidityProofData radialData)
+    globalTopology h
 
 /-- Data-carrying GBR.1 radial-weight proof route to the paper-facing canonical
 `CH²` normalization. -/
@@ -1952,10 +2176,10 @@ noncomputable def selection_from_taylorPathGlobalBergmanRigidity_data
       GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_taylorPathGlobalBergmanRigidity channelSelection
-      exteriorAbsorption globalTopology taylorPath)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofTaylorPathGlobalBergmanRigidity taylorPath)
+    globalTopology h
 
 /-- GBR Taylor-path route to the paper-facing canonical `CH²` normalization. -/
 noncomputable def selection_from_taylorPathGlobalBergmanRigidity
@@ -2059,10 +2283,10 @@ noncomputable def selection_from_taylorPathRigidityProofData_data
       GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_taylorPathRigidityProofData channelSelection
-      exteriorAbsorption globalTopology taylorData)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofTaylorPathRigidityProofData taylorData)
+    globalTopology h
 
 /-- Data-carrying GBR Taylor-path proof route to the paper-facing canonical
 `CH²` normalization. -/
@@ -2164,10 +2388,10 @@ noncomputable def selection_from_exterior_absorption_globalRadialWeight_data
     (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_exterior_absorption_globalRadialWeight hAbs
-      globalTopology globalWeight)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofGlobalRadialWeight globalWeight)
+    globalTopology h
 
 /-- Section 8 exterior-absorption plus GBR radial-weight route to the
 paper-facing canonical `CH²` normalization. -/
@@ -2245,10 +2469,10 @@ noncomputable def
     (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_exterior_absorption_radialWeightRigidityProofData hAbs
-      globalTopology radialData)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofRadialWeightRigidityProofData radialData)
+    globalTopology h
 
 /-- Section 8 exterior-absorption plus data-carrying GBR.1 radial-weight proof
 route to the paper-facing canonical `CH²` normalization. -/
@@ -2327,10 +2551,10 @@ noncomputable def
       GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_exterior_absorption_taylorPathGlobalBergmanRigidity hAbs
-      globalTopology taylorPath)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofTaylorPathGlobalBergmanRigidity taylorPath)
+    globalTopology h
 
 /-- Section 8 exterior-absorption plus GBR Taylor-path route to the
 paper-facing canonical `CH²` normalization. -/
@@ -2443,10 +2667,10 @@ noncomputable def
       GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_exterior_absorption_taylorPathRigidityProofData hAbs
-      globalTopology taylorData)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofTaylorPathRigidityProofData taylorData)
+    globalTopology h
 
 /-- Section 8 exterior-absorption plus data-carrying GBR Taylor-path proof
 route to the paper-facing canonical `CH²` normalization. -/
@@ -2572,12 +2796,12 @@ noncomputable def selection_from_hermitianKernelExteriorAbsorption_data
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_hermitianKernelExteriorAbsorption K hdiag hK
-      channelSelection absorber absorber_channel_eq complexDimension
-      boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior globalPowerLaw globalTopology)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofHermitianKernel K hdiag hK channelSelection
+      absorber absorber_channel_eq complexDimension boundaryContactDegree
+      boundaryContactDegree_eq_absorber contactCompatible rankOneExterior)
+    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
+    globalTopology h
 
 /-- Hermitian-kernel Section 8 route to the paper-facing canonical `CH²`
 normalization. -/
@@ -2659,10 +2883,10 @@ noncomputable def selection_from_closedFormEuclideanBall_data
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_closedFormEuclideanBall channelSelection
-      exteriorAbsorption globalTopology closedForm)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
+    globalTopology h
 
 /-- Closed-form Euclidean-ball route to the paper-facing canonical `CH²`
 normalization. -/
@@ -2867,9 +3091,9 @@ noncomputable def
     (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
     (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData
-    (paper_ladder_of_closedFormEuclideanBall channelSelection
-      exteriorAbsorption globalTopology closedForm)
+  selection_from_sources_data_of_hypothesesData
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm) globalTopology
     (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
       hLocal)
 
@@ -2886,9 +3110,9 @@ noncomputable def
     (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
     (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData
-    (paper_ladder_of_closedFormEuclideanBall channelSelection
-      exteriorAbsorption globalTopology closedForm)
+  selection_from_sources_data_of_hypothesesData
+    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
+    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm) globalTopology
     (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
       hExact bsoData sorData)
 
@@ -3075,10 +3299,10 @@ noncomputable def selection_from_exterior_absorption_closedFormEuclideanBall_dat
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (h : SelectionHypotheses.{u, v} P) :
     SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data
-    (paper_ladder_of_exterior_absorption_closedFormEuclideanBall hAbs
-      globalTopology closedForm)
-    h
+  selection_from_sources_data
+    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
+    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
+    globalTopology h
 
 /-- Section 8 exterior-absorption plus closed-form Euclidean-ball route to the
 paper-facing canonical `CH²` normalization. -/
