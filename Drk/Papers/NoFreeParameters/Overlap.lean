@@ -452,26 +452,6 @@ def balancedKernelNormalizedOverlapData
   overlap := overlap
   denominator_comm := denominator_comm
 
-@[simp]
-theorem balancedKernelNormalizedOverlapData_overlap
-    {P : ReproductionProblem.{u}}
-    (overlap : KernelNormalizedOverlapData P)
-    (denominator_comm :
-      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
-    (balancedKernelNormalizedOverlapData overlap denominator_comm).overlap =
-      overlap :=
-  rfl
-
-@[simp]
-theorem balancedKernelNormalizedOverlapData_denominator_comm
-    {P : ReproductionProblem.{u}}
-    (overlap : KernelNormalizedOverlapData P)
-    (denominator_comm :
-      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
-    (balancedKernelNormalizedOverlapData
-      overlap denominator_comm).denominator_comm = denominator_comm :=
-  rfl
-
 /-- Kernel-normalized overlap together with the analytic phase/contrast data
 needed by FPL 2.1 and 2.5.
 
@@ -790,27 +770,6 @@ noncomputable def balancedKernelNormalizedCoincidenceData
   balancedOverlap := balancedOverlap
   exact_coincidence := exact_coincidence
 
-@[simp]
-theorem balancedKernelNormalizedCoincidenceData_balancedOverlap
-    {P : ReproductionProblem.{u}}
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    (balancedKernelNormalizedCoincidenceData
-      balancedOverlap exact_coincidence).balancedOverlap = balancedOverlap :=
-  rfl
-
-@[simp]
-theorem balancedKernelNormalizedCoincidenceData_exact_coincidence
-    {P : ReproductionProblem.{u}}
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    (balancedKernelNormalizedCoincidenceData
-      balancedOverlap exact_coincidence).exact_coincidence =
-      exact_coincidence :=
-  rfl
-
 /-- Closed-form Euclidean normalized coincidence data.
 
 The closed-form Euclidean kernel supplies the denominator and diagonal value.
@@ -1042,44 +1001,6 @@ noncomputable def closedFormEuclideanBalancedNormalizedCoincidenceData
   closedForm := closedForm
   balancedOverlap := balancedOverlap
   exact_coincidence := exact_coincidence
-
-@[simp]
-theorem closedFormEuclideanBalancedNormalizedCoincidenceData_closedForm
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    (closedFormEuclideanBalancedNormalizedCoincidenceData
-      closedForm balancedOverlap exact_coincidence).closedForm = closedForm :=
-  rfl
-
-@[simp]
-theorem closedFormEuclideanBalancedNormalizedCoincidenceData_balancedOverlap
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    (closedFormEuclideanBalancedNormalizedCoincidenceData
-      closedForm balancedOverlap exact_coincidence).balancedOverlap =
-      balancedOverlap :=
-  rfl
-
-@[simp]
-theorem closedFormEuclideanBalancedNormalizedCoincidenceData_exact_coincidence
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    (closedFormEuclideanBalancedNormalizedCoincidenceData
-      closedForm balancedOverlap exact_coincidence).exact_coincidence =
-      exact_coincidence :=
-  rfl
 
 /-- Build the closed-form Euclidean normalized-coincidence package from the
 closed-form kernel data and a supplied exact-coincidence witness. -/

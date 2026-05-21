@@ -55,32 +55,6 @@ noncomputable def ofKernelPhaseContrastOverlapData
     EulerCancellationData P :=
   ofPhaseContrastOverlap overlapData.toPhaseContrastOverlapData realizedBranch
 
-/-- The structured-overlap Euler-cancellation constructor keeps the packaged
-phase/contrast overlap. -/
-theorem ofKernelPhaseContrastOverlapData_overlap
-    (overlapData : KernelPhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap =
-      overlapData.toPhaseContrastOverlapData :=
-  rfl
-
-/-- The structured-overlap Euler-cancellation constructor keeps the packaged
-normalized-overlap function. -/
-theorem ofKernelPhaseContrastOverlapData_normalizedOverlap
-    (overlapData : KernelPhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap.normalizedOverlap =
-      overlapData.normalizedOverlap :=
-  rfl
-
-/-- The structured-overlap Euler-cancellation constructor carries the packaged
-phase/contrast compatibility proof. -/
-theorem ofKernelPhaseContrastOverlapData_phaseContrastCompatible
-    (overlapData : KernelPhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).overlap.PhaseContrastCompatible :=
-  overlapData.phaseContrastCompatible
-
 /-- Build Euler-cancellation data directly from a kernel-normalized overlap,
 once the analytic layer supplies holomorphy and phase/contrast certificates. -/
 noncomputable def ofKernelNormalizedOverlap
@@ -100,42 +74,6 @@ noncomputable def ofKernelNormalizedOverlap
       holomorphicCertificate certificate phase contrast contrastProfile
       phase_contrast_eq)
     realizedBranch
-
-/-- The kernel-normalized Euler-cancellation constructor keeps the packaged
-normalized-overlap function. -/
-theorem ofKernelNormalizedOverlap_normalizedOverlap
-    (kernelOverlap : KernelNormalizedOverlapData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        kernelOverlap.normalizedOverlap z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelNormalizedOverlap kernelOverlap holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap.normalizedOverlap =
-      kernelOverlap.normalizedOverlap :=
-  rfl
-
-/-- The kernel-normalized Euler-cancellation constructor carries the supplied
-phase/contrast compatibility proof. -/
-theorem ofKernelNormalizedOverlap_phaseContrastCompatible
-    (kernelOverlap : KernelNormalizedOverlapData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        kernelOverlap.normalizedOverlap z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelNormalizedOverlap kernelOverlap holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap.PhaseContrastCompatible := by
-  intro z w
-  exact phase_contrast_eq z w
 
 /-- Build Euler-cancellation data directly from closed-form Euclidean
 power-law data.  The closed form supplies the normalized-overlap denominator;
@@ -160,91 +98,6 @@ noncomputable def ofClosedFormEuclideanBall
       closedForm holomorphicCertificate certificate phase contrast
       contrastProfile phase_contrast_eq)
     realizedBranch
-
-/-- The closed-form Euclidean Euler-cancellation constructor keeps the
-closed-form normalized overlap. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap.normalizedOverlap =
-      (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap :=
-  rfl
-
-/-- The closed-form Euclidean Euler-cancellation constructor carries the
-closed-form diagonal normalized-overlap value. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop)
-    (z : P.Point) :
-    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap.normalizedOverlap
-      z z = 1 :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
-    closedForm z
-
-/-- The closed-form Euclidean Euler-cancellation constructor factors through
-the structured kernel phase/contrast package. -/
-theorem ofClosedFormEuclideanBall_overlapData
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap =
-      (KernelPhaseContrastOverlapData.ofClosedFormEuclideanBall
-        closedForm holomorphicCertificate certificate phase contrast
-        contrastProfile phase_contrast_eq).toPhaseContrastOverlapData :=
-  rfl
-
-/-- The closed-form Euclidean Euler-cancellation constructor carries the
-supplied phase/contrast compatibility proof. -/
-theorem ofClosedFormEuclideanBall_phaseContrastCompatible
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).overlap.PhaseContrastCompatible :=
-  (KernelPhaseContrastOverlapData.ofClosedFormEuclideanBall
-    closedForm holomorphicCertificate certificate phase contrast
-    contrastProfile phase_contrast_eq).phaseContrastCompatible
 
 variable (D : EulerCancellationData P)
 
@@ -318,60 +171,6 @@ theorem normalizedOverlap_eq_phaseContrast (z w : P.Point) :
       D.overlap.phase z w *
         D.overlap.contrastProfile (D.overlap.contrast z w) :=
   D.overlap.normalizedOverlap_eq_phaseContrast z w
-
-/-- The phase/contrast Euler-cancellation constructor vanishes on the realized
-branch immediately from the stored phase/contrast rewrite. -/
-theorem ofPhaseContrastOverlap_vanishesOnRealizedBranch
-    (overlap : PhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofPhaseContrastOverlap overlap realizedBranch).VanishesOnRealizedBranch :=
-  (ofPhaseContrastOverlap overlap realizedBranch).euler_cancellation
-
-/-- The structured-overlap Euler-cancellation constructor vanishes on the
-realized branch immediately from the stored phase/contrast rewrite. -/
-theorem ofKernelPhaseContrastOverlapData_vanishesOnRealizedBranch
-    (overlapData : KernelPhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelPhaseContrastOverlapData overlapData realizedBranch).VanishesOnRealizedBranch :=
-  (ofKernelPhaseContrastOverlapData overlapData realizedBranch).euler_cancellation
-
-/-- The kernel-normalized Euler-cancellation constructor vanishes on the
-realized branch immediately from the supplied phase/contrast rewrite. -/
-theorem ofKernelNormalizedOverlap_vanishesOnRealizedBranch
-    (kernelOverlap : KernelNormalizedOverlapData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        kernelOverlap.normalizedOverlap z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofKernelNormalizedOverlap kernelOverlap holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).VanishesOnRealizedBranch :=
-  (ofKernelNormalizedOverlap kernelOverlap holomorphicCertificate certificate
-    phase contrast contrastProfile phase_contrast_eq realizedBranch).euler_cancellation
-
-/-- The closed-form Euclidean Euler-cancellation constructor vanishes on the
-realized branch immediately from the supplied phase/contrast rewrite. -/
-theorem ofClosedFormEuclideanBall_vanishesOnRealizedBranch
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-      phase contrast contrastProfile phase_contrast_eq realizedBranch).VanishesOnRealizedBranch :=
-  (ofClosedFormEuclideanBall closedForm holomorphicCertificate certificate
-    phase contrast contrastProfile phase_contrast_eq realizedBranch).euler_cancellation
 
 end EulerCancellationData
 

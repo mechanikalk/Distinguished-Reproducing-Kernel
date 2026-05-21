@@ -325,15 +325,6 @@ theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   D.rejectsResidualScalarClosure R.toResidualScalarClosure
 
-/-- The data-level rejection agrees with the proposition-level route obtained
-by forgetting to `SelectionHypotheses`. -/
-theorem rejectsResidualScalarClosure_eq_toSelectionHypotheses
-    (D : SelectionHypothesesData.{u, v} P)
-    (R : ResidualScalarClosureData P) :
-    D.rejectsResidualScalarClosureData R =
-      D.toSelectionHypotheses.rejectsResidualScalarClosureData R :=
-  rfl
-
 end SelectionHypothesesData
 
 namespace SelectionHypotheses
@@ -380,15 +371,6 @@ theorem toUnifiedExactNormalizationData_selectedChannel
     (selection : ChannelSelection P) :
     (D.toUnifiedExactNormalizationData selection).selectedChannel =
       selection.channel :=
-  rfl
-
-/-- The data-level unified-normalization constructor agrees definitionally with
-the route obtained after forgetting to proposition-level selection hypotheses. -/
-theorem toUnifiedExactNormalizationData_eq_toSelectionHypotheses
-    (D : SelectionHypothesesData.{u, v} P)
-    (selection : ChannelSelection P) :
-    D.toUnifiedExactNormalizationData selection =
-      D.toSelectionHypotheses.toUnifiedExactNormalizationData selection :=
   rfl
 
 /-- Data-carrying selection hypotheses plus a channel selection produce unified
