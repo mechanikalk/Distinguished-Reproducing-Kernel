@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{postulate}{Postulate}[section]
+\newtheorem{remark}{Remark}[section]
+
+\title{Boundary Sector Reduction and Hawking Radiation\\
+\large A DRK Account of Exterior Thermal Readout}
+\author{Karl J. Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript develops a proof-first DRK account of Hawking radiation as a downstream
+correspondence of boundary sector reduction. The mathematical construction begins with the exact
+fixed-point law \(T_K(\Sigma)=K\), imports the closure-compatible \(\mathbb{CH}^2\) branch, derives
+a boundary-collapse radius from the formal condition \(\rho=1\), and constructs a boundary-preserved
+quotient by pushforward of the full outgoing density. The reduced boundary description is generally
+non-faithful: distinct full geometry--field densities may induce the same preserved boundary data.
+Boundary sector weights then provide the formal object to which a thermal radiation interpretation
+may be attached. Physical terminology enters only after the DRK objects have been constructed:
+the gravitational radius, horizon, exterior radiation, thermality, and information-loss language are
+stated as correspondence consequences rather than primitive assumptions.
+\end{abstract}
+
+\section{Logical order}
+
+The argument follows a proof-first organization. The primitive input is exact non-projective closure,
+\[
+T_K(\Sigma)=K.
+\]
+The normalized overlap, contrast, exact-normalized realized measure, and closure-compatible
+\(\mathbb{CH}^2\) branch are inherited from the upstream DRK and fixed-point-law results. This
+paper does not re-select the branch. It derives what follows once that branch is already in force.
+
+The mathematical order is:
+\[
+\begin{aligned}
+\text{exact closure}
+&\to \text{closure-compatible boundary geometry}\\
+&\to \text{boundary-collapse radius}\\
+&\to \text{boundary-preserved quotient}\\
+&\to \text{boundary sector weights}\\
+&\to \text{physical correspondence}.
+\end{aligned}
+\]
+Thus the physical interpretation is deliberately downstream. The paper first derives boundary
+objects inside the DRK formalism, and only afterward identifies those objects with familiar
+black-hole phenomena.
+
+\section{Imported upstream structure}
+
+\begin{theorem}[Imported exact closure data]
+Assume the exact fixed-point law
+\[
+T_K(\Sigma)=K.
+\]
+On the realized closure-compatible branch, the normalized overlap
+\[
+\widehat\Phi(A,B):=\frac{K(A,B)}{\sqrt{K(A,A)K(B,B)}}
+\]
+and contrast
+\[
+d(A,B):=-\log|\widehat\Phi(A,B)|
+\]
+are inherited from \(K\). The exact-normalized identity is diagonal:
+\[
+\widehat\Phi(A,B)=1\iff A=B,
+\qquad
+d(A,B)=0\iff A=B.
+\]
+\end{theorem}
+
+\begin{remark}
+The theorem records only the upstream input needed here. Exact closure belongs to the full
+reproducing structure. Effective non-unitarity appears later only after passing to a reduced
+preserved quotient.
+\end{remark}
+
+\begin{definition}[Closure-compatible construction]
+A construction is closure-compatible if it is formulated at the level of the exact closed
+reproducing structure and respects the fixed representative \(T_K(\Sigma)=K\) before any reduced
+quotient or physical interpretation is introduced.
+\end{definition}
+
+\section{Closure-compatible boundary geometry}
+
+\begin{definition}[\(\mathbb{CH}^2\) bulk chart]
+Model the boundary-forming geometric sector by a complex-hyperbolic bulk chart
+\[
+\mathbb{CH}^2 \simeq \{(\rho,\xi):0\leq \rho<1,\ \xi\in S^3\},
+\]
+where \(\rho\) is the bulk radial coordinate and \(S^3\) is the ideal boundary approached as
+\(\rho\to 1^{-}\).
+\end{definition}
+
+\begin{definition}[Exterior compactness coordinate]
+For a spherically symmetric mass \(M\), define the compactness coordinate
+\[
+\rho_M(r)^2:=\frac{2GM}{c^2 r},
+\qquad r>0.
+\]
+The associated lapse variable is
+\[
+\alpha_M(r)^2:=1-\rho_M(r)^2.
+\]
+\end{definition}
+
+\begin{definition}[Boundary-collapse radius]
+The boundary-collapse radius \(r_\partial\) is the radius at which the \(\mathbb{CH}^2\) radial
+coordinate reaches the ideal boundary:
+\[
+\rho_M(r_\partial)=1.
+\]
+\end{definition}
+
+\begin{proposition}[Boundary collapse determines the collapse radius]
+In the compactness-coordinate model,
+\[
+\rho_M(r_\partial)=1
+\]
+if and only if
+\[
+r_\partial=\frac{2GM}{c^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+\rho_M(r_\partial)^2=\frac{2GM}{c^2r_\partial}.
+\]
+The boundary condition \(\rho_M(r_\partial)=1\) gives
+\[
+1=\frac{2GM}{c^2r_\partial},
+\]
+and therefore
+\[
+r_\partial=\frac{2GM}{c^2}.
+\]
+At the same radius,
+\[
+\alpha_M(r_\partial)^2=1-\rho_M(r_\partial)^2=0.
+\]
+Thus the boundary-collapse condition and the lapse-vanishing condition agree.
+\end{proof}
+
+\begin{corollary}[Exterior approach to the \(S^3\) boundary]
+For \(r>r_\partial\), one has \(0<\rho_M(r)<1\). As \(r\to r_\partial^+\),
+\[
+(\rho_M(r),\xi)\to(1,\xi),
+\qquad
+\xi\in S^3.
+\]
+Thus exterior approach to the collapse radius is represented by approach to the ideal boundary of
+the \(\mathbb{CH}^2\) chart.
+\end{corollary}
+
+\section{Boundary-preserved quotient}
+
+\begin{definition}[Full geometry--field configuration space]
+Let \(\Sigma_{\mathrm{full}}\) denote a full outgoing configuration space including exterior field
+data, near-boundary data, inaccessible interior data, and geometric response data.
+\end{definition}
+
+\begin{definition}[Boundary-accessible observable family]
+A boundary-accessible observable family is a collection
+\[
+\mathcal O_{\partial}
+=\{F_\lambda:\Sigma_{\mathrm{full}}\to \mathcal V_\lambda\}_{\lambda\in\Lambda}
+\]
+whose values are preserved by the boundary compression structure.
+\end{definition}
+
+\begin{definition}[Boundary-preserved equivalence relation]
+Define
+\[
+Y\sim_{\partial}Y'
+\iff
+F_\lambda(Y)=F_\lambda(Y')
+\quad\text{for all }F_\lambda\in\mathcal O_{\partial}.
+\]
+The corresponding quotient and quotient map are
+\[
+\Sigma_{\partial}:=\Sigma_{\mathrm{full}}/\!\sim_{\partial},
+\qquad
+\Pi_{\partial}:\Sigma_{\mathrm{full}}\to\Sigma_{\partial}.
+\]
+\end{definition}
+
+\begin{proposition}[Boundary data as quotient pushforward]
+For a full outgoing density \(\rho_{\mathrm{full}}\), the boundary-preserved density is
+\[
+\rho_{\partial}:=(\Pi_{\partial})_*\rho_{\mathrm{full}}.
+\]
+Equivalently, for every measurable \(E\subseteq \Sigma_\partial\),
+\[
+\rho_{\partial}(E)=
+\int_{\Pi_\partial^{-1}(E)}
+\rho_{\mathrm{full}}(Y)\,d\mu_{\mathrm{full}}(Y).
+\]
+\end{proposition}
+
+\begin{proof}
+The map \(\Pi_\partial\) sends full configurations to their boundary-preserved equivalence classes.
+Pushing \(\rho_{\mathrm{full}}\) forward along \(\Pi_\partial\) therefore defines a measure on the
+quotient. Positivity is preserved because the integrand is nonnegative. Normalization is preserved
+because
+\[
+\rho_\partial(\Sigma_\partial)
+=
+\int_{\Pi_\partial^{-1}(\Sigma_\partial)}
+\rho_{\mathrm{full}}\,d\mu_{\mathrm{full}}
+=
+\int_{\Sigma_{\mathrm{full}}}
+\rho_{\mathrm{full}}\,d\mu_{\mathrm{full}}
+=1.
+\]
+\end{proof}
+
+\section{Non-faithfulness of boundary reduction}
+
+\begin{definition}[Boundary faithfulness]
+The boundary-preserved quotient is faithful if equality of boundary-preserved densities implies
+equality of full outgoing densities.
+\end{definition}
+
+\begin{theorem}[Criterion for non-faithfulness]
+Suppose there exist two full outgoing densities
+\[
+\rho_{\mathrm{full}}^{(1)}\neq \rho_{\mathrm{full}}^{(2)}
+\]
+such that
+\[
+(\Pi_\partial)_*\rho_{\mathrm{full}}^{(1)}
+=
+(\Pi_\partial)_*\rho_{\mathrm{full}}^{(2)}.
+\]
+Then the boundary-preserved quotient is non-faithful.
+\end{theorem}
+
+\begin{proof}
+Faithfulness requires equality of boundary-preserved densities to imply equality of full outgoing
+densities. The displayed pair violates that implication directly. Hence the quotient is non-faithful.
+\end{proof}
+
+\begin{proposition}[Non-faithfulness gives reduced non-invertibility]
+If the boundary-preserved quotient is non-faithful, then the reduced boundary description is
+non-invertible as a description of the full outgoing density.
+\end{proposition}
+
+\begin{proof}
+Non-faithfulness gives distinct full densities with the same boundary-preserved pushforward. Any
+inverse defined only on the reduced boundary density would have to assign a single full density to
+that common reduced value, and therefore could not recover both original full densities. Hence no
+inverse recovers the full outgoing density from the reduced boundary description.
+\end{proof}
+
+\section{Boundary sector weights}
+
+\begin{definition}[Boundary sector family]
+A boundary sector family is a measurable partition
+\[
+\mathcal R_\partial=\{R_\omega\}_{\omega\in\Omega}
+\]
+of \(\Sigma_\partial\), where \(\omega\) is a formal boundary-channel label.
+\end{definition}
+
+\begin{definition}[Boundary sector weights]
+The boundary sector weight associated with \(R_\omega\) is
+\[
+p_\omega:=\rho_\partial(R_\omega).
+\]
+\end{definition}
+
+\begin{definition}[Canonical boundary exponential family]
+Let \(E_\omega\) be a formal channel-energy label and let
+\[
+Z_\partial(\beta):=\sum_{\omega\in\Omega}e^{-\beta E_\omega}
+\]
+or the corresponding integral in the continuous case. Whenever \(Z_\partial(\beta)<\infty\), define
+\[
+p_\omega(\beta):=\frac{e^{-\beta E_\omega}}{Z_\partial(\beta)}.
+\]
+\end{definition}
+
+\begin{proposition}[Normalization of the boundary exponential family]
+Whenever \(Z_\partial(\beta)<\infty\), the weights \(p_\omega(\beta)\) form a normalized boundary
+sector law:
+\[
+\sum_{\omega\in\Omega}p_\omega(\beta)=1
+\]
+in the discrete case, with the analogous integral identity in the continuous case.
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+\sum_{\omega\in\Omega}p_\omega(\beta)
+=
+\frac{1}{Z_\partial(\beta)}
+\sum_{\omega\in\Omega}e^{-\beta E_\omega}
+=1.
+\]
+The continuous case is identical with the sum replaced by the defining integral for
+\(Z_\partial(\beta)\).
+\end{proof}
+
+\section{Boundary-compressed signatures}
+
+\begin{definition}[Boundary compression map]
+A boundary compression map is a refinement
+\[
+\mathcal B_{\partial}[\rho_{\mathrm{full}}]
+\]
+obtained by pushing full near-boundary density data toward the \(S^3\) boundary and retaining the
+boundary-accessible signal.
+\end{definition}
+
+\begin{proposition}[Boundary compression as refinement]
+If boundary-compressed data distinguish full configurations with identical raw boundary signatures,
+then boundary compression is a proper refinement of the raw boundary-preserved quotient.
+\end{proposition}
+
+\begin{proof}
+By hypothesis, the raw boundary signature identifies the configurations, while the compressed
+boundary data distinguish them. The compressed signature therefore factors through boundary data
+but not through the raw signature alone. This is precisely a proper refinement.
+\end{proof}
+
+\section{Physical correspondences}
+
+The preceding sections are formal DRK statements. The following postulates and corollaries attach
+the formal objects to the standard physical language.
+
+\begin{postulate}[Radius correspondence]
+The physical gravitational radius is identified with the derived boundary-collapse radius
+\(r_\partial\).
+\end{postulate}
+
+\begin{corollary}[Identification with the Schwarzschild radius]
+Since the Schwarzschild radius is
+\[
+r_s:=\frac{2GM}{c^2},
+\]
+and the derived boundary-collapse radius is
+\[
+r_\partial=\frac{2GM}{c^2},
+\]
+one has
+\[
+r_\partial=r_s.
+\]
+\end{corollary}
+
+\begin{postulate}[Horizon correspondence]
+The physical horizon is identified with the \(S^3\) ideal boundary reached by the
+\(\mathbb{CH}^2\) boundary-collapse limit.
+\end{postulate}
+
+\begin{corollary}[Horizon as boundary]
+Under the horizon correspondence, the horizon is the \(S^3\) boundary of the closure-compatible
+\(\mathbb{CH}^2\) radial model.
+\end{corollary}
+
+\begin{postulate}[Radiation correspondence]
+The observed exterior radiation law is identified with the boundary sector-weight law on
+\(\Sigma_\partial\).
+\end{postulate}
+
+\begin{corollary}[Thermal-form correspondence]
+If the canonical boundary exponential family applies and \(T=\beta^{-1}\) is the physical
+temperature identification, then the boundary sector weights take the thermal form
+\[
+p_\omega(T)=\frac{e^{-E_\omega/T}}{Z_\partial(T^{-1})}.
+\]
+\end{corollary}
+
+\begin{corollary}[Information-loss correspondence]
+If the boundary-preserved quotient is non-faithful, then the physical information-loss question is
+the question of whether the exterior boundary quotient is faithful to the full geometry--field
+structure. It is not a failure of exact closure.
+\end{corollary}
+
+\section{Open problems}
+
+The manuscript leaves several theorem-level problems for completion.
+
+\begin{enumerate}[label=(\arabic*)]
+\item derive the compactness coordinate \(\rho_M(r)^2=2GM/(c^2r)\) directly from exact closure rather
+than introducing it as the closure-compatible radial ansatz;
+\item prove non-faithfulness for a controlled geometry--field model rather than recording only the
+general criterion;
+\item identify exact hypotheses under which the boundary sector weights are forced into the canonical
+exponential family;
+\item compare the boundary-quotient formulation with Page-curve and island-style descriptions;
+\item determine whether late boundary data provide a proper refinement of early boundary data.
+\end{enumerate}
+
+\section{Conclusion}
+
+The formal result of the manuscript is a DRK boundary-reduction framework. Exact closure supplies the
+upstream branch and normalization data. The \(\mathbb{CH}^2\) boundary condition \(\rho=1\) defines
+a collapse radius. Boundary observables then define a quotient of the full geometry--field
+description, and the quotient pushforward gives the reduced boundary density. When this quotient is
+non-faithful, reduced exterior data cannot be inverted to recover the full outgoing density.
+
+The physical reading is downstream. The collapse radius is identified with the standard gravitational
+radius only after it is derived. The horizon is interpreted as the \(S^3\) boundary. Exterior
+radiation is interpreted as a boundary sector-weight law, and thermality corresponds to the canonical
+exponential form of that law. Information loss is therefore sharpened into a quotient question:
+whether the boundary-preserved exterior description is faithful to the full geometry--field
+structure.
+
+\begin{thebibliography}{9}
+
+\bibitem{drk}
+Karl J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint.
+
+\bibitem{fpl}
+Karl J. Kreder III,
+\emph{The Fixed Point Law},
+preprint.
+
+\bibitem{nonunitary}
+Karl J. Kreder III,
+\emph{Irreversible Sector Reduction and Effective Non-Unitary Dynamics},
+preprint.
+
+\bibitem{thermo}
+Karl J. Kreder III,
+\emph{Exact Thermodynamic Laws on the Forced \(\mathbb{CH}^2\) Geometry},
+preprint.
+
+\end{thebibliography}
+
+\end{document}
