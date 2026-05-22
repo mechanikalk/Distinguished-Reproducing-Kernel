@@ -266,11 +266,11 @@ theorem unifiedExactNormalization :
 
 /-- The ladder output preserves the primitive exact fixed-point law. -/
 theorem exactFixedPoint : ExactFixedPoint P := by
-  exact D.unified.nonProjectiveExact.1
+  exact D.unified.nonProjectiveExact.exactFixedPoint
 
 /-- The ladder output still rules out projective scalar closure. -/
 theorem not_projectivelyClosed : ¬ ProjectivelyClosed P := by
-  exact D.unified.nonProjectiveExact.2
+  exact D.unified.nonProjectiveExact.not_projectivelyClosed
 
 /-- The ladder output excludes residual scalar closure. -/
 theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
@@ -445,7 +445,7 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate :
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         S.kernelSubstate ⊂ S.closedState :=
-  D.unified.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_kernel_properSubstate
+  D.unified.nonProjectiveExact.exactFixedPoint.stateClosure_inputState_eq_kernel_closedState_and_kernel_properSubstate
 
 /-- The ladder output retains the full exact-closure pair output `(K, Σ')`. -/
 theorem closureOutput_eq_kernel_closedState :
@@ -496,7 +496,7 @@ theorem stateClosure_inputState_eq_kernel_closedState_and_closedStateHasExtraSta
     ∃ S : ExactClosedState P,
       S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
         ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  D.unified.nonProjectiveExact.stateClosure_inputState_eq_kernel_closedState_and_closedState_has_extra_state
+  D.unified.nonProjectiveExact.exactFixedPoint.stateClosure_inputState_eq_kernel_closedState_and_closedState_has_extra_state
 
 /-- The ladder output keeps the exact pair output and a concrete extra
 closed-state witness on the same closed state. -/
@@ -950,13 +950,6 @@ noncomputable def selection_from_sources
     CanonicallyNormalizedCH2 P :=
   (selection_from_sources_data exteriorSource globalSource globalTopology h).canonical
 
-/-- The structured final-selection output keeps the global power-law package
-stored in the theorem ladder. -/
-theorem selection_from_ladder_data_globalPowerLaw
-    (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
-    (selection_from_ladder_data L h).globalPowerLaw = L.globalPowerLaw :=
-  rfl
-
 /-- Data-preserving final-selection route from concrete selection-hypothesis
 data. -/
 noncomputable def selection_from_ladder_data_of_hypothesesData
@@ -965,31 +958,6 @@ noncomputable def selection_from_ladder_data_of_hypothesesData
   selection_from_ladder_data_core L
     (h.toUnifiedExactNormalizationData L.channelSelection)
     h.hyperbolicData.toHyperbolicBergmanClass
-
-/-- The data-preserving final-selection route builds unified normalization
-directly from concrete selection-hypothesis data and the ladder channel. -/
-theorem selection_from_ladder_data_of_hypothesesData_unified
-    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    (selection_from_ladder_data_of_hypothesesData L h).unified =
-      h.toUnifiedExactNormalizationData L.channelSelection :=
-  rfl
-
-/-- The data-preserving final-selection output keeps the global power-law
-package stored in the theorem ladder. -/
-theorem selection_from_ladder_data_of_hypothesesData_globalPowerLaw
-    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    (selection_from_ladder_data_of_hypothesesData L h).globalPowerLaw =
-      L.globalPowerLaw :=
-  rfl
-
-/-- The data-preserving final-selection route retains the hyperbolic Bergman
-data stored in the concrete selection-hypothesis package. -/
-theorem selection_from_ladder_data_of_hypothesesData_section8_hyperbolicBergman
-    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    ((selection_from_ladder_data_of_hypothesesData L h).singleChannelExteriorAbsorptionData
-      h.hyperbolicData).hyperbolicBergman =
-      h.hyperbolicData :=
-  rfl
 
 /-- Paper-facing canonical `CH²` normalization from concrete
 selection-hypothesis data. -/
@@ -1008,17 +976,6 @@ noncomputable def selection_from_sources_data_of_hypothesesData
     SelectionFromLadderData.{u, v} P :=
   selection_from_ladder_data_of_hypothesesData
     (paper_ladder_of_sources exteriorSource globalSource globalTopology) h
-
-/-- Paper-facing canonical normalization from reusable source records and
-concrete selection-hypothesis data. -/
-noncomputable def selection_from_sources_of_hypothesesData
-    (exteriorSource : ExteriorAbsorptionSource P)
-    (globalSource : GlobalPowerLawSource P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (h : SelectionHypothesesData.{u, v} P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_sources_data_of_hypothesesData exteriorSource globalSource
-    globalTopology h).canonical
 
 /-- Hermitian-kernel Section 8 route to the structured final selection data. -/
 noncomputable def selection_from_hermitianKernelExteriorAbsorption_data

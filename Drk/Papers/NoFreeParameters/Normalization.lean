@@ -92,17 +92,17 @@ include D
 
 /-- Unified normalization data contains the primitive exact fixed-point law. -/
 theorem exactFixedPoint : ExactFixedPoint P :=
-  D.nonProjectiveExact.1
+  D.nonProjectiveExact.exactFixedPoint
 
 /-- Unified normalization data retains the selected exact closed-state
 witness supplied by non-projective exactness. -/
 noncomputable def exactClosedState : ExactClosedState P :=
-  D.nonProjectiveExact.data
+  D.nonProjectiveExact.exactFixedPoint.data
 
 /-- Unified normalization data preserves the maintained kernel component. -/
 theorem closure_kernel_component_eq :
     P.Closure P.Kernel = P.Kernel :=
-  D.nonProjectiveExact.closure_kernel_component_eq
+  D.nonProjectiveExact.exactFixedPoint.closure_kernel_component_eq
 
 /-- The selected exact closed-state witness simultaneously has pair output
 `(K, Σ')` and strict maintained-kernel containment. -/
@@ -110,11 +110,11 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSub
     D.exactClosedState.closureOutput =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+  D.nonProjectiveExact.exactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
 
 /-- Unified normalization data rules out nontrivial projective closure. -/
 theorem not_projectivelyClosed : ¬ ProjectivelyClosed P :=
-  D.nonProjectiveExact.2
+  D.nonProjectiveExact.not_projectivelyClosed
 
 /-- Unified normalization data excludes any residual scalar closure. -/
 theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=

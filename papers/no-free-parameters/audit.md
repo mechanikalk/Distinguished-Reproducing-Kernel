@@ -80,7 +80,8 @@ Lean evidence:
 - `ExactClosedState.closureOutput_eq_kernel_closedState`
 - `ExactClosedState.kernelSubstate_ssubset_closedState`
 - `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`
-- `NonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state`
+- `NonProjectiveExact.exactFixedPoint`
+- `NonProjectiveExact.not_projectivelyClosed`
 
 ### Section 2.3: Exact Normalized Coincidence
 
@@ -106,8 +107,9 @@ Lean evidence:
 - `KernelNormalizedCoincidenceData`
 - `BalancedKernelNormalizedCoincidenceData`
 - `ClosedFormEuclideanBalancedNormalizedCoincidenceData`
-- `BalancedKernelNormalizedCoincidenceData.normalized_coincidence_iff_diagonal`
-- `BalancedKernelNormalizedCoincidenceData.offDiagonal_ne_one`
+- `BalancedKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData`
+- `ExactNormalizedCoincidenceData.normalized_coincidence_iff_diagonal`
+- `ExactNormalizedCoincidenceData.offDiagonal_ne_diagonalValue`
 
 ### Section 2.5: Euler Cancellation
 

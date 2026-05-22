@@ -454,57 +454,6 @@ theorem selectedChannel_exact :
     P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
   (SingleChannelExteriorAbsorptionData.selection D).selectedChannel_exact
 
-/-- Every reproduction channel agrees with the retained selected channel. -/
-theorem allChannels_eq_selected (channel : ReproductionChannel P) :
-    channel = D.selectedChannel :=
-  (SingleChannelExteriorAbsorptionData.selection D).allChannels_eq_selected channel
-
-/-- The retained exterior absorption form uses the retained selected channel. -/
-theorem form_channel_eq_selectedChannel :
-    D.form.channel = D.selectedChannel :=
-  D.allChannels_eq_selected D.form.channel
-
-/-- The retained exterior absorber uses the retained selected channel. -/
-theorem form_absorberChannel_eq_selectedChannel :
-    D.form.absorber.channel = D.selectedChannel :=
-  D.form.absorberChannel_eq_channel.trans D.form_channel_eq_selectedChannel
-
-/-- The retained exterior absorption form records the absorber's boundary
-contact degree. -/
-theorem form_boundaryContactDegree_eq_absorberDegree :
-    D.form.boundaryContactDegree = D.form.absorber.boundaryContactDegree :=
-  D.form.boundaryContactDegree_eq_absorberDegree
-
-/-- The retained exterior absorption data supplies rank-one exterior
-nilpotence. -/
-theorem rankOneExteriorNilpotent :
-    D.form.RankOneExteriorNilpotent :=
-  D.exteriorAbsorption.rankOneExteriorNilpotent
-
-/-- The retained exterior absorption data identifies the form's boundary
-contact degree as one. -/
-theorem formBoundaryContactDegree_eq_one :
-    D.form.boundaryContactDegree = 1 :=
-  D.exteriorAbsorption.formBoundaryContactDegree_eq_one
-
-/-- The retained exterior absorption data identifies the absorber's boundary
-contact degree as one. -/
-theorem absorberBoundaryContactDegree_eq_one :
-    D.form.absorber.boundaryContactDegree = 1 :=
-  D.exteriorAbsorption.absorberBoundaryContactDegree_eq_one
-
-/-- The retained exterior absorption data identifies the absorber's exterior
-rank as one. -/
-theorem absorber_exteriorRank_eq_one :
-    D.form.absorber.exteriorRank = 1 :=
-  D.exteriorAbsorption.absorber_exteriorRank_eq_one
-
-/-- The retained exterior absorption data supplies the contact-degree
-compatibility relation. -/
-theorem contactCompatible_holds :
-    D.form.complexDimension - 1 = D.form.boundaryContactDegree :=
-  D.exteriorAbsorption.contactCompatible_holds
-
 /-- The retained channel selection supplies the proposition-level single
 normalization package. -/
 theorem toSingleNormalizationChannel
@@ -519,29 +468,9 @@ theorem toHyperbolicBergmanClass
   HyperbolicBergmanClassData.toHyperbolicBergmanClass
     (SingleChannelExteriorAbsorptionData.hyperbolicBergman D)
 
-/-- The retained hyperbolic Bergman data exposes the selected boundary
-power-law kernel equality. -/
-theorem boundaryKernel_eq_powerLaw :
-    P.Kernel =
-      (SingleChannelExteriorAbsorptionData.hyperbolicBergman D).boundaryPowerLawModel.powerLaw.modelKernel :=
-  (SingleChannelExteriorAbsorptionData.hyperbolicBergman D).boundaryKernel_eq_powerLaw
-
 /-- Project the Section 8.6 package to the arithmetic absorption output. -/
 def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption :=
   D.exteriorAbsorption.toSingleChannelExteriorAbsorption
-
-/-- The projected absorption output keeps the retained form's complex
-dimension. -/
-theorem toSingleChannelExteriorAbsorption_complexDimension :
-    D.toSingleChannelExteriorAbsorption.complexDimension =
-      D.form.complexDimension :=
-  rfl
-
-/-- The retained exterior absorption data supplies the numerical absorption
-relation. -/
-theorem boundaryContactDegree_eq_one :
-    D.form.complexDimension - 1 = 1 :=
-  D.exteriorAbsorption.boundaryContactDegree_eq_one
 
 /-- The retained data already forces complex dimension two. -/
 theorem complexDimension_eq_two :

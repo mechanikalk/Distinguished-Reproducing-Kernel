@@ -1120,58 +1120,6 @@ theorem toSelectionHypotheses
   selection_hypotheses_of_hyperbolicBergmanData D.nonProjectiveExact
     D.scalarOnly D.hyperbolicData
 
-/-- The data package projects to the proposition-level hyperbolic Bergman
-class. -/
-theorem hyperbolicBergman
-    (D : SelectionHypothesesData.{u, v} P) :
-    HyperbolicBergmanClass.{u, v} P :=
-  D.hyperbolicData.toHyperbolicBergmanClass
-
-/-- The data package retains the concrete boundary-selected power-law model. -/
-def boundaryPowerLawModel :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  D.hyperbolicData.boundaryPowerLawModel
-
-/-- The retained boundary-selected model is exactly the model stored in the
-hyperbolic Bergman data. -/
-@[simp]
-theorem boundaryPowerLawModel_eq :
-    D.boundaryPowerLawModel = D.hyperbolicData.boundaryPowerLawModel :=
-  rfl
-
-/-- The data package keeps the selected boundary power-law kernel equality. -/
-theorem boundaryKernel_eq_powerLaw :
-    P.Kernel = D.boundaryPowerLawModel.powerLaw.modelKernel :=
-  D.hyperbolicData.boundaryKernel_eq_powerLaw
-
-/-- The data package keeps boundary deformation constancy. -/
-theorem boundaryDeformationConstant
-    (D : SelectionHypothesesData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  D.hyperbolicData.boundaryDeformationConstant
-
-/-- The data package rejects holomorphic nonconstant boundary deformations. -/
-theorem rejectsHolomorphicBoundaryDeformation
-    (D : SelectionHypothesesData.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  D.hyperbolicData.rejectsHolomorphicBoundaryDeformation H
-
-/-- The data package keeps the local scalar-obstruction rigidity output. -/
-theorem localScalarRigidity
-    (D : SelectionHypothesesData.{u, v} P) :
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  D.hyperbolicData.localScalarRigidity_holds
-
-/-- The data package rejects constant first variation for nontrivial
-holomorphic perturbations. -/
-theorem rejectsConstantFirstVariation
-    (D : SelectionHypothesesData.{u, v} P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  D.hyperbolicData.rejectsConstantFirstVariation perturbation
-
 end SelectionHypothesesData
 
 /-- Build data-carrying FPL selection hypotheses from a concrete hyperbolic
