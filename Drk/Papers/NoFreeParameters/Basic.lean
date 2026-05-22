@@ -888,69 +888,6 @@ theorem kernel_hermitian (C : CanonicalCH2NormalizationData.{u, v} P)
     P.Kernel w z = star (P.Kernel z w) :=
   GlobalCH2IdentificationData.kernel_hermitian C.globalIdentification z w
 
-/-- The canonical model keeps the global power-law package selected by GBR. -/
-def globalPowerLaw :
-    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
-  C.globalIdentification.globalPowerLaw
-
-/-- The canonical model keeps the global topology/domain package selected by
-GBR. -/
-def globalTopology :
-    GlobalBergmanRigidity.GlobalCH2TopologyData P :=
-  C.globalIdentification.globalTopology
-
-/-- The canonical model retains the boundary power-law companion output. -/
-theorem boundaryPowerLaw (C : CanonicalCH2NormalizationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  GlobalCH2IdentificationData.boundaryPowerLaw C.globalIdentification
-
-/-- The canonical model exposes the selected boundary power-law model. -/
-noncomputable def boundaryPowerLawModel :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  C.globalIdentification.boundaryPowerLawModel
-
-/-- The canonical model exposes the boundary-selected kernel equality. -/
-theorem boundaryKernel_eq_powerLaw :
-    P.Kernel = C.boundaryPowerLawModel.powerLaw.modelKernel :=
-  GlobalCH2IdentificationData.boundaryKernel_eq_powerLaw C.globalIdentification
-
-/-- The canonical model retains standard contact-volume normalization of the
-selected boundary contact residue. -/
-theorem boundaryContactResidue_standard :
-    C.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
-  GlobalCH2IdentificationData.boundaryContactResidue_standard C.globalIdentification
-
-/-- The canonical model retains boundary deformation constancy from the BSO
-companion output. -/
-theorem boundaryDeformationConstant (C : CanonicalCH2NormalizationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  GlobalCH2IdentificationData.boundaryDeformationConstant C.globalIdentification
-
-/-- The canonical model rejects holomorphic nonconstant boundary
-deformations. -/
-theorem rejectsHolomorphicBoundaryDeformation
-    (C : CanonicalCH2NormalizationData.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  GlobalCH2IdentificationData.rejectsHolomorphicBoundaryDeformation
-    C.globalIdentification H
-
-/-- The canonical model retains the local scalar-obstruction rigidity
-companion output. -/
-theorem localScalarRigidity (C : CanonicalCH2NormalizationData.{u, v} P) :
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  GlobalCH2IdentificationData.localScalarRigidity C.globalIdentification
-
-/-- The canonical model rejects constant first variation at the first nonzero
-mode of a nontrivial perturbation. -/
-theorem rejectsConstantFirstVariation
-    (C : CanonicalCH2NormalizationData.{u, v} P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  GlobalCH2IdentificationData.rejectsConstantFirstVariation
-    C.globalIdentification perturbation
-
 /-- The canonical model has the forced complex dimension. -/
 theorem complexDimension_forced :
     C.globalIdentification.curvature.complexDimension = 2 :=
@@ -983,16 +920,6 @@ kernel diagonal. -/
 theorem potential_eq_log_kernel_diagonal (z : P.Point) :
     C.potential z = Real.log (Complex.re (P.Kernel z z)) :=
   C.globalIdentification.potential_eq_log_kernel_diagonal z
-
-/-- The canonical model is complete as a proposition-level global topology
-statement. -/
-theorem complete : C.globalTopology.complete :=
-  C.globalIdentification.complete
-
-/-- The canonical model is simply connected as a proposition-level global
-topology statement. -/
-theorem simplyConnected : C.globalTopology.simplyConnected :=
-  C.globalIdentification.simplyConnected
 
 /-- FPL 13.2: the canonical complex-hyperbolic model has four real dimensions. -/
 theorem realDimension_eq_four : C.realDimension = 4 := by

@@ -431,75 +431,6 @@ from unified normalization. -/
 noncomputable def exactClosedState : ExactClosedState P :=
   D.unified.exactClosedState
 
-/-- The selected exact closed-state witness has the primitive state-transform
-form `T_K(Σ) = (K, Σ')`. -/
-theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState :
-    D.exactClosedState.stateClosure D.exactClosedState.inputState =
-      (P.Kernel, D.exactClosedState.closedState) :=
-  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState
-
-/-- The selected exact closed-state witness has primitive state-transform
-output `(K, Σ')` and strict maintained-kernel containment. -/
-theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate :
-    D.exactClosedState.stateClosure D.exactClosedState.inputState =
-        (P.Kernel, D.exactClosedState.closedState) ∧
-      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_kernelProperSubstate
-
-/-- The selected exact closed-state witness has pair output `(K, Σ')`. -/
-theorem exactClosedState_closureOutput_eq_kernel_closedState :
-    D.exactClosedState.closureOutput =
-      (P.Kernel, D.exactClosedState.closedState) :=
-  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState
-
-/-- The selected exact closed-state witness keeps the maintained kernel as a
-proper substate of the closed state. -/
-theorem exactClosedState_kernelSubstate_ssubset_closedState :
-    D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.nonProjectiveExact.data_kernelSubstate_ssubset_closedState
-
-/-- The selected exact closed-state witness does not identify the maintained
-kernel with the whole closed state. -/
-theorem exactClosedState_kernelSubstate_ne_closedState :
-    D.exactClosedState.kernelSubstate ≠ D.exactClosedState.closedState :=
-  D.unified.nonProjectiveExact.data_kernelSubstate_ne_closedState
-
-/-- The selected exact closed-state witness contains content outside the
-maintained-kernel substate. -/
-theorem exactClosedState_has_extra_state :
-    ∃ x : D.exactClosedState.State,
-      x ∈ D.exactClosedState.closedState ∧
-        x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.nonProjectiveExact.data_has_extra_state
-
-/-- The selected exact closed-state witness has primitive state-transform
-output `(K, Σ')` and a concrete extra closed-state element. -/
-theorem exactClosedState_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state :
-    D.exactClosedState.stateClosure D.exactClosedState.inputState =
-        (P.Kernel, D.exactClosedState.closedState) ∧
-      ∃ x : D.exactClosedState.State,
-        x ∈ D.exactClosedState.closedState ∧
-          x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.nonProjectiveExact.data_stateClosure_inputState_eq_kernel_closedState_and_has_extra_state
-
-/-- The selected exact closed-state witness simultaneously has pair output
-`(K, Σ')` and strict maintained-kernel containment. -/
-theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
-    D.exactClosedState.closureOutput =
-        (P.Kernel, D.exactClosedState.closedState) ∧
-      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
-
-/-- The selected exact closed-state witness simultaneously has pair output
-`(K, Σ')` and a concrete extra closed-state element. -/
-theorem exactClosedState_closureOutput_eq_kernel_closedState_and_has_extra_state :
-    D.exactClosedState.closureOutput =
-        (P.Kernel, D.exactClosedState.closedState) ∧
-      ∃ x : D.exactClosedState.State,
-        x ∈ D.exactClosedState.closedState ∧
-          x ∉ D.exactClosedState.kernelSubstate :=
-  D.unified.nonProjectiveExact.data_closureOutput_eq_kernel_closedState_and_has_extra_state
-
 /-- The ladder output retains the primitive state-transform form
 `T_K(Σ) = (K, Σ')`. -/
 theorem stateClosure_inputState_eq_kernel_closedState :
@@ -605,131 +536,6 @@ def singleChannelExteriorAbsorptionData
     SingleChannelExteriorAbsorptionData.{u, v} P :=
   single_channel_exterior_absorption_data D.exteriorAbsorptionData
     D.unified.selection hyperbolicData
-
-/-- The ladder-level Section 8.6 package stores the ladder's exterior
-absorption data unchanged. -/
-theorem singleChannelExteriorAbsorptionData_exteriorAbsorption
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).exteriorAbsorption =
-      D.exteriorAbsorptionData :=
-  rfl
-
-/-- The ladder-level Section 8.6 package stores the unified channel selection
-unchanged. -/
-theorem singleChannelExteriorAbsorptionData_selection
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).selection =
-      D.unified.selection :=
-  rfl
-
-/-- The ladder-level Section 8.6 package stores the supplied hyperbolic
-Bergman data unchanged. -/
-theorem singleChannelExteriorAbsorptionData_hyperbolicBergman
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).hyperbolicBergman =
-      hyperbolicData :=
-  rfl
-
-/-- The ladder-level Section 8.6 package uses the same selected channel as the
-final unified normalization data. -/
-theorem singleChannelExteriorAbsorptionData_selectedChannel
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).selectedChannel =
-      D.selectedChannel :=
-  rfl
-
-/-- The selected channel in the ladder-level Section 8.6 package closes
-exactly back to the problem kernel. -/
-theorem singleChannelExteriorAbsorptionData_selectedChannel_exact
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    P.Closure
-      (D.singleChannelExteriorAbsorptionData
-        hyperbolicData).selectedChannel.normalizedKernel = P.Kernel :=
-  (D.singleChannelExteriorAbsorptionData hyperbolicData).selectedChannel_exact
-
-/-- The ladder-level Section 8.6 package uses the selected channel in its
-retained exterior absorption form. -/
-theorem singleChannelExteriorAbsorptionData_formChannel_eq_selectedChannel
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.channel =
-      D.selectedChannel :=
-  (D.singleChannelExteriorAbsorptionData hyperbolicData).form_channel_eq_selectedChannel
-
-/-- The ladder-level Section 8.6 package uses the selected channel in its
-retained exterior absorber. -/
-theorem singleChannelExteriorAbsorptionData_formAbsorberChannel_eq_selectedChannel
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.absorber.channel =
-      D.selectedChannel :=
-  (D.singleChannelExteriorAbsorptionData
-    hyperbolicData).form_absorberChannel_eq_selectedChannel
-
-/-- The ladder-level Section 8.6 package projects to the same
-single-channel exterior absorption object retained by the ladder. -/
-theorem singleChannelExteriorAbsorptionData_toSingleChannelExteriorAbsorption
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData
-      hyperbolicData).toSingleChannelExteriorAbsorption =
-      D.exteriorAbsorption :=
-  D.exteriorAbsorption_eq_data_projection.symm
-
-/-- The ladder-level Section 8.6 package supplies the proposition-level
-single-channel normalization output. -/
-theorem singleChannelExteriorAbsorptionData_toSingleNormalizationChannel
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    SingleNormalizationChannel P :=
-  SingleChannelExteriorAbsorptionData.toSingleNormalizationChannel
-    (D.singleChannelExteriorAbsorptionData hyperbolicData)
-
-/-- The ladder-level Section 8.6 package supplies the proposition-level
-hyperbolic Bergman class output from its retained hyperbolic data. -/
-theorem singleChannelExteriorAbsorptionData_toHyperbolicBergmanClass
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    HyperbolicBergmanClass.{u, v} P :=
-  SingleChannelExteriorAbsorptionData.toHyperbolicBergmanClass
-    (D.singleChannelExteriorAbsorptionData hyperbolicData)
-
-/-- The ladder-level Section 8.6 package retains the supplied boundary
-power-law kernel equality. -/
-theorem singleChannelExteriorAbsorptionData_boundaryKernel_eq_powerLaw
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    P.Kernel = hyperbolicData.boundaryPowerLawModel.powerLaw.modelKernel :=
-  (D.singleChannelExteriorAbsorptionData
-    hyperbolicData).boundaryKernel_eq_powerLaw
-
-/-- The ladder-level Section 8.6 package has the same exterior absorption form
-as the retained exterior absorption data. -/
-theorem singleChannelExteriorAbsorptionData_form
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).form =
-      D.exteriorAbsorptionData.form :=
-  rfl
-
-/-- The ladder-level Section 8.6 package carries the same forced complex
-dimension two conclusion as the retained exterior absorption data. -/
-theorem singleChannelExteriorAbsorptionData_complexDimension_eq_two
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData hyperbolicData).form.complexDimension =
-      2 :=
-  (D.singleChannelExteriorAbsorptionData hyperbolicData).complexDimension_eq_two
-
-/-- The ladder-level Section 8.6 package identifies the retained form's
-boundary contact degree as one. -/
-theorem singleChannelExteriorAbsorptionData_formBoundaryContactDegree_eq_one
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData
-      hyperbolicData).form.boundaryContactDegree = 1 :=
-  (D.singleChannelExteriorAbsorptionData
-    hyperbolicData).formBoundaryContactDegree_eq_one
-
-/-- The ladder-level Section 8.6 package identifies the retained absorber's
-boundary contact degree as one. -/
-theorem singleChannelExteriorAbsorptionData_absorberBoundaryContactDegree_eq_one
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    (D.singleChannelExteriorAbsorptionData
-      hyperbolicData).form.absorber.boundaryContactDegree = 1 :=
-  (D.singleChannelExteriorAbsorptionData
-    hyperbolicData).absorberBoundaryContactDegree_eq_one
 
 /-- The final ladder output retains the original Section 8 exterior absorption
 form. -/
@@ -896,43 +702,47 @@ theorem canonicalGeometry_eq :
 output. -/
 theorem canonicalBoundaryPowerLaw :
     BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  CanonicalCH2NormalizationData.boundaryPowerLaw D.canonical
+  GlobalCH2IdentificationData.boundaryPowerLaw D.canonical.globalIdentification
 
 /-- The final canonical model exposes the selected boundary power-law model. -/
 noncomputable def canonicalBoundaryPowerLawModel :
     BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  D.canonical.boundaryPowerLawModel
+  D.canonical.globalIdentification.boundaryPowerLawModel
 
 /-- The final canonical model exposes the boundary-selected kernel equality. -/
 theorem canonicalBoundaryKernel_eq_powerLaw :
     P.Kernel = D.canonicalBoundaryPowerLawModel.powerLaw.modelKernel :=
-  CanonicalCH2NormalizationData.boundaryKernel_eq_powerLaw D.canonical
+  GlobalCH2IdentificationData.boundaryKernel_eq_powerLaw
+    D.canonical.globalIdentification
 
 /-- The final canonical model retains standard contact-volume normalization of
 the selected boundary contact residue. -/
 theorem canonicalBoundaryContactResidue_standard :
     D.canonicalBoundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
-  CanonicalCH2NormalizationData.boundaryContactResidue_standard D.canonical
+  GlobalCH2IdentificationData.boundaryContactResidue_standard
+    D.canonical.globalIdentification
 
 /-- The final canonical model retains boundary deformation constancy from the
 BSO companion output. -/
 theorem canonicalBoundaryDeformationConstant :
     BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  CanonicalCH2NormalizationData.boundaryDeformationConstant D.canonical
+  GlobalCH2IdentificationData.boundaryDeformationConstant
+    D.canonical.globalIdentification
 
 /-- The final canonical model rejects holomorphic nonconstant boundary
 deformations. -/
 theorem canonicalRejectsHolomorphicBoundaryDeformation
     (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
     False :=
-  CanonicalCH2NormalizationData.rejectsHolomorphicBoundaryDeformation
-    D.canonical H
+  GlobalCH2IdentificationData.rejectsHolomorphicBoundaryDeformation
+    D.canonical.globalIdentification H
 
 /-- The final canonical model retains the local scalar-obstruction rigidity
 companion output. -/
 theorem canonicalLocalScalarRigidity :
     ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  CanonicalCH2NormalizationData.localScalarRigidity D.canonical
+  GlobalCH2IdentificationData.localScalarRigidity
+    D.canonical.globalIdentification
 
 /-- The final canonical model rejects constant first variation at the first
 nonzero mode of a nontrivial perturbation. -/
@@ -940,138 +750,13 @@ theorem canonicalRejectsConstantFirstVariation
     (perturbation :
       ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
     ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  CanonicalCH2NormalizationData.rejectsConstantFirstVariation
-    D.canonical perturbation
+  GlobalCH2IdentificationData.rejectsConstantFirstVariation
+    D.canonical.globalIdentification perturbation
 
 /-- The final canonical model retains the logarithmic Bergman potential. -/
 theorem canonicalPotential_eq_log_kernel_diagonal (z : P.Point) :
     D.canonical.potential z = Real.log (Complex.re (P.Kernel z z)) := by
   exact D.canonical.potential_eq_log_kernel_diagonal z
-
-/-- The final canonical model retained by the ladder is complete. -/
-theorem canonicalComplete :
-    D.canonical.globalIdentification.globalTopology.complete :=
-  D.canonical.complete
-
-/-- The final canonical model retained by the ladder exposes the concrete
-complete global model supplied by GBR. -/
-def canonicalCompleteModel :
-    GlobalBergmanRigidity.CompleteGlobalModel P :=
-  D.canonical.globalIdentification.completeModel
-
-/-- The final canonical model retained by the ladder is complete as a
-mathlib-class witness. -/
-theorem canonicalCompleteSpace :
-    @CompleteSpace P.Point
-      D.canonical.globalIdentification.globalTopology.completeModel.pointUniformity :=
-  D.canonical.globalIdentification.completeSpace
-
-/-- The final canonical model's concrete complete model carries the mathlib
-completeness witness. -/
-theorem canonicalCompleteModel_completeSpace :
-    @CompleteSpace P.Point D.canonicalCompleteModel.pointUniformity :=
-  D.canonical.globalIdentification.completeModel_completeSpace
-
-/-- The final canonical model retained by the ladder is simply connected. -/
-theorem canonicalSimplyConnected :
-    D.canonical.globalIdentification.globalTopology.simplyConnected :=
-  D.canonical.simplyConnected
-
-/-- The final canonical model retained by the ladder exposes the concrete
-simply connected global model supplied by GBR. -/
-def canonicalSimplyConnectedModel :
-    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
-  D.canonical.globalIdentification.simplyConnectedModel
-
-/-- The final canonical model retained by the ladder is simply connected as a
-mathlib-class witness. -/
-theorem canonicalSimplyConnectedSpace :
-    @SimplyConnectedSpace P.Point
-      D.canonical.globalIdentification.globalTopology.simplyConnectedModel.pointTopology :=
-  D.canonical.globalIdentification.simplyConnectedSpace
-
-/-- The final canonical model's concrete simply connected model carries the
-mathlib simple-connectedness witness. -/
-theorem canonicalSimplyConnectedModel_simplyConnectedSpace :
-    @SimplyConnectedSpace P.Point D.canonicalSimplyConnectedModel.pointTopology :=
-  D.canonical.globalIdentification.simplyConnectedModel_simplyConnectedSpace
-
-/-- The final canonical model retained by the ladder has normalized global
-domain identified with the Euclidean unit ball. -/
-theorem canonicalNormalizedDomainIsBall :
-    D.canonical.globalIdentification.globalTopology.normalizedDomainIsBall :=
-  D.canonical.globalIdentification.normalizedDomainIsBall
-
-/-- The final canonical model retained by the ladder exposes the concrete
-normalized Euclidean-ball model supplied by GBR. -/
-def canonicalNormalizedBallModel :
-    GlobalBergmanRigidity.NormalizedBallModel P :=
-  D.canonical.globalIdentification.normalizedBallModel
-
-/-- The canonical normalized Euclidean-ball coordinate map retained by the
-ladder. -/
-noncomputable def canonicalNormalizedBallMap :
-    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
-  D.canonical.globalIdentification.normalizedBallMap
-
-/-- The canonical normalized Euclidean-ball homeomorphism retained by the
-ladder. -/
-noncomputable def canonicalNormalizedBallHomeomorph :
-    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
-      inferInstance :=
-  D.canonical.globalIdentification.normalizedBallHomeomorph
-
-/-- The canonical normalized-ball homeomorphism has the retained canonical map
-as its forward function. -/
-theorem canonicalNormalizedBallHomeomorph_toFun :
-    (D.canonicalNormalizedBallHomeomorph :
-      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
-      D.canonicalNormalizedBallMap :=
-  rfl
-
-/-- The inverse canonical normalized Euclidean-ball coordinate map retained by
-the ladder. -/
-noncomputable def canonicalNormalizedBallInverse :
-    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
-  GlobalCH2IdentificationData.normalizedBallInverse D.canonical.globalIdentification
-
-/-- The canonical normalized ball coordinate map retained by the ladder has its
-recorded left inverse. -/
-theorem canonicalNormalizedBall_left_inv :
-    Function.LeftInverse
-      D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
-  D.canonical.globalIdentification.normalizedBall_left_inv
-
-/-- The canonical normalized ball coordinate map retained by the ladder has its
-recorded right inverse. -/
-theorem canonicalNormalizedBall_right_inv :
-    Function.RightInverse
-      D.canonicalNormalizedBallInverse D.canonicalNormalizedBallMap :=
-  D.canonical.globalIdentification.normalizedBall_right_inv
-
-/-- The canonical normalized ball coordinate map retained by the ladder is
-bijective. -/
-theorem canonicalNormalizedBallMap_bijective :
-    Function.Bijective D.canonicalNormalizedBallMap :=
-  D.canonical.globalIdentification.normalizedBallMap_bijective
-
-/-- The canonical normalized ball coordinate map retained by the ladder is
-continuous. -/
-theorem canonicalNormalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
-      inferInstance D.canonicalNormalizedBallMap :=
-  D.canonical.globalIdentification.normalizedBallMap_continuous
-
-/-- The inverse canonical normalized ball coordinate map retained by the ladder
-is continuous. -/
-theorem canonicalNormalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
-      inferInstance
-      D.canonical.globalIdentification.globalTopology.normalizedBallModel.pointTopology
-      D.canonicalNormalizedBallInverse :=
-  D.canonical.globalIdentification.normalizedBallInverse_continuous
 
 /-- The global identification retained by the ladder is complete. -/
 theorem complete :
@@ -1203,8 +888,7 @@ noncomputable def selection_from_ladder_data_core
     (hHyperbolic : HyperbolicBergmanClass.{u, v} P) :
     SelectionFromLadderData.{u, v} P := by
   let hSingle := reproduction_channel_uniqueness hUnifiedData.channelUnique
-  let hAbs := single_channel_exterior_absorption_from_data.{u, v}
-    L.exteriorAbsorption hSingle hHyperbolic
+  let hAbs := L.exteriorAbsorption.toSingleChannelExteriorAbsorption
   let hDim2 := hAbs.complexDimension_eq_two
   let hCurv := curvature_normalization_of_global_powerLaw
     L.globalPowerLaw hAbs.complexDimension hDim2
@@ -1335,257 +1019,6 @@ noncomputable def selection_from_sources_of_hypothesesData
     CanonicallyNormalizedCH2 P :=
   (selection_from_sources_data_of_hypothesesData exteriorSource globalSource
     globalTopology h).canonical
-
-/-- Data-preserving final-selection route from a concrete hyperbolic Bergman
-package.  This avoids first hiding the BSO-selected boundary model behind the
-proposition-only selection-hypothesis wrapper. -/
-noncomputable def selection_from_ladder_data_of_hyperbolicBergmanData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData L
-    (selection_hypotheses_data_of_hyperbolicBergmanData hExact hScalar
-      hyperbolicData)
-
-/-- The data-preserving final-selection route retains the supplied hyperbolic
-Bergman data in its ladder-level Section 8.6 package. -/
-theorem
-    selection_from_ladder_data_of_hyperbolicBergmanData_section8_hyperbolicBergman
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    ((selection_from_ladder_data_of_hyperbolicBergmanData L hExact hScalar
-      hyperbolicData).singleChannelExteriorAbsorptionData
-        hyperbolicData).hyperbolicBergman = hyperbolicData :=
-  rfl
-
-/-- The data-preserving final-selection route exposes the supplied
-boundary-power-law kernel equality through the ladder-level Section 8.6
-package. -/
-theorem
-    selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (_hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    P.Kernel = hyperbolicData.boundaryPowerLawModel.powerLaw.modelKernel :=
-  hyperbolicData.boundaryKernel_eq_powerLaw
-
-/-- Paper-facing canonical `CH²` normalization from concrete hyperbolic
-Bergman data. -/
-noncomputable def selection_from_ladder_of_hyperbolicBergmanData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_hyperbolicBergmanData L hExact hScalar
-    hyperbolicData).canonical
-
-/-- Final-selection route directly from BSO boundary rigidity and SOR local
-rigidity data. -/
-noncomputable def selection_from_ladder_data_of_boundary_rigidity
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData L
-    (selection_hypotheses_data_of_boundary_rigidity hExact hBoundary hLocal)
-
-/-- Final-selection route directly from BSO boundary rigidity and the full SOR
-monomial-rigidity proof package. -/
-noncomputable def selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData L
-    (selection_hypotheses_data_of_boundary_rigidity_monomialRigidityProofData
-      hExact hBoundary sorData)
-
-/-- The BSO/SOR final-selection route exposes the boundary-rigidity
-power-law kernel equality through the ladder-level Section 8.6 package. -/
-theorem selection_from_ladder_data_of_boundary_rigidity_boundaryKernel_eq_powerLaw
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    P.Kernel =
-      (hyperbolic_bergman_class_data_of_boundary_rigidity
-        hBoundary hLocal).boundaryPowerLawModel.powerLaw.modelKernel :=
-  selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
-    L hExact hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
-
-/-- The packaged BSO/SOR final-selection route exposes the boundary-rigidity
-power-law kernel equality through the retained hyperbolic Bergman data. -/
-theorem
-    selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData_boundaryKernel_eq_powerLaw
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    P.Kernel =
-      (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
-        hBoundary sorData).boundaryPowerLawModel.powerLaw.modelKernel :=
-  selection_from_ladder_data_of_hyperbolicBergmanData_boundaryKernel_eq_powerLaw
-    L hExact hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
-      hBoundary sorData)
-
-/-- The packaged BSO/SOR final-selection route rejects constant first
-variation through the retained SOR monomial-rigidity proof data. -/
-theorem
-    selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData_rejectsConstantFirstVariation
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (_hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  ScalarObstructionRigidity.MonomialRigidityProofData.rejectsConstantFirstVariationAtLowestMode
-    sorData perturbation
-
-/-- Paper-facing canonical `CH²` normalization directly from BSO boundary
-rigidity and SOR local rigidity data. -/
-noncomputable def selection_from_ladder_of_boundary_rigidity
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_boundary_rigidity L hExact hBoundary
-    hLocal).canonical
-
-/-- Paper-facing canonical `CH²` normalization directly from BSO boundary
-rigidity and the full SOR monomial-rigidity proof package. -/
-noncomputable def selection_from_ladder_of_boundary_rigidity_monomialRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_boundary_rigidity_monomialRigidityProofData
-    L hExact hBoundary sorData).canonical
-
-/-- Final-selection route directly from data-carrying BSO boundary-rigidity
-proof data and SOR local rigidity. -/
-noncomputable def selection_from_ladder_data_of_boundaryRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData L
-    (selection_hypotheses_data_of_boundaryRigidityProofData hExact bsoData
-      hLocal)
-
-/-- Final-selection route directly from data-carrying BSO and SOR proof
-packages. -/
-noncomputable def
-    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    SelectionFromLadderData.{u, v} P :=
-  selection_from_ladder_data_of_hypothesesData L
-    (selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
-      hExact bsoData sorData)
-
-/-- The BSO-proof-data final-selection route exposes the retained BSO boundary
-model kernel equality. -/
-theorem selection_from_ladder_data_of_boundaryRigidityProofData_boundaryKernel_eq_powerLaw
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
-  bsoData.boundaryModel.kernel_eq_powerLaw
-
-/-- The BSO-proof-data final-selection route rejects holomorphic nonconstant
-boundary deformations through the retained BSO proof data. -/
-theorem
-    selection_from_ladder_data_of_boundaryRigidityProofData_rejectsHolomorphicBoundaryDeformation
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (_hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
-
-/-- The BSO-proof-data final-selection route keeps the supplied SOR local
-rigidity rejection of constant first variations. -/
-theorem
-    selection_from_ladder_data_of_boundaryRigidityProofData_rejectsConstantFirstVariation
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (_bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  hLocal.rejectsConstantFirstVariation perturbation
-
-/-- The fully packaged BSO/SOR final-selection route exposes the retained BSO
-boundary model kernel equality. -/
-theorem
-    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData_boundaryKernel_eq_powerLaw
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    P.Kernel = bsoData.boundaryModel.powerLaw.modelKernel :=
-  bsoData.boundaryModel.kernel_eq_powerLaw
-
-/-- The fully packaged BSO/SOR final-selection route rejects holomorphic
-nonconstant boundary deformations through the retained BSO proof data. -/
-theorem
-    selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData_rejectsHolomorphicBoundaryDeformation
-    (_L : PaperLadder P)
-    (_hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (_sorData : ScalarObstructionRigidity.MonomialRigidityProofData P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  bsoData.boundaryModel_rejectsHolomorphicBoundaryDeformation H
-
-/-- Paper-facing canonical `CH²` normalization directly from data-carrying BSO
-boundary-rigidity proof data and SOR local rigidity. -/
-noncomputable def selection_from_ladder_of_boundaryRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_boundaryRigidityProofData L hExact bsoData
-    hLocal).canonical
-
-/-- Paper-facing canonical `CH²` normalization directly from data-carrying BSO
-and SOR proof packages. -/
-noncomputable def
-    selection_from_ladder_of_boundaryRigidityProofData_monomialRigidityProofData
-    (L : PaperLadder P)
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_boundaryRigidityProofData_monomialRigidityProofData
-    L hExact bsoData sorData).canonical
 
 /-- Hermitian-kernel Section 8 route to the structured final selection data. -/
 noncomputable def selection_from_hermitianKernelExteriorAbsorption_data

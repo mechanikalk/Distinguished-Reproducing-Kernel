@@ -286,8 +286,8 @@ Lean evidence:
 - `GlobalBergmanRigidity.GlobalCH2TopologyData`
 - `GlobalCH2IdentificationData`
 - `CanonicalCH2NormalizationData`
-- `SelectionFromLadderData.canonicalNormalizedDomainIsBall`
-- `SelectionFromLadderData.canonicalSimplyConnected`
+- `SelectionFromLadderData.normalizedDomainIsBall`
+- `SelectionFromLadderData.simplyConnected`
 
 ### Section 13: Final Theorem
 

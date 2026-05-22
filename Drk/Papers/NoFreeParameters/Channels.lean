@@ -606,78 +606,6 @@ def toExteriorAbsorptionData
   contactCompatible := h.contactCompatible
   rankOneExterior := h.rankOneExterior
 
-/-- The compatibility interface uses the same section absorption form. -/
-theorem toExteriorAbsorptionData_form
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    h.toExteriorAbsorptionData.form = A :=
-  rfl
-
-/-- The compatibility interface carries the contact-degree compatibility
-relation. -/
-theorem contactCompatible_holds
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    A.complexDimension - 1 = A.boundaryContactDegree :=
-  h.contactCompatible
-
-/-- The compatibility interface supplies rank-one exterior nilpotence. -/
-theorem rankOneExteriorNilpotent
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    A.RankOneExteriorNilpotent :=
-  rank_one_exterior_nilpotence h.rankOneExterior
-
-/-- The compatibility interface identifies the boundary contact degree as one. -/
-theorem boundaryContactDegree_eq_one
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    A.complexDimension - 1 = 1 :=
-  h.contactCompatible.trans h.rankOneExteriorNilpotent
-
-/-- The compatibility interface keeps the selected single normalization
-channel. -/
-noncomputable def selectedChannel
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) : ReproductionChannel P :=
-  h.singleChannel.selectedChannel
-
-/-- Every channel agrees with the selected channel stored in the compatibility
-interface. -/
-theorem allChannels_eq_selected
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (channel : ReproductionChannel P) :
-    channel = h.selectedChannel :=
-  h.singleChannel.allChannels_eq_selected channel
-
-/-- The selected channel closes exactly back to the problem kernel. -/
-theorem selectedChannel_exact
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
-  h.singleChannel.selectedChannel_exact
-
-/-- The compatibility interface projects to the same single-channel exterior
-absorption package as the data-first theorem. -/
-def toSingleChannelExteriorAbsorption
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    SingleChannelExteriorAbsorption :=
-  h.toExteriorAbsorptionData.toSingleChannelExteriorAbsorption
-
-/-- The projected single-channel absorption package keeps the section form's
-complex dimension. -/
-theorem toSingleChannelExteriorAbsorption_complexDimension
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    h.toSingleChannelExteriorAbsorption.complexDimension = A.complexDimension :=
-  rfl
-
-/-- The projected single-channel absorption package keeps the numerical
-absorption relation. -/
-theorem toSingleChannelExteriorAbsorption_boundaryContactDegree_eq_one
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    h.toSingleChannelExteriorAbsorption.complexDimension - 1 = 1 :=
-  h.boundaryContactDegree_eq_one
-
-/-- The compatibility interface also forces complex dimension two. -/
-theorem complexDimension_eq_two
-    (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    A.complexDimension = 2 :=
-  dimension_forcing h.toSingleChannelExteriorAbsorption
-
 end ExteriorAbsorptionHypotheses
 
 /-- Theorem 8.6 through the compatibility hypothesis interface.
@@ -689,15 +617,7 @@ single-channel absorption output consumed by `dimension_forcing`.
 def single_channel_exterior_absorption {P : ReproductionProblem}
     (A : SectionAbsorptionForm P) (h : ExteriorAbsorptionHypotheses.{u, v} P A) :
     SingleChannelExteriorAbsorption :=
-  h.toSingleChannelExteriorAbsorption
-
-/-- Theorem 8.6, using the packaged Section 8 exterior absorption data. -/
-def single_channel_exterior_absorption_from_data {P : ReproductionProblem}
-    (D : ExteriorAbsorptionData P)
-    (_singleChannel : SingleNormalizationChannel P)
-    (_hyperbolicBergman : HyperbolicBergmanClass.{u, v} P) :
-    SingleChannelExteriorAbsorption :=
-  D.toSingleChannelExteriorAbsorption
+  h.toExteriorAbsorptionData.toSingleChannelExteriorAbsorption
 
 end NoFreeParameters
 end Drk
