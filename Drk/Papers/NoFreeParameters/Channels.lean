@@ -125,18 +125,6 @@ noncomputable def ofBergmanKernel :
   boundaryContactDegree := boundaryContactDegree
   boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
 
-/-- The section-absorption form built from a Bergman kernel exposes the
-log-diagonal potential formula through its geometry field. -/
-theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
-    (z : P.Point) :
-    (ofBergmanKernel K hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber).geometry.potential z =
-      Real.log (Complex.re (P.Kernel z z)) :=
-  (ofBergmanKernel K hK channel absorber absorber_channel_eq
-    complexDimension boundaryContactDegree
-    boundaryContactDegree_eq_absorber).geometry.potential_eq_log_kernel_diagonal z
-
 end BergmanKernelConstructor
 
 section HermitianKernelConstructor
@@ -162,18 +150,6 @@ noncomputable def ofHermitianKernel :
   complexDimension := complexDimension
   boundaryContactDegree := boundaryContactDegree
   boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
-
-/-- The section-absorption form built from a Hermitian positive kernel exposes
-the log-diagonal potential formula through its geometry field. -/
-theorem ofHermitianKernel_potential_eq_log_kernel_diagonal
-    (z : P.Point) :
-    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber).geometry.potential z =
-      Real.log (Complex.re (P.Kernel z z)) :=
-  (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
-    complexDimension boundaryContactDegree
-    boundaryContactDegree_eq_absorber).geometry.potential_eq_log_kernel_diagonal z
 
 end HermitianKernelConstructor
 
@@ -221,35 +197,6 @@ theorem rank_one_exterior_nilpotence {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
     A.RankOneExteriorNilpotent :=
   h.boundaryContactDegree_eq_one
-
-/-- The paper-facing rank-one exterior constructor proves exterior
-nilpotence directly. -/
-theorem rankOneExteriorData_rank_one_exterior_nilpotence
-    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    A.RankOneExteriorNilpotent :=
-  rank_one_exterior_nilpotence
-    (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-      exteriorRank_eq_absorber exteriorRank_eq_one)
-
-/-- The paper-facing rank-one exterior constructor identifies the absorber's
-exterior rank as one. -/
-theorem rankOneExteriorData_absorber_exteriorRank_eq_one
-    {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    A.absorber.exteriorRank = 1 :=
-  (rankOneExteriorData A exteriorRank boundaryContactDegree_eq_exteriorRank
-    exteriorRank_eq_absorber exteriorRank_eq_one).absorber_exteriorRank_eq_one
 
 /-- The section-absorption package produced by the FPL exterior argument.
 
@@ -306,18 +253,6 @@ noncomputable def ofBergmanKernel :
       boundaryContactDegree_eq_absorber)
     contactCompatible rankOneExterior
 
-/-- Exterior-absorption data assembled from a Bergman kernel retains the
-log-diagonal potential formula through its section-absorption form. -/
-theorem ofBergmanKernel_potential_eq_log_kernel_diagonal
-    (z : P.Point) :
-    (ofBergmanKernel K hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior).form.geometry.potential z =
-      Real.log (Complex.re (P.Kernel z z)) :=
-  SectionAbsorptionForm.ofBergmanKernel_potential_eq_log_kernel_diagonal
-    K hK channel absorber absorber_channel_eq complexDimension
-    boundaryContactDegree boundaryContactDegree_eq_absorber z
-
 end BergmanKernelConstructor
 
 section HermitianKernelConstructor
@@ -350,18 +285,6 @@ noncomputable def ofHermitianKernel :
       absorber_channel_eq complexDimension boundaryContactDegree
       boundaryContactDegree_eq_absorber)
     contactCompatible rankOneExterior
-
-/-- Exterior-absorption data assembled from a Hermitian positive kernel retains
-the log-diagonal potential formula through its section-absorption form. -/
-theorem ofHermitianKernel_potential_eq_log_kernel_diagonal
-    (z : P.Point) :
-    (ofHermitianKernel K hdiag hK channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-      contactCompatible rankOneExterior).form.geometry.potential z =
-      Real.log (Complex.re (P.Kernel z z)) :=
-  SectionAbsorptionForm.ofHermitianKernel_potential_eq_log_kernel_diagonal
-    K hdiag hK channel absorber absorber_channel_eq complexDimension
-    boundaryContactDegree boundaryContactDegree_eq_absorber z
 
 end HermitianKernelConstructor
 

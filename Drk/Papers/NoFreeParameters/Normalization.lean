@@ -110,7 +110,7 @@ theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSub
     D.exactClosedState.closureOutput =
         (P.Kernel, D.exactClosedState.closedState) ∧
       D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.nonProjectiveExact.exactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate
+  D.exactClosedState.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset
 
 /-- Unified normalization data rules out nontrivial projective closure. -/
 theorem not_projectivelyClosed : ¬ ProjectivelyClosed P :=
@@ -248,61 +248,6 @@ theorem unified_exact_normalization
     UnifiedExactNormalization.{u, v} P :=
   (unified_exact_normalization_data hExact hScalar
     hSelection).toUnifiedExactNormalization
-
-namespace SelectionHypotheses
-
-/-- Selection hypotheses exclude residual scalar closure through their
-non-projective exactness field. -/
-theorem rejectsResidualScalarClosure
-    (h : SelectionHypotheses.{u, v} P) :
-    ¬ ResidualScalarClosure P :=
-  exactness_exclusion h.nonProjectiveExact
-
-/-- Selection hypotheses exclude data-carrying residual scalar closures. -/
-theorem rejectsResidualScalarClosureData
-    (h : SelectionHypotheses.{u, v} P)
-    (R : ResidualScalarClosureData P) : False :=
-  h.rejectsResidualScalarClosure R.toResidualScalarClosure
-
-end SelectionHypotheses
-
-namespace SelectionHypothesesData
-
-/-- Data-carrying selection hypotheses exclude residual scalar closure through
-their retained non-projective exactness field. -/
-theorem rejectsResidualScalarClosure
-    (D : SelectionHypothesesData.{u, v} P) :
-    ¬ ResidualScalarClosure P :=
-  exactness_exclusion D.nonProjectiveExact
-
-/-- Data-carrying selection hypotheses exclude named residual scalar closure
-witnesses. -/
-theorem rejectsResidualScalarClosureData
-    (D : SelectionHypothesesData.{u, v} P)
-    (R : ResidualScalarClosureData P) : False :=
-  D.rejectsResidualScalarClosure R.toResidualScalarClosure
-
-end SelectionHypothesesData
-
-namespace SelectionHypotheses
-
-/-- Selection hypotheses plus a channel selection produce the theorem-8.1
-unified exact-normalization data object. -/
-def toUnifiedExactNormalizationData
-    (h : SelectionHypotheses.{u, v} P)
-    (selection : ChannelSelection P) :
-    UnifiedExactNormalizationData.{u, v} P :=
-  unified_exact_normalization_data h.nonProjectiveExact h.scalarOnly selection
-
-/-- Selection hypotheses plus a channel selection produce unified exact
-normalization as a proposition. -/
-theorem toUnifiedExactNormalization
-    (h : SelectionHypotheses.{u, v} P)
-    (selection : ChannelSelection P) :
-    UnifiedExactNormalization.{u, v} P :=
-  ⟨h.toUnifiedExactNormalizationData selection⟩
-
-end SelectionHypotheses
 
 namespace SelectionHypothesesData
 

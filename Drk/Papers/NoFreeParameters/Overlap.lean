@@ -601,29 +601,10 @@ namespace BalancedKernelNormalizedCoincidenceData
 variable {P : ReproductionProblem.{u}}
     (D : BalancedKernelNormalizedCoincidenceData P)
 
-/-- The balanced denominator. -/
-def denominator : P.Point -> P.Point -> Complex :=
-  D.balancedOverlap.denominator
-
-/-- The normalized overlap carried by the balanced package. -/
-noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
-  D.balancedOverlap.normalizedOverlap
-
-/-- The balanced normalized overlap is kernel divided by its balanced
-denominator. -/
-theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
-    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
-  D.balancedOverlap.normalizedOverlap_eq_kernel_div_denominator z w
-
-/-- The balanced denominator is symmetric. -/
-theorem denominator_comm (z w : P.Point) :
-    D.denominator z w = D.denominator w z :=
-  D.balancedOverlap.denominator_comm' z w
-
 /-- Projection to exact normalized coincidence data. -/
 noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P where
-  normalizedOverlap := D.normalizedOverlap
+  normalizedOverlap := D.balancedOverlap.normalizedOverlap
   diagonalValue := 1
   diagonal_value := D.balancedOverlap.normalizedOverlap_diag_eq_one
   exact_coincidence := D.exact_coincidence
@@ -660,11 +641,6 @@ namespace ClosedFormEuclideanNormalizedCoincidenceData
 variable {P : ReproductionProblem.{u}}
     (D : ClosedFormEuclideanNormalizedCoincidenceData P)
 
-/-- The kernel-normalized overlap determined by the closed-form Euclidean
-kernel. -/
-noncomputable def overlap : KernelNormalizedOverlapData P :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall D.closedForm
-
 /-- The kernel-normalized coincidence package determined by the closed-form
 Euclidean data and stored exact-coincidence criterion. -/
 noncomputable def toKernelNormalizedCoincidenceData :
@@ -672,53 +648,10 @@ noncomputable def toKernelNormalizedCoincidenceData :
   KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall
     D.closedForm D.exact_coincidence
 
-/-- The normalized overlap carried by the closed-form coincidence package. -/
-noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
-  D.toKernelNormalizedCoincidenceData.normalizedOverlap
-
-/-- The closed-form coincidence package keeps the kernel-over-left-diagonal
-normalized-overlap formula. -/
-theorem normalizedOverlap_eq (z w : P.Point) :
-    D.normalizedOverlap z w = P.Kernel z w / P.Kernel z z :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_eq
-    D.closedForm z w
-
-/-- The closed-form coincidence package keeps the model-kernel ratio formula. -/
-theorem normalizedOverlap_eq_modelKernel_div (z w : P.Point) :
-    D.normalizedOverlap z w =
-      D.closedForm.modelKernel z w / D.closedForm.modelKernel z z :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div
-    D.closedForm z w
-
-/-- The closed-form coincidence package keeps the concrete Hermitian power-law
-ratio formula. -/
-theorem normalizedOverlap_eq_powerLawRatio (z w : P.Point) :
-    D.normalizedOverlap z w =
-      (((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.closedForm.dimension
-            (D.closedForm.identify z) (D.closedForm.identify w)) ^
-        (-(D.closedForm.exponent : Int))) /
-      (((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.closedForm.dimension
-            (D.closedForm.identify z) (D.closedForm.identify z)) ^
-        (-(D.closedForm.exponent : Int))) :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_eq_powerLawRatio
-    D.closedForm z w
-
 /-- Projection to exact normalized coincidence data. -/
 noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P :=
   D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
-
-/-- The closed-form package inherits the center-row constancy of the
-left-diagonal normalized overlap. -/
-@[simp]
-theorem normalizedOverlap_center_left (w : P.Point) :
-    D.normalizedOverlap D.closedForm.center w = 1 :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
-    D.closedForm w
 
 /-- The stored exact-coincidence criterion for the left-diagonal closed-form
 package forces every point to be the Euclidean center. -/
@@ -758,38 +691,10 @@ namespace ClosedFormEuclideanBalancedNormalizedCoincidenceData
 variable {P : ReproductionProblem.{u}}
     (D : ClosedFormEuclideanBalancedNormalizedCoincidenceData P)
 
-/-- The balanced denominator. -/
-def denominator : P.Point -> P.Point -> Complex :=
-  D.balancedOverlap.denominator
-
-/-- The balanced normalized overlap carried by the closed-form package. -/
-noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
-  D.balancedOverlap.normalizedOverlap
-
-/-- The balanced denominator is symmetric. -/
-theorem denominator_comm (z w : P.Point) :
-    D.denominator z w = D.denominator w z :=
-  D.balancedOverlap.denominator_comm' z w
-
-/-- The balanced normalized overlap is kernel divided by the balanced
-denominator. -/
-theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
-    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
-  D.balancedOverlap.normalizedOverlap_eq_kernel_div_denominator z w
-
-/-- The balanced normalized overlap is the closed-form model kernel divided by
-the balanced denominator. -/
-theorem normalizedOverlap_eq_modelKernel_div_denominator (z w : P.Point) :
-    D.normalizedOverlap z w =
-      D.closedForm.modelKernel z w / D.denominator z w := by
-  rw [normalizedOverlap_eq_kernel_div_denominator]
-  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model
-    D.closedForm]
-
 /-- Projection to exact normalized coincidence data. -/
 noncomputable def toExactNormalizedCoincidenceData :
     ExactNormalizedCoincidenceData P where
-  normalizedOverlap := D.normalizedOverlap
+  normalizedOverlap := D.balancedOverlap.normalizedOverlap
   diagonalValue := 1
   diagonal_value := D.balancedOverlap.normalizedOverlap_diag_eq_one
   exact_coincidence := D.exact_coincidence

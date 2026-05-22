@@ -79,7 +79,8 @@ Lean evidence:
 - `ExactClosedState.stateClosure_inputState_eq_kernel_closedState`
 - `ExactClosedState.closureOutput_eq_kernel_closedState`
 - `ExactClosedState.kernelSubstate_ssubset_closedState`
-- `ExactFixedPoint.data_closureOutput_eq_kernel_closedState_and_kernelProperSubstate`
+- `ExactFixedPoint.data`
+- `ExactClosedState.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset`
 - `NonProjectiveExact.exactFixedPoint`
 - `NonProjectiveExact.not_projectivelyClosed`
 
@@ -265,7 +266,7 @@ Lean evidence:
 - `Drk.Upstream.Geometry.KahlerPotential`
 - `Drk.Upstream.Analysis.Complex.UnitBall`
 - `ReproductionGeometry.ofBergmanKernel`
-- `SectionAbsorptionForm.ofBergmanKernel_potential_eq_log_kernel_diagonal`
+- `ReproductionGeometry.potential_eq_log_kernel_diagonal`
 
 ### Section 12: Global Normalized Domain
 
@@ -288,8 +289,7 @@ Lean evidence:
 - `GlobalBergmanRigidity.GlobalCH2TopologyData`
 - `GlobalCH2IdentificationData`
 - `CanonicalCH2NormalizationData`
-- `SelectionFromLadderData.normalizedDomainIsBall`
-- `SelectionFromLadderData.simplyConnected`
+- `SelectionFromLadderData.globalIdentification`
 
 ### Section 13: Final Theorem
 
