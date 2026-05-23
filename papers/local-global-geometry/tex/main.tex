@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Desc}{\operatorname{Desc}}
+\newcommand{\Match}{\operatorname{Match}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\Schrodinger}{Schr\"odinger}
+
+\title{\textbf{Local Evolution and Global Consistency:}\\
+A Descent Theorem for Geometry}
+\author{Karl J. Kreder III}
+\date{May 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every theory of local evolution faces a gluing problem.  A law on one sector
+can say what happens there, but it does not by itself say whether neighboring
+sectors describe the same world.  On overlaps, two locally valid evolutions may
+disagree.  Even when they agree pairwise, the local pieces may fail to extend
+to one global realization, or may extend in more than one way.
+
+We prove that geometry is the only mechanism compatible with guaranteed global
+consistency of local evolution.  Here geometry is not assumed to mean a metric
+at the outset.  It means descent-form structure: local data are restrictions
+of a common object, compatible local pieces glue, and the glued object is
+unique in the appropriate sense.  Arbitrary independent local laws do not have
+this property.  If an additional rule repairs them, that rule is the common
+geometric structure.  Without such external patching, local evolution must
+already satisfy descent: a sheaf condition in the set-valued case and
+stack-like effective descent in the category-valued case.  The final section
+records the Distinguished Reproducing Kernel framework as one specialization
+of the theorem.  The same conclusion bears on the status of mathematical
+structure in physics: the structure that guarantees global consistency is not
+merely a representation of knowledge, but part of what is manifest in the
+realized system.
+\end{abstract}
+
+\section{Introduction}
+
+Local evolution is not enough.  A collection of laws on local sectors can be
+perfectly admissible sector by sector and still fail to form one world.  The
+failure occurs on overlaps: two neighboring sectors may assign incompatible
+updates to their common part.  Even if pairwise overlaps agree, higher overlap
+coherence and uniqueness of continuation may still fail.
+
+The question is therefore not whether local evolution can be written down.  It
+is whether local evolution can be assembled into one non-contradictory global
+realization without adding a second synchronization law.
+
+The central claim is:
+\[
+\boxed{
+\begin{gathered}
+\text{geometry is the only mechanism compatible with}\\
+\text{guaranteed global consistency of local evolution.}
+\end{gathered}
+}
+\]
+The word ``geometry'' will be used in this descent sense: a geometric
+structure is one whose local pieces come with restriction, overlap comparison,
+coherence, and gluing.  Ordinary spaces, bundles, fields, and connections are
+geometric because they are controlled by such local-to-global data.  With this
+definition, the theorem is not a metaphor: global consistency is descent, and
+descent is precisely the local-to-global mechanism called geometry here.
+
+The order matters.  First one specifies the primitive local presentation: the
+data allowed on each sector and the restriction maps between sectors.  Only
+then does one ask whether those primitive local data are globally consistent.
+The theorem says that this second demand is exactly a descent condition.  If
+the primitive presentation lacks descent, a separate repair operation may
+still create consistency, but that operation is then the deeper common
+structure.
+
+\section{Local Data And Restriction}
+
+The minimum mathematical language for locality is restriction.  A law on a
+large sector must have a readable law on any smaller sector.  A law restricted
+twice must give the same result as restricting once to the smallest sector.
+This is exactly the content of a presheaf.  No global consistency has been
+assumed yet; the presheaf records only what counts as local data and how those
+data restrict.
+
+\begin{definition}[Realization site]
+A realization site is a category $\calC$ equipped with a collection of covers.
+Objects $U,V,\ldots$ are local sectors.  A morphism $V\to U$ is read as a
+restriction of sector $U$ to the smaller sector $V$.  A cover
+\[
+    \{U_i\to U\}_{i\in I}
+\]
+means that the sector $U$ is locally probed or generated by the sectors
+$U_i$.
+\end{definition}
+
+\begin{remark}[Finite model]
+The setup can be finite and concrete.  One can take a sector $U$, finitely
+many sub-sectors $U_i$, chosen overlaps $U_{ij}$, and chosen triple overlaps
+$U_{ijk}$.  The categorical language is useful because it also covers ordinary
+sites of open sets, where $U_{ij}=U_i\cap U_j$.
+\end{remark}
+
+\begin{definition}[Evolution presheaf]
+An evolution presheaf is a contravariant assignment
+\[
+    \calE:\calC^{op}\to \mathbf{Set}.
+\]
+For each sector $U$, the set $\calE(U)$ is the set of primitive admissible
+evolution laws on $U$.  For each restriction $V\to U$, there is a restriction
+map
+\[
+    \res^U_V:\calE(U)\to\calE(V).
+\]
+Functoriality means
+\[
+    \res^U_U=\operatorname{id}_{\calE(U)},\qquad
+    \res^V_W\circ \res^U_V=\res^U_W
+\]
+whenever $W\to V\to U$.
+\end{definition}
+
+\begin{definition}[Matching family]
+Let $\calU=\{U_i\to U\}_{i\in I}$ be a cover.  A matching family for $\calE$
+on $\calU$ is a family $E_i\in\calE(U_i)$ such that for every pair
+$i,j$ and every common refinement $W\to U_i\times_U U_j$, the two restricted
+laws agree:
+\[
+    \res^{U_i}_W(E_i)=\res^{U_j}_W(E_j).
+\]
+Equivalently, in a cover with chosen pairwise overlaps $U_{ij}$,
+\[
+    \res^{U_i}_{U_{ij}}(E_i)=\res^{U_j}_{U_{ij}}(E_j)
+    \qquad \forall i,j.
+\]
+The set of matching families is denoted
+\[
+    \Match(\calU,\calE)
+    \subseteq
+    \prod_{i\in I}\calE(U_i).
+\]
+\end{definition}
+
+\begin{lemma}[Global laws restrict to matching families]
+Every global law $E\in\calE(U)$ determines a matching family by restriction:
+\[
+    \rho_{\calU}:\calE(U)\longrightarrow \Match(\calU,\calE),
+    \qquad
+    E\longmapsto (E|_{U_i})_{i\in I}.
+\]
+\end{lemma}
+
+\begin{proof}
+For any common refinement $W$ of $U_i$ and $U_j$, functoriality gives
+\[
+    \res^{U_i}_W(\res^U_{U_i}E)=\res^U_W(E)
+    =
+    \res^{U_j}_W(\res^U_{U_j}E).
+\]
+Thus the local restrictions of a single global law agree on every overlap.
+\end{proof}
+
+\section{Global consistency}
+
+The gluing problem begins after local restriction has been defined.  A global
+law always produces compatible local laws by restriction.  The real question
+is the converse: when do compatible local laws come from one global law, and
+when is that global law unique?
+
+\begin{definition}[Global consistency over a cover]
+The evolution presheaf $\calE$ is globally consistent over the cover
+$\calU=\{U_i\to U\}$ if the restriction map
+\[
+    \rho_{\calU}:\calE(U)\to\Match(\calU,\calE)
+\]
+is a bijection.
+\end{definition}
+
+This definition separates the two possible failures.
+
+\begin{definition}[Separatedness]
+The presheaf $\calE$ is separated over $\calU$ if $\rho_{\calU}$ is injective.
+Equivalently, two global laws that look identical on every local sector of the
+cover are the same global law.
+\end{definition}
+
+\begin{definition}[Effective gluing]
+The presheaf $\calE$ has effective gluing over $\calU$ if $\rho_{\calU}$ is
+surjective.  Equivalently, every matching family of local laws is the
+restriction of some global law.
+\end{definition}
+
+\begin{lemma}[Two failure modes]
+Let $\calE$ be an evolution presheaf and let $\calU$ be a cover.
+\begin{enumerate}[label=(\roman*)]
+    \item If $\rho_{\calU}$ is not injective, then local data do not determine
+    a unique global realization.
+    \item If $\rho_{\calU}$ is not surjective, then some compatible local data
+    do not admit any global realization.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Failure of injectivity means there exist distinct global laws $E,E'\in\calE(U)$
+whose restrictions to the cover agree.  Thus the same local data have two
+different global continuations.  Failure of surjectivity means there exists a
+matching family in $\Match(\calU,\calE)$ that is not the restriction of any
+element of $\calE(U)$.  Thus compatible local data fail to realize globally.
+\end{proof}
+
+\begin{proposition}[Separated gluing is global consistency]
+For a fixed cover $\calU$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item $\calE$ is globally consistent over $\calU$;
+    \item $\calE$ is separated over $\calU$ and has effective gluing over
+    $\calU$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Global consistency is bijectivity of $\rho_{\calU}$.  A map is bijective if
+and only if it is both injective and surjective.  These two properties are
+exactly separatedness and effective gluing.
+\end{proof}
+
+\begin{definition}[Sheaf of evolution laws]
+An evolution presheaf $\calE$ is a sheaf of evolution laws if it is globally
+consistent over every admissible cover, i.e. if every map
+\[
+    \rho_{\calU}:\calE(U)\to\Match(\calU,\calE)
+\]
+is a bijection.
+\end{definition}
+
+\begin{theorem}[Global consistency is the sheaf condition]
+For a set-valued evolution presheaf, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+    \item local evolution is globally consistent over every admissible cover;
+    \item every compatible local family has a unique global realization;
+    \item the presheaf of evolution laws is a sheaf.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By definition, global consistency over a cover means that the restriction map
+$\rho_{\calU}$ is a bijection.  Bijectivity is exactly existence and uniqueness
+of a global law whose restrictions are the given matching family.  Requiring
+this for every admissible cover is exactly the sheaf condition.
+\end{proof}
+
+\section{The no-free-patching theorem}
+
+The previous theorem says that global consistency is the sheaf condition.  The
+next step is the promised contradiction.  If local laws are independent
+primitive data, they can disagree on an overlap.  If they never disagree, then
+something has already constrained them.  That constraint is either intrinsic
+to the local data or supplied by an additional patching rule.  There is no
+third option.
+
+\begin{definition}[Primitive local presentation]
+A primitive local presentation is a presheaf $\calP$ whose sections
+$P\in\calP(U)$ are admitted as local laws before any global gluing test is
+applied.  Thus $\calP$ records locality alone, not yet global consistency.
+\end{definition}
+
+\begin{definition}[External patching]
+Let $\calP$ be a primitive local presentation.  An external patching operation
+for $\calP$ is additional structure not contained in $\calP$ that changes the
+global-consistency question by pruning, identifying, or adding local data.  In
+practice this means replacing $\calP$ by a new assignment $\calG$ together
+with a comparison from $\calP$ to $\calG$, where $\calG$ is required to satisfy
+descent.
+\end{definition}
+
+\begin{definition}[Intrinsic consistency]
+A primitive local presentation has intrinsic consistency if it is already a
+sheaf, rather than becoming globally consistent only after an external
+patching operation is applied.
+\end{definition}
+
+\begin{definition}[Overlap independence witness]
+Let $U_1,U_2$ be sectors with a nonempty overlap sector $W$.  The presheaf
+$\calP$ has an overlap independence witness on $(U_1,U_2,W)$ if there exist
+$P_1\in\calP(U_1)$ and $P_2\in\calP(U_2)$ such that
+\[
+    \res^{U_1}_W(P_1)\neq \res^{U_2}_W(P_2).
+\]
+\end{definition}
+
+\begin{proposition}[Independent local laws fail on overlaps]
+Suppose a cover contains two sectors $U_1,U_2$ with a nonempty overlap $W$.
+If a primitive local presentation has an overlap independence witness on
+$(U_1,U_2,W)$, then local admissibility alone does not guarantee global
+consistency.
+\end{proposition}
+
+\begin{proof}
+The witness supplies locally admissible laws $P_1$ and $P_2$ whose restrictions
+to $W$ differ.  No global law on a sector containing $U_1$ and $U_2$ can
+restrict to both, because a single global law has only one restriction to
+$W$.  Thus the primitive local presentation permits a locally admissible pair
+that cannot be the restriction of one global realization.
+\end{proof}
+
+\begin{theorem}[No-free-patching]
+Let $\calP$ be primitive local evolution data with restriction maps.  Suppose
+global consistency is required for all admissible covers.  Then one of the
+following must hold:
+\begin{enumerate}[label=(\roman*)]
+    \item $\calP$ is already a sheaf, so consistency is intrinsic;
+    \item $\calP$ is replaced or supplemented by external patching structure
+    whose result is a sheaf or descent object.
+\end{enumerate}
+Consequently, if external patching is disallowed, primitive local evolution
+data must already form a sheaf.
+\end{theorem}
+
+\begin{proof}
+If $\calP$ is a sheaf, then global consistency is intrinsic by the previous
+theorem.  If $\calP$ is not a sheaf, then some cover has a restriction map
+$\rho_{\calU}$ that is not bijective.  By the two-failure lemma, either local
+data admit more than one global continuation or compatible local data admit no
+global continuation.  In either case, global consistency fails for $\calP$ as
+given.  To restore global consistency one must add a mechanism that identifies,
+filters, or completes the primitive data so that the resulting assignment has
+bijective gluing maps.  That mechanism is external patching.  Therefore, with
+external patching disallowed, the original local evolution data must already
+be a sheaf.
+\end{proof}
+
+\begin{remark}[What patching really proves]
+Allowing patching does not refute the theorem.  It relocates the theorem's
+conclusion.  If primitive local data are repaired by sheafification,
+constraint solving, quotienting, or a synchronization rule, then the repaired
+object is the actual descent structure.  The common geometry is not avoided;
+it has merely been introduced one level up.
+\end{remark}
+
+\section{Why this deserves the name geometry}
+
+The theorem does not assert that every consistent system begins with a metric.
+It proves a more basic local-to-global claim.  The primitive object cannot be a
+mere list of independent local updates.  It must be an object whose local
+manifestations are restrictions and whose compatible local manifestations glue
+uniquely.
+
+That is the common mathematical shape of geometry.  A geometric structure is
+not just data attached point by point.  It is data that can be restricted,
+compared on overlaps, transported through refinements, and reconstructed from
+compatible local pieces.
+
+\begin{definition}[Geometry, descent form]
+A geometry on a realization site is a sheaf, or more generally a stack, of
+structures over that site.  Its local objects are the admissible local
+realizations.  Its descent condition is the assertion that compatible local
+objects glue to global objects, uniquely in the sheaf case and up to coherent
+isomorphism in the stack case.
+\end{definition}
+
+\begin{example}[Standard examples]
+Smooth functions on open sets form a sheaf: compatible local functions glue to
+a unique global function.  Vector bundles form a stack: local bundles glue
+after specifying transition isomorphisms satisfying cocycle conditions.  A
+connection, field configuration, or kernel model becomes geometric in this
+same sense when its local representatives restrict, agree on overlaps, and
+glue coherently.
+\end{example}
+
+\begin{example}[Non-example]
+A table assigning an unrelated update rule to each sector is not geometric.
+Unless the table is constrained on overlaps, it can contain two locally
+admissible entries that prescribe different laws on the same common sector.
+It therefore lacks intrinsic global consistency.
+\end{example}
+
+\begin{corollary}[Geometry from intrinsic global consistency]
+If local evolution is globally consistent over all admissible covers and
+external patching is disallowed, then the admissible local evolution laws are
+the local sections of a geometry in descent form.
+\end{corollary}
+
+\begin{proof}
+By the no-free-patching theorem, the local evolution assignment is a sheaf.
+By the descent-form definition, a sheaf of local structures is a geometry on
+the realization site.
+\end{proof}
+
+\section{Stack-valued refinement}
+
+The set-valued theorem covers the simplest case: overlap agreement means
+literal equality.  Many geometric structures do not behave that rigidly.  A
+bundle, gauge field, or coordinate description may agree across an overlap
+only after one supplies a transition isomorphism.  Global consistency then
+requires more than pairwise agreement; it requires the transition maps
+themselves to agree coherently on triple overlaps.
+
+\begin{definition}[Category-valued evolution assignment]
+A category-valued evolution assignment sends each sector $U$ to a category
+$\calE(U)$ of local evolution objects and each restriction $V\to U$ to a
+restriction functor
+\[
+    \res^U_V:\calE(U)\to\calE(V).
+\]
+These restriction functors are required to be functorial up to coherent
+natural isomorphism:
+\[
+    \res^U_U\simeq \operatorname{id}_{\calE(U)},\qquad
+    \res^V_W\circ \res^U_V\simeq \res^U_W
+\]
+for $W\to V\to U$, with the usual unit and associativity coherences.  In the
+formulas below these coherence isomorphisms are suppressed from the notation.
+\end{definition}
+
+\begin{definition}[Descent datum]
+For a category-valued assignment $U\mapsto\calE(U)$ and a cover
+$\{U_i\to U\}$, a descent datum consists of:
+\begin{enumerate}[label=(\roman*)]
+    \item objects $E_i\in\calE(U_i)$;
+    \item isomorphisms
+    \[
+        \phi_{ij}:
+        E_i|_{U_{ij}}\xrightarrow{\sim}E_j|_{U_{ij}}
+    \]
+    on pairwise overlaps;
+    \item normalization conditions $\phi_{ii}=\operatorname{id}$ and
+    $\phi_{ji}=\phi_{ij}^{-1}$ after restriction to $U_{ij}$;
+    \item a cocycle condition on triple overlaps:
+    \[
+        \phi_{ik}=\phi_{jk}\circ\phi_{ij}
+        \qquad \text{on } U_{ijk}.
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Morphisms of descent data]
+Let $(E_i,\phi_{ij})$ and $(E'_i,\phi'_{ij})$ be descent data over the same
+cover.  A morphism
+\[
+    f:(E_i,\phi_{ij})\to(E'_i,\phi'_{ij})
+\]
+is a family of morphisms $f_i:E_i\to E'_i$ in $\calE(U_i)$ such that on every
+overlap $U_{ij}$ the square
+\[
+\begin{gathered}
+E_i|_{U_{ij}}
+    \xrightarrow{\ \phi_{ij}\ }
+E_j|_{U_{ij}}
+\\
+\bigg\downarrow {f_i|_{U_{ij}}}
+\qquad\qquad
+\bigg\downarrow {f_j|_{U_{ij}}}
+\\
+E'_i|_{U_{ij}}
+    \xrightarrow{\ \phi'_{ij}\ }
+E'_j|_{U_{ij}}
+\end{gathered}
+\]
+commutes.  Descent data and their morphisms form a category denoted
+$\Desc(\calU,\calE)$.
+\end{definition}
+
+\begin{definition}[Effective descent for category-valued evolution]
+A global object $E\in\calE(U)$ restricts to the descent datum whose local
+objects are $E|_{U_i}$ and whose overlap isomorphisms are the canonical
+coherence isomorphisms identifying the two restrictions of $E$ to
+$U_{ij}$.  Thus every cover has a restriction functor
+\[
+    \calE(U)\longrightarrow \Desc(\calU,\calE)
+\]
+from global objects to descent data.  The assignment satisfies effective
+descent over $\calU$ if this functor is an equivalence of categories.  It
+satisfies effective descent if this holds over every admissible cover.
+\end{definition}
+
+\begin{theorem}[Stack form]
+For category-valued local evolution, global consistency without external
+patching requires the assignment $U\mapsto\calE(U)$ to satisfy effective
+descent.  Thus the local laws are not independent primitive data; they are
+objects of a stack-like geometry.
+\end{theorem}
+
+\begin{proof}
+The restriction functor from global objects to descent data is the
+category-valued analogue of the map
+$\calE(U)\to\Match(\calU,\calE)$.  Essential surjectivity says that every
+coherent family of local evolution objects and overlap isomorphisms comes from
+a global object.  Full faithfulness says that morphisms between global objects
+are exactly the morphisms visible locally and compatible on overlaps.  If
+essential surjectivity fails, some coherent local data do not globalize.  If
+full faithfulness fails, the global object or its identifications are not
+determined by the local data in the chosen equivalence sense.  Either failure
+breaks global consistency.  To repair it one must add external patching or
+require effective descent intrinsically.
+\end{proof}
+
+\section{Main Theorem}
+
+We can now state the result without the surrounding terminology.  Local
+evolution begins as a primitive assignment of laws to sectors.  Global
+consistency demands that compatible local laws assemble into one realized
+object.  If no second rule is allowed to repair failed assemblies, then the
+primitive assignment must already be geometric: it must satisfy descent.
+
+\begin{theorem}[Geometry is forced by local-to-global consistency]
+Let local evolution over a realization site be encoded by a primitive
+assignment of admissible local laws with restriction maps.  Suppose:
+\begin{enumerate}[label=(\roman*)]
+    \item every admissible cover must produce one non-contradictory global
+    realization from compatible local data;
+    \item the primitive local laws are fixed before the gluing question is
+    asked;
+    \item local laws are not allowed to be repaired by an external patching
+    operation;
+    \item global continuation is required to be unique in the chosen
+    equality or equivalence sense.
+\end{enumerate}
+Then the local evolution assignment must satisfy descent.  In the set-valued
+case it is a sheaf.  In the category-valued case it is a stack-like object.
+Therefore geometry, in the descent sense, is the only mechanism compatible
+with intrinsic global consistency of local evolution.
+\end{theorem}
+
+\begin{proof}
+For set-valued data, global consistency over every admissible cover is exactly
+the assertion that all restriction maps
+\[
+    \rho_{\calU}:\calE(U)\to\Match(\calU,\calE)
+\]
+are bijections.  This is exactly the sheaf condition.  If the assignment is
+not a sheaf, the two-failure lemma gives either non-unique continuation or
+failure of global realization.  Repairing that failure requires external
+patching.  Since external patching is excluded, the assignment must be a
+sheaf.  The category-valued version is obtained by replacing equality on
+overlaps with coherent isomorphism and bijective gluing with effective
+descent.  Thus the admissible local laws are local objects of a descent
+geometry.
+\end{proof}
+
+\section{Implications for Physical Laws}
+
+The theorem restricts the possible form of any physical law that combines
+local evolution with global consistency.  Such a law cannot consist only of
+independent local update rules, even if those rules are exact on their own
+domains.  If the law also claims that all local evolutions belong to one
+globally consistent realization, then it must contain a descent structure.  In
+the sense of this paper, it must be geometric.
+
+This conclusion is ontological, not merely epistemic.  The point is not that
+observers need geometric coordinates to organize partial information.  The
+point is that the realizable local laws themselves must be restrictions of a
+common object.  The common object is what makes overlap agreement,
+continuation, and uniqueness true.  If it were only a convenient description
+chosen after the fact, it could not guarantee that independently specified
+local evolutions glue into one world.
+
+This also sharpens a familiar dispute in the philosophy of physics: whether
+the mathematics of a successful theory is real or only representational.  The
+theorem does not say that every mathematical expression used by a theory is
+ontological.  Coordinates, gauges, and calculational presentations can remain
+representational.  It says something narrower and stronger: the mathematical
+structure that supplies descent cannot be merely epistemic.  If a structure is
+what makes local evolutions compatible, gluable, and uniquely continuable,
+then it is manifest as the consistency structure of the world described by the
+theory.
+
+The \Schrodinger{} equation is a useful conditional test case, not an
+assumption of this paper.  If \Schrodinger{} dynamics is only an effective
+representation of a deeper local-to-global structure, then the deeper descent
+geometry carries the ontology and the \Schrodinger{} picture is derivative.
+But if \Schrodinger{} dynamics were the correct exact evolution law for the
+realized system, and if its local solutions were globally consistent without
+an external patching rule, then the state/evolution structure it uses could
+not be merely a bookkeeping device for knowledge.  It would have to be either
+the manifest descent geometry itself or a faithful presentation of that
+geometry.  In that precise conditional sense, exact \Schrodinger{} evolution
+would be ontological.
+
+This gives an experimental strategy.  One does not test whether mathematics
+as such is real.  One tests whether the mathematical structure claimed by a
+candidate exact theory is the structure that actually carries global
+consistency.  If the predictions of the theory depend on a state/evolution
+object that controls which local histories can coexist, how phases or
+relations persist around overlaps, and which global continuations are
+possible, then that object is doing ontological work.  If experiments confirm
+those predictions as exact, the theory cannot consistently treat that object
+as merely epistemic unless it supplies a deeper ontological descent structure
+that does the same work.
+
+For \Schrodinger{} dynamics this means the following.  If the
+\Schrodinger{} state is not ontological, then exact \Schrodinger{} dynamics is
+not the final correct theory; it is an effective or representational layer
+over some deeper structure that carries the actual gluing.  Conversely, if
+\Schrodinger{} dynamics were exact and no deeper patching structure were
+present, then its state/evolution structure would have to be ontological.
+Experiments aimed at this issue should therefore look for whether the
+\Schrodinger{} structure itself, rather than merely local readout statistics,
+is what fixes global coherence, compatibility across overlapping preparations,
+and uniqueness of continuation.
+
+The theorem also clarifies what kind of geometry is forced.  It does not say
+that every final theory must begin with a smooth manifold, a metric tensor, or
+spacetime geometry in the usual sense.  It says that whatever the primitive
+language is, it must support restriction, overlap comparison, coherent gluing,
+and separated continuation.  A theory may present this structure through
+fields, bundles, categories, kernels, operator algebras, or other objects.
+But if those objects provide the local-to-global mechanism, then they are
+geometric in the descent sense.
+
+This rules out a common escape.  One might try to begin with non-geometric
+local primitives and then add a consistency rule that synchronizes them.  The
+no-free-patching theorem says that this does not avoid geometry.  The added
+rule is precisely the structure that decides which local data can coexist,
+how they agree on overlaps, and what global object they determine.  It is
+therefore the true geometric substrate of the theory, whether or not it is
+called geometry.
+
+Thus a physical law with local evolution and global consistency has only two
+options.  Either its primitive local laws already form a descent geometry, or
+it contains a deeper patching structure that does.  In both cases, the
+ontology required by the law is geometric in the local-to-global sense.  A
+theory of everything is only the limiting case of this conclusion: it is a
+candidate final package of physical laws, so it inherits the same restriction.
+
+\section{Specialization to the Distinguished Reproducing Kernel}
+
+The preceding theorem is upstream of any particular physical framework.  Its
+output is an abstract requirement: local evolution with intrinsic global
+consistency must be governed by a common descent geometry.
+
+The Distinguished Reproducing Kernel framework, abbreviated $\DRK$, is the
+fixed-point kernel framework developed in \cite{KrederNoFreeParameters}.  In
+that framework, exact closure selects a realized closed-state/kernel structure
+and reads local sectors as restrictions of that structure.  The specialization
+of the present theorem is therefore not part of the proof above; it is an
+application of the theorem to a downstream framework.
+
+In $\DRK$, the hypotheses are read as follows:
+\begin{enumerate}[label=(\roman*)]
+    \item local sectors and their restrictions form a realization site;
+    \item the local evolution data are restrictions of one realized object;
+    \item overlap comparisons are inherited from that object;
+    \item exact closure supplies separated continuation.
+\end{enumerate}
+$\DRK$ proposes that the common object is the realized closed-state/kernel
+structure
+\[
+    T_K(\Sigma)=(K,\Sigma'),\qquad K\subsetneq\Sigma'.
+\]
+The kernel component supplies overlap comparison, normalized restriction data,
+and the common structure read by local sectors; the richer closed state
+$\Sigma'$ prevents the kernel from being mistaken for an exhaustive local
+pointwise primitive.
+
+\begin{corollary}[$\DRK$ specialization]
+If $\DRK$ local sectors are restrictions of one realized closed-state/kernel
+geometry and exact closure supplies separated continuation, then $\DRK$ local
+evolution is globally consistent because it is an instance of the descent
+theorem.
+\end{corollary}
+
+\begin{proof}
+Each local sector is a restriction of the same realized object
+$(K,\Sigma')$.  Therefore its overlap comparisons and higher coherences are
+inherited from that object.  Exact closure supplies uniqueness of
+continuation.  Hence the $\DRK$ local laws satisfy the abstract descent
+condition, so no additional synchronization principle is needed.
+\end{proof}
+
+\begin{remark}
+The corollary is downstream of the descent theorem.  $\DRK$ proposes that the
+abstract geometry forced by local-to-global consistency is realized kernel
+geometry.
+\end{remark}
+
+\section{Conclusion}
+
+Local evolution supplies laws on sectors.  Global consistency asks whether
+those sectorwise laws form one realized object.  The answer is descent:
+compatible local data must glue, and the glued object must be unique in the
+appropriate sense.
+
+This is the precise sense in which geometry is forced.  A physical law may
+hide the geometry inside a metric, a bundle, a category, a kernel, or another
+structure, but it cannot avoid the local-to-global mechanism.  If that
+mechanism is primitive, the law is geometric from the start.  If it is added
+as a repair rule, the repair rule is the deeper geometry.
+
+Thus the mathematical structure that performs gluing is not merely a
+representational convenience for an exact law.  It is the structure by which
+the law has one world rather than many incompatible local worlds.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederNoFreeParameters}
+Karl J. Kreder III.
+\emph{No Free Parameters --- The Fixed Point Law}.
+May 2026.
+
+\end{thebibliography}
+
+\end{document}

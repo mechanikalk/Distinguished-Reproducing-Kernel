@@ -90,31 +90,10 @@ variable {P : ReproductionProblem} (D : UnifiedExactNormalizationData.{u, v} P)
 
 include D
 
-/-- Unified normalization data contains the primitive exact fixed-point law. -/
-theorem exactFixedPoint : ExactFixedPoint P :=
-  D.nonProjectiveExact.exactFixedPoint
-
 /-- Unified normalization data retains the selected exact closed-state
 witness supplied by non-projective exactness. -/
 noncomputable def exactClosedState : ExactClosedState P :=
   D.nonProjectiveExact.exactFixedPoint.data
-
-/-- Unified normalization data preserves the maintained kernel component. -/
-theorem closure_kernel_component_eq :
-    P.Closure P.Kernel = P.Kernel :=
-  D.nonProjectiveExact.exactFixedPoint.closure_kernel_component_eq
-
-/-- The selected exact closed-state witness simultaneously has pair output
-`(K, Σ')` and strict maintained-kernel containment. -/
-theorem exactClosedState_closureOutput_eq_kernel_closedState_and_kernelProperSubstate :
-    D.exactClosedState.closureOutput =
-        (P.Kernel, D.exactClosedState.closedState) ∧
-      D.exactClosedState.kernelSubstate ⊂ D.exactClosedState.closedState :=
-  D.exactClosedState.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset
-
-/-- Unified normalization data rules out nontrivial projective closure. -/
-theorem not_projectivelyClosed : ¬ ProjectivelyClosed P :=
-  D.nonProjectiveExact.not_projectivelyClosed
 
 /-- Unified normalization data excludes any residual scalar closure. -/
 theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
@@ -125,43 +104,6 @@ theorem rejectsResidualScalarClosureData
     (R : ResidualScalarClosureData P) : False :=
   D.rejectsResidualScalarClosure R.toResidualScalarClosure
 
-/-- Unified normalization data retains the scalar-only obstruction that forced
-the normalization collapse. -/
-theorem scalarOnlyObstruction : ScalarOnlyObstruction.{u, v} P :=
-  D.scalarOnly
-
-/-- Unified normalization data says every boundary/contact residue is scalar. -/
-theorem boundaryResidue_scalar
-    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
-    R.IsScalar :=
-  D.scalarOnlyObstruction.boundaryResidue_scalar R
-
-/-- Unified normalization data rules out non-radial boundary/contact residue
-witnesses. -/
-theorem noNonRadialBoundaryResidue
-    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
-    ¬ R.HasNonRadialWitness :=
-  D.scalarOnlyObstruction.noNonRadialBoundaryResidue R
-
-/-- Unified normalization data forces boundary deformation factors to be
-constant once boundary factorization data is available. -/
-theorem deformationConstant_of_factorization
-    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  D.scalarOnlyObstruction.deformationConstant_of_factorization F
-
-/-- Unified normalization data rejects holomorphic nonconstant boundary
-deformations once boundary factorization data is available. -/
-theorem rejectsHolomorphicNonconstantDeformation
-    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  D.scalarOnlyObstruction.rejectsHolomorphicNonconstantDeformation F H
-
-/-- The stored selected channel is a witness of reproduction-channel uniqueness. -/
-theorem channelSelectionNonempty : Nonempty (ChannelSelection P) :=
-  ⟨D.selection⟩
-
 /-- Unified normalization data projects directly to reproduction-channel
 uniqueness. -/
 theorem toReproductionChannelUnique : ReproductionChannelUnique P :=
@@ -171,24 +113,6 @@ theorem toReproductionChannelUnique : ReproductionChannelUnique P :=
 normalization proposition. -/
 theorem toSingleNormalizationChannel : SingleNormalizationChannel P :=
   D.selection.toSingleNormalizationChannel
-
-/-- The concrete selected channel stored by unified normalization data. -/
-def selectedChannel : ReproductionChannel P :=
-  D.selection.channel
-
-/-- Every reproduction channel agrees with the selected channel. -/
-theorem allChannels_eq_selected (channel : ReproductionChannel P) :
-    channel = D.selectedChannel :=
-  D.selection.all_channels_eq channel
-
-/-- The selected channel closes exactly back to the problem kernel. -/
-theorem selectedChannel_exact :
-    P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
-  D.selectedChannel.exact
-
-/-- Unified normalization data implies reproduction-channel uniqueness. -/
-theorem channelUnique : ReproductionChannelUnique P :=
-  D.toReproductionChannelUnique
 
 end UnifiedExactNormalizationData
 
@@ -265,14 +189,6 @@ theorem toUnifiedExactNormalizationData_selection
     (D : SelectionHypothesesData.{u, v} P)
     (selection : ChannelSelection P) :
     (D.toUnifiedExactNormalizationData selection).selection = selection :=
-  rfl
-
-@[simp]
-theorem toUnifiedExactNormalizationData_selectedChannel
-    (D : SelectionHypothesesData.{u, v} P)
-    (selection : ChannelSelection P) :
-    (D.toUnifiedExactNormalizationData selection).selectedChannel =
-      selection.channel :=
   rfl
 
 /-- Data-carrying selection hypotheses plus a channel selection produce unified

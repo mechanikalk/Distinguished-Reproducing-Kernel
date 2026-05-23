@@ -240,21 +240,6 @@ theorem kernelSubstate_ssubset_closedState :
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx
 
-/-- The primitive state transform has output `(K, Σ')`, and the same closed
-state keeps the maintained kernel as a proper substate of `Σ'`. -/
-theorem stateClosure_inputState_eq_kernel_closedState_and_kernelSubstate_ssubset :
-    S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
-      S.kernelSubstate ⊂ S.closedState :=
-  ⟨S.stateClosure_inputState_eq_kernel_closedState,
-    S.kernelSubstate_ssubset_closedState⟩
-
-/-- Exact closure outputs `(K, Σ')` and, for the same closed state witness,
-keeps the maintained kernel as a proper substate of `Σ'`. -/
-theorem closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset :
-    S.closureOutput = (P.Kernel, S.closedState) ∧
-      S.kernelSubstate ⊂ S.closedState :=
-  ⟨S.closureOutput_eq_kernel_closedState, S.kernelSubstate_ssubset_closedState⟩
-
 /-- The maintained kernel does not exhaust the exact closed state. -/
 theorem kernelSubstate_ne_closedState :
     S.kernelSubstate ≠ S.closedState := by
@@ -285,51 +270,6 @@ theorem extraState_not_mem_kernelSubstate :
 representative are distinct. -/
 theorem kernelPart_ne_extraState : S.kernelPart ≠ S.extraState :=
   S.extra_ne_kernelPart.symm
-
-/-- The same closed state contains the maintained-kernel representative and a
-concrete extra representative outside the maintained-kernel substate. -/
-theorem closedState_contains_kernel_and_extra :
-    S.kernelPart ∈ S.closedState ∧
-      S.extraState ∈ S.closedState ∧
-        S.extraState ∉ S.kernelSubstate :=
-  ⟨S.kernel_mem_closedState, S.extra_mem_closedState,
-    S.extraState_not_mem_kernelSubstate⟩
-
-/-- The primitive state transform has output `(K, Σ')`, and the same closed
-state contains content outside the maintained kernel. -/
-theorem stateClosure_inputState_eq_kernel_closedState_and_has_extra_state :
-    S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
-      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  ⟨S.stateClosure_inputState_eq_kernel_closedState, S.has_extra_state⟩
-
-/-- Exact closure outputs `(K, Σ')` and, for the same closed-state witness,
-exhibits content in `Σ'` outside the maintained kernel. -/
-theorem closureOutput_eq_kernel_closedState_and_has_extra_state :
-    S.closureOutput = (P.Kernel, S.closedState) ∧
-      ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  ⟨S.closureOutput_eq_kernel_closedState, S.has_extra_state⟩
-
-/-- The primitive state transform has output `(K, Σ')`, while the same closed
-state contains both the maintained-kernel representative and an extra
-representative outside the maintained-kernel substate. -/
-theorem stateClosure_inputState_eq_kernel_closedState_and_contains_kernel_and_extra :
-    S.stateClosure S.inputState = (P.Kernel, S.closedState) ∧
-      S.kernelPart ∈ S.closedState ∧
-        S.extraState ∈ S.closedState ∧
-          S.extraState ∉ S.kernelSubstate :=
-  ⟨S.stateClosure_inputState_eq_kernel_closedState,
-    S.closedState_contains_kernel_and_extra⟩
-
-/-- Exact closure outputs `(K, Σ')`, while the same closed state contains both
-the maintained-kernel representative and an extra representative outside the
-maintained-kernel substate. -/
-theorem closureOutput_eq_kernel_closedState_and_contains_kernel_and_extra :
-    S.closureOutput = (P.Kernel, S.closedState) ∧
-      S.kernelPart ∈ S.closedState ∧
-        S.extraState ∈ S.closedState ∧
-          S.extraState ∉ S.kernelSubstate :=
-  ⟨S.closureOutput_eq_kernel_closedState,
-    S.closedState_contains_kernel_and_extra⟩
 
 end ExactClosedState
 

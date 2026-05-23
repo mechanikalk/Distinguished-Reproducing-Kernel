@@ -145,15 +145,21 @@ Each paper should have an explicit "Physical Correspondence" or "Interpretive Co
 
 Goal: make this the first publishable cosmology paper.
 
+First-pass progress:
+
+- The manuscript now imports the FPL state-level closure form `T_K(Sigma)=(K,Sigma_cl)`.
+- The title and formal theorem spine now foreground metric branch death and finite boundary load rather than Big-Bang language.
+- The zero-response obstruction is stated through an explicit thermodynamic obstruction package.
+- A reproducible radius-selection script has been added at `../papers/finite-boundary-load-cosmological-rebranching/calculations/radius_selection.py`.
+
 Required changes:
 
-- Replace `T_K(Sigma)=K` with the FPL state-level closure import.
-- Rename the core obstruction around "zero-response branch death" or "metric death" before Big-Bang language appears.
-- Import thermodynamic obstruction as a named theorem package rather than proving it by prose.
+- Continue checking for any remaining uses of the old closure shorthand in surrounding cosmology papers.
+- Refine the thermodynamic obstruction package once the thermodynamics paper/Lean interface has canonical names.
 - Define active response as a formal predicate or data structure.
 - Keep boundary/contact closure and S3 load mathematical.
 - Move Big-Bang/rebranching language fully into correspondence corollaries.
-- Convert the numerical Planck calibration into a reproducible computation table.
+- Keep the numerical Planck calibration synchronized with the reproducible computation script.
 - Update `claims.md` so every theorem is classified as imported, proved, conditional, postulate, calibration, or interpretation.
 
 Publishable target theorem spine:

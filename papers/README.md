@@ -38,3 +38,6 @@ formalization target.
 - `u2-stabilizer-selection/` contains the editable TeX, generated PDF,
   claim table, and Lean map for the local compact-stabilizer consequence
   of the FPL-selected `CH^2` branch.
+- `local-global-geometry/` contains an upstream theorem-spine manuscript,
+  claim table, and Lean map for the descent theorem behind local evolution and
+  global consistency, with physical frameworks only as final specializations.

@@ -324,7 +324,8 @@ noncomputable def selection_from_ladder_data_core
     (hUnifiedData : UnifiedExactNormalizationData.{u, v} P)
     (hHyperbolic : HyperbolicBergmanClass.{u, v} P) :
     SelectionFromLadderData.{u, v} P := by
-  let hSingle := reproduction_channel_uniqueness hUnifiedData.channelUnique
+  let hSingle := reproduction_channel_uniqueness
+    hUnifiedData.selection.toReproductionChannelUnique
   let hAbs := L.exteriorAbsorption.toSingleChannelExteriorAbsorption
   let hDim2 := hAbs.complexDimension_eq_two
   let hCurv := curvature_normalization_of_global_powerLaw
