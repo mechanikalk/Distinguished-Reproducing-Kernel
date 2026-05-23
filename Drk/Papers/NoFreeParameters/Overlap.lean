@@ -189,58 +189,6 @@ noncomputable def ofClosedFormEuclideanBall
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_ne_zero
         D z)
 
-/-- The closed-form Euclidean overlap uses the reproduction kernel diagonal as
-its lightweight denominator. -/
-theorem ofClosedFormEuclideanBall_denominator
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z w : P.Point) :
-    (ofClosedFormEuclideanBall D).denominator z w = P.Kernel z z :=
-  rfl
-
-/-- The normalized overlap induced by closed-form Euclidean data is the kernel
-divided by the left diagonal value. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap_eq
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z w : P.Point) :
-    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
-      P.Kernel z w / P.Kernel z z :=
-  rfl
-
-/-- The normalized overlap induced by closed-form Euclidean data is the
-closed-form model kernel divided by its left diagonal value. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z w : P.Point) :
-    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
-      D.modelKernel z w / D.modelKernel z z := by
-  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq]
-  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
-
-/-- The closed-form Euclidean normalized overlap as a ratio of the Hermitian
-power-law numerator and its diagonal denominator. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap_eq_powerLawRatio
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z w : P.Point) :
-    (ofClosedFormEuclideanBall D).normalizedOverlap z w =
-      (((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.dimension (D.identify z) (D.identify w)) ^
-        (-(D.exponent : Int))) /
-      (((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.dimension (D.identify z) (D.identify z)) ^
-        (-(D.exponent : Int))) := by
-  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq_modelKernel_div]
-  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.modelKernel_diag_eq]
-  rfl
-
-/-- The closed-form Euclidean normalized overlap has diagonal value one. -/
-theorem ofClosedFormEuclideanBall_normalizedOverlap_diag_eq_one
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z : P.Point) :
-    (ofClosedFormEuclideanBall D).normalizedOverlap z z = 1 :=
-  (ofClosedFormEuclideanBall D).normalizedOverlap_diag_eq_one z
-
 /-- The lightweight left-diagonal closed-form normalization is identically one
 along the center row.
 
@@ -253,8 +201,10 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_center_left
     (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (w : P.Point) :
     (ofClosedFormEuclideanBall D).normalizedOverlap D.center w = 1 := by
-  rw [ofClosedFormEuclideanBall_normalizedOverlap_eq]
-  simp
+  rw [KernelNormalizedOverlapData.normalizedOverlap_eq_kernel_div_denominator]
+  change P.Kernel D.center w / P.Kernel D.center D.center = 1
+  rw [D.kernel_center_left w, D.kernel_center_center]
+  norm_num
 
 /-- Any exact-coincidence criterion supplied for the lightweight left-diagonal
 closed-form normalization forces every point to equal the Euclidean center. -/

@@ -51,13 +51,12 @@ theorem realDimension_eq_four : D.realDimension = 4 := by
 /-- The normalized Euclidean-ball coordinate map comes from FPL. -/
 theorem normalizedBallMap_bijective :
     Function.Bijective
-      (NoFreeParameters.CanonicalCH2NormalizationData.normalizedBallMap
-        D.canonical) :=
+      D.canonical.globalIdentification.globalTopology.normalizedBallMap :=
   FPL.canonicalCH2_normalizedBallMap_bijective D.canonical
 
 /-- The contact-volume normalization is the standard FPL boundary witness. -/
 theorem boundaryContactResidue_standard :
-    D.canonical.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
+    (D.canonical.globalIdentification.hyperbolicBergman.1.model).standardContactResidue.HasStandardContactVolume :=
   FPL.canonicalCH2_boundaryContactResidue_standard D.canonical
 
 /-- The exact-normalized contrast-shell Jacobian has growth exponent `2`. -/

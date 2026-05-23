@@ -429,17 +429,6 @@ def residualScalarClosureData : ResidualScalarClosureData P where
   scalar_ne_one := h.residualScalar_ne_one
   closure_eq := h.residualClosure_eq_residualScalar
 
-/-- The residual scalar closure data stores the named residual scalar. -/
-theorem residualScalarClosureData_scalar :
-    h.residualScalarClosureData.scalar = h.residualScalar :=
-  rfl
-
-/-- The residual scalar closure data stores the intrinsic-radius closure
-equation. -/
-theorem residualScalarClosureData_closure_eq :
-    h.residualScalarClosureData.closure_eq = h.residualClosure_eq_residualScalar :=
-  rfl
-
 /-- Intrinsic radial divergence produces residual scalar closure. -/
 theorem residualScalarClosure : ResidualScalarClosure P :=
   h.residualScalarClosureData.toResidualScalarClosure
@@ -453,28 +442,6 @@ theorem projectivelyClosed : ProjectivelyClosed P :=
 theorem contradictsNonProjectiveExact
     (hExact : NonProjectiveExact P) : False :=
   exactness_exclusion hExact h.residualScalarClosure
-
-/-- Intrinsic radial divergence contradicts unified exact normalization. -/
-theorem contradictsUnifiedExactNormalization
-    (hUnified : UnifiedExactNormalization.{u, v} P) : False :=
-  hUnified.data.rejectsResidualScalarClosure h.residualScalarClosure
-
-/-- Intrinsic radial divergence contradicts data-carrying unified exact
-normalization. -/
-theorem contradictsUnifiedExactNormalizationData
-    (D : UnifiedExactNormalizationData.{u, v} P) : False :=
-  D.rejectsResidualScalarClosureData h.residualScalarClosureData
-
-/-- Intrinsic radial divergence contradicts the top-level selection hypotheses. -/
-theorem contradictsSelectionHypotheses
-    (hSelection : SelectionHypotheses.{u, v} P) : False :=
-  exactness_exclusion hSelection.nonProjectiveExact h.residualScalarClosure
-
-/-- Intrinsic radial divergence contradicts data-carrying top-level selection
-hypotheses without first forgetting the concrete hyperbolic data. -/
-theorem contradictsSelectionHypothesesData
-    (D : SelectionHypothesesData.{u, v} P) : False :=
-  exactness_exclusion D.nonProjectiveExact h.residualScalarClosure
 
 end IntrinsicRadialDivergence
 

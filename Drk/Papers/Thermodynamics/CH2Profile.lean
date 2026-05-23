@@ -31,8 +31,11 @@ theorem closedForm_complexForm_kernel_eq_profile
       D.complexForm.ballForm.profile
         (D.complexForm.ballForm.contrast
           (D.complexForm.identify z) (D.complexForm.identify w)) :=
-  NoFreeParameters.ClosedFormEuclideanIntrinsicRadialData.complexForm_kernel_eq_profile
-    D z w
+by
+  rw [D.complexForm_eq_closedForm]
+  exact
+    (NoFreeParameters.complexIntrinsicRadialForm_of_closedFormEuclideanBall
+      D.closedForm).kernel_eq_profile z w
 
 /-- The retained FPL diagonal witness rewrites diagonal kernel values through
 the selected intrinsic-radius profile. -/
@@ -42,8 +45,11 @@ theorem closedForm_diagonalForm_kernel_diag_eq_profile
     P.Kernel z z =
       D.diagonalForm.ballForm.profile
         (D.diagonalForm.ballForm.radius (D.diagonalForm.identify z)) :=
-  NoFreeParameters.ClosedFormEuclideanIntrinsicRadialData.diagonalForm_kernel_diag_eq_profile
-    D z
+by
+  rw [D.diagonalForm_eq_closedForm]
+  exact
+    (NoFreeParameters.diagonalIntrinsicRadialForm_of_closedFormEuclideanBall
+      D.closedForm).kernel_diag_eq_profile z
 
 /-- The retained FPL diagonal witness uses the intrinsic radius of the
 closed-form Euclidean ball model. -/
@@ -53,8 +59,9 @@ theorem closedForm_diagonalForm_radius_eq
     D.diagonalForm.ballForm.radius (D.diagonalForm.identify z) =
       NoFreeParameters.intrinsicRadius
         D.closedForm.dimension (D.closedForm.identify z) :=
-  NoFreeParameters.ClosedFormEuclideanIntrinsicRadialData.diagonalForm_radius_eq
-    D z
+by
+  rw [D.diagonalForm_eq_closedForm]
+  rfl
 
 /-- The retained FPL diagonal witness uses the closed-form intrinsic-radius
 power-law profile. -/
@@ -64,8 +71,9 @@ theorem closedForm_diagonalForm_profile_eq
     D.diagonalForm.ballForm.profile r =
       ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^
         (-(D.closedForm.exponent : Int)) :=
-  NoFreeParameters.ClosedFormEuclideanIntrinsicRadialData.diagonalForm_profile_eq
-    D r
+by
+  rw [D.diagonalForm_eq_closedForm]
+  rfl
 
 /-- The FPL closed-form Euclidean route rewrites the reproduction kernel
 through the concrete Hermitian contrast profile. -/
@@ -104,7 +112,7 @@ theorem closedFormEuclideanIntrinsicRadialData_kernel_diag_eq_intrinsicRadiusPro
           ((NoFreeParameters.intrinsicRadius D.dimension
               (D.identify z) ^ 2 : ℝ) : Complex)) ^
         (-(D.exponent : Int)) :=
-  NoFreeParameters.closedFormEuclideanIntrinsicRadialData_kernel_diag_eq_intrinsicRadiusProfile
+  NoFreeParameters.closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
     D z
 
 end FPL

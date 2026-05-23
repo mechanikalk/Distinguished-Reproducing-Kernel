@@ -57,39 +57,8 @@ noncomputable def ofExteriorAbsorptionHypotheses
     {A : SectionAbsorptionForm P}
     (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A) :
     ExteriorAbsorptionSource P :=
-  ofData hAbs.singleChannel.selection hAbs.toExteriorAbsorptionData
-
-/-- A Hermitian positive kernel with its Section 8 witnesses provides an
-exterior-absorption source. -/
-noncomputable def ofHermitianKernel
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K)
-    (channelSelection : ChannelSelection P)
-    (absorber : SectionAbsorber P)
-    (absorber_channel_eq : absorber.channel = channelSelection.channel)
-    (complexDimension boundaryContactDegree : Nat)
-    (boundaryContactDegree_eq_absorber :
-      boundaryContactDegree = absorber.boundaryContactDegree)
-    (contactCompatible :
-      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-        channelSelection.channel absorber absorber_channel_eq
-        complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
-    (rankOneExterior :
-      RankOneExteriorData
-        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-          channelSelection.channel absorber absorber_channel_eq
-          complexDimension boundaryContactDegree
-          boundaryContactDegree_eq_absorber)) :
-    ExteriorAbsorptionSource P :=
-  let form :=
-    SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-      channelSelection.channel absorber absorber_channel_eq
-      complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-  ofData channelSelection
-    (ExteriorAbsorptionData.ofSectionAbsorptionForm form
-      contactCompatible rankOneExterior)
+  ofData (ReproductionChannelUnique.selection hAbs.singleChannel)
+    hAbs.toExteriorAbsorptionData
 
 end ExteriorAbsorptionSource
 
@@ -176,40 +145,6 @@ noncomputable def paper_ladder_of_closedFormEuclideanBall
   paper_ladder_of_sources
     (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
     (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
-    globalTopology
-
-/-- Assemble the paper ladder from a Hermitian positive kernel and the
-Section 8 exterior-absorption witnesses it induces. -/
-noncomputable def paper_ladder_of_hermitianKernelExteriorAbsorption
-    {P : ReproductionProblem}
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K)
-    (channelSelection : ChannelSelection P)
-    (absorber : SectionAbsorber P)
-    (absorber_channel_eq : absorber.channel = channelSelection.channel)
-    (complexDimension boundaryContactDegree : Nat)
-    (boundaryContactDegree_eq_absorber :
-      boundaryContactDegree = absorber.boundaryContactDegree)
-    (contactCompatible :
-      (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-        channelSelection.channel absorber absorber_channel_eq
-        complexDimension boundaryContactDegree
-        boundaryContactDegree_eq_absorber).BoundaryContactCompatible)
-    (rankOneExterior :
-      RankOneExteriorData
-        (SectionAbsorptionForm.ofHermitianKernel K hdiag hK
-          channelSelection.channel absorber absorber_channel_eq
-          complexDimension boundaryContactDegree
-          boundaryContactDegree_eq_absorber))
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    PaperLadder P :=
-  paper_ladder_of_sources
-    (ExteriorAbsorptionSource.ofHermitianKernel K hdiag hK channelSelection
-      absorber absorber_channel_eq complexDimension boundaryContactDegree
-      boundaryContactDegree_eq_absorber contactCompatible rankOneExterior)
-    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
     globalTopology
 
 /-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and

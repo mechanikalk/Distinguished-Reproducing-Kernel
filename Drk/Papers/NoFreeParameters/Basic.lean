@@ -65,33 +65,6 @@ end ScalarOnlyObstruction
 def SingleNormalizationChannel (P : ReproductionProblem) : Prop :=
   ReproductionChannelUnique P
 
-namespace SingleNormalizationChannel
-
-variable {P : ReproductionProblem}
-
-/-- Extract the universal channel selection from single-channel normalization. -/
-noncomputable def selection (h : SingleNormalizationChannel P) :
-    ChannelSelection P :=
-  ReproductionChannelUnique.selection h
-
-/-- The selected reproduction channel. -/
-noncomputable def selectedChannel (h : SingleNormalizationChannel P) :
-    ReproductionChannel P :=
-  (h.selection).channel
-
-/-- Every reproduction channel agrees with the selected channel. -/
-theorem allChannels_eq_selected
-    (h : SingleNormalizationChannel P) (channel : ReproductionChannel P) :
-    channel = h.selectedChannel :=
-  ReproductionChannelUnique.allChannels_eq_selected h channel
-
-/-- The selected channel closes exactly back to the problem kernel. -/
-theorem selectedChannel_exact (h : SingleNormalizationChannel P) :
-    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
-  ReproductionChannelUnique.selectedChannel_exact h
-
-end SingleNormalizationChannel
-
 /-- A concrete universal channel selection gives the FPL single-channel
 normalization proposition directly. -/
 theorem _root_.Drk.ChannelSelection.toSingleNormalizationChannel
@@ -104,70 +77,6 @@ the local perturbative and boundary selection content from the companion papers.
 def HyperbolicBergmanClass (P : ReproductionProblem) : Prop :=
   BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P ∧
     ScalarObstructionRigidity.LocalScalarObstructionRigidity P
-
-namespace HyperbolicBergmanClass
-
-variable {P : ReproductionProblem}
-
-/-- The boundary scalar-obstruction companion supplies the Bergman power-law
-class half of the FPL hyperbolic Bergman class. -/
-theorem boundaryPowerLaw
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  h.1
-
-/-- The boundary scalar-obstruction companion supplies a selected power-law
-model inside the FPL hyperbolic Bergman class. -/
-noncomputable def boundaryPowerLawModel
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  h.boundaryPowerLaw.model
-
-/-- The FPL hyperbolic Bergman class carries the boundary-selected kernel
-equality. -/
-theorem boundaryKernel_eq_powerLaw
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    P.Kernel = h.boundaryPowerLawModel.powerLaw.modelKernel :=
-  h.boundaryPowerLaw.kernel_eq_powerLaw
-
-/-- The selected boundary model has a standard contact residue. -/
-theorem boundaryContactResidue_standard
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    h.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
-  h.boundaryPowerLaw.contactResidue_standard
-
-/-- The selected boundary class has constant boundary deformation factor at the
-obstruction level. -/
-theorem boundaryDeformationConstant
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  h.boundaryPowerLaw.deformationConstant
-
-/-- The selected boundary class rejects nonconstant holomorphic boundary
-deformations. -/
-theorem rejectsHolomorphicBoundaryDeformation
-    (h : HyperbolicBergmanClass.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  h.boundaryDeformationConstant.rejectsHolomorphicBoundaryDeformation H
-
-/-- The scalar-obstruction companion supplies the local rigidity half of the FPL
-hyperbolic Bergman class. -/
-theorem localScalarRigidity
-    (h : HyperbolicBergmanClass.{u, v} P) :
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  h.2
-
-/-- The selected local scalar-obstruction rigidity rejects constant first
-variation at the first nonzero mode of a nontrivial perturbation. -/
-theorem rejectsConstantFirstVariation
-    (h : HyperbolicBergmanClass.{u, v} P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  h.localScalarRigidity.rejectsConstantFirstVariation perturbation
-
-end HyperbolicBergmanClass
 
 /-- Data-carrying version of the FPL hyperbolic Bergman class.
 
@@ -416,44 +325,6 @@ noncomputable def curvature_normalization_of_globalPowerLawSource
   curvature_normalization_of_global_powerLaw source.globalPowerLaw
     complexDimension dimension_eq_two
 
-/-- The Euclidean closed-form curvature-normalization route retains nonzero
-diagonal values of the reproduction kernel. -/
-theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_ne_zero
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z : P.Point) :
-    P.Kernel z z ≠ 0 :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall_kernel_diag_ne_zero
-    D z
-
-/-- The Euclidean closed-form curvature-normalization route retains the raw
-power-law diagonal formula for the reproduction kernel. -/
-theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z : P.Point) :
-    P.Kernel z z =
-      ((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.dimension (D.identify z) (D.identify z)) ^
-        (-(D.exponent : Int)) :=
-  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_closedForm
-    D z
-
-/-- The Euclidean closed-form curvature-normalization route retains the raw
-intrinsic-radius diagonal formula for the reproduction kernel. -/
-theorem curvature_normalization_of_closedFormEuclideanBall_kernel_diag_eq_intrinsicRadius
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z : P.Point) :
-    P.Kernel z z =
-      ((1 : Complex) -
-          ((‖(D.identify z : Upstream.ComplexEuclideanSpace D.dimension)‖ ^ 2 : ℝ) :
-            Complex)) ^
-        (-(D.exponent : Int)) :=
-  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_diag_eq_intrinsicRadius
-    D z
-
 /-- Data for the global complex-hyperbolic identification stage.
 
 The global power-law kernel and the global topology/domain package are imported
@@ -494,36 +365,6 @@ def global_ch2_identification {P : ReproductionProblem}
   hyperbolicBergman := hyperbolicBergman
   globalTopology := globalTopology
   geometry := geometry
-
-/-- Build the global complex-hyperbolic identification directly from a
-Bergman kernel identified with the reproduction kernel.
-
-This is the potential-ready route: the geometry component is constructed from
-the Bergman kernel, so the logarithmic potential is no longer a separate input
-object for this constructor. -/
-noncomputable def global_ch2_identification_ofBergmanKernel
-    {P : ReproductionProblem}
-    (curvature : CurvatureNormalized P)
-    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
-    GloballyIdentifiedCH2.{u, v} P :=
-  global_ch2_identification curvature hyperbolicBergman globalTopology
-    (ReproductionGeometry.ofBergmanKernel K hK)
-
-/-- Build the global complex-hyperbolic identification directly from a
-Hermitian positive kernel with strictly positive diagonal. -/
-noncomputable def global_ch2_identification_ofHermitianKernel
-    {P : ReproductionProblem}
-    (curvature : CurvatureNormalized P)
-    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K) :
-    GloballyIdentifiedCH2.{u, v} P :=
-  global_ch2_identification curvature hyperbolicBergman globalTopology
-    (ReproductionGeometry.ofHermitianKernel K hdiag hK)
 
 /-- Rigidity fixes canonical complex hyperbolic geometry. -/
 abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
@@ -599,34 +440,6 @@ def canonical_ch2_normalization {P : ReproductionProblem}
   curvatureScale_eq := globalIdentification.curvature.curvatureScale_eq
   holomorphicSectionalCurvature_eq_neg_one :=
     globalIdentification.curvature.holomorphicSectionalCurvature_eq_neg_one
-
-/-- Direct canonical normalization route from a Bergman kernel identified with
-the reproduction kernel. -/
-noncomputable def canonical_ch2_normalization_ofBergmanKernel
-    {P : ReproductionProblem}
-    (curvature : CurvatureNormalized P)
-    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K) :
-    CanonicallyNormalizedCH2.{u, v} P :=
-  canonical_ch2_normalization
-    (global_ch2_identification_ofBergmanKernel curvature hyperbolicBergman
-      globalTopology K hK)
-
-/-- Direct canonical normalization route from a Hermitian positive kernel with
-strictly positive diagonal. -/
-noncomputable def canonical_ch2_normalization_ofHermitianKernel
-    {P : ReproductionProblem}
-    (curvature : CurvatureNormalized P)
-    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (K : Upstream.HermitianKernel P.Point)
-    (hdiag : K.HasStrictlyPositiveDiagonal)
-    (hK : P.Kernel = K) :
-    CanonicallyNormalizedCH2.{u, v} P :=
-  canonical_ch2_normalization
-    (global_ch2_identification_ofHermitianKernel curvature hyperbolicBergman
-      globalTopology K hdiag hK)
 
 /-- The package of theorem-ladder hypotheses consumed by the final selection
 composition. -/
