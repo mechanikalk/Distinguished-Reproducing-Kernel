@@ -330,50 +330,10 @@ namespace BalancedKernelNormalizedOverlapData
 
 variable {P : ReproductionProblem.{u}} (D : BalancedKernelNormalizedOverlapData P)
 
-/-- The underlying kernel-normalized overlap package. -/
-def toKernelNormalizedOverlapData : KernelNormalizedOverlapData P :=
-  D.overlap
-
-/-- The balanced denominator. -/
-def denominator : P.Point -> P.Point -> Complex :=
-  D.overlap.denominator
-
-/-- The normalized overlap determined by the balanced denominator. -/
-noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
-  D.overlap.normalizedOverlap
-
-/-- The balanced normalized overlap is still kernel divided by the stored
-denominator. -/
-theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
-    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
-  rfl
-
-/-- The balanced denominator is nonzero. -/
-theorem denominator_ne_zero (z w : P.Point) :
-    D.denominator z w ≠ 0 :=
-  D.overlap.denominator_ne_zero z w
-
-/-- The balanced denominator agrees with the kernel diagonal on diagonal
-pairs. -/
-theorem denominator_diag_eq_kernel_diag (z : P.Point) :
-    D.denominator z z = P.Kernel z z :=
-  D.overlap.denominator_diag_eq_kernel_diag z
-
 /-- The balanced denominator is symmetric in its two point arguments. -/
 theorem denominator_comm' (z w : P.Point) :
-    D.denominator z w = D.denominator w z :=
+    D.overlap.denominator z w = D.overlap.denominator w z :=
   D.denominator_comm z w
-
-/-- The balanced normalized overlap has diagonal value one. -/
-theorem normalizedOverlap_diag_eq_one (z : P.Point) :
-    D.normalizedOverlap z z = 1 :=
-  D.overlap.normalizedOverlap_diag_eq_one z
-
-/-- The projection to a plain kernel-normalized overlap keeps the normalized
-overlap function. -/
-theorem toKernelNormalizedOverlapData_normalizedOverlap :
-    D.toKernelNormalizedOverlapData.normalizedOverlap = D.normalizedOverlap :=
-  rfl
 
 end BalancedKernelNormalizedOverlapData
 
@@ -457,11 +417,12 @@ analytic equality case is supplied. -/
 noncomputable def ofBalancedOverlap
     (balancedOverlap : BalancedKernelNormalizedOverlapData P)
     (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+      ∀ z w : P.Point,
+        balancedOverlap.overlap.normalizedOverlap z w = 1 -> z = w) :
     ExactNormalizedCoincidenceData P where
-  normalizedOverlap := balancedOverlap.normalizedOverlap
+  normalizedOverlap := balancedOverlap.overlap.normalizedOverlap
   diagonalValue := 1
-  diagonal_value := balancedOverlap.normalizedOverlap_diag_eq_one
+  diagonal_value := balancedOverlap.overlap.normalizedOverlap_diag_eq_one
   exact_coincidence := exact_coincidence
 
 end ExactNormalizedCoincidenceData
@@ -474,7 +435,8 @@ noncomputable def closedFormEuclideanBalancedNormalizedCoincidenceData
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (balancedOverlap : BalancedKernelNormalizedOverlapData P)
     (exact_coincidence :
-      ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
+      ∀ z w : P.Point,
+        balancedOverlap.overlap.normalizedOverlap z w = 1 -> z = w) :
     ExactNormalizedCoincidenceData P :=
   ExactNormalizedCoincidenceData.ofBalancedOverlap balancedOverlap exact_coincidence
 

@@ -267,56 +267,6 @@ theorem kernel_diag_eq_profile (z : P.Point) :
 
 end DiagonalIntrinsicRadialForm
 
-/-- Proposition 6.1: the problem kernel admits an intrinsic contrast-ball
-form. -/
-def ContrastBallForm (P : ReproductionProblem) : Prop :=
-  Nonempty (IntrinsicRadialForm P)
-
-/-- Proposition 6.1 in the off-diagonal closed-form setting: the problem kernel
-admits a complex Hermitian-contrast ball form. -/
-def ComplexContrastBallForm (P : ReproductionProblem) : Prop :=
-  Nonempty (ComplexIntrinsicRadialForm P)
-
-/-- Proposition 6.1 on the diagonal: the problem kernel admits an intrinsic
-real-radius diagonal form. -/
-def DiagonalRadialForm (P : ReproductionProblem) : Prop :=
-  Nonempty (DiagonalIntrinsicRadialForm P)
-
-namespace IntrinsicRadialForm
-
-variable {P : ReproductionProblem}
-
-/-- Concrete intrinsic radial data supplies the paper-facing contrast-ball
-package. -/
-theorem toContrastBallForm (F : IntrinsicRadialForm P) : ContrastBallForm P :=
-  ⟨F⟩
-
-end IntrinsicRadialForm
-
-namespace ComplexIntrinsicRadialForm
-
-variable {P : ReproductionProblem}
-
-/-- Concrete complex intrinsic radial data supplies the paper-facing
-complex-contrast package. -/
-theorem toComplexContrastBallForm
-    (F : ComplexIntrinsicRadialForm P) : ComplexContrastBallForm P :=
-  ⟨F⟩
-
-end ComplexIntrinsicRadialForm
-
-namespace DiagonalIntrinsicRadialForm
-
-variable {P : ReproductionProblem}
-
-/-- Concrete diagonal intrinsic-radius data supplies the paper-facing diagonal
-radial package. -/
-theorem toDiagonalRadialForm
-    (F : DiagonalIntrinsicRadialForm P) : DiagonalRadialForm P :=
-  ⟨F⟩
-
-end DiagonalIntrinsicRadialForm
-
 /-- Closed-form Euclidean Bergman power-law data supplies the off-diagonal
 complex Hermitian-contrast form used by Section 6. -/
 noncomputable def complexIntrinsicRadialForm_of_closedFormEuclideanBall
@@ -332,14 +282,6 @@ noncomputable def complexIntrinsicRadialForm_of_closedFormEuclideanBall
     rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
     rfl
 
-/-- Closed-form Euclidean Bergman power-law data gives the Section 6
-complex-contrast ball form directly. -/
-theorem complex_contrast_ball_form_of_closedFormEuclideanBall
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    ComplexContrastBallForm P :=
-  (complexIntrinsicRadialForm_of_closedFormEuclideanBall D).toComplexContrastBallForm
-
 /-- Closed-form Euclidean Bergman power-law data supplies the diagonal
 intrinsic-radius form used by Section 6. -/
 noncomputable def diagonalIntrinsicRadialForm_of_closedFormEuclideanBall
@@ -354,14 +296,6 @@ noncomputable def diagonalIntrinsicRadialForm_of_closedFormEuclideanBall
     intro z w
     rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
     rfl
-
-/-- Closed-form Euclidean Bergman power-law data gives the Section 6 diagonal
-intrinsic-radius form directly. -/
-theorem diagonal_radial_form_of_closedFormEuclideanBall
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    DiagonalRadialForm P :=
-  (diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D).toDiagonalRadialForm
 
 /-- The closed-form Euclidean route rewrites the reproduction kernel through
 the Hermitian contrast profile. -/
@@ -410,21 +344,6 @@ structure ClosedFormEuclideanIntrinsicRadialData (P : ReproductionProblem) where
 namespace ClosedFormEuclideanIntrinsicRadialData
 
 variable {P : ReproductionProblem}
-
-/-- The retained off-diagonal witness gives the paper-facing complex
-contrast-ball proposition. -/
-theorem complexContrastBallForm
-    (D : ClosedFormEuclideanIntrinsicRadialData P) :
-    ComplexContrastBallForm P :=
-  D.complexForm.toComplexContrastBallForm
-
-/-- The retained diagonal witness gives the paper-facing intrinsic-radius
-proposition. -/
-theorem diagonalRadialForm
-    (D : ClosedFormEuclideanIntrinsicRadialData P) :
-    DiagonalRadialForm P :=
-  D.diagonalForm.toDiagonalRadialForm
-
 variable (D : ClosedFormEuclideanIntrinsicRadialData P)
 
 /-- The closed-form Euclidean route rewrites the reproduction kernel through
@@ -482,10 +401,6 @@ variable {P : ReproductionProblem} {l : Filter ι}
     (h : IntrinsicRadialDivergence P l)
 
 include h
-
-/-- Intrinsic radial divergence contains the contrast-ball form from Section 6.1. -/
-theorem contrastBallForm : ContrastBallForm P :=
-  h.form.toContrastBallForm
 
 /-- The residual scalar produced by the intrinsic-radius boundary residue. -/
 def residualScalar : Complex :=

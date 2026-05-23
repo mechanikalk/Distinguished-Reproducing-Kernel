@@ -470,131 +470,6 @@ structure GlobalCH2IdentificationData (P : ReproductionProblem) where
 abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type :=
   GlobalCH2IdentificationData.{u, v} P
 
-namespace GlobalCH2IdentificationData
-
-variable {P : ReproductionProblem} (G : GlobalCH2IdentificationData.{u, v} P)
-
-/-- Global identification retains the GBR-selected global Bergman power-law
-kernel. -/
-def globalPowerLaw :
-    GlobalBergmanRigidity.GlobalBergmanPowerLaw P :=
-  CurvatureNormalizationData.globalPowerLaw G.curvature
-
-/-- Global identification retains the kernel equality to the global power-law
-model. -/
-theorem kernel_eq_powerLaw :
-    P.Kernel = G.curvature.globalPowerLaw.powerLaw.modelKernel :=
-  G.curvature.kernel_eq_powerLaw
-
-/-- Global `CH²` identification retains Hermitian symmetry of the selected
-kernel. -/
-theorem kernel_hermitian (G : GlobalCH2IdentificationData.{u, v} P)
-    (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  CurvatureNormalizationData.kernel_hermitian G.curvature z w
-
-/-- Global `CH²` identification retains the boundary power-law companion
-output. -/
-theorem boundaryPowerLaw (G : GlobalCH2IdentificationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  HyperbolicBergmanClass.boundaryPowerLaw G.hyperbolicBergman
-
-/-- Global `CH²` identification exposes the selected boundary power-law
-model. -/
-noncomputable def boundaryPowerLawModel :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  G.hyperbolicBergman.boundaryPowerLawModel
-
-/-- Global `CH²` identification exposes the boundary-selected kernel
-equality. -/
-theorem boundaryKernel_eq_powerLaw :
-    P.Kernel = G.boundaryPowerLawModel.powerLaw.modelKernel :=
-  HyperbolicBergmanClass.boundaryKernel_eq_powerLaw G.hyperbolicBergman
-
-/-- Global `CH²` identification retains standard contact-volume normalization
-of the selected boundary contact residue. -/
-theorem boundaryContactResidue_standard :
-    G.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
-  HyperbolicBergmanClass.boundaryContactResidue_standard G.hyperbolicBergman
-
-/-- Global `CH²` identification retains boundary deformation constancy from
-the BSO companion output. -/
-theorem boundaryDeformationConstant (G : GlobalCH2IdentificationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  HyperbolicBergmanClass.boundaryDeformationConstant G.hyperbolicBergman
-
-/-- Global `CH²` identification rejects holomorphic nonconstant boundary
-deformations. -/
-theorem rejectsHolomorphicBoundaryDeformation
-    (G : GlobalCH2IdentificationData.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  HyperbolicBergmanClass.rejectsHolomorphicBoundaryDeformation
-    G.hyperbolicBergman H
-
-/-- Global `CH²` identification retains the local scalar-obstruction rigidity
-companion output. -/
-theorem localScalarRigidity (G : GlobalCH2IdentificationData.{u, v} P) :
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  HyperbolicBergmanClass.localScalarRigidity G.hyperbolicBergman
-
-/-- Global `CH²` identification rejects constant first variation at the first
-nonzero mode of a nontrivial perturbation. -/
-theorem rejectsConstantFirstVariation
-    (G : GlobalCH2IdentificationData.{u, v} P)
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  HyperbolicBergmanClass.rejectsConstantFirstVariation
-    G.hyperbolicBergman perturbation
-
-/-- Global `CH²` identification retains the forced complex dimension. -/
-theorem complexDimension_forced :
-    G.curvature.complexDimension = 2 :=
-  G.curvature.complexDimension_forced
-
-/-- Global `CH²` identification retains the forced curvature scale. -/
-theorem curvatureScale_forced :
-    G.curvature.curvatureScale = (2 : ℝ) / 3 :=
-  G.curvature.curvatureScale_forced
-
-/-- Global `CH²` identification retains the forced holomorphic sectional
-curvature. -/
-theorem holomorphicSectionalCurvature_forced :
-    G.curvature.holomorphicSectionalCurvature = -1 :=
-  G.curvature.holomorphicSectionalCurvature_forced
-
-/-- The Kähler potential retained by the global `CH²` identification. -/
-noncomputable def potential : Upstream.KahlerPotential P.Point :=
-  G.geometry.potential
-
-/-- The global `CH²` potential agrees with the Bergman-kernel logarithmic
-potential supplied by the geometric realization. -/
-theorem potential_eq_bergman (z : P.Point) :
-    G.potential z =
-      (Upstream.KahlerPotential.fromBergmanKernel G.geometry.bergmanKernel) z :=
-  G.geometry.potential_eq_bergman_apply z
-
-/-- The global `CH²` potential is the logarithmic potential of the reproduction
-kernel diagonal. -/
-theorem potential_eq_log_kernel_diagonal (z : P.Point) :
-    G.potential z = Real.log (Complex.re (P.Kernel z z)) :=
-  G.geometry.potential_eq_log_kernel_diagonal z
-
-/-- FPL 12.1: the globally identified model is complete. -/
-theorem complete : G.globalTopology.complete :=
-  G.globalTopology.toGlobalComplete
-
-/-- FPL 12.3: the globally identified model is simply connected. -/
-theorem simplyConnected : G.globalTopology.simplyConnected :=
-  G.globalTopology.toGlobalSimplyConnected
-
-/-- FPL 12.2: the normalized global domain is the unit ball. -/
-theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
-  G.globalTopology.toNormalizedDomainIsBall
-
-end GlobalCH2IdentificationData
-
 /-- Data saying that the global complex-hyperbolic model has the canonical FPL
 normalization. -/
 structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
@@ -672,12 +547,12 @@ theorem kernel_eq_powerLaw :
 theorem kernel_hermitian (C : CanonicalCH2NormalizationData.{u, v} P)
     (z w : P.Point) :
     P.Kernel w z = star (P.Kernel z w) :=
-  GlobalCH2IdentificationData.kernel_hermitian C.globalIdentification z w
+  C.globalIdentification.curvature.kernel_hermitian z w
 
 /-- The canonical model has the forced complex dimension. -/
 theorem complexDimension_forced :
     C.globalIdentification.curvature.complexDimension = 2 :=
-  C.globalIdentification.complexDimension_forced
+  C.globalIdentification.curvature.complexDimension_forced
 
 /-- The canonical model has the forced curvature scale. -/
 theorem curvatureScale_forced :
@@ -691,7 +566,7 @@ theorem holomorphicSectionalCurvature_forced :
 
 /-- The Kähler potential retained by the canonical `CH²` model. -/
 noncomputable def potential : Upstream.KahlerPotential P.Point :=
-  C.globalIdentification.potential
+  C.globalIdentification.geometry.potential
 
 /-- The canonical potential agrees with the Bergman-kernel logarithmic
 potential supplied by the geometric realization. -/
@@ -699,13 +574,13 @@ theorem potential_eq_bergman (z : P.Point) :
     C.potential z =
       (Upstream.KahlerPotential.fromBergmanKernel
         C.globalIdentification.geometry.bergmanKernel) z :=
-  C.globalIdentification.potential_eq_bergman z
+  C.globalIdentification.geometry.potential_eq_bergman_apply z
 
 /-- The canonical potential is the logarithmic potential of the reproduction
 kernel diagonal. -/
 theorem potential_eq_log_kernel_diagonal (z : P.Point) :
     C.potential z = Real.log (Complex.re (P.Kernel z z)) :=
-  C.globalIdentification.potential_eq_log_kernel_diagonal z
+  C.globalIdentification.geometry.potential_eq_log_kernel_diagonal z
 
 /-- FPL 13.2: the canonical complex-hyperbolic model has four real dimensions. -/
 theorem realDimension_eq_four : C.realDimension = 4 := by
@@ -720,7 +595,7 @@ def canonical_ch2_normalization {P : ReproductionProblem}
     (globalIdentification : GloballyIdentifiedCH2.{u, v} P) :
     CanonicallyNormalizedCH2.{u, v} P where
   globalIdentification := globalIdentification
-  canonicalKernel_eq_powerLaw := globalIdentification.kernel_eq_powerLaw
+  canonicalKernel_eq_powerLaw := globalIdentification.curvature.kernel_eq_powerLaw
   curvatureScale_eq := globalIdentification.curvature.curvatureScale_eq
   holomorphicSectionalCurvature_eq_neg_one :=
     globalIdentification.curvature.holomorphicSectionalCurvature_eq_neg_one
@@ -760,56 +635,6 @@ structure SelectionHypotheses (P : ReproductionProblem) : Prop where
   scalarOnly : ScalarOnlyObstruction.{u, v} P
   hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
 
-/-- Build the FPL selection-hypothesis package from the companion-owned scalar,
-boundary Bergman, and local rigidity outputs. -/
-theorem selection_hypotheses_of_companions {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionHypotheses.{u, v} P where
-  nonProjectiveExact := hExact
-  scalarOnly := hScalar
-  hyperbolicBergman :=
-    hyperbolic_bergman_class_of_companions hBoundary hLocal
-
-/-- Build the FPL selection-hypothesis package from the data-carrying
-hyperbolic Bergman package. -/
-theorem selection_hypotheses_of_hyperbolicBergmanData
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    SelectionHypotheses.{u, v} P where
-  nonProjectiveExact := hExact
-  scalarOnly := hScalar
-  hyperbolicBergman := hyperbolicData.toHyperbolicBergmanClass
-
-/-- Build the FPL selection-hypothesis package directly from the BSO
-boundary-rigidity theorem package and the SOR local-rigidity output. -/
-theorem selection_hypotheses_of_boundary_rigidity {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionHypotheses.{u, v} P :=
-  selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
-
-/-- Build the proposition-level FPL selection hypotheses directly from BSO
-boundary rigidity and the full SOR monomial-rigidity proof package. -/
-theorem selection_hypotheses_of_boundary_rigidity_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    SelectionHypotheses.{u, v} P :=
-  selection_hypotheses_of_hyperbolicBergmanData hExact hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
-      hBoundary sorData)
-
 /-- Data-carrying version of the final FPL selection hypotheses.
 
 The proposition-level `SelectionHypotheses` is convenient for theorem
@@ -830,9 +655,10 @@ variable {P : ReproductionProblem} (D : SelectionHypothesesData.{u, v} P)
 selection hypotheses. -/
 theorem toSelectionHypotheses
     (D : SelectionHypothesesData.{u, v} P) :
-    SelectionHypotheses.{u, v} P :=
-  selection_hypotheses_of_hyperbolicBergmanData D.nonProjectiveExact
-    D.scalarOnly D.hyperbolicData
+    SelectionHypotheses.{u, v} P where
+  nonProjectiveExact := D.nonProjectiveExact
+  scalarOnly := D.scalarOnly
+  hyperbolicBergman := D.hyperbolicData.toHyperbolicBergmanClass
 
 end SelectionHypothesesData
 

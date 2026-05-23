@@ -83,10 +83,12 @@ noncomputable def ofHermitianKernel
           complexDimension boundaryContactDegree
           boundaryContactDegree_eq_absorber)) :
     ExteriorAbsorptionSource P :=
-  ofData channelSelection
-    (ExteriorAbsorptionData.ofHermitianKernel K hdiag hK
+  let form :=
+    SectionAbsorptionForm.ofHermitianKernel K hdiag hK
       channelSelection.channel absorber absorber_channel_eq
       complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
+  ofData channelSelection
+    (ExteriorAbsorptionData.ofSectionAbsorptionForm form
       contactCompatible rankOneExterior)
 
 end ExteriorAbsorptionSource
