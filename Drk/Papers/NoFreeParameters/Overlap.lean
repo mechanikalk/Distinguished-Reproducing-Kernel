@@ -405,35 +405,5 @@ noncomputable def closedFormEuclideanNormalizedCoincidenceData
     (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm)
     exact_coincidence
 
-/-- Any exact-coincidence criterion for the lightweight left-diagonal
-closed-form normalization forces every point to be the Euclidean center. -/
-theorem closedFormEuclidean_exact_coincidence_forces_center_eq
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w = 1 -> z = w)
-    (w : P.Point) :
-    closedForm.center = w :=
-  exact_coincidence closedForm.center w
-    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
-      closedForm w)
-
-/-- A left-diagonal closed-form coincidence criterion can only hold on a
-subsingleton point carrier. -/
-theorem closedFormEuclidean_exact_coincidence_subsingleton
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w = 1 -> z = w) :
-    Subsingleton P.Point :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_subsingleton
-    closedForm exact_coincidence
-
 end NoFreeParameters
 end Drk

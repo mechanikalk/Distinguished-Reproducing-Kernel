@@ -328,44 +328,25 @@ theorem closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
 
 /-- A data-carrying Section 6 package for the closed-form Euclidean route.
 
-The off-diagonal Hermitian-contrast form and diagonal intrinsic-radius form
-are retained as explicit witnesses, so downstream FPL arguments do not need to
-recover them through `Nonempty` elimination. -/
+The companion closed-form data is the source of truth; the off-diagonal
+Hermitian-contrast form and diagonal intrinsic-radius form are computed from it
+when needed. -/
 structure ClosedFormEuclideanIntrinsicRadialData (P : ReproductionProblem) where
   closedForm :
     BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
-  complexForm : ComplexIntrinsicRadialForm P
-  complexForm_eq_closedForm :
-    complexForm = complexIntrinsicRadialForm_of_closedFormEuclideanBall closedForm
-  diagonalForm : DiagonalIntrinsicRadialForm P
-  diagonalForm_eq_closedForm :
-    diagonalForm = diagonalIntrinsicRadialForm_of_closedFormEuclideanBall closedForm
 
 namespace ClosedFormEuclideanIntrinsicRadialData
 
 variable {P : ReproductionProblem}
 variable (D : ClosedFormEuclideanIntrinsicRadialData P)
 
-/-- The closed-form Euclidean route rewrites the reproduction kernel through
-the concrete Hermitian contrast profile. -/
-theorem kernel_eq_complexContrastProfile (z w : P.Point) :
-    P.Kernel z w =
-      ((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.closedForm.dimension (D.closedForm.identify z)
-            (D.closedForm.identify w)) ^
-        (-(D.closedForm.exponent : Int)) :=
-  closedFormEuclideanBall_kernel_eq_complexContrastProfile D.closedForm z w
+/-- The computed off-diagonal Hermitian-contrast realization. -/
+noncomputable def complexForm : ComplexIntrinsicRadialForm P :=
+  complexIntrinsicRadialForm_of_closedFormEuclideanBall D.closedForm
 
-/-- The closed-form Euclidean route rewrites diagonal reproduction-kernel
-values through the concrete intrinsic-radius profile. -/
-theorem kernel_diag_eq_intrinsicRadiusProfile (z : P.Point) :
-    P.Kernel z z =
-      ((1 : Complex) -
-          ((intrinsicRadius D.closedForm.dimension
-              (D.closedForm.identify z) ^ 2 : ℝ) : Complex)) ^
-        (-(D.closedForm.exponent : Int)) :=
-  closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile D.closedForm z
+/-- The computed diagonal intrinsic-radius realization. -/
+noncomputable def diagonalForm : DiagonalIntrinsicRadialForm P :=
+  diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D.closedForm
 
 end ClosedFormEuclideanIntrinsicRadialData
 
@@ -376,10 +357,6 @@ noncomputable def closedFormEuclideanIntrinsicRadialData
     (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
     ClosedFormEuclideanIntrinsicRadialData P where
   closedForm := D
-  complexForm := complexIntrinsicRadialForm_of_closedFormEuclideanBall D
-  complexForm_eq_closedForm := rfl
-  diagonalForm := diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D
-  diagonalForm_eq_closedForm := rfl
 
 /-- Intrinsic radial divergence data.
 

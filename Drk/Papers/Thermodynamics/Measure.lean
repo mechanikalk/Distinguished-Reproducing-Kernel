@@ -35,7 +35,7 @@ def complexDimension : Nat :=
 /-- FPL already proves that the exact branch has complex dimension two. -/
 theorem complexDimension_eq_two : D.complexDimension = 2 := by
   simpa [complexDimension] using
-    FPL.canonicalCH2_complexDimension_forced D.canonical
+    D.canonical.globalIdentification.curvature.complexDimension_forced
 
 /-- The real dimension is read directly from the FPL canonical `CH^2`
 normalization. -/
@@ -46,18 +46,19 @@ def realDimension : Nat :=
 four. -/
 theorem realDimension_eq_four : D.realDimension = 4 := by
   simpa [realDimension] using
-    FPL.canonicalCH2_realDimension_eq_four D.canonical
+    NoFreeParameters.CanonicalCH2NormalizationData.realDimension_eq_four
+      D.canonical
 
 /-- The normalized Euclidean-ball coordinate map comes from FPL. -/
 theorem normalizedBallMap_bijective :
     Function.Bijective
       D.canonical.globalIdentification.globalTopology.normalizedBallMap :=
-  FPL.canonicalCH2_normalizedBallMap_bijective D.canonical
+  D.canonical.globalIdentification.globalTopology.normalizedBallMap_bijective
 
 /-- The contact-volume normalization is the standard FPL boundary witness. -/
 theorem boundaryContactResidue_standard :
     (D.canonical.globalIdentification.hyperbolicBergman.1.model).standardContactResidue.HasStandardContactVolume :=
-  FPL.canonicalCH2_boundaryContactResidue_standard D.canonical
+  D.canonical.globalIdentification.hyperbolicBergman.1.contactResidue_standard
 
 /-- The exact-normalized contrast-shell Jacobian has growth exponent `2`. -/
 theorem exact_shell_growth_eq_two : D.shellGrowth = 2 :=

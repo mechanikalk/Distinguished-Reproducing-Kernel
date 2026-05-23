@@ -84,38 +84,6 @@ structure UnifiedExactNormalizationData (P : ReproductionProblem) where
   scalarOnly : ScalarOnlyObstruction.{u, v} P
   selection : ChannelSelection P
 
-namespace UnifiedExactNormalizationData
-
-variable {P : ReproductionProblem} (D : UnifiedExactNormalizationData.{u, v} P)
-
-include D
-
-/-- Unified normalization data retains the selected exact closed-state
-witness supplied by non-projective exactness. -/
-noncomputable def exactClosedState : ExactClosedState P :=
-  D.nonProjectiveExact.exactFixedPoint.data
-
-/-- Unified normalization data excludes any residual scalar closure. -/
-theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
-  exactness_exclusion D.nonProjectiveExact
-
-/-- Data-carrying residual scalar closures are also excluded. -/
-theorem rejectsResidualScalarClosureData
-    (R : ResidualScalarClosureData P) : False :=
-  D.rejectsResidualScalarClosure R.toResidualScalarClosure
-
-/-- Unified normalization data projects directly to reproduction-channel
-uniqueness. -/
-theorem toReproductionChannelUnique : ReproductionChannelUnique P :=
-  D.selection.toReproductionChannelUnique
-
-/-- Unified normalization data projects directly to the FPL single-channel
-normalization proposition. -/
-theorem toSingleNormalizationChannel : SingleNormalizationChannel P :=
-  D.selection.toSingleNormalizationChannel
-
-end UnifiedExactNormalizationData
-
 /-- Theorem 8.1 output: exact normalization has been unified into a single
 universal reproduction channel. -/
 def UnifiedExactNormalization (P : ReproductionProblem) : Prop :=
@@ -133,22 +101,6 @@ theorem toUnifiedExactNormalization
   ⟨D⟩
 
 end UnifiedExactNormalizationData
-
-namespace UnifiedExactNormalization
-
-/-- Extract data from unified exact normalization. -/
-noncomputable def data
-    (h : UnifiedExactNormalization.{u, v} P) :
-    UnifiedExactNormalizationData.{u, v} P :=
-  Classical.choice h
-
-/-- Unified exact normalization implies the FPL single-channel normalization
-proposition. -/
-theorem singleNormalizationChannel
-    (h : UnifiedExactNormalization.{u, v} P) : SingleNormalizationChannel P :=
-  h.data.toSingleNormalizationChannel
-
-end UnifiedExactNormalization
 
 /-- Data-carrying constructor for Theorem 8.1.
 

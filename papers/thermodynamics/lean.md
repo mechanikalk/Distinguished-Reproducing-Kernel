@@ -23,15 +23,6 @@ Current declarations include:
 - `Thermodynamics.FPL.GlobalCH2IdentificationData`
 - `Thermodynamics.FPL.CanonicalCH2NormalizationData`
 - `Thermodynamics.FPL.SingleChannelExteriorAbsorptionData`
-- `Thermodynamics.FPL.globalCH2_complexDimension_forced`
-- `Thermodynamics.FPL.globalCH2_potential_eq_log_kernel_diagonal`
-- `Thermodynamics.FPL.globalCH2_normalizedBallMap_bijective`
-- `Thermodynamics.FPL.canonicalCH2_complexDimension_forced`
-- `Thermodynamics.FPL.canonicalCH2_realDimension_eq_four`
-- `Thermodynamics.FPL.canonicalCH2_normalizedBallMap_bijective`
-- `Thermodynamics.FPL.canonicalCH2_boundaryContactResidue_standard`
-- `Thermodynamics.FPL.singleChannel_selectedChannel_exact`
-- `Thermodynamics.FPL.singleChannel_complexDimension_eq_two`
 - `Thermodynamics.ExponentialFamilyIdentityData`
 - `Thermodynamics.DifferentialIdentityData`
 - `Thermodynamics.finiteTotalMass`
@@ -48,12 +39,6 @@ Current declarations include:
 - `Thermodynamics.MassPreservationData`
 - `Thermodynamics.EntropyMonotonicityData`
 - `Thermodynamics.FPL.ClosedFormEuclideanIntrinsicRadialData`
-- `Thermodynamics.FPL.closedForm_complexForm_kernel_eq_profile`
-- `Thermodynamics.FPL.closedForm_diagonalForm_kernel_diag_eq_profile`
-- `Thermodynamics.FPL.closedForm_diagonalForm_radius_eq`
-- `Thermodynamics.FPL.closedForm_diagonalForm_profile_eq`
-- `Thermodynamics.FPL.closedForm_kernel_eq_complexContrastProfile`
-- `Thermodynamics.FPL.closedForm_kernel_diag_eq_intrinsicRadiusProfile`
 - `Thermodynamics.ExactNormalizedMeasureData`
 - `Thermodynamics.ExactNormalizedMeasureData.complexDimension_eq_two`
 - `Thermodynamics.ExactNormalizedMeasureData.realDimension_eq_four`
@@ -81,6 +66,15 @@ Shared upstream FPL selection inputs remain in:
 
 - `Drk.Papers.NoFreeParameters`
 - `Drk.Papers.Common`
+- `NoFreeParameters.CurvatureNormalizationData.complexDimension_forced`
+- `ReproductionGeometry.potential_eq_log_kernel_diagonal`
+- `GlobalBergmanRigidity.GlobalCH2TopologyData.normalizedBallMap_bijective`
+- `ChannelSelection.selectedChannel_exact`
+- `NoFreeParameters.ExteriorAbsorptionData.complexDimension_eq_two`
+- `NoFreeParameters.complexIntrinsicRadialForm_of_closedFormEuclideanBall`
+- `NoFreeParameters.diagonalIntrinsicRadialForm_of_closedFormEuclideanBall`
+- `NoFreeParameters.closedFormEuclideanBall_kernel_eq_complexContrastProfile`
+- `NoFreeParameters.closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile`
 
 Mathlib inputs now used or identified for this paper:
 
