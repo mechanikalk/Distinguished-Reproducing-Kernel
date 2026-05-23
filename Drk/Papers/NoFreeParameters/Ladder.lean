@@ -1,5 +1,4 @@
 import Drk.Papers.NoFreeParameters.Channels
-import Drk.Papers.NoFreeParameters.ContactResidue
 import Drk.Papers.NoFreeParameters.IntrinsicRadial
 import Drk.Papers.NoFreeParameters.Normalization
 
@@ -264,291 +263,27 @@ theorem unifiedExactNormalization :
     UnifiedExactNormalization.{u, v} P := by
   exact ⟨D.unified⟩
 
-/-- The ladder output preserves the primitive exact fixed-point law. -/
-theorem exactFixedPoint : ExactFixedPoint P := by
-  exact D.unified.nonProjectiveExact.exactFixedPoint
-
-/-- The ladder output still rules out projective scalar closure. -/
-theorem not_projectivelyClosed : ¬ ProjectivelyClosed P := by
-  exact D.unified.nonProjectiveExact.not_projectivelyClosed
-
-/-- The ladder output excludes residual scalar closure. -/
-theorem rejectsResidualScalarClosure : ¬ ResidualScalarClosure P :=
-  D.unified.rejectsResidualScalarClosure
-
-/-- The ladder output excludes data-carrying residual scalar closures. -/
-theorem rejectsResidualScalarClosureData
-    (R : ResidualScalarClosureData P) : False :=
-  D.unified.rejectsResidualScalarClosureData R
-
 /-- The ladder output rejects intrinsic-radial divergence, since such a
 divergence produces the forbidden residual scalar closure. -/
 theorem rejectsIntrinsicRadialDivergence
     {l : Filter ι} (h : IntrinsicRadialDivergence P l) : False :=
-  D.rejectsResidualScalarClosureData h.residualScalarClosureData
-
-/-- The ladder output retains the scalar-only boundary obstruction used in the
-normalization collapse. -/
-theorem scalarOnlyObstruction :
-    ScalarOnlyObstruction.{u, v} P :=
-  D.unified.scalarOnly
-
-/-- The ladder output says every boundary/contact residue is scalar. -/
-theorem boundaryResidue_scalar
-    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
-    R.IsScalar :=
-  D.scalarOnlyObstruction.boundaryResidue_scalar R
-
-/-- The ladder output rules out non-radial boundary/contact residue witnesses. -/
-theorem noNonRadialBoundaryResidue
-    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
-    ¬ R.HasNonRadialWitness :=
-  D.scalarOnlyObstruction.noNonRadialBoundaryResidue R
-
-omit D
-
-/-- The concrete Section 5 contact residue is scalar. -/
-theorem contactResidue_scalar
-    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
-    C.contactResidue.IsScalar :=
-  C.contactResidue_isScalar
-
-/-- The concrete Section 5 contact residue has no non-radial witness. -/
-theorem contactResidue_noNonRadialWitness
-    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
-    ¬ C.contactResidue.HasNonRadialWitness :=
-  C.contactResidue_noNonRadialWitness
-
-/-- The Section 5 proof gives standard contact volume for the produced contact
-residue. -/
-theorem contactResidue_standardContactVolume
-    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
-    C.contactResidue.HasStandardContactVolume :=
-  C.residue_as_boundary_contact_volume
-
-/-- The Section 5 proof gives a nonzero coefficient for the produced contact
-residue. -/
-theorem contactResidue_coefficient_ne_zero
-    {ι : Type w} {l : Filter ι} (C : ContactResidueData P l) :
-    C.contactResidue.contactVolume.coefficient ≠ 0 :=
-  C.contactResidue_coefficient_ne_zero
-
-include D
-
-/-- The ladder output forces boundary deformation factors to be constant once
-boundary factorization data is available. -/
-theorem deformationConstant_of_factorization
-    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P) :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  D.scalarOnlyObstruction.deformationConstant_of_factorization F
-
-/-- The ladder output rejects holomorphic nonconstant boundary deformations
-once boundary factorization is available. -/
-theorem rejectsHolomorphicNonconstantDeformation
-    (F : BoundaryScalarObstruction.BoundaryFactorizationData.{u, v} P)
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  D.scalarOnlyObstruction.rejectsHolomorphicNonconstantDeformation F H
-
-/-- The ladder output retains the FPL hyperbolic Bergman class assembled from
-the companion papers. -/
-theorem hyperbolicBergman :
-    HyperbolicBergmanClass.{u, v} P :=
-  D.globalIdentification.hyperbolicBergman
-
-/-- The ladder output retains the boundary power-law companion output. -/
-theorem boundaryPowerLaw :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P :=
-  D.hyperbolicBergman.boundaryPowerLaw
-
-/-- The ladder output exposes the selected boundary power-law model. -/
-noncomputable def boundaryPowerLawModel :
-    BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P :=
-  D.hyperbolicBergman.boundaryPowerLawModel
-
-/-- The ladder output exposes the boundary-selected kernel equality. -/
-theorem boundaryKernel_eq_powerLaw :
-    P.Kernel = D.boundaryPowerLawModel.powerLaw.modelKernel :=
-  D.hyperbolicBergman.boundaryKernel_eq_powerLaw
-
-/-- The ladder output retains standard contact-volume normalization of the
-selected boundary contact residue. -/
-theorem boundaryContactResidue_standard :
-    D.boundaryPowerLawModel.standardContactResidue.HasStandardContactVolume :=
-  D.hyperbolicBergman.boundaryContactResidue_standard
-
-/-- The ladder output includes boundary deformation constancy from the BSO
-companion output. -/
-theorem boundaryDeformationConstant :
-    BoundaryScalarObstruction.BoundaryDeformationFactorConstant.{u, v} P :=
-  D.hyperbolicBergman.boundaryDeformationConstant
-
-/-- The ladder output rejects holomorphic nonconstant boundary deformations. -/
-theorem rejectsHolomorphicBoundaryDeformation
-    (H : BoundaryScalarObstruction.HolomorphicBoundaryDeformation.{u, v} P) :
-    False :=
-  D.hyperbolicBergman.rejectsHolomorphicBoundaryDeformation H
-
-/-- The ladder output retains the local scalar-obstruction rigidity companion
-output. -/
-theorem localScalarRigidity :
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P :=
-  D.hyperbolicBergman.localScalarRigidity
-
-/-- The ladder output rejects constant first variation at the first nonzero
-mode of a nontrivial perturbation. -/
-theorem rejectsConstantFirstVariation
-    (perturbation :
-      ScalarObstructionRigidity.NontrivialHolomorphicPerturbation P) :
-    ¬ ScalarObstructionRigidity.ConstantFirstVariationAtLowestMode perturbation :=
-  D.hyperbolicBergman.rejectsConstantFirstVariation perturbation
-
-/-- The Kähler potential retained by the ladder's geometric realization. -/
-noncomputable def potential : Upstream.KahlerPotential P.Point :=
-  D.geometry.potential
-
-/-- The retained potential agrees with the Bergman-kernel logarithmic
-potential supplied by the geometric realization. -/
-theorem potential_eq_bergman (z : P.Point) :
-    D.potential z =
-      (Upstream.KahlerPotential.fromBergmanKernel D.geometry.bergmanKernel) z :=
-  D.geometry.potential_eq_bergman_apply z
-
-/-- The retained potential is the logarithmic potential of the reproduction
-kernel diagonal. -/
-theorem potential_eq_log_kernel_diagonal (z : P.Point) :
-    D.potential z = Real.log (Complex.re (P.Kernel z z)) :=
-  D.geometry.potential_eq_log_kernel_diagonal z
+  D.unified.rejectsResidualScalarClosureData h.residualScalarClosureData
 
 /-- The maintained kernel component closes exactly back to the original kernel. -/
 theorem closure_kernel_component_eq :
     P.Closure P.Kernel = P.Kernel :=
   ExactFixedPoint.closure_kernel_component_eq
-    (SelectionFromLadderData.exactFixedPoint D)
+    D.unified.nonProjectiveExact.exactFixedPoint
 
 /-- The final ladder output retains the selected exact closed-state witness
 from unified normalization. -/
 noncomputable def exactClosedState : ExactClosedState P :=
   D.unified.exactClosedState
 
-/-- The selected reproduction channel carried by the unified normalization
-inside the final ladder output. -/
-noncomputable def selectedChannel : ReproductionChannel P :=
-  D.unified.selectedChannel
-
-/-- Every reproduction channel agrees with the ladder-selected channel. -/
-theorem allChannels_eq_selected (channel : ReproductionChannel P) :
-    channel = D.selectedChannel :=
-  D.unified.allChannels_eq_selected channel
-
-/-- The ladder-selected channel closes exactly back to the problem kernel. -/
-theorem selectedChannel_exact :
-    P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
-  D.unified.selectedChannel_exact
-
-/-- The single-channel proposition stored in the ladder output has the same
-selected-channel exactness property. -/
-theorem singleChannel_selectedChannel_exact :
-    P.Closure D.singleChannel.selectedChannel.normalizedKernel = P.Kernel :=
-  D.singleChannel.selectedChannel_exact
-
-/-- Package the final ladder's concrete channel selection and exterior
-absorption data with supplied hyperbolic Bergman data, retaining the full
-Section 8.6 data-carrying route at the top FPL layer. -/
-def singleChannelExteriorAbsorptionData
-    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
-    SingleChannelExteriorAbsorptionData.{u, v} P :=
-  single_channel_exterior_absorption_data D.exteriorAbsorptionData
-    D.unified.selection hyperbolicData
-
-/-- The final ladder output retains the original Section 8 exterior absorption
-form. -/
-def exteriorAbsorptionForm : SectionAbsorptionForm P :=
-  D.exteriorAbsorptionData.form
-
-/-- The retained Section 8 exterior absorption form uses the ladder-selected
-channel. -/
-theorem exteriorAbsorptionFormChannel_eq_selectedChannel :
-    D.exteriorAbsorptionForm.channel = D.selectedChannel :=
-  D.allChannels_eq_selected D.exteriorAbsorptionForm.channel
-
-/-- The retained Section 8 exterior absorber uses the ladder-selected channel. -/
-theorem exteriorAbsorptionAbsorberChannel_eq_selectedChannel :
-    D.exteriorAbsorptionForm.absorber.channel = D.selectedChannel :=
-  D.exteriorAbsorptionForm.absorberChannel_eq_channel.trans
-    D.exteriorAbsorptionFormChannel_eq_selectedChannel
-
-/-- The retained geometry is the geometry carried by the Section 8 exterior
-absorption form. -/
-theorem geometry_eq_exteriorAbsorptionGeometry :
-    D.geometry = D.exteriorAbsorptionForm.geometry :=
-  D.geometry_eq_exteriorAbsorptionData_form
-
-/-- The retained Section 8 exterior absorption form carries the ladder's
-geometry. -/
-theorem exteriorAbsorptionGeometry_eq :
-    D.exteriorAbsorptionForm.geometry = D.geometry :=
-  D.geometry_eq_exteriorAbsorptionGeometry.symm
-
-/-- The final ladder output records that its projected single-channel exterior
-absorption package comes from the full Section 8 exterior absorption data. -/
-theorem exteriorAbsorption_eq_dataProjection :
-    D.exteriorAbsorption =
-      D.exteriorAbsorptionData.toSingleChannelExteriorAbsorption :=
-  D.exteriorAbsorption_eq_data_projection
-
-/-- The final ladder output retains the Section 8 contact-degree compatibility
-relation. -/
-theorem exteriorAbsorptionContactCompatible :
-    D.exteriorAbsorptionForm.complexDimension - 1 =
-      D.exteriorAbsorptionForm.boundaryContactDegree :=
-  D.exteriorAbsorptionData.contactCompatible_holds
-
-/-- The final ladder output retains rank-one exterior nilpotence. -/
-theorem exteriorAbsorptionRankOneExteriorNilpotent :
-    D.exteriorAbsorptionForm.RankOneExteriorNilpotent :=
-  D.exteriorAbsorptionData.rankOneExteriorNilpotent
-
-/-- The final ladder output retains the absorber boundary-contact degree
-recorded by the Section 8 exterior form. -/
-theorem exteriorAbsorptionBoundaryContactDegree_eq_absorberDegree :
-    D.exteriorAbsorptionForm.boundaryContactDegree =
-      D.exteriorAbsorptionForm.absorber.boundaryContactDegree :=
-  D.exteriorAbsorptionForm.boundaryContactDegree_eq_absorberDegree
-
-/-- The final ladder output identifies the retained form's boundary contact
-degree as one. -/
-theorem exteriorAbsorptionFormBoundaryContactDegree_eq_one :
-    D.exteriorAbsorptionForm.boundaryContactDegree = 1 :=
-  D.exteriorAbsorptionData.formBoundaryContactDegree_eq_one
-
-/-- The final ladder output identifies the retained absorber's boundary
-contact degree as one. -/
-theorem exteriorAbsorptionAbsorberBoundaryContactDegree_eq_one :
-    D.exteriorAbsorptionForm.absorber.boundaryContactDegree = 1 :=
-  D.exteriorAbsorptionData.absorberBoundaryContactDegree_eq_one
-
-/-- The final ladder output identifies the absorber's exterior rank as one. -/
-theorem exteriorAbsorptionAbsorberExteriorRank_eq_one :
-    D.exteriorAbsorptionForm.absorber.exteriorRank = 1 :=
-  D.exteriorAbsorptionData.absorber_exteriorRank_eq_one
-
-/-- The final ladder output keeps the numerical absorption relation
-`n - 1 = 1`. -/
-theorem exteriorAbsorptionBoundaryContactDegree_eq_one :
-    D.exteriorAbsorptionForm.complexDimension - 1 = 1 :=
-  D.exteriorAbsorptionData.boundaryContactDegree_eq_one
-
 /-- The canonical model produced by the ladder has four real dimensions. -/
 theorem canonicalRealDimension_eq_four :
     D.canonical.realDimension = 4 :=
   D.canonical.realDimension_eq_four
-
-/-- The stored curvature dimension is the dimension forced by exterior
-absorption. -/
-theorem curvatureComplexDimension_eq :
-    D.curvature.complexDimension = D.exteriorAbsorption.complexDimension :=
-  D.curvature_complexDimension_eq
 
 /-- The exterior absorption stage in the ladder forces complex dimension two. -/
 theorem exteriorAbsorptionDimension_eq_two :
@@ -558,13 +293,13 @@ theorem exteriorAbsorptionDimension_eq_two :
 /-- The retained full Section 8 exterior absorption data also forces complex
 dimension two. -/
 theorem exteriorAbsorptionDataDimension_eq_two :
-    D.exteriorAbsorptionForm.complexDimension = 2 :=
+    D.exteriorAbsorptionData.form.complexDimension = 2 :=
   D.exteriorAbsorptionData.complexDimension_eq_two
 
 /-- The stored curvature normalization also has complex dimension two. -/
 theorem curvatureComplexDimension_eq_two :
     D.curvature.complexDimension = 2 := by
-  rw [D.curvatureComplexDimension_eq, D.exteriorAbsorptionDimension_eq_two]
+  rw [D.curvature_complexDimension_eq, D.dimension_eq_two]
 
 /-- The ladder output fixes the curvature scale. -/
 theorem curvatureScale_forced :

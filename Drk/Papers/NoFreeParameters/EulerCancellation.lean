@@ -47,79 +47,11 @@ noncomputable def ofPhaseContrastOverlap
     intro z w _hBranch
     rfl
 
-/-- Build Euler-cancellation data from a structured kernel-normalized
-phase/contrast package. -/
-noncomputable def ofKernelPhaseContrastOverlapData
-    (overlapData : KernelPhaseContrastOverlapData P)
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    EulerCancellationData P :=
-  ofPhaseContrastOverlap overlapData.toPhaseContrastOverlapData realizedBranch
-
-/-- Build Euler-cancellation data directly from a kernel-normalized overlap,
-once the analytic layer supplies holomorphy and phase/contrast certificates. -/
-noncomputable def ofKernelNormalizedOverlap
-    (kernelOverlap : KernelNormalizedOverlapData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        kernelOverlap.normalizedOverlap z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    EulerCancellationData P :=
-  ofKernelPhaseContrastOverlapData
-    (KernelPhaseContrastOverlapData.ofKernelOverlap kernelOverlap
-      holomorphicCertificate certificate phase contrast contrastProfile
-      phase_contrast_eq)
-    realizedBranch
-
-/-- Build Euler-cancellation data directly from closed-form Euclidean
-power-law data.  The closed form supplies the normalized-overlap denominator;
-the analytic layer still supplies the holomorphy and phase/contrast
-certificates. -/
-noncomputable def ofClosedFormEuclideanBall
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w =
-          phase z w * contrastProfile (contrast z w))
-    (realizedBranch : P.Point -> P.Point -> Prop) :
-    EulerCancellationData P :=
-  ofKernelPhaseContrastOverlapData
-    (KernelPhaseContrastOverlapData.ofClosedFormEuclideanBall
-      closedForm holomorphicCertificate certificate phase contrast
-      contrastProfile phase_contrast_eq)
-    realizedBranch
-
 variable (D : EulerCancellationData P)
 
 /-- The Euler defect vanishes on the realized branch. -/
 def VanishesOnRealizedBranch : Prop :=
   ∀ z w : P.Point, D.realizedBranch z w -> D.eulerDefect z w = 0
-
-/-- Euler-cancellation data retains the holomorphicity certificate of its
-phase/contrast overlap. -/
-theorem holomorphic : D.overlap.Holomorphic :=
-  D.overlap.holomorphic
-
-/-- Euler-cancellation data exposes the stored holomorphy certificate as
-concrete data. -/
-def storedHolomorphicCertificate :
-    D.overlap.holomorphicOverlap.holomorphicCertificate :=
-  D.overlap.storedHolomorphicCertificate
-
-/-- Euler-cancellation data retains phase/contrast compatibility as a reusable
-proposition. -/
-theorem phaseContrastCompatible : D.overlap.PhaseContrastCompatible :=
-  D.overlap.stored_phase_contrast_compatibility
 
 /-- On the realized branch, the Euler defect is the difference between the
 normalized overlap and its phase/contrast expression. -/
@@ -140,37 +72,17 @@ theorem euler_cancellation_from_phaseContrastCompatible
   rw [D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch,
     hCompat z w, sub_self]
 
-/-- FPL 2.5: holomorphic phase/contrast data cancels the Euler defect on the
-realized branch. -/
-theorem euler_cancellation_on_realized_branch
-    (hHol : D.overlap.Holomorphic) :
-    D.VanishesOnRealizedBranch :=
-  D.euler_cancellation_from_phaseContrastCompatible
-    (D.overlap.holomorphicity_phase_contrast_compatibility hHol)
-
 /-- The stored holomorphy proof gives the paper-facing cancellation theorem. -/
 theorem euler_cancellation :
     D.VanishesOnRealizedBranch :=
-  D.euler_cancellation_from_phaseContrastCompatible D.phaseContrastCompatible
-
-/-- Named theorem form of Euler cancellation on the realized branch. -/
-theorem vanishesOnRealizedBranch :
-    D.VanishesOnRealizedBranch :=
-  D.euler_cancellation
+  D.euler_cancellation_from_phaseContrastCompatible
+    D.overlap.stored_phase_contrast_compatibility
 
 /-- Pointwise form of FPL 2.5 on the realized branch. -/
 theorem eulerDefect_eq_zero
     {z w : P.Point} (hBranch : D.realizedBranch z w) :
     D.eulerDefect z w = 0 :=
   D.euler_cancellation z w hBranch
-
-/-- The phase/contrast compatibility used by Euler cancellation as a pointwise
-rewrite. -/
-theorem normalizedOverlap_eq_phaseContrast (z w : P.Point) :
-    D.overlap.normalizedOverlap z w =
-      D.overlap.phase z w *
-        D.overlap.contrastProfile (D.overlap.contrast z w) :=
-  D.overlap.normalizedOverlap_eq_phaseContrast z w
 
 end EulerCancellationData
 

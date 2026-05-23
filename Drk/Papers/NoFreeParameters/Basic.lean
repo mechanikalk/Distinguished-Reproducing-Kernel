@@ -635,119 +635,13 @@ theorem potential_eq_log_kernel_diagonal (z : P.Point) :
 theorem complete : G.globalTopology.complete :=
   G.globalTopology.toGlobalComplete
 
-/-- FPL 12.1, concrete-data form: the complete global model supplied by GBR. -/
-def completeModel :
-    GlobalBergmanRigidity.CompleteGlobalModel P :=
-  G.globalTopology.completeModel
-
-/-- FPL 12.1, mathlib-class form: the globally identified model is complete in
-the uniform structure supplied by GBR. -/
-theorem completeSpace :
-    @CompleteSpace P.Point G.globalTopology.completeModel.pointUniformity :=
-  G.globalTopology.completeSpace
-
-/-- The concrete complete model retained by the global identification carries
-the mathlib completeness witness. -/
-theorem completeModel_completeSpace :
-    @CompleteSpace P.Point G.completeModel.pointUniformity :=
-  G.completeSpace
-
 /-- FPL 12.3: the globally identified model is simply connected. -/
 theorem simplyConnected : G.globalTopology.simplyConnected :=
   G.globalTopology.toGlobalSimplyConnected
 
-/-- FPL 12.3, concrete-data form: the simply connected global model supplied by
-GBR. -/
-def simplyConnectedModel :
-    GlobalBergmanRigidity.SimplyConnectedGlobalModel P :=
-  G.globalTopology.simplyConnectedModel
-
-/-- FPL 12.3, mathlib-class form: the globally identified model is simply
-connected in the topology supplied by GBR. -/
-theorem simplyConnectedSpace :
-    @SimplyConnectedSpace P.Point
-      G.globalTopology.simplyConnectedModel.pointTopology :=
-  G.globalTopology.simplyConnectedSpace
-
-/-- The concrete simply connected model retained by the global identification
-carries the mathlib simple-connectedness witness. -/
-theorem simplyConnectedModel_simplyConnectedSpace :
-    @SimplyConnectedSpace P.Point G.simplyConnectedModel.pointTopology :=
-  G.simplyConnectedSpace
-
 /-- FPL 12.2: the normalized global domain is the unit ball. -/
 theorem normalizedDomainIsBall : G.globalTopology.normalizedDomainIsBall :=
   G.globalTopology.toNormalizedDomainIsBall
-
-/-- FPL 12.2, concrete-data form: the normalized Euclidean-ball model supplied
-by GBR. -/
-def normalizedBallModel :
-    GlobalBergmanRigidity.NormalizedBallModel P :=
-  G.globalTopology.normalizedBallModel
-
-/-- FPL 12.2, concrete-map form: the normalized global Euclidean-ball
-coordinate map. -/
-noncomputable def normalizedBallMap :
-    P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2 :=
-  G.globalTopology.normalizedBallMap
-
-/-- FPL 12.2, concrete-homeomorphism form: the normalized global domain is
-identified with the Euclidean unit ball by the GBR homeomorphism. -/
-noncomputable def normalizedBallHomeomorph :
-    @Homeomorph P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      G.globalTopology.normalizedBallModel.pointTopology inferInstance :=
-  G.globalTopology.normalizedBallHomeomorph
-
-/-- The retained normalized-ball homeomorphism has the ladder's normalized
-coordinate map as its forward function. -/
-theorem normalizedBallHomeomorph_toFun :
-    (G.normalizedBallHomeomorph :
-      P.Point -> Upstream.ComplexEuclideanOpenUnitBall 2) =
-      G.normalizedBallMap :=
-  rfl
-
-/-- FPL 12.2, concrete-map form: the inverse normalized global Euclidean-ball
-coordinate map. -/
-noncomputable def normalizedBallInverse
-    (G : GlobalCH2IdentificationData.{u, v} P) :
-    Upstream.ComplexEuclideanOpenUnitBall 2 -> P.Point :=
-  GlobalBergmanRigidity.GlobalCH2TopologyData.normalizedBallInverse
-    G.globalTopology
-
-/-- FPL 12.2, concrete-map form: the normalized ball coordinate map has the
-recorded inverse on the left. -/
-theorem normalizedBall_left_inv :
-    Function.LeftInverse (GlobalCH2IdentificationData.normalizedBallInverse G)
-      (GlobalCH2IdentificationData.normalizedBallMap G) :=
-  G.globalTopology.normalizedBall_left_inv
-
-/-- FPL 12.2, concrete-map form: the normalized ball coordinate map has the
-recorded inverse on the right. -/
-theorem normalizedBall_right_inv :
-    Function.RightInverse (GlobalCH2IdentificationData.normalizedBallInverse G)
-      (GlobalCH2IdentificationData.normalizedBallMap G) :=
-  G.globalTopology.normalizedBall_right_inv
-
-/-- FPL 12.2, concrete-map form: the normalized ball coordinate map is bijective. -/
-theorem normalizedBallMap_bijective :
-    Function.Bijective G.normalizedBallMap :=
-  G.globalTopology.normalizedBallMap_bijective
-
-/-- FPL 12.2, concrete-map form: the normalized ball coordinate map is
-continuous. -/
-theorem normalizedBallMap_continuous :
-    @Continuous P.Point (Upstream.ComplexEuclideanOpenUnitBall 2)
-      G.globalTopology.normalizedBallModel.pointTopology inferInstance
-      G.normalizedBallMap :=
-  G.globalTopology.normalizedBallMap_continuous
-
-/-- FPL 12.2, concrete-map form: the inverse normalized ball coordinate map is
-continuous. -/
-theorem normalizedBallInverse_continuous :
-    @Continuous (Upstream.ComplexEuclideanOpenUnitBall 2) P.Point
-      inferInstance G.globalTopology.normalizedBallModel.pointTopology
-      (GlobalCH2IdentificationData.normalizedBallInverse G) :=
-  G.globalTopology.normalizedBallInverse_continuous
 
 end GlobalCH2IdentificationData
 

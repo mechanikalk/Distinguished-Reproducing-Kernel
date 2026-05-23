@@ -543,180 +543,49 @@ theorem offDiagonal_ne_diagonalValue {z w : P.Point} (hzw : z ≠ w) :
 
 end ExactNormalizedCoincidenceData
 
-/-- Exact normalized coincidence, with the diagonal normalization proved from a
-kernel-normalized overlap denominator. -/
-structure KernelNormalizedCoincidenceData (P : ReproductionProblem.{u}) where
-  overlap : KernelNormalizedOverlapData P
-  exact_coincidence :
-    ∀ z w : P.Point, overlap.normalizedOverlap z w = 1 -> z = w
-
-namespace KernelNormalizedCoincidenceData
-
-variable {P : ReproductionProblem.{u}} (D : KernelNormalizedCoincidenceData P)
-
-/-- The normalized overlap underlying the coincidence package. -/
-noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
-  D.overlap.normalizedOverlap
-
-/-- Kernel-normalized coincidence data gives the generic exact normalized
-coincidence package, with diagonal value proved rather than supplied. -/
-noncomputable def toExactNormalizedCoincidenceData :
-    ExactNormalizedCoincidenceData P where
-  normalizedOverlap := D.normalizedOverlap
-  diagonalValue := 1
-  diagonal_value := D.overlap.normalizedOverlap_diag_eq_one
-  exact_coincidence := D.exact_coincidence
-
-/-- Closed-form Euclidean data supplies the lightweight left-diagonal
-normalized-overlap denominator for an exact-coincidence package.
-
-The exact-coincidence criterion is carried explicitly: the center-row theorem
-above records that it cannot be derived from this denominator alone on a
-nontrivial ball. -/
-noncomputable def ofClosedFormEuclideanBall
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w = 1 -> z = w) :
-    KernelNormalizedCoincidenceData P where
-  overlap := KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm
-  exact_coincidence := exact_coincidence
-
-end KernelNormalizedCoincidenceData
-
-/-- Exact normalized coincidence for a balanced denominator.
-
-The exact-coincidence proof is stored against the balanced normalized overlap,
-so the package does not use the left-diagonal closed-form constructor. -/
-structure BalancedKernelNormalizedCoincidenceData
-    (P : ReproductionProblem.{u}) where
-  balancedOverlap : BalancedKernelNormalizedOverlapData P
-  exact_coincidence :
-    ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w
-
-namespace BalancedKernelNormalizedCoincidenceData
+namespace ExactNormalizedCoincidenceData
 
 variable {P : ReproductionProblem.{u}}
-    (D : BalancedKernelNormalizedCoincidenceData P)
 
-/-- Projection to exact normalized coincidence data. -/
-noncomputable def toExactNormalizedCoincidenceData :
+/-- Kernel-normalized overlap data gives exact normalized coincidence once the
+analytic equality case is supplied. -/
+noncomputable def ofKernelNormalizedOverlap
+    (overlap : KernelNormalizedOverlapData P)
+    (exact_coincidence :
+      ∀ z w : P.Point, overlap.normalizedOverlap z w = 1 -> z = w) :
     ExactNormalizedCoincidenceData P where
-  normalizedOverlap := D.balancedOverlap.normalizedOverlap
+  normalizedOverlap := overlap.normalizedOverlap
   diagonalValue := 1
-  diagonal_value := D.balancedOverlap.normalizedOverlap_diag_eq_one
-  exact_coincidence := D.exact_coincidence
+  diagonal_value := overlap.normalizedOverlap_diag_eq_one
+  exact_coincidence := exact_coincidence
 
-end BalancedKernelNormalizedCoincidenceData
-
-/-- Constructor for balanced exact normalized coincidence. -/
-noncomputable def balancedKernelNormalizedCoincidenceData
-    {P : ReproductionProblem.{u}}
+/-- Balanced normalized overlap data gives exact normalized coincidence once the
+analytic equality case is supplied. -/
+noncomputable def ofBalancedOverlap
     (balancedOverlap : BalancedKernelNormalizedOverlapData P)
     (exact_coincidence :
       ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    BalancedKernelNormalizedCoincidenceData P where
-  balancedOverlap := balancedOverlap
+    ExactNormalizedCoincidenceData P where
+  normalizedOverlap := balancedOverlap.normalizedOverlap
+  diagonalValue := 1
+  diagonal_value := balancedOverlap.normalizedOverlap_diag_eq_one
   exact_coincidence := exact_coincidence
 
-/-- Closed-form Euclidean normalized coincidence data.
+end ExactNormalizedCoincidenceData
 
-The closed-form Euclidean kernel supplies the denominator and diagonal value.
-This package keeps an analytic exact-coincidence witness together with the
-closed-form data, so downstream FPL statements consume a single witness instead
-of a closed-form object plus a loose proposition. -/
-structure ClosedFormEuclideanNormalizedCoincidenceData
-    (P : ReproductionProblem.{u}) where
-  closedForm :
-    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
-  exact_coincidence :
-    ∀ z w : P.Point,
-      (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-        z w = 1 -> z = w
-
-namespace ClosedFormEuclideanNormalizedCoincidenceData
-
-variable {P : ReproductionProblem.{u}}
-    (D : ClosedFormEuclideanNormalizedCoincidenceData P)
-
-/-- The kernel-normalized coincidence package determined by the closed-form
-Euclidean data and stored exact-coincidence criterion. -/
-noncomputable def toKernelNormalizedCoincidenceData :
-    KernelNormalizedCoincidenceData P :=
-  KernelNormalizedCoincidenceData.ofClosedFormEuclideanBall
-    D.closedForm D.exact_coincidence
-
-/-- Projection to exact normalized coincidence data. -/
-noncomputable def toExactNormalizedCoincidenceData :
-    ExactNormalizedCoincidenceData P :=
-  D.toKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData
-
-/-- The stored exact-coincidence criterion for the left-diagonal closed-form
-package forces every point to be the Euclidean center. -/
-theorem exact_coincidence_forces_center_eq (w : P.Point) :
-    D.closedForm.center = w :=
-  D.exact_coincidence D.closedForm.center w
-    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
-      D.closedForm w)
-
-/-- A left-diagonal closed-form coincidence package can only exist on a
-subsingleton point carrier. -/
-theorem point_subsingleton
-    (D : ClosedFormEuclideanNormalizedCoincidenceData P) :
-    Subsingleton P.Point :=
-  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_subsingleton
-    D.closedForm D.exact_coincidence
-
-end ClosedFormEuclideanNormalizedCoincidenceData
-
-/-- Closed-form Euclidean normalized coincidence data using a balanced
-denominator package.
-
-This is the preferred closed-form carrier for the paper's exact normalized
-coincidence claim: the closed-form kernel supplies the model, while the
-balanced denominator and the analytic equality case are stored separately from
-the lightweight left-diagonal constructor. -/
-structure ClosedFormEuclideanBalancedNormalizedCoincidenceData
-    (P : ReproductionProblem.{u}) where
-  closedForm :
-    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
-  balancedOverlap : BalancedKernelNormalizedOverlapData P
-  exact_coincidence :
-    ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w
-
-namespace ClosedFormEuclideanBalancedNormalizedCoincidenceData
-
-variable {P : ReproductionProblem.{u}}
-    (D : ClosedFormEuclideanBalancedNormalizedCoincidenceData P)
-
-/-- Projection to exact normalized coincidence data. -/
-noncomputable def toExactNormalizedCoincidenceData :
-    ExactNormalizedCoincidenceData P where
-  normalizedOverlap := D.balancedOverlap.normalizedOverlap
-  diagonalValue := 1
-  diagonal_value := D.balancedOverlap.normalizedOverlap_diag_eq_one
-  exact_coincidence := D.exact_coincidence
-
-end ClosedFormEuclideanBalancedNormalizedCoincidenceData
-
-/-- Build the closed-form Euclidean balanced normalized-coincidence package
-from closed-form kernel data, a balanced denominator, and an analytic
-exact-coincidence witness. -/
+/-- Build exact normalized coincidence from a balanced closed-form denominator and
+an analytic exact-coincidence witness. -/
 noncomputable def closedFormEuclideanBalancedNormalizedCoincidenceData
     {P : ReproductionProblem.{u}}
-    (closedForm :
+    (_closedForm :
       BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (balancedOverlap : BalancedKernelNormalizedOverlapData P)
     (exact_coincidence :
       ∀ z w : P.Point, balancedOverlap.normalizedOverlap z w = 1 -> z = w) :
-    ClosedFormEuclideanBalancedNormalizedCoincidenceData P where
-  closedForm := closedForm
-  balancedOverlap := balancedOverlap
-  exact_coincidence := exact_coincidence
+    ExactNormalizedCoincidenceData P :=
+  ExactNormalizedCoincidenceData.ofBalancedOverlap balancedOverlap exact_coincidence
 
-/-- Build the closed-form Euclidean normalized-coincidence package from the
+/-- Build exact normalized coincidence from the lightweight left-diagonal
 closed-form kernel data and a supplied exact-coincidence witness. -/
 noncomputable def closedFormEuclideanNormalizedCoincidenceData
     {P : ReproductionProblem.{u}}
@@ -726,9 +595,40 @@ noncomputable def closedFormEuclideanNormalizedCoincidenceData
       ∀ z w : P.Point,
         (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
           z w = 1 -> z = w) :
-    ClosedFormEuclideanNormalizedCoincidenceData P where
-  closedForm := closedForm
-  exact_coincidence := exact_coincidence
+    ExactNormalizedCoincidenceData P :=
+  ExactNormalizedCoincidenceData.ofKernelNormalizedOverlap
+    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm)
+    exact_coincidence
+
+/-- Any exact-coincidence criterion for the lightweight left-diagonal
+closed-form normalization forces every point to be the Euclidean center. -/
+theorem closedFormEuclidean_exact_coincidence_forces_center_eq
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w = 1 -> z = w)
+    (w : P.Point) :
+    closedForm.center = w :=
+  exact_coincidence closedForm.center w
+    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall_normalizedOverlap_center_left
+      closedForm w)
+
+/-- A left-diagonal closed-form coincidence criterion can only hold on a
+subsingleton point carrier. -/
+theorem closedFormEuclidean_exact_coincidence_subsingleton
+    {P : ReproductionProblem.{u}}
+    (closedForm :
+      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
+    (exact_coincidence :
+      ∀ z w : P.Point,
+        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
+          z w = 1 -> z = w) :
+    Subsingleton P.Point :=
+  KernelNormalizedOverlapData.ofClosedFormEuclideanBall_exact_coincidence_subsingleton
+    closedForm exact_coincidence
 
 end NoFreeParameters
 end Drk

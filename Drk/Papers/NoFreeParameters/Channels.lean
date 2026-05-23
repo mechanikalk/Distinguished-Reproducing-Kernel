@@ -293,54 +293,17 @@ theorem rankOneExteriorNilpotent :
     D.form.RankOneExteriorNilpotent :=
   rank_one_exterior_nilpotence D.rankOneExterior
 
-/-- The packaged exterior data identifies the form's boundary contact degree
-as one. -/
-theorem formBoundaryContactDegree_eq_one :
-    D.form.boundaryContactDegree = 1 :=
-  D.rankOneExterior.boundaryContactDegree_eq_one
-
-/-- The packaged exterior data identifies the absorber's boundary contact
-degree as one. -/
-theorem absorberBoundaryContactDegree_eq_one :
-    D.form.absorber.boundaryContactDegree = 1 :=
-  D.form.boundaryContactDegree_eq_absorberDegree.symm.trans
-    D.formBoundaryContactDegree_eq_one
-
-/-- The packaged exterior data supplies the contact-degree compatibility
-relation. -/
-theorem contactCompatible_holds :
-    D.form.complexDimension - 1 = D.form.boundaryContactDegree :=
-  D.contactCompatible
-
 /-- The packaged exterior data supplies the numerical absorption relation
 `n - 1 = 1`. -/
 theorem boundaryContactDegree_eq_one :
     D.form.complexDimension - 1 = 1 :=
   D.contactCompatible.trans D.rankOneExteriorNilpotent
 
-/-- The packaged exterior data uses the absorber's own exterior rank, and that
-rank is one. -/
-theorem absorber_exteriorRank_eq_one :
-    D.form.absorber.exteriorRank = 1 :=
-  D.rankOneExterior.absorber_exteriorRank_eq_one
-
 /-- The packaged exterior absorption data supplies the abstract output consumed
 by the arithmetic dimension-forcing theorem. -/
 def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption where
   complexDimension := D.form.complexDimension
   boundaryContactDegree_eq_one := D.boundaryContactDegree_eq_one
-
-/-- The single-channel absorption package keeps the exterior form's complex
-dimension. -/
-theorem toSingleChannelExteriorAbsorption_complexDimension :
-    D.toSingleChannelExteriorAbsorption.complexDimension = D.form.complexDimension :=
-  rfl
-
-/-- The single-channel absorption package keeps the exterior form's numerical
-absorption relation. -/
-theorem toSingleChannelExteriorAbsorption_boundaryContactDegree_eq_one :
-    D.toSingleChannelExteriorAbsorption.complexDimension - 1 = 1 :=
-  D.toSingleChannelExteriorAbsorption.boundaryContactDegree_eq_one
 
 /-- Packaged exterior absorption data already forces complex dimension two. -/
 theorem complexDimension_eq_two :
@@ -360,48 +323,6 @@ structure SingleChannelExteriorAbsorptionData (P : ReproductionProblem) where
   selection : ChannelSelection P
   hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P
 
-namespace SingleChannelExteriorAbsorptionData
-
-variable {P : ReproductionProblem} (D : SingleChannelExteriorAbsorptionData.{u, v} P)
-
-/-- The retained Section 8 exterior absorption form. -/
-def form : SectionAbsorptionForm P :=
-  D.exteriorAbsorption.form
-
-/-- The concrete selected reproduction channel. -/
-def selectedChannel : ReproductionChannel P :=
-  (SingleChannelExteriorAbsorptionData.selection D).channel
-
-/-- The selected channel closes exactly back to the problem kernel. -/
-theorem selectedChannel_exact :
-    P.Closure D.selectedChannel.normalizedKernel = P.Kernel :=
-  (SingleChannelExteriorAbsorptionData.selection D).selectedChannel_exact
-
-/-- The retained channel selection supplies the proposition-level single
-normalization package. -/
-theorem toSingleNormalizationChannel
-    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
-    SingleNormalizationChannel P :=
-  ⟨SingleChannelExteriorAbsorptionData.selection D⟩
-
-/-- The retained hyperbolic Bergman data supplies the proposition-level class. -/
-theorem toHyperbolicBergmanClass
-    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
-    HyperbolicBergmanClass.{u, v} P :=
-  HyperbolicBergmanClassData.toHyperbolicBergmanClass
-    (SingleChannelExteriorAbsorptionData.hyperbolicBergman D)
-
-/-- Project the Section 8.6 package to the arithmetic absorption output. -/
-def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption :=
-  D.exteriorAbsorption.toSingleChannelExteriorAbsorption
-
-/-- The retained data already forces complex dimension two. -/
-theorem complexDimension_eq_two :
-    D.form.complexDimension = 2 :=
-  D.exteriorAbsorption.complexDimension_eq_two
-
-end SingleChannelExteriorAbsorptionData
-
 /-- Build the data-carrying Section 8.6 package from concrete channel
 selection, exterior absorption, and hyperbolic Bergman data. -/
 def single_channel_exterior_absorption_data {P : ReproductionProblem}
@@ -413,31 +334,11 @@ def single_channel_exterior_absorption_data {P : ReproductionProblem}
   selection := selection
   hyperbolicBergman := hyperbolicBergman
 
-/-- The data-carrying Section 8.6 package gives the single-channel exterior
-absorption output. -/
-def single_channel_exterior_absorption_from_selection_data
-    {P : ReproductionProblem}
-    (D : SingleChannelExteriorAbsorptionData.{u, v} P) :
-    SingleChannelExteriorAbsorption :=
-  D.toSingleChannelExteriorAbsorption
-
-/-- Data-carrying Section 8.6 route from concrete channel selection and
-hyperbolic Bergman data. -/
-def single_channel_exterior_absorption_from_selection
-    {P : ReproductionProblem}
-    (D : ExteriorAbsorptionData P)
-    (selection : ChannelSelection P)
-    (hyperbolicBergman : HyperbolicBergmanClassData.{u, v} P) :
-    SingleChannelExteriorAbsorption :=
-  (single_channel_exterior_absorption_data D selection
-    hyperbolicBergman).toSingleChannelExteriorAbsorption
-
 /-- A compatibility theorem interface bundling the analytic/geometric inputs for
 Theorem 8.6.
 
 The data-first interface is `ExteriorAbsorptionData`; this wrapper keeps the
-older theorem shape while exposing the same selected-channel, contact, rank-one,
-and dimension-forcing accessors. -/
+older theorem shape while adapting the hypotheses into the data-first API. -/
 structure ExteriorAbsorptionHypotheses (P : ReproductionProblem)
     (A : SectionAbsorptionForm P) where
   singleChannel : SingleNormalizationChannel P

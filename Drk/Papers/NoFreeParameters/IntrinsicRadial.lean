@@ -192,14 +192,25 @@ theorem diagonal_eq_profile
 
 end euclideanBergmanPowerLawDiagonalRadialBallForm
 
-/-- The intrinsic radial realization of an abstract reproduction problem on a
-Euclidean complex ball. -/
-structure IntrinsicRadialForm (P : ReproductionProblem) where
+/-- A reproduction problem whose kernel has a ball-kernel realization through a
+selected ball-form interface. -/
+structure BallKernelRealization (P : ReproductionProblem)
+    (BallForm : Nat -> Type)
+    (kernel :
+      {n : Nat} -> BallForm n ->
+        ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex) where
   dimension : Nat
   identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
-  ballForm : ContrastBallKernelForm dimension
+  ballForm : BallForm dimension
   kernel_eq_ball :
-    ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
+    ∀ z w, P.Kernel z w = kernel ballForm (identify z) (identify w)
+
+/-- The intrinsic radial realization of an abstract reproduction problem on a
+Euclidean complex ball. -/
+abbrev IntrinsicRadialForm (P : ReproductionProblem) :=
+  BallKernelRealization P ContrastBallKernelForm
+    (fun {n} (F : ContrastBallKernelForm n)
+      (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
 
 namespace IntrinsicRadialForm
 
@@ -216,12 +227,10 @@ end IntrinsicRadialForm
 
 /-- The complex Hermitian-contrast realization of an abstract reproduction
 problem on a Euclidean complex ball. -/
-structure ComplexIntrinsicRadialForm (P : ReproductionProblem) where
-  dimension : Nat
-  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
-  ballForm : ComplexContrastBallKernelForm dimension
-  kernel_eq_ball :
-    ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
+abbrev ComplexIntrinsicRadialForm (P : ReproductionProblem) :=
+  BallKernelRealization P ComplexContrastBallKernelForm
+    (fun {n} (F : ComplexContrastBallKernelForm n)
+      (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
 
 namespace ComplexIntrinsicRadialForm
 
@@ -239,12 +248,10 @@ end ComplexIntrinsicRadialForm
 
 /-- A diagonal intrinsic-radius realization of an abstract reproduction problem
 on a Euclidean complex ball. -/
-structure DiagonalIntrinsicRadialForm (P : ReproductionProblem) where
-  dimension : Nat
-  identify : P.Point ≃ ComplexEuclideanOpenUnitBall dimension
-  ballForm : DiagonalRadialBallKernelForm dimension
-  kernel_eq_ball :
-    ∀ z w, P.Kernel z w = ballForm.kernel (identify z) (identify w)
+abbrev DiagonalIntrinsicRadialForm (P : ReproductionProblem) :=
+  BallKernelRealization P DiagonalRadialBallKernelForm
+    (fun {n} (F : DiagonalRadialBallKernelForm n)
+      (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
 
 namespace DiagonalIntrinsicRadialForm
 
@@ -419,71 +426,6 @@ theorem diagonalRadialForm
   D.diagonalForm.toDiagonalRadialForm
 
 variable (D : ClosedFormEuclideanIntrinsicRadialData P)
-
-/-- The retained off-diagonal witness uses the closed-form Euclidean
-dimension. -/
-theorem complexForm_dimension :
-    D.complexForm.dimension = D.closedForm.dimension := by
-  rw [D.complexForm_eq_closedForm]
-  rfl
-
-/-- The retained diagonal witness uses the closed-form Euclidean dimension. -/
-theorem diagonalForm_dimension :
-    D.diagonalForm.dimension = D.closedForm.dimension := by
-  rw [D.diagonalForm_eq_closedForm]
-  rfl
-
-/-- The retained off-diagonal witness uses the closed-form Hermitian contrast
-coordinate. -/
-theorem complexForm_contrast_eq (z w : P.Point) :
-    D.complexForm.ballForm.contrast
-        (D.complexForm.identify z) (D.complexForm.identify w) =
-      BoundaryScalarObstruction.complexEuclideanBallHermitian
-        D.closedForm.dimension (D.closedForm.identify z)
-        (D.closedForm.identify w) := by
-  rw [D.complexForm_eq_closedForm]
-  rfl
-
-/-- The retained off-diagonal witness uses the closed-form power-law profile. -/
-theorem complexForm_profile_eq (ζ : Complex) :
-    D.complexForm.ballForm.profile ζ =
-      ((1 : Complex) - ζ) ^ (-(D.closedForm.exponent : Int)) := by
-  rw [D.complexForm_eq_closedForm]
-  rfl
-
-/-- The retained diagonal witness uses the intrinsic radius of the closed-form
-Euclidean ball model. -/
-theorem diagonalForm_radius_eq (z : P.Point) :
-    D.diagonalForm.ballForm.radius (D.diagonalForm.identify z) =
-      intrinsicRadius D.closedForm.dimension (D.closedForm.identify z) := by
-  rw [D.diagonalForm_eq_closedForm]
-  rfl
-
-/-- The retained diagonal witness uses the closed-form intrinsic-radius
-power-law profile. -/
-theorem diagonalForm_profile_eq (r : ℝ) :
-    D.diagonalForm.ballForm.profile r =
-      ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^
-        (-(D.closedForm.exponent : Int)) := by
-  rw [D.diagonalForm_eq_closedForm]
-  rfl
-
-/-- The retained off-diagonal witness rewrites the abstract kernel through its
-selected complex contrast profile. -/
-theorem complexForm_kernel_eq_profile (z w : P.Point) :
-    P.Kernel z w =
-      D.complexForm.ballForm.profile
-        (D.complexForm.ballForm.contrast
-          (D.complexForm.identify z) (D.complexForm.identify w)) :=
-  D.complexForm.kernel_eq_profile z w
-
-/-- The retained diagonal witness rewrites diagonal kernel values through its
-selected intrinsic-radius profile. -/
-theorem diagonalForm_kernel_diag_eq_profile (z : P.Point) :
-    P.Kernel z z =
-      D.diagonalForm.ballForm.profile
-        (D.diagonalForm.ballForm.radius (D.diagonalForm.identify z)) :=
-  D.diagonalForm.kernel_diag_eq_profile z
 
 /-- The closed-form Euclidean route rewrites the reproduction kernel through
 the concrete Hermitian contrast profile. -/
