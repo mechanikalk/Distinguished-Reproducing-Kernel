@@ -123,64 +123,6 @@ def hyperbolic_bergman_class_data_of_companions {P : ReproductionProblem}
   boundaryPowerLawModel := boundaryModel
   localScalarRigidity := hLocal
 
-/-- Build the data-carrying FPL hyperbolic Bergman package from a concrete
-boundary-selected model and the full SOR monomial-rigidity proof package. -/
-def hyperbolic_bergman_class_data_of_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (boundaryModel :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    HyperbolicBergmanClassData.{u, v} P :=
-  hyperbolic_bergman_class_data_of_companions boundaryModel
-    (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-      sorData)
-
-/-- Build the data-carrying FPL hyperbolic Bergman package directly from the
-BSO boundary-rigidity theorem package. -/
-def hyperbolic_bergman_class_data_of_boundary_rigidity
-    {P : ReproductionProblem}
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    HyperbolicBergmanClassData.{u, v} P :=
-  hyperbolic_bergman_class_data_of_companions
-    (BoundaryScalarObstruction.boundary_selection_of_bergman_model hBoundary)
-    hLocal
-
-/-- Build the data-carrying FPL hyperbolic Bergman package directly from the
-BSO boundary-rigidity theorem package and the full SOR monomial-rigidity proof
-package. -/
-def hyperbolic_bergman_class_data_of_boundary_rigidity_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    HyperbolicBergmanClassData.{u, v} P :=
-  hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary
-    (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-      sorData)
-
-/-- Build the data-carrying FPL hyperbolic Bergman package directly from the
-data-carrying BSO boundary-rigidity proof package and the SOR local-rigidity
-output. -/
-def hyperbolic_bergman_class_data_of_boundaryRigidityProofData
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    HyperbolicBergmanClassData.{u, v} P :=
-  hyperbolic_bergman_class_data_of_companions bsoData.boundaryModel hLocal
-
-/-- Build the data-carrying FPL hyperbolic Bergman package directly from the
-data-carrying BSO and SOR proof packages. -/
-def hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    HyperbolicBergmanClassData.{u, v} P :=
-  hyperbolic_bergman_class_data_of_boundaryRigidityProofData bsoData
-    (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-      sorData)
-
 /-- Source data for the global Bergman power-law side of FPL.
 
 Closed-form, radial-weight, and Taylor-path routes all reduce to this common
@@ -345,12 +287,6 @@ abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type :=
 normalization. -/
 structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
   globalIdentification : GlobalCH2IdentificationData.{u, v} P
-  canonicalKernel_eq_powerLaw :
-    P.Kernel = globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel
-  curvatureScale_eq :
-    globalIdentification.curvature.curvatureScale = (2 : ℝ) / 3
-  holomorphicSectionalCurvature_eq_neg_one :
-    globalIdentification.curvature.holomorphicSectionalCurvature = -1
 
 /-- Build the global complex-hyperbolic identification from the curvature
 normalization, the local hyperbolic Bergman class, the global topology/domain
@@ -378,51 +314,6 @@ variable {P : ReproductionProblem} (C : CanonicalCH2NormalizationData.{u, v} P)
 def realDimension : Nat :=
   2 * C.globalIdentification.curvature.complexDimension
 
-/-- The canonical model keeps the global power-law kernel equality. -/
-theorem kernel_eq_powerLaw :
-    P.Kernel =
-      C.globalIdentification.curvature.globalPowerLaw.powerLaw.modelKernel :=
-  C.canonicalKernel_eq_powerLaw
-
-/-- The canonical model keeps Hermitian symmetry of the selected kernel. -/
-theorem kernel_hermitian (C : CanonicalCH2NormalizationData.{u, v} P)
-    (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  C.globalIdentification.curvature.kernel_hermitian z w
-
-/-- The canonical model has the forced complex dimension. -/
-theorem complexDimension_forced :
-    C.globalIdentification.curvature.complexDimension = 2 :=
-  C.globalIdentification.curvature.complexDimension_forced
-
-/-- The canonical model has the forced curvature scale. -/
-theorem curvatureScale_forced :
-    C.globalIdentification.curvature.curvatureScale = (2 : ℝ) / 3 :=
-  C.curvatureScale_eq
-
-/-- The canonical model has holomorphic sectional curvature `-1`. -/
-theorem holomorphicSectionalCurvature_forced :
-    C.globalIdentification.curvature.holomorphicSectionalCurvature = -1 :=
-  C.holomorphicSectionalCurvature_eq_neg_one
-
-/-- The Kähler potential retained by the canonical `CH²` model. -/
-noncomputable def potential : Upstream.KahlerPotential P.Point :=
-  C.globalIdentification.geometry.potential
-
-/-- The canonical potential agrees with the Bergman-kernel logarithmic
-potential supplied by the geometric realization. -/
-theorem potential_eq_bergman (z : P.Point) :
-    C.potential z =
-      (Upstream.KahlerPotential.fromBergmanKernel
-        C.globalIdentification.geometry.bergmanKernel) z :=
-  C.globalIdentification.geometry.potential_eq_bergman_apply z
-
-/-- The canonical potential is the logarithmic potential of the reproduction
-kernel diagonal. -/
-theorem potential_eq_log_kernel_diagonal (z : P.Point) :
-    C.potential z = Real.log (Complex.re (P.Kernel z z)) :=
-  C.globalIdentification.geometry.potential_eq_log_kernel_diagonal z
-
 /-- FPL 13.2: the canonical complex-hyperbolic model has four real dimensions. -/
 theorem realDimension_eq_four : C.realDimension = 4 := by
   unfold realDimension
@@ -436,10 +327,6 @@ def canonical_ch2_normalization {P : ReproductionProblem}
     (globalIdentification : GloballyIdentifiedCH2.{u, v} P) :
     CanonicallyNormalizedCH2.{u, v} P where
   globalIdentification := globalIdentification
-  canonicalKernel_eq_powerLaw := globalIdentification.curvature.kernel_eq_powerLaw
-  curvatureScale_eq := globalIdentification.curvature.curvatureScale_eq
-  holomorphicSectionalCurvature_eq_neg_one :=
-    globalIdentification.curvature.holomorphicSectionalCurvature_eq_neg_one
 
 /-- The package of theorem-ladder hypotheses consumed by the final selection
 composition. -/
@@ -486,58 +373,6 @@ def selection_hypotheses_data_of_hyperbolicBergmanData
   nonProjectiveExact := hExact
   scalarOnly := hScalar
   hyperbolicData := hyperbolicData
-
-/-- Build data-carrying FPL selection hypotheses directly from the BSO
-boundary-rigidity theorem package and the SOR local-rigidity output. -/
-def selection_hypotheses_data_of_boundary_rigidity
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionHypothesesData.{u, v} P :=
-  selection_hypotheses_data_of_hyperbolicBergmanData hExact
-    hBoundary.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundary_rigidity hBoundary hLocal)
-
-/-- Build data-carrying FPL selection hypotheses directly from BSO boundary
-rigidity and the full SOR monomial-rigidity proof package. -/
-def selection_hypotheses_data_of_boundary_rigidity_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryRigidityHypotheses.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    SelectionHypothesesData.{u, v} P :=
-  selection_hypotheses_data_of_boundary_rigidity hExact hBoundary
-    (ScalarObstructionRigidity.MonomialRigidityProofData.toLocalScalarObstructionRigidity
-      sorData)
-
-/-- Build data-carrying FPL selection hypotheses directly from the
-data-carrying BSO boundary-rigidity proof package and the SOR local-rigidity
-output. -/
-def selection_hypotheses_data_of_boundaryRigidityProofData
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    SelectionHypothesesData.{u, v} P :=
-  selection_hypotheses_data_of_hyperbolicBergmanData hExact
-    bsoData.inputs.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData bsoData hLocal)
-
-/-- Build data-carrying FPL selection hypotheses directly from the
-data-carrying BSO and SOR proof packages. -/
-def selection_hypotheses_data_of_boundaryRigidityProofData_monomialRigidityProofData
-    {P : ReproductionProblem}
-    (hExact : NonProjectiveExact P)
-    (bsoData : BoundaryScalarObstruction.BoundaryRigidityProofData.{u, v} P)
-    (sorData : ScalarObstructionRigidity.MonomialRigidityProofData P) :
-    SelectionHypothesesData.{u, v} P :=
-  selection_hypotheses_data_of_hyperbolicBergmanData hExact
-    bsoData.inputs.scalarBoundary
-    (hyperbolic_bergman_class_data_of_boundaryRigidityProofData_monomialRigidityProofData
-      bsoData sorData)
 
 end NoFreeParameters
 end Drk

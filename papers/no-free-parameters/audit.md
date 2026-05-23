@@ -240,7 +240,7 @@ Lean evidence:
 - `SectionAbsorptionForm`
 - `RankOneExteriorData`
 - `ExteriorAbsorptionData`
-- `SingleChannelExteriorAbsorptionData`
+- `ExteriorAbsorptionSource`
 - `SingleChannelExteriorAbsorption`
 - `dimension_forcing`
 - `nat_eq_two_of_sub_one_eq_one`

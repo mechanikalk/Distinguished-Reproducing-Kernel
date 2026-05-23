@@ -23,10 +23,6 @@ abbrev GlobalCH2IdentificationData (P : ReproductionProblem) : Type _ :=
 abbrev CanonicalCH2NormalizationData (P : ReproductionProblem) : Type _ :=
   NoFreeParameters.CanonicalCH2NormalizationData.{u, v} P
 
-/-- Direct alias for the FPL single-channel exterior absorption package. -/
-abbrev SingleChannelExteriorAbsorptionData (P : ReproductionProblem) : Type _ :=
-  NoFreeParameters.SingleChannelExteriorAbsorptionData.{u, v} P
-
 end FPL
 
 end Thermodynamics

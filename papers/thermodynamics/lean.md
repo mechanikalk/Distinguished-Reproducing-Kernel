@@ -22,7 +22,6 @@ Current declarations include:
 - `Thermodynamics.admissibleTemperature_inv_iff`
 - `Thermodynamics.FPL.GlobalCH2IdentificationData`
 - `Thermodynamics.FPL.CanonicalCH2NormalizationData`
-- `Thermodynamics.FPL.SingleChannelExteriorAbsorptionData`
 - `Thermodynamics.ExponentialFamilyIdentityData`
 - `Thermodynamics.DifferentialIdentityData`
 - `Thermodynamics.finiteTotalMass`
@@ -40,10 +39,6 @@ Current declarations include:
 - `Thermodynamics.EntropyMonotonicityData`
 - `Thermodynamics.FPL.ClosedFormEuclideanIntrinsicRadialData`
 - `Thermodynamics.ExactNormalizedMeasureData`
-- `Thermodynamics.ExactNormalizedMeasureData.complexDimension_eq_two`
-- `Thermodynamics.ExactNormalizedMeasureData.realDimension_eq_four`
-- `Thermodynamics.ExactNormalizedMeasureData.normalizedBallMap_bijective`
-- `Thermodynamics.ExactNormalizedMeasureData.boundaryContactResidue_standard`
 - `Thermodynamics.ExactNormalizedMeasureData.shellGrowth_eq_betaSat`
 - `Thermodynamics.ExactSaturationData`
 - `Thermodynamics.ExactSaturationData.admissibleBeta_iff_betaSatValue_lt`

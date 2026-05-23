@@ -52,14 +52,6 @@ def ofData
 def form (S : ExteriorAbsorptionSource P) : SectionAbsorptionForm P :=
   S.exteriorAbsorption.form
 
-/-- Section 8 compatibility hypotheses provide an exterior-absorption source. -/
-noncomputable def ofExteriorAbsorptionHypotheses
-    {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A) :
-    ExteriorAbsorptionSource P :=
-  ofData (ReproductionChannelUnique.selection hAbs.singleChannel)
-    hAbs.toExteriorAbsorptionData
-
 end ExteriorAbsorptionSource
 
 /-- The paper-level theorem ladder as explicit named data.
@@ -102,64 +94,6 @@ def paper_ladder_of_sources
   exteriorSource := exteriorSource
   globalSource := globalSource
   globalTopology := globalTopology
-
-/-- Compatibility constructor for callers that still provide the two sources as
-raw channel/exterior data plus a raw global power-law package. -/
-def paper_ladder_of_globalPowerLaw
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
-    PaperLadder P :=
-  paper_ladder_of_sources
-    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
-    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
-    globalTopology
-
-/-- Assemble the paper ladder from the Section 8 exterior-absorption
-hypothesis package.  The selected channel is extracted from the single-channel
-witness already stored in those hypotheses. -/
-noncomputable def paper_ladder_of_exterior_absorption_hypotheses
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P) :
-    PaperLadder P :=
-  paper_ladder_of_sources
-    (ExteriorAbsorptionSource.ofExteriorAbsorptionHypotheses hAbs)
-    (GlobalPowerLawSource.ofGlobalPowerLaw globalPowerLaw)
-    globalTopology
-
-/-- Assemble the paper ladder from the norm-compatible Euclidean closed-form
-complex-ball power-law package.  This routes the global power-law field through
-the GBR constructor instead of requiring it as a separately assembled input. -/
-noncomputable def paper_ladder_of_closedFormEuclideanBall
-    {P : ReproductionProblem}
-    (channelSelection : ChannelSelection P)
-    (exteriorAbsorption : ExteriorAbsorptionData P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    PaperLadder P :=
-  paper_ladder_of_sources
-    (ExteriorAbsorptionSource.ofData channelSelection exteriorAbsorption)
-    (GlobalPowerLawSource.ofClosedFormEuclideanBall closedForm)
-    globalTopology
-
-/-- Assemble the paper ladder from Section 8 exterior-absorption hypotheses and
-the norm-compatible Euclidean closed-form complex-ball power-law package. -/
-noncomputable def paper_ladder_of_exterior_absorption_closedFormEuclideanBall
-    {P : ReproductionProblem} {A : SectionAbsorptionForm P}
-    (hAbs : ExteriorAbsorptionHypotheses.{u, v} P A)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    PaperLadder P :=
-  paper_ladder_of_exterior_absorption_hypotheses hAbs
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm)
-    globalTopology
 
 /-- Structured output of the paper-level theorem ladder.
 

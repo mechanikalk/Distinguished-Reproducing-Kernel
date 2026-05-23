@@ -377,33 +377,5 @@ noncomputable def ofBalancedOverlap
 
 end ExactNormalizedCoincidenceData
 
-/-- Build exact normalized coincidence from a balanced closed-form denominator and
-an analytic exact-coincidence witness. -/
-noncomputable def closedFormEuclideanBalancedNormalizedCoincidenceData
-    {P : ReproductionProblem.{u}}
-    (_closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        balancedOverlap.overlap.normalizedOverlap z w = 1 -> z = w) :
-    ExactNormalizedCoincidenceData P :=
-  ExactNormalizedCoincidenceData.ofBalancedOverlap balancedOverlap exact_coincidence
-
-/-- Build exact normalized coincidence from the lightweight left-diagonal
-closed-form kernel data and a supplied exact-coincidence witness. -/
-noncomputable def closedFormEuclideanNormalizedCoincidenceData
-    {P : ReproductionProblem.{u}}
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm).normalizedOverlap
-          z w = 1 -> z = w) :
-    ExactNormalizedCoincidenceData P :=
-  ExactNormalizedCoincidenceData.ofKernelNormalizedOverlap
-    (KernelNormalizedOverlapData.ofClosedFormEuclideanBall closedForm)
-    exact_coincidence
-
 end NoFreeParameters
 end Drk
