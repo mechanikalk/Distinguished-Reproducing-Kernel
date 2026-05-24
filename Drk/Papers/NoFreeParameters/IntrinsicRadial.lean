@@ -297,35 +297,6 @@ noncomputable def diagonalIntrinsicRadialForm_of_closedFormEuclideanBall
     rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
     rfl
 
-/-- The closed-form Euclidean route rewrites the reproduction kernel through
-the Hermitian contrast profile. -/
-theorem closedFormEuclideanBall_kernel_eq_complexContrastProfile
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z w : P.Point) :
-    P.Kernel z w =
-      ((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian
-            D.dimension (D.identify z) (D.identify w)) ^
-        (-(D.exponent : Int)) := by
-  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
-  rfl
-
-/-- The closed-form Euclidean route rewrites diagonal reproduction-kernel values
-through the intrinsic-radius profile. -/
-theorem closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (z : P.Point) :
-    P.Kernel z z =
-      ((1 : Complex) -
-          ((intrinsicRadius D.dimension (D.identify z) ^ 2 : ℝ) : Complex)) ^
-        (-(D.exponent : Int)) := by
-  rw [BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model D]
-  simpa [intrinsicRadius] using
-    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
-      D.dimension D.exponent (D.identify z)
-
 /-- Intrinsic radial divergence data.
 
 The scalar asymptotic is supplied by the Section 4 scalar-obstruction layer.

@@ -105,8 +105,8 @@ again with definitional equality witnesses.
 structure SelectionFromLadderData (P : ReproductionProblem) where
   unified : UnifiedExactNormalizationData.{u, v} P
   ladder : PaperLadder P
-  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
-  canonical : CanonicallyNormalizedCH2.{u, v} P
+  hyperbolicData : HyperbolicBergmanClassData.{u, v} P
+  canonical : CanonicalCH2NormalizationData.{u, v} P
 
 namespace SelectionFromLadderData
 
@@ -137,18 +137,18 @@ used in the middle of the chain.
 noncomputable def selection_from_ladder_data_core
     (L : PaperLadder P)
     (hUnifiedData : UnifiedExactNormalizationData.{u, v} P)
-    (hHyperbolic : HyperbolicBergmanClass.{u, v} P) :
+    (hHyperbolic : HyperbolicBergmanClassData.{u, v} P) :
     SelectionFromLadderData.{u, v} P := by
   let hAbs := L.exteriorAbsorption.toSingleChannelExteriorAbsorption
   let hDim2 := hAbs.complexDimension_eq_two
   let hCurv := curvature_normalization_of_global_powerLaw
     L.globalPowerLaw hAbs.complexDimension hDim2
-  let hGlobal := global_ch2_identification.{u, v} hCurv hHyperbolic
+  let hGlobal := global_ch2_identification hCurv hHyperbolic
     L.globalTopology L.exteriorAbsorption.form.geometry
   exact
     { unified := hUnifiedData
       ladder := L
-      hyperbolicBergman := hHyperbolic
+      hyperbolicData := hHyperbolic
       canonical := canonical_ch2_normalization hGlobal }
 
 /-- Data-preserving final-selection route from concrete selection-hypothesis
@@ -158,7 +158,7 @@ noncomputable def selection_from_ladder_data_of_hypothesesData
     SelectionFromLadderData.{u, v} P :=
   selection_from_ladder_data_core L
     (h.toUnifiedExactNormalizationData L.channelSelection)
-    h.hyperbolicData.toHyperbolicBergmanClass
+    h.hyperbolicData
 
 /-- Library-style final selection from reusable source records and concrete
 selection-hypothesis data. -/

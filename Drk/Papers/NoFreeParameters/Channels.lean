@@ -17,12 +17,6 @@ open Upstream
 
 universe u v
 
-/-- Theorem 8.2: reproduction-channel uniqueness collapses the normalization
-data to a single channel. -/
-theorem reproduction_channel_uniqueness {P : ReproductionProblem}
-    (h : ReproductionChannelUnique P) : SingleNormalizationChannel P :=
-  h
-
 /-- Section absorber data, before its numerical output is packaged as a section
 absorption form. -/
 structure SectionAbsorber (P : ReproductionProblem) where
@@ -95,52 +89,6 @@ def ofGeometry
   complexDimension := complexDimension
   boundaryContactDegree := boundaryContactDegree
   boundaryContactDegree_eq_absorber := boundaryContactDegree_eq_absorber
-
-section BergmanKernelConstructor
-
-variable (K : Upstream.BergmanKernel P.Point) (hK : P.Kernel = K)
-variable (channel : ReproductionChannel P)
-variable (absorber : SectionAbsorber P)
-variable (absorber_channel_eq : absorber.channel = channel)
-variable (complexDimension boundaryContactDegree : Nat)
-variable (boundaryContactDegree_eq_absorber :
-  boundaryContactDegree = absorber.boundaryContactDegree)
-
-/-- Build a section-absorption form directly from a Bergman kernel identified
-with the reproduction kernel.
-
-This constructor keeps the Section 8 absorption package on the same
-potential-ready route as the global `CH²` constructors: the geometry field is
-the canonical geometry induced by the selected Bergman kernel. -/
-noncomputable def ofBergmanKernel :
-    SectionAbsorptionForm P :=
-  ofGeometry (ReproductionGeometry.ofBergmanKernel K hK)
-    channel absorber absorber_channel_eq
-    complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-
-end BergmanKernelConstructor
-
-section HermitianKernelConstructor
-
-variable (K : Upstream.HermitianKernel P.Point)
-variable (hdiag : K.HasStrictlyPositiveDiagonal)
-variable (hK : P.Kernel = K)
-variable (channel : ReproductionChannel P)
-variable (absorber : SectionAbsorber P)
-variable (absorber_channel_eq : absorber.channel = channel)
-variable (complexDimension boundaryContactDegree : Nat)
-variable (boundaryContactDegree_eq_absorber :
-  boundaryContactDegree = absorber.boundaryContactDegree)
-
-/-- Build a section-absorption form directly from a Hermitian positive kernel
-with strictly positive diagonal. -/
-noncomputable def ofHermitianKernel :
-    SectionAbsorptionForm P :=
-  ofGeometry (ReproductionGeometry.ofHermitianKernel K hdiag hK)
-    channel absorber absorber_channel_eq
-    complexDimension boundaryContactDegree boundaryContactDegree_eq_absorber
-
-end HermitianKernelConstructor
 
 end SectionAbsorptionForm
 

@@ -68,8 +68,8 @@ Shared upstream FPL selection inputs remain in:
 - `NoFreeParameters.ExteriorAbsorptionData.complexDimension_eq_two`
 - `NoFreeParameters.complexIntrinsicRadialForm_of_closedFormEuclideanBall`
 - `NoFreeParameters.diagonalIntrinsicRadialForm_of_closedFormEuclideanBall`
-- `NoFreeParameters.closedFormEuclideanBall_kernel_eq_complexContrastProfile`
-- `NoFreeParameters.closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile`
+- `BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData.kernel_eq_model`
+- `BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius`
 
 Mathlib inputs now used or identified for this paper:
 

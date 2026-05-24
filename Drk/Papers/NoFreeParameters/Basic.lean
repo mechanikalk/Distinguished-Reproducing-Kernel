@@ -61,41 +61,15 @@ theorem rejectsHolomorphicNonconstantDeformation
 
 end ScalarOnlyObstruction
 
-/-- All normalization channels collapse to one channel. -/
-def SingleNormalizationChannel (P : ReproductionProblem) : Prop :=
-  ReproductionChannelUnique P
-
-/-- Admissibility forces the local hyperbolic Bergman class.  This now imports
-the local perturbative and boundary selection content from the companion papers. -/
-def HyperbolicBergmanClass (P : ReproductionProblem) : Prop :=
-  BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P ∧
-    ScalarObstructionRigidity.LocalScalarObstructionRigidity P
-
 /-- Data-carrying version of the FPL hyperbolic Bergman class.
 
-The proposition-level `HyperbolicBergmanClass` is useful as a theorem
-hypothesis, but it hides the selected boundary model behind a `Nonempty`
-wrapper.  This structure keeps the concrete BSO-selected model available for
-routes that need definitional access to the kernel, contact residue, or
-deformation-rigidity witnesses. -/
+This structure keeps the concrete BSO-selected model available for routes that
+need definitional access to the kernel, contact residue, or deformation-rigidity
+witnesses, while SOR supplies the local scalar-rigidity component. -/
 structure HyperbolicBergmanClassData (P : ReproductionProblem) where
   boundaryPowerLawModel :
     BoundaryScalarObstruction.BoundaryBergmanPowerLawModel.{u, v} P
   localScalarRigidity : ScalarObstructionRigidity.LocalScalarObstructionRigidity P
-
-namespace HyperbolicBergmanClassData
-
-variable {P : ReproductionProblem}
-
-/-- The data-carrying hyperbolic Bergman package projects to the original
-proposition-level class. -/
-theorem toHyperbolicBergmanClass
-    (D : HyperbolicBergmanClassData.{u, v} P) :
-    HyperbolicBergmanClass.{u, v} P :=
-  ⟨D.boundaryPowerLawModel.toBoundaryBergmanPowerLawClassProp,
-    D.localScalarRigidity⟩
-
-end HyperbolicBergmanClassData
 
 /-- Build the data-carrying FPL hyperbolic Bergman package from a concrete
 boundary-selected model and the SOR local-rigidity output. -/
@@ -123,55 +97,6 @@ def ofGlobalPowerLaw
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
     GlobalPowerLawSource P where
   globalPowerLaw := globalPowerLaw
-
-/-- Closed-form Euclidean ball data provides a global power-law source. -/
-noncomputable def ofClosedFormEuclideanBall
-    (closedForm :
-      BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.GlobalBergmanPowerLaw.ofClosedFormEuclideanBall
-      closedForm)
-
-/-- GBR radial-weight rigidity provides a global power-law source. -/
-def ofGlobalRadialWeight
-    (globalWeight : GlobalBergmanRigidity.GlobalRadialWeight P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.global_radial_weight_rigidity globalWeight)
-
-/-- GBR radial-weight proof data carries a global power-law source. -/
-def ofRadialWeightRigidityProofData
-    (radialData : GlobalBergmanRigidity.RadialWeightRigidityProofData P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw radialData.globalPowerLaw
-
-/-- GBR Taylor-path rigidity provides a global power-law source. -/
-def ofTaylorPathGlobalBergmanRigidity
-    (taylorPath :
-      GlobalBergmanRigidity.TaylorPathInductionHypotheses.{u, v} P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw
-    (GlobalBergmanRigidity.taylor_path_global_bergman_rigidity taylorPath)
-
-/-- GBR Taylor-path proof data carries a global power-law source. -/
-def ofTaylorPathRigidityProofData
-    (taylorData :
-      GlobalBergmanRigidity.TaylorPathRigidityProofData.{u, v} P) :
-    GlobalPowerLawSource P :=
-  ofGlobalPowerLaw taylorData.globalPowerLaw
-
-/-- The selected global power-law source supplies the kernel equality used by
-FPL curvature and final-selection routes. -/
-theorem kernel_eq_powerLaw (S : GlobalPowerLawSource P) :
-    P.Kernel = S.globalPowerLaw.powerLaw.modelKernel :=
-  S.globalPowerLaw.kernel_eq_powerLaw
-
-/-- The selected global power-law source supplies Hermitian symmetry of the
-model kernel. -/
-theorem kernel_hermitian (S : GlobalPowerLawSource P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  S.globalPowerLaw.kernel_hermitian z w
 
 end GlobalPowerLawSource
 
@@ -227,13 +152,13 @@ geometric realization carrying the logarithmic potential, and the curvature
 normalization selected by the theorem ladder. -/
 structure GlobalCH2IdentificationData (P : ReproductionProblem) where
   curvature : CurvatureNormalizationData P
-  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
+  hyperbolicData : HyperbolicBergmanClassData.{u, v} P
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
   geometry : ReproductionGeometry P
 
 /-- The local/global model has been identified globally as complex hyperbolic. -/
-abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type :=
-  GlobalCH2IdentificationData.{u, v} P
+abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type _ :=
+  GlobalCH2IdentificationData P
 
 /-- Data saying that the global complex-hyperbolic model has the canonical FPL
 normalization. -/
@@ -245,22 +170,22 @@ normalization, the local hyperbolic Bergman class, the global topology/domain
 inputs, and the geometric realization carrying the Kähler potential. -/
 def global_ch2_identification {P : ReproductionProblem}
     (curvature : CurvatureNormalized P)
-    (hyperbolicBergman : HyperbolicBergmanClass.{u, v} P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (geometry : ReproductionGeometry P) :
-    GloballyIdentifiedCH2.{u, v} P where
+    GloballyIdentifiedCH2 P where
   curvature := curvature
-  hyperbolicBergman := hyperbolicBergman
+  hyperbolicData := hyperbolicData
   globalTopology := globalTopology
   geometry := geometry
 
 /-- Rigidity fixes canonical complex hyperbolic geometry. -/
-abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type :=
-  CanonicalCH2NormalizationData.{u, v} P
+abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type _ :=
+  CanonicalCH2NormalizationData P
 
 namespace CanonicalCH2NormalizationData
 
-variable {P : ReproductionProblem} (C : CanonicalCH2NormalizationData.{u, v} P)
+variable {P : ReproductionProblem} (C : CanonicalCH2NormalizationData P)
 
 /-- The real dimension associated to the canonical complex-hyperbolic model. -/
 def realDimension : Nat :=
@@ -276,43 +201,19 @@ end CanonicalCH2NormalizationData
 /-- The global complex-hyperbolic identification carries the canonical
 normalization data. -/
 def canonical_ch2_normalization {P : ReproductionProblem}
-    (globalIdentification : GloballyIdentifiedCH2.{u, v} P) :
-    CanonicallyNormalizedCH2.{u, v} P where
+    (globalIdentification : GloballyIdentifiedCH2 P) :
+    CanonicallyNormalizedCH2 P where
   globalIdentification := globalIdentification
-
-/-- The package of theorem-ladder hypotheses consumed by the final selection
-composition. -/
-structure SelectionHypotheses (P : ReproductionProblem) : Prop where
-  nonProjectiveExact : NonProjectiveExact P
-  scalarOnly : ScalarOnlyObstruction.{u, v} P
-  hyperbolicBergman : HyperbolicBergmanClass.{u, v} P
 
 /-- Data-carrying version of the final FPL selection hypotheses.
 
-The proposition-level `SelectionHypotheses` is convenient for theorem
-statements, but it hides the selected hyperbolic Bergman package behind a
-`HyperbolicBergmanClass`.  This structure keeps the concrete BSO/SOR
-hyperbolic data available for final-ladder routes that need definitional
-access to the selected boundary model. -/
+This structure keeps the concrete BSO/SOR hyperbolic data available for
+final-ladder routes that need definitional access to the selected boundary
+model. -/
 structure SelectionHypothesesData (P : ReproductionProblem) where
   nonProjectiveExact : NonProjectiveExact P
   scalarOnly : ScalarOnlyObstruction.{u, v} P
   hyperbolicData : HyperbolicBergmanClassData.{u, v} P
-
-namespace SelectionHypothesesData
-
-variable {P : ReproductionProblem} (D : SelectionHypothesesData.{u, v} P)
-
-/-- Forget the concrete hyperbolic data to the proposition-level final
-selection hypotheses. -/
-theorem toSelectionHypotheses
-    (D : SelectionHypothesesData.{u, v} P) :
-    SelectionHypotheses.{u, v} P where
-  nonProjectiveExact := D.nonProjectiveExact
-  scalarOnly := D.scalarOnly
-  hyperbolicBergman := D.hyperbolicData.toHyperbolicBergmanClass
-
-end SelectionHypothesesData
 
 /-- Build data-carrying FPL selection hypotheses from a concrete hyperbolic
 Bergman package. -/

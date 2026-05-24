@@ -203,28 +203,6 @@ structure BalancedKernelNormalizedOverlapData (P : ReproductionProblem.{u}) wher
   denominator_comm :
     ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z
 
-namespace BalancedKernelNormalizedOverlapData
-
-variable {P : ReproductionProblem.{u}} (D : BalancedKernelNormalizedOverlapData P)
-
-/-- The balanced denominator is symmetric in its two point arguments. -/
-theorem denominator_comm' (z w : P.Point) :
-    D.overlap.denominator z w = D.overlap.denominator w z :=
-  D.denominator_comm z w
-
-end BalancedKernelNormalizedOverlapData
-
-/-- Constructor for balanced kernel-normalized overlap data from an existing
-denominator package and a symmetry proof. -/
-def balancedKernelNormalizedOverlapData
-    {P : ReproductionProblem.{u}}
-    (overlap : KernelNormalizedOverlapData P)
-    (denominator_comm :
-      ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z) :
-    BalancedKernelNormalizedOverlapData P where
-  overlap := overlap
-  denominator_comm := denominator_comm
-
 /-- Exact normalized coincidence data.
 
 The value `diagonalValue` is the normalized coincidence value.  The two fields
