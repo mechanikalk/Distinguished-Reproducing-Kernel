@@ -65,13 +65,6 @@ end ScalarOnlyObstruction
 def SingleNormalizationChannel (P : ReproductionProblem) : Prop :=
   ReproductionChannelUnique P
 
-/-- A concrete universal channel selection gives the FPL single-channel
-normalization proposition directly. -/
-theorem _root_.Drk.ChannelSelection.toSingleNormalizationChannel
-    {P : ReproductionProblem}
-    (S : ChannelSelection P) : SingleNormalizationChannel P :=
-  S.toReproductionChannelUnique
-
 /-- Admissibility forces the local hyperbolic Bergman class.  This now imports
 the local perturbative and boundary selection content from the companion papers. -/
 def HyperbolicBergmanClass (P : ReproductionProblem) : Prop :=
@@ -103,15 +96,6 @@ theorem toHyperbolicBergmanClass
     D.localScalarRigidity⟩
 
 end HyperbolicBergmanClassData
-
-/-- Build the FPL hyperbolic Bergman class from the two companion-paper outputs
-that own its content. -/
-theorem hyperbolic_bergman_class_of_companions {P : ReproductionProblem}
-    (hBoundary :
-      BoundaryScalarObstruction.BoundaryBergmanPowerLawClass.{u, v} P)
-    (hLocal : ScalarObstructionRigidity.LocalScalarObstructionRigidity P) :
-    HyperbolicBergmanClass.{u, v} P :=
-  ⟨hBoundary, hLocal⟩
 
 /-- Build the data-carrying FPL hyperbolic Bergman package from a concrete
 boundary-selected model and the SOR local-rigidity output. -/
@@ -210,38 +194,6 @@ structure CurvatureNormalizationData (P : ReproductionProblem) where
 /-- The normalization fixes the canonical curvature scale. -/
 abbrev CurvatureNormalized (P : ReproductionProblem) : Type :=
   CurvatureNormalizationData P
-
-namespace CurvatureNormalizationData
-
-variable {P : ReproductionProblem} (C : CurvatureNormalizationData P)
-
-/-- Curvature normalization includes the GBR-selected global Bergman power-law
-kernel. -/
-theorem kernel_eq_powerLaw :
-    P.Kernel = C.globalPowerLaw.powerLaw.modelKernel :=
-  C.globalPowerLaw.kernel_eq_powerLaw
-
-/-- Curvature normalization inherits Hermitian symmetry of the selected global
-power-law kernel. -/
-theorem kernel_hermitian (C : CurvatureNormalizationData P) (z w : P.Point) :
-    P.Kernel w z = star (P.Kernel z w) :=
-  GlobalBergmanRigidity.GlobalBergmanPowerLaw.kernel_hermitian
-    C.globalPowerLaw z w
-
-/-- Curvature normalization records the forced complex dimension. -/
-theorem complexDimension_forced : C.complexDimension = 2 :=
-  C.complexDimension_eq_two
-
-/-- Curvature normalization fixes the scale `2 / 3`. -/
-theorem curvatureScale_forced : C.curvatureScale = (2 : ℝ) / 3 :=
-  C.curvatureScale_eq
-
-/-- Curvature normalization fixes holomorphic sectional curvature `-1`. -/
-theorem holomorphicSectionalCurvature_forced :
-    C.holomorphicSectionalCurvature = -1 :=
-  C.holomorphicSectionalCurvature_eq_neg_one
-
-end CurvatureNormalizationData
 
 /-- Construct the canonical curvature normalization from the GBR global
 power-law package and the FPL dimension-forcing output. -/

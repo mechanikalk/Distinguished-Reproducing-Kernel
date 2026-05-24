@@ -4,8 +4,8 @@ import Drk.Papers.NoFreeParameters.IntrinsicRadial
 # Thermodynamics: FPL Exact CH2 Profile References
 
 Direct references to the exact `CH^2` profile results already proved in the
-FPL paper.  This module intentionally avoids re-creating a thermodynamics-local
-profile data interface.
+FPL paper.  The companion closed-form data is the source object; the FPL layer
+computes contrast and diagonal intrinsic-radius forms from it directly.
 -/
 
 namespace Drk
@@ -15,10 +15,11 @@ namespace FPL
 
 universe u v
 
-/-- Direct alias for the FPL closed-form Euclidean intrinsic-radial package. -/
-abbrev ClosedFormEuclideanIntrinsicRadialData
+/-- Direct alias for the companion closed-form Euclidean Bergman power-law data
+used by the FPL intrinsic-radial profile constructors. -/
+abbrev ClosedFormEuclideanProfileData
     (P : ReproductionProblem) : Type _ :=
-  NoFreeParameters.ClosedFormEuclideanIntrinsicRadialData P
+  BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
 
 end FPL
 

@@ -173,28 +173,12 @@ theorem stateClosure_inputState_eq_output :
     S.stateClosure S.inputState = (S.maintainedKernel, S.closedState) :=
   S.stateClosure_inputState_eq
 
-/-- In paper notation, `T_K(Σ) = (K, Σ')`. -/
-theorem stateClosure_inputState_eq_kernel_closedState :
-    S.stateClosure S.inputState = (P.Kernel, S.closedState) := by
-  rw [S.stateClosure_inputState_eq, S.maintainedKernel_eq]
-
 /-- The full exact-closure output, in the paper notation `(K, Σ')`.
 
 The first component is the maintained kernel component and the second component
 is the richer closed state. -/
 def closureOutput : (P.Point -> P.Point -> Complex) × Set S.State :=
   S.stateClosure S.inputState
-
-/-- The first component of the exact-closure output is the original kernel. -/
-theorem closureOutput_kernelComponent :
-    S.closureOutput.1 = P.Kernel := by
-  rw [closureOutput, S.stateClosure_inputState_eq]
-  exact S.maintainedKernel_eq
-
-/-- The second component of the exact-closure output is the closed state `Σ'`. -/
-theorem closureOutput_closedState :
-    S.closureOutput.2 = S.closedState := by
-  rw [closureOutput, S.stateClosure_inputState_eq]
 
 /-- Exact closure has paper-facing output `(K, Σ')`, while `K` remains only the
 first component. -/
@@ -239,32 +223,6 @@ theorem kernelSubstate_ssubset_closedState :
       hsubset S.extra_mem_closedState
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx
-
-/-- The maintained kernel does not exhaust the exact closed state. -/
-theorem kernelSubstate_ne_closedState :
-    S.kernelSubstate ≠ S.closedState := by
-  intro hEq
-  have hreverse : S.closedState ⊆ S.kernelSubstate := by
-    intro x hx
-    rw [← hEq] at hx
-    exact hx
-  exact S.kernelSubstate_ssubset_closedState.2 hreverse
-
-/-- A concrete witness that `Σ'` has content beyond the maintained kernel. -/
-theorem has_extra_state :
-    ∃ x : S.State, x ∈ S.closedState ∧ x ∉ S.kernelSubstate :=
-  ⟨S.extraState, S.extra_mem_closedState, by
-    intro hx
-    rw [kernelSubstate, Set.mem_singleton_iff] at hx
-    exact S.extra_ne_kernelPart hx⟩
-
-/-- The extra closed-state representative is not in the maintained-kernel
-singleton substate. -/
-theorem extraState_not_mem_kernelSubstate :
-    S.extraState ∉ S.kernelSubstate := by
-  intro hx
-  rw [kernelSubstate, Set.mem_singleton_iff] at hx
-  exact S.extra_ne_kernelPart hx
 
 /-- The maintained-kernel representative and the extra closed-state
 representative are distinct. -/

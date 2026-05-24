@@ -37,7 +37,7 @@ Current declarations include:
 - `Thermodynamics.MeasureAdmissibleEvolutionKernel.measureTotalMass_evolveDensity_eq`
 - `Thermodynamics.MassPreservationData`
 - `Thermodynamics.EntropyMonotonicityData`
-- `Thermodynamics.FPL.ClosedFormEuclideanIntrinsicRadialData`
+- `Thermodynamics.FPL.ClosedFormEuclideanProfileData`
 - `Thermodynamics.ExactNormalizedMeasureData`
 - `Thermodynamics.ExactNormalizedMeasureData.shellGrowth_eq_betaSat`
 - `Thermodynamics.ExactSaturationData`
@@ -61,7 +61,7 @@ Shared upstream FPL selection inputs remain in:
 
 - `Drk.Papers.NoFreeParameters`
 - `Drk.Papers.Common`
-- `NoFreeParameters.CurvatureNormalizationData.complexDimension_forced`
+- `NoFreeParameters.CurvatureNormalizationData.complexDimension_eq_two`
 - `ReproductionGeometry.potential_eq_log_kernel_diagonal`
 - `GlobalBergmanRigidity.GlobalCH2TopologyData.normalizedBallMap_bijective`
 - `ChannelSelection.selectedChannel_exact`

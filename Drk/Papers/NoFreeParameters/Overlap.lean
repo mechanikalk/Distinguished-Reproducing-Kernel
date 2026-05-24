@@ -69,23 +69,6 @@ variable {P : ReproductionProblem.{u}} (D : PhaseContrastOverlapData P)
 def normalizedOverlap : P.Point -> P.Point -> Complex :=
   D.holomorphicOverlap.normalizedOverlap
 
-/-- The stored holomorphic-overlap object has the same normalized-overlap
-function exposed by the phase/contrast package. -/
-theorem holomorphicOverlap_normalizedOverlap :
-    D.holomorphicOverlap.normalizedOverlap = D.normalizedOverlap :=
-  rfl
-
-/-- The holomorphicity predicate exposed by the stored normalized-overlap
-certificate. -/
-def Holomorphic : Prop :=
-  D.holomorphicOverlap.IsHolomorphic
-
-/-- Extract a concrete holomorphicity certificate for the underlying
-normalized overlap. -/
-noncomputable def holomorphicCertificateData (h : D.Holomorphic) :
-    D.holomorphicOverlap.holomorphicCertificate :=
-  D.holomorphicOverlap.holomorphicCertificateData h
-
 /-- Phase/contrast compatibility for the normalized overlap. -/
 def PhaseContrastCompatible : Prop :=
   ∀ z w : P.Point,
@@ -95,29 +78,6 @@ def PhaseContrastCompatible : Prop :=
 theorem normalizedOverlap_eq_phaseContrast (z w : P.Point) :
     D.normalizedOverlap z w = D.phase z w * D.contrastProfile (D.contrast z w) :=
   D.phase_contrast_eq z w
-
-/-- FPL 2.1: holomorphic normalized-overlap data supplies phase/contrast
-compatibility. -/
-theorem holomorphicity_phase_contrast_compatibility
-    (_h : D.Holomorphic) :
-    D.PhaseContrastCompatible :=
-  D.phase_contrast_eq
-
-/-- The stored holomorphy certificate and phase/contrast decomposition supply
-compatibility without reopening the holomorphicity wrapper. -/
-theorem stored_phase_contrast_compatibility :
-    D.PhaseContrastCompatible :=
-  D.holomorphicity_phase_contrast_compatibility D.holomorphicOverlap.holomorphic
-
-/-- The stored holomorphy proof is available to downstream overlap arguments. -/
-theorem holomorphic : D.Holomorphic :=
-  D.holomorphicOverlap.holomorphic
-
-/-- The stored holomorphy certificate is available to downstream overlap
-arguments as concrete data. -/
-def storedHolomorphicCertificate :
-    D.holomorphicOverlap.holomorphicCertificate :=
-  D.holomorphicOverlap.storedHolomorphicCertificate
 
 end PhaseContrastOverlapData
 
@@ -142,11 +102,6 @@ variable {P : ReproductionProblem.{u}} (D : KernelNormalizedOverlapData P)
 /-- The normalized overlap determined by the denominator package. -/
 noncomputable def normalizedOverlap : P.Point -> P.Point -> Complex :=
   fun z w => P.Kernel z w / D.denominator z w
-
-/-- Pointwise kernel-over-denominator formula for the normalized overlap. -/
-theorem normalizedOverlap_eq_kernel_div_denominator (z w : P.Point) :
-    D.normalizedOverlap z w = P.Kernel z w / D.denominator z w :=
-  rfl
 
 /-- The denominator is nonzero on the diagonal. -/
 theorem denominator_diag_ne_zero (z : P.Point) :
@@ -201,7 +156,7 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_center_left
     (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
     (w : P.Point) :
     (ofClosedFormEuclideanBall D).normalizedOverlap D.center w = 1 := by
-  rw [KernelNormalizedOverlapData.normalizedOverlap_eq_kernel_div_denominator]
+  unfold KernelNormalizedOverlapData.normalizedOverlap
   change P.Kernel D.center w / P.Kernel D.center D.center = 1
   rw [D.kernel_center_left w, D.kernel_center_center]
   norm_num
@@ -234,34 +189,6 @@ theorem ofClosedFormEuclideanBall_exact_coincidence_subsingleton
     ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
       D exact_coincidence w
   exact hz.symm.trans hw
-
-/-- Use a kernel-normalized overlap as holomorphic normalized-overlap data once
-the analytic layer supplies a concrete holomorphy certificate. -/
-noncomputable def toHolomorphicNormalizedOverlapData
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate) :
-    HolomorphicNormalizedOverlapData P where
-  normalizedOverlap := D.normalizedOverlap
-  holomorphicCertificate := holomorphicCertificate
-  certificate := certificate
-
-/-- Use a kernel-normalized overlap as phase/contrast overlap data once the
-analytic layer supplies holomorphy and phase/contrast certificates. -/
-noncomputable def toPhaseContrastOverlapData
-    (holomorphicCertificate : Type u) (certificate : holomorphicCertificate)
-    (phase : P.Point -> P.Point -> Complex)
-    (contrast : P.Point -> P.Point -> ℝ)
-    (contrastProfile : ℝ -> Complex)
-    (phase_contrast_eq :
-      ∀ z w : P.Point,
-        D.normalizedOverlap z w =
-          phase z w * contrastProfile (contrast z w)) :
-    PhaseContrastOverlapData P where
-  holomorphicOverlap :=
-    D.toHolomorphicNormalizedOverlapData holomorphicCertificate certificate
-  phase := phase
-  contrast := contrast
-  contrastProfile := contrastProfile
-  phase_contrast_eq := phase_contrast_eq
 
 end KernelNormalizedOverlapData
 

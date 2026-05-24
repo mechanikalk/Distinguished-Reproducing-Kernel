@@ -136,21 +136,6 @@ def toUnifiedExactNormalizationData
     UnifiedExactNormalizationData.{u, v} P :=
   unified_exact_normalization_data D.nonProjectiveExact D.scalarOnly selection
 
-@[simp]
-theorem toUnifiedExactNormalizationData_selection
-    (D : SelectionHypothesesData.{u, v} P)
-    (selection : ChannelSelection P) :
-    (D.toUnifiedExactNormalizationData selection).selection = selection :=
-  rfl
-
-/-- Data-carrying selection hypotheses plus a channel selection produce unified
-exact normalization as a proposition. -/
-theorem toUnifiedExactNormalization
-    (D : SelectionHypothesesData.{u, v} P)
-    (selection : ChannelSelection P) :
-    UnifiedExactNormalization.{u, v} P :=
-  ⟨D.toUnifiedExactNormalizationData selection⟩
-
 end SelectionHypothesesData
 
 end NoFreeParameters

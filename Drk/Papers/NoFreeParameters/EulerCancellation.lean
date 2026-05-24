@@ -76,7 +76,7 @@ theorem euler_cancellation_from_phaseContrastCompatible
 theorem euler_cancellation :
     D.VanishesOnRealizedBranch :=
   D.euler_cancellation_from_phaseContrastCompatible
-    D.overlap.stored_phase_contrast_compatibility
+    D.overlap.phase_contrast_eq
 
 /-- Pointwise form of FPL 2.5 on the realized branch. -/
 theorem eulerDefect_eq_zero

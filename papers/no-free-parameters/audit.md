@@ -76,11 +76,9 @@ Lean evidence:
 
 - `ExactClosedState`
 - `exactClosedState`
-- `ExactClosedState.stateClosure_inputState_eq_kernel_closedState`
 - `ExactClosedState.closureOutput_eq_kernel_closedState`
 - `ExactClosedState.kernelSubstate_ssubset_closedState`
 - `ExactFixedPoint.data`
-- `ExactClosedState.closureOutput_eq_kernel_closedState_and_kernelSubstate_ssubset`
 - `NonProjectiveExact.exactFixedPoint`
 - `NonProjectiveExact.not_projectivelyClosed`
 
@@ -164,17 +162,17 @@ Current PDF issue:
 
 Lean-aligned revision:
 
-- State that FPL Section 5 consumes a `ContactResidueData` bridge whose fields
-  are the scalar boundary-layer asymptotic and the standard contact-volume
-  normalization data from the boundary companion paper.
+- State that FPL Section 5 consumes the companion-owned
+  `BoundaryLayerContactResidueData` bridge whose fields are the scalar
+  boundary-layer asymptotic and the standard contact-volume normalization data
+  from the boundary companion paper.
 
 Lean evidence:
 
-- `ContactResidueData`
 - `BoundaryScalarObstruction.StandardContactVolumeData`
 - `BoundaryScalarObstruction.BoundaryLayerContactResidueData`
-- `ContactResidueData.boundary_contact_integral_identity`
-- `ContactResidueData.contactVolume_isStandard`
+- `boundary_contact_integral_identity`
+- `residue_as_boundary_contact_volume`
 
 ### Section 6: Intrinsic Radial Form
 
@@ -289,7 +287,7 @@ Lean evidence:
 - `GlobalBergmanRigidity.GlobalCH2TopologyData`
 - `GlobalCH2IdentificationData`
 - `CanonicalCH2NormalizationData`
-- `SelectionFromLadderData.globalIdentification`
+- `SelectionFromLadderData.canonical`
 
 ### Section 13: Final Theorem
 
@@ -310,9 +308,8 @@ Lean evidence:
 - `SelectionFromLadderData`
 - `CanonicalCH2NormalizationData`
 - `canonicalCH2NormalizationData`
-- `selection_from_ladder`
-- `selection_from_closed_form_euclidean_ball`
-- `selection_from_global_boundary_scalar_rigidity`
+- `selection_from_ladder_data_of_hypothesesData`
+- `selection_from_sources_data_of_hypothesesData`
 
 ## Boundary Scalar-Obstruction Rigidity Companion
 

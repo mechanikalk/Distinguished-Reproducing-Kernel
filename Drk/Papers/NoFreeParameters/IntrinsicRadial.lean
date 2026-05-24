@@ -326,38 +326,6 @@ theorem closedFormEuclideanBall_kernel_diag_eq_intrinsicRadiusProfile
     BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
       D.dimension D.exponent (D.identify z)
 
-/-- A data-carrying Section 6 package for the closed-form Euclidean route.
-
-The companion closed-form data is the source of truth; the off-diagonal
-Hermitian-contrast form and diagonal intrinsic-radius form are computed from it
-when needed. -/
-structure ClosedFormEuclideanIntrinsicRadialData (P : ReproductionProblem) where
-  closedForm :
-    BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P
-
-namespace ClosedFormEuclideanIntrinsicRadialData
-
-variable {P : ReproductionProblem}
-variable (D : ClosedFormEuclideanIntrinsicRadialData P)
-
-/-- The computed off-diagonal Hermitian-contrast realization. -/
-noncomputable def complexForm : ComplexIntrinsicRadialForm P :=
-  complexIntrinsicRadialForm_of_closedFormEuclideanBall D.closedForm
-
-/-- The computed diagonal intrinsic-radius realization. -/
-noncomputable def diagonalForm : DiagonalIntrinsicRadialForm P :=
-  diagonalIntrinsicRadialForm_of_closedFormEuclideanBall D.closedForm
-
-end ClosedFormEuclideanIntrinsicRadialData
-
-/-- Build the Section 6 closed-form Euclidean intrinsic-radial package from the
-companion closed-form Bergman power-law data. -/
-noncomputable def closedFormEuclideanIntrinsicRadialData
-    {P : ReproductionProblem}
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P) :
-    ClosedFormEuclideanIntrinsicRadialData P where
-  closedForm := D
-
 /-- Intrinsic radial divergence data.
 
 The scalar asymptotic is supplied by the Section 4 scalar-obstruction layer.

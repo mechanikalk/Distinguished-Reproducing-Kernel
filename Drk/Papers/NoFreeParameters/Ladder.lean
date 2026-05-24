@@ -114,36 +114,6 @@ variable {P : ReproductionProblem} (D : SelectionFromLadderData.{u, v} P)
 
 include D
 
-/-- The unified normalization proposition represented by the stored data. -/
-theorem unifiedExactNormalization :
-    UnifiedExactNormalization.{u, v} P := by
-  exact ⟨D.unified⟩
-
-/-- The selected single-channel normalization read from the unified data. -/
-theorem singleChannel : SingleNormalizationChannel P :=
-  reproduction_channel_uniqueness
-    D.unified.selection.toReproductionChannelUnique
-
-/-- The Section 8 exterior-absorption data carried by the ladder source. -/
-def exteriorAbsorptionData : ExteriorAbsorptionData P :=
-  D.ladder.exteriorAbsorption
-
-/-- The reproduction geometry selected by the exterior-absorption source. -/
-def geometry : ReproductionGeometry P :=
-  D.exteriorAbsorptionData.form.geometry
-
-/-- The single-channel exterior-absorption proposition computed from the data. -/
-def exteriorAbsorption : SingleChannelExteriorAbsorption :=
-  D.exteriorAbsorptionData.toSingleChannelExteriorAbsorption
-
-/-- The global `CH²` identification underlying the canonical output. -/
-def globalIdentification : GloballyIdentifiedCH2.{u, v} P :=
-  D.canonical.globalIdentification
-
-/-- The curvature normalization underlying the canonical output. -/
-def curvature : CurvatureNormalized P :=
-  D.globalIdentification.curvature
-
 /-- The ladder output rejects intrinsic-radial divergence, since such a
 divergence produces the forbidden residual scalar closure. -/
 theorem rejectsIntrinsicRadialDivergence
@@ -155,32 +125,6 @@ theorem closure_kernel_component_eq :
     P.Closure P.Kernel = P.Kernel :=
   ExactFixedPoint.closure_kernel_component_eq
     D.unified.nonProjectiveExact.exactFixedPoint
-
-/-- The canonical model produced by the ladder has four real dimensions. -/
-theorem canonicalRealDimension_eq_four :
-    D.canonical.realDimension = 4 :=
-  D.canonical.realDimension_eq_four
-
-/-- The retained full Section 8 exterior absorption data also forces complex
-dimension two. -/
-theorem exteriorAbsorptionDataDimension_eq_two :
-    D.exteriorAbsorptionData.form.complexDimension = 2 :=
-  D.exteriorAbsorptionData.complexDimension_eq_two
-
-/-- The stored curvature normalization also has complex dimension two. -/
-theorem curvatureComplexDimension_eq_two :
-    D.curvature.complexDimension = 2 :=
-  D.curvature.complexDimension_forced
-
-/-- The ladder output fixes the curvature scale. -/
-theorem curvatureScale_forced :
-    D.curvature.curvatureScale = (2 : ℝ) / 3 :=
-  D.curvature.curvatureScale_forced
-
-/-- The ladder output fixes holomorphic sectional curvature `-1`. -/
-theorem holomorphicSectionalCurvature_forced :
-    D.curvature.holomorphicSectionalCurvature = -1 :=
-  D.curvature.holomorphicSectionalCurvature_forced
 
 end SelectionFromLadderData
 
@@ -207,25 +151,6 @@ noncomputable def selection_from_ladder_data_core
       hyperbolicBergman := hHyperbolic
       canonical := canonical_ch2_normalization hGlobal }
 
-/-- The paper-facing final theorem, projected from the structured ladder output. -/
-noncomputable def selection_from_ladder
-    (L : PaperLadder P) (h : SelectionHypotheses.{u, v} P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_core L
-    (unified_exact_normalization_data h.nonProjectiveExact h.scalarOnly
-      L.channelSelection)
-    h.hyperbolicBergman).canonical
-
-/-- Paper-facing canonical normalization from reusable source records. -/
-noncomputable def selection_from_sources
-    (exteriorSource : ExteriorAbsorptionSource P)
-    (globalSource : GlobalPowerLawSource P)
-    (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
-    (h : SelectionHypotheses.{u, v} P) :
-    CanonicallyNormalizedCH2 P :=
-  selection_from_ladder
-    (paper_ladder_of_sources exteriorSource globalSource globalTopology) h
-
 /-- Data-preserving final-selection route from concrete selection-hypothesis
 data. -/
 noncomputable def selection_from_ladder_data_of_hypothesesData
@@ -234,13 +159,6 @@ noncomputable def selection_from_ladder_data_of_hypothesesData
   selection_from_ladder_data_core L
     (h.toUnifiedExactNormalizationData L.channelSelection)
     h.hyperbolicData.toHyperbolicBergmanClass
-
-/-- Paper-facing canonical `CH²` normalization from concrete
-selection-hypothesis data. -/
-noncomputable def selection_from_ladder_of_hypothesesData
-    (L : PaperLadder P) (h : SelectionHypothesesData.{u, v} P) :
-    CanonicallyNormalizedCH2 P :=
-  (selection_from_ladder_data_of_hypothesesData L h).canonical
 
 /-- Library-style final selection from reusable source records and concrete
 selection-hypothesis data. -/
