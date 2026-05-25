@@ -192,17 +192,6 @@ theorem ofClosedFormEuclideanBall_exact_coincidence_subsingleton
 
 end KernelNormalizedOverlapData
 
-/-- A kernel-normalized overlap whose denominator is symmetric in the two
-points.
-
-This is the correct formal home for the paper's balanced normalized overlap
-(`K(z,w)` divided by a two-sided diagonal normalization). It avoids using the
-left-diagonal closed-form constructor, whose center row is identically one. -/
-structure BalancedKernelNormalizedOverlapData (P : ReproductionProblem.{u}) where
-  overlap : KernelNormalizedOverlapData P
-  denominator_comm :
-    ∀ z w : P.Point, overlap.denominator z w = overlap.denominator w z
-
 /-- Exact normalized coincidence data.
 
 The value `diagonalValue` is the normalized coincidence value.  The two fields
@@ -265,19 +254,6 @@ noncomputable def ofKernelNormalizedOverlap
   normalizedOverlap := overlap.normalizedOverlap
   diagonalValue := 1
   diagonal_value := overlap.normalizedOverlap_diag_eq_one
-  exact_coincidence := exact_coincidence
-
-/-- Balanced normalized overlap data gives exact normalized coincidence once the
-analytic equality case is supplied. -/
-noncomputable def ofBalancedOverlap
-    (balancedOverlap : BalancedKernelNormalizedOverlapData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        balancedOverlap.overlap.normalizedOverlap z w = 1 -> z = w) :
-    ExactNormalizedCoincidenceData P where
-  normalizedOverlap := balancedOverlap.overlap.normalizedOverlap
-  diagonalValue := 1
-  diagonal_value := balancedOverlap.overlap.normalizedOverlap_diag_eq_one
   exact_coincidence := exact_coincidence
 
 end ExactNormalizedCoincidenceData

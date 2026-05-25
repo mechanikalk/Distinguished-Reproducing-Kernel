@@ -94,19 +94,15 @@ Lean-aligned revision:
 - State two layers separately:
   the diagonal normalization value is automatic, but exact off-diagonal
   exclusion requires an exact-coincidence hypothesis.
-- For the closed-form Euclidean ball route, use the balanced denominator
-  package when the intended overlap is two-sided. The left-normalized
-  center-row guardrail should be mentioned only as a warning, not as the proof
-  of diagonal coincidence.
+- For the closed-form Euclidean ball route, keep any two-sided denominator
+  symmetry as analytic input to `KernelNormalizedOverlapData`. The
+  left-normalized center-row guardrail should be mentioned only as a warning,
+  not as the proof of diagonal coincidence.
 
 Lean evidence:
 
 - `KernelNormalizedOverlapData`
-- `BalancedKernelNormalizedOverlapData`
-- `KernelNormalizedCoincidenceData`
-- `BalancedKernelNormalizedCoincidenceData`
-- `ClosedFormEuclideanBalancedNormalizedCoincidenceData`
-- `BalancedKernelNormalizedCoincidenceData.toExactNormalizedCoincidenceData`
+- `ExactNormalizedCoincidenceData.ofKernelNormalizedOverlap`
 - `ExactNormalizedCoincidenceData.normalized_coincidence_iff_diagonal`
 - `ExactNormalizedCoincidenceData.offDiagonal_ne_diagonalValue`
 
@@ -192,7 +188,6 @@ Lean evidence:
 - `euclideanBergmanPowerLawComplexContrastBallForm`
 - `DiagonalRadialBallKernelForm`
 - `euclideanBergmanPowerLawDiagonalRadialBallForm`
-- `IntrinsicRadialForm`
 - `ComplexIntrinsicRadialForm`
 - `DiagonalIntrinsicRadialForm`
 
@@ -238,7 +233,7 @@ Lean evidence:
 - `SectionAbsorptionForm`
 - `RankOneExteriorData`
 - `ExteriorAbsorptionData`
-- `ExteriorAbsorptionSource`
+- `PaperLadder`
 - `SingleChannelExteriorAbsorption`
 - `dimension_forcing`
 - `nat_eq_two_of_sub_one_eq_one`
@@ -309,7 +304,6 @@ Lean evidence:
 - `CanonicalCH2NormalizationData`
 - `canonicalCH2NormalizationData`
 - `selection_from_ladder_data_of_hypothesesData`
-- `selection_from_sources_data_of_hypothesesData`
 
 ## Boundary Scalar-Obstruction Rigidity Companion
 

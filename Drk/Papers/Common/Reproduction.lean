@@ -155,24 +155,6 @@ namespace ExactClosedState
 
 variable {P : ReproductionProblem} (S : ExactClosedState P)
 
-/-- The exact closed state preserves the original kernel as its maintained
-kernel component. -/
-theorem preserved_kernel_eq : S.maintainedKernel = P.Kernel :=
-  S.maintainedKernel_eq
-
-/-- The kernel component of the closure output is the maintained kernel. -/
-theorem closure_component_eq : P.Closure P.Kernel = S.maintainedKernel :=
-  S.closure_preserves_kernel_component
-
-/-- The paper-facing exact state-transform value at the input state `Σ`.
-
-This is the formal `T_K(Σ)` side of the primitive law.  The separate field
-`P.Closure` still tracks only the maintained-kernel component used in scalar
-closure arguments. -/
-theorem stateClosure_inputState_eq_output :
-    S.stateClosure S.inputState = (S.maintainedKernel, S.closedState) :=
-  S.stateClosure_inputState_eq
-
 /-- The full exact-closure output, in the paper notation `(K, Σ')`.
 
 The first component is the maintained kernel component and the second component
@@ -189,21 +171,6 @@ theorem closureOutput_eq_kernel_closedState :
 /-- The singleton substate represented by the maintained kernel. -/
 def kernelSubstate : Set S.State :=
   {S.kernelPart}
-
-/-- The maintained-kernel representative belongs to the maintained-kernel
-singleton substate. -/
-@[simp]
-theorem kernelPart_mem_kernelSubstate :
-    S.kernelPart ∈ S.kernelSubstate := by
-  rw [kernelSubstate, Set.mem_singleton_iff]
-
-/-- The original kernel is contained in the closed state `Σ'`. -/
-theorem kernel_mem : S.kernelPart ∈ S.closedState :=
-  S.kernel_mem_closedState
-
-/-- The input state `Σ` already contains the maintained-kernel part. -/
-theorem kernel_mem_input : S.kernelPart ∈ S.inputState :=
-  S.kernel_mem_inputState
 
 /-- The kernel singleton is contained in the closed state `Σ'`. -/
 theorem kernelSubstate_subset_closedState :
@@ -223,11 +190,6 @@ theorem kernelSubstate_ssubset_closedState :
       hsubset S.extra_mem_closedState
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx
-
-/-- The maintained-kernel representative and the extra closed-state
-representative are distinct. -/
-theorem kernelPart_ne_extraState : S.kernelPart ≠ S.extraState :=
-  S.extra_ne_kernelPart.symm
 
 end ExactClosedState
 

@@ -38,34 +38,11 @@ theorem intrinsicRadius_lt_one
     intrinsicRadius n z < 1 :=
   z.property
 
-/-- A kernel on the ball is in contrast-ball form when it factors through a
-single intrinsic contrast coordinate. -/
-structure ContrastBallKernelForm (n : Nat) where
-  kernel :
-    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
-  contrast :
-    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> ℝ
-  profile : ℝ -> Complex
-  kernel_eq_profile :
-    ∀ z w, kernel z w = profile (contrast z w)
-
-namespace ContrastBallKernelForm
-
-variable {n : Nat} (F : ContrastBallKernelForm n)
-
-@[simp]
-theorem apply_eq_profile (z w : ComplexEuclideanOpenUnitBall n) :
-    F.kernel z w = F.profile (F.contrast z w) :=
-  F.kernel_eq_profile z w
-
-end ContrastBallKernelForm
-
 /-- A complex-valued contrast-ball form.
 
 The paper's closed-form Bergman kernel is naturally a function of the Hermitian
-contrast `⟪z,w⟫`, not only of a real radial coordinate.  This structure records
-that off-diagonal form while leaving the older real-valued `ContrastBallKernelForm`
-available for purely radial/diagonal arguments. -/
+contrast `⟪z,w⟫`.  This structure records that off-diagonal form, while the
+diagonal radial package below records the intrinsic-radius specialization. -/
 structure ComplexContrastBallKernelForm (n : Nat) where
   kernel :
     ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
@@ -205,26 +182,6 @@ structure BallKernelRealization (P : ReproductionProblem)
   kernel_eq_ball :
     ∀ z w, P.Kernel z w = kernel ballForm (identify z) (identify w)
 
-/-- The intrinsic radial realization of an abstract reproduction problem on a
-Euclidean complex ball. -/
-abbrev IntrinsicRadialForm (P : ReproductionProblem) :=
-  BallKernelRealization P ContrastBallKernelForm
-    (fun {n} (F : ContrastBallKernelForm n)
-      (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
-
-namespace IntrinsicRadialForm
-
-variable {P : ReproductionProblem} (F : IntrinsicRadialForm P)
-
-/-- Evaluate the abstract kernel through the contrast-ball profile. -/
-theorem kernel_eq_profile (z w : P.Point) :
-    P.Kernel z w =
-      F.ballForm.profile (F.ballForm.contrast (F.identify z) (F.identify w)) := by
-  rw [F.kernel_eq_ball]
-  exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify w)
-
-end IntrinsicRadialForm
-
 /-- The complex Hermitian-contrast realization of an abstract reproduction
 problem on a Euclidean complex ball. -/
 abbrev ComplexIntrinsicRadialForm (P : ReproductionProblem) :=
@@ -305,7 +262,7 @@ equality with scalar `1 + boundaryResidue`; since the residue is nonzero, this
 scalar is nontrivial.
 -/
 structure IntrinsicRadialDivergence (P : ReproductionProblem) (l : Filter ι) where
-  form : IntrinsicRadialForm P
+  form : DiagonalIntrinsicRadialForm P
   scalarObstruction : ScalarObstructionIntegralData P l
   residualClosure_eq :
     P.Closure P.Kernel =

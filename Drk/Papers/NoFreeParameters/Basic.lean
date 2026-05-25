@@ -81,25 +81,6 @@ def hyperbolic_bergman_class_data_of_companions {P : ReproductionProblem}
   boundaryPowerLawModel := boundaryModel
   localScalarRigidity := hLocal
 
-/-- Source data for the global Bergman power-law side of FPL.
-
-Closed-form, radial-weight, and Taylor-path routes all reduce to this common
-object before curvature normalization or final selection is applied. -/
-structure GlobalPowerLawSource (P : ReproductionProblem) where
-  globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P
-
-namespace GlobalPowerLawSource
-
-variable {P : ReproductionProblem}
-
-/-- Package an already-constructed global Bergman power law as a source. -/
-def ofGlobalPowerLaw
-    (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P) :
-    GlobalPowerLawSource P where
-  globalPowerLaw := globalPowerLaw
-
-end GlobalPowerLawSource
-
 /-- Data saying that the FPL curvature-forcing layer has selected the canonical
 complex-hyperbolic curvature normalization.
 
@@ -133,16 +114,6 @@ noncomputable def curvature_normalization_of_global_powerLaw {P : ReproductionPr
   curvatureScale_eq := rfl
   holomorphicSectionalCurvature := -1
   holomorphicSectionalCurvature_eq_neg_one := rfl
-
-/-- Construct the canonical curvature normalization from any global power-law
-source and the FPL dimension-forcing output. -/
-noncomputable def curvature_normalization_of_globalPowerLawSource
-    {P : ReproductionProblem}
-    (source : GlobalPowerLawSource P)
-    (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
-    CurvatureNormalized P :=
-  curvature_normalization_of_global_powerLaw source.globalPowerLaw
-    complexDimension dimension_eq_two
 
 /-- Data for the global complex-hyperbolic identification stage.
 

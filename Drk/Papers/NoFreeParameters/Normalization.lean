@@ -84,24 +84,6 @@ structure UnifiedExactNormalizationData (P : ReproductionProblem) where
   scalarOnly : ScalarOnlyObstruction.{u, v} P
   selection : ChannelSelection P
 
-/-- Theorem 8.1 output: exact normalization has been unified into a single
-universal reproduction channel. -/
-def UnifiedExactNormalization (P : ReproductionProblem) : Prop :=
-  Nonempty (UnifiedExactNormalizationData.{u, v} P)
-
-namespace UnifiedExactNormalizationData
-
-variable {P : ReproductionProblem}
-
-/-- Concrete unified-normalization data supplies the paper-facing theorem 8.1
-package. -/
-theorem toUnifiedExactNormalization
-    (D : UnifiedExactNormalizationData.{u, v} P) :
-    UnifiedExactNormalization.{u, v} P :=
-  ⟨D⟩
-
-end UnifiedExactNormalizationData
-
 /-- Data-carrying constructor for Theorem 8.1.
 
 Once the scalar analysis has produced a universal channel selection, the exact
@@ -115,15 +97,6 @@ def unified_exact_normalization_data
   nonProjectiveExact := hExact
   scalarOnly := hScalar
   selection := hSelection
-
-/-- Theorem 8.1, proposition-facing form. -/
-theorem unified_exact_normalization
-    (hExact : NonProjectiveExact P)
-    (hScalar : ScalarOnlyObstruction.{u, v} P)
-    (hSelection : ChannelSelection P) :
-    UnifiedExactNormalization.{u, v} P :=
-  (unified_exact_normalization_data hExact hScalar
-    hSelection).toUnifiedExactNormalization
 
 namespace SelectionHypothesesData
 
