@@ -147,15 +147,6 @@ namespace ExactNormalizedCoincidenceData
 
 variable {P : ReproductionProblem.{u}} (D : ExactNormalizedCoincidenceData P)
 
-/-- The normalized coincidence locus is diagonal. -/
-def IsDiagonalCoincidence : Prop :=
-  ∀ z w : P.Point, D.normalizedOverlap z w = D.diagonalValue -> z = w
-
-/-- FPL 2.3: exact normalized coincidence is diagonal. -/
-theorem exact_normalized_coincidence_is_diagonal :
-    D.IsDiagonalCoincidence :=
-  D.exact_coincidence
-
 /-- Diagonal pairs realize the normalized coincidence value. -/
 theorem diagonal_coincidence (z : P.Point) :
     D.normalizedOverlap z z = D.diagonalValue :=

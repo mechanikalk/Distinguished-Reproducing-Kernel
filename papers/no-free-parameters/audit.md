@@ -122,7 +122,7 @@ Lean-aligned revision:
 Lean evidence:
 
 - `PhaseContrastOverlapData`
-- `KernelPhaseContrastOverlapData`
+- `EulerCancellationData.euler_cancellation`
 - `EulerCancellationData`
 - `euler_cancellation_from_kernel_phase_contrast`
 
@@ -185,6 +185,7 @@ Lean-aligned revision:
 Lean evidence:
 
 - `ComplexContrastBallKernelForm`
+- `BallProfileForm`
 - `euclideanBergmanPowerLawComplexContrastBallForm`
 - `DiagonalRadialBallKernelForm`
 - `euclideanBergmanPowerLawDiagonalRadialBallForm`

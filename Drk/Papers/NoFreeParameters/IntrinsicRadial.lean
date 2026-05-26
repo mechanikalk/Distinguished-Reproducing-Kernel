@@ -38,30 +38,24 @@ theorem intrinsicRadius_lt_one
     intrinsicRadius n z < 1 :=
   z.property
 
-/-- A complex-valued contrast-ball form.
+/-- A ball kernel profile on a selected coordinate.
 
-The paper's closed-form Bergman kernel is naturally a function of the Hermitian
-contrast `⟪z,w⟫`.  This structure records that off-diagonal form, while the
-diagonal radial package below records the intrinsic-radius specialization. -/
-structure ComplexContrastBallKernelForm (n : Nat) where
+The relation field distinguishes full off-diagonal contrast profiles from
+diagonal radial profiles while keeping the carrier API shared. -/
+structure BallProfileForm (n : Nat) (Coordinate : Type) where
   kernel :
     ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
-  contrast :
-    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
-  profile : Complex -> Complex
+  coordinate :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Coordinate
+  profile : Coordinate -> Complex
+  relation :
+    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Prop
   kernel_eq_profile :
-    ∀ z w, kernel z w = profile (contrast z w)
+    ∀ z w, relation z w -> kernel z w = profile (coordinate z w)
 
-namespace ComplexContrastBallKernelForm
-
-variable {n : Nat} (F : ComplexContrastBallKernelForm n)
-
-@[simp]
-theorem apply_eq_profile (z w : ComplexEuclideanOpenUnitBall n) :
-    F.kernel z w = F.profile (F.contrast z w) :=
-  F.kernel_eq_profile z w
-
-end ComplexContrastBallKernelForm
+/-- A complex-valued Hermitian-contrast ball profile, valid off diagonal. -/
+structure ComplexContrastBallKernelForm (n : Nat) extends BallProfileForm n Complex where
+  relation_all : ∀ z w, relation z w
 
 /-- The closed-form Euclidean Bergman power-law kernel as a complex
 Hermitian-contrast ball form. -/
@@ -70,62 +64,19 @@ noncomputable def euclideanBergmanPowerLawComplexContrastBallForm
   kernel :=
     BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
       n exponent
-  contrast := BoundaryScalarObstruction.complexEuclideanBallHermitian n
+  coordinate := BoundaryScalarObstruction.complexEuclideanBallHermitian n
   profile := fun ζ => ((1 : Complex) - ζ) ^ (-(exponent : Int))
+  relation := fun _ _ => True
   kernel_eq_profile := by
-    intro z w
+    intro z w _h
     rfl
+  relation_all := by
+    intro _ _
+    trivial
 
-namespace euclideanBergmanPowerLawComplexContrastBallForm
-
-@[simp]
-theorem kernel_eq
-    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
-    (euclideanBergmanPowerLawComplexContrastBallForm n exponent).kernel z w =
-      BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
-        n exponent z w :=
-  rfl
-
-@[simp]
-theorem contrast_eq
-    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
-    (euclideanBergmanPowerLawComplexContrastBallForm n exponent).contrast z w =
-      BoundaryScalarObstruction.complexEuclideanBallHermitian n z w :=
-  rfl
-
-theorem kernel_eq_profile
-    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
-    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
-        n exponent z w =
-      ((1 : Complex) -
-          BoundaryScalarObstruction.complexEuclideanBallHermitian n z w) ^
-        (-(exponent : Int)) :=
-  rfl
-
-end euclideanBergmanPowerLawComplexContrastBallForm
-
-/-- A diagonal intrinsic-radial form for a ball kernel.
-
-This is the real-radius part of the contrast story: on the diagonal the
-closed-form Bergman kernel depends only on the intrinsic radius `‖z‖`. -/
-structure DiagonalRadialBallKernelForm (n : Nat) where
-  kernel :
-    ComplexEuclideanOpenUnitBall n -> ComplexEuclideanOpenUnitBall n -> Complex
-  radius : ComplexEuclideanOpenUnitBall n -> ℝ
-  profile : ℝ -> Complex
-  diagonal_eq_profile :
-    ∀ z, kernel z z = profile (radius z)
-
-namespace DiagonalRadialBallKernelForm
-
-variable {n : Nat} (F : DiagonalRadialBallKernelForm n)
-
-@[simp]
-theorem apply_diag_eq_profile (z : ComplexEuclideanOpenUnitBall n) :
-    F.kernel z z = F.profile (F.radius z) :=
-  F.diagonal_eq_profile z
-
-end DiagonalRadialBallKernelForm
+/-- A diagonal intrinsic-radial ball profile. -/
+structure DiagonalRadialBallKernelForm (n : Nat) extends BallProfileForm n ℝ where
+  diagonal_relation : ∀ z, relation z z
 
 /-- The closed-form Euclidean Bergman power-law kernel as a diagonal
 intrinsic-radius form. -/
@@ -134,40 +85,18 @@ noncomputable def euclideanBergmanPowerLawDiagonalRadialBallForm
   kernel :=
     BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
       n exponent
-  radius := intrinsicRadius n
+  coordinate := fun z _ => intrinsicRadius n z
   profile := fun r => ((1 : Complex) - ((r ^ 2 : ℝ) : Complex)) ^ (-(exponent : Int))
-  diagonal_eq_profile := by
-    intro z
+  relation := fun z w => z = w
+  kernel_eq_profile := by
+    intro z w h
+    cases h
     simpa [intrinsicRadius] using
       BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel_diag_eq_intrinsicRadius
         n exponent z
-
-namespace euclideanBergmanPowerLawDiagonalRadialBallForm
-
-@[simp]
-theorem kernel_eq
-    (n exponent : Nat) (z w : ComplexEuclideanOpenUnitBall n) :
-    (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).kernel z w =
-      BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
-        n exponent z w :=
-  rfl
-
-@[simp]
-theorem radius_eq
-    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
-    (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).radius z =
-      intrinsicRadius n z :=
-  rfl
-
-theorem diagonal_eq_profile
-    (n exponent : Nat) (z : ComplexEuclideanOpenUnitBall n) :
-    BoundaryScalarObstruction.complexEuclideanBallBergmanPowerLawKernel
-        n exponent z z =
-      ((1 : Complex) - ((intrinsicRadius n z ^ 2 : ℝ) : Complex)) ^
-        (-(exponent : Int)) :=
-  (euclideanBergmanPowerLawDiagonalRadialBallForm n exponent).diagonal_eq_profile z
-
-end euclideanBergmanPowerLawDiagonalRadialBallForm
+  diagonal_relation := by
+    intro _
+    rfl
 
 /-- A reproduction problem whose kernel has a ball-kernel realization through a
 selected ball-form interface. -/
@@ -197,9 +126,10 @@ variable {P : ReproductionProblem} (F : ComplexIntrinsicRadialForm P)
 profile. -/
 theorem kernel_eq_profile (z w : P.Point) :
     P.Kernel z w =
-      F.ballForm.profile (F.ballForm.contrast (F.identify z) (F.identify w)) := by
+      F.ballForm.profile (F.ballForm.coordinate (F.identify z) (F.identify w)) := by
   rw [F.kernel_eq_ball]
   exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify w)
+    (F.ballForm.relation_all _ _)
 
 end ComplexIntrinsicRadialForm
 
@@ -218,9 +148,10 @@ variable {P : ReproductionProblem} (F : DiagonalIntrinsicRadialForm P)
 profile. -/
 theorem kernel_diag_eq_profile (z : P.Point) :
     P.Kernel z z =
-      F.ballForm.profile (F.ballForm.radius (F.identify z)) := by
+      F.ballForm.profile (F.ballForm.coordinate (F.identify z) (F.identify z)) := by
   rw [F.kernel_eq_ball]
-  exact F.ballForm.diagonal_eq_profile (F.identify z)
+  exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify z)
+    (F.ballForm.diagonal_relation _)
 
 end DiagonalIntrinsicRadialForm
 

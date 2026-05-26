@@ -1,5 +1,5 @@
 import Drk.Papers.Thermodynamics.Constants
-import Drk.Papers.Thermodynamics.Imported
+import Drk.Papers.NoFreeParameters
 
 /-!
 # Thermodynamics: Exact-Normalized Measure And Saturation
@@ -17,7 +17,7 @@ universe u v
 The exact branch itself is the canonical `CH^2` package from FPL; this
 thermodynamics layer only records the remaining shell-growth calculation. -/
 structure ExactNormalizedMeasureData (P : ReproductionProblem) where
-  canonical : FPL.CanonicalCH2NormalizationData.{u, v} P
+  canonical : NoFreeParameters.CanonicalCH2NormalizationData.{u, v} P
   shellExponent : Nat
   shellExponent_eq_three : shellExponent = 3
   shellGrowth : ℝ

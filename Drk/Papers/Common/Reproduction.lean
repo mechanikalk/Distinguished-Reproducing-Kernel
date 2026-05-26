@@ -328,31 +328,4 @@ theorem toReproductionChannelUnique (S : ChannelSelection P) :
 
 end ChannelSelection
 
-namespace ReproductionChannelUnique
-
-variable {P : ReproductionProblem}
-
-/-- Extract the channel-selection data from reproduction-channel uniqueness. -/
-noncomputable def selection (h : ReproductionChannelUnique P) :
-    ChannelSelection P :=
-  Classical.choice h
-
-/-- The unique selected reproduction channel. -/
-noncomputable def selectedChannel (h : ReproductionChannelUnique P) :
-    ReproductionChannel P :=
-  (h.selection).channel
-
-/-- Every reproduction channel agrees with the selected channel. -/
-theorem allChannels_eq_selected
-    (h : ReproductionChannelUnique P) (channel' : ReproductionChannel P) :
-    channel' = h.selectedChannel :=
-  (h.selection).allChannels_eq_selected channel'
-
-/-- The selected channel closes its normalized kernel to the problem kernel. -/
-theorem selectedChannel_exact (h : ReproductionChannelUnique P) :
-    P.Closure h.selectedChannel.normalizedKernel = P.Kernel :=
-  (h.selection).selectedChannel_exact
-
-end ReproductionChannelUnique
-
 end Drk

@@ -5,10 +5,8 @@ Canonical Lean modules for this paper live under `Drk/Papers/Thermodynamics`.
 - `Drk.Papers.Thermodynamics`
 - `Drk.Papers.Thermodynamics.Basic`
 - `Drk.Papers.Thermodynamics.Constants`
-- `Drk.Papers.Thermodynamics.Imported`
 - `Drk.Papers.Thermodynamics.ExponentialFamily`
 - `Drk.Papers.Thermodynamics.Evolution`
-- `Drk.Papers.Thermodynamics.CH2Profile`
 - `Drk.Papers.Thermodynamics.Measure`
 - `Drk.Papers.Thermodynamics.Partition`
 - `Drk.Papers.Thermodynamics.Interpretation`
@@ -20,8 +18,6 @@ Current declarations include:
 - `Thermodynamics.AdmissibleBeta`
 - `Thermodynamics.AdmissibleTemperature`
 - `Thermodynamics.admissibleTemperature_inv_iff`
-- `Thermodynamics.FPL.GlobalCH2IdentificationData`
-- `Thermodynamics.FPL.CanonicalCH2NormalizationData`
 - `Thermodynamics.ExponentialFamilyIdentityData`
 - `Thermodynamics.DifferentialIdentityData`
 - `Thermodynamics.finiteTotalMass`
@@ -37,7 +33,6 @@ Current declarations include:
 - `Thermodynamics.MeasureAdmissibleEvolutionKernel.measureTotalMass_evolveDensity_eq`
 - `Thermodynamics.MassPreservationData`
 - `Thermodynamics.EntropyMonotonicityData`
-- `Thermodynamics.FPL.ClosedFormEuclideanProfileData`
 - `Thermodynamics.ExactNormalizedMeasureData`
 - `Thermodynamics.ExactNormalizedMeasureData.shellGrowth_eq_betaSat`
 - `Thermodynamics.ExactSaturationData`

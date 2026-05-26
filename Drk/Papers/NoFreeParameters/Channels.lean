@@ -57,10 +57,6 @@ abbrev BoundaryModel :=
 def BoundaryContactCompatible {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
   A.complexDimension - 1 = A.boundaryContactDegree
 
-/-- Rank-one exterior nilpotence collapses the boundary contact degree to one. -/
-def RankOneExteriorNilpotent {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
-  A.boundaryContactDegree = 1
-
 /-- The absorber uses the selected section-absorption channel. -/
 theorem absorberChannel_eq_channel :
     A.absorber.channel = A.channel :=
@@ -115,12 +111,6 @@ theorem RankOneExteriorData.boundaryContactDegree_eq_one {P : ReproductionProble
     A.boundaryContactDegree = 1 :=
   h.boundaryContactDegree_eq_exteriorRank.trans h.exteriorRank_eq_one
 
-/-- Theorem 8.5: rank-one exterior data implies exterior nilpotence. -/
-theorem rank_one_exterior_nilpotence {P : ReproductionProblem}
-    {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
-    A.RankOneExteriorNilpotent :=
-  h.boundaryContactDegree_eq_one
-
 /-- The section-absorption package produced by the FPL exterior argument.
 
 This is the theorem-ready form of the Section 8.4-8.6 data: a section
@@ -136,16 +126,11 @@ namespace ExteriorAbsorptionData
 
 variable {P : ReproductionProblem} (D : ExteriorAbsorptionData P)
 
-/-- The packaged exterior data supplies rank-one exterior nilpotence. -/
-theorem rankOneExteriorNilpotent :
-    D.form.RankOneExteriorNilpotent :=
-  rank_one_exterior_nilpotence D.rankOneExterior
-
 /-- The packaged exterior data supplies the numerical absorption relation
 `n - 1 = 1`. -/
 theorem boundaryContactDegree_eq_one :
     D.form.complexDimension - 1 = 1 :=
-  D.contactCompatible.trans D.rankOneExteriorNilpotent
+  D.contactCompatible.trans D.rankOneExterior.boundaryContactDegree_eq_one
 
 /-- Packaged exterior absorption data already forces complex dimension two. -/
 theorem complexDimension_eq_two :
