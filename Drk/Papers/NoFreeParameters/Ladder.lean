@@ -55,12 +55,6 @@ theorem rejectsIntrinsicRadialDivergence
     {l : Filter ι} (h : IntrinsicRadialDivergence P l) : False :=
   h.contradictsNonProjectiveExact D.unified.nonProjectiveExact
 
-/-- The maintained kernel component closes exactly back to the original kernel. -/
-theorem closure_kernel_component_eq :
-    P.Closure P.Kernel = P.Kernel :=
-  ExactFixedPoint.closure_kernel_component_eq
-    D.unified.nonProjectiveExact.exactFixedPoint
-
 end SelectionFromLadderData
 
 /-- The current top-level selection theorem.
@@ -74,10 +68,9 @@ noncomputable def selection_from_ladder_data_core
     (hUnifiedData : UnifiedExactNormalizationData.{u, v} P)
     (hHyperbolic : HyperbolicBergmanClassData.{u, v} P) :
     SelectionFromLadderData P := by
-  let hAbs := L.exteriorAbsorption.toSingleChannelExteriorAbsorption
-  let hDim2 := hAbs.complexDimension_eq_two
+  let hDim2 := L.exteriorAbsorption.complexDimension_eq_two
   let hCurv := curvature_normalization_of_global_powerLaw
-    L.globalPowerLaw hAbs.complexDimension hDim2
+    L.globalPowerLaw L.exteriorAbsorption.form.complexDimension hDim2
   let hGlobal := global_ch2_identification hCurv hHyperbolic
     L.globalTopology L.exteriorAbsorption.form.geometry
   exact

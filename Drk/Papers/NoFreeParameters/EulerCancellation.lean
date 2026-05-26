@@ -63,20 +63,13 @@ theorem eulerDefect_eq_overlap_sub_phaseContrast_on_branch
           D.overlap.contrastProfile (D.overlap.contrast z w) :=
   D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch
 
-/-- FPL 2.5: phase/contrast compatibility cancels the Euler defect on the
-realized branch. -/
-theorem euler_cancellation_from_phaseContrastCompatible
-    (hCompat : D.overlap.PhaseContrastCompatible) :
-    D.VanishesOnRealizedBranch := by
-  intro z w hBranch
-  rw [D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch,
-    hCompat z w, sub_self]
-
 /-- The stored holomorphy proof gives the paper-facing cancellation theorem. -/
 theorem euler_cancellation :
-    D.VanishesOnRealizedBranch :=
-  D.euler_cancellation_from_phaseContrastCompatible
-    D.overlap.phase_contrast_eq
+    D.VanishesOnRealizedBranch := by
+  intro z w hBranch
+  rw [D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch]
+  unfold PhaseContrastOverlapData.normalizedOverlap
+  rw [D.overlap.phase_contrast_eq z w, sub_self]
 
 /-- Pointwise form of FPL 2.5 on the realized branch. -/
 theorem eulerDefect_eq_zero

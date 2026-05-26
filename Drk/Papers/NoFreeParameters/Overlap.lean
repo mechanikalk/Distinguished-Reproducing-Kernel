@@ -26,29 +26,6 @@ structure HolomorphicNormalizedOverlapData (P : ReproductionProblem.{u}) where
   holomorphicCertificate : Type u
   certificate : holomorphicCertificate
 
-namespace HolomorphicNormalizedOverlapData
-
-variable {P : ReproductionProblem.{u}} (H : HolomorphicNormalizedOverlapData P)
-
-/-- The normalized overlap carries holomorphicity data. -/
-def IsHolomorphic : Prop :=
-  Nonempty H.holomorphicCertificate
-
-/-- Extract a concrete holomorphicity certificate from the proposition wrapper. -/
-noncomputable def holomorphicCertificateData (h : H.IsHolomorphic) :
-    H.holomorphicCertificate :=
-  Classical.choice h
-
-/-- The stored certificate proves holomorphicity at this abstraction level. -/
-theorem holomorphic : H.IsHolomorphic :=
-  ⟨H.certificate⟩
-
-/-- The stored certificate is available as concrete data. -/
-def storedHolomorphicCertificate : H.holomorphicCertificate :=
-  H.certificate
-
-end HolomorphicNormalizedOverlapData
-
 /-- A normalized overlap has been split into a phase factor and a contrast
 profile. -/
 structure PhaseContrastOverlapData (P : ReproductionProblem.{u}) where
@@ -68,16 +45,6 @@ variable {P : ReproductionProblem.{u}} (D : PhaseContrastOverlapData P)
 /-- The normalized overlap underlying the phase/contrast decomposition. -/
 def normalizedOverlap : P.Point -> P.Point -> Complex :=
   D.holomorphicOverlap.normalizedOverlap
-
-/-- Phase/contrast compatibility for the normalized overlap. -/
-def PhaseContrastCompatible : Prop :=
-  ∀ z w : P.Point,
-    D.normalizedOverlap z w = D.phase z w * D.contrastProfile (D.contrast z w)
-
-/-- The stored phase/contrast decomposition as a pointwise rewrite. -/
-theorem normalizedOverlap_eq_phaseContrast (z w : P.Point) :
-    D.normalizedOverlap z w = D.phase z w * D.contrastProfile (D.contrast z w) :=
-  D.phase_contrast_eq z w
 
 end PhaseContrastOverlapData
 
@@ -160,35 +127,6 @@ theorem ofClosedFormEuclideanBall_normalizedOverlap_center_left
   change P.Kernel D.center w / P.Kernel D.center D.center = 1
   rw [D.kernel_center_left w, D.kernel_center_center]
   norm_num
-
-/-- Any exact-coincidence criterion supplied for the lightweight left-diagonal
-closed-form normalization forces every point to equal the Euclidean center. -/
-theorem ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (ofClosedFormEuclideanBall D).normalizedOverlap z w = 1 -> z = w)
-    (w : P.Point) :
-    D.center = w :=
-  exact_coincidence D.center w
-    (ofClosedFormEuclideanBall_normalizedOverlap_center_left D w)
-
-/-- The lightweight left-diagonal closed-form exact-coincidence criterion
-collapses the whole point carrier to a subsingleton. -/
-theorem ofClosedFormEuclideanBall_exact_coincidence_subsingleton
-    (D : BoundaryScalarObstruction.ClosedFormEuclideanBergmanPowerLawData P)
-    (exact_coincidence :
-      ∀ z w : P.Point,
-        (ofClosedFormEuclideanBall D).normalizedOverlap z w = 1 -> z = w) :
-    Subsingleton P.Point := by
-  refine ⟨fun z w => ?_⟩
-  have hz : D.center = z :=
-    ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
-      D exact_coincidence z
-  have hw : D.center = w :=
-    ofClosedFormEuclideanBall_exact_coincidence_forces_center_eq
-      D exact_coincidence w
-  exact hz.symm.trans hw
 
 end KernelNormalizedOverlapData
 

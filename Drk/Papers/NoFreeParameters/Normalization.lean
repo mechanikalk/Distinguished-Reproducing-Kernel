@@ -54,24 +54,12 @@ theorem residual_scalar_obstruction
     (h : ResidualScalarClosure P) : ProjectivelyClosed P :=
   h
 
-/-- Theorem 7.1, data-carrying form. -/
-theorem residual_scalar_obstruction_of_data
-    (h : ResidualScalarClosureData P) : ProjectivelyClosed P :=
-  residual_scalar_obstruction h.toResidualScalarClosure
-
 /-- Corollary 7.2: exact non-projective reproduction excludes residual scalar
 freedom. -/
 theorem exactness_exclusion
     (h : NonProjectiveExact P) : ¬ ResidualScalarClosure P := by
   intro hResidual
   exact h.2 (residual_scalar_obstruction hResidual)
-
-/-- A convenience form of Corollary 7.2 when the primitive exact law and
-projective exclusion have already been split apart. -/
-theorem exactness_exclusion_of_not_projectivelyClosed
-    (h : ¬ ProjectivelyClosed P) : ¬ ResidualScalarClosure P := by
-  intro hResidual
-  exact h (residual_scalar_obstruction hResidual)
 
 /-- Data carried by unified exact normalization.
 

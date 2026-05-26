@@ -103,20 +103,6 @@ structure RankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionFo
   exteriorRank_eq_absorber : exteriorRank = A.absorber.exteriorRank
   exteriorRank_eq_one : exteriorRank = 1
 
-/-- Paper-facing constructor for the Section 8.5 rank-one exterior package. -/
-def rankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionForm P)
-    (exteriorRank : Nat)
-    (boundaryContactDegree_eq_exteriorRank :
-      A.boundaryContactDegree = exteriorRank)
-    (exteriorRank_eq_absorber :
-      exteriorRank = A.absorber.exteriorRank)
-    (exteriorRank_eq_one : exteriorRank = 1) :
-    RankOneExteriorData A where
-  exteriorRank := exteriorRank
-  boundaryContactDegree_eq_exteriorRank := boundaryContactDegree_eq_exteriorRank
-  exteriorRank_eq_absorber := exteriorRank_eq_absorber
-  exteriorRank_eq_one := exteriorRank_eq_one
-
 /-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
 theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
@@ -150,17 +136,6 @@ namespace ExteriorAbsorptionData
 
 variable {P : ReproductionProblem} (D : ExteriorAbsorptionData P)
 
-/-- Assemble theorem-ready exterior-absorption data from a section-absorption
-form and its two numerical witnesses. -/
-def ofSectionAbsorptionForm
-    (form : SectionAbsorptionForm P)
-    (contactCompatible : form.BoundaryContactCompatible)
-    (rankOneExterior : RankOneExteriorData form) :
-    ExteriorAbsorptionData P where
-  form := form
-  contactCompatible := contactCompatible
-  rankOneExterior := rankOneExterior
-
 /-- The packaged exterior data supplies rank-one exterior nilpotence. -/
 theorem rankOneExteriorNilpotent :
     D.form.RankOneExteriorNilpotent :=
@@ -172,16 +147,13 @@ theorem boundaryContactDegree_eq_one :
     D.form.complexDimension - 1 = 1 :=
   D.contactCompatible.trans D.rankOneExteriorNilpotent
 
-/-- The packaged exterior absorption data supplies the abstract output consumed
-by the arithmetic dimension-forcing theorem. -/
-def toSingleChannelExteriorAbsorption : SingleChannelExteriorAbsorption where
-  complexDimension := D.form.complexDimension
-  boundaryContactDegree_eq_one := D.boundaryContactDegree_eq_one
-
 /-- Packaged exterior absorption data already forces complex dimension two. -/
 theorem complexDimension_eq_two :
     D.form.complexDimension = 2 :=
-  dimension_forcing D.toSingleChannelExteriorAbsorption
+  dimension_forcing
+    ({ complexDimension := D.form.complexDimension
+       boundaryContactDegree_eq_one := D.boundaryContactDegree_eq_one } :
+      SingleChannelExteriorAbsorption)
 
 end ExteriorAbsorptionData
 

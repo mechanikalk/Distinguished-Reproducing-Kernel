@@ -97,16 +97,12 @@ structure CurvatureNormalizationData (P : ReproductionProblem) where
   holomorphicSectionalCurvature_eq_neg_one :
     holomorphicSectionalCurvature = -1
 
-/-- The normalization fixes the canonical curvature scale. -/
-abbrev CurvatureNormalized (P : ReproductionProblem) : Type :=
-  CurvatureNormalizationData P
-
 /-- Construct the canonical curvature normalization from the GBR global
 power-law package and the FPL dimension-forcing output. -/
 noncomputable def curvature_normalization_of_global_powerLaw {P : ReproductionProblem}
     (globalPowerLaw : GlobalBergmanRigidity.GlobalBergmanPowerLaw P)
     (complexDimension : Nat) (dimension_eq_two : complexDimension = 2) :
-    CurvatureNormalized P where
+    CurvatureNormalizationData P where
   globalPowerLaw := globalPowerLaw
   complexDimension := complexDimension
   complexDimension_eq_two := dimension_eq_two
@@ -127,10 +123,6 @@ structure GlobalCH2IdentificationData (P : ReproductionProblem) where
   globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P
   geometry : ReproductionGeometry P
 
-/-- The local/global model has been identified globally as complex hyperbolic. -/
-abbrev GloballyIdentifiedCH2 (P : ReproductionProblem) : Type _ :=
-  GlobalCH2IdentificationData P
-
 /-- Data saying that the global complex-hyperbolic model has the canonical FPL
 normalization. -/
 structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
@@ -140,19 +132,15 @@ structure CanonicalCH2NormalizationData (P : ReproductionProblem) where
 normalization, the local hyperbolic Bergman class, the global topology/domain
 inputs, and the geometric realization carrying the Kähler potential. -/
 def global_ch2_identification {P : ReproductionProblem}
-    (curvature : CurvatureNormalized P)
+    (curvature : CurvatureNormalizationData P)
     (hyperbolicData : HyperbolicBergmanClassData.{u, v} P)
     (globalTopology : GlobalBergmanRigidity.GlobalCH2TopologyData P)
     (geometry : ReproductionGeometry P) :
-    GloballyIdentifiedCH2 P where
+    GlobalCH2IdentificationData P where
   curvature := curvature
   hyperbolicData := hyperbolicData
   globalTopology := globalTopology
   geometry := geometry
-
-/-- Rigidity fixes canonical complex hyperbolic geometry. -/
-abbrev CanonicallyNormalizedCH2 (P : ReproductionProblem) : Type _ :=
-  CanonicalCH2NormalizationData P
 
 namespace CanonicalCH2NormalizationData
 
@@ -172,8 +160,8 @@ end CanonicalCH2NormalizationData
 /-- The global complex-hyperbolic identification carries the canonical
 normalization data. -/
 def canonical_ch2_normalization {P : ReproductionProblem}
-    (globalIdentification : GloballyIdentifiedCH2 P) :
-    CanonicallyNormalizedCH2 P where
+    (globalIdentification : GlobalCH2IdentificationData.{u, v} P) :
+    CanonicalCH2NormalizationData P where
   globalIdentification := globalIdentification
 
 /-- Data-carrying version of the final FPL selection hypotheses.
