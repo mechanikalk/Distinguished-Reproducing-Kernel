@@ -93,10 +93,20 @@ package attached to realized exact closure.
 
 ### Remaining Analytic Content
 
-The bridge still abstracts over the analytic proof that cutoff/residue
-stability forces the overlap and geometry package. In other words, Lean now has
-the correct dependency direction and formal API, but the concrete analytic
-proof can later replace the bridge fields without changing downstream FPL code.
+The manuscript now gives the concrete proof spine:
+
+realized exact closure
+-> closure-admissible nonzero kernel states
+-> positive diagonal
+-> normalized kernel states
+-> Cauchy--Schwarz equality case
+-> normalized-overlap separation
+-> chart-invariant residue
+-> logarithmic Hermitian geometry.
+
+Lean still abstracts over this analytic proof. The next formal step is to turn
+the closure-admissibility lemma into a concrete theorem package replacing the
+fields of `ClosureForcedRegularityData`.
 
 ### Verification
 
@@ -169,11 +179,19 @@ Path B: **keep FPL conditional.**
 
 ### Remaining Analytic Content
 
-The bridge records residue naturality and angular-mode elimination as the
-analytic theorem content. The concrete boundary/residue operator still needs a
-fully expanded proof that its projected residue has no angular part. Until that
-operator is fixed, the top-level FPL ladder remains conditional on the bridge
-object rather than on a raw displayed integral.
+The manuscript now gives the concrete scalarity proof spine:
+
+realized exact closure
+-> residue independent of cutoff/chart/frame
+-> naturality under boundary isotropy
+-> isotropy-fixed residue
+-> angular complement has no invariant vectors
+-> angular residue vanishes
+-> scalar-only obstruction.
+
+Lean still records the naturality and no-angular-residue steps as bridge fields
+inside `ClosureResidueScalarityData`. The next formal step is to model the
+boundary residue representation enough to prove the no-angular-invariants lemma.
 
 ## Problem 4: Rank-One Exterior Absorber
 

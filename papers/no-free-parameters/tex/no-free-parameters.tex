@@ -381,6 +381,31 @@ return a stable closed state.  A branch on which the diagonal, potential,
 overlap, or state identification is undefined or unstable is not a realized
 exact closure branch.
 
+\begin{lemma}[Closure-admissible kernel states]
+Let \(T_K(\Sigma)=(K,\SigmaClosed)\) be a realized exact closure branch.  For
+each realized point \(z\), the kernel section
+\[
+  k_z(\cdot)=K(\cdot,z)
+\]
+defines a nonzero finite state in the closed state \(\SigmaClosed\), and its
+normalization is independent of the cutoff, chart, angular frame, and
+regularization used to compute the closure residue.
+\end{lemma}
+
+\begin{proof}
+The first component of the exact closed output is the maintained kernel \(K\).
+Thus the sections \(k_z\) are not auxiliary probes; they are the state
+coordinates through which the preserved kernel component is read inside
+\(\SigmaClosed\).  If \(k_z\) failed to be finite, the cutoff integral would not
+produce a finite normalized state at \(z\).  If \(k_z=0\), the point \(z\) would
+carry no maintained-kernel state and could not occur as a realized point of the
+closed branch.  If the normalization of \(k_z\) depended on the chosen cutoff,
+boundary chart, angular frame, or regularization, then the residue of the same
+closed state would depend on an auxiliary representative.  That contradicts
+realized exact closure, whose residue is required to be canonical under all
+admissible choices.
+\end{proof}
+
 \begin{proposition}[Closure forces positive diagonal]
 On a realized exact closure branch, the distinguished kernel has positive
 diagonal:
@@ -390,14 +415,16 @@ diagonal:
 \end{proposition}
 
 \begin{proof}
-The closure residue is computed from the same kernel that supplies the
-maintained component of the closed state.  The cutoff integral and its
-normalization use the diagonal kernel density to compare nearby realized
-states.  If \(K(z,z)\le 0\), then the normalized state density has no
-canonical positive scale at \(z\), and the extracted boundary residue depends
-on the choice of representative or fails to be defined.  This contradicts
-realized exact closure, which requires a stable residue independent of cutoff,
-chart, angular frame, and regularization representative.
+In the reproducing realization determined by the maintained kernel, the
+diagonal is the squared norm of the kernel state:
+\[
+  K(z,z)=\langle k_z,k_z\rangle=\|k_z\|^2.
+\]
+By the closure-admissibility lemma, \(k_z\) is a nonzero finite state of the
+closed branch.  Therefore \(\|k_z\|^2>0\), which gives \(K(z,z)>0\).  If this
+failed, the normalized closure state at \(z\) would either be undefined or
+zero, and \(T_K\) could not return \(K\) as a maintained kernel on the realized
+state space.
 \end{proof}
 
 \begin{proposition}[Closure forces normalized-overlap separation]
@@ -415,12 +442,26 @@ states:
 \end{proposition}
 
 \begin{proof}
-Positive diagonal, forced above, makes the denominator nonzero and gives
-\(\widehat\Phi_K(z,z)=1\).  If two distinct realized points had normalized
-overlap \(1\), then the closure transform could not distinguish their kernel
-states while still returning a stable closed state with the maintained kernel
-as its distinguished component.  Exact closure therefore identifies overlap
-coincidence with equality of realized states.
+Positive diagonal makes the normalized kernel states
+\[
+  \widehat k_z=\frac{k_z}{\|k_z\|}
+\]
+well-defined, and
+\[
+  \widehat\Phi_K(z,w)=\langle \widehat k_w,\widehat k_z\rangle .
+\]
+The diagonal identity follows immediately:
+\(\widehat\Phi_K(z,z)=\langle\widehat k_z,\widehat k_z\rangle=1\).
+
+If \(\widehat\Phi_K(z,w)=1\), then equality holds in the Cauchy--Schwarz
+inequality for the unit states \(\widehat k_z\) and \(\widehat k_w\).  Hence
+\(\widehat k_z=\widehat k_w\).  But realized exact closure returns a closed
+state whose maintained kernel component is \(K\) on the realized state space.
+Two realized points with the same normalized kernel state are
+indistinguishable by the maintained kernel and by every closure residue
+computed from it.  Therefore the realized branch identifies them; after passing
+to the realized state space, \(z=w\).  Conversely, if \(z=w\), the diagonal
+identity gives \(\widehat\Phi_K(z,w)=1\).
 \end{proof}
 
 \begin{proposition}[Closure forces admissible geometry]
@@ -433,12 +474,21 @@ Kahler, Bergman, and curvature normalizations.
 \end{proposition}
 
 \begin{proof}
-The positive diagonal forced by closure makes \(\log K(z,z)\) defined.  The
-same cutoff/residue calculation that realizes the closed state differentiates
-the diagonal potential in the boundary layer.  If this potential did not give
-a stable Hermitian geometry, then the boundary residue would change with the
-chosen admissible chart or regularization.  That is excluded by realized exact
-closure.
+Positive diagonal makes \(\Phi_K\) defined.  The normalized kernel states
+\(\widehat k_z\) determine the local transition functions of the realized state
+bundle, and the logarithm of their squared norm is precisely the diagonal
+potential \(\log K(z,z)\).  The boundary residue is computed by taking the
+boundary-layer variation of these normalized states.  Therefore its second
+variation is the Hermitian form
+\[
+  i\,\partial\bar\partial \Phi_K .
+\]
+If this form depended on the chart or regularization used to compute the
+cutoff residue, then the same closed state would produce different boundary
+residues in different representatives.  Realized exact closure forbids that:
+the residue is invariant under admissible charts, frames, cutoffs, and
+regularizations.  Hence the logarithmic potential supplies the admissible
+Hermitian geometry used by the closure branch.
 \end{proof}
 
 \begin{proposition}[Naturality of the residue]
@@ -468,6 +518,22 @@ records nonconstant boundary modes, equivalently the data that changes under
 the boundary isotropy action.
 \end{definition}
 
+\begin{lemma}[No angular invariants]
+For the admissible boundary geometry forced by closure, the angular residue
+space has no nonzero vectors fixed by the boundary isotropy action.
+\end{lemma}
+
+\begin{proof}
+The scalar line is, by definition, the isotropy-invariant contact-volume line.
+The complementary angular modes are the nonconstant boundary modes.  Under the
+isotropy action they transform by nontrivial angular representations: rotating
+or changing the admissible angular frame changes their components.  A vector in
+the angular complement fixed by every isotropy element would be independent of
+all angular frames and therefore would belong to the invariant scalar line,
+contradicting that it lies in the angular complement.  Thus the angular
+subspace has no nonzero invariant vector.
+\end{proof}
+
 \begin{lemma}[Natural residues are scalar]
 Let \(R\) be a boundary residue produced by a realized exact closure
 transform.  Then \(R_{\mathrm{ang}}=0\).
@@ -477,12 +543,17 @@ transform.  Then \(R_{\mathrm{ang}}=0\).
 By closure-forced regularity, the boundary isotropy action is the symmetry
 action of the same admissible geometry used to define the closure integral and
 the residue.
-By naturality, \(R\) is selected without choosing an angular frame and is
-equivariant under this isotropy group.  Hence the selected residue must be
-fixed by that action.  The nonconstant angular modes transform nontrivially
-under the same action, while the standard contact-volume component is
-invariant.  Therefore the angular projection of the selected residue vanishes,
-so \(R=R_{\mathrm{scal}}\).
+By naturality, \(R\) is selected without choosing an angular frame:
+\[
+  g\cdot R = R
+\]
+for every admissible boundary isotropy element \(g\).  Decompose
+\[
+  R=R_{\mathrm{scal}}+R_{\mathrm{ang}}.
+\]
+The scalar projection is invariant, so \(R_{\mathrm{ang}}\) is also fixed by
+the isotropy action.  The previous lemma says the angular subspace has no
+nonzero invariant vector.  Hence \(R_{\mathrm{ang}}=0\), and \(R\) is scalar.
 \end{proof}
 
 \begin{proposition}[Scalar-only obstruction from realized closure]
