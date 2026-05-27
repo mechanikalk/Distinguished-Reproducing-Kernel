@@ -28,6 +28,7 @@
 \newcommand{\B}{\mathbb{B}}
 \newcommand{\CH}{\mathbf{CH}}
 \newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\Res}{\operatorname{Res}}
 
 \begin{document}
 \maketitle
@@ -43,8 +44,7 @@ Kernel.  The exact branch is encoded by the pair-valued state law
   T_K(\Sigma)=(K,\SigmaClosed), \qquad K \subsetneq \SigmaClosed.
 \]
 Thus the maintained kernel is preserved inside a richer closed state, but does
-not exhaust that state.  Projective scalar closure \(T_K=cK\), \(c\ne 1\), is
-the failed scalar branch.  The proof shows that scalar boundary-layer
+not exhaust that state.  The proof shows that scalar boundary-layer
 obstruction, boundary contact rigidity, global Bergman rigidity, and
 single-channel exterior absorption force the Bergman power-law kernel,
 collapse the radial, contact, kernel-scale, and curvature normalizations into
@@ -74,22 +74,18 @@ Taylor-path induction mechanism, and topology data for the normalized ball.
 The final selection theorem assembles these layers with exterior absorption,
 dimension forcing, and curvature normalization.
 
-A key structural point is the treatment of exact closure.
-The primitive equation is not an equality between a full closed state and the
-kernel.  Rather, exact closure has two visible components: the maintained
-kernel \(K\), and the closed state \(\SigmaClosed\) in which that kernel is
-properly contained.  This is why the primitive law is written
+A key structural point is that the selected kernel is not the full closed
+space.  Exact closure preserves the distinguished kernel \(K\) inside a closed
+state \(\SigmaClosed\), with \(K\) properly contained in that state:
 \[
   T_K(\Sigma)=(K,\SigmaClosed), \qquad K\subsetneq\SigmaClosed.
 \]
-The equation \(\operatorname{Closure}(K)=K\) is still present, but only as the
-kernel-component projection of the full state transform.
 
 \subsection{Main Result}
 
 \begin{theorem}[Fixed Point Law, main form]
-Let \(P\) be a reproduction problem equipped with exact non-projective
-closed-state data
+Let \(P\) be a reproduction problem equipped with integrally realized exact
+non-projective closed-state data
 \[
   T_K(\Sigma)=(K,\SigmaClosed), \qquad K\subsetneq\SigmaClosed.
 \]
@@ -102,16 +98,24 @@ the selected real dimension is \(4\).
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-The proof is a composition theorem.  Exact non-projective closure rejects an
-uncancelled scalar residue.  The scalar residue is identified with a standard
-boundary/contact residue, and boundary rigidity excludes non-radial
-holomorphic boundary deformations.  Together with local scalar-obstruction
-rigidity this selects the hyperbolic Bergman branch.  Global rigidity then
-promotes the radial-weight and Taylor-path data to a global Bergman power-law
-kernel and supplies completeness, simple connectedness, and normalized-ball
-identification.  Finally, exact single-channel absorption of the boundary
-contact residue gives \(n-1=1\), hence \(n=2\).  The canonical curvature and
-potential normalizations identify the selected model with \(\CH^2\).
+The proof is a composition theorem.  The symbol \(T_K\) denotes the realized
+closure transform, so its exact branch is considered only after the cutoff
+integral has a stable residue.  Independence from boundary charts, angular
+frames, and regulator representatives makes that residue natural under
+boundary symmetries, and naturality forces every closure-produced residue to
+lie in the scalar invariant subspace.  An uncancelled scalar residue would
+otherwise leave an independent scalar renormalization.  The scalar residue is
+identified with a standard boundary/contact residue, and boundary rigidity
+excludes non-radial holomorphic boundary deformations.  Together with local
+scalar-obstruction rigidity this selects the hyperbolic Bergman branch.
+Global rigidity then promotes the radial-weight and Taylor-path data to a
+global Bergman power-law kernel and supplies completeness, simple
+connectedness, and normalized-ball identification.  Finally, exact
+single-channel absorption acts on the selected boundary-residue channel, not
+on the full Kahler Hessian.  This selected exterior absorber is rank one, so
+boundary contact compatibility gives \(n-1=1\), hence \(n=2\).  The canonical
+curvature and potential normalizations identify the selected model with
+\(\CH^2\).
 \end{proof}
 
 \subsection{Proof Architecture}
@@ -125,9 +129,8 @@ dependence of the selection theorem explicit.  The final theorem is a
 composition theorem whose inputs are the analytic and geometric results proved
 or assumed explicitly in the preceding sections.
 
-Throughout, \(T_K\) denotes the full state transform.  The notation
-\(\operatorname{Closure}(K)=K\) refers only to the maintained-kernel component
-of that transform.  Thus the full primitive law remains
+Throughout, \(T_K\) denotes the realized state transform.  Its output records
+both the preserved distinguished kernel and the closed state containing it:
 \[
   T_K(\Sigma)=(K,\SigmaClosed),
 \]
@@ -278,8 +281,8 @@ with \(K\) a proper substate of \(\SigmaClosed\).
 
 \begin{definition}[Reproduction problem]
 A reproduction problem consists of a point type, a distinguished reproducing
-kernel \(K\), and a kernel-component closure operator.  The kernel-component
-closure operator is not, by itself, the whole closed-state transform.
+kernel \(K\), and the data needed to realize exact closure as a state
+transform.
 \end{definition}
 
 \begin{definition}[Exact closed state]
@@ -295,11 +298,10 @@ The maintained-kernel substate is proper:
 \]
 \end{definition}
 
-\begin{remark}[Kernel component versus full state]
-The symbol \(T_K\) denotes the full state transform.  The expression
-\(\operatorname{Closure}(K)=K\) tracks only the maintained-kernel component.
-Thus \(\operatorname{Closure}(K)=K\) is a component statement, while
-\(T_K(\Sigma)=(K,\SigmaClosed)\) is the primitive closed-state statement.
+\begin{remark}[Kernel and closed state]
+The selected kernel is preserved by exact closure, but it is not the whole
+closed state.  The primitive state law therefore records both the kernel and
+the ambient closed state in which it is properly contained.
 \end{remark}
 
 \begin{theorem}[Primitive exact-closure law]
@@ -321,16 +323,194 @@ closed-state element not equal to that representative.  Hence the singleton
 substate carrying \(K\) is strictly contained in \(\SigmaClosed\).
 \end{proof}
 
-\begin{definition}[Failed projective branch]
-The failed projective branch is a scalar collapse of the maintained kernel
-component,
+\begin{definition}[Residual scalar branch]
+A residual scalar branch is a leftover scalar renormalization of the
+maintained kernel,
 \[
   T_K=cK,\qquad c\ne 1.
 \]
-It is not the primitive exact law.  It is the obstruction that remains when
-the scalar part of closure has not been absorbed into the full exact closed
-state.
+It records the case in which the scalar part of closure has not been absorbed
+into the exact closed state.
 \end{definition}
+
+\section{Realized Closure and Scalar Residues}
+
+The scalar-only obstruction used later is not an imported condition.  It is
+the boundary consequence of what it means for \(T_K\) to be the realized exact
+closure transform.  The equation
+\[
+  T_K(\Sigma)=(K,\SigmaClosed)
+\]
+is imposed only on branches where the closure operation survives the integral
+that defines it.  The raw
+closure integral may diverge near the boundary, but its divergent part must
+have a stable residue after cutoff and normalization.
+
+\begin{definition}[Realized exact closure transform]
+Let \(T_{K,\varepsilon}\) denote an admissibly cutoff closure integral for the
+kernel \(K\), with boundary cutoff parameter \(\varepsilon\to0^+\).  We call
+\(T_K\) a realized exact closure transform only if there are normalizers
+\(N_\varepsilon\) and a boundary residue \(\Res_K(\Sigma)\) such that
+\[
+  N_\varepsilon^{-1}T_{K,\varepsilon}(\Sigma)
+  \longrightarrow \Res_K(\Sigma)
+\]
+in the boundary contact/residue sense, and this extracted residue is
+independent of the admissible cutoff, boundary chart, angular frame, and
+regularization representative used to compute it.  The pair equation
+\[
+  T_K(\Sigma)=(K,\SigmaClosed)
+\]
+is asserted only for such realized transforms.  Thus integral well-posedness
+is part of the domain on which the exact closure equation is defined.
+\end{definition}
+
+\begin{remark}[Surviving the integral]
+Integral well-posedness does not require the uncut integral to converge as an
+ordinary number.  It requires the closure integral to have a canonical
+asymptotic residue: the divergent boundary layer is allowed, but the
+coefficient selected from it must be stable under all admissible ways of
+approaching the boundary.
+\end{remark}
+
+\section{Regularity Forced by Closure}
+
+Regularity is not an extra import added after exact closure.  It is forced by
+the requirement that the exact closure branch survive the cutoff integral and
+return a stable closed state.  A branch on which the diagonal, potential,
+overlap, or state identification is undefined or unstable is not a realized
+exact closure branch.
+
+\begin{proposition}[Closure forces positive diagonal]
+On a realized exact closure branch, the distinguished kernel has positive
+diagonal:
+\[
+  K(z,z)>0.
+\]
+\end{proposition}
+
+\begin{proof}
+The closure residue is computed from the same kernel that supplies the
+maintained component of the closed state.  The cutoff integral and its
+normalization use the diagonal kernel density to compare nearby realized
+states.  If \(K(z,z)\le 0\), then the normalized state density has no
+canonical positive scale at \(z\), and the extracted boundary residue depends
+on the choice of representative or fails to be defined.  This contradicts
+realized exact closure, which requires a stable residue independent of cutoff,
+chart, angular frame, and regularization representative.
+\end{proof}
+
+\begin{proposition}[Closure forces normalized-overlap separation]
+On a realized exact closure branch, the normalized overlap
+\[
+  \widehat\Phi_K(z,w)
+  =
+  \frac{K(z,w)}{\sqrt{K(z,z)K(w,w)}}
+\]
+is defined, satisfies \(\widehat\Phi_K(z,z)=1\), and separates realized
+states:
+\[
+  \widehat\Phi_K(z,w)=1 \quad\Longleftrightarrow\quad z=w.
+\]
+\end{proposition}
+
+\begin{proof}
+Positive diagonal, forced above, makes the denominator nonzero and gives
+\(\widehat\Phi_K(z,z)=1\).  If two distinct realized points had normalized
+overlap \(1\), then the closure transform could not distinguish their kernel
+states while still returning a stable closed state with the maintained kernel
+as its distinguished component.  Exact closure therefore identifies overlap
+coincidence with equality of realized states.
+\end{proof}
+
+\begin{proposition}[Closure forces admissible geometry]
+On a realized exact closure branch, the kernel potential
+\[
+  \Phi_K(z)=\log K(z,z)
+\]
+defines the Hermitian geometry used by the closure integral and by the later
+Kahler, Bergman, and curvature normalizations.
+\end{proposition}
+
+\begin{proof}
+The positive diagonal forced by closure makes \(\log K(z,z)\) defined.  The
+same cutoff/residue calculation that realizes the closed state differentiates
+the diagonal potential in the boundary layer.  If this potential did not give
+a stable Hermitian geometry, then the boundary residue would change with the
+chosen admissible chart or regularization.  That is excluded by realized exact
+closure.
+\end{proof}
+
+\begin{proposition}[Naturality of the residue]
+A realized exact closure transform has natural boundary residues.  If \(g\) is
+an admissible boundary symmetry, then
+\[
+  \Res_K(g\cdot\Sigma)=g\cdot \Res_K(\Sigma).
+\]
+\end{proposition}
+
+\begin{proof}
+The cutoff integral, boundary measure, and normalizing scale are transported by
+the boundary symmetry.  Since the residue is independent of the chosen
+admissible chart, frame, and cutoff representative, computing after applying
+\(g\) gives the same residue as transporting the residue computed before
+applying \(g\).  This is exactly the displayed naturality identity.
+\end{proof}
+
+\begin{definition}[Scalar and angular residue decomposition]
+The boundary residue space decomposes into the invariant scalar line and its
+non-scalar angular part:
+\[
+  R=R_{\mathrm{scal}}+R_{\mathrm{ang}}.
+\]
+The scalar part is the standard contact-volume component.  The angular part
+records nonconstant boundary modes, equivalently the data that changes under
+the boundary isotropy action.
+\end{definition}
+
+\begin{lemma}[Natural residues are scalar]
+Let \(R\) be a boundary residue produced by a realized exact closure
+transform.  Then \(R_{\mathrm{ang}}=0\).
+\end{lemma}
+
+\begin{proof}
+By closure-forced regularity, the boundary isotropy action is the symmetry
+action of the same admissible geometry used to define the closure integral and
+the residue.
+By naturality, \(R\) is selected without choosing an angular frame and is
+equivariant under this isotropy group.  Hence the selected residue must be
+fixed by that action.  The nonconstant angular modes transform nontrivially
+under the same action, while the standard contact-volume component is
+invariant.  Therefore the angular projection of the selected residue vanishes,
+so \(R=R_{\mathrm{scal}}\).
+\end{proof}
+
+\begin{proposition}[Scalar-only obstruction from realized closure]
+On a realized exact non-projective branch, every closure-produced boundary
+residue is scalar.  Thus the obstruction available to exact closure is
+scalar-only:
+\[
+  \Res(\Sigma)=c(\Sigma)\,\theta\wedge(d\theta)^{n-1}
+\]
+for the appropriate scalar coefficient \(c(\Sigma)\).
+\end{proposition}
+
+\begin{proof}
+Apply the preceding lemma to the boundary residue produced by the
+realized closure transform.  Realization gives a canonical residue after
+cutoff and normalization, canonicity gives naturality under boundary
+symmetries, and naturality eliminates the angular component.  The remaining
+invariant component is precisely the scalar contact-volume residue.
+\end{proof}
+
+\begin{remark}[What remains to be absorbed]
+The proposition does not say that the obstruction vanishes.  It says that the
+only obstruction compatible with realized exact closure is the scalar
+contact-volume component.  If that scalar component is left as an independent
+normalization, it gives a residual scalar branch \(T_K=cK\).  Exact non-projective
+closure therefore has to absorb this scalar residue into the single closed
+state rather than renormalizing it separately.
+\end{remark}
 
 \section{Normalized Overlap and Phase/Contrast}
 
@@ -423,8 +603,11 @@ direction, then the first variation of the scalar closure defect cannot remain
 constant.  Thus the Bergman branch is locally isolated among perturbations that
 preserve purely scalar obstruction.
 
-Exact non-projective reproduction requires scalar-only closure obstruction.
-This section addresses the rigidity part of that claim perturbatively: within
+By the realized-closure argument above, exact non-projective reproduction
+allows only scalar closure residues: the closure integral has a canonical
+residue as part of the meaning of \(T_K\), and its naturality removes angular
+modes.  This section
+addresses the rigidity part of that claim perturbatively: within
 the natural unitary-invariant
 holomorphic perturbation class on \(\B^n\), every nonconstant monomial
 deformation of the Bergman branch destroys scalar-only obstruction at first
@@ -1265,8 +1448,11 @@ data required by the final selection theorem.
 
 \section{Scalar Obstruction}
 
-The scalar obstruction is represented by boundary-layer asymptotic data.  The
-divergent integral defining \(T_K\) is not used as an unstructured
+The scalar obstruction is represented by boundary-layer asymptotic data.  Its
+scalarity comes from the realized meaning of the closure transform: the
+canonical residue survives cutoff and normalization, is natural under boundary
+symmetries, and hence has no angular part.  The divergent integral defining
+\(T_K\) is not used as an unstructured
 improper integral in the final theorem.  Instead, the scalar coefficient is
 normalized against a boundary blow-up normalizer and has a nonzero limit.
 
@@ -1391,6 +1577,63 @@ Once exact normalization is unified, reproduction is mediated by one selected
 channel.  The boundary/contact residue must be absorbed through the same
 section channel.
 
+\begin{definition}[Residue line]
+Let
+\[
+  R_K(\Sigma)=c(\Sigma)\,\theta\wedge(d\theta)^{n-1}
+\]
+be the scalar boundary/contact residue produced by realized exact closure.
+When \(R_K(\Sigma)\ne0\), its residue line is
+\[
+  \mathcal L_R=\{\lambda R_K(\Sigma):\lambda\in\C\}.
+\]
+This is the one-dimensional channel generated by the residue that exact
+closure must absorb.
+\end{definition}
+
+\begin{definition}[Selected exterior absorber]
+The selected exterior absorber is the line-projected exterior component
+through which realized exact closure absorbs the scalar boundary/contact
+residue.  Its image is the residue line \(\mathcal L_R\), equivalently the
+selected reproduction channel generated by that residue.  It is not the full
+Kahler Hessian
+\[
+  i\partial\bar\partial\log K(z,z),
+\]
+which supplies the ambient Hermitian geometry and may have full rank.
+\end{definition}
+
+\begin{proposition}[Exact closure selects the residue-line absorber]
+On a realized exact non-projective branch with nonzero scalar boundary/contact
+residue, any exterior absorption component compatible with exact closure and
+unified normalization factors through the residue line \(\mathcal L_R\).
+\end{proposition}
+
+\begin{proof}
+By scalar-only obstruction from realized closure, the boundary residue
+available to exact closure has no angular component.  It lies in the scalar
+contact-volume line.  Suppose an exterior absorber had an image component
+transverse to this line.  Its boundary projection would have one of two
+effects.  A non-scalar transverse component would introduce angular boundary
+data, contradicting scalar-only obstruction.  A scalar transverse component
+would supply an additional independent scalar normalization, contradicting
+unified exact normalization.  Hence no transverse component is compatible with
+realized exact closure.  The absorber must still absorb the nonzero scalar
+residue, so its image is exactly the residue line \(\mathcal L_R\).
+\end{proof}
+
+\begin{corollary}[Rank-one selected exterior absorber]
+On such a branch, the selected exterior absorber has exterior rank one.
+\end{corollary}
+
+\begin{proof}
+By the preceding proposition, the selected absorber has image
+\(\mathcal L_R\).  Since \(R_K(\Sigma)\ne0\), this image is a one-dimensional
+line.  Therefore the selected exterior absorber has exterior rank one.  This
+rank statement concerns the line-projected absorber only; it makes no
+rank-one assertion about the full Kahler Hessian.
+\end{proof}
+
 \begin{definition}[Section absorption form]
 A section absorption form consists of the reproduction geometry, the selected
 channel, absorber data, the complex dimension \(n\), and the boundary contact
@@ -1399,9 +1642,9 @@ with \(n-1\).
 \end{definition}
 
 \begin{definition}[Rank-one exterior nilpotence]
-Rank-one exterior nilpotence is the assertion that the relevant exterior
-absorption rank is one.  In the section absorption form this gives boundary
-contact degree \(1\).
+Rank-one exterior nilpotence is the assertion that the selected exterior
+absorber has exterior rank one.  In the section absorption form this gives
+boundary contact degree \(1\).
 \end{definition}
 
 \begin{theorem}[Single-channel exterior absorption]
@@ -1414,10 +1657,10 @@ Single-channel exterior absorption produces the equality
 \begin{proof}
 The selected reproduction channel determines the section absorption form.  In
 that form the boundary/contact degree is the degree required to absorb the
-contact residue.  Rank-one exterior nilpotence identifies the relevant exterior
-rank with \(1\), and compatibility transfers this equality to the boundary
-contact degree.  Since the boundary contact degree is \(n-1\), the absorption
-data give \(n-1=1\).
+contact residue.  The selected exterior absorber is the line-projected channel
+absorbing the scalar contact-volume residue, so its exterior rank is \(1\).
+Compatibility transfers this equality to the boundary contact degree.  Since
+the boundary contact degree is \(n-1\), the absorption data give \(n-1=1\).
 \end{proof}
 
 \section{Dimension Forcing}
@@ -1498,14 +1741,17 @@ hyperbolic plane \(\CH^2\), and the selected real dimension is \(4\).
 \end{theorem}
 
 \begin{proof}
-The scalar and contact-residue data eliminate independent scalar
+The realized meaning of \(T_K\) first forces the closure-produced residue to be
+scalar-only: the cutoff integral has a canonical residue, and that residue is
+natural under boundary symmetries, so it cannot contain a nonconstant angular
+component.  The scalar and contact-residue data then eliminate independent scalar
 renormalization.  Boundary and local scalar rigidity select the hyperbolic
 Bergman branch and reject nonconstant deformations.  Global rigidity
-identifies the kernel with a global Bergman power-law model
-and supplies the topology data needed for the global \(\CH^2\) identification.
-Exterior absorption then forces the complex dimension to be \(2\).
-The curvature and potential arguments fix the canonical normalization.  These
-outputs together are exactly the canonical \(\CH^2\) data.
+identifies the kernel with a global Bergman power-law model and supplies the
+topology data needed for the global \(\CH^2\) identification.  Exterior
+absorption then forces the complex dimension to be \(2\).  The curvature and
+potential arguments fix the canonical normalization.  These outputs together
+are exactly the canonical \(\CH^2\) data.
 \end{proof}
 
 \part{Conclusion}

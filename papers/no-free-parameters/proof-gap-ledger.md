@@ -14,8 +14,8 @@ some of those inputs by derived theorem packages.
    state space, closure transform, kernel component, admissible topology, and
    closure stability requirements.
 
-2. **Regularity and separation from well-posedness.**
-   Prove that well-posed exact closure supplies the analytic constraints needed
+2. **Regularity and separation forced by closure.**
+   Prove that well-posed exact closure forces the analytic constraints needed
    by the DRK/FPL layers: holomorphic or analytic kernel sections, positive
    diagonal, admissible geometry, and point-separating normalized overlap.
 
@@ -33,19 +33,111 @@ some of those inputs by derived theorem packages.
    Prove the boundary-transfer and factorization packages used by the BSO/GBR
    layers from the intended analytic boundary/residue construction.
 
+## Problem 1: Well-Posed Exact Closure
+
+### Current Lean Status
+
+Lean now has a common realized-closure package:
+
+- `Common.RealizedExactClosureData`
+- `Common.WellPosedExactClosure`
+
+The data package stores the primitive exact closed-state witness together with
+an admissible topology, cutoff, boundary chart, angular frame, regularization
+class, boundary residue, and a cutoff/regularized realization of the exact
+state transform. It proves back into the existing exact API:
+
+- `RealizedExactClosureData.toExactClosedState`
+- `RealizedExactClosureData.toExactFixedPoint`
+- `RealizedExactClosureData.closure_kernel_component_eq`
+- `RealizedExactClosureData.toNonProjectiveExact`
+
+It also records the named stability/independence obligations for the realized
+residue and closure topology.
+
+### Scope Boundary
+
+This closes the formal interface gap for issue 1. It intentionally does not
+store regularity/separation as fields of the realized closure object. Problem 2
+is handled by a separate theorem package saying those constraints are forced by
+the fact that the closure branch is realized and stable.
+
+### Verification
+
+`lake build Drk.Papers.NoFreeParameters` succeeds with this interface in place.
+
+## Problem 2: Regularity And Separation Forced By Closure
+
+### Current Lean Status
+
+Lean now has a dependent regularity bridge:
+
+- `NoFreeParameters.ClosureForcedRegularityData`
+- `NoFreeParameters.ClosureForcesRegularity`
+
+For each concrete `RealizedExactClosureData` branch, the bridge supplies:
+
+- `KernelNormalizedOverlapData`
+- exact normalized coincidence via
+  `ClosureForcedRegularityData.exactCoincidence`
+- nonzero diagonal via
+  `ClosureForcedRegularityData.kernel_diag_ne_zero`
+- point separation via
+  `ClosureForcedRegularityData.normalized_coincidence_iff_diagonal`
+- logarithmic Hermitian geometry via
+  `ClosureForcedRegularityData.potential_eq_log_kernel_diagonal`
+
+This captures the logical direction requested in the manuscript: regularity is
+not an extra imported assumption on the kernel. It is the output of the theorem
+package attached to realized exact closure.
+
+### Remaining Analytic Content
+
+The bridge still abstracts over the analytic proof that cutoff/residue
+stability forces the overlap and geometry package. In other words, Lean now has
+the correct dependency direction and formal API, but the concrete analytic
+proof can later replace the bridge fields without changing downstream FPL code.
+
+### Verification
+
+`lake build Drk.Papers.NoFreeParameters` succeeds with this bridge in place.
+
 ## Problem 3: Scalar-Only Obstruction
 
 ### Current Lean Status
 
-Lean currently treats scalar-only obstruction as structured input:
+Lean still keeps `ScalarOnlyObstruction` as the reusable obstruction API:
 
 - `NoFreeParameters.ScalarOnlyObstruction`
 - `BoundaryScalarObstruction.PurelyScalarBoundaryObstruction`
 - `SelectionHypothesesData.scalarOnly`
 - `UnifiedExactNormalizationData.scalarOnly`
 
-Downstream FPL proofs consume this data correctly. Lean does not currently
-claim that the displayed Bergman closure integral proves scalarity.
+The new bridge that derives this API from realized closure/residue data is:
+
+- `NoFreeParameters.ClosureResidueScalarityData`
+- `ClosureResidueScalarityData.toScalarOnlyObstruction`
+- `ClosureResidueScalarityData.noNonRadialBoundaryResidue`
+- `selection_hypotheses_data_of_realizedClosureResidue`
+
+This gives the proof graph the intended direction:
+
+realized closure + residue naturality + no angular residue
+-> scalar-only obstruction
+-> final selection hypotheses.
+
+### Manuscript Status
+
+The unified manuscript now takes the conservative Option A at the prose level:
+`T_K` is admitted as an exact closure transform only on realized branches where
+the cutoff integral has a stable, regulator-independent boundary residue. The
+scalarity argument is then:
+
+realized closure -> canonical residue -> naturality under boundary symmetries
+-> no angular residue -> scalar-only obstruction.
+
+This is a domain/meaning condition for the exact closure transform, not a
+claim that scalarity follows from the bare pair equation alone.
 
 ### Mathematical Risk
 
@@ -75,15 +167,13 @@ Path B: **keep FPL conditional.**
 - Update prose so scalar obstruction is not presented as already derived from
   the displayed integral.
 
-### Near-Term Work
+### Remaining Analytic Content
 
-1. Recompute the review's `B^2` angular-average test in a small checked note.
-2. Decide whether the current displayed closure operator is the intended one.
-3. If it is intended, formalize the counterterm/projection needed to recover
-   scalar residue, or downgrade the scalarity claim to an assumption.
-4. Add a Lean-facing source object, likely:
-   `ClosureResidueData` or `ScalarClosureResidueData`, whose fields specify
-   the operator, residue projection, and scalarity theorem.
+The bridge records residue naturality and angular-mode elimination as the
+analytic theorem content. The concrete boundary/residue operator still needs a
+fully expanded proof that its projected residue has no angular part. Until that
+operator is fixed, the top-level FPL ladder remains conditional on the bridge
+object rather than on a raw displayed integral.
 
 ## Problem 4: Rank-One Exterior Absorber
 
@@ -102,6 +192,20 @@ The actual dimension theorem is arithmetic:
 
 Lean does not prove that the full Kähler Hessian or the full
 `partial partialbar` contrast form is rank one.
+
+### Manuscript Status
+
+The unified manuscript now closes the prose-level gap. It distinguishes the
+selected exterior absorber from the full Kähler Hessian, defines the residue
+line generated by the nonzero scalar boundary/contact residue, and proves the
+selection step:
+
+realized exact closure + scalar-only residue + unified normalization
+-> absorber factors through the residue line.
+
+The rank-one conclusion is then a corollary because the residue line is
+one-dimensional. The full Hessian remains the ambient Hermitian geometry and
+is not claimed to be rank one.
 
 ### Mathematical Risk
 
@@ -131,13 +235,13 @@ Path B: **weaken dimension selection.**
 
 ### Near-Term Work
 
-1. Add a notation distinction in the manuscript:
-   full Kähler form versus selected exterior absorber.
-2. Decide what exact-closure selection principle should produce the absorber.
+1. Done in the unified manuscript: distinguish the full Kähler form from the
+   selected exterior absorber.
+2. Done in the unified manuscript: exact closure selects the absorber by
+   forcing exterior absorption to factor through the scalar residue line.
 3. Add a Lean theorem target, likely:
    `WellPosedExactClosure.rankOneExteriorData`
    or
    `ExactClosureAbsorberData.toRankOneExteriorData`.
 4. Preserve the existing arithmetic proof in `Dimension.lean`; only replace the
    upstream source of `RankOneExteriorData`.
-

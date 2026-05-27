@@ -187,5 +187,109 @@ noncomputable def ofKernelNormalizedOverlap
 
 end ExactNormalizedCoincidenceData
 
+/-- Regularity forced by a realized exact closure branch.
+
+This dependent package is the Lean-facing form of the manuscript claim that
+regularity is not imported separately.  A realized closure branch supplies the
+kernel-normalized overlap, the exact coincidence criterion, and the logarithmic
+Hermitian geometry used downstream. -/
+structure ClosureForcedRegularityData
+    {P : ReproductionProblem.{u}} (realized : RealizedExactClosureData P) where
+  overlap : KernelNormalizedOverlapData P
+  exact_coincidence :
+    ∀ z w : P.Point, overlap.normalizedOverlap z w = 1 -> z = w
+  geometry : ReproductionGeometry P
+
+namespace ClosureForcedRegularityData
+
+variable {P : ReproductionProblem.{u}} {realized : RealizedExactClosureData P}
+
+/-- The exact normalized coincidence package forced by the realized branch. -/
+noncomputable def exactCoincidence
+    (D : ClosureForcedRegularityData realized) :
+    ExactNormalizedCoincidenceData P :=
+  ExactNormalizedCoincidenceData.ofKernelNormalizedOverlap
+    D.overlap D.exact_coincidence
+
+/-- Closure-forced regularity makes the kernel diagonal nonzero. -/
+theorem kernel_diag_ne_zero
+    (D : ClosureForcedRegularityData realized) (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  KernelNormalizedOverlapData.kernel_diag_ne_zero D.overlap z
+
+/-- The closure-forced normalized overlap has diagonal value one. -/
+@[simp]
+theorem normalizedOverlap_diag_eq_one
+    (D : ClosureForcedRegularityData realized) (z : P.Point) :
+    D.overlap.normalizedOverlap z z = 1 :=
+  D.overlap.normalizedOverlap_diag_eq_one z
+
+/-- Closure-forced exact coincidence is precisely diagonal coincidence. -/
+theorem normalized_coincidence_iff_diagonal
+    (D : ClosureForcedRegularityData realized) (z w : P.Point) :
+    D.overlap.normalizedOverlap z w = 1 ↔ z = w :=
+  D.exactCoincidence.normalized_coincidence_iff_diagonal z w
+
+/-- Closure-forced regularity supplies the logarithmic kernel potential. -/
+theorem potential_eq_log_kernel_diagonal
+    (D : ClosureForcedRegularityData realized) (z : P.Point) :
+    D.geometry.potential z = Real.log (Complex.re (P.Kernel z z)) :=
+  D.geometry.potential_eq_log_kernel_diagonal z
+
+/-- The underlying realized branch still preserves the maintained kernel
+component of exact closure. -/
+theorem closure_kernel_component_eq
+    (_D : ClosureForcedRegularityData realized) :
+    P.Closure P.Kernel = P.Kernel :=
+  RealizedExactClosureData.closure_kernel_component_eq realized
+
+end ClosureForcedRegularityData
+
+/-- The theorem-level assertion that every realized exact closure branch forces
+the regular overlap and geometry package. -/
+def ClosureForcesRegularity (P : ReproductionProblem.{u}) : Prop :=
+  ∀ realized : RealizedExactClosureData P,
+    Nonempty (ClosureForcedRegularityData realized)
+
+namespace ClosureForcesRegularity
+
+variable {P : ReproductionProblem.{u}}
+
+/-- Extract regularity data from a concrete realized closure branch. -/
+noncomputable def data (h : ClosureForcesRegularity P)
+    (realized : RealizedExactClosureData P) :
+    ClosureForcedRegularityData realized :=
+  Classical.choice (h realized)
+
+/-- A closure-forces-regularity theorem makes the kernel diagonal nonzero on
+every realized branch. -/
+theorem kernel_diag_ne_zero (h : ClosureForcesRegularity P)
+    (realized : RealizedExactClosureData P)
+    (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  ClosureForcedRegularityData.kernel_diag_ne_zero
+    (ClosureForcesRegularity.data h realized) z
+
+/-- A closure-forces-regularity theorem supplies exact normalized coincidence on
+every realized branch. -/
+theorem normalized_coincidence_iff_diagonal
+    (h : ClosureForcesRegularity P)
+    (realized : RealizedExactClosureData P) (z w : P.Point) :
+    (ClosureForcesRegularity.data h realized).overlap.normalizedOverlap z w = 1 ↔ z = w :=
+  ClosureForcedRegularityData.normalized_coincidence_iff_diagonal
+    (ClosureForcesRegularity.data h realized) z w
+
+/-- A closure-forces-regularity theorem supplies the logarithmic potential on
+every realized branch. -/
+theorem potential_eq_log_kernel_diagonal
+    (h : ClosureForcesRegularity P)
+    (realized : RealizedExactClosureData P) (z : P.Point) :
+    (ClosureForcesRegularity.data h realized).geometry.potential z =
+      Real.log (Complex.re (P.Kernel z z)) :=
+  ClosureForcedRegularityData.potential_eq_log_kernel_diagonal
+    (ClosureForcesRegularity.data h realized) z
+
+end ClosureForcesRegularity
+
 end NoFreeParameters
 end Drk

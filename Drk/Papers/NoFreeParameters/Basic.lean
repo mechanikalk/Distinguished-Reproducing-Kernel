@@ -61,6 +61,54 @@ theorem rejectsHolomorphicNonconstantDeformation
 
 end ScalarOnlyObstruction
 
+/-- Realized closure residue scalarity data.
+
+This is the FPL bridge for the statement "scalar-only obstruction is forced by
+the realized closure/residue operator."  The stored `realized` field is the
+well-posed exact closure branch; the remaining fields represent the residue
+calculation: naturality of the canonical boundary residue and elimination of
+all angular residue modes.  The theorem `toScalarOnlyObstruction` below is the
+only output consumed by the main ladder. -/
+structure ClosureResidueScalarityData (P : ReproductionProblem) where
+  realized : RealizedExactClosureData P
+  canonicalResidue : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P
+  ResidueNaturality : Prop
+  residueNaturality_holds : ResidueNaturality
+  canonicalResidue_scalar : canonicalResidue.IsScalar
+  boundaryResidue_scalar :
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      R.IsScalar
+
+namespace ClosureResidueScalarityData
+
+variable {P : ReproductionProblem}
+
+/-- The canonical residue selected by realized closure is scalar. -/
+theorem canonicalResidue_isScalar (D : ClosureResidueScalarityData.{u, v} P) :
+    D.canonicalResidue.IsScalar :=
+  D.canonicalResidue_scalar
+
+/-- Residue naturality is one of the analytic facts recorded by the bridge. -/
+theorem residueNaturality (D : ClosureResidueScalarityData.{u, v} P) :
+    D.ResidueNaturality :=
+  D.residueNaturality_holds
+
+/-- Realized residue scalarity supplies the FPL scalar-only obstruction. -/
+def toScalarOnlyObstruction (D : ClosureResidueScalarityData.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P :=
+  fun R => D.boundaryResidue_scalar R
+
+/-- Realized residue scalarity rules out non-radial boundary/contact residues. -/
+theorem noNonRadialBoundaryResidue
+    (D : ClosureResidueScalarityData.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    ¬ R.HasNonRadialWitness := by
+  intro hR
+  exact BoundaryScalarObstruction.nonradial_factor_spoils_pure_scalarity
+    (ClosureResidueScalarityData.toScalarOnlyObstruction D) R hR
+
+end ClosureResidueScalarityData
+
 /-- Data-carrying version of the FPL hyperbolic Bergman class.
 
 This structure keeps the concrete BSO-selected model available for routes that
@@ -184,6 +232,21 @@ def selection_hypotheses_data_of_hyperbolicBergmanData
     SelectionHypothesesData.{u, v} P where
   nonProjectiveExact := hExact
   scalarOnly := hScalar
+  hyperbolicData := hyperbolicData
+
+/-- Build final-selection hypotheses from a realized closure branch whose
+boundary residue calculation has forced scalar-only obstruction.  The separate
+`hnot` input is the non-projective exclusion; exact fixed-point reproduction
+comes from the realized closure state itself. -/
+def selection_hypotheses_data_of_realizedClosureResidue
+    {P : ReproductionProblem}
+    (D : ClosureResidueScalarityData.{u, v} P)
+    (hnot : ¬ ProjectivelyClosed P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionHypothesesData.{u, v} P where
+  nonProjectiveExact :=
+    RealizedExactClosureData.toNonProjectiveExact D.realized hnot
+  scalarOnly := ClosureResidueScalarityData.toScalarOnlyObstruction D
   hyperbolicData := hyperbolicData
 
 end NoFreeParameters

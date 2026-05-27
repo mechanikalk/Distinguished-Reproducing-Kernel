@@ -271,6 +271,167 @@ theorem not_projectivelyClosed (h : NonProjectiveExact P) :
 
 end NonProjectiveExact
 
+/-- Realized exact closure data.
+
+This is the Lean-facing package for the manuscript's "well-posed exact
+closure" condition.  It keeps the existing exact closed-state witness as the
+primitive state law, and adds the abstract data needed to say that this state
+law is realized by a stable cutoff/regularized closure construction.
+
+The analytic estimates are not unfolded here.  They are represented by named
+stability and independence fields so later files can replace them with more
+concrete theorem packages without changing the exact-state API. -/
+structure RealizedExactClosureData (P : ReproductionProblem.{u}) where
+  exactState : ExactClosedState P
+  AdmissibleTopology : Type u
+  admissibleTopology_nonempty : Nonempty AdmissibleTopology
+  Cutoff : Type u
+  cutoff_nonempty : Nonempty Cutoff
+  BoundaryChart : Type u
+  boundaryChart_nonempty : Nonempty BoundaryChart
+  AngularFrame : Type u
+  angularFrame_nonempty : Nonempty AngularFrame
+  Regularization : Type u
+  regularization_nonempty : Nonempty Regularization
+  BoundaryResidue : Type u
+  boundaryResidue : BoundaryResidue
+  realizedClosure :
+    Cutoff -> BoundaryChart -> AngularFrame -> Regularization ->
+      (P.Point -> P.Point -> Complex) × Set exactState.State
+  realizes_stateClosure :
+    ∀ cutoff chart frame regularization,
+      realizedClosure cutoff chart frame regularization =
+        exactState.stateClosure exactState.inputState
+  StableBoundaryResidue : Prop
+  stable_boundaryResidue : StableBoundaryResidue
+  IndependentCutoff : Prop
+  independent_cutoff : IndependentCutoff
+  IndependentBoundaryChart : Prop
+  independent_boundaryChart : IndependentBoundaryChart
+  IndependentAngularFrame : Prop
+  independent_angularFrame : IndependentAngularFrame
+  IndependentRegularization : Prop
+  independent_regularization : IndependentRegularization
+  ClosureStableInTopology : Prop
+  closure_stable_in_topology : ClosureStableInTopology
+
+namespace RealizedExactClosureData
+
+variable {P : ReproductionProblem}
+
+/-- The realized closure package contains the primitive exact closed-state
+witness. -/
+def toExactClosedState (D : RealizedExactClosureData P) :
+    ExactClosedState P :=
+  D.exactState
+
+/-- Realized exact closure gives exact fixed-point reproduction. -/
+theorem toExactFixedPoint (D : RealizedExactClosureData P) :
+    ExactFixedPoint P :=
+  ExactClosedState.toExactFixedPoint (D.exactState)
+
+/-- The realized package has the same paper-facing output `(K, Σ')` as its
+underlying exact closed-state witness. -/
+theorem closureOutput_eq_kernel_closedState
+    (D : RealizedExactClosureData P) :
+    D.exactState.closureOutput = (P.Kernel, D.exactState.closedState) :=
+  D.exactState.closureOutput_eq_kernel_closedState
+
+/-- The maintained kernel remains a proper substate of the realized closed
+state. -/
+theorem kernelSubstate_ssubset_closedState
+    (D : RealizedExactClosureData P) :
+    D.exactState.kernelSubstate ⊂ D.exactState.closedState :=
+  D.exactState.kernelSubstate_ssubset_closedState
+
+/-- Realized exact closure preserves the maintained kernel component. -/
+theorem closure_kernel_component_eq (D : RealizedExactClosureData P) :
+    P.Closure P.Kernel = P.Kernel :=
+  ExactFixedPoint.closure_kernel_component_eq
+    (RealizedExactClosureData.toExactFixedPoint D)
+
+/-- The cutoff/regularized closure realizes the exact state transform. -/
+theorem realizesStateClosure (D : RealizedExactClosureData P)
+    (cutoff : D.Cutoff) (chart : D.BoundaryChart)
+    (frame : D.AngularFrame) (regularization : D.Regularization) :
+    D.realizedClosure cutoff chart frame regularization =
+      D.exactState.stateClosure D.exactState.inputState :=
+  D.realizes_stateClosure cutoff chart frame regularization
+
+/-- The boundary residue extracted from the cutoff closure is stable. -/
+theorem stableBoundaryResidue (D : RealizedExactClosureData P) :
+    D.StableBoundaryResidue :=
+  D.stable_boundaryResidue
+
+/-- The extracted residue is independent of the admissible cutoff. -/
+theorem independentCutoff (D : RealizedExactClosureData P) :
+    D.IndependentCutoff :=
+  D.independent_cutoff
+
+/-- The extracted residue is independent of the admissible boundary chart. -/
+theorem independentBoundaryChart (D : RealizedExactClosureData P) :
+    D.IndependentBoundaryChart :=
+  D.independent_boundaryChart
+
+/-- The extracted residue is independent of the angular frame. -/
+theorem independentAngularFrame (D : RealizedExactClosureData P) :
+    D.IndependentAngularFrame :=
+  D.independent_angularFrame
+
+/-- The extracted residue is independent of the regularization representative. -/
+theorem independentRegularization (D : RealizedExactClosureData P) :
+    D.IndependentRegularization :=
+  D.independent_regularization
+
+/-- The realized closed state is stable in the chosen admissible topology. -/
+theorem closureStableInTopology (D : RealizedExactClosureData P) :
+    D.ClosureStableInTopology :=
+  D.closure_stable_in_topology
+
+/-- Adding projective exclusion turns realized exact closure into the existing
+non-projective exactness package. -/
+theorem toNonProjectiveExact (D : RealizedExactClosureData P)
+    (hnot : ¬ ProjectivelyClosed P) :
+    NonProjectiveExact P :=
+  ExactClosedState.toNonProjectiveExact (D.exactState) hnot
+
+end RealizedExactClosureData
+
+/-- Proposition-level well-posed exact closure package.
+
+This is intentionally a `Nonempty` wrapper around the concrete realized data,
+matching the existing `ExactFixedPoint` style. -/
+def WellPosedExactClosure (P : ReproductionProblem.{u}) : Prop :=
+  Nonempty (RealizedExactClosureData.{u} P)
+
+namespace WellPosedExactClosure
+
+variable {P : ReproductionProblem}
+
+/-- Extract concrete realized exact-closure data from the proposition wrapper. -/
+noncomputable def data (h : WellPosedExactClosure P) :
+    RealizedExactClosureData.{u} P :=
+  Classical.choice h
+
+/-- Well-posed exact closure includes exact fixed-point reproduction. -/
+theorem toExactFixedPoint (h : WellPosedExactClosure P) :
+    ExactFixedPoint P :=
+  RealizedExactClosureData.toExactFixedPoint (h.data)
+
+/-- Well-posed exact closure preserves the maintained kernel component. -/
+theorem closure_kernel_component_eq
+    (h : WellPosedExactClosure P) :
+    P.Closure P.Kernel = P.Kernel :=
+  RealizedExactClosureData.closure_kernel_component_eq (h.data)
+
+/-- Well-posed exact closure carries a stable boundary residue. -/
+theorem stableBoundaryResidue
+    (h : WellPosedExactClosure P) :
+    h.data.StableBoundaryResidue :=
+  RealizedExactClosureData.stableBoundaryResidue (h.data)
+
+end WellPosedExactClosure
+
 /-- A reproduction channel is one normalization route producing a candidate kernel.
 
 The `exact` field says that the channel's normalized kernel closes back to the
