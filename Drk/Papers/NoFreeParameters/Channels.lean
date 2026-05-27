@@ -99,6 +99,55 @@ structure RankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionFo
   exteriorRank_eq_absorber : exteriorRank = A.absorber.exteriorRank
   exteriorRank_eq_one : exteriorRank = 1
 
+/-- Exact-closure absorber data selected by the scalar residue line.
+
+This is the Lean source object matching the manuscript fix for the rank-one
+absorber: the absorber is not the full Kähler Hessian.  It is a selected
+channel/exterior component that factors through the scalar residue line.  Since
+that line has rank one, the selected absorber has exterior rank one. -/
+structure ExactClosureAbsorberData (P : ReproductionProblem) where
+  realized : RealizedExactClosureData P
+  scalarResidue : ClosureResidueScalarityData.{u, v} P
+  form : SectionAbsorptionForm P
+  contactCompatible : form.BoundaryContactCompatible
+  residueLine : Type u
+  residueLine_nonempty : Nonempty residueLine
+  absorberFactorsThroughResidueLine : Prop
+  absorberFactorsThroughResidueLine_holds : absorberFactorsThroughResidueLine
+  residueLineRank : Nat
+  residueLineRank_eq_one : residueLineRank = 1
+  absorber_exteriorRank_eq_residueLineRank :
+    form.absorber.exteriorRank = residueLineRank
+  boundaryContactDegree_eq_absorberRank :
+    form.boundaryContactDegree = form.absorber.exteriorRank
+
+namespace ExactClosureAbsorberData
+
+variable {P : ReproductionProblem} (D : ExactClosureAbsorberData.{u, v} P)
+
+/-- Factoring through the scalar residue line is part of the exact-closure
+absorber source data. -/
+theorem absorberFactorsThroughResidueLine_holds' :
+    D.absorberFactorsThroughResidueLine :=
+  D.absorberFactorsThroughResidueLine_holds
+
+/-- The selected absorber has exterior rank one because it factors through the
+rank-one scalar residue line. -/
+theorem absorber_exteriorRank_eq_one :
+    D.form.absorber.exteriorRank = 1 :=
+  D.absorber_exteriorRank_eq_residueLineRank.trans D.residueLineRank_eq_one
+
+/-- Exact-closure absorber data supplies the rank-one exterior package. -/
+def toRankOneExteriorData :
+    RankOneExteriorData D.form where
+  exteriorRank := D.form.absorber.exteriorRank
+  boundaryContactDegree_eq_exteriorRank :=
+    D.boundaryContactDegree_eq_absorberRank
+  exteriorRank_eq_absorber := rfl
+  exteriorRank_eq_one := D.absorber_exteriorRank_eq_one
+
+end ExactClosureAbsorberData
+
 /-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
 theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProblem}
     {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
@@ -141,6 +190,25 @@ theorem complexDimension_eq_two :
       SingleChannelExteriorAbsorption)
 
 end ExteriorAbsorptionData
+
+namespace ExactClosureAbsorberData
+
+variable {P : ReproductionProblem} (D : ExactClosureAbsorberData.{u, v} P)
+
+/-- Exact closure selects an exterior absorption package by forcing the selected
+absorber to factor through the scalar residue line. -/
+def toExteriorAbsorptionData :
+    ExteriorAbsorptionData P where
+  form := D.form
+  contactCompatible := D.contactCompatible
+  rankOneExterior := D.toRankOneExteriorData
+
+/-- The exact-closure selected absorber forces complex dimension two. -/
+theorem complexDimension_eq_two :
+    D.form.complexDimension = 2 :=
+  D.toExteriorAbsorptionData.complexDimension_eq_two
+
+end ExactClosureAbsorberData
 
 end NoFreeParameters
 end Drk

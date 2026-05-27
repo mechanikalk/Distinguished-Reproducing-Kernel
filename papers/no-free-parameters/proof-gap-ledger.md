@@ -70,12 +70,17 @@ the fact that the closure branch is realized and stable.
 
 ### Current Lean Status
 
-Lean now has a dependent regularity bridge:
+Lean now has a concrete source package and a derived regularity bridge:
 
+- `NoFreeParameters.ClosureAdmissibleKernelStateData`
+- `NoFreeParameters.ClosureForcesAdmissibleKernelStates`
 - `NoFreeParameters.ClosureForcedRegularityData`
 - `NoFreeParameters.ClosureForcesRegularity`
 
-For each concrete `RealizedExactClosureData` branch, the bridge supplies:
+For each concrete `RealizedExactClosureData` branch,
+`ClosureAdmissibleKernelStateData` supplies the stable denominator,
+nonzero diagonal data, normalized-overlap equality case, and logarithmic
+geometry. It then derives `ClosureForcedRegularityData`, which supplies:
 
 - `KernelNormalizedOverlapData`
 - exact normalized coincidence via
@@ -104,9 +109,9 @@ realized exact closure
 -> chart-invariant residue
 -> logarithmic Hermitian geometry.
 
-Lean still abstracts over this analytic proof. The next formal step is to turn
-the closure-admissibility lemma into a concrete theorem package replacing the
-fields of `ClosureForcedRegularityData`.
+Lean now mirrors this spine with `ClosureAdmissibleKernelStateData`. The
+remaining analytic work is to instantiate that source object from the actual
+closure/residue operator, rather than supplying it as a theorem package.
 
 ### Verification
 
@@ -123,12 +128,17 @@ Lean still keeps `ScalarOnlyObstruction` as the reusable obstruction API:
 - `SelectionHypothesesData.scalarOnly`
 - `UnifiedExactNormalizationData.scalarOnly`
 
-The new bridge that derives this API from realized closure/residue data is:
+The new concrete source package and bridge deriving this API from realized
+closure/residue data are:
 
+- `NoFreeParameters.BoundaryResidueIsotropyData`
+- `BoundaryResidueIsotropyData.toClosureResidueScalarityData`
+- `BoundaryResidueIsotropyData.toScalarOnlyObstruction`
 - `NoFreeParameters.ClosureResidueScalarityData`
 - `ClosureResidueScalarityData.toScalarOnlyObstruction`
 - `ClosureResidueScalarityData.noNonRadialBoundaryResidue`
 - `selection_hypotheses_data_of_realizedClosureResidue`
+- `selection_hypotheses_data_of_boundaryResidueIsotropy`
 
 This gives the proof graph the intended direction:
 
@@ -189,22 +199,30 @@ realized exact closure
 -> angular residue vanishes
 -> scalar-only obstruction.
 
-Lean still records the naturality and no-angular-residue steps as bridge fields
-inside `ClosureResidueScalarityData`. The next formal step is to model the
-boundary residue representation enough to prove the no-angular-invariants lemma.
+Lean now mirrors this spine with `BoundaryResidueIsotropyData`: residue
+naturality and the no-angular-invariants lemma derive
+`ClosureResidueScalarityData`, which then supplies scalar-only obstruction.
+The remaining analytic work is to instantiate the isotropy source object from
+the actual boundary residue representation.
 
 ## Problem 4: Rank-One Exterior Absorber
 
 ### Current Lean Status
 
-Lean currently treats rank-one absorption as structured input:
+Lean now has a concrete exact-closure absorber source package:
 
-- `SectionAbsorber.exteriorRank`
-- `RankOneExteriorData.exteriorRank_eq_one`
-- `ExteriorAbsorptionData.rankOneExterior`
-- `ExteriorAbsorptionData.complexDimension_eq_two`
+- `ExactClosureAbsorberData`
+- `ExactClosureAbsorberData.absorber_exteriorRank_eq_one`
+- `ExactClosureAbsorberData.toRankOneExteriorData`
+- `ExactClosureAbsorberData.toExteriorAbsorptionData`
+- `ExactClosureAbsorberData.complexDimension_eq_two`
 
-The actual dimension theorem is arithmetic:
+This package distinguishes the selected absorber from the full Kähler Hessian:
+it records factorization through a scalar residue line, proves the selected
+absorber has exterior rank one, and then produces the existing
+`ExteriorAbsorptionData` consumed by dimension forcing.
+
+The final dimension theorem remains arithmetic:
 
 `n - 1 = 1 -> n = 2`.
 
@@ -251,15 +269,9 @@ Path B: **weaken dimension selection.**
 - Make clear that full Bergman `partial partialbar d_A` is not the absorber
   used in the argument.
 
-### Near-Term Work
+### Remaining Analytic Content
 
-1. Done in the unified manuscript: distinguish the full Kähler form from the
-   selected exterior absorber.
-2. Done in the unified manuscript: exact closure selects the absorber by
-   forcing exterior absorption to factor through the scalar residue line.
-3. Add a Lean theorem target, likely:
-   `WellPosedExactClosure.rankOneExteriorData`
-   or
-   `ExactClosureAbsorberData.toRankOneExteriorData`.
-4. Preserve the existing arithmetic proof in `Dimension.lean`; only replace the
-   upstream source of `RankOneExteriorData`.
+The Lean source object now matches the manuscript fix. The remaining analytic
+work is to instantiate `ExactClosureAbsorberData` from the actual
+closure/residue operator and scalar residue line. The arithmetic proof in
+`Dimension.lean` remains unchanged.

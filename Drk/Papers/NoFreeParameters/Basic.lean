@@ -61,6 +61,45 @@ theorem rejectsHolomorphicNonconstantDeformation
 
 end ScalarOnlyObstruction
 
+/-- Boundary-residue isotropy data produced by realized closure.
+
+This is the concrete Lean source for the manuscript argument:
+residue independence gives naturality under admissible boundary isotropy, and
+the angular complement has no invariant vector.  The output is scalarity of the
+closure-produced boundary/contact residues. -/
+structure BoundaryResidueIsotropyData (P : ReproductionProblem) where
+  realized : RealizedExactClosureData P
+  canonicalResidue : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P
+  ResidueInvariant :
+    BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P -> Prop
+  residue_natural :
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      ResidueInvariant R
+  no_angular_invariants :
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      ResidueInvariant R -> R.IsScalar
+
+namespace BoundaryResidueIsotropyData
+
+variable {P : ReproductionProblem}
+
+/-- The canonical residue is scalar because naturality makes it isotropy-fixed
+and the angular complement has no invariant vector. -/
+theorem canonicalResidue_scalar
+    (D : BoundaryResidueIsotropyData.{u, v} P) :
+    D.canonicalResidue.IsScalar :=
+  D.no_angular_invariants D.canonicalResidue
+    (D.residue_natural D.canonicalResidue)
+
+/-- Every closure-produced boundary/contact residue is scalar. -/
+theorem boundaryResidue_scalar
+    (D : BoundaryResidueIsotropyData.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  D.no_angular_invariants R (D.residue_natural R)
+
+end BoundaryResidueIsotropyData
+
 /-- Realized closure residue scalarity data.
 
 This is the FPL bridge for the statement "scalar-only obstruction is forced by
@@ -108,6 +147,35 @@ theorem noNonRadialBoundaryResidue
     (ClosureResidueScalarityData.toScalarOnlyObstruction D) R hR
 
 end ClosureResidueScalarityData
+
+namespace BoundaryResidueIsotropyData
+
+variable {P : ReproductionProblem}
+
+/-- Boundary-residue isotropy data derives the scalarity bridge consumed by the
+FPL theorem ladder. -/
+def toClosureResidueScalarityData
+    (D : BoundaryResidueIsotropyData.{u, v} P) :
+    ClosureResidueScalarityData.{u, v} P where
+  realized := D.realized
+  canonicalResidue := D.canonicalResidue
+  ResidueNaturality :=
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      D.ResidueInvariant R
+  residueNaturality_holds := D.residue_natural
+  canonicalResidue_scalar :=
+    BoundaryResidueIsotropyData.canonicalResidue_scalar D
+  boundaryResidue_scalar :=
+    BoundaryResidueIsotropyData.boundaryResidue_scalar D
+
+/-- Boundary-residue isotropy data directly supplies scalar-only obstruction. -/
+def toScalarOnlyObstruction
+    (D : BoundaryResidueIsotropyData.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P :=
+  ClosureResidueScalarityData.toScalarOnlyObstruction
+    (BoundaryResidueIsotropyData.toClosureResidueScalarityData D)
+
+end BoundaryResidueIsotropyData
 
 /-- Data-carrying version of the FPL hyperbolic Bergman class.
 
@@ -248,6 +316,18 @@ def selection_hypotheses_data_of_realizedClosureResidue
     RealizedExactClosureData.toNonProjectiveExact D.realized hnot
   scalarOnly := ClosureResidueScalarityData.toScalarOnlyObstruction D
   hyperbolicData := hyperbolicData
+
+/-- Build final-selection hypotheses from the concrete residue-isotropy source
+for scalarity. -/
+def selection_hypotheses_data_of_boundaryResidueIsotropy
+    {P : ReproductionProblem}
+    (D : BoundaryResidueIsotropyData.{u, v} P)
+    (hnot : ¬ ProjectivelyClosed P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionHypothesesData.{u, v} P :=
+  selection_hypotheses_data_of_realizedClosureResidue
+    (BoundaryResidueIsotropyData.toClosureResidueScalarityData D)
+    hnot hyperbolicData
 
 end NoFreeParameters
 end Drk

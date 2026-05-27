@@ -187,6 +187,54 @@ noncomputable def ofKernelNormalizedOverlap
 
 end ExactNormalizedCoincidenceData
 
+/-- Closure-admissible kernel-state data.
+
+This is the Lean source object matching the manuscript proof spine:
+realized closure gives nonzero finite kernel states, a stable normalization,
+the equality case for normalized overlap, and the logarithmic geometry.  The
+fields are phrased only in the algebraic form consumed by FPL, so downstream
+files do not depend on a particular Hilbert-space model of the states. -/
+structure ClosureAdmissibleKernelStateData
+    {P : ReproductionProblem.{u}} (realized : RealizedExactClosureData P) where
+  denominator : P.Point -> P.Point -> Complex
+  denominator_ne_zero :
+    ∀ z w : P.Point, denominator z w ≠ 0
+  denominator_diag_eq_kernel_diag :
+    ∀ z : P.Point, denominator z z = P.Kernel z z
+  cauchySchwarz_equality_case :
+    ∀ z w : P.Point, P.Kernel z w / denominator z w = 1 -> z = w
+  geometry : ReproductionGeometry P
+
+namespace ClosureAdmissibleKernelStateData
+
+variable {P : ReproductionProblem.{u}} {realized : RealizedExactClosureData P}
+
+/-- Closure-admissible kernel states supply a kernel-normalized overlap package. -/
+noncomputable def toKernelNormalizedOverlapData
+    (D : ClosureAdmissibleKernelStateData realized) :
+    KernelNormalizedOverlapData P where
+  denominator := D.denominator
+  denominator_ne_zero := D.denominator_ne_zero
+  denominator_diag_eq_kernel_diag := D.denominator_diag_eq_kernel_diag
+
+/-- The normalized overlap equality case follows from the closure-admissible
+kernel-state equality case. -/
+theorem exact_coincidence
+    (D : ClosureAdmissibleKernelStateData realized) :
+    ∀ z w : P.Point,
+      D.toKernelNormalizedOverlapData.normalizedOverlap z w = 1 -> z = w := by
+  intro z w h
+  exact D.cauchySchwarz_equality_case z w h
+
+/-- Closure-admissible kernel states force nonzero diagonal kernel values. -/
+theorem kernel_diag_ne_zero
+    (D : ClosureAdmissibleKernelStateData realized) (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  KernelNormalizedOverlapData.kernel_diag_ne_zero
+    (ClosureAdmissibleKernelStateData.toKernelNormalizedOverlapData D) z
+
+end ClosureAdmissibleKernelStateData
+
 /-- Regularity forced by a realized exact closure branch.
 
 This dependent package is the Lean-facing form of the manuscript claim that
@@ -245,11 +293,60 @@ theorem closure_kernel_component_eq
 
 end ClosureForcedRegularityData
 
+namespace ClosureAdmissibleKernelStateData
+
+variable {P : ReproductionProblem.{u}} {realized : RealizedExactClosureData P}
+
+/-- Closure-admissible kernel states give the closure-forced regularity package. -/
+noncomputable def toClosureForcedRegularityData
+    (D : ClosureAdmissibleKernelStateData realized) :
+    ClosureForcedRegularityData realized where
+  overlap := D.toKernelNormalizedOverlapData
+  exact_coincidence := D.exact_coincidence
+  geometry := D.geometry
+
+end ClosureAdmissibleKernelStateData
+
 /-- The theorem-level assertion that every realized exact closure branch forces
 the regular overlap and geometry package. -/
 def ClosureForcesRegularity (P : ReproductionProblem.{u}) : Prop :=
   ∀ realized : RealizedExactClosureData P,
     Nonempty (ClosureForcedRegularityData realized)
+
+/-- Concrete source theorem form: every realized closure branch has
+closure-admissible kernel states.  This is the Lean analogue of the manuscript's
+closure-admissibility lemma. -/
+def ClosureForcesAdmissibleKernelStates (P : ReproductionProblem.{u}) : Prop :=
+  ∀ realized : RealizedExactClosureData P,
+    Nonempty (ClosureAdmissibleKernelStateData realized)
+
+namespace ClosureForcesAdmissibleKernelStates
+
+variable {P : ReproductionProblem.{u}}
+
+/-- Extract closure-admissible kernel-state data from the theorem source. -/
+noncomputable def data (h : ClosureForcesAdmissibleKernelStates P)
+    (realized : RealizedExactClosureData P) :
+    ClosureAdmissibleKernelStateData realized :=
+  Classical.choice (h realized)
+
+/-- Closure-admissible kernel states imply the regularity theorem package. -/
+theorem toClosureForcesRegularity
+    (h : ClosureForcesAdmissibleKernelStates P) :
+    ClosureForcesRegularity P := by
+  intro realized
+  exact
+    ⟨ClosureAdmissibleKernelStateData.toClosureForcedRegularityData
+      (ClosureForcesAdmissibleKernelStates.data h realized)⟩
+
+/-- The concrete source theorem gives nonzero diagonal kernel values. -/
+theorem kernel_diag_ne_zero (h : ClosureForcesAdmissibleKernelStates P)
+    (realized : RealizedExactClosureData P) (z : P.Point) :
+    P.Kernel z z ≠ 0 :=
+  ClosureAdmissibleKernelStateData.kernel_diag_ne_zero
+    (ClosureForcesAdmissibleKernelStates.data h realized) z
+
+end ClosureForcesAdmissibleKernelStates
 
 namespace ClosureForcesRegularity
 
