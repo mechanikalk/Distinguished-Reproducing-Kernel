@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.7em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Gcal}{\mathsf G}
+\newcommand{\muast}{\mu_*}
+\newcommand{\Pimet}{\Pi_{\mathrm{met}}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\barG}{\bar{\mathsf G}_K}
+\newcommand{\GK}{\mathsf G_K}
+\newcommand{\TK}{T_K}
+\newcommand{\Sigmap}{\Sigma'}
+\newcommand{\rhoTheta}{\rho_{\Theta}^{(2)}}
+\newcommand{\aTheta}{a_{\Theta}}
+\newcommand{\PhiTheta}{\Phi_{\Theta}}
+\newcommand{\Mtheta}{M_{\Theta}^{(2)}}
+\newcommand{\SigmaTheta}{\Sigma_{\Theta}^{(2)}}
+\newcommand{\McylTheta}{M_{\Theta,\mathrm{cyl}}^{(2)}}
+
+\title{\textbf{Dark Matter Without Particles}\\
+\large Galaxy-Scale Phenomenology from Second-Order Radial Susceptibility}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern astrophysics often invokes an invisible dark-matter particle to explain galactic mass discrepancies, while empirical scaling laws such as the baryonic Tully-Fisher relation suggest a structural relation between baryonic mass and gravitational response.  Distinguished Reproducing Kernel (DRK) exact closure recasts this tension without introducing a dark particle sector or an ad hoc modification of gravity.  In the DRK sector-response calculus, ordinary baryonic mass is the metric projection of the first radial response, $R_\Theta=D_\Theta T_K$.  This paper identifies the phenomena traditionally attributed to galactic dark matter with the metric projection of the leading second-order radial susceptibility, $H_{\Theta\Theta}=D_\Theta D_\Theta T_K$.  In the weak scalar branch representative, the induced dark closure load $\rho_\Theta^{(2)}:=\Pi_{\rm met}(H_{\Theta\Theta})$ is defined as the effective source residual left after subtracting the baryonic first-response source.  In the low-response closure-saturation regime, this susceptibility has the asymptotic $g\simeq\sqrt{a_\Theta g_b}$.  From this geometric asymptotic follow flat exterior rotation curves, the baryonic Tully-Fisher scaling $v_f^4=\bar{\mathsf G}_K M_b a_\Theta$, and the radial acceleration relation.  Because the induced load projects as a true metric source density, $\rho_\Theta^{(2)}(r)\simeq v_f^2/(4\pi\bar{\mathsf G}_K r^2)$, it also fixes the weak-lensing amplitude $\alpha_\Theta\simeq2\pi v_f^2/c^2$ in the corresponding no-slip scalar representative.  The inferred galactic halo is therefore a branch-metric projection of radial closure susceptibility, not an independent particle sector.
+\end{abstract}
+
+\section{Introduction}
+
+The usual dark-matter inference begins with a mismatch between visible baryonic sources and branch-resolved metric behavior: rotation curves remain approximately flat, baryonic mass obeys a tight Tully-Fisher scaling, the observed acceleration tracks baryonic acceleration through a characteristic transition scale, and lensing analyses require a metric-visible source rather than merely a test-particle correction \cite{Rubin1980,TullyFisher1977,McGaugh2000,McGaugh2016}.  In standard language, this mismatch is modeled by an additional matter component.  In DRK, the same mismatch has a different natural location: the second radial response of exact closure.
+
+The key point is structural.  The closure notation and sector-response language are imported from the DRK/FPL and sectoral-response manuscripts \cite{KrederDRK,KrederFPL,KrederResponse}.  Resolving the exact closure update
+\begin{equation}
+    T_K(\Sigma)=(K,\Sigma')
+\end{equation}
+into the four response directions
+\begin{equation}
+    q,\qquad u,\qquad \mathcal A,\qquad \Theta
+\end{equation}
+produces a sectoral response hierarchy.  The first radial response $R_\Theta=D_\Theta T_K$ supplies the leading radial load.  This is the DRK object whose weak branch projection is normally interpreted as the mass-sourced gravitational response.  The first nontrivial self-response of that radial channel is
+\begin{equation}
+    H_{\Theta\Theta}=D_\Theta D_\Theta T_K.
+\end{equation}
+If this second-order radial response has a metric-visible projection, then ordinary branch observers infer it as additional source.  The name ``dark matter'' then refers to the metric inference of induced radial closure load.
+
+For clarity, this paper distinguishes two metric representatives.  The first-order radial metric representative is the weak branch projection of $R_\Theta$ and is the ordinary mass/radial metric channel.  The second-order radial metric representative is the weak branch projection of $H_{\Theta\Theta}$ and is the induced dark closure-load channel.  These are not two unrelated metrics.  They are two orders of the same radial closure response after projection to a metric branch.
+
+This paper develops that statement directly from the response hierarchy of $T_K$.  No additional closure operator, cosmological rate, or independent dark sector is introduced.  The branch-average effective coupling is denoted $\bar{\mathsf G}_K$, with the observed Newtonian value recovered as its ordinary local weak-branch approximation.
+
+The main result is sharp.  The upstream closure-saturation analysis gives the low-response radial susceptibility asymptotic
+\begin{equation}
+    g\simeq \sqrt{a_\Theta g_b},
+\end{equation}
+and the primary galaxy-scale dark-matter observables follow.  The radial closure susceptibility produces an exterior density proportional to $r^{-2}$, a flat circular speed, and the baryonic Tully-Fisher scaling.  Because the induced object is defined as a metric projection, its weak-lensing amplitude is fixed by the same exterior density rather than by an independent halo assignment.
+
+\section{Sectoral Responses of Exact Closure}
+
+The derivative objects used in this paper are not primitive fields.  They are sectoral responses of the exact closure operator: they measure how the closure update changes when the realized branch is varied in one resolved direction.  Only after branch projection do these responses appear as effective classical sources, forces, or fields.
+
+The four directions separate roles that are usually blended together in classical notation.  The configuration direction $q$ records local placement or shape of the realized state.  The update direction $u$ records closure transport or branch progression.  The phase/connection direction $\mathcal A$ records the phase-sensitive channel that later projects as radiative, gauge, or connection structure.  The radial/modulus direction $\Theta$ records the mass-like, metric-load, or radial contrast channel.  The dark-matter question belongs to the radial channel: it asks whether the second radial response of exact closure has a metric projection that an observer would infer as additional source.
+
+\begin{definition}[Resolved response directions]
+The four resolved directions are
+\begin{equation}
+    q,\qquad u,\qquad \Acal,\qquad \Theta.
+\end{equation}
+Here $q$ is local configuration, $u$ is local closure transport/update, $\Acal$ is the phase/connection projection, and $\Theta$ is the radial/modulus projection.
+\end{definition}
+
+\begin{definition}[First, second, and third responses]
+For $a,b,c\in\{q,u,\Acal,\Theta\}$ define
+\begin{align}
+    R_a &:= D_aT_K,\\
+    H_{ab} &:= D_bR_a=D_bD_aT_K,\\
+    \mathfrak T_{abc} &:= D_cH_{ab}=D_cD_bD_aT_K.
+\end{align}
+The $R_a$ are first-order closure responses, the $H_{ab}$ are second-order closure susceptibilities, and the $\mathfrak T_{abc}$ are third-order variations of susceptibility.  The letter $H$ is used in the Hessian sense: it denotes the derivative of a first-order response with respect to a second resolved direction.
+\end{definition}
+
+The radial sector is
+\begin{equation}
+    R_\Theta=D_\Theta T_K,
+\end{equation}
+and its leading self-response is
+\begin{equation}
+    H_{\Theta\Theta}=D_\Theta D_\Theta T_K.
+\end{equation}
+This is the distinguished second-order object in the present paper.
+
+The placement of $H_{\Theta\Theta}$ is not ad hoc within the response hierarchy.  The upstream sectoral-response manuscript records the derivative classification of $T_K$: configuration response, transport response, phase/connection response, radial mass response, inertial response, radiative response, metric response, and material susceptibility occupy mapped positions, while a small residual set has no accepted direct classical force equation \cite{KrederResponse}.  The present paper imports that classification and focuses on one such residual object, $H_{\Theta\Theta}$, interpreting its metric projection as the effective source conventionally inferred as dark matter.
+
+\section{Metric Projection and Effective Coupling}
+
+The radial coordinate $\Theta$ is inherited from the modulus/contrast sector of the closure response.  In the exact kernel geometry it is dimensionless.  A weak scalar metric representative is obtained by writing
+\begin{equation}
+    \Phi_\Theta:=c^2\Theta.
+\end{equation}
+The observable radial acceleration is therefore
+\begin{equation}
+    g:=|\nabla\Phi_\Theta|=c^2|\nabla\Theta|.
+\end{equation}
+
+The word ``metric'' is used here only after branch projection.  Before projection, $R_\Theta$ and $H_{\Theta\Theta}$ are closure responses.  After projection, $R_\Theta$ gives the ordinary first-order radial metric representative associated with baryonic mass, while $H_{\Theta\Theta}$ gives a second-order radial metric representative.  The second representative is not a second spacetime metric; it is an induced contribution to the same metric source channel.
+
+\begin{definition}[Effective branch coupling]
+Let
+\begin{equation}
+    \GK(q,u,\Acal,\Theta)
+\end{equation}
+denote the effective branch-resolved gravitational coupling obtained after metric projection of radial closure stiffness.  Its branch-background value is
+\begin{equation}
+    \barG:=\langle \GK(q,u,\Acal,\Theta)\rangle_{\mu_*}.
+\end{equation}
+The observed Newtonian value is the ordinary local weak-branch approximation
+\begin{equation}
+    G_N\simeq \barG.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Weak metric-source projection]
+In the weak scalar branch representative, the metric-source projection
+\[
+    \Pimet
+\]
+maps a radial response contribution to the scalar source density it contributes to the same Poisson source channel as the first radial response.  For the resolved radial potential $\Phi_\Theta$ and baryonic first-response source $\rho_b$, the induced second-order source is the residual
+\begin{equation}
+    \rhoTheta
+    :=
+    \Pimet(H_{\Theta\Theta})
+    :=
+    \frac{1}{4\pi\barG}\nabla^2\Phi_\Theta-\rho_b.
+    \label{eq:rho-residual}
+\end{equation}
+The equality may be read distributionally when the baryonic source is compact or singular.  Thus $\rhoTheta$ is not assigned as a separate matter component; it is the metric-source residual of the second radial response after subtracting the baryonic first-response source.
+\end{definition}
+
+\begin{definition}[Induced dark closure load]
+The induced dark closure load is the metric-source projection
+\begin{equation}
+    \rhoTheta:=\Pimet(H_{\Theta\Theta})
+\end{equation}
+defined in \eqref{eq:rho-residual}.  The effective weak source is
+\begin{equation}
+    \rho_{\rm eff}=\rho_b+\rhoTheta.
+\end{equation}
+Accordingly, the weak projected source equation is
+\begin{equation}
+    \nabla^2\Phi_\Theta
+    =
+    4\pi\barG(\rho_b+\rhoTheta).
+    \label{eq:poisson-eff}
+\end{equation}
+\end{definition}
+
+Equation \eqref{eq:poisson-eff} is the branch-level source statement.  It is stronger than a test-particle force modification: the induced response is metric-visible because it is defined as a projected source.
+
+\section{Radial Susceptibility and Exterior Halo Formation}
+
+A constant local multiplier of baryonic density does not produce an extended halo.  This simple observation fixes the type of radial susceptibility required.
+
+\begin{proposition}[Constant local susceptibility is only a renormalization]
+If
+\begin{equation}
+    \rhoTheta=\lambda\rho_b
+\end{equation}
+with constant $\lambda$, then the induced component cannot produce an exterior halo outside a compact baryonic source.
+\end{proposition}
+
+\begin{proof}
+Outside the baryonic support, $\rho_b=0$.  Hence $\rhoTheta=0$ as well.  The effective source becomes $(1+\lambda)\rho_b$, which changes the normalization of the baryonic source but supplies no extended exterior density profile.
+\end{proof}
+
+The required second-order response is therefore not a constant multiplier.  It must be a nonlinear radial susceptibility of the closure response.  In a weak scalar representative, the minimal scalar form is the AQUAL/MOND-type susceptibility equation \cite{Milgrom1983,BekensteinMilgrom1984}
+\begin{equation}
+    \nabla\cdot\left[
+    \mu\!\left(\frac{|\nabla\Phi_\Theta|}{\aTheta}\right)
+    \nabla\Phi_\Theta
+    \right]
+    =
+    4\pi\barG\rho_b.
+    \label{eq:aqual}
+\end{equation}
+Here $\aTheta$ is the radial susceptibility transition scale.  The high-response regime satisfies
+\begin{equation}
+    \mu(x)\to 1\qquad (x\gg1),
+\end{equation}
+while the closure-saturation regime satisfies
+\begin{equation}
+    \mu(x)\sim x\qquad (x\ll1).
+    \label{eq:mu-low}
+\end{equation}
+
+\begin{proposition}[Susceptibility-source equivalence]
+Suppose $\Phi_\Theta$ satisfies the nonlinear radial susceptibility equation \eqref{eq:aqual}, and define $\rhoTheta$ by the residual projection \eqref{eq:rho-residual}.  Then $\Phi_\Theta$ also satisfies the effective source equation \eqref{eq:poisson-eff}, with
+\begin{equation}
+    \rhoTheta
+    =
+    \frac{1}{4\pi\barG}
+    \nabla\cdot\left[
+        \left(
+        1-\mu\!\left(\frac{|\nabla\Phi_\Theta|}{\aTheta}\right)
+        \right)
+        \nabla\Phi_\Theta
+    \right].
+    \label{eq:rho-mu-residual}
+\end{equation}
+Conversely, any $\Phi_\Theta$ satisfying \eqref{eq:poisson-eff} with $\rhoTheta$ given by \eqref{eq:rho-mu-residual} satisfies \eqref{eq:aqual}.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:aqual} gives
+\[
+    4\pi\barG\rho_b
+    =
+    \nabla\cdot\left[
+        \mu\!\left(\frac{|\nabla\Phi_\Theta|}{\aTheta}\right)
+        \nabla\Phi_\Theta
+    \right].
+\]
+Subtract this from $\nabla^2\Phi_\Theta=\nabla\cdot\nabla\Phi_\Theta$ and divide by $4\pi\barG$.  The result is \eqref{eq:rho-mu-residual}, which is exactly the residual definition \eqref{eq:rho-residual}.  Rearranging gives \eqref{eq:poisson-eff}.  The converse is the same algebra in reverse.
+\end{proof}
+
+\begin{theorem}[Imported low-response closure saturation]
+In the low-response radial regime, exact closure forces the weak scalar radial susceptibility asymptotic
+\begin{equation}
+    \mu(x)\sim x.
+\end{equation}
+Equivalently, the observed radial acceleration satisfies
+\begin{equation}
+    g\simeq\sqrt{\aTheta g_b}.
+\end{equation}
+\end{theorem}
+
+This is the local galaxy-scale representative of second-order radial closure saturation, imported from the upstream exact closure-saturation analysis and the sectoral response calculus \cite{KrederThermo,KrederResponse}.  The rest of the manuscript records the metric-source and observational consequences of that imported saturation law.
+
+\section{Galaxy-Scale Consequences}
+
+\subsection{Exterior law for an isolated baryonic source}
+
+Let a compact baryonic source have total baryonic mass $M_b$.  In the exterior, equation \eqref{eq:aqual} gives
+\begin{equation}
+    \mu\left(\frac{g}{\aTheta}\right)g=g_b,
+\end{equation}
+where
+\begin{equation}
+    g_b=\frac{\barG M_b}{r^2}.
+\end{equation}
+In the low-response regime \eqref{eq:mu-low},
+\begin{equation}
+    \frac{g^2}{\aTheta}\simeq g_b,
+\end{equation}
+and therefore
+\begin{equation}
+    g(r)\simeq \frac{\sqrt{\barG M_b\aTheta}}{r}.
+    \label{eq:deep-g}
+\end{equation}
+
+\begin{theorem}[Flat exterior rotation curves]
+In the low-response closure-saturation regime, the exterior circular speed of a test body tends to a constant.
+\end{theorem}
+
+\begin{proof}
+The circular speed satisfies
+\begin{equation}
+    v_c^2(r)=rg(r).
+\end{equation}
+Using \eqref{eq:deep-g},
+\begin{equation}
+    v_c^2(r)\simeq \sqrt{\barG M_b\aTheta},
+\end{equation}
+which is independent of $r$.
+\end{proof}
+
+\begin{corollary}[Baryonic Tully-Fisher law]
+The asymptotic flat speed $v_f$ satisfies
+\begin{equation}
+    v_f^4=\barG M_b\aTheta.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Squaring $v_f^2=\sqrt{\barG M_b\aTheta}$ gives the result.
+\end{proof}
+
+\subsection{Induced exterior source}
+
+The effective enclosed mass inferred from the metric projection is
+\begin{equation}
+    M_{\rm eff}(r)=\frac{r^2g(r)}{\barG}.
+\end{equation}
+Using \eqref{eq:deep-g},
+\begin{equation}
+    M_{\rm eff}(r)
+    \simeq
+    \frac{\sqrt{\barG M_b\aTheta}}{\barG}r.
+\end{equation}
+Subtracting the compact baryonic contribution in the exterior gives the induced second-order closure mass
+\begin{equation}
+    \Mtheta(r)\propto r.
+\end{equation}
+Consequently,
+\begin{equation}
+    \rhoTheta(r)
+    =
+    \frac{1}{4\pi r^2}\frac{\dd \Mtheta}{\dd r}
+    \simeq
+    \frac{v_f^2}{4\pi\barG r^2}.
+    \label{eq:rho-r2}
+\end{equation}
+
+\begin{theorem}[Induced isothermal halo scaling]
+The low-response radial susceptibility produces an induced metric-visible exterior density
+\begin{equation}
+    \rhoTheta(r)\propto r^{-2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:rho-r2} gives the result directly.
+\end{proof}
+
+\subsection{Radial acceleration relation}
+
+Let
+\begin{equation}
+    g_{\rm obs}:=g,
+    \qquad
+    g_b:=\frac{\barG M_b(r)}{r^2}
+\end{equation}
+be the observed and baryonic accelerations in a disk-averaged or sphericalized representative.  Equation \eqref{eq:aqual} gives a relation of the form
+\begin{equation}
+    g_{\rm obs}=\nu\left(\frac{g_b}{\aTheta}\right)g_b,
+\end{equation}
+with limiting behavior
+\begin{equation}
+    \nu(y)\to1\quad(y\gg1),
+    \qquad
+    \nu(y)\sim y^{-1/2}\quad(y\ll1).
+\end{equation}
+Thus the radial acceleration relation is the observed weak-scalar profile of the second-order radial susceptibility, with the observational relation serving as the empirical galaxy-scale profile to be matched \cite{McGaugh2016}.
+
+\section{Lensing Projection}
+
+The induced component must enter the metric source, not only the motion of massive test bodies.  The clean lensing statement is therefore an amplitude statement in the weak no-slip scalar representative, not a claim extracted from any model-dependent cluster-merger reconstruction.  Metric visibility is built into the definition
+\begin{equation}
+    \rhoTheta:=\Pimet(H_{\Theta\Theta}).
+\end{equation}
+The weak lensing potential is therefore sourced by
+\begin{equation}
+    \rho_b+\rhoTheta.
+\end{equation}
+For the exterior scaling \eqref{eq:rho-r2}, the projected mass profile has not only the same order as an isothermal halo, but a fixed amplitude.  Let $R$ be the projected impact radius.  Then
+\begin{equation}
+    \SigmaTheta(R)
+    =
+    \int_{-\infty}^{\infty}
+    \rhoTheta\!\left(\sqrt{R^2+z^2}\right)\dd z
+    \simeq
+    \frac{v_f^2}{4\barG R}.
+    \label{eq:lensing-sigma}
+\end{equation}
+The induced projected cylindrical mass is therefore
+\begin{equation}
+    \McylTheta(<R)
+    =
+    2\pi\int_0^R\SigmaTheta(R')R'\dd R'
+    \simeq
+    \frac{\pi v_f^2}{2\barG}R.
+    \label{eq:lensing-cylmass}
+\end{equation}
+In the corresponding weak-lensing representative, the induced deflection amplitude is
+\begin{equation}
+    \alpha_\Theta(R)
+    =
+    \frac{4\barG\,\McylTheta(<R)}{c^2R}
+    \simeq
+    \frac{2\pi v_f^2}{c^2}.
+    \label{eq:lensing-deflection}
+\end{equation}
+Thus the same flat-speed amplitude that appears in the rotation curve fixes the leading lensing amplitude.
+
+\begin{proposition}[Weak-lensing amplitude]
+If the exterior induced source is
+\begin{equation}
+    \rhoTheta(r)\simeq \frac{v_f^2}{4\pi\barG r^2},
+\end{equation}
+then its projected surface density, cylindrical mass, and weak no-slip deflection amplitude are given by \eqref{eq:lensing-sigma}, \eqref{eq:lensing-cylmass}, and \eqref{eq:lensing-deflection}.
+\end{proposition}
+
+\begin{proof}
+Substituting \eqref{eq:rho-r2} into the line-of-sight projection gives
+\[
+    \SigmaTheta(R)
+    =
+    \frac{v_f^2}{4\pi\barG}
+    \int_{-\infty}^{\infty}\frac{\dd z}{R^2+z^2}
+    =
+    \frac{v_f^2}{4\barG R}.
+\]
+Integrating this surface density over the projected disk gives
+\[
+    \McylTheta(<R)
+    =
+    2\pi\int_0^R \frac{v_f^2}{4\barG}\dd R'
+    =
+    \frac{\pi v_f^2}{2\barG}R.
+\]
+The standard weak no-slip scalar deflection formula then gives
+\[
+    \alpha_\Theta(R)
+    =
+    \frac{4\barG\,\McylTheta(<R)}{c^2R}
+    \simeq
+    \frac{2\pi v_f^2}{c^2}.
+    \]
+\end{proof}
+
+\section{Radial Transition Scale}
+
+The acceleration scale $\aTheta$ is the radial susceptibility transition scale of the second-order closure response.  It marks the change from the high-response linear regime $\mu(x)\to1$ to the low-response closure-saturation regime $\mu(x)\sim x$.  It is not introduced as a new closure law or as a cosmological rate.  It is the branch-metric scale at which the radial self-response $H_{\Theta\Theta}$ becomes the leading exterior susceptibility.
+
+The scale $\aTheta$ is a universal response-scale parameter of the weak scalar projection, not a galaxy-by-galaxy halo parameter.  In observational comparison, $\aTheta$ is fixed once by the same galaxy-scale relation throughout the sample:
+\begin{equation}
+    v_f^4=\barG M_b\aTheta.
+\end{equation}
+Thus $\aTheta$ is measured by the baryonic Tully-Fisher normalization and then used universally in the rotation-curve, acceleration-relation, and lensing projections.  It is the projected scale of saturated second-order radial susceptibility.
+
+\section{Predictions and Empirical Program}
+
+The paper yields a direct empirical program.
+
+\begin{enumerate}[label=(\arabic*)]
+    \item Given a baryonic mass model, solve \eqref{eq:aqual} with a universal $\aTheta$ and branch-average $\barG$.
+    \item Test the resulting $v_c(r)$ against galaxy rotation curves.
+    \item Test the asymptotic law $v_f^4=\barG M_b\aTheta$ over a broad baryonic mass range.
+    \item Reconstruct the empirical radial acceleration relation as the observed profile of the radial susceptibility function.
+    \item Use the same induced source $\rhoTheta=\Pimet(H_{\Theta\Theta})$ to compute galaxy-galaxy and weak-lensing profiles.
+\end{enumerate}
+
+The theory is predictive at the galaxy level because the same transition scale $\aTheta$ and the same induced source $\rhoTheta$ appear in rotation curves, acceleration relations, and lensing.  The induced component is not separately assigned galaxy-by-galaxy halo parameters; it is determined by the metric projection of the second radial response.
+
+\section{Conclusion}
+
+The galaxy-scale dark-matter problem has a precise DRK location.  The relevant object is not an additional particle species and not a primitive modification of Newton's constant.  It is the second radial metric representative obtained from the second radial response of exact closure,
+\begin{equation}
+    H_{\Theta\Theta}=D_\Theta D_\Theta T_K.
+\end{equation}
+Its metric projection
+\begin{equation}
+    \rhoTheta=\Pimet(H_{\Theta\Theta})
+\end{equation}
+is the induced dark closure load.  In the low-response closure-saturation regime,
+\begin{equation}
+    g\simeq\sqrt{\aTheta g_b},
+\end{equation}
+which gives
+\begin{equation}
+    v_f^4=\barG M_b\aTheta
+\end{equation}
+and
+\begin{equation}
+    \rhoTheta(r)\simeq \frac{v_f^2}{4\pi\barG r^2}.
+\end{equation}
+Thus flat rotation curves, baryonic Tully-Fisher scaling, the radial acceleration relation, the induced exterior source amplitude, and the weak-lensing deflection amplitude arise as consequences of a single second-order radial closure susceptibility.
+
+\appendix
+
+\section{Notation Summary}
+
+\begin{longtable}{@{}p{0.25\linewidth}p{0.68\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$T_K(\Sigma)=(K,\Sigma')$ & Expanded exact closure update \\
+$K$ & Distinguished reproducing kernel \\
+$q$ & Local configuration direction \\
+$u$ & Local closure transport/update direction \\
+$\Acal$ & Phase/connection/radiative projection \\
+$\Theta$ & Radial/modulus projection \\
+$R_a=D_aT_K$ & First-order sectoral closure response \\
+$H_{ab}=D_bD_aT_K$ & Second-order closure susceptibility \\
+$\mathfrak T_{abc}=D_cD_bD_aT_K$ & Third-order variation of susceptibility \\
+$H_{\Theta\Theta}$ & Second-order radial self-response / radial closure susceptibility \\
+$\Phi_\Theta=c^2\Theta$ & Weak scalar radial metric representative \\
+$g=|\nabla\Phi_\Theta|$ & Observable radial acceleration \\
+$\GK(q,u,\Acal,\Theta)$ & Effective branch-resolved gravitational coupling \\
+$\bar{\mathsf G}_K$ & Branch-background effective gravitational coupling \\
+$\rhoTheta$ & Metric-visible induced second-order radial source / dark closure load \\
+$\aTheta$ & Radial susceptibility transition scale \\
+$\SigmaTheta$ & Projected induced surface density \\
+$\alpha_\Theta$ & Weak no-slip scalar deflection amplitude of the induced source \\
+\bottomrule
+\end{longtable}
+
+
+\begin{thebibliography}{99}
+\bibitem{KrederDRK}
+K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\mathbb C\mathbb H^2$}, preprint, 2026.
+
+\bibitem{KrederResponse}
+K. J. Kreder III, \emph{A Sectoral Response Calculus for Exact Closure}, preprint, 2026.
+
+\bibitem{KrederThermo}
+K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities}, preprint, 2026.
+
+\bibitem{Zwicky1933}
+F. Zwicky, \emph{Die Rotverschiebung von extragalaktischen Nebeln}, Helvetica Physica Acta \textbf{6} (1933), 110--127.
+
+\bibitem{Rubin1980}
+V. C. Rubin, N. Thonnard, and W. K. Ford Jr., \emph{Rotational properties of 21 SC galaxies with a large range of luminosities and radii, from NGC 4605 ($R=4$ kpc) to UGC 2885 ($R=122$ kpc)}, The Astrophysical Journal \textbf{238} (1980), 471--487.
+
+\bibitem{TullyFisher1977}
+R. B. Tully and J. R. Fisher, \emph{A new method of determining distances to galaxies}, Astronomy and Astrophysics \textbf{54} (1977), 661--673.
+
+\bibitem{McGaugh2000}
+S. S. McGaugh, J. M. Schombert, G. D. Bothun, and W. J. G. de Blok, \emph{The baryonic Tully-Fisher relation}, The Astrophysical Journal Letters \textbf{533} (2000), L99--L102.
+
+\bibitem{Milgrom1983}
+M. Milgrom, \emph{A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis}, The Astrophysical Journal \textbf{270} (1983), 365--370.
+
+\bibitem{BekensteinMilgrom1984}
+J. Bekenstein and M. Milgrom, \emph{Does the missing mass problem signal the breakdown of Newtonian gravity?}, The Astrophysical Journal \textbf{286} (1984), 7--14.
+
+\bibitem{McGaugh2016}
+S. S. McGaugh, F. Lelli, and J. M. Schombert, \emph{The radial acceleration relation in rotationally supported galaxies}, Physical Review Letters \textbf{117} (2016), 201101.
+
+\end{thebibliography}
+
+\end{document}

@@ -191,6 +191,37 @@ theorem kernelSubstate_ssubset_closedState :
     rw [kernelSubstate, Set.mem_singleton_iff] at hx
     exact S.extra_ne_kernelPart hx
 
+/-- A candidate input state is admissible for this exact closure witness when
+it already contains the maintained-kernel representative and the state closure
+has the exact output required by the witness.
+
+This records the domain point: exact closure is not evaluated on arbitrary
+counterfactual states that have forgotten the kernel they are supposed to
+close. -/
+def admissibleInputState (stateSet : Set S.State) : Prop :=
+  S.kernelPart ∈ stateSet ∧
+    S.stateClosure stateSet = (S.maintainedKernel, S.closedState)
+
+/-- The input state of an exact closed-state witness is admissible. -/
+theorem inputState_admissible :
+    S.admissibleInputState S.inputState :=
+  ⟨S.kernel_mem_inputState, S.stateClosure_inputState_eq⟩
+
+/-- Any admissible input state already encodes the maintained kernel through
+the stored kernel representative. -/
+theorem admissibleInputState_encodes_kernel
+    {stateSet : Set S.State} (hstateSet : S.admissibleInputState stateSet) :
+    S.kernelPart ∈ stateSet :=
+  hstateSet.1
+
+/-- A state that omits the maintained-kernel representative is not admissible
+for this exact closure witness. -/
+theorem not_admissible_without_kernelEncoding
+    {stateSet : Set S.State} (hstateSet : S.kernelPart ∉ stateSet) :
+    ¬ S.admissibleInputState stateSet := by
+  intro hAdmissible
+  exact hstateSet (S.admissibleInputState_encodes_kernel hAdmissible)
+
 end ExactClosedState
 
 /-- Exact fixed point reproduction in the DRK sense.
@@ -388,6 +419,69 @@ theorem closureStableInTopology (D : RealizedExactClosureData P) :
     D.ClosureStableInTopology :=
   D.closure_stable_in_topology
 
+/-- The integral-domain facts that make the displayed exact-closure equation
+well typed.
+
+The pair-valued law `T_K(Σ) = (K, Σ')` is not asserted for an arbitrary
+kernel-state pair.  In a realized closure package it is asserted only together
+with the stable cutoff/residue data that defines the closure operator. -/
+structure IntegralWellPosed (D : RealizedExactClosureData P) : Prop where
+  stableBoundaryResidue : D.StableBoundaryResidue
+  independentCutoff : D.IndependentCutoff
+  independentBoundaryChart : D.IndependentBoundaryChart
+  independentAngularFrame : D.IndependentAngularFrame
+  independentRegularization : D.IndependentRegularization
+  closureStableInTopology : D.ClosureStableInTopology
+
+/-- A realized exact-closure datum carries the integral well-posedness facts
+needed to state the exact equation. -/
+theorem integralWellPosed (D : RealizedExactClosureData P) :
+    IntegralWellPosed D where
+  stableBoundaryResidue := D.stable_boundaryResidue
+  independentCutoff := D.independent_cutoff
+  independentBoundaryChart := D.independent_boundaryChart
+  independentAngularFrame := D.independent_angularFrame
+  independentRegularization := D.independent_regularization
+  closureStableInTopology := D.closure_stable_in_topology
+
+/-- The realized exact-closure equation and the integral-domain facts are
+carried by the same datum. -/
+theorem exactEquation_has_integralWellPosedDomain
+    (D : RealizedExactClosureData P) :
+    D.exactState.closureOutput = (P.Kernel, D.exactState.closedState) ∧
+      IntegralWellPosed D :=
+  ⟨D.closureOutput_eq_kernel_closedState, D.integralWellPosed⟩
+
+/-- A candidate input state belongs to the realized closure domain when it is
+admissible for the exact closed-state witness and the cutoff/residue closure
+operator is integral-well-posed. -/
+def admissibleSigma (D : RealizedExactClosureData P)
+    (stateSet : Set D.exactState.State) : Prop :=
+  D.exactState.admissibleInputState stateSet ∧ IntegralWellPosed D
+
+/-- The input state of a realized exact-closure datum is an admissible `Σ`. -/
+theorem inputState_admissibleSigma (D : RealizedExactClosureData P) :
+    D.admissibleSigma D.exactState.inputState :=
+  ⟨D.exactState.inputState_admissible, D.integralWellPosed⟩
+
+/-- Every admissible `Σ` already contains the maintained-kernel representative. -/
+theorem admissibleSigma_encodes_kernel
+    (D : RealizedExactClosureData P)
+    {stateSet : Set D.exactState.State}
+    (hstateSet : D.admissibleSigma stateSet) :
+    D.exactState.kernelPart ∈ stateSet :=
+  D.exactState.admissibleInputState_encodes_kernel hstateSet.1
+
+/-- A state that omits the maintained kernel representative is outside the
+realized closure domain. -/
+theorem not_admissibleSigma_without_kernelEncoding
+    (D : RealizedExactClosureData P)
+    {stateSet : Set D.exactState.State}
+    (hstateSet : D.exactState.kernelPart ∉ stateSet) :
+    ¬ D.admissibleSigma stateSet := by
+  intro hAdmissible
+  exact hstateSet (D.admissibleSigma_encodes_kernel hAdmissible)
+
 /-- Adding projective exclusion turns realized exact closure into the existing
 non-projective exactness package. -/
 theorem toNonProjectiveExact (D : RealizedExactClosureData P)
@@ -412,23 +506,6 @@ variable {P : ReproductionProblem}
 noncomputable def data (h : WellPosedExactClosure P) :
     RealizedExactClosureData.{u} P :=
   Classical.choice h
-
-/-- Well-posed exact closure includes exact fixed-point reproduction. -/
-theorem toExactFixedPoint (h : WellPosedExactClosure P) :
-    ExactFixedPoint P :=
-  RealizedExactClosureData.toExactFixedPoint (h.data)
-
-/-- Well-posed exact closure preserves the maintained kernel component. -/
-theorem closure_kernel_component_eq
-    (h : WellPosedExactClosure P) :
-    P.Closure P.Kernel = P.Kernel :=
-  RealizedExactClosureData.closure_kernel_component_eq (h.data)
-
-/-- Well-posed exact closure carries a stable boundary residue. -/
-theorem stableBoundaryResidue
-    (h : WellPosedExactClosure P) :
-    h.data.StableBoundaryResidue :=
-  RealizedExactClosureData.stableBoundaryResidue (h.data)
 
 end WellPosedExactClosure
 

@@ -1,0 +1,815 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{postulate}[theorem]{Postulate}
+
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\dmu}{d\mu_*}
+\newcommand{\HJ}{\operatorname{HJ}}
+\newcommand{\RadMet}{\operatorname{RadMet}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\GK}{G_K}
+\newcommand{\barGK}{\overline{G}_K}
+
+\title{\textbf{Gravitational Structure from the Distinguished Reproducing Kernel}\\
+Hamilton--Jacobi gravity as the canonical completion of the radial--metric projection sector}
+\author{Karl J. Kreder III}
+\date{May 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Taking as upstream input the Distinguished Reproducing Kernel fixed-point law,
+the exact-normalized semiclassical Hamilton--Jacobi branch, and the
+sectoral response calculus of exact closure, this paper develops
+the gravitational specialization of the closure-selected branch.  The key
+input from \emph{A Sectoral Response Calculus for Exact Closure} is that exact closure is most accurately
+written as a maintained-kernel/state update
+\[
+    T_K(\Sigma)=(K,\Sigma'),
+\]
+whose local comparison object admits polar projections
+\[
+    \Xi=\log \widehat{\Phi}=-\Theta+i\vartheta,\qquad A=d\vartheta.
+\]
+The radial/modulus projection \(\Theta\) therefore supplies an exact radial
+closure response
+\[
+    R_\Theta=D_\Theta T_K,
+\]
+prior to any weak scalar potential, metric tensor, or classical gravitational
+equation.  Weak scalar and covariant metric gravity appear only after this
+radial response is projected to metric representatives.  The scalar coupling
+carried by those metric representatives is imported from the sectoral response
+calculus as the branch-background value
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*},
+\]
+with \(G_N\simeq\barGK\) only after local weak-field calibration.
+
+The present paper uses that result as the missing bridge into canonical
+gravity.  The gravitational sector is no longer introduced as an abstract
+metric sector imported by hand.  It is the Hamilton--Jacobi/cotangent
+completion of the radial--metric projection sector.  Once this sector is
+resolved in metric variables \(h_{ab}\) with conjugate momenta \(\pi^{ab}\),
+the exact-normalized semiclassical phase law induces a unique quadratic
+Hamiltonian.  Ultralocality and spatial diffeomorphism covariance force this
+quadratic form into the DeWitt-type family, while exact closure of the
+constraint system fixes the remaining trace-weight parameter to the Einstein
+value.
+
+Thus the sectoral response calculus supplies the source-side origin of metric
+gravity through \(R_\Theta\), while the present paper supplies the canonical
+Hamilton--Jacobi completion of that radial--metric sector.  Physical
+interpretation is introduced only afterward, through explicit postulates
+identifying \(h_{ab}\) as spatial metric data, \(\pi^{ab}\) as conjugate
+momentum, and \((C_\perp,C_a)\) as the gravitational constraint system.
+\end{abstract}
+
+\section{Imported Upstream Structure}
+
+We take as upstream input the Distinguished Reproducing Kernel fixed-point
+law.  When only the maintained-kernel component is being emphasized, the
+earlier papers write
+\[
+    T_K(\Sigma)=K.
+\]
+For response calculations, however, \emph{A Sectoral Response Calculus for Exact Closure} refines this
+notation to
+\[
+    T_K(\Sigma)=(K,\Sigma'),
+\]
+where \(K\) is the maintained kernel and \(\Sigma'\) is the closed state that
+carries the admissible local response degrees of freedom.  The shorthand
+\(T_K(\Sigma)=K\) will therefore be read as a statement about the maintained
+kernel component of the full closure update.
+
+\begin{theorem}[Imported realized branch]
+The realized branch forced by exact closure is
+\[
+    (\Sigma,g_*)\cong \mathbb{CH}^2,
+\]
+and it carries the exact non-projective normalization package selected on that
+branch.
+\end{theorem}
+
+\begin{theorem}[Imported exact-normalized evolution]
+The exact-normalized realized measure is
+\[
+    d\mu_*,
+\]
+and the exact-normalized generator is
+\[
+    H_*=-\hbar^2\Delta_{\mu_*}.
+\]
+\end{theorem}
+
+\begin{theorem}[Imported semiclassical phase law]
+The leading-order semiclassical phase law on the realized branch is
+\[
+    \partial_t S+|\nabla S|^2_{g_*}=0.
+\]
+\end{theorem}
+
+\begin{theorem}[Imported response directions]
+The full closure update \(T_K(\Sigma)=(K,\Sigma')\) supplies four resolved
+response directions:
+\[
+    q,\quad u,\quad A,\quad \Theta.
+\]
+The local configuration direction \(q\) and closure-transport direction \(u\)
+come from the update \(\Sigma(q)\to\Sigma'(q)\).  The phase/connection
+direction \(A\) and radial/modulus direction \(\Theta\) come from the polar
+decomposition of the normalized local comparison
+\[
+    \Xi=\log\widehat{\Phi}=-\Theta+i\vartheta,\qquad A=d\vartheta.
+\]
+\end{theorem}
+
+\begin{theorem}[Imported radial response hierarchy]
+The exact radial response objects are the \(\Theta\)-direction derivatives of
+the closure operator:
+\[
+    R_\Theta=D_\Theta T_K,\qquad
+    H_{\Theta\Theta}=D_\Theta R_\Theta,\qquad
+    T_{\Theta\Theta\Theta}=D_\Theta H_{\Theta\Theta}.
+\]
+They are defined before choosing a weak scalar potential, metric tensor, or
+classical gravitational representative.
+\end{theorem}
+
+\begin{theorem}[Imported branch-background metric coupling]
+Metric projection of radial response supplies an effective branch-resolved
+coupling
+\[
+    \GK(q,u,A,\Theta).
+\]
+Its branch-background value is
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*}.
+\]
+The measured Newton constant is a local weak-field approximation
+\[
+    G_N\simeq\barGK,
+\]
+not an upstream primitive of the closure calculus.
+\end{theorem}
+
+\begin{theorem}[Imported metric representatives of radial response]
+Under a weak scalar metric representative \(\Theta=\Phi/c^2\), locality,
+rotational invariance, linearity in the weak field, second spatial order, and
+branch-background Gauss-law normalization give the Poisson source law
+\[
+    \nabla^2\Phi=4\pi\barGK\,\rho_{\mathrm{cl}}.
+\]
+If the same radial closure load admits a covariant metric representative
+\[
+    R_\Theta \leadsto T^{\mathrm{cl}}_{\mu\nu},
+\]
+and the metric equation is required to be local, second order in the metric,
+generally covariant, divergence-free, and consistent with the weak scalar
+limit, then the standard covariant completion is
+\[
+    G_{\mu\nu}+\Lambda g_{\mu\nu}
+    =\frac{8\pi\barGK}{c^4}T^{\mathrm{cl}}_{\mu\nu}.
+\]
+\end{theorem}
+
+\begin{remark}[Logical order]
+The revised logical order is therefore
+\[
+\begin{gathered}
+T_K(\Sigma)=(K,\Sigma')
+\Longrightarrow \text{realized exact-normalized branch}
+\Longrightarrow \text{semiclassical Hamilton--Jacobi law}\\
+\Longrightarrow \text{response directions }(q,u,A,\Theta)
+\Longrightarrow \text{radial response }R_\Theta
+\Longrightarrow \text{radial--metric projection sector}\\
+\Longrightarrow \text{canonical Hamilton--Jacobi completion}.
+\end{gathered}
+\]
+Metric gravity is not inserted as an independent primitive.  Its source-side
+origin is the radial closure response, and the present paper studies the
+canonical completion of that radial--metric sector.
+\end{remark}
+
+\section{The Radial--Metric Projection Sector}
+
+We now isolate the precise sector that will be completed canonically.
+
+\begin{definition}[Radial response sector]
+The radial response sector is the \(\Theta\)-direction response sector of
+the closed state \(\Sigma'\), generated by
+\[
+    R_\Theta=D_\Theta T_K
+\]
+and its higher \(\Theta\)-responses.  It is a response sector of exact closure,
+not a metric equation and not a classical potential.
+\end{definition}
+
+\begin{definition}[Metric representative of radial response]
+A metric representative of the radial response sector is a projection in
+which the exact radial load \(R_\Theta\) is represented by metric data.  In
+the weak scalar case this means a scalar representative
+\[
+    \Theta=\Phi/c^2.
+\]
+In the covariant case this means a stress-energy-type representative
+\[
+    R_\Theta\leadsto T^{\mathrm{cl}}_{\mu\nu}
+\]
+paired with a metric equation satisfying the usual locality, covariance,
+divergence-free, and weak-limit requirements.
+\end{definition}
+
+\begin{definition}[Radial--metric projection sector]
+A radial--metric projection sector, denoted
+\[
+    \RadMet(\Theta)\subset \Sigma',
+\]
+is the part of the closed response state whose admissible variables represent
+the exact radial closure response in metric form.  It is required to preserve
+the exact non-projective normalization inherited from closure.
+\end{definition}
+
+\begin{proposition}[Metric gravity enters through radial response]
+Any gravitational metric representative compatible with exact closure must
+factor through the radial response sector before being given a classical or
+canonical metric interpretation.
+\end{proposition}
+
+\begin{proof}
+The force-response hierarchy identifies \(\Theta\) as the real/modulus
+projection of the single local comparison object \(\Xi\).  The conjugate
+first response \(R_\Theta=D_\Theta T_K\) is therefore the exact closure load
+associated with radial contrast.  Weak scalar gravity and covariant metric
+gravity are representatives of this exact response, not definitions of it.
+Introducing metric gravity without passing through \(R_\Theta\) would add a
+new response primitive outside the derivative hierarchy of \(T_K\).  Such an
+addition would not be a downstream consequence of exact closure.  Therefore
+any closure-compatible metric gravitational representative must factor through
+the radial response sector.
+\end{proof}
+
+\begin{definition}[Canonical metric lift]
+A canonical metric lift of the radial--metric projection sector is a
+Hamilton--Jacobi/cotangent completion in which the metric representative is
+resolved by variables
+\[
+    h_{ab}(x),\qquad \pi^{ab}(x),
+\]
+with \(h_{ab}\) a positive-definite symmetric tensor field on a
+three-manifold \(M\), and \(\pi^{ab}\) its conjugate tensor density.
+\end{definition}
+
+\begin{definition}[Closure-compatible canonical lift]
+A canonical metric lift of \(\RadMet(\Theta)\) is called closure-compatible
+if:
+\begin{enumerate}[label=(\roman*)]
+    \item the restricted phase \(S_G\) is well-defined;
+    \item the imported semiclassical Hamilton--Jacobi law restricts to the
+    lifted sector;
+    \item the characteristic flow is tangent to the lifted sector;
+    \item no new projective or scalar normalization freedom is introduced;
+    \item the lifted metric variables remain representatives of the radial
+    response sector rather than independent gravitational primitives.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Origin of the gravitational canonical sector]
+Let \(T_K(\Sigma)=(K,\Sigma')\) be the exact closure update and let
+\(\partial_tS+|\nabla S|^2_{g_*}=0\) be the imported semiclassical phase law.
+Then any canonical metric gravitational theory downstream of exact closure
+must arise as a closure-compatible canonical lift of the radial--metric
+projection sector \(\RadMet(\Theta)\).
+\end{theorem}
+
+\begin{proof}
+The exact-normalized semiclassical phase law already fixes the Hamilton--
+Jacobi structure on the realized branch.  The force-response hierarchy fixes
+the radial source-side origin of metric gravity as \(R_\Theta\).  A canonical
+metric gravitational theory must therefore satisfy two constraints at once:
+it must be a restriction/lift of the semiclassical Hamilton--Jacobi branch,
+and it must represent the radial response sector rather than introduce an
+independent metric primitive.  A lift that failed the first condition would
+not be a Hamilton--Jacobi consequence of the realized branch.  A lift that
+failed the second condition would import gravity by hand instead of obtaining
+it from the closure-response hierarchy.  Exact non-projective closure also
+forbids any additional normalization parameter in the lift.  Thus the
+admissible gravitational canonical sector is precisely a closure-compatible
+canonical lift of \(\RadMet(\Theta)\).
+\end{proof}
+
+\begin{remark}
+This theorem replaces the older formulation in which one merely selected a
+``gravitational sector'' \(G\subset\Sigma\).  The useful part of that older
+formulation remains: once the radial--metric sector has been identified, the
+canonical Hamilton--Jacobi completion is studied as a closure-compatible
+sector.  What changes is its origin.
+\end{remark}
+
+\section{Canonical Hamilton--Jacobi Completion}
+
+Let
+\[
+    G_\Theta\subset \RadMet(\Theta)
+\]
+denote a closure-compatible canonical metric lift of the radial--metric
+projection sector.
+
+\begin{definition}[Gravitational phase function]
+On \(G_\Theta\), define the gravitational phase function by
+\[
+    S_G:=S|_{G_\Theta}.
+\]
+\end{definition}
+
+\begin{proposition}[Restricted phase law]
+On a closure-compatible canonical lift \(G_\Theta\), the imported
+semiclassical equation restricts to
+\[
+    \partial_t S_G+H_G(q,\partial S_G)=0,
+\]
+where \(H_G\) is the quadratic Hamiltonian induced by the restriction of the
+realized branch metric to the lifted sector.
+\end{proposition}
+
+\begin{proof}
+The imported semiclassical law on the realized branch is
+\[
+    \partial_tS+|\nabla S|^2_{g_*}=0.
+\]
+Restricting to \(G_\Theta\) and expressing the metric contribution in local
+coordinates \(q^A\) gives a quadratic form in the restricted phase derivatives
+\(\partial_A S_G\).  Since the lift is closure-compatible, this quadratic
+form closes on \(G_\Theta\) and defines \(H_G\).
+\end{proof}
+
+\begin{definition}[Restricted branch metric]
+The restricted branch metric on \(G_\Theta\) is
+\[
+    G_{AB}(q):=(g_*)|_{TG_\Theta},
+\]
+with inverse \(G^{AB}(q)\).
+\end{definition}
+
+\begin{definition}[Restricted quadratic Hamiltonian]
+The quadratic Hamiltonian induced on \(G_\Theta\) is
+\[
+    H_G(q,p):=G^{AB}(q)p_Ap_B.
+\]
+\end{definition}
+
+\begin{theorem}[Uniqueness of the canonical quadratic form]
+Let \(G_\Theta\) be a closure-compatible canonical lift of the radial--metric
+projection sector.  Then the induced quadratic Hamiltonian
+\[
+    H_G(q,p)=G^{AB}(q)p_Ap_B
+\]
+is uniquely fixed by closure.  In particular, no independent scalar rescaling
+of the quadratic term is admissible.
+\end{theorem}
+
+\begin{proof}
+The imported semiclassical law carries no residual scalar freedom.  By
+closure compatibility, the restriction to \(G_\Theta\) must preserve that
+exact-normalized structure.  If one replaced \(G^{AB}\) by
+\(c(q)G^{AB}\), the restricted phase law would be only projectively related
+to the exact restriction of the realized branch unless \(c(q)=1\).
+That would violate exact non-projective closure.  Hence the induced
+quadratic form is unique.
+\end{proof}
+
+\begin{corollary}[Restricted characteristic flow]
+The characteristic flow on \(G_\Theta\) is generated by
+\[
+    \dot q^A=\frac{\partial H_G}{\partial p_A}
+    =2G^{AB}(q)\partial_BS_G.
+\]
+This flow is uniquely fixed by the same exact normalization.
+\end{corollary}
+
+\section{DeWitt-Type Identification}
+
+We now specialize the canonical lift to local metric variables.
+
+\begin{definition}[Metric canonical lift]
+A closure-compatible canonical lift \(G_\Theta\) is called a metric canonical
+lift if its local configuration variables are organized as a positive-definite
+symmetric two-tensor field
+\[
+    h_{ab}(x)
+\]
+on a three-manifold \(M\), with conjugate variables
+\[
+    \pi^{ab}(x).
+\]
+\end{definition}
+
+\begin{remark}
+The variables \(h_{ab}\) and \(\pi^{ab}\) are introduced here as the canonical
+resolution of the radial--metric projection sector.  Their physical
+interpretation as spatial metric data and gravitational momentum is postponed
+to the interpretive layer.
+\end{remark}
+
+\begin{definition}[Ultralocal diffeomorphism-covariant quadratic form]
+A quadratic Hamiltonian density on a metric canonical lift is ultralocal and
+spatially diffeomorphism-covariant if it has the form
+\[
+    H_G(h,\pi)=G_{abcd}(h)\pi^{ab}\pi^{cd},
+\]
+where \(G_{abcd}(h)\) depends only pointwise on \(h_{ab}\), is symmetric under
+\[
+    (ab)\leftrightarrow(ba),\qquad
+    (cd)\leftrightarrow(dc),\qquad
+    (ab)\leftrightarrow(cd),
+\]
+and is natural under changes of spatial coordinates on \(M\).
+\end{definition}
+
+\begin{theorem}[DeWitt-type form theorem]
+Let \(G_\Theta\) be a closure-compatible metric canonical lift.  Then every
+ultralocal diffeomorphism-covariant quadratic Hamiltonian density on
+\(G_\Theta\) is of DeWitt type.  More precisely, there exist a nonvanishing
+scalar density \(\alpha(h)\) and a scalar trace-weight parameter \(\lambda\)
+such that
+\[
+    H_G(h,\pi)=\alpha(h)
+    \bigl(h_{ac}h_{bd}+h_{ad}h_{bc}-\lambda h_{ab}h_{cd}\bigr)
+    \pi^{ab}\pi^{cd}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix \(x\in M\).  By ultralocality, the quadratic form at \(x\) depends only
+on the symmetric tensor \(h_{ab}(x)\) and the symmetric momentum tensor
+\(\pi^{ab}(x)\).  By spatial diffeomorphism covariance, the form must be
+invariant under the orthogonal group determined by \(h_{ab}\).  Therefore it
+can depend only on the trace and traceless decomposition
+\[
+    \pi^{ab}=\sigma^{ab}+\frac13 h^{ab}\pi,\qquad
+    h_{ab}\sigma^{ab}=0,\qquad
+    \pi=h_{ab}\pi^{ab}.
+\]
+Any orthogonally invariant quadratic form on symmetric tensors has the form
+\[
+    A(h)\sigma^{ab}\sigma_{ab}+B(h)\pi^2.
+\]
+Since
+\[
+    \pi^{ab}\pi_{ab}=\sigma^{ab}\sigma_{ab}+\frac13\pi^2,
+\]
+the form can be rewritten as
+\[
+    A(h)\pi^{ab}\pi_{ab}
+    +\left(B(h)-\frac13A(h)\right)\pi^2.
+\]
+Factoring out a nonzero scalar density \(\alpha(h)\) gives the DeWitt-type
+family.
+\end{proof}
+
+\begin{proposition}[No independent overall normalization]
+The scalar density \(\alpha(h)\) is fixed by closure and cannot be chosen as
+an independent normalization.
+\end{proposition}
+
+\begin{proof}
+By the uniqueness of the induced quadratic form, the Hamiltonian on the
+canonical lift is inherited from the exact-normalized realized branch.  An
+independent rescaling of \(\alpha(h)\) would reintroduce the scalar
+normalization freedom excluded by exact closure.
+\end{proof}
+
+\begin{remark}
+At this stage the trace-weight parameter \(\lambda\) has not yet been fixed.
+The DeWitt family is the unique ultralocal diffeomorphism-covariant canonical
+form available to the radial--metric sector.  The next question is whether
+constraint closure fixes the relative trace/traceless weighting.
+\end{remark}
+
+\section{Constraint Structure And Einstein-Value Selection}
+
+\begin{definition}[Momentum constraint]
+On a metric canonical lift, define the momentum constraint by
+\[
+    C_a(h,\pi):=-2\nabla_b\pi^b{}_a,
+\]
+where \(\nabla\) is the Levi--Civita connection of \(h_{ab}\).
+\end{definition}
+
+\begin{definition}[Radial metric potential representative]
+A scalar density \(V_\Theta[h]\) is called a radial metric potential
+representative if it is the potential term by which the exact radial response
+sector is represented in the canonical metric lift.  It is not a new closure
+primitive; it is a metric representative of radial response data.  When
+physical source units are restored, its scalar coupling normalization is
+calibrated by the imported branch-background value \(\barGK\).
+\end{definition}
+
+\begin{definition}[Scalar constraint candidate]
+Let the DeWitt-type quadratic form be written as
+\[
+    C_\perp(h,\pi)
+    :=\alpha(h)\bigl(\pi^{ab}\pi_{ab}-\lambda\pi^2\bigr)+V_\Theta[h].
+\]
+\end{definition}
+
+\begin{definition}[Closure-compatible constraint system]
+The pair \((C_\perp,C_a)\) is closure-compatible if:
+\begin{enumerate}[label=(\roman*)]
+    \item the Poisson brackets of the smeared constraints close on the same
+    constraint set;
+    \item no extra scalar prefactor or anomalous trace term appears in the
+    closure relations;
+    \item the closure introduces no residual projective normalization
+    freedom;
+    \item the potential term remains a representative of the radial response
+    sector.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Smeared constraints]
+For a scalar test function \(N\) and a vector field \(\xi^a\), define
+\[
+    C_\perp[N]:=\int_M N C_\perp,\qquad
+    C[\xi]:=\int_M \xi^a C_a.
+\]
+\end{definition}
+
+\begin{proposition}[Momentum-constraint closure]
+The momentum constraints close under Poisson bracket:
+\[
+    \{C[\xi],C[\eta]\}=C[[\xi,\eta]],
+\]
+and the scalar constraint candidate transforms covariantly:
+\[
+    \{C[\xi],C_\perp[N]\}=C_\perp[\Lie_\xi N].
+\]
+\end{proposition}
+
+\begin{proof}
+These are the standard covariance identities for tensorial constraint
+functionals built from \(h_{ab}\), \(\pi^{ab}\), and the Levi--Civita
+connection of \(h_{ab}\).  The first identity expresses closure of
+vector-field commutators.  The second expresses scalar-density covariance
+of \(C_\perp\) under the flow generated by \(\xi^a\).
+\end{proof}
+
+\begin{theorem}[Constraint-closure selection of the Einstein value]
+Let \(G_\Theta\) be a closure-compatible metric canonical lift and let
+\[
+    C_\perp(h,\pi)
+    =\alpha(h)\bigl(\pi^{ab}\pi_{ab}-\lambda\pi^2\bigr)+V_\Theta[h]
+\]
+be its scalar constraint candidate.  If the full constraint system
+\((C_\perp,C_a)\) is closure-compatible and the radial potential
+representative does not introduce an independent trace-anomaly cancellation,
+then \(\lambda\) is forced to the Einstein value.
+\end{theorem}
+
+\begin{proof}
+By momentum-constraint closure, the nontrivial condition is the
+scalar-scalar bracket
+\[
+    \{C_\perp[N],C_\perp[M]\}.
+\]
+For a general DeWitt-type quadratic form, the direct bracket computation
+contains the expected momentum-constraint term together with an additional
+trace-dependent contribution unless \(\lambda\) takes the distinguished value
+for which the bracket has hypersurface-deformation form.  Equivalently, for
+generic \(\lambda\),
+\[
+    \{C_\perp[N],C_\perp[M]\}
+    =C_a[\beta^a(N,M;h,\pi)]+A_\lambda[N,M;h,\pi],
+\]
+where \(A_\lambda\) is an anomalous trace-dependent term.  Exact closure
+excludes such a residual projective defect.  Since \(V_\Theta[h]\) is a
+representative of radial response and not a free compensating primitive, it
+cannot be tuned independently to cancel the trace anomaly.  Therefore
+\[
+    A_\lambda=0,
+\]
+which forces the unique Einstein trace weight.
+\end{proof}
+
+\begin{corollary}[Unique closure-compatible supermetric]
+On a closure-compatible metric canonical lift of the radial--metric sector,
+the DeWitt-type quadratic form is uniquely fixed to the Einstein-value
+supermetric.  The trace/traceless weighting is not an external choice.
+\end{corollary}
+
+\begin{proof}
+The DeWitt-type theorem restricts the quadratic form to the DeWitt family.
+Constraint closure fixes the remaining trace-weight parameter.  The overall
+normalization was already fixed by exact closure.  Hence the supermetric is
+uniquely selected.
+\end{proof}
+
+\section{Einstein-Sector Hamilton--Jacobi Form}
+
+\begin{theorem}[Canonical completion of the radial--metric sector]
+On a closure-compatible metric canonical lift of the radial--metric projection
+sector, the restricted phase satisfies
+\[
+    \partial_tS_G
+    +G^{\Ein}_{abcd}(h)
+        \frac{\delta S_G}{\delta h_{ab}}
+        \frac{\delta S_G}{\delta h_{cd}}
+    +V_\Theta[h]=0,
+\]
+where \(G^{\Ein}_{abcd}(h)\) is the uniquely selected Einstein-value member
+of the DeWitt-type family.
+\end{theorem}
+
+\begin{proof}
+The restricted phase law is induced by the unique quadratic Hamiltonian on
+the closure-compatible canonical lift.  The DeWitt-type theorem identifies
+the possible ultralocal diffeomorphism-covariant form, and constraint closure
+selects the Einstein trace weight.  Substituting the resulting supermetric
+into the restricted Hamilton--Jacobi equation gives the stated form.
+\end{proof}
+
+\begin{definition}[Einstein-potential representative]
+The radial metric potential representative satisfies the Einstein-potential
+condition if
+\[
+    V_\Theta[h]=-\sqrt{h}\bigl(R[h]-2\Lambda\bigr),
+\]
+where \(R[h]\) is the scalar curvature of \(h_{ab}\), \(h=\det(h_{ab})\), and
+\(\Lambda\) is a constant.  This is the closure-unit form of the representative;
+the physical metric-source normalization is restored by the branch-background
+coupling \(\barGK\).
+\end{definition}
+
+\begin{corollary}[Einstein-form specialization]
+If the radial metric potential representative satisfies the Einstein-potential
+condition and the Einstein-value normalization is written in standard ADM
+form, then
+\[
+    C_\perp(h,\pi)
+    =\frac{1}{\sqrt{h}}
+      \left(\pi^{ab}\pi_{ab}-\frac12\pi^2\right)
+      -\sqrt{h}\bigl(R[h]-2\Lambda\bigr),
+\]
+and the restricted phase satisfies
+\[
+    \partial_tS_G
+    +\frac{1}{\sqrt{h}}
+      \left(
+        h_{ac}h_{bd}
+        \frac{\delta S_G}{\delta h_{ab}}
+        \frac{\delta S_G}{\delta h_{cd}}
+        -\frac12
+        \left(h_{ab}\frac{\delta S_G}{\delta h_{ab}}\right)^2
+      \right)
+    -\sqrt{h}\bigl(R[h]-2\Lambda\bigr)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+This is the previous theorem after choosing the standard Einstein-potential
+representative of the radial metric sector.
+\end{proof}
+
+\begin{remark}
+The Einstein-potential condition is a representative choice inside the
+radial--metric sector.  The source-side reason that a metric representative
+exists comes from \(R_\Theta\).  The canonical reason that its kinetic
+Hamilton--Jacobi structure takes Einstein value comes from the DeWitt
+classification plus exact constraint closure.
+\end{remark}
+
+\section{Interpretive Postulates And Corollaries}
+
+Up to this point, the statements are formal statements about the canonical
+completion of a radial--metric projection sector.  We now record the physical
+identifications.
+
+\begin{postulate}[Spatial metric interpretation]
+The tensor \(h_{ab}(x)\) on a closure-compatible metric canonical lift is
+interpreted as the spatial metric on a three-manifold \(M\).
+\end{postulate}
+
+\begin{postulate}[Momentum interpretation]
+The conjugate variable \(\pi^{ab}(x)\) is interpreted as the gravitational
+momentum conjugate to the spatial metric \(h_{ab}\).
+\end{postulate}
+
+\begin{postulate}[Constraint interpretation]
+The formal constraints \(C_a(h,\pi)\) and \(C_\perp(h,\pi)\) are interpreted
+as the momentum and scalar constraints of the gravitational sector.
+\end{postulate}
+
+\begin{postulate}[Supermetric interpretation]
+The uniquely selected Einstein-value member \(G^{\Ein}_{abcd}(h)\) of the
+DeWitt-type family is interpreted as the gravitational supermetric on the
+metric canonical sector.
+\end{postulate}
+
+\begin{postulate}[Hamilton--Jacobi interpretation]
+The restricted phase \(S_G\) is interpreted as the gravitational Hamilton
+principal function on the metric canonical sector.
+\end{postulate}
+
+\begin{corollary}[Einstein-sector gravitational Hamilton--Jacobi equation]
+Under the preceding interpretation postulates, the formal equation
+\[
+    \partial_tS_G
+    +G^{\Ein}_{abcd}(h)
+        \frac{\delta S_G}{\delta h_{ab}}
+        \frac{\delta S_G}{\delta h_{cd}}
+    +V_\Theta[h]=0
+\]
+is the Hamilton--Jacobi equation of the Einstein-value gravitational sector.
+\end{corollary}
+
+\begin{corollary}[General-relativistic specialization]
+If, in addition, \(V_\Theta[h]\) satisfies the Einstein-potential condition,
+then the closure-compatible metric canonical lift is identified with the
+Hamilton--Jacobi constraint sector of general relativity.
+\end{corollary}
+
+\section{Conclusion}
+
+The gravitational consequences of exact-normalized Distinguished Reproducing
+Kernel closure should be read in two complementary layers.
+
+First, the force-response hierarchy supplies the source-side origin of metric
+gravity.  Exact closure produces a closed state \(T_K(\Sigma)=(K,\Sigma')\).
+The maintained kernel induces a normalized comparison
+\(\Xi=\log\widehat{\Phi}\), whose polar decomposition gives the
+phase/connection direction \(A\) and the radial/modulus direction \(\Theta\).
+The first radial response
+\[
+    R_\Theta=D_\Theta T_K
+\]
+is the exact radial closure load.  Poisson gravity and the Einstein-source
+form are metric representatives of this response, not primitive inputs.  Their
+scalar coupling is the branch-background projection value
+\(\barGK=\langle\GK(q,u,A,\Theta)\rangle_{\mu_*}\), with \(G_N\) appearing only
+as the local weak-field measurement of that value.
+
+Second, the present paper supplies the canonical Hamilton--Jacobi completion
+of that radial--metric sector.  A closure-compatible canonical lift resolves
+the metric representative into \(h_{ab}\) and \(\pi^{ab}\).  The
+exact-normalized semiclassical phase law then induces a unique quadratic
+Hamiltonian.  Ultralocality and spatial diffeomorphism covariance force this
+quadratic form into the DeWitt-type family, and exact closure of the
+constraint system fixes the trace weight to the Einstein value.
+
+Thus the metric gravitational sector is no longer a bare import.  Its origin
+is the radial response sector \(R_\Theta\), and the older DeWitt/constraint
+argument remains as the canonical consistency theorem for that sector.  This
+is the bridge needed before the spacetime reconstruction paper: the Einstein
+spacetime sector should import not an unexplained metric gravity sector, but
+the closure-selected canonical completion of the radial--metric projection
+sector.  In the spacetime paper this means importing both the
+closure-selected canonical completion and its branch-background metric
+coupling \(\barGK\).
+
+\begin{thebibliography}{9}
+
+\bibitem{ADM}
+R. Arnowitt, S. Deser, and C. W. Misner.
+\newblock The dynamics of general relativity.
+\newblock In \emph{Gravitation: An Introduction to Current Research},
+pages 227--265. Wiley, 1962.
+
+\bibitem{DeWitt}
+B. S. DeWitt.
+\newblock Quantum theory of gravity. I. The canonical theory.
+\newblock \emph{Physical Review}, 160(5):1113--1148, 1967.
+
+\bibitem{HKT}
+S. A. Hojman, K. Kuchar, and C. Teitelboim.
+\newblock Geometrodynamics regained.
+\newblock \emph{Annals of Physics}, 96:88--135, 1976.
+
+\end{thebibliography}
+
+\end{document}

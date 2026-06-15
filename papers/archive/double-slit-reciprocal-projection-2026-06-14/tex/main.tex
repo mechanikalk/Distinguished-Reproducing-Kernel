@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+
+\title{The Double Slit as an Inverse Projection of DRK Closure Space}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note develops a concrete reciprocal-space reading of the double-slit experiment in the
+Distinguished Reproducing Kernel (DRK) framework.  The closure manifold is taken to be
+\(\CH^2\), not ordinary position space.  A projected point \(q\) is therefore not a fourth
+reciprocal axis; it is the site at which closure-space modes are evaluated.  The reciprocal
+directions are response directions over \(q\).  In a boundary chart for \(\CH^2\), the double slit
+is modeled as two horizontal aperture windows on the Heisenberg boundary.  The DRK response jet
+assigns amplitudes to the corresponding reciprocal closure modes, and the readable real-space
+screen pattern is obtained by inverse projection.  For Gaussian slits this gives the explicit
+intensity
+\[
+  I(X)=I_0
+  \exp\!\left[-\left(\frac{akX}{L}\right)^2\right]
+  \cos^2\!\left(\frac{kdX}{2L}\right),
+\]
+with fringe spacing \(\Delta X=\lambda L/d\).  The calculation shows that the ``wave''
+appearance is the inverse projection of two coherent reciprocal closure channels; the particle
+readout is the localized sampling of the projected state.
+\end{abstract}
+
+\section{Purpose}
+
+The ordinary double-slit story is usually told inside real space.  A source emits something,
+two apertures are opened, and a screen records localized hits.  The wave-particle puzzle then
+appears because the localized hits are governed by an interference pattern.
+
+The reciprocal DRK reading changes the order of explanation.  The native object is not a
+particle moving in real space.  The native object is a closure-space response mode.  Real space
+is the readable projection obtained after the reciprocal closure response has been evaluated.
+The double slit is special because it preserves two coherent projection channels for one
+closure state.
+
+The aim of this paper is to write that sentence as a calculation.
+
+\section{Closure Space}
+
+The DRK closure manifold is taken to be complex hyperbolic two-space,
+\[
+  \mathcal R_K = \CH^2.
+\]
+It is useful to keep two presentations simultaneously in view.  In the ball model,
+\[
+  \CH^2=\{z=(z_1,z_2)\in\C^2:\ |z_1|^2+|z_2|^2<1\}.
+\]
+The Bergman kernel has the form, up to a normalization constant,
+\[
+  K(z,\bar w)=\frac{1}{(1-z_1\bar w_1-z_2\bar w_2)^3}.
+\]
+The exponent \(3\) is \(n+1\) for complex dimension \(n=2\).
+
+As a homogeneous space,
+\[
+  \CH^2 \cong SU(2,1)/S(U(2)\times U(1)).
+\]
+Thus \(\CH^2\) is a manifold, but not a bare position manifold.  It is a homogeneous
+closure-response geometry.  In the present interpretation it is the reciprocal manifold of DRK
+closure.
+
+\section{Boundary Coordinates}
+
+The boundary of the ball model is \(S^3\).  Removing one point gives a Heisenberg chart
+\[
+  \partial\CH^2\setminus\{\infty\}\cong \C\times\R.
+\]
+Write
+\[
+  \zeta=x+iy,\qquad t\in\R.
+\]
+The Heisenberg group law is
+\[
+  (\zeta,t)\cdot(\zeta',t')
+  =
+  \bigl(\zeta+\zeta',\,
+  t+t'+2\operatorname{Im}(\zeta\bar\zeta')\bigr).
+\]
+The standard contact form is
+\[
+  \eta = dt+2\operatorname{Im}(\bar\zeta\,d\zeta)
+       = dt+2(x\,dy-y\,dx).
+\]
+The horizontal boundary response is \(\ker\eta\).  A one-dimensional real slit coordinate is
+obtained by restricting to the horizontal slice
+\[
+  y=0,\qquad t=0,
+\]
+so that the aperture coordinate is \(x\).
+
+This is the first place where the reciprocal-space correction matters.  The point being sampled
+is not a reciprocal axis.  A projected site is denoted
+\[
+  q.
+\]
+The reciprocal modes live over \(q\).  Thus the local reciprocal response fiber is written
+\[
+  \mathcal R_{K,q}^{\ast}
+  =
+  \operatorname{span}\{u^\ast,\theta^\ast,A^\ast\},
+\]
+where \(u^\ast\) is transport response, \(\theta^\ast\) is phase-return response, and \(A^\ast\)
+is aperture or absorber response.  The earlier symbol \(q\) should therefore be read as the
+evaluation site, not as a fourth reciprocal coordinate.
+
+\section{The Reciprocal Pairing}
+
+In crystallography, real basis vectors \(a_i\) and reciprocal basis vectors \(b^j\) satisfy
+\[
+  a_i\cdot b^j=2\pi\delta_i^j.
+\]
+The DRK analogue is that a reciprocal closure mode \(\rho\in\mathcal R_{K,q}^{\ast}\) pairs
+with the projected site \(q\) by
+\[
+  \rho(q)\in\R/2\pi\Z.
+\]
+Closed phase cycles obey
+\[
+  \oint_\gamma \rho\in 2\pi\Z.
+\]
+For a projected one-dimensional screen coordinate \(X\), the pairing reduces to the familiar
+form
+\[
+  \rho(q)=G X,
+\]
+where \(G\) is the reciprocal transverse mode.
+
+Thus the projection kernel is
+\[
+  e^{-i\rho(q)}.
+\]
+The real-space readable state is obtained from reciprocal response amplitudes by
+\[
+  \Pi_{\rm real}(\Sigma_K)(q)
+  =
+  \int_{\mathcal R_{K,q}^{\ast}}
+  F_K(\rho)\,e^{-i\rho(q)}\,d\rho.
+\]
+Here \(\Sigma_K\) is the native closure state.  The expression
+\(\Pi_{\rm real}(\Sigma_K)(q)\) is only its readable projection at the site \(q\).
+
+\section{The DRK Response Jet}
+
+Let \(T_K\) be the closure transform of the maintained kernel \(K\).  The response jet of
+\(T_K\) at \(K\) is the expansion of the closure transform along reciprocal response directions.
+For
+\[
+  \xi=\xi^A e_A\in\mathcal R_{K,q}^{\ast},
+\]
+write
+\[
+\begin{aligned}
+  J_K(T_K;\xi)
+  &=
+  T_K^{(0)}
+  +R_A\xi^A
+  +\frac12 H_{AB}\xi^A\xi^B  \\
+  &\quad
+  +\frac16 C_{ABC}\xi^A\xi^B\xi^C
+  +\frac1{24}Q_{ABCD}\xi^A\xi^B\xi^C\xi^D
+  +O(\xi^5).
+\end{aligned}
+\]
+The coefficients
+\[
+  R_A,\qquad H_{AB},\qquad C_{ABC},\qquad Q_{ABCD}
+\]
+are the first, second, third, and fourth response coefficients of closure.  In the double-slit
+sector the relevant axes are not \(q,u,\theta,A\).  The point \(q\) has been moved out of the
+reciprocal list.  The active reciprocal sector is
+\[
+  \{u,\theta,A\}.
+\]
+For a static aperture calculation the transport direction is fixed by the propagation geometry,
+so the explicit interference calculation reduces to the phase-aperture response sector
+\[
+  \{\theta,A\}.
+\]
+
+A reciprocal channel \(\rho\) is assigned an amplitude by evaluating the jet:
+\[
+  F_K(\rho)=\langle J_K(T_K),\rho\rangle_K.
+\]
+In coordinates this has the schematic expansion
+\[
+  F_K(\rho)
+  =
+  R_A\rho^A
+  +\frac12 H_{AB}\rho^A\rho^B
+  +\frac16 C_{ABC}\rho^A\rho^B\rho^C
+  +\frac1{24}Q_{ABCD}\rho^A\rho^B\rho^C\rho^D+\cdots .
+\]
+For the double slit the key term is not a correction to a particle path.  It is the coherent
+second-order channel coupling between the two aperture responses.
+
+\section{Real Double-Slit Geometry}
+
+Place two slits in the horizontal boundary slice \(y=t=0\).  Let the slit centers be
+\[
+  x_+=\frac d2,\qquad x_-=-\frac d2,
+\]
+and let \(a\) be the slit width scale.  A Gaussian aperture model is
+\[
+  A(x)
+  =
+  \exp\!\left[-\frac{(x-d/2)^2}{2a^2}\right]
+  +
+  \exp\!\left[-\frac{(x+d/2)^2}{2a^2}\right].
+\]
+Let the screen be a distance \(L\) away, with transverse coordinate \(X\).  Let the optical
+wavenumber be
+\[
+  k=\frac{2\pi}{\lambda}.
+\]
+The two path lengths are
+\[
+  \ell_\pm(X)=\sqrt{L^2+(X\mp d/2)^2}.
+\]
+For \(L\gg |X|,d\), the Fraunhofer expansion gives
+\[
+  \ell_\pm(X)
+  =
+  L+\frac{(X\mp d/2)^2}{2L}+O(L^{-3}).
+\]
+The phase difference is therefore
+\[
+\begin{aligned}
+  \Delta\phi(X)
+  &=
+  k(\ell_+(X)-\ell_-(X))  \\
+  &=
+  -\frac{kdX}{L}+O(L^{-3}).
+\end{aligned}
+\]
+The sign is conventional.  The measurable fringe pattern depends on
+\(\cos\Delta\phi\).
+
+\section{Reciprocal Amplitude from the DRK Jet}
+
+The reciprocal transverse variable is
+\[
+  G=\frac{kX}{L}.
+\]
+The reciprocal aperture amplitude is the boundary Fourier component of the aperture response:
+\[
+  F_K(G)=\int_{\R}A(x)e^{-iGx}\,dx.
+\]
+For the Gaussian double slit,
+\[
+\begin{aligned}
+  F_K(G)
+  &=
+  \sqrt{2\pi}\,a\,e^{-a^2G^2/2}
+  \left(e^{-iGd/2}+e^{iGd/2}\right) \\
+  &=
+  2\sqrt{2\pi}\,a\,e^{-a^2G^2/2}\cos\!\left(\frac{Gd}{2}\right).
+\end{aligned}
+\]
+This is the concrete DRK-jet calculation in the two-channel aperture sector.  The two terms
+\[
+  e^{-iGd/2},\qquad e^{iGd/2}
+\]
+are the two aperture channels.  Their sum is not a statement that a particle traverses both
+paths in real space.  It is the reciprocal closure amplitude assigned by the response jet before
+readout.
+
+Equivalently, with channel amplitudes
+\[
+  a_\pm(X)=A_0(X)e^{i\phi_\pm(X)},
+\]
+the projected readout intensity is
+\[
+\begin{aligned}
+  I(X)
+  &=
+  |a_+(X)+a_-(X)|^2 \\
+  &=
+  |a_+(X)|^2+|a_-(X)|^2
+  +2\operatorname{Re}\bigl(a_+(X)\overline{a_-(X)}\bigr).
+\end{aligned}
+\]
+The last term is the second-order coherence component,
+\[
+  H_{+-}^{\rm readout}(X)
+  =
+  2|A_0(X)|^2\cos(\phi_+(X)-\phi_-(X)).
+\]
+This is the term that is lost when which-slit information destroys the shared reciprocal closure
+channel.
+
+\section{Inverse Projection to the Screen}
+
+The paraxial propagation integral is
+\[
+  \psi(X,L)
+  =
+  C_L\int_{\R}
+  A(x)\exp\!\left[
+    \frac{ik(X-x)^2}{2L}
+  \right]dx.
+\]
+Expanding the square gives
+\[
+  \psi(X,L)
+  =
+  C_L e^{ikX^2/(2L)}
+  \int_{\R}
+  A(x)e^{-i(kX/L)x}e^{ikx^2/(2L)}dx.
+\]
+In the Fraunhofer regime the final quadratic aperture phase is negligible across the slit width,
+so
+\[
+  \psi(X,L)
+  =
+  C'_L e^{ikX^2/(2L)}F_K\!\left(\frac{kX}{L}\right).
+\]
+Substituting the Gaussian double-slit amplitude gives
+\[
+  \psi(X,L)
+  =
+  C''_L
+  e^{ikX^2/(2L)}
+  e^{-\frac12(a k X/L)^2}
+  \cos\!\left(\frac{kdX}{2L}\right).
+\]
+Therefore the real-space screen intensity is
+\[
+  \boxed{
+  I(X)=I_0
+  \exp\!\left[-\left(\frac{akX}{L}\right)^2\right]
+  \cos^2\!\left(\frac{kdX}{2L}\right).
+  }
+\]
+The fringe spacing is determined by
+\[
+  \frac{kd}{2L}(X+\Delta X)-\frac{kdX}{2L}=\pi,
+\]
+so
+\[
+  \boxed{\Delta X=\frac{2\pi L}{kd}=\frac{\lambda L}{d}.}
+\]
+
+\section{Interpretation}
+
+The calculation separates three layers.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Layer & Object & Double-slit role \\
+\midrule
+Closure space & \(\Sigma_K\subset \CH^2\) & Native closure state \\
+Response jet & \(J_K(T_K)\) & Assigns amplitudes to reciprocal channels \\
+Real projection & \(\Pi_{\rm real}(\Sigma_K)(X)\) & Screen pattern and localized hits \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The point \(q\), or \(X\) on the screen, is not a reciprocal axis.  It is the projected site at
+which the inverse projection is evaluated.  The reciprocal modes are the response directions over
+that site.
+
+Thus the double-slit interference term is not evidence that a projected particle takes two
+ordinary real-space paths.  It is the readout of a reciprocal closure state with two coherent
+aperture channels.  When which-slit information is imposed, the reciprocal state is forced into
+one channel,
+\[
+  F_K(G)=F_{K,+}(G)
+  \quad\text{or}\quad
+  F_K(G)=F_{K,-}(G),
+\]
+and the cross term
+\[
+  2\operatorname{Re}(a_+\bar a_-)
+\]
+vanishes.  The particle-like event is the localized sampling of
+\[
+  \Pi_{\rm real}(\Sigma_K)(X),
+\]
+while the wave-like pattern is the inverse projection of coherent reciprocal closure modes.
+
+\section{Summary}
+
+The reciprocal-space version of the double slit can be stated compactly:
+\[
+  \boxed{
+  \begin{gathered}
+  \CH^2\text{ is the DRK closure manifold;}\\
+  \text{the double slit selects two reciprocal boundary channels;}\\
+  \text{the screen is the inverse projection of their response jet.}
+  \end{gathered}
+  }
+\]
+The explicit Gaussian calculation gives
+\[
+  I(X)=I_0
+  \exp\!\left[-\left(\frac{akX}{L}\right)^2\right]
+  \cos^2\!\left(\frac{kdX}{2L}\right),
+\]
+with
+\[
+  \Delta X=\frac{\lambda L}{d}.
+\]
+The familiar interference formula is therefore not abandoned.  It is reinterpreted: the wave is
+native to reciprocal DRK closure space, while the particle event is a real-space projection.
+
+\end{document}

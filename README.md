@@ -88,12 +88,27 @@ geometry primitives, and Lean files for the proof ladder.
 - `papers/no-free-parameters/` - the main FPL/DRK selection manuscript.
 - `papers/u2-stabilizer-selection/` - compact local stabilizer consequence of
   the selected `CH^2` branch.
+- `papers/finite-closure-symmetry-ch2/` - intrinsic finite closure symmetry of
+  the selected `CH^2` branch, organized by its rank-three carrier and rank-two
+  local frame.
 - `papers/finite-boundary-load-cosmological-rebranching/` - finite `S^3`
   boundary/contact load and metric-branch release.
 - `papers/manyverse-reorigin-covering/` - persistent reorigin nodes and
   radiation/contact covering.
 - `papers/inflation-s3-gate/` - the pre-radiative `S^3` gate and
   radiation-exclusion mechanism.
+- `papers/origin-energy-time-momentum-mass/` - classical energy, time,
+  momentum, and mass as representatives of closure contrast, progression, and
+  sectoral response.
+- `papers/dark-closure-load-second-order-theta-response/` - galaxy-scale
+  dark-matter phenomenology as the metric projection of the second radial
+  closure response.
+- `papers/thermodynamic-closure-pressure-dark-energy/` - dark energy as
+  thermodynamic closure pressure, deriving the cosmological-constant
+  representative from exact closure.
+- `papers/extended-general-relativity/` - source-side extension of the
+  Einstein metric representative by retaining radial closure response and mixed
+  sectoral cross terms.
 - `papers/thermodynamics/` and `papers/thermodynamics-across-scales/` -
   thermodynamic identities and scale-transfer targets.
 

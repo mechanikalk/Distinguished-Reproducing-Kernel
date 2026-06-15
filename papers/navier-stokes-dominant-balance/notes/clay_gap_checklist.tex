@@ -1,0 +1,271 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+\title{\textbf{Navier--Stokes Clay Gap Checklist}\\
+\large Working checklist and gap table for the current manuscript}
+\author{Karl J.\ Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+
+This note converts the current review into a working checklist against the Clay Millennium Navier--Stokes problem. The goal is not to claim a solution, but to organize what the current manuscript already achieves, what is still missing, and what kind of theorem-level work would be required to close the remaining gaps.
+
+\section{Current status in one paragraph}
+
+The current manuscript is best read as a structural derivation note: it gives a proof spine for why incompressible Euler appears as the leading projected transport balance, why the first admissible isotropic stable second-order correction is the vector Laplacian, and why incompressible Navier--Stokes appears as the first nontrivial dominant-balance truncation. It does \emph{not} yet prove one of the official Clay regularity or breakdown statements. In particular, the higher-order hierarchy remains hypothesized, the regularity section is conjectural, and the decisive global a priori estimate or actual breakdown construction is not yet present.
+
+\section{Current DRK-first update}
+
+The project has now selected the periodic three-dimensional global regularity
+target on \(T^3\), with viscosity \(\nu>0\) and zero forcing, as the official
+Clay benchmark. The manuscript states the standard periodic PDE and a
+Clay-level target theorem, but it explicitly marks that theorem as unproved.
+The official-source gate now records the Clay Mathematics Institute problem
+page and Fefferman official problem description, and fixes the route to the
+periodic global-smoothness branch rather than whole-space, Euler, a modified
+equation, or a breakdown branch.
+The DRK route has been sharpened into formal proof obligations:
+\begin{itemize}[leftmargin=2em]
+    \item a DRK-to-Navier--Stokes bridge certificate covering the chosen
+    periodic problem with no hidden restriction on smooth divergence-free data,
+    now sharpened by a bridge analytic-obligation set before the bridge can be
+    lowered to a construction;
+    \item a projected \(H_{qq}\) stretching inequality converting the M16
+    configuration-Hessian core/shell signal into a bound on the
+    strain--vorticity channel;
+    \item an exact higher-order DRK hierarchy-control theorem;
+    \item a global a priori estimate for a continuation-critical quantity,
+    such as the Beale--Kato--Majda vorticity integral.
+\end{itemize}
+Thus the checklist status is no longer ``target not chosen.'' The target is
+chosen, and the missing Clay work is now concentrated in the bridge theorem,
+the exact hierarchy theorem, and the decisive global estimate.  The bridge,
+forces, hierarchy, thermodynamic, global-estimate, and final completion
+interfaces now carry explicit no-proxy audits: readiness gates, source
+formula slots, source proof queues, Gaussian \(H_{qq}\) prototype evidence,
+bridge and thermodynamic analytic-obligation sets, official-source audits, and
+conditional assembly maps are not counted as Clay proofs.  The \(H_{qq}\)
+pipeline now also has an upstream source-extraction audit: the generalized
+forces paper owns the four-slot pointwise source theorem target, the fixed
+point/no-free-parameters layer owns the exact non-projective bridge
+provenance, thermodynamics can supply finite-interval concentration only after
+that local identity is fixed, and thermodynamics-across-scales supplies the
+\(\mathbb{C}H^2\) shell/core template only.  The thermodynamic and hierarchy controls
+now have same-residual handoff audits, so both can act only on the same
+post-penalty mixed-block residual that comes from the completed local
+certificate; neither can redefine the residual, substitute a new force source,
+or bypass the continuation-critical estimate.  The current
+source-paper ledgers now reciprocally record the bridge and global-use
+handoffs: fixed-point/no-free-parameters provenance gates, the generalized
+forces \(H_{qq}\) pointwise identity target, and the two thermodynamics
+concentration-channel targets are cross-referenced back to the
+Navier--Stokes audit.  The current
+prompt-to-artifact audit is maintained in
+\texttt{notes/clay-compliance-audit.md}; the stricter completion audit is in
+\texttt{notes/completion-audit.md}; the global-estimate strategy is in
+\texttt{notes/global-estimate-strategy.md}.
+
+\section{Working checklist}
+
+\subsection*{A. Official-problem alignment}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\checkmark\)] Choose one official Clay target and state it explicitly:
+    \begin{itemize}
+        \item global existence and smoothness on \(\mathbb{R}^3\),
+        \item global existence and smoothness on the 3-torus,
+        \item breakdown on \(\mathbb{R}^3\),
+        \item breakdown on the 3-torus.
+    \end{itemize}
+    \item[\(\checkmark\)] State the abstract and introduction around the selected periodic target while preserving the explicit warning that the Clay theorem is not yet proved.
+    \item[\(\square\)] Remove all structural-note language only if the missing bridge, hierarchy, \(H_{qq}\), thermodynamic, and global estimate theorems are actually supplied.
+\end{itemize}
+
+\subsection*{B. Standard PDE formulation}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\checkmark\)] State the chosen Navier--Stokes problem in standard PDE form.
+    \item[\(\checkmark\)] Fix the domain unambiguously: \(T^3\).
+    \item[\(\checkmark\)] Define the initial-data class, solution class, smoothness notion, pressure gauge, continuation quantity, and standard-PDE analytic-obligation boundary at the interface level.
+    \item[\(\checkmark\)] State the target theorem in standard PDE language understandable without the DRK framework.
+    \item[\(\square\)] Prove or cite the full standard local well-posedness and continuation package in the exact selected Sobolev class.
+\end{itemize}
+
+\subsection*{C. Core theorem gap}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Replace the current endpoint theorem by a genuine Clay-level theorem:
+    \begin{itemize}
+        \item either global existence, uniqueness, and smoothness for all time,
+        \item or a genuine finite-time breakdown/nonexistence result in the official setting.
+    \end{itemize}
+    \item[\(\square\)] Prove the theorem for all admissible smooth divergence-free initial data in the chosen official setting.
+\end{itemize}
+
+\subsection*{D. Exact-hierarchy gap}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Prove the exact higher-order hierarchy instead of introducing
+    \[
+    \partial_tu + P((u\cdot\nabla)u) - \nu \Delta u + R_{\ge 3}(u)=0
+    \]
+    only as an expansion hypothesis.
+    \item[\(\square\)] Specify the norm controlling \(R_{\ge 3}\).
+    \item[\(\square\)] Upgrade the hierarchy same-residual handoff audit into a theorem proving that hierarchy control bounds the same post-penalty mixed-block residual used by the local \(H_{qq}\) certificate, without lower-order leakage or a changed equation.
+    \item[\(\square\)] Show that the remainder stays subdominant for all time if the route is global regularity.
+    \item[\(\square\)] If the route is breakdown, prove exactly how the hierarchy fails.
+\end{itemize}
+
+\subsection*{E. Bridge-theorem gap}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Prove the bridge from imported DRK phase structure to the standard 3D incompressible initial-value problem.
+    \item[\(\square\)] Make the fluid-sector chart and representation map mathematically precise enough that the covered Navier--Stokes solution class is unambiguous.
+    \item[\(\square\)] Either prove equivalence to the standard Clay formulation or remove the framework layer from the final solution paper.
+    \item[\(\square\)] Preserve the source gates through completion:
+    fixed-point theorem anchor; phase/contrast observable; canonical
+    normalization; exact-equation no-leakage; Euler cancellation;
+    non-projective no-source; and admissible Laplacian form selection.
+\end{itemize}
+
+\subsection*{E'. Forces-local \(H_{qq}\) certificate gap}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Prove the forces-local pointwise equality:
+    \[
+      \omega\cdot S(u)\omega =
+      \mathcal R_{\mathrm{mixed}}
+      - \mathcal C_{qq}
+      + \nabla\cdot \mathcal F
+    \]
+    with all terms in the same local chart and response hierarchy.
+    \item[\(\square\)] Show that the projected \(H_{qq}\) penalty has the required nonnegative damping sign in the standard strain/vorticity channel.
+    \item[\(\square\)] Complete the upstream source-extraction path: generalized forces must prove the pointwise four-slot source identity, fixed point/no-free-parameters provenance must supply the exact non-projective bridge, thermodynamics must enter only after the same residual is fixed, and \(\mathbb{C}H^2\) thermodynamics-across-scales may contribute only shell/core template evidence.
+    \item[\(\square\)] Prove that the source pointwise theorem and source proof queue import into the Navier--Stokes certificate.  They are source-side inputs only; they do not replace the completed \texttt{ForcesLocalPointwiseIdentityCertificate}.
+    \item[\(\square\)] Prove periodic flux cancellation and finite-interval residual control without using either to repair a missing pointwise identity or penalty-sign proof.
+\end{itemize}
+
+\subsection*{F. A priori estimate gap}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Identify the continuation-critical norm to control.
+    \item[\(\square\)] Turn the thermodynamic same-residual handoff into an exact finite-interval concentration theorem for the same post-penalty mixed-block residual; entropy monotonicity, scale dominance, or CH shell/core analogies cannot substitute for this theorem.
+    \item[\(\square\)] Prove a global a priori bound in that norm.
+    \item[\(\square\)] Show the estimate closes for arbitrary smooth divergence-free data.
+    \item[\(\square\)] Deduce no blowup from the bound.
+\end{itemize}
+
+\subsection*{G. Local-to-global mechanism}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] State a local well-posedness theorem in the chosen solution class.
+    \item[\(\square\)] State the continuation criterion precisely.
+    \item[\(\square\)] Prove the new estimate rules out failure of that criterion.
+    \item[\(\square\)] Conclude global smoothness.
+\end{itemize}
+
+\subsection*{H. Negative-solution route, if chosen instead}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Construct explicit smooth divergence-free initial data in the official setting.
+    \item[\(\square\)] Prove there is no global smooth solution for that data in the official Clay sense.
+    \item[\(\square\)] Show this is a failure of the standard PDE problem itself, not merely a failure of the dominant-balance truncation.
+\end{itemize}
+
+\subsection*{I. Manuscript cleanup}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Fix all broken theorem and lemma references.
+    \item[\(\square\)] Standardize notation across the manuscript.
+    \item[\(\square\)] Separate clearly what is imported, proved, hypothesized, and conjectural.
+    \item[\(\square\)] Remove all future-work style language from any final solution manuscript.
+\end{itemize}
+
+\subsection*{J. Clay procedural bar}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Ensure the final paper addresses the official problem statement directly.
+    \item[\(\square\)] Publish in a qualifying refereed mathematics venue.
+    \item[\(\square\)] Expect the solution to survive broad community scrutiny before any prize consideration.
+\end{itemize}
+
+\section{Tiered gap summary}
+
+\subsection*{Tier 1: absolute blockers}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\checkmark\)] Official Clay target stated explicitly.
+    \item[\(\checkmark\)] Full target theorem stated in standard PDE form.
+    \item[\(\square\)] Full target theorem proved in standard PDE form.
+    \item[\(\square\)] Decisive global estimate or actual breakdown construction.
+\end{itemize}
+
+\subsection*{Tier 2: framework closure}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Rigorous DRK-to-Navier--Stokes bridge.
+    \item[\(\square\)] Exact higher-order hierarchy proved.
+    \item[\(\square\)] Equivalence to the standard Clay formulation.
+\end{itemize}
+
+\subsection*{Tier 3: manuscript quality}
+\begin{itemize}[leftmargin=2em]
+    \item[\(\square\)] Fix references.
+    \item[\(\square\)] Define all spaces and norms.
+    \item[\(\square\)] Remove structural-note language if the paper is meant to be a solution paper.
+\end{itemize}
+
+\section{Gap table}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|}
+\hline
+\textbf{Missing theorem or component} & \textbf{Why Clay requires it} & \textbf{What the current manuscript has} & \textbf{Possible closure strategy} \\
+\hline
+Explicit official target theorem & Clay only recognizes solutions to one of its four official formulations. & The project now selects periodic \(T^3\) global regularity with \(\nu>0\) and zero forcing, and states the target theorem as unproved. & Keep the selected target fixed; do not switch target while proving the bridge, \(H_{qq}\), hierarchy, thermodynamic, and global estimate inputs. \\
+\hline
+Standard PDE problem statement & A Clay-level paper must be legible as a standard Navier--Stokes theorem to PDE experts. & The manuscript now has a standard periodic solution class, pressure gauge, continuation package, official-source audit, target/PDE alignment audit, instantiation audit, and analytic-obligation boundary. & Prove or cite the full classical PDE package for the exact selected periodic Sobolev class, then keep it separate from the new DRK estimate. \\
+\hline
+Global regularity theorem or genuine breakdown theorem & This is the core Millennium requirement. & The draft proves only the structural derivation of Euler leading balance and Laplacian first correction. & Produce either a complete global a priori estimate closing the continuation criterion, or an explicit counterexample/breakdown construction in the official setting. \\
+\hline
+Exact higher-order hierarchy theorem & The current regularity conjecture depends on \(R_{\ge 3}\), which is only hypothesized. & Section 8 introduces the higher-order remainder only as an expansion hypothesis; the hierarchy same-residual handoff audit prevents this control from changing the residual, adding lower-order leakage, or bypassing the source-to-Navier--Stokes transfer boundary. & Derive the exact hierarchy from the framework and prove bounds on the same post-penalty mixed-block residual in a norm strong enough to control singularity formation. \\
+\hline
+Precise control norm for dominance preservation & Without a norm, the dominance hierarchy cannot become a rigorous global theorem. & The draft mentions a controlling norm only schematically. & Choose a continuation-critical norm or Sobolev scale and formulate the dominance hierarchy entirely in that norm. \\
+\hline
+Bridge theorem from DRK phase law to standard fluid evolution & Without it, the framework does not yet imply the official Navier--Stokes initial-value problem directly. & The bridge analytic-obligation set, fluid-sector chart, datum realization map, exact projected-equation construction, source-synchronization audit, and no-leakage audit are isolated, but the bridge is not yet a final closed theorem for the official PDE. & Prove the all-data realization theorem and exact projected-equation theorem through the same Fixed Point Law source and bridge, with no hidden data restriction, source leakage, auxiliary class, or modified equation. \\
+\hline
+\(H_{qq}\) forces-local pointwise certificate & The proposed regularity mechanism needs a real local identity before periodic integration or global estimates can use it. & The source theorem target, source proof queue, local proof queue, coherence audit, completed-certificate boundary, M16 prototype boundary, residual separation, local-to-integrated order audit, and upstream source-extraction audit are isolated; the pointwise equality is not proved. & Prove the local residual-minus-penalty-plus-flux identity in one chart and show that the generalized-forces source identity, fixed-point provenance, thermodynamic same-residual handoff, and \(\mathbb{C}H^2\) shell/core template evidence enter only in their assigned slots. \\
+\hline
+Thermodynamic finite-interval concentration theorem & The global estimate needs an exact finite-interval concentration bound for the selected continuation-critical channel, not just entropy monotonicity or scale-dominance provenance. & The analytic-obligation set, channel audit, channel-separation audit, critical-channel coverage audit, bridge downstream-use audit, thermodynamic proof queue, and same-residual handoff audit are isolated; the concentration theorem is not proved. & Prove exact functional inheritance, admissible-evolution monotonicity, coercivity for the same post-penalty mixed-block residual, finite-interval control before continuation, and no proxy entropy or scale-dominance substitution. \\
+\hline
+Global a priori estimate & Positive regularity solutions require a bound that rules out blowup for arbitrary smooth divergence-free data. & The note has energy identities and structural scale arguments, but not the decisive global estimate. & Identify a continuation-critical quantity and prove it remains bounded for all time. \\
+\hline
+Local-to-global continuation mechanism & A global theorem needs local theory plus a continuation criterion plus a proof that the criterion cannot fail. & The manuscript does not yet present that full chain. & Add a local well-posedness theorem, a continuation criterion, and a theorem showing the key norm cannot blow up. \\
+\hline
+Breakdown construction, if taking the negative route & Clay also accepts a genuine failure result, but it must be for the standard equation itself. & No such construction is present. & Build explicit smooth divergence-free data and prove nonexistence or loss of smoothness in the official sense. \\
+\hline
+Reference, notation, and theorem-hygiene cleanup & Serious refereeing requires internal consistency and no unresolved placeholders. & The uploaded draft still contains broken references and some schematic notation in the regularity section. & Fix all cross-references, standardize notation, and clearly label what is imported, proved, hypothesized, or conjectural. \\
+\hline
+Publication and prize-process readiness & Even a correct proof must satisfy Clay’s publication and scrutiny requirements. & Not yet relevant because the mathematical core is still incomplete. & Once the theorem is complete, prepare a conventional PDE paper suitable for refereeing and community scrutiny. \\
+\hline
+\end{longtable}
+
+\section{Most realistic interpretation of the current manuscript}
+
+At present, the strongest realistic role for the manuscript is as a structural paper showing:
+\begin{enumerate}[label=(\roman*)]
+    \item Euler as leading constrained transport balance,
+    \item the Laplacian as the unique first admissible stable local correction,
+    \item Navier--Stokes as the first nontrivial dominant-balance truncation in the fluid sector.
+\end{enumerate}
+
+That is already a meaningful paper target. But it should be kept distinct from a Clay-level solution paper unless the blockers in Sections A--H are actually closed.
+
+\section{Practical next move}
+
+The best next move is not to pretend the Clay gap is small. It is to choose one of two paths:
+
+\begin{enumerate}[label=(\arabic*)]
+    \item \textbf{Structural-paper path:} polish the current manuscript into a strong theorem paper about why Navier--Stokes form appears as the first admissible dominant-balance law.
+    \item \textbf{Clay-solution path:} build a separate proof program centered entirely on the missing Tier 1 theorems, especially the global estimate or genuine breakdown construction.
+\end{enumerate}
+
+\end{document}

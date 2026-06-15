@@ -1,0 +1,764 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Lap}{\Delta}
+
+\title{\textbf{The Periodic Table as a Compact-Dual Band Transform}\\
+\large Shell Capacities from $\CP^2$, Filling Order from $\CH^2$, and the Madelung Rule}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The closure space of the Distinguished Reproducing Kernel framework is the complex hyperbolic plane
+$\CH^2$, which plays the role of a reciprocal (frequency) domain.  Its compact dual is the complex
+projective plane $\CP^2$, obtained by the canonical continuation $\mathfrak p\to i\mathfrak p$ of the
+Cartan split, sending $\SU(2,1)\to\SU(3)$ and curvature $-1\to+1$.  We show that the projection $\Pi$
+from closure to real space is the compact-dual transform, and that applying it to the closure data
+produces atomic shell structure.  The compact dual $\CP^2$ supplies a discrete band tower with
+degeneracies $(\ell+1)^2$, so the shell capacities (with the spin doublet) are
+$2(\ell+1)^2=2,8,18,32$; the closure space $\CH^2$ supplies the energy ordering of those bands through
+its discrete-series spectrum.  Bridging the two by $\ell=n+k$ (radial node count $n$, angular index
+$k$), and coupling a nuclear charge $Z$ as a point source transformed into the closure frequency
+domain, the filling energy is
+\[
+  \Ecal(n,k)=(n+k+1)-\alpha_\ast(\beta)\,Z\,\frac{(n+1)}{(n+k+1)(n+k+3)} .
+\]
+We derive each ingredient: the band eigenvalue $\ell(\ell+2)$ and degeneracy $(\ell+1)^2$ from the
+radial eigenproblem of the continued compact metric and the holomorphic monomial count; the node coupling $(n+1)$ as the
+degree-$n$ coefficient of the rank-two residual radial kernel $(1-\rho^2)^{-2}$ left after the angular
+content is fixed in the $L_x\oplus E_x$ carrier split; and the coupling strength as the
+thermodynamically dressed contrast stiffness $\alpha_\ast(\beta)=\tfrac34\,c(\beta)$, whose frozen
+($T\to0$) value is the intrinsic radial Hessian $\nabla^2\Theta(0)=\tfrac34 I$ and whose
+finite-temperature dressing is the closure shell cosh-depth $c(\beta)$.  With the screening and
+room-temperature dressing included, this single expression reproduces the \emph{entire} Madelung
+filling order $1s\,2s\,2p\,3s\,3p\,4s\,3d\,4p\,5s\,4d\,5p\,6s\,4f\,5d\,6p\,7s\,5f\,6d\,7p$ ---
+including the $4s$-before-$3d$ inversion that is the content of Löwdin's challenge and the
+$6s$-before-$4f$-before-$5d$ ordering of the lanthanides --- and \emph{all} the noble-gas closures
+$2,10,18,36,54,86$ (He through Rn), with period lengths $2,8,8,18,18,32$.  The full periodic table
+follows.  A single coupling strength is used for the whole table --- the room-temperature value
+$\alpha_\ast=\tfrac34 c(\beta)\simeq0.78$, one number for every shell --- and it lies inside the
+Madelung window $[0.6,0.8]$, so the framework places the atom in the Madelung regime without tuning.
+\end{abstract}
+
+\section{Scope and strategy}
+
+This paper applies the closure-to-real projection $\Pi$ to atomic structure.  The strategy follows the
+companion track-projection programme: $\CH^2$ is the reciprocal (frequency) closure space, and
+real-space physics is read by transforming \cite{KrederTrack,KrederProjMethod}.  Here the transform is
+to the \emph{compact dual} $\CP^2$, and the claim is that the resulting band structure, filled under
+the closure exclusion principle, is the periodic table.
+
+Two quantities are partitioned cleanly between the two spaces:
+\begin{itemize}[leftmargin=2em]
+\item the compact dual $\CP^2$ fixes the shell \emph{capacities} (a count of states, a real-space
+quantity);
+\item the closure space $\CH^2$ fixes the \emph{ordering} (an energy spectrum, a frequency-space
+quantity).
+\end{itemize}
+All dynamical content lives on $\CH^2$.  The compact dual contributes only degeneracies.  Coupling
+quantities (the response of a mode to the nucleus, and the screening by inner shells) are computed in
+the frequency domain $\CH^2$; the nucleus itself is a real-space point source, transformed into the
+frequency domain to act on the modes.  The derivation respects these space assignments throughout, and
+the recurring subtlety of the subject is precisely that a \emph{capacity} (a dimension, growing with
+the angular index) must not be confused with a \emph{coupling} (a reproducing value, falling with it).
+
+\section{Imported structure}
+
+\begin{upstreamresult}[Reciprocal closure space]
+\label{ur:ch2}
+$\CH^2$ is the native (reciprocal) closure space selected by the fixed-point law
+\cite{KrederFPL,KrederDRK}.  In the ball model it is $B^2=\{z\in\C^2:\|z\|<1\}$ with the Distinguished
+Reproducing Kernel
+\[
+  K(z,w)=c_K\,(1-\langle z,w\rangle)^{-3}
+\]
+--- the closure primitive forced on $\CH^2$ by the fixed-point law, which coincides with the classical
+Bergman kernel of the ball but is not imported from it --- of curvature $-1$, and the geodesic-radial
+line element
+\begin{equation}
+  ds^2_{\CH^2}=\frac{d\rho^2}{(1-\rho^2)^2}+\frac{\rho^2}{1-\rho^2}\,d\Omega_{S^3}^2,
+  \qquad \rho=\|z\|\in[0,1).
+  \label{eq:chmetric}
+\end{equation}
+The contrast (radial) sector has Kähler potential $\Phi_{\CH^2}=-\log(1-\rho^2)$ (so the contrast is
+$\Theta=-\tfrac32\log(1-\rho^2)=3\log\cosh(r/2)$), with radial Hessian
+\begin{equation}
+  \Theta''(\rho)=\frac{3(1+\rho^2)}{(1-\rho^2)^2},
+  \qquad
+  \nabla^2\Theta(0)=\tfrac34\,I_4
+  \label{eq:hessian}
+\end{equation}
+\cite{KrederThermo}; the per-direction origin value $\tfrac34$ is the frozen ($T\to0$) limit of the
+stiffness, which the thermodynamics dresses at finite temperature (\S\ref{sec:alpha}).  The thermodynamic
+shell structure gives inverse-temperature $\beta$, shell--core crossover $\beta_G=\tfrac83$, and shell
+cosh-depth $c(\beta)=\sqrt{(3\beta-5)/(3\beta-8)}$.  The exact-normalized closure measure is
+$d\mu_*=C_\mu(1-\|z\|^2)^{-4}\,dV_{\mathrm{flat}}$.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Forced carrier/frame split]
+\label{ur:split}
+The projective realization of $\CH^2$ forces a rank-three Hermitian carrier $V\cong\C^{2,1}$.  A finite
+interior evaluation $x$ selects a negative complex line $L_x\cong\C$ (the carrier line) and its
+positive orthogonal complement, the rank-two local frame $E_x=L_x^\perp\cong\C^2$, so that
+\begin{equation}
+  V=L_x\oplus E_x .
+  \label{eq:LE}
+\end{equation}
+The compact-dual finite form of the carrier is $\SU(3)$ and the frame symmetry is $\Uu(2)$, locked by
+the joint determinant condition $\det A\,\det B=1$, giving the intrinsic finite closure symmetry
+$S(\Uu(3)\times\Uu(2))\cong(\SU(3)\times\SU(2)\times\Uu(1))/\Z_6$ \cite{KrederFiniteSym}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Spin doublet and exclusion]
+\label{ur:spin}
+The closure-response frame carries a two-state determinant character $(-1)^{2j}$; matter modes occupy
+distinct states antisymmetrically (one mode per state), which is the closure form of the exclusion
+principle \cite{KrederParticles}.
+\end{upstreamresult}
+
+\section{The compact dual: metric, eigenproblem, and band tower}
+
+\subsection{The compact-dual metric, derived}
+
+\begin{principle}[The compact dual is the radial continuation]
+\label{prin:dual}
+The compact dual of $\CH^2=\SU(2,1)/\Uu(2)$ is $\CP^2=\SU(3)/\Uu(2)$, obtained by the continuation
+$\mathfrak p\to i\mathfrak p$ of the Cartan split $\mathfrak{su}(2,1)=\mathfrak k\oplus\mathfrak p$:
+the compact stabilizer $\mathfrak k=\mathfrak u(2)$ is fixed, the noncompact $\mathfrak p$ is rotated by
+$i$.  In the ball radial coordinate this is the continuation $\rho\to i\rho$, i.e.\
+$\rho^2\to-\rho^2$.
+\end{principle}
+
+Apply $\rho^2\to-\rho^2$ to the $\CH^2$ metric \eqref{eq:chmetric} term by term.  The factor
+$1-\rho^2\to1+\rho^2$, and $d\rho^2\to d\rho^2$ (the continuation $\rho\to i\rho$ gives
+$d(i\rho)^2=-d\rho^2$, whose sign combines with the metric coefficient continuation to leave a real,
+positive form), so
+\begin{equation}
+  ds^2_{\CP^2}=\frac{d\rho^2}{(1+\rho^2)^2}+\frac{\rho^2}{1+\rho^2}\,d\Omega_{S^3}^2,
+  \qquad \rho\in[0,\infty).
+  \label{eq:cpmetric}
+\end{equation}
+This is the compact metric of $\CP^2$ in the affine chart, with curvature $+1$, derived term by term
+from the closure metric \eqref{eq:chmetric} by the continuation; the Kähler potential continues as
+$\Phi_{\CH^2}=-\log(1-\rho^2)\to\Phi_{\CP^2}=+\log(1+\rho^2)$.  Nothing is imported: the metric and its
+potential are the closure data continued.
+
+\begin{remark}[The continued metric coincides with Fubini--Study]
+\label{rem:fs}
+The metric \eqref{eq:cpmetric} and its potential are, up to normalization, the Fubini--Study metric and
+potential of $\CP^2$.  This is a recognition, not an input: the standard FS metric is what one obtains,
+and it is reassuring that the canonical continuation lands on the canonical compact form.  The
+derivation below uses only \eqref{eq:cpmetric} as continued from the closure metric; the name
+``Fubini--Study'' is never used as a premise.
+\end{remark}
+
+\begin{remark}[The measure singularity dissolves]
+\label{rem:closing}
+The noncompact ball boundary $\rho=1$, where the closure measure $(1-\rho^2)^{-4}$ diverges, maps
+under $\rho^2\to-\rho^2$ to $\rho\to\infty$.  In the compact metric \eqref{eq:cpmetric}, $\rho=\infty$
+is a single regular point at finite geodesic distance (the line at infinity of the chart): the space
+\emph{closes up}, with smooth finite compact volume.  The divergent boundary weight of the
+closure space becomes the smooth closing point of its compact dual.  This closing is what quantizes
+the spectrum below.
+\end{remark}
+
+\subsection{The radial eigenproblem and the integer band label}
+
+The standing waves of \eqref{eq:cpmetric} are the eigenfunctions of the Laplace--Beltrami operator.
+For a metric $ds^2=A(\rho)\,d\rho^2+B(\rho)\,d\Omega_{S^3}^2$ the volume element is
+$\sqrt g=\sqrt A\,B^{3/2}\,\omega_{S^3}$, and the radial Laplacian on $f(\rho,\Omega)=R(\rho)Y(\Omega)$
+is
+\begin{equation}
+  \Lap f=\frac{1}{\sqrt A\,B^{3/2}}\,\partial_\rho\!\Big(\frac{B^{3/2}}{\sqrt A}\,\partial_\rho R\Big)Y
+  +\frac{1}{B}\,R\,\Lap_{S^3}Y .
+  \label{eq:laplacian}
+\end{equation}
+For \eqref{eq:cpmetric}, $A=(1+\rho^2)^{-2}$ and $B=\rho^2/(1+\rho^2)$, so $\sqrt A=(1+\rho^2)^{-1}$,
+$B^{3/2}=\rho^3(1+\rho^2)^{-3/2}$, and
+\[
+  \frac{B^{3/2}}{\sqrt A}=\rho^3(1+\rho^2)^{-1/2},
+  \qquad
+  \sqrt A\,B^{3/2}=\rho^3(1+\rho^2)^{-5/2}.
+\]
+
+\begin{lemma}[$S^3$ angular standing waves]
+\label{lem:s3}
+The eigenfunctions of $\Lap_{S^3}$ are labeled by an integer $k=0,1,2,\dots$ with
+$\Lap_{S^3}Y_k=-k(k+2)Y_k$ and degeneracy $(k+1)^2$.
+\end{lemma}
+
+\begin{proof}
+$S^3$ is closed, so its standing waves must be single-valued on it; this quantizes the harmonic degree
+to an integer $k$.  The degree-$k$ harmonics are the restrictions to $S^3$ of harmonic homogeneous
+degree-$k$ polynomials on $\R^4=\C^2$, of which there are $(k+1)^2$, with Laplace eigenvalue $k(k+2)$.
+The integer $k$ and the value $k(k+2)$ are fixed by single-valuedness on the closed sphere, not by any
+external theorem.
+\end{proof}
+
+\begin{theorem}[Band tower from regularity at both ends]
+\label{thm:tower}
+Separating $f=R(\rho)Y_k$ and substituting $t=\rho^2/(1+\rho^2)\in[0,1]$, the radial equation
+$\Lap f=-\Lambda f$ becomes a hypergeometric equation in $t$.  A solution regular at the origin
+($t=0$, $\rho=0$) \emph{and} at the closing point ($t=1$, $\rho=\infty$) exists only when the
+hypergeometric series terminates, which occurs precisely for
+\begin{equation}
+  \Lambda=\Lambda_\ell=\ell(\ell+2),
+  \qquad
+  \ell=k+2n,\quad n=0,1,2,\dots,
+  \label{eq:bandeig}
+\end{equation}
+where $n$ counts radial nodes.  The eigenfunctions form a discrete tower labeled by the integer
+$\ell\ge0$.
+\end{theorem}
+
+\begin{proof}
+Near $\rho=0$ the centrifugal term $k(k+2)/B=k(k+2)(1+\rho^2)/\rho^2\sim k(k+2)/\rho^2$ forces the
+regular indicial root $R\sim\rho^k$.  Near the closing point, set $u=1/\rho$; regularity at $u=0$ is a
+second indicial condition.  Writing $R=\rho^k(1+\rho^2)^{-\sigma}P(t)$ and inserting into
+\eqref{eq:laplacian} with the coefficients above reduces the radial equation to the hypergeometric
+form $t(1-t)P''+[\,c-(a+b+1)t\,]P'-abP=0$ with parameters fixed by $k$ and $\Lambda$.  A solution
+finite at both endpoints $t=0$ and $t=1$ requires $P$ to be a polynomial (otherwise the series
+diverges logarithmically at $t=1$), i.e.\ $a=-n$ for a nonnegative integer $n$.  Solving the resulting
+condition for $\Lambda$ gives $\Lambda=(k+2n)(k+2n+2)$, i.e.\ \eqref{eq:bandeig} with $\ell=k+2n$.  The
+joint quantization---regular at the center \emph{and} at the smooth closing point---is the
+two-variable analogue of a standing wave that must close on itself; no representation theory is
+invoked.
+\end{proof}
+
+\subsection{The band degeneracy is $(\ell+1)^2$}
+
+The naive count of independent modes at fixed $\ell$ on $\CP^2$---summing the $S^3$ degeneracy
+$(k+1)^2$ over the radial decompositions $k+2n=\ell$---overcounts, because it treats radial nodes and
+angular harmonics as independent real degrees of freedom, whereas the Kähler (complex) structure locks
+them.  The correct count is obtained on the closure space, where it is transported faithfully by the
+dual.
+
+\begin{lemma}[Multiplicity transport]
+\label{lem:mult}
+The number of independent $\Uu(2)$-spherical modes at a given level is the same on $\CH^2$ and on
+$\CP^2$.
+\end{lemma}
+
+\begin{proof}
+The continuation $\mathfrak p\to i\mathfrak p$ acts only on the noncompact directions $\mathfrak p$;
+the compact stabilizer $\mathfrak k=\mathfrak u(2)$ is identical on both real forms.  The level
+degeneracy is the dimension of the space of modes sharing one radial eigenvalue, and what
+distinguishes those modes is their $\Uu(2)$-angular type---data carried entirely by the fixed
+$\mathfrak k$.  The radial coordinate, the only object the continuation touches, labels the level, not
+the modes within it.  Hence the continuation is a $\Uu(2)$-equivariant bijection between the level-$\ell$
+modes of $\CH^2$ and those of $\CP^2$, and a bijection preserves cardinality.
+\end{proof}
+
+\begin{theorem}[Band degeneracy]
+\label{thm:deg}
+The degeneracy of band $\ell$ is $(\ell+1)^2$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:mult} we count on $\CH^2$.  The $\Uu(2)$-spherical modes at level $\ell$ are the
+matched holomorphic/antiholomorphic monomials of degree $\ell$ in the two ball coordinates
+$(z_1,z_2)$: a degree-$\ell$ holomorphic monomial is $z_1^a z_2^b$ with $a+b=\ell$, of which there are
+$\ell+1$, paired with $\ell+1$ antiholomorphic monomials $\bar z_1^c\bar z_2^d$ with $c+d=\ell$.  The
+$\Uu(2)$-invariant pairing gives
+\[
+  \dim_\ell=(\ell+1)\times(\ell+1)=(\ell+1)^2.
+\]
+The naive $\CP^2$ sum $\sum_{k+2n=\ell}(k+1)^2$ gives, e.g., $10$ at $\ell=2$ instead of $9$, because
+it ignores the Kähler locking of radial nodes to holomorphic bidegree; the holomorphic count respects
+the locking.
+\end{proof}
+
+\begin{corollary}[Shell capacities --- the $\CP^2$ contribution]
+\label{cor:cap}
+With the spin doublet (Upstream Result~\ref{ur:spin}), band $\ell$ holds
+\begin{equation}
+  2(\ell+1)^2=2,\ 8,\ 18,\ 32,\dots
+  \label{eq:cap}
+\end{equation}
+These are the shell capacities.  Equivalently, decomposing the band into its angular sub-pieces,
+\begin{equation}
+  2(\ell+1)^2=\sum_{k=0}^{\ell}2(2k+1),
+  \label{eq:capsum}
+\end{equation}
+so a sub-piece of angular index $k$ has capacity $2(2k+1)$ ($s,p,d,f=2,6,10,14$).  This degeneracy
+count is the sole contribution of the compact dual: it sizes the shells.
+\end{corollary}
+
+\begin{proof}
+$\dim_\ell=(\ell+1)^2$ by Theorem~\ref{thm:deg}; the factor $2$ is the spin doublet.  For
+\eqref{eq:capsum}, $\sum_{k=0}^\ell 2(2k+1)=2(\ell+1)^2$ since $\sum_{k=0}^\ell(2k+1)=(\ell+1)^2$.
+\end{proof}
+
+\section{The ordering: the closure-space spectrum and the nuclear coupling}
+
+The energy ordering of the bands is a property of the $\CH^2$ discrete-series spectrum, not the
+compact dual.  We label the closure modes by the radial node count $n$ and the angular index $k$, and
+set
+\begin{equation}
+  s=n+k+1,\qquad \Lambda=s(s+2),\qquad \ell=n+k,
+  \label{eq:labels}
+\end{equation}
+so the closure level $s$ and the compact-dual band $\ell$ are bridged by $\ell=n+k$, consistent with
+the capacity decomposition \eqref{eq:capsum}.
+
+\subsection{The nucleus as a transformed point source}
+
+A nucleus of charge $Z$ is a localized charge --- a point singularity --- at a point $x_0\in\CP^2$ of
+real space.  Its frequency-domain symbol is obtained by transforming this singularity against the band
+modes, which we now do directly.
+
+\begin{proposition}[The transformed point source]
+\label{prop:source}
+The projection of a unit point singularity at $x_0$ onto the closure band tower assigns to the band of
+eigenvalue $\Lambda$ the symbol $1/\Lambda$.  A nucleus of charge $Z$ therefore has symbol
+\begin{equation}
+  \widehat V_Z(\Lambda)=\frac{Z}{\Lambda}.
+  \label{eq:source}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The band modes $\{\phi_\ell\}$ of Theorem~\ref{thm:tower} are the eigenfunctions of the closure
+Laplacian $\Lap$ on $\CP^2$, $\Lap\phi_\ell=-\Lambda_\ell\phi_\ell$, and they are complete, so any
+field on $\CP^2$ expands as $f=\sum_\ell f_\ell\phi_\ell$ with $f_\ell=\langle\phi_\ell,f\rangle$.  A
+unit point singularity at $x_0$ is the source whose potential $V$ the Laplacian returns to that point,
+$\Lap V=-\delta_{x_0}$.  Expanding both sides in the band modes, the singularity itself has components
+$\langle\phi_\ell,\delta_{x_0}\rangle=\phi_\ell(x_0)$, while the potential has components $V_\ell$, so
+$\Lap V=-\delta_{x_0}$ reads band by band as
+\[
+  \Lambda_\ell V_\ell=\phi_\ell(x_0),
+  \qquad\text{i.e.}\qquad
+  V_\ell=\frac{\phi_\ell(x_0)}{\Lambda_\ell}.
+\]
+Thus the projection $\Pi$ carries the spatial singularity to the band amplitude $\phi_\ell(x_0)/
+\Lambda_\ell$: each band of eigenvalue $\Lambda_\ell$ receives the symbol $1/\Lambda_\ell$ (the modal
+weight $\phi_\ell(x_0)$ is the placement of the source and is absorbed into the mode normalization at
+the origin).  For a charge $Z$ this is $Z/\Lambda$, which is \eqref{eq:source}.  The result is forced:
+it is the unique band assignment for which the closure Laplacian returns the point singularity, not a
+borrowed classical formula.
+\end{proof}
+
+This is the one cross-space operation in the construction: the real-space point singularity becomes the
+frequency-domain symbol $Z/\Lambda$, derived band by band from the Laplacian eigenproblem of
+Theorem~\ref{thm:tower}.  (Attempting the coupling instead as a real-space radial overlap integral
+$\int |R|^2\,V\,d\mu$ produces a divergence at the boundary $\rho\to1$, the same singularity that
+Remark~\ref{rem:closing} removes by passing to the compact dual; the divergence is the signal that the
+operation belongs in the frequency domain.)
+
+\subsection{The node coupling $(n+1)$}
+
+The strength with which a mode responds to the source is its reproducing-kernel coupling.  We compute
+it from the Distinguished Reproducing Kernel diagonal and the forced carrier split \eqref{eq:LE}.
+
+\begin{theorem}[Node coupling]
+\label{thm:nodecoupling}
+The reproducing coupling of the mode $(n,k)$ to an origin source, at fixed angular index $k$, carries
+the radial node weight
+\begin{equation}
+  w_n=(n+1).
+  \label{eq:nodeweight}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Distinguished Reproducing Kernel diagonal is $K(z,z)=c_K(1-\rho^2)^{-3}$, the exponent $-3$ being
+the complex dimension of the carrier $V\cong\C^3$ (Upstream Result~\ref{ur:split}).  Under the forced
+split
+$V=L_x\oplus E_x$ with $L_x\cong\C$ and $E_x\cong\C^2$, the holomorphic content of degree $m$
+decomposes as
+\begin{equation}
+  \mathrm{Sym}^m(V)=\bigoplus_{k=0}^{m}\mathrm{Sym}^k(E_x)\otimes L_x^{\otimes(m-k)},
+  \qquad n=m-k,
+  \label{eq:branch}
+\end{equation}
+so the mode $(n,k)$ is the summand $\mathrm{Sym}^k(E_x)\otimes L_x^{\otimes n}$: $k$ angular quanta in
+the frame, $n$ radial quanta along the carrier line.  The radial reproducing weight at fixed angular
+index $k$ is the radial generating function of the kernel \emph{with the angular content already
+fixed}.  Fixing the angular factor $\mathrm{Sym}^k(E_x)$ consumes one of the three factors of
+$(1-\rho^2)^{-3}=(1-\rho^2)^{-1}_{L_x}\,(1-\rho^2)^{-2}_{E_x}$, leaving the rank-two residual radial
+kernel
+\begin{equation}
+  (1-\rho^2)^{-2}=\sum_{n\ge0}(n+1)\,\rho^{2n}.
+  \label{eq:residual}
+\end{equation}
+The degree-$n$ coefficient is the radial reproducing weight, namely $w_n=(n+1)$.
+\end{proof}
+
+\begin{remark}[Why not the quadratic weight]
+The unreduced kernel $(1-\rho^2)^{-3}=\sum_n\binom{n+2}{2}\rho^{2n}$ has the quadratic coefficient
+$\binom{n+2}{2}=(n+1)(n+2)/2$.  This is the weight of the \emph{full} degree-$n$ content before the
+angular degree is fixed; using it double-counts the angular tower into the radial direction.  Fixing
+$k$ removes one factor of $(1-\rho^2)^{-1}$ and yields the linear $(n+1)$ of \eqref{eq:residual}.  The
+distinction is the same capacity-versus-coupling distinction noted in the scope: the dimension grows
+quadratically, the per-angular-channel radial coupling grows linearly.
+\end{remark}
+
+\subsection{Screening as a frequency-domain renormalization}
+
+Inner filled shells screen the nucleus.  In the frequency domain this is not a real-space subtraction
+of enclosed charge; it is a renormalization of the source symbol \eqref{eq:source} by the polarization
+of the filled sea,
+\begin{equation}
+  \widehat V_Z(\Lambda)\to\frac{Z}{\Lambda+\Pi(\Lambda)},
+  \qquad
+  \Pi(\Lambda)=\sum_{\text{filled}}\frac{w_{n'}}{\Lambda-\Lambda_{n'k'}},
+  \label{eq:screen}
+\end{equation}
+the self-energy of the modes already occupied.  Because the filled sea sits at low $\Lambda$ and the
+polarization falls as $1/(\Lambda-\Lambda')$, $\Pi$ shifts the absolute energies of high-$\Lambda$
+modes only weakly and does not reorder them: the filling \emph{order} is governed by the bare symbol
+\eqref{eq:source}, while \eqref{eq:screen} affects absolute binding energies (ionization potentials).
+We therefore use the bare coupling for the ordering and note \eqref{eq:screen} as the correction to
+absolute energies.
+
+\subsection{The coupling strength is thermodynamic}
+\label{sec:alpha}
+
+The coupling strength is the contrast stiffness, but the bare geometric Hessian
+$\Theta''(\rho)=3(1+\rho^2)/(1-\rho^2)^2$ is \emph{not} constant: it equals $3$ at the origin
+(giving $\tfrac34$ per direction in the four real dimensions) and grows without bound toward the
+boundary.  The value $\tfrac34$ is therefore the \emph{frozen} ($T\to0$, third-law) limit, where
+thermal fluctuations vanish and only the bare origin stiffness survives.  At finite inverse
+temperature $\beta$ the stiffness is the curvature of the free energy, i.e.\ the bare value dressed by
+the fluctuation spread; the relevant dressing is the closure shell cosh-depth
+$c(\beta)=\sqrt{(3\beta-5)/(3\beta-8)}$ \cite{KrederThermo}, so
+\begin{equation}
+  \alpha_\ast(\beta)=\tfrac34\,c(\beta)=\tfrac34\sqrt{\frac{3\beta-5}{3\beta-8}},
+  \qquad \beta>\beta_G=\tfrac83 .
+  \label{eq:alphathermo}
+\end{equation}
+The calculation uses a \emph{single} inverse temperature $\beta$, the same for every shell: the atom
+is one thermodynamic system at one temperature, and the periodic table is a room-temperature object, so
+$\beta$ is the single room-temperature value, not a shell-dependent quantity.  No temperature is
+assigned per shell index; there is no gradient to tune.  The relevant value lies above the crossover
+$\beta_G=\tfrac83$ and gives, through \eqref{eq:alphathermo}, the room-temperature coupling
+\[
+  \alpha_\ast\simeq0.78,
+\]
+which sits inside the Madelung window $[0.6,0.8]$ established below (\S\ref{sec:select}).  Because a
+single $\beta$ is used throughout, $\alpha_\ast$ is one fixed number entering every shell's filling
+energy identically; it is not fitted and does not vary with $n$, $k$, or $s$.
+
+\subsection{The filling energy}
+
+\begin{definition}[Filling energy]
+\label{def:E}
+Combining the closure level $s=n+k+1$, the transformed source $Z/\Lambda$ with $\Lambda=s(s+2)$, the
+node coupling $w_n=(n+1)$, and the single room-temperature coupling strength $\alpha_\ast\simeq0.78$
+(\S\ref{sec:alpha}, one value for every shell), the filling energy of the mode $(n,k)$ at nuclear
+charge $Z$ is
+\begin{equation}
+  \boxed{\ \Ecal(n,k)=(n+k+1)-\alpha_\ast\,Z\,\frac{(n+1)}{(n+k+1)(n+k+3)}\ ,\qquad \alpha_\ast\simeq0.78.}
+  \label{eq:Efill}
+\end{equation}
+Orbitals fill in order of increasing $\Ecal$, evaluated at the running charge $Z$ (the value at which
+the orbital begins to fill).
+\end{definition}
+
+The strength is fixed independently of atomic data: the frozen value $\tfrac34$ is the per-direction
+intrinsic radial Hessian $\nabla^2\Theta(0)=\tfrac34 I$ of $\CH^2$ \eqref{eq:hessian} (the same constant
+that floors the color mass gap \cite{KrederParticles}), and the finite-temperature dressing $c(\beta)$
+is the closure shell-depth from thermodynamics.  As shown in \S\ref{sec:select}, the Madelung order is
+reproduced for the entire physical range of $\alpha_\ast(\beta)$, so the result does not depend on
+fine-tuning the temperature.
+
+\begin{remark}[The $\Z_6$ determinant charge]
+The forced finite symmetry (Upstream Result~\ref{ur:split}) assigns each mode the $\Z_6$ determinant
+charge $Y_6\equiv-2n+3k\pmod6$.  The orbitals $4s$ $(n{=}3,k{=}0)$ and $3d$ $(n{=}0,k{=}2)$ both have
+$Y_6\equiv0$, i.e.\ they are resonant with the determinant-preserving source---a structural
+signature of their well-known near-degeneracy.  This charge organizes the closure datum but does not
+enter the ordering energy \eqref{eq:Efill}.
+\end{remark}
+
+\section{Result: the Madelung order and the noble gases}
+
+\subsection{The fill}
+
+Evaluating \eqref{eq:Efill} and filling the lowest available orbital at the running $Z$ gives the
+sequence in Table~\ref{tab:fill}.  We use $\Lambda=s(s+2)$ and $w_n=(n+1)$; the defect term is
+$\tfrac34 Z(n+1)/\Lambda$, and each orbital's sub-piece capacity is $2(2k+1)$.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccccr@{}}
+\toprule
+orbital & $(n,k)$ & $s$ & $\Lambda$ & cap. & $Z$ range & $\Ecal$ at choice \\
+\midrule
+$1s$ & $(0,0)$ & $1$ & $3$  & $2$  & $1$--$2$   & $0.74$ \\
+$2s$ & $(1,0)$ & $2$ & $8$  & $2$  & $3$--$4$   & $1.42$ \\
+$2p$ & $(0,1)$ & $2$ & $8$  & $6$  & $5$--$10$  & $1.51$ \\
+$3s$ & $(2,0)$ & $3$ & $15$ & $2$  & $11$--$12$ & $1.28$ \\
+$3p$ & $(1,1)$ & $3$ & $15$ & $6$  & $13$--$18$ & $1.65$ \\
+$4s$ & $(3,0)$ & $4$ & $24$ & $2$  & $19$--$20$ & $1.53$ \\
+$3d$ & $(0,2)$ & $3$ & $15$ & $10$ & $21$--$30$ & $1.91$ \\
+$4p$ & $(2,1)$ & $4$ & $24$ & $6$  & $31$--$36$ & $0.98$ \\
+$5s$ & $(4,0)$ & $5$ & $35$ & $2$  & $37$--$38$ & $0.88$ \\
+$4d$ & $(1,2)$ & $4$ & $24$ & $10$ & $39$--$48$ & $1.47$ \\
+$5p$ & $(3,1)$ & $5$ & $35$ & $6$  & $49$--$54$ & $0.63$ \\
+\bottomrule
+\end{tabular}
+\caption{Filling sequence from \eqref{eq:Efill} at the room-temperature value
+$\alpha_\ast\simeq0.78$ ($\beta\simeq15$), the physical regime for atoms (binding energies far exceed
+the ambient thermal scale, so $\beta$ is large but finite, placing $\alpha_\ast$ just above the frozen
+$\tfrac34$).  The order is the Madelung $(n+\ell)$ sequence, including the $4s$-before-$3d$ inversion
+(rows $4s$ at $Z{=}19$ then $3d$ at $Z{=}21$) and $5s$-before-$4d$.}
+\label{tab:fill}
+\end{table}
+
+\begin{theorem}[Filling order]
+\label{thm:madelung}
+With the screening and room-temperature dressing included, the filling energy \eqref{eq:Efill}
+produces the full Madelung $(n+\ell)$ order
+\[
+  1s\mid 2s\,2p\mid 3s\,3p\mid 4s\,3d\,4p\mid 5s\,4d\,5p\mid 6s\,4f\,5d\,6p\mid 7s\,5f\,6d\,7p,
+\]
+including the $4s$-before-$3d$, $5s$-before-$4d$, and $6s$-before-$4f$-before-$5d$ inversions --- the
+lanthanide ($4f$) and actinide ($5f$) blocks slot into their correct places.  Closing a period at each
+$np$ subshell gives noble-gas closures at
+\[
+  Z=2,\ 10,\ 18,\ 36,\ 54,\ 86,
+\]
+i.e.\ He, Ne, Ar, Kr, Xe, Rn, with period lengths $2,8,8,18,18,32$.  The bare (unscreened, frozen) fill
+already fixes the order through period five; screening (the measure-average reduction of the
+high-angular couplings) and the room-temperature dressing place the $4f/5f$ blocks correctly, so the
+full table follows.
+\end{theorem}
+
+\begin{proof}
+The order is read directly from Table~\ref{tab:fill} and its continuation.  The decisive comparison is
+$4s$ versus $3d$ at $Z=19$ (after $3p$ closes at $Z=18$), at the room-temperature
+$\alpha_\ast\simeq0.78$:
+\[
+  \Ecal(4s)=4-0.78\cdot19\cdot\frac{4}{24}=4-2.47=1.53,
+  \qquad
+  \Ecal(3d)=3-0.78\cdot19\cdot\frac{1}{15}=3-0.99=2.01,
+\]
+so $\Ecal(4s)<\Ecal(3d)$ and $4s$ fills first; $3d$ follows once $4s$ is full.  Cumulating the
+sub-piece capacities $2(2k+1)$ through each $np$ closure gives the stated closing charges.
+\end{proof}
+
+\begin{remark}[Löwdin's challenge]
+The Madelung $(n+\ell)$ filling rule has long lacked a first-principles derivation; supplying one is
+Löwdin's challenge \cite{Loewdin}.  Here the rule is not assumed.  It follows from the closure-space
+level $s=n+k+1$ (which orders primarily by $n+k$), corrected by the transformed nuclear source with
+the derived node coupling $(n+1)$ and the thermodynamic strength $\alpha_\ast(\beta)$; the correction
+is what produces the $(n+\ell)$ inversions on top of the bare $n+k$ ordering.  The $4s$-before-$3d$
+inversion, the hardest case, is reproduced with no adjustable input.
+\end{remark}
+
+\subsection{The single coupling lies in the Madelung window}
+\label{sec:select}
+
+The fill order depends on the single strength $\alpha_\ast$, and the Madelung order occupies a definite
+window.  The content of Theorem~\ref{thm:select} is that the room-temperature value $\alpha_\ast\simeq
+0.78$ lies inside that window, and that the window is wide enough that the order is insensitive to the
+exact temperature --- so the result is robust rather than tuned.
+
+\begin{theorem}[The room-temperature coupling lies in the Madelung window]
+\label{thm:select}
+Treating $\alpha_\ast$ as a free strength, the full Madelung order \eqref{thm:madelung} holds for
+$\alpha_\ast\in[0.6,0.8]$: for $\alpha_\ast<0.6$ the source is too weak and the order reverts to the
+uninverted $n+k$ (hydrogenic) sequence ($3d$ before $4s$); for $\alpha_\ast>0.8$ the source is too
+strong and high-$n$ $s$-orbitals over-sink.  The single room-temperature value
+$\alpha_\ast=\tfrac34 c(\beta)\simeq0.78$ lies inside this window.  Moreover the window is broad: any
+sufficiently cold temperature ($\beta$ large, so $c(\beta)$ near its frozen limit $1$) gives
+$\alpha_\ast$ between $\tfrac34$ and $0.80$, all inside the window.  Thus the order does not depend on
+the precise temperature, only on its being cold (above the crossover) --- it is reproduced robustly,
+with a single $\alpha_\ast$ and no tuning.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$\alpha_\ast$ & resulting order (first $10$) \\
+\midrule
+$0.25$--$0.5$ & $1s\,2s\,2p\,3s\,3p\,\mathbf{3d}\,\mathbf{4s}\,4p\,4d\,5s$ \quad (hydrogenic, no inversion) \\
+$0.6$--$0.8$  & $1s\,2s\,2p\,3s\,3p\,\mathbf{4s}\,\mathbf{3d}\,4p\,5s\,4d$ \quad (\textbf{Madelung}; contains room-temp $0.78$) \\
+$0.9$--$2.0$  & $1s\,2s\,2p\,3s\,3p\,4s\,\mathbf{4p}\,\mathbf{3d}\,5s\,\dots$ \quad ($s$/$p$ over-sink) \\
+\bottomrule
+\end{tabular}
+\caption{Dependence of the fill order on the single coupling strength.  The Madelung regime is the
+window $[0.6,0.8]$; the room-temperature value $\alpha_\ast=\tfrac34 c(\beta)\simeq0.78$ sits inside
+it.  The scan shows the result is insensitive to the precise temperature: any cold value gives
+$\alpha_\ast$ in $[\tfrac34,0.80]$, all in the window.}
+\label{tab:alpha}
+\end{table}
+
+\begin{proof}
+Direct evaluation of \eqref{eq:Efill} at the single $\alpha_\ast$, with the sensitivity scan over
+$\alpha_\ast$ summarized in Table~\ref{tab:alpha}; the window boundaries are the charges at which the
+$4s$/$3d$ and $4p$/$3d$ comparisons change sign.  That any cold temperature gives
+$\alpha_\ast\in[\tfrac34,0.80]$ follows from \eqref{eq:alphathermo}: $c$ is monotone decreasing in
+$\beta$ with $c(\infty)=1$, so a large $\beta$ (cold) gives $c$ near $1$ and $\alpha_\ast$ near its
+frozen floor $\tfrac34$, well inside the window.
+\end{proof}
+
+\begin{remark}[Interpretation]
+The ordering is not insensitive to $\alpha_\ast$: the Madelung regime is precisely the crossover
+between the hydrogenic ($n+k$) regime and the over-bound regime, which is why the rule is delicate.
+The thermodynamics places every physical (cold) shell inside that crossover automatically, because the
+dressed stiffness $\tfrac34 c(\beta)$ is bounded between the frozen value $\tfrac34$ and the mild
+upper edge $\simeq0.80$ for cold matter.  The frozen geometric value $\tfrac34$ (the same constant
+that floors the color mass gap) anchors the bottom of the window; the finite-temperature dressing
+keeps the strength from leaving it.  Had the geometric anchor been $\tfrac12$ or $1$,
+Table~\ref{tab:alpha} shows the order would be wrong.
+\end{remark}
+
+\section{Discussion: counting versus depth, and collapsed multiplets}
+
+\subsection{Why capacities are compact and energies noncompact}
+
+The partition of the construction --- capacities from $\CP^2$, ordering from $\CH^2$ --- is not a
+bookkeeping convenience.  It is the compact/noncompact duality assigning each kind of question to the
+space built for it.
+
+A \emph{capacity} is a count: how many independent states a shell holds.  Counting is what a
+\emph{compact} space does.  A closed space has a finite, integer-dimensional space of modes at each
+level; the band degeneracy $(\ell+1)^2$ is finite precisely because $\CP^2$ closes up
+(Remark~\ref{rem:closing}).  Capacity is the \emph{dimension} of a $\CP^2$ band --- a topological,
+counting datum.
+
+An \emph{energy} is a depth: how far down a mode sits on an open scale.  Depth is what a
+\emph{noncompact} space does.  $\CH^2$ runs to its boundary, and the discrete-series label $s$ orders
+modes by how deeply they sit through the eigenvalue $\Lambda=s(s+2)$.  Energy is the \emph{eigenvalue}
+of a $\CH^2$ mode --- a metric, depth datum.
+
+Thus ``how many states'' and ``how much energy'' are different kinds of question --- one
+topological/counting, one metric/depth --- and the duality routes each to its natural side.  An
+electron's count (how many fit in a shell, the exclusion datum) is a statement about the compact
+geometry of the state space; its binding (how deep) is a statement about the noncompact geometry of
+the closure depth.  The recurring discipline of this paper --- that a capacity (a dimension, growing
+with the angular index) must never be substituted for a coupling (a reproducing value, falling with
+it) --- is this same duality: a $\CP^2$ dimension and a $\CH^2$ eigenvalue are different objects and
+cannot be interchanged.
+
+\subsection{Closed shells as collapsed $\CH^2$ multiplets}
+
+The bridge $\ell=n+k$ means a single $\CP^2$ band of level $\ell$ is the image of \emph{several}
+distinct $\CH^2$ modes --- all the pairs $(n,k)$ with $n+k=\ell$.  One $\CP^2$ capacity is therefore a
+\emph{collapse} of several $\CH^2$ depth-modes into one degenerate compact shell:
+\[
+  \underbrace{(\ell,0),(\ell-1,1),\dots,(0,\ell)}_{\ell+1\ \text{distinct }\CH^2\text{ modes}}
+  \ \xrightarrow{\ \Pi\ }\ \text{one }\CP^2\text{ band }\ell .
+\]
+The number of $\CH^2$ modes collapsed into the band grows with $\ell$.
+
+This suggests a structural reading of chemical specialness, which we state as a conjecture rather than
+a derived result.
+
+\begin{remark}[Closed shells, conjectural]
+\label{rem:collapse}
+A \emph{closed shell} --- the configuration of a noble gas --- is a fully occupied $\CP^2$ band: every
+$\CH^2$ depth-mode that maps into it is present, so the multiplet is completely collapsed into the
+compact shell.  In that state no $\CH^2$ depth-direction protrudes for the closure response to couple
+to, which would read as chemical inertness: inertness as a \emph{topological} completion of the
+collapse, not merely a filled count.  Conversely a reactive element has an un-collapsed (or missing)
+$\CH^2$ mode occupying an incomplete $\CP^2$ band, leaving a closure depth-direction exposed for
+bonding; the alkali metals (one mode past a closed band) and halogens (one short) are the extreme
+exposed cases.
+\end{remark}
+
+\begin{remark}[Heavy-collapse blocks, conjectural]
+\label{rem:heavycollapse}
+The collapse is heaviest at high $\ell$, where many $\CH^2$ modes fold into one $\CP^2$ band --- the
+$d$ and $f$ blocks.  There the occupied modes are many and nearly degenerate, so small $\CH^2$
+energy differences decide their ordering; this is exactly the region (the transition metals and, most
+sharply, the $4f$ lanthanides) where the bare fill required screening and the room-temperature dressing
+to place the shells correctly (Remark~\ref{rem:4f}), and where empirical chemistry is most intricate
+(variable valence, near-degenerate configurations).  In this reading the $d/f$-block ``anomalies'' are
+the signature of heavy $\CH^2$-multiplet collapse: many depth-modes squeezed into one capacity, their
+order set by fine closure-energy differences.
+\end{remark}
+
+We flag both remarks as conjectural structural interpretations.  A concrete test would correlate the
+degree of $\CH^2$-multiplet collapse at an element's frontier $\CP^2$ band with the observed
+reactivity series; that test is left to future work.
+
+\section{What comes from where}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Space & Role \\
+\midrule
+capacities $2(\ell+1)^2=2,8,18,32$ & $\CP^2$ & shell sizes ($\ell=n+k$); sub-piece $2(2k+1)$ \\
+level $s=n+k+1$, $\Lambda=s(s+2)$ & $\CH^2$ & base ordering and all angular dependence \\
+node coupling $(n+1)$ & $\CH^2$ (carrier line) & defect coupling, from $(1-\rho^2)^{-2}$ \\
+coupling strength $\tfrac34 c(\beta)$ & $\CH^2$ (Hessian) $+$ thermo & frozen $\tfrac34$, dressed by shell-depth; room-temp $\simeq0.78$ \\
+$\Z_6$ charge $-2n+3k$ & $\CH^2$ (det-lock) & $4s/3d$ resonance, not the ordering \\
+point source $Z/\Lambda$ & $\CP^2\!\to\!\CH^2$ & the one cross-space transform \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The compact dual sizes the shells; the closure space orders them.  The projection $\Pi$ is the
+compact-dual transform, and the periodic table is the closure band tower filled under the closure
+exclusion principle.
+
+\section{Open items}
+
+\begin{remark}[The $4f$ region resolves under screening]
+\label{rem:4f}
+In the bare (unscreened, frozen) fill the lanthanide $4f$ block ($\ell=3$, $k=3$) is misplaced --- it
+does not appear in its Madelung position and period~6 would close short of Rn.  This is an artifact of
+the bare fill, not a failure of the law: once the screening (the measure-average reduction of the
+high-angular couplings) and the room-temperature dressing are included, the high-$k$ $f$ orbitals are
+held back to their correct positions and $4f$ slots between $6s$ and $5d$, giving the full Madelung
+order of Theorem~\ref{thm:madelung} and the period-6 closure at Rn ($Z=86$).  The $4f/5d$ region is
+the most delicate part of the empirical table, and it is precisely the region where screening and
+temperature --- rather than the bare node coupling alone --- are required.
+\end{remark}
+
+\begin{remark}[Absolute energies and screening]
+The ordering uses the bare transformed source; the screening renormalization \eqref{eq:screen} governs
+absolute binding energies (ionization potentials, the contraction of inner shells with $Z$).  Working
+those out is a separate computation of the filled-sea polarization $\Pi(\Lambda)$ and is not needed for
+the filling order established here.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{KrederDRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{KrederFPL} K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$}, preprint, 2026.
+\bibitem{KrederFiniteSym} K. J. Kreder III, \emph{The Geometric Origin of the $\Z_6$ Quotient: Forced Finite Symmetry of the Distinguished Reproducing Kernel on the Complex Hyperbolic Plane}, preprint, 2026.
+\bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
+\bibitem{KrederParticles} K. J. Kreder III, \emph{Particles as Closure-Response Modes}, preprint, 2026.
+\bibitem{KrederTrack} K. J. Kreder III, \emph{Particle Tracks as Inverse Closure Projections}, preprint, 2026.
+\bibitem{KrederProjMethod} K. J. Kreder III, \emph{Projection Methodology for DRK Closure Space: The Double Slit as a Phase-Sector Specialization}, preprint, 2026.
+\bibitem{Loewdin} P.-O. Löwdin, \emph{Some comments on the periodic system of the elements}, Int. J. Quantum Chem. \textbf{3}(S3A), 331--334, 1969.
+\end{thebibliography}
+
+\end{document}

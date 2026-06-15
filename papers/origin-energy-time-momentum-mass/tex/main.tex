@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\newcommand{\PiT}{\Pi_t}
+\newcommand{\PiE}{\Pi_E}
+\newcommand{\PiTr}{\Pi_{\rm tr}}
+\newcommand{\PiMet}{\Pi_{\rm met}}
+\newcommand{\PiRad}{\Pi_{\Theta}}
+\newcommand{\tauK}{\tau_K}
+\newcommand{\PhiHat}{\widehat{\Phi}}
+\newcommand{\JK}{J_K}
+
+\title{The Origin of Energy, Time, Momentum, and Mass\\
+\large Classical Primitives as Projections of Distinguished Reproducing Kernel Closure Response}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Classical energy, time, momentum, and mass are often introduced through operational loops: clocks define time by regular change while change is written in time, and mass defines momentum and energy while mass is measured through response.  This paper works conditionally inside Distinguished Reproducing Kernel (DRK) exact closure and asks how those classical variables should be read once the upstream closure objects are already in place.  They are not introduced as new exact primitives.  They are representative readings of exact closure data.  The closure update $\TK(\Sig)=(K,\Sig')$ supplies normalized kernel comparison and one-point contrast; the energy representative is $\Pi_E(\mathcal E_K)\leadsto E$.  Admissible closure progression supplies an entropy-oriented order, and a scalar time coordinate appears only after phase-clock calibration, $\Pi_t(\Gamma,\phi_C)\leadsto t$.  The first transport response $R_u=D_u\TK$ has transport representative $\Pi_{\rm tr}(R_u)\leadsto p$, while the second transport response $H_{uu}=D_uD_u\TK$ has transport-metric representative $\Pi_{\rm tr}(H_{uu})\leadsto G^{\rm tr}$, reducing to scalar inertial mass only in an isotropic mechanical resolution.  Radial closure load $R_\Theta=D_\Theta\TK$ is a separate radial representative and is not identified with inertial mass before a metric consistency theorem is imposed.  The result is a projection discipline for classical primitive language, not a claim that the classical variables themselves are exact DRK objects.
+\end{abstract}
+
+
+\section{Introduction}
+
+Classical physics calculates successfully with energy, time, momentum, and mass, but these quantities are not equally primitive once their measurement procedures are inspected.  Time is measured by clocks whose regularity is already described as change in time.  Mass enters momentum, kinetic energy, and force laws, then is measured again by response to force.  These are not inconsistencies; they are operational closures.
+
+This paper does not try to replace those operational definitions inside ordinary classical mechanics.  Its narrower purpose is to prevent the operational loops from being imported as primitive structure into the DRK closure layer.  Exact closure, kernel comparison, contrast, admissible branch progression, and sectoral response are placed before the classical variables.  Energy, time, momentum, and mass are then read as lower-resolution representatives of those upstream objects.  The imported results on which this projection argument rests are stated explicitly in Section~\ref{sec:imports}.
+
+The projection symbols $\Pi_E,\Pi_t,\Pi_{\rm tr},\Pi_\Theta$ mark representative readings.  They do not add new exact closure operators.  Their role is to record which classical variable is being read from which exact object and under which resolution assumptions.
+
+The relation between exact objects and classical representatives is therefore two-level:
+\[
+\begin{aligned}
+\text{exact closure data:}\quad
+& \TK(\Sig)=(K,\Sig')\longrightarrow \widehat\Phi,\Xi,\\
+& \widehat\Phi,\Xi\longrightarrow
+\mathcal E_K,\Gamma,R_u,H_{uu},R_\Theta,\\[0.4em]
+\text{classical representatives:}\quad
+& \Pi_E(\mathcal E_K)\leadsto E,\qquad
+\Pi_t(\Gamma,\phi_C)\leadsto t,\\
+& \Pi_{\rm tr}(R_u)\leadsto p,\qquad
+\Pi_{\rm tr}(H_{uu})\leadsto G^{\rm tr}\leadsto m,\qquad
+\Pi_\Theta(R_\Theta)\leadsto M_{\rm cl}.
+\end{aligned}
+\]
+This diagram is not a single causal claim that energy produces time or that time produces momentum.  It records the exact closure objects and the classical representatives read from them.
+
+\subsection{Contribution and scope}
+
+The contribution of the paper is a projection discipline.  It identifies which upstream DRK object is being read when a classical primitive is named:
+\[
+\mathcal E_K\leadsto E,\qquad
+(\Gamma,\phi_C)\leadsto t,\qquad
+R_u\leadsto p,\qquad
+H_{uu}\leadsto G^{\rm tr}\leadsto m.
+\]
+The paper does not reprove the fixed-point law, the thermodynamic closure identities, or the sectoral response calculus.  It also does not assert a unique measurement map into every classical resolution.  Its claims are conditional on those upstream structures and on the stated representative readings.
+
+This distinction is used throughout the rest of the paper.  The exact statements live on the DRK side of the notation.  The classical variables are the target language used after a resolution has been chosen.
+
+\subsection{The time loop}
+
+The first classical circle concerns time. Newtonian mechanics begins with an external scalar parameter $t$ and defines motion through derivatives such as
+\[
+v=\frac{dq}{dt},\qquad a=\frac{d^2q}{dt^2}.
+\]
+But operationally time is then defined by clocks, and clocks are physical systems undergoing regular motion, oscillation, transition, or phase cycling. Thus the classical structure has the form
+\[
+\boxed{t\longrightarrow \text{motion}\longrightarrow \text{clock}\longrightarrow t.}
+\]
+A pendulum clock illustrates the loop. Its period is derived from an equation already written in $t$, such as
+\[
+\frac{d^2\theta}{dt^2}+\frac{g}{L}\theta=0,
+\]
+and the resulting regular motion is then used to measure $t$. This is not a contradiction; it is an operational closure. But it is not a derivation of time.
+
+The same pattern survives in more advanced form. In Hamiltonian mechanics, the Hamiltonian generates time evolution,
+\[
+\frac{df}{dt}=\{f,H\},
+\]
+while energy is also characterized as the conserved quantity associated with time-translation symmetry. Relativity geometrizes time as proper time along a worldline, but the metric is calibrated by physical clocks and light signals. Thermodynamics identifies the arrow of time with entropy increase, but standard formulations often state entropy increase with respect to a time parameter already assumed.
+
+Thus classical physics has a time loop:
+\[
+\boxed{\text{time defines change, and regular change defines time.}}
+\]
+In the DRK representative order, this loop is not used as an upstream definition.  Admissible closure progression and entropy orientation are placed before scalar time, and scalar time appears only after a clock calibration is selected.
+
+\subsection{The mass loop}
+
+The second classical circle concerns mass. Classical mechanics begins with a body of mass $m$. Momentum is then defined by
+\[
+p=mv,
+\]
+kinetic energy by
+\[
+E=\frac{1}{2}mv^2,
+\]
+and, in relativistic form, rest energy by
+\[
+E=mc^2.
+\]
+Force is then defined either as a momentum-rate relation or as an energy gradient,
+\[
+F=\frac{dp}{dt},\qquad F=-\nabla V.
+\]
+But inertial mass is operationally measured again by force response,
+\[
+m=\frac{F}{a}.
+\]
+So the primitive structure is circular:
+\[
+\boxed{m\longrightarrow p,E\longrightarrow F\longrightarrow m.}
+\]
+Or, in compact form,
+\[
+\boxed{m\longrightarrow E\longrightarrow F\longrightarrow m.}
+\]
+Again, this is not a mathematical inconsistency. It is a primitive loop. Classical physics imports mass to build the response laws and then uses response to measure mass.
+
+DRK replaces this circle by distinguishing exact response from projected representative. The exact transport response is
+\[
+R_u=D_u\TK,
+\]
+while the classical momentum variable is its transport representative. The exact second transport response is
+\[
+H_{uu}=D_uD_u\TK=D_uR_u,
+\]
+while inertial mass is its transport-metric representative. Mass is therefore not used here as an isolated primitive. It appears only under change, as the local susceptibility of transport response.
+
+\subsection{Downstream dependence on primitive choices}
+
+Once $t$ and $m$ are imported, much of classical physics inherits the same primitive-dependence pattern. Velocity, acceleration, force, kinetic energy, action, Hamiltonian flow, stress-energy, and metric source laws are all constructed from combinations of time, mass, energy, momentum, and response. If the base objects are operational loops, then the downstream structure remains calculationally consistent but depends on those operational choices.
+
+The DRK reversal places exact closure first. Energy, time, momentum, and mass become projected representatives of exact closure rather than imported primitives.
+
+
+\section{Imported structure and scope}\label{sec:imports}
+
+The argument below uses established DRK objects and then asks how the classical variables energy, time, momentum, and mass appear after coarse projection. The import list is stated explicitly so that no classical variable is mistaken for an upstream DRK primitive.
+
+\subsection{Imports from the DRK and fixed-point law}
+
+From the Distinguished Reproducing Kernel and the fixed-point law, we import the exact closure update
+\[
+\TK(\Sig)=(K,\Sig'),
+\]
+where the maintained kernel component $K$ and the closed configuration state $\Sig'$ are not identified. The maintained kernel supplies the local comparison structure, while $\Sig'$ carries the admissible local response degrees of freedom. The earlier shorthand $\TK(\Sig)=K$ is therefore not used here as a complete response-level statement \cite{KrederDRK,KrederFPL,KrederForces}.
+
+For local states $X,Y\in\Sig'$, we import the normalized overlap and logarithmic comparison
+\[
+\PhiHat(X,Y)=\frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}},\qquad
+\Xi(X,Y)=\log\PhiHat(X,Y).
+\]
+When the local branch admits a polar representation,
+\[
+\PhiHat(X,Y)=e^{-\Theta(X,Y)+i\vartheta(X,Y)},
+\]
+the radial/modulus projection $\Theta$ and the phase/connection projection $\A=d\vartheta$ are projections of the same comparison object, not independent primitive laws \cite{KrederForces}.
+
+\subsection{Imports from the thermodynamic closure paper}
+
+From the thermodynamic paper we import the exact-normalized thermodynamic use of contrast. With distinguished state $A_*$, the one-point closure contrast is
+\[
+\mathcal E_K(A)=d(A,A_*),
+\]
+and the thermodynamic paper interprets its physical representative as energy only after the formal contrast structure has been established. We also import the construction of a one-parameter exponential family from this contrast, the associated formal thermodynamic identities, and the entropy functional on the exact-normalized realized measure \cite{KrederThermo}.
+
+Most importantly, we import the admissible-evolution result: admissible doubly stochastic evolution on the exact-normalized branch is entropy monotone.  Written without presupposing scalar time, composable admissible evolution satisfies
+\[
+H[\rho_{\lambda_2}]\ge H[\rho_{\lambda_1}]
+\qquad
+(\lambda_2\succ \lambda_1),
+\]
+where $\succ$ is the admissible closure-progressive order.  The entropy-increasing direction is then interpreted as the physical orientation of evolution \cite{KrederThermo}.  This supplies order, not scalar duration.  Scalar time appears only after a clock projection is chosen.
+
+\subsection{Imports from the sectoral response calculus}
+
+From the sectoral response calculus we import the four resolved response directions
+\[
+q,\quad u,\quad \A,\quad \Theta.
+\]
+Here $q$ is a local configuration label, $u$ is the local closure-transport/update direction induced by $\Sig(q)\to\Sig'(q)$, $\A$ is the phase/connection projection, and $\Theta$ is the radial/modulus projection \cite{KrederForces}.
+
+We also import the derivative hierarchy of $\TK$:
+\[
+R_a:=D_a\TK,
+\]
+\[
+H_{ab}:=D_bD_a\TK,
+\]
+\[
+\mathfrak T_{abc}:=D_cD_bD_a\TK,
+\qquad a,b,c\in\{q,u,\A,\Theta\}.
+\]
+The response objects themselves are exact closure responses. Their classical meanings appear only after projection. In particular, the forces paper identifies the transport response $R_u=D_u\TK$ as the object whose mechanical transport representative is momentum, the transport Hessian $H_{uu}=D_uD_u\TK$ as the object whose quadratic transport representative is an effective mass metric, and the radial response $R_\Theta=D_\Theta\TK$ as radial closure load prior to weak scalar or covariant metric projection \cite{KrederForces}.
+
+\subsection{Projection contribution}
+
+The fixed-point theorem, the thermodynamic identities, and the sectoral response hierarchy are used as upstream results.  The contribution here is to organize them into a projection discipline for the classical primitives. In that discipline, the classical variables are not fundamental: energy is the representative of closure contrast, time is the entropy-oriented scalar clock projection of closure progression, momentum is the transport representative of first closure response, and mass is the transport-metric representative of second closure response. The representative assignment
+\[
+\mathcal E_K,\Gamma,R_u,H_{uu}\longmapsto E,t,p,m
+\]
+is therefore the classical shadow of the exact DRK data
+\[
+\TK\to\text{comparison}\to\text{contrast}\to\text{admissible progression and sectoral response}.
+\]
+
+
+\section{Projection discipline}
+
+Projection notation is deliberately limited. Projection symbols such as
+\[
+\Pi_E,\qquad \Pi_t,\qquad \Pi_{\rm tr},\qquad \Pi_\Theta
+\]
+are not introduced as additional exact DRK operators. They are representative-reading symbols: they indicate that an exact closure object is being read in a classical measurement language.
+
+This distinction matters because the target variables of the reading are not exact primitives. Classical time is defined through a clock loop, and classical mass is defined through a response loop. A map into such variables cannot be more fundamental than the variables it targets. The exactness therefore lives on the DRK side of the notation, not on the classical side.
+
+\begin{definition}[Representative projection notation]
+Let $X_K$ be an exact DRK object. A representative projection symbol $\Pi_X$ denotes a chosen reading of $X_K$ into a classical representative class. The notation
+\[
+\Pi_X(X_K)\leadsto X_{\rm cl}
+\]
+means that $X_{\rm cl}$ is the classical representative associated with $X_K$ under that reading. It does not assert that $\Pi_X$ is unique, primitive, or part of the exact closure theorem layer.
+\end{definition}
+
+\begin{definition}[Admissible representative reading]
+An admissible representative reading for a sector $s$ consists of:
+\begin{enumerate}[label=(\roman*)]
+\item an exact-domain class $\mathcal D_s$ of DRK objects or histories;
+\item a representative target class $\mathcal C_s$ in the chosen classical resolution;
+\item a reading map $\Pi_s:\mathcal D_s\to\mathcal C_s$;
+\item compatibility with exact equality and admissible closure order;
+\item sector compatibility: transport responses are read by transport representatives, radial/modulus responses by radial or metric representatives, phase/connection data by phase-clock representatives, and contrast by energy representatives;
+\item no feedback into the exact layer: the representative target is not used to define the exact object being read.
+\end{enumerate}
+Thus a representative statement has the form
+\[
+\text{exact object}+\text{admissible reading}\Longrightarrow
+\text{classical representative}.
+\]
+\end{definition}
+
+The burden of proof is therefore separated as follows.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Layer & Example & Burden of proof \\
+\midrule
+Exact DRK object & $R_u=D_u\TK$ & closure-response calculus \\
+Imported theorem & entropy monotonicity & thermodynamics paper \\
+Representative reading & $\Pi_{\rm tr}(R_u)\leadsto p$ & identify the classical shadow \\
+Scalar specialization & $H_{uu}\leadsto m$ & state the limiting assumptions \\
+Classical variable & $t,m,p,E$ & operational/coarse representative \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus closure responses and projected metrics are not the same kind of object. The response $R_u=D_u\TK$ is not literally classical momentum; its transport representative is momentum. The response $H_{uu}=D_uD_u\TK$ is not literally a mass parameter; its transport-metric representative is an inertial mass tensor, and only in an isotropic scalar limit does that representative become a scalar mass. The response $R_\Theta=D_\Theta\TK$ is not literally a spacetime metric source; its radial or metric representative may appear as radial closure load, weak scalar source, or stress-energy-type data after additional projection.
+
+The notation used below should therefore be read as representative, not primitive:
+\[
+\Pi_{\rm tr}(R_u)\leadsto p,
+\]
+\[
+\Pi_{\rm tr}(H_{uu})\leadsto G^{\rm tr}_{ij},
+\qquad
+G^{\rm tr}_{ij}=m\delta_{ij}
+\quad\text{only in the isotropic scalar limit},
+\]
+\[
+\Pi_{\Theta}(R_\Theta)\leadsto M_{\rm cl},
+\]
+with possible further metric representatives
+\[
+\Pi_{\rm met}(R_\Theta)\leadsto \rho_{\rm cl},\quad T^{\rm cl}_{\mu\nu},
+\]
+depending on the chosen weak scalar or covariant metric resolution. The projected metric representatives are useful classical shadows; they are not the exact closure responses themselves.
+
+The classical words energy, time, momentum, and mass are retained because they name familiar projected quantities.  Their operational circularity is not imported as fundamental structure.  The exactness remains on the closure side; the projection side records admissible representative readings.
+
+\section{Exact closure and local comparison}
+
+Following the imported closure structure, we begin from the exact closure update
+\[
+\TK(\Sig)=(K,\Sig').
+\]
+Here $K$ is the maintained kernel structure and $\Sig'$ is the resulting closed system state carrying the response degrees of freedom \cite{KrederDRK,KrederFPL,KrederForces}. The expression contains no primitive scalar time, no primitive mass, and no primitive classical trajectory.
+
+For local states $X,Y\in\Sig'$, the maintained kernel supplies a normalized overlap
+\[
+\PhiHat(X,Y):=\frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}}.
+\]
+The logarithmic comparison is
+\[
+\Xi(X,Y):=\log\PhiHat(X,Y).
+\]
+When the branch admits a polar representation,
+\[
+\PhiHat(X,Y)=e^{-\Theta(X,Y)+i\vartheta(X,Y)},
+\]
+so
+\[
+\Xi(X,Y)=-\Theta(X,Y)+i\vartheta(X,Y).
+\]
+The real/modulus projection $\Theta$ and the phase/connection projection $\A=d\vartheta$ are therefore two projections of one comparison object. They are not independent primitive laws.
+
+The local closure state also has configuration and update directions. A local label $q$ evaluates the configuration state, while $u$ denotes the local closure-transport direction induced by the update $\Sig(q)\to\Sig'(q)$. The four resolved directions are
+\[
+q,\quad u,\quad \A,\quad \Theta.
+\]
+The first two arise from the configuration-state update; the second two arise from the kernel-maintained comparison structure.
+
+
+\section{Energy from contrast}
+
+The first exact object in the projected chain is not classical energy but closure contrast.
+
+\begin{definition}[One-point closure contrast]
+Fix a distinguished state $A_*\in\Sig'$. The inherited one-point contrast is
+\[
+\mathcal E_K(A):=d(A,A_*),
+\]
+where $d$ is the logarithmic contrast inherited from the normalized kernel overlap.
+\end{definition}
+
+\begin{definition}[Energy representative]
+A classical energy representative is the energy reading of closure contrast:
+\[
+\PiE(\mathcal E_K)\leadsto E_{\rm cl}.
+\]
+When the representative reading is fixed, one often writes $E(A)=d(A,A_*)$ as a shorthand. The exact object is the contrast $\mathcal E_K$; the classical object is its energy representative.
+\end{definition}
+
+This import from the thermodynamic closure paper places the exact contrast structure before mass \cite{KrederThermo}. In classical mechanics, one often writes $E=\frac12mv^2$ or $E=mc^2$, so energy appears downstream of mass. In DRK, the contrast is already present before transport response and before inertial mass. The thermodynamic identities then arise from the canonical family built from this contrast, not from a pre-existing mass parameter.
+
+Thus:
+\[
+\boxed{\text{classical energy is the projected representative of closure contrast.}}
+\]
+
+\section{Time from entropy-oriented phase-clock projection}
+
+Time is not primitive in exact closure. It appears when closure progression is oriented and measured.
+
+\begin{definition}[Admissible closure history]
+An admissible closure history is a parametrized family
+\[
+\Gamma:\lambda\mapsto \rho_\lambda
+\]
+of branch densities or branch states generated by admissible closure update. The parameter $\lambda$ is only a bookkeeping label. It is not physical time.
+\end{definition}
+
+\begin{definition}[Entropy orientation]
+Let $S[\rho]$ denote the entropy functional appropriate to the exact-normalized branch. A closure history is entropy-oriented when its physically admissible order satisfies
+\[
+\lambda_2\succ \lambda_1 \quad\Longrightarrow\quad S[\rho_{\lambda_2}]\ge S[\rho_{\lambda_1}].
+\]
+The relation $\succ$ is closure-progressive order.
+\end{definition}
+
+Entropy gives order, not duration. It says which direction is later, but not how much scalar clock time has elapsed. Duration requires a clock standard, and the natural clock standard is cyclic phase progression.
+
+\begin{definition}[Phase-orthogonal generator]
+A local phase-orthogonal generator is an operator $J_K$ on the resolved phase-radial plane such that
+\[
+J_K^2=-1.
+\]
+In a local coordinate choice one may write schematically
+\[
+J_K\Theta=\A,\qquad J_K\A=-\Theta.
+\]
+When the two-plane is coordinatized as a complex line, $J_K$ is represented by multiplication by $i$.
+\end{definition}
+
+Thus $i$ is not time. It is the coordinate representative of phase-orthogonal closure progression.
+
+\begin{definition}[Classical time representative]
+Let $\Gamma:\lambda\mapsto\rho_\lambda$ be an admissible closure history, and let $C$ be a reference cyclic closure mode with phase $\phi_C(\lambda)$ and reference frequency $\omega_C>0$.  A classical time coordinate is a scalar representative reading
+\[
+\PiT(\Gamma,\phi_C)\leadsto t_{\rm cl}
+\]
+defined by
+\[
+t(\lambda)=\sigma\int_{\lambda_0}^{\lambda}
+\frac{1}{\omega_C}\frac{d\phi_C}{d\lambda'}\,d\lambda',
+\]
+where $\sigma\in\{+1,-1\}$ is chosen so that
+\[
+\lambda_2\succ\lambda_1\quad\Longrightarrow\quad
+t(\lambda_2)\ge t(\lambda_1).
+\]
+In any differentiable representative, this orientation gives $dS/dt\ge0$ along admissible histories, and the clock calibration gives $d\phi_C/dt=\omega_C$.
+\end{definition}
+
+Classical time is therefore not entropy alone and not phase alone. It is the scalar clock projection obtained by combining entropy orientation with phase-cycle calibration.
+
+\begin{proposition}[Projected phase evolution]
+Let $\Psi(\phi)=\exp(J_K\phi)\Psi_0$ be a cyclic closure mode and let $t$ be a classical time projection with $d\phi/dt=\omega$. Then
+\[
+\frac{d\Psi}{dt}=\omega J_K\Psi.
+\]
+In a complex coordinate where $J_K\mapsto i$,
+\[
+\frac{d\Psi}{dt}=i\omega\Psi,\qquad \Psi(t)=e^{i\omega t}\Psi_0.
+\]
+\end{proposition}
+
+\begin{proof}
+By the chain rule,
+\[
+\frac{d\Psi}{dt}=\frac{d\Psi}{d\phi}\frac{d\phi}{dt}.
+\]
+Since $\Psi(\phi)=\exp(J_K\phi)\Psi_0$, one has $d\Psi/d\phi=J_K\Psi$. With $d\phi/dt=\omega$, this gives $d\Psi/dt=\omega J_K\Psi$. In a complex coordinate, $J_K$ is represented by $i$.
+\end{proof}
+
+The familiar product $i\omega t$ is therefore a projected expression for phase advancement. The more primitive expression is $J_K\phi$; the classical expression appears after choosing both a complex coordinate and a clock calibration.
+
+\begin{corollary}[Relation between $i$ and $t$]
+The imaginary unit $i$ and the scalar time parameter $t$ are distinct projections of closure progression. The former represents phase-orthogonal generation; the latter counts phase cycles in the entropy-increasing direction.
+\end{corollary}
+
+\section{Radioactive decay as an illustrative closure-time clock}
+
+Radioactive decay is a useful illustration of closure-time projection because it measures irreversible state transition rather than merely periodic mechanical displacement.  The example is not part of the theorem spine above; it shows how an entropy-oriented progression can be read statistically after a scalar time representative has been chosen.
+
+\begin{remark}[Constant-hazard decay model]
+For an unstable closure state, let $N$ denote the number of undecayed representatives in an ensemble.  If the representative hazard is constant per unit closure progression, then
+\[
+\frac{dN}{d\tau_K}=-\lambda_KN,
+\]
+where $\tau_K$ is entropy-oriented closure progression and $\lambda_K$ is the decay hazard per unit closure progression.
+Solving gives
+\[
+N(\tau_K)=N_0e^{-\lambda_K\tau_K}.
+\]
+After choosing a classical time projection $t=\Pi_t(\tau_K)$, this becomes the observed law
+\[
+N(t)=N_0e^{-\lambda t}.
+\]
+\end{remark}
+
+Under this model, the ensemble count gives a statistical clock for the scalar projection of closure progression.  The point is modest: irreversible decay is naturally aligned with entropy-oriented closure order, while the exponential law still depends on the additional constant-hazard representative assumption.
+
+
+\section{Momentum from closure transport}
+
+Momentum is not defined from mass in DRK. The exact object is the first response to closure transport.
+
+As imported from the sectoral response calculus, the local closure update $\Sig(q)\to\Sig'(q)$ determines a transport/update direction $u$ \cite{KrederForces}. The first response in this direction is
+\[
+R_u:=D_u\TK.
+\]
+
+\begin{definition}[Momentum representative]
+Under a mechanical transport resolution, the classical momentum variable is the transport representative of the first closure-transport response:
+\[
+\PiTr(R_u)=\PiTr(D_u\TK)\leadsto p_{\rm cl}.
+\]
+When the representative reading is fixed, we write schematically $R_u\leadsto p$.
+\end{definition}
+
+\begin{definition}[Mechanical transport resolution]
+A mechanical transport resolution is an admissible representative reading in which a scalar time representative has already been chosen and closure transport $u$ has a configuration-velocity representative
+\[
+\Pi_v(u)^i=v^i:=\frac{dq^i}{dt}.
+\]
+In such a resolution, transport response representatives may be written in the ordinary mechanical variables $(q,v,p)$.
+\end{definition}
+
+This definition does not refer to mass. The classical formula $p=mv$ is therefore not primitive. It is a special linear transport representative obtained only after the first response has been linearized and the second response has been represented as a mass metric.
+
+\begin{proposition}[Representative ordering of momentum and inertial mass]
+Assume a mechanical transport resolution in which $R_u$ is read as a momentum representative and $H_{uu}$ is read as a transport-metric representative.  Then the momentum representative is attached to the first transport response, while the inertial-mass representative is attached to the second transport response.  In this representative order, the mass reading records local variation of the momentum response.
+\end{proposition}
+
+\begin{proof}
+The object $R_u=D_u\TK$ is a first directional response of exact closure.  Differentiating this response again in the transport direction gives $H_{uu}=D_uR_u$.  By the assumed representative reading, $R_u$ supplies the momentum representative and $H_{uu}$ supplies the transport-metric representative whose scalar specialization is inertial mass.  Thus the mass reading is second-order relative to the momentum reading.
+\end{proof}
+
+
+\section{Mass from response curvature}
+
+Mass appears under change. It is not an isolated primitive property.
+
+\begin{definition}[Transport Hessian]
+The second transport response is
+\[
+H_{uu}:=D_uR_u=D_uD_u\TK.
+\]
+\end{definition}
+
+\begin{definition}[Inertial mass representative]
+Under a locally quadratic transport representative, the classical inertial mass tensor is the transport-metric representative of $H_{uu}$:
+\[
+\PiTr(H_{uu})\leadsto G^{\rm tr}.
+\]
+Only in the isotropic scalar limit does this representative reduce to a scalar mass, written $G^{\rm tr}_{ij}=m\delta_{ij}$.
+\end{definition}
+
+Under the imported transport-Hessian correspondence \cite{KrederForces}, if a mechanical transport resolution has velocity representative $v^i=\Pi_v(u)^i$ and the transport representative is locally quadratic,
+\[
+I_{\rm tr}(q,v)=\frac12G^{\rm tr}_{ij}(q)v^iv^j,
+\]
+then
+\[
+p_i=G^{\rm tr}_{ij}v^j.
+\]
+In the isotropic constant-coefficient limit,
+\[
+G^{\rm tr}_{ij}=m\delta_{ij},
+\]
+so
+\[
+p=mv.
+\]
+This is the classical formula, but it is downstream of the DRK hierarchy.
+
+\begin{theorem}[Inertial-mass representative from the transport Hessian]
+Assume a mechanical transport resolution, a transport representative reading, and a locally quadratic transport representative.  Then inertial mass is represented by the local derivative of the transport response with respect to closure transport:
+\[
+H_{uu}=D_uR_u.
+\]
+Under the transport representative reading,
+\[
+\PiTr(H_{uu})\leadsto G^{\rm tr},
+\]
+and in the isotropic scalar limit,
+\[
+G^{\rm tr}_{ij}=m\delta_{ij}.
+\]
+With velocity representative $v^i=\Pi_v(u)^i$, the classical formula $p=mv$ is the isotropic scalar reading of this transport-metric representative.  Thus mass appears as response curvature rather than as a primitive source of momentum.
+\end{theorem}
+
+\begin{proof}
+The exact transport response is $R_u=D_u\TK$. Differentiating in the transport direction gives $D_uR_u=H_{uu}$. Under a mechanical transport reading, this second response has a transport-metric representative $G^{\rm tr}$. The same resolution reads closure transport as a classical velocity $v^i=dq^i/dt$. In the isotropic scalar limit the transport-metric representative is written as a mass parameter $m$, giving the usual linear representative $p=mv$. Hence mass is the classical scalar shadow of the curvature of the first transport response.
+\end{proof}
+
+This is the core inversion:
+\[
+\boxed{\text{classical: }m\to p=mv,}
+\]
+while
+\[
+\boxed{\text{DRK representative order: }R_u\to \PiTr(R_u)=p,\quad H_{uu}=D_uR_u\to \PiTr(H_{uu})=G^{\rm tr}\leadsto m.}
+\]
+
+
+\section{Radial closure load and inertial mass}
+
+The word ``mass'' hides at least two different projections. DRK separates them before any classical metric representative is chosen.
+
+The radial/modulus direction $\Theta$ has first response
+\[
+R_\Theta:=D_\Theta\TK.
+\]
+A radial closure-load representative is denoted by
+\[
+\PiRad(R_\Theta)\leadsto M_{\rm cl}.
+\]
+This is the mass-like channel that may project toward weak metric source laws. By contrast, inertial mass is the transport-metric representative of $H_{uu}$.
+
+Thus the two mass-like projections are
+\[
+\boxed{R_\Theta=D_\Theta\TK\leadsto M_{\rm cl},}
+\]
+\[
+\boxed{H_{uu}=D_uD_u\TK\leadsto G^{\rm tr}\leadsto m_{\rm inertial}\text{ only in the scalar limit}.}
+\]
+The ordinary agreement between radial/metric mass and inertial mass is therefore not assumed. It is a consistency condition between radial closure response and transport closure response.
+
+This separation also clarifies why mass is not primitive. Radial mass-like load is a first radial representative. Inertial mass is a second transport representative. Neither is an independently postulated substance; both are projected closure responses.
+
+
+\section{The DRK replacement of the classical primitive circles}
+
+The two classical loops are:
+\[
+\boxed{t\to \text{motion}\to \text{clock}\to t,}
+\]
+\[
+\boxed{m\to p,E\to F\to m.}
+\]
+These loops are operationally adequate but ontologically circular.
+
+DRK does not replace them by declaring new classical primitives. It replaces them by an exact-to-projected chain. At the exact level one has
+\[
+\begin{aligned}
+\TK(\Sig)=(K,\Sig')
+&\longrightarrow \text{kernel comparison}
+\longrightarrow \text{contrast} \\
+&\longrightarrow \text{admissible progression and sectoral response}.
+\end{aligned}
+\]
+After projection, this becomes
+\[
+\mathcal E_K\longrightarrow \PiE(\mathcal E_K)\leadsto E,
+\]
+\[
+\Gamma,\ S[\rho],\ \phi_C \longrightarrow \PiT(\Gamma,\phi_C)\leadsto t,
+\]
+\[
+R_u=D_u\TK \longrightarrow \PiTr(R_u)\leadsto p,
+\]
+\[
+H_{uu}=D_uR_u \longrightarrow \PiTr(H_{uu})\leadsto G^{\rm tr}\leadsto m.
+\]
+The compact slogan is that classical primitives are shadows of closure response.  The precise statement is the exact-to-projected sequence above, not a single causal chain among the classical variables.
+
+
+\section{Conclusion}
+
+Energy, time, momentum, and mass are not treated here as independent DRK primitives. They are classical representatives of more precise closure objects. The exact objects are closure update, kernel comparison, contrast, entropy-oriented admissible progression, phase-clock calibration, and sectoral closure response.
+
+The classical primitive loops are opened in projection. Instead of defining time by clocks whose regularity already presupposes time, DRK defines admissible closure progression first, entropy orientation second, and scalar clock projection third. Instead of defining momentum and energy from mass and then measuring mass by force response, DRK defines the transport response $R_u=D_u\TK$ first and reads momentum as the transport representative $\PiTr(R_u)\leadsto p$; inertial mass appears only as the transport-metric representative $\PiTr(H_{uu})\leadsto G^{\rm tr}\leadsto m$ of $H_{uu}=D_uD_u\TK$.
+
+The resulting ontology is not that the classical variables become exact. Rather, their proper status is clarified. Classical energy is the representative of closure contrast. Classical time is the entropy-oriented scalar clock projection of closure progression. The imaginary unit $i$ is the coordinate representative of the phase-orthogonal generator whose cycles become measurable after clock projection. Classical momentum is the transport representative of first closure response. Classical mass is the transport-metric representative of second closure response. Radial closure load is a distinct radial representative and must not be conflated with inertial mass before the relevant consistency theorem is established.
+
+The projected replacement is therefore not a chain of classical primitives.  The exact DRK content is
+\[
+\boxed{\TK\longrightarrow \text{comparison}\longrightarrow \text{contrast}\longrightarrow \text{admissible progression}\longrightarrow \text{sectoral response}.}
+\]
+The classical readings are
+\[
+\begin{aligned}
+\Pi_E(\mathcal E_K)&\leadsto E,
+&
+\Pi_t(\Gamma,\phi_C)&\leadsto t,
+&
+\Pi_{\rm tr}(R_u)&\leadsto p,\\
+\Pi_{\rm tr}(H_{uu})&\leadsto G^{\rm tr}\leadsto m,
+&
+\Pi_\Theta(R_\Theta)&\leadsto M_{\rm cl}.
+\end{aligned}
+\]
+This is the exact-to-representative replacement of the classical primitive loops.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederThermo}
+Karl J. Kreder III,
+\textit{Thermodynamic Laws as Mathematical Identities from Exact Closure},
+preprint, 2026.
+
+\bibitem{KrederForces}
+Karl J. Kreder III,
+\textit{A Sectoral Response Calculus for Exact Closure},
+preprint, 2026.
+
+\bibitem{KrederFPL}
+Karl J. Kreder III,
+\textit{No Free Parameters -- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\mathrm{CH}^2$},
+preprint, 2026.
+
+\bibitem{KrederDRK}
+Karl J. Kreder III,
+\textit{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{Einstein1905}
+A. Einstein,
+\textit{Zur Elektrodynamik bewegter Koerper},
+Annalen der Physik 17, 891--921, 1905.
+
+\bibitem{Schrodinger1926}
+E. Schroedinger,
+\textit{An Undulatory Theory of the Mechanics of Atoms and Molecules},
+Physical Review 28, 1049--1070, 1926.
+
+\end{thebibliography}
+
+\end{document}

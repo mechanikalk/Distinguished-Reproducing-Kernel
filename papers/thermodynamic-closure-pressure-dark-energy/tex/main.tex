@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.7em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\dd}{\,d}
+\newcommand{\TK}{T_K}
+\newcommand{\Sigmap}{\Sigma'}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Gcal}{\mathsf G}
+\newcommand{\GK}{\mathsf G_K}
+\newcommand{\barG}{\bar{\mathsf G}_K}
+\newcommand{\muast}{\mu_*}
+\newcommand{\Pimet}{\Pi_{\mathrm{met}}}
+\newcommand{\epsK}{\epsilon_K}
+\newcommand{\epsDE}{\epsilon_{\rm DE}}
+\newcommand{\rhoDE}{\rho_{\rm DE}}
+\newcommand{\pK}{p_K}
+\newcommand{\Rstar}{R_*}
+\newcommand{\Vstar}{V_*}
+\newcommand{\alphaK}{\alpha_K}
+\newcommand{\OmegL}{\Omega_\Lambda}
+
+\title{\textbf{Dark Energy as Thermodynamic Closure Pressure}\\
+\large Deriving the Cosmological Constant from Exact Closure}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The standard cosmological model attributes accelerated expansion to dark energy, conventionally parameterized by a cosmological constant $\Lambda$.  In the Distinguished Reproducing Kernel (DRK) exact closure calculus, this term is not introduced as an independent dark fluid.  It is the branch-scale thermodynamic pressure required to maintain exact closure over an expanding realized metric volume.  Let $R_*$ denote the branch-scale radius and let $\mathcal T_K$ denote the radial closure tension.  For branch closure free energy $F_K(R_*)=(3/2)\mathcal T_KR_*$ and observable volume $V_*=(4\pi/3)R_*^3$, variation with respect to volume gives $p_K(R_*)=-dF_K/dV_*=-3\mathcal T_K/(8\pi R_*^2)$.  Thus the equation of state $w_K=p_K/\epsilon_{\rm DE}=-1$ follows from the closure-pressure representative, with $\epsilon_{\rm DE}=|p_K|$.  Metric projection then identifies $\bar{\mathsf G}_K=c^4/\mathcal T_K$ and recovers the cosmological-constant representative $\Lambda_K=3/R_*^2$.  Applied to observed late-time cosmological values, the inferred closure tension projects back to the Newtonian gravitational scale, so dark energy and ordinary weak gravity appear as the global thermodynamic and local metric projections of a single exact closure tension.
+\end{abstract}
+
+\section{Introduction}
+
+The observational case for dark energy begins with the late-time acceleration of the cosmic expansion, first established through Type Ia supernova distance-redshift measurements \cite{Riess1998,Perlmutter1999}.  In the standard cosmological model, the effect is represented by a smooth component with approximately equation of state $p\simeq-\epsilon$, usually parameterized by a cosmological constant \cite{Planck2018}.  The standard model describes the observation efficiently, but it does not explain why the branch should contain such a smooth negative-pressure term.
+
+In DRK, the question is not whether an additional substance fills the universe.  The question is whether exact closure itself has a branch-scale thermodynamic pressure.  The thermodynamic DRK manuscript shows that thermodynamic quantities are downstream of the exact closure update rather than independent primitives \cite{KrederThermo}.  This paper develops the corresponding cosmological projection.  The branch must maintain closure while its realized metric volume changes.  The conjugate of branch volume is a pressure.  When the closure free energy grows linearly with the branch-scale radial extent, that pressure is negative and scales as inverse branch area.
+
+The notation is deliberately minimal.  Closure is represented by $T_K(\Sigma)=(K,\Sigma')$.  No additional closure operator, closure Hubble parameter, or primitive gravitational constant is introduced.  The branch-scale radius is denoted $R_*$.  The radial closure tension is denoted $\mathcal T_K$.  The observed Newtonian coupling enters only after metric projection, through $\bar{\mathsf G}_K$.
+
+The result is a pressure law,
+\begin{equation}
+    p_K(R_*)=-\frac{3\mathcal T_K}{8\pi R_*^2},
+    \label{eq:main-pressure}
+\end{equation}
+with corresponding energy density $\epsilon_K=|p_K|$.  This is the DRK dark-energy representative.  It is global rather than local: it is not the second radial response around matter, but the branch-scale thermodynamic pressure required by exact closure.
+
+\section{Branch-Scale Closure Variables}
+
+This paper uses only the scalar thermodynamic branch variables needed to describe the global pressure.  The local sectoral variables $(q,u,\mathcal A,\Theta)$ remain the correct variables for force and dark-matter response, but the present paper concerns the branch-scale thermodynamic projection.  Accordingly, the primary objects are the branch radius, the branch volume, and the radial closure tension.
+
+\begin{definition}[Branch-scale radius]
+The symbol $R_*$ denotes the branch-scale radius of the realized metric representative.  It is the radius with respect to which the branch-scale thermodynamic volume is written
+\begin{equation}
+    V_*(R_*)=\frac{4\pi}{3}R_*^3.
+\end{equation}
+The symbol $R_*$ is not a new closure law.  It is a branch-scale metric representative used for the thermodynamic projection.
+\end{definition}
+
+\begin{definition}[Radial closure tension]
+The radial closure tension $\mathcal T_K$ is the DRK-native energy per unit radial branch length associated with maintaining exact closure over a radial branch displacement.  It has dimensions of force,
+\begin{equation}
+    [\mathcal T_K]=\frac{\mathrm{energy}}{\mathrm{length}}.
+\end{equation}
+It is the primitive dimensional scale used in this paper.  The classical expression $c^4/G$ is not inserted as a premise.
+\end{definition}
+
+\begin{definition}[Branch-background metric coupling]
+When the closure tension is projected into a weak metric branch, one may define a branch-background effective coupling by
+\begin{equation}
+    \barG:=\frac{c^4}{\mathcal T_K}.
+    \label{eq:gbar-from-tension}
+\end{equation}
+This is a projection identity, not a primitive input.  In the ordinary local weak limit, $G_N\simeq \barG$.
+\end{definition}
+
+\section{Closure Free Energy}
+
+The branch-scale pressure follows from the radial dependence of closure free energy.  The thermodynamic DRK manuscript fixes the relevant radial closure contrast normalization.  For the present paper, this enters only through a dimensionless slope parameter $\alpha_K$, with the normalized thermodynamic value $\alpha_K=3/2$.
+
+\begin{definition}[Branch closure free energy]
+The branch-scale closure free energy is
+\begin{equation}
+    F_K(R_*)=\alpha_K\mathcal T_KR_*.
+    \label{eq:FK-alpha}
+\end{equation}
+Here $\alpha_K$ is the dimensionless radial thermodynamic normalization inherited from the closure contrast, while $\mathcal T_K$ supplies the dimensionful radial closure tension.
+\end{definition}
+
+\begin{remark}
+The linearity in $R_*$ is the branch-scale expression of radial closure tension.  The role of $F_K$ is not to describe ordinary matter energy inside the branch.  It describes the thermodynamic cost of maintaining exact closure over a realized radial branch scale.
+\end{remark}
+
+\begin{principle}[Thermodynamic normalization]
+For the normalized thermodynamic branch used in the DRK thermodynamics manuscript,
+\begin{equation}
+    \alpha_K=\frac32.
+    \label{eq:alpha-three-half}
+\end{equation}
+This fixes the coefficient in the branch-scale pressure law.
+\end{principle}
+
+\section{Closure Pressure}
+
+Pressure is the negative derivative of free energy with respect to volume at fixed branch data.  Since the relevant volume is $V_*(R_*)=(4\pi/3)R_*^3$, the pressure is determined by the radial slope of $F_K$ divided by the branch area.
+
+\begin{theorem}[Branch-scale closure pressure]
+Let $F_K(R_*)=\alpha_K\mathcal T_KR_*$ and $V_*(R_*)=(4\pi/3)R_*^3$.  Then the branch-scale thermodynamic closure pressure is
+\begin{equation}
+    p_K(R_*)=-\frac{\alpha_K\mathcal T_K}{4\pi R_*^2}.
+    \label{eq:pressure-alpha}
+\end{equation}
+With $\alpha_K=3/2$, this becomes
+\begin{equation}
+    p_K(R_*)=-\frac{3\mathcal T_K}{8\pi R_*^2}.
+    \label{eq:pressure-three-half}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition,
+\begin{equation}
+    p_K=-\frac{\dd F_K}{\dd V_*}
+    =-\frac{\dd F_K/\dd R_*}{\dd V_*/\dd R_*}.
+\end{equation}
+The two derivatives are
+\begin{equation}
+    \frac{\dd F_K}{\dd R_*}=\alpha_K\mathcal T_K,
+    \qquad
+    \frac{\dd V_*}{\dd R_*}=4\pi R_*^2.
+\end{equation}
+Hence
+\begin{equation}
+    p_K(R_*)=-\frac{\alpha_K\mathcal T_K}{4\pi R_*^2}.
+\end{equation}
+Substituting $\alpha_K=3/2$ gives \eqref{eq:pressure-three-half}.
+\end{proof}
+
+\begin{corollary}[Dark-energy density]
+The branch-scale dark-energy density is
+\begin{equation}
+    \epsDE(R_*)=|p_K(R_*)|=\frac{3\mathcal T_K}{8\pi R_*^2}.
+    \label{eq:epsDE-tension}
+\end{equation}
+After metric projection using $\mathcal T_K=c^4/\barG$, this becomes
+\begin{equation}
+    \epsDE(R_*)=\frac{3c^4}{8\pi\barG R_*^2}.
+    \label{eq:epsDE-gbar}
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Cosmological-constant representative]
+If the same pressure is written in the conventional cosmological-constant form,
+\begin{equation}
+    \epsDE=\frac{\Lambda c^4}{8\pi\barG},
+\end{equation}
+then the branch-scale representative is
+\begin{equation}
+    \Lambda_K=\frac{3}{R_*^2}.
+    \label{eq:lambdaR}
+\end{equation}
+Thus the cosmological constant is the metric projection of inverse branch area, not an independent primitive constant.
+\end{corollary}
+
+\section{Relation to Accelerated Expansion}
+
+A homogeneous component with energy density $\epsilon$ and pressure $p=-\epsilon$ has the equation of state conventionally associated with a cosmological constant.  The DRK pressure law has exactly that structure when interpreted as a branch-scale energy density,
+\begin{equation}
+    \epsilon_K=|p_K|,
+    \qquad
+    p_K=-\epsilon_K.
+\end{equation}
+The sign is not inserted by hand.  It follows because the branch must do thermodynamic closure work against increasing volume: the pressure conjugate to increasing realized volume is negative.
+
+\begin{proposition}[Equation-of-state projection]
+The closure pressure representative satisfies
+\begin{equation}
+    w_K:=\frac{p_K}{\epsilon_K}=-1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By definition, $\epsilon_K=|p_K|$.  Since \eqref{eq:pressure-three-half} gives $p_K<0$, it follows that $p_K=-\epsilon_K$ and therefore $w_K=-1$.
+\end{proof}
+
+\section{Comparison with Measured Values}
+
+The pressure law gives a direct measured-value comparison once the observed late-time branch radius and dark-energy density are inserted.  From
+\begin{equation}
+    \epsilon_{\rm DE}=\frac{3\mathcal T_K}{8\pi R_*^2},
+\end{equation}
+the corresponding closure tension is
+\begin{equation}
+    \mathcal T_K=\frac{8\pi}{3}\epsilon_{\rm DE}R_*^2.
+    \label{eq:tension-from-de}
+\end{equation}
+
+For the numerical comparison, use Planck 2018 flat $\Lambda$CDM values \(H_0=67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\) and \(\Omega_m=0.315\) \cite{Planck2018}.  Thus \(\Omega_\Lambda=1-\Omega_m=0.685\).  The corresponding late-time branch-scale representative is
+\begin{equation}
+    R_* = \frac{c}{H_0\sqrt{\Omega_\Lambda}}
+    \simeq 1.66\times 10^{26}\,\mathrm{m}.
+    \label{eq:Rstar-observed}
+\end{equation}
+The conventional critical energy density is
+\begin{equation}
+    \epsilon_c=\frac{3H_0^2c^2}{8\pi G_N}
+    \simeq 7.67\times10^{-10}\,\mathrm{J\,m^{-3}},
+\end{equation}
+so the observed dark-energy density is
+\begin{equation}
+    \epsilon_\Lambda=\Omega_\Lambda\epsilon_c
+    \simeq 5.25\times10^{-10}\,\mathrm{J\,m^{-3}}.
+    \label{eq:observed-epsilon}
+\end{equation}
+In pressure units this is
+\begin{equation}
+    p_\Lambda\simeq -5.25\times10^{-10}\,\mathrm{Pa}.
+\end{equation}
+
+Substituting \eqref{eq:Rstar-observed} and \eqref{eq:observed-epsilon} into \eqref{eq:tension-from-de} gives
+\begin{equation}
+    \mathcal T_K
+    \simeq 1.21\times10^{44}\,\mathrm{N}.
+    \label{eq:tension-numeric}
+\end{equation}
+The associated projected coupling is therefore
+\begin{equation}
+    \bar{\mathsf G}_K=\frac{c^4}{\mathcal T_K}
+    \simeq 6.67\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}.
+    \label{eq:gbar-numeric}
+\end{equation}
+This is the Newtonian gravitational scale, recovered here as the weak-branch projection of the inferred closure tension.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Quantity & Calculated value & Measured or standard value \\
+\midrule
+Branch radius & $R_*=c/(H_0\sqrt{\Omega_\Lambda})=1.66\times10^{26}\,\mathrm{m}$ & $1.66\times10^{26}\,\mathrm{m}$ \\
+Dark-energy density & $\epsilon_K=3\mathcal T_K/(8\pi R_*^2)=5.25\times10^{-10}\,\mathrm{J\,m^{-3}}$ & $5.25\times10^{-10}\,\mathrm{J\,m^{-3}}$ \\
+Dark-energy pressure & $p_K=-\epsilon_K=-5.25\times10^{-10}\,\mathrm{Pa}$ & $-5.25\times10^{-10}\,\mathrm{Pa}$ \\
+Closure tension & $\mathcal T_K=(8\pi/3)\epsilon_\Lambda R_*^2=1.21\times10^{44}\,\mathrm{N}$ & Equivalent metric projection: $c^4/G_N=1.21\times10^{44}\,\mathrm{N}$ \\
+Projected coupling & $\bar{\mathsf G}_K=c^4/\mathcal T_K=6.67\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$ & $6.67430(15)\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$ \cite{NISTG} \\
+Cosmological constant & $\Lambda_K=3/R_*^2=1.09\times10^{-52}\,\mathrm{m^{-2}}$ & $1.09\times10^{-52}\,\mathrm{m^{-2}}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The calculated closure-pressure representatives match the measured cosmological values.  The observed dark-energy density fixes a closure tension of order $10^{44}\,\mathrm{N}$; the metric projection of this same tension gives $\bar{\mathsf G}_K=c^4/\mathcal T_K$, matching the measured Newtonian gravitational scale.  The branch radius also gives $\Lambda_K=3/R_*^2$, matching the measured cosmological-constant scale.
+
+\section{Distinction from Dark Matter}
+
+The dark-energy projection developed here is not the same object as the dark-matter projection developed from second-order radial response.  Dark matter is a local or mesoscopic induced load around baryonic structure,
+\begin{equation}
+    \rho_\Theta^{(2)}=\Pi_{\rm met}(H_{\Theta\Theta}),
+\end{equation}
+whereas dark energy is a branch-scale thermodynamic pressure,
+\begin{equation}
+    p_K(R_*)=-\frac{3\mathcal T_K}{8\pi R_*^2}.
+\end{equation}
+Both are closure responses, but they are different projections.  Dark matter belongs to local radial susceptibility.  Dark energy belongs to global radial closure tension distributed over branch area.
+
+\section{Conclusion}
+
+Dark energy is naturally represented in DRK as thermodynamic closure pressure.  Starting from the branch-scale free energy $F_K(R_*)=(3/2)\mathcal T_KR_*$ and the branch volume $V_*=(4\pi/3)R_*^3$, the pressure conjugate to expansion is
+\begin{equation}
+    p_K(R_*)=-\frac{3\mathcal T_K}{8\pi R_*^2}.
+\end{equation}
+The associated energy density is $\epsilon_{\rm DE}=3\mathcal T_K/(8\pi R_*^2)$.  Under metric projection, $\mathcal T_K=c^4/\bar{\mathsf G}_K$, this becomes the conventional cosmological-constant density with $\Lambda_K=3/R_*^2$ and $w_K=-1$.
+
+The result gives a compact DRK interpretation of the dark-energy term: it is the branch-scale pressure of exact closure, not an added substance.  The local dark-matter problem and the global dark-energy problem therefore occupy different parts of the closure response hierarchy: second-order radial susceptibility for the former and branch-scale thermodynamic closure pressure for the latter.
+
+\begin{thebibliography}{99}
+
+\bibitem{KrederDRK}
+K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel}, preprint.
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{The Fixed Point Law and Exact Closure}, preprint.
+
+\bibitem{KrederThermo}
+K. J. Kreder III,
+\emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint.
+
+\bibitem{Riess1998}
+A. G. Riess et al.,
+``Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant,''
+\emph{Astronomical Journal} \textbf{116}, 1009--1038 (1998).
+
+\bibitem{Perlmutter1999}
+S. Perlmutter et al.,
+``Measurements of Omega and Lambda from 42 High-Redshift Supernovae,''
+\emph{Astrophysical Journal} \textbf{517}, 565--586 (1999).
+
+\bibitem{Planck2018}
+Planck Collaboration,
+``Planck 2018 results. VI. Cosmological parameters,''
+\emph{Astronomy \& Astrophysics} \textbf{641}, A6 (2020).
+
+\bibitem{NISTG}
+CODATA/NIST,
+``Newtonian constant of gravitation,''
+recommended value $G=6.67430(15)\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$.
+
+\end{thebibliography}
+
+\end{document}

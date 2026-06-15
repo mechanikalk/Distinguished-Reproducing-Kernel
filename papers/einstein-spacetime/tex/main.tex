@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{postulate}[theorem]{Postulate}
+
+\newcommand{\RadMet}{\operatorname{RadMet}}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\GK}{G_K}
+\newcommand{\barGK}{\overline{G}_K}
+\newcommand{\Lie}{\mathcal{L}}
+
+\title{\textbf{Einstein Spacetime from the Distinguished Reproducing Kernel}\\
+Spacetime reconstruction from the radial--metric canonical sector}
+\author{Karl J. Kreder III}
+\date{May 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper reconstructs spacetime from the closure-selected canonical metric
+sector of the Distinguished Reproducing Kernel framework.  The upstream input
+is no longer an unexplained Einstein-value metric sector.  The force-response
+paper first identifies the radial/modulus response
+\[
+    R_\Theta=D_\Theta T_K
+\]
+and the branch-background metric coupling
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*},
+\]
+with \(G_N\simeq\barGK\) only after local weak-field calibration.  The
+gravitational-structure paper then proves that the radial--metric projection
+sector admits a closure-compatible canonical Hamilton--Jacobi completion whose
+ultralocal diffeomorphism-covariant quadratic form is DeWitt type and whose
+constraint closure selects the Einstein trace weight.
+
+The present paper asks the downstream question: does that completed
+radial--metric canonical sector reconstruct spacetime?  The answer is formal
+and conditional on the imported canonical sector.  The constraint generators
+form the hypersurface-deformation algebra, the deformation parameters become
+lapse and shift, the ambient metric takes \(3+1\) form, and the unique
+opposite-sign channel of the Einstein-value DeWitt supermetric forces the
+normal direction to be Lorentzian.  Under the Einstein-potential representative
+and with source normalization restored by \(\barGK\), the reconstructed sector
+carries the Einstein-form Hamilton--Jacobi and initial-value system and the
+covariant source correspondence
+\[
+    G_{\mu\nu}+\Lambda g_{\mu\nu}
+    =\frac{8\pi\barGK}{c^4}T^{\mathrm{cl}}_{\mu\nu}.
+\]
+\end{abstract}
+
+\section{Imported Upstream Structure}
+
+The full closure update is
+\[
+    T_K(\Sigma)=(K,\Sigma'),
+\]
+where \(K\) is the maintained kernel and \(\Sigma'\) is the realized closed
+state carrying response degrees of freedom.
+
+\begin{theorem}[Imported realized branch]
+Exact non-projective closure selects the realized branch
+\[
+    (\Sigma,g_*)\cong \mathbb{CH}^2
+\]
+with its exact normalization package.
+\end{theorem}
+
+\begin{theorem}[Imported semiclassical branch]
+The exact-normalized quantum and semiclassical papers supply the leading phase
+law
+\[
+    \partial_tS+|\nabla S|^2_{g_*}=0.
+\]
+\end{theorem}
+
+\begin{theorem}[Imported radial response and metric coupling]
+\emph{A Sectoral Response Calculus for Exact Closure} identifies the radial/modulus response
+\[
+    R_\Theta=D_\Theta T_K
+\]
+as the source-side origin of metric response.  Metric projection supplies an
+effective branch-resolved scalar coupling
+\[
+    \GK(q,u,A,\Theta)
+\]
+and branch-background value
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*}.
+\]
+The measured Newton constant is the local weak-field approximation
+\[
+    G_N\simeq\barGK.
+\]
+\end{theorem}
+
+\begin{theorem}[Imported radial--metric canonical completion]
+The gravitational-structure paper proves that any canonical metric
+gravitational theory downstream of exact closure must arise as a
+closure-compatible canonical lift of the radial--metric projection sector
+\[
+    \RadMet(\Theta).
+\]
+On such a lift, the induced quadratic Hamiltonian is uniquely fixed by exact
+normalization; ultralocality and spatial diffeomorphism covariance force it
+into the DeWitt-type family; and exact closure of the constraint system fixes
+the trace-weight parameter to the Einstein value.
+\end{theorem}
+
+\begin{theorem}[Imported Einstein-value Hamilton--Jacobi sector]
+On the closure-compatible metric canonical lift of \(\RadMet(\Theta)\), the
+restricted phase satisfies
+\[
+    \partial_tS_G
+    +G^{\Ein}_{abcd}(h)
+      \frac{\delta S_G}{\delta h_{ab}}
+      \frac{\delta S_G}{\delta h_{cd}}
+    +V_\Theta[h]=0,
+\]
+where \(G^{\Ein}_{abcd}(h)\) is the closure-selected Einstein-value
+DeWitt supermetric and \(V_\Theta[h]\) is the radial metric potential
+representative.  In physical source units, metric-source normalization is
+calibrated by \(\barGK\).
+\end{theorem}
+
+\begin{remark}[Revised logical order]
+The order is
+\[
+\begin{gathered}
+T_K(\Sigma)=(K,\Sigma')
+\Longrightarrow \text{exact branch}
+\Longrightarrow \text{semiclassical phase}\\
+\Longrightarrow R_\Theta,\ \barGK
+\Longrightarrow \RadMet(\Theta)
+\Longrightarrow \text{Einstein-value canonical completion}\\
+\Longrightarrow \text{spacetime reconstruction}.
+\end{gathered}
+\]
+Thus this paper does not import gravity as a bare metric sector.  It imports
+the closure-selected canonical completion of the radial--metric projection
+sector.
+\end{remark}
+
+\section{Reconstruction Data}
+
+\begin{definition}[Metric reconstruction data]
+The reconstruction data on the closure-compatible Einstein-value canonical
+sector consist of:
+\begin{enumerate}[label=(\roman*)]
+    \item a symmetric tensor field \(h_{ab}(x)\);
+    \item its conjugate momentum \(\pi^{ab}(x)\);
+    \item the momentum constraint
+    \[
+        C_a(h,\pi)=-2\nabla_b\pi^b{}_a;
+    \]
+    \item the scalar constraint
+    \[
+        C_\perp(h,\pi)
+        =G^{\Ein}_{abcd}(h)\pi^{ab}\pi^{cd}+V_\Theta[h].
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Closure-compatible reconstruction package]
+The data form a closure-compatible reconstruction package if:
+\begin{enumerate}[label=(\roman*)]
+    \item the constraint system closes exactly with no residual scalar anomaly;
+    \item the Einstein-value quadratic form is uniquely selected;
+    \item the radial metric potential representative remains a representative
+    of \(\RadMet(\Theta)\);
+    \item the physical scalar source normalization is calibrated by \(\barGK\);
+    \item no additional independent spacetime normalization is introduced.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Sufficiency of the reconstruction data]
+Any spacetime interpretation downstream of exact closure must be reconstructed
+from this package.  No extra kinematical structure or independent gravitational
+constant may be inserted at the spacetime layer.
+\end{proposition}
+
+\begin{proof}
+The upstream papers already supply the radial response origin, the
+branch-background metric coupling \(\barGK\), the canonical metric lift, the
+Einstein-value supermetric, and the closure-compatible constraints.  Adding a
+new spacetime normalization or a primitive Newton constant at this stage would
+make the spacetime theory an external enlargement rather than a downstream
+reconstruction.
+\end{proof}
+
+\section{Deformation Algebra}
+
+\begin{definition}[Normal and tangential deformation parameters]
+Let \(N\) be a scalar function on \(M\) and let \(N^a\) be a vector field.
+Define the smeared deformation generator
+\[
+    D[N,N^a]:=C_\perp[N]+C[N^a],
+\]
+where
+\[
+    C_\perp[N]:=\int_M NC_\perp,\qquad
+    C[N^a]:=\int_M N^aC_a.
+\]
+\end{definition}
+
+\begin{proposition}[Induced deformation of metric data]
+The generator \(D[N,N^a]\) acts by
+\[
+    \delta_{N,N^a}h_{ab}=\{h_{ab},D[N,N^a]\},\qquad
+    \delta_{N,N^a}\pi^{ab}=\{\pi^{ab},D[N,N^a]\}.
+\]
+\end{proposition}
+
+\begin{theorem}[Closure-compatible deformation algebra]
+On the closure-selected Einstein-value canonical sector, the generators
+\[
+    D[N,N^a]=C_\perp[N]+C[N^a]
+\]
+form a closed deformation algebra with no residual scalar normalization
+defect.
+\end{theorem}
+
+\begin{proof}
+The gravitational-structure paper imports the closure-compatible constraint
+system from the radial--metric canonical lift.  The vector constraints close
+by spatial covariance, the vector-scalar brackets express scalar-density
+covariance, and the scalar-scalar bracket closes exactly at the Einstein trace
+weight.  Exact closure excludes any residual scalar anomaly.
+\end{proof}
+
+\section{Hypersurface-Deformation Reconstruction}
+
+\begin{definition}[Hypersurface-deformation realization]
+A hypersurface-deformation realization consists of:
+\begin{enumerate}[label=(\roman*)]
+    \item a one-parameter family of slices \((M,h_{ab}(t))\);
+    \item a manifold \(\mathcal{M}\) containing these slices as embedded
+    hypersurfaces;
+    \item a decomposition of infinitesimal deformations into a scalar part and
+    a tangential vector part;
+    \item identification of these deformations with \(D[N,N^a]\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Deformation bracket]
+For scalar functions \(N,M\) and vector fields \(N^a,M^a\), define
+\[
+    [(N,N^a),(M,M^a)]_{\mathrm{def}}=(\widehat N,\widehat N^a),
+\]
+where
+\[
+    \widehat N=N^a\partial_aM-M^a\partial_aN,
+\]
+and
+\[
+    \widehat N^a=[N,M]^a+\beta^a(N,M;h).
+\]
+The structure term \(\beta^a(N,M;h)\) is fixed by the Einstein-value
+supermetric; it is not a free structure function.
+\end{definition}
+
+\begin{proposition}[Constraint generators realize the deformation bracket]
+The smeared generators satisfy
+\[
+    \{D[N,N^a],D[M,M^a]\}
+    =D\!\left([(N,N^a),(M,M^a)]_{\mathrm{def}}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding the Poisson bracket gives scalar-scalar, vector-scalar, and
+vector-vector terms.  The vector terms close by covariance.  The scalar-scalar
+term closes at the Einstein value and produces the fixed structure term
+\(\beta^a(N,M;h)\).
+\end{proof}
+
+\begin{theorem}[Hypersurface-deformation reconstruction]
+The closure-compatible deformation algebra is the algebra of normal and
+tangential deformations of embedded hypersurfaces.  Consequently the
+closure-selected radial--metric canonical sector admits a spacetime
+realization.
+\end{theorem}
+
+\begin{proof}
+The algebra has exactly the scalar and tangential vector slots required for
+hypersurface deformations, with the structure function fixed by the metric
+supermetric.  Since exact closure forbids residual normalization defects, the
+algebra is not merely projectively related to the hypersurface-deformation
+algebra; it realizes it exactly.
+\end{proof}
+
+\begin{corollary}[Lapse and shift]
+In the hypersurface-deformation realization, \(N\) and \(N^a\) are identified
+as lapse and shift.
+\end{corollary}
+
+\begin{proposition}[Induced spacetime metric form]
+The ambient metric takes \(3+1\) form
+\[
+    ds^2=-\epsilon N^2dt^2
+    +h_{ab}(dx^a+N^adt)(dx^b+N^bdt),
+\]
+for \(\epsilon\in\{+1,-1\}\).
+\end{proposition}
+
+\section{Lorentzian Signature}
+
+\begin{definition}[Trace and traceless decomposition]
+For a symmetric tensor \(\pi^{ab}\), write
+\[
+    \pi^{ab}=\sigma^{ab}+\frac13h^{ab}\pi,\qquad
+    h_{ab}\sigma^{ab}=0,\qquad
+    \pi=h_{ab}\pi^{ab}.
+\]
+\end{definition}
+
+\begin{proposition}[Distinguished sign channel]
+The Einstein-value DeWitt supermetric is indefinite and has a unique
+distinguished opposite-sign trace channel relative to the traceless channels.
+\end{proposition}
+
+\begin{proof}
+At the Einstein trace weight the quadratic form splits into traceless and
+trace contributions with opposite sign.  The traceless directions inherit the
+positive spatial metric structure, leaving the trace channel as the unique
+distinguished opposite-sign channel.
+\end{proof}
+
+\begin{theorem}[Lorentzian-signature theorem]
+The hypersurface-deformation realization is sign-compatible, and the
+reconstructed ambient metric is Lorentzian:
+\[
+    ds^2=-N^2dt^2+h_{ab}(dx^a+N^adt)(dx^b+N^bdt).
+\]
+\end{theorem}
+
+\begin{proof}
+The deformation algebra contains one distinguished scalar deformation sector,
+generated by lapse, and a tangential vector sector, generated by shift.  The
+configuration-space supermetric contains one distinguished opposite-sign trace
+channel.  Exact non-projective closure requires this algebraic sign channel to
+be represented geometrically by the unique non-tangential normal direction.
+Since \(h_{ab}\) is positive on each slice, the normal direction must have the
+opposite sign.
+\end{proof}
+
+\section{Einstein-Form Dynamics}
+
+\begin{definition}[Einstein-potential representative]
+The radial metric potential representative satisfies the Einstein-potential
+condition if
+\[
+    V_\Theta[h]=-\sqrt{h}(R[h]-2\Lambda).
+\]
+This is the canonical closure-unit form.  The physical metric-source
+normalization is restored by \(\barGK\).
+\end{definition}
+
+\begin{corollary}[Einstein-form scalar constraint]
+Under the Einstein-potential representative,
+\[
+    C_\perp(h,\pi)
+    =\frac{1}{\sqrt h}
+      \left(\pi^{ab}\pi_{ab}-\frac12\pi^2\right)
+      -\sqrt h(R[h]-2\Lambda)
+\]
+in standard canonical units.
+\end{corollary}
+
+\begin{theorem}[Einstein-form Hamilton--Jacobi equation]
+The restricted phase satisfies
+\[
+    \partial_tS_G
+    +\frac{1}{\sqrt h}
+      \left(
+        h_{ac}h_{bd}
+        \frac{\delta S_G}{\delta h_{ab}}
+        \frac{\delta S_G}{\delta h_{cd}}
+        -\frac12
+        \left(h_{ab}\frac{\delta S_G}{\delta h_{ab}}\right)^2
+      \right)
+    -\sqrt h(R[h]-2\Lambda)=0.
+\]
+\end{theorem}
+
+\begin{theorem}[Einstein source correspondence]
+When the reconstructed Lorentzian metric sector is read in covariant source
+form, the branch-background coupling imported from the sectoral response calculus
+gives
+\[
+    G_{\mu\nu}+\Lambda g_{\mu\nu}
+    =\frac{8\pi\barGK}{c^4}T^{\mathrm{cl}}_{\mu\nu}.
+\]
+In vacuum, \(T^{\mathrm{cl}}_{\mu\nu}=0\).
+\end{theorem}
+
+\begin{proof}
+The gravitational-structure paper imports the metric-source representative of
+radial response with scalar coupling \(\barGK\).  Hypersurface reconstruction
+turns the closure-selected canonical metric sector into a Lorentzian
+spacetime sector.  The covariant source form is therefore the standard
+Einstein representative with the scalar coupling supplied by the
+branch-background metric projection value.
+\end{proof}
+
+\section{Interpretive Postulates}
+
+\begin{postulate}[Spatial metric]
+The tensor \(h_{ab}\) is interpreted as the spatial metric on a slice \(M\).
+\end{postulate}
+
+\begin{postulate}[Momentum]
+The tensor \(\pi^{ab}\) is interpreted as momentum conjugate to \(h_{ab}\).
+\end{postulate}
+
+\begin{postulate}[Lapse and shift]
+The deformation parameters \(N\) and \(N^a\) are interpreted as lapse and
+shift.
+\end{postulate}
+
+\begin{postulate}[Spacetime metric]
+The reconstructed metric
+\[
+    ds^2=-N^2dt^2+h_{ab}(dx^a+N^adt)(dx^b+N^bdt)
+\]
+is interpreted as the Lorentzian spacetime metric of the reconstructed
+Einstein sector.
+\end{postulate}
+
+\begin{postulate}[Metric coupling]
+The scalar \(\barGK\) is interpreted as the branch-background gravitational
+coupling of the metric projection.  The locally measured Newton constant
+\(G_N\) is its weak-field empirical approximation.
+\end{postulate}
+
+\begin{corollary}[General-relativistic spacetime sector]
+Under the preceding postulates, the closure-compatible Lorentzian
+reconstruction package is identified with the Einstein spacetime sector of
+general relativity, with scalar source coupling \(\barGK\).
+\end{corollary}
+
+\section{Conclusion}
+
+The spacetime paper now imports the right upstream object.  The force-response
+paper supplies \(R_\Theta\) and \(\barGK\).  The gravitational-structure paper
+supplies the canonical Hamilton--Jacobi completion of \(\RadMet(\Theta)\) and
+the Einstein trace-weight selection.  The present paper reconstructs
+Lorentzian spacetime from that completed sector.  Thus neither the metric
+sector nor the scalar gravitational coupling is introduced independently at
+the spacetime layer.
+
+\begin{thebibliography}{9}
+
+\bibitem{ADM}
+R. Arnowitt, S. Deser, and C. W. Misner.
+\newblock The dynamics of general relativity.
+\newblock In \emph{Gravitation: An Introduction to Current Research},
+pages 227--265. Wiley, 1962.
+
+\bibitem{DeWitt}
+B. S. DeWitt.
+\newblock Quantum theory of gravity. I. The canonical theory.
+\newblock \emph{Physical Review}, 160(5):1113--1148, 1967.
+
+\bibitem{HKT}
+S. A. Hojman, K. Kuchar, and C. Teitelboim.
+\newblock Geometrodynamics regained.
+\newblock \emph{Annals of Physics}, 96:88--135, 1976.
+
+\end{thebibliography}
+
+\end{document}

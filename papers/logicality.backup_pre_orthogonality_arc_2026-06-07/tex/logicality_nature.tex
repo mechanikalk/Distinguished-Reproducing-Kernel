@@ -1,0 +1,528 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[mathlines]{lineno}
+\usepackage[super,sort&compress,numbers]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Logicality\\
+\large The Boundary Between Formal Syntax and Logical Authority}
+\author{Karl J. Kreder III\thanks{Correspondence should be addressed to K.J.K.}}
+\date{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LambdaClosed}{\Lambda'}
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\Dom}{\operatorname{Dom}}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{abstract}
+Logic must produce logic to be logical.  This manuscript introduces the
+principle of logicality: a system possesses logical authority only when its
+admissible domain and deductive rules are simultaneously co-determined by the
+same primitive closure datum and closure reproduces admissibility under its
+own rules.  The central object is the exact pair-valued Logical Closure Datum
+\[
+  T_B(\Lambda)=(B,\LambdaClosed),
+\]
+where \(B\) is the simultaneously co-determined reproduced basis and
+\(\LambdaClosed\) is the produced logical state.  We prove the Logical
+Co-Determination and No Metalogical Promotion
+theorems, showing that systems beginning with independently stipulated
+domains and rules cannot internally derive their own logical authority.  We
+then apply this criterion to G\"odelian self-reference.  The G\"odel witness
+originates in unconstrained syntactic production: it fails to earn admission
+and reproduction over a simultaneously co-determined basis, and any appeal to
+semantic truth-status shifts the argument to a stronger meta-basis.
+Consequently, G\"odel's incompleteness argument is not a limit on logic,
+mathematics, or physics; it is a syntactic artifact of a system that has
+failed the logicality test.  Ultimately, this principle establishes a strict
+boundary for both the formal and physical sciences: anything outside of the
+Logical Closure Datum is metalogical in nature and does not carry logical
+authority.
+\end{abstract}
+
+\section{Introduction}
+
+G\"odel's incompleteness argument has been treated as a limit on logic,
+mathematics, and any physical theory expressed mathematically.  This paper
+rejects that transfer\cite{Godel1931}.  The error is not subtle: formal syntax has been
+confused with logic.
+
+The point is elementary before it is technical.  Consider a classification
+rule that takes an input and returns either ``fruit'' or ``vegetable,'' while
+the allowed input domain is independently stipulated as any typed string.  The
+string ``apple'' may be classified successfully, but the input ``9'' has no
+evaluative meaning for the rule.  This is not a mystery about the number
+\(9\); it is an admissibility failure.  A subtler failure occurs when the
+input is ``tomato.''  Botanically it is a fruit, culinarily it is a vegetable.
+If the system is forced to classify it under a single binary rule, the
+resulting conflict is not an undecidable fact about tomatoes.  It is a failure
+of co-determination: the domain of inputs and the rule of evaluation were not
+generated as one reproductive basis.
+
+G\"odel's construction exploits the same structural weakness at the level of
+formal syntax.  It constructs a highly composite self-referential witness and
+feeds it into a system whose syntactic domain and evaluative rules have been
+independently stipulated.  The resulting failure is then interpreted as a
+limit on logic, mathematics, and physics.  Logicality diagnoses the event
+differently: the witness has not earned admission and reproduction over a
+co-determined basis.
+
+The central point is the following.
+
+\begin{quote}
+G\"odel constructs a syntactic self-reference inside a formal system and then
+treats the resulting witness as if it has logical authority.  But logical
+authority requires admission and reproduction.  The G\"odel witness does not
+earn that authority.  Therefore G\"odel is not a theorem about logic,
+mathematics, or physics.  It is a syntactic artifact produced by a system that
+has failed the logicality test.
+\end{quote}
+
+This is not a minor interpretive correction.  It changes what counts as
+knowledge.  A formal system can generate strings, derivations, and internal
+objects.  None of those products are logical merely because they are
+well-formed.  A system functions as logic only when admitted states produce
+admitted states over the same co-determined reproduced basis:
+\[
+  \boxed{\hbox{Logic must produce logic to be logical.}}
+\]
+
+The indictment of common mathematical practice is direct.  Specifying a
+domain first and rules second, or rules first and domain second, does not
+produce logic.  Such a sequential construction produces a metalogical
+playground: a space of formal candidates, not a logic, because the admissible
+domain and closure rules have not been generated together by a Logical
+Closure Datum.  One cannot start in a metalogical playground and transition
+to a logical one by derivation alone.
+
+\section{Logicality}
+
+\begin{definition}[Logical Closure Datum]
+The primitive logical closure datum is the pair-valued closure form
+\begin{equation}
+\tag{LCD}
+\label{eq:logical-closure-datum}
+  T_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\end{equation}
+Here \(\Lambda\) is the whole candidate logical state, \(B\) is the
+co-determined reproduced basis, \(T_B\) is the closure
+transform over that basis, and \(\LambdaClosed\) is the produced logical
+state.  There is no pointwise admission relation hidden underneath the
+datum.  The candidate logical state \(\Lambda\) is tested as a whole,
+and neither the candidate state nor the produced state is exhausted by the
+reproduced basis.
+\end{definition}
+
+\begin{remark}[Why pair-valued closure is required]
+Ordinary consequence notation records only production: from premises, derive
+an output.  The pair-valued Logical Closure Datum records the missing
+condition: the basis that gives the production logical authority must itself
+be reproduced.  Thus \(T_B(\Lambda)=(B,\LambdaClosed)\) is not an added
+decoration on deduction.  It is the minimal form in which a deductive step
+must show that it preserves the basis under which the step has logical value.
+\end{remark}
+
+\begin{theorem}[Generated Admissibility]
+Any candidate state on which \eqref{eq:logical-closure-datum} is asserted
+is admitted over \(B\) by proof from the datum itself:
+\[
+  B\subsetneq\Lambda,
+  \qquad
+  \Lambda\in\Dom(T_B).
+\]
+Admissibility is not a separate predicate added after closure.  It is the
+proved status of a whole candidate state that has survived the primitive
+closure form.
+\end{theorem}
+
+\begin{proof}
+The datum contains the strict inclusion \(B\subsetneq\Lambda\), so the input
+state carries the co-determined reproduced basis.  It also contains the
+asserted value \(T_B(\Lambda)\), so the input has survived the
+test required for the closure transform over \(B\) to be formed.  Those inputs
+are exactly the generated arena \(\Dom(T_B)\).
+\end{proof}
+
+\begin{theorem}[Basis Reproduction]
+The Logical Closure Datum reproduces the logical basis \(B\): the first
+component of the output of \(T_B\) is exactly \(B\).
+It is nondegenerate because the produced logical state is not exhausted by
+\(B\):
+\[
+  B\subsetneq\LambdaClosed.
+\]
+\end{theorem}
+
+\begin{proof}
+The equation \(T_B(\Lambda)=(B,\LambdaClosed)\) gives the
+first output component, and the strict containment \(B\subsetneq\LambdaClosed\)
+gives the nondegenerate produced-state content.
+\end{proof}
+
+\begin{theorem}[Reproduction]
+If a closure transform claims logical authority over the co-determined
+reproduced basis \(B\), then every state admitted over \(B\) must close by a
+primitive logical datum to a produced state that is again admitted over \(B\):
+\[
+  B\subsetneq\Lambda,\quad
+  \Lambda\in\Dom(T_B)
+  \quad\Longrightarrow\quad
+  T_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  B\subsetneq\LambdaClosed,\quad
+  \LambdaClosed\in\Dom(T_B).
+\]
+Thus reproduction is not notation.  It is the proved requirement that logic
+produce another logical state under the same reproduced basis.
+\end{theorem}
+
+\begin{proof}
+The Generated Admissibility Theorem gives the input side of logical authority:
+an input state over \(B\) must carry \(B\) properly and lie in the generated
+arena of \(T_B\).  The Basis Reproduction Theorem gives the
+first output component \(B\), and \eqref{eq:logical-closure-datum} gives
+\(B\subsetneq\LambdaClosed\).  If the produced state is not again admitted
+over \(B\), then the transform has not produced logic from logic; it has
+produced a formal output outside the same logical authority.  Therefore any
+closure transform that claims logical authority over \(B\) must carry admitted
+states to admitted produced states over \(B\).
+\end{proof}
+
+\begin{theorem}[Logicality]
+A closure system functions as logic only when admitted states close to
+admitted produced states over the same co-determined reproduced basis.  Thus
+logic must produce logic to be logical.
+\end{theorem}
+
+\begin{proof}
+If a candidate state is not admitted over \(B\), the system is using a state
+without logical authority as though it were already logical.  If an admitted
+state has no admitted produced closure state, the closure transform has not
+preserved the authority under which the input counted as logical.  In the
+first case admissibility fails.  In the second case reproduction fails.  A
+system missing either condition does not function as logic.
+\end{proof}
+
+\section{Co-Determination and Metalogical Failure}
+
+\begin{theorem}[Logical Co-Determination]
+A purported logic has logical authority only when its admissible domain and
+its closure rules are co-determined by the same primitive closure datum.  If
+the domain is specified independently of the rules, or the rules are specified
+independently of the domain, then the system has not established logicality.
+Its derivations are metalogical productions inside a stipulated formal
+environment, not logic.
+\end{theorem}
+
+\begin{proof}
+Logical authority requires two facts at once: the candidate state must be
+admitted over the reproduced basis, and closure must reproduce admission over
+that same basis.  The first fact is not a free domain stipulation; by the
+Generated Admissibility Theorem it follows from the primitive closure datum.
+The second fact is not a free rule stipulation; by the Reproduction Theorem it
+is required of any closure transform claiming logical authority.  Therefore
+the domain and rules cannot be licensed independently.  They are
+co-determined by the same closure datum.  If either side is fixed without the
+other, the construction may be formal, but it has not reached logicality.
+\end{proof}
+
+\begin{theorem}[No Metalogical Promotion]
+If a system begins with a domain and rule structure that are not
+co-determined by a primitive logical closure datum, then no derivation
+internal to that system can establish its own logical authority.  Any attempted
+proof of logicality from within the system already presupposes the
+admissibility and reproduction it is trying to prove.  Therefore a
+metalogical system cannot transition into a logical system by derivation
+alone.
+\end{theorem}
+
+\begin{proof}
+An internal derivation uses the rules of the system.  But in a metalogical
+start, those rules have not yet been proved reproductive over a co-determined
+admitted domain.  Therefore any internal derivation purporting to establish
+logicality uses precisely the authority in question.  If it assumes the
+candidate domain is admissible, it assumes admission.  If it assumes the rules
+preserve that domain, it assumes reproduction.  In either case the attempted
+promotion is circular.  Logical authority must be present in the primitive
+closure datum; it cannot be manufactured afterward by the same unlicensed
+rules.
+\end{proof}
+
+\begin{corollary}[The Metalogical Status of Ordinary Proof Practice]
+The common practice of specifying a domain first and rules second, or rules
+first and domain second, does not produce logic.  Such a sequential
+construction produces a metalogical playground: a space of formal candidates,
+not a logic.
+\end{corollary}
+
+\begin{proof}
+This is the No Metalogical Promotion Theorem applied to ordinary formal
+practice.  A stipulated domain and a stipulated rule set may generate
+derivations, but those derivations do not certify the logical authority of the
+domain-rule pair.  They remain metalogical until the primitive closure datum
+co-determines the reproduced basis, admitted states, and reproductive closure.
+\end{proof}
+
+\section{G\"odel's Logicality Failure}
+
+Let \(F\) be a formal system and let \(G_F\) be the usual self-referential
+G\"odel sentence constructed inside \(F\).  The object that matters is not the
+bare string \(G_F\).  It is the whole witness-state
+\(\Lambda_{G_F}\): the sentence together with its formal provability status
+and, where invoked, the semantic truth-status the argument asks the target
+domain to recognize.
+
+\begin{proposition}[The G\"odel Witness Does Not Earn Admission]
+The G\"odel construction supplies a syntactic witness-state inside a formal
+environment.  It does not prove that \(\Lambda_{G_F}\) is admitted over a
+co-determined reproduced basis \(B\), nor does it prove that the target rules
+reproduce the logical status asserted of that witness.
+\end{proposition}
+
+\begin{proof}
+The construction of \(G_F\) is a construction inside formal syntax.  It
+encodes provability, diagonalizes, and produces self-reference.  None of those
+steps proves an instance of the Logical Closure Datum for the witness-state:
+\[
+  T_B(\Lambda_{G_F})=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda_{G_F},\quad B\subsetneq\LambdaClosed.
+\]
+Nor do they prove that the produced status of the witness remains admitted
+over the same co-determined basis.  The construction therefore supplies a
+syntactic object, not a logical one.
+\end{proof}
+
+\begin{lemma}[G\"odel Basis-Shift]
+Let \(B_F\) be the reproduced basis of the target formal system \(F\).  A
+G\"odel witness-state \(\Lambda_{G_F}\) does not close as a logical state by
+an instance
+\[
+  T_{B_F}(\Lambda_{G_F})=(B_F,\LambdaClosed)
+\]
+unless the admission of the witness and the status asserted of it are both
+reproduced over \(B_F\).  If the construction supplies only the syntactic
+string \(G_F\), no logical witness-state has been admitted.  If it imports
+the semantic or meta-theoretic status needed to call \(G_F\) true but
+unprovable, the operative basis has changed from \(B_F\) to a stronger
+meta-basis \(B_F^+\).  In neither case has the G\"odel construction reproduced
+the target basis \(B_F\).
+\end{lemma}
+
+\begin{proof}
+The diagonal construction is a syntactic operation inside \(F\): it produces a
+sentence that refers to provability in \(F\).  Syntactic production alone
+does not prove the Logical Closure Datum for the witness-state, so it does
+not establish
+\[
+  \Lambda_{G_F}\in\Dom(T_{B_F})
+  \quad\hbox{and}\quad
+  T_{B_F}(\Lambda_{G_F})=(B_F,\LambdaClosed).
+\]
+To turn the syntactic string into the usual G\"odel witness, the argument then
+uses a status judgment: for example, that the sentence is unprovable in
+\(F\), or that it is true under an intended interpretation.  Such a judgment
+is not produced by the bare syntax of \(F\) as reproduced closure over
+\(B_F\).  It is either absent, in which case the witness has not been
+admitted as logical, or it is supplied from a meta-theoretic basis
+\(B_F^+\).  The resulting closure, if any, is then over \(B_F^+\), not over
+the target basis \(B_F\).  Therefore the G\"odel construction basis-shifts
+instead of reproducing \(B_F\).
+\end{proof}
+
+\begin{remark}[Truth and provability]
+The gap between truth and provability is not denied here; it is the symptom.
+Provability belongs to the syntactic basis of \(F\).  Semantic truth belongs
+to an interpreted or meta-theoretic basis.  Treating both as one logical
+witness without a Logical Closure Datum is a metalogical splice, not logical
+closure.
+\end{remark}
+
+\begin{theorem}[G\"odel Logicality Failure]
+G\"odel's incompleteness argument fails logicality.  Consequently it has no
+logical authority over logic, mathematics, or physics.
+\end{theorem}
+
+\begin{proof}
+The G\"odel argument begins in formal syntax and constructs a self-referential
+witness-state \(\Lambda_{G_F}\).  To have logical authority, that witness must
+be admitted over a co-determined reproduced basis and its asserted status must
+be reproduced by the target rules.  By the preceding proposition, the G\"odel
+construction does not prove either requirement.  By the G\"odel Basis-Shift
+Lemma, any attempt to supply the missing semantic or meta-theoretic status
+changes the operative basis rather than reproducing the target basis.  The
+argument then treats the witness as if its syntactic construction were
+already logical authority.  By the Logicality Theorem, this is not logic.  By
+the No Metalogical Promotion Theorem, the argument cannot recover logical
+authority from within the same metalogical formal environment.  Therefore the
+G\"odel argument fails logicality and has no authority over logic,
+mathematics, or physics.
+\end{proof}
+
+\[
+  \boxed{\text{A G\"odel argument that fails logicality has no logical authority.}}
+\]
+
+\begin{corollary}[G\"odel Is Not a Theorem About Mathematics]
+The authority of mathematics stems from logic.  Therefore G\"odel's
+incompleteness argument is not a theorem about mathematics.  It is a
+metalogical artifact of unconstrained formal syntax.
+\end{corollary}
+
+\begin{proof}
+Mathematics has authority only where its objects and rules have logical
+authority.  By Logical Co-Determination, that authority requires a
+co-determined reproduced basis and reproductive closure.  By G\"odel
+Logicality Failure, the G\"odel witness does not earn that authority.  Hence
+the incompleteness argument does not indict mathematics; it indicts formal
+syntax that has been mistaken for mathematics.
+\end{proof}
+
+\begin{corollary}[Paradox Diagnoses Failed Logicality]
+A paradox generated inside a stipulated formal environment is not a triumph of
+logic.  It is evidence that the environment has failed admissibility,
+reproduction, or co-determination.
+\end{corollary}
+
+\begin{proof}
+If the paradoxical witness is not admitted over the co-determined reproduced
+basis, it fails admissibility.  If it is admitted but its closure produces a
+state not admitted over the same basis, reproduction fails.  If the domain and
+rules were independently stipulated, co-determination was never established.
+In none of these cases is the paradox a new logical object.  It is a witness
+that logicality has failed.
+\end{proof}
+
+\section{Physics as Realized Logicality}
+
+The physical form, developed in the Distinguished Reproducing Kernel and Fixed
+Point Law papers\cite{KrederDRK,KrederFPL}, is the realized analogue of the
+same closure structure:
+\[
+  T_K(\Sigma)=(K,\SigmaClosed).
+\]
+Here \(K\) is the distinguished reproducing kernel, the maintained physical
+closure basis, \(\Sigma\) is the whole candidate physical state, and
+\(\SigmaClosed\) is the produced physical state.  The equation is asserted
+only on physically admissible states.
+
+\begin{corollary}[No G\"odel Authority Over Physical Reality]
+G\"odel's incompleteness argument has no authority over physical reality.  A
+formal self-referential witness becomes physically relevant only if it is
+interpreted as an admitted physical state or transition and the physical
+closure law reproduces its status.
+\end{corollary}
+
+\begin{proof}
+Physical authority is realized admissible reproduction.  A syntactic
+self-reference is not thereby a physical state, physical transition, or
+closure failure.  To become physical it must enter the realized closure law
+\(T_K(\Sigma)=(K,\SigmaClosed)\).  If it does not, it has no physical
+authority.  If it does enter but is not reproduced by the physical closure
+law, it is a failed transition, not an incompleteness of reality.
+\end{proof}
+
+\begin{corollary}[Existence Witnesses Logicality]
+Existence itself is the witness that reality is logical.
+\end{corollary}
+
+\begin{proof}
+To exist in a realized domain is to have survived admissibility and
+reproduction.  By the logicality criterion, admitted reproduction is precisely
+the condition under which logic is allowed to be logic.  Therefore existence
+in the realized domain witnesses logicality.
+\end{proof}
+
+\section{Conclusion}
+
+G\"odel showed that formal systems capable of encoding their own proof
+predicates can generate self-referential syntactic witnesses not derivable
+within those systems.  The elevation of this construction into a limit on
+logic, mathematics, or physics rests on a category error.
+
+Logicality establishes the stricter condition: logic must produce logic to be
+logical.  A system that does not co-determine its admissible domain and
+reproductive rules is not a logic; it is a metalogical environment operating
+on unconstrained formal syntax.  The No Metalogical Promotion Theorem
+formalizes this boundary: no derivation internal to such a system can
+establish its own logical authority.  Because the G\"odelian witness relies on
+formal generosity that bypasses co-determined admissibility, it is a syntactic
+artifact, not a logical one.
+
+Mathematics and physics are not games of unconstrained formal play.  Under
+physical interpretation, logicality and physical admissibility are identical.
+The universe is an exact reproducing-closure engine, asserting evolution
+strictly on physically admissible states.  Self-referential paradoxes are not
+undecidable physical facts; they are inadmissible states that fail the typing
+condition of reality.  Existence itself is the ultimate witness: to exist in
+the realized domain is to have survived logicality.
+
+\[
+  \boxed{\text{Existence itself is the witness that reality is logical.}}
+\]
+
+\section*{Data availability}
+
+No datasets were generated or analysed for this theoretical study.
+
+\section*{Code availability}
+
+No custom code was used for this theoretical study.
+
+\section*{Acknowledgements}
+
+None.
+
+\section*{Funding}
+
+No external funding was received for this work.
+
+\section*{Author contributions}
+
+K.J.K. conceived the framework, developed the mathematical argument and wrote
+the manuscript.
+
+\section*{Competing interests}
+
+The author declares no competing interests.
+
+\section*{Correspondence}
+
+Correspondence and requests for materials should be addressed to K.J.K.
+
+\begin{thebibliography}{9}
+
+\bibitem{Godel1931}
+G\"odel, K. \"Uber formal unentscheidbare S\"atze der Principia Mathematica
+und verwandter Systeme I. \emph{Monatsh. Math. Phys.} \textbf{38}, 173--198
+(1931).
+
+\bibitem{KrederDRK}
+Kreder, K. J. III. The distinguished reproducing kernel. Preprint (2026).
+
+\bibitem{KrederFPL}
+Kreder, K. J. III. No free parameters: The Fixed Point Law, the distinguished
+reproducing kernel and the unique selection of
+\(\mathbb{C}\mathbb{H}^2\). Preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

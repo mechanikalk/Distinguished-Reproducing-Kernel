@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Sectoral Entropic Complexity in \(\mathbb{C}\mathbb{H}^2\)\\
+\large Mathematical Composition, Geodesics, and Intrinsic Work}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\CHtwo}{\mathbb{C}\mathbb{H}^2}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Sect}{\mathcal S}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Comp}{\mathcal C}
+\newcommand{\Ent}{\mathcal E}
+\newcommand{\Diag}{\mathcal D}
+\newcommand{\Geo}{\Gamma}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\Cost}{\operatorname{Cost}}
+\newcommand{\Bridge}{\operatorname{Bridge}}
+\newcommand{\Interp}{\operatorname{Interp}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The manuscript \emph{Math Only Exists in \(\CHtwo\)} argues that formal
+syntax becomes authoritative mathematics only by admitting a
+\(\CHtwo\)-admissible interpretation.  This paper develops the corresponding
+complexity theory.  If mathematical existence is admissible realization, then
+mathematical complexity is not syntactic length, cardinal size, or proof
+count.  It is the intrinsic entropy cost of realizing a construction inside
+the sector of \(\CHtwo\) in which it exists.  We introduce sectoral
+realizations, sectoral entropy densities, and geodesic composition diagrams,
+then define the \(\CHtwo\)-complexity of a mathematical construction as the
+infimum of entropy-weighted geodesic cost over all admissible sectoral
+decompositions.  This turns complexity into a geometric invariant of realized
+mathematics: two syntactically similar constructions can have different
+intrinsic complexities when realized in different sectors, while a
+syntactically infinite construction can have finite intrinsic complexity when
+it is realized as a finite-entropy cusp or boundary-compression process.
+Hilbert's hotel, Gabriel-type horns, proof length, algorithmic description,
+and proof-of-work consensus are treated as motivating examples.  The central
+claim is simple: a mathematical object exists by admissibility and has
+complexity by sectoral entropy.
+\end{abstract}
+
+\section{Introduction}
+
+The logicality program separates formal syntax from mathematics.  A string of
+symbols, an axiom system, or a derivation has no automatic authority merely
+because it can be written.  It becomes mathematics in the authoritative sense
+only when it belongs to a logical domain and is reproduced by the rules that
+claim authority over that domain \cite{KrederLogicality}.  The
+\(\CHtwo\)-admissibility manuscript sharpens this claim: under DRK/FPL, the
+realized logical-physical branch is \(\CHtwo\), so only
+\(\CHtwo\)-admissible mathematics has reality-value \cite{KrederCH2Math}.
+
+This paper asks what follows for complexity.  If mathematical existence is
+not formal existence but admissible realization, then mathematical complexity
+cannot be merely the length of a formula, the number of symbols in a proof,
+or the size of an index set.  Those are presentation measures.  They may be
+useful shadows, but they are not intrinsic.  Intrinsic complexity must be
+defined where the mathematical object actually exists: inside its admissible
+\(\CHtwo\) realization.
+
+The answer proposed here is sectoral entropy.  A mathematical construction
+does not simply enter \(\CHtwo\) as an undifferentiated object.  It enters a
+sector: a mode of admissible realization carrying its own geodesics, boundary
+behavior, coupling rules, and entropy density.  A construction of
+mathematical composition decomposes into sectoral pieces.  Those pieces are
+realized by geodesic or geodesic-like paths through the appropriate sectors.
+The cost of the construction is the entropy accumulated along those paths,
+plus the admissible cost of coupling sectors at interfaces.
+
+The governing sentence is:
+\[
+  \boxed{\text{A mathematical object exists by admissibility and has complexity by sectoral entropy.}}
+\]
+This sentence is meant literally.  Existence and complexity are not the same
+property.  Admissibility answers whether a construction has mathematical
+authority in the realized domain.  Sectoral entropy answers how costly that
+authority is to realize.
+
+\section{From Existence to Complexity}
+
+\begin{definition}[Formal presentation]
+A formal presentation of a mathematical construction \(M\) is a choice of
+symbols, syntax, axioms, rules, diagrams, or code by which \(M\) is described.
+Different formal presentations may describe the same admissible construction.
+\end{definition}
+
+\begin{definition}[\(\CHtwo\)-admissible construction]
+A mathematical construction \(M\) is \(\CHtwo\)-admissible when it admits an
+interpretation
+\[
+  \Interp_{\CHtwo}(M)\subseteq \Adm_{\CHtwo}
+\]
+into the admissible class of the realized \(\CHtwo\) branch that preserves the
+operations, invariants, and relations relevant to the claims made about \(M\).
+\end{definition}
+
+\begin{definition}[Intrinsic complexity]
+The intrinsic complexity of a mathematical construction is a quantity assigned
+to the construction itself under admissible equivalence, not to a particular
+formal presentation of it.
+\end{definition}
+
+\begin{lemma}[Existence precedes complexity]
+If \(M\) has no \(\CHtwo\)-admissible interpretation, then \(M\) has no
+intrinsic \(\CHtwo\)-complexity.  It may have syntactic length or formal
+description cost, but not complexity as mathematics of the realized domain.
+\end{lemma}
+
+\begin{proof}
+Intrinsic complexity is a property of a construction as it exists in the
+realized mathematical domain.  By \(\CHtwo\)-admissibility, existence in that
+domain requires an admissible interpretation.  Without such an interpretation
+there is no realized object whose intrinsic complexity could be measured.
+\end{proof}
+
+\begin{remark}[Presentation cost is not intrinsic complexity]
+Formula length, proof length, Kolmogorov description length, circuit size, and
+message count are useful formal measures.  They are not rejected.  The point
+is that they measure presentations, encodings, or formal procedures.  They
+become intrinsic only after one proves that the presentation measure is
+preserved by the admissible realization of the object being measured.
+\end{remark}
+
+\section{Sectoral Realization}
+
+\begin{definition}[Sector]
+A sector \(S\in\Sect_{\CHtwo}\) is an admissible subdomain, mode, or channel
+of the \(\CHtwo\) branch carrying:
+\begin{enumerate}
+  \item an admissible state class \(\Adm_S\);
+  \item a geodesic or transport class \(\Geo_S\);
+  \item an entropy density \(\varepsilon_S:\Adm_S\to[0,\infty]\);
+  \item admissible interface rules with other sectors.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Sectoral geodesic cost]
+Let \(\gamma:[0,1]\to \Adm_S\) be an admissible \(S\)-geodesic or
+geodesic-like realization path.  Its entropy cost is
+\[
+  \Ent_S(\gamma)
+  =
+  \int_0^1
+    \varepsilon_S(\gamma(t))\,\|\dot\gamma(t)\|_{\CHtwo}\,dt,
+\]
+whenever the integral is well-defined.  If the integral is not admissibly
+defined, the path is not assigned sectoral complexity.
+\end{definition}
+
+\begin{definition}[Sectoral composition diagram]
+A sectoral composition diagram for \(M\) is a finite or admissibly controlled
+countable diagram
+\[
+  \Diag=(V,E,s,\gamma,\iota)
+\]
+where \(V\) is a set of interface states, \(E\) is a set of compositional
+edges, \(s:E\to\Sect_{\CHtwo}\) assigns each edge to a sector, \(\gamma_e\in
+\Geo_{s(e)}\) realizes that edge, and \(\iota\) records admissible coupling
+data at the interfaces.
+\end{definition}
+
+\begin{definition}[Cost of a sectoral diagram]
+The cost of a sectoral composition diagram \(\Diag\) is
+\[
+  \Cost(\Diag)
+  =
+  \sum_{e\in E(\Diag)}\Ent_{s(e)}(\gamma_e)
+  +
+  \sum_{v\in V(\Diag)}\Bridge(v),
+\]
+where \(\Bridge(v)\ge0\) is the admissible entropy cost of coupling the
+incident sectoral pieces at the interface \(v\).
+\end{definition}
+
+\begin{definition}[\(\CHtwo\)-complexity]
+Let \(\mathfrak D_{\CHtwo}(M)\) denote the class of admissible sectoral
+composition diagrams realizing \(M\).  The \(\CHtwo\)-complexity of \(M\) is
+\[
+  \Comp_{\CHtwo}(M)
+  =
+  \inf_{\Diag\in\mathfrak D_{\CHtwo}(M)}
+  \Cost(\Diag).
+\]
+If no admissible sectoral diagram exists, \(\Comp_{\CHtwo}(M)\) is undefined
+as intrinsic mathematical complexity.
+\end{definition}
+
+\begin{theorem}[Sectoral Entropic Complexity Principle]
+Let \(M\) be a \(\CHtwo\)-admissible mathematical construction.  If
+\(\mathfrak D_{\CHtwo}(M)\) is nonempty and each admissible diagram has
+well-defined entropy cost, then \(\Comp_{\CHtwo}(M)\) is a well-defined
+extended nonnegative number.  It is finite precisely when \(M\) admits a
+finite-cost sectoral realization.
+\end{theorem}
+
+\begin{proof}
+Each admissible diagram has cost in \([0,\infty]\).  The infimum of a
+nonempty subset of \([0,\infty]\) exists in the extended nonnegative reals.
+The infimum is finite if and only if at least one admissible diagram has
+finite cost.  The definition is intrinsic because the infimum ranges over
+admissible realizations of \(M\), not over arbitrary presentations of \(M\).
+\end{proof}
+
+\section{Composition and Decomposition}
+
+\begin{theorem}[Sector Determines Complexity]
+Let \(M\) and \(N\) have formally isomorphic presentations.  If their
+\(\CHtwo\)-admissible interpretations lie in sectors with different entropy
+densities, geodesic lengths, or interface costs, then their intrinsic
+\(\CHtwo\)-complexities need not agree.
+\end{theorem}
+
+\begin{proof}
+Formal isomorphism of presentations does not determine the entropy densities,
+geodesic lengths, or bridge costs of the sectors in which the constructions
+are realized.  Since \(\Comp_{\CHtwo}\) is computed from those sectoral costs,
+changing the realizing sector can change the infimum even when the syntactic
+shape is preserved.
+\end{proof}
+
+\begin{theorem}[Compositional Subadditivity]
+Let \(M\) and \(N\) be \(\CHtwo\)-admissible constructions with compatible
+sectoral interfaces.  If \(M\circ N\) is realized by gluing an admissible
+diagram for \(M\) to an admissible diagram for \(N\) with bridge cost \(B\),
+then
+\[
+  \Comp_{\CHtwo}(M\circ N)
+  \le
+  \Comp_{\CHtwo}(M)+\Comp_{\CHtwo}(N)+B.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose diagrams for \(M\) and \(N\) with costs arbitrarily close to their
+infimal costs.  Glue them along the compatible interface and add the bridge
+cost \(B\).  This produces an admissible diagram for \(M\circ N\), so the
+infimum defining \(\Comp_{\CHtwo}(M\circ N)\) is bounded above by the cost of
+the glued diagram.  Letting the approximations approach the infima gives the
+claim.
+\end{proof}
+
+\begin{corollary}[Decomposition Principle]
+The complexity of a mathematical construction is controlled by the cheapest
+admissible sectoral decomposition, not by the most verbose formal
+presentation.
+\end{corollary}
+
+\begin{proof}
+This is immediate from the definition of \(\Comp_{\CHtwo}\) as an infimum over
+admissible sectoral diagrams.
+\end{proof}
+
+\section{Syntactic Complexity and Intrinsic Complexity}
+
+\begin{theorem}[Syntactic Length Is Not Intrinsic]
+Let \(L(P)\) be the length of a formal presentation \(P\) of a construction
+\(M\).  If there exist admissibly equivalent presentations \(P\) and \(Q\) of
+\(M\) with \(L(P)\ne L(Q)\), then presentation length alone is not intrinsic
+complexity of \(M\).
+\end{theorem}
+
+\begin{proof}
+An intrinsic complexity of \(M\) must be invariant under admissible
+equivalence of presentations.  If \(P\) and \(Q\) present the same
+\(\CHtwo\)-admissible construction but have different lengths, then length is
+a property of the presentation rather than of the construction itself.
+\end{proof}
+
+\begin{remark}[Where classical complexity fits]
+Classical complexity theory is not discarded.  It becomes a theory of
+particular formal sectors: algorithms, circuits, proof systems, machines, and
+communication protocols.  Such measures acquire intrinsic force only when the
+sector in question is shown to be an admissible sectoral realization of the
+mathematics or physics being measured.
+\end{remark}
+
+\section{Infinity as Finite Sectoral Cost}
+
+The infinity examples show why sectoral entropy is a better invariant than
+syntactic size.  A construction may be formally infinite and yet have finite
+intrinsic complexity if its admissible realization compresses toward an ideal
+boundary with finite entropy cost.
+
+\begin{proposition}[Cusp rays have finite entropy under exponential decay]
+Let \(\gamma:[0,\infty)\to S\) be an admissible ray in a sector whose entropy
+density along the ray satisfies
+\[
+  \varepsilon_S(\gamma(t))\|\dot\gamma(t)\|_{\CHtwo}
+  \le
+  C e^{-\alpha t}
+  \qquad(C,\alpha>0).
+\]
+Then the entropy cost of the ray is finite:
+\[
+  \Ent_S(\gamma)
+  \le
+  \int_0^\infty Ce^{-\alpha t}\,dt
+  =
+  \frac{C}{\alpha}.
+\]
+\end{proposition}
+
+\begin{proof}
+The claimed bound follows by comparison with the displayed exponential
+integral.
+\end{proof}
+
+\begin{corollary}[Infinite syntax can have finite intrinsic complexity]
+A syntactically infinite construction realized as a finite-entropy cusp ray or
+boundary-compression process can have finite \(\CHtwo\)-complexity.
+\end{corollary}
+
+\begin{proof}
+If the infinite formal construction admits an admissible sectoral realization
+whose entropy density decays as in the preceding proposition, then its
+realizing diagram has finite cost.  Hence its \(\CHtwo\)-complexity is bounded
+above by a finite number.
+\end{proof}
+
+\begin{example}[Hilbert's hotel]
+The formal hotel shift \(n\mapsto n+1\) appears infinitely costly when read
+as flat occupancy: every guest moves.  In a cusp-sector realization with
+weights
+\[
+  \mu(R_n)=Ce^{-\alpha n},
+\]
+the shift is a boundary-directed contraction.  The total shifted tail remains
+finite:
+\[
+  \sum_{n=1}^{\infty}Ce^{-\alpha(n+1)}
+  <
+  \sum_{n=1}^{\infty}Ce^{-\alpha n}
+  <
+  \infty.
+\]
+The syntactic infinity is not denied.  It is remeasured by the sector in
+which it is admissibly realized.
+\end{example}
+
+\begin{example}[Gabriel-type horns]
+The Euclidean horn presents an infinite boundary demand attached to finite
+volume.  A \(\CHtwo\)-admissible cusp analogue replaces flat surface
+accumulation by exponentially compressed boundary contact.  Its intrinsic
+complexity is governed by the entropy of the cusp end, not by the Euclidean
+surface presentation.
+\end{example}
+
+\section{Proof, Computation, and Work}
+
+Sectoral entropic complexity also reframes proof and computation.  A proof is
+not intrinsically difficult because it has many lines.  A computation is not
+intrinsically costly merely because one encoding makes it long.  Difficulty
+and cost become intrinsic only after the proof or computation is located in
+the admissible sector in which its transitions are realized.
+
+\begin{definition}[Work-realized computation]
+A computation is work-realized when its valid transitions are witnessed by an
+admissible physical or mathematical work predicate, rather than by formal
+message order alone.
+\end{definition}
+
+\begin{proposition}[Work is sectoral complexity]
+For a work-realized computation, the intrinsic complexity of a valid
+transition is the sectoral entropy cost of the admissible work witness that
+realizes the transition.
+\end{proposition}
+
+\begin{proof}
+By definition, the transition has authority only through the admissible work
+witness.  By sectoral entropic complexity, the intrinsic cost of that witness
+is measured by the entropy-weighted realization path in its sector.  Thus the
+transition's intrinsic complexity is the sectoral entropy cost of the work
+witness, not the number of formal messages that happen to report it.
+\end{proof}
+
+\begin{remark}[PoEM and proof-of-work]
+In a PoEM-based proof-of-work system, messages do not themselves create
+finality.  They report a physically or mathematically reproduced witness.
+The complexity of consensus is therefore not message-complete syntax but
+witness-complete sectoral entropy.  This is the consensus analogue of the
+general principle: admissible work, not formal chatter, carries intrinsic
+cost.
+\end{remark}
+
+\section{Consequences}
+
+The consequences are:
+\begin{enumerate}
+  \item mathematical existence is prior to mathematical complexity;
+  \item existence is \(\CHtwo\)-admissibility;
+  \item complexity is entropy cost inside the sector of realization;
+  \item syntactic measures are presentation shadows unless they are proved
+        sectorally invariant;
+  \item infinities can be finite-complexity objects when realized as
+        finite-entropy boundary compression;
+  \item work-based computation and consensus should be measured by witness
+        cost rather than message-complete uncertainty.
+\end{enumerate}
+
+The short form is:
+\[
+  \boxed{\text{Complexity is not how much syntax is written, but how much entropy is realized.}}
+\]
+
+\section{Conclusion}
+
+The \(\CHtwo\)-admissibility thesis says that mathematics exists only where it
+survives the realized logical domain.  This paper adds the next layer:
+mathematics has intrinsic complexity only where its admissible realization
+has sectoral entropy cost.  A construction may be syntactically short and
+intrinsically expensive, syntactically long and intrinsically simple, or even
+syntactically infinite and intrinsically finite.  The deciding question is not
+how the construction is written, but where and how it exists.
+
+Thus \(\CHtwo\) does not merely filter mathematics by admissibility.  It
+grades mathematics by sector.  The sector in which a construction exists, and
+the geodesic decomposition by which it is composed, determine its intrinsic
+complexity.
+
+\[
+  \boxed{\text{Mathematical complexity is sectoral entropy in \(\CHtwo\).}}
+\]
+
+\begin{thebibliography}{99}
+
+\bibitem{KrederLogicality}
+K. J. Kreder III,
+\emph{Putting G\"odel's Boogeyman to Bed / Logicality Incompleteness,
+Physical Admissibility, and Exact Closure},
+preprint, 2026.
+
+\bibitem{KrederCH2Math}
+K. J. Kreder III,
+\emph{Math Only Exists in \(\mathbb{C}\mathbb{H}^2\) / Logicality,
+Reality-Value, and the Dissolution of Paradox},
+preprint, 2026.
+
+\bibitem{KrederDRK}
+K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{No Free Parameters --- The Fixed Point Law: The Distinguished
+Reproducing Kernel and the Unique Selection of \(\mathbb{C}\mathbb{H}^2\)},
+preprint, 2026.
+
+\bibitem{Kolmogorov1965}
+A. N. Kolmogorov,
+\emph{Three approaches to the quantitative definition of information},
+Problems of Information Transmission 1 (1965), 1--7.
+
+\bibitem{Cook1971}
+S. A. Cook,
+\emph{The complexity of theorem-proving procedures},
+Proceedings of the Third Annual ACM Symposium on Theory of Computing,
+151--158, 1971.
+
+\bibitem{Bennett1982}
+C. H. Bennett,
+\emph{The thermodynamics of computation---a review},
+International Journal of Theoretical Physics 21 (1982), 905--940.
+
+\bibitem{Nakamoto2008}
+S. Nakamoto,
+\emph{Bitcoin: A Peer-to-Peer Electronic Cash System},
+2008.
+
+\end{thebibliography}
+
+\end{document}

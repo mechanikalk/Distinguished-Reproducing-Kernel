@@ -100,6 +100,65 @@ theorem boundaryResidue_scalar
 
 end BoundaryResidueIsotropyData
 
+/-- Admissibility bridge from the exact closure equation to scalar residues.
+
+This is the reviewer-facing A1 bridge.  Frame independence is not a primitive
+rank-one assumption here: it is produced from the admissibility theorem attached
+to the realized exact closure branch.  Once a residue is forced to be independent
+of admissible angular-frame choices, the analytic residue calculation says that
+only its scalar contact-volume component can remain. -/
+structure AdmissibilityForcesResidueScalarityData (P : ReproductionProblem) where
+  realized : RealizedExactClosureData P
+  canonicalResidue : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P
+  ResidueFrameIndependent :
+    BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P -> Prop
+  frameIndependent_of_admissible :
+    realized.admissibleSigma realized.exactState.inputState ->
+      ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+        ResidueFrameIndependent R
+  frameIndependent_residue_scalar :
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      ResidueFrameIndependent R -> R.IsScalar
+
+namespace AdmissibilityForcesResidueScalarityData
+
+variable {P : ReproductionProblem}
+
+/-- The input branch is admissible by the exact-closure admissibility theorem,
+not by an independent geometric assumption. -/
+theorem inputState_admissibleSigma
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P) :
+    D.realized.admissibleSigma D.realized.exactState.inputState :=
+  RealizedExactClosureData.inputState_admissibleSigma D.realized
+
+/-- Exact-closure admissibility forces every closure-produced residue to be
+independent of admissible angular-frame choices. -/
+theorem residueFrameIndependent
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    D.ResidueFrameIndependent R :=
+  D.frameIndependent_of_admissible
+    (AdmissibilityForcesResidueScalarityData.inputState_admissibleSigma D) R
+
+/-- The canonical residue is scalar only after routing through exact-closure
+admissibility. -/
+theorem canonicalResidue_scalar
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P) :
+    D.canonicalResidue.IsScalar :=
+  D.frameIndependent_residue_scalar D.canonicalResidue
+    (D.residueFrameIndependent D.canonicalResidue)
+
+/-- Every closure-produced boundary/contact residue is scalar, because
+admissibility forces frame independence and non-scalar residues cannot be
+frame-independent. -/
+theorem boundaryResidue_scalar
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P)
+    (R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P) :
+    R.IsScalar :=
+  D.frameIndependent_residue_scalar R (D.residueFrameIndependent R)
+
+end AdmissibilityForcesResidueScalarityData
+
 /-- Realized closure residue scalarity data.
 
 This is the FPL bridge for the statement "scalar-only obstruction is forced by
@@ -148,6 +207,93 @@ theorem noNonRadialBoundaryResidue
 
 end ClosureResidueScalarityData
 
+/-- Classical bounded-symmetric-domain bridge used by the rank-one section.
+
+This is not a new exact-closure axiom.  It packages the external geometry fact
+used after FPL has already proved scalarity of closure-produced residues: in a
+bounded symmetric Bergman realization, either the realization is rank one, or a
+higher-rank spectral/Peirce residue channel produces a non-radial boundary
+residue witness. -/
+structure RankOneResidueBridgeData (P : ReproductionProblem) where
+  IsRankOneRealization : Prop
+  ConstantHolomorphicSectionalCurvature : Prop
+  BallRealization : Prop
+  HasHigherRankSpectralResidue : Prop
+  rankOne_or_higherRankSpectralResidue :
+    IsRankOneRealization ∨ HasHigherRankSpectralResidue
+  higherRankSpectralResidue_nonradial :
+    HasHigherRankSpectralResidue ->
+      ∃ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+        R.HasNonRadialWitness
+  rankOne_has_constantHolomorphicSectionalCurvature :
+    IsRankOneRealization -> ConstantHolomorphicSectionalCurvature
+  rankOne_is_ball : IsRankOneRealization -> BallRealization
+
+namespace RankOneResidueBridgeData
+
+variable {P : ReproductionProblem}
+
+/-- Scalar residue closure excludes the higher-rank spectral residue branch of
+the bounded-symmetric dichotomy. -/
+theorem not_higherRankSpectralResidue_of_closureResidueScalarity
+    (G : RankOneResidueBridgeData.{u, v} P)
+    (D : ClosureResidueScalarityData.{u, v} P) :
+    ¬ G.HasHigherRankSpectralResidue := by
+  intro hHigher
+  rcases G.higherRankSpectralResidue_nonradial hHigher with ⟨R, hR⟩
+  exact (ClosureResidueScalarityData.noNonRadialBoundaryResidue D R) hR
+
+/-- FPL scalar residue closure rules out the higher-rank spectral residue
+alternative, hence forces the bounded symmetric realization to be rank one. -/
+theorem rankOne_of_closureResidueScalarity
+    (G : RankOneResidueBridgeData.{u, v} P)
+    (D : ClosureResidueScalarityData.{u, v} P) :
+    G.IsRankOneRealization := by
+  rcases G.rankOne_or_higherRankSpectralResidue with hRankOne | hHigher
+  · exact hRankOne
+  · exact False.elim
+      (G.not_higherRankSpectralResidue_of_closureResidueScalarity D hHigher)
+
+/-- Once scalar residue closure has forced rank one, the classical bounded
+symmetric-domain bridge gives constant holomorphic sectional curvature. -/
+theorem constantHolomorphicSectionalCurvature_of_closureResidueScalarity
+    (G : RankOneResidueBridgeData.{u, v} P)
+    (D : ClosureResidueScalarityData.{u, v} P) :
+    G.ConstantHolomorphicSectionalCurvature :=
+  G.rankOne_has_constantHolomorphicSectionalCurvature
+    (G.rankOne_of_closureResidueScalarity D)
+
+/-- The same bridge identifies the realized bounded symmetric branch with the
+rank-one ball model. -/
+theorem ballRealization_of_closureResidueScalarity
+    (G : RankOneResidueBridgeData.{u, v} P)
+    (D : ClosureResidueScalarityData.{u, v} P) :
+    G.BallRealization :=
+  G.rankOne_is_ball (G.rankOne_of_closureResidueScalarity D)
+
+end RankOneResidueBridgeData
+
+/-- Rank-one geometry forced by closure residue scalarity inside the bounded
+symmetric Bergman class.
+
+The fields deliberately separate the FPL theorem (`scalarity`) from the
+classical bounded-symmetric residue dichotomy (`bridge`).  Rank one, constant
+holomorphic sectional curvature, and ball realization are then conclusions,
+not assumptions. -/
+structure ClosureRankOneGeometryData (P : ReproductionProblem) where
+  scalarity : ClosureResidueScalarityData.{u, v} P
+  bridge : RankOneResidueBridgeData.{u, v} P
+
+/-- Constructor for the rank-one geometry conclusion from the FPL scalar
+residue theorem and the classical bounded-symmetric residue dichotomy. -/
+def closure_rank_one_geometry
+    {P : ReproductionProblem}
+    (scalarity : ClosureResidueScalarityData.{u, v} P)
+    (bridge : RankOneResidueBridgeData.{u, v} P) :
+    ClosureRankOneGeometryData.{u, v} P where
+  scalarity := scalarity
+  bridge := bridge
+
 namespace BoundaryResidueIsotropyData
 
 variable {P : ReproductionProblem}
@@ -176,6 +322,37 @@ def toScalarOnlyObstruction
     (BoundaryResidueIsotropyData.toClosureResidueScalarityData D)
 
 end BoundaryResidueIsotropyData
+
+namespace AdmissibilityForcesResidueScalarityData
+
+variable {P : ReproductionProblem}
+
+/-- Admissibility-forced frame independence derives the scalarity bridge consumed
+by the FPL theorem ladder. -/
+def toClosureResidueScalarityData
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P) :
+    ClosureResidueScalarityData.{u, v} P where
+  realized := D.realized
+  canonicalResidue := D.canonicalResidue
+  ResidueNaturality :=
+    ∀ R : BoundaryScalarObstruction.BoundaryContactResidue.{u, v} P,
+      D.ResidueFrameIndependent R
+  residueNaturality_holds :=
+    D.frameIndependent_of_admissible
+      (AdmissibilityForcesResidueScalarityData.inputState_admissibleSigma D)
+  canonicalResidue_scalar :=
+    AdmissibilityForcesResidueScalarityData.canonicalResidue_scalar D
+  boundaryResidue_scalar :=
+    AdmissibilityForcesResidueScalarityData.boundaryResidue_scalar D
+
+/-- The admissibility bridge directly supplies scalar-only obstruction. -/
+def toScalarOnlyObstruction
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P) :
+    ScalarOnlyObstruction.{u, v} P :=
+  ClosureResidueScalarityData.toScalarOnlyObstruction
+    (AdmissibilityForcesResidueScalarityData.toClosureResidueScalarityData D)
+
+end AdmissibilityForcesResidueScalarityData
 
 /-- Data-carrying version of the FPL hyperbolic Bergman class.
 
@@ -327,6 +504,18 @@ def selection_hypotheses_data_of_boundaryResidueIsotropy
     SelectionHypothesesData.{u, v} P :=
   selection_hypotheses_data_of_realizedClosureResidue
     (BoundaryResidueIsotropyData.toClosureResidueScalarityData D)
+    hnot hyperbolicData
+
+/-- Build final-selection hypotheses from the admissibility bridge that turns the
+exact closure equation into frame-independent, hence scalar, residues. -/
+def selection_hypotheses_data_of_admissibilityResidueScalarity
+    {P : ReproductionProblem}
+    (D : AdmissibilityForcesResidueScalarityData.{u, v} P)
+    (hnot : ¬ ProjectivelyClosed P)
+    (hyperbolicData : HyperbolicBergmanClassData.{u, v} P) :
+    SelectionHypothesesData.{u, v} P :=
+  selection_hypotheses_data_of_realizedClosureResidue
+    (AdmissibilityForcesResidueScalarityData.toClosureResidueScalarityData D)
     hnot hyperbolicData
 
 end NoFreeParameters

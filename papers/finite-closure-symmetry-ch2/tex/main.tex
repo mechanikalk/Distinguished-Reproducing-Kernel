@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{importedresult}[theorem]{Imported Result}
+\newtheorem{principle}[theorem]{Principle}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\CP}{\mathbf{CP}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\SigmaClosed}{\Sigma'}
+
+\title{The Geometric Origin of the \(\mathbb Z_6\) Quotient\\
+\large Forced Finite Symmetry of the Distinguished Reproducing Kernel on the Complex Hyperbolic Plane}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In standard frameworks, symmetry groups are often imported as independent
+axiomatic inputs.  In the Distinguished Reproducing Kernel framework, they are
+geometric outputs of exact closure.  This paper shows that the exact closure
+selection of the complex hyperbolic branch \((\Sigma,g_*)\cong \CH^2\)
+intrinsically encodes a specific finite symmetry structure.  We isolate two
+primitive geometric requirements of this branch: the rank-three homogeneous
+carrier \(V\cong\C^{2,1}\) forced by projective realization, and the rank-two
+positive Hermitian local frame \(E_x=L_x^\perp\cong\C^2\) forced by finite
+interior evaluation.  The carrier is not read as a compact isometry group of
+\(\CH^2\); its compact-dual finite carrier form gives the determinant-preserving
+\(SU(3)\) sector, while the local frame gives \(U(2)\).  Exact closure ties
+these sectors by a joint determinant representative
+\[
+  \Omega_K\in \det V_{\mathrm{cpt}}\otimes \det E_x .
+\]
+Because representative-level exact closure preserves \(\Omega_K\), and not only
+its projective line, the carrier and local-frame scalar phases cannot float
+independently.  This determinant phase-locking condition unites the compact
+carrier and local-frame symmetries as \(S(U(3)\times U(2))
+=\{(A,B)\in U(3)\times U(2):\det A\,\det B=1\}\), with simple-factor presentation
+\[
+  S(U(3)\times U(2))
+  \cong
+  \frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
+\]
+Consequently, the quotient structure is not an arbitrary parameter.  It is the
+native finite symmetry of the closure-forced geometry.  The same quotient
+lattice also fixes the normalized residual scalar coordinate as
+\(Q=A_1/6+Y_2/2=(A_1+3Y_2)/6\); later response or particle papers may test
+whether this quotient scalar is realized as a massless source/Green row, but
+that realization is not imported here.
+\end{abstract}
+
+\section{Logical order and imported upstream structure}
+
+The purpose of this paper is not to re-prove geometry selection.  The upstream
+Fixed Point Law paper formulates exact closure as a state-level transform
+\[
+  T_K(\Sigma)=(K,\SigmaClosed),\qquad K\subsetneq \SigmaClosed,
+\]
+whose maintained-kernel component is exact at representative level, not merely
+up to projective rescaling.  The selected realized branch is the canonically
+normalized complex hyperbolic plane
+\(\CH^2\).  We import that result and ask what finite symmetry data are forced
+once the branch has already been selected.
+
+The logical order is:
+\begin{enumerate}[label=(\roman*)]
+  \item representative-level exact DRK closure selects the \(\CH^2\) branch;
+  \item the projective realization of \(\CH^2\) forces a rank-three Hermitian
+  homogeneous carrier \(V\);
+  \item a finite interior evaluation \(x\) determines a negative line
+  \(L_x\subset V\) and a positive rank-two local frame \(E_x=L_x^\perp\);
+  \item the full compact local symmetry of \(E_x\) is \(U(2)\);
+  \item the rank-three carrier has compact-dual determinant-preserving finite
+  form \(SU(3)\);
+  \item the finite closure datum carries a joint determinant representative
+  \(\Omega_K\in\det V_{\mathrm{cpt}}\otimes\det E_x\);
+  \item representative-level exact closure preserves this representative,
+  identifying the scalar phases of the carrier and local-frame sectors and
+  giving \(S(U(3)\times U(2))\);
+  \item the \(U(2)\) and \(U(3)\) projection quotients follow from this single
+  finite closure symmetry.
+\end{enumerate}
+
+\begin{importedresult}[FPL selection of the realized branch]
+Assume the Distinguished Reproducing Kernel fixed-point law in the state-level
+form
+\[
+  T_K(\Sigma)=(K,\SigmaClosed),\qquad K\subsetneq \SigmaClosed,
+\]
+with exact representative-level closure on the maintained kernel component.
+Then the canonically normalized realized branch is
+\[
+  (\Sigma,g_*)\cong \CH^2.
+\]
+\end{importedresult}
+
+\begin{remark}[Two contexts for projective language]
+There are two separate uses of projective language in this paper.  First,
+\emph{projective realization} means that the selected branch is represented by
+negative complex lines \([Z]\in\mathbb P(V)\); this is the Hermitian incidence
+geometry that forces the rank-three carrier \(V\).  Second, \emph{projective
+freedom} means allowing representatives to drift by independent scalar
+renormalizations.  Exact FPL closure is not projectivized in this second sense:
+the closed kernel/state carries its scalar normalization as part of the datum.
+At the level of the maintained kernel representative, exact closure asserts
+\[
+  T_K(K)=K,
+  \qquad\text{not merely}\qquad
+  T_K(K)=cK\quad(c\in\C^\times).
+\]
+The second condition would be only a projective fixed point; the first is the
+representative-level fixed point used here.
+Thus \(\CH^2\) can have a projective negative-line realization while exact
+closure rejects projective scalar drift.
+\end{remark}
+
+\section{The projective realization forces a rank-three carrier}
+
+\begin{definition}[Hermitian projective model]
+Let \(V\) be a complex vector space of dimension \(3\), equipped with a
+Hermitian form \(h\) of signature \((2,1)\).  The complex hyperbolic plane is
+the domain of negative complex lines
+\[
+  \CH^2
+  =
+  \{[Z]\in \mathbb P(V):h(Z,Z)<0\}.
+\]
+Its ideal boundary is the domain of null complex lines
+\[
+  \partial\CH^2
+  =
+  \{[Z]\in \mathbb P(V):h(Z,Z)=0\}.
+\]
+\end{definition}
+
+In coordinates \(V=\C^3\) with
+\[
+  h(Z,W)=Z_1\overline W_1+Z_2\overline W_2-Z_3\overline W_3,
+\]
+the affine chart \(Z_3=1\) identifies negative lines with the unit ball
+\[
+  \mathbb B^2_\C=\{z\in\C^2:\|z\|<1\}.
+\]
+Indeed,
+\[
+  h((z_1,z_2,1),(z_1,z_2,1))
+  =
+  |z_1|^2+|z_2|^2-1,
+\]
+so negativity is exactly \(\|z\|<1\).
+
+\begin{theorem}[Homogeneous carrier theorem]
+The FPL-selected branch \(\CH^2\) canonically carries a rank-three complex
+homogeneous carrier \(V\cong\C^{2,1}\), unique up to Hermitian isomorphism, such
+that \(\CH^2\) is the negative-line domain in \(\mathbb P(V)\).
+\end{theorem}
+
+\begin{proof}
+Complex hyperbolic \(n\)-space is the projective domain of negative complex
+lines in a Hermitian vector space of signature \((n,1)\).  For \(n=2\), the
+carrier therefore has complex dimension \(n+1=3\) and signature \((2,1)\).
+The FPL selection theorem fixes the realized branch as \(\CH^2\); its standard
+projective realization consequently determines the carrier \(V\) up to
+Hermitian isomorphism.  In the affine chart above, this carrier is exactly the
+homogeneous coordinate space whose negative-line domain becomes the complex
+unit ball.
+\end{proof}
+
+\begin{remark}[What is forced here]
+The theorem forces the rank-three homogeneous carrier.  It does not say that
+\(SU(3)\) is the holomorphic isometry group of \(\CH^2\).  The holomorphic
+projective symmetry of the branch is the noncompact group \(\PU(2,1)\).  The
+compact \(SU(3)\) form enters only when one studies the compact-dual finite
+carrier sector rather than branch isometries.
+\end{remark}
+
+\section{Finite evaluation and the rank-two local frame}
+
+\begin{definition}[Evaluation line]
+A finite interior evaluation point \(x\in\CH^2\) is represented in the
+projective model by a negative complex line
+\[
+  L_x\subset V.
+\]
+\end{definition}
+
+\begin{definition}[Positive local frame]
+The positive Hermitian local frame attached to \(x\) is
+\[
+  E_x:=L_x^\perp.
+\]
+Since \(L_x\) is negative and \(V\) has signature \((2,1)\), the restriction of
+\(h\) to \(E_x\) is positive definite and \(E_x\) has complex dimension \(2\).
+\end{definition}
+
+\begin{proposition}[Carrier decomposition at a finite point]
+For every finite interior point \(x\in\CH^2\),
+\[
+  V=L_x\oplus E_x,
+  \qquad
+  L_x\cong\C,
+  \qquad
+  E_x\cong\C^2.
+\]
+Moreover
+\[
+  T_x\CH^2\cong \operatorname{Hom}(L_x,E_x),
+\]
+so after choosing a unit representative of \(L_x\), the local first-variation
+frame is identified with the positive Hermitian two-frame \(E_x\).
+\end{proposition}
+
+\begin{proof}
+Because \(L_x\) is nondegenerate and one-dimensional, \(V=L_x\oplus L_x^\perp\).
+The orthogonal complement \(E_x=L_x^\perp\) has complex dimension \(2\) and is
+positive definite because the original signature is \((2,1)\) and \(L_x\) uses
+the negative direction.  The tangent identification is the standard tangent
+description for projective negative-line domains: first variations of a line
+are linear maps from that line to its orthogonal complement.
+\end{proof}
+
+\begin{definition}[Finite local shell and link]
+The centered finite local shell is
+\[
+  S(E_x):=\{v\in E_x:h(v,v)=1\}.
+\]
+Since \(E_x\cong\C^2\), this shell is \(S^3\).  Its complex lines define the
+Hopf projection
+\[
+  S^1\longrightarrow S(E_x)\longrightarrow \mathbb P(E_x)\cong \CP^1.
+\]
+\end{definition}
+
+\section{The local compact symmetry is U(2)}
+
+\begin{definition}[Centered finite local datum]
+The centered finite local datum attached to \(x\) is
+\[
+  \mathcal D_x^{\mathrm{loc}}
+  :=
+  \bigl(x,L_x,E_x,h|_{E_x},S(E_x),\pi_x:S(E_x)\to\mathbb P(E_x)\bigr).
+\]
+It records the finite evaluation line, the positive local two-frame, the
+Hermitian form on that frame, the unit shell, and the circle-fibered link
+structure.
+\end{definition}
+
+\begin{theorem}[Local compact symmetry]
+The compact automorphism group of the centered finite local datum is
+\[
+  \Aut_{\mathrm{cpt}}(\mathcal D_x^{\mathrm{loc}})
+  \cong
+  U(E_x)
+  \cong
+  U(2).
+\]
+\end{theorem}
+
+\begin{proof}
+Any automorphism of \(\mathcal D_x^{\mathrm{loc}}\) fixes \(x\) and \(L_x\), and
+acts complex-linearly on the positive Hermitian frame \(E_x\).  Preservation of
+the Hermitian form \(h|_{E_x}\) puts this action in \(U(E_x)\).  Conversely,
+each element of \(U(E_x)\) preserves the Hermitian form, the unit shell, complex
+lines in \(E_x\), and hence the Hopf projection.  Therefore the compact
+automorphism group is \(U(E_x)\).  Since \(\dim_\C E_x=2\), this group is
+isomorphic to \(U(2)\).
+\end{proof}
+
+\begin{proposition}[Agreement with the interior stabilizer]
+For any interior point \(x\in\CH^2\),
+\[
+  \Stab_{\PU(2,1)}(x)\cong U(2),
+\]
+uniquely up to conjugacy.
+\end{proposition}
+
+\begin{proof}
+By transitivity it is enough to compute the stabilizer of the line
+\(L=\C e_3\).  A linear representative preserving \(L\) also preserves
+\(E=L^\perp\), so the stabilizer in \(U(2,1)\) has block form
+\[
+  U(2)\times U(1).
+\]
+Projectivization quotients by the common scalar center, giving
+\[
+  P(U(2)\times U(1))\cong U(2).
+\]
+Every interior stabilizer is conjugate to this one.
+\end{proof}
+
+\section{The compact-dual finite form of the rank-three carrier}
+
+The preceding sections prove two forced rank statements:
+\[
+  V\cong\C^3,
+  \qquad
+  E_x\cong\C^2.
+\]
+The first is the homogeneous carrier of the selected projective geometry.  The
+second is the finite positive local frame at an interior evaluation.  The
+branch isometry group sees the homogeneous carrier with its indefinite
+Hermitian form, hence the noncompact projective group \(\PU(2,1)\).  The finite
+compact carrier sector is not that isometry group.  It is the compact-dual
+rank-three carrier sector associated to the same complexified Hermitian carrier.
+
+\begin{definition}[Compact-dual finite carrier sector]
+Let \(V\cong\C^{2,1}\) be the homogeneous carrier of the \(\CH^2\) branch.  The
+compact-dual finite carrier sector is a rank-three complex Hermitian carrier
+\[
+  V_{\mathrm{cpt}}\cong\C^3
+\]
+with positive Hermitian form.  It records the compact finite carrier data
+associated to the same complexified carrier algebra, while the noncompact branch
+form remains \(SU(2,1)\).
+\end{definition}
+
+\begin{definition}[Carrier determinant line]
+The determinant line of the compact-dual carrier is
+\[
+  \det V_{\mathrm{cpt}}:=\bigwedge\nolimits^3 V_{\mathrm{cpt}}.
+\]
+\end{definition}
+
+\begin{proposition}[Rank-three carrier compact form]
+The determinant-preserving compact-dual finite form of the rank-three carrier is
+\[
+  SU(V_{\mathrm{cpt}})\cong SU(3).
+\]
+\end{proposition}
+
+\begin{proof}
+A rank-three finite complex carrier \(V_{\mathrm{cpt}}\) with positive
+Hermitian form has unitary symmetry \(U(V_{\mathrm{cpt}})\cong U(3)\).  The
+action on the determinant line \(\det V_{\mathrm{cpt}}\) is multiplication by
+\(\det A\).  Exact preservation of the carrier determinant representative
+therefore selects the subgroup \(\det A=1\), namely
+\[
+  SU(V_{\mathrm{cpt}})\cong SU(3).
+\]
+\end{proof}
+
+\begin{remark}[No replacement of \(\PU(2,1)\)]
+This compact form is not the isometry group of \(\CH^2\).  It is the compact
+finite form of the rank-three carrier forced by the projective realization of
+\(\CH^2\).  The same complex rank-three carrier has a noncompact branch form
+\(SU(2,1)\) and a compact-dual finite form \(SU(3)\).  Equivalently, the two
+real forms share the same complexification, but they play different roles:
+\(SU(2,1)\) preserves the causal/noncompact \(\CH^2\) branch, while \(SU(3)\)
+records the compact finite carrier sector used in the determinant quotient.
+\end{remark}
+
+\section{Determinant phase-lock and S(U(3) x U(2))}
+
+The compact carrier sector and the local frame should not be read as two
+independent automorphism groups of one pointed projective carrier
+\((V,L_x,E_x)\).  The pointed branch stabilizer is \(U(2)\), as above.  The
+finite quotient instead concerns a two-sector closure package: the compact-dual
+carrier sector and the rank-two local response frame, tied by one exact
+determinant representative.
+
+\begin{definition}[Local determinant line]
+The determinant line of the local rank-two frame is
+\[
+  \det E_x:=\bigwedge\nolimits^2 E_x.
+\]
+\end{definition}
+
+\begin{definition}[Determinant-normalized finite closure datum]
+The determinant-normalized finite closure datum at \(x\) is
+\[
+  \mathcal F_x
+  :=
+  \bigl(V_{\mathrm{cpt}},E_x,\Omega_K\bigr),
+  \qquad
+  0\ne \Omega_K\in \det V_{\mathrm{cpt}}\otimes \det E_x.
+\]
+The representative \(\Omega_K\) is part of the finite closure datum.  Thus exact
+representative-level closure preserves \(\Omega_K\) itself, not merely the
+projective line \(\C\Omega_K\).
+\end{definition}
+
+\begin{definition}[Finite determinant-preserving automorphisms]
+The compact finite automorphism group of the determinant-normalized datum is
+\[
+  \Aut_{\mathrm{fin}}(\mathcal F_x)
+  :=
+  \left\{
+    (A,B)\in U(V_{\mathrm{cpt}})\times U(E_x):
+    \bigl((\bigwedge\nolimits^3 A)\otimes(\bigwedge\nolimits^2 B)\bigr)
+    \Omega_K=\Omega_K
+  \right\}.
+\]
+\end{definition}
+
+\begin{theorem}[Determinant phase-lock]
+For \((A,B)\in U(V_{\mathrm{cpt}})\times U(E_x)\), preservation of the exact
+finite closure representative \(\Omega_K\) is equivalent to
+\[
+  \det A\,\det B=1.
+\]
+Consequently,
+\[
+  \Aut_{\mathrm{fin}}(\mathcal F_x)
+  =
+  \{(A,B)\in U(V_{\mathrm{cpt}})\times U(E_x):\det A\,\det B=1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+The action of \(A\in U(V_{\mathrm{cpt}})\) on
+\(\det V_{\mathrm{cpt}}=\bigwedge^3V_{\mathrm{cpt}}\) is multiplication by
+\(\det A\).  The action of \(B\in U(E_x)\) on
+\(\det E_x=\bigwedge^2E_x\) is multiplication by \(\det B\).  Therefore the
+action of \((A,B)\) on the joint determinant line is multiplication by
+\[
+  (\det A)(\det B).
+\]
+Since \(\Omega_K\ne0\), preserving \(\Omega_K\) itself is equivalent to
+\[
+  (\det A)(\det B)\Omega_K=\Omega_K,
+\]
+which is equivalent to \(\det A\,\det B=1\).  This is the determinant
+phase-lock.
+\end{proof}
+
+\begin{definition}[Compact finite closure symmetry]
+The compact finite closure symmetry at \(x\) is
+\[
+  G_{\mathrm{fin}}(x)
+  :=
+  \Aut_{\mathrm{fin}}(\mathcal F_x).
+\]
+\end{definition}
+
+\begin{theorem}[Intrinsic compact finite closure symmetry]
+The compact finite symmetry of the determinant-normalized carrier/frame closure
+package is
+\[
+  G_{\mathrm{fin}}(x)\cong S(U(3)\times U(2)).
+\]
+\end{theorem}
+
+\begin{proof}
+The compact-dual carrier sector has
+\[
+  U(V_{\mathrm{cpt}})\cong U(3),
+\]
+and the positive local frame has
+\[
+  U(E_x)\cong U(2).
+\]
+By the determinant phase-lock theorem, the exact finite closure representative
+\(\Omega_K\) restricts the product to the subgroup satisfying
+\[
+  \det A\,\det B=1.
+\]
+This subgroup is precisely \(S(U(3)\times U(2))\).
+\end{proof}
+
+\begin{theorem}[Simple-factor presentation]
+There is an isomorphism
+\[
+  S(U(3)\times U(2))
+  \cong
+  \frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  \Phi:SU(3)\times SU(2)\times U(1)\longrightarrow S(U(3)\times U(2))
+\]
+by
+\[
+  \Phi(A,B,\zeta)=(\zeta^2A,\zeta^{-3}B).
+\]
+The determinant constraint is automatic:
+\[
+  \det(\zeta^2A)\det(\zeta^{-3}B)
+  =
+  \zeta^6\zeta^{-6}\det A\det B
+  =
+  1.
+\]
+The map is surjective.  Given \((U,V)\in S(U(3)\times U(2))\), choose
+\(\zeta\in U(1)\) with \(\zeta^6=\det U\).  Then
+\[
+  A=\zeta^{-2}U\in SU(3),
+  \qquad
+  B=\zeta^3V\in SU(2),
+\]
+and \(\Phi(A,B,\zeta)=(U,V)\).
+
+The kernel consists of triples satisfying
+\[
+  \zeta^2A=I_3,
+  \qquad
+  \zeta^{-3}B=I_2.
+\]
+Thus \(A=\zeta^{-2}I_3\) and \(B=\zeta^3I_2\).  The conditions
+\(A\in SU(3)\) and \(B\in SU(2)\) are equivalent to \(\zeta^6=1\).  Hence the
+kernel is the cyclic group \(\mathbb Z_6\), embedded by
+\[
+  \zeta\longmapsto (\zeta^{-2}I_3,\zeta^3I_2,\zeta),
+  \qquad
+  \zeta^6=1.
+\]
+The first isomorphism theorem gives the result.
+\end{proof}
+
+\begin{definition}[Quotient scalar coordinates]
+In the simple-factor presentation, let \(A_1\) denote the integer coordinate
+of the shared determinant phase on the \(\mathbb Z_6\) quotient lattice.  After
+a rank-two local frame has been selected, let \(Y_2\) denote the integer
+coordinate of the selected local-frame Cartan parity on its \(\mathbb Z_2\)
+lattice.  Both are quotient coordinates of the same finite closure datum, not
+independently imported scalar fields.
+\end{definition}
+
+\begin{theorem}[Residual scalar normalization]
+The primitive residual scalar coordinate compatible with the shared
+determinant quotient is
+\[
+  Q=\frac{A_1}{6}+\frac{Y_2}{2}
+  =
+  \frac{A_1+3Y_2}{6}.
+\]
+\end{theorem}
+
+\begin{proof}
+The simple-factor presentation identifies the joint determinant phase only
+modulo the kernel \(\zeta^6=1\).  Therefore the shared determinant coordinate
+has primitive quotient unit \(1/6\).  The selected rank-two local-frame Cartan
+parity has primitive quotient unit \(1/2\).  To compare the two coordinates on
+the common determinant quotient lattice, the \(\mathbb Z_2\) coordinate is
+embedded into the \(\mathbb Z_6\) lattice by multiplication by \(3\).  The
+resulting primitive residual scalar coordinate is therefore
+\[
+  \frac{A_1}{6}+\frac{Y_2}{2}
+  =
+  \frac{A_1+3Y_2}{6}.
+\]
+This is a quotient normalization statement.  It does not assert a downstream
+field interpretation or a response equation.
+\end{proof}
+
+\begin{corollary}[First quotient weights]
+Let \(t\) denote the carrier triality representative and let \(w\) denote the
+lowest local-frame texture representative.  The determinant quotient gives
+\[
+  Y_6\equiv -2t+3w \pmod 6,
+  \qquad
+  Q_{\mathrm{DRK}}=\frac{Y_6+3k}{6},
+\]
+where \(k=\pm1\) is the selected local-frame orientation.  For the carrier
+singlet \(t=0,w=1\),
+\[
+  k=+1\Longrightarrow Q_{\mathrm{DRK}}=0,
+  \qquad
+  k=-1\Longrightarrow Q_{\mathrm{DRK}}=-1.
+\]
+For the fundamental carrier texture \(t=1,w=1\),
+\[
+  k=+1\Longrightarrow Q_{\mathrm{DRK}}=\frac23,
+  \qquad
+  k=-1\Longrightarrow Q_{\mathrm{DRK}}=-\frac13.
+\]
+\end{corollary}
+
+\begin{proof}
+Substitution gives \(Y_6\equiv -2(0)+3(1)=3\) for the carrier singlet.  In the
+\(\mathbb Z_6\) representative convention used for the local-frame branch this
+same class is written as \(Y_6=-3\).  Hence
+\[
+  \frac{-3+3(1)}6=0,
+  \qquad
+  \frac{-3+3(-1)}6=-1.
+\]
+For the fundamental carrier texture, \(Y_6\equiv -2(1)+3(1)=1\), and therefore
+\[
+  \frac{1+3(1)}6=\frac23,
+  \qquad
+  \frac{1+3(-1)}6=-\frac13.
+\]
+These are quotient residual-scalar weights only.  They are not particle masses,
+interaction strengths, or imported electromagnetic charges.
+\end{proof}
+
+\section{Natural projections}
+
+The intrinsic group \(S(U(3)\times U(2))\) has two natural finite projections.
+The rank-two local projection recovers the compact local stabilizer package
+\[
+  U(2)\cong\frac{SU(2)\times U(1)}{\mathbb Z_2}.
+\]
+The rank-three carrier projection recovers the compact carrier package
+\[
+  U(3)\cong\frac{SU(3)\times U(1)}{\mathbb Z_3}.
+\]
+The determinant constraint means these two projections do not carry independent
+\(U(1)\) phases.  They are coupled shadows of one finite closure datum.
+These projection quotients are internal consequences of the closure symmetry
+itself.  They are not separately imported symmetry packages.
+
+\section{Discussion: closure-response sectors}
+
+The result is not a list of separately imported fields or gauge groups.  It is
+a single intrinsic closure structure forced by the selected branch:
+\[
+  \CH^2
+  \quad\Longrightarrow\quad
+  V_{\mathrm{cpt}}\cong\C^3,\quad E_x\cong\C^2,\quad
+  \Omega_K\in\det V_{\mathrm{cpt}}\otimes\det E_x,\quad
+  G_{\mathrm{fin}}(x)\cong S(U(3)\times U(2)).
+\]
+The generalized-forces viewpoint then reads local physics through admissible
+closure-response sectors, not through primitive fields.  In that language, the
+finite symmetry constrains the response conditions in six ways.
+
+\begin{enumerate}[label=(\arabic*)]
+  \item The \(SU(3)\) factor comes from the determinant-preserving compact-dual
+  finite form of the forced rank-three homogeneous carrier \(V\).
+  \item The \(SU(2)\) factor comes from the compact finite symmetry of the
+  forced rank-two Hermitian local frame \(E_x\).
+  \item The \(U(1)\) factor comes from the joint determinant phase left after
+  representative-level exact closure preserves
+  \(\Omega_K\in\det V_{\mathrm{cpt}}\otimes\det E_x\).
+  \item The \(\mathbb Z_6\) quotient records the compatibility of the centers of
+  \(SU(3)\), \(SU(2)\), and the shared \(U(1)\) phase.
+  \item The residual scalar coordinate \(Q=A_1/6+Y_2/2\) is the normalized
+  scalar coordinate on the same quotient lattice; whether it is realized as a
+  photon-like response row is a later closure-response question.
+  \item Gauge and field descriptions, when used, are downstream coordinate
+  languages for representing these closure-response sectors.  They are not the
+  primitive objects.
+\end{enumerate}
+
+Thus electroweak-like and electrostrong-like decompositions, if read from this
+structure, are not inputs to the argument and are not obtained by first
+postulating fields.  They are projection decompositions of the rank-two and
+rank-three closure-response sectors of one closed carrier/frame datum.  Particle
+language, if introduced later, should name stable or localized response modes of
+these sectors rather than replace the closure conditions by a primitive field
+ontology.
+
+\section{Conclusion}
+
+The FPL-selected branch \(\CH^2\) has a canonical Hermitian projective
+realization.  That realization forces a rank-three homogeneous carrier
+\(V\cong\C^{2,1}\).  A finite interior evaluation selects a negative line
+\(L_x\) and a positive rank-two local frame \(E_x=L_x^\perp\), producing the
+local compact symmetry \(U(2)\).  The rank-three carrier also has a compact-dual
+determinant-preserving finite carrier sector \(SU(3)\).  These two statements
+are not claims about the same automorphism group: the first is the pointed
+local stabilizer, while the second is the compact-dual carrier sector.  Exact
+representative-level closure ties them by preserving the joint determinant
+representative
+\[
+  \Omega_K\in\det V_{\mathrm{cpt}}\otimes\det E_x .
+\]
+Therefore the carrier and local-frame phases obey \(\det A\,\det B=1\), and
+the intrinsic compact finite closure symmetry is
+\[
+  S(U(3)\times U(2))
+  \cong
+  \frac{SU(3)\times SU(2)\times U(1)}{\mathbb Z_6}.
+\]
+The same quotient lattice fixes the residual scalar normalization
+\[
+  Q=\frac{A_1}{6}+\frac{Y_2}{2}.
+\]
+It is the finite carrier/frame symmetry native to the \(\CH^2\) branch selected
+by the Distinguished Reproducing Kernel fixed-point law, with response-field
+readings left to downstream closure-response analysis.
+
+\begin{thebibliography}{9}
+
+\bibitem{drk}
+Karl J. Kreder III,
+\textit{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{fpl}
+Karl J. Kreder III,
+\textit{No Free Parameters --- The Fixed Point Law: The Distinguished
+Reproducing Kernel and the Unique Selection of \(\CH^2\)},
+preprint, 2026.
+
+\bibitem{goldman}
+W. M. Goldman,
+\textit{Complex Hyperbolic Geometry},
+Oxford Mathematical Monographs, Oxford University Press, 1999.
+
+\bibitem{parker-nchg}
+J. R. Parker,
+\textit{Notes on Complex Hyperbolic Geometry},
+course notes.
+
+\end{thebibliography}
+
+\end{document}

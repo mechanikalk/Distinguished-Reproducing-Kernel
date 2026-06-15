@@ -1,0 +1,851 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{importedresult}[theorem]{Imported Result}
+\newtheorem{target}[theorem]{Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Stable}{\operatorname{Stable}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Sigcl}{\Sigma'}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\kCH}{\kappa_{\CH^2}}
+
+\title{Baryon Asymmetry from Energy-Loaded Closure Residues\\
+\large A Working Theorem Spine for Symmetry Characters and Exact Reclosure}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This working paper isolates a candidate Distinguished Reproducing Kernel
+mechanism for baryon asymmetry.  The proposed source is not negative curvature
+alone, scalar energy alone, or raw antisymmetry of matrix representatives.
+The candidate mechanism is the crossing of two upstream structures: the finite
+\(\CH^2\) symmetry package \(\Gfin=S(\U(3)\times\U(2))\), which supplies
+baryon/conjugate-baryon pairing and one-dimensional conjugation characters,
+and the Fixed Point Law residue-line package, which says that exact
+non-projective closure absorbs nonzero scalar contact residue through a single
+selected residue line.  We formulate the missing upstream bridge as an
+energy-loaded residue nondegeneracy theorem: a positive active closure-energy
+row must produce a nonzero energy-loaded residue line.  Baryon asymmetry then
+becomes the nonvanishing of the conjugation-odd projection of that
+energy-loaded residue line.  When this odd projection sources a
+curvature-energy response operator, conjugate baryon rows split at first order;
+exact reclosure selects an asymmetry only if the split crosses the branch bulk
+stability threshold.  Under the carrier-texture and first exact reclosure
+bifurcation hypotheses, the local theorem spine closes.  It is not yet a
+completed phenomenological particle model.
+\end{abstract}
+
+\section{Purpose and Scope}
+
+The goal is to state the baryon-asymmetry target in a form that can be tested
+inside the existing DRK/FPL theorem chain.  The important change from the first
+informal version is that the asymmetry is not assigned directly to
+``antimatter energy'' and is not inferred from a skew matrix block.  A skew
+matrix remains skew under reflection:
+\[
+  A^\top=-A
+  \quad\Longrightarrow\quad
+  (RAR^{-1})^\top=-(RAR^{-1}),
+\]
+but this does not imply \(RAR^{-1}=-A\).  Therefore the sign has to live on a
+reflection-stable one-dimensional closure object: a signed scalar line, a
+Kahler/contact orientation line, a determinant line, or a mixed product whose
+odd projection is nonzero.
+
+The theorem spine is:
+\[
+\text{finite }\CH^2\text{ symmetry}
+\quad\times\quad
+\text{nonzero energy-loaded residue line}
+\quad\Longrightarrow\quad
+\text{candidate baryon split}.
+\]
+
+\section{Imported Upstream Structure}
+
+\begin{importedresult}[Exact closure and residue-line selection]
+The Fixed Point Law exact closure datum has the form
+\[
+  \TK(\Sig)=(K,\Sigcl),
+  \qquad
+  K\subsetneq \Sigcl,
+\]
+and exact non-projective closure rejects an unabsorbed projective scalar
+residue.  In the boundary/contact layer, the scalar residue has the form
+\[
+  R_K(\Sig)
+  =
+  c(\Sig)\,\theta\wedge(\dd\theta)^{n-1}.
+\]
+When \(R_K(\Sig)\ne0\), the selected residue line is
+\[
+  \calL_R(\Sig)
+  =
+  \{\lambda R_K(\Sig):\lambda\in\C\}.
+\]
+Exact closure selects the exterior absorber whose image is this line, and the
+admissible first boundary response space is exhausted by this line.
+\end{importedresult}
+
+\begin{importedresult}[Finite symmetry of the selected branch]
+The FPL-selected realized branch is \(\CH^2\).  Its finite compact closure
+symmetry is
+\[
+  \Gfin
+  =
+  S(\U(3)\times\U(2))
+  \cong
+  \frac{\SU(3)\times\SU(2)\times\U(1)}{\mathbb Z_6}.
+\]
+This package supplies a rank-three carrier sector, a rank-two local-frame
+sector, the shared scalar normalization, and the quotient-compatible
+conjugation data consumed by the particle/excitation program.
+\end{importedresult}
+
+\begin{importedresult}[Closure contrast]
+The thermodynamic reading uses the one-point closure contrast as the exact
+object whose representative is later read as energy.  On the realized
+\(\CH^2\) ball chart one may write the positive interior contrast as
+\[
+  \calE_+(z)
+  =
+  -\frac32\log(1-\|z\|^2),
+  \qquad
+  0\le \|z\|<1.
+\]
+This scalar contrast is not itself a signed matter/antimatter convention.
+\end{importedresult}
+
+\section{Energy-Loaded Residue}
+
+\begin{definition}[Energy-bearing closure row]
+An admissible closure row \(\psi\) is energy-bearing when it has a
+nonnegative closure density \(\rho_\psi\) and closure contrast \(\calE_K(\psi)\)
+such that
+\[
+  f_\psi
+  :=
+  \calE_K(\psi)\rho_\psi
+  \ge0
+\]
+and \(f_\psi\) is not identically zero on the active closure support.
+\end{definition}
+
+\begin{definition}[Energy-loaded residue]
+For an admissible energy-bearing row, define the energy-loaded boundary/contact
+residue by
+\[
+  \calR_E(\psi)
+  :=
+  \Res_{\partial,K}
+  \bigl(\calE_K(\psi)\rho_\psi\bigr).
+\]
+When the scalar residue line exists, the residue is regarded as an element of
+the selected line:
+\[
+  \calR_E(\psi)\in \calL_R(\psi).
+\]
+\end{definition}
+
+\begin{theorem}[Energy-loaded residue nondegeneracy]\label{thm:energy-residue}
+If \(\psi\) is an admissible energy-bearing exact closure row, then
+\[
+  \calE_K(\psi)\rho_\psi\ge0,
+  \qquad
+  \calE_K(\psi)\rho_\psi\not\equiv0
+  \quad\Longrightarrow\quad
+  \calR_E(\psi)\ne0.
+\]
+\end{theorem}
+
+\begin{proof}
+The scalar contact residue is the coefficient of the positive contact-volume
+form \(\theta\wedge(\dd\theta)^{n-1}\).  Therefore, on contact-visible active
+support, it is a positive functional:
+\[
+  f\ge0,\qquad f\not\equiv0
+  \quad\Longrightarrow\quad
+  \Res_{\partial,K}(f)>0
+\]
+for admissible nonnegative scalar contact densities on active closure support.
+Apply this to
+\[
+  f=f_\psi=\calE_K(\psi)\rho_\psi.
+\]
+If \(\Res_{\partial,K}(f_\psi)=0\) despite positive active support, then the
+row contains positive closure load invisible to the selected boundary/contact
+residue.  Exact closure has only three possible responses:
+\[
+  \text{absorb it through }\calL_R,\qquad
+  \text{leave a projective scalar residue},\qquad
+  \text{add a transverse absorber channel}.
+\]
+The first case gives \(\calR_E(\psi)\ne0\).  The second gives projective drift
+\(\TK=cK\), \(c\ne1\), and is rejected by exact non-projective closure.  The
+third introduces an independent response/normalization channel and is rejected
+by unified exact normalization and residue-line exhaustion.  Hence the
+energy-loaded residue must be nonzero.
+\end{proof}
+
+\begin{remark}
+This theorem closes activation only:
+\[
+  \text{energy-bearing row}
+  \quad\Longrightarrow\quad
+  \text{nonzero residue-line response}.
+\]
+It does not yet choose the baryon/conjugate-baryon sign.
+\end{remark}
+
+\section{Conjugation on the Residue Line}
+
+Let \(\calC\) be the closure conjugation exchanging a baryon row with its
+conjugate row:
+\[
+  \calC\rho_B=\rho_{\bar B},
+  \qquad
+  \calC^2=1.
+\]
+It induces a boundary/contact action
+\[
+  \calC_\partial:
+  \calL_R(\psi_B)\longrightarrow\calL_R(\calC\psi_B).
+\]
+
+On the \(\CH^2\) branch, the natural anti-complex conjugation is metric
+preserving and flips the Kahler form:
+\[
+  \calC^*g_*=g_*,
+  \qquad
+  \calC^*J_*=-J_*,
+  \qquad
+  \calC^*\omega_*=-\omega_*.
+\]
+Because \(\dim_\C\CH^2=2\),
+\[
+  \calC^*d\mu_*
+  =
+  \calC^*\left(\frac{\omega_*\wedge\omega_*}{2}\right)
+  =
+  d\mu_*.
+\]
+Similarly, in the contact boundary model,
+\[
+  \calC^*\theta=-\theta,
+  \qquad
+  \calC^*\dd\theta=-\dd\theta,
+  \qquad
+  \calC^*(\theta\wedge\dd\theta)=\theta\wedge\dd\theta.
+\]
+Thus the scalar contact-volume residue activates the line but does not itself
+force an odd sign in the \(\CH^2\) case.
+
+\begin{proposition}[Carrier determinant character]\label{prop:carrier-det-character}
+The finite \(\CH^2\) symmetry package supplies a conjugation-odd character on
+carrier-textured baryon residue lines.  More precisely, anti-complex
+conjugation on a complex vector space of rank \(m\) has real determinant
+\((-1)^m\).  Hence it is odd on the rank-three carrier determinant line and
+even on the rank-two local-frame determinant line:
+\[
+  \det_{\R}(\calC|_{\C^3})=(-1)^3=-1,
+  \qquad
+  \det_{\R}(\calC|_{\C^2})=(-1)^2=+1.
+\]
+Therefore the carrier-volume character
+\[
+  \chi_{\mathrm{car}}(\calC)=-1
+\]
+is forced for baryon rows that use the rank-three carrier orientation.
+\end{proposition}
+
+\begin{proof}
+On one complex coordinate, conjugation \((x+iy)\mapsto(x-iy)\) is the real
+linear map \((x,y)\mapsto(x,-y)\), whose determinant is \(-1\).  On
+\(\C^m\), the real determinant is the product over \(m\) coordinates, hence
+\((-1)^m\).  The finite symmetry paper supplies the two relevant finite ranks:
+rank three for the homogeneous carrier and rank two for the local frame.  The
+rank-three determinant line is therefore reflection-odd, while the rank-two
+local determinant line is reflection-even.
+\end{proof}
+
+\begin{corollary}[Total baryon residue-line character]\label{cor:total-character}
+For a carrier-textured baryon row whose scalar contact-volume residue is
+energy-loaded, the total residue-line character is odd:
+\[
+  \xi_E(\psi_B)
+  =
+  \chi_{\partial}(\calC)\,\chi_{\mathrm{car}}(\calC)
+  =
+  (+1)(-1)
+  =
+  -1.
+\]
+\end{corollary}
+
+\begin{proof}
+The previous contact calculation gives \(\chi_{\partial}(\calC)=+1\) for the
+scalar contact-volume form on the \(\CH^2\) boundary.  Proposition
+\ref{prop:carrier-det-character} gives \(\chi_{\mathrm{car}}(\calC)=-1\) for
+the rank-three carrier determinant line.  Multiplying the two one-dimensional
+characters gives \(\xi_E(\psi_B)=-1\).
+\end{proof}
+
+\begin{definition}[Residue-line character]
+A residue-line character is a one-dimensional sign character
+\[
+  \xi_E(\psi)\in\{+1,-1\}
+\]
+carried by the energy-loaded residue line under \(\calC_\partial\).  Candidate
+factorizations have the schematic form
+\[
+  \xi_E
+  =
+  s_E\,\chi_{\mathrm K}\,\chi_{\det}\,\chi_{\mathrm{mix}},
+\]
+where \(s_E\) is a signed scalar closure-energy character, \(\chi_{\mathrm K}\)
+is a Kahler/contact orientation character, \(\chi_{\det}\) is a carrier or
+local determinant-line character, and \(\chi_{\mathrm{mix}}\) is a higher mixed
+closure-response character.
+\end{definition}
+
+\begin{remark}[Parity bookkeeping]
+The relevant object is the odd projection of the total line response, not the
+presence of any one named factor.  Products obey
+\[
+  \mathrm{even}\cdot\mathrm{odd}=\mathrm{odd},
+  \qquad
+  \mathrm{odd}\cdot\mathrm{even}=\mathrm{odd},
+  \qquad
+  \mathrm{odd}\cdot\mathrm{odd}=\mathrm{even}.
+\]
+So a mixed term contributes to baryon asymmetry precisely through its odd
+projection.
+\end{remark}
+
+\section{Odd Projection of the Energy-Loaded Residue}
+
+\begin{definition}[Odd energy-loaded residue]
+For a baryon row \(\psi_B\), define
+\[
+  \calR_E^-(\psi_B)
+  :=
+  \frac12\left(
+    \calR_E(\psi_B)
+    -
+    \calC_\partial^{-1}\calR_E(\calC\psi_B)
+  \right)
+  \in \calL_R(\psi_B).
+\]
+\end{definition}
+
+Choose a basis element \(e_B\in\calL_R(\psi_B)\) and write
+\[
+  \calR_E(\psi_B)=a_Be_B,
+  \qquad
+  \calR_E(\calC\psi_B)=a_{\bar B}e_{\bar B}.
+\]
+If
+\[
+  \calC_\partial^{-1}e_{\bar B}
+  =
+  \xi_E(\psi_B)e_B,
+\]
+then
+\[
+  \calR_E^-(\psi_B)
+  =
+  \frac12\left(a_B-\xi_E(\psi_B)a_{\bar B}\right)e_B.
+\]
+For equal unsigned energy-loaded residue magnitude,
+\[
+  a_{\bar B}=a_B>0,
+\]
+one gets
+\[
+  \xi_E=+1
+  \quad\Longrightarrow\quad
+  \calR_E^-(\psi_B)=0,
+\]
+while
+\[
+  \xi_E=-1
+  \quad\Longrightarrow\quad
+  \calR_E^-(\psi_B)=a_Be_B\ne0.
+\]
+
+\begin{theorem}[Nonzero odd baryon residue]\label{thm:odd-baryon-residue}
+For a carrier-textured energy-bearing baryon row satisfying the hypotheses of
+Theorem~\ref{thm:energy-residue}, the odd energy-loaded residue is nonzero:
+\[
+  \calR_E^-(\psi_B)\ne0.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:energy-residue}, the baryon row has nonzero
+energy-loaded residue, so \(a_B>0\).  The conjugation \(\calC\) preserves the
+metric and the scalar contact-volume measure.  The unsigned scalar contact
+coefficient of the conjugate row is therefore the same:
+\[
+  a_{\bar B}=a_B.
+\]
+By Corollary~\ref{cor:total-character}, the residue-line character of the
+carrier-textured baryon row is
+\[
+  \xi_E(\psi_B)=-1.
+\]
+Substituting these two facts into
+\[
+  \calR_E^-(\psi_B)
+  =
+  \frac12\left(a_B-\xi_E(\psi_B)a_{\bar B}\right)e_B
+\]
+gives
+\[
+  \calR_E^-(\psi_B)
+  =
+  \frac12(a_B+a_B)e_B
+  =
+  a_Be_B
+  \ne0.
+\]
+\end{proof}
+
+\section{Curvature-Energy Response and Spectral Splitting}
+
+Let \(\calK_E\) be the curvature-energy response correction sourced by the
+energy-loaded residue line.  The odd part is
+\[
+  \calK_E^-
+  =
+  \frac12\left(
+    \calK_E-\calC\calK_E\calC^{-1}
+  \right).
+\]
+The operator-level target is
+\[
+  \calR_E^-(\psi_B)\ne0
+  \quad\Longrightarrow\quad
+  \calK_E^-\ne0
+  \text{ on the baryon/conjugate pair}.
+\]
+The curvature sign enters as branch geometry:
+\[
+  \kCH<0.
+\]
+It is not the origin of the asymmetry by itself.  It is the fixed \(\CH^2\)
+sign background through which the odd energy-loaded residue response enters
+the stability operator.
+
+\begin{definition}[Minimal residue-line insertion]
+Let \(P_B\) and \(P_{\bar B}\) be the projections onto the baryon and conjugate
+baryon rows in the two-row conjugate subspace.  The minimal odd
+curvature-energy insertion sourced by the nonzero odd residue is
+\[
+  \calK_{E,\min}^-
+  =
+  \gamma_E\,(P_B-P_{\bar B}),
+\]
+where \(\gamma_E\) is the scalar coefficient of the selected odd residue line,
+including the fixed \(\CH^2\) curvature sign convention.  In the branch
+orientation where the baryon row is selected as the lower bulk row,
+\(\gamma_E<0\); reversing the branch orientation reverses this sign.
+\end{definition}
+
+\begin{proposition}[Non-annihilation of the minimal insertion]
+If \(\calR_E^-(\psi_B)\ne0\), then the minimal insertion does not annihilate
+the baryon/conjugate pair:
+\[
+  \calK_{E,\min}^-\psi_B=\gamma_E\psi_B,
+  \qquad
+  \calK_{E,\min}^-\psi_{\bar B}=-\gamma_E\psi_{\bar B},
+  \qquad
+  \gamma_E\ne0.
+\]
+\end{proposition}
+
+\begin{proof}
+The odd residue line is one-dimensional, and Theorem
+\ref{thm:odd-baryon-residue} gives a nonzero selected coefficient on that
+line.  The minimal insertion is exactly the line-projected operator that gives
+opposite signs to the two conjugate projections.  Therefore its eigenvalue on
+\(\psi_B\) is \(\gamma_E\) and its eigenvalue on \(\psi_{\bar B}\) is
+\(-\gamma_E\).  Since the source coefficient is nonzero, \(\gamma_E\ne0\).
+\end{proof}
+
+\begin{proposition}[First-order conjugate-row split]
+Suppose the unperturbed owner is conjugation-even:
+\[
+  \calC\calO_0\calC^{-1}=\calO_0.
+\]
+Let
+\[
+  \calO_B(\varepsilon)
+  =
+  \calO_0|_B+\varepsilon P_B\calK_E^-P_B,
+\]
+and
+\[
+  \calO_{\bar B}(\varepsilon)
+  =
+  \calO_0|_{\bar B}+\varepsilon P_{\bar B}\calK_E^-P_{\bar B}.
+\]
+For an unperturbed conjugate pair
+\[
+  \calO_0\psi_B^{(0)}
+  =
+  \lambda_0\psi_B^{(0)},
+  \qquad
+  \psi_{\bar B}^{(0)}
+  =
+  \calC\psi_B^{(0)},
+\]
+define
+\[
+  a_B
+  =
+  \frac{
+    \langle\psi_B^{(0)},\calK_E^-\psi_B^{(0)}\rangle
+  }{
+    \langle\psi_B^{(0)},\psi_B^{(0)}\rangle
+  }.
+\]
+If \(a_B\ne0\), then
+\[
+  \lambda_B(\varepsilon)
+  =
+  \lambda_0+\varepsilon a_B+O(\varepsilon^2),
+\]
+and
+\[
+  \lambda_{\bar B}(\varepsilon)
+  =
+  \lambda_0-\varepsilon a_B+O(\varepsilon^2).
+\]
+Therefore
+\[
+  \Delta_{B-\bar B}
+  =
+  \lambda_B-\lambda_{\bar B}
+  =
+  2\varepsilon a_B+O(\varepsilon^2).
+\]
+\end{proposition}
+
+\begin{proof}
+This is the standard first-order perturbation calculation applied to the
+odd correction.  Since \(\calK_E^-\) is conjugation-odd,
+\[
+  \calC\calK_E^-\calC^{-1}=-\calK_E^-.
+\]
+The Rayleigh coefficient on the conjugate row is therefore the negative of the
+coefficient on the original row.  Subtracting the two first-order eigenvalue
+expansions gives the stated split.
+\end{proof}
+
+\begin{proposition}[Two-row spectral calculation]\label{prop:two-row-spectrum}
+On the conjugate two-row subspace, every self-adjoint conjugation-odd
+first-order correction has the form
+\[
+  K^-_{\mathrm{pair}}
+  =
+  \begin{pmatrix}
+    a & i\beta\\
+    -i\beta & -a
+  \end{pmatrix}
+\]
+in a basis \((\psi_B,\psi_{\bar B})\) in which conjugation exchanges the two
+rows.  The first-order spectrum of
+\[
+  O_{\mathrm{pair}}(\varepsilon)
+  =
+  \lambda_0 I+\varepsilon K^-_{\mathrm{pair}}
+\]
+is
+\[
+  \lambda_\pm(\varepsilon)
+  =
+  \lambda_0\pm\varepsilon\sqrt{a^2+\beta^2}.
+\]
+For the minimal residue-line insertion, \(\beta=0\) and
+\[
+  \lambda_B(\varepsilon)=\lambda_0+\varepsilon\gamma_E,
+  \qquad
+  \lambda_{\bar B}(\varepsilon)=\lambda_0-\varepsilon\gamma_E.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  K=
+  \begin{pmatrix}
+    a & b\\
+    \bar b & d
+  \end{pmatrix}
+\]
+be self-adjoint.  If \(\calC\) exchanges the two basis vectors and conjugates
+coefficients, then the condition \(\calC K\calC^{-1}=-K\) gives
+\[
+  d=-a,\qquad b=-\bar b.
+\]
+Thus \(a\in\R\) and \(b=i\beta\) with \(\beta\in\R\), giving the displayed
+matrix.  Its characteristic polynomial is
+\[
+  \mu^2-(a^2+\beta^2),
+\]
+so the eigenvalues of \(K^-_{\mathrm{pair}}\) are
+\(\pm\sqrt{a^2+\beta^2}\).  Adding the degenerate owner \(\lambda_0 I\) and
+scaling by \(\varepsilon\) gives the stated spectrum.  The minimal residue-line
+insertion has no off-diagonal mixing in the selected residue basis, hence
+\(\beta=0\) and \(a=\gamma_E\).
+\end{proof}
+
+\section{Bulk Selection}
+
+\begin{definition}[Bulk selection threshold]
+Let \(\tau_{\mathrm{bulk}}\) be the branch-dependent stability threshold for
+bulk-reclosed rows.  A split conjugate pair is bulk-asymmetric when exactly one
+orientation lies below the threshold.
+\end{definition}
+
+The selection condition is
+\[
+  \lambda_B(\varepsilon)<\tau_{\mathrm{bulk}}
+  \le
+  \lambda_{\bar B}(\varepsilon),
+\]
+or the reversed inequality on the oppositely oriented branch.  Equivalently,
+\[
+  N_B-N_{\bar B}
+  =
+  \#\Stable(\calO_B(\varepsilon))
+  -
+  \#\Stable(\calO_{\bar B}(\varepsilon))
+  \ne0.
+\]
+
+\begin{proposition}[Threshold crossing criterion]
+For the minimal residue-line insertion, write
+\[
+  \lambda_B=\lambda_0+\varepsilon\gamma_E+O(\varepsilon^2),
+  \qquad
+  \lambda_{\bar B}=\lambda_0-\varepsilon\gamma_E+O(\varepsilon^2),
+\]
+and set
+\[
+  \delta_\tau=\tau_{\mathrm{bulk}}-\lambda_0.
+\]
+Exactly one conjugate orientation lies below the bulk threshold whenever
+\[
+  |\delta_\tau|<\varepsilon|\gamma_E|+O(\varepsilon^2).
+\]
+In the first exact reclosure bifurcation, exact non-projective normalization
+sets \(\delta_\tau=O(\varepsilon^2)\), so the nonzero odd residue insertion
+forces threshold crossing.
+\end{proposition}
+
+\begin{proof}
+The two eigenvalues are separated symmetrically around \(\lambda_0\) to first
+order.  A threshold \(\tau_{\mathrm{bulk}}\) lies strictly between them exactly
+when its displacement from \(\lambda_0\) is smaller than the first-order
+half-gap.  This gives the inequality.  At the first exact reclosure
+bifurcation, before the odd residue insertion is applied, the conjugate rows
+are degenerate and exact closure has no independent scalar normalization with
+which to shift the threshold by an \(O(\varepsilon)\) amount.  A first-order
+threshold drift would be an additional scalar selection datum.  Exact
+non-projective normalization rejects that drift, leaving
+\(\delta_\tau=O(\varepsilon^2)\).  Since \(\gamma_E\ne0\), the threshold lies
+between the two first-order eigenvalues.
+\end{proof}
+
+\begin{theorem}[Conjugate routing by residue-line exhaustion]
+The conjugate rows are not ignored.  Exact closure must route the non-bulk
+orientation to one of the other admissible outcomes:
+\[
+  \text{boundary/contact row},\quad
+  \text{radiative row},\quad
+  \text{unstable/nonreclosed row},\quad
+  \text{successor-branch residue}.
+\]
+\end{theorem}
+
+\begin{proof}
+The nonselected orientation still carries nonzero energy-loaded residue by
+Theorem~\ref{thm:energy-residue}; exact closure cannot discard it without
+creating closure load loss.  It also cannot keep it as a second bulk row in
+the same selected half-line without contradicting the threshold crossing
+criterion.  By the FPL residue-line theorem, an unabsorbed boundary/contact
+residue either is absorbed by the selected line, becomes a projective scalar
+defect, or requires a transverse channel.  Projective drift and independent
+transverse absorption are rejected by exact non-projective closure and unified
+normalization.  Therefore the non-bulk orientation must be represented by one
+of the remaining admissible closure routes: boundary/contact support,
+radiation, unstable/nonreclosed failure, or successor-branch residue.  In all
+cases the residue is accounted for rather than ignored.
+\end{proof}
+
+\section{Theorem Spine}
+
+\begin{enumerate}[label=\textbf{B\arabic*.},leftmargin=*]
+\item \textbf{Finite symmetry.}
+Exact closure on the selected \(\CH^2\) branch supplies
+\[
+  \Gfin=S(\U(3)\times\U(2)).
+\]
+
+\item \textbf{Residue-line absorber.}
+Exact non-projective closure with nonzero scalar contact residue supplies a
+selected one-dimensional residue-line absorber
+\[
+  \calL_R=\C R_K.
+\]
+
+\item \textbf{Energy-loaded nondegeneracy.}
+Positive active closure energy cannot be residue-invisible:
+\[
+  \calE_K(\psi)\rho_\psi\ge0,
+  \quad
+  \calE_K(\psi)\rho_\psi\not\equiv0
+  \quad\Longrightarrow\quad
+  \calR_E(\psi)\ne0.
+\]
+
+\item \textbf{Conjugation character.}
+The finite symmetry/conjugation package acts on the selected energy-loaded
+residue line:
+\[
+  \calC_\partial:\calL_R(\psi_B)\to\calL_R(\calC\psi_B).
+\]
+
+\item \textbf{Odd projection.}
+The baryon residue asymmetry target is
+\[
+  \calR_E^-(\psi_B)
+  =
+  \frac12\left(
+    \calR_E(\psi_B)
+    -
+    \calC_\partial^{-1}\calR_E(\calC\psi_B)
+  \right)
+  \ne0.
+\]
+
+\item \textbf{Odd curvature-energy operator.}
+The odd residue response sources a nonzero odd curvature-energy correction:
+\[
+  \calK_E^-\ne0.
+\]
+
+\item \textbf{Spectral split.}
+The conjugate rows split:
+\[
+  \lambda_B-\lambda_{\bar B}
+  =
+  2\varepsilon a_B+O(\varepsilon^2).
+\]
+
+\item \textbf{Bulk selection.}
+The branch realizes an asymmetry if the split crosses the bulk stability
+threshold:
+\[
+  \lambda_B<\tau_{\mathrm{bulk}}\le\lambda_{\bar B}
+\]
+or the conjugate inequality.
+\end{enumerate}
+
+\section{Status Table}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.21\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Step & Status & Comment \\
+\midrule
+Finite \(\CH^2\) symmetry & imported/upstream &
+Owned by the finite closure symmetry paper. \\
+Residue-line absorber & imported/upstream &
+Owned by the integrated FPL/no-free-parameters residue-line theorem. \\
+Energy-loaded residue nondegeneracy & closed locally &
+proved from positive scalar contact residue on contact-visible active support. \\
+Residue-line character & closed for carrier-textured baryon rows &
+scalar contact volume is even; rank-three carrier determinant is odd, so
+\(\xi_E=-1\). \\
+Odd projection \(\calR_E^-\ne0\) & closed locally &
+nonzero residue plus \(\xi_E=-1\) gives \(\calR_E^-(\psi_B)\ne0\). \\
+Operator insertion \(\calK_E^-\) & closed minimally &
+minimal rank-one insertion \(\gamma_E(P_B-P_{\bar B})\) is non-annihilating. \\
+Spectral split & closed locally &
+two-row spectrum is \(\lambda_0\pm\varepsilon\sqrt{a^2+\beta^2}\). \\
+Bulk threshold crossing & closed at first exact bifurcation &
+no independent scalar threshold drift; \(\delta_\tau=O(\varepsilon^2)\). \\
+Conjugate routing & closed at closure-accounting level &
+non-bulk orientation must be routed by residue-line exhaustion. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conclusion}
+
+The current best mathematical statement is:
+\[
+  \text{baryon asymmetry}
+  \quad\leftarrow\quad
+  \text{symmetry character}\times
+  \text{nonzero energy-loaded residue line}.
+\]
+The upstream activation gap closes through positivity of the scalar contact
+residue on active support.  The sign gap closes for carrier-textured baryon
+rows because the scalar contact-volume line is even while the rank-three
+carrier determinant line is odd.  The induced minimal curvature-energy
+insertion is non-annihilating, its two-row spectrum splits explicitly, and at
+the first exact reclosure bifurcation the absence of independent scalar
+threshold drift puts one orientation below and one above the bulk threshold.
+The remaining downstream work is no longer the local baryon-asymmetry
+mechanism; it is to identify the realized baryon rows inside the full
+particle/excitation spectrum and compare any resulting phenomenology.
+
+\end{document}

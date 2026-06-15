@@ -53,10 +53,6 @@ dimension. -/
 abbrev BoundaryModel :=
   ComplexEuclideanUnitSphere A.complexDimension
 
-/-- Compatibility between the boundary contact degree and the complex dimension. -/
-def BoundaryContactCompatible {P : ReproductionProblem} (A : SectionAbsorptionForm P) : Prop :=
-  A.complexDimension - 1 = A.boundaryContactDegree
-
 /-- The absorber uses the selected section-absorption channel. -/
 theorem absorberChannel_eq_channel :
     A.absorber.channel = A.channel :=
@@ -99,17 +95,69 @@ structure RankOneExteriorData {P : ReproductionProblem} (A : SectionAbsorptionFo
   exteriorRank_eq_absorber : exteriorRank = A.absorber.exteriorRank
   exteriorRank_eq_one : exteriorRank = 1
 
+/-- Boundary response exhaustion data.
+
+This is the A2 bridge: after A1 has placed the realized geometry in the ball
+branch, the admissible first boundary response space is the CR-horizontal
+boundary channel of dimension `n - 1`.  Exact non-projective closure is allowed
+only one selected absorber channel; exhaustion says this selected rank-one
+absorber accounts for the whole admissible boundary response space. -/
+structure BoundaryResponseExhaustionData {P : ReproductionProblem}
+    (A : SectionAbsorptionForm P) (rankOneExterior : RankOneExteriorData A) where
+  boundaryResponseDimension : Nat
+  boundaryResponseDimension_eq_crHorizontal :
+    boundaryResponseDimension = A.complexDimension - 1
+  exactClosure_exhausts_boundaryResponse :
+    boundaryResponseDimension = rankOneExterior.exteriorRank
+
+namespace BoundaryResponseExhaustionData
+
+variable {P : ReproductionProblem} {A : SectionAbsorptionForm P}
+    {rankOneExterior : RankOneExteriorData A}
+
+/-- Exact closure exhaustion identifies the full admissible boundary response
+dimension with the selected absorber rank. -/
+theorem boundaryResponseDimension_eq_exteriorRank
+    (D : BoundaryResponseExhaustionData A rankOneExterior) :
+    D.boundaryResponseDimension = rankOneExterior.exteriorRank :=
+  D.exactClosure_exhausts_boundaryResponse
+
+/-- The exhausted boundary response dimension is one because the selected
+absorber is the rank-one residue-line absorber. -/
+theorem boundaryResponseDimension_eq_one
+    (D : BoundaryResponseExhaustionData A rankOneExterior) :
+    D.boundaryResponseDimension = 1 :=
+  D.exactClosure_exhausts_boundaryResponse.trans rankOneExterior.exteriorRank_eq_one
+
+/-- Exhaustion of the CR-horizontal response space by the rank-one absorber
+forces `n - 1 = 1`. -/
+theorem complexDimension_sub_one_eq_one
+    (D : BoundaryResponseExhaustionData A rankOneExterior) :
+    A.complexDimension - 1 = 1 :=
+  calc
+    A.complexDimension - 1 = D.boundaryResponseDimension :=
+      Eq.symm D.boundaryResponseDimension_eq_crHorizontal
+    _ = rankOneExterior.exteriorRank :=
+      D.exactClosure_exhausts_boundaryResponse
+    _ = 1 :=
+      rankOneExterior.exteriorRank_eq_one
+
+end BoundaryResponseExhaustionData
+
 /-- Exact-closure absorber data selected by the scalar residue line.
 
 This is the Lean source object matching the manuscript fix for the rank-one
 absorber: the absorber is not the full Kähler Hessian.  It is a selected
 channel/exterior component that factors through the scalar residue line.  Since
-that line has rank one, the selected absorber has exterior rank one. -/
+that line has rank one, the selected absorber has exterior rank one.
+
+The boundary-response exhaustion field is deliberately an admissibility bridge:
+the equality is produced only after applying the admissibility theorem carried
+by the realized exact-closure branch. -/
 structure ExactClosureAbsorberData (P : ReproductionProblem) where
   realized : RealizedExactClosureData P
   scalarResidue : ClosureResidueScalarityData.{u, v} P
   form : SectionAbsorptionForm P
-  contactCompatible : form.BoundaryContactCompatible
   residueLine : Type u
   residueLine_nonempty : Nonempty residueLine
   absorberFactorsThroughResidueLine : Prop
@@ -120,10 +168,22 @@ structure ExactClosureAbsorberData (P : ReproductionProblem) where
     form.absorber.exteriorRank = residueLineRank
   boundaryContactDegree_eq_absorberRank :
     form.boundaryContactDegree = form.absorber.exteriorRank
+  boundaryResponseDimension : Nat
+  boundaryResponseDimension_eq_crHorizontal :
+    boundaryResponseDimension = form.complexDimension - 1
+  exactClosure_exhausts_boundaryResponse :
+    realized.admissibleSigma realized.exactState.inputState ->
+      boundaryResponseDimension = form.absorber.exteriorRank
 
 namespace ExactClosureAbsorberData
 
 variable {P : ReproductionProblem} (D : ExactClosureAbsorberData.{u, v} P)
+
+/-- The input branch is admissible by the exact-closure admissibility theorem,
+not by an independent dimension assumption. -/
+theorem inputState_admissibleSigma :
+    D.realized.admissibleSigma D.realized.exactState.inputState :=
+  RealizedExactClosureData.inputState_admissibleSigma D.realized
 
 /-- Factoring through the scalar residue line is part of the exact-closure
 absorber source data. -/
@@ -146,6 +206,30 @@ def toRankOneExteriorData :
   exteriorRank_eq_absorber := rfl
   exteriorRank_eq_one := D.absorber_exteriorRank_eq_one
 
+/-- Admissibility forbids unabsorbed boundary response directions, so exact
+closure exhausts the admissible boundary response space by the selected
+rank-one absorber. -/
+theorem exactClosure_exhausts_boundaryResponse_from_admissibility :
+    D.boundaryResponseDimension = D.form.absorber.exteriorRank :=
+  D.exactClosure_exhausts_boundaryResponse D.inputState_admissibleSigma
+
+/-- Exact closure exhausts the admissible boundary response space by the
+selected rank-one absorber, after applying the admissibility bridge. -/
+def toBoundaryResponseExhaustionData :
+    BoundaryResponseExhaustionData D.form D.toRankOneExteriorData :=
+  { boundaryResponseDimension := D.boundaryResponseDimension
+    boundaryResponseDimension_eq_crHorizontal :=
+      D.boundaryResponseDimension_eq_crHorizontal
+    exactClosure_exhausts_boundaryResponse :=
+      D.exactClosure_exhausts_boundaryResponse_from_admissibility }
+
+/-- Boundary response exhaustion is the dimension bridge: the CR-horizontal
+response dimension `n - 1` is exactly the selected rank-one absorber dimension. -/
+theorem boundaryResponseDimension_sub_one_eq_one :
+    D.form.complexDimension - 1 = 1 :=
+  BoundaryResponseExhaustionData.complexDimension_sub_one_eq_one
+    D.toBoundaryResponseExhaustionData
+
 end ExactClosureAbsorberData
 
 /-- Rank-one exterior data identifies the absorber's exterior rank as one. -/
@@ -154,22 +238,17 @@ theorem RankOneExteriorData.absorber_exteriorRank_eq_one {P : ReproductionProble
     A.absorber.exteriorRank = 1 :=
   h.exteriorRank_eq_absorber ▸ h.exteriorRank_eq_one
 
-/-- Rank-one exterior data identifies the boundary contact degree as one. -/
-theorem RankOneExteriorData.boundaryContactDegree_eq_one {P : ReproductionProblem}
-    {A : SectionAbsorptionForm P} (h : RankOneExteriorData A) :
-    A.boundaryContactDegree = 1 :=
-  h.boundaryContactDegree_eq_exteriorRank.trans h.exteriorRank_eq_one
-
 /-- The section-absorption package produced by the FPL exterior argument.
 
 This is the theorem-ready form of the Section 8.4-8.6 data: a section
-absorption form, the contact-degree compatibility with dimension, and the
-rank-one exterior data that collapses the boundary contact degree.
+absorption form, the rank-one exterior data, and the exact-closure exhaustion
+of the admissible boundary response by that exterior rank.
 -/
 structure ExteriorAbsorptionData (P : ReproductionProblem) where
   form : SectionAbsorptionForm P
-  contactCompatible : form.BoundaryContactCompatible
   rankOneExterior : RankOneExteriorData form
+  boundaryResponseExhaustion :
+    BoundaryResponseExhaustionData form rankOneExterior
 
 namespace ExteriorAbsorptionData
 
@@ -177,16 +256,24 @@ variable {P : ReproductionProblem} (D : ExteriorAbsorptionData P)
 
 /-- The packaged exterior data supplies the numerical absorption relation
 `n - 1 = 1`. -/
-theorem boundaryContactDegree_eq_one :
+theorem complexDimension_sub_one_eq_one :
     D.form.complexDimension - 1 = 1 :=
-  D.contactCompatible.trans D.rankOneExterior.boundaryContactDegree_eq_one
+  BoundaryResponseExhaustionData.complexDimension_sub_one_eq_one
+    D.boundaryResponseExhaustion
+
+/-- The packaged exterior data records that exact closure exhausts the full
+admissible boundary response space by the selected rank-one absorber. -/
+theorem boundaryResponse_exhausted :
+    D.boundaryResponseExhaustion.boundaryResponseDimension =
+      D.rankOneExterior.exteriorRank :=
+  D.boundaryResponseExhaustion.boundaryResponseDimension_eq_exteriorRank
 
 /-- Packaged exterior absorption data already forces complex dimension two. -/
 theorem complexDimension_eq_two :
     D.form.complexDimension = 2 :=
   dimension_forcing
     ({ complexDimension := D.form.complexDimension
-       boundaryContactDegree_eq_one := D.boundaryContactDegree_eq_one } :
+       boundaryContactDegree_eq_one := D.complexDimension_sub_one_eq_one } :
       SingleChannelExteriorAbsorption)
 
 end ExteriorAbsorptionData
@@ -200,8 +287,8 @@ absorber to factor through the scalar residue line. -/
 def toExteriorAbsorptionData :
     ExteriorAbsorptionData P where
   form := D.form
-  contactCompatible := D.contactCompatible
   rankOneExterior := D.toRankOneExteriorData
+  boundaryResponseExhaustion := D.toBoundaryResponseExhaustionData
 
 /-- The exact-closure selected absorber forces complex dimension two. -/
 theorem complexDimension_eq_two :

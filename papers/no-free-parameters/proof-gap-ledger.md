@@ -74,23 +74,22 @@ Lean now has a concrete source package and a derived regularity bridge:
 
 - `NoFreeParameters.ClosureAdmissibleKernelStateData`
 - `NoFreeParameters.ClosureForcesAdmissibleKernelStates`
-- `NoFreeParameters.ClosureForcedRegularityData`
 - `NoFreeParameters.ClosureForcesRegularity`
 
 For each concrete `RealizedExactClosureData` branch,
 `ClosureAdmissibleKernelStateData` supplies the stable denominator,
 nonzero diagonal data, normalized-overlap equality case, and logarithmic
-geometry. It then derives `ClosureForcedRegularityData`, which supplies:
+geometry. The same canonical data package supplies:
 
 - `KernelNormalizedOverlapData`
 - exact normalized coincidence via
-  `ClosureForcedRegularityData.exactCoincidence`
+  `ClosureAdmissibleKernelStateData.exactCoincidence`
 - nonzero diagonal via
-  `ClosureForcedRegularityData.kernel_diag_ne_zero`
+  `ClosureAdmissibleKernelStateData.kernel_diag_ne_zero`
 - point separation via
-  `ClosureForcedRegularityData.normalized_coincidence_iff_diagonal`
+  `ClosureAdmissibleKernelStateData.normalized_coincidence_iff_diagonal`
 - logarithmic Hermitian geometry via
-  `ClosureForcedRegularityData.potential_eq_log_kernel_diagonal`
+  `ClosureAdmissibleKernelStateData.potential_eq_log_kernel_diagonal`
 
 This captures the logical direction requested in the manuscript: regularity is
 not an extra imported assumption on the kernel. It is the output of the theorem
@@ -128,21 +127,23 @@ Lean still keeps `ScalarOnlyObstruction` as the reusable obstruction API:
 - `SelectionHypothesesData.scalarOnly`
 - `UnifiedExactNormalizationData.scalarOnly`
 
-The new concrete source package and bridge deriving this API from realized
-closure/residue data are:
+The new concrete source package and bridge deriving this API from exact-closure
+admissibility and realized closure/residue data are:
 
-- `NoFreeParameters.BoundaryResidueIsotropyData`
-- `BoundaryResidueIsotropyData.toClosureResidueScalarityData`
-- `BoundaryResidueIsotropyData.toScalarOnlyObstruction`
+- `NoFreeParameters.AdmissibilityForcesResidueScalarityData`
+- `AdmissibilityForcesResidueScalarityData.inputState_admissibleSigma`
+- `AdmissibilityForcesResidueScalarityData.residueFrameIndependent`
+- `AdmissibilityForcesResidueScalarityData.toClosureResidueScalarityData`
+- `AdmissibilityForcesResidueScalarityData.toScalarOnlyObstruction`
 - `NoFreeParameters.ClosureResidueScalarityData`
 - `ClosureResidueScalarityData.toScalarOnlyObstruction`
 - `ClosureResidueScalarityData.noNonRadialBoundaryResidue`
 - `selection_hypotheses_data_of_realizedClosureResidue`
-- `selection_hypotheses_data_of_boundaryResidueIsotropy`
+- `selection_hypotheses_data_of_admissibilityResidueScalarity`
 
 This gives the proof graph the intended direction:
 
-realized closure + residue naturality + no angular residue
+realized closure -> admissible Sigma -> residue frame independence
 -> scalar-only obstruction
 -> final selection hypotheses.
 
@@ -153,7 +154,7 @@ The unified manuscript now takes the conservative Option A at the prose level:
 the cutoff integral has a stable, regulator-independent boundary residue. The
 scalarity argument is then:
 
-realized closure -> canonical residue -> naturality under boundary symmetries
+realized closure -> admissible Sigma -> representative/frame-independent residue
 -> no angular residue -> scalar-only obstruction.
 
 This is a domain/meaning condition for the exact closure transform, not a
@@ -192,18 +193,18 @@ Path B: **keep FPL conditional.**
 The manuscript now gives the concrete scalarity proof spine:
 
 realized exact closure
+-> admissible Sigma
 -> residue independent of cutoff/chart/frame
--> naturality under boundary isotropy
--> isotropy-fixed residue
--> angular complement has no invariant vectors
--> angular residue vanishes
+-> frame-independent residue has no angular component
 -> scalar-only obstruction.
 
-Lean now mirrors this spine with `BoundaryResidueIsotropyData`: residue
-naturality and the no-angular-invariants lemma derive
+Lean now mirrors this spine with
+`AdmissibilityForcesResidueScalarityData`: exact closure supplies
+`inputState_admissibleSigma`, admissibility supplies residue frame
+independence, and frame-independent residues derive
 `ClosureResidueScalarityData`, which then supplies scalar-only obstruction.
-The remaining analytic work is to instantiate the isotropy source object from
-the actual boundary residue representation.
+The remaining analytic work is to instantiate the admissibility source object
+from the actual boundary residue representation.
 
 ## Problem 4: Rank-One Exterior Absorber
 
@@ -212,14 +213,17 @@ the actual boundary residue representation.
 Lean now has a concrete exact-closure absorber source package:
 
 - `ExactClosureAbsorberData`
+- `ExactClosureAbsorberData.inputState_admissibleSigma`
 - `ExactClosureAbsorberData.absorber_exteriorRank_eq_one`
+- `ExactClosureAbsorberData.exactClosure_exhausts_boundaryResponse_from_admissibility`
 - `ExactClosureAbsorberData.toRankOneExteriorData`
 - `ExactClosureAbsorberData.toExteriorAbsorptionData`
 - `ExactClosureAbsorberData.complexDimension_eq_two`
 
 This package distinguishes the selected absorber from the full Kähler Hessian:
 it records factorization through a scalar residue line, proves the selected
-absorber has exterior rank one, and then produces the existing
+absorber has exterior rank one, invokes exact-closure admissibility to produce
+boundary-response exhaustion, and then produces the existing
 `ExteriorAbsorptionData` consumed by dimension forcing.
 
 The final dimension theorem remains arithmetic:
@@ -236,8 +240,9 @@ selected exterior absorber from the full Kähler Hessian, defines the residue
 line generated by the nonzero scalar boundary/contact residue, and proves the
 selection step:
 
-realized exact closure + scalar-only residue + unified normalization
--> absorber factors through the residue line.
+realized exact closure -> admissible Sigma -> scalar-only residue
+-> unified normalization -> absorber factors through the residue line
+-> exhaustion of the admissible response space.
 
 The rank-one conclusion is then a corollary because the residue line is
 one-dimensional. The full Hessian remains the ambient Hermitian geometry and
@@ -273,5 +278,6 @@ Path B: **weaken dimension selection.**
 
 The Lean source object now matches the manuscript fix. The remaining analytic
 work is to instantiate `ExactClosureAbsorberData` from the actual
-closure/residue operator and scalar residue line. The arithmetic proof in
+closure/residue operator, scalar residue line, and admissibility-to-exhaustion
+argument. The arithmetic proof in
 `Dimension.lean` remains unchanged.

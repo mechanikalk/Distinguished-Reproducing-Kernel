@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Math Only Exists in \(\mathbb{C}\mathbb{H}^2\)\\
+\large Logicality, Reality-Value, and the Dissolution of Paradox}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\CHtwo}{\mathbb{C}\mathbb{H}^2}
+\newcommand{\Sent}{\operatorname{Sent}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Interp}{\operatorname{Interp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\RealValue}{\operatorname{RealValue}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript develops the mathematical consequence of the logicality
+principle: if mathematics derives its authority from logic, then only
+logically admissible mathematics exists in the authoritative sense.  Formal
+syntax by itself is not mathematics; it is a candidate language awaiting a
+domain of logical value.  Combining the logicality framework with the DRK/FPL
+selection of the \(\CHtwo\) branch yields the central thesis: only
+\(\CHtwo\)-admissible mathematics has real value.  Mathematical constructions
+outside that admissible domain may still serve as metalogical probes: they can
+test, locate, or expose the boundary of logicality.  They become metaphysical
+only when they are granted reality-value without passing admissibility and
+closure.  The payoff is a new treatment of mathematical paradox.  Paradoxes
+are metalogical relative to logic: they do not reveal cracks in logic, but
+mark places where unconstrained syntax has outrun admissibility, or where a
+formal infinity has been placed in the wrong geometry.  Gabriel's horn and
+Hilbert's hotel, when recast as cusp or boundary-compression phenomena, cease
+to be paradoxes and become geometric structure.  Other paradoxes, such as
+Russell's paradox, the liar, Banach--Tarski, and G\"odelian non-transfer,
+diagnose failures of domain admissibility or closure.  The conclusion is
+stark: mathematics does not confer reality on its own syntax; mathematics
+earns reality only by surviving \(\CHtwo\)-admissibility.
+\end{abstract}
+
+\section{Introduction}
+
+Modern mathematics often treats formal definability as a kind of existence.
+If a structure can be specified by axioms, described by a set-theoretic
+construction, or manipulated in a formal language, it is said to exist
+mathematically.  The logicality principle challenges this habit.  A formal
+object is not authoritative merely because it can be written.  It becomes
+mathematics in the authoritative sense only when it belongs to a domain of
+logical value and is reproduced by the rules that claim authority over that
+domain.
+
+We take as background the logicality framework developed in
+\cite{KrederLogicality}: logic has authority for a domain only when it admits
+domain-valid objects and reproduces that domain.  We also take from DRK/FPL
+the selection of the \(\CHtwo\) branch as the realized domain of exact
+closure \cite{KrederDRK,KrederFPL}.  This paper asks the next question.  If
+that is the realized logical domain, what follows for mathematics itself?
+
+The answer is intentionally sharp:
+\[
+  \boxed{\text{Only \(\CHtwo\)-admissible mathematics is logical mathematics.}}
+\]
+If the concept of mathematics depends on logic, then mathematics exists only
+where it survives the admissibility and reproduction conditions of the
+realized logical domain.  Under DRK/FPL, that domain is \(\CHtwo\).  Thus the
+usual universe of formal constructions splits by authority:
+\[
+  \text{domain-logical}
+  \qquad\hbox{and}\qquad
+  \text{metalogical/metaphysical}.
+\]
+The first has domain authority.  The second has no automatic authority as
+mathematics of reality.  It is metalogical when it is used to study or locate
+the boundary of logicality; it is metaphysical when it claims reality-value
+while remaining outside the admissible reproduced domain.  Formally, the
+failure itself is illogicality: failure of admissibility, closure, or both.
+
+This is not a rejection of abstraction.  It is a rejection of unconstrained
+syntax as authority.  A mathematical object need not literally be a visible
+submanifold of \(\CHtwo\).  It may appear as a kernel, symmetry, field,
+operator, spectrum, bundle, boundary residue, cusp, quotient, projection, or
+measurement shadow.  But if it claims real mathematical value, it must admit a
+\(\CHtwo\)-admissible interpretation.
+
+The paradoxes are where the thesis becomes testable.  Some paradoxes are not
+mysterious at all; they are formal constructions outside the admissible
+domain.  Others are more interesting: they look paradoxical because they are
+being read in the wrong geometry.  Gabriel's horn and Hilbert's hotel are not
+merely rejected.  In a negatively curved admissible geometry, their apparent
+absurdity becomes boundary compression.
+
+\section{Logicality and Mathematical Existence}
+
+\begin{definition}[Formal syntax]
+Formal syntax is a system of symbols, formation rules, and derivation rules
+considered before a domain of logical value has been specified.
+\end{definition}
+
+\begin{definition}[Logical mathematics]
+A mathematical structure \(M\) is logical mathematics relative to a value
+domain \(D\) when:
+\begin{enumerate}
+  \item \(M\) is admissible in \(D\);
+  \item the operations and rules used on \(M\) reproduce \(D\);
+  \item the claims made about \(M\) preserve the logical value carried by
+        objects of \(D\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Metaphysical syntax]
+Metaphysical syntax is formal syntax that is treated as though it had
+mathematical authority while failing admissibility or reproduction for the
+target domain.
+\end{definition}
+
+\begin{definition}[Illogicality]
+Illogicality relative to a domain \(D\) is failure of logicality for \(D\):
+failure of admissibility, failure of closure/reproduction, or both.
+\end{definition}
+
+\begin{definition}[Metalogical relative to a domain]
+A construction is metalogical relative to \(D\) when it does not itself carry
+object-domain authority inside \(D\), but is used to study, test, or locate
+the boundary of logicality for \(D\).
+\end{definition}
+
+\begin{theorem}[Syntax is not mathematics]
+Let \(M\) be a formal construction and let \(D\) be the domain in which \(M\)
+is claimed to have mathematical authority.  If \(M\) fails admissibility in
+\(D\), or if the rules applied to \(M\) fail to reproduce \(D\), then \(M\) is
+not mathematics in the authoritative sense for \(D\).  Formally, it exhibits
+illogicality relative to \(D\).  It is metalogical when used diagnostically
+and metaphysical when asserted as reality-value.
+\end{theorem}
+
+\begin{proof}
+Mathematical authority is logical authority.  By the logicality principle, a
+system functions as logic for \(D\) only if it admits objects in \(D\) and
+reproduces \(D\) under its rules.  If \(M\) fails either condition, then using
+\(M\) as authoritative mathematics for \(D\) asks syntax to do the work of
+logic without satisfying logicality.  Hence \(M\) has no mathematical
+authority for \(D\).  If the failure is used to study the boundary of \(D\),
+the use is metalogical.  If the same failure is asserted as mathematics of
+reality, the assertion is metaphysical.
+\end{proof}
+
+\begin{remark}[No independent formal value]
+There is no third category called ``formal value'' once the logical domain is
+known.  Proof play outside logicality is meaningful as a metalogical attempt
+to discover the domain, test a boundary, or expose a failed assumption.  If
+the logical domain exists and is known, knowingly remaining outside it has no
+value as mathematics of that domain unless the role is explicitly
+metalogical.
+\end{remark}
+
+\section{\texorpdfstring{\(\CHtwo\)-Admissibility}{CH2-Admissibility}}
+
+We import from DRK/FPL the selection of the realized branch as
+\(\CHtwo\), together with the principle that exact closure is asserted only on
+the admissible domain of the realized reproducing transform
+\cite{KrederDRK,KrederFPL}.  The purpose here is not to reprove the FPL
+selection theorem, but to state its consequence for mathematical authority.
+
+\begin{definition}[\(\CHtwo\)-admissible interpretation]
+Let \(M\) be a mathematical structure.  A \(\CHtwo\)-admissible interpretation
+of \(M\) is a structure-preserving assignment
+\[
+  \Interp_{\CHtwo}(M)\subseteq \mathcal A_{\CHtwo}
+\]
+into the prior admissible class of the \(\CHtwo\) closure branch, such that
+the operations, relations, or invariants of \(M\) are preserved by the exact
+reproducing rules of that branch.
+\end{definition}
+
+\begin{definition}[Reality-value]
+A mathematical structure \(M\) has reality-value when it admits an
+interpretation into the realized admissible domain that preserves the
+structure relevant to its mathematical claims.
+\end{definition}
+
+\begin{theorem}[\(\CHtwo\) Mathematical Existence Theorem]
+Assume:
+\begin{enumerate}
+  \item mathematical existence requires logical authority;
+  \item logical authority requires admissibility and reproduction;
+  \item DRK/FPL selects the \(\CHtwo\) branch as the realized admissible
+        domain.
+\end{enumerate}
+Then any mathematical structure with genuine mathematical existence must admit
+a \(\CHtwo\)-admissible interpretation.  Equivalently, mathematics exists, in
+the authoritative sense, only in \(\CHtwo\).
+\end{theorem}
+
+\begin{proof}
+Let \(M\) be a mathematical structure with genuine mathematical existence.
+By assumption, this existence requires logical authority.  Logical authority
+requires admissibility and reproduction.  By the DRK/FPL selection result,
+the realized admissible domain is the \(\CHtwo\) branch.  Therefore \(M\) must
+admit an interpretation into the \(\CHtwo\)-admissible branch that preserves
+the relevant structure.  If it does not, it may remain syntax, metaphor, or
+diagnostic scaffolding, but it is not mathematics in the authoritative sense.
+\end{proof}
+
+\begin{corollary}[The authority split]
+Once the realized logical domain is known, formal constructions divide into
+two authority classes:
+\[
+  \text{\(\CHtwo\)-admissible mathematics}
+  \qquad\hbox{or}\qquad
+  \text{extra-domain syntax}.
+\]
+Extra-domain syntax may be metalogical as a boundary probe.  It becomes
+metaphysical only when it is asserted as mathematics of reality without
+\(\CHtwo\)-admissibility.
+\end{corollary}
+
+\begin{proof}
+By the preceding theorem, a construction with mathematical authority must
+admit a \(\CHtwo\)-admissible interpretation.  If it does not, then it fails
+logicality relative to the realized domain and has no authority as mathematics
+of reality.  Such a construction may still have metalogical use, but no third
+authoritative category remains.
+\end{proof}
+
+\section{Paradox as Boundary Diagnostic}
+
+\begin{definition}[Mathematical paradox]
+A mathematical paradox is a formal construction that appears to force
+incompatible claims about a domain, or that preserves syntax while destroying
+the domain conditions that would give its outputs logical value.
+\end{definition}
+
+\begin{remark}[Paradoxes as metalogical objects]
+In ordinary exposition we call paradoxes metalogical relative to logic.  This
+does not mean that the paradox has authority inside the logical domain.  It
+means that the paradox functions as a boundary diagnostic.  Formally, what it
+exposes is illogicality: failed admissibility, failed closure, or both.
+\end{remark}
+
+\begin{theorem}[Paradox Boundary Diagnostic]
+Let \(P\) be a mathematical paradox relative to a proposed domain \(D\).  If
+\(P\) fails admissibility or reproduction for \(D\), then \(P\) has no
+authority as mathematics of \(D\).  If \(P\) admits a \(\CHtwo\)-admissible
+interpretation in which the allegedly incompatible quantities are reproduced
+coherently, then the paradox is resolved as geometry.  Otherwise \(P\) remains
+metalogical relative to \(D\), and becomes metaphysical only if asserted as
+reality-value for \(D\).
+\end{theorem}
+
+\begin{proof}
+If \(P\) fails admissibility or reproduction, then by the logicality principle
+it has no mathematical authority for \(D\).  If \(P\) admits a
+\(\CHtwo\)-admissible interpretation preserving the relevant quantities, then
+the conflict was not a contradiction in logic but a mismatch between the
+formal presentation and the realized geometry.  If no such interpretation
+exists, then \(P\) remains outside the authoritative domain.  Its legitimate
+role is metalogical: it marks the boundary where object-domain authority
+fails.
+\end{proof}
+
+\begin{corollary}[Paradox Dissolution Principle]
+Relative to a known realized logical domain, a genuine mathematical paradox
+cannot remain both authoritative and paradoxical.  It is either rejected by
+logicality as an object-domain claim, or it is reinterpreted by the
+admissible geometry in a form where the contradiction disappears.
+\end{corollary}
+
+\begin{proof}
+By the Paradox Boundary Diagnostic, a paradox that fails admissibility or
+reproduction has no authority for the target domain.  If it has an admissible
+interpretation preserving the quantities at issue, then the alleged
+incompatibility is absorbed into the reproduced structure of the domain.
+Thus no remaining case is both authoritative and paradoxical.
+\end{proof}
+
+\begin{remark}[Paradox does not refute logic]
+Paradox is metalogical relative to logic.  It does not show that logic fails.
+It shows that a proposed formal construction has crossed a boundary where its
+objects or rules no longer reproduce logical value.  Calling it metalogical
+names its diagnostic role; calling the failed condition illogicality names the
+formal failure that would occur if it were asserted inside the domain.
+\end{remark}
+
+\section{Formal Infinity in the Right Geometry}
+
+Infinity is the cleanest test case.  In flat intuition, many infinite
+constructions look like impossible objects.  In negatively curved admissible
+geometry, the same formal infinities can become boundary compression.  The
+point is not that every infinity is admissible.  The point is that infinity
+must be geometrized before it can claim reality-value.
+
+\subsection{Gabriel's Horn}
+
+The Euclidean Gabriel horn is the region
+\[
+  H=\{(x,y,z):x\ge1,\ y^2+z^2\le x^{-2}\}.
+\]
+In Euclidean measure,
+\[
+  \Vol(H)<\infty,
+  \qquad
+  \Area(\partial H)=\infty.
+\]
+The apparent paradox is the split between a finite interior and an infinite
+boundary demand.  The formal construction is consistent in Euclidean
+calculus.  Its paradoxical force comes from smuggling realized geometric
+authority into a flat idealization whose boundary behavior is not admissibly
+closed.
+
+The hyperbolic or \(\CHtwo\)-admissible analogue is not the literal Euclidean
+surface of revolution.  It is a cusp or boundary end.  In a model cusp, the
+metric takes the form
+\[
+  ds^2=dt^2+e^{-2\alpha t}h_{\partial},
+  \qquad t\to\infty,\quad \alpha>0,
+\]
+where \(h_{\partial}\) is a metric on a compact cross-section.  If the
+cross-section has dimension \(m\) and initial measure \(A_0\), then its
+measure at depth \(t\) scales as
+\[
+  A(t)=A_0 e^{-m\alpha t}.
+\]
+The tail volume is therefore
+\[
+  \Vol_{\mathrm{tail}}
+  =
+  \int_0^\infty A_0e^{-m\alpha t}\,dt
+  =
+  \frac{A_0}{m\alpha}<\infty.
+\]
+The cutoff cross-sections are finite for every \(t\), and their boundary
+contact tends to zero rather than diverging.
+
+\begin{proposition}[Gabriel horn as wrong-geometry paradox]
+Gabriel's horn is formally valid, metalogical as a boundary diagnostic, and
+not domain-logical as a realized object in the flat presentation.  Its
+admissible interpretation is cusp compression.  In a negatively curved
+admissible end, the finite-volume/infinite-boundary split is replaced by
+finite tail volume and controlled boundary contact.
+\end{proposition}
+
+\begin{proof}
+The displayed cusp calculation shows that an infinite end can have finite
+tail volume because transverse geometry decays exponentially.  Thus the
+infinite continuation is not measured as a flat Euclidean surface extending
+with insufficient boundary control.  It is compressed toward an ideal
+boundary.  The Euclidean paradox dissolves when the formal infinity is retyped
+into the geometry that reproduces its boundary behavior.
+\end{proof}
+
+\subsection{Hilbert's Hotel}
+
+Hilbert's hotel begins with the countable shift
+\[
+  n\mapsto n+1.
+\]
+Set-theoretically this records the bijection
+\[
+  \mathbb N\cong \mathbb N\setminus\{1\}.
+\]
+The paradox arises when this cardinal fact is read through flat hotel
+intuition: a full hotel somehow accepts one more guest.
+
+In a cusp geometry the same operation is no contradiction.  Let rooms
+\(R_n\) be arranged along an end so that their sizes decay exponentially:
+\[
+  \mu(R_n)=Ce^{-\alpha n},
+  \qquad \alpha>0.
+\]
+Then
+\[
+  \sum_{n=1}^\infty \mu(R_n)
+  =
+  \sum_{n=1}^\infty Ce^{-\alpha n}
+  <\infty.
+\]
+The Hilbert shift \(n\mapsto n+1\) becomes translation deeper into the cusp,
+or equivalently a contraction toward the ideal boundary.  The tail after the
+shift has measure
+\[
+  \sum_{n=2}^\infty Ce^{-\alpha n}
+  <
+  \sum_{n=1}^\infty Ce^{-\alpha n}.
+\]
+The new guest occupies the newly opened finite region near the entrance.
+
+\begin{proposition}[Hilbert hotel as cusp compression]
+Hilbert's hotel is formally valid as a cardinal construction and metalogical
+relative to flat occupancy.  In a cusp or \(\CHtwo\)-type admissible geometry,
+the shift \(n\mapsto n+1\) is a boundary-directed contraction, and the
+countable infinity is realized as finite geometric compression.
+\end{proposition}
+
+\begin{proof}
+The countable indexing is preserved by the shift \(n\mapsto n+1\), while the
+geometric weights decrease exponentially.  Thus the operation does not create
+space from nothing.  It moves the existing sequence deeper into a compressed
+end.  The apparent contradiction was not in countability, but in using flat
+spatial intuition for a boundary-compressed infinite structure.
+\end{proof}
+
+\begin{remark}[Infinity asks for geometry]
+Infinity is harmless as syntax and meaningful as geometry only when the limit
+operation is admissible.  Gabriel's horn and Hilbert's hotel both show that a
+formal infinity can become coherent when it is interpreted as a cusp or
+boundary phenomenon.
+\end{remark}
+
+\section{Other Paradoxes}
+
+\begin{example}[Russell's paradox]
+Russell's paradox arises from unrestricted comprehension:
+\[
+  R=\{x:x\notin x\}.
+\]
+The membership rule destroys the domain in which membership was supposed to
+have logical value.  In the present language, this is an admissibility failure:
+unrestricted self-membership is not a reproduced value domain.  Its legitimate
+role is metalogical: it identifies the boundary at which comprehension must be
+typed.
+\end{example}
+
+\begin{example}[The liar]
+The liar sentence attempts to carry a truth value while negating the condition
+under which that truth value would be assigned.  It is not a deep object that
+truth must compute.  It is a sentence whose specification fails to reproduce
+the truth domain.  As a boundary object it is metalogical relative to truth.
+\end{example}
+
+\begin{example}[Banach--Tarski]
+The Banach--Tarski construction uses nonmeasurable decompositions to turn one
+ball into two congruent balls.  As group action and set-theoretic syntax, it
+is a theorem.  As geometry with reality-value, it fails admissible measure
+reproduction: the pieces are not objects in a domain where volume is preserved
+as a reproduced invariant.  Its diagnostic role is metalogical relative to
+physical volume.
+\end{example}
+
+\begin{example}[Zeno]
+Zeno's paradoxes replace a realized transition by an infinite sequence of
+formal subdivisions.  The error is to treat the partition as ontologically
+prior to the transition.  In an admissible closure domain, the transition is
+the reproduced object; the infinite subdivision is at most a representation of
+it.  The paradox is metalogical relative to motion: it tests whether
+subdivision or transition carries domain authority.
+\end{example}
+
+\begin{example}[G\"odel]
+G\"odel's sentence is a formal witness about provability in a system strong
+enough to encode its own proof predicate.  It has authority only in a domain
+that admits the witness and reproduces the logical status attributed to it.
+When exported to a target domain that does not admit and reproduce that
+witness, the G\"odel argument fails logicality for that target.  In ordinary
+language, it is metalogical relative to logic and non-transfer relative to
+physics; it is not a limit on logic itself \cite{KrederLogicality,Godel1931}.
+\end{example}
+
+\section{Consequences}
+
+The consequences are stark.
+
+First, mathematics is not coextensive with formal syntax.  Formal syntax is a
+candidate language.  Mathematics is the part of syntax that survives
+logicality.
+
+Second, if DRK/FPL selects \(\CHtwo\) as the realized admissible domain,
+then only \(\CHtwo\)-admissible mathematics has reality-value.
+
+Third, paradox becomes a classification tool.  Some paradoxes are rejected as
+object-domain claims.  Some are resolved by the correct geometry.  Some are
+non-transfer errors.  All are metalogical relative to logic in their
+diagnostic role.  None require logic itself to fail.
+
+Fourth, the future task of mathematics is not unconstrained invention but
+admissible discovery:
+\[
+  \boxed{\text{What cannot enter \(\CHtwo\) has no reality-value except as metalogical diagnosis.}}
+\]
+
+\section{Conclusion}
+
+If mathematics depends on logic, then mathematics cannot be identified with
+unconstrained formal syntax.  Logic requires admissibility and reproduction.
+Using the DRK/FPL selection of \(\CHtwo\) as the realized admissible domain,
+mathematics, in the authoritative sense, exists only where it admits
+\(\CHtwo\)-admissible interpretation.
+
+This does not impoverish mathematics.  It explains why some formal
+constructions feel paradoxical: they are either outside the admissible domain
+or have been read in the wrong geometry.  In their diagnostic role, they are
+metalogical relative to logic.  Gabriel's horn and Hilbert's hotel are not
+signs that infinity defeats reason.  They are signs that infinity is asking
+for the right geometry.  In the \(\CHtwo\)-admissible picture, infinite tails
+and countable shifts become boundary compression rather than contradiction.
+
+The doctrine is therefore simple:
+\[
+  \boxed{\text{Math only exists in \(\CHtwo\).}}
+\]
+
+\begin{thebibliography}{99}
+
+\bibitem{KrederLogicality}
+K. J. Kreder III,
+\emph{Putting G\"odel's Boogeyman to Bed: Logicality Incompleteness, Physical
+Admissibility, and Exact Closure},
+preprint, 2026.
+
+\bibitem{KrederDRK}
+K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{No Free Parameters --- The Fixed Point Law: The Distinguished
+Reproducing Kernel and the Unique Selection of \(\mathbb{C}\mathbb{H}^2\)},
+preprint, 2026.
+
+\bibitem{Godel1931}
+K. G\"odel,
+\emph{\"Uber formal unentscheidbare S\"atze der Principia Mathematica und
+verwandter Systeme I},
+Monatshefte f\"ur Mathematik und Physik 38 (1931), 173--198.
+
+\bibitem{Russell1903}
+B. Russell,
+\emph{The Principles of Mathematics},
+Cambridge University Press, 1903.
+
+\bibitem{BanachTarski1924}
+S. Banach and A. Tarski,
+\emph{Sur la d\'ecomposition des ensembles de points en parties respectivement
+congruentes},
+Fundamenta Mathematicae 6 (1924), 244--277.
+
+\bibitem{Hilbert1924}
+D. Hilbert,
+\emph{\"Uber das Unendliche},
+Mathematische Annalen 95 (1926), 161--190.
+
+\end{thebibliography}
+
+\end{document}

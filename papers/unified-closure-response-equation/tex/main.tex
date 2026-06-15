@@ -1,0 +1,1086 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Sigp}{\Sigma'}
+\newcommand{\Acal}{A}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\lead}{\leadsto}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\spin}{\mathrm{spin}}
+\newcommand{\resp}{\mathrm{resp}}
+\newcommand{\CHtwo}{\mathbb C H^2}
+\newcommand{\Rthree}{\mathbb R^3}
+\newcommand{\PiR}{\Pi_{\mathbb R^3}}
+\newcommand{\Pimet}{\Pi_{\mathrm{met}}}
+\newcommand{\PiA}{\Pi_{\Acal}}
+\newcommand{\Piu}{\Pi_u}
+\newcommand{\Piq}{\Pi_q}
+
+\title{\textbf{The Unified Closure-Response Equation}\\
+\large Exact Sector Projections and Classical Field Approximations from Distinguished Reproducing Kernel Closure}
+\author{Karl J. Kreder III}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript formulates the unified local response structure induced by the current pair-valued Distinguished Reproducing Kernel (DRK) closure law
+\[
+\TK(\Sig)=(K,\Sigp),
+\qquad
+K\subsetneq\Sig\subsetneq\Sigp.
+\]
+The central object is not a Dirac equation, an Einstein equation, a Maxwell equation, or a scalar Schr\"odinger equation.  The central object is the full covariant operator prolongation of the closure response over the resolved sectors
+\[
+X^a\in\{q,u,A,\Theta\},
+\]
+where \(q\) denotes configuration, \(u\) transport/update, \(A\) phase/connection, and \(\Theta\) radial/modulus response.  The exact response hierarchy is
+\[
+\begin{aligned}
+R_a&=D_a\TK, &
+H_{ab}&=D_bD_a\TK,\\
+T_{abc}&=D_cD_bD_a\TK, &
+Q_{abcd}&=D_dD_cD_bD_a\TK,\ldots .
+\end{aligned}
+\]
+The exact hierarchy is primary.  When a first-order spinorial representative is selected, the same hierarchy may be read in the compact form
+\[
+\left[
+ i\hbar_K\Gamma^a\left(D_a+\Omega_a^K\right)+\Phi_K
+\right]\Psi=0,
+\qquad a\in\{q,u,A,\Theta\},
+\]
+where \(\hbar_K\) is the phase-action calibration scale of the quantum representative.  This equation is not the exact closure law itself and not a truncation of the hierarchy; it is the compact first-order representative obtained after selecting a spinorial/Clifford reading of the sectoral response data.
+For each sector, the paper first defines the exact DRK sector projection, then gives the corresponding exact or unamputated representative, and only afterward shows the classical equation as a collapsed approximation obtained by suppressing mixed and higher response terms.  Thus the radial sector gives an exact metric representative whose classical approximation is general relativity; the phase sector gives an exact gauge representative whose classical approximation is Maxwell theory; the transport sector gives an exact scalar/transport representative whose classical approximation is Schr\"odinger mechanics; and a spinorial first-order representative, when such structure is selected, has the classical Dirac equation as its collapsed approximation.  Extended field equations are therefore not modifications bolted onto classical equations.  They are the natural sector representatives of the unamputated DRK closure-response hierarchy.
+\end{abstract}
+
+\section{Motivation and ordering principle}
+
+The usual order in theoretical physics begins with familiar field equations and then extends them.  One starts with the Einstein equation and adds scalar fields, higher-curvature terms, or torsion; starts with Maxwell theory and adds nonlinear or curvature-coupled corrections; starts with Schr\"odinger or Dirac form and adds potentials or interactions.  DRK reverses this order.  The full closure-response structure is first.  Classical equations are collapsed representatives.
+
+The organizing principle of this paper is therefore
+\[
+\boxed{
+\text{DRK sector projection}
+\;\longrightarrow\;
+\text{exact representative}
+\;\longrightarrow\;
+\text{classical approximation}.
+}
+\]
+The exact representative is the native object.  The classical equation is obtained only after amputating mixed-sector, higher-order, and state-dependent response terms.  This ordering is essential: it prevents the exact DRK hierarchy from being misread as a collection of ad hoc modifications to known equations.
+
+\section{Imported closure-response structure}
+
+We import the current pair-valued closure law
+\begin{equation}
+\TK(\Sig)=(K,\Sigp),
+\qquad
+K\subsetneq\Sig\subsetneq\Sigp,
+\end{equation}
+where \(K\) is the maintained kernel component and \(\Sigp\) is the produced
+closure state.  The strict chain is the current FPL convention: the produced
+state strictly extends the admitted candidate state while preserving \(K\).
+We also import the resolved local response sectors
+\begin{equation}
+X^a\in\{q,u,A,\Theta\}.
+\end{equation}
+Here \(q\) denotes configuration response, \(u\) closure transport or update response, \(A\) phase/connection response, and \(\Theta\) radial/modulus response.  The normalized local comparison is written in the FPL source letters as
+\begin{equation}
+\Xi_K=\log\widehat\Phi_K=-d_K+iS_K,
+\qquad
+\Theta:=d_K,
+\qquad
+A:=\dd S_K.
+\end{equation}
+Thus the source objects are the normalized overlap, contrast \(d_K\), and
+phase \(S_K\).  The response-calculus letters \(\Theta\) and \(A\) are
+downstream aliases for the radial/modulus and phase/connection projections.
+They are not independently postulated classical fields.
+
+The response derivatives are
+\begin{equation}
+R_a=D_a\TK,
+\qquad
+H_{ab}=D_bD_a\TK,
+\qquad
+T_{abc}=D_cD_bD_a\TK,
+\qquad
+Q_{abcd}=D_dD_cD_bD_a\TK.
+\end{equation}
+Their representative readings include, but are not limited to,
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Exact object & Sectoral role & Representative reading \\
+\midrule
+\(R_u\) & first transport response & momentum / transport load \\
+\(H_{uu}\) & transport self-response & inertial or mass metric \\
+\(R_\Theta\) & first radial response & radial closure load \\
+\(H_{\Theta\Theta}\) & radial self-response & radial susceptibility / dark closure load \\
+\(R_{\Acal}\) & first phase response & phase or radiative source \\
+\(H_{\Acal\Theta}\) & mixed phase-radial response & direct phase-radial coupling \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are representative readings.  They are not equalities between exact DRK objects and classical variables.
+
+\section{Terminology: covariant operator prolongation and response jets}
+
+\begin{definition}[Order-\(r\) closure-response jet]
+The order-\(r\) closure-response jet of \(\TK\) is
+\begin{equation}
+\Jcal_K^{(r)}
+=
+\{\TK,R_a,H_{ab},T_{abc},Q_{abcd},\ldots,D_{a_r}\cdots D_{a_1}\TK\},
+\end{equation}
+with all lower-case sector indices ranging over \(\{q,u,A,\Theta\}\).
+\end{definition}
+
+\begin{remark}[Use of the word ``jet'']
+The word ``jet'' is used only in the differential-geometric sense: finite-order local derivative data of an operator or section.  It is not a particle-physics jet and has no relation to QCD hadron jets.  It is also not a phenomenological perturbation series.  The response jet records exact local closure-response data forced by \(\TK\).  Truncation enters only when a lower-resolution classical representative is chosen.
+\end{remark}
+
+\begin{definition}[Covariant operator prolongation]
+The covariant operator prolongation of \(\TK\) is the use of the response jet \(\Jcal_K^{(r)}\) to form sector projections, response metrics, response connections, response curvatures, and representative field equations.  In the present manuscript, the hierarchy is read as
+\begin{equation}
+\begin{aligned}
+R_a &\lead \text{first closure response},\\
+H_{ab} &\lead \text{response metric or susceptibility},\\
+T_{abc} &\lead \text{variation of susceptibility / connection-level data},\\
+Q_{abcd} &\lead \text{response curvature and cross-curvature}.
+\end{aligned}
+\end{equation}
+\end{definition}
+
+
+\section{Orders of the closure-response prolongation}
+
+The response jet is used in several different ways below, so we record the orders explicitly.  This prevents the useful \(4\times4\) interaction matrix from being confused with the full jet.  The matrix appears only at second order; the third and fourth responses prolong each matrix entry.
+
+\subsection{Zeroth through fourth order}
+
+\begin{definition}[Response orders]
+Let \(X^a\in\{q,u,A,\Theta\}\).  The first four nontrivial orders of the closure-response prolongation are
+\begin{equation}
+\begin{array}{rcll}
+\text{zeroth order} &:& \TK(\Sig)=(K,\Sigp), & \text{exact closure update},\\[0.25em]
+\text{first order} &:& R_a=D_a\TK, & \text{sector source or conjugate response},\\[0.25em]
+\text{second order} &:& H_{ab}=D_bD_a\TK=D_bR_a, & \text{interaction skeleton / susceptibility},\\[0.25em]
+\text{third order} &:& T_{abc}=D_cD_bD_a\TK=D_cH_{ab}, & \text{state-variation of susceptibility},\\[0.25em]
+\text{fourth order} &:& Q_{abcd}=D_dD_cD_bD_a\TK=D_dT_{abc}, & \text{response curvature / saturation}.
+\end{array}
+\end{equation}
+\end{definition}
+
+Thus \(R_a\) says which sector responds, \(H_{ab}\) says which sector couples to which, \(T_{abc}\) says how that coupling changes with state, and \(Q_{abcd}\) records the next curvature, saturation, or closure-constraint variation of that changing coupling.
+
+\subsection{The second-response interaction matrix}
+
+At second order the response hierarchy admits a useful \(4\times4\) organization:
+\begin{equation}
+\label{eq:second-response-matrix}
+\mathsf H_K=
+\left(
+\begin{array}{cccc}
+H_{qq} & H_{qu} & H_{q\Acal} & H_{q\Theta}\\
+H_{uq} & H_{uu} & H_{u\Acal} & H_{u\Theta}\\
+H_{\Acal q} & H_{\Acal u} & H_{\Acal\Acal} & H_{\Acal\Theta}\\
+H_{\Theta q} & H_{\Theta u} & H_{\Theta\Acal} & H_{\Theta\Theta}
+\end{array}
+\right),
+\qquad
+H_{Sa}=D_aR_S.
+\end{equation}
+Rows denote the responding sector \(S\), and columns denote the perturbing sector \(a\).  The matrix \(\mathsf H_K\) is therefore the second-order interaction skeleton of exact closure response.
+
+A compact reading of the main block families is:
+\begin{center}
+\small
+\begin{tabular}{p{0.18\linewidth}p{0.37\linewidth}p{0.37\linewidth}}
+\toprule
+Block family & DRK meaning & Representative role \\
+\midrule
+\(H_{qq}\) & configuration self-response & configuration stiffness, metric/configuration variation \\
+\(H_{uu}\) & transport self-response & inertia, mass metric, kinetic representative \\
+\(H_{\Acal\Acal}\) & phase self-response & gauge, radiative, or Yang--Mills-like pure phase response \\
+\(H_{\Theta\Theta}\) & radial self-response & radial susceptibility, dark closure load, masslike self-response \\
+\(H_{qu},H_{uq}\) & configuration--transport coupling & geodesic response, drag, inertial transport through geometry \\
+\(H_{q\Acal},H_{\Acal q}\) & configuration--phase coupling & metric influence on gauge/phase fields and radiation geometry \\
+\(H_{q\Theta},H_{\Theta q}\) & configuration--radial coupling & tidal response, radial-load gradients, metric source variation \\
+\(H_{u\Acal},H_{\Acal u}\) & transport--phase coupling & gauge-covariant momentum and quantum phase transport \\
+\(H_{u\Theta},H_{\Theta u}\) & transport--radial coupling & variable inertia, Mach-like response, radial modulation of transport \\
+\(H_{\Acal\Theta},H_{\Theta\Acal}\) & phase--radial coupling & electrogravitic response, null-boundary behavior, phase modulation of radial load \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries of \(\mathsf H_K\) should not be identified directly with classical equations.  For example, general relativity is not the isolated \(H_{qq}\) block.  In this framework, the metric representative arises from the radial sector projection \(\Rcal_\Theta\), whose first terms include \(R_\Theta\), \(H_{\Theta q}\), \(H_{\Theta u}\), \(H_{\Theta\Acal}\), and \(H_{\Theta\Theta}\).
+
+\subsection{Third and fourth order prolongations of a matrix block}
+
+The third and fourth orders prolong each second-order block.  For a fixed block \(H_{Sa}\), the local state-dependent prolongation has the schematic form
+\begin{equation}
+\label{eq:block-prolongation}
+\boxed{
+H_{Sa}
+\longmapsto
+H_{Sa}
++T_{Sab}\delta X^b
++\frac12 Q_{Sabc}\delta X^b\delta X^c
++\cdots .
+}
+\end{equation}
+For instance, the phase--radial block prolongs as
+\begin{equation}
+\begin{aligned}
+H_{\Acal\Theta}
+\longmapsto{}&H_{\Acal\Theta}
++T_{\Acal\Theta q}\delta q
++T_{\Acal\Theta u}\delta u
++T_{\Acal\Theta\Acal}\delta\Acal
++T_{\Acal\Theta\Theta}\delta\Theta\\
+&+\frac12 Q_{\Acal\Theta bc}\delta X^b\delta X^c
++\cdots .
+\end{aligned}
+\end{equation}
+This is why the full DRK representative is not exhausted by the \(4\times4\) matrix.  The matrix shows what couples at second order.  The third and fourth responses show how those couplings vary, curve, saturate, or close under additional sectoral displacement.
+
+\begin{remark}[Why the fourth order is retained]
+Fourth-order terms are not included for decorative completeness.  They are the first level at which the state-dependence of a mixed susceptibility acquires its own curvature or saturation response.  In representative language, this is the natural location for nonlinear closure effects such as phase-radial saturation, radial self-response limits, transported mixed fronts, and geometry-conditioned cross-curvature.
+\end{remark}
+
+\section{The full DRK closure-response corollary}
+
+For an admissible sectoral displacement
+\begin{equation}
+\delta X=\delta X^a D_a,
+\end{equation}
+the local prolonged response of the closure update is
+\begin{equation}
+\delta\TK=
+\left(e^{\delta X^aD_a}-1\right)\TK.
+\end{equation}
+Expanding by derivative order gives
+\begin{equation}
+\label{eq:full-response}
+\boxed{
+\begin{aligned}
+\delta\TK
+={}&R_a\delta X^a
++\frac12H_{ab}\delta X^a\delta X^b
++\frac16T_{abc}\delta X^a\delta X^b\delta X^c \\
+&+\frac1{24}Q_{abcd}\delta X^a\delta X^b\delta X^c\delta X^d
++\cdots .
+\end{aligned}
+}
+\end{equation}
+Let \(\Pcal_K\) denote projection onto the maintained-kernel component and \(\Pcal_{\Sigp}\) projection onto the updated realized state.  Exact closure requires the kernel defect to vanish:
+\begin{equation}
+\label{eq:kernel-defect}
+\boxed{
+\Pcal_K(\delta\TK)=0.
+}
+\end{equation}
+The realized-state response is the complementary component
+\begin{equation}
+\label{eq:state-update}
+\boxed{
+\delta\Sigp=\Pcal_{\Sigp}(\delta\TK).
+}
+\end{equation}
+Equations \eqref{eq:full-response}--\eqref{eq:state-update} are the exact local DRK response statement before any classical equation is selected.
+
+\section{Projection discipline}
+
+For a sector \(S\in\{q,u,\Acal,\Theta\}\), define the exact sector projection
+\begin{equation}
+\label{eq:sector-proj-general}
+\boxed{
+\Rcal_S
+:=
+\Pcal_S(\delta\TK)
+=
+R_S
++H_{Sa}\delta X^a
++\frac12T_{Sab}\delta X^a\delta X^b
++\frac16Q_{Sabc}\delta X^a\delta X^b\delta X^c
++\cdots .
+}
+\end{equation}
+The exact representative in sector \(S\) is a representative reading of \(\Rcal_S\), written schematically as
+\begin{equation}
+\Pi_S(\Rcal_S).
+\end{equation}
+The classical approximation is obtained only after collapse:
+\begin{equation}
+\Rcal_S\rightsquigarrow \Rcal_S^{\cl},
+\qquad
+\Pi_S(\Rcal_S)\rightsquigarrow \Pi_S(\Rcal_S^{\cl}).
+\end{equation}
+Thus the repeated pattern is
+\begin{equation}
+\boxed{
+\Rcal_S
+\longrightarrow
+\Pi_S(\Rcal_S)
+\longrightarrow
+\Pi_S(\Rcal_S^{\cl}).
+}
+\end{equation}
+The middle term is the exact or unamputated representative.  The final term is the classical approximation.
+
+\section{Radial projection and the metric representative}
+
+The radial sector projection is
+\begin{equation}
+\boxed{
+\Rcal_\Theta
+=
+R_\Theta
++H_{\Theta a}\delta X^a
++\frac12T_{\Theta ab}\delta X^a\delta X^b
++\frac16Q_{\Theta abc}\delta X^a\delta X^b\delta X^c
++\cdots .
+}
+\end{equation}
+Expanded by the resolved directions,
+\begin{equation}
+\begin{aligned}
+\Rcal_\Theta
+={}&R_\Theta
++H_{\Theta q}\delta q
++H_{\Theta u}\delta u
++H_{\Theta\Acal}\delta\Acal
++H_{\Theta\Theta}\delta\Theta\\
+&+\frac12T_{\Theta ab}\delta X^a\delta X^b
++\cdots .
+\end{aligned}
+\end{equation}
+The exact covariant metric representative is
+\begin{equation}
+\label{eq:exact-metric-rep}
+\boxed{
+G_{\mu\nu}+\Lambda_K g_{\mu\nu}
+=
+\kappa_K[\Sigp]\,\Pi_{\cov}(\Rcal_\Theta)_{\mu\nu}.
+}
+\end{equation}
+Here \(\kappa_K[\Sigp]\) is a response-dependent coupling representative, not an exact universal constant.  In a weak classical regime one may have
+\begin{equation}
+\kappa_K[\Sigp]\rightsquigarrow \frac{8\pi G_N}{c^4},
+\end{equation}
+but the DRK object is state and projection dependent.
+
+The source side of \eqref{eq:exact-metric-rep} expands as
+\begin{equation}
+\boxed{
+\begin{aligned}
+\Pi_{\cov}(\Rcal_\Theta)_{\mu\nu}
+={}&T^{(\Theta)}_{\mu\nu}
++T^{(\Theta\Theta)}_{\mu\nu}
++T^{(q\Theta)}_{\mu\nu}
++T^{(u\Theta)}_{\mu\nu}
++T^{(\Acal\Theta)}_{\mu\nu}\\
+&+T^{(q\Acal\Theta)}_{\mu\nu}
++T^{(u\Acal\Theta)}_{\mu\nu}
++T^{(\Acal\Theta\Theta)}_{\mu\nu}
++\cdots .
+\end{aligned}
+}
+\end{equation}
+The classical general-relativistic approximation is obtained by collapsing the exact radial representative to its lowest ordinary metric source:
+\begin{equation}
+\Rcal_\Theta\rightsquigarrow R_\Theta,
+\qquad
+\Pi_{\cov}(\Rcal_\Theta)_{\mu\nu}\rightsquigarrow T_{\mu\nu},
+\qquad
+\kappa_K[\Sigp]\rightsquigarrow \frac{8\pi G_N}{c^4}.
+\end{equation}
+Then \eqref{eq:exact-metric-rep} becomes
+\begin{equation}
+\boxed{
+G_{\mu\nu}+\Lambda g_{\mu\nu}
+\approx
+\frac{8\pi G_N}{c^4}T_{\mu\nu}.
+}
+\end{equation}
+Thus classical GR is the collapsed radial metric approximation, while the exact metric representative is the unamputated radial projection of DRK closure response.
+
+\section{Phase projection and the gauge representative}
+
+The phase sector projection is
+\begin{equation}
+\boxed{
+\Rcal_\Acal
+=
+R_\Acal
++H_{\Acal a}\delta X^a
++\frac12T_{\Acal ab}\delta X^a\delta X^b
++\frac16Q_{\Acal abc}\delta X^a\delta X^b\delta X^c
++\cdots .
+}
+\end{equation}
+Expanded,
+\begin{equation}
+\begin{aligned}
+\Rcal_\Acal
+={}&R_\Acal
++H_{\Acal q}\delta q
++H_{\Acal u}\delta u
++H_{\Acal\Acal}\delta\Acal
++H_{\Acal\Theta}\delta\Theta\\
+&+\frac12T_{\Acal ab}\delta X^a\delta X^b
++\cdots .
+\end{aligned}
+\end{equation}
+The exact gauge or phase-curvature representative is written
+\begin{equation}
+\boxed{
+D^K_\mu\Fcal_K^{\mu\nu}=\Pi_{\Acal}^{\nu}(\Rcal_\Acal),
+}
+\end{equation}
+with source expansion
+\begin{equation}
+\boxed{
+\begin{aligned}
+\Pi_{\Acal}^{\nu}(\Rcal_\Acal)
+={}&J^{\nu}
++J^{(\Acal\Acal)\nu}
++J^{(u\Acal)\nu}
++J^{(q\Acal)\nu}
++J^{(\Acal\Theta)\nu}\\
+&+J^{(u\Acal\Theta)\nu}
++J^{(q\Acal\Theta)\nu}
++J^{(\Acal\Theta\Theta)\nu}
++\cdots .
+\end{aligned}
+}
+\end{equation}
+The classical Maxwell approximation is obtained by retaining only the ordinary phase-curvature and conserved-current representative:
+\begin{equation}
+\Rcal_\Acal\rightsquigarrow \Rcal_\Acal^{\cl},
+\qquad
+\Fcal_K^{\mu\nu}\rightsquigarrow F^{\mu\nu},
+\qquad
+\Pi_\Acal^\nu(\Rcal_\Acal)\rightsquigarrow J^\nu.
+\end{equation}
+This gives
+\begin{equation}
+\boxed{
+\nabla_\mu F^{\mu\nu}\approx J^\nu,
+\qquad
+\dd F\approx 0.
+}
+\end{equation}
+Thus Maxwell theory is the collapsed phase representative.  The exact phase representative contains phase-radial, transport-phase, and geometry-conditioned phase response terms.
+
+\section{Transport projection and the scalar quantum representative}
+
+The transport sector projection is
+\begin{equation}
+\boxed{
+\Rcal_u
+=
+R_u
++H_{ua}\delta X^a
++\frac12T_{uab}\delta X^a\delta X^b
++\frac16Q_{uabc}\delta X^a\delta X^b\delta X^c
++\cdots .
+}
+\end{equation}
+Expanded,
+\begin{equation}
+\begin{aligned}
+\Rcal_u
+={}&R_u
++H_{uq}\delta q
++H_{uu}\delta u
++H_{u\Acal}\delta\Acal
++H_{u\Theta}\delta\Theta\\
+&+\frac12T_{uab}\delta X^a\delta X^b
++\cdots .
+\end{aligned}
+\end{equation}
+The exact scalar/transport representative is not a primitive scalar Hamiltonian law.  It is a representative reading of \(\Rcal_u\) after choosing a clock projection, an exact-normalized measure, and a scalar transport reduction.  A schematic exact representative is
+\begin{equation}
+\boxed{
+ i\hbar_KD_t^K\psi
+ =-
+ \frac{\hbar_K^2}{2}
+ \operatorname{div}_{\mu_K}
+ \left(H_{uu}^{-1}\nabla^{\Acal}\psi\right)
+ +V_\Theta\psi+V_{u\Theta}\psi+V_{\Acal\Theta}\psi+V_{\rm mix}\psi+\cdots .
+}
+\end{equation}
+Here \(\hbar_K\) is the phase-action calibration scale of the quantum representative.  The exact phase is dimensionless; ordinary \(\hbar\) appears only after calibration of phase as action.
+
+The hidden response content of the potentials is
+\begin{equation}
+\boxed{
+V_\Theta+V_{u\Theta}+V_{\Acal\Theta}+V_{\rm mix}
+\lead
+\Pi_{\rm scal}
+\left(
+R_\Theta+H_{\Theta a}\delta X^a+H_{u\Theta}\delta u+H_{\Acal\Theta}\delta\Acal+\cdots
+\right).
+}
+\end{equation}
+The ordinary Schr\"odinger approximation follows by collapsing the transport response metric to a scalar mass, suppressing mixed response terms, and replacing the exact covariant derivative by the ordinary scalar derivative:
+\begin{equation}
+H_{uu}\rightsquigarrow m,
+\qquad
+\hbar_K\rightsquigarrow \hbar,
+\qquad
+V_\Theta+V_{u\Theta}+V_{\Acal\Theta}+V_{\rm mix}\rightsquigarrow V.
+\end{equation}
+Then the representative becomes
+\begin{equation}
+\boxed{
+ i\hbar\partial_t\psi
+ \approx
+ -\frac{\hbar^2}{2m}\Delta\psi+V\psi.
+}
+\end{equation}
+Thus Schr\"odinger form is a collapsed scalar transport approximation, not an input to the closure-response construction.
+
+\section{Spinorial representative and the Dirac approximation}
+
+The spinorial representative is conditional.  It is obtained only when the response hierarchy admits an appropriate first-order spinorial or Clifford reading.  This is not the master object of the theory; it is one representative collapse of the same response prolongation.
+
+If the transport/phase/radial response data select a first-order spinorial representative, the compact four-sector form is
+\begin{equation}
+\boxed{
+\left[
+ i\hbar_K\Gamma^a\left(D_a+\Omega_a^K\right)+\Phi_K
+\right]\Psi=0,
+\qquad a\in\{q,u,A,\Theta\}.
+}
+\end{equation}
+Here \(\hbar_K\) is the phase-action calibration scale of the quantum representative, \(\Omega_a^K\) is the closure-response connection in the selected representative, and \(\Phi_K\) is the response endomorphism not absorbed into the first-order connection.  Under a Lorentzian/spacetime collapse, this compact sector form may be represented as
+\begin{equation}
+\boxed{
+\left[
+ i\hbar_K\gamma^\mu
+ \left(
+ \nabla_\mu^{\spin}
+ +\Omega_\mu^{\resp}
+ +i\Acal_\mu
+ +\Omega_\mu^{u\Theta}
+ +\Omega_\mu^{\Acal\Theta}
+ +\cdots
+ \right)
+ -\Mcal_K[\Sigp]
+\right]\Psi=0.
+}
+\end{equation}
+The mass term is a response functional, not an intrinsic scalar primitive:
+\begin{equation}
+\boxed{
+\Mcal_K[\Sigp]
+=
+\Mcal_K(H_{uu},R_\Theta,H_{u\Theta},H_{\Acal\Theta},H_{\Theta\Theta},\ldots).
+}
+\end{equation}
+The classical Dirac approximation is obtained by suppressing response-connection and mixed terms and reducing the mass functional to a stable scalar representative:
+\begin{equation}
+\Omega_\mu^{\resp},\Omega_\mu^{u\Theta},\Omega_\mu^{\Acal\Theta}\rightsquigarrow0,
+\qquad
+\Mcal_K[\Sigp]\rightsquigarrow mc.
+\end{equation}
+Then
+\begin{equation}
+\boxed{
+(i\hbar\gamma^\mu\nabla_\mu-mc)\Psi\approx0.
+}
+\end{equation}
+Thus Dirac form is the collapsed spinorial approximation of an exact response representative.
+
+\begin{remark}[Clifford factorization]
+A Clifford factorization is not assumed in the construction of the full DRK response hierarchy.  It becomes relevant only for the spinorial representative.  If a nondegenerate response metric \(G^K_{ab}\) is selected from \(H_{ab}\), then a Clifford system would satisfy
+\begin{equation}
+\{\Gamma^a,\Gamma^b\}=2(G_K^{-1})^{ab}\mathbf 1.
+\end{equation}
+Such a factorization supplies a Dirac-like first-order reading of the second-response structure.  It is not the source of the unification itself.
+\end{remark}
+
+\section{Cross-sector terms and what classical equations amputate}
+
+The same response hierarchy contains the terms usually absent from collapsed classical equations:
+\begin{align}
+H_{\Theta\Theta}&=D_\Theta D_\Theta\TK &&\text{radial susceptibility / dark closure load},\\
+H_{\Acal\Theta}&=D_\Acal D_\Theta\TK &&\text{direct phase-radial response},\\
+T_{uu\Theta}&=D_\Theta H_{uu} &&\text{radial modulation of inertia},\\
+T_{u\Acal\Theta}&=D_uH_{\Acal\Theta} &&\text{transported mixed closure front},\\
+T_{q\Acal\Theta}&=D_qH_{\Acal\Theta} &&\text{geometry-conditioned phase-radial response},\\
+T_{\Acal\Theta\Theta}&=D_\Acal H_{\Theta\Theta} &&\text{phase modulation of radial susceptibility}.
+\end{align}
+These terms are not modifications added to classical field equations.  They are the response blocks that remain when one does not amputate the exact sector representative.
+
+\section{\texorpdfstring{Sector assignment derivations and \(\CHtwo\to\Rthree\) tests}{Sector assignment derivations and CH2 to R3 tests}}
+
+This section records the mathematical tests that make a sector assignment
+legitimate.  A response block is assigned to traditional phenomenology only
+after two steps:
+\[
+\Jcal_K^{(r)}(\CHtwo)
+\xrightarrow{\Pi_S}
+\text{sector representative}
+\xrightarrow{\PiR}
+\text{classical representative on }\Rthree .
+\]
+The first map selects a sector reading of the exact closure jet.  The second
+map is a lower-resolution spatial, boundary, or weak-field projection.  The
+assignment is valid only if the projected representative retains the defining
+mathematical characteristics of the classical phenomenon.
+
+\subsection{Projection requirements}
+
+Let
+\[
+\pi:\mathcal U\subset \CHtwo\longrightarrow \Omega\subset\Rthree
+\]
+be an admissible classical spatial projection.  It may arise from a weak
+metric chart, a boundary/contact chart, or a spatial slice after a time/entropy
+orientation has been selected.  The projected measure is
+\[
+\pi_*\mu_* = w_K(x)\,\dd^3x,
+\]
+with \(w_K\to1\) in the ordinary weak representative.  For the standard
+classical equations to retain their expected characteristics, the projection
+must satisfy the following compatibility tests:
+\begin{enumerate}[leftmargin=2em]
+\item exterior differentiation commutes with projection on phase variables,
+\[
+\PiR(\dd A)=\dd(\PiR A),
+\]
+so that \(F=\dd A\) still obeys \(\dd F=0\);
+\item divergence is the adjoint of gradient with respect to the projected
+measure,
+\[
+\int_\Omega f\,\operatorname{div}_{w_K}Y\,w_K\dd^3x
+=
+-\int_\Omega \nabla f\cdot Y\,w_K\dd^3x,
+\]
+so source equations keep their Gauss-law form;
+\item in the weak flat limit,
+\[
+\operatorname{div}_{w_K}\nabla \longrightarrow \Delta_{\Rthree},
+\]
+whose Green kernel is \(-1/(4\pi |x-y|)\);
+\item response metrics projected from Hessian blocks keep their required sign:
+positive for inertia/stability, negative or dissipative only where a damping
+slot has been proved.
+\end{enumerate}
+
+\subsection{Configuration sector: force and stiffness}
+
+The configuration assignment begins with the projected first response
+\[
+\Piq(\Rcal_q)=\PiR(R_q)+\PiR(H_{qa}\delta X^a)+\cdots .
+\]
+In a conservative mechanical representative there is a scalar potential
+\(V_K(q)\) such that the projected variation of the mechanical energy is
+\[
+\delta E_q
+=
+\int_\Omega
+\frac{\delta E_q}{\delta q^i}\,\delta q^i\,\dd^3x
+=
+\int_\Omega
+\PiR(R_q)_i\,\delta q^i\,\dd^3x .
+\]
+Thus
+\[
+\boxed{\PiR(R_q)_i=\frac{\delta E_q}{\delta q^i}},
+\qquad
+\boxed{F_i=-\PiR(R_q)_i}.
+\]
+For a point-particle potential \(V(q)\), this reduces to
+\[
+F_i=-\partial_i V.
+\]
+
+The expected classical characteristic is conservativity.  It is retained
+precisely when the projected response one-form is exact:
+\[
+\dd_{\Rthree}\bigl(\PiR(R_q)_i\,\dd q^i\bigr)=0,
+\]
+or, in vector notation,
+\[
+\nabla\times F=0.
+\]
+The second configuration response gives the stiffness matrix
+\[
+\boxed{
+\PiR(H_{qq})_{ij}
+=
+\frac{\delta^2E_q}{\delta q^j\delta q^i}
+}
+\]
+when the response chart is symmetric.  Classical elastic or stability
+phenomenology is retained only if this projected Hessian has the expected
+symmetry and sign:
+\[
+\PiR(H_{qq})_{ij}=\PiR(H_{qq})_{ji},
+\qquad
+\xi^i\PiR(H_{qq})_{ij}\xi^j\ge0
+\]
+on the stability subspace.  In the Navier--Stokes route this is the precise
+reason \(H_{qq}\) cannot be replaced by \(R_q\), \(H_{q\Theta}\),
+\(H_{\Theta\Theta}\), or a thermodynamic Hessian: only \(D_qD_q\TK\) has the
+configuration-stiffness type needed for the projected penalty slot.
+
+\subsection{Transport sector: momentum, inertia, and mass metric}
+
+The transport representative is assigned to momentum only when the projected
+transport response is the fiber derivative of a convex kinetic functional.
+Let
+\[
+K_u(q,u)=\frac12\,u^i M^K_{ij}(q,\Theta,\Acal)u^j
+\]
+be the projected transport energy.  Then
+\[
+p_i
+=
+\frac{\partial K_u}{\partial u^i}
+=
+M^K_{ij}u^j.
+\]
+The sector assignment is therefore
+\[
+\boxed{\PiR(R_u)_i=p_i},
+\qquad
+\boxed{\PiR(H_{uu})_{ij}=M^K_{ij}}.
+\]
+The ordinary \(p=mu\) law is the isotropic weak representative
+\[
+M^K_{ij}\rightsquigarrow m\,\delta_{ij}.
+\]
+
+The expected characteristics are convexity, positive inertial response, and
+the correct kinetic Hamiltonian:
+\[
+M^K_{ij}=M^K_{ji},\qquad
+\xi^iM^K_{ij}\xi^j>0,
+\qquad
+H_u(p)=\frac12p_i(M_K^{-1})^{ij}p_j.
+\]
+If a radial or phase block changes the inertia, that change must enter through
+the mixed derivatives
+\[
+\PiR(H_{u\Theta})_{ij}=\partial_\Theta M^K_{ij},
+\qquad
+\PiR(H_{u\Acal})_{ij}=\partial_{\Acal}M^K_{ij},
+\]
+not by changing the definition of momentum after projection.
+
+\subsection{Phase sector: gauge field, current, and charge conservation}
+
+The phase sector begins from
+\[
+\Xi_K=\log\widehat\Phi_K=-d_K+iS_K,
+\qquad
+\Theta:=d_K,\qquad A:=\dd S_K.
+\]
+The projected phase potential is
+\[
+A_\mu:=\PiR(\Acal)_\mu,
+\qquad
+F_{\mu\nu}:=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\]
+Because \(F=\dd A\), the homogeneous Maxwell equation is automatic if
+projection commutes with \(\dd\):
+\[
+\boxed{\dd F=0}.
+\]
+
+The inhomogeneous equation is obtained by varying an exact phase
+representative.  In the weak representative write
+\[
+S_A[A]
+=
+\int
+\left(
+-\frac14 Z_K F_{\mu\nu}F^{\mu\nu}
++A_\mu J^\mu
+\right)\dd^4x
+\]
+plus mixed response corrections.  Variation gives
+\[
+\delta S_A
+=
+\int
+\left(
+\partial_\mu(Z_KF^{\mu\nu})+J^\nu
+\right)\delta A_\nu\,\dd^4x
+\]
+up to boundary terms, with sign depending on the current convention.  Thus the
+phase representative has the form
+\[
+\boxed{
+D^K_\mu \Fcal_K^{\mu\nu}
+=
+\PiA^\nu(\Rcal_\Acal)
+}
+\]
+and the Maxwell collapse is
+\[
+Z_K\rightsquigarrow1,\qquad
+\PiA^\nu(\Rcal_\Acal)\rightsquigarrow J^\nu,
+\qquad
+\boxed{\partial_\mu F^{\mu\nu}=J^\nu}.
+\]
+
+Gauge invariance is the characteristic that must survive.  Under
+\(A\mapsto A+\dd\lambda\), the source term changes by
+\[
+\delta_\lambda S_A
+=
+\int J^\mu\partial_\mu\lambda\,\dd^4x
+=
+-\int(\partial_\mu J^\mu)\lambda\,\dd^4x.
+\]
+Therefore gauge invariance forces
+\[
+\boxed{\partial_\mu J^\mu=0}.
+\]
+On a classical \(\Rthree\) slice this gives
+\[
+\nabla\cdot B=0,\qquad
+\partial_tB+\nabla\times E=0,\qquad
+\nabla\cdot E=\rho,\qquad
+\nabla\times B-\partial_tE=J.
+\]
+The phase assignment is therefore valid only when \(R_\Acal\) projects to a
+current-like object and \(H_{\Acal\Acal}\) projects to a gauge-curvature
+stiffness/susceptibility without breaking charge conservation.
+
+\subsection{Radial sector: gravity, Poisson limit, and dark susceptibility}
+
+The radial sector is assigned to metric load by the weak scalar identification
+\[
+\Theta=\Phi/c^2.
+\]
+The projected weak radial energy is
+\[
+E_\Theta[\Phi]
+=
+\int_{\Rthree}
+\left(
+\frac{1}{8\pi\overline G_K}|\nabla\Phi|^2+\rho_{\cl}\Phi
+\right)\dd^3x,
+\]
+with the sign of \(\Phi\) fixed by the gravitational convention.  Variation
+gives
+\[
+\delta E_\Theta
+=
+\int_{\Rthree}
+\left(
+-\frac{1}{4\pi\overline G_K}\Delta\Phi+\rho_{\cl}
+\right)\delta\Phi\,\dd^3x,
+\]
+so the stationary equation is
+\[
+\boxed{\Delta\Phi=4\pi\overline G_K\rho_{\cl}}.
+\]
+Thus the radial assignment is
+\[
+\boxed{\Pimet(R_\Theta)\leadsto \rho_{\cl}}
+\]
+only after weak metric projection.
+
+The expected \(\Rthree\) characteristic is Gauss/Newton behavior.  For a point
+source \(M\delta_0\),
+\[
+\Delta\Phi=4\pi\overline G_KM\delta_0
+\quad\Longrightarrow\quad
+\Phi(r)=-\frac{\overline G_KM}{r},
+\qquad
+g(r)=-\nabla\Phi=-\frac{\overline G_KM}{r^2}\hat r.
+\]
+This inverse-square law is not a \(\CHtwo\) primitive.  It is the Green-kernel
+property of the projected \(\Rthree\) Laplacian.
+
+The second radial response is a susceptibility, not another first source.  A
+minimal projected form is
+\[
+\boxed{
+\nabla\cdot\left[
+\mu\!\left(\frac{|\nabla\Phi|}{a_\Theta}\right)\nabla\Phi
+\right]
+=
+4\pi\overline G_K\rho_b
+}
+\]
+with residual source
+\[
+\boxed{
+\rho_\Theta^{(2)}
+=
+\frac{1}{4\pi\overline G_K}
+\nabla\cdot\left[
+(1-\mu)\nabla\Phi
+\right].
+}
+\]
+Thus
+\[
+\Pimet(H_{\Theta\Theta})\leadsto \rho_\Theta^{(2)}
+\]
+is valid only as a metric-visible susceptibility residual.  It retains the
+classical dark-matter phenomenology when it gives the expected exterior law
+\[
+g\simeq\sqrt{a_\Theta g_b},
+\qquad
+v_f^4=\overline G_KM_ba_\Theta,
+\qquad
+\rho_\Theta^{(2)}(r)\simeq
+\frac{v_f^2}{4\pi\overline G_Kr^2}.
+\]
+
+\subsection{Spinorial sector: conditional Dirac collapse}
+
+There is no primitive spinor sector in the closure law.  A Dirac-like equation
+is assigned only if the second response supplies a nondegenerate representative
+metric \(G^K_{ab}\) and a Clifford factorization
+\[
+\{\Gamma^a,\Gamma^b\}=2(G_K^{-1})^{ab}\mathbf1.
+\]
+Then the first-order operator
+\[
+\mathcal D_K
+=
+i\hbar_K\Gamma^a(D_a+\Omega_a^K)+\Phi_K
+\]
+is a square root of a second-order response operator:
+\[
+\mathcal D_K^2
+=
+-\hbar_K^2(G_K^{-1})^{ab}D_aD_b
++\frac{i\hbar_K^2}{2}\Gamma^a\Gamma^b\mathcal F^K_{ab}
++\Phi_K^2+\cdots .
+\]
+The ordinary Dirac equation is recovered only after a Lorentzian/spacetime
+collapse and a stable scalar mass representative:
+\[
+\mathcal D_K\Psi=0
+\rightsquigarrow
+(i\hbar\gamma^\mu\nabla_\mu-mc)\Psi=0.
+\]
+The expected characteristics are Lorentz covariance, the dispersion relation
+\[
+E^2=p^2c^2+m^2c^4,
+\]
+and the conserved current
+\[
+j^\mu=\overline\Psi\gamma^\mu\Psi,
+\qquad
+\nabla_\mu j^\mu=0.
+\]
+If these do not follow from the selected response metric, connection, and mass
+functional, the spinorial assignment has not been established.
+
+\subsection{Mixed-block assignment tests}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.18\linewidth}p{0.35\linewidth}p{0.37\linewidth}}
+\toprule
+Block & Projected mathematics & Classical characteristic to retain \\
+\midrule
+\(H_{q\Theta}\) &
+\(\partial_i\partial_j\Phi\), tidal-gradient response, or variation of force
+under radial load. &
+Geodesic-deviation/tidal symmetry; not a replacement for \(H_{\Theta\Theta}\). \\
+\(H_{u\Acal}\) &
+Minimal-coupling correction \(p_i\mapsto p_i-QA_i\). &
+Lorentz force \(m\dot v=Q(E+v\times B)\) and gauge covariance. \\
+\(H_{u\Theta}\) &
+\(\partial_\Theta M^K_{ij}\) or radial modulation of transport metric. &
+Positive inertia after modulation; no sign flip without a stability theorem. \\
+\(H_{\Acal\Theta}\) &
+Curvature-coupled phase equation
+\(\partial_\mu(Z(\Theta)F^{\mu\nu})=J^\nu\). &
+Gauge invariance and \(\partial_\nu J^\nu=0\) must survive. \\
+\(T_{u\Acal\Theta}\) &
+Transport derivative of the phase-radial coupling. &
+May represent transported mixed fronts only if support, propagation speed, and
+conservation audits pass. \\
+\(T_{q\Acal\Theta}\) &
+Configuration derivative of phase-radial coupling. &
+Geometry-conditioned phase response; must preserve gauge and metric projection
+rules. \\
+\(T_{\Acal\Theta\Theta}\) &
+Phase derivative of radial susceptibility. &
+Radiative modulation of dark/radial response; not a new primitive charge. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mathematical decision rule is:
+\[
+\boxed{
+\begin{minipage}{0.88\linewidth}
+\centering
+Assign a sector block to a classical phenomenon only if its projected operator
+has the same variational source, symmetry, conservation law, and
+Green/dispersion behavior as that phenomenon.
+\end{minipage}
+}
+\]
+
+\section{Status and theorem targets}
+
+The construction above is a formal architecture and theorem target.  Its exact inputs are \(\TK(\Sig)=(K,\Sigp)\), the resolved sector directions, and the covariant operator prolongation of \(\TK\).  The main theorem targets are:
+\begin{enumerate}[leftmargin=2em]
+\item prove the canonical response pairing that gives precise representative metrics from \(H_{ab}\);
+\item identify the admissible subbundles on which sector representatives are nondegenerate;
+\item derive the exact radial, phase, transport, and spinorial representative maps from the closure package rather than imposing them externally;
+\item prove the projected conservation identities for the metric and phase representatives;
+\item derive the collapsed classical equations as controlled approximations of their exact sector representatives;
+\item determine which mixed terms survive in the weak, galactic, high-field, or quantum limits.
+\end{enumerate}
+
+\section{Conclusion}
+
+The unified object is the full DRK closure-response prolongation, not any one classical equation.  Each sector has an exact projection.  Each exact projection has an unamputated representative.  Each familiar classical equation appears only after collapse of that representative.  Therefore general relativity, Maxwell theory, Schr\"odinger mechanics, and Dirac theory are not separately fundamental laws that must later be coupled.  They are collapsed sectoral approximations of the same exact closure-response hierarchy.  The extended versions of those equations are not external modifications; they are the natural representatives obtained before the mixed and higher-order response terms are suppressed.
+
+\begin{thebibliography}{9}
+\bibitem{DRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{FPL} K. J. Kreder III, \emph{No Free Parameters -- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of CH2}, preprint, 2026.
+\bibitem{Thermo} K. J. Kreder III, \emph{Exact Thermodynamic Laws on the Forced CH2 Geometry}, preprint, 2026.
+\bibitem{Forces} K. J. Kreder III, \emph{Generalized Forces from Exact Closure: Mass, Charge, Magnetism, Inertia, and Metric Response as Sector-Resolved Derivatives of the Closure Operator}, preprint, 2026.
+\bibitem{EGR} K. J. Kreder III, \emph{Extended General Relativity: A Projection of Distinguished Reproducing Kernel Closure Response}, preprint, 2026.
+\bibitem{Quantum} K. J. Kreder III, \emph{Quantum Kinematics and Schr\"odinger Form from Distinguished Reproducing Kernel}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

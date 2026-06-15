@@ -148,20 +148,21 @@ theorem reproduction_without_admissibility_witness
     Reproduction ∧ Not Admissibility := by
   exact ⟨hReproduction, hNotAdmissibility⟩
 
-/-- A Gödel witness-state is a whole target-domain state plus the status the
-transfer argument asks the target to recognize. -/
-structure GodelWitnessState (State : Type u) where
+/-- A Gödel witness-state is a whole target-domain state plus an object-level
+status the transfer argument asks the target to recognize. -/
+structure GodelWitnessState (State Status : Type u) where
   witnessState : State
-  assertedStatus : Prop
+  assertedStatus : Status
 
 /-- Gödel non-transfer: target authority requires both whole-state admission
 and reproduction of the asserted status.  Failure of either condition blocks
 transfer. -/
 theorem godel_nonTransfer
     {State : Type u}
+    {Status : Type u}
     (Admitted : State -> Prop)
-    (StatusReproduced : State -> Prop -> Prop)
-    (W : GodelWitnessState State)
+    (StatusReproduced : State -> Status -> Prop)
+    (W : GodelWitnessState State Status)
     (TargetAuthority : Prop)
     (hAuthorityRequires :
       TargetAuthority ->
@@ -215,265 +216,419 @@ theorem interpreted_consequence_preserves_admissibility
           AdmittedPhysical (Interp b) := by
   exact hAuthorityRequires hAuthority
 
-/-- A closed object-level logical package.
+/-- An object is represented inside a DRK state when some state witness carries
+that object under the branch-local representation relation. -/
+def DRKStateRepresents
+    (state : Domain -> Prop)
+    (Represents : Domain -> Object -> Prop)
+    (object : Object) : Prop :=
+  exists witness, state witness ∧ Represents witness object
 
-The connectives and rules here are not Lean's connectives.  They are
-branch-local operations on object-language formulas, together with the laws
-that certify those operations as closed logical constructors/rules.
+/-- Object-by-object DRK input admissibility. -/
+def DRKInputAdmissibleObject
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (object : Object) : Prop :=
+  DRKStateRepresents E.input Represents object
+
+/-- Object-by-object DRK closure.  This is the object-level property that
+replaces a separate logical arena. -/
+def DRKClosedObject
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (object : Object) : Prop :=
+  DRKStateRepresents E.output Represents object
+
+/-- Object-by-object DRK authority: an object has authority only by being
+closed in the output of the single DRK root. -/
+def DRKAuthoritativeObject
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (object : Object) : Prop :=
+  DRKClosedObject E Represents object
+
+/-- A DRK-native set is a state predicate over the one DRK root's domain. -/
+abbrev DRKNativeSet (E : DistinguishedReproducingKernel.DRKEquation) : Type u :=
+  E.Domain -> Prop
+
+/-- Native subset is the DRK substate relation, not imported set theory. -/
+def DRKNativeSubset
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (A B : DRKNativeSet E) : Prop :=
+  DistinguishedReproducingKernel.Substate A B
+
+/-- Native proper subset is the DRK strict-substate relation. -/
+def DRKNativeProperSubset
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (A B : DRKNativeSet E) : Prop :=
+  DistinguishedReproducingKernel.StrictSubstate A B
+
+/-- Elementwise input-admissibility for a native set: every member lies in the
+DRK input state. -/
+def DRKInputAdmissibleNativeSet
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E) : Prop :=
+  DRKNativeSubset E S E.input
+
+/-- Elementwise closure for a native set: every member survives in the DRK
+output state. -/
+def DRKClosedNativeSet
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E) : Prop :=
+  DRKNativeSubset E S E.output
+
+/-- Native-set authority requires elementwise DRK closure. -/
+def DRKAuthoritativeNativeSet
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E) : Prop :=
+  DRKClosedNativeSet E S
+
+/-- Native subset is reflexive. -/
+theorem drk_native_subset_refl
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E) :
+    DRKNativeSubset E S S := by
+  intro x hx
+  exact hx
+
+/-- Native subset is transitive. -/
+theorem drk_native_subset_trans
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (A B C : DRKNativeSet E)
+    (hAB : DRKNativeSubset E A B)
+    (hBC : DRKNativeSubset E B C) :
+    DRKNativeSubset E A C := by
+  intro x hx
+  exact hBC x (hAB x hx)
+
+/-- The DRK basis native set is input-admissible. -/
+theorem basis_native_set_input_admissible
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKInputAdmissibleNativeSet E E.basis := by
+  exact DistinguishedReproducingKernel.DRKEquation.substate_input E
+
+/-- The DRK basis native set is closed in the output. -/
+theorem basis_native_set_closed
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKClosedNativeSet E E.basis := by
+  exact DistinguishedReproducingKernel.DRKEquation.substate_output E
+
+/-- The input native set is input-admissible by reflexivity. -/
+theorem input_native_set_input_admissible
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKInputAdmissibleNativeSet E E.input := by
+  exact drk_native_subset_refl E E.input
+
+/-- The output native set is closed by reflexivity. -/
+theorem output_native_set_closed
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKClosedNativeSet E E.output := by
+  exact drk_native_subset_refl E E.output
+
+/-- The DRK basis is properly contained in the input native set. -/
+theorem basis_native_set_proper_input
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKNativeProperSubset E E.basis E.input := by
+  exact DistinguishedReproducingKernel.DRKEquation.strictSubstate_input E
+
+/-- The DRK basis is properly contained in the output native set. -/
+theorem basis_native_set_proper_output
+    (E : DistinguishedReproducingKernel.DRKEquation) :
+    DRKNativeProperSubset E E.basis E.output := by
+  exact DistinguishedReproducingKernel.DRKEquation.strictSubstate_output E
+
+/-- A basis member is an input-admissible member. -/
+theorem basis_member_input_admissible
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain)
+    (hx : E.basis x) :
+    E.input x := by
+  exact DistinguishedReproducingKernel.DRKEquation.substate_input E x hx
+
+/-- A basis member is a closed/output member. -/
+theorem basis_member_closed
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain)
+    (hx : E.basis x) :
+    E.output x := by
+  exact DistinguishedReproducingKernel.DRKEquation.substate_output E x hx
+
+/-- A closed native-set member is an output member. -/
+theorem closed_native_set_member_output
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E)
+    (hClosed : DRKClosedNativeSet E S)
+    (x : E.Domain)
+    (hx : S x) :
+    E.output x := by
+  exact hClosed x hx
+
+/-- An input-admissible native-set member is an input member. -/
+theorem input_admissible_native_set_member_input
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E)
+    (hAdmitted : DRKInputAdmissibleNativeSet E S)
+    (x : E.Domain)
+    (hx : S x) :
+    E.input x := by
+  exact hAdmitted x hx
+
+/-- If a native set has no elementwise DRK closure, it has no native-set
+authority. -/
+theorem no_native_set_authority_without_drk_closure
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (NativeSetAuthority : DRKNativeSet E -> Prop)
+    (S : DRKNativeSet E)
+    (hAuthorityRequiresDRK :
+      forall S, NativeSetAuthority S -> DRKClosedNativeSet E S)
+    (hNotClosed : Not (DRKClosedNativeSet E S)) :
+    Not (NativeSetAuthority S) := by
+  intro hAuthority
+  exact hNotClosed (hAuthorityRequiresDRK S hAuthority)
+
+/-- A native singleton is the state predicate containing exactly one DRK-domain
+element. -/
+def DRKNativeSingleton
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain) : DRKNativeSet E :=
+  fun y => y = x
+
+/-- A singleton native set is input-admissible when its element is in the DRK
+input state. -/
+theorem native_singleton_input_admissible
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain)
+    (hx : E.input x) :
+    DRKInputAdmissibleNativeSet E (DRKNativeSingleton E x) := by
+  intro y hy
+  rw [hy]
+  exact hx
+
+/-- A singleton native set is closed when its element is in the DRK output
+state. -/
+theorem native_singleton_closed
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain)
+    (hx : E.output x) :
+    DRKClosedNativeSet E (DRKNativeSingleton E x) := by
+  intro y hy
+  rw [hy]
+  exact hx
+
+/-- A singleton native set is not closed when its element is not in the DRK
+output state. -/
+theorem native_singleton_not_closed_without_output
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (x : E.Domain)
+    (hNotOutput : Not (E.output x)) :
+    Not (DRKClosedNativeSet E (DRKNativeSingleton E x)) := by
+  intro hClosed
+  exact hNotOutput (hClosed x rfl)
+
+/-- Any native set with a member outside the output state is not DRK-closed. -/
+theorem native_set_not_closed_from_output_countermember
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E)
+    (x : E.Domain)
+    (hx : S x)
+    (hNotOutput : Not (E.output x)) :
+    Not (DRKClosedNativeSet E S) := by
+  intro hClosed
+  exact hNotOutput (hClosed x hx)
+
+/-- Input-admissibility of a native set does not rescue a member that fails
+output closure. -/
+theorem input_admissible_native_set_not_closed_from_output_countermember
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S : DRKNativeSet E)
+    (_hInputAdmissible : DRKInputAdmissibleNativeSet E S)
+    (x : E.Domain)
+    (hx : S x)
+    (hNotOutput : Not (E.output x)) :
+    Not (DRKClosedNativeSet E S) := by
+  exact native_set_not_closed_from_output_countermember
+    E S x hx hNotOutput
+
+/-- A native subset of a closed native set is closed elementwise.  This is not a
+composition principle for objects; it only says membership in the smaller
+state still lands in the DRK output. -/
+theorem native_subset_closed_of_closed_superset
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (S T : DRKNativeSet E)
+    (hST : DRKNativeSubset E S T)
+    (hTClosed : DRKClosedNativeSet E T) :
+    DRKClosedNativeSet E S := by
+  exact drk_native_subset_trans E S T E.output hST hTClosed
+
+/-- A basis-carried object is DRK-closed because the single DRK root places the
+basis inside the output state. -/
+theorem drk_closed_object_from_basis_witness
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (object : Object)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hRepresents : Represents witness object) :
+    DRKClosedObject E Represents object := by
+  exact ⟨witness,
+    DistinguishedReproducingKernel.DRKEquation.substate_output
+      E witness hBasis,
+    hRepresents⟩
+
+/-- An output-carried object is DRK-closed. -/
+theorem drk_closed_object_from_output_witness
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (object : Object)
+    (witness : E.Domain)
+    (hOutput : E.output witness)
+    (hRepresents : Represents witness object) :
+    DRKClosedObject E Represents object := by
+  exact ⟨witness, hOutput, hRepresents⟩
+
+/-- Every authoritative object must carry the DRK-closed property. -/
+theorem every_authoritative_object_is_drk_closed
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (Authority : Object -> Prop)
+    (hAuthorityRequiresDRK :
+      forall object, Authority object -> DRKClosedObject E Represents object) :
+    forall object, Authority object -> DRKClosedObject E Represents object := by
+  exact hAuthorityRequiresDRK
+
+/-- If an object has no DRK-closed witness, it has no authority. -/
+theorem no_object_authority_without_drk_closure
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Object -> Prop)
+    (Authority : Object -> Prop)
+    (object : Object)
+    (hAuthorityRequiresDRK :
+      forall object, Authority object -> DRKClosedObject E Represents object)
+    (hNotClosed : Not (DRKClosedObject E Represents object)) :
+    Not (Authority object) := by
+  intro hAuthority
+  exact hNotClosed (hAuthorityRequiresDRK object hAuthority)
+
+/-- Candidate connectives are ordinary objects.  They have logical authority
+only if they satisfy the same object-by-object DRK closure property. -/
+theorem connective_authority_requires_drk_closure
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Connective -> Prop)
+    (ConnectiveAuthority : Connective -> Prop)
+    (connective : Connective)
+    (hAuthorityRequiresDRK :
+      forall connective,
+        ConnectiveAuthority connective ->
+          DRKClosedObject E Represents connective)
+    (hAuthority : ConnectiveAuthority connective) :
+    DRKClosedObject E Represents connective := by
+  exact hAuthorityRequiresDRK connective hAuthority
+
+/-- Candidate inference rules are ordinary objects.  They have rule authority
+only if they satisfy the same object-by-object DRK closure property. -/
+theorem rule_authority_requires_drk_closure
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    (Represents : E.Domain -> Rule -> Prop)
+    (RuleAuthority : Rule -> Prop)
+    (rule : Rule)
+    (hAuthorityRequiresDRK :
+      forall rule, RuleAuthority rule -> DRKClosedObject E Represents rule)
+    (hAuthority : RuleAuthority rule) :
+    DRKClosedObject E Represents rule := by
+  exact hAuthorityRequiresDRK rule hAuthority
+
+/-- Pairwise DRK closure does not by itself authorize a composite object.
+
+The theorem is deliberately negative in shape: even if both components are
+DRK-closed, a composite remains unauthorized whenever it lacks its own
+DRK-closed witness.
 -/
-structure ClosedLogicalOperations (Object Formula : Type u) where
-  ClosedFormula : Formula -> Prop
-  implies : Formula -> Formula -> Formula
-  conjoin : Formula -> Formula -> Formula
-  negate : Formula -> Formula
-  disjoin : Formula -> Formula -> Formula
-  iffFormula : Formula -> Formula -> Formula
-  forAllFormula : (Object -> Formula) -> Formula
-  existsFormula : (Object -> Formula) -> Formula
-  ClosedImplication : Formula -> Formula -> Formula -> Prop
-  ClosedConjunction : Formula -> Formula -> Formula -> Prop
-  ClosedNegation : Formula -> Formula -> Prop
-  ClosedDisjunction : Formula -> Formula -> Formula -> Prop
-  ClosedEquivalence : Formula -> Formula -> Formula -> Prop
-  ClosedUniversal : (Object -> Formula) -> Formula -> Prop
-  ClosedExistential : (Object -> Formula) -> Formula -> Prop
-  implication_closed :
-    forall antecedent consequent,
-      ClosedImplication antecedent consequent
-        (implies antecedent consequent)
-  conjunction_closed :
-    forall left right, ClosedConjunction left right (conjoin left right)
-  negation_closed : forall formula, ClosedNegation formula (negate formula)
-  disjunction_closed :
-    forall left right, ClosedDisjunction left right (disjoin left right)
-  equivalence_closed :
-    forall left right, ClosedEquivalence left right (iffFormula left right)
-  universal_closed :
-    forall body, ClosedUniversal body (forAllFormula body)
-  existential_closed :
-    forall body, ClosedExistential body (existsFormula body)
-  modusPonens_closed :
-    forall antecedent consequent,
-      ClosedFormula (implies antecedent consequent) ->
-      ClosedFormula antecedent ->
-      ClosedFormula consequent
-  conjunction_left_closed :
-    forall left right,
-      ClosedFormula (conjoin left right) -> ClosedFormula left
-  conjunction_right_closed :
-    forall left right,
-      ClosedFormula (conjoin left right) -> ClosedFormula right
-
-/-- Extract any object-level logical package carried by a DRK output witness.
-
-This is the key move: the later connective theorems consume the package
-extracted from the single DRK root instead of assuming each rule separately.
--/
-def closedLogic_from_drk_output
+theorem closed_objects_do_not_imply_closed_composite
     (E : DistinguishedReproducingKernel.DRKEquation)
-    (ClosedLogic : Type u)
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput : E.output witness -> ClosedLogic) :
-    ClosedLogic := by
-  exact hReadOutput
-    (DistinguishedReproducingKernel.DRKEquation.substate_output
-      E witness hBasis)
+    (Represents : E.Domain -> Object -> Prop)
+    (combine : Object -> Object -> Object)
+    (left right : Object)
+    (_hLeftClosed : DRKClosedObject E Represents left)
+    (_hRightClosed : DRKClosedObject E Represents right)
+    (hCompositeNotClosed :
+      Not (DRKClosedObject E Represents (combine left right))) :
+    Not (DRKClosedObject E Represents (combine left right)) := by
+  exact hCompositeNotClosed
 
-/-- Extract the full closed object-level logical package from DRK output. -/
-def closedLogicalOperations_from_drk_output
+/-- A composite gains DRK closure only when the composite itself has an output
+witness. -/
+theorem composite_closed_from_own_output_witness
     (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
+    (Represents : E.Domain -> Object -> Prop)
+    (combine : Object -> Object -> Object)
+    (left right : Object)
     (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    ClosedLogicalOperations Object Formula := by
-  exact closedLogic_from_drk_output
-    E (ClosedLogicalOperations Object Formula) witness hBasis hReadOutput
+    (hOutput : E.output witness)
+    (hRepresentsComposite : Represents witness (combine left right)) :
+    DRKClosedObject E Represents (combine left right) := by
+  exact drk_closed_object_from_output_witness
+    E Represents (combine left right) witness hOutput hRepresentsComposite
 
-namespace ClosedLogicalOperations
-
-/-- Object-level implication extracted from the DRK-produced logical package. -/
-theorem implication_from_drk_logic
+/-- A composite object has authority only by carrying its own DRK closure
+property, not by inheriting authority from its components. -/
+theorem composite_authority_requires_own_drk_closure
     (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall antecedent consequent,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedImplication
-        antecedent consequent
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).implies antecedent consequent) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).implication_closed
+    (Represents : E.Domain -> Object -> Prop)
+    (combine : Object -> Object -> Object)
+    (CompositeAuthority : Object -> Prop)
+    (left right : Object)
+    (hAuthorityRequiresDRK :
+      forall object,
+        CompositeAuthority object ->
+          DRKClosedObject E Represents object)
+    (hAuthority : CompositeAuthority (combine left right)) :
+    DRKClosedObject E Represents (combine left right) := by
+  exact hAuthorityRequiresDRK (combine left right) hAuthority
 
-/-- Object-level conjunction extracted from the DRK-produced logical package. -/
-theorem conjunction_from_drk_logic
+/-- A candidate Boolean value is just another object: it has Boolean authority
+only if that value itself is DRK-closed. -/
+theorem boolean_value_authority_requires_drk_closure
     (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall left right,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedConjunction
-        left right
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).conjoin left right) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).conjunction_closed
+    (Represents : E.Domain -> BooleanValue -> Prop)
+    (BooleanValueAuthority : BooleanValue -> Prop)
+    (value : BooleanValue)
+    (hAuthorityRequiresDRK :
+      forall value,
+        BooleanValueAuthority value ->
+          DRKClosedObject E Represents value)
+    (hAuthority : BooleanValueAuthority value) :
+    DRKClosedObject E Represents value := by
+  exact hAuthorityRequiresDRK value hAuthority
 
-/-- Object-level negation extracted from the DRK-produced logical package. -/
-theorem negation_from_drk_logic
+/-- A candidate Boolean operation is also just another object: no truth table or
+operation gains authority without its own DRK-closed object. -/
+theorem boolean_operation_authority_requires_drk_closure
     (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall formula,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedNegation formula
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).negate formula) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).negation_closed
+    (Represents : E.Domain -> BooleanOperation -> Prop)
+    (BooleanOperationAuthority : BooleanOperation -> Prop)
+    (operation : BooleanOperation)
+    (hAuthorityRequiresDRK :
+      forall operation,
+        BooleanOperationAuthority operation ->
+          DRKClosedObject E Represents operation)
+    (hAuthority : BooleanOperationAuthority operation) :
+    DRKClosedObject E Represents operation := by
+  exact hAuthorityRequiresDRK operation hAuthority
 
-/-- Object-level disjunction extracted from the DRK-produced logical package. -/
-theorem disjunction_from_drk_logic
+/-- A candidate set is an object too.  Set authority comes from DRK closure of
+the set object itself, not from importing an external set theory. -/
+theorem set_object_authority_requires_drk_closure
     (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall left right,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedDisjunction
-        left right
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).disjoin left right) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).disjunction_closed
-
-/-- Object-level equivalence extracted from the DRK-produced logical package. -/
-theorem equivalence_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall left right,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedEquivalence
-        left right
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).iffFormula left right) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).equivalence_closed
-
-/-- Object-level universal quantification extracted from the DRK package. -/
-theorem universal_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall body,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedUniversal body
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).forAllFormula body) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).universal_closed
-
-/-- Object-level existential quantification extracted from the DRK package. -/
-theorem existential_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula) :
-    forall body,
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedExistential body
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).existsFormula body) := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).existential_closed
-
-/-- Closed modus ponens extracted from the DRK-produced logical package. -/
-theorem modusPonens_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula)
-    (antecedent consequent : Formula)
-    (hClosedImplication :
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedFormula
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).implies antecedent consequent))
-    (hClosedAntecedent :
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedFormula antecedent) :
-    (closedLogicalOperations_from_drk_output
-      E witness hBasis hReadOutput).ClosedFormula consequent := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).modusPonens_closed
-      antecedent consequent hClosedImplication hClosedAntecedent
-
-/-- Closed conjunction-left elimination extracted from the DRK package. -/
-theorem conjunction_left_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula)
-    (left right : Formula)
-    (hClosedConjunction :
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedFormula
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).conjoin left right)) :
-    (closedLogicalOperations_from_drk_output
-      E witness hBasis hReadOutput).ClosedFormula left := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).conjunction_left_closed
-      left right hClosedConjunction
-
-/-- Closed conjunction-right elimination extracted from the DRK package. -/
-theorem conjunction_right_from_drk_logic
-    (E : DistinguishedReproducingKernel.DRKEquation)
-    {Object Formula : Type u}
-    (witness : E.Domain)
-    (hBasis : E.basis witness)
-    (hReadOutput :
-      E.output witness -> ClosedLogicalOperations Object Formula)
-    (left right : Formula)
-    (hClosedConjunction :
-      (closedLogicalOperations_from_drk_output
-        E witness hBasis hReadOutput).ClosedFormula
-        ((closedLogicalOperations_from_drk_output
-          E witness hBasis hReadOutput).conjoin left right)) :
-    (closedLogicalOperations_from_drk_output
-      E witness hBasis hReadOutput).ClosedFormula right := by
-  exact (closedLogicalOperations_from_drk_output
-    E witness hBasis hReadOutput).conjunction_right_closed
-      left right hClosedConjunction
-
-end ClosedLogicalOperations
+    (Represents : E.Domain -> SetObject -> Prop)
+    (SetAuthority : SetObject -> Prop)
+    (setObject : SetObject)
+    (hAuthorityRequiresDRK :
+      forall setObject,
+        SetAuthority setObject ->
+          DRKClosedObject E Represents setObject)
+    (hAuthority : SetAuthority setObject) :
+    DRKClosedObject E Represents setObject := by
+  exact hAuthorityRequiresDRK setObject hAuthority
 
 /-- The single DRK root can be consumed as an admitted production event by any
 logic layer whose state type is the DRK predicate-state type.

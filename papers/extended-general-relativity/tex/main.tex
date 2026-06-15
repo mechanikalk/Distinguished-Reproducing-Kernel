@@ -1,0 +1,847 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\newcommand{\PiMet}{\Pi_{\rm met}}
+\newcommand{\PiRad}{\Pi_\Theta}
+\newcommand{\PiCov}{\Pi_{\rm cov}}
+\newcommand{\PiTr}{\Pi_{\rm tr}}
+\newcommand{\PhiHat}{\widehat{\Phi}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Srep}{\mathsf S}
+\newcommand{\Resp}{\mathcal R}
+\newcommand{\Cgeom}{\mathcal C_K}
+
+\title{Extended General Relativity\\
+\large A Projection of Distinguished Reproducing Kernel Closure Response}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper treats \emph{Extended General Relativity} as the covariant metric representative of Distinguished Reproducing Kernel (DRK) closure response when the cross terms of the sectoral response hierarchy are retained. It does not treat the Einstein equation as a primitive field equation, nor does it extend general relativity by appending phenomenological scalar fields, curvature functions, torsion tensors, or extra dimensions. In DRK, the extension is what remains when the radial source side is read as the unamputated response hierarchy of the exact closure operator rather than as a single classical stress-energy representative. The exact DRK objects are the closure update $\TK(\Sig)=(K,\Sig')$, the sectoral directions $q,u,\cA,\Theta$, and their response hierarchy $R_a=D_a\TK$, $H_{ab}=D_bD_a\TK$, and $T_{abc}=D_cD_bD_a\TK$. The usual Einstein equation appears only as a lowest covariant metric representative of the first radial closure response $R_\Theta$ under the suppression or absorption of off-diagonal sectors. Once cross terms are retained, the radial metric representative receives contributions from radial self-response $H_{\Theta\Theta}$, transport-radial response $H_{u\Theta}$, configuration-radial response $H_{q\Theta}$, and direct phase-radial response $H_{\cA\Theta}$, together with their third-order variations. The resulting structure is not ``GR plus arbitrary correction terms,'' but a block-coupled closure-response source whose metric equation is a projected representative of the radial row of the exact response matrix. The final representative equation has the Einstein form on the left-hand side, while the right-hand side is replaced by an effective closure-response source containing the ordinary radial source together with radial susceptibility, transport-radial, configuration-radial, and phase-radial cross terms. In DRK, ordinary stress-energy is only one classical representative of radial closure load; the full source side includes metric susceptibility, transport-conditioned radial response, direct phase-radial response, and mixed closure-front terms such as $T_{u\cA\Theta}$ and $T_{\cA\Theta\Theta}$. The paper also states the projected conservation constraint forced by the divergence-free metric representative, clarifying where the burden of consistency lies after projection.
+\end{abstract}
+
+\section{Purpose and status}
+
+The goal of this manuscript is to make precise the statement that general relativity is a radial metric representative of exact closure response, and that retaining the cross terms in the DRK response hierarchy produces a broader metric closure system.
+
+This paper does not claim that the metric tensors appearing below are exact DRK primitives. They are representatives. The exact objects are the closure operation, its sectoral directions, and the derivative hierarchy of its responses. The symbol $\leadsto$ is used throughout to mark representative reading rather than exact identification. Thus
+\[
+R_\Theta \leadsto \text{metric source representative}
+\]
+does not mean that $R_\Theta$ is a stress-energy tensor. It means that, under a covariant metric reading, the exact radial closure response is represented by a tensorial source object.
+
+This distinction is essential. If one begins with the classical metric equation, the cross terms appear to be ad hoc modifications. If one begins with the exact closure-response hierarchy, the cross terms are not optional additions. They are entries of the same response matrix whose radial projection gives the ordinary metric source law after truncation. Thus the phrase ``Extended General Relativity'' is used here in a precise sense: it is not a new Einstein-Hilbert action with added fields, but the covariant metric representative of the full radial closure-response hierarchy.
+
+\subsection{Contribution and scope}
+
+The contribution of this paper is a source-side projection discipline for GR-language equations.  It identifies the exact radial response object whose covariant metric representative is read as an Einstein-type source, and it records which second- and third-order response blocks enter when the radial source row is not amputated.
+
+The paper does not claim that every representative map is unique, nor does it derive a complete phenomenological model for galaxies, laboratory phase-radial effects, variable inertia, or null-boundary behavior.  Those are target readings of specified response slots.  The exact statement is the source anatomy: the radial metric representative reads from $R_\Theta$ and, at higher resolution, from the radial row and mixed variations of the closure-response hierarchy.
+
+\section{Imported structure and notation}
+\label{sec:imports}
+
+This paper imports three ingredients from prior DRK work.
+
+\subsection{Closure update}
+
+The primitive closure update is written
+\[
+\TK(\Sig)=(K,\Sig').
+\]
+Here $K$ is the maintained kernel structure and $\Sig'$ is the resulting closed configuration state. The kernel is not identified with the whole closed state; rather, it supplies the local comparison structure on the closed branch.
+
+\subsection{Polar comparison and sector directions}
+
+For local states $X,Y\in \Sig'$, the normalized overlap is written
+\[
+\PhiHat(X,Y)=\frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}}.
+\]
+When the local branch admits a polar comparison,
+\[
+\PhiHat(X,Y)=e^{-\Theta(X,Y)+i\vartheta(X,Y)},
+\]
+so
+\[
+\Xi(X,Y):=\log \PhiHat(X,Y)=-\Theta(X,Y)+i\vartheta(X,Y),
+\qquad
+\cA=d\vartheta.
+\]
+Thus $\Theta$ and $\cA$ are not separate primitive fields. They are the real/modulus and phase/connection projections of one kernel-induced comparison.
+
+The four sector directions are
+\[
+q,\quad u,\quad \cA,\quad \Theta.
+\]
+The variables $q$ and $u$ arise from local configuration and closure transport/update, while $\cA$ and $\Theta$ arise from the polar comparison.
+
+\subsection{Response hierarchy}
+
+Define the first responses
+\[
+R_a:=D_a\TK,\qquad a\in\{q,u,\cA,\Theta\}.
+\]
+Define the second responses
+\[
+H_{ab}:=D_bR_a=D_bD_a\TK.
+\]
+When the relevant derivatives commute, the upper-triangular second-response matrix contains
+\[
+H_{qq},H_{qu},H_{q\cA},H_{q\Theta},H_{uu},H_{u\cA},H_{u\Theta},H_{\cA\cA},H_{\cA\Theta},H_{\Theta\Theta}.
+\]
+Define the third responses
+\[
+T_{abc}:=D_cH_{ab}=D_cD_bD_a\TK.
+\]
+The prior sectoral response manuscript identifies the standard classical correspondences of many of these blocks and isolates the direct phase-radial blocks
+\[
+H_{\cA\Theta},\qquad T_{q\cA\Theta},\qquad T_{u\cA\Theta},\qquad T_{\cA\Theta\Theta}
+\]
+as entries with no accepted direct classical force equation.
+
+\subsection{Galaxy-scale radial self-response}
+
+The present manuscript also imports the galaxy-scale interpretation developed in the dark-closure-load paper \cite{DarkClosureLoad}. There, the second radial response
+\[
+H_{\Theta\Theta}=D_\Theta D_\Theta\TK
+\]
+is treated as the DRK response slot for induced metric-visible closure load. Its weak scalar representative is used to discuss the Radial Acceleration Relation, flat exterior rotation curves, baryonic Tully-Fisher scaling, and induced halo-like source profiles. In this paper that result is not rederived; $H_{\Theta\Theta}$ is retained as one component of the extended covariant source anatomy.
+
+\section{Representative discipline}
+
+\begin{definition}[Representative reading]
+A representative reading is a map from an exact DRK object into a classical measurement language. It is denoted schematically by
+\[
+X_{\rm exact}\leadsto X_{\rm cl}.
+\]
+Such a reading is not itself an additional exact law. Its status is determined by the resolution class: mechanical, radiative, material, weak scalar metric, or covariant metric.
+\end{definition}
+
+For example,
+\[
+R_u\leadsto p
+\]
+under a mechanical transport reading, while
+\[
+H_{uu}\leadsto G^{\rm tr}\leadsto m
+\]
+only after a transport-metric reading and then an isotropic scalar specialization. Similarly,
+\[
+R_\Theta\leadsto \text{radial metric source representative}
+\]
+under a weak scalar or covariant metric reading.
+
+The purpose of the present manuscript is not to make these representative maps unique. It is to show what the exact upstream object must be before a classical metric reading is chosen.
+
+\section{Ordinary GR as the lowest radial metric representative}
+
+The radial first response is
+\[
+R_\Theta=D_\Theta\TK.
+\]
+This object is exact at the response-calculus level. It is not a metric tensor, stress-energy tensor, Poisson source, or Einstein source by definition.
+
+\begin{definition}[Lowest radial metric representative]
+A lowest radial metric representative of $R_\Theta$ is a covariant metric reading in which the radial closure load is represented by a symmetric tensorial source $\Srep_{\mu\nu}^{(\Theta)}$ and the metric side is represented by a local divergence-free second-order tensor built from a metric $g_{\mu\nu}$.
+\end{definition}
+
+The metric side is then represented by
+\[
+\G_{\mu\nu}[g]:=G_{\mu\nu}+\Lambda g_{\mu\nu}.
+\]
+The lowest representative equation is
+\begin{equation}
+\boxed{
+\G_{\mu\nu}[g]\leadsto \kappa_K \Srep_{\mu\nu}^{(\Theta)}.
+}
+\label{eq:lowest-gr}
+\end{equation}
+In the usual normalization this becomes
+\[
+G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}.
+\]
+But in DRK notation this is a representative of $R_\Theta$, not the definition of $R_\Theta$.
+
+\begin{proposition}[GR as a truncation]
+Ordinary GR is recovered as the lowest covariant metric representative of the radial closure response when off-diagonal sectoral responses and radial self-susceptibility are suppressed, absorbed into the classical source tensor, or projected below the resolution scale.
+\end{proposition}
+
+\begin{proof}
+The exact radial response is $R_\Theta$. A covariant metric reading of this response represents it by a tensorial source $\Srep_{\mu\nu}^{(\Theta)}$. If the metric side is required to be local, generally covariant, second order in the metric, divergence-free, and normalized to the weak scalar limit, the standard representative is $G_{\mu\nu}+\Lambda g_{\mu\nu}$. Suppressing the off-diagonal blocks $H_{\Theta q}$, $H_{\Theta u}$, $H_{\Theta\cA}$ and the self-response $H_{\Theta\Theta}$ leaves only the first radial source representative. This gives Equation~\eqref{eq:lowest-gr}, which is the Einstein-source form after classical normalization.
+\end{proof}
+
+\section{The block-coupled closure-response system}
+
+Let
+\[
+x^a\in\{q,u,\cA,\Theta\}.
+\]
+At first linearized order around a branch state, the response variation is
+\begin{equation}
+\delta R_a=\sum_b H_{ab}\,\delta x^b+O(\delta x^2).
+\label{eq:response-linear}
+\end{equation}
+In matrix form,
+\[
+\begin{pmatrix}
+\delta R_q\\
+\delta R_u\\
+\delta R_\cA\\
+\delta R_\Theta
+\end{pmatrix}
+=
+\begin{pmatrix}
+H_{qq} & H_{qu} & H_{q\cA} & H_{q\Theta}\\
+H_{uq} & H_{uu} & H_{u\cA} & H_{u\Theta}\\
+H_{\cA q} & H_{\cA u} & H_{\cA\cA} & H_{\cA\Theta}\\
+H_{\Theta q} & H_{\Theta u} & H_{\Theta\cA} & H_{\Theta\Theta}
+\end{pmatrix}
+\begin{pmatrix}
+\delta q\\
+\delta u\\
+\delta\cA\\
+\delta\Theta
+\end{pmatrix}
++O(\delta x^2).
+\]
+
+The radial row is
+\begin{equation}
+\boxed{
+\delta R_\Theta
+=H_{\Theta q}\delta q
++H_{\Theta u}\delta u
++H_{\Theta\cA}\delta\cA
++H_{\Theta\Theta}\delta\Theta
++O(\delta x^2).
+}
+\label{eq:radial-row}
+\end{equation}
+Equation~\eqref{eq:radial-row} is the exact response-level object whose covariant metric reading produces the cross-term completion of the ordinary Einstein representative.
+
+\section{Radial source functional with cross terms}
+
+\begin{definition}[Radial closure source functional]
+The radial closure source functional through third order is the formal response expansion
+\begin{align}
+\Resp_\Theta[\delta x]
+:=\;&R_\Theta
++\sum_a H_{\Theta a}[\delta x^a]
++\frac12\sum_{a,b}T_{\Theta ab}[\delta x^a,\delta x^b]
++O(\delta x^3),
+\label{eq:radial-source}
+\end{align}
+where $a,b\in\{q,u,\cA,\Theta\}$ and symmetry is used when the relevant derivatives commute.
+\end{definition}
+
+The lowest GR representative keeps only $R_\Theta$. The cross-term metric representative keeps additional entries of $\Resp_\Theta$.
+
+\begin{definition}[Cross-term metric representative]
+A cross-term metric representative is a covariant metric reading of $\Resp_\Theta$ of the schematic form
+\begin{equation}
+\boxed{
+\G_{\mu\nu}[g]
+\leadsto
+\kappa_K\left(
+\Srep_{\mu\nu}^{(\Theta)}
++\Srep_{\mu\nu}^{(\Theta\Theta)}
++\Srep_{\mu\nu}^{(q\Theta)}
++\Srep_{\mu\nu}^{(u\Theta)}
++\Srep_{\mu\nu}^{(\cA\Theta)}
++\Srep_{\mu\nu}^{(3)}
++\cdots
+\right).
+}
+\label{eq:cross-term-metric}
+\end{equation}
+Each $\Srep_{\mu\nu}^{(\cdot)}$ is a representative of the corresponding exact closure-response block, not an independent stress-energy postulate.
+\end{definition}
+
+The terms have the following upstream meanings.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+Exact block & DRK meaning & Metric representative role \\
+\midrule
+$R_\Theta$ & first radial closure load & ordinary metric source representative \\
+$H_{\Theta\Theta}$ & radial self-response / radial susceptibility & induced radial load, dark closure load, nonlinear metric susceptibility \\
+$H_{q\Theta}$ & configuration-radial coupling & potential-gradient, tidal, or geometry-dependent radial response \\
+$H_{u\Theta}$ & transport-radial coupling & metric-dependent inertia, geodesic transport, equivalence-principle sector \\
+$H_{\cA\Theta}$ & direct phase-radial coupling & radiative-metric response, null-boundary seed, phase control of radial load \\
+$T_{q\cA\Theta}$ & configuration variation of phase-radial response & geometry-conditioned mixed response \\
+$T_{u\cA\Theta}$ & transport variation of phase-radial response & closure-front / transported mixed response \\
+$T_{\cA\Theta\Theta}$ & phase variation of radial susceptibility & phase modulation of radial load susceptibility \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Projected conservation constraint}
+
+The covariant metric representative satisfies the Bianchi identity
+\[
+\nabla^\mu \G_{\mu\nu}[g]=0.
+\]
+Therefore any metric representative of the radial closure source must satisfy
+\begin{equation}
+\boxed{
+\nabla^\mu\left(
+\Srep_{\mu\nu}^{(\Theta)}
++\Srep_{\mu\nu}^{(\Theta\Theta)}
++\Srep_{\mu\nu}^{(q\Theta)}
++\Srep_{\mu\nu}^{(u\Theta)}
++\Srep_{\mu\nu}^{(\cA\Theta)}
++\Srep_{\mu\nu}^{(3)}
++\cdots
+\right)=0.
+}
+\label{eq:projected-conservation}
+\end{equation}
+
+\begin{proposition}[Projected source consistency]
+In any covariant metric representative, the projected cross terms are constrained by Equation~\eqref{eq:projected-conservation}. Thus the cross-term completion is source-side constrained rather than a freely chosen addition to the Einstein equation.
+\end{proposition}
+
+\begin{proof}
+The left-hand side $\G_{\mu\nu}=G_{\mu\nu}+\Lambda g_{\mu\nu}$ is divergence-free by the contracted Bianchi identity and metric compatibility. Therefore the total representative source on the right-hand side of Equation~\eqref{eq:cross-term-metric} must be divergence-free as a representative tensor. Individual terms need not be separately conserved; rather, exchange between radial, transport, configuration, and phase-radial representatives may occur. The exact closure-response hierarchy supplies the upstream blocks, while the covariant metric reading imposes the projected conservation constraint.
+\end{proof}
+
+\section{Interpretation of the main cross terms}
+
+\subsection{Radial self-response: $H_{\Theta\Theta}$}
+
+The block
+\[
+H_{\Theta\Theta}=D_\Theta R_\Theta=D_\Theta D_\Theta\TK
+\]
+is the self-response of radial closure load. It precedes any weak scalar potential or metric tensor. Under metric reading it may appear as a nonlinear radial susceptibility, induced dark closure load, or a correction to the effective source profile.
+
+This is the response slot in which dark-matter-like metric behavior may be represented: not because a new particle has been introduced, but because radial closure load may respond to itself before being projected into the classical metric language.
+
+\subsection{Transport-radial response: $H_{u\Theta}$}
+
+The block
+\[
+H_{u\Theta}=D_\Theta R_u=D_\Theta D_u\TK
+\]
+records how transport response varies with radial/modulus load. Under mechanical resolution, $R_u$ is the upstream object whose classical representative is momentum; $H_{uu}$ is the upstream object whose transport-metric representative becomes inertia. The cross block $H_{u\Theta}$ is therefore the place where radial closure load conditions transport response.
+
+This block is a DRK response slot for equivalence-principle-type representatives. In ordinary GR, free fall is represented by geodesic transport in a metric. In DRK, the metric reading of geodesic behavior is downstream of compatibility between transport response and radial closure response.
+
+\subsection{Configuration-radial response: $H_{q\Theta}$}
+
+The block
+\[
+H_{q\Theta}=D_\Theta R_q=D_\Theta D_q\TK
+\]
+records the radial variation of configuration response. Under weak metric reading it becomes potential-gradient, tidal, or geometry-conditioned radial force response. This is the least exotic radial cross term and the closest to ordinary gravitational force-gradient language.
+
+\subsection{Phase-radial response: $H_{\cA\Theta}$}
+
+The block
+\[
+H_{\cA\Theta}=D_\Theta R_\cA=D_\cA R_\Theta=D_\cA D_\Theta\TK
+\]
+when derivatives commute, is the direct mixed phase-radial response.
+
+This block is not ordinary electromagnetic stress-energy. Standard GR couples electromagnetism to geometry by first constructing an electromagnetic stress-energy tensor and then using that tensor as a metric source. The DRK block $H_{\cA\Theta}$ is upstream of that construction. It is the exact response location where phase/connection variation and radial/modulus load variation meet directly.
+
+Consequently,
+\[
+H_{\cA\Theta}\leadsto \text{direct radiative-metric representative}
+\]
+only after a metric reading is chosen. It is the response slot for possible null-boundary behavior, radiative metric response, and phase control of radial load.
+
+\section{Third-order mixed terms}
+
+The third-order response tensor controls the state-dependence of second-order susceptibilities. The most important mixed terms for the metric representative are
+\[
+T_{q\cA\Theta},\qquad T_{u\cA\Theta},\qquad T_{\cA\Theta\Theta}.
+\]
+
+\subsection{Geometry-conditioned phase-radial response}
+
+The term
+\[
+T_{q\cA\Theta}=D_qH_{\cA\Theta}
+\]
+records configuration variation of the direct phase-radial response. In metric representative language this is where boundary shape, local geometry, edge conditions, or field-lensing geometry can condition a phase-radial effect. It is the term for geometry-dependent mixed-sector representatives.
+
+\subsection{Transported mixed response}
+
+The term
+\[
+T_{u\cA\Theta}=D_uH_{\cA\Theta}
+\]
+records transport/update variation of direct phase-radial coupling. This is the candidate response slot for a closure-front representative: a transported mixed response rather than a purely radiative wave or purely radial relaxation.
+
+If a projected front is radiative, its speed belongs to the null/phase representative. If it is a non-radiative closure-defect update, its primitive descriptor may be closure extent rather than projected speed.
+
+\subsection{Phase modulation of radial susceptibility}
+
+The term
+\[
+T_{\cA\Theta\Theta}=D_\cA H_{\Theta\Theta}
+\]
+records phase variation of radial self-response. This is the direct response-level slot for phase modulation of radial susceptibility. In a metric representative it may appear as modulation of induced radial load, null-boundary decoupling, or phase-conditioned metric susceptibility.
+
+\section{A compact DRK-GR representative equation}
+
+The preceding sections can be summarized by the following compact representative equation:
+\begin{equation}
+\boxed{
+\G_{\mu\nu}[g]
+\leadsto
+\kappa_K\,\Pi_{\rm cov}\left(
+R_\Theta
++H_{\Theta a}\delta x^a
++\frac12 T_{\Theta ab}\delta x^a\delta x^b
++\cdots
+\right).
+}
+\label{eq:compact}
+\end{equation}
+Here $a,b\in\{q,u,\cA,\Theta\}$ and $\Pi_{\rm cov}$ is representative-reading notation for a covariant metric resolution. Equation~\eqref{eq:compact} is not an exact DRK equation. The exact side is the response expansion inside the parentheses. The metric equation is a classical covariant representative of its radial projection.
+
+The ordinary Einstein equation is the truncation
+\[
+\G_{\mu\nu}[g]\leadsto \kappa_K\Pi_{\rm cov}(R_\Theta).
+\]
+The cross-term completion is obtained by retaining
+\[
+H_{\Theta\Theta},\quad H_{\Theta u},\quad H_{\Theta q},\quad H_{\Theta\cA},
+\]
+and the mixed third-order variations.
+
+\section{Final representative form: Extended General Relativity}
+
+The compact notation above is useful for preserving the distinction between the exact closure-response side and the covariant metric representative. However, the classical reader expects a field equation written in the same visual form as Einstein's equation. The corresponding representative form is:
+\begin{equation}
+\boxed{
+G_{\mu\nu}+\Lambda g_{\mu\nu}
+=
+\kappa_K\,\mathcal T^{\rm EGR}_{\mu\nu}
+}
+\label{eq:egr-compact-final}
+\end{equation}
+with
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal T^{\rm EGR}_{\mu\nu}
+:=\;&T^{(\Theta)}_{\mu\nu}
++T^{(\Theta\Theta)}_{\mu\nu}
++T^{(q\Theta)}_{\mu\nu}
++T^{(u\Theta)}_{\mu\nu}
++T^{(\cA\Theta)}_{\mu\nu}
+\\
+&+T^{(q\cA\Theta)}_{\mu\nu}
++T^{(u\cA\Theta)}_{\mu\nu}
++T^{(\cA\Theta\Theta)}_{\mu\nu}
++\cdots .
+\end{aligned}
+}
+\label{eq:egr-source-final}
+\end{equation}
+The representative source terms are shorthand for covariant readings of exact closure-response blocks:
+\begin{align}
+T^{(\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}(R_\Theta),\nonumber\\
+T^{(\Theta\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}(H_{\Theta\Theta}[\delta\Theta]),\nonumber\\
+T^{(q\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}(H_{\Theta q}[\delta q]),\nonumber\\
+T^{(u\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}(H_{\Theta u}[\delta u]),\nonumber\\
+T^{(\cA\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}(H_{\Theta\cA}[\delta\cA]),\nonumber\\
+T^{(q\cA\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}\!\left(T_{q\cA\Theta}[\delta q,\delta\cA]\right),\nonumber\\
+T^{(u\cA\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}\!\left(T_{u\cA\Theta}[\delta u,\delta\cA]\right),\nonumber\\
+T^{(\cA\Theta\Theta)}_{\mu\nu} &:= \Pi_{\rm cov}\!\left(T_{\cA\Theta\Theta}[\delta\cA,\delta\Theta]\right).
+\label{eq:egr-term-definitions}
+\end{align}
+Equations~\eqref{eq:egr-compact-final}--\eqref{eq:egr-term-definitions} are the promised Einstein-analogous form. The left-hand side is unchanged at the level of the covariant metric representative. The extension occurs on the source side: ordinary stress-energy is replaced by the total covariant representative of the radial closure-response expansion. In the truncation
+\[
+\mathcal T^{\rm EGR}_{\mu\nu}\longrightarrow T^{(\Theta)}_{\mu\nu},
+\]
+with $\kappa_K=8\pi G/c^4$ under the usual normalization, Equation~\eqref{eq:egr-compact-final} reduces to the ordinary Einstein-source representative.
+
+The conservation condition becomes
+\begin{equation}
+\boxed{
+\nabla^\mu\mathcal T^{\rm EGR}_{\mu\nu}=0.
+}
+\label{eq:egr-conservation-final}
+\end{equation}
+The individual components of $\mathcal T^{\rm EGR}_{\mu\nu}$ need not be separately conserved. They may exchange representative source weight across radial, transport, configuration, and phase-radial channels, provided the total projected source satisfies Equation~\eqref{eq:egr-conservation-final}.
+
+
+\section{Exterior-form representative}
+\label{sec:exterior-form}
+
+The tensor form in Equation~\eqref{eq:egr-compact-final} is useful because it resembles the usual Einstein equation. There is, however, a cleaner differential-form representative. In this language the left-hand side is written as a curvature three-form, while the right-hand side is written as an extended closure-source three-form.
+
+Let $e^a$ denote an orthonormal coframe, let $\omega^{ab}$ denote the corresponding connection one-form, and let
+\[
+\Omega^{ab}=d\omega^{ab}+\omega^a{}_{c}\wedge\omega^{cb}
+\]
+be the curvature two-form. Define the Einstein three-form by
+\[
+\mathfrak G_a:=\frac12\epsilon_{abcd}\,\Omega^{bc}\wedge e^d,
+\]
+and the basis volume three-form by
+\[
+\eta_a:=*e_a=\frac{1}{3!}\epsilon_{abcd}\,e^b\wedge e^c\wedge e^d.
+\]
+Then the ordinary exterior-form representative of the Einstein equation has the form
+\[
+\mathfrak G_a+\Lambda\eta_a=\kappa\,\mathfrak T_a.
+\]
+The corresponding Extended General Relativity representative is
+\begin{equation}
+\boxed{
+\mathfrak G_a+\Lambda_K\eta_a
+=
+\kappa_K\,\mathfrak T^{\rm EGR}_a .
+}
+\label{eq:egr-form-compact}
+\end{equation}
+Here $\mathfrak T^{\rm EGR}_a$ is not assumed to be ordinary matter stress-energy in form language. It is the covariant three-form representative of the radial closure-response source.
+
+The differential closure-response expansion underlying this source is
+\begin{equation}
+\boxed{
+ dR_\Theta
+ =
+ H_{\Theta b}\,dx^b
+ +\frac12 T_{\Theta bc}\,dx^b dx^c
+ +\frac{1}{6}Q_{\Theta bcd}\,dx^b dx^c dx^d
+ +\cdots,
+}
+\label{eq:radial-response-differential}
+\end{equation}
+where $b,c,d\in\{q,u,\cA,\Theta\}$ and $Q$ denotes the fourth-order response tensor. Equation~\eqref{eq:radial-response-differential} is a response-space differential. It is not yet an exterior differential form on spacetime. The exterior-form representative is obtained only after a covariant metric reading of the radial response has been chosen.
+
+Thus the source three-form may be written schematically as
+\begin{equation}
+\boxed{
+\mathfrak T^{\rm EGR}_a
+=
+\Pi^{(3)}_{\rm cov}
+\left[
+R_\Theta
++H_{\Theta b}\,dx^b
++\frac12T_{\Theta bc}\,dx^b dx^c
++\frac{1}{6}Q_{\Theta bcd}\,dx^b dx^c dx^d
++\cdots
+\right]_a .
+}
+\label{eq:egr-threeform-source}
+\end{equation}
+The notation $\Pi^{(3)}_{\rm cov}$ is representative-reading notation: it denotes a covariant three-form reading of the exact radial response hierarchy. It is not introduced as an additional exact DRK law.
+
+Expanding the main source channels gives
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathfrak T^{\rm EGR}_a
+=
+&\ \mathfrak T^{(\Theta)}_a
++\mathfrak T^{(\Theta\Theta)}_a
++\mathfrak T^{(q\Theta)}_a
++\mathfrak T^{(u\Theta)}_a
++\mathfrak T^{(\cA\Theta)}_a
+\\
+&+\mathfrak T^{(q\cA\Theta)}_a
++\mathfrak T^{(u\cA\Theta)}_a
++\mathfrak T^{(\cA\Theta\Theta)}_a
++\cdots .
+\end{aligned}
+}
+\label{eq:egr-threeform-expanded}
+\end{equation}
+Equation~\eqref{eq:egr-threeform-expanded} is the exterior-form analogue of the tensor source decomposition in Equation~\eqref{eq:egr-source-final}. The three-form notation makes clear that the metric representative is fundamentally a curvature-source balance, while the source itself is the covariant reading of the radial closure-response hierarchy.
+
+The exterior covariant derivative of the Einstein three-form vanishes by the Bianchi identity in the metric-compatible representative. Therefore the projected closure-source three-form must satisfy
+\begin{equation}
+\boxed{
+D\mathfrak T^{\rm EGR}_a=0.
+}
+\label{eq:egr-form-conservation}
+\end{equation}
+This is the differential-form version of Equation~\eqref{eq:egr-conservation-final}. It should not be read as independent conservation of each response channel. Rather, it is the projected closure-consistency condition imposed on the total covariant source representative.
+
+
+\section{Relation to standard extended-gravity theories}
+
+The term \emph{Extended General Relativity} should not be read as an invitation to add arbitrary correction terms to the Einstein-Hilbert action. In standard theoretical physics, extensions of general relativity often begin with an observed mismatch or unification target and then introduce an additional mathematical object: a scalar field, a nonlinear curvature functional, torsion, or an extra dimension. In DRK, the extension is not introduced externally. It is the result of retaining the higher and mixed derivatives already present in the exact closure-response hierarchy.
+
+This comparison is anatomical rather than an exact identification. The claim is not that every known extended-gravity theory is literally equal to one DRK block. The claim is that many familiar extensions occupy representative slots that are already available before projection. Standard extended-gravity theories extend the metric equation. DRK first extends the source side: the source of the covariant metric representative is not only classical stress-energy, but the radial closure-response expansion.
+
+The representative source in Equation~\eqref{eq:egr-source-final} may therefore be read as
+\begin{equation}
+\boxed{
+\mathcal T^{\rm EGR}_{\mu\nu}
+=
+\Pi_{\rm cov}\left(
+R_\Theta
++H_{\Theta\Theta}
++H_{\cA\Theta}
++T_{uu\Theta}
++T_{q\cA\Theta}
++T_{u\cA\Theta}
++T_{\cA\Theta\Theta}
++\cdots
+\right),
+}
+\label{eq:egr-anatomical-source}
+\end{equation}
+where the notation suppresses perturbation slots and normalization choices. Equation~\eqref{eq:egr-anatomical-source} is not a new exact equality between DRK objects and classical tensors. It is a compact representative anatomy of the source side.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}
+\toprule
+Classical extension family & External object usually added & DRK response slot & Representative reading \\
+\midrule
+MOND / AQUAL / scalar radial modification & nonlinear scalar gravity response & $H_{\Theta\Theta}$, $T_{\Theta\Theta\Theta}$ & radial self-response and nonlinear radial susceptibility \\
+Scalar-tensor / Brans-Dicke-type theories & extra scalar degree of freedom coupled to metric & $H_{\Theta\Theta}$, $T_{q\Theta\Theta}$, $T_{\Theta\Theta\Theta}$ & state-dependent radial metric representative \\
+$f(R)$-type curvature modifications & arbitrary curvature functional on the metric side & higher radial self-response representatives & nonlinear radial source/curvature reading \\
+Einstein-Cartan / spin-torsion theories & torsion or spin-coupled geometry & $H_{\cA\Theta}$, $T_{u\cA\Theta}$ & direct phase-radial coupling and transported mixed response \\
+Kaluza-Klein-type unification & extra dimension joining electromagnetic and metric structure & $H_{\cA\Theta}$ & phase and radial projections of one comparison object \\
+Mach / variable-inertia theories & inertia conditioned by global source distribution & $T_{uu\Theta}=D_\Theta H_{uu}$ & radial modulation of transport inertia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Radial self-response and scalar modifications}
+
+Modified Newtonian Dynamics, AQUAL-type scalar laws, scalar-tensor theories, and some nonlinear curvature theories can be interpreted as attempts to supply a missing radial susceptibility by hand. In DRK the corresponding response slot is
+\[
+H_{\Theta\Theta}=D_\Theta D_\Theta\TK.
+\]
+This block is not MOND, AQUAL, or a scalar-tensor field by definition. Rather, those theories are possible weak scalar representatives of the same structural role: radial load responding to radial contrast. If a weak scalar representative of $H_{\Theta\Theta}$ becomes nonlinear in the low-response regime, it can produce equations of AQUAL/MOND type. The Radial Acceleration Relation and baryonic Tully-Fisher scaling are therefore not inserted as primitive laws; they are target phenomena for the weak scalar projection of radial self-response, developed in the companion dark-closure-load analysis \cite{DarkClosureLoad}.
+
+The weak scalar representative of this block is developed separately in the dark-closure-load manuscript \cite{DarkClosureLoad}. In the present paper, the role of $H_{\Theta\Theta}$ is anatomical: it is the radial self-response slot in the extended source. The detailed galaxy-scale representative of this slot is the setting in which the Radial Acceleration Relation, flat exterior rotation curves, baryonic Tully-Fisher scaling, and induced metric-visible halo profiles are analyzed.
+
+\subsection{Phase-radial coupling and geometric unification attempts}
+
+Einstein-Cartan and Kaluza-Klein theories can be read as classical attempts to repair the separation between phase/connection structure and metric/radial structure. Einstein-Cartan introduces torsion so that spin can couple geometrically. Kaluza-Klein introduces an additional dimension so that electromagnetic connection data can be incorporated into a higher-dimensional metric.
+
+In DRK the phase and radial variables are already linked upstream through the local logarithmic comparison
+\[
+\Xi=-\Theta+i\vartheta,
+\qquad
+\cA=d\vartheta.
+\]
+The direct mixed response slot is therefore not an added geometric object:
+\[
+H_{\cA\Theta}=D_\cA D_\Theta\TK.
+\]
+It is the Hessian block measuring phase variation of radial response and radial variation of phase response. Under a covariant metric reading this block may appear as direct phase-metric crosstalk, spin/connection-conditioned radial load, or radiative-metric response. Standard GR sees only the indirect route
+\[
+\text{phase field}\longrightarrow T^{\rm EM}_{\mu\nu}\longrightarrow G_{\mu\nu},
+\]
+whereas DRK contains the upstream mixed phase-radial slot before that stress-energy representative is formed.
+
+\subsection{Variable inertia and transport-radial third response}
+
+Inertia is not primitive in the closure-response hierarchy. The transport Hessian
+\[
+H_{uu}=D_uD_u\TK
+\]
+is the exact response slot whose transport representative becomes an inertial mass metric. A variable-inertia or Mach-like effect therefore belongs not to an added matter field, but to the radial variation of this transport Hessian:
+\[
+T_{uu\Theta}=D_\Theta H_{uu}.
+\]
+This term records how transport inertia changes under radial closure load. In a projected metric theory it can appear as environment-dependent inertia, geodesic transport modification, or an equivalence-principle correction. Again, the DRK claim is not that a specific Machian model has been derived. The claim is that the derivative hierarchy contains a response slot in which such effects would have to be represented.
+
+\subsection{The philosophical point}
+
+The central contrast can be stated compactly:
+\[
+\boxed{\text{standard extended gravity extends the metric equation, while DRK extends the source side.}}
+\]
+Ordinary GR uses a single classical source representative. Extended General Relativity replaces that source by the covariant representative of the radial closure-response hierarchy. The left-hand side may remain the Einstein tensor at the representative level, while the right-hand side is no longer restricted to ordinary stress-energy. It contains radial susceptibility, direct phase-radial response, radial modulation of transport inertia, geometry-conditioned mixed response, transported mixed response, and phase modulation of radial susceptibility.
+
+This is why the extension is not phenomenological in the same sense as adding an arbitrary scalar or curvature function. The exact response blocks are already forced by differentiating the closure update. What remains to be developed is the representative map from those blocks into the classical measurement language of metric tensors, weak scalar limits, and astrophysical observables.
+
+
+\section{Discussion: physical interpretation of the extended source}
+\label{sec:discussion}
+
+The preceding sections state the formal and representative structure. This section is intentionally more interpretive. Its purpose is to give the reader a physical picture of what the extended source means, while preserving the projection discipline of the paper. The claims below should therefore be read as representative interpretations of exact response blocks, not as additional axioms of DRK.
+
+The main intuitive shift is the following:
+\[
+\boxed{\text{the source of metric curvature is not only matter stress-energy, but radial closure response.}}
+\]
+Ordinary stress-energy is one successful classical representative of radial closure load. Extended General Relativity broadens the source side to include the additional response channels that are already present in the exact closure-response hierarchy. In loose language, the right-hand side of the metric equation is not merely ``what matter is doing.'' It is the covariant metric reading of how exact closure responds in the radial sector and in the sectors coupled to it.
+
+\subsection{Dark matter as radial susceptibility rather than invisible matter}
+
+The most direct example is dark-matter-like behavior. In standard cosmology, the discrepancy between visible baryonic matter and the observed metric response is usually represented by an additional matter component. In DRK, the first place to look is not an invisible fluid, but the radial self-response block
+\[
+H_{\Theta\Theta}=D_\Theta D_\Theta \TK.
+\]
+This block records how radial closure load changes under radial contrast. Its weak scalar or covariant metric representative can look like an induced radial load surrounding ordinary matter. In observational language, that induced load would be fitted as a dark halo. In DRK language, however, it is not necessarily matter at all. It is a radial susceptibility of closure.
+
+Thus the dark-matter interpretation is shifted from
+\[
+\text{extra unseen mass}\quad\text{to}\quad\text{extra radial response.}
+\]
+This also explains why galaxy-scale phenomenology such as the Radial Acceleration Relation and baryonic Tully-Fisher scaling are natural targets for the theory. The companion dark-closure-load paper develops this weak scalar representative directly: a low-response radial-susceptibility regime can make the observed acceleration a nonlinear function of the baryonic radial source, producing the familiar galaxy-scale signatures as metric-visible closure load rather than as an independent particle fluid \cite{DarkClosureLoad}.
+
+\subsection{Mass is a functional response, not an intrinsic substance}
+
+The same logic applies to mass. In ordinary language, mass sounds like an intrinsic property carried by an object. In the closure-response hierarchy, mass is not primitive. The transport response is
+\[
+R_u=D_u\TK,
+\]
+and its transport representative is momentum. The inertial mass metric appears only after differentiating this response again:
+\[
+H_{uu}=D_uR_u=D_uD_u\TK.
+\]
+Therefore mass is not the source of momentum. It is the local curvature of momentum response.
+
+In the scalar isotropic representative this becomes the familiar number $m$, but the exact object is a response functional. It can depend on state, sector, and radial environment. The third-order term
+\[
+T_{uu\Theta}=D_\Theta H_{uu}
+\]
+records radial modulation of the transport mass metric. In loose terms, inertia can be conditioned by radial closure load. This is the DRK response slot for variable-inertia or Mach-like representatives.
+
+This point is conceptually important: if mass is a functional response, then a masslike field representative is not a primitive substance field. It is a projected description of how closure transport and radial load respond together under a chosen classical reading.
+
+\subsection{Effective non-constancy of measured gravitational coupling}
+
+The same projection issue also changes the status of Newton's constant. The constant $G_K$ or $\kappa_K$ in the representative equation is a calibration between a covariant metric reading and a closure-source reading. But an observer who insists on fitting all radial response to the lowest Newtonian form will generally infer an effective coupling
+\[
+G_{\rm eff}=G_{\rm eff}(q,u,\cA,\Theta;\text{state}).
+\]
+This does not require the exact DRK law itself to have a varying primitive constant. It means that the coarse classical parameter called $G$ absorbs response channels that were omitted from the fit.
+
+For example, if the true radial representative contains
+\[
+R_\Theta+H_{\Theta\Theta}+H_{\cA\Theta}+T_{uu\Theta}+\cdots,
+\]
+but the observer fits only
+\[
+R_\Theta\leadsto \rho_{\rm matter},
+\]
+then the missing terms can appear as a change in the inferred gravitational coupling, an additional dark source, or a modification of the radial law. In this sense, a non-constant measured $G$ is not necessarily a fundamental variation of the constant; it may be a projection artifact caused by forcing a multi-channel closure response into a one-channel classical model.
+
+\subsection{Phase-radial coupling}
+
+The most important off-diagonal block is
+\[
+H_{\cA\Theta}=D_\cA D_\Theta\TK.
+\]
+This is the direct mixed response between the phase/connection sector and the radial/modulus sector. Standard GR normally couples electromagnetism to geometry only indirectly: electromagnetic fields form stress-energy, and stress-energy sources curvature. In DRK there is a more primitive mixed slot before that stress-energy representative is formed.
+
+In loose physical language, $H_{\cA\Theta}$ is the response slot for direct phase-radial metric coupling. More carefully, it is not ordinary electromagnetism and gravity glued together. It is the exact response block whose projected representatives may look like phase-conditioned metric response, spin/connection-conditioned radial load, or radiative-metric crosstalk.
+
+The higher terms refine this interpretation. The block
+\[
+T_{q\cA\Theta}=D_qH_{\cA\Theta}
+\]
+records geometry-conditioned phase-radial response. This is where boundary shape, field-lens geometry, rim curvature, and coherent flux density matter. The block
+\[
+T_{u\cA\Theta}=D_uH_{\cA\Theta}
+\]
+records transported phase-radial response and is the natural location for mixed closure fronts. The block
+\[
+T_{\cA\Theta\Theta}=D_\cA H_{\Theta\Theta}
+\]
+records phase modulation of radial susceptibility. This is one of the cleanest formal locations for controlled changes in radial or masslike coupling.
+
+\subsection{Null boundaries and decoupling of radial projection}
+
+A null-boundary representative should not be understood as destruction of mass. It should be understood as a mixed phase-radial boundary condition that changes how radial load projects outside the boundary. Schematically, such a representative has the form
+\[
+\Pi_{\rm ext}\left(
+R_\Theta
++H_{\Theta\cA}[\delta\cA]
++\frac12 T_{\cA\Theta\Theta}[\delta\cA,\delta\Theta]
++\cdots
+\right)\approx 0.
+\]
+The radial load remains inside the exact closure state. What is suppressed, redirected, or phase-conditioned is the exterior metric representative of that radial load.
+
+This gives a response-level reading of decoupling a masslike representative. There is no primitive masslike field in the exact layer. There is a radial closure load and a transport mass metric. A null-boundary representative would be a coherent mixed-sector condition that prevents the ordinary exterior radial representative from forming in the usual way. In classical language this might look like reduction of effective gravitational/inertial coupling. In DRK language it is a boundary-conditioned projection effect.
+
+For a radiative null boundary carried through the phase/contact sector, the projected boundary speed should remain tied to the null metric-clock ratio, conventionally $c$. A non-radiative closure-defect update is a different question. Such an update would live in the kernel of ordinary radiative and radial-load representatives while retaining a nonzero closure-constraint representative. Its primitive descriptor would be closure extent rather than speed. This distinction prevents the mixed-sector discussion from collapsing back into a simple superluminal-wave claim.
+
+\subsection{What this discussion does and does not claim}
+
+The discussion above is meant to orient the physical reader. It does not assert that the exact form of a galaxy halo, a measured variation of $G$, a laboratory phase-radial effect, or a null-boundary representative has already been derived. The formal claim is narrower: the exact response hierarchy contains response slots for these possible representatives. Dark-matter-like response belongs first to $H_{\Theta\Theta}$. Variable inertia belongs first to $T_{uu\Theta}$. Direct phase-radial coupling belongs first to $H_{\cA\Theta}$ and its third-order variations. Null-boundary behavior belongs to coherent mixed-sector cancellation or redirection of the exterior radial representative.
+
+Thus Extended General Relativity should be read as a source-side extension of GR. It does not begin by adding arbitrary new fields to the metric side. It begins by retaining the closure-response source side.
+
+\section{Conclusion}
+
+Extended General Relativity should not be read as an arbitrary correction to Einstein's equation or as another phenomenological extension of the Einstein-Hilbert action. Standard extended-gravity theories often add scalar fields, torsion, extra dimensions, or nonlinear curvature functions. In DRK, these are classical attempts to represent response slots already present in the unamputated closure hierarchy. The compact statement is:
+\[
+\boxed{\text{GR is the lowest radial metric representative of exact closure response.}}
+\]
+The exact response hierarchy contains more structure than the usual radial metric representative sees. Once cross terms are retained, the metric representative receives contributions from radial self-response, transport-radial response, configuration-radial response, direct phase-radial response, and third-order variations of these couplings.
+
+The formal object is the radial row of the closure-response hierarchy:
+\[
+\delta R_\Theta
+=H_{\Theta q}\delta q
++H_{\Theta u}\delta u
++H_{\Theta\cA}\delta\cA
++H_{\Theta\Theta}\delta\Theta
++\frac{1}{2} T_{\Theta ab}\delta x^a\delta x^b+\cdots.
+\]
+The classical metric equation is only a covariant representative of this object. Ordinary stress-energy is therefore not the primitive source of geometry; it is one classical reading of radial closure load. The cross terms identify where metric susceptibility, inertia-radial coupling, direct phase-radial response, null-boundary behavior, and closure-defect fronts belong in the exact response calculus.
+
+\begin{thebibliography}{9}
+
+\bibitem{DRK}
+Karl J. Kreder III,
+\emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+
+\bibitem{FPL}
+Karl J. Kreder III,
+\emph{No Free Parameters -- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of CH2}, preprint, 2026.
+
+\bibitem{Thermo}
+Karl J. Kreder III,
+\emph{Exact Thermodynamic Laws on the Forced CH2 Geometry: Thermodynamic Consequences of the Distinguished Reproducing Kernel Fixed-Point Law}, preprint, 2026.
+
+\bibitem{Forces}
+Karl J. Kreder III,
+\emph{Generalized Forces from Exact Closure: Mass, Charge, Magnetism, Inertia, and Metric Response as Sector-Resolved Derivatives of the Closure Operator}, preprint, 2026.
+
+
+\bibitem{DarkClosureLoad}
+Karl J. Kreder III,
+\emph{Galaxy-Scale Dark-Matter Phenomenology as a Metric Projection of $H_{\Theta\Theta}$: Dark Closure Load from Second-Order Radial Response}, preprint, 2026.
+
+\bibitem{Einstein1915}
+Albert Einstein,
+\emph{Die Feldgleichungen der Gravitation}, Sitzungsberichte der Preussischen Akademie der Wissenschaften, 1915.
+
+\end{thebibliography}
+
+\end{document}

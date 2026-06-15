@@ -516,6 +516,103 @@ theorem multiplicativeInverse_unique_from_exact_absorption
       hExactAbsorptionSelectsInverse)
     hCandidateAbsorbs
 
+/-- Division from closed multiplication and exact multiplicative absorption.
+
+No field, quotient type, positivity, or order predicate is imported.  Division
+is the branch-local operation obtained when exact closure has selected the
+multiplicative absorber of the denominator and the branch reads multiplying by
+that absorber as division.
+-/
+theorem division_from_multiplicative_inverse
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {Quantity : Type u}
+    (x y : Quantity)
+    (multiply divide : Quantity -> Quantity -> Quantity)
+    (absorberOf : Quantity -> Quantity)
+    (one : Quantity)
+    (ClosedMultiplication ClosedDivision :
+      Quantity -> Quantity -> Quantity -> Prop)
+    (ClosedMultiplicativeInverse : Quantity -> Quantity -> Prop)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hOutputClosesMultiplicationAndIdentity :
+      E.output witness ->
+        (forall a b, ClosedMultiplication a b (multiply a b)) ∧
+          ClosedMultiplication y (absorberOf y) one)
+    (hExactAbsorptionSelectsInverse :
+      (forall a b, ClosedMultiplication a b (multiply a b)) ->
+      ClosedMultiplication y (absorberOf y) one ->
+      ClosedMultiplicativeInverse y (absorberOf y))
+    (hMultiplyInverseReadsDivision :
+      ClosedMultiplication x (absorberOf y) (multiply x (absorberOf y)) ->
+      ClosedMultiplicativeInverse y (absorberOf y) ->
+      ClosedDivision x y (divide x y)) :
+    exists quotient, ClosedDivision x y quotient := by
+  have hClosed :
+      (forall a b, ClosedMultiplication a b (multiply a b)) ∧
+        ClosedMultiplication y (absorberOf y) one :=
+    drk_closed_statement_from_basis_witness
+      E
+      ((forall a b, ClosedMultiplication a b (multiply a b)) ∧
+        ClosedMultiplication y (absorberOf y) one)
+      witness hBasis hOutputClosesMultiplicationAndIdentity
+  have hInverse : ClosedMultiplicativeInverse y (absorberOf y) :=
+    multiplicativeInverse_from_exact_absorption
+      E y multiply absorberOf one
+      ClosedMultiplication ClosedMultiplicativeInverse
+      witness hBasis hOutputClosesMultiplicationAndIdentity
+      hExactAbsorptionSelectsInverse
+  exact ⟨divide x y,
+    hMultiplyInverseReadsDivision
+      (hClosed.1 x (absorberOf y))
+      hInverse⟩
+
+/-- Ratio from closed division.
+
+A ratio is not imported as a field quotient.  It is the branch's object-level
+reading of a closed division channel.
+-/
+theorem ratio_from_closed_division
+    (_E : DistinguishedReproducingKernel.DRKEquation)
+    {Quantity RatioValue : Type u}
+    (numerator denominator : Quantity)
+    (divide : Quantity -> Quantity -> Quantity)
+    (ratio : Quantity -> Quantity -> RatioValue)
+    (ClosedDivision : Quantity -> Quantity -> Quantity -> Prop)
+    (ClosedRatio : Quantity -> Quantity -> RatioValue -> Prop)
+    (hClosedDivision :
+      ClosedDivision numerator denominator (divide numerator denominator))
+    (hDivisionReadsRatio :
+      ClosedDivision numerator denominator (divide numerator denominator) ->
+      ClosedRatio numerator denominator (ratio numerator denominator)) :
+    exists value, ClosedRatio numerator denominator value := by
+  exact ⟨ratio numerator denominator,
+    hDivisionReadsRatio hClosedDivision⟩
+
+/-- Normalization from a closed ratio.
+
+The scale is not required to be positive.  Any admissibility or nonzero
+condition on the scale is carried by the closed ratio that DRK already
+selected.
+-/
+theorem normalization_from_closed_ratio
+    (_E : DistinguishedReproducingKernel.DRKEquation)
+    {Quantity NormalizedValue : Type u}
+    (value scale : Quantity)
+    (ratio normalize : Quantity -> Quantity -> NormalizedValue)
+    (ClosedRatio : Quantity -> Quantity -> NormalizedValue -> Prop)
+    (ClosedNormalization :
+      Quantity -> Quantity -> NormalizedValue -> Prop)
+    (hClosedRatio :
+      ClosedRatio value scale (ratio value scale))
+    (hRatioReadsNormalization :
+      ClosedRatio value scale (ratio value scale) ->
+      ClosedNormalization value scale (normalize value scale)) :
+    exists normalized,
+      ClosedNormalization value scale normalized := by
+  exact ⟨normalize value scale,
+    hRatioReadsNormalization hClosedRatio⟩
+
 /-- Exponentiation from closed multiplication.
 
 Exponentiation is read as the next closure layer: iterated multiplicative
@@ -546,6 +643,68 @@ theorem exponentiation_from_closed_multiplication
       witness hBasis hOutputClosesMultiplication
   exact ⟨power base exponent,
     hClosedMultiplicationGeneratesExponentiation hMultiplicationClosed⟩
+
+/-- Fixed-base exponentiation from selected base closure.
+
+This specializes the closed exponentiation channel to a base already selected
+by DRK output.  It does not install a global exponential function.
+-/
+theorem fixedBaseExponentiation_from_closed_exponentiation
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {Quantity : Type u}
+    (base exponent : Quantity)
+    (power fixedPower : Quantity -> Quantity -> Quantity)
+    (ClosedBase : Quantity -> Prop)
+    (ClosedExponentiation ClosedFixedBaseExponentiation :
+      Quantity -> Quantity -> Quantity -> Prop)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hOutputSelectsBase :
+      E.output witness -> ClosedBase base)
+    (hClosedExponentiation :
+      ClosedExponentiation base exponent (power base exponent))
+    (hExponentiationReadsFixedBase :
+      ClosedBase base ->
+      ClosedExponentiation base exponent (power base exponent) ->
+      ClosedFixedBaseExponentiation base exponent
+        (fixedPower base exponent)) :
+    exists value,
+      ClosedFixedBaseExponentiation base exponent value := by
+  have hBase : ClosedBase base :=
+    drk_closed_statement_from_basis_witness
+      E (ClosedBase base) witness hBasis hOutputSelectsBase
+  exact ⟨fixedPower base exponent,
+    hExponentiationReadsFixedBase hBase hClosedExponentiation⟩
+
+/-- Root from exact indexed-power absorption.
+
+The index is an object-language quantity, not an imported natural number.  A
+root is the selected absorber for the indexed power equation once the branch
+has closed that equation exactly.
+-/
+theorem root_from_exact_power_absorption
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {Quantity : Type u}
+    (index value : Quantity)
+    (rootOf : Quantity -> Quantity -> Quantity)
+    (ClosedExponentiation : Quantity -> Quantity -> Quantity -> Prop)
+    (ClosedRoot : Quantity -> Quantity -> Quantity -> Prop)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hOutputClosesIndexedPower :
+      E.output witness ->
+        ClosedExponentiation (rootOf index value) index value)
+    (hExactPowerAbsorptionSelectsRoot :
+      ClosedExponentiation (rootOf index value) index value ->
+      ClosedRoot index value (rootOf index value)) :
+    ClosedRoot index value (rootOf index value) := by
+  have hPowerClosed :
+      ClosedExponentiation (rootOf index value) index value :=
+    drk_closed_statement_from_basis_witness
+      E
+      (ClosedExponentiation (rootOf index value) index value)
+      witness hBasis hOutputClosesIndexedPower
+  exact hExactPowerAbsorptionSelectsRoot hPowerClosed
 
 /-- Natural logarithm from exact exponential absorption.
 
@@ -721,6 +880,168 @@ theorem phaseInverse_unique_from_exact_absorption
       witness hBasis hOutputClosesPhaseAndIdentity
       hExactAbsorptionSelectsPhaseInverse)
     hCandidateAbsorbs
+
+/-- Composition of closed branch-local operators.
+
+This is not a category or API layer.  It only says that if DRK output has
+closed two unary channels, and the branch reads their successive action as a
+composition channel, then that composition is closed.
+-/
+theorem composition_from_closed_operators
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {Object : Type u}
+    (first second composite : Object -> Object)
+    (ClosedFirst ClosedSecond ClosedComposition :
+      Object -> Object -> Prop)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hOutputClosesOperators :
+      E.output witness ->
+        (forall x, ClosedFirst x (first x)) ∧
+          (forall x, ClosedSecond x (second x)))
+    (hClosedOperatorsReadComposition :
+      (forall x, ClosedFirst x (first x)) ->
+      (forall x, ClosedSecond x (second x)) ->
+      forall x, ClosedComposition x (composite x)) :
+    forall x, ClosedComposition x (composite x) := by
+  have hClosed :
+      (forall x, ClosedFirst x (first x)) ∧
+        (forall x, ClosedSecond x (second x)) :=
+    drk_closed_statement_from_basis_witness
+      E
+      ((forall x, ClosedFirst x (first x)) ∧
+        (forall x, ClosedSecond x (second x)))
+      witness hBasis hOutputClosesOperators
+  exact hClosedOperatorsReadComposition hClosed.1 hClosed.2
+
+/-- Variation from a closed difference.
+
+Variation is not imported as a derivative or vector-space tangent object.  It
+is the closed difference between a deformed state and a reference state,
+provided the branch reads that difference as a variation.
+-/
+theorem variation_from_closed_difference
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {State Variation : Type u}
+    (reference deformed : State)
+    (difference : State -> State -> Variation)
+    (ClosedDifference : State -> State -> Variation -> Prop)
+    (ClosedVariation : State -> State -> Variation -> Prop)
+    (witness : E.Domain)
+    (hBasis : E.basis witness)
+    (hOutputClosesDifference :
+      E.output witness ->
+        ClosedDifference deformed reference
+          (difference deformed reference))
+    (hDifferenceReadsVariation :
+      ClosedDifference deformed reference
+        (difference deformed reference) ->
+      ClosedVariation reference deformed
+        (difference deformed reference)) :
+    exists variation,
+      ClosedVariation reference deformed variation := by
+  have hDifferenceClosed :
+      ClosedDifference deformed reference
+        (difference deformed reference) :=
+    drk_closed_statement_from_basis_witness
+      E
+      (ClosedDifference deformed reference
+        (difference deformed reference))
+      witness hBasis hOutputClosesDifference
+  exact ⟨difference deformed reference,
+    hDifferenceReadsVariation hDifferenceClosed⟩
+
+/-- First variation from the DRK closure-ratio formula.
+
+No derivative or limit calculus is imported.  The already proved DRK
+closure-ratio formula supplies the exact expression; the branch reads that
+formula as first variation.
+-/
+theorem firstVariation_from_closure_ratio
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {Point TransferVariation KernelPerturbation ScalarTerm RatioVariation :
+      Type u}
+    (deltaTransfer : Point -> Point -> TransferVariation)
+    (kernelPerturbation : Point -> Point -> KernelPerturbation)
+    (backgroundScalarTerm : Point -> Point -> ScalarTerm)
+    (ratioVariation : Point -> Point -> RatioVariation)
+    (ratioFormula :
+      TransferVariation -> KernelPerturbation -> ScalarTerm ->
+        RatioVariation)
+    (ClosedFirstVariation : Point -> Point -> RatioVariation -> Prop)
+    (hFormula :
+      forall z w,
+        ratioVariation z w =
+          ratioFormula
+            (deltaTransfer z w)
+            (kernelPerturbation z w)
+            (backgroundScalarTerm z w))
+    (hFormulaReadsFirstVariation :
+      forall z w,
+        ratioVariation z w =
+          ratioFormula
+            (deltaTransfer z w)
+            (kernelPerturbation z w)
+            (backgroundScalarTerm z w) ->
+        ClosedFirstVariation z w (ratioVariation z w)) :
+    forall z w,
+      ClosedFirstVariation z w (ratioVariation z w) := by
+  intro z w
+  exact hFormulaReadsFirstVariation z w
+    ((DistinguishedReproducingKernel.DRKEquation.firstVariation_closureRatio_formula
+      E deltaTransfer kernelPerturbation backgroundScalarTerm
+      ratioVariation ratioFormula hFormula) z w)
+
+/-- Limit from DRK cutoff-moment closure.
+
+This does not import topology.  The branch supplies the tendency relation, and
+DRK's cutoff-moment theorem supplies the closed tendency statement.
+-/
+theorem limit_from_cutoff_moment_closure
+    (E : DistinguishedReproducingKernel.DRKEquation)
+    {RadialFunction Ratio : Type u}
+    (f : RadialFunction)
+    (momentRatio : RadialFunction -> Ratio)
+    (limitValue : Ratio)
+    (Radial NontrivialNearBoundary : RadialFunction -> Prop)
+    (TendsTo : Ratio -> Ratio -> Prop)
+    (ClosedLimit : RadialFunction -> Ratio -> Prop)
+    (hRadial : Radial f)
+    (hNontrivial : NontrivialNearBoundary f)
+    (hCutoffAverage :
+      forall f,
+        Radial f ->
+        NontrivialNearBoundary f ->
+        TendsTo (momentRatio f) limitValue)
+    (hTendencyReadsLimit :
+      TendsTo (momentRatio f) limitValue ->
+      ClosedLimit f limitValue) :
+    ClosedLimit f limitValue := by
+  exact hTendencyReadsLimit
+    ((DistinguishedReproducingKernel.DRKEquation.cutoff_moment_ratio
+      E momentRatio limitValue Radial NontrivialNearBoundary
+      TendsTo hCutoffAverage) f hRadial hNontrivial)
+
+/-- Residue extraction from a closed limit.
+
+The residue is not a global analytic construction here.  It is the
+branch-local value read from a closed limit relation.
+-/
+theorem residueExtraction_from_closed_limit
+    (_E : DistinguishedReproducingKernel.DRKEquation)
+    {Object LimitValue Residue : Type u}
+    (object : Object)
+    (limitValue : LimitValue)
+    (residueOf : Object -> LimitValue -> Residue)
+    (ClosedLimit : Object -> LimitValue -> Prop)
+    (ClosedResidue : Object -> Residue -> Prop)
+    (hClosedLimit : ClosedLimit object limitValue)
+    (hLimitReadsResidue :
+      ClosedLimit object limitValue ->
+      ClosedResidue object (residueOf object limitValue)) :
+    exists residue, ClosedResidue object residue := by
+  exact ⟨residueOf object limitValue,
+    hLimitReadsResidue hClosedLimit⟩
 
 end Arithmetic
 end Drk

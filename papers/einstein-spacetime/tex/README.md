@@ -1,4 +1,8 @@
 # TeX Source
 
-Standalone TeX source has not been reconstructed in this FPL workspace yet.
-The working source artifact for formalization is the PDF in `../pdf/`.
+`main.tex` is the reconstructed revised source for the Einstein-spacetime
+paper.  This revision imports the radial--metric canonical sector and the
+branch-background metric coupling `\bar G_K`, rather than importing an
+unexplained Einstein-value metric sector.
+
+The original PDF remains in `../pdf/Einstein_Spacetime.pdf`.

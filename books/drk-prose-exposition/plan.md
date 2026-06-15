@@ -396,7 +396,7 @@ Reader question: What is the vacuum after the branch has already been selected?
 Plain-language aim: Explain the source-free restriction, zero-vacuum baseline, residual vacuum
 potential, and cosmological-constant interpretation.
 
-**Chapter 18: Generalized Forces**
+**Chapter 18: A Sectoral Response Calculus for Exact Closure**
 
 Primary source:
 

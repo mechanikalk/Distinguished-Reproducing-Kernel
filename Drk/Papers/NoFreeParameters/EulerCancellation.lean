@@ -49,10 +49,6 @@ noncomputable def ofPhaseContrastOverlap
 
 variable (D : EulerCancellationData P)
 
-/-- The Euler defect vanishes on the realized branch. -/
-def VanishesOnRealizedBranch : Prop :=
-  ∀ z w : P.Point, D.realizedBranch z w -> D.eulerDefect z w = 0
-
 /-- On the realized branch, the Euler defect is the difference between the
 normalized overlap and its phase/contrast expression. -/
 theorem eulerDefect_eq_overlap_sub_phaseContrast_on_branch
@@ -63,19 +59,14 @@ theorem eulerDefect_eq_overlap_sub_phaseContrast_on_branch
           D.overlap.contrastProfile (D.overlap.contrast z w) :=
   D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch
 
-/-- The stored holomorphy proof gives the paper-facing cancellation theorem. -/
+/-- The stored phase/contrast equality gives the paper-facing cancellation
+theorem on the realized branch. -/
 theorem euler_cancellation :
-    D.VanishesOnRealizedBranch := by
+    ∀ z w : P.Point, D.realizedBranch z w -> D.eulerDefect z w = 0 := by
   intro z w hBranch
   rw [D.eulerDefect_eq_overlap_sub_phaseContrast z w hBranch]
   unfold PhaseContrastOverlapData.normalizedOverlap
   rw [D.overlap.phase_contrast_eq z w, sub_self]
-
-/-- Pointwise form of FPL 2.5 on the realized branch. -/
-theorem eulerDefect_eq_zero
-    {z w : P.Point} (hBranch : D.realizedBranch z w) :
-    D.eulerDefect z w = 0 :=
-  D.euler_cancellation z w hBranch
 
 end EulerCancellationData
 

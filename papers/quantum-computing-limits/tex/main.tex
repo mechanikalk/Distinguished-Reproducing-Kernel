@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\FPL}{\mathrm{FPL}}
+\newcommand{\Dcl}{\mathbb D_K}
+\newcommand{\PsiState}{\Psi}
+\newcommand{\Aphase}{\mathcal A}
+\newcommand{\ThetaRad}{\Theta}
+\newcommand{\Mpl}{M_{\mathrm P}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Nmax}{N_{\max}}
+\newcommand{\Hmax}{H_{\max}}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\Phys}{\mathrm{phys}}
+\newcommand{\Ideal}{\mathrm{ideal}}
+\newcommand{\Load}{\mathcal L}
+\newcommand{\PhasePix}{\Omega}
+\newcommand{\Res}{\mathrm{res}}
+\newcommand{\QFT}{\mathrm{QFT}}
+
+\title{Geometric Limits of Quantum Information\\
+\large Decoherence, Shear Saturation, and Phase Aliasing under Exact FPL Closure}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Standard quantum information theory begins with an ideal Hilbert space and
+asks how accurately hardware can approximate a target unitary circuit.  The
+Distinguished Reproducing Kernel framework reverses the order.  The physical
+state is first required to satisfy exact representative-level closure, written
+schematically as
+\[
+  \Dcl\PsiState=0,
+\]
+and the Hilbert description is a downstream representation of the closed local
+frame.  On the FPL-selected \(\CH^2\) branch, finite evaluation carries a
+rank-two positive local frame coupled to the rank-three carrier by the compact
+finite closure symmetry
+\[
+  \Gfin=S(U(3)\times U(2)).
+\]
+The determinant condition \(\det A\,\det B=1\) leaves a single shared scalar
+normalization channel.  This paper develops the consequence for quantum
+computation.  Entanglement is modeled as a shared 0th-order scalar channel
+among local frames, while decoherence is the rupture or quotient loss of that
+shared channel.  Two conditional bounds follow.  First, a hardware shear bound
+limits the number of fully closure-coupled frames by
+\[
+  \frac12N(N-1)\eps_0\le \Mpl,
+\]
+where \(\eps_0\) is the effective closure load per coupled pair.  Second, the
+finite determinant quotient imposes a phase-address capacity
+\[
+  \PhasePix(\eps_0)\simeq \frac{1}{6}\frac{\Mpl}{\eps_0},
+  \qquad
+  \Hmax=\log_2\PhasePix.
+\]
+If an ideal algorithm requires more coherent phase addresses than
+\(\PhasePix\), the physical realization becomes non-injective: distinct ideal
+amplitudes are forced onto the same local closure state.  We call this
+finite-resolution failure a topological phase collision.  Applied to a
+256-bit order-finding benchmark, the bound requires
+\(\eps_0\lesssim 1.8\times 10^{-50}\,\mathrm{eV}\), far below known local
+carrier scales.  The conclusion is conditional but sharp: within exact FPL
+closure, large-scale quantum algorithms fail not merely from ordinary noise,
+but from finite geometric capacity of the physical local frame.
+\end{abstract}
+
+\section{Purpose and firewall}
+
+The aim is to turn the quantum-computing note into a manuscript-level argument
+inside the FPL/DRK program.  The result is not a theorem of ordinary Hilbert
+space quantum mechanics alone.  It is a conditional no-go statement:
+\[
+\left.
+\begin{gathered}
+\text{exact representative-level FPL closure} \\
++ \text{finite } \CH^2 \text{ local frame} \\
++ \text{Planck-shear calibration of positive-frame rupture}
+\end{gathered}
+\right\}
+\Longrightarrow
+\begin{gathered}
+\text{finite coherent}\\
+\text{quantum-information capacity}.
+\end{gathered}
+\]
+
+\begin{remark}[Firewall]
+Fault-tolerant quantum computing already allows effective non-unitary channels
+and many forms of noisy hardware evolution.  The question here is narrower:
+when does the physical preserved quotient remain faithful to the logical
+phase and amplitude distinctions that the algorithm requires?  Correctable
+noise preserves enough syndrome data to reconstruct the logical state.
+Topological phase collision, as defined below, does not.
+\end{remark}
+
+The manuscript therefore separates three levels:
+\begin{enumerate}[label=(\roman*)]
+  \item the ideal circuit model, where a unitary acts on an abstract logical
+  Hilbert space;
+  \item the hardware model, where logical qubits are embedded in control,
+  leakage, environment, and readout sectors;
+  \item the closure model, where the hardware local frame must satisfy exact
+  representative-level FPL closure and hence finite scalar normalization.
+\end{enumerate}
+
+\section{Imported FPL and finite-symmetry structure}
+
+\subsection{Closure state}
+
+The working FPL form is an exact maintained-kernel closure law.  Schematically,
+one may write
+\[
+  \Dcl\PsiState=0,
+\]
+or, in the state-update notation used in the response papers,
+\[
+  T_K(\Sigma)=(K,\Sigma'),
+\]
+where \(K\) is maintained exactly and \(\Sigma'\) is the closed state carrying
+local response data.  A local closed state resolves into the schematic sectors
+\[
+  q,\qquad u,\qquad \Aphase,\qquad \ThetaRad,
+\]
+where \(q\) is configuration, \(u\) is closure transport, \(\Aphase\) is the
+phase/connection sector, and \(\ThetaRad\) is the radial load sector.
+
+\begin{assumption}[Exact representative closure]
+The maintained kernel and its local closed-state representatives are fixed at
+representative level, not merely up to independent scalar rescaling.  Thus
+closure rejects independent projective scalar drift among sectors of one
+closed physical datum.
+\end{assumption}
+
+\subsection{The finite local frame}
+
+The finite-closure-symmetry paper imports the FPL-selected realized branch
+\[
+  (\Sigma,g_*)\cong \CH^2.
+\]
+At a finite interior evaluation point \(x\), the negative projective line
+\(L_x\) in the rank-three carrier \(V\cong \C^{2,1}\) determines a positive
+rank-two local frame
+\[
+  E_x=L_x^\perp\cong \C^2.
+\]
+The compact local frame symmetry is \(U(E_x)\cong U(2)\).  The rank-three
+carrier contributes a compact determinant-preserving finite form \(SU(3)\),
+while representative-level scalar closure locks the carrier and local-frame
+phases into a single determinant channel:
+\[
+  \Gfin
+  =
+  S(U(3)\times U(2))
+  =
+  \{(A,B)\in U(3)\times U(2):\det A\,\det B=1\}.
+\]
+Equivalently,
+\[
+  S(U(3)\times U(2))
+  \cong
+  \frac{SU(3)\times SU(2)\times U(1)}{\Z_6}.
+\]
+
+\begin{principle}[Shared scalar normalization]
+For one finite closed physical datum, the carrier scalar phase and the local
+frame scalar phase are not independent physical knobs.  They are projections
+of a single scalar normalization channel constrained by
+\[
+  \det A\,\det B=1.
+\]
+\end{principle}
+
+\section{Entanglement as a 0th-order shared scalar channel}
+
+In the ideal Hilbert model, entanglement is usually presented as a vector in a
+tensor product that cannot be factored.  In the present closure model, the
+primitive physical statement is different: several local frames can be forced
+to share one scalar normalization channel.
+
+\begin{definition}[Closure-coupled \(N\)-frame block]
+Let \(E_1,\ldots,E_N\) be finite local frames supporting logical degrees of
+freedom.  They form a closure-coupled \(N\)-frame block when their local
+finite symmetries are evaluated under one shared scalar normalization channel,
+so that allowed representative changes preserve a single determinant
+constraint rather than \(N\) independent scalar phases.
+\end{definition}
+
+\begin{definition}[0th-order scalar entanglement]
+An entangled closure block is a closure-coupled \(N\)-frame block whose logical
+amplitude data depend on the shared scalar normalization channel.  The
+entanglement is called 0th-order because the constraint is imposed at the
+representative level before the downstream metric derivative data are read as
+spacetime transport.
+\end{definition}
+
+\begin{proposition}[Pre-metric character of scalar coupling]
+Within exact FPL closure, scalar entanglement is not modeled as a signal
+propagating through the metric.  It is a representative-level constraint on
+the closed datum whose metric reading is downstream.
+\end{proposition}
+
+\begin{proof}
+The local metric and transport variables are derivative projections of the
+closed state.  The shared scalar determinant condition is imposed on the
+finite representative before those projections are separately read.  Hence a
+change in the allowed scalar representative is evaluated as a closure
+constraint, not as a transport signal through an already independent
+spacetime background.
+\end{proof}
+
+\begin{remark}[Bell correlations]
+This is not a replacement for the operational predictions of Bell experiments.
+It is an interpretation of the source of their nonclassical correlations
+inside the closure model.  The model assigns the shared scalar channel to
+0th-order closure rather than to superluminal metric propagation.
+\end{remark}
+
+\section{Decoherence as quotient loss}
+
+Let \(\Sigma_{\mathrm{hw}}\) denote the full hardware sector, including logical
+degrees of freedom, controls, leakage modes, environment, and readout:
+\[
+  \Sigma_{\mathrm{hw}}
+  =
+  \Sigma_L\times\Sigma_C\times\Sigma_E
+  \times\Sigma_{\mathrm{leak}}\times\Sigma_M.
+\]
+Hardware evolution preserves only some data.  Write
+\[
+  \Pi_{\mathrm{hw}}:\Sigma_{\mathrm{hw}}\to Q_{\mathrm{hw}}
+\]
+for the preserved hardware quotient.
+
+\begin{definition}[Logical faithfulness]
+The preserved hardware quotient is logically faithful on a computation if
+\[
+  \Pi_{\mathrm{hw}}(Y)=\Pi_{\mathrm{hw}}(Y')
+\]
+implies equality of all logical information required to continue the ideal
+computation from \(Y\) and \(Y'\).
+\end{definition}
+
+\begin{definition}[Closure decoherence]
+Closure decoherence is the loss of a shared scalar channel caused by a
+non-faithful preserved quotient.  Distinct closure histories that are relevant
+to the logical computation become identical in the preserved physical data.
+\end{definition}
+
+\begin{proposition}[Non-faithful quotient loss is not correctable]
+If two logical-relevant closure histories induce the same preserved hardware
+quotient but require different continuations of the ideal computation, then no
+recovery map depending only on \(Q_{\mathrm{hw}}\) can restore the ideal state.
+\end{proposition}
+
+\begin{proof}
+Let \(Y,Y'\in\Sigma_{\mathrm{hw}}\) be distinct logical-relevant histories with
+\(\Pi_{\mathrm{hw}}(Y)=\Pi_{\mathrm{hw}}(Y')\), but suppose the ideal logical
+continuation requires different states \(L(Y)\ne L(Y')\).  Any recovery map
+\(R:Q_{\mathrm{hw}}\to\Sigma_L\) assigns a single value to the common quotient
+point.  Therefore \(R(\Pi_{\mathrm{hw}}(Y))=R(\Pi_{\mathrm{hw}}(Y'))\), so \(R\)
+cannot equal both required logical continuations.
+\end{proof}
+
+\section{Hardware limit from shear saturation}
+
+The first capacity bound concerns the number of fully closure-coupled local
+frames.  The note motivating this paper describes the effect as gravitational
+shear: every pair of coupled frames contributes a cross-curvature load that
+must be absorbed by the radial sector \(\ThetaRad\).
+
+\begin{definition}[Pairwise closure load]
+For a closure-coupled block of \(N\) frames, let \(\eps_{ij}\ge 0\) denote the
+effective radial closure load contributed by coupling frames \(i\) and \(j\).
+The total pairwise load is
+\[
+  \Load_N:=\sum_{1\le i<j\le N}\eps_{ij}.
+\]
+If \(\eps_{ij}\ge \eps_0\) for all coupled pairs, then
+\[
+  \Load_N\ge \frac12N(N-1)\eps_0.
+\]
+\end{definition}
+
+\begin{principle}[Planck-shear threshold]
+The finite positive local frame remains a valid \(\CH^2\) interior frame only
+while the accumulated radial shear load stays below the Planck-mass energy
+scale \(\Mpl\).  In units \(c=1\), admissibility requires
+\[
+  \Load_N\le \Mpl.
+\]
+\end{principle}
+
+\begin{theorem}[Pair-load hardware bound]
+If every pair in a fully closure-coupled \(N\)-frame block contributes load at
+least \(\eps_0\), then admissibility implies
+\[
+  \frac12N(N-1)\eps_0\le \Mpl.
+\]
+Equivalently,
+\[
+  N\le
+  \frac{1+\sqrt{1+8\Mpl/\eps_0}}{2}.
+\]
+For \(\Mpl/\eps_0\gg 1\),
+\[
+  \Nmax\simeq \sqrt{\frac{2\Mpl}{\eps_0}}.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower load estimate gives
+\[
+  \Load_N\ge \frac12N(N-1)\eps_0.
+\]
+The Planck-shear threshold gives \(\Load_N\le \Mpl\).  Combining them yields
+the quadratic inequality
+\[
+  N^2-N-\frac{2\Mpl}{\eps_0}\le 0.
+\]
+Solving this inequality for positive \(N\) gives the stated upper bound.  The
+asymptotic expression follows by dropping the lower-order terms when
+\(\Mpl/\eps_0\) is large.
+\end{proof}
+
+\begin{remark}[Interpreting \(\eps_0\)]
+The parameter \(\eps_0\) is not necessarily the spectroscopic transition
+energy of a qubit.  It is the effective closure load of the physical local
+frame that must participate in the shared scalar channel.  In a
+superconducting device this may be calibrated by the collective circuit,
+substrate, control, and shielding frame rather than by the GHz-level two-state
+splitting alone.
+\end{remark}
+
+\begin{example}[Order-of-magnitude solid-state scale]
+Using
+\[
+  \Mpl c^2\simeq 1.2209\times 10^{28}\,\mathrm{eV}
+\]
+and an effective solid-state closure load
+\(\eps_0\simeq 10^{23}\,\mathrm{eV}\), the bound gives
+\[
+  \Nmax\simeq \sqrt{2.44\times 10^5}\simeq 4.9\times 10^2.
+\]
+Thus the model places a fully closure-coupled solid-state block at the scale
+of hundreds of physical frames.  This should be read as a calibration target
+for the closure-load model, not as an empirical derivation from standard
+superconducting-qubit parameters alone.
+\end{example}
+
+\section{Software limit from finite phase capacity}
+
+The second capacity bound concerns phase addressability.  Ideal quantum
+algorithms often assume arbitrarily fine coherent phase resolution.  In exact
+closure, the local scalar channel is a finite representative datum tied to
+the \(\Z_6\) determinant quotient.
+
+\begin{definition}[Physical phase capacity]
+Let \(\eps_0\) be the effective closure load of one local frame.  The physical
+phase capacity of that frame is
+\[
+  \PhasePix(\eps_0)
+  :=
+  \left\lfloor
+  \frac{1}{6}\frac{\Mpl}{\eps_0}
+  \right\rfloor
+\]
+when the right side is at least \(1\).  The associated bit depth is
+\[
+  \Hmax(\eps_0):=\log_2\PhasePix(\eps_0).
+\]
+For order-of-magnitude estimates we use the continuous approximation
+\[
+  \Hmax(\eps_0)\simeq
+  \log_2\left[
+  \frac{1}{6}\frac{\Mpl}{\eps_0}
+  \right].
+\]
+\end{definition}
+
+\begin{remark}[Origin of the factor \(1/6\)]
+The factor \(1/6\) is the primitive determinant-quotient unit in
+\[
+  S(U(3)\times U(2))
+  \cong
+  (SU(3)\times SU(2)\times U(1))/\Z_6.
+\]
+It records that the scalar phase is not a free continuum coordinate of the
+physical representative.
+\end{remark}
+
+\begin{definition}[Topological phase collision]
+Let an ideal computation require a set \(P_{\Ideal}\) of mutually distinct
+coherent phase addresses, and let the physical local frame provide only
+\(\PhasePix\) distinguishable scalar representatives.  A topological phase
+collision occurs when the physical realization map
+\[
+  r:P_{\Ideal}\to P_{\Phys}
+\]
+is non-injective.  Thus two distinct ideal phase addresses \(p\ne p'\) satisfy
+\[
+  r(p)=r(p').
+\]
+\end{definition}
+
+\begin{theorem}[Finite phase-address no-go]
+Suppose an ideal computation requires \(2^b\) logically relevant coherent phase
+addresses in one closure-coupled block.  If
+\[
+  \PhasePix(\eps_0)<2^b,
+\]
+then any realization of those phase addresses inside one physical local
+closure frame has a topological phase collision.  If the collided addresses
+require distinct ideal continuations, the computation is not recoverable by
+any recovery map depending only on preserved physical phase data.
+\end{theorem}
+
+\begin{proof}
+There are \(2^b\) distinct ideal phase addresses and fewer than \(2^b\)
+distinguishable physical phase representatives.  Therefore any map from the
+ideal address set to the physical representatives identifies at least two
+distinct ideal addresses.  This is exactly a topological phase collision.  If
+the collided addresses require different ideal continuations, the
+non-faithful quotient argument of Section 4 applies.
+\end{proof}
+
+\begin{corollary}[Required load for \(b\)-bit phase resolution]
+To support \(b\) bits of coherent phase addressability in one local closure
+frame, the effective frame load must satisfy
+\[
+  \eps_0\le \frac{\Mpl}{6\,2^b}.
+\]
+\end{corollary}
+
+\begin{proof}
+The condition \(\PhasePix(\eps_0)\ge 2^b\) is, in the continuous estimate,
+\[
+  \frac{1}{6}\frac{\Mpl}{\eps_0}\ge 2^b.
+\]
+Solving for \(\eps_0\) gives the stated bound.
+\end{proof}
+
+\section{Numerical scales}
+
+All estimates in this section use \(c=1\) and
+\[
+  \Mpl c^2\simeq 1.2209\times 10^{28}\,\mathrm{eV}.
+\]
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Physical scale & Effective load \(\eps_0\) & Continuous \(\Hmax\) \\
+\midrule
+Yb-171 ion rest-energy scale & \(1.6\times 10^{11}\,\mathrm{eV}\) & \(53.5\) bits \\
+Solid-state closure-load benchmark & \(1.0\times 10^{23}\,\mathrm{eV}\) & \(14.3\) bits \\
+Required for \(256\)-bit phase address & \(1.8\times 10^{-50}\,\mathrm{eV}\) & \(256\) bits \\
+\bottomrule
+\end{tabular}
+\caption{Illustrative phase-capacity scales under the finite closure estimate
+\(\Hmax\simeq \log_2[(\Mpl/\eps_0)/6]\).}
+\end{table}
+
+For a single trapped Yb-171 ion, the rest-energy scale gives
+\[
+  \PhasePix
+  \simeq
+  \frac{1.2209\times10^{28}}{6(1.6\times10^{11})}
+  \simeq
+  1.27\times10^{16},
+\]
+and therefore
+\[
+  \Hmax\simeq \log_2(1.27\times10^{16})\simeq 53.5.
+\]
+
+For a 256-bit phase-address benchmark,
+\[
+  \eps_0
+  \le
+  \frac{1.2209\times 10^{28}}{6\,2^{256}}\,\mathrm{eV}
+  \simeq
+  1.76\times10^{-50}\,\mathrm{eV}.
+\]
+This is far below known local massive-carrier scales.  In the closure model,
+therefore, such a carrier would not be an admissible finite physical local
+frame.
+
+\section{Implications for Shor-type algorithms}
+
+Shor's factoring algorithm and related order-finding or discrete-logarithm
+algorithms rely on coherent phase estimation.  In the ideal circuit model,
+controlled powers of a unitary and an inverse quantum Fourier transform
+resolve phases with denominator size exponential in the input length.  A
+minimal 256-bit benchmark asks the physical machine to distinguish phase
+increments of order
+\[
+  \Delta\theta_{\Ideal}\sim \frac{2\pi}{2^{256}}.
+\]
+
+\begin{definition}[Ideal phase demand]
+An algorithm has phase demand \(b\) when successful ideal execution requires
+at least \(2^b\) logically distinct coherent phase addresses within the
+closure-coupled phase-estimation block.
+\end{definition}
+
+\begin{theorem}[Conditional cryptographic no-go]
+Assume exact FPL closure, finite \(\Z_6\) phase capacity, and the load
+calibration above.  If a Shor-type implementation for a 256-bit order-finding
+or discrete-logarithm instance requires \(b\ge 256\) bits of coherent phase
+addressability inside one closure-coupled block, then no physical local frame
+with \(\eps_0> \Mpl/(6\,2^{256})\) can execute the ideal phase-estimation
+step faithfully.
+\end{theorem}
+
+\begin{proof}
+The finite phase-address no-go theorem applies with \(b=256\).  Faithful
+execution requires \(\PhasePix(\eps_0)\ge 2^{256}\), equivalently
+\[
+  \eps_0\le \frac{\Mpl}{6\,2^{256}}.
+\]
+If \(\eps_0\) is larger than this value, the physical phase map is
+non-injective.  Distinct ideal phase addresses collide in the same physical
+closure representative, so the phase-estimation step is not faithful.
+\end{proof}
+
+\begin{remark}[What the theorem does and does not prove]
+The theorem is not a complexity-theoretic proof that every cryptosystem is
+secure.  It is a physical admissibility statement inside the FPL closure
+model.  It says that the ideal unitary demanded by the algorithm cannot be
+faithfully represented by a finite local frame whose closure load exceeds the
+stated bound.  Classical cryptographic assumptions remain separate.
+\end{remark}
+
+\section{Relation to fault tolerance}
+
+The argument is compatible with the ordinary distinction between correctable
+and uncorrectable noise.  Quantum error correction succeeds when the
+environment and syndrome records preserve enough information to restore the
+encoded logical state.  In quotient language, the syndrome quotient is then
+faithful relative to the encoded logical information.
+
+Topological phase collision is different.  It is not merely an unknown Pauli
+error, leakage event, or thermal excitation.  It is a non-injective physical
+representation of ideal phase data.  Once two ideal phase addresses are the
+same physical closure representative, adding more recovery circuitry cannot
+recover their distinction unless the hardware supplies a refined physical
+signature that separates them.  The missing distinction is not hidden in the
+syndrome record; it was never represented faithfully by the finite local
+frame.
+
+\begin{proposition}[Refinement alternative]
+The only way to avoid the finite phase-address no-go within this framework is
+to refine the physical closure representation so that the relevant ideal phase
+addresses become distinct preserved physical data.  Error correction cannot
+replace such a refinement after a non-faithful quotient has already identified
+them.
+\end{proposition}
+
+\begin{proof}
+If a refinement separates the collided phase addresses, then the relevant map
+is no longer non-injective on those addresses.  Without such a refinement, the
+preserved quotient assigns them the same physical datum, and the
+non-faithful quotient argument applies.
+\end{proof}
+
+\section{Experimental and modeling signatures}
+
+The closure limits lead to testable modeling expectations, even before the
+full DRK response hierarchy is formalized.
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Saturation by effective frame load.}  The maximum size of a
+  fully closure-coupled block should scale more naturally with effective
+  frame load than with ideal logical Hilbert dimension.
+
+  \item \textbf{Correlated rupture.}  Near the shear threshold, failure should
+  appear as correlated loss of shared phase normalization rather than as a sum
+  of independent single-qubit errors.
+
+  \item \textbf{Platform-dependent phase depth.}  Ion, neutral-atom,
+  superconducting, and photonic architectures should differ not only by gate
+  fidelity, but by their effective closure-load calibration and hence their
+  finite phase-address capacity.
+
+  \item \textbf{Non-refinable aliasing.}  Some failures should persist under
+  ordinary syndrome refinement if the missing distinction is a phase
+  representative absent from the physical local frame rather than a
+  correctable disturbance of that frame.
+\end{enumerate}
+
+\section{Conclusion}
+
+The ideal quantum circuit model treats Hilbert space as an indefinitely
+scalable information arena.  Exact FPL closure treats a physical quantum state
+as a finite local representative constrained by the \(\CH^2\) branch, the
+rank-two positive local frame, and the determinant-locked finite symmetry
+\[
+  S(U(3)\times U(2)).
+\]
+Under that closure structure, entanglement is not a free tensor-product
+resource.  It is a shared 0th-order scalar normalization channel.  Decoherence
+is the loss of that channel when the physical quotient can no longer remain
+faithful to the logical distinctions demanded of it.
+
+Two bounds result.  The hardware bound limits the number of fully coupled
+frames by Planck-scale shear saturation.  The software bound limits coherent
+phase addressability by finite determinant-quotient capacity.  Large
+Shor-type algorithms fail the second bound first: a 256-bit phase benchmark
+would require an effective local closure load below
+\[
+  1.8\times10^{-50}\,\mathrm{eV},
+\]
+which is not an admissible known local-carrier scale.  Thus, within the
+FPL/DRK framework, the obstruction to large-scale quantum decryption is not
+only engineering noise.  It is finite geometric capacity.
+
+\begin{thebibliography}{9}
+
+\bibitem{Shor1994}
+P. W. Shor, ``Algorithms for quantum computation: discrete logarithms and
+factoring,'' in \emph{Proceedings 35th Annual Symposium on Foundations of
+Computer Science}, 1994.
+
+\bibitem{NielsenChuang}
+M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum
+Information}, Cambridge University Press, 2000.
+
+\bibitem{PreskillNISQ}
+J. Preskill, ``Quantum computing in the NISQ era and beyond,''
+\emph{Quantum} \textbf{2}, 79, 2018.
+
+\bibitem{KrederFiniteClosure}
+K. J. Kreder III, ``The Geometric Origin of the \(\Z_6\) Quotient: Forced
+Finite Symmetry of the Distinguished Reproducing Kernel on the Complex
+Hyperbolic Plane,'' FPL working manuscript, 2026.
+
+\bibitem{KrederResponse}
+K. J. Kreder III, ``A Sectoral Response Calculus for Exact Closure,'' FPL
+working manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -66,3 +66,34 @@ and cosmology extension workspaces, see [reference-set.md](reference-set.md).
     datum has full compact automorphism group `U(2)`.
   - Claim table: [claims.md](../papers/u2-stabilizer-selection/claims.md).
   - Lean map: [lean.md](../papers/u2-stabilizer-selection/lean.md).
+- `../papers/finite-closure-symmetry-ch2/pdf/finite_closure_symmetry_ch2.pdf`
+  - Intrinsic finite closure symmetry paper: starts from the FPL-selected
+    `CH^2` branch, isolates the forced rank-three homogeneous carrier and
+    rank-two finite local frame, and states the compact finite symmetry as
+    `S(U(3) x U(2))`.
+  - Claim table: [claims.md](../papers/finite-closure-symmetry-ch2/claims.md).
+  - Lean map: [lean.md](../papers/finite-closure-symmetry-ch2/lean.md).
+- `../papers/origin-energy-time-momentum-mass/pdf/origin_energy_time_momentum_mass.pdf`
+  - Representative-projection bridge for classical energy, time, momentum,
+    and mass as readings of closure contrast, entropy-oriented progression,
+    phase-clock calibration, `R_u`, and `H_uu`.
+  - Claim table: [claims.md](../papers/origin-energy-time-momentum-mass/claims.md).
+  - Lean map: [lean.md](../papers/origin-energy-time-momentum-mass/lean.md).
+- `../papers/dark-closure-load-second-order-theta-response/pdf/dark_closure_load_second_order_theta_response.pdf`
+  - Galaxy-scale dark-matter phenomenology as the metric projection of the
+    second radial response `H_ThetaTheta`, importing the sectoral response
+    calculus and `bar G_K`.
+  - Claim table: [claims.md](../papers/dark-closure-load-second-order-theta-response/claims.md).
+  - Lean map: [lean.md](../papers/dark-closure-load-second-order-theta-response/lean.md).
+- `../papers/thermodynamic-closure-pressure-dark-energy/pdf/thermodynamic_closure_pressure_dark_energy.pdf`
+  - Dark energy as thermodynamic closure pressure, deriving the
+    cosmological-constant representative from exact closure and projecting
+    closure tension through `bar G_K`.
+  - Claim table: [claims.md](../papers/thermodynamic-closure-pressure-dark-energy/claims.md).
+  - Lean map: [lean.md](../papers/thermodynamic-closure-pressure-dark-energy/lean.md).
+- `../papers/extended-general-relativity/pdf/extended_general_relativity.pdf`
+  - Source-side extension of the Einstein metric representative by retaining
+    the radial closure-response row, radial susceptibility, transport-radial,
+    configuration-radial, phase-radial, and mixed third-order response blocks.
+  - Claim table: [claims.md](../papers/extended-general-relativity/claims.md).
+  - Lean map: [lean.md](../papers/extended-general-relativity/lean.md).

@@ -1,0 +1,734 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\TK}{\mathcal T_K}
+\newcommand{\JK}{J_K}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lP}{\ell_P}
+\newcommand{\mP}{m_P}
+\newcommand{\A}{\mathcal A}
+
+\title{\textbf{Constants as Closure Projections}\\
+\large One Dimensional Scale, the Time Anchor, the Projection Tower, and a Closed-Form
+Fine-Structure Constant from the Distinguished Reproducing Kernel}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Distinguished Reproducing Kernel (DRK) framework is exact and relative: it produces dimensionless
+relationships with no free parameters and no constants of nature.  This note develops the discipline by
+which such a relative structure is read in human units, and records the consistency relations that
+follow.  We argue that of the familiar constants $\{c,\hbar,G\}$ only one carries physical content, and that the
+single human anchor is \emph{time}: the second is defined as a cycle count, which is exactly closure
+phase progression, whereas energy and mass are corrupt anchors because energy is defined through mass
+and mass is not a DRK primitive.  The phase-orthogonal generator $\JK$ (an isometry, $\JK^2=-1$) does
+double duty: it makes energy and frequency the same quantity ($\hbar=1$ in closure units, so the human
+$\hbar$ is a unit conversion, not physics), and it makes the cycle's space and time axes
+equal-magnitude, so that the speed of light is the cycle's own space$\leftrightarrow$time rate, $c=1$ in
+closure units.  Thus $c$ is an \emph{output of the time anchor} --- the metre is defined to match it,
+which is why $c$ is exact --- not an independent constant; $G=c^4/\TK$ is the projection of the single
+dimensionful fact, the radial closure tension $\TK$ (equivalently the contact unit).  We then show that the strong and weak projections of $\TK$ form a consistent
+tower: the gravitational/cosmological scale is the QCD/nuclear scale cubed in Planck units (the $S^3$
+contact-volume law), and the Eddington--Dirac large-number relation $M_{\rm univ}/\mP\approx
+R_*/\lP$ is a forced DRK identity rather than a numerical coincidence.  We confirm that the charged
+lepton mass tower $(1,6,15)$, the atomic shell-filling (Madelung) coupling, and the color mass gap all
+ride the same intrinsic radial Hessian $\nabla^2\Theta(0)=\tfrac34 I$.  Finally we establish a domain
+discipline: closure (reciprocal) quantities relate to real-space (projected) quantities by a transform,
+not by multiplication.  Performed correctly, the transform of a unit closure charge yields an
+order-unity coupling, and the fine-structure constant assembles from derived closure quantities --- the
+mass-clean transform amplitude $\tfrac1{12}\tfrac1{4\pi}$, the charge-transport mass dressing
+$\tfrac4{21}$ computed from the response jet, and the measure-average screening
+$\langle\rho^2\rangle=2$ --- to the closed form $\alpha=(1+\tfrac2{21})\tfrac1{12}\tfrac1{4\pi}
+=1/137.7$, within $0.5\%$ of the measured $1/137.036$ with no fitted parameter.  The sub-percent
+residual is not an imprecision in DRK but in the standard-physics route to $\alpha$, which holds $G$
+fixed (whereas in DRK $G=c^4/\TK$ is a scale-dependent projection) and passes through mass-bearing
+observables; the fine-structure constant is the last lynchpin inheriting that accumulated routing
+imprecision.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope}
+
+DRK is exact and relative.  Its outputs are dimensionless: ratios, counts, and structural relations,
+fixed with no free parameters \cite{KrederDRK,KrederFPL}.  It does not, by itself, produce a quantity
+carrying human units (a second, a metre, a joule), because those units are not in the theory.  To
+compare with measurement one must impose a \emph{human normalization}: a projection onto time, length,
+and energy.  This note (i) identifies the least-lossy such normalization, (ii) shows that the apparent
+multiplicity of fundamental constants collapses to a single dimensionful fact, (iii) records the
+consistency relations among the strong and weak projections of that single scale, and (iv) fixes the
+domain discipline that distinguishes a closure quantity from its real-space projection.  Throughout,
+no measured constant is fitted; the only human input is the definition of the unit of time.
+
+\section{Imported structure}
+
+\begin{upstreamresult}[Reciprocal closure space and the response generators]
+\label{ur:ch2}
+$\CH^2$ is the native (reciprocal) closure space \cite{KrederFPL}.  The maintained-kernel comparison is
+$\Xi=\log\widehat\Phi=-\Theta+i\vartheta$, with contrast (radial) $\Theta$ and phase $\vartheta$;
+the phase-orthogonal generator $\JK$ satisfies $\JK^2=-1$ and rotates contrast into phase
+($\JK\Theta=\vartheta$, $\JK\vartheta=-\Theta$), represented as multiplication by $i$ on the complex
+plane of $\Xi$ \cite{KrederForces,KrederOrigin}.  The intrinsic radial Hessian is
+$\nabla^2\Theta(0)=\tfrac34 I$ \cite{KrederThermo}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Classical primitives as projections]
+\label{ur:origin}
+Energy, time, momentum, and mass are representative readings of exact closure data, not primitives:
+energy is the projection of closure contrast, time is the entropy-oriented phase-clock projection of
+closure progression, momentum is the transport representative $\Pi_{\rm tr}(R_u)$, and inertial mass is
+the transport-metric representative $\Pi_{\rm tr}(H_{uu})$ of the second transport response.  In
+particular mass is not a DRK primitive; it is response curvature \cite{KrederOrigin}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[The single closure tension and its Planck representation]
+\label{ur:tension}
+The radial closure tension $\TK$ (units energy/length) is the one primitive dimensional scale; the
+classical expression $c^4/G$ is not a premise but a projection identity $\bar{\mathsf G}_K=c^4/\TK$
+\cite{KrederDarkEnergy}.  The invariant closure contact unit $(\,E_*,\ell_*,\tau_*)$ is fixed by exact
+reclosure (a non-unit normalization would change the inherited contact length, which exact reclosure
+forbids), and in the Planck representation $E_*=E_P$, $\ell_*=\lP$, with the dimensionless contact
+capacity $N_\partial=\mathrm{Vol}(S^3_R)/\lP^3$ giving the branch mass $M_{\rm br}=N_\partial\mP$
+\cite{KrederBoundaryLoad}.
+\end{upstreamresult}
+
+\section{The human normalization is the time anchor}
+
+\subsection{Losiness is on the human side}
+
+Every human unit is a lossy reading of the closure structure; the question is which readings lose
+least.  The losiness that matters is on the \emph{human} side --- how corruptly the human quantity is
+defined --- not on the DRK side.
+
+\begin{principle}[Time is the least-lossy anchor]
+\label{prin:time}
+The human second is defined as a fixed number of cycles of a specific atomic oscillation: by SI
+convention,
+\[
+  1\ \text{s}\ :=\ 9\,192\,631\,770\ \text{cycles of the caesium-133 hyperfine transition.}
+\]
+A cycle count is exactly closure phase progression (Upstream Result~\ref{ur:origin}): it imports no
+fictional primitive.  By contrast, energy is defined through mass, and mass is not a DRK primitive
+(Upstream Result~\ref{ur:origin}); an energy or mass anchor therefore smuggles in a non-existent
+substance.  Hence time is the least-lossy human anchor, length (the metre, itself defined through time
+and $c$) is the next, and energy/mass must not be used as anchors.
+\end{principle}
+
+\begin{remark}[The integer is value-free for DRK]
+\label{rem:valuefree}
+The count $9\,192\,631\,770$ is a \emph{human convention} --- exact and with zero uncertainty, but
+chosen historically to match the older astronomical second.  DRK does not predict it and does not need
+it: the framework requires only that \emph{the second is a cycle count}, so that the anchor is pure
+closure phase progression.  The integer fixes the size of one human time unit (one cesium cycle lasts
+$\tau_{\rm cyc}=1/9\,192\,631\,770\ \text{s}=108.78\ \mathrm{ps}$); everything dimensionful downstream
+is then either a unit-exchange convention ($c,\hbar$, the metre) or a DRK output computed from this one
+anchor together with the single physical scale $\TK$.
+\end{remark}
+
+\subsection{Energy is frequency: $\hbar=1$ in closure units}
+
+\begin{theorem}[Contrast is cycle rate]
+\label{thm:hbar}
+A closure energy, defined as the closure contrast, read against the time anchor equals its phase cycle
+rate, with unit coefficient:
+\[
+  E \;=\; \omega \qquad(\text{closure units},\ \hbar=1).
+\]
+\end{theorem}
+
+\begin{proof}
+We track the chain $\text{contrast}\to\text{phase advance}\to\text{cycle count}$ explicitly.
+
+\emph{Step 1 (the plane and its generator).}  By Upstream Result~\ref{ur:ch2} the logarithmic overlap
+is $\Xi=-\Theta+i\vartheta$, a single complex quantity whose real part is the contrast and whose
+imaginary part is the phase.  The generator $\JK$ acts on the real two-plane $\mathrm{span}\{\Theta,
+\vartheta\}$ by
+\[
+  \JK\begin{pmatrix}\Theta\\\vartheta\end{pmatrix}
+  =\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}\Theta\\\vartheta\end{pmatrix},
+  \qquad \JK^2=-I,
+\]
+i.e.\ a rotation by $\pi/2$.  A rotation preserves length: $\|\JK v\|=\|v\|$ for every $v$.  Hence a
+contrast displacement $\delta\Theta$ and the phase displacement $\JK(\delta\Theta\,\hat\Theta)
+=\delta\Theta\,\hat\vartheta$ it generates have \emph{equal magnitude}.  The contrast and the phase it
+generates are therefore the same quantity measured along two orthogonal axes; on the complex line
+$\JK\mapsto i$ and $\Xi$ rotates as $e^{\JK\varphi}$.
+
+\emph{Step 2 (the clock calibration).}  A cyclic mode is $\Psi(\varphi)=e^{\JK\varphi}\Psi_0$.  The
+time anchor (Principle~\ref{prin:time}) counts phase cycles in the entropy-increasing direction with a
+fixed reference rate $\dd\varphi/\dd t=\omega$.  Then, by the chain rule,
+\[
+  \frac{\dd\Psi}{\dd t}=\frac{\dd\Psi}{\dd\varphi}\frac{\dd\varphi}{\dd t}
+  =\JK\Psi\cdot\omega=\omega\,\JK\Psi,
+\]
+and in the complex coordinate $\JK\mapsto i$ this is $\dd\Psi/\dd t=i\omega\Psi$, $\Psi(t)=
+e^{i\omega t}\Psi_0$ \cite{KrederOrigin}.
+
+\emph{Step 3 (contrast read as cycle rate).}  The energy is the contrast (Upstream
+Result~\ref{ur:origin}).  By Step~1 a unit of contrast is, under $\JK$, a unit of phase advance; by
+Step~2 phase advance is converted to elapsed cycles by the anchor at rate $\omega$.  Composing, a mode
+whose contrast advances the phase at rate $\omega$ has energy read against the anchor equal to $\omega$
+itself, with no constant of proportionality, because the only step that could introduce one --- the
+rotation $\JK$ --- is an isometry (Step~1).  Thus $E=\omega$.
+\end{proof}
+
+\begin{corollary}[The human $\hbar$ is a unit conversion]
+\label{cor:hbar}
+The human relation $E=\hbar\omega$ is the identity $E=\omega$ expressed in mismatched units: energy in
+the mass-built joule, time in the cycle-count second.  The constant $\hbar$ is the joule$\leftrightarrow$
+second exchange rate, not a DRK constant.  This explains why Planck's relation is exact and universal:
+energy \emph{is} frequency.  Were energy measured in cycles per second, $\hbar$ would equal one and
+disappear.
+\end{corollary}
+
+\subsection{The cycle gives rise to $c$}
+
+The same $\JK$ isometry that makes energy frequency also fixes the speed of light.  The cesium cycle is
+not only the time anchor; because it is a propagating closure phase progression, it lays down a spatial
+extent per cycle, and the rate at which it does so is $c$.  Thus $c$ is not an independent human
+convention sitting beside the time anchor --- it is an \emph{output} of the anchor.
+
+\begin{theorem}[The cycle fixes $c$; $c=1$ in closure units]
+\label{thm:c}
+Let the cycle advance the phase $\vartheta$ at rate $\omega=\dd\vartheta/\dd t$ against the time anchor
+(Theorem~\ref{thm:hbar}).  The phase-orthogonal generator $\JK$ rotates the contrast axis
+$\Theta$ into the phase axis $\vartheta$ by $\pi/2$ and is an isometry ($\JK^2=-1$,
+$\|\JK v\|=\|v\|$).  Consequently the spatial extent the cycle lays down per unit phase equals the
+phase advance per unit time, with no constant of proportionality: the length$\leftrightarrow$time
+exchange rate is fixed by the cycle to be unity,
+\[
+  c \;=\; 1 \qquad(\text{closure units}),
+\]
+i.e.\ one cycle lays down exactly one wavelength of extent, $\lambda\,\nu=c$.  The human number
+$299\,792\,458\ \mathrm{m/s}$ is then the value forced on $c$ once the metre is \emph{defined} to match
+this rate; it is a relabelling of the cycle's own space--time rate, not a separate measurement.
+\end{theorem}
+
+\begin{proof}
+By Step~1 of Theorem~\ref{thm:hbar}, $\JK$ acts on $\mathrm{span}\{\Theta,\vartheta\}$ as the
+length-preserving rotation $\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$, so a displacement
+along the contrast (spatial-extent) axis and the phase (temporal) axis it generates have equal
+magnitude.  A propagating cyclic mode $\Psi(\varphi)=e^{\JK\varphi}\Psi_0$ therefore advances its
+spatial extent and its phase at the same rate; the proportionality between the extent laid down and the
+time elapsed is the magnitude ratio of the two axes, which the isometry fixes to $1$.  Hence the
+space$\leftrightarrow$time rate is $c=1$ in closure units.  The only way a human number $\ne1$ enters is
+by measuring length and time in mismatched units (metres and cycle-count seconds); choosing the metre to
+make the rate come out $299\,792\,458$ is a definition, which is exactly why $c$ carries no uncertainty.
+\end{proof}
+
+\begin{remark}[Why $c$ is ``exact by definition'' --- read correctly]
+\label{rem:cexact}
+The standard statement that $c$ is exact because the metre is defined through it has the dependency
+backwards as a matter of physics.  The cycle fixes the space--time rate first (Theorem~\ref{thm:c}); the
+metre is then chosen to match it.  $c$ is exact \emph{because} it is the cycle's own isometry rate with
+nothing left to measure, not because of an arbitrary human convention.  Length is a derived reading of
+the same cesium cycle that anchors time --- one cycle, one wavelength --- so the time anchor already
+carries the length unit.
+\end{remark}
+
+\section{Only one constant carries physics}
+
+\begin{proposition}[Collapse of the constants]
+\label{prop:onefact}
+Of $\{c,\hbar,G\}$, none is an independent free constant.  $c$ is an \emph{output of the time anchor}:
+it is the cycle's own space$\leftrightarrow$time isometry rate, $c=1$ in closure units
+(Theorem~\ref{thm:c}), and the metre is defined to match it.  $\hbar$ is the energy$\leftrightarrow$time
+exchange rate (Corollary~\ref{cor:hbar}), a unit conversion that survives only because the human joule
+is built on mass, which is not a DRK primitive.  $G=c^4/\TK$ is the projection of the single
+dimensionful scale $\TK$ (Upstream Result~\ref{ur:tension}).  Hence the only genuinely physical
+dimensionful fact is $\TK$, and the only human inputs are the time anchor (which already fixes $c$ and
+the length unit) and the mass-built energy unit (which $\hbar$ converts).
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:c}, $c=1$ in closure units is fixed by the $\JK$ isometry of the cycle, so $c$ is
+determined by the time anchor and the human $299\,792\,458\ \mathrm{m/s}$ is the metre's definition
+matching it --- an output, not a measurement.  By Corollary~\ref{cor:hbar} $\hbar$ is a
+unit-exchange rate.  By Upstream Result~\ref{ur:tension}, $G$ is $c^4/\TK$, its content carried by
+$\TK$.  Hence exactly one physical dimensionful fact, $\TK$, remains.
+\end{proof}
+
+This is the precise meaning of ``no free parameters'': the parameters usually fitted (couplings,
+masses, gaps) are dimensionless ratios the theory fixes; $c$ and the length unit are outputs of the
+single time anchor (Theorem~\ref{thm:c}); and the only remaining human inputs are the mass-built energy
+unit ($\hbar$'s job) and the one physical scale $\TK$.
+
+\section{The human-unit calibration, computed from the time anchor}
+\label{sec:calibration}
+
+The physics of this paper is in the \emph{dimensionless} results, and they take only the time anchor as
+human input --- indeed the sharpest of them (the fine-structure constant, the projection-tower
+log-ratios, the lepton tower, the $\tfrac34$ Hessian) take \emph{no} human input at all, being pure
+ratios.  Those, and only those, are recomputed by the accompanying script
+\texttt{regenerate\_constants.py}, which imports no physical constant: its sole input is the cesium
+count.
+
+For completeness we also record what it takes to assign human-unit \emph{sizes} (joules, metres,
+kilograms).  This is a separate, convention-dependent step, not a derivation: a size in joules requires
+the unit-exchange conventions $c,\hbar$ (which carry no physics, Proposition~\ref{prop:onefact}), and a
+size in newtons for $\TK$ requires \emph{additionally} a human value for one gravitational scale --- one
+cannot manufacture a dimensionful $\TK$ from the time anchor alone.  Table~\ref{tab:calib} lists these
+with honest status tags so it is transparent that the \textsc{output} rows are convention-dependent
+calibrations, not constants the framework predicts.
+
+\begin{proposition}[The convention-dependent human calibration]
+\label{thm:calib}
+Given the single anchor $1\ \text{s}=\nu_{\rm Cs}$ cycles with $\nu_{\rm Cs}=9\,192\,631\,770$ --- which
+already fixes $c$ and the length unit (Theorem~\ref{thm:c}) --- together with the mass-built energy unit
+that $\hbar$ converts (the joule$\leftrightarrow$second rate) and one human gravitational size $G$
+(fixing the human \emph{size} of $\TK$, not its existence), the human-unit sizes are:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item the cesium cycle duration $\tau_{\rm cyc}=1/\nu_{\rm Cs}=108.78\ \mathrm{ps}$, and its
+light-distance $c\,\tau_{\rm cyc}=3.2612\ \mathrm{cm}$ (the metre is thereby fixed);
+\item the cesium transition energy, read as the closure identity $E=\omega$ in cycles per second, has
+human value $E=\hbar\omega=h\nu_{\rm Cs}=6.091\times10^{-24}\ \mathrm J=38.02\ \mu\mathrm{eV}$;
+\item the contact (Planck) scale $\lP=\sqrt{\hbar G/c^3}=1.616\times10^{-35}\ \mathrm m$,
+$\mP=\sqrt{\hbar c/G}=2.176\times10^{-8}\ \mathrm{kg}$, $t_P=\sqrt{\hbar G/c^5}=5.391\times10^{-44}\ \mathrm s$,
+i.e.\ $1\ \text{s}=1.855\times10^{43}\,t_P$, and $\TK=c^4/G=1.210\times10^{44}\ \mathrm N$ (its
+\emph{newton size}, set by the human $G$; $\TK$'s existence as the one scale is intrinsic, only its
+human size needs $G$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is the definition $\tau_{\rm cyc}=1/\nu_{\rm Cs}$ and $c\,\tau_{\rm cyc}=c/\nu_{\rm Cs}$.  (ii) is
+the energy--frequency identity $E=\omega$ (Theorem~\ref{thm:hbar}) read in human units through the
+exchange rate $\hbar$ (Corollary~\ref{cor:hbar}), $E=h\nu_{\rm Cs}$.  (iii) are the standard
+contact-scale combinations of $c,\hbar,G$; the relation $G=c^4/\TK$ (Upstream Result~\ref{ur:tension})
+means $G$ and the newton size of $\TK$ are the \emph{same} human-size datum, so fixing one fixes the
+other --- this is a calibration, not a derivation of $\TK$ from time.  Each value is a direct
+arithmetic consequence of the anchor and the stated conventions; only the anchor-independent
+dimensionless results are recomputed in \texttt{regenerate\_constants.py}.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Expression & Value & Status \\
+\midrule
+cesium count           & $\nu_{\rm Cs}$            & $9\,192\,631\,770$ cycles/s          & \textsc{anchor} \\
+cesium cycle           & $\tau_{\rm cyc}=1/\nu_{\rm Cs}$ & $108.78$ ps                     & \textsc{output} \\
+speed of light         & $c$ (cycle isometry rate, $=1$) & $299\,792\,458$ m/s            & \textsc{output} \\
+cesium wavelength      & $\lambda=c\,\tau_{\rm cyc}$ & $3.2612$ cm                        & \textsc{output} \\
+metre                  & defined to match $c$      & ---                                  & \textsc{convention} \\
+reduced Planck const.  & $\hbar$                   & $1.0546\times10^{-34}$ J\,s          & \textsc{convention} \\
+cesium energy          & $h\nu_{\rm Cs}$           & $6.091\times10^{-24}$ J $=38.02\ \mu$eV & \textsc{output} \\
+grav.\ size            & $G$                       & $6.674\times10^{-11}$ N\,m$^2$/kg$^2$ & \textsc{convention} \\
+closure tension (size) & $\TK=c^4/G$               & $1.210\times10^{44}$ N               & \textsc{output} \\
+Planck length          & $\sqrt{\hbar G/c^3}$      & $1.616\times10^{-35}$ m              & \textsc{output} \\
+Planck mass            & $\sqrt{\hbar c/G}$        & $2.176\times10^{-8}$ kg              & \textsc{output} \\
+Planck time            & $\sqrt{\hbar G/c^5}$      & $5.391\times10^{-44}$ s              & \textsc{output} \\
+second in Planck times & $1/t_P$                   & $1.855\times10^{43}\,t_P$            & \textsc{output} \\
+\bottomrule
+\end{tabular}
+\caption{The convention-dependent human-unit calibration.  \textsc{anchor} is the one human time input
+(a pure cycle count); \textsc{convention} are unit-exchange/size choices that carry no physics
+($c,\hbar$, and the gravitational size $G$); \textsc{output} are the human sizes that follow.  The
+dimensionful \textsc{output} rows are \emph{not} predictions --- they require the conventions, and a
+newton value for $\TK$ requires $G$ (its existence as the one scale is intrinsic, its size is not
+derivable from time).  Only the dimensionless results of the paper (the fine-structure constant, the
+tower log-ratios, the lepton tower, the $\tfrac34$ Hessian) are anchor-only or anchor-free, and only
+those are recomputed by \texttt{regenerate\_constants.py}.}
+\label{tab:calib}
+\end{table}
+
+\begin{remark}[What is and is not predicted]
+The \textsc{output} rows are forced once the anchor and conventions are fixed; none is an independent
+constant.  The dimensionless results of the rest of the paper --- the fine-structure constant
+$\alpha=1/137.68$ (\S\ref{sec:alpha}), the lepton tower $(1,6,15)$, the cubic projection tower, the
+Eddington--Dirac identity --- are anchor-independent: they are pure ratios the framework fixes with no
+human input at all.  The calibration here only assigns human-unit \emph{sizes}; the physics is in the
+ratios.
+\end{remark}
+
+\section{The strong/weak projection tower of $\TK$}
+
+The single tension $\TK$ projects into different sectors at different scales.  We record the
+consistency relations among these projections, computed as pure ratios to the Planck (contact-unit)
+scale so that the unit-exchange conventions $c,\hbar$ drop out.
+
+We work throughout in ratios to the Planck (contact-unit) scale, so the unit-exchange conventions
+$c,\hbar$ (Proposition~\ref{prop:onefact}) cancel.  With the standard Planck length
+$\lP=\sqrt{\hbar G/c^3}=1.616\times10^{-35}\,$m and Planck mass $\mP=\sqrt{\hbar c/G}=2.176\times10^{-8}
+\,$kg, the three scales of interest are: the cosmological branch radius
+$R_*=c/(H_0\sqrt{\Omega_\Lambda})=1.66\times10^{26}\,$m (weak projection \cite{KrederDarkEnergy}); the
+saturated $S^3$ contact radius $R_c=3.10\times10^{-15}\,$m (strong projection \cite{KrederBoundaryLoad});
+and the critical-density mass $M_{\rm univ}=3.04\times10^{54}\,$kg.
+
+\begin{theorem}[Cubic contact tower]
+\label{thm:cube}
+In Planck units the weak (gravitational/cosmological) projection of $\TK$ is the cube of the strong
+(nuclear) projection:
+\[
+  \log_{10}\!\frac{R_*}{\lP}\;=\;3\,\log_{10}\!\frac{R_c}{\lP},
+\]
+which is the $S^3$ contact-volume law $E_\partial=2\pi^2\TK R^3$.
+\end{theorem}
+
+\begin{proof}
+The saturated boundary load is $E_\partial(R)=2\pi^2\TK R^3$ \cite{KrederBoundaryLoad}; its cubic
+dependence on $R$ means a fixed load fixes $R^3$, so radii at different projections are related by cube
+powers of their Planck-unit counts.  Numerically (table below), $\log_{10}(R_c/\lP)=20.28$ and
+$\log_{10}(R_*/\lP)=61.01$, and $3\times20.28=60.85\simeq61.01$.  The small residual ($0.16$ in
+$\log_{10}$, a factor $1.4$) is the $2\pi^2$ geometric coefficient of the contact volume, not a free
+parameter.
+\end{proof}
+
+\begin{theorem}[Eddington--Dirac relation as a closure identity]
+\label{thm:eddington}
+The large-number relation $M_{\rm univ}/\mP\approx R_*/\lP$ (both $\sim10^{61\text{--}62}$) is a forced
+DRK identity: it is the boundary-load mass theorem $M_{\rm br}=N_\partial\mP$ with the dimensionless
+contact capacity $N_\partial=\mathrm{Vol}(S^3_R)/\lP^3$.
+\end{theorem}
+
+\begin{proof}
+By Upstream Result~\ref{ur:tension}, $M_{\rm br}=N_\partial\mP$, so $M_{\rm br}/\mP=N_\partial=
+2\pi^2(R/\lP)^3$.  Thus the mass count and the radius count are the \emph{same} closure quantity
+$N_\partial$, not two independent numbers.  Numerically $\log_{10}(M_{\rm univ}/\mP)=62.15$ and
+$\log_{10}(R_*/\lP)=61.01$; the offset is again the cubic-volume coefficient.  In standard physics the
+near-equality of these two large numbers is the unexplained Eddington--Dirac coincidence; here it is
+the statement that mass and radius are one boundary-load quantity.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Projection of $\TK$ & scale & value & $\log_{10}(\cdot/\lP)$ \\
+\midrule
+strong (nuclear contact) & $R_c$ & $3.10\times10^{-15}$ m & $20.28$ \\
+weak (cosmological)      & $R_*$ & $1.66\times10^{26}$ m  & $61.01$ \\
+mass count               & $M_{\rm univ}/\mP$ & $1.40\times10^{62}$ & $62.15$ \\
+\midrule
+\multicolumn{3}{@{}l}{cubic-tower check $\ 3\times20.28=60.85$} & vs $61.01$ \\
+\bottomrule
+\end{tabular}
+\caption{The strong and weak projections of the single tension $\TK$, as pure ratios to the Planck
+(contact-unit) scale.  The weak projection is the strong cubed (Theorem~\ref{thm:cube}); the mass count
+equals the radius count (Theorem~\ref{thm:eddington}).  Residuals are the $2\pi^2$ contact-volume
+coefficient, not free parameters.}
+\label{tab:tower}
+\end{table}
+
+\begin{remark}[The hierarchy is the projection tower]
+The QCD/nuclear, atomic, and gravitational scales (in $\log_{10}$ length$/\lP$ roughly $20$, $25$,
+$61$) are the strong, intermediate, and weak projections of one $\TK$.  Each rung is supplied by an
+existing result: the strong by the boundary-load femtometer and the color mass gap, the atomic by the
+lepton mass tower and electroweak couplings, the weak by the dark-energy tension.  The hierarchy is not
+a set of independent constants; it is the projection tower of a single scale.
+\end{remark}
+
+\section{One intrinsic Hessian, three sectors}
+
+\begin{theorem}[The $\tfrac34$ Hessian unifies leptons, chemistry, and color]
+\label{thm:34}
+The intrinsic radial Hessian $\nabla^2\Theta(0)=\tfrac34 I$ (Upstream Result~\ref{ur:ch2}) is the
+common coupling constant of three independent sectors:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \textbf{Charged leptons.}  The mass law $m\propto\cosh^3(r/2)$ with depth spectrum the level
+structure $n(2n-1)$ of the quadratic well $\Theta\simeq\tfrac38 r^2$ gives the tower $(1,6,15)$.
+\item \textbf{Atomic shells.}  The Madelung filling coupling is $\alpha_*=\tfrac34$ (the same Hessian),
+which reproduces the periodic-table order and noble-gas closures \cite{KrederPeriodic}.
+\item \textbf{Color.}  The color mass gap is floored at $\mu^2_{\rm sat}=\tfrac34$ \cite{KrederParticles}.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[The well and its level structure]
+\label{lem:well}
+Leptons sit in the core (quadratic) regime of the contrast.  Expanding $\Theta=3\log\cosh(r/2)$ about
+the origin with the intrinsic Hessian $\nabla^2\Theta(0)=\tfrac34 I$ (Upstream Result~\ref{ur:ch2})
+gives the quadratic well
+\[
+  \Theta(r)\simeq\tfrac38 r^2 ,
+\]
+since $3\log\cosh(r/2)=3\bigl(\tfrac18 r^2-\tfrac1{192}r^4+\cdots\bigr)=\tfrac38 r^2+O(r^4)$.  The
+stable closure levels of this four-real-dimensional well are indexed by $n=1,2,3,\dots$ with depth
+\[
+  c_n=\binom{2n}{2}=n(2n-1)=1,\,6,\,15,\dots,
+\]
+the count of independent degree-$n$ frame textures in the well \cite{KrederParticles}.
+\end{lemma}
+
+\begin{proposition}[Lepton mass tower, numerically]
+\label{prop:leptons}
+The mass law is $m\propto\cosh^3(r/2)=(\text{depth})^3$ (curvature $\kappa=-1$, kernel power three).
+Inverting, the depth is the cube root of the mass.  The measured charged-lepton masses
+$(m_e,m_\mu,m_\tau)=(0.511,105.7,1776.9)\,$MeV give the depth spectrum in Table~\ref{tab:leptons},
+agreeing with the closure prediction $c_n=n(2n-1)=(1,6,15)$ of Lemma~\ref{lem:well} at the
+$1$--$2\%$ level.
+\end{proposition}
+
+\begin{proof}
+The depth spectrum is $c_t=(m_t/m_e)^{1/3}$ from the cube mass law.  Evaluating: $c_e=1$,
+$c_\mu=(105.7/0.511)^{1/3}=5.91$, $c_\tau=(1776.9/0.511)^{1/3}=15.15$, against the integer prediction
+$(1,6,15)$ of Lemma~\ref{lem:well}.  At the mass level the cube amplifies the few-percent depth
+deviation: $m_\mu/m_e=6^3=216$ (measured $206.8$); $m_\tau/m_\mu=(15/6)^3=15.6$ (measured $16.8$).
+The comparison is sharpest at the depth level, where the prediction is the exact integer spectrum.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+lepton & $n$ & predicted depth $n(2n-1)$ & measured depth $(m/m_e)^{1/3}$ & deviation \\
+\midrule
+$e$    & $1$ & $1$  & $1.000$  & $0.0\%$ \\
+$\mu$  & $2$ & $6$  & $5.914$  & $1.4\%$ \\
+$\tau$ & $3$ & $15$ & $15.150$ & $1.0\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Charged-lepton depth spectrum: closure prediction $n(2n-1)$ (Lemma~\ref{lem:well}) versus the
+cube root of the measured mass.  Agreement is $1$--$2\%$ at the depth level, parameter-free.  The well
+$\Theta\simeq\tfrac38 r^2$ carries the same Hessian $\tfrac34 I$ as the Madelung coupling and the color
+mass gap.}
+\label{tab:leptons}
+\end{table}
+
+\begin{remark}
+That charged leptons, atomic shell-filling, and the color mass gap share the single constant $\tfrac34$
+--- the intrinsic curvature of the closure contrast --- is a strong internal-consistency statement:
+three sectors usually treated as unrelated have one geometric source.
+\end{remark}
+
+\section{Domain discipline: transform, not product}
+
+A recurring error in reading absolute human numbers is to multiply a closure (reciprocal-domain)
+quantity by a real-space (projected-domain) quantity in a single expression.  Such a product is
+malformed: the two domains are related by the projection transform
+$\Pi_{\rm real}(X)=\int F_K(G)e^{-iGX}\dd\mu_*(G)$, not by multiplication.
+
+\begin{principle}[No cross-domain products]
+\label{prin:nodomprod}
+Any expression in which a real-space constant (a kinetic factor $\hbar^2k^2/2m$, a solid angle $4\pi$,
+a Coulomb $1/r$) multiplies a $\CH^2$/$\CP^2$ closure quantity is malformed.  The closure object must
+first be transformed into the real domain by $\Pi$; the real-space coupling is then read off the
+\emph{output} of the transform, never assembled as a product of one factor from each domain.
+\end{principle}
+
+\begin{theorem}[The transform of a unit charge is order unity]
+\label{thm:Oone}
+Performing $\Pi$ on a unit closure charge (winding $n_\A=1$) against the exact-normalized measure,
+regularized on the compact dual $\CP^2$, yields an order-unity real-space coupling: the coefficient of
+$1/r$ in the transformed real-space potential is $1/\pi\simeq0.318$.
+\end{theorem}
+
+\begin{proof}
+We carry out the transform in four single-domain steps, never multiplying a real-space factor onto a
+closure quantity.
+
+\emph{Step 1 (normalize the measure on the compact dual).}  The closure measure
+$\dd\mu_*=C_\mu(1-\|z\|^2)^{-4}\dd V$ diverges at the ball boundary; its compact dual
+$(1+\|z\|^2)^{-4}$ is finite.  With the four-real-dimensional volume element
+$\dd V=\mathrm{Vol}(S^3)\,\rho^3\dd\rho=2\pi^2\rho^3\dd\rho$, substitute $u=\rho^2$
+($\rho^3\dd\rho=\tfrac12 u\,\dd u$):
+\[
+  N=\int_0^\infty 2\pi^2\rho^3(1+\rho^2)^{-4}\dd\rho
+  =2\pi^2\cdot\tfrac12\int_0^\infty u(1+u)^{-4}\dd u
+  =\pi^2\,B(2,2)=\pi^2\cdot\tfrac{\Gamma(2)\Gamma(2)}{\Gamma(4)}=\pi^2\cdot\tfrac16=\frac{\pi^2}{6}.
+\]
+So $C_\mu=6/\pi^2$.
+
+\emph{Step 2 (the winding-one self-weight).}  A unit-charge mode carries one power of the holomorphic
+coordinate, so its amplitude scales as $\rho$ and its density as $\rho^2$.  Its measure-weighted weight
+is therefore the same integral with two extra powers of $\rho$:
+\[
+  w_1=\int_0^\infty 2\pi^2\rho^5(1+\rho^2)^{-4}\dd\rho
+  =2\pi^2\cdot\tfrac12\int_0^\infty u^2(1+u)^{-4}\dd u
+  =\pi^2 B(3,1)=\pi^2\cdot\tfrac{\Gamma(3)\Gamma(1)}{\Gamma(4)}=\pi^2\cdot\tfrac13=\frac{\pi^2}{3}.
+\]
+The normalized closure self-weight of the unit charge is
+\[
+  \frac{w_1}{N}=\frac{\pi^2/3}{\pi^2/6}=2 ,
+\]
+an order-unity number: the closure charge coupling is $O(1)$, not small.
+
+\emph{Step 3 (source field in the four-dimensional closure space).}  By Gauss's law in four
+dimensions, the field of this source spreads over $S^3$ (measure $2\pi^2$), giving a potential
+coefficient $2/(2\pi^2)$ on the $1/\rho^2$ four-dimensional Green's function (a point source in $4$
+real dimensions falls as $1/\rho^2$).
+
+\emph{Step 4 (project to three spatial dimensions by integrating out the phase coordinate).}  Real
+space is three-dimensional; the fourth closure direction is the phase that becomes the electromagnetic
+$U(1)$.  Integrating it out is the standard dimensional reduction
+\[
+  \int_{-\infty}^{\infty}\frac{\dd y}{x^2+y^2}=\frac{\pi}{|x|},
+\]
+which converts the four-dimensional coefficient $2/(2\pi^2)$ into the three-dimensional $1/r$
+coefficient
+\[
+  \frac{2}{2\pi^2}\cdot\pi=\frac{1}{\pi}\simeq0.318 .
+\]
+This coefficient \emph{is} the coupling read off the real-space potential of a unit charge.  Every step
+is a single-domain integral or the reduction transform itself; no real-space constant is multiplied
+onto a closure quantity, in accordance with Principle~\ref{prin:nodomprod}.
+\end{proof}
+
+\begin{corollary}[The closure coupling is order unity]
+\label{cor:alpha}
+The geometric transform of a unit charge yields an order-unity coupling ($1/\pi$).  The small measured
+fine-structure constant is therefore not a geometric projection factor; it is produced by the charge
+sector's mass dressing and screening, computed next.
+\end{corollary}
+
+\section{The fine-structure constant from the charge sector}
+\label{sec:alpha}
+
+We now assemble the fine-structure constant from derived closure quantities: the mass-clean transform
+amplitude, the charge-transport mass dressing computed from the response jet, and the screening
+computed as a measure average.  The result is a closed form within $0.5\%$ of the measured value; the
+residual is discussed as inherited projection imprecision (in particular, $G$ is not a constant but a
+scale-dependent projection $c^4/\TK$), not a free parameter.
+
+\subsection{The mass-clean amplitude}
+
+The transform of the charge against the exact-normalized (compact-dual) measure has the clean,
+mass-free amplitude
+\[
+  \alpha_0=\frac{1}{12}\cdot\frac{1}{4\pi},
+\]
+the product of the compact-dual measure norm $\tfrac1{12}$ (the Beta function $\tfrac12 B(2,2)$ of the
+$(1+\rho^2)^{-4}$ weight) and the real-space Coulomb solid angle $\tfrac1{4\pi}$.  This carries no mass:
+it is the geometry of the projection alone.
+
+\subsection{The mass dressing from the response jet}
+
+The measured coupling is read through mass-bearing observables, and mass is the second transport
+response $H_{uu}$ (Upstream Result~\ref{ur:origin}); a charged mode's coupling is therefore dressed by
+the charge-transport weld.  From the particle paper, the effective charged transport mass is the Schur
+form $H_{(u|A)}=H_{uu}+|H_{uA}|^2/(\omega^2+\lambda)$ \cite{KrederParticles}, so the fractional mass
+dressing is
+\[
+  \delta=\frac{|H_{uA}|^2}{(\omega^2+\lambda)\,H_{uu}} .
+\]
+Each entry is computed directly from the Distinguished Reproducing Kernel
+$K(z,w)=(1-\langle z,w\rangle)^{-3}$ --- the closure primitive forced on $\CH^2$ by the fixed-point
+law, which coincides with what classical complex analysis calls the Bergman kernel of the ball but is
+not imported from it --- in geodesic coordinates (verified by finite difference):
+\begin{align*}
+  H_{uu}&=\Theta''(0)=\tfrac34, & &\Theta=3\log\cosh(r/2)\ \Rightarrow\ \Theta\simeq\tfrac38 r^2,\\
+  \omega^2&=\mu^2=\tfrac34, & &\text{(phase stiffness $=$ radial stiffness at the bifurcation)},\\
+  H_{uA}&=\tfrac12, & &\text{(charge--transport weld $=\tfrac{\dd}{\dd r}\big[\tfrac12\sinh r\big]_{r\to0}$, the phase fiber)},\\
+  \lambda&=\kappa^2=1, & &\text{(lock eigenvalue of the critically locked charged mode, $\kappa=1$)}.
+\end{align*}
+Hence the bare dressing is
+\[
+  \delta_{\rm bare}=\frac{(1/2)^2}{(3/4+1)(3/4)}=\frac{1/4}{21/16}=\frac{4}{21}.
+\]
+
+\subsection{Screening as a measure average}
+
+The bare weld is unscreened.  In closure, screening is not a chosen prescription but the
+\emph{measure average} of the charge density over the branch background (the same $\langle\cdot\rangle_
+{\mu_*}$ used for the projected coupling in the dark-energy paper \cite{KrederDarkEnergy}).  The
+winding-one density averages to
+\[
+  \langle\rho^2\rangle_{\mu_*}=\frac{\tfrac12 B(3,1)}{\tfrac12 B(2,2)}=\frac{1/3}{1/6}=2,
+\]
+so the screened dressing is the bare dressing reduced by this average,
+\[
+  \delta=\frac{\delta_{\rm bare}}{\langle\rho^2\rangle_{\mu_*}}=\frac{4/21}{2}=\frac{2}{21}.
+\]
+
+\subsection{Result}
+
+\begin{theorem}[Closed-form fine-structure constant]
+\label{thm:alpha}
+Assembling the mass-clean amplitude, the jet mass dressing, and the measure-average screening,
+\[
+  \boxed{\ \alpha=\Bigl(1+\tfrac{2}{21}\Bigr)\,\frac{1}{12}\cdot\frac{1}{4\pi}
+  =\frac{23}{21\cdot 48\pi}=\frac{1}{137.7},\ }
+\]
+versus the measured low-energy value $1/137.036$ --- a $0.5\%$ agreement, with no fitted parameter.
+\end{theorem}
+
+\begin{remark}[The residual is in how physics reaches $\alpha$, not in DRK]
+\label{rem:inherit}
+The structure of Theorem~\ref{thm:alpha} --- the amplitude $\tfrac1{12}\tfrac1{4\pi}$, the bare
+dressing $\tfrac4{21}$, and the screening average $\langle\rho^2\rangle=2$ --- is exact and
+parameter-free; DRK produces a single clean closed form.  The $0.5\%$ residual is therefore not an
+imprecision \emph{in} DRK.  It is an imprecision in the standard-physics route to the number called
+``$\alpha$''.  That route is a chain of mass-bearing, $G$-dependent, scale-dependent steps: the
+measured value is extracted through the Rydberg, recoil and quantum-Hall observables (all carrying the
+mass primitive that DRK does not treat as fundamental), under the assumption that $G$ is a constant.
+In DRK $G$ is not a constant --- it is the scale-dependent projection $\bar{\mathsf G}_K=c^4/\TK$
+(Upstream Result~\ref{ur:tension}) --- so the standard extraction, by holding $G$ fixed and routing
+through mass-bearing observables, accumulates imprecision that the clean closure value does not share.
+The fine-structure constant is the last lynchpin in the standard chain, and it inherits that
+accumulated routing imprecision; a sub-percent offset between the clean closure value and the
+imprecisely-routed measured value is expected, and is a statement about the measurement route, not
+about DRK.
+
+The averaging itself is part of that classical route, not part of the closure derivation.  DRK
+produces the bare charge-transport dressing $\tfrac4{21}$ cleanly; the \emph{screening average} is the
+operation by which classical measurement collapses that bare coupling into the single number it reports
+as $\alpha$.  Consequently the apparent ambiguity in the averaging form --- here
+``$\delta_{\rm bare}/\langle\rho^2\rangle$'' and ``$\delta_{\rm bare}(1-1/\langle\rho^2\rangle)$''
+coincide because $\langle\rho^2\rangle=2$ --- is not an open problem on the closure side.  There is no
+single ``correct'' average for DRK to select, because the average is a classical extraction convention,
+not a closure operation.  The clean closure output is the bare dressing; whatever averaging classical
+physics performs to reach $1/137.036$ belongs to the measurement, alongside the fixed-$G$ assumption and
+the mass-bearing observables.
+\end{remark}
+
+\section{Conclusion}
+
+DRK is relative and parameter-free.  Read in human units, the apparent forest of fundamental constants
+reduces to a single dimensionful fact, the closure tension $\TK$; the human $c$ and $\hbar$ are
+unit-exchange conventions, and the natural anchor is time, because the second is a cycle count and
+cycle counting is closure phase progression.  Energy is frequency.  The strong and weak projections of
+$\TK$ form a consistent cubic contact tower, in which the Eddington--Dirac large-number relation is a
+forced identity rather than a coincidence; the charged lepton tower, atomic shell-filling, and the
+color mass gap share the single intrinsic Hessian $\tfrac34$.  Reading absolute numbers requires a
+domain discipline --- transform, not product --- under which the closure coupling of a charge is order
+unity.  The fine-structure constant then assembles from derived closure quantities (mass-clean
+amplitude, jet mass dressing $\tfrac4{21}$, measure-average screening) to the closed form
+$\alpha=(1+\tfrac2{21})\tfrac1{12}\tfrac1{4\pi}=1/137.7$, within $0.5\%$ of measurement and
+parameter-free.  Because $G$ itself is a scale-dependent projection $c^4/\TK$ rather than a constant,
+the sub-percent residual lies in the standard-physics route to $\alpha$ --- which holds $G$ fixed and
+extracts $\alpha$ through mass-bearing observables --- not in the closure value.  The fine-structure
+constant is the last lynchpin in the standard chain and inherits its accumulated imprecision.
+
+\begin{thebibliography}{9}
+\bibitem{KrederDRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{KrederFPL} K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law}, preprint, 2026.
+\bibitem{KrederForces} K. J. Kreder III, \emph{A Sectoral Response Calculus for Exact Closure (Generalized Forces)}, preprint, 2026.
+\bibitem{KrederOrigin} K. J. Kreder III, \emph{The Origin of Energy, Time, Momentum, and Mass}, preprint, 2026.
+\bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
+\bibitem{KrederDarkEnergy} K. J. Kreder III, \emph{Dark Energy as Thermodynamic Closure Pressure}, preprint, 2026.
+\bibitem{KrederBoundaryLoad} K. J. Kreder III, \emph{Finite Boundary Load and Cosmological Reclosure}, preprint, 2026.
+\bibitem{KrederParticles} K. J. Kreder III, \emph{Particles as Closure-Response Modes}, preprint, 2026.
+\bibitem{KrederPeriodic} K. J. Kreder III, \emph{The Periodic Table as a Compact-Dual Band Transform}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

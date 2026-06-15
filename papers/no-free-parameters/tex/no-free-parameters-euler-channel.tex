@@ -1,0 +1,1068 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{No Free Parameters: The Fixed Point Law\\
+\large Euler Compatibility and the Unique Selection of \(\mathbb{C}H^2\)}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CHtwo}{\mathbb{C}H^2}
+\newcommand{\CHn}{\mathbb{C}H^n}
+\newcommand{\CPtwo}{\mathbb{C}P^2}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\TK}{T_K}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ExpK}{\operatorname{Exp}_K}
+\newcommand{\RadK}{\mathcal E_K}
+\newcommand{\PhaseK}{\Phi_K}
+\newcommand{\LineR}{\mathcal L_R}
+\newcommand{\Ebdry}{E_{\partial}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\Render}{\operatorname{Render}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Distinguished Reproducing Kernel (DRK) closure principle supplies a
+maintained reproducing kernel \(K\) and an exact pair-valued closure transform
+over that kernel.  The Fixed Point Law is the fixed-point consequence of this
+principle: exact non-projective closure preserves the maintained kernel inside
+a richer closed state.  Exact non-projective closure forces a single
+closed-state response algebra:
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad
+  K\subsetneq\Sigma,\quad K\subsetneq\SigmaClosed,\quad
+  \Sigma\ne\SigmaClosed.
+\]
+The two primitive response directions of that algebra are the radial
+exponential channel \(e_K\) and the phase-return channel \(\pi_K\).  Exact
+closure requires these channels to be compatible in one complex closure line,
+and the compatibility condition is the native Euler identity
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+Neither \(e_K\) nor \(\pi_K\) is imported from Euclidean analysis, circle
+geometry, or formal power series.  They are closure-produced constants, and
+the native Euler identity is their compatibility law.  It is the algebraic
+signature that the radial and phase responses close in one non-projective
+state, with no residual scalar, no second channel, and no counterterm between
+boundary strata.  Product and higher-rank candidates fail at this level
+because their boundary residues split into more than one radial/phase channel.
+The surviving Euler-compatible branch has one admissible complex response
+line.  Exact closure requires that line to exhaust the first boundary response
+space, so \(n-1=1\), hence \(n=2\).  The selected branch is therefore
+\(\CHtwo\).
+\end{abstract}
+
+\section{Introduction}
+
+The Distinguished Reproducing Kernel (DRK) closure principle is the starting
+point \cite{KrederDRK}.  It supplies a maintained reproducing kernel \(K\)
+and a closure transform over that kernel.  The Fixed Point Law determines
+whether this exact closure can leave a free normalization, scale, residue
+channel, or dimension parameter.  Its fixed-point form is pair-valued:
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad
+  K\subsetneq\Sigma,\quad K\subsetneq\SigmaClosed,\quad
+  \Sigma\ne\SigmaClosed.
+\]
+The maintained reproducing kernel \(K\) is preserved, but it is not the whole
+closed state.  The produced state \(\SigmaClosed\) contains \(K\) properly.
+This distinction is the non-projective content of the law.  Exact closure
+permits only one radial/phase response algebra.  The algebraic signature of
+that fact is Euler compatibility:
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+The constants \(e_K\) and \(\pi_K\) are not imported from Euclidean analysis,
+circle geometry, or formal power series.  They are closure-produced constants:
+\(e_K\) is the unit of the radial exponential channel, and \(\pi_K\) is the
+half-return of the phase channel.
+
+The projected formula \(e^{i\pi}+1=0\) is not the proof.  It is only the
+coordinate display.  The proof-level object is the closure-native statement
+that radial exponential recurrence and compact phase return cancel exactly
+inside one complex closure line.  If a candidate branch carries two radial
+entropy channels, two phase channels, product-stratified residues, or a
+residual scalar normalization, then the Euler cancellation is not a single
+closed-state identity.  The candidate may reproduce weakly, but it does not
+non-projectively close.
+
+The order of the proof is deliberately not the usual sequential order.  In
+ordinary formal exposition one often fixes a domain first and then declares the
+rules allowed on that domain; equivalently, one may specify a rule system and
+then choose the class of objects on which it will act.  That convention is
+useful for bookkeeping, but it leaves the compatibility between domain and rule
+outside the object-level system.  The Logical Co-Determination theorem of
+\emph{Logicality} \cite[Theorem 3.1]{KrederLogicality} says that this is not
+enough for mathematical authority: the domain and the rule must be
+co-determined by the same closure.  For that reason the paper first displays
+the closure form, then derives admissibility and reproduction from it, and only
+then invokes co-determination before carrying out the Euler selection argument.
+
+\section{Primitive Exact Closure}
+
+\begin{theorem}[DRK Closure Form]
+The primitive physical closure form is the pair-valued DRK form
+\begin{equation}
+\tag{DRK}
+\label{eq:drk-closure-form}
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad
+  K\subsetneq\Sigma,\quad K\subsetneq\SigmaClosed,\quad
+  \Sigma\ne\SigmaClosed.
+\end{equation}
+Here \(\Sigma\) is the whole candidate physical state, \(K\) is the
+maintained reproduced kernel, \(\TK\) is the closure transform over that
+kernel, and \(\SigmaClosed\) is the produced physical state.  There is no
+pointwise admission relation hidden underneath the form.  The candidate
+physical state \(\Sigma\) is tested as a whole, the produced state is not the
+same state as the candidate state, and neither the candidate state nor the
+produced state is exhausted by the maintained kernel.
+\end{theorem}
+
+\begin{proof}
+This is the fixed-point form of the Distinguished Reproducing Kernel closure
+principle \cite{KrederDRK}.  The strict inclusions record that the maintained
+kernel is carried by the input state and preserved inside a richer produced
+state.  The inequality \(\Sigma\ne\SigmaClosed\) records that closure is a
+genuine produced-state transition, not identity-on-state bookkeeping.
+\end{proof}
+
+\begin{proposition}[The bare pair form is not exact closure]
+The displayed pair shape
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad K\subsetneq\Sigma,\quad K\subsetneq\SigmaClosed,\quad
+  \Sigma\ne\SigmaClosed
+\]
+does not by itself constitute exact closure.  It becomes a DRK closure statement
+only when the maintained kernel, the admissible domain of \(\TK\), and the
+closure rule \(\TK\) are co-determined by the same closure.
+\end{proposition}
+
+\begin{proof}
+As bare set-theoretic syntax, the pair shape can be relabeled trivially: for
+example one may choose \(\Sigma=\{a,b\}\), \(K=\{a\}\), and set
+\[
+  \TK(X)=(K,X)
+\]
+for every stipulated \(X\) containing \(K\).  At the displayed input this gives
+\(\SigmaClosed=\Sigma\), so it already violates the non-identity transition.
+Even apart from that, it does not generate closure content from the maintained
+kernel; it only renames the symbols \(K\), \(\Sigma\), \(\SigmaClosed\), and
+\(\TK\).  The domain of \(\TK\) and the rule \(\TK\) have been specified
+independently.  By Logical Co-Determination, such a relabeling is a metalogical
+production inside a stipulated formal environment, not an object-level closure
+result.  Therefore the pair shape is necessary notation for DRK closure, but it
+is not sufficient without non-identity transition and co-determination.
+\end{proof}
+
+\begin{proposition}[Projective versus non-projective output]
+Projective versus non-projective closure is the distinction between \(cK\) and
+\(K\) in the kernel component of the closure output.  A projective output has
+\[
+  \TK(\Sigma)=(cK,\SigmaClosed),
+  \qquad c\in\C^\times,
+\]
+while a non-projective output has
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad K\subsetneq\SigmaClosed,\qquad \Sigma\ne\SigmaClosed.
+\]
+Thus exact non-projective closure is the case where the output preserves \(K\)
+itself, not merely a scalar multiple \(cK\), inside a produced state distinct
+from the input state.
+\end{proposition}
+
+\begin{proof}
+The first component of the closure output records what happens to the
+maintained kernel.  If that component is \(cK\), then a scalar normalization
+remains in the kernel output.  If that component is exactly \(K\), then the
+maintained representative is preserved without a residual scalar.  The strict
+inclusion \(K\subsetneq\SigmaClosed\) records that this exact representative is
+preserved inside a richer produced state rather than exhausting it.  The
+inequality \(\Sigma\ne\SigmaClosed\) rules out the degenerate case in which the
+closure transform merely returns the input state unchanged.
+\end{proof}
+
+\begin{proposition}[Why pair-valued closure is required]
+Ordinary kernel reproduction records only kernel-component production.  The
+pair-valued DRK closure form records the missing condition: the kernel that
+gives the production physical authority must itself be reproduced inside the
+produced state.  Thus \(\TK(\Sigma)=(K,\SigmaClosed)\) is not an added
+decoration on reproduction.  It is the minimal form in which a physical
+closure step must show that it preserves the kernel under which the step has
+physical value.
+\end{proposition}
+
+\begin{proof}
+A kernel-only statement records at most that the kernel component has been
+reproduced.  It does not record where the non-kernel residue, response, or
+branch content has gone.  Exact non-projective closure requires the maintained
+kernel to be preserved inside a richer produced state, not to exhaust that
+state.  Therefore the closure law must display both the reproduced kernel
+and the produced state containing it.
+\end{proof}
+
+\begin{theorem}[Generated Admissibility]
+Any candidate state on which \eqref{eq:drk-closure-form} is asserted is
+admitted over \(K\) by proof from the form itself:
+\[
+  K\subsetneq\Sigma,
+  \qquad
+  \Sigma\in\Dom(\TK).
+\]
+Admissibility is not a separate predicate added after closure.  It is the
+proved status of a whole candidate state that has survived the primitive
+closure form.
+\end{theorem}
+
+\begin{proof}
+The form contains the strict inclusion \(K\subsetneq\Sigma\), so the input
+state carries the maintained reproduced kernel.  It also contains the
+asserted value \(\TK(\Sigma)\), so the input has survived the test required
+for the closure transform over \(K\) to be formed.  Those inputs are exactly
+the generated arena \(\Dom(\TK)\).
+\end{proof}
+
+\begin{theorem}[Kernel Reproduction]
+The DRK closure form reproduces the maintained kernel \(K\): the first
+component of the output of \(\TK\) is exactly \(K\).  It is nondegenerate
+because the produced physical state is not exhausted by \(K\) and is not the
+input state:
+\[
+  K\subsetneq\SigmaClosed,\qquad \Sigma\ne\SigmaClosed.
+\]
+\end{theorem}
+
+\begin{proof}
+The equation \(\TK(\Sigma)=(K,\SigmaClosed)\) gives the first output
+component, while the strict containment \(K\subsetneq\SigmaClosed\) gives the
+non-kernel produced-state content.  The inequality
+\(\Sigma\ne\SigmaClosed\) rules out identity-on-state bookkeeping.
+\end{proof}
+
+\begin{theorem}[Reproduction]
+If a closure transform claims physical authority over the maintained kernel
+\(K\), then every state admitted over \(K\) must close by a primitive DRK form
+to a produced state that is again admitted over \(K\):
+\[
+  K\subsetneq\Sigma,\quad
+  \Sigma\in\Dom(\TK)
+  \quad\Longrightarrow\quad
+  \TK(\Sigma)=(K,\SigmaClosed)
+  \quad\hbox{with}\quad
+  K\subsetneq\SigmaClosed,\quad \Sigma\ne\SigmaClosed,\quad
+  \SigmaClosed\in\Dom(\TK).
+\]
+Thus reproduction is not notation.  It is the proved requirement that the
+closure law produce another physical state under the same maintained kernel.
+\end{theorem}
+
+\begin{proof}
+The Generated Admissibility Theorem gives the input side of physical
+authority: an input state over \(K\) must carry \(K\) properly and lie in the
+generated arena of \(\TK\).  The Kernel Reproduction Theorem gives the first
+output component \(K\), and \eqref{eq:drk-closure-form} gives
+\(K\subsetneq\SigmaClosed\) and \(\Sigma\ne\SigmaClosed\).  If the produced
+state is not again admitted over \(K\), then the transform has not produced a
+physical state under the same authority; it has produced a formal output
+outside the maintained-kernel arena.  Therefore any closure transform that
+claims physical authority over \(K\) must carry admitted states to admitted
+produced states over \(K\).
+\end{proof}
+
+\begin{theorem}[Logicality as reproductive closure]
+Logicality is reproductive closure.  In physical notation, this means that a
+closure system functions as physical law only when admitted states close to
+admitted produced states over the same maintained kernel.  Thus physical law
+must produce physical law to be physical.
+\end{theorem}
+
+\begin{proof}
+If a candidate state is not admitted over \(K\), the system is using a state
+without physical authority as though it were already physical.  If an admitted
+state has no admitted produced closure state, the closure transform has not
+preserved the authority under which the input counted as physical.  In the
+first case admissibility fails.  In the second case reproductive closure
+fails.  A system missing either condition does not function as physical law.
+\end{proof}
+
+\section{Co-Determination and Metalogical Failure}
+
+The following statements restate the Logical Co-Determination and No
+Metalogical Promotion theorems of \emph{Logicality}
+\cite[Theorems 3.1--3.2]{KrederLogicality}, written in FPL notation.
+
+\begin{theorem}[Logical Co-Determination, physical notation]
+A purported physical law has object-level mathematical authority only when its
+admissible domain and its closure rules are co-determined by the same primitive
+closure form.  If the domain is specified independently of the rules, or the
+rules are specified independently of the domain, then the system has not
+established logicality.  Its derivations are metalogical productions inside a
+stipulated formal environment, not object-level mathematics.
+\end{theorem}
+
+\begin{proof}
+Logical authority requires two facts at once: the candidate state must be
+admitted over the maintained kernel, and closure must reproduce admission over
+that same kernel.  The first fact is not a free domain stipulation; by the
+Generated Admissibility Theorem it follows from the primitive closure form.  The
+second fact is not a free rule stipulation; by the Reproduction Theorem it is
+required of any closure transform claiming physical authority.  Therefore the
+domain and rules cannot be licensed independently.  They are co-determined by
+the same closure form.  If either side is fixed without the other, the
+construction may be formal, but it has not reached logicality.
+\end{proof}
+
+\begin{theorem}[No Metalogical Promotion, physical notation]
+If a system begins with a domain and rule structure that are not co-determined
+by a primitive closure form, then no derivation internal to that system can
+establish its own logical authority.  Any attempted proof of logicality from
+within the system already presupposes the admissibility and reproduction it is
+trying to prove.  Therefore a metalogical system cannot transition into a
+logical system by derivation alone.
+\end{theorem}
+
+\begin{proof}
+An internal derivation uses the rules of the system.  But in a metalogical
+start, those rules have not yet been proved reproductive over a co-determined
+admitted domain.  Therefore any internal derivation purporting to establish
+logicality uses precisely the authority in question.  If it assumes the
+candidate domain is admissible, it assumes admission.  If it assumes the rules
+preserve that domain, it assumes reproduction.  In either case the attempted
+promotion is circular.  Logical authority must be present in the primitive
+closure form; it cannot be manufactured afterward by the same unlicensed rules.
+\end{proof}
+
+\begin{corollary}[Mathematical authority requires co-determination]
+Mathematics has authority only where its objects and rules have logical
+authority.  That authority requires a co-determined maintained kernel and
+reproductive closure.  Formal syntax that lacks co-determination may produce
+strings, derivations, or coordinate displays, but it has not yet produced an
+object-level mathematical result.
+\end{corollary}
+
+\begin{proof}
+Objects without a co-determined domain are not admitted objects of the branch.
+Rules not reproduced by closure over the same maintained kernel are not
+admitted rules of the branch.  A derivation using either side independently is
+therefore a metalogical production, not an object-level mathematical result.
+\end{proof}
+
+\section{Closure Channels}
+
+The useful language is that of closure channels.  This language is not a
+stipulation of new structure.  It names response directions that have already
+been forced by exact closure.
+
+\begin{proposition}[Unabsorbed response is a defect]
+Any closure-produced scalar, radial, phase, or boundary response that is not
+absorbed into the single produced state \(\SigmaClosed\) is a defect of exact
+non-projective closure.
+\end{proposition}
+
+\begin{proof}
+If the response changes only the kernel scale, the kernel component becomes
+\(cK\), so the branch is projective.  If the response changes the output state
+without being carried by \(\SigmaClosed\), then the pair-valued closure output
+has not produced one closed state.  If it is absorbed by an independent
+secondary rule, then the branch contains a second normalization component rather
+than one exact closure state.  Each alternative violates the displayed
+non-projective closure form.
+\end{proof}
+
+\begin{proposition}[Closure-channel admissibility]
+Let \(C_K(t)\) be any scalar, radial, phase, or boundary response used by an
+exact non-projective branch.  Then \(C_K(t)\) is admissible only if it is
+produced by the closure transform of \(K\) and absorbed in the same output
+state \(\SigmaClosed\).
+\end{proposition}
+
+\begin{proof}
+If the response is not produced by the closure transform of \(K\), then it is
+an imported response and does not belong to the generated arena of \(\TK\).
+If it is produced but not absorbed in \(\SigmaClosed\), then the closure
+output has left a residual response outside the single produced state.  Either
+case contradicts the exact non-projective fixed-point form.
+\end{proof}
+
+\begin{proposition}[Channel uniqueness from exact closure]
+An exact non-projective closure branch cannot carry two independent
+normalization channels for the same closure response.
+\end{proposition}
+
+\begin{proof}
+Two independent channels require either two independent scales in the kernel
+component or two independently absorbed components in the closed state.  In
+the first case the kernel output is projective.  In the second case the
+closed-state output is not governed by one exact normalization component.  Exact
+non-projective closure permits neither.  Therefore every closure-produced
+response of a given type must be absorbed through the selected channel of the
+same closed state.
+\end{proof}
+
+\begin{proposition}[Closure interface used below]
+The later selection steps use the following closure interface:
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),\qquad
+  K\subsetneq\Sigma,\qquad K\subsetneq\SigmaClosed,\qquad
+  \Sigma\ne\SigmaClosed,
+\]
+\[
+  \TK(\Sigma)=(cK,\SigmaClosed)\Longrightarrow c=1
+  \quad\hbox{for exact non-projective closure,}
+\]
+and every closure-produced response must be absorbed in the same produced state
+through one selected channel.
+\end{proposition}
+
+\begin{proof}
+The first line is the DRK closure form, including non-identity transition from
+candidate state to produced state.  The second line is the projective
+versus non-projective distinction: \(cK\) is projective output, while \(K\) is
+non-projective output.  The final clause is closure-channel admissibility
+together with channel uniqueness.  Thus every later use of the phrase
+``closure forces'' refers to one of these displayed alternatives: exact kernel
+component, absorbed response, or uniqueness of the selected channel.
+\end{proof}
+
+\section{The Radial Exponential Channel}
+
+The radial channel records noncompact closure recurrence.  It is the source
+of the closure-native exponential constant \(e_K\).  The object-level constant
+is generated by radial closure itself.
+
+\begin{proposition}[Radial exponential channel from exact closure]
+If an exact non-projective branch carries an admissible radial closure
+response, then that response is represented by a single radial exponential
+channel
+\[
+  \RadK(t).
+\]
+It satisfies the multiplicative recurrence
+\[
+  \RadK(t+s)=\RadK(t)\RadK(s),\qquad \RadK(0)=1,
+\]
+and its closure-unit normalization fixes
+\[
+  \left.\frac{d}{dt}\right|_{t=0}\RadK(t)=1
+\]
+whenever the derivative is expressed in an admissible coordinate rendering.
+The closure-native exponential unit is therefore the forced value
+\[
+  e_K:=\RadK(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Radial displacements compose along the same maintained kernel state.  Exact
+closure has one produced state, so the radial response for a displacement
+\(t+s\) must agree with applying the response for \(t\) and then the response
+for \(s\).  This gives the multiplicative recurrence.  The zero displacement
+does not change the closed state, so \(\RadK(0)=1\).  Any remaining
+infinitesimal scale would be an independent radial normalization; exact
+non-projective closure rejects such a residue, fixing the closure-unit
+normalization.  Evaluating the resulting channel at one closure unit gives
+\(e_K=\RadK(1)\).
+\end{proof}
+
+\begin{proposition}[Radial channel defect]
+If a candidate branch carries two independent radial entropy channels, then
+it cannot be one exact non-projective closure branch.
+\end{proposition}
+
+\begin{proof}
+Let \(\RadK^{(1)}\) and \(\RadK^{(2)}\) be independent radial response
+channels.  If both affect the maintained kernel scale, the kernel component
+has an unresolved scalar normalization.  If only one is selected and the
+other remains in the state, the output has a radial response not absorbed by
+the selected closure form.  If both are absorbed separately, the branch has
+two radial normalization data.  Each case contradicts channel uniqueness from
+exact closure.
+\end{proof}
+
+\begin{remark}
+In the selected branch, the familiar number \(e\) is the projection-readable
+display of \(e_K\).  The constant is not imported from Euclidean tail
+geometry.
+\end{remark}
+
+\section{The Phase Return Channel}
+
+The phase channel records compact closure recurrence.  It is the source of
+the closure-native phase constant \(\pi_K\).
+
+\begin{proposition}[Phase-return channel from exact closure]
+If an exact non-projective branch carries an admissible compact phase
+response, then that response is generated by the closure complex structure
+\(J_K\):
+\[
+  J_K^2=-I,\qquad
+  \PhaseK(\theta)=\ExpK(\theta J_K).
+\]
+The closure-produced phase half-return is the forced value
+\[
+  \pi_K:=\inf\{\theta>0:\PhaseK(\theta)=-I\}.
+\]
+Equivalently, \(2\pi_K\) is the first full return:
+\[
+  2\pi_K:=\inf\{\theta>0:\PhaseK(\theta)=I\}.
+\]
+\end{proposition}
+
+\begin{proof}
+An admissible phase response must preserve one complex closure line.  A compact
+phase response is a stable cyclic variation in that local closure frame.  Its
+generator must reverse the line at a half-return and fix it at a full return;
+the corresponding stable generator is a complex structure, hence an operator
+\(J_K\) with \(J_K^2=-I\).  Without this square-negative generator, the response
+would be radial, hyperbolic, or would escape the local frame rather than return
+as a phase.  Exact closure permits one such phase channel, so the channel is
+generated by that \(J_K\) and has the displayed exponential form.  Compact
+closure forces a first half-return and a first full return; their
+closure-produced values are \(\pi_K\) and \(2\pi_K\).
+\end{proof}
+
+\begin{proposition}[Phase channel defect]
+If a candidate branch carries more than one independent phase-return channel,
+then its phase response cannot be one exact closure channel.
+\end{proposition}
+
+\begin{proof}
+Two independent phase-return channels require two independent complex response
+lines or a product of phase returns.  A single exact closed state can select
+only one phase response line.  A second independent phase return either
+remains unabsorbed, changes the output by a separate response, or requires a
+second normalization component.  Each alternative violates exact non-projective
+closure.
+\end{proof}
+
+\begin{remark}
+The familiar \(\pi\) is the coordinate display of \(\pi_K\).  The closure
+origin of \(\pi_K\) is not Euclidean circumference.  It is half-return under
+the compact phase channel generated by \(J_K^2=-I\).
+\end{remark}
+
+\section{Native Euler Compatibility}
+
+The radial and phase channels must not merely coexist.  They must close in
+one complex response algebra.  The native compatibility condition is Euler
+cancellation:
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+
+\begin{proposition}[Euler defect is a closure response]
+The Euler defect of an exact branch is the closure response
+\[
+  \Def_E(K):=\ExpK(\pi_KJ_K)+I.
+\]
+It is admissibly absorbed exactly when \(\Def_E(K)=0\).
+\end{proposition}
+
+\begin{proof}
+The expression compares the phase half-return \(\ExpK(\pi_KJ_K)\) with the
+required negative identity response.  If the sum with \(I\) is nonzero, the
+phase channel leaves a residual response in the produced state.  Exact
+non-projective closure absorbs the phase response without residual defect
+exactly when this expression vanishes.
+\end{proof}
+
+\begin{theorem}[Euler defect vanishes under exact closure]
+On an exact non-projective branch, the radial exponential channel and the
+phase-return channel must satisfy
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+\end{theorem}
+
+\begin{proof}
+By the preceding proposition, the Euler defect
+\[
+  \Def_E(K)=\ExpK(\pi_KJ_K)+I
+\]
+is a closure-produced response.  If \(\Def_E(K)\ne0\), then the radial and
+phase channels have left a residual response outside the single produced state.
+That violates the closure interface: the response is neither absorbed by
+\(\SigmaClosed\) nor eliminated in the kernel component.  Exact non-projective
+closure therefore forces \(\Def_E(K)=0\), which is the displayed equation.
+\end{proof}
+
+\begin{corollary}[Projected Euler identity]
+Under an admissible coordinate rendering,
+\[
+  J_K\mapsto i,\qquad e_K\mapsto e,\qquad \pi_K\mapsto\pi,
+\]
+native Euler compatibility displays as
+\[
+  e^{i\pi}+1=0.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the rendering map to \(\ExpK(\pi_KJ_K)+I=0\).  The closure exponential
+is displayed by ordinary exponential notation, the complex structure by
+multiplication by \(i\), the phase half-return by \(\pi\), and the identity
+operator by \(1\).
+\end{proof}
+
+\section{Rank One from Euler Compatibility}
+
+Euler compatibility states that radial entropy and phase return close in one
+complex response line.  Higher-rank and product branches fail because their
+residues split into several independent radial/phase channels.
+
+\begin{theorem}[Euler compatibility selects one closure block]
+An Euler-compatible exact non-projective closure branch has one admissible
+radial/phase closure block.
+\end{theorem}
+
+\begin{proof}
+Suppose the branch had two independent radial/phase blocks.  Then the native
+Euler defect would split into two block defects:
+\[
+  \Def_E(K)=\Def_E^{(1)}(K)\oplus\Def_E^{(2)}(K),
+\]
+or else the two blocks would need an additional rule identifying their
+normalizations.  If either block defect is nonzero, closure leaves an
+unabsorbed response.  If both vanish separately, the branch has two
+independent exact response channels rather than one closed-state channel.  If
+an extra rule ties them together, the branch uses counterterm bookkeeping
+outside the primitive fixed-point form.  All three cases violate exact non-projective
+closure.  Therefore an Euler-compatible exact branch has one admissible
+radial/phase block.
+\end{proof}
+
+\begin{corollary}[Higher-rank and product branches fail exact closure]
+A higher-rank or product candidate whose boundary residue decomposes into
+independent strata does not realize one exact closed state satisfying Euler
+compatibility.
+\end{corollary}
+
+\begin{proof}
+Independent boundary strata carry independent radial/phase residue channels.
+By the preceding theorem, an exact Euler-compatible branch has only one such
+block.  Therefore a candidate with product-stratified or higher-rank residue
+data must either keep more than one response channel, introduce a projective
+normalization, or use counterterm bookkeeping between strata.  None is exact
+non-projective closure.
+\end{proof}
+
+\section{Dimension Forcing}
+
+The selected Euler-compatible block supplies one complex response line.  Let
+\(\LineR\) denote that line.  It is the closure-produced residue/response
+line absorbed by the exact state.
+
+\begin{proposition}[The complex boundary sector is generated]
+The complex structure used in the boundary count is generated by the phase
+channel, not imported as a preselected complex hyperbolic arena.  Once the
+phase channel supplies \(J_K^2=-I\), the \(J_K\)-stable first boundary response
+sector can be measured over \(\C\).
+\end{proposition}
+
+\begin{proof}
+The phase-return theorem produces the operator \(J_K\) with \(J_K^2=-I\).  On
+any response sector preserved by \(J_K\), multiplication by \(i\) is represented
+by \(J_K\).  Therefore the first boundary response sector becomes a complex
+sector only after closure has produced the phase generator.  The subsequent
+dimension count is a count inside this generated complex sector.
+\end{proof}
+
+\begin{proposition}[Selected response line]
+On an exact Euler-compatible branch, the selected first response channel is a
+complex line:
+\[
+  \dim_{\C}\LineR=1.
+\]
+\end{proposition}
+
+\begin{proof}
+Euler compatibility selects one radial/phase closure block.  The associated
+first response direction is generated by that block, hence by one nonzero
+complex response vector.  Therefore its span is a complex line.
+\end{proof}
+
+\begin{proposition}[Admissible boundary response exhaustion]
+Exact closure forces the selected response line to exhaust the admissible
+first boundary response space:
+\[
+  \Ebdry=\LineR.
+\]
+\end{proposition}
+
+\begin{proof}
+If an admissible boundary response were transverse to \(\LineR\), then either
+it would remain unabsorbed, be absorbed by a second response channel, or be
+identified with \(\LineR\) by an extra normalization rule.  The first case
+leaves a closure defect; the second violates channel uniqueness; the third is
+counterterm bookkeeping outside the primitive exact fixed-point form.  Thus no
+transverse admissible boundary response remains, and the admissible first
+boundary response space is exactly the selected line.
+\end{proof}
+
+\begin{proposition}[Boundary response degree]
+For a complex closure branch of complex dimension \(n\), the first
+CR-horizontal boundary response space has complex dimension
+\[
+  \dim_{\C}\Ebdry=n-1.
+\]
+\end{proposition}
+
+\begin{proof}
+The ambient complex tangent direction has dimension \(n\).  Along a boundary
+hypersurface, one direction is the radial/Reeb direction: it records the
+transverse boundary contact and the phase direction fixed by closure.  The
+remaining complex tangent directions form the CR-horizontal boundary response
+space.  Removing the fixed radial/Reeb direction leaves \(n-1\) admissible first
+horizontal response directions.
+\end{proof}
+
+\begin{theorem}[Dimension two]
+An exact non-projective closure branch satisfying Euler compatibility has
+complex dimension \(2\).
+\end{theorem}
+
+\begin{proof}
+By boundary response exhaustion, \(\Ebdry=\LineR\).  The selected response
+line has dimension \(1\), while the first boundary response space has
+dimension \(n-1\).  Therefore
+\[
+  n-1=\dim_{\C}\Ebdry=\dim_{\C}\LineR=1.
+\]
+Hence \(n=2\).
+\end{proof}
+
+\section{Selection of \texorpdfstring{\(\CHtwo\)}{complex hyperbolic two-space}}
+
+\begin{remark}[Excluded two-dimensional alternatives]
+The dimension theorem gives \(n=2\), but exact closure still has to be
+non-projective and Euler-compatible.  Compact projective branches collapse the
+radial channel into projective normalization, while product branches split the
+boundary response into more than one channel.  These are useful stress tests,
+not competing outputs of the law; the details are recorded in the appendix.
+\end{remark}
+
+\begin{theorem}[Fixed Point Law]
+The unique exact non-projective complex closure branch satisfying Euler
+compatibility is \(\CHtwo\).
+\end{theorem}
+
+\begin{proof}
+Euler compatibility under exact closure selects one radial/phase closure block,
+so the branch is rank one in the closure-channel sense: it has one noncompact
+radial entropy channel and one compact phase-return channel coupled by one
+complex structure.  Dimension forcing gives complex dimension \(2\).  The
+selected branch is therefore the noncompact rank-one complex branch of complex
+dimension \(2\), namely \(\CHtwo\).
+\end{proof}
+
+\section{Coordinate Rendering}
+
+Once the branch is selected as \(\CHtwo\), the familiar formulas become
+available as renderings.  In a ball coordinate chart one may represent the
+selected kernel by the usual complex hyperbolic power-law kernel and its
+logarithmic potential.  The logical order is:
+\[
+\begin{array}{c}
+  \text{exact closure}\\
+  \downarrow\\
+  \text{Euler-compatible response algebra}\\
+  \downarrow\\
+  \CHtwo\\
+  \downarrow\\
+  \text{coordinate display}.
+\end{array}
+\]
+
+\begin{remark}[Coordinate status]
+The power-law kernel and logarithmic potential are coordinate descriptions of
+the selected branch.  The selection itself is carried by exact closure,
+Euler compatibility, and boundary response exhaustion.
+\end{remark}
+
+\section{Conclusion}
+
+The Fixed Point Law can be read as an Euler-compatibility theorem.  Exact
+closure preserves the maintained kernel inside a richer closed state.  That
+state may not carry leftover scalar normalization, extra radial entropy
+channels, extra phase-return channels, or product-stratified boundary
+bookkeeping.  Therefore the radial and phase responses must close through one
+complex line:
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+This is the native form of Euler's identity.  It is the proof-level object.
+The familiar equation \(e^{i\pi}+1=0\) is only its coordinate rendering.
+
+Once Euler compatibility is understood as the algebraic core of exact
+closure, the selection of \(\CHtwo\) becomes direct.  The compatible branch
+has one radial/phase block.  Its selected boundary response is a complex
+line.  Exact admissibility forces that line to exhaust the first boundary
+response space, so \(n-1=1\), hence \(n=2\).  The unique exact branch is
+\(\CHtwo\).
+
+\appendix
+
+\section{Excluded Test Cases}
+
+The alternatives are tested against the same closure requirements used in the
+main proof.  A branch is not rejected because it looks unfamiliar; it is
+rejected only when one of the displayed closure equations cannot be made exact.
+
+\begin{proposition}[Unified exact-closure test]
+A candidate branch \(X\) with maintained kernel \(K_X\) passes the exact
+non-projective Euler-compatible closure test only if it realizes
+\[
+  T_{K_X}(\Sigma_X)=(K_X,\Sigma'_X),\qquad
+  K_X\subsetneq \Sigma_X,\qquad K_X\subsetneq\Sigma'_X,\qquad
+  \Sigma_X\ne\Sigma'_X,
+\]
+and its first response data satisfy
+\[
+  \Def_E(K_X):=\operatorname{Exp}_{K_X}(\pi_{K_X}J_{K_X})+I=0,\qquad
+  E_{\partial}(X)=\mathcal L_R,\qquad
+  \dim_{\C}\mathcal L_R=1.
+\]
+Moreover, if the closure calculation produces
+\[
+  T_{K_X}(\Sigma_X)=(cK_X,\Sigma'_X),
+\]
+then exact non-projectivity forces \(c=1\), and \(c\) must not be introduced as
+an external counterterm between boundary strata.
+\end{proposition}
+
+\begin{proof}
+The pair-valued equation with \(\Sigma_X\ne\Sigma'_X\) is the DRK closure form:
+closure must produce a distinct closed state rather than return the input state
+unchanged.  The Euler defect must vanish because any nonzero value of
+\(\Def_E(K_X)\) is an unabsorbed closure response.
+The equality \(E_{\partial}(X)=\mathcal L_R\) is boundary response exhaustion:
+once exact closure selects one response line, any transverse admissible response
+would either remain unabsorbed, create a second channel, or require an
+identifying counterterm.  Finally, \(c\ne 1\) is precisely projective closure of
+the kernel component.  Therefore an exact non-projective branch must satisfy all
+the displayed conditions.
+\end{proof}
+
+\begin{corollary}[Two failure modes]
+Let \(X\) be a candidate branch.  It fails the unified test if either
+\[
+  E_{\partial}(X)=E_1\oplus E_2,\qquad E_1\ne 0,\quad E_2\ne0,
+\]
+with independent first-response channels on \(E_1\) and \(E_2\), or if the
+radial response is absorbed only projectively:
+\[
+  \mathcal E_{K_X}(t)K_X\sim K_X
+  \quad\text{rather than}\quad
+  T_{K_X}(\Sigma_X)=(K_X,\Sigma'_X).
+\]
+\end{corollary}
+
+\begin{proof}
+In the first case, exact closure would need two response lines or a rule that
+identifies them.  Two lines contradict \(E_{\partial}(X)=\mathcal L_R\), while
+an identifying rule is external counterterm bookkeeping.  In the second case,
+the radial channel is quotiented as a scalar ray instead of being preserved
+inside the closed state.  That is projective closure, not exact non-projective
+closure.
+\end{proof}
+
+\[
+\begin{array}{c|c|c}
+\text{failure} & \text{mathematical form} & \text{closure violation}\\
+\hline
+\text{projective scalar} & T_K(\Sigma)=(cK,\Sigma'),\ c\ne1
+  & \text{kernel not maintained exactly}\\
+\text{split response} & E_{\partial}=E_1\oplus E_2
+  & \text{more than one response line}\\
+\text{counterterm} & E_1 \xrightarrow{\ C\ } E_2
+  & \text{external identification rule}\\
+\text{Euler defect} & \operatorname{Exp}_K(\pi_KJ_K)+I\ne0
+  & \text{unabsorbed closure response}
+\end{array}
+\]
+
+\subsection{Higher Complex Hyperbolic Branches}
+
+The complex hyperbolic family \(\CHn\) contains rank-one complex branches in
+every complex dimension \(n\).  The Fixed Point Law does not reject
+\(\mathbb C H^n\) for lacking a complex phase operator.  It rejects the cases
+\(n\ge3\) at the boundary-response exhaustion step.
+
+\begin{proposition}[Higher complex hyperbolic branches fail exhaustion]
+For \(n\ge3\), \(\mathbb C H^n\) does not satisfy the exact closure condition
+\[
+  E_{\partial}=\mathcal L_R,\qquad \dim_{\C}\mathcal L_R=1.
+\]
+\end{proposition}
+
+\begin{proof}
+On a generated complex branch of complex dimension \(n\), the first
+CR-horizontal boundary response space has dimension
+\[
+  \dim_{\C}E_{\partial}=n-1.
+\]
+If \(n\ge3\), then \(n-1\ge2\).  But exact Euler-compatible closure selects one
+response line, so \(\dim_{\C}\mathcal L_R=1\).  Hence
+\[
+  \dim_{\C}E_{\partial}=n-1\ne1=\dim_{\C}\mathcal L_R.
+\]
+Thus \(E_{\partial}\ne\mathcal L_R\), so boundary-response exhaustion fails.
+\end{proof}
+
+\subsection{Other Rank-One Symmetric Candidates}
+
+The exact test is complex because the phase-return channel generates a single
+operator \(J_K\) satisfying \(J_K^2=-I\).  Real, quaternionic, and octonionic
+rank-one symmetric spaces fail this test in different ways unless extra
+structure is chosen outside closure.
+
+\begin{proposition}[Non-complex rank-one candidates fail the Euler interface]
+A rank-one symmetric candidate that does not produce one distinguished
+closure-phase operator \(J_K^2=-I\) fails the exact Euler-compatible closure
+test.
+\end{proposition}
+
+\begin{proof}
+The Euler interface requires one generated complex phase line:
+\[
+  \Phi_K(\theta)=\operatorname{Exp}_K(\theta J_K),
+  \qquad J_K^2=-I,
+  \qquad \dim_{\C}\mathcal L_R=1.
+\]
+Real hyperbolic candidates do not carry such a complex phase generator.  A
+quaternionic candidate carries a family of imaginary directions rather than one
+distinguished \(J_K\); selecting one would add an external choice.  The
+octonionic candidate has still richer non-associative phase data, so reducing it
+to one associative complex phase line again requires extra structure.  In each
+case the candidate either lacks the native Euler interface or obtains it only by
+counterterm-like selection outside the closure output.  Therefore it does not
+pass the exact non-projective Euler-compatible closure test.
+\end{proof}
+
+\subsection{Compact Projective Branch}
+
+The compact projective two-branch \(\CPtwo\) has the right complex dimension but
+fails the non-projective part of the test.  Its scalar direction is quotiented
+rather than preserved as a strict kernel substate in the output.  In projective
+notation,
+\[
+  [K]=[cK]\qquad(c\in\C^\times),
+\]
+so a radial rescaling is not maintained as a closure response in
+\(\Sigma'_X\).  It is identified away.
+
+\begin{proposition}[The compact projective branch fails the test]
+\(\CPtwo\) is not an exact non-projective closure branch satisfying Euler
+compatibility.
+\end{proposition}
+
+\begin{proof}
+Exact closure requires a noncompact radial exponential channel and a compact
+phase-return channel to close in one state:
+\[
+  \mathcal E_K(1)=e_K,\qquad
+  \Phi_K(\pi_K)=\operatorname{Exp}_K(\pi_KJ_K)=-I.
+\]
+On a compact projective branch, the radial scalar direction is absorbed by the
+projective equivalence
+\[
+  K\sim cK.
+\]
+Thus either the radial channel is collapsed, so the closure branch has no
+noncompact radial response, or the radial channel is reintroduced by a scalar
+normalization outside the projective quotient.  The first alternative loses the
+radial closure channel required by Euler compatibility; the second gives
+\(T_K(\Sigma)=(cK,\Sigma')\) or an external normalization rule.  Both violate
+the unified exact-closure test.
+\end{proof}
+
+\subsection{Bidisk Test}
+
+The bidisk \(\mathbb D\times\mathbb D\) is the useful product stress test.  It
+reproduces weakly in the ordinary Bergman-space sense, but its boundary residue
+is product-stratified.  A face residue remembers one disk factor, the other face
+remembers the other factor, and the corner remembers the product stratum.  This
+is exactly the split-response failure mode:
+\[
+  E_{\partial}(\mathbb D\times\mathbb D)
+  =E_{\partial}^{(1)}\oplus E_{\partial}^{(2)}
+  \quad\text{with}\quad
+  E_{\partial}^{(1)},E_{\partial}^{(2)}\ne0.
+\]
+
+\begin{proposition}[The bidisk does not non-projectively close]
+The bidisk does not realize
+\[
+  \TK(\Sigma)=(K,\SigmaClosed)
+\]
+as one exact non-projective closed state satisfying Euler compatibility.
+\end{proposition}
+
+\begin{proof}
+The product boundary has two independent face responses and a corner stratum:
+\[
+  \partial(\mathbb D\times\mathbb D)
+  =(\partial\mathbb D\times\mathbb D)
+   \cup(\mathbb D\times\partial\mathbb D),
+\]
+with the corner \(\partial\mathbb D\times\partial\mathbb D\).  The two face
+responses carry independent radial/phase residue data.  Thus the first
+response space decomposes as
+\[
+  E_{\partial}(\mathbb D\times\mathbb D)
+  =E_{\partial}^{(1)}\oplus E_{\partial}^{(2)}.
+\]
+If both summands are retained, exact closure has two response lines rather than
+one.  If one summand is discarded, the output fails to absorb an admissible
+boundary response.  If the two summands are identified by a scalar
+normalization or a face-to-face counterterm \(C\), then the closure calculation
+uses
+\[
+  E_{\partial}^{(1)} \xrightarrow{\ C\ } E_{\partial}^{(2)}
+\]
+as extra bookkeeping outside the primitive fixed-point form.  Each alternative
+violates the unified exact-closure test.  Therefore the bidisk may reproduce
+weakly, but it does not non-projectively close.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederDRK}
+K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederLogicality}
+K. J. Kreder III,
+\emph{Logicality: The Boundary Between Formal Syntax and Logical Authority},
+preprint, 2026.
+
+\bibitem{KrederProjected}
+K. J. Kreder III,
+\emph{Projected Mathematics and Domain Failure},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{The First Arithmetic Shadow of Exact Closure\\
+\large Interpreting \(1+1=2\) from the Fixed Point Law}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{importedresult}[theorem]{Imported Result}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\LambdaClosed}{\Lambda'}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\dimC}{\dim_{\C}}
+\newcommand{\dimR}{\dim_{\R}}
+\newcommand{\onecore}{1_{\mathrm{core}}}
+\newcommand{\oneresp}{1_{\mathrm{resp}}}
+\newcommand{\twoclosure}{2_{\mathrm{cl}}}
+\newcommand{\pluscl}{+_{\mathrm{cl}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript is an interpretive note on the Fixed Point Law (FPL), not a
+new axiom for arithmetic and not a modification of the FPL proof.  The FPL
+source theorem proves that exact non-projective closure selects the
+canonically normalized complex hyperbolic plane \(\CH^2\).  The dimension
+forcing step passes through scalar residue closure, rank-one bounded symmetric
+geometry, a selected residue-line absorber, and admissibility-forced
+exhaustion of the full CR-horizontal boundary response space.  Consequently
+\[
+  \dimC E_{\partial}=n-1,\qquad
+  E_{\partial}=\mathcal L_R,\qquad
+  \dimC\mathcal L_R=1,
+\]
+so \(n-1=1\) and \(n=2\).  This note isolates the first arithmetic shadow of
+that theorem.  Under the closure-numeral interpretation, the non-free closure
+core contributes one locked direction, the admissible residue-line response
+contributes one response direction, and exact closure admits only their
+minimal nondegenerate two-component closure.  Read numerically, this is the
+FPL-native interpretation of \(1+1=2\).  The same source chain also yields
+\(\dimR\CH^2=4\).  Thus the first arithmetic truth and four-real-dimensional
+reality are not independent imports: they are two readings of the same
+exact-closure dimension forcing.
+\end{abstract}
+
+\section{Interpretive Order}
+
+The Fixed Point Law paper proves a structural theorem: exact non-projective
+closure uniquely selects the canonically normalized complex hyperbolic plane
+\(\CH^2\), hence a four-real-dimensional realized branch
+\cite{KrederFPL}.  The purpose of this note is not to re-prove that theorem
+or to add assumptions to it.  The purpose is to interpret one numerical
+shadow of the theorem.
+
+The slogan \(1+1=2\) is dangerous if read too quickly.  If we import Peano
+arithmetic, then the proof is already finished before FPL begins.  That would
+reverse the intended direction.  The present note instead asks whether FPL
+itself produces a first numerical structure that can later be read as
+\[
+  1+1=2.
+\]
+The answer is yes, but only after the geometric closure chain is kept intact.
+The relevant source is not bare successor arithmetic.  The relevant source is
+the FPL dimension-forcing chain:
+\[
+\begin{array}{c}
+\text{exact closure}
+\Rightarrow
+\text{scalar residue}
+\Rightarrow
+\text{rank-one ball branch}\\[2pt]
+\Rightarrow
+\text{residue-line absorber}
+\Rightarrow
+\text{boundary response exhaustion}
+\Rightarrow
+n=2.
+\end{array}
+\]
+
+Thus the logical order is:
+\[
+  \text{FPL closure geometry}
+  \quad\Longrightarrow\quad
+  \text{first arithmetic shadow}.
+\]
+Not the other way around.
+
+\section{The Imported FPL Chain}
+
+We record the part of FPL that this note interprets.
+
+\begin{importedresult}[Exact closure and dimension forcing]
+In the Fixed Point Law paper, the realized exact branch is encoded by
+\[
+  T_K(\Sigma)=(K,\SigmaClosed),
+  \qquad
+  K\subsetneq\SigmaClosed.
+\]
+The closure equation is asserted only after the cutoff/residue construction is
+well posed and the input state is admissible for the maintained kernel.  The
+proof then establishes the following chain:
+\begin{enumerate}
+  \item realized exact closure forces closure-produced boundary residues to be
+        scalar;
+  \item scalar residue closure rules out higher-rank spectral residue channels
+        in the bounded symmetric Bergman branch;
+  \item the realized bounded symmetric branch is therefore rank one, hence a
+        complex ball \(B^n\);
+  \item the selected exterior absorber factors through the scalar residue line
+        \(\mathcal L_R\), so it has complex dimension \(1\);
+  \item after the rank-one ball branch is forced, the first admissible
+        boundary response space is the CR-horizontal boundary channel
+        \(E_{\partial}=H^{1,0}(\partial B^n)\), with
+        \[
+          \dimC E_{\partial}=n-1;
+        \]
+  \item exact closure and admissibility force the selected residue-line
+        absorber to exhaust the full admissible boundary response space:
+        \[
+          E_{\partial}=\mathcal L_R;
+        \]
+  \item hence
+        \[
+          n-1
+          =
+          \dimC E_{\partial}
+          =
+          \dimC\mathcal L_R
+          =
+          1,
+        \]
+        and so \(n=2\).
+\end{enumerate}
+Therefore the selected branch is \(\CH^2\), and its real dimension is \(4\).
+\end{importedresult}
+
+\begin{remark}[Why this is not Peano arithmetic]
+The imported result does not assume \(1+1=2\) as an arithmetical axiom.  It
+uses the FPL geometric fact that a one-dimensional selected absorber exhausts
+an admissible response space whose dimension is \(n-1\).  The arithmetic
+symbol \(2\) appears only after the closure geometry has forced \(n=2\).
+\end{remark}
+
+\section{Closure Numerals}
+
+We now define the interpretive dictionary.  These are not new FPL primitives;
+they are names for roles already present in the FPL dimension-forcing chain.
+
+\begin{definition}[Closure-numeral interpretation]
+The closure-numeral interpretation assigns numerical names to three roles in
+the imported FPL chain:
+\begin{enumerate}
+  \item \(\onecore\) names the single non-free closure core direction, the
+        radial/Reeb/contact direction removed from the free CR-horizontal
+        boundary response count in \(\dimC E_{\partial}=n-1\);
+  \item \(\oneresp\) names the single admissible residue-line response,
+        represented by the selected absorber line \(\mathcal L_R\);
+  \item \(\twoclosure\) names the minimal nondegenerate closed complex
+        dimension forced by exact closure, namely \(n=2\).
+\end{enumerate}
+The operation \(\pluscl\) denotes closure-composition of the locked core
+direction with the admissible response direction into the selected
+nondegenerate closed branch.
+\end{definition}
+
+\begin{remark}[The two ones are typed]
+The equation is not initially a statement about two interchangeable Peano
+successors.  The two instances of ``one'' have different closure roles:
+\[
+  \onecore
+  \qquad\hbox{and}\qquad
+  \oneresp.
+\]
+They become the same numeral only after one forgets the role labels and reads
+the closure theorem as arithmetic.
+\end{remark}
+
+\begin{theorem}[First Arithmetic Shadow]
+Under the closure-numeral interpretation of the FPL dimension-forcing chain,
+\[
+  \onecore\pluscl\oneresp=\twoclosure.
+\]
+Forgetting the closure-role labels gives the arithmetic shadow
+\[
+  1+1=2.
+\]
+\end{theorem}
+
+\begin{proof}
+By the imported FPL chain, after exact closure has forced the rank-one ball
+branch, the admissible CR-horizontal response space has dimension
+\[
+  \dimC E_{\partial}=n-1.
+\]
+The subtracted \(1\) records the single radial/Reeb/contact direction that is
+not a free boundary response direction.  In the closure-numeral
+interpretation, this is \(\onecore\).
+
+Exact closure then forces boundary response exhaustion:
+\[
+  E_{\partial}=\mathcal L_R.
+\]
+The selected residue-line absorber \(\mathcal L_R\) is a complex line, hence
+\[
+  \dimC\mathcal L_R=1.
+\]
+In the closure-numeral interpretation, this is \(\oneresp\).
+
+Therefore
+\[
+  n-\onecore=\oneresp.
+\]
+Equivalently, the closed branch has
+\[
+  n=\onecore\pluscl\oneresp.
+\]
+The FPL dimension-forcing theorem identifies this forced closed dimension as
+\[
+  n=2.
+\]
+Thus
+\[
+  \onecore\pluscl\oneresp=\twoclosure.
+\]
+If the role labels are suppressed, this reads \(1+1=2\).
+\end{proof}
+
+\begin{corollary}[No alternative first arithmetic output]
+Within the FPL-selected exact non-projective branch, the first arithmetic
+shadow cannot be \(1+1=1\), \(1+1=3\), or an arbitrary formal value.  Any such
+output would either collapse nondegenerate closure, introduce an unabsorbed
+response direction, or add an independent secondary channel.
+\end{corollary}
+
+\begin{proof}
+The output \(1+1=1\) would identify the produced closed state with the
+reproduced core and hence collapse the non-projective condition
+\(K\subsetneq\SigmaClosed\).  An output larger than two would require an
+additional admissible boundary response direction beyond \(\mathcal L_R\), or
+an independent secondary absorber channel.  The imported FPL chain rules out
+both: the selected residue-line absorber exhausts the whole admissible
+boundary response space.  Hence the only closure-numeral output is the
+two-component one.
+\end{proof}
+
+\section{The Four-Dimensional Reading}
+
+The same FPL source theorem has a geometric reading.  Once the complex
+dimension is forced to be \(2\), the realized complex hyperbolic branch has
+real dimension \(4\):
+\[
+  \dimR \CH^2=4.
+\]
+
+\begin{corollary}[Same source, two readings]
+The first arithmetic shadow and the four-real-dimensional physical branch are
+two interpretations of the same FPL dimension-forcing chain:
+\[
+  \onecore\pluscl\oneresp=\twoclosure
+  \qquad\hbox{and}\qquad
+  \dimR\CH^2=4.
+\]
+\end{corollary}
+
+\begin{proof}
+The arithmetic reading follows from the First Arithmetic Shadow Theorem.  The
+geometric reading follows from the imported FPL result \(n=2\) and the fact
+that a complex \(n\)-dimensional branch has real dimension \(2n\).  Hence the
+same forced value \(n=2\) yields both the first arithmetic shadow and the
+four-real-dimensional branch.
+\end{proof}
+
+\begin{remark}[Why the conclusion is strong]
+The claim is not that a familiar arithmetic theorem happens to resemble a
+physical dimension theorem.  The claim is that the first arithmetic equation
+receives an FPL-native interpretation from the same closure mechanism that
+selects the physical branch.  Arithmetic is not imported as a prior authority;
+it appears as a shadow of exact closure.
+\end{remark}
+
+\section{What Is Not Being Claimed}
+
+The interpretive status of this note matters.
+
+First, the note does not deny ordinary formal proofs of \(1+1=2\).  It says
+that such proofs are not the source of the FPL dimension theorem.
+
+Second, the note does not derive all arithmetic from FPL.  It isolates the
+first numerical shadow of the closure theorem.  Further arithmetic would
+require further interpretive work.
+
+Third, the note does not modify the Fixed Point Law paper.  FPL remains the
+source theorem.  This note is one interpretation of its output.  Other
+interpretive notes may treat other shadows, such as Euler-type phase closure,
+finite symmetry, or mathematical admissibility.
+
+Fourth, the note does not treat \(\onecore\) and \(\oneresp\) as identical
+objects before interpretation.  They are role-distinct closure units.  The
+ordinary equation \(1+1=2\) is obtained by forgetting those roles after the
+closure law has forced the two-component result.
+
+\section{Conclusion}
+
+The Fixed Point Law does not need arithmetic in order to select \(\CH^2\).
+Rather, the first arithmetic structure appears after exact closure has done
+its work.  A single non-free closure core and a single admissible residue-line
+response exhaust the allowed first response geometry.  This forces
+\[
+  n-1=1,\qquad n=2.
+\]
+Under the closure-numeral interpretation this becomes
+\[
+  \boxed{\onecore\pluscl\oneresp=\twoclosure}
+\]
+and, after forgetting role labels,
+\[
+  \boxed{1+1=2.}
+\]
+The same forced value \(n=2\) gives the selected physical branch
+\(\CH^2\), hence real dimension \(4\).  Thus the first arithmetic truth and
+the four-dimensionality of the realized branch are two readings of one
+closure theorem.
+
+\begin{thebibliography}{99}
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{No Free Parameters: The Fixed Point Law --- The Distinguished
+Reproducing Kernel uniquely selects \(\mathbf{CH}^2\)},
+preprint, 2026.
+
+\bibitem{KrederLogicality}
+K. J. Kreder III,
+\emph{Putting G\"odel's Boogeyman to Bed: Logicality Incompleteness,
+Physical Admissibility, and Exact Closure},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

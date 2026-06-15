@@ -1,0 +1,168 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\pagecolor{white}
+\begin{tikzpicture}[
+  >=Latex,
+  font=\tiny,
+  box/.style={draw, rounded corners=1.5pt, align=center,
+    inner sep=2.2pt, minimum height=0.64cm, text width=3.45cm},
+  note/.style={box, dashed, fill=gray!4, text width=3.6cm},
+  root/.style={box, fill=gray!8},
+  exact/.style={box, fill=blue!5},
+  overlap/.style={box, fill=green!6},
+  closure/.style={box, fill=violet!6},
+  rigid/.style={box, fill=orange!7},
+  bsd/.style={box, fill=red!5},
+  synth/.style={box, fill=cyan!6},
+  final/.style={box, fill=yellow!10},
+  edge/.style={->, line width=0.35pt},
+  crossedge/.style={->, line width=0.35pt, rounded corners=3pt}
+]
+
+\node[root] (p1) at (0,0)
+  {\textbf{P1. Primitive law}\\Deps: none\\
+   \(T_K(\Sigma)=(K,\Sigma')\), \(K\subsetneq\Sigma'\)};
+\node[root] (p2) at (0,-1.65)
+  {\textbf{P2. Non-projective exactness}\\Deps: P1\\
+   no residual \(cK,\ c\ne1\)};
+
+% Center lane: realized closure and scalar residue.
+\node[closure] (a1) at (2.25,-3.65)
+  {\textbf{A1. Realized integral domain}\\Deps: P1,P2\\
+   cutoff closure has stable residue};
+\node[closure] (a2) at (2.25,-5.25)
+  {\textbf{A2. Admissible \(\Sigma\)}\\Deps: A1\\
+   input state already encodes \(K\)};
+\node[closure] (a3) at (2.25,-6.85)
+  {\textbf{A3. Admissibility bridge}\\Deps: A2\\
+   residues, responses, absorbers admissible};
+\node[closure] (b1) at (2.25,-8.45)
+  {\textbf{A4. Scalar-only residue}\\Deps: A3\\
+   frame-independent residue is scalar};
+
+% Left-center lane: overlap and Kahler admissibility.
+\node[overlap] (o1) at (-2.05,-3.65)
+  {\textbf{O1. Section comparison}\\Deps: P1,P2\\
+   exact reproduction compares sections};
+\node[overlap] (o2) at (-2.05,-5.25)
+  {\textbf{O2. Normalized overlap}\\Deps: O1\\
+   \(\widehat\Phi=K/\sqrt{K_{AA}K_{BB}}\)};
+\node[overlap] (o3) at (-2.05,-6.85)
+  {\textbf{O3. Diagonal coincidence}\\Deps: O2\\
+   exact coincidence is diagonal};
+\node[overlap] (o4) at (-2.05,-8.45)
+  {\textbf{O4. Phase/contrast split}\\Deps: O2,O3\\
+   \(\log\widehat\Phi=-d+iS\)};
+\node[overlap] (o5) at (-2.05,-10.05)
+  {\textbf{O5. Kahler admissibility}\\Deps: O4\\
+   Euler cancellation and \(J\)-compatibility};
+
+% Right lane: bounded symmetric branch and dimension.
+\node[bsd] (c1) at (6.65,-3.65)
+  {\textbf{K1. BSD dichotomy}\\Deps: BSD input\\
+   rank one or higher-rank residue};
+\node[bsd] (c2) at (6.65,-5.25)
+  {\textbf{K2. Higher rank non-scalar}\\Deps: K1\\
+   spectral/Peirce residue channel};
+\node[bsd] (c3) at (6.65,-8.45)
+  {\textbf{K3. Rank-one ball forced}\\Deps: A4,K2\\
+   higher-rank branch excluded};
+\node[bsd] (f1) at (6.65,-10.55)
+  {\textbf{D1. Boundary response space}\\Deps: K3\\
+   \(\dim_{\mathbb C}E_\partial=n-1\)};
+\node[bsd] (f2) at (6.65,-17.25)
+  {\textbf{D2. Response exhaustion}\\Deps: A3,N4,D1\\
+   \(E_\partial=\mathcal L_R\)};
+\node[bsd] (f3) at (6.65,-19.05)
+  {\textbf{D3. Dimension forced}\\Deps: D2\\
+   \(n=2\), real dimension \(4\)};
+
+% Center-right lane: rigidity tracks.
+\node[rigid] (d1) at (2.25,-10.55)
+  {\textbf{R1. Local scalar rigidity}\\Deps: A4,O2\\
+   perturbations create non-scalar defect};
+\node[rigid] (d2) at (2.25,-12.65)
+  {\textbf{R2. Boundary power law}\\Deps: A4,R1\\
+   deformation factor is constant/radial};
+\node[rigid] (d3) at (2.25,-14.75)
+  {\textbf{R3. Global Bergman rigidity}\\Deps: R2\\
+   radial weights and Taylor path close};
+
+% Left lane: exact normalization and selected absorber.
+\node[exact] (e1) at (-6.20,-12.65)
+  {\textbf{N1. Residual scalar obstruction}\\Deps: P2,A4\\
+   scalar residue must be absorbed};
+\node[exact] (e2) at (-6.20,-14.35)
+  {\textbf{N2. Unified exact normalization}\\Deps: N1\\
+   all normalizations collapse};
+\node[exact] (e3) at (-6.20,-16.05)
+  {\textbf{N3. Residue-line absorber}\\Deps: N2\\
+   absorber factors through \(\mathcal L_R\)};
+\node[exact] (e4) at (-6.20,-17.25)
+  {\textbf{N4. Rank-one selected absorber}\\Deps: N3\\
+   selected exterior rank is \(1\)};
+
+% Synthesis and final selection.
+\node[synth] (g1) at (1.0,-20.95)
+  {\textbf{S1. Hyperbolic Bergman/contact class}\\Deps: K3,R3,N2,O5\\
+   surviving intersection};
+\node[final] (g2) at (1.0,-23.05)
+  {\textbf{S2. Curvature/topology normalization}\\Deps: S1,D3\\
+   canonical potential and global ball data};
+\node[final] (g3) at (1.0,-25.15)
+  {\textbf{S3. Final selection}\\Deps: S2\\
+   canonically normalized \(\mathbf{CH}^2\)};
+
+% Vertical chains.
+\draw[edge] (p1) -- (p2);
+\draw[edge] (p2) -- (a1);
+\draw[edge] (a1) -- (a2);
+\draw[edge] (a2) -- (a3);
+\draw[edge] (a3) -- (b1);
+
+\draw[edge] (o1) -- (o2);
+\draw[edge] (o2) -- (o3);
+\draw[edge] (o3) -- (o4);
+\draw[edge] (o4) -- (o5);
+
+\draw[edge] (c1) -- (c2);
+\draw[edge] (c3) -- (f1);
+\draw[edge] (f2) -- (f3);
+
+\draw[edge] (d1) -- (d2);
+\draw[edge] (d2) -- (d3);
+
+\draw[edge] (e1) -- (e2);
+\draw[edge] (e2) -- (e3);
+\draw[edge] (e3) -- (e4);
+
+\draw[edge] (g1) -- (g2);
+\draw[edge] (g2) -- (g3);
+
+% Split from primitive exactness into vertical tracks.
+\draw[edge] (p2) -- (o1);
+\draw[edge] (p2) -- (c1);
+
+% Cross-lane mathematical dependencies, routed through open gutters.
+\draw[crossedge] (b1.east) -- (c3.west);
+\draw[edge] (c2) -- (c3);
+
+\draw[edge] (b1) -- (d1);
+
+\draw[crossedge] (b1.south west) -- (0.35,-11.25) --
+  (-4.35,-11.25) -- (e1.north east);
+
+\draw[crossedge] (f1.south) -- (f2.north);
+
+\draw[edge] (o5.south) -- (g1.north);
+\draw[edge] (d3.south) -- (g1.north);
+\draw[edge] (f3.south) -- (g2.east);
+
+\end{tikzpicture}
+\end{document}

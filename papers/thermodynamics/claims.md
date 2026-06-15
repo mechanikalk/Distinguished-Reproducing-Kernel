@@ -32,6 +32,14 @@ algebraic consequences that do not require new measure theory.
 
 ## Maintenance Notes
 
+- Navier-Stokes cross-paper target: the dominant-balance paper consumes this
+  thermodynamics layer through `ExactThermodynamicConcentrationControl`,
+  `ExactThermodynamicConcentrationChannelAudit`, and
+  `ExactThermodynamicCriticalChannelCoverageAudit`.  The missing theorem is a
+  finite-interval fluid-sector concentration estimate for the selected
+  continuation-critical channel, derived from exact-normalized entropy/free
+  energy and admissible evolution, with no subcritical-only or averaged
+  coarse-grained replacement.
 - Keep measure-theoretic assumptions explicit until the exact-normalized
   measure and integration layer is formalized.
 - The current Lean layer intentionally proves the algebraic and differential

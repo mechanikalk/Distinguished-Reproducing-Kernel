@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{capt-of}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\newtheorem{opentarget}[theorem]{Open Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\g}{\mathfrak}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Norm}{\mathrm N}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title{\textbf{Complexity as Geodesic Depth Off the Self-Dual Locus}\\
+\large A Conjectural Reading of Computational Hardness in the
+Compact-Dual Geometry of the Distinguished Reproducing Kernel}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The closure space of the Distinguished Reproducing Kernel (DRK) framework is the complex hyperbolic
+plane $\CH^2$, a noncompact, negatively curved, continuous-frequency space; its compact dual is
+$\CP^2$, a closed, discrete, finite space, reached by the canonical continuation $\rho\to i\rho$, and
+the two are exchanged by a dual map $\Pi$ that is the curved analogue of the Fourier transform.  This
+note proposes --- conjecturally --- that computational complexity is a geometric quantity in this pair:
+the \emph{search} cost of a problem is the geodesic depth of its answer in the noncompact $\CH^2$, while
+the \emph{verification} cost is the evaluation of a discrete standing mode in the compact $\CP^2$, and
+the two are related by $\Pi$.  A problem is easy exactly when its certificate lies \emph{on} the
+self-dual locus of $\rho\to i\rho$ (where the search and verification readings coincide); hardness is
+the distance off that locus.  We argue the proposal organizes the known hardness hierarchy along
+\emph{two} axes: a classical axis (distance off the self-dual locus, with a residual Euler-product /
+character handle setting sub-exponential versus exponential search), and a quantum axis (whether the
+off-locus twist is abelian and hence linearized by $\Pi$, or non-abelian and not).  Identifying $\Pi$
+with the quantum Fourier transform places Shor's algorithm as the rotation of an abelian-off-locus
+certificate back onto the self-dual locus, and identifies post-quantum (lattice) hardness with a
+non-abelian twist that $\Pi$ cannot undo.  The arithmetic instance is not new: the companion
+Gaussian-rational node paper already realizes search-on-$\CH^2$ (the factorization shift operator),
+verify-on-$\CP^2$ (the discrete self-adjoint spectrum), and a worked collapse (primality is read by a
+self-dual gcd spectrum, not by factorization).  We mark throughout what is established (the geometry of
+the dual pair and the arithmetic instance), what is conjecture (the complexity dictionary), and what is
+open (the derivation of the sub-exponential and exponential exponents, and the $\Pi$=QFT reduction).
+This is a working paper: the structure is stated and the calculations are flagged for completion.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and the conjecture/proof split}
+
+This is a deliberately conjectural note.  The Distinguished Reproducing Kernel programme has, in
+unrelated work, produced one concrete contact with computational complexity (a recursion-free,
+factorization-free primality criterion realized as a spectral condition on the compact dual
+\cite{Prime}).  The present note asks whether that contact is an instance of a general principle:
+\emph{that computational complexity is a geometric quantity of the compact-dual pair $(\CH^2,\CP^2)$.}
+
+Because the claim is strong and largely unproved, we keep an explicit discipline, in the style of the
+companion two-bases paper \cite{Bases}:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Established} (Upstream DRK Result / Theorem): the geometry of the dual pair, the dual map
+as a curved Fourier transform, the conjugacy of the two bases, and the arithmetic instance of
+\cite{Prime}.  These are imported or proved.
+\item \textbf{Conjecture}: the complexity dictionary --- that search cost is $\CH^2$ geodesic depth,
+verification cost is the $\CP^2$ discrete readout, and hardness is distance off the self-dual locus.
+These are labelled Conjecture and are \emph{not} proved here.
+\item \textbf{Open Target}: the specific calculations that would promote a conjecture to a theorem (the
+sub-exponential and exponential exponents; the $\Pi$=QFT reduction).  These are labelled Open Target and
+flagged for completion.
+\end{itemize}
+Nothing in Part~II is claimed as proved.  The value of the note, if any, is that a single geometric
+discriminator organizes a hardness hierarchy that is otherwise a list of unrelated facts, and that it
+does so with at least one worked instance already in hand.
+
+\part*{Part I --- Established geometry and the arithmetic instance}
+\addcontentsline{toc}{section}{Part I --- Established geometry and the arithmetic instance}
+
+\section{The compact-dual pair}
+
+\begin{upstreamresult}[The dual pair and the dual map]
+\label{ur:dual}
+The realized closure space is $\CH^2=\SU(2,1)/\Uu(2)$, noncompact, of curvature $-1$, with continuous
+spectrum and exponential volume growth (a ball of geodesic radius $r$ has volume $\sim e^{2r}$)
+\cite{DRK,Bases}.  Its compact dual is $\CP^2=\SU(3)/\Uu(2)$, obtained by the Cartan continuation
+$\g p\to i\g p$ ($\rho\to i\rho$ in the ball radial coordinate), which fixes the compact stabilizer
+$\g k=\g u(2)$ and rotates the noncompact $\g p$.  The compact dual is closed, with discrete, finite
+spectrum.  The two are exchanged by the dual map $\Pi$, the curved analogue of the Fourier transform
+between the continuous-frequency basis $\CH^2$ and the discrete spatial basis $\CP^2$ \cite{Bases}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Conjugacy of the two bases]
+\label{ur:conj}
+Under $\Pi$, localization on the compact basis and spread on the frequency basis are conjugate: a mode
+sharp on one basis is broad on the other, and the two descriptions of one object cannot both be sharp
+\cite{Bases}.  The self-dual locus is the fixed set of $\rho\to i\rho$, the locus where the noncompact
+and compact readings coincide; it is the distinguished locus at which, in the wider programme,
+masslessness, the arithmetic critical line, and the thermodynamic crossover all sit
+\cite{Bases,Prime,Thermo}.
+\end{upstreamresult}
+
+\section{The arithmetic instance (established)}
+\label{sec:arith}
+
+The companion paper \cite{Prime} realizes, for the Gaussian-rational arithmetic of $\CH^2$, exactly the
+search/verify structure this note will conjecture in general.  We record it because it is the one place
+the dictionary is already worked, and it serves as the calibration point for Part~II.
+
+\begin{upstreamresult}[Search on $\CH^2$: the factorization shift]
+\label{ur:shift}
+The arithmetic operator on $\CH^2$ is the transfer operator $K(s)$ that advances a denominator class by
+one Gaussian-prime factor, $K(s)\,|[q]\rangle=\sum_\pi \Norm(\pi)^{-s}|[q\pi]\rangle$, and
+$\det(I-K(s))^{-1}=\zeta_{\Q(i)}(s)$ \cite{Prime}.  This is a factorization step operator: applying it
+is one step of multiplicative search.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Verify on $\CP^2$: the discrete self-adjoint spectrum]
+\label{ur:verify}
+Realized on the compact dual, the node operator is self-adjoint with discrete, real spectrum on a
+complete countable basis with no boundary term; self-adjointness is automatic because the space is
+closed \cite{Prime}.  The compact dual supplies the discrete band tower and degeneracies $(\ell+1)^2$
+--- the enumerable certificate frame --- while the eigenvalue \emph{content} comes from the arithmetic
+node data, not from the geometric Laplacian \cite{Prime}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[The worked collapse: primality is read on the self-dual locus]
+\label{ur:primality}
+Primality of $n$ is equivalent to the node-admissibility (coprimality) circulant on $\Z/n$ having
+exactly two distinct eigenvalues (spectrum $\{n-1,-1\}$ for $n$ prime, at least three values for $n$
+composite), using gcd, not factorization \cite{Prime}.  The circulant is diagonalized by the discrete
+Fourier transform --- the flat-finite instance of the dual map $\Pi$ --- so the primality certificate is
+read directly in the dual basis: it sits on the self-dual locus.  The criterion is $O(n\log n)$
+(value-linear) raw, and reduces by elementary steps (the simplification cascade) to the bit-polynomial
+Fermat/Miller--Rabin test \cite{Prime}.
+\end{upstreamresult}
+
+The lesson of \ref{ur:primality} is the seed of the whole note: the \emph{same} certificate has a
+value-linear cost when read by exhausting the cyclic group and a poly-bit cost when read in the dual
+(Fourier) basis, because the dual map diagonalizes the coprimality circulant.  Primality is easy because
+its certificate is \emph{self-dual}.
+
+\part*{Part II --- The complexity dictionary (conjecture)}
+\addcontentsline{toc}{section}{Part II --- The complexity dictionary (conjecture)}
+
+\section{Search depth, verification, and the size parameter}
+
+\begin{conjecture}[Geometric cost]
+\label{conj:cost}
+For a problem instance mapped to a sector of the compact-dual pair, with its answer a discrete standing
+mode of $\CP^2$:
+\begin{itemize}[leftmargin=2em]
+\item the \emph{search cost} is the geodesic depth in $\CH^2$ of the answer node; because curvature is
+$-1$, the number of distinguishable nodes within radius $r$ is $N\sim e^{2r}$, so reaching a single
+target is depth $r\sim\tfrac12\log N$ while exhausting the reachable set costs $\sim N$;
+\item the \emph{verification cost} is the evaluation of the discrete $\CP^2$ standing mode, a finite
+spectral readout;
+\item the natural size parameter is the \emph{capacity} $C$ of the $\CP^2$ certificate (the dimension of
+the discrete space the answer lives in), with bit-length $b=\log_2 C$.
+\end{itemize}
+\end{conjecture}
+
+\begin{remark}[Hyperbolic geometry of search is not new]
+That a negatively curved space measures search cost is independently familiar: the DRK contrast
+potential $-3\log(1-\|z\|^2)$ is a self-concordant barrier, the object whose geodesics control
+interior-point optimization.  Conjecture~\ref{conj:cost} proposes that this is the general shape of
+\emph{computational} cost, with the compact dual supplying the certificate side that optimization theory
+leaves implicit.
+\end{remark}
+
+\section{The self-dual locus as the easy/hard discriminator (conjecture)}
+
+\begin{conjecture}[Complexity is distance off the self-dual locus]
+\label{conj:locus}
+A problem is in $\mathrm P$ iff its $\CP^2$ certificate lies on (or polynomially near) the self-dual
+locus of $\rho\to i\rho$ --- the locus where the $\CH^2$ (search) and $\CP^2$ (verify) readings of the
+certificate coincide --- so that cheap verification forces a short ($\poly(b)$) search geodesic.
+Hardness is the distance off that locus: a certificate cheap to verify ($\poly(b)$) but reachable only
+by a search geodesic of length growing faster than $\poly(b)$ is the $\mathrm{NP}$-type signature.  The
+off-locus distance is measured by how far the search$\leftrightarrow$verify map departs from the dual
+rotation $\Pi$.
+\end{conjecture}
+
+\begin{remark}[Why the conjugacy theorem is the obstruction]
+Upstream Result~\ref{ur:conj} (conjugacy) is the proposed no-free-lunch mechanism: a certificate cannot
+be simultaneously sharp on the compact (verify) basis and reachable by a short geodesic on the frequency
+(search) basis unless the two bases are related \emph{by} $\Pi$ on it, i.e.\ unless it is on the
+self-dual locus.  Off the locus, sharp-verify and short-search are conjugate and cannot both hold.
+Promoting this from a morally-stated obstruction to a geodesic lower bound is Open Target~\ref{ot:bound}.
+\end{remark}
+
+\section{The classical axis: the hardness hierarchy}
+\label{sec:classical}
+
+We read four problem families against Conjecture~\ref{conj:locus}.  Three are number-theoretic (abelian),
+where the dual-map machinery is concrete; the fourth (lattices) is treated in \S\ref{sec:quantum}.  In
+each case the certificate is cheap to verify; the difference is the geodesic depth of the search, set by
+the off-locus twist.
+
+\begin{conjecture}[The classical ordering]
+\label{conj:order}
+Ordering problems by the off-locus character of the search$\leftrightarrow$verify twist reproduces the
+known classical hardness hierarchy:
+\[
+  \underbrace{\text{additive DLP}}_{\text{on-locus}}
+  \ \prec\ \underbrace{\text{primality}}_{\text{on-locus}}
+  \ \prec\ \underbrace{\text{factoring},\ \F_p^*\text{ DLP}}_{\text{abelian twist, Euler handle}}
+  \ \prec\ \underbrace{\text{ECDLP}}_{\text{abelian twist, no handle}} .
+\]
+\end{conjecture}
+
+\noindent
+The reasoning, family by family (all conjectural except the primality row, which is \ref{ur:primality}):
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Additive group DLP} ($k\mapsto k+\cdot$ in $\Z/N$): no twist --- the group is the dual
+basis itself --- so the certificate is on the self-dual locus and recovery is division mod $N$, in
+$\mathrm P$.
+\item \textbf{Primality}: the coprimality circulant is dual-diagonal (\ref{ur:primality}); on-locus;
+$\mathrm P$.  This row is established, not conjectured.
+\item \textbf{Factoring ($N=pq$) and $\F_p^*$ DLP}: the twist is the multiplicative monoid.  It is
+\emph{abelian} and off-locus, but multiplicativity factors partially through characters --- the Euler
+product $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ \cite{Prime} --- leaving a residual on-locus handle
+(smoothness / a factor base).  Conjecturally this residual handle is what index calculus and the number
+field sieve exploit, giving sub-exponential search $L_N[1/3]$.  Both problems share the handle and the
+class.
+\item \textbf{ECDLP}: the twist is the elliptic chord--tangent group law.  It is abelian (the point
+group is cyclic) but admits \emph{no} Euler product, no smoothness, no factor base --- no residual
+on-locus handle.  Conjecturally this is why the best search is the handle-free random walk (Pollard rho),
+exponential $\sqrt N=2^{b/2}$, and why ECC achieves equal security at far shorter key length than RSA.
+\end{itemize}
+
+\begin{remark}[The depth-to-capacity law, calibrated]
+The size parameter is the certificate capacity $C$ (Conjecture~\ref{conj:cost}).  The calibration point
+is primality (\ref{ur:primality}): the same certificate is $O(C)$ (value-linear, exhausting the cyclic
+group) raw and $\poly(\log C)$ after the cascade --- i.e.\ the certificate that looked to be at geodesic
+depth $\sim C$ is in fact at the natural depth $\sim\log C=b$, because the $\CH^2$ metric is exponential
+($N\sim e^{2r}$).  Membership in $\mathrm P$ is the statement that the certificate is reachable at the
+natural logarithmic depth; the off-locus families are conjectured to require depth $L_N[1/3]$ (Euler
+handle) or $2^{b/2}$ (no handle).
+\end{remark}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem & capacity $C$ & off-locus twist & conjectured search \\
+\midrule
+additive DLP & $N$ & none (on-locus) & $\poly(b)$ \\
+primality \cite{Prime} & $n$ & none (dual-diagonal) & $\poly(b)$ \emph{(established)} \\
+factoring $N=pq$ & $N$ & multiplicative, Euler handle & $L_N[\tfrac13]$ \\
+$\F_p^*$ DLP & $p$ & multiplicative, Euler handle & $L_p[\tfrac13]$ \\
+ECDLP & $N\approx p$ & chord--tangent, no handle & $2^{b/2}$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The classical axis (Conjecture~\ref{conj:order}): hardness as off-locus distance, with
+the residual Euler-product handle distinguishing sub-exponential from exponential.  Only the primality
+row is established (\ref{ur:primality}); the rest are conjectural readings.}
+\label{tab:classical}
+\end{table}
+
+\section{The quantum axis: abelian versus non-abelian twist}
+\label{sec:quantum}
+
+The classical axis alone cannot explain the deepest hardness fact: factoring and the discrete logarithms
+fall to Shor's quantum algorithm, while lattice problems (the basis of post-quantum cryptography) do not.
+A one-axis ``distance off the locus'' reading would wrongly predict lattices to be merely ``further off,
+harder classically.''  The lattice case forces a \emph{second} axis, and it is supplied by the structure
+of the dual map itself.
+
+\begin{principle}[$\Pi$ is a Cartan rotation, hence abelian]
+\label{prin:cartan}
+The dual map $\Pi$ ($\rho\to i\rho$) is the Cartan continuation: a one-parameter rotation of the radial
+direction (Upstream Result~\ref{ur:dual}).  It is therefore intrinsically \emph{abelian} --- it can
+linearize a one-parameter (abelian, periodic) twist, and only such a twist.
+\end{principle}
+
+\begin{conjecture}[$\Pi$ is the quantum Fourier transform on a finite abelian period]
+\label{conj:piqft}
+Restricted to a finite abelian period, the curved dual map $\Pi$ reduces to the finite-abelian Fourier
+transform --- the quantum Fourier transform of Shor's algorithm --- exactly as $\Pi$ reduces to the
+elementary kernel $e^{-iGx}$ on a flat spatial slice \cite{Bases}.  Consequently a quantum computer is a
+machine that can apply $\Pi$ directly.
+\end{conjecture}
+
+\begin{conjecture}[The quantum axis]
+\label{conj:quantum}
+A problem is quantum-breakable iff its off-locus twist is \emph{abelian} --- linearized by $\Pi$
+(Principle~\ref{prin:cartan}, Conjecture~\ref{conj:piqft}) --- and quantum-hard iff the twist is
+\emph{non-abelian}, having no $\Pi$ handle.  Equivalently, the quantum/classical security line is the
+abelian/non-abelian split of the off-locus twist, and Shor's algorithm is the rotation of an
+abelian-off-locus certificate back onto the self-dual locus by $\Pi$.
+\end{conjecture}
+
+\noindent
+The readings (conjectural):
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Factoring, DLP, ECDLP}: the twists (multiplicative monoid; cyclic scalar multiplication)
+are abelian --- each is a hidden \emph{abelian} subgroup / period problem.  By
+Conjecture~\ref{conj:quantum} the quantum $\Pi$ rotates them onto the self-dual locus and reads the
+certificate: this is Shor.  They differ on the classical axis (Table~\ref{tab:classical}) but are
+identical on the quantum axis (all broken).
+\item \textbf{Lattices (SVP, LWE)}: the relevant hidden-subgroup problem is the dihedral (non-abelian)
+one.  By Principle~\ref{prin:cartan} the abelian Cartan rotation $\Pi$ cannot linearize a non-abelian
+twist, so there is no $\Pi$ handle, classical or quantum.  Conjecturally this is why lattice problems are
+post-quantum secure --- the framework reproduces the known abelian/non-abelian hidden-subgroup boundary
+as the abelian/non-abelian split of the self-dual-locus twist.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem & classical search & off-locus twist & quantum \\
+\midrule
+primality & $\poly(b)$ & none & $\poly(b)$ \\
+factoring & $L_N[\tfrac13]$ & abelian (multiplicative) & broken (Shor) \\
+DLP / ECDLP & $L[\tfrac13]$ / $2^{b/2}$ & abelian (period / cyclic) & broken (Shor) \\
+lattices (SVP/LWE) & $2^{\Omega(n)}$ & \textbf{non-abelian} (dihedral) & \textbf{believed hard} \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two axes (Conjectures~\ref{conj:order}, \ref{conj:quantum}).  Classical hardness
+is distance off the self-dual locus; quantum hardness is whether the off-locus twist is abelian (so
+$\Pi$=QFT linearizes it --- Shor) or non-abelian (no $\Pi$ handle --- post-quantum).  Factoring and
+ECDLP differ on the classical axis but agree on the quantum axis; lattices are the first family to move
+on the quantum axis.}
+\label{tab:quantum}
+\end{table}
+
+\begin{remark}[The second axis was forced, not fitted]
+The note began as a one-dimensional conjecture (hardness $=$ off-locus distance).  The lattice case
+\emph{forces} the second axis: a one-axis reading mispredicts the quantum line.  The second axis is not
+added by hand --- it follows from $\Pi$ being a Cartan (abelian) rotation (Principle~\ref{prin:cartan}),
+which can only undo abelian twists.  That this reproduces the actual abelian/non-abelian hidden-subgroup
+boundary of post-quantum cryptography is the strongest consistency check in the note.
+\end{remark}
+
+\section{What would make this a theory: open targets}
+\label{sec:open}
+
+The dictionary is, at present, a set of consistent readings with one worked instance.  Three
+calculations would convert conjecture to derivation.
+
+\begin{opentarget}[The classical exponents]
+\label{ot:exponents}
+Derive the sub-exponential exponent $L[\tfrac13]$ (Euler-product handle: factoring, $\F_p^*$ DLP) and
+the exponential exponent $2^{b/2}$ (no handle: ECDLP) from a \emph{quantitative} off-locus distance in
+the dual rotation.  Present status: the \emph{ordering} (Conjecture~\ref{conj:order}) is matched and the
+correct families are grouped, but the exponents $\tfrac13$ and $\tfrac12$ are not derived from the
+geometry.
+\end{opentarget}
+
+\begin{opentarget}[The $\Pi=$ QFT reduction]
+\label{ot:piqft}
+Prove Conjecture~\ref{conj:piqft}: that the curved dual map $\Pi$, restricted to a finite abelian period,
+reduces to the finite-abelian (quantum) Fourier transform, by the same flat-slice argument that gives the
+$e^{-iGx}$ kernel in \cite{Bases}.  If clean, ``Shor $=$ applying $\Pi$'' ceases to be an analogy and the
+abelian/non-abelian quantum axis (Conjecture~\ref{conj:quantum}) becomes a derived criterion.
+\end{opentarget}
+
+\begin{opentarget}[The conjugacy lower bound]
+\label{ot:bound}
+Promote the conjugacy obstruction (Upstream Result~\ref{ur:conj}) from a morally-stated no-free-lunch
+to an actual lower bound: that a certificate sharp on the compact (verify) basis and off the self-dual
+locus requires a search geodesic of length bounded below by the off-locus distance.  This is the step
+that would bear on a genuine complexity separation; it is not attempted here.
+\end{opentarget}
+
+\begin{opentarget}[Sector embeddings beyond arithmetic]
+\label{ot:embed}
+Exhibit the actual $\CH^2/\CP^2$ sector embedding for a non-arithmetic problem family (e.g.\ lattices),
+the way \cite{Prime} exhibits Gaussian-rational nodes for arithmetic.  At present the lattice ``twist $=$
+non-abelian'' diagnosis rests on the established SVP $\to$ dihedral-HSP reduction and the identification
+of ``non-abelian HSP'' with ``non-Cartan twist,'' which is motivated but not constructed.
+\end{opentarget}
+
+\section{Status}
+
+Established: the compact-dual geometry and the dual map (Part~I), and the arithmetic instance of
+\cite{Prime} (search-on-$\CH^2$, verify-on-$\CP^2$, the self-dual primality collapse).  Conjectured: the
+general complexity dictionary (Part~II), its classical ordering, and the quantum axis.  Consistency
+achieved: the conjecture organizes primality ($\mathrm P$), factoring and finite-field DLP
+($L[\tfrac13]$), ECDLP ($2^{b/2}$), and lattices (post-quantum) along two geometric axes that reproduce
+the deployed cryptographic hardness hierarchy --- including why ECC keys are shorter than RSA keys and
+why lattices resist quantum attack --- from a single discriminator, the distance and character of the
+certificate off the self-dual locus of $\rho\to i\rho$.  Open: the exponents, the $\Pi=$ QFT reduction,
+the conjugacy lower bound, and the non-arithmetic sector embeddings (\S\ref{sec:open}).  This is a
+working paper; the mathematics flagged as Open Target is to be filled in.
+
+\begin{thebibliography}{9}
+\bibitem{DRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{Bases} K. J. Kreder III, \emph{Two Bases and a Projection: The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}, preprint, 2026.
+\bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
+\bibitem{Thermo} K. J. Kreder III, \emph{Exact Thermodynamic Laws on the Forced $\CH^2$ Branch}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

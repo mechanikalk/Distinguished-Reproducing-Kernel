@@ -1,0 +1,716 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Determining Algorithmic Complexity\\
+\large Computational Hardness as Sectoral Geodesic Entropy}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\CHtwo}{\mathbb{C}\mathbb{H}^2}
+\newcommand{\Btwo}{B^2}
+\newcommand{\Bone}{B^1}
+\newcommand{\Sthree}{S^3}
+\newcommand{\Sone}{S^1}
+\newcommand{\RHtwo}{\mathbb{R}\mathbb{H}^2}
+\newcommand{\RHone}{\mathbb{R}\mathbb{H}^1}
+\newcommand{\Zn}{\mathbb{Z}_n}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Atlas}{\mathfrak A}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\NatSupp}{\operatorname{NatSupp}}
+\newcommand{\Ent}{\mathcal E}
+\newcommand{\Cost}{\operatorname{Cost}}
+\newcommand{\Comp}{\mathcal C}
+\newcommand{\Diag}{\mathcal D}
+\newcommand{\Geo}{\Gamma}
+\newcommand{\Bridge}{\operatorname{Bridge}}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Ver}{\operatorname{Ver}}
+\newcommand{\Find}{\operatorname{Find}}
+\newcommand{\SecP}{\mathsf{P}_{\mathrm{sec}}}
+\newcommand{\SecNP}{\mathsf{NP}_{\mathrm{sec}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical algorithmic complexity measures the cost of computation relative to
+a chosen presentation: a Turing machine, circuit family, proof system, oracle
+model, or encoding.  In the DRK/FPL setting this is not the intrinsic
+question.  If mathematics has authority only by admissible realization inside
+the closed \(\CHtwo\) branch, then an algorithm is not merely a formal string
+or sequence of instructions.  It is an admissible transition diagram in the
+realized domain.  This paper proposes that intrinsic algorithmic complexity is
+the minimal admissible geodesic-entropy cost of realizing that transition
+inside the \(\CHtwo\) sector atlas.  The native sector of an algorithm is not
+assigned by name; it is the smallest closure-stable support on which the
+algorithm's input, transition, output, and verification witness close.  This
+recasts computational hardness as a geometric entropy gap between admissible
+forward transitions and their inverse recovery maps.  As a first test case,
+ECDSA is decomposed into finite scalar arithmetic, cyclic orbit action,
+projection, and inverse cyclic-orbit recovery.  Verification lives in a low
+entropy forward sector, while private-key recovery lives in a high entropy
+inverse sector.  The same distinction gives a sectoral formulation of the
+\(P\) versus \(NP\) question: low-cost verification need not imply low-cost
+witness construction unless one proves a bridge from verifier sectors to
+constructor sectors.  The result is a framework in which ordinary runtime
+complexity is a presentation-level shadow of a deeper sectoral entropy cost.
+\end{abstract}
+
+\section{Introduction}
+
+The usual question in complexity theory is: how many resources does an
+algorithm consume in a given computational model?  This question is useful,
+but it is model-relative.  A runtime bound measures a computation after a
+machine model, instruction set, encoding, and admissible operation list have
+already been granted.
+
+The DRK/FPL program changes the order of questions.  A formal expression is
+not authoritative mathematics merely because it can be written.  It has
+mathematical force only when it is admitted into the closed realized domain
+and reproduced by the closure structure governing that domain.  Consequently,
+an algorithm is not intrinsically a string of symbols.  It is a realized
+transition:
+\[
+  a \longrightarrow b
+\]
+between admissible states, together with a closure witness that the transition
+itself is admitted, reproduced, and verified inside the same domain.
+
+This paper develops the corresponding notion of algorithmic complexity.  The
+central claim is:
+\[
+  \boxed{
+  \text{Algorithmic complexity is sectoral geodesic entropy.}
+  }
+\]
+More precisely, the intrinsic complexity of an algorithm is the entropy cost
+of the least admissible transition diagram realizing it inside the \(\CHtwo\)
+sector atlas.  The intrinsic complexity of a problem is the least such cost
+among all admissible algorithms solving it.
+
+This does not reject ordinary complexity theory.  It explains its status.
+Machine time, circuit size, proof length, and oracle query count are
+presentation costs.  They become intrinsic only after one proves that the
+presentation is an admissible sectoral realization of the computation being
+measured.
+
+\section{The \texorpdfstring{\(\CHtwo\)}{CH2} Sector Atlas}
+
+The first step is not to assign sectors to algorithms by fiat.  The first step
+is to map the realized geometry.  We use \(\Atlas_{\CHtwo}\) for the
+incidence atlas of spaces and subspaces generated inside the closed
+\(\CHtwo\) branch.  The basic entries include:
+\[
+\begin{array}{ll}
+  \Btwo \simeq \CHtwo, & \text{the complex two-ball;}\\
+  \Bone \simeq \mathbb{C}\mathbb{H}^1, & \text{complex geodesic disks;}\\
+  \Sthree = \partial \Btwo, & \text{the boundary at infinity;}\\
+  \Sone = \partial \Bone, & \text{chains in the boundary;}\\
+  \RHtwo, & \text{totally real hyperbolic planes;}\\
+  \RHone, & \text{real geodesics;}\\
+  \Zn, & \text{finite residue arithmetic strata;}\\
+  \langle G\rangle, & \text{finite cyclic orbit strata.}
+\end{array}
+\]
+Additional strata may appear as diagonal supports, product supports,
+boundary-residue lines, phase circles, inverse-absorption supports, or
+interface strata between finite and geometric objects.
+
+\begin{definition}[Closure-stable support]
+Let \(X\) be an object, operation, or transition considered inside the closed
+\(\CHtwo\) branch.  A support \(S\in\Atlas_{\CHtwo}\) is closure-stable for
+\(X\) when the data needed to represent \(X\), the transition rules used by
+\(X\), and the output or verification witness produced by \(X\) all remain
+inside \(S\) under exact closure.
+\end{definition}
+
+\begin{definition}[Native support]
+The native support of \(X\), when it exists, is the minimal closure-stable
+support for \(X\):
+\[
+  \NatSupp(X)=S
+\]
+when \(S\) is closure-stable for \(X\) and every closure-stable support
+\(T\) for \(X\) contains \(S\).  If several incomparable minimal supports
+exist, \(X\) has a native support family rather than a single native support.
+\end{definition}
+
+\begin{remark}
+The native support is not a label.  It is a consequence of closure.  One does
+not declare that a logarithm lives in a ``log sector.''  One asks which
+closure-stable support contains exponentiation, inverse absorption, the
+selected base, the target value, and the uniqueness witness for the recovered
+exponent.
+\end{remark}
+
+\section{Algorithms as Transition Diagrams}
+
+\begin{definition}[Admissible computational transition]
+An admissible computational transition is a closed branch-local map
+\[
+  \tau:a\to b
+\]
+from an admissible input state \(a\) to an admissible output state \(b\), with
+a closure witness that \(\tau\) is reproduced by the domain in which it
+claims authority.
+\end{definition}
+
+\begin{definition}[Sectoral algorithm]
+A sectoral algorithm for a problem \(P\) is a finite or admissibly controlled
+diagram
+\[
+  \Diag_A=(V,E,s,\gamma,\iota)
+\]
+where \(V\) is a set of intermediate states, \(E\) is a set of computational
+edges, \(s(e)\in\Atlas_{\CHtwo}\) assigns each edge to a closure-stable
+support, \(\gamma_e\) is an admissible path or transition in \(s(e)\), and
+\(\iota\) records the admissible interface data between incident sectors.
+\end{definition}
+
+The word ``algorithm'' is therefore not identified with source code.  Source
+code is a presentation.  The algorithm itself, in the intrinsic sense used
+here, is the admissible transition diagram realized by that presentation.
+
+\subsection{Equations as Special Cases}
+
+An equation is a special kind of transition problem.  To solve
+\[
+  F(x)=0
+\]
+is to construct an admissible state \(x\) whose evaluation under the closed
+operation \(F\) reaches the zero-defect state.  The equation therefore has the
+transition form
+\[
+  \text{input data}
+  \longrightarrow
+  x
+  \longrightarrow
+  F(x)
+  \longrightarrow
+  0.
+\]
+Nothing in the sectoral theory is limited to equations.  Equations are simply
+the case in which the output condition is a closed equality or zero-defect
+witness.  Arbitrary algorithms may include branching, iteration, composition,
+randomness, work witnesses, proof witnesses, or verification predicates, so
+long as the realized transition diagram remains admissible.
+
+\begin{proposition}[Equations embed into transition diagrams]
+Every closed equation-solving problem has a sectoral transition-diagram
+presentation.  Its sectoral complexity is the entropy cost of constructing an
+admissible solution witness and verifying the closed equation inside the
+native support of that witness.
+\end{proposition}
+
+\begin{proof}
+A closed equation supplies three pieces of data: the admissible input, the
+candidate solution state, and the verification that the equation closes.  The
+solution process is therefore a transition from input data to a candidate
+state, followed by the branch-local evaluation of the equation and the
+zero-defect verification.  These are edges in a sectoral transition diagram.
+The cost is the entropy cost of those edges and their interfaces.
+\end{proof}
+
+\begin{definition}[Sectoral entropy of an edge]
+For a continuous sector \(S\) with induced metric \(g_S\), entropy density
+\(\varepsilon_S\), and admissible path \(\gamma:[0,1]\to S\), define
+\[
+  \Ent_S(\gamma)
+  =
+  \int_0^1
+    \varepsilon_S(\gamma(t))
+    \|\dot\gamma(t)\|_{g_S}\,dt,
+\]
+whenever this integral is admissibly defined.  For a finite sector \(S\), the
+entropy cost is the deterministic finite transition entropy supplied by the
+closed finite orbit or residue structure.  In the uniform cyclic case this
+has the basic scale
+\[
+  \Ent(S)\sim \log |S|.
+\]
+\end{definition}
+
+\begin{definition}[Algorithmic complexity]
+The intrinsic complexity of a sectoral algorithm \(A\) is
+\[
+  \Comp(A)
+  =
+  \Cost(\Diag_A)
+  =
+  \sum_{e\in E(\Diag_A)}
+    \Ent_{s(e)}(\gamma_e)
+  +
+  \sum_{v\in V(\Diag_A)}
+    \Bridge(v),
+\]
+where \(\Bridge(v)\) is the admissible interface entropy at the vertex \(v\).
+\end{definition}
+
+\begin{definition}[Problem complexity]
+The intrinsic complexity of a problem \(P\) is
+\[
+  \Comp(P)
+  =
+  \inf_{A\models P}\Comp(A),
+\]
+where the infimum ranges over admissible sectoral algorithms solving \(P\).
+If no admissible sectoral algorithm realizes \(P\), then \(P\) has no
+intrinsic algorithmic complexity in the realized mathematical domain.
+\end{definition}
+
+\begin{proposition}[Admissibility precedes complexity]
+If a proposed algorithm has no admissible sectoral transition diagram, then
+it has no intrinsic algorithmic complexity.  It may have source-code length,
+formal runtime, or presentation cost, but those quantities do not measure an
+algorithm in the realized domain.
+\end{proposition}
+
+\begin{proof}
+Intrinsic complexity is assigned to realized transitions.  Without an
+admissible sectoral transition diagram, there is no realized transition whose
+entropy cost could be measured.  Presentation costs may still be assigned to
+the formal description, but they are not intrinsic sectoral complexity.
+\end{proof}
+
+\section{Verification and Witness Construction}
+
+The central distinction for complexity is not merely forward versus inverse.
+It is often verification versus witness construction.  A verifier consumes a
+candidate witness and checks it.  A solver must find or construct such a
+witness.
+
+\begin{definition}[Verifier diagram]
+Let \(P\) be a decision or search problem with input space \(X\), witness
+space \(W\), and answer values \(\{\mathrm{accept},\mathrm{reject}\}\).  A
+sectoral verifier for \(P\) is an admissible transition diagram
+\[
+  \Ver_P:(x,w)\longrightarrow
+  \{\mathrm{accept},\mathrm{reject}\}
+\]
+that closes the predicate ``\(w\) is a valid witness for \(x\)'' inside the
+native support of the verification relation.
+\end{definition}
+
+\begin{definition}[Witness-construction diagram]
+A sectoral witness-constructor for \(P\) is an admissible transition diagram
+\[
+  \Find_P:x\longrightarrow w
+\]
+whose output \(w\) is accepted by a sectoral verifier:
+\[
+  \Ver_P(x,w)=\mathrm{accept}.
+\]
+The constructor need not live in the same support as the verifier.
+\end{definition}
+
+\begin{definition}[Verification and construction costs]
+The verification complexity of \(P\) is the least sectoral entropy cost of an
+admissible verifier:
+\[
+  \Comp_{\Ver}(P)
+  =
+  \inf_{\Ver_P}\Comp(\Ver_P).
+\]
+The witness-construction complexity of \(P\) is the least sectoral entropy
+cost of an admissible constructor:
+\[
+  \Comp_{\Find}(P)
+  =
+  \inf_{\Find_P}\Comp(\Find_P).
+\]
+\end{definition}
+
+\begin{proposition}[Verification does not imply construction]
+The existence of a low-cost verifier diagram does not by itself produce a
+low-cost witness-construction diagram.
+\end{proposition}
+
+\begin{proof}
+A verifier diagram has input \((x,w)\) and only checks that the supplied
+witness closes the required predicate.  A constructor diagram has input \(x\)
+alone and must produce such a witness.  These are different transition
+problems with potentially different native supports.  Unless the verifier
+support contains an admissible low-cost route from \(x\) to \(w\), low-cost
+verification gives no low-cost construction.
+\end{proof}
+
+\begin{remark}
+This is the sectoral form of the familiar intuition that checking a witness
+can be easier than finding one.  The new content is geometric: the witness
+may be close to the input in the verifier support once supplied, while the
+path that discovers the witness may cross a high-entropy inverse or search
+support.
+\end{remark}
+
+\section{Sectoral \texorpdfstring{\(P\)}{P} and \texorpdfstring{\(NP\)}{NP}}
+
+Classical \(P\) and \(NP\) are usually defined by polynomial-time machine
+models.  The sectoral theory first defines the corresponding intrinsic
+classes by entropy-bounded admissible diagrams.  The comparison with
+polynomial time is a bridge theorem, not a starting axiom.
+
+\begin{definition}[Low sectoral cost]
+A family of transition diagrams has low sectoral cost when its entropy cost
+is bounded by the admissible scale selected for the family.  In finite
+combinatorial examples this scale may be a polynomial bound in a closed size
+parameter.  In geometric examples it may be a bounded or polynomially growing
+geodesic-entropy functional.
+\end{definition}
+
+\begin{definition}[Sectoral \(P\)]
+A problem family lies in \(\SecP\) when there exists a low-cost admissible
+witness-construction diagram for every admitted input in the family.
+\end{definition}
+
+\begin{definition}[Sectoral \(NP\)]
+A problem family lies in \(\SecNP\) when there exists a low-cost admissible
+verifier diagram for every admitted input and supplied witness, and every
+``yes'' instance has at least one admitted witness accepted by that verifier.
+\end{definition}
+
+\begin{proposition}[Sectoral inclusion]
+\[
+  \SecP\subseteq\SecNP.
+\]
+\end{proposition}
+
+\begin{proof}
+If a low-cost constructor produces a witness \(w\) from input \(x\), then a
+verifier may check the produced witness by following the constructor witness
+and the closed predicate verification.  Thus construction supplies
+verification.  The converse would require a low-cost route from verified
+existence to witness construction, which is not part of the verifier data.
+\end{proof}
+
+\begin{definition}[Sectoral \(P\) versus \(NP\) problem]
+The sectoral \(P\) versus \(NP\) problem asks whether every problem family
+with low-cost admissible verification also has low-cost admissible witness
+construction:
+\[
+  \SecP \stackrel{?}{=} \SecNP.
+\]
+Equivalently, it asks whether every low-entropy verifier sector admits a
+low-entropy witness-construction sector.
+\end{definition}
+
+\begin{remark}
+This is not yet the classical \(P\) versus \(NP\) problem.  It is the
+intrinsic sectoral analogue.  It becomes a statement about classical \(P\)
+and \(NP\) only after one proves that the relevant machine model faithfully
+tracks sectoral entropy for the problem families under discussion.
+\end{remark}
+
+\section{Bridge to Classical Complexity}
+
+The bridge problem is the comparison between presentation-level cost and
+sectoral entropy cost.  A classical algorithm gives a formal transition
+presentation.  A sectoral algorithm gives the admissible realized transition.
+The two are not automatically identical.
+
+\begin{definition}[Faithful presentation model]
+A classical computational model \(M\) is faithful for a family of sectoral
+problems when, for every admitted instance family in scope, polynomial cost in
+\(M\) is equivalent to low sectoral entropy cost of the corresponding
+admissible transition diagram.
+\end{definition}
+
+\begin{definition}[The complexity bridge problem]
+The complexity bridge problem asks for which computational models, encodings,
+and problem families the equivalence
+\[
+  \text{polynomial presentation cost}
+  \quad\Longleftrightarrow\quad
+  \text{low sectoral entropy cost}
+\]
+holds.
+\end{definition}
+
+\begin{proposition}[Classical \(P\) versus \(NP\) as a shadow problem]
+For any faithful presentation model, a separation
+\[
+  \SecP\ne\SecNP
+\]
+on the corresponding admitted problem family induces the classical
+presentation-level separation \(P\ne NP\) for that family.  Conversely, a
+sectoral equality \(\SecP=\SecNP\) under a faithful model would identify the
+geometric mechanism behind \(P=NP\) in that model.
+\end{proposition}
+
+\begin{proof}
+Faithfulness identifies low sectoral entropy cost with polynomial
+presentation cost.  Under that identification, low-cost constructors are
+polynomial-time solvers and low-cost verifiers are polynomial-time verifiers.
+Thus a sectoral separation transfers to the corresponding classical
+presentation-level separation, and a sectoral equality transfers to the
+corresponding equality.
+\end{proof}
+
+\begin{remark}[The foothold]
+The gain is not an immediate proof of \(P\ne NP\).  The gain is a new target:
+show that some admissible verifier sectors have necessarily high-entropy
+witness-construction supports.  In that form, the obstruction is geometric
+rather than syntactic.
+\end{remark}
+
+\section{Forward and Inverse Sectors}
+
+Many computational hardness phenomena arise because a forward transition and
+its inverse recovery problem do not live in equivalent supports.  A forward
+map
+\[
+  x\mapsto f(x)
+\]
+may be closed in a low entropy sector, while the inverse problem
+\[
+  f(x)\mapsto x
+\]
+requires a larger or higher entropy inverse-absorption support.
+
+\begin{definition}[Entropy gap]
+Let \(f:X\to Y\) be an admissible forward transition and let \(f^{-1}\) denote
+the corresponding recovery problem on its image, when that recovery problem
+is meaningful.  The entropy gap of \(f\) is the difference, or more generally
+the ordered comparison, between the minimal sectoral cost of the forward
+transition and the minimal sectoral cost of inverse recovery:
+\[
+  \Delta_{\Ent}(f)
+  =
+  \Comp(f^{-1})-\Comp(f),
+\]
+whenever subtraction is admissibly defined.  Without subtraction, the gap is
+the relation
+\[
+  \Comp(f)\ll \Comp(f^{-1}).
+\]
+\end{definition}
+
+\begin{proposition}[One-way behavior as sectoral asymmetry]
+A transition is one-way in the sectoral sense when the forward map has a
+low-cost admissible diagram while every admissible inverse-recovery diagram
+has high entropy cost.
+\end{proposition}
+
+\begin{proof}
+The statement is definitional at this level.  The forward transition and the
+inverse transition are different closure problems.  If their minimal
+closure-stable supports have different entropy costs, then the computational
+asymmetry is geometric rather than syntactic.
+\end{proof}
+
+\section{Example: ECDSA}
+
+ECDSA is a useful first test because it separates forward verification from
+inverse scalar recovery very cleanly.  Fix a finite field \(\mathbb F_p\), an
+elliptic curve \(E/\mathbb F_p\), a base point \(G\) of prime order \(n\), a
+private scalar \(d\in\Zn\), and public key
+\[
+  Q=dG.
+\]
+For a message representative \(e\in\Zn\), signing chooses an ephemeral nonce
+\(k\in\Zn\), forms
+\[
+  R=kG,\qquad r=x(R)\bmod n,
+\]
+and computes
+\[
+  s=k^{-1}(e+rd)\bmod n.
+\]
+Verification computes
+\[
+  w=s^{-1},\qquad u_1=ew,\qquad u_2=rw,
+\]
+then accepts when
+\[
+  X=u_1G+u_2Q
+  \quad\text{satisfies}\quad
+  x(X)\bmod n=r.
+\]
+
+\subsection{Sectoral Decomposition}
+
+The ECDSA verification diagram uses four supports:
+\[
+\begin{array}{lll}
+\Zn, & \text{finite scalar arithmetic,} &
+  e,k,d,r,s,w,u_1,u_2;\\[2mm]
+\langle G\rangle, & \text{cyclic orbit under scalar action,} &
+  k\mapsto kG,\ d\mapsto dG;\\[2mm]
+E(\mathbb F_p), & \text{finite elliptic-curve state space,} &
+  R,Q,X;\\[2mm]
+\pi_x:E(\mathbb F_p)\to\Zn, & \text{projection/interface support,} &
+  R\mapsto x(R)\bmod n.
+\end{array}
+\]
+Thus the verification support is schematically
+\[
+  \Zn
+  \xrightarrow{\text{scalar action}}
+  \langle G\rangle\subseteq E(\mathbb F_p)
+  \xrightarrow{x\text{-projection}}
+  \Zn.
+\]
+
+\begin{proposition}[ECDSA verification is forward-sectoral]
+ECDSA verification is realized by finite scalar arithmetic, forward cyclic
+orbit action, and coordinate projection.  Its native support is contained in
+the finite forward sector
+\[
+  \Zn \ltimes \langle G\rangle
+\]
+together with the \(x\)-projection interface.
+\end{proposition}
+
+\begin{proof}
+The verifier never recovers \(d\) from \(Q\).  It only uses closed arithmetic
+in \(\Zn\), forward scalar multiplication by \(G\), forward scalar
+multiplication by \(Q\), elliptic-curve addition, and the coordinate
+projection \(x(\cdot)\bmod n\).  These operations remain inside the finite
+scalar-orbit and projection supports listed above.
+\end{proof}
+
+\subsection{Private-Key Recovery}
+
+Breaking the private key asks for the inverse transition
+\[
+  Q=dG \longmapsto d.
+\]
+This is not the verification transition run backward as a free formal move.
+It is a different closure problem: recover the scalar coordinate of a finite
+cyclic orbit point.
+
+\begin{definition}[Inverse cyclic-orbit recovery sector]
+The inverse cyclic-orbit recovery sector for \((\langle G\rangle,\Zn)\) is
+the minimal closure-stable support on which the map
+\[
+  Q=dG \longmapsto d
+\]
+is admissibly realized.
+\end{definition}
+
+\begin{proposition}[ECDSA hardness lives in inverse recovery]
+The hardness of ECDSA private-key recovery is the sectoral entropy cost of
+the inverse cyclic-orbit recovery sector, not the cost of ordinary
+verification.
+\end{proposition}
+
+\begin{proof}
+Verification uses the forward action \(d\mapsto dG\) only through the public
+point \(Q\).  Private-key recovery demands the inverse scalar coordinate.
+Since the inverse transition is not supplied by the forward verification
+diagram, its complexity is measured by the least admissible diagram realizing
+that inverse recovery.  Therefore the hardness is located in the inverse
+cyclic-orbit support.
+\end{proof}
+
+\begin{remark}[Why this is not just ``logs are hard'']
+The word logarithm is not the source of hardness.  The hard object is the
+inverse closure witness.  Finite logarithm is hard when the minimal
+closure-stable support for inverse scalar recovery carries high geodesic or
+finite orbit entropy.
+\end{remark}
+
+\section{Consequences}
+
+\subsection{Machine Models}
+
+Machine models remain useful as presentations.  A Turing machine or circuit
+family can be viewed as a proposed sectoral diagram.  Its ordinary runtime or
+gate count becomes intrinsic only after the diagram is admitted into the
+realized atlas and shown to preserve the required closure witnesses.
+
+\subsection{Oracles}
+
+An oracle lowers presentation cost by adding an answer channel.  In sectoral
+terms, this is admissible only if the oracle channel has its own closure
+support.  Otherwise the oracle is a domain import: it changes the problem
+rather than solving it inside the original realized domain.
+
+\subsection{Quantum Speedups}
+
+A quantum speedup should be read as a change of admissible sectoral diagram.
+It may use a different support, a different interface rule, or a different
+geodesic route through the atlas.  The question is not whether the formal
+algorithm has fewer steps in isolation, but whether the new transition diagram
+has lower sectoral entropy while remaining admissible.
+
+\subsection{Proof of Work}
+
+Proof of work is naturally sectoral.  A valid proof-of-work transcript is a
+witness that entropy has actually been spent in an admissible transition
+sector.  In this sense proof of work is not merely a convention for network
+security.  It is a practical example of complexity as witnessed sectoral
+entropy expenditure.
+
+\section{Conclusion}
+
+Algorithmic complexity is usually measured from outside the realized
+mathematical object: choose a syntax, choose a machine, count resources.
+DRK/FPL suggests a different order.  First determine whether the computation
+exists as an admissible transition in the closed domain.  Then locate the
+smallest closure-stable support that realizes it.  Then measure the entropy
+cost of the admissible path or diagram through that support.
+
+The resulting principle is:
+\[
+  \boxed{
+  \Comp(P)
+  =
+  \inf_{A\models P}
+  \left(
+    \sum_{e\in E(\Diag_A)}\Ent_{s(e)}(\gamma_e)
+    +
+    \sum_{v\in V(\Diag_A)}\Bridge(v)
+  \right).
+  }
+\]
+This is not a replacement for ordinary complexity theory at the level where
+ordinary complexity theory works.  It is a deeper interpretation of what
+those costs are measuring.  Runtime, proof length, circuit size, search
+depth, and finite logarithm hardness are shadows of sectoral transition
+costs.  The intrinsic object is the admissible geodesic-entropy cost of
+realizing the computation inside the \(\CHtwo\) atlas.
+
+This also reframes the \(P\) versus \(NP\) problem.  The sectoral question is
+whether low-entropy verification always lifts to low-entropy witness
+construction.  The classical question is recovered only through a faithful
+presentation bridge identifying polynomial machine cost with low sectoral
+entropy.  Thus the immediate foothold is geometric: look for verifier sectors
+whose witness-construction supports necessarily carry higher entropy.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederDRK}
+K. J. Kreder III.
+\newblock \emph{Distinguished Reproducing Kernels: Exact Closure and
+Kernel-Generated Geometry}.
+\newblock Manuscript, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III.
+\newblock \emph{No Free Parameters: The Fixed Point Law}.
+\newblock Manuscript, 2026.
+
+\bibitem{KrederLogicality}
+K. J. Kreder III.
+\newblock \emph{Logicality and Incompleteness}.
+\newblock Manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

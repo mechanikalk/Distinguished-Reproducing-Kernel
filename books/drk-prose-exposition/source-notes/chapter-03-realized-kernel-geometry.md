@@ -10,7 +10,7 @@ Primary:
 Downstream vocabulary check:
 
 - `papers/quantum-foundations/pdf/Quantum_Foundations-6.pdf`
-- `papers/generalized-forces/pdf/Generalized_Forces_from_Exact_Closure.pdf`
+- `papers/generalized-forces/pdf/sectoral_response_calculus_for_exact_closure.pdf`
 - `papers/effective-field-representations/pdf/Effective_Field_Representations-2.pdf`
 
 The system `pdftotext` utility is not installed, but the bundled Python runtime has `pypdf`.

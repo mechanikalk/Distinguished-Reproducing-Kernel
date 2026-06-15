@@ -118,42 +118,12 @@ abbrev ComplexIntrinsicRadialForm (P : ReproductionProblem) :=
     (fun {n} (F : ComplexContrastBallKernelForm n)
       (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
 
-namespace ComplexIntrinsicRadialForm
-
-variable {P : ReproductionProblem} (F : ComplexIntrinsicRadialForm P)
-
-/-- Evaluate the abstract kernel through the selected complex contrast
-profile. -/
-theorem kernel_eq_profile (z w : P.Point) :
-    P.Kernel z w =
-      F.ballForm.profile (F.ballForm.coordinate (F.identify z) (F.identify w)) := by
-  rw [F.kernel_eq_ball]
-  exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify w)
-    (F.ballForm.relation_all _ _)
-
-end ComplexIntrinsicRadialForm
-
 /-- A diagonal intrinsic-radius realization of an abstract reproduction problem
 on a Euclidean complex ball. -/
 abbrev DiagonalIntrinsicRadialForm (P : ReproductionProblem) :=
   BallKernelRealization P DiagonalRadialBallKernelForm
     (fun {n} (F : DiagonalRadialBallKernelForm n)
       (z w : ComplexEuclideanOpenUnitBall n) => F.kernel z w)
-
-namespace DiagonalIntrinsicRadialForm
-
-variable {P : ReproductionProblem} (F : DiagonalIntrinsicRadialForm P)
-
-/-- On the diagonal, the abstract kernel is the selected intrinsic-radius
-profile. -/
-theorem kernel_diag_eq_profile (z : P.Point) :
-    P.Kernel z z =
-      F.ballForm.profile (F.ballForm.coordinate (F.identify z) (F.identify z)) := by
-  rw [F.kernel_eq_ball]
-  exact F.ballForm.kernel_eq_profile (F.identify z) (F.identify z)
-    (F.ballForm.diagonal_relation _)
-
-end DiagonalIntrinsicRadialForm
 
 /-- Closed-form Euclidean Bergman power-law data supplies the off-diagonal
 complex Hermitian-contrast form used by Section 6. -/

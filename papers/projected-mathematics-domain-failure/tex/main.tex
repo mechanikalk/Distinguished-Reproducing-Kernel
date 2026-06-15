@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Projected Mathematics and Domain Failure\\
+\large Why Euclidean Space Is a Display Language, Not an Operating Domain}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\CHtwo}{\mathbb{C}\mathbb{H}^2}
+\newcommand{\Rthree}{\mathbb{R}^3}
+\newcommand{\Rtwo}{\mathbb{R}^2}
+\newcommand{\Rone}{\mathbb{R}}
+\newcommand{\Btwo}{B^2}
+\newcommand{\Bone}{B^1}
+\newcommand{\Sthree}{S^3}
+\newcommand{\Sone}{S^1}
+\newcommand{\TK}{T_K}
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Render}{\operatorname{Render}}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\Tail}{\mathcal R}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Fixed Point Law identifies exact closure on \(\CHtwo\) as the source of
+object-level mathematical authority.  This paper draws a hard consequence:
+proper projection spaces such as \(\Rthree\) are not independent mathematical
+domains.  They are display languages for results already produced inside the
+closed domain.  One cannot operate in \(\Rthree\) and then ask whether the
+operation has authority; the operation must be performed in \(\CHtwo\), and
+only the resulting observable may be rendered in an \(\Rthree\)-readable
+form.  Gabriel's horn exposes the difference.  The classical Euclidean
+presentation computes finite cutoff quantities, finite volume, and infinite
+surface area, but these are operations performed in the display language.
+The DRK question is instead which \(\CHtwo\)-admissible object and observable
+project to the horn-like rendering.  Bare Euclidean surface area is not
+automatically such an observable.  Thus the paradox is not a feature of
+closed mathematics; it is a symptom of operating inside a non-closed
+projection space.  The resulting rule is simple: no mathematics has
+object-level authority outside \(\CHtwo\); external spaces may only render
+\(\CHtwo\)-internal results.
+\end{abstract}
+
+\section{The Operating-Domain Rule}
+
+The logicality principle says that a formal system has authority only when
+its domain and rules are co-determined by the same closure datum.  The FPL
+specialization identifies the realized closed branch as \(\CHtwo\).  The
+consequence is not merely that \(\CHtwo\) is one useful geometry among many.
+The consequence is that \(\CHtwo\) is the operating domain in which
+mathematics has object-level authority.
+
+The hard rule is:
+\[
+  \boxed{
+  \text{No mathematics has object-level authority outside \(\CHtwo\).}
+  }
+\]
+This should not be softened into the claim that Euclidean spaces, finite
+sets, groups, graphs, or manifolds are useless.  They are often useful,
+readable, and locally accurate.  The point is stricter: they cannot authorize
+their own operations.  They can only serve as displays, projections, charts,
+interfaces, or supports for \(\CHtwo\)-internal mathematics.
+
+\begin{definition}[Operating domain]
+An operating domain is a domain in which states, operations, boundary
+transitions, and produced outputs are admitted and reproduced by the same
+closure structure.  In the DRK/FPL branch, the operating domain is the closed
+\(\CHtwo\) branch.
+\end{definition}
+
+\begin{definition}[Projection language]
+A projection language is a representation space used to display an
+observable, computation, or geometric object produced in the operating
+domain.  A projection language carries notation and readable coordinates, but
+it does not carry independent operational authority.
+\end{definition}
+
+\begin{proposition}[Projection spaces do not authorize operations]
+Let \(P\) be a projection language for \(\CHtwo\)-internal objects.  A
+calculation performed purely in \(P\) has no object-level mathematical
+authority unless it is a rendering of an operation already performed in
+\(\CHtwo\).
+\end{proposition}
+
+\begin{proof}
+By definition, object-level authority requires admission and reproduction by
+the operating domain.  A projection language does not supply its own closure
+datum.  Therefore operations performed inside the projection language are
+formal manipulations until they are identified as renderings of
+\(\CHtwo\)-internal operations.
+\end{proof}
+
+\begin{remark}
+This is stronger than saying that a projection needs a certificate produced
+inside the projection language.  No such certificate can be produced by the
+projection language itself.  The direction of authority is one-way:
+\[
+  \CHtwo\text{ operation}
+  \longrightarrow
+  \text{projection rendering}.
+\]
+One never certifies \(\CHtwo\) from \(\Rthree\).
+\end{remark}
+
+\section{Why \texorpdfstring{\(\Rthree\)}{R3} Is Not a Domain}
+
+Euclidean space is the most tempting projection language because it is the
+language in which ordinary spatial intuition is trained.  It is locally
+effective, visually stable, and often computationally convenient.  But none
+of these properties makes \(\Rthree\) a closed operating domain.
+
+The functional distinction is:
+\[
+\begin{array}{rcl}
+\CHtwo &:& \text{operate, close, admit, reproduce;}\\
+\Rthree &:& \text{render, visualize, approximate, compute heuristically.}
+\end{array}
+\]
+Thus the Euclidean workflow is backwards when it begins by defining an
+object in \(\Rthree\), operating on that object in \(\Rthree\), and then
+asking whether the result is true.  The DRK workflow is:
+\[
+\begin{array}{c}
+\text{define the \(\CHtwo\)-admissible object,}\\
+\text{perform the \(\CHtwo\)-admissible operation,}\\
+\text{render the resulting observable in \(\Rthree\), if useful.}
+\end{array}
+\]
+
+\begin{proposition}[\(\Rthree\) has no self-validity radius]
+There is no purely Euclidean rule that determines the interval on which
+\(\Rthree\) is logically valid as a projection of \(\CHtwo\).  Its usefulness
+is a property of the \(\CHtwo\)-to-\(\Rthree\) rendering, not a property
+certified internally by \(\Rthree\).
+\end{proposition}
+
+\begin{proof}
+If \(\Rthree\) could determine its own logical validity radius, it would be
+authorizing the domain of its own operations.  That is precisely what a
+projection language cannot do.  The agreement or disagreement between a
+Euclidean rendering and the closed \(\CHtwo\) observable is determined by the
+operating domain, not by the rendered space alone.
+\end{proof}
+
+\section{Gabriel's Horn as Projection Failure}
+
+Gabriel's horn is usually presented as a subset of \(\Rthree\):
+\[
+  H=\{(r,\theta,z):z\ge1,\ 0\le r\le z^{-1}\}.
+\]
+For finite cutoff \(T\), write
+\[
+  H_T=\{(r,\theta,z):1\le z\le T,\ 0\le r\le z^{-1}\}.
+\]
+The Euclidean volume and surface-area expressions are
+\[
+  V(T)=\int_1^T \pi z^{-2}\,dz
+      =\pi(1-T^{-1}),
+\]
+and
+\[
+  A(T)
+  =
+  2\pi\int_1^T
+    z^{-1}\sqrt{1+z^{-4}}\,dz.
+\]
+The volume has a finite Euclidean improper limit:
+\[
+  V(T)\to\pi.
+\]
+The surface area diverges:
+\[
+  A(T)\sim2\pi\log T.
+\]
+
+The classical presentation treats this as a paradox of a Euclidean object:
+finite volume but infinite surface area.  The projection-domain view changes
+the diagnosis.  These are not automatically operations on a closed object.
+They are operations performed in a projection language.  The actual question
+is:
+\[
+  \text{Which \(\CHtwo\)-admissible object and observable render as this
+  horn-like picture?}
+\]
+If no \(\CHtwo\)-admissible observable renders as bare Euclidean surface
+area, then the divergent surface-area calculation is not a failed theorem of
+closed mathematics.  It is a display artifact produced by operating in the
+display space.
+
+\begin{definition}[Tail residue of a rendered observable]
+For a rendered exhaustion \(D_T\) and a rendered observable \(Q\), define the
+scale-tail residue
+\[
+  \Tail_Q(T;\lambda)
+  =
+  Q(D_{\lambda T})-Q(D_T),
+  \qquad \lambda>1.
+\]
+This residue is not an authority test inside the projection language.  It is
+a diagnostic showing when the rendered observable continues to create
+non-negligible content across scale shells.
+\end{definition}
+
+For Gabriel's horn volume,
+\[
+  \Tail_V(T;\lambda)
+  =
+  \pi\left(T^{-1}-(\lambda T)^{-1}\right)
+  \to0.
+\]
+For bare Euclidean surface area,
+\[
+  \Tail_A(T;\lambda)
+  \sim
+  2\pi\log\lambda,
+\]
+which does not vanish.  Every multiplicative scale shell continues to add
+finite surface content.  This explains why the Euclidean surface calculation
+does not behave like a closed boundary observable.
+
+\begin{proposition}[Gabriel's horn detects projection misuse]
+The Euclidean surface-area divergence of Gabriel's horn is not evidence that
+closed mathematics contains a paradoxical object.  It is evidence that bare
+Euclidean surface area is being used as an operating observable in a
+projection language.
+\end{proposition}
+
+\begin{proof}
+The surface-area computation is performed using Euclidean surface measure on
+the rendered horn.  Since \(\Rthree\) is not an operating domain, this
+calculation has no independent authority over the closed object.  Its
+non-vanishing scale-tail residue shows that the rendered surface observable
+continues to produce boundary content at every scale.  Therefore it should be
+read as a projection-language artifact unless it is obtained as the rendering
+of a \(\CHtwo\)-internal boundary observable.
+\end{proof}
+
+\section{Finite Cutoffs Do Not Rescue the Domain}
+
+It is tempting to say that finite cutoffs are valid in \(\Rthree\), while
+only the infinite limit fails.  This is still too generous.  A finite cutoff
+may be a useful rendered approximation, but it is not thereby an
+\(\Rthree\)-authorized mathematical object.  The cutoff \(T=5\), for example,
+is readable and computationally harmless:
+\[
+  V(5)=\frac{4\pi}{5}.
+\]
+But its authority still does not arise from \(\Rthree\).  It arises only if
+the finite rendered object is the display of a \(\CHtwo\)-internal object or
+observable.
+
+Thus the correct statement is not:
+\[
+  \text{\(\Rthree\) is valid for finite \(T\) and invalid at infinity.}
+\]
+The correct statement is:
+\[
+  \text{\(\Rthree\) is never an operating domain; finite \(T\) may be a
+  useful rendering.}
+\]
+
+\begin{remark}[No hard Euclidean boundary]
+There need not be a sharp Euclidean point at which a projection turns from
+logical to metalogical.  The projection language is metalogical as an
+operating domain from the beginning.  Its usefulness may degrade gradually,
+or fail only for certain observables, but the source of authority never moves
+from \(\CHtwo\) into \(\Rthree\).
+\end{remark}
+
+\section{Proper Subspaces as Supports, Not Domains}
+
+The same principle applies to other familiar spaces.  Proper subspaces or
+quotients may appear inside \(\CHtwo\), but they do not become independent
+domains merely because they can be named.
+
+\[
+\begin{array}{c|c}
+\text{Object} & \text{DRK role}\\
+\hline
+\Bone\simeq\mathbb C\mathbb H^1
+  & \text{complex geodesic support}\\
+\Sthree=\partial\Btwo
+  & \text{boundary/contact rendering}\\
+\Sone
+  & \text{chain or phase rendering}\\
+\Rone,\Rtwo,\Rthree
+  & \text{projection languages or local charts}\\
+\mathbb Z_n
+  & \text{finite residue rendering when produced}\\
+\langle G\rangle
+  & \text{finite cyclic-orbit support when produced}
+\end{array}
+\]
+
+None of these is automatically a standalone domain.  They can participate in
+mathematics only as \(\CHtwo\)-internal supports or renderings.
+
+\begin{proposition}[No proper subspace self-authorizes]
+No proper projection, support, boundary stratum, quotient, or chart has
+object-level mathematical authority merely by being definable.  Its
+mathematical role is derivative of the \(\CHtwo\)-internal operation that
+produces or renders it.
+\end{proposition}
+
+\begin{proof}
+Definability is syntactic.  Object-level authority requires admission and
+reproduction by the operating domain.  A proper support or projection does
+not supply an independent closure datum without becoming a second operating
+domain.  Therefore its authority is derivative, not intrinsic.
+\end{proof}
+
+\section{Consequences for Mathematical Practice}
+
+The projected-domain view changes the order of legitimate mathematical
+practice.
+
+\[
+\begin{array}{ll}
+\text{Forbidden as authority:}
+  & \text{operate in \(\Rthree\), then declare the result mathematical;}\\[1mm]
+\text{Allowed as rendering:}
+  & \text{operate in \(\CHtwo\), then display the result in \(\Rthree\).}
+\end{array}
+\]
+
+This does not erase classical mathematics.  It reclassifies it.  Much of
+classical mathematics becomes a library of projection languages, local
+charts, finite renderings, symbolic shadows, and useful approximations.  Its
+object-level authority depends on whether it is the rendering of
+\(\CHtwo\)-internal closure.
+
+The practical question therefore changes from
+\[
+  \text{Can this be calculated in \(\Rthree\)?}
+\]
+to
+\[
+  \text{What \(\CHtwo\)-internal observable is this calculation rendering?}
+\]
+If no such observable is supplied, the calculation may still be useful as
+syntax, intuition, or engineering approximation.  But it is not mathematics
+with object-level authority.
+
+\section{Conclusion}
+
+Gabriel's horn is not merely a curiosity about volume and area.  It is a
+diagnostic for projection-domain failure.  The horn shows what happens when a
+readable Euclidean display is mistaken for an operating domain: one obtains
+formal results whose authority outruns the closure structure that could make
+them mathematical.
+
+The corrected rule is austere:
+\[
+  \boxed{
+  \text{\(\Rthree\) can render results; it cannot authorize operations.}
+  }
+\]
+More generally,
+\[
+  \boxed{
+  \text{all object-level mathematics is \(\CHtwo\)-internal.}
+  }
+\]
+Projection spaces, finite quotients, charts, boundaries, and subspaces remain
+valuable.  They are how closed mathematics becomes readable.  But they are
+not where logic acts.  Logic acts in the closed domain; projection languages
+display its shadows.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederDRK}
+K. J. Kreder III.
+\newblock \emph{Distinguished Reproducing Kernels: Exact Closure and
+Kernel-Generated Geometry}.
+\newblock Manuscript, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III.
+\newblock \emph{No Free Parameters: The Fixed Point Law}.
+\newblock Manuscript, 2026.
+
+\bibitem{KrederLogicality}
+K. J. Kreder III.
+\newblock \emph{Logicality: The Boundary Between Formal Syntax and Logical
+Authority}.
+\newblock Manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

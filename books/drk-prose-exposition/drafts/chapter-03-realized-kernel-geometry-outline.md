@@ -38,7 +38,7 @@ Primary:
 Near downstream sources to review before drafting:
 
 - `papers/quantum-foundations/pdf/Quantum_Foundations-6.pdf`
-- `papers/generalized-forces/pdf/Generalized_Forces_from_Exact_Closure.pdf`
+- `papers/generalized-forces/pdf/sectoral_response_calculus_for_exact_closure.pdf`
 - `papers/effective-field-representations/pdf/Effective_Field_Representations-2.pdf`
 
 Use the downstream sources for vocabulary only at this stage. The chapter should not yet prove

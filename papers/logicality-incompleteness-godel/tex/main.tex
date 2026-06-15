@@ -1,0 +1,1492 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Putting G\"odel's Boogeyman to Bed\\
+\large Logicality Incompleteness, Physical Admissibility, and Exact Closure}
+\author{Karl J. Kreder III}
+\date{May 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\SigmaClosed}{\Sigma'}
+\newcommand{\LambdaClosed}{\Lambda'}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Adm}{\operatorname{Adm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For nearly a century, G\"odel's incompleteness theorems have been invoked as
+a metaphysical veto on the possibility of a complete physical theory.  This
+manuscript shows that the transfer rests on a category error: the conflation
+of formal syntactic production with logical authority and physical reality.
+We introduce the Principle of Logicality: a closure system over a reproduced
+logical basis functions as logic only if the whole candidate logical state is
+admissible over that basis and closure reproduces admissibility under its own
+rules.  A paradox is therefore not a triumph of
+logic but an indictment of failed logicality.  We prove a G\"odel Non-Transfer
+Theorem: a G\"odel argument has logical authority over a target domain only if
+its witness-state is admissible in that domain and the target rules reproduce its
+logical status.  We also identify the nondegenerate logical mirror of the
+Distinguished Reproducing Kernel (DRK):
+a logical closure transform
+\(T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)\), with
+\(B\subsetneq\Lambda\) and \(B\subsetneq\LambdaClosed\),
+is generative only when closure reproduces the logical basis \(B\) while
+producing a state \(\LambdaClosed\) not exhausted by that basis.  Under physical interpretation, the Logicality--Reality
+Equivalence Theorem identifies logical reproduction with preservation of
+physical admissibility.  In the DRK form, this appears as exact closure:
+\(T_K(\Sigma)=(K,\SigmaClosed)\) is
+asserted only for states with stable, presentation-independent closure values.
+The domains of logic and physics are therefore insulated from formal paradox
+not by arbitrary restriction, but because existence itself is realized
+admissible reproduction.
+\end{abstract}
+
+\section{Introduction}
+
+G\"odel's incompleteness theorems are precise metatheorems about formal
+arithmetic.  They are not universal limits on logic or physics.  The
+philosophical overreach begins when a theorem about formal derivability is
+treated as a veto on reality itself: because physics uses mathematics,
+physics must be incomplete in the same sense.
+
+This manuscript reverses that usual order of thought.  We first ask what it
+means for a formal system to count as logic for a domain at all.  Syntactic
+production is not logical authority.  A system whose authority stems from
+logic must preserve the domain in which its outputs possess logical value:
+\[
+  \boxed{\hbox{Logic must produce logic to be logical.}}
+\]
+
+Only after this general point is established do we return to physics and DRK.
+The lesson is that physical completeness is not formal syntactic completeness.
+Physics does not need to realize every string, counterfactual, or
+self-referential construction that can be written in a formal language.  It
+needs exact closure on the states and transitions that are admissible for the
+physical law.
+
+The same point has a uniqueness form.  Once a logical closure datum fixes a
+reproduced logical basis, a generated whole-state admission proof, and a closure
+transform, the admissibility status of a candidate logical state is no longer
+adjustable by rhetoric.  If closure reproduces admissibility, the state has
+logical authority for that basis.  If it fails to reproduce admissibility, the
+result is not a second admissible logical state; it is a failure of logicality unless
+one changes the basis, the admission proof, or the closure transform.
+
+The same point also has a nondegeneracy form.  In physics, exact closure must
+preserve the maintained kernel without reducing the closed state to the kernel
+itself.  Logic has the same structure: a logical closure must reproduce its
+logical basis \(B\), while producing an admissible state beyond that basis.
+
+\section{The Logicality Principle}
+
+\begin{definition}[Logical closure datum]
+A logical closure datum for a reproduced logical basis \(B\) begins with the
+pair-valued closure form
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+More precisely, the datum consists of the objects appearing in the displayed
+law: a candidate logical state \(\Lambda\), a reproduced logical basis \(B\), a
+closure transform \(T^{\mathrm{log}}_B\), and a produced logical state
+\(\LambdaClosed\).  There is no pointwise admission relation hidden underneath
+the displayed law.  The candidate logical state \(\Lambda\) is tested as a whole,
+and neither the candidate state nor the produced state is exhausted by the
+reproduced basis.
+\end{definition}
+
+\begin{theorem}[Generated Admissibility Theorem]
+Any candidate state on which a logical closure datum for \(B\) is asserted is
+admitted over that basis by proof from the datum itself:
+\[
+  B\subsetneq\Lambda,
+  \qquad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B).
+\]
+Admissibility is therefore not a separate predicate added after closure.  It
+is the proved status of a whole candidate state that has survived the
+primitive closure form.
+\end{theorem}
+
+\begin{proof}
+The datum contains the strict inclusion \(B\subsetneq\Lambda\), so the input
+state already carries the reproduced basis.  It also contains the asserted
+value \(T^{\mathrm{log}}_B(\Lambda)\), so the input has survived the test
+required for the closure transform over \(B\) to be formed.  Those inputs are
+exactly the generated arena \(\Dom(T^{\mathrm{log}}_B)\).
+\end{proof}
+
+\begin{theorem}[Basis Reproduction Theorem]
+A logical closure datum reproduces the logical basis \(B\): the first
+component of the output of \(T^{\mathrm{log}}_B\) is exactly \(B\).  It is
+nondegenerate because the produced logical state is not exhausted by \(B\):
+\[
+  B\subsetneq\LambdaClosed.
+\]
+\end{theorem}
+
+\begin{proof}
+Both statements are fields of the displayed datum.  The equation
+\(T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)\) gives the first output
+component, and the strict containment \(B\subsetneq\LambdaClosed\) gives the
+nondegenerate produced-state content.
+\end{proof}
+
+\begin{theorem}[Reproduction Theorem]
+If a closure transform claims logical authority over the reproduced basis
+\(B\), then every state admitted over \(B\) must close by a primitive logical
+datum to a produced state that is again admitted over \(B\):
+\[
+  B\subsetneq\Lambda,\quad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B)
+  \quad\Longrightarrow\quad
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  B\subsetneq\LambdaClosed,\quad
+  \LambdaClosed\in\Dom(T^{\mathrm{log}}_B).
+\]
+Thus reproduction is not notation.  It is the proved requirement that logic
+produce another logical state under the same reproduced basis.
+\end{theorem}
+
+\begin{proof}
+The Generated Admissibility Theorem gives the input side of logical authority:
+an input state over \(B\) must carry \(B\) properly and lie in the generated
+arena of \(T^{\mathrm{log}}_B\).  The Basis Reproduction Theorem gives the
+first output component \(B\), and the primitive closure form gives
+\(B\subsetneq\LambdaClosed\).  If the produced state is not again admitted
+over \(B\), then the transform has not produced logic from logic; it has
+produced a formal output outside the same logical authority.  Therefore any
+closure transform that claims logical authority over \(B\) must carry admitted
+states to admitted produced states over \(B\).
+\end{proof}
+
+\begin{proposition}[Ordinary consequence is below logical closure]
+The ordinary expression \(\operatorname{Cl}_L(A)\) is not the logical closure
+datum.  Ordinary consequence notation records only a formal consequence
+operation.  It does not supply the pair-valued closure datum
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed,
+\]
+nor does it supply a whole-state admission proof generated by the primitive
+datum, or the requirement that the produced state remain admitted over the
+reproduced basis.
+\end{proposition}
+
+\begin{proof}
+Ordinary consequence notation is a formal operation on premises.  Logical
+closure is a statement about a closure transform over a reproduced basis \(B\):
+it acts on a whole candidate state carrying \(B\), returns the pair
+\((B,\LambdaClosed)\), and requires the produced state to contain admissible
+logical content beyond \(B\).  These are additional components of the logical
+closure datum, so ordinary consequence notation is strictly below logical
+closure.
+\end{proof}
+
+\begin{lemma}[Admissibility Lemma]
+If a candidate state \(\Lambda\) is not admitted over \(B\), then \(\Lambda\)
+has no logical authority over the basis \(B\).  Any use that treats
+\(\Lambda\) as logically authoritative fails by admissibility.
+\end{lemma}
+
+\begin{proof}
+By the Generated Admissibility Theorem, the whole candidate state
+\(\Lambda\) is admitted over \(B\) only when the closure datum proves
+\[
+  B\subsetneq\Lambda,
+  \qquad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B).
+\]
+If this proved status fails, \(\Lambda\) is syntactically nameable, but it has
+not survived the test that would let it carry logical
+authority for \(B\).  Treating it as authoritative therefore asks the closure
+system to reason from a state outside its admitted logical use.  That use
+fails by admissibility.
+\end{proof}
+
+\begin{lemma}[Completeness Failure Lemma]
+Assume \(\Lambda\) is admitted over \(B\).  If no closure value exists for
+\(\Lambda\), or if
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  \LambdaClosed\hbox{ not admitted over }B,
+\]
+then the closure transform fails to reproduce admissibility over \(B\).
+\end{lemma}
+
+\begin{proof}
+The input state has survived the Generated Admissibility Theorem.  A closure
+transform with logical authority must therefore return a produced state over
+the same reproduced basis, and that produced state must again survive the same
+admission proof.  If no closure value exists, or if the produced state is not
+admitted over \(B\), then the transform has not produced logic from logic.
+That is a reproduction failure.
+\end{proof}
+
+\begin{proposition}[Independence of admissibility and reproduction]
+Admissibility and logical reproduction are independent requirements.  A use of
+a closure system can begin with an admissible logical state while failing
+reproduction, and a closure rule can reproduce admissibility on admitted
+inputs while the system is also misused with inadmissible candidate states.
+\end{proposition}
+
+\begin{proof}
+For the first failure mode, let \(B=\{p\}\), let
+\(\{p\}\) be admitted over \(B\), and let \(\{p,q\}\) fail admission over
+\(B\).  Set
+\[
+  T^{\mathrm{log}}_B(\{p\})=(B,\{p,q\}).
+\]
+The input state is admissible, yet the produced state is not.  This is a
+reproduction failure without an input-admissibility failure.
+
+For the second failure mode, let \(T^{\mathrm{log}}_B\) reproduce
+admissibility on every admissible input, but also let the system be used with
+a candidate state \(\Gamma\) as if it had logical authority for \(B\), where
+\(\Gamma\) is not admitted over \(B\).  The closure rule is reproductive on admitted states,
+yet the use of \(\Gamma\) is an admissibility failure.  Hence neither
+condition entails the other.
+\end{proof}
+
+\begin{proposition}[Completeness Criterion]
+A closure transform can be complete as logic over \(B\) only if it satisfies
+the reproduced-closure condition proved in the Reproduction Theorem:
+\[
+  B\subsetneq\Lambda,\quad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B)
+  \quad\Longrightarrow\quad
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  B\subsetneq\LambdaClosed,\quad
+  \LambdaClosed\in\Dom(T^{\mathrm{log}}_B).
+\]
+Failure of this condition is incompleteness as logic over \(B\).
+\end{proposition}
+
+\begin{proof}
+Logical authority over \(B\) is authority to operate on whole candidate states
+admitted over \(B\).  If an admitted state has no closure value, closure is
+not complete on the admitted state.  If it closes to a state that fails
+admission over \(B\), closure has produced a non-logical state from a logical
+one.  Both cases fail the Reproduction Theorem.  Conversely, satisfying the
+displayed condition closes every admitted state to an admitted produced state
+over the same reproduced basis, which is the required completeness condition
+for this closure datum.
+\end{proof}
+
+\begin{remark}[Ordinary consequence notation is insufficient]
+Ordinary consequence notation does not represent logicality.  It records an
+extensional preservation claim only after a domain has already been asserted.
+If one begins with a formal consequence system \(L\), a premise set \(A\), and
+a consequence operator \(\operatorname{Cl}_L\), then \(A\) can be associated
+with a candidate state \(\Lambda_A\), and \(\operatorname{Cl}_L(A)\) can be
+associated with a produced state \(\Lambda'_A\).  This association is not a
+translation of logicality.  It erases the reproduced basis \(B\), the
+whole-state admission proof, and the requirement that the closure operation
+itself be typed by that admission proof.
+
+For example, after a separate value domain \(D\) has already been chosen, the
+familiar preservation condition has the form
+\[
+  A\subseteq D
+  \quad\Longrightarrow\quad
+  \operatorname{Cl}_L(A)\subseteq D.
+\]
+This statement says only that a chosen consequence operator preserves a chosen
+extension.  It does not say that the candidate state is admissible over a
+reproduced basis, nor that the produced state remains admissible in the sense
+required for logical authority.  The primitive logicality condition is instead
+\[
+  B\subsetneq\Lambda,\quad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B)
+  \quad\Longrightarrow\quad
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \hbox{ with }
+  B\subsetneq\LambdaClosed,\quad
+  \LambdaClosed\in\Dom(T^{\mathrm{log}}_B).
+\]
+Thus ordinary consequence notation is inadequate to the claim of logical
+authority.  A formal argument framed only in that notation remains below the
+logicality threshold until it supplies the reproduced basis, the whole-state
+admission proof, and reproductive closure.
+\end{remark}
+
+\begin{remark}[Criterion, not G\"odel completeness]
+This is not G\"odel completeness, first-order semantic completeness, or
+syntactic decidability.  It is a logicality criterion for a closure datum over
+a reproduced basis \(B\): when a closure system claims logical authority, the
+candidate state it evaluates must be admitted over \(B\), and the produced
+state must be admitted over \(B\) as well.  The mathematical content is that
+whole-state admissibility and reproduction are independent tests that must
+both be passed before formal production has logical authority.
+\end{remark}
+
+\begin{theorem}[Logicality Theorem]
+A closure system functions as logic over \(B\) only when it satisfies both:
+\begin{enumerate}
+  \item admissibility: every candidate logical state it treats as logically
+        authoritative is admitted over \(B\);
+  \item completeness: every admissible logical state closes to a produced
+        logical state that is also admitted over \(B\).
+\end{enumerate}
+Thus logic must produce logic to be logical.
+\end{theorem}
+
+\begin{proof}
+If admissibility fails, then by the Admissibility Lemma the system is using
+a candidate state \(\Lambda\) that is not admitted over \(B\) as though it
+were already logical.  If completeness fails, then the closure rule either
+does not close an admitted state or produces a state \(\LambdaClosed\) that is
+not admitted over \(B\).  Either failure
+prevents the system from functioning as logic over \(B\).  Therefore a system
+that functions as logic over \(B\) must satisfy both
+conditions.
+\end{proof}
+
+\section{One Admissible Basis, One Logical Closure}
+
+The primitive closure form now has one candidate logical state \(\Lambda\),
+one reproduced logical basis \(B\), and one closure transform
+\(T^{\mathrm{log}}_B\).
+The reproduced logical basis \(B\) is not a second competing set of
+conclusions; it is the core relative to which the candidate state either
+survives or fails admissibility.  Logical closure acts on \(\Lambda\) and
+returns the produced logical state \(\LambdaClosed\) while reproducing the
+same basis \(B\).
+
+\begin{lemma}[Whole-State Admissibility Lemma]
+For fixed \(B\) and \(T^{\mathrm{log}}_B\), the admissibility status of a
+candidate logical state \(\Lambda\) is determined by whether the primitive
+closure datum admits the whole state:
+\[
+  B\subsetneq\Lambda,
+  \qquad
+  \Lambda\in\Dom(T^{\mathrm{log}}_B).
+\]
+No pointwise selection of objects inside \(\Lambda\) can make \(\Lambda\)
+authoritative while leaving the same closure datum in place.
+\end{lemma}
+
+\begin{proof}
+The Generated Admissibility Theorem applies to the whole candidate logical
+state.  Hence the question of whether \(\Lambda\) is admitted over \(B\) is
+exactly the question whether the displayed containment and domain facts follow
+from the primitive closure datum.  If one replaces \(\Lambda\) by a substate,
+changes the co-determined reproduced basis, or changes the closure transform,
+one has changed the datum.  Without changing that co-determined reproduced
+basis, the candidate state, or the closure transform, the failed state cannot
+be repaired by re-labeling some of its internal objects as logical.
+\end{proof}
+
+\begin{remark}[Bookkeeping, not global uniqueness]
+The preceding lemma is intentionally modest.  It does not claim that there is
+only one possible logic, one possible admission proof, or one possible
+basis.  It says that once the primitive closure data are fixed, admissibility is no longer
+adjustable by rhetoric.  Any repair of failed logicality must change the data
+or repair the rules; it cannot tape a new domain onto a state that failed the
+whole-state test.
+\end{remark}
+
+\begin{theorem}[Unique Logical Closure Theorem]
+Let \(\Lambda\) be a candidate logical state, let \(B\subsetneq \Lambda\) be a
+reproduced logical basis, and let \(T^{\mathrm{log}}_B\) be the closure
+transform over \(B\).  If \(\Lambda\) is admitted over \(B\) and
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  \LambdaClosed\hbox{ admitted over }B,
+\]
+then \(\Lambda\) is the logical state determined by the fixed datum
+\((B,T^{\mathrm{log}}_B)\).  If either condition fails, then no logical
+state with the same basis and closure transform is obtained by re-describing
+\(\Lambda\).
+\end{theorem}
+
+\begin{proof}
+By the Whole-State Admissibility Lemma, the admissibility status of
+\(\Lambda\) is fixed by the primitive closure datum.  If \(\Lambda\) is
+admitted over \(B\) and closure produces
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  \LambdaClosed\hbox{ admitted over }B,
+\]
+then the closure datum admits \(\Lambda\) and reproduces admissibility through
+its produced state.  That is precisely logical authority for this datum.
+
+If \(\Lambda\) is not admitted over \(B\), the state never enters logical
+authority.  If closure fails to produce an admitted \(\LambdaClosed\), logical
+reproduction fails.  In either case, a repair must change the basis, change
+the closure rule, or choose a different candidate state.  It cannot produce a
+second admitted logical state while retaining the same failed whole-state
+datum.
+\end{proof}
+
+\subsection*{Logical closure as a DRK mirror}
+
+The preceding uniqueness theorem identifies admissibility as a whole-state
+condition over \(B\).  The next question is whether closure over that basis is
+sterile self-maintenance or genuine generation.
+
+The physical DRK closure equation has the form
+\[
+  T_K(\Sigma)=(K,\SigmaClosed).
+\]
+The maintained kernel \(K\) is preserved, but the closed state
+\(\SigmaClosed\) must not be exhausted by \(K\).  Otherwise the branch has no
+response degrees of freedom: no configuration update, transport, contrast, or
+phase.  The closure equation would be formally closed but physically sterile.
+
+The logical analogue is the transform already introduced above:
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+The maintained kernel is replaced by the reproduced logical basis \(B\), and
+the closed physical state is replaced by the produced logical state
+\(\LambdaClosed\).
+
+\begin{lemma}[Basis-Exhausted Closure Fails Logical Closure]
+If a purported closure event has
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  \LambdaClosed\equiv B
+\]
+then it is not a logical closure datum of the primitive form, because the
+primitive form requires \(B\subsetneq\LambdaClosed\).  It carries no admissible
+inferential degrees of freedom beyond the reproduced logical basis.
+\end{lemma}
+
+\begin{proof}
+The first component of the primitive closure equation is the reproduced basis
+\(B\), and the primitive equation also contains the strict containment
+\(B\subsetneq\LambdaClosed\).  If the second component is equivalent to \(B\),
+then this containment fails.  The output contains no produced logical state
+beyond the reproduced core itself, so no additional admissible inferential
+degree of freedom has been generated.
+\end{proof}
+
+\begin{theorem}[Logical Nondegeneracy Theorem]
+A logical closure datum of the primitive form is nondegenerate over the
+reproduced logical basis \(B\).  Its asserted closure event satisfies
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+If a purported system collapses every produced state to
+\(\LambdaClosed\equiv B\), then it is closed but sterile and fails the
+primitive logical closure datum.
+\end{theorem}
+
+\begin{proof}
+The role of \(B\) is to be reproduced through logical closure.  Reproduction
+of \(B\) alone is not enough for generativity; it says that the core has not
+been lost.  The primitive logical closure datum additionally requires
+\(B\subsetneq\LambdaClosed\).  Therefore the produced logical state contains
+admissible inferential content beyond the reproduced core.  If instead
+\(\LambdaClosed\equiv B\), the Basis-Exhausted Closure Lemma applies: the
+purported event has no produced content beyond the basis and fails the
+primitive datum.
+\end{proof}
+
+\begin{corollary}[Kernel--basis mirror]
+Physics requires response beyond the maintained kernel; logic requires
+consequence beyond the reproduced logical basis.  In both settings, a closed system is
+nondegenerate only when closure reproduces the core without being exhausted by
+it.
+\end{corollary}
+
+\begin{proof}
+The physical statement is the DRK nondegeneracy requirement
+\(K\subsetneq\SigmaClosed\).  The logical statement is the preceding theorem:
+\(B\subsetneq\LambdaClosed\).  Both have the same form: the reproduced core
+appears as the first component of closure, while the second component must
+carry admissible degrees of freedom beyond that core.
+\end{proof}
+
+\begin{remark}[Why this is not \(\operatorname{Cl}_L(D)=D\)]
+The degeneracy is not the ordinary fact that a mature theory can be
+deductively closed, \(\operatorname{Cl}_L(D)=D\).  That equality can express a
+healthy completed domain.  The sterile case is basis-level degeneracy:
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,B).
+\]
+It is the logical mirror of the physical dead branch
+\(T_K(\Sigma)=(K,K)\).
+\end{remark}
+
+\section{Logicality Incompleteness}
+
+\begin{theorem}[Logicality Incompleteness Theorem]
+Let \(T^{\mathrm{log}}_B\) be a logical closure transform used as logic for
+the reproduced basis \(B\).  If either a state \(\Gamma\) that is not admitted
+over \(B\) is treated as logically authoritative over \(B\), or an admitted
+state \(\Lambda\) has no admitted produced closure state
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  \LambdaClosed\hbox{ admitted over }B,
+\]
+then \(T^{\mathrm{log}}_B\) is incomplete as logic over \(B\).
+\end{theorem}
+
+\begin{proof}
+If a state \(\Gamma\) that is not admitted over \(B\) is treated as
+authoritative, the Admissibility Lemma says the use has no logical authority
+over \(B\).  If an admitted state \(\Lambda\) has no closure value, or closes
+to a produced state \(\LambdaClosed\) that is not admitted over \(B\), the
+Completeness Failure Lemma says the transform fails to reproduce
+admissibility.  Since logicality requires both whole-state admissibility and
+reproductive closure, either case is logicality incompleteness.
+\end{proof}
+
+\begin{remark}[Proof-sketch sequence: G\"odel and logicality incompleteness]
+The analogy with G\"odel can be stated as two parallel proof sketches.
+
+For G\"odel incompleteness:
+\begin{enumerate}
+  \item begin with a formal system \(F\) strong enough to encode arithmetic;
+  \item encode syntax, proof, and provability inside \(F\);
+  \item construct a sentence \(G_F\) referring to its own unprovability;
+  \item if \(F\) proves \(G_F\), inconsistency follows;
+  \item if \(F\) is consistent, \(F\) cannot prove \(G_F\);
+  \item relative to a meta-arithmetical value claim that admits \(G_F\),
+        \(F\) is incomplete with respect to arithmetical truth.
+\end{enumerate}
+
+For logicality incompleteness:
+\begin{enumerate}
+  \item begin with the primitive closure datum
+        \(T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)\), with
+        \(B\subsetneq\Lambda\) and \(B\subsetneq\LambdaClosed\);
+  \item require admissibility: every candidate logical state treated as
+        authoritative must be admitted over \(B\);
+  \item require completeness: from an admitted \(\Lambda\), the transform
+        must produce \(T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed)\) with
+        \(\LambdaClosed\) again admitted over \(B\);
+  \item if the system claims to be generative, require nondegeneracy:
+        \(B\subsetneq\LambdaClosed\);
+  \item if either admissibility or completeness fails, the system has confused
+        formal production with logic;
+  \item therefore \(T^{\mathrm{log}}_B\) is incomplete as a logic over \(B\);
+        if nondegeneracy fails, it is closed but not generative.
+\end{enumerate}
+
+Nondegeneracy is not a third way to fail domain preservation.  It is the
+additional condition that closure produce inferential degrees of freedom
+beyond the reproduced logical basis when the system claims to generate reasoning.
+
+G\"odel shows that formal proof cannot capture all arithmetical truth once a
+meta-arithmetical value claim has been admitted.  Logicality
+incompleteness says that formal production is not yet logic unless it admits
+whole candidate logical states and reproduces admissibility under closure.
+\end{remark}
+
+\section{Paradox as Failed Logicality}
+
+\begin{proposition}[Paradox witness has failed logicality form]
+Let \(\Lambda\) be admitted over \(B\).  A closure event from \(\Lambda\) has the form of a
+paradox only by forcing at least one of the following failures:
+\begin{enumerate}
+  \item an inadmissible produced state \(\LambdaClosed\) is treated as though
+        it has logical authority over \(B\);
+  \item a sentence is required both to possess and to fail to possess logical
+        value inside the same admitted logical state;
+  \item the closure rule collapses the admissibility distinction by which the
+        candidate state carried logical value in the first place.
+\end{enumerate}
+Thus a paradox is not an unexpected theorem inside logicality; it is a failed
+logicality witness.
+\end{proposition}
+
+\begin{proof}
+The primitive datum admits the whole input state, and logical authority
+requires the produced state to preserve that admissibility.  The first
+alternative directly treats a produced state that is not admitted over \(B\)
+as authoritative.  The second destroys the stable logical value that admission was
+supposed to provide inside the same state.  The third destroys the condition by
+which the input obtained authority.  In each case, the event is not a new
+logical output but a witness that admissibility or reproduction has failed.
+\end{proof}
+
+\begin{theorem}[Paradox indicts logicality]
+If \(T^{\mathrm{log}}_B\) satisfies the Logicality Theorem over \(B\), then it
+cannot produce a paradox relative to an admissible logical state.  Conversely, the production of
+such a paradox is an indictment of the system's claimed logical authority:
+either there is an admissibility failure, or there is a completeness failure.
+\end{theorem}
+
+\begin{proof}
+Assume \(T^{\mathrm{log}}_B\) satisfies the Logicality Theorem over \(B\).
+Then every candidate state the system treats as logical is admitted over \(B\),
+and closure from an admitted \(\Lambda\) returns a produced state
+\(\LambdaClosed\) that is also admitted over \(B\).  The first kind of paradox
+is impossible because it is an admissibility failure.  The second and third
+kinds are also incompatible with the claim that closure preserves logical
+value: they make the output destroy the same admissibility distinction that
+licensed the closure.  Therefore a paradox cannot be produced by a system
+satisfying logicality over \(B\).
+
+The converse is the contrapositive diagnostic.  If such a paradox is produced,
+then the closure has either used an inadmissible candidate state as if it were
+admissible, or it has carried an admissible input state to an inadmissible
+produced state.  The first is an admissibility failure; the second is a
+completeness failure.  In each case the failure belongs to the claimed closure
+system, admission proof, or interpretation.  It is not a new positive
+object that the target domain must realize.
+\end{proof}
+
+\begin{remark}[The admissibility test must be prior]
+The claim is not that paradoxes are excluded because they are
+paradoxical.  That would make admissibility circular.  The admissibility test
+must be fixed in the primitive closure datum: by the interpretation, truth
+condition, typing discipline, admissible basis, or closure construction carried
+by the proof of admission over \(B\).  A paradox is diagnostic only after that prior admissibility
+test has been fixed.  It shows that the proposed system, interpretation, or
+state choice has failed to reproduce logical value.
+\end{remark}
+
+This is why paradox should be read diagnostically.  A paradox is not a strange
+object that reality must compute.  It is evidence that a purported logic has
+ceased to reproduce the admission proof under which its outputs count
+as logical.
+
+\section{The Logical Construction Behind G\"odel}
+
+The preceding sections give the closure construction required for logical
+authority.  Before one asks whether a system is complete, paradoxical, or
+physically meaningful, one must exhibit the logical closure datum whose
+primitive form is
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+That datum contains the structural commitments already visible in the primitive
+closure form:
+\begin{enumerate}
+  \item a candidate logical space \(\Lambda\);
+  \item a reproduced logical basis \(B\subsetneq \Lambda\);
+  \item a closure transform \(T^{\mathrm{log}}_B\) whose completeness is
+        measured by whether it reproduces admissibility;
+  \item a produced logical state \(\LambdaClosed\) with
+        \(B\subsetneq\LambdaClosed\).
+\end{enumerate}
+Without these data, an ``incompleteness'' claim has not reached logicality.
+It has not distinguished an inadmissible candidate state from rules that fail
+to reproduce admissibility, or from a mismatch between a formal presentation
+and the state it is being asked to describe.  With these data fixed, the
+admissibility side is rigid: the whole candidate logical state either survives
+admission over \(B\) or it does not.  The remaining question is whether the closure rule
+reproduces that admissibility.
+
+When the system claims to be generative, these data are packaged as a
+DRK-mirror closure event
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+The closure event must reproduce \(B\) while producing
+\(\LambdaClosed\) without being exhausted by \(B\).
+
+\begin{remark}[Metalogical use without logical authority]
+Formal production outside logicality has no logical authority.  Its remaining
+role is metalogical: it can generate candidate states, expose failed
+admissibility, stress-test a proposed boundary, or reveal that a rule does not
+reproduce the state it claims to govern.  These are diagnostic uses.  They do
+not make the outputs logical.  Once a construction fails admissibility or
+completeness over \(B\), its formal derivability is not a substitute for
+logicality.
+\end{remark}
+
+G\"odel's incompleteness theorem is a formal construction that must itself be
+tested for logicality before it is allowed to act as an objection to a target
+domain.  Let \(F\) be a formal theory.  The incompleteness phenomenon requires
+a specific logical environment: \(F\) must be effectively
+axiomatized, consistent in the relevant sense, and strong enough to represent
+enough arithmetic to encode proofs, formulas, and self-reference.  The
+production system is the formal proof system of \(F\).  The domain of value is
+the intended arithmetical interpretation in which the relevant sentences have
+truth value.  The admissible basis is the stock of well-formed arithmetical
+expressions and primitive arithmetical commitments whose interpretation is
+fixed.  The admission proof determines whether the assembled
+arithmetical candidate state is meaningful over that basis.  The completeness
+question asks whether formal provability in \(F\) carries admissible
+arithmetical states to admissible arithmetical states.
+
+In that environment one can construct a sentence \(G_F\) which, informally,
+says of itself that it is not provable in \(F\).  If \(F\) proves \(G_F\), then
+\(F\) proves a falsehood about its own provability.  If \(F\) is consistent,
+then \(F\) does not prove \(G_F\), and \(G_F\) is true in the intended
+arithmetical interpretation but unprovable in \(F\).
+
+Thus G\"odel's theorem is not a theorem about logic itself.  It is a result
+about formal derivability inside a construction that internalizes its own proof
+predicate and encodes derivations arithmetically.  The engine of the proof is
+syntactic self-reference inside that formal construction.
+
+This bridge matters because the same construction must be rebuilt before
+G\"odelian language is transported into physics.  One must say what the formal
+production system is, what candidate space carries physical value, what
+admissible basis is being used, what counts as admissible from that basis, and
+what it would mean for the rule or transform to reproduce admissibility.  A
+formal axiomatization of DRK, once encoded as arithmetic, is a formal calculus
+and inherits the metatheoretic limits of that calculus.  That fact has no
+authority over DRK physical closure unless the interpreted witness-state
+survives admissibility and the relevant rules reproduce it.  A theorem about
+formal derivability is not a theorem about the physical closure of the
+universe.
+
+\section{G\"odel Non-Transfer}
+
+The preceding reconstruction isolates the failure in the usual
+G\"odel-to-physics transfer.  A G\"odel sentence is syntactically constructible
+inside a formal calculus.  That construction gives it no authority over a
+target domain that has not admitted and reproduced the whole witness-state.
+
+\[
+  \boxed{\text{A G\"odel argument that fails logicality has no logical authority.}}
+\]
+
+\begin{proposition}[G\"odel Objection Authority Conditions]
+Let \(F\) be a formal system, let \(G_F\in\operatorname{Sent}(F)\) be a
+G\"odel sentence for \(F\), and let \(\Lambda_{G_F}\) be the candidate logical
+state consisting of \(G_F\) together with the truth, provability, or
+unprovability status the objection asks the target domain to recognize.  A
+G\"odel objection to \(F\) as logic over \(B\) is domain-authoritative only if:
+\begin{enumerate}
+  \item \(\Lambda_{G_F}\) is admitted over \(B\);
+  \item the truth, provability, or unprovability status invoked by the
+        objection is a status admitted by that same state;
+  \item the use of \(F\)'s rules in the objection reproduces the logical
+        status of the produced state over \(B\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The objection claims authority over \(B\), so its whole witness-state must
+survive admission over \(B\).  The status asserted of
+\(G_F\) is part of that witness-state, so that status must be admitted by the
+same state rather than supplied from outside it.  Finally, the reasoning used
+by the objection must preserve the admitted status under the relevant rules;
+otherwise it fails the reproduction condition.  These are exactly the
+admissibility and reproduction requirements of logicality.
+\end{proof}
+
+\begin{theorem}[G\"odel Non-Transfer Theorem]
+Let \(F\) be a formal system and let \(G_F\) be a G\"odel sentence constructed
+for \(F\).  G\"odel's metatheorem does not prove that the associated
+witness-state \(\Lambda_{G_F}\) is admitted over \(B\), nor that \(F\)'s rules
+reproduce admissibility over \(B\).  Therefore a G\"odel argument has logical
+authority over a target domain only if its witness-state passes logicality
+there.  If \(\Lambda_{G_F}\) is not admitted over \(B\), or
+if the argument must appeal to a stronger meta-domain to supply the logical
+status it attributes to \(G_F\), then the G\"odel argument fails logicality
+relative to the target domain and has no logical authority over it.
+\end{theorem}
+
+\begin{proof}
+The G\"odel construction supplies a formal sentence \(G_F\) and a
+metatheoretic result about provability in \(F\).  To use that result as an
+objection to \(F\) as logic over \(B\), the objection must treat the whole
+witness-state \(\Lambda_{G_F}\), including the status it asserts, as
+authoritative for that target.
+
+If \(\Lambda_{G_F}\) is not admitted over \(B\), then the objection treats an
+inadmissible candidate state as if it carried logical value.  By the
+Admissibility Lemma, this is an admissibility failure.  If
+\(\Lambda_{G_F}\) is admitted over \(B\) but the reasoning that assigns its
+truth, provability, or unprovability status produces a state that is not
+admitted over \(B\), then the objection does not reproduce the logicality
+condition it claims to govern.  This is a completeness failure.
+
+Thus a G\"odel argument has authority inside a target domain only after the
+target admits the whole G\"odel witness-state and the relevant rules reproduce
+its logical status.  Without those conditions the argument is a metatheorem
+about \(F\), not an authoritative objection to the target.
+\end{proof}
+
+\begin{remark}[No transfer of G\"odel authority]
+The theorem leaves the formal metatheorem in its formal setting and blocks its
+transfer.  G\"odel proves a limitation of formal provability under specific
+hypotheses.  The witness-state becomes a logical fact for a target domain only
+after it survives that domain's admission proof and its status is
+reproduced by the relevant rules.  Syntax alone supplies no such authority.
+\end{remark}
+
+\begin{corollary}[Formal DRK non-transfer]
+Let \(F_K\) be a formal axiomatization used to describe a DRK branch.  If
+\(F_K\) is strong enough to encode arithmetic, then G\"odel's theorem applies
+to \(F_K\) as a formal calculus.  A G\"odel sentence for \(F_K\),
+however, is not thereby an admissible physical state, an admissible physical
+transition, or a failure of exact closure.  To become a physical objection it
+must be assembled into a candidate witness-state, interpreted into the
+closure domain, and made to satisfy the branch logicality condition, where
+\(\mathcal A_K\) denotes the branch's prior admissible state class:
+\[
+  \operatorname{Interp}_K(\Lambda_{G_{F_K}})\in\mathcal A_K
+  \quad\hbox{and}\quad
+  \operatorname{Interp}_K(\operatorname{Cl}_{F_K}(\Lambda))\in\mathcal A_K
+\]
+for the relevant admissible candidate logical state \(\Lambda\).  If it fails
+those tests, it has no logical authority over the DRK physical domain.
+\end{corollary}
+
+\begin{proof}
+Apply the G\"odel Non-Transfer Theorem with the target admissibility test
+given by interpretation into \(\mathcal A_K\).  The G\"odel sentence for
+\(F_K\) is initially a sentence about the provability predicate of \(F_K\).
+It becomes a physical objection only through a candidate witness-state and
+\(\operatorname{Interp}_K\), and only if that interpreted state is admissible
+and reproductive for the branch.
+\end{proof}
+
+\section{Physical Admissibility}
+
+The philosophical overreach occurs when one quietly identifies three different
+things:
+\begin{enumerate}
+  \item a formal deductive calculus;
+  \item a mathematical model used by physicists;
+  \item the physical closure of the universe itself.
+\end{enumerate}
+G\"odel's theorem applies to the first object.  It constrains the second only
+as a formal description.  It has no purview over the third unless its witness
+is interpreted as an admissible physical state or transition and the
+interpreted argument reproduces the physical closure domain.
+
+In physics, a candidate description must first become an admissible state or
+an admissible transition.  Not every syntactically nameable possibility is a
+physical input.  Not every asserted output is a physical transition.
+
+\begin{remark}[DRK realized closure premise]
+In the DRK-specific application, take as premise a maintained kernel \(K\) and
+an admissibly cutoff construction \(T_{K,\varepsilon}\) with cutoff parameter
+\(\varepsilon\to0^+\), as in the DRK/FPL closure papers
+\cite{KrederDRK,KrederFPL}.  The symbol \(T_K\) denotes the realized exact
+closure transform only after there are normalizers \(N_\varepsilon\) and a
+stable value \(\Res_K(\Sigma)\) such that
+\[
+  N_\varepsilon^{-1}T_{K,\varepsilon}(\Sigma)
+  \longrightarrow \Res_K(\Sigma),
+\]
+and this value is independent of the admissible presentation used to compute
+it.  In the DRK realization, the stable value is the
+boundary residue, and presentation independence means independence from the
+cutoff, boundary chart, angular frame, and regularization representative.
+\end{remark}
+
+\begin{remark}[DRK admissible state premise]
+For a fixed maintained kernel \(K\), the DRK branch premise supplies
+\(\mathcal A_K\) as the class of
+states \(\Sigma\) that pass both prior DRK admissibility tests:
+\begin{enumerate}
+  \item \(\Sigma\) carries the maintained-kernel representative that \(T_K\)
+        preserves;
+  \item the cutoff family \(T_{K,\varepsilon}(\Sigma)\), after the prescribed
+        normalization, has a stable presentation-independent limiting value.
+\end{enumerate}
+The realized domain of the transform obtained after these tests is denoted
+\(\Dom(T_K)\).  This records the DRK premise; it does not introduce a separate
+physical domain.
+\end{remark}
+
+\begin{remark}[Admissibility precedes evaluation]
+The domain condition is not ``\(T_K\) works wherever \(T_K\) works.''  The
+direction is instead
+\[
+  \Sigma\hbox{ passes the cutoff/residue admissibility test}
+  \quad\Longrightarrow\quad
+  T_K(\Sigma)\hbox{ is defined.}
+\]
+The test is performed on the regularized family
+\(T_{K,\varepsilon}(\Sigma)\), its normalization, and the stability of the
+extracted residue before the realized transform \(T_K\) is asserted.  This is
+the same logical order by which integrability precedes an integral, or a test
+function's admissibility precedes applying a distribution.
+\end{remark}
+
+\begin{proposition}[Transition Admissibility Criterion]
+For a fixed maintained kernel \(K\), an ordered pair of states
+\((\Sigma_0,\Sigma_1)\) has physical transition authority only if
+\[
+  \Sigma_0\in\Dom(T_K)
+  \qquad\hbox{and}\qquad
+  T_K(\Sigma_0)=(K,\Sigma_1).
+\]
+Thus state admissibility is a condition on an input state, while transition
+admissibility is a condition on a pair.  A candidate output state can be
+describable without being the closed state produced from the proposed input
+by the same reproducing transform.
+\end{proposition}
+
+\begin{proof}
+The DRK closure law is pair-valued and preserves the maintained kernel.  A
+transition therefore has authority for this branch only when its input lies in
+the realized domain and the proposed output is the second component actually
+returned by \(T_K\) from that input.  Otherwise the pair either lacks an
+admissible input or is not the transition produced by the same
+kernel-preserving law.
+\end{proof}
+
+\begin{theorem}[State failure and transition failure are distinct]
+Relative to a nontrivial realized branch \(T_K\), there are two different
+ways a counterfactual can fail:
+\begin{enumerate}
+  \item a candidate \(\Gamma\) is an inadmissible state when
+        \(\Gamma\notin\Dom(T_K)\);
+  \item a candidate pair \((\Sigma_0,\Gamma_1)\) is an inadmissible transition
+        when \(\Sigma_0\in\Dom(T_K)\) but
+        \(T_K(\Sigma_0)\ne(K,\Gamma_1)\).
+\end{enumerate}
+In the second case the failure is not that the initial state is meaningless;
+the failure is that the proposed output is not produced by the same
+kernel-preserving closure law.
+\end{theorem}
+
+\begin{proof}
+The first claim follows from the DRK realized-domain premise.  If \(\Gamma\)
+lacks the maintained-kernel representative, or if its realizing construction
+has no stable presentation-independent value, then \(T_K(\Gamma)\) is not
+defined.
+
+For the second claim, assume \(\Sigma_0\in\Dom(T_K)\).  Exact closure then
+returns a specific pair \(T_K(\Sigma_0)=(K,\SigmaClosed)\).  The proposed
+transition to \(\Gamma_1\) is admissible exactly when \(\Gamma_1=\SigmaClosed\)
+as the closed component of that same transform.  If the proposal changes the
+maintained kernel, removes the source encoded by the input state, or inserts a
+closed component not returned by \(T_K\), then the pair fails transition
+admissibility even though the initial state was admissible.
+\end{proof}
+
+\begin{example}[The state counterfactual: ``nothing exists'']
+Relative to any nontrivial branch \(T_K\), the phrase ``nothing exists'' is
+not an exotic physical state inside the branch.  It removes the maintained
+kernel, the state space on which the kernel is represented, and the
+presentation from which the closure value is extracted.  Thus it fails state
+admissibility: there is no \(\Sigma\in\Dom(T_K)\) that both contains the
+maintained \(K\)-substate and is literally the absence of all state data.
+\end{example}
+
+\begin{example}[The transition counterfactual: the sun disappears]
+The familiar question ``if the sun disappeared, what would happen to the
+Earth's trajectory?'' is not primarily a request to evolve the original solar
+state by the original closure transform.  The initial state encodes the source
+data whose maintained kernel determines the transform.  Removing that source
+while asking for the same \(T_K\) changes the branch being evaluated.  As a
+transition claim, the original solar state closes as
+\[
+  T_{K_{\rm sun}}(\Sigma_{\rm sun})=(K_{\rm sun},\Sigma').
+\]
+The counterfactual output is a different asserted state, say
+\(\Gamma_{\rm no\ sun}\).  The proposed transition would be admissible only if
+\[
+  T_{K_{\rm sun}}(\Sigma_{\rm sun})
+  =
+  (K_{\rm sun},\Gamma_{\rm no\ sun}).
+\]
+But the asserted output removes the source encoded by \(K_{\rm sun}\).  It is
+therefore not the closed component produced by the same kernel-preserving
+transform.  The admissible move is to study a different branch with a different
+source kernel, or a physically admissible source-decay process, but that is a new
+transition problem rather than the old law applied to a source-erasing
+counterfactual.
+\end{example}
+
+\section{DRK Exact Closure}
+
+The primitive DRK/FPL state law is
+\[
+  T_K(\Sigma)=(K,\SigmaClosed).
+\]
+Here \(K\) is the maintained distinguished reproducing kernel, \(\Sigma\) is
+an input state, \(\SigmaClosed\) is the closed state returned by the transform,
+and \(T_K\) is the realized closure transform associated to \(K\)
+\cite{KrederDRK,KrederFPL}.  The important point is that \(K\) is preserved
+inside the closed state; it is not an arbitrary symbol being evaluated by an
+unconstrained formal machine.
+
+\begin{proposition}[Exact closure is a domain equation]
+The equation
+\[
+  T_K(\Sigma)=(K,\SigmaClosed)
+\]
+is meaningful only for \(\Sigma\in\Dom(T_K)\).  Stable realization is a typing
+condition for exact closure, not an extra axiom imposed after the equation has
+already been evaluated.
+\end{proposition}
+
+\begin{proof}
+The transform \(T_K\) is obtained from the cutoff family \(T_{K,\varepsilon}\)
+only after normalization and extraction of a stable presentation-independent
+value.  If that value is undefined, or if it changes under an admissible
+change of presentation, then there is no well-defined value of \(T_K(\Sigma)\).
+Hence there is no object to compare with \((K,\SigmaClosed)\).  The displayed
+closure equation is therefore an equation on the realized domain of \(T_K\),
+not on arbitrary candidate states.
+\end{proof}
+
+\begin{proposition}[Self-Referential Syntax Gives No Physical Input]
+A proposed state \(\Gamma\) whose specification refers to the success or
+failure of its own closure under \(T_K\), or whose specification changes the
+maintained kernel while still asking to be evaluated by the original \(T_K\),
+has no physical authority from that syntax alone.
+\end{proposition}
+
+\begin{proof}
+Physical authority for the branch comes from the DRK admissibility tests, not
+from syntactic describability.  A self-referential specification or
+kernel-changing specification must still carry the maintained-kernel
+representative and produce a stable presentation-independent closure value.  If
+it does not, it has not become a physical input for \(T_K\).
+\end{proof}
+
+\begin{proposition}[Self-reference requires physical admissibility]
+A self-referential physical candidate \(\Gamma\) is physically realized only
+if \(\Gamma\in\Dom(T_K)\).  If its self-reference prevents stable realization,
+or removes the maintained-kernel representative required by \(T_K\), then
+\(T_K(\Gamma)\) is undefined as a physical closure operation.
+\end{proposition}
+
+\begin{proof}
+This follows from the DRK admissible state class.  The closure transform
+\(T_K\) is tied to a maintained kernel and to a stable realization condition.
+A candidate that changes the kernel changes the transform.  A candidate whose
+closure value depends on its syntactic or auxiliary presentation has no
+canonical value.  In either case the candidate fails the domain condition
+\(\Gamma\in\Dom(T_K)\), so the physical equation
+\(T_K(\Gamma)=(K,\SigmaClosed)\) is never asserted.
+\end{proof}
+
+\begin{corollary}[No physical liar loop]
+The physical analogue of a liar sentence does not force contradiction inside
+exact closure.  It fails to be a realized input state unless it satisfies the
+same kernel-preservation and stable-realization conditions as every other
+physical state.
+\end{corollary}
+
+\begin{theorem}[Exact closure rejects paradox by domain restriction]
+Let \(\Gamma\) be a candidate physical state whose specification forces either
+\begin{enumerate}
+  \item loss or alteration of the maintained kernel \(K\);
+  \item dependence of the closure value on an auxiliary presentation;
+  \item failure of the normalized construction to produce a finite canonical
+        value.
+\end{enumerate}
+Then \(\Gamma\notin\Dom(T_K)\), and no contradiction follows from the absence
+of \(T_K(\Gamma)\).
+\end{theorem}
+
+\begin{proof}
+Each listed failure negates one of the defining requirements for the realized
+domain of \(T_K\).  Exact closure is asserted only after those requirements
+are satisfied.  Therefore the candidate is excluded before the closure
+equation is formed.  Since no equation is formed, there is no pair of
+incompatible closure values and hence no contradiction.
+\end{proof}
+
+\section{Physical Completeness}
+
+The word ``complete'' changes meaning across categories.  For a formal theory,
+completeness usually means that every sentence of the language, or every
+sentence in a relevant class, is decidable or derivable in the theory.  For
+physical closure, completeness cannot mean that every syntactically nameable
+possibility is realized.  That would make physics hostage to arbitrary
+descriptions.
+
+\begin{theorem}[Physical Completeness Criterion]
+A DRK closure branch is physically complete only if every
+\(\Sigma\in\mathcal A_K\) has a unique realized closure value preserving the
+maintained kernel.  Equivalently, after the realized transform has been
+formed, physical completeness requires \(\mathcal A_K\subseteq\Dom(T_K)\) and
+\[
+  \Sigma\in\mathcal A_K
+  \quad\Longrightarrow\quad
+  T_K(\Sigma)=(K,\SigmaClosed).
+\]
+\end{theorem}
+
+\begin{proof}
+The prior class \(\mathcal A_K\) contains exactly the states that pass the DRK
+maintained-kernel and cutoff/residue admissibility tests.  A physically
+complete closure branch cannot leave such a state without a realized closure
+value, and the value cannot fail to preserve the maintained kernel without
+leaving the branch.  Hence each \(\Sigma\in\mathcal A_K\) must lie in the
+realized domain and close as \(T_K(\Sigma)=(K,\SigmaClosed)\).  This is exactly
+the displayed condition.
+\end{proof}
+
+\begin{remark}[Completeness is not ``works where it works'']
+Physical completeness is stated relative to the prior admissible class
+\(\mathcal A_K\), not relative to an arbitrary graph of already successful
+evaluations.  The substantive questions are whether the admissibility tests
+define a physically meaningful nonempty branch, whether the cutoff/residue
+construction converges uniquely on that branch, and whether the returned state
+preserves the maintained kernel.  The symbol \(\Dom(T_K)\) records the
+realized result of those tests; it is not a substitute for them.
+\end{remark}
+
+\begin{proposition}[Physical completeness is not formal completeness]
+Physical completeness of a DRK closure branch does not imply, and is not
+implied by, formal syntactic completeness of any axiomatization used to
+describe that branch.
+\end{proposition}
+
+\begin{proof}
+Formal completeness is a property of derivability in a language.  Physical
+completeness is a property of the realized closure transform on its admissible
+domain.  A formal axiomatization of the branch can be incomplete in G\"odel's
+sense while the branch remains closed on every physically admissible state.
+Conversely, a syntactically complete toy calculus can describe no physically
+complete closure branch.  The two notions quantify over different objects:
+sentences in a formal language versus states in a realized closure domain.
+\end{proof}
+
+\begin{corollary}[Interpreted formal systems inherit admissibility]
+Let \(L\) be a formal system used to describe a DRK branch, and let
+\(\operatorname{Interp}_K\) assign physical interpretations to sentences of
+\(L\).  If \(L\)'s value as physical logic stems from its inference rules, then
+for every candidate formal state \(\Lambda\subseteq\operatorname{Sent}(L)\),
+\[
+  \operatorname{Interp}_K(\Lambda)\subseteq\mathcal A_K
+  \quad\Longrightarrow\quad
+  \operatorname{Interp}_K(\operatorname{Cl}_L(\Lambda))\subseteq\mathcal A_K.
+\]
+Thus the formal system must generate consequences whose interpretations remain
+admissible for the same physical closure branch.  Formal generation without
+admissible interpretation is not physical logic.
+\end{corollary}
+
+\begin{proof}
+The whole-state admission proof for formal states is supplied by the
+interpretation of the entire candidate state into \(\mathcal A_K\).  The
+Logicality Theorem then says that consequence from an admitted formal state
+must produce another admitted formal state.  Rewriting this condition through
+\(\operatorname{Interp}_K\) gives the displayed implication.
+\end{proof}
+
+This separates logic from syntax.  A formal system outside logicality has
+metalogical roles: contrast device,
+approximation scheme, coordinate language, proof technology, or boundary
+probe.  Those roles do not grant logical authority.  When a logical system is
+used as physical logic, its interpreted outputs must reproduce the
+admissibility structure of the physical branch.
+
+\begin{proposition}[DRK Branch Reproduction Criterion]
+Relative to a closure transform \(T_K\) and an interpretation
+\(\operatorname{Interp}_K\), a logical system \(L\) has physical logical
+authority for that branch only if admissible interpreted candidate states have
+admissible interpreted consequences:
+\[
+  \operatorname{Interp}_K(\Lambda)\subseteq\mathcal A_K
+  \quad\Longrightarrow\quad
+  \operatorname{Interp}_K(\operatorname{Cl}_L(\Lambda))\subseteq\mathcal A_K.
+\]
+It fails branch reproduction when it generates well-formed descriptions whose
+physical interpretations fail admissibility, or when its rules carry
+admissible interpreted states to inadmissible interpreted conclusions.
+\end{proposition}
+
+\begin{proof}
+Physical logical authority over the branch requires preservation of the branch
+admissibility class.  If \(\operatorname{Interp}_K(\Lambda)\subseteq\mathcal A_K\)
+but the interpreted consequence leaves \(\mathcal A_K\), then the formal rule
+has produced a state with no authority for the same physical closure branch.
+Thus the displayed implication is required by logicality under physical
+interpretation.
+\end{proof}
+
+\begin{corollary}[Logic must produce logic for the branch]
+For a logical system to function as physical logic for a DRK branch, it must
+reproduce the closure domain of that branch.  Well-formed syntax alone is not
+enough.
+\end{corollary}
+
+\begin{proof}
+Physical assertions in the DRK framework are assertions about realized closure
+states and transitions.  If the interpretation of a logical input lies outside
+\(\mathcal A_K\), the use fails by admissibility.  If the input is admissible but
+the interpreted consequence leaves \(\mathcal A_K\), the use fails by
+completeness.  Therefore a logic used as physical logic must preserve
+admissibility under its consequence relation.  Its physical meaning is measured
+not by syntactic fertility but by closure reproduction.
+\end{proof}
+
+\section{Logicality and Reality}
+
+The preceding DRK specialization can be stated without any branch-specific
+geometry.  Let \(R\) be a realized physical domain, let \(\mathcal A_R\) be
+its prior admissible class of physical states or transitions, and let \(T_R\)
+be its exact reproducing rule.  The symbol \(R\) can later be specialized to
+a DRK branch, but the point is more general: physical admissibility is
+logicality instantiated in a physical domain.
+
+\begin{theorem}[Logicality--Reality Equivalence Theorem]
+Let \(L\) be a formal consequence system interpreted into a realized physical
+domain \(R\) by a map
+\[
+  \operatorname{Interp}_R:\operatorname{Sent}(L)\to R.
+\]
+Let \(\mathcal A_R\subseteq R\) be the prior admissible physical class.  A
+candidate formal state is admitted under this interpretation exactly when its
+physical interpretation lies in \(\mathcal A_R\).  Therefore reproduction of
+logical authority is identical to preservation of physical admissibility:
+\[
+  \operatorname{Interp}_R(\Lambda)\subseteq\mathcal A_R
+  \quad\Longrightarrow\quad
+  \operatorname{Interp}_R(\operatorname{Cl}_L(\Lambda))
+  \subseteq\mathcal A_R.
+\]
+Thus logicality and physical admissibility are the same constraint under
+physical interpretation.
+\end{theorem}
+
+\begin{proof}
+A formal candidate state \(\Lambda\) is admitted under the interpretation
+exactly when \(\operatorname{Interp}_R(\Lambda)\subseteq\mathcal A_R\).  Its
+produced formal state is admitted exactly when
+\(\operatorname{Interp}_R(\operatorname{Cl}_L(\Lambda))\subseteq\mathcal A_R\).
+Thus the claim that logic carries admitted states to admitted states is the
+displayed implication, which is also exactly the claim that interpretation
+preserves physical admissibility.
+\end{proof}
+
+\begin{corollary}[Reality as realized logicality]
+If physical reality is exactly closed under admissible reproduction, then it
+is the realized domain in which logic has authority.  A formal system that
+fails this interpreted logicality condition has no
+physical authority over \(R\); a formal system whose interpretations fail
+physical admissibility has no logical authority under the corresponding
+logical admission proof.
+\end{corollary}
+
+\begin{proof}
+By the Logicality--Reality Equivalence Theorem, failure of logical
+reproduction under the interpretation is exactly failure to preserve
+physical admissibility under \(\operatorname{Interp}_R\), and failure to
+preserve physical admissibility is exactly failure of logical reproduction
+under the same interpretation.  Hence logical authority and physical
+authority rise or fall together in the interpreted realized domain.
+\end{proof}
+
+\begin{corollary}[Existence Implies Logicality]
+Let \(R\) be a realized physical domain with prior admissible class
+\(\mathcal A_R\) and exact reproducing rule \(T_R\).  If an object exists in
+\(R\), either as a state in \(\mathcal A_R\) or as a transition/output produced
+by \(T_R\) from admissible data in \(\mathcal A_R\), then it has survived the
+admissibility and reproduction conditions of \(R\).  Therefore existence in
+\(R\) implies logicality relative to \(R\).  Equivalently, existence itself is
+a witness that reality satisfies logicality.
+\end{corollary}
+
+\begin{proof}
+By hypothesis, an existing state in \(R\) lies in the prior admissible class
+\(\mathcal A_R\), and an existing transition or output is produced by the exact
+reproducing rule \(T_R\) from admissible data.  These are precisely the
+admissibility and reproduction conditions.  By the Logicality--Reality
+Equivalence Theorem, preservation of physical admissibility is logicality under
+physical interpretation.  Hence what exists in \(R\) witnesses logicality in
+\(R\).
+\end{proof}
+
+\begin{remark}[Existence is not syntactic decidability]
+This corollary does not say that every sentence about reality is decidable, or
+that every formal description is realized.  It says the opposite: existence is
+not arbitrary syntax.  To exist in the realized domain is to have passed the
+domain's admissibility and reproduction conditions.
+\end{remark}
+
+\section{Consequences}
+
+The argument has several consequences.
+
+First, logic is reproductive before it is authoritative.  A calculus can
+produce strings, but it functions as logic over a basis only when it preserves
+the whole-state admission proof under which its outputs possess
+logical value.
+
+Second, logical failure has two modes.  Either there is an admissibility
+failure, so the candidate state never survived admissibility, or there is a
+completeness failure, so the rules carry admissible inputs outside that
+admission proof.  Either failure defeats the claimed logic.
+
+Third, one logical closure datum fixes the admissibility status of the
+candidate logical state.  If the closure transform reproduces admissibility,
+that state has logical authority for the basis.  If it does not, there is no
+second logical state with the same basis and closure transform.
+
+Fourth, logic must be nondegenerate.  A logical closure transform mirrors DRK:
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+It must reproduce the logical basis \(B\) without reducing the produced
+logical state to \(B\) itself.  Otherwise it is closed but sterile: it has no
+inferential degrees of freedom beyond the basis.
+
+Fifth, paradox is diagnostic.  The existence of a paradox indicts the claimed
+logicality of the system, the breadth of the proposed domain, or the
+interpretation that placed the paradoxical object inside that domain.
+
+Sixth, G\"odelian objections do not transfer.  A G\"odel witness
+has authority over a target domain only when its whole witness-state is
+admissible there and the argument reproduces the witness-state's logical
+status inside that domain.  A G\"odel argument that fails logicality has no
+logical authority.
+
+Seventh, logicality and physical admissibility coincide under interpretation.
+Physical reality is not a second domain beyond logic; it is logicality
+realized as exact admissible reproduction.  A system that fails logicality
+therefore has no authority over physical reality, and a system that fails
+physical admissibility has no authority as logic for the realized physical
+domain.
+
+Eighth, mathematical formalism and physics must be separated.  Mathematics can
+describe physical closure, but a formal description is not identical with the
+physical closure engine.  A theorem about formal derivability is not a theorem
+about the universe.
+
+Ninth, physical completeness is compatible with mathematical exactness.  DRK
+does not require the universe to realize every formally specifiable state.  It
+requires exact closure on the prior admissible class and its realized domain.
+Excluding inadmissible states and inadmissible transitions is part of the
+exactness.
+
+Tenth, existence proves that the world is logical.  What exists in a realized
+domain has survived admissibility and reproduction; otherwise it would be a
+formal candidate, not a realized object.  The world is logical not because
+every sentence is decidable, but because only admissible, reproducible reality
+exists.
+
+\section{Discussion: Exploring Failed Domains}
+
+A final question remains.  Is there any value in attempting to explore, by
+logic, a domain that fails logicality?  Before the target domain of logical
+value has been identified, formal exploration has diagnostic value.  Candidate
+derivations, failures, and paradoxes can locate the admissible boundary and
+reveal which proposed rules do not reproduce it.  In the discovery phase,
+failure of logicality is evidence.
+
+The situation changes once the logical domain is known.  If \(B\) and its
+reproductive closure transform are fixed, then a candidate state that fails
+the generated admission proof has no remaining authority as logic over \(B\),
+and by the Logicality--Reality
+Equivalence Theorem it has no authority over the realized physical domain
+interpreted by that logicality structure.  Any remaining role is strictly
+metalogical or metaphysical: it can help one discover another domain, test a
+proposed boundary, or diagnose why the present state was misstated.
+But it cannot claim domain-level logical or physical force by continuing to
+generate formal consequences.  At that point the question is
+stark: if the logical domain exists and is known, what is gained by logically
+exploring a domain whose productions no longer count as logic?
+
+\section{Conclusion}
+
+G\"odel's theorem is a theorem of formal derivability under specific
+hypotheses.  It is not a metaphysical limit on logic or physics.  Treating it
+as such rests on a failure to distinguish unconstrained syntactic production
+from logicality.
+
+Logicality Incompleteness establishes the stricter condition.  A system that
+does not reproduce the admission proof under which its outputs
+possess logical value is incomplete as logic over its basis.  If a proposed
+state fails admissibility, it never gains logical authority in the first place.  If a
+logical closure transform reproduces only its logical basis and produces no
+consequence beyond it, it is closed but sterile.  Nondegenerate logic mirrors
+DRK:
+\[
+  T^{\mathrm{log}}_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda,\quad B\subsetneq\LambdaClosed.
+\]
+The G\"odel Non-Transfer Theorem formalizes this boundary: a G\"odel witness has no
+authority over a target domain unless the whole witness-state is admitted by
+that domain and the argument reproduces its logical status there.  Otherwise,
+\[
+  \boxed{\text{A G\"odel argument that fails logicality has no logical authority.}}
+\]
+G\"odel's theorem is therefore not a limit on logic itself, nor on physical
+reality.  It is a limit on formal derivability inside systems that admit the
+G\"odel construction.
+
+Under physical interpretation, logicality and physical admissibility are
+identical.  The universe is not a formal syntax engine indiscriminately
+evaluating every well-formed string.  In the DRK framework, reality is an
+exact reproducing-closure engine.  The primitive law
+\[
+  T_K(\Sigma)=(K,\SigmaClosed)
+\]
+is asserted only for states in the realized domain.  Self-referential
+candidates, liar loops, source-erasing transitions, and ``nothing exists''
+descriptions are not undecidable physical facts; when they fail
+admissibility, they fail the typing condition of reality.  Because they fail,
+they do not exist as states or transitions for that branch.
+
+Existence itself is the final witness.  The world does not first exist and
+then conform to logic; to exist in the realized domain is to have survived
+logicality.  Physics can therefore be mathematically rigorous and complete on
+its admissible domain without being formally omnivorous.  G\"odel's authority
+does not transfer to domains that do not admit and reproduce its witness.  The
+universe is not a formal proof engine.  It is the realized domain in which
+logic is allowed to be logic:
+\[
+  \boxed{\text{Existence itself is the witness that reality is logical.}}
+\]
+
+\begin{thebibliography}{99}
+
+\bibitem{KrederDRK}
+K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{No Free Parameters --- The Fixed Point Law: The Distinguished
+Reproducing Kernel and the Unique Selection of \(\mathbb{C}\mathbb{H}^2\)},
+preprint, 2026.
+
+\bibitem{godel1931}
+K. G\"odel,
+\emph{\"Uber formal unentscheidbare S\"atze der Principia Mathematica und
+verwandter Systeme I},
+Monatshefte f\"ur Mathematik und Physik 38 (1931), 173--198.
+
+\bibitem{turing1936}
+A. M. Turing,
+\emph{On Computable Numbers, with an Application to the Entscheidungsproblem},
+Proceedings of the London Mathematical Society 42 (1936), 230--265.
+
+\bibitem{hilbertackermann}
+D. Hilbert and W. Ackermann,
+\emph{Grundzüge der theoretischen Logik},
+Springer, 1928.
+
+\end{thebibliography}
+
+\end{document}

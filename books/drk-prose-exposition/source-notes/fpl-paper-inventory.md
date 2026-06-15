@@ -49,10 +49,13 @@ High-value extensions:
 
 1. `thermodynamics-across-scales`
 2. `generalized-forces`
-3. `effective-field-representations`
-4. `semiclassical-structure`
-5. `einstein-spacetime`
-6. `vacuum-structure`
+3. `dark-closure-load-second-order-theta-response`
+4. `thermodynamic-closure-pressure-dark-energy`
+5. `effective-field-representations`
+6. `semiclassical-structure`
+7. `einstein-spacetime`
+8. `extended-general-relativity`
+9. `vacuum-structure`
 
 Cosmology block:
 
@@ -80,7 +83,11 @@ Appendix or later-specialist block:
 | `thermodynamics` | PDF-primary; claims + Lean map | `papers/thermodynamics/pdf/Thermodynamics_Laws_as_Mathematical_Identities-9 (3).pdf` | Exact thermodynamic laws on forced `CH^2`: one-point contrast, canonical family, saturation, renormalized third-law statement. | Core Part IV source and style model for proof-first downstream physics. |
 | `thermodynamics-across-scales` | PDF-primary; claims + Lean map | `papers/thermodynamics-across-scales/pdf/Thermodynamics_Across_Scales-1.pdf` | Shell-core crossover and local Gaussian emergence on exact-normalized `CH^2`. | Use after the basic thermodynamic chapter to explain scale regimes without adding coarse-graining prematurely. |
 | `hawking-boundary-sector-reduction` | TeX + PDF; claims + Lean map | `papers/hawking-boundary-sector-reduction/tex/main.tex`; `pdf/main.pdf` | Boundary sector reduction, horizon-accessible quotients, and exterior thermal readout. | Core boundary/horizon/Hawking source for Part IV. |
-| `generalized-forces` | PDF-primary; claims + Lean map | `papers/generalized-forces/pdf/Generalized_Forces_from_Exact_Closure.pdf` | Sector-resolved response calculus for local configuration, transport, radial/modulus, and phase/connection directions. | Mid-book bridge from exact closure to ordinary force language. Likely needs careful prose simplification. |
+| `generalized-forces` | PDF-primary; claims + Lean map | `papers/generalized-forces/pdf/sectoral_response_calculus_for_exact_closure.pdf` | *A Sectoral Response Calculus for Exact Closure*: sector-resolved response calculus for local configuration, transport, radial/modulus, and phase/connection directions. | Mid-book bridge from exact closure to ordinary force language. Likely needs careful prose simplification. |
+| `origin-energy-time-momentum-mass` | TeX + PDF; claims + Lean map | `papers/origin-energy-time-momentum-mass/tex/main.tex`; `pdf/origin_energy_time_momentum_mass.pdf` | *The Origin of Energy, Time, Momentum, and Mass*: energy, time, momentum, and mass as representatives of closure contrast, entropy-oriented progression, phase-clock calibration, `R_u`, and `H_uu`. | Bridge from exact closure/response calculus into classical primitive language; useful before dark-sector and gravity chapters. |
+| `dark-closure-load-second-order-theta-response` | TeX + PDF; claims + Lean map | `papers/dark-closure-load-second-order-theta-response/tex/main.tex`; `pdf/dark_closure_load_second_order_theta_response.pdf` | *Dark Matter Without Particles: Galaxy-Scale Phenomenology from Second-Order Radial Susceptibility*: galaxy-scale dark-sector phenomenology as the metric projection of the second radial response `H_ThetaTheta`, with induced dark closure load and baryonic Tully-Fisher scaling. | Specialist bridge from sectoral response calculus to dark-sector phenomenology. Use after gravity/spacetime foundations are introduced. |
+| `thermodynamic-closure-pressure-dark-energy` | TeX + PDF; claims + Lean map | `papers/thermodynamic-closure-pressure-dark-energy/tex/main.tex`; `pdf/thermodynamic_closure_pressure_dark_energy.pdf` | *Dark Energy as Thermodynamic Closure Pressure: Deriving the Cosmological Constant from Exact Closure*: branch-scale pressure from exact closure, with inverse-area dark-energy density and cosmological-constant representative. | Specialist bridge from thermodynamics to cosmological dark energy. Pairs naturally with the dark-closure load paper. |
+| `extended-general-relativity` | TeX + PDF; claims + Lean map + review | `papers/extended-general-relativity/tex/main.tex`; `pdf/extended_general_relativity.pdf` | *Extended General Relativity*: source-side extension of the Einstein metric representative by retaining the radial closure-response row, radial susceptibility, and mixed sectoral cross terms. | Use after generalized forces, origin primitives, gravitational structure, Einstein spacetime, and dark closure load; keep physical/device interpretations explicitly downstream of projection maps. |
 | `effective-field-representations` | PDF-primary; claims + Lean map | `papers/effective-field-representations/pdf/Effective_Field_Representations-2.pdf` | Treats continuum field, gauge, superspace, and minisuperspace descriptions as representations of the closure-selected branch. | Important firewall source: fields are downstream representations, not primitive ambient ontology. |
 | `semiclassical-structure` | PDF-primary; claims + Lean map | `papers/semiclassical-structure/pdf/Semiclassical_Structure_of_the_Distinguished_Reproducing_Kernal-1.pdf` | WKB/semi-classical phase-amplitude system, Hamilton-Jacobi sector, and exact-normalized quantum correction. | Bridge chapter source between quantum kinematics and spacetime reconstruction. |
 | `einstein-spacetime` | PDF-primary; claims + Lean map | `papers/einstein-spacetime/pdf/Einstein_Spacetime.pdf` | Spacetime reconstruction from closure-compatible Einstein-value metric sector and Hamilton-Jacobi constraints. | Needed for any prose chapter connecting DRK to relativistic spacetime. |
@@ -137,4 +144,3 @@ For the first physics-extension chapters, review:
 - Review PDFs directly for PDF-primary papers. Do not infer content from folder names alone.
 - Treat physical correspondences, postulates, and conjectures as downstream prose material, not as
 proved mathematical facts.
-

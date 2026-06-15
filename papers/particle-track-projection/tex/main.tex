@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Phihat}{\widehat\Phi}
+\newcommand{\Xibar}{\Xi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\mustar}{\mu_*}
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\calC}{\mathcal C}
+
+\title{\textbf{Particle Tracks as Inverse Closure Projections}\\
+\large Trajectory Curvature and Decay Kinematics from the DRK Reciprocal--Real Map}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note reads the closure-to-real projection $\Pi$ off worked particle-track data, rather than
+deriving it cold.  The closure space $\CH^2$ is reciprocal to real space, so a track is the
+\emph{inverse} projection of a closure mode, $\mathrm{track}(X)=\int F_K(G)\,e^{-iGX}\dd\mustar(G)$ ---
+the same transform established for the double slit.  A magnetic field is not an external object: it
+is a background configuration of the native phase connection $\A=d\vartheta$, with field strength the
+phase curvature $F=d\A$ over the configuration sector.  It enters the projection as a minimal-coupling
+phase in the transform exponent.  The curved track is then the stationary-phase image of the closure
+momentum mode: the reciprocal momentum $G_0$ rotates against the background phase gradient, tracing a
+circle of radius $r=p/(qB)$.  This is the Fourier conjugacy of the transform (momentum $\leftrightarrow$
+real-space scale), not an identity map.  A decay is a transformation in reciprocal space --- a mode
+split $G_\pi=G_\mu+G_\nu$ --- whose real-space image is the kink: the daughter momenta differ, so the
+arcs differ in curvature and direction.  The neutrino is the radial-transport null mode (massless,
+neutral, null), which carries reciprocal momentum but projects to no track, so the kink is the
+real-space proof of an invisible emitted mode.  Pair production runs the same split in reverse from an
+invisible pure-phase null photon: the charge \emph{sign} is the signed phase winding ($n_\A=\pm1$,
+conjugate windings giving opposite curvature, a particle/antiparticle pair), and the energy-sharing
+and opening-angle distributions come from the measure on the reciprocal split
+($P(z)\propto z^3(1-z)^3$ skewed toward asymmetric sharing, $\theta\sim m_e/E_\gamma$), not imported
+phase space.  The spiral (energy-loss) track is the same transform with a decreasing momentum: the mode
+deposits reciprocal momentum into the medium, $r(s)=p(s)/(qB)$ curls inward, and the deposit
+\emph{is} the ionization --- so visibility and curvature are one process, and the deposit rate $dp/ds$
+is where closure meets human units (an energy link and a DRK-cycle time link).  The construction
+calibrates one normalization (the charge quantum $e$) against a single worked track and then predicts
+the decay, pair, and spiral geometry.
+\end{abstract}
+
+\section{Scope and strategy}
+
+The closure-to-real projection $\Pi$ is the hard, underdetermined part of the framework.  Rather than
+derive it forward, this note \emph{reads its mechanism} off a worked example where both ends are
+known --- a measured bubble-chamber track together with the identified particle and its momentum ---
+and then tests the read-off mechanism on held-out tracks (the decay kink).  This is the same logic by
+which the projection kernel $e^{-iGX}$ was read off the double slit as the boundary character
+\cite{KrederProjMethod}: a known input/output pair fixes the operation, which is then explained and
+applied elsewhere.
+
+The worked data are the CERN $2$~m bubble-chamber teaching set (liquid hydrogen, $B=1.7$~T, $24$~GeV/c
+proton beam): identified electron, positron, proton, $\pi^+$, $\mu^+$ tracks, with the curvature
+relation $p=qrB$ worked numerically (e.g.\ $r\simeq0.056$~m at $1.7$~T gives $p\simeq28$~MeV/c)
+\cite{Woithe2018}.
+
+\section{Imported structure}
+
+\begin{upstreamresult}[Reciprocal closure space and the inverse projection]
+$\CH^2$ is the native (reciprocal) closure space; real space is a readable projection.  On the
+horizontal boundary slice the projection kernel is the boundary character $e^{-iGX}$, and the real
+readout is the inverse transform against the exact-normalized measure
+\cite{KrederProjMethod,KrederThermo}
+\[
+  \Pi_{\rm real}(X)=\int F_K(G)\,e^{-iGX}\dd\mustar(G),
+  \qquad \dd\mustar=C_\mu(1-\|z\|^2)^{-4}\,dV_{\rm flat}.
+\]
+$G$ is the reciprocal (closure) mode index, conjugate to the real position $X$.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Phase connection and charged transport]
+The phase/connection projection is $\A=d\vartheta$, the imaginary part of $\Xibar_K=\log\Phihat=-\Theta+i\vartheta$
+\cite{KrederForces}.  A charged matter mode is a transport ($u$) mode welded to the phase sector $\A$;
+its charge is the integer phase winding $n_\A$, and the charge--transport coupling is $H_{u\A}$
+\cite{KrederParticles}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[The neutrino is a null mode]
+The neutral generation triple is the radial--transport ($u$--$\Theta$) null sector: massless,
+electrically neutral ($n_\A=0$), and null (zero contrast) \cite{KrederParticles}.
+\end{upstreamresult}
+
+\section{The magnetic field as a closure object}
+
+\begin{principle}[A magnetic field is background phase curvature]
+\label{prin:Bfield}
+A magnetic field is not external to closure.  It is a background configuration $\A_{\rm bg}(q)$ of the
+native phase connection, varying across the configuration sector $q$, with field strength the phase
+curvature
+\[
+  F=d\A_{\rm bg},\qquad B\ \leftrightarrow\ F .
+\]
+This is the static spatial part of the same phase curvature whose collapsed representative is Maxwell
+theory \cite{KrederParticles}.  ``External'' means only that the test mode does not source it; it is
+sourced by other charged modes (the magnet currents, i.e.\ their $\A$-response).  The field therefore
+couples to a test mode only through the phase sector --- nowhere else --- and enters the projection as
+a phase.
+\end{principle}
+
+\section{The trajectory as an inverse transform}
+
+\subsection{The closure mode in reciprocal space}
+
+A free charged test mode of definite momentum has reciprocal amplitude $F_K(G)$ peaked at a single
+$G_0$; the peak location $G_0$ is the closure-space momentum (a wavevector, not a position).  Its real
+track is the inverse transform of $F_K(G)$.
+
+\subsection{The field enters as a minimal-coupling phase}
+
+By Principle~\ref{prin:Bfield} the field can enter the projection only through the phase.  As the mode
+transports through the background connection it accumulates background phase $\Phi_{\rm bg}(X)=\oint\A_{\rm bg}$
+weighted by its charge $n_\A$, so the transform kernel acquires this phase:
+\[
+  e^{-iGX}\ \longrightarrow\ e^{-i\,[\,GX+n_\A\Phi_{\rm bg}(X)\,]},
+\qquad
+  \mathrm{track}(X)=\int F_K(G)\,e^{-i\,[\,GX+n_\A\Phi_{\rm bg}(X)\,]}\dd\mustar(G).
+\]
+This is the closure form of minimal coupling: the connection is added in the exponent, forced by the
+field being a phase-sector configuration.
+
+\begin{theorem}[Curved track from stationary phase]
+\label{thm:curve}
+The real track is the support of the inverse transform, i.e.\ where the exponent is stationary in
+$X$.  With $F_K$ peaked at $G_0$,
+\[
+  \partial_X\!\left[G_0 X+n_\A\Phi_{\rm bg}(X)\right]=0
+  \quad\Longrightarrow\quad
+  G_0+n_\A\,\partial_X\Phi_{\rm bg}=0 .
+\]
+Since $\partial_X\Phi_{\rm bg}=\A_{\rm bg}$ has curl $F=B$, differentiating along the path gives the
+reciprocal momentum rotating at a constant rate,
+\[
+  \frac{dG_0}{ds}=-n_\A F\,\hat u,
+\]
+so $G_0$ traces a circle.  With $|G_0|=p$ the momentum and $n_\A=q$ the charge, the curvature radius is
+\[
+  \boxed{\ r=\frac{p}{n_\A F}=\frac{p}{qB}\ \Longleftrightarrow\ p=qrB.\ }
+\]
+\end{theorem}
+
+\begin{remark}[The conjugacy, not an identity]
+The classical relation $p=qrB$ is not a direct identity between a closure radius and a real radius.
+It is the \emph{Fourier conjugacy} of the inverse transform: the real-space track (position $X$) is
+the transform of the reciprocal momentum mode ($G_0$), so momentum $p$ (reciprocal) is conjugate to,
+and sets the scale of, the real-space curvature $r$.  The proportionality $p\propto r$ is the
+signature of the reciprocal--real inversion, not of identity.  An earlier reading that treated $\Pi$
+as identity-plus-a-constant missed this inverse; the curvature is the stationary-phase image of the
+momentum mode.
+\end{remark}
+
+\begin{remark}[Radius from phase, envelope from the measure]
+The radius is fixed by the stationary phase (the kernel exponent); the measure $\dd\mustar$ weights
+$F_K(G)$ and sets the track's \emph{envelope} --- its localization and ionization (bubble-density)
+profile.  This is the same split as the double slit, where fringe positions come from the character
+and the envelope from the measure \cite{KrederProjMethod}.
+\end{remark}
+
+\subsection{Calibration: one normalization, the charge quantum}
+
+Matching $r=p/(n_\A F)$ to the measured $p=qrB$ identifies the projection of each object:
+transport momentum $p$ maps to momentum (identity, $\Pi_{\rm tr}(R_u)=p$ \cite{KrederOrigin}); phase
+winding $n_\A\in\Z$ maps to charge $q=n_\A e$; and phase curvature $F$ maps to $B$ in Tesla.  The only
+dimensionful normalization is the charge quantum $e$, already implied by the winding quantization
+$n_\A\in\Z$.  The worked track ($r\simeq0.056$~m, $B=1.7$~T, $p\simeq28$~MeV/c \cite{Woithe2018})
+calibrates it; $\Pi$ for a charged track is then fixed.
+
+\section{The decay kink as a reciprocal mode split}
+
+\subsection{A decay is a split in reciprocal space}
+
+A decay $\pi^+\to\mu^+\,\nu$ is a transformation of the closure mode: the single reciprocal mode of the
+pion ($F_\pi$ peaked at $G_\pi$) splits into two, $F_\mu$ at $G_\mu$ and $F_\nu$ at $G_\nu$.  Momentum
+conservation in reciprocal space is simply
+\[
+  G_\pi=G_\mu+G_\nu .
+\]
+
+\begin{proposition}[The neutrino carries momentum but no track]
+\label{prop:nu}
+The neutrino is the radial--transport null mode (Upstream Result 3): it has a reciprocal momentum
+$G_\nu$ but $n_\A=0$ (neutral) and zero contrast (null).  Its inverse transform therefore has no
+minimal-coupling phase (no field response) and no contrast envelope (no bubbles): it carries $G_\nu$
+yet projects to no visible track.
+\end{proposition}
+
+\subsection{The kink}
+
+The daughter tracks are the inverse transforms of $F_\mu$ and $F_\nu$.  The muon track is a curved arc
+of curvature $r_\mu=G_\mu/(qB)$ (Theorem~\ref{thm:curve}); the neutrino is invisible
+(Proposition~\ref{prop:nu}).  Because the neutrino removed $G_\nu=G_\pi-G_\mu$, the muon momentum
+$G_\mu\neq G_\pi$, so the muon arc differs from the pion arc in both curvature and direction.
+
+\begin{theorem}[The kink is the projected momentum split]
+\label{thm:kink}
+The angle between the pion and muon tracks at the decay point is the real-space image of the
+reciprocal momentum conservation $G_\pi=G_\mu+G_\nu$:
+\[
+  \sin\theta_{\rm kink}=\frac{|G_{\nu\perp}|}{|G_\mu|},
+\]
+the transverse missing (neutrino) momentum over the muon momentum.  In particular a kink exists if and
+only if $G_\mu\neq G_\pi$, i.e.\ if and only if an invisible mode carried off $G_\nu\neq0$.
+\end{theorem}
+
+\begin{corollary}[The kink proves an invisible mode --- and it is a null mode]
+\label{cor:proof}
+If the pion transformed into the muon alone, momentum conservation would give $G_\mu=G_\pi$, no
+direction change, and no kink.  The observed kink therefore proves a second, invisible emitted
+particle.  In closure this invisible particle is necessarily a null neutral mode
+(Proposition~\ref{prop:nu}): only a mode with $n_\A=0$ and zero contrast carries reciprocal momentum
+while projecting to no track.  The framework's neutrino (the $u$--$\Theta$ null triple) is exactly
+such a mode, so the invisible-neutrino kink is predicted, not fitted.
+\end{corollary}
+
+\section{Pair production: charge sign and the null photon}
+
+Pair production $\gamma\to e^+e^-$ is the inverse of the kink --- a reciprocal split run from an
+invisible parent to a visible pair --- and it tests two things at once: the \emph{sign} of charge and
+the photon as a null mode.
+
+\subsection{Charge sign from conjugate winding}
+
+\begin{theorem}[Opposite curvature from conjugate winding]
+\label{thm:sign}
+Charge is the \emph{signed} phase winding $n_\A=\tfrac1{2\pi}\oint d(\arg\Phihat)\in\Z$.  The
+conjugation $\calC$ reverses the winding ($\arg\Phihat\to-\arg\Phihat$), so a particle and its
+antiparticle are conjugate windings $n_\A=\mp1$.  In the trajectory transform the momentum rotates as
+$dG_0/ds=-n_\A F\,\hat u$ (Theorem~\ref{thm:curve}), so the curvature \emph{sense} is the sign of
+$n_\A$: in one field $F=B$ the electron ($n_\A=-1$) and positron ($n_\A=+1$) curve in opposite
+directions.  The sign is the orientation of the phase winding, carried through the transform with no
+added input.
+\end{theorem}
+
+\subsection{The photon leaves no track}
+
+The photon is the pure-$\A$ null mode (the $\Theta$-decoupled, gauge-neutral $U(1)_Q$ combination): a
+propagating phase oscillation with net winding $n_\A=0$ and zero contrast.  In the transform, $n_\A=0$
+gives no minimal-coupling phase (no curvature) and zero contrast gives no envelope from $\dd\mustar$
+(no bubbles).  The photon carries reciprocal momentum $G_\gamma$ but projects to no track --- the same
+null mechanism as the neutrino, in the phase sector rather than the radial.
+
+\subsection{Pair production as a null-mode split}
+
+\begin{theorem}[Pair production]
+\label{thm:pair}
+The split $G_\gamma=G_1+G_2$ conserves reciprocal momentum and winding:
+$n_\A^\gamma=0=n_1+n_2=(-1)+(+1)$.  Winding conservation forces the daughters to be a
+\emph{conjugate pair} (particle and antiparticle).  Inverse-transforming: the photon is trackless
+(null parent), and the two daughters are opposite-curvature arcs (Theorem~\ref{thm:sign}) emerging
+from a vertex with no incoming track --- the ``$V$ from nowhere.''  The threshold is the conversion
+of null reciprocal momentum into two contrast-bearing (massive) modes: $G_\gamma$ must cover both
+daughters' rest contrast, $E_\gamma>2m_e$ (twice the electron radial depth).
+\end{theorem}
+
+\subsection{Energy sharing and opening angle from the kernel}
+
+The distribution of the split --- which daughter takes what fraction $z$ of $G_\gamma$, and the
+opening angle --- is not imported phase space; it is the inverse-transform amplitude, i.e.\ the
+boundary-character overlap weighted by the measure.  Since $G_1+G_2=G_\gamma$ is fixed by
+conservation, the kinematic phase is common to all $z$ and the $z$-dependence lives entirely in the
+measure weighting of the partition.
+
+\begin{proposition}[Energy-sharing distribution]
+\label{prop:Pz}
+With the e$^-$ taking fraction $z$ and the e$^+$ fraction $1-z$ of $G_\gamma$, the four-real-dimensional
+ball measure contributes a phase-space factor $z^3(1-z)^3$ (the flat polar $\rho^3$ per daughter),
+modulated by the exact-normalized shell weight $(1-\|z\|^2)^{-4}$, which favors a deep
+(large-fraction) daughter:
+\[
+  \boxed{\ P(z)\ \propto\ z^3(1-z)^3\cdot S(z),\quad
+  S(z)=\bigl[\,\text{shell skew from }(1-\rho^2)^{-4}\,\bigr].\ }
+\]
+The bare phase space $z^3(1-z)^3$ peaks at the symmetric split $z=\tfrac12$; the measure skew $S(z)$
+favors asymmetric sharing (one deep daughter).  The competition gives a distribution flatter than
+phase space with lifted asymmetric tails.  Both the sharing and the opening angle therefore come from
+the kernel: the angle scales as the daughters' rest contrast over the photon momentum,
+$\theta\sim m_e/E_\gamma$ (the measure setting the transverse spread at the rest-contrast scale).
+\end{proposition}
+
+\begin{remark}[What is derived and what the exponent needs]
+The \emph{form} $P(z)\propto z^3(1-z)^3\,S(z)$ and the \emph{qualitative} result (phase-space symmetric
+peak partially flattened/skewed toward asymmetric by the deep-favoring measure) are derived from the
+ball measure and the $(1-\|z\|^2)^{-4}$ weight; the angle scaling $\theta\sim m_e/E_\gamma$ follows
+from the rest-contrast-to-momentum ratio.  The exact exponent of the skew $S(z)$ requires the careful
+mapping of the energy fraction $z$ to the daughters' reciprocal radii $\rho_1,\rho_2$ on the
+$\CH^2$ shell and the constrained-partition integral $\int e_\gamma(x)e^{-iG_1x}e^{-iG_2x}\dd\mustar$;
+this is a concrete computation, the two-daughter analog of the double-slit channel amplitude
+$f_i(G)=\int e_i(x)e^{-iGx}dx$.
+\end{remark}
+
+\section{What the example reads off $\Pi$, and what it validates}
+\label{sec:reads}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Closure object (reciprocal) & Real-space (projected) & Role of $\Pi$ \\
+\midrule
+transport momentum $p=|R_u|$ & momentum $p$ & identity \cite{KrederOrigin} \\
+phase winding $n_\A\in\Z$ & charge $q=n_\A e$ & charge quantum $e$ \\
+phase curvature $F=d\A_{\rm bg}$ & field $B$ (Tesla) & $\times e^{-1}$ \\
+momentum mode $F_K(G)$ at $G_0$ & curved track radius $r=p/(qB)$ & inverse transform (stationary phase) \\
+measure $\dd\mustar$ & ionization envelope & bubble-density profile \\
+reciprocal split $G_\pi=G_\mu+G_\nu$ & decay kink & inverse transform of the split \\
+null mode ($n_\A=0$, null) & no track, carries $G$ & invisible neutrino / photon \\
+signed winding $n_\A=\pm1$ & opposite curvature & particle/antiparticle (conjugate winding) \\
+null split $G_\gamma=G_1+G_2$ & pair-production ``$V$ from nowhere'' & inverse transform of null-parent split \\
+measure on the partition & energy sharing $P(z)$, angle $\theta\sim m_e/E_\gamma$ & $\dd\mustar$ on the split \\
+deposit rate $-dp/ds$ into medium & ionization $=$ visibility; spiral pitch & $\dd\mustar$ overlap with medium \\
+shrinking $p(s)$ at fixed $F$ & inward spiral $r(s)=p(s)/(qB)$ & inverse transform, varying $p$ \\
+energy link $+$ cycle (time) link & joules, seconds, MeV/c, Tesla & the two human-unit constants \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The curved track (the training example) fixes $\Pi$ as the inverse transform with one normalization
+(the charge quantum).  Three held-out tests then follow without new input: the decay kink (visible
+$\to$ invisible, the null neutrino), pair production (invisible $\to$ visible, the null photon and the
+conjugate-winding sign), the energy-sharing/opening-angle distribution (the measure on the split), and
+the spiral (continuous momentum deposit, $r(s)=p(s)/(qB)$ with $p$ decreasing).  The projection
+mechanism, read off a single curved track, predicts the decay geometry, the particle/antiparticle
+sign, the invisible neutrino and photon, the shape of the energy-sharing distribution, and the
+inward-curling spiral --- all from the same inverse transform against the measure.  The spiral
+additionally identifies visibility itself with reciprocal-momentum deposit
+(Proposition~\ref{prop:visibility}), unifying the curvature and ionization readouts, and locates the
+bridge to human units in the deposit rate $dp/ds$ via just two constants --- an energy link and a
+DRK-cycle (time) link (Remark~\ref{rem:humanunits}).
+
+\section{The spiral: energy loss as reciprocal-momentum deposit}
+
+A low-energy charged track that curls into a tightening spiral, the radius $r$ shrinking continuously
+until the track terminates, is the third held-out test.  By Theorem~\ref{thm:curve} a shrinking $r$ at
+fixed field means a shrinking momentum, $r(s)=p(s)/(qB)$ with $p(s)$ decreasing along the arc length
+$s$.  The content is to derive \emph{why} $p$ decreases from closure, not to assume it, and to show
+this needs no new $\Pi$.
+
+\subsection{Why the transport momentum decreases}
+
+The chamber medium (liquid hydrogen) is a dense background of other charged modes --- their $\A$ and
+$\Theta$ content.  As the test mode transports through this background it interacts with the medium
+modes, and each interaction is a small reciprocal-space exchange: the test mode transfers a quantum of
+reciprocal momentum $\delta G$ to a medium mode (kicking it into excitation).  Total reciprocal
+momentum is conserved (as in the kink and pair splits), so each transfer reduces the test mode's
+$G_0$:
+\[
+  \frac{dp}{ds} \;=\; -\,\Gamma(s),\qquad
+  \Gamma(s)=\Bigl(\text{rate of reciprocal-momentum deposit into medium modes}\Bigr)\ge 0 .
+\]
+
+\begin{proposition}[Visibility is momentum deposit]
+\label{prop:visibility}
+The deposited reciprocal momentum is exactly what excites the medium modes into the contrast (bubble)
+envelope read out by $\dd\mustar$.  Hence the track is \emph{visible because} it is losing momentum to
+the medium: the ionization (bubble density) is the deposit rate $\Gamma(s)=-dp/ds$, and the curling is
+$r(s)=p(s)/(qB)$ tracking the shrinking $p$.  A mode that deposits nothing ($\Gamma=0$) is invisible
+--- precisely the null modes (neutrino, photon, Propositions~\ref{prop:nu} and the photon above), which
+carry $G$ but excite no medium contrast and leave no track.
+\end{proposition}
+
+This unifies two readings of $\Pi$ that were previously separate: the \emph{curvature} (from the
+stationary phase) and the \emph{ionization envelope} (from the measure $\dd\mustar$) are the same
+process seen twice --- the deposit of reciprocal momentum into the medium.  One axis, the deposit rate
+$\Gamma$, orders the whole zoo: the spiral is the heavy-deposit extreme (curling tightly to a stop as
+$p\to0$); the near-straight high-momentum beam track is the light-deposit case (large $p$, small
+relative curvature and ionization); and the null modes are the zero-deposit, invisible case.
+
+\subsection{The spiral shape and the human-units normalization}
+
+Integrating $dp/ds=-\Gamma$ gives the curve through $r(s)=p(s)/(qB)$.  A constant fractional loss
+($\Gamma\propto p$, the dense-medium regime where each interaction takes a fixed fraction of the
+remaining momentum) gives an exponential $p(s)=p_0 e^{-s/\ell}$ and a logarithmic spiral (radius
+shrinking by a fixed factor per turn); a constant absolute loss ($\Gamma$ constant) gives an
+Archimedean spiral.  In either case the spiral winds inward monotonically and terminates at a point
+($p\to0$, the mode thermalized with the medium), exactly as observed.  The deposit rate $\Gamma$ is
+set by the measure-weighted overlap of the test mode with the medium's mode density --- the same kind
+of $\dd\mustar$-weighted overlap integral as the kink angle and $P(z)$ --- so denser medium gives
+faster loss and a tighter spiral, making the spiral pitch a predictive readout of the medium density.
+
+\begin{remark}[The deposit rate is the bridge to human units]
+\label{rem:humanunits}
+The deposit rate $dp/ds$ is the natural carrier of the conversion from closure quantities to human
+units, and that conversion rests on exactly two fundamental links:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item an \emph{energy link} --- closure contrast (the radial depth $\Theta$, mass $\propto\cosh^3$) to
+joules; and
+\item a \emph{time link} --- one DRK reproduction cycle of $\TK$ to seconds.
+\end{enumerate}
+Every other engineering unit is built from these two together with the charge quantum $e$: a length is
+a (closure cycle)$\times$(transport rate), a momentum is (energy link)$/$(transport speed), and the
+field $B$ in Tesla is the phase curvature $F$ in units of $e^{-1}$ (the table in
+Section~\ref{sec:reads}).  The spiral makes this concrete: $dp/ds$ is a closure-native deposit rate
+(reciprocal momentum per reproduction step), and turning it into MeV/c per metre --- the measured
+ionization energy-loss curve --- is precisely applying the energy link and the time/cycle link.  The
+shape of the spiral (logarithmic vs.\ Archimedean, the pitch) is closure-derived structure; its
+\emph{calibration} to a measured $dE/dx$ is the energy-and-cycle normalization, the same two constants
+that fix every other dimensionful prediction in the framework.
+\end{remark}
+
+\section{Open items}
+
+\begin{remark}[Exact distributions from the partition integral]
+The kink angle (Theorem~\ref{thm:kink}) and the energy-sharing $P(z)$ (Proposition~\ref{prop:Pz}) are
+both fixed by the kernel: the kinematics by the boundary character (momentum conservation), the
+distributions by the measure on the reciprocal split.  Their exact closed forms --- the skew exponent
+of $S(z)$ and the full angular distribution --- require the constrained-partition integral
+$\int e(x)\prod_i e^{-iG_ix}\dd\mustar$, the multi-daughter analog of the double-slit channel
+amplitude.  The form ($P(z)\propto z^3(1-z)^3\,S(z)$) and qualitative shape (asymmetric-favoring) are
+derived; the exact exponent is the concrete computation this sets up.
+\end{remark}
+
+\begin{remark}[The two human-unit constants]
+The framework's only dimensionful inputs reduce to the charge quantum $e$ and the two links of
+Remark~\ref{rem:humanunits}: an energy link (closure contrast to joules) and a time link (one DRK
+reproduction cycle to seconds).  Calibrating the spiral's deposit rate $dp/ds$ to a measured
+ionization energy-loss curve $dE/dx$ is one instance of fixing these; the exact closure value of
+$\Gamma$ (the measure-weighted overlap with the medium mode density) is a concrete computation of the
+same family as $P(z)$ and the kink angle.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{KrederProjMethod} K. J. Kreder III, \emph{Projection Methodology for DRK Closure Space: The Double Slit as a Phase-Sector Specialization}, preprint, 2026.
+\bibitem{KrederParticles} K. J. Kreder III, \emph{Particles as Closure-Response Modes}, preprint, 2026.
+\bibitem{KrederForces} K. J. Kreder III, \emph{A Sectoral Response Calculus for Exact Closure (Generalized Forces)}, preprint, 2026.
+\bibitem{KrederOrigin} K. J. Kreder III, \emph{The Origin of Energy, Time, Momentum, and Mass}, preprint, 2026.
+\bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
+\bibitem{Woithe2018} J. Woithe, R. Schmidt, F. Naumann, \emph{Student worksheet \& solutions: Bubble chamber pictures}, CERN S'Cool LAB, 2018 (CC BY 4.0); CERN $2$~m bubble chamber, $B=1.7$~T.
+\end{thebibliography}
+
+\end{document}

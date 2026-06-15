@@ -1,4 +1,10 @@
 # TeX Source
 
-Standalone TeX source has not been reconstructed in this FPL workspace yet.
-The working source artifact for formalization is the PDF in `../pdf/`.
+`main.tex` is a reconstructed standalone LaTeX source for the current thermodynamics PDF in
+`../pdf/`.
+
+Build from this directory with:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```

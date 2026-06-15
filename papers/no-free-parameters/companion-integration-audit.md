@@ -15,7 +15,7 @@ source text for exact comparison.
 
 | Companion section | Unified manuscript analogue | Lean analogue |
 | --- | --- | --- |
-| Abstract | Rigidity Track I opening paragraphs | `Drk.Papers.ScalarObstructionRigidity` module doc |
+| Abstract | Scalar-obstruction opening paragraphs | `Drk.Papers.ScalarObstructionRigidity` module doc |
 | 1 Motivation | Local Perturbative Rigidity; Consequence for the Fixed Point Law | scalar-only obstruction packages in `Basic`, reproduction primitives in `Common.Reproduction` |
 | 2 Background family and perturbation class | Background Family and Perturbation Class | `BergmanBranchDimensionData`, perturbative witness structures |
 | Remark 1 | Perturbative status remark | theorem-interface approach in `ScalarObstructionRigidity.lean` |

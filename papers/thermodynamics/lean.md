@@ -80,3 +80,16 @@ Mathlib inputs now used or identified for this paper:
   finite and measure-level Jensen routes for entropy monotonicity.
 
 The remaining analytic boundary is tracked in `gaps.md`.
+
+Navier-Stokes handoff:
+
+- The dominant-balance paper consumes this layer as
+  `ExactThermodynamicFunctionalInheritance`,
+  `ExactThermodynamicMonotonicity`,
+  `ExactThermodynamicConcentrationControl`,
+  `ExactThermodynamicConcentrationChannelAudit`, and
+  `ExactThermodynamicCriticalChannelCoverageAudit`.
+- The open theorem is not entropy monotonicity alone; it is the finite-interval
+  fluid-sector concentration control for the selected continuation-critical
+  channel, with exact-normalized provenance and no coarse-grained or
+  subcritical-only proxy.

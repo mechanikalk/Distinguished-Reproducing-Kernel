@@ -1,0 +1,4617 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\newtheorem{programtarget}[theorem]{Program Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\gfin}{\Lie g_{\mathrm{fin}}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Stable}{\operatorname{Stable}}
+\newcommand{\Qdrk}{Q_{\mathrm{DRK}}}
+\newcommand{\TK}{T_K}
+\newcommand{\SigmaClosed}{\Sigma'}
+
+\title{\textbf{Particles from the Equivariant DRK Response Jet}\\
+\large A TeX-only derivation draft from finite \(\CH^2\) symmetry and closure-response prolongation}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This working draft develops a particle derivation without importing fields or
+Standard Model particle rows.  The upstream inputs are: first, the Fixed Point
+Law selection of the canonically normalized \(\CH^2\) branch
+\cite{KrederFPL,KrederCH2Admissibility}; second, the finite closure symmetry of
+that branch \cite{KrederFiniteClosureSymmetryCH2},
+\[
+  \Gfin=S(\U(3)\times \U(2))
+  \cong
+  \frac{\SU(3)\times \SU(2)\times \U(1)}{\mathbb Z_6};
+\]
+and third, the covariant closure-response jet of the Distinguished
+Reproducing Kernel closure update
+\cite{KrederDRK,KrederUnifiedClosureResponse,KrederSectoralResponse}
+\[
+  \TK(\Sigma)=(K,\SigmaClosed).
+\]
+The proposed particle principle is that realized particles are not imported
+fields.  They are stable, exactly reclosed, irreducible components of the
+\(\Gfin\)-equivariant response jet.  The finite symmetry supplies the allowed
+compact representation labels; the response jet supplies the operator owners;
+and spectral/reclosure stability decides which candidates are realized.
+\end{abstract}
+
+\section{Ground rule}
+
+This document is a mathematical derivation draft only.  No Lean formalization
+is assumed or extended here.  The purpose is to identify the theorem spine
+before any formal API or certificate layer is written.
+
+\section{Import discipline audit}
+
+The paper uses the word ``particle'' as a theorem target, not as an imported
+field-theory object.  The allowed inputs are DRK closure facts already proved or
+accepted upstream in this project:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.45\linewidth}p{0.24\linewidth}@{}}
+\toprule
+Upstream input & Role in this draft & Source \\
+\midrule
+\(\TK\) &
+Distinguished Reproducing Kernel closure-update object and response owner &
+\cite{KrederDRK,KrederFPL} \\
+\(\CH^2\) &
+canonically normalized complex-hyperbolic branch selected by exact DRK closure &
+\cite{KrederFPL,KrederCH2Admissibility} \\
+\(S(\U(3)\times\U(2))\) &
+finite compact symmetry from rank-three carrier, rank-two local frame, and
+shared scalar normalization &
+\cite{KrederFiniteClosureSymmetryCH2} \\
+\(\displaystyle Q=\frac16A_1+\frac12Y_2\) &
+determinant-locked residual scalar coordinate for quotient labels &
+\cite{KrederFiniteClosureSymmetryCH2} \\
+\(\Jet_K^{(r)}\) &
+covariant closure-response jet and sectoral derivative hierarchy &
+\cite{KrederUnifiedClosureResponse,KrederSectoralResponse} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Everything else must be produced by a closure owner, an exact reclosure test,
+and a spectral/source stability test.  In particular:
+\begin{itemize}[leftmargin=2em]
+  \item Allowed theorem objects are closure owners, quotient labels, and stable
+  rows.
+  \item Allowed downstream labels include reader-guide names such as
+  ``lepton-like'', ``quark-like'', ``photon-like'', and ``Higgs-like''.
+  \item Forbidden imports include fields, gauge packages, family indices,
+  charge assignments, and mass parameters.
+\end{itemize}
+Whenever a familiar word is used with the suffix ``-like'', it is only a
+collapsed reading after the DRK tests have closed.  It cannot supply a row,
+operator, coupling, source, spin, mass, generation count, or interaction law.
+Reader guidance is allowed, but it must be explicitly labeled as a remark:
+\[
+  \text{reader guide}\ne\text{theorem hypothesis}.
+\]
+Such remarks may explain why a DRK owner resembles a familiar physics object,
+but they may not be used inside a proof unless the corresponding closure owner,
+reclosure gate, and stability witness have already been established.
+
+\section{Upstream DRK structure}
+
+\begin{upstreamresult}[FPL-selected branch]
+Exact representative-level DRK closure selects the canonically normalized
+complex hyperbolic branch
+\cite{KrederFPL,KrederCH2Admissibility}
+\[
+  (\Sigma,g_*)\cong \CH^2.
+\]
+\end{upstreamresult}
+
+\begin{upstreamresult}[Finite closure symmetry of \(\CH^2\)]
+The selected \(\CH^2\) branch carries a rank-three homogeneous carrier
+\cite{KrederFiniteClosureSymmetryCH2}
+\[
+  V\cong \C^{2,1},
+\]
+and each finite interior evaluation \(x\in\CH^2\) carries a positive rank-two
+local frame
+\[
+  E_x=L_x^\perp\cong \C^2.
+\]
+Representative-level exact closure identifies the carrier and local-frame
+scalar channels.  The resulting compact finite closure symmetry is
+\[
+  \Gfin=S(\U(V_{\mathrm{fin}})\times \U(E_x))
+  \cong S(\U(3)\times \U(2)).
+\]
+It has simple-factor presentation
+\[
+  S(\U(3)\times \U(2))
+  \cong
+  \frac{\SU(3)\times \SU(2)\times \U(1)}{\mathbb Z_6}.
+\]
+\end{upstreamresult}
+
+\begin{upstreamresult}[Quotient residual scalar]
+The determinant-locked quotient lattice gives the normalized residual scalar
+coordinate \cite{KrederFiniteClosureSymmetryCH2}
+\[
+  Q=\frac{A_1}{6}+\frac{Y_2}{2}
+   =\frac{A_1+3Y_2}{6}.
+\]
+For the first carrier/local-frame representatives one obtains quotient weights
+\[
+  0,\qquad -1,\qquad \frac23,\qquad -\frac13.
+\]
+These are admissible quotient labels only.  They are not particles until a
+closure-response stability theorem promotes them.
+\end{upstreamresult}
+
+\section{The response jet}
+
+Let the resolved closure-response directions be
+\[
+  X_A\in\{q,u,A,\Theta\},
+\]
+where \(q\) denotes configuration response, \(u\) transport/update response,
+\(A\) phase/connection response, and \(\Theta\) radial/modulus response.
+
+\begin{definition}[Closure-response jet]
+The order-\(r\) DRK closure-response jet
+\cite{KrederUnifiedClosureResponse,KrederSectoralResponse} is
+\[
+  \Jet_K^{(r)}
+  =
+  \{\TK,\ R_A,\ H_{AB},\ T_{ABC},\ Q_{ABCD},\ldots,
+  D_{A_r}\cdots D_{A_1}\TK\},
+\]
+where
+\[
+  R_A=D_A\TK,\qquad
+  H_{AB}=D_BD_A\TK,\qquad
+  T_{ABC}=D_CD_BD_A\TK,\qquad
+  Q_{ABCD}=D_DD_CD_BD_A\TK.
+\]
+\end{definition}
+
+\begin{definition}[Equivariant response jet]
+The response jet is \(\Gfin\)-equivariant when the finite carrier/frame action
+on the selected \(\CH^2\) branch lifts to the admissible response directions
+and commutes with closure differentiation:
+\[
+  g\cdot(D_A\TK)=D_{g\cdot A}(g\cdot\TK),
+  \qquad g\in \Gfin,
+\]
+and similarly for higher response derivatives.
+\end{definition}
+
+\begin{programtarget}[Equivariance theorem]
+Prove that exact closure on the selected \(\CH^2\) branch gives a
+\(\Gfin\)-equivariant response jet.  This is the first theorem needed before
+particles can be read from symmetry-restricted jet components.
+\end{programtarget}
+
+\section{The finite Lie algebra seen by the jet}
+
+The compact determinant-locked group is
+\[
+  \Gfin=S(\U(3)\times\U(2))
+  =
+  \{(U,V)\in \U(3)\times\U(2):\det U\,\det V=1\}.
+\]
+Its Lie algebra is
+\[
+  \gfin
+  =
+  \{(X,Y)\in \Lie u(3)\oplus \Lie u(2):
+    \operatorname{tr}X+\operatorname{tr}Y=0\}.
+\]
+Consequently
+\[
+  \gfin
+  \cong
+  \Lie{su}(3)\oplus \Lie{su}(2)\oplus \Lie u(1)_Q.
+\]
+The residual scalar direction is not an independent electromagnetic input.  It
+is the determinant-compatible scalar line left after the carrier and
+local-frame phases have been locked.
+
+\begin{proposition}[Internal representation inventory]
+Before any stability calculation, the finite symmetry restricts all low-order
+response owners to representations built from
+\[
+  \mathbf 3,\quad \overline{\mathbf 3},\quad
+  \mathbf 2,\quad \overline{\mathbf 2},\quad
+  \ad\Lie{su}(3),\quad
+  \ad\Lie{su}(2),\quad
+  \Lie u(1)_Q,
+\]
+subject to the \(\mathbb Z_6\) center compatibility inherited from
+\(\Gfin\).
+\end{proposition}
+
+\begin{proof}
+The finite carrier has rank three and the finite local frame has rank two.
+The compact closure symmetry is determinant-locked, so carrier and local-frame
+representations cannot carry independent scalar phases.  Therefore every
+finite response owner transforms through representations of
+\(S(\U(3)\times\U(2))\), equivalently through the simple-factor presentation
+modulo the common \(\mathbb Z_6\) kernel.
+\end{proof}
+
+\section{Particle principle}
+
+\begin{definition}[Particle candidate]
+A particle candidate is a triple
+\[
+  (\eta,\mathcal O,\tau),
+\]
+where \(\eta\) is an irreducible \(\Gfin\)-compatible representation label,
+\(\mathcal O\) is a closure-response jet owner, and \(\tau\) is a candidate
+row type.  The row type may be a massive isolated spectral row, a massless
+source/Green row, or a composite row of a closed paired sector system.
+\end{definition}
+
+\begin{definition}[Realized particle row]
+A particle candidate is realized when:
+\begin{enumerate}[label=(\roman*)]
+  \item its representation label descends through the \(\mathbb Z_6\) quotient;
+  \item its response owner is produced by the DRK jet, not imported as a field;
+  \item its owner is closed by exact reclosure, possibly as a paired mixed
+  sector system;
+  \item its row is either a massive isolated finite-rank spectral row or a
+  massless source-stable Green row;
+  \item its row is persistent under admissible closure transport;
+  \item it is not a duplicate of another accepted carrier/frame response row;
+  \item any classical field reading is obtained only as a collapsed
+  representative.
+\end{enumerate}
+\end{definition}
+
+\begin{programtarget}[Particle selection theorem]
+Show that every first stable particle row is an irreducible, exactly reclosed
+component of the \(\Gfin\)-equivariant closure-response jet.  Conversely, show
+that no quotient label or jet component becomes a particle row without the
+stability and reclosure tests.
+\end{programtarget}
+
+\section{Second-order jet as the first workbench}
+
+The first genuinely useful particle workbench is the second response matrix
+\[
+  H_K=
+  \begin{pmatrix}
+  H_{qq} & H_{qu} & H_{qA} & H_{q\Theta}\\
+  H_{uq} & H_{uu} & H_{uA} & H_{u\Theta}\\
+  H_{Aq} & H_{Au} & H_{AA} & H_{A\Theta}\\
+  H_{\Theta q} & H_{\Theta u} & H_{\Theta A} & H_{\Theta\Theta}
+  \end{pmatrix}.
+\]
+The matrix is not a particle table.  It is the lowest-order interaction
+skeleton from which particle candidates can be extracted after symmetry
+decomposition and stability.
+
+\begin{center}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.40\linewidth}p{0.34\linewidth}@{}}
+\toprule
+Jet owner & Symmetry reading & Particle-program role \\
+\midrule
+\(H_{AA}\) & \(\ad\Lie{su}(3)\oplus\ad\Lie{su}(2)\oplus\Lie u(1)_Q\)
+  & response-boson candidates \\
+\(H_{uu}\) & transport self-response on admissible class sectors
+  & matter inertia/stability pencils \\
+\(H_{\Theta\Theta}\) & radial scalar susceptibility
+  & radial masslike or dark-closure candidates \\
+\(H_{uA}\) & transport--phase coupling
+  & quotient-weighted transport, local-frame phase activity, transitions \\
+\(H_{u\Theta}\) & transport--radial coupling
+  & variable inertia and mass response \\
+\(H_{A\Theta}\) & phase--radial coupling
+  & residual scalar, source/Green, mixed response \\
+\(H_{qq}\) & configuration self-response
+  & geometry, interface, carrier texture \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How to read the entries}
+
+The convention is
+\[
+  H_{SA}=D_A R_S=D_A D_S\TK,
+\]
+where the row \(S\) is the responding sector and the column \(A\) is the
+perturbing sector.  Thus \(H_{uA}\) is not the same reading as \(H_{Au}\):
+the first asks how transport response changes under phase displacement, while
+the second asks how phase response changes under transport displacement.  When
+the exact response connection is torsion-free or when a symmetric Hessian
+representative is selected, paired entries may become related, but that
+relation is an additional theorem, not a convention.
+
+\subsection{Diagonal blocks}
+
+\paragraph{\(H_{qq}\): configuration self-response.}
+This is the second configuration response.  It owns geometry-side stiffness,
+carrier texture, interface behavior, and support changes of the realized
+configuration.  It should not immediately be read as a particle field.  Its
+first particle-program use is to decide whether a carrier-textured support is
+an isolated finite mode, an interface/composite response, or a rejected
+configuration defect.  In the quark branch this is the natural place to look
+for the common carrier texture operator before any named quark row is allowed.
+
+\paragraph{\(H_{uu}\): transport self-response.}
+This is the matter-promotion block.  Once a quotient class has been admitted,
+\(H_{uu}\) supplies the transport metric or inertia pencil on that class.  A
+matter particle row can appear only if this pencil has an isolated stable
+response row under exact reclosure.  The quotient weights
+\[
+  0,\quad -1,\quad \frac23,\quad -\frac13
+\]
+therefore enter \(H_{uu}\) as admissible labels for pencils, not as particles
+by themselves.
+
+\paragraph{\(H_{AA}\): phase self-response.}
+This is the phase-curvature or connection-susceptibility block.  Because the
+finite phase sector is constrained by
+\[
+  \gfin\cong \Lie{su}(3)\oplus\Lie{su}(2)\oplus\Lie u(1)_Q,
+\]
+the first representation inventory of response-boson candidates comes from
+this block:
+\[
+  \ad\Lie{su}(3),\qquad \ad\Lie{su}(2),\qquad \Lie u(1)_Q.
+\]
+This gives carrier-adjoint, local-frame-adjoint, and residual-scalar phase
+owners.  It does not yet decide which rows are massless, massive, confined, or
+stable.
+
+\paragraph{\(H_{\Theta\Theta}\): radial self-response.}
+This is radial susceptibility.  It owns dark-closure load, radial stiffness,
+and scalar amplitude response.  If a scalar amplitude row survives exact
+reclosure, it should come from this radial sector or from a constrained
+radial/local-frame reduction, not from an imported Higgs field.  The local
+frame \(E_x\cong\C^2\) supplies four real amplitude directions, but
+\(H_{\Theta\Theta}\) and its constraint couplings decide how many realized
+scalar rows remain.
+
+\subsection{Mixed blocks}
+
+\subsubsection*{Provisional owner labels}
+
+For the mixed second-order blocks we use ordered owner labels
+\[
+  \mathsf M_{S\leftarrow A}:=H_{SA}=D_A R_S=D_A D_S\TK,
+  \qquad S\ne A.
+\]
+The arrow points from the perturbing sector into the responding sector.  Thus
+\(\mathsf M_{u\leftarrow A}=H_{uA}\) means ``phase displacement changes
+transport response'', while \(\mathsf M_{A\leftarrow u}=H_{Au}\) means
+``transport displacement changes phase response''.  These are response-owner
+labels only.  A provisional particle-candidate label has the form
+\[
+  \mathsf M_{S\leftarrow A}[\rho;\lambda],
+\]
+where \(\rho\) is a \(\Gfin\)-compatible representation label and \(\lambda\)
+is a stable spectral/source row.  Until \(\lambda\) is proved isolated and
+exactly reclosed, the bracketed label is forbidden.
+
+For readability, the unordered coupling families will be called
+\[
+\begin{array}{ccl}
+\mathsf{KU} &:& q\text{--}u \quad\text{configuration--transport},\\
+\mathsf{GP} &:& q\text{--}A \quad\text{geometry--phase},\\
+\mathsf{GR} &:& q\text{--}\Theta \quad\text{geometry--radial},\\
+\mathsf{TP} &:& u\text{--}A \quad\text{transport--phase},\\
+\mathsf{TR} &:& u\text{--}\Theta \quad\text{transport--radial},\\
+\mathsf{PR} &:& A\text{--}\Theta \quad\text{phase--radial}.
+\end{array}
+\]
+The family code is only mnemonic; the mathematical object is always the
+ordered block \(\mathsf M_{S\leftarrow A}\).
+
+\subsubsection*{Ordered walkthrough}
+
+\paragraph{\(\mathsf M_{q\leftarrow u}=H_{qu}\): transport changes configuration response.}
+This block asks how the configuration response \(R_q\) changes when the
+update/transport sector is displaced.  Its primary role is kinematic support
+transport: whether a candidate carrier texture remains a closed configuration
+under motion, drift, or update.  It is the natural owner for moving-interface
+compatibility and for distinguishing a transported support from a newly
+created configuration defect.  It should feed the domain of \(H_{qq}\) and
+\(H_{uu}\), but it is not by itself a matter row.
+
+\paragraph{\(\mathsf M_{u\leftarrow q}=H_{uq}\): configuration changes transport response.}
+This block asks how the transport response \(R_u\) changes when the
+configuration sector is displaced.  It is the geometry-conditioned inertia
+owner: the transport pencil is being evaluated over a changing \(\CH^2\)
+support.  The expected collapsed readings are geodesic correction, inertial
+drag, or kinetic metric response.  In the particle program this block helps
+define which transport modes are admissible on a carrier texture before
+\(H_{uu}\) tests them for stable matter rows.
+
+\paragraph{\(\mathsf M_{q\leftarrow A}=H_{qA}\): phase changes configuration response.}
+This block asks how \(R_q\) changes under phase/connection displacement.  It
+is the phase-driven geometry-texture owner.  If a phase label changes the
+closure support, carrier texture, or interface response, that change belongs
+here before it can be read as a collapsed interaction effect.  This is a
+candidate route for phase-induced localization or source-routed deformation,
+but only after the phase owner has passed the quotient and source/Green tests.
+
+\paragraph{\(\mathsf M_{A\leftarrow q}=H_{Aq}\): configuration changes phase response.}
+This block asks how \(R_A\) changes under configuration displacement.  It is
+the localization owner for phase response on the selected \(\CH^2\) geometry.
+The finite phase algebra
+\(\Lie{su}(3)\oplus\Lie{su}(2)\oplus\Lie u(1)_Q\) is available only after it
+is made local on the carrier/frame geometry; \(H_{Aq}\) is one of the blocks
+that can do that.  Its tests should determine whether phase response is
+geometrically isolated, geometrically confined, or routed into a composite
+configuration response.
+
+\paragraph{\(\mathsf M_{q\leftarrow\Theta}=H_{q\Theta}\): radial displacement changes configuration response.}
+This block asks how \(R_q\) changes under radial/modulus displacement.  It is
+the bulk-interface susceptibility owner.  The core/shell phenomenon observed
+in smooth inclusion models belongs here at the level of configuration response:
+radial change can preserve an isotropic bulk near the center while splitting
+radial and tangential eigen-directions near an interface.  In the exact
+\(\CH^2\) program this block should decide whether a radial shell is a stable
+geometric support, an interface representative, or an artifact of a chosen
+smooth weight.
+
+\paragraph{\(\mathsf M_{\Theta\leftarrow q}=H_{\Theta q}\): configuration displacement changes radial response.}
+This block asks how \(R_\Theta\) changes under configuration displacement.  It
+is the geometry-source owner for radial load.  If radial susceptibility is to
+project as masslike load, dark-closure load, or a scale response, this block
+records how that load depends on the carrier support.  It should be paired
+with \(H_{\Theta\Theta}\) before any scalar or dark-sector row is named.
+
+\paragraph{\(\mathsf M_{u\leftarrow A}=H_{uA}\): phase displacement changes transport response.}
+This block asks how \(R_u\) changes under phase/connection displacement.  It
+is the quotient-weighted transport owner.  Quotient labels such as
+\(0,-1,2/3,-1/3\) become active on transport only through a block of this
+kind.  This is the natural place to look for local-frame phase activity,
+quotient-weighted transport, and mixing of transport modes, provided the
+resulting rows survive exact reclosure and are not duplicates of \(H_{uu}\)
+rows.
+
+\paragraph{\(\mathsf M_{A\leftarrow u}=H_{Au}\): transport displacement changes phase response.}
+This block asks how \(R_A\) changes under transport displacement.  It is the
+current/source owner for phase response.  If a transported excitation sources,
+screens, or changes a phase response, that derivative belongs here.  The
+source and Green-kernel tests for phase response rows should inspect this
+block together with \(H_{AA}\) and \(H_{A\Theta}\).
+
+\paragraph{\(\mathsf M_{u\leftarrow\Theta}=H_{u\Theta}\): radial displacement changes transport response.}
+This block asks how \(R_u\) changes under radial/modulus displacement.  It is
+the radial-inertia owner and therefore the most direct second-order route to
+mass in the DRK sense.  A mass parameter should not be primitive here; it
+should be the stable transport response left after radial susceptibility and
+mixed radial terms have been closed.  This block feeds an effective
+\(H_{uu}\) matter pencil.
+
+\paragraph{\(\mathsf M_{\Theta\leftarrow u}=H_{\Theta u}\): transport displacement changes radial response.}
+This block asks how \(R_\Theta\) changes under update/transport displacement.
+It is the motion-carried radial load owner.  It should detect whether a radial
+amplitude is stable under transport, whether transport pumps or drains radial
+closure contrast, and whether a would-be masslike row remains compatible with
+the update sector.  It is a necessary check on any \(H_{u\Theta}\)-derived
+mass reading.
+
+\paragraph{\(\mathsf M_{A\leftarrow\Theta}=H_{A\Theta}\): radial displacement changes phase response.}
+This block asks how \(R_A\) changes under radial/modulus displacement.  It is
+the scalar-to-phase mixing owner.  The quotient scalar
+\(Q=A_1/6+Y_2/2\) is available from finite symmetry, but a residual-\(Q\)
+collapsed representative requires this block, together with \(H_{AA}\) and
+\(H_{Au}\), to pass the massless/source/Green tests.  This is also one natural
+location for determinant-locked mixed projections to emerge as collapsed
+readings of closure data.
+
+\begin{remark}[Reader guide: photon-like and mixed-force language]
+In familiar collapsed language, an accepted massless residual-\(Q\)
+source/Green row is the photon-like candidate.  Mixed determinant-locked
+projections involving \(Q\), the carrier adjoint, and the local-frame adjoint
+are the natural place where electroweak-looking or electrostrong-looking
+descriptions would later be read.  This remark supplies orientation only; the
+mathematical inputs remain the residual-\(Q\) owner, the massless/source/Green
+test, exact reclosure, and nonduplication.
+\end{remark}
+
+\paragraph{\(\mathsf M_{\Theta\leftarrow A}=H_{\Theta A}\): phase displacement changes radial response.}
+This block asks how \(R_\Theta\) changes under phase/connection displacement.
+It is the phase-driven radial amplitude owner.  If local-frame phase structure
+selects, suppresses, or splits radial amplitude directions, the derivative is
+recorded here.  This is one of the blocks that must be checked before a
+four-real-amplitude scalar row can be accepted from the radial/local-frame
+sector.
+
+\begin{remark}[Reader guide: Higgs-like language]
+The local frame \(E_x\cong\C^2\) has four real amplitude directions, so a
+surviving four-real-amplitude radial/local-frame row is the natural Higgs-like
+collapsed candidate.  The remark does not import a scalar field or a symmetry
+breaking potential; the row must still come from \(\mathcal R\), its mixed
+closures, and exact reclosure.
+\end{remark}
+
+\subsubsection*{Mixed-block summary table}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.12\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Label & Block & Ordered reading & Provisional role & Required test \\
+\midrule
+\(\mathsf M_{q\leftarrow u}\) & \(H_{qu}\) &
+transport changes configuration response &
+kinematic support transport; moving-interface compatibility &
+closed support/domain \\
+\(\mathsf M_{u\leftarrow q}\) & \(H_{uq}\) &
+configuration changes transport response &
+geometry-conditioned inertia; kinetic metric response &
+admissible transport pencil \\
+\(\mathsf M_{q\leftarrow A}\) & \(H_{qA}\) &
+phase changes configuration response &
+phase-driven carrier texture or interface deformation &
+quotient and source routing \\
+\(\mathsf M_{A\leftarrow q}\) & \(H_{Aq}\) &
+configuration changes phase response &
+local phase response over \(\CH^2\); geometric localization check &
+local phase decomposition \\
+\(\mathsf M_{q\leftarrow\Theta}\) & \(H_{q\Theta}\) &
+radial change modifies configuration response &
+bulk/interface susceptibility; core/shell support &
+exact radial support closure \\
+\(\mathsf M_{\Theta\leftarrow q}\) & \(H_{\Theta q}\) &
+configuration change modifies radial response &
+geometry-source dependence of radial load &
+radial source stability \\
+\(\mathsf M_{u\leftarrow A}\) & \(H_{uA}\) &
+phase changes transport response &
+quotient-weighted transport; local-frame phase or mixing activity &
+stable transport transition \\
+\(\mathsf M_{A\leftarrow u}\) & \(H_{Au}\) &
+transport changes phase response &
+current/source owner for phase response &
+source/Green compatibility \\
+\(\mathsf M_{u\leftarrow\Theta}\) & \(H_{u\Theta}\) &
+radial change modifies transport response &
+radial-inertia coupling; mass response route &
+effective \(H_{uu}\) stability \\
+\(\mathsf M_{\Theta\leftarrow u}\) & \(H_{\Theta u}\) &
+transport changes radial response &
+motion-carried radial load; mass feedback &
+transport compatible radial row \\
+\(\mathsf M_{A\leftarrow\Theta}\) & \(H_{A\Theta}\) &
+radial change modifies phase response &
+scalar-to-phase mixing; residual \(Q\) tests &
+massless, source, Green test \\
+\(\mathsf M_{\Theta\leftarrow A}\) & \(H_{\Theta A}\) &
+phase changes radial response &
+phase-driven radial amplitude; scalar selection &
+radial and local-frame reclosure \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{Provisional stability audit}
+
+An ordered mixed block
+\[
+  \mathsf M_{S\leftarrow A}=H_{SA},\qquad S\ne A,
+\]
+is not an endomorphism of one response sector.  Therefore it has no
+standalone particle spectrum unless it is first closed into a same-sector
+operator, a paired sector system, or a source/Green problem.  The natural
+paired system is
+\[
+  H_{\{S,A\}}
+  =
+  \begin{pmatrix}
+    H_{SS} & H_{SA}\\
+    H_{AS} & H_{AA}
+  \end{pmatrix}.
+\]
+When the needed inverse or constrained Green operator exists, the paired
+system gives effective same-sector tests through Schur-type closures
+\[
+  H_{S|A}=H_{SS}-H_{SA}H_{AA}^{-1}H_{AS},
+  \qquad
+  H_{A|S}=H_{AA}-H_{AS}H_{SS}^{-1}H_{SA}.
+\]
+These formulae are not yet assumed as analytic equalities in every sector.
+They record the stability target: eliminate or retain the coupled sector by
+exact closure and test whether an isolated row survives.
+
+\begin{definition}[Mixed-block stability, provisional]
+A mixed block is called \emph{standalone stable} only if exact closure turns it
+into a closed same-sector owner with an isolated row.  It is called
+\emph{pair-stabilizing} when it has no standalone row but contributes to an
+isolated row of \(H_{\{S,A\}}\), \(H_{S|A}\), \(H_{A|S}\), or the associated
+source/Green problem.  It is called \emph{domain-stabilizing} when it only
+defines a closed domain, transport law, support condition, or compatibility
+constraint for another owner.
+\end{definition}
+
+With this convention, none of the twelve mixed blocks should presently be
+classified as standalone stable.  The serious question is which paired
+families can stabilize particle rows after quotient descent, exact reclosure,
+and nonduplication.
+
+\begin{proposition}[No standalone mixed particle rows at second order]
+At the current second-order level, no ordered mixed block
+\(\mathsf M_{S\leftarrow A}\), \(S\ne A\), is a standalone stable particle
+owner.
+\end{proposition}
+
+\begin{proof}
+An ordered mixed block differentiates the response in sector \(S\) along a
+displacement in sector \(A\).  It therefore maps between distinct response
+directions rather than acting as a closed same-sector operator.  A particle
+row requires an isolated reclosed row of a sector owner, an effective
+same-sector operator, or a source/Green problem.  Thus a mixed block may
+stabilize a row only after it is included in a paired system such as
+\(H_{\{S,A\}}\), converted into an effective operator such as \(H_{S|A}\), or
+used in a compatible source/Green test.
+\end{proof}
+
+This proposition does not exclude cross-term particles.  It excludes only the
+raw derivative \(H_{SA}\) as a standalone particle owner.  A closed paired
+system may still have a row with nonzero components in both sectors, and such
+a row is a genuine cross-term particle candidate under the expanded
+definition.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.14\linewidth}p{0.12\linewidth}p{0.19\linewidth}p{0.27\linewidth}p{0.21\linewidth}@{}}
+\toprule
+Label & Standalone? & Stability class & What could survive & Next mathematical test \\
+\midrule
+\(\mathsf M_{q\leftarrow u}\) & No &
+domain-stabilizing &
+transported closed support, not a particle row &
+prove support remains closed under admissible update \\
+\(\mathsf M_{u\leftarrow q}\) & No &
+domain-stabilizing &
+geometry-conditioned transport domain &
+construct the admissible \(H_{uu}\) pencil over carrier texture \\
+\(\mathsf M_{q\leftarrow A}\) & No &
+pair-stabilizing candidate &
+phase-induced carrier/interface texture &
+test paired \(\{q,A\}\) closure and quotient-compatible source routing \\
+\(\mathsf M_{A\leftarrow q}\) & No &
+pair-stabilizing candidate &
+localized phase response &
+decompose phase response over \(\CH^2\) support and test Green rows \\
+\(\mathsf M_{q\leftarrow\Theta}\) & No &
+support-stabilizing candidate &
+core/shell or interface support &
+replace smooth-weight Hessian evidence by exact \(\CH^2\) radial closure \\
+\(\mathsf M_{\Theta\leftarrow q}\) & No &
+pair-stabilizing candidate &
+configuration-dependent radial load &
+test radial source stability with \(H_{\Theta\Theta}\) \\
+\(\mathsf M_{u\leftarrow A}\) & No &
+pair-stabilizing candidate &
+quotient-weighted transport, local-frame phase activity, transport mixing &
+test isolated rows of \(H_{u|A}\) or the paired \(\{u,A\}\) system \\
+\(\mathsf M_{A\leftarrow u}\) & No &
+source-stabilizing candidate &
+transport-carried phase source/current &
+test source/Green compatibility with \(H_{AA}\) \\
+\(\mathsf M_{u\leftarrow\Theta}\) & No &
+pair-stabilizing candidate &
+masslike radial-inertia row in effective \(H_{uu}\) &
+derive \(H_{u|\Theta}\) and search for isolated transport rows \\
+\(\mathsf M_{\Theta\leftarrow u}\) & No &
+feedback-stabilizing candidate &
+transport-compatible radial amplitude &
+test whether radial load survives update reclosure \\
+\(\mathsf M_{A\leftarrow\Theta}\) & No &
+source-stabilizing candidate &
+massless residual \(Q\) row or scalar-phase mixing &
+prove massless/source/Green criterion for \(Q\) \\
+\(\mathsf M_{\Theta\leftarrow A}\) & No &
+pair-stabilizing candidate &
+phase-selected radial/local-frame amplitude &
+test radial/local-frame reclosure and scalar nonduplication \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Current stability read.}
+The mixed blocks split into three useful groups.  First,
+\(\mathsf{KU}\) is mostly domain-stabilizing: it tells us how transport and
+configuration must fit before a matter pencil is even meaningful.  Second,
+\(\mathsf{GR}\) is support-stabilizing: it is the best home for core/shell and
+interface behavior, but it does not yet yield a particle row.  Third,
+\(\mathsf{TP}\), \(\mathsf{TR}\), and \(\mathsf{PR}\) are the true
+particle-facing mixed families.  They can plausibly stabilize charged
+transport, masslike transport response, residual \(Q\) source/Green rows, or
+radial scalar rows, but only through paired systems or effective operators.
+
+\begin{programtarget}[Mixed stability theorem]
+For each unordered sector pair \(\{S,A\}\), construct the paired response
+system \(H_{\{S,A\}}\), prove its \(\Gfin\)-equivariance, and determine
+whether exact reclosure gives an isolated row of \(H_{\{S,A\}}\), \(H_{S|A}\),
+\(H_{A|S}\), or the associated source/Green problem.  This theorem should
+return one of three statuses for each mixed family: domain-only,
+support/interface-only, or particle-stabilizing.
+\end{programtarget}
+
+\begin{programtarget}[Second-order decomposition theorem]
+Decompose every block of \(H_K\) into \(\Gfin\)-compatible irreducible
+carrier/frame owners.  The output should be a finite list of response owners,
+not a particle table.  Particle rows are obtained only after the owner passes
+the appropriate spectral, source, Green, and exact-reclosure tests.
+\end{programtarget}
+
+\section{Next candidate layer: stable row reduction}
+
+The second-order table gives candidate owners, not yet particles.  The next
+layer is to turn each owner into a closed same-sector response operator and
+then ask whether that operator has an isolated exact-reclosure row.
+
+\subsection{Effective reclosed owners}
+
+Let \(\Pi_\rho\) denote projection to a \(\Gfin\)-compatible irreducible
+representation sector \(\rho\).  Let \(G_q,G_u,G_A,G_\Theta\) denote the
+constrained inverse or Green operator produced by exact closure on the
+corresponding sector, when such an operator exists.  These are not free
+propagators.  They are placeholders for the inverse data allowed by DRK
+reclosure.
+
+The effective matter owner in sector \(\rho\) is
+\[
+  \mathcal M_\rho
+  =
+  \Pi_\rho
+  \left(
+    H_{uu}
+    -H_{uq}G_qH_{qu}
+    -H_{uA}G_AH_{Au}
+    -H_{u\Theta}G_\Theta H_{\Theta u}
+  \right)
+  \Pi_\rho.
+\]
+The first term is transport self-response.  The three correction terms encode
+configuration-domain closure, phase/charge closure, and radial-inertia
+closure.  Thus stable matter rows should be searched for in \(\mathcal M_\rho\),
+not in \(H_{uu}\) alone.
+
+Similarly, the effective phase/source owner is taken in one of the phase
+representations
+\[
+  \sigma\in\{\ad\Lie{su}(3),\ad\Lie{su}(2),\Lie u(1)_Q\}.
+\]
+It is
+\[
+  \mathcal B_\sigma
+  =
+  \Pi_\sigma
+  \left(
+    H_{AA}
+    -H_{Aq}G_qH_{qA}
+    -H_{Au}G_uH_{uA}
+    -H_{A\Theta}G_\Theta H_{\Theta A}
+  \right)
+  \Pi_\sigma.
+\]
+This is the correct owner for source/Green rows in the carrier-adjoint,
+local-frame-adjoint, and residual-\(Q\) directions.  A massless row is not a
+bare zero of \(H_{AA}\); it is a source-stable Green row of
+\(\mathcal B_\sigma\).
+
+The effective radial owner is
+\[
+  \mathcal R
+  =
+  \Pi_\Theta
+  \left(
+    H_{\Theta\Theta}
+    -H_{\Theta q}G_qH_{q\Theta}
+    -H_{\Theta u}G_uH_{u\Theta}
+    -H_{\Theta A}G_AH_{A\Theta}
+  \right)
+  \Pi_\Theta.
+\]
+This is the first owner for scalar amplitude rows, dark radial load, and
+radial/local-frame reclosure.  A four-real-amplitude scalar row, if present,
+should be an isolated row of a constrained reduction of \(\mathcal R\), not an
+imported field.
+
+\subsection{Expanded stable row criterion}
+
+\begin{definition}[Massive stable row]
+Let \(\eta\) be a quotient-compatible representation label, and let
+\(\mathcal O_\eta\) be one of the effective reclosed owners
+\(\mathcal M_\rho\), \(\mathcal B_\sigma\), a constrained radial reduction of
+\(\mathcal R\), or a paired source/Green owner.  A row
+\((\eta,\lambda)\) is a massive stable row when:
+\begin{enumerate}[label=(\roman*)]
+  \item \(\eta\) descends through the \(\mathbb Z_6\) quotient of \(\Gfin\);
+  \item \(\mathcal O_\eta\) is a closed \(\Gfin\)-equivariant same-sector
+  owner after exact reclosure;
+  \item \(\lambda\in\Spec(\mathcal O_\eta)\) is isolated, with positive gap
+  \[
+    \gamma_{\eta,\lambda}
+    =
+    \dist\bigl(\lambda,\Spec(\mathcal O_\eta)\setminus\{\lambda\}\bigr)>0;
+  \]
+  \item the spectral row
+  \[
+    P_{\eta,\lambda}
+    =
+    \frac{1}{2\pi i}
+    \oint_{\Gamma_{\eta,\lambda}}
+      (z-\mathcal O_\eta)^{-1}\,dz
+  \]
+  has finite rank, where \(\Gamma_{\eta,\lambda}\) encloses only
+  \(\lambda\);
+  \item the row exactly re-closes:
+  \[
+    \TK(P_{\eta,\lambda}\Sigma)=P_{\eta,\lambda}\Sigma;
+  \]
+  \item the row is not a duplicate projection of another accepted owner.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Massless source-stable Green row]
+Let \(\mathcal O_\eta\) be a closed \(\Gfin\)-equivariant owner and let
+\(\mathcal J_\eta\) be the admissible source space in the same quotient
+sector.  A massless source-stable Green row is a reclosed Green class
+\[
+  \Psi_j=G_\eta j,\qquad j\in\mathcal J_\eta,
+\]
+such that
+\begin{enumerate}[label=(\roman*)]
+  \item \(\eta\) descends through the \(\mathbb Z_6\) quotient;
+  \item \(G_\eta\) is produced by exact closure, not imported as a propagator;
+  \item \(\mathcal O_\eta G_\eta j=j\) on admissible sources, modulo the
+  closure-null equivalence of the row;
+  \item the row has no positive radial mass residue in the reclosed sector;
+  \item the Green class is persistent under admissible closure transport;
+  \item the row is not a duplicate projection of a massive accepted row.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Particle row, expanded]
+A particle row is either a massive stable row or a massless source-stable
+Green row, provided the row is produced by a closed diagonal, effective, or
+paired mixed owner of the equivariant DRK response jet.
+\end{definition}
+
+\begin{proposition}[Massive stable rows inherit finite symmetry]
+If \(\mathcal O_\eta\) is \(\Gfin\)-equivariant and
+\((\eta,\lambda)\) is a massive stable row, then \(P_{\eta,\lambda}\) carries a finite
+\(\Gfin\)-representation descending through the same \(\mathbb Z_6\) quotient.
+\end{proposition}
+
+\begin{proof}
+Equivariance gives \(g\mathcal O_\eta=\mathcal O_\eta g\) on the reclosed
+domain.  Therefore \(g\) commutes with the resolvent
+\((z-\mathcal O_\eta)^{-1}\) wherever the resolvent is defined.  Integrating
+around \(\Gamma_{\eta,\lambda}\) shows that \(g\) commutes with
+\(P_{\eta,\lambda}\).  Hence the finite-rank row is a \(\Gfin\)-subrepresentation.
+Since \(\eta\) was required to descend through the determinant-locked quotient,
+the row inherits the same quotient compatibility.
+\end{proof}
+
+\begin{proposition}[Green rows inherit finite symmetry]
+If \(\mathcal O_\eta\), \(\mathcal J_\eta\), and \(G_\eta\) are
+\(\Gfin\)-equivariant, then every massless source-stable Green row carries the
+same quotient-compatible finite representation label \(\eta\).
+\end{proposition}
+
+\begin{proof}
+Equivariance gives \(g\mathcal O_\eta=\mathcal O_\eta g\) and
+\(g\mathcal J_\eta=\mathcal J_\eta\).  Since \(G_\eta\) is the exact
+closure-produced Green operator on the quotient sector, it intertwines the
+\(\Gfin\)-action on admissible sources and responses.  Thus
+\[
+  g\Psi_j=gG_\eta j=G_\eta(gj)=\Psi_{gj}.
+\]
+The Green row therefore remains inside the same quotient-compatible
+\(\Gfin\)-sector.
+\end{proof}
+
+\begin{proposition}[Candidate-to-particle reduction]
+A second-order candidate becomes a realized particle row only through one of
+the effective stable-row tests above.
+\end{proposition}
+
+\begin{proof}
+The representation label gives only quotient compatibility, while the raw
+block \(H_{AB}\) gives only a response derivative.  The particle criterion
+requires a closed owner, exact reclosure, transport persistence,
+nonduplication, and either a massive isolated finite-rank row or a massless
+source-stable Green row.  Those data are supplied only after the raw blocks
+are decomposed and reassembled into \(\mathcal M_\rho\),
+\(\mathcal B_\sigma\), \(\mathcal R\), or a closed paired mixed owner.  Thus
+no label and no raw block is sufficient by itself.
+\end{proof}
+
+\subsection{Cross-term particle rows}
+
+Let \(S\) and \(T\) be two distinct response sectors in
+\(\{q,u,A,\Theta\}\), and let \(\mathcal E_S,\mathcal E_T\) denote their
+reclosed response modules.  The closed paired owner on
+\(\mathcal E_S\oplus\mathcal E_T\) is
+\[
+  \mathcal O_{\{S,T\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{SS} & H_{ST}\\
+    H_{TS} & H_{TT}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+A row of this paired owner has the form
+\[
+  \Psi=
+  \begin{pmatrix}
+    \psi_S\\
+    \psi_T
+  \end{pmatrix}.
+\]
+
+\begin{definition}[Cross-term row]
+A row \(\Psi\) of \(\mathcal O_{\{S,T\},\eta}\) is a cross-term row when
+\[
+  \psi_S\ne0,\qquad \psi_T\ne0,
+\]
+and neither component alone is already an accepted nonduplicate particle row
+of the corresponding diagonal/effective owner.
+\end{definition}
+
+\begin{definition}[Transport persistence]
+Let \(U_t\) denote the admissible closure transport induced by the \(u\)-sector
+on a reclosed row class.  A massive spectral row \(P_{\eta,\lambda}\) is
+transport-persistent when
+\[
+  U_tP_{\eta,\lambda}U_t^{-1}=P_{\eta,\lambda(t)}
+\]
+stays inside the same quotient-compatible row family, with finite rank
+preserved and no collapse of the spectral gap along admissible transport.  A
+massless Green row is transport-persistent when \(U_tG_\eta U_t^{-1}\) remains
+an admissible exact Green representative of the same source-stable row class.
+\end{definition}
+
+\begin{definition}[Cross-term particle]
+A cross-term row is a particle when it is a particle row in the expanded
+sense: it is quotient-compatible, produced by a closed paired DRK owner,
+exactly reclosed, transport-persistent, nonduplicate, and either a massive
+isolated finite-rank spectral row or a massless source-stable Green row.
+\end{definition}
+
+\begin{proposition}[Schur test for massive cross-term rows]
+Suppose \(\lambda\) is not in the forbidden spectrum of the constrained
+\(T\)-sector closure and let
+\[
+  G_T(\lambda)=(H_{TT}-\lambda)^{-1}
+\]
+denote the exact constrained inverse on the relevant quotient sector.  Then a
+massive cross-term row of \(\mathcal O_{\{S,T\},\eta}\) with
+\(\psi_S\ne0\) is equivalent to a nonzero solution of
+\[
+  \left(
+    H_{SS}-\lambda
+    -H_{ST}G_T(\lambda)H_{TS}
+  \right)\psi_S=0,
+\]
+with second component
+\[
+  \psi_T=-G_T(\lambda)H_{TS}\psi_S,
+\]
+subject to exact reclosure, transport persistence, and nonduplication.
+\end{proposition}
+
+\begin{proof}
+The paired eigenrow equation is
+\[
+  (H_{SS}-\lambda)\psi_S+H_{ST}\psi_T=0,
+  \qquad
+  H_{TS}\psi_S+(H_{TT}-\lambda)\psi_T=0.
+\]
+Applying the constrained inverse to the second equation gives
+\(\psi_T=-G_T(\lambda)H_{TS}\psi_S\).  Substituting into the first equation
+gives the stated Schur condition.  The algebraic reduction identifies a
+candidate row; the particle status still requires the expanded stability
+tests.
+\end{proof}
+
+\paragraph{Massless cross-term Green rows.}
+The massless analogue is not a finite-rank eigenvalue test.  It is a paired
+source/Green test:
+\[
+  \mathcal O_{\{S,T\},\eta}G_{\{S,T\},\eta}j=j,
+  \qquad
+  \Psi_j=G_{\{S,T\},\eta}j
+  =
+  \begin{pmatrix}
+    \psi_S(j)\\
+    \psi_T(j)
+  \end{pmatrix},
+\]
+with both components nonzero for an admissible source \(j\).  Such a row is a
+cross-term particle only if the Green class is exact, quotient-compatible,
+transport-persistent, nonduplicate, and has no positive radial mass residue in
+the reclosed row class.
+
+\subsection{Phase-radial mixed rows}
+
+The most important cross-term system for the present particle program is
+\[
+  \mathcal O_{\{A,\Theta\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{AA} & H_{A\Theta}\\
+    H_{\Theta A} & H_{\Theta\Theta}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+A phase-radial cross row has
+\[
+  \Psi_{A\Theta}
+  =
+  \begin{pmatrix}
+    \psi_A\\
+    \psi_\Theta
+  \end{pmatrix},
+  \qquad
+  \psi_A\ne0,\quad \psi_\Theta\ne0.
+\]
+If the constrained phase Green operator exists, the radial Schur owner is
+\[
+  H_{\Theta|A}(\lambda)
+  =
+  H_{\Theta\Theta}-\lambda
+  -H_{\Theta A}(H_{AA}-\lambda)^{-1}H_{A\Theta}.
+\]
+Thus the phase sector can change the radial masslike response through the
+correction term
+\[
+  H_{\Theta A}(H_{AA}-\lambda)^{-1}H_{A\Theta}.
+\]
+
+Using the exact reclosed Hermitian pairing on the radial sector, define the
+uncorrected and phase-corrected radial response quotients
+\[
+  m_\Theta^2(\psi_\Theta)
+  =
+  \frac{\langle\psi_\Theta,H_{\Theta\Theta}\psi_\Theta\rangle}
+       {\langle\psi_\Theta,\psi_\Theta\rangle},
+\]
+and
+\[
+  m_{\Theta|A}^2(\psi_\Theta)
+  =
+  \frac{\langle\psi_\Theta,H_{\Theta|A}(0)\psi_\Theta\rangle}
+       {\langle\psi_\Theta,\psi_\Theta\rangle}.
+\]
+Under positivity of the constrained phase Green term on the row, the
+phase-radial coupling bounds the radial masslike response:
+\[
+  m_{\Theta|A}^2(\psi_\Theta)\le m_\Theta^2(\psi_\Theta).
+\]
+It terminates the radial masslike response on that row when
+\[
+  m_{\Theta|A}^2(\psi_\Theta)=0
+\]
+while \(\psi_A\ne0\), \(\psi_\Theta\ne0\), and the paired row remains exact,
+transport-persistent, and nonduplicate.  This is the precise DRK candidate
+for a coherent phase-radial mass-termination particle.  If those persistence
+or nonduplication tests fail, the same mathematics describes a closure
+regulator rather than a particle.
+
+\subsection{Cross-term candidate test ledger}
+
+For each cross family below the displayed Schur owner is the operator to test
+first.  A candidate row is accepted only after four checks:
+\[
+  \text{cross support}\quad
+  \psi_S\ne0,\ \psi_T\ne0,
+\]
+\[
+  \text{row stability}\quad
+  \lambda\ \text{isolated massive row}
+  \quad\text{or}\quad
+  G_{\{S,T\},\eta}\ \text{source-stable Green row},
+\]
+\[
+  \text{exact reclosure}\quad
+  \TK(\Psi)=\Psi,
+\]
+and
+\[
+  \begin{gathered}
+  \text{transport/nonduplication:}\\
+  U_t\Psi\ \text{stays in the same row family,}\\
+  \Psi\ \text{is not a projection of an accepted pure row.}
+  \end{gathered}
+\]
+The following tests are therefore mathematical candidate filters, not final
+particle claims.
+
+\paragraph{\(\mathsf{PR}=A\text{--}\Theta\): phase-radial candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{A,\Theta\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{AA} & H_{A\Theta}\\
+    H_{\Theta A} & H_{\Theta\Theta}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The two Schur tests are
+\[
+  H_{A|\Theta}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{AA}-\lambda
+    -H_{A\Theta}(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta A}
+  \right)
+  \Pi_\eta,
+\]
+and
+\[
+  H_{\Theta|A}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{\Theta\Theta}-\lambda
+    -H_{\Theta A}(H_{AA}-\lambda)^{-1}H_{A\Theta}
+  \right)
+  \Pi_\eta.
+\]
+This family is particle-facing when either Schur owner has an isolated row
+with nonzero reconstructed partner component.  It is mass-terminating when
+\[
+  m_{\Theta|A}^2(\psi_\Theta)=0,
+  \qquad
+  \psi_A=-(H_{AA}-\lambda)^{-1}H_{A\Theta}\psi_\Theta\ne0.
+\]
+It is a residual-\(Q\) radiative candidate when the quotient projection
+\(\Pi_{\sigma_Q}\mathcal O_{\{A,\Theta\},\eta}\Pi_{\sigma_Q}\) admits a
+source-stable Green row with no positive radial mass residue.
+
+\paragraph{\(\mathsf{TP}=u\text{--}A\): transport-phase candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{u,A\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{uu} & H_{uA}\\
+    H_{Au} & H_{AA}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The transport-side Schur test is
+\[
+  H_{u|A}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{uu}-\lambda
+    -H_{uA}(H_{AA}-\lambda)^{-1}H_{Au}
+  \right)
+  \Pi_\eta.
+\]
+A transport-phase cross row is reconstructed by
+\[
+  \psi_A=-(H_{AA}-\lambda)^{-1}H_{Au}\psi_u.
+\]
+It is genuinely cross-term only when \(H_{Au}\psi_u\ne0\).  The charged or
+weak/mixing test is therefore:
+\[
+  H_{u|A}^{\eta}(\lambda)\psi_u=0,\qquad
+  H_{Au}\psi_u\ne0,\qquad
+  \TK
+  \begin{pmatrix}
+    \psi_u\\
+    \psi_A
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \psi_u\\
+    \psi_A
+  \end{pmatrix}.
+\]
+For possible mixing between two transport rows \(\rho_i,\rho_j\), the
+candidate transition matrix is
+\[
+  \mathcal X_{ij}(\lambda)
+  =
+  P_{\rho_i}
+  H_{uA}(H_{AA}-\lambda)^{-1}H_{Au}
+  P_{\rho_j}.
+\]
+Off-diagonal entries \(\mathcal X_{ij}\ne0\) signal mixing, but a particle row
+requires that the finite matrix of coupled rows has an isolated reclosed
+eigenrow.  Otherwise this block is only a transition or interaction owner.
+
+\paragraph{\(\mathsf{TR}=u\text{--}\Theta\): transport-radial candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{u,\Theta\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{uu} & H_{u\Theta}\\
+    H_{\Theta u} & H_{\Theta\Theta}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The transport-side mass/inertia test is
+\[
+  H_{u|\Theta}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{uu}-\lambda
+    -H_{u\Theta}(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta u}
+  \right)
+  \Pi_\eta.
+\]
+The radial partner is
+\[
+  \psi_\Theta=-(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta u}\psi_u.
+\]
+Define the radial-corrected transport quotient
+\[
+  \mu_{u|\Theta}(\psi_u)
+  =
+  \frac{\langle\psi_u,H_{u|\Theta}^{\eta}(0)\psi_u\rangle}
+       {\langle\psi_u,\psi_u\rangle}.
+\]
+This family is a mass-bearing transport candidate when
+\[
+  H_{u|\Theta}^{\eta}(\lambda)\psi_u=0,\qquad
+  H_{\Theta u}\psi_u\ne0,
+\]
+and the row remains transport-persistent.  If the radial partner is nonzero
+but the row fails transport persistence, it is a radial feedback mode rather
+than a particle.
+
+\paragraph{\(\mathsf{GP}=q\text{--}A\): geometry-phase candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{q,A\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{qq} & H_{qA}\\
+    H_{Aq} & H_{AA}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The phase-localization Schur test is
+\[
+  H_{A|q}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{AA}-\lambda
+    -H_{Aq}(H_{qq}-\lambda)^{-1}H_{qA}
+  \right)
+  \Pi_\eta.
+\]
+The geometry partner is
+\[
+  \psi_q=-(H_{qq}-\lambda)^{-1}H_{qA}\psi_A.
+\]
+A confined or localized phase candidate must satisfy
+\[
+  H_{A|q}^{\eta}(\lambda)\psi_A=0,\qquad
+  H_{qA}\psi_A\ne0,
+\]
+plus exact support closure of the reconstructed geometry component.  If the
+phase row exists only through \(H_{A|q}\) and is not a source-stable row of
+\(H_{AA}\) alone, then it is a genuine geometry-phase cross candidate.  If it
+duplicates a pure phase Green row, it is rejected as a particle and retained
+only as a geometry-conditioned representative.
+
+\paragraph{\(\mathsf{GR}=q\text{--}\Theta\): geometry-radial candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{q,\Theta\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{qq} & H_{q\Theta}\\
+    H_{\Theta q} & H_{\Theta\Theta}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The geometry-side support test is
+\[
+  H_{q|\Theta}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{qq}-\lambda
+    -H_{q\Theta}(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta q}
+  \right)
+  \Pi_\eta.
+\]
+The radial partner is
+\[
+  \psi_\Theta=-(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta q}\psi_q.
+\]
+The exact core/shell or interface test is
+\[
+  H_{q|\Theta}^{\eta}(\lambda)\psi_q=0,\qquad
+  H_{\Theta q}\psi_q\ne0,
+\]
+together with exact radial support closure.  A primitive particle claim
+requires background independence of the support row.  If the row is stable
+only relative to a material or coarse support, it is classified as a
+quasiparticle, interface mode, or defect rather than a primitive particle.
+
+\paragraph{\(\mathsf{KU}=q\text{--}u\): configuration-transport candidate.}
+The paired owner is
+\[
+  \mathcal O_{\{q,u\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{qq} & H_{qu}\\
+    H_{uq} & H_{uu}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The transport-domain Schur test is
+\[
+  H_{u|q}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{uu}-\lambda
+    -H_{uq}(H_{qq}-\lambda)^{-1}H_{qu}
+  \right)
+  \Pi_\eta.
+\]
+The configuration partner is
+\[
+  \psi_q=-(H_{qq}-\lambda)^{-1}H_{qu}\psi_u.
+\]
+This family becomes particle-facing only if
+\[
+  H_{u|q}^{\eta}(\lambda)\psi_u=0,\qquad
+  H_{qu}\psi_u\ne0,
+\]
+and \(\lambda\) is not already an accepted \(H_{uu}\) or
+\(\mathcal M_\rho\) row.  If the mixed term only supplies the domain on which
+transport remains closed, then \(\mathsf{KU}\) is a domain-stabilizing
+constraint, not a new particle.
+
+\subsection{Projected superluminal candidate tests}
+
+The word ``superluminal'' is used here only in the internal DRK sense:
+the projected closure-front of a candidate row outruns the residual-\(Q\)
+Green row that supplies the reference characteristic.  Thus the first object
+to fix is the residual-\(Q\) characteristic.
+
+Let \(\mathcal B_{\sigma_Q}\) be the effective residual-\(Q\) source owner and
+let
+\[
+  b_Q(\omega,k)
+  =
+  \det_{\mathrm{red}}
+  \sigma_{\mathrm{pr}}(\mathcal B_{\sigma_Q})(\omega,k)
+\]
+be its reduced principal characteristic on the source-stable Green row.  For a
+unit spatial covector \(\hat k\), define the residual-\(Q\) reference speed by
+\[
+  b_Q(\omega_Q(\hat k),\hat k)=0,
+  \qquad
+  v_Q(\hat k)=|\omega_Q(\hat k)|.
+\]
+Equivalently, if \(d_Q\) is the optical distance induced by the same residual
+\(Q\) row, a reclosed row family \(\Psi_t\) has projected closure-front speed
+\[
+  v_{\mathrm{front}}(\Psi)
+  =
+  \limsup_{\Delta t\to0^+}
+  \frac{
+    d_Q\bigl(\operatorname{supp}_q(\Psi_{t+\Delta t}),
+              \operatorname{supp}_q(\Psi_t)\bigr)
+  }{\Delta t}.
+\]
+A candidate is projected-superluminal only if
+\[
+  v_{\mathrm{front}}(\Psi)>1
+\]
+in residual-\(Q\) units, or equivalently if its characteristic speed satisfies
+\[
+  v_{\mathrm{candidate}}(\hat k)>v_Q(\hat k)
+\]
+for at least one admissible direction \(\hat k\).
+
+\paragraph{Primary candidate: \(\mathsf{GR}=q\text{--}\Theta\).}
+For the geometry-radial row, the relevant support operator is the
+radial-eliminated Schur owner
+\[
+  H_{q|\Theta}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{qq}-\lambda
+    -H_{q\Theta}(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta q}
+  \right)
+  \Pi_\eta.
+\]
+Its reduced characteristic is
+\[
+  p_{q|\Theta}^{\eta}(\omega,k;\lambda)
+  =
+  \det_{\mathrm{red}}
+  \sigma_{\mathrm{pr}}\bigl(H_{q|\Theta}^{\eta}(\lambda)\bigr)(\omega,k).
+\]
+The projected speed of the geometry-radial branch is
+\[
+  v_{q|\Theta}^{\eta}(\hat k)
+  =
+  \sup\{
+    |\omega|:
+    p_{q|\Theta}^{\eta}(\omega,\hat k;\lambda)=0,\
+    H_{\Theta q}\psi_q\ne0
+  \}.
+\]
+The primary superluminal candidate test is therefore
+\[
+  H_{q|\Theta}^{\eta}(\lambda)\psi_q=0,
+  \qquad
+  \psi_\Theta=-(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta q}\psi_q\ne0,
+\]
+\[
+  \TK
+  \begin{pmatrix}
+    \psi_q\\ \psi_\Theta
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \psi_q\\ \psi_\Theta
+  \end{pmatrix},
+  \qquad
+  v_{q|\Theta}^{\eta}(\hat k)>v_Q(\hat k).
+\]
+The row is a primitive defect/support candidate only if its support closure is
+background-independent:
+\[
+  P_{q|\Theta,\lambda}^{\eta}
+  \not\subset
+  P_{\mathrm{material}},
+  \qquad
+  P_{q|\Theta,\lambda}^{\eta}
+  \not\subset
+  P_{\mathcal M_\rho}.
+\]
+If the inequality holds but the row is material-supported, the correct status
+is quasiparticle or interface mode.  If it duplicates a transport matter row,
+it is rejected as a new particle.
+
+\paragraph{Secondary candidate: \(\mathsf{KU}=q\text{--}u\).}
+For the configuration-transport row, the possible superluminal behavior would
+come from a support front induced by transport-domain closure.  The
+geometry-side Schur owner is
+\[
+  H_{q|u}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{qq}-\lambda
+    -H_{qu}(H_{uu}-\lambda)^{-1}H_{uq}
+  \right)
+  \Pi_\eta.
+\]
+Its reduced characteristic is
+\[
+  p_{q|u}^{\eta}(\omega,k;\lambda)
+  =
+  \det_{\mathrm{red}}
+  \sigma_{\mathrm{pr}}\bigl(H_{q|u}^{\eta}(\lambda)\bigr)(\omega,k),
+\]
+and the projected support speed is
+\[
+  v_{q|u}^{\eta}(\hat k)
+  =
+  \sup\{
+    |\omega|:
+    p_{q|u}^{\eta}(\omega,\hat k;\lambda)=0,\
+    H_{uq}\psi_q\ne0
+  \}.
+\]
+The secondary superluminal candidate test is
+\[
+  H_{q|u}^{\eta}(\lambda)\psi_q=0,
+  \qquad
+  \psi_u=-(H_{uu}-\lambda)^{-1}H_{uq}\psi_q\ne0,
+\]
+\[
+  \TK
+  \begin{pmatrix}
+    \psi_q\\ \psi_u
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \psi_q\\ \psi_u
+  \end{pmatrix},
+  \qquad
+  v_{q|u}^{\eta}(\hat k)>v_Q(\hat k).
+\]
+This is weaker than the geometry-radial candidate, because it can easily
+collapse back into ordinary transport.  It becomes a new candidate only if
+\[
+  P_{q|u,\lambda}^{\eta}
+  \not\subset
+  P_{\mathcal M_\rho},
+  \qquad
+  P_{q|u,\lambda}^{\eta}
+  \not\subset
+  P_{H_{uu}},
+\]
+and if the support front is not merely a coordinate artifact of the chosen
+transport parameter.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.26\linewidth}p{0.27\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Candidate & Speed test & Acceptance condition & Failure mode \\
+\midrule
+\(\mathsf{GR}=q\text{--}\Theta\) &
+\(v_{q|\Theta}^{\eta}(\hat k)>v_Q(\hat k)\) &
+exact support reclosure, nonzero radial partner, background independence &
+interface, defect, or quasiparticle \\
+\(\mathsf{KU}=q\text{--}u\) &
+\(v_{q|u}^{\eta}(\hat k)>v_Q(\hat k)\) &
+exact support reclosure, nonzero transport partner, not an \(H_{uu}\) duplicate &
+ordinary transport-domain constraint \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three speculative nonstandard rows}
+
+The current cross-term analysis suggests three distinct nonstandard
+possibilities.  They should not be collapsed into one claim.  A Bell-type
+row, a null-boundary row, and a communication row have different tests.
+
+\paragraph{\(\mathsf{GR}\)-Bell row: geometry-radial correlation without a channel.}
+The proposed Bell-test row is a geometry-radial support row
+\[
+  \Psi_{\mathrm{Bell}}
+  =
+  \begin{pmatrix}
+    \psi_q\\ \psi_\Theta
+  \end{pmatrix}
+  \in
+  \ker H_{q|\Theta}^{\eta}(\lambda),
+  \qquad
+  \psi_\Theta\ne0,
+\]
+with two separated support projections \(P_L\) and \(P_R\).  For local
+settings \(a,a'\) on the left and \(b,b'\) on the right, define outcome
+projectors
+\[
+  E^L_{\alpha|a},\qquad E^R_{\beta|b},
+  \qquad
+  \alpha,\beta\in\{\pm1\},
+\]
+and the DRK row probabilities
+\[
+  p_{\Psi}(\alpha,\beta|a,b)
+  =
+  \frac{
+    \left\|
+      E^L_{\alpha|a}E^R_{\beta|b}\Psi_{\mathrm{Bell}}
+    \right\|^2
+  }{
+    \|\Psi_{\mathrm{Bell}}\|^2
+  }.
+\]
+The correlation is
+\[
+  C_\Psi(a,b)
+  =
+  \sum_{\alpha,\beta=\pm1}
+  \alpha\beta\,p_\Psi(\alpha,\beta|a,b).
+\]
+The Bell-correlation test is
+\[
+  \left|
+    C_\Psi(a,b)+C_\Psi(a,b')+C_\Psi(a',b)-C_\Psi(a',b')
+  \right|>2.
+\]
+This is not yet communication.  A Bell-type row must also pass the
+no-controllable-channel condition
+\[
+  \sum_{\beta}p_\Psi(\alpha,\beta|a,b)
+  =
+  \sum_{\beta}p_\Psi(\alpha,\beta|a,b'),
+\]
+and
+\[
+  \sum_{\alpha}p_\Psi(\alpha,\beta|a,b)
+  =
+  \sum_{\alpha}p_\Psi(\alpha,\beta|a',b).
+\]
+Thus the provisional reading is:
+\[
+  \mathsf{GR}\text{-Bell row}
+  =
+  \text{closure-supported correlation row without a controllable source map}.
+\]
+If the marginal equalities fail through a controllable input, the row is not a
+Bell-only row; it becomes a communication candidate.
+
+\paragraph{\(\Theta\)-radial null row: null-boundary candidate.}
+The intended null-boundary candidate is a \(\Theta\)-radial row.  In the
+present four-sector notation, \(\Theta\) is already the radial/modulus sector,
+so the collapsed second-order owner is the constrained radial operator
+\[
+  \mathcal R_\chi=\Pi_\chi\mathcal R\Pi_\chi,
+\]
+or, before mixed-sector elimination, the diagonal radial block
+\[
+  H_{\Theta\Theta}.
+\]
+If a later refinement splits a boundary-normal radial coordinate \(r\) from
+the \(\Theta\) modulus sector, the same test should be written as a refined
+paired owner
+\[
+  \mathcal O_{\{\Theta,r\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{\Theta\Theta} & H_{\Theta r}\\
+    H_{r\Theta} & H_{rr}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The null-boundary candidate is a radial row
+\[
+  \psi_{\partial}\ne0,
+  \qquad
+  \mathcal R_\chi\psi_{\partial}=0,
+  \qquad
+  \TK(P_{\partial}\Sigma)=P_{\partial}\Sigma,
+\]
+with vanishing radial response quotient
+\[
+  m_\Theta^2(\psi_{\partial})
+  =
+  \frac{
+    \langle\psi_{\partial},\mathcal R_\chi\psi_{\partial}\rangle
+  }{
+    \langle\psi_{\partial},\psi_{\partial}\rangle
+  }
+  =0.
+\]
+It is a null boundary rather than a scalar particle when it has codimension-one
+support in the reclosed radial sector:
+\[
+  \operatorname{supp}(\psi_{\partial})=\partial\Omega_\Theta,
+  \qquad
+  \dim(\partial\Omega_\Theta)=\dim(\Omega_\Theta)-1,
+\]
+and its flux through the boundary vanishes:
+\[
+  \langle n_\Theta,\mathcal R_\chi\psi_{\partial}\rangle_{\partial\Omega_\Theta}
+  =0.
+\]
+If the row is isolated, transport-persistent, and nonduplicate, it may be a
+null-boundary excitation.  If it is not isolated, it is a radial boundary
+condition or closure horizon rather than a particle.
+
+\paragraph{\(\mathsf{KU}\)-signal row: coherent configuration-transport channel.}
+The proposed superluminal communication candidate is stronger than the
+\(\mathsf{GR}\)-Bell row because it requires a controllable input-output map.
+Let \(\mathcal S_{\mathrm{in}}\) be an admissible source/input space and
+\(\mathcal D_{\mathrm{out}}\) an admissible detector/output space.  A coherent
+\(q\)-\(u\) channel is the map
+\[
+  \mathcal C_{q|u}^{\eta}(t)
+  =
+  \Pi_{\mathcal D}
+  U_t
+  P_{q|u,\lambda}^{\eta}
+  \Pi_{\mathcal S}
+  :
+  \mathcal S_{\mathrm{in}}\to\mathcal D_{\mathrm{out}}.
+\]
+It is controllable only if
+\[
+  \operatorname{rank}\mathcal C_{q|u}^{\eta}(t)>0
+\]
+and there exist two input states \(s_0,s_1\) with distinguishable outputs:
+\[
+  \left\|
+    \mathcal C_{q|u}^{\eta}(t)s_1
+    -
+    \mathcal C_{q|u}^{\eta}(t)s_0
+  \right\|>\varepsilon
+\]
+for some detection threshold \(\varepsilon>0\).  It is projected-superluminal
+when the same row also satisfies
+\[
+  v_{q|u}^{\eta}(\hat k)>v_Q(\hat k).
+\]
+Therefore the coherent \(q\)-\(u\) communication test is
+\[
+  H_{q|u}^{\eta}(\lambda)\psi_q=0,
+  \qquad
+  \psi_u=-(H_{uu}-\lambda)^{-1}H_{uq}\psi_q\ne0,
+\]
+\[
+  \operatorname{rank}\mathcal C_{q|u}^{\eta}(t)>0,
+  \qquad
+  v_{q|u}^{\eta}(\hat k)>v_Q(\hat k),
+\]
+together with exact reclosure and nonduplication.  If the speed inequality
+holds but the controllable map has zero rank, the row may explain Bell-type
+correlation or support synchronization, but it does not support communication.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.18\linewidth}p{0.22\linewidth}p{0.26\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Hypothesis & Candidate owner & Positive test & If test fails \\
+\midrule
+Bell row &
+\(\mathsf{GR}=q\text{--}\Theta\) &
+Bell inequality violation with no controllable marginal shift &
+ordinary correlation row or communication candidate \\
+Null boundary &
+\(\Theta\)-radial, represented by \(\Theta\Theta\) or \(\mathcal R_\chi\) &
+zero radial quotient, boundary support, exact reclosure &
+radial boundary condition or non-isolated closure horizon \\
+Communication row &
+\(\mathsf{KU}=q\text{--}u\) &
+nonzero controllable channel rank and \(v_{q|u}>v_Q\) &
+domain stabilization or non-signaling support synchronization \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Full test battery for the three nonstandard hypotheses}
+
+The preceding subsection states the candidate mechanisms.  This subsection
+records the full tests and what can be decided from the current symbolic
+development.  At this stage, a test is marked \emph{passed} only when it
+follows from the definitions already in the draft.  It is marked \emph{open}
+when an explicit principal symbol, Green kernel, support projector, or
+spectral calculation is still required.
+
+\subsubsection*{Test I: \(\mathsf{GR}\)-Bell row}
+
+The Bell hypothesis is:
+\[
+  \Psi_{\mathrm{Bell}}
+  =
+  \begin{pmatrix}
+    \psi_q\\ \psi_\Theta
+  \end{pmatrix}
+  \in
+  \ker H_{q|\Theta}^{\eta}(\lambda),
+  \qquad
+  \psi_\Theta\ne0,
+\]
+where
+\[
+  H_{q|\Theta}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{qq}-\lambda
+    -H_{q\Theta}(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta q}
+  \right)
+  \Pi_\eta.
+\]
+The full test is:
+\[
+\begin{array}{ll}
+\mathrm{B1} & H_{q|\Theta}^{\eta}(\lambda)\psi_q=0,\quad
+              H_{\Theta q}\psi_q\ne0,\\[2mm]
+\mathrm{B2} & \TK(\Psi_{\mathrm{Bell}})=\Psi_{\mathrm{Bell}},\\[2mm]
+\mathrm{B3} & P_LP_R=0,\quad d_Q(P_L,P_R)>0,\quad
+              (P_L+P_R)\Psi_{\mathrm{Bell}}\ne0,\\[2mm]
+\mathrm{B4} & E^L_{\alpha|a},E^R_{\beta|b}\ \text{are local admissible
+              setting projectors on the row},\\[2mm]
+\mathrm{B5} &
+  \left|
+    C_\Psi(a,b)+C_\Psi(a,b')+C_\Psi(a',b)-C_\Psi(a',b')
+  \right|>2,\\[2mm]
+\mathrm{B6} &
+  \sum_\beta p_\Psi(\alpha,\beta|a,b)
+  =
+  \sum_\beta p_\Psi(\alpha,\beta|a,b'),\\[2mm]
+\mathrm{B7} &
+  \sum_\alpha p_\Psi(\alpha,\beta|a,b)
+  =
+  \sum_\alpha p_\Psi(\alpha,\beta|a',b),\\[2mm]
+\mathrm{B8} &
+  \operatorname{rank}\mathcal C_{R\to L}^{\eta}
+  =
+  \operatorname{rank}\mathcal C_{L\to R}^{\eta}
+  =0.
+\end{array}
+\]
+Here the possible controllable cross-channel maps are
+\[
+  \mathcal C_{R\to L}^{\eta}
+  =
+  \Pi_LU_tP_{q|\Theta,\lambda}^{\eta}\Pi_R,
+  \qquad
+  \mathcal C_{L\to R}^{\eta}
+  =
+  \Pi_RU_tP_{q|\Theta,\lambda}^{\eta}\Pi_L.
+\]
+Thus a \(\mathsf{GR}\)-Bell row is not merely a fast support row.  It must
+violate a Bell inequality while retaining no controllable channel.
+
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Bell test} & \text{Current status} & \text{Reason}\\
+\midrule
+\mathrm{B1} & \text{open} & \text{requires spectrum of }H_{q|\Theta}^{\eta}\\
+\mathrm{B2} & \text{open} & \text{requires exact reclosure calculation}\\
+\mathrm{B3} & \text{open} & \text{requires explicit support projectors}\\
+\mathrm{B4} & \text{open} & \text{requires admissible measurement projectors}\\
+\mathrm{B5} & \text{open} & \text{requires computed row probabilities}\\
+\mathrm{B6}\text{--}\mathrm{B8} & \text{open} &
+  \text{requires marginal and channel-rank calculation}\\
+\bottomrule
+\end{array}
+\]
+Current verdict: the \(\mathsf{GR}\) mechanism is structurally admissible and
+is the best Bell-correlation candidate, but it has not passed the Bell test
+until B1--B8 are computed.
+
+\subsubsection*{Test II: \(\Theta\)-radial null-boundary row}
+
+The null-boundary hypothesis is:
+\[
+  \psi_{\partial}\ne0,
+  \qquad
+  \mathcal R_\chi\psi_{\partial}=0,
+  \qquad
+  \TK(P_{\partial}\Sigma)=P_{\partial}\Sigma.
+\]
+If the refined radial-normal sector \(r\) is introduced, replace
+\(\mathcal R_\chi\) by the paired owner
+\[
+  \mathcal O_{\{\Theta,r\},\eta}
+  =
+  \Pi_\eta
+  \begin{pmatrix}
+    H_{\Theta\Theta} & H_{\Theta r}\\
+    H_{r\Theta} & H_{rr}
+  \end{pmatrix}
+  \Pi_\eta.
+\]
+The full null-boundary test is:
+\[
+\begin{array}{ll}
+\mathrm{N1} & \mathcal R_\chi\psi_{\partial}=0
+              \quad\text{or}\quad
+              \mathcal O_{\{\Theta,r\},\eta}\Psi_{\partial}=0,\\[2mm]
+\mathrm{N2} &
+  m_\Theta^2(\psi_{\partial})
+  =
+  \dfrac{
+    \langle\psi_{\partial},\mathcal R_\chi\psi_{\partial}\rangle
+  }{
+    \langle\psi_{\partial},\psi_{\partial}\rangle
+  }
+  =0,\\[4mm]
+\mathrm{N3} &
+  \operatorname{supp}(\psi_{\partial})=\partial\Omega_\Theta,\quad
+  \dim(\partial\Omega_\Theta)=\dim(\Omega_\Theta)-1,\\[2mm]
+\mathrm{N4} &
+  g_Q^{\#}(d\phi,d\phi)\big|_{\partial\Omega_\Theta}=0
+  \quad
+  \text{for a boundary defining function }\phi,\\[2mm]
+\mathrm{N5} &
+  \langle n_\Theta,\mathcal R_\chi\psi_{\partial}\rangle_{\partial\Omega_\Theta}
+  =0,\\[2mm]
+\mathrm{N6} &
+  \TK(P_{\partial}\Sigma)=P_{\partial}\Sigma,\\[2mm]
+\mathrm{N7} &
+  P_{\partial}\not\subset P_{\mathcal R\text{-scalar}},
+  \quad
+  P_{\partial}\not\subset P_{\mathrm{material}}.
+\end{array}
+\]
+Here \(g_Q^\#\) is the dual optical form induced by the residual-\(Q\) row.
+Condition N4 is what makes the boundary null relative to the residual-\(Q\)
+reference, while N5 says no radial response flux leaks through the boundary.
+
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Null-boundary test} & \text{Current status} & \text{Reason}\\
+\midrule
+\mathrm{N1}\text{--}\mathrm{N2} & \text{open} &
+  \text{requires explicit }\mathcal R_\chi\text{ row}\\
+\mathrm{N3} & \text{open} & \text{requires support geometry}\\
+\mathrm{N4} & \text{open} & \text{requires residual-}Q\text{ optical form}\\
+\mathrm{N5} & \text{open} & \text{requires boundary flux pairing}\\
+\mathrm{N6} & \text{open} & \text{requires exact reclosure calculation}\\
+\mathrm{N7} & \text{open} & \text{requires nonduplication comparison}\\
+\bottomrule
+\end{array}
+\]
+Current verdict: the \(\Theta\)-radial hypothesis is mathematically clean, but
+the present draft only supplies the test.  It is not yet known whether the row
+is a particle, a boundary condition, or a closure horizon.
+
+\subsubsection*{Test III: \(\mathsf{KU}\)-signal row}
+
+The communication hypothesis is:
+\[
+  \Psi_{\mathrm{sig}}
+  =
+  \begin{pmatrix}
+    \psi_q\\ \psi_u
+  \end{pmatrix}
+  \in
+  \ker H_{q|u}^{\eta}(\lambda),
+  \qquad
+  \psi_u\ne0,
+\]
+where
+\[
+  H_{q|u}^{\eta}(\lambda)
+  =
+  \Pi_\eta
+  \left(
+    H_{qq}-\lambda
+    -H_{qu}(H_{uu}-\lambda)^{-1}H_{uq}
+  \right)
+  \Pi_\eta.
+\]
+The full communication test is:
+\[
+\begin{array}{ll}
+\mathrm{S1} & H_{q|u}^{\eta}(\lambda)\psi_q=0,\quad
+              H_{uq}\psi_q\ne0,\\[2mm]
+\mathrm{S2} & \TK(\Psi_{\mathrm{sig}})=\Psi_{\mathrm{sig}},\\[2mm]
+\mathrm{S3} & v_{q|u}^{\eta}(\hat k)>v_Q(\hat k)
+              \text{ for some admissible }\hat k,\\[2mm]
+\mathrm{S4} & \operatorname{rank}\mathcal C_{q|u}^{\eta}(t)>0,\\[2mm]
+\mathrm{S5} &
+  \exists s_0,s_1:
+  \left\|
+    \mathcal C_{q|u}^{\eta}(t)s_1
+    -
+    \mathcal C_{q|u}^{\eta}(t)s_0
+  \right\|>\varepsilon,\\[4mm]
+\mathrm{S6} &
+  I(S;D)_{\mathcal C_{q|u}^{\eta}}>0,\\[2mm]
+\mathrm{S7} &
+  P_{q|u,\lambda}^{\eta}
+  \not\subset
+  P_{\mathcal M_\rho},
+  \qquad
+  P_{q|u,\lambda}^{\eta}
+  \not\subset
+  P_{H_{uu}},\\[2mm]
+\mathrm{S8} &
+  v_{q|u}^{\eta}(\hat k)
+  \text{ is invariant under admissible reparameterizations of }u.
+\end{array}
+\]
+The information condition S6 is deliberately stronger than nonzero rank.  It
+says the controllable channel actually carries distinguishable messages:
+\[
+  I(S;D)_{\mathcal C}
+  =
+  \sup_{p(s)}
+  \left[
+    H(D)-H(D|S)
+  \right].
+\]
+
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Communication test} & \text{Current status} & \text{Reason}\\
+\midrule
+\mathrm{S1}\text{--}\mathrm{S2} & \text{open} &
+  \text{requires spectrum and reclosure of }H_{q|u}^{\eta}\\
+\mathrm{S3} & \text{open} & \text{requires principal characteristic}\\
+\mathrm{S4}\text{--}\mathrm{S6} & \text{open} &
+  \text{requires source/detector channel model}\\
+\mathrm{S7} & \text{open} & \text{requires nonduplication comparison}\\
+\mathrm{S8} & \text{open} & \text{requires transport-parameter analysis}\\
+\bottomrule
+\end{array}
+\]
+Current verdict: the \(\mathsf{KU}\)-signal row is the highest-bar hypothesis.
+No current symbolic result rules it out, but none of the communication tests
+are passed yet.  The first likely failure mode is collapse to an ordinary
+transport-domain constraint.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.26\linewidth}p{0.21\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Hypothesis & Required decisive tests & Current verdict & Next data needed \\
+\midrule
+\(\mathsf{GR}\)-Bell &
+B1--B8: row, reclosure, CHSH violation, no channel &
+admissible but unproved &
+explicit \(H_{q|\Theta}\) row and setting projectors \\
+\(\Theta\)-radial null boundary &
+N1--N7: zero radial quotient, null support, zero flux &
+clean boundary candidate, status open &
+\(\mathcal R_\chi\), \(g_Q^\#\), support geometry \\
+\(\mathsf{KU}\)-signal &
+S1--S8: row, speed, channel rank, information, nonduplication &
+possible but weakest &
+principal symbol plus source/detector map \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Curvature-energy conjugate-carrier asymmetry hypothesis}
+
+\begin{remark}[Reader guide: baryon-asymmetry language]
+The DRK theorem object in this subsection is a conjugate-carrier asymmetry:
+one determinant-carrier composite branch may remain bulk-reclosed while its
+conjugate branch is routed elsewhere.  The phrase ``baryon asymmetry'' is the
+reader guide for the possible collapsed interpretation, not an imported
+particle inventory or antimatter sign convention.
+\end{remark}
+
+The proposed conjugate-carrier asymmetry mechanism is that exact reclosure does
+not treat carrier orientation and conjugate carrier orientation symmetrically
+once curvature is coupled to closure energy.  The important correction is that
+the odd sign cannot be read from raw antisymmetric matrix entries.  If \(A\) is
+skew in one representative frame and \(R\) is a reflection, then
+\[
+  A^\top=-A
+  \quad\Longrightarrow\quad
+  (RAR^{-1})^\top=-(RAR^{-1}).
+\]
+Skewness is preserved by reflection; it does not imply
+\(RAR^{-1}=-A\).  Therefore the sign target must live on a
+one-dimensional reflection character, such as an orientation line or a
+Kahler-trace line, not on matrix antisymmetry itself.
+
+Let \(\mathcal C\) denote the conjugation operation exchanging a
+carrier-composite sector with its conjugate:
+\[
+  \mathcal C:\rho_B\longleftrightarrow \bar\rho_B,
+  \qquad
+  \mathcal C^2=1.
+\]
+On the \(\CH^2\) branch the natural closure conjugation is metric preserving
+and anti-complex:
+\[
+  \mathcal C^\ast g_\ast=g_\ast,\qquad
+  \mathcal C^\ast J_\ast=-J_\ast,\qquad
+  \mathcal C^\ast\omega_\ast=-\omega_\ast.
+\]
+Since \(\dim_{\mathbb C}\CH^2=2\), the volume is even:
+\[
+  \mathcal C^\ast d\mu_\ast
+  =
+  \mathcal C^\ast\left(\frac{\omega_\ast\wedge\omega_\ast}{2}\right)
+  =
+  d\mu_\ast.
+\]
+The scalar interior contrast from the thermodynamic reading is therefore even:
+\[
+  \mathcal E_+(\mathcal C z)
+  =
+  -\frac32\log(1-\|\mathcal C z\|^2)
+  =
+  -\frac32\log(1-\|z\|^2)
+  =
+  \mathcal E_+(z).
+  \tag{CE-even}
+\]
+Likewise the normalized curvature sign is even:
+\[
+  \kappa_{\CH^2}(\mathcal C z)=\kappa_{\CH^2}(z)<0.
+\]
+This proves only that the unsigned thermodynamic scalar \(\mathcal E_+\) is
+even.  It does not rule out a signed closure contrast if exact reclosure
+attaches \(\mathcal E_+\) to a one-dimensional closure line.  Therefore the
+target must keep three possibilities alive:
+\[
+  \text{scalar-odd},\qquad
+  \text{orientation-odd},\qquad
+  \text{mixed odd projection}.
+\]
+The forbidden shortcut is only the inference from raw matrix antisymmetry.
+
+Let \(\alpha_\psi\in\Omega^2(\CH^2)\) be the alternating two-form extracted
+from the curvature-energy part of the closure jet after projecting its two
+external legs to the \(\CH^2\) tangent bundle.  At second order the natural
+schematic sources are the geometry-radial and transport-radial sectors
+\[
+  H_{q\Theta}G_\Theta H_{\Theta q},
+  \qquad
+  H_{u\Theta}G_\Theta H_{\Theta u}.
+\]
+At third order the same extraction should be tested in the genuine curvature,
+transport, and radial response tensors
+\[
+  T_{q\Theta u},\qquad
+  T_{qq\Theta},
+  \qquad\text{and their conjugates.}
+\]
+The covariance condition is
+\[
+  \alpha_{\mathcal C\psi}=\mathcal C^\ast\alpha_\psi.
+\]
+The orientation route is obtained by taking the Kahler trace:
+\[
+  \chi_{\kappa E}(\psi)
+  =
+  \langle \alpha_\psi,\omega_\ast\rangle_{\Lambda^2}
+  =
+  \frac{\alpha_\psi\wedge\omega_\ast}{d\mu_\ast},
+\]
+whereas the scalar route is obtained by a signed closure contrast
+\[
+  \mathcal E_s(\psi)=s_E(\psi)\mathcal E_+(\psi),
+  \qquad s_E(\psi)\in\{+1,-1\}.
+\]
+Because \(\mathcal C\) preserves the
+metric and volume but flips \(\omega_\ast\),
+\[
+  \chi_{\kappa E}(\mathcal C\psi)
+  =
+  \langle \mathcal C^\ast\alpha_\psi,\omega_\ast\rangle_{\Lambda^2}
+  =
+  \langle \alpha_\psi,\mathcal C^\ast\omega_\ast\rangle_{\Lambda^2}
+  =
+  -\chi_{\kappa E}(\psi).
+\]
+The scalar sign is a separate closure theorem target:
+\[
+  \mathcal E_s(\mathcal C\psi)
+  =
+  \pm \mathcal E_s(\psi).
+\]
+
+The total curvature-energy response should therefore be written as a signed
+sum, not as a single prematurely chosen sign:
+\[
+  \Omega_{\kappa E}(\psi)
+  =
+  \kappa_{\CH^2}
+  \sum_j a_j\,\mathcal E_{s,j}(\psi)\,\chi_j(\psi),
+\]
+where \(\chi_j\) may be the constant even line, the Kahler-trace line, or a
+higher determinant-line character.  The decisive object is the conjugation-odd
+projection
+\[
+  \Omega^-_{\kappa E}(\psi)
+  =
+  \frac12\left(
+    \Omega_{\kappa E}(\psi)
+    -
+    \Omega_{\kappa E}(\mathcal C\psi)
+  \right).
+\]
+The theorem target is
+\[
+  \Omega^-_{\kappa E}(\psi_B)\ne0.
+\]
+This allows a scalar-odd term, an orientation-odd term, or a mixed sum of odd
+terms.  A product of two odd characters is even by itself, so it contributes to
+asymmetry only if it is paired with another odd closure factor or appears in a
+sum whose odd projection is nonzero.
+
+Let \(\mathcal K_E\) be the curvature-energy response correction induced by
+this odd projection.  The decisive condition is not merely that
+\(\mathcal K_E\ne0\).  The odd part must be nonzero:
+\[
+  \mathcal K_E^-
+  =
+  \frac12\left(
+    \mathcal K_E-\mathcal C\mathcal K_E\mathcal C^{-1}
+  \right)
+  \ne0.
+\]
+If only the even part survives, then the branch and its conjugate shift
+together and no conjugate-carrier asymmetry follows from this layer.
+
+Define the curvature-energy corrected bulk owners using the odd correction
+\[
+  \mathcal O_B(\varepsilon)
+  =
+  \mathcal O_{\rho_B}
+  +
+  \varepsilon\,\Pi_{\rho_B}\mathcal K_E^-\Pi_{\rho_B},
+\]
+and
+\[
+  \mathcal O_{\bar B}(\varepsilon)
+  =
+  \mathcal O_{\bar\rho_B}
+  +
+  \varepsilon\,\Pi_{\bar\rho_B}\mathcal K_E^-\Pi_{\bar\rho_B}.
+\]
+For a conjugate pair of unperturbed rows
+\[
+  \mathcal O_{\rho_B}\psi_B^{(0)}=\lambda_0\psi_B^{(0)},
+  \qquad
+  \psi_{\bar B}^{(0)}=\mathcal C\psi_B^{(0)},
+\]
+the first-order splitting is
+\[
+  \lambda_B(\varepsilon)
+  =
+  \lambda_0
+  +
+  \varepsilon
+  \frac{
+    \langle\psi_B^{(0)},\mathcal K_E^-\psi_B^{(0)}\rangle
+  }{
+    \langle\psi_B^{(0)},\psi_B^{(0)}\rangle
+  }
+  +O(\varepsilon^2),
+\]
+and
+\[
+  \lambda_{\bar B}(\varepsilon)
+  =
+  \lambda_0
+  -
+  \varepsilon
+  \frac{
+    \langle\psi_B^{(0)},\mathcal K_E^-\psi_B^{(0)}\rangle
+  }{
+    \langle\psi_B^{(0)},\psi_B^{(0)}\rangle
+  }
+  +O(\varepsilon^2).
+\]
+Thus the conjugate-branch splitting is
+\[
+  \Delta_{B-\bar B}
+  =
+  \lambda_B-\lambda_{\bar B}
+  =
+  2\varepsilon
+  \frac{
+    \langle\psi_B^{(0)},\mathcal K_E^-\psi_B^{(0)}\rangle
+  }{
+    \langle\psi_B^{(0)},\psi_B^{(0)}\rangle
+  }
+  +O(\varepsilon^2).
+\]
+
+Let \(\tau_{\mathrm{bulk}}\) be the branch-dependent bulk stability threshold.
+The curvature-energy conjugate-carrier selection test is
+\[
+  \lambda_B(\varepsilon)<\tau_{\mathrm{bulk}}
+  \le
+  \lambda_{\bar B}(\varepsilon),
+\]
+or the same inequality with \(B\) and \(\bar B\) reversed if the selected
+branch has the opposite orientation.  Equivalently, in terms of stable row
+counts,
+\[
+  N_B-N_{\bar B}
+  =
+  \#\operatorname{Stable}(\mathcal O_B(\varepsilon))
+  -
+  \#\operatorname{Stable}(\mathcal O_{\bar B}(\varepsilon))
+  \ne0.
+\]
+
+The ``curvature opposite energy'' version can be recorded by an orientation
+functional
+\[
+  \operatorname{or}_{\kappa E}(\psi)
+  =
+  \operatorname{sgn}
+  \left(
+    \langle\psi,\mathcal K_E^-\psi\rangle
+  \right).
+\]
+If the cosmological branch selects
+\(\operatorname{or}_{\kappa E}=+1\) as bulk-reclosed, then conjugate rows with
+\(\operatorname{or}_{\kappa E}=-1\) are routed to nonbulk closure, boundary
+closure, or instability:
+\[
+  \operatorname{or}_{\kappa E}(\psi_B)=+1,
+  \qquad
+  \operatorname{or}_{\kappa E}(\psi_{\bar B})=-1.
+\]
+
+\paragraph{Sign check on \(\CH^2\), without importing a conjugate-sector sign.}
+On the selected complex hyperbolic branch the curvature sign is negative.  Let
+\[
+  \kappa_{\CH^2}<0
+\]
+denote the relevant normalized curvature scalar or sectional curvature sign.
+The interior closure contrast used in the thermodynamic reading is
+\[
+  \mathcal E_+(z)
+  =
+  -\frac32\log(1-\|z\|^2),
+  \qquad
+  0\le \|z\|<1,
+\]
+so
+\[
+  \mathcal E_+(z)\ge0,
+  \qquad
+  \frac{d\mathcal E_+}{dr}
+  =
+  \frac{3r}{1-r^2}\ge0.
+\]
+Therefore an ordinary interior positive-contrast row on \(\CH^2\) satisfies
+\[
+  \kappa_{\CH^2}\mathcal E_+(z)\le0.
+\]
+This calculation shows that the unsigned scalar curvature-energy product is
+even.  Under the natural \(\CH^2\) reflection, \(\mathcal E_+\) is even and
+\(\kappa_{\CH^2}\) is even, so
+\[
+  \kappa_{\CH^2}\mathcal E_+(\mathcal C\psi_B)
+  =
+  \kappa_{\CH^2}\mathcal E_+(\psi_B).
+\]
+That does not exclude a signed scalar closure contrast.  It says only that the
+sign must be supplied by an exact closure character:
+\[
+  \mathcal E_s(\mathcal C\psi_B)=-\mathcal E_s(\psi_B),
+\]
+or by an orientation character:
+\[
+  \chi_{\kappa E}(\mathcal C\psi_B)=-\chi_{\kappa E}(\psi_B),
+\]
+or by a mixed curvature-energy response whose odd projection is nonzero:
+\[
+  \Omega^-_{\kappa E}(\psi_B)
+  =
+  \frac12\left(
+    \Omega_{\kappa E}(\psi_B)
+    -
+    \Omega_{\kappa E}(\mathcal C\psi_B)
+  \right)
+  \ne0.
+\]
+No old-physics sign convention is assumed, and no sign is inferred from raw
+matrix antisymmetry.
+
+The full conjugate-carrier asymmetry test is:
+\[
+\begin{array}{ll}
+\mathrm{A1} & \mathcal C\rho_B=\bar\rho_B,\quad
+              \mathcal C^2=1,\\[1mm]
+\mathrm{A2} & \kappa_{\CH^2}<0,\quad \mathcal E_+(\psi_B)>0,\\[1mm]
+\mathrm{A3} & \mathcal E_s(\mathcal C\psi_B)=-\mathcal E_s(\psi_B)
+              \quad\text{or}\quad
+              \chi_{\kappa E}(\mathcal C\psi_B)=-\chi_{\kappa E}(\psi_B)
+              \quad\text{or}\quad
+              \Omega^-_{\kappa E}(\psi_B)\ne0,\\[1mm]
+\mathrm{A4} & \text{the sign source is a reflection-stable closure line,
+              not raw matrix antisymmetry},\\[1mm]
+\mathrm{A5} & \mathcal K_E^-\ne0
+              \quad\text{so}\quad
+              \Delta_{B-\bar B}\ne0,\\[1mm]
+\mathrm{A6} & \lambda_B<\tau_{\mathrm{bulk}}\le\lambda_{\bar B}
+              \ \text{or the oppositely oriented branch inequality},\\[1mm]
+\mathrm{A7} & \TK(P_B\Sigma)=P_B\Sigma,\quad
+              \TK(P_{\bar B}\Sigma)\ne P_{\bar B}\Sigma
+              \ \text{as a bulk row},\\[1mm]
+\mathrm{A8} & P_{\bar B}\ \text{is accounted for by boundary, radiation,
+              or unstable closure rather than ignored},\\[1mm]
+\mathrm{A9} & \text{the effect survives exact reclosure and is not an
+              artifact of a representative choice.}
+\end{array}
+\]
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.22\linewidth}p{0.49\linewidth}@{}}
+\toprule
+Conjugate-carrier asymmetry test & Current status & Reason\\
+\midrule
+\(\mathrm{A1}\) & structurally available &
+carrier conjugation exists in the finite symmetry inventory\\
+\(\mathrm{A2}\) & passed at sign level &
+\(\CH^2\) curvature is negative and ordinary interior closure contrast is positive\\
+\(\mathrm{A3}\) & open, broadened target &
+odd projection may come from signed scalar closure, Kahler orientation, or a mixed response\\
+\(\mathrm{A4}\) & constraint recorded &
+antisymmetric entries are not enough; the sign must live on an invariant one-dimensional closure line\\
+\(\mathrm{A5}\)--\(\mathrm{A7}\) & open &
+requires spectrum, bulk threshold, and exact reclosure calculation\\
+\(\mathrm{A8}\) & open &
+requires boundary/radiation accounting\\
+\(\mathrm{A9}\) & open &
+requires representative-invariance check\\
+\bottomrule
+\end{tabular}
+\end{center}
+Current verdict: this is a plausible DRK-native conjugate-carrier asymmetry
+mechanism,
+but the corrected mathematical target is the odd projection of the total
+curvature-energy closure response.  The unsigned thermodynamic contrast
+\(\mathcal E_+\) is even under the natural \(\CH^2\) reflection, but a signed
+closure contrast \(\mathcal E_s\), a Kahler-trace orientation character
+\(\chi_{\kappa E}\), or a mixed determinant-line response may still produce
+\(\Omega^-_{\kappa E}\ne0\).  If every such odd projection vanishes, this
+curvature-energy mechanism fails and the search must move to a higher-order or
+boundary closure effect.  No conjugate-sector energy sign is imported.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.26\linewidth}p{0.24\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Cross family & Closed owner & Possible particle row & Decisive test \\
+\midrule
+\(\mathsf{PR}=A\text{--}\Theta\) &
+\(\mathcal O_{\{A,\Theta\},\eta}\) &
+phase-radial scalar, mass-termination row, residual-\(Q\) Green row &
+radial residue, source/Green, transport persistence \\
+\(\mathsf{TP}=u\text{--}A\) &
+\(\mathcal O_{\{u,A\},\eta}\) &
+charged transport or weak/mixing row &
+isolated transition row or source-stable transport row \\
+\(\mathsf{TR}=u\text{--}\Theta\) &
+\(\mathcal O_{\{u,\Theta\},\eta}\) &
+mass-bearing transport row, radial-inertia row &
+effective \(H_{u|\Theta}\) spectrum and update persistence \\
+\(\mathsf{GP}=q\text{--}A\) &
+\(\mathcal O_{\{q,A\},\eta}\) &
+confined/localized phase row &
+geometric support closure and Green compatibility \\
+\(\mathsf{GR}=q\text{--}\Theta\) &
+\(\mathcal O_{\{q,\Theta\},\eta}\) &
+interface, defect, or quasiparticle row &
+support persistence versus material/background dependence \\
+\(\mathsf{KU}=q\text{--}u\) &
+\(\mathcal O_{\{q,u\},\eta}\) &
+mostly domain row; primitive particle unlikely at second order &
+transported support closes without duplicating \(H_{uu}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Non-cross candidate test ledger}
+
+Here ``non-cross'' means that the accepted row has a single-sector
+representative after exact closure.  The effective owners may contain
+corrections from eliminated sectors, but if the eliminated sector reconstructs
+an essential nonzero partner component, the candidate belongs to the
+cross-term ledger instead.
+
+Let
+\[
+  \rho_0,\qquad \rho_{-1},\qquad \rho_{2/3},\qquad \rho_{-1/3}
+\]
+denote the first quotient-compatible matter entrances with quotient weights
+\[
+  0,\qquad -1,\qquad \frac23,\qquad -\frac13.
+\]
+Let \(\Pi_{\mathbf 1_C}\) denote carrier-singlet projection and
+\(\Pi_{\mathbf 3_C}\) carrier-fundamental projection.  The non-cross matter
+test is always
+\[
+  \mathcal M_\rho\psi_u=\lambda\psi_u,
+  \qquad
+  \gamma_{\rho,\lambda}>0,
+  \qquad
+  \TK(P_{\rho,\lambda}\Sigma)=P_{\rho,\lambda}\Sigma,
+\]
+with transport persistence and nonduplication.  The class-specific filters are
+\[
+  \rho_0:\quad
+  \Pi_{\mathbf 1_C}\psi_u=\psi_u,\qquad Q\psi_u=0,
+\]
+\[
+  \rho_{-1}:\quad
+  \Pi_{\mathbf 1_C}\psi_u=\psi_u,\qquad Q\psi_u=-\psi_u,
+\]
+\[
+  \rho_{2/3}:\quad
+  \Pi_{\mathbf 3_C}\psi_u=\psi_u,\qquad
+  Q\psi_u=\frac23\psi_u,
+\]
+and
+\[
+  \rho_{-1/3}:\quad
+  \Pi_{\mathbf 3_C}\psi_u=\psi_u,\qquad
+  Q\psi_u=-\frac13\psi_u.
+\]
+These four tests produce matter-class candidates only.  The generation count
+is the finite row count
+\[
+  N_\rho
+  =
+  \#\{\lambda:\mathcal M_\rho\psi=\lambda\psi,\ 
+     \gamma_{\rho,\lambda}>0,\ 
+     \TK(P_{\rho,\lambda}\Sigma)=P_{\rho,\lambda}\Sigma\}.
+\]
+The three-generation target is
+\[
+  N_{\rho_0}=N_{\rho_{-1}}=N_{\rho_{2/3}}=N_{\rho_{-1/3}}=3,
+\]
+with no fourth isolated reclosed row below the closure threshold.
+
+\subsection{Carrier-textured quark owner}
+
+The quark branch needs one additional owner before the up-type and down-type
+tests are meaningful.  The quotient weights \(2/3\) and \(-1/3\) identify
+admissible carrier-fundamental entrances, but they do not by themselves supply
+closed \(q\)-support.  The missing object is the common carrier-textured
+operator produced by
+\[
+  H_{uu}
+  \longrightarrow
+  H_{\mathrm{mix}},\ \beta_Q
+  \longrightarrow
+  H_{qq}|_{\mathbf 3_C}
+  \longrightarrow
+  L_1 .
+\]
+
+Let \(C\cong\C^3\) denote the compact rank-three carrier representation.  A
+carrier-textured quark representative has the separated form
+\[
+  \psi(\rho,c)
+  =
+  f(\rho)c,
+  \qquad
+  c\in C,
+\]
+where \(\rho\) is the \(\CH^2\) radial coordinate of the carrier-support
+representative.  The radial Hilbert metric is
+\[
+  B_C[f,g]
+  =
+  \int_0^\infty f(\rho)\overline{g(\rho)}\,w_C(\rho)\,d\rho,
+  \qquad
+  w_C(\rho)=\sinh^3\rho\,\cosh\rho.
+\]
+The carrier-color multiplicity is the finite factor \(C\).  The generation
+count, if it exists, must come from the radial/effective spectrum in \(f\),
+not from the three carrier components.
+
+\begin{definition}[Common \(L_1\) carrier texture]
+The common carrier texture reduction is the self-adjoint radial form
+\[
+  K_C^{(0)}[f]
+  =
+  \int_0^\infty
+  \left(
+    |f'(\rho)|^2
+    +
+    V_1(\rho)|f(\rho)|^2
+  \right)
+  w_C(\rho)\,d\rho,
+\]
+with regular core branch at \(\rho=0\) and exact-reclosure tail condition at
+\(\rho=\infty\).  Equivalently,
+\[
+  L_1f
+  =
+  -\frac1{w_C(\rho)}
+  \frac{d}{d\rho}
+  \left(
+    w_C(\rho)\frac{df}{d\rho}
+  \right)
+  +
+  V_1(\rho)f.
+\]
+Here \(V_1\) is the first nontrivial carrier-texture potential extracted from
+the \(H_{qq}\) carrier projection.  It is not a fitted quark potential.
+\end{definition}
+
+\begin{definition}[Charged carrier lifts]
+Let
+\[
+  q_u=\frac23,
+  \qquad
+  q_d=-\frac13.
+\]
+The \(H_{\mathrm{mix}}\) Schur reduction contributes the first
+quotient-compatible even correction
+\[
+  \beta_Q\,q_\alpha^2\,N_R(\rho),
+  \qquad
+  \alpha\in\{u,d\},
+\]
+where \(N_R(\rho)\ge0\) is the selected radial residue density of the
+carrier-textured support.  The up/down carrier owners are the forms
+\[
+  K_C^{(\alpha)}[f]
+  =
+  K_C^{(0)}[f]
+  +
+  \int_0^\infty
+    \beta_Q q_\alpha^2 N_R(\rho)|f(\rho)|^2
+    w_C(\rho)\,d\rho .
+\]
+The corresponding operators are
+\[
+  L_C^{(\alpha)}
+  =
+  L_1+\beta_Q q_\alpha^2N_R.
+\]
+\end{definition}
+
+The up/down difference owned by the carrier pencil is therefore
+\[
+  L_C^{(u)}-L_C^{(d)}
+  =
+  \beta_Q
+  \left(
+    \frac49-\frac19
+  \right)
+  N_R
+  =
+  \frac13\beta_QN_R.
+\]
+This is a closure-response distinction between the two carrier-fundamental
+quotient branches.  It is not yet a physical mass formula.
+
+\begin{definition}[Effective quark matter owner]
+For \(\alpha\in\{u,d\}\), the carrier-textured quark matter owner is
+\[
+  \mathcal M_{\alpha}^{C}
+  =
+  L_C^{(\alpha)}\otimes I_C
+\]
+on the closed carrier domain
+\[
+  \mathcal D_{\alpha}^{C,\mathrm{cl}}
+  =
+  \mathcal D(L_C^{(\alpha)})\otimes C,
+\]
+with quotient constraints
+\[
+  Q\psi_u=\frac23\psi_u,
+  \qquad
+  Q\psi_d=-\frac13\psi_d,
+  \qquad
+  \Pi_{\mathbf 3_C}\psi_\alpha=\psi_\alpha.
+\]
+\end{definition}
+
+\begin{proposition}[Color multiplicity is not generation count]
+If
+\[
+  L_C^{(\alpha)}f_{\alpha,j}
+  =
+  \mu_{\alpha,j}f_{\alpha,j},
+\]
+then for every \(c\in C\)
+\[
+  \mathcal M_{\alpha}^{C}(f_{\alpha,j}\otimes c)
+  =
+  \mu_{\alpha,j}(f_{\alpha,j}\otimes c).
+\]
+Thus each radial/effective level carries carrier multiplicity three.  The
+number of generations is
+\[
+  N_\alpha
+  =
+  \#\{j:\mu_{\alpha,j}<\Lambda_\alpha\},
+\]
+where \(\Lambda_\alpha\) is the exact reclosure threshold for the carrier
+branch.  It is not \(\dim C=3\).
+\end{proposition}
+
+\begin{proof}
+The operator \(\mathcal M_\alpha^C=L_C^{(\alpha)}\otimes I_C\) acts trivially
+on the finite carrier factor.  Hence an eigenfunction of \(L_C^{(\alpha)}\)
+gives a full copy of \(C\) at the same eigenvalue.  This is the carrier/color
+multiplicity.  The finite spectral count below the reclosure threshold is a
+separate count over the radial/effective eigenlevels.
+\end{proof}
+
+\begin{proposition}[Quark exact-three count criterion]
+Fix \(\alpha\in\{u,d\}\).  Suppose there are comparison forms on the same
+closed domain and with the same positive metric \(B_C\),
+\[
+  K_{\alpha}^{\mathrm{strong}}
+  \le
+  K_C^{(\alpha)}
+  \le
+  K_{\alpha}^{\mathrm{weak}},
+\]
+and a common threshold \(\Lambda_\alpha\) such that:
+\[
+  \dim S_\alpha=3,
+  \qquad
+  \max_{0\ne f\in S_\alpha}
+  \frac{K_\alpha^{\mathrm{weak}}[f]}{B_C[f,f]}
+  <
+  \Lambda_\alpha,
+\]
+while the strong comparison has no fourth below-threshold level,
+\[
+  N_{K_\alpha^{\mathrm{strong}}}((-\infty,\Lambda_\alpha))\le3.
+\]
+Then
+\[
+  N_\alpha
+  =
+  \#\{j:\mu_{\alpha,j}<\Lambda_\alpha\}
+  =
+  3.
+\]
+\end{proposition}
+
+\begin{proof}
+The upper comparison \(K_C^{(\alpha)}\le K_\alpha^{\mathrm{weak}}\) transfers
+the three-dimensional Ritz witness below threshold to the true owner, so
+\(N_\alpha\ge3\).  The lower comparison
+\(K_\alpha^{\mathrm{strong}}\le K_C^{(\alpha)}\) implies that every true
+below-threshold subspace is also below threshold for the strong comparison.
+Since the strong comparison has at most three such levels, \(N_\alpha\le3\).
+Hence \(N_\alpha=3\).
+\end{proof}
+
+\begin{definition}[Carrier-color realization fork]
+For a fixed accepted level \(f_{\alpha,j}\), exact reclosure has two possible
+carrier outcomes.  In the primitive-color branch, the fundamental projections
+\[
+  P_{\alpha,j,c}
+  =
+  |f_{\alpha,j}\otimes c\rangle
+  \langle f_{\alpha,j}\otimes c|
+\]
+are admissible row projectors.  In the center-neutral branch, only the
+center-neutral composite projection
+\[
+  P_{\alpha,j}^{\mathrm{comp}}
+  \subset
+  (C\otimes C\otimes C)^{Z_3=1}
+\]
+is exactly reclosed.  The quark carrier program must decide this fork before
+it promotes primitive colored rows.
+\end{definition}
+
+For the primitive tests below, write \(P_{\alpha,\lambda}^{C}\) for a
+fundamental carrier row projector of the form \(P_{\alpha,j,c}\) at eigenvalue
+\(\lambda\).  The center-neutral composite branch is tested separately by
+\(P_{\alpha,j}^{\mathrm{comp}}\).
+
+\begin{corollary}[Conjugate-carrier asymmetry handoff]
+Any accepted carrier-textured quark level, primitive or center-neutral
+composite, carries the rank-three carrier determinant line.  Therefore it is
+eligible for the energy-loaded residue asymmetry mechanism proved in the
+conjugate-carrier asymmetry working paper.
+\end{corollary}
+
+\begin{proof}
+Both branches use the rank-three carrier texture.  The primitive branch uses
+the fundamental carrier factor directly; the center-neutral branch uses the
+determinant-compatible triple carrier factor.  In either case, the
+energy-loaded residue line carries the rank-three carrier determinant
+character needed by the asymmetry theorem.
+\end{proof}
+
+\subsection{Neutral lepton owner}
+
+The cleanest matter test is the carrier-singlet, quotient-neutral entrance
+\[
+  \rho_\nu=\rho_0,
+  \qquad
+  \Pi_\nu:=\Pi_{\rho_0}\Pi_{\mathbf 1_C}\Pi_{Q=0}.
+\]
+It has no rank-three carrier texture and no residual \(Q\)-charge.  Therefore
+its first owner should be a neutral transport owner, not a carrier-textured
+owner and not a residual-scalar phase owner.
+
+Let
+\[
+  \mathcal E_u^\nu=\Pi_\nu\mathcal E_u
+\]
+be the quotient-neutral carrier-singlet transport module.  Let the eliminated
+response module be
+\[
+  \mathcal E_R^\nu
+  =
+  \Pi_\nu(\mathcal E_q\oplus\mathcal E_A\oplus\mathcal E_\Theta),
+  \qquad
+  R=\{q,A,\Theta\}.
+\]
+On
+\[
+  \mathcal E_u^\nu\oplus\mathcal E_R^\nu
+\]
+the relevant closed block is
+\[
+  \mathbb H_\nu
+  =
+  \begin{pmatrix}
+    H_{uu}^\nu & H_{uR}^\nu\\
+    H_{Ru}^\nu & H_{RR}^\nu
+  \end{pmatrix},
+\]
+where
+\[
+  H_{uR}^\nu=
+  \begin{pmatrix}
+    H_{uq}^\nu & H_{uA}^\nu & H_{u\Theta}^\nu
+  \end{pmatrix},
+  \qquad
+  H_{Ru}^\nu=
+  \begin{pmatrix}
+    H_{qu}^\nu\\
+    H_{Au}^\nu\\
+    H_{\Theta u}^\nu
+  \end{pmatrix}.
+\]
+The block \(H_{RR}^\nu\) retains the response couplings among
+\(q,A,\Theta\).  If those off-diagonal response couplings are later shown to
+be closure-null in the neutral sector, this reduces to the earlier diagonal
+owner \(\mathcal M_{\rho_0}\).
+
+\begin{definition}[Neutral lepton Schur owner]
+Assume \(\lambda\) is outside the forbidden spectrum of the constrained
+partner block \(H_{RR}^\nu\), and write
+\[
+  G_R^\nu(\lambda)
+  =
+  (H_{RR}^\nu-\lambda)^{-1}
+\]
+for the exact closure-produced inverse on \(\mathcal E_R^\nu\).  The neutral
+lepton Schur owner is the pencil
+\[
+  \mathcal M_\nu(\lambda)
+  =
+  H_{uu}^\nu-\lambda
+  -
+  H_{uR}^\nu G_R^\nu(\lambda)H_{Ru}^\nu.
+\]
+A neutral transport row is a nonzero
+\(\psi_\nu\in\mathcal E_u^\nu\) satisfying
+\[
+  \mathcal M_\nu(\lambda_\nu)\psi_\nu=0.
+\]
+\end{definition}
+
+\begin{proposition}[Neutral row reconstruction]
+Let \(\psi_\nu\ne0\) solve
+\[
+  \mathcal M_\nu(\lambda_\nu)\psi_\nu=0.
+\]
+Then the corresponding row of the full neutral block \(\mathbb H_\nu\), when
+it exists, is
+\[
+  \Psi_\nu
+  =
+  \begin{pmatrix}
+    \psi_\nu\\
+    \psi_R^\nu
+  \end{pmatrix},
+  \qquad
+  \psi_R^\nu
+  =
+  -G_R^\nu(\lambda_\nu)H_{Ru}^\nu\psi_\nu .
+\]
+\end{proposition}
+
+\begin{proof}
+The full block equation is
+\[
+  (H_{uu}^\nu-\lambda_\nu)\psi_\nu
+  +H_{uR}^\nu\psi_R^\nu=0,
+\]
+\[
+  H_{Ru}^\nu\psi_\nu
+  +(H_{RR}^\nu-\lambda_\nu)\psi_R^\nu=0.
+\]
+Applying \(G_R^\nu(\lambda_\nu)\) to the second equation gives the displayed
+partner reconstruction.  Substituting it into the first equation gives exactly
+\(\mathcal M_\nu(\lambda_\nu)\psi_\nu=0\).
+\end{proof}
+
+\begin{definition}[Pure neutral lepton test]
+A neutral transport row is a pure non-cross neutral lepton row when:
+\[
+  Q\psi_\nu=0,
+  \qquad
+  \Pi_{\mathbf 1_C}\psi_\nu=\psi_\nu,
+\]
+\[
+  \lambda_\nu
+  \ \text{is isolated with finite-rank projector }P_{\nu,\lambda_\nu},
+\]
+\[
+  \TK(P_{\nu,\lambda_\nu}\Sigma)
+  =
+  P_{\nu,\lambda_\nu}\Sigma,
+\]
+and the reconstructed partner is closure-null,
+\[
+  \psi_R^\nu
+  =
+  -G_R^\nu(\lambda_\nu)H_{Ru}^\nu\psi_\nu
+  \sim_{\mathrm{cl}}0.
+\]
+\end{definition}
+
+If the partner reconstruction is not closure-null, the row is not a pure
+neutral lepton row.  Its first mixed classification is read componentwise:
+\[
+  \Pi_A\psi_R^\nu\ne0
+  \quad\Rightarrow\quad
+  u\text{--}A\ \text{transport-phase participation},
+\]
+\[
+  \Pi_\Theta\psi_R^\nu\ne0
+  \quad\Rightarrow\quad
+  u\text{--}\Theta\ \text{transport-radial participation},
+\]
+and
+\[
+  \Pi_q\psi_R^\nu\ne0
+  \quad\Rightarrow\quad
+  q\text{--}u\ \text{support/transport participation}.
+\]
+\begin{remark}[Reader guide: neutrino-like language]
+The quotient-neutral carrier-singlet row is the neutrino-like entrance.  If its
+reconstructed partner is not closure-null, this is the precise place where a
+neutrino-like row can become local-frame mixed without acquiring carrier color
+or residual \(Q\)-weight.  The mathematical object remains the neutral Schur
+owner and its reconstructed partner.
+\end{remark}
+
+\begin{definition}[Neutral mass residue]
+For a normalized neutral trial row \(\psi\in\mathcal E_u^\nu\), define the
+neutral response residue
+\[
+  m_\nu^2(\psi;\lambda)
+  =
+  \frac{
+    \langle\psi,
+      (H_{uu}^\nu
+       -H_{uR}^\nu G_R^\nu(\lambda)H_{Ru}^\nu)
+      \psi\rangle
+  }{
+    \langle\psi,\psi\rangle
+  }.
+\]
+An accepted massive neutral row has
+\[
+  m_\nu^2(\psi_\nu;\lambda_\nu)=\lambda_\nu>0
+\]
+after exact reclosure.  A massless neutral source row instead requires the
+source/Green criterion and no positive radial mass residue.  A small neutral
+mass, if it occurs, is therefore a small leftover closure residue of the
+neutral Schur owner, not an assigned scalar-field parameter.
+\end{definition}
+
+\begin{proposition}[Neutral non-cross versus weak-mixed verdict]
+Assume \(\lambda_\nu\) is isolated, \(P_{\nu,\lambda_\nu}\) has finite rank,
+and the row exactly recloses.  If
+\[
+  -G_R^\nu(\lambda_\nu)H_{Ru}^\nu\psi_\nu
+  \sim_{\mathrm{cl}}0,
+\]
+then the row is a pure non-cross neutral lepton row.  If instead this
+reconstructed partner is nonzero, transport-persistent, and nonduplicate, then
+the row is a neutral mixed particle candidate of the appropriate component
+family \(\mathsf{TP}\), \(\mathsf{TR}\), or \(\mathsf{KU}\).
+\end{proposition}
+
+\begin{proof}
+The expanded particle definition accepts a non-cross matter row only when a
+single-sector representative survives exact closure.  The reconstruction
+formula computes the eliminated-sector component forced by the full neutral
+block.  If that component is closure-null, the full row is represented by
+\(\psi_\nu\) alone.  If it is essential and persistent, the accepted object is
+necessarily a paired or effective mixed row rather than a pure non-cross row.
+\end{proof}
+
+\begin{programtarget}[Neutral lepton stable-row theorem]
+Construct \(G_R^\nu(\lambda)\), prove closedness of
+\(\mathcal M_\nu(\lambda)\) on the quotient-neutral carrier-singlet domain,
+and determine whether the first three accepted neutral levels are pure
+non-cross rows or weakly mixed rows.  The theorem should also either prove no
+fourth isolated reclosed neutral row below the neutral closure threshold or
+exhibit the fourth row and classify its reconstructed partner.
+\end{programtarget}
+
+\paragraph{Neutral lepton-like non-cross row.}
+The neutral lepton-like test is
+\[
+  \mathcal M_\nu(\lambda_\nu)\psi_\nu=0,
+  \qquad
+  Q\psi_\nu=0,
+  \qquad
+  \Pi_{\mathbf 1_C}\psi_\nu=\psi_\nu.
+\]
+It is accepted as a primitive non-cross matter row only if no required phase,
+radial, or geometry partner is reconstructed:
+\[
+  -G_R^\nu(\lambda_\nu)H_{Ru}^\nu\psi_\nu
+  \sim_{\mathrm{cl}}0,
+\]
+up to closure-null equivalence.  If one of these terms is essential, the row
+is reclassified as a mixed row.
+
+\subsection{Charged lepton owner}
+
+The next carrier-singlet matter entrance is the quotient-charged lepton
+sector
+\[
+  \rho_e=\rho_{-1},
+  \qquad
+  \Pi_e:=\Pi_{\rho_{-1}}\Pi_{\mathbf 1_C}\Pi_{Q=-1}.
+\]
+Like the neutral lepton sector, it has no rank-three carrier texture.  Unlike
+the neutral sector, the residual scalar line is active because the quotient
+weight is nonzero.  Thus a charged lepton row should be searched for as a
+carrier-singlet transport row with possible exact transport-phase
+participation, not as a carrier-fundamental texture and not as an imported
+field.
+
+Let
+\[
+  \mathcal E_u^e=\Pi_e\mathcal E_u,
+  \qquad
+  \mathcal E_R^e
+  =
+  \Pi_e(\mathcal E_q\oplus\mathcal E_A\oplus\mathcal E_\Theta),
+  \qquad
+  R=\{q,A,\Theta\}.
+\]
+The closed charged block is
+\[
+  \mathbb H_e
+  =
+  \begin{pmatrix}
+    H_{uu}^e & H_{uR}^e\\
+    H_{Ru}^e & H_{RR}^e
+  \end{pmatrix},
+\]
+with
+\[
+  H_{uR}^e=
+  \begin{pmatrix}
+    H_{uq}^e & H_{uA}^e & H_{u\Theta}^e
+  \end{pmatrix},
+  \qquad
+  H_{Ru}^e=
+  \begin{pmatrix}
+    H_{qu}^e\\
+    H_{Au}^e\\
+    H_{\Theta u}^e
+  \end{pmatrix}.
+\]
+
+\begin{definition}[Charged lepton Schur owner]
+Assume \(\lambda\) is outside the forbidden spectrum of the constrained
+partner block \(H_{RR}^e\), and write
+\[
+  G_R^e(\lambda)
+  =
+  (H_{RR}^e-\lambda)^{-1}
+\]
+for the exact closure-produced inverse on \(\mathcal E_R^e\).  The charged
+lepton Schur owner is
+\[
+  \mathcal M_e(\lambda)
+  =
+  H_{uu}^e-\lambda
+  -
+  H_{uR}^eG_R^e(\lambda)H_{Ru}^e.
+\]
+A charged carrier-singlet transport row is a nonzero
+\(\psi_e\in\mathcal E_u^e\) satisfying
+\[
+  \mathcal M_e(\lambda_e)\psi_e=0.
+\]
+\end{definition}
+
+\begin{proposition}[Charged row reconstruction]
+Let \(\psi_e\ne0\) solve
+\[
+  \mathcal M_e(\lambda_e)\psi_e=0.
+\]
+Then the corresponding row of the full charged block \(\mathbb H_e\), when it
+exists, is
+\[
+  \Psi_e
+  =
+  \begin{pmatrix}
+    \psi_e\\
+    \psi_R^e
+  \end{pmatrix},
+  \qquad
+  \psi_R^e
+  =
+  -G_R^e(\lambda_e)H_{Ru}^e\psi_e .
+\]
+\end{proposition}
+
+\begin{proof}
+The proof is the same Schur complement calculation as for the neutral sector.
+The full charged block equation is
+\[
+  (H_{uu}^e-\lambda_e)\psi_e+H_{uR}^e\psi_R^e=0,
+  \qquad
+  H_{Ru}^e\psi_e+(H_{RR}^e-\lambda_e)\psi_R^e=0.
+\]
+Applying \(G_R^e(\lambda_e)\) to the second equation gives the displayed
+partner reconstruction, and substitution gives
+\(\mathcal M_e(\lambda_e)\psi_e=0\).
+\end{proof}
+
+Write the reconstructed charged partner componentwise as
+\[
+  \psi_R^e
+  =
+  \psi_q^e\oplus\psi_A^e\oplus\psi_\Theta^e,
+  \qquad
+  \psi_A^e:=\Pi_A\psi_R^e .
+\]
+The carrier-singlet charged row has three possible statuses:
+\[
+  \psi_R^e\sim_{\mathrm{cl}}0
+  \quad\Rightarrow\quad
+  \text{pure non-cross charged row},
+\]
+\[
+  \psi_A^e\not\sim_{\mathrm{cl}}0,
+  \qquad
+  \psi_q^e\sim_{\mathrm{cl}}0,
+  \qquad
+  \psi_\Theta^e\sim_{\mathrm{cl}}0
+  \quad\Rightarrow\quad
+  \text{phase-active charged lepton row},
+\]
+and
+\[
+  \psi_q^e\not\sim_{\mathrm{cl}}0
+  \quad\text{or}\quad
+  \psi_\Theta^e\not\sim_{\mathrm{cl}}0
+  \quad\Rightarrow\quad
+  \text{geometry/radial mixed row}.
+\]
+\begin{remark}[Reader guide: electron-like language]
+The phase-active charged carrier-singlet row is the electron-like entrance in
+this program: a carrier-singlet transport row whose residual scalar activity is
+exact and reclosed rather than imported as an external electromagnetic field.
+The remark is a guide to interpretation, not an input to the charged Schur
+owner.
+\end{remark}
+
+\begin{definition}[Quotient-scalar factorization]
+Let \(A_Q\subset A\) denote the residual scalar phase line selected by
+\[
+  Q=\frac{A_1}{6}+\frac{Y_2}{2}.
+\]
+For \(\ell\in\{\nu,e\}\), write
+\[
+  q_\nu=0,
+  \qquad
+  q_e=-1.
+\]
+The lepton sectors satisfy quotient-scalar factorization when the
+\(A_Q\)-part of the transport-phase coupling factors as
+\[
+  \Pi_\ell H_{uA}\Pi_{A_Q}
+  =
+  q_\ell J_{uQ},
+  \qquad
+  \Pi_{A_Q}H_{Au}\Pi_\ell
+  =
+  q_\ell J_{Qu},
+\]
+and the constrained residual-scalar Green operator is the same closure object
+\[
+  G_Q(\lambda)
+  =
+  (\Pi_{A_Q}H_{AA}\Pi_{A_Q}-\lambda)^{-1}
+\]
+on both carrier-singlet lepton sectors.
+\end{definition}
+
+\begin{theorem}[Lepton contrast theorem]
+Assume the neutral and charged carrier-singlet sectors share the same
+non-\(Q\) closed transport background and satisfy quotient-scalar
+factorization.  Let
+\[
+  \mathcal C_Q(\lambda)
+  =
+  J_{uQ}G_Q(\lambda)J_{Qu}.
+\]
+Then the residual-scalar part of the lepton Schur owner is
+\[
+  -q_\ell^2\mathcal C_Q(\lambda),
+  \qquad
+  \ell\in\{\nu,e\}.
+\]
+Consequently
+\[
+  \mathcal M_\nu(\lambda)
+  =
+  \mathcal M_{\mathrm{sing}}(\lambda),
+\]
+while
+\[
+  \mathcal M_e(\lambda)
+  =
+  \mathcal M_{\mathrm{sing}}(\lambda)
+  -
+  \mathcal C_Q(\lambda),
+\]
+up to the common carrier-singlet non-\(Q\) response terms.  Thus the lepton
+contrast is forced by the quotient weight: the neutral lepton has no
+residual-scalar phase correction, while the charged lepton has exactly one
+unit of residual-scalar phase correction.
+\end{theorem}
+
+\begin{proof}
+In the Schur owner, the residual-scalar phase contribution has the form
+\[
+  -(\Pi_\ell H_{uA}\Pi_{A_Q})G_Q(\lambda)
+    (\Pi_{A_Q}H_{Au}\Pi_\ell).
+\]
+Using quotient-scalar factorization gives
+\[
+  -(q_\ell J_{uQ})G_Q(\lambda)(q_\ell J_{Qu})
+  =
+  -q_\ell^2J_{uQ}G_Q(\lambda)J_{Qu}
+  =
+  -q_\ell^2\mathcal C_Q(\lambda).
+\]
+For \(\nu\), \(q_\nu=0\), so this term vanishes.  For \(e\),
+\(q_e=-1\), so \(q_e^2=1\) and the term is
+\(-\mathcal C_Q(\lambda)\).  The carrier-singlet hypothesis removes any
+rank-three carrier distinction, and the shared non-\(Q\) background leaves the
+residual scalar line as the exact difference between the two lepton owners.
+\end{proof}
+
+\begin{corollary}[Phase-active charged row criterion]
+Under the hypotheses of the lepton contrast theorem, suppose
+\(\psi_e\) is an isolated finite-rank reclosed row of
+\(\mathcal M_e(\lambda_e)\), with
+\[
+  \psi_A^e=
+  -\Pi_A G_R^e(\lambda_e)H_{Ru}^e\psi_e
+  \not\sim_{\mathrm{cl}}0,
+\]
+and with \(\psi_q^e\sim_{\mathrm{cl}}0\) and
+\(\psi_\Theta^e\sim_{\mathrm{cl}}0\).  Then the charged row is not a pure
+non-cross row; it is a carrier-singlet transport-phase particle candidate.
+\end{corollary}
+
+\begin{proof}
+The nonzero reconstructed phase component shows that the full reclosed row
+cannot be represented by the transport component alone.  Since the
+configuration and radial partners are closure-null, the only essential mixed
+participation is \(u\text{--}A\).  The row is therefore a phase-active
+charged lepton candidate rather than a geometry/radial mixed candidate.
+\end{proof}
+
+\begin{programtarget}[Charged lepton stable-row theorem]
+Construct \(G_R^e(\lambda)\), prove closedness of
+\(\mathcal M_e(\lambda)\) on the \(Q=-1\) carrier-singlet domain, and
+determine whether the first three accepted charged lepton levels are pure
+transport rows or phase-active transport-phase rows.  The theorem should also
+either prove no fourth isolated reclosed charged lepton row below the charged
+closure threshold or exhibit the fourth row and classify its reconstructed
+partner.
+\end{programtarget}
+
+\paragraph{Charged lepton-like carrier-singlet row.}
+The charged lepton-like test is
+\[
+  \mathcal M_e(\lambda_e)\psi_e=0,
+  \qquad
+  Q\psi_e=-\psi_e,
+  \qquad
+  \Pi_{\mathbf 1_C}\psi_e=\psi_e.
+\]
+A pure non-cross charged row must have no essential reconstructed partner:
+\[
+  -G_R^e(\lambda_e)H_{Ru}^e\psi_e\sim_{\mathrm{cl}}0.
+\]
+If only the phase component is essential and transport-persistent, the
+candidate belongs to the phase-active charged lepton branch of the
+\(\mathsf{TP}\) ledger.
+
+\subsection{Lepton generation count}
+
+The lepton owners constructed above still do not name generations.  A
+generation is an accepted isolated reclosed row of the corresponding owner.
+Thus the count is a spectral/reclosure count, not a representation
+multiplicity and not an imported family index.
+
+For \(\ell\in\{\nu,e\}\), let \(\mathcal H_\ell\) be the closed
+carrier-singlet transport domain,
+\[
+  \mathcal H_\nu=\mathcal E_u^\nu,
+  \qquad
+  \mathcal H_e=\mathcal E_u^e,
+\]
+with positive closure metric \(B_\ell\).  Let \(K_\ell\) denote the closed
+quadratic form associated to the exact reclosed Schur owner
+\[
+  \mathcal M_\ell(\lambda),
+  \qquad
+  \mathcal M_\nu=\mathcal M_\nu(\lambda),
+  \qquad
+  \mathcal M_e=\mathcal M_e(\lambda),
+\]
+on the accepted branch.  For a closure threshold \(\Lambda_\ell\), define the
+accepted lepton row count
+\[
+  N_\ell(\Lambda_\ell)
+  =
+  \#\{j:
+      \lambda_{\ell,j}<\Lambda_\ell,\ 
+      \gamma_{\ell,j}>0,\ 
+      \rank P_{\ell,j}<\infty,\ 
+      \TK(P_{\ell,j}\Sigma)=P_{\ell,j}\Sigma\}.
+\]
+Here \(P_{\ell,j}\) is the isolated spectral projector of the \(j\)-th
+candidate row of the lepton owner.
+
+\begin{definition}[Lepton comparison witnesses]
+A lepton sector \(\ell\) has a \(k\)-row witness below
+\(\Lambda_\ell\) when there is a \(k\)-dimensional subspace
+\(S_{\ell,k}\subset\mathcal H_\ell\) and an upper comparison form
+\(K_\ell^{\mathrm{weak}}\) satisfying
+\[
+  K_\ell\le K_\ell^{\mathrm{weak}},
+\]
+such that
+\[
+  \max_{0\ne\psi\in S_{\ell,k}}
+  \frac{K_\ell^{\mathrm{weak}}[\psi]}{B_\ell[\psi,\psi]}
+  <
+  \Lambda_\ell.
+\]
+A lepton sector has a no-\((k+1)\) bound when there is a lower comparison
+form \(K_\ell^{\mathrm{strong}}\) satisfying
+\[
+  K_\ell^{\mathrm{strong}}\le K_\ell
+\]
+and
+\[
+  N_{K_\ell^{\mathrm{strong}}}((-\infty,\Lambda_\ell))\le k.
+\]
+\end{definition}
+
+\begin{theorem}[Lepton exact-count criterion]
+Fix \(\ell\in\{\nu,e\}\).  If the lepton sector has a \(k\)-row witness below
+\(\Lambda_\ell\) and a no-\((k+1)\) bound at \(\Lambda_\ell\), then
+\[
+  N_\ell(\Lambda_\ell)=k.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper comparison transfers the \(k\)-dimensional Ritz witness below
+threshold to the true lepton form, so the true owner has at least \(k\)
+accepted below-threshold spectral rows:
+\[
+  N_\ell(\Lambda_\ell)\ge k.
+\]
+The lower comparison implies that every true below-threshold subspace is also
+below threshold for the strong comparison.  Since the strong comparison has
+at most \(k\) below-threshold rows, the true owner has at most \(k\):
+\[
+  N_\ell(\Lambda_\ell)\le k.
+\]
+Hence \(N_\ell(\Lambda_\ell)=k\).
+\end{proof}
+
+\begin{corollary}[Three lepton generations]
+If both lepton sectors have three-row witnesses below their thresholds and
+no-fourth bounds, then
+\[
+  N_\nu(\Lambda_\nu)=3,
+  \qquad
+  N_e(\Lambda_e)=3.
+\]
+The accepted rows may then be labelled
+\[
+  \nu_1,\ \nu_2,\ \nu_3,
+  \qquad
+  e_1,\ e_2,\ e_3,
+\]
+with the conventional collapsed labels
+\[
+  e_1=e,\qquad e_2=\mu,\qquad e_3=\tau
+\]
+allowed only after the row theorem has supplied the three charged levels.
+\end{corollary}
+
+\begin{proof}
+Apply the exact-count criterion with \(k=3\) to \(\ell=\nu\) and
+\(\ell=e\).  The labels are names for the resulting rows, not inputs to the
+count.
+\end{proof}
+
+\begin{corollary}[Fourth lepton row alternative]
+If either lepton sector has a four-row witness below threshold and a no-fifth
+bound, then that sector has exactly four accepted below-threshold rows:
+\[
+  N_\ell(\Lambda_\ell)=4.
+\]
+In that case the fourth row is not a failure of the DRK particle program.  It
+is a predicted excess carrier-singlet lepton row, and its status must be
+decided by its reconstructed partner:
+\[
+  \psi_R^\ell
+  =
+  -G_R^\ell(\lambda_{\ell,4})H_{Ru}^\ell\psi_{\ell,4}.
+\]
+If \(\psi_R^\ell\sim_{\mathrm{cl}}0\), it is a pure fourth lepton row.  If
+\(\Pi_A\psi_R^\ell\), \(\Pi_\Theta\psi_R^\ell\), or
+\(\Pi_q\psi_R^\ell\) is essential, it is a fourth mixed lepton-row candidate
+of the corresponding \(\mathsf{TP}\), \(\mathsf{TR}\), or \(\mathsf{KU}\)
+family.
+\end{corollary}
+
+\begin{proof}
+Apply the exact-count criterion with \(k=4\).  The reconstruction formula is
+the same Schur complement reconstruction used in the neutral and charged
+owners.  Therefore the fourth row, if present, is classified by the same
+pure-versus-mixed tests rather than by a separate family assumption.
+\end{proof}
+
+\begin{programtarget}[Lepton spectral calculation]
+Compute or bound the carrier-singlet comparison forms
+\[
+  K_\nu^{\mathrm{weak}},\ K_\nu^{\mathrm{strong}},
+  \qquad
+  K_e^{\mathrm{weak}},\ K_e^{\mathrm{strong}},
+\]
+and determine whether the first successful witness dimension is three or
+four.  The key diagnostic is not the familiar count but the first dimension
+for which the witness and no-next-row bound close on the exact reclosed
+lepton owner.
+\end{programtarget}
+
+\subsection{First lepton count calculation}
+
+We can already compute the geometry-only part of the carrier-singlet lepton
+count.  This calculation does not decide the final lepton spectrum, because
+the final spectrum depends on the closure-owned Schur correction.  It does
+decide what the \(\CH^2\) geometry contributes before that correction is
+inserted.
+
+Assume the carrier-singlet lepton owner admits the radial reduction
+\[
+  K_\ell[f]
+  =
+  \int_0^\infty
+  \left(
+    |f'(\rho)|^2+V_\ell^{\mathrm{eff}}(\rho)|f(\rho)|^2
+  \right)
+  w_0(\rho)\,d\rho,
+  \qquad
+  \ell\in\{\nu,e\},
+\]
+where
+\[
+  w_0(\rho)=\sinh^3\rho\,\cosh\rho.
+\]
+The effective potential \(V_\ell^{\mathrm{eff}}\) is the radial representative
+of the exact Schur correction.  For the neutral row it is the carrier-singlet
+non-\(Q\) correction.  For the charged row it includes the residual scalar
+subtraction from the lepton contrast theorem:
+\[
+  V_e^{\mathrm{eff}}
+  =
+  V_\nu^{\mathrm{eff}}-C_Q^{\mathrm{rad}},
+\]
+when the quotient-scalar correction has a radial scalar representative
+\(C_Q^{\mathrm{rad}}\).
+
+\paragraph{Recovered archived singlet potential.}
+The earlier particle ledger contains the missing carrier-singlet potential
+route.  In the selected local-frame Cartan coordinate, write a raw
+carrier-singlet matrix as
+\[
+  M=
+  \begin{pmatrix}
+    m_{11} & m_{12}\\
+    m_{21} & m_{22}
+  \end{pmatrix},
+  \qquad
+  a(M)=\frac{m_{11}-m_{22}}2 .
+\]
+The Cartan numerator square is
+\[
+  2a(M)^2
+  =
+  \frac{(m_{11}-m_{22})^2}{2}.
+\]
+The archived Schur denominator is the effective Cartan stiffness
+\[
+  h_{Y,\mathrm{eff}}
+  =
+  h_{YY}-\frac{h_{Y\perp}^2}{h_\perp}.
+\]
+Therefore the scalar-incidence Schur well is
+\[
+  S_Y(M)
+  =
+  \frac{2a(M)^2}{h_{Y,\mathrm{eff}}}
+  =
+  \frac{(m_{11}-m_{22})^2}{2h_{Y,\mathrm{eff}}}.
+\]
+The neutral singlet potential is not just the geometry term.  It has the
+archived Schur-difference form
+\[
+  V_\nu^{\mathrm{eff}}
+  =
+  A_Y-S_Y.
+\]
+For rigorous counting the earlier work bracketed this by comparison envelopes
+\[
+  V_\nu^{\mathrm{weak}}
+  =
+  A_{Y,\mathrm{high}}-S_{Y,\mathrm{min}},
+  \qquad
+  V_\nu^{\mathrm{strong}}
+  =
+  A_{Y,\mathrm{low}}-S_{Y,\mathrm{max}},
+\]
+with
+\[
+  S_{Y,\mathrm{min}}\le S_Y\le S_{Y,\mathrm{max}}.
+\]
+Thus the attractive part capable of producing lepton rows is the Schur well
+\(-S_Y\).  The geometry-only calculation below is the zero-well baseline,
+not the final singlet spectrum.
+
+\paragraph{Recovered stable-excitation spine.}
+The earlier archive also contains a real stable-excitation theorem spine.  It
+does not count particles by resemblance to the Standard Model, and it does not
+promote every formal response direction.  It uses a comparison squeeze.  For a
+closure owner with exact form \(K_{\mathrm{true}}\), the recovered route builds
+\[
+  K_{\mathrm{strong}}
+  \le
+  K_{\mathrm{true}}
+  \le
+  K_{\mathrm{weak}},
+\]
+where, in the neutral selected-frame route,
+\[
+  K_{\mathrm{strong}}
+  =
+  A_{\mathrm{low}}-(S_{Y,\max}+S_{\mathrm{pair},\max}),
+  \qquad
+  K_{\mathrm{weak}}
+  =
+  A_{\mathrm{high}}-(S_{Y,\min}+S_{\mathrm{pair},\min}).
+\]
+The count proof then has the form
+\[
+  3\le N_{\mathrm{true}}(\Lambda),
+  \qquad
+  N_{\mathrm{true}}(\Lambda)\le N_{\mathrm{strong}}(\Lambda),
+  \qquad
+  N_{\mathrm{strong}}(\Lambda)\le3,
+\]
+and therefore
+\[
+  N_{\mathrm{true}}(\Lambda)=3.
+\]
+The lower bound comes from a weak comparison Ritz/Sturm/Birman--Schwinger
+witness for three accepted rows.  The upper bound comes from a strong comparison
+no-fourth witness.  Thus the current stable-row target is not to assume three
+generations, but to close this exact spectral squeeze on the CH2 closure-owned
+operator.
+
+\paragraph{Selected-frame Cartan-pair well.}
+The recovered neutral archive also includes the paired-root companion to the
+Cartan singlet well.  With
+\[
+  z_+(M)=m_{12},\qquad z_-(M)=m_{21},
+\]
+the residual-neutral diagonal paired-root contraction is
+\[
+  S_{\mathrm{pair}}(M)
+  =
+  c_{PP}z_+(M)^2+c_{MM}z_-(M)^2.
+\]
+The full inverse block has possible off-diagonal leakage terms
+\[
+  c_{PM}z_+(M)z_-(M)+c_{MP}z_-(M)z_+(M),
+\]
+but the archived neutral route treats those terms as routed unless a
+charge-compatible branch is separately closed.  The comparison envelope is
+\[
+  c_{\min}\bigl(z_+^2+z_-^2\bigr)
+  \le
+  S_{\mathrm{pair}}
+  \le
+  c_{\max}\bigl(z_+^2+z_-^2\bigr).
+\]
+On the selected Cartan/root rows this produces the weak stiffness tests
+\[
+  K^{\mathrm{weak}}_0
+  =
+  A_{\mathrm{high}}(\eta_0)-S_{Y,\min}(\eta_0),
+\]
+and
+\[
+  K^{\mathrm{weak}}_\pm
+  =
+  A_{\mathrm{high}}(\eta_\pm)
+  -
+  \bigl(S_{Y,\min}(\eta_\pm)+c_{\min,\pm}\bigr).
+\]
+These are finite selected-row screens.  They are useful because they identify
+the owner cells, but the actual particle claim still needs the full weak lower
+and strong no-fourth spectral witnesses on the reclosed domain.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.43\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Recovered block & Mathematical content & Current status in this draft \\
+\midrule
+Generic stable pencil &
+\(K_{\mathrm{strong}}\le K_{\mathrm{true}}\le K_{\mathrm{weak}}\), weak
+lower-three, strong no-fourth, hence exact three &
+Recovered as theorem spine; must instantiate with CH2 owner cells \\
+Cartan singlet well &
+\(S_Y=2a^2/h_{Y,\mathrm{eff}}\) and \(V=A_Y-S_Y\) &
+Formula inserted; cell values and enclosures still open \\
+Paired-root well &
+\(S_{\mathrm{pair}}=c_{PP}z_+^2+c_{MM}z_-^2\), with off-diagonal leakage
+routed &
+Recovered as neutral companion well; needs branch decision \\
+Selected weak rows &
+\(K^{\mathrm{weak}}_0\) and \(K^{\mathrm{weak}}_\pm\) finite row screens &
+Useful diagnostic, not a substitute for the full spectrum proof \\
+Charged transport &
+Neutral triplet may feed charged lepton after quotient transport and no-extra
+margins &
+Recovered as preservation route, not an independent count proof \\
+Quark carrier route &
+\(C^3\) carrier is internal color degeneracy; \(H_{qq}\to L_1\) supplies the
+common quark binding pencil &
+Recovered as target; exact up/down count still needs effective pencils \\
+Response rows &
+Residual \(Q\), neutral complement, charged roots, carrier adjoint, and radial
+amplitude promote only after envelope/source/Green gates &
+Recovered as response-sector guard; response rows are not automatic matter rows \\
+Stable-mode exhaustion &
+Every accepted isolated row must land in matter, response, composite/interface,
+extended/defect, or rejected bucket &
+Recovered as final no-silent-gap target \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[Geometry-only Liouville potential]
+Under the Liouville transform
+\[
+  y(\rho)=w_0(\rho)^{1/2}f(\rho),
+\]
+the radial owner becomes
+\[
+  -y''+U_\ell(\rho)y=\lambda y,
+\]
+with
+\[
+  U_\ell(\rho)
+  =
+  V_\ell^{\mathrm{eff}}(\rho)
+  +
+  U_{\CH^2}^{0}(\rho),
+\]
+where the geometry-only term is
+\[
+  U_{\CH^2}^{0}(\rho)
+  =
+  4+\frac34\operatorname{csch}^2\rho
+    +\frac14\operatorname{sech}^2\rho .
+  \tag{\(\ast\)}
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  A(\rho)=\frac{w_0'(\rho)}{w_0(\rho)}
+  =
+  3\coth\rho+\tanh\rho.
+\]
+The standard Liouville calculation gives
+\[
+  -\frac1{w_0}\frac{d}{d\rho}
+  \left(w_0\frac{df}{d\rho}\right)
+  =
+  w_0^{-1/2}
+  \left(
+    -\frac{d^2}{d\rho^2}
+    +
+    \frac12 A' +\frac14A^2
+  \right)y .
+\]
+Using
+\[
+  A'=-3\operatorname{csch}^2\rho+\operatorname{sech}^2\rho
+\]
+and
+\[
+  A^2
+  =
+  9\coth^2\rho+6\coth\rho\,\tanh\rho+\tanh^2\rho,
+\]
+together with
+\[
+  \coth\rho\,\tanh\rho=1,\qquad
+  \coth^2\rho=1+\operatorname{csch}^2\rho,\qquad
+  \tanh^2\rho=1-\operatorname{sech}^2\rho,
+\]
+one obtains
+\[
+  \frac12A'+\frac14A^2
+  =
+  4+\frac34\operatorname{csch}^2\rho
+    +\frac14\operatorname{sech}^2\rho.
+\]
+Adding \(V_\ell^{\mathrm{eff}}\) gives \((\ast)\).
+\end{proof}
+
+\begin{corollary}[Bare \(\CH^2\) has no lepton generation count]
+If
+\[
+  V_\ell^{\mathrm{eff}}(\rho)\ge0
+  \qquad\text{for all }\rho,
+\]
+then the radial carrier-singlet owner has no below-threshold localized rows
+for any threshold
+\[
+  \Lambda_\ell\le4.
+\]
+In particular, the bare \(\CH^2\) carrier-singlet geometry does not force a
+third row or a fourth row.  It forces no localized lepton rows at this level.
+\end{corollary}
+
+\begin{proof}
+The computed geometry term satisfies
+\[
+  U_{\CH^2}^{0}(\rho)>4
+\]
+for finite \(\rho\) and tends to \(4\) at infinity.  If
+\(V_\ell^{\mathrm{eff}}\ge0\), then
+\[
+  U_\ell(\rho)\ge4.
+\]
+Thus a below-threshold \(L^2\) eigenrow with \(\lambda<\Lambda_\ell\le4\)
+cannot be produced by this comparison operator.
+\end{proof}
+
+\begin{corollary}[What a fourth lepton row would require]
+A fourth carrier-singlet lepton row below \(\Lambda_\ell\le4\) can occur only
+if the exact Schur correction supplies a sufficiently strong negative well.
+For the archived neutral singlet route this means the Schur well must dominate
+the stabilizing/background term:
+\[
+  A_Y(\rho)-S_Y(\rho)<0
+\]
+on a set large enough to create four below-threshold Sturm rows of
+\[
+  -\frac{d^2}{d\rho^2}
+  +
+  4+\frac34\operatorname{csch}^2\rho
+    +\frac14\operatorname{sech}^2\rho
+  +
+  V_\ell^{\mathrm{eff}}(\rho).
+\]
+Equivalently, a fourth row is not a symmetry consequence.  It is a spectral
+claim about the attractive part of the exact closure-owned Schur potential.
+\end{corollary}
+
+\begin{proof}
+The preceding corollary excludes below-threshold rows when the effective
+closure correction is nonnegative.  Hence every below-threshold row, including
+a fourth row, must be created by the negative part of
+\(V_\ell^{\mathrm{eff}}\).  By the one-dimensional Sturm oscillation theorem,
+the fourth eigenrow, if present, is the fourth ordered below-threshold row of
+the Liouville operator and has the corresponding three-node nodal pattern.
+Thus the fourth-row question is reduced to the exact negative-well data of the
+Schur correction.
+\end{proof}
+
+\begin{proposition}[Current fourth-row verdict]
+With the data currently recovered into this draft, the lepton calculation does
+not prove a fourth row.  The archived work supplies the singlet Schur-potential
+formula
+\[
+  V_\nu^{\mathrm{eff}}=A_Y-S_Y,
+  \qquad
+  S_Y=\frac{(m_{11}-m_{22})^2}{2h_{Y,\mathrm{eff}}},
+\]
+and the weak/strong comparison route
+\[
+  A_{Y,\mathrm{high}}-S_{Y,\mathrm{min}},
+  \qquad
+  A_{Y,\mathrm{low}}-S_{Y,\mathrm{max}}.
+\]
+It does not, in the recovered material, provide completed numerical or
+closed-form eigenvalue enclosures showing a fourth below-threshold row.
+Therefore the current verdict is:
+\[
+  \text{fourth lepton row not derived}.
+\]
+\end{proposition}
+
+\begin{proof}
+The explicit part of the radial calculation is the geometry term
+\(U_{\CH^2}^{0}\), which is repulsive and bounded below by the continuum edge
+4.  The archived singlet route identifies the attractive part as the
+subtracted Schur well \(S_Y\), together with weak/strong comparison envelopes.
+However, a row count requires either finite Ritz data, a Sturm count, or a
+Birman--Schwinger bound for the resulting Liouville operator at the exact
+threshold.  Those eigenvalue enclosures are not present in the recovered
+formula itself.  Hence the formula identifies where a fourth row would come
+from, but it does not prove that one exists.
+\end{proof}
+
+\begin{programtarget}[Closure-well computation]
+Fill the recovered singlet potential route with actual owner cells:
+\[
+  A_Y,\quad
+  h_{YY},\quad h_{Y\perp},\quad h_\perp,
+  \quad S_Y,\quad
+  \Lambda_\nu.
+\]
+Then run the witness/no-next-row test against the Liouville operator above.
+For charged leptons, also compute the charged subtraction
+\(C_Q^{\mathrm{rad}}\).  The fourth-row question is decided exactly by whether
+the closure-owned potential supports three or four below-threshold rows.
+\end{programtarget}
+
+\subsection{Lepton closure-well computation and witness test}
+
+The selected-frame algebra already computes the lepton closure well up to the
+owner-cell enclosures.  Work in the carrier-singlet local-frame block and write
+the trace-free neutral representative as
+\[
+  M^0
+  =
+  \begin{pmatrix}
+    a & z_+\\
+    z_- & -a
+  \end{pmatrix},
+  \qquad
+  a=\frac{m_{11}-m_{22}}2,\qquad
+  z_+=m_{12},\qquad z_-=m_{21}.
+\]
+The three selected-frame trial representatives are
+\[
+  \eta_0=
+  \begin{pmatrix}1&0\\0&-1\end{pmatrix},
+  \qquad
+  \eta_+=
+  \begin{pmatrix}0&1\\0&0\end{pmatrix},
+  \qquad
+  \eta_-=
+  \begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+
+\begin{proposition}[Selected-frame numerator computation]
+In the selected-frame convention,
+\[
+  2a(\eta_0)^2=2,\qquad
+  2a(\eta_+)^2=0,\qquad
+  2a(\eta_-)^2=0,
+\]
+and
+\[
+  (z_+(\eta_+),z_-(\eta_+))=(1,0),
+  \qquad
+  (z_+(\eta_-),z_-(\eta_-))=(0,1).
+\]
+\end{proposition}
+
+\begin{proof}
+For \(\eta_0\), \(m_{11}=1\) and \(m_{22}=-1\), so
+\[
+  a(\eta_0)=\frac{1-(-1)}2=1.
+\]
+For \(\eta_+\) and \(\eta_-\), both diagonal entries are zero, hence the Cartan
+coordinate \(a\) vanishes.  The root coordinates are the off-diagonal entries by
+definition.
+\end{proof}
+
+The scalar Cartan Schur denominator is
+\[
+  h_{Y,\mathrm{eff}}
+  =
+  h_{YY}-\frac{h_{Y\perp}^2}{h_\perp}.
+\]
+Equivalently, in the operator-valued version,
+\[
+  h_{Y,\mathrm{eff}}
+  =
+  h_{YY}-H_{Y\perp}H_{\perp\perp}^{-1}H_{\perp Y}.
+\]
+The Cartan denominator opens whenever
+\[
+  h_\perp>0,
+  \qquad
+  h_{YY}h_\perp-h_{Y\perp}^2>0.
+\]
+A useful enclosure form is
+\[
+  h_{YY}\ge m_Y,\qquad
+  h_\perp\ge m_\perp>0,\qquad
+  h_{Y\perp}^2\le\varepsilon_Y^2,
+\]
+with
+\[
+  d_Y^-:=m_Y-\frac{\varepsilon_Y^2}{m_\perp}>0.
+\]
+Then \(h_{Y,\mathrm{eff}}\ge d_Y^->0\).  This is the first owner-cell gate:
+the denominator must be supplied by DRK closure data, not by a fitted lepton
+parameter.
+
+The Cartan closure well is therefore
+\[
+  S_Y(M)
+  =
+  \frac{2a(M)^2}{h_{Y,\mathrm{eff}}}.
+\]
+The paired-root companion has the enclosure form
+\[
+  S_{\mathrm{pair}}(M)
+  =
+  c_{++}|z_+(M)|^2+c_{--}|z_-(M)|^2,
+  \qquad
+  c_+^-\le c_{++},\qquad c_-^-\le c_{--}.
+\]
+Thus the selected-frame lower Schur well is
+\[
+  S_{\min}(\eta_0)=\frac{2}{d_0^+},
+  \qquad
+  S_{\min}(\eta_+)=c_+^-,
+  \qquad
+  S_{\min}(\eta_-)=c_-^-,
+\]
+where \(d_0^+\) is the accepted upper enclosure for the Cartan denominator on
+\(\eta_0\).  The root rows have no Cartan numerator; their attractive lower
+well comes from the paired-root envelope.
+
+Let
+\[
+  A_i^+=A_{\mathrm{high}}(\eta_i),\qquad
+  B_i^-=B_{\min}(\eta_i),
+  \qquad i\in\{0,+,-\},
+\]
+and
+\[
+  b_0=\min(B_0^-,B_+^-,B_-^-).
+\]
+The weak selected-frame stiffness rows are
+\[
+  W_0=A_0^+-\frac{2}{d_0^+},
+  \qquad
+  W_+=A_+^+-c_+^-,
+  \qquad
+  W_-=A_-^--c_-^-.
+\]
+
+\begin{theorem}[Selected-frame lepton witness test]
+Assume the closure-owned selected-frame data satisfy:
+\[
+  0<b_0,\qquad 0\le q<\Lambda_\nu,
+\]
+\[
+  0\le W_0\le q b_0,\qquad
+  0\le W_+\le q b_0,\qquad
+  0\le W_-\le q b_0,
+\]
+and the strong comparison has no fourth below-threshold row,
+\[
+  N_{K_{\mathrm{strong}}}((-\infty,\Lambda_\nu))\le3.
+\]
+Then the neutral carrier-singlet lepton owner has exactly three accepted
+below-threshold rows:
+\[
+  N_\nu(\Lambda_\nu)=3.
+\]
+\end{theorem}
+
+\begin{proof}
+The weak comparison form is
+\[
+  K_{\mathrm{weak}}=A_{\mathrm{high}}-S_{\min}.
+\]
+On the three selected representatives its numerator values are
+\[
+  K_{\mathrm{weak}}(\eta_i)=W_i,\qquad i\in\{0,+,-\}.
+\]
+Since \(B_i^-\le B(\eta_i)\) and \(b_0\le B_i^-\), the Rayleigh quotient satisfies
+\[
+  \frac{K_{\mathrm{weak}}(\eta_i)}{B(\eta_i)}
+  \le
+  \frac{W_i}{B_i^-}
+  \le
+  \frac{q b_0}{B_i^-}
+  \le q
+  <\Lambda_\nu.
+\]
+Thus \(\eta_0,\eta_+,\eta_-\) give three weak-comparison trial rows below the
+neutral threshold.  The comparison order
+\[
+  K_{\mathrm{strong}}\le K_{\mathrm{true}}\le K_{\mathrm{weak}}
+\]
+transfers the lower-three witness to the true owner.  The no-fourth hypothesis
+transfers in the other direction:
+\[
+  N_{\mathrm{true}}(\Lambda_\nu)
+  \le
+  N_{K_{\mathrm{strong}}}((-\infty,\Lambda_\nu))
+  \le3.
+\]
+Hence \(N_\nu(\Lambda_\nu)=3\).
+\end{proof}
+
+\paragraph{Witness run.}
+The selected-frame numerator part of the test is now discharged: the Cartan
+row has numerator \(2\), and the two root rows have the paired-root numerators.
+The witness therefore reduces to the finite owner-cell inequalities
+\[
+  0\le W_i\le q b_0,\qquad i\in\{0,+,-\},
+\]
+together with the strong no-fourth bound.  In denominator-cleared form, the
+three upper-row checks are
+\[
+  2\le A_0^+d_0^+,
+  \qquad
+  0\le (A_+^+-c_+^-)d_+^+,
+  \qquad
+  0\le (A_-^--c_-^-)d_-^+,
+\]
+and the three threshold checks are
+\[
+  (A_0^+-qb_0)d_0^+\le2,
+\]
+\[
+  (A_+^+-c_+^- -qb_0)d_+^+\le0,
+  \qquad
+  (A_-^--c_-^- -qb_0)d_-^+\le0.
+\]
+So the current result is a conditional witness pass at the selected-frame
+worksheet layer:
+\[
+  \boxed{
+  \text{owner-cell inequalities + no-fourth bound}
+  \Longrightarrow
+  N_\nu(\Lambda_\nu)=3.}
+\]
+It is not yet an unconditional particle-count theorem, because the actual
+DRK owner-cell enclosures \(A_i^+\), \(d_i^+\), \(c_i^-\), \(B_i^-\), \(q\), and
+\(\Lambda_\nu\) still have to be instantiated from the closure-response
+operators.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.25\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Witness component & Status & Mathematical output \\
+\midrule
+Selected-frame numerators &
+passed &
+\(2a(\eta_0)^2=2\), \(2a(\eta_\pm)^2=0\), root rows selected by
+\(z_+\), \(z_-\) \\
+Cartan Schur well &
+reduced to owner-cell gate &
+\(S_Y=2a^2/h_{Y,\mathrm{eff}}\), with
+\(h_{Y,\mathrm{eff}}\ge d_Y^->0\) required \\
+Weak lower-three witness &
+conditional pass &
+\(0\le W_i\le qb_0\) and \(q<\Lambda_\nu\) give three below-threshold rows \\
+Strong no-fourth witness &
+still open at owner-cell level &
+need \(N_{K_{\mathrm{strong}}}((-\infty,\Lambda_\nu))\le3\) from the exact
+closure well \\
+Lepton count &
+conditional exact-three &
+the witness theorem gives \(N_\nu(\Lambda_\nu)=3\) once the finite
+owner-cell inequalities close \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Up-type quark-like non-cross row.}
+The up-type carrier candidate is
+\[
+  \mathcal M_{u}^{C}\psi_{\mathrm{up}}
+  =
+  \lambda_{\mathrm{up}}\psi_{\mathrm{up}},
+  \qquad
+  Q\psi_{\mathrm{up}}=\frac23\psi_{\mathrm{up}},
+  \qquad
+  \Pi_{\mathbf 3_C}\psi_{\mathrm{up}}=\psi_{\mathrm{up}}.
+\]
+It is accepted as a primitive carrier row only if its carrier support exactly
+recloses and is not merely a component of a required composite:
+\[
+  \TK(P_{u,\lambda_{\mathrm{up}}}^{C}\Sigma)
+  =
+  P_{u,\lambda_{\mathrm{up}}}^{C}\Sigma,
+  \qquad
+  P_{u,\lambda_{\mathrm{up}}}^{C}\not\subset P_{\mathrm{comp}}.
+\]
+If only color-neutral composite projections reclose, then the primitive
+up-type row is not yet realized.
+
+\paragraph{Down-type quark-like non-cross row.}
+The down-type carrier candidate is
+\[
+  \mathcal M_{d}^{C}\psi_{\mathrm{down}}
+  =
+  \lambda_{\mathrm{down}}\psi_{\mathrm{down}},
+  \qquad
+  Q\psi_{\mathrm{down}}=-\frac13\psi_{\mathrm{down}},
+  \qquad
+  \Pi_{\mathbf 3_C}\psi_{\mathrm{down}}=\psi_{\mathrm{down}}.
+\]
+The same exact carrier support and non-composite tests apply:
+\[
+  \TK(P_{d,\lambda_{\mathrm{down}}}^{C}\Sigma)
+  =
+  P_{d,\lambda_{\mathrm{down}}}^{C}\Sigma,
+  \qquad
+  P_{d,\lambda_{\mathrm{down}}}^{C}\not\subset P_{\mathrm{comp}}.
+\]
+
+\paragraph{Carrier-adjoint phase row.}
+For the carrier-adjoint phase sector
+\(\sigma_3=\ad\Lie{su}(3)\), the non-cross owner is
+\[
+  \mathcal B_{\sigma_3}\psi_3=\lambda_3\psi_3
+\]
+for a massive row, or
+\[
+  \mathcal B_{\sigma_3}G_{\sigma_3}j_3=j_3
+\]
+for a source-stable Green row.  The non-cross test requires that the row is
+not only a geometry-phase reconstruction:
+\[
+  G_qH_{qA}\psi_3\sim0
+\]
+for massive rows, and similarly for the Green representative.  If the
+geometry partner is essential, the candidate is moved to
+\(\mathsf{GP}\).
+
+\paragraph{Local-frame-adjoint phase row.}
+For the local-frame-adjoint sector
+\(\sigma_2=\ad\Lie{su}(2)\), the test is
+\[
+  \mathcal B_{\sigma_2}\psi_2=\lambda_2\psi_2
+\]
+or the Green equation
+\[
+  \mathcal B_{\sigma_2}G_{\sigma_2}j_2=j_2.
+\]
+A massive local-frame-adjoint row requires a nonzero isolated \(\lambda_2\)
+after exact phase-radial closure.  If
+\[
+  G_\Theta H_{\Theta A}\psi_2\ne0
+\]
+is essential, then the row is not a pure phase row; it belongs to the
+\(\mathsf{PR}\) ledger.
+
+\begin{remark}[Reader guide: weak-like language]
+An accepted local-frame-adjoint response row is the weak-like candidate in the
+collapsed inventory.  The row is not imported from a weak gauge field; it is
+tested by \(\mathcal B_{\sigma_2}\), exact phase-radial closure, and the
+nonduplication gates.
+\end{remark}
+
+\paragraph{Residual-\(Q\) phase row.}
+For \(\sigma_Q=\Lie u(1)_Q\), the residual-scalar test is a massless Green
+test:
+\[
+  \mathcal B_{\sigma_Q}G_Qj_Q=j_Q.
+\]
+Define the radial residue of the Green row
+\[
+  \operatorname{Res}_\Theta(G_Qj_Q)
+  =
+  \left\langle
+    \Pi_\Theta G_Qj_Q,\,
+    \mathcal R\,\Pi_\Theta G_Qj_Q
+  \right\rangle.
+\]
+The residual-\(Q\) row is accepted as a pure residual-scalar source row only if
+\[
+  \operatorname{Res}_\Theta(G_Qj_Q)=0,
+\]
+the Green class is transport-persistent, and the row is not a projection of a
+phase-radial massive row.  If the radial projection is essential but bounded
+or terminated by \(A\)-\(\Theta\) coupling, the candidate belongs to
+\(\mathsf{PR}\), not to the pure residual-\(Q\) row.
+
+\begin{remark}[Guide: photon-like]
+An accepted pure residual-\(Q\) source/Green row is the photon-like candidate
+in the collapsed inventory.  This name is downstream of the massless-vector,
+radial-residue, transport-persistence, source/Green, and nonduplication tests.
+\end{remark}
+
+The recovered primitive quotient algebra makes this test more concrete.  In
+the neutral residual plane \(\operatorname{span}\{A_1,Y_2\}\), the quotient
+residual direction is
+\[
+  q_0=(1,3),
+  \qquad
+  Q=\frac16 A_1+\frac12 Y_2.
+\]
+For a symmetric neutral mass block
+\[
+  M_Q=
+  \begin{pmatrix}
+    A & B\\
+    B & D
+  \end{pmatrix},
+\]
+the massless-vector gate is the vector equation
+\[
+  M_Qq_0=0,
+\]
+equivalently
+\[
+  A+3B=0,
+  \qquad
+  B+3D=0.
+\]
+When this closes, the transverse neutral mass form factors as
+\[
+  M_Q((x,y),(x',y'))
+  =
+  \mu(3x-y)(3x'-y'),
+  \qquad
+  \mu=-\frac B3.
+\]
+Thus the residual scalar \(Q\) is the null direction, while the same
+two-by-two pencil has a massive neutral complement on the transverse
+direction.  On the stiffness side the archived algebra identifies the
+quotient-normalized residual stiffness with the eliminated scalar Hessian
+coefficient
+\[
+  Z_Q=\beta_Q.
+\]
+Only after the source and long-range Green branch close may one attach the
+dimensionless residual scalar annotation
+\[
+  \alpha_{\mathrm{DRK}}
+  =
+  \frac{g_Q^2}{\Omega\,Z_Q},
+\]
+where \(\Omega\) is the branch angular normalization and \(g_Q\) is the
+universal quotient source coefficient.  The first-sector pair coefficient is
+then
+\[
+  C_{ij}^{Q}
+  =
+  \alpha_{\mathrm{DRK}}\,Q_iQ_j,
+\]
+so a neutral class with \(Q_i=0\) has zero residual-\(Q\) pair coefficient.
+This is a closure response rule, not an imported electromagnetic field.
+
+\paragraph{Pure radial scalar row.}
+Let \(\chi\) denote an admissible local-frame/radial amplitude sector and set
+\[
+  \mathcal R_\chi=\Pi_\chi\mathcal R\Pi_\chi.
+\]
+The pure radial scalar test is
+\[
+  \mathcal R_\chi\psi_\Theta=\lambda_\Theta\psi_\Theta,
+  \qquad
+  \gamma_{\chi,\lambda_\Theta}>0.
+\]
+It is a non-cross scalar only if the reconstructed phase and transport
+partners vanish up to closure-null equivalence:
+\[
+  G_AH_{A\Theta}\psi_\Theta\sim0,\qquad
+  G_uH_{u\Theta}\psi_\Theta\sim0.
+\]
+If an essential phase partner is present, the candidate is a phase-radial
+cross row.  If an essential transport partner is present, it is a
+transport-radial row.
+
+\subsection{First stable-row candidate table}
+
+Write
+\[
+  \sigma_3=\ad\Lie{su}(3),\qquad
+  \sigma_2=\ad\Lie{su}(2),\qquad
+  \sigma_Q=\Lie u(1)_Q.
+\]
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.20\linewidth}p{0.28\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Candidate class & Representation entrance & Effective owner & Stable-row proof target \\
+\midrule
+Neutral lepton-like &
+carrier singlet, quotient weight \(0\) &
+\(\mathcal M_\nu(\lambda)\) &
+isolated transport row with no residual \(Q\) source duplication \\
+Charged lepton-like &
+carrier singlet, quotient weight \(-1\) &
+\(\mathcal M_e(\lambda)\) &
+isolated charged transport row through \(u\)-\(A\) closure \\
+Up-type quark-like &
+carrier fundamental, quotient weight \(2/3\) &
+\(\mathcal M_u^C\) &
+isolated carrier-textured transport row with accepted \(q\)-support \\
+Down-type quark-like &
+carrier fundamental, quotient weight \(-1/3\) &
+\(\mathcal M_d^C\) &
+isolated carrier-textured transport row with accepted \(q\)-support \\
+Carrier-adjoint phase row &
+\(\ad\Lie{su}(3)\) &
+\(\mathcal B_{\sigma_3}\) &
+source/Green stable row; localization or source routing decided by \(q\)-coupling \\
+Local-frame-adjoint phase row &
+\(\ad\Lie{su}(2)\) &
+\(\mathcal B_{\sigma_2}\) &
+phase row after \(A\)-\(\Theta\) and \(u\)-\(A\) closure; mass test open \\
+Residual scalar phase row &
+\(\Lie u(1)_Q\) &
+\(\mathcal B_{\sigma_Q}\) &
+massless/source/Green row for the quotient residual scalar \(Q\) \\
+Radial scalar row &
+local-frame/radial amplitude &
+\(\mathcal R\) &
+isolated radial/local-frame row after scalar nonduplication \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Generation refinement.}
+For matter classes the first stable row table still gives a class, not three
+generations.  The generation theorem should be stated as a finite spectral
+count for each matter owner:
+\[
+  \rank P_{\rho,\lambda_1}
+  =
+  \rank P_{\rho,\lambda_2}
+  =
+  \rank P_{\rho,\lambda_3}
+  =1,
+  \qquad
+  \gamma_{\rho,\lambda_i}>0,
+\]
+with the next-row test left explicit.  If the no-fourth bound closes, the
+owner has three generations.  If a fourth below-threshold witness also closes,
+the fourth row is a real excess candidate to classify, not an error in the
+bookkeeping.  This keeps generations as stable rows of one owner rather than
+imported copies.
+
+\begin{programtarget}[Stable row existence theorem]
+For each representation entrance in the table, construct the exact reclosed
+owner \(\mathcal O_\rho\), compute or characterize its isolated finite-rank
+rows, and prove which rows satisfy exact reclosure and nonduplication.  This
+is the theorem layer that turns the current familiar-inventory-shaped list
+from candidate labels into particle rows.
+\end{programtarget}
+
+\section{Reader-guide remarks}
+
+\begin{remark}[Reader guide: Standard Model-like inventory]
+
+The finite symmetry supplies the representation labels, but the jet supplies
+the response owners.  The Standard Model-like inventory can therefore only be
+read after both pieces are present.
+
+\paragraph{Response bosons.}
+The phase self-response \(H_{AA}\) naturally sees the finite Lie algebra
+\[
+  \gfin\cong
+  \Lie{su}(3)\oplus\Lie{su}(2)\oplus\Lie u(1)_Q.
+\]
+Thus the response-boson candidate owners are the carrier adjoint, the
+local-frame adjoint, and the quotient residual scalar.  A gluon-like,
+weak-like, or photon-like row is accepted only after the corresponding
+response envelope, mass/source, and reclosure tests pass.
+
+\paragraph{Matter classes.}
+The quotient weights
+\[
+  0,\quad -1,\quad \frac23,\quad -\frac13
+\]
+give the first admissible class labels.  Carrier-singlet classes give
+lepton-like entrances; carrier-fundamental classes give quark-like entrances.
+These labels do not prove particles.  They tell the \(H_{uu}\) matter
+stability pencils which representation sectors to test.
+
+\paragraph{Generations.}
+Three generations should not be inserted as three copies.  In this approach
+they must be stable spectral levels of the same closure-response pencil, or a
+forced finite ladder of the same equivariant jet owner.  The target theorem is
+an exact count:
+\[
+  N_{\mathrm{stable}}(\mathcal O_\rho)=k
+\]
+for each realized matter class \(\rho\).  The familiar case is \(k=3\), but
+the mathematics should also test the \(k=4\) alternative by looking for a
+four-row witness and a no-fifth bound below the reclosure threshold.
+
+\paragraph{Spin.}
+Spin is not imported as a Dirac field.  The jet paper suggests a conditional
+spinorial representative: if a nondegenerate response metric selected from
+\(H_{AB}\) admits a Clifford factorization, then a first-order spinorial
+reading exists.  The compact local frame \(E_x\cong\C^2\) is the natural place
+where a half-spin transport marker can enter, but this remains a theorem
+target until the Clifford/transport construction is proved.
+
+\paragraph{Higgs-like four real degrees of freedom.}
+The local frame \(E_x\cong\C^2\) has four real dimensions.  This is the first
+DRK-native clue for why a four-real-degree amplitude representative appears in
+collapsed field language.  The exact object should be a selected local-frame
+or radial-amplitude response component of the jet, not an imported scalar
+field.  Whether one stable radial scalar row remains after reclosure is a
+separate spectral question.
+\end{remark}
+
+\section{First theorem spine}
+
+The derivation should proceed in this order:
+\begin{enumerate}[label=\arabic*.]
+  \item Prove that the DRK response jet on the selected branch is
+  \(\Gfin\)-equivariant.
+  \item Identify the sector representations for \(q,u,A,\Theta\) on the
+  carrier/frame geometry.
+  \item Decompose \(H_K\) into \(\Gfin\)-compatible irreducible
+  carrier/frame owners.
+  \item Construct the effective reclosed owners \(\mathcal M_\rho\),
+  \(\mathcal B_\sigma\), and \(\mathcal R\) by closing the mixed sectors.
+  \item Construct the closed paired owners \(\mathcal O_{\{S,T\},\eta}\) and
+  identify which rows are genuinely cross-term rows with nonzero projections
+  to both sectors.
+  \item Decompose \(\mathcal M_\rho\) over the four first quotient classes
+  \(0,-1,2/3,-1/3\), and decompose \(\mathcal B_\sigma\) over
+  \(\sigma_3,\sigma_2,\sigma_Q\).
+  \item Prove the expanded stable-particle criterion: massive isolated
+  spectral rows and massless source-stable Green rows of effective or paired
+  equivariant owners become particle rows; quotient labels alone do not.
+  \item Prove the phase-radial mass-termination test for
+  \(\mathcal O_{\{A,\Theta\},\eta}\).
+  \item Prove the massless/source/Green test for the residual scalar \(Q\).
+  \item Prove the exact generation count or route the generation hypothesis.
+  \item Prove the conditional spinorial/Clifford representative if the
+  response metric supplies the needed factorization.
+\end{enumerate}
+
+\section{Working conclusion}
+
+The jet-plus-symmetry route is cleaner than importing fields.  The finite
+\(\CH^2\) symmetry tells us the allowed compact representation content:
+\[
+  S(\U(3)\times\U(2))
+  \cong
+  \frac{\SU(3)\times\SU(2)\times\U(1)}{\mathbb Z_6}.
+\]
+The closure-response jet tells us where the operators live:
+\[
+  R_A,\quad H_{AB},\quad T_{ABC},\quad Q_{ABCD},\ldots.
+\]
+Particles, if derived, are the stable irreducible intersections of these two
+structures.  The row may be diagonal, effective, or genuinely cross-term, but
+it must be exact, transport-persistent, quotient-compatible, and nonduplicate.
+This gives the preferred target:
+\[
+  \text{particles}
+  =
+  \text{stable rows of the equivariant DRK response jet}.
+\]
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederDRK}
+Karl J. Kreder III.
+\emph{The Distinguished Reproducing Kernel}.
+Working paper, June 2026.
+
+\bibitem{KrederFPL}
+Karl J. Kreder III.
+\emph{No Free Parameters: The Fixed Point Law. The Distinguished Reproducing
+Kernel uniquely selects \(\CH^2\)}.
+Working paper, 2026.
+
+\bibitem{KrederCH2Admissibility}
+Karl J. Kreder III.
+\emph{Math Only Exists in \(\mathbb C\mathbb H^2\)}.
+Working paper, May 2026.
+
+\bibitem{KrederFiniteClosureSymmetryCH2}
+Karl J. Kreder III.
+\emph{The Geometric Origin of the \(\mathbb Z_6\) Quotient: Forced Finite
+Symmetry on the Complex Hyperbolic Plane}.
+Working paper, May 2026.
+
+\bibitem{KrederUnifiedClosureResponse}
+Karl J. Kreder III.
+\emph{The Unified Closure-Response Equation}.
+Working paper, 2026.
+
+\bibitem{KrederSectoralResponse}
+Karl J. Kreder III.
+\emph{A Sectoral Response Calculus for Exact Closure}.
+Working paper, May 26, 2026.
+
+\end{thebibliography}
+
+\end{document}
