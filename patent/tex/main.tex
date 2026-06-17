@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\title{\textbf{Provisional Patent Disclosure}\\
+\large Methods, Systems, and Devices Based on Compact-Dual (Self-Dual-Locus)
+Computation and the Distinguished Reproducing Kernel Framework}
+\author{Inventor: Karl J. Kreder III}
+\date{Priority draft --- June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.93\linewidth}{\small\textbf{Notice.}  This is a technical
+disclosure prepared to support a provisional patent application and to establish
+a priority date across the application areas enumerated below.  It is not legal
+advice; claim drafting, formal filing, inventorship, and assignment should be
+reviewed with patent counsel.  Each numbered Disclosure below is intended to be
+independently enabling: it states a method or system, its inputs and outputs, the
+element regarded as novel, and a seed claim.  Areas are deliberately broad so that
+any subset may later be converted to one or more non-provisional applications while
+preserving the priority of this filing.}}
+\end{center}
+
+\section{Field and Background}
+
+The disclosures concern computational methods, cryptographic methods, and physical
+devices that exploit a common mathematical structure: a pair of dual spaces --- a
+noncompact space and its compact dual, related by an analytic continuation
+(denoted $\rho\to i\rho$) --- together with the \emph{self-dual locus}, the fixed
+set of that continuation, on which a wide class of otherwise hard problems admit a
+local, non-search solution.  The framework is referred to herein as the
+compact-dual or Distinguished Reproducing Kernel (DRK) framework.  Across domains,
+the common technical effect is the replacement of an expensive global search or
+diagonalization by a local condition read on the self-dual locus of a compact-dual
+representation of the problem, yielding reduced computational cost and, in the
+physical embodiments, access to states defined on the self-dual locus.
+
+\section{Summary of the Common Method}
+
+The umbrella method, of which the application-specific disclosures are
+embodiments, comprises:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item representing a target problem (an electronic-structure problem, a molecular
+or biomolecular configuration problem, an optimization or eigenvalue problem, an
+arithmetic problem, or a physical system) as a \emph{compact-dual object}: a
+finite or operator-valued packet carrying a noncompact-face datum and a compact-face
+datum related by the continuation $\rho\to i\rho$;
+\item identifying the quantity sought (a ground state, an equilibrium
+configuration, a spectral value, a certificate, or a stable mode) with a class on
+the \emph{self-dual locus} of the object --- the locus where the noncompact and
+compact readings coincide;
+\item evaluating that class by a \emph{local} compact-dual condition (a spectral
+spacing, a rank or degeneration condition, a Gram/determinant condition, or a mode
+occupancy) rather than by global search or full diagonalization;
+\item returning the result as the property, structure, certificate, or output
+state.
+\end{enumerate}
+The technical advantage is that step (c) is local and avoids the exponential or
+high-polynomial cost of the conventional global method, because the self-dual locus
+is occupied by construction and the condition is recursion-free.
+
+\section{Disclosure 1: Electronic-Structure and Materials-Property Prediction}
+
+\textbf{Method.}  A method for predicting electronic-structure properties of an
+atom, molecule, material, or solid, comprising: representing the system's orbital
+or band structure as occupancies of \emph{compact-dual modes} (modes of the
+compact dual of the system's closure space); computing shell/band capacities from
+the compact-face capacity rule (capacities of the form $2(\ell+1)^2$ or the
+applicable degeneracy) and the ordering/energies from the noncompact-face depth
+rule (an energy expression of the form $E(n,k)=(n+k+1)-\alpha_\ast
+Z(n+1)/[s(s+2)]$ or its material-specific generalization); and reporting orbital
+energies, band structure, gaps, filling order, or derived properties.
+\textbf{Inputs:} atomic numbers / composition / lattice.  \textbf{Outputs:}
+orbital/band energies, gaps, filling order, and derived electronic, optical, or
+transport properties.  \textbf{Novelty:} the properties are read algebraically from
+compact-dual mode occupancy rather than obtained by self-consistent iterative
+diagonalization (e.g.\ density-functional or Hartree--Fock cycles), reducing cost.
+\textbf{Seed claim:} a computer-implemented method of determining an electronic
+property of a chemical system by evaluating compact-dual mode occupancies and a
+compact-face capacity rule together with a noncompact-face depth/energy rule,
+without iterative self-consistent diagonalization of a many-body Hamiltonian.
+
+\section{Disclosure 2: Molecular and Drug-Property Prediction}
+
+\textbf{Method.}  Application of Disclosure~1 to molecular systems for the
+prediction of binding affinity, reactivity, spectra, solubility, toxicity-relevant
+electronic descriptors, or other drug-relevant properties, by representing the
+molecule (and optionally a target pocket) as a compact-dual object and reading the
+relevant electronic and energetic descriptors from the mode occupancy and depth
+rules.  \textbf{Inputs:} molecular structure / candidate ligand / target.
+\textbf{Outputs:} property and descriptor predictions for screening or design.
+\textbf{Novelty:} algebraic compact-dual readout replacing or pre-screening
+ahead of expensive quantum-chemical or molecular-dynamics computation.
+\textbf{Seed claim:} a method of screening or ranking candidate molecules by
+compact-dual property readout.
+
+\section{Disclosure 3: Biomolecular Structure (Protein Folding) Prediction}
+
+\textbf{Method.}  A method for predicting a folded or native configuration of a
+protein or other biomolecule, comprising: representing the configuration space as a
+compact-dual object; identifying the native (equilibrium, stable) configuration as
+a class on the self-dual locus of that object; and determining it by the local
+self-dual condition rather than by global energy-landscape search or sampling.
+Optionally, the method classifies a target by the \emph{off-locus character} of its
+folding twist (abelian versus non-abelian, in the sense of the framework) to
+predict tractability and to select a solution strategy.  \textbf{Inputs:} sequence
+and/or constraints.  \textbf{Outputs:} predicted structure; and/or a tractability
+classification.  \textbf{Novelty:} native-state identification as a self-dual-locus
+class, and the off-locus tractability diagnostic, replacing global landscape
+search.  \textbf{Seed claim:} a method of determining a biomolecular structure by
+identifying a self-dual-locus class of a compact-dual representation of its
+configuration space.
+
+\section{Disclosure 4: General Self-Dual-Locus Solver}
+
+\textbf{Method.}  A general computer-implemented solver for a class of eigenvalue,
+optimization, or decision problems, comprising: mapping the problem to a
+compact-dual sector; identifying the solution with a self-dual-locus class; and
+returning it by a local condition (spectral spacing, rank/degeneration, or
+Gram/determinant condition).  Disclosures 1--3, 5, and 6 are embodiments.
+\textbf{Novelty:} the general mapping-plus-local-readout architecture, including the
+use of the off-locus distance of a problem's certificate as a complexity estimate
+and solver-selection criterion.  \textbf{Seed claim:} a solver that determines a
+solution to a mapped problem by evaluating a local self-dual-locus condition of a
+compact-dual representation, and that estimates problem difficulty from the
+off-locus distance of the certificate.
+
+\section{Disclosure 5: Recursion-Free Spectral Primality and Arithmetic Methods}
+
+\textbf{Method.}  A recursion-free, factorization-free method of testing or
+characterizing primality and related arithmetic predicates, comprising: forming the
+node-admissibility (coprimality) circulant on $\mathbb Z/n$; and deciding the
+predicate by a spectral spacing condition (the operator having exactly two distinct
+eigenvalues for a prime), using only greatest-common-divisor inputs.  Includes the
+deterministic polynomial-congruence form $f(S)\equiv J-I \pmod{S^n-1}$, and an
+additive embodiment in which a sum-decomposition predicate (e.g.\ representability
+as a sum of two primes) is evaluated as a joint spectral condition on a single
+coincident node carrying both summand channels.  \textbf{Novelty:} the spectral and
+deterministic-congruence characterizations, and the coincident-node treatment of
+additive prime predicates.  \textbf{Seed claim:} a method of evaluating an
+arithmetic predicate by a spectral spacing condition of a coprimality circulant
+without factorization.
+
+\section{Disclosure 6: Post-Quantum Cryptographic Method (Parity-Sector Scheme)}
+
+\textbf{Method.}  A public-key cryptographic method resistant to quantum attack,
+comprising: a key based on a compact-dual Gram packet; a public key formed by the
+determinant-lock quotient of the packet (publishing projective invariants ---
+cyclic-phase classes, Schur residuals, characteristic-cubic moduli --- as a
+compression); a secret key that is the \emph{antiunitary conjugation-parity class}
+of the packet, which lies in a sector algebraically disjoint from the unitary
+torus on which a quantum Fourier transform acts; encryption by a Schur-residual
+ciphertext carrier masked by a torus element; and decryption by applying the
+conjugation to strip the mask using the relation that conjugation inverts the
+torus.  \textbf{Novelty:} placing the secret in the antiunitary parity sector
+(no quantum-Fourier handle), with size obtained from the determinant-lock quotient
+in a different sector than the hardness, so compression does not enlarge the
+quantum-attackable surface; this contrasts with ring/module-structured lattice
+schemes whose compactness comes from an abelian (quantum-Fourier-exposed) ring.
+\textbf{Seed claim:} a cryptographic method whose secret is a conjugation-parity
+class of a compact-dual packet and whose public key is the packet's determinant-lock
+quotient.
+
+\section{Disclosure 7: Cryptographic Audit and Ranking Method}
+
+\textbf{Method.}  A method of assessing the quantum vulnerability of a
+cryptographic scheme by measuring the abelian (unitary-phase, quantum-Fourier-
+reachable) content of its underlying hard problem versus its non-abelian
+(conjugation-parity) content, and ranking or selecting schemes by that measure;
+including flagging schemes whose compactness or efficiency derives from abelian
+algebraic structure (rings, modules, abelian group actions) as comparatively more
+exposed.  \textbf{Novelty:} the abelian-versus-parity content as a quantum-security
+audit metric.  \textbf{Seed claim:} a method of ranking cryptographic schemes by the
+abelian-handle content of their hardness.
+
+\section{Disclosure 8: Null-Boundary Mode Generator (Physical Device)}
+
+\textbf{Device and method.}  A device and method for producing physical modes
+defined on the self-dual null locus of a compact-dual system --- ``null-boundary''
+or ``lock-charge'' carriers --- comprising: a physical system supporting a phase
+(comparison) channel and a transport channel; a means of establishing a lock
+between the transport channel and the phase channel at a controlled lock ratio
+(welding transport to the phase generator); and a means of driving the system to
+the zero-depth (self-dual null) condition so that a phase-locked null carrier is
+produced and read out.  The produced carrier is characterized by a conserved
+lock-charge that is a correlation between a phase winding and a transport
+progression and that has no separate classical (pure-gauge or pure-mechanical)
+projection.  \textbf{Inputs:} controlled transport--phase coupling, lock ratio,
+drive to the null condition.  \textbf{Outputs:} null-boundary carrier modes and
+their lock-charge readout.  \textbf{Novelty:} generation and readout of modes on the
+self-dual null locus carrying a non-classically-projectable lock-charge.
+\textbf{Seed claim:} a device that produces a phase-locked null mode by welding a
+transport channel to a phase channel at a lock ratio and driving to a self-dual
+null condition.
+
+\section{Disclosure 9: Compact-Dual Sensing and Measurement}
+
+\textbf{Method.}  A sensing or measurement method that reads a physical quantity as
+a compact-dual mode occupancy or self-dual-locus condition, including time/frequency
+references calibrated as phase-cycle counts of a compact-dual phase generator and
+measurements that exploit the self-dual locus as a stable reference point.
+\textbf{Novelty:} measurement referenced to the self-dual locus / compact-dual phase
+cycle.  \textbf{Seed claim:} a measurement method referenced to a self-dual-locus
+condition of a compact-dual representation.
+
+\section{Common Elements and Definitions (for Claim Support)}
+
+For the support of the foregoing claims, the following are disclosed as the common
+technical elements, each usable as a claim limitation: (i) a \emph{compact-dual
+object}, comprising a noncompact-face datum and a compact-face datum related by the
+continuation $\rho\to i\rho$; (ii) the \emph{self-dual locus}, the fixed set of the
+continuation, identified with the sought solution/equilibrium/stable mode; (iii) a
+\emph{local self-dual condition} (spectral spacing; rank or degeneration; Gram or
+determinant condition; mode occupancy) evaluated in place of a global search; (iv)
+the \emph{determinant-lock quotient} as a compression in a unitary sector; (v) the
+\emph{antiunitary conjugation-parity class} as a quantum-Fourier-disjoint secret or
+invariant; (vi) the \emph{off-locus distance} as a complexity/vulnerability measure;
+and (vii) a \emph{lock} between a transport channel and a phase channel producing
+self-dual null modes.  Any application disclosure herein may be combined with any
+subset of these elements.
+
+\section{Statement of Priority Intent}
+
+The inventor regards each numbered Disclosure as a separate invention for which
+priority is claimed as of the date of this filing, and reserves the right to pursue
+any subset in one or more non-provisional applications, and to publish the
+underlying scientific descriptions, without prejudice to that priority.
+
+\end{document}

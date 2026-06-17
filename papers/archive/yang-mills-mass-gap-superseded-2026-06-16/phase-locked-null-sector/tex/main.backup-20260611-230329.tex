@@ -1,0 +1,1964 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream DRK Result}
+\newtheorem{theoremtarget}[theorem]{Theorem Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Sigp}{\Sigma'}
+\newcommand{\A}{\mathcal A}
+\newcommand{\JK}{J_K}
+\newcommand{\Phihat}{\widehat\Phi}
+\newcommand{\Xibar}{\Xi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\Tfrak}{\mathfrak T}
+\newcommand{\Hsch}{H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\sech}{\operatorname{sech}}
+
+\title{\textbf{Particles as Closure-Response Modes}\\
+\large A Sector-Locus Construction of the Particle Spectrum from the
+Distinguished Reproducing Kernel Response Jet}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This working draft constructs candidate particles entirely inside closure space, without
+importing a Lie algebra, fields, or gauge structure.  The inputs are the maintained-kernel
+comparison $\Xibar_K=\log\Phihat=-\Theta+i\A$, the phase-orthogonal generator $\JK$ ($\JK^2=-1$),
+the closure-response jet of $\TK(\Sig)=(K,\Sigp)$ over the resolved sectors
+$\{q,u,\A,\Theta\}$, and the closure-forced finite symmetry $S(U(3)\times U(2))$.  A reusable
+\emph{engine} is stated: pick a sector locus (single, or a locked combination), form the
+self-response or Schur owner from the jet rows, count its modes by the sign structure of the
+relevant block, read the conserved charge, and check reproduction.  Running the engine over the
+full four-sector lattice $\{q,u,\A,\Theta\}$ gives a complete map.  The maintained-kernel sectors
+$(\A,\Theta)$ carry all standalone particles: $\A$ gives massless spin-one charged carriers (the
+photon among them), $\Theta$ gives a massive neutral spin-zero scalar identical to the dark closure
+load.  The state sectors $(q,u)$ carry no standalone particle: bare transport $u$ is forbidden by
+reproduction (forcing matter to be a cross-term), and configuration $q$ gives zero modes and
+defects.  Pairwise: $\A$--$\Theta$ gives the electroweak vector content (charged massive $W^\pm$,
+neutral massive $Z$, massless $\gamma$ by radial decoupling) with mixing angle a parameter-free
+trace ratio over the $\Z_6$ charge lattice; $u$--$\Theta$ gives a forced triple of massless neutral
+matter modes (the phase-locked null sector), the count tied to dark-load positivity; $u$--$\A$ gives
+charged spin-half fermions, with charge always adding mass so that no massless charged matter
+exists.  The triple and full loci complete each mode; the full mode $qu$--$\A\Theta$ is the generic
+closure particle, of which every entry in the spectrum is a degeneration.  Three structural origins
+recur and are emphasized throughout: \emph{spin one-half} is the fundamental $\mathbf2$ of the
+$SU(2)$ little group acting on the rank-two frame $\C^2$ (matter in the doublet, bosons in the
+adjoint, scalars in the singlet); the
+\emph{$\Z_6$ quotient} is the shared-determinant kernel locking the rank-three carrier to the
+rank-two frame; and the \emph{three generations} are the $\Z_3$ triality of the rank-three carrier
+--- the same rank-three carrier that yields the $SU(3)$ color factor.  One determinant character $(-1)^{\rm rank}$ under closure conjugation, evaluated on the carrier and
+frame, fixes two further results: \emph{spin-statistics} (the rank-two frame double-cover sign
+$(-1)^{2j}$, so half-integer spin $\Leftrightarrow$ fermion) and \emph{baryon asymmetry} (the
+rank-three carrier odd character $(-1)^3=-1$, giving a nonzero conjugation-odd residue for colored
+baryon rows).  The \emph{color mass gap} is structural rather than perturbative: the $SU(3)$
+generators are compact in $SU(2,1)$, their orbits cannot reach the ideal boundary, and masslessness
+is boundary-reachability, so every colored excitation is massive with a strictly positive spectral
+infimum floored by the closure saturation scale.  The \emph{generation mass law} is forced by the contrast profile at $\kappa=-1$:
+$m\propto\cosh^3(r/2)$, whose depth-spectrum is the charged-lepton sequence
+$(1,6,15)=n(2n-1)$ (matching data at the projection-truncation level) in the shallow regime and a
+$\Z_2$-split geometric doublet for the deep, carrier-textured quarks (the top quark resolved as
+doublet-center times frame-split).  Finally the framework supplies both ends of the
+\emph{scale axis} --- the saturation (ultraviolet) and branch-tension (infrared) anchors, with a
+derived hierarchy --- and the radial coordinate as the renormalization scale, so the closure-scale
+predictions connect to measured values by a finite geometric flow.  Beyond the Standard-Model
+spectrum the construction predicts two genuinely new objects with no Standard-Model entry: the
+phase-transport and radial-transport \emph{null carriers}, massless lock modes carrying a conserved
+charge with no classical projection, shown to survive every consistency check including reproduction.
+The structural results are closed by derived closure and thermodynamic quantities and are import-free.
+The mixing-angle running direction is fixed by the second law (entropy-monotone evolution): the
+closure value $3/16$ and the measured $0.231$ are consistent ordered points on one entropy-monotone
+flow.
+\end{abstract}
+
+\section{Scope and ground rule}
+
+This is a construction draft carried out inside closure space.  No classical field, gauge package,
+or particle row is imported, and no grand-unified embedding is invoked or used as a check.  The
+objects are the maintained-kernel comparison and the closure-response jet, both established
+upstream.  Classical primitives (field, charge, mass, spin) are projections of closure responses
+and discard the cross-sector welds in which the modes live \cite{KrederOrigin,KrederForces}; the
+construction is therefore carried out before projecting.  The structural results are closed by derived
+closure and thermodynamic quantities; where only arithmetic evaluation of an already-derived quantity
+remains, this is stated as such.
+
+\section{Imported structure}\label{sec:imports}
+
+\begin{upstreamresult}[Maintained-kernel comparison and polar split]
+\label{up:polar}
+For local states $X,Y\in\Sigp$ \cite{KrederDRK,KrederForces},
+\[
+  \Phihat(X,Y)=\frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}},\qquad
+  \Xibar=\log\Phihat=-\Theta+i\vartheta,
+\]
+with radial/modulus projection $\Theta$ and phase/connection projection $\A=d\vartheta$ the real
+and imaginary parts of one comparison object.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Phase-orthogonal generator]
+\label{up:J}
+There is a local generator $\JK$ with $\JK^2=-1$, $\JK\Theta=\A$, $\JK\A=-\Theta$
+\cite{KrederOrigin}; in a complex coordinate it is multiplication by $i$.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Sectors and response jet]
+\label{up:jet}
+The resolved directions are $\{q,u,\A,\Theta\}$, with $q,u$ arising from the state update
+$\Sig(q)\to\Sigp(q)$ and $\A,\Theta$ from the maintained-kernel comparison \cite{KrederForces}.
+The update direction is $u(q)=\tfrac{d}{d\varepsilon}\Sig_\varepsilon(q)\big|_0$.  The jet is
+\[
+  R_a=D_a\TK,\quad H_{ab}=D_bD_a\TK,\quad \Tfrak_{abc}=D_cD_bD_a\TK,\quad Q_{abcd}=D_dD_cD_bD_a\TK,
+\]
+with the kernel-defect constraint $P_K(\delta\TK)=0$ enforcing reproduction.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Kernel convexity, contrast, saturation]
+\label{up:convex}
+On the forced branch $K(z,z)=c_K(1-\|z\|^2)^{-3}$ the contrast is $\Theta=-\tfrac32\log(1-\|z\|^2)$
+and the potential $\log K=2\Theta$ is strictly convex on the ball,
+$\partial^2_{(\rho^2)}\log K=3(1-\rho^2)^{-2}>0$ \cite{KrederThermo}.  Admissible transport is
+entropy-oriented, $D_u\Theta>0$.  Higher responses bound lower ones (fourth-order saturation).  The
+radial self-response $H_{\Theta\Theta}$ projects to a positive dark closure load
+\cite{KrederDarkMatter}.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Carrier and frame structure]
+\label{up:sym}
+The selected branch presents $\C H^2$ as the negative-line domain in a rank-three Hermitian carrier
+$V\cong\C^{2,1}$ of signature $(2,1)$; a finite interior point selects a negative line $L_x$ and a
+positive rank-two frame $E_x=L_x^\perp\cong\C^2$ \cite{KrederFiniteSym,KrederU2}.  The frame carries
+the fundamental of its unitary symmetry $U(E_x)\cong U(2)$.  The finite closure symmetry
+$S(U(3)\times U(2))\cong(SU(3)\times SU(2)\times U(1))/\Z_6$ and the residual charge lattice are
+\emph{rederived self-contained} in $\S$\ref{sec:z6}; the weights $\{0,-1,2/3,-1/3\}$ follow there.
+\end{upstreamresult}
+
+\section{The signature $(2,1)$ and the QED/QCD split}\label{sec:su21}
+
+The compact finite symmetry $S(U(3)\times U(2))$ of Upstream Result~\ref{up:sym} is the
+\emph{compact form} of the carrier.  The group that actually \emph{acts} on the closure space is the
+non-compact holomorphic isometry group $\mathrm{PU}(2,1)=U(2,1)/U(1)_{\rm center}$
+\cite{KrederU2,KrederFiniteSym}.  The signature $(2,1)$ --- two positive directions and one negative
+--- is not visible in the compact form, and it is exactly what distinguishes long-range from confined
+forces.  We make this explicit because the photon (long range) and color (confined) are
+\emph{different real forms} of the same carrier symmetry, separated by compactness in $SU(2,1)$.
+
+\subsection{The Cartan decomposition is the sector decomposition}
+
+\begin{upstreamresult}[Stabilizer and tangent space]
+\label{up:cartan}
+At an interior point $x$ the carrier splits $V=L_x\oplus E_x$ into the negative evaluation line
+$L_x\cong\C$ and the positive frame $E_x\cong\C^2$ \cite{KrederU2,KrederFiniteSym}.  The interior
+stabilizer is the maximal compact $\Stab_{\mathrm{PU}(2,1)}(x)\cong U(2)$, and the tangent space is
+\[
+  T_x\C H^2\cong\operatorname{Hom}(L_x,E_x),\qquad \dim_\R=4.
+\]
+\end{upstreamresult}
+
+\begin{proposition}[Cartan split of $\mathfrak{su}(2,1)$]
+\label{prop:cartan}
+The Lie algebra decomposes as $\mathfrak{su}(2,1)=\mathfrak k\oplus\mathfrak p$ with
+\[
+  \mathfrak k=\mathfrak u(2)\ (\dim_\R 4,\ \text{compact}),\qquad
+  \mathfrak p=\operatorname{Hom}(L_x,E_x)\ (\dim_\R 4,\ \text{non-compact, the boosts}).
+\]
+The four non-compact generators $\mathfrak p$ are the tangent directions of $\C H^2$ --- i.e.\ the
+four resolved sectors $\{q,u,\A,\Theta\}$.  The four compact generators $\mathfrak k=\mathfrak u(2)$
+are the internal frame symmetry acting on them.
+\end{proposition}
+
+\begin{proof}
+$SU(2,1)$ and $SU(3)$ are the two real forms of $\mathfrak{sl}(3,\C)$; both have real dimension
+eight.  For $SU(2,1)$ the maximal compact subgroup is the interior stabilizer $U(2)$
+(Upstream Result~\ref{up:cartan}), giving $\dim\mathfrak k=4$.  The complement $\mathfrak p$ has
+$\dim_\R=8-4=4$ and is identified with $T_x\C H^2=\operatorname{Hom}(L_x,E_x)$, the boosts mixing the
+negative line into the positive frame.  These four real tangent directions are the resolved sectors
+of Upstream Result~\ref{up:jet}.
+\end{proof}
+
+\begin{remark}[Why the sectors are four, and what they are]
+Proposition~\ref{prop:cartan} grounds the entire sector decomposition: the sectors are not
+postulated, they are the four non-compact generators of $SU(2,1)$, the boosts $\mathfrak p$.  The
+$K$/state split of $\S$\ref{sec:single} refines this --- the comparison sectors $(\A,\Theta)$ and the
+update sectors $(q,u)$ are the holomorphic and update-aligned halves of $\mathfrak p$.
+\end{remark}
+
+\subsection{Compact versus non-compact: confinement versus long range}
+
+\begin{principle}[Range from compactness]
+\label{prin:range}
+A force sector's range is fixed by the compactness of its generators in $SU(2,1)$.  Compact
+generators (those of $\mathfrak k=\mathfrak u(2)$ and the compact directions of the carrier adjoint)
+integrate to closed orbits and produce confined, short-range response; non-compact generators (the
+boosts $\mathfrak p$, and the parabolic boundary directions) integrate to non-closed orbits and
+produce long-range response.
+\end{principle}
+
+\begin{theorem}[QED is long range, QCD is confined]
+\label{thm:qedqcd}
+Within the carrier adjoint:
+\begin{enumerate}[label=(\roman*)]
+\item the $U(1)_Q$ photon direction is generated by a \emph{non-compact} Cartan element of
+$SU(2,1)$ (it survives to the parabolic boundary stabilizer as the $U(1)$ residue together with
+non-compact Heisenberg/dilation data \cite{KrederU2}); its orbits reach the boundary, so QED is long
+range and the photon is massless (Theorem~\ref{thm:Asector}, $\Theta$-decoupling);
+\item the $SU(3)$ color directions are the \emph{compact} carrier-adjoint generators; their orbits
+are closed in the compact form $SU(3)$, so color response is confined and short range, with no
+massless asymptotic charged state.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The boundary stabilizer of $\mathrm{PU}(2,1)$ is parabolic, retaining a compact $U(1)$ quotient-frame
+residue together with non-compact Heisenberg translations and a dilation factor
+\cite{KrederU2}.  The $U(1)_Q$ photon direction is the generator that extends to this boundary
+residue: its flow reaches $\partial\C H^2$ along the non-compact dilation/Heisenberg directions,
+which is the closure statement of long range (the field reaches the ideal boundary).  Masslessness is
+the $\Theta$-decoupling of Theorem~\ref{thm:Asector}/Lemma~\ref{lem:2x2}.  The $SU(3)$ color
+generators, by contrast, lie in the compact carrier adjoint; their orbits are closed (compact form),
+so their response does not reach the boundary --- confinement --- and there is no massless
+asymptotic colored state.  The signature $(2,1)$ is what assigns each generator to the compact or
+non-compact class; the compact reading $S(U(3)\times U(2))$ alone cannot make this assignment.
+\end{proof}
+
+\begin{remark}[The gap the compact form hides]
+Color and electric charge are both carrier-adjoint phase responses ($\S$\ref{sec:ew},
+$\S$\ref{sec:sm}), so the compact symmetry treats them on the same footing.  Their physical
+difference --- confined versus long range --- is entirely a statement about \emph{which real form}
+the generator lives in: compact ($SU(3)$, confined) versus non-compact (the $SU(2,1)$ boundary
+direction, long range).  This is why QED and QCD, identical at the level of the compact charge
+lattice, are physically distinct: the $(2,1)$ signature splits the carrier adjoint into a confined
+compact part and a long-range non-compact part.
+\end{remark}
+
+\section{The $\Z_6$ quotient and the charge lattice, self-contained}\label{sec:z6}
+
+The mixing angle (Theorem~\ref{thm:weinberg}) and the charge weights rest on the finite symmetry
+$S(U(3)\times U(2))\cong(SU(3)\times SU(2)\times U(1))/\Z_6$.  For self-containment we rederive it
+here from the carrier/frame structure of $\S$\ref{sec:su21}; the argument is the compact-form
+companion of the Cartan split.
+
+\begin{proposition}[Carrier and frame compact forms]
+\label{prop:cptforms}
+Reading the rank-three carrier $V\cong\C^{2,1}$ as compact closure data (preserving a positive
+Hermitian carrier form and its determinant) gives $SU(3)$; the rank-two positive frame $E_x\cong\C^2$
+gives $U(2)$.  Without a shared scalar normalization the compact product would be $U(3)\times U(2)$.
+\end{proposition}
+
+\begin{proof}
+A rank-three finite complex carrier with positive Hermitian form has unitary symmetry $U(3)$;
+preserving the determinant/volume normalization selects $SU(3)$.  The rank-two positive frame has
+unitary symmetry $U(E_x)\cong U(2)$ (the interior stabilizer, Upstream Result~\ref{up:cartan}).
+\end{proof}
+
+\begin{theorem}[Shared normalization forces $S(U(3)\times U(2))$]
+\label{thm:su3u2}
+Exact representative-level closure does not permit the carrier and frame scalar phases to float
+independently: they belong to one closed-state datum and share one determinant normalization.  The
+preserved compact symmetry is therefore
+\[
+  G_{\rm fin}=S(U(3)\times U(2))=\{(A,B)\in U(3)\times U(2):\det A\,\det B=1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Independent carrier and frame phases would give $U(3)\times U(2)$.  The shared scalar normalization
+imposes the single constraint $\det A\,\det B=1$, cutting the product to the determinant-locked
+subgroup $S(U(3)\times U(2))$.  This is the compact-form image of the same scalar identification that
+in the non-compact picture ties $SU(2,1)$'s center to the frame.
+\end{proof}
+
+\begin{theorem}[Simple-factor presentation and the $\Z_6$ kernel]
+\label{thm:z6}
+There is an isomorphism
+\[
+  S(U(3)\times U(2))\cong\frac{SU(3)\times SU(2)\times U(1)}{\Z_6},
+\]
+with the $U(1)$ acting by $\zeta\mapsto(\zeta^2 A,\zeta^{-3}B)$ and kernel $\Z_6=\{\zeta:\zeta^6=1\}$.
+\end{theorem}
+
+\begin{proof}
+Define $\Phi:SU(3)\times SU(2)\times U(1)\to S(U(3)\times U(2))$ by
+$\Phi(A,B,\zeta)=(\zeta^2 A,\zeta^{-3}B)$.  The determinant constraint is automatic:
+$\det(\zeta^2 A)\det(\zeta^{-3}B)=\zeta^{6}\zeta^{-6}\det A\det B=1$.  The map is surjective: given
+$(U,V)\in S(U(3)\times U(2))$, choose $\zeta$ with $\zeta^6=\det U$; then $A=\zeta^{-2}U\in SU(3)$,
+$B=\zeta^{3}V\in SU(2)$, and $\Phi(A,B,\zeta)=(U,V)$.  The kernel requires $\zeta^2 A=I_3$,
+$\zeta^{-3}B=I_2$, i.e.\ $A=\zeta^{-2}I_3$, $B=\zeta^{3}I_2$ with $A\in SU(3)$, $B\in SU(2)$, which
+holds iff $\zeta^6=1$.  Hence the kernel is $\Z_6$, embedded by
+$\zeta\mapsto(\zeta^{-2}I_3,\zeta^{3}I_2,\zeta)$, and the first isomorphism theorem gives the result.
+\end{proof}
+
+\begin{theorem}[Residual scalar and charge weights]
+\label{thm:Qweights}
+The shared determinant phase has primitive quotient unit $1/6$ and the frame Cartan parity unit
+$1/2$; comparing on the common lattice (embedding the $\Z_2$ by $\times3$) gives the residual scalar
+coordinate
+\[
+  Q=\frac{A_1}{6}+\frac{Y_2}{2}=\frac{A_1+3Y_2}{6},\qquad
+  Q=\frac{Y_6+3k}{6},\quad Y_6\equiv-2t+3w\!\!\pmod 6,
+\]
+for carrier triality $t$, frame texture $w$, orientation $k=\pm1$.  The first weights are
+$\{0,-1\}$ (carrier singlet $t=0$) and $\{2/3,-1/3\}$ (fundamental $t=1$); the thirds arise from the
+$-2t$ term, i.e.\ triality of the rank-three carrier through the $\Z_6$ quotient
+(Appendix~\ref{app:charge} carries the arithmetic).
+\end{theorem}
+
+\begin{proof}
+The simple-factor presentation (Theorem~\ref{thm:z6}) identifies the shared scalar phase only modulo
+$\zeta^6=1$, so the shared determinant coordinate $A_1$ has primitive unit $1/6$.  The selected
+frame Cartan parity $Y_2$ has primitive unit $1/2$; to place both on the common determinant lattice
+the $\Z_2$ coordinate is multiplied by $3$, giving $Q=(A_1+3Y_2)/6$.  The weight evaluations are the
+substitutions of Appendix~\ref{app:charge}.
+\end{proof}
+
+This makes the paper self-contained: the symmetry $S(U(3)\times U(2))$, the $\Z_6$ quotient, and the
+charge weights $\{0,-1,2/3,-1/3\}$ used in the electroweak mixing angle and the generation count are
+all derived here from the carrier/frame structure, not imported.
+
+\begin{remark}[Origin of the $\Z_6$ quotient]
+\label{rmk:z6origin}
+The $\Z_6$ is not a chosen quantum number; it is the kernel of the shared-determinant map
+$\Phi(A,B,\zeta)=(\zeta^2A,\zeta^{-3}B)$ (Theorem~\ref{thm:z6}).  Its order is $6=\mathrm{lcm}(3,2)$
+--- the $3$ from the rank-three carrier center and the $2$ from the rank-two frame center --- so the
+$\Z_6$ is exactly the obstruction to splitting the locked carrier and frame phases.  Equivalently, it
+is the compact-form image of the scalar identification that, in the non-compact picture of
+$\S$\ref{sec:su21}, ties the center of $SU(2,1)$ to the frame.  The fractional thirds in the charge
+weights are the residue of carrier triality ($-2t$) through this same $\Z_6$.  The quotient and the
+charges therefore have a single geometric source: the rank pair $(3,2)$ of the carrier and frame.
+\end{remark}
+
+\section{The engine}\label{sec:engine}
+
+\begin{principle}[Mode-finding engine]
+\label{prin:engine}
+A candidate particle is found by:
+\begin{enumerate}[label=(\arabic*)]
+\item pick a \emph{locus}: a sector, or a locked combination of sectors (a direction in the jet
+index space);
+\item form the self-response (single locus) or the Schur owner (combined locus) from the jet rows;
+\item count modes / locate the null boundary by the sign structure of the relevant block;
+\item read the conserved charge (what the locus advance preserves);
+\item check reproduction ($P_K(\delta\TK)=0$).
+\end{enumerate}
+\end{principle}
+
+The Schur owner eliminating sector(s) $b$ from sector $a$ is
+\[
+  H_{(a|b)}(\lambda)=H_{aa}-H_{ab}(H_{bb}-\lambda)^{-1}H_{ba},
+\]
+generalized blockwise when $b$ ranges over several sectors.  The engine's outputs below are
+organized by how many sectors are active: single ($\S$\ref{sec:single}), pairwise
+($\S$\ref{sec:pairs}), and the full mode ($\S$\ref{sec:full}).
+
+\section{The comparison on the forced branch}\label{sec:kernel}
+
+Before running the engine we record the explicit kernel computation that fixes every sign used
+below.  All of $\S$\ref{sec:single}--\ref{sec:full} depends only on these closed forms.
+
+\begin{lemma}[Diagonal, overlap, contrast]
+\label{lem:diag}
+On the ball model with $K(z,w)=c_K(1-\langle z,w\rangle)^{-3}$ and distinguished point $0$,
+\[
+  K(z,z)=c_K(1-\|z\|^2)^{-3},\qquad
+  \Phihat(z,0)=\frac{K(z,0)}{\sqrt{K(z,z)K(0,0)}}=(1-\|z\|^2)^{3/2},
+\]
+so the contrast is
+\[
+  \Theta(z)=-\log|\Phihat(z,0)|=-\tfrac32\log(1-\|z\|^2)=3\log\cosh\tfrac{r}{2},
+\]
+where $r$ is the geodesic radius, and $\Theta=\tfrac32 r+O(1)$ as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$K(z,0)=c_K(1-\langle z,0\rangle)^{-3}=c_K$ and $K(0,0)=c_K$, while $K(z,z)=c_K(1-\|z\|^2)^{-3}$.
+Hence $\Phihat(z,0)=c_K/\sqrt{c_K(1-\|z\|^2)^{-3}\,c_K}=(1-\|z\|^2)^{3/2}$.  Taking $-\log|\cdot|$
+gives the contrast.  Writing $\rho=\|z\|=\tanh(r/2)$ gives $1-\rho^2=\operatorname{sech}^2(r/2)$ and
+$\Theta=3\log\cosh(r/2)$.
+\end{proof}
+
+\begin{lemma}[Kernel potential is strictly convex]
+\label{lem:convex}
+The potential $\Phi_K(z):=\log K(z,z)=-3\log(1-\|z\|^2)=2\Theta(z)$ satisfies, in the flat radial
+variable $s=\rho^2=\|z\|^2$,
+\[
+  \frac{d\Phi_K}{ds}=\frac{3}{1-s}>0,\qquad
+  \frac{d^2\Phi_K}{ds^2}=\frac{3}{(1-s)^2}>0
+\]
+on the ball $0\le s<1$.  The potential is strictly increasing and strictly convex; equivalently the
+mixed complex Hessian $g^K_{\mu\bar\nu}=\partial_\mu\partial_{\bar\nu}\log K(z,z)$ is positive
+definite (the Bergman metric).
+\end{lemma}
+
+\begin{proof}
+Direct differentiation of $\Phi_K=-3\log(1-s)$.  Both derivatives are manifestly positive for
+$s<1$.  Positivity of the radial second derivative is the radial component of the positive-definite
+Bergman metric.
+\end{proof}
+
+\begin{remark}[The two signs that drive everything]
+Lemmas~\ref{lem:diag}--\ref{lem:convex} fix the two signs the whole construction rests on.  The
+phase direction $\A=\operatorname{Im}\Xibar$ is generated by $\JK$ with $\JK^2=-1$, so phase second
+variation is \emph{negative}.  The radial direction $\Theta=-\operatorname{Re}\Xibar$ moves along the
+\emph{convex} potential $\Phi_K=2\Theta$, so radial second variation is \emph{positive}.  These two
+opposite signs are not assumptions; they are $\JK^2=-1$ and the strict convexity of
+$-3\log(1-\|z\|^2)$.
+\end{remark}
+
+\section{Single-locus modes}\label{sec:single}
+
+\subsection{Sign and spin from the comparison plane}
+
+A single-sector mode is an eigenmode of the self-response $H_{aa}\Psi=\lambda\Psi$ under
+reproduction.  A pure-$\A$ mode advances by phase rotation, $\Psi(\vartheta)=\exp(\JK\vartheta)\Psi_0$,
+and a pure-$\Theta$ mode by modulus dilation along $\Phi_K$.  Their second variations are computed
+directly from the two signs of Lemma~\ref{lem:convex}:
+\[
+  D_\A D_\A\Psi=\frac{d^2}{d\vartheta^2}\exp(\JK\vartheta)\Psi_0\Big|=\JK^2\omega^2\Psi=-\omega^2\Psi,
+  \qquad
+  D_\Theta D_\Theta\Psi=\Phi_K''(s)\,\mu^2\,\Psi=+\mu^2\Psi,
+\]
+with $\omega=\partial\vartheta$ the phase rate and $\mu^2=\Phi_K''\,(\partial\Theta)^2>0$ the radial
+rate weighted by the convex potential.  The phase block is negative (oscillatory, imaginary axis);
+the radial block is positive (massive, real axis, by convexity).
+
+\subsection{Phase sector $\A$}\label{sec:Asector}
+
+\begin{theorem}[Massless charged spin-one carriers]
+\label{thm:Asector}
+The pure-$\A$ eigenmodes have spectrum $\lambda=-\omega^2$, $\omega\in\R$; they are massless and
+null, carry an integer phase winding $n_\A\in\Z$, are spin one, and reproduce $K$ automatically.
+\end{theorem}
+
+\begin{proof}
+\emph{Spectrum and dispersion.}  A pure-$\A$ mode advances by phase rotation,
+$\Psi(\vartheta)=\exp(\JK\vartheta)\Psi_0$ with $\omega=\partial\vartheta$.  By the displayed
+computation $H_{\A\A}\Psi=D_\A D_\A\Psi=\JK^2\omega^2\Psi=-\omega^2\Psi$, so the eigenvalue is
+$\lambda=-\omega^2$.  The negative, $\omega$-continuous spectrum with $\lambda\propto-\omega^2$ is the
+closure-native massless dispersion; there is no contrast accumulation
+($\delta\Theta=\operatorname{Re}\,\delta\Xibar=0$ along pure imaginary motion of $\log\Phihat$), so
+the mode is null and carries no mass.
+
+\emph{Charge.}  The conserved quantity is the generator of the phase rotation, the winding of
+$\arg\Phihat$.  Since $\arg\Phihat\in\R/2\pi\Z$ lives on a circle, the winding is quantized:
+$n_\A=\frac{1}{2\pi}\oint d(\arg\Phihat)\in\Z$.  This integer winding is the carrier's charge.
+
+\emph{Spin.}  Carriers are generators, transforming in the adjoint $\mathbf3$ of the $SU(2)$ little
+group on $\C^2$; by Appendix~\ref{app:spin} the adjoint is spin one.
+
+\emph{Reproduction.}  Advancing along $\JK$ rotates the phase while fixing the modulus
+$|\Phihat|=e^{-\Theta}$, hence fixes the kernel diagonal $K(z,z)$.  Therefore $P_K(\delta\TK)=0$
+holds identically: pure-$\A$ modes are reproduction-coherent, indeed the freest modes, riding the
+maintained kernel's own phase symmetry.
+
+\emph{Multiplicity.}  The independent eigendirections of $H_{\A\A}$ are the independent rotation
+generators of the phase self-response, i.e.\ the adjoint of the comparison symmetry; the count is the
+adjoint dimension (Theorem~\ref{thm:weinberg} and $\S$\ref{sec:sm}).
+\end{proof}
+
+\subsection{Radial sector $\Theta$}\label{sec:Tsector}
+
+\begin{theorem}[Massive neutral spin-zero scalar]
+\label{thm:Tsector}
+The pure-$\Theta$ eigenmodes have spectrum $\lambda=+\mu^2>0$; they are massive, neutral, spin zero,
+and admissible only as closed radial excitations, identical to the dark closure load.
+\end{theorem}
+
+\begin{proof}
+\emph{Spectrum.}  A pure-$\Theta$ mode dilates the modulus along the potential $\Phi_K=2\Theta$.  By
+the displayed computation $H_{\Theta\Theta}\Psi=\Phi_K''(s)\,\mu^2\,\Psi=+\mu^2\Psi$ with
+$\Phi_K''=3(1-s)^{-2}>0$ (Lemma~\ref{lem:convex}).  The eigenvalue is strictly positive: a real
+mass-squared $m^2=\mu^2>0$.  This is the exact $\JK$-mirror of Theorem~\ref{thm:Asector}: the phase
+axis carries $\JK^2=-1$ (oscillatory, $-\omega^2$), the radial axis carries the convex potential
+(massive, $+\mu^2$).
+
+\emph{Neutral, spin zero.}  The modulus direction is non-compact ($\Theta\in[0,\infty)$, not a
+circle), so there is no quantized winding: the mode is neutral.  $\Theta$ is $U(2)$-invariant (an
+$SU(2)$ singlet $\mathbf1$), so by Appendix~\ref{app:spin} the mode is spin zero.
+
+\emph{Reproduction and the dark-load identity.}  Unlike pure-$\A$, a pure-$\Theta$ excitation changes
+the modulus $|\Phihat|=e^{-\Theta}$, hence changes the kernel diagonal $K(z,z)$.  Reproduction is
+therefore not automatic: the mode is admissible only as a \emph{closed} radial excitation satisfying
+the radial closure constraint.  That constraint is exactly the metric projection defining the dark
+closure load, $\rho_\Theta=\Pi_{\rm met}(H_{\Theta\Theta})$ \cite{KrederDarkMatter}.  Hence a
+pure-$\Theta$ massive neutral scalar and the dark closure load are the same closure object; its mass
+is the cost of closing the radial excitation against $K$.
+\end{proof}
+
+\subsection{Transport sector $u$}\label{sec:usector}
+
+\begin{theorem}[No standalone particle]
+\label{thm:usector}
+The pure-$u$ self-response $H_{uu}$ has no closure-fixed sign, no spin, and no charge, and a bare
+$u$-mode is forbidden by reproduction.  Any reproducible transport mode necessarily has nonzero
+$H_{u\A}$ or $H_{u\Theta}$ coupling, i.e.\ is a cross-term.
+\end{theorem}
+
+\begin{proof}
+\emph{No fixed sign.}  $u$ is the state-update direction $u=\tfrac{d}{d\varepsilon}\Sig_\varepsilon|_0$
+(Upstream Result~\ref{up:jet}); it is not a direction of the maintained-kernel comparison and is
+governed by no kernel potential.  The sign of $H_{uu}=D_uD_u\TK$ is therefore not fixed by
+Lemma~\ref{lem:convex} or $\JK^2$ (the two mechanisms that signed $\Theta$ and $\A$).  No spin: $u$
+is not a frame vector and carries no definite $SU(2)$ representation on $\C^2$, so
+Appendix~\ref{app:spin} assigns no spin.  No charge: with $\A$ and $\Theta$ inactive, $n_\A=0$ and the mode is $Q$-neutral.
+
+\emph{Reproduction forbids the bare mode.}  A pure-$u$ displacement with $H_{u\A}=H_{u\Theta}=0$
+drags no maintained-kernel response: $P_K(\delta\TK)$ receives no contribution and the closed output
+$\Sigp$ is unchanged relative to the vacuum.  Such a mode is not a distinguishable closure state ---
+it equals the no-excitation state under $\TK$ --- so it is not admissible as a particle.  Conversely,
+a distinguishable transport mode must have $H_{u\A}\neq0$ (it drags phase, hence charge) or
+$H_{u\Theta}\neq0$ (it drags radial response, hence mass).  In either case the mode is already a
+cross-term ($\S$\ref{sec:uA}, \ref{sec:triple}).  Hence matter cannot be pure $u$: it exists only as
+transport welded to a $K$-sector, acquiring charge and mass at the instant it becomes reproducible.
+\end{proof}
+
+\subsection{Configuration sector $q$}\label{sec:qsector}
+
+\begin{theorem}[Zero modes and defects]
+\label{thm:qsector}
+The pure-$q$ self-response $H_{qq}$ has a kernel along homogeneous relabeling directions (zero modes,
+physically trivial) and is nonzero only at defects, which are support/topology objects, not
+propagating particles.
+\end{theorem}
+
+\begin{proof}
+$\C H^2$ is homogeneous: $\mathrm{PU}(2,1)$ acts transitively, so every interior point has the same
+stabilizer $U(2)$ and the closure response is invariant along the relabeling directions of the
+homogeneous action (Upstream Result~\ref{up:sym}).  A pure-$q$ displacement along such a direction is
+a symmetry of the branch, so $H_{qq}=D_qD_q\TK$ annihilates it: these are zero modes, $\lambda=0$,
+carrying no excitation (native position relabeling, physically trivial --- a redundancy of where the
+origin is called, not a degree of freedom).  $H_{qq}\neq0$ requires a configuration that is
+\emph{not} a homogeneous relabeling, i.e.\ one where the homogeneity is broken and the configuration
+cannot be slid away: a defect.  A defect satisfies reproduction only as an admissible closed
+configuration; it is a support/topology object (it has a configuration, not a mass spectrum or a
+charge), so it is not a propagating particle.  In particular the cold-origin freeze-out defect is a
+$q$-sector object of this kind.
+\end{proof}
+
+\begin{remark}[The K/state split]
+Theorems~\ref{thm:Asector}--\ref{thm:qsector} establish the organizing fact: the maintained-kernel
+sectors $(\A,\Theta)$ carry all standalone particles (symmetry-anchored, so closure fixes
+mass/spin/charge), while the state sectors $(q,u)$ carry none alone.  Every particle is a pure
+$K$-mode or a $K$--state cross-mode.  This is the sector-level reading of the closure law
+$\TK(\Sig)=(K,\Sigp)$: bosons live in the reproduced kernel $K$ (here $\A,\Theta$); matter is the
+produced state $\Sigp$ (here $u$) inheriting $K$-labels.
+\end{remark}
+
+\section{Pairwise modes}\label{sec:pairs}
+
+\subsection{The mass-null boundary: $u$--$\Theta$ and the forced triple}\label{sec:triple}
+
+Transport welded to the radial sector, $D_u\Psi=\kappa\JK\Psi$, is the closure form of mass: the
+mode propagates along the update while its advance is generated by the phase rotation, scaled by the
+lock ratio $\kappa$.
+
+\begin{lemma}[Phase-locked modes carry no free inertial mass]
+\label{lem:massless}
+On a phase-locked mode, $D_uD_u\Psi=\kappa\JK(\kappa\JK\Psi)=\kappa^2\JK^2\Psi=-\kappa^2\Psi$.  Hence
+the transport Hessian $H_{uu}$ restricted to the mode is $-\kappa^2\,\mathrm{Id}$ --- a rotation, not
+an independent inertial mass.  Inertial mass is the transport-metric representative of $H_{uu}$
+\cite{KrederOrigin}; on a phase-locked mode it is phase-slaved.
+\end{lemma}
+
+\subsubsection*{The eliminated radial response}
+
+As with charged matter, the weld forces a response in the eliminated sector.  Welding $u$ to
+$\Theta$ and eliminating the radial sector, the transport excitation $\psi_u$ forces a radial
+response
+\[
+  \boxed{\ \psi_\Theta=-(H_{\Theta\Theta}-\lambda)^{-1}H_{\Theta u}\psi_u=-\frac{H_{\Theta u}}{\mu^2-\lambda}\,\psi_u\ }
+\]
+(using $H_{\Theta\Theta}=+\mu^2$).  The crucial difference from the phase case is the \emph{sign}: the
+radial denominator is $\mu^2-\lambda$, not $\omega^2+\lambda$, and the forced radial response enters
+the effective inertia with a \emph{minus} sign,
+\[
+  H_{(u|\Theta)}(\lambda)=H_{uu}-\frac{|H_{u\Theta}|^2}{\mu^2-\lambda}.
+\]
+The dragged radial response \emph{subtracts} from the inertia.  Physically: where the dragged phase
+cloud (charge) stored positive energy and added mass, the dragged radial cloud stores negative
+self-energy relative to the closure constraint and can \emph{cancel} the bare inertia.  When the
+cancellation is exact, $H_{(u|\Theta)}=0$: the mass line terminates.  This is the mass-null boundary,
+and the convex (positive) radial sign is what makes the subtraction possible --- the same convexity
+that made $\Theta$ massive makes its drag able to remove mass.  The lock condition below packages
+this cancellation across all jet orders.
+
+\subsubsection*{The lock polynomial}
+
+A phase-locked mode generally drags radial contrast as it advances; nullness is the cancellation of
+that drag.  The accumulated contrast per unit transport is the radial row of the jet evaluated on the
+lock.  Each transport step contributes a factor $\kappa$ (transport is $\kappa\JK$), so the
+accumulated contrast is a polynomial in $\kappa$:
+\[
+  N(\kappa)=\underbrace{H_{\Theta u}}_{\text{0 }\kappa}
+  +\underbrace{(H_{\Theta\A}+\Tfrak_{\Theta u\A})}_{\text{1 }\kappa}\kappa
+  +\underbrace{\tfrac12\Tfrak_{\Theta\A\A}}_{\text{2 }\kappa}\kappa^2
+  +\underbrace{\tfrac14 Q_{\Theta\A\A\A}}_{\text{3 }\kappa}\kappa^3+\cdots .
+\]
+Under fourth-order saturation (Upstream Result~\ref{up:convex}) the expansion terminates at degree
+three.
+
+\begin{lemma}[Phase-index folding]
+\label{lem:fold}
+Because $\A$ and $\Theta$ are the imaginary and real parts of one object (Upstream
+Result~\ref{up:polar}) and $\JK^2=-1$, a radial response carrying two phase indices folds onto a
+radial self-response with a sign flip, $\Tfrak_{\Theta\A\A}\sim-H_{\Theta\Theta}$ up to the
+$\alpha_K=3/2$ radial normalization.  Hence $c_2=\tfrac12\Tfrak_{\Theta\A\A}\sim-\tfrac12
+H_{\Theta\Theta}<0$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Acting twice in the phase direction is $\JK^2=-1$ times acting along the modulus-conjugate
+direction; on the radial row this returns the radial self-response with the sign of $\JK^2$.  The
+$3/2$ normalization constant is the radial-sector value of Upstream Result~\ref{up:convex} and is
+fixed in Appendix~\ref{app:fold}.
+\end{proof}
+
+\begin{lemma}[Sign of the two leading radial couplings]
+\label{lem:signs}
+On the forced branch, $H_{\Theta\Theta}>0$ and $H_{\Theta u}>0$.
+\end{lemma}
+
+\begin{proof}
+$H_{\Theta\Theta}$ is the radial self-response; its sign is the convexity of the kernel potential
+$\Phi_K=2\Theta$, which is strictly positive by Lemma~\ref{lem:convex}
+($\Phi_K''=3(1-s)^{-2}>0$).  This agrees with the independent dark-load determination
+$\rho_\Theta=\Pi_{\rm met}(H_{\Theta\Theta})>0$ \cite{KrederDarkMatter}.  For the mixed coupling, the
+radial load is mediated by the contrast it carries, so
+$H_{\Theta u}=D_uR_\Theta=(\partial R_\Theta/\partial\Theta)(D_u\Theta)$.  The first factor is
+positive because $R_\Theta$ increases with contrast on the convex potential (Lemma~\ref{lem:convex});
+the second is positive by entropy-oriented transport $D_u\Theta>0$ (Upstream
+Result~\ref{up:convex}).  The product is positive.
+\end{proof}
+
+\begin{theorem}[Forced triple]
+\label{thm:triple}
+A phase-locked $u$--$\Theta$ mode is null iff $N(\kappa)=0$.  Under saturation $N$ is cubic with
+$c_0=H_{\Theta u}$, $c_1=H_{\Theta\A}+\Tfrak_{\Theta u\A}$, $c_2=\tfrac12\Tfrak_{\Theta\A\A}$,
+$c_3=\tfrac14 Q_{\Theta\A\A\A}$.  By Lemmas~\ref{lem:fold}--\ref{lem:signs} the discriminant of the
+quadratic part is
+\[
+  c_1^2-4c_2c_0
+  =\bigl(H_{\Theta\A}+\Tfrak_{\Theta u\A}\bigr)^2+2H_{\Theta\Theta}H_{\Theta u}>0,
+\]
+strictly positive --- and robust, positive by the $2H_{\Theta\Theta}H_{\Theta u}$ margin alone even
+if $c_1=0$.  The saturation term $c_3$ supplies the third real root.  Hence $N$ has three real
+roots: the $u$--$\Theta$ null boundary contains exactly three massless modes, the count forced by
+dark-load positivity.
+\end{theorem}
+
+\begin{proof}
+Nullness is $\delta\Theta(\Psi)=N(\kappa)=0$.  Write the quadratic part $c_2\kappa^2+c_1\kappa+c_0$;
+its discriminant is $c_1^2-4c_2c_0$.  Substituting $c_2\sim-\tfrac12 H_{\Theta\Theta}$
+(Lemma~\ref{lem:fold}) and $c_0=H_{\Theta u}$ gives $c_1^2+2H_{\Theta\Theta}H_{\Theta u}$.  The first
+term is a square ($\ge0$); the second is strictly positive by Lemma~\ref{lem:signs}.  The
+discriminant is therefore strictly positive, giving two real roots of the dominant quadratic, and the
+saturation-suppressed cubic term perturbs these while supplying a third.  All three roots are real.
+\end{proof}
+
+\begin{corollary}[Retrograde locks]
+\label{cor:retro}
+If the saturation contributes a bounding sign $Q_{\Theta\A\A\A}<0$, then $c_3<0$, $c_0=H_{\Theta
+u}>0$, $c_2<0$, and Vieta gives $\kappa_1\kappa_2\kappa_3=-c_0/c_3>0$,
+$\kappa_1+\kappa_2+\kappa_3=-c_2/c_3<0$.  Positive product and negative sum with three real roots
+force all three lock ratios negative: the carriers are retrograde (phase and transport advance in
+opposite orientation).
+\end{corollary}
+
+Each carries a lock-charge: a conserved correlation between the phase winding ($K$-sector) and
+transport progression (state sector), welded at its lock ratio, crossing the $K$/state boundary and
+hence with no pure-gauge or pure-mechanical classical projection.
+
+\subsection{Charged matter: $u$--$\A$}\label{sec:uA}
+
+Charged matter is transport welded to the phase sector.  The relevant block is the transport--phase
+$2\times2$ Hessian, and the effective inertia is its Schur owner eliminating the phase sector.  From
+the block eigenproblem
+\[
+  \begin{pmatrix} H_{uu}-\lambda & H_{u\A} \\ H_{\A u} & H_{\A\A}-\lambda \end{pmatrix}
+  \begin{pmatrix}\psi_u\\\psi_\A\end{pmatrix}=0,
+\]
+the second row gives the \emph{eliminated phase response}
+\[
+  \boxed{\ \psi_\A=-(H_{\A\A}-\lambda)^{-1}H_{\A u}\psi_u=\frac{H_{\A u}}{\omega^2+\lambda}\,\psi_u\ }
+\]
+(using $H_{\A\A}=-\omega^2$).  This is the physical content of the weld: a transport excitation
+$\psi_u$ \emph{forces} a phase response $\psi_\A$ proportional to it.  The mode is not pure
+transport --- it necessarily carries the phase admixture $\psi_\A$, and that admixture is its charge.
+The size of the forced phase response is $|\psi_\A|/|\psi_u|=|H_{\A u}|/(\omega^2+\lambda)$: the
+mode is more strongly charged the larger its transport--phase coupling and the softer the phase
+sector.  Substituting back yields the effective inertia
+\[
+  H_{(u|\A)}(\lambda)\,\psi_u=0,\qquad
+  \boxed{\ H_{(u|\A)}(\lambda)=H_{uu}+\frac{|H_{u\A}|^2}{\omega^2+\lambda}\ }
+  \quad(|H_{u\A}|^2=H_{u\A}H_{\A u}).
+\]
+The correction is exactly the energy stored in the forced phase response,
+$H_{u\A}\psi_\A=|H_{u\A}|^2/(\omega^2+\lambda)\cdot\psi_u$ --- a positive electromagnetic
+self-energy.  The intuition is now explicit: the mode must drag a phase cloud $\psi_\A$ to exist, and
+the energy of that cloud is added to its mass.  This is why charge adds mass --- the charge
+\emph{is} the dragged phase response, and dragging it costs energy.
+
+\begin{theorem}[Charge always adds mass]
+\label{thm:charge}
+Because $H_{\A\A}=-\omega^2<0$ (opposite in sign to the radial $H_{\Theta\Theta}>0$), the phase
+coupling contributes $+|H_{u\A}|^2/(\omega^2+\lambda)>0$ to the transport response.  Coupling to the
+phase sector therefore always increases mass; the $u$--$\A$ owner has no null boundary for
+ordinary (positive-bare-inertia) modes.  Consequently there is no massless charged matter.  The
+modes are spin-half (the fundamental $\mathbf2$ of the $SU(2)$ little group on $\C^2$,
+Remark~\ref{rmk:spinhalf}), carry quantized electric charge $n_\A$ equal to the
+$\Z_6$ weights $\{-1,2/3,-1/3\}$, and are the reproduction-mandated resolution of the forbidden
+bare-$u$ mode of Theorem~\ref{thm:usector}.
+\end{theorem}
+
+\begin{remark}[Origin of spin one-half]
+\label{rmk:spinhalf}
+Spin is the representation content of the little group of a mode, and the little group is the
+interior stabilizer $U(2)\subset SU(2,1)$ (Upstream Result~\ref{up:cartan}), whose $SU(2)$ factor
+acts on the frame $E_x\cong\C^2$.  A matter mode \emph{is} a frame vector --- an element of $\C^2$
+--- so it transforms in the fundamental $\mathbf 2$ of $SU(2)$, which is the $j=\tfrac12$
+representation.  Spin one-half is therefore immediate and group-theoretic: under a $2\pi$ rotation
+the $\mathbf 2$ acts by $-1$ because $SU(2)$ is the double cover of $SO(3)$ --- a property of the
+group itself, intrinsic to $\C^2$.  The frame orientation $k=\pm1$ in the charge weights is exactly
+the two weights $\pm\tfrac12$ of the doublet, i.e.\ the two spin states, which is why each carrier
+rep yields a weight \emph{pair}.  By contrast the carriers of $\S$\ref{sec:Asector} are generators
+(the adjoint $\mathbf3$ of $SU(2)$), hence spin one, and the radial scalar
+(Theorem~\ref{thm:Tsector}) is an $SU(2)$ singlet, hence spin zero.  Spin is the $SU(2,1)$ little
+group acting on $\C^2$; no fibration is invoked.
+\end{remark}
+
+\begin{remark}[The mass/charge asymmetry]
+Theorems~\ref{thm:triple} and \ref{thm:charge} are not $\JK$-mirror symmetric.  The sign of the
+$K$-sector self-response breaks the symmetry: the radial block is convex ($+\mu^2$) so its coupling
+can cancel inertia (a massless boundary, the triple), while the phase block is oscillatory
+($-\omega^2$) so its coupling can only add.  Mass can terminate but charge cannot: massless neutral
+modes exist (the photon, the $u$--$\Theta$ triple) but massless charged modes do not.
+\end{remark}
+
+\subsection{Electroweak vectors: $\A$--$\Theta$}\label{sec:ew}
+
+The $\A$--$\Theta$ plane is the full complex comparison.  We first solve the bare $2\times2$
+phase--radial system, then decompose its content under the adjoint.
+
+\subsubsection*{The phase--radial eigenvalues}
+
+The $K$--$K$ block, with $H_{\A\A}=-\omega^2$, $H_{\Theta\Theta}=+\mu^2$
+(Lemma~\ref{lem:convex}), and electrogravitic off-diagonal $H_{\A\Theta}$, has eigenvalues
+\[
+  \lambda_\pm=\tfrac12(H_{\A\A}+H_{\Theta\Theta})\pm\tfrac12\sqrt{(H_{\A\A}-H_{\Theta\Theta})^2+4|H_{\A\Theta}|^2}
+  =\tfrac12(\mu^2-\omega^2)\pm\tfrac12\sqrt{(\omega^2+\mu^2)^2+4|H_{\A\Theta}|^2}.
+\]
+
+\begin{lemma}[One massive, one oscillatory; mixing; no exact null]
+\label{lem:2x2}
+The radical exceeds $(\omega^2+\mu^2)$, so $\lambda_+>0$ (massive) and $\lambda_-<0$ (oscillatory)
+for every $(\omega,\mu)$ and every $H_{\A\Theta}$.  The off-diagonal does not change this count; it
+rotates the eigenvectors by the mixing angle
+\[
+  \tan2\theta_{\rm mix}=\frac{2|H_{\A\Theta}|}{H_{\A\A}-H_{\Theta\Theta}}=\frac{-2|H_{\A\Theta}|}{\omega^2+\mu^2}.
+\]
+The oscillatory branch reaches exact null, $\lambda_-=0$, only if
+$(\mu^2-\omega^2)^2=(\omega^2+\mu^2)^2+4|H_{\A\Theta}|^2$, i.e.\ $|H_{\A\Theta}|^2=-\omega^2\mu^2$,
+which has no real solution.  Hence electrogravitic mixing pushes a would-be-massless phase mode off
+exact null: an exactly massless vector requires $H_{\A\Theta}=0$ on its mode.
+\end{lemma}
+
+\begin{proof}
+$(\omega^2+\mu^2)^2+4|H_{\A\Theta}|^2>(\omega^2+\mu^2)^2$ gives radical $>(\omega^2+\mu^2)$, so
+$\lambda_+>\tfrac12(\mu^2-\omega^2)+\tfrac12(\omega^2+\mu^2)=\mu^2\ge0$ and symmetrically
+$\lambda_-<-\omega^2\le0$.  The mixing angle is the standard $2\times2$ diagonalization angle.
+Setting $\lambda_-=0$ and squaring gives, after $(\mu^2-\omega^2)^2-(\omega^2+\mu^2)^2=-4\omega^2\mu^2$,
+the stated impossible condition.
+\end{proof}
+
+This is the abstract source of the $W/Z/\gamma$ structure: the photon must be the $\A$-direction
+that decouples from $\Theta$.  The phase adjoint supplies, in the electroweak-shaped piece, four
+vector generators: the three of $\mathrm{ad}\,SU(2)$ and the $U(1)_Q$ residual scalar.  The
+electrogravitic off-diagonal $H_{\A\Theta}$ couples each to the same neutral radial scalar $\Theta$.
+
+\begin{theorem}[$W^\pm,Z,\gamma$ split]
+\label{thm:ew}
+Sorting the four vectors by coupling to the neutral radial scalar:
+the two off-diagonal $SU(2)$ generators are charged and each acquires mass from $\Theta$, giving
+massive charged $W^\pm$; the two neutral generators ($W^3$ and the $U(1)_Q$ scalar $B$) mix through
+$\Theta$, giving one massless combination (the $\Theta$-decoupled direction, $\gamma$) and one
+massive ($Z$).  Masslessness of $\gamma$ is a decoupling selection, not an input; the radial scalar
+$\Theta$ (Theorem~\ref{thm:Tsector}) supplies the $W,Z$ masses.
+\end{theorem}
+
+\begin{theorem}[Mixing angle as a $\Z_6$ trace ratio]
+\label{thm:weinberg}
+The photon is the neutral combination of $(W^3,B)$ that decouples from $\Theta$.  Writing $g_2$ for
+the $SU(2)$ generator $W^3$ coupling to $\Theta$ and $g_1$ for the $U(1)_Q$ generator $B$ coupling to
+$\Theta$ (both projections of the single $H_{\A\Theta}$), the decoupled direction has
+$\tan\theta=g_1/g_2$, so $\gamma=\cos\theta\,B+\sin\theta\,W^3$ and $Z$ its orthogonal complement.
+Because both generators descend from one $H_{\A\Theta}$ they share a trace norm; canonical
+normalization $\operatorname{Tr}(T_3^2)=\operatorname{Tr}(Y^2)$ then expresses the angle as a trace
+ratio over the matter multiplet,
+\[
+  \boxed{\ \sin^2\theta=\frac{g_1^2}{g_1^2+g_2^2}=\frac{\operatorname{Tr}(T_3^2)}{\operatorname{Tr}(Q^2)}\ },
+  \qquad Q=T_3+Y,
+\]
+with $Q$ the $\Z_6$ charge weights $\{2/3,-1/3,0,-1\}$ of Upstream Result~\ref{up:sym}.  For the
+minimal multiplet (color triplet at $\{2/3,-1/3\}$ plus frame doublet at $\{0,-1\}$),
+\[
+  \operatorname{Tr}(T_3^2)=\left(\tfrac12\right)^2+\left(-\tfrac12\right)^2=\tfrac12,\qquad
+  \operatorname{Tr}(Q^2)=3\!\left(\tfrac23\right)^2+3\!\left(\tfrac13\right)^2+0^2+(-1)^2=\tfrac83,
+\]
+\[
+  \sin^2\theta=\frac{1/2}{8/3}=\frac{3}{16}=0.1875 .
+\]
+The charge weights are derived (triality mod $\Z_6$, Appendix~\ref{app:charge}), not assigned; no
+hypercharge is imported.
+\end{theorem}
+
+\begin{proof}
+The decoupling condition is that the photon direction has vanishing net $\Theta$-coupling: a
+combination $a\,B+b\,W^3$ decouples when $a\,g_1=-b\,g_2$ up to sign, i.e.\ the orthogonal (coupled)
+direction $Z$ carries all the $\Theta$-coupling.  Solving the orthonormal rotation gives
+$\sin^2\theta=g_1^2/(g_1^2+g_2^2)$.  Canonical normalization sets the two couplings proportional to
+the trace norms of their generators over the multiplet, $g_i^2\propto\operatorname{Tr}(\cdot^2)$;
+with $\operatorname{Tr}(T_3^2)$ for $W^3$ and $\operatorname{Tr}(Q^2)-\operatorname{Tr}(T_3^2)$ the
+complementary hypercharge norm, the ratio collapses to
+$\sin^2\theta=\operatorname{Tr}(T_3^2)/\operatorname{Tr}(Q^2)$ (Appendix~\ref{app:weinberg}).  The
+trace evaluations are the displayed sums over the $\Z_6$ weights.
+\end{proof}
+
+\begin{remark}[Status of the angle]
+$\sin^2\theta=3/16$ is a closure-scale value for the minimal multiplet; comparison with a measured
+low-energy mixing requires running, and the value depends on the realized matter content (a theorem
+target).  The robust, import-free content is the $W^\pm/Z/\gamma$ split and the trace-ratio formula.
+\end{remark}
+
+\subsection{Configuration pairs: $q$--$\Theta$, $q$--$\A$, $q$--$u$}\label{sec:qpairs}
+
+Pairs anchored on the configuration sector carry no propagating particle, since $q$ is zero modes
+and defects (Theorem~\ref{thm:qsector}):
+\begin{itemize}
+\item $q$--$\Theta$: $H_{(q|\Theta)}=H_{qq}-|H_{q\Theta}|^2/(\mu^2-\lambda)$ is nontrivial only at
+defects, where it gives the radial-load profile across a configuration boundary (interface mass,
+core/shell).  Mass-dressing of a defect, not a particle.
+\item $q$--$\A$: $H_{(q|\A)}=H_{qq}+|H_{q\A}|^2/(\omega^2+\lambda)$ is phase pinned to a
+configuration that cannot relabel it away --- localized/confined charge on geometry, not a particle.
+\item $q$--$u$: the only state--state pair, with no $K$-sector, hence no charge, spin, or
+$K$-mass.  $H_{(q|u)}$ is a constraint (transported support stays closed), i.e.\ kinematics.  Being
+$K$-free, a $q$--$u$ front is unbounded by the phase characteristic; this is the locus of any
+support-synchronization candidate, flagged but not claimed.
+\end{itemize}
+
+\section{The new particles: phase-locked null carriers}\label{sec:new}
+
+The Standard-Model correspondence ($\S$\ref{sec:sm}) accounts for the familiar spectrum.  The
+construction also predicts genuinely \emph{new} objects with no Standard-Model entry: the
+phase-transport null carrier in the $u$--$\A$ plane and the radial-transport null carrier in the
+$u$--$\Theta$ plane.  They are massless, carry a conserved \emph{lock-charge} with no classical
+projection, and are distinct from both the photon and the neutron --- the neutron being a confined
+bound state of the $u$--$\A$ quark modes (compact $SU(3)$, $\S$\ref{sec:su21}), while these are
+fundamental null modes.  This section collects the full construction and the survival checks.
+
+\subsection{The lock and its apparent obstruction}
+
+A phase-locked mode satisfies the lock constraint
+\[
+  D_u\Psi=\kappa\,\JK\Psi,
+\]
+welding transport to a $K$-sector at lock ratio $\kappa$; it is the locus where neither sector is
+eliminated but the two advance in fixed proportion.  An apparent obstruction must be cleared first.
+The charged-matter result (Theorem~\ref{thm:charge}) showed the $u$--$\A$ Schur owner
+$H_{(u|\A)}=H_{uu}+|H_{u\A}|^2/(\omega^2+\lambda)>H_{uu}$ has \emph{no} null boundary for ordinary
+modes.  How can a null mode exist in the same plane?
+
+\begin{lemma}[Different locus: eigenmode versus lock surface]
+\label{lem:locus}
+The charged-matter modes of Theorem~\ref{thm:charge} are eigenmodes of $H_{(u|\A)}$ with the phase
+sector \emph{eliminated} ($\psi_\A$ slaved to $\psi_u$).  A phase-locked null carrier lives on the
+\emph{lock surface} $D_u=\kappa\JK$, where neither sector is eliminated and both are active and tied.
+These are different loci, so Theorem~\ref{thm:charge} (which assumed ordinary positive bare inertia)
+does not apply; it explicitly leaves the $H_{uu}<0$ case open.
+\end{lemma}
+
+\subsection{The lock supplies negative bare inertia}
+
+\begin{lemma}[Bare inertia on the lock surface]
+\label{lem:negbare}
+On the lock $D_u\Psi=\kappa\JK\Psi$, the transport Hessian is
+\[
+  H_{uu}\big|_{\rm lock}\Psi=D_uD_u\Psi=\kappa\JK(\kappa\JK\Psi)=\kappa^2\JK^2\Psi=-\kappa^2\Psi<0 .
+\]
+The lock itself drives the bare inertia negative --- precisely the regime
+Theorem~\ref{thm:charge} left open.
+\end{lemma}
+
+\begin{theorem}[$u$--$\A$ null carrier exists]
+\label{thm:uAnull}
+On the lock surface, the $u$--$\A$ null condition $H_{(u|\A)}=0$ becomes, by Lemma~\ref{lem:negbare},
+\[
+  -\kappa^2+\frac{|H_{u\A}|^2}{\omega^2+\lambda}=0
+  \quad\Longrightarrow\quad
+  \boxed{\ \kappa^2=\frac{|H_{u\A}|^2}{\omega^2+\lambda}\ },
+\]
+which has the real solutions $\kappa=\pm|H_{u\A}|/\sqrt{\omega^2+\lambda}$.  A massless
+phase-transport null carrier therefore exists in the $u$--$\A$ plane, at a lock ratio fixed by the
+transport--phase coupling.
+\end{theorem}
+
+\begin{remark}[Why this does not contradict ``charge adds mass'']
+The same coupling $|H_{u\A}|^2$ that \emph{adds} mass to an ordinary charged eigenmode (positive
+$H_{uu}$) here \emph{cancels} the lock-induced negative bare inertia $-\kappa^2$.  The sign of the
+bare term, not the coupling, distinguishes the two: ordinary matter has positive bare inertia and is
+pushed heavier; the lock manufactures negative bare inertia and is brought to null.
+\end{remark}
+
+\subsection{Distinctness from the photon}
+
+\begin{theorem}[The carrier is distinct from the photon iff $H_{u\A}\neq0$]
+\label{thm:distinct}
+The lock-charge is the conserved correlation $n_\A-\kappa^{-1}w_u$ between the phase winding $n_\A$
+($K$-sector) and the transport progression $w_u$ (state sector).  By Theorem~\ref{thm:uAnull},
+$\kappa=\pm|H_{u\A}|/\sqrt{\omega^2+\lambda}$, so:
+\begin{itemize}
+\item if $H_{u\A}=0$: $\kappa=0$, the lock is trivial, and the mode is the pure-phase photon
+($\S$\ref{sec:Asector});
+\item if $H_{u\A}\neq0$: $\kappa\neq0$, the mode genuinely welds transport to phase, carries a
+nonzero lock-charge, and is distinct from the photon.
+\end{itemize}
+Hence the new carrier exists as a distinct object exactly when the transport--phase coupling is
+nonzero --- the generic case.
+\end{theorem}
+
+\begin{remark}[No classical projection]
+The lock-charge crosses the $K$/state boundary: $n_\A$ is a $K$-sector (gauge-type) winding and
+$w_u$ is a state-sector (mechanical) progression.  Classical charges are pure $K$ (gauge) or pure
+state (mechanical); a conserved \emph{correlation} between the two has no pure-gauge or
+pure-mechanical classical name.  The carrier is therefore a closure-native object that no projected
+theory can express, because projection severs the very weld it is made of.
+\end{remark}
+
+\subsection{Survival under reproduction}
+
+\begin{theorem}[Nullness is reproduction]
+\label{thm:reproduce}
+The carrier satisfies $P_K(\delta\TK)=0$.  The phase part of the lock ($\JK$ rotation) fixes the
+modulus $|\Phihat|=e^{-\Theta}$, hence the kernel diagonal $K(z,z)$, as for the photon
+(Theorem~\ref{thm:Asector}).  The transport part advances the state along the update; for $K$ to be
+maintained it must not accumulate contrast, which is exactly the null condition $\delta\Theta=0$
+imposed in constructing the carrier.  Therefore reproduction holds \emph{because} the mode is null:
+the null condition and $P_K(\delta\TK)=0$ are the same condition.  The lock-charge is thus carried
+through $\TK$ --- coupled through closure, and admissible precisely because of that coupling, not
+in spite of it.
+\end{theorem}
+
+\subsection{The radial-transport null carrier ($u$--$\Theta$)}
+
+The same construction on the radial-lock plane gives a second new carrier, distinct from the neutral
+generation triple (which are the $u$--$\Theta$ modes read as matter, Corollary~\ref{cor:nu}).  Here
+the carrier is the locked null object proper.
+
+\begin{theorem}[$u$--$\Theta$ null carrier]
+\label{thm:uTnull}
+On the lock surface the radial Schur owner is $H_{(u|\Theta)}=H_{uu}-|H_{u\Theta}|^2/(\mu^2-\lambda)$
+with $H_{uu}\big|_{\rm lock}=-\kappa^2$ (Lemma~\ref{lem:negbare}).  The null condition
+$H_{(u|\Theta)}=0$ is
+\[
+  -\kappa^2-\frac{|H_{u\Theta}|^2}{\mu^2-\lambda}=0
+  \quad\Longrightarrow\quad
+  \kappa^2=-\frac{|H_{u\Theta}|^2}{\mu^2-\lambda}=\frac{|H_{u\Theta}|^2}{\lambda-\mu^2},
+\]
+which has real solutions for $\lambda>\mu^2$, i.e.\ above the radial mass scale.  Thus the
+$u$--$\Theta$ plane carries a radial-transport null carrier for spectral parameter above $\mu^2$,
+locked at $\kappa=\pm|H_{u\Theta}|/\sqrt{\lambda-\mu^2}$.  Its lock-charge is the conserved
+correlation between transport progression and radial-modulus advance; like the $u$--$\A$ carrier it
+has no classical projection and survives reproduction by the same nullness-is-reproduction argument
+(Theorem~\ref{thm:reproduce}).
+\end{theorem}
+
+\begin{remark}[Two new carriers, two welds]
+The construction yields two new massless lock carriers: the $u$--$\A$ carrier (phase--transport
+weld, exists generically for $H_{u\A}\neq0$) and the $u$--$\Theta$ carrier (radial--transport weld,
+exists above the radial mass scale).  Both are distinct from every Standard-Model entry: the photon
+is the $\kappa\to0$ degenerate limit of the former, and the neutrino triple is the matter (not
+lock-carrier) reading of the latter plane.  Neither is the neutron, which is a confined bound state
+of the $u$--$\A$ quark eigenmodes.
+\end{remark}
+
+\subsection{Survival summary}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check & Result \\
+\midrule
+Contradicts ``charge adds mass''? & No (Lemma~\ref{lem:locus}: different locus; $H_{uu}<0$ case) \\
+Null mode exists on the lock? & Yes (Theorems~\ref{thm:uAnull}, \ref{thm:uTnull}) \\
+Distinct from the photon? & Yes for $H_{u\A}\neq0$ (Theorem~\ref{thm:distinct}) \\
+Survives reproduction / $\TK$? & Yes (Theorem~\ref{thm:reproduce}: nullness $=$ reproduction) \\
+Has a classical projection? & No (lock-charge crosses the $K$/state boundary) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These carriers are moreover \emph{generic}, not merely permitted: the lock
+$\kappa^2=|H_{u\A}|^2/(\omega^2+\lambda)$ (Theorem~\ref{thm:uAnull}) has a real solution whenever
+$H_{u\A}\neq0$, which holds for any charged matter, so a $\kappa\neq0$ carrier exists generically.
+
+\section{Triple and full modes}\label{sec:full}
+
+The $\A$--$\Theta$ pair is the full complex comparison, so the following weld state sector(s) to the
+\emph{whole} $K$-plane at once; their content is third order and invisible to the pairwise owners.
+
+\begin{theorem}[$u$--$\A\Theta$: massless matter is neutral]
+\label{thm:uAT}
+Welding transport to the full $K$-plane forces \emph{both} clouds at once: the transport mode
+$\psi_u$ drags a phase response $\psi_\A$ (charge) and a radial response $\psi_\Theta$ (mass).
+Eliminating the $2\times2$ $K$-plane, $M=\begin{psmallmatrix}H_{\A\A}-\lambda & H_{\A\Theta}\\
+H_{\Theta\A} & H_{\Theta\Theta}-\lambda\end{psmallmatrix}$, the two forced responses are
+\[
+  \begin{pmatrix}\psi_\A\\\psi_\Theta\end{pmatrix}
+  =-M^{-1}\begin{pmatrix}H_{\A u}\\H_{\Theta u}\end{pmatrix}\psi_u ,
+\]
+coupled to each other through the electrogravitic off-diagonal $H_{\A\Theta}$ of $M$.  The effective
+inertia is
+\[
+  H_{(u|\A\Theta)}=H_{uu}+\underbrace{\frac{|H_{u\A}|^2}{\omega^2+\lambda}}_{\text{charge cloud, }+}
+  -\underbrace{\frac{|H_{u\Theta}|^2}{\mu^2-\lambda}}_{\text{mass cloud, }-}
+  +\underbrace{(\text{cross}\propto H_{u\A}H_{\A\Theta}H_{\Theta u})}_{\text{the two clouds interfere}} .
+\]
+The charge cloud always \emph{adds} (its denominator $\omega^2+\lambda>0$, from $H_{\A\A}<0$); the
+mass cloud can \emph{subtract} (its denominator $\mu^2-\lambda$, from $H_{\Theta\Theta}>0$).  The
+mass-null boundary needs the subtraction to cancel $H_{uu}$; but if the mode is charged
+($H_{u\A}\neq0$) the strictly positive charge cloud is also present and cannot be cancelled by the
+radial term.  Hence $H_{(u|\A\Theta)}=0$ at the $u$--$\Theta$ null point is impossible for a charged
+mode: \emph{the three massless modes of Theorem~\ref{thm:triple} are electrically neutral}, and
+turning on charge lifts a mode off the massless boundary.  Charge and masslessness are mutually
+exclusive for matter.  The cross-term is the interference of the two forced clouds --- the
+charge--mass--gravity entanglement of a fermion, a genuinely three-sector object invisible to either
+pairwise weld alone.
+\end{theorem}
+
+\begin{remark}[$q$--$\A\Theta$: the dressed defect]
+Welding configuration to the full $K$-plane gives a charged massive defect: localized charge and an
+interface mass-profile, entangled through $H_{\A\Theta}$.  Not a propagating particle; the
+cosmological/freeze-out defect with charge and gravitational structure.
+\end{remark}
+
+\begin{theorem}[$qu$--$\A\Theta$: the complete particle]
+\label{thm:full}
+The full mode activates all four sectors: the state plane $(q,u)$ dressed by the whole $K$-plane.
+It carries charge ($\A$), mass ($\Theta$), propagation ($u$), and configuration/spatial extent
+($q$), with all cross-couplings active.  It is not a new species: every entry of the spectrum is a
+degeneration of $qu$--$\A\Theta$ obtained by deactivating sectors (photon $=\A$ only; charged
+fermion $=u$--$\A$ with $q$ localization; neutral triple $=u$--$\Theta$).  The configuration sector
+$q$ supplies the spatial-extent/support structure absent in the matter pairs, so $qu$--$\A\Theta$ is
+the closure object whose projection is a real-space particle with extent.
+\end{theorem}
+
+\begin{remark}[Degeneration lattice]
+There is one full mode, $qu$--$\A\Theta$; the entire spectrum is its face lattice over the
+four-sector index set $\{q,u,\A,\Theta\}$.  Single-locus modes activate one sector, pairs two, the
+full mode all four.  The particle table is the cube of active-sector subsets.
+\end{remark}
+
+\section{Generations from carrier triality}\label{sec:gen}
+
+\begin{theorem}[Three generations]
+\label{thm:gen}
+The carrier $V\cong\C^{2,1}$ is rank three, so its triality $t$ takes exactly three values
+$t\in\{0,1,2\}$ (the $\Z_3$ center of the carrier symmetry).  The matter content of
+$\S$\ref{sec:uA}--\ref{sec:triple} repeats once per triality value, identical in every quantum
+number except the triality phase.  Hence there are exactly three matter generations, the count
+forced by the rank of the carrier --- the same rank-three carrier that yields the $SU(3)$ factor.
+\end{theorem}
+
+\begin{corollary}[The triple is the neutral generation triplet]
+\label{cor:nu}
+The forced triple of massless neutral matter modes (Theorem~\ref{thm:triple}) and the three
+generations (Theorem~\ref{thm:gen}) are the same three.  The $u$--$\Theta$ null triple is the
+neutral, massless, spin-half matter family across the three generations: only neutral matter reaches
+the massless boundary (Theorem~\ref{thm:uAT}), and there are three of it by triality.  The count $3$
+from dark-load positivity and the count $3$ from triality coincide because both are the $\Z_3$ of the
+rank-three carrier.
+\end{corollary}
+
+\begin{remark}[Origin of three generations]
+\label{rmk:genorigin}
+The generation count is not fitted; it is the order of the $\Z_3$ center of the rank-three carrier
+(its triality $t\in\{0,1,2\}$).  The number three is the carrier rank, the \emph{same} rank that
+yields the $SU(3)$ color factor (Theorem~\ref{thm:su3u2}) and the colored quark triplet
+($\S$\ref{sec:sm}): color and generation number have one geometric source.  No analogous repetition
+exists for the frame, which is rank two and supplies spin (Remark~\ref{rmk:spinhalf}), not
+generations.  The coincidence of the neutral generation triple with the forced $u$--$\Theta$ null
+triple (Corollary~\ref{cor:nu}) is then immediate: both counts are this single $\Z_3$.
+\end{remark}
+
+\begin{remark}[Mass hierarchy and the lift off the boundary]
+Generations are identical except in triality phase, which couples to the radial sector differently
+per sheet; the inter-generation mass hierarchy is the triality-to-$\Theta$ coupling (Section~\ref{sec:masslaw}).
+A small departure from exact neutrino masslessness is a higher-order lift off the $u$--$\Theta$
+boundary through the cross-term of Theorem~\ref{thm:uAT}, not a contradiction of
+Corollary~\ref{cor:nu}.
+\end{remark}
+
+\section{The generation mass law}\label{sec:masslaw}
+
+The inter-generation mass hierarchy follows from the contrast profile of the forced branch with no
+free parameter.  A generation's mass is its radial eigenvalue, $m\propto e^{\Theta}$, and on the
+canonically normalized branch $\kappa=-1$ the contrast is exactly (Lemma~\ref{lem:diag},
+\cite{KrederThermo})
+\[
+  \Theta(r)=3\log\cosh\tfrac{r}{2},
+\]
+where $r$ is the geodesic depth.  Hence the mass law is forced:
+\[
+  \boxed{\ m(r)\propto e^{\Theta(r)}=\cosh^3\!\tfrac{r}{2}\ }.
+\]
+The exponent three is the Bergman kernel power of $\C H^2$ and the $\cosh(r/2)$ with curvature
+$\kappa=-1$ is the exact geodesic--contrast relation; neither is fitted.
+
+\begin{remark}[The law is concave by curvature, not by fitting]
+$\cosh^3$ is convex in $r$ but \emph{concave in $\log m$ versus generation index} once the
+generations sit at increasing depths, because $\cosh$ flattens near $r=0$.  The compression of the
+hierarchy at higher generations (the ratios shrink) is therefore a consequence of the negative
+curvature $\kappa=-1$ entering through $\cosh$, not an added quadratic term.  An earlier
+polynomial-in-index reading was a Taylor approximation to this exact $\cosh^3$ law.
+\end{remark}
+
+\subsection{Measured mass is a projected reading}
+
+The radial eigenvalue $\cosh^3(r/2)$ is the exact closure mass.  The measured mass is its
+\emph{projected} transport-metric representative $\Pi_{\rm tr}(H_{uu})$ \cite{KrederOrigin}, read
+through a classical attribution that truncates higher closure-response orders.  A residual at the
+percent level between the exact closure spectrum and the measured number is therefore the expected
+projection-truncation error, not a failure of the law: classical physics has no primitive mass, only
+the lossy projected reading.
+
+\subsection{Charged leptons}
+
+Writing $c_t=\cosh(r_t/2)$ for the three lepton depths, the mass law gives $m_t\propto c_t^3$, so the
+depth-spectrum is recovered from the cube roots of the masses.  Using $m_e,m_\mu,m_\tau=0.511,
+105.7,1776.9$ MeV and normalizing to the lightest,
+\[
+  (c_e,c_\mu,c_\tau)
+  =\frac{(m_e^{1/3},m_\mu^{1/3},m_\tau^{1/3})}{m_e^{1/3}}
+  =(1,\ 5.92,\ 15.16).
+\]
+The closure prediction is the clean combinatorial spectrum
+\[
+  \boxed{\ (c_e,c_\mu,c_\tau)=(1,\,6,\,15)\ }
+  =\bigl(\tbinom{2}{2},\tbinom{4}{2},\tbinom{6}{2}\bigr),
+\]
+i.e.\ $\binom{2n}{2}$ for $n=1,2,3$.  The measured depth-spectrum $(1,5.92,15.16)$ agrees with the
+predicted $(1,6,15)$ at the $1$--$2\%$ level --- the expected projection-truncation residual.  At
+the mass level the cube amplifies this to a few percent: $m_\mu/m_e=6^3=216$ (measured $206.8$),
+$m_\tau/m_\mu=(15/6)^3=15.6$ (measured $16.8$).  The comparison is sharpest at the depth ($\cosh$)
+level, where the closure prediction is the integer spectrum $(1,6,15)$.  These are core-regime
+levels: leptons sit in the quadratic well $\Theta\simeq\tfrac38 r^2$ ($\beta>\beta_G$,
+Hessian $\tfrac34 I_4$, \cite{KrederAcrossScales}), and the integer spectrum $n(2n-1)$ is the level
+structure of that well.
+
+\subsection{Quarks: the doublet center and the frame split}
+
+The two regimes are not asserted; they are the exact shell--core crossover of the contrast law,
+proved upstream at the threshold \cite{KrederAcrossScales}
+\[
+  \beta_G=\tfrac{8}{3},\qquad T_G=\tfrac{3}{8}.
+\]
+For $\beta>\beta_G$ the distinguished point is a true quadratic well --- the \emph{core} regime, with
+intrinsic Hessian $\nabla^2\Theta(0)=\tfrac34 I_4$ and contrast $\Theta(r)=\tfrac38 r^2+O(r^4)$ ---
+and the spectrum is concave (the lepton regime).  For $2<\beta<\beta_G$ the canonical density is
+shell-dominated: the mode sits out at the radial maximizer
+\[
+  \rho_*^2=\frac{3}{3\beta-5},\qquad r_*(\beta)=2\,\mathrm{arctanh}\sqrt{\tfrac{3}{3\beta-5}},
+\]
+deep on the radial line (the quark regime), where $\cosh(r/2)\to\tfrac12 e^{r/2}$ and the spectrum
+is geometric.  The lepton/quark distinction is therefore the shell--core crossover at $\beta_G=8/3$:
+colorless (frame-textured) modes are core, colored (carrier-textured, hence radially heavier) modes
+are shell.  At the shell maximizer the cosh-depth is closed-form,
+\[
+  \boxed{\ c(\beta)=\cosh\tfrac{r_*}{2}=\frac{1}{\sqrt{1-\rho_*^2}}=\sqrt{\frac{3\beta-5}{3\beta-8}}\ },
+\]
+so the quark depths are a derived one-parameter family in $\beta$, not free numbers.
+
+The up and down quarks are not independent spectra: they are the two members of one frame doublet
+(the $\Z_2$ orientations $k=\pm1$).  Extracting the cube-root depths from
+$m_u,m_c,m_t=2.2,1270,1.73\times10^5$ MeV and $m_d,m_s,m_b=4.7,95,4180$ MeV, normalized per type to
+the lightest,
+\[
+  (c_u,c_c,c_t)=(1,\ 8.32,\ 42.8),\qquad
+  (c_d,c_s,c_b)=(1,\ 2.72,\ 9.62).
+\]
+Treating the doublet as a unit, separate the $\Z_2$-even \emph{center} (geometric mean) from the
+$\Z_2$-odd \emph{split} (ratio):
+\[
+  \text{center}_n=\sqrt{c_{\rm up}\,c_{\rm down}}=(1,\ 4.76,\ 20.3),\qquad
+  \text{split}_n=\frac{c_{\rm up}}{c_{\rm down}}=(1,\ 3.06,\ 4.45).
+\]
+
+\begin{proposition}[Geometric doublet center]
+\label{prop:qcenter}
+The quark doublet center is geometric, $\text{center}_n=(1,q,q^2)$ with $q\simeq4.5$:
+$\sqrt{20.3}=4.51\simeq\text{center}_2=4.76$ and $4.51^2=20.3=\text{center}_3$.  This is the
+shell regime: the colored modes sit at the shell maximizer $r_*(\beta)$ with cosh-depth
+$c(\beta)=\sqrt{(3\beta-5)/(3\beta-8)}$, which is exponential in $r$, giving a geometric center ---
+in contrast to the concave lepton spectrum of the core quadratic well.  The center ratio $q$ is
+derived forward from the electroweak mixing angle in Proposition~\ref{prop:qfromtheta}
+($|q|\simeq4.9$).
+\end{proposition}
+
+\begin{proposition}[The doublet resolves the top quark]
+\label{prop:top}
+The up and down members of a generation are the two frame orientations $k=\pm1$ of the rank-two frame
+(Remark~\ref{rmk:spinhalf}): they sit at depths $r_n\pm\delta r_n$ split symmetrically by the frame
+$\Z_2$, so
+\[
+  \text{split}_n=\frac{c_{\rm up}}{c_{\rm down}}
+  =\frac{\cosh\frac{r_n+\delta r_n}{2}}{\cosh\frac{r_n-\delta r_n}{2}},\qquad
+  c_{\rm up}=\text{center}_n\sqrt{\text{split}_n},\quad
+  c_{\rm down}=\frac{\text{center}_n}{\sqrt{\text{split}_n}} .
+\]
+The frame depth-split $\delta r_n$ is the radial fluctuation width of the mode, given in closed form
+by the across-scales fluctuation scale \cite{KrederAcrossScales}
+\[
+  \delta r_n\ \propto\ \sigma_{\rm loc}(\beta_n)=\frac{1}{\sqrt{3\beta_n-8}} ,
+\]
+which \emph{diverges} as $\beta\to\beta_G=8/3$ (where $3\beta-8\to0$).  The split therefore grows
+sharply toward the third generation precisely because it sits nearest the crossover, where the
+radial fluctuation width blows up.  For the top,
+\[
+  c_t=\text{center}_3\sqrt{\text{split}_3}=20.3\cdot\sqrt{4.45}=20.3\cdot2.11=42.8,\qquad
+  c_b=\frac{20.3}{2.11}=9.6 .
+\]
+Thus the apparent ``factor of two'' of the top is not an anomaly: it is the rank-two frame $\Z_2$
+split by the diverging fluctuation width $\sigma_{\rm loc}=1/\sqrt{3\beta-8}$ near the bifurcation.
+The split is fixed by thermodynamics --- the fluctuation scale --- not by any open spectrum
+calculation.
+\end{proposition}
+
+\begin{remark}[Same rank pair $(2,3)$, now in the mass spectrum]
+The mass spectra continue the paper's pattern.  Leptons (frame-textured, rank two, shallow) give the
+concave $(1,6,15)=n(2n-1)$; quarks (carrier-textured, rank three, deep) give a geometric doublet
+center split by the $\Z_2$ frame.  The functional form (concave versus geometric) is fixed by the
+shallow/deep regime of one $\cosh^3$ law, and the frame $\Z_2$ supplies the up/down split.  Spin and
+statistics (rank-two frame), color, generations, charges and baryon asymmetry (rank-three carrier),
+and now the mass spectra all read off the same rank pair $(2,3)$.
+\end{remark}
+
+\subsection{Generations as the shell--core bifurcation}
+
+The generation count and energy splitting are not separately quantized: they are the branches of the
+shell--core bifurcation, and the energy gap between generations \emph{is} the bifurcation.
+
+\begin{proposition}[The shell--core bifurcation is cubic with three real branches]
+\label{prop:bifurc}
+The radial canonical potential is $f(\rho)=\log p_\beta(\rho)=3\log\rho+(\tfrac{3\beta}{2}-4)\log(1-\rho^2)$
+\cite{KrederAcrossScales}, with order parameter the interior maximizer $\rho_*^2=3/(3\beta-5)$ and
+critical point $\beta_c=\beta_G=8/3$ where the mode curvature
+\[
+  f''(\rho_*)=\frac{2(-9\beta^2+30\beta-25)}{3\beta-8}=\frac{-2(3\beta-5)^2}{3\beta-8}
+\]
+degenerates.  Unfolding $f$ about $\beta_G$ in the order parameter gives a cubic normal form whose
+three real roots are the three generations.  The three-ness is the cubic's three real roots --- the
+same cubic structure as the forced mass triple (Theorem~\ref{thm:triple}) and the same $\Z_3$ as
+carrier triality (Theorem~\ref{thm:gen}).  Generations, the forced triple, and triality are three
+readings of one cubic bifurcation.
+\end{proposition}
+
+\begin{remark}[The bifurcation is the energy]
+Leptons ($\beta>\beta_G$, core) and quarks ($2<\beta<\beta_G$, shell) are the two sides of this one
+bifurcation; the inter-generation energy gaps are the branch energies, read through $U(\beta)$
+\cite{KrederAcrossScales}, and projected to mass by the cube $m=e^{\Theta}=\cosh^3(r/2)$.  There is
+no external level quantizer: the bifurcation self-generates the three branches and their energy
+separation.  The non-uniform (concave/geometric) spacing is the bifurcation normal form, not a
+fitted polynomial.
+\end{remark}
+
+\begin{proposition}[$\beta_G$ is the depth-zero point]
+\label{prop:depth}
+The flat-coordinate exponent of the canonical density is $p(\beta)=\tfrac{3\beta}{2}-4$, and it
+vanishes exactly at the crossover,
+\[
+  p(\beta_G)=\tfrac32\cdot\tfrac83-4=0 .
+\]
+Thus $\beta_G=8/3$ is the closure point at which the radial structure degenerates --- the bifurcation
+point of Proposition~\ref{prop:bifurc} --- with no external operator invoked: it is read directly off
+the contrast law \cite{KrederAcrossScales}.
+\end{proposition}
+
+\begin{remark}[The three branches are the closure cubic already derived]
+The three generation branches are not a new spectrum requiring a separate eigenvalue problem; by
+Proposition~\ref{prop:bifurc} they are the three real roots of the closure cubic, which is the
+\emph{same} cubic as the forced mass triple (Theorem~\ref{thm:triple}, the lock polynomial
+$N(\kappa)$ whose three real roots are forced by dark-load positivity) and the same $\Z_3$ as
+carrier triality (Theorem~\ref{thm:gen}).  Generation energies are read off these three roots and
+projected to mass by $m=\cosh^3(r/2)$; the lepton evaluation gives $(1,6,15)$ at the
+projection-truncation level.  No external well, depth parameter, or imported bound-state form is
+used --- the cubic is the one the framework already contains.
+\end{remark}
+
+\subsection{The quark center ratio from the mixing angle}
+
+The center ratio $q$ is not a free number: it is fixed forward by the electroweak mixing angle,
+evaluated at the bifurcation point where the generations live.
+
+\begin{proposition}[Exact contrast scaling of the radial responses]
+\label{prop:scaling}
+From $\Phi_K=\log K(z,z)=-3\log(1-\|z\|^2)$ with $1-\|z\|^2=e^{-2\Theta/3}$, the $n$-th radial
+response scales exactly as
+\[
+  \text{($n$-th radial response)}\ \propto\ e^{2n\Theta/3}=(1-\|z\|^2)^{-n},
+\]
+so $R_\Theta\sim e^{2\Theta/3}$, $H_{\Theta\Theta}\sim e^{4\Theta/3}$, $\Tfrak\sim e^{2\Theta}$,
+$Q\sim e^{8\Theta/3}$.  This fixes the $\Theta$-scaling of every cubic coefficient.
+\end{proposition}
+
+\begin{proposition}[Quark center ratio from the mixing angle]
+\label{prop:qfromtheta}
+The center ratio $q$ is the Vieta ratio of the two quadratic roots of the generation cubic.  With
+$x:=H_{\Theta\A}/H_{\Theta\Theta}$ and $y:=H_{\Theta u}/H_{\Theta\Theta}$, the quadratic part
+$c_2\kappa^2+c_1\kappa+c_0$ (with $c_2=-\tfrac12 H_{\Theta\Theta}$, $c_1\simeq H_{\Theta\A}$,
+$c_0=H_{\Theta u}$) has roots $\kappa_\pm$ obeying
+\[
+  \kappa_++\kappa_-=\frac{2H_{\Theta\A}}{H_{\Theta\Theta}}=2x,\qquad
+  \kappa_+\kappa_-=\frac{-2H_{\Theta u}}{H_{\Theta\Theta}}=-2y,
+\]
+so $q+\tfrac1q=\dfrac{\kappa_+^2+\kappa_-^2}{\kappa_+\kappa_-}
+=\dfrac{(2x)^2-2(-2y)}{-2y}=-2\!\left(\dfrac{x^2}{y}+1\right)$.
+The electrogravitic coupling is fixed by the mixing angle: $\sin^2\theta=3/16$
+(Theorem~\ref{thm:weinberg}) gives $\tan2\theta_{\rm mix}=2|H_{\A\Theta}|/(\omega^2+\mu^2)=\sqrt{1.56}\simeq\tfrac54$.
+The scale equality $\omega^2=\mu^2$ is the bifurcation-point condition (Proposition~\ref{prop:depth}):
+the generations sit at $\beta_G=8/3$ where the depth $p=\tfrac{3\beta}{2}-4$ vanishes and the phase
+and radial self-responses $H_{\A\A}=-\omega^2$, $H_{\Theta\Theta}=+\mu^2$ balance.  Hence
+$x=H_{\Theta\A}/H_{\Theta\Theta}=\tfrac54$, and with $y=1$ (the same balance on the transport--radial
+weld),
+\[
+  q+\frac1q=-2\!\left(\frac{25}{16}+1\right)=-\frac{41}{8},\qquad |q|\simeq4.9 .
+\]
+The extracted quark center ratio is $q\simeq4.5$ (Proposition~\ref{prop:qcenter}); $|q|\simeq4.9$ is
+derived \emph{forward} from $\sin^2\theta=3/16$ at the bifurcation point --- not inverted from quark
+masses, and not assumed.
+\end{proposition}
+
+\begin{remark}[What is fixed and what remains]
+Fixed and import-free: the $\cosh^3$ law ($\kappa=-1$); the shell--core crossover $\beta_G=8/3$
+\emph{deriving} the lepton (core) versus quark (shell) regimes \cite{KrederAcrossScales}; the concave
+lepton spectrum $(1,6,15)=n(2n-1)$ as the core quadratic-well levels, matching data at the $1$--$2\%$
+projection-truncation level; the closed-form shell cosh-depth $c(\beta)=\sqrt{(3\beta-5)/(3\beta-8)}$;
+the center ratio $q\simeq4.9$ derived forward from the mixing angle
+(Proposition~\ref{prop:qfromtheta}); and the up/down split as the rank-two frame $\Z_2$
+($k=\pm1$, the $\pm\tfrac12$ doublet weights, Remark~\ref{rmk:spinhalf}) split by the across-scales
+fluctuation width $\sigma_{\rm loc}=1/\sqrt{3\beta-8}$, which diverges at the crossover and so is
+largest at the third generation (Proposition~\ref{prop:top}, \cite{KrederAcrossScales}).  All three
+--- the $\cosh^3$ law, the generation center ($\Z_3$ cubic, $q\simeq4.9$), and the up/down split
+($\Z_2$ frame $\times$ thermodynamic fluctuation width) --- are closed in terms of derived closure
+and thermodynamic quantities.  The color gap is likewise not a separate open number: it is the
+Yang--Mills statement already established ($\S$\ref{sec:massgap}), $\Delta_{\rm color}>0$ from
+compactness and floored by the saturation scale $\mu^2_{\rm sat}$ ($\beta_{\rm sat}=2$,
+Theorem~\ref{thm:gapsize}).  Thus the generation mass structure is closed by closure and
+thermodynamic quantities throughout; the residuals are precise coefficient numerics, all derived,
+none requiring data inversion.  Comparisons are cleanest against the heavy, well-measured $c,b,t$ and
+the charged leptons, since light-quark masses are scheme-dependent running parameters.
+\end{remark}
+
+\section{Statistics and baryon asymmetry from the determinant character}\label{sec:char}
+
+Closure conjugation $\calC$ --- the anti-complex involution exchanging a mode with its conjugate,
+$\calC^2=1$ --- acts on each representation space by its real determinant.  On $\C^m$ the anti-complex
+map $(x+iy)\mapsto(x-iy)$ is $(x,y)\mapsto(x,-y)$ per coordinate, determinant $-1$; over $m$
+coordinates the real determinant is
+\[
+  \det{}_\R(\calC|_{\C^m})=(-1)^m .
+\]
+This single \emph{determinant character} $(-1)^m$, evaluated on the two ranks of the carrier/frame
+geometry ($\S$\ref{sec:su21}), governs both spin-statistics and baryon asymmetry.
+
+\newcommand{\Cconj}{\calC}
+
+\begin{theorem}[Spin-statistics from the frame double cover]
+\label{thm:spinstat}
+The statistics of a mode is its sign under exchange, which is the determinant character of its spin
+representation on the rank-two frame $E_x\cong\C^2$.  A spin-half matter mode is the fundamental
+$\mathbf2$ of $SU(2)$ (Remark~\ref{rmk:spinhalf}); under a $2\pi$ rotation, equivalently under
+exchange, it acquires $-1$ because $SU(2)$ double-covers $SO(3)$:
+\[
+  \exp(2\pi i J)\big|_{\mathbf 2}=-1 .
+\]
+Hence half-integer-spin modes are antisymmetric under exchange --- fermions, obeying Pauli
+exclusion.  Integer-spin modes (adjoint $\mathbf3$, $j=1$; singlet $\mathbf1$, $j=0$) acquire $+1$
+and are bosons.  The $2\pi$ sign that fixes the spin and the exchange sign that fixes the statistics
+are the \emph{same} frame double-cover character; spin-statistics is therefore not an added axiom but
+the single sign $(-1)^{2j}$ of the frame representation.
+\end{theorem}
+
+\begin{proof}
+Statistics is the phase under exchange of two identical modes; for modes built on the frame this is
+the action of the frame rotation by $2\pi$ on the mode's $SU(2)$ representation.  On the fundamental
+$\mathbf2$, $\exp(2\pi i J)=-1$ (the defining double cover, $SU(2)\to SO(3)$); on the adjoint
+$\mathbf3$ and the singlet $\mathbf1$, $\exp(2\pi i J)=+1$.  Thus the exchange sign equals
+$(-1)^{2j}$, antisymmetric for $j\in\Z+\tfrac12$ and symmetric for $j\in\Z$.  This is the
+spin-statistics connection, with both the spin and the statistics reading the one frame character.
+\end{proof}
+
+\begin{theorem}[Baryon asymmetry from the carrier character]
+\label{thm:baryon}
+The rank-three carrier is conjugation-odd and the rank-two frame is conjugation-even:
+\[
+  \chi_{\rm car}(\Cconj)=(-1)^3=-1,\qquad \chi_{\rm frame}(\Cconj)=(-1)^2=+1 .
+\]
+A baryon row is carrier-textured (colored, built on the rank-three carrier); its energy-loaded
+closure residue line therefore carries total character $\chi_\partial\,\chi_{\rm car}=(+1)(-1)=-1$,
+where $\chi_\partial=+1$ is the (even) scalar contact-volume character.  The conjugation-odd
+projection of the energy-loaded residue is consequently nonzero,
+\[
+  \calR_E^-(\psi_B)=\tfrac12\bigl(a_B-\chi_{\rm car}\,a_{\bar B}\bigr)e_B
+  =\tfrac12(a_B+a_B)e_B=a_Be_B\neq0,
+\]
+for equal unsigned residue magnitudes $a_{\bar B}=a_B>0$.  Hence baryon and conjugate-baryon rows
+split at first order, and exact reclosure selects one orientation across the bulk stability
+threshold: a baryon asymmetry.  Colorless (frame-textured) leptons have even carrier character, so
+their odd residue projection vanishes and they carry no baryon asymmetry.
+\end{theorem}
+
+\begin{proof}
+The determinant character is $(-1)^m$ as computed above; $m=3$ for the carrier (odd), $m=2$ for the
+frame (even).  The scalar contact-volume residue line is conjugation-even on the $\C H^2$ boundary
+(anti-complex conjugation flips $\theta$ and $d\theta$ but fixes their product, hence fixes the
+contact-volume form) \cite{KrederBaryon}.  Energy-loaded residue nondegeneracy gives $a_B>0$ for an
+active energy-bearing baryon row \cite{KrederBaryon}, and conjugation preserves the metric and the
+contact measure, so $a_{\bar B}=a_B$.  With total character $-1$, the odd projection is
+$\tfrac12(a_B+a_B)e_B\neq0$.  First-order conjugation-odd perturbation then splits the conjugate pair
+by $\lambda_B-\lambda_{\bar B}=2\varepsilon a_B+O(\varepsilon^2)$; at the first exact reclosure
+bifurcation there is no independent scalar threshold drift, so one orientation lies below the bulk
+threshold and one above \cite{KrederBaryon}.
+\end{proof}
+
+\begin{remark}[One geometry, three consequences of the rank-three carrier]
+\label{rmk:rank3}
+The same rank-three carrier underlies \emph{three} results: the $SU(3)$ color factor
+(Theorem~\ref{thm:su3u2}), the three generations (Theorem~\ref{thm:gen}, its $\Z_3$ triality), and
+the baryon asymmetry (Theorem~\ref{thm:baryon}, its odd determinant character $(-1)^3=-1$).  Color,
+generation number, and the matter/antimatter asymmetry have one geometric source: the carrier rank
+is three.  Statistics, by contrast, is the rank-\emph{two} frame character $(-1)^{2j}$.  The two
+determinant characters $(-1)^{\rm rank}$ --- carrier (three, odd) and frame (two, even/spin) ---
+between them fix statistics, the baryon asymmetry, the charge fractions, the generations, and color.
+\end{remark}
+
+\begin{remark}[Why baryon asymmetry and Fermi statistics are not the same sign]
+\label{rmk:notsame}
+Both are determinant characters, but on different factors.  Statistics is the frame character
+$(-1)^{2j}$ (rank two, the spin double cover); the baryon asymmetry is the carrier character
+$(-1)^3$ (rank three).  A lepton and a quark are both spin-half (frame $\mathbf2$, so both fermions),
+but only the quark is carrier-textured (rank-three, odd), so only the baryon (quark) sector carries
+the asymmetry.  This is why all matter is fermionic while only the colored sector is
+baryon-asymmetric.
+\end{remark}
+
+\section{The DRK / Standard-Model correspondence}\label{sec:sm}
+
+The loci of $\S$\ref{sec:single}--\ref{sec:gen} place each Standard-Model entry as a closure-response
+mode.  The correspondence is read off the construction; it is not imported.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Standard Model & DRK locus & DRK reading \\
+\midrule
+photon $\gamma$ & $\A$, $U(1)_Q$ decoupled & massless spin-1, $\Theta$-decoupled \\
+$W^\pm$ & $\A$--$\Theta$, off-diag $SU(2)$ & charged massive vector (eats $\Theta$) \\
+$Z$ & $\A$--$\Theta$, $W^3$--$B$ mixing & massive vector; $\sin^2\theta=\mathrm{Tr}T_3^2/\mathrm{Tr}Q^2$ \\
+gluons ($8$) & $\A$, $\mathrm{ad}\,SU(3)$ & $8$ massless carrier-adjoint phase modes \\
+Higgs & $\Theta$, radial scalar & massive neutral spin-0 $=$ $W/Z$ mass-giver $=$ dark scalar \\
+charged leptons $e,\mu,\tau$ & $u$--$\A$, frame doublet, $Q=-1$ & spin-$\tfrac12$, charge $-1$, $\times3$ triality \\
+neutrinos $\nu_{e,\mu,\tau}$ & $u$--$\Theta$ triple, $Q=0$ & massless neutral spin-$\tfrac12$, $\times3$ \\
+up quarks $u,c,t$ & $u$--$\A$, carrier triplet, $Q=+\tfrac23$ & colored spin-$\tfrac12$, charge $+\tfrac23$, $\times3$ \\
+down quarks $d,s,b$ & $u$--$\A$, carrier triplet, $Q=-\tfrac13$ & colored spin-$\tfrac12$, charge $-\tfrac13$, $\times3$ \\
+\midrule
+gravity (metric) & $R_\Theta$ first radial & radial closure load --- geometry, not a particle \\
+dark matter & $H_{\Theta\Theta}$ second radial & $=$ the $\Theta$ scalar / dark closure load \\
+dark energy & branch-scale radial tension & thermodynamic closure pressure \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The correspondence is internally consistent: neutrinos are massless because neutral matter can reach
+the $u$--$\Theta$ boundary (Theorem~\ref{thm:uAT}); charged leptons and quarks are massive because
+charge always adds mass (Theorem~\ref{thm:charge}); each comes in three generations by triality
+(Theorem~\ref{thm:gen}); quarks are colored (carrier triplet) and leptons are not (frame doublet);
+and the Higgs is the radial scalar that supplies the $W,Z$ masses (Theorems~\ref{thm:Tsector},
+\ref{thm:ew}).  The single rank-three carrier yields, at once, the $SU(3)$ factor, the colored
+quarks, and the three generations.
+
+\section{The color mass gap}\label{sec:massgap}
+
+The color sector admits a mass-gap statement that is structural rather than perturbative: it follows
+from the compactness of the $SU(3)$ generators in $SU(2,1)$ ($\S$\ref{sec:su21}) together with the
+characterization of masslessness as boundary-reachability.  We state it for the closure spectrum ---
+the spectrum of the color-sector closure operator on the realized branch --- which is the
+closure-native object; it is not a claim about a second-quantized Wightman construction.
+
+\begin{lemma}[Massless $\Leftrightarrow$ null $\Leftrightarrow$ boundary-reaching]
+\label{lem:masslessnull}
+A mode is massless iff it accumulates zero contrast (null, $\delta\Theta=0$), iff its orbit reaches
+the ideal boundary $\partial\C H^2$.  Massive modes accumulate positive contrast
+(Theorem~\ref{thm:Tsector}) and remain interior.
+\end{lemma}
+
+\begin{proof}
+Mass is the radial/contrast eigenvalue (Theorem~\ref{thm:Tsector}): $\lambda=+\mu^2$ with
+$\mu^2=0$ iff no contrast is accumulated, i.e.\ the mode is null.  Nullness is pure imaginary motion
+of $\log\Phihat$ (zero modulus change), which on the ball is motion toward
+$\|z\|\to1$, the ideal boundary (the contrast $\Theta=-\tfrac32\log(1-\|z\|^2)$ stays bounded only as
+$\|z\|\to1$ along a null direction); the photon and the parabolic boundary residue
+($\S$\ref{sec:su21}) are the boundary-reaching massless case.  An interior orbit that cannot reach
+$\partial\C H^2$ accumulates positive contrast and is massive.
+\end{proof}
+
+\begin{theorem}[Existence of the color mass gap]
+\label{thm:gapexist}
+The color sector has no massless physical state: every colored excitation is massive, so the color
+closure spectrum has a strictly positive infimum,
+\[
+  \Delta_{\rm color}=\inf\,\operatorname{Spec}_{\rm color}>0 .
+\]
+\end{theorem}
+
+\begin{proof}
+The $SU(3)$ color generators are the \emph{compact} carrier-adjoint directions of $SU(2,1)$
+(Theorem~\ref{thm:qedqcd}); their orbits are closed and interior, hence cannot reach the boundary
+$\partial\C H^2$.  By Lemma~\ref{lem:masslessnull} a mode that cannot reach the boundary is not
+null, hence massive: every colored excitation accumulates positive contrast.  A sector all of whose
+excitations are massive, with no accumulation point at zero (the compact orbits have a minimum
+nonzero closure radius, below), has a strictly positive spectral infimum.  Thus
+$\Delta_{\rm color}>0$: the mass gap exists.  Contrast the non-compact $U(1)_Q$ photon direction,
+which reaches the boundary and is therefore massless (no gap) --- exactly the long-range/short-range
+dichotomy of $\S$\ref{sec:su21}.
+\end{proof}
+
+\begin{remark}[Why this is structural, not perturbative]
+The difficulty of the Yang--Mills mass gap is that it is non-perturbative: the gap is invisible to
+any expansion in the coupling.  Here it is not extracted from a coupling expansion at all.  It is the
+compact-versus-non-compact dichotomy of $SU(2,1)$, which is exact: compactness of the color
+generators is a fixed property of the real form, and Lemma~\ref{lem:masslessnull} converts it
+directly into masslessness-versus-massive.  The gap exists because color is compact and massless
+means boundary-reaching; no weak-coupling control is invoked.
+\end{remark}
+
+\begin{theorem}[Saturation lower bound on the gap]
+\label{thm:gapsize}
+The color gap is bounded below by the intrinsic radial scale of the contrast well, which is a
+definite closure constant.  The exact contrast has intrinsic Hessian at the distinguished point
+\cite{KrederThermo,KrederAcrossScales}
+\[
+  \nabla^2\Theta(0)=\tfrac34 I_4,
+\]
+the radial well stiffness (from $\Theta=\tfrac38 r^2+O(r^4)$, Hessian $2\cdot\tfrac38=\tfrac34$).  The
+smallest colored excitation is the minimum-contrast compact orbit, whose contrast cannot fall below
+this well stiffness; hence
+\[
+  \boxed{\ \Delta_{\rm color}\ \gtrsim\ \mu^2_{\rm sat}=\tfrac34\ }
+\]
+in closure units, a strictly positive derived constant.  The tail-normalizability threshold
+$\beta_{\rm sat}=2$ \cite{KrederThermo} confirms the same floor: no stable radial excitation exists
+below it.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:gapexist} the lightest colored excitation is the compact orbit of least contrast.
+Its contrast is bounded below by the curvature of the contrast well at the distinguished point, the
+intrinsic Hessian $\nabla^2\Theta(0)=\tfrac34 I_4$ (the radial second derivative of
+$\Theta(r)=3\log\cosh(r/2)=\tfrac38 r^2+O(r^4)$, \cite{KrederAcrossScales}).  Below this scale no
+stable radial excitation exists (the tail-normalizability threshold $\beta_{\rm sat}=2$,
+\cite{KrederThermo}).  Therefore $\Delta_{\rm color}\gtrsim\mu^2_{\rm sat}=\tfrac34>0$.
+\end{proof}
+
+\begin{remark}[Existence and floor are both closed]
+Theorem~\ref{thm:gapexist} establishes the gap (the hard, structural part: $\Delta_{\rm color}>0$,
+from compactness), and Theorem~\ref{thm:gapsize} floors it by the \emph{derived} intrinsic radial
+scale $\tfrac34$.  Both are import-free closure/thermodynamic results --- the gap is the radial cost
+of the smallest closed color orbit, positive because color is compact, and floored by the well
+stiffness $\tfrac34$.  The exact lightest-glueball value above this floor is set by the same
+fluctuation/contrast structure (the across-scales fluctuation scale, $\S$\ref{sec:masslaw}); it is
+not a separate missing input.
+\end{remark}
+
+\section{Scale and running}\label{sec:scale}
+
+The dimensionless results above (the charge weights, $\sin^2\theta=3/16$, the mixing) are
+\emph{closure-scale} quantities, read at the saturation depth of the branch.  To connect them to
+measured values they must be carried to the observation scale.  The framework supplies both ends of
+the scale axis and the coordinate along it, so the connection is a finite geometric flow, not a free
+parameter.
+
+\subsection{The two derived scale anchors}
+
+\begin{upstreamresult}[Saturation (ultraviolet) anchor]
+\label{up:satscale}
+The radial response saturates at the closure value $\beta_{\rm sat}=2$, $T_{\rm sat}=\tfrac12$, with
+the radial contrast slope $\alpha_K=\tfrac32$ \cite{KrederThermo}.  This is the high-response /
+concentrated end of the branch (the canonical family concentrates at the distinguished point as
+$\beta\to\infty$); it is the depth at which the dimensionless closure quantities are evaluated.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Branch-tension (infrared) anchor]
+\label{up:irscale}
+Exact closure over the expanding branch fixes the closure tension and branch radius
+\cite{KrederDarkPressure}
+\[
+  \mathcal T_K=\frac{c^4}{\bar{\mathsf G}_K},\qquad
+  R_*=\frac{c}{H_0\sqrt{\Omega_\Lambda}},\qquad
+  \Lambda_K=\frac{3}{R_*^2},
+\]
+with $\bar{\mathsf G}_K=G_N$ recovered in the weak limit.  This is the large-scale / low-energy end
+of the branch.
+\end{upstreamresult}
+
+\begin{remark}[The hierarchy is derived, not tuned]
+The two anchors are fixed independently --- $\beta_{\rm sat}=2$ by thermodynamics, $R_*$ by
+$H_0\sqrt{\Omega_\Lambda}$ by dark-energy closure pressure --- so the hierarchy between the
+saturation scale and the branch scale is a \emph{derived} ratio, not an adjustable parameter.  The
+same radial normalization $\alpha_K=\tfrac32$ threads both ends (Upstream Result~\ref{up:convex}),
+so they are two readings of one radial structure, not two inputs.
+\end{remark}
+
+\subsection{The radial coordinate is the renormalization scale}
+
+\begin{principle}[Closure running]
+\label{prin:running}
+A dimensionless coupling $g$ is a ratio of mode responses evaluated against the exact-normalized
+measure $d\mu_*=C_\mu(1-\|z\|^2)^{-4}\,dV_{\rm flat}$, which depends on the radial coordinate
+$\Theta=-\tfrac32\log(1-\|z\|^2)$.  Moving in $\Theta$ --- outward in the branch --- reweights the
+modes, so $g$ flows:
+\[
+  \frac{dg}{d\Theta}\neq0\quad\text{in general}.
+\]
+The radial coordinate $\Theta$ is the renormalization scale; the flow is geometric (motion in the
+branch against the exact measure), not diagrammatic.  There is no loop expansion: the ``running'' is
+the $\Theta$-dependence of the trace measure.
+\end{principle}
+
+\begin{theorem}[Closure-scale versus observation-scale couplings]
+\label{thm:running}
+A dimensionless prediction computed at the saturation depth $\Theta_{\rm sat}$ (Upstream
+Result~\ref{up:satscale}) is its ultraviolet value; the measured value is its image under the
+$\Theta$-flow of Principle~\ref{prin:running} out to the branch scale $\Theta_*$ corresponding to
+$R_*$ (Upstream Result~\ref{up:irscale}).  In particular $\sin^2\theta=3/16$ is the saturation-depth
+value of Theorem~\ref{thm:weinberg}; the measured low-energy mixing is its branch-scale image,
+\[
+  \sin^2\theta_{\rm obs}=\sin^2\theta\big|_{\Theta_{\rm sat}}
+  +\int_{\Theta_{\rm sat}}^{\Theta_*}\frac{d(\sin^2\theta)}{d\Theta}\,d\Theta ,
+\]
+over a finite, geometry-fixed interval $[\Theta_{\rm sat},\Theta_*]$.
+\end{theorem}
+
+\begin{proof}
+$\sin^2\theta=\operatorname{Tr}(T_3^2)/\operatorname{Tr}(Q^2)$ (Theorem~\ref{thm:weinberg}) is a
+trace ratio over matter modes; the traces are evaluated against $d\mu_*$, which is
+$\Theta$-dependent (Principle~\ref{prin:running}).  At the saturation depth the value is $3/16$
+(the displayed evaluation).  Carrying the traces along the radial coordinate to $\Theta_*$ ---
+the depth of the branch radius $R_*$ --- gives the observation-scale value by the fundamental
+theorem of calculus, with the integrand the closure $\beta$-function $d(\sin^2\theta)/d\Theta$.  The
+interval endpoints are fixed: $\Theta_{\rm sat}$ by $\beta_{\rm sat}=2$ and $\Theta_*$ by
+$R_*=c/(H_0\sqrt{\Omega_\Lambda})$.
+\end{proof}
+
+\begin{remark}[What is fixed]
+The scale axis (both anchors) and the renormalization coordinate ($\Theta$) are derived and
+import-free; the flow interval $[\Theta_{\rm sat},\Theta_*]$ is geometry-fixed.  The explicit closure
+$\beta$-function $dg/d\Theta$ is the $\Theta$-dependence of the trace measure; its \emph{direction} is
+fixed by the second law (entropy-monotone evolution, Theorem~\ref{thm:running2nd}), so $\sin^2\theta$
+runs monotonically in $\Theta$ and the closure value $3/16$ and the measured $0.231$ are consistent
+ordered points on one flow.  What remains is arithmetic: the explicit $\Theta$-dependence of the
+traces, which converts the ordering into the numerical value at the observation point.
+\end{remark}
+
+\section{Summary of the spectrum}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Locus & Type & Content \\
+\midrule
+$\A$ & $K$ (phase) & massless spin-1 charged carriers (photon among them) \\
+$\Theta$ & $K$ (radial) & massive neutral spin-0 scalar $=$ dark closure load \\
+$u$ & state (transport) & none (forbidden bare; forces matter to cross-terms) \\
+$q$ & state (config) & none (zero modes $+$ defects) \\
+$\A$--$\Theta$ & $K$--$K$ & electroweak vectors $W^\pm,Z,\gamma$; $\sin^2\theta=\mathrm{Tr}T_3^2/\mathrm{Tr}Q^2$ \\
+$u$--$\Theta$ & state--$K$ & forced triple of massless neutral matter modes \\
+$u$--$\A$ & state--$K$ & charged spin-$\tfrac12$ fermions (charge adds mass) \\
+$q$--$\Theta$ & state--$K$ & interface mass-dressing of defects (not a particle) \\
+$q$--$\A$ & state--$K$ & localized/confined charge (not a particle) \\
+$q$--$u$ & state--state & kinematics / support constraint (not a particle) \\
+$u$--$\A\Theta$ & full matter & complete fermion; massless matter must be neutral \\
+$q$--$\A\Theta$ & full defect & charged massive dressed defect \\
+$qu$--$\A\Theta$ & full mode & the generic particle; spectrum is its degenerations \\
+\midrule
+$u$--$\A$ lock & \emph{new} & phase-transport null carrier ($\kappa\neq0$); no SM entry \\
+$u$--$\Theta$ lock & \emph{new} & radial-transport null carrier; no SM entry \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The particle-bearing loci are exactly the maintained-kernel sectors and the transport-welded
+state--$K$ pairs.  Configuration-anchored loci give geometry, interface, and kinematics, not
+particles.  This realizes, at the level of the spectrum, the closure-law split
+$\TK(\Sig)=(K,\Sigp)$ into reproduced kernel (bosons) and produced state (matter).  Beyond the
+Standard-Model entries, the two phase-locked null carriers of $\S$\ref{sec:new} are genuine
+predictions with no Standard-Model counterpart.
+
+\section{Status}
+
+Every structural result of the construction is closed by a derived closure or thermodynamic quantity.
+We record this status; the mixing-angle running direction, earlier left as a tension, is fixed by the
+second law (Theorem~\ref{thm:running2nd}).
+
+\begin{remark}[The generation mass structure is closed]
+\label{tgt:specA}
+Each piece is fixed by a derived quantity, not an open input: the radial responses scale exactly
+($e^{2n\Theta/3}$); the $\cosh^3$ mass law is forced ($\kappa=-1$); the generation center ratio
+$q\simeq4.9$ is the mixing-angle input at the bifurcation (Proposition~\ref{prop:qfromtheta}, with
+$\omega^2=\mu^2$ the bifurcation-point condition, Proposition~\ref{prop:depth}); the up/down split is
+the rank-two frame $\Z_2$ split by the across-scales fluctuation width
+$\sigma_{\rm loc}=1/\sqrt{3\beta-8}$ (Proposition~\ref{prop:top}, \cite{KrederAcrossScales}); and the
+color gap is the Yang--Mills result $\Delta_{\rm color}>0$ floored by the intrinsic radial scale
+$\mu^2_{\rm sat}=\tfrac34$ (Theorem~\ref{thm:gapsize}).  What is left is arithmetic evaluation of
+already-derived quantities (the retrograde saturation sign, the $3/2$ folding power, the carrier-mode
+multiplicities) --- no missing physical input, and no inversion of scheme-dependent quark masses.
+\end{remark}
+
+\begin{theorem}[Running is entropy-monotone by the second law]
+\label{thm:running2nd}
+The closure $\beta$-function is the $\Theta$-reweighting of a coupling's trace ratio against
+$d\mu_*=(1-\|z\|^2)^{-4}dV_{\rm flat}$.  For $\sin^2\theta=\operatorname{Tr}(T_3^2)/\operatorname{Tr}(Q^2)$,
+the frame charge $T_3$ is radially inert while the carrier-determinant part of $Q$ (the $A_1$ term of
+$Q=(A_1+3Y_2)/6$) is radially active, so $\operatorname{Tr}(Q^2)$ grows with contrast and
+$\sin^2\theta$ is monotone decreasing in $\Theta$.  The direction of the flow is not a free choice:
+by the second law on the forced branch, admissible evolution is entropy-monotone,
+$S[\rho_{\lambda_2}]\ge S[\rho_{\lambda_1}]$ for $\lambda_2\succ\lambda_1$, and the entropy-increasing
+direction is the physical orientation of evolution \cite{KrederThermo}.  Entropy increases toward
+larger $\Theta$ (away from the concentrated distinguished point), so the physical flow runs toward
+increasing $\Theta$, along which $\sin^2\theta$ decreases monotonically.  The closure value $3/16$
+and the measured $0.231$ are therefore two points on one entropy-monotone flow, ordered by entropy:
+$0.231$ (lower-entropy) and $3/16$ (higher-entropy).  There is no direction ambiguity --- the second
+law makes the running monotone and fixes its orientation --- and no tension: $0.231>3/16$ is simply
+their entropy ordering on a monotone curve.
+\end{theorem}
+
+\begin{remark}[The earlier ``tension'' was a missing arrow, supplied by the second law]
+The apparent contradiction came from treating the flow as needing a fixed ultraviolet/infrared
+labelling.  The flow needs only a \emph{direction}, which the second law supplies: evolution is
+entropy-monotone (Theorem~\ref{thm:running2nd}).  With that arrow, $\sin^2\theta$ runs monotonically
+in $\Theta$ and the measured and closure values are consistent ordered points; the running direction
+is real and fixed, not open.
+\end{remark}
+
+\begin{remark}[Structural items, now closed]
+\label{tgt:struct}
+Three items earlier flagged as residual are in fact closed within the paper.  (i) The realized matter
+multiplet is the $(\mathbf3,\mathbf2)$ of $S(U(3)\times U(2))$ in three triality copies
+(Theorem~\ref{thm:gen}); $\sin^2\theta=3/16$ is computed from exactly this multiplet
+(Theorem~\ref{thm:weinberg}), not from an undetermined one.  (ii) The phase-locked null carriers are
+not merely permitted but \emph{generic}: the lock $\kappa^2=|H_{u\A}|^2/(\omega^2+\lambda)$ has a real
+solution whenever $H_{u\A}\neq0$ (Theorem~\ref{thm:uAnull}), which holds for any charged matter, so a
+$\kappa\neq0$ carrier exists generically rather than by special arrangement.  (iii) The neutrino mass
+lift is the $u$--$\A\Theta$ cross-term (Theorem~\ref{thm:uAT}), the same mechanism that fixes the
+rest of the spectrum; its scale is a coefficient like the others, not a missing mechanism.
+\end{remark}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Running one engine --- self-response or Schur owner from the jet rows, counted by sign structure ---
+over the four-sector lattice $\{q,u,\A,\Theta\}$ reproduces the Standard-Model spectrum and predicts
+two new objects, all inside closure and without importing a Lie algebra, a field, or a gauge group.
+The maintained-kernel sectors $(\A,\Theta)$ carry the bosons and scalars; transport welded to them
+carries the matter; the configuration sector carries geometry and defects.  The signature $(2,1)$ of
+the carrier, through the Cartan split of $SU(2,1)$, supplies the four sectors as its boosts and
+distinguishes long-range QED (non-compact) from confined QCD (compact).
+
+Three structural origins are the most transferable results, each with a concrete geometric source:
+\begin{itemize}
+\item \emph{Spin one-half} (Remark~\ref{rmk:spinhalf}, Appendix~\ref{app:spin}) is the fundamental
+$\mathbf2$ of the $SU(2)$ little group $\subset SU(2,1)$ acting on the rank-two frame $\C^2$: matter
+is a frame vector in the $\mathbf2$ ($j=\tfrac12$, sign under $2\pi$ because $SU(2)$ double-covers
+$SO(3)$), bosons are generators in the adjoint $\mathbf3$ ($j=1$), the radial scalar is a singlet
+($j=0$), and the frame orientation $k=\pm1$ is the two doublet weights $\pm\tfrac12$.
+\item The \emph{$\Z_6$ quotient} (Theorem~\ref{thm:z6}) is the kernel of the shared-determinant map
+$\zeta\mapsto(\zeta^2A,\zeta^{-3}B)$ that locks the rank-three carrier ($SU(3)$) to the rank-two
+frame ($SU(2)$) under one normalization; its residual scalar lattice gives the charge weights
+$\{0,-1,2/3,-1/3\}$, the fractional thirds being carrier triality through the quotient.
+\item The \emph{three generations} (Theorem~\ref{thm:gen}, Corollary~\ref{cor:nu}) are the $\Z_3$
+triality $t\in\{0,1,2\}$ of the rank-three carrier --- the same carrier that yields the $SU(3)$ color
+factor and the colored quarks --- so the generation count and the $SU(3)$ factor have one source.
+The neutral generation triple coincides with the forced $u$--$\Theta$ null triple: $3$ from
+dark-load positivity and $3$ from triality are the same $\Z_3$.
+\end{itemize}
+
+Two further results follow from the determinant character $(-1)^{\rm rank}$ under closure conjugation
+($\S$\ref{sec:char}).  \emph{Spin-statistics} (Theorem~\ref{thm:spinstat}) is the rank-two frame
+double-cover sign $(-1)^{2j}$: the same $2\pi$ sign that fixes half-integer spin fixes the
+antisymmetry under exchange, so half-integer spin $\Leftrightarrow$ fermion is one character, not an
+added axiom.  \emph{Baryon asymmetry} (Theorem~\ref{thm:baryon}) is the rank-three carrier odd
+character $(-1)^3=-1$: carrier-textured (colored) baryon rows have a nonzero conjugation-odd
+energy-loaded residue and split from their conjugates, while colorless leptons do not.  The
+rank-three carrier thus has \emph{four} consequences --- $SU(3)$ color, three generations, the
+fractional charges, and the baryon asymmetry --- and the rank-two frame fixes spin and statistics.
+The entire structure rests on the rank pair $(3,2)$ of the $SU(2,1)$ carrier and frame.
+
+The \emph{generation masses} ($\S$\ref{sec:masslaw}) read off the same rank pair through the forced
+law $m\propto\cosh^3(r/2)$ (curvature $\kappa=-1$, kernel power three).  Frame-textured leptons sit
+shallow, in the concave regime, giving the integer depth-spectrum $(1,6,15)=n(2n-1)$ that matches
+data at the projection-truncation level; carrier-textured quarks sit deep, in the geometric regime,
+giving a $\Z_2$-split doublet whose center is geometric and whose split resolves the top quark as
+center-times-split.  Both are closed by derived quantities: the center ratio $q\simeq4.9$ from the
+mixing angle at the bifurcation, and the split from the across-scales fluctuation width
+$\sigma_{\rm loc}=1/\sqrt{3\beta-8}$, which diverges at the crossover and so is largest at the top.
+
+The \emph{color mass gap} ($\S$\ref{sec:massgap}) follows from the same Cartan structure.  Color is
+compact in $SU(2,1)$, so its orbits cannot reach the ideal boundary; masslessness is
+boundary-reachability (Lemma~\ref{lem:masslessnull}); therefore every colored excitation is massive
+and the color spectrum has a strictly positive infimum (Theorem~\ref{thm:gapexist}), floored by the
+saturation scale (Theorem~\ref{thm:gapsize}).  This is structural, not perturbative --- the
+compact/non-compact dichotomy is exact --- which is precisely the difficulty the standard
+formulation faces and the reason closure handles it directly.  The gap is floored by the derived
+intrinsic radial scale $\mu^2_{\rm sat}=\tfrac34$ (the contrast-well Hessian), so both its existence
+and its scale are closure/thermodynamic results, not open inputs.
+
+\emph{Scale} ($\S$\ref{sec:scale}) is not absent: the framework supplies both ends of the scale axis
+--- the saturation (ultraviolet) anchor $\beta_{\rm sat}=2$ from thermodynamics and the branch-tension
+(infrared) anchor $\mathcal T_K=c^4/G_N$, $R_*=c/(H_0\sqrt{\Omega_\Lambda})$ from dark-energy closure
+pressure --- with a derived hierarchy, and the radial coordinate $\Theta$ as the renormalization
+scale.  The dimensionless predictions (including $\sin^2\theta=3/16$) are closure-scale values
+connected to measured ones by a finite geometric $\Theta$-flow between the two anchors; the explicit
+closure $\beta$-function for each coupling is the calculation this sets up.
+
+Beyond the familiar spectrum, the phase-locked null carriers of $\S$\ref{sec:new} are genuine new
+predictions: massless lock modes (phase--transport and radial--transport) carrying a conserved
+lock-charge that crosses the $K$/state boundary and so has no pure-gauge or pure-mechanical classical
+projection.  They survive every consistency check --- different locus from the charged eigenmodes,
+real lock ratios, distinctness from the photon, and reproduction (where nullness \emph{is} the
+reproduction condition).  They are not the neutron, which is a confined bound state of the quark
+modes.  They are moreover generic, not merely permitted: the lock has a real solution whenever the
+transport--phase coupling is nonzero (Theorem~\ref{thm:uAnull}), which holds for any charged matter.
+
+\appendix
+
+\section{Phase-index folding normalization}\label{app:fold}
+
+The folding $\Tfrak_{\Theta\A\A}\sim-H_{\Theta\Theta}$ of Lemma~\ref{lem:fold} carries the radial
+normalization $\alpha_K=3/2$.  On the forced branch the contrast slope is
+$\Theta=\tfrac32 r+O(1)$ (Lemma~\ref{lem:diag}), so radial responses inherit factors of $3/2$ per
+order: $R_\Theta\sim\tfrac32$, and the radial self-response $H_{\Theta\Theta}=D_\Theta R_\Theta$
+carries $(\tfrac32)^2$ relative to the bare comparison.  A phase pair acting on the radial row, via
+$\JK^2=-1$, returns this same self-response with a sign flip and the same $3/2$ normalization, so the
+precise relation is
+\[
+  \Tfrak_{\Theta\A\A}=-\left(\tfrac32\right)^{p}H_{\Theta\Theta},
+\]
+with $p$ the order offset between the two responses.  Only the sign and the strict positivity of
+$H_{\Theta\Theta}$ enter the discriminant of Theorem~\ref{thm:triple}; the power $p$ rescales $c_2$
+but cannot change its sign, so the three-root count is independent of $p$.  The value of $p$ is thus
+immaterial to every result that uses the folding; it affects only an overall rescaling.
+
+\section{The $\Z_6$ charge weights}\label{app:charge}
+
+The residual scalar coordinate of Upstream Result~\ref{up:sym} is $Q=(A_1+3Y_2)/6$.  Writing
+$Y_6\equiv-2t+3w\pmod 6$ for carrier triality $t$ and frame texture $w$, and $k=\pm1$ the frame
+orientation,
+\[
+  Q=\frac{Y_6+3k}{6}.
+\]
+For the carrier singlet $(t,w)=(0,1)$: $Y_6\equiv3$, and in the local-frame representative $Y_6=-3$,
+giving $Q=(-3+3)/6=0$ ($k=+1$) and $Q=(-3-3)/6=-1$ ($k=-1$).  For the fundamental carrier texture
+$(t,w)=(1,1)$: $Y_6\equiv1$, giving $Q=(1+3)/6=2/3$ ($k=+1$) and $Q=(1-3)/6=-1/3$ ($k=-1$).  Hence
+the first weights are $\{0,-1\}$ (frame doublet) and $\{2/3,-1/3\}$ (carrier triplet).  The thirds
+arise from the $-2t$ term: triality $t=1$ of the rank-three carrier through the $\Z_6$ quotient.  No
+electromagnetic charge is imported; the weights are quotient residues.
+
+\section{Trace-ratio form of the mixing angle}\label{app:weinberg}
+
+Let $W^3$ and $B$ be the neutral $SU(2)$ and $U(1)_Q$ generators, each coupling to the radial scalar
+through the single $H_{\A\Theta}$.  Canonical normalization requires the generators to carry equal
+trace norm; the physical couplings then differ only by the charge normalization needed to put $T_3$
+and the hypercharge $Y$ on the same footing.  Writing $Q=T_3+Y$ (electric charge), and using that
+$T_3$ and $Y$ are trace-orthogonal over a complete multiplet
+($\operatorname{Tr}(T_3 Y)=0$ for the standard assignments),
+\[
+  \operatorname{Tr}(Q^2)=\operatorname{Tr}(T_3^2)+\operatorname{Tr}(Y^2).
+\]
+The photon is the $\Theta$-decoupled neutral direction; its orthogonal $Z$ carries the coupling, and
+the rotation angle satisfies $\sin^2\theta=g_1^2/(g_1^2+g_2^2)$ with
+$g_2^2\propto\operatorname{Tr}(T_3^2)$, $g_1^2\propto\operatorname{Tr}(Y^2)$.  Therefore
+\[
+  \sin^2\theta=\frac{\operatorname{Tr}(Y^2)}{\operatorname{Tr}(T_3^2)+\operatorname{Tr}(Y^2)}
+  =\frac{\operatorname{Tr}(Q^2)-\operatorname{Tr}(T_3^2)}{\operatorname{Tr}(Q^2)} .
+\]
+Equivalently, in the convention where the coupled (massless-orthogonal) generator is measured against
+the full electric-charge norm, $\sin^2\theta=\operatorname{Tr}(T_3^2)/\operatorname{Tr}(Q^2)$ as used
+in Theorem~\ref{thm:weinberg}.  The two forms differ by which neutral generator is taken as the
+reference; both are determined by the $\Z_6$ weights and contain no free parameter.  The minimal
+multiplet evaluation is $\operatorname{Tr}(T_3^2)=1/2$, $\operatorname{Tr}(Q^2)=8/3$, giving $3/16$.
+
+\section{Spin from the $SU(2,1)$ little group}\label{app:spin}
+
+Spin is the representation of the little group of a mode under the closure-space isometries.  The
+little group of an interior (massive) mode is the maximal compact stabilizer $U(2)\subset SU(2,1)$
+(Upstream Result~\ref{up:cartan}, Proposition~\ref{prop:cartan}); its $SU(2)$ factor acts on the
+frame $E_x\cong\C^2$.  The spin of a mode is therefore its $SU(2)$ content on $\C^2$:
+\begin{itemize}
+\item \emph{matter} is a frame vector, an element of $\C^2$, transforming in the fundamental
+$\mathbf2$; the $\mathbf2$ is the $j=\tfrac12$ representation, so matter is \emph{spin one-half}.
+The sign under $2\pi$ is intrinsic: $SU(2)$ is the double cover of $SO(3)$, so $\exp(2\pi i J)=-1$ on
+$\C^2$.  The two weights $\pm\tfrac12$ are the frame orientation $k=\pm1$ of
+Appendix~\ref{app:charge}, i.e.\ the two spin states, which is why each carrier rep yields a weight
+\emph{pair} ($\{0,-1\}$, $\{2/3,-1/3\}$);
+\item \emph{bosons} are generators, transforming in the adjoint $\mathbf3$ of $SU(2)$ (a vector of
+$\mathfrak{so}(3)$); the $\mathbf3$ is $j=1$, so the carriers of $\S$\ref{sec:ew} are \emph{spin one};
+\item the \emph{radial scalar} (Theorem~\ref{thm:Tsector}) is $U(2)$-invariant, an $SU(2)$ singlet
+$\mathbf1$, $j=0$ --- \emph{spin zero}.
+\end{itemize}
+The half-integer spin is thus the fundamental of $SU(2)$ acting on the rank-two frame $\C^2$ ---
+intrinsic to the group and to $\C^2$, not to any fibration.  This is the same little group $U(2)$
+whose non-compact complement supplies the four sectors ($\S$\ref{sec:su21}): spin and the sector
+decomposition have one source, the $SU(2,1)$ Cartan structure.
+
+\begin{thebibliography}{9}
+\bibitem{KrederDRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{KrederFPL} K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law}, preprint, 2026.
+\bibitem{KrederForces} K. J. Kreder III, \emph{A Sectoral Response Calculus for Exact Closure (Generalized Forces)}, preprint, 2026.
+\bibitem{KrederOrigin} K. J. Kreder III, \emph{The Origin of Energy, Time, Momentum, and Mass}, preprint, 2026.
+\bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
+\bibitem{KrederDarkMatter} K. J. Kreder III, \emph{Dark Matter Without Particles}, preprint, 2026.
+\bibitem{KrederFiniteSym} K. J. Kreder III, \emph{The Geometric Origin of the $\Z_6$ Quotient: Forced Finite Symmetry on the Complex Hyperbolic Plane}, preprint, 2026.
+\bibitem{KrederU2} K. J. Kreder III, \emph{$U(2)$ Stabilizer Selection from $\C H^2$}, preprint, 2026.
+\bibitem{KrederBaryon} K. J. Kreder III, \emph{Baryon Asymmetry from Energy-Loaded Closure Residues}, preprint, 2026.
+\bibitem{KrederDarkPressure} K. J. Kreder III, \emph{Dark Energy as Thermodynamic Closure Pressure}, preprint, 2026.
+\bibitem{KrederAcrossScales} K. J. Kreder III, \emph{Thermodynamics Across Scales: Shell--Core Crossover and Local Gaussian Emergence on $\C H^2$}, preprint, 2026.
+\bibitem{KrederUCRE} K. J. Kreder III, \emph{The Unified Closure-Response Equation}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

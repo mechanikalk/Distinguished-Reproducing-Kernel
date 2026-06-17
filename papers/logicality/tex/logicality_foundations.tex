@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\sloppy
+
+\title{Logicality Foundations\\
+\large The Boundary Between Formal Syntax and Logical Authority}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LambdaClosed}{\Lambda'}
+\newcommand{\Dom}{\operatorname{Dom}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Logic must produce logic to be logical.  This manuscript introduces the
+principle of logicality: a system possesses logical authority only when its
+admissible domain and deductive rules are simultaneously co-determined by the
+same primitive closure datum and closure reproduces admissibility under its
+own rules.  The central object is the exact pair-valued Logical Closure Datum
+\[
+  T_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda\subsetneq\LambdaClosed,
+\]
+where \(B\) is the simultaneously co-determined reproduced basis and
+\(\LambdaClosed\) is the produced logical state.  We prove the Logical
+Co-Determination and No Metalogical Promotion theorems, showing that systems
+beginning with independently stipulated domains and rules cannot internally
+derive their own logical authority.  We then separate two independent modes
+of logicality failure: admissibility failure, where a syntactic candidate
+never enters the logical domain, and reproduction failure, where an admitted
+candidate fails to close to an admissible state over the reproduced basis.
+The resulting G\"odel Logicality Failure Theorem separates formal
+incompleteness from logical authority and mathematics.  Ultimately, this
+principle establishes a strict boundary for formal and mathematical inquiry:
+mathematics is closure under the Logical Closure Datum; anything outside that
+datum is metamathematics, where logical authority is not guaranteed by
+closure.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} logicality; logical authority; Logical Closure
+Datum; admissibility; reproduction; reproductive co-determination;
+metalogical failure; G\"odel incompleteness; formal syntax; foundations of
+mathematics; proof theory.
+
+\section{Introduction}
+
+There has never been a non-circular definition of logic in human history.
+Every attempted definition must already invoke the logical force it aims to
+define.  What has been called logic has therefore been a circular
+construction split into two stipulations: a domain of objects and rules for
+manipulating those objects \cite{Kleene1952,Enderton2001}.
+The domain is supposed to tell the rules where they apply; the rules are
+supposed to tell the domain what counts as valid transformation.  Each side is
+therefore used to authorize the other.  This is the hidden tautology.  By
+stipulating the domain and rules independently, the tautology is not removed;
+it is concealed inside the presupposition that the two are compatible.
+Derivations inside the resulting formal environment then appear to certify
+logic, when in fact they only unfold the circular assumption with which the
+environment began.
+
+The point is elementary before it is technical.  Consider a classification
+rule that takes an input and returns either ``fruit'' or ``vegetable,'' while
+the allowed input domain is independently stipulated as any typed string.  The
+string ``apple'' may be classified successfully, but the input ``9'' has no
+evaluative meaning for the rule.  This is not a mystery about the number
+\(9\); it is an admissibility failure.  A subtler failure occurs when the
+input is ``tomato.''  Botanically it is a fruit, culinarily it is a vegetable.
+If the system is forced to classify it under a single binary rule, the
+resulting conflict is not an undecidable fact about tomatoes.  It is a failure
+of co-determination: the domain of inputs and the rule of evaluation were not
+generated as one reproductive basis.  The example is not about fruit.  It
+exposes the general failure of independently stipulated domains and rules:
+one cannot know \emph{a priori} that the domain and rule will remain compatible on
+all future composite cases.  Compatibility is not predicted by stipulation.
+A domain or rule retains logical authority only insofar as each developed
+extension continues to pass admissibility and reproduction under the same
+closure datum.
+
+The paper develops this compatibility requirement as reproductive
+co-determination.  The closure datum below is therefore not introduced as a
+preassigned function on a preassigned domain.  It is introduced as the test by
+which a candidate earns logical authority.
+
+The proposed replacement is close enough to circularity that the distinction
+must be explicit.  Circularity assumes the desired authority in the premise.
+Reproduction requires a closure event that preserves the basis while
+producing a further admissible state:
+\[
+  T_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda\subsetneq\LambdaClosed.
+\]
+The strict inclusions prevent the datum from collapsing into the empty
+assertion \(B=B\).  Logicality is therefore not static self-endorsement.  It
+is a recursive production requirement: logic must produce logic to be
+logical.
+
+\section{Background: Reproductive Co-Determination}
+
+In this respect the move has kinship with inferentialism,
+proof-theoretic semantics, and the internal logic of a category: rules are
+not treated as detached syntax laid over a prior domain, but as part of the
+structure by which admissible objects acquire object-level force
+\cite{Gentzen1935,Prawitz1965,Dummett1991,Brandom1994,LambekScott1986}.
+
+The closure claim is therefore not that an independently chosen formal arena
+happens to carry a useful consequence relation.  That would import the arena
+first.  The claim is that the reproduced logical basis \(B\), the candidate
+logical state \(\Lambda\), and the closure transform \(T_B\) are
+co-determined.  The transform is existentially constrained, not prescribed.
+In particular, \(T_B\) is not a specified background function and the
+assignment \(B\mapsto T_B\) is not a prior rule.  They are part of what a
+logical solution must realize.  A candidate closes only if it admits a
+transform co-realized with \(B\) that sends an admitted state to an
+admissible produced state while reproducing \(B\) exactly.  There are no prior
+prescriptions on the domain or on the function beyond this closure
+achievement.  A candidate that requires a separately chosen domain, truth
+predicate, semantic model, coding scheme, or consequence relation has not
+closed as object-level logic.
+
+This is the premise that must be understood before the equation is read.
+Logicality closure is not \(T=\operatorname{Cn}(T)\), which closes a theory
+under a preassigned consequence relation.  It is not a domain with rules
+imposed on top.  It is a reproductive closure test: only states that admit a
+basis-co-realized closure transform are admitted, and only transforms that
+reproduce the same basis into further admissible states count as logical
+closure.  Whether a solution exists, and whether it is unique, is downstream
+of this premise; the premise itself replaces external domain/rule matching
+by reproductive co-determination.
+
+Equivalently, the equation below should be read as a simultaneous solution
+condition rather than as a function already living in a background universe.
+In the ordinary order one writes
+\[
+  \hbox{domain first, rule second, compatibility checked afterward.}
+\]
+In reproductive closure the order is reversed:
+\[
+  B\rightsquigarrow T_B,
+  \qquad
+  \Lambda\hbox{ is admitted only when }
+  T_B(\Lambda)=(B,\LambdaClosed)
+  \hbox{ with } B\subsetneq\Lambda\subsetneq\LambdaClosed.
+\]
+Here \(B\rightsquigarrow T_B\) is not a temporal generation of a rule from a
+prior basis.  It marks a concurrent structural necessity inside the closure
+event.  The transform is therefore not a freely chosen map.  It is the
+closure rule a candidate must co-realize in order to count as admitted at
+all.  A solution determines both the admissible domain and the realized
+transform.  This is the fixed-point content of the datum: \(B\), \(T_B\), and
+the produced state are realized together, \(T_B\) preserves \(B\), and the
+produced state is admitted over the same basis with
+\(B\subsetneq\Lambda\subsetneq\LambdaClosed\) \cite{Lawvere1969}.  Thus the datum is solved
+simultaneously, not sequentially; there is no first step in which a prior
+domain is chosen and a later step in which a rule is checked against it.
+
+\section{Logicality}
+
+\begin{definition}[Logical Closure Datum]
+The primitive logical closure datum is the pair-valued closure form
+\begin{equation}
+\tag{LCD}
+\label{eq:logical-closure-datum}
+  T_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda\subsetneq\LambdaClosed.
+\end{equation}
+Here \(\Lambda\) is the whole candidate logical state, \(B\) is the
+co-determined reproduced basis, \(T_B\) is the closure
+transform over that basis, and \(\LambdaClosed\) is the produced logical
+state.  Both \(B\) and \(\LambdaClosed\) may be structured collections: \(B\)
+may contain the reproduced rule-basis, while \(\LambdaClosed\) may be the
+produced set of admitted states.  Thus the notation is pair-valued at the
+closure level without making closure a single-output pointwise rule.  There
+is no pointwise admission relation hidden underneath the
+datum.  The candidate logical state \(\Lambda\) is tested as a whole,
+and closure must produce a state strictly beyond the candidate while
+reproducing the same basis.
+\end{definition}
+
+\begin{remark}[Why pair-valued closure is required]
+Ordinary consequence notation records only production: from premises, derive
+an output.  The pair-valued Logical Closure Datum records the missing
+condition: the basis that gives the production logical authority must itself
+be reproduced.  Thus \(T_B(\Lambda)=(B,\LambdaClosed)\) is not an added
+decoration on deduction.  It is the minimal form in which a deductive step
+must show that it preserves the basis under which the step has logical value.
+\end{remark}
+
+\begin{remark}[Presentation notation is not logical authority]
+The displayed signs in \((\mathrm{LCD})\) are external presentation
+notation.  They are not granted independent logical authority.  Closure
+application, ordered-pair formation, equality, strict inclusion, and domain
+membership acquire logical force only insofar as they are effective
+propositions of the same datum.  They become realized only through a
+sufficiently expressive solution of which those propositions are themselves
+members.  Otherwise the statement of logicality would import the very
+metalogical structure it forbids.
+\end{remark}
+
+\begin{definition}[Admissibility over \(B\)]
+A candidate logical state \(\Lambda\) is admissible over the reproduced basis
+\(B\), written \(\operatorname{Adm}_B(\Lambda)\), when
+\[
+  \operatorname{Adm}_B(\Lambda)
+  \quad\Longleftrightarrow\quad
+  \Lambda\in\Dom(T_B)
+  \quad\hbox{and}\quad
+  B\subsetneq\Lambda .
+\]
+Admissibility is the input condition for logical authority over \(B\): the
+candidate is a closure-produced state for \(T_B\), and it properly carries
+the reproduced basis.  Thus \(\Dom(T_B)\) is not an independently stipulated
+domain of well-formed strings.  It records closure-produced status:
+\(\Lambda\in\Dom(T_B)\) means that \(\Lambda\) has been produced by \(T_B\)
+and is available as an input for a further closure event.
+\end{definition}
+
+\begin{remark}[Admissibility is simultaneous]
+Admissibility is not a circular sequential definition in which a previously
+given function first determines a previously given domain.  A solution of the
+Logical Closure Datum simultaneously realizes \(B\), \(T_B\),
+\(\Dom(T_B)\), \(\Lambda\), and \(\LambdaClosed\).  Thus
+\(\Lambda\in\Dom(T_B)\) is part of the solved closure datum, not an
+external membership test imposed before closure.
+\end{remark}
+
+\begin{definition}[Reproduction over \(B\)]
+A closure event is reproductive over \(B\), written
+\(\operatorname{Rep}_B(T_B;\Lambda)\), when the candidate is admissible and
+the closure output reproduces \(B\) while producing an admissible state over
+the same basis:
+\[
+  \operatorname{Rep}_B(T_B;\Lambda)
+  \quad\Longleftrightarrow\quad
+  \operatorname{Adm}_B(\Lambda)
+  \quad\hbox{and}\quad
+  T_B(\Lambda)=(B,\LambdaClosed)
+  \quad\hbox{with}\quad
+  B\subsetneq\Lambda\subsetneq\LambdaClosed
+  \quad\hbox{and}\quad
+  \operatorname{Adm}_B(\LambdaClosed).
+\]
+Reproduction is the closure condition for logical authority: the output must
+preserve the basis as \(B\), strictly extend the candidate state, and remain
+admissible over \(B\).  A transform reproduces over \(B\) only insofar as its
+asserted closure events satisfy
+\(\operatorname{Rep}_B(T_B;\Lambda)\).
+\end{definition}
+
+\begin{theorem}[Logicality]
+A closure system functions as logic over \(B\) only when admissibility and
+reproduction hold over \(B\).  Equivalently, logic must produce logic to be
+logical.
+\end{theorem}
+
+\begin{proof}
+If admissibility fails, the system is applying logical authority to a
+candidate that has not been admitted over the reproduced basis.  If
+reproduction fails, an admissible input has not closed to an admissible
+produced state over the same reproduced basis.  In the first case the input
+is not yet logical; in the second case the output is not logic produced from
+logic.  A system missing either condition does not function as logic over
+\(B\).
+\end{proof}
+
+\section{Co-Determination and Metalogical Failure}
+
+\begin{theorem}[Logical Co-Determination]
+A purported logic has logical authority only when its admissible domain and
+its closure rules are co-determined by the same primitive closure datum.  If
+the domain is specified independently of the rules, or the rules are specified
+independently of the domain, then the system has not established logicality.
+Its derivations are metalogical productions inside a stipulated formal
+environment, not logic.
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal S=(D,R)\) be a sequential formal presentation, where \(D\)
+is a stipulated candidate domain and \(R\subseteq D\times D\) is a stipulated
+rule relation.  A pair \((\Lambda,\LambdaClosed)\in R\) means that the rules
+assert \(\LambdaClosed\) as a produced state from \(\Lambda\).  Here \(D\)
+is a domain of whole states rather than isolated atoms; \(B\) may contain a
+rule-basis, and \(\LambdaClosed\) may be a produced state-set.  The notation
+therefore allows multivalued production at the state level.  Such a
+presentation has logical authority over a reproduced basis \(B\) only if it
+admits a closure witness \(T_B\) satisfying
+\[
+\begin{aligned}
+  \operatorname{Log}_B(D,R)
+  \quad\Longleftrightarrow\quad
+  \exists T_B\ \Bigl[&
+    \forall \Lambda\in D,\ \operatorname{Adm}_B(\Lambda)\\
+    &\text{and}\quad
+    \forall(\Lambda,\LambdaClosed)\in R,\\
+    &\qquad
+      T_B(\Lambda)=(B,\LambdaClosed)
+      \text{ with } B\subsetneq\Lambda\subsetneq\LambdaClosed
+      \text{ and }
+      \operatorname{Adm}_B(\LambdaClosed)
+  \Bigr].
+\end{aligned}
+\]
+Thus a stipulated pair \((D,R)\) is not logical merely because \(D\) is a
+domain and \(R\) is a rule relation.  It is logical only when a closure
+witness ties the domain and rules to the same reproduced basis.
+
+Logical authority requires two facts at once: the candidate state must be
+admitted over the reproduced basis, and closure must reproduce admission over
+that same basis.  Admissibility is not a free domain stipulation; it follows
+from the primitive closure datum.  Reproduction is not a free rule
+stipulation; it is the requirement that closure carry admissible states to
+admissible produced states while reproducing \(B\).  Therefore the domain
+and rules cannot be licensed independently.  They are
+co-determined by the same closure datum.  If either side is fixed without the
+other, the construction may be formal, but it has not reached logicality.
+\end{proof}
+
+Let \(R^*\) denote finite derivability using the stipulated rules \(R\), and
+let
+\[
+  \operatorname{Cl}_R(D)
+  :=
+  \{\LambdaClosed:\exists \Lambda\in D\hbox{ with }(\Lambda,\LambdaClosed)\in R^*\}
+\]
+be the syntactic closure generated by a sequential presentation.  This is
+formal closure, not logical closure.  Logical closure requires the further
+witness \(T_B\) and the admissibility/reproduction conditions above.
+
+\begin{theorem}[No Metalogical Promotion]
+If a system begins with a domain and rule structure that are not
+co-determined by a primitive logical closure datum, then no derivation
+internal to that system can establish its own logical authority.  Any attempted
+proof of logicality from within the system already presupposes the
+admissibility and reproduction it is trying to prove.  Therefore a
+metalogical system cannot transition into a logical system by derivation
+alone.
+\end{theorem}
+
+\begin{proof}
+An internal derivation uses the rules of the system.  But in a metalogical
+start, those rules have not yet been proved reproductive over a co-determined
+admitted domain.  In notation, an internal derivation can at most establish
+membership in the formal closure
+\[
+  \LambdaClosed\in\operatorname{Cl}_R(D).
+\]
+Logicality requires more:
+\[
+  \operatorname{Log}_B(D,R)
+  \Longrightarrow
+  \operatorname{Cl}_R(D)\subseteq\Dom(T_B)
+  \quad\hbox{and}\quad
+  (\Lambda,\LambdaClosed)\in R^*
+  \Longrightarrow
+  \operatorname{Rep}_B(T_B;\Lambda).
+\]
+These implications are not consequences of \(R^*\) alone.  If an internal
+argument assumes \(\operatorname{Cl}_R(D)\subseteq\Dom(T_B)\), it assumes
+admission.  If it assumes \(R^*\)-steps are reproductive closure events, it
+assumes reproduction.  In either case the attempted promotion is circular.
+Logical authority must be present in the primitive closure datum; it cannot
+be manufactured afterward by the same unlicensed rules.
+\end{proof}
+
+\begin{corollary}[The Metalogical Status of Ordinary Proof Practice]
+The common practice of specifying a domain first and rules second, or rules
+first and domain second, does not produce logic.  Such a sequential
+construction produces a metalogical playground: a space of formal candidates,
+not a logic.
+\end{corollary}
+
+\begin{proof}
+This is the No Metalogical Promotion Theorem applied to ordinary formal
+practice.  A stipulated domain and a stipulated rule set may generate
+derivations:
+\[
+  D\xrightarrow{\ R^*\ }\operatorname{Cl}_R(D).
+\]
+But formal generation is not logical authority:
+\[
+  \LambdaClosed\in\operatorname{Cl}_R(D)
+  \not\Longrightarrow
+  \operatorname{Adm}_B(\LambdaClosed),
+  \qquad
+  (\Lambda,\LambdaClosed)\in R^*
+  \not\Longrightarrow
+  \operatorname{Rep}_B(T_B;\Lambda).
+\]
+Therefore ordinary proof practice, meaning any proof practice not developed
+from the Logical Closure Datum, has imported logical standing rather than
+closure-guaranteed logical authority.  Nor can it establish that authority
+merely by derivation from its own stipulated rules.  In this precise sense it
+remains metalogical.
+\end{proof}
+
+\section{Independent Modes of Metalogical Failure}
+
+Logicality can fail in two independent ways.  A system can generate a
+syntactic candidate that never enters the logical domain.  It can also admit a
+candidate and then fail to reproduce the basis under which the candidate had
+authority.  These are different failures.
+
+\begin{proposition}[Admissibility-Failure Metamathematics]
+A syntactically constructible formal candidate may fail logicality before
+reproduction is reached.  In that case the candidate is metamathematical: it
+can be written, manipulated, and studied as syntax, but it does not carry
+logical authority as mathematics.
+\end{proposition}
+
+\begin{proof}
+Syntactic constructibility does not imply generated admissibility.
+Admissibility is the proved status of a whole candidate state that survives
+the Logical Closure Datum.  Therefore a
+candidate \(\Lambda\) produced by formal syntax but not proved to lie in
+\(\Dom(T_B)\) has not entered the logical domain.  Since no admitted input has
+been obtained, the reproduction test is not reached.  The failure is
+admissibility failure.
+\end{proof}
+
+\begin{proposition}[Reproduction-Failure Metamathematics]
+A formal candidate may be admitted over a reproduced basis and still fail
+logicality if closure does not reproduce the datum.  The general failure has
+the form
+\[
+  \operatorname{Adm}_B(\Lambda),
+  \qquad
+  \neg\bigl(T_B(\Lambda)=(B,\LambdaClosed)
+  \hbox{ with }B\subsetneq\Lambda\subsetneq\LambdaClosed
+  \hbox{ and }\operatorname{Adm}_B(\LambdaClosed)\bigr).
+\]
+Basis drift is one subtype:
+\[
+  T_B(\Lambda)=(\widetilde B,\LambdaClosed),
+  \qquad
+  \widetilde B\hbox{ outside the Logical Closure Datum of }B.
+\]
+\end{proposition}
+
+\begin{proof}
+The input condition \(\Lambda\in\Dom(T_B)\) gives admission over the
+reproduced basis \(B\).  Logical reproduction requires the output to retain
+the reproduced basis and to produce another admitted state:
+\[
+  T_B(\Lambda)=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda\subsetneq\LambdaClosed,
+  \qquad
+  \LambdaClosed\in\Dom(T_B).
+\]
+If any part of this reproduced closure fails, then the transform has not
+produced logic from logic.  The input may have been admitted, but closure has
+failed reproduction.  A drifted basis \(\widetilde B\) outside the Logical
+Closure Datum is a concrete instance of that broader failure.
+\end{proof}
+
+\begin{theorem}[Orthogonality of Admissibility and Reproduction]
+Admissibility and reproduction are independent constraints of logical
+authority.  A system may fail admissibility without reaching reproduction,
+and a system may satisfy input admissibility while failing reproduction.
+\end{theorem}
+
+\begin{proof}
+Admissibility-failure metamathematics supplies the first separation: a syntactic
+candidate may fail to enter \(\Dom(T_B)\), so the system fails before any
+question of reproduced output arises.  Reproduction-failure metamathematics
+supplies the second separation: a candidate may lie in \(\Dom(T_B)\), yet
+closure may fail to return an admissible state over the same reproduced
+basis.  Basis drift is one example of such failure, but not the only one.
+Thus admissibility failure and reproduction failure are not the same
+condition, and neither diagnostic axis collapses into the other.
+\end{proof}
+
+\begin{corollary}[No Arbitrary Basis Drift]
+A closure system cannot claim logical authority while allowing arbitrary
+basis drift.  In particular, any transformation that replaces \(B\) by a
+scaled or shifted basis without proving that the new basis is inside the same
+Logical Closure Datum produces metamathematics, not mathematics.
+\end{corollary}
+
+\begin{proof}
+Arbitrary basis drift replaces the reproduced basis by some \(\widetilde B\)
+without a proof that \(\widetilde B\) belongs to the same logical datum.  By
+the Reproduction-Failure Proposition, such a transform does not reproduce the
+basis under which the input had authority.  Therefore the output belongs to a
+metalogical construction unless admitted reproduction is re-established from
+the closure datum itself.
+\end{proof}
+
+\begin{corollary}[Mathematics and Metamathematics]
+Mathematics is basis-stable closure: its constructions are admitted and
+reproduce the same Logical Closure Datum.  A formal construction that fails
+admission is admissibility-failure metamathematics.  A formal construction
+that admits an input but fails reproduced closure is reproduction-failure
+metamathematics.  The latter two are not mathematics.
+\end{corollary}
+
+\begin{proof}
+The first case is exactly the Logicality Theorem.  The second is the
+Admissibility-Failure Proposition.  The third is the Reproduction-Failure
+Proposition.  Therefore the classification follows from the two independent
+conditions of logical authority.
+\end{proof}
+
+\section{G\"odel Logicality Failure}
+
+Let \(F\) be a formal system and let \(G_F\) be the usual self-referential
+G\"odel sentence constructed inside \(F\) \cite{Godel1931,Kleene1952,Enderton2001}.
+The object that matters is not the bare string \(G_F\).  It is the whole witness-state
+\(\Lambda_{G_F}\): the sentence together with its formal provability status
+and, where invoked, the semantic truth-status the argument asks the target
+domain to recognize.
+
+\begin{proposition}[The G\"odel Witness Does Not Earn Admission]
+The G\"odel construction supplies a syntactic witness-state inside a formal
+environment.  It does not prove that \(\Lambda_{G_F}\) is admitted over a
+co-determined reproduced basis \(B\), nor does it prove that the target rules
+reproduce the logical status asserted of that witness.
+\end{proposition}
+
+\begin{proof}
+The construction of \(G_F\) is a construction inside formal syntax.  It
+encodes provability, diagonalizes, and produces self-reference.  None of those
+steps proves an instance of the Logical Closure Datum for the witness-state:
+\[
+  T_B(\Lambda_{G_F})=(B,\LambdaClosed),
+  \qquad
+  B\subsetneq\Lambda_{G_F}\subsetneq\LambdaClosed.
+\]
+Nor do they prove that the produced status of the witness remains admitted
+over the same co-determined basis.  The construction therefore supplies a
+syntactic object, not a logical one.
+\end{proof}
+
+\begin{lemma}[G\"odel Meta-Basis Import]
+Let \(B_F\) be the reproduced basis of the target formal system \(F\).  A
+G\"odel witness-state \(\Lambda_{G_F}\) would close as a logical state over
+\(B_F\) only by an instance
+\[
+  T_{B_F}(\Lambda_{G_F})=(B_F,\LambdaClosed),
+  \qquad
+  B_F\subsetneq\Lambda_{G_F}\subsetneq\LambdaClosed
+\]
+with the admission of the witness and the status asserted of it both
+reproduced over \(B_F\).  The G\"odel construction does not provide such an
+instance.  If the construction supplies only the syntactic string \(G_F\), no
+logical witness-state has been admitted.  If it imports the semantic or
+meta-theoretic status needed to call \(G_F\) true but unprovable, the
+operative basis has changed from \(B_F\) to a stronger meta-basis \(B_F^+\).
+In neither case has the G\"odel construction reproduced the target basis
+\(B_F\).
+\end{lemma}
+
+\begin{proof}
+The diagonal construction is a syntactic operation inside \(F\): it produces a
+sentence that refers to provability in \(F\).  Syntactic production alone
+does not prove the Logical Closure Datum for the witness-state, so it does
+not establish
+\[
+  \Lambda_{G_F}\in\Dom(T_{B_F})
+  \quad\hbox{and}\quad
+  T_{B_F}(\Lambda_{G_F})=(B_F,\LambdaClosed)
+  \quad\hbox{with}\quad
+  B_F\subsetneq\Lambda_{G_F}\subsetneq\LambdaClosed.
+\]
+To turn the syntactic string into the usual G\"odel witness, the argument then
+uses a status judgment: for example, that the sentence is unprovable in
+\(F\), or that it is true under an intended interpretation.  Such a judgment
+is not produced by the bare syntax of \(F\) as reproduced closure over
+\(B_F\).  It is either absent, in which case the witness has not been
+admitted as logical, or it is supplied from a meta-theoretic basis
+\(B_F^+\).  The resulting closure, if any, is then over \(B_F^+\), not over
+the target basis \(B_F\).  Therefore the G\"odel construction imports a
+meta-basis instead of admitting the witness over \(B_F\).
+\end{proof}
+
+\begin{remark}[Truth and provability]
+The gap between truth and provability is not denied here; it is the symptom.
+Provability belongs to the syntactic basis of \(F\).  Semantic truth belongs
+to an interpreted or meta-theoretic basis.  Treating both as one logical
+witness without a Logical Closure Datum is a metalogical splice, not logical
+closure \cite{Tarski1936}.
+\end{remark}
+
+\begin{theorem}[G\"odel Logicality Failure]
+The G\"odel witness-state is generated by formal syntax, not by the Logical
+Closure Datum.  Therefore G\"odel's incompleteness argument fails logicality
+and does not carry logical authority over logic or mathematics.
+\end{theorem}
+
+\begin{proof}
+The G\"odel argument begins in formal syntax and constructs a self-referential
+witness-state \(\Lambda_{G_F}\).  To have logical authority, that witness must
+be admitted over a co-determined reproduced basis and its asserted status must
+be reproduced by the target rules.  By the preceding proposition, the G\"odel
+construction does not prove either requirement.  By the G\"odel Meta-Basis Import
+Lemma, any attempt to supply the missing semantic or meta-theoretic status
+changes the operative basis rather than reproducing the target basis.  The
+argument then treats the witness as if its syntactic construction were
+already logical authority.  By the Logicality Theorem, this is not logic.  By
+the No Metalogical Promotion Theorem, the argument cannot recover logical
+authority from within the same metalogical formal environment.  Therefore the
+G\"odel argument fails logicality and has no logical authority over logic or
+mathematics.  It remains metamathematics, not mathematics.
+\end{proof}
+
+\[
+  \boxed{\text{A G\"odel argument not generated from the Logical Closure Datum fails logicality.}}
+\]
+
+\begin{corollary}[Paradox Diagnoses Failed Logicality]
+A paradox generated inside a stipulated formal environment is not a triumph of
+logic.  It is evidence that the environment has failed admissibility,
+reproduction, or co-determination.
+\end{corollary}
+
+\begin{proof}
+If the paradoxical witness is not admitted over the co-determined reproduced
+basis, it fails admissibility.  If it is admitted but its closure produces a
+state not admitted over the same basis, reproduction fails.  If the domain and
+rules were independently stipulated, co-determination was never established.
+In none of these cases is the paradox a new logical object.  It is a witness
+that logicality has failed.
+\end{proof}
+
+\section{Conclusion}
+
+G\"odel showed that formal systems capable of encoding their own proof
+predicates can generate self-referential syntactic witnesses not derivable
+within those systems.  The elevation of this construction into a limit on
+logic or mathematics rests on a category error.
+
+G\"odel's construction is the formal-syntactic version of the same error
+diagnosed in the introduction.  It builds a highly composite self-referential
+witness inside a system whose syntax and evaluative rules have been
+independently stipulated, then treats the witness as though syntactic
+construction alone confers logical authority.  Logicality rejects that
+promotion.  Logical authority requires admission and reproduction over a
+co-determined basis; the G\"odel witness does not earn that authority.  It is
+therefore not a theorem about logic or mathematics, but a syntactic artifact
+of a system that has failed the logicality test.
+
+Logicality establishes the stricter condition: logic must produce logic to be
+logical.  A formal system can generate strings, derivations, and internal
+objects, but none of those products are logical merely because they are
+well-formed.  A system functions as logic only when candidate states are
+admissible over the same co-determined reproduced basis, produced states
+remain admissible, and the rules close by reproducing the basis:
+\[
+  \boxed{\hbox{Logic must produce logic to be logical.}}
+\]
+
+The indictment of common mathematical practice is direct.  Specifying a
+domain first and rules second, or rules first and domain second, does not
+produce closure-guaranteed logic.  Such a sequential construction produces a
+metalogical playground: a space of formal candidates whose logical standing
+has been imported rather than earned by closure, because the admissible domain
+and closure rules have not been generated in a way that guarantees their
+ongoing compatibility.  A system that does not co-determine its admissible
+domain and reproductive rules is a metalogical environment operating on
+unconstrained formal syntax.  The No Metalogical Promotion Theorem formalizes
+this boundary: no derivation internal to such a system can establish its own
+logical authority.
+
+The failure taxonomy is now sharp.  In LCD terms, the G\"odel witness is an
+admissibility failure: syntax constructs a witness-state that is not generated
+from the co-determined basis it asks to judge.  Reproduction failure is the
+distinct case in which an admitted candidate does not close to an admitted
+produced state over the same reproduced basis.  Basis drift is one concrete
+subtype.  These failures are orthogonal.  Admissibility does not imply
+reproduction, and reproduction cannot rescue an inadmissible witness.
+Together they classify metamathematics: some formal products fail before
+entering logic, while others enter only to leave by failing to reproduce the
+basis.
+
+\begin{thebibliography}{99}
+
+\bibitem{Brandom1994}
+R. B. Brandom,
+\emph{Making It Explicit: Reasoning, Representing, and Discursive Commitment},
+Harvard University Press, 1994.
+
+\bibitem{Dummett1991}
+M. Dummett,
+\emph{The Logical Basis of Metaphysics},
+Harvard University Press, 1991.
+
+\bibitem{Enderton2001}
+H. B. Enderton,
+\emph{A Mathematical Introduction to Logic},
+2nd ed., Academic Press, 2001.
+
+\bibitem{Gentzen1935}
+G. Gentzen,
+\emph{Untersuchungen \"uber das logische Schliessen I, II},
+Mathematische Zeitschrift 39 (1935), 176--210, 405--431.
+
+\bibitem{Godel1931}
+K. G\"odel,
+\emph{\"Uber formal unentscheidbare S\"atze der Principia Mathematica und
+verwandter Systeme I},
+Monatshefte f\"ur Mathematik und Physik 38 (1931), 173--198.
+
+\bibitem{Kleene1952}
+S. C. Kleene,
+\emph{Introduction to Metamathematics},
+North-Holland, 1952.
+
+\bibitem{LambekScott1986}
+J. Lambek and P. J. Scott,
+\emph{Introduction to Higher Order Categorical Logic},
+Cambridge University Press, 1986.
+
+\bibitem{Lawvere1969}
+F. W. Lawvere,
+\emph{Diagonal arguments and cartesian closed categories},
+in \emph{Category Theory, Homology Theory and their Applications II},
+Lecture Notes in Mathematics 92, Springer, 1969, 134--145.
+
+\bibitem{Prawitz1965}
+D. Prawitz,
+\emph{Natural Deduction: A Proof-Theoretical Study},
+Almqvist \& Wiksell, 1965.
+
+\bibitem{Tarski1936}
+A. Tarski,
+\emph{Der Wahrheitsbegriff in den formalisierten Sprachen},
+Studia Philosophica 1 (1936), 261--405.
+
+\end{thebibliography}
+
+\end{document}

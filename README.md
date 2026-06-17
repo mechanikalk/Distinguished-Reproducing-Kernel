@@ -91,6 +91,8 @@ geometry primitives, and Lean files for the proof ladder.
 - `papers/finite-closure-symmetry-ch2/` - intrinsic finite closure symmetry of
   the selected `CH^2` branch, organized by its rank-three carrier and rank-two
   local frame.
+- `papers/yang-mills-mass-gap/` - compact-dual color-sector mass gap from
+  intrinsic `CH^2` stiffness tensored with the rank-three carrier Casimir.
 - `papers/finite-boundary-load-cosmological-rebranching/` - finite `S^3`
   boundary/contact load and metric-branch release.
 - `papers/manyverse-reorigin-covering/` - persistent reorigin nodes and

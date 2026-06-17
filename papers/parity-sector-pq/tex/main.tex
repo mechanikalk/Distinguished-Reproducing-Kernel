@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{obligation}[theorem]{Reduction Obligation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+
+\title{\textbf{A Parity-Sector Construction Target for Post-Quantum Cryptography}\\
+\large Size from the Determinant-Lock Quotient, Hardness from the Antiunitary
+Conjugation-Parity Sector of the Compact Dual}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is a \emph{construction-target} note, not a scheme.  Working from the compact-dual reading of
+computational hardness --- in which quantum-breakability is the presence of an abelian (unitary-phase)
+twist that the dual map $\Pi$ (the quantum Fourier transform) linearizes, and quantum-hardness is a
+non-abelian twist living in the antiunitary conjugation-parity sector that $\Pi$ cannot reach
+\cite{Complexity} --- we extract a design principle for post-quantum cryptography and spell out one
+concrete construction shape that realizes it.  The principle is a \emph{decoupling}: obtain key size from
+the determinant-lock quotient (a $\Z_6$ phase identification living in the unitary torus) and obtain
+hardness from the conjugation-parity class (antiunitary, $\chi_\R=(-1)^m$, disjoint from the torus), so
+that compressing the key does not enlarge the $\Pi$-exposed surface --- the failure mode of
+ring/module-structured lattices, whose smallness comes from an abelian ring handle.  We verify the one
+non-obvious structural point this requires: although the parity conjugation and the determinant-lock
+torus are dihedrally entangled (the conjugation inverts the torus), the compression is
+conjugation-equivariant, so the parity class descends to the quotient intact.  We then state the
+candidate (a determinant-lock-compressed stable Gram packet whose secret is its parity class, with a
+Schur-residual ciphertext carrier) and, crucially, the explicit list of reduction obligations a real
+instantiation must discharge.  We claim a precise research target and a sector-decoupling theorem; we do
+\emph{not} claim a scheme, a security reduction, or byte-level key sizes --- the last of which are, by the
+information-versus-projection distinction of \cite{Complexity}, exactly the quantities the underlying
+framework does not natively produce.
+\end{abstract}
+
+\section{Scope: a target, not a scheme}
+
+We are explicit at the outset about what this note is and is not.  It \emph{is} a derivation, from the
+compact-dual complexity dictionary \cite{Complexity}, of a design principle for post-quantum primitives
+and a concrete construction shape that the principle selects, together with a verified structural lemma
+(the sector decoupling) and an itemized list of what a real instantiation must prove.  It is \emph{not} a
+cryptosystem: there is no security reduction, no proof of decryption correctness, and no key-size
+estimate, and we flag every such gap as a Reduction Obligation rather than papering over it.  The
+distinction matters because the underlying framework speaks in the information variable (the fundamental,
+platform-independent complexity), while a deployable scheme is stated in projected, tool-dependent
+quantities (operation counts, byte sizes, concrete reductions) that the framework does not shortcut
+\cite{Complexity}.  This note can therefore tell you \emph{what sector to build in}; it cannot tell you
+the scheme's size or prove its security.
+
+\section{The design principle}
+
+\begin{principle}[Carry the secret in the antiunitary parity sector]
+\label{prin:parity}
+In the compact-dual reading \cite{Complexity}, a problem is quantum-breakable iff its solving twist is
+abelian --- a unitary phase or period linearized by the dual map $\Pi$ (the quantum Fourier transform),
+which is Shor's algorithm --- and quantum-hard iff the twist is non-abelian, lying in the antiunitary
+conjugation-parity sector ($\chi_\R(\cC)=(-1)^m$) that $\Pi$, being complex-linear, cannot contain or
+reach.  Therefore a post-quantum primitive should carry its secret in the conjugation-parity (orientation
+/ reflection) sector and minimize any isolable abelian phase, period, or group-action substructure, since
+each such substructure is a $\Pi$ handle.
+\end{principle}
+
+\begin{remark}[Why structured-lattice smallness is the wrong kind of small]
+\label{rem:rings}
+Deployed lattice schemes buy compactness with ring or module structure (cyclotomic rings in Ring/Module
+LWE).  A ring is exactly an abelian, multiplicative substructure --- the analogue of the Euler-product
+handle that makes integer factoring sub-exponential \cite{Complexity}.  By Principle~\ref{prin:parity}
+this is a $\Pi$ handle: the smallness and the abelian exposure are introduced by the \emph{same}
+structure, so compressing the key enlarges the $\Pi$-reachable surface.  The principle says to get size
+from a different sector than hardness.
+\end{remark}
+
+\section{The decoupling: size and hardness in different sectors}
+
+The principle asks for size from one sector and hardness from another.  The compact-dual calculus
+\cite{Invariants} supplies two candidate sectors of a Gram packet: the \emph{determinant-lock torus}
+(the abelian quotient $\Phi(U,V,\lambda)=(\lambda^2U,\lambda^3V)$ with $\Z_6$ kernel, unitary,
+complex-linear --- where $\Pi$ lives) and the \emph{conjugation-parity sector} (the antiunitary $\cC$,
+$\chi_\R=(-1)^m$, conjugate-linear).  We use the torus quotient for size and the parity class for
+hardness.  The one structural point that must hold is that compressing by the torus does not destroy the
+parity content.
+
+\begin{lemma}[Compression is conjugation-equivariant]
+\label{lem:decouple}
+Let $T$ denote the determinant-lock torus action (the size-reducing quotient) and $\cC$ the antiunitary
+conjugation (the hardness sector).  As group elements they are dihedrally entangled,
+\[
+  \cC\,T\,\cC^{-1}=T^{-1},
+\]
+so they do \emph{not} form a direct product.  Nevertheless the quotient map by $T$ is
+$\cC$-equivariant: $\cC$ sends a phase-coset of $T$ to its inverse coset, again a coset, so $\cC$
+descends to a well-defined involution on the quotient.  Hence the parity class is preserved by the
+compression --- it descends to the determinant-lock quotient intact.
+\end{lemma}
+
+\begin{proof}
+The relation $\cC T\cC^{-1}=T^{-1}$ is the statement that conjugation inverts a unitary phase (it sends a
+character to its inverse); this is the order-two relation of the dihedral structure.  For the quotient:
+let $\pi:X\to X/T$ be the torus quotient.  For $x\in X$ and $t\in T$, $\cC(xt)=\cC(x)\,\cC t\cC^{-1}
+=\cC(x)\,t^{-1}$, which lies in the same $T$-orbit as $\cC(x)$.  Thus $\cC$ maps $T$-orbits to $T$-orbits
+and descends to $\bar\cC:X/T\to X/T$ with $\bar\cC^2=\mathrm{id}$.  The parity class, being the
+$\bar\cC$-class on the quotient, is therefore defined on the compressed object.
+\end{proof}
+
+\begin{remark}[The entanglement is the feature]
+\label{rem:feature}
+The relation $\cC T\cC^{-1}=T^{-1}$ is precisely the dihedral structure $D_r=\Z/r\rtimes\Z/2$ underlying
+the shortest-vector problem \cite{Complexity}.  An attacker able to act with the torus (i.e.\ with $\Pi$
+/ the quantum Fourier transform) sees $T$ but not the antiunitary $\cC$; the parity class is outside the
+torus and so outside $\Pi$'s reach.  The dihedral entanglement is therefore the source of the
+post-quantum hardness, not an obstacle to the construction.  Lemma~\ref{lem:decouple} shows the
+compression coexists with it.
+\end{remark}
+
+\section{The candidate construction (shape)}
+
+We state the shape.  Each ingredient is labelled \textsc{built} (it follows from the compact-dual
+invariant calculus \cite{Invariants}) or \textsc{obligation} (it is an assertion a real instantiation
+must prove; collected in \S\ref{sec:obligations}).
+
+\begin{definition}[The packet]
+\label{def:packet}
+\textsc{built.}  Fix a finite index set $I$, $|I|=n$.  The object is a stable compact-dual Gram packet
+$\cP=(\{u_i^-\},\{u_i^+\},G_-,G_+)$ \cite{Invariants}: points $u_i^-\in\CH^2$, $u_i^+\in\CP^2$, with
+normalized kernel matrices $G_\mp=(\Phi_\mp(u_i,u_j))$, satisfying the stability conditions (matching
+$K$-types, determinant-lock class trivial mod $6$, $G_+$ positive semidefinite, scalar-normalized
+noncompact residual diagonal, matching cyclic phase classes).
+\end{definition}
+
+\begin{definition}[Public key: the determinant-lock quotient]
+\label{def:pk}
+\textsc{built (size)} $+$ \textsc{obligation (hiding)}.  The public key is $\cP$ modulo the
+determinant-lock $\Phi(U,V,\lambda)=(\lambda^2U,\lambda^3V)$: one publishes the complete projective
+invariants of the quotient --- the cyclic-phase classes $\arg(G_{ij}G_{jk}G_{ki})$, the Schur residuals,
+and (in the rank-three blocks) the three pair-moduli and the real cyclic phase $\Omega+\overline\Omega$
+that control the normalized characteristic cubic \cite{Invariants} --- rather than the raw matrices.  This
+is a genuine compression: the torus coordinate is quotiented away, only the $\Z_6$-class data is stored.
+\end{definition}
+
+\begin{definition}[Secret key: the parity class]
+\label{def:sk}
+\textsc{built (descent)} $+$ \textsc{obligation (hardness)}.  The secret is the antiunitary
+conjugation-parity class $\bar\cC$ of $\cP$ (its $\chi_\R=(-1)^m$ orientation data).  By
+Lemma~\ref{lem:decouple} this class is defined on the public quotient.  Recovering it from the public
+invariants is the dihedral/parity problem of Principle~\ref{prin:parity}: the abelian phase part is
+public, the order-two reflection class is antiunitary and outside the torus.
+\end{definition}
+
+\begin{definition}[Encryption and decryption: Schur-residual carrier]
+\label{def:enc}
+\textsc{obligation.}  To encrypt, extend the packet by a fresh node $q$ and encode the message in the
+Schur residual $\det(\widehat A_{J\cup\{q\}})/\det(\widehat A_J)$ \cite{Invariants}, masked by a fresh
+torus element (a phase mask in the unitary sector).  To decrypt, the holder of the parity class applies
+$\cC$ to strip the torus mask --- the relation $\cC T\cC^{-1}=T^{-1}$ (Lemma~\ref{lem:decouple}) lets the
+parity-holder invert the phase mask --- and reads the residual.  The \emph{shape} is determined; that it
+decrypts correctly and hides the message is an obligation.
+\end{definition}
+
+\section{What is clean about this shape}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Size and hardness occupy different sectors.}  Size is the determinant-lock quotient
+(unitary torus); hardness is the parity class (antiunitary).  By Lemma~\ref{lem:decouple} compression
+preserves the parity class, so --- unlike Ring/Module LWE (Remark~\ref{rem:rings}) --- shrinking the key
+does not enlarge the $\Pi$-exposed abelian surface.  This is the design win the principle promised, and
+it is verified, not assumed.
+\item \textbf{No ring, module, or abelian group action is introduced for efficiency.}  The compression is
+the $\Z_6$ determinant-lock phase identification, not a multiplicative ring; the scheme dodges the
+structured-lattice fault line by construction.
+\item \textbf{The hardness is the dihedral/parity structure with no $\Pi$ handle} \cite{Complexity}: the
+abelian phase is published and Shor-irrelevant, the reflection class is antiunitary and $\Pi$ cannot
+reach it.
+\end{itemize}
+
+\section{Reduction obligations: what a real instantiation must prove}
+\label{sec:obligations}
+
+These are the gaps between this shape and a scheme.  They are the substance of any actual post-quantum
+proposal and are \emph{not} discharged here.
+
+\begin{obligation}[Hardness reduction]
+\label{ob:hard}
+Prove that recovering the parity class (Definition~\ref{def:sk}) from the public quotient invariants
+(Definition~\ref{def:pk}) is as hard as a standard, well-studied lattice problem (e.g.\ a worst-case
+approximate SVP/SIVP), so the scheme rests on an established assumption rather than on the framework's
+conjectural dictionary.
+\end{obligation}
+
+\begin{obligation}[Decryption correctness]
+\label{ob:correct}
+Prove that the parity-class holder's $\cC$-unmasking (Definition~\ref{def:enc}) recovers the Schur
+residual exactly, with a noise/parameter regime in which decryption succeeds with overwhelming
+probability.
+\end{obligation}
+
+\begin{obligation}[Semantic security]
+\label{ob:ind}
+Prove an IND-CPA (and, with the appropriate transform, IND-CCA) security statement: that the masked
+Schur-residual ciphertext is indistinguishable without the parity class, reducing to
+Obligation~\ref{ob:hard}.
+\end{obligation}
+
+\begin{obligation}[Quantum security beyond $\Pi$]
+\label{ob:quantum}
+The no-$\Pi$-handle property \cite{Complexity} says the parity sector is outside the quantum Fourier
+transform's reach; it does \emph{not} say it is outside all quantum algorithms.  Establish resistance to
+quantum attacks that are not QFT-based (e.g.\ quantum sieving / collision methods against the underlying
+lattice problem).
+\end{obligation}
+
+\begin{obligation}[Size in the projected variable]
+\label{ob:size}
+Determine the actual public-key, secret-key, and ciphertext sizes in bits, and the encryption/decryption
+operation counts, for a parameter set meeting Obligations~\ref{ob:hard}--\ref{ob:quantum}.  These are
+projected, tool-dependent quantities the framework does not natively produce \cite{Complexity};
+``efficient and small'' is, until this obligation is met, a design aspiration justified only by the
+absence of ring overhead and by the secret's being a single parity class, not a measured size.
+\end{obligation}
+
+\section{Status}
+
+What is established: the design principle (Principle~\ref{prin:parity}, from \cite{Complexity}), the
+sector-decoupling lemma (Lemma~\ref{lem:decouple}, the conjugation-equivariance of the compression,
+verified), and the construction shape (Definitions~\ref{def:packet}--\ref{def:enc}) with each ingredient
+marked built or obligation.  What is \emph{not} established, and is the whole substance of a deployable
+scheme, is the list of Reduction Obligations \ref{ob:hard}--\ref{ob:size}: the hardness reduction to a
+standard lattice assumption, decryption correctness, semantic security, non-QFT quantum resistance, and
+the concrete sizes.  This note is a compass heading and a precise target, offered so that the
+construction can be attacked or refuted on its merits; it is explicitly not a claim of a working, small,
+or secure post-quantum algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{Complexity} K. J. Kreder III, \emph{Complexity as Geodesic Depth Off the Self-Dual Locus}, preprint, 2026.
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

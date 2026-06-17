@@ -44,7 +44,7 @@ compact-dual geometry where possible, jet only for dynamics.
 | --- | --- | --- |
 | PCD.Z6a | **Z6 DERIVED in-paper (was a one-line cite):** compact forms U(3),U(2); shared normalization (det U det V=1) forces S(U(3)xU(2)); explicit Phi(A,B,zeta)=(zeta^2 A, zeta^-3 B) iso S(U(3)xU(2))=(SU(3)xSU(2)xU(1))/Z6, kernel = 6th roots. Charge coord Q=(-2t+3w+3k)/6 from the (2,-3) grading. | prop+2 thm (cptforms, su3u2, z6) |
 | PCD.C1 | **Confinement = PURE GEOMETRY (no jet):** boundary-source test (B1 no radial contrast, B2 boundary persistence, B3 scalar descent). Charge scalar Q passes (QED/photon). Nontrivial SU(3) has NO scalar image (Schur / tracelessness) -> no massless colored source -> color confined to interior/colorless composites. | def+thm+lem+thm (boundarysource, qboundary, colornoscalar, colornosource) |
-| PCD.C2 | **Color mass-gap criterion:** coercive Pi H_CC Pi >= kappa_C C2 gives Delta_C >= kappa_C min C2(rho); C2(3)=4/3, C2(8)=3. Confinement unconditional; gap conditional on kappa_C>0 (OPEN TARGET tgt:kappac). | theorem (colorgap) + theoremtarget |
+| PCD.C2 | **Color mass gap closed by compact-dual stiffness:** the superseded coercivity target `kappa_C>0` is replaced by the compact-dual carrier Hessian theorem `H_CC^cd=(3/4)C2`, proved in `../yang-mills-mass-gap/`. Hence `Delta_C >= (3/4) min C2(rho)>0` on non-singlet carrier rows; C2(3)=4/3 and C2(8)=3 give thresholds 1 and 9/4. Confinement remains geometric; the quantitative gap no longer depends on the response jet. | theorem (closed in yang-mills-mass-gap) |
 | PCD.D1 | **Dynamical spectrum from the jet.** Two signs: H_AA=-omega^2<0 (JK^2=-1), H_TT=+mu^2>0 (convex potential). Single-locus: A->massless spin-1 charged (winding n_A), Theta->massive neutral spin-0 = dark load, u->no standalone (must weld), q->defects/zero modes. | lemma+theorem (twosigns, single) |
 | PCD.D2 | **Charge always adds mass:** u-A Schur owner H_(u|A)=H_uu+|H_uA|^2/(omega^2+lambda)>H_uu (positive EM self-energy from negative phase sign). No massless charged matter. CORRECTED (Karl: "spin 1/2 originates from the C2 doublet, attributable to geometry not the jet"): spin-1/2 is NOT a conclusion of this dynamical theorem -- it is the C^2 tangent-frame doublet fixed geometrically in thm:spin (PCD.5), independent of the Schur owner. The dynamics adds ONLY that the spin-1/2 frame vector, once charged, is massive. Removed 'spin one-half' from the theorem STATEMENT; proof now cites thm:spin as pure geometry. SM table row split: "charge always adds mass" = jet(dynamics); spin row stays "compact (tangent)" geometry. prop:jet tightened: jet CARRIES spin (faithful higher rep) but does NOT supply it. | theorem (chargemass) |
 | PCD.D3 | **W/Z/gamma split (dynamical):** A-Theta 2x2, eigenvalues lambda_+>0 massive, lambda_-<0 oscillatory always; mixing tan2theta=-2|H_AT|/(omega^2+mu^2). Charged frame gens -> W+-; neutral mix -> gamma (Theta-decoupled, massless) + Z (massive). Photon DERIVED as decoupled dir. Refines kinematic weinberg. | theorem (ew) |
@@ -59,7 +59,9 @@ compact-dual geometry where possible, jet only for dynamics.
 
 ## Open theorem-targets (honest ledger, restored)
 
-- tgt:kappac -- carrier stiffness kappa_C>0 -> upgrades confinement to quantitative color mass gap.
+- closed:tgt:kappac -- carrier stiffness target superseded by the compact-dual theorem
+  `H_CC^cd=(3/4)C2` in `../yang-mills-mass-gap/`; no response-jet proof obligation remains for
+  the color mass gap.
 - tgt:running -- quantitative flow 3/16 -> 0.23 and lepton residuals.
 - tgt:spinstat -- frame ROTATION character (-1)^2j is proved; the EXCHANGE statistics path is open.
 
@@ -94,8 +96,8 @@ Replaced by the BRANCHING (PCD.4), which carries spin+charge and gives 16 legiti
   'interface to depth' framing is the subtle link, written carefully but could be sharpened.
 - Gauge-group two ways CONFIRMED: coset isometryxstabilizer (PCD.3) AND finite S(U(3)xU(2))
   determinant-lock (PCD.Z6a) now BOTH in-paper -> same group.
-- The three open theorem-targets above (kappa_C, running, spin-statistics exchange) are the honest
-  residual gaps; all are flagged in-paper.
+- The remaining open theorem-targets above (running, spin-statistics exchange) are the honest
+  residual gaps; the former `kappa_C` mass-gap target is closed by the compact-dual mass-gap paper.
 - Paper grew 10pp->17pp restoring confinement, dynamical spectrum, null carriers, real cubic, baryon,
   running, open ledger (Karl: "you are missing quite a bit"). regenerate_measurements.py updated
   (qforward |q|=4.92, Casimir gaps, beta_G depth-zero) -- all FD-verified.

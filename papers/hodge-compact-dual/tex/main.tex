@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{upstreamresult}[theorem]{Upstream Result}
+\newtheorem{opentarget}[theorem]{Open Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm{U}}
+
+\title{\textbf{The Hodge $(k,k)$ Locus as a Compact-Dual Self-Dual Class}\\
+\large $(k,k)$ Hodge Classes and Algebraic Cycles as the Two Faces of One Object}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a structural reading of the Hodge conjecture in the compact-dual geometry of the Distinguished
+Reproducing Kernel programme, parallel to the companion treatments of the Riemann hypothesis \cite{Prime}
+and the Birch--Swinnerton-Dyer rank equality \cite{BSD}.  The reading has the same conjunction shape: an
+analytic (noncompact, $\CH^2$) face and an algebraic (compact, $\CP^2$) face of one object, meeting on the
+self-dual locus.  We establish, as a theorem of the compact-dual invariant calculus \cite{Invariants},
+that the \emph{self-dual half} of the Hodge condition is forced: the involution $(p,q)\mapsto(q,p)$ that
+fixes the Hodge $(k,k)$ classes is the contragredient duality of the calculus, and its fixed locus is
+exactly the scalar self-dual band $V_{\ell,\ell}$ --- the diagonal $p=q$, the strong $(k,k)$ condition, not
+the weaker conjugation-real pairing.  Because the $(p,q)$ grading is the bigrading of the shared complex
+structure $J$ ($J^2=-1$, the $\mathfrak k=\mathfrak u(2)$ generator common to both faces), the
+identification is forced, not analogized.  What is \emph{not} forced is the algebraicity half ---
+that a self-dual rational class is the class of an algebraic cycle.  Applying the BSD strategy reduces
+this to ``the compact-face Gram realization is the algebraic cycle,'' which is the \emph{same open
+realization step} that the BSD note reduces to (``the compact-face operator determinant is $L(E,s)$'').
+We therefore claim the forced self-dual$=(k,k)$ identification and the reduction of algebraicity to the
+shared open realization; we do \emph{not} claim the conjecture.  The natural reading, in the programme's
+own terms, is that Hodge and BSD bottom out at one substrate-level question --- whether a self-dual
+closure packet realizes as the discrete arithmetic-geometric object --- which is why they share an open
+step.
+\end{abstract}
+
+\section{Scope: the same conjunction, the forced half and the shared open step}
+
+This note is parallel to the BSD note \cite{BSD} and uses the same template the arithmetic paper uses for
+RH \cite{Prime}: a noncompact ($\CH^2$, analytic/transcendental) face and a compact ($\CP^2$,
+algebraic/discrete) face of one object, with the conjecture asserting that a class on the self-dual locus
+of one face is realized on the other.  We do two things and only two.  First (\S\ref{sec:forced}) we show
+the \emph{self-dual half} of the Hodge condition --- that the $(k,k)$ classes are the fixed locus of the
+$(p,q)\leftrightarrow(q,p)$ conjugation --- is forced by a theorem of the invariant calculus
+\cite{Invariants}, because the $(p,q)$ grading is the bigrading of the shared complex structure $J$.
+Second (\S\ref{sec:open}) we apply the BSD strategy to the \emph{algebraicity half} and find it reduces to
+the same open realization step as BSD, not to a closure.  Throughout, ``forced'' means what it means for
+RH and BSD: the two faces are compact duals, so a structure read on one is the structure read on the
+other, with no freedom to differ.
+
+\section{The forced half: $(k,k)$ is the self-dual locus}
+\label{sec:forced}
+
+\begin{definition}[The two halves of the Hodge condition]
+\label{def:hodge}
+For a smooth projective $X$, a Hodge class is a rational class $\eta\in H^{2k}(X,\Q)$ whose complexification
+lies in the middle piece $H^{k,k}$ of the Hodge decomposition $H^{2k}(X,\C)=\bigoplus_{p+q=2k}H^{p,q}$.  This
+is two conditions: \emph{(self-dual)} $\eta$ lies on the diagonal $p=q$ of the $(p,q)$ bigrading; and
+\emph{(rational)} $\eta$ is defined over $\Q$.  The Hodge conjecture asserts such $\eta$ is a $\Q$-combination
+of classes of algebraic subvarieties.
+\end{definition}
+
+\begin{upstreamresult}[The $(p,q)$ grading is the $J$-bigrading]
+\label{ur:bigrade}
+The Hodge decomposition is the eigen-decomposition of the complex structure $J$ acting on cohomology; the
+$(p,q)$ labels are its bidegree eigenlabels.  In the compact-dual calculus the $(p,q)$ labels are the
+highest weights of the $\SU(3)$-modules $V_{p,q}$, and $J$ (with $J^2=-1$) is the shared stabilizer
+generator $\mathfrak k=\mathfrak u(2)$ common to both faces \cite{Invariants,Bases}.  The two bigradings
+are the same bigrading of the same $J$.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Scalar-band self-duality]
+\label{ur:selfdual}
+In the compact-dual invariant calculus, the contragredient duality sends the $\SU(3)$-module $V_{p,q}$ to
+$V_{q,p}$, and the scalar compact band $V_{\ell,\ell}$ is contragredient self-dual,
+$V_{\ell,\ell}^{\vee}\cong V_{\ell,\ell}$ \cite{Invariants}.  The fixed locus of the duality is exactly
+the diagonal $p=q$.
+\end{upstreamresult}
+
+\begin{theorem}[The self-dual half is forced]
+\label{thm:forced}
+The involution that fixes the Hodge $(k,k)$ classes --- complex conjugation $H^{p,q}\to H^{q,p}$ on the
+$J$-bigrading, with fixed locus the diagonal $p=q$ --- is the contragredient duality
+$V_{p,q}\to V_{q,p}$ of the compact-dual calculus, and its fixed locus is the scalar self-dual band
+$V_{\ell,\ell}$ (Upstream Results~\ref{ur:bigrade},~\ref{ur:selfdual}).  Hence the $(k,k)$ Hodge classes
+are precisely the self-dual classes of the compact-dual conjugation, and this identification is forced ---
+the same $J$, the same bigrading, the same involution, the same diagonal fixed locus.
+\end{theorem}
+
+\begin{proof}
+By Upstream Result~\ref{ur:bigrade} the Hodge $(p,q)$ grading and the calculus $(p,q)$ grading are the
+eigenlabels of the one shared $J$, so they are the same bigrading.  Complex conjugation on the Hodge
+bigrading is the involution $(p,q)\mapsto(q,p)$; the contragredient on the calculus is the involution
+$(p,q)\mapsto(q,p)$ (Upstream Result~\ref{ur:selfdual}); these are the same involution on the same grading.
+Its fixed locus is the diagonal $p=q$ on both sides: the real $(k,k)$ classes on the Hodge side, the scalar
+band $V_{\ell,\ell}$ on the calculus side.  The identification is therefore forced, not posited.
+\end{proof}
+
+\begin{remark}[Diagonal, not merely conjugation-real]
+\label{rem:diagonal}
+The match is to the strong condition.  A real class may lie in $H^{p,q}\oplus H^{q,p}$ with $p\neq q$; it is
+then fixed by conjugation \emph{as a pair} but is not a $(k,k)$ class.  The $(k,k)$ condition is the
+\emph{diagonal} $p=q$, and the calculus self-dual band $V_{\ell,\ell}$ is exactly $p=q=\ell$, the diagonal
+--- not the weaker conjugation-real pairing.  So Theorem~\ref{thm:forced} identifies the correct (strong)
+Hodge condition, which is the load-bearing point: the self-dual band is the $(k,k)$ locus, not the larger
+real locus.
+\end{remark}
+
+\section{The open half: algebraicity, by the BSD strategy}
+\label{sec:open}
+
+The remaining condition is rationality, and the conclusion is algebraicity.  We treat both by the strategy
+of the BSD note \cite{BSD}, in which an a priori transcendental statement is read as the noncompact face of
+a compact-face object.
+
+\begin{remark}[Rationality is natural on the compact face]
+\label{rem:rational}
+Rationality is not an imported hypothesis.  The compact bands of the calculus carry rational coefficients:
+the zonal band kernels and the stabilizer-branching expansions have rational structure constants
+\cite{Invariants}.  A class is rational exactly when it descends to this rational compact-face structure.
+Thus ``rational $(k,k)$ class'' is ``self-dual band defined over the calculus's rational structure'' --- the
+self-dual half (Theorem~\ref{thm:forced}) together with descent to the rational packet.
+\end{remark}
+
+\begin{conjecture}[Hodge as a compact-dual conjunction]
+\label{conj:hodge}
+Realize the variety as a compact-dual object whose noncompact ($\CH^2$) face carries the harmonic /
+transcendental cohomology and whose compact ($\CP^2$) face carries the algebraic-cycle data.  Then:
+\begin{enumerate}
+\item[$(\CH^2)$] \emph{Analytic restriction.}  A rational $(k,k)$ class is a rational self-dual band
+$V_{\ell,\ell}$ on the noncompact face (Theorem~\ref{thm:forced}, Remark~\ref{rem:rational}).
+\item[$(\CP^2)$] \emph{Algebraic restriction.}  The compact face realizes its classes as Gram packets of
+discrete (subvariety) data; the algebraic-cycle classes are the compact-face realizations.
+\end{enumerate}
+If the compact-face Gram realization is the algebraic-cycle class, then the rational self-dual class, being
+the noncompact reading of the same compact-face object, is algebraic --- forced, because the two faces are
+one object.  This is the Hodge conclusion.
+\end{conjecture}
+
+\begin{remark}[The strategy relocates algebraicity to the shared open step]
+\label{rem:relocate}
+Conjecture~\ref{conj:hodge} does the same work the BSD strategy does: it makes rationality natural
+(Remark~\ref{rem:rational}) and converts ``construct the algebraic cycle'' into ``identify the compact-face
+realization with the algebraic-cycle class.''  But the calculus's realization is, as proved there, positive
+semidefiniteness --- a class is realized by points of $\CP^2$ iff its Gram matrix is PSD \cite{Invariants}.
+That is realization by \emph{points/vectors}, linear algebra; it is not yet the statement that the packet is
+the class of an algebraic \emph{subvariety}.  So the strategy does not close algebraicity; it relocates it
+to the identification ``Gram-realization $=$ algebraic-cycle class'' (Open Target~\ref{ot:realize}).
+\end{remark}
+
+\begin{opentarget}[The cycle realization --- shared with BSD]
+\label{ot:realize}
+Show that the compact-face Gram realization of a self-dual rational band is the class of an algebraic cycle.
+This is the Hodge instance of a single open step shared with BSD: \emph{the compact-face realization is the
+genuine arithmetic-geometric object}.  For BSD that object is the $L$-function ($\det$ of the node operator
+$=L(E,s)$ \cite{BSD,Prime}); for Hodge it is the algebraic cycle.  Both conjectures are forced on their
+self-dual / rank halves and reduce to this same realization step on their hard halves.
+\end{opentarget}
+
+\begin{remark}[Why one open step, in the programme's terms]
+\label{rem:substrate}
+That BSD and Hodge reduce to the \emph{same} open step is expected, not coincidental, on the programme's
+reading.  The Distinguished Reproducing Kernel is the closure datum that grounds a non-tautological logic;
+all logical mathematics is downstream of it, so the standing problems are statements on one substrate
+\cite{Bases,Prime}.  Both BSD and Hodge are then the same substrate-level question --- whether a self-dual
+closure packet realizes as the discrete arithmetic-geometric object (an $L$-function spectrum, an algebraic
+cycle) --- wearing two clothes.  It is therefore consistent that their forced halves are the same
+(self-dual $=$ compact-face structure) and their open halves are the same (compact-face realization $=$ the
+arithmetic-geometric object).  We state this as the reading that organizes the result, not as a proof of
+either conjecture.
+\end{remark}
+
+\section{Status}
+
+Established (as a forced identification): the \emph{self-dual half} of the Hodge condition --- the $(k,k)$
+classes are exactly the self-dual band $V_{\ell,\ell}$, the diagonal fixed locus of the contragredient
+$(p,q)\leftrightarrow(q,p)$ conjugation, which is complex conjugation on the shared $J$-bigrading
+(Theorem~\ref{thm:forced}, Remark~\ref{rem:diagonal}).  This is a theorem of the invariant calculus
+\cite{Invariants}, not an analogy.  Reduced: rationality is natural on the rational compact face
+(Remark~\ref{rem:rational}), and algebraicity is reduced by the BSD strategy to the realization step
+``compact-face Gram realization $=$ algebraic cycle'' (Conjecture~\ref{conj:hodge}).  Open: that realization
+step (Open Target~\ref{ot:realize}), which is the \emph{same} open step BSD reduces to (compact-face
+realization $=$ the arithmetic-geometric object).  Not claimed: the Hodge conjecture itself.  The result is
+the forced self-dual$=(k,k)$ identification and the reduction of Hodge and BSD to one shared open
+realization --- a statement \emph{about} the two problems, not a solution of either.
+
+\begin{thebibliography}{9}
+\bibitem{Bases} K. J. Kreder III, \emph{Two Bases and a Projection: The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}, preprint, 2026.
+\bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
+\bibitem{BSD} K. J. Kreder III, \emph{The Birch--Swinnerton-Dyer Rank Equality as a Compact-Dual Conjunction}, preprint, 2026.
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

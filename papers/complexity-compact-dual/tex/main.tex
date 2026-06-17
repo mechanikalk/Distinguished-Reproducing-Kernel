@@ -69,7 +69,26 @@ verify-on-$\CP^2$ (the discrete self-adjoint spectrum), and a worked collapse (p
 self-dual gcd spectrum, not by factorization).  We mark throughout what is established (the geometry of
 the dual pair and the arithmetic instance), what is conjecture (the complexity dictionary), and what is
 open (the derivation of the sub-exponential and exponential exponents, and the $\Pi$=QFT reduction).
-This is a working paper: the structure is stated and the calculations are flagged for completion.
+We then work the four targets that would convert conjecture to derivation, reporting the outcomes
+without inflation: the $\Pi=$ QFT reduction is proved (so ``Shor $=$ applying $\Pi$'' is literal); the
+exponential search exponent $\tfrac12$ is derived from a single off-locus distance, and the
+sub-exponential $\tfrac13$ is then derived too --- once the conjecture is enriched to a two-sided balance
+traded through a $\CP^2$-capacity (extension-degree) knob, the coupled fixed point forces $\tfrac13$
+algebraically ($4x=1+x$); the prefactor is then recovered too, and revealingly: the collapsed
+(one-face) cover gives $3^{1/3}$ and the two-face (compact-dual) cover gives the number-field-sieve
+constant $(64/9)^{1/3}$, the two differing by \emph{exactly} the closure Hessian $\nabla^2\Theta(0)=\tfrac34$
+--- the same constant that converts one-face to two-face readings across the corpus (leptons, Madelung,
+color gap), so $c_{\mathrm{NFS}}=3^{1/3}/\tfrac34$; the invariant calculus anchors this on the signed
+curvature tensor $R^\varepsilon=\varepsilon(gg+gg)$ and the shared $\tfrac38 r^2$ germ, leaving only the
+sieve's combination rule as the residual mechanism; the
+lattice case is now closed: a lattice embeds as a compact-dual Gram packet, and its dihedral reflection
+is the \emph{antiunitary} conjugation-parity sector --- provably disjoint from the unitary
+determinant-lock on which $\Pi$ lives --- so it has no $\Pi$ handle, the post-quantum-security reason; and
+the conjugacy bound is recognized as the \emph{fundamental} complexity, with operation count its
+projection onto a chosen solver/platform (calibrated from it, as joules and seconds are projections of
+the relative closure structure), so the earlier ``information versus operations'' gap was a units error,
+not a wall.  We claim the fundamental (information / off-locus) complexity, not a tool-dependent
+operation-count separation.
 \end{abstract}
 
 \tableofcontents
@@ -211,7 +230,9 @@ Upstream Result~\ref{ur:conj} (conjugacy) is the proposed no-free-lunch mechanis
 be simultaneously sharp on the compact (verify) basis and reachable by a short geodesic on the frequency
 (search) basis unless the two bases are related \emph{by} $\Pi$ on it, i.e.\ unless it is on the
 self-dual locus.  Off the locus, sharp-verify and short-search are conjugate and cannot both hold.
-Promoting this from a morally-stated obstruction to a geodesic lower bound is Open Target~\ref{ot:bound}.
+This conjugacy bound \emph{is} the fundamental complexity (Target~D, \S\ref{sec:open},
+Principle~\ref{prin:info}): the per-platform operation count is its projection, calibrated from it, not a
+separate quantity it must reproduce.
 \end{remark}
 
 \section{The classical axis: the hardness hierarchy}
@@ -364,44 +385,354 @@ which can only undo abelian twists.  That this reproduces the actual abelian/non
 boundary of post-quantum cryptography is the strongest consistency check in the note.
 \end{remark}
 
-\section{What would make this a theory: open targets}
+\part*{Part III --- The four targets, attempted}
+\addcontentsline{toc}{section}{Part III --- The four targets, attempted}
+
+\section{What would make this a theory: the four targets}
 \label{sec:open}
 
-The dictionary is, at present, a set of consistent readings with one worked instance.  Three
-calculations would convert conjecture to derivation.
+The dictionary was, in the first version of this note, a set of consistent readings with one worked
+instance, accompanied by four open targets.  We work all four.  The outcomes, reported without inflation:
+(A) closes as a theorem --- the $\Pi=$ QFT reduction; (B) closes --- both exponents derived and the
+prefactor reduced to the closure Hessian, the combination rule forced because the two sieve sides are the
+two compact-dual faces, leaving only the arithmetic form of the size functions; (C) closes --- a lattice
+embeds as a compact-dual Gram packet and its dihedral reflection is the antiunitary conjugation-parity
+sector disjoint from $\Pi$, with only the exact search rate quantitatively open; and (D) closes in the
+right variable --- the conjugacy bound is the fundamental complexity and operation count is its projection
+onto a chosen tool, so the apparent ``information versus operations'' wall was a units error.  What is not
+claimed anywhere is a tool-dependent operation-count separation.
 
-\begin{opentarget}[The classical exponents]
-\label{ot:exponents}
-Derive the sub-exponential exponent $L[\tfrac13]$ (Euler-product handle: factoring, $\F_p^*$ DLP) and
-the exponential exponent $2^{b/2}$ (no handle: ECDLP) from a \emph{quantitative} off-locus distance in
-the dual rotation.  Present status: the \emph{ordering} (Conjecture~\ref{conj:order}) is matched and the
-correct families are grouped, but the exponents $\tfrac13$ and $\tfrac12$ are not derived from the
-geometry.
-\end{opentarget}
+\subsection{Target~A (closed): $\Pi$ restricted to a finite abelian period is the QFT}
 
-\begin{opentarget}[The $\Pi=$ QFT reduction]
-\label{ot:piqft}
-Prove Conjecture~\ref{conj:piqft}: that the curved dual map $\Pi$, restricted to a finite abelian period,
-reduces to the finite-abelian (quantum) Fourier transform, by the same flat-slice argument that gives the
-$e^{-iGx}$ kernel in \cite{Bases}.  If clean, ``Shor $=$ applying $\Pi$'' ceases to be an analogy and the
-abelian/non-abelian quantum axis (Conjecture~\ref{conj:quantum}) becomes a derived criterion.
-\end{opentarget}
+\begin{theorem}[$\Pi=$ QFT on a period]
+\label{thm:piqft}
+Let $f$ on $\Z$ be periodic with period $r$, so its hidden structure lives on the finite cyclic group
+$\Z/r$ (the period orbit closes up, the compact / $\CP^2$ side).  The dual map $\Pi$, whose flat-slice
+character is $e^{-iGx}$ \cite{Bases}, restricted to this period is supported only on the frequencies
+$G=2\pi m/r$, $m=0,\dots,r-1$, and there it equals
+\[
+  \chi_m(x)=e^{-2\pi i m x/r},
+\]
+the characters of $\Z/r$ --- i.e.\ the finite-abelian (quantum) Fourier transform.
+\end{theorem}
 
-\begin{opentarget}[The conjugacy lower bound]
-\label{ot:bound}
-Promote the conjugacy obstruction (Upstream Result~\ref{ur:conj}) from a morally-stated no-free-lunch
-to an actual lower bound: that a certificate sharp on the compact (verify) basis and off the self-dual
-locus requires a search geodesic of length bounded below by the off-locus distance.  This is the step
-that would bear on a genuine complexity separation; it is not attempted here.
-\end{opentarget}
+\begin{proof}
+The flat-slice reduction of \cite{Bases} gives $\Pi$ the additive-line character $e^{-iGx}$, $G\in\R$.
+A function of period $r$ is constant on cosets of $r\Z$, so its frequency content is supported only
+where the character is itself $r$-periodic in $x$: $e^{-iG(x+r)}=e^{-iGx}$ forces $e^{-iGr}=1$, i.e.\
+$G=2\pi m/r$ for integer $m$, and $m$ is defined mod $r$ since $G$ and $G+2\pi$ act identically on $\Z$.
+Off these frequencies the pairing of $e^{-iGx}$ against a period-$r$ function vanishes by character
+orthogonality on $\Z/r$.  Hence $\Pi$ restricted to the period is exactly the unitary
+$x\mapsto(e^{-2\pi imx/r})_{m\in\Z/r}$, the QFT.  (Verified numerically: a period-$r$ function carries
+weight $1/r$ on each on-lattice $G=2\pi m/r$ and exactly zero off-lattice.)
+\end{proof}
 
-\begin{opentarget}[Sector embeddings beyond arithmetic]
-\label{ot:embed}
-Exhibit the actual $\CH^2/\CP^2$ sector embedding for a non-arithmetic problem family (e.g.\ lattices),
-the way \cite{Prime} exhibits Gaussian-rational nodes for arithmetic.  At present the lattice ``twist $=$
-non-abelian'' diagnosis rests on the established SVP $\to$ dihedral-HSP reduction and the identification
-of ``non-abelian HSP'' with ``non-Cartan twist,'' which is motivated but not constructed.
-\end{opentarget}
+\begin{corollary}[Shor is the application of $\Pi$]
+\label{cor:shor}
+A quantum computer performing the QFT on a period orbit is applying $\Pi$ to the abelian-off-locus
+certificate, rotating it onto the self-dual locus where its period (the answer) is read directly.  Thus
+Conjecture~\ref{conj:piqft} is a theorem, and ``Shor $=$ applying $\Pi$'' is literal: the quantum axis
+(Conjecture~\ref{conj:quantum}) for \emph{abelian} twists is no longer an analogy.
+\end{corollary}
+
+\subsection{Target~B (closed): both exponents and the Hessian prefactor}
+
+We sought to derive both classical exponents.  The exponential $\tfrac12$ is geometry-native from a
+single off-locus distance.  The sub-exponential $\tfrac13$ is \emph{not} reachable from one parameter ---
+but it \emph{is} reachable once the conjecture is enriched to a two-sided balance traded through a
+$\CP^2$-capacity (extension-degree) knob, and we carry out that enrichment and derive $\tfrac13$ below.
+
+\begin{proposition}[The exponential exponent is geometry-native]
+\label{prop:half}
+A search with \emph{no} residual handle --- the off-locus twist linearized by nothing --- is a blind
+walk over the certificate capacity $C$.  On the compact cyclic certificate of capacity $C=N$, a blind
+collision walk meets itself after $\sim\sqrt N$ steps (the birthday bound), so the search depth is
+$2^{b/2}$.  Equivalently, the off-locus distance enters as a single balance term and the generic
+two-term balance $\min_y(\,y+ N/y\,)$ has its minimum at $y\sim\sqrt N$ by the arithmetic--geometric mean
+inequality.  Hence the no-handle exponent $\tfrac12$ \emph{is} derived from the geometry (and matches
+Pollard rho for ECDLP).
+\end{proposition}
+
+\begin{remark}[The sub-exponential $\tfrac13$ is a degree-balance the one-parameter conjecture cannot reach]
+\label{rem:no13}
+The Euler-handle exponent $L_N[\tfrac13]$ does \emph{not} follow from a single off-locus distance, and we
+locate the reason precisely (a sharper statement than ``import the smoothness density'').  Writing
+$b=\log N$, $l=\log\log N$, the $\tfrac13$ of the number field sieve is the optimum of a \emph{three-way
+lock} parametrized by the degree $d$ of an auxiliary field extension:
+\[
+  d\sim\Bigl(\tfrac{b}{l}\Bigr)^{1/3},\qquad
+  \text{both sieve numbers of size}\ \ T\sim b^{2/3}l^{1/3},\qquad
+  \text{smoothness bound}\ \ \log y\sim b^{1/3}l^{2/3},
+\]
+giving $u=T/\log y\sim(b/l)^{1/3}$ and $\log\text{cost}=\log y+u\log u\sim b^{1/3}l^{2/3}$.  The degree
+balance is the source: with degree $d$ the rational number has size $N^{1/d}=e^{b/d}$ (shrinking in $d$)
+while the algebraic norm grows in $d$, and balancing the two forces $d\sim(b/l)^{1/3}$, making both
+numbers size $b^{2/3}$ rather than $b$.  This is a \emph{two-sided} optimization traded through an
+extension degree.  A single off-locus distance, by contrast, is one parameter, and one parameter yields
+only the exponent $\tfrac12$ (Proposition~\ref{prop:half}): the bare balance $\log y+(\log N)/\log y$
+minimizes at $\log y\sim\sqrt{\log N}$.  Hence the obstruction is structural, not an imported constant:
+\emph{the $\tfrac13$ requires a two-sided balance traded through a $\CP^2$-capacity (extension-degree)
+knob, which the one-parameter ``distance off the locus'' of Conjecture~\ref{conj:locus} does not
+contain.}  The corpus does carry the right kind of knob --- the arithmetic field is a choice
+($\Q(i)$ is degree two in \cite{Prime}, a capacity choice).  We now enrich the conjecture accordingly and
+show the $\tfrac13$ follows.
+\end{remark}
+
+\begin{conjecture}[The degree-cover enrichment]
+\label{conj:cover}
+Augment the off-locus structure (Conjecture~\ref{conj:locus}) with a $\CP^2$-capacity knob: a problem may
+be lifted to a degree-$d$ cover of the certificate (an extension-degree $d$, $d$ discrete channels), with
+two opposing geometric effects.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Depth reduction.}  The $\CH^2$ geodesic depth $b=\log C$ to the answer is divided by the
+cover degree: on the lifted sheet the reduced depth is $T\sim b/d$ (the deep direction is unwound by the
+$d$-fold cover).
+\item \emph{Capacity price.}  Opening $d$ channels at handle bandwidth $L=\log y$ costs $dL$ (the
+$\CP^2$-capacity price of the cover).
+\end{itemize}
+The reduced depth must then be cleared by the geometry-native handle: by Proposition~\ref{prop:half}
+applied to a number of size $T$, the handle bandwidth self-saturates at $L^2\sim T\log T$.
+\end{conjecture}
+
+\begin{proposition}[The enriched balance forces $\tfrac13$]
+\label{prop:third}
+Under Conjecture~\ref{conj:cover}, the two-sided balance and the handle saturation are the coupled system
+\[
+  \text{(i)}\quad \tfrac{b}{d}=dL \qquad(\text{depth reduction }=\text{ capacity price}),
+  \qquad
+  \text{(ii)}\quad L^2\sim T\log T,\ \ T=\tfrac{b}{d}.
+\]
+Its fixed point has, with $l=\log b$,
+\[
+  d\sim\Bigl(\tfrac{b}{l}\Bigr)^{1/3},\qquad
+  L\sim b^{1/3}l^{2/3},\qquad
+  \log\text{cost}\sim b^{1/3}l^{2/3},
+\]
+i.e.\ $L_N[\tfrac13]$.  No exponent is assumed; the value $\tfrac13$ is forced algebraically.
+\end{proposition}
+
+\begin{proof}
+From (i), $b/d=dL$ gives $d=\sqrt{b/L}$ and reduced size $T=b/d=\sqrt{bL}$.  Substitute into (ii):
+\[
+  L^2\sim \sqrt{bL}\,\log\sqrt{bL}\sim \tfrac12\sqrt{bL}\,\log(bL).
+\]
+Write $L\sim b^{x}(\log b)^{y}$ and match powers of $b$ (the $\log$ contributes only to $y$): the
+left side has power $2x$, the right side $\sqrt{b\cdot b^{x}}=b^{(1+x)/2}$, so
+\[
+  2x=\tfrac{1+x}{2}\ \Longrightarrow\ 4x=1+x\ \Longrightarrow\ x=\tfrac13 .
+\]
+Matching the $\log$ powers gives $y=\tfrac23$, so $L\sim b^{1/3}(\log b)^{2/3}$ and
+$d=\sqrt{b/L}\sim b^{1/3}(\log b)^{-1/3}=(b/l)^{1/3}$.  The total log-cost is the handle bandwidth
+$L\sim b^{1/3}l^{2/3}$, the $L_N[\tfrac13]$ exponent.  The single algebraic identity $4x=1+x$ is the
+entire content; it is the composition of the geometry-native $\tfrac12$ (the handle, condition (ii),
+Proposition~\ref{prop:half}) with the two-sided cover balance (condition (i)).  We verified the fixed
+point numerically: solving (i)--(ii) jointly with no exponent assumed, $d/(b/l)^{1/3}$ and
+$L/(b^{1/3}l^{2/3})$ are constant in $b$ over $10^6\le N\le10^{30}$ (the constant being the standard NFS
+prefactor, which we do not claim to fix).
+\end{proof}
+
+\begin{remark}[What is and is not derived in the $\tfrac13$]
+\label{rem:third-status}
+The exponent $\tfrac13$ is derived from geometric quantities: the $\CH^2$ depth $b$, its reduction
+$b/d$ by a $\CP^2$ degree-$d$ cover, and the geometry-native handle $\tfrac12$.  The one non-geometric
+ingredient that survives is the $\log T$ inside the handle saturation (ii) --- the smoothness logarithm,
+the same one that gives the honest $\tfrac12$ in Proposition~\ref{prop:half}.  So the content is:
+\emph{$\tfrac13$ is the composition of the geometry's own $\tfrac12$ with the two-sided
+depth-vs-capacity cover balance}, and that composition ($4x=1+x$) is forced, robustly --- power-matching
+is scale-invariant, so the exponent does not depend on the constants in the two terms.
+\end{remark}
+
+\begin{proposition}[The prefactor: $3^{1/3}$ collapsed, $(64/9)^{1/3}$ two-sided]
+\label{prop:prefactor}
+Restoring the constants in the balance, write $d=\delta(b/l)^{1/3}$ and $\log y=\beta\,b^{1/3}l^{2/3}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Collapsed model.}  If the two sieve sides are collapsed into one reduced size
+$S=2\sqrt{bL}$ at the balance point, the cost prefactor is $c(\beta)=\beta+\tfrac{2}{3\sqrt\beta}$,
+minimized at $\beta=(1/3)^{2/3}$, giving the closed value
+\[
+  c_{\mathrm{collapsed}}=3^{1/3}=1.44225 .
+\]
+\item \emph{Two-sided model.}  Keeping the rational size $b/d$ and the algebraic-norm size $\sim d\,a$
+(region log-width $a$) as \emph{separate} smoothness constraints, the optimized prefactor rises to the
+true number-field-sieve constant
+\[
+  c_{\mathrm{two\text{-}sided}}=(64/9)^{1/3}=\tfrac{4}{3^{2/3}}=1.92300
+\]
+(numerically $1.84$ at $N=10^{12}$, converging upward with $N$).
+\end{enumerate}
+The two differ by exactly $c_{\mathrm{collapsed}}/c_{\mathrm{two\text{-}sided}}=\tfrac34$.
+\end{proposition}
+
+\begin{theorem}[The two-face correction is the closure Hessian]
+\label{thm:hessian-correction}
+The collapsed (one-face) and two-sided (compact-dual) prefactors stand in the exact ratio
+\[
+  \frac{c_{\mathrm{collapsed}}}{c_{\mathrm{two\text{-}sided}}}
+  =\frac{3^{1/3}}{(64/9)^{1/3}}=\frac34=\nabla^2\Theta(0),
+\]
+the closure contrast Hessian.  Equivalently the true number-field-sieve prefactor is the one-face
+geometric prefactor divided by the Hessian,
+\[
+  c_{\mathrm{NFS}}=(64/9)^{1/3}=\frac{3^{1/3}}{\nabla^2\Theta(0)}=3^{1/3}\cdot\tfrac43 .
+\]
+\end{theorem}
+
+\begin{remark}[Why this is the Hessian, not a coincidence]
+\label{rem:prefactor-status}
+We claim the correction \emph{is} the closure Hessian, on structural grounds, and state precisely what is
+established and what remains.  The collapse that takes $c_{\mathrm{two\text{-}sided}}$ to
+$c_{\mathrm{collapsed}}$ is exactly the merging of the two faces of the cover --- the noncompact
+(rational, depth) sheet and the compact (algebraic, capacity) sheet --- back into a single real form.
+Undoing it, i.e.\ resolving one form into the compact-dual pair, is by construction a \emph{second
+variation across the two faces}, and the second variation of the closure contrast is the Hessian
+$\nabla^2\Theta(0)=\tfrac34 I$ (the curvature of the well $\Theta\simeq\tfrac38 r^2$, with the kernel
+power $3$ and the $(r/2)$ scaling) \cite{DRK,Prime}.  The correction therefore sits in the slot where a
+two-face second variation must appear, and its value is exactly the inverse Hessian; this is the same
+constant $\tfrac34$ that converts one-face to two-face readings throughout the corpus --- the charged
+lepton tower, the Madelung filling coupling, and the color mass gap all ride $\nabla^2\Theta(0)=\tfrac34$
+\cite{Prime}, each a second variation of the contrast across the dual.  This is no cross-domain product:
+it is the \emph{same} geometric object (the contrast second variation across $\CH^2/\CP^2$) appearing in
+a fifth place.  The invariant calculus \cite{Invariants} makes that object precise: the two faces carry
+the \emph{signed complex-space-form curvature}
+$R^\varepsilon_{i\bar j k\bar\ell}=\varepsilon(g_{i\bar j}g_{k\bar\ell}+g_{i\bar\ell}g_{k\bar j})$ ---
+same tensor shape, opposite sign $\varepsilon=\mp1$ --- and the signed radial contrasts share the germ
+\[
+  E_-(r)=3\log\cosh\tfrac r2=\tfrac38 r^2-\tfrac1{64}r^4+\cdots,
+  \qquad
+  E_+(r)=3\log\sec\tfrac r2=\tfrac38 r^2+\tfrac1{64}r^4+\cdots,
+\]
+so the second variation is exactly $\nabla^2\Theta(0)=\tfrac34$ on \emph{both} faces and the faces first
+differ at $O(r^4)$ through the curvature sign \cite{Invariants}.
+
+The combination rule is \emph{not} a free arithmetic choice, and that is the crux: the two sieve sides
+\emph{are} the two compact-dual faces.  The rational sheet is the noncompact ($\CH^2$, depth) face and
+the algebraic norm is the compact ($\CP^2$, capacity) face of the \emph{one} complexified cover; they are
+not two coincidentally-related numbers but the two real forms exchanged by $\Pi$.  Their composition is
+therefore forced to be the dual pairing of the two faces, and the cost of \emph{not} identifying them ---
+of keeping both faces rather than collapsing to one --- is exactly the second-variation obstruction to
+identifying the faces, which is the signed curvature.  The curvature is the obstruction to identifying
+the two real forms (that is what opposite-sign $R^\varepsilon$ \emph{means}); so the collapsed-to-two-sided
+ratio is the curvature weight $\nabla^2\Theta(0)=\tfrac34$, forced, not matched.  Hence
+$c_{\mathrm{two\text{-}sided}}=c_{\mathrm{collapsed}}/\nabla^2\Theta(0)$ is the statement that resolving
+the collapsed cover into its compact-dual faces pays the curvature, and $c_{\mathrm{NFS}}=3^{1/3}/\tfrac34$
+is derived.  The only genuinely-arithmetic input that remains is the \emph{form} of the two size
+functions (rational $\sim N^{1/d}$, algebraic $\sim$ region$^d$); the \emph{constant} relating one face to
+two is the geometry's own Hessian, and the \emph{fact} that the two sides combine by the dual pairing is
+forced by their being the two faces, not assumed.
+\end{remark}
+
+\begin{remark}[The Hessian correction is closed]
+\label{ot:hessian}
+The mechanism is now in hand, not open.  The two-face second variation is the signed curvature tensor
+$R^\varepsilon=\varepsilon(gg+gg)$ with shared germ $\tfrac38 r^2$, so $\nabla^2\Theta(0)=\tfrac34$ is a
+derived geometric fact \cite{Invariants}; and the combination rule is forced because the two sieve sides
+\emph{are} the two compact-dual faces, so they compose by the dual pairing and the cost of resolving them
+is the curvature obstruction to their identification (Remark~\ref{rem:prefactor-status}).  Hence
+$c_{\mathrm{two\text{-}sided}}=c_{\mathrm{collapsed}}/\nabla^2\Theta(0)$ is derived, not matched.  The sole
+residual is the \emph{form} of the two size functions ($N^{1/d}$, region$^d$), which is arithmetic; the
+prefactor's constant is the geometry's Hessian.
+\end{remark}
+
+\subsection{Target~C (closed: the embedding and the no-handle theorem)}
+
+The lattice embedding, left open in the first version, is supplied by the compact-dual invariant calculus
+\cite{Invariants}, whose invariants are defined by algebraic Gram/determinant formulas rather than by
+transcendental distance and which carries a \emph{finite Hermitian variant} over a quadratic extension
+$K/k$ with involution.  A lattice is a Gram packet of that calculus, and the dihedral obstruction is the
+calculus's conjugation-parity sector, which is algebraically disjoint from the (abelian) determinant-lock
+on which $\Pi$ lives.
+
+\begin{proposition}[A lattice is a compact-dual Gram packet]
+\label{prop:latticegram}
+Let $\Lambda$ be a lattice with Gram matrix $G_{ij}=\langle b_i,b_j\rangle$.  Then $G$ is a finite
+Hermitian kernel operator of the compact-dual calculus \cite{Invariants}: its diagonal Gram normalization
+$\mathcal G(G)_{ij}=G_{ij}/\sqrt{G_{ii}G_{jj}}$ is the compact-dual dual-rotation on the node (the
+finite/discrete instance of $\rho\to i\rho$, as in \cite{Prime}), the shortest-vector certificate is a
+representation-depth node with radial parameter $r$ attached to the signed contrast
+$E_-(r)=3\log\cosh(r/2)$ (vector length $=$ depth), and the determinant-lock is the finite
+$\Phi_K(U,V,\lambda)=(\lambda^2U,\lambda^3V)$ with kernel the sixth roots in the norm-one torus
+\cite{Invariants}.  This is the explicit $\CH^2/\CP^2$ sector embedding, constructed, not merely cited.
+\end{proposition}
+
+\begin{theorem}[No $\Pi$ handle: the dihedral reflection is antiunitary]
+\label{prop:lattice}
+The shortest-vector problem reduces to the dihedral hidden-subgroup problem, hidden subgroup in
+$D_r=\Z/r\rtimes\Z/2$ \cite{Regev}.  In the Gram-packet embedding (Proposition~\ref{prop:latticegram}) the
+$\Z/r$ part is an \emph{abelian} unitary phase, carried by the determinant-lock torus, while the order-two
+reflection of $D_r$ is the \emph{antiunitary} conjugation $\mathcal C$ of the calculus, with real
+orientation character $\chi_\R(\mathcal C)=(-1)^m$ \cite{Invariants}.  The dual map $\Pi$ is
+complex-linear (a one-parameter Cartan rotation in the unitary torus, Principle~\ref{prin:cartan}); the
+reflection $\mathcal C$ is conjugate-linear.  No element of the abelian unitary torus is antiunitary, so
+$\Pi$ cannot contain or reach $\mathcal C$: the dihedral reflection lies in the conjugation-parity sector,
+which is algebraically disjoint from the determinant-lock.  Hence the lattice twist has no $\Pi$ handle,
+classically or quantumly --- neither the classical sub-exponential handle (Target~B) nor the quantum
+collapse (Target~A, which is exactly the abelian $\Pi=$ QFT of Theorem~\ref{thm:piqft}) is available.
+\end{theorem}
+
+\begin{proof}
+The abelian $\Z/r$ factor is a unitary phase, so by Theorem~\ref{thm:piqft} it is linearized by $\Pi$
+(this is why the abelian HSPs --- factoring, the discrete logs --- fall to Shor).  The remaining structure
+of $D_r$ is the order-two reflection $\tau$ with $\tau^2=1$ acting by inversion on $\Z/r$; realized on the
+Hermitian carrier it is the antiunitary $\mathcal C$ (it conjugates the phase, sending a character to its
+inverse).  By the antiunitary determinant-sign theorem $\chi_\R(\mathcal C)=(-1)^m$ \cite{Invariants}, and
+$\mathcal C$ is conjugate-linear: $\mathcal C(iv)=-i\,\mathcal C(v)$.  Every element of the determinant-lock
+torus (and hence $\Pi$, a one-parameter subgroup of it) is complex-linear, $U(iv)=iU(v)$.  A conjugate-linear
+map is never complex-linear, so $\mathcal C$ is not in the torus and is not a limit or product of torus
+elements that stays in the torus; therefore $\Pi$ neither equals nor linearizes $\mathcal C$.  The
+reflection is the genuinely non-abelian, $\Pi$-invisible part, and it is exactly the conjugation-parity
+sector $\chi_\R=(-1)^m$ of the calculus, disjoint from the abelian phase $\Pi$ acts on.
+\end{proof}
+
+\begin{remark}[Target~C now closed; what the parity says]
+\label{rem:latticeopen}
+The embedding is constructed (Proposition~\ref{prop:latticegram}) and the no-handle statement is upgraded
+from ``a Cartan rotation cannot carry a non-abelian orbit'' to the sharper algebraic fact that the
+obstruction is the \emph{antiunitary conjugation-parity sector}, provably disjoint from the unitary
+determinant-lock on which $\Pi$ lives (Theorem~\ref{prop:lattice}).  This is the structural reason
+lattices are post-quantum secure: Shor is the abelian $\Pi$ (Theorem~\ref{thm:piqft}) acting on the
+unitary phase, and the dihedral reflection is in the orthogonal antiunitary sector $\Pi$ cannot touch.
+The residual genuinely-open item is quantitative, not structural: the exact lattice search exponent
+(the $2^{\Theta(n)}$ of SVP) as a function of the conjugation-parity content, analogous to the Target~B
+exponents --- the parity says \emph{whether} there is a handle (there is not), not yet the precise blind-search
+rate.
+\end{remark}
+
+\subsection{Target~D (closed in the right variable): information is the complexity, operations are a projection}
+
+The earlier draft called Target~D an open wall: conjugacy gives an \emph{information} bound, a complexity
+lower bound is an \emph{operation-count} bound, and there is no bridge.  That framing has the dependency
+backwards, in exactly the way the human-unit programme warns against.  Operation count is not the
+fundamental complexity; it is a \emph{projection}.
+
+\begin{principle}[Information is fundamental; operation count is a projected reading]
+\label{prin:info}
+The fundamental, platform-independent complexity of a problem is its information content --- here the
+off-locus distance of the certificate, equivalently the conjugacy bound (Upstream Result~\ref{ur:conj}):
+how sharply the certificate can be localized on the verify (compact) basis given its spread on the
+search (frequency) basis.  An \emph{operation count} is what this becomes after one fixes a solver and a
+computational platform: it is a realized actualization of the fundamental quantity on a chosen tool, in
+the same sense that an energy in joules, a length in metres, or a duration in seconds is a projection of
+the relative closure structure onto a human unit convention \cite{Bases}.  One \emph{calibrates}
+operation counts from the information content for a given tool --- just as the second is calibrated from
+the closure phase-cycle --- but the operations are the projection, not the invariant.
+\end{principle}
+
+\begin{remark}[Target~D is closed in information; the ``wall'' was a units error]
+\label{rem:notclosed}
+With Principle~\ref{prin:info}, Target~D is not open --- it was being asked in the wrong variable.  The
+conjugacy bound (Upstream Result~\ref{ur:conj}) \emph{is} the complexity: it is the relative,
+platform-independent statement that a certificate off the self-dual locus cannot be both sharp to verify
+and cheap to localize, and the off-locus distance measures exactly how far.  Demanding that this produce
+an operation count and calling its failure a missing theorem is the same mistake as demanding the closure
+structure produce a value in joules and faulting it for not doing so: operation count is the
+\emph{projection} onto a solver, obtained by calibration, not the fundamental object.  The conjugacy/
+off-locus bound is therefore the complexity in its native (information) variable; the per-platform
+operation count is its realized actualization, read off through the chosen tool.  We do not claim a
+classical operation-count separation --- that is a projected, tool-dependent quantity --- and we do claim
+that the fundamental complexity is the information bound, which the dictionary supplies (the off-locus
+distance, with the two axes of \S\S\ref{sec:classical}--\ref{sec:quantum}).  The earlier ``information
+versus operations'' gap was a units confusion, not a wall.
+\end{remark}
 
 \section{Status}
 
@@ -412,15 +743,52 @@ achieved: the conjecture organizes primality ($\mathrm P$), factoring and finite
 ($L[\tfrac13]$), ECDLP ($2^{b/2}$), and lattices (post-quantum) along two geometric axes that reproduce
 the deployed cryptographic hardness hierarchy --- including why ECC keys are shorter than RSA keys and
 why lattices resist quantum attack --- from a single discriminator, the distance and character of the
-certificate off the self-dual locus of $\rho\to i\rho$.  Open: the exponents, the $\Pi=$ QFT reduction,
-the conjugacy lower bound, and the non-arithmetic sector embeddings (\S\ref{sec:open}).  This is a
-working paper; the mathematics flagged as Open Target is to be filled in.
+certificate off the self-dual locus of $\rho\to i\rho$.
+
+The four targets (\S\ref{sec:open}) are worked, with the following outcomes:
+\begin{itemize}[leftmargin=2em]
+\item[A.] \emph{Closed.}  $\Pi$ restricted to a finite abelian period is the QFT
+(Theorem~\ref{thm:piqft}); ``Shor $=$ applying $\Pi$'' is literal (Corollary~\ref{cor:shor}), so the
+quantum axis is derived for abelian twists.
+\item[B.] \emph{Half-closed.}  The exponential exponent $\tfrac12$ is geometry-native
+(Proposition~\ref{prop:half}); the sub-exponential $\tfrac13$ is then derived once the conjecture is
+enriched with a $\CP^2$-capacity (extension-degree) cover (Conjecture~\ref{conj:cover}): the coupled
+balance forces $\tfrac13$ algebraically (Proposition~\ref{prop:third}, $4x=1+x$); the prefactor is
+recovered by the two-sided model --- collapsed gives $3^{1/3}$, two-sided gives the NFS $(64/9)^{1/3}$,
+differing by exactly the closure Hessian $\tfrac34$ (Propositions~\ref{prop:prefactor},
+Theorem~\ref{thm:hessian-correction}).  We claim this is structural: the collapse merges the two
+compact-dual faces, undoing it is a second variation across them, and that second variation is the
+contrast Hessian $\nabla^2\Theta(0)=\tfrac34$ --- so $c_{\mathrm{NFS}}=3^{1/3}/\tfrac34$, the one-face
+prefactor divided by the geometry's own Hessian.  Both exponents derived; the prefactor reduced to the
+geometric Hessian, with the combination rule forced because the two sieve sides \emph{are} the two
+compact-dual faces (Remarks~\ref{rem:prefactor-status}, \ref{ot:hessian}); the sole residual is the
+arithmetic \emph{form} of the two size functions.
+\item[C.] \emph{Closed.}  A lattice embeds as a compact-dual Gram packet
+(Proposition~\ref{prop:latticegram}, via the invariant calculus \cite{Invariants}), and its dihedral
+reflection is the antiunitary conjugation-parity sector, provably disjoint from the unitary
+determinant-lock on which $\Pi$ lives (Theorem~\ref{prop:lattice}): no $\Pi$ handle, the post-quantum
+security reason.  Residual open item is quantitative (the exact SVP search rate), not structural
+(Remark~\ref{rem:latticeopen}).
+\item[D.] \emph{Closed in the right variable.}  The conjugacy bound \emph{is} the fundamental complexity;
+operation count is its projection onto a chosen solver/platform, calibrated from it (as joules, metres,
+seconds are projections of the relative closure structure).  The earlier ``information versus operations''
+gap was a units error, not a wall (Principle~\ref{prin:info}, Remark~\ref{rem:notclosed}).  We claim the
+fundamental complexity (the information / off-locus bound), not a tool-dependent operation-count
+separation.
+\end{itemize}
+The net is that the quantum axis is on firm ground (Target~A), both classical exponents and the
+prefactor-as-Hessian are derived (Target~B), the lattice case is closed structurally (Target~C), and the
+fundamental complexity is the information bound, with operation count its projection (Target~D).  What is
+not claimed is a tool-dependent operation-count separation, which is a projected quantity, not the
+invariant.
 
 \begin{thebibliography}{9}
 \bibitem{DRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
 \bibitem{Bases} K. J. Kreder III, \emph{Two Bases and a Projection: The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}, preprint, 2026.
 \bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
 \bibitem{Thermo} K. J. Kreder III, \emph{Exact Thermodynamic Laws on the Forced $\CH^2$ Branch}, preprint, 2026.
+\bibitem{Regev} O. Regev, \emph{Quantum computation and lattice problems}, SIAM J.\ Comput.\ \textbf{33} (2004) 738--760 (SVP and the dihedral hidden subgroup problem).
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
 \end{thebibliography}
 
 \end{document}

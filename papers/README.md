@@ -57,6 +57,9 @@ formalization target.
 - `finite-closure-symmetry-ch2/` contains the new intrinsic finite closure
   symmetry manuscript, claim table, and Lean map for the rank-three carrier
   and rank-two local-frame structure on the FPL-selected `CH^2` branch.
+- `yang-mills-mass-gap/` contains the compact-dual mass-gap replacement paper,
+  generated PDF, and claim table for the theorem `H_CC^cd=(3/4)C_2`, closing
+  the former carrier-stiffness gap target without using the response jet.
 - `baryon-asymmetry-energy-loaded-residue/` contains the math-first working
   paper, claim table, and Lean map for baryon asymmetry as the odd projection
   of an energy-loaded residue line under the finite `CH^2` symmetry package.

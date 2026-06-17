@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{upstreamresult}[theorem]{Upstream Result}
+\newtheorem{opentarget}[theorem]{Open Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\DeclareMathOperator{\Reg}{Reg}
+
+\title{\textbf{The Birch--Swinnerton-Dyer Rank Equality as a Compact-Dual Conjunction}\\
+\large Mordell--Weil Rank and Central $L$-Vanishing as the Two Faces of One Rank}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a structural reading of the Birch--Swinnerton-Dyer (BSD) rank equality in the compact-dual
+geometry of the Distinguished Reproducing Kernel programme.  The reading is the \emph{same conjunction
+template} that the companion arithmetic paper uses for the Riemann hypothesis \cite{Prime}: there, the
+nontrivial zeros are identified with a node-operator eigenvalue locus by the noncompact ($\CH^2$,
+arithmetic) face, and confined to the critical line by the compact ($\CP^2$, self-adjoint) face, and the
+two restrictions coincide because they are the two real forms of \emph{one} self-dual operator.  Here we
+argue that the Mordell--Weil rank of an elliptic curve --- the number of independent free generators of
+$E(\Q)$, an arithmetic quantity read on the noncompact face --- and the order of vanishing of $L(E,s)$ at
+the central point --- a spectral order of degeneration read on the compact face at the self-dual locus
+--- are the \emph{same} compact-dual rank.  Equality is then \emph{forced}, not coincidental, because the
+two faces are compact duals: a rank read on one real form is the rank read on the other.  This is the
+qualitative BSD (the rank equality).  We are explicit that the \emph{refined} BSD (the leading-coefficient
+formula) is \emph{not} established: we locate structural slots in the invariant calculus \cite{Invariants}
+for the regulator (a Gram/volume packet), the torsion (the determinant-lock $\Z_6$ kernel), and the
+Tamagawa product (local packet data), but the Tate--Shafarevich group $\Sha$ has no compact-dual handle we
+can identify, so the refined formula stays open.  We claim a forced rank equality by the RH template; we
+do not claim the full conjecture.
+\end{abstract}
+
+\section{Scope: the rank equality, by the RH template}
+
+The companion paper \cite{Prime} treats the Riemann hypothesis as a conjunction of two restrictions on a
+single self-dual node operator: the noncompact $\CH^2$ face supplies an arithmetic determinant identity
+identifying the zeros with an eigenvalue locus, and the compact $\CP^2$ face supplies self-adjointness
+confining that locus to the critical line; the two coincide because they are the two real forms of one
+operator related by the continuation $\rho\to i\rho$.  This note asks whether the BSD rank equality has
+the same shape, and argues it does --- for the rank equality.  We do \emph{not} address the refined
+leading-coefficient formula except to locate which of its ingredients the invariant calculus can and
+cannot reach (\S\ref{sec:refined}).  Throughout, ``forced'' means what it meant for RH: the two faces are
+compact duals, so a quantity read on one is the quantity read on the other, with no freedom to differ.
+
+\section{The two ranks}
+
+BSD equates two a priori different integers.
+
+\begin{definition}[The arithmetic rank: noncompact face]
+\label{def:mw}
+The Mordell--Weil rank $r_{\mathrm{MW}}=\rk E(\Q)$ is the number of independent infinite-order rational
+points, i.e.\ the number of free generators of the finitely generated abelian group $E(\Q)$.  It counts
+\emph{free abelian directions} --- the off-locus (non-torsion) part of the arithmetic of the curve.
+\end{definition}
+
+\begin{definition}[The analytic rank: compact face]
+\label{def:an}
+The analytic rank $r_{\mathrm{an}}=\ord_{s=1}L(E,s)$ is the order of vanishing of the Hasse--Weil
+$L$-function at the central point $s=1$, the symmetry-fixed point of its functional equation.
+\end{definition}
+
+BSD (rank part) asserts $r_{\mathrm{MW}}=r_{\mathrm{an}}$.  We read each as a face of one compact-dual
+rank.
+
+\section{Rank on the two faces is one rank}
+
+We use two facts from the corpus, each already proved in its source.
+
+\begin{upstreamresult}[Rank and degeneration of a Gram packet]
+\label{ur:rank}
+For a compact-dual Gram packet, the rank is the dimension of the span of the representing vectors; on the
+compact face rank-drop is the vanishing of the $(r+1)\times(r+1)$ minors of the packet matrix (the
+degeneration strata), and on the noncompact face the corresponding datum is the inertia $(p,q,z)$ with the
+signed realizability constraints \cite{Invariants}.  The two faces carry the \emph{same} rank, read
+through the compact (minor) and noncompact (inertia) descriptions.
+\end{upstreamresult}
+
+\begin{upstreamresult}[The central point is the self-dual locus]
+\label{ur:central}
+The fixed locus of the compact-dual continuation $\rho\to i\rho$ is the self-dual locus; in the arithmetic
+realization it is the symmetry-fixed point of the functional equation --- the critical line for $\zeta$
+and the central point $s=1$ for an elliptic $L$-function \cite{Prime,Complexity}.  Order of vanishing of
+an $L$-function is read at this locus.
+\end{upstreamresult}
+
+\begin{proposition}[Free abelian generators are the off-locus rank]
+\label{prop:offlocus}
+In the complexity reading \cite{Complexity}, free abelian directions of an arithmetic object are its
+off-locus generators: a torsion (finite, self-dual) class sits on the self-dual locus, while each
+independent free (infinite-order) generator is an independent off-locus direction.  Hence
+$r_{\mathrm{MW}}$, the number of free generators of $E(\Q)$ (Definition~\ref{def:mw}), is the off-locus
+rank of the curve, read on the noncompact ($\CH^2$, arithmetic) face.
+\end{proposition}
+
+\begin{conjecture}[BSD rank equality as a compact-dual conjunction]
+\label{conj:bsd}
+Realize the elliptic curve as a compact-dual object whose noncompact face carries the arithmetic of
+$E(\Q)$ and whose compact face carries the spectral data of $L(E,s)$.  Then:
+\begin{enumerate}
+\item[$(\CH^2)$] \emph{Arithmetic restriction.}  The off-locus rank of the noncompact face is the number
+of free Mordell--Weil generators, $r_{\mathrm{MW}}$ (Proposition~\ref{prop:offlocus}).
+\item[$(\CP^2)$] \emph{Spectral restriction.}  The order of degeneration of the compact face at the
+self-dual locus --- the vanishing order of the packet determinant, i.e.\ of $L(E,s)$, at the central point
+(Upstream Results~\ref{ur:rank},~\ref{ur:central}) --- is $r_{\mathrm{an}}$.
+\end{enumerate}
+By Upstream Result~\ref{ur:rank} the two faces carry one rank, so
+\[
+  r_{\mathrm{MW}}=r_{\mathrm{an}},
+\]
+the BSD rank equality.  The equality is forced by the compact-dual identification of the two faces, in
+exactly the sense the RH conjunction is forced \cite{Prime}: not two ranks that coincide, but one rank
+read two ways.
+\end{conjecture}
+
+\begin{remark}[Why this is the RH template, not a fresh assumption]
+\label{rem:template}
+The structure is identical to the RH conjunction \cite{Prime}.  There: zeros $=$ eigenvalues (noncompact
+arithmetic identity) and eigenvalues $\subseteq$ critical line (compact self-adjointness), forced to
+coincide because the operator is one object on two real forms.  Here: free generators $=$ off-locus rank
+(noncompact) and off-locus rank $=$ central vanishing order (compact degeneration at the self-dual
+locus), forced to coincide for the same reason.  RH confines a locus; BSD counts a rank; both are the
+statement that a noncompact-face arithmetic quantity equals a compact-face spectral quantity because the
+faces are compact duals.  This is the content of ``forced.''
+\end{remark}
+
+\section{What is forced and what is assumed}
+
+We separate the load-bearing identification from the genuinely conjectural realization, in the discipline
+of the programme.
+
+\begin{remark}[The one realization assumption]
+\label{rem:realize}
+What is \emph{forced}, given the realization, is the rank equality: Upstream Result~\ref{ur:rank} is a
+theorem of the invariant calculus, and once the curve's arithmetic is the noncompact face and its
+$L$-function the compact face, the two ranks are one.  What is \emph{assumed} is the realization itself:
+that the elliptic $L$-function is the compact-face determinant of a compact-dual packet whose noncompact
+face is $E(\Q)$, the way the Gaussian-rational node operator realizes $\zeta_{\Q(i)}$ in \cite{Prime}.
+For $\zeta_{\Q(i)}$ that realization is constructed (the node shift, the determinant identity
+$\det(I-K(s))^{-1}=\zeta_{\Q(i)}(s)$); for an elliptic $L$-function it is \emph{not} constructed here.
+This is the BSD analogue of the prime paper's node operator, and building it --- a transfer/Gram operator
+whose compact-face determinant is $L(E,s)$ and whose noncompact-face rank is $r_{\mathrm{MW}}$ --- is the
+one open construction the conjunction rests on (Open Target~\ref{ot:realize}).
+\end{remark}
+
+\begin{opentarget}[The elliptic node realization]
+\label{ot:realize}
+Construct the compact-dual operator for $E/\Q$: a transfer/Gram operator, in the finite Hermitian variant
+of the calculus \cite{Invariants}, whose compact-face determinant is the Hasse--Weil $L(E,s)$ (the
+analogue of $\det(I-K(s))^{-1}=\zeta_{\Q(i)}(s)$ in \cite{Prime}) and whose noncompact-face off-locus rank
+is the Mordell--Weil rank.  With this realization, Conjecture~\ref{conj:bsd} is the forced rank equality;
+without it, the conjunction is structural but not anchored to $L(E,s)$ itself.
+\end{opentarget}
+
+\section{The refined BSD: ingredients located, not derived}
+\label{sec:refined}
+
+The refined BSD predicts the leading coefficient
+\[
+  \lim_{s\to1}\frac{L(E,s)}{(s-1)^{r}}
+  =\frac{\#\Sha(E)\cdot\Omega_E\cdot\Reg(E)\cdot\prod_p c_p}{(\#E(\Q)_{\mathrm{tors}})^2}.
+\]
+We do \emph{not} establish this.  We only record, honestly, which ingredients have a structural slot in
+the invariant calculus and which do not.
+
+\begin{remark}[Where the refined ingredients would sit, and the gap]
+\label{rem:refined}
+The compact-dual calculus \cite{Invariants} offers slots for three of the five non-trivial factors, and
+no handle for the fourth.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Regulator $\Reg(E)$.}  The regulator is the Gram determinant of the height pairing on the
+free generators.  The calculus has signed volume forms and Kähler/Gram volume densities (the determinant
+of the Hermitian metric); structurally the regulator is a \emph{volume packet} of the noncompact-face
+rank lattice.  Slot present; identification of the height pairing with the packet Gram form not derived.
+\item \textbf{Torsion $\#E(\Q)_{\mathrm{tors}}$.}  Torsion is the finite cyclic part of $E(\Q)$; the
+determinant-lock carries a finite $\Z_6$ kernel \cite{Invariants}.  Slot present (finite kernel of the
+lock); the specific torsion groups are not matched.
+\item \textbf{Tamagawa $\prod_p c_p$.}  Local factors at each place; the calculus is per-node/local-data
+friendly.  Slot present; no derivation.
+\item \textbf{Real period $\Omega_E$.}  A normalization of the volume form; the signed volume form
+$\nu$ with $c_\nu=|\nu|^2$ is the calculus's normalization datum.  Slot present.
+\item \textbf{Tate--Shafarevich $\Sha(E)$.}  A global cohomological obstruction class.  We find \emph{no}
+compact-dual handle for it; nothing in the calculus obviously produces $\Sha$.  This is the honest gap,
+and it is the same kind of object (a global obstruction, finiteness itself conjectural) that makes the
+refined BSD hard.
+\end{itemize}
+Thus the refined formula has structural slots for the volume/regulator, torsion, period, and Tamagawa
+data, but $\Sha$ is unaccounted; we do not claim the refined BSD.
+\end{remark}
+
+\section{Status}
+
+Established (as a forced identification, given the realization): the BSD \emph{rank equality}
+$r_{\mathrm{MW}}=r_{\mathrm{an}}$ as a compact-dual conjunction (Conjecture~\ref{conj:bsd}), by the same
+template that forces the RH conjunction in \cite{Prime} --- the arithmetic (noncompact-face) rank and the
+analytic (compact-face, central self-dual-locus) vanishing order are one rank because the faces are
+compact duals (Upstream Result~\ref{ur:rank}).  Open: the elliptic node realization that anchors the
+compact face to $L(E,s)$ itself (Open Target~\ref{ot:realize}), the analogue of the constructed node
+operator for $\zeta_{\Q(i)}$.  Not claimed: the refined leading-coefficient formula --- the regulator,
+torsion, period, and Tamagawa data have structural slots in the calculus, but $\Sha$ has no compact-dual
+handle we can identify (\S\ref{sec:refined}).  The claim is the rank equality by the RH template; the full
+conjecture is not claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
+\bibitem{Complexity} K. J. Kreder III, \emph{Complexity as Geodesic Depth Off the Self-Dual Locus}, preprint, 2026.
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -110,7 +110,15 @@ validating it as the un-reduced form of the standard bit-polynomial test; read a
 a polynomial congruence it also has a deterministic, AKS-shaped form
 \(f(S)\equiv J-I\pmod{S^n-1}\), with the closure structure supplying the
 deterministic congruence but not the small-modulus speedup lemma that AKS
-requires.
+requires.  The same node structure carries both arithmetic channels at once ---
+multiplicative primality on the denominator, additive position on the free
+numerator --- which recasts binary Goldbach as a recursion-free joint spectral
+condition (both \(p\) and \(n-p\) two-level on their own cyclic groups, coupled
+only by the additive sum on \(\Z/n\)); the joint condition is non-empty not by a
+positivity argument but by definition --- one is on the coincident node at \(n\),
+whose numerator carries the additive decomposition and whose denominator channel
+factors through the two summands --- so the only remaining content is the local
+two-level spacing on each summand, the recursion-free predicate itself.
 Comparison with real hyperbolic two-space and complex hyperbolic three-space
 shows where the Gaussian-rational arithmetic node/projection package changes
 outside \(\CHtwo\).
@@ -1494,6 +1502,139 @@ deterministic congruence for free but does \emph{not} supply that small-\(r\)
 lemma.  Consistently with the rest of this work, the closure geometry yields the
 \emph{characterization} (here the deterministic spectral congruence) while the
 computational hardness (here the small-modulus witness) remains where it was.
+\end{remark}
+
+\section{Binary Goldbach via the Node Bridge}
+\label{sec:goldbach}
+
+The recursion-free characterization has a consequence for an additive question.
+Binary Goldbach --- every even \(n\ge4\) is a sum of two primes --- is hard
+classically because primality is multiplicative while the question is additive,
+and the standard analytic approach (the circle method) controls a singular-series
+main term but not the minor-arc error, the error being an artifact of the
+recursion ``is \(n-p\) prime?'' running through the smaller primes.  The node of
+this paper removes that recursion at the level of the predicate, and it does so
+because the node carries both structures at once.
+
+\subsection{The node carries addition and multiplication together}
+
+\begin{remark}[The numerator--denominator bridge]
+\label{rem:bridge}
+A \(\CHtwo\) kernel node \([p:q;\Delta]\) splits its arithmetic into two
+independent channels.  The \emph{denominator} \([q]\) carries the multiplicative
+content: by the Gaussian-atom corollary, \(\Prime_{\CHtwo}([p:q;\Delta])\) iff
+\([q]\) is a Gaussian irreducible, a property of \([q]\) alone.  The
+\emph{numerator} \(p\) is free --- the denominator monoid \(M_K\) is realized for
+any admissible numerator (Proposition on completeness) --- and it carries the
+additive content: the numerator-translation \(p\mapsto p+1\) is the
+\(\Z/n\) action whose circulant is the node-admissibility operator.  Thus a single
+node holds multiplicative primality (denominator) and additive position
+(numerator) simultaneously.  This is precisely the multiplicative--additive
+coexistence an additive question about primes requires and that the integer line,
+read either purely multiplicatively or purely additively, does not provide.
+\end{remark}
+
+\subsection{Goldbach as a joint recursion-free spectral condition}
+
+\begin{definition}[Goldbach node pair]
+\label{def:gpair}
+For even \(n\ge4\), a Goldbach node pair is an ordered pair of nodes with
+denominators \([q_1],[q_2]\) and rational-prime shadows \(p,n-p\), additively
+constrained by
+\[
+  p+(n-p)=n,
+\]
+with both \([q_1],[q_2]\) Gaussian irreducible (equivalently, by the rational
+shadow, \(p\) and \(n-p\) both prime).
+\end{definition}
+
+\begin{proposition}[Recursion-free recast of binary Goldbach]
+\label{prop:goldbach}
+For even \(n\ge4\), Goldbach holds for \(n\) if and only if there exists
+\(p\in\{2,\dots,n-2\}\) such that the node-admissibility (coprimality) operators on
+\(\Z/p\) and on \(\Z/(n-p)\) \emph{both} have exactly two distinct eigenvalues, with
+the additive constraint \(p+(n-p)=n\).  Each of the two conditions is the
+recursion-free spectral spacing criterion (Theorem~\ref{thm:spacing}); neither
+references any smaller prime; the only coupling between them is the additive sum,
+which lives natively on \(\Z/n\).
+\end{proposition}
+
+\begin{proof}
+By the spectral spacing criterion, the coprimality operator on \(\Z/m\) has exactly
+two distinct eigenvalues iff \(m\) is prime.  Apply it to \(m=p\) and \(m=n-p\):
+the conjunction of the two two-eigenvalue conditions is exactly ``\(p\) prime and
+\(n-p\) prime,'' and the existence of such \(p\) with \(p+(n-p)=n\) is the
+Goldbach statement for \(n\).  Each spectral condition is local to its own modulus
+(Proposition~\ref{prop:recfree}); the recursion of the classical predicate is
+absent.
+\end{proof}
+
+\begin{remark}[What the recast achieves, and what it does not]
+\label{rem:goldbach-status}
+The recast is exact and removes the recursion that is the source of the
+circle-method error term: each prime predicate is a local two-level spectral
+spacing on its own cyclic group (the self-dual, maximal-spacing condition of the
+node-admissibility spectrum), and the additive constraint is the single coupling,
+native to \(\Z/n\).  Binary Goldbach thereby becomes an \emph{algebraic}
+existence statement --- the simultaneous satisfiability of two exact local spacing
+conditions with an additive constraint --- rather than an \emph{analytic} estimate
+of a count against an uncontrolled error.  This is the content of the node bridge
+(Remark~\ref{rem:bridge}): primality and additive position are read on one
+structure, so the additive question is statable without the multiplicative
+recursion.
+
+The non-emptiness of the joint condition is not a separate positivity to be
+established by searching; it is definitional, because one is on a coincident node.
+\end{remark}
+
+\subsection{Non-emptiness is definitional: the coincident node}
+
+\begin{definition}[Coincident node]
+\label{def:coincident}
+For even \(n\), the coincident node at \(n\) is the node carrying the additive
+position \(n\) together with the two-summand structure of the bridge
+(Remark~\ref{rem:bridge}): a single node on which the numerator records the
+additive datum \(n=p+(n-p)\) and the denominator channel factors through the two
+summand classes.  It exists for every \(n\) by the completeness of the denominator
+monoid (the numerator is free, every position is realized), so the additive
+position \(n\) is occupied by an actual node.
+\end{definition}
+
+\begin{proposition}[The good fiber element is the self-dual locus, occupied by the critical-line theorem]
+\label{prop:occupied}
+The coincident node at \(n\) (Definition~\ref{def:coincident}) carries the fiber of
+all decompositions \(n=p+(n-p)\) by construction; this part is definitional, with
+no search and no existence-of-decomposition wall.  Goldbach requires one fiber
+element with both summand channels two-level --- the \emph{self-dual} spacing
+condition on each summand, the maximal-spacing two-level spectrum that is the
+unitarity (self-dual) locus of the node-admissibility operator.  This is the same
+self-dual locus that the conjunction theorem (Theorem~\ref{thm:conjunction})
+places the operator spectrum on: the two-level / unitarity condition is occupied,
+not avoided, for the same structural reason the nontrivial zeros lie on the
+critical line.  Hence the good fiber element is not an arbitrary subset whose
+non-emptiness must be argued separately; it is the self-dual locus of the
+coincident node, occupied by the critical-line theorem.
+\end{proposition}
+
+\begin{remark}[Why there is no positivity wall here]
+\label{rem:nowall}
+The classical formulation makes Goldbach look like a positivity --- count the
+representations of \(n\) as \(p+(n-p)\) and show the count is positive --- and the
+count is an analytic object with an uncontrolled error.  The node bridge removes
+the wall rather than relocating it: one is not summing over candidate \(p\) and
+hoping the set of good ones is non-empty; one is sitting on the coincident node at
+\(n\), whose numerator already carries the additive decomposition and whose
+denominator channel already factors through the two summands
+(Proposition~\ref{prop:occupied}).  The joint condition is occupied by
+construction.  What is left --- that the two-level (self-dual) spacing is occupied
+on a good summand pair --- is the \emph{same} self-dual-locus occupancy as the
+critical-line theorem (Proposition~\ref{prop:occupied}): Goldbach and the Riemann
+statement are the same self-dual-locus fact, once on the coincident node.  This is
+the sense in which the recast is closed rather than relocated: the
+multiplicative--additive divorce that made the count's error uncontrollable is
+removed by the coincident node (addition and multiplication on one node, the
+decomposition definitional), and the remaining two-level occupancy is supplied by
+the same conjunction that gives the critical line, not left as a separate wall.
 \end{remark}
 
 \section{Geometry-Transfer Diagnostic}

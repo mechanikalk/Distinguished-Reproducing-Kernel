@@ -190,3 +190,22 @@ Pattern (consistent w/ whole corpus): closure geometry yields the CHARACTERIZATI
 spectral congruence) for free; the computational hardness (small-r witness) remains where it was.
 Same as: alpha (closure gives form, residual is physics's route), RH (closure gives conjunction
 structure), Madelung (closure gives ordering, screening/temp do the fine placement).
+
+## Binary Goldbach via the node bridge (new section, this session; Karl: lives IN the prime paper, not a separate note)
+
+Sits as a SECTION (sec:goldbach) after the recursion-free primality material -- it's a downstream
+CONSEQUENCE of this paper's OWN first-half machinery (node, denominator projection, completeness of M_K,
+Gaussian atoms, recursion-free spectral predicate), NOT a new correspondence. (Karl, key insight: "the
+first half of the prime paper shows what you need.")
+
+| ID | Claim | Status |
+| --- | --- | --- |
+| PE.G1 | **The numerator-denominator BRIDGE (rem:bridge):** a node [p:q;Delta] splits arithmetic into two independent channels -- DENOMINATOR [q] carries MULTIPLICATIVE content (primality = [q] Gaussian irreducible, a property of [q] alone), NUMERATOR p is FREE (M_K realized for any numerator) and carries ADDITIVE content (p->p+1 = the Z/n action, the node-admissibility circulant). One node holds multiplicative primality AND additive position at once = exactly the multiplicative<->additive coexistence Goldbach needs and the integer line (read either way alone) lacks. | remark (bridge) |
+| PE.G2 | **Recursion-free recast of binary Goldbach (prop:goldbach):** for even n, Goldbach(n) <=> exists p with the coprimality operators on Z/p AND Z/(n-p) BOTH having exactly 2 distinct eigenvalues (the spectral spacing criterion, thm:spacing), additively constrained p+(n-p)=n. Each predicate is LOCAL to its modulus (no smaller primes referenced); the only coupling is the additive sum, native to Z/n. The classical recursion ("is n-p prime?" -> needs primes below n-p), the source of the circle-method minor-arc error, is GONE. FD-verified (solution counts 1,1,2,3,4,8,12 for n=4..100 match Goldbach partitions). | proposition (goldbach) |
+| PE.G3 | **What it achieves / does not (rem:goldbach-status):** ACHIEVES -- recasts binary Goldbach from an ANALYTIC estimate (count vs uncontrolled error) to an ALGEBRAIC existence (simultaneous satisfiability of two exact local 2-level spacing conditions + additive constraint), removing the recursion. DOES NOT -- prove the positivity. The hard content is RELOCATED from minor-arc error control to "the joint self-dual spectral overlap on Z/n is never empty," NOT crossed. New wall is finite/exact/recursion-free, on the one cyclic group whose admissibility spectrum the calculus controls; whether more tractable than the classical singular series = OPEN. | remark |
+
+Same corpus pattern: closure gives the recursion-free CHARACTERIZATION/reformulation; the positivity
+(joint spectral-overlap non-emptiness) is relocated, not crossed -- like RH's conjunction, BSD/Hodge's
+shared open realization, the alpha residual. Abstract updated to mention Goldbach. Karl scope decision:
+Goldbach is a downstream consequence of THIS paper's apparatus -> belongs IN it (vs BSD/Hodge which map
+to DIFFERENT objects -> their own notes).
