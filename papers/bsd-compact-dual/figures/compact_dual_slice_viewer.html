@@ -54,6 +54,31 @@
       cursor: grab;
     }
     #view:active { cursor: grabbing; }
+    .view-presets {
+      position: absolute;
+      z-index: 5;
+      left: 12px;
+      top: 162px;
+      display: grid;
+      gap: 5px;
+    }
+    .view-presets button {
+      width: 42px;
+      min-height: 30px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border-color: rgba(148, 163, 184, 0.78);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.10);
+      font-size: 11px;
+      line-height: 1;
+    }
+    .view-presets button.active {
+      border-color: #0f172a;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.16);
+    }
     .view-menu {
       position: absolute;
       z-index: 4;
@@ -70,6 +95,7 @@
       background: rgba(255, 255, 255, 0.88);
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
       backdrop-filter: blur(10px);
+      overflow: visible;
     }
     .menu-group {
       display: flex;
@@ -107,6 +133,66 @@
       height: 30px;
       padding: 4px 7px;
       font-size: 12px;
+    }
+    .view-menu select:disabled {
+      color: #94a3b8;
+      background: #f1f5f9;
+      cursor: not-allowed;
+    }
+    .overlay-picker {
+      position: relative;
+      min-width: 108px;
+    }
+    .overlay-picker[open] {
+      z-index: 20;
+    }
+    .overlay-picker summary {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+    .overlay-picker summary::-webkit-details-marker { display: none; }
+    .overlay-menu {
+      position: absolute;
+      z-index: 24;
+      top: 34px;
+      left: 0;
+      width: 245px;
+      max-height: min(360px, calc(100vh - 145px));
+      overflow: auto;
+      display: grid;
+      gap: 5px;
+      padding: 9px;
+      border: 1px solid rgba(203, 213, 225, 0.96);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .overlay-menu label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      color: #334155;
+      font-size: 12px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+    .overlay-menu input {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
     }
     .compact-range {
       display: grid;
@@ -265,8 +351,12 @@
         grid-template-rows: 68vh auto;
       }
       .view-menu {
-        max-height: 42%;
-        overflow: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .view-presets {
+        top: 162px;
+        bottom: auto;
       }
       .view-key {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -284,6 +374,15 @@
   <section class="viewer-stack">
     <div class="view-frame">
       <canvas id="view" width="1200" height="820" aria-label="Rotatable compact-dual 3D slice viewer"></canvas>
+      <nav class="view-presets" aria-label="Preset view buttons">
+        <button data-view="iso" class="active" title="Isometric view">Iso</button>
+        <button data-view="front" title="Front view">F</button>
+        <button data-view="back" title="Back view">B</button>
+        <button data-view="left" title="Left view">L</button>
+        <button data-view="right" title="Right view">R</button>
+        <button data-view="top" title="Top view">Top</button>
+        <button data-view="bottom" title="Bottom view">Bot</button>
+      </nav>
       <nav class="view-menu" aria-label="Compact-dual viewer controls">
         <div class="menu-group">
           <span class="menu-title">Mode</span>
@@ -316,11 +415,27 @@
           </select>
         </div>
         <div class="menu-group">
+          <span class="menu-title">Show</span>
+          <details class="overlay-picker" id="overlayPicker">
+            <summary id="overlaySummary">Overlays</summary>
+            <div class="overlay-menu" role="group" aria-label="Additional invariant slice overlays">
+              <label><input type="checkbox" data-overlay-slice="shellFamily" />Dε shell</label>
+              <label><input type="checkbox" data-overlay-slice="h3zero" />H3 = 0</label>
+              <label><input type="checkbox" data-overlay-slice="h2zero" />H2 = 0</label>
+              <label><input type="checkbox" data-overlay-slice="h1zero" />H1 = 0</label>
+              <label><input type="checkbox" data-overlay-slice="bisectorPlus" />B+ bisector</label>
+              <label><input type="checkbox" data-overlay-slice="bisectorMinus" />B- bisector</label>
+              <label><input type="checkbox" data-overlay-slice="gaussianUnits" />Gaussian units</label>
+            </div>
+          </details>
+        </div>
+        <div class="menu-group">
           <span class="menu-title">Coord</span>
           <div class="buttons">
             <button data-coord="affine" class="active">Affine</button>
             <button data-coord="hermitian">Hermitian</button>
             <button data-coord="metric">Metric</button>
+            <button data-coord="spacetime">3+1</button>
           </div>
         </div>
         <div class="menu-group">
@@ -355,7 +470,7 @@
           <span class="menu-title">Cam</span>
           <div class="buttons">
             <button data-camera="orthographic" class="active">Ortho</button>
-            <button data-camera="perspective">Persp</button>
+            <button data-camera="cinematic">Auto</button>
           </div>
         </div>
         <div class="compact-range">
@@ -370,6 +485,10 @@
           <label for="shells">Shells <output id="shellsValue">3</output></label>
           <input id="shells" type="range" min="1" max="8" step="1" value="3" />
         </div>
+        <div class="compact-range">
+          <label for="netDensity">Net <output id="netDensityValue">3</output></label>
+          <input id="netDensity" type="range" min="1" max="5" step="1" value="3" />
+        </div>
         <button id="reset">Reset</button>
       </nav>
       <div class="legend view-key" aria-label="Compact-dual viewer key">
@@ -381,6 +500,7 @@
         <div><span class="swatch" style="background:#d946ef"></span>inert Gaussian shadow</div>
         <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#e2e8f0,#f97316)"></span>signed invariant low / fixed / high</div>
         <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#facc15)"></span>positive invariant weak / strong</div>
+        <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#e2e8f0,#f97316)"></span>3+1: geometry is V1,V2,V3; color reads scalar S</div>
       </div>
     </div>
     <section class="projection-strip" aria-label="Stereographic projection panels">
@@ -410,6 +530,12 @@
       Hermitian mode plots the reduced Hermitian lift
       <code>zz*</code> by the Stokes coordinates
       <code>(2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)</code>.
+    </p>
+    <p>
+      The 3+1 projection uses the rotational split
+      <code>zz* = (S I + V_i sigma_i)/2</code>: the displayed axes are
+      <code>V1,V2,V3</code>, while the scalar <code>S=|z1|^2+|z2|^2</code>
+      is read by color, not rendered as a fourth axis.
     </p>
     <p>
       Same drawn sphere, two endpoint readings.  That is the compact-dual
@@ -452,12 +578,17 @@ const zoomEl = document.getElementById("zoom");
 const opacityEl = document.getElementById("opacity");
 const shellsEl = document.getElementById("shells");
 const shellsValue = document.getElementById("shellsValue");
+const netDensityEl = document.getElementById("netDensity");
+const netDensityValue = document.getElementById("netDensityValue");
 const sliceSelect = document.getElementById("sliceSelect");
 const fieldSelect = document.getElementById("fieldSelect");
+const overlaySummary = document.getElementById("overlaySummary");
+const overlayChecks = Array.from(document.querySelectorAll("input[data-overlay-slice]"));
 const modeButtons = Array.from(document.querySelectorAll("button[data-mode]"));
 const coordButtons = Array.from(document.querySelectorAll("button[data-coord]"));
 const networkButtons = Array.from(document.querySelectorAll("button[data-network]"));
 const cameraButtons = Array.from(document.querySelectorAll("button[data-camera]"));
+const presetButtons = Array.from(document.querySelectorAll("button[data-view]"));
 const reset = document.getElementById("reset");
 
 const colors = {
@@ -469,6 +600,16 @@ const colors = {
   green: "#2a9d8f"
 };
 
+const overlayColors = [
+  "#f59e0b",
+  "#14b8a6",
+  "#8b5cf6",
+  "#ef4444",
+  "#22c55e",
+  "#0ea5e9",
+  "#e11d48"
+];
+
 let mode = "overlay";
 let coordMode = "affine";
 let networkMode = "off";
@@ -479,6 +620,144 @@ let yaw = -0.65;
 let pitch = 0.42;
 let dragging = false;
 let last = {x: 0, y: 0};
+let viewAnimation = null;
+let cinematicAnimation = null;
+let cinematicIndex = 0;
+
+const presetViews = {
+  iso: {yaw: -0.65, pitch: 0.42},
+  front: {yaw: 0, pitch: 0},
+  back: {yaw: Math.PI, pitch: 0},
+  left: {yaw: Math.PI / 2, pitch: 0},
+  right: {yaw: -Math.PI / 2, pitch: 0},
+  top: {yaw: 0, pitch: 1.45},
+  bottom: {yaw: 0, pitch: -1.45}
+};
+
+const cinematicViews = [
+  {yaw: -0.65, pitch: 0.42},
+  {yaw: 0, pitch: 0},
+  {yaw: Math.PI / 2, pitch: 0},
+  {yaw: 0.72, pitch: 0.78},
+  {yaw: Math.PI, pitch: 0},
+  {yaw: -Math.PI / 2, pitch: 0},
+  {yaw: -0.95, pitch: -0.62},
+  {yaw: 0, pitch: 1.45},
+  {yaw: 2.35, pitch: 0.70},
+  {yaw: 0, pitch: -1.45}
+];
+
+function shortestAngleDelta(from, to) {
+  return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+}
+
+function easeView(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function setPresetActive(key) {
+  presetButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.view === key));
+}
+
+function clearPresetActive() {
+  presetButtons.forEach(btn => btn.classList.remove("active"));
+}
+
+function cancelViewAnimation() {
+  if (viewAnimation !== null) {
+    cancelAnimationFrame(viewAnimation);
+    viewAnimation = null;
+  }
+}
+
+function setCameraActive() {
+  cameraButtons.forEach(b => b.classList.toggle("active", b.dataset.camera === cameraMode));
+}
+
+function stopCinematic() {
+  if (cinematicAnimation !== null) {
+    cancelAnimationFrame(cinematicAnimation);
+    cinematicAnimation = null;
+  }
+}
+
+function cinematicStep(from, to, started, duration, now) {
+  const t = Math.min(1, (now - started) / duration);
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * t);
+  yaw = from.yaw + shortestAngleDelta(from.yaw, to.yaw) * e;
+  pitch = Math.max(-1.45, Math.min(1.45, from.pitch + (to.pitch - from.pitch) * e));
+  drawScene();
+  if (cameraMode !== "cinematic") {
+    cinematicAnimation = null;
+    return;
+  }
+  if (t < 1) {
+    cinematicAnimation = requestAnimationFrame(nextNow => cinematicStep(from, to, started, duration, nextNow));
+    return;
+  }
+  cinematicIndex = (cinematicIndex + 1) % cinematicViews.length;
+  startCinematicLeg({yaw, pitch}, cinematicViews[cinematicIndex]);
+}
+
+function startCinematicLeg(from, to) {
+  const started = performance.now();
+  const duration = 7600;
+  cinematicAnimation = requestAnimationFrame(now => cinematicStep(from, to, started, duration, now));
+}
+
+function startCinematic() {
+  cancelViewAnimation();
+  stopCinematic();
+  clearPresetActive();
+  cameraMode = "cinematic";
+  setCameraActive();
+  cinematicIndex = 0;
+  startCinematicLeg({yaw, pitch}, cinematicViews[cinematicIndex]);
+  drawScene();
+}
+
+function setCameraMode(nextMode) {
+  stopCinematic();
+  cameraMode = nextMode;
+  setCameraActive();
+  if (cameraMode === "cinematic") {
+    startCinematic();
+  } else {
+    drawScene();
+  }
+}
+
+function animateToView(key) {
+  const target = presetViews[key];
+  if (!target) return;
+  setCameraMode("orthographic");
+  cancelViewAnimation();
+  setPresetActive(key);
+  const startYaw = yaw;
+  const startPitch = pitch;
+  const yawDelta = shortestAngleDelta(startYaw, target.yaw);
+  const pitchDelta = target.pitch - startPitch;
+  const started = performance.now();
+  const duration = 560;
+
+  function step(now) {
+    const t = Math.min(1, (now - started) / duration);
+    const e = easeView(t);
+    yaw = startYaw + yawDelta * e;
+    pitch = Math.max(-1.45, Math.min(1.45, startPitch + pitchDelta * e));
+    drawScene();
+    if (t < 1) {
+      viewAnimation = requestAnimationFrame(step);
+    } else {
+      yaw = target.yaw;
+      pitch = target.pitch;
+      viewAnimation = null;
+      drawScene();
+    }
+  }
+
+  viewAnimation = requestAnimationFrame(step);
+}
 
 const sliceDefs = {
   imz2: {
@@ -600,6 +879,33 @@ function shellCount() {
   return Math.max(1, Math.min(8, Math.round(Number(shellsEl.value) || 3)));
 }
 
+function netDensity() {
+  return Math.max(1, Math.min(5, Math.round(Number(netDensityEl.value) || 3)));
+}
+
+function isSpacetimeView() {
+  return coordMode === "spacetime";
+}
+
+function selectedOverlaySliceKeys() {
+  return overlayChecks
+    .filter(check => check.checked)
+    .map(check => check.dataset.overlaySlice)
+    .filter(key => sliceDefs[key] && sliceDefs[key].kind !== "coordinate");
+}
+
+function updateOverlaySummary() {
+  const count = selectedOverlaySliceKeys().length;
+  overlaySummary.textContent = count ? `Overlays ${count}` : "Overlays";
+}
+
+function updateSliceControlState() {
+  sliceSelect.disabled = isSpacetimeView();
+  sliceSelect.title = isSpacetimeView()
+    ? "3+1 mode projects the full compact-dual frame; the slice selector is not used."
+    : "";
+}
+
 function ch2ShellRadii() {
   const n = shellCount();
   const radii = [];
@@ -624,6 +930,10 @@ function shellRadii(geometry) {
 
 function updateShellReadout() {
   shellsValue.textContent = String(shellCount());
+}
+
+function updateNetDensityReadout() {
+  netDensityValue.textContent = String(netDensity());
 }
 
 function coordinateLines(radii) {
@@ -712,25 +1022,36 @@ function sampleLine(fn, n = 220) {
   return pts;
 }
 
-function invariantLines(radii, kind) {
+function cyclicAngles(count) {
+  return Array.from({length: count}, (_, i) => 2 * Math.PI * i / count);
+}
+
+function interiorAngles(count) {
+  return Array.from({length: count}, (_, i) => Math.PI * (i + 1) / (2 * (count + 1)));
+}
+
+function invariantLines(radii, kind, density = 3) {
   const lines = [];
+  const d = Math.max(1, Math.min(5, Math.round(density)));
   for (const r of radii) {
     if (kind === "shell-family") {
-      const nPhase = 14;
-      const nMix = 7;
+      const nPhase = 8 + d * 2;
+      const nMix = 3 + d;
+      const phaseStep = Math.max(1, Math.round(6 - d));
       for (let j = 1; j < nMix; j++) {
         const eta = (Math.PI / 2) * j / nMix;
-        for (let k = 0; k < nPhase; k += 3) {
+        for (let k = 0; k < nPhase; k += phaseStep) {
           const beta = 2 * Math.PI * k / nPhase;
           lines.push({r, pts: sampleLine(t => shellPhasePoint(r, eta, 2 * Math.PI * t, beta), 150)});
         }
-        for (let i = 0; i < nPhase; i += 3) {
+        for (let i = 0; i < nPhase; i += phaseStep) {
           const alpha = 2 * Math.PI * i / nPhase;
           lines.push({r, pts: sampleLine(t => shellPhasePoint(r, eta, alpha, 2 * Math.PI * t), 150)});
         }
       }
-      for (let i = 0; i < nPhase; i += 4) {
-        for (let k = 0; k < nPhase; k += 4) {
+      const sparseStep = Math.max(2, phaseStep);
+      for (let i = 0; i < nPhase; i += sparseStep) {
+        for (let k = 0; k < nPhase; k += sparseStep) {
           const alpha = 2 * Math.PI * i / nPhase;
           const beta = 2 * Math.PI * k / nPhase;
           lines.push({r, pts: sampleLine(t => shellPhasePoint(r, (Math.PI / 2) * t, alpha, beta), 90)});
@@ -738,7 +1059,8 @@ function invariantLines(radii, kind) {
       }
     } else if (kind === "bisector-plus" || kind === "bisector-minus") {
       const eps = kind === "bisector-plus" ? 1 : -1;
-      const grid = [-0.72, -0.36, 0, 0.36, 0.72].map(x => x * r);
+      const gridN = 2 * d + 1;
+      const grid = Array.from({length: gridN}, (_, i) => (-0.72 + 1.44 * i / (gridN - 1)) * r);
       for (const branch of [-1, 1]) {
         for (const y of grid) {
           for (const v of grid) {
@@ -762,27 +1084,28 @@ function invariantLines(radii, kind) {
         }
       }
     } else if (kind === "balanced") {
-      for (const b of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+      const angles = cyclicAngles(d <= 2 ? 4 : d + 3);
+      for (const b of angles) {
         lines.push({r, pts: sampleLine(t => balancedPoint(r, 2 * Math.PI * t, b))});
       }
-      for (const a of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+      for (const a of angles) {
         lines.push({r, pts: sampleLine(t => balancedPoint(r, a, 2 * Math.PI * t))});
       }
     } else if (kind === "gaussian-units") {
       for (const delta of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
-        for (const eta of [Math.PI / 8, Math.PI / 4, 3 * Math.PI / 8]) {
+        for (const eta of interiorAngles(d <= 2 ? 2 : d)) {
           lines.push({r, pts: sampleLine(t => gaussianUnitPoint(r, eta, 2 * Math.PI * t, delta))});
         }
-        for (const phase of [0, Math.PI / 3, 2 * Math.PI / 3]) {
+        for (const phase of cyclicAngles(d <= 2 ? 3 : d + 2)) {
           lines.push({r, pts: sampleLine(t => gaussianUnitPoint(r, (Math.PI / 2) * t, phase, delta), 140)});
         }
       }
     } else {
       for (const sign of [-1, 1]) {
-        for (const theta of [Math.PI / 8, Math.PI / 4, 3 * Math.PI / 8]) {
+        for (const theta of interiorAngles(d <= 2 ? 2 : d)) {
           lines.push({r, pts: sampleLine(t => phaseLockPoint(r, 2 * Math.PI * t, theta, sign, kind))});
         }
-        for (const a of [0, Math.PI / 3, 2 * Math.PI / 3, Math.PI, 4 * Math.PI / 3, 5 * Math.PI / 3]) {
+        for (const a of cyclicAngles(d <= 2 ? 4 : d + 3)) {
           lines.push({r, pts: sampleLine(t => phaseLockPoint(r, a, t * Math.PI / 2, sign, kind), 120)});
         }
       }
@@ -791,8 +1114,14 @@ function invariantLines(radii, kind) {
   return lines;
 }
 
+function spacetimeLines(radii, density = 3) {
+  const lines = invariantLines(radii, "shell-family", density);
+  return lines.map(line => ({...line, time: line.r * line.r, spacetime: true}));
+}
+
 function sliceLines(radii) {
   const slice = sliceDefs[sliceKey];
+  if (isSpacetimeView()) return spacetimeLines(radii, netDensity());
   if (slice.kind === "coordinate") return coordinateLines(radii);
   return invariantLines(radii, slice.kind);
 }
@@ -811,11 +1140,14 @@ function coordinatePoint(r, theta, phi) {
   ];
 }
 
-function buildCoordinateNetwork(radii) {
+function buildCoordinateNetwork(radii, density = 3) {
   const segments = [];
   const nodes = [];
-  const nTheta = 22;
-  const nPhi = 10;
+  const d = Math.max(1, Math.min(5, Math.round(density)));
+  const nTheta = 8 + d * 4;
+  const nPhi = 4 + d * 2;
+  const meridianStep = Math.max(1, Math.round(5 - d));
+  const diagonalStep = Math.max(1, Math.round(5 - d));
 
   for (const r of radii) {
     for (let j = 1; j < nPhi; j++) {
@@ -827,7 +1159,7 @@ function buildCoordinateNetwork(radii) {
       pushSegments(segments, pts, r);
     }
 
-    for (let i = 0; i < nTheta; i += 2) {
+    for (let i = 0; i < nTheta; i += meridianStep) {
       const theta = 2 * Math.PI * i / nTheta;
       const pts = [];
       for (let j = 1; j < nPhi; j++) {
@@ -839,7 +1171,7 @@ function buildCoordinateNetwork(radii) {
     for (let j = 1; j < nPhi; j++) {
       const phi0 = Math.PI * j / nPhi;
       const phi1 = Math.PI * Math.min(nPhi - 1, j + 1) / nPhi;
-      for (let i = 0; i < nTheta; i += 2) {
+      for (let i = 0; i < nTheta; i += diagonalStep) {
         const theta0 = 2 * Math.PI * i / nTheta;
         const theta1 = 2 * Math.PI * (i + 1) / nTheta;
         segments.push({
@@ -851,7 +1183,7 @@ function buildCoordinateNetwork(radii) {
     }
   }
 
-  for (let i = 0; i < nTheta; i += 4) {
+  for (let i = 0; i < nTheta; i += Math.max(2, diagonalStep * 2)) {
     const theta = 2 * Math.PI * i / nTheta;
     for (const phi of [Math.PI / 4, Math.PI / 2, 3 * Math.PI / 4]) {
       pushSegments(segments, radii.map(r => coordinatePoint(r, theta, phi)), 0.82);
@@ -859,8 +1191,8 @@ function buildCoordinateNetwork(radii) {
   }
 
   for (const r of radii) {
-    for (let i = 0; i < nTheta; i += 3) {
-      for (let j = 2; j < nPhi; j += 3) {
+    for (let i = 0; i < nTheta; i += Math.max(2, meridianStep * 2)) {
+      for (let j = 2; j < nPhi; j += Math.max(2, Math.round(6 - d))) {
         nodes.push({p: coordinatePoint(r, 2 * Math.PI * i / nTheta, Math.PI * j / nPhi), r});
       }
     }
@@ -869,12 +1201,13 @@ function buildCoordinateNetwork(radii) {
   return {segments, nodes};
 }
 
-function buildInvariantNetwork(radii, kind) {
+function buildInvariantNetwork(radii, kind, density = 3) {
   const segments = [];
   const nodes = [];
+  const d = Math.max(1, Math.min(5, Math.round(density)));
 
   if (kind === "shell-family" || kind === "bisector-plus" || kind === "bisector-minus") {
-    const lines = invariantLines(radii, kind);
+    const lines = invariantLines(radii, kind, d);
     for (const line of lines) {
       pushSegments(segments, line.pts, line.r);
       const stride = Math.max(8, Math.floor(line.pts.length / 5));
@@ -887,28 +1220,30 @@ function buildInvariantNetwork(radii, kind) {
 
   for (const r of radii) {
     if (kind === "balanced") {
-      const nA = 24;
-      const nB = 12;
+      const nA = 8 + d * 4;
+      const nB = 4 + d * 2;
+      const majorStep = Math.max(1, Math.round(5 - d));
       for (let j = 0; j < nB; j++) {
         const b = 2 * Math.PI * j / nB;
         const pts = [];
         for (let i = 0; i <= nA; i++) pts.push(balancedPoint(r, 2 * Math.PI * i / nA, b));
         pushSegments(segments, pts, r);
       }
-      for (let i = 0; i < nA; i += 3) {
+      for (let i = 0; i < nA; i += majorStep) {
         const a = 2 * Math.PI * i / nA;
         const pts = [];
         for (let j = 0; j <= nB; j++) pts.push(balancedPoint(r, a, 2 * Math.PI * j / nB));
         pushSegments(segments, pts, r);
       }
-      for (let i = 0; i < nA; i += 4) {
-        for (let j = 0; j < nB; j += 3) {
+      for (let i = 0; i < nA; i += Math.max(2, majorStep * 2)) {
+        for (let j = 0; j < nB; j += Math.max(2, majorStep)) {
           nodes.push({p: balancedPoint(r, 2 * Math.PI * i / nA, 2 * Math.PI * j / nB), r});
         }
       }
     } else if (kind === "gaussian-units") {
-      const nA = 24;
-      const nT = 8;
+      const nA = 8 + d * 4;
+      const nT = 3 + d;
+      const majorStep = Math.max(1, Math.round(5 - d));
       for (const delta of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
         for (let j = 1; j < nT; j++) {
           const eta = (Math.PI / 2) * j / nT;
@@ -916,21 +1251,22 @@ function buildInvariantNetwork(radii, kind) {
           for (let i = 0; i <= nA; i++) pts.push(gaussianUnitPoint(r, eta, 2 * Math.PI * i / nA, delta));
           pushSegments(segments, pts, r);
         }
-        for (let i = 0; i < nA; i += 3) {
+        for (let i = 0; i < nA; i += majorStep) {
           const phase = 2 * Math.PI * i / nA;
           const pts = [];
           for (let j = 0; j <= nT; j++) pts.push(gaussianUnitPoint(r, (Math.PI / 2) * j / nT, phase, delta));
           pushSegments(segments, pts, r);
         }
-        for (let i = 0; i < nA; i += 4) {
-          for (let j = 1; j < nT; j += 2) {
+        for (let i = 0; i < nA; i += Math.max(2, majorStep * 2)) {
+          for (let j = 1; j < nT; j += Math.max(1, Math.round(5 - d))) {
             nodes.push({p: gaussianUnitPoint(r, (Math.PI / 2) * j / nT, 2 * Math.PI * i / nA, delta), r});
           }
         }
       }
     } else {
-      const nA = 24;
-      const nT = 8;
+      const nA = 8 + d * 4;
+      const nT = 3 + d;
+      const majorStep = Math.max(1, Math.round(5 - d));
       for (const sign of [-1, 1]) {
         for (let j = 1; j < nT; j++) {
           const theta = (Math.PI / 2) * j / nT;
@@ -940,14 +1276,14 @@ function buildInvariantNetwork(radii, kind) {
           }
           pushSegments(segments, pts, r);
         }
-        for (let i = 0; i < nA; i += 3) {
+        for (let i = 0; i < nA; i += majorStep) {
           const a = 2 * Math.PI * i / nA;
           const pts = [];
           for (let j = 0; j <= nT; j++) pts.push(phaseLockPoint(r, a, (Math.PI / 2) * j / nT, sign, kind));
           pushSegments(segments, pts, r);
         }
-        for (let i = 0; i < nA; i += 4) {
-          for (let j = 1; j < nT; j += 2) {
+        for (let i = 0; i < nA; i += Math.max(2, majorStep * 2)) {
+          for (let j = 1; j < nT; j += Math.max(1, Math.round(5 - d))) {
             nodes.push({p: phaseLockPoint(r, 2 * Math.PI * i / nA, (Math.PI / 2) * j / nT, sign, kind), r});
           }
         }
@@ -955,8 +1291,9 @@ function buildInvariantNetwork(radii, kind) {
     }
   }
 
-  for (let idx = 0; idx < 12; idx++) {
-    const a = 2 * Math.PI * idx / 12;
+  const connectorCount = 4 + d * 2;
+  for (let idx = 0; idx < connectorCount; idx++) {
+    const a = 2 * Math.PI * idx / connectorCount;
     const pts = [];
     for (const r of radii) {
       if (kind === "balanced") pts.push(balancedPoint(r, a, Math.PI / 2));
@@ -969,10 +1306,25 @@ function buildInvariantNetwork(radii, kind) {
   return {segments, nodes};
 }
 
-function buildNetwork(radii) {
+function buildSpacetimeNetwork(radii, density = 3) {
+  const segments = [];
+  const nodes = [];
+  const lines = spacetimeLines(radii, density);
+  for (const line of lines) {
+    pushSegments(segments, line.pts, line.r);
+    const stride = Math.max(10, Math.floor(line.pts.length / 4));
+    for (let i = stride; i < line.pts.length; i += stride) {
+      nodes.push({p: line.pts[i], r: line.r});
+    }
+  }
+  return {segments, nodes};
+}
+
+function buildNetwork(radii, density = netDensity()) {
   const slice = sliceDefs[sliceKey];
-  if (slice.kind === "coordinate") return buildCoordinateNetwork(radii);
-  return buildInvariantNetwork(radii, slice.kind);
+  if (isSpacetimeView()) return buildSpacetimeNetwork(radii, density);
+  if (slice.kind === "coordinate") return buildCoordinateNetwork(radii, density);
+  return buildInvariantNetwork(radii, slice.kind, density);
 }
 
 function networkColor(r, geometry) {
@@ -1082,6 +1434,25 @@ function fieldColor(value) {
   const hue = 218 - 190 * t;
   const light = 48 + 22 * (1 - Math.abs(2 * t - 1));
   return `hsl(${hue}, 88%, ${light}%)`;
+}
+
+function spacetimeColor(scalarTime) {
+  const t = Math.max(0, Math.min(1, Number(scalarTime) || 0));
+  const hue = 196 - 168 * t;
+  const light = 58 + 12 * Math.sin(Math.PI * t);
+  return `hsl(${hue}, 88%, ${light}%)`;
+}
+
+function primaryLineColor(line, geometry, fallback) {
+  if (isSpacetimeView() && line.time !== undefined) {
+    return spacetimeColor(line.time);
+  }
+  return fallback;
+}
+
+function primaryLineAlpha(line, alpha) {
+  if (!isSpacetimeView() || line.time === undefined) return alpha;
+  return alpha * (0.70 + 0.30 * Math.sqrt(Math.max(0, Math.min(1, line.time))));
 }
 
 function segmentFieldColor(a, b, geometry) {
@@ -1213,6 +1584,7 @@ function metricWarp(q, geometry) {
 
 function toDisplayPoint(p, geometry = "neutral") {
   const z4 = localToZ4(p);
+  if (isSpacetimeView()) return hermitianPoint(z4);
   if (coordMode === "hermitian") return hermitianPoint(z4);
   const affine = affinePoint(z4, p);
   if (coordMode === "metric") return metricWarp(affine, geometry);
@@ -1223,10 +1595,9 @@ function project(p, alreadyDisplay = false, geometry = "neutral") {
   const displayPoint = alreadyDisplay ? p : toDisplayPoint(p, geometry);
   const [x, y, z] = rotate(displayPoint);
   const scale = Math.min(canvas.width, canvas.height) * 0.42 * Number(zoomEl.value);
-  const persp = cameraMode === "perspective" ? 1.0 / (1.0 + 0.18 * z) : 1.0;
   return [
-    canvas.width * 0.50 + x * scale * persp,
-    canvas.height * 0.51 - y * scale * persp,
+    canvas.width * 0.50 + x * scale,
+    canvas.height * 0.51 - y * scale,
     z
   ];
 }
@@ -1303,6 +1674,35 @@ function drawNetworkMain(geometry, alphaScale = 1) {
   for (const node of data.nodes) {
     const color = fieldMode === "none" ? networkColor(node.r, geometry) : fieldColor(invariantScalar(node.p, geometry));
     drawTinyPoint(node.p, color, 2.0, 0.82 * alphaScale, geometry);
+  }
+}
+
+function overlayColor(index) {
+  return overlayColors[index % overlayColors.length];
+}
+
+function overlayLinesForGeometry(geometry) {
+  const radii = shellRadii(geometry).concat([1]);
+  const density = netDensity();
+  return selectedOverlaySliceKeys().flatMap((key, index) => {
+    const slice = sliceDefs[key];
+    const lines = invariantLines(radii, slice.kind, density);
+    return lines.map(line => ({...line, key, index}));
+  });
+}
+
+function drawInvariantOverlaysMain(geometry, alphaScale = 1) {
+  const dash = geometry === "ch2" ? [6, 5] : [];
+  for (const line of overlayLinesForGeometry(geometry)) {
+    drawPolyline(
+      line.pts,
+      overlayColor(line.index),
+      line.r === 1 ? 1.55 : 1.05,
+      (line.r === 1 ? 0.76 : 0.52) * alphaScale,
+      dash,
+      false,
+      geometry
+    );
   }
 }
 
@@ -1467,6 +1867,21 @@ function drawNetworkStereo(panel, geometry, alphaScale = 1) {
   }
 }
 
+function drawInvariantOverlaysStereo(panel, geometry, alphaScale = 1) {
+  const dash = geometry === "ch2" ? [5, 4] : [];
+  for (const line of overlayLinesForGeometry(geometry)) {
+    drawStereoLine(
+      panel,
+      line.pts,
+      overlayColor(line.index),
+      line.r === 1 ? 1.16 : 0.82,
+      (line.r === 1 ? 0.66 : 0.46) * alphaScale,
+      dash,
+      geometry
+    );
+  }
+}
+
 function drawArithmeticNodesStereo(panel, geometry, alphaScale = 1) {
   for (const node of arithmeticNodes()) {
     drawStereoNode(
@@ -1518,31 +1933,36 @@ function drawOneStereoPanel(panel) {
   pctx.clearRect(0, 0, w, h);
   pctx.fillStyle = "#ffffff";
   pctx.fillRect(0, 0, w, h);
-  drawPanelText(pctx, panel.title, w / 2, 18, colors.ink, 14, "center", "750");
-  drawPanelText(pctx, projectionSubtitle(panel), w / 2, 38, "#64748b", 11, "center", "500");
-  drawStereoReference(panel);
+  if (cameraMode !== "cinematic") {
+    drawPanelText(pctx, panel.title, w / 2, 18, colors.ink, 14, "center", "750");
+    drawPanelText(pctx, projectionSubtitle(panel), w / 2, 38, "#64748b", 11, "center", "500");
+    drawStereoReference(panel);
+  }
 
   if (panel.geometry === "ch2" || panel.geometry === "overlay") {
     for (const line of sliceLines(shellRadii("ch2"))) {
-      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.blue, 1.05, 0.72, [], "ch2");
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, primaryLineColor(line, "ch2", colors.blue), 1.05, primaryLineAlpha(line, 0.72), [], "ch2");
       else drawStereoFieldLine(panel, line.pts, "ch2", 1.12, 0.86, []);
     }
     for (const line of sliceLines([1])) {
-      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.blue, 1.55, 0.82, [7, 6], "ch2");
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, primaryLineColor(line, "ch2", colors.blue), 1.55, primaryLineAlpha(line, 0.82), [7, 6], "ch2");
       else drawStereoFieldLine(panel, line.pts, "ch2", 1.62, 0.90, [7, 6]);
     }
   }
 
   if (panel.geometry === "cp2" || panel.geometry === "overlay") {
     for (const line of sliceLines(shellRadii("cp2"))) {
-      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.red, 1.05, 0.58, [], "cp2");
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, primaryLineColor(line, "cp2", colors.red), 1.05, primaryLineAlpha(line, 0.58), [], "cp2");
       else drawStereoFieldLine(panel, line.pts, "cp2", 1.12, panel.geometry === "overlay" ? 0.66 : 0.86, []);
     }
     for (const line of sliceLines([1])) {
-      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.red, 1.45, panel.geometry === "overlay" ? 0.42 : 0.78, [], "cp2");
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, primaryLineColor(line, "cp2", colors.red), 1.45, primaryLineAlpha(line, panel.geometry === "overlay" ? 0.42 : 0.78), [], "cp2");
       else drawStereoFieldLine(panel, line.pts, "cp2", 1.52, panel.geometry === "overlay" ? 0.52 : 0.88, []);
     }
   }
+
+  if (panel.geometry === "ch2" || panel.geometry === "overlay") drawInvariantOverlaysStereo(panel, "ch2", panel.geometry === "overlay" ? 0.84 : 1);
+  if (panel.geometry === "cp2" || panel.geometry === "overlay") drawInvariantOverlaysStereo(panel, "cp2", panel.geometry === "overlay" ? 0.70 : 1);
 
   if (networkMode === "skeleton") {
     if (panel.geometry === "ch2" || panel.geometry === "overlay") drawNetworkStereo(panel, "ch2", panel.geometry === "overlay" ? 0.85 : 1);
@@ -1560,46 +1980,62 @@ function drawStereoPanels() {
 function drawScene() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const slice = sliceDefs[sliceKey];
-  const coordText = coordMode === "hermitian"
+  const cinematic = cameraMode === "cinematic";
+  const spacetimeView = isSpacetimeView();
+  const coordText = spacetimeView
+    ? "3+1 projection: only V_i=<z|sigma_i|z> are rendered; scalar S=<z|z> is a color readout"
+    : coordMode === "hermitian"
     ? "Hermitian: (2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)"
     : coordMode === "metric"
       ? "Metric emphasis: CH2 radial depth opens, CP2 radial depth closes"
-    : `Affine: (${slice.labels.join(", ")})`;
+      : `Affine: (${slice.labels.join(", ")})`;
 
-  drawText(`Formal 3D slice: ${slice.fixed}`, canvas.width / 2, 112, colors.ink, 24, "center", "750");
-  drawText(`${coordText}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "500");
-  drawText(`camera: ${cameraMode}`, canvas.width - 38, 112, "#64748b", 12, "right", "650");
-  if (fieldMode !== "none") {
+  if (!cinematic) {
+    const title = spacetimeView
+      ? "Projected spacetime mode: full compact-dual frame"
+      : `Formal 3D slice: ${slice.fixed}`;
+    drawText(title, canvas.width / 2, 112, colors.ink, 24, "center", "750");
+    drawText(`${coordText}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "500");
+    drawText(`camera: ${cameraMode}`, canvas.width - 38, 112, "#64748b", 12, "right", "650");
+  }
+  if (!cinematic && fieldMode !== "none") {
     drawText(`invariant field: ${fieldDefs[fieldMode].label}`, canvas.width - 38, 134, "#64748b", 12, "right", "650");
+  }
+  const overlayCount = selectedOverlaySliceKeys().length;
+  if (!cinematic && overlayCount) {
+    drawText(`overlays: ${overlayCount}`, canvas.width - 38, 156, "#64748b", 12, "right", "650");
   }
 
   const surfaceAlpha = Number(opacityEl.value);
-  if (surfaceAlpha > 0 && slice.kind === "coordinate") {
+  if (surfaceAlpha > 0 && !spacetimeView && slice.kind === "coordinate") {
     const meshColor = mode === "ch2" ? colors.blue : mode === "cp2" ? colors.red : "#64748b";
     for (const line of meshLines) drawPolyline(line, meshColor, 0.6, surfaceAlpha);
   }
 
   if (mode === "ch2" || mode === "overlay") {
     for (const line of sliceLines(shellRadii("ch2"))) {
-      if (fieldMode === "none") drawPolyline(line.pts, colors.blue, 1.0, 0.25 + 0.45 * line.r, [], false, "ch2");
+      if (fieldMode === "none") drawPolyline(line.pts, primaryLineColor(line, "ch2", colors.blue), 1.0, primaryLineAlpha(line, 0.25 + 0.45 * line.r), [], false, "ch2");
       else drawFieldPolyline(line.pts, "ch2", 1.18, 0.82, []);
     }
     for (const line of sliceLines([1])) {
-      if (fieldMode === "none") drawPolyline(line.pts, colors.blue, 2.2, 0.9, [8, 7], false, "ch2");
+      if (fieldMode === "none") drawPolyline(line.pts, primaryLineColor(line, "ch2", colors.blue), 2.2, primaryLineAlpha(line, 0.9), [8, 7], false, "ch2");
       else drawFieldPolyline(line.pts, "ch2", 2.2, 0.92, [8, 7]);
     }
   }
 
   if (mode === "cp2" || mode === "overlay") {
     for (const line of sliceLines(shellRadii("cp2"))) {
-      if (fieldMode === "none") drawPolyline(line.pts, colors.red, 1.0, 0.45, [], false, "cp2");
+      if (fieldMode === "none") drawPolyline(line.pts, primaryLineColor(line, "cp2", colors.red), 1.0, primaryLineAlpha(line, 0.45), [], false, "cp2");
       else drawFieldPolyline(line.pts, "cp2", 1.18, mode === "overlay" ? 0.62 : 0.82, []);
     }
     for (const line of sliceLines([1])) {
-      if (fieldMode === "none") drawPolyline(line.pts, colors.red, 1.8, mode === "overlay" ? 0.45 : 0.9, [], false, "cp2");
+      if (fieldMode === "none") drawPolyline(line.pts, primaryLineColor(line, "cp2", colors.red), 1.8, primaryLineAlpha(line, mode === "overlay" ? 0.45 : 0.9), [], false, "cp2");
       else drawFieldPolyline(line.pts, "cp2", 1.85, mode === "overlay" ? 0.56 : 0.92, []);
     }
   }
+
+  if (mode === "ch2" || mode === "overlay") drawInvariantOverlaysMain("ch2", mode === "overlay" ? 0.84 : 1);
+  if (mode === "cp2" || mode === "overlay") drawInvariantOverlaysMain("cp2", mode === "overlay" ? 0.70 : 1);
 
   if (networkMode === "skeleton") {
     if (mode === "ch2" || mode === "overlay") drawNetworkMain("ch2", mode === "overlay" ? 0.85 : 1);
@@ -1609,29 +2045,37 @@ function drawScene() {
     if (mode === "cp2" || mode === "overlay") drawArithmeticNodesMain("cp2", mode === "overlay" ? 0.66 : 1);
   }
 
-  // axes
-  drawPolyline([[-1.15, 0, 0], [1.15, 0, 0]], "#94a3b8", 1.0, 0.85, [], true);
-  drawPolyline([[0, -1.15, 0], [0, 1.15, 0]], "#94a3b8", 1.0, 0.85, [], true);
-  drawPolyline([[0, 0, -1.15], [0, 0, 1.15]], "#94a3b8", 1.0, 0.85, [], true);
-  drawPoint([0, 0, 0], colors.green, 7, true);
+  if (!cinematic) {
+    // axes
+    drawPolyline([[-1.15, 0, 0], [1.15, 0, 0]], "#94a3b8", 1.0, 0.85, [], true);
+    drawPolyline([[0, -1.15, 0], [0, 1.15, 0]], "#94a3b8", 1.0, 0.85, [], true);
+    drawPolyline([[0, 0, -1.15], [0, 0, 1.15]], "#94a3b8", 1.0, 0.85, [], true);
+    drawPoint([0, 0, 0], colors.green, 7, true);
+  }
 
-  const axisLabels = coordMode === "hermitian"
+  const axisLabels = spacetimeView
+    ? ["V1", "V2", "V3"]
+    : coordMode === "hermitian"
     ? ["H1", "H2", "H3"]
     : slice.labels;
-  drawAxisLabel([1.24, 0, 0], axisLabels[0]);
-  drawAxisLabel([0, 1.24, 0], axisLabels[1]);
-  drawAxisLabel([0, 0, 1.24], axisLabels[2]);
+  if (!cinematic) {
+    drawAxisLabel([1.24, 0, 0], axisLabels[0]);
+    drawAxisLabel([0, 1.24, 0], axisLabels[1]);
+    drawAxisLabel([0, 0, 1.24], axisLabels[2]);
+  }
 
   const leftLabel = mode === "cp2" ? "" : "CH2: open 3-ball, endpoint is boundary";
   const rightLabel = mode === "ch2" ? "" : "CP2: affine compact slice, endpoint is projective cap";
-  if (leftLabel) drawText(leftLabel, 38, canvas.height - 118, colors.blue, 15, "left", "650");
-  if (rightLabel) drawText(rightLabel, canvas.width - 38, canvas.height - 118, colors.red, 15, "right", "650");
-  const endpointText = coordMode === "hermitian"
-    ? "Hermitian lift of the same selected slice"
+  if (!cinematic && leftLabel) drawText(leftLabel, 38, canvas.height - 118, colors.blue, 15, "left", "650");
+  if (!cinematic && rightLabel) drawText(rightLabel, canvas.width - 38, canvas.height - 118, colors.red, 15, "right", "650");
+  const endpointText = spacetimeView
+    ? "Only V1,V2,V3 are geometric axes; S is the projected time scalar readout"
+    : coordMode === "hermitian"
+      ? "Hermitian lift of the same selected slice"
     : coordMode === "metric"
       ? "same endpoint, opposite metric depth"
       : "same drawn endpoint sphere, two readings";
-  drawText(endpointText, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "500");
+  if (!cinematic) drawText(endpointText, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "500");
   drawStereoPanels();
 }
 
@@ -1659,6 +2103,7 @@ coordButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     coordMode = btn.dataset.coord;
     coordButtons.forEach(b => b.classList.toggle("active", b === btn));
+    updateSliceControlState();
     drawScene();
   });
 });
@@ -1673,15 +2118,24 @@ networkButtons.forEach(btn => {
 
 cameraButtons.forEach(btn => {
   btn.addEventListener("click", () => {
-    cameraMode = btn.dataset.camera;
-    cameraButtons.forEach(b => b.classList.toggle("active", b === btn));
-    drawScene();
+    setCameraMode(btn.dataset.camera);
   });
+});
+
+presetButtons.forEach(btn => {
+  btn.addEventListener("click", () => animateToView(btn.dataset.view));
 });
 
 sliceSelect.addEventListener("change", () => {
   sliceKey = sliceSelect.value;
   drawScene();
+});
+
+overlayChecks.forEach(check => {
+  check.addEventListener("change", () => {
+    updateOverlaySummary();
+    drawScene();
+  });
 });
 
 fieldSelect.addEventListener("change", () => {
@@ -1694,17 +2148,32 @@ shellsEl.addEventListener("input", () => {
   drawScene();
 });
 
+netDensityEl.addEventListener("input", () => {
+  updateNetDensityReadout();
+  drawScene();
+});
+
 reset.addEventListener("click", () => {
+  cancelViewAnimation();
+  stopCinematic();
   yaw = -0.65;
   pitch = 0.42;
+  setPresetActive("iso");
   zoomEl.value = "1.05";
   opacityEl.value = "0.06";
   shellsEl.value = "3";
+  netDensityEl.value = "3";
   updateShellReadout();
+  updateNetDensityReadout();
   sliceKey = "imz2";
   sliceSelect.value = sliceKey;
+  overlayChecks.forEach(check => {
+    check.checked = false;
+  });
+  updateOverlaySummary();
   coordMode = "affine";
   coordButtons.forEach(b => b.classList.toggle("active", b.dataset.coord === coordMode));
+  updateSliceControlState();
   networkMode = "off";
   networkButtons.forEach(b => b.classList.toggle("active", b.dataset.network === networkMode));
   cameraMode = "orthographic";
@@ -1718,6 +2187,11 @@ zoomEl.addEventListener("input", drawScene);
 opacityEl.addEventListener("input", drawScene);
 
 canvas.addEventListener("pointerdown", ev => {
+  cancelViewAnimation();
+  stopCinematic();
+  cameraMode = "orthographic";
+  setCameraActive();
+  clearPresetActive();
   dragging = true;
   last = {x: ev.clientX, y: ev.clientY};
   canvas.setPointerCapture(ev.pointerId);
@@ -1741,6 +2215,11 @@ canvas.addEventListener("pointerup", ev => {
 
 canvas.addEventListener("wheel", ev => {
   ev.preventDefault();
+  cancelViewAnimation();
+  stopCinematic();
+  cameraMode = "orthographic";
+  setCameraActive();
+  clearPresetActive();
   const current = Number(zoomEl.value);
   const next = Math.max(0.65, Math.min(1.75, current - ev.deltaY * 0.001));
   zoomEl.value = String(next);
@@ -1749,6 +2228,9 @@ canvas.addEventListener("wheel", ev => {
 
 window.addEventListener("resize", resize);
 updateShellReadout();
+updateNetDensityReadout();
+updateOverlaySummary();
+updateSliceControlState();
 resize();
 </script>
 </body>
