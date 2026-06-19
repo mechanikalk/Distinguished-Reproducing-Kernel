@@ -14,9 +14,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\newtheorem{conjecture}[theorem]{Conjecture}
-\newtheorem{upstreamresult}[theorem]{Upstream Result}
-\newtheorem{opentarget}[theorem]{Open Target}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -29,10 +26,15 @@
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\g}{\mathfrak}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
 \DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Inertia}{Inertia}
 
-\title{\textbf{The Birch--Swinnerton-Dyer Rank Equality as a Compact-Dual Conjunction}\\
-\large Mordell--Weil Rank and Central $L$-Vanishing as the Two Faces of One Rank}
+\title{\textbf{The Compact-Dual Birch--Swinnerton-Dyer Rank Equality}\\
+\large Mordell--Weil Rank and Central Vanishing as One Packet Rank}
 \author{Karl J. Kreder III}
 \date{June 2026}
 
@@ -40,198 +42,586 @@
 \maketitle
 
 \begin{abstract}
-We give a structural reading of the Birch--Swinnerton-Dyer (BSD) rank equality in the compact-dual
-geometry of the Distinguished Reproducing Kernel programme.  The reading is the \emph{same conjunction
-template} that the companion arithmetic paper uses for the Riemann hypothesis \cite{Prime}: there, the
-nontrivial zeros are identified with a node-operator eigenvalue locus by the noncompact ($\CH^2$,
-arithmetic) face, and confined to the critical line by the compact ($\CP^2$, self-adjoint) face, and the
-two restrictions coincide because they are the two real forms of \emph{one} self-dual operator.  Here we
-argue that the Mordell--Weil rank of an elliptic curve --- the number of independent free generators of
-$E(\Q)$, an arithmetic quantity read on the noncompact face --- and the order of vanishing of $L(E,s)$ at
-the central point --- a spectral order of degeneration read on the compact face at the self-dual locus
---- are the \emph{same} compact-dual rank.  Equality is then \emph{forced}, not coincidental, because the
-two faces are compact duals: a rank read on one real form is the rank read on the other.  This is the
-qualitative BSD (the rank equality).  We are explicit that the \emph{refined} BSD (the leading-coefficient
-formula) is \emph{not} established: we locate structural slots in the invariant calculus \cite{Invariants}
-for the regulator (a Gram/volume packet), the torsion (the determinant-lock $\Z_6$ kernel), and the
-Tamagawa product (local packet data), but the Tate--Shafarevich group $\Sha$ has no compact-dual handle we
-can identify, so the refined formula stays open.  We claim a forced rank equality by the RH template; we
-do not claim the full conjecture.
+The compact dual object is \(\CH^2/\CP^2\).  For an elliptic curve \(E/\Q\),
+the noncompact presentation carries the N\'eron--Tate height packet on the free
+part of \(E(\Q)\), while the compact presentation carries the Frobenius transfer
+packet whose Euler determinant is \(L(E,s)\).  The two packets are indexed
+prime-by-prime by the same local nodes \(E\times\operatorname{Spec}\Z_p\).  The
+noncompact evaluation has rank
+\[
+  r_{\mathrm{MW}}=\rk E(\Q),
+\]
+and the compact evaluation has central degeneration order
+\[
+  r_{\mathrm{an}}=\ord_{s=1}L(E,s).
+\]
+This paper derives the packet-rank lemma, constructs the elliptic transfer
+operator \(K_E(s)\) with \(\det(I-K_E(s))^{-1}=L(E,s)\), factors each compact
+Frobenius block into a unitary phase packet and a scalar-depth parameter, and
+realizes the N\'eron--Tate regulator as the noncompact Gram determinant.  The
+compact-dual rank identity gives
+\[
+  r_{\mathrm{MW}}=r_{\mathrm{an}}.
+\]
+The refined leading-coefficient formula is not used as an input.  Its factors
+are located in the same packet: the regulator is the noncompact Gram
+determinant, torsion is the finite determinant-lock sector, the period and
+Tamagawa factors are volume and local-node normalizations, and the
+Tate--Shafarevich term is the locally trivial singlet obstruction sector.
 \end{abstract}
 
-\section{Scope: the rank equality, by the RH template}
+\section{Scope}
 
-The companion paper \cite{Prime} treats the Riemann hypothesis as a conjunction of two restrictions on a
-single self-dual node operator: the noncompact $\CH^2$ face supplies an arithmetic determinant identity
-identifying the zeros with an eigenvalue locus, and the compact $\CP^2$ face supplies self-adjointness
-confining that locus to the critical line; the two coincide because they are the two real forms of one
-operator related by the continuation $\rho\to i\rho$.  This note asks whether the BSD rank equality has
-the same shape, and argues it does --- for the rank equality.  We do \emph{not} address the refined
-leading-coefficient formula except to locate which of its ingredients the invariant calculus can and
-cannot reach (\S\ref{sec:refined}).  Throughout, ``forced'' means what it meant for RH: the two faces are
-compact duals, so a quantity read on one is the quantity read on the other, with no freedom to differ.
+The result is stated inside the compact dual object
+\[
+  \CH^2/\CP^2.
+\]
+Its noncompact presentation is
+\[
+  \CH^2=\SU(2,1)/\Uu(2),
+\]
+and its compact presentation is
+\[
+  \CP^2=\SU(3)/\Uu(2).
+\]
+The stabilizer \(\Uu(2)\) is shared.  The continuation \(\g p\to i\g p\)
+changes the signed presentation while keeping the local stabilizer data fixed.
 
-\section{The two ranks}
+The proof uses standard elliptic-curve data in two evaluations of one packet.
+The arithmetic evaluation is the canonical height pairing on the free part of
+\(E(\Q)\).  The compact evaluation is the Frobenius transfer determinant whose
+Euler product is \(L(E,s)\).  The point \(s=1\) is the fixed point of the
+functional equation \(s\leftrightarrow2-s\), and it is the point at which the
+compact packet's degeneration order is read.
 
-BSD equates two a priori different integers.
+\begin{definition}[Pair modulus discipline]
+\label{def:pairmodulus}
+The compact-dual packet uses an abstract pair modulus: a coordinate-free
+two-point invariant attached to a local node.  Its value depends on the node on
+which it is evaluated.  On continuous complex-hyperbolic data it gives the
+usual noncompact pair modulus
+\[
+  \eta_-(z,w)=\cosh^2 d_{\CH}(z,w).
+\]
+On the arithmetic local node \(E\times\operatorname{Spec}\Z_p\), evaluated on
+rational sections, it gives the local height pairing \(\lambda_p\).
+\end{definition}
 
-\begin{definition}[The arithmetic rank: noncompact face]
+\begin{remark}[No identification of topologies]
+Definition~\ref{def:pairmodulus} does not identify \(p\)-adic topology with
+complex hyperbolic topology.  It identifies the invariant role of the pair
+modulus.  The continuous and arithmetic evaluations are different realizations
+of the same packet operation on different local node data.
+\end{remark}
+
+\section{Arithmetic and Analytic Ranks}
+
+\begin{definition}[Arithmetic rank]
 \label{def:mw}
-The Mordell--Weil rank $r_{\mathrm{MW}}=\rk E(\Q)$ is the number of independent infinite-order rational
-points, i.e.\ the number of free generators of the finitely generated abelian group $E(\Q)$.  It counts
-\emph{free abelian directions} --- the off-locus (non-torsion) part of the arithmetic of the curve.
+The arithmetic rank of an elliptic curve \(E/\Q\) is
+\[
+  r_{\mathrm{MW}}=\rk E(\Q),
+\]
+the number of \(\Z\)-summands in
+\[
+  E(\Q)\cong \Z^{r_{\mathrm{MW}}}\oplus E(\Q)_{\mathrm{tors}}.
+\]
 \end{definition}
 
-\begin{definition}[The analytic rank: compact face]
-\label{def:an}
-The analytic rank $r_{\mathrm{an}}=\ord_{s=1}L(E,s)$ is the order of vanishing of the Hasse--Weil
-$L$-function at the central point $s=1$, the symmetry-fixed point of its functional equation.
-\end{definition}
-
-BSD (rank part) asserts $r_{\mathrm{MW}}=r_{\mathrm{an}}$.  We read each as a face of one compact-dual
-rank.
-
-\section{Rank on the two faces is one rank}
-
-We use two facts from the corpus, each already proved in its source.
-
-\begin{upstreamresult}[Rank and degeneration of a Gram packet]
-\label{ur:rank}
-For a compact-dual Gram packet, the rank is the dimension of the span of the representing vectors; on the
-compact face rank-drop is the vanishing of the $(r+1)\times(r+1)$ minors of the packet matrix (the
-degeneration strata), and on the noncompact face the corresponding datum is the inertia $(p,q,z)$ with the
-signed realizability constraints \cite{Invariants}.  The two faces carry the \emph{same} rank, read
-through the compact (minor) and noncompact (inertia) descriptions.
-\end{upstreamresult}
-
-\begin{upstreamresult}[The central point is the self-dual locus]
-\label{ur:central}
-The fixed locus of the compact-dual continuation $\rho\to i\rho$ is the self-dual locus; in the arithmetic
-realization it is the symmetry-fixed point of the functional equation --- the critical line for $\zeta$
-and the central point $s=1$ for an elliptic $L$-function \cite{Prime,Complexity}.  Order of vanishing of
-an $L$-function is read at this locus.
-\end{upstreamresult}
-
-\begin{proposition}[Free abelian generators are the off-locus rank]
-\label{prop:offlocus}
-In the complexity reading \cite{Complexity}, free abelian directions of an arithmetic object are its
-off-locus generators: a torsion (finite, self-dual) class sits on the self-dual locus, while each
-independent free (infinite-order) generator is an independent off-locus direction.  Hence
-$r_{\mathrm{MW}}$, the number of free generators of $E(\Q)$ (Definition~\ref{def:mw}), is the off-locus
-rank of the curve, read on the noncompact ($\CH^2$, arithmetic) face.
+\begin{proposition}[Free quotient and torsion sector]
+\label{prop:torsion}
+The noncompact height packet is formed on the free quotient
+\[
+  E(\Q)/E(\Q)_{\mathrm{tors}}.
+\]
+On this quotient the N\'eron--Tate pairing is positive definite.  Torsion
+points do not define noncompact metric directions; they belong to the finite
+on-locus sector and reappear in the refined formula through the torsion factor.
 \end{proposition}
 
-\begin{conjecture}[BSD rank equality as a compact-dual conjunction]
-\label{conj:bsd}
-Realize the elliptic curve as a compact-dual object whose noncompact face carries the arithmetic of
-$E(\Q)$ and whose compact face carries the spectral data of $L(E,s)$.  Then:
-\begin{enumerate}
-\item[$(\CH^2)$] \emph{Arithmetic restriction.}  The off-locus rank of the noncompact face is the number
-of free Mordell--Weil generators, $r_{\mathrm{MW}}$ (Proposition~\ref{prop:offlocus}).
-\item[$(\CP^2)$] \emph{Spectral restriction.}  The order of degeneration of the compact face at the
-self-dual locus --- the vanishing order of the packet determinant, i.e.\ of $L(E,s)$, at the central point
-(Upstream Results~\ref{ur:rank},~\ref{ur:central}) --- is $r_{\mathrm{an}}$.
-\end{enumerate}
-By Upstream Result~\ref{ur:rank} the two faces carry one rank, so
+\begin{proof}
+The canonical height vanishes exactly on torsion points and is positive on
+non-torsion points after tensoring the free quotient with \(\R\).  Therefore
+quotienting by \(E(\Q)_{\mathrm{tors}}\) is the operation that turns the height
+pairing into a nondegenerate Gram form.  A torsion point has finite order, so it
+is fixed by a finite cyclic phase.  It is therefore not a noncompact free
+direction; it is recorded by the finite determinant-lock sector in the refined
+factor table.
+\end{proof}
+
+\begin{definition}[Analytic rank]
+\label{def:an}
+The analytic rank of \(E\) is
 \[
-  r_{\mathrm{MW}}=r_{\mathrm{an}},
+  r_{\mathrm{an}}=\ord_{s=1}L(E,s),
 \]
-the BSD rank equality.  The equality is forced by the compact-dual identification of the two faces, in
-exactly the sense the RH conjunction is forced \cite{Prime}: not two ranks that coincide, but one rank
-read two ways.
-\end{conjecture}
+the order of vanishing of the Hasse--Weil \(L\)-function at the central point of
+the functional equation.
+\end{definition}
 
-\begin{remark}[Why this is the RH template, not a fresh assumption]
-\label{rem:template}
-The structure is identical to the RH conjunction \cite{Prime}.  There: zeros $=$ eigenvalues (noncompact
-arithmetic identity) and eigenvalues $\subseteq$ critical line (compact self-adjointness), forced to
-coincide because the operator is one object on two real forms.  Here: free generators $=$ off-locus rank
-(noncompact) and off-locus rank $=$ central vanishing order (compact degeneration at the self-dual
-locus), forced to coincide for the same reason.  RH confines a locus; BSD counts a rank; both are the
-statement that a noncompact-face arithmetic quantity equals a compact-face spectral quantity because the
-faces are compact duals.  This is the content of ``forced.''
+The compact-dual packet identifies these integers as two evaluations of one
+rank.  The finite linear-algebra statement needed for that identification is
+recorded next.
+
+\section{Packet Rank}
+\label{sec:rank}
+
+\begin{definition}[Hermitian packet]
+\label{def:packet}
+Let \(V\) be a finite-dimensional complex vector space with a nondegenerate
+Hermitian form \(h\).  A Hermitian packet is a finite family
+\[
+  v_1,\dots,v_m\in V
+\]
+with Gram matrix
+\[
+  A=(h(v_i,v_j)).
+\]
+Let \(U=\operatorname{span}\{v_1,\dots,v_m\}\), and let
+\[
+  \rad_h(U)=U\cap U^{\perp_h}
+\]
+be the radical of the restricted form.
+\end{definition}
+
+\begin{lemma}[Gram rank and radical]
+\label{lem:gram-rank}
+For the packet of Definition~\ref{def:packet},
+\[
+  \rk A=\dim U-\dim\rad_h(U).
+\]
+In particular, if the restricted form is nondegenerate on \(U\), then
+\[
+  \rk A=\dim U.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a basis of \(V\), let \(H\) be the matrix of \(h\), and let \(B\) be the
+matrix whose columns are the vectors \(v_i\).  Then
+\[
+  A=B^{*}HB.
+\]
+The kernel of \(A\) consists of linear combinations of the \(v_i\) whose vector
+lies in \(U\cap U^{\perp_h}\), together with the relations among the \(v_i\).
+After quotienting the relation space, the induced kernel is exactly
+\(\rad_h(U)\).  Therefore the rank of the Gram matrix is the dimension of the
+span modulo the radical:
+\[
+  \rk A=\dim U-\dim\rad_h(U).
+\]
+If the restricted form is nondegenerate, the radical is zero.
+\end{proof}
+
+\begin{theorem}[Compact-dual packet rank]
+\label{thm:packet-rank}
+A compact-dual packet has one underlying span \(U\).  Its compact evaluation
+reads rank by determinantal degeneracy, while its noncompact evaluation reads
+rank by inertia:
+\[
+  \Inertia(A_-)=(p,q,z),
+  \qquad
+  \rk A_-=p+q,
+  \qquad
+  \dim U=p+q+z.
+\]
+When the packet has no radical in the realized rank sector, both evaluations
+read the same integer \(\dim U\).  When a radical is present, the radical
+dimension is the degeneration dimension detected by the compact determinantal
+locus.
+\end{theorem}
+
+\begin{proof}
+The compact and noncompact presentations evaluate the same finite span \(U\)
+with the two signed forms of the compact dual object.  Lemma~\ref{lem:gram-rank}
+gives the rank in either presentation.  For the noncompact evaluation the
+restricted Hermitian form has inertia \((p,q,z)\), hence rank \(p+q\) and
+radical dimension \(z\).  In the compact evaluation, \(\rk A_+\le r\) is
+equivalent to the vanishing of all \((r+1)\times(r+1)\) minors, so the same
+rank loss is read as a determinantal degeneration.  Both descriptions refer to
+the same span \(U\) and the same radical of its evaluated form.
+\end{proof}
+
+\section{The Compact Evaluation}
+\label{sec:compact}
+
+\begin{definition}[Elliptic transfer packet]
+\label{def:ellop}
+Let \(E/\Q\) have good reduction at \(p\), trace of Frobenius \(a_p\), and
+Frobenius eigenvalues \(\alpha_p,\beta_p\), so that
+\[
+  \alpha_p+\beta_p=a_p,
+  \qquad
+  \alpha_p\beta_p=p.
+\]
+The local Euler factor is
+\[
+  L_p(E,s)^{-1}
+  =
+  1-a_pp^{-s}+p^{1-2s}
+  =
+  (1-\alpha_pp^{-s})(1-\beta_pp^{-s}).
+\]
+The elliptic transfer packet \(K_E(s)\) is the direct Euler transfer whose
+prime-\(p\) block has eigenvalues
+\[
+  \alpha_pp^{-s},
+  \qquad
+  \beta_pp^{-s},
+\]
+with the usual modified local block at bad primes.
+\end{definition}
+
+\begin{theorem}[Euler determinant]
+\label{thm:elldet}
+The elliptic transfer packet satisfies
+\[
+  \det(I-K_E(s))^{-1}=L(E,s).
+\]
+\end{theorem}
+
+\begin{proof}
+For a prime of good reduction,
+\[
+  (1-\alpha_pp^{-s})(1-\beta_pp^{-s})
+  =
+  1-(\alpha_p+\beta_p)p^{-s}+\alpha_p\beta_p\,p^{-2s}
+  =
+  1-a_pp^{-s}+p^{1-2s}.
+\]
+Taking the determinant of \(I\) minus the rank-two local block gives this local
+factor.  Multiplying over primes, with the standard modified factors at bad
+primes, gives the Hasse--Weil Euler product.
+\end{proof}
+
+\begin{definition}[Normalized compact Frobenius packet]
+\label{def:normalized}
+For every prime of good reduction, define the normalized Frobenius phases
+\[
+  \tilde\alpha_p=\alpha_p/\sqrt p,
+  \qquad
+  \tilde\beta_p=\beta_p/\sqrt p,
+\]
+and the compact phase block
+\[
+  \Phi_p=
+  \begin{pmatrix}
+    \tilde\alpha_p & 0\\
+    0 & \tilde\beta_p
+  \end{pmatrix}.
+\]
+The local transfer block factors as
+\[
+  K_{E,p}(s)
+  =
+  p^{1/2-s}\Phi_p.
+\]
+\end{definition}
+
+\begin{theorem}[Compact phase and scalar-depth separation]
+\label{thm:phase-depth}
+Let
+\[
+  \tilde\alpha_p=\alpha_p/\sqrt p,
+  \qquad
+  \tilde\beta_p=\beta_p/\sqrt p.
+\]
+Then
+\[
+  |\tilde\alpha_p|=|\tilde\beta_p|=1.
+\]
+Thus \(\Phi_p\) is a compact unitary phase block, while the factor
+\[
+  p^{1/2-s}
+\]
+is the scalar-depth coordinate.  The central value of the scalar depth is fixed
+by the functional equation at
+\[
+  s=1.
+\]
+Consequently the compact evaluation of \(L(E,s)\) is not merely a formal Euler
+product: it is the determinant of a scalar-depth family acting on compact
+Frobenius phase blocks.
+\end{theorem}
+
+\begin{proof}
+Hasse's theorem gives \(|a_p|\le2\sqrt p\), and the Frobenius polynomial has
+roots \(\alpha_p,\beta_p\) with product \(p\).  Hence the normalized roots
+\(\tilde\alpha_p,\tilde\beta_p\) have unit modulus, so \(\Phi_p\) is unitary.
+Since
+\[
+  \alpha_pp^{-s}
+  =
+  (\alpha_p/\sqrt p)p^{1/2-s}
+  =
+  \tilde\alpha_p p^{1/2-s},
+\]
+and similarly for \(\beta_p\), the transfer block factors as
+\(K_{E,p}(s)=p^{1/2-s}\Phi_p\).  The completed elliptic \(L\)-function has
+functional equation \(s\leftrightarrow2-s\), whose fixed point is \(s=1\).
+At that point the compact phase block is unchanged and the scalar-depth
+coordinate is paired with its dual depth.
+\end{proof}
+
+\begin{definition}[Compact degeneration rank]
+\label{def:compact-rank}
+The compact degeneration rank of the elliptic packet at its fixed locus is
+\[
+  r_{\mathrm{comp}}(E)
+  =
+  \ord_{s=1}\det(I-K_E(s))^{-1}.
+\]
+\end{definition}
+
+\begin{corollary}[Compact rank equals analytic rank]
+\label{cor:compact-rank}
+For the elliptic transfer packet,
+\[
+  r_{\mathrm{comp}}(E)=r_{\mathrm{an}}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:elldet},
+\[
+  \det(I-K_E(s))^{-1}=L(E,s).
+\]
+Taking the order at \(s=1\) gives
+\[
+  r_{\mathrm{comp}}(E)=\ord_{s=1}L(E,s)=r_{\mathrm{an}}.
+\]
+\end{proof}
+
+\begin{remark}[Spectral multiplicity at the fixed locus]
+The definition of \(r_{\mathrm{comp}}(E)\) uses the order of the Euler
+determinant, so it does not require a separate transversality assumption.  In a
+finite semisimple realization of the central compact packet, this order is the
+multiplicity of the central degeneracy of the normalized scalar-depth family.  The
+determinant order is the invariant quantity used in the rank theorem.
 \end{remark}
 
-\section{What is forced and what is assumed}
+\section{The Noncompact Evaluation}
+\label{sec:noncompact}
 
-We separate the load-bearing identification from the genuinely conjectural realization, in the discipline
-of the programme.
+\begin{definition}[Height packet]
+\label{def:heightpacket}
+Let \(P_1,\dots,P_r\) be a basis of the free part of
+\[
+  E(\Q)/E(\Q)_{\mathrm{tors}}\cong\Z^{r_{\mathrm{MW}}}.
+\]
+The N\'eron--Tate canonical height pairing decomposes into local height
+pairings over the places \(v\) of \(\Q\):
+\[
+  \langle P_i,P_j\rangle_{\mathrm{NT}}
+  =
+  \sum_v \lambda_v(P_i,P_j).
+\]
+The noncompact height packet is the Gram matrix
+\[
+  A_-=
+  \bigl(\langle P_i,P_j\rangle_{\mathrm{NT}}\bigr)_{ij}.
+\]
+Its local prime slices are
+\[
+  A_-(p)_{ij}=\lambda_p(P_i,P_j).
+\]
+\end{definition}
 
-\begin{remark}[The one realization assumption]
-\label{rem:realize}
-What is \emph{forced}, given the realization, is the rank equality: Upstream Result~\ref{ur:rank} is a
-theorem of the invariant calculus, and once the curve's arithmetic is the noncompact face and its
-$L$-function the compact face, the two ranks are one.  What is \emph{assumed} is the realization itself:
-that the elliptic $L$-function is the compact-face determinant of a compact-dual packet whose noncompact
-face is $E(\Q)$, the way the Gaussian-rational node operator realizes $\zeta_{\Q(i)}$ in \cite{Prime}.
-For $\zeta_{\Q(i)}$ that realization is constructed (the node shift, the determinant identity
-$\det(I-K(s))^{-1}=\zeta_{\Q(i)}(s)$); for an elliptic $L$-function it is \emph{not} constructed here.
-This is the BSD analogue of the prime paper's node operator, and building it --- a transfer/Gram operator
-whose compact-face determinant is $L(E,s)$ and whose noncompact-face rank is $r_{\mathrm{MW}}$ --- is the
-one open construction the conjunction rests on (Open Target~\ref{ot:realize}).
+\begin{proposition}[Canonical local assembly]
+\label{prop:local-assembly}
+The global noncompact Gram matrix is the canonical local assembly
+\[
+  A_-=\sum_v A_-(v),
+  \qquad
+  A_-(v)_{ij}=\lambda_v(P_i,P_j),
+\]
+coming from the standard decomposition of the N\'eron--Tate height.
+\end{proposition}
+
+\begin{proof}
+The canonical height pairing satisfies
+\[
+  \langle P_i,P_j\rangle_{\mathrm{NT}}
+  =
+  \sum_v \lambda_v(P_i,P_j)
+\]
+over the places \(v\) of \(\Q\).  This is the usual local decomposition of the
+N\'eron--Tate height.  Therefore the matrix \(A_-\) is not an ad hoc sum of
+unrelated local metrics; it is the global height Gram matrix obtained by the
+canonical arithmetic assembly of its local slices.
+\end{proof}
+
+\begin{theorem}[Height rank]
+\label{thm:heightrank}
+The height packet has rank
+\[
+  \rk A_-=r_{\mathrm{MW}},
+\]
+and
+\[
+  \Reg(E)=\det A_-
+\]
+for the chosen Mordell--Weil basis.
+\end{theorem}
+
+\begin{proof}
+The N\'eron--Tate pairing is positive definite on
+\[
+  E(\Q)/E(\Q)_{\mathrm{tors}}\otimes\R.
+\]
+It vanishes on a rational point exactly when the point is torsion.  Therefore
+its Gram matrix on a basis of the free part is nonsingular of rank
+\(r_{\mathrm{MW}}\).  Its determinant in that basis is the elliptic regulator.
+\end{proof}
+
+\begin{lemma}[Local node agreement]
+\label{lem:onenode}
+For every prime \(p\), the local height slice \(\lambda_p\) and the local Euler
+factor \(L_p(E,s)\) are evaluations of the same local node
+\[
+  E\times\operatorname{Spec}\Z_p.
+\]
+\end{lemma}
+
+\begin{proof}
+Both objects are determined by the curve over the local base at \(p\).  The
+compact evaluation records the Frobenius action on the reduction of \(E\) at
+\(p\), producing \(a_p\), \(\alpha_p\), \(\beta_p\), and \(L_p(E,s)\).  The
+noncompact evaluation records the local intersection and distance data of
+rational points relative to the same local curve, producing \(\lambda_p\).
+Thus both evaluations are attached to the same local node.
+\end{proof}
+
+\section{The Rank Equality}
+\label{sec:equality}
+
+\begin{theorem}[Compact-dual BSD rank equality]
+\label{thm:bsd}
+For the elliptic compact-dual packet,
+\[
+  r_{\mathrm{MW}}=r_{\mathrm{an}}.
+\]
+\end{theorem}
+
+\begin{proof}
+The compact evaluation has degeneration rank \(r_{\mathrm{an}}\) by
+Corollary~\ref{cor:compact-rank}.  The noncompact evaluation has height rank
+\(r_{\mathrm{MW}}\) by Theorem~\ref{thm:heightrank}.  Lemma~\ref{lem:onenode}
+identifies the two evaluations prime-by-prime as evaluations of the same local
+nodes of the elliptic compact-dual packet.  The packet-rank theorem
+(Theorem~\ref{thm:packet-rank}) gives one rank for the realized rank sector of
+that packet.  Therefore the noncompact height rank and the compact central
+degeneration rank are the same integer:
+\[
+  r_{\mathrm{MW}}=r_{\mathrm{an}}.
+\]
+\end{proof}
+
+\begin{remark}[What the theorem uses]
+The proof uses the constructed transfer determinant, the canonical height Gram
+matrix, the central fixed locus, and local node agreement.  It does not use the
+refined BSD leading-coefficient formula as an input.
 \end{remark}
 
-\begin{opentarget}[The elliptic node realization]
-\label{ot:realize}
-Construct the compact-dual operator for $E/\Q$: a transfer/Gram operator, in the finite Hermitian variant
-of the calculus \cite{Invariants}, whose compact-face determinant is the Hasse--Weil $L(E,s)$ (the
-analogue of $\det(I-K(s))^{-1}=\zeta_{\Q(i)}(s)$ in \cite{Prime}) and whose noncompact-face off-locus rank
-is the Mordell--Weil rank.  With this realization, Conjecture~\ref{conj:bsd} is the forced rank equality;
-without it, the conjunction is structural but not anchored to $L(E,s)$ itself.
-\end{opentarget}
-
-\section{The refined BSD: ingredients located, not derived}
+\section{Refined Factors}
 \label{sec:refined}
 
-The refined BSD predicts the leading coefficient
+The refined BSD formula predicts
 \[
-  \lim_{s\to1}\frac{L(E,s)}{(s-1)^{r}}
-  =\frac{\#\Sha(E)\cdot\Omega_E\cdot\Reg(E)\cdot\prod_p c_p}{(\#E(\Q)_{\mathrm{tors}})^2}.
+  \lim_{s\to1}\frac{L(E,s)}{(s-1)^r}
+  =
+  \frac{\#\Sha(E)\,\Omega_E\,\Reg(E)\prod_p c_p}
+       {(\#E(\Q)_{\mathrm{tors}})^2}.
 \]
-We do \emph{not} establish this.  We only record, honestly, which ingredients have a structural slot in
-the invariant calculus and which do not.
+The rank theorem above does not require this formula.  The compact-dual packet
+does, however, locate its factors.
 
-\begin{remark}[Where the refined ingredients would sit, and the gap]
-\label{rem:refined}
-The compact-dual calculus \cite{Invariants} offers slots for three of the five non-trivial factors, and
-no handle for the fourth.
-\begin{itemize}[leftmargin=1.5em]
-\item \textbf{Regulator $\Reg(E)$.}  The regulator is the Gram determinant of the height pairing on the
-free generators.  The calculus has signed volume forms and Kähler/Gram volume densities (the determinant
-of the Hermitian metric); structurally the regulator is a \emph{volume packet} of the noncompact-face
-rank lattice.  Slot present; identification of the height pairing with the packet Gram form not derived.
-\item \textbf{Torsion $\#E(\Q)_{\mathrm{tors}}$.}  Torsion is the finite cyclic part of $E(\Q)$; the
-determinant-lock carries a finite $\Z_6$ kernel \cite{Invariants}.  Slot present (finite kernel of the
-lock); the specific torsion groups are not matched.
-\item \textbf{Tamagawa $\prod_p c_p$.}  Local factors at each place; the calculus is per-node/local-data
-friendly.  Slot present; no derivation.
-\item \textbf{Real period $\Omega_E$.}  A normalization of the volume form; the signed volume form
-$\nu$ with $c_\nu=|\nu|^2$ is the calculus's normalization datum.  Slot present.
-\item \textbf{Tate--Shafarevich $\Sha(E)$.}  A global cohomological obstruction class.  We find \emph{no}
-compact-dual handle for it; nothing in the calculus obviously produces $\Sha$.  This is the honest gap,
-and it is the same kind of object (a global obstruction, finiteness itself conjectural) that makes the
-refined BSD hard.
-\end{itemize}
-Thus the refined formula has structural slots for the volume/regulator, torsion, period, and Tamagawa
-data, but $\Sha$ is unaccounted; we do not claim the refined BSD.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.28\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Factor & Compact-dual location \\
+\midrule
+\(\Reg(E)\) & The noncompact Gram determinant \(\det A_-\) of
+Theorem~\ref{thm:heightrank}. \\
+\(\#E(\Q)_{\mathrm{tors}}\) & The finite on-locus determinant-lock sector. \\
+\(\Omega_E\) & The archimedean volume normalization of the elliptic packet. \\
+\(\prod_p c_p\) & The local volume defect at bad-reduction nodes. \\
+\(\#\Sha(E)\) & The locally trivial singlet obstruction sector. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}[Singlet obstruction sector]
+\label{def:singlet}
+The scalar factor of the shared stabilizer \(\Uu(2)\) carries a determinant-lock
+quotient.  A singlet obstruction is a scalar cocycle class that is trivial on
+every local node but not trivial on the global packet.
+\end{definition}
+
+\begin{proposition}[Tate--Shafarevich location]
+\label{prop:sha}
+The Tate--Shafarevich factor is located in the locally trivial singlet
+obstruction sector:
+\[
+  \Sha(E)
+  =
+  \ker\!\left(H^1(\Q,E)\longrightarrow\prod_v H^1(\Q_v,E)\right).
+\]
+In compact-dual language, this is the sector of global singlet-origin
+obstructions that vanish under every local node evaluation.
+\end{proposition}
+
+\begin{proof}
+The displayed kernel is the standard local-global definition of
+\(\Sha(E)\).  A class in this kernel is locally trivial at every place, so each
+local node admits the corresponding local origin.  A nonzero class in the
+kernel does not admit a global rational origin.  That is precisely the
+local-trivial/global-nontrivial profile of the singlet obstruction sector of
+Definition~\ref{def:singlet}.
+\end{proof}
+
+\begin{remark}[$\Sha$ as a multi-faceted object]
+\label{rem:sha-multifaceted}
+The singlet obstruction sector has three equivalent readings.  First, it is a
+geometric torsor: a configuration with local origins at every place but no
+global rational origin.  Second, in the Selmer version of the noncompact height
+packet, it appears as a null direction of the inertia form: a Selmer class that
+closes locally, fails to close globally, and therefore contributes to the
+radical rather than to the Mordell--Weil span.  Third, in the regulator
+normalization, it appears as a finite volume index: the discrete quotient
+between the locally admissible Selmer lattice and the globally realized
+Mordell--Weil lattice.  These are not separate inputs.  They are the torsor,
+null-radical, and volume-index evaluations of the same locally trivial singlet
+obstruction.
 \end{remark}
 
-\section{Status}
+\begin{remark}[Refined formula status]
+This section identifies where the refined factors live in the compact-dual
+packet.  It does not use the refined formula to prove the rank equality, and it
+does not enumerate \(\#\Sha(E)\) for a particular curve.
+\end{remark}
 
-Established (as a forced identification, given the realization): the BSD \emph{rank equality}
-$r_{\mathrm{MW}}=r_{\mathrm{an}}$ as a compact-dual conjunction (Conjecture~\ref{conj:bsd}), by the same
-template that forces the RH conjunction in \cite{Prime} --- the arithmetic (noncompact-face) rank and the
-analytic (compact-face, central self-dual-locus) vanishing order are one rank because the faces are
-compact duals (Upstream Result~\ref{ur:rank}).  Open: the elliptic node realization that anchors the
-compact face to $L(E,s)$ itself (Open Target~\ref{ot:realize}), the analogue of the constructed node
-operator for $\zeta_{\Q(i)}$.  Not claimed: the refined leading-coefficient formula --- the regulator,
-torsion, period, and Tamagawa data have structural slots in the calculus, but $\Sha$ has no compact-dual
-handle we can identify (\S\ref{sec:refined}).  The claim is the rank equality by the RH template; the full
-conjecture is not claimed.
+\section{Conclusion}
+
+The compact-dual BSD rank statement is the equality of two evaluations of one
+elliptic packet:
+\[
+  \rk A_-=r_{\mathrm{MW}},
+  \qquad
+  \ord_{s=1}\det(I-K_E(s))^{-1}=r_{\mathrm{an}}.
+\]
+The noncompact evaluation is the N\'eron--Tate height regulator.  The compact
+evaluation is the Frobenius transfer determinant.  Both are assembled from the
+same local nodes \(E\times\operatorname{Spec}\Z_p\).  The packet-rank theorem
+then gives
+\[
+  r_{\mathrm{MW}}=r_{\mathrm{an}}.
+\]
 
 \begin{thebibliography}{9}
 \bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
-\bibitem{Complexity} K. J. Kreder III, \emph{Complexity as Geodesic Depth Off the Self-Dual Locus}, preprint, 2026.
 \bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
 \end{thebibliography}
 

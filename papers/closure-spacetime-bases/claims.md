@@ -33,6 +33,13 @@ EXPLICIT TWO-PART ISOLATION (Karl):
 | CSB.6 | **Time unit = cesium second:** proper time = phase-cycle count (CSB.5), read as closure clock under CSB.5a; identifying with the operational unit (fixed count of an atomic phase oscillation = SI second via cesium hyperfine) fixes the projected time-axis unit. Space axes fixed relative by the length-time rate. (3,1) frame operationally calibrated by ONE anchor. | corollary (second) |
 | CSB.7 | Conjugacy: under Pi, localization (compact) and spread (reciprocal) are conjugate (Fourier); cannot both be sharp. | proposition (conjugacy) |
 
+## Mechanics + worked example added (2026-06; Karl: "more mechanics of CH2->CP2->3+1, example fwd & reverse")
+
+| ID | Claim | Status |
+| --- | --- | --- |
+| CSB.M | **Explicit chain mechanics (sec:mechanics):** Arrow 1 CH2->CP2 = continuation rho->i rho (rho^2->-rho^2, p->ip, k=u(2) fixed) written term-by-term: 1-rho^2->1+rho^2; K_-=(1-<z,w>)^-3->K_+=(1+<z,w>)^-3; Phi_-=-3log(1-rho^2)->Phi_+=+3log(1+rho^2); metric continued; boundary rho->1 (divergent) maps to rho->inf (CP2 closes up -> discrete spectrum). Arrow 2 CP2->3+1 = Hermitian square zz^dag=(1/2)S 1+(1/2)V_i sigma_i, S invariant (time/p), V_i rotate (space/k), signature (3,1). One-line chain diagram. | subsection (mechanics) |
+| CSB.W | **Worked example fwd & reverse (sec:worked), FD-verified.** FORWARD: z=(1/2, i/2), rho^2=1/2; Arrow1: 1-rho^2=1/2->3/2, K_-=8->K_+=8/27; Arrow2: V=(0,1/2,0), S=1/2; invariant S^2-|V|^2=0 => NULL reading (on the light cone), units: S=time(cesium-cycle count), V_2=length(shared spatial unit, fixed by c). REVERSE: invert the Hermitian square zz^dag=(1/2)[[S+V3, V1-iV2],[V1+iV2,S-V3]]; rank-1 factor recovers z up to U(1) PHASE = the time-origin/clock gauge (the one thing spacetime doesn't fix). Fwd o reverse = identity mod time-phase => faithful gauge-quotient correspondence with a computable inverse. | example x2 + remark (forward, reverse, worked) |
+
 ## PART II -- Postulates / interpretation (explicitly NOT proofs)
 
 | ID | Claim | Status |

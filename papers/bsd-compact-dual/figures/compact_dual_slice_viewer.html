@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compact Dual 3D Slice Viewer</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #64748b;
+      --blue: #2364aa;
+      --red: #c44536;
+      --green: #2a9d8f;
+      --paper: #ffffff;
+      --panel: #f8fafc;
+      --line: #d8dee9;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(720px, 1fr) 320px;
+      gap: 18px;
+      padding: 18px;
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+    .viewer-stack {
+      display: grid;
+      grid-template-rows: minmax(430px, 58vh) auto;
+      gap: 12px;
+      min-height: 0;
+    }
+    .view-frame {
+      position: relative;
+      min-height: 460px;
+      height: 100%;
+    }
+    canvas {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      display: block;
+    }
+    #view {
+      height: 100%;
+      min-height: 460px;
+      cursor: grab;
+    }
+    #view:active { cursor: grabbing; }
+    .view-menu {
+      position: absolute;
+      z-index: 4;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid rgba(203, 213, 225, 0.92);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .menu-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .menu-group.wide { flex: 1 1 210px; }
+    .menu-group.select-field { flex: 1.4 1 260px; }
+    .menu-title {
+      flex: 0 0 auto;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .view-menu .buttons {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+      margin: 0;
+    }
+    .view-menu button {
+      min-height: 28px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .view-menu select {
+      min-width: 0;
+      height: 30px;
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+    .compact-range {
+      display: grid;
+      grid-template-columns: auto minmax(72px, 1fr);
+      align-items: center;
+      gap: 5px;
+      min-width: 120px;
+    }
+    .compact-range label {
+      margin: 0;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .view-key {
+      position: absolute;
+      z-index: 3;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px 10px;
+      padding: 9px 10px;
+      border: 1px solid rgba(203, 213, 225, 0.90);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+      backdrop-filter: blur(10px);
+    }
+    .view-key div {
+      min-width: 0;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+    .projection-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      min-height: 0;
+    }
+    .projection-strip canvas {
+      height: 155px;
+      min-height: 0;
+      background: #ffffff;
+    }
+    aside {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px;
+      overflow: auto;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      line-height: 1.16;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    p, li {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #334155;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #0f172a;
+      background: #eef2f7;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button.active {
+      color: #fff;
+      border-color: #0f172a;
+      background: #0f172a;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 12px 0 5px;
+      color: var(--ink);
+    }
+    input[type="range"], select { width: 100%; }
+    select {
+      box-sizing: border-box;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 9px;
+      font-size: 13px;
+    }
+    .legend {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .view-key.legend { margin-top: 0; }
+    .view-key.legend div {
+      font-size: 11px;
+      line-height: 1.2;
+      color: #334155;
+    }
+    .legend div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .swatch {
+      display: inline-block;
+      width: 22px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+    .blue { background: var(--blue); }
+    .red { background: var(--red); }
+    .green { background: var(--green); }
+    .dash {
+      background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 10px);
+      border: 1px solid var(--blue);
+      height: 2px;
+    }
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .viewer-stack {
+        grid-template-rows: 68vh auto;
+      }
+      .view-menu {
+        max-height: 42%;
+        overflow: auto;
+      }
+      .view-key {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .projection-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .projection-strip canvas { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="viewer-stack">
+    <div class="view-frame">
+      <canvas id="view" width="1200" height="820" aria-label="Rotatable compact-dual 3D slice viewer"></canvas>
+      <nav class="view-menu" aria-label="Compact-dual viewer controls">
+        <div class="menu-group">
+          <span class="menu-title">Mode</span>
+          <div class="buttons">
+            <button data-mode="overlay" class="active">Overlay</button>
+            <button data-mode="ch2">CH2</button>
+            <button data-mode="cp2">CP2</button>
+          </div>
+        </div>
+        <div class="menu-group wide">
+          <span class="menu-title">Slice</span>
+          <select id="sliceSelect">
+            <optgroup label="Coordinate slices">
+              <option value="imz2">Im z2 = 0</option>
+              <option value="rez2">Re z2 = 0</option>
+              <option value="imz1">Im z1 = 0</option>
+              <option value="rez1">Re z1 = 0</option>
+            </optgroup>
+            <optgroup label="Invariant slices">
+              <option value="shellFamily">Dε shell: full complex phase shell</option>
+              <option value="h3zero">H3 = 0: balanced moduli</option>
+              <option value="h2zero">H2 = 0: real phase-lock</option>
+              <option value="h1zero">H1 = 0: quadrature phase-lock</option>
+              <option value="bisectorPlus">B+ bisector: e1/e2 equal packet</option>
+              <option value="bisectorMinus">B- bisector: e1/e2 equal packet</option>
+            </optgroup>
+            <optgroup label="Arithmetic slices">
+              <option value="gaussianUnits">Gaussian units: arg(z2/z1) in Z4</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="menu-group">
+          <span class="menu-title">Coord</span>
+          <div class="buttons">
+            <button data-coord="affine" class="active">Affine</button>
+            <button data-coord="hermitian">Hermitian</button>
+            <button data-coord="metric">Metric</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <span class="menu-title">Net</span>
+          <div class="buttons">
+            <button data-network="off" class="active">Clean</button>
+            <button data-network="skeleton">Skeleton</button>
+            <button data-network="nodes">Nodes</button>
+          </div>
+        </div>
+        <div class="menu-group select-field">
+          <span class="menu-title">Color</span>
+          <select id="fieldSelect">
+            <option value="none">None</option>
+            <optgroup label="One-point signed invariants">
+              <option value="shell">Shell denominator deviation: Dε - 1</option>
+              <option value="density">Kähler density: log Jε</option>
+              <option value="etaOrigin">Pair modulus to origin: log ηε</option>
+              <option value="contrast">Kernel contrast: -log |Φε|</option>
+              <option value="jacobian">Geodesic-polar Jacobian: log(1 + Aε)</option>
+              <option value="moment">Moment radial readout: ε ρ² / Dε</option>
+            </optgroup>
+            <optgroup label="Two-point / operator readouts">
+              <option value="spread">Projector commutator spread: κε</option>
+              <option value="zonal1">Zonal band kernel: ℓ = 1</option>
+              <option value="zonal2">Zonal band kernel: ℓ = 2</option>
+              <option value="bisector">Bisector polynomial: e1 versus e2</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="menu-group">
+          <span class="menu-title">Cam</span>
+          <div class="buttons">
+            <button data-camera="orthographic" class="active">Ortho</button>
+            <button data-camera="perspective">Persp</button>
+          </div>
+        </div>
+        <div class="compact-range">
+          <label for="zoom">Zoom</label>
+          <input id="zoom" type="range" min="0.65" max="1.75" step="0.01" value="1.05" />
+        </div>
+        <div class="compact-range">
+          <label for="opacity">Opacity</label>
+          <input id="opacity" type="range" min="0" max="0.22" step="0.01" value="0.06" />
+        </div>
+        <div class="compact-range">
+          <label for="shells">Shells <output id="shellsValue">3</output></label>
+          <input id="shells" type="range" min="1" max="8" step="1" value="3" />
+        </div>
+        <button id="reset">Reset</button>
+      </nav>
+      <div class="legend view-key" aria-label="Compact-dual viewer key">
+        <div><span class="swatch dash"></span>CH2 endpoint: boundary reading</div>
+        <div><span class="swatch red"></span>CP2 endpoint: projective cap reading</div>
+        <div><span class="swatch green"></span>fixed locus / origin</div>
+        <div><span class="swatch" style="background:#f2c94c"></span>ramified Gaussian shadow</div>
+        <div><span class="swatch" style="background:#22d3ee"></span>split Gaussian shadow</div>
+        <div><span class="swatch" style="background:#d946ef"></span>inert Gaussian shadow</div>
+        <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#e2e8f0,#f97316)"></span>signed invariant low / fixed / high</div>
+        <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#facc15)"></span>positive invariant weak / strong</div>
+      </div>
+    </div>
+    <section class="projection-strip" aria-label="Stereographic projection panels">
+      <canvas id="stereoCh2North" width="420" height="180" aria-label="CH2 north-pole stereographic projection"></canvas>
+      <canvas id="stereoCh2Equator" width="420" height="180" aria-label="CH2 equatorial stereographic projection"></canvas>
+      <canvas id="stereoCh2Iso" width="420" height="180" aria-label="CH2 isometric projection"></canvas>
+      <canvas id="stereoCp2North" width="420" height="180" aria-label="CP2 north-pole stereographic projection"></canvas>
+      <canvas id="stereoCp2Equator" width="420" height="180" aria-label="CP2 equatorial stereographic projection"></canvas>
+      <canvas id="stereoCp2Iso" width="420" height="180" aria-label="CP2 isometric projection"></canvas>
+      <canvas id="stereoOverlayNorth" width="420" height="180" aria-label="Overlay north-pole stereographic projection"></canvas>
+      <canvas id="stereoOverlayEquator" width="420" height="180" aria-label="Overlay equatorial stereographic projection"></canvas>
+      <canvas id="stereoOverlayIso" width="420" height="180" aria-label="Overlay isometric projection"></canvas>
+    </section>
+  </section>
+  <aside>
+    <h1>Compact Dual 3D Slice</h1>
+    <p>
+      Select a three-dimensional real slice of the four-real-dimensional
+      compact-dual object.  Drag the canvas to rotate.
+    </p>
+
+    <h2>Geometry</h2>
+    <p>
+      Affine mode plots the selected real slice directly as a 3-ball.
+    </p>
+    <p>
+      Hermitian mode plots the reduced Hermitian lift
+      <code>zz*</code> by the Stokes coordinates
+      <code>(2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)</code>.
+    </p>
+    <p>
+      Same drawn sphere, two endpoint readings.  That is the compact-dual
+      point of the visualization.
+    </p>
+    <p>
+      Invariant color overlays are taken from the compact-dual invariant ledger:
+      shell, density, pair modulus, normalized kernel contrast, radial
+      Jacobian, moment radial readout, projector spread, zonal bands, and a
+      fixed signed bisector.
+    </p>
+  </aside>
+</main>
+
+<script>
+const canvas = document.getElementById("view");
+const ctx = canvas.getContext("2d");
+function panel(id, title, geometry, projection) {
+  const panelCanvas = document.getElementById(id);
+  return {
+    canvas: panelCanvas,
+    ctx: panelCanvas.getContext("2d"),
+    title,
+    geometry,
+    projection
+  };
+}
+const stereoPanels = [
+  panel("stereoCh2North", "CH2 / north", "ch2", "north"),
+  panel("stereoCh2Equator", "CH2 / equator", "ch2", "equator"),
+  panel("stereoCh2Iso", "CH2 / iso", "ch2", "iso"),
+  panel("stereoCp2North", "CP2 / north", "cp2", "north"),
+  panel("stereoCp2Equator", "CP2 / equator", "cp2", "equator"),
+  panel("stereoCp2Iso", "CP2 / iso", "cp2", "iso"),
+  panel("stereoOverlayNorth", "overlay / north", "overlay", "north"),
+  panel("stereoOverlayEquator", "overlay / equator", "overlay", "equator"),
+  panel("stereoOverlayIso", "overlay / iso", "overlay", "iso")
+];
+const zoomEl = document.getElementById("zoom");
+const opacityEl = document.getElementById("opacity");
+const shellsEl = document.getElementById("shells");
+const shellsValue = document.getElementById("shellsValue");
+const sliceSelect = document.getElementById("sliceSelect");
+const fieldSelect = document.getElementById("fieldSelect");
+const modeButtons = Array.from(document.querySelectorAll("button[data-mode]"));
+const coordButtons = Array.from(document.querySelectorAll("button[data-coord]"));
+const networkButtons = Array.from(document.querySelectorAll("button[data-network]"));
+const cameraButtons = Array.from(document.querySelectorAll("button[data-camera]"));
+const reset = document.getElementById("reset");
+
+const colors = {
+  ink: "#1f2933",
+  gray: "#94a3b8",
+  light: "#d8dee9",
+  blue: "#2364aa",
+  red: "#c44536",
+  green: "#2a9d8f"
+};
+
+let mode = "overlay";
+let coordMode = "affine";
+let networkMode = "off";
+let cameraMode = "orthographic";
+let fieldMode = "none";
+let sliceKey = "imz2";
+let yaw = -0.65;
+let pitch = 0.42;
+let dragging = false;
+let last = {x: 0, y: 0};
+
+const sliceDefs = {
+  imz2: {
+    kind: "coordinate",
+    fixed: "Im z2 = 0",
+    indices: [0, 1, 2],
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "linear coordinate slice"
+  },
+  rez2: {
+    kind: "coordinate",
+    fixed: "Re z2 = 0",
+    indices: [0, 1, 3],
+    labels: ["Re z1", "Im z1", "Im z2"],
+    note: "linear coordinate slice"
+  },
+  imz1: {
+    kind: "coordinate",
+    fixed: "Im z1 = 0",
+    indices: [0, 2, 3],
+    labels: ["Re z1", "Re z2", "Im z2"],
+    note: "linear coordinate slice"
+  },
+  rez1: {
+    kind: "coordinate",
+    fixed: "Re z1 = 0",
+    indices: [1, 2, 3],
+    labels: ["Im z1", "Re z2", "Im z2"],
+    note: "linear coordinate slice"
+  },
+  h3zero: {
+    kind: "balanced",
+    fixed: "H3 = |z1|^2 - |z2|^2 = 0",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "balanced-modulus invariant slice"
+  },
+  shellFamily: {
+    kind: "shell-family",
+    fixed: "Dε = 1 + ε||z||²: full phase shell family",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "diagonal denominator / pair-modulus shell slice"
+  },
+  h2zero: {
+    kind: "phase-real",
+    fixed: "H2 = 2 Im(z1 z2*) = 0",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "real phase-lock invariant slice"
+  },
+  h1zero: {
+    kind: "phase-quadrature",
+    fixed: "H1 = 2 Re(z1 z2*) = 0",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "quadrature phase-lock invariant slice"
+  },
+  bisectorPlus: {
+    kind: "bisector-plus",
+    fixed: "B+ bisector: |B+(z,e1)|²D2 = |B+(z,e2)|²D1",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "compact signed bisector invariant slice"
+  },
+  bisectorMinus: {
+    kind: "bisector-minus",
+    fixed: "B- bisector: |B-(z,e1)|²D2 = |B-(z,e2)|²D1",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "noncompact signed bisector invariant slice"
+  },
+  gaussianUnits: {
+    kind: "gaussian-units",
+    fixed: "arg(z2/z1) in {0, pi/2, pi, 3pi/2}",
+    labels: ["Re z1", "Im z1", "Re z2"],
+    note: "Gaussian-unit relative phase slice"
+  }
+};
+
+function circle(radius, plane, n = 220) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const th = 2 * Math.PI * i / n;
+    const c = Math.cos(th), s = Math.sin(th);
+    if (plane === "xy") pts.push([radius * c, radius * s, 0]);
+    if (plane === "xz") pts.push([radius * c, 0, radius * s]);
+    if (plane === "yt") pts.push([0, radius * c, radius * s]);
+  }
+  return pts;
+}
+
+function sphereMesh(radius, nU = 42, nV = 22) {
+  const lines = [];
+  for (let j = 1; j < nV; j++) {
+    const v = Math.PI * j / nV;
+    const r = radius * Math.sin(v);
+    const z = radius * Math.cos(v);
+    const pts = [];
+    for (let i = 0; i <= nU; i++) {
+      const u = 2 * Math.PI * i / nU;
+      pts.push([r * Math.cos(u), r * Math.sin(u), z]);
+    }
+    lines.push(pts);
+  }
+  for (let i = 0; i < nU; i += 4) {
+    const u = 2 * Math.PI * i / nU;
+    const pts = [];
+    for (let j = 0; j <= nV; j++) {
+      const v = Math.PI * j / nV;
+      pts.push([
+        radius * Math.cos(u) * Math.sin(v),
+        radius * Math.sin(u) * Math.sin(v),
+        radius * Math.cos(v)
+      ]);
+    }
+    lines.push(pts);
+  }
+  return lines;
+}
+
+const meshLines = sphereMesh(1);
+
+function shellCount() {
+  return Math.max(1, Math.min(8, Math.round(Number(shellsEl.value) || 3)));
+}
+
+function ch2ShellRadii() {
+  const n = shellCount();
+  const radii = [];
+  for (let i = 1; i <= n; i++) {
+    radii.push(Math.tanh(2.35 * i / (n + 1)));
+  }
+  return radii;
+}
+
+function cp2ShellRadii() {
+  const n = shellCount();
+  const radii = [];
+  for (let i = 1; i <= n; i++) {
+    radii.push(Math.sin((Math.PI / 2) * i / (n + 1)));
+  }
+  return radii;
+}
+
+function shellRadii(geometry) {
+  return geometry === "cp2" ? cp2ShellRadii() : ch2ShellRadii();
+}
+
+function updateShellReadout() {
+  shellsValue.textContent = String(shellCount());
+}
+
+function coordinateLines(radii) {
+  const lines = [];
+  for (const r of radii) {
+    lines.push({r, pts: circle(r, "xy")});
+    lines.push({r, pts: circle(r, "xz")});
+    lines.push({r, pts: circle(r, "yt")});
+  }
+  return lines;
+}
+
+function balancedPoint(r, a, b) {
+  const amp = r / Math.sqrt(2);
+  return [
+    amp * Math.cos(a + b / 2),
+    amp * Math.sin(a + b / 2),
+    amp * Math.cos(a - b / 2),
+    amp * Math.sin(a - b / 2)
+  ];
+}
+
+function phaseLockPoint(r, a, theta, sign, kind) {
+  const c = r * Math.cos(theta);
+  const s = sign * r * Math.sin(theta);
+  const x = c * Math.cos(a);
+  const y = c * Math.sin(a);
+  if (kind === "phase-real") {
+    return [x, y, s * Math.cos(a), s * Math.sin(a)];
+  }
+  return [x, y, -s * Math.sin(a), s * Math.cos(a)];
+}
+
+function gaussianUnitPoint(r, eta, phase, delta) {
+  const a1 = phase;
+  const a2 = phase + delta;
+  const c = r * Math.cos(eta);
+  const s = r * Math.sin(eta);
+  return [
+    c * Math.cos(a1),
+    c * Math.sin(a1),
+    s * Math.cos(a2),
+    s * Math.sin(a2)
+  ];
+}
+
+function shellPhasePoint(r, eta, alpha, beta) {
+  const c = r * Math.cos(eta);
+  const s = r * Math.sin(eta);
+  return [
+    c * Math.cos(alpha),
+    c * Math.sin(alpha),
+    s * Math.cos(beta),
+    s * Math.sin(beta)
+  ];
+}
+
+function signedBisectorPoint(x, y, v, eps, branch, radius, anchor = 0.58) {
+  const disc = 1 + anchor * anchor * (x * x + y * y - v * v) + 2 * eps * anchor * x;
+  if (disc < 0) return null;
+  const u = (-eps + branch * Math.sqrt(disc)) / anchor;
+  const n2 = x * x + y * y + u * u + v * v;
+  if (!Number.isFinite(u) || n2 > radius * radius || n2 < 1e-8) return null;
+  return [x, y, u, v];
+}
+
+function appendSampledLine(lines, r, fn, n = 120) {
+  let pts = [];
+  for (let i = 0; i <= n; i++) {
+    const p = fn(i / n);
+    if (p) {
+      pts.push(p);
+    } else if (pts.length > 1) {
+      lines.push({r, pts});
+      pts = [];
+    } else {
+      pts = [];
+    }
+  }
+  if (pts.length > 1) lines.push({r, pts});
+}
+
+function sampleLine(fn, n = 220) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(fn(i / n));
+  return pts;
+}
+
+function invariantLines(radii, kind) {
+  const lines = [];
+  for (const r of radii) {
+    if (kind === "shell-family") {
+      const nPhase = 14;
+      const nMix = 7;
+      for (let j = 1; j < nMix; j++) {
+        const eta = (Math.PI / 2) * j / nMix;
+        for (let k = 0; k < nPhase; k += 3) {
+          const beta = 2 * Math.PI * k / nPhase;
+          lines.push({r, pts: sampleLine(t => shellPhasePoint(r, eta, 2 * Math.PI * t, beta), 150)});
+        }
+        for (let i = 0; i < nPhase; i += 3) {
+          const alpha = 2 * Math.PI * i / nPhase;
+          lines.push({r, pts: sampleLine(t => shellPhasePoint(r, eta, alpha, 2 * Math.PI * t), 150)});
+        }
+      }
+      for (let i = 0; i < nPhase; i += 4) {
+        for (let k = 0; k < nPhase; k += 4) {
+          const alpha = 2 * Math.PI * i / nPhase;
+          const beta = 2 * Math.PI * k / nPhase;
+          lines.push({r, pts: sampleLine(t => shellPhasePoint(r, (Math.PI / 2) * t, alpha, beta), 90)});
+        }
+      }
+    } else if (kind === "bisector-plus" || kind === "bisector-minus") {
+      const eps = kind === "bisector-plus" ? 1 : -1;
+      const grid = [-0.72, -0.36, 0, 0.36, 0.72].map(x => x * r);
+      for (const branch of [-1, 1]) {
+        for (const y of grid) {
+          for (const v of grid) {
+            appendSampledLine(
+              lines,
+              r,
+              t => signedBisectorPoint(-r + 2 * r * t, y, v, eps, branch, r),
+              120
+            );
+          }
+        }
+        for (const x of grid) {
+          for (const y of grid) {
+            appendSampledLine(
+              lines,
+              r,
+              t => signedBisectorPoint(x, y, -r + 2 * r * t, eps, branch, r),
+              120
+            );
+          }
+        }
+      }
+    } else if (kind === "balanced") {
+      for (const b of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+        lines.push({r, pts: sampleLine(t => balancedPoint(r, 2 * Math.PI * t, b))});
+      }
+      for (const a of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+        lines.push({r, pts: sampleLine(t => balancedPoint(r, a, 2 * Math.PI * t))});
+      }
+    } else if (kind === "gaussian-units") {
+      for (const delta of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+        for (const eta of [Math.PI / 8, Math.PI / 4, 3 * Math.PI / 8]) {
+          lines.push({r, pts: sampleLine(t => gaussianUnitPoint(r, eta, 2 * Math.PI * t, delta))});
+        }
+        for (const phase of [0, Math.PI / 3, 2 * Math.PI / 3]) {
+          lines.push({r, pts: sampleLine(t => gaussianUnitPoint(r, (Math.PI / 2) * t, phase, delta), 140)});
+        }
+      }
+    } else {
+      for (const sign of [-1, 1]) {
+        for (const theta of [Math.PI / 8, Math.PI / 4, 3 * Math.PI / 8]) {
+          lines.push({r, pts: sampleLine(t => phaseLockPoint(r, 2 * Math.PI * t, theta, sign, kind))});
+        }
+        for (const a of [0, Math.PI / 3, 2 * Math.PI / 3, Math.PI, 4 * Math.PI / 3, 5 * Math.PI / 3]) {
+          lines.push({r, pts: sampleLine(t => phaseLockPoint(r, a, t * Math.PI / 2, sign, kind), 120)});
+        }
+      }
+    }
+  }
+  return lines;
+}
+
+function sliceLines(radii) {
+  const slice = sliceDefs[sliceKey];
+  if (slice.kind === "coordinate") return coordinateLines(radii);
+  return invariantLines(radii, slice.kind);
+}
+
+function pushSegments(segments, pts, r) {
+  for (let i = 1; i < pts.length; i++) {
+    segments.push({a: pts[i - 1], b: pts[i], r});
+  }
+}
+
+function coordinatePoint(r, theta, phi) {
+  return [
+    r * Math.sin(phi) * Math.cos(theta),
+    r * Math.sin(phi) * Math.sin(theta),
+    r * Math.cos(phi)
+  ];
+}
+
+function buildCoordinateNetwork(radii) {
+  const segments = [];
+  const nodes = [];
+  const nTheta = 22;
+  const nPhi = 10;
+
+  for (const r of radii) {
+    for (let j = 1; j < nPhi; j++) {
+      const phi = Math.PI * j / nPhi;
+      const pts = [];
+      for (let i = 0; i <= nTheta; i++) {
+        pts.push(coordinatePoint(r, 2 * Math.PI * i / nTheta, phi));
+      }
+      pushSegments(segments, pts, r);
+    }
+
+    for (let i = 0; i < nTheta; i += 2) {
+      const theta = 2 * Math.PI * i / nTheta;
+      const pts = [];
+      for (let j = 1; j < nPhi; j++) {
+        pts.push(coordinatePoint(r, theta, Math.PI * j / nPhi));
+      }
+      pushSegments(segments, pts, r);
+    }
+
+    for (let j = 1; j < nPhi; j++) {
+      const phi0 = Math.PI * j / nPhi;
+      const phi1 = Math.PI * Math.min(nPhi - 1, j + 1) / nPhi;
+      for (let i = 0; i < nTheta; i += 2) {
+        const theta0 = 2 * Math.PI * i / nTheta;
+        const theta1 = 2 * Math.PI * (i + 1) / nTheta;
+        segments.push({
+          a: coordinatePoint(r, theta0, phi0),
+          b: coordinatePoint(r, theta1, phi1),
+          r
+        });
+      }
+    }
+  }
+
+  for (let i = 0; i < nTheta; i += 4) {
+    const theta = 2 * Math.PI * i / nTheta;
+    for (const phi of [Math.PI / 4, Math.PI / 2, 3 * Math.PI / 4]) {
+      pushSegments(segments, radii.map(r => coordinatePoint(r, theta, phi)), 0.82);
+    }
+  }
+
+  for (const r of radii) {
+    for (let i = 0; i < nTheta; i += 3) {
+      for (let j = 2; j < nPhi; j += 3) {
+        nodes.push({p: coordinatePoint(r, 2 * Math.PI * i / nTheta, Math.PI * j / nPhi), r});
+      }
+    }
+  }
+
+  return {segments, nodes};
+}
+
+function buildInvariantNetwork(radii, kind) {
+  const segments = [];
+  const nodes = [];
+
+  if (kind === "shell-family" || kind === "bisector-plus" || kind === "bisector-minus") {
+    const lines = invariantLines(radii, kind);
+    for (const line of lines) {
+      pushSegments(segments, line.pts, line.r);
+      const stride = Math.max(8, Math.floor(line.pts.length / 5));
+      for (let i = stride; i < line.pts.length; i += stride) {
+        nodes.push({p: line.pts[i], r: line.r});
+      }
+    }
+    return {segments, nodes};
+  }
+
+  for (const r of radii) {
+    if (kind === "balanced") {
+      const nA = 24;
+      const nB = 12;
+      for (let j = 0; j < nB; j++) {
+        const b = 2 * Math.PI * j / nB;
+        const pts = [];
+        for (let i = 0; i <= nA; i++) pts.push(balancedPoint(r, 2 * Math.PI * i / nA, b));
+        pushSegments(segments, pts, r);
+      }
+      for (let i = 0; i < nA; i += 3) {
+        const a = 2 * Math.PI * i / nA;
+        const pts = [];
+        for (let j = 0; j <= nB; j++) pts.push(balancedPoint(r, a, 2 * Math.PI * j / nB));
+        pushSegments(segments, pts, r);
+      }
+      for (let i = 0; i < nA; i += 4) {
+        for (let j = 0; j < nB; j += 3) {
+          nodes.push({p: balancedPoint(r, 2 * Math.PI * i / nA, 2 * Math.PI * j / nB), r});
+        }
+      }
+    } else if (kind === "gaussian-units") {
+      const nA = 24;
+      const nT = 8;
+      for (const delta of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]) {
+        for (let j = 1; j < nT; j++) {
+          const eta = (Math.PI / 2) * j / nT;
+          const pts = [];
+          for (let i = 0; i <= nA; i++) pts.push(gaussianUnitPoint(r, eta, 2 * Math.PI * i / nA, delta));
+          pushSegments(segments, pts, r);
+        }
+        for (let i = 0; i < nA; i += 3) {
+          const phase = 2 * Math.PI * i / nA;
+          const pts = [];
+          for (let j = 0; j <= nT; j++) pts.push(gaussianUnitPoint(r, (Math.PI / 2) * j / nT, phase, delta));
+          pushSegments(segments, pts, r);
+        }
+        for (let i = 0; i < nA; i += 4) {
+          for (let j = 1; j < nT; j += 2) {
+            nodes.push({p: gaussianUnitPoint(r, (Math.PI / 2) * j / nT, 2 * Math.PI * i / nA, delta), r});
+          }
+        }
+      }
+    } else {
+      const nA = 24;
+      const nT = 8;
+      for (const sign of [-1, 1]) {
+        for (let j = 1; j < nT; j++) {
+          const theta = (Math.PI / 2) * j / nT;
+          const pts = [];
+          for (let i = 0; i <= nA; i++) {
+            pts.push(phaseLockPoint(r, 2 * Math.PI * i / nA, theta, sign, kind));
+          }
+          pushSegments(segments, pts, r);
+        }
+        for (let i = 0; i < nA; i += 3) {
+          const a = 2 * Math.PI * i / nA;
+          const pts = [];
+          for (let j = 0; j <= nT; j++) pts.push(phaseLockPoint(r, a, (Math.PI / 2) * j / nT, sign, kind));
+          pushSegments(segments, pts, r);
+        }
+        for (let i = 0; i < nA; i += 4) {
+          for (let j = 1; j < nT; j += 2) {
+            nodes.push({p: phaseLockPoint(r, 2 * Math.PI * i / nA, (Math.PI / 2) * j / nT, sign, kind), r});
+          }
+        }
+      }
+    }
+  }
+
+  for (let idx = 0; idx < 12; idx++) {
+    const a = 2 * Math.PI * idx / 12;
+    const pts = [];
+    for (const r of radii) {
+      if (kind === "balanced") pts.push(balancedPoint(r, a, Math.PI / 2));
+      else if (kind === "gaussian-units") pts.push(gaussianUnitPoint(r, Math.PI / 4, a, Math.PI / 2));
+      else pts.push(phaseLockPoint(r, a, Math.PI / 4, 1, kind));
+    }
+    pushSegments(segments, pts, 0.82);
+  }
+
+  return {segments, nodes};
+}
+
+function buildNetwork(radii) {
+  const slice = sliceDefs[sliceKey];
+  if (slice.kind === "coordinate") return buildCoordinateNetwork(radii);
+  return buildInvariantNetwork(radii, slice.kind);
+}
+
+function networkColor(r, geometry) {
+  if (geometry === "cp2") {
+    return `hsl(${315 + 25 * r}, 86%, ${57 + 12 * r}%)`;
+  }
+  return `hsl(${185 + 45 * r}, 92%, ${53 + 14 * r}%)`;
+}
+
+const fieldDefs = {
+  none: {label: "None", scale: 1, style: "diverging"},
+  shell: {label: "Dε - 1", scale: 1, style: "diverging"},
+  density: {label: "log Jε", scale: 4, style: "diverging"},
+  etaOrigin: {label: "log ηε(u,0)", scale: 1.4, style: "diverging"},
+  contrast: {label: "-log |Φε(u,0)|", scale: 1.6, style: "positive"},
+  jacobian: {label: "log(1 + Aε)", scale: 1.2, style: "positive"},
+  moment: {label: "ε ρ² / Dε", scale: 1.6, style: "diverging"},
+  spread: {label: "κε(u,0)", scale: 2.2, style: "positive"},
+  zonal1: {label: "Zε,1(u,0)", scale: 1.2, style: "diverging"},
+  zonal2: {label: "Zε,2(u,0)", scale: 1.6, style: "diverging"},
+  bisector: {label: "Bε,e1,e2", scale: 0.9, style: "diverging"}
+};
+
+function epsilonOf(geometry) {
+  return geometry === "cp2" ? 1 : -1;
+}
+
+function norm2Z4(z4) {
+  return z4[0] * z4[0] + z4[1] * z4[1] + z4[2] * z4[2] + z4[3] * z4[3];
+}
+
+function clampDenominator(d) {
+  if (!Number.isFinite(d)) return 1e-6;
+  return Math.max(1e-6, Math.abs(d));
+}
+
+function cInner(z, w) {
+  const re1 = z[0] * w[0] + z[1] * w[1];
+  const im1 = z[1] * w[0] - z[0] * w[1];
+  const re2 = z[2] * w[2] + z[3] * w[3];
+  const im2 = z[3] * w[2] - z[2] * w[3];
+  return [re1 + re2, im1 + im2];
+}
+
+function signedBComplex(z, w, geometry) {
+  const eps = epsilonOf(geometry);
+  const ip = cInner(z, w);
+  return [1 + eps * ip[0], eps * ip[1]];
+}
+
+function abs2Complex(c) {
+  return c[0] * c[0] + c[1] * c[1];
+}
+
+function bisectorValue(z4, geometry) {
+  const a = [0.58, 0, 0, 0];
+  const b = [0, 0, 0.58, 0];
+  const eps = epsilonOf(geometry);
+  const da = 1 + eps * norm2Z4(a);
+  const db = 1 + eps * norm2Z4(b);
+  const za = signedBComplex(z4, a, geometry);
+  const zb = signedBComplex(z4, b, geometry);
+  return abs2Complex(za) * db - abs2Complex(zb) * da;
+}
+
+function invariantScalar(p, geometry) {
+  if (fieldMode === "none") return 0;
+  const eps = epsilonOf(geometry);
+  const z4 = localToZ4(p);
+  const rho2 = Math.min(0.999999, Math.max(0, norm2Z4(z4)));
+  const rho = Math.sqrt(rho2);
+  const signedD = 1 + eps * rho2;
+  const d = clampDenominator(signedD);
+  const eta = 1 / d;
+  const logEta = Math.log(eta);
+
+  if (fieldMode === "shell") return signedD - 1;
+  if (fieldMode === "density") return -3 * Math.log(d);
+  if (fieldMode === "etaOrigin") return logEta;
+  if (fieldMode === "contrast") return -1.5 * eps * logEta;
+  if (fieldMode === "jacobian") {
+    const jac = 0.5 * rho * rho * rho / (d * d);
+    return Math.log1p(Math.max(0, jac));
+  }
+  if (fieldMode === "moment") return eps * rho2 / d;
+  if (fieldMode === "spread") return -eps * eta * (eta - 1);
+  if (fieldMode === "zonal1") return 1.5 * eta - 0.5;
+  if (fieldMode === "zonal2") {
+    const x = 1 - eta;
+    return 1 - 4 * x + (10 / 3) * x * x;
+  }
+  if (fieldMode === "bisector") return bisectorValue(z4, geometry);
+  return 0;
+}
+
+function fieldColor(value) {
+  const def = fieldDefs[fieldMode] || fieldDefs.none;
+  if (!Number.isFinite(value)) value = 0;
+  let t = 0.5;
+  if (def.style === "positive") {
+    t = 1 - Math.exp(-Math.max(0, value) / def.scale);
+    const hue = 202 - 146 * t;
+    const light = 62 - 12 * t;
+    return `hsl(${hue}, 88%, ${light}%)`;
+  }
+  t = 0.5 + 0.5 * Math.tanh(value / def.scale);
+  const hue = 218 - 190 * t;
+  const light = 48 + 22 * (1 - Math.abs(2 * t - 1));
+  return `hsl(${hue}, 88%, ${light}%)`;
+}
+
+function segmentFieldColor(a, b, geometry) {
+  return fieldColor(0.5 * (invariantScalar(a, geometry) + invariantScalar(b, geometry)));
+}
+
+function isRationalPrime(n) {
+  if (n < 2 || Math.floor(n) !== n) return false;
+  for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+  return true;
+}
+
+function gaussianPrimeShadow(a, b) {
+  const n = a * a + b * b;
+  if (n === 2) return "ramified";
+  if (a !== 0 && b !== 0 && isRationalPrime(n) && n % 4 === 1) return "split";
+  const p = Math.max(Math.abs(a), Math.abs(b));
+  if ((a === 0 || b === 0) && p > 1 && isRationalPrime(p) && p % 4 === 3) return "inert";
+  return null;
+}
+
+function arithmeticColor(shadow) {
+  if (shadow === "ramified") return "#f2c94c";
+  if (shadow === "split") return "#22d3ee";
+  if (shadow === "inert") return "#d946ef";
+  return colors.green;
+}
+
+function cMul(a, b) {
+  return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+}
+
+function cDiv(p, q) {
+  const norm = q[0] * q[0] + q[1] * q[1];
+  const prod = cMul(p, [q[0], -q[1]]);
+  return [prod[0] / norm, prod[1] / norm];
+}
+
+function arithmeticNodes() {
+  const denominators = [];
+  for (let a = -5; a <= 5; a++) {
+    for (let b = -5; b <= 5; b++) {
+      if (a === 0 && b === 0) continue;
+      if (a < 0 || (a === 0 && b <= 0)) continue;
+      const shadow = gaussianPrimeShadow(a, b);
+      if (!shadow) continue;
+      denominators.push({q: [a, b], norm: a * a + b * b, shadow});
+    }
+  }
+
+  const small = [
+    [0, 0], [1, 0], [0, 1], [-1, 0], [0, -1],
+    [1, 1], [1, -1], [-1, 1], [-1, -1]
+  ];
+  const pairs = [];
+  for (const p1 of small) {
+    for (const p2 of small) {
+      const pNorm = p1[0] * p1[0] + p1[1] * p1[1] + p2[0] * p2[0] + p2[1] * p2[1];
+      if (pNorm === 0 || pNorm > 4) continue;
+      pairs.push({p1, p2, pNorm});
+    }
+  }
+
+  const nodes = [];
+  for (const den of denominators) {
+    for (const pair of pairs) {
+      const delta = den.norm - pair.pNorm;
+      if (delta <= 0) continue;
+      const z1 = cDiv(pair.p1, den.q);
+      const z2 = cDiv(pair.p2, den.q);
+      nodes.push({
+        p: [z1[0], z1[1], z2[0], z2[1]],
+        norm: den.norm,
+        delta,
+        shadow: den.shadow,
+        radius: Math.sqrt(pair.pNorm / den.norm)
+      });
+    }
+  }
+  return nodes;
+}
+
+function rotate(p) {
+  let [x, y, z] = p;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = cy * x + sy * z;
+  const z1 = -sy * x + cy * z;
+  const y1 = cp * y - sp * z1;
+  const z2 = sp * y + cp * z1;
+  return [x1, y1, z2];
+}
+
+function localToZ4(p) {
+  const slice = sliceDefs[sliceKey];
+  if (p.length === 4) return p;
+  const z4 = [0, 0, 0, 0];
+  for (let i = 0; i < 3; i++) z4[slice.indices[i]] = p[i];
+  return z4;
+}
+
+function hermitianPoint(z4) {
+  const [x, y, u, v] = z4;
+  const h1 = 2 * (x * u + y * v);
+  const h2 = 2 * (y * u - x * v);
+  const h3 = x * x + y * y - u * u - v * v;
+  return [h1, h2, h3];
+}
+
+function affinePoint(z4, p) {
+  if (p.length === 4) return [z4[0], z4[1], z4[2]];
+  return p;
+}
+
+function metricWarp(q, geometry) {
+  const r = Math.hypot(q[0], q[1], q[2]);
+  if (r < 1e-9 || geometry === "neutral") return q;
+  const unit = [q[0] / r, q[1] / r, q[2] / r];
+  const clamped = Math.min(0.999999, Math.max(0, r));
+  let rr = clamped;
+  if (geometry === "ch2") {
+    rr = Math.tanh(1.45 * Math.atanh(clamped));
+  } else if (geometry === "cp2") {
+    const a = 0.65;
+    rr = Math.sin(a * Math.asin(clamped)) / Math.sin(a * Math.PI / 2);
+  }
+  return [unit[0] * rr, unit[1] * rr, unit[2] * rr];
+}
+
+function toDisplayPoint(p, geometry = "neutral") {
+  const z4 = localToZ4(p);
+  if (coordMode === "hermitian") return hermitianPoint(z4);
+  const affine = affinePoint(z4, p);
+  if (coordMode === "metric") return metricWarp(affine, geometry);
+  return affine;
+}
+
+function project(p, alreadyDisplay = false, geometry = "neutral") {
+  const displayPoint = alreadyDisplay ? p : toDisplayPoint(p, geometry);
+  const [x, y, z] = rotate(displayPoint);
+  const scale = Math.min(canvas.width, canvas.height) * 0.42 * Number(zoomEl.value);
+  const persp = cameraMode === "perspective" ? 1.0 / (1.0 + 0.18 * z) : 1.0;
+  return [
+    canvas.width * 0.50 + x * scale * persp,
+    canvas.height * 0.51 - y * scale * persp,
+    z
+  ];
+}
+
+function drawPolyline(pts, color, width = 1, alpha = 1, dash = [], alreadyDisplay = false, geometry = "neutral") {
+  if (!pts.length) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  const p0 = project(pts[0], alreadyDisplay, geometry);
+  ctx.moveTo(p0[0], p0[1]);
+  for (let i = 1; i < pts.length; i++) {
+    const p = project(pts[i], alreadyDisplay, geometry);
+    ctx.lineTo(p[0], p[1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawFieldPolyline(pts, geometry, width = 1, alpha = 1, dash = []) {
+  if (!pts.length) return;
+  for (let i = 1; i < pts.length; i++) {
+    drawPolyline(
+      [pts[i - 1], pts[i]],
+      segmentFieldColor(pts[i - 1], pts[i], geometry),
+      width,
+      alpha,
+      dash,
+      false,
+      geometry
+    );
+  }
+}
+
+function drawPoint(p, color, radius = 5, alreadyDisplay = false, geometry = "neutral") {
+  const q = project(p, alreadyDisplay, geometry);
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(q[0], q[1], radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawTinyPoint(p, color, radius = 2.2, alpha = 0.85, geometry = "neutral") {
+  const q = project(p, false, geometry);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(q[0], q[1], radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawNetworkMain(geometry, alphaScale = 1) {
+  const radii = shellRadii(geometry);
+  const data = buildNetwork(radii);
+  for (const seg of data.segments) {
+    const color = fieldMode === "none" ? networkColor(seg.r, geometry) : segmentFieldColor(seg.a, seg.b, geometry);
+    drawPolyline(
+      [seg.a, seg.b],
+      color,
+      0.95,
+      (fieldMode === "none" ? 0.60 : 0.80) * alphaScale,
+      [],
+      false,
+      geometry
+    );
+  }
+  for (const node of data.nodes) {
+    const color = fieldMode === "none" ? networkColor(node.r, geometry) : fieldColor(invariantScalar(node.p, geometry));
+    drawTinyPoint(node.p, color, 2.0, 0.82 * alphaScale, geometry);
+  }
+}
+
+function drawArithmeticNodesMain(geometry, alphaScale = 1) {
+  for (const node of arithmeticNodes()) {
+    const radius = 2.2 + Math.min(3.2, Math.log2(node.norm + 1));
+    drawTinyPoint(node.p, arithmeticColor(node.shadow), radius, 0.78 * alphaScale, geometry);
+  }
+}
+
+function drawText(text, x, y, color, size = 16, align = "center", weight = "600") {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawAxisLabel(p, text) {
+  const q = project(p, true);
+  drawText(text, q[0], q[1], "#64748b", 12, "center", "650");
+}
+
+function drawPanelText(pctx, text, x, y, color, size = 13, align = "center", weight = "650") {
+  pctx.save();
+  pctx.fillStyle = color;
+  pctx.font = `${weight} ${size}px ui-sans-serif, system-ui, sans-serif`;
+  pctx.textAlign = align;
+  pctx.textBaseline = "middle";
+  pctx.fillText(text, x, y);
+  pctx.restore();
+}
+
+function isoRotate(q) {
+  const yawIso = -Math.PI / 4;
+  const pitchIso = 0.58;
+  const cy = Math.cos(yawIso), sy = Math.sin(yawIso);
+  const cp = Math.cos(pitchIso), sp = Math.sin(pitchIso);
+  const x1 = cy * q[0] + sy * q[2];
+  const z1 = -sy * q[0] + cy * q[2];
+  const y1 = cp * q[1] - sp * z1;
+  const z2 = sp * q[1] + cp * z1;
+  return [x1, y1, z2];
+}
+
+function projectionSubtitle(panel) {
+  if (panel.projection === "north") return "north-pole stereographic";
+  if (panel.projection === "equator") return "equatorial stereographic";
+  return "isometric orthographic";
+}
+
+function stereoProject(p, panel, geometry) {
+  const q = toDisplayPoint(p, geometry);
+  let sx = 0;
+  let sy = 0;
+  let limit = 4.2;
+  let scale = Math.min(panel.canvas.width, panel.canvas.height) * 0.17;
+
+  if (panel.projection === "north") {
+    const den = 1 - q[2];
+    if (den < 0.045) return null;
+    sx = q[0] / den;
+    sy = q[1] / den;
+  } else if (panel.projection === "equator") {
+    const den = 1 - q[0];
+    if (den < 0.045) return null;
+    sx = q[1] / den;
+    sy = q[2] / den;
+  } else {
+    const iso = isoRotate(q);
+    sx = iso[0];
+    sy = iso[1];
+    limit = 1.65;
+    scale = Math.min(panel.canvas.width, panel.canvas.height) * 0.36;
+  }
+
+  if (!Number.isFinite(sx) || !Number.isFinite(sy)) return null;
+  if (Math.abs(sx) > limit || Math.abs(sy) > limit) return null;
+  return [
+    panel.canvas.width * 0.50 + sx * scale,
+    panel.canvas.height * 0.56 - sy * scale
+  ];
+}
+
+function drawStereoLine(panel, pts, color, width = 1, alpha = 1, dash = [], geometry = "neutral") {
+  const pctx = panel.ctx;
+  pctx.save();
+  pctx.strokeStyle = color;
+  pctx.globalAlpha = alpha;
+  pctx.lineWidth = width;
+  pctx.setLineDash(dash);
+  pctx.beginPath();
+  let drawing = false;
+  for (const pt of pts) {
+    const q = stereoProject(pt, panel, geometry);
+    if (!q) {
+      if (drawing) {
+        pctx.stroke();
+        pctx.beginPath();
+        drawing = false;
+      }
+      continue;
+    }
+    if (!drawing) {
+      pctx.moveTo(q[0], q[1]);
+      drawing = true;
+    } else {
+      pctx.lineTo(q[0], q[1]);
+    }
+  }
+  if (drawing) pctx.stroke();
+  pctx.restore();
+}
+
+function drawStereoFieldLine(panel, pts, geometry, width = 1, alpha = 1, dash = []) {
+  for (let i = 1; i < pts.length; i++) {
+    drawStereoLine(
+      panel,
+      [pts[i - 1], pts[i]],
+      segmentFieldColor(pts[i - 1], pts[i], geometry),
+      width,
+      alpha,
+      dash,
+      geometry
+    );
+  }
+}
+
+function drawStereoNode(panel, p, color, radius = 1.8, alpha = 0.8, geometry = "neutral") {
+  const q = stereoProject(p, panel, geometry);
+  if (!q) return;
+  const pctx = panel.ctx;
+  pctx.save();
+  pctx.globalAlpha = alpha;
+  pctx.fillStyle = color;
+  pctx.beginPath();
+  pctx.arc(q[0], q[1], radius, 0, Math.PI * 2);
+  pctx.fill();
+  pctx.restore();
+}
+
+function drawNetworkStereo(panel, geometry, alphaScale = 1) {
+  const radii = shellRadii(geometry);
+  const data = buildNetwork(radii);
+  for (const seg of data.segments) {
+    const color = fieldMode === "none" ? networkColor(seg.r, geometry) : segmentFieldColor(seg.a, seg.b, geometry);
+    drawStereoLine(
+      panel,
+      [seg.a, seg.b],
+      color,
+      0.78,
+      (fieldMode === "none" ? 0.56 : 0.76) * alphaScale,
+      [],
+      geometry
+    );
+  }
+  for (const node of data.nodes) {
+    const color = fieldMode === "none" ? networkColor(node.r, geometry) : fieldColor(invariantScalar(node.p, geometry));
+    drawStereoNode(panel, node.p, color, 1.6, 0.70 * alphaScale, geometry);
+  }
+}
+
+function drawArithmeticNodesStereo(panel, geometry, alphaScale = 1) {
+  for (const node of arithmeticNodes()) {
+    drawStereoNode(
+      panel,
+      node.p,
+      arithmeticColor(node.shadow),
+      1.8 + Math.min(2.4, Math.log2(node.norm + 1) * 0.28),
+      0.76 * alphaScale,
+      geometry
+    );
+  }
+}
+
+function drawStereoReference(panel) {
+  const pctx = panel.ctx;
+  const w = panel.canvas.width;
+  const h = panel.canvas.height;
+  const scale = Math.min(w, h) * (panel.projection === "iso" ? 0.36 : 0.17);
+  const cx = w * 0.50;
+  const cy = h * 0.56;
+  pctx.save();
+  pctx.strokeStyle = "#e2e8f0";
+  pctx.lineWidth = 1;
+  const rings = panel.projection === "iso" ? [0.5, 1.0, 1.45] : [0.5, 1, 2, 4];
+  for (const r of rings) {
+    pctx.beginPath();
+    pctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+    pctx.stroke();
+  }
+  pctx.strokeStyle = "#cbd5e1";
+  const axis = panel.projection === "iso" ? 1.5 : 4.2;
+  pctx.beginPath();
+  pctx.moveTo(cx - axis * scale, cy);
+  pctx.lineTo(cx + axis * scale, cy);
+  pctx.moveTo(cx, cy - axis * scale);
+  pctx.lineTo(cx, cy + axis * scale);
+  pctx.stroke();
+  pctx.fillStyle = colors.green;
+  pctx.beginPath();
+  pctx.arc(cx, cy, 4.2, 0, Math.PI * 2);
+  pctx.fill();
+  pctx.restore();
+}
+
+function drawOneStereoPanel(panel) {
+  const pctx = panel.ctx;
+  const w = panel.canvas.width;
+  const h = panel.canvas.height;
+  pctx.clearRect(0, 0, w, h);
+  pctx.fillStyle = "#ffffff";
+  pctx.fillRect(0, 0, w, h);
+  drawPanelText(pctx, panel.title, w / 2, 18, colors.ink, 14, "center", "750");
+  drawPanelText(pctx, projectionSubtitle(panel), w / 2, 38, "#64748b", 11, "center", "500");
+  drawStereoReference(panel);
+
+  if (panel.geometry === "ch2" || panel.geometry === "overlay") {
+    for (const line of sliceLines(shellRadii("ch2"))) {
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.blue, 1.05, 0.72, [], "ch2");
+      else drawStereoFieldLine(panel, line.pts, "ch2", 1.12, 0.86, []);
+    }
+    for (const line of sliceLines([1])) {
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.blue, 1.55, 0.82, [7, 6], "ch2");
+      else drawStereoFieldLine(panel, line.pts, "ch2", 1.62, 0.90, [7, 6]);
+    }
+  }
+
+  if (panel.geometry === "cp2" || panel.geometry === "overlay") {
+    for (const line of sliceLines(shellRadii("cp2"))) {
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.red, 1.05, 0.58, [], "cp2");
+      else drawStereoFieldLine(panel, line.pts, "cp2", 1.12, panel.geometry === "overlay" ? 0.66 : 0.86, []);
+    }
+    for (const line of sliceLines([1])) {
+      if (fieldMode === "none") drawStereoLine(panel, line.pts, colors.red, 1.45, panel.geometry === "overlay" ? 0.42 : 0.78, [], "cp2");
+      else drawStereoFieldLine(panel, line.pts, "cp2", 1.52, panel.geometry === "overlay" ? 0.52 : 0.88, []);
+    }
+  }
+
+  if (networkMode === "skeleton") {
+    if (panel.geometry === "ch2" || panel.geometry === "overlay") drawNetworkStereo(panel, "ch2", panel.geometry === "overlay" ? 0.85 : 1);
+    if (panel.geometry === "cp2" || panel.geometry === "overlay") drawNetworkStereo(panel, "cp2", panel.geometry === "overlay" ? 0.70 : 1);
+  } else if (networkMode === "nodes") {
+    if (panel.geometry === "ch2" || panel.geometry === "overlay") drawArithmeticNodesStereo(panel, "ch2", panel.geometry === "overlay" ? 0.86 : 1);
+    if (panel.geometry === "cp2" || panel.geometry === "overlay") drawArithmeticNodesStereo(panel, "cp2", panel.geometry === "overlay" ? 0.66 : 1);
+  }
+}
+
+function drawStereoPanels() {
+  for (const panel of stereoPanels) drawOneStereoPanel(panel);
+}
+
+function drawScene() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const slice = sliceDefs[sliceKey];
+  const coordText = coordMode === "hermitian"
+    ? "Hermitian: (2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)"
+    : coordMode === "metric"
+      ? "Metric emphasis: CH2 radial depth opens, CP2 radial depth closes"
+    : `Affine: (${slice.labels.join(", ")})`;
+
+  drawText(`Formal 3D slice: ${slice.fixed}`, canvas.width / 2, 112, colors.ink, 24, "center", "750");
+  drawText(`${coordText}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "500");
+  drawText(`camera: ${cameraMode}`, canvas.width - 38, 112, "#64748b", 12, "right", "650");
+  if (fieldMode !== "none") {
+    drawText(`invariant field: ${fieldDefs[fieldMode].label}`, canvas.width - 38, 134, "#64748b", 12, "right", "650");
+  }
+
+  const surfaceAlpha = Number(opacityEl.value);
+  if (surfaceAlpha > 0 && slice.kind === "coordinate") {
+    const meshColor = mode === "ch2" ? colors.blue : mode === "cp2" ? colors.red : "#64748b";
+    for (const line of meshLines) drawPolyline(line, meshColor, 0.6, surfaceAlpha);
+  }
+
+  if (mode === "ch2" || mode === "overlay") {
+    for (const line of sliceLines(shellRadii("ch2"))) {
+      if (fieldMode === "none") drawPolyline(line.pts, colors.blue, 1.0, 0.25 + 0.45 * line.r, [], false, "ch2");
+      else drawFieldPolyline(line.pts, "ch2", 1.18, 0.82, []);
+    }
+    for (const line of sliceLines([1])) {
+      if (fieldMode === "none") drawPolyline(line.pts, colors.blue, 2.2, 0.9, [8, 7], false, "ch2");
+      else drawFieldPolyline(line.pts, "ch2", 2.2, 0.92, [8, 7]);
+    }
+  }
+
+  if (mode === "cp2" || mode === "overlay") {
+    for (const line of sliceLines(shellRadii("cp2"))) {
+      if (fieldMode === "none") drawPolyline(line.pts, colors.red, 1.0, 0.45, [], false, "cp2");
+      else drawFieldPolyline(line.pts, "cp2", 1.18, mode === "overlay" ? 0.62 : 0.82, []);
+    }
+    for (const line of sliceLines([1])) {
+      if (fieldMode === "none") drawPolyline(line.pts, colors.red, 1.8, mode === "overlay" ? 0.45 : 0.9, [], false, "cp2");
+      else drawFieldPolyline(line.pts, "cp2", 1.85, mode === "overlay" ? 0.56 : 0.92, []);
+    }
+  }
+
+  if (networkMode === "skeleton") {
+    if (mode === "ch2" || mode === "overlay") drawNetworkMain("ch2", mode === "overlay" ? 0.85 : 1);
+    if (mode === "cp2" || mode === "overlay") drawNetworkMain("cp2", mode === "overlay" ? 0.70 : 1);
+  } else if (networkMode === "nodes") {
+    if (mode === "ch2" || mode === "overlay") drawArithmeticNodesMain("ch2", mode === "overlay" ? 0.86 : 1);
+    if (mode === "cp2" || mode === "overlay") drawArithmeticNodesMain("cp2", mode === "overlay" ? 0.66 : 1);
+  }
+
+  // axes
+  drawPolyline([[-1.15, 0, 0], [1.15, 0, 0]], "#94a3b8", 1.0, 0.85, [], true);
+  drawPolyline([[0, -1.15, 0], [0, 1.15, 0]], "#94a3b8", 1.0, 0.85, [], true);
+  drawPolyline([[0, 0, -1.15], [0, 0, 1.15]], "#94a3b8", 1.0, 0.85, [], true);
+  drawPoint([0, 0, 0], colors.green, 7, true);
+
+  const axisLabels = coordMode === "hermitian"
+    ? ["H1", "H2", "H3"]
+    : slice.labels;
+  drawAxisLabel([1.24, 0, 0], axisLabels[0]);
+  drawAxisLabel([0, 1.24, 0], axisLabels[1]);
+  drawAxisLabel([0, 0, 1.24], axisLabels[2]);
+
+  const leftLabel = mode === "cp2" ? "" : "CH2: open 3-ball, endpoint is boundary";
+  const rightLabel = mode === "ch2" ? "" : "CP2: affine compact slice, endpoint is projective cap";
+  if (leftLabel) drawText(leftLabel, 38, canvas.height - 118, colors.blue, 15, "left", "650");
+  if (rightLabel) drawText(rightLabel, canvas.width - 38, canvas.height - 118, colors.red, 15, "right", "650");
+  const endpointText = coordMode === "hermitian"
+    ? "Hermitian lift of the same selected slice"
+    : coordMode === "metric"
+      ? "same endpoint, opposite metric depth"
+      : "same drawn endpoint sphere, two readings";
+  drawText(endpointText, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "500");
+  drawStereoPanels();
+}
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.floor(rect.width);
+  canvas.height = Math.floor(rect.height);
+  for (const panel of stereoPanels) {
+    const panelRect = panel.canvas.getBoundingClientRect();
+    panel.canvas.width = Math.floor(panelRect.width);
+    panel.canvas.height = Math.floor(panelRect.height);
+  }
+  drawScene();
+}
+
+modeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    modeButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+coordButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    coordMode = btn.dataset.coord;
+    coordButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+networkButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    networkMode = btn.dataset.network;
+    networkButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+cameraButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    cameraMode = btn.dataset.camera;
+    cameraButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+sliceSelect.addEventListener("change", () => {
+  sliceKey = sliceSelect.value;
+  drawScene();
+});
+
+fieldSelect.addEventListener("change", () => {
+  fieldMode = fieldSelect.value;
+  drawScene();
+});
+
+shellsEl.addEventListener("input", () => {
+  updateShellReadout();
+  drawScene();
+});
+
+reset.addEventListener("click", () => {
+  yaw = -0.65;
+  pitch = 0.42;
+  zoomEl.value = "1.05";
+  opacityEl.value = "0.06";
+  shellsEl.value = "3";
+  updateShellReadout();
+  sliceKey = "imz2";
+  sliceSelect.value = sliceKey;
+  coordMode = "affine";
+  coordButtons.forEach(b => b.classList.toggle("active", b.dataset.coord === coordMode));
+  networkMode = "off";
+  networkButtons.forEach(b => b.classList.toggle("active", b.dataset.network === networkMode));
+  cameraMode = "orthographic";
+  cameraButtons.forEach(b => b.classList.toggle("active", b.dataset.camera === cameraMode));
+  fieldMode = "none";
+  fieldSelect.value = fieldMode;
+  drawScene();
+});
+
+zoomEl.addEventListener("input", drawScene);
+opacityEl.addEventListener("input", drawScene);
+
+canvas.addEventListener("pointerdown", ev => {
+  dragging = true;
+  last = {x: ev.clientX, y: ev.clientY};
+  canvas.setPointerCapture(ev.pointerId);
+});
+
+canvas.addEventListener("pointermove", ev => {
+  if (!dragging) return;
+  const dx = ev.clientX - last.x;
+  const dy = ev.clientY - last.y;
+  last = {x: ev.clientX, y: ev.clientY};
+  yaw += dx * 0.008;
+  pitch += dy * 0.008;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  drawScene();
+});
+
+canvas.addEventListener("pointerup", ev => {
+  dragging = false;
+  try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+});
+
+canvas.addEventListener("wheel", ev => {
+  ev.preventDefault();
+  const current = Number(zoomEl.value);
+  const next = Math.max(0.65, Math.min(1.75, current - ev.deltaY * 0.001));
+  zoomEl.value = String(next);
+  drawScene();
+}, {passive: false});
+
+window.addEventListener("resize", resize);
+updateShellReadout();
+resize();
+</script>
+</body>
+</html>

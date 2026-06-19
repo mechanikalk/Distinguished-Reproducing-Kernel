@@ -16,6 +16,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{principle}[theorem]{Principle}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -189,6 +190,60 @@ Part~II.}
 We now construct space--time as the rotational projection of the compact basis.  The key is that the
 four real directions of the compact frame are not intrinsically spatial; rotation sorts them.
 
+\subsection{Mechanics of the chain $\CH^2\to\CP^2\to(3{+}1)$}
+\label{sec:mechanics}
+
+Before the abstract decomposition we make the two arrows explicit and computable.
+
+\paragraph{Arrow 1: $\CH^2\to\CP^2$ (the continuation $\rho\to i\rho$).}
+In the ball model, $\CH^2=\{z\in\C^2:\|z\|<1\}$ with radial coordinate $\rho=\|z\|\in[0,1)$,
+distinguished kernel $K_-(z,w)=c_K(1-\langle z,w\rangle)^{-3}$, K\"ahler potential
+$\Phi_-=-3\log(1-\rho^2)$, and metric
+\[
+  ds^2_{\CH^2}=\frac{d\rho^2}{(1-\rho^2)^2}+\frac{\rho^2}{(1-\rho^2)}\,d\Omega^2 .
+\]
+The compact dual is the analytic continuation $\rho\to i\rho$ (equivalently $\rho^2\to-\rho^2$,
+$\g p\to i\g p$ on the Cartan complement, with $\g k=\g u(2)$ fixed).  Applied term by term it sends
+\[
+  1-\rho^2\ \longmapsto\ 1+\rho^2,\qquad
+  K_-=(1-\langle z,w\rangle)^{-3}\ \longmapsto\ K_+=(1+\langle z,w\rangle)^{-3},
+\]
+\[
+  \Phi_-=-3\log(1-\rho^2)\ \longmapsto\ \Phi_+=+3\log(1+\rho^2),\qquad
+  ds^2_{\CP^2}=\frac{d\rho^2}{(1+\rho^2)^2}+\frac{\rho^2}{(1+\rho^2)}\,d\Omega^2 .
+\]
+This is $\CP^2=\SU(3)/\Uu(2)$ in the affine chart, curvature $+1$.  Two facts will matter below.
+\emph{(i)} The continuation fixes the compact stabilizer $\g k=\g u(2)$ (the angular/phase directions)
+and acts only on the noncompact radial direction $\g p$ (the $\rho$ direction): so the radial direction
+is exactly the direction the arrow ``touches,'' and the angular directions ride through unchanged.
+\emph{(ii)} The divergent boundary $\rho\to1$ of $\CH^2$ (where the measure blows up) maps to the smooth
+point $\rho\to\infty$ where $\CP^2$ closes up: the noncompact space is closed into a compact one, which
+is what makes the spectrum discrete.
+
+\paragraph{Arrow 2: $\CP^2\to(3{+}1)$ (the rotation of the tangent frame).}
+At a point of $\CP^2$ the tangent frame is $E\cong\C^2$ on which the stabilizer
+$\Uu(2)=\Uu(1)\times\SU(2)$ acts.  Form the Hermitian square of a frame vector $z=(z_1,z_2)$ and expand
+in the Pauli basis $\{\mathbb 1,\sigma_1,\sigma_2,\sigma_3\}$:
+\[
+  z\,z^\dagger=\tfrac12\,S\,\mathbb 1+\tfrac12\sum_{i=1}^3 V_i\,\sigma_i,\qquad
+  S=\langle z|z\rangle,\quad V_i=\langle z|\sigma_i|z\rangle .
+\]
+Under $z\mapsto Uz$, $U\in\SU(2)$: $S$ is invariant (trace, trivial rep) and $(V_1,V_2,V_3)$ rotate as a
+vector ($\SU(2)\cong\SO(3)$ adjoint).  The four real frame numbers split as $3+1$: three rotating
+spatial $V_i$ and one invariant scalar $S$.  Crucially the scalar $S=|z|^2$ is the \emph{radial}
+amplitude --- the same $\g p$ direction Arrow~1 acted on --- so it inherits the noncompact (time) sign,
+while the $V_i$ sit in the fixed compact $\g k$ (space).  The signature is therefore $(3,1)$.
+
+\paragraph{The chain in one line.}
+\[
+  \underbrace{z\in\CH^2}_{\text{reciprocal}}
+  \ \xrightarrow{\ \rho\to i\rho\ }\
+  \underbrace{z\in\CP^2}_{\text{compact}}
+  \ \xrightarrow{\ z z^\dagger=\frac12 S\mathbb 1+\frac12 V_i\sigma_i\ }\
+  \underbrace{(V_1,V_2,V_3\,;\,S)}_{(3{+}1),\ \text{sig }(3,1)} .
+\]
+The rest of this section proves each step; \S\ref{sec:worked} runs it on a number, forward and back.
+
 \begin{definition}[The frame and its complex structure]
 \label{def:frame}
 At a point of the compact basis the tangent frame is $E\cong\C^2$, with real coordinates
@@ -333,6 +388,88 @@ projection's time axis is the phase-cycle direction and that proper time along i
 the same operational quantity that defines the SI second.  This connects the geometric time direction
 of Theorem~\ref{thm:split} to the operational definition of time without any physical interpretation
 beyond the unit choice, which is why it belongs in the rigorous part.
+\end{remark}
+
+\subsection{A worked example: forward and reverse}
+\label{sec:worked}
+
+We run the whole chain on a concrete frame vector, first forward
+($\CH^2\to\CP^2\to(3{+}1)$) and then in reverse, to show every step is an explicit computation.
+
+\begin{example}[Forward: a frame vector to a space--time reading]
+\label{ex:forward}
+Take the interior point of $\CH^2$ with frame vector
+\[
+  z=(z_1,z_2)=\Bigl(\tfrac12,\ \tfrac12 i\Bigr),
+\qquad
+  \rho^2=\|z\|^2=\tfrac14+\tfrac14=\tfrac12,\quad \rho=\tfrac1{\sqrt2}<1 .
+\]
+\emph{Arrow 1 ($\rho\to i\rho$).}  The continuation sends $1-\rho^2=\tfrac12\mapsto 1+\rho^2=\tfrac32$;
+the kernel diagonal $K_-(z,z)=(1-\rho^2)^{-3}=8\mapsto K_+=(1+\rho^2)^{-3}=\tfrac{8}{27}$ and the
+potential $\Phi_-=-3\log\tfrac12=3\log2\mapsto\Phi_+=3\log\tfrac32$.  The vector $z$ rides through as the
+$\CP^2$ frame vector; only the radial reading changed sign-convention.
+
+\emph{Arrow 2 (rotation split).}  Form the four real bilinears.  With $\sigma_1,\sigma_2,\sigma_3$ the
+Pauli matrices,
+\[
+  S=\langle z|z\rangle=\tfrac12 ,
+\]
+\[
+  V_1=\langle z|\sigma_1|z\rangle=2\operatorname{Re}(\bar z_1 z_2)=2\operatorname{Re}\bigl(\tfrac12\cdot\tfrac12 i\bigr)=0,
+\]
+\[
+  V_2=\langle z|\sigma_2|z\rangle=2\operatorname{Im}(\bar z_1 z_2)=2\operatorname{Im}\bigl(\tfrac14 i\bigr)=\tfrac12,
+\]
+\[
+  V_3=\langle z|\sigma_3|z\rangle=|z_1|^2-|z_2|^2=\tfrac14-\tfrac14=0 .
+\]
+\emph{Reading.}  The space--time reading is the triple-plus-scalar
+\[
+  (V_1,V_2,V_3\,;\,S)=\bigl(0,\tfrac12,0\,;\,\tfrac12\bigr):
+\]
+this frame vector points purely along the second spatial axis ($|\vec V|=\tfrac12$ along $V_2$) and has
+time component $S=\tfrac12$.  As a consistency check, $S^2-|\vec V|^2=\tfrac14-\tfrac14=0$: this vector
+sits \emph{on the null cone} ($|\vec V|=S$), so it is a null (massless-type) reading --- the
+Lorentzian signature $(3,1)$ at work, with the null condition $S^2=\sum V_i^2$.
+
+\emph{Units.}  $S=\tfrac12$ is a time reading: proper time is the count of phase cycles of the frame
+$\Uu(1)$ (Theorem~\ref{thm:timecycle}), each cycle one tick of the caesium-calibrated second
+(Corollary~\ref{cor:second}).  $V_2=\tfrac12$ is a length reading on the shared spatial unit (the three
+$V_i$ carry one common unit, fixed to the time unit by the length--time rate $c$).  The same vector is
+thus ``$\tfrac12$ of a spatial unit along axis~2, at time-amplitude $\tfrac12$,'' on the null cone.
+\end{example}
+
+\begin{example}[Reverse: a space--time reading back to a frame vector]
+\label{ex:reverse}
+Now go backward.  Suppose we are handed a space--time reading and want the underlying $\CH^2$ frame
+vector.  The map $z\mapsto(S,\vec V)$ is the Hermitian square, which is invertible up to the overall
+$\Uu(1)$ phase (the time/phase gauge): from $(S,\vec V)$ reconstruct
+\[
+  z\,z^\dagger=\tfrac12\begin{pmatrix}S+V_3 & V_1-iV_2\\ V_1+iV_2 & S-V_3\end{pmatrix},
+\]
+and any unit-rank factorization $zz^\dagger=z z^\dagger$ recovers $z$ up to phase.  Take the reading
+$(V_1,V_2,V_3\,;\,S)=\bigl(0,\tfrac12,0\,;\,\tfrac12\bigr)$ of Example~\ref{ex:forward}:
+\[
+  z\,z^\dagger=\tfrac12\begin{pmatrix}\tfrac12 & -\tfrac12 i\\[2pt] \tfrac12 i & \tfrac12\end{pmatrix}
+  =\begin{pmatrix}\tfrac14 & -\tfrac14 i\\[2pt] \tfrac14 i & \tfrac14\end{pmatrix}.
+\]
+This rank-one Hermitian matrix factors as $z z^\dagger$ with $z=\bigl(\tfrac12,\tfrac12 i\bigr)$ (up to a
+phase $e^{ia}$), recovering the starting frame vector.  \emph{Arrow 1 in reverse} ($\rho\to-i\rho$, i.e.\
+$1+\rho^2\to1-\rho^2$) returns the $\CP^2$ reading to the $\CH^2$ reading: $\rho^2=S=\tfrac12$ sits inside
+the ball, $1-\rho^2=\tfrac12$, $K_-=8$, as before.  The reverse map is single-valued except for the
+overall phase $a$ --- which is exactly the time/phase gauge freedom: \emph{the one thing space--time does
+not fix is the absolute phase, i.e.\ the choice of time origin.}  Forward and reverse therefore compose
+to the identity modulo the time-origin phase, confirming the projection is a faithful (gauge-quotient)
+correspondence between the compact-frame vector and its $(3{+}1)$ reading.
+\end{example}
+
+\begin{remark}[What the example shows]
+\label{rem:worked}
+The forward run is a finite computation: square the frame vector, read off $(S,\vec V)$, and the
+Lorentzian invariant $S^2-\sum V_i^2$ classifies the reading (here null).  The reverse run inverts the
+Hermitian square up to the $\Uu(1)$ phase, and that residual phase is precisely the time-origin/clock
+gauge.  Both directions are explicit, so the chain $\CH^2\to\CP^2\to(3{+}1)$ is a computable map with a
+computable inverse, not merely a structural correspondence.
 \end{remark}
 
 \section{The dual map: conjugacy}
