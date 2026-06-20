@@ -2359,7 +2359,7 @@ void bench_singles(int argc, char** argv) {
     int patch_depth = 1;
     int mr_repeat = 0;
     int motif_workers = 1;
-    int target_workers = 1;
+    int target_workers = static_cast<int>(std::max(1u, std::thread::hardware_concurrency()));
     double cycle_area_threshold = 4.0;
     bool optimized = true;
     bool profile = false;
