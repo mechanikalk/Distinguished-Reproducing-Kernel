@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Local compact-dual defect sweep near a high norm.
 
-This is deliberately not a sieve:
+The D/S compact-dual field coordinates are the motif substrate.  They are used
+to build the local support graph; they are not used as a factor oracle.
+
+The active classifier is deliberately not a sieve:
   - no lower atom basis;
   - no sqrt(N) carrier table;
   - no Miller-Rabin or primality inside the classifier.
 
 The classifier builds only the finite motif neighborhood of a requested target
 norm range.  Defects are initialized by visible finite seed constraints
-(currently split-5 products).  Then compact-dual motif candidates create
+(ramified-2 and split-5 products).  Then compact-dual motif candidates create
 local "walls": if two corners in the same local motif have a nontrivial gcd,
 both corners are defects.  This is a local adjacency operation, not trial
 division by a lower basis.
@@ -360,12 +363,11 @@ def rectangle_cycle_probe(
 
 
 def initial_defect_reason(node: tuple[int, int, int]) -> str | None:
-    a, b, n = node
+    _, _, n = node
+    if n % 2 == 0:
+        return "seed defect: ramified-2 product"
     if n % 5 == 0:
         return "seed defect: split-5 product"
-    g = math.gcd(a, b)
-    if b != 0 and g > 1:
-        return f"seed defect: imprimitive Gaussian node gcd(a,b)={g}"
     return None
 
 
@@ -391,7 +393,15 @@ def primitive_node(coord: tuple[int, int]) -> bool:
     return math.gcd(a, b) == 1
 
 
-def classify(start: int, width: int, *, patch_depth: int = 2):
+def classify(
+    start: int,
+    width: int,
+    *,
+    patch_depth: int = 2,
+    use_gcd_walls: bool = False,
+    use_fiber_defect_closure: bool = False,
+    use_primitive_split_closure: bool = False,
+):
     end = start + width - 1
     core = enumerate_core(start, end)
     patch = build_patch(core, depth=patch_depth)
@@ -441,38 +451,41 @@ def classify(start: int, width: int, *, patch_depth: int = 2):
         # Re-apply all old rules after every new classification.  The fiber
         # rules are only applied on complete core fibers; the patch remains
         # context, not a scored object.
-        for n, fiber in core_by_norm.items():
-            if any(labels.get(coord) == D for coord in fiber):
-                for coord in fiber:
+        if use_fiber_defect_closure:
+            for n, fiber in core_by_norm.items():
+                if any(labels.get(coord) == D for coord in fiber):
+                    for coord in fiber:
+                        if mark_defect(coord, f"same-norm closure from N={n}"):
+                            changed = True
+                            delta["same_norm_core"] += 1
+                elif len(fiber) > 2:
+                    for coord in fiber:
+                        if mark_defect(coord, f"compact-dual fiber defect: {len(fiber)} reps"):
+                            changed = True
+                            delta["fiber_defect"] += 1
+                elif len(fiber) == 2:
+                    for coord in fiber:
+                        note(coord, "split-fiber candidate: 2 reps, needs positive closure certificate")
+
+        if use_fiber_defect_closure:
+            defect_norms = {patch[coord][2] for coord, label in labels.items() if label == D}
+            for n in defect_norms:
+                for coord in by_norm[n]:
                     if mark_defect(coord, f"same-norm closure from N={n}"):
                         changed = True
-                        delta["same_norm_core"] += 1
-            elif len(fiber) > 2:
-                for coord in fiber:
-                    if mark_defect(coord, f"compact-dual fiber defect: {len(fiber)} reps"):
-                        changed = True
-                        delta["fiber_defect"] += 1
-            elif len(fiber) == 2:
-                for coord in fiber:
-                    note(coord, "split-fiber candidate: 2 reps, needs positive closure certificate")
-
-        defect_norms = {patch[coord][2] for coord, label in labels.items() if label == D}
-        for n in defect_norms:
-            for coord in by_norm[n]:
-                if mark_defect(coord, f"same-norm closure from N={n}"):
-                    changed = True
-                    delta["same_norm_patch"] += 1
-        for kind, motif in motifs:
-            for x, y in itertools.combinations(motif, 2):
-                nx = patch[x][2]
-                ny = patch[y][2]
-                g = math.gcd(nx, ny)
-                if g <= 1 or g >= min(nx, ny):
-                    continue
-                for z in (x, y):
-                    if mark_defect(z, f"motif wall {kind}, gcd={g}"):
-                        changed = True
-                        delta["motif_wall"] += 1
+                        delta["same_norm_patch"] += 1
+        if use_gcd_walls:
+            for kind, motif in motifs:
+                for x, y in itertools.combinations(motif, 2):
+                    nx = patch[x][2]
+                    ny = patch[y][2]
+                    g = math.gcd(nx, ny)
+                    if g <= 1 or g >= min(nx, ny):
+                        continue
+                    for z in (x, y):
+                        if mark_defect(z, f"motif wall {kind}, gcd={g}"):
+                            changed = True
+                            delta["motif_wall"] += 1
 
         atom_witnesses: dict[tuple[int, int], set[str]] = defaultdict(set)
         atom_witness_kinds: dict[tuple[int, int], list[str]] = defaultdict(list)
@@ -494,17 +507,18 @@ def classify(start: int, width: int, *, patch_depth: int = 2):
                 changed = True
                 delta["defect_radius_complete"] += 1
 
-        for n, fiber in core_by_norm.items():
-            if len(fiber) != 2:
-                continue
-            if any(labels.get(coord) == D for coord in fiber):
-                continue
-            if not all(primitive_node(coord) for coord in fiber):
-                continue
-            for coord in fiber:
-                if mark_atom(coord, "atom: primitive split fiber after defect closure"):
-                    changed = True
-                    delta["primitive_split_atom"] += 1
+        if use_primitive_split_closure:
+            for n, fiber in core_by_norm.items():
+                if len(fiber) != 2:
+                    continue
+                if any(labels.get(coord) == D for coord in fiber):
+                    continue
+                if not all(primitive_node(coord) for coord in fiber):
+                    continue
+                for coord in fiber:
+                    if mark_atom(coord, "atom: primitive split fiber after defect closure"):
+                        changed = True
+                        delta["primitive_split_atom"] += 1
 
         round_log.append(dict(delta))
         rounds += 1
@@ -557,8 +571,34 @@ def truth_label(node: tuple[int, int, int]) -> str:
     return A if n % 4 == 1 and is_probable_prime(n) else D
 
 
-def run_once(start: int, width: int, *, patch_depth: int, interior_margin: int):
-    core, patch, motifs, labels, reasons, rounds, round_log = classify(start, width, patch_depth=patch_depth)
+def run_once(
+    start: int,
+    width: int,
+    *,
+    patch_depth: int,
+    interior_margin: int,
+    cycle_area_threshold: float = 4.0,
+    use_gcd_walls: bool = False,
+    use_fiber_defect_closure: bool = False,
+    use_primitive_split_closure: bool = False,
+    truth_audit: bool = False,
+):
+    core, patch, motifs, labels, reasons, rounds, round_log = classify(
+        start,
+        width,
+        patch_depth=patch_depth,
+        use_gcd_walls=use_gcd_walls,
+        use_fiber_defect_closure=use_fiber_defect_closure,
+        use_primitive_split_closure=use_primitive_split_closure,
+    )
+    for coord in core:
+        if labels.get(coord) == U:
+            probe = rectangle_cycle_probe(coord, patch, labels)
+            if float(probe["area"]) >= cycle_area_threshold:
+                labels[coord] = A
+                reasons[coord].append(
+                    f"atom: rectangle cycle closure area={float(probe['area']):.1f}"
+                )
     audit_start = start + interior_margin
     audit_end = start + width - 1 - interior_margin
     interior = {
@@ -571,9 +611,10 @@ def run_once(start: int, width: int, *, patch_depth: int, interior_margin: int):
         if labels[coord] == U:
             unscored.append((coord, node, reasons[coord][:3]))
             continue
-        true = truth_label(node)
-        if labels[coord] != true:
-            wrong.append((coord, node, labels[coord], true, reasons[coord][:3]))
+        if truth_audit:
+            true = truth_label(node)
+            if labels[coord] != true:
+                wrong.append((coord, node, labels[coord], true, reasons[coord][:3]))
     counts = Counter(labels[coord] for coord in interior)
     return {
         "start": start,
@@ -592,6 +633,7 @@ def run_once(start: int, width: int, *, patch_depth: int, interior_margin: int):
         "wrong": wrong,
         "unscored": unscored,
         "counts": counts,
+        "truth_audit": truth_audit,
     }
 
 
@@ -611,11 +653,13 @@ def print_result(result) -> None:
     wrong = result["wrong"]
     unscored = result["unscored"]
     counts = result["counts"]
+    truth_audit = result["truth_audit"]
     print(
         f"range=[{start},{start+width-1}] interior=[{audit_start},{audit_end}] "
         f"width={width} core={len(core)} interior_core={len(interior)} "
         f"patch={len(patch)} motifs={len(motifs)} rounds={rounds} "
         f"A={counts[A]} D={counts[D]} U={counts[U]} wrong={len(wrong)}"
+        f" truth_audit={'on' if truth_audit else 'off'}"
     )
     print("round_log")
     for i, row in enumerate(round_log, 1):
@@ -639,8 +683,13 @@ def audit(
     *,
     patch_depth: int = 2,
     interior_margin: int = 120,
+    cycle_area_threshold: float = 4.0,
     auto_extend: bool = False,
     max_width: int | None = None,
+    use_gcd_walls: bool = False,
+    use_fiber_defect_closure: bool = False,
+    use_primitive_split_closure: bool = False,
+    truth_audit: bool = False,
 ):
     current_width = width
     current_margin = interior_margin
@@ -650,6 +699,11 @@ def audit(
             current_width,
             patch_depth=patch_depth,
             interior_margin=current_margin,
+            cycle_area_threshold=cycle_area_threshold,
+            use_gcd_walls=use_gcd_walls,
+            use_fiber_defect_closure=use_fiber_defect_closure,
+            use_primitive_split_closure=use_primitive_split_closure,
+            truth_audit=truth_audit,
         )
         if not auto_extend or not result["unscored"]:
             print_result(result)
@@ -673,6 +727,10 @@ def audit_target(
     adjacent_limit: int = 16,
     cycle_area_threshold: float = 4.0,
     cycle_sample: int = 6,
+    use_gcd_walls: bool = False,
+    use_fiber_defect_closure: bool = False,
+    use_primitive_split_closure: bool = False,
+    truth_audit: bool = False,
 ) -> None:
     """Classify one requested norm using adjacent-centered local restarts.
 
@@ -698,6 +756,9 @@ def audit_target(
             start,
             width,
             patch_depth=patch_depth,
+            use_gcd_walls=use_gcd_walls,
+            use_fiber_defect_closure=use_fiber_defect_closure,
+            use_primitive_split_closure=use_primitive_split_closure,
         )
         return {
             "center": center,
@@ -742,7 +803,7 @@ def audit_target(
         center = result["center"]
         wrong = []
         for coord, node in rows:
-            if labels[coord] == U:
+            if labels[coord] == U or not truth_audit:
                 continue
             true = truth_label(node)
             if labels[coord] != true:
@@ -752,6 +813,7 @@ def audit_target(
             f"target={target} center={center} offset={center-target} "
             f"context=[{start},{start+width-1}] radius={radius} reps={len(rows)} "
             f"A={counts[A]} D={counts[D]} U={counts[U]} wrong={len(wrong)}"
+            f" truth_audit={'on' if truth_audit else 'off'}"
         )
         print("round_log")
         for i, row in enumerate(result["round_log"], 1):
@@ -796,7 +858,7 @@ def audit_target(
                 f"radius={radius} context=[{result['start']},{result['start']+result['width']-1}]"
             )
             if not rows:
-                print("target_status no visible compact-dual Gaussian norm fiber in this context")
+                print("target_status no visible compact-dual norm fiber in this context")
                 continue
             unresolved = unresolved_rows(result, rows)
             counts = Counter(result["labels"][coord] for coord, _ in rows)
@@ -810,7 +872,7 @@ def audit_target(
         if last_result is not None and last_rows == []:
             print(
                 f"target={target} radius={radius} "
-                "status=no visible compact-dual Gaussian norm fiber"
+                "status=no visible compact-dual norm fiber"
             )
             return
 
@@ -844,6 +906,11 @@ def main():
     parser.add_argument("--adjacent-limit", type=int, default=16)
     parser.add_argument("--cycle-area-threshold", type=float, default=4.0)
     parser.add_argument("--cycle-sample", type=int, default=6)
+    parser.add_argument("--gcd-walls", action="store_true", help="enable optional motif-pair gcd wall audit rule")
+    parser.add_argument("--truth-audit", action="store_true", help="run MR/truth labels after classification")
+    parser.add_argument("--gaussian-coordinates", action="store_true", help="deprecated no-op; D/S field coordinates are the motif substrate")
+    parser.add_argument("--fiber-defect", action="store_true", help="enable non-motif same-fiber defect closure")
+    parser.add_argument("--primitive-split", action="store_true", help="enable non-motif primitive split closure")
     args = parser.parse_args()
     if args.list_motifs:
         print_motif_grammar()
@@ -858,6 +925,10 @@ def main():
             adjacent_limit=args.adjacent_limit,
             cycle_area_threshold=args.cycle_area_threshold,
             cycle_sample=args.cycle_sample,
+            use_gcd_walls=args.gcd_walls,
+            use_fiber_defect_closure=args.fiber_defect,
+            use_primitive_split_closure=args.primitive_split,
+            truth_audit=args.truth_audit,
         )
         return
     audit(
@@ -865,8 +936,13 @@ def main():
         args.width,
         patch_depth=args.patch_depth,
         interior_margin=args.interior_margin,
+        cycle_area_threshold=args.cycle_area_threshold,
         auto_extend=args.auto_extend,
         max_width=args.max_width,
+        use_gcd_walls=args.gcd_walls,
+        use_fiber_defect_closure=args.fiber_defect,
+        use_primitive_split_closure=args.primitive_split,
+        truth_audit=args.truth_audit,
     )
 
 

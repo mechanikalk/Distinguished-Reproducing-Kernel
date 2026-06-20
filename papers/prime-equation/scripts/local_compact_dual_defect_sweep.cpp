@@ -23,7 +23,10 @@
 // Compiled compact-dual defect sweep.
 //
 // This is a C++ translation of local_compact_dual_defect_sweep.py for speed
-// tests.  It intentionally keeps the same local motif classifier:
+// tests.  The D/S compact-dual field coordinates are the motif substrate:
+// they build local support, not a factor oracle.
+//
+// The active path intentionally keeps the classifier local:
 //   - no trial division/sieve inside the classifier;
 //   - no Miller-Rabin inside the classifier;
 //   - MR appears only in truth_label(), used after classification as an audit.
@@ -640,8 +643,6 @@ MotifData motif_candidates(
 std::optional<std::string> initial_defect_reason(const Node& node) {
     if (node.n % 2 == 0) return std::string("ramified-2 defect seed");
     if (node.n % 5 == 0) return std::string("split-5 defect seed");
-    auto g = std::gcd(node.a, node.b);
-    if (node.b != 0 && g > 1) return std::string("imprimitive Gaussian node");
     return std::nullopt;
 }
 
@@ -700,8 +701,8 @@ ClassifyResult classify(
     bool use_gcd_walls = false,
     int motif_workers = 1,
     bool use_core_enumeration = true,
-    bool use_fiber_defect_closure = true,
-    bool use_primitive_split_closure = true,
+    bool use_fiber_defect_closure = false,
+    bool use_primitive_split_closure = false,
     bool use_conjunction_search = false,
     Profile* profile_out = nullptr
 ) {
@@ -2190,10 +2191,11 @@ TargetResult classify_target(
     bool use_gcd_walls = false,
     int motif_workers = 1,
     bool use_core_enumeration = true,
-    bool use_fiber_defect_closure = true,
-    bool use_primitive_split_closure = true,
+    bool use_fiber_defect_closure = false,
+    bool use_primitive_split_closure = false,
     bool use_conjunction_search = false,
     double cycle_area_threshold = 4.0,
+    bool truth_audit = false,
     Profile* profile = nullptr,
     ClassifyResult* final_classification = nullptr
 ) {
@@ -2271,7 +2273,7 @@ TargetResult classify_target(
                 if (label == A_LABEL) ++current.a_count;
                 else if (label == D_LABEL) ++current.d_count;
                 else ++current.u_count;
-                if (label != U_LABEL && label != truth_label(node)) ++current.wrong;
+                if (truth_audit && label != U_LABEL && label != truth_label(node)) ++current.wrong;
             }
             if (current.reps == 0) continue;
             last = current;
@@ -2355,7 +2357,7 @@ void bench_singles(int argc, char** argv) {
     int radius = 20;
     int max_radius = 160;
     int patch_depth = 1;
-    int mr_repeat = 1000;
+    int mr_repeat = 0;
     int motif_workers = 1;
     int target_workers = 1;
     double cycle_area_threshold = 4.0;
@@ -2363,9 +2365,11 @@ void bench_singles(int argc, char** argv) {
     bool profile = false;
     bool use_gcd_walls = false;
     bool use_core_enumeration = true;
-    bool use_fiber_defect_closure = true;
-    bool use_primitive_split_closure = true;
+    bool use_fiber_defect_closure = false;
+    bool use_primitive_split_closure = false;
     bool use_conjunction_search = false;
+    bool truth_audit = false;
+    bool gaussian_coordinates = true;
     for (int i = 2; i < argc; ++i) {
         std::string arg = argv[i];
         auto next = [&]() -> std::string {
@@ -2397,8 +2401,14 @@ void bench_singles(int argc, char** argv) {
         }
         else if (arg == "--conjunction-search") use_conjunction_search = true;
         else if (arg == "--no-conjunction-search") use_conjunction_search = false;
+        else if (arg == "--truth-audit") truth_audit = true;
+        else if (arg == "--no-truth-audit") truth_audit = false;
+        else if (arg == "--gaussian-coordinates") gaussian_coordinates = true;
+        else if (arg == "--no-gaussian-coordinates") gaussian_coordinates = true;
         else if (arg == "--no-fiber-defect") use_fiber_defect_closure = false;
         else if (arg == "--no-primitive-split") use_primitive_split_closure = false;
+        else if (arg == "--fiber-defect") use_fiber_defect_closure = true;
+        else if (arg == "--primitive-split") use_primitive_split_closure = true;
     }
 
     auto targets = sample_visible_norms(start, span, count);
@@ -2423,6 +2433,7 @@ void bench_singles(int argc, char** argv) {
                 use_primitive_split_closure,
                 use_conjunction_search,
                 cycle_area_threshold,
+                truth_audit,
                 &profile_partials[0]
             );
         }
@@ -2448,6 +2459,7 @@ void bench_singles(int argc, char** argv) {
                         use_primitive_split_closure,
                         use_conjunction_search,
                         cycle_area_threshold,
+                        truth_audit,
                         &profile_partials[worker]
                     );
                 }
@@ -2501,9 +2513,11 @@ void bench_singles(int argc, char** argv) {
     std::cout << "classifier_path " << (optimized ? "optimized" : "baseline") << "\n";
     std::cout << "gcd_walls " << (use_gcd_walls ? "on" : "off") << "\n";
     std::cout << "core_enumeration " << (use_core_enumeration ? "on" : "off") << "\n";
+    std::cout << "field_coordinates compact-dual-D/S\n";
     std::cout << "fiber_defect_closure " << (use_fiber_defect_closure ? "on" : "off") << "\n";
     std::cout << "primitive_split_closure " << (use_primitive_split_closure ? "on" : "off") << "\n";
     std::cout << "conjunction_search " << (use_conjunction_search ? "on" : "off") << "\n";
+    std::cout << "truth_audit " << (truth_audit ? "on" : "off") << "\n";
     std::cout << "cycle_area_threshold " << cycle_area_threshold << "\n";
     std::cout << "motif_workers " << motif_workers << "\n";
     std::cout << "target_workers " << workers << "\n";
@@ -2536,9 +2550,11 @@ void classify_one(int argc, char** argv) {
     bool profile = false;
     bool use_gcd_walls = false;
     bool use_core_enumeration = true;
-    bool use_fiber_defect_closure = true;
-    bool use_primitive_split_closure = true;
+    bool use_fiber_defect_closure = false;
+    bool use_primitive_split_closure = false;
     bool use_conjunction_search = false;
+    bool truth_audit = false;
+    bool gaussian_coordinates = true;
     bool ledger = false;
     bool assumption_probe = false;
     int ledger_limit = 160;
@@ -2574,8 +2590,14 @@ void classify_one(int argc, char** argv) {
         }
         else if (arg == "--conjunction-search") use_conjunction_search = true;
         else if (arg == "--no-conjunction-search") use_conjunction_search = false;
+        else if (arg == "--truth-audit") truth_audit = true;
+        else if (arg == "--no-truth-audit") truth_audit = false;
+        else if (arg == "--gaussian-coordinates") gaussian_coordinates = true;
+        else if (arg == "--no-gaussian-coordinates") gaussian_coordinates = true;
         else if (arg == "--no-fiber-defect") use_fiber_defect_closure = false;
         else if (arg == "--no-primitive-split") use_primitive_split_closure = false;
+        else if (arg == "--fiber-defect") use_fiber_defect_closure = true;
+        else if (arg == "--primitive-split") use_primitive_split_closure = true;
     }
     Profile aggregate_profile;
     ClassifyResult final_classification;
@@ -2592,6 +2614,7 @@ void classify_one(int argc, char** argv) {
         use_primitive_split_closure,
         use_conjunction_search,
         cycle_area_threshold,
+        truth_audit,
         &aggregate_profile,
         &final_classification
     );
@@ -2615,9 +2638,11 @@ void classify_one(int argc, char** argv) {
               << " path " << (optimized ? "optimized" : "baseline")
               << " gcd_walls " << (use_gcd_walls ? "on" : "off")
               << " core_enumeration " << (use_core_enumeration ? "on" : "off")
+              << " field_coordinates compact-dual-D/S"
               << " fiber_defect_closure " << (use_fiber_defect_closure ? "on" : "off")
               << " primitive_split_closure " << (use_primitive_split_closure ? "on" : "off")
               << " conjunction_search " << (use_conjunction_search ? "on" : "off")
+              << " truth_audit " << (truth_audit ? "on" : "off")
               << " motif_workers " << motif_workers << "\n";
     if (ledger) {
         print_range_ledger(target, final_classification, ledger_limit);
@@ -2641,7 +2666,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     std::cerr << "usage:\n"
-              << "  " << argv[0] << " --bench-singles [--start N] [--span N] [--count N] [--profile] [--baseline] [--gcd-walls] [--no-enumerate-core] [--motif-only] [--motif-workers N] [--target-workers N] [--cycle-area-threshold X]\n"
-              << "  " << argv[0] << " --target N [--context-radius 20] [--max-radius 160] [--profile] [--ledger] [--assumption-probe] [--ledger-limit N] [--baseline] [--gcd-walls] [--no-enumerate-core] [--motif-only] [--conjunction-search] [--motif-workers N] [--cycle-area-threshold X] [--cycle-sample N]\n";
+              << "  " << argv[0] << " --bench-singles [--start N] [--span N] [--count N] [--profile] [--baseline] [--gcd-walls] [--fiber-defect] [--primitive-split] [--no-enumerate-core] [--motif-only] [--motif-workers N] [--target-workers N] [--cycle-area-threshold X]\n"
+              << "  " << argv[0] << " --target N [--context-radius 20] [--max-radius 160] [--profile] [--ledger] [--assumption-probe] [--ledger-limit N] [--baseline] [--gcd-walls] [--fiber-defect] [--primitive-split] [--no-enumerate-core] [--motif-only] [--conjunction-search] [--motif-workers N] [--cycle-area-threshold X] [--cycle-sample N]\n";
     return 2;
 }
