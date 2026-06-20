@@ -13,9 +13,12 @@ local "walls": if two corners in the same local motif have a nontrivial gcd,
 both corners are defects.  This is a local adjacency operation, not trial
 division by a lower basis.
 
-After this local defect closure, unresolved core nodes remain unresolved.  They
-are not promoted to atoms by survival.  MR is run only after labels are fixed,
-and only as an external audit.
+After this local defect closure, unresolved target nodes may be probed by
+target-conditioned rectangle cycles: assume the target is an atom, draw closed
+rectangles whose sides are valid support motifs, and reject any rectangle whose
+support touches a known defect.  Enough surviving cycle area is reported as a
+cycle atom certificate.  MR is run only after labels are fixed, and only as an
+external audit.
 """
 
 from __future__ import annotations
@@ -39,22 +42,34 @@ DIRS = {name: vec for name, vec, _ in DIRECTION_VECTORS}
 
 RUN_LENGTHS = (3, 4)
 PAIR_RADII = (1, 3, 5, 7, 9, 11)
+LIFTED_PAIR_VECTORS = (
+    ("lift4x2+", (4, 2)),
+    ("lift4x2-", (4, -2)),
+    ("lift2x4+", (2, 4)),
+    ("lift2x4-", (2, -4)),
+    ("lift6x2+", (6, 2)),
+    ("lift6x2-", (6, -2)),
+    ("lift2x6+", (2, 6)),
+    ("lift2x6-", (2, -6)),
+)
 COMPACT_CELL_RADIUS = 11
 GRAPH_MARGIN_STEP = 2 * max(COMPACT_CELL_RADIUS, max(PAIR_RADII), max(RUN_LENGTHS))
 
 MOTIF_LEDGER = (
-    "square: visualizer mod-10 four-corner compact cell square",
-    "h4/v4: visualizer mod-10 horizontal and vertical four-run families",
+    "square: mod-10 four-corner compact cell square",
+    "h4/v4: mod-10 horizontal and vertical four-run families",
     "sq2: local four-corner 2 by 2 square",
-    "h3/v3/d+3/d-3: visualizer three-point horizontal, vertical, and diagonal runs",
-    "h4/v4/d+4/d-4: visualizer four-point horizontal, vertical, and diagonal runs",
-    "rho{1,3,5,7,9,11}: visualizer odd-split pairs along h, v, d+, and d-",
-    "cell: visualizer compact-cell neighbor coverage up to Chebyshev radius 11",
+    "h3/v3/d+3/d-3: three-point horizontal, vertical, and diagonal runs",
+    "h4/v4/d+4/d-4: four-point horizontal, vertical, and diagonal runs",
+    "rho{1,3,5,7,9,11}: odd-split pairs along h, v, d+, and d-",
+    "lift{4x2,2x4,6x2,2x6}: lifted D/S classifier pairs and reflected signs",
+    "rectangle-cycle: target-conditioned closed rectangles with motif side vectors and no failed support",
+    "cell: compact-cell neighbor coverage up to Chebyshev radius 11",
 )
 
 
 def print_motif_grammar() -> None:
-    print("compact-dual motif grammar from compact_dual_prime_viewer.py")
+    print("compact-dual motif grammar")
     for row in MOTIF_LEDGER:
         print("-", row)
 
@@ -188,9 +203,8 @@ def motif_candidates(
         motifs.append((kind, edge))
 
     for D0, S0 in source:
-        # These candidates are the Python transcription of the family motif
-        # grammar in compact_dual_prime_viewer.py:
-        # detectFamilyMotifs() and collectFamilyDefects().
+        # Compact-dual family motif grammar.  These are classifier rules, not
+        # UI affordances.
         for U in (D0 - 1, D0 + 1):
             if U % 10 != 0:
                 continue
@@ -231,6 +245,11 @@ def motif_candidates(
                 add(f"rho{rho}:{name}", edge)
                 edge = ((D0 - 2 * rho * dx, S0 - 2 * rho * dy), (D0, S0))
                 add(f"rho{rho}:{name}", edge)
+        for name, (dx, dy) in LIFTED_PAIR_VECTORS:
+            edge = ((D0, S0), (D0 + dx, S0 + dy))
+            add(name, edge)
+            edge = ((D0 - dx, S0 - dy), (D0, S0))
+            add(name, edge)
 
     for D0, S0 in source:
         for radius in range(1, COMPACT_CELL_RADIUS + 1):
@@ -245,12 +264,107 @@ def motif_candidates(
     return motifs
 
 
+def support_step_vectors() -> tuple[tuple[str, tuple[int, int]], ...]:
+    vectors: list[tuple[str, tuple[int, int]]] = []
+    seen: set[tuple[int, int]] = set()
+
+    def add(name: str, dx: int, dy: int) -> None:
+        if (dx, dy) == (0, 0) or (dx, dy) in seen:
+            return
+        seen.add((dx, dy))
+        vectors.append((name, (dx, dy)))
+
+    def add_signed(name: str, dx: int, dy: int) -> None:
+        add(name + "+", dx, dy)
+        add(name + "-", -dx, -dy)
+
+    for name, (dx, dy) in DIRS.items():
+        for rho in PAIR_RADII:
+            add_signed(f"rho{rho}:{name}", 2 * rho * dx, 2 * rho * dy)
+    for name, (dx, dy) in LIFTED_PAIR_VECTORS:
+        add_signed(name, dx, dy)
+    return tuple(vectors)
+
+
+SUPPORT_STEP_VECTORS = support_step_vectors()
+
+
+def rectangle_cycle_probe(
+    target_coord: tuple[int, int],
+    patch: dict[tuple[int, int], tuple[int, int, int]],
+    labels: dict[tuple[int, int], str],
+    *,
+    max_cycles: int = 64,
+) -> dict[str, object]:
+    """Find target-anchored rectangle cycles from valid support motifs.
+
+    The target coordinate is provisionally treated as an atom.  Every other
+    rectangle corner must exist in the local compact-dual patch and must not be
+    a known defect.  Side vectors must be valid support motif vectors, and the
+    two side directions must be orthogonal in the D/S field, so the closure is a
+    rectangle rather than an arbitrary parallelogram.
+    """
+
+    if target_coord not in patch:
+        return {"cycles": [], "count": 0, "area": 0.0, "max_area": 0.0, "families": set()}
+
+    def compatible(coord: tuple[int, int]) -> bool:
+        return coord in patch and (coord == target_coord or labels.get(coord) != D)
+
+    cycles: list[dict[str, object]] = []
+    seen: set[tuple[tuple[int, int], ...]] = set()
+    families: set[str] = set()
+    D0, S0 = target_coord
+    for i, (name_u, (ux, uy)) in enumerate(SUPPORT_STEP_VECTORS):
+        for name_v, (vx, vy) in SUPPORT_STEP_VECTORS[i + 1 :]:
+            det = ux * vy - uy * vx
+            if det == 0:
+                continue
+            if ux * vx + uy * vy != 0:
+                continue
+            corners = (
+                target_coord,
+                (D0 + ux, S0 + uy),
+                (D0 + ux + vx, S0 + uy + vy),
+                (D0 + vx, S0 + vy),
+            )
+            if len(set(corners)) != 4 or not all(compatible(coord) for coord in corners):
+                continue
+            key = tuple(sorted(corners))
+            if key in seen:
+                continue
+            seen.add(key)
+            area = abs(det) / 4.0
+            cycles.append(
+                {
+                    "corners": corners,
+                    "area": area,
+                    "vectors": (name_u, name_v),
+                    "norms": tuple(patch[coord][2] for coord in corners),
+                }
+            )
+            families.add(name_u)
+            families.add(name_v)
+    cycles.sort(key=lambda row: (-float(row["area"]), row["vectors"]))
+    if max_cycles:
+        cycles = cycles[:max_cycles]
+    total_area = sum(float(row["area"]) for row in cycles)
+    max_area = max((float(row["area"]) for row in cycles), default=0.0)
+    return {
+        "cycles": cycles,
+        "count": len(cycles),
+        "area": total_area,
+        "max_area": max_area,
+        "families": families,
+    }
+
+
 def initial_defect_reason(node: tuple[int, int, int]) -> str | None:
     a, b, n = node
     if n % 5 == 0:
         return "seed defect: split-5 product"
     g = math.gcd(a, b)
-    if g > 1:
+    if b != 0 and g > 1:
         return f"seed defect: imprimitive Gaussian node gcd(a,b)={g}"
     return None
 
@@ -397,13 +511,13 @@ def classify(start: int, width: int, *, patch_depth: int = 2):
         if not changed:
             break
 
-    core_labels = {}
+    scored_labels = dict(labels)
     for coord in core:
-        core_labels[coord] = labels.get(coord, U)
-        if core_labels[coord] == U:
+        scored_labels.setdefault(coord, U)
+        if scored_labels[coord] == U:
             note(coord, "unscored: dependency cone not closed or closure certificate absent")
 
-    return core, patch, motifs, core_labels, reasons, rounds, round_log
+    return core, patch, motifs, scored_labels, reasons, rounds, round_log
 
 
 def is_probable_prime(n: int) -> bool:
@@ -557,6 +671,8 @@ def audit_target(
     auto_extend: bool = True,
     max_radius: int | None = None,
     adjacent_limit: int = 16,
+    cycle_area_threshold: float = 4.0,
+    cycle_sample: int = 6,
 ) -> None:
     """Classify one requested norm using adjacent-centered local restarts.
 
@@ -602,9 +718,21 @@ def audit_target(
             if node[2] == target
         ]
 
+    def cycle_result(result, coord: tuple[int, int]) -> dict[str, object]:
+        return rectangle_cycle_probe(coord, result["patch"], result["labels"])
+
+    def cycle_certifies(result, coord: tuple[int, int]) -> bool:
+        if result["labels"].get(coord) == D:
+            return False
+        probe = cycle_result(result, coord)
+        return float(probe["area"]) >= cycle_area_threshold
+
     def unresolved_rows(result, rows):
         labels = result["labels"]
-        return [coord for coord, _ in rows if labels[coord] == U]
+        return [
+            coord for coord, _ in rows
+            if labels[coord] == U and not cycle_certifies(result, coord)
+        ]
 
     def print_target_final(result, rows) -> None:
         labels = result["labels"]
@@ -630,7 +758,24 @@ def audit_target(
             print(i, row)
         print("target_fiber")
         for coord, node in sorted(rows, key=lambda kv: (kv[1][0], kv[1][1])):
-            print(coord, node, labels[coord], reasons[coord][:4])
+            probe = cycle_result(result, coord)
+            cycle_label = D if labels[coord] == D else (A if float(probe["area"]) >= cycle_area_threshold else U)
+            effective_label = labels[coord] if labels[coord] != U else cycle_label
+            print(coord, node, labels[coord], "cycle", cycle_label, "effective", effective_label, reasons[coord][:4])
+            print(
+                "  rectangle_cycles "
+                f"count={probe['count']} area={float(probe['area']):.1f} "
+                f"max_area={float(probe['max_area']):.1f} "
+                f"families={len(probe['families'])} threshold={cycle_area_threshold:.1f}"
+            )
+            for cycle in list(probe["cycles"])[:cycle_sample]:
+                print(
+                    "   rect "
+                    f"area={float(cycle['area']):.1f} "
+                    f"vectors={cycle['vectors']} "
+                    f"corners={cycle['corners']} "
+                    f"norms={cycle['norms']}"
+                )
         if wrong:
             print("wrong_sample")
             for row in wrong:
@@ -685,7 +830,7 @@ def audit_target(
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--list-motifs", action="store_true", help="print the visualizer-derived motif grammar")
+    parser.add_argument("--list-motifs", action="store_true", help="print the compact-dual motif grammar")
     parser.add_argument("--target", type=int, help="classify one requested norm")
     parser.add_argument("--start", type=int, default=10**12)
     parser.add_argument("--width", type=int, default=1000)
@@ -697,6 +842,8 @@ def main():
     parser.add_argument("--context-radius", type=int, default=500)
     parser.add_argument("--max-radius", type=int)
     parser.add_argument("--adjacent-limit", type=int, default=16)
+    parser.add_argument("--cycle-area-threshold", type=float, default=4.0)
+    parser.add_argument("--cycle-sample", type=int, default=6)
     args = parser.parse_args()
     if args.list_motifs:
         print_motif_grammar()
@@ -709,6 +856,8 @@ def main():
             auto_extend=not args.no_target_auto_extend,
             max_radius=args.max_radius,
             adjacent_limit=args.adjacent_limit,
+            cycle_area_threshold=args.cycle_area_threshold,
+            cycle_sample=args.cycle_sample,
         )
         return
     audit(

@@ -22,6 +22,7 @@
       --motif-run3: #2563eb;
       --motif-run4: #f59e0b;
       --motif-split: #a855f7;
+      --cycle: #14b8a6;
     }
     html, body {
       margin: 0;
@@ -229,11 +230,13 @@
       <button id="viewGECut" type="button">G/E Cut</button>
       <button id="viewGE3D" type="button">G/E 3D</button>
       <button id="viewFamilies" type="button">Families</button>
+      <button id="viewCycleBuilder" type="button">Cycle Builder</button>
       <button id="viewResidual" type="button">Fixed Locus</button>
       <button id="auto" type="button">Auto</button>
       <button id="viewNAxis" type="button">N axis</button>
       <button id="inertToggle" type="button">Inert handles</button>
       <button id="patternToggle" type="button">Motifs</button>
+      <button id="cycleToggle" type="button">Cycles</button>
       <button id="defectToggle" type="button">Defects</button>
       <button id="wallToggle" type="button">Walls</button>
       <select id="sliceAxis" aria-label="slice axis">
@@ -289,6 +292,7 @@
       <div><span class="swatch" style="background:var(--green)"></span>families: D=b-a, S=a+b, height N(q) or log N(q)</div>
       <div><span class="swatch" style="background:var(--inert-handle)"></span>inert handles: denominator divisible by p = 3 mod 4</div>
       <div><span class="swatch" style="background:var(--motif-square)"></span>motifs: 2x2 atom squares, runs, diagonals, and odd-split pairs in the D/S atom lattice</div>
+      <div><span class="swatch" style="background:var(--cycle)"></span>cycles: closed prime-field loops whose edges are valid support motifs</div>
       <div><span class="swatch" style="background:var(--composite)"></span>defects: failed odd-split motif corners, colored by least rational obstruction</div>
       <div><span class="swatch" style="background:var(--node)"></span>walls: shared gcd links between failed corners of the same classifier candidate</div>
     </div>
@@ -306,9 +310,11 @@
     <p><b>G/E Cut:</b> the <code>Theta</code> level is cut first by the Gaussian denominator axis and second by the Euler/gap axis, leaving a 2D compact-dual section.</p>
     <p><b>G/E 3D:</b> all visible node samples are plotted at once with Gaussian coordinate, Euler/gap coordinate, and selectable <code>N(q)</code> or <code>log N(q)</code> height. Hover a point for full node and fiber data.</p>
     <p><b>Families:</b> denominator classes are plotted by <code>D=b-a</code> and <code>S=a+b</code>, with height <code>N(q)</code> or <code>log N(q)</code>. Odd <code>D</code> families are prime-bearing; even <code>D</code> families are structurally composite except the ramified norm-2 case.</p>
+    <p><b>Cycle Builder:</b> click a target, then click valid motif supports to walk a branch. Known defects are marked; options whose support would fail are not offered. After the branch reaches local radius, options are sorted toward closure back to the target.</p>
     <p><b>N axis:</b> puts the family view on the norm axis, so <code>D</code> and <code>S</code> form the screen-plane grid. Drag to rotate; shift-drag to translate.</p>
     <p><b>Inert handles:</b> when enabled, nodes whose denominator has an inert rational-prime divisor <code>p=3 mod 4</code> are highlighted.</p>
     <p><b>Motifs:</b> highlights local atom patterns in the family field. The detector uses step <code>2</code> in <code>D,S</code>, because the atom lattice has fixed parity, tracks odd splits through <code>rho=11</code>, and applies the finite compact-dual cell check.</p>
+    <p><b>Cycles:</b> draws closed loops in the prime field using only motif-supported edges. Larger enclosed area and broader support-family coverage are the cycle-strength reading.</p>
     <p><b>Defects:</b> classifies composite corners by the nearest motif or compact-dual cell radius and by the least obstruction: ramified <code>2</code>, split <code>p=1 mod 4</code>, or inert <code>p=3 mod 4</code>.</p>
     <p><b>Walls:</b> links failed corners in the same classifier candidate when their norms have a nontrivial <code>gcd</code>. This proposes a factor without trial-dividing the selected corner.</p>
     <p><b>Upper right:</b> denominator projection and factorization edges. Atoms are the nodes without nontrivial factorization chords.</p>
@@ -333,6 +339,7 @@
     normScale: "log",
     inertOverlay: false,
     familyPatterns: false,
+    familyCycles: false,
     familyDefects: false,
     familyWalls: false,
     sliceAxis: "x1",
@@ -347,9 +354,14 @@
     hoverKey: null,
     hitRegions: [],
     familyMotifCounts: {squares: 0, runs3: 0, runs4: 0, splitPairs: 0, cellCoveredAtoms: 0, uncoveredAtoms: 0},
+    familyCycleCounts: {cycles: 0, coveredAtoms: 0, area: 0, meanArea: 0, supportKinds: 0, target: "none"},
     familyDefectCounts: {candidates: 0, failedCorners: 0, classifiedCorners: 0, pairCandidates: 0, split: 0, inert: 0, ramified: 0, walls: 0, walledCorners: 0},
     familyWallFactors: new Map(),
     familyClassifiers: new Map(),
+    cycleTargetId: null,
+    cyclePathIds: [],
+    cycleLoops: [],
+    cycleBuilderCounts: {options: 0, defects: 0, loops: 0, area: 0, radius: 0},
     drag: null
   };
 
@@ -369,6 +381,8 @@
     motifRun3: "#2563eb",
     motifRun4: "#f59e0b",
     motifSplit: "#a855f7",
+    cycleFill: "#14b8a6",
+    cycleStroke: "#0f766e",
     surplus: "#dc2626",
     deficit: "#2563eb"
   };
@@ -396,8 +410,10 @@
     viewNAxis: document.getElementById("viewNAxis"),
     inertToggle: document.getElementById("inertToggle"),
     patternToggle: document.getElementById("patternToggle"),
+    cycleToggle: document.getElementById("cycleToggle"),
     defectToggle: document.getElementById("defectToggle"),
-    wallToggle: document.getElementById("wallToggle")
+    wallToggle: document.getElementById("wallToggle"),
+    viewCycleBuilder: document.getElementById("viewCycleBuilder")
   };
 
   function activeClasses() {
@@ -1021,6 +1037,16 @@
   }
 
   const ODD_SPLIT_RADII = [1, 3, 5, 7, 9, 11];
+  const LIFTED_PAIR_VECTORS = [
+    {name: "4x2+", dx: 4, dy: 2},
+    {name: "4x2-", dx: 4, dy: -2},
+    {name: "2x4+", dx: 2, dy: 4},
+    {name: "2x4-", dx: 2, dy: -4},
+    {name: "6x2+", dx: 6, dy: 2},
+    {name: "6x2-", dx: 6, dy: -2},
+    {name: "2x6+", dx: 2, dy: 6},
+    {name: "2x6-", dx: 2, dy: -6}
+  ];
   const COMPACT_CELL_RADIUS = 11;
   const FAMILY_DIRECTIONS = [
     {name: "h", dx: 1, dy: 0},
@@ -1040,6 +1066,44 @@
       dx: dir.dx * step,
       dy: dir.dy * step
     }));
+  }
+
+  function fieldCycleVectors() {
+    const seen = new Set();
+    const vectors = [];
+    const add = (dx, dy, name) => {
+      if (dx === 0 && dy === 0) return;
+      const key = dx + "," + dy;
+      if (seen.has(key)) return;
+      seen.add(key);
+      vectors.push({dx, dy, name});
+    };
+    for (const radius of ODD_SPLIT_RADII) {
+      for (const vec of oddSplitVectors(radius)) add(vec.dx, vec.dy, "rho" + radius + ":" + vec.name);
+    }
+    for (const vec of LIFTED_PAIR_VECTORS) add(vec.dx, vec.dy, "lift:" + vec.name);
+    return vectors;
+  }
+
+  function supportStepVectors() {
+    const seen = new Set();
+    const vectors = [];
+    const add = (dx, dy, name) => {
+      if (dx === 0 && dy === 0) return;
+      const key = dx + "," + dy;
+      if (seen.has(key)) return;
+      seen.add(key);
+      vectors.push({dx, dy, name});
+    };
+    const addSigned = (dx, dy, name) => {
+      add(dx, dy, name + "+");
+      add(-dx, -dy, name + "-");
+    };
+    for (const radius of ODD_SPLIT_RADII) {
+      for (const vec of oddSplitVectors(radius)) addSigned(vec.dx, vec.dy, "rho" + radius + ":" + vec.name);
+    }
+    for (const vec of LIFTED_PAIR_VECTORS) addSigned(vec.dx, vec.dy, "lift:" + vec.name);
+    return vectors;
   }
 
   function classifierLabel(info) {
@@ -1101,6 +1165,15 @@
           if (radius > 1) splitPairs.push({items: [item, other], radius, dir: vec.name});
         }
       }
+      for (const vec of LIFTED_PAIR_VECTORS) {
+        const other = at(D + vec.dx, S + vec.dy);
+        if (!other) continue;
+        const radius = Math.max(Math.abs(vec.dx), Math.abs(vec.dy)) / 2;
+        const kind = "lift:" + vec.name;
+        markRadius(item, radius, kind);
+        markRadius(other, radius, kind);
+        splitPairs.push({items: [item, other], radius, dir: kind});
+      }
     }
     for (const item of atoms) {
       let found = false;
@@ -1121,6 +1194,227 @@
     const cellCoveredAtoms = atoms.filter(item => nearestRadius.has(item.d.id)).length;
     const uncoveredAtoms = atoms.filter(item => !nearestRadius.has(item.d.id)).length;
     return {squares, runs3, runs4, splitPairs, nearestRadius, cellCoveredAtoms, uncoveredAtoms};
+  }
+
+  function detectFamilyCycles(pts) {
+    const targetId = state.hoverSample?.family ? state.hoverSample.d.id : null;
+    const fallback = pts.find(item => item.d.prime && item.d.kind !== "unit") || pts.find(item => item.d.prime);
+    const target = (targetId && pts.find(item => item.d.id === targetId)) || fallback;
+    if (!target || !isPrimeBearingFamilyCoord(target.D, target.S)) {
+      return {cycles: [], covered: new Map(), target: null, counts: {cycles: 0, coveredAtoms: 0, area: 0, meanArea: 0, supportKinds: 0}};
+    }
+    const byField = new Map(pts.map(item => [familyKey(item.D, item.S), item]));
+    const edges = new Map();
+    const adjacency = new Map();
+    const cycles = [];
+    const seen = new Set();
+    const covered = new Map();
+    let totalArea = 0;
+    const supportKinds = new Set();
+    const maxCycles = 80;
+    const maxDepth = 8;
+    const minReturnRadius = 4;
+    const maxBranches = 7;
+
+    const mark = (item, area) => {
+      const old = covered.get(item.d.id) || 0;
+      covered.set(item.d.id, old + area);
+    };
+    const nodeKey = item => familyKey(item.D, item.S);
+    const targetKey = nodeKey(target);
+    const compatible = item => item && (item.d.prime || item.d.id === target.d.id);
+    const edgeKey = (a, b) => {
+      const ka = nodeKey(a);
+      const kb = nodeKey(b);
+      return ka < kb ? ka + "|" + kb : kb + "|" + ka;
+    };
+    const addAdj = (a, b, kind) => {
+      const key = nodeKey(a);
+      const list = adjacency.get(key) || [];
+      if (!list.some(edge => edge.item === b)) list.push({item: b, kind});
+      adjacency.set(key, list);
+    };
+    const addEdge = (a, b, kind) => {
+      if (!a || !b || a === b) return;
+      const key = edgeKey(a, b);
+      const edge = edges.get(key) || {a, b, kinds: new Set()};
+      edge.kinds.add(kind);
+      edges.set(key, edge);
+      addAdj(a, b, kind);
+      addAdj(b, a, kind);
+      supportKinds.add(kind);
+    };
+    const getEdge = (a, b) => edges.get(edgeKey(a, b));
+    const addSupportedMotif = (kind, coords, options = {}) => {
+      const items = coords.map(([D, S]) => byField.get(familyKey(D, S)));
+      if (!items.every(compatible)) return;
+      const loop = options.loop || false;
+      for (let i = 0; i + 1 < items.length; i++) addEdge(items[i], items[i + 1], kind);
+      if (loop && items.length > 2) addEdge(items[items.length - 1], items[0], kind);
+    };
+    const distFromTarget = item => Math.hypot(item.D - target.D, item.S - target.S);
+    const unitDot = (a, b) => {
+      const la = Math.hypot(a.dx, a.dy);
+      const lb = Math.hypot(b.dx, b.dy);
+      if (!la || !lb) return 0;
+      return (a.dx * b.dx + a.dy * b.dy) / (la * lb);
+    };
+    const polygonArea = items => {
+      let s = 0;
+      for (let i = 0; i < items.length; i++) {
+        const p = items[i];
+        const q = items[(i + 1) % items.length];
+        s += p.D * q.S - q.D * p.S;
+      }
+      return Math.abs(s) / 8;
+    };
+    const addCycle = (items, forcedKinds = []) => {
+      if (cycles.length >= maxCycles) return;
+      const unique = new Set(items.map(nodeKey));
+      if (unique.size !== items.length) return;
+      const area = polygonArea(items);
+      if (area <= 0) return;
+      const id = Array.from(unique).sort().join("|");
+      if (seen.has(id)) return;
+      const kinds = new Set(forcedKinds);
+      for (let i = 0; i < items.length; i++) {
+        const edge = getEdge(items[i], items[(i + 1) % items.length]);
+        if (!edge && !forcedKinds.length) return;
+        if (edge) for (const kind of edge.kinds) kinds.add(kind);
+      }
+      seen.add(id);
+      const cycle = {items, area, families: Array.from(kinds).sort()};
+      cycles.push(cycle);
+      totalArea += area;
+      for (const p of items) mark(p, area);
+    };
+
+    for (const item of pts) {
+      if (!isPrimeBearingFamilyCoord(item.D, item.S) || !compatible(item)) continue;
+      const D = item.D;
+      const S = item.S;
+      addSupportedMotif("square", [[D, S], [D + 2, S], [D + 2, S + 2], [D, S + 2]], {loop: true});
+      for (const dir of FAMILY_DIRECTIONS) {
+        for (const length of [3, 4]) {
+          const coords = [];
+          for (let i = 0; i < length; i++) coords.push([D + 2 * i * dir.dx, S + 2 * i * dir.dy]);
+          addSupportedMotif(dir.name + length, coords);
+        }
+      }
+      for (const radius of ODD_SPLIT_RADII) {
+        for (const vec of oddSplitVectors(radius)) {
+          addSupportedMotif("rho" + radius + ":" + vec.name, [[D, S], [D + vec.dx, S + vec.dy]]);
+        }
+      }
+      for (const vec of LIFTED_PAIR_VECTORS) {
+        addSupportedMotif("lift:" + vec.name, [[D, S], [D + vec.dx, S + vec.dy]]);
+      }
+    }
+
+    const sortEdges = (current, path, maxRadius) => {
+      const prev = path.length > 1 ? path[path.length - 2] : null;
+      const heading = prev ? {dx: current.D - prev.D, dy: current.S - prev.S} : null;
+      const readyToReturn = path.length >= 4 && maxRadius >= minReturnRadius;
+      const pathIndex = new Map(path.map((item, i) => [nodeKey(item), i]));
+      const d0 = distFromTarget(current);
+      return (adjacency.get(nodeKey(current)) || [])
+        .slice()
+        .sort((a, b) => {
+          const score = edge => {
+            const next = edge.item;
+            const nextKey = nodeKey(next);
+            const step = {dx: next.D - current.D, dy: next.S - current.S};
+            const d1 = distFromTarget(next);
+            const turn = heading ? 1 - unitDot(heading, step) : 0;
+            const closeIndex = pathIndex.has(nextKey) ? pathIndex.get(nextKey) : -1;
+            const canClose = closeIndex >= 0 && closeIndex <= path.length - 3 && readyToReturn;
+            if (canClose) {
+              const home = {dx: next.D - current.D, dy: next.S - current.S};
+              return -1200 - 10 * (path.length - closeIndex) - 2.4 * unitDot(step, home);
+            }
+            if (closeIndex >= 0) return 1000;
+            if (readyToReturn) {
+              const home = {dx: target.D - current.D, dy: target.S - current.S};
+              return (d1 - d0) - 2.4 * unitDot(step, home) + 0.35 * turn;
+            }
+            return -(d1 - d0) + 0.45 * turn;
+          };
+          return score(a) - score(b);
+        });
+    };
+    const dfs = (path, used, kinds, maxRadius) => {
+      if (cycles.length >= maxCycles) return;
+      const current = path[path.length - 1];
+      const readyToReturn = path.length >= 4 && maxRadius >= minReturnRadius;
+      const options = sortEdges(current, path, maxRadius).slice(0, maxBranches);
+      for (const edge of options) {
+        if (cycles.length >= maxCycles) break;
+        const next = edge.item;
+        const key = nodeKey(next);
+        const nextKinds = kinds.concat(edge.kind);
+        if (used.has(key)) {
+          const closeIndex = path.findIndex(item => nodeKey(item) === key);
+          const loop = closeIndex >= 0 ? path.slice(closeIndex) : [];
+          if (readyToReturn && closeIndex <= path.length - 3 && loop.length >= 3) addCycle(loop, nextKinds);
+          continue;
+        }
+        if (path.length >= maxDepth) continue;
+        const nextRadius = Math.max(maxRadius, distFromTarget(next));
+        used.add(key);
+        path.push(next);
+        dfs(path, used, nextKinds, nextRadius);
+        path.pop();
+        used.delete(key);
+      }
+    };
+    const used = new Set([targetKey]);
+    dfs([target], used, [], 0);
+
+    const coveredAtoms = covered.size;
+    const meanArea = coveredAtoms ? totalArea / coveredAtoms : 0;
+    return {cycles, covered, target, counts: {cycles: cycles.length, coveredAtoms, area: totalArea, meanArea, supportKinds: supportKinds.size}};
+  }
+
+  function drawFamilyCycles(rect, cycles) {
+    const projected = item => project3(item.p, rect);
+    const visibleCycles = cycles.cycles
+      .slice()
+      .sort((a, b) => a.area - b.area)
+      .slice(-900);
+    const maxArea = Math.max(1, ...visibleCycles.map(c => c.area));
+    ctx.save();
+    for (const cycle of visibleCycles) {
+      const pts = cycle.items.map(projected);
+      const alpha = 0.035 + 0.16 * Math.min(1, cycle.area / maxArea);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = colors.cycleFill;
+      ctx.strokeStyle = colors.cycleStroke;
+      ctx.lineWidth = 0.65 + 1.1 * Math.min(1, cycle.area / maxArea);
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = Math.min(0.52, alpha + 0.18);
+      ctx.stroke();
+    }
+    ctx.restore();
+    if (cycles.target) {
+      const p = projected(cycles.target);
+      ctx.save();
+      ctx.strokeStyle = colors.cycleStroke;
+      ctx.lineWidth = 2.2;
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = colors.cycleStroke;
+      ctx.font = "800 10px ui-sans-serif, system-ui";
+      ctx.fillText("cycle target", p.x + 13, p.y - 8);
+      ctx.restore();
+    }
   }
 
   function drawFamilyMotifs(rect, motifs) {
@@ -1289,6 +1583,15 @@
             draw: false
           });
         }
+      }
+      for (const vec of LIFTED_PAIR_VECTORS) {
+        const D = item.D + vec.dx;
+        const S = item.S + vec.dy;
+        if (!isPrimeBearingFamilyCoord(D, S)) continue;
+        addCandidate("lift:" + vec.name, [[item.D, item.S], [D, S]], {
+          radius: Math.max(Math.abs(vec.dx), Math.abs(vec.dy)) / 2,
+          draw: false
+        });
       }
     }
     for (const item of classifierItems) {
@@ -1589,6 +1892,7 @@
       }
     })).sort((a, b) => project3(a.p, rect).z - project3(b.p, rect).z);
     const motifs = detectFamilyMotifs(pts);
+    const cycles = detectFamilyCycles(pts);
     state.familyMotifCounts = {
       squares: motifs.squares.length,
       runs3: motifs.runs3.length,
@@ -1597,6 +1901,8 @@
       cellCoveredAtoms: motifs.cellCoveredAtoms,
       uncoveredAtoms: motifs.uncoveredAtoms
     };
+    state.familyCycleCounts = cycles.counts;
+    state.familyCycleCounts.target = cycles.target ? cycles.target.d.id : "none";
     const defects = collectFamilyDefects(pts);
     state.familyDefectCounts = defects.counts;
     state.familyWallFactors = defects.proposals;
@@ -1620,23 +1926,33 @@
         rect.y + 100
       );
     }
+    if (state.familyCycles) {
+      const y0 = state.familyPatterns ? 115 : 85;
+      ctx.fillText(
+        "target " + state.familyCycleCounts.target + ": " + cycles.counts.cycles + " closed cycles, covered atoms: " + cycles.counts.coveredAtoms + ", field area: " + cycles.counts.area.toFixed(0),
+        rect.x + 12,
+        rect.y + y0
+      );
+    }
     if (state.familyDefects) {
+      const defectY = 85 + (state.familyPatterns ? 30 : 0) + (state.familyCycles ? 15 : 0);
       ctx.fillText(
         "defects: " + defects.counts.classifiedCorners + " classified corners, " + defects.counts.failedCorners + " failed corners",
         rect.x + 12,
-        rect.y + (state.familyPatterns ? 115 : 85)
+        rect.y + defectY
       );
       ctx.fillText(
         "classifier pairs: " + defects.counts.pairCandidates + " of " + defects.counts.candidates + " candidates",
         rect.x + 12,
-        rect.y + (state.familyPatterns ? 130 : 100)
+        rect.y + defectY + 15
       );
     }
     if (state.familyWalls) {
+      const wallY = 85 + (state.familyPatterns ? 30 : 0) + (state.familyCycles ? 15 : 0) + (state.familyDefects ? 30 : 0);
       ctx.fillText(
         "walls: " + defects.counts.walls + " shared gcd links touching " + defects.counts.walledCorners + " failed corners",
         rect.x + 12,
-        rect.y + (state.familyPatterns && state.familyDefects ? 145 : (state.familyPatterns || state.familyDefects ? 115 : 85))
+        rect.y + wallY
       );
     }
     ctx.restore();
@@ -1681,6 +1997,7 @@
 
     if (state.familyDefects) drawFamilyDefectSkeleton(rect, defects);
     if (state.familyWalls) drawFamilyWalls(rect, defects);
+    if (state.familyCycles) drawFamilyCycles(rect, cycles);
     if (state.familyPatterns) drawFamilyMotifs(rect, motifs);
 
     for (const item of pts) {
@@ -1743,6 +2060,285 @@
       ctx.fillStyle = colors.ink;
       ctx.font = "700 10px ui-sans-serif, system-ui";
       lines.forEach((line, i) => ctx.fillText(line, bx + 9, by + 15 + i * 13));
+      ctx.restore();
+    }
+  }
+
+  function familyItems(items) {
+    const visible = items.filter(d => d.kind !== "unit");
+    const maxAbs = Math.max(1, ...visible.map(d => Math.max(Math.abs(d.b - d.a), Math.abs(d.a + d.b))));
+    return {
+      maxAbs,
+      pts: visible.map(d => ({
+        d,
+        D: d.b - d.a,
+        S: d.a + d.b
+      }))
+    };
+  }
+
+  function cycleSupportOptions(current, target, path, byField) {
+    const compatible = item => item && (item.d.prime || item.d.id === target.d.id);
+    const itemAt = (D, S) => byField.get(familyKey(D, S));
+    const optionKey = option => option.kind + "|" + option.coords.map(([D, S]) => D + "," + S).join(";");
+    const options = [];
+    const seen = new Set();
+    const vectors = supportStepVectors();
+    const pushRect = (u, v) => {
+      const det = u.dx * v.dy - u.dy * v.dx;
+      if (det === 0) return;
+      const dot = u.dx * v.dx + u.dy * v.dy;
+      if (dot !== 0) return;
+      const coords = [
+        [current.D, current.S],
+        [current.D + u.dx, current.S + u.dy],
+        [current.D + u.dx + v.dx, current.S + u.dy + v.dy],
+        [current.D + v.dx, current.S + v.dy]
+      ];
+      const items = coords.map(([D, S]) => itemAt(D, S));
+      if (!items.every(compatible)) return;
+      const unique = new Set(items.map(item => familyKey(item.D, item.S)));
+      if (unique.size !== 4) return;
+      const canonical = Array.from(unique).sort().join("|");
+      if (seen.has(canonical)) return;
+      seen.add(canonical);
+      const area = Math.abs(det) / 4;
+      const option = {
+        kind: "rect " + u.name + " x " + v.name,
+        coords,
+        items,
+        next: items[2],
+        hitCoord: [
+          current.D + (u.dx + v.dx) / 2,
+          current.S + (u.dy + v.dy) / 2
+        ],
+        loopIds: items.map(item => item.d.id),
+        area,
+        key: ""
+      };
+      option.key = optionKey(option);
+      options.push(option);
+    };
+    for (let i = 0; i < vectors.length; i++) {
+      for (let j = i + 1; j < vectors.length; j++) pushRect(vectors[i], vectors[j]);
+    }
+    return options
+      .sort((a, b) => b.area - a.area)
+      .slice(0, 72);
+  }
+
+  function cyclePolygonArea(items) {
+    let s = 0;
+    for (let i = 0; i < items.length; i++) {
+      const p = items[i];
+      const q = items[(i + 1) % items.length];
+      s += p.D * q.S - q.D * p.S;
+    }
+    return Math.abs(s) / 8;
+  }
+
+  function drawCycleBuilder(rect, items) {
+    panel(rect, "cycle builder", "assume target atom; choose compatible motif supports until a closed field cycle returns");
+    const {pts} = familyItems(items);
+    const byField = new Map(pts.map(item => [familyKey(item.D, item.S), item]));
+    const primeBearing = pts.filter(item => isPrimeBearingFamilyCoord(item.D, item.S));
+    let target = state.cycleTargetId ? pts.find(item => item.d.id === state.cycleTargetId) : null;
+    if (!target) {
+      target = primeBearing.find(item => item.d.prime) || primeBearing[0] || pts[0];
+      state.cycleTargetId = target?.d.id || null;
+      state.cyclePathIds = target ? [target.d.id] : [];
+      state.cycleLoops = [];
+    }
+    if (!target) return;
+    if (!state.cyclePathIds.length || state.cyclePathIds[0] !== target.d.id) state.cyclePathIds = [target.d.id];
+    const path = state.cyclePathIds.map(id => pts.find(item => item.d.id === id)).filter(Boolean);
+    if (!path.length || path[0].d.id !== target.d.id) {
+      state.cyclePathIds = [target.d.id];
+      path.length = 0;
+      path.push(target);
+    }
+    const current = path[path.length - 1];
+    const options = cycleSupportOptions(current, target, path, byField);
+    const loopItems = state.cycleLoops
+      .map(loop => loop.map(id => pts.find(item => item.d.id === id)).filter(Boolean))
+      .filter(loop => loop.length >= 4);
+    const allSupport = [...path, ...options.flatMap(option => option.items), ...loopItems.flat()];
+    const localRadius = Math.max(
+      18,
+      ...allSupport.map(item => Math.hypot(item.D - target.D, item.S - target.S))
+    ) + 6;
+    const local = pts.filter(item => Math.abs(item.D - target.D) <= localRadius && Math.abs(item.S - target.S) <= localRadius);
+    const defects = local.filter(item => isPrimeBearingFamilyCoord(item.D, item.S) && !item.d.prime && item.d.id !== target.d.id);
+    const scale = Math.min(rect.w, rect.h) * 0.42 / localRadius;
+    const toXY = item => ({
+      x: rect.x + rect.w * 0.50 + (item.D - target.D) * scale,
+      y: rect.y + rect.h * 0.56 - (item.S - target.S) * scale
+    });
+    const toXYCoord = ([D, S]) => ({
+      x: rect.x + rect.w * 0.50 + (D - target.D) * scale,
+      y: rect.y + rect.h * 0.56 - (S - target.S) * scale
+    });
+
+    const loopArea = loopItems.reduce((sum, loop) => sum + cyclePolygonArea(loop), 0);
+    const maxPathRadius = Math.max(0, ...path.map(item => Math.hypot(item.D - target.D, item.S - target.S)));
+    state.cycleBuilderCounts = {
+      options: options.length,
+      defects: defects.length,
+      loops: loopItems.length,
+      area: loopArea,
+      radius: maxPathRadius
+    };
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(216,222,233,0.62)";
+    ctx.lineWidth = 0.8;
+    const gridStep = 2;
+    for (let d = Math.ceil((target.D - localRadius) / gridStep) * gridStep; d <= target.D + localRadius; d += gridStep) {
+      const a = toXYCoord([d, target.S - localRadius]);
+      const b = toXYCoord([d, target.S + localRadius]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (let s = Math.ceil((target.S - localRadius) / gridStep) * gridStep; s <= target.S + localRadius; s += gridStep) {
+      const a = toXYCoord([target.D - localRadius, s]);
+      const b = toXYCoord([target.D + localRadius, s]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = colors.muted;
+    ctx.font = "11px ui-sans-serif, system-ui";
+    ctx.fillText("target " + target.d.id + " (N=" + target.d.norm + "), branch radius " + maxPathRadius.toFixed(1), rect.x + 12, rect.y + 55);
+    ctx.fillText("valid options: " + options.length + ", known local defects: " + defects.length + ", closed loops: " + loopItems.length + ", loop area: " + loopArea.toFixed(1), rect.x + 12, rect.y + 70);
+    ctx.fillText("click any local node to set target; hover/click a teal motif support to advance the branch", rect.x + 12, rect.y + 85);
+    ctx.restore();
+
+    for (const loop of loopItems) {
+      const poly = loop.map(toXY);
+      ctx.save();
+      ctx.fillStyle = colors.cycleFill;
+      ctx.strokeStyle = colors.cycleStroke;
+      ctx.globalAlpha = 0.14;
+      ctx.beginPath();
+      poly.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 0.58;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (const defect of defects) {
+      const p = toXY(defect);
+      ctx.save();
+      ctx.strokeStyle = colors.composite;
+      ctx.fillStyle = "rgba(100,116,139,0.18)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(p.x - 4, p.y - 4);
+      ctx.lineTo(p.x + 4, p.y + 4);
+      ctx.moveTo(p.x + 4, p.y - 4);
+      ctx.lineTo(p.x - 4, p.y + 4);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const hoverOptionKey = state.hoverKey && state.hoverKey.startsWith("cycleOption|") ? state.hoverKey.slice("cycleOption|".length) : null;
+    for (const option of options) {
+      const points = option.coords.map(toXYCoord);
+      const isHover = option.key === hoverOptionKey;
+      ctx.save();
+      ctx.strokeStyle = isHover ? colors.motifSplit : colors.cycleStroke;
+      ctx.fillStyle = isHover ? "rgba(168,85,247,0.11)" : "rgba(20,184,166,0.075)";
+      ctx.globalAlpha = isHover ? 0.95 : 0.72;
+      ctx.lineWidth = isHover ? 2.4 : 1.35;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      const end = option.hitCoord ? toXYCoord(option.hitCoord) : toXY(option.next);
+      ctx.beginPath();
+      ctx.arc(end.x, end.y, isHover ? 6 : 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = isHover ? colors.motifSplit : colors.cycleFill;
+      ctx.fill();
+      ctx.restore();
+      state.hitRegions.push({
+        x: end.x,
+        y: end.y,
+        r: 10,
+        key: "cycleOption|" + option.key,
+        sample: {d: option.next.d, f: option.next.d.fiber[0], raw: {x: option.next.D, y: option.next.S}, family: true},
+        action: {type: "cycleOption", option}
+      });
+    }
+
+    if (path.length > 1) {
+      const pathPts = path.map(toXY);
+      ctx.save();
+      ctx.strokeStyle = colors.ink;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      pathPts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (const item of local) {
+      const p = toXY(item);
+      const isTarget = item.d.id === target.d.id;
+      const inPath = state.cyclePathIds.includes(item.d.id);
+      const r = isTarget ? 8 : (inPath ? 5.8 : dotRadius(local.length, item.d.prime, 3.4, 2.1));
+      ctx.save();
+      ctx.fillStyle = isTarget ? colors.cycleFill : colorFor(item.d);
+      ctx.globalAlpha = item.d.prime || isTarget ? 0.95 : 0.24;
+      ctx.strokeStyle = isTarget ? colors.cycleStroke : "#0f172a";
+      ctx.lineWidth = isTarget ? 2.2 : (item.d.prime ? 0.7 : 0);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      if (item.d.prime || isTarget) ctx.stroke();
+      ctx.restore();
+      state.hitRegions.push({
+        x: p.x,
+        y: p.y,
+        r: Math.max(8, r + 4),
+        key: "cycleNode|" + item.d.id,
+        sample: {d: item.d, f: item.d.fiber[0], raw: {x: item.D, y: item.S}, family: true},
+        action: {type: "cycleTarget", id: item.d.id}
+      });
+    }
+
+    const hoverOption = options.find(option => "cycleOption|" + option.key === state.hoverKey);
+    if (hoverOption) {
+      const p = hoverOption.hitCoord ? toXYCoord(hoverOption.hitCoord) : toXY(hoverOption.next);
+      const support = hoverOption.items.map(item => item.d.id).join(", ");
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.94)";
+      ctx.strokeStyle = "#d8dee9";
+      ctx.lineWidth = 1;
+      const boxW = 220;
+      const boxH = 66;
+      const bx = Math.min(rect.x + rect.w - boxW - 12, p.x + 12);
+      const by = Math.max(rect.y + 48, Math.min(rect.y + rect.h - boxH - 12, p.y - boxH - 10));
+      roundRect(bx, by, boxW, boxH, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = colors.ink;
+      ctx.font = "800 10px ui-sans-serif, system-ui";
+      ctx.fillText(hoverOption.kind, bx + 9, by + 16);
+      ctx.font = "10px ui-sans-serif, system-ui";
+      ctx.fillText("area: " + hoverOption.area.toFixed(1), bx + 9, by + 32);
+      ctx.fillText("support: " + support.slice(0, 34), bx + 9, by + 48);
       ctx.restore();
     }
   }
@@ -1849,13 +2445,14 @@
     clear();
     const rects = panelRects();
     let items = activeClasses();
-    if (state.mode !== "ge3d" && state.mode !== "families") {
+    if (state.mode !== "ge3d" && state.mode !== "families" && state.mode !== "cycleBuilder") {
       state.hitRegions = [];
       state.hoverSample = null;
       state.hoverKey = null;
     }
     if (state.mode !== "families") {
       state.familyMotifCounts = {squares: 0, runs3: 0, runs4: 0, splitPairs: 0, cellCoveredAtoms: 0, uncoveredAtoms: 0};
+      state.familyCycleCounts = {cycles: 0, coveredAtoms: 0, area: 0, meanArea: 0, supportKinds: 0, target: "none"};
       state.familyDefectCounts = {candidates: 0, failedCorners: 0, classifiedCorners: 0, pairCandidates: 0, split: 0, inert: 0, ramified: 0, walls: 0, walledCorners: 0};
       state.familyWallFactors = new Map();
       state.familyClassifiers = new Map();
@@ -1870,6 +2467,9 @@
       drawGE3D(rects.fibers, items);
     } else if (state.mode === "families") {
       drawFamilies3D(rects.fibers, items);
+    } else if (state.mode === "cycleBuilder") {
+      state.hitRegions = [];
+      drawCycleBuilder(rects.fibers, items);
     } else {
       drawFibers(rects.fibers, items);
     }
@@ -1899,6 +2499,17 @@
       metric("odd-split pairs", state.familyMotifCounts.splitPairs),
       metric("cell-covered atoms", state.familyMotifCounts.cellCoveredAtoms),
       metric("uncovered atoms", state.familyMotifCounts.uncoveredAtoms),
+      metric("cycle target", state.familyCycleCounts.target),
+      metric("closed cycles", state.familyCycleCounts.cycles),
+      metric("cycle-covered atoms", state.familyCycleCounts.coveredAtoms),
+      metric("cycle support kinds", state.familyCycleCounts.supportKinds),
+      metric("cycle field area", state.familyCycleCounts.area.toFixed(0)),
+      metric("mean cycle area", state.familyCycleCounts.meanArea.toFixed(1)),
+      metric("builder options", state.cycleBuilderCounts.options),
+      metric("builder defects", state.cycleBuilderCounts.defects),
+      metric("builder loops", state.cycleBuilderCounts.loops),
+      metric("builder loop area", state.cycleBuilderCounts.area.toFixed(1)),
+      metric("builder radius", state.cycleBuilderCounts.radius.toFixed(1)),
       metric("defect candidates", state.familyDefectCounts.candidates),
       metric("defect corners", state.familyDefectCounts.failedCorners),
       metric("classified defects", state.familyDefectCounts.classifiedCorners),
@@ -1948,7 +2559,7 @@
 
   function setMode(mode) {
     state.mode = mode;
-    for (const id of ["viewAll", "viewPrimes", "viewFibers", "viewSlice", "viewPrimeResidual", "viewGECut", "viewGE3D", "viewFamilies", "viewResidual"]) {
+    for (const id of ["viewAll", "viewPrimes", "viewFibers", "viewSlice", "viewPrimeResidual", "viewGECut", "viewGE3D", "viewFamilies", "viewCycleBuilder", "viewResidual"]) {
       document.getElementById(id).classList.remove("active");
     }
     if (mode === "all") document.getElementById("viewAll").classList.add("active");
@@ -1959,8 +2570,64 @@
     if (mode === "geCut") document.getElementById("viewGECut").classList.add("active");
     if (mode === "ge3d") document.getElementById("viewGE3D").classList.add("active");
     if (mode === "families") document.getElementById("viewFamilies").classList.add("active");
+    if (mode === "cycleBuilder") document.getElementById("viewCycleBuilder").classList.add("active");
     if (mode === "residual") document.getElementById("viewResidual").classList.add("active");
     draw();
+  }
+
+  function hitAtEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (state.mode === "cycleBuilder") {
+      for (let i = state.hitRegions.length - 1; i >= 0; i--) {
+        const h = state.hitRegions[i];
+        if (!h.key?.startsWith("cycleOption|")) continue;
+        const dx = x - h.x;
+        const dy = y - h.y;
+        if (dx * dx + dy * dy <= h.r * h.r) return h;
+      }
+    }
+    for (let i = state.hitRegions.length - 1; i >= 0; i--) {
+      const h = state.hitRegions[i];
+      const dx = x - h.x;
+      const dy = y - h.y;
+      if (dx * dx + dy * dy <= h.r * h.r) return h;
+    }
+    return null;
+  }
+
+  function handleCycleBuilderAction(action) {
+    if (!action) return false;
+    if (action.type === "cycleTarget") {
+      state.cycleTargetId = action.id;
+      state.cyclePathIds = [action.id];
+      state.cycleLoops = [];
+      state.hoverKey = null;
+      state.hoverSample = null;
+      draw();
+      return true;
+    }
+    if (action.type === "cycleOption") {
+      const option = action.option;
+      const targetId = state.cycleTargetId || state.cyclePathIds[0];
+      const nextId = option.next.d.id;
+      if (!targetId) return false;
+      if (option.loopIds?.length >= 4) {
+        state.cycleLoops.push(option.loopIds.slice());
+        state.cyclePathIds = [targetId];
+      } else if (nextId === targetId && state.cyclePathIds.length >= 4) {
+        state.cycleLoops.push(state.cyclePathIds.slice());
+        state.cyclePathIds = [targetId];
+      } else if (!state.cyclePathIds.includes(nextId)) {
+        state.cyclePathIds.push(nextId);
+      }
+      state.hoverKey = null;
+      state.hoverSample = null;
+      draw();
+      return true;
+    }
+    return false;
   }
 
   function wire() {
@@ -1972,6 +2639,7 @@
     document.getElementById("viewGECut").addEventListener("click", () => setMode("geCut"));
     document.getElementById("viewGE3D").addEventListener("click", () => setMode("ge3d"));
     document.getElementById("viewFamilies").addEventListener("click", () => setMode("families"));
+    document.getElementById("viewCycleBuilder").addEventListener("click", () => setMode("cycleBuilder"));
     document.getElementById("viewResidual").addEventListener("click", () => setMode("residual"));
     controls.auto.addEventListener("click", () => {
       state.auto = !state.auto;
@@ -1996,6 +2664,12 @@
       state.familyPatterns = !state.familyPatterns;
       controls.patternToggle.classList.toggle("active", state.familyPatterns);
       if (state.familyPatterns && state.mode !== "families") setMode("families");
+      else draw();
+    });
+    controls.cycleToggle.addEventListener("click", () => {
+      state.familyCycles = !state.familyCycles;
+      controls.cycleToggle.classList.toggle("active", state.familyCycles);
+      if (state.familyCycles && state.mode !== "families") setMode("families");
       else draw();
     });
     controls.defectToggle.addEventListener("click", () => {
@@ -2059,6 +2733,13 @@
       draw();
     });
     canvas.addEventListener("pointerdown", e => {
+      if (state.mode === "cycleBuilder" && e.button === 0) {
+        const hit = hitAtEvent(e);
+        if (hit?.action && handleCycleBuilderAction(hit.action)) {
+          e.preventDefault();
+          return;
+        }
+      }
       canvas.setPointerCapture(e.pointerId);
       state.drag = {
         x: e.clientX,
