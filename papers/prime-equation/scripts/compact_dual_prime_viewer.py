@@ -582,8 +582,8 @@ HTML = r"""<!doctype html>
     <p><b>Families:</b> denominator classes are plotted by <code>D=b-a</code> and <code>S=a+b</code>, with height <code>N(q)</code> or <code>log N(q)</code>. Odd <code>D</code> families are prime-bearing; even <code>D</code> families are structurally composite except the ramified norm-2 case.</p>
     <p><b>N axis:</b> puts the family view on the norm axis, so <code>D</code> and <code>S</code> form the screen-plane grid. Drag to rotate; shift-drag to translate.</p>
     <p><b>Inert handles:</b> when enabled, nodes whose denominator has an inert rational-prime divisor <code>p=3 mod 4</code> are highlighted.</p>
-    <p><b>Motifs:</b> highlights local atom patterns in the family field. The detector uses step <code>2</code> in <code>D,S</code>, because the atom lattice has fixed parity, and it also tracks the odd-split hierarchy <code>rho=1,3,5,7,9</code>.</p>
-    <p><b>Defects:</b> classifies composite corners by the nearest odd-split motif radius and by the least obstruction: ramified <code>2</code>, split <code>p=1 mod 4</code>, or inert <code>p=3 mod 4</code>.</p>
+    <p><b>Motifs:</b> highlights local atom patterns in the family field. The detector uses step <code>2</code> in <code>D,S</code>, because the atom lattice has fixed parity, tracks odd splits through <code>rho=11</code>, and applies the finite compact-dual cell check.</p>
+    <p><b>Defects:</b> classifies composite corners by the nearest motif or compact-dual cell radius and by the least obstruction: ramified <code>2</code>, split <code>p=1 mod 4</code>, or inert <code>p=3 mod 4</code>.</p>
     <p><b>Walls:</b> links failed corners in the same classifier candidate when their norms have a nontrivial <code>gcd</code>. This proposes a factor without trial-dividing the selected corner.</p>
     <p><b>Upper right:</b> denominator projection and factorization edges. Atoms are the nodes without nontrivial factorization chords.</p>
     <p><b>Lower right:</b> fixed-locus residual <code>N(pi)^(1-2 sigma)</code>. At <code>sigma=1/2</code>, every prime residual is balanced at 1.</p>
@@ -620,7 +620,7 @@ HTML = r"""<!doctype html>
     hoverSample: null,
     hoverKey: null,
     hitRegions: [],
-    familyMotifCounts: {squares: 0, runs3: 0, runs4: 0, splitPairs: 0, uncoveredAtoms: 0},
+    familyMotifCounts: {squares: 0, runs3: 0, runs4: 0, splitPairs: 0, cellCoveredAtoms: 0, uncoveredAtoms: 0},
     familyDefectCounts: {candidates: 0, failedCorners: 0, classifiedCorners: 0, pairCandidates: 0, split: 0, inert: 0, ramified: 0, walls: 0, walledCorners: 0},
     familyWallFactors: new Map(),
     familyClassifiers: new Map(),
@@ -1294,7 +1294,8 @@ HTML = r"""<!doctype html>
     return D + "," + S;
   }
 
-  const ODD_SPLIT_RADII = [1, 3, 5, 7, 9];
+  const ODD_SPLIT_RADII = [1, 3, 5, 7, 9, 11];
+  const COMPACT_CELL_RADIUS = 11;
   const FAMILY_DIRECTIONS = [
     {name: "h", dx: 1, dy: 0},
     {name: "v", dx: 0, dy: 1},
@@ -1318,7 +1319,7 @@ HTML = r"""<!doctype html>
   function classifierLabel(info) {
     if (!info) return "none";
     const kinds = Array.from(info.kinds || []).slice(0, 3).join(", ");
-    return "rho=" + info.radius + (kinds ? " (" + kinds + ")" : "");
+    return "R=" + info.radius + (kinds ? " (" + kinds + ")" : "");
   }
 
   function detectFamilyMotifs(pts) {
@@ -1348,12 +1349,21 @@ HTML = r"""<!doctype html>
         at(D, S + step),
         at(D + step, S + step)
       ];
-      if (square.every(Boolean)) squares.push(square);
+      if (square.every(Boolean)) {
+        squares.push(square);
+        for (const corner of square) markRadius(corner, 1, "square");
+      }
       for (const dir of FAMILY_DIRECTIONS) {
         const h3 = [item, at(D + step * dir.dx, S + step * dir.dy), at(D + 2 * step * dir.dx, S + 2 * step * dir.dy)];
-        if (h3.every(Boolean)) runs3.push(h3);
+        if (h3.every(Boolean)) {
+          runs3.push(h3);
+          for (const corner of h3) markRadius(corner, 1, dir.name + "3");
+        }
         const h4 = [item, at(D + step * dir.dx, S + step * dir.dy), at(D + 2 * step * dir.dx, S + 2 * step * dir.dy), at(D + 3 * step * dir.dx, S + 3 * step * dir.dy)];
-        if (h4.every(Boolean)) runs4.push(h4);
+        if (h4.every(Boolean)) {
+          runs4.push(h4);
+          for (const corner of h4) markRadius(corner, 1, dir.name + "4");
+        }
       }
       for (const radius of ODD_SPLIT_RADII) {
         for (const vec of oddSplitVectors(radius)) {
@@ -1366,8 +1376,25 @@ HTML = r"""<!doctype html>
         }
       }
     }
+    for (const item of atoms) {
+      let found = false;
+      for (let radius = 1; radius <= COMPACT_CELL_RADIUS && !found; radius++) {
+        for (let u = -radius; u <= radius && !found; u++) {
+          for (let v = -radius; v <= radius; v++) {
+            if (u === 0 && v === 0) continue;
+            if (Math.max(Math.abs(u), Math.abs(v)) !== radius) continue;
+            const other = byField.get(familyKey(item.D + 2 * u, item.S + 2 * v));
+            if (!other) continue;
+            markRadius(item, radius, "cell");
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+    const cellCoveredAtoms = atoms.filter(item => nearestRadius.has(item.d.id)).length;
     const uncoveredAtoms = atoms.filter(item => !nearestRadius.has(item.d.id)).length;
-    return {squares, runs3, runs4, splitPairs, nearestRadius, uncoveredAtoms};
+    return {squares, runs3, runs4, splitPairs, nearestRadius, cellCoveredAtoms, uncoveredAtoms};
   }
 
   function drawFamilyMotifs(rect, motifs) {
@@ -1456,6 +1483,7 @@ HTML = r"""<!doctype html>
 
   function collectFamilyDefects(pts) {
     const byField = new Map(pts.map(item => [familyKey(item.D, item.S), item]));
+    const atomsByField = new Map(pts.filter(item => item.d.prime).map(item => [familyKey(item.D, item.S), item]));
     const classifierItems = pts.filter(item => isPrimeBearingFamilyCoord(item.D, item.S));
     const maxAbs = Math.max(1, ...pts.map(item => Math.max(Math.abs(item.D), Math.abs(item.S))));
     const minS = Math.min(...pts.map(item => item.S));
@@ -1511,6 +1539,20 @@ HTML = r"""<!doctype html>
       }
     }
     for (const item of classifierItems) {
+      const D = item.D;
+      const S = item.S;
+      addCandidate("sq2", [[D, S], [D + 2, S], [D, S + 2], [D + 2, S + 2]], {radius: 1, draw: false});
+      for (const dir of FAMILY_DIRECTIONS) {
+        for (const length of [3, 4]) {
+          const coords = [];
+          for (let i = 0; i < length; i++) {
+            coords.push([D + 2 * i * dir.dx, S + 2 * i * dir.dy]);
+          }
+          addCandidate(dir.name + length, coords, {radius: 1, draw: false});
+        }
+      }
+    }
+    for (const item of classifierItems) {
       for (const radius of ODD_SPLIT_RADII) {
         for (const vec of oddSplitVectors(radius)) {
           const D = item.D + vec.dx;
@@ -1520,6 +1562,30 @@ HTML = r"""<!doctype html>
             radius,
             draw: false
           });
+        }
+      }
+    }
+    for (const item of classifierItems) {
+      if (item.d.prime) continue;
+      let found = false;
+      for (let radius = 1; radius <= COMPACT_CELL_RADIUS && !found; radius++) {
+        for (let u = -radius; u <= radius && !found; u++) {
+          for (let v = -radius; v <= radius; v++) {
+            if (u === 0 && v === 0) continue;
+            if (Math.max(Math.abs(u), Math.abs(v)) !== radius) continue;
+            const other = atomsByField.get(familyKey(item.D + 2 * u, item.S + 2 * v));
+            if (!other) continue;
+            failures.set(item.d.id, item);
+            addClassification(item, {
+              kind: "cell",
+              radius,
+              corners: [item, other],
+              failed: [item],
+              draw: false
+            });
+            found = true;
+            break;
+          }
         }
       }
     }
@@ -1593,8 +1659,13 @@ HTML = r"""<!doctype html>
   }
 
   function drawFamilyWalls(rect, defects) {
+    const maxDrawnWalls = 3200;
+    const stride = Math.max(1, Math.ceil(defects.walls.length / maxDrawnWalls));
+    const drawnWalls = stride === 1
+      ? defects.walls
+      : defects.walls.filter((_, index) => index % stride === 0);
     const labelWalls = defects.walls.length <= 260 && state.zoom > 0.65;
-    for (const wall of defects.walls) {
+    for (const wall of drawnWalls) {
       const a = project3(wall.a.p, rect);
       const b = project3(wall.b.p, rect);
       const mx = (a.x + b.x) / 2;
@@ -1602,7 +1673,7 @@ HTML = r"""<!doctype html>
       ctx.save();
       ctx.strokeStyle = wall.obstruction.color;
       ctx.globalAlpha = 0.58;
-      ctx.lineWidth = Math.max(1.2, 2.2 * densityScale(defects.walls.length));
+      ctx.lineWidth = Math.max(1.0, 2.2 * densityScale(drawnWalls.length));
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
@@ -1795,11 +1866,15 @@ HTML = r"""<!doctype html>
     state.familyMotifCounts = {
       squares: motifs.squares.length,
       runs3: motifs.runs3.length,
-      runs4: motifs.runs4.length
+      runs4: motifs.runs4.length,
+      splitPairs: motifs.splitPairs.length,
+      cellCoveredAtoms: motifs.cellCoveredAtoms,
+      uncoveredAtoms: motifs.uncoveredAtoms
     };
     const defects = collectFamilyDefects(pts);
     state.familyDefectCounts = defects.counts;
     state.familyWallFactors = defects.proposals;
+    state.familyClassifiers = defects.classifiers;
 
     state.hitRegions = [];
     ctx.save();
@@ -1813,19 +1888,29 @@ HTML = r"""<!doctype html>
         rect.x + 12,
         rect.y + 85
       );
+      ctx.fillText(
+        "odd-split pairs: " + motifs.splitPairs.length + ", cell-covered atoms: " + motifs.cellCoveredAtoms + ", uncovered atoms: " + motifs.uncoveredAtoms,
+        rect.x + 12,
+        rect.y + 100
+      );
     }
     if (state.familyDefects) {
       ctx.fillText(
-        "defects: " + defects.counts.candidates + " failed candidates, " + defects.counts.failedCorners + " failed corners",
+        "defects: " + defects.counts.classifiedCorners + " classified corners, " + defects.counts.failedCorners + " failed corners",
         rect.x + 12,
-        rect.y + (state.familyPatterns ? 100 : 85)
+        rect.y + (state.familyPatterns ? 115 : 85)
+      );
+      ctx.fillText(
+        "classifier pairs: " + defects.counts.pairCandidates + " of " + defects.counts.candidates + " candidates",
+        rect.x + 12,
+        rect.y + (state.familyPatterns ? 130 : 100)
       );
     }
     if (state.familyWalls) {
       ctx.fillText(
         "walls: " + defects.counts.walls + " shared gcd links touching " + defects.counts.walledCorners + " failed corners",
         rect.x + 12,
-        rect.y + (state.familyPatterns && state.familyDefects ? 115 : (state.familyPatterns || state.familyDefects ? 100 : 85))
+        rect.y + (state.familyPatterns && state.familyDefects ? 145 : (state.familyPatterns || state.familyDefects ? 115 : 85))
       );
     }
     ctx.restore();
@@ -2044,9 +2129,10 @@ HTML = r"""<!doctype html>
       state.hoverKey = null;
     }
     if (state.mode !== "families") {
-      state.familyMotifCounts = {squares: 0, runs3: 0, runs4: 0};
-      state.familyDefectCounts = {candidates: 0, failedCorners: 0, split: 0, inert: 0, ramified: 0, walls: 0, walledCorners: 0};
+      state.familyMotifCounts = {squares: 0, runs3: 0, runs4: 0, splitPairs: 0, cellCoveredAtoms: 0, uncoveredAtoms: 0};
+      state.familyDefectCounts = {candidates: 0, failedCorners: 0, classifiedCorners: 0, pairCandidates: 0, split: 0, inert: 0, ramified: 0, walls: 0, walledCorners: 0};
       state.familyWallFactors = new Map();
+      state.familyClassifiers = new Map();
     }
     if (state.mode === "slice") {
       drawInvariantSlice(rects.fibers, items);
@@ -2084,8 +2170,12 @@ HTML = r"""<!doctype html>
       metric("family squares", state.familyMotifCounts.squares),
       metric("family 3-runs", state.familyMotifCounts.runs3),
       metric("family 4-runs", state.familyMotifCounts.runs4),
+      metric("odd-split pairs", state.familyMotifCounts.splitPairs),
+      metric("cell-covered atoms", state.familyMotifCounts.cellCoveredAtoms),
+      metric("uncovered atoms", state.familyMotifCounts.uncoveredAtoms),
       metric("defect candidates", state.familyDefectCounts.candidates),
       metric("defect corners", state.familyDefectCounts.failedCorners),
+      metric("classified defects", state.familyDefectCounts.classifiedCorners),
       metric("split defects", state.familyDefectCounts.split),
       metric("inert defects", state.familyDefectCounts.inert),
       metric("ramified defects", state.familyDefectCounts.ramified),
@@ -2103,6 +2193,7 @@ HTML = r"""<!doctype html>
       ? chosen.nontrivialFactors.map(pair => `<span class="pill">${pair[0]} * ${pair[1]}</span>`).join("")
       : `<span class="pill">unit-trivial only</span>`;
     const wallFactors = state.familyWallFactors.get(chosen.id);
+    const classifier = state.familyClassifiers.get(chosen.id);
     const wallFactorPills = wallFactors?.length
       ? wallFactors.map(g => `<span class="pill">gcd wall ${g}</span>`).join("")
       : "";
@@ -2112,6 +2203,7 @@ HTML = r"""<!doctype html>
       ${metric("N(q)", chosen.norm)}
       ${metric("tau([q])", chosen.tau)}
       ${metric("inert divisor", chosen.inertDivisor || "none")}
+      ${classifier ? metric("defect classifier", classifierLabel(classifier)) : ""}
       ${wallFactors?.length ? metric("motif wall gcd", wallFactors.join(", ")) : ""}
       ${state.hoverSample ? metric(state.hoverSample.family ? "D=b-a" : "Gaussian coord", formatCoord(state.hoverSample.raw.x)) : ""}
       ${state.hoverSample ? metric(state.hoverSample.family ? "S=a+b" : "Euler/gap coord", formatCoord(state.hoverSample.raw.y)) : ""}
