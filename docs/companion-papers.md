@@ -97,3 +97,14 @@ and cosmology extension workspaces, see [reference-set.md](reference-set.md).
     configuration-radial, phase-radial, and mixed third-order response blocks.
   - Claim table: [claims.md](../papers/extended-general-relativity/claims.md).
   - Lean map: [lean.md](../papers/extended-general-relativity/lean.md).
+- `../papers/homochirality-closure-arrow/pdf/main.pdf`
+  - Forced, universal molecular homochirality. The parity-even closure
+    structures (color mass gap `(3/4) C2`, closure Hessian `3/4`) are
+    orientation-blind and cannot prefer a hand; the chiral center carries a
+    parity-odd substituent invariant `Omega` (energy-weighted oriented volume);
+    the only admissible odd coupling is to the closure arrow, whose sign is
+    fixed by entropy monotonicity, giving a forced split `(3/2)Omega` and a
+    universal selected enantiomer. Unification: time, the 3 spatial dimensions,
+    the mass gap, and chirality are four readings of the one stabilizer split
+    `u(2)=u(1)+su(2)` of the CP2 -> spacetime projection, which is why the
+    arrow couples to chirality (siblings in one split).

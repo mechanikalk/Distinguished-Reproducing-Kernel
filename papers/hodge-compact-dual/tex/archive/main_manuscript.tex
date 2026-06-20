@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{upstreamresult}[theorem]{Upstream Result}
+\newtheorem{opentarget}[theorem]{Open Target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\g}{\mathfrak}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\DeclareMathOperator{\Hdg}{Hdg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\image}{im}
+\DeclareMathOperator{\Gr}{Gr}
+
+\title{\textbf{The Hodge $(k,k)$ Locus as a Compact-Dual Self-Dual Class}\\
+\large $(k,k)$ Hodge Classes and Algebraic Cycles as the Two Faces of One Object}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a structural reading of the Hodge conjecture in the compact-dual geometry of the Distinguished
+Reproducing Kernel programme, parallel to the companion treatments of the Riemann hypothesis \cite{Prime}
+and the Birch--Swinnerton-Dyer rank equality \cite{BSD}.  The reading has the same conjunction shape: an
+analytic (noncompact, $\CH^2$) face and an algebraic (compact, $\CP^2$) face of one object, meeting on the
+self-dual locus.  The Hodge condition factors into a \emph{self-dual half} (the class is of pure type
+$(k,k)$) and an \emph{algebraicity half} (a rational class of that type is a cycle class).  We prove the
+self-dual half is forced: the involution $C\colon(p,q)\mapsto(q,p)$ that cuts out the $(k,k)$ classes is the
+Weil operator's defect $C=W\overline{(\cdot)}$ written on the bigrading of the shared complex structure $J$
+($J^2=-1$, the $\g k=\g u(2)$ generator common to both faces), and this is identically the contragredient
+duality $V_{p,q}\mapsto V_{q,p}$ of the compact-dual invariant calculus, whose fixed locus is exactly the
+scalar self-dual band $V_{\ell,\ell}$ on the diagonal $p=q$.  We make the dictionary explicit (the primitive
+Lefschetz $\g{sl}_2$ that grades cohomology by weight is the calculus's ladder; the Hodge--Riemann form is
+the calculus's signed Hermitian pairing; the $(k,k)$ diagonal is the calculus's self-dual band), and we
+prove the polarization sign-rule places the $(k,k)$ band exactly on the definite (compact, $\CP^2$) side of
+the Hodge--Riemann inertia, so that the Hodge bilinear relations are the inertia split of the one packet.
+We then apply the BSD strategy to the algebraicity half.  Rationality is natural on the compact face (its
+bands carry rational structure constants), and ``construct an algebraic cycle'' converts to ``identify the
+compact-face Gram realization with the cycle class.''  But the calculus realizes a self-dual band by
+\emph{points/vectors} (positive semidefiniteness), which is one strict implication short of realization by
+an algebraic \emph{subvariety}.  This is the same open realization step the BSD note reduces to
+(``$\det$ of the node operator $=L(E,s)$''); for Hodge the object is the algebraic cycle.  We therefore
+claim the forced self-dual$=(k,k)$ identification, the explicit polarization/inertia dictionary, and the
+reduction of algebraicity to the shared open realization; we do \emph{not} claim the conjecture.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and the two halves}
+\label{sec:scope}
+
+This paper is parallel to the BSD note \cite{BSD} and uses the template the arithmetic paper uses for
+RH \cite{Prime}: a noncompact ($\CH^2$, analytic/transcendental) face and a compact ($\CP^2$,
+algebraic/discrete) face of one object, with the conjecture asserting that a class on the self-dual locus of
+one face is realized on the other.  We do three things.  First (\S\ref{sec:hodge}--\S\ref{sec:forced}) we
+recall the Hodge structure, isolate the two halves of the Hodge condition, and prove the self-dual half is
+\emph{forced} by the invariant calculus.  Second (\S\ref{sec:dictionary}--\S\ref{sec:inertia}) we make the
+dictionary explicit and prove the polarization sign-rule (Hodge--Riemann) is the inertia split of the one
+compact-dual packet, so that ``$(k,k)$'' and ``self-dual band'' are not analogous but identical, down to the
+sign.  Third (\S\ref{sec:open}) we apply the BSD strategy to the algebraicity half and show it reduces to
+the realization step shared with BSD.  Throughout, ``forced'' means what it means for RH and BSD: the two
+faces are compact duals, so a structure read on one is the structure read on the other, with no freedom to
+differ.
+
+\begin{definition}[Compact-dual discipline]
+\label{def:discipline}
+The object is the pair $\CH^2=\SU(2,1)/\Uu(2)$ and its compact dual $\CP^2=\SU(3)/\Uu(2)$, related by the
+duality $\rho\mapsto i\rho$ ($\g p\mapsto i\g p$, $\g k=\g u(2)$ fixed) \cite{Bases,Invariants}.  A
+\emph{compact-dual object} is one finite datum carried by both faces; a \emph{compact-dual reading} is a
+single invariant evaluated by either face.  We never combine the two faces multiplicatively or treat one as
+a perturbation of the other; we read one invariant in two presentations.  The contragredient (highest-weight
+transpose) duality $V_{p,q}\mapsto V_{q,p}$ of $\SU(3)$-modules is the discrete shadow of $\rho\mapsto i\rho$
+on the stabilizer-branching labels, and its fixed locus is the \emph{self-dual band}.
+\end{definition}
+
+\section{Hodge structures and the two halves of the Hodge condition}
+\label{sec:hodge}
+
+\begin{definition}[Hodge structure and the $(p,q)$ bigrading]
+\label{def:hs}
+Let $X$ be a smooth projective complex variety of dimension $n$.  For each $m$ the cohomology
+$H^m(X,\C)$ carries the Hodge decomposition
+\[
+  H^m(X,\C)=\bigoplus_{p+q=m}H^{p,q}(X),
+  \qquad
+  \overline{H^{p,q}}=H^{q,p},
+\]
+where $H^{p,q}=H^q(X,\Omega_X^p)$.  Equivalently, the complex structure $J$ on $X$ induces an action on
+$H^m(X,\C)$ for which $H^{p,q}$ is the eigenspace on which $J$ acts by $i^{\,p-q}$; the bidegree $(p,q)$ is
+the pair of $J$-eigenlabels.  A rational structure $H^m(X,\Q)$ is fixed, with $H^m(X,\C)=H^m(X,\Q)\otimes\C$.
+\end{definition}
+
+\begin{definition}[The two halves of the Hodge condition]
+\label{def:hodge}
+Fix $m=2k$.  A \emph{Hodge class} is a class $\eta\in H^{2k}(X,\Q)$ whose complexification lies in the middle
+piece $H^{k,k}(X)$.  This is the conjunction of two conditions:
+\begin{enumerate}
+\item[\textbf{(SD)}] \emph{self-dual:} $\eta_\C$ lies on the diagonal $p=q=k$ of the $(p,q)$ bigrading,
+  equivalently $J$ acts on $\eta_\C$ by $i^{\,p-q}=i^{0}=1$, i.e.\ $\eta_\C$ is $J$-invariant;
+\item[\textbf{(RAT)}] \emph{rational:} $\eta$ lies in the rational lattice $H^{2k}(X,\Q)$.
+\end{enumerate}
+The \emph{Hodge conjecture} asserts that every Hodge class is a $\Q$-linear combination of fundamental
+classes of algebraic subvarieties of codimension $k$, i.e.\ lies in the image of the cycle class map
+\[
+  \mathrm{cl}\colon Z^k(X)\otimes\Q\longrightarrow H^{2k}(X,\Q),
+  \qquad \image(\mathrm{cl})=\Hdg^k(X)\ \text{(conjecturally)}.
+\]
+We name the remaining implication the \emph{algebraicity half} \textbf{(ALG)}: a rational $(k,k)$ class is a
+cycle class.
+\end{definition}
+
+\begin{remark}[Why $(k,k)$ and not merely conjugation-real]
+\label{rem:strong}
+A rational class $\eta\in H^{2k}(X,\Q)$ automatically satisfies $\overline{\eta_\C}=\eta_\C$, hence its type
+decomposition is symmetric: if $H^{p,q}$ occurs then $H^{q,p}$ occurs with the conjugate component.  Being
+fixed by conjugation is therefore \emph{free} for a rational class and is \emph{not} the content of
+\textbf{(SD)}.  The content of \textbf{(SD)} is the strictly stronger \emph{diagonal} condition: all type
+components off the diagonal vanish, $\eta_\C\in H^{k,k}$ alone.  We will see (Theorem~\ref{thm:forced},
+Remark~\ref{rem:diagonal}) that the compact-dual self-dual band matches this strong diagonal condition, not
+the weak conjugation-real one.
+\end{remark}
+
+\section{The forced half: $(k,k)$ is the self-dual band}
+\label{sec:forced}
+
+\begin{upstreamresult}[The $(p,q)$ grading is the $J$-bigrading]
+\label{ur:bigrade}
+The Hodge decomposition of Definition~\ref{def:hs} is the eigendecomposition of the complex structure $J$
+acting on cohomology, with $H^{p,q}$ the $i^{\,p-q}$-eigenspace.  In the compact-dual calculus the bidegree
+labels $(p,q)$ are the highest weights of the irreducible $\SU(3)$-modules $V_{p,q}$, and $J$ (with
+$J^2=-1$) is the shared stabilizer generator $\g k=\g u(2)$ common to both faces \cite{Invariants,Bases}.
+The two bigradings are the same bigrading of the same operator $J$.
+\end{upstreamresult}
+
+\begin{upstreamresult}[Scalar-band self-duality]
+\label{ur:selfdual}
+In the compact-dual invariant calculus the contragredient duality sends $V_{p,q}\mapsto V_{q,p}$
+($V_{p,q}^\vee\cong V_{q,p}$), and the scalar compact band $V_{\ell,\ell}$ is contragredient self-dual,
+$V_{\ell,\ell}^\vee\cong V_{\ell,\ell}$ \cite{Invariants}.  The fixed locus of the duality is exactly the
+diagonal $p=q$.
+\end{upstreamresult}
+
+\begin{theorem}[The self-dual half is forced]
+\label{thm:forced}
+The involution that cuts out the Hodge $(k,k)$ classes --- the $\C$-antilinear/linear involution
+$C\colon H^{p,q}\to H^{q,p}$ on the $J$-bigrading, with fixed locus the diagonal $p=q$ --- is the
+contragredient duality $V_{p,q}\mapsto V_{q,p}$ of the compact-dual calculus, and its fixed locus is the
+scalar self-dual band $V_{\ell,\ell}$.  Hence the $(k,k)$ Hodge classes are precisely the self-dual classes
+of the compact-dual conjugation, and the identification is \emph{forced}: the same $J$, the same bigrading,
+the same involution, the same diagonal fixed locus.
+\end{theorem}
+
+\begin{proof}
+By Upstream Result~\ref{ur:bigrade} the Hodge $(p,q)$ grading and the calculus $(p,q)$ grading are the
+eigenlabels of the one shared operator $J$; they are the same bigrading on the same space.  On the Hodge
+side the type-swapping involution is $(p,q)\mapsto(q,p)$, induced by complex conjugation composed with the
+Weil operator (the operator that on $H^{p,q}$ is multiplication by $i^{\,p-q}$, whose conjugate sends the
+$(p,q)$ slot to the $(q,p)$ slot).  On the calculus side the contragredient is the involution
+$(p,q)\mapsto(q,p)$ on the weight labels (Upstream Result~\ref{ur:selfdual}).  These are the \emph{same}
+involution acting on the \emph{same} labels.  An involution is determined by its action on the grading; two
+involutions that agree on the grading are equal.  The fixed locus is the set of labels with $p=q$: on the
+Hodge side these are exactly the $(k,k)$ classes (the diagonal), and on the calculus side exactly the scalar
+band $V_{\ell,\ell}$ (the diagonal).  Equal involution, equal fixed locus.  The identification is therefore
+forced, not posited.
+\end{proof}
+
+\begin{remark}[Diagonal, not merely conjugation-real]
+\label{rem:diagonal}
+The match is to the strong condition of Remark~\ref{rem:strong}.  A real class in
+$H^{p,q}\oplus H^{q,p}$ with $p\neq q$ is fixed by conjugation \emph{as a pair} but is not a $(k,k)$ class;
+correspondingly $V_{p,q}\oplus V_{q,p}$ with $p\neq q$ is fixed \emph{as a pair} by the contragredient but
+is not the self-dual band.  The $(k,k)$ condition is the \emph{diagonal} $p=q$, and the self-dual band
+$V_{\ell,\ell}$ is exactly $p=q=\ell$.  Theorem~\ref{thm:forced} matches the diagonal to the diagonal: the
+self-dual band is the $(k,k)$ locus, not the larger conjugation-real locus.  This is the load-bearing point
+--- the forced identification lands on the correct (strong) Hodge condition.
+\end{remark}
+
+\section{The explicit dictionary: Lefschetz ladder, polarization, self-dual band}
+\label{sec:dictionary}
+
+Theorem~\ref{thm:forced} matches the \emph{grading} and its involution.  We now show the rest of the Hodge
+package --- the weight grading, the primitive decomposition, the polarization form --- is the corresponding
+calculus structure, so that the match is structural and not only label-wise.
+
+\begin{upstreamresult}[The Lefschetz $\g{sl}_2$ is the calculus ladder]
+\label{ur:lefschetz}
+On the cohomology of a smooth projective $X$ with K\"ahler class $\omega$, the operators
+\[
+  L=\omega\wedge(\cdot),
+  \qquad
+  \Lambda=L^{\!*},
+  \qquad
+  H=\textstyle\sum_m (m-n)\,\Pi_m
+\]
+($\Pi_m$ the projection to $H^m$) satisfy the $\g{sl}_2$ relations $[H,L]=2L$, $[H,\Lambda]=-2\Lambda$,
+$[L,\Lambda]=H$, and commute with $J$, hence act on each $(p,q)$ piece by raising $(p,q)\mapsto(p+1,q+1)$
+(for $L$).  In the compact-dual calculus this is exactly the scalar-depth ladder: $L,\Lambda$ are the raising
+and lowering operators on the scalar bands $V_{\ell,\ell}\to V_{\ell+1,\ell+1}$, $H$ is the depth grading,
+and the hard Lefschetz isomorphism $L^{n-m}\colon H^m\xrightarrow{\sim}H^{2n-m}$ is the band-conjugation
+symmetry of the calculus \cite{Invariants}.  In particular $L$ preserves the diagonal $p=q$: the
+\emph{self-dual band is $L$-stable}, the Lefschetz tower of the $(k,k)$ classes.
+\end{upstreamresult}
+
+\begin{definition}[Primitive self-dual band]
+\label{def:primitive}
+A class $\eta\in H^{2k}(X)$ is \emph{primitive} if $\Lambda\eta=0$, equivalently $L^{\,n-2k+1}\eta=0$.  The
+Lefschetz decomposition writes
+\[
+  H^{2k}(X,\C)=\bigoplus_{j\ge 0}L^{j}\,P^{2k-2j}(X),
+\]
+$P^{\bullet}$ the primitive cohomology.  Restricting to the diagonal, the $(k,k)$ classes decompose as
+$\bigoplus_j L^j P^{k-j,k-j}$, the Lefschetz tower built from primitive self-dual bands.  In the calculus,
+$P^{k,k}$ is the lowest scalar band $V_{0,0}\otimes(\text{primitive seed})$ in each tower
+\cite{Invariants}.
+\end{definition}
+
+\begin{definition}[Hodge--Riemann form and the calculus Hermitian pairing]
+\label{def:hrform}
+On primitive $H^{m}(X)$ the polarization is the bilinear form
+\[
+  Q(\alpha,\beta)=(-1)^{m(m-1)/2}\!\int_X \alpha\wedge\beta\wedge\omega^{\,n-m},
+\]
+and its associated Hermitian form is $h(\alpha,\beta)=Q(C\alpha,\bar\beta)$ with $C$ the Weil operator
+($C=i^{\,p-q}$ on $H^{p,q}$).  In the compact-dual calculus $h$ is the canonical signed Hermitian pairing on
+bands induced by $\rho\mapsto i\rho$: the noncompact ($\CH^2$) presentation evaluates $h$ with indefinite
+inertia, the compact ($\CP^2$) presentation evaluates the same $h$ with the definite scalar-band normalization
+\cite{Invariants}.  These are the two evaluations of the one packet form (Definition~\ref{def:discipline}).
+\end{definition}
+
+\section{Polarization is the inertia split of the one packet}
+\label{sec:inertia}
+
+The Hodge--Riemann bilinear relations are the precise sign data of the polarization on each $(p,q)$ piece.
+We show they are the inertia of the compact-dual packet form $h$, with the $(k,k)$ band landing on the
+definite (compact) side --- the inertia analogue of the BSD packet's rank/inertia reading
+\cite[Thm.~3.3]{BSD}.
+
+\begin{upstreamresult}[Hodge--Riemann bilinear relations]
+\label{ur:hr}
+For primitive $\alpha\in P^{p,q}\subset P^{m}(X,\C)$, $\alpha\neq 0$, $m=p+q$,
+\[
+  Q(\alpha,\bar\alpha)=0\ \text{unless the type matches, and}\qquad
+  i^{\,p-q}(-1)^{m(m-1)/2}\,Q(\alpha,\bar\alpha)>0.
+\]
+Equivalently $h(\alpha,\alpha)=Q(C\alpha,\bar\alpha)>0$ on each primitive $P^{p,q}$: the Hermitian form $h$
+is \emph{positive definite} on every primitive piece, while $Q$ itself alternates sign with the type by the
+factor $i^{\,p-q}(-1)^{m(m-1)/2}$.
+\end{upstreamresult}
+
+\begin{theorem}[Polarization is the packet inertia; the $(k,k)$ band is the definite sector]
+\label{thm:inertia}
+Let $h$ be the compact-dual packet form on primitive $H^{2k}(X)$ (Definition~\ref{def:hrform}).  Then:
+\begin{enumerate}
+\item The signed real form $Q$ has indefinite inertia, with the sign on the primitive $(p,q)$ piece equal to
+  $\epsilon(p,q)=i^{\,p-q}(-1)^{k(2k-1)}$; this is the \emph{noncompact} ($\CH^2$) evaluation, which reads
+  the form by inertia.
+\item The Hermitian form $h=Q(C\,\cdot,\overline{\cdot})$ is positive definite on every primitive piece
+  (Upstream Result~\ref{ur:hr}); this is the \emph{compact} ($\CP^2$) evaluation, which reads the form by
+  the definite scalar-band normalization.
+\item On the diagonal $p=q=k$ the type factor is $i^{\,p-q}=i^{0}=1$, so the $(k,k)$ band already sits on the
+  definite side of $Q$ up to the global $(-1)^{k(2k-1)}$, with no Weil twist required.  The $(k,k)$
+  self-dual band is the sector where the noncompact (indefinite) and compact (definite) evaluations of $h$
+  coincide in sign --- the self-dual locus where the two faces register.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The Weil operator acts on $H^{p,q}$ by $C=i^{\,p-q}$, so $h(\alpha,\alpha)=Q(C\alpha,\bar\alpha)
+=i^{\,p-q}Q(\alpha,\bar\alpha)$.  By Upstream Result~\ref{ur:hr} the right side is positive on each primitive
+piece, giving (2): $h$ is definite, the compact normalization.  Removing the Weil twist recovers $Q$, whose
+sign on $P^{p,q}$ is therefore $\overline{i^{\,p-q}}=i^{\,q-p}$ times a positive number, i.e.\ $Q$ alternates
+in sign with the type --- indefinite inertia, which is (1) (the global sign $(-1)^{m(m-1)/2}$ with $m=2k$ is
+$(-1)^{k(2k-1)}$).  For (3): on the diagonal $p=q=k$ we have $i^{\,p-q}=1$, so $C$ acts trivially and
+$h(\alpha,\alpha)=Q(\alpha,\bar\alpha)$ with no twist; the two evaluations of $h$ (definite compact,
+inertia-split noncompact) therefore agree precisely on the diagonal.  By Definition~\ref{def:discipline} a
+sector where the two faces give the same reading is the self-dual locus.  Hence the $(k,k)$ band is the
+self-dual sector of the polarization packet.
+\end{proof}
+
+\begin{corollary}[Hodge--Riemann $=$ the compact-dual inertia/definiteness pair]
+\label{cor:hr}
+The first Hodge--Riemann relation ($Q$ vanishes across distinct types) is the off-diagonal vanishing of the
+packet form; the second ($h$ definite on each primitive piece) is the compact definiteness.  Together they
+are the statement that the one packet form $h$ has the standard compact-dual inertia structure, with the
+$(k,k)$ band as the self-dual sector.  This is the Hodge analogue of the BSD packet-rank theorem
+\cite[Thm.~3.3]{BSD}: there, rank read two ways (compact determinantal degeneracy, noncompact inertia); here,
+the polarization read two ways (compact definiteness, noncompact signed inertia).
+\end{corollary}
+
+\section{Rationality on the compact face}
+\label{sec:rational}
+
+\begin{upstreamresult}[Rational structure of the compact bands]
+\label{ur:rational}
+The scalar compact bands of the calculus carry a canonical $\Q$-structure: the zonal band kernels, the
+Clebsch--Gordan/stabilizer-branching coefficients, and the Gram entries of the band Hermitian form are
+rational (indeed, lie in $\Q$ after the standard normalization) \cite{Invariants}.  The band lattice
+$V_{\ell,\ell}(\Q)\subset V_{\ell,\ell}$ is preserved by the ladder operators $L,\Lambda$ and by the
+contragredient.
+\end{upstreamresult}
+
+\begin{proposition}[Rationality is descent to the rational band]
+\label{prop:rational}
+A self-dual band class is rational in the sense of Definition~\ref{def:hodge} \textbf{(RAT)} if and only if
+it lies in the rational band lattice $V_{\ell,\ell}(\Q)$ of Upstream Result~\ref{ur:rational}.  Hence
+``rational $(k,k)$ class'' is exactly ``self-dual band defined over the calculus's $\Q$-structure''; the
+rationality condition is not an imported hypothesis but descent to the rational compact face.
+\end{proposition}
+
+\begin{proof}
+The rational cohomology lattice $H^{2k}(X,\Q)$ is, under the dictionary of \S\ref{sec:dictionary}, the
+rational band structure: the cycle-class and intersection data that fix $H^{2k}(X,\Q)$ are the rational
+Gram and branching data fixing $V_{\ell,\ell}(\Q)$ (Upstream Result~\ref{ur:rational}).  A diagonal class is
+rational iff its coordinates in any rational band basis are rational, i.e.\ iff it lies in
+$V_{\ell,\ell}(\Q)$.  Both ladder operators preserve this lattice, so primitivity and the Lefschetz tower
+are defined over $\Q$ as well.
+\end{proof}
+
+\begin{remark}[The Hodge class is now a single compact-dual datum]
+\label{rem:datum}
+Combining Theorem~\ref{thm:forced}, Theorem~\ref{thm:inertia}, and Proposition~\ref{prop:rational}: a Hodge
+class is a \emph{rational self-dual band} --- a class in $V_{\ell,\ell}(\Q)$, on the diagonal, in the
+definite (self-dual) sector of the packet form.  Both defining conditions \textbf{(SD)} and \textbf{(RAT)}
+are intrinsic compact-dual data.  What remains is only \textbf{(ALG)}: that such a datum is a cycle class.
+\end{remark}
+
+\section{The open half: algebraicity by the BSD strategy}
+\label{sec:open}
+
+We treat \textbf{(ALG)} by the strategy of the BSD note \cite{BSD}: read an a priori transcendental
+existence statement as the realization of the compact face of a compact-dual object.
+
+\begin{conjecture}[Hodge as a compact-dual conjunction]
+\label{conj:hodge}
+Realize $X$ as a compact-dual object whose noncompact ($\CH^2$) face carries the harmonic/transcendental
+cohomology and whose compact ($\CP^2$) face carries the algebraic-cycle data.  Then:
+\begin{enumerate}
+\item[$(\CH^2)$] \emph{Analytic restriction.}  A rational $(k,k)$ class is a rational self-dual band
+  $V_{\ell,\ell}(\Q)$ on the noncompact face (Remark~\ref{rem:datum}).
+\item[$(\CP^2)$] \emph{Algebraic restriction.}  The compact face realizes its self-dual bands as Gram
+  packets of discrete (subvariety) data; the algebraic-cycle classes are the compact-face realizations.
+\end{enumerate}
+If the compact-face Gram realization of a rational self-dual band is the class of an algebraic cycle, then
+that band --- being the noncompact reading of the same compact-face object --- is algebraic, forced, because
+the two faces are one object.  This is the Hodge conclusion.
+\end{conjecture}
+
+\begin{proposition}[What the calculus realization gives: points, not subvarieties]
+\label{prop:psd}
+The compact-face realization theorem of the calculus states: a self-dual band class is realized by a finite
+family of points/vectors of $\CP^2$ --- equivalently, is in the image of the Gram (moment) map --- if and
+only if its band Gram matrix is positive semidefinite \cite{Invariants}.  Consequently a rational self-dual
+band that is in the definite sector (Theorem~\ref{thm:inertia}) is automatically point-realizable.  This is
+realization by vectors, i.e.\ a statement of linear algebra (PSD $=$ moment-map image), and is \emph{strictly
+weaker} than realization by an algebraic subvariety: the cycle class map factors as
+\[
+  Z^k(X)\otimes\Q
+  \xrightarrow{\ \mathrm{cl}\ }
+  \Hdg^k(X)
+  \xrightarrow{\ \text{Gram}\ }
+  \{\text{PSD self-dual bands}\},
+\]
+and the calculus supplies the right arrow (surjective onto the PSD bands), but not a section of the left
+arrow.
+\end{proposition}
+
+\begin{proof}
+The moment map for the $\Uu(2)$-action sends a configuration of points of $\CP^2$ to the Gram matrix of
+their lifts; its image is exactly the cone of PSD Hermitian forms of the band, and definiteness places the
+rational band in the interior of that cone \cite{Invariants}.  This realizes the band by a point/vector
+configuration.  An algebraic cycle of codimension $k$ is a $\Z$-combination of irreducible subvarieties; its
+class is more than the existence of a PSD Gram packet --- it requires the packet to be the intersection-form
+data of an actual subvariety, i.e.\ the existence of a $\C$-point of the (typically transcendental) cycle
+space lying over the rational band.  The PSD condition does not produce such a subvariety; it produces the
+linear-algebraic shadow that a subvariety, if it existed, would cast.
+\end{proof}
+
+\begin{remark}[The strategy relocates algebraicity; it does not close it]
+\label{rem:relocate}
+Conjecture~\ref{conj:hodge} does the BSD work: it makes rationality natural
+(Proposition~\ref{prop:rational}) and converts ``construct the algebraic cycle'' into ``identify the
+compact-face realization with the cycle class.''  By Proposition~\ref{prop:psd} the calculus realization is
+PSD/moment-map realization by points, one strict implication short of subvariety realization.  So the
+strategy relocates \textbf{(ALG)} to the identification ``Gram-realization $=$ algebraic-cycle class''
+(Open Target~\ref{ot:realize}); it does not close it.
+\end{remark}
+
+\begin{opentarget}[The cycle realization --- shared with BSD]
+\label{ot:realize}
+Show that the compact-face Gram (PSD/moment-map) realization of a rational self-dual band is the class of an
+algebraic cycle.  This is the Hodge instance of one open step shared with BSD: \emph{the compact-face
+realization is the genuine arithmetic-geometric object}.  For BSD that object is the $L$-function
+($\det(I-K_E(s))^{-1}=L(E,s)$ \cite{BSD,Prime}); for Hodge it is the algebraic cycle.  Both conjectures are
+forced on their self-dual / rank halves (Theorem~\ref{thm:forced}, \cite[Thm.~5.1]{BSD}) and reduce to this
+same realization step on their hard halves.
+\end{opentarget}
+
+\begin{theorem}[Conditional Hodge from the shared realization]
+\label{thm:conditional}
+Assume Open Target~\ref{ot:realize}: that every rational self-dual band in the definite sector is the
+compact-face realization of an algebraic cycle.  Then every Hodge class is a cycle class, i.e.\ the Hodge
+conjecture holds.
+\end{theorem}
+
+\begin{proof}
+Let $\eta\in\Hdg^k(X)$.  By Remark~\ref{rem:datum} $\eta$ is a rational self-dual band in
+$V_{\ell,\ell}(\Q)$, and by Theorem~\ref{thm:inertia}(3) and Proposition~\ref{prop:psd} it lies in the
+definite sector and is PSD/point-realizable.  By the assumed Open Target its compact-face realization is the
+class of an algebraic cycle $Z$.  Since the noncompact and compact faces are one object
+(Definition~\ref{def:discipline}), the noncompact reading of that realization is $\eta$ itself; hence
+$\eta=\mathrm{cl}(Z)$ in $H^{2k}(X,\Q)$.  As $\eta$ was arbitrary, $\Hdg^k(X)\subseteq\image(\mathrm{cl})$;
+the reverse inclusion is the (elementary) fact that cycle classes are rational of type $(k,k)$.
+\end{proof}
+
+\begin{remark}[Why one open step, in the programme's terms]
+\label{rem:substrate}
+That BSD and Hodge reduce to the \emph{same} open step is expected, not coincidental, on the programme's
+reading.  The Distinguished Reproducing Kernel is the closure datum that grounds a non-tautological logic;
+all logical mathematics is downstream of it, so the standing problems are statements on one substrate
+\cite{Bases,Prime}.  Both BSD and Hodge are then the same substrate-level question --- whether a self-dual
+closure packet realizes as the discrete arithmetic-geometric object (an $L$-function spectrum, an algebraic
+cycle) --- wearing two clothes.  It is therefore consistent that their forced halves are the same
+(self-dual $=$ compact-face structure) and their open halves are the same (compact-face realization $=$ the
+arithmetic-geometric object).  We state this as the reading that organizes the result, not as a proof of
+either conjecture.
+\end{remark}
+
+\section{Worked illustration: divisors on a surface}
+\label{sec:example}
+
+\begin{remark}[The Lefschetz $(1,1)$ case, in the dictionary]
+\label{rem:lefschetz11}
+The one unconditionally known case --- the Lefschetz theorem on $(1,1)$-classes --- sits exactly where the
+dictionary predicts.  For $k=1$ on a smooth projective surface $X$, $\Hdg^1(X)=H^{1,1}(X)\cap H^2(X,\Q)$, and
+the exponential sequence $0\to\Z\to\mathcal O_X\to\mathcal O_X^\times\to 0$ gives
+\[
+  \mathrm{Pic}(X)=H^1(X,\mathcal O_X^\times)\twoheadrightarrow \Hdg^1(X),
+\]
+so every rational $(1,1)$ class is the class of a divisor.  In the dictionary: the self-dual band
+$V_{1,1}(\Q)$ is realized, and \emph{here the realization step is supplied externally} by the exponential
+sequence (a genuine surjection onto cycle classes), which is precisely Open Target~\ref{ot:realize} resolved
+for $k=1$.  The general Hodge conjecture is the assertion that an analogue of the exponential surjection ---
+in our terms, the compact-face cycle realization --- exists for all $k$.  The dictionary thus locates exactly
+what is known and what is open: the forced self-dual$=(k,k)$ half holds for every $k$
+(Theorem~\ref{thm:forced}), and the realization half is supplied for $k=1$ and open for $k\ge 2$.
+\end{remark}
+
+\section{Status}
+\label{sec:status}
+
+\noindent\textbf{Established (forced identification).}  The self-dual half of the Hodge condition: the
+$(k,k)$ classes are exactly the self-dual band $V_{\ell,\ell}$, the diagonal fixed locus of the
+contragredient $(p,q)\leftrightarrow(q,p)$ conjugation, which is complex conjugation on the shared
+$J$-bigrading (Theorem~\ref{thm:forced}, Remark~\ref{rem:diagonal}).  This is a theorem of the invariant
+calculus, not an analogy.
+
+\smallskip
+\noindent\textbf{Established (explicit dictionary).}  The Lefschetz $\g{sl}_2$ is the calculus scalar-depth
+ladder (Upstream Result~\ref{ur:lefschetz}); the $(k,k)$ band is $L$-stable; the Hodge--Riemann polarization
+is the inertia/definiteness split of the one compact-dual packet form, with the $(k,k)$ band as the
+self-dual sector where the two faces register (Theorem~\ref{thm:inertia}, Corollary~\ref{cor:hr}).  This is
+the Hodge analogue of the BSD packet-rank theorem.
+
+\smallskip
+\noindent\textbf{Reduced.}  Rationality is descent to the rational compact band
+(Proposition~\ref{prop:rational}), so a Hodge class is one compact-dual datum --- a rational self-dual band
+in the definite sector (Remark~\ref{rem:datum}).  Algebraicity is reduced by the BSD strategy to the
+realization step ``compact-face Gram realization $=$ algebraic cycle''
+(Conjecture~\ref{conj:hodge}, Theorem~\ref{thm:conditional}).
+
+\smallskip
+\noindent\textbf{Open.}  That realization step (Open Target~\ref{ot:realize}): the calculus realizes a band
+by points/vectors (positive semidefiniteness, Proposition~\ref{prop:psd}), which is strictly weaker than
+realization by an algebraic subvariety.  This is the \emph{same} open step BSD reduces to (compact-face
+realization $=$ the arithmetic-geometric object), and it is resolved externally for $k=1$ by the exponential
+sequence (Remark~\ref{rem:lefschetz11}).
+
+\smallskip
+\noindent\textbf{Not claimed.}  The Hodge conjecture itself.  The result is the forced
+self-dual$=(k,k)$ identification, the explicit polarization/inertia dictionary, and the reduction of Hodge
+and BSD to one shared open realization --- a theorem \emph{about} the two problems, not a solution of either.
+
+\begin{thebibliography}{9}
+\bibitem{Bases} K. J. Kreder III, \emph{Two Bases and a Projection: The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}, preprint, 2026.
+\bibitem{Prime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
+\bibitem{BSD} K. J. Kreder III, \emph{The Compact-Dual Birch--Swinnerton-Dyer Rank Equality}, preprint, 2026.
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for $\CH^2$ and $\CP^2$}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

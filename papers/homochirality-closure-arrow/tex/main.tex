@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{upstreamresult}[theorem]{Upstream Result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\g}{\mathfrak}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Om}{\Omega}
+
+\title{\textbf{Forced and Universal Homochirality from the Closure Arrow}\\
+\large A Substituent Oriented Invariant Coupled to the Entropy-Fixed Closure Phase}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show, within the Distinguished Reproducing Kernel (DRK) compact-dual programme, that the energetic
+selection of one molecular handedness is \emph{forced} and \emph{universal}, with no free sign entering the
+physics.  The argument has three parts.  First, the parity-even closure structures cannot prefer a hand: the
+color mass gap $\tfrac34\,\mathcal C_2$ and the closure Hessian $\tfrac34\,g_0$ are quadratic invariants,
+hence invariant under the orientation reversal that relates the two enantiomers
+(Theorem~\ref{thm:even}).  Second, the chiral center nevertheless carries a parity-\emph{odd} closure
+invariant --- the energy-weighted oriented volume $\Om$ of its four substituents --- which is odd under
+reflection, $\Om\mapsto-\Om$, and is built from the substituent configuration rather than the central atom
+(Proposition~\ref{prop:omega}).  Third, an odd invariant can enter the closure energy only through an odd
+coupling, and the only odd datum the closure object carries is the directed arrow: the advance direction of
+the frame phase, whose proper-time reading is a monotone cycle count \cite[Thm.~3.7]{Bases}.  Identifying the
+monotone count with entropy, the second law fixes the arrow's sign \emph{absolutely}, not by coordinate
+convention (Theorem~\ref{thm:arrowsign}).  The chiral closure energy is then $E_\pm=\tfrac34\,\sigma_A\,\Om_\pm$
+with the fixed arrow sign $\sigma_A$, giving a nonzero split $\Delta E=\tfrac32\,\Om_+$, selecting the unique
+enantiomer with $\sigma_A\Om<0$, \emph{identically for every chiral molecule} (Theorem~\ref{thm:main}).
+There is no free sign anywhere: the magnitude is the universal closure stiffness, the coupling sign is fixed
+by entropy, and $\Om$ is determined by the substituent data; the only residual ``freedom'' is the human label
+``L/D,'' a name attached to the selected enantiomer, not a physical degree of freedom
+(Corollary~\ref{cor:nosign}).  Finally (Theorem~\ref{thm:fourreadings}) we show these are not three
+ingredients but one: the stabilizer split $\g u(2)=\g u(1)\oplus\g{su}(2)$ that the $\CP^2\to$ space--time
+projection performs yields \emph{four readings} --- the one time direction ($\g u(1)$ scalar), the three
+spatial directions ($\g{su}(2)$ vector), the mass gap ($\g{su}(2)$ Casimir times the noncompact stiffness
+$\tfrac34$), and chirality (the $\mathbb Z_2$ kernel of $\SU(2)\to\SO(3)$ inside the same $\g{su}(2)$).
+Homochirality is the chirality reading driven by the time reading --- the same split coupled to itself ---
+which is why the arrow couples to chirality and why the selection is forced and universal.  This unifies four
+facts usually treated as unrelated --- the arrow of time, the $(3{+}1)$ signature, the mass gap, and
+biological homochirality --- as one fixed closure orientation.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and the question}
+\label{sec:scope}
+
+Biological homochirality --- that life uses one molecular handedness almost exclusively --- has two features
+any explanation must produce.  It is \emph{universal}: the same hand appears across essentially all of
+biochemistry, not chosen molecule by molecule.  And the standard physical bias that could prefer a hand, the
+parity-violating electroweak energy difference, is of relative order $10^{-17}$, generally regarded as too
+small to be causal; the usual alternative, symmetry breaking by chance with autocatalytic amplification,
+yields \emph{a} hand but supplies no reason it should be globally correlated or fixed.
+
+We treat both features inside the compact-dual programme, whose object is the pair $\CH^2/\CP^2$ with shared
+stabilizer $\Uu(2)$ and duality $\rho\mapsto i\rho$ \cite{Bases,Particles}.  We ask whether the closure energy
+of a tetrahedral chiral center distinguishes its two enantiomers, and if so with what sign and how
+universally.  The development is in three steps:
+\begin{enumerate}
+\item[(\S\ref{sec:even})] the parity-even closure structures (mass gap, closure Hessian) cannot prefer a hand
+  --- they are orientation-blind quadratic invariants;
+\item[(\S\ref{sec:odd})] the chiral center carries a parity-odd invariant $\Om$, located in the
+  \emph{substituent configuration}, not the central atom;
+\item[(\S\ref{sec:arrow})] the only admissible odd coupling is to the closure arrow, whose sign is fixed by
+  entropy monotonicity, giving a forced, universal, sign-determined selection.
+\end{enumerate}
+
+\begin{definition}[Compact-dual discipline]
+\label{def:discipline}
+The object is the pair $\CH^2=\SU(2,1)/\Uu(2)$ and its compact dual $\CP^2=\SU(3)/\Uu(2)$, related by
+$\rho\mapsto i\rho$ ($\g p\mapsto i\g p$, $\g k=\g u(2)$ fixed) \cite{Bases}.  A \emph{closure invariant} is a
+scalar built from one compact-dual datum; we read one invariant in either presentation and never combine the
+two faces multiplicatively.  \emph{Parity} on the projected spatial frame is the orientation reversal of the
+tangent rank-two frame $E_x\cong\C^2$ (the $\SU(2)\cong\SO(3)$ frame of \cite{Particles}); a closure
+invariant is \emph{even} or \emph{odd} according to its behaviour under this reversal.
+\end{definition}
+
+\section{The parity-even closure structures cannot prefer a hand}
+\label{sec:even}
+
+\begin{upstreamresult}[Closure stiffness and color mass gap]
+\label{ur:gap}
+The intrinsic closure stiffness at a compact-dual node is the Hessian of the depth contrast
+\[
+  \Theta(r)=3\log\cosh(r/2)=\tfrac38 r^2+O(r^4),
+  \qquad D^2\Theta(0)=\tfrac34\,g_0 ,
+\]
+and the carrier Hessian is the operator identity $H^{\mathrm{cd}}_{CC}=\tfrac34\,\mathcal C_2$ with
+$\mathcal C_2=-\sum_a T_a^2$ the quadratic Casimir, yielding the non-singlet color mass gap
+$\Delta_C\ge\tfrac34\min_{\rho\ne\mathbf1}C_2(\rho)>0$
+\cite[Thm.~4.6, Cor.~4.8]{Particles}.
+\end{upstreamresult}
+
+\begin{definition}[Handedness as frame orientation]
+\label{def:handedness}
+The chiral datum of a tetrahedral $sp^3$ center is the orientation of its four substituent directions
+$r_1,\dots,r_4\in\R^3$, encoded by the signed volume
+\[
+  V \;=\; \det\!\big[\,r_2-r_1,\ r_3-r_1,\ r_4-r_1\,\big]\in\R,
+  \qquad \sgn V=\pm1 .
+\]
+The two enantiomers are related by a reflection $P\in\mathrm O(3)$, $\det P=-1$, which sends $V\mapsto-V$.
+On the tangent frame $E_x\cong\C^2$ the reflection is the orientation reversal $k\mapsto-k$, $k\in\{\pm1\}$;
+equivalently the basis sign reversal $T_a\mapsto-T_a$ on the frame generators.
+\end{definition}
+
+\begin{theorem}[The mass gap and closure Hessian are orientation-blind]
+\label{thm:even}
+The color mass gap $\tfrac34\,\mathcal C_2$ and the closure Hessian $\tfrac34\,g_0$ are invariant under the
+handedness flip of Definition~\ref{def:handedness}.  Consequently they assign equal energy to the two
+enantiomers of any chiral center, which are therefore degenerate under every parity-even closure structure.
+\end{theorem}
+
+\begin{proof}
+Write the orientation reversal as the involution $\tau$ acting on the frame by $T_a\mapsto-T_a$ (a
+basis-orientation reversal of $E_x$).  The Casimir is a sum of squares,
+\[
+  \tau(\mathcal C_2)=-\sum_a(\tau T_a)^2=-\sum_a(-T_a)^2=-\sum_a T_a^2=\mathcal C_2 ,
+\]
+so $\mathcal C_2$, hence $\tfrac34\,\mathcal C_2$, is $\tau$-invariant.  Equivalently, on an irreducible
+$\SU(2)$ frame the Casimir acts as the scalar $j(j+1)$, a function of $|j|$ alone; the two enantiomers are the
+same $j=\tfrac12$ frame with opposite orientation, hence carry the identical Casimir value, hence the
+identical gap.  For the closure Hessian, $\Theta(r)=\tfrac38 r^2+O(r^4)$ is an even function of the geodesic
+radius $r$: it contains no odd power, so its Hessian $\tfrac34 g_0$ and every higher Taylor coefficient are
+unchanged under $r\mapsto-r$ and under $\tau$.  A form that is even in the generators (a sum of squares) or
+even in $r$ cannot take different values on $k=+1$ and $k=-1$.  Therefore both structures are degenerate on
+the enantiomer pair.
+\end{proof}
+
+\begin{remark}[An odd invariant is necessary, and the atom does not carry it]
+\label{rem:needodd}
+Theorem~\ref{thm:even} is the precise obstruction: a handedness preference requires a closure invariant that
+is \emph{odd} under $\tau$, i.e.\ linear (or generally odd) in the orientation.  The bare central atom offers
+no such term --- its closure datum is the orientation-blind Casimir.  We now locate the odd invariant in the
+substituent configuration.
+\end{remark}
+
+\section{The substituent oriented invariant}
+\label{sec:odd}
+
+Molecular handedness is a property of the arrangement of the bonded groups, not of the central atom.  We build
+the odd closure invariant from that arrangement.
+
+\begin{definition}[Substituent closure energies]
+\label{def:subenergies}
+To each substituent $i=1,\dots,4$ bonded at the chiral center assign its closure filling energy $e_i$,
+evaluated in the periodic-table-from-compact-dual scheme
+\[
+  E(n,k,Z)=(n+k+1)-\tfrac34\,Z\,\frac{n+1}{(n+k+1)(n+k+3)}
+\]
+\cite{Periodic} on the bonded group's valence datum $(n,k,Z)$.  The four numbers $(e_1,e_2,e_3,e_4)$ are the
+substituents' compact-dual scalar weights; they are reflection scalars (a reflection of the spatial
+configuration does not change a substituent's internal closure energy).
+\end{definition}
+
+\begin{definition}[Energy-weighted oriented invariant]
+\label{def:omega}
+With substituent directions $r_i\in\R^3$ and closure energies $e_i$, define
+\[
+  \Om \;=\; \sum_{i=1}^{4} e_i\,W_i ,
+  \qquad
+  W_i \;=\; \det\!\big[\,r_{a}-r_{b},\ r_{c}-r_{b},\ r_i-r_b\,\big],
+\]
+where $\{a,b,c\}=\{1,2,3,4\}\setminus\{i\}$ in increasing order.  Each $W_i$ is the signed volume of the
+oriented frame closing the $i$-th substituent against the face spanned by the other three.
+\end{definition}
+
+\begin{proposition}[$\Om$ is a nonzero odd closure invariant on a chiral center]
+\label{prop:omega}
+The invariant $\Om$ of Definition~\ref{def:omega} satisfies:
+\begin{enumerate}
+\item \emph{(Scalar)} $\Om$ is invariant under the rotation group $\SO(3)$ acting simultaneously on all
+  $r_i$, and under an overall translation of the $r_i$; it is a genuine geometric scalar of the
+  configuration.
+\item \emph{(Parity-odd)} Under a reflection $P\in\mathrm O(3)$, $\det P=-1$, applied to all $r_i$,
+  $\Om\mapsto-\Om$.  In particular the two enantiomers carry $\Om$ and $-\Om$.
+\item \emph{(Nonzero on a generic chiral center)} For four substituents in generic tetrahedral position with
+  not-all-equal energies, $\Om\neq0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each $W_i$ is a $3\times3$ determinant of differences $r_p-r_q$, manifestly translation-invariant; under
+$g\in\SO(3)$ the columns transform by $g$, so $W_i\mapsto(\det g)\,W_i=W_i$.  The $e_i$ are scalars, so
+$\Om=\sum_i e_iW_i$ is $\SO(3)$- and translation-invariant.
+
+(2) Under a reflection $P$ each column $r_p-r_q\mapsto P(r_p-r_q)$, so $W_i\mapsto(\det P)\,W_i=-W_i$; the
+$e_i$ are reflection scalars (Definition~\ref{def:subenergies}), hence $\Om\mapsto-\Om$.  A reflection carries
+a configuration to its mirror image (the opposite enantiomer), so the two enantiomers have opposite $\Om$.
+
+(3) Place the four substituents at the standard tetrahedral vertices $v_i$ (so each $W_i=W_0\ne0$ up to the
+common signed unit cell).  A direct evaluation gives
+\[
+  \Om \;=\; W_0\sum_{i=1}^4 \epsilon_i\, e_i ,
+\]
+with fixed signs $\epsilon_i=\pm1$ from the orientation of each closing frame; the $\epsilon_i$ are not all
+equal (the four closing frames do not share orientation, by the antisymmetry of the determinant under
+exchanging the apex with a base vertex).  Hence $\Om$ is a nonzero linear functional of $(e_1,\dots,e_4)$,
+vanishing only on the proper subspace where $\sum_i\epsilon_i e_i=0$.  For generic energies $\Om\ne0$; in
+particular four distinct substituent energies in general position give $\Om\ne0$.
+\end{proof}
+
+\begin{remark}[No achiral-vanishing is required]
+\label{rem:noachiral}
+We do \emph{not} require $\Om$ to vanish at an achiral center, and it generically does not.  The reason is
+that the energetic split (Theorem~\ref{thm:main}) is a comparison between a configuration and its mirror
+image; at a genuinely achiral center the molecule \emph{equals} its mirror image, so there is only one
+configuration and the comparison is vacuous --- there is nothing for $\Om$ to be required to do.  When a
+reflection symmetry actually fixes the configuration, the signed volume $V$ of the fixed frame obeys
+$V=-V$, hence $V=0$ geometrically, and the split degenerates of its own accord; no separate constraint on the
+energy factor is needed.  This is why the simple invariant of Definition~\ref{def:omega} is correct and an
+artificially over-antisymmetrized factor (e.g.\ a Vandermonde $\prod_{i<j}(e_i-e_j)$) is unnecessary and
+unphysical.
+\end{remark}
+
+\begin{remark}[The invariant lives in the configuration]
+\label{rem:config}
+Proposition~\ref{prop:omega} is why Theorem~\ref{thm:even} is not the end of the story.  The odd invariant
+$\Om$ is built from the substituent energies and their oriented arrangement, data absent from the bare central
+atom.  The closure framework thus reproduces, structurally, the elementary chemical fact that a chiral center
+needs distinct substituents in a fixed spatial frame --- and supplies the odd invariant that the mass gap
+could not.
+\end{remark}
+
+\section{The closure arrow fixes the coupling and the sign}
+\label{sec:arrow}
+
+An odd invariant can enter the closure energy only through an odd coupling.  We identify the unique such datum
+and fix its sign.
+
+\begin{upstreamresult}[Time is the monotone phase-cycle count]
+\label{ur:arrow}
+In the rotational projection of $\CP^2$ to space--time, the time direction is the invariant scalar
+$S=\langle z|z\rangle$, conjugate to the stabilizer $\Uu(1)$ phase $a$ ($z\mapsto e^{ia}z$); $S$ and $a$ are
+an action--angle pair, $\{S,a\}=\mathrm{const}$, with Hamiltonian flow $dz/da=+iz$, and proper time along the
+time axis is the count of completed $a$-cycles \cite[Thm.~3.7]{Bases}.  The generator of phase advance is the
+complex structure $J$ ($z\mapsto iz$); ``$a$ increasing'' is the $+J$ sense.
+\end{upstreamresult}
+
+\begin{theorem}[Entropy monotonicity fixes the arrow sign absolutely]
+\label{thm:arrowsign}
+The closure cycle count is monotone non-decreasing along the physical time direction; identifying the
+monotone count with entropy, the second law makes its increase a physical inequality, $dS>0$, invariant
+under any renaming of the time coordinate.  Hence the advance direction of the frame phase $a$ --- equivalently
+the sign $\sigma_A\in\{\pm1\}$ of $J$ in $dz/da=\sigma_A\,iz$ --- is fixed physically and equals $+1$: the
+direction in which the cycle count, and so entropy, increases.  It is not a coordinate convention.
+\end{theorem}
+
+\begin{proof}
+A count is monotone: completed cycles accumulate and cannot be removed, so the cycle count is non-decreasing
+along the time direction (Upstream Result~\ref{ur:arrow}).  Coarse-grained entropy is the logarithm of the
+number of accessible closure microstates and is, up to a positive constant, this same count; the second law
+asserts $dS>0$.  Renaming which direction is ``$+t$'' permutes coordinate labels but cannot reverse a physical
+inequality: the direction in which $S$ increases is intrinsic.  By Upstream Result~\ref{ur:arrow} the count
+increases as $a$ advances, and $a$ advances in the $+J$ sense ($dz/da=+iz$); therefore the physically
+selected arrow is $\sigma_A=+1$, with no residual freedom.
+\end{proof}
+
+\begin{definition}[Chiral closure coupling]
+\label{def:coupling}
+The closure energy of a chiral center is the parity-even bulk energy plus the unique odd coupling of the
+substituent invariant $\Om$ to the closure orientation,
+\[
+  E_\pm \;=\; E_{\mathrm{even}} \;+\; \lambda\,\Om_\pm,
+  \qquad
+  \lambda \;=\; \tfrac34\,\sigma_A ,
+\]
+where $\tfrac34$ is the universal closure stiffness (Upstream Result~\ref{ur:gap}), $\sigma_A$ the arrow sign
+(Theorem~\ref{thm:arrowsign}), and $\Om_\pm=\pm\Om_+$ the values on the two enantiomers
+(Proposition~\ref{prop:omega}).
+\end{definition}
+
+\begin{lemma}[The coupling is the unique admissible odd term, with stiffness $\tfrac34$]
+\label{lem:unique}
+Up to higher order in the geodesic radius, the only closure-invariant term odd under the handedness flip is
+$\lambda\,\Om$ with $\lambda$ a scalar multiple of the closure stiffness, and the leading scalar is
+$\tfrac34\,\sigma_A$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:even} every parity-even closure structure is degenerate on the enantiomer pair, so any
+splitting term must be parity-odd.  A closure-invariant scalar that is $\SO(3)$-invariant, translation-
+invariant, and odd under reflection, and that is at most linear in the substituent energies, is a multiple of
+$\Om$ (Proposition~\ref{prop:omega}); $\Om$ is the unique such functional up to scale, because the space of
+$\SO(3)$-invariant, reflection-odd, energy-linear scalars of four labeled points is one-dimensional (spanned
+by the oriented volume contracted with the energy weights).  Its coefficient carries one factor of the closure
+stiffness, since the energetic cost of any closure deformation is set by the Hessian $D^2\Theta(0)=\tfrac34
+g_0$ (Upstream Result~\ref{ur:gap}); the orientation enters only through the arrow's sign $\sigma_A$, the one
+odd datum available to multiply an odd invariant.  Hence the leading coupling is $\lambda=\tfrac34\,\sigma_A$.
+\end{proof}
+
+\begin{remark}[Why no even structure can supply $\lambda$]
+\label{rem:noeven}
+The factor $\sigma_A$ cannot come from the gap or the Hessian: both are parity-even
+(Theorem~\ref{thm:even}), so they contribute only to $E_{\mathrm{even}}$ and carry no orientation sign.  The
+arrow is the sole odd datum the closure object possesses, which is why the coupling sign is the arrow sign and
+nothing else.
+\end{remark}
+
+\begin{theorem}[Forced, universal, sign-fixed selection]
+\label{thm:main}
+With $\sigma_A=+1$ fixed by entropy monotonicity (Theorem~\ref{thm:arrowsign}) and $\Om_+\ne0$ on a chiral
+center (Proposition~\ref{prop:omega}):
+\begin{enumerate}
+\item \emph{(Forced)} the enantiomers are non-degenerate, split by
+  \[
+    \Delta E \;=\; E_+-E_- \;=\; 2\lambda\,\Om_+ \;=\; \tfrac32\,\Om_+ \;\ne\;0 ;
+  \]
+\item \emph{(Selected)} the energetically preferred (lower-energy) enantiomer is the unique one with
+  $\sigma_A\,\Om<0$, i.e.\ with $\Om<0$, the configuration whose oriented substituent volume is anti-aligned
+  with the arrow;
+\item \emph{(Universal)} because every chiral molecule couples to the same global closure arrow $\sigma_A$,
+  the same orientation $\Om<0$ is selected for all of them: the preferred hand is universal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Definition~\ref{def:coupling} and Lemma~\ref{lem:unique},
+$E_\pm=E_{\mathrm{even}}+\tfrac34\sigma_A\,\Om_\pm$ with $\Om_-=-\Om_+$.  Then
+\[
+  \Delta E=E_+-E_-=\tfrac34\sigma_A(\Om_+-\Om_-)=\tfrac34\sigma_A\cdot 2\Om_+=\tfrac32\sigma_A\,\Om_+ ,
+\]
+nonzero whenever $\Om_+\ne0$, which holds on a chiral center; with $\sigma_A=+1$ this is $\tfrac32\Om_+$,
+proving (1).  The lower energy is the enantiomer minimizing $\sigma_A\Om$; with $\sigma_A=+1$ that is the one
+with $\Om<0$, proving (2).  The arrow $\sigma_A$ is a single global datum of the closure object
+(Theorem~\ref{thm:arrowsign}), identical for every molecule embedded in the one projection, so the selection
+$\Om<0$ is the same for all chiral centers, proving (3).
+\end{proof}
+
+\begin{corollary}[No free sign in the physics]
+\label{cor:nosign}
+The selection of Theorem~\ref{thm:main} contains no tunable or conventional sign.  The coupling magnitude
+$\tfrac34$ is the fixed closure stiffness (Upstream Result~\ref{ur:gap}); the coupling sign $\sigma_A=+1$ is
+fixed by entropy monotonicity (Theorem~\ref{thm:arrowsign}); the invariant $\Om$ is determined by the
+substituent energies and geometry (Definitions~\ref{def:subenergies},~\ref{def:omega}).  The only residual
+freedom is the nomenclature ``L'' versus ``D,'' a name attached to whichever enantiomer the convention points
+at, not a physical degree of freedom: the physics selects a definite molecule, and ``L/D'' merely records its
+name.
+\end{corollary}
+
+\begin{remark}[The label is not a prediction target]
+\label{rem:label}
+It would be a category error to demand the theory output the string ``L.''  The theory outputs a definite
+physical enantiomer --- the $\Om<0$, arrow-anti-aligned one, the same for all molecules.  Whether the
+Cahn--Ingold--Prelog/Fischer convention calls that enantiomer ``L'' is a fact about the naming convention
+applied to the actual substituent priority order, separate from the physics.  Observed biological
+homochirality is exactly ``the selected enantiomer''; it is called L because that is the name historically
+assigned to it.
+\end{remark}
+
+\section{The shared origin: one stabilizer split gives time, space, gap, and chirality}
+\label{sec:shared}
+
+The previous sections used three structures --- the $(3{+}1)$ projection (whose time direction supplies the
+arrow), the color/closure mass gap (whose stiffness $\tfrac34$ sets the coupling magnitude), and the chiral
+frame orientation (whose flip $\Om$ measures).  We now show these are not three independent inputs but
+\emph{four readings of one object}: the stabilizer split $\g u(2)=\g u(1)\oplus\g{su}(2)$ acting in the
+$\CP^2\to$ space--time projection.  This is why the arrow can couple to chirality at all --- they are the two
+parts of the same split, not strangers requiring a postulated coupling.
+
+\begin{upstreamresult}[The Hermitian-square stabilizer split]
+\label{ur:split}
+For a frame vector $z=(z_1,z_2)\in\C^2$ the Hermitian square decomposes under the stabilizer
+$\Uu(2)=\Uu(1)\times\SU(2)$ as
+\[
+  zz^{\dagger}=\tfrac12\,S\,\mathbf 1+\tfrac12\,V_i\sigma_i,
+  \qquad
+  S=\langle z|z\rangle,\quad V_i=\langle z|\sigma_i|z\rangle ,
+\]
+where the trace part $S$ spans the $\g u(1)$ and the vector part $V_i$ spans the $\g{su}(2)$ adjoint.  Under
+$\SU(2)\cong\SO(3)$ the $V_i$ rotate as a $3$-vector while $S$ is invariant; $S$ inherits the noncompact
+$\g p$ sign and the $V_i$ sit in the compact $\g k$, giving signature $(3,1)$ \cite[Thm.~3.2,
+3.6]{Bases}.
+\end{upstreamresult}
+
+\begin{theorem}[Four readings of the $\g u(2)$ split]
+\label{thm:fourreadings}
+The single split $\g u(2)=\g u(1)\oplus\g{su}(2)$ of Upstream Result~\ref{ur:split}, read in the projection,
+yields:
+\begin{enumerate}
+\item[\textbf{(time)}] the $\g u(1)$ trace scalar $S$ is the one time direction, conjugate to the frame phase
+  $a$ (Upstream Result~\ref{ur:arrow});
+\item[\textbf{(space)}] the $\g{su}(2)$ vector $V_i$ is the three space directions, $\dim\g{su}(2)=3$;
+\item[\textbf{(gap)}] the $\g{su}(2)$ quadratic Casimir $\mathcal C_2$, scaled by the noncompact stiffness
+  $\tfrac34=D^2\Theta(0)$, is the mass gap $\tfrac34\,\mathcal C_2$ (Upstream Result~\ref{ur:gap});
+\item[\textbf{(chirality)}] the kernel $\{\pm1\}$ of the covering $\SU(2)\to\SO(3)$, inside the same
+  $\g{su}(2)$, is the frame orientation $k$ --- the handedness of Definition~\ref{def:handedness}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(time), (space):} immediate from Upstream Result~\ref{ur:split}: $S$ spans the $1$-dimensional
+$\g u(1)$ and is $\SO(3)$-invariant (the time axis), while $V_i$ spans the $3$-dimensional $\g{su}(2)$
+adjoint and rotates as a vector (the spatial axes).  \textbf{(gap):} the carrier Hessian is
+$H^{\mathrm{cd}}_{CC}=\tfrac34\,\mathcal C_2$ (Upstream Result~\ref{ur:gap}); the Casimir is the invariant of
+exactly this $\g{su}(2)$, and the coefficient $\tfrac34=D^2\Theta(0)$ is the Hessian of the noncompact depth
+$\Theta=3\log\cosh(r/2)$, i.e.\ of the same noncompact $\g p$ direction whose sign $S$ carries.
+\textbf{(chirality):} the map $\SU(2)\to\SO(3)$ is the two-to-one cover with kernel $\{\pm\mathbf 1\}$; a
+$2\pi$ rotation in $\SU(2)$ is $-\mathbf 1$ (the spinor sign) while its $\SO(3)$ image is the identity.  The
+$V_i$ that build space are the $\SO(3)$ image; the two-valued sign distinguishing the $\SU(2)$ preimage is the
+frame orientation $k\in\{\pm1\}$, which is the handedness of Definition~\ref{def:handedness}.  Hence
+chirality is the kernel of the same covering whose image is the spatial frame.  All four are readings of the
+one split.
+\end{proof}
+
+\begin{corollary}[Why the arrow couples to chirality]
+\label{cor:siblings}
+The arrow (the time reading, the $\g u(1)$/noncompact $S$) and chirality (the $\mathbb Z_2$ kernel inside the
+$\g{su}(2)$) are the two factors of the one stabilizer $\g u(2)=\g u(1)\oplus\g{su}(2)$.  The coupling of
+Definition~\ref{def:coupling}, $\lambda=\tfrac34\,\sigma_A$, is therefore not a postulated interaction
+between unrelated structures: it pairs the two readings of a single split, with magnitude the split's own
+noncompact stiffness $\tfrac34$ and sign the time reading's fixed orientation $\sigma_A$.  This is the
+structural reason an odd spatial invariant ($\Om$, valued in the $\SU(2)$ orientation) couples to the time
+arrow: both are the same $\g u(2)$.
+\end{corollary}
+
+\begin{remark}[The unification, stated plainly]
+\label{rem:unify}
+Time, the three spatial dimensions, the mass gap, and molecular chirality are not four facts that happen to be
+related; they are four readings of the single stabilizer split that the $\CP^2\to$ space--time projection
+performs.  The mass-gap stiffness and the time direction share the noncompact $\g p$ origin; the three spatial
+dimensions and the chirality share the $\g{su}(2)$ origin (image and kernel of one covering).  Homochirality
+is then the chirality reading driven by the time reading --- the same split, coupled to itself.  This is why
+the selection is forced and universal: there is only one split, hence one arrow, hence one selected hand.
+\end{remark}
+
+\section{Status and consequences}
+\label{sec:status}
+
+\noindent\textbf{Established.}  (i) The parity-even closure structures --- the color mass gap
+$\tfrac34\,\mathcal C_2$ and the closure Hessian $\tfrac34\,g_0$ --- cannot prefer a hand, being
+orientation-blind quadratic invariants (Theorem~\ref{thm:even}); a hand requires a parity-odd invariant
+(Remark~\ref{rem:needodd}).  (ii) The chiral center carries exactly such an invariant, the energy-weighted
+oriented substituent volume $\Om$, an $\SO(3)$-scalar, reflection-odd, nonzero on a generic chiral center
+(Proposition~\ref{prop:omega}), and no achiral-vanishing constraint is required of it
+(Remark~\ref{rem:noachiral}).  (iii) The only admissible odd coupling is to the closure arrow, of stiffness
+$\tfrac34$ (Lemma~\ref{lem:unique}), whose sign is fixed by entropy monotonicity
+(Theorem~\ref{thm:arrowsign}); this yields a forced, universal, sign-determined selection of one enantiomer
+(Theorem~\ref{thm:main}) with no free sign in the physics (Corollary~\ref{cor:nosign}).
+
+\smallskip
+\noindent\textbf{One split, four readings.}  Time, the three spatial dimensions, the mass gap, and molecular
+chirality are four readings of the single stabilizer split $\g u(2)=\g u(1)\oplus\g{su}(2)$ performed by the
+$\CP^2\to$ space--time projection (Theorem~\ref{thm:fourreadings}): the mass-gap stiffness and the time
+direction share the noncompact $\g p$ origin, while the three spatial dimensions and chirality share the
+$\g{su}(2)$ origin (the image and the kernel of one covering $\SU(2)\to\SO(3)$).  Homochirality is the
+chirality reading driven by the time reading --- the same split coupled to itself
+(Corollary~\ref{cor:siblings}).  This is why there is one arrow, hence one selected hand: the selection is
+\emph{universal}, the same across all chemistry, which is the defining empirical feature of biological
+homochirality and the one chance-plus-amplification does not supply.
+
+\smallskip
+\noindent\textbf{Distinction from the electroweak bias.}  The selection here is not the $\sim10^{-17}$
+electroweak parity-violating energy difference; it is the order-$\tfrac34|\Om|$ closure coupling, set by the
+substituent closure energies and the universal stiffness, not by a weak-sector admixture.  It is therefore
+not small for the same reason the color mass gap is not small.
+
+\smallskip
+\noindent\textbf{Relation to baryon asymmetry.}  The parity-odd-versus-even bookkeeping here is the same that
+separates the rank-three carrier (odd; baryon orientation selection \cite{Baryon}) from the rank-two frame
+(even).  Homochirality and baryon asymmetry are therefore \emph{not} the same parity class: baryon asymmetry
+is the odd carrier residue $\Lambda^3V$, while molecular chirality is the even frame coupled to the arrow
+through the odd configurational invariant $\Om$.  Both, with the arrow of time, are facets of the one fixed
+closure orientation.
+
+\smallskip
+\noindent\textbf{Not claimed.}  We do not compute the splitting in absolute physical units, and we do not
+claim the Cahn--Ingold--Prelog label of the selected enantiomer is a physics output
+(Remark~\ref{rem:label}).  We claim the forced existence of a split, its universality across all chiral
+molecules, and the sign-determined selection of a single handedness by the entropy-fixed closure arrow.
+
+\begin{thebibliography}{9}
+\bibitem{Bases} K. J. Kreder III, \emph{Two Bases and a Projection: The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}, preprint, 2026.
+\bibitem{Particles} K. J. Kreder III, \emph{Particles as Compact-Dual Modes of the Compact-Dual Space}, preprint, 2026.
+\bibitem{Periodic} K. J. Kreder III, \emph{The Periodic Table as the Compact-Dual Band Transform}, preprint, 2026.
+\bibitem{Baryon} K. J. Kreder III, \emph{Baryon Asymmetry as an Energy-Loaded Compact-Dual Odd Residue}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}
