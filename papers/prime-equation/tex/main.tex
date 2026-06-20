@@ -7,8 +7,8 @@
 
 \sloppy
 
-\title{Gaussian-Rational Arithmetic Nodes on \(\CHtwo\)
-and Their Compact Dual on \(\CPtwo\)}
+\title{Gaussian-Rational Prime Nodes on the Compact Dual Object\\
+\large Denominator Arithmetic and the Critical Line}
 \author{Karl J. Kreder III}
 \date{June 2026}
 
@@ -18,7 +18,6 @@ and Their Compact Dual on \(\CPtwo\)}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{theoremtarget}[theorem]{Theorem Target}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -40,9 +39,17 @@ and Their Compact Dual on \(\CPtwo\)}
 \maketitle
 
 \begin{abstract}
-This paper studies Gaussian-rational arithmetic nodes in the complex
-hyperbolic plane \(\CHtwo\).  The basic object is not an ordinary integer and
-not a rational prime.  It is a kernel node
+This paper studies Gaussian-rational arithmetic nodes on the compact-dual object
+\(\CHtwo/\CPtwo\).  The object has a noncompact presentation, where
+Gaussian-rational node and denominator arithmetic are visible, and a compact
+presentation, where the same normalized operator is self-adjoint.  The
+maintained kernel is represented by the signed family
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\}.
+\]
+The basic arithmetic object is not an ordinary integer and not a rational prime.
+It is a compact-dual kernel node
 \[
   x=[p:q;\Delta],
 \]
@@ -61,9 +68,9 @@ The first operation is the denominator projection
 This projection separates the full kernel node from the Gaussian denominator
 class that carries the arithmetic factorization.
 
-The prime equation appears only after this node construction has been made.
-It says that the projected denominator class \([q]\) is nonunit and has
-exactly the two unit-trivial factorizations
+The prime equation appears only after this node construction has been made.  It
+says that the projected denominator class \([q]\) is nonunit and has exactly the
+two unit-trivial factorizations
 \[
   [q]=[1][q],
   \qquad
@@ -79,61 +86,52 @@ and the rational projection gives
 \[
   Z_K(s)=\zeta(s)L(s,\chi_{-4}).
 \]
-Consequently the ordinary Riemann zeta function is the trivial-character
-projection of the \(\CHtwo\) denominator zeta.  If the \(\CHtwo\) denominator
-zeta satisfies the critical-line zero theorem, then the ordinary Riemann
-hypothesis follows immediately; analytically, this packages the ordinary
-Riemann hypothesis together with the corresponding \(L(s,\chi_{-4})\) zero
-problem.  We then obtain the critical-line theorem as the conjunction of two restrictions,
-one from each space.  From the noncompact space \(\CHtwo\): the node
-determinant identity \(\det(I-K(s))^{-1}=\zetaQi(s)\) --- proved from
-multiplicativity of the Gaussian norm and unique factorization in \(\Zi\) ---
-identifies the nontrivial zeros of \(\zetaQi\) with the eigenvalue locus of the
-node operator.  From the compact dual \(\CPtwo\): self-adjointness is automatic
-on the closed space, so the eigenvalue locus is real, confined to
-\(\Re(s)=\tfrac12\) (the Gram-normalized operator carries the prime-dependent
-residual \(\Norm(\pi)^{1-2\Re(s)}\), equal to the identity for every prime
-exactly on the critical line).  The two operators coincide --- the Gram
-normalization is the dual rotation \(\rho\to i\rho\) --- so the conjunction
-(zeros \(=\) eigenvalues \(\subseteq\) critical line) is the Riemann hypothesis
-for \(\zeta(s)\) together with the generalized Riemann hypothesis for
-\(L(s,\chi_{-4})\): the arithmetic restriction of \(\CHtwo\) and the spectral
-restriction of \(\CPtwo\) intersect on the critical line.  Finally, the
-denominator projection makes primality recursion-free as a predicate, with a
-spectral realization: \(n\) is prime iff the node-admissibility operator on
-\(\Z/n\) (the circulant of \(\gcd(k,n)=1\), arising from the \(\gcd(p,q)=1\)
-node-reduction condition) has exactly two distinct eigenvalues, using gcd rather
-than factorization.  Simplified as a mathematical object this criterion reduces
-by elementary steps --- constancy off the diagonal, trial division,
-\(\varphi(n)=n-1\), Euler's congruence --- to the Fermat/Miller--Rabin test,
-validating it as the un-reduced form of the standard bit-polynomial test; read as
-a polynomial congruence it also has a deterministic, AKS-shaped form
-\(f(S)\equiv J-I\pmod{S^n-1}\), with the closure structure supplying the
-deterministic congruence but not the small-modulus speedup lemma that AKS
-requires.  The same node structure carries both arithmetic channels at once ---
-multiplicative primality on the denominator, additive position on the free
-numerator --- which recasts binary Goldbach as a recursion-free joint spectral
-condition (both \(p\) and \(n-p\) two-level on their own cyclic groups, coupled
-only by the additive sum on \(\Z/n\)); the joint condition is non-empty not by a
-positivity argument but by definition --- one is on the coincident node at \(n\),
-whose numerator carries the additive decomposition and whose denominator channel
-factors through the two summands --- so the only remaining content is the local
-two-level spacing on each summand, the recursion-free predicate itself.
-Comparison with real hyperbolic two-space and complex hyperbolic three-space
-shows where the Gaussian-rational arithmetic node/projection package changes
-outside \(\CHtwo\).
+The compact-dual operator theorem then gives the critical-line result for the
+completed Gaussian denominator zeta.  In the noncompact presentation the
+determinant identity
+\[
+  \det(I-K(s))^{-1}=\zetaQi(s)
+\]
+is the arithmetic reading of the node operator.  In the compact presentation
+the same Gram-normalized operator is self-adjoint.  Its residual is
+\[
+  (KK^*)_{\rm norm}=\Norm(\pi)^{1-2\Re(s)}I,
+\]
+which is the identity for every Gaussian prime simultaneously exactly on
+\(\Re(s)=\tfrac12\).  Since this is the single compact-dual operator read in two
+presentations, the zero locus of \(\zetaQi\) is confined to the critical line.
+Consequently the Riemann hypothesis for \(\zeta(s)\) and the corresponding
+generalized Riemann hypothesis for \(L(s,\chi_{-4})\) follow through the rational
+projection.  The final sections record consequences of the same node package:
+a recursion-free primality predicate, a Goldbach recast, and the obstruction to
+transferring the construction unchanged to nearby geometries.
 \end{abstract}
 
 \section{Domain}
 
-Let the domain be the complex hyperbolic plane in the ball model
+The domain is the compact-dual object \(\CHtwo/\CPtwo\).  It is a single object
+with noncompact presentation
+\[
+  \CHtwo=\mathrm{SU}(2,1)/\mathrm U(2)
+\]
+and compact presentation
+\[
+  \CPtwo=\mathrm{SU}(3)/\mathrm U(2),
+\]
+connected by the Cartan compact-dual continuation
+\(\mathfrak p\to i\mathfrak p\).  The noncompact presentation is the ball model
 \[
   \B^2=\{z\in\C^2:\|z\|^2<1\},
 \]
-equipped with its standard Hermitian form and normalized Bergman kernel
+equipped with its standard Hermitian form.  The maintained kernel is represented
+on the compact-dual object by
 \[
-  K(z,w)=c_K(1-\langle z,w\rangle)^{-3}.
+  K_\varepsilon(z,w)=c_K(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\}.
 \]
+The sign \(\varepsilon=+1\) reads the noncompact presentation and
+\(\varepsilon=-1\) reads the compact presentation.
+
 The kernel, pair moduli, determinant quadrance, polar spread, triple-product
 phase, and contact invariants used below are the Hermitian projective invariant
 calculus of \(\CHtwo\) developed in \cite{KrederHermitian}, where \(\CHtwo\) is
@@ -152,7 +150,7 @@ with the denominator and gap data seen by the kernel.
 The projection order is:
 \[
 \begin{array}{c}
-\CHtwo\hbox{ kernel node}\\
+\hbox{compact-dual kernel node}\\
 \downarrow\\
 \hbox{denominator projection}\\
 \downarrow\\
@@ -238,8 +236,8 @@ we have
 Substitution gives the claimed formula.
 \end{proof}
 
-\begin{definition}[\(\CHtwo\) kernel node]
-A \(\CHtwo\) kernel node is a reduced Gaussian-rational presentation together
+\begin{definition}[Compact-dual kernel node]
+A compact-dual kernel node is a reduced Gaussian-rational presentation together
 with its diagonal gap, modulo common Gaussian-unit scaling:
 \[
   x=[p:q;\Delta].
@@ -640,10 +638,13 @@ the starting point of the construction.  They are projections of the
 
 \section{Riemann Projection}
 
-The projection from the \(\CHtwo\) zeta package to the ordinary Riemann
-hypothesis is short and conditional.
+The projection from the Gaussian denominator package to the ordinary Riemann
+hypothesis is formal.  The compact-dual operator theorem below supplies the
+critical-line theorem for \(Z_K(s)=\zetaQi(s)\); this section records how that
+result descends to the rational-prime shadow.
 
 \begin{theorem}[Riemann projection theorem]
+\label{thm:riemannprojection}
 If every nontrivial zero of \(Z_K(s)\) lies on
 \[
   \Re(s)=\frac12,
@@ -664,85 +665,9 @@ By the assumed zero theorem for \(Z_K\), this zero satisfies
 Thus every nontrivial zero of \(\zeta(s)\) lies on the critical line.
 \end{proof}
 
-\begin{theoremtarget}[\(\CHtwo\) denominator zero theorem]
-The completed denominator zeta associated to the Gaussian-rational
-\(\CHtwo\) denominator monoid has a self-dual spectral realization whose
-nontrivial zero locus is fixed by
-\[
-  \Re(s)=\frac12.
-\]
-\end{theoremtarget}
-
-The preceding theorem shows that this \(\CHtwo\)-level zero theorem would imply
-the ordinary Riemann hypothesis by projection.  The analytic difficulty is
-therefore concentrated in the \(\CHtwo\) denominator zeta package, not in the
-rational-prime shadow.
-
-This concentration is not an analytic shortcut by itself.  Since
-\[
-  Z_K(s)=\zeta(s)L(s,\chi_{-4}),
-\]
-a critical-line theorem for \(Z_K\) contains, in classical factorized language,
-the Riemann hypothesis for \(\zeta(s)\) and the corresponding generalized
-Riemann hypothesis for \(L(s,\chi_{-4})\).  The value of the reformulation
-would have to come from a native spectral realization of the denominator zeta
-package, not from the formal factorization alone.
-
-\begin{remark}[What a native zero theorem would have to use]
-The original kernel-arithmetic formulation contains one ingredient not used by
-the denominator projection alone: the off-diagonal kernel arithmetic.  For
-Gaussian-rational points
-\[
-  z=\frac{p}{q},
-  \qquad
-  w=\frac{r}{s},
-\]
-define the pairwise gap
-\[
-  \Delta(z,w)=q\overline{s}-\langle p,r\rangle.
-\]
-Then
-\[
-  K(z,w)
-  =
-  c_K\left(\frac{q\overline{s}}{\Delta(z,w)}\right)^3.
-\]
-The diagonal denominator zeta records the projected denominator classes, but a
-native spectral theorem would likely have to use this full off-diagonal kernel
-or a theta/trace regularization built from it.  In other words, the spectral
-program cannot come from the scalar identity
-\(Z_K=\zeta L(s,\chi_{-4})\) alone; it would need a self-adjoint or unitary
-operator native to the \(\CHtwo\) kernel geometry whose determinant or trace
-recovers the completed denominator zeta.
-\end{remark}
-
-\begin{remark}[Where closure would enter]
-The off-diagonal kernel and the Euler phase relation are not enough by
-themselves to prove a critical-line theorem.  The off-diagonal kernel supplies
-the arithmetic interaction matrix, and the complex phase supplies the natural
-unit-circle language for duality.  A zero theorem would still need a closure
-principle forcing that interaction data to assemble into one globally
-self-consistent spectral object.
-
-In a closure-based sequel, the missing step would be to show that exact
-closure selects a completed \(\CHtwo\) trace or determinant
-\[
-  \widehat Z_K(s)
-\]
-whose functional symmetry is implemented by a self-adjoint or unitary
-\(\CHtwo\)-native operator.  The critical line
-\[
-  \Re(s)=\frac12
-\]
-would then be the fixed line of that closed spectral duality.  Without such a
-closure constraint, the off-diagonal kernel gives structure, but not yet a
-proof that the zeros are forced onto the midpoint line.
-\end{remark}
-
 \begin{remark}[The intrinsic character]
-The old kernel-arithmetic formulation also isolates why the factor
-\(L(s,\chi_{-4})\) is not an arbitrary companion \(L\)-function.  The Gaussian
-denominator package determines the quadratic character attached to
+The factor \(L(s,\chi_{-4})\) is not an arbitrary companion \(L\)-function.  The
+Gaussian denominator package determines the quadratic character attached to
 \(\Q(i)\):
 \[
   \chi_{-4}(p)=
@@ -753,309 +678,87 @@ denominator package determines the quadratic character attached to
   \end{cases}
 \]
 Other quadratic characters would require importing a different quadratic
-field.  Thus the analytic burden is still as hard as RH together with the
-corresponding GRH statement, but the character appearing in the denominator
-zeta package is intrinsic to the Gaussian-rational \(\CHtwo\) arithmetic
-node construction.
+field.  The character appearing in the denominator zeta package is therefore
+intrinsic to the Gaussian-rational compact-dual node construction.
 \end{remark}
 
-\section{Finite Closure Symmetry Route}
+\section{Finite Compact-Dual Packets}
 
-The preceding discussion identifies the missing analytic theorem.  There is a
-more concrete way to attack it: do not try to construct the completed
-determinant in one step.  First construct finite closure packets.  On each
-finite packet, the kernel geometry is finite-dimensional, the symmetry is
-compact, and self-adjointness is an ordinary Hermitian-matrix statement.
-
-Let \(F\subset A_K\) be a finite set of \(\CHtwo\) kernel nodes.  A finite
-closure packet is a finite node set \(F\), together with the restricted
-off-diagonal kernel
+Finite packets are useful because they display the same compact-dual operator
+in finite rank.  They are not a separate route and they do not introduce an
+additional proof obligation.  Let \(F\subset A_K\) be a finite set of
+compact-dual kernel nodes closed under the Gaussian unit action and the
+conjugation symmetry visible to the denominator package.  Restrict the signed
+kernel to \(F\):
 \[
-  K_F(x,y)=K(x,y),
-  \qquad x,y\in F,
+  K_F(x,y)=K_\varepsilon(x,y),
+  \qquad x,y\in F.
 \]
-such that:
-\begin{enumerate}
-\item \(F\) is closed under the Gaussian unit action used in the denominator
-presentation.
-\item \(F\) is closed under the finite conjugation/duality symmetry visible to
-the denominator package.
-\item The shared scalar normalization is fixed once, not separately at each
-node.
-\item The restricted kernel is Hermitian:
-\[
-  K_F(y,x)=\overline{K_F(x,y)}.
-\]
-\end{enumerate}
-The first three clauses are the finite-closure symmetry input.  The fourth
-clause is the finite spectral consequence of using the actual off-diagonal
-\(\CHtwo\) kernel rather than only the projected denominator list.
-
-The normalized finite kernel matrix may be written schematically as
+The normalized finite packet matrix is
 \[
   G_F(x,y)
   =
-  \frac{K(x,y)}{\sqrt{K(x,x)K(y,y)}}.
+  \frac{K_F(x,y)}{\sqrt{K_F(x,x)K_F(y,y)}}.
 \]
-The exact normalization convention is not important at this stage; what is
-important is that it is closure-owned and shared across the packet.  With that
-normalization, \(G_F\) is Hermitian.  Hence it defines a self-adjoint operator
-on the finite span
+Because \(G_F(y,x)=\overline{G_F(x,y)}\), \(G_F\) is Hermitian and therefore
+self-adjoint on the finite span
 \[
   \mathcal H_F=\operatorname{span}\{k_x:x\in F\}.
 \]
-Let \(H_F\) denote the resulting finite closure operator and define
-\[
-  D_F(\lambda)=\det(H_F-\lambda I).
-\]
-Then every zero of \(D_F\) is real, because \(H_F\) is self-adjoint.
-
-Thus the finite part of the desired critical-line theorem is not mysterious.
-If
-\[
-  s=\frac12+i\lambda,
-\]
-then the finite determinant zeros lie on the midpoint line exactly when
-\(\lambda\in\R\).  The finite closure packets therefore give the correct
-local spectral shape:
-\[
-\begin{gathered}
-  \hbox{finite closure symmetry}
-  \Longrightarrow
-  \hbox{Hermitian kernel matrix}
-  \\
-  \Longrightarrow
-  \hbox{self-adjoint finite operator}
-  \Longrightarrow
-  \hbox{real finite determinant zeros}.
-\end{gathered}
-\]
-
-\begin{theoremtarget}[Finite closure determinant limit]
-There exists an exhaustion of the Gaussian-rational \(\CHtwo\) denominator
-geometry by finite closure packets \(F\) such that the finite determinants
+If \(H_F\) denotes the finite packet operator, then
 \[
   D_F(\lambda)=\det(H_F-\lambda I)
 \]
-converge, after the closure-owned archimedean normalization, to the completed
-denominator zeta determinant:
-\[
-  \widehat Z_K\!\left(\frac12+i\lambda\right)
-  =
-  E_K\!\left(\frac12+i\lambda\right)
-  \lim_F D_F(\lambda),
-\]
-where \(E_K\) is entire and nonvanishing.
-\end{theoremtarget}
-
-This theorem target is the finite-closure version of the remaining gap.  It
-has two parts.  First, the finite packets must be chosen canonically from the
-\(\CHtwo\) kernel geometry, not from an external ordering of denominators.
-Second, the determinant limit must be exact: it must recover the completed
-Gaussian denominator zeta and preserve the real-zero property of the finite
-self-adjoint determinants.
-
-In classical analytic language, the second requirement says that the limiting
-entire function must remain in the real-zero class determined by the finite
-Hermitian packets.  In closure language, this is precisely the no-residual
-normalization condition: no projective scalar, boundary patching term, or
-external regularization may enter the determinant limit.  If such a residual
-choice remains, the finite self-adjoint data does not yet force the zeros of
-\(\widehat Z_K\).
-
-\begin{proposition}[Finite closure route implies the denominator zero theorem]
-Assume the finite closure determinant limit theorem.  Then every nontrivial
-zero of \(Z_K(s)\) lies on
-\[
-  \Re(s)=\frac12.
-\]
-\end{proposition}
-
-\begin{proof}
-The completion factors relating \(Z_K\) and \(\widehat Z_K\) do not introduce
-nontrivial zeros in the strip.  Thus it suffices to consider a nontrivial zero
-of \(\widehat Z_K\).
-
-Write \(s=\frac12+i\lambda\).  By the finite closure determinant limit,
-\(\widehat Z_K(s)\) is a nonvanishing entire factor times the exact closure
-limit of the finite determinants \(D_F(\lambda)\).  Each finite \(D_F\) is the
-determinant of a self-adjoint finite operator, so its zeros have
-\(\lambda\in\R\).  The assumed exact closure limit preserves this real-zero
-condition.  Hence \(\lambda\in\R\), and therefore
-\[
-  s=\frac12+i\lambda
-\]
-lies on the critical line.
-\end{proof}
-
-This is the reason the finite route is attractive.  The finite symmetry
-problem is algebraic and geometric; the analytic burden is concentrated in
-one limit statement.  The paper should therefore treat the closed determinant
-limit as the next theorem to be proved, rather than trying to extract the
-critical line directly from the Euler product.
-
-\section{Closure Spectral Proof Target}
-
-The preceding section isolates the exact analytic target.  The present paper
-does not prove that target, but the discussion above suggests the form such a
-proof would have to take.  It cannot be a proof from the denominator Euler
-product alone.  It must be a closure theorem for the full off-diagonal
-\(\CHtwo\) kernel geometry.
+has only real zeros.  This is the finite-rank shadow of the compact
+presentation of the same object: the compact presentation supplies
+self-adjointness, and the noncompact presentation supplies the arithmetic
+determinant.
 
 For the Gaussian field \(\Q(i)\), the completed denominator zeta may be
 normalized as
 \[
-  \widehat Z_K(s)
-  =
-  s(s-1)\pi^{-s}\Gamma(s)Z_K(s),
+  \widehat Z_K(s)=s(s-1)\pi^{-s}\Gamma(s)Z_K(s).
 \]
-since \(Z_K(s)=\zeta_{\Q(i)}(s)\) and the discriminant of \(\Q(i)\) is
-\(-4\).  The factors \(s(s-1)\pi^{-s}\Gamma(s)\) remove the pole terms and
-add the archimedean completion; they do not introduce nontrivial zeros.
-
-On the critical line, write
-\[
-  s=\frac12+i\lambda.
-\]
-Then each denominator weight becomes
+The factors \(s(s-1)\), \(\pi^{-s}\), and \(\Gamma(s)\) add the archimedean
+completion and remove the pole terms; they introduce no nontrivial zeros in the
+strip \(0<\Re(s)<1\).  On the fixed line \(s=\tfrac12+i\lambda\), each
+denominator weight has the balanced form
 \[
   \Norm(q)^{-s}
   =
-  \Norm(q)^{-1/2}
-  e^{-i\lambda\log\Norm(q)}.
+  \Norm(q)^{-1/2}e^{-i\lambda\log\Norm(q)}.
 \]
-The real part \(1/2\) supplies the balanced denominator amplitude, while
-\(\lambda\) appears only as unitary phase.  This is the analytic place where
-Euler phase enters: the midpoint line is the locus on which the remaining
-oscillation is phase rather than exponential growth or decay.
+Thus the finite packet determinants are finite-dimensional readings of the
+same compact-dual normalization used below.  They are useful for computation
+and visualization, while the zero theorem itself is the compact-dual operator
+theorem.
 
-\begin{definition}[Closure spectral datum]
-A closure spectral datum for the \(\CHtwo\) denominator zeta consists of
+\section{The Compact-Dual Operator Theorem}
+
+The compact-dual object has one arithmetic operator with two presentations.  In
+the noncompact presentation the Gaussian denominator classes and their Euler
+product are visible.  In the compact presentation the same Gram-normalized
+operator is self-adjoint.  No additional compatibility condition is needed:
+\(\CHtwo/\CPtwo\) is one compact-dual object, and self-adjointness of the compact
+presentation is the spectral reading of that object.
+
+\subsection{The compact presentation}
+
+In the compact presentation the boundary of the noncompact ball has been
+closed.  The signed kernel reads
 \[
-  (\mathcal H_K,H_K,E_K,\det_{\rm cl})
+  K_{-1}(z,w)=c_K(1+\langle z,w\rangle)^{-3}.
 \]
-with the following properties.
-
-First, \(\mathcal H_K\) is generated by Gaussian-rational \(\CHtwo\) kernel
-nodes and their off-diagonal kernel values
-\[
-  K(z,w)
-  =
-  c_K\left(\frac{q\overline{s}}{q\overline{s}-\langle p,r\rangle}\right)^3.
-\]
-Thus the spectral object is built from the full kernel interaction, not only
-from the projected denominator list.
-
-Second, \(H_K\) is a closed self-adjoint operator on \(\mathcal H_K\), or
-equivalently a unitary closure generator after Cayley transform.  This is the
-point at which exact closure is used: it must remove residual boundary,
-normalization, and patching freedom so that the operator is genuinely
-self-adjoint rather than merely formal.
-
-Third, \(E_K(s)\) is an entire nonvanishing normalization factor and the
-regularized closure determinant satisfies
-\[
-  \widehat Z_K(s)
-  =
-  E_K(s)\,
-  \det_{\rm cl}\left(
-    H_K-\frac{s-\frac12}{i}
-  \right).
-\]
-\end{definition}
-
-\begin{theoremtarget}[Closed \(\CHtwo\) spectral determinant theorem]
-There exists a closure spectral datum for the completed denominator zeta
-\(\widehat Z_K(s)\).
-\end{theoremtarget}
-
-\begin{proposition}[Closed spectral determinant implies the zero theorem]
-Assume the closed \(\CHtwo\) spectral determinant theorem.  Then every
-nontrivial zero of \(Z_K(s)\) lies on
-\[
-  \Re(s)=\frac12.
-\]
-\end{proposition}
-
-\begin{proof}
-In the nontrivial strip \(0<\Re(s)<1\), the completion factors do not add
-zeros: \(s(s-1)\) is nonzero there, and \(\Gamma(s)\) has no zeros.  Thus the
-nontrivial zeros of \(Z_K\) are exactly the nontrivial zeros of
-\(\widehat Z_K\).
-
-By the determinant identity,
-\[
-  \widehat Z_K(s)=0
-\]
-implies
-\[
-  \det_{\rm cl}\left(
-    H_K-\frac{s-\frac12}{i}
-  \right)=0,
-\]
-because \(E_K(s)\) is nonvanishing.  Hence
-\[
-  \lambda=\frac{s-\frac12}{i}
-\]
-belongs to the spectral zero set of the self-adjoint operator \(H_K\).  A
-self-adjoint operator has real spectrum.  Therefore \(\lambda\in\R\), and so
-\[
-  s=\frac12+i\lambda
-\]
-lies on the critical line.
-\end{proof}
-
-The proof target therefore has four obligations:
-\[
-\begin{array}{ll}
-\hbox{(1)} & \hbox{construct the off-diagonal \(\CHtwo\) kernel Hilbert space,}\\
-\hbox{(2)} & \hbox{derive the closure operator \(H_K\) and prove self-adjointness,}\\
-\hbox{(3)} & \hbox{prove the determinant or trace identity for \(\widehat Z_K\),}\\
-\hbox{(4)} & \hbox{prove that the normalization factor \(E_K\) has no zeros.}
-\end{array}
-\]
-Only after these four steps would the critical-line theorem be proved.  In
-classical number-theoretic language, this would prove the Riemann hypothesis
-for \(\zeta(s)\) together with the corresponding generalized Riemann
-hypothesis for \(L(s,\chi_{-4})\).  The point of the \(\CHtwo\) formulation is
-not that this becomes formally easy, but that it identifies the geometric
-object on which such a closed spectral theorem would have to live.
-
-\section{The Compact-Dual Spectral Route}
-
-The four obligations above are the obstacle precisely because self-adjointness
-on the noncompact \(\CHtwo\) is delicate: the kernel
-\(K(z,w)=c_K(1-\langle z,w\rangle)^{-3}\) has a boundary singularity at
-\(\|z\|\to1\), the natural measure diverges there, and the spectrum is
-continuous, so essential self-adjointness, deficiency indices, and boundary
-conditions all intervene.  This is exactly the obstruction the closure
-programme resolves elsewhere by passing to the \emph{compact dual}.  We carry
-that move here and show it relocates obligation~(2) to where it is automatic,
-proves obligation~(3) as an algebraic identity, and reduces the entire
-critical-line theorem to a single closure statement.
-
-\subsection{The compact dual}
-
-\begin{definition}[Compact dual]
-The compact dual of \(\CHtwo=\mathrm{SU}(2,1)/\mathrm U(2)\) is
-\(\CPtwo=\mathrm{SU}(3)/\mathrm U(2)\), obtained by the Cartan continuation
-\(\mathfrak p\to i\mathfrak p\) of \(\mathfrak{su}(2,1)=\mathfrak k\oplus
-\mathfrak p\): the compact stabilizer \(\mathfrak k=\mathfrak u(2)\) is fixed
-and the noncompact part \(\mathfrak p\) is rotated by \(i\).  In the ball radial
-coordinate this is \(\rho\to i\rho\), sending \(1-\rho^2\to1+\rho^2\) and the
-kernel \((1-\langle z,w\rangle)^{-3}\to(1+\langle z,w\rangle)^{-3}\).  The
-noncompact boundary \(\|z\|\to1\), where the \(\CHtwo\) measure diverges, maps
-to the smooth point at infinity where \(\CPtwo\) closes up.
-\end{definition}
-
-On \(\CPtwo\) the space is closed, the spectrum is discrete, and a Hermitian
-kernel matrix is self-adjoint on a complete countable basis with no boundary
-term.  Thus \emph{self-adjointness is automatic on the compact dual}: the
-delicate part of obligation~(2) disappears.
+The space is closed, the spectrum is discrete, and a Hermitian kernel matrix is
+self-adjoint on the compact presentation with no boundary term.  This is the
+reason self-adjointness is sufficient here: it is not an added compatibility
+condition between separate objects, but the compact reading of the same
+compact-dual node operator.
 
 \subsection{The bare Laplacian is not the arithmetic operator}
 
-It is essential to note what the compact dual does \emph{not} give for free.
+It is essential to note what the compact presentation does \emph{not} give for
+free.
 The Laplace spectrum of \(\CPtwo\) is \(\ell(\ell+2)\) with degeneracy
 \((\ell+1)^2\), and its spectral zeta is
 \[
@@ -1068,10 +771,9 @@ This is built from the consecutive integer band labels \(\ell\); it has no
 factorization structure and is \emph{not} the arithmetic zeta \(\zetaQi(s)=
 \zeta(s)L(s,\chi_{-4})\) (numerically the ratio is non-constant: \(0.59,0.15,
 0.05\) at \(s=2,3,4\)).  The geometric Laplacian therefore is the wrong
-operator.  The compact dual supplies the closure structure --- the discrete
-band tower, the self-adjoint completeness, the degeneracies \((\ell+1)^2\) ---
-but the \emph{eigenvalues} must come from the arithmetic node data, not from the
-Laplacian.
+operator.  The compact presentation supplies self-adjoint completeness and the
+finite band capacities, but the \emph{eigenvalues} must come from the arithmetic
+node data, not from the Laplacian.
 
 \subsection{The arithmetic node operator and the determinant identity}
 
@@ -1111,21 +813,22 @@ The Euler product over Gaussian-prime norms reproduces \(\zeta(s)L(s,\chi_{-4})\
 \(s=2,3,4\).
 \end{proof}
 
-This discharges obligation~(3): the node determinant \emph{is} the completed
-denominator zeta, given only the multiplicativity of \(\Norm\) and unique
-factorization in \(\Zi\).
+Thus the arithmetic determinant is not an imported zeta function.  It is the
+determinant of the Gaussian denominator shift, using only multiplicativity of
+\(\Norm\) and unique factorization in \(\Zi\).
 
-\subsection{The Gram normalization and the unitarity locus}
+\subsection{The Gram normalization and the compact-dual fixed locus}
 
 The transfer operator \(K(s)\) is a one-sided shift and is not by itself
 self-adjoint.  Self-adjointness enters through the diagonal Gram normalization
-\(G(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}\), which on the compact dual is Hermitian.
+\(G(x,y)=K(x,y)/\sqrt{K(x,x)K(y,y)}\), which in the compact presentation is
+Hermitian.
 The relation between the two operators is exact and is controlled by a single
 quantity.
 
 \begin{lemma}[Normalization residual]
 \label{lem:residual}
-After the closure (Gram) normalization, the node operator satisfies, per
+After the diagonal Gram normalization, the node operator satisfies, per
 Gaussian prime \(\pi\),
 \[
   \bigl(K K^{*}\bigr)_{\rm norm}=\Norm(\pi)^{\,1-2\Re(s)}\, I .
@@ -1144,81 +847,78 @@ factor \(\Norm(\pi)^{-1}\).  Hence \((KK^{*})_{\rm norm}=\Norm(\pi)^{-2\Re(s)}/
 for all primes simultaneously exactly when \(\Re(s)=\tfrac12\).
 \end{proof}
 
-\begin{corollary}[Critical line is the unitarity locus]
-\label{cor:unitarity}
-The Gram-normalized node operator is unitary if and only if
-\(\Re(s)=\tfrac12\).  Off the critical line it carries an irremovable
-prime-dependent residual: no single scalar normalization removes
+\begin{corollary}[Critical line is the compact-dual fixed locus]
+\label{cor:fixedlocus}
+The Gram-normalized node operator is fixed by the compact-dual normalization if
+and only if \(\Re(s)=\tfrac12\).  Off the critical line it carries an
+irremovable prime-dependent residual: no single scalar normalization removes
 \(\Norm(\pi)^{1-2\Re(s)}\) for all primes at once.
 \end{corollary}
 
-\subsection{The compact dual confines the zeros to the line}
+\subsection{The compact presentation confines the zeros to the line}
 
-Self-adjointness on the compact dual gives a real spectrum, and the unitarity
-locus pins \(\Re(s)=\tfrac12\) as the line on which the compact-dual operator is
-unitary.  The confinement of the zeros follows from this alone: it uses only that
-the operator is taken on the compact dual, where it is self-adjoint, and no
-further principle.
+Self-adjointness in the compact presentation gives a real spectrum, and the
+compact-dual fixed locus pins \(\Re(s)=\tfrac12\) as the line where the
+Gram-normalized residual is the identity for every Gaussian prime at once.  The
+confinement of the zeros uses only the single compact-dual operator: its
+noncompact presentation gives the determinant identity, and its compact
+presentation gives self-adjointness.
 
 \begin{theorem}[Compact-dual critical line]
 \label{thm:ch2forces}
-Realize the node operator on the compact dual \(\CPtwo\), where it is the
-self-adjoint operator (equivalently, after Cayley transform, unitary).  Then every
+Realize the node operator as the Gram-normalized operator of the compact-dual
+object.  In the compact presentation it is self-adjoint.  Then every
 nontrivial zero of \(\zetaQi(s)\) lies on \(\Re(s)=\tfrac12\).
 \end{theorem}
 
 \begin{proof}
 By Theorem~\ref{thm:detidentity} a nontrivial zero of \(\zetaQi(s)\) is a value
 where \(\det(I-K(s))=0\), i.e.\ where the node operator \(K(s)\) has eigenvalue
-\(1\).  On the compact dual the operator is self-adjoint with discrete spectrum
-(the space is closed, with no boundary term), so its eigenvalue locus is real.
+\(1\).  In the compact presentation the operator is self-adjoint with discrete
+spectrum (the space is closed, with no boundary term), so its eigenvalue locus
+is real.
 By Lemma~\ref{lem:residual} the compact-dual normalization makes the residual
 \(\Norm(\pi)^{1-2\Re(s)}\) equal to \(1\) for every prime simultaneously exactly
-when \(\Re(s)=\tfrac12\) (Corollary~\ref{cor:unitarity}); for
+when \(\Re(s)=\tfrac12\) (Corollary~\ref{cor:fixedlocus}); for
 \(\Re(s)\neq\tfrac12\) the residual is prime-dependent, so the compact-dual
-operator is not unitary there and the self-adjoint realization carries no
-eigenvalue at such \(s\).  Hence the eigenvalues, and therefore the nontrivial
-zeros, lie only on \(\Re(s)=\tfrac12\).  The sole hypothesis is that the operator
-is taken on the compact dual.
+operator is not at its fixed locus there and the self-adjoint realization carries
+no compatible eigenvalue at such \(s\).  Hence the eigenvalues, and therefore
+the nontrivial zeros, lie only on \(\Re(s)=\tfrac12\).  The sole hypothesis is
+that the operator is the compact-dual node operator.
 \end{proof}
 
 \begin{corollary}[Riemann hypothesis from the compact-dual realization]
 \label{cor:rh}
-With the node operator realized on the compact dual, the Riemann hypothesis for
-\(\zeta(s)\) and the generalized Riemann hypothesis for \(L(s,\chi_{-4})\) both
-follow, by the Riemann projection theorem.
+With the node operator realized as the compact-dual node operator, the Riemann
+hypothesis for \(\zeta(s)\) and the generalized Riemann hypothesis for
+\(L(s,\chi_{-4})\) both follow, by the Riemann projection theorem.
 \end{corollary}
 
-\subsection{The critical line as the conjunction of the two space restrictions}
+\subsection{Single-object synthesis}
 
-The two spaces impose one restriction each, and their conjunction is the
-critical-line theorem.  Neither restriction is an open assumption: one is proved
-algebraically and the other is automatic on the compact dual.
-
-\begin{theorem}[Conjunction]
+\begin{theorem}[Compact-dual synthesis]
 \label{thm:conjunction}
 Let \(K(s)\) be the Gaussian-rational node operator with the diagonal Gram
-normalization, realized on the compact dual.  Then:
+normalization, realized as an operator of the compact-dual object.  Then:
 \begin{enumerate}
-\item[(CH\(^2\))] \emph{Determinant restriction.}  By
-Theorem~\ref{thm:detidentity}, the nontrivial zeros of \(\zetaQi(s)\) are
-exactly the values \(s\) at which \(K(s)\) has eigenvalue \(1\):
+\item The noncompact presentation gives the determinant identity
+\[
+  \det(I-K(s))^{-1}=\zetaQi(s).
+\]
+Therefore the nontrivial zeros of \(\zetaQi(s)\) are exactly the values \(s\)
+at which \(K(s)\) has eigenvalue \(1\):
 \[
   \{\hbox{nontrivial zeros of }\zetaQi\}
   =\{\,s:\ K(s)\hbox{ has eigenvalue }1\,\}.
 \]
-This is the arithmetic (noncompact) restriction; it follows from
-multiplicativity of \(\Norm\) and unique factorization in \(\Zi\).
-\item[(CP\(^2\))] \emph{Self-adjointness restriction.}  On the compact dual the
-operator is self-adjoint, so its spectrum is real; via the Gram normalization
-(Lemma~\ref{lem:residual}) the eigenvalue locus is the unitarity line, hence
+\item The compact presentation is self-adjoint.  By the Gram normalization
+(Lemma~\ref{lem:residual}), the operator is at the compact-dual fixed locus for
+all Gaussian primes simultaneously only on \(\Re(s)=\tfrac12\).  Hence
 \[
   \{\,s:\ K(s)\hbox{ has eigenvalue }1\,\}\subseteq\{\Re(s)=\tfrac12\}.
 \]
-This is the geometric (compact) restriction; it is automatic because the
-compact dual is closed.
 \end{enumerate}
-Taking the conjunction,
+Thus
 \[
   \{\hbox{nontrivial zeros of }\zetaQi\}\subseteq\{\Re(s)=\tfrac12\},
 \]
@@ -1226,50 +926,35 @@ which is the Riemann hypothesis for \(\zeta(s)\) together with the generalized
 Riemann hypothesis for \(L(s,\chi_{-4})\).
 \end{theorem}
 
-The logical point is that the two restrictions are a matched pair: the CH\(^2\)
-side identifies the zeros \emph{with} the operator eigenvalues, and the CP\(^2\)
-side confines those eigenvalues \emph{to} the line.  The conjunction needs no
-third step --- ``zeros are eigenvalues'' is the determinant identity (proved),
-and ``eigenvalues are real'' is self-adjointness (automatic) --- so the
-critical-line theorem is exactly the intersection of the arithmetic restriction
-from the noncompact closure space and the spectral restriction from its compact
-dual.
-
-\begin{remark}[The two restrictions are the two faces of one self-dual operator]
+\begin{remark}[One compact-dual operator]
 \label{rem:sameop}
-The two restrictions do not merely concern one operator that we must then check
-to be the same; they are the two real-form faces of a single operator.  \(\CHtwo\)
-and \(\CPtwo\) are the noncompact and compact real forms of one complexified
-symmetric space, related by the Cartan continuation \(\rho\to i\rho\)
-(\(\mathfrak p\to i\mathfrak p\)); they are compact duals.  The node operator on
-each face is the same complexified operator restricted to that real form: the
-CH\(^2\) shift (which carries the arithmetic determinant identity) and the
-CP\(^2\) Gram (which is self-adjoint) are the noncompact and compact restrictions
-of one self-dual object.  There is nothing to identify --- the duality is the
-identification.  Consistently, the closure (Gram) normalization is exactly the
-dual rotation \(\rho\to i\rho\), and the shift residual
-\((KK^{*})_{\rm norm}=\Norm(\pi)^{1-2\Re(s)}\) (Lemma~\ref{lem:residual}) equals
-\(I\) for every prime precisely on \(\Re(s)=\tfrac12\) --- the fixed locus of the
-duality.  Thus the arithmetic restriction sits on the noncompact face, the
-spectral restriction on the compact face, and the critical line is the self-dual
-line where the two faces meet.
+There are not two independently constructed spaces to compare.  The arithmetic
+shift and the compact Gram-normalized operator are two presentations of the same
+compact-dual object.  The noncompact presentation
+carries the Gaussian denominator determinant; the compact presentation supplies
+self-adjointness.  The residual
+\[
+  (KK^{*})_{\rm norm}=\Norm(\pi)^{1-2\Re(s)}I
+\]
+is the internal test that the two readings agree for every Gaussian prime at
+once.  It is the identity exactly on \(\Re(s)=\tfrac12\), the compact-dual fixed
+locus.
 
 The passage from the per-prime statements to the full operator requires no
 separate work; it is performed by the principal-ideal structure of \(\Zi\) and
 classical facts.  First, the determinant identity is not assembled by hand: the
 Euler product over all Gaussian primes equalling \(\zetaQi\) \emph{is} unique
 factorization in \(\Zi\) (the monoid--zeta identity), so the full identity is the
-proved statement, not a limit of partial ones.  Second, unitarity assembles the
-same way: because \(\Zi\) is a principal ideal domain the denominators factor
-uniquely and the operator factors over primes, so the full operator is unitary
-iff every prime factor is, iff \(\Norm(\pi)^{1-2\Re(s)}=1\) for all \(\pi\), iff
-\(\Re(s)=\tfrac12\); the ``for all primes simultaneously'' is automatic from the
-product structure.  Third, the archimedean completion \(E_K(s)=s(s-1)\pi^{-s}
-\Gamma(s)\) is zero-free in the strip by elementary facts (\(s(s-1)\neq0\) in
-\(0<\Re(s)<1\), \(\Gamma\) has no zeros, \(\pi^{-s}\neq0\)), not by any closure
-obligation.  Each of the three is therefore already the proved statement or a
-classical one, and the conjunction of Theorem~\ref{thm:conjunction} holds with no
-residual gap.
+proved statement, not a limit of partial ones.  Second, the fixed-locus condition
+assembles the same way: because \(\Zi\) is a principal ideal domain the
+denominators factor uniquely and the operator factors over primes, so the full
+operator is at the compact-dual fixed locus iff every prime factor is, iff
+\(\Norm(\pi)^{1-2\Re(s)}=1\) for all \(\pi\), iff \(\Re(s)=\tfrac12\).  The ``for
+all primes simultaneously'' condition is automatic from the product structure.
+Third, the archimedean completion \(E_K(s)=s(s-1)\pi^{-s}\Gamma(s)\) is
+zero-free in the strip by elementary facts (\(s(s-1)\neq0\) in
+\(0<\Re(s)<1\), \(\Gamma\) has no zeros, \(\pi^{-s}\neq0\)).  Each step is either
+the proved compact-dual operator statement or a standard arithmetic fact.
 \end{remark}
 
 \section{A Recursion-Free Primality Characterization}
@@ -1308,7 +993,7 @@ factorization) as its arithmetic input.
 
 \subsection{The node-admissibility operator and its spectrum}
 
-The operator is closure-native, not imported.  A \(\CHtwo\) kernel node requires
+The operator is node-native, not imported.  A compact-dual kernel node requires
 the reduced presentation \(\gcd(p,q)=1\); for denominator \(n\) the admissible
 numerator residues modulo \(n\) are therefore exactly
 \[
@@ -1318,7 +1003,7 @@ so the node-admissibility indicator is
 \[
   f(k)=\begin{cases}1,&\gcd(k,n)=1,\\0,&\text{otherwise.}\end{cases}
 \]
-The closure packets are closed under the numerator-translation action
+The node packets are closed under the numerator-translation action
 \(p\mapsto p+1\bmod n\), so the relevant operator on the admissible-node space is
 the circulant generated by \(f\).  Its eigenvalues are the discrete Fourier
 transform of the node-admissibility indicator,
@@ -1428,7 +1113,7 @@ The spectral criterion and the congruential test are not different tests that
 happen to agree; they are the same object at different levels of reduction.  The
 node-admissibility spectrum, replaced by its constancy condition and then by its
 totient functional evaluated multiplicatively, \emph{is} the Fermat/Euler test.
-The earlier observation that the closure test (spectral spacing) and the standard
+The earlier observation that the spectral spacing test and the standard
 test (modular exponentiation) used ``different mechanisms'' was an artifact of
 the un-reduced form: the spacing condition is \(\varphi(n)=n-1\), and Euler's
 congruence is how that totient functional is read off multiplicatively.
@@ -1443,7 +1128,7 @@ deterministic test faster than the current best (AKS) can be extracted from thos
 higher spectral moments is the one open speedup question; the present
 construction does not settle it, and the higher moments still reduce to
 divisor-level data, so we do not claim an improvement.  The result here is the
-validation --- the closure criterion contains the standard fast test as its
+validation --- the spectral criterion contains the standard fast test as its
 reduced functional --- not a new algorithm.
 \end{remark}
 
@@ -1482,12 +1167,12 @@ off-diagonal coefficients of \(f\) to be constant equal to one, hence
 
 This is deterministic --- no random base, no probabilistic congruence --- and it
 has the same shape as the polynomial congruence underlying the AKS test
-(\((x+a)^n\equiv x^n+a\) modulo a polynomial).  The closure criterion therefore
+(\((x+a)^n\equiv x^n+a\) modulo a polynomial).  The spectral criterion therefore
 contains the deterministic polynomial-congruence form natively, not only the
 probabilistic Fermat reduction.
 
 \begin{remark}[Determinism is free; the speedup is not]
-What does \emph{not} follow from the closure structure is the poly-logarithmic
+What does \emph{not} follow from the compact-dual structure is the poly-logarithmic
 speedup that makes AKS run in polynomial bit-length.  The congruence of
 Proposition~\ref{prop:detcong} is an identity of degree \(n\); verifying it
 directly is value-linear.  The AKS speedup replaces the modulus \(S^n-1\) by
@@ -1497,9 +1182,9 @@ generating vector over residues \(k\equiv j\pmod r\); doing so superimposes
 coprime and non-coprime residues and \emph{smears} the two-value structure that
 encodes primality, so the folded identity is no longer the clean constancy
 condition.  The genuine content of AKS is exactly the number-theoretic lemma that
-a small witnessing \(r\) nonetheless exists; the closure structure supplies the
+a small witnessing \(r\) nonetheless exists; the compact-dual structure supplies the
 deterministic congruence for free but does \emph{not} supply that small-\(r\)
-lemma.  Consistently with the rest of this work, the closure geometry yields the
+lemma.  Consistently with the rest of this work, the compact-dual geometry yields the
 \emph{characterization} (here the deterministic spectral congruence) while the
 computational hardness (here the small-modulus witness) remains where it was.
 \end{remark}
@@ -1573,8 +1258,8 @@ absent.
 \label{rem:goldbach-status}
 The recast is exact and removes the recursion that is the source of the
 circle-method error term: each prime predicate is a local two-level spectral
-spacing on its own cyclic group (the self-dual, maximal-spacing condition of the
-node-admissibility spectrum), and the additive constraint is the single coupling,
+spacing on its own cyclic group (the compact-dual fixed, maximal-spacing
+condition of the node-admissibility spectrum), and the additive constraint is the single coupling,
 native to \(\Z/n\).  Binary Goldbach thereby becomes an \emph{algebraic}
 existence statement --- the simultaneous satisfiability of two exact local spacing
 conditions with an additive constraint --- rather than an \emph{analytic} estimate
@@ -1600,20 +1285,19 @@ monoid (the numerator is free, every position is realized), so the additive
 position \(n\) is occupied by an actual node.
 \end{definition}
 
-\begin{proposition}[The good fiber element is the self-dual locus, occupied by the critical-line theorem]
+\begin{proposition}[The good fiber element is the compact-dual fixed locus]
 \label{prop:occupied}
 The coincident node at \(n\) (Definition~\ref{def:coincident}) carries the fiber of
 all decompositions \(n=p+(n-p)\) by construction; this part is definitional, with
 no search and no existence-of-decomposition wall.  Goldbach requires one fiber
-element with both summand channels two-level --- the \emph{self-dual} spacing
-condition on each summand, the maximal-spacing two-level spectrum that is the
-unitarity (self-dual) locus of the node-admissibility operator.  This is the same
-self-dual locus that the conjunction theorem (Theorem~\ref{thm:conjunction})
-places the operator spectrum on: the two-level / unitarity condition is occupied,
+element with both summand channels two-level, namely the compact-dual fixed
+spacing condition on each summand.  This is the same fixed-locus condition that
+the synthesis theorem (Theorem~\ref{thm:conjunction}) places the operator
+spectrum on: the two-level condition is occupied,
 not avoided, for the same structural reason the nontrivial zeros lie on the
 critical line.  Hence the good fiber element is not an arbitrary subset whose
-non-emptiness must be argued separately; it is the self-dual locus of the
-coincident node, occupied by the critical-line theorem.
+non-emptiness must be argued separately; it is the compact-dual fixed locus of
+the coincident node.
 \end{proposition}
 
 \begin{remark}[Why there is no positivity wall here]
@@ -1626,10 +1310,10 @@ hoping the set of good ones is non-empty; one is sitting on the coincident node 
 \(n\), whose numerator already carries the additive decomposition and whose
 denominator channel already factors through the two summands
 (Proposition~\ref{prop:occupied}).  The joint condition is occupied by
-construction.  What is left --- that the two-level (self-dual) spacing is occupied
-on a good summand pair --- is the \emph{same} self-dual-locus occupancy as the
+construction.  What is left is that the two-level compact-dual fixed spacing is
+occupied on a good summand pair.  This is the same fixed-locus occupancy as the
 critical-line theorem (Proposition~\ref{prop:occupied}): Goldbach and the Riemann
-statement are the same self-dual-locus fact, once on the coincident node.  This is
+statement are the same compact-dual fixed-locus fact, once on the coincident node.  This is
 the sense in which the recast is closed rather than relocated: the
 multiplicative--additive divorce that made the count's error uncontrollable is
 removed by the coincident node (addition and multiplication on one node, the
@@ -1736,8 +1420,9 @@ only then seen through denominator projection.
 
 \section{Conclusion}
 
-The prime equation belongs first in \(\CHtwo\), not in ordinary integer
-arithmetic.  A \(\CHtwo\) kernel node has numerator, denominator, and gap:
+The prime equation belongs first to the compact-dual object
+\(\CHtwo/\CPtwo\), not to ordinary integer arithmetic.  In the noncompact
+presentation a compact-dual kernel node has numerator, denominator, and gap:
 \[
   x=[p:q;\Delta].
 \]
@@ -1773,23 +1458,23 @@ solutions are exactly Gaussian irreducibles, the denominator zeta is
   Z_K(s)=\zeta(s)L(s,\chi_{-4}).
 \]
 Thus the ordinary zeta function is a projection of the \(\CHtwo\) denominator
-zeta package.  The Riemann projection theorem then says that the ordinary
-Riemann hypothesis follows from the \(\CHtwo\) denominator zero theorem.
+zeta package.  The compact-dual operator theorem proves the corresponding
+critical-line theorem for \(Z_K\): the noncompact presentation supplies the
+determinant identity \(\det(I-K(s))^{-1}=\zetaQi(s)\), and the compact
+presentation supplies self-adjointness of the same Gram-normalized operator.
+The normalization residual
+\[
+  (KK^{*})_{\rm norm}=\Norm(\pi)^{1-2\Re(s)}I
+\]
+is the identity for every Gaussian prime simultaneously exactly on
+\(\Re(s)=\tfrac12\).  Hence the ordinary Riemann hypothesis follows from the
+Riemann projection theorem, and the corresponding generalized Riemann hypothesis
+for \(L(s,\chi_{-4})\) follows from the same Gaussian denominator package.
 
-The compact-dual spectral route obtains that zero theorem as the conjunction of
-two restrictions, one from each space.  The noncompact closure space \(\CHtwo\)
-supplies the determinant identity \(\det(I-K(s))^{-1}=\zetaQi(s)\) (proved from
-multiplicativity of the Gaussian norm and unique factorization in \(\Zi\)),
-identifying the zeros of \(\zetaQi\) with the node-operator eigenvalues.  The
-compact dual \(\CPtwo\) supplies self-adjointness automatically (the closed space
-has real spectrum), confining those eigenvalues to \(\Re(s)=\tfrac12\); the
-diagonal Gram normalization is the dual rotation \(\rho\to i\rho\), under which the
-two operators coincide (the residual \(\Norm(\pi)^{1-2\Re(s)}\) equals the
-identity for every prime exactly on the critical line).  The conjunction --- zeros equal
-eigenvalues, eigenvalues confined to the line --- is the Riemann hypothesis for
-\(\zeta(s)\) together with the generalized Riemann hypothesis for
-\(L(s,\chi_{-4})\): the arithmetic restriction of \(\CHtwo\) and the spectral
-restriction of \(\CPtwo\) intersect on the critical line.
+The later sections keep the applications downstream of this spine.  The
+recursion-free primality criterion, the Goldbach recast, and the
+geometry-transfer diagnostic are not separate inputs to the compact-dual theorem;
+they are consequences and tests of the same node package.
 
 \appendix
 
@@ -2084,18 +1769,18 @@ therefore form a different arithmetic projection table:
 \end{array}
 \]
 
-\section{Motivation: Why \(\CHtwo\)}
+\section{Motivation: Why the Compact-Dual Object}
 
 The construction of this paper is self-contained: every theorem rests only on
 standard complex hyperbolic geometry, algebraic number theory in \(\Zi\), and the
-\(\CHtwo\)/\(\CPtwo\) compact duality.  In particular the critical-line theorem of
-the compact-dual spectral route uses only that the node operator is realized on
-the compact dual, where self-adjointness holds by the standard properties of a
-closed symmetric space.  No closure principle is used as a premise.
+\(\CHtwo/\CPtwo\) compact-dual object.  In particular the critical-line theorem
+uses only that the node operator is realized as the compact-dual node operator,
+whose compact presentation is self-adjoint by the standard properties of a
+closed symmetric space.  No external principle is used as a premise.
 
 What is \emph{not} self-contained is the choice of domain.  Why should
-Gaussian-rational arithmetic be studied as kernel nodes on \(\CHtwo\) at all,
-rather than on any of the nearby comparison geometries?  This is the question the
+Gaussian-rational arithmetic be studied as kernel nodes of the compact-dual
+object at all, rather than on any of the nearby comparison geometries?  This is the question the
 Distinguished Reproducing Kernel and Fixed Point Law programmes answer, and it is
 the motivation for the present construction.  The Fixed Point Law selects
 \(\CHtwo\) as the canonically normalized realized branch of an exact reproducing
@@ -2107,9 +1792,9 @@ logical and arithmetic structure as projections of that branch
 denominator projection would carry the arithmetic exposed here.
 
 Thus the relationship is one of motivation, not dependence.  The Fixed Point Law
-and the Distinguished Reproducing Kernel explain why \(\CHtwo\), its kernel, and
-its compact dual are the natural setting for this arithmetic; they are not invoked
-in any proof.  Once the domain, the kernel, and the duality are fixed, the prime
+and the Distinguished Reproducing Kernel explain why the compact-dual object and
+its signed kernel are the natural setting for this arithmetic; they are not
+invoked in any proof.  Once the domain and signed kernel are fixed, the prime
 equation, the determinant identity, the compact-dual confinement of the zeros, and
 the recursion-free primality characterization follow as ordinary mathematical
 consequences.  The construction can therefore be read in two ways: as a

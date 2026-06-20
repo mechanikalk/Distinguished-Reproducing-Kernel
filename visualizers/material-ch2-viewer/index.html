@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Material Compact-Dual Transform Viewer</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --panel: #f8fafc;
+      --line: #d8dee9;
+      --paper: #ffffff;
+      --ch2: #2563eb;
+      --cp2: #dc2626;
+      --na: #38bdf8;
+      --cl: #22c55e;
+      --hot: #f97316;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(720px, 1fr) 360px;
+      gap: 16px;
+      padding: 16px;
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+    .stage {
+      position: relative;
+      min-height: 660px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 660px;
+      display: block;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .toolbar {
+      position: absolute;
+      z-index: 4;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 8px;
+      border: 1px solid rgba(203, 213, 225, 0.92);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .group.wide { flex: 1 1 190px; }
+    .title {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    button, select {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      min-height: 29px;
+      padding: 5px 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.active {
+      color: #fff;
+      border-color: #0f172a;
+      background: #0f172a;
+    }
+    select {
+      width: 100%;
+      min-width: 150px;
+      font-weight: 650;
+    }
+    .range {
+      display: grid;
+      grid-template-columns: auto minmax(88px, 1fr);
+      align-items: center;
+      gap: 5px;
+      min-width: 145px;
+    }
+    .range label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .range input { width: 100%; }
+    .key {
+      position: absolute;
+      z-index: 3;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 6px 10px;
+      padding: 9px 10px;
+      border: 1px solid rgba(203, 213, 225, 0.90);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+      backdrop-filter: blur(10px);
+    }
+    .key div {
+      font-size: 11px;
+      line-height: 1.2;
+      color: #334155;
+    }
+    .swatch {
+      display: inline-block;
+      width: 22px;
+      height: 3px;
+      margin-right: 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      background: var(--ink);
+    }
+    aside {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 15px;
+      overflow: auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+    h2 {
+      margin: 18px 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    p {
+      margin: 7px 0;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #eef2f7;
+      color: #0f172a;
+      font-size: 12px;
+    }
+    .cards {
+      display: grid;
+      gap: 8px;
+    }
+    .card {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .card strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+    .card span, .card li {
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .card ul {
+      margin: 5px 0 0 18px;
+      padding: 0;
+    }
+    .metric {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: baseline;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 5px 0;
+      font-size: 13px;
+    }
+    .metric:last-child { border-bottom: 0; }
+    .metric b { color: #0f172a; }
+    @media (max-width: 1040px) {
+      main { grid-template-columns: 1fr; }
+      .stage, canvas { min-height: 620px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <canvas id="view" width="1280" height="820" aria-label="Material compact-dual transform viewer"></canvas>
+    <nav class="toolbar" aria-label="Material transform controls">
+      <div class="group wide">
+        <span class="title">Material</span>
+        <select id="materialSelect">
+          <option value="nacl">NaCl rock salt</option>
+        </select>
+      </div>
+      <div class="group">
+        <span class="title">View</span>
+        <button data-view="space" class="active">Atoms</button>
+        <button data-view="cp2">CP2</button>
+        <button data-view="ch2">CH2 Req.</button>
+        <button data-view="r3electron">R3 e-</button>
+        <button data-view="overlay">Dual</button>
+      </div>
+      <div class="group">
+        <span class="title">Field</span>
+        <button data-field="theta" class="active">theta</button>
+        <button data-field="alpha">alpha</button>
+        <button data-field="electron">e-</button>
+        <button data-field="both">both</button>
+      </div>
+      <div class="range">
+        <label for="cells">Cells <output id="cellsValue">10</output></label>
+        <input id="cells" type="range" min="1" max="10" step="1" value="10" />
+      </div>
+      <div class="range">
+        <label for="hmax">Modes <output id="hmaxValue">8</output></label>
+        <input id="hmax" type="range" min="2" max="14" step="1" value="8" />
+      </div>
+      <div class="range">
+        <label for="temp">K <output id="tempValue">300</output></label>
+        <input id="temp" type="range" min="50" max="900" step="10" value="300" />
+      </div>
+      <div class="range">
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="0.72" max="1.85" step="0.01" value="1.06" />
+      </div>
+      <button id="reset">Reset</button>
+    </nav>
+    <div class="key" aria-label="Material transform key">
+      <div><span class="swatch" style="background:var(--na)"></span>Na+ compact/direct sites</div>
+      <div><span class="swatch" style="background:var(--cl)"></span>Cl- compact/direct sites</div>
+      <div><span class="swatch" style="background:var(--cp2)"></span>CP2 shell-assigned points</div>
+      <div><span class="swatch" style="background:var(--ch2)"></span>CH2 closure-requirement field</div>
+      <div><span class="swatch" style="background:#7dd3fc"></span>inverse R3 electron-density readout</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#f8fafc,#f97316)"></span>theta phase; alpha uses green/purple</div>
+    </div>
+  </section>
+  <aside>
+    <h1>Material Compact-Dual Transform</h1>
+    <p>
+      This viewer lifts atom positions to CP2 compact points, assigns each point a CH2-derived
+      electrical shell packet, then expands each finite CP2 point into wave-like CH2 closure requirements.
+    </p>
+    <p>
+      First target: a finite <code>N x N x N</code> rock-salt packet. Atoms view shows the direct
+      packet. CP2 view shows the compact shell-assigned packet. CH2 view shows the induced closure
+      requirements after the CH2 filling law and response denominator.
+    </p>
+
+    <h2>Packet</h2>
+    <div class="cards" id="packetCards"></div>
+
+    <h2>Shell Assignment</h2>
+    <div class="cards" id="propertyCards"></div>
+
+    <h2>Dominant CH2 Requirements</h2>
+    <div class="cards" id="peakCards"></div>
+  </aside>
+</main>
+
+<script>
+const canvas = document.getElementById("view");
+const ctx = canvas.getContext("2d");
+const materialSelect = document.getElementById("materialSelect");
+const cellsEl = document.getElementById("cells");
+const cellsValue = document.getElementById("cellsValue");
+const hmaxEl = document.getElementById("hmax");
+const hmaxValue = document.getElementById("hmaxValue");
+const tempEl = document.getElementById("temp");
+const tempValue = document.getElementById("tempValue");
+const zoomEl = document.getElementById("zoom");
+const reset = document.getElementById("reset");
+const viewButtons = Array.from(document.querySelectorAll("button[data-view]"));
+const fieldButtons = Array.from(document.querySelectorAll("button[data-field]"));
+const packetCards = document.getElementById("packetCards");
+const propertyCards = document.getElementById("propertyCards");
+const peakCards = document.getElementById("peakCards");
+
+const materials = {
+  nacl: {
+    name: "NaCl rock salt",
+    formula: "NaCl",
+    latticeA: 5.64,
+    bandGapEV: 8.5,
+    refractiveIndex: 1.54,
+    ions: {
+      Na: {
+        atomicNumber: 11,
+        oxidation: 1,
+        electronCount: 10,
+        massAmu: 22.99,
+        polarizability: 0.18,
+        spin: 0,
+        coordination: "octahedral cation",
+        color: "#38bdf8",
+        radius: 2.7,
+        label: "Na+"
+      },
+      Cl: {
+        atomicNumber: 17,
+        oxidation: -1,
+        electronCount: 18,
+        massAmu: 35.45,
+        polarizability: 3.66,
+        spin: 0,
+        coordination: "fcc anion",
+        color: "#22c55e",
+        radius: 3.2,
+        label: "Cl-"
+      }
+    },
+    basis: [
+      {ion: "Cl", p: [0, 0, 0]},
+      {ion: "Cl", p: [0, 0.5, 0.5]},
+      {ion: "Cl", p: [0.5, 0, 0.5]},
+      {ion: "Cl", p: [0.5, 0.5, 0]},
+      {ion: "Na", p: [0.5, 0, 0]},
+      {ion: "Na", p: [0, 0.5, 0]},
+      {ion: "Na", p: [0, 0, 0.5]},
+      {ion: "Na", p: [0.5, 0.5, 0.5]}
+    ]
+  }
+};
+
+const ALPHA_STAR = 0.78;
+const SPDF = "spdfgh";
+const NOBLE_CLOSURES = [2, 10, 18, 36, 54, 86];
+const CHANNEL_KEYS = ["theta", "alpha", "electron", "shell", "charge", "frontier", "closure"];
+const EXACT_REQUIREMENT_LIMIT = 128;
+const MIN_CLOSURE_G = 0.5;
+
+let viewMode = "space";
+let fieldMode = "theta";
+let yaw = -0.68;
+let pitch = 0.48;
+let dragging = false;
+let last = {x: 0, y: 0};
+
+function cells() {
+  return Math.max(1, Math.min(10, Math.round(Number(cellsEl.value) || 10)));
+}
+
+function hmax() {
+  return Math.max(2, Math.min(14, Math.round(Number(hmaxEl.value) || 8)));
+}
+
+function temperature() {
+  return Math.max(50, Math.min(900, Math.round(Number(tempEl.value) || 300)));
+}
+
+function material() {
+  return materials[materialSelect.value] || materials.nacl;
+}
+
+function updateReadouts() {
+  cellsValue.textContent = String(cells());
+  hmaxValue.textContent = String(hmax());
+  tempValue.textContent = String(temperature());
+}
+
+function rotate(p) {
+  let [x, y, z] = p;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = cy * x + sy * z;
+  const z1 = -sy * x + cy * z;
+  const y1 = cp * y - sp * z1;
+  const z2 = sp * y + cp * z1;
+  return [x1, y1, z2];
+}
+
+function project(p, panel = "main") {
+  const [x, y, z] = rotate(p);
+  const base = Math.min(canvas.width, canvas.height);
+  const zoom = Number(zoomEl.value);
+  const scale = base * (panel === "main" ? 0.36 : 0.205) * zoom;
+  let cx = canvas.width * 0.50;
+  if (panel === "left") cx = canvas.width * 0.20;
+  if (panel === "center") cx = canvas.width * 0.50;
+  if (panel === "right") cx = canvas.width * 0.80;
+  return [cx + x * scale, canvas.height * 0.54 - y * scale, z];
+}
+
+function drawText(text, x, y, color, size = 14, align = "center", weight = "700") {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawLine(a, b, color, width = 1, alpha = 1, panel = "main", dash = []) {
+  const p = project(a, panel);
+  const q = project(b, panel);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  ctx.moveTo(p[0], p[1]);
+  ctx.lineTo(q[0], q[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoint(p, color, radius = 3, alpha = 1, panel = "main") {
+  const q = project(p, panel);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(q[0], q[1], radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAxes(panel = "main", labelPrefix = "") {
+  drawLine([-1.12, 0, 0], [1.12, 0, 0], "#94a3b8", 1, 0.75, panel);
+  drawLine([0, -1.12, 0], [0, 1.12, 0], "#94a3b8", 1, 0.75, panel);
+  drawLine([0, 0, -1.12], [0, 0, 1.12], "#94a3b8", 1, 0.75, panel);
+  const labels = ["x", "y", "z"];
+  for (let i = 0; i < 3; i++) {
+    const p = [0, 0, 0];
+    p[i] = 1.22;
+    const q = project(p, panel);
+    drawText(labelPrefix + labels[i], q[0], q[1], "#64748b", 12, "center", "700");
+  }
+}
+
+function cubeEdges() {
+  const pts = [];
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) pts.push([x, y, z]);
+  const edges = [];
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.abs(pts[i][0] - pts[j][0]) + Math.abs(pts[i][1] - pts[j][1]) + Math.abs(pts[i][2] - pts[j][2]);
+      if (d === 2) edges.push([pts[i], pts[j]]);
+    }
+  }
+  return edges;
+}
+
+function directSites(mat, n) {
+  const sites = [];
+  const scale = 1 / (n * 0.62);
+  const center = n / 2;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      for (let k = 0; k < n; k++) {
+        for (const b of mat.basis) {
+          const cell = [
+            i + b.p[0] - center,
+            j + b.p[1] - center,
+            k + b.p[2] - center
+          ];
+          const p = [
+            cell[0] * scale,
+            cell[1] * scale,
+            cell[2] * scale
+          ];
+          sites.push({ion: b.ion, p, cell, phaseP: [cell[0] / n, cell[1] / n, cell[2] / n]});
+        }
+      }
+    }
+  }
+  return sites;
+}
+
+function sLabel(n, k) {
+  return n + k + 1;
+}
+
+function lambdaMode(n, k) {
+  const s = sLabel(n, k);
+  return s * (s + 2);
+}
+
+function ellMode(n, k) {
+  return n + k;
+}
+
+function subpieceCapacity(k) {
+  return 2 * (2 * k + 1);
+}
+
+function nodeCoupling(n) {
+  return n + 1;
+}
+
+function fillEnergy(n, k, Z, alpha = ALPHA_STAR) {
+  const s = sLabel(n, k);
+  return s - alpha * Z * nodeCoupling(n) / (s * (s + 2));
+}
+
+function allModes(maxS = 9) {
+  const modes = [];
+  for (let s = 1; s <= maxS; s++) {
+    for (let k = 0; k < s; k++) modes.push([s - 1 - k, k]);
+  }
+  return modes;
+}
+
+function spectroscopicLabel(n, k, prior) {
+  const count = prior.filter(([nn, kk]) => kk === k).length + 1;
+  return `${k + count}${SPDF[k] || "?"}`;
+}
+
+function runFill(electronCount, alpha = ALPHA_STAR) {
+  const modes = allModes(9);
+  const filled = new Set();
+  const prior = [];
+  const sequence = [];
+  let occupied = 0;
+  while (occupied < electronCount) {
+    let best = null;
+    let bestEnergy = Infinity;
+    for (const [n, k] of modes) {
+      const id = `${n},${k}`;
+      if (filled.has(id)) continue;
+      const energy = fillEnergy(n, k, occupied + 1, alpha);
+      if (energy < bestEnergy - 1e-12) {
+        bestEnergy = energy;
+        best = [n, k];
+      }
+    }
+    const [n, k] = best;
+    const cap = subpieceCapacity(k);
+    const occ = Math.min(cap, electronCount - occupied);
+    const orbital = {
+      n,
+      k,
+      label: spectroscopicLabel(n, k, prior),
+      s: sLabel(n, k),
+      ell: ellMode(n, k),
+      lambda: lambdaMode(n, k),
+      cap,
+      occ,
+      Z0: occupied + 1,
+      Z1: occupied + occ,
+      energyAtChoice: bestEnergy
+    };
+    orbital.sourceCoupling = nodeCoupling(n) / orbital.lambda;
+    sequence.push(orbital);
+    prior.push([n, k]);
+    filled.add(`${n},${k}`);
+    occupied += occ;
+  }
+  return sequence;
+}
+
+const shellPacketCache = new Map();
+const requirementCache = new Map();
+const cp2SitesCache = new Map();
+const finitePacketCache = new Map();
+
+function shellPacket(mat, ionKey) {
+  const ion = mat.ions[ionKey];
+  const key = `${mat.name}:${ionKey}:${ion.electronCount}:${ion.atomicNumber}:${ion.oxidation}`;
+  if (shellPacketCache.has(key)) return shellPacketCache.get(key);
+  const modes = runFill(ion.electronCount).map(mode => {
+    const siteEnergy = fillEnergy(mode.n, mode.k, ion.atomicNumber);
+    const binding = mode.s - siteEnergy;
+    return {
+      ...mode,
+      siteEnergy,
+      binding,
+      y6: ((-2 * mode.n + 3 * mode.k) % 6 + 6) % 6
+    };
+  });
+  const frontier = modes[modes.length - 1];
+  const closure = NOBLE_CLOSURES.includes(ion.electronCount);
+  const shellWeight = modes.reduce((sum, mode) => sum + mode.occ * Math.max(mode.binding, 0), 0);
+  const avgEnergy = modes.reduce((sum, mode) => sum + mode.occ * mode.siteEnergy, 0) / Math.max(ion.electronCount, 1);
+  const thetaStrength = shellWeight;
+  const alphaStrength = ion.polarizability * (closure ? 1 : 1 + (frontier ? frontier.occ / Math.max(frontier.cap, 1) : 0));
+  const packet = {
+    ionKey,
+    label: ion.label,
+    atomicNumber: ion.atomicNumber,
+    oxidation: ion.oxidation,
+    electronCount: ion.electronCount,
+    coordination: ion.coordination,
+    modes,
+    frontier,
+    closure,
+    shellWeight,
+    thetaStrength,
+    alphaStrength,
+    avgEnergy
+  };
+  shellPacketCache.set(key, packet);
+  return packet;
+}
+
+function cp2Lift(p) {
+  const [x, y, z] = p;
+  const r2 = x * x + y * y + z * z;
+  const denom = Math.sqrt(1 + r2);
+  return {
+    z1: [x / denom, y / denom],
+    z2: [z / denom, 0],
+    p: [x / denom, y / denom, z / denom],
+    fsWeight: 1 / (1 + r2),
+    norm2: r2 / (1 + r2)
+  };
+}
+
+function cp2Sites(mat, n) {
+  const key = `${mat.name}:${n}`;
+  if (cp2SitesCache.has(key)) return cp2SitesCache.get(key);
+  const sites = directSites(mat, n).map(site => ({
+    ...site,
+    cp2: cp2Lift(site.p),
+    shell: shellPacket(mat, site.ion)
+  }));
+  cp2SitesCache.set(key, sites);
+  return sites;
+}
+
+function cp2BasisSites(mat, n = 1) {
+  return mat.basis.map(site => {
+    const centered = [
+      site.p[0] - 0.5,
+      site.p[1] - 0.5,
+      site.p[2] - 0.5
+    ];
+    const cp2 = cp2Lift(centered);
+    return {
+      ...site,
+      phaseP: [centered[0] / n, centered[1] / n, centered[2] / n],
+      cp2,
+      shell: shellPacket(mat, site.ion)
+    };
+  });
+}
+
+function complexAdd(a, b) {
+  return [a[0] + b[0], a[1] + b[1]];
+}
+
+function complexMul(a, b) {
+  return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+}
+
+function complexAbs2(z) {
+  return z[0] * z[0] + z[1] * z[1];
+}
+
+function siteChannelWeights(site) {
+  const shell = site.shell;
+  const closureSign = shell.closure ? 1 : -1;
+  const frontierWeight = shell.frontier ? shell.frontier.occ * Math.max(shell.frontier.binding, 0) : 0;
+  return {
+    theta: shell.thetaStrength,
+    alpha: shell.alphaStrength,
+    electron: shell.electronCount,
+    shell: shell.shellWeight,
+    charge: shell.oxidation * Math.max(shell.shellWeight, 1),
+    frontier: frontierWeight,
+    closure: closureSign * Math.max(shell.shellWeight, 1)
+  };
+}
+
+function buildStructurePacket(sites, h, k, l, normalizer = 1) {
+  const sums = Object.fromEntries(CHANNEL_KEYS.map(key => [key, [0, 0]]));
+  const invNorm = 1 / Math.max(normalizer, 1);
+  for (const site of sites) {
+    const [x, y, z] = site.phaseP || site.cp2.p;
+    const phase = 2 * Math.PI * (h * x + k * y + l * z);
+    const c = Math.cos(phase);
+    const s = Math.sin(phase);
+    const weights = siteChannelWeights(site);
+    const amp = site.cp2.fsWeight * invNorm;
+    for (const key of CHANNEL_KEYS) sums[key] = complexAdd(sums[key], [weights[key] * amp * c, weights[key] * amp * s]);
+  }
+  const intensities = {};
+  const phases = {};
+  let intensity = 0;
+  for (const key of CHANNEL_KEYS) {
+    intensities[key] = complexAbs2(sums[key]);
+    phases[key] = Math.atan2(sums[key][1], sums[key][0]);
+    intensity += intensities[key];
+  }
+  const total = CHANNEL_KEYS.reduce((acc, key) => complexAdd(acc, sums[key]), [0, 0]);
+  return {sums, intensities, phases, intensity, total};
+}
+
+function cp2BasisPacket(mat, n, h, k, l) {
+  return buildStructurePacket(cp2BasisSites(mat, n), h, k, l);
+}
+
+function cp2FinitePacket(mat, n, h, k, l) {
+  const key = `${mat.name}:${n}:${h.toFixed(5)}:${k.toFixed(5)}:${l.toFixed(5)}`;
+  if (finitePacketCache.has(key)) return finitePacketCache.get(key);
+  const packet = buildStructurePacket(cp2Sites(mat, n), h, k, l, n * n * n);
+  finitePacketCache.set(key, packet);
+  return packet;
+}
+
+function updateRequirementFromPacket(req, packet, scale, n, exact = false) {
+  const intensity = packet.intensity * scale;
+  const channels = {};
+  const fieldChannels = {};
+  for (const key of Object.keys(packet.intensities)) {
+    channels[key] = packet.intensities[key] * scale;
+    fieldChannels[key] = channels[key] * n * n * n / req.lambda;
+  }
+  req.intensity = intensity;
+  req.coupling = intensity * n * n * n / req.lambda;
+  req.channels = channels;
+  req.fieldChannels = fieldChannels;
+  req.phases = packet.phases;
+  req.phase = Math.atan2(packet.total[1], packet.total[0]);
+  req.exactFinitePacket = exact;
+}
+
+function finiteLattice1D(q, n) {
+  let out = [0, 0];
+  const center = n / 2;
+  for (let i = 0; i < n; i++) {
+    const phase = 2 * Math.PI * q * (i - center);
+    out = complexAdd(out, [Math.cos(phase), Math.sin(phase)]);
+  }
+  return [out[0] / n, out[1] / n];
+}
+
+function finiteLatticeFactor(qh, qk, ql, n) {
+  return complexMul(complexMul(finiteLattice1D(qh, n), finiteLattice1D(qk, n)), finiteLattice1D(ql, n));
+}
+
+function finiteModeOffsets(n) {
+  return [[0, 0, 0, 1]];
+}
+
+function closureRequirements(mat, n, maxH) {
+  const cacheKey = `${mat.name}:${n}:${maxH}`;
+  if (requirementCache.has(cacheKey)) return requirementCache.get(cacheKey);
+  const requirements = [];
+  const offsets = finiteModeOffsets(n);
+  const gMax = Math.sqrt(3) * (maxH + 1 / Math.max(n, 1));
+  for (let h = -maxH; h <= maxH; h++) {
+    for (let k = -maxH; k <= maxH; k++) {
+      for (let l = -maxH; l <= maxH; l++) {
+        for (const [dh, dk, dl, offsetWeight] of offsets) {
+          const qh = h + dh;
+          const qk = k + dk;
+          const ql = l + dl;
+          const g = Math.hypot(qh, qk, ql);
+          if (g < MIN_CLOSURE_G) continue;
+          const packet = cp2BasisPacket(mat, n, qh, qk, ql);
+          const scale = offsetWeight;
+          const intensity = packet.intensity * scale;
+          if (intensity < 1e-10) continue;
+          const s = Math.max(1, Math.round(g));
+          const lambda = s * (s + 2);
+          const rho = Math.tanh(2.45 * g / gMax);
+          const channels = {};
+          const phases = {};
+          const fieldChannels = {};
+          for (const key of Object.keys(packet.intensities)) {
+            channels[key] = packet.intensities[key] * scale;
+            fieldChannels[key] = channels[key] * n * n * n / lambda;
+            phases[key] = packet.phases[key];
+          }
+          requirements.push({
+            h: qh, k: qk, l: ql, h0: h, k0: k, l0: l,
+            g, s, lambda,
+            intensity,
+            coupling: intensity * n * n * n / lambda,
+            channels,
+            fieldChannels,
+            offsetWeight,
+            envelope: 1,
+            latticePhase: 0,
+            phases,
+            phase: Math.atan2(packet.total[1], packet.total[0]),
+            p: [rho * qh / g, rho * qk / g, rho * ql / g],
+            exactFinitePacket: false
+          });
+        }
+      }
+    }
+  }
+  requirements.sort((a, b) => b.coupling - a.coupling);
+  for (const req of requirements.slice(0, EXACT_REQUIREMENT_LIMIT)) {
+    const packet = cp2FinitePacket(mat, n, req.h, req.k, req.l);
+    updateRequirementFromPacket(req, packet, req.offsetWeight, n, true);
+  }
+  requirements.sort((a, b) => b.coupling - a.coupling);
+  for (let pass = 0; pass < 2; pass++) {
+    const visibleApprox = requirements.slice(0, 96).filter(req => !req.exactFinitePacket);
+    if (visibleApprox.length === 0) break;
+    for (const req of visibleApprox) {
+      const packet = cp2FinitePacket(mat, n, req.h, req.k, req.l);
+      updateRequirementFromPacket(req, packet, req.offsetWeight, n, true);
+    }
+    requirements.sort((a, b) => b.coupling - a.coupling);
+  }
+  const exactRequirements = requirements.filter(req => req.exactFinitePacket);
+  exactRequirements.sort((a, b) => b.coupling - a.coupling);
+  const maxCoupling = Math.max(...exactRequirements.map(x => x.coupling), 1);
+  for (const req of exactRequirements) req.weight = req.coupling / maxCoupling;
+  requirementCache.set(cacheKey, exactRequirements);
+  return exactRequirements;
+}
+
+function couplingColor(weight) {
+  const t = Math.max(0, Math.min(1, Math.sqrt(weight)));
+  const hue = 218 - 190 * t;
+  const light = 48 + 24 * (1 - Math.abs(2 * t - 1));
+  return `hsl(${hue}, 88%, ${light}%)`;
+}
+
+function fieldColor(value, alpha = 1, channel = "theta") {
+  const v = Math.max(-1, Math.min(1, value));
+  let hue;
+  if (channel === "electron") hue = v >= 0 ? 194 : 242;
+  if (channel === "alpha") hue = v >= 0 ? 144 : 282;
+  else if (channel === "both") hue = v >= 0 ? 42 : 205;
+  else if (!hue) hue = v >= 0 ? 24 : 218;
+  const sat = 88;
+  const light = 46 + 24 * (1 - Math.abs(v));
+  return `hsla(${hue}, ${sat}%, ${light}%, ${alpha})`;
+}
+
+function fieldChannels() {
+  return fieldMode === "both" ? ["theta", "alpha"] : [fieldMode];
+}
+
+function fieldValue(requirements, p) {
+  let value = 0;
+  let norm = 0;
+  const modes = requirements.slice(0, 44);
+  for (const req of modes) {
+    for (const channel of fieldChannels()) {
+      const channelIntensity = req.fieldChannels[channel] || 0;
+      if (channelIntensity <= 0) continue;
+      const amp = Math.sqrt(channelIntensity);
+      const phase = 2 * Math.PI * (req.h * p[0] + req.k * p[1] + req.l * p[2]) + (req.phases[channel] || 0);
+      value += amp * Math.cos(phase);
+      norm += amp;
+    }
+  }
+  return norm > 0 ? value / norm : 0;
+}
+
+function planePoint(plane, u, v) {
+  if (plane === "xy") return [u, v, 0];
+  if (plane === "xz") return [u, 0, v];
+  return [0, u, v];
+}
+
+function drawFieldSegment(a, b, value, panel, width = 1.2, alpha = 0.82) {
+  const p = project(a, panel);
+  const q = project(b, panel);
+  ctx.save();
+  ctx.strokeStyle = fieldColor(value, alpha, fieldMode);
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(p[0], p[1]);
+  ctx.lineTo(q[0], q[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
+  const maxDepth = 2.12;
+  const shellCount = 15;
+  const rayCount = 32;
+  const radialSteps = 58;
+  const angularSteps = 108;
+
+  for (let ray = 0; ray < rayCount; ray++) {
+    const angle = 2 * Math.PI * ray / rayCount;
+    let prev = null;
+    let prevValue = 0;
+    for (let i = 0; i <= radialSteps; i++) {
+      const depth = maxDepth * i / radialSteps;
+      const rho = Math.tanh(depth);
+      const point = planePoint(plane, rho * Math.cos(angle), rho * Math.sin(angle));
+      const val = fieldValue(requirements, point);
+      if (prev) {
+        const avg = 0.5 * (prevValue + val);
+        drawFieldSegment(prev, point, avg, panel, 0.7 + 2.0 * Math.abs(avg), 0.12 + 0.30 * alphaScale);
+      }
+      prev = point;
+      prevValue = val;
+    }
+  }
+
+  for (let shell = 1; shell <= shellCount; shell++) {
+    const depth = maxDepth * shell / shellCount;
+    const rho = Math.tanh(depth);
+    let prev = null;
+    let prevValue = 0;
+    for (let j = 0; j <= angularSteps; j++) {
+      const angle = 2 * Math.PI * j / angularSteps;
+      const point = planePoint(plane, rho * Math.cos(angle), rho * Math.sin(angle));
+      const val = fieldValue(requirements, point);
+      if (prev) {
+        const avg = 0.5 * (prevValue + val);
+        const shellWidth = shell % 3 === 0 ? 1.35 : 0.82;
+        drawFieldSegment(prev, point, avg, panel, shellWidth + 2.2 * Math.abs(avg), 0.18 + 0.46 * alphaScale);
+      }
+      prev = point;
+      prevValue = val;
+    }
+  }
+}
+
+function drawRequirementField(mat, n, maxH, panel = "main", alphaScale = 1) {
+  const requirements = closureRequirements(mat, n, maxH);
+  drawCompactBoundary(panel, 0.55 * alphaScale);
+  drawFieldPlane(requirements, "xy", panel, 0.90 * alphaScale);
+  drawFieldPlane(requirements, "xz", panel, 0.72 * alphaScale);
+  drawFieldPlane(requirements, "yz", panel, 0.56 * alphaScale);
+}
+
+function modeKey(req) {
+  return `${req.h.toFixed(4)},${req.k.toFixed(4)},${req.l.toFixed(4)}`;
+}
+
+function inverseModeSet(requirements, channel = "electron") {
+  const candidates = requirements
+    .filter(req => req.exactFinitePacket && (req.fieldChannels[channel] || 0) > 0)
+    .sort((a, b) => (b.fieldChannels[channel] || 0) - (a.fieldChannels[channel] || 0));
+  const selected = [];
+  const seen = new Set();
+  const add = req => {
+    const id = modeKey(req);
+    if (seen.has(id)) return;
+    seen.add(id);
+    selected.push(req);
+  };
+
+  for (const req of candidates.slice(0, 64)) add(req);
+
+  const bands = new Map();
+  for (const req of candidates) {
+    const band = Math.min(24, Math.floor(req.g));
+    if (!bands.has(band)) bands.set(band, []);
+    bands.get(band).push(req);
+  }
+  for (const band of Array.from(bands.keys()).sort((a, b) => a - b)) {
+    for (const req of bands.get(band).slice(0, 12)) add(req);
+  }
+
+  return selected.slice(0, 220);
+}
+
+function inverseChannelValue(modes, p, channel = "electron") {
+  let real = 0;
+  let imag = 0;
+  let norm = 0;
+  const phaseP = [0.62 * p[0], 0.62 * p[1], 0.62 * p[2]];
+  for (const req of modes) {
+    const channelIntensity = req.fieldChannels[channel] || 0;
+    if (channelIntensity <= 0) continue;
+    const amp = Math.sqrt(channelIntensity);
+    const phase = 2 * Math.PI * (req.h * phaseP[0] + req.k * phaseP[1] + req.l * phaseP[2]) + (req.phases[channel] || 0);
+    real += amp * Math.cos(phase);
+    imag += amp * Math.sin(phase);
+    norm += amp;
+  }
+  if (norm <= 0) return 0;
+  return (real * real + imag * imag) / (norm * norm);
+}
+
+function electronColor(density, alpha = 1) {
+  const d = Math.max(0, Math.min(1, density));
+  const hue = 198 - 40 * d;
+  const light = 72 - 30 * d;
+  return `hsla(${hue}, 92%, ${light}%, ${alpha})`;
+}
+
+function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1) {
+  const requirements = closureRequirements(mat, n, maxH);
+  const modes = inverseModeSet(requirements, "electron");
+  const samples = [];
+  const steps = n > 7 ? 21 : 25;
+  const radius = 0.94;
+  const planes = ["xy", "xz", "yz"];
+  for (const plane of planes) {
+    for (let i = 0; i < steps; i++) {
+      const u = -radius + 2 * radius * i / (steps - 1);
+      for (let j = 0; j < steps; j++) {
+        const v = -radius + 2 * radius * j / (steps - 1);
+        if (Math.abs(u) > radius || Math.abs(v) > radius) continue;
+        const p = planePoint(plane, u, v);
+        const density = inverseChannelValue(modes, p, "electron");
+        if (density < 0.012) continue;
+        samples.push({p, density});
+      }
+    }
+  }
+  const maxDensity = Math.max(...samples.map(s => s.density), 1e-9);
+  samples.sort((a, b) => rotate(a.p)[2] - rotate(b.p)[2]);
+  for (const sample of samples) {
+    const d = Math.pow(sample.density / maxDensity, 0.72);
+    drawPoint(sample.p, electronColor(d, 0.10 + 0.52 * d * alphaScale), 1.1 + 5.5 * d, 0.10 + 0.58 * d * alphaScale, panel);
+  }
+  drawDirect(mat, n, panel, 0.34 * alphaScale);
+}
+
+function fieldLabel() {
+  if (fieldMode === "electron") return "electron requirement field";
+  if (fieldMode === "alpha") return "alpha static-response field";
+  if (fieldMode === "both") return "theta + alpha combined field";
+  return "theta closure-depth field";
+}
+
+function drawDirect(mat, n, panel = "main", alphaScale = 1) {
+  for (const [a, b] of cubeEdges()) drawLine(a, b, "#cbd5e1", 1, 0.56 * alphaScale, panel);
+  const sites = directSites(mat, n);
+  sites.sort((a, b) => rotate(a.p)[2] - rotate(b.p)[2]);
+  const stride = n > 8 ? 1 : 1;
+  for (let i = 0; i < sites.length; i += stride) {
+    const site = sites[i];
+    const ion = mat.ions[site.ion];
+    drawPoint(site.p, ion.color, ion.radius * (n > 7 ? 0.70 : 0.88), 0.78 * alphaScale, panel);
+  }
+}
+
+function drawCompactBoundary(panel = "main", alphaScale = 1) {
+  const steps = 80;
+  for (const plane of ["xy", "xz", "yz"]) {
+    let prev = null;
+    for (let i = 0; i <= steps; i++) {
+      const t = 2 * Math.PI * i / steps;
+      const c = Math.cos(t);
+      const s = Math.sin(t);
+      const p = plane === "xy" ? [c, s, 0] : plane === "xz" ? [c, 0, s] : [0, c, s];
+      if (prev) drawLine(prev, p, "#fecaca", 1, 0.28 * alphaScale, panel);
+      prev = p;
+    }
+  }
+}
+
+function drawCP2(mat, n, panel = "main", alphaScale = 1) {
+  drawCompactBoundary(panel, alphaScale);
+  const sites = cp2Sites(mat, n);
+  const maxStrength = Math.max(...sites.map(site => site.shell.shellWeight), 1);
+  sites.sort((a, b) => rotate(a.cp2.p)[2] - rotate(b.cp2.p)[2]);
+  for (const site of sites) {
+    const ion = mat.ions[site.ion];
+    const r = ion.radius * (n > 7 ? 0.62 : 0.80);
+    const shellScale = 0.72 + 0.62 * site.shell.shellWeight / maxStrength;
+    drawPoint(site.cp2.p, ion.color, r * shellScale, 0.64 * alphaScale, panel);
+    if (Math.abs(site.shell.oxidation) > 0) {
+      drawPoint(site.cp2.p, site.shell.oxidation > 0 ? "#ef4444" : "#2563eb", 1.3, 0.56 * alphaScale, panel);
+    }
+  }
+}
+
+function drawScene() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const mat = material();
+  const n = cells();
+  const maxH = hmax();
+
+  drawText(`${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`, canvas.width / 2, 112, "#172033", 22, "center", "800");
+  drawText(`N=${n} finite packet cells per side; closure-mode cutoff=${maxH}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "550");
+
+  if (viewMode === "space") {
+    drawAxes("main");
+    drawDirect(mat, n, "main", 1);
+    drawText("direct atom packet: positions only", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+  } else if (viewMode === "cp2") {
+    drawAxes("main", "C");
+    drawCP2(mat, n, "main", 1);
+    drawText("CP2 compact packet: CH2-derived shell packet assigned to each point", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+  } else if (viewMode === "ch2") {
+    drawAxes("main", "G");
+    drawRequirementField(mat, n, maxH, "main", 1);
+    drawText(`CH2 closure-requirement field: ${fieldLabel()} in Bergman-ball projection`, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+  } else if (viewMode === "r3electron") {
+    drawAxes("main");
+    drawR3ElectronDensity(mat, n, maxH, "main", 1);
+    drawText("inverse CH2 readout: full finite-packet electron density back to the R3 crystal presentation", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+  } else {
+    drawAxes("left");
+    drawAxes("center", "C");
+    drawAxes("right", "G");
+    drawDirect(mat, n, "left", 0.82);
+    drawCP2(mat, n, "center", 0.86);
+    drawRequirementField(mat, n, maxH, "right", 0.98);
+    drawText("atoms", canvas.width * 0.20, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText("CP2 + shell packet", canvas.width * 0.50, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(`CH2 ${fieldMode}`, canvas.width * 0.80, canvas.height - 92, "#64748b", 13, "center", "650");
+  }
+
+  renderPanels();
+}
+
+function expFormat(x) {
+  if (x === 0) return "0";
+  if (x < 1e-3 || x > 1e4) return x.toExponential(2);
+  return x.toPrecision(3);
+}
+
+function card(title, html) {
+  return `<div class="card"><strong>${title}</strong><span>${html}</span></div>`;
+}
+
+function metric(label, value) {
+  return `<div class="metric"><span>${label}</span><b>${value}</b></div>`;
+}
+
+function fmtMode(x) {
+  return Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : x.toFixed(2);
+}
+
+function renderPanels() {
+  const mat = material();
+  const n = cells();
+  const temp = temperature();
+  const naShell = shellPacket(mat, "Na");
+  const clShell = shellPacket(mat, "Cl");
+  const formulaUnits = 4 * n * n * n;
+  const ions = 2 * formulaUnits;
+  const sideNm = mat.latticeA * n / 10;
+  const kB = 8.617333262e-5;
+  const thermal = Math.exp(-mat.bandGapEV / (2 * kB * temp));
+  const edgeNm = 1239.841984 / mat.bandGapEV;
+  const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "dual";
+  const peaks = showClosureStats ? closureRequirements(mat, n, hmax()).slice(0, 8) : [];
+
+  packetCards.innerHTML = [
+    card("Finite packet", [
+      metric("Conventional cells", `${n} x ${n} x ${n}`).trim(),
+      metric("Formula units", formulaUnits.toLocaleString()).trim(),
+      metric("Ions rendered", ions.toLocaleString()).trim(),
+      metric("Edge length", `${sideNm.toFixed(2)} nm`).trim()
+    ].join("")),
+    card("Transform assignment", "Atom positions define CP2 compact points. The periodic-table CH2 filling law assigns the occupied electrical shell packet to each point. Each finite CP2 point then generates a finite family of CH2 closure requirements; the panel shows the strongest sampled requirements.")
+  ].join("");
+
+  propertyCards.innerHTML = [
+    card("CP2 shell assignment", [
+      metric("Na+ shell", `${naShell.electronCount}e, ${naShell.frontier.label}, ${naShell.closure ? "closed" : "open"}`).trim(),
+      metric("Cl- shell", `${clShell.electronCount}e, ${clShell.frontier.label}, ${clShell.closure ? "closed" : "open"}`).trim(),
+      metric("Filling law", "E(n,k,Z)=s-alpha*Z(n+1)/[s(s+2)]").trim()
+    ].join("")),
+    card("Site roles", [
+      metric("Na+", `${naShell.coordination}; oxidation ${naShell.oxidation > 0 ? "+" : ""}${naShell.oxidation}`).trim(),
+      metric("Cl-", `${clShell.coordination}; oxidation ${clShell.oxidation}`).trim(),
+      metric("alpha*", ALPHA_STAR.toFixed(2)).trim()
+    ].join("")),
+    card("Static CH2 fields", [
+      metric("theta", "closure-depth requirement from occupied shell binding").trim(),
+      metric("alpha", "static susceptibility/polarizability response on the same requirements").trim(),
+      metric("e-", "electron occupancy requirement, backprojectable to R3 density").trim(),
+      metric("Rendered readout", fieldLabel()).trim(),
+      metric("CH2 projection", "equal-depth shells with rho=tanh(R)").trim()
+    ].join("")),
+    card("Spin", "Closed-shell ionic packet: Na+ is neon-like and Cl- is argon-like, so the ideal ground-state total spin is <b>S=0</b> (nonmagnetic / diamagnetic)."),
+    card("Band gap", [
+      metric("NaCl preset", `${mat.bandGapEV.toFixed(1)} eV`).trim(),
+      metric("Class", "wide-gap ionic insulator").trim()
+    ].join("")),
+    card("Conduction", [
+      metric("Thermal carrier factor", expFormat(thermal)).trim(),
+      metric("Electronic behavior", "insulating at room temperature").trim(),
+      metric("Ionic behavior", "defect / molten conduction only").trim()
+    ].join("")),
+    card("Optical", [
+      metric("Absorption edge", `${edgeNm.toFixed(0)} nm`).trim(),
+      metric("Visible response", "transparent").trim(),
+      metric("Refractive index preset", mat.refractiveIndex.toFixed(2)).trim()
+    ].join(""))
+  ].join("");
+
+  peakCards.innerHTML = card(
+    "Strongest closure requirements",
+    !showClosureStats
+      ? "Switch to CH2, R3 e-, or Dual to compute the finite character packet."
+      : peaks.length
+      ? `<ul>${peaks.map(p => {
+          const total = Math.max(p.intensity, 1e-12);
+          const theta = Math.round(100 * p.channels.theta / total);
+          const alpha = Math.round(100 * p.channels.alpha / total);
+          const electron = Math.round(100 * p.channels.electron / total);
+          const shell = Math.round(100 * p.channels.shell / total);
+          const q = Math.round(100 * p.channels.charge / total);
+          const frontier = Math.round(100 * p.channels.frontier / total);
+          const closure = Math.round(100 * p.channels.closure / total);
+          const packet = p.exactFinitePacket ? "finite" : "basis";
+          return `<li>(${fmtMode(p.h)},${fmtMode(p.k)},${fmtMode(p.l)}) &nbsp; Lambda=${p.lambda} &nbsp; packet=${packet} &nbsp; weight=${p.weight.toFixed(2)} &nbsp; theta/alpha/e/shell=${theta}/${alpha}/${electron}/${shell}%</li>`;
+        }).join("")}</ul>`
+      : "No nonzero closure requirements for this shell packet."
+  );
+}
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.floor(rect.width);
+  canvas.height = Math.floor(rect.height);
+  drawScene();
+}
+
+viewButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    viewMode = btn.dataset.view;
+    viewButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+fieldButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    fieldMode = btn.dataset.field;
+    fieldButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+for (const el of [materialSelect, cellsEl, hmaxEl, tempEl, zoomEl]) {
+  el.addEventListener("input", () => {
+    updateReadouts();
+    drawScene();
+  });
+  el.addEventListener("change", () => {
+    updateReadouts();
+    drawScene();
+  });
+}
+
+reset.addEventListener("click", () => {
+  materialSelect.value = "nacl";
+  cellsEl.value = "10";
+  hmaxEl.value = "8";
+  tempEl.value = "300";
+  zoomEl.value = "1.06";
+  viewMode = "space";
+  fieldMode = "theta";
+  viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === viewMode));
+  fieldButtons.forEach(b => b.classList.toggle("active", b.dataset.field === fieldMode));
+  yaw = -0.68;
+  pitch = 0.48;
+  updateReadouts();
+  drawScene();
+});
+
+canvas.addEventListener("pointerdown", ev => {
+  dragging = true;
+  last = {x: ev.clientX, y: ev.clientY};
+  canvas.setPointerCapture(ev.pointerId);
+});
+
+canvas.addEventListener("pointermove", ev => {
+  if (!dragging) return;
+  const dx = ev.clientX - last.x;
+  const dy = ev.clientY - last.y;
+  last = {x: ev.clientX, y: ev.clientY};
+  yaw += dx * 0.008;
+  pitch += dy * 0.008;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  drawScene();
+});
+
+canvas.addEventListener("pointerup", ev => {
+  dragging = false;
+  try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+});
+
+canvas.addEventListener("wheel", ev => {
+  ev.preventDefault();
+  const next = Math.max(0.72, Math.min(1.85, Number(zoomEl.value) - ev.deltaY * 0.001));
+  zoomEl.value = String(next);
+  drawScene();
+}, {passive: false});
+
+window.addEventListener("resize", resize);
+updateReadouts();
+resize();
+</script>
+</body>
+</html>
