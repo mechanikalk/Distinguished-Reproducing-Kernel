@@ -15,6 +15,7 @@
       --cp2: #dc2626;
       --na: #38bdf8;
       --cl: #22c55e;
+      --electron: #7c3aed;
       --hot: #f97316;
     }
     html, body {
@@ -231,6 +232,7 @@
       <div class="group wide">
         <span class="title">Material</span>
         <select id="materialSelect">
+          <option value="electron">Single electron row</option>
           <option value="nacl">NaCl rock salt</option>
         </select>
       </div>
@@ -245,6 +247,7 @@
       <div class="group">
         <span class="title">Field</span>
         <button data-field="theta" class="active">theta</button>
+        <button data-field="phase">A</button>
         <button data-field="alpha">alpha</button>
         <button data-field="electron">e-</button>
         <button data-field="both">both</button>
@@ -270,10 +273,11 @@
     <div class="key" aria-label="Material transform key">
       <div><span class="swatch" style="background:var(--na)"></span>Na+ compact/direct sites</div>
       <div><span class="swatch" style="background:var(--cl)"></span>Cl- compact/direct sites</div>
+      <div><span class="swatch" style="background:var(--electron)"></span>single electron compact-dual row</div>
       <div><span class="swatch" style="background:var(--cp2)"></span>CP2 shell-assigned points</div>
       <div><span class="swatch" style="background:var(--ch2)"></span>CH2 closure-requirement field</div>
       <div><span class="swatch" style="background:#7dd3fc"></span>inverse R3 electron-density readout</div>
-      <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#f8fafc,#f97316)"></span>theta phase; alpha uses green/purple</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#f8fafc,#f97316)"></span>theta depth; A uses violet/gold phase</div>
     </div>
   </section>
   <aside>
@@ -318,6 +322,33 @@ const propertyCards = document.getElementById("propertyCards");
 const peakCards = document.getElementById("peakCards");
 
 const materials = {
+  electron: {
+    name: "Single electron row",
+    formula: "e-",
+    kind: "single-electron",
+    latticeA: 1,
+    bandGapEV: 0,
+    refractiveIndex: 1,
+    ions: {
+      E: {
+        atomicNumber: 0,
+        oxidation: -1,
+        electronCount: 1,
+        massAmu: 0.00054858,
+        polarizability: 0,
+        spin: 0.5,
+        coordination: "one compact-dual mode",
+        color: "#7c3aed",
+        radius: 5.8,
+        label: "e-",
+        particle: "electron",
+        phaseWinding: -1
+      }
+    },
+    basis: [
+      {ion: "E", p: [0, 0, 0]}
+    ]
+  },
   nacl: {
     name: "NaCl rock salt",
     formula: "NaCl",
@@ -366,7 +397,7 @@ const materials = {
 const ALPHA_STAR = 0.78;
 const SPDF = "spdfgh";
 const NOBLE_CLOSURES = [2, 10, 18, 36, 54, 86];
-const CHANNEL_KEYS = ["theta", "alpha", "electron", "shell", "charge", "frontier", "closure"];
+const CHANNEL_KEYS = ["theta", "phase", "alpha", "electron", "shell", "charge", "frontier", "closure"];
 const EXACT_REQUIREMENT_LIMIT = 128;
 const MIN_CLOSURE_G = 0.5;
 
@@ -391,6 +422,10 @@ function temperature() {
 
 function material() {
   return materials[materialSelect.value] || materials.nacl;
+}
+
+function isSingleElectron(mat = material()) {
+  return mat.kind === "single-electron";
 }
 
 function updateReadouts() {
@@ -485,6 +520,9 @@ function cubeEdges() {
 }
 
 function directSites(mat, n) {
+  if (isSingleElectron(mat)) {
+    return [{ion: "E", p: [0, 0, 0], cell: [0, 0, 0], phaseP: [0, 0, 0]}];
+  }
   const sites = [];
   const scale = 1 / (n * 0.62);
   const center = n / 2;
@@ -601,6 +639,44 @@ function shellPacket(mat, ionKey) {
   const ion = mat.ions[ionKey];
   const key = `${mat.name}:${ionKey}:${ion.electronCount}:${ion.atomicNumber}:${ion.oxidation}`;
   if (shellPacketCache.has(key)) return shellPacketCache.get(key);
+  if (ion.particle === "electron") {
+    const mode = {
+      n: 0,
+      k: 0,
+      label: "e row",
+      s: 1,
+      ell: 0,
+      lambda: 3,
+      cap: 2,
+      occ: 1,
+      Z0: 1,
+      Z1: 1,
+      energyAtChoice: 1,
+      siteEnergy: 1,
+      binding: 1,
+      sourceCoupling: 1 / 3,
+      y6: 3
+    };
+    const packet = {
+      ionKey,
+      label: ion.label,
+      atomicNumber: ion.atomicNumber,
+      oxidation: ion.oxidation,
+      electronCount: ion.electronCount,
+      coordination: ion.coordination,
+      modes: [mode],
+      frontier: mode,
+      closure: false,
+      shellWeight: 1,
+      thetaStrength: 1,
+      alphaStrength: 0,
+      phaseStrength: ion.phaseWinding || -1,
+      avgEnergy: 1,
+      spin: ion.spin
+    };
+    shellPacketCache.set(key, packet);
+    return packet;
+  }
   const modes = runFill(ion.electronCount).map(mode => {
     const siteEnergy = fillEnergy(mode.n, mode.k, ion.atomicNumber);
     const binding = mode.s - siteEnergy;
@@ -662,6 +738,14 @@ function cp2Sites(mat, n) {
 }
 
 function cp2BasisSites(mat, n = 1) {
+  if (isSingleElectron(mat)) {
+    return mat.basis.map(site => ({
+      ...site,
+      phaseP: [0, 0, 0],
+      cp2: cp2Lift([0, 0, 0]),
+      shell: shellPacket(mat, site.ion)
+    }));
+  }
   return mat.basis.map(site => {
     const centered = [
       site.p[0] - 0.5,
@@ -696,6 +780,7 @@ function siteChannelWeights(site) {
   const frontierWeight = shell.frontier ? shell.frontier.occ * Math.max(shell.frontier.binding, 0) : 0;
   return {
     theta: shell.thetaStrength,
+    phase: shell.phaseStrength || shell.oxidation || 0,
     alpha: shell.alphaStrength,
     electron: shell.electronCount,
     shell: shell.shellWeight,
@@ -736,7 +821,7 @@ function cp2BasisPacket(mat, n, h, k, l) {
 function cp2FinitePacket(mat, n, h, k, l) {
   const key = `${mat.name}:${n}:${h.toFixed(5)}:${k.toFixed(5)}:${l.toFixed(5)}`;
   if (finitePacketCache.has(key)) return finitePacketCache.get(key);
-  const packet = buildStructurePacket(cp2Sites(mat, n), h, k, l, n * n * n);
+  const packet = buildStructurePacket(cp2Sites(mat, n), h, k, l, isSingleElectron(mat) ? 1 : n * n * n);
   finitePacketCache.set(key, packet);
   return packet;
 }
@@ -859,6 +944,7 @@ function fieldColor(value, alpha = 1, channel = "theta") {
   const v = Math.max(-1, Math.min(1, value));
   let hue;
   if (channel === "electron") hue = v >= 0 ? 194 : 242;
+  if (channel === "phase") hue = v >= 0 ? 274 : 43;
   if (channel === "alpha") hue = v >= 0 ? 144 : 282;
   else if (channel === "both") hue = v >= 0 ? 42 : 205;
   else if (!hue) hue = v >= 0 ? 24 : 218;
@@ -868,7 +954,7 @@ function fieldColor(value, alpha = 1, channel = "theta") {
 }
 
 function fieldChannels() {
-  return fieldMode === "both" ? ["theta", "alpha"] : [fieldMode];
+  return fieldMode === "both" ? ["theta", "phase", "alpha"] : [fieldMode];
 }
 
 function fieldValue(requirements, p) {
@@ -892,6 +978,164 @@ function planePoint(plane, u, v) {
   if (plane === "xy") return [u, v, 0];
   if (plane === "xz") return [u, 0, v];
   return [0, u, v];
+}
+
+function radialDepth(p) {
+  const rho = Math.min(0.985, Math.hypot(p[0], p[1], p[2]));
+  return 0.5 * Math.log((1 + rho) / (1 - rho));
+}
+
+function thetaContrastFromPoint(p) {
+  const R = radialDepth(p);
+  return 3 * Math.log(Math.cosh(R / 2));
+}
+
+function singleElectronDensity(p) {
+  const r = Math.hypot(p[0], p[1], p[2]);
+  return Math.exp(-5.4 * r * r);
+}
+
+function singleElectronPhase(p) {
+  const R = radialDepth(p);
+  const angle = Math.atan2(p[1], p[0]);
+  const frameTilt = 0.85 * p[2];
+  return Math.cos(angle - 1.35 * R + frameTilt + Math.PI);
+}
+
+function singleElectronFieldValue(p) {
+  const theta = Math.tanh(thetaContrastFromPoint(p));
+  const phase = singleElectronPhase(p);
+  const density = singleElectronDensity(p);
+  if (fieldMode === "phase") return phase;
+  if (fieldMode === "electron") return density;
+  if (fieldMode === "alpha") return 0;
+  if (fieldMode === "both") return Math.max(-1, Math.min(1, 0.58 * theta + 0.42 * phase));
+  return theta;
+}
+
+function drawRing(radius, plane, color, width = 1, alpha = 1, panel = "main", dash = []) {
+  const steps = 96;
+  let prev = null;
+  for (let i = 0; i <= steps; i++) {
+    const t = 2 * Math.PI * i / steps;
+    const p = planePoint(plane, radius * Math.cos(t), radius * Math.sin(t));
+    if (prev) drawLine(prev, p, color, width, alpha, panel, dash);
+    prev = p;
+  }
+}
+
+function drawSingleElectronCore(panel = "main", alphaScale = 1) {
+  drawRing(0.32, "xy", "#a78bfa", 1.6, 0.65 * alphaScale, panel);
+  drawRing(0.44, "xz", "#c4b5fd", 1.1, 0.38 * alphaScale, panel, [5, 4]);
+  drawRing(0.44, "yz", "#c4b5fd", 1.1, 0.32 * alphaScale, panel, [5, 4]);
+  drawPoint([0, 0, 0], "#7c3aed", 6.5, 0.92 * alphaScale, panel);
+}
+
+function singleElectronModeRadii() {
+  return [0.20, 0.36, 0.56, 0.78, 1.05, 1.38, 1.78, 2.28].map(depth => Math.tanh(depth));
+}
+
+function unit(v) {
+  const d = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / d, v[1] / d, v[2] / d];
+}
+
+function combine3(a, s, b, t) {
+  return [s * a[0] + t * b[0], s * a[1] + t * b[1], s * a[2] + t * b[2]];
+}
+
+function singleElectronLoopPoints(radius, u, v, offset = 0, steps = 144) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = offset + 2 * Math.PI * i / steps;
+    pts.push(combine3(u, radius * Math.cos(t), v, radius * Math.sin(t)));
+  }
+  return pts;
+}
+
+function singleElectronPhaseCycle(radius, offset = 0, handedness = 1, steps = 180) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = 2 * Math.PI * i / steps;
+    const z = radius * 0.58 * Math.sin(2 * t + offset);
+    const xy = Math.sqrt(Math.max(0, radius * radius - z * z));
+    const angle = handedness * t + offset + 0.35 * Math.sin(3 * t + offset);
+    pts.push([xy * Math.cos(angle), xy * Math.sin(angle), z]);
+  }
+  return pts;
+}
+
+function singleElectronDepthThread(offset = 0, handedness = 1, steps = 150) {
+  const pts = [];
+  const maxDepth = 2.34;
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    const depth = 0.08 + maxDepth * u;
+    const rho = Math.tanh(depth);
+    const z = rho * 0.50 * Math.sin(1.35 * depth + offset);
+    const xy = Math.sqrt(Math.max(0, rho * rho - z * z));
+    const angle = handedness * (2.45 * depth + 0.55 * Math.sin(2.1 * depth)) + offset + Math.PI;
+    pts.push([xy * Math.cos(angle), xy * Math.sin(angle), z]);
+  }
+  return pts;
+}
+
+function drawSingleElectronFieldPolyline(pts, panel = "main", width = 1.0, alpha = 0.82) {
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const avg = 0.5 * (singleElectronFieldValue(a) + singleElectronFieldValue(b));
+    drawFieldSegment(a, b, avg, panel, width + 1.35 * Math.abs(avg), alpha);
+  }
+}
+
+function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
+  const radii = singleElectronModeRadii();
+  const planes = [
+    {u: [1, 0, 0], v: [0, 1, 0], offset: 0},
+    {u: [1, 0, 0], v: [0, 0, 1], offset: Math.PI / 5},
+    {u: [0, 1, 0], v: [0, 0, 1], offset: Math.PI / 7},
+    {u: unit([1, 1, 0]), v: [0, 0, 1], offset: Math.PI / 3},
+    {u: unit([1, -1, 0]), v: [0, 0, 1], offset: -Math.PI / 4}
+  ];
+
+  for (let i = 0; i < radii.length; i++) {
+    const radius = radii[i];
+    const shellAlpha = (0.16 + 0.055 * i) * alphaScale;
+    const shellWidth = i % 3 === 2 ? 1.12 : 0.78;
+    for (const plane of planes) {
+      drawSingleElectronFieldPolyline(
+        singleElectronLoopPoints(radius, plane.u, plane.v, plane.offset + 0.13 * i),
+        panel,
+        shellWidth,
+        shellAlpha
+      );
+    }
+    if (i > 1) {
+      drawSingleElectronFieldPolyline(
+        singleElectronPhaseCycle(radius, 0.47 * i, i % 2 === 0 ? 1 : -1),
+        panel,
+        0.92,
+        (0.22 + 0.04 * i) * alphaScale
+      );
+    }
+  }
+
+  for (let i = 0; i < 10; i++) {
+    const offset = 2 * Math.PI * i / 10;
+    drawSingleElectronFieldPolyline(
+      singleElectronDepthThread(offset, i % 2 === 0 ? 1 : -1),
+      panel,
+      1.10,
+      0.46 * alphaScale
+    );
+  }
+}
+
+function drawSingleElectronRequirementField(panel = "main", alphaScale = 1) {
+  drawCompactBoundary(panel, 0.58 * alphaScale);
+  drawSingleElectronInvariantNet(panel, alphaScale);
+  drawSingleElectronCore(panel, alphaScale);
 }
 
 function drawFieldSegment(a, b, value, panel, width = 1.2, alpha = 0.82) {
@@ -953,6 +1197,10 @@ function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
 }
 
 function drawRequirementField(mat, n, maxH, panel = "main", alphaScale = 1) {
+  if (isSingleElectron(mat)) {
+    drawSingleElectronRequirementField(panel, alphaScale);
+    return;
+  }
   const requirements = closureRequirements(mat, n, maxH);
   drawCompactBoundary(panel, 0.55 * alphaScale);
   drawFieldPlane(requirements, "xy", panel, 0.90 * alphaScale);
@@ -1018,6 +1266,31 @@ function electronColor(density, alpha = 1) {
 }
 
 function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1) {
+  if (isSingleElectron(mat)) {
+    const samples = [];
+    const steps = 35;
+    const radius = 0.96;
+    for (const plane of ["xy", "xz", "yz"]) {
+      for (let i = 0; i < steps; i++) {
+        const u = -radius + 2 * radius * i / (steps - 1);
+        for (let j = 0; j < steps; j++) {
+          const v = -radius + 2 * radius * j / (steps - 1);
+          const p = planePoint(plane, u, v);
+          const density = singleElectronDensity(p);
+          if (density < 0.016) continue;
+          samples.push({p, density});
+        }
+      }
+    }
+    const maxDensity = Math.max(...samples.map(s => s.density), 1e-9);
+    samples.sort((a, b) => rotate(a.p)[2] - rotate(b.p)[2]);
+    for (const sample of samples) {
+      const d = Math.pow(sample.density / maxDensity, 0.74);
+      drawPoint(sample.p, electronColor(d, 0.10 + 0.58 * d * alphaScale), 1.1 + 6.2 * d, 0.12 + 0.62 * d * alphaScale, panel);
+    }
+    drawSingleElectronCore(panel, 0.72 * alphaScale);
+    return;
+  }
   const requirements = closureRequirements(mat, n, maxH);
   const modes = inverseModeSet(requirements, "electron");
   const samples = [];
@@ -1048,12 +1321,20 @@ function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1) {
 
 function fieldLabel() {
   if (fieldMode === "electron") return "electron requirement field";
+  if (fieldMode === "phase") return "A phase/winding field";
   if (fieldMode === "alpha") return "alpha static-response field";
-  if (fieldMode === "both") return "theta + alpha combined field";
+  if (fieldMode === "both") return "theta + A + alpha combined field";
   return "theta closure-depth field";
 }
 
 function drawDirect(mat, n, panel = "main", alphaScale = 1) {
+  if (isSingleElectron(mat)) {
+    drawRing(0.38, "xy", "#ddd6fe", 1.4, 0.64 * alphaScale, panel);
+    drawRing(0.64, "xz", "#ede9fe", 1.0, 0.38 * alphaScale, panel, [5, 5]);
+    drawRing(0.64, "yz", "#ede9fe", 1.0, 0.32 * alphaScale, panel, [5, 5]);
+    drawPoint([0, 0, 0], "#7c3aed", 7.5, 0.92 * alphaScale, panel);
+    return;
+  }
   for (const [a, b] of cubeEdges()) drawLine(a, b, "#cbd5e1", 1, 0.56 * alphaScale, panel);
   const sites = directSites(mat, n);
   sites.sort((a, b) => rotate(a.p)[2] - rotate(b.p)[2]);
@@ -1082,6 +1363,11 @@ function drawCompactBoundary(panel = "main", alphaScale = 1) {
 
 function drawCP2(mat, n, panel = "main", alphaScale = 1) {
   drawCompactBoundary(panel, alphaScale);
+  if (isSingleElectron(mat)) {
+    drawSingleElectronCore(panel, alphaScale);
+    drawRing(0.78, "xy", "#f5d0fe", 1.2, 0.32 * alphaScale, panel, [4, 5]);
+    return;
+  }
   const sites = cp2Sites(mat, n);
   const maxStrength = Math.max(...sites.map(site => site.shell.shellWeight), 1);
   sites.sort((a, b) => rotate(a.cp2.p)[2] - rotate(b.cp2.p)[2]);
@@ -1101,26 +1387,43 @@ function drawScene() {
   const mat = material();
   const n = cells();
   const maxH = hmax();
+  const single = isSingleElectron(mat);
 
-  drawText(`${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`, canvas.width / 2, 112, "#172033", 22, "center", "800");
-  drawText(`N=${n} finite packet cells per side; closure-mode cutoff=${maxH}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "550");
+  drawText(
+    single ? "Single electron row: CP2 compact mode to CH2 theta + A requirements" : `${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`,
+    canvas.width / 2,
+    112,
+    "#172033",
+    22,
+    "center",
+    "800"
+  );
+  drawText(
+    single ? "carrier singlet; Q=-1; spin=1/2; drag to rotate" : `N=${n} finite packet cells per side; closure-mode cutoff=${maxH}; drag to rotate`,
+    canvas.width / 2,
+    144,
+    "#64748b",
+    14,
+    "center",
+    "550"
+  );
 
   if (viewMode === "space") {
     drawAxes("main");
     drawDirect(mat, n, "main", 1);
-    drawText("direct atom packet: positions only", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? "mode view: one localized display packet for the electron row" : "direct atom packet: positions only", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "cp2") {
     drawAxes("main", "C");
     drawCP2(mat, n, "main", 1);
-    drawText("CP2 compact packet: CH2-derived shell packet assigned to each point", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? "CP2 compact point: carrier singlet with stabilizer charge Q=-1 and tangent spin frame" : "CP2 compact packet: CH2-derived shell packet assigned to each point", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "ch2") {
     drawAxes("main", "G");
     drawRequirementField(mat, n, maxH, "main", 1);
-    drawText(`CH2 closure-requirement field: ${fieldLabel()} in Bergman-ball projection`, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? `CH2 single-electron invariant mode net: ${fieldLabel()} in Bergman-ball projection` : `CH2 closure-requirement field: ${fieldLabel()} in Bergman-ball projection`, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "r3electron") {
     drawAxes("main");
     drawR3ElectronDensity(mat, n, maxH, "main", 1);
-    drawText("inverse CH2 readout: full finite-packet electron density back to the R3 crystal presentation", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? "inverse readout: one displayed electron packet back to the R3 presentation" : "inverse CH2 readout: full finite-packet electron density back to the R3 crystal presentation", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else {
     drawAxes("left");
     drawAxes("center", "C");
@@ -1128,8 +1431,8 @@ function drawScene() {
     drawDirect(mat, n, "left", 0.82);
     drawCP2(mat, n, "center", 0.86);
     drawRequirementField(mat, n, maxH, "right", 0.98);
-    drawText("atoms", canvas.width * 0.20, canvas.height - 92, "#64748b", 13, "center", "650");
-    drawText("CP2 + shell packet", canvas.width * 0.50, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? "display packet" : "atoms", canvas.width * 0.20, canvas.height - 92, "#64748b", 13, "center", "650");
+    drawText(single ? "CP2 electron row" : "CP2 + shell packet", canvas.width * 0.50, canvas.height - 92, "#64748b", 13, "center", "650");
     drawText(`CH2 ${fieldMode}`, canvas.width * 0.80, canvas.height - 92, "#64748b", 13, "center", "650");
   }
 
@@ -1158,6 +1461,52 @@ function renderPanels() {
   const mat = material();
   const n = cells();
   const temp = temperature();
+  if (isSingleElectron(mat)) {
+    const eShell = shellPacket(mat, "E");
+    const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "overlay";
+    const peaks = showClosureStats ? closureRequirements(mat, 1, hmax()).slice(0, 8) : [];
+    packetCards.innerHTML = [
+      card("Single compact-dual row", [
+        metric("Mode", "electron e-").trim(),
+        metric("Carrier", "SU(3) singlet").trim(),
+        metric("Charge", "Q=-1 stabilizer winding").trim(),
+        metric("Spin", "j=1/2 tangent-frame doublet").trim()
+      ].join("")),
+      card("Translation order", "One CP2 finite point carries the electron row. That row induces CH2 closure requirements: a noncompact depth channel theta and a phase/winding channel A. The R3 panel is a display packet read back from those requirements.")
+    ].join("");
+
+    propertyCards.innerHTML = [
+      card("CP2 assignment", [
+        metric("Compact point", "z=(0,0)").trim(),
+        metric("Finite row", "carrier singlet, stabilizer charge").trim(),
+        metric("Displayed shell", eShell.frontier.label).trim()
+      ].join("")),
+      card("CH2 fields", [
+        metric("theta", "noncompact depth / mass requirement").trim(),
+        metric("A", "phase winding, sign set by Q=-1").trim(),
+        metric("e-", "inverse packet density readout").trim(),
+        metric("Rendered readout", fieldLabel()).trim(),
+        metric("Projection", "Bergman ball, rho=tanh(R)").trim()
+      ].join("")),
+      card("Why this is first", "A single electron adds charge and tangent-frame spin without color confinement, shell screening, or lattice interference. It is the first useful particle rung after the neutral theta-mode.")
+    ].join("");
+
+    peakCards.innerHTML = card(
+      "Single-node closure requirements",
+      !showClosureStats
+        ? "Switch to CH2, R3 e-, or Dual to render the theta/A closure field."
+        : peaks.length
+        ? `<ul>${peaks.map(p => {
+            const total = Math.max(p.intensity, 1e-12);
+            const theta = Math.round(100 * p.channels.theta / total);
+            const phase = Math.round(100 * p.channels.phase / total);
+            const electron = Math.round(100 * p.channels.electron / total);
+            return `<li>(${fmtMode(p.h)},${fmtMode(p.k)},${fmtMode(p.l)}) &nbsp; Lambda=${p.lambda} &nbsp; weight=${p.weight.toFixed(2)} &nbsp; theta/A/e=${theta}/${phase}/${electron}%</li>`;
+          }).join("")}</ul>`
+        : "The analytic single-electron field is being rendered directly."
+    );
+    return;
+  }
   const naShell = shellPacket(mat, "Na");
   const clShell = shellPacket(mat, "Cl");
   const formulaUnits = 4 * n * n * n;
@@ -1166,7 +1515,7 @@ function renderPanels() {
   const kB = 8.617333262e-5;
   const thermal = Math.exp(-mat.bandGapEV / (2 * kB * temp));
   const edgeNm = 1239.841984 / mat.bandGapEV;
-  const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "dual";
+  const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "overlay";
   const peaks = showClosureStats ? closureRequirements(mat, n, hmax()).slice(0, 8) : [];
 
   packetCards.innerHTML = [
@@ -1270,7 +1619,7 @@ for (const el of [materialSelect, cellsEl, hmaxEl, tempEl, zoomEl]) {
 }
 
 reset.addEventListener("click", () => {
-  materialSelect.value = "nacl";
+  materialSelect.value = "electron";
   cellsEl.value = "10";
   hmaxEl.value = "8";
   tempEl.value = "300";

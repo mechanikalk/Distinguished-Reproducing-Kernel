@@ -3,9 +3,26 @@
 This folder contains a standalone browser visualizer for finite material packets. It is intentionally
 separate from paper-specific figure folders.
 
-## Current Target
+## Current Targets
 
-The first implemented material is a finite `N x N x N` NaCl rock-salt packet. The atom positions
+The first implemented particle target is a single electron row. It is intentionally simpler than a
+material packet:
+
+```text
+CP2 compact point -> electron compact-dual row
+row data          -> carrier singlet, Q=-1, spin j=1/2
+CH2 requirements  -> theta depth channel + A phase/winding channel
+R3 readout        -> displayed electron packet density
+```
+
+This target does not use a crystal lattice and does not multiply when the cell slider changes. It is
+the first rung for checking the CP2-to-CH2 translation before adding nuclei, screening, color, or
+materials. Its CH2 panel is rendered as an invariant mode net: equal-depth CH2 shells, compact-dual
+mode loops, and phase/winding threads colored by the selected downstream readout. This follows the
+same visual grammar as the compact-dual geometry viewer and avoids treating the electron as a raw
+point cloud or a flat slice.
+
+The material target is a finite `N x N x N` NaCl rock-salt packet. The atom positions
 are first lifted to CP2 compact points. The periodic-table CH2 filling law and the rock-salt basis
 then assign an electrical shell packet to each CP2 point. Each finite CP2 point generates a family
 of wave-like CH2 closure requirements. The CH2 side visualizes a finite truncation of those induced
@@ -85,12 +102,13 @@ For a static ionic crystal, the first two CH2 readouts are:
 
 ```text
 theta : closure-depth / contrast requirement induced by the occupied shell packet
+A     : phase/winding requirement, active for charged particle rows
 alpha : static susceptibility / polarizability response on the same closure requirements
 e-    : electron occupancy requirement from the occupied shell packet
 ```
 
 The viewer therefore renders the CH2 requirement packet as a wave-like field with selectable
-downstream readouts `theta`, `alpha`, `e-`, or combined `theta+alpha`. These readouts are not inputs
+downstream readouts `theta`, `A`, `alpha`, `e-`, or combined `theta+A+alpha`. These readouts are not inputs
 to the CP2 assignment; they are projections of the closure-requirement packet after the shell
 assignment.
 
@@ -122,7 +140,9 @@ rho = tanh(R).
 
 Equal increments of `R` therefore crowd toward the visible boundary. That crowding is the projection
 compression of negative curvature, not a claim that CH2 itself has a flat rectangular metric. The
-field sheets are drawn along radial geodesic rays and equal-depth shells in this ball projection.
+finite material field sheets are drawn along radial geodesic rays and equal-depth shells in this
+ball projection. The single electron uses the same radial-depth projection but renders the
+requirements as an invariant mode net rather than planar field sheets.
 
 ## Finite Packet Size
 
