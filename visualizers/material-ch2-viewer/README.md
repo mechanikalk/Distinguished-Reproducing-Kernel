@@ -108,9 +108,12 @@ e-    : electron occupancy requirement from the occupied shell packet
 ```
 
 The viewer therefore renders the CH2 requirement packet as a wave-like field with selectable
-downstream readouts `theta`, `A`, `alpha`, `e-`, or combined `theta+A+alpha`. These readouts are not inputs
+downstream readouts `theta`, `A`, `alpha`, `e-`, an `A+e-` composite, or combined `theta+A+alpha`. These readouts are not inputs
 to the CP2 assignment; they are projections of the closure-requirement packet after the shell
 assignment.
+
+The `A+e-` view is a layered composite: phase/winding paths are evaluated and colored by `A`, while
+electron-density lobes are evaluated and colored by `e-`. It is not a scalar blend of the two fields.
 
 The first inverse readout implemented is the electron distribution in the ordinary 3D crystal
 presentation. It is computed by a finite adjoint mode sum:
@@ -143,6 +146,71 @@ compression of negative curvature, not a claim that CH2 itself has a flat rectan
 finite material field sheets are drawn along radial geodesic rays and equal-depth shells in this
 ball projection. The single electron uses the same radial-depth projection but renders the
 requirements as an invariant mode net rather than planar field sheets.
+
+The `Scaffold` display toggle hides the CH2 boundary and equal-depth geometric loops in the
+single-electron CH2 panel, leaving only the electron winding/depth paths and core marker. The `Auto`
+toggle starts a cinematic camera pass through several symmetry views and suppresses canvas labels and
+axes while it is active.
+
+The `Shells` slider controls the number of electron-density radii used by the `e-` layer in the
+single-electron CH2 render. Increasing it adds more density lobes without changing the CH2 depth
+window. The `A` and `theta` layers use a fixed reference set of radii so their phase/depth geometry
+does not change when the density-shell count changes.
+
+The `Window` slider controls the maximum evaluated CH2 depth before the bounded display projection:
+
+```text
+0 <= R <= R_window,       0.75 <= R_window <= 80.00,       rho = tanh(R).
+```
+
+Increasing the window extends the requirement paths deeper into CH2; because the display is bounded,
+large depths crowd toward the visible boundary. The renderer adapts its path sampling as this window
+grows, and scaffold shells are spaced in the visible bounded coordinate up to `tanh(R_window)` so
+large windows do not collapse into a few coarse boundary arcs.
+
+The `Slice` selector chooses the displayed real 3-plane inside the four real coordinates
+`(Re z1, Im z1, Re z2, Im z2)`. The default is `Im z2 = 0`, so the visible coordinates are
+`(Re z1, Im z1, Re z2)`. Other coordinate slices set one of the four real coordinates to zero and
+evaluate the CH2 radius and electron phase after lifting the visible point into that selected
+four-coordinate chart.
+
+## CP2 Electron Reading
+
+The CP2 electron panel is not a transported copy of the CH2 paths. It is the compact reading of the
+same row through the DRK denominator on the selected slice:
+
+```text
+D_+(z) = 1 + <z,z>,        K_+(z,z) = D_+(z)^(-3).
+```
+
+The compact electron packet is drawn from this finite kernel weight, with the charge phase rendered
+as a compact fiber. Thus CH2 shows the noncompact requirement field, while CP2 shows the finite
+compact kernel packet/fiber of the same electron row.
+
+## 3+1 Electron Readout
+
+The `3+1` view maps the selected compact-dual point into the Hermitian spacetime readout. For
+`z=(z1,z2)` with `z1=x+iy` and `z2=u+iv`, the displayed spatial vector is
+
+```text
+X = 2 Re(z1 conj(z2)) = 2(xu + yv)
+Y = 2 Im(z1 conj(z2)) = 2(yu - xv)
+Z = |z1|^2 - |z2|^2 = x^2 + y^2 - u^2 - v^2.
+```
+
+The scalar/time readout is the same compact DRK kernel weight
+
+```text
+T ~ K_+(z,z) = (1 + <z,z>)^(-3).
+```
+
+Because no single spatial direction is intrinsic to the compact-dual row, the single-electron `3+1`
+panel does not render only one selected Hermitian chart. It first computes the Hermitian spatial
+vector `V(z)=(X,Y,Z)` and then displays the six reflected face readings over `+X`, `-X`, `+Y`,
+`-Y`, `+Z`, and `-Z`. The scalar/time weight `K_+(z,z)` is shared by all six readings. Thus the CP2
+closed phase fiber becomes a circulating current/spin-frame structure in the `3+1` presentation,
+while the `e-` layer becomes a localized compact density/current support without privileging one
+spatial chart direction.
 
 ## Finite Packet Size
 

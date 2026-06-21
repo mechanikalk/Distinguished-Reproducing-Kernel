@@ -242,6 +242,7 @@
         <button data-view="cp2">CP2</button>
         <button data-view="ch2">CH2 Req.</button>
         <button data-view="r3electron">R3 e-</button>
+        <button data-view="spacetime">3+1</button>
         <button data-view="overlay">Dual</button>
       </div>
       <div class="group">
@@ -250,7 +251,22 @@
         <button data-field="phase">A</button>
         <button data-field="alpha">alpha</button>
         <button data-field="electron">e-</button>
+        <button data-field="phaseElectron">A+e-</button>
         <button data-field="both">both</button>
+      </div>
+      <div class="group">
+        <span class="title">Display</span>
+        <button id="scaffoldToggle" class="active" title="Show or hide CH2 geometry scaffold loops">Scaffold</button>
+        <button id="autoToggle" title="Slowly rotate through compact-dual views">Auto</button>
+      </div>
+      <div class="group wide">
+        <span class="title">Slice</span>
+        <select id="sliceSelect">
+          <option value="imz2">Im z2 = 0</option>
+          <option value="rez2">Re z2 = 0</option>
+          <option value="imz1">Im z1 = 0</option>
+          <option value="rez1">Re z1 = 0</option>
+        </select>
       </div>
       <div class="range">
         <label for="cells">Cells <output id="cellsValue">10</output></label>
@@ -267,6 +283,14 @@
       <div class="range">
         <label for="zoom">Zoom</label>
         <input id="zoom" type="range" min="0.72" max="1.85" step="0.01" value="1.06" />
+      </div>
+      <div class="range">
+        <label for="windowDepth">Window <output id="windowDepthValue">2.34</output></label>
+        <input id="windowDepth" type="range" min="0.75" max="80.00" step="0.25" value="2.34" />
+      </div>
+      <div class="range">
+        <label for="electronShells">Shells <output id="electronShellsValue">8</output></label>
+        <input id="electronShells" type="range" min="3" max="32" step="1" value="8" />
       </div>
       <button id="reset">Reset</button>
     </nav>
@@ -314,7 +338,14 @@ const hmaxValue = document.getElementById("hmaxValue");
 const tempEl = document.getElementById("temp");
 const tempValue = document.getElementById("tempValue");
 const zoomEl = document.getElementById("zoom");
+const windowDepthEl = document.getElementById("windowDepth");
+const windowDepthValue = document.getElementById("windowDepthValue");
+const electronShellsEl = document.getElementById("electronShells");
+const electronShellsValue = document.getElementById("electronShellsValue");
+const sliceSelect = document.getElementById("sliceSelect");
 const reset = document.getElementById("reset");
+const scaffoldToggle = document.getElementById("scaffoldToggle");
+const autoToggle = document.getElementById("autoToggle");
 const viewButtons = Array.from(document.querySelectorAll("button[data-view]"));
 const fieldButtons = Array.from(document.querySelectorAll("button[data-field]"));
 const packetCards = document.getElementById("packetCards");
@@ -400,13 +431,91 @@ const NOBLE_CLOSURES = [2, 10, 18, 36, 54, 86];
 const CHANNEL_KEYS = ["theta", "phase", "alpha", "electron", "shell", "charge", "frontier", "closure"];
 const EXACT_REQUIREMENT_LIMIT = 128;
 const MIN_CLOSURE_G = 0.5;
+const SLICE_DEFS = {
+  imz2: {label: "Im z2 = 0", indices: [0, 1, 2], phasePair: [0, 1], tilt: [2, 0.85]},
+  rez2: {label: "Re z2 = 0", indices: [0, 1, 3], phasePair: [0, 1], tilt: [3, 0.85]},
+  imz1: {label: "Im z1 = 0", indices: [0, 2, 3], phasePair: [2, 3], tilt: [0, 0.65]},
+  rez1: {label: "Re z1 = 0", indices: [1, 2, 3], phasePair: [2, 3], tilt: [1, 0.65]}
+};
 
 let viewMode = "space";
 let fieldMode = "theta";
+let sliceKey = "imz2";
+let showScaffold = true;
+let cameraMode = "manual";
 let yaw = -0.68;
 let pitch = 0.48;
 let dragging = false;
 let last = {x: 0, y: 0};
+let cinematicAnimation = null;
+let cinematicIndex = 0;
+
+const cinematicViews = [
+  {yaw: -0.68, pitch: 0.48},
+  {yaw: 0, pitch: 0},
+  {yaw: Math.PI / 2, pitch: 0},
+  {yaw: 0.78, pitch: 0.82},
+  {yaw: Math.PI, pitch: 0},
+  {yaw: -Math.PI / 2, pitch: 0},
+  {yaw: -1.06, pitch: -0.64},
+  {yaw: 0, pitch: 1.42},
+  {yaw: 2.28, pitch: 0.72},
+  {yaw: 0, pitch: -1.42}
+];
+
+function shortestAngleDelta(from, to) {
+  return Math.atan2(Math.sin(to - from), Math.cos(to - from));
+}
+
+function updateCameraButton() {
+  autoToggle.classList.toggle("active", cameraMode === "cinematic");
+}
+
+function stopCinematic() {
+  if (cinematicAnimation !== null) {
+    cancelAnimationFrame(cinematicAnimation);
+    cinematicAnimation = null;
+  }
+}
+
+function cinematicStep(from, to, started, duration, now) {
+  const t = Math.min(1, (now - started) / duration);
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * t);
+  yaw = from.yaw + shortestAngleDelta(from.yaw, to.yaw) * e;
+  pitch = Math.max(-1.45, Math.min(1.45, from.pitch + (to.pitch - from.pitch) * e));
+  drawScene();
+  if (cameraMode !== "cinematic") {
+    cinematicAnimation = null;
+    return;
+  }
+  if (t < 1) {
+    cinematicAnimation = requestAnimationFrame(nextNow => cinematicStep(from, to, started, duration, nextNow));
+    return;
+  }
+  cinematicIndex = (cinematicIndex + 1) % cinematicViews.length;
+  startCinematicLeg({yaw, pitch}, cinematicViews[cinematicIndex]);
+}
+
+function startCinematicLeg(from, to) {
+  const started = performance.now();
+  const duration = 7600;
+  cinematicAnimation = requestAnimationFrame(now => cinematicStep(from, to, started, duration, now));
+}
+
+function startCinematic() {
+  stopCinematic();
+  cameraMode = "cinematic";
+  cinematicIndex = 0;
+  updateCameraButton();
+  startCinematicLeg({yaw, pitch}, cinematicViews[cinematicIndex]);
+  drawScene();
+}
+
+function setManualCamera() {
+  stopCinematic();
+  cameraMode = "manual";
+  updateCameraButton();
+}
 
 function cells() {
   return Math.max(1, Math.min(10, Math.round(Number(cellsEl.value) || 10)));
@@ -420,6 +529,14 @@ function temperature() {
   return Math.max(50, Math.min(900, Math.round(Number(tempEl.value) || 300)));
 }
 
+function requirementWindow() {
+  return Math.max(0.75, Math.min(80.00, Number(windowDepthEl.value) || 2.34));
+}
+
+function electronShellCount() {
+  return Math.max(3, Math.min(32, Math.round(Number(electronShellsEl.value) || 8)));
+}
+
 function material() {
   return materials[materialSelect.value] || materials.nacl;
 }
@@ -428,10 +545,80 @@ function isSingleElectron(mat = material()) {
   return mat.kind === "single-electron";
 }
 
+function sliceDef() {
+  return SLICE_DEFS[sliceKey] || SLICE_DEFS.imz2;
+}
+
+function localToZ4(p) {
+  const z4 = [0, 0, 0, 0];
+  const def = sliceDef();
+  for (let i = 0; i < 3; i++) z4[def.indices[i]] = p[i];
+  return z4;
+}
+
+function norm2Z4(z4) {
+  return z4[0] * z4[0] + z4[1] * z4[1] + z4[2] * z4[2] + z4[3] * z4[3];
+}
+
+function hermitianSpatialFromZ4(z4) {
+  const [x, y, u, v] = z4;
+  return [
+    2 * (x * u + y * v),
+    2 * (y * u - x * v),
+    x * x + y * y - u * u - v * v
+  ];
+}
+
+function spacetimePointFromLocal(p) {
+  const h = hermitianSpatialFromZ4(localToZ4(p));
+  const scale = 1.35;
+  return [scale * h[0], scale * h[1], scale * h[2]];
+}
+
+function add3(a, b) {
+  return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+}
+
+function scale3(v, s) {
+  return [s * v[0], s * v[1], s * v[2]];
+}
+
+function sixFoldSpacetimeFrames() {
+  return [
+    {normal: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1]},
+    {normal: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, -1]},
+    {normal: [0, 1, 0], u: [0, 0, 1], v: [1, 0, 0]},
+    {normal: [0, -1, 0], u: [0, 0, 1], v: [-1, 0, 0]},
+    {normal: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0]},
+    {normal: [0, 0, -1], u: [1, 0, 0], v: [0, -1, 0]}
+  ];
+}
+
+function applySpacetimeFrame(p, frame) {
+  return add3(add3(scale3(frame.u, p[0]), scale3(frame.v, p[1])), scale3(frame.normal, p[2]));
+}
+
+function phaseAngleFromSlice(p) {
+  const z4 = localToZ4(p);
+  const pair = sliceDef().phasePair;
+  const a = z4[pair[0]];
+  const b = z4[pair[1]];
+  if (Math.hypot(a, b) > 1e-8) return Math.atan2(b, a);
+  return Math.atan2(z4[1], z4[0]);
+}
+
+function frameTiltFromSlice(p) {
+  const z4 = localToZ4(p);
+  const [index, scale] = sliceDef().tilt;
+  return scale * z4[index];
+}
+
 function updateReadouts() {
   cellsValue.textContent = String(cells());
   hmaxValue.textContent = String(hmax());
   tempValue.textContent = String(temperature());
+  windowDepthValue.textContent = requirementWindow().toFixed(2);
+  electronShellsValue.textContent = String(electronShellCount());
 }
 
 function rotate(p) {
@@ -981,7 +1168,7 @@ function planePoint(plane, u, v) {
 }
 
 function radialDepth(p) {
-  const rho = Math.min(0.985, Math.hypot(p[0], p[1], p[2]));
+  const rho = Math.min(0.985, Math.sqrt(norm2Z4(localToZ4(p))));
   return 0.5 * Math.log((1 + rho) / (1 - rho));
 }
 
@@ -991,26 +1178,49 @@ function thetaContrastFromPoint(p) {
 }
 
 function singleElectronDensity(p) {
-  const r = Math.hypot(p[0], p[1], p[2]);
+  const r = Math.sqrt(norm2Z4(localToZ4(p)));
   return Math.exp(-5.4 * r * r);
 }
 
 function singleElectronPhase(p) {
   const R = radialDepth(p);
-  const angle = Math.atan2(p[1], p[0]);
-  const frameTilt = 0.85 * p[2];
+  const angle = phaseAngleFromSlice(p);
+  const frameTilt = frameTiltFromSlice(p);
   return Math.cos(angle - 1.35 * R + frameTilt + Math.PI);
 }
 
 function singleElectronFieldValue(p) {
+  return singleElectronFieldValueForMode(p, fieldMode);
+}
+
+function singleElectronFieldValueForMode(p, mode) {
   const theta = Math.tanh(thetaContrastFromPoint(p));
   const phase = singleElectronPhase(p);
   const density = singleElectronDensity(p);
-  if (fieldMode === "phase") return phase;
-  if (fieldMode === "electron") return density;
-  if (fieldMode === "alpha") return 0;
-  if (fieldMode === "both") return Math.max(-1, Math.min(1, 0.58 * theta + 0.42 * phase));
+  if (mode === "phase") return phase;
+  if (mode === "electron") return density;
+  if (mode === "alpha") return 0;
+  if (mode === "phaseElectron") return phase;
+  if (mode === "both") return Math.max(-1, Math.min(1, 0.58 * theta + 0.42 * phase));
   return theta;
+}
+
+function drkCompactDenominator(p) {
+  return 1 + norm2Z4(localToZ4(p));
+}
+
+function drkCompactKernelWeight(p) {
+  return Math.pow(drkCompactDenominator(p), -3);
+}
+
+function drkCompactElectronValue(p, mode = fieldMode) {
+  const weight = drkCompactKernelWeight(p);
+  const phase = Math.cos(phaseAngleFromSlice(p) + frameTiltFromSlice(p) + Math.PI);
+  if (mode === "phase") return phase;
+  if (mode === "electron") return weight;
+  if (mode === "phaseElectron") return weight;
+  if (mode === "both") return Math.max(-1, Math.min(1, 0.50 * phase + 0.50 * weight));
+  return 1 - weight;
 }
 
 function drawRing(radius, plane, color, width = 1, alpha = 1, panel = "main", dash = []) {
@@ -1031,8 +1241,27 @@ function drawSingleElectronCore(panel = "main", alphaScale = 1) {
   drawPoint([0, 0, 0], "#7c3aed", 6.5, 0.92 * alphaScale, panel);
 }
 
+function electronModeRadii(count) {
+  const maxRho = Math.tanh(requirementWindow());
+  const radii = [];
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 1 : i / (count - 1);
+    const f = 0.12 + 0.85 * Math.pow(t, 0.82);
+    radii.push(maxRho * f);
+  }
+  return radii;
+}
+
 function singleElectronModeRadii() {
-  return [0.20, 0.36, 0.56, 0.78, 1.05, 1.38, 1.78, 2.28].map(depth => Math.tanh(depth));
+  return electronModeRadii(electronShellCount());
+}
+
+function singleElectronReferenceRadii() {
+  return electronModeRadii(8);
+}
+
+function depthPathSteps(multiplier = 72, floor = 180, ceiling = 6200) {
+  return Math.max(floor, Math.min(ceiling, Math.ceil(requirementWindow() * multiplier)));
 }
 
 function unit(v) {
@@ -1065,9 +1294,9 @@ function singleElectronPhaseCycle(radius, offset = 0, handedness = 1, steps = 18
   return pts;
 }
 
-function singleElectronDepthThread(offset = 0, handedness = 1, steps = 150) {
+function singleElectronDepthThread(offset = 0, handedness = 1, steps = depthPathSteps()) {
   const pts = [];
-  const maxDepth = 2.34;
+  const maxDepth = requirementWindow();
   for (let i = 0; i <= steps; i++) {
     const u = i / steps;
     const depth = 0.08 + maxDepth * u;
@@ -1080,29 +1309,182 @@ function singleElectronDepthThread(offset = 0, handedness = 1, steps = 150) {
   return pts;
 }
 
-function drawSingleElectronFieldPolyline(pts, panel = "main", width = 1.0, alpha = 0.82) {
+function singleElectronGeodesicThread(direction, steps = depthPathSteps(48, 140, 4200)) {
+  const pts = [];
+  const u = unit(direction);
+  const maxDepth = requirementWindow();
+  for (let i = 0; i <= steps; i++) {
+    const depth = maxDepth * i / steps;
+    const rho = Math.tanh(depth);
+    pts.push([rho * u[0], rho * u[1], rho * u[2]]);
+  }
+  return pts;
+}
+
+function singleElectronDensityLobe(radius, phase = 0, steps = 160) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = 2 * Math.PI * i / steps;
+    const pinch = 0.82 + 0.16 * Math.cos(2 * t + phase);
+    const z = radius * 0.42 * Math.sin(t + phase);
+    const xy = radius * pinch * Math.sqrt(Math.max(0, 1 - 0.45 * Math.sin(t + phase) ** 2));
+    pts.push([xy * Math.cos(t), xy * Math.sin(t), z]);
+  }
+  return pts;
+}
+
+function cp2CompactRadii() {
+  const count = electronShellCount();
+  const radii = [];
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 1 : i / (count - 1);
+    radii.push(0.10 + 0.76 * Math.pow(t, 0.88));
+  }
+  return radii;
+}
+
+function drawDRKCompactPolyline(pts, panel = "main", width = 1.0, alpha = 0.74, mode = fieldMode) {
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1];
     const b = pts[i];
-    const avg = 0.5 * (singleElectronFieldValue(a) + singleElectronFieldValue(b));
-    drawFieldSegment(a, b, avg, panel, width + 1.35 * Math.abs(avg), alpha);
+    const avg = 0.5 * (drkCompactElectronValue(a, mode) + drkCompactElectronValue(b, mode));
+    drawFieldSegmentForMode(a, b, avg, panel, width + 1.15 * Math.abs(avg), alpha, mode === "phaseElectron" ? "electron" : mode);
   }
 }
 
-function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
-  const radii = singleElectronModeRadii();
-  const planes = [
+function drawCP2ElectronKernelPacket(panel = "main", alphaScale = 1) {
+  const radii = cp2CompactRadii();
+  const planes = electronLoopPlanes();
+  const alpha = Math.max(0.13, Math.min(0.30, 2.1 / Math.max(8, radii.length))) * alphaScale;
+  for (let i = 0; i < radii.length; i++) {
+    const radius = radii[i];
+    if (fieldMode === "phase") continue;
+    for (const plane of planes.slice(0, 3)) {
+      drawDRKCompactPolyline(
+        singleElectronLoopPoints(radius, plane.u, plane.v, plane.offset + 0.09 * i),
+        panel,
+        0.85,
+        alpha + 0.008 * Math.sqrt(i + 1),
+        fieldMode === "phaseElectron" ? "electron" : fieldMode
+      );
+    }
+  }
+
+  const phaseRadius = 0.72;
+  if (fieldMode === "phase" || fieldMode === "phaseElectron" || fieldMode === "both") {
+    for (let i = 0; i < 4; i++) {
+      drawDRKCompactPolyline(
+        singleElectronPhaseCycle(phaseRadius - 0.06 * i, 0.70 * i, i % 2 === 0 ? 1 : -1, 168),
+        panel,
+        1.08,
+        (0.34 - 0.035 * i) * alphaScale,
+        "phase"
+      );
+    }
+  }
+}
+
+function drawSpacetimePolyline(pts, panel = "main", width = 1.0, alpha = 0.74, mode = fieldMode) {
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const avg = 0.5 * (drkCompactElectronValue(a, mode) + drkCompactElectronValue(b, mode));
+    drawFieldSegmentForMode(
+      spacetimePointFromLocal(a),
+      spacetimePointFromLocal(b),
+      avg,
+      panel,
+      width + 1.18 * Math.abs(avg),
+      alpha,
+      mode === "phaseElectron" ? "electron" : mode
+    );
+  }
+}
+
+function drawSixFoldSpacetimePolyline(pts, panel = "main", width = 1.0, alpha = 0.74, mode = fieldMode) {
+  const frames = sixFoldSpacetimeFrames();
+  const faceAlpha = alpha / Math.sqrt(frames.length);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const avg = 0.5 * (drkCompactElectronValue(a, mode) + drkCompactElectronValue(b, mode));
+    const aSpace = spacetimePointFromLocal(a);
+    const bSpace = spacetimePointFromLocal(b);
+    for (const frame of frames) {
+      drawFieldSegmentForMode(
+        applySpacetimeFrame(aSpace, frame),
+        applySpacetimeFrame(bSpace, frame),
+        avg,
+        panel,
+        width + 1.08 * Math.abs(avg),
+        faceAlpha,
+        mode === "phaseElectron" ? "electron" : mode
+      );
+    }
+  }
+}
+
+function drawSpacetimeElectronReadout(panel = "main", alphaScale = 1) {
+  const radii = cp2CompactRadii();
+  const planes = electronLoopPlanes();
+  const densityAlpha = Math.max(0.16, Math.min(0.36, 2.65 / Math.max(8, radii.length))) * alphaScale;
+
+  if (fieldMode !== "phase") {
+    for (let i = 0; i < radii.length; i++) {
+      const radius = radii[i];
+      for (const plane of planes.slice(0, 3)) {
+        drawSixFoldSpacetimePolyline(
+          singleElectronLoopPoints(radius, plane.u, plane.v, plane.offset + 0.09 * i),
+          panel,
+          0.86,
+          densityAlpha + 0.008 * Math.sqrt(i + 1),
+          fieldMode === "phaseElectron" ? "electron" : fieldMode
+        );
+      }
+    }
+  }
+
+  if (fieldMode === "phase" || fieldMode === "phaseElectron" || fieldMode === "both") {
+    for (let i = 0; i < 7; i++) {
+      drawSixFoldSpacetimePolyline(
+        singleElectronPhaseCycle(0.78 - 0.045 * i, 0.54 * i, i % 2 === 0 ? 1 : -1, 180),
+        panel,
+        0.98,
+        (0.42 - 0.031 * i) * alphaScale,
+        "phase"
+      );
+    }
+  }
+
+  drawPoint([0, 0, 0], "#7c3aed", 6.5, 0.90 * alphaScale, panel);
+}
+
+function drawSingleElectronFieldPolyline(pts, panel = "main", width = 1.0, alpha = 0.82, mode = fieldMode) {
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const avg = 0.5 * (singleElectronFieldValueForMode(a, mode) + singleElectronFieldValueForMode(b, mode));
+    drawFieldSegmentForMode(a, b, avg, panel, width + 1.35 * Math.abs(avg), alpha, mode);
+  }
+}
+
+function electronLoopPlanes() {
+  return [
     {u: [1, 0, 0], v: [0, 1, 0], offset: 0},
     {u: [1, 0, 0], v: [0, 0, 1], offset: Math.PI / 5},
     {u: [0, 1, 0], v: [0, 0, 1], offset: Math.PI / 7},
     {u: unit([1, 1, 0]), v: [0, 0, 1], offset: Math.PI / 3},
     {u: unit([1, -1, 0]), v: [0, 0, 1], offset: -Math.PI / 4}
   ];
+}
 
+function drawElectronScaffoldLoops(radii, panel = "main", alphaScale = 1) {
+  if (!showScaffold) return;
+  const planes = electronLoopPlanes();
   for (let i = 0; i < radii.length; i++) {
     const radius = radii[i];
-    const shellAlpha = (0.16 + 0.055 * i) * alphaScale;
-    const shellWidth = i % 3 === 2 ? 1.12 : 0.78;
+    const shellAlpha = (0.14 + 0.045 * i) * alphaScale;
+    const shellWidth = i % 3 === 2 ? 1.04 : 0.72;
     for (const plane of planes) {
       drawSingleElectronFieldPolyline(
         singleElectronLoopPoints(radius, plane.u, plane.v, plane.offset + 0.13 * i),
@@ -1111,38 +1493,105 @@ function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
         shellAlpha
       );
     }
-    if (i > 1) {
-      drawSingleElectronFieldPolyline(
-        singleElectronPhaseCycle(radius, 0.47 * i, i % 2 === 0 ? 1 : -1),
-        panel,
-        0.92,
-        (0.22 + 0.04 * i) * alphaScale
-      );
-    }
   }
+}
 
-  for (let i = 0; i < 10; i++) {
-    const offset = 2 * Math.PI * i / 10;
+function drawElectronThetaPaths(panel = "main", alphaScale = 1) {
+  const radii = singleElectronReferenceRadii();
+  drawElectronScaffoldLoops(radii, panel, alphaScale);
+  const directions = [
+    [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0],
+    [0, 0, 1], [0, 0, -1], [1, 1, 0], [-1, 1, 0],
+    [1, 0, 1], [0, 1, 1], [1, -1, 1], [-1, 1, 1]
+  ];
+  for (const dir of directions) {
     drawSingleElectronFieldPolyline(
-      singleElectronDepthThread(offset, i % 2 === 0 ? 1 : -1),
+      singleElectronGeodesicThread(dir),
       panel,
-      1.10,
-      0.46 * alphaScale
+      1.02,
+      0.42 * alphaScale
     );
   }
 }
 
+function drawElectronPhasePaths(panel = "main", alphaScale = 1, mode = "phase") {
+  const radii = singleElectronReferenceRadii();
+  drawElectronScaffoldLoops(radii, panel, 0.64 * alphaScale);
+  for (let i = 1; i < radii.length; i++) {
+    const radius = radii[i];
+    drawSingleElectronFieldPolyline(
+      singleElectronPhaseCycle(radius, 0.47 * i, i % 2 === 0 ? 1 : -1),
+      panel,
+      1.02,
+      (0.24 + 0.042 * i) * alphaScale,
+      mode
+    );
+  }
+  for (let i = 0; i < 12; i++) {
+    const offset = 2 * Math.PI * i / 12;
+    drawSingleElectronFieldPolyline(
+      singleElectronDepthThread(offset, i % 2 === 0 ? 1 : -1),
+      panel,
+      1.10,
+      0.42 * alphaScale,
+      mode
+    );
+  }
+}
+
+function drawElectronDensityPaths(panel = "main", alphaScale = 1, mode = "electron") {
+  const radii = singleElectronModeRadii();
+  drawElectronScaffoldLoops(radii, panel, 0.52 * alphaScale);
+  const densityAlpha = Math.max(0.14, Math.min(0.34, 2.4 / Math.max(8, radii.length)));
+  for (let i = 0; i < radii.length; i++) {
+    drawSingleElectronFieldPolyline(
+      singleElectronDensityLobe(radii[i], 0.55 * i),
+      panel,
+      1.0,
+      (densityAlpha + 0.012 * Math.sqrt(i + 1)) * alphaScale,
+      mode
+    );
+  }
+}
+
+function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
+  if (fieldMode === "phase") {
+    drawElectronPhasePaths(panel, alphaScale);
+    return;
+  }
+  if (fieldMode === "electron") {
+    drawElectronDensityPaths(panel, alphaScale);
+    return;
+  }
+  if (fieldMode === "phaseElectron") {
+    drawElectronPhasePaths(panel, 0.92 * alphaScale, "phase");
+    drawElectronDensityPaths(panel, 0.86 * alphaScale, "electron");
+    return;
+  }
+  if (fieldMode === "both") {
+    drawElectronThetaPaths(panel, 0.62 * alphaScale);
+    drawElectronPhasePaths(panel, 0.92 * alphaScale);
+    return;
+  }
+
+  drawElectronThetaPaths(panel, alphaScale);
+}
+
 function drawSingleElectronRequirementField(panel = "main", alphaScale = 1) {
-  drawCompactBoundary(panel, 0.58 * alphaScale);
+  if (showScaffold) drawCompactBoundary(panel, 0.58 * alphaScale);
   drawSingleElectronInvariantNet(panel, alphaScale);
   drawSingleElectronCore(panel, alphaScale);
 }
 
 function drawFieldSegment(a, b, value, panel, width = 1.2, alpha = 0.82) {
+  drawFieldSegmentForMode(a, b, value, panel, width, alpha, fieldMode);
+}
+
+function drawFieldSegmentForMode(a, b, value, panel, width = 1.2, alpha = 0.82, mode = fieldMode) {
   const p = project(a, panel);
   const q = project(b, panel);
   ctx.save();
-  ctx.strokeStyle = fieldColor(value, alpha, fieldMode);
+  ctx.strokeStyle = fieldColor(value, alpha, mode);
   ctx.lineWidth = width;
   ctx.beginPath();
   ctx.moveTo(p[0], p[1]);
@@ -1152,11 +1601,11 @@ function drawFieldSegment(a, b, value, panel, width = 1.2, alpha = 0.82) {
 }
 
 function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
-  const maxDepth = 2.12;
-  const shellCount = 15;
-  const rayCount = 32;
-  const radialSteps = 58;
-  const angularSteps = 108;
+  const maxDepth = requirementWindow();
+  const shellCount = Math.max(15, Math.min(80, Math.ceil(10 + maxDepth * 2.2)));
+  const rayCount = Math.max(32, Math.min(96, Math.ceil(28 + maxDepth * 0.85)));
+  const radialSteps = depthPathSteps(48, 70, 4200);
+  const angularSteps = Math.max(108, Math.min(280, Math.ceil(96 + maxDepth * 2.8)));
 
   for (let ray = 0; ray < rayCount; ray++) {
     const angle = 2 * Math.PI * ray / rayCount;
@@ -1177,8 +1626,7 @@ function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
   }
 
   for (let shell = 1; shell <= shellCount; shell++) {
-    const depth = maxDepth * shell / shellCount;
-    const rho = Math.tanh(depth);
+    const rho = Math.tanh(maxDepth) * shell / shellCount;
     let prev = null;
     let prevValue = 0;
     for (let j = 0; j <= angularSteps; j++) {
@@ -1322,6 +1770,7 @@ function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1) {
 function fieldLabel() {
   if (fieldMode === "electron") return "electron requirement field";
   if (fieldMode === "phase") return "A phase/winding field";
+  if (fieldMode === "phaseElectron") return "A + electron-density composite";
   if (fieldMode === "alpha") return "alpha static-response field";
   if (fieldMode === "both") return "theta + A + alpha combined field";
   return "theta closure-depth field";
@@ -1364,6 +1813,7 @@ function drawCompactBoundary(panel = "main", alphaScale = 1) {
 function drawCP2(mat, n, panel = "main", alphaScale = 1) {
   drawCompactBoundary(panel, alphaScale);
   if (isSingleElectron(mat)) {
+    drawCP2ElectronKernelPacket(panel, alphaScale);
     drawSingleElectronCore(panel, alphaScale);
     drawRing(0.78, "xy", "#f5d0fe", 1.2, 0.32 * alphaScale, panel, [4, 5]);
     return;
@@ -1388,55 +1838,70 @@ function drawScene() {
   const n = cells();
   const maxH = hmax();
   const single = isSingleElectron(mat);
+  const cinematic = cameraMode === "cinematic";
 
-  drawText(
-    single ? "Single electron row: CP2 compact mode to CH2 theta + A requirements" : `${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`,
-    canvas.width / 2,
-    112,
-    "#172033",
-    22,
-    "center",
-    "800"
-  );
-  drawText(
-    single ? "carrier singlet; Q=-1; spin=1/2; drag to rotate" : `N=${n} finite packet cells per side; closure-mode cutoff=${maxH}; drag to rotate`,
-    canvas.width / 2,
-    144,
-    "#64748b",
-    14,
-    "center",
-    "550"
-  );
+  if (!cinematic) {
+    drawText(
+      single ? "Single electron row: CP2 compact mode to CH2 theta + A requirements" : `${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`,
+      canvas.width / 2,
+      112,
+      "#172033",
+      22,
+      "center",
+      "800"
+    );
+    drawText(
+      single ? "carrier singlet; Q=-1; spin=1/2; drag to rotate" : `N=${n} finite packet cells per side; closure-mode cutoff=${maxH}; drag to rotate`,
+      canvas.width / 2,
+      144,
+      "#64748b",
+      14,
+      "center",
+      "550"
+    );
+  }
 
   if (viewMode === "space") {
-    drawAxes("main");
+    if (!cinematic) drawAxes("main");
     drawDirect(mat, n, "main", 1);
-    drawText(single ? "mode view: one localized display packet for the electron row" : "direct atom packet: positions only", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? "mode view: one localized display packet for the electron row" : "direct atom packet: positions only", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "cp2") {
-    drawAxes("main", "C");
+    if (!cinematic) drawAxes("main", "C");
     drawCP2(mat, n, "main", 1);
-    drawText(single ? "CP2 compact point: carrier singlet with stabilizer charge Q=-1 and tangent spin frame" : "CP2 compact packet: CH2-derived shell packet assigned to each point", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? "CP2 compact point: carrier singlet with stabilizer charge Q=-1 and tangent spin frame" : "CP2 compact packet: CH2-derived shell packet assigned to each point", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "ch2") {
-    drawAxes("main", "G");
+    if (!cinematic) drawAxes("main", "G");
     drawRequirementField(mat, n, maxH, "main", 1);
-    drawText(single ? `CH2 single-electron invariant mode net: ${fieldLabel()} in Bergman-ball projection` : `CH2 closure-requirement field: ${fieldLabel()} in Bergman-ball projection`, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? `CH2 single-electron invariant mode net: ${fieldLabel()}; slice ${sliceDef().label}` : `CH2 closure-requirement field: ${fieldLabel()}; slice ${sliceDef().label}`, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "r3electron") {
-    drawAxes("main");
+    if (!cinematic) drawAxes("main");
     drawR3ElectronDensity(mat, n, maxH, "main", 1);
-    drawText(single ? "inverse readout: one displayed electron packet back to the R3 presentation" : "inverse CH2 readout: full finite-packet electron density back to the R3 crystal presentation", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? "inverse readout: one displayed electron packet back to the R3 presentation" : "inverse CH2 readout: full finite-packet electron density back to the R3 crystal presentation", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
+  } else if (viewMode === "spacetime") {
+    if (!cinematic) drawAxes("main", "V");
+    if (single) {
+      drawSpacetimeElectronReadout("main", 1);
+    } else {
+      drawR3ElectronDensity(mat, n, maxH, "main", 1);
+    }
+    if (!cinematic) drawText(single ? `3+1 Hermitian readout: six reflected spatial readings of V; scalar time K+` : "3+1 material readout placeholder: electron-density spatial projection", canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "650");
   } else {
-    drawAxes("left");
-    drawAxes("center", "C");
-    drawAxes("right", "G");
+    if (!cinematic) {
+      drawAxes("left");
+      drawAxes("center", "C");
+      drawAxes("right", "G");
+    }
     drawDirect(mat, n, "left", 0.82);
     drawCP2(mat, n, "center", 0.86);
     drawRequirementField(mat, n, maxH, "right", 0.98);
-    drawText(single ? "display packet" : "atoms", canvas.width * 0.20, canvas.height - 92, "#64748b", 13, "center", "650");
-    drawText(single ? "CP2 electron row" : "CP2 + shell packet", canvas.width * 0.50, canvas.height - 92, "#64748b", 13, "center", "650");
-    drawText(`CH2 ${fieldMode}`, canvas.width * 0.80, canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) {
+      drawText(single ? "display packet" : "atoms", canvas.width * 0.20, canvas.height - 92, "#64748b", 13, "center", "650");
+      drawText(single ? "CP2 electron row" : "CP2 + shell packet", canvas.width * 0.50, canvas.height - 92, "#64748b", 13, "center", "650");
+      drawText(`CH2 ${fieldMode}`, canvas.width * 0.80, canvas.height - 92, "#64748b", 13, "center", "650");
+    }
   }
 
-  renderPanels();
+  if (!cinematic) renderPanels();
 }
 
 function expFormat(x) {
@@ -1463,7 +1928,7 @@ function renderPanels() {
   const temp = temperature();
   if (isSingleElectron(mat)) {
     const eShell = shellPacket(mat, "E");
-    const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "overlay";
+    const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "spacetime" || viewMode === "overlay";
     const peaks = showClosureStats ? closureRequirements(mat, 1, hmax()).slice(0, 8) : [];
     packetCards.innerHTML = [
       card("Single compact-dual row", [
@@ -1486,7 +1951,12 @@ function renderPanels() {
         metric("A", "phase winding, sign set by Q=-1").trim(),
         metric("e-", "inverse packet density readout").trim(),
         metric("Rendered readout", fieldLabel()).trim(),
+        metric("Slice", sliceDef().label).trim(),
         metric("Projection", "Bergman ball, rho=tanh(R)").trim()
+      ].join("")),
+      card("3+1 readout", [
+        metric("Time scalar", "K+=(1+<z,z>)^-3").trim(),
+        metric("Spatial vector", "(2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)").trim()
       ].join("")),
       card("Why this is first", "A single electron adds charge and tangent-frame spin without color confinement, shell screening, or lattice interference. It is the first useful particle rung after the neutral theta-mode.")
     ].join("");
@@ -1607,12 +2077,29 @@ fieldButtons.forEach(btn => {
   });
 });
 
-for (const el of [materialSelect, cellsEl, hmaxEl, tempEl, zoomEl]) {
+scaffoldToggle.addEventListener("click", () => {
+  showScaffold = !showScaffold;
+  scaffoldToggle.classList.toggle("active", showScaffold);
+  drawScene();
+});
+
+autoToggle.addEventListener("click", () => {
+  if (cameraMode === "cinematic") {
+    setManualCamera();
+    drawScene();
+  } else {
+    startCinematic();
+  }
+});
+
+for (const el of [materialSelect, cellsEl, hmaxEl, tempEl, zoomEl, windowDepthEl, electronShellsEl, sliceSelect]) {
   el.addEventListener("input", () => {
+    sliceKey = sliceSelect.value;
     updateReadouts();
     drawScene();
   });
   el.addEventListener("change", () => {
+    sliceKey = sliceSelect.value;
     updateReadouts();
     drawScene();
   });
@@ -1624,10 +2111,17 @@ reset.addEventListener("click", () => {
   hmaxEl.value = "8";
   tempEl.value = "300";
   zoomEl.value = "1.06";
+  windowDepthEl.value = "2.34";
+  electronShellsEl.value = "8";
+  sliceSelect.value = "imz2";
+  sliceKey = "imz2";
   viewMode = "space";
   fieldMode = "theta";
+  showScaffold = true;
+  setManualCamera();
   viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === viewMode));
   fieldButtons.forEach(b => b.classList.toggle("active", b.dataset.field === fieldMode));
+  scaffoldToggle.classList.toggle("active", showScaffold);
   yaw = -0.68;
   pitch = 0.48;
   updateReadouts();
@@ -1635,6 +2129,7 @@ reset.addEventListener("click", () => {
 });
 
 canvas.addEventListener("pointerdown", ev => {
+  setManualCamera();
   dragging = true;
   last = {x: ev.clientX, y: ev.clientY};
   canvas.setPointerCapture(ev.pointerId);
@@ -1665,6 +2160,7 @@ canvas.addEventListener("wheel", ev => {
 
 window.addEventListener("resize", resize);
 updateReadouts();
+updateCameraButton();
 resize();
 </script>
 </body>
