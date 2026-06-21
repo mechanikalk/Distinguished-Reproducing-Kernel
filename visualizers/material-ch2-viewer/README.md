@@ -5,22 +5,31 @@ separate from paper-specific figure folders.
 
 ## Current Targets
 
-The first implemented particle target is a single electron row. It is intentionally simpler than a
-material packet:
+The first implemented particle targets are the single electron row, its positron conjugate, and a
+neutral null-pair row. They are intentionally simpler than a material packet:
 
 ```text
-CP2 compact point -> electron compact-dual row
-row data          -> carrier singlet, Q=-1, spin j=1/2
+CP2 compact point -> charged or neutral compact-dual row
+row data          -> carrier singlet, Q=+/-1 or Q=0, spin j=1/2 or j=1
 CH2 requirements  -> theta depth channel + A phase/winding channel
 R3 readout        -> displayed electron packet density
 ```
 
-This target does not use a crystal lattice and does not multiply when the cell slider changes. It is
-the first rung for checking the CP2-to-CH2 translation before adding nuclei, screening, color, or
-materials. Its CH2 panel is rendered as an invariant mode net: equal-depth CH2 shells, compact-dual
-mode loops, and phase/winding threads colored by the selected downstream readout. This follows the
-same visual grammar as the compact-dual geometry viewer and avoids treating the electron as a raw
-point cloud or a flat slice.
+These targets do not use a crystal lattice and do not multiply when the cell slider changes. They
+are the first rung for checking the CP2-to-CH2 translation before adding nuclei, screening, color, or
+materials. The positron row uses the same density packet as the electron row, but reverses the
+stabilizer phase/winding sign. The null-pair row has no localized charged density packet; it renders
+paired counter-running `A` support with only faint theta support. Their CH2 panels are rendered as
+invariant mode nets: equal-depth CH2 shells, compact-dual mode loops, and phase/winding threads
+colored by the selected downstream readout. This follows the same visual grammar as the compact-dual
+geometry viewer and avoids treating the row as a raw point cloud or a flat slice.
+
+The `2-up` window toggle displays two synchronized view windows. The material selector edits only the
+selected window (`Left` or `Right`); all other controls apply to both windows at once. This is meant
+for electron/positron comparison: put `e-` in one window and `e+` in the other, then compare `A` or
+`A+e-`. The density geometry should match while the phase/current orientation reverses.
+For the null pair, compare against `e-` or `e+`: the charged row should keep a localized density
+core, while the null-pair row should keep paired transverse circulation and no `e-` density packet.
 
 The material target is a finite `N x N x N` NaCl rock-salt packet. The atom positions
 are first lifted to CP2 compact points. The periodic-table CH2 filling law and the rock-salt basis
