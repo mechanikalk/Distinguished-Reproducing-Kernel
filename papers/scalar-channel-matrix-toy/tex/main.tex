@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbf{CH}}
+\newcommand{\CP}{\mathbf{CP}}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{A Matrix Toy Model for the Single Scalar Channel}
+\author{FPL compact-dual notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records a finite-dimensional matrix toy model for the single scalar
+channel condition used in the DRK/FPL rank-one absorber argument.  The model is
+not the full theorem.  It isolates the mechanism: a comparison metric and its
+volume response are two readings of one rule-object, so exact absorption allows
+only a response that passes through one native scalar channel.  Directional
+mismatch, extra axes, and independent scalar renormalizations require external
+bookkeeping.  The clean nontrivial toy case is the isotropic \(2\times 2\)
+response \(H=\lambda I\), where distance and volume respond by the same scalar.
+\end{abstract}
+
+\section{Purpose}
+
+The goal is to make explicit, in the smallest possible matrix calculation, why
+DRK closure does not permit independent scalar channels.  A closed rule-object
+must not use one scalar to update comparison geometry and a second scalar to
+repair measure, volume, or normalization.  If the two readings disagree, the
+disagreement is not a produced-state datum.  It changes the rule-object or
+requires an external projection.
+
+The full FPL theorem is stated in the rank-one absorber language: exact closure
+selects one scalar residue line and admissibility exhausts the admissible
+boundary response space through that line.  This note supplies only the matrix
+model behind that statement.
+
+\section{Two readings of one matrix}
+
+Let \(G\) be a positive symmetric \(m\times m\) matrix.  It defines both a
+comparison geometry and a volume scale:
+\[
+  d_G^2(v)=v^T G v,
+  \qquad
+  \Vol(G)=\sqrt{\det G}.
+\]
+The same matrix is being read in two ways:
+\[
+  \text{comparison reading: } v^T G v,
+  \qquad
+  \text{measure reading: } \sqrt{\det G}.
+\]
+In DRK language, the first is the comparison or geometry reading.  The second
+is the scalar measure response that belongs to the closed state.
+
+\section{First variation}
+
+Work at the normalized point
+\[
+  G=I
+\]
+and perturb it by
+\[
+  G_\varepsilon=I+\varepsilon H,
+\]
+where \(H=H^T\) is symmetric.
+
+\begin{lemma}[First-order comparison and volume response]
+For fixed \(v\), the first-order comparison response is
+\[
+  \delta d^2(v)=v^T H v.
+\]
+The first-order logarithmic volume response is
+\[
+  \delta\log\Vol=\frac12 \tr H.
+\]
+\end{lemma}
+
+\begin{proof}
+The comparison statement follows by expansion:
+\[
+  v^T(I+\varepsilon H)v=v^T v+\varepsilon v^T H v+O(\varepsilon^2).
+\]
+For the volume response,
+\[
+  \log\Vol(G_\varepsilon)
+  =\frac12\log\det(I+\varepsilon H).
+\]
+Using \(\frac{d}{d\varepsilon}\log\det(I+\varepsilon H)|_{\varepsilon=0}
+=\tr H\) gives the result.
+\end{proof}
+
+\section{Two failed responses}
+
+\subsection{Directional mismatch}
+
+In dimension two, take
+\[
+  H=
+  \begin{pmatrix}
+    1&0\\
+    0&-1
+  \end{pmatrix}.
+\]
+Then
+\[
+  \delta d^2(e_1)=1,
+  \qquad
+  \delta d^2(e_2)=-1,
+\]
+while
+\[
+  \delta\log\Vol=\frac12\tr H=0.
+\]
+The comparison geometry changes in opposite directions, but the measure reading
+sees no scalar response.  This is not one native absorber.  The mismatch would
+need to be stored as an additional rule, counterterm, or externally chosen
+projection.
+
+\subsection{Extra axis channel}
+
+Again in dimension two, take
+\[
+  H=
+  \begin{pmatrix}
+    1&0\\
+    0&0
+  \end{pmatrix}.
+\]
+Then
+\[
+  \delta d^2(e_1)=1,
+  \qquad
+  \delta d^2(e_2)=0,
+\]
+whereas
+\[
+  \delta\log\Vol=\frac12.
+\]
+The matrix has selected one axis.  But the normalized object \(I\) did not
+distinguish that axis.  Treating this as an exact closure response would import
+an external projection onto \(e_1\).  The response therefore does not pass
+through a native scalar channel.
+
+\section{The single scalar channel}
+
+\begin{definition}
+A first-order response \(H\) is a native scalar response at \(I\) if there is a
+scalar \(\lambda\) such that
+\[
+  v^T H v=\lambda
+\]
+for every unit vector \(v\in\R^m\).
+\end{definition}
+
+\begin{lemma}[Direction-independent response is isotropic]
+If \(H=H^T\) and \(v^T H v=\lambda\) for every unit vector \(v\), then
+\[
+  H=\lambda I_m.
+\]
+\end{lemma}
+
+\begin{proof}
+Taking \(v=e_i\) gives \(H_{ii}=\lambda\).  For \(i\ne j\), take
+\[
+  v=\frac{e_i+e_j}{\sqrt2}.
+\]
+Then
+\[
+  \lambda
+  =v^T H v
+  =\frac12(H_{ii}+H_{jj}+2H_{ij})
+  =\lambda+H_{ij}.
+\]
+Hence \(H_{ij}=0\) for \(i\ne j\).  Therefore \(H=\lambda I_m\).
+\end{proof}
+
+\begin{proposition}[Exact scalar absorption in the matrix toy model]
+Assume the nonzero first-order comparison response is a native scalar response
+and that the comparison scalar agrees with the logarithmic volume scalar without
+external rescaling:
+\[
+  \delta d^2(v)=\delta\log\Vol
+\]
+for every unit vector \(v\).  Then \(m=2\), and the response has the form
+\[
+  H=\lambda I_2.
+\]
+\end{proposition}
+
+\begin{proof}
+By the preceding lemma, \(H=\lambda I_m\).  Hence for every unit vector \(v\),
+\[
+  \delta d^2(v)=\lambda.
+\]
+The volume response is
+\[
+  \delta\log\Vol
+  =\frac12\tr(\lambda I_m)
+  =\frac m2\lambda.
+\]
+Agreement without external rescaling gives
+\[
+  \lambda=\frac m2\lambda.
+\]
+For a nonzero response \(\lambda\ne0\), this forces \(m=2\).  Thus the clean
+nontrivial toy absorber is the \(2\times2\) isotropic response \(H=\lambda I_2\).
+\end{proof}
+
+\begin{remark}
+The zero response \(\lambda=0\) is degenerate: it carries no absorber.  The
+claim concerns nontrivial exact absorption.
+\end{remark}
+
+\section{Complex phase in the two-by-two toy}
+
+The clean \(2\times2\) case carries the standard complex structure
+\[
+  J=
+  \begin{pmatrix}
+    0&-1\\
+    1&0
+  \end{pmatrix},
+  \qquad
+  J^2=-I.
+\]
+Its exponential gives the rotation matrix
+\[
+  e^{\theta J}
+  =
+  \begin{pmatrix}
+    \cos\theta&-\sin\theta\\
+    \sin\theta&\cos\theta
+  \end{pmatrix}.
+\]
+At half-return,
+\[
+  e^{\pi J}=-I,
+  \qquad
+  e^{\pi J}+I=0.
+\]
+This is the matrix-toy version of the DRK Euler cancellation: the exponential
+contrast, the selected complex direction, and the half-return phase are not
+separate scalar channels.  They are one closed scalar response read through the
+native complex direction.
+
+\section{Relation to the DRK theorem spine}
+
+The matrix toy model should be read as an intuition package, not as the proof of
+the DRK dimension theorem.  Its theorem-level counterpart is:
+\[
+  \text{exact closure}
+  \Longrightarrow
+  \text{selected scalar residue line}
+  \Longrightarrow
+  \text{rank-one absorber}.
+\]
+Admissibility then forces the admissible boundary response space to be exhausted
+by that selected rank-one absorber.  In the FPL Lean spine this is represented
+by the `ExactClosureAbsorberData' and `BoundaryResponseExhaustionData'
+packages.  The numerical bridge is
+\[
+  \dim_{\mathbb C}E_\partial=n-1,
+  \qquad
+  E_\partial=\mathcal L_R,
+\]
+so
+\[
+  n-1=1,
+  \qquad
+  n=2.
+\]
+The toy model says the same thing in finite matrix language: once comparison
+and measure must pass through one native scalar channel, extra independent
+directions require an external projection or an additional scalar
+renormalization.
+
+\section{Summary}
+
+The model has three outcomes:
+\begin{enumerate}
+  \item Trace-free directional responses change comparison without scalar
+  volume absorption.
+  \item Axis-selected responses require an imported projection.
+  \item The isotropic response \(H=\lambda I_2\) is the nontrivial case where
+  comparison and volume are absorbed by the same scalar.
+\end{enumerate}
+Thus the toy model supports the DRK slogan: exact closure permits one scalar
+channel, not a geometry scalar plus an independent normalization scalar.
+
+\end{document}

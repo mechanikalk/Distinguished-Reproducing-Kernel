@@ -5,24 +5,38 @@ separate from paper-specific figure folders.
 
 ## Current Targets
 
-The first implemented particle targets are the single electron row, its positron conjugate, and a
-neutral null-pair row. They are intentionally simpler than a material packet:
+The first implemented particle targets are the single electron row, its positron conjugate, a
+neutral null-pair row, a neutral theta scalar row, and the six quark color rows. They are
+intentionally simpler than a material packet:
 
 ```text
-CP2 compact point -> charged or neutral compact-dual row
-row data          -> carrier singlet, Q=+/-1 or Q=0, spin j=1/2 or j=1
+CP2 compact point -> charged, neutral, or color compact-dual row
+row data          -> carrier singlet or rank-three carrier, Q=+/-1, Q=+2/3, or Q=0
 CH2 requirements  -> theta depth channel + A phase/winding channel
-R3 readout        -> displayed electron packet density
+R3/3+1 readout    -> density, circulation, or scalar/time support
 ```
 
 These targets do not use a crystal lattice and do not multiply when the cell slider changes. They
-are the first rung for checking the CP2-to-CH2 translation before adding nuclei, screening, color, or
+are the first rung for checking the CP2-to-CH2 translation before adding nuclei, screening, or
 materials. The positron row uses the same density packet as the electron row, but reverses the
 stabilizer phase/winding sign. The null-pair row has no localized charged density packet; it renders
-paired counter-running `A` support with only faint theta support. Their CH2 panels are rendered as
-invariant mode nets: equal-depth CH2 shells, compact-dual mode loops, and phase/winding threads
-colored by the selected downstream readout. This follows the same visual grammar as the compact-dual
-geometry viewer and avoids treating the row as a raw point cloud or a flat slice.
+paired counter-running `A` support with only faint theta support. The theta row has no `A` winding
+and no charged density packet; it renders scalar/depth support. Their CH2 panels are rendered as
+invariant mode nets: equal-depth CH2 shells, compact-dual mode loops, and phase/winding or depth
+threads colored by the selected downstream readout. This follows the same visual grammar as the
+compact-dual geometry viewer and avoids treating the row as a raw point cloud or a flat slice.
+
+The quark rows are rank-three color carrier control rows, not protons and not isolated final particle
+claims. Each row assigns one finite CP2 point a fractional stabilizer winding and a three-branch
+color support. The implemented family is:
+
+```text
+u, c, t : Q=+2/3
+d, s, b : Q=-1/3
+```
+
+The CH2 readout renders fractional `A` closure requirements as three locked color branches. The
+`e-` layer is intentionally absent for these rows because they are not lepton-density packets.
 
 The `2-up` window toggle displays two synchronized view windows. The material selector edits only the
 selected window (`Left` or `Right`); all other controls apply to both windows at once. This is meant
@@ -30,6 +44,11 @@ for electron/positron comparison: put `e-` in one window and `e+` in the other, 
 `A+e-`. The density geometry should match while the phase/current orientation reverses.
 For the null pair, compare against `e-` or `e+`: the charged row should keep a localized density
 core, while the null-pair row should keep paired transverse circulation and no `e-` density packet.
+For the theta row, compare against the null pair: theta should localize as scalar/depth support,
+while the null pair should remain paired circulation.
+For the quark row, compare against `e-` or the null pair: the quark row should keep three locked
+color branches and fractional `A` winding, while the charged lepton keeps a single localized density
+packet and the null pair keeps paired transverse circulation.
 
 The material target is a finite `N x N x N` NaCl rock-salt packet. The atom positions
 are first lifted to CP2 compact points. The periodic-table CH2 filling law and the rock-salt basis

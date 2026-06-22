@@ -209,8 +209,12 @@ atom, molecule, crystal, alloy, surface, interface, heterostructure, doped
 material, or defect-containing solid, comprising: receiving a target record
 including one or more of atomic numbers, charge state, composition, stoichiometry,
 lattice vectors, site coordinates, local coordination, strain, defect,
-dopant, surface, boundary, temperature, pressure, solvent, or external-field
-data; constructing for the target a \emph{compact-dual electronic packet} having
+dopant, surface, boundary, temperature, pressure, solvent, external-field data,
+or measured structural data including X-ray diffraction (XRD), neutron
+diffraction, electron diffraction, crystallographic, pair-distribution,
+density-map, molecule-coordinate, lattice-refinement, CIF, PDB, or
+structure-factor data; constructing for the target a \emph{compact-dual
+electronic packet} having
 (i) a compact localized/projected face carrying finite capacities, local site or
 orbital occupancy rows, finite symmetry labels, and geometry-relative data, and
 (ii) a noncompact reciprocal/depth face carrying spectral order, node depth,
@@ -235,8 +239,49 @@ enforcing capacity, charge, spin, symmetry, stoichiometry, or lattice constraint
 and outputting a predicted orbital ordering, shell closure, Madelung ordering,
 noble-gas or closed-shell condition, band edge, band gap, density-of-states
 proxy, effective mass, optical transition, conductivity class, magnetic response,
-stiffness, susceptibility, stability score, screening/ranking score, or other
-electronic or materials-property result.
+stiffness, susceptibility, phonon or normal-mode spectrum, relaxation rate,
+transient or frequency-dependent response, stability score, screening/ranking
+score, or other electronic or materials-property result.
+
+\textbf{\(3{+}1\)-to-compact-dual transform.}  In an implementation, the target
+record may first be converted from an ordinary projected \(3{+}1\) physical
+description into the compact basis by forming, estimating, or storing a local
+two-component complex frame \(z\in\mathbb C^2\), an affine \(\mathrm{CP}^2\)
+coordinate, or a rank-one or projected positive Hermitian packet
+\[
+  zz^\dagger = \frac12 S\mathbf 1
+  + \frac12\sum_{i=1}^3 V_i\sigma_i,
+\]
+where \(V_1,V_2,V_3\) are the three rotationally interchangeable projected
+spatial components and \(S=\langle z,z\rangle\) is the stabilizer-invariant
+scalar component used as a time, phase-cycle, depth, or local-evolution
+component.  The \(\mathrm{CP}^2\) side is then used to represent compact
+localized capacity, site, orbital, symmetry, and finite-count data.  A dual map
+\(\Pi\), implemented for example by analytic continuation of the noncompact
+radial coordinate \(\rho\to i\rho\), by the Lie-algebra continuation
+\(\mathfrak p\to i\mathfrak p\) with the shared \(\mathfrak k=\mathfrak u(2)\)
+sector fixed, or by an equivalent kernel, metric, or potential continuation,
+maps the compact packet to the \(\mathrm{CH}^2\) reciprocal/depth basis.  The
+\(\mathrm{CH}^2\) side is used to compute spectral order, radial depth,
+source coupling, screening, dispersion, response, or energy-like quantities.
+When the target record includes measured structural data, the measured lattice
+parameters, site or molecule coordinates, reciprocal-lattice vectors, Bragg peak
+locations or intensities, structure factors, density-map coordinates, or refined
+local geometry may be used to populate the compact geometry and to generate
+initial \(\mathrm{CH}^2\) reciprocal/depth conditions, including initial spectral
+order, source weights, node depths, reciprocal-basis screening values, and
+response-state coordinates.  Those measured-data-derived \(\mathrm{CH}^2\)
+initial conditions may then be evolved, differentiated, or projected through the
+compact-dual map to understand static properties and dynamics of the measured
+material or molecule.
+After the reciprocal/depth computation, an inverse dual map or compact
+projection returns the result to the \(\mathrm{CP}^2\) packet, enforces compact
+capacity and closure constraints, and projects back to \(3{+}1\) observables by
+the Hermitian-square/rotational projection.  The return projection may preserve
+or gauge-fix the residual \(\mathrm{U}(1)\) phase as a time-origin or clock-phase
+choice, so that the output is a physical electronic or materials descriptor in
+the same ordinary coordinate, time, phase, field, or property convention as the
+input record.
 
 \textbf{Response and materials descriptors.}  In materials embodiments, the method
 may additionally evaluate first, second, or third closure-response blocks
@@ -249,6 +294,116 @@ materials, compact-dual rows may be assembled over unit-cell sites, reciprocal
 paths, Brillouin-zone samples, local coordination classes, defects, dopants,
 interfaces, or strain regions, with the compact face controlling local capacity
 and the noncompact face controlling ordering, depth, dispersion, and coupling.
+
+\textbf{Response-jet dynamic-property calculus.}  For dynamic properties, the
+method may form a local response jet of a maintained-kernel compact-dual update
+\(T_K(\Sigma)=(K,\Sigma')\) around a candidate state \(\Sigma\), including
+\[
+  J^rT_K(\Sigma)=\{T_K(\Sigma),R_a,H_{ab},T_{abc},\ldots\},\qquad
+  R_a=D_aT_K,\quad H_{ab}=D_bD_aT_K,\quad T_{abc}=D_cD_bD_aT_K,
+\]
+over one or more response directions \(a,b,c\in\{q,u,\mathcal A,\Theta\}\) and
+optionally over temperature, pressure, applied-field, phase, time, strain, or
+composition directions.  The candidate state \(\Sigma\) may be initialized from
+measured XRD-type lattice or molecular data by converting measured compact
+geometry and reciprocal diffraction content into the \(\mathrm{CH}^2\)
+reciprocal/depth conditions used by the response field.  The first-order jet
+terms may be used as local force,
+flow, transport, or update directions; the second-order jet terms may be used as
+a local dynamical matrix, stiffness matrix, susceptibility matrix, curvature
+matrix, or stability linearization; and third or higher jet terms may be used to
+determine anharmonicity, nonlinear response, mode coupling, hysteresis, barrier
+curvature, phase-transition precursors, or response saturation.  By evaluating
+the jet in the compact-dual basis and projecting the result back to \(3{+}1\)
+observables, the method may output phonon or vibrational spectra, relaxation or
+transition rates, transient transport, frequency-dependent dielectric, optical,
+magnetic, acoustic, elastic, thermal, or electromechanical response, damping,
+diffusion, switching thresholds, or other dynamic material properties without
+requiring exhaustive molecular-dynamics or finite-difference sampling of the full
+state space.
+
+\textbf{Illustrative material-property readouts.}  The same compact-dual packet,
+measured-data initialization, and response-jet calculus may be used to predict or
+screen for material properties including, without limitation:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item \textbf{Electronic level, band, and density properties,} including orbital
+ordering, shell closure, band edges, band gaps, density-of-states proxies, Fermi
+level position, effective mass, and carrier type, by reading compact capacities,
+mode filling, noncompact spectral order, \(\mathrm{CH}^2\) dispersion, and
+curvature of the reciprocal/depth packet.
+\item \textbf{Optical and dielectric properties,} including absorption or emission
+energies, refractive or dielectric response, oscillator-like strength proxies,
+and frequency-dependent susceptibility, by comparing compact-dual transition
+rows, transformed source coupling, \(R_{\mathcal A}\), \(H_{\mathcal A\mathcal A}\),
+mixed phase-depth blocks, and response-jet values along frequency or phase
+directions.
+\item \textbf{Transport properties,} including conductivity class, mobility,
+transient conductivity, diffusion descriptors, scattering or damping indicators,
+and anisotropic transport, by evaluating \(u\)-sector transport response,
+band-curvature/effective-mass descriptors, reciprocal-basis screening, and
+response-jet damping or relaxation terms.
+\item \textbf{Magnetic and spin properties,} including spin state, magnetic
+susceptibility, exchange-response indicators, resonance response, and
+field-dependent stability, by using spin or doublet labels, compact occupancy
+constraints, phase/connection response, \(H_{\mathcal A\mathcal A}\), and
+field-direction response jets.
+\item \textbf{Mechanical, elastic, and acoustic properties,} including stiffness,
+bulk or shear response, elastic anisotropy, acoustic velocity proxies, fracture
+or soft-mode indicators, and strain response, by applying strain or configuration
+directions to \(R_q\), \(H_{qq}\), \(H_{q\Theta}\), and the local response
+Hessian around the measured or relaxed compact-dual state.
+\item \textbf{Phonon, vibrational, and thermal properties,} including normal
+modes, phonon or vibrational spectra, relaxation rates, thermal-response
+descriptors, thermal expansion indicators, and thermal stability windows, by
+taking eigenvalues or projected components of the response-jet dynamical matrix
+and by applying thermal dressing to the depth, screening, and response terms.
+\item \textbf{Phase stability and transition properties,} including stable,
+metastable, unstable, polymorph, phase-transition, and hysteresis indicators, by
+using self-dual-locus proximity, off-locus distance, sign structure of the
+response Hessian, radial/depth load, barrier-curvature terms, and third or higher
+response blocks.
+\item \textbf{Defect, dopant, surface, and interface properties,} including
+localized defect states, impurity levels, surface/interface states, strain
+localization, and screening changes, by forming local site or region packets,
+assigning defect or interface mode rows, and comparing their compact capacities
+and \(\mathrm{CH}^2\) source/screening/depth shifts to the bulk packet.
+\item \textbf{Chemical, catalytic, battery, and molecular-solid properties,}
+including binding, adsorption, reaction or insertion favorability, redox or
+oxidation indicators, ion-mobility descriptors, solubility-relevant electronic
+descriptors, and manufacturability rankings, by evaluating source coupling,
+charge/occupancy constraints, response gradients along reaction or insertion
+coordinates, and reclosure of the compact-dual packet after the candidate change.
+\item \textbf{Coupled-field and functional-material properties,} including
+piezoelectric, electromechanical, magneto-optic, thermo-optic, photonic,
+phononic, metamaterial, topological-response, and superconducting indicators, by
+using mixed response blocks between \(q,u,\mathcal A,\Theta\), finite-symmetry
+labels, self-dual-locus crossings, response instabilities, and matched compact
+and reciprocal mode constraints.
+\end{itemize}
+
+\textbf{Contrast with conventional multi-field simulation.}  Conventional
+materials and molecular-property techniques typically assemble separate
+electronic, atomistic, elastic, thermal, transport, electromagnetic,
+statistical, and continuum field models, each with its own state variables,
+algebra, closure assumption, fitted coupling, and numerical solver.  Because
+those separate fields do not share a single underlying closure calculus or a
+common compact-dual response jet, cross-field coupling is usually approximated by
+stitching together independent solvers, empirical force fields, fitted
+exchange/correlation functionals, sampling rules, or post-processing maps.  The
+resulting predictor is therefore an imprecise conglomeration at the
+coupled-system level: the fields and algebras may each be useful locally, but
+their couplings are not generated by the same closure law and must be computed
+independently.  To estimate a joint property or dynamic response, conventional
+workflows often must sample over many configurations, field realizations,
+disorder states, thermal states, coupling parameters, and boundary conditions
+using Monte Carlo, molecular dynamics, finite-difference sweeps, ensemble DFT, or
+other repeated simulations.  The expense arises because every sampled state is
+recomputed across several separate algebras or solvers.  In contrast, the present
+method represents the target as a single compact-dual closure packet with a
+basis-routed \(\mathrm{CP}^2/\mathrm{CH}^2\) transform and a maintained-kernel
+response jet, so mixed properties are computed as derivatives, projections, or
+contractions of one closure object rather than as independent simulations of
+many unrelated fields.
 
 \textbf{Hybrid and deployment forms.}  The method may be used as a standalone
 predictor when the local compact-dual readout is conclusive; as a pre-screen that
@@ -267,7 +422,16 @@ compact-dual condition is available, with algebraic and local descriptor
 evaluation on a basis-routed compact-dual packet.  The novelty is not merely the
 formula for a level energy; it is the enforced separation and routing of compact
 localized capacities, noncompact reciprocal/depth ordering, transformed source
-coupling, screening, and response descriptors through the compact-dual map.
+coupling, screening, response descriptors, and the round-trip
+physical-to-compact-to-reciprocal-to-compact-to-physical transform
+\(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\to\mathrm{CP}^2\to3{+}1\)
+through the compact-dual map.  For time-dependent or frequency-dependent
+properties, the novelty further includes using a response jet of the same
+maintained compact-dual field as the local dynamical linearization and nonlinear
+response expansion.  A further technical effect is reduction of Monte Carlo,
+molecular-dynamics, finite-difference, or ensemble-solver sampling over
+independently modeled fields, because cross-field couplings are evaluated as
+mixed response blocks of the common closure object.
 
 \textbf{Seed claim families.}  Seed claims include: (i) a computer-implemented
 method of determining an electronic or materials property by forming the
@@ -279,58 +443,261 @@ and one or more processors configured to perform the basis-routed readout; and
 (iv) a non-transitory computer-readable medium storing instructions for performing
 the method.
 
-\section{Disclosure 2: Molecular and Drug-Property Prediction}
+\section{Disclosure 2: Molecular, Drug, and Biological Interaction Prediction}
 
-\textbf{Method.}  Application of Disclosure~1 to molecular systems for the
-prediction of binding affinity, reactivity, spectra, solubility, toxicity-relevant
-electronic descriptors, or other drug-relevant properties, by representing the
-molecule (and optionally a target pocket) as a compact-dual object and reading the
-relevant electronic and energetic descriptors from the mode occupancy and depth
-rules.  \textbf{Inputs:} molecular structure / candidate ligand / target.
-\textbf{Outputs:} property and descriptor predictions for screening or design.
-\textbf{Novelty:} algebraic compact-dual readout replacing or pre-screening
-ahead of expensive quantum-chemical or molecular-dynamics computation.
-\textbf{Seed claim:} a method of screening or ranking candidate molecules by
-compact-dual property readout.
+\textbf{Method.}  A computer-implemented molecular, drug, and biological
+interaction modeling method, comprising: receiving one or more target records
+describing a candidate ligand, drug, metabolite, neurotransmitter, hormone,
+peptide, antibody, protein, enzyme, receptor, ion channel, transporter, nucleic
+acid, membrane, organelle, cell region, or whole-cell model; constructing for
+each entity, and optionally for each interacting pair or higher-order complex, a
+\emph{compact-dual biointeraction packet} whose compact localized/projected face
+carries atom, residue, site, charge, bond, conformer, pocket, contact, finite
+capacity, stereochemical, and biological-component data, and whose noncompact
+reciprocal/depth face carries spectral order, phase, node depth, source coupling,
+screening, transport, conformational-response, and interaction-order data;
+mapping the entity or complex through the same basis-routed
+\(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\to\mathrm{CP}^2\to3{+}1\)
+transform used for Disclosure~1; evaluating compact capacities together with
+noncompact depth/order data and response-jet blocks over
+\(q,u,\mathcal A,\Theta\); and outputting molecular, drug, target, pathway, or
+cell-level predictions.
+
+\textbf{Molecular simulation and dynamic readout.}  The method may simulate a
+molecule or biomolecular object as a maintained-kernel compact-dual response
+state rather than as only a static descriptor vector.  A candidate state
+\(\Sigma\) may include atomic positions, bond states, rotamers, protonation
+states, tautomers, solvent or membrane context, conformer labels, local charge
+and spin rows, hydrogen-bond or salt-bridge candidates, residue contacts, and
+environmental parameters.  A maintained update \(T_K(\Sigma)=(K,\Sigma')\) may
+then be applied to evolve the compact-dual packet while preserving the kernel
+class, and a response jet
+\[
+  J^rT_K(\Sigma)=\{T_K(\Sigma),R_a,H_{ab},T_{abc},\ldots\}
+\]
+may be evaluated to determine molecular motion, conformational stiffness,
+reaction-coordinate response, binding-site relaxation, solvent or membrane
+screening, on-rate/off-rate proxies, allosteric propagation, and dynamic
+stability.  Large-step differentiable minimization may be used to move a ligand,
+protein region, receptor state, or molecular complex toward an interaction basin,
+followed by smaller-step maintained-kernel evolution near the equilibrium or
+transition state.  Thus the same disclosure covers fast screening, medium-fidelity
+conformer and docking simulation, and higher-fidelity local dynamics around a
+selected binding or biological state.
+
+\textbf{Interaction prediction.}  For a molecule--target interaction, the method
+may construct a joint compact-dual object for a ligand and one or more biological
+targets, including without limitation proteins, enzymes, receptors, GPCR-like
+or ligand-gated receptors, ion channels, transporters, antibodies, nucleic-acid
+targets, membrane pockets, neurotransmitter receptors, neurotransmitter
+transporters, synaptic proteins, or metabolic enzymes.  The compact face of the
+joint packet may encode local complementarity, pocket geometry, atom/residue
+capacity, stereochemical alignment, contact rows, finite site occupancy, and
+known or measured structural constraints.  The noncompact face may encode
+source-coupling, reciprocal/depth order, phase compatibility, screening,
+transport, diffusion, activation, inhibition, and off-locus obstruction data.
+Binding affinity, selectivity, agonist/antagonist or partial-agonist behavior,
+allosteric modulation, competitive or noncompetitive inhibition, substrate or
+cofactor compatibility, neurotransmitter-like action, receptor activation,
+channel gating, transporter uptake, enzyme turnover, residence time, adverse
+interaction risk, and resistance or escape mutations may be predicted from
+cross-packet response blocks rather than from separately stitched docking,
+force-field, quantum-chemistry, and pharmacology models.
+
+\textbf{Multi-scale biological fidelity.}  The same compact-dual construction
+may be evaluated at selectable biological fidelity levels.  At a single-site
+level, the packet may represent one atom, residue, mutation, binding-site
+subpocket, ion, prosthetic group, phosphorylation site, catalytic site, or
+neurotransmitter contact.  At a molecular level, it may represent a ligand,
+macromolecule, conformer ensemble, protein domain, receptor state, nucleic-acid
+segment, membrane component, or molecular complex.  At a pathway or organelle
+level, packets may be coupled to represent enzyme cascades, receptor signaling,
+synaptic transmission, ion flux, vesicle release, metabolic conversion, gene
+regulation, protein-protein interactions, or membrane transport.  At a cellular
+level, coarse-grained compact-dual packets may represent a cell surface, cytosol,
+membrane, nucleus, mitochondrion, synapse, immune-cell interface, tumor-cell
+state, or other cellular compartment.  Fidelity may be selected by preserving
+the closure rows needed for the desired output while aggregating lower-level
+packets into higher-level response objects, so that a single-site calculation,
+a full molecular simulation, a receptor-pathway model, or a whole-cell model are
+different resolutions of one closure calculus rather than unrelated simulations.
+
+\textbf{Inputs and measured-data initialization.}  Inputs may include SMILES,
+InChI, molecular graphs, atomic coordinates, ligand libraries, protein or receptor
+structures, homology or predicted structures, X-ray, cryo-EM, NMR, diffraction,
+mass-spectrometry, binding-assay, mutagenesis, electrophysiology, expression,
+single-cell, imaging, omics, pathway, or clinical-response data.  Measured
+structural or biological data may be converted into compact \(\mathrm{CP}^2\)
+geometry packets and initial \(\mathrm{CH}^2\) reciprocal/depth states, including
+initial source weights, screening terms, pocket depths, contact rows, transport
+directions, and response coordinates.  The method may then refine those
+conditions by compact-dual reclosure, response-jet evolution, or comparison
+against a measured biological endpoint.
+
+\textbf{Illustrative outputs.}  Outputs may include binding affinity, binding
+pose, selectivity, off-target profile, receptor activation state, agonism,
+antagonism, inverse agonism, partial agonism, allosteric modulation, channel
+gating probability, transporter uptake probability, enzyme inhibition or turnover
+descriptor, reaction or metabolic pathway favorability, neurotransmitter or
+neuromodulator response, blood-brain-barrier or membrane-permeability descriptor,
+solubility, aggregation risk, ADME/Tox indicators, toxicity-relevant electronic
+or biological descriptors, resistance-mutation sensitivity, protein-protein or
+drug-drug interaction risk, pathway-level effect, cell-state transition score,
+therapeutic-window score, candidate ranking, or recommended follow-up simulation
+or experiment.
+
+\textbf{Technical effect and novelty.}  The technical effect is a unified
+molecular and biological predictor that can move between local chemistry,
+target-binding physics, receptor or protein dynamics, pathway response, and
+cellular phenotype without replacing the underlying calculus at each scale.  In
+conventional workflows, ligand descriptors, docking, molecular dynamics,
+QM/MM, free-energy perturbation, pharmacokinetic models, signaling models, and
+cellular network models are often computed by separate fields, separate
+algebras, and separate solvers, requiring repeated Monte Carlo, ensemble,
+sampling, or fitting stages to couple them.  Here, the molecule, target, and
+biological context are represented as one or more compact-dual closure packets,
+and cross-scale interactions are evaluated by shared source coupling, compact
+capacity, reciprocal/depth order, and mixed response-jet blocks.  The novelty is
+not merely ranking drug candidates; it is representing drug and biological
+systems from single site to full cell as selectable-resolution compact-dual
+response objects whose interactions, dynamics, and biological effects are read
+from a common closure calculus.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a method of predicting a
+molecular, drug, target, or cellular property by constructing a compact-dual
+biointeraction packet and evaluating compact capacities with noncompact
+reciprocal/depth response; (ii) a method of simulating a candidate molecule,
+ligand--target complex, receptor state, protein interaction, pathway, or cell
+state using maintained-kernel response evolution and response-jet derivatives;
+(iii) a method of ranking or selecting drug candidates using joint
+ligand--biological-target compact-dual packets at a selected fidelity level; and
+(iv) a system or non-transitory computer-readable medium storing instructions for
+performing the molecular, drug, and biological interaction model.
 
 \section{Disclosure 3: Biomolecular Structure (Protein Folding) Prediction}
 
-\textbf{Method.}  A method for predicting a folded or native configuration of a
-protein or other biomolecule, comprising: representing the configuration space as a
-compact-dual object; constructing a single four-sector response field over
-$\{q,u,\mathcal A,\Theta\}$ for the biomolecule, the field being continuous and
-differentiable on the admissible compact-dual coordinates and dictating
-conformational change through the maintained-kernel response calculus
-$T_K(\Sigma)=(K,\Sigma')$, in which the kernel is maintained while the closed state
-updates; using the first, second, or third response hierarchy $R_a=D_aT_K$,
-$H_{ab}=D_bD_aT_K$, and $T_{abc}=D_cD_bD_aT_K$ to evaluate local folding
-transport, stiffness, phase/contact compatibility, radial/depth load, and mixed
-response obstructions; applying large-step minimum-finding methods, including
-gradient, conjugate-gradient, Newton, quasi-Newton, trust-region, continuation, or
-related differentiable optimization methods, to move an extended or stretched
-initial biomolecular configuration rapidly toward a basin of a native equilibrium;
-thereafter applying smaller-step maintained-kernel response evolution near the
-equilibrium to refine the folding path and final structure; identifying the native
-(equilibrium, stable) configuration as a compact-dual fixed or reclosed class on
-the self-dual locus of that dynamical update; and determining it by local response
-and self-dual conditions rather than by exhaustive global energy-landscape search
-or sampling.  Optionally, the method classifies a target by the
-\emph{off-locus character} of its folding twist (abelian versus non-abelian, in the
-sense of the framework) to predict tractability and to select a solution strategy.
-\textbf{Inputs:} sequence and/or constraints.  \textbf{Outputs:} predicted structure;
-folding path or local update certificate; and/or a tractability classification.
-\textbf{Novelty:} treating folding as a $T_K$ response-dynamical closure process whose
-native state is a self-dual-locus class, wherein a single differentiable
-four-sector field supplies the derivative structure needed for coarse
-minimum-finding followed by fine local response evolution, and using off-locus
-response obstructions as tractability diagnostics, replacing undirected global
-landscape search.  \textbf{Seed claim:} a method of determining a biomolecular
-structure by applying a continuous differentiable maintained-kernel $T_K$ response
-update, dictated by a single four-sector compact-dual field, to a compact-dual
-representation of its configuration space, using large-step minimum finding from
-an extended starting conformation and small-step response evolution near
-equilibrium, and identifying a native structure as a compact-dual fixed or
-reclosed self-dual-locus class of the resulting dynamics.
+\textbf{Method.}  A computer-implemented biomolecular structure prediction method,
+comprising: receiving a biomolecular record describing a protein, peptide,
+protein complex, domain, intrinsically disordered region, antibody, enzyme,
+membrane protein, receptor, nucleic-acid complex, ligand-bound biomolecule,
+post-translationally modified biomolecule, or other foldable biological polymer;
+constructing a \emph{compact-dual folding packet} whose compact
+localized/projected face carries residue identity, chain order, atom and residue
+positions, torsion or rotamer rows, secondary-structure candidates, finite
+contact/mode capacities, stereochemical constraints, local site geometry, ligand
+or cofactor contacts, mutation rows, and measured structural constraints, and
+whose noncompact reciprocal/depth face carries phase, depth, spectral order,
+hydrophobic or solvent exposure order, electrostatic source coupling, screening,
+transport, radial closure load, contact compatibility, and conformational-response
+data; routing the packet through the basis transform
+\(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\to\mathrm{CP}^2\to3{+}1\); applying a
+maintained-kernel closure update \(T_K(\Sigma)=(K,\Sigma')\); evaluating response
+directions over \(\{q,u,\mathcal A,\Theta\}\); and outputting a predicted native
+fold, domain fold, fold ensemble, folding path, stability certificate, binding
+compatible structure, mutation effect, or tractability classification.
+
+\textbf{Why conventional folding is hard and expensive.}  Protein folding is
+difficult because the apparent configuration space grows combinatorially with
+sequence length, side-chain rotamers, backbone torsions, solvent states, ion and
+cofactor positions, protonation states, membrane context, ligand contacts,
+post-translational modifications, and possible domain arrangements.  Conventional
+workflows often represent these effects by separate force fields, statistical
+potentials, torsion libraries, solvent models, electrostatic models, quantum or
+QM/MM corrections, fragment libraries, template alignments, neural predictors,
+Monte Carlo moves, molecular-dynamics trajectories, and free-energy or ensemble
+post-processing.  These models are useful locally, but they are not one
+underlying closure calculus; they stitch together many fields and many algebras,
+and the couplings between them must be sampled, fitted, or recomputed.  The
+result is a rugged, high-dimensional landscape in which a conventional solver
+often evaluates many discrete conformers or short time steps merely to discover
+which move lowers the effective energy, and then repeats that process across
+large ensembles.
+
+\textbf{Closure-calculus formulation.}  In the present method, a candidate fold
+state \(\Sigma\) is not treated merely as a point in a sampled energy landscape.
+It is treated as a closed or partially closed compact-dual response state.  The
+maintained-kernel update defines a closure residual and a scalar closure energy,
+for example
+\[
+  \mathcal C_K(\Sigma)=\Pi_{\mathrm{cl}}(T_K(\Sigma))-\Sigma,\qquad
+  E_{\mathrm{cl}}(\Sigma)=
+  \frac12\|\mathcal C_K(\Sigma)\|_K^2+
+  \Phi_{\mathrm{cap}}(\Sigma)+\Phi_{\mathrm{steric}}(\Sigma)+
+  \Phi_{\mathrm{env}}(\Sigma),
+\]
+where \(\Pi_{\mathrm{cl}}\) denotes compact projection or reclosure, and the
+penalty terms enforce capacity, chain, stereochemical, excluded-volume, solvent,
+membrane, ligand, or experimental constraints.  A native or stable fold is
+identified with a compact-dual fixed, reclosed, or self-dual-locus class for
+which the closure residual is minimized or vanishes subject to the admissible
+constraints.  The response jet
+\[
+  J^rT_K(\Sigma)=\{T_K(\Sigma),R_a,H_{ab},T_{abc},\ldots\},\qquad
+  R_a=D_aT_K,\quad H_{ab}=D_bD_aT_K,\quad T_{abc}=D_cD_bD_aT_K
+\]
+induces scalar derivatives \(g_a=D_aE_{\mathrm{cl}}\) and
+\(G_{ab}=D_bD_aE_{\mathrm{cl}}\) of the closure energy.  The blocks \(R_q\),
+\(R_u\), \(R_{\mathcal A}\), and \(R_\Theta\) correspond respectively to
+configuration update, local closure transport, phase/contact compatibility, and
+radial/depth closure load; mixed Hessian blocks encode contact-depth,
+geometry-phase, solvent-depth, ligand-contact, domain-domain, and mutation-response
+couplings.
+
+\textbf{Differentiable large-step folding.}  Because the compact-dual closure
+calculus is continuous and differentiable on the admissible folding coordinates,
+the method can predict a lower closure-energy fold without advancing through
+only discrete evaluation steps.  Away from equilibrium, the method may solve a
+local quadratic or higher-order response model, for example minimizing
+\[
+  m_\Sigma(\delta)=g^T\delta+\frac12\delta^TG\delta
+\]
+under capacity, chain, contact, and trust-region constraints, and then take a
+large compact-dual step \(\Sigma\mapsto\Pi_{\mathrm{cl}}(\Sigma+\delta)\) when
+the model predicts \(E_{\mathrm{cl}}(\Sigma+\delta)<E_{\mathrm{cl}}(\Sigma)\).
+Gradient, conjugate-gradient, Newton, quasi-Newton, trust-region, homotopy, or
+continuation methods may therefore move an extended, stretched, partially folded,
+or coarse-grained chain directly toward the next lower effective-energy fold or
+toward a native-equilibrium basin.  Near the basin, the same method switches to
+smaller maintained-kernel response steps to refine side-chain packing,
+hydrogen-bond networks, solvent exposure, ligand compatibility, and final
+reclosure.  Thus the expensive part of conventional folding, repeated discrete
+trial evaluation over many unrelated fields, is replaced by derivative-guided
+motion on a single closure object.
+
+\textbf{Inputs and measured-data initialization.}  Inputs may include sequence,
+multiple-sequence alignment data, predicted secondary structure, residue-contact
+constraints, disulfide or covalent constraints, mutation data, ligand or cofactor
+constraints, membrane or solvent environment, pH, temperature, salt, chaperone or
+partner context, and experimental information including X-ray, cryo-EM, NMR,
+cross-linking, hydrogen-deuterium exchange, mass spectrometry, FRET, mutagenesis,
+or sparse distance/orientation data.  Such data may initialize compact
+\(\mathrm{CP}^2\) geometry rows and \(\mathrm{CH}^2\) reciprocal/depth rows,
+including initial contact depth, phase compatibility, solvent screening, radial
+closure load, and response coordinates.  Missing regions, loops, flexible
+domains, or disordered segments may be handled as partially closed packets whose
+remaining closure residual is minimized by the response calculus.
+
+\textbf{Technical effect and novelty.}  The technical effect is a lower-cost
+protein and biomolecular folding predictor that replaces undirected global search
+or dense molecular-dynamics sampling, when the compact-dual response model is
+available, with local derivative readout of a differentiable closure system.  The
+novelty is not only using a better energy function; it is representing folding
+as a maintained-kernel closure process in which compact residue/contact capacity,
+noncompact depth/order, phase/contact compatibility, radial closure load,
+environmental screening, and measured constraints are routed through a common
+compact-dual calculus.  Off-locus distance and obstruction type may classify a
+fold as easy, ambiguous, multi-basin, disordered, ligand-dependent, or requiring
+higher-fidelity simulation.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a method of predicting a
+biomolecular structure by constructing a compact-dual folding packet and
+minimizing a maintained-kernel closure residual; (ii) a method of using response
+jet derivatives of the closure calculus to take large differentiable folding
+steps toward a next lower closure-energy fold before local refinement; (iii) a
+method of incorporating measured structural constraints into compact and
+reciprocal/depth initial conditions for folding prediction; and (iv) a system or
+non-transitory computer-readable medium storing instructions for performing the
+folding prediction and fidelity-escalation method.
 
 \section{Disclosure 4: General Self-Dual-Locus Solver}
 
@@ -822,8 +1189,23 @@ positions.
 \noindent\textbf{Independent claim spine.}  A computer-implemented method may be
 claimed as receiving a target record describing an atom, molecule, material,
 crystal, alloy, surface, interface, heterostructure, doped material, or
-defect-containing solid; constructing a compact-dual electronic packet having a
+defect-containing solid, the target record optionally including measured
+XRD-type, crystallographic, diffraction, lattice-refinement, structure-factor,
+density-map, CIF, PDB, or molecular-coordinate data; constructing a compact-dual
+electronic packet having a
 compact localized/projected basis and a noncompact reciprocal/depth basis;
+encoding at least part of a projected \(3{+}1\) target record into a compact
+\(\mathrm{CP}^2\) packet by forming or estimating a local two-component frame
+\(z\) or Hermitian packet \(zz^\dagger=\frac12S\mathbf 1+
+\frac12\sum_iV_i\sigma_i\), reading \(V_i\) as projected spatial components and
+\(S\) as an invariant time, phase-cycle, depth, or evolution component, applying
+a dual map \(\Pi\) or continuation to obtain a noncompact \(\mathrm{CH}^2\)
+reciprocal/depth representation, and after reciprocal/depth evaluation applying
+an inverse dual map, compact projection, or rotational projection to return
+computed descriptors to \(3{+}1\) output variables; generating initial
+\(\mathrm{CH}^2\) reciprocal/depth conditions from measured lattice, molecular,
+diffraction, reciprocal-lattice, Bragg-peak, structure-factor, or density-map
+data;
 assigning mode rows that include compact-dual labels, site/species labels,
 capacity labels, symmetry labels, spin or doublet labels, occupancy labels,
 band labels, or reciprocal-path labels; computing localized finite capacity or
@@ -832,10 +1214,14 @@ coupling, depth, radial load, effective mass, response, or band-order data from
 the noncompact basis; applying a compact-dual map, continuation, transform, or
 self-dual-locus condition to route information between the two bases while
 preventing direct identification of compact localized quantities with
-noncompact reciprocal quantities; enforcing capacity, charge, spin, symmetry,
+noncompact reciprocal quantities; forming a response jet of a maintained-kernel
+compact-dual update around a candidate state and using first, second, third, or
+higher derivative blocks to determine a static, transient, time-dependent, or
+frequency-dependent property; enforcing capacity, charge, spin, symmetry,
 stoichiometric, lattice, or boundary constraints on the mode rows; and outputting
 an electronic, optical, transport, magnetic, mechanical, orbital, shell,
-band-gap, density-of-states, stability, screening, or materials-property result.
+band-gap, density-of-states, phonon, relaxation, stability, screening, or
+materials-property result.
 
 \noindent The independent method can be drafted broadly around the technical
 architecture of a basis-routed compact-dual descriptor engine.  The same
@@ -853,7 +1239,11 @@ steps.
 receiving atomic number, isotope, charge state, oxidation state, stoichiometry,
 lattice vectors, unit-cell coordinates, local coordination, defect, dopant,
 surface, interface, heterostructure, strain, pressure, temperature, solvent,
-or applied-field data; using labels $(n,k,\ell)$ with \(\ell=n+k\); using
+applied-field data, XRD peak data, XRD-refined lattice data, neutron-diffraction
+data, electron-diffraction data, crystallographic information files, protein or
+molecular data-bank coordinates, structure factors, reciprocal-space intensity
+maps, pair-distribution functions, electron-density maps, or measured molecular
+coordinates; using labels $(n,k,\ell)$ with \(\ell=n+k\); using
 compact capacities such as \(2(\ell+1)^2\), angular sub-piece capacities
 \(2(2k+1)\), spin-doubled capacities, symmetry-restricted capacities, or
 defect/site-specific capacities; using \(s=n+k+1\), \(\Lambda=s(s+2)\), a
@@ -876,13 +1266,99 @@ load, \(H_{qq}\) to stiffness, \(H_{\mathcal A\mathcal A}\) to susceptibility,
 coupling, and mixed phase--radial blocks to optical, dielectric, magnetic, or
 metric-response descriptors.
 
+\noindent Further fallback limitations for dynamic properties include forming a
+response jet \(J^rT_K(\Sigma)\) about an equilibrium, off-equilibrium,
+field-biased, strained, defect-containing, thermally dressed, or transition-state
+candidate; using \(R_a=D_aT_K\) as a local force, flow, transport, or update
+direction; using \(H_{ab}=D_bD_aT_K\) as a Hessian, dynamical matrix,
+stiffness matrix, susceptibility matrix, linear stability matrix, or curvature
+operator; using \(T_{abc}=D_cD_bD_aT_K\) or higher response blocks as
+anharmonic, nonlinear, mode-coupling, hysteretic, saturation, or barrier-shape
+coefficients; taking eigenvalues, singular values, roots, signs, norms, traces,
+determinants, contractions, or projected components of such jet blocks; and
+outputting phonon spectra, normal modes, vibration frequencies, relaxation
+rates, damping factors, diffusion descriptors, transient conductivity,
+frequency-dependent dielectric or optical response, magnetic resonance response,
+elastic/acoustic response, thermal response, electromechanical response,
+switching thresholds, phase-transition indicators, or dynamic stability
+certificates.
+
+\noindent Further fallback limitations for measured-data initialization include
+converting measured lattice vectors, refined site coordinates, molecule
+coordinates, reciprocal-lattice vectors, Bragg peak locations, diffraction
+intensities, structure factors, density-map maxima, pair-distribution peaks, or
+local coordination measurements into one or more compact \(\mathrm{CP}^2\)
+geometry packets and one or more initial \(\mathrm{CH}^2\) reciprocal/depth
+states; using the measured reciprocal-space data to seed spectral order, source
+coupling, screening, node-depth, dispersion, or response coordinates; updating
+those initial conditions by the compact-dual map or maintained-kernel response
+calculus; and outputting static properties, dynamic properties, stability
+certificates, uncertainty flags, or recommended follow-up simulations for the
+measured material, crystal, surface, defect, molecule, or biomolecular structure.
+
+\noindent Further fallback limitations for property-specific readouts include
+predicting electronic band, gap, density-of-states, Fermi-level, effective-mass,
+or carrier-type properties from compact capacity rows, noncompact spectral order,
+\(\mathrm{CH}^2\) dispersion, reciprocal-basis screening, and curvature of the
+reciprocal/depth packet; predicting optical, dielectric, refractive, absorption, emission, or
+frequency-dependent susceptibility properties from compact-dual transition rows,
+source coupling, \(R_{\mathcal A}\), \(H_{\mathcal A\mathcal A}\), mixed
+phase-depth blocks, and response jets along phase or frequency directions;
+predicting transport, mobility, conductivity, diffusion, damping, scattering, or
+anisotropy properties from \(u\)-sector response, effective mass, screening, and
+relaxation terms; predicting mechanical, elastic, acoustic, phonon, vibrational,
+thermal, or soft-mode properties from \(R_q\), \(H_{qq}\), \(H_{q\Theta}\),
+response-jet eigenvalues, thermal dressing, and projected dynamical-matrix
+components; predicting magnetic, spin, resonance, exchange-response, or
+field-stability properties from spin labels, doublet status, occupancy
+constraints, \(H_{\mathcal A\mathcal A}\), and field-direction response jets;
+predicting phase stability, polymorph, metastability, transition, or hysteresis
+properties from self-dual-locus proximity, off-locus distance, radial/depth load,
+Hessian sign structure, barrier curvature, and third or higher response blocks;
+predicting defect, dopant, surface, interface, catalytic, redox, adsorption,
+intercalation, battery, molecular-solid, or manufacturability properties from
+local region packets, source-coupling shifts, compact capacity changes, screening
+changes, reaction/insertion-coordinate response gradients, and compact-dual
+reclosure after a candidate change; and predicting coupled-field, piezoelectric,
+electromechanical, magneto-optic, thermo-optic, photonic, phononic, metamaterial,
+topological-response, or superconducting indicators from mixed response blocks,
+finite-symmetry labels, self-dual-locus crossings, response instabilities, and
+matched compact/reciprocal mode constraints.
+
+\noindent Further fallback limitations addressing computational advantage
+include identifying a conventional comparator in which quantum/electronic,
+molecular-mechanical, continuum, thermal, transport, electromagnetic, or
+statistical fields are modeled by separate algebras or solvers without a shared
+underlying closure calculus; replacing independent Monte Carlo,
+molecular-dynamics, finite-difference, disorder, thermal, configuration, or
+parameter sweeps over those fields with a compact-dual packet and response-jet
+evaluation; using mixed response blocks \(H_{ab}\), \(T_{abc}\), or higher jets
+to encode couplings that conventional methods would compute by separate solvers;
+and outputting a reduced-sampling prediction, uncertainty flag, or
+solver-selection instruction indicating when the compact-dual readout is
+sufficient or when a conventional high-fidelity calculation is still required.
+
+\noindent Further fallback limitations for the transform include using a
+two-component spinor or frame, an affine \(\mathrm{CP}^2\) coordinate, a
+positive \(2\times2\) Hermitian packet, Pauli-bilinear vector/scalar components
+\((V_i,S)\), rank-one factorization, least-squares or normalized projection to a
+nearest rank-one packet for finite-temperature, mixed, defective, or ensemble
+records, a gauge-fixed or stored \(\mathrm{U}(1)\) phase, continuation of the
+radial coordinate \(\rho\to i\rho\), continuation of \(\mathfrak p\to
+i\mathfrak p\) while holding \(\mathfrak k=\mathfrak u(2)\) fixed, continuation
+of a kernel, potential, metric, or source term between \(1-\rho^2\) and
+\(1+\rho^2\) forms, and inverse projection from compact-dual descriptors to
+ordinary coordinate, time, phase, field, band, spectrum, or materials-property
+variables.
+
 \noindent Additional fallback positions include producing Madelung order,
 noble-gas closures, shell closures, oxidation-state indicators, band edges,
 band gaps, density-of-states proxies, optical absorption or emission
 descriptors, transport coefficients, conductivity class, mobility or effective
 mass descriptors, dielectric constant, magnetic response, stiffness,
-susceptibility, thermal-response descriptor, surface/interface state, defect
-state, stability score, manufacturability score, or candidate ranking; applying
+susceptibility, thermal-response descriptor, dynamic-response descriptor,
+surface/interface state, defect state, stability score, manufacturability score,
+or candidate ranking; applying
 the method to isolated atoms, molecules, periodic crystals, amorphous solids,
 alloys, doped materials, vacancies, interstitials, surfaces, interfaces,
 thin films, heterostructures, superconducting materials, semiconductors,
@@ -896,82 +1372,246 @@ software, cloud software, a materials-informatics server, an API, a database
 index, a design-automation workflow, or a non-transitory computer-readable
 medium.
 
-\subsection*{Disclosure 2: Molecular and Drug-Property Prediction}
+\subsection*{Disclosure 2: Molecular, Drug, and Biological Interaction Prediction}
 
 \noindent\textbf{Independent claim spine.}  A method may be claimed as receiving
-a molecular structure, ligand library, receptor pocket, constraint set, solvent
-condition, or reaction environment; representing each molecule or
-molecule--target pair as a compact-dual object with a compact localized basis
-for geometry, atom positions, finite capacities, and representation data, and a
-noncompact reciprocal basis for spectra, phase, depth, ordering, and coupling;
-building descriptor rows from compact-dual modes and from response directions
-$q,u,\mathcal A,\Theta$; evaluating binding, stability, reactivity, toxicity,
-solubility, spectral, or manufacturability quantities by basis-routed
-compact-dual readout; ranking, filtering, or selecting candidates according to
-those descriptors; and outputting a prediction or design decision.
+one or more molecular or biological target records describing a candidate ligand,
+drug, metabolite, neurotransmitter, hormone, peptide, antibody, protein, enzyme,
+receptor, ion channel, transporter, nucleic acid, membrane, organelle, cell
+region, pathway, or whole-cell model; selecting a fidelity level including a
+single atom, residue, binding-site subpocket, mutation, ion, catalytic site,
+phosphorylation site, ligand, conformer, pocket, protein domain, receptor state,
+molecular complex, pathway, organelle, cell compartment, or whole cell;
+representing each selected entity and optionally each entity--entity pair or
+higher-order biological complex as a compact-dual biointeraction packet having a
+compact localized/projected basis for geometry, atom/residue positions, finite
+capacities, site occupancy, stereochemistry, contact rows, component identity,
+and biological constraints, and a noncompact reciprocal/depth basis for spectra,
+phase, depth, ordering, screening, transport, source coupling, conformation, and
+interaction response; applying a basis-routed
+\(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\to\mathrm{CP}^2\to3{+}1\)
+transform to route physical molecular or biological data into compact and
+noncompact closure coordinates; building descriptor rows and response directions
+from compact-dual modes and from \(q,u,\mathcal A,\Theta\); forming a
+maintained-kernel update \(T_K(\Sigma)=(K,\Sigma')\) and one or more response
+jet blocks \(R_a\), \(H_{ab}\), \(T_{abc}\), or higher derivatives for a
+molecule, biomolecule, ligand--target complex, receptor state, pathway state, or
+cell state; evaluating binding, conformation, activation, inhibition,
+selectivity, reactivity, solubility, permeability, toxicity, metabolic,
+transport, signaling, pathway, or cellular-response quantities by basis-routed
+compact-dual readout; ranking, filtering, simulating, or selecting candidates or
+biological states according to those quantities; and outputting a prediction,
+simulation trajectory, design decision, fidelity-escalation instruction, or
+recommended follow-up experiment.
 
-\noindent\textbf{Fallback limitations.}  Dependent scope can specify ligand--pocket
-joint objects, multiple conformer candidates, basis-relative descriptor vectors,
-compact-basis geometry plus reciprocal-basis spectral/depth descriptors,
-transformed point-source or local atomic-center source terms, node-coupling or
-screening corrections inherited from the periodic-table construction,
-particle-mode descriptors of charge, mass/depth, spin/frame, and null/fixed-locus
-status, response-calculus descriptors including stiffness $H_{qq}$, transport
-$u$, phase response $\mathcal A$, radial response $\Theta$, mixed
-phase-radial/transport-radial blocks, and compact-dual pre-screening followed by
-quantum chemistry or molecular dynamics only for survivors.  Additional fallback
-positions include self-dual-locus proximity as a stability or binding score and
-off-locus distance to classify candidates as easy, ambiguous, or requiring
-higher-fidelity simulation.
+\noindent\textbf{Fallback limitations.}  Dependent scope can specify joint
+objects pairing a ligand with a pocket, protein, or receptor; a drug with a
+transporter; a neurotransmitter with a receptor or transporter; a substrate with
+an enzyme; an antibody with an antigen; a protein with another protein; a nucleic
+acid with a ligand; a membrane with a molecule; a cell surface with a drug; or
+multiple components in a biological complex; multiple conformer candidates; protonation,
+tautomer, stereoisomer, rotamer, charge, spin, hydration, lipid, solvent,
+temperature, pH, salt, cofactor, or membrane-context states; basis-relative
+descriptor vectors; compact-basis geometry plus reciprocal-basis spectral/depth
+descriptors; transformed point-source or local atomic-center source terms;
+node-coupling or screening corrections inherited from the periodic-table
+construction; particle-mode descriptors of charge, mass/depth, spin/frame, and
+null/fixed-locus status; response-calculus descriptors including stiffness
+$H_{qq}$, transport $u$, phase response $\mathcal A$, radial response $\Theta$,
+mixed phase-radial, transport-radial, site-contact, pocket-depth,
+source-screening, or activation-transport blocks; and compact-dual pre-screening
+followed by quantum chemistry, docking, molecular dynamics, free-energy,
+electrophysiology, assay, cellular, or clinical-response modeling only for
+survivors.  Additional fallback positions include self-dual-locus proximity as a
+stability, binding, activation, or cellular-state score and off-locus distance to
+classify candidates or biological states as easy, ambiguous, toxic, unstable,
+resistant, or requiring higher-fidelity simulation.
+
+\noindent\textbf{Further fallback limitations for molecular simulation.}
+The method may include simulating a molecule, ligand, biomolecule, receptor state, protein domain,
+binding region, molecular complex, or cell component as a compact-dual
+state \(\Sigma\) containing atomic positions, bond states, local fields,
+rotamers, conformers, protonation states, tautomers, solvent exposure, membrane
+position, charge rows, residue contacts, ligand contacts, and environmental
+parameters; applying \(T_K(\Sigma)=(K,\Sigma')\) to evolve the molecule or
+complex while maintaining the kernel class; using \(R_a=D_aT_K\) as a local
+motion, binding, reaction, transport, or signaling direction; using
+\(H_{ab}=D_bD_aT_K\) as a conformational stiffness, dynamical, susceptibility,
+activation, pocket relaxation, or stability matrix; using \(T_{abc}\) or higher
+response blocks to evaluate nonlinear allostery, cooperative binding, saturation,
+barrier shape, hysteresis, channel gating, receptor switching, or transition-state
+structure; using large-step differentiable minimization, continuation,
+quasi-Newton, trust-region, or related methods to reach an interaction basin;
+and using smaller-step maintained-kernel evolution near the basin to refine a
+pose, binding mode, active receptor state, catalytic state, conformer ensemble,
+or cellular transition.
+
+\noindent Further fallback limitations for biological interaction prediction
+include forming a joint packet for a candidate molecule and a biological target;
+evaluating compact contact compatibility, finite site capacity, pocket closure,
+steric or stereochemical alignment, charge or source compatibility, hydrogen-bond
+or salt-bridge rows, hydrophobic or membrane-position rows, residue mutation
+effects, and reciprocal/depth source-coupling; computing mixed response blocks
+between ligand coordinates and target coordinates, ligand phase and target phase,
+pocket depth and ligand source strength, transport direction and channel or
+transporter state, receptor activation coordinate and ligand contact coordinate,
+or cellular-state coordinate and pathway signal; and outputting binding affinity,
+binding pose, residence time, on-rate/off-rate descriptor, selectivity, off-target
+risk, agonist, antagonist, inverse-agonist, partial-agonist, allosteric-modulator,
+inhibitor, activator, substrate, cofactor, neurotransmitter-like, transporter,
+ion-channel, enzyme-turnover, or receptor-signaling prediction.
+
+\noindent Further fallback limitations for multi-scale biological modeling
+include representing a single site, local residue group, mutation, catalytic
+site, phosphorylation site, neurotransmitter contact, receptor contact, ion
+binding site, or membrane insertion site as a local compact-dual packet;
+aggregating local packets into a molecule, ligand, protein domain, receptor,
+enzyme, transporter, channel, nucleic-acid segment, membrane patch, or molecular
+complex while preserving selected compact capacity rows and response blocks;
+coupling molecular packets into pathway, synaptic, immune, metabolic, signaling,
+gene-regulatory, organelle, or cell-compartment packets; and coupling such
+packets into a whole-cell state whose response can be evaluated at a selected
+coarse-grained resolution.  The selected fidelity level may determine which
+local closure rows are retained exactly, which rows are aggregated, which
+response blocks are approximated, and when the method escalates from a fast
+single-site or descriptor readout to conformer simulation, complex simulation,
+pathway simulation, organelle simulation, or full-cell simulation.
+
+\noindent Further fallback limitations for inputs and outputs include receiving
+SMILES, InChI, molecular graphs, atomic coordinates, ligand libraries, protein
+data-bank records, receptor structures, predicted structures, X-ray, cryo-EM,
+NMR, diffraction, mass-spectrometry, mutagenesis, electrophysiology,
+binding-assay, kinetic, expression, imaging, single-cell, omics, pathway,
+phenotype, or clinical-response data; converting measured or predicted
+structural data into compact \(\mathrm{CP}^2\) geometry packets and initial
+\(\mathrm{CH}^2\) reciprocal/depth states; seeding source weights, pocket depths,
+screening values, contact rows, transport directions, and response coordinates;
+and outputting binding affinity, pose, selectivity, receptor activation,
+agonism, antagonism, allostery, channel gating, transporter uptake,
+enzyme-turnover, neurotransmitter response, reaction favorability, metabolic
+stability, solubility, permeability, blood-brain-barrier indicator, ADME/Tox
+indicator, aggregation risk, immune interaction, resistance-mutation sensitivity,
+drug-drug interaction risk, pathway response, cell-state transition,
+therapeutic-window score, candidate ranking, uncertainty flag, or recommended
+follow-up simulation or experiment.
+
+\noindent Further fallback limitations addressing computational advantage include
+identifying a conventional comparator in which ligand descriptors, docking,
+force fields, quantum chemistry, molecular dynamics, free-energy perturbation,
+pharmacokinetics, signaling networks, and cellular models are computed by
+separate fields, separate algebras, or separately fitted solvers; replacing
+independent Monte Carlo, docking, molecular-dynamics, ensemble-conformer,
+free-energy, parameter-sweep, pathway, or cellular-network simulations with
+compact-dual packet evaluation when the response readout is sufficient; and
+using response-jet coupling between molecule, target, pathway, and cell packets
+to decide whether to return a low-cost prediction, perform local maintained-kernel
+simulation, or escalate to a conventional high-fidelity calculation.
 
 \subsection*{Disclosure 3: Biomolecular Structure Prediction}
 
 \noindent\textbf{Independent claim spine.}  A method may be claimed as receiving
-a biomolecular sequence, secondary-structure constraints, environmental
-conditions, residue-contact constraints, ligand constraints, or experimental
-distance/orientation data; representing the admissible configuration space as a
-compact-dual object whose compact basis carries localized structural candidates,
-finite contact/mode capacities, and projected geometry, and whose noncompact
-basis carries reciprocal spectra, phase, depth, and response order; applying the
-maintained-kernel update $T_K(\Sigma)=(K,\Sigma')$ to candidate conformational
-states so that folding is represented as a closure dynamics rather than only as
-a static score; forming or evaluating a single continuous differentiable
-four-sector response field over $q,u,\mathcal A,\Theta$ that dictates the change
-of the biomolecular state; evaluating response directions $q,u,\mathcal A,\Theta$
-and the response hierarchy $R_a$, $H_{ab}$, and $T_{abc}$ to determine local
-folding transport, contact/phase compatibility, stiffness, radial/depth load,
-mixed response obstruction, or reclosure; using derivative information from the
-response field to apply large-step minimum-finding from an extended or stretched
-protein conformation toward a native-equilibrium basin; switching near that basin
-to smaller-step maintained-kernel response evolution to refine the fold while
-preserving reclosure constraints; identifying a stable or native configuration
-with a self-dual-locus class or compact-dual fixed/reclosed row of that update
-dynamics; and outputting a predicted folded structure, binding-compatible
-structure, ensemble representative, folding-path certificate, confidence score,
-or tractability classification.
+a biomolecular sequence, secondary-structure constraint, environmental condition,
+residue-contact constraint, ligand or cofactor constraint, mutation record, domain
+record, membrane context, or experimental distance/orientation data; constructing
+a compact-dual folding packet with a compact localized/projected basis carrying
+residue identity, chain order, atom or residue positions, torsion rows, rotamer
+rows, secondary-structure rows, finite contact/mode capacities, stereochemical
+constraints, local site geometry, ligand/cofactor contacts, mutation rows, and
+measured structural constraints, and a noncompact reciprocal/depth basis carrying
+phase, depth, spectral order, hydrophobic or solvent exposure order, electrostatic
+source coupling, screening, transport, radial closure load, contact compatibility,
+and conformational-response data; applying a basis-routed
+\(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\to\mathrm{CP}^2\to3{+}1\)
+transform to route ordinary structural data into compact and reciprocal/depth
+closure coordinates; applying the maintained-kernel update
+\(T_K(\Sigma)=(K,\Sigma')\) to candidate conformational states so that folding is
+represented as a closure dynamics rather than only as a static score; computing a
+closure residual \(\mathcal C_K(\Sigma)=\Pi_{\mathrm{cl}}(T_K(\Sigma))-\Sigma\)
+and a differentiable closure energy \(E_{\mathrm{cl}}(\Sigma)\) including residual,
+capacity, stereochemical, environmental, and measured-constraint terms; forming
+or evaluating a continuous differentiable response field over
+\(q,u,\mathcal A,\Theta\) and response blocks \(R_a\), \(H_{ab}\), \(T_{abc}\), or
+higher derivatives; using derivative information from the response field to
+predict and take a large step toward a lower closure-energy fold, next lower
+effective-energy fold, or native-equilibrium basin without requiring exhaustive
+discrete conformer evaluation; switching near that basin to smaller maintained
+kernel response evolution to refine the fold while preserving reclosure
+constraints; identifying a stable or native configuration with a self-dual-locus
+class or compact-dual fixed/reclosed row of that update dynamics; and outputting
+a predicted folded structure, domain fold, binding-compatible structure, ensemble
+representative, folding-path certificate, mutation effect, confidence score, or
+tractability classification.
 
 \noindent\textbf{Fallback limitations.}  Defensive dependent positions include
+using sequence, multiple-sequence alignment, predicted secondary structure,
+disulfide, covalent-link, residue-contact, ligand, cofactor, membrane, solvent,
+pH, temperature, salt, chaperone, binding-partner, mutation, X-ray, cryo-EM, NMR,
+cross-linking, hydrogen-deuterium exchange, mass-spectrometry, FRET, mutagenesis,
+or sparse distance/orientation data as inputs or boundary conditions; representing
+a stretched, unfolded, partially folded, multi-domain, membrane-bound,
+ligand-bound, modified, mutant, or coarse-grained initial chain; using
+experimental constraints to seed compact \(\mathrm{CP}^2\) geometry rows and
+noncompact \(\mathrm{CH}^2\) depth, phase, contact, screening, and response rows;
+and outputting a full fold, partial fold, domain fold, loop placement, side-chain
+packing, binding-compatible fold, disorder classification, stability score,
+mutation effect, folding trajectory, reclosure certificate, or recommended
+follow-up simulation.
+
+\noindent Further fallback limitations for hard-problem characterization include
+identifying a conventional comparator that evaluates a combinatorial space of
+backbone torsions, side-chain rotamers, solvent states, ion positions, cofactor
+positions, protonation states, membrane contexts, ligand contacts,
+post-translational modifications, and domain arrangements; identifying a
+conventional workflow that uses separate force fields, statistical potentials,
+torsion libraries, electrostatic models, solvent models, quantum or QM/MM
+corrections, template models, neural predictors, Monte Carlo moves, molecular
+dynamics, free-energy estimates, or ensemble post-processing; and identifying
+that such conventional workflow lowers an energy score by evaluating many
+discrete conformers, small time steps, sampled paths, or independently fitted
+field couplings.
+
+\noindent Further fallback limitations for closure calculus include defining
+\(\mathcal C_K(\Sigma)\) as a difference between a compactly reclosed
+maintained-kernel update and the current state; defining
+\(E_{\mathrm{cl}}(\Sigma)\) as a norm of that residual plus capacity, chain,
+stereochemical, excluded-volume, solvent, membrane, ligand, mutation, or
+experimental-constraint penalties; using \(q\) as configuration, \(u\) as local
+closure transport, \(\mathcal A\) as phase/contact connection, and \(\Theta\) as
+radial/depth response; using \(R_q\) as a local configuration force or update
+direction, \(R_u\) as transport or folding progression, \(R_{\mathcal A}\) as
+contact or phase response, and \(R_\Theta\) as radial closure load; using
+\(H_{qq}\) as conformational stiffness, \(H_{q\mathcal A}\) as geometry-contact
+coupling, \(H_{q\Theta}\) as geometry-depth coupling, \(H_{\mathcal A\Theta}\) as
+phase-depth compatibility, and third or higher responses \(T_{abc}\) as nonlinear
+allostery, barrier-shape, hysteresis, domain-coupling, or folding-path variation.
+
+\noindent Further fallback limitations for differentiable large-step prediction
+include computing scalar closure-energy derivatives \(g_a=D_aE_{\mathrm{cl}}\)
+and \(G_{ab}=D_bD_aE_{\mathrm{cl}}\); constructing a local response model
+\(m_\Sigma(\delta)=g^T\delta+\frac12\delta^TG\delta\) or a higher-order model;
+solving the model under chain, contact, compact-capacity, stereochemical,
+excluded-volume, ligand, solvent, membrane, and trust-region constraints; taking
+a projected step \(\Sigma\mapsto\Pi_{\mathrm{cl}}(\Sigma+\delta)\) when the model
+predicts lower closure energy; using gradient, conjugate-gradient, Newton,
+quasi-Newton, trust-region, line-search, homotopy, or continuation methods before
+local time-stepping; selecting larger steps away from equilibrium and smaller
+maintained-kernel response steps near equilibrium; predicting a next lower-energy
+fold or lower closure-energy fold without enumerating intervening discrete
+conformer states; and escalating to molecular dynamics, Monte Carlo, an
+AlphaFold-like predictor, or a higher-fidelity solver only when the closure
+residual, off-locus distance, or obstruction class indicates ambiguity.
+
+\noindent Further fallback limitations for tractability and fidelity include
 classifying folding twists by off-locus character; distinguishing abelian and
-non-abelian obstruction patterns; using $q$ as configuration, $u$ as local
-closure transport, $\mathcal A$ as phase/connection, and $\Theta$ as
-radial/depth response; using $R_q$ as a local configuration force or update
-direction, $R_u$ as transport/momentum-like folding progression, $R_{\mathcal A}$
-as contact or phase response, and $R_\Theta$ as radial closure load; using
-$H_{qq}$ as local conformational stiffness, $H_{q\mathcal A}$ and
-$H_{q\Theta}$ as geometry/contact and geometry/depth couplings, $H_{\mathcal
-A\Theta}$ as a phase-depth compatibility block, and third responses $T_{abc}$ as
-variation of those local susceptibilities along a folding path; representing
-candidate folds as update paths whose endpoint must preserve the maintained
-kernel while reclosing the state; starting from a stretched, unfolded, partially
-folded, or coarse-grained initial chain; using gradient descent, conjugate
-gradient, Newton, quasi-Newton, trust-region, line-search, homotopy, or
-continuation minimization on the differentiable response field before local
-time-stepping; selecting a step-size schedule that takes large steps away from
-equilibrium and progressively smaller maintained-kernel response steps near the
-equilibrium; outputting a partial fold or domain-level fold when the full fold is
-off-locus; using experimental constraints as boundary conditions on the
-compact-dual object; and routing hard cases to sampling, AlphaFold-like
-predictors, or molecular dynamics as secondary tools.
+non-abelian obstruction patterns; using off-locus distance to identify easy,
+ambiguous, disordered, multi-basin, ligand-dependent, mutation-sensitive, or
+hard-to-close folds; representing candidate folds as update paths whose endpoint
+must preserve the maintained kernel while reclosing the state; performing
+single-site, residue-group, loop, domain, multi-domain, protein-complex,
+ligand-bound, membrane-bound, or whole-biomolecular-complex prediction by
+retaining different compact rows and response blocks; and using the selected
+fidelity level to decide whether to return a low-cost fold, run local
+maintained-kernel refinement, or call a conventional high-fidelity simulation.
 
 \subsection*{Disclosure 4: General Self-Dual-Locus Solver}
 
