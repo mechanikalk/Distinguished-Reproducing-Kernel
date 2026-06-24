@@ -245,6 +245,16 @@
           <option value="neutron">Neutron baryon packet</option>
           <option value="proton">Proton baryon packet</option>
           <option value="hydrogen">Hydrogen atom packet</option>
+          <option value="helium">Helium atom packet</option>
+          <option value="lithium">Lithium atom packet</option>
+          <option value="beryllium">Beryllium atom packet</option>
+          <option value="boron">Boron atom packet</option>
+          <option value="carbon">Carbon atom packet</option>
+          <option value="nitrogen">Nitrogen atom packet</option>
+          <option value="oxygen">Oxygen atom packet</option>
+          <option value="fluorine">Fluorine atom packet</option>
+          <option value="neon">Neon atom packet</option>
+          <option value="water">Water molecule packet</option>
           <option value="nacl">NaCl rock salt</option>
         </select>
       </div>
@@ -271,6 +281,17 @@
         <button data-field="electron">e-</button>
         <button data-field="phaseElectron">A+e-</button>
         <button data-field="both">both</button>
+      </div>
+      <div class="group">
+        <span class="title">Mol Draw</span>
+        <button data-molecule-style="electron" class="active" title="Sample the molecule Gram section on electron-like loop/depth paths">e-style</button>
+        <button data-molecule-style="proton" title="Sample the molecule Gram section on triadic carrier-style paths">p-style</button>
+        <button data-molecule-style="section" title="Sample the molecule Gram section on a section net">section</button>
+      </div>
+      <div class="group">
+        <span class="title">Quark Draw</span>
+        <button data-quark-style="closure" class="active" title="Render quarks as simultaneous rank-three closure threads">closure</button>
+        <button data-quark-style="phase" title="Render quarks on positron-like A phase paths with three color offsets">phase</button>
       </div>
       <div class="group">
         <span class="title">Display</span>
@@ -301,11 +322,19 @@
       </div>
       <div class="range">
         <label for="zoom">Zoom</label>
-        <input id="zoom" type="range" min="0.72" max="1.85" step="0.01" value="1.06" />
+        <input id="zoom" type="range" min="0.16" max="2.25" step="0.01" value="1.06" />
       </div>
       <div class="range">
         <label for="contrast">Contrast <output id="contrastValue">1.00</output></label>
         <input id="contrast" type="range" min="0.35" max="2.50" step="0.05" value="1.00" />
+      </div>
+      <div class="range">
+        <label for="lineWidth">Lines <output id="lineWidthValue">1.00</output></label>
+        <input id="lineWidth" type="range" min="0.35" max="3.50" step="0.05" value="1.00" />
+      </div>
+      <div class="range">
+        <label for="opacity">Opacity <output id="opacityValue">1.00</output></label>
+        <input id="opacity" type="range" min="0.05" max="1.00" step="0.05" value="1.00" />
       </div>
       <div class="range">
         <label for="windowDepth">Window <output id="windowDepthValue">2.34</output></label>
@@ -328,6 +357,10 @@
       <div><span class="swatch" style="background:linear-gradient(90deg,#94a3b8,#ef4444,#3b82f6)"></span>neutral neutron baryon packet</div>
       <div><span class="swatch" style="background:linear-gradient(90deg,#ef4444,#22c55e,#f97316)"></span>charged proton baryon packet</div>
       <div><span class="swatch" style="background:linear-gradient(90deg,#f97316,#7c3aed,#38bdf8)"></span>hydrogen proton + electron packet</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#f97316,#94a3b8,#7c3aed)"></span>helium p+p+n+n+2e packet</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#fb7185,#34d399,#f59e0b,#475569)"></span>Li-Be-B-C atom packets</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#14b8a6,#38bdf8,#22c55e,#818cf8)"></span>N-O-F-Ne atom packets</div>
+      <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#f97316,#7c3aed)"></span>H2O three-center molecule packet</div>
       <div><span class="swatch" style="background:var(--cp2)"></span>CP2 shell-assigned points</div>
       <div><span class="swatch" style="background:var(--ch2)"></span>CH2 closure-requirement field</div>
       <div><span class="swatch" style="background:#7dd3fc"></span>inverse R3 electron-density readout</div>
@@ -337,13 +370,14 @@
   <aside>
     <h1>Material Compact-Dual Transform</h1>
     <p>
-      This viewer lifts atom positions to CP2 compact points, assigns each point a CH2-derived
-      electrical shell packet, then expands each finite CP2 point into wave-like CH2 closure requirements.
+      This viewer reads one compact-dual object in two ways: CP2 uses the finite compact
+      denominator <code>(1+&lt;z,z&gt;)^-3</code>, while CH2 uses the noncompact closure
+      denominator <code>(1-&lt;z,z&gt;)^-3</code>.
     </p>
     <p>
       First target: a finite <code>N x N x N</code> rock-salt packet. Atoms view shows the direct
       packet. CP2 view shows the compact shell-assigned packet. CH2 view shows the induced closure
-      requirements after the CH2 filling law and response denominator.
+      requirements after the CH2 filling law and noncompact response denominator.
     </p>
 
     <h2>Packet</h2>
@@ -370,6 +404,10 @@ const tempValue = document.getElementById("tempValue");
 const zoomEl = document.getElementById("zoom");
 const contrastEl = document.getElementById("contrast");
 const contrastValue = document.getElementById("contrastValue");
+const lineWidthEl = document.getElementById("lineWidth");
+const lineWidthValue = document.getElementById("lineWidthValue");
+const opacityEl = document.getElementById("opacity");
+const opacityValue = document.getElementById("opacityValue");
 const windowDepthEl = document.getElementById("windowDepth");
 const windowDepthValue = document.getElementById("windowDepthValue");
 const electronShellsEl = document.getElementById("electronShells");
@@ -384,6 +422,8 @@ const leftWindowButton = document.getElementById("leftWindowButton");
 const rightWindowButton = document.getElementById("rightWindowButton");
 const viewButtons = Array.from(document.querySelectorAll("button[data-view]"));
 const fieldButtons = Array.from(document.querySelectorAll("button[data-field]"));
+const moleculeStyleButtons = Array.from(document.querySelectorAll("button[data-molecule-style]"));
+const quarkStyleButtons = Array.from(document.querySelectorAll("button[data-quark-style]"));
 const packetCards = document.getElementById("packetCards");
 const propertyCards = document.getElementById("propertyCards");
 const peakCards = document.getElementById("peakCards");
@@ -420,6 +460,128 @@ function quarkRowMaterial(name, formula, charge, generation, accent) {
       {ion: "E", p: [0, 0, 0]}
     ]
   };
+}
+
+function atomRowList(protons, neutrons, electrons) {
+  return [
+    ...Array.from({length: protons}, () => "proton"),
+    ...Array.from({length: neutrons}, () => "neutron"),
+    ...Array.from({length: electrons}, () => "electron")
+  ];
+}
+
+function atomRowEntries(rowNames = [], prefix = "a") {
+  const rows = [];
+  for (const [rowIndex, rowName] of rowNames.entries()) {
+    if (rowName === "electron") {
+      rows.push({key: `${prefix}:${rowIndex}:e`, label: "e-", mat: materials.electron});
+      continue;
+    }
+    if (rowName === "positron") {
+      rows.push({key: `${prefix}:${rowIndex}:p`, label: "e+", mat: materials.positron});
+      continue;
+    }
+    if (rowName === "proton" || rowName === "neutron") {
+      const baryonMat = materials[rowName];
+      for (const [qIndex, q] of baryonConstituents(baryonMat).entries()) {
+        rows.push({
+          key: `${prefix}:${rowIndex}:${rowName}:${qIndex}:${q.flavor}`,
+          label: q.flavor,
+          mat: quarkMaterialForFlavor(q.flavor),
+          carrierBranchIndex: qIndex
+        });
+      }
+    }
+  }
+  return rows;
+}
+
+function atomPacketMaterial({key, name, formula, atomicNumber, neutrons, massAmu, polarizability, spin, color, radius}) {
+  return {
+    name: `${name} atom packet`,
+    formula,
+    kind: "atom-row",
+    latticeA: 1,
+    bandGapEV: 0,
+    refractiveIndex: 1,
+    ions: {
+      E: {
+        atomicNumber,
+        oxidation: 0,
+        electronCount: atomicNumber,
+        massAmu,
+        polarizability,
+        spin,
+        coordination: `${atomicNumber} proton packets, ${neutrons} neutron packets, and ${atomicNumber} bound electron rows`,
+        color,
+        radius,
+        label: formula,
+        particle: key,
+        phaseWinding: 0,
+        atomRows: atomRowList(atomicNumber, neutrons, atomicNumber),
+        thetaScalar: 1 + 0.22 * Math.sqrt(atomicNumber + neutrons)
+      }
+    },
+    basis: [
+      {ion: "E", p: [0, 0, 0]}
+    ]
+  };
+}
+
+const SPACETIME_READOUT_SCALE = 1.35;
+const WATER_SPACETIME_ANGLE_DEG = 104.45;
+const WATER_SPACETIME_OH_DISTANCE = 0.155;
+
+function compactDualAffineFromSpacetimePoint(point) {
+  const scaled = point.map(x => x / SPACETIME_READOUT_SCALE);
+  const r = Math.hypot(scaled[0], scaled[1], scaled[2]);
+  if (r <= 1e-12) return [0, 0, 0];
+  const qNorm = Math.sqrt(Math.min(0.985, r));
+  const nx = scaled[0] / r;
+  const ny = scaled[1] / r;
+  const nz = scaled[2] / r;
+  let x;
+  let y;
+  let u;
+  if (1 + nz < 1e-8) {
+    x = 0;
+    y = 0;
+    u = 1;
+  } else {
+    u = Math.sqrt(Math.max(0, (1 - nz) / 2));
+    if (u < 1e-8) {
+      x = 1;
+      y = 0;
+    } else {
+      x = nx / (2 * u);
+      y = ny / (2 * u);
+    }
+  }
+  const denom = Math.sqrt(Math.max(1e-9, 1 - qNorm * qNorm));
+  return [qNorm * x / denom, qNorm * y / denom, qNorm * u / denom];
+}
+
+function waterBasisFromSpacetimeSeed() {
+  const halfAngle = 0.5 * WATER_SPACETIME_ANGLE_DEG * Math.PI / 180;
+  const d = WATER_SPACETIME_OH_DISTANCE;
+  const oxygen = [0, 0, 0];
+  const h1 = [d * Math.sin(halfAngle), 0, d * Math.cos(halfAngle)];
+  const h2 = [-d * Math.sin(halfAngle), 0, d * Math.cos(halfAngle)];
+  const centroid = [
+    (oxygen[0] + h1[0] + h2[0]) / 3,
+    (oxygen[1] + h1[1] + h2[1]) / 3,
+    (oxygen[2] + h1[2] + h2[2]) / 3
+  ];
+  const centered = [oxygen, h1, h2].map(p => [
+    p[0] - centroid[0],
+    p[1] - centroid[1],
+    p[2] - centroid[2]
+  ]);
+  return [
+    {ion: "O", p: compactDualAffineFromSpacetimePoint(centered[0])},
+    {ion: "H", p: compactDualAffineFromSpacetimePoint(centered[1])},
+    {ion: "H", p: compactDualAffineFromSpacetimePoint(centered[2])}
+  ];
 }
 
 const materials = {
@@ -630,6 +792,175 @@ const materials = {
       {ion: "E", p: [0, 0, 0]}
     ]
   },
+  helium: {
+    name: "Helium atom packet",
+    formula: "He",
+    kind: "atom-row",
+    latticeA: 1,
+    bandGapEV: 0,
+    refractiveIndex: 1,
+    ions: {
+      E: {
+        atomicNumber: 2,
+        oxidation: 0,
+        electronCount: 2,
+        massAmu: 4.002602,
+        polarizability: 0.205,
+        spin: 0,
+        coordination: "two proton packets, two neutron packets, and two bound electron rows",
+        color: "#a78bfa",
+        radius: 6.35,
+        label: "He",
+        particle: "helium",
+        phaseWinding: 0,
+        atomRows: ["proton", "proton", "neutron", "neutron", "electron", "electron"],
+        thetaScalar: 1.66
+      }
+    },
+    basis: [
+      {ion: "E", p: [0, 0, 0]}
+    ]
+  },
+  lithium: atomPacketMaterial({
+    key: "lithium",
+    name: "Lithium",
+    formula: "Li",
+    atomicNumber: 3,
+    neutrons: 4,
+    massAmu: 7.016004,
+    polarizability: 24.3,
+    spin: 1.5,
+    color: "#fb7185",
+    radius: 6.55
+  }),
+  beryllium: atomPacketMaterial({
+    key: "beryllium",
+    name: "Beryllium",
+    formula: "Be",
+    atomicNumber: 4,
+    neutrons: 5,
+    massAmu: 9.012183,
+    polarizability: 5.6,
+    spin: 1.5,
+    color: "#34d399",
+    radius: 6.68
+  }),
+  boron: atomPacketMaterial({
+    key: "boron",
+    name: "Boron",
+    formula: "B",
+    atomicNumber: 5,
+    neutrons: 6,
+    massAmu: 11.009305,
+    polarizability: 3.03,
+    spin: 1.5,
+    color: "#f59e0b",
+    radius: 6.78
+  }),
+  carbon: atomPacketMaterial({
+    key: "carbon",
+    name: "Carbon",
+    formula: "C",
+    atomicNumber: 6,
+    neutrons: 6,
+    massAmu: 12.0,
+    polarizability: 1.76,
+    spin: 0,
+    color: "#475569",
+    radius: 6.86
+  }),
+  nitrogen: atomPacketMaterial({
+    key: "nitrogen",
+    name: "Nitrogen",
+    formula: "N",
+    atomicNumber: 7,
+    neutrons: 7,
+    massAmu: 14.003074,
+    polarizability: 1.10,
+    spin: 1,
+    color: "#14b8a6",
+    radius: 6.94
+  }),
+  oxygen: atomPacketMaterial({
+    key: "oxygen",
+    name: "Oxygen",
+    formula: "O",
+    atomicNumber: 8,
+    neutrons: 8,
+    massAmu: 15.994915,
+    polarizability: 0.802,
+    spin: 0,
+    color: "#38bdf8",
+    radius: 7.02
+  }),
+  fluorine: atomPacketMaterial({
+    key: "fluorine",
+    name: "Fluorine",
+    formula: "F",
+    atomicNumber: 9,
+    neutrons: 10,
+    massAmu: 18.998403,
+    polarizability: 0.557,
+    spin: 0.5,
+    color: "#22c55e",
+    radius: 7.10
+  }),
+  neon: atomPacketMaterial({
+    key: "neon",
+    name: "Neon",
+    formula: "Ne",
+    atomicNumber: 10,
+    neutrons: 10,
+    massAmu: 19.99244,
+    polarizability: 0.395,
+    spin: 0,
+    color: "#818cf8",
+    radius: 7.18
+  }),
+  water: {
+    name: "Water molecule packet",
+    formula: "H2O",
+    kind: "molecule-row",
+    latticeA: 1,
+    bandGapEV: 0,
+    refractiveIndex: 1,
+    ions: {
+      O: {
+        atomicNumber: 8,
+        oxidation: 0,
+        electronCount: 8,
+        massAmu: 15.994915,
+        polarizability: 0.802,
+        spin: 0,
+        coordination: "oxygen center in a three-center compact-dual molecule seed",
+        color: "#38bdf8",
+        radius: 7.02,
+        label: "O",
+        particle: "oxygen",
+        phaseWinding: 0,
+        atomRows: atomRowList(8, 8, 8),
+        thetaScalar: 1 + 0.22 * Math.sqrt(16)
+      },
+      H: {
+        atomicNumber: 1,
+        oxidation: 0,
+        electronCount: 1,
+        massAmu: 1.007825,
+        polarizability: 0.667,
+        spin: 0.5,
+        coordination: "hydrogen center in a three-center compact-dual molecule seed",
+        color: "#f97316",
+        radius: 6.1,
+        label: "H",
+        particle: "hydrogen",
+        phaseWinding: 0,
+        atomRows: atomRowList(1, 0, 1),
+        thetaScalar: 1.22
+      }
+    },
+    basis: waterBasisFromSpacetimeSeed(),
+    moleculeSeed: "3+1 H-O-H seed angle 104.45 degrees and normalized O-H distance 0.155, lifted to compact-dual affine coordinates; geometry relaxation not yet solved"
+  },
   nacl: {
     name: "NaCl rock salt",
     formula: "NaCl",
@@ -708,6 +1039,8 @@ let fieldMode = "theta";
 let sliceKey = "imz2";
 let showScaffold = true;
 let rawClosureRender = false;
+let moleculeRenderStyle = "electron";
+let quarkRenderStyle = "closure";
 let cameraMode = "manual";
 let compareMode = false;
 let activeWindow = "left";
@@ -815,6 +1148,14 @@ function renderContrast() {
   return Math.max(0.35, Math.min(2.50, Number(contrastEl.value) || 1));
 }
 
+function renderLineWidth() {
+  return Math.max(0.35, Math.min(3.50, Number(lineWidthEl.value) || 1));
+}
+
+function renderOpacity() {
+  return Math.max(0.05, Math.min(1.00, Number(opacityEl.value) || 1));
+}
+
 function requirementWindow() {
   return Math.max(0.75, Math.min(80.00, Number(windowDepthEl.value) || 2.34));
 }
@@ -862,9 +1203,11 @@ function singleParticleColor(mat = currentRenderMaterial()) {
 
 function singleParticleName(mat = currentRenderMaterial()) {
   const ion = singleParticleIon(mat);
+  if (isMoleculeRow(mat)) return `${mat.formula} molecule`;
   if (ion.particle === "neutron") return "neutron";
   if (ion.particle === "proton") return "proton";
   if (ion.particle === "hydrogen") return "hydrogen atom";
+  if (isAtomRow(mat)) return `${ion.particle || mat.formula.toLowerCase()} atom`;
   if (ion.particle === "theta-row") return "theta scalar";
   if (ion.particle === "null-pair") return "null pair";
   if (ion.particle === "quark-row") return `${ion.flavor || "quark"} quark`;
@@ -897,7 +1240,7 @@ function quarkSignature(mat = currentRenderMaterial()) {
 }
 
 function isSingleElectron(mat = material()) {
-  return mat.kind === "single-electron" || mat.kind === "null-pair" || mat.kind === "theta-row" || mat.kind === "quark-row" || mat.kind === "baryon-row" || mat.kind === "hydrogen-row";
+  return mat.kind === "single-electron" || mat.kind === "null-pair" || mat.kind === "theta-row" || mat.kind === "quark-row" || mat.kind === "baryon-row" || mat.kind === "hydrogen-row" || mat.kind === "atom-row" || mat.kind === "molecule-row";
 }
 
 function isNullPair(mat = currentRenderMaterial()) {
@@ -920,6 +1263,18 @@ function isHydrogenRow(mat = currentRenderMaterial()) {
   return mat.kind === "hydrogen-row";
 }
 
+function isMoleculeRow(mat = currentRenderMaterial()) {
+  return mat.kind === "molecule-row";
+}
+
+function isAtomRow(mat = currentRenderMaterial()) {
+  return mat.kind === "hydrogen-row" || mat.kind === "atom-row" || mat.kind === "molecule-row";
+}
+
+function isHeliumRow(mat = currentRenderMaterial()) {
+  return singleParticleIon(mat).particle === "helium";
+}
+
 function baryonConstituents(mat = currentRenderMaterial()) {
   const ion = singleParticleIon(mat);
   if (ion.particle === "proton") return PROTON_CONSTITUENTS;
@@ -940,22 +1295,27 @@ function quarkMaterialForFlavor(flavor) {
   return materials.upquark;
 }
 
+function atomRowsForMaterial(mat = currentRenderMaterial()) {
+  if (isMoleculeRow(mat)) {
+    return mat.basis.flatMap((site, siteIndex) => {
+      const ion = mat.ions[site.ion] || singleParticleIon(mat);
+      return atomRowEntries(ion.atomRows || [], `m:${siteIndex}:${site.ion}`);
+    });
+  }
+  const ion = singleParticleIon(mat);
+  return atomRowEntries(ion.atomRows || [], "a");
+}
+
 function simultaneousRowsForMaterial(mat = currentRenderMaterial()) {
-  if (isHydrogenRow(mat)) {
-    return [
-      ...baryonConstituents(materials.proton).map((q, i) => ({
-        key: `p:${i}:${q.flavor}`,
-        label: q.flavor,
-        mat: quarkMaterialForFlavor(q.flavor)
-      })),
-      {key: "e:0", label: "e-", mat: materials.electron}
-    ];
+  if (isAtomRow(mat)) {
+    return atomRowsForMaterial(mat);
   }
   if (isBaryonRow(mat)) {
     return baryonConstituents(mat).map((q, i) => ({
       key: `b:${i}:${q.flavor}`,
       label: q.flavor,
-      mat: quarkMaterialForFlavor(q.flavor)
+      mat: quarkMaterialForFlavor(q.flavor),
+      carrierBranchIndex: i
     }));
   }
   return [];
@@ -963,16 +1323,24 @@ function simultaneousRowsForMaterial(mat = currentRenderMaterial()) {
 
 function expandSimultaneousSites(mat, baseSites) {
   const rows = simultaneousRowsForMaterial(mat);
-  if (rows.length === 0) return null;
-  return baseSites.map((site, siteIndex) => ({
-    ...site,
-    simultaneousGroup: `${mat.name}:${siteIndex}`,
-    simultaneousRows: rows.map(row => ({
+  if (rows.length === 0 && !isMoleculeRow(mat)) return null;
+  return baseSites.map((site, siteIndex) => {
+    const siteRows = isMoleculeRow(mat)
+      ? atomRowEntries((mat.ions[site.ion]?.atomRows || []), `m:${siteIndex}:${site.ion}`)
+      : rows;
+    if (siteRows.length === 0) return site;
+    return {
+      ...site,
+      simultaneousGroup: `${mat.name}:${siteIndex}:${site.ion || "E"}`,
+      simultaneousRows: siteRows.map(row => ({
       key: row.key,
       label: row.label,
+      mat: row.mat,
+      carrierBranchIndex: row.carrierBranchIndex,
       shell: shellPacket(row.mat, "E")
-    }))
-  }));
+      }))
+    };
+  });
 }
 
 function drkCompactRadiusFromLambda(lambda) {
@@ -981,8 +1349,13 @@ function drkCompactRadiusFromLambda(lambda) {
 }
 
 function singleCarrierLambda(mat = currentRenderMaterial()) {
-  const packet = shellPacket(mat, "E");
+  const packet = shellPacket(mat, packetAnchorIonKey(mat));
   return packet.frontier?.lambda || packet.modes?.[0]?.lambda || 3;
+}
+
+function packetAnchorIonKey(mat = currentRenderMaterial()) {
+  if (mat.ions.E) return "E";
+  return mat.basis?.[0]?.ion || Object.keys(mat.ions)[0];
 }
 
 function drkCarrierRank(mat = currentRenderMaterial()) {
@@ -992,7 +1365,7 @@ function drkCarrierRank(mat = currentRenderMaterial()) {
 }
 
 function drkScalarStiffness(mat = currentRenderMaterial()) {
-  const packet = shellPacket(mat, "E");
+  const packet = shellPacket(mat, packetAnchorIonKey(mat));
   const theta = Math.max(0, packet.thetaStrength || 0);
   const phase = Math.abs(packet.phaseStrength || packet.pairPhaseStrength || 0);
   const color = Math.max(0, packet.colorStrength || 0);
@@ -1056,6 +1429,36 @@ function norm2Z4(z4) {
   return z4[0] * z4[0] + z4[1] * z4[1] + z4[2] * z4[2] + z4[3] * z4[3];
 }
 
+const CH2_IDEAL_DISPLAY_RADIUS = 1.62;
+
+function norm3(p) {
+  return Math.hypot(p[0], p[1], p[2]);
+}
+
+function cp2DisplayPoint(p) {
+  const r2 = p[0] * p[0] + p[1] * p[1] + p[2] * p[2];
+  const denom = Math.sqrt(1 + r2);
+  return [p[0] / denom, p[1] / denom, p[2] / denom];
+}
+
+function ch2AffinePoint(p) {
+  const r2 = Math.min(0.999999, p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+  const denom = Math.sqrt(Math.max(1e-6, 1 - r2));
+  return [p[0] / denom, p[1] / denom, p[2] / denom];
+}
+
+function compressUnboundedForDisplay(p) {
+  const r = norm3(p);
+  if (r <= 1e-10) return [0, 0, 0];
+  const displayRadius = CH2_IDEAL_DISPLAY_RADIUS * (2 / Math.PI) * Math.atan(0.62 * r);
+  const scale = displayRadius / r;
+  return [p[0] * scale, p[1] * scale, p[2] * scale];
+}
+
+function ch2DisplayPoint(p) {
+  return compressUnboundedForDisplay(ch2AffinePoint(p));
+}
+
 function hermitianSpatialFromZ4(z4) {
   const [x, y, u, v] = z4;
   return [
@@ -1067,8 +1470,11 @@ function hermitianSpatialFromZ4(z4) {
 
 function spacetimePointFromLocal(p) {
   const h = hermitianSpatialFromZ4(localToZ4(p));
-  const scale = 1.35;
-  return [scale * h[0], scale * h[1], scale * h[2]];
+  return [
+    SPACETIME_READOUT_SCALE * h[0],
+    SPACETIME_READOUT_SCALE * h[1],
+    SPACETIME_READOUT_SCALE * h[2]
+  ];
 }
 
 function add3(a, b) {
@@ -1114,6 +1520,8 @@ function updateReadouts() {
   hmaxValue.textContent = String(hmax());
   tempValue.textContent = String(temperature());
   contrastValue.textContent = renderContrast().toFixed(2);
+  lineWidthValue.textContent = renderLineWidth().toFixed(2);
+  opacityValue.textContent = renderOpacity().toFixed(2);
   windowDepthValue.textContent = requirementWindow().toFixed(2);
   electronShellsValue.textContent = String(electronShellCount());
 }
@@ -1167,10 +1575,12 @@ function drawLine(a, b, color, width = 1, alpha = 1, panel = "main", dash = []) 
   const p = project(a, panel);
   const q = project(b, panel);
   const contrast = renderContrast();
+  const lineScale = renderLineWidth();
+  const opacityScale = renderOpacity();
   ctx.save();
-  ctx.globalAlpha = Math.min(1, alpha * contrast);
+  ctx.globalAlpha = Math.min(1, alpha * contrast * opacityScale);
   ctx.strokeStyle = color;
-  ctx.lineWidth = width * (0.82 + 0.18 * contrast);
+  ctx.lineWidth = width * lineScale * (0.82 + 0.18 * contrast);
   ctx.setLineDash(dash);
   ctx.beginPath();
   ctx.moveTo(p[0], p[1]);
@@ -1186,8 +1596,9 @@ function drawColoredPolyline(pts, color, panel = "main", width = 1.0, alpha = 0.
 function drawPoint(p, color, radius = 3, alpha = 1, panel = "main") {
   const q = project(p, panel);
   const contrast = renderContrast();
+  const opacityScale = renderOpacity();
   ctx.save();
-  ctx.globalAlpha = Math.min(1, alpha * contrast);
+  ctx.globalAlpha = Math.min(1, alpha * contrast * opacityScale);
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.arc(q[0], q[1], radius * (0.88 + 0.12 * contrast), 0, Math.PI * 2);
@@ -1222,6 +1633,14 @@ function cubeEdges() {
 }
 
 function directSites(mat, n) {
+  if (isMoleculeRow(mat)) {
+    return mat.basis.map((site, siteIndex) => ({
+      ion: site.ion,
+      p: site.p,
+      cell: [siteIndex, 0, 0],
+      phaseP: site.p
+    }));
+  }
   if (isSingleElectron(mat)) {
     return [{ion: "E", p: [0, 0, 0], cell: [0, 0, 0], phaseP: [0, 0, 0]}];
   }
@@ -1341,7 +1760,7 @@ function shellPacket(mat, ionKey) {
   const ion = mat.ions[ionKey];
   const key = `${mat.name}:${ionKey}:${ion.electronCount}:${ion.atomicNumber}:${ion.oxidation}`;
   if (shellPacketCache.has(key)) return shellPacketCache.get(key);
-  if (ion.particle === "hydrogen") {
+  if (ion.atomRows?.length) {
     const modes = runFill(ion.electronCount).map(mode => {
       const siteEnergy = fillEnergy(mode.n, mode.k, ion.atomicNumber);
       const binding = mode.s - siteEnergy;
@@ -1353,10 +1772,16 @@ function shellPacket(mat, ionKey) {
       };
     });
     const frontier = modes[modes.length - 1];
-    const protonPacket = shellPacket(materials.proton, "E");
+    const rowPackets = atomRowEntries(ion.atomRows || [], `shell:${ionKey}`).map(row => shellPacket(row.mat, "E"));
     const electronShellWeight = modes.reduce((sum, mode) => sum + mode.occ * Math.max(mode.binding, 0), 0);
-    const protonTheta = protonPacket.thetaStrength || 1;
-    const simultaneousCoupling = Math.sqrt(Math.max(electronShellWeight, 1e-6) * Math.max(protonTheta, 1e-6));
+    const rowTheta = rowPackets.reduce((sum, packet) => sum + Math.max(0, packet.thetaStrength || 0), 0);
+    const rowPhase = rowPackets.reduce((sum, packet) => sum + (packet.phaseStrength || packet.pairPhaseStrength || 0), 0);
+    const internalPhase = Math.sqrt(rowPackets.reduce((sum, packet) => {
+      const q = packet.phaseStrength || packet.pairPhaseStrength || 0;
+      return sum + q * q;
+    }, 0));
+    const rowColor = rowPackets.reduce((sum, packet) => sum + Math.max(0, packet.colorStrength || 0), 0);
+    const simultaneousCoupling = Math.sqrt(Math.max(electronShellWeight, 1e-6) * Math.max(rowTheta, 1e-6));
     const packet = {
       ionKey,
       label: ion.label,
@@ -1366,16 +1791,16 @@ function shellPacket(mat, ionKey) {
       coordination: ion.coordination,
       modes,
       frontier,
-      closure: false,
-      shellWeight: electronShellWeight + protonTheta,
-      thetaStrength: electronShellWeight + protonTheta + simultaneousCoupling,
+      closure: NOBLE_CLOSURES.includes(ion.electronCount),
+      shellWeight: electronShellWeight + rowTheta,
+      thetaStrength: electronShellWeight + rowTheta + simultaneousCoupling,
       alphaStrength: ion.polarizability * (1 + simultaneousCoupling),
-      phaseStrength: 0,
-      pairPhaseStrength: simultaneousCoupling,
-      colorStrength: protonPacket.colorStrength || 1,
+      phaseStrength: Math.abs(rowPhase) < 1e-10 ? 0 : rowPhase,
+      pairPhaseStrength: internalPhase,
+      colorStrength: rowColor,
       avgEnergy: modes.reduce((sum, mode) => sum + mode.occ * mode.siteEnergy, 0) / Math.max(ion.electronCount, 1),
       spin: ion.spin,
-      coupledRows: ["proton", "electron"]
+      coupledRows: ion.atomRows
     };
     shellPacketCache.set(key, packet);
     return packet;
@@ -1486,6 +1911,16 @@ function cp2Sites(mat, n) {
 }
 
 function cp2BasisSites(mat, n = 1) {
+  if (isMoleculeRow(mat)) {
+    const baseSites = mat.basis.map((site, siteIndex) => ({
+      ...site,
+      cell: [siteIndex, 0, 0],
+      phaseP: site.p,
+      cp2: cp2Lift(site.p),
+      shell: shellPacket(mat, site.ion)
+    }));
+    return expandSimultaneousSites(mat, baseSites) || baseSites;
+  }
   if (isSingleElectron(mat)) {
     const baseSites = mat.basis.map(site => ({
       ...site,
@@ -1524,6 +1959,72 @@ function complexAbs2(z) {
   return z[0] * z[0] + z[1] * z[1];
 }
 
+function complexAbs(z) {
+  return Math.hypot(z[0], z[1]);
+}
+
+function complexSub(a, b) {
+  return [a[0] - b[0], a[1] - b[1]];
+}
+
+function complexConj(a) {
+  return [a[0], -a[1]];
+}
+
+function complexScale(a, s) {
+  return [a[0] * s, a[1] * s];
+}
+
+function complexDiv(a, b) {
+  const d = Math.max(1e-14, complexAbs2(b));
+  return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d];
+}
+
+function complexPowNeg3(a) {
+  const a2 = complexMul(a, a);
+  const a3 = complexMul(a2, a);
+  return complexDiv([1, 0], a3);
+}
+
+function complexMatrixInverse(A) {
+  const n = A.length;
+  const M = A.map((row, i) => [
+    ...row.map(z => [z[0], z[1]]),
+    ...Array.from({length: n}, (_, j) => i === j ? [1, 0] : [0, 0])
+  ]);
+  for (let col = 0; col < n; col++) {
+    let pivot = col;
+    let pivotAbs = complexAbs(M[col][col]);
+    for (let row = col + 1; row < n; row++) {
+      const a = complexAbs(M[row][col]);
+      if (a > pivotAbs) {
+        pivot = row;
+        pivotAbs = a;
+      }
+    }
+    if (pivot !== col) {
+      const tmp = M[col];
+      M[col] = M[pivot];
+      M[pivot] = tmp;
+    }
+    if (pivotAbs < 1e-10) {
+      M[col][col] = complexAdd(M[col][col], [1e-8, 0]);
+      pivotAbs = complexAbs(M[col][col]);
+    }
+    const diag = M[col][col];
+    for (let j = 0; j < 2 * n; j++) M[col][j] = complexDiv(M[col][j], diag);
+    for (let row = 0; row < n; row++) {
+      if (row === col) continue;
+      const factor = M[row][col];
+      if (complexAbs(factor) < 1e-14) continue;
+      for (let j = 0; j < 2 * n; j++) {
+        M[row][j] = complexSub(M[row][j], complexMul(factor, M[col][j]));
+      }
+    }
+  }
+  return M.map(row => row.slice(n));
+}
+
 function siteChannelWeights(site) {
   const shell = site.shell;
   const closureSign = shell.closure ? 1 : -1;
@@ -1553,7 +2054,14 @@ function buildStructurePacket(sites, h, k, l, normalizer = 1) {
     const amp = site.cp2.fsWeight * invNorm;
     const groupKey = site.simultaneousGroup || `${x}:${y}:${z}`;
     const rows = site.simultaneousRows?.length
-      ? site.simultaneousRows.map(row => ({...site, sourceRow: row.key, sourceLabel: row.label, shell: row.shell}))
+      ? site.simultaneousRows.map(row => ({
+        ...site,
+        sourceRow: row.key,
+        sourceLabel: row.label,
+        sourceMat: row.mat,
+        carrierBranchIndex: row.carrierBranchIndex,
+        shell: row.shell
+      }))
       : [site];
     for (const rowSite of rows) {
       const weights = siteChannelWeights(rowSite);
@@ -1569,13 +2077,27 @@ function buildStructurePacket(sites, h, k, l, normalizer = 1) {
       }
       if (site.simultaneousRows?.length) {
         if (!simultaneousGroups.has(groupKey)) simultaneousGroups.set(groupKey, {key: groupKey, rows: []});
-        simultaneousGroups.get(groupKey).rows.push({
+        const supportRow = {
           key: rowSite.sourceRow,
           label: rowSite.sourceLabel,
           intensity: rowIntensity,
           phase: weights.phase || 0,
           theta: weights.theta || 0
-        });
+        };
+        if (rowSite.sourceMat && isQuarkRow(rowSite.sourceMat)) {
+          const branch = COLOR_BRANCHES[(rowSite.carrierBranchIndex || 0) % COLOR_BRANCHES.length];
+          const signature = quarkSignature(rowSite.sourceMat);
+          supportRow.color = branch.color;
+          supportRow.carrierKind = "quark-color";
+          supportRow.carrierAngle = branch.offset + signature.phase;
+          supportRow.carrierPhase = branch.offset + signature.phase;
+          supportRow.carrierHandedness = signature.chargeSign;
+          supportRow.carrierLift = signature.chargeTilt + 0.10 * Math.sin(branch.offset + signature.phase);
+          supportRow.spreadWeight = 0.92 + 0.06 * signature.generation + 0.04 * Math.abs(signature.charge);
+        } else if (rowSite.sourceMat === materials.electron) {
+          supportRow.color = materials.electron.ions.E.color;
+        }
+        simultaneousGroups.get(groupKey).rows.push(supportRow);
       }
     }
   }
@@ -1899,17 +2421,29 @@ function drkCompactKernelWeight(p) {
   return Math.pow(drkCompactDenominator(p), -3);
 }
 
-function drkCompactElectronValue(p, mode = fieldMode) {
-  const weight = drkCompactKernelWeight(p);
+function compactParticlePhaseValue(p) {
+  if (isThetaRow()) return 0;
+  const R = compactDualPhaseDepth(p, "compact");
   const angle = phaseAngleFromSlice(p);
   const tilt = frameTiltFromSlice(p);
-  const phase = isNullPair()
-    ? Math.sin(2 * angle + tilt)
-    : isBaryonRow()
-    ? baryonConstituents().reduce((sum, q) => sum + q.charge * Math.cos(3 * angle + tilt + q.offset), 0)
-    : isQuarkRow()
-    ? singleParticleCharge() * Math.cos(3 * angle + tilt)
-    : singleParticleCharge() * Math.cos(angle + tilt);
+  if (isNullPair()) {
+    const forward = Math.cos(angle - 1.18 * R + tilt);
+    const backward = Math.cos(angle + 1.18 * R - tilt);
+    return 0.5 * (forward - backward);
+  }
+  if (isBaryonRow()) {
+    return baryonConstituents().reduce(
+      (sum, q) => sum + q.charge * Math.cos(3 * angle - 1.05 * R + tilt + q.offset),
+      0
+    );
+  }
+  if (isQuarkRow()) return singleParticleCharge() * Math.cos(3 * angle - 1.18 * R + tilt);
+  return singleParticleCharge() * Math.cos(angle - 1.35 * R + tilt);
+}
+
+function drkCompactElectronValue(p, mode = fieldMode) {
+  const weight = drkCompactKernelWeight(p);
+  const phase = compactParticlePhaseValue(p);
   if (isThetaRow()) {
     if (mode === "theta" || mode === "both") return weight;
     if (mode === "phase" || mode === "phaseElectron" || mode === "electron" || mode === "alpha") return 0;
@@ -1951,6 +2485,18 @@ function drawRing(radius, plane, color, width = 1, alpha = 1, panel = "main", da
   }
 }
 
+function drawRingAt(center, radius, plane, color, width = 1, alpha = 1, panel = "main", dash = []) {
+  const steps = 80;
+  let prev = null;
+  for (let i = 0; i <= steps; i++) {
+    const t = 2 * Math.PI * i / steps;
+    const local = planePoint(plane, radius * Math.cos(t), radius * Math.sin(t));
+    const p = [center[0] + local[0], center[1] + local[1], center[2] + local[2]];
+    if (prev) drawLine(prev, p, color, width, alpha, panel, dash);
+    prev = p;
+  }
+}
+
 function drawSingleElectronCore(panel = "main", alphaScale = 1) {
   if (isThetaRow()) {
     drawThetaCore(panel, alphaScale);
@@ -1960,8 +2506,12 @@ function drawSingleElectronCore(panel = "main", alphaScale = 1) {
     drawNullPairCore(panel, alphaScale);
     return;
   }
-  if (isHydrogenRow()) {
-    drawHydrogenCore(panel, alphaScale);
+  if (isMoleculeRow()) {
+    drawMoleculeCore(panel, alphaScale);
+    return;
+  }
+  if (isAtomRow()) {
+    drawAtomCore(panel, alphaScale);
     return;
   }
   if (isBaryonRow()) {
@@ -2054,14 +2604,62 @@ function drawBaryonCore(panel = "main", alphaScale = 1) {
 }
 
 function drawHydrogenCore(panel = "main", alphaScale = 1) {
-  withRenderMaterial(materials.proton, () => drawBaryonCore(panel, 0.72 * alphaScale));
-  drawHydrogenElectronShell(panel, 0.62 * alphaScale);
+  drawAtomCore(panel, alphaScale, materials.hydrogen);
+}
+
+function atomParticleCounts(mat = currentRenderMaterial()) {
+  const rows = isMoleculeRow(mat)
+    ? mat.basis.flatMap(site => mat.ions[site.ion]?.atomRows || [])
+    : singleParticleIon(mat).atomRows || [];
+  return rows.reduce((acc, name) => {
+    acc[name] = (acc[name] || 0) + 1;
+    return acc;
+  }, {});
+}
+
+function drawAtomCore(panel = "main", alphaScale = 1, mat = currentRenderMaterial()) {
+  if (isMoleculeRow(mat)) {
+    drawMoleculeCore(panel, alphaScale, mat);
+    return;
+  }
+  const counts = atomParticleCounts(mat);
+  if (counts.proton) {
+    withRenderMaterial(materials.proton, () => drawBaryonCore(panel, Math.min(1.05, 0.58 + 0.10 * Math.sqrt(counts.proton)) * alphaScale));
+  }
+  if (counts.neutron) {
+    withRenderMaterial(materials.neutron, () => drawBaryonCore(panel, Math.min(0.96, 0.46 + 0.10 * Math.sqrt(counts.neutron)) * alphaScale));
+  }
+  if (counts.electron) {
+    drawAtomElectronShell(mat, panel, Math.min(1.08, 0.48 + 0.12 * Math.sqrt(counts.electron)) * alphaScale);
+  }
+}
+
+function moleculeCoreDisplayPoint(site, target = "compact") {
+  const raw = moleculeCenterRaw(site);
+  return moleculeDisplayPoint(target === "ch2" ? cpAffineToCh2Ball(raw) : raw, target);
+}
+
+function drawMoleculeCore(panel = "main", alphaScale = 1, mat = currentRenderMaterial(), target = "compact") {
+  const sites = mat.basis || [];
+  for (const [i, site] of sites.entries()) {
+    const ion = mat.ions[site.ion] || singleParticleIon(mat);
+    const color = ion.color || "#e2e8f0";
+    const radius = site.ion === "O" ? 0.12 : 0.075;
+    const plane = i % 2 === 0 ? "xy" : "xz";
+    const p = moleculeCoreDisplayPoint(site, target);
+    drawRingAt(p, radius, plane, color, site.ion === "O" ? 1.45 : 1.05, 0.42 * alphaScale, panel);
+    drawPoint(p, color, site.ion === "O" ? 5.5 : 4.2, 0.86 * alphaScale, panel);
+  }
 }
 
 function drawHydrogenElectronShell(panel = "main", alphaScale = 1) {
+  drawAtomElectronShell(materials.hydrogen, panel, alphaScale);
+}
+
+function drawAtomElectronShell(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
   const color = materials.electron.ions.E.color;
-  const radii = hydrogenClosureRadii();
-  const scale = drkRowScale(materials.hydrogen);
+  const radii = atomClosureRadii(mat);
+  const scale = drkRowScale(mat);
   const inner = radii[0] || scale.coreRadius;
   const outer = radii[radii.length - 1] || scale.shellRadius;
   drawRing(inner, "xy", color, 1.25, 0.34 * alphaScale, panel);
@@ -2070,16 +2668,26 @@ function drawHydrogenElectronShell(panel = "main", alphaScale = 1) {
 }
 
 function hydrogenRequirements() {
-  return closureRequirements(materials.hydrogen, 1, hmax());
+  return atomRequirements(materials.hydrogen);
+}
+
+function atomRequirements(mat = currentRenderMaterial()) {
+  return closureRequirements(mat, 1, hmax());
 }
 
 function hydrogenClosureRadii(limit = 5) {
+  return atomClosureRadii(materials.hydrogen, limit);
+}
+
+function atomClosureRadii(mat = currentRenderMaterial(), limit = 5) {
   const radii = [];
-  const hydrogenScale = drkRowScale(materials.hydrogen);
+  const atomScale = drkRowScale(mat);
   const protonScale = drkRowScale(materials.proton);
-  const lower = Math.min(hydrogenScale.shellRadius * 0.94, Math.max(protonScale.shellRadius * 1.05, hydrogenScale.coreRadius * 0.70));
-  const upper = hydrogenScale.shellRadius;
-  const reqs = hydrogenRequirements().slice(0, limit);
+  const neutronScale = drkRowScale(materials.neutron);
+  const carrierShell = Math.max(protonScale.shellRadius, neutronScale.shellRadius);
+  const lower = Math.min(atomScale.shellRadius * 0.94, Math.max(carrierShell * 1.05, atomScale.coreRadius * 0.70));
+  const upper = atomScale.shellRadius;
+  const reqs = atomRequirements(mat).slice(0, limit);
   const raw = reqs
     .map(req => Math.hypot(req.p[0], req.p[1], req.p[2]))
     .filter(rho => Number.isFinite(rho) && rho > 0);
@@ -2095,7 +2703,11 @@ function hydrogenClosureRadii(limit = 5) {
 }
 
 function drawHydrogenClosureLoops(panel = "main", alphaScale = 1, target = "compact") {
-  const radii = hydrogenClosureRadii(8);
+  drawAtomClosureLoops(materials.hydrogen, panel, alphaScale, target);
+}
+
+function drawAtomClosureLoops(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  const radii = atomClosureRadii(mat, 8);
   const planes = electronLoopPlanes();
   const mode = fieldMode === "phaseElectron" ? "phase" : fieldMode;
   if (mode === "phase") return;
@@ -2305,7 +2917,7 @@ function drawDRKCompactPolyline(pts, panel = "main", width = 1.0, alpha = 0.74, 
     const a = pts[i - 1];
     const b = pts[i];
     const avg = 0.5 * (drkCompactElectronValue(a, mode) + drkCompactElectronValue(b, mode));
-    drawFieldSegmentForMode(a, b, avg, panel, width + 1.15 * Math.abs(avg), alpha, mode === "phaseElectron" ? "electron" : mode);
+    drawFieldSegmentForMode(cp2DisplayPoint(a), cp2DisplayPoint(b), avg, panel, width + 1.15 * Math.abs(avg), alpha, mode === "phaseElectron" ? "electron" : mode);
   }
 }
 
@@ -2318,8 +2930,12 @@ function drawCP2ElectronKernelPacket(panel = "main", alphaScale = 1) {
     drawCP2NullPairPacket(panel, alphaScale);
     return;
   }
-  if (isHydrogenRow()) {
-    drawCP2HydrogenPacket(panel, alphaScale);
+  if (isMoleculeRow()) {
+    drawCP2MoleculePacket(currentRenderMaterial(), panel, alphaScale);
+    return;
+  }
+  if (isAtomRow()) {
+    drawCP2AtomPacket(currentRenderMaterial(), panel, alphaScale);
     return;
   }
   if (isBaryonRow()) {
@@ -2405,30 +3021,473 @@ function drawCP2NullPairPacket(panel = "main", alphaScale = 1) {
 }
 
 function drawCP2QuarkPacket(panel = "main", alphaScale = 1) {
+  if (quarkRenderStyle === "phase") {
+    drawQuarkPhaseLikePacket(currentRenderMaterial(), panel, alphaScale, "compact");
+    return;
+  }
   if (fieldMode === "electron" || fieldMode === "alpha") {
     drawQuarkCore(panel, 0.68 * alphaScale);
     return;
   }
-  const radii = cp2CompactRadii();
-  const alpha = Math.max(0.18, Math.min(0.38, 2.9 / Math.max(8, radii.length))) * alphaScale;
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i] * 0.94;
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      const branch = COLOR_BRANCHES[b];
-      drawColoredPolyline(
-        quarkBranchCycle(radius, branch, b % 2 === 0 ? 1 : -1, 176),
-        branch.color,
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "compact");
+  drawQuarkCore(panel, 0.56 * alphaScale);
+}
+
+function packetRowColor(row, index) {
+  if (row.color) return row.color;
+  if (row.label === "e-") return materials.electron.ions.E.color;
+  return COLOR_BRANCHES[index % COLOR_BRANCHES.length].color;
+}
+
+function compactDualPacketPoint(p, carrierScale = {depth: 1, spread: 1}) {
+  const gain = Math.min(2.2, 1 + 0.16 * Math.max(0, carrierScale.spread - 1) + 0.08 * Math.max(0, carrierScale.depth - 1));
+  return cp2DisplayPoint([gain * p[0], gain * p[1], gain * p[2]]);
+}
+
+function simultaneousPacketRequirements(mat = currentRenderMaterial(), maxH = hmax()) {
+  return closureRequirements(mat, 1, maxH)
+    .filter(req => supportGroupsForRequirement(req, mat).some(group => group.closed))
+    .slice(0, Math.max(18, Math.min(72, electronShellCount() * 7)));
+}
+
+function packetSupportPoints(req, rowIndex, rowCount, mat = currentRenderMaterial(), target = "compact", row = null) {
+  const carrierScale = simultaneousCarrierDisplayScale(mat);
+  const pts = simultaneousRequirementThread(req, rowIndex, rowCount, depthPathSteps(30, 110, 2400), carrierScale, row);
+  if (target === "ch2") return pts;
+  return pts.map(p => compactDualPacketPoint(p, carrierScale));
+}
+
+function drawPacketSupportSegment(a, b, row, rowIndex, req, panel, alpha, width, target) {
+  const mode = fieldMode === "phaseElectron" ? (row.label === "e-" ? "electron" : "phase") : fieldMode;
+  const value = rowRequirementValue(row);
+  if (row.carrierKind === "quark-color") {
+    const branchColor = packetRowColor(row, rowIndex);
+    if (target === "spacetime") {
+      const frames = sixFoldSpacetimeFrames();
+      const faceAlpha = alpha / Math.sqrt(frames.length);
+      const aSpace = spacetimePointFromLocal(a);
+      const bSpace = spacetimePointFromLocal(b);
+      for (const frame of frames) {
+        const fa = applySpacetimeFrame(aSpace, frame);
+        const fb = applySpacetimeFrame(bSpace, frame);
+        drawLine(fa, fb, branchColor, width, faceAlpha, panel);
+        if (mode === "theta" || mode === "both") {
+          drawFieldSegmentForMode(fa, fb, value, panel, Math.max(0.55, width * 0.46), faceAlpha * 0.34, "theta");
+        }
+      }
+      return;
+    }
+    if (target === "r3") {
+      const aSpace = spacetimePointFromLocal(a);
+      const bSpace = spacetimePointFromLocal(b);
+      drawLine(aSpace, bSpace, branchColor, width, alpha, panel);
+      if (mode === "theta" || mode === "both") {
+        drawFieldSegmentForMode(aSpace, bSpace, value, panel, Math.max(0.55, width * 0.46), alpha * 0.34, "theta");
+      }
+      return;
+    }
+    drawLine(a, b, branchColor, width, alpha, panel);
+    if (mode === "theta" || mode === "both") {
+      drawFieldSegmentForMode(a, b, value, panel, Math.max(0.55, width * 0.46), alpha * 0.34, "theta");
+    }
+    return;
+  }
+  if (target === "spacetime") {
+    const frames = sixFoldSpacetimeFrames();
+    const faceAlpha = alpha / Math.sqrt(frames.length);
+    const aSpace = spacetimePointFromLocal(a);
+    const bSpace = spacetimePointFromLocal(b);
+    for (const frame of frames) {
+      drawFieldSegmentForMode(
+        applySpacetimeFrame(aSpace, frame),
+        applySpacetimeFrame(bSpace, frame),
+        value,
         panel,
-        0.96,
-        alpha + 0.008 * Math.sqrt(i + 1)
+        width,
+        faceAlpha,
+        mode === "both" ? "theta" : mode
+      );
+    }
+    return;
+  }
+  if (target === "r3") {
+    drawFieldSegmentForMode(
+      spacetimePointFromLocal(a),
+      spacetimePointFromLocal(b),
+      value,
+      panel,
+      width,
+      alpha,
+      mode === "both" ? "theta" : mode
+    );
+    return;
+  }
+  drawFieldSegmentForMode(a, b, value, panel, width, alpha, mode === "both" ? "theta" : mode);
+}
+
+function drawSimultaneousPacketSupport(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  if (fieldMode === "electron" || fieldMode === "alpha") return;
+  const requirements = simultaneousPacketRequirements(mat, hmax());
+  const carrierScale = simultaneousCarrierDisplayScale(mat);
+  const targetWidth = target === "spacetime" ? 1.16 : target === "r3" ? 0.94 : 1.06;
+  for (let r = 0; r < requirements.length; r++) {
+    const req = requirements[r];
+    const reqAlpha = (0.12 + 0.50 * Math.sqrt(req.weight || 0)) * alphaScale * (0.58 + 0.42 * (1 - r / Math.max(1, requirements.length)));
+    for (const group of supportGroupsForRequirement(req, mat)) {
+      if (!group.closed) continue;
+      for (let i = 0; i < group.rows.length; i++) {
+        const row = group.rows[i];
+        const pts = packetSupportPoints(req, i, group.rows.length, mat, target, row);
+        const rowColor = packetRowColor(row, i);
+        for (let j = 1; j < pts.length; j++) {
+          drawPacketSupportSegment(
+            pts[j - 1],
+            pts[j],
+            row,
+            i,
+            req,
+            panel,
+            reqAlpha,
+            targetWidth + 1.55 * Math.sqrt(req.weight || 0) * carrierScale.spread / Math.sqrt(group.rows.length),
+            target
+          );
+        }
+        if (target === "compact" && fieldMode === "phase") {
+          const tail = pts[Math.max(0, Math.floor(pts.length * 0.72))];
+          drawPoint(tail, rowColor, 1.4 + 2.4 * Math.sqrt(req.weight || 0), 0.18 * reqAlpha, panel);
+        }
+      }
+    }
+  }
+}
+
+function moleculeCenterRaw(site) {
+  const p = site?.p || [0, 0, 0];
+  return [p[0], p[1], p[2]];
+}
+
+function cpAffineToCh2Ball(p) {
+  const r = norm3(p);
+  if (r <= 1e-12) return [0, 0, 0];
+  const tau = Math.atan(r);
+  const rho = Math.tanh(tau);
+  const scale = rho / r;
+  return [p[0] * scale, p[1] * scale, p[2] * scale];
+}
+
+function moleculeReadingCenters(mat = currentRenderMaterial(), target = "compact") {
+  const centers = moleculeKernelCenter(mat);
+  return target === "ch2" ? centers.map(cpAffineToCh2Ball) : centers;
+}
+
+function moleculeCenterLocal(site) {
+  return cp2DisplayPoint(moleculeCenterRaw(site));
+}
+
+function fitInsideBall(p, limit = 0.985) {
+  const r = Math.hypot(p[0], p[1], p[2]);
+  if (r <= limit || r <= 1e-10) return p;
+  const scale = limit / r;
+  return [p[0] * scale, p[1] * scale, p[2] * scale];
+}
+
+function localComplexPair(p) {
+  const z4 = localToZ4(p);
+  return [[z4[0], z4[1]], [z4[2], z4[3]]];
+}
+
+function hermitianInnerLocal(a, b) {
+  const za = localComplexPair(a);
+  const zb = localComplexPair(b);
+  return complexAdd(
+    complexMul(za[0], complexConj(zb[0])),
+    complexMul(za[1], complexConj(zb[1]))
+  );
+}
+
+function compactDualKernelLocal(a, b, epsilon) {
+  const inner = hermitianInnerLocal(a, b);
+  return complexPowNeg3([1 - epsilon * inner[0], -epsilon * inner[1]]);
+}
+
+function moleculeKernelCenter(mat) {
+  return (mat.basis || []).map(site => moleculeCenterRaw(site));
+}
+
+function moleculePayloadValue(mat, site, mode = fieldMode) {
+  const ion = mat.ions[site.ion] || singleParticleIon(mat);
+  const shell = shellPacket(mat, site.ion);
+  const theta = Math.max(0, shell.thetaStrength || shell.shellWeight || 0);
+  const phase = shell.phaseStrength || shell.pairPhaseStrength || ion.oxidation || 0;
+  const internalPhase = shell.pairPhaseStrength || Math.abs(phase);
+  const electron = Math.max(0, shell.electronCount || ion.electronCount || 0);
+  const alpha = Math.max(0, shell.alphaStrength || 0);
+  if (mode === "phase") return phase || internalPhase;
+  if (mode === "phaseElectron") return phase + 0.45 * electron;
+  if (mode === "electron") return electron;
+  if (mode === "alpha") return alpha || 0.14 * theta;
+  if (mode === "both") return theta + internalPhase + 0.40 * alpha;
+  return theta || 1;
+}
+
+function moleculePayloadVector(mat, mode = fieldMode) {
+  const values = (mat.basis || []).map(site => moleculePayloadValue(mat, site, mode));
+  const maxAbs = Math.max(1e-9, ...values.map(v => Math.abs(v)));
+  return values.map(value => [value / maxAbs, 0]);
+}
+
+function moleculeGramPacket(mat = currentRenderMaterial(), target = "compact", mode = fieldMode) {
+  const epsilon = target === "ch2" ? 1 : -1;
+  const centers = moleculeReadingCenters(mat, target).map(p => epsilon === 1 ? fitInsideBall(p, 0.985) : p);
+  const G = centers.map((a, i) => centers.map((b, j) => {
+    const value = compactDualKernelLocal(a, b, epsilon);
+    return i === j ? complexAdd(value, [1e-8, 0]) : value;
+  }));
+  const inv = complexMatrixInverse(G);
+  const payload = moleculePayloadVector(mat, mode);
+  const coeff = inv.map(row => row.reduce((sum, gij, j) => complexAdd(sum, complexMul(gij, payload[j])), [0, 0]));
+  return {centers, coeff, epsilon};
+}
+
+function moleculeGramValue(packet, p) {
+  const z = packet.epsilon === 1 ? fitInsideBall(p, 0.985) : p;
+  return packet.centers.reduce((sum, center, i) => (
+    complexAdd(sum, complexMul(compactDualKernelLocal(z, center, packet.epsilon), packet.coeff[i]))
+  ), [0, 0]);
+}
+
+function cross3(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+}
+
+function sub3(a, b) {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+
+function moleculeFrame(mat = currentRenderMaterial(), target = "compact") {
+  const sites = mat.basis || [];
+  const centers = moleculeReadingCenters(mat, target);
+  const origin = centers.length
+    ? scale3(centers.reduce((sum, p) => add3(sum, p), [0, 0, 0]), 1 / centers.length)
+    : [0, 0, 0];
+  if (centers.length < 3) {
+    return {origin, u: [1, 0, 0], v: [0, 1, 0], n: [0, 0, 1]};
+  }
+  const oxygenIndex = sites.findIndex(site => site.ion === "O");
+  const o = centers[oxygenIndex >= 0 ? oxygenIndex : 0];
+  const partners = centers.filter((_, i) => i !== (oxygenIndex >= 0 ? oxygenIndex : 0));
+  const h1 = partners[0] || centers[1];
+  const h2 = partners[1] || centers[2];
+  const u = unit(sub3(h2, h1));
+  const mid = scale3(add3(h1, h2), 0.5);
+  let v = unit(sub3(o, mid));
+  let n = unit(cross3(u, v));
+  if (norm3(n) < 1e-6) {
+    v = [0, 1, 0];
+    n = [0, 0, 1];
+  }
+  v = unit(cross3(n, u));
+  return {origin, u, v, n};
+}
+
+function moleculeFramePoint(frame, a, b, plane = 0) {
+  const offset = plane === 0 ? [0, 0, 0] : scale3(frame.n, plane);
+  return add3(add3(add3(frame.origin, scale3(frame.u, a)), scale3(frame.v, b)), offset);
+}
+
+function moleculeDisplayPoint(p, target = "compact") {
+  if (target === "ch2") return ch2DisplayPoint(fitInsideBall(p, 0.985));
+  const compact = cp2DisplayPoint(p);
+  if (target === "r3" || target === "spacetime") return spacetimePointFromLocal(compact);
+  return compact;
+}
+
+function moleculeGramDisplayValue(z, maxAbs, mode = fieldMode) {
+  const amp = Math.min(1, complexAbs(z) / Math.max(1e-9, maxAbs));
+  const angle = Math.atan2(z[1], z[0]);
+  if (mode === "phase" || mode === "phaseElectron") return Math.sin(angle) * Math.sqrt(amp);
+  if (mode === "alpha") return Math.cos(angle) * Math.sqrt(amp);
+  if (mode === "both") return Math.max(-1, Math.min(1, 0.58 * amp + 0.42 * Math.sin(angle) * amp));
+  return amp;
+}
+
+function moleculeExtent(mat = currentRenderMaterial(), target = "compact") {
+  const frame = moleculeFrame(mat, target);
+  const centers = moleculeReadingCenters(mat, target);
+  const spread = Math.max(0.42, ...centers.map(p => norm3(sub3(p, frame.origin))));
+  return Math.min(1.18, Math.max(0.72, spread + 0.38 + 0.020 * requirementWindow()));
+}
+
+function moleculeFrameVector(frame, p) {
+  return add3(add3(scale3(frame.u, p[0]), scale3(frame.v, p[1])), scale3(frame.n, p[2]));
+}
+
+function moleculeTraceFromFrame(frame, pts) {
+  return pts.map(p => add3(frame.origin, moleculeFrameVector(frame, p)));
+}
+
+function drawMoleculeGramTraces(traces, packet, panel = "main", alphaScale = 1, target = "compact") {
+  let maxAbs = 0;
+  for (const trace of traces) {
+    trace.samples = trace.pts.map(p => {
+      const z = moleculeGramValue(packet, p);
+      maxAbs = Math.max(maxAbs, complexAbs(z));
+      return {p, z};
+    });
+  }
+  for (const trace of traces) {
+    for (let j = 1; j < trace.samples.length; j++) {
+      const prev = trace.samples[j - 1];
+      const next = trace.samples[j];
+      const value = moleculeGramDisplayValue(complexScale(complexAdd(prev.z, next.z), 0.5), maxAbs, fieldMode);
+      const a = moleculeDisplayPoint(prev.p, target);
+      const b = moleculeDisplayPoint(next.p, target);
+      if (trace.color) drawLine(a, b, trace.color, Math.max(0.42, trace.width || 0.86), (trace.colorAlpha || 0.13) * alphaScale, panel);
+      drawFieldSegmentForMode(
+        a,
+        b,
+        value,
+        panel,
+        (trace.width || 0.72) + 1.34 * Math.abs(value),
+        (trace.alpha || 0.32) * (0.32 + 0.68 * Math.abs(value)) * alphaScale,
+        fieldMode === "both" ? "theta" : fieldMode
       );
     }
   }
-  if (fieldMode === "theta" || fieldMode === "both") {
-    for (let i = 0; i < Math.min(5, radii.length); i++) {
-      drawRing(radii[i] * 0.82, "xy", "#94a3b8", 0.72, 0.08 * alphaScale, panel, [3, 6]);
+}
+
+function drawMoleculeGramSection(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  const packet = moleculeGramPacket(mat, target, fieldMode);
+  const frame = moleculeFrame(mat, target);
+  const extent = Math.min(target === "ch2" ? 0.96 : 1.18, moleculeExtent(mat, target));
+  const lineCount = Math.max(13, Math.min(33, 11 + 2 * electronShellCount()));
+  const steps = Math.max(36, Math.min(112, Math.ceil(42 + 0.40 * requirementWindow())));
+  const planeOffsets = [0, 0.24 * extent, -0.24 * extent];
+  const traces = [];
+  let maxAbs = 0;
+  for (const [planeIndex, offset] of planeOffsets.entries()) {
+    const planeAlpha = planeIndex === 0 ? 1 : 0.48;
+    for (let family = 0; family < 2; family++) {
+      for (let i = 0; i < lineCount; i++) {
+        const fixed = -extent + (2 * extent * i) / Math.max(1, lineCount - 1);
+        const pts = [];
+        for (let j = 0; j <= steps; j++) {
+          const variable = -extent + (2 * extent * j) / steps;
+          const a = family === 0 ? variable : fixed;
+          const b = family === 0 ? fixed : variable;
+          const p = moleculeFramePoint(frame, a, b, offset);
+          const z = moleculeGramValue(packet, p);
+          maxAbs = Math.max(maxAbs, complexAbs(z));
+          pts.push({p, z});
+        }
+        traces.push({pts, planeAlpha, family});
+      }
     }
   }
+  for (const trace of traces) {
+    for (let j = 1; j < trace.pts.length; j++) {
+      const prev = trace.pts[j - 1];
+      const next = trace.pts[j];
+      const value = moleculeGramDisplayValue(complexScale(complexAdd(prev.z, next.z), 0.5), maxAbs, fieldMode);
+      const a = moleculeDisplayPoint(prev.p, target);
+      const b = moleculeDisplayPoint(next.p, target);
+      drawFieldSegmentForMode(
+        a,
+        b,
+        value,
+        panel,
+        0.46 + 1.45 * Math.abs(value),
+        (0.12 + 0.36 * Math.abs(value)) * trace.planeAlpha * alphaScale,
+        fieldMode === "both" ? "theta" : fieldMode
+      );
+    }
+  }
+}
+
+function drawMoleculeElectronStyle(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  const packet = moleculeGramPacket(mat, target, fieldMode);
+  const frame = moleculeFrame(mat, target);
+  const extent = Math.min(target === "ch2" ? 0.96 : 1.18, moleculeExtent(mat, target));
+  const shellCount = Math.max(4, Math.min(18, electronShellCount()));
+  const traces = [];
+  const planes = [
+    {u: frame.u, v: frame.v, offset: 0},
+    {u: frame.u, v: frame.n, offset: Math.PI / 5},
+    {u: frame.v, v: frame.n, offset: Math.PI / 7}
+  ];
+  for (let i = 0; i < shellCount; i++) {
+    const t = shellCount === 1 ? 1 : i / (shellCount - 1);
+    const radius = extent * (0.16 + 0.82 * Math.pow(t, 0.84));
+    const alpha = 0.24 + 0.026 * i;
+    for (const plane of planes) {
+      const pts = singleElectronLoopPoints(radius, plane.u, plane.v, plane.offset + 0.10 * i, 148)
+        .map(p => add3(frame.origin, p));
+      traces.push({pts, alpha, width: 0.76});
+    }
+  }
+  const threadCount = Math.max(8, Math.min(18, 6 + Math.floor(electronShellCount() / 2)));
+  const threadSteps = depthPathSteps(30, 110, 1800);
+  for (let i = 0; i < threadCount; i++) {
+    const angle = 2 * Math.PI * i / threadCount;
+    const dir = add3(scale3(frame.u, Math.cos(angle)), scale3(frame.v, Math.sin(angle)));
+    const pts = [];
+    for (let j = 0; j <= threadSteps; j++) {
+      const t = j / threadSteps;
+      const r = extent * Math.tanh(3.0 * t);
+      const twist = 0.18 * extent * Math.sin(2.8 * Math.PI * t + angle) * (1 - 0.34 * t);
+      pts.push(add3(frame.origin, add3(scale3(dir, r), scale3(frame.n, twist))));
+    }
+    traces.push({pts, alpha: 0.32, width: 0.86});
+  }
+  drawMoleculeGramTraces(traces, packet, panel, alphaScale, target);
+}
+
+function moleculeTriadicCycle(radius, branch, steps = 180) {
+  return singleElectronPhaseCycle(radius, branch.offset, 1, steps).map((p, i) => {
+    const t = 2 * Math.PI * i / Math.max(1, steps);
+    const node = 0.86 + 0.08 * Math.sin(3 * t + branch.offset);
+    const lift = 0.11 * Math.sin(branch.offset) + 0.05 * Math.cos(2 * t + branch.offset);
+    return rotateZPoint([node * p[0], node * p[1], 0.92 * p[2] + lift], 0.28 * branch.offset);
+  });
+}
+
+function drawMoleculeProtonStyle(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  const packet = moleculeGramPacket(mat, target, fieldMode);
+  const frame = moleculeFrame(mat, target);
+  const extent = Math.min(target === "ch2" ? 0.96 : 1.18, moleculeExtent(mat, target));
+  const shellCount = Math.max(3, Math.min(10, Math.ceil(electronShellCount() / 2)));
+  const traces = [];
+  for (let i = 0; i < shellCount; i++) {
+    const t = shellCount === 1 ? 1 : i / (shellCount - 1);
+    const radius = extent * (0.28 + 0.70 * Math.pow(t, 0.80));
+    for (const branch of COLOR_BRANCHES) {
+      const pts = moleculeTraceFromFrame(frame, moleculeTriadicCycle(radius, branch, 172));
+      traces.push({pts, alpha: 0.30 + 0.018 * i, width: 0.92, color: branch.color, colorAlpha: 0.10});
+    }
+    const carrierPts = moleculeTraceFromFrame(frame, singleElectronPhaseCycle(radius * 0.92, 0.24 * i, i % 2 === 0 ? 1 : -1, 172));
+    traces.push({pts: carrierPts, alpha: 0.22 + 0.016 * i, width: 1.06});
+  }
+  for (const branch of COLOR_BRANCHES) {
+    const base = singleElectronDepthThread(branch.offset, branch.name === "green" ? -1 : 1, depthPathSteps(24, 96, 1500))
+      .map(p => [extent * p[0], extent * p[1], extent * p[2]]);
+    traces.push({pts: moleculeTraceFromFrame(frame, base), alpha: 0.30, width: 0.96, color: branch.color, colorAlpha: 0.11});
+  }
+  drawMoleculeGramTraces(traces, packet, panel, alphaScale, target);
+}
+
+function drawMoleculePacketSupport(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "compact") {
+  if (moleculeRenderStyle === "proton") {
+    drawMoleculeProtonStyle(mat, panel, alphaScale, target);
+  } else if (moleculeRenderStyle === "section") {
+    drawMoleculeGramSection(mat, panel, alphaScale, target);
+  } else {
+    drawMoleculeElectronStyle(mat, panel, alphaScale, target);
+  }
+  drawMoleculeCore(panel, 0.76 * alphaScale, mat, target);
 }
 
 function drawCP2BaryonPacket(panel = "main", alphaScale = 1) {
@@ -2436,42 +3495,21 @@ function drawCP2BaryonPacket(panel = "main", alphaScale = 1) {
     drawBaryonCore(panel, 0.72 * alphaScale);
     return;
   }
-  const constituents = baryonConstituents();
-  const radii = baryonCompactRadii();
-  const alpha = Math.max(0.50, Math.min(0.76, 4.6 / Math.max(6, radii.length))) * alphaScale;
-  const carrierColor = baryonCarrierColor();
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i] * 0.92;
-    drawColoredPolyline(
-      baryonCarrierCycle(radius, 184),
-      carrierColor,
-      panel,
-      1.92,
-      Math.min(0.92, alpha + 0.018 * Math.sqrt(i + 1))
-    );
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      drawColoredPolyline(
-        baryonBranchCycle(radius, COLOR_BRANCHES[b], constituents[b], 184),
-        COLOR_BRANCHES[b].color,
-        panel,
-        0.86,
-        0.42 * (alpha + 0.012 * Math.sqrt(i + 1))
-      );
-    }
-  }
-  if (fieldMode === "theta" || fieldMode === "both") {
-    for (let i = 0; i < Math.min(6, radii.length); i++) {
-      drawRing(radii[i] * 0.86, "xy", "#cbd5e1", 0.82, 0.11 * alphaScale, panel, [5, 4]);
-      drawRing(radii[i] * 0.58, "xz", "#f8fafc", 0.70, 0.08 * alphaScale, panel, [3, 6]);
-    }
-  }
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "compact");
   drawBaryonCore(panel, 0.68 * alphaScale);
 }
 
 function drawCP2HydrogenPacket(panel = "main", alphaScale = 1) {
-  withRenderMaterial(materials.proton, () => drawCP2BaryonPacket(panel, 0.70 * alphaScale));
-  drawHydrogenClosureLoops(panel, 0.88 * alphaScale, "compact");
-  drawHydrogenCore(panel, 0.82 * alphaScale);
+  drawCP2AtomPacket(materials.hydrogen, panel, alphaScale);
+}
+
+function drawCP2MoleculePacket(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawMoleculePacketSupport(mat, panel, alphaScale, "compact");
+}
+
+function drawCP2AtomPacket(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawSimultaneousPacketSupport(mat, panel, alphaScale, "compact");
+  drawAtomCore(panel, 0.82 * alphaScale, mat);
 }
 
 function drawSpacetimePolyline(pts, panel = "main", width = 1.0, alpha = 0.74, mode = fieldMode) {
@@ -2542,8 +3580,12 @@ function drawSpacetimeElectronReadout(panel = "main", alphaScale = 1, drawCore =
     drawSpacetimeNullPairReadout(panel, alphaScale);
     return;
   }
-  if (isHydrogenRow()) {
-    drawSpacetimeHydrogenReadout(panel, alphaScale);
+  if (isMoleculeRow()) {
+    drawSpacetimeMoleculeReadout(currentRenderMaterial(), panel, alphaScale);
+    return;
+  }
+  if (isAtomRow()) {
+    drawSpacetimeAtomReadout(currentRenderMaterial(), panel, alphaScale);
     return;
   }
   if (isBaryonRow()) {
@@ -2641,32 +3683,15 @@ function drawSpacetimeNullPairReadout(panel = "main", alphaScale = 1) {
 }
 
 function drawSpacetimeQuarkReadout(panel = "main", alphaScale = 1) {
+  if (quarkRenderStyle === "phase") {
+    drawQuarkPhaseLikePacket(currentRenderMaterial(), panel, alphaScale, "spacetime");
+    return;
+  }
   if (fieldMode === "electron" || fieldMode === "alpha") {
     drawQuarkCore(panel, 0.44 * alphaScale);
     return;
   }
-  if (fieldMode === "theta") {
-    drawSpacetimeQuarkThetaReadout(panel, alphaScale);
-    return;
-  }
-  if (fieldMode === "both") {
-    drawSpacetimeQuarkThetaReadout(panel, 0.58 * alphaScale);
-  }
-  const radii = cp2CompactRadii();
-  const alpha = Math.max(0.18, Math.min(0.42, 3.0 / Math.max(8, radii.length))) * alphaScale;
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i];
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      const branch = COLOR_BRANCHES[b];
-      drawSixFoldColoredSpacetimePolyline(
-        quarkBranchCycle(radius, branch, b % 2 === 0 ? 1 : -1, 180),
-        branch.color,
-        panel,
-        0.94,
-        alpha + 0.009 * Math.sqrt(i + 1)
-      );
-    }
-  }
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "spacetime");
   drawQuarkCore(panel, 0.44 * alphaScale);
 }
 
@@ -2712,36 +3737,7 @@ function drawSpacetimeBaryonReadout(panel = "main", alphaScale = 1) {
     drawBaryonCore(panel, 0.50 * alphaScale);
     return;
   }
-  if (fieldMode === "theta") {
-    drawSpacetimeBaryonThetaReadout(panel, alphaScale);
-    return;
-  }
-  if (fieldMode === "both") {
-    drawSpacetimeBaryonThetaReadout(panel, 0.64 * alphaScale);
-  }
-  const constituents = baryonConstituents();
-  const radii = baryonCompactRadii();
-  const alpha = Math.max(0.48, Math.min(0.74, 4.5 / Math.max(6, radii.length))) * alphaScale;
-  const carrierColor = baryonCarrierColor();
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i] * 0.95;
-    drawSixFoldColoredSpacetimePolyline(
-      baryonCarrierCycle(radius, 184),
-      carrierColor,
-      panel,
-      1.86,
-      Math.min(0.90, alpha + 0.018 * Math.sqrt(i + 1))
-    );
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      drawSixFoldColoredSpacetimePolyline(
-        baryonBranchCycle(radius, COLOR_BRANCHES[b], constituents[b], 184),
-        COLOR_BRANCHES[b].color,
-        panel,
-        0.84,
-        0.40 * (alpha + 0.012 * Math.sqrt(i + 1))
-      );
-    }
-  }
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "spacetime");
   drawBaryonCore(panel, 0.64 * alphaScale);
 }
 
@@ -2783,9 +3779,16 @@ function drawSpacetimeBaryonThetaReadout(panel = "main", alphaScale = 1) {
 }
 
 function drawSpacetimeHydrogenReadout(panel = "main", alphaScale = 1) {
-  withRenderMaterial(materials.proton, () => drawSpacetimeBaryonReadout(panel, 0.70 * alphaScale));
-  drawHydrogenClosureLoops(panel, 0.88 * alphaScale, "spacetime");
-  drawHydrogenCore(panel, 0.70 * alphaScale);
+  drawSpacetimeAtomReadout(materials.hydrogen, panel, alphaScale);
+}
+
+function drawSpacetimeMoleculeReadout(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawMoleculePacketSupport(mat, panel, alphaScale, "spacetime");
+}
+
+function drawSpacetimeAtomReadout(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawSimultaneousPacketSupport(mat, panel, alphaScale, "spacetime");
+  drawAtomCore(panel, 0.70 * alphaScale, mat);
 }
 
 function drawSingleElectronFieldPolyline(pts, panel = "main", width = 1.0, alpha = 0.82, mode = fieldMode) {
@@ -2793,7 +3796,9 @@ function drawSingleElectronFieldPolyline(pts, panel = "main", width = 1.0, alpha
     const a = pts[i - 1];
     const b = pts[i];
     const avg = 0.5 * (singleElectronFieldValueForMode(a, mode) + singleElectronFieldValueForMode(b, mode));
-    drawFieldSegmentForMode(a, b, avg, panel, width + 1.35 * Math.abs(avg), alpha, mode);
+    const aDraw = viewMode === "ch2" ? ch2DisplayPoint(a) : a;
+    const bDraw = viewMode === "ch2" ? ch2DisplayPoint(b) : b;
+    drawFieldSegmentForMode(aDraw, bDraw, avg, panel, width + 1.35 * Math.abs(avg), alpha, mode);
   }
 }
 
@@ -2866,6 +3871,139 @@ function drawElectronPhasePaths(panel = "main", alphaScale = 1, mode = "phase") 
       mode
     );
   }
+}
+
+function quarkPhaseLikeMode(mode = fieldMode) {
+  return mode === "phaseElectron" ? "phase" : mode;
+}
+
+function compactThetaContrastFromPoint(p) {
+  const r2 = p[0] * p[0] + p[1] * p[1] + p[2] * p[2];
+  return 1.5 * Math.log1p(r2);
+}
+
+function quarkPhaseLikeUsesCompactSource(target = "ch2") {
+  return target === "compact" || target === "spacetime" || target === "r3";
+}
+
+function compactDualPhaseDepth(p, target = "ch2") {
+  if (quarkPhaseLikeUsesCompactSource(target)) return Math.atan(norm3(p));
+  return radialDepth(p);
+}
+
+function quarkPhaseLikeValue(p, branch, mat = currentRenderMaterial(), mode = fieldMode, target = "ch2") {
+  const theta = 0.74 * Math.tanh(quarkPhaseLikeUsesCompactSource(target) ? compactThetaContrastFromPoint(p) : thetaContrastFromPoint(p));
+  const R = compactDualPhaseDepth(p, target);
+  const angle = phaseAngleFromSlice(p);
+  const frameTilt = frameTiltFromSlice(p);
+  const signature = quarkSignature(mat);
+  const phase = singleParticleCharge(mat) * Math.cos(angle - 1.35 * R + frameTilt + branch.offset + signature.phase);
+  if (mode === "theta") return theta;
+  if (mode === "phase" || mode === "phaseElectron") return phase;
+  if (mode === "both") return Math.max(-1, Math.min(1, 0.45 * theta + 0.55 * phase));
+  return 0;
+}
+
+function quarkPhaseLikePoint(p, target = "ch2") {
+  if (target === "compact") return cp2DisplayPoint(p);
+  if (target === "r3") return spacetimePointFromLocal(p);
+  return ch2DisplayPoint(p);
+}
+
+function drawQuarkPhaseLikePolyline(pts, branch, mat = currentRenderMaterial(), panel = "main", width = 1.0, alpha = 0.82, mode = fieldMode, target = "ch2") {
+  const drawMode = quarkPhaseLikeMode(mode);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const avg = 0.5 * (quarkPhaseLikeValue(a, branch, mat, mode, target) + quarkPhaseLikeValue(b, branch, mat, mode, target));
+    if (target === "spacetime") {
+      const frames = sixFoldSpacetimeFrames();
+      const faceAlpha = alpha / Math.sqrt(frames.length);
+      const aSpace = spacetimePointFromLocal(a);
+      const bSpace = spacetimePointFromLocal(b);
+      for (const frame of frames) {
+        const aDraw = applySpacetimeFrame(aSpace, frame);
+        const bDraw = applySpacetimeFrame(bSpace, frame);
+        drawLine(aDraw, bDraw, branch.color, width * 0.56, Math.min(0.18, faceAlpha * 0.34), panel);
+        drawFieldSegmentForMode(aDraw, bDraw, avg, panel, width + 1.08 * Math.abs(avg), faceAlpha, drawMode);
+      }
+      continue;
+    }
+    const aDraw = quarkPhaseLikePoint(a, target);
+    const bDraw = quarkPhaseLikePoint(b, target);
+    drawLine(aDraw, bDraw, branch.color, width * 0.72, Math.min(0.22, alpha * 0.34), panel);
+    drawFieldSegmentForMode(aDraw, bDraw, avg, panel, width + 1.28 * Math.abs(avg), alpha, drawMode);
+  }
+}
+
+function drawQuarkPhaseLikePacket(mat = currentRenderMaterial(), panel = "main", alphaScale = 1, target = "ch2") {
+  if (target === "ch2" && showScaffold) drawCompactBoundary(panel, 0.54 * alphaScale);
+  if (fieldMode === "electron" || fieldMode === "alpha") {
+    drawQuarkCore(panel, 0.78 * alphaScale);
+    return;
+  }
+
+  const signature = quarkSignature(mat);
+  const radii = drkCompactRadii(mat, Math.max(4, Math.min(18, electronShellCount())));
+  const shellAlpha = Math.max(0.13, Math.min(0.30, 2.2 / Math.max(8, radii.length))) * alphaScale;
+  for (let i = 0; i < radii.length; i++) {
+    const radius = radii[i];
+    const handedness = i % 2 === 0 ? signature.chargeSign : -signature.chargeSign;
+    for (const branch of COLOR_BRANCHES) {
+      drawQuarkPhaseLikePolyline(
+        singleElectronPhaseCycle(radius, branch.offset + signature.phase + 0.17 * i, handedness, 176),
+        branch,
+        mat,
+        panel,
+        0.90,
+        shellAlpha + 0.010 * Math.sqrt(i + 1),
+        fieldMode,
+        target
+      );
+    }
+  }
+
+  if (quarkPhaseLikeUsesCompactSource(target)) {
+    const planes = electronLoopPlanes();
+    const shellRadius = drkRowScale(mat).shellRadius;
+    for (let i = 0; i < 3; i++) {
+      const radius = shellRadius * (0.46 + 0.16 * i);
+      const plane = planes[(i + 1) % planes.length];
+      for (const branch of COLOR_BRANCHES) {
+        drawQuarkPhaseLikePolyline(
+          singleElectronLoopPoints(radius, plane.u, plane.v, branch.offset + signature.phase + 0.41 * i, 176),
+          branch,
+          mat,
+          panel,
+          0.86,
+          (0.20 + 0.035 * i) * alphaScale,
+          fieldMode,
+          target
+        );
+      }
+    }
+  } else {
+    const threadSteps = depthPathSteps(32, 120, 3200);
+    for (const branch of COLOR_BRANCHES) {
+      for (let i = 0; i < 3; i++) {
+        drawQuarkPhaseLikePolyline(
+          singleElectronDepthThread(branch.offset + signature.phase + 2 * Math.PI * i / 3, i % 2 === 0 ? signature.chargeSign : -signature.chargeSign, threadSteps),
+          branch,
+          mat,
+          panel,
+          0.96,
+          0.34 * alphaScale,
+          fieldMode,
+          target
+        );
+      }
+    }
+  }
+  drawQuarkCore(panel, 0.78 * alphaScale);
+}
+
+function drawQuarkPhaseLikeRequirementField(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawQuarkPhaseLikePacket(mat, panel, alphaScale, "ch2");
 }
 
 function drawElectronDensityPaths(panel = "main", alphaScale = 1, mode = "electron") {
@@ -3014,9 +4152,17 @@ function drawBaryonInvariantNet(panel = "main", alphaScale = 1) {
 }
 
 function drawHydrogenInvariantNet(panel = "main", alphaScale = 1) {
-  withRenderMaterial(materials.proton, () => drawBaryonInvariantNet(panel, 0.68 * alphaScale));
-  drawHydrogenClosureLoops(panel, 0.86 * alphaScale, "invariant");
-  drawHydrogenCore(panel, 0.58 * alphaScale);
+  drawAtomInvariantNet(materials.hydrogen, panel, alphaScale);
+}
+
+function drawAtomInvariantNet(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawSimultaneousPacketSupport(mat, panel, 0.92 * alphaScale, "compact");
+  drawAtomClosureLoops(mat, panel, 0.72 * alphaScale, "invariant");
+  drawAtomCore(panel, 0.58 * alphaScale, mat);
+}
+
+function drawMoleculeInvariantNet(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawMoleculePacketSupport(mat, panel, 0.92 * alphaScale, "compact");
 }
 
 function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
@@ -3028,8 +4174,12 @@ function drawSingleElectronInvariantNet(panel = "main", alphaScale = 1) {
     drawNullPairInvariantNet(panel, alphaScale);
     return;
   }
-  if (isHydrogenRow()) {
-    drawHydrogenInvariantNet(panel, alphaScale);
+  if (isMoleculeRow()) {
+    drawMoleculeInvariantNet(currentRenderMaterial(), panel, alphaScale);
+    return;
+  }
+  if (isAtomRow()) {
+    drawAtomInvariantNet(currentRenderMaterial(), panel, alphaScale);
     return;
   }
   if (isBaryonRow()) {
@@ -3076,9 +4226,11 @@ function drawFieldSegmentForMode(a, b, value, panel, width = 1.2, alpha = 0.82, 
   const p = project(a, panel);
   const q = project(b, panel);
   const contrast = renderContrast();
+  const lineScale = renderLineWidth();
+  const opacityScale = renderOpacity();
   ctx.save();
-  ctx.strokeStyle = fieldColor(value, Math.min(1, alpha * contrast), mode);
-  ctx.lineWidth = width * (0.82 + 0.18 * contrast);
+  ctx.strokeStyle = fieldColor(value, Math.min(1, alpha * contrast * opacityScale), mode);
+  ctx.lineWidth = width * lineScale * (0.82 + 0.18 * contrast);
   ctx.beginPath();
   ctx.moveTo(p[0], p[1]);
   ctx.lineTo(q[0], q[1]);
@@ -3096,17 +4248,20 @@ function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
   for (let ray = 0; ray < rayCount; ray++) {
     const angle = 2 * Math.PI * ray / rayCount;
     let prev = null;
+    let prevDraw = null;
     let prevValue = 0;
     for (let i = 0; i <= radialSteps; i++) {
       const depth = maxDepth * i / radialSteps;
       const rho = Math.tanh(depth);
       const point = planePoint(plane, rho * Math.cos(angle), rho * Math.sin(angle));
+      const drawPoint = ch2DisplayPoint(point);
       const val = fieldValue(requirements, point);
       if (prev) {
         const avg = 0.5 * (prevValue + val);
-        drawFieldSegment(prev, point, avg, panel, 0.7 + 2.0 * Math.abs(avg), 0.12 + 0.30 * alphaScale);
+        drawFieldSegment(prevDraw, drawPoint, avg, panel, 0.7 + 2.0 * Math.abs(avg), 0.12 + 0.30 * alphaScale);
       }
       prev = point;
+      prevDraw = drawPoint;
       prevValue = val;
     }
   }
@@ -3114,17 +4269,20 @@ function drawFieldPlane(requirements, plane, panel = "main", alphaScale = 1) {
   for (let shell = 1; shell <= shellCount; shell++) {
     const rho = Math.tanh(maxDepth) * shell / shellCount;
     let prev = null;
+    let prevDraw = null;
     let prevValue = 0;
     for (let j = 0; j <= angularSteps; j++) {
       const angle = 2 * Math.PI * j / angularSteps;
       const point = planePoint(plane, rho * Math.cos(angle), rho * Math.sin(angle));
+      const drawPoint = ch2DisplayPoint(point);
       const val = fieldValue(requirements, point);
       if (prev) {
         const avg = 0.5 * (prevValue + val);
         const shellWidth = shell % 3 === 0 ? 1.35 : 0.82;
-        drawFieldSegment(prev, point, avg, panel, shellWidth + 2.2 * Math.abs(avg), 0.18 + 0.46 * alphaScale);
+        drawFieldSegment(prevDraw, drawPoint, avg, panel, shellWidth + 2.2 * Math.abs(avg), 0.18 + 0.46 * alphaScale);
       }
       prev = point;
+      prevDraw = drawPoint;
       prevValue = val;
     }
   }
@@ -3146,22 +4304,27 @@ function requirementFrame(req) {
   return {w, u, v};
 }
 
-function simultaneousRequirementThread(req, rowIndex, rowCount, steps = depthPathSteps(34, 120, 2800), carrierScale = {depth: 1, spread: 1}) {
+function simultaneousRequirementThread(req, rowIndex, rowCount, steps = depthPathSteps(34, 120, 2800), carrierScale = {depth: 1, spread: 1}, row = null) {
   const {w, u, v} = requirementFrame(req);
   const maxDepth = Math.max(requirementWindow(), 5.2) * carrierScale.depth;
-  const rowAngle = 2 * Math.PI * rowIndex / Math.max(1, rowCount);
+  const rowAngle = Number.isFinite(row?.carrierAngle) ? row.carrierAngle : 2 * Math.PI * rowIndex / Math.max(1, rowCount);
+  const handedness = Number.isFinite(row?.carrierHandedness) ? row.carrierHandedness : 1;
+  const carrierPhase = Number.isFinite(row?.carrierPhase) ? row.carrierPhase : req.phase;
+  const spreadWeight = Number.isFinite(row?.spreadWeight) ? row.spreadWeight : 1;
+  const normalLift = Number.isFinite(row?.carrierLift) ? row.carrierLift : 0;
   const pts = [];
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const depth = Math.max(0.025, maxDepth * t);
     const rho = Math.tanh(depth);
-    const twist = rowAngle + 2.0 * depth + 0.35 * Math.sin(3 * t + req.phase);
+    const twist = rowAngle + handedness * (2.0 * depth + 0.35 * Math.sin(3 * t + carrierPhase));
     const boundaryFade = Math.max(0, 1 - Math.pow(t, 3));
-    const sep = carrierScale.spread * (0.010 + 0.038 * Math.sin(Math.PI * t)) * Math.min(1, Math.sqrt(req.weight || 0.3)) * boundaryFade;
+    const sep = spreadWeight * carrierScale.spread * (0.010 + 0.038 * Math.sin(Math.PI * t)) * Math.min(1, Math.sqrt(req.weight || 0.3)) * boundaryFade;
+    const lift = normalLift * 0.11 * Math.sin(Math.PI * t) * boundaryFade;
     const point = [
-      rho * w[0] + sep * (Math.cos(twist) * u[0] + Math.sin(twist) * v[0]),
-      rho * w[1] + sep * (Math.cos(twist) * u[1] + Math.sin(twist) * v[1]),
-      rho * w[2] + sep * (Math.cos(twist) * u[2] + Math.sin(twist) * v[2])
+      rho * w[0] + sep * (Math.cos(twist) * u[0] + Math.sin(twist) * v[0]) + lift * v[0],
+      rho * w[1] + sep * (Math.cos(twist) * u[1] + Math.sin(twist) * v[1]) + lift * v[1],
+      rho * w[2] + sep * (Math.cos(twist) * u[2] + Math.sin(twist) * v[2]) + lift * v[2]
     ];
     const pointNorm = Math.hypot(point[0], point[1], point[2]);
     if (pointNorm > 0.999) {
@@ -3182,7 +4345,18 @@ function rowRequirementValue(row) {
 
 function simultaneousCarrierDisplayScale(mat = currentRenderMaterial()) {
   const rows = simultaneousRowsForMaterial(mat);
-  if (rows.length === 0) return {depth: 1, spread: 1};
+  if (rows.length === 0) {
+    if (isQuarkRow(mat)) {
+      const shell = shellPacket(mat, "E");
+      const rank = drkCarrierRank(mat);
+      const carrierNorm = Math.max(Math.abs(shell.phaseStrength || 0), Math.sqrt(Math.max(0, shell.colorStrength || 0)));
+      return {
+        depth: 1 + 0.10 * Math.max(0, rank - 1) + 0.06 * carrierNorm,
+        spread: Math.sqrt(rank) * (0.56 + 0.10 * carrierNorm)
+      };
+    }
+    return {depth: 1, spread: 1};
+  }
   const charges = rows.map(row => {
     const shell = shellPacket(row.mat, "E");
     return shell.phaseStrength || shell.pairPhaseStrength || shell.oxidation || 0;
@@ -3195,32 +4369,60 @@ function simultaneousCarrierDisplayScale(mat = currentRenderMaterial()) {
   };
 }
 
+function supportGroupsForRequirement(req, mat = currentRenderMaterial()) {
+  if (req.simultaneous?.groups?.length) return req.simultaneous.groups;
+  if (!isQuarkRow(mat)) return [];
+  const shell = shellPacket(mat, "E");
+  const signature = quarkSignature(mat);
+  const phase = shell.phaseStrength || shell.pairPhaseStrength || shell.oxidation || 0;
+  const theta = shell.thetaStrength || 0;
+  return [{
+    closed: true,
+    gate: req.coupling || req.intensity || 1,
+    rows: COLOR_BRANCHES.map(branch => ({
+      label: branch.name,
+      color: branch.color,
+      carrierKind: "quark-color",
+      carrierAngle: branch.offset + signature.phase,
+      carrierPhase: branch.offset + signature.phase,
+      carrierHandedness: signature.chargeSign,
+      carrierLift: signature.chargeTilt + 0.10 * Math.sin(branch.offset + signature.phase),
+      spreadWeight: 0.92 + 0.06 * signature.generation + 0.04 * Math.abs(signature.charge),
+      phase,
+      theta,
+      intensity: req.intensity / COLOR_BRANCHES.length
+    }))
+  }];
+}
+
 function drawSimultaneousRequirementLines(mat, n, maxH, panel = "main", alphaScale = 1) {
   const carrierScale = simultaneousCarrierDisplayScale(mat);
   const requirements = closureRequirements(mat, 1, maxH)
-    .filter(req => req.simultaneous?.groups?.some(group => group.closed))
+    .filter(req => supportGroupsForRequirement(req, mat).some(group => group.closed))
     .slice(0, Math.max(18, Math.min(72, electronShellCount() * 7)));
   if (showScaffold) drawCompactBoundary(panel, 0.54 * alphaScale);
   if (fieldMode === "electron" || fieldMode === "alpha") {
-    if (isHydrogenRow(mat)) drawHydrogenCore(panel, 0.52 * alphaScale);
+    if (isAtomRow(mat)) drawAtomCore(panel, 0.52 * alphaScale, mat);
     else drawBaryonCore(panel, 0.52 * alphaScale);
     return;
   }
   for (let r = 0; r < requirements.length; r++) {
     const req = requirements[r];
     const reqAlpha = (0.10 + 0.44 * Math.sqrt(req.weight || 0)) * alphaScale;
-    for (const group of req.simultaneous.groups) {
+    for (const group of supportGroupsForRequirement(req, mat)) {
       if (!group.closed) continue;
       const rows = group.rows;
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        const pts = simultaneousRequirementThread(req, i, rows.length, depthPathSteps(34, 120, 2800), carrierScale);
+        const pts = simultaneousRequirementThread(req, i, rows.length, depthPathSteps(34, 120, 2800), carrierScale, row);
         const drawMode = fieldMode === "phaseElectron" ? (row.label === "e-" ? "electron" : "phase") : fieldMode;
         const value = rowRequirementValue(row);
         for (let j = 1; j < pts.length; j++) {
+          const aDraw = ch2DisplayPoint(pts[j - 1]);
+          const bDraw = ch2DisplayPoint(pts[j]);
           drawFieldSegmentForMode(
-            pts[j - 1],
-            pts[j],
+            aDraw,
+            bDraw,
             value,
             panel,
             0.78 + 1.85 * Math.sqrt(req.weight || 0),
@@ -3231,7 +4433,7 @@ function drawSimultaneousRequirementLines(mat, n, maxH, panel = "main", alphaSca
       }
     }
   }
-  if (isHydrogenRow(mat)) drawHydrogenCore(panel, 0.48 * alphaScale);
+  if (isAtomRow(mat)) drawAtomCore(panel, 0.48 * alphaScale, mat);
   else drawBaryonCore(panel, 0.48 * alphaScale);
 }
 
@@ -3246,11 +4448,24 @@ function drawFiniteClosureField(mat, n, maxH, panel = "main", alphaScale = 1) {
 }
 
 function drawRequirementField(mat, n, maxH, panel = "main", alphaScale = 1) {
-  if (isSingleElectron(mat) && !rawClosureRender && !isBaryonRow(mat) && !isHydrogenRow(mat)) {
+  if (isMoleculeRow(mat) && !rawClosureRender) {
+    drawMoleculePacketSupport(mat, panel, alphaScale, "ch2");
+    return;
+  }
+  if (isQuarkRow(mat) && !rawClosureRender) {
+    if (quarkRenderStyle === "phase") {
+      drawQuarkPhaseLikeRequirementField(mat, panel, alphaScale);
+    } else {
+      drawSimultaneousRequirementLines(mat, n, maxH, panel, alphaScale);
+      drawQuarkCore(panel, alphaScale);
+    }
+    return;
+  }
+  if (isSingleElectron(mat) && !rawClosureRender && !isBaryonRow(mat) && !isAtomRow(mat)) {
     drawSingleElectronRequirementField(panel, alphaScale);
     return;
   }
-  if ((isBaryonRow(mat) || isHydrogenRow(mat)) && !rawClosureRender) {
+  if ((isBaryonRow(mat) || isAtomRow(mat)) && !rawClosureRender) {
     drawSimultaneousRequirementLines(mat, n, maxH, panel, alphaScale);
     return;
   }
@@ -3324,8 +4539,12 @@ function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1, dra
       drawR3NullPairReadout(panel, alphaScale);
       return;
     }
-    if (isHydrogenRow(mat)) {
-      drawR3HydrogenReadout(panel, alphaScale);
+    if (isMoleculeRow(mat)) {
+      drawR3MoleculeReadout(mat, panel, alphaScale);
+      return;
+    }
+    if (isAtomRow(mat)) {
+      drawR3AtomReadout(mat, panel, alphaScale);
       return;
     }
     if (isBaryonRow(mat)) {
@@ -3389,25 +4608,15 @@ function drawR3ElectronDensity(mat, n, maxH, panel = "main", alphaScale = 1, dra
 }
 
 function drawR3QuarkReadout(panel = "main", alphaScale = 1) {
+  if (quarkRenderStyle === "phase") {
+    drawQuarkPhaseLikePacket(currentRenderMaterial(), panel, alphaScale, "r3");
+    return;
+  }
   if (fieldMode === "electron" || fieldMode === "alpha") {
     drawQuarkCore(panel, 0.50 * alphaScale);
     return;
   }
-  const radii = cp2CompactRadii();
-  const alpha = Math.max(0.18, Math.min(0.38, 2.55 / Math.max(8, radii.length))) * alphaScale;
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i] * 0.96;
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      const branch = COLOR_BRANCHES[b];
-      drawColoredPolyline(
-        quarkBranchCycle(radius, branch, b % 2 === 0 ? 1 : -1, 164),
-        branch.color,
-        panel,
-        0.94,
-        alpha + 0.008 * Math.sqrt(i + 1)
-      );
-    }
-  }
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "r3");
   drawQuarkCore(panel, 0.54 * alphaScale);
 }
 
@@ -3416,36 +4625,21 @@ function drawR3BaryonReadout(panel = "main", alphaScale = 1) {
     drawBaryonCore(panel, 0.54 * alphaScale);
     return;
   }
-  const constituents = baryonConstituents();
-  const radii = baryonCompactRadii();
-  const alpha = Math.max(0.20, Math.min(0.42, 2.85 / Math.max(8, radii.length))) * alphaScale;
-  const carrierColor = baryonCarrierColor();
-  for (let i = 0; i < radii.length; i++) {
-    const radius = radii[i] * 0.94;
-    drawColoredPolyline(
-      baryonCarrierCycle(radius, 168),
-      carrierColor,
-      panel,
-      1.30,
-      alpha + 0.012 * Math.sqrt(i + 1)
-    );
-    for (let b = 0; b < COLOR_BRANCHES.length; b++) {
-      drawColoredPolyline(
-        baryonBranchCycle(radius, COLOR_BRANCHES[b], constituents[b], 168),
-        COLOR_BRANCHES[b].color,
-        panel,
-        0.70,
-        0.26 * (alpha + 0.009 * Math.sqrt(i + 1))
-      );
-    }
-  }
+  drawSimultaneousPacketSupport(currentRenderMaterial(), panel, alphaScale, "r3");
   drawBaryonCore(panel, 0.58 * alphaScale);
 }
 
 function drawR3HydrogenReadout(panel = "main", alphaScale = 1) {
-  withRenderMaterial(materials.proton, () => drawR3BaryonReadout(panel, 0.68 * alphaScale));
-  drawHydrogenClosureLoops(panel, 0.88 * alphaScale, "r3");
-  drawHydrogenCore(panel, 0.58 * alphaScale);
+  drawR3AtomReadout(materials.hydrogen, panel, alphaScale);
+}
+
+function drawR3MoleculeReadout(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawMoleculePacketSupport(mat, panel, alphaScale, "r3");
+}
+
+function drawR3AtomReadout(mat = currentRenderMaterial(), panel = "main", alphaScale = 1) {
+  drawSimultaneousPacketSupport(mat, panel, alphaScale, "r3");
+  drawAtomCore(panel, 0.58 * alphaScale, mat);
 }
 
 function drawR3NullPairReadout(panel = "main", alphaScale = 1) {
@@ -3539,15 +4733,45 @@ function drawCompactBoundary(panel = "main", alphaScale = 1) {
       const t = 2 * Math.PI * i / steps;
       const c = Math.cos(t);
       const s = Math.sin(t);
-      const p = plane === "xy" ? [c, s, 0] : plane === "xz" ? [c, 0, s] : [0, c, s];
+      const p = plane === "xy"
+        ? [CH2_IDEAL_DISPLAY_RADIUS * c, CH2_IDEAL_DISPLAY_RADIUS * s, 0]
+        : plane === "xz"
+        ? [CH2_IDEAL_DISPLAY_RADIUS * c, 0, CH2_IDEAL_DISPLAY_RADIUS * s]
+        : [0, CH2_IDEAL_DISPLAY_RADIUS * c, CH2_IDEAL_DISPLAY_RADIUS * s];
       if (prev) drawLine(prev, p, "#fecaca", 1, 0.28 * alphaScale, panel);
       prev = p;
     }
   }
 }
 
+function drawCP2CompactScaffold(panel = "main", alphaScale = 1) {
+  const steps = 84;
+  const rings = [
+    {radius: 0.70, color: "#c4b5fd", alpha: 0.28, dash: []},
+    {radius: 0.48, color: "#bae6fd", alpha: 0.20, dash: [5, 5]},
+    {radius: 0.28, color: "#ddd6fe", alpha: 0.16, dash: [2, 7]}
+  ];
+  for (const ring of rings) {
+    for (const plane of ["xy", "xz", "yz"]) {
+      let prev = null;
+      for (let i = 0; i <= steps; i++) {
+        const t = 2 * Math.PI * i / steps;
+        const c = Math.cos(t);
+        const s = Math.sin(t);
+        const p = plane === "xy"
+          ? [ring.radius * c, ring.radius * s, 0]
+          : plane === "xz"
+          ? [ring.radius * c, 0, ring.radius * s]
+          : [0, ring.radius * c, ring.radius * s];
+        if (prev) drawLine(prev, p, ring.color, 1, ring.alpha * alphaScale, panel, ring.dash);
+        prev = p;
+      }
+    }
+  }
+}
+
 function drawCP2(mat, n, panel = "main", alphaScale = 1) {
-  drawCompactBoundary(panel, alphaScale);
+  drawCP2CompactScaffold(panel, alphaScale);
   if (isSingleElectron(mat)) {
     drawCP2ElectronKernelPacket(panel, alphaScale);
     drawSingleElectronCore(panel, alphaScale);
@@ -3571,9 +4795,23 @@ function drawCP2(mat, n, panel = "main", alphaScale = 1) {
 function singleParticleHeader(mat) {
   const ion = singleParticleIon(mat);
   const name = singleParticleName(mat);
-  if (isHydrogenRow(mat)) return "Hydrogen atom packet: proton compact-dual baryon row plus one bound electron row";
+  if (isAtomRow(mat)) return `${name[0].toUpperCase()}${name.slice(1)} packet: ${atomCarrierLabel(mat)} as simultaneous compact-dual rows`;
   if (isBaryonRow(mat)) return `${name[0].toUpperCase()}${name.slice(1)} baryon packet: ${baryonFlavorLabel(mat)} compact-dual closure to CH2 internal A + theta requirements`;
   return `Single ${name} row: CP2 compact mode to CH2 theta + A requirements`;
+}
+
+function atomCarrierLabel(mat = currentRenderMaterial()) {
+  const counts = atomParticleCounts(mat);
+  const parts = [];
+  if (counts.proton) parts.push(`${counts.proton}p+`);
+  if (counts.neutron) parts.push(`${counts.neutron}n0`);
+  if (counts.electron) parts.push(`${counts.electron}e-`);
+  if (counts.positron) parts.push(`${counts.positron}e+`);
+  return parts.join(" + ") || "atom packet";
+}
+
+function atomExpandedLabel(mat = currentRenderMaterial()) {
+  return simultaneousRowsForMaterial(mat).map(row => row.label).join("");
 }
 
 function chargeLabel(mat = currentRenderMaterial()) {
@@ -3589,7 +4827,7 @@ function chargeLabel(mat = currentRenderMaterial()) {
 
 function singleParticleSubheader(mat) {
   const ion = singleParticleIon(mat);
-  const carrier = isHydrogenRow(mat) ? "p+ baryon row + e- row" : isBaryonRow(mat) ? `${baryonFlavorLabel(mat)} baryon carrier` : isQuarkRow(mat) ? "rank-three color carrier" : "carrier singlet";
+  const carrier = isAtomRow(mat) ? atomCarrierLabel(mat) : isBaryonRow(mat) ? `${baryonFlavorLabel(mat)} baryon carrier` : isQuarkRow(mat) ? "rank-three color carrier" : "carrier singlet";
   return `${carrier}; Q=${chargeLabel(mat)}; spin=${ion.spin}; drag to rotate`;
 }
 
@@ -3607,11 +4845,11 @@ function drawPanelView(mat, panel = "main", alphaScale = 1) {
   } else if (viewMode === "cp2") {
     if (!cinematic) drawAxes(panel, "C");
     drawCP2(mat, n, panel, alphaScale);
-    if (!cinematic) drawText(single ? `CP2 compact point: ${mat.formula} row` : "CP2 compact packet: CH2-derived shell packet assigned to each point", panelCenterX(panel), canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? `CP2 compact reading: K=(1+<z,z>)^-3` : "CP2 compact packet: finite shell assignment", panelCenterX(panel), canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "ch2") {
     if (!cinematic) drawAxes(panel, "G");
     drawRequirementField(mat, n, maxH, panel, alphaScale);
-    if (!cinematic) drawText(single ? `CH2 ${mat.formula} invariant mode net: ${fieldLabel()}` : `CH2 closure field: ${fieldLabel()}`, panelCenterX(panel), canvas.height - 92, "#64748b", 13, "center", "650");
+    if (!cinematic) drawText(single ? `CH2 noncompact reading: K=(1-<z,z>)^-3, ${fieldLabel()}` : `CH2 closure field: ${fieldLabel()}`, panelCenterX(panel), canvas.height - 92, "#64748b", 13, "center", "650");
   } else if (viewMode === "r3electron") {
     if (!cinematic) drawAxes(panel);
     drawR3ElectronDensity(mat, n, maxH, panel, alphaScale);
@@ -3737,7 +4975,7 @@ function renderPanels() {
   const n = cells();
   const temp = temperature();
   if (isSingleElectron(mat)) {
-    const eShell = shellPacket(mat, "E");
+    const eShell = shellPacket(mat, packetAnchorIonKey(mat));
     const ion = singleParticleIon(mat);
     const q = chargeLabel(mat);
     const particleName = singleParticleName(mat);
@@ -3745,7 +4983,8 @@ function renderPanels() {
     const thetaRow = isThetaRow(mat);
     const quarkRow = isQuarkRow(mat);
     const baryonRow = isBaryonRow(mat);
-    const hydrogenRow = isHydrogenRow(mat);
+    const atomRow = isAtomRow(mat);
+    const moleculeRow = isMoleculeRow(mat);
     const baryonFlavor = baryonRow ? baryonFlavorLabel(mat) : "";
     const baryonNetCharge = baryonRow ? baryonConstituents(mat).reduce((sum, item) => sum + item.charge, 0) : 0;
     const baryonChargeText = Math.abs(baryonNetCharge) < 1e-8 ? "net zero" : `net Q=${q}`;
@@ -3753,10 +4992,10 @@ function renderPanels() {
     const showClosureStats = viewMode === "ch2" || viewMode === "r3electron" || viewMode === "spacetime" || viewMode === "overlay";
     const peaks = showClosureStats ? closureRequirements(mat, 1, hmax()).slice(0, 8) : [];
     packetCards.innerHTML = [
-      card(hydrogenRow ? "Composite compact-dual atom" : "Single compact-dual row", [
+      card(moleculeRow ? "Composite compact-dual molecule" : atomRow ? "Composite compact-dual atom" : "Single compact-dual row", [
         metric("Window", compareMode ? activeWindow : "single").trim(),
         metric("Mode", `${particleName} ${mat.formula}`).trim(),
-        metric("Carrier", hydrogenRow ? "p+ baryon row + e- row" : baryonRow ? `${baryonFlavor} baryon carrier` : quarkRow ? "rank-three color carrier" : thetaRow ? "neutral scalar depth carrier" : nullPair ? "neutral paired carrier" : "SU(3) singlet").trim(),
+        metric("Carrier", atomRow ? atomCarrierLabel(mat) : baryonRow ? `${baryonFlavor} baryon carrier` : quarkRow ? "rank-three color carrier" : thetaRow ? "neutral scalar depth carrier" : nullPair ? "neutral paired carrier" : "SU(3) singlet").trim(),
         metric("Charge", `Q=${q} stabilizer winding`).trim(),
         metric("Spin", `j=${ion.spin}`).trim()
       ].join("")),
@@ -3766,8 +5005,10 @@ function renderPanels() {
         ? "One CP2 finite point carries a neutral paired row. It induces paired CH2 A requirements with only a faint theta support, then reads out as transverse circulation rather than localized charged density."
         : baryonRow
         ? `One CP2 finite point carries a closed ${baryonFlavor} baryon packet. The three quark rows enter as simultaneous compact-dual constraints; the rank-three lock resolves their shared CH2 A and theta support into one carrier.`
-        : hydrogenRow
-        ? "One CP2 finite point carries the proton rank-three carrier and one bound electron row as simultaneous constraints. Their A windings cancel in the neutral packet while theta support remains coupled."
+        : moleculeRow
+        ? `Three CP2 finite centers carry the ${mat.formula} molecule seed. Each center expands into its own atom rows, and all rows enter one simultaneous CH2 closure packet; the displayed geometry is a seed, not a solved relaxation.`
+        : atomRow
+        ? `One CP2 finite point carries ${atomCarrierLabel(mat)} as simultaneous constraints. External A cancels in the neutral atom packet while internal A support remains resolved across ${atomExpandedLabel(mat)}.`
         : quarkRow
         ? `One CP2 finite point carries a ${particleName} color row. It induces CH2 fractional A requirements with rank-three color support, then reads out as a confined triadic packet rather than a localized lepton density.`
         : `One CP2 finite point carries the ${particleName} row. That row induces CH2 closure requirements: a noncompact depth channel theta and a phase/winding channel A. The display panels read back from those requirements.`)
@@ -3775,8 +5016,8 @@ function renderPanels() {
 
     propertyCards.innerHTML = [
       card("CP2 assignment", [
-        metric("Compact point", "z=(0,0)").trim(),
-        metric("Finite row", hydrogenRow ? "p+ carrier plus e- compact row" : baryonRow ? `closed ${baryonFlavor} rank-three carrier` : quarkRow ? "rank-three color support, fractional stabilizer charge" : "carrier singlet, stabilizer charge").trim(),
+        metric("Compact point", moleculeRow ? `${mat.basis.length} finite centers` : "z=(0,0)").trim(),
+        metric("Finite row", atomRow ? atomCarrierLabel(mat) : baryonRow ? `closed ${baryonFlavor} rank-three carrier` : quarkRow ? "rank-three color support, fractional stabilizer charge" : "carrier singlet, stabilizer charge").trim(),
         ...(quarkRow ? [metric("Generation", String(ion.generation || 1)).trim()] : []),
         metric("Displayed shell", eShell.frontier.label).trim()
       ].join("")),
@@ -3787,20 +5028,20 @@ function renderPanels() {
         metric("core / shell", `${rowScale.coreRadius.toFixed(3)} / ${rowScale.shellRadius.toFixed(3)}`).trim()
       ].join("")),
       card("CH2 fields", [
-        metric("theta", hydrogenRow ? "bound atom depth support" : baryonRow ? "strong baryon depth support" : quarkRow ? "color-confined depth support" : thetaRow ? "primary scalar/depth support" : nullPair ? "faint null support" : "noncompact depth / mass requirement").trim(),
-        metric("A", thetaRow ? "none" : nullPair ? "paired counter-running phase support" : hydrogenRow ? "external neutral over simultaneous p+ and e- row requirements" : baryonRow ? `${baryonChargeText}, simultaneous ${baryonFlavor} quark-row requirements` : quarkRow ? `fractional Q=${q} winding with three color branches` : `phase winding, sign set by Q=${q}`).trim(),
-        metric("density", thetaRow ? "scalar support only" : nullPair ? "not localized" : hydrogenRow ? "electron-row readout constrained by p+ carrier" : baryonRow ? "rank-three carrier readout" : quarkRow ? "not a lepton density" : "inverse packet density readout").trim(),
+        metric("theta", atomRow ? "bound atom depth support" : baryonRow ? "strong baryon depth support" : quarkRow ? "color-confined depth support" : thetaRow ? "primary scalar/depth support" : nullPair ? "faint null support" : "noncompact depth / mass requirement").trim(),
+        metric("A", thetaRow ? "none" : nullPair ? "paired counter-running phase support" : atomRow ? `external neutral over simultaneous ${atomCarrierLabel(mat)} requirements` : baryonRow ? `${baryonChargeText}, simultaneous ${baryonFlavor} quark-row requirements` : quarkRow ? `fractional Q=${q} winding with three color branches` : `phase winding, sign set by Q=${q}`).trim(),
+        metric("density", thetaRow ? "scalar support only" : nullPair ? "not localized" : moleculeRow ? "joint molecule-row readout constrained by all centers" : atomRow ? "electron-row readout constrained by atom carrier" : baryonRow ? "rank-three carrier readout" : quarkRow ? "not a lepton density" : "inverse packet density readout").trim(),
         metric("Rendered readout", fieldLabel()).trim(),
-        metric("CH2 render", hydrogenRow ? "finite uud+e- simultaneous requirements" : baryonRow ? `finite ${baryonFlavor} simultaneous requirements` : rawClosureRender ? "raw finite requirements" : "row/net packet").trim(),
+        metric("CH2 render", moleculeRow ? `finite ${simultaneousRowsForMaterial(mat).length} row simultaneous molecule requirements` : atomRow ? `finite ${atomExpandedLabel(mat)} simultaneous requirements` : baryonRow ? `finite ${baryonFlavor} simultaneous requirements` : rawClosureRender ? "raw finite requirements" : "row/net packet").trim(),
         metric("Slice", sliceDef().label).trim(),
-        metric("Projection", "Bergman ball, rho=tanh(R)").trim()
+        metric("Projection", "CH2 uses z/sqrt(1-|z|^2); CP2 uses z/sqrt(1+|z|^2)").trim()
       ].join("")),
       card("3+1 readout", [
         metric("Time scalar", "K+=(1+<z,z>)^-3").trim(),
-        metric("Spatial vector", hydrogenRow ? "six reflected proton + electron atom packet" : baryonRow ? `six reflected ${baryonFlavor} baryon packet` : quarkRow ? "six reflected triadic color packet" : thetaRow ? "localized scalar/time support" : nullPair ? "six reflected transverse circulation" : "six reflected readings of V(z)").trim()
+        metric("Spatial vector", moleculeRow ? `six reflected ${mat.formula} molecule packet` : atomRow ? `six reflected ${atomCarrierLabel(mat)} atom packet` : baryonRow ? `six reflected ${baryonFlavor} baryon packet` : quarkRow ? "six reflected triadic color packet" : thetaRow ? "localized scalar/time support" : nullPair ? "six reflected transverse circulation" : "six reflected readings of V(z)").trim()
       ].join("")),
-      card("Comparison use", hydrogenRow
-        ? "Use 2-up against proton or electron. Hydrogen should show one neutral coupled packet: the p+ carrier and e- row are simultaneous compact-dual constraints, not two classical points."
+      card("Comparison use", atomRow
+        ? `Use 2-up against proton, neutron, or electron. ${particleName} should show one coupled packet: ${atomCarrierLabel(mat)} are simultaneous compact-dual constraints, not classical points.`
         : baryonRow
         ? `Use 2-up against u or d. The ${particleName} should keep one closed ${baryonFlavor} carrier: the three quark rows are simultaneous constraints inside the rank-three lock, while the net winding is Q=${q}.`
         : quarkRow
@@ -3846,7 +5087,7 @@ function renderPanels() {
       metric("Ions rendered", ions.toLocaleString()).trim(),
       metric("Edge length", `${sideNm.toFixed(2)} nm`).trim()
     ].join("")),
-    card("Transform assignment", "Atom positions define CP2 compact points. The periodic-table CH2 filling law assigns the occupied electrical shell packet to each point. Each finite CP2 point then generates a finite family of CH2 closure requirements; the panel shows the strongest sampled requirements.")
+    card("Transform assignment", "The same compact-dual packet has a CP2 finite reading and a CH2 noncompact closure reading. The periodic-table CH2 filling law assigns the occupied electrical shell packet; the viewer then displays CP2 with the plus denominator and CH2 with the minus denominator.")
   ].join("");
 
   propertyCards.innerHTML = [
@@ -3865,7 +5106,7 @@ function renderPanels() {
       metric("alpha", "static susceptibility/polarizability response on the same requirements").trim(),
       metric("e-", "electron occupancy requirement, backprojectable to R3 density").trim(),
       metric("Rendered readout", fieldLabel()).trim(),
-      metric("CH2 projection", "equal-depth shells with rho=tanh(R)").trim()
+      metric("CH2 projection", "noncompact depth shells with z/sqrt(1-|z|^2)").trim()
     ].join("")),
     card("Spin", "Closed-shell ionic packet: Na+ is neon-like and Cl- is argon-like, so the ideal ground-state total spin is <b>S=0</b> (nonmagnetic / diamagnetic)."),
     card("Band gap", [
@@ -3928,6 +5169,22 @@ fieldButtons.forEach(btn => {
   });
 });
 
+moleculeStyleButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    moleculeRenderStyle = btn.dataset.moleculeStyle;
+    moleculeStyleButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+quarkStyleButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    quarkRenderStyle = btn.dataset.quarkStyle;
+    quarkStyleButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
 scaffoldToggle.addEventListener("click", () => {
   showScaffold = !showScaffold;
   scaffoldToggle.classList.toggle("active", showScaffold);
@@ -3980,7 +5237,7 @@ materialSelect.addEventListener("change", () => {
   drawScene();
 });
 
-for (const el of [cellsEl, hmaxEl, tempEl, zoomEl, contrastEl, windowDepthEl, electronShellsEl, sliceSelect]) {
+for (const el of [cellsEl, hmaxEl, tempEl, zoomEl, contrastEl, lineWidthEl, opacityEl, windowDepthEl, electronShellsEl, sliceSelect]) {
   el.addEventListener("input", () => {
     sliceKey = sliceSelect.value;
     updateReadouts();
@@ -4004,6 +5261,8 @@ reset.addEventListener("click", () => {
   tempEl.value = "300";
   zoomEl.value = "1.06";
   contrastEl.value = "1.00";
+  lineWidthEl.value = "1.00";
+  opacityEl.value = "1.00";
   windowDepthEl.value = "2.34";
   electronShellsEl.value = "8";
   sliceSelect.value = "imz2";
@@ -4012,9 +5271,13 @@ reset.addEventListener("click", () => {
   fieldMode = "theta";
   showScaffold = true;
   rawClosureRender = false;
+  moleculeRenderStyle = "electron";
+  quarkRenderStyle = "closure";
   setManualCamera();
   viewButtons.forEach(b => b.classList.toggle("active", b.dataset.view === viewMode));
   fieldButtons.forEach(b => b.classList.toggle("active", b.dataset.field === fieldMode));
+  moleculeStyleButtons.forEach(b => b.classList.toggle("active", b.dataset.moleculeStyle === moleculeRenderStyle));
+  quarkStyleButtons.forEach(b => b.classList.toggle("active", b.dataset.quarkStyle === quarkRenderStyle));
   scaffoldToggle.classList.toggle("active", showScaffold);
   closureRenderToggle.classList.toggle("active", rawClosureRender);
   updateWindowControls();
@@ -4053,7 +5316,7 @@ canvas.addEventListener("pointerup", ev => {
 
 canvas.addEventListener("wheel", ev => {
   ev.preventDefault();
-  const next = Math.max(0.72, Math.min(1.85, Number(zoomEl.value) - ev.deltaY * 0.001));
+  const next = Math.max(0.16, Math.min(2.25, Number(zoomEl.value) - ev.deltaY * 0.001));
   zoomEl.value = String(next);
   drawScene();
 }, {passive: false});

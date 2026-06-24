@@ -8,13 +8,73 @@
 \usepackage{pdfpages}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 
+\newcommand{\PatentTitle}{Methods, Systems, and Devices Based on Compact-Dual
+(Self-Dual-Locus) Computation and the Distinguished Reproducing Kernel Framework}
+\newcommand{\PatentInventor}{Karl J. Kreder III}
+
 \title{\textbf{Provisional Patent Disclosure}\\
-\large Methods, Systems, and Devices Based on Compact-Dual (Self-Dual-Locus)
-Computation and the Distinguished Reproducing Kernel Framework}
-\author{Inventor: Karl J. Kreder III}
+\large \PatentTitle}
+\author{Inventor: \PatentInventor}
 \date{Priority draft --- June 2026}
 
 \begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries Provisional Application for Patent Cover Sheet}\\[0.35in]
+{\large Cover Sheet / Cover Letter Under 37 C.F.R. \S 1.51(c)(1)}\\[0.45in]
+\end{center}
+
+\noindent This document is submitted and identified as a \textbf{provisional
+application for patent} under 35 U.S.C. \S 111(b) and 37 C.F.R. \S 1.53(c).
+This cover sheet is intended to provide the identifying information required for
+a provisional application cover sheet under 37 C.F.R. \S 1.51(c)(1).
+
+\vspace{0.3in}
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabular}{|p{0.32\textwidth}|p{0.58\textwidth}|}
+\hline
+\textbf{Application type} & Provisional application for patent. \\
+\hline
+\textbf{Title of invention} & \PatentTitle. \\
+\hline
+\textbf{Inventor} & \PatentInventor. \\
+\hline
+\textbf{Inventor residence} & 5515 Hudson Hollow, Austin, TX 78759. \\
+\hline
+\textbf{Correspondence address} & 5515 Hudson Hollow, Austin, TX 78759. \\
+\hline
+\textbf{Attorney or agent} & Not appointed in this draft / to be supplied if
+applicable. \\
+\hline
+\textbf{Attorney/agent reg. no.} & Not applicable in this draft /
+to be supplied if applicable. \\
+\hline
+\textbf{Docket number} & To be supplied if used by the filer. \\
+\hline
+\textbf{Government interest} & No U.S. Government agency or contract number is
+identified in this draft / to be supplied if applicable. \\
+\hline
+\textbf{Submission contents} & One integrated PDF containing the provisional
+patent disclosure, claim-support sections, and attached FPL source papers. \\
+\hline
+\end{tabular}
+
+\vspace{0.35in}
+\noindent\textbf{Correspondence and filing completion.}  The filer should
+complete the inventor residence, correspondence address, docket number if any,
+and any attorney/agent or government-interest information before filing, or
+replace this page with an Application Data Sheet or USPTO form PTO/SB/16 carrying
+the same required identifying information.
+
+\vfill
+\noindent Date of provisional filing: June 22, 2026
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
 \maketitle
 
 \section{Field and Background}
@@ -322,6 +382,46 @@ diffusion, switching thresholds, or other dynamic material properties without
 requiring exhaustive molecular-dynamics or finite-difference sampling of the full
 state space.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing target
+records, compact-dual packet definitions, transform parameters, response-jet
+operators, calibration tables, and output records.  An input module receives or
+parses a material record such as a CIF file, diffraction dataset, refined lattice
+record, molecular coordinate file, composition table, defect specification,
+surface/interface model, or candidate-design list.  A packet-construction module
+allocates arrays, sparse matrices, tensors, tables, or graph records for compact
+site rows, mode rows, capacity rows, occupancy rows, symmetry rows, reciprocal
+rows, source-coupling rows, screening rows, depth rows, and response-state rows.
+A transform module executes the \(3{+}1\to\mathrm{CP}^2\to\mathrm{CH}^2\)
+routing by forming the compact geometry packet, applying the dual map \(\Pi\),
+and storing the resulting \(\mathrm{CH}^2\) reciprocal/depth initial conditions.
+A property engine then evaluates capacity constraints, spectral/depth ordering,
+screening corrections, self-dual-locus proximity, off-locus distance, and one or
+more response-jet blocks.  A projection/output module converts the computed
+compact-dual descriptors back into ordinary \(3{+}1\) property fields and writes
+a machine-readable output such as a property vector, ranked candidate table,
+band-edge record, phonon or response spectrum, stability certificate, uncertainty
+flag, solver directive, or experiment/fabrication recommendation.
+
+The implementation may run on a local workstation, server, cloud service, GPU,
+FPGA, laboratory-instrument controller, materials-informatics database, or
+design-automation pipeline.  In a screening embodiment, the system receives many
+candidate compositions or structures, computes compact-dual descriptors for each
+candidate, rejects candidates failing capacity, closure, stability, or response
+constraints, ranks surviving candidates, and exports the ranked set to a
+fabrication planner, synthesis workflow, laboratory notebook system, robotic
+experiment system, DFT or molecular-dynamics solver, finite-element solver, or
+materials database.  In a solver-acceleration embodiment, the compact-dual output
+is not merely displayed: it is used to generate an initial state, reduced basis,
+active subspace, preconditioner, constraint set, boundary condition, trust-region
+condition, mesh or sampling schedule, or convergence target for a downstream
+technical computation.  In a measurement embodiment, the system receives measured
+XRD-type or molecular-coordinate data, constructs the initial compact-dual state
+from the measurement, computes predicted static or dynamic properties, compares
+the prediction with later measured data, and updates only allowed screening,
+thermal, lattice, or response-renormalization terms while preserving the compact
+capacity/noncompact depth separation.
+
 \textbf{Illustrative material-property readouts.}  The same compact-dual packet,
 measured-data initialization, and response-jet calculus may be used to predict or
 screen for material properties including, without limitation:
@@ -546,6 +646,40 @@ drug-drug interaction risk, pathway-level effect, cell-state transition score,
 therapeutic-window score, candidate ranking, or recommended follow-up simulation
 or experiment.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+molecular records, biological target records, fidelity settings, compact-dual
+biointeraction packet schemas, response-jet operators, measured-data records, and
+prediction outputs.  An input module receives or parses SMILES, InChI, molecular
+graphs, ligand libraries, PDB or receptor records, predicted structures,
+cryo-EM, X-ray, NMR, assay, electrophysiology, omics, pathway, or cell-state
+data.  A fidelity selector chooses a single-site, molecular-complex, pathway,
+organelle, cell-compartment, or whole-cell resolution.  A packet builder stores
+compact atom, residue, site, pocket, contact, occupancy, stereochemical, and
+biological-component rows together with noncompact source-coupling, screening,
+transport, depth, phase, conformational-response, and interaction-order rows.
+An interaction engine constructs single-entity, pairwise, or higher-order joint
+packets, evaluates compact-dual contact compatibility and response-jet blocks,
+and writes a machine-readable output such as a binding-affinity vector,
+pose record, receptor-state classification, pathway-response vector, toxicity
+indicator, candidate ranking, simulation trajectory, uncertainty flag, or
+fidelity-escalation directive.
+
+The implementation may be deployed as local drug-design software, a cloud
+screening service, a GPU or accelerator pipeline, an API endpoint, a database
+index for molecules and biological targets, a laboratory-information-management
+system module, or a design-automation workflow.  In a screening embodiment, the
+system receives a library of candidate molecules, constructs compact-dual
+packets for each candidate and each selected target, rejects candidates failing
+closure, pocket, selectivity, toxicity, or pathway-response criteria, ranks the
+survivors, and exports the ranked set to docking, molecular-dynamics,
+quantum-chemistry, free-energy, assay-design, robotic experiment, clinical
+informatics, or medicinal-chemistry workflows.  In a multi-fidelity embodiment,
+the system returns a low-cost prediction when the local response readout is
+conclusive, performs local maintained-kernel simulation when the interaction
+basin is reachable, and calls a higher-fidelity biological or conventional
+solver only when the off-locus class or uncertainty flag requires escalation.
+
 \textbf{Technical effect and novelty.}  The technical effect is a unified
 molecular and biological predictor that can move between local chemistry,
 target-binding physics, receptor or protein dynamics, pathway response, and
@@ -677,6 +811,38 @@ closure load, and response coordinates.  Missing regions, loops, flexible
 domains, or disordered segments may be handled as partially closed packets whose
 remaining closure residual is minimized by the response calculus.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+sequence records, residue libraries, torsion/rotamer tables, measured structural
+constraints, folding packet schemas, response-jet operators, optimizer
+parameters, and output structure records.  An input module receives or parses a
+sequence, MSA, secondary-structure prediction, PDB or predicted structure,
+mutation record, ligand/cofactor record, membrane/environment record, or
+experimental constraint set.  A chain-construction module stores residue,
+backbone, side-chain, contact, stereochemical, compact-capacity, solvent,
+membrane, ligand, and measured-constraint rows.  A closure-state module forms an
+unfolded, stretched, partially folded, domain-level, or ligand-bound candidate
+state \(\Sigma\).  A differentiable folding engine computes the closure residual,
+closure energy, response-jet derivatives, and a constrained large-step update
+toward a lower closure-energy fold, followed by smaller maintained-kernel
+refinement near the predicted equilibrium basin.  An output module writes a
+machine-readable folded structure, domain model, side-chain placement, loop
+placement, ensemble representative, folding trajectory, mutation-effect record,
+confidence score, reclosure certificate, uncertainty flag, or escalation
+directive.
+
+The implementation may run as local structural-biology software, a cloud folding
+service, a GPU/accelerator workflow, an API for protein design, a database
+annotation service, or a laboratory pipeline coupled to X-ray, cryo-EM, NMR,
+cross-linking, HDX, mass-spectrometry, mutagenesis, or binding data.  In a
+design embodiment, the output fold or response certificate is used to select
+protein variants, reject unstable or ambiguous designs, initialize a molecular
+dynamics or refinement solver, design a ligand or binding assay, propose
+mutations, or choose an experiment that resolves an off-locus or multi-basin
+region.  In a measured-data embodiment, the system updates allowed solvent,
+screening, contact, or response-renormalization terms from experimental feedback
+while preserving the compact-capacity and noncompact-depth separation.
+
 \textbf{Technical effect and novelty.}  The technical effect is a lower-cost
 protein and biomolecular folding predictor that replaces undirected global search
 or dense molecular-dynamics sampling, when the compact-dual response model is
@@ -701,70 +867,492 @@ folding prediction and fidelity-escalation method.
 
 \section{Disclosure 4: General Self-Dual-Locus Solver}
 
-\textbf{Method.}  A general computer-implemented solver for a class of eigenvalue,
-optimization, decision, or algorithm-representation problems, comprising: mapping
-the problem or an algorithm to be analyzed to a compact-dual sector; identifying
-the solution, certificate, or governing primitive equation set with a
-self-dual-locus class; returning it by a local condition (spectral spacing,
-rank/degeneration, Gram/determinant condition, response equation, or fixed-locus
-condition); and using the resulting complexity profile to optimize the represented
-algorithm.  Disclosures 1--3, 5, and 6 are embodiments.
-\textbf{Novelty:} the general mapping-plus-local-readout architecture, including the
-use of the off-locus distance, sector-coupling structure, or noncompact depth of a
-problem's certificate as a complexity estimate, primitive-equation generator, and
-solver-selection or algorithm-optimization criterion.  \textbf{Seed claim:} a
-solver that determines a solution to a mapped problem by evaluating a local
-self-dual-locus condition of a compact-dual representation, generates primitive
-equations for an algorithm represented by the mapping, and optimizes the algorithm
-from a complexity profile including off-locus distance of the certificate.
+\textbf{Method.}  A general computer-implemented self-dual-locus solver and
+algorithm-design method, comprising: receiving a target record describing an
+eigenvalue problem, optimization problem, constraint-satisfaction problem,
+decision problem, search problem, arithmetic predicate, cryptographic problem,
+physical simulation, chemical or molecular problem, structural problem, biological
+problem, machine-learning model, program, circuit, protocol, or algorithm to be
+represented; constructing a \emph{compact-dual solver packet} whose compact
+localized/projected face carries finite state labels, candidate rows, constraint
+rows, basis choices, comparison nodes, recurrence nodes, certificate rows,
+boundary conditions, invariant rows, and finite-capacity or finite-symmetry data,
+and whose noncompact reciprocal/depth face carries spectral order, recursion or
+search depth, coupling depth, response order, path length, entropy/geodesic
+profile, obstruction type, and off-locus distance; routing the packet through a
+basis transform between ordinary problem variables, compact \(\mathrm{CP}^2\)
+closure coordinates, and noncompact \(\mathrm{CH}^2\) reciprocal/depth
+coordinates; and evaluating a local self-dual-locus, fixed-row, reclosed-row, or
+maintained-kernel condition to return a solution, certificate, primitive equation
+set, complexity profile, solver choice, or optimized algorithmic representation.
+
+\textbf{Solver packet and certificate.}  In an implementation, the target problem
+may be encoded as a state packet \(\Sigma\) together with a maintained update,
+constraint map, or transition operator \(T_K(\Sigma)=(K,\Sigma')\).  A solution
+or certificate is represented by a local closure condition, for example
+\[
+  \mathcal C_K(\Sigma)=\Pi_{\mathrm{cl}}(T_K(\Sigma))-\Sigma=0,
+\]
+or by an equivalent spectral spacing, rank, determinant, Gram, mode-occupancy,
+degeneration, response-equation, congruence, fixed-locus, or self-dual-locus
+condition.  The compact face prevents finite candidate, state, and certificate
+data from being identified with noncompact search depth or recursion depth, while
+the reciprocal/depth face records the order, coupling, obstruction, and traversal
+cost of reaching the certificate.  The solver therefore converts a global
+search, enumeration, recursion, or simulation into a local readout when the target
+admits a compact-dual representation whose certificate sits on or near the
+self-dual locus.
+
+\textbf{Primitive-equation generation.}  The method may represent a candidate
+algorithm, program, protocol, or solver as a compact-dual transition object and
+derive primitive equations for that represented algorithm.  Primitive equations
+may include state-update equations, recurrence equations, comparison equations,
+branch-selection equations, constraint-projection equations, spectral equations,
+certificate equations, response equations, invariance equations, determinant or
+Gram equations, boundary equations, and termination or fixed-row equations.  For
+a discrete algorithm, these equations may be read from compact transition rows
+and reciprocal/depth rows that specify recursion, branching, and search order.
+For a continuous or differentiable solver, response jets
+\[
+  J^rT_K(\Sigma)=\{T_K(\Sigma),R_a,H_{ab},T_{abc},\ldots\}
+\]
+may supply local update, preconditioning, stiffness, sensitivity, and
+continuation equations.  Thus the complexity insight is constructive: it does
+not merely label an algorithm as expensive, but exposes the primitive update
+relations that make the algorithm expensive or efficient.
+
+\textbf{Complexity profile and optimization.}  The method may compute a
+complexity profile from one or more of off-locus distance, noncompact depth,
+recursion depth, search depth, sector coupling, basis mismatch, response order,
+path entropy, geodesic entropy, degeneracy, branching count, certificate
+dimension, obstruction type, or compact-to-reciprocal routing cost.  The profile
+may be used to optimize the represented problem or algorithm by changing compact
+or reciprocal basis, separating hard and easy sectors, reducing noncompact depth,
+removing unnecessary recursion, collapsing equivalent branches, replacing a
+global search with a local closure test, choosing a continuation schedule,
+preconditioning an update equation, selecting a lower-cost solver, or routing
+only an ambiguous off-locus subproblem to a conventional high-fidelity solver.
+Where the self-dual-locus certificate is occupied by construction, the method can
+return a recursion-free or reduced-search solution; where the packet is off-locus,
+the off-locus structure indicates the residual work and the reason the problem is
+hard.
+
+\textbf{Illustrative solver targets and readouts.}  The same compact-dual solver
+packet may be used, without limitation, for:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+\item \textbf{Spectral and eigenvalue problems,} by mapping operators, matrices,
+circulants, kernels, or graph Laplacians to compact-dual rows and reading a
+spacing, degeneracy, determinant, rank, or fixed-locus condition.
+\item \textbf{Optimization and constraint problems,} by representing candidates,
+constraints, penalties, feasible faces, and update paths as compact rows and
+noncompact depth/order rows, then reading a reclosed optimum or an off-locus
+obstruction.
+\item \textbf{Search and decision problems,} by representing candidate sets,
+branching, comparisons, witnesses, certificates, and stopping rules as compact
+transition data and reading solution existence from a local certificate condition.
+\item \textbf{Arithmetic and number-theoretic problems,} by mapping modular,
+spectral, congruence, coprimality, or additive-channel structures to self-dual
+certificate rows, including the primality and additive-prime embodiments.
+\item \textbf{Cryptographic and security problems,} by measuring abelian,
+unitary-phase, non-abelian, parity, determinant-lock, or conjugation-sector
+content and returning a vulnerability score, hardness profile, or parameter
+selection.
+\item \textbf{Physical, chemical, molecular, material, and biological models,} by
+using the same closure packet and response-jet machinery described in
+Disclosures~1--3 to select local readouts, identify hard subregions, or choose
+the fidelity level for simulation.
+\item \textbf{Program, circuit, protocol, and algorithm design,} by converting
+state transitions, branches, memory updates, recurrences, communication steps,
+or proof steps into primitive equations and optimizing the implementation from
+the resulting compact-dual complexity profile.
+\end{itemize}
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+problem records, program or protocol descriptions, compact-dual solver packet
+schemas, primitive-equation templates, response-jet operators, complexity-profile
+fields, and generated solver artifacts.  An input module receives or parses a
+matrix, graph, constraint system, optimization problem, arithmetic predicate,
+cryptographic specification, simulation model, source-code artifact, pseudocode,
+circuit, protocol transcript, proof state, or algorithm description.  A packet
+builder stores compact candidate, state, constraint, witness, transition, branch,
+memory, certificate, invariant, and boundary rows together with noncompact
+recursion-depth, search-depth, spectral-depth, coupling-depth, response-order,
+entropy, obstruction, and off-locus rows.  A certificate engine tests the
+self-dual-locus or maintained-kernel condition, a primitive-equation engine
+generates update, transition, recurrence, branch, constraint, objective, memory,
+communication, or termination equations, and a complexity engine computes the
+off-locus/depth/coupling profile.  An output module writes a solution, witness,
+proof object, primitive equation list, optimized pseudocode, solver graph, state
+machine, circuit representation, kernel, parameter schedule, complexity
+descriptor, or solver-escalation directive.
+
+The implementation may be deployed as an optimization library, compiler pass,
+program-analysis tool, theorem-proving assistant, cryptographic-analysis tool,
+automated solver service, cloud API, local development tool, or hardware/software
+design workflow.  In an algorithm-design embodiment, the generated profile is
+used to remove recursion, collapse equivalent branches, change basis, split hard
+and easy sectors, precondition an update, select a continuation schedule, cache
+compact rows, generate a simplified primitive equation system, or call a
+conventional solver only for an off-locus subproblem.  In a software-production
+embodiment, the generated primitive equations or solver graph are compiled,
+executed, benchmarked, verified, or exported to a downstream solver, proof
+checker, compiler, runtime, hardware-description tool, or simulation system.
+
+\textbf{Technical effect and novelty.}  Conventional solver design often treats a
+problem, an algorithm, and a complexity estimate as separate artifacts: a problem
+is modeled in one representation, an algorithm is written in another, and
+complexity is estimated asymptotically, empirically, or by separate proof.  That
+separation can require repeated global search, recursion, sampling, benchmarking,
+or solver comparison.  The present method instead represents the problem and the
+algorithm in a common compact-dual closure calculus, reads the solution or
+certificate from a local self-dual-locus condition when available, and uses the
+same off-locus/depth/coupling profile both to generate primitive equations and to
+optimize the represented algorithm.  The novelty is the unified
+mapping-plus-local-readout-plus-complexity-feedback architecture, not merely a
+particular solver for one problem class.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a method of solving a
+target problem by constructing a compact-dual solver packet and evaluating a
+local self-dual-locus or reclosure certificate; (ii) a method of generating
+primitive equations for a represented algorithm from compact transition rows and
+noncompact depth/order rows; (iii) a method of computing an off-locus/depth/sector
+complexity profile and optimizing a solver or algorithm using that profile; and
+(iv) a system or non-transitory computer-readable medium storing instructions for
+performing the self-dual-locus solver, primitive-equation generator, and
+algorithm-optimization method.
 
 \section{Disclosure 5: Recursion-Free Spectral Primality and Arithmetic Methods}
 
-\textbf{Method.}  A recursion-free, factorization-free method of testing or
-characterizing primality and related arithmetic predicates, comprising: forming the
-node-admissibility (coprimality) circulant on $\mathbb Z/n$; and deciding the
-predicate by a spectral spacing condition (the operator having exactly two distinct
-eigenvalues for a prime), using only greatest-common-divisor inputs.  Includes the
-deterministic polynomial-congruence form $f(S)\equiv J-I \pmod{S^n-1}$, and an
-additive embodiment in which a sum-decomposition predicate (e.g.\ representability
-as a sum of two primes) is evaluated as a joint spectral condition on a single
-coincident node carrying both summand channels.  \textbf{Novelty:} the spectral and
-deterministic-congruence characterizations, and the coincident-node treatment of
-additive prime predicates.  \textbf{Seed claim:} a method of evaluating an
-arithmetic predicate by a spectral spacing condition of a coprimality circulant
-without factorization.
+\textbf{Method.}  A computer-implemented arithmetic predicate method, comprising:
+receiving an integer \(n>1\), an arithmetic object, a modular relation, or a
+sum-decomposition query; constructing a \emph{compact-dual arithmetic packet}
+whose compact face carries residue nodes in \(\mathbb Z/n\mathbb Z\), finite
+cyclic shift rows, gcd-admissibility rows, modular-congruence rows, additive
+channel rows, and candidate certificate rows, and whose noncompact
+reciprocal/depth face carries spectral order, divisor-depth obstruction,
+Ramanujan/Fourier order, recursion depth, search depth, and off-locus distance;
+forming a node-admissibility vector
+\[
+  a_n(k)=\begin{cases}
+  1,&\gcd(k,n)=1,\\
+  0,&\gcd(k,n)>1,
+  \end{cases}
+  \qquad k\in\mathbb Z/n\mathbb Z,
+\]
+constructing the associated circulant operator
+\[
+  A_n=\sum_{k\in\mathbb Z/n\mathbb Z} a_n(k)S^k,
+\]
+where \(S\) is the cyclic shift, computing or symbolically characterizing the
+spectrum of \(A_n\), and deciding primality or a related arithmetic predicate by
+a local spectral, polynomial, congruence, fixed-locus, or compact-dual certificate
+condition rather than by factoring \(n\).
+
+\textbf{Spectral certificate.}  The eigenvalues of \(A_n\) may be evaluated by
+the discrete Fourier basis as Ramanujan-type sums
+\[
+  \lambda_m=\sum_{\gcd(k,n)=1}\omega_n^{mk},\qquad
+  \omega_n=e^{2\pi i/n}.
+\]
+For prime \(p\), the admissibility vector is all nonzero residues, so the
+operator has exactly two spectral values, \(p-1\) on the constant mode and
+\(-1\) on every nonconstant mode.  The method therefore treats primality as a
+compact-dual reclosure or self-dual-locus certificate in which the finite residue
+capacity and the reciprocal spectral spacing agree:
+\[
+  \#\operatorname{Spec}(A_n)=2
+\]
+with the prime spacing pattern.  For composite \(n\), divisor-depth obstruction
+appears as additional spectral values, degeneracies, or off-locus residue classes.
+The decision may equivalently be made by the polynomial operator condition
+\[
+  f_n(S)=\sum_{\gcd(k,n)=1}S^k \equiv J-I \pmod{S^n-I},
+\]
+where \(J=\sum_{k=0}^{n-1}S^k\) is the all-ones circulant and \(I\) is the
+identity.  In this form, primality is recognized by a deterministic congruence
+between the admissibility operator and the complete nonzero-residue operator.
+
+\textbf{Recursion-free and factorization-free readout.}  The method uses gcd
+admissibility, circulant construction, spectral spacing, Ramanujan-sum
+evaluation, or polynomial congruence evaluation to test the predicate without
+recursively trying candidate factors and without first producing a factorization
+of \(n\).  The compact face stores the finite residue and admissibility data; the
+noncompact face records any divisor-depth obstruction exposed by the spectrum.
+Thus, where the prime certificate is on-locus, the method returns a direct local
+certificate; where the packet is off-locus, the off-locus spectral structure may
+identify composite status, divisor-depth class, follow-up validation level, or a
+candidate factor-search region for a secondary solver.
+
+\textbf{Additive and multi-channel arithmetic predicates.}  The same arithmetic
+packet may evaluate additive predicates by placing two or more arithmetic
+channels on a coincident compact node.  For example, a sum-decomposition query
+may represent candidate summands in separate compact channels, route each channel
+through the primality/admissibility certificate, and evaluate whether the
+coincident node satisfies a joint spectral or convolution condition corresponding
+to \(n=a+b\) with both channels on their required certificate rows.  The method
+may use cyclic convolution, Fourier multiplication, paired circulants, residue
+compatibility, channel-capacity constraints, or compact-dual reclosure to test or
+rank sum decompositions, twin-prime-like relations, coprime decompositions,
+modular constraints, or other arithmetic predicates.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+integer inputs, modular residue tables, gcd-admissibility vectors, shift-operator
+representations, circulant matrices, polynomial representations, Fourier or
+Ramanujan-sum workspaces, certificate records, and validation records.  An input
+module receives an integer \(n\), a batch of integers, a modular arithmetic
+object, a primality query, or an additive decomposition query.  A residue engine
+computes gcd-admissibility rows and stores the unit/residue structure.  A
+circulant or polynomial engine forms \(A_n\) or \(f_n(S)\), a spectral engine
+computes exact, modular, symbolic, DFT/FFT, or Ramanujan-sum descriptors, and a
+certificate engine tests the prime two-value spacing pattern, polynomial
+congruence, or off-locus obstruction.  An output module writes a
+machine-readable prime/composite decision, spectral certificate, congruence
+certificate, additive witness, ranked decomposition list, obstruction record,
+validation-level record, or instruction to call a secondary primality or
+factorization routine.
+
+The implementation may run as a local arithmetic library, cloud number-theory
+service, cryptographic key-generation validator, proof-assistant tactic,
+database index, batch-screening tool, hardware accelerator, or API endpoint.  In
+a cryptographic embodiment, the system rejects composite or invalid parameters,
+certifies prime parameters, ranks arithmetic candidates, or supplies validation
+records to a key-generation or protocol-parameter workflow.  In an additive-query
+embodiment, the system constructs multi-channel residue packets, tests channel
+compatibility, returns witnesses or nonexistence certificates, and escalates only
+the obstructed residue classes to a conventional search.
+
+\textbf{Technical effect and novelty.}  Conventional primality and arithmetic
+predicate workflows often move between separate trial division, probabilistic
+tests, deterministic tests, factorization attempts, and additive searches.  The
+present method represents the arithmetic object as one compact-dual residue and
+reciprocal-depth packet, then reads a local spectral/congruence certificate from
+that packet.  The novelty is not merely using a circulant matrix; it is the
+recursion-free compact-dual architecture in which residue admissibility, spectral
+spacing, polynomial congruence, divisor-depth obstruction, additive-channel
+coincidence, and solver escalation are all routed through the same self-dual-locus
+certificate framework.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a method of deciding
+primality by constructing a gcd-admissibility circulant and evaluating a two-value
+spectral spacing certificate; (ii) a method of deciding primality by the
+congruence \(f_n(S)\equiv J-I\pmod{S^n-I}\) without factoring \(n\); (iii) a
+method of evaluating additive arithmetic predicates by coincident compact-dual
+summand channels and joint spectral reclosure; and (iv) a system or
+non-transitory computer-readable medium storing instructions for performing the
+recursion-free arithmetic certificate method.
 
 \section{Disclosure 6: Post-Quantum Cryptographic Method (Parity-Sector Scheme)}
 
-\textbf{Method.}  A public-key cryptographic method resistant to quantum attack,
-comprising: a key based on a compact-dual Gram packet; a public key formed by the
-determinant-lock quotient of the packet (publishing projective invariants ---
-cyclic-phase classes, Schur residuals, characteristic-cubic moduli --- as a
-compression); a secret key that is the \emph{antiunitary conjugation-parity class}
-of the packet, which lies in a sector algebraically disjoint from the unitary
-torus on which a quantum Fourier transform acts; encryption by a Schur-residual
-ciphertext carrier masked by a torus element; and decryption by applying the
-conjugation to strip the mask using the relation that conjugation inverts the
-torus.  \textbf{Novelty:} placing the secret in the antiunitary parity sector
-(no quantum-Fourier handle), with size obtained from the determinant-lock quotient
-in a different sector than the hardness, so compression does not enlarge the
-quantum-attackable surface; this contrasts with ring/module-structured lattice
-schemes whose compactness comes from an abelian (quantum-Fourier-exposed) ring.
-\textbf{Seed claim:} a cryptographic method whose secret is a conjugation-parity
-class of a compact-dual packet and whose public key is the packet's determinant-lock
-quotient.
+\textbf{Method.}  A public-key, key-encapsulation, signature, authentication, or
+hybrid cryptographic method based on a compact-dual parity-sector construction,
+comprising: generating a compact-dual Gram packet \(G\) with compact finite
+capacity rows, projective invariant rows, determinant-lock rows, Schur-residual
+rows, cyclic-phase rows, characteristic-modulus rows, and a hidden
+antiunitary-parity row; deriving a public key from a determinant-lock quotient or
+other projective invariant set \(Q(G)\) that compresses or normalizes the packet
+without revealing the antiunitary parity class; retaining as the secret key an
+antiunitary conjugation-parity class \(\kappa\) or equivalent non-abelian sector
+representative not lying in the unitary torus exposed to a quantum Fourier
+transform; encrypting, encapsulating, signing, or authenticating by applying a
+publicly representable torus, phase, Schur-residual, or quotient carrier; and
+decrypting, decapsulating, verifying, or authenticating by applying the hidden
+antiunitary relation that inverts, strips, or tests the public carrier.
+
+\textbf{Key generation and public/secret separation.}  In an implementation, key
+generation may sample a packet \(G\), compute invariant public data
+\[
+\begin{aligned}
+  \mathrm{pk}=Q(G)=\{&
+  \det\text{-lock quotient},\ \text{projective invariants},\\
+  &\text{cyclic-phase classes},\ \text{Schur residuals},\\
+  &\text{characteristic moduli}\},
+\end{aligned}
+\]
+and store secret data
+\[
+  \mathrm{sk}=\kappa(G),
+\]
+where \(\kappa\) is an antiunitary conjugation/parity representative satisfying a
+mask-stripping relation such as \(\kappa t\kappa^{-1}=t^{-1}\) for permitted
+torus masks \(t\).  The determinant-lock quotient supplies size control,
+compression, addressing, and public validation, while the antiunitary parity
+sector supplies the hidden hardness carrier.  The public and secret mechanisms
+are intentionally separated: compactness is not obtained by publishing an abelian
+ring or module action that also exposes the hardness to a Fourier or hidden-shift
+attack.
+
+\textbf{Encryption, encapsulation, and correctness.}  A sender may encode a
+message or shared secret into a Schur-residual, determinant-lock, or quotient
+carrier \(M\), sample an ephemeral mask \(t\) from an allowed public torus or
+phase class, and output a ciphertext or encapsulation
+\[
+  C = t\cdot M\cdot Q(G)
+\]
+or an equivalent masked carrier.  A receiver uses \(\kappa\) to invert or strip
+the mask, reclose the carrier, and recover \(M\) or a derived key.  Correctness
+may be checked by a compact-dual reclosure condition, determinant-lock
+consistency, Schur-residual consistency, authentication tag, redundancy check,
+or error-correction decoder.  Signature and authentication embodiments may use
+the same parity-sector relation to produce a response that is easy to verify from
+the public quotient but hard to forge without the antiunitary parity row.
+
+\textbf{Security design and implementation controls.}  The method may include
+parameter selection, rejection sampling, domain separation, randomness testing,
+constant-time implementation, side-channel masking, error correction,
+chosen-ciphertext transforms, hybrid key exchange, authentication, key
+confirmation, public-key validation, ciphertext validation, and failure-handling
+rules.  Security parameters may be selected so that the determinant-lock quotient
+controls public size and efficient arithmetic while the secret parity row remains
+outside the abelian/unitary Fourier-exposed handle.  The method may output a
+parameter certificate, audit score, security level, or instruction to reject a
+parameter set whose public quotient leaks the parity row, creates an abelian
+shortcut, or collapses the non-abelian obstruction.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+parameter sets, compact-dual Gram packets, determinant-lock quotients, public-key
+records, secret parity-sector records, randomness seeds, ciphertext or signature
+records, validation state, and audit outputs.  A key-generation module samples or
+derives \(G\), computes the public quotient \(Q(G)\), serializes public
+invariants, retains the hidden antiunitary parity representative \(\kappa\), and
+checks that the public quotient does not expose the parity row.  An encapsulation,
+encryption, signing, or authentication module samples an ephemeral mask or
+challenge, combines it with a message or shared-secret seed and the public
+carrier, and writes a ciphertext, encapsulation, signature, authenticator, or
+protocol transcript.  A decapsulation, decryption, verification, or
+authentication module uses the secret parity relation to strip or test the mask,
+checks compact-dual reclosure and determinant-lock consistency, and outputs a
+plaintext, shared secret, verification result, authentication result, rejection
+signal, or key-confirmation result.
+
+The implementation may run as a software cryptographic library, hardware
+security module, smart-card implementation, firmware routine, browser/client
+implementation, server endpoint, accelerator, embedded device, cloud KMS, VPN,
+messaging protocol, code-signing system, or hybrid classical/post-quantum
+protocol.  In a parameter-selection embodiment, the system generates candidate
+parameters, runs validation and the audit method of Disclosure~7, rejects
+parameters whose public quotient leaks an abelian or Fourier handle, emits test
+vectors, and exports approved parameters to a protocol implementation.  In a
+secure-implementation embodiment, the system uses deterministic derivation,
+domain separation, constant-time arithmetic, side-channel masking, rejection
+sampling, ciphertext validation, key confirmation, failure handling, and key
+rotation to produce deployable cryptographic artifacts rather than only a
+mathematical relation.
+
+\textbf{Technical effect and novelty.}  Many compact post-quantum schemes obtain
+efficiency from rings, modules, cyclic structures, or abelian group actions that
+also provide algebraic handles to quantum Fourier, hidden subgroup, hidden shift,
+or period-finding attacks.  The present method separates public compactness from
+secret hardness: the public key is a determinant-lock quotient or projective
+invariant set, while the secret remains in an antiunitary parity sector
+disjoint from the public unitary torus.  The novelty is the parity-sector
+architecture that uses compact-dual public compression without making the
+hardness carrier the same abelian structure that supplies the compression.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a cryptographic method in
+which the public key is derived from a determinant-lock quotient of a compact-dual
+packet and the secret key is an antiunitary conjugation-parity class; (ii) an
+encryption or key-encapsulation method in which a public torus mask is stripped by
+a hidden antiunitary relation; (iii) a signature or authentication method using a
+public quotient and hidden parity-sector response; and (iv) a system or
+non-transitory computer-readable medium storing instructions for key generation,
+encryption, decryption, validation, and parameter selection in the parity-sector
+scheme.
 
 \section{Disclosure 7: Cryptographic Audit and Ranking Method}
 
-\textbf{Method.}  A method of assessing the quantum vulnerability of a
-cryptographic scheme by measuring the abelian (unitary-phase, quantum-Fourier-
-reachable) content of its underlying hard problem versus its non-abelian
-(conjugation-parity) content, and ranking or selecting schemes by that measure;
-including flagging schemes whose compactness or efficiency derives from abelian
-algebraic structure (rings, modules, abelian group actions) as comparatively more
-exposed.  \textbf{Novelty:} the abelian-versus-parity content as a quantum-security
-audit metric.  \textbf{Seed claim:} a method of ranking cryptographic schemes by the
-abelian-handle content of their hardness.
+\textbf{Method.}  A computer-implemented cryptographic audit, ranking, and
+scheme-selection method, comprising: receiving a description of a cryptographic
+scheme, hard problem, key format, public-key compression mechanism, parameter set,
+security reduction, implementation, or protocol; constructing a
+\emph{compact-dual cryptographic audit packet} whose compact face carries public
+key size, invariant data, algebraic relations, group or module operations,
+protocol messages, reduction assumptions, parameter rows, and implementation
+constraints, and whose noncompact reciprocal/depth face carries search depth,
+Fourier exposure, hidden-subgroup exposure, hidden-shift exposure, abelian handle
+depth, non-abelian obstruction, parity-sector content, compression/hardness
+coupling, and off-locus vulnerability data; computing one or more audit scores;
+and outputting a vulnerability score, ranking, warning, parameter recommendation,
+scheme-selection decision, or redesign instruction.
+
+\textbf{Audit signals.}  The method may measure abelian, unitary-phase, cyclic,
+ring, module, lattice-module, periodic, group-action, commutative algebra,
+Fourier-diagonalizable, hidden-subgroup, hidden-shift, or period-finding-exposed
+content.  It may separately measure non-abelian, antiunitary, parity,
+conjugation-sector, determinant-lock, noncommutative, obstruction, or
+self-dual-locus content.  It may also measure whether compactness, public-key
+compression, fast multiplication, NTT/FFT structure, automorphism structure, or
+search-space reduction is supplied by the same abelian structure that is supposed
+to carry hardness.  The audit may assign scores such as
+\[
+  V = w_A A + w_C C + w_F F - w_N N - w_P P + w_L L,
+\]
+where \(A\) denotes abelian-handle exposure, \(C\) denotes coupling between
+compression and hardness, \(F\) denotes Fourier-reachable structure, \(N\)
+denotes non-abelian obstruction, \(P\) denotes parity-sector separation, and
+\(L\) denotes leakage or implementation exposure.
+
+\textbf{Ranking and recommendations.}  A scheme may be ranked as lower risk when
+compactness and efficiency are separated from the hardness carrier, when the
+public representation does not expose a Fourier-reachable handle to the secret,
+and when the off-locus audit packet retains a non-abelian or parity obstruction.
+A scheme may be flagged as higher risk when its small key size, fast arithmetic,
+or reduction in search space is supplied by a ring, module, cyclic action,
+abelian automorphism, public Fourier basis, or other structure that also supports
+the asserted hardness.  The method may output a report separating size mechanism
+from hardness mechanism, identifying which public features should be removed or
+masked, recommending a parity-sector or non-abelian replacement, ranking candidate
+schemes for a deployment environment, or selecting a parameter set whose audit
+score falls below a threshold.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the method is performed by one or more processors coupled to memory storing
+scheme descriptions, standards records, parameter sets, key formats, protocol
+transcripts, source-code artifacts, dependency manifests, benchmark data, known
+attack records, audit-signal definitions, scoring weights, and report templates.
+An ingestion module receives a cryptographic scheme, library, implementation,
+standard, protocol transcript, key-generation routine, or migration candidate.
+A parser extracts public-key structure, algebraic operations, compression
+mechanisms, reductions, parameter rows, implementation choices, and available
+proof or benchmark records.  An audit-packet builder stores compact public-key,
+invariant, algebra, protocol, parameter, encoding, and efficiency rows together
+with noncompact Fourier, period-finding, search-depth, abelian-handle,
+parity-sector, obstruction, reduction, leakage, side-channel, and off-locus rows.
+A scoring engine computes the vulnerability, migration, or selection score, and
+an output engine writes a report, JSON object, dashboard record, CI finding,
+procurement ranking, migration plan, warning, parameter recommendation, or
+redesign instruction.
+
+The implementation may run as a command-line audit tool, CI security check,
+cryptographic inventory scanner, standards-evaluation service, procurement
+decision tool, cloud API, library-analysis plugin, source-code review assistant,
+or migration-planning dashboard.  In an automated deployment embodiment, the
+system scans a codebase or dependency manifest, identifies schemes or parameter
+sets in use, computes compactness/hardness coupling and Fourier-handle exposure,
+flags high-risk constructions, recommends approved replacements or
+parity-sector/non-abelian redesigns, and exports machine-readable findings to a
+ticketing, compliance, procurement, key-management, or build system.
+
+\textbf{Technical effect and novelty.}  Conventional cryptographic comparison
+often reports security category, key size, speed, and implementation maturity
+without explicitly measuring whether the efficiency mechanism is also a
+quantum-exposed algebraic handle.  The present method converts a cryptographic
+scheme into a compact-dual audit packet and computes a vulnerability profile from
+abelian exposure, parity separation, non-abelian obstruction, off-locus depth, and
+compression/hardness coupling.  The novelty is not merely ranking algorithms; it
+is a structural audit that distinguishes public compactness mechanisms from
+secret hardness mechanisms and uses that distinction to guide post-quantum scheme
+selection and redesign.
+
+\textbf{Seed claim families.}  Seed claims include: (i) a method of auditing a
+cryptographic scheme by computing an abelian-handle or Fourier-exposure score;
+(ii) a method of computing a parity-sector or non-abelian obstruction score and
+ranking schemes from the combined profile; (iii) a method of separating and
+reporting public compactness mechanisms from hardness mechanisms; and (iv) a
+system or non-transitory computer-readable medium storing instructions for
+cryptographic audit, ranking, parameter selection, and redesign recommendation.
 
 \section{Disclosure 8: Null-Boundary Mode Generator (Physical Device)}
 
@@ -786,6 +1374,43 @@ self-dual null locus carrying a non-classically-projectable lock-charge.
 transport channel to a phase channel at a lock ratio and driving to a self-dual
 null condition.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the null-boundary generator is built as a controlled physical assembly comprising
+a substrate, resonator, metamaterial region, circuit, photonic element, phononic
+element, piezoelectric element, superconducting element, or integrated
+optoelectromechanical component that carries at least one phase/comparison channel
+and at least one transport channel.  A controller coupled to memory stores a
+target lock ratio, a null-boundary set point, calibration data, drive waveforms,
+permitted operating windows, and readout thresholds.  A drive circuit, optical
+source, RF source, piezoelectric actuator, current source, strain actuator, or
+field source drives the transport channel and phase channel so that the controlled
+state \(\Sigma\) satisfies a transport--phase lock condition such as
+\[
+  D_u\Psi(\Sigma)=\kappa J_K\Psi(\Sigma)+\epsilon_{\rm lock},
+\]
+where \(\kappa\) is the selected lock ratio and \(\epsilon_{\rm lock}\) is a
+measured residual.  A null-control loop then adjusts frequency, phase, amplitude,
+bias, strain, temperature, cavity detuning, material state, or geometric tuning
+until a null residual, depth residual, signature-transition residual, or
+self-dual-locus error is below a selected threshold.  The system thereby
+distinguishes ordinary phase or transport resonances from a generated
+null-boundary carrier whose readout depends on the joint lock condition.
+
+The readout module may measure phase-winding count, transport progression,
+coherence lifetime, reproduction stability, interference contrast, resonance
+shift, mode-pair splitting, quality factor, sideband structure, matched-receiver
+response, or a computed lock-charge descriptor.  In a laboratory embodiment, a
+prototype is characterized by first measuring the uncoupled phase-channel
+response and uncoupled transport-channel response, then enabling the coupling
+element, sweeping the lock ratio and null-control drive, and recording the
+operating points at which the joint residual and null residual are minimized.  The
+output may be a lock-charge record, null-carrier detection event, calibration
+table, stability map, resonance map, matched-channel keying state, or fabrication
+or drive recommendation.  The same implementation can be drafted as a physical
+device, a control method for operating the device, a calibration method, a
+measurement method, or a non-transitory computer-readable medium storing
+instructions for the controller.
+
 \section{Disclosure 9: Compact-Dual Sensing and Measurement}
 
 \textbf{Method.}  A sensing or measurement method that reads a physical quantity as
@@ -795,6 +1420,36 @@ measurements that exploit the self-dual locus as a stable reference point.
 \textbf{Novelty:} measurement referenced to the self-dual locus / compact-dual phase
 cycle.  \textbf{Seed claim:} a measurement method referenced to a self-dual-locus
 condition of a compact-dual representation.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+a sensor includes a compact-dual reference element, a transducer exposed to a
+measurand, a drive or bias source, a detector, and a processor executing a lock,
+calibration, and readout routine.  The reference element may be an oscillator,
+resonator, cavity, interferometer, clock, MEMS or NEMS structure, superconducting
+or Josephson circuit, photonic or phononic lattice, metamaterial region,
+piezoelectric element, chemical binding region, or field-coupled device operated
+near a self-dual-locus condition.  The transducer converts the physical quantity
+to be measured into a perturbation of one or more sector coordinates
+\(\{q,u,\mathcal A,\Theta\}\), such as a phase shift, frequency shift, strain,
+transport change, depth/radial-load change, occupancy change, coupling change, or
+off-locus displacement.  The processor maintains a reference condition by
+feedback and computes a measurement value from the error signal, response jet, or
+difference between a baseline compact-dual state and an exposed compact-dual
+state.
+
+The method may be reduced to practice with conventional data-acquisition
+hardware: a digital or analog controller drives the reference element, samples
+the detector output, estimates a self-dual-locus residual, applies calibration
+coefficients, rejects out-of-window events, and writes a time series, event
+record, spectrum, field value, inertial value, strain value, chemical value,
+clock correction, uncertainty estimate, or alarm condition.  In a differential
+embodiment, a first compact-dual reference is shielded from the measurand and a
+second compact-dual reference is exposed, and the output is computed from the
+difference in phase-cycle count, mode occupancy, null residual, off-locus
+distance, or response-jet component.  In an array embodiment, multiple compact-dual
+sensors are addressed as rows of a sensor packet and fused into an image, field
+map, spectrum, navigation estimate, calibration standard, or environmental
+monitoring record.
 
 \section{Disclosure 10: Memristor and State-Dependent Device as an Engineered Transport--Phase Lock}
 
@@ -817,6 +1472,38 @@ compact-dual framework, including the off-locus predictor of hysteresis quality.
 engineered lock between a transport channel and a phase channel at a specified lock
 ratio, designed by specifying the transport--phase coupling of a compact-dual
 representation.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the device comprises electrodes, an active state-dependent medium, a geometry or
+stack defining a transport path, and an internal phase/comparison channel coupled
+to that transport path.  The active medium may include an oxide, solid
+electrolyte, ionic conductor, ferroelectric material, phase-change material,
+spintronic material, magnetic tunnel junction, two-dimensional material,
+polymeric medium, superconducting or Josephson element, piezoelectric element, or
+hybrid stack.  A design module receives a target current--voltage curve,
+state-retention target, switching threshold, endurance target, hysteresis window,
+or memory curve and converts that target into one or more compact-dual design
+variables including the transport--phase coupling \(H_{u\mathcal A}\), lock ratio
+\(\kappa\), allowable off-locus residual, state variable range, layer thickness,
+dopant concentration, ionic mobility, strain coupling, electrode geometry, and
+drive waveform.
+
+During operation, a controller applies voltage, current, optical, magnetic,
+thermal, strain, or RF drive signals and reads the resulting transport variable
+while tracking an internal phase or comparison coordinate.  The state evolution
+may be represented by a maintained-kernel update with a residual lock error,
+\[
+  D_u\Psi-\kappa J_K\Psi=\epsilon_{\rm mem},
+\]
+where a small residual corresponds to a sharp, reproducible, low-drift hysteresis
+loop and a larger residual predicts smeared, noisy, unstable, or history-dependent
+response.  The system may write a state by moving to a selected lock class, hold
+the state by remaining near that class, and read the state by measuring
+resistance, conductance, threshold, phase, impedance, capacitance, resonance,
+noise, or switching delay.  The output may be a fabricated device design, a
+process recipe, a control waveform, a compact-dual hysteresis descriptor, a
+quality metric, a programming table, a state-retention certificate, or a
+comparison between measured and predicted memristive behavior.
 
 \section{Disclosure 11: Null-Boundary Metamaterial}
 
@@ -847,6 +1534,35 @@ piezoelectric) and depth--configuration ($\Theta$--$q$, mechanical-resonance)
 couplings push the $\Theta$--$\mathcal A$ comparison plane onto its null cone, so the
 fabricated lattice is the design handle and the piezo is the drive.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the metamaterial is specified by a unit-cell library, lattice geometry, material
+composition, anisotropic tensor target, fabrication tolerance, and operating
+frequency band.  A design engine selects or optimizes unit cells so that the
+effective electromagnetic, optical, acoustic, elastic, phononic, mechanical, or
+electromechanical response has an indefinite signature and therefore a dispersion
+relation with a null cone or signature-transition surface.  The design engine may
+use effective-medium equations, finite-element simulation, finite-difference
+time-domain simulation, transfer-matrix simulation, band-structure simulation,
+measured S-parameters, ellipsometry, interferometry, diffraction data, or
+mechanical resonance data to compute a candidate null surface and to predict the
+drive settings needed to place a selected mode on or near that surface.
+
+The fabricated device may be a hyperbolic or ENZ optical stack, photonic crystal,
+phononic crystal, acoustic lattice, piezo-driven lattice, MEMS/NEMS resonator
+array, superconducting metamaterial, transmission-line lattice, plasma or
+polariton structure, strain-tuned metasurface, or integrated
+optoelectromechanical chip.  A controller drives the structure with optical, RF,
+electrical, mechanical, piezoelectric, thermal, magnetic, or strain input and
+adjusts bias, frequency, phase, amplitude, polarization, lattice strain, or
+material state to minimize a null-cone residual or to cross a selected
+signature-transition point.  A readout module detects the null-boundary operation
+by measuring transmission, reflection, scattering, near-field pattern, phase
+advance, group delay, coherence, mode-pair splitting, conjugate-mode exchange,
+resonance shift, quality factor, transport--phase correlation, or matched-channel
+response.  The output may be a fabricated metamaterial, lithography or
+microfabrication mask, unit-cell table, drive recipe, null-surface map,
+conjugate-pair certificate, carrier-generation event, or calibration record.
+
 \section{Disclosure 12: Self-Dual-Locus Stable-State Logic and Memory Device}
 
 \textbf{Device and method.}  A logic or memory device in which a stored or computed
@@ -863,6 +1579,37 @@ stability as a structural property of the duality rather than as an actively
 maintained condition.  \textbf{Seed claim:} a logic or memory device whose state is a
 self-dual-locus class of a compact-dual physical system and is stable as a fixed point
 of the compact-dual continuation.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the device comprises a compact-dual physical substrate, write circuitry, read
+circuitry, a controller, and memory storing a codebook that maps logical values,
+memory levels, or computational states to respective self-dual-locus classes of
+the substrate.  The substrate may be a memristive element, phase-change element,
+ferroelectric element, spintronic element, superconducting or Josephson element,
+metamaterial resonator, piezo-driven electromechanical element, photonic or
+phononic resonator, or integrated hybrid structure.  The controller stores for
+each class a write waveform, allowed lock or null residual, readout signature,
+retention threshold, refresh policy if any, and error-correction rule.  A write
+module applies voltage, current, optical, magnetic, thermal, strain,
+piezoelectric, RF, or combined drive to move the substrate from a first
+self-dual-locus class to a second class.  A verification module tests whether the
+post-write state lies within the permitted residual of the selected class before
+the state is accepted.
+
+The read module may detect resistance, conductance, impedance, capacitance,
+threshold voltage, switching delay, resonance frequency, quality factor, phase
+relation, mode occupancy, optical response, acoustic response, magnetic response,
+or a compact-dual class descriptor.  In a memory embodiment, a plurality of such
+devices is arranged as an addressable array, crossbar, register file, cache,
+nonvolatile memory block, or multi-level memory cell array, and peripheral
+circuits perform addressing, sense amplification, class discrimination, wear
+leveling, retention testing, and correction toward the nearest allowed
+self-dual-locus class.  In a logic embodiment, one or more input classes are
+driven through a controlled transition graph and the output class is read as a
+truth-table value, reversible-logic value, state-machine value, or analog
+computing result.  The output may be a stored bit or multi-level value, logic
+result, class certificate, retention certificate, stability map, programming
+table, error syndrome, corrected state, or device-design rule.
 
 \section{Disclosure 13: Piezo-Driven Compact-Dual Electromechanical Device}
 
@@ -899,6 +1646,39 @@ an oscillating piezoelectric transducer arranged so that the piezo charge--strai
 coupling and the structure's mechanical resonance drive a compact-dual comparison plane
 onto a target condition, including a self-dual null condition.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the device comprises a fabricated mechanical structure, one or more piezoelectric
+transducers, electrodes, drive circuitry, one or more phase or optical/electrical
+ports, one or more mechanical or optical sensors, and a controller storing a
+target compact-dual comparison-plane condition.  The fabricated structure may be
+a beam, membrane, cantilever, bulk resonator, phononic lattice, photonic lattice,
+metamaterial slab, MEMS/NEMS structure, surface-acoustic-wave structure,
+piezoelectric thin film, integrated optomechanical cavity, or stacked
+optoelectromechanical chip.  The controller drives the piezoelectric transducer
+with amplitude, frequency, phase, duty cycle, bias, or waveform selected to
+produce a configuration motion
+\[
+  q(t)=q_0+\Delta q\,s(t),\qquad u(t)=\dot q(t),
+\]
+and monitors the resulting charge--strain, phase--configuration, and
+depth--configuration responses through stored coupling descriptors such as
+\(H_{\mathcal A q}\), \(H_{\Theta q}\), \(H_{u\mathcal A}\), and response-jet
+blocks.
+
+The device may be calibrated by measuring mechanical resonance, electromechanical
+coupling, optical or RF phase shift, impedance, strain, displacement, temperature,
+and quality factor as the drive is swept.  A feedback loop then adjusts drive
+frequency, phase, amplitude, bias, optical detuning, or structural tuning to move
+the selected comparison plane to a target ordinary operating point, stable
+self-dual-locus point, transport--phase lock, or null-boundary condition.  The
+output may be a controlled mechanical state, optical phase shift, RF phase shift,
+null-boundary operating state, memristive lock state, stable memory class,
+transmitter modulation state, receiver readout state, calibration table, or
+fabrication/design file.  The same implementation can be claimed as an
+electromechanical device, an operating method, a calibration method, a controller,
+a sensor, an actuator, a compact-dual transducer, or a non-transitory
+computer-readable medium storing control instructions.
+
 \section{Disclosure 14: Compact-Dual Optoelectromechanical Transmitter}
 
 \textbf{Device and method.}  A transmitter in which the mechanical configuration
@@ -926,6 +1706,34 @@ sector to an electrical phase sector and a light source transducing that phase s
 to an optical carrier, optionally operated on a self-dual null condition to transmit a
 lock-charge carrier.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the transmitter comprises a data input, symbol encoder, drive controller,
+piezoelectric or strain transducer, mechanical configuration element, electrical
+phase path, light source, output optical path, and optional null-boundary
+controller.  The light source may be an LED, laser diode, VCSEL, integrated laser,
+micro-LED, quantum-dot emitter, resonant optical cavity, photonic integrated
+circuit, or other optical phase-sector source.  The mechanical configuration
+element may be a MEMS/NEMS resonator, piezoelectric membrane, acoustic resonator,
+phononic lattice, strain-optic waveguide, metamaterial element, or
+optoelectromechanical cavity.  The encoder maps input bits, symbols, timing
+marks, authentication tags, or calibration patterns to modulation states such as
+piezo drive amplitude, piezo drive phase, strain level, resonance detuning,
+optical phase, optical frequency, pulse timing, polarization, lock ratio, or
+self-dual-locus class.
+
+In an ordinary longitudinal mode, the controller operates the chain as a
+structurally modulated optical emitter and the emitted carrier is detected by
+ordinary optical receivers.  In a null-boundary mode, the controller additionally
+drives the comparison plane toward a stored null-boundary condition and encodes at
+least part of the information in a lock-charge or transport--phase correlation
+state that is intended for a matched compact-dual receiver.  A calibration loop
+may measure emitted optical power, optical phase, wavelength, sideband content,
+mechanical displacement, piezo current, impedance, temperature, coherence,
+null-residual, and lock residual, and may adjust source bias, piezo drive,
+detuning, or symbol timing.  The output may be an optical packet, modulated
+carrier, lock-charge symbol, calibration sequence, transmitter state record,
+channel-training record, or matched-channel handshake message.
+
 \section{Disclosure 15: Compact-Dual Optoelectromechanical Receiver and Matched Channel}
 
 \textbf{Device and method.}  A receiver that is the reverse chain of Disclosure~14,
@@ -951,6 +1759,35 @@ a receiver comprising a photovoltaic phase-sector detector coupled to a piezoele
 $\mathcal A$--$q$ transducer, and a matched transmitter--receiver pair operated on a
 shared self-dual null condition to carry a lock-charge channel unreadable by a classical
 receiver.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the receiver comprises an optical input, photodetector or photovoltaic phase
+detector, electrical phase path, piezoelectric or strain transducer, mechanical
+configuration element, compact-dual readout circuit, decoder, and controller.  The
+detector may be a photodiode, avalanche photodiode, PIN diode, photovoltaic
+element, superconducting detector, resonant photodetector, integrated photonic
+detector, camera pixel, or balanced detector.  The incoming optical carrier is
+converted into an electrical phase signal, the electrical phase signal drives the
+piezoelectric or strain transducer, and the transducer moves or biases the
+mechanical configuration element so that the receiver maps the incoming phase
+sector into a \(q\)-sector or compact-dual state.  The decoder reads ordinary
+amplitude, phase, frequency, timing, or polarization modulation in baseline mode,
+and reads lock-charge, coherence, reproduction stability, phase--configuration
+correlation, self-dual-locus class, or null residual in compact-dual matched mode.
+
+A matched-channel embodiment stores a shared target null condition, lock ratio,
+calibration sequence, timing window, allowed residual, and symbol codebook at the
+transmitter and receiver.  During acquisition, the receiver may scan bias,
+detuning, piezo phase, piezo amplitude, resonator frequency, optical phase, and
+null-boundary set point until a matched response is obtained; unmatched responses
+are rejected or treated as ordinary optical signals.  The system may output
+recovered data, confidence, matched-channel status, rejection status, channel
+state information, calibration updates, synchronization information, or an alarm
+indicating that the received carrier is not matched to the compact-dual condition.
+The same implementation can be claimed as a receiver, a receive method, a
+matched-channel communication method, a calibration method, a secure optical
+link, an optoelectromechanical sensor, or a non-transitory computer-readable
+medium storing receive and decode instructions.
 
 \textbf{Wave type.}  This transmitter/receiver (Disclosures~14--15) is a \emph{longitudinal}
 optoelectromechanical device: the optical phase-sector carrier propagates, and ordinary operation
@@ -995,6 +1832,40 @@ separated loci with a non-propagating configuration-sector defect at each, modul
 shared configuration drive, such that the correlation between the loci is carried by the
 single-objecthood of the pair off the phase-sector light-cone.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the channel comprises a first terminal, a second terminal, an engineered
+compact-dual substrate or coupled substrate pair, a dual-stable-pair initializer,
+configuration-sector defect generators, local readout circuits, a shared or
+matched \(q\)-sector drive, and a controller storing a target pair class,
+calibration table, allowed coherence residual, and modulation codebook.  The
+substrate may be a piezo-driven metamaterial, phononic lattice, superconducting
+or Josephson structure, topological mechanical structure, optical or acoustic
+metamaterial, strain-tuned resonator network, or hybrid structure in which two
+localized nodes can be assigned compact-dual involution partners.  The initializer
+drives the two nodes into a dual-stable class satisfying a stored pair condition,
+for example
+\[
+  C_{\rm pair}=\|\sigma(n_+)-n_-\|+\|\sigma(n_-)-n_+\|+\|K(n_+,n_-)-K_0\|,
+\]
+below a selected threshold, where \(K_0\) is the target maintained-kernel or
+closure-pair record.  A local defect generator pins or associates a
+non-propagating configuration-sector defect with each node while a coherence
+maintenance loop adjusts strain, bias, phase, temperature, resonator detuning, or
+piezo drive to keep the two nodes in the selected pair class.
+
+Operation may proceed by first forming and verifying the pair at short separation
+or within a single fabricated body, then increasing separation, adding shielding
+or isolation, and repeating the pair-coherence tests.  A modulation module
+applies a selected \(q\)-sector update, and readout modules at the two loci record
+configuration state, resonance, phase relation, defect occupancy, correlation
+signature, timing, noise, and environmental data.  The system may output a
+correlation record, modulation recovery record, pair-coherence certificate,
+failure/decoherence flag, calibration update, or channel state report.  Validation
+may include controls in which the pair is intentionally decohered, the
+configuration defect is removed, the lock condition is detuned, ordinary
+electromagnetic/acoustic/mechanical paths are shielded or delayed, and recovery of
+the imposed modulation is compared against ordinary propagation baselines.
+
 \section{Disclosure 17: Coherent Transverse Four-Sector-Cross Channel}
 
 \textbf{Device and method.}  A communication channel realized as a \emph{coherent transverse
@@ -1034,7 +1905,7 @@ transducer and an optical/electromagnetic transducer with a null-boundary depth 
 correlation between two loci being carried by the transverse coherence of the cross off the
 longitudinal phase-sector light-cone.
 
-\textbf{Implementation.}  A preferred physical substrate is a single fabricated slab carrying all
+\textbf{Implementation and reduction to practice.}  A preferred physical substrate is a single fabricated slab carrying all
 four sectors: a piezoelectric metamaterial body (the configuration sector $q$, driven by an AC piezo
 drive, the transport sector $u$); fabricated with an indefinite (hyperbolic / epsilon-near-zero)
 optical dispersion so the depth sector $\Theta$ is held at the self-dual null point; with integrated
@@ -1050,6 +1921,28 @@ device is distinguished from an ordinary speed-of-light acousto-optic transceive
 (i) a correlated receiver response earlier than the light-transit time $d/c$ across a gap with no
 connecting medium, and (ii) controllable recovery at the receiver of a modulation pattern imposed at
 the transmitter; absent both, it reduces to an ordinary longitudinal transceiver (Disclosures~14--15).
+
+In a concrete control implementation, each terminal includes a \(q\)--\(u\)
+mechanical/piezo arm, an \(\mathcal A\)--\(\Theta\) optical or electromagnetic
+comparison arm, a null-boundary actuator, local sensors, timing references, and a
+processor storing cross-state records.  A cross-forming routine excites the
+mechanical arm, locks the transport update to the comparison-plane rotation,
+drives the depth coordinate toward the stored null set point, and minimizes a
+cross residual such as
+\[
+  C_{\times}=\|D_u\Psi-\kappa J_K\Psi\|+\|\Theta-\Theta_{\rm null}\|
+    +\|R_{\rm left}-R_{\rm right}\|.
+\]
+The system may be calibrated with adjacent terminals, terminals on a common
+substrate, or separated terminals, and may sweep piezo amplitude, piezo phase,
+optical phase, cavity detuning, null-boundary drive, and strain-optic coefficient
+until the same cross-state record is reproducibly read at both ends.  The output
+may be a channel-ready certificate, modulation recovery record, coherence map,
+ordinary-transceiver fallback flag, fabrication recipe, or controller
+configuration.  Validation tests may include blocking or delaying longitudinal
+optical/EM paths, detuning one sector at a time, comparing against a conventional
+acousto-optic transceiver, and requiring both timing and pattern-recovery
+criteria before treating the response as a transverse four-sector-cross channel.
 
 \section{Disclosure 18: Modal Radial-Closure Termination (Effective Mass/Coupling Control)}
 
@@ -1069,6 +1962,36 @@ drive.  \textbf{Outputs:} a mode with controllably reduced/terminated radial clo
 self-dual null locus.  \textbf{Seed claim:} a method of locally modulating the
 effective mass/coupling of an engineered mode by driving it to a self-dual null
 condition that terminates its radial closure line.
+
+\textbf{Implementation and reduction to practice.}  In a concrete implementation,
+the device comprises an engineered mode-bearing substrate, a radial/depth-sector
+actuator, a phase or transport drive, one or more mode sensors, and a controller
+storing a target radial-closure set point.  The substrate may be a photonic,
+phononic, acoustic, superconducting, plasma, metamaterial, resonant-circuit,
+piezo-driven, or optomechanical structure supporting a selected mode whose
+frequency, phase, inertia-like response, effective index, group delay, force
+response, or coupling strength can be measured.  The controller identifies a mode
+record, couples the mode to a depth coordinate \(\Theta_{\rm eff}\), applies a
+null-boundary or radial-control drive, and estimates the effective closure state
+from measured resonance shift, phase delay, quality factor, mode splitting,
+effective-index change, acceleration response, or force response.  A feedback loop
+then adjusts drive amplitude, frequency, phase, bias, strain, optical detuning,
+plasma density, or material state to move \(\Theta_{\rm eff}\) toward the
+selected value.
+
+The method may be reduced to practice as a modal test bench in which the same
+mode is measured before, during, and after radial-control drive.  The system
+records a baseline mode response, applies the radial-closure modulation, measures
+the changed response, computes a coupling-change descriptor such as
+\[
+  \Delta G_{\rm eff}\propto e^{\Theta_{\rm eff,driven}}-e^{\Theta_{\rm eff,base}},
+\]
+and outputs a controlled-mode record, partial-termination record, stability
+record, calibration table, or use instruction.  Applications include tuning
+effective mass of quasiparticles or modes, reducing or increasing modal inertia,
+controlling coupling in optical/phononic/metamaterial resonators, isolating a
+mode from environmental coupling, and generating a radial-control primitive for
+Disclosures~19--21.
 
 \section{Disclosure 19: Null-Cone Propulsion and Dual-Frame Transit (Spacecraft)}
 
@@ -1102,6 +2025,37 @@ in an engineered self-dual null cone terminating its radial closure, such that
 the craft's proper-frame transit is superluminal while its observer-frame
 coordinate speed remains at most $c$, without external causality violation.
 
+\textbf{Implementation and reduction to practice.}  In a concrete implementation
+pathway, the system comprises a payload or test region, an enclosing or coupled
+null-cone shell, phase-sector drives, configuration-sector actuators,
+radial/depth-control elements, internal and external timing references, inertial
+or force sensors, field sensors, and a controller storing permitted null-cone
+set points and observer-frame safety limits.  The shell may be implemented as a
+piezo-driven metamaterial, ENZ or hyperbolic optical structure, phononic or
+acoustic lattice, superconducting or resonant structure, plasma shell,
+optoelectromechanical shell, or hybrid enclosure arranged so that the local
+comparison plane and depth sector can be driven toward a stored null condition.
+The controller may execute a staged operating sequence: characterize the payload
+region in ordinary operation; energize the phase, configuration, and radial
+control subsystems; minimize a shell residual and depth residual; monitor
+internal and external clocks or clock proxies; enforce that the external
+observer-frame coordinate speed remains at or below \(c\); and shut down or
+detune the drive when residual, thermal, coherence, structural, or causality
+limits are exceeded.
+
+Reduction-to-practice support may include simulation, subscale test cavities, and
+bench-scale payload regions before any craft-scale embodiment.  A simulation
+embodiment stores a finite-element, electromagnetic, mechanical, thermal, and
+compact-dual shell model, solves for null-cone operating windows, and outputs a
+drive recipe and stability certificate.  A bench embodiment measures changes in
+resonance, phase delay, time-rate proxy, inertial response, or radial-coupling
+response of a payload region as the enclosing shell is driven toward the null
+condition.  The output may be a null-shell operating record, proper-frame
+time-rate estimate, observer-frame safety record, radial-closure map, drive
+recipe, stability flag, or potential-construction flag indicating that
+macroscopic bulk coupling or coherent maintenance of the enclosing null cone has
+not been achieved for a given embodiment.
+
 \section{Disclosure 20: Tractor/Pressor Beam (Projected Radial-Coupling Gradient)}
 
 \textbf{Device and method.}  A beam apparatus that exerts a force on a remote target by projecting a
@@ -1117,6 +2071,48 @@ radial/gravitational coupling onto a target region, rather than by radiation pre
 gradients of conventional type.  \textbf{Seed claim:} a method of exerting force
 on a remote target by projecting a gradient of effective radial
 (mass/gravitational) coupling onto the target region.
+
+\textbf{Implementation and reduction to practice.}  In a concrete
+implementation, the beam apparatus comprises a source of phase-sector carrier
+energy, a radial/depth-sector modulator, a configuration-sector actuator, beam
+forming optics or phased emitters, target-tracking sensors, force or motion
+sensors, and a controller storing a target radial-coupling profile.  The carrier
+may be optical, electromagnetic, acoustic, plasma, phononic, microwave,
+terahertz, superconducting, or compact-dual phase structured; the carrier's
+ordinary momentum transfer is not the claimed force primitive, but is the
+delivery channel by which the radial-closure set point is projected and shaped.
+The controller defines a projected effective-depth field over the target region,
+for example
+\[
+  \Theta_{\rm eff}(\mathbf x,t)=\Theta_0+\delta\Theta_{\rm beam}(\mathbf x,t),
+  \qquad
+  \mathbf F_{\rm eff}(\mathbf x,t)\propto -\nabla G_{\rm eff}(\Theta_{\rm eff}),
+\]
+or an equivalent calibrated coupling descriptor, and drives the emitter array,
+phase mask, resonant cavity, plasma aperture, acoustic aperture, or metamaterial
+lens so that the gradient of \(G_{\rm eff}\) has the desired tractor, pressor, or
+positioning sign.  Target feedback may include Doppler shift, interferometric
+position, resonant-frequency shift, accelerometer output, phase delay, scattered
+field, temperature, radiation-pressure estimate, or compact-dual mode response.
+
+The method may be reduced to practice first on a modal or regional target rather
+than a macroscopic body.  A bench embodiment places a resonant target, suspended
+microbody, optical cavity, acoustic resonator, superconducting resonator,
+phononic element, plasma region, or metamaterial inclusion in the projected
+beam, records its baseline response, applies a shaped radial-coupling gradient,
+and compares the measured displacement, frequency shift, force response,
+coupling change, or phase response against controls in which the gradient is
+inverted, nulled, detuned, or replaced by an equal-power ordinary beam.  A
+simulation embodiment stores an electromagnetic/acoustic/plasma propagation
+model, a compact-dual radial-coupling field model, target material mode records,
+and a controller model; solves for beam profiles satisfying radiation-pressure,
+thermal, and safety constraints; and outputs a beam recipe, target-response
+prediction, gradient map, stability record, ordinary-force subtraction, or
+potential-construction flag.  Potential construction for bulk remote force is
+the coupling of the target's constituent modes to the projected radial-modulation
+region so that a net effective-coupling gradient acts on the bulk target; the
+apparatus and control method are nevertheless reducible to practice at the
+projected-field, modal-target, regional-target, and simulation levels.
 
 \section{Disclosure 21: Stasis Field (Engineered Deep-Radial-Closure Time Dilation)}
 
@@ -1142,6 +2138,46 @@ same $\Theta$ (radial-closure) lever as Disclosures~18--19 driven in the opposit
 enclosed region by engineering an increased effective radial-closure (deep
 effective gravitational) potential there, as the opposite-direction operation of
 the same radial-sector lever used for null-cone propulsion.
+
+\textbf{Implementation and reduction to practice.}  In a concrete
+implementation, the stasis apparatus comprises an enclosure or test region, a
+radial/depth-control shell or field region, phase-sector drives,
+configuration-sector actuators, thermal and structural controls, internal and
+external clock references, process-rate sensors, field sensors, and a controller
+storing a selected time-rate set point.  The shell may be implemented as a
+piezo-driven metamaterial, ENZ or hyperbolic optical structure, phononic or
+acoustic lattice, superconducting or resonant enclosure, plasma shell,
+optoelectromechanical cavity, high-field resonator, or hybrid structure.  The
+controller characterizes the enclosed region in baseline operation, drives the
+radial/depth sector away from the null condition and toward a stored deep-closure
+condition, monitors a calibrated time-rate descriptor
+\[
+  r_\tau=\frac{d\tau_{\rm inside}}{d\tau_{\rm outside}},
+  \qquad
+  \frac{\partial r_\tau}{\partial\Theta_{\rm eff}}<0,
+\]
+or an equivalent measured proxy, and adjusts drive amplitude, frequency, phase,
+bias, strain, detuning, plasma density, optical intensity, thermal state, or
+boundary condition to maintain a selected finite slowing ratio.  Internal
+proxies may include optical or microwave clocks, resonator frequencies, spin
+precession, photonic round-trip time, chemical reaction rate, diffusion rate,
+biological process rate, oscillator phase, or other calibrated process-rate
+records compared against exterior references.
+
+Reduction-to-practice embodiments include a simulation model, a subscale chamber,
+and a bench-scale rate-control cell.  The simulation embodiment stores a
+finite-element, electromagnetic, mechanical, thermal, compact-dual radial-depth,
+and process-rate model of the enclosure, solves for deep-closure operating
+windows, and outputs a stasis recipe, stability certificate, time-rate map, and
+safety envelope.  A bench embodiment measures an internal clock or process
+before, during, and after the deep-radial-closure drive; subtracts thermal,
+pressure, electromagnetic, vibration, and ordinary environmental effects; and
+reports a controlled time-rate record, preservation record, process-rate control
+record, calibration table, or failure/stability flag.  The apparatus may be
+claimed for finite controllable time-rate reduction, preservation, clock
+calibration, local process-rate control, and limiting approaches to arrest,
+without requiring an assertion that complete macroscopic time arrest has been
+experimentally achieved.
 
 \section{Common Elements and Definitions (for Claim Support)}
 
@@ -1234,6 +2270,37 @@ simulation workflow in which the compact-dual output initializes, constrains,
 preconditions, reduces the basis of, or selects inputs for DFT, Hartree--Fock,
 tight-binding, molecular-dynamics, finite-element, experimental, or fabrication
 steps.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an input
+parser receives a CIF file, XRD dataset, diffraction record, structure-factor
+table, molecular coordinate file, composition record, defect model, surface or
+interface model, or candidate-material list; a packet builder stores compact
+site, mode, capacity, occupancy, symmetry, reciprocal, source-coupling,
+screening, depth, and response-state rows in memory as arrays, sparse matrices,
+tensors, tables, or graph records; a transform engine forms the compact
+\(\mathrm{CP}^2\) packet, applies the dual map to obtain \(\mathrm{CH}^2\)
+reciprocal/depth initial conditions, and stores those conditions as numerical or
+symbolic descriptor rows; a property engine computes capacity constraints,
+spectral/depth order, screening corrections, self-dual-locus proximity,
+off-locus distance, response-jet blocks, and property descriptors; and an output
+engine writes a material-property vector, ranked candidate table, band-edge
+record, phonon or response spectrum, stability certificate, uncertainty flag,
+solver directive, or experiment/fabrication recommendation.
+
+\noindent Further implementation limitations include executing the workflow on a
+workstation, server, cloud service, GPU, FPGA, laboratory-instrument controller,
+materials-informatics database, design-automation pipeline, API service, or
+non-transitory computer-readable medium; using the computed compact-dual output
+to reject or rank candidate materials; generating an initial state, reduced
+basis, active subspace, preconditioner, constraint set, boundary condition,
+trust-region condition, mesh or sampling schedule, convergence target, or
+validation target for a downstream solver; exporting the output to a DFT,
+Hartree--Fock, tight-binding, molecular-dynamics, finite-element, synthesis,
+fabrication, robotic experiment, or laboratory notebook system; and updating
+only allowed screening, thermal, lattice, or response-renormalization terms in
+response to measured feedback while preserving the compact-capacity and
+noncompact-depth separation.
 
 \noindent\textbf{Fallback limitations.}  Useful narrowing positions include:
 receiving atomic number, isotope, charge state, oxidation state, stoichiometry,
@@ -1404,6 +2471,25 @@ biological states according to those quantities; and outputting a prediction,
 simulation trajectory, design decision, fidelity-escalation instruction, or
 recommended follow-up experiment.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an input
+module receives molecular, target, pathway, or cell records; a fidelity selector
+chooses single-site, molecular-complex, pathway, organelle, cell-compartment, or
+whole-cell resolution; a packet builder stores compact atom, residue, pocket,
+contact, occupancy, stereochemical, component, source-coupling, screening,
+transport, depth, phase, and response rows in memory; an interaction engine
+constructs single-entity, pairwise, or higher-order joint packets and computes
+response-jet descriptors; and an output engine writes binding, pose, activation,
+toxicity, pathway, cell-state, ranking, simulation, uncertainty, or
+fidelity-escalation records.  Further implementation limitations include
+deployment as local software, cloud software, a GPU/accelerator pipeline, API,
+database index, laboratory-information-management module, drug-screening service,
+or non-transitory computer-readable medium; exporting outputs to docking,
+molecular dynamics, quantum chemistry, free-energy, assay-design, robotic
+experiment, medicinal-chemistry, clinical-informatics, or cellular-modeling
+systems; and escalating only candidates or biological states whose off-locus
+class requires higher-fidelity computation.
+
 \noindent\textbf{Fallback limitations.}  Dependent scope can specify joint
 objects pairing a ligand with a pocket, protein, or receptor; a drug with a
 transporter; a neurotransmitter with a receptor or transporter; a substrate with
@@ -1542,6 +2628,27 @@ a predicted folded structure, domain fold, binding-compatible structure, ensembl
 representative, folding-path certificate, mutation effect, confidence score, or
 tractability classification.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an input
+module receives sequence, MSA, secondary-structure, mutation, ligand/cofactor,
+membrane/environment, PDB, predicted-structure, or experimental-constraint data;
+a chain builder stores residue, backbone, side-chain, contact, stereochemical,
+compact-capacity, solvent, membrane, ligand, and measured-constraint rows; a
+closure-state module creates an unfolded, stretched, partially folded,
+domain-level, membrane-bound, or ligand-bound candidate state; a differentiable
+folding engine computes closure residual, closure energy, response-jet
+derivatives, large-step updates, and local maintained-kernel refinement; and an
+output engine writes a folded structure, domain model, loop placement, side-chain
+placement, ensemble representative, trajectory, mutation-effect record,
+confidence score, reclosure certificate, uncertainty flag, or escalation
+directive.  Further implementation limitations include deployment as structural
+biology software, cloud software, GPU/accelerator workflow, API, database
+annotation service, laboratory pipeline, or non-transitory computer-readable
+medium; exporting outputs to molecular dynamics, refinement, protein-design,
+ligand-design, assay-design, or experimental-planning systems; and updating only
+allowed solvent, screening, contact, or response-renormalization terms from
+measured feedback.
+
 \noindent\textbf{Fallback limitations.}  Defensive dependent positions include
 using sequence, multiple-sequence alignment, predicted secondary structure,
 disulfide, covalent-link, residue-contact, ligand, cofactor, membrane, solvent,
@@ -1616,87 +2723,358 @@ maintained-kernel refinement, or call a conventional high-fidelity simulation.
 \subsection*{Disclosure 4: General Self-Dual-Locus Solver}
 
 \noindent\textbf{Independent claim spine.}  A solver or algorithm-design method
-may be claimed as receiving an eigenvalue, optimization, decision, search,
-arithmetic, chemical, molecular, structural, cryptographic, or algorithmic
-process to be represented; applying a mapping that forms a compact-dual sector or
-compact-dual packet with basis-relative compact and reciprocal readings;
-associating a solution, certificate, or governing primitive equation set with a
-self-dual-locus class, compact-dual fixed row, or reclosed row; evaluating a
-local condition on that class; deriving primitive equations for the represented
-algorithm, including one or more update, recurrence, comparison, constraint,
-spectral, response, projection, or certificate equations; computing a complexity
-profile from off-locus distance, sector coupling, noncompact depth, response
-order, or basis mismatch; and returning the solution, certificate, ranking,
-complexity estimate, primitive equation set, solver choice, or optimized
-algorithmic representation.  The common inventive step is the
-mapping-plus-local-readout architecture that replaces global search with a local
-self-dual-locus test while preventing basis confusion between compact localized
-data and noncompact reciprocal/depth data, and then uses the complexity readout
-constructively to expose and optimize the algorithm's primitive dynamics.
+may be claimed as receiving a target record describing an eigenvalue,
+optimization, constraint-satisfaction, decision, search, arithmetic, chemical,
+molecular, structural, cryptographic, physical, biological, machine-learning,
+program, circuit, protocol, proof, or algorithmic process to be represented;
+forming a compact-dual solver packet having a compact localized/projected basis
+for finite state labels, candidate rows, constraint rows, comparison nodes,
+recurrence nodes, certificate rows, boundary conditions, invariant rows, and
+finite capacity or finite symmetry data, and a noncompact reciprocal/depth basis
+for spectral order, recursion depth, search depth, coupling depth, response
+order, path length, entropy/geodesic profile, obstruction type, and off-locus
+distance; routing ordinary problem variables through compact
+\(\mathrm{CP}^2\)-type closure coordinates and noncompact \(\mathrm{CH}^2\)-type
+reciprocal/depth coordinates while preserving the compact/noncompact separation;
+associating a solution, witness, certificate, primitive equation set, optimized
+algorithm, or output state with a self-dual-locus class, compact-dual fixed row,
+reclosed row, or maintained-kernel condition; evaluating a local certificate
+condition on that class; deriving primitive equations for a represented
+algorithm; computing a complexity profile from off-locus, depth, entropy,
+response, coupling, or basis-mismatch data; and returning a solution,
+certificate, proof object, primitive equation set, complexity estimate, solver
+choice, optimized algorithmic representation, or instruction to escalate an
+off-locus subproblem.
 
-\noindent\textbf{Fallback limitations.}  The local condition may be a spectral
-spacing, rank condition, determinant condition, Gram condition, mode occupancy,
-degeneration, response-equation condition, primitive-update equation, or
-fixed-locus equality.  The solver may estimate difficulty from off-locus
-distance, choose among algorithms based on that estimate, produce a proof or
-certificate, or call a conventional solver only when the self-dual-locus
-condition is absent or inconclusive.  Algorithm-optimization embodiments include
-selecting a compact or reciprocal basis, eliminating or reducing recursion,
-lowering noncompact depth, separating hard and easy sectors, preconditioning an
-update equation, changing a step-size or continuation schedule, replacing a
-global search by a local closure test, or generating a simplified primitive
-equation system before implementation.
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an input
+module receives a matrix, graph, constraint system, optimization problem,
+arithmetic predicate, cryptographic specification, simulation model, source-code
+artifact, pseudocode, circuit, protocol transcript, proof state, or algorithm
+description; a packet builder stores compact candidate, state, constraint,
+witness, transition, branch, memory, certificate, invariant, and boundary rows
+and noncompact recursion, search, spectral, coupling, response, entropy,
+obstruction, and off-locus rows; a certificate engine tests a local self-dual or
+maintained-kernel condition; a primitive-equation engine derives update,
+transition, recurrence, branch, constraint, objective, memory, communication, or
+termination equations; a complexity engine computes an off-locus/depth/coupling
+profile; and an output engine writes a solution, witness, proof object,
+primitive equation list, optimized pseudocode, solver graph, state machine,
+circuit representation, kernel, schedule, complexity descriptor, or solver
+directive.  Further implementation limitations include deployment as an
+optimization library, compiler pass, program-analysis tool, theorem-proving
+assistant, cryptographic-analysis tool, automated solver service, cloud API,
+hardware/software design workflow, or non-transitory computer-readable medium;
+and exporting generated artifacts to a solver, proof checker, compiler, runtime,
+hardware-description tool, benchmark harness, or simulation system.
+
+\noindent\textbf{Fallback limitations.}  The local certificate condition may be a
+spectral spacing, rank condition, determinant condition, Gram condition, mode
+occupancy condition, degeneracy condition, congruence condition,
+response-equation condition, fixed-row equality, reclosure equality,
+maintained-kernel residual, primitive-update equation, invariant-preservation
+condition, boundary condition, or proof-certificate condition.  The solver may
+define \(\mathcal C_K(\Sigma)=\Pi_{\mathrm{cl}}(T_K(\Sigma))-\Sigma\), evaluate
+whether \(\mathcal C_K(\Sigma)\) vanishes or is below a threshold, and use the
+corresponding self-dual-locus, fixed, or reclosed row as the solution or
+certificate.  The method may produce a proof, certificate, witness, ranking,
+complexity class indicator, solver-selection decision, or failure/ambiguity flag.
+
+\noindent Further fallback limitations for solver-packet construction include
+encoding finite candidates, states, witness rows, comparison rows, branch rows,
+memory rows, transition rows, constraint rows, objective terms, boundary terms,
+operator entries, graph nodes, graph edges, circuit gates, protocol messages,
+proof steps, data-flow nodes, or recurrence states on the compact face; encoding
+search depth, recursion depth, branch depth, spectral depth, coupling depth,
+path length, traversal order, entropy, noncompact load, response order, or
+obstruction class on the noncompact face; and preventing the finite state or
+certificate data from being confused with noncompact traversal cost or search
+depth.
+
+\noindent Further fallback limitations for primitive-equation generation include
+deriving state-update equations, transition equations, recurrence equations,
+comparison equations, branch-selection equations, constraint-projection
+equations, objective-gradient equations, spectral equations, determinant
+equations, Gram equations, congruence equations, certificate equations,
+invariance equations, boundary equations, communication equations, memory-update
+equations, termination equations, or fixed-row equations from the compact-dual
+packet.  For discrete algorithms, the primitive equations may be extracted from
+transition rows and reciprocal/depth ordering rows.  For differentiable or
+continuous algorithms, the method may form response blocks \(R_a\), \(H_{ab}\),
+\(T_{abc}\), or higher jets to produce update, preconditioner, continuation,
+stability, and sensitivity equations.
+
+\noindent Further fallback limitations for complexity profiling include computing
+one or more of off-locus distance, noncompact depth, recursion depth, search
+depth, sector coupling, compact/reciprocal basis mismatch, response order, path
+entropy, sectoral geodesic entropy, degeneracy, branching count, witness size,
+certificate dimension, obstruction type, compact-to-reciprocal routing cost,
+memory-coupling cost, communication depth, or proof depth; using the profile to
+label a problem as easy, local, recursive, search-dominated, sampling-dominated,
+depth-dominated, coupling-dominated, basis-mismatched, off-locus, or requiring
+higher-fidelity computation; and returning the profile as a machine-readable
+descriptor, report, API result, solver directive, or optimization directive.
+
+\noindent Further fallback limitations for algorithm optimization include using
+the complexity profile to change compact basis, change reciprocal basis, split
+hard and easy sectors, collapse equivalent branches, remove or reduce recursion,
+lower noncompact depth, precondition an update equation, choose a continuation or
+step-size schedule, replace global search with a local closure test, memoize or
+cache compact rows, isolate an off-locus subproblem, select among solver families,
+generate a simplified primitive equation system, or call a conventional solver
+only for the off-locus or inconclusive portion.  The optimized output may be a
+new algorithm, modified pseudocode, primitive equation list, kernel, recurrence,
+state machine, circuit representation, constraint system, solver graph, proof
+strategy, parameter schedule, or implementation instruction.
+
+\noindent Further fallback limitations for target classes include applying the
+method to eigenvalue problems, matrix problems, graph problems, optimization
+problems, constraint-satisfaction problems, satisfiability problems, search
+problems, planning problems, dynamic programs, recurrence algorithms, arithmetic
+predicates, primality tests, cryptographic schemes, cryptographic audits,
+physical simulations, material-property predictions, molecular predictions,
+biomolecular folding predictions, biological interaction models, machine-learning
+models, program analysis, compiler optimization, circuit synthesis, protocol
+analysis, proof search, or automated theorem proving.
 
 \subsection*{Disclosure 5: Recursion-Free Spectral Primality and Arithmetic Methods}
 
 \noindent\textbf{Independent claim spine.}  A method may be claimed as receiving
-an integer $n$ or an arithmetic object; forming a coprimality indicator over
-$\mathbb Z/n$ using greatest-common-divisor evaluations; constructing a circulant
-or shift operator from that indicator; computing spectral values, distinct
-eigenvalue count, or an equivalent polynomial congruence; and deciding primality
-or another arithmetic predicate from a spectral spacing condition without
-factoring $n$.
+an integer \(n>1\), modular arithmetic object, residue table, or additive
+arithmetic query; constructing a compact-dual arithmetic packet having compact
+residue-node, cyclic-shift, gcd-admissibility, congruence, additive-channel, and
+certificate rows and noncompact spectral-order, divisor-depth,
+Ramanujan/Fourier-order, search-depth, and off-locus rows; computing the
+admissibility vector
+\[
+a_n(k)=
+\begin{cases}
+1, & \gcd(k,n)=1,\\
+0, & \gcd(k,n)>1,
+\end{cases}
+\]
+constructing the circulant or shift polynomial
+\[
+A_n=\sum_{k\in\mathbb Z/n\mathbb Z}a_n(k)S^k;
+\]
+computing eigenvalues, Ramanujan-sum values, distinct-eigenvalue count, a
+polynomial congruence, or a self-dual-locus certificate; deciding primality when
+the spectrum has the prime two-value spacing pattern, or when
+\(f_n(S)=\sum_{\gcd(k,n)=1}S^k\) satisfies the prime congruence
+\(f_n(S)\equiv J-I \pmod{S^n-I}\); and outputting prime/composite status,
+arithmetic predicate result, additive decomposition result, witness,
+certificate, validation level, tractability class, or follow-up solver
+instruction without first factoring \(n\).
 
-\noindent\textbf{Fallback limitations.}  Defensive forms include the criterion
-that primality corresponds to exactly two distinct eigenvalues; the congruence
-$f(S)\equiv J-I \pmod{S^n-1}$; use of DFT/Ramanujan-sum computations; reduction
-to Euler, Fermat, Miller--Rabin, AKS, or trial-division checks as validation
-levels; and additive predicates evaluated by coincident nodes carrying multiple
-summand channels.
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an input
+module receives an integer, batch of integers, modular object, primality query,
+or additive decomposition query; a residue engine stores residue and
+gcd-admissibility rows; a circulant or polynomial engine forms \(A_n\) or
+\(f_n(S)\); a spectral engine computes exact, modular, symbolic, DFT/FFT, or
+Ramanujan-sum descriptors; a certificate engine tests a two-value spectral
+spacing pattern, polynomial congruence, or off-locus obstruction; and an output
+engine writes a prime/composite decision, certificate, witness, ranked
+decomposition list, obstruction record, validation-level record, or secondary
+solver instruction.  Further implementation limitations include deployment as
+an arithmetic library, cloud number-theory service, cryptographic parameter
+validator, proof-assistant tactic, database index, batch-screening tool, hardware
+accelerator, API, or non-transitory computer-readable medium; using the output to
+reject invalid protocol parameters or certify prime parameters; and escalating
+only obstructed residue classes or inconclusive certificates to conventional
+search, primality, or factorization routines.
+
+\noindent\textbf{Fallback limitations.}  Defensive forms include excluding or
+including the zero residue by a fixed convention while separately handling the
+identity row; defining \(U(n)\) as the unit row of
+\(\mathbb Z/n\mathbb Z\); forming \(A_n\) as a circulant adjacency operator,
+cyclic convolution operator, modular shift operator, or polynomial in \(S\);
+computing the spectrum by exact integer arithmetic, modular arithmetic,
+symbolic polynomial arithmetic, DFT/FFT routines, Ramanujan-sum formulas, or
+distinct-eigenvalue counting; using the criterion that for prime \(p\) the
+eigenvalues of the corresponding admissibility circulant have values \(p-1\)
+and \(-1\); treating additional spectral values, improper degeneracies,
+off-locus rows, or non-prime congruence defects as composite indicators; and
+using Euler, Fermat, Miller--Rabin, AKS, trial division, elliptic-curve,
+or other primality or factorization checks only as secondary validation,
+fallback, or certificate comparison levels rather than as the primary spectral
+readout.
+
+\noindent Further fallback limitations for additive arithmetic predicates include
+representing two or more summand channels as coincident compact residue nodes,
+paired circulants, multi-channel circulants, tensor products, convolutions,
+Fourier products, or response packets; imposing constraints such as
+\(n=a+b\), prime-summand decomposition, coprime decomposition,
+twin-prime-like separation, parity restrictions, residue-class restrictions,
+or modular side conditions; computing channel overlap, channel capacity,
+admissible-pair count, obstruction rows, or ranked decompositions; and outputting
+one or more witnesses, a nonexistence certificate, a ranked list of candidate
+decompositions, or an instruction to escalate only the obstructed residue class.
+
+\noindent Further fallback limitations for complexity and readout include using
+the compact finite residue data as the directly evaluable portion of the
+calculation while representing divisor depth, search depth, repeated recursion,
+or hidden composite structure as noncompact/off-locus rows; detecting when an
+arithmetic query lies on a self-dual or spectrally closed locus; reducing the
+query to a primitive equation, circulant certificate, or finite spectral
+comparison when it is on the locus; and invoking factor search, recursive
+search, sieving, or a conventional number-theoretic solver only for an
+off-locus, inconclusive, or certificate-disagreement portion.
 
 \subsection*{Disclosure 6: Post-Quantum Cryptographic Method}
 
 \noindent\textbf{Independent claim spine.}  A cryptographic method may be claimed
-as generating a compact-dual Gram packet; deriving a public key from a
-determinant-lock quotient or projective invariant set of that packet; retaining
-as the secret key an antiunitary conjugation-parity class not lying in the
-unitary torus exposed to a quantum Fourier transform; encrypting by applying a
-torus mask or Schur-residual ciphertext carrier; and decrypting by applying the
-antiunitary conjugation relation that inverts or strips the mask.
+as generating a compact-dual Gram packet \(G\) having determinant-lock,
+projective-invariant, cyclic-phase, Schur-residual, characteristic-modulus,
+public-invariant, and hidden antiunitary parity rows; deriving a public key
+\(pk=Q(G)\) from a quotient, invariant, or public carrier that omits the hidden
+parity row; retaining as a secret key \(sk=\kappa(G)\) an antiunitary
+conjugation-parity class, parity-sector selector, or non-abelian sector row not
+lying in the public unitary torus; selecting a public torus mask, Schur-residual
+carrier, quotient carrier, projective carrier, or compact-dual message carrier;
+encrypting, encapsulating, signing, or authenticating by combining a message,
+shared-secret seed, challenge, or tag with the public carrier; using the secret
+relation \(\kappa t\kappa^{-1}=t^{-1}\), or an equivalent parity-sector
+inversion relation, to invert, strip, or test the mask; checking compact-dual
+reclosure, determinant-lock consistency, parity consistency, ciphertext
+validity, or authentication data; and outputting a plaintext, shared secret,
+signature verification result, authentication result, rejection signal, or
+key-confirmation result.
 
-\noindent\textbf{Fallback limitations.}  Dependent forms include publishing
-cyclic-phase classes, Schur residuals, characteristic-cubic moduli, or quotient
-Gram invariants; choosing parameters so the determinant-lock quotient controls
-size while parity controls hardness; using error correction, authentication, or
-hybrid key exchange around the carrier; and treating security reductions,
-noise regimes, and concrete parameter selection as implementation obligations
-rather than assumptions of the broad disclosure.
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which a
+key-generation module samples or derives \(G\), computes \(Q(G)\), serializes
+public invariants, retains \(\kappa\), and validates that the public quotient
+does not expose the hidden parity row; an encapsulation, encryption, signing, or
+authentication module samples a mask or challenge, combines it with a message or
+shared-secret seed and public carrier, and writes a ciphertext, encapsulation,
+signature, authenticator, or transcript; and a decapsulation, decryption,
+verification, or authentication module applies the secret parity relation,
+checks reclosure and determinant-lock consistency, and outputs plaintext,
+shared secret, verification result, authentication result, rejection signal, or
+key confirmation.  Further implementation limitations include deployment as a
+software library, hardware security module, smart-card, firmware routine,
+browser/client, server endpoint, accelerator, embedded device, cloud KMS, VPN,
+messaging protocol, code-signing system, hybrid protocol, or non-transitory
+computer-readable medium; emitting test vectors; applying domain separation,
+constant-time arithmetic, side-channel masking, rejection sampling, ciphertext
+validation, failure handling, and key rotation; and using the audit method of
+Disclosure~7 to reject unsafe parameter sets.
+
+\noindent\textbf{Fallback limitations.}  Defensive dependent forms include
+publishing determinant-lock quotients, projective invariants, cyclic-phase
+classes, Schur residuals, characteristic cubic or higher moduli, quotient Gram
+invariants, compact-dual public rows, or serialization of the public carrier;
+retaining as secret an antiunitary conjugation class, parity row, non-abelian
+sector row, determinant-lift selector, hidden sector lift, private reclosure map,
+or private inversion map; implementing the method as a key-encapsulation
+mechanism, public-key encryption scheme, signature scheme, authentication
+scheme, key-agreement method, identification protocol, password-authenticated
+exchange, or hybrid KEM; and surrounding the carrier with error correction,
+domain separation, randomness generation, rejection sampling, key confirmation,
+message authentication, CCA transformation, failure handling, side-channel
+masking, constant-time arithmetic, or hybrid classical/post-quantum wrapping.
+
+\noindent Further fallback limitations for security separation include selecting
+parameters so a determinant-lock quotient controls key size or public compactness
+while the hidden parity row controls inversion hardness; rejecting parameter sets
+for which the quotient leaks the parity row, exposes an abelian Fourier handle,
+linearizes into a ring/module problem, or admits an efficient hidden-subgroup,
+hidden-shift, period-finding, lattice, code, or meet-in-the-middle reduction;
+comparing public compactness against parity-sector hardness with the audit method
+of Disclosure 7; and outputting a parameter certificate, security level, warning,
+or redesign instruction when public efficiency and hidden hardness are not
+sufficiently separated.
+
+\noindent Further fallback limitations for implementation include deriving keys
+from seeds, deterministic expansion, transcript binding, version binding,
+domain-separated hashing, keyed hashing, randomness tests, rejection sampling,
+canonical encoding, ciphertext compression, decapsulation validation,
+malformed-key rejection, key rotation, stateless or stateful operation, software,
+hardware, firmware, smart-card, server, client, accelerator, cloud, embedded, or
+non-transitory computer-readable-medium implementation, and test vectors for
+key generation, encapsulation, decapsulation, signing, verification, rejection,
+and audit scoring.
 
 \subsection*{Disclosure 7: Cryptographic Audit and Ranking Method}
 
 \noindent\textbf{Independent claim spine.}  A computer-implemented audit method
-may be claimed as receiving a description of a cryptographic scheme or hard
-problem; identifying algebraic structures that provide compactness, public-key
-compression, or search space reduction; measuring abelian, unitary-phase,
-periodic, ring, module, group-action, or quantum-Fourier-reachable content;
-measuring non-abelian, antiunitary, parity, or conjugation-sector content; and
-outputting a vulnerability score, ranking, warning, or scheme-selection decision.
+may be claimed as receiving a cryptographic scheme, hard problem, key format,
+parameter set, reduction, protocol transcript, implementation description, source
+code artifact, library, standard, or candidate migration target; constructing a
+compact-dual audit packet having compact public-key, invariant, algebra,
+protocol, parameter, encoding, and efficiency rows and noncompact Fourier,
+period-finding, search-depth, abelian-handle, parity-sector, obstruction,
+reduction, side-channel, and off-locus rows; measuring the extent to which
+compactness, compression, or efficient operation is supplied by abelian,
+unitary-phase, Fourier-reachable, ring, module, cyclic, lattice, code,
+group-action, hidden-shift, hidden-subgroup, automorphism, or period structure;
+measuring the extent to which inversion hardness is supplied by non-abelian,
+antiunitary, parity, conjugation-sector, determinant-lock, obstruction, or
+self-dual-locus structure; computing a vulnerability, migration, or selection
+score; and outputting a ranking, warning, parameter recommendation, redesign
+recommendation, migration recommendation, audit report, API response, or
+procurement decision.
 
-\noindent\textbf{Fallback limitations.}  Defensive limits include flagging
-schemes whose efficiency comes from rings or modules, comparing alternative
-schemes by abelian-handle exposure, producing a report that separates size
-mechanisms from hardness mechanisms, and recommending a parity-sector or
-non-abelian construction when the abelian-handle score exceeds a threshold.
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a processor-executed workflow in which an ingestion
+module receives a cryptographic scheme, library, implementation, standard,
+protocol transcript, key-generation routine, source-code artifact, dependency
+manifest, or migration candidate; a parser extracts public-key structure,
+algebraic operations, compression mechanisms, reductions, parameter rows,
+implementation choices, and proof or benchmark records; an audit-packet builder
+stores compact public-key, invariant, algebra, protocol, parameter, encoding, and
+efficiency rows together with Fourier, period-finding, search-depth,
+abelian-handle, parity-sector, obstruction, reduction, leakage, side-channel, and
+off-locus rows; a scoring engine computes vulnerability, migration, or selection
+scores; and an output engine writes a human-readable report, machine-readable
+JSON object, dashboard record, CI finding, procurement ranking, migration plan,
+warning, parameter recommendation, or redesign instruction.  Further
+implementation limitations include deployment as a command-line audit tool, CI
+security check, cryptographic inventory scanner, standards-evaluation service,
+procurement tool, cloud API, library-analysis plugin, source-code review
+assistant, migration dashboard, or non-transitory computer-readable medium; and
+exporting findings to ticketing, compliance, procurement, key-management, build,
+or migration systems.
+
+\noindent\textbf{Fallback limitations.}  Defensive signal definitions include
+identifying ring multiplication, module structure, NTT/FFT basis, public Fourier
+basis, cyclic group action, abelian group action, commutative algebra, short
+period, low-dimensional public invariant, automorphism group, hidden subgroup,
+hidden shift, linear public relation, code automorphism, lattice reduction
+handle, meet-in-the-middle decomposition, or public compression map as an
+abelian or Fourier-exposed signal; identifying antiunitary conjugation, parity
+sector, non-abelian sector, determinant-lock lift, private reclosure map,
+obstruction row, self-dual-locus condition, noncommutative relation, or
+non-Fourier-reachable invariant as a hardness-supporting signal; and storing
+each signal with source evidence, confidence, affected parameter rows, and
+candidate mitigations.
+
+\noindent Further fallback limitations for scoring include computing
+\[
+V=w_AA+w_CC+w_FF-w_NN-w_PP+w_LL
+\]
+or another weighted, thresholded, rule-based, learned, calibrated, or
+standards-driven score, where \(A\) measures abelian exposure, \(C\) measures
+compression dependence, \(F\) measures Fourier or period reachability, \(N\)
+measures non-abelian hardness, \(P\) measures parity-sector hardness, and \(L\)
+measures leakage or implementation risk; separating key-size compactness,
+runtime efficiency, bandwidth efficiency, proof tightness, reduction type,
+implementation maturity, and side-channel exposure from mathematical hardness;
+flagging schemes whose efficiency mechanism and hardness mechanism are the same
+exposed algebraic handle; and ranking candidate schemes, parameter sets,
+libraries, standards, or migration plans by the resulting score.
+
+\noindent Further fallback limitations for outputs and deployment include
+producing a human-readable report, machine-readable JSON, API response, dashboard
+record, continuous-integration finding, procurement checklist, migration plan,
+standardization comment, parameter recommendation, patch recommendation,
+deprecation warning, or redesign instruction; validating scores against known
+attack catalogs, reduction literature, implementation audits, benchmark results,
+or internal test cases; and recommending a parity-sector, non-abelian,
+determinant-lock, compact-dual, or hybrid construction when an existing scheme
+has excessive abelian-handle, Fourier-handle, compression-leakage, or
+implementation-leakage exposure.
 
 \subsection*{Disclosure 8: Null-Boundary Mode Generator}
 
@@ -1708,6 +3086,32 @@ zero-depth condition; and a readout configured to detect a generated
 phase-locked null mode or lock-charge.  The defended novelty is producing a
 mode whose conserved quantity is a transport--phase correlation rather than a
 pure electromagnetic, pure mechanical, or pure gauge observable.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a device or controller workflow in which a substrate,
+resonator, metamaterial region, circuit, photonic element, phononic element,
+piezoelectric element, superconducting element, or integrated
+optoelectromechanical component provides the phase/comparison channel and the
+transport channel; a memory stores a target lock ratio, null-boundary set point,
+drive waveform, calibration table, and residual threshold; a drive circuit,
+optical source, RF source, piezoelectric actuator, current source, strain
+actuator, or field source applies the phase and transport drives; a control loop
+adjusts frequency, phase, amplitude, bias, strain, temperature, detuning, or
+material state until a lock residual or null residual is below threshold; and a
+readout circuit records phase-winding count, transport progression, coherence,
+reproduction stability, resonance shift, mode splitting, interference, or
+matched-receiver response.
+
+\noindent Further implementation limitations include first measuring uncoupled
+phase-channel and transport-channel responses, enabling the coupling element,
+sweeping the lock ratio, recording operating points at which the joint residual
+is minimized, storing a lock-charge descriptor, generating a null-carrier
+detection record, and outputting a calibration table, stability map, drive
+recipe, matched-channel state, or fabrication recommendation.  The same support
+can be drafted as a physical device, a method of operating or calibrating the
+device, a sensing method using the generated null mode, a controller, or a
+non-transitory computer-readable medium storing instructions for the control
+loop.
 
 \noindent\textbf{Fallback limitations.}  Implementations may use metamaterials,
 piezoelectric drives, optical phase sources, superconducting or resonant
@@ -1725,6 +3129,30 @@ system to a physical quantity; detecting a change in compact-dual mode occupancy
 phase-cycle count, local self-dual condition, or off-locus displacement; and
 converting the detected change into a measurement output.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a sensor system in which a compact-dual reference
+element is an oscillator, resonator, cavity, interferometer, clock, MEMS or NEMS
+structure, superconducting or Josephson circuit, photonic or phononic lattice,
+metamaterial region, piezoelectric element, chemical binding region, or
+field-coupled device; a transducer converts a measurand into a phase shift,
+frequency shift, strain, transport change, depth/radial-load change, occupancy
+change, coupling change, or off-locus displacement; a feedback loop maintains a
+self-dual-locus reference condition; and a processor computes a measurement from
+an error signal, response jet, mode-occupancy change, phase-cycle count, null
+residual, or difference between a baseline compact-dual state and an exposed
+compact-dual state.
+
+\noindent Further implementation limitations include using analog or digital data
+acquisition, lock-in detection, phase-locked loops, frequency counters, ADC/DAC
+electronics, calibration tables, temperature compensation, drift rejection,
+event-threshold logic, or array fusion; using a shielded reference and an exposed
+reference in a differential measurement; writing a time series, event record,
+spectrum, field value, inertial value, strain value, chemical value, clock
+correction, uncertainty estimate, image, map, or alarm condition; and deploying
+the method as an instrument, chip-scale sensor, laboratory measurement system,
+calibration standard, navigation sensor, environmental monitor, or
+non-transitory computer-readable medium.
+
 \noindent\textbf{Fallback limitations.}  Dependent claims may cover time and
 frequency references, inertial sensors, strain sensors, field sensors, chemical
 sensors, phase-noise references, calibration standards, lock-in detection, and
@@ -1739,6 +3167,33 @@ state-carrying progression; an internal phase or comparison channel; a material
 stack or geometry that establishes a controllable transport--phase coupling; and
 a controller or design method that selects a lock ratio to produce a target
 state-dependent resistance, hysteresis, or memory curve.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a memristive or state-dependent device having
+electrodes, an active medium, a transport path, and an internal phase or
+comparison channel; wherein the active medium comprises an oxide, solid
+electrolyte, ionic conductor, ferroelectric material, phase-change material,
+spintronic material, magnetic tunnel junction, two-dimensional material,
+polymeric medium, superconducting or Josephson element, piezoelectric element, or
+hybrid stack.  A design module may receive a target current--voltage curve,
+state-retention target, switching threshold, endurance target, hysteresis window,
+or memory curve and output a transport--phase coupling \(H_{u\mathcal A}\), lock
+ratio, off-locus residual limit, state-variable range, layer thickness, dopant
+concentration, ionic mobility, strain coupling, electrode geometry, or drive
+waveform.
+
+\noindent Further implementation limitations include applying voltage, current,
+optical, magnetic, thermal, strain, or RF drive; representing state evolution by
+a maintained-kernel lock relation with residual error; programming a state by
+moving the device to a selected lock class; holding the state by remaining near
+that class; reading resistance, conductance, threshold, phase, impedance,
+capacitance, resonance, noise, or switching delay; comparing measured hysteresis
+to predicted lock residual; and outputting a fabricated-device design, process
+recipe, programming table, control waveform, compact-dual hysteresis descriptor,
+quality metric, state-retention certificate, or redesign instruction.  The device
+may be claimed as memory, logic, neuromorphic hardware, an analog computing
+element, a sensor, a state-dependent circuit element, or a fabrication/design
+method.
 
 \noindent\textbf{Fallback limitations.}  Defensible dependent positions include
 mapping measured hysteresis to an off-locus quality metric; designing for sharp
@@ -1757,6 +3212,32 @@ signature-transition surface; a drive configured to place a mode on or near that
 null cone; and a readout for a null-boundary carrier, conjugate-pair signature,
 or lock-charge effect.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a design-and-fabrication workflow in which a unit
+cell library, lattice geometry, material composition, anisotropic tensor target,
+fabrication tolerance, and operating frequency band are received; a design engine
+selects or optimizes unit cells to produce an indefinite electromagnetic,
+optical, acoustic, elastic, photonic, phononic, mechanical, or
+electromechanical response; a simulation or measurement engine computes a
+dispersion relation, null cone, signature-transition surface, null residual, or
+conjugate-pair operating point; and a fabrication output generates a mask,
+lithography file, additive-manufacturing file, process recipe, unit-cell table,
+or assembly instruction.
+
+\noindent Further implementation limitations include using effective-medium
+calculation, finite-element simulation, finite-difference time-domain simulation,
+transfer-matrix simulation, band-structure simulation, measured S-parameters,
+ellipsometry, interferometry, diffraction data, or mechanical resonance data;
+fabricating a hyperbolic or ENZ optical stack, photonic crystal, phononic
+crystal, acoustic lattice, piezo-driven lattice, MEMS/NEMS resonator array,
+superconducting metamaterial, transmission-line lattice, plasma or polariton
+structure, strain-tuned metasurface, or integrated optoelectromechanical chip;
+driving the structure with optical, RF, electrical, mechanical, piezoelectric,
+thermal, magnetic, or strain input; and detecting operation by transmission,
+reflection, scattering, near-field pattern, phase advance, group delay,
+coherence, mode-pair splitting, conjugate-mode exchange, resonance shift,
+quality factor, transport--phase correlation, or matched-channel response.
+
 \noindent\textbf{Fallback limitations.}  Dependent embodiments include
 hyperbolic metamaterials, epsilon-near-zero structures, phononic lattices,
 strain-tuned optical lattices, piezo-driven unit cells, integrated emitters or
@@ -1773,6 +3254,31 @@ one of those classes; writing by driving the substrate from one class to another
 holding the state by the fixed-locus stability of the class; and reading the
 stored value by detecting the class, mode occupancy, resonance, phase relation,
 or self-dual condition.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a device having a compact-dual substrate, write
+circuitry, read circuitry, a controller, and memory storing a codebook mapping
+logical values, memory levels, or computational states to self-dual-locus
+classes.  The substrate may comprise a memristive, phase-change, ferroelectric,
+spintronic, superconducting, Josephson, metamaterial, piezo-driven,
+optoelectromechanical, photonic, phononic, or hybrid element.  A write module
+applies voltage, current, optical, magnetic, thermal, strain, piezoelectric, RF,
+or combined drive to move the substrate between classes; a verification module
+tests a class residual, lock residual, null residual, resonance signature, or
+readout signature; and a read module outputs a stored value, logical value,
+class descriptor, error syndrome, corrected state, or stability certificate.
+
+\noindent Further implementation limitations include arranging plural devices as
+an addressable array, crossbar, register file, cache, nonvolatile memory block,
+multi-level memory array, logic gate, reversible-logic element, state machine, or
+analog computing element; using peripheral circuits for addressing, sense
+amplification, class discrimination, wear leveling, retention testing, and
+correction toward the nearest allowed self-dual-locus class; reading resistance,
+conductance, impedance, capacitance, threshold voltage, switching delay,
+resonance frequency, quality factor, phase relation, optical response, acoustic
+response, or magnetic response; and outputting a programming table, retention
+map, truth table, corrected state, device-design rule, or non-transitory
+computer-readable control instructions.
 
 \noindent\textbf{Fallback limitations.}  Dependent forms include binary or
 multi-level memory, nonvolatile memory, logic gates, reversible switching,
@@ -1791,6 +3297,31 @@ mechanical stiffness or resonance loading representing the $\Theta$--$q$
 depth--configuration coupling; and a controller that drives a compact-dual
 comparison plane to a target condition, including a self-dual null condition.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a fabricated mechanical structure, one or more
+piezoelectric transducers, electrodes, drive circuitry, one or more phase or
+optical/electrical ports, one or more sensors, and a controller storing a target
+compact-dual comparison-plane condition.  The structure may comprise a beam,
+membrane, cantilever, bulk resonator, phononic lattice, photonic lattice,
+metamaterial slab, MEMS/NEMS structure, surface-acoustic-wave structure,
+piezoelectric thin film, integrated optomechanical cavity, or stacked
+optoelectromechanical chip.  The controller may drive amplitude, frequency,
+phase, duty cycle, bias, or waveform so the piezo transducer supplies the
+transport sector and the fabricated structure supplies the configuration sector.
+
+\noindent Further implementation limitations include storing or estimating
+coupling descriptors \(H_{\mathcal A q}\), \(H_{\Theta q}\),
+\(H_{u\mathcal A}\), response-jet blocks, mechanical resonance data,
+electromechanical coupling data, optical or RF phase-shift data, impedance,
+strain, displacement, temperature, and quality factor; adjusting drive frequency,
+phase, amplitude, bias, optical detuning, or structural tuning by feedback; and
+outputting a controlled mechanical state, optical phase shift, RF phase shift,
+null-boundary operating state, memristive lock state, stable memory class,
+transmitter modulation state, receiver readout state, calibration table, or
+fabrication/design file.  The support may be claimed as a device, operating
+method, calibration method, sensor, actuator, compact-dual transducer,
+controller, or non-transitory computer-readable medium.
+
 \noindent\textbf{Fallback limitations.}  Embodiments may specify drive amplitude,
 frequency, phase, resonance tuning, feedback locking, phononic or photonic
 metamaterial geometry, integrated optical sources or detectors, ENZ/hyperbolic
@@ -1806,6 +3337,29 @@ source that converts the electrical phase path into an optical carrier; a
 modulator that encodes data by changing the mechanical configuration, phase
 relation, or lock condition; and an output that emits the modulated optical
 carrier, optionally as a lock-charge carrier under a null-boundary condition.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a transmitter having a data input, symbol encoder,
+drive controller, piezoelectric or strain transducer, mechanical configuration
+element, electrical phase path, light source, optical output path, and optional
+null-boundary controller.  The light source may comprise an LED, laser diode,
+VCSEL, integrated laser, micro-LED, quantum-dot emitter, resonant optical cavity,
+photonic integrated circuit, or other optical source.  The mechanical element may
+comprise a MEMS/NEMS resonator, piezoelectric membrane, acoustic resonator,
+phononic lattice, strain-optic waveguide, metamaterial element, or
+optoelectromechanical cavity.  The encoder may map bits, symbols, timing marks,
+authentication tags, or calibration patterns to piezo amplitude, piezo phase,
+strain level, resonance detuning, optical phase, optical frequency, pulse timing,
+polarization, lock ratio, or self-dual-locus class.
+
+\noindent Further implementation limitations include operating in an ordinary
+longitudinal optical mode or in a null-boundary mode; measuring emitted optical
+power, phase, wavelength, sideband content, mechanical displacement, piezo
+current, impedance, temperature, coherence, null residual, or lock residual;
+adjusting source bias, piezo drive, detuning, symbol timing, or channel-training
+sequence; and outputting an optical packet, modulated carrier, lock-charge
+symbol, calibration sequence, transmitter state record, handshake message, or
+non-transitory computer-readable transmitter instructions.
 
 \noindent\textbf{Fallback limitations.}  Dependent forms include LED, laser,
 VCSEL, photonic integrated circuit, acousto-optic modulator, strain-optic
@@ -1823,6 +3377,29 @@ used to read a lock-charge, self-dual-locus state, or ordinary modulation; and a
 matched-channel embodiment in which a transmitter and receiver share a target
 self-dual null condition.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a receiver having an optical input, photodetector or
+photovoltaic phase detector, electrical phase path, piezoelectric or strain
+transducer, mechanical configuration element, compact-dual readout circuit,
+decoder, and controller.  The detector may comprise a photodiode, avalanche
+photodiode, PIN diode, photovoltaic element, superconducting detector, resonant
+photodetector, integrated photonic detector, camera pixel, or balanced detector.
+The decoder may read ordinary amplitude, phase, frequency, timing, or
+polarization modulation in baseline mode and may read lock-charge, coherence,
+reproduction stability, phase--configuration correlation, self-dual-locus class,
+or null residual in compact-dual matched mode.
+
+\noindent Further implementation limitations include storing a shared target null
+condition, lock ratio, calibration sequence, timing window, residual threshold,
+and symbol codebook; scanning bias, detuning, piezo phase, piezo amplitude,
+resonator frequency, optical phase, or null-boundary set point during acquisition;
+rejecting unmatched responses or treating them as ordinary optical signals; and
+outputting recovered data, confidence, matched-channel status, rejection status,
+channel state information, calibration updates, synchronization information, or
+an alarm.  The support may be claimed as a receiver, receive method,
+matched-channel communication method, calibration method, secure optical link,
+optoelectromechanical sensor, or non-transitory computer-readable medium.
+
 \noindent\textbf{Fallback limitations.}  Defensive limits include photovoltaic,
 photodiode, avalanche photodiode, superconducting detector, piezoelectric MEMS,
 phononic resonator, matched lock ratio, calibration handshake, coherence-based
@@ -1838,6 +3415,27 @@ non-propagating configuration-sector defect with each node; maintaining the two
 nodes as one coherent pair object; modulating a shared configuration sector; and
 reading correlated changes at the separated loci without relying on a
 longitudinal phase-sector carrier between them.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite first and second terminals, an engineered
+compact-dual substrate or coupled substrate pair, a dual-stable-pair initializer,
+configuration-sector defect generators, local readout circuits, a shared or
+matched \(q\)-sector drive, and a controller storing a target pair class,
+calibration table, allowed coherence residual, and modulation codebook.  The
+initializer may drive two nodes into a pair condition below threshold; the defect
+generators may pin non-propagating configuration-sector defects at the nodes; a
+coherence loop may adjust strain, bias, phase, temperature, resonator detuning,
+or piezo drive; and the readouts may record configuration state, resonance, phase
+relation, defect occupancy, timing, noise, and correlation signature.
+
+\noindent Further implementation limitations include forming and verifying the
+pair at short separation, on a common substrate, or across separated terminals;
+increasing separation after verification; intentionally decohering the pair as a
+control; removing or detuning the configuration defect; shielding or delaying
+ordinary electromagnetic, acoustic, optical, or mechanical paths; comparing
+timing and pattern recovery against ordinary propagation baselines; and outputting
+a correlation record, modulation recovery record, pair-coherence certificate,
+failure flag, calibration update, or channel state report.
 
 \noindent\textbf{Fallback limitations.}  Defensive scope can specify the potential
 construction as maintaining the pair as a single coherent object; use of
@@ -1857,6 +3455,28 @@ welding the arms by a transport--phase lock; maintaining the cross coherently
 between separated loci; modulating one end; and reading the same coherent cross
 at the other end.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a terminal or terminal pair including a \(q\)--\(u\)
+mechanical or piezoelectric arm, an \(\mathcal A\)--\(\Theta\) optical or
+electromagnetic comparison arm, a null-boundary actuator, local sensors, timing
+references, and a processor storing cross-state records.  A cross-forming routine
+may excite the mechanical arm, lock transport update to comparison-plane rotation,
+drive the depth coordinate to a stored null set point, minimize a transport--phase
+or cross residual, and read the same cross-state record at both ends.  The
+substrate may be a single fabricated slab, paired slabs, piezoelectric
+metamaterial, phononic/photonic lattice, ENZ or hyperbolic optical structure,
+integrated emitter/detector structure, strain-optic structure, or hybrid
+optoelectromechanical device.
+
+\noindent Further implementation limitations include sweeping piezo amplitude,
+piezo phase, optical phase, cavity detuning, null-boundary drive, and
+strain-optic coefficient; outputting a channel-ready certificate, modulation
+recovery record, coherence map, fallback flag, fabrication recipe, or controller
+configuration; and validating by blocking or delaying longitudinal optical/EM
+paths, detuning one sector at a time, comparing against a conventional
+acousto-optic transceiver, and requiring both timing and pattern-recovery
+criteria.
+
 \noindent\textbf{Fallback limitations.}  Embodiments include a single fabricated
 slab, paired slabs, piezoelectric/phononic metamaterials, ENZ or hyperbolic
 optical dispersion, integrated emitters and detectors, strain-optic coefficients
@@ -1872,6 +3492,28 @@ sector $\Theta$; applying a null-boundary or radial-control drive that moves
 $\Theta$ toward a self-dual null condition; thereby reducing, terminating, or
 modulating the mode's effective mass, inertial coupling, gravitational coupling,
 or radial closure load; and outputting or using the controlled mode.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite an engineered mode-bearing substrate, a radial or
+depth-sector actuator, a phase or transport drive, one or more mode sensors, and
+a controller storing a target radial-closure set point.  The substrate may be a
+photonic, phononic, acoustic, superconducting, plasma, metamaterial,
+resonant-circuit, piezo-driven, or optomechanical structure.  The controller may
+identify a mode record, couple the mode to \(\Theta_{\rm eff}\), apply a
+null-boundary or radial-control drive, estimate the closure state from resonance
+shift, phase delay, quality factor, mode splitting, effective index, acceleration
+response, force response, or coupling strength, and adjust drive amplitude,
+frequency, phase, bias, strain, optical detuning, plasma density, or material
+state by feedback.
+
+\noindent Further implementation limitations include recording a baseline mode
+response, applying radial-closure modulation, measuring the changed response,
+computing a coupling-change descriptor, outputting a controlled-mode record,
+partial-termination record, stability record, calibration table, or use
+instruction, and applying the method to quasiparticles, optical modes, phononic
+modes, acoustic modes, superconducting modes, plasma modes, resonant-circuit
+modes, metamaterial modes, environmental-isolation modes, or radial-control
+primitives for downstream devices.
 
 \noindent\textbf{Fallback limitations.}  Defensive limitations include operation
 only at the modal or regional level, not macroscopic weight cancellation; use in
@@ -1889,6 +3531,29 @@ self-dual null condition; maintaining the null condition sufficiently to give th
 enclosed region a null-mode proper-frame transit relation; and controlling motion
 so an external observer-frame coordinate speed remains at or below $c$.
 
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a payload or test region, an enclosing or coupled
+null-cone shell, phase-sector drives, configuration-sector actuators,
+radial/depth-control elements, internal and external timing references, inertial
+or force sensors, field sensors, and a controller storing permitted null-cone set
+points and observer-frame safety limits.  The shell may comprise a piezo-driven
+metamaterial, ENZ or hyperbolic optical structure, phononic or acoustic lattice,
+superconducting or resonant structure, plasma shell, optoelectromechanical shell,
+or hybrid enclosure.  The controller may characterize the payload region,
+energize phase/configuration/radial subsystems, minimize shell and depth
+residuals, monitor clocks or time-rate proxies, enforce an external speed limit
+at or below \(c\), and shut down or detune the drive when residual, thermal,
+coherence, structural, or causality limits are exceeded.
+
+\noindent Further implementation limitations include simulation, subscale test
+cavities, bench-scale payload regions, finite-element models, electromagnetic
+models, mechanical models, thermal models, compact-dual shell models, drive
+recipes, null-cone operating-window searches, resonance measurements, phase-delay
+measurements, inertial-response measurements, radial-coupling measurements,
+proper-frame time-rate estimates, observer-frame safety records, radial-closure
+maps, stability flags, and potential-construction flags for bulk coupling or
+coherent maintenance of an enclosing null cone.
+
 \noindent\textbf{Fallback limitations.}  Dependent support includes the
 piezo-driven configuration shell, optical/electromagnetic phase drive,
 hyperbolic/ENZ dispersion, null-boundary metamaterial, feedback stabilization,
@@ -1904,7 +3569,35 @@ target by an optical, electromagnetic, acoustic, plasma, or compact-dual phase
 carrier; shaping a spatial gradient of effective radial coupling across the
 target region; and producing or attempting to produce an attractive, repulsive,
 or positioning force from that gradient rather than from ordinary radiation
-pressure alone.
+pressure alone; measuring a target response; and adjusting the projected
+gradient in a feedback loop while accounting for ordinary radiation pressure,
+thermal, acoustic, electromagnetic, plasma, or mechanical forces.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite a phase-sector carrier source, radial/depth-sector
+modulator, configuration-sector actuator, beam-forming optics, phased array,
+metamaterial lens, acoustic or plasma aperture, target tracker, force or motion
+sensor, and controller storing a target radial-coupling profile.  The controller
+may compute or store a projected effective-depth field
+\(\Theta_{\rm eff}(\mathbf x,t)\), a coupling descriptor
+\(G_{\rm eff}(\Theta_{\rm eff})\), and a desired gradient
+\(-\nabla G_{\rm eff}\); may drive the emitter array, phase mask, resonant
+cavity, plasma aperture, acoustic aperture, or metamaterial lens to impose a
+tractor, pressor, or positioning sign; and may use Doppler, interferometric,
+resonant-frequency, accelerometer, scattered-field, phase-delay, temperature, or
+mode-response feedback to update the beam profile.
+
+\noindent Further implementation limitations include operating on a modal,
+regional, resonant, suspended, cavity, plasma, phononic, superconducting,
+metamaterial, or microbody target; recording a baseline target response;
+applying a shaped radial-coupling gradient; inverting or nulling the gradient as
+a control; comparing against an equal-power ordinary beam; subtracting ordinary
+radiation pressure, heating, acoustic pressure, electromagnetic force, and
+mechanical vibration; generating beam recipes, gradient maps, target-response
+predictions, stability records, ordinary-force subtraction records, and
+potential-construction flags; and implementing the method in simulation,
+laboratory bench apparatus, phased-array apparatus, or non-transitory
+computer-readable control instructions.
 
 \noindent\textbf{Fallback limitations.}  Defensive positions include tractor and
 pressor signs, scanning or shaped beams, phased arrays, resonant target
@@ -1920,7 +3613,36 @@ effective radial closure or deep effective gravitational potential; controlling 
 depth set point $\Theta$ so proper time, reaction rates, clocks, or physical
 processes inside the region slow relative to an exterior reference; monitoring
 the resulting time-rate ratio; and adjusting the drive to maintain a selected
-degree of slowing.
+degree of slowing while rejecting ordinary thermal, pressure, electromagnetic,
+chemical, vibration, or environmental explanations for the measured rate change.
+
+\noindent\textbf{Implementation and reduction-to-practice support.}  Claim
+support may expressly recite an enclosure or test region, a radial/depth-control
+shell or field region, phase-sector drive, configuration-sector actuator,
+thermal control, structural control, internal and external clock references,
+process-rate sensors, field sensors, and a controller storing a selected
+time-rate set point.  The shell may comprise a piezo-driven metamaterial, ENZ or
+hyperbolic optical structure, phononic or acoustic lattice, superconducting or
+resonant enclosure, plasma shell, optoelectromechanical cavity, high-field
+resonator, or hybrid structure.  The controller may characterize the enclosed
+region in baseline operation, drive the radial/depth sector toward a stored
+deep-closure condition, monitor \(d\tau_{\rm inside}/d\tau_{\rm outside}\) or a
+calibrated process-rate proxy, and adjust amplitude, frequency, phase, bias,
+strain, detuning, plasma density, optical intensity, thermal state, or boundary
+condition to maintain a selected finite slowing ratio.
+
+\noindent Further implementation limitations include using optical clocks,
+microwave clocks, resonator frequencies, spin precession, photonic round-trip
+time, chemical reaction rate, diffusion rate, biological process rate,
+oscillator phase, or other calibrated internal/external references; storing or
+executing finite-element, electromagnetic, mechanical, thermal, compact-dual
+radial-depth, and process-rate models; solving for deep-closure operating
+windows; outputting a stasis recipe, stability certificate, time-rate map,
+safety envelope, controlled time-rate record, preservation record, process-rate
+control record, calibration table, or failure/stability flag; and claiming the
+apparatus as a simulation system, subscale chamber, bench-scale rate-control
+cell, preservation chamber, process-rate-control device, or non-transitory
+computer-readable control medium.
 
 \noindent\textbf{Fallback limitations.}  Dependent forms include finite time
 dilation rather than full arrest, preservation chambers, process-rate control,

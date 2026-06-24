@@ -30,6 +30,9 @@
       box-sizing: border-box;
       min-height: 100vh;
     }
+    main.info-hidden {
+      grid-template-columns: minmax(720px, 1fr);
+    }
     .viewer-stack {
       display: grid;
       grid-template-rows: minmax(430px, 58vh) auto;
@@ -58,7 +61,7 @@
       position: absolute;
       z-index: 5;
       left: 12px;
-      top: 162px;
+      top: 150px;
       display: grid;
       gap: 5px;
     }
@@ -229,11 +232,104 @@
       font-size: 11px;
       line-height: 1.2;
     }
+    .annotation-panel {
+      position: absolute;
+      z-index: 3;
+      right: 12px;
+      top: 172px;
+      width: max-content;
+      max-width: min(360px, calc(100% - 104px));
+      box-sizing: border-box;
+      padding: 10px 11px;
+      border: 1px solid rgba(203, 213, 225, 0.92);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .annotation-panel[hidden] { display: none; }
+    .annotation-title {
+      margin: 0 0 5px;
+      font-size: 11px;
+      line-height: 1.15;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+    .annotation-cut {
+      margin: 0 0 7px;
+      font-size: 12px;
+      line-height: 1.25;
+      font-weight: 750;
+      color: #334155;
+    }
+    .annotation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .annotation-block {
+      min-width: 0;
+    }
+    .annotation-block b {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      line-height: 1.1;
+      color: #0f172a;
+    }
+    .annotation-panel pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 10.5px/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #334155;
+    }
+    .info-restore {
+      position: absolute;
+      z-index: 6;
+      top: 118px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      border-color: rgba(148, 163, 184, 0.82);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+      font-size: 15px;
+      line-height: 1;
+    }
+    .info-restore[hidden] { display: none; }
     .projection-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       min-height: 0;
+    }
+    .projection-title {
+      grid-column: 1 / -1;
+      margin: 0 0 2px;
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .projection-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 5px;
+      min-width: 0;
+    }
+    .projection-label {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #334155;
     }
     .projection-strip canvas {
       height: 155px;
@@ -246,6 +342,27 @@
       background: var(--panel);
       padding: 16px;
       overflow: auto;
+    }
+    aside[hidden] { display: none; }
+    .info-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .info-header h1 {
+      margin: 0;
+    }
+    .info-hide {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      color: #334155;
+      font-size: 17px;
+      line-height: 1;
     }
     h1 {
       margin: 0 0 4px;
@@ -347,16 +464,15 @@
         grid-template-columns: 1fr;
         height: auto;
       }
+      main.info-hidden {
+        grid-template-columns: 1fr;
+      }
       .viewer-stack {
         grid-template-rows: 68vh auto;
       }
       .view-menu {
         max-height: none;
         overflow: visible;
-      }
-      .view-presets {
-        top: 162px;
-        bottom: auto;
       }
       .view-key {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -365,12 +481,15 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
       }
+      .projection-title {
+        font-size: 14px;
+      }
       .projection-strip canvas { height: 160px; }
     }
   </style>
 </head>
 <body>
-<main>
+<main id="pageShell">
   <section class="viewer-stack">
     <div class="view-frame">
       <canvas id="view" width="1200" height="820" aria-label="Rotatable compact-dual 3D slice viewer"></canvas>
@@ -416,6 +535,8 @@
         </div>
         <div class="menu-group">
           <span class="menu-title">Show</span>
+          <button id="titleToggle" class="active" title="Show or hide the centered slice title">Title</button>
+          <button id="annotationToggle" class="active" title="Show or hide view annotations and equations">Annotations</button>
           <details class="overlay-picker" id="overlayPicker">
             <summary id="overlaySummary">Overlays</summary>
             <div class="overlay-menu" role="group" aria-label="Additional invariant slice overlays">
@@ -494,29 +615,75 @@
       <div class="legend view-key" aria-label="Compact-dual viewer key">
         <div><span class="swatch dash"></span>CH2 endpoint: boundary reading</div>
         <div><span class="swatch red"></span>CP2 endpoint: projective cap reading</div>
-        <div><span class="swatch green"></span>fixed locus / origin</div>
-        <div><span class="swatch" style="background:#f2c94c"></span>ramified Gaussian shadow</div>
-        <div><span class="swatch" style="background:#22d3ee"></span>split Gaussian shadow</div>
-        <div><span class="swatch" style="background:#d946ef"></span>inert Gaussian shadow</div>
-        <div><span class="swatch" style="background:linear-gradient(90deg,#2563eb,#e2e8f0,#f97316)"></span>signed invariant low / fixed / high</div>
-        <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#facc15)"></span>positive invariant weak / strong</div>
-        <div><span class="swatch" style="background:linear-gradient(90deg,#38bdf8,#e2e8f0,#f97316)"></span>3+1: geometry is V1,V2,V3; color reads scalar S</div>
       </div>
+      <div id="annotationPanel" class="annotation-panel" aria-label="Compact-dual equations">
+        <div class="annotation-title">Current cut</div>
+        <div id="annotationCut" class="annotation-cut"></div>
+        <pre id="annotationEquation"></pre>
+        <div class="annotation-grid">
+          <div class="annotation-block">
+            <b>CH2</b>
+            <pre>D- = 1 - rho^2
+K- = D-^(-3)
+R- = atanh(rho)
+endpoint: rho -> 1</pre>
+          </div>
+          <div class="annotation-block">
+            <b>CP2</b>
+            <pre>D+ = 1 + rho^2
+K+ = D+^(-3)
+T+ = atan(rho)
+endpoint: rho -> infinity</pre>
+          </div>
+        </div>
+      </div>
+      <button id="infoRestore" class="info-restore" hidden title="Show Compact Dual 3D Slice notes" aria-label="Show Compact Dual 3D Slice notes">i</button>
     </div>
     <section class="projection-strip" aria-label="Stereographic projection panels">
-      <canvas id="stereoCh2North" width="420" height="180" aria-label="CH2 north-pole stereographic projection"></canvas>
-      <canvas id="stereoCh2Equator" width="420" height="180" aria-label="CH2 equatorial stereographic projection"></canvas>
-      <canvas id="stereoCh2Iso" width="420" height="180" aria-label="CH2 isometric projection"></canvas>
-      <canvas id="stereoCp2North" width="420" height="180" aria-label="CP2 north-pole stereographic projection"></canvas>
-      <canvas id="stereoCp2Equator" width="420" height="180" aria-label="CP2 equatorial stereographic projection"></canvas>
-      <canvas id="stereoCp2Iso" width="420" height="180" aria-label="CP2 isometric projection"></canvas>
-      <canvas id="stereoOverlayNorth" width="420" height="180" aria-label="Overlay north-pole stereographic projection"></canvas>
-      <canvas id="stereoOverlayEquator" width="420" height="180" aria-label="Overlay equatorial stereographic projection"></canvas>
-      <canvas id="stereoOverlayIso" width="420" height="180" aria-label="Overlay isometric projection"></canvas>
+      <h2 class="projection-title">Stereographic Projections</h2>
+      <div class="projection-panel">
+        <div class="projection-label">Polar CH2</div>
+        <canvas id="stereoCh2North" width="420" height="180" aria-label="CH2 north-pole stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Equatorial CH2</div>
+        <canvas id="stereoCh2Equator" width="420" height="180" aria-label="CH2 equatorial stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Isographic CH2</div>
+        <canvas id="stereoCh2Iso" width="420" height="180" aria-label="CH2 isographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Polar CP2</div>
+        <canvas id="stereoCp2North" width="420" height="180" aria-label="CP2 north-pole stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Equatorial CP2</div>
+        <canvas id="stereoCp2Equator" width="420" height="180" aria-label="CP2 equatorial stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Isographic CP2</div>
+        <canvas id="stereoCp2Iso" width="420" height="180" aria-label="CP2 isographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Polar Overlay</div>
+        <canvas id="stereoOverlayNorth" width="420" height="180" aria-label="Overlay north-pole stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Equatorial Overlay</div>
+        <canvas id="stereoOverlayEquator" width="420" height="180" aria-label="Overlay equatorial stereographic projection"></canvas>
+      </div>
+      <div class="projection-panel">
+        <div class="projection-label">Isographic Overlay</div>
+        <canvas id="stereoOverlayIso" width="420" height="180" aria-label="Overlay isographic projection"></canvas>
+      </div>
     </section>
   </section>
-  <aside>
-    <h1>Compact Dual 3D Slice</h1>
+  <aside id="infoPanel">
+    <div class="info-header">
+      <h1>Compact Dual 3D Slice</h1>
+      <button id="infoHide" class="info-hide" title="Hide Compact Dual 3D Slice notes" aria-label="Hide Compact Dual 3D Slice notes">&times;</button>
+    </div>
     <p>
       Select a three-dimensional real slice of the four-real-dimensional
       compact-dual object.  Drag the canvas to rotate.
@@ -553,6 +720,10 @@
 <script>
 const canvas = document.getElementById("view");
 const ctx = canvas.getContext("2d");
+const pageShell = document.getElementById("pageShell");
+const infoPanel = document.getElementById("infoPanel");
+const infoHide = document.getElementById("infoHide");
+const infoRestore = document.getElementById("infoRestore");
 function panel(id, title, geometry, projection) {
   const panelCanvas = document.getElementById(id);
   return {
@@ -582,6 +753,13 @@ const netDensityEl = document.getElementById("netDensity");
 const netDensityValue = document.getElementById("netDensityValue");
 const sliceSelect = document.getElementById("sliceSelect");
 const fieldSelect = document.getElementById("fieldSelect");
+const titleToggle = document.getElementById("titleToggle");
+const annotationToggle = document.getElementById("annotationToggle");
+const annotationPanel = document.getElementById("annotationPanel");
+const annotationCut = document.getElementById("annotationCut");
+const annotationEquation = document.getElementById("annotationEquation");
+const viewMenu = document.querySelector(".view-menu");
+const viewPresets = document.querySelector(".view-presets");
 const overlaySummary = document.getElementById("overlaySummary");
 const overlayChecks = Array.from(document.querySelectorAll("input[data-overlay-slice]"));
 const modeButtons = Array.from(document.querySelectorAll("button[data-mode]"));
@@ -616,10 +794,15 @@ let networkMode = "off";
 let cameraMode = "orthographic";
 let fieldMode = "none";
 let sliceKey = "imz2";
+let showTitle = true;
+let showAnnotations = true;
+let showInfoPanel = true;
 let yaw = -0.65;
 let pitch = 0.42;
 let dragging = false;
+let dragMode = "rotate";
 let last = {x: 0, y: 0};
+let viewOffset = {x: 0, y: 0};
 let viewAnimation = null;
 let cinematicAnimation = null;
 let cinematicIndex = 0;
@@ -934,6 +1117,62 @@ function updateShellReadout() {
 
 function updateNetDensityReadout() {
   netDensityValue.textContent = String(netDensity());
+}
+
+function cutEquationText(key) {
+  if (key === "imz2") return "z1 = x + i y\nz2 = u + i v\ncut: Im z2 = v = 0";
+  if (key === "rez2") return "z1 = x + i y\nz2 = u + i v\ncut: Re z2 = u = 0";
+  if (key === "imz1") return "z1 = x + i y\nz2 = u + i v\ncut: Im z1 = y = 0";
+  if (key === "rez1") return "z1 = x + i y\nz2 = u + i v\ncut: Re z1 = x = 0";
+  if (key === "h3zero") return "H0/H3 = |z1|^2 - |z2|^2 = 0\nx^2 + y^2 = u^2 + v^2";
+  if (key === "h2zero") return "H2 = 2 Im(z1 conjugate(z2)) = 0\ny*u - x*v = 0";
+  if (key === "h1zero") return "H1 = 2 Re(z1 conjugate(z2)) = 0\nx*u + y*v = 0";
+  if (key === "shellFamily") return "rho^2 = |z1|^2 + |z2|^2\nD_epsilon = 1 + epsilon*rho^2\nshell family: rho fixed";
+  if (key === "bisectorPlus") return "B+ equality:\n|B+(z,e1)|^2 D(e2) = |B+(z,e2)|^2 D(e1)";
+  if (key === "bisectorMinus") return "B- equality:\n|B-(z,e1)|^2 D(e2) = |B-(z,e2)|^2 D(e1)";
+  if (key === "gaussianUnits") return "Gaussian-unit relative phase:\narg(z2/z1) in {0, pi/2, pi, 3pi/2}";
+  return sliceDefs[key]?.fixed || "";
+}
+
+function updateAnnotationPanel() {
+  annotationPanel.hidden = !showAnnotations;
+  annotationToggle.classList.toggle("active", showAnnotations);
+  if (annotationPanel.hidden) return;
+  const slice = sliceDefs[sliceKey] || sliceDefs.imz2;
+  annotationCut.textContent = slice.fixed;
+  annotationEquation.textContent = cutEquationText(sliceKey);
+}
+
+function updateTitleToggle() {
+  titleToggle.classList.toggle("active", showTitle);
+}
+
+function updatePresetOffset() {
+  const firstButton = presetButtons[0];
+  if (!viewMenu || !viewPresets || !firstButton) return;
+  const menuRect = viewMenu.getBoundingClientRect();
+  const frameRect = viewPresets.parentElement.getBoundingClientRect();
+  const buttonHeight = firstButton.getBoundingClientRect().height || 30;
+  const top = Math.ceil(menuRect.bottom - frameRect.top + buttonHeight);
+  viewPresets.style.top = `${top}px`;
+}
+
+function canvasTitleY() {
+  if (!viewMenu) return 112;
+  const menuRect = viewMenu.getBoundingClientRect();
+  const frameRect = canvas.parentElement.getBoundingClientRect();
+  return Math.max(84, Math.ceil(menuRect.bottom - frameRect.top + 20));
+}
+
+function setInfoPanelVisible(visible) {
+  showInfoPanel = visible;
+  pageShell.classList.toggle("info-hidden", !showInfoPanel);
+  infoPanel.hidden = !showInfoPanel;
+  infoRestore.hidden = showInfoPanel;
+  requestAnimationFrame(() => {
+    updatePresetOffset();
+    drawScene();
+  });
 }
 
 function coordinateLines(radii) {
@@ -1596,8 +1835,8 @@ function project(p, alreadyDisplay = false, geometry = "neutral") {
   const [x, y, z] = rotate(displayPoint);
   const scale = Math.min(canvas.width, canvas.height) * 0.42 * Number(zoomEl.value);
   return [
-    canvas.width * 0.50 + x * scale,
-    canvas.height * 0.51 - y * scale,
+    canvas.width * 0.50 + viewOffset.x + x * scale,
+    canvas.height * 0.51 + viewOffset.y - y * scale,
     z
   ];
 }
@@ -1934,8 +2173,6 @@ function drawOneStereoPanel(panel) {
   pctx.fillStyle = "#ffffff";
   pctx.fillRect(0, 0, w, h);
   if (cameraMode !== "cinematic") {
-    drawPanelText(pctx, panel.title, w / 2, 18, colors.ink, 14, "center", "750");
-    drawPanelText(pctx, projectionSubtitle(panel), w / 2, 38, "#64748b", 11, "center", "500");
     drawStereoReference(panel);
   }
 
@@ -1981,29 +2218,15 @@ function drawScene() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const slice = sliceDefs[sliceKey];
   const cinematic = cameraMode === "cinematic";
+  updateAnnotationPanel();
   const spacetimeView = isSpacetimeView();
-  const coordText = spacetimeView
-    ? "3+1 projection: only V_i=<z|sigma_i|z> are rendered; scalar S=<z|z> is a color readout"
-    : coordMode === "hermitian"
-    ? "Hermitian: (2Re z1z2*, 2Im z1z2*, |z1|^2-|z2|^2)"
-    : coordMode === "metric"
-      ? "Metric emphasis: CH2 radial depth opens, CP2 radial depth closes"
-      : `Affine: (${slice.labels.join(", ")})`;
-
-  if (!cinematic) {
-    const title = spacetimeView
-      ? "Projected spacetime mode: full compact-dual frame"
-      : `Formal 3D slice: ${slice.fixed}`;
-    drawText(title, canvas.width / 2, 112, colors.ink, 24, "center", "750");
-    drawText(`${coordText}; drag to rotate`, canvas.width / 2, 144, "#64748b", 14, "center", "500");
-    drawText(`camera: ${cameraMode}`, canvas.width - 38, 112, "#64748b", 12, "right", "650");
-  }
-  if (!cinematic && fieldMode !== "none") {
-    drawText(`invariant field: ${fieldDefs[fieldMode].label}`, canvas.width - 38, 134, "#64748b", 12, "right", "650");
-  }
-  const overlayCount = selectedOverlaySliceKeys().length;
-  if (!cinematic && overlayCount) {
-    drawText(`overlays: ${overlayCount}`, canvas.width - 38, 156, "#64748b", 12, "right", "650");
+  const title = spacetimeView
+      ? "Slice: 3+1 projection"
+      : `Slice: ${slice.fixed}`;
+  const titleY = canvasTitleY();
+  if (showTitle) {
+    drawText("CH2/CP2 Compact Dual", canvas.width / 2, titleY, "#64748b", 20, "center", "800");
+    drawText(title, canvas.width / 2, titleY + 25, "#64748b", 14, "center", "700");
   }
 
   const surfaceAlpha = Number(opacityEl.value);
@@ -2058,24 +2281,12 @@ function drawScene() {
     : coordMode === "hermitian"
     ? ["H1", "H2", "H3"]
     : slice.labels;
-  if (!cinematic) {
+  if (!cinematic && showAnnotations) {
     drawAxisLabel([1.24, 0, 0], axisLabels[0]);
     drawAxisLabel([0, 1.24, 0], axisLabels[1]);
     drawAxisLabel([0, 0, 1.24], axisLabels[2]);
   }
 
-  const leftLabel = mode === "cp2" ? "" : "CH2: open 3-ball, endpoint is boundary";
-  const rightLabel = mode === "ch2" ? "" : "CP2: affine compact slice, endpoint is projective cap";
-  if (!cinematic && leftLabel) drawText(leftLabel, 38, canvas.height - 118, colors.blue, 15, "left", "650");
-  if (!cinematic && rightLabel) drawText(rightLabel, canvas.width - 38, canvas.height - 118, colors.red, 15, "right", "650");
-  const endpointText = spacetimeView
-    ? "Only V1,V2,V3 are geometric axes; S is the projected time scalar readout"
-    : coordMode === "hermitian"
-      ? "Hermitian lift of the same selected slice"
-    : coordMode === "metric"
-      ? "same endpoint, opposite metric depth"
-      : "same drawn endpoint sphere, two readings";
-  if (!cinematic) drawText(endpointText, canvas.width / 2, canvas.height - 92, "#64748b", 13, "center", "500");
   drawStereoPanels();
 }
 
@@ -2088,6 +2299,7 @@ function resize() {
     panel.canvas.width = Math.floor(panelRect.width);
     panel.canvas.height = Math.floor(panelRect.height);
   }
+  updatePresetOffset();
   drawScene();
 }
 
@@ -2138,6 +2350,26 @@ overlayChecks.forEach(check => {
   });
 });
 
+titleToggle.addEventListener("click", () => {
+  showTitle = !showTitle;
+  updateTitleToggle();
+  drawScene();
+});
+
+annotationToggle.addEventListener("click", () => {
+  showAnnotations = !showAnnotations;
+  updateAnnotationPanel();
+  drawScene();
+});
+
+infoHide.addEventListener("click", () => {
+  setInfoPanelVisible(false);
+});
+
+infoRestore.addEventListener("click", () => {
+  setInfoPanelVisible(true);
+});
+
 fieldSelect.addEventListener("change", () => {
   fieldMode = fieldSelect.value;
   drawScene();
@@ -2158,6 +2390,7 @@ reset.addEventListener("click", () => {
   stopCinematic();
   yaw = -0.65;
   pitch = 0.42;
+  viewOffset = {x: 0, y: 0};
   setPresetActive("iso");
   zoomEl.value = "1.05";
   opacityEl.value = "0.06";
@@ -2180,6 +2413,10 @@ reset.addEventListener("click", () => {
   cameraButtons.forEach(b => b.classList.toggle("active", b.dataset.camera === cameraMode));
   fieldMode = "none";
   fieldSelect.value = fieldMode;
+  showTitle = true;
+  updateTitleToggle();
+  showAnnotations = true;
+  updateAnnotationPanel();
   drawScene();
 });
 
@@ -2187,12 +2424,14 @@ zoomEl.addEventListener("input", drawScene);
 opacityEl.addEventListener("input", drawScene);
 
 canvas.addEventListener("pointerdown", ev => {
+  if (ev.button !== 0) return;
   cancelViewAnimation();
   stopCinematic();
   cameraMode = "orthographic";
   setCameraActive();
   clearPresetActive();
   dragging = true;
+  dragMode = ev.shiftKey ? "pan" : "rotate";
   last = {x: ev.clientX, y: ev.clientY};
   canvas.setPointerCapture(ev.pointerId);
 });
@@ -2202,14 +2441,26 @@ canvas.addEventListener("pointermove", ev => {
   const dx = ev.clientX - last.x;
   const dy = ev.clientY - last.y;
   last = {x: ev.clientX, y: ev.clientY};
-  yaw += dx * 0.008;
-  pitch += dy * 0.008;
-  pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  if (dragMode === "pan") {
+    viewOffset.x += dx;
+    viewOffset.y += dy;
+  } else {
+    yaw += dx * 0.008;
+    pitch += dy * 0.008;
+    pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  }
   drawScene();
 });
 
 canvas.addEventListener("pointerup", ev => {
   dragging = false;
+  dragMode = "rotate";
+  try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+});
+
+canvas.addEventListener("pointercancel", ev => {
+  dragging = false;
+  dragMode = "rotate";
   try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
 });
 
@@ -2227,6 +2478,7 @@ canvas.addEventListener("wheel", ev => {
 }, {passive: false});
 
 window.addEventListener("resize", resize);
+updateTitleToggle();
 updateShellReadout();
 updateNetDensityReadout();
 updateOverlaySummary();

@@ -30,8 +30,8 @@
 \newcommand{\g}{\mathfrak}
 \newcommand{\dd}{\,\mathrm d}
 
-\title{\textbf{Two Bases and a Projection}\\
-\large The Complex Hyperbolic Plane, Its Compact Dual, and the Emergence of Space--Time}
+\title{\textbf{The \(\CH^2/\CP^2\) Compact-Dual Object and the \(3+1\) Projection}\\
+\large Basis Confusion, Wave--Particle Duality, and Space--Time from Stabilizer Rotation}
 \author{Karl J. Kreder III}
 \date{June 2026}
 
@@ -39,71 +39,159 @@
 \maketitle
 
 \begin{abstract}
-We study the relationship between the complex hyperbolic plane $\CH^2$, its compact dual $\CP^2$, and
-the physical space--time read from them.  The two spaces are the noncompact and compact real forms of a
-single complexified geometry, related by the Cartan continuation $\g p\to i\g p$; we treat them as two
-\emph{bases} for one structure --- $\CH^2$ the reciprocal (frequency, wave) basis and $\CP^2$ the
-compact (real, particle) basis --- and we argue that a physical quantity is well defined only relative
-to a basis, with comparison across bases requiring the dual map and never a direct identification.  The
-central construction is the projection of $\CP^2$ to space--time \emph{through rotation}: no coordinate
-of the four-real-dimensional space is intrinsically spatial, but the composite of the stabilizer
-rotations decomposes the frame into a three-dimensional rotational vector and a one-dimensional
-invariant scalar, producing three interchangeable spatial directions sharing one unit and one distinct
-time direction, with Lorentzian signature inherited from the compact/noncompact split.  The time
-direction is the invariant scalar, conjugate to the stabilizer phase, so proper time along it is a
-phase-cycle count --- the same operational quantity that defines the SI second by atomic oscillation;
-this fixes the unit of the projected frame from a single time anchor.  We develop the geometry, the
-signature, and this time-unit identification as an ordered sequence of definitions and theorems after
-an intuitive introduction, and we separate them explicitly from the physical interpretation that
-follows.  Comparison with
-established physics is deferred to the end: the wavefunction picture is written in the reciprocal
-$\CH^2$ basis and the space--time picture in the projected $\CP^2$ basis, so they are dual descriptions
-of one structure rather than competitors; wave--particle duality is the dual map itself; and the
-persistent difficulty of matching the two pictures directly is, on this reading, the expectation that
-two bases should agree without the transform between them.
+This paper advances two linked theses.  The first is diagnostic: the persistent
+obstruction at the interface between the wavefunction calculus of quantum
+mechanics and the space--time calculus of relativity is not a failure of either
+framework, but the unrecognized consequence of operating across two conjugate
+mathematical bases.  The second is constructive: the \(\CH^2/\CP^2\)
+compact-dual object carries the symmetry content needed to generate the
+kinematics of physics.  Its compact/noncompact Cartan split, shared \(\Uu(2)\)
+stabilizer, \(\SU(2)\cong\SO(3)\) rotational decomposition, residual \(\Uu(1)\)
+phase, compact finite representations, and reciprocal depth variables supply
+the machinery from which wave/particle readings, \(3+1\) projection, Lorentzian
+signature, phase-time, internal Lie-algebra symmetry content, and finite shell
+capacities are read.
+
+The underlying structure is a single complexified geometry with two real forms:
+the noncompact reciprocal basis \(\CH^2\) and the compact dual basis
+\(\CP^2\).  Continuous wave dynamics, including the Schrodinger and Dirac
+representatives, natively inhabit \(\CH^2\), while discrete properties,
+particle readouts, and classical space--time, including the Newton and Einstein
+representatives, are projected through the compact dual \(\CP^2\).
+
+We prove that no coordinate of the four-real-dimensional compact frame is
+intrinsically spatial.  Instead, the action of the natural \(\Uu(2)\) stabilizer
+decomposes the Hermitian frame into a three-dimensional rotational vector and a
+one-dimensional invariant scalar, producing a \(3+1\) space--time with
+Lorentzian signature from the compact/noncompact Cartan split.  Wave--particle
+duality, the quantum measurement problem, and the unification barrier are then
+identified as direct artifacts of basis confusion: reciprocal-basis objects are
+being demanded in compact-basis form without applying the dual map.  Governing
+closure equations are native to \(\CH^2\), sieved by the compact dual
+\(\CP^2\), and only then projected into the \(3+1\) readout; laws written solely
+inside projected space--time are therefore effective shadows of a
+mathematically lossy projection that convolves four independent upstream
+degrees into a \((3,1)\)-signature readout, not closure-complete rules.
+Standard physical descriptions do not need to be forced into direct agreement;
+they are unified as conjugate readings of one geometric object through the
+compact-dual transform relating \(\CH^2\) and \(\CP^2\).
 \end{abstract}
 
-\tableofcontents
+\section{Basis confusion and kinematic generation}
 
-\section{Introduction (intuitive)}
+This paper has two linked theses.  The first is diagnostic: the central
+obstruction in modern physics is not that the wavefunction calculus and the
+space--time calculus are separately wrong.  They work because each is written in
+its own native basis.  The obstruction is that the two calculi are conjugate and
+have been required to meet directly, without the compact-dual transform between
+them.
 
-Before any formalism, here is the picture in plain terms.
+The second thesis is constructive: the \(\CH^2/\CP^2\) compact-dual object is
+not merely a reinterpretation of existing physics.  It carries the symmetry
+machinery needed to generate physical kinematics.  The compact/noncompact
+Cartan split, shared \(\Uu(2)\) stabilizer, rotational
+\(\SU(2)\cong\SO(3)\) decomposition, residual \(\Uu(1)\) phase, compact finite
+representations, and reciprocal depth variables are the structures from which
+wave/particle readings, \(3+1\) projection, Lorentzian signature, phase-time,
+internal Lie-algebra symmetry content, and finite shell capacities are read.
 
-Imagine that the fundamental arena of physics is not space--time but a curved space of comparisons ---
-a space whose points are not ``places'' but ways one configuration overlaps another.  This is the
-reciprocal, or frequency, side of the world: the side on which a thing is described by how it resonates
-and overlaps, not by where it sits.  Call it $\CH^2$.  On this side, objects are spread out; they carry
-phase and frequency; they look like \emph{waves}.
+The ten structural claims supporting these theses are:
+\begin{enumerate}[leftmargin=2.2em]
+\item The underlying object has two real-form bases.  The noncompact reciprocal
+basis is \(\CH^2=\SU(2,1)/\Uu(2)\); the compact dual basis is
+\(\CP^2=\SU(3)/\Uu(2)\).  They are related by \(\g p\to i\g p\), not by
+identity.
+\item Continuous wave, frequency, phase, and depth data are native to
+\(\CH^2\).  Discrete counts, finite representations, localized particle
+readouts, and projected space--time are native to \(\CP^2\).
+\item The periodic table is an immediate example of the same division.  In the
+Distinguished Reproducing Kernel derivation, compact symmetry supplies the
+finite shell capacities \(2(\ell+1)^2\), while the noncompact reciprocal
+response supplies the depth, filling energy, and ordering data.  The table is
+therefore not imported as chemistry; it is a compact/noncompact symmetry
+readout of the same dual object \cite{KrederPeriodic}.
+\item The Schrodinger and Dirac descriptions are reciprocal-basis
+phase/transport representatives; the Newton and Einstein descriptions are
+compact/projected space--time representatives.  In the wider Distinguished Reproducing Kernel response
+calculus these classical equations appear as collapsed sector representatives
+of one closure-response hierarchy \cite{KrederForces,KrederUnified,KrederEinstein}.
+\item Space--time is not an assumed arena.  It is the rotational projection of
+the compact basis: the \(\Uu(2)\) stabilizer decomposes a four-real-dimensional
+Hermitian frame into a three-dimensional rotational vector and a one-dimensional
+invariant scalar.
+\item Governing closure equations are upstream of projected space--time.  They
+are generated on the reciprocal \(\CH^2\) response side, sieved through the
+compact-dual \(\CP^2\) finite/discrete readout, and only then projected by the
+stabilizer rotation into \(3+1\).
+\item Projected \(3+1\) space--time is a mathematically lossy shadow.  Rules
+written directly inside \(3+1\) are rules in a convolved readout basis, not
+fundamental causal or deterministic closure rules.  The projected description
+retains the space--time footprint but not the full reciprocal response depth,
+response jets, compact-dual selection history, or residual phase data of the
+upstream closure state.  The four independent upstream degrees have already
+been represented through the \((3,1)\)-signature convolution, so their
+independent causal generators cannot be recovered by inventing rules wholly
+inside the projected readout.
+\item Wave--particle duality is not a paradox of two physical natures.  It is
+the compact-dual relation between a reciprocal-basis spread mode and a
+compact-basis localized readout.
+\item Measurement collapse is the same basis confusion at the point of readout.
+A measurement asks the compact-basis question ``where is the object?'' of a
+reciprocal-basis wave description.  The apparent discontinuity is the demand for
+a compact readout without acknowledging the basis change; the effective
+non-unitary interface of such projected reads is treated in
+\cite{KrederEffectiveNonUnitary}.
+\item The unification barrier is therefore structural.  The calculi do not need
+to be forced into one basis.  They need to be kept on their native bases and
+related by the dual map \(\Pi\).
+\end{enumerate}
 
-Now imagine the same world looked at the other way around --- not by overlaps but by locations.  This
-is the compact dual, $\CP^2$: the side on which a thing is described by where it is.  On this side,
-objects are localized; they sit at points; they look like \emph{particles}.  The two sides are not two
-worlds.  They are two \emph{bases} for the same structure, exactly as a function and its Fourier
-transform are two descriptions of one object.  What is sharp on one side is spread on the other; a point
-on the compact side is a wave on the reciprocal side.  Going between them is a definite operation, the
-\emph{compact dual}, the curved-space analogue of the Fourier transform.
+The paper then proves the geometric part of this thesis.  Part~I constructs the
+two bases, the rotational projection, the Lorentzian \((3,1)\) signature, the
+time/phase-cycle readout, and the conjugacy of the dual map.  Part~II reads the
+standard physical descriptions on those bases and returns to the basis-confusion
+diagnosis with the geometry in hand.
 
-Space--time, on this view, is not given.  It is read off the compact side.  And here is the subtle
-part, the part this paper is built around.  The compact side is four-real-dimensional, but \emph{none
-of its four coordinates is intrinsically a direction of space}.  The coordinates are not born labelled
-$x,y,z,t$.  What labels them is rotation.  When you let the natural rotations of the compact side act
-and look at what they do, the four directions sort themselves: three of them turn into one another ---
-they share a single unit and no one of them is special, exactly as the three directions of space are
-interchangeable under a rotation --- while the fourth stands apart, unchanged by those rotations, of a
-different character.  The three that rotate into one another are space; the one that stands apart is
-time.  The three-ness of space is not assumed; it is the size of the rotation group's vector, which is
-three.  And the reason time has the opposite sign in the metric --- the reason the world is Lorentzian
-and not Euclidean --- is that the three spatial directions come from the compact part of the geometry
-and the time direction from the noncompact part.
+\section*{Supporting derivations in the Distinguished Reproducing Kernel}
+\addcontentsline{toc}{section}{Supporting derivations in the Distinguished Reproducing Kernel}
 
-This reframes a familiar puzzle.  The wave description and the particle description of matter are not
-two mysterious faces of one thing that we must somehow reconcile.  They are the reciprocal basis and the
-compact basis of one object, and ``wave--particle duality'' is the name physics already gives, without
-realizing it, to the dual map between them.  Likewise, the wavefunction calculus and the space--time
-calculus of physics are written on the two different bases; they describe the same structure, and one
-should not expect them to coincide without passing through the transform that relates the bases.  We
-develop these claims carefully below, reserving all comparison with established physics to the final
-sections.
+This paper isolates the basis and projection theorem.  The dynamical machinery used by the wider
+Distinguished Reproducing Kernel framework is supplied by the exact-closure response calculus.  In that layer, the maintained
+kernel/state update is
+\[
+  T_K(\Sigma)=(K,\Sigma')
+\]
+and the resolved local response sectors are
+\[
+  X^a\in\{q,u,A,\Theta\},
+\]
+where \(q\) is configuration, \(u\) is closure transport, \(A\) is phase/connection, and \(\Theta\) is
+radial/modulus response.  The response hierarchy
+\[
+  R_a=D_aT_K,\qquad H_{ab}=D_bD_aT_K,\qquad
+  T_{abc}=D_cD_bD_aT_K,\ldots
+\]
+generates the sectoral response calculus: mass, charge, radial load, branch-averaged metric coupling,
+connection/phase response, and metric response are all read as exact-closure response projections
+\cite{KrederForces}.  The unified closure-response equation then records the corresponding exact sector
+representatives and their classical collapsed approximations: transport/Schrodinger, spinorial/Dirac,
+phase/Maxwell, and radial/Einstein \cite{KrederUnified}.  The compact-dual particle paper derives the
+internal Lie-algebra symmetry content, multiplet content, spin/charge split, \(W/Z/\gamma\) sector, null carriers, mass depth, and
+generation rows from the same compact-dual object \cite{KrederParticles}.  The Einstein spacetime paper
+develops the radial--metric canonical sector, hypersurface-deformation algebra, Lorentzian normal, and
+Einstein-form source equation \cite{KrederEinstein}.  The periodic-table paper uses the same
+compact/noncompact symmetry division: compact degeneracy gives the shell capacities
+\(2(\ell+1)^2\), while noncompact depth gives the filling energy and ordering
+\cite{KrederPeriodic}.  Those derivations are the dynamical support for
+the physical readings made later in the present paper.
+
+\paragraph{Gauge terminology.}
+When gauge-sector language appears in this paper, it does not mean that a
+Yang--Mills gauge group or Standard Model gauge group is imported as an external
+assumption.  The claim is Lie-algebraic: internal symmetry algebras, stabilizer
+actions, connection/phase response, and finite representation content are read
+from the compact-dual construction.  Any group-level interpretation is downstream
+of that algebraic content, not a premise of the present work.
 
 \section*{Structure of the paper: two parts}
 \addcontentsline{toc}{section}{Structure of the paper: two parts}
@@ -117,8 +205,8 @@ geometry $\CH^2$, its compact dual $\CP^2$, and the action of the stabilizer; th
 mathematics and do not depend on any physical interpretation.
 
 \emph{Part~II (Sections~\ref{sec:physid}--\ref{sec:discussion}) is interpretive.}  It proposes physical
-identifications --- which physical quantity is read on which basis, what wave--particle duality and
-measurement collapse are in these terms, where the established calculi sit --- as \emph{postulates and
+identifications: which physical quantity is read on which basis, what wave--particle duality and
+measurement collapse are in these terms, and where the established calculi sit, as \emph{postulates and
 explanations}, not as theorems.  Statements there are labelled Principle or appear as Remarks and
 Discussion.  They are well motivated by Part~I but are not proved by it, and should not be read as
 having the status of the Part~I results.  Where Part~II uses a Part~I theorem, it does so as a premise
@@ -127,8 +215,8 @@ for an interpretation, not as a derivation of one.
 The dividing line is sharp: anything labelled Theorem/Proposition/Corollary is proved; anything labelled
 Principle, or stated in a Remark or in the Discussion, is an interpretation or postulate.
 
-\part*{Part I --- The transformations (rigorous)}
-\addcontentsline{toc}{section}{Part I --- The transformations (rigorous)}
+\part*{Part I: The transformations (rigorous)}
+\addcontentsline{toc}{section}{Part I: The transformations (rigorous)}
 
 \section{The two bases}
 \label{sec:bases}
@@ -157,13 +245,26 @@ both bases.
 \label{def:bases}
 We call $\CH^2$ the \emph{reciprocal basis} and $\CP^2$ the \emph{compact basis} of the structure.
 The reciprocal basis $\CH^2$ is noncompact: its spectrum is \emph{continuous} and its objects are
-spread modes carrying frequency and phase --- it is the \emph{continuous frequency space}.  The compact
+spread modes carrying frequency and phase; it is the \emph{continuous frequency space}.  The compact
 basis $\CP^2$ is closed: its spectrum is \emph{discrete} and its objects are localized at points with
-finite multiplicities --- it is the \emph{discrete, finite space}.  A point of $\CP^2$ is a location;
+finite multiplicities; it is the \emph{discrete, finite space}.  A point of $\CP^2$ is a location;
 the corresponding object on $\CH^2$ is a continuous-frequency mode.  We write $\Pi$ for the dual map
 $\CH^2\leftrightarrow\CP^2$ ($\g p\to i\g p$), the curved-space analogue of the Fourier transform
 between the continuous frequency basis and the discrete spatial basis.
 \end{definition}
+
+\paragraph{Why the term reciprocal.}
+The term ``reciprocal'' is used here in the solid-state sense of a wave-response
+basis, rather than as an assertion that $\CH^2$ is merely ordinary Fourier
+$k$-space.  In crystallography and materials science, a material is specified by
+direct structural data, while X-ray diffraction, scattering vectors, phonons, and
+band structure are naturally represented in reciprocal variables.  The
+$\CH^2/\CP^2$ compact-dual object generalizes this familiar direct/reciprocal
+division: $\CH^2$ is the noncompact response basis in which continuous wave
+dynamics and response jets are native, while $\CP^2$ is the compact projected
+basis in which discrete properties, orientations, and classical readouts appear.
+The two are not independent spaces but inseparable real forms of one
+complexified closure geometry.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -231,7 +332,7 @@ in the Pauli basis $\{\mathbb 1,\sigma_1,\sigma_2,\sigma_3\}$:
 Under $z\mapsto Uz$, $U\in\SU(2)$: $S$ is invariant (trace, trivial rep) and $(V_1,V_2,V_3)$ rotate as a
 vector ($\SU(2)\cong\SO(3)$ adjoint).  The four real frame numbers split as $3+1$: three rotating
 spatial $V_i$ and one invariant scalar $S$.  Crucially the scalar $S=|z|^2$ is the \emph{radial}
-amplitude --- the same $\g p$ direction Arrow~1 acted on --- so it inherits the noncompact (time) sign,
+amplitude, the same $\g p$ direction Arrow~1 acted on, so it inherits the noncompact (time) sign,
 while the $V_i$ sit in the fixed compact $\g k$ (space).  The signature is therefore $(3,1)$.
 
 \paragraph{The chain in one line.}
@@ -274,6 +375,16 @@ i.e.\ as a three-component vector, so the $V_i$ rotate into one another and carr
 rotation, and does not mix with the $V_i$.  Thus the frame's bilinears split as $\R^3$ (vector) $\oplus$
 $\R$ (scalar).
 \end{proof}
+
+\begin{remark}[The geometric origin of \(3+1\) space--time]
+\textbf{This rotational decomposition is the geometric origin of \(3+1\)
+space--time in the \(\CH^2/\CP^2\) compact dual.}  The three spatial directions are not
+chosen coordinates; they are the adjoint vector readout of the stabilizer
+rotation.  The time direction is not an added coordinate; it is the invariant
+scalar left over by the same rotation.  Space--time is therefore read from the
+compact basis only after the stabilizer has sorted the four real frame degrees
+of freedom into vector plus scalar.
+\end{remark}
 
 \begin{definition}[Space and time]
 \label{def:spacetime}
@@ -347,7 +458,7 @@ generator.
 The stabilizer is $\Uu(2)=\Uu(1)\times\SU(2)$ (Definition~\ref{def:frame}).  Equip the frame
 $E\cong\C^2$ with its flat symplectic form $\omega=\sum_j dx_j\wedge dy_j$ ($z_j=x_j+iy_j$); this is the
 imaginary part of the Hermitian form fixed by the complex structure $J$.  The $\Uu(1)$ action
-$z\mapsto e^{ia}z$ is a Hamiltonian circle action, and its moment map --- the generator of the flow ---
+$z\mapsto e^{ia}z$ is a Hamiltonian circle action, and its moment map, the generator of the flow,
 is exactly the squared amplitude
 \[
   \mu \;=\; \tfrac12\langle z|z\rangle \;=\; \tfrac12 S ,
@@ -357,15 +468,15 @@ $z\mapsto i z$.  Thus $S$ and the phase $a$ are an action--angle pair: $\{S,a\}=
 and $a$ are canonically conjugate, with $S$ the conserved action and $a$ the cyclic angle advancing at a
 rate set by $S$.  By Lemma~\ref{lem:scalar-p}, $S$ is the time (noncompact) direction; its conjugate
 angle $a$ is therefore the clock variable of that direction, and motion along the time direction is
-registered by the number of completed $a$-cycles --- a phase-cycle count.
+registered by the number of completed $a$-cycles, a phase-cycle count.
 \end{proof}
 
 \begin{remark}[The one modeling assumption]
 \label{rem:jk-assumption}
 Theorem~\ref{thm:timecycle} proves, with no extra input, that the time direction is conjugate to the
 frame phase $a$ and that proper time along it is a count of $a$-cycles.  Naming that cycle a
-\emph{closure phase clock} --- identifying the frame $\Uu(1)$ generator with the closure phase generator
-$J_K$ of the wider framework --- is the single explicit modeling assumption used in
+\emph{closure phase clock}, identifying the frame $\Uu(1)$ generator with the closure phase generator
+$J_K$ of the wider framework, is the single explicit modeling assumption used in
 Corollary~\ref{cor:second}.  It is not proved here; it is the (well-motivated) bridge by which the
 geometric cycle count is read as the physical closure clock, and we flag it as such.
 \end{remark}
@@ -374,9 +485,9 @@ geometric cycle count is read as the physical closure clock, and we flag it as s
 \label{cor:second}
 Proper time along the projected time axis is measured in phase cycles of the frame phase
 (Theorem~\ref{thm:timecycle}), read as the closure phase clock under the modeling assumption of
-Remark~\ref{rem:jk-assumption}.  Identifying that cycle count with the operational unit of time --- a
-fixed number of cycles of a chosen atomic phase oscillation, as the SI second is defined by the caesium
-hyperfine cycle --- fixes the unit of the projected time axis to be the second.  The unit of the three spatial axes is then fixed relative
+Remark~\ref{rem:jk-assumption}.  Identifying that cycle count with the operational unit of time,
+a fixed number of cycles of a chosen atomic phase oscillation, as the SI second is defined by the caesium
+hyperfine cycle, fixes the unit of the projected time axis to be the second.  The unit of the three spatial axes is then fixed relative
 to it by the length--time exchange rate of the dual map, so the projected $(3,1)$ frame is operationally
 calibrated by a single anchor, the cycle-count unit of time.
 \end{corollary}
@@ -384,7 +495,7 @@ calibrated by a single anchor, the cycle-count unit of time.
 \begin{remark}[Why this is in Part~I]
 Corollary~\ref{cor:second} is not the physical postulate that the projected frame \emph{is} space--time
 (that postulate is in Part~II, \S\ref{sec:physid}).  It is the narrower, provable statement that the
-projection's time axis is the phase-cycle direction and that proper time along it is a cycle count ---
+projection's time axis is the phase-cycle direction and that proper time along it is a cycle count,
 the same operational quantity that defines the SI second.  This connects the geometric time direction
 of Theorem~\ref{thm:split} to the operational definition of time without any physical interpretation
 beyond the unit choice, which is why it belongs in the rigorous part.
@@ -429,7 +540,7 @@ Pauli matrices,
 \]
 this frame vector points purely along the second spatial axis ($|\vec V|=\tfrac12$ along $V_2$) and has
 time component $S=\tfrac12$.  As a consistency check, $S^2-|\vec V|^2=\tfrac14-\tfrac14=0$: this vector
-sits \emph{on the null cone} ($|\vec V|=S$), so it is a null (massless-type) reading --- the
+sits \emph{on the null cone} ($|\vec V|=S$), so it is a null (massless-type) reading: the
 Lorentzian signature $(3,1)$ at work, with the null condition $S^2=\sum V_i^2$.
 
 \emph{Units.}  $S=\tfrac12$ is a time reading: proper time is the count of phase cycles of the frame
@@ -443,7 +554,7 @@ thus ``$\tfrac12$ of a spatial unit along axis~2, at time-amplitude $\tfrac12$,'
 \label{ex:reverse}
 Now go backward.  Suppose we are handed a space--time reading and want the underlying $\CH^2$ frame
 vector.  The map $z\mapsto(S,\vec V)$ is the Hermitian square, which is invertible up to the overall
-$\Uu(1)$ phase (the time/phase gauge): from $(S,\vec V)$ reconstruct
+$\Uu(1)$ phase (the time/phase choice): from $(S,\vec V)$ reconstruct
 \[
   z\,z^\dagger=\tfrac12\begin{pmatrix}S+V_3 & V_1-iV_2\\ V_1+iV_2 & S-V_3\end{pmatrix},
 \]
@@ -457,10 +568,13 @@ This rank-one Hermitian matrix factors as $z z^\dagger$ with $z=\bigl(\tfrac12,\
 phase $e^{ia}$), recovering the starting frame vector.  \emph{Arrow 1 in reverse} ($\rho\to-i\rho$, i.e.\
 $1+\rho^2\to1-\rho^2$) returns the $\CP^2$ reading to the $\CH^2$ reading: $\rho^2=S=\tfrac12$ sits inside
 the ball, $1-\rho^2=\tfrac12$, $K_-=8$, as before.  The reverse map is single-valued except for the
-overall phase $a$ --- which is exactly the time/phase gauge freedom: \emph{the one thing space--time does
+overall phase $a$, exactly the time/phase freedom: \emph{the one thing space--time does
 not fix is the absolute phase, i.e.\ the choice of time origin.}  Forward and reverse therefore compose
-to the identity modulo the time-origin phase, confirming the projection is a faithful (gauge-quotient)
-correspondence between the compact-frame vector and its $(3{+}1)$ reading.
+to the identity modulo the time-origin phase, confirming the projection is a faithful (phase-quotient)
+correspondence between the compact-frame vector and its $(3{+}1)$ reading.  The
+residual phase is therefore not missing physics; it is the quotient left by
+attempting to invert the projected readout without the full upstream closure
+state.
 \end{example}
 
 \begin{remark}[What the example shows]
@@ -468,7 +582,7 @@ correspondence between the compact-frame vector and its $(3{+}1)$ reading.
 The forward run is a finite computation: square the frame vector, read off $(S,\vec V)$, and the
 Lorentzian invariant $S^2-\sum V_i^2$ classifies the reading (here null).  The reverse run inverts the
 Hermitian square up to the $\Uu(1)$ phase, and that residual phase is precisely the time-origin/clock
-gauge.  Both directions are explicit, so the chain $\CH^2\to\CP^2\to(3{+}1)$ is a computable map with a
+phase choice.  Both directions are explicit, so the chain $\CH^2\to\CP^2\to(3{+}1)$ is a computable map with a
 computable inverse, not merely a structural correspondence.
 \end{remark}
 
@@ -490,12 +604,12 @@ Fourier-type transform, broad support in the conjugate basis; the standard conju
 frequency applies, here between the compact and reciprocal real forms.
 \end{proof}
 
-This closes Part~I.  The objects defined and the statements proved above --- the two real forms, the
-dual map, the rotational decomposition of the frame, the $(3,1)$ signature, and the conjugacy --- are
+This closes Part~I.  The objects defined and the statements proved above, namely the two real forms, the
+dual map, the rotational decomposition of the frame, the $(3,1)$ signature, and the conjugacy, are
 mathematical.  We now turn to their physical reading, which is postulated, not proved.
 
-\part*{Part II --- Physical reading (postulates and interpretation)}
-\addcontentsline{toc}{section}{Part II --- Physical reading (postulates and interpretation)}
+\part*{Part II: Physical reading (postulates and interpretation)}
+\addcontentsline{toc}{section}{Part II: Physical reading (postulates and interpretation)}
 
 \section{Physical identifications}
 \label{sec:physid}
@@ -514,44 +628,68 @@ without $\Pi$, is a basis confusion.
 
 \begin{principle}[Reciprocal is wave, compact is particle]
 \label{prin:wp}
-On the reciprocal basis $\CH^2$ a physical object is read as a spread mode carrying frequency and phase
---- a wave.  On the compact basis $\CP^2$ the same object is read as localized at a point --- a
+On the reciprocal basis $\CH^2$ a physical object is read as a spread mode carrying frequency and phase,
+a wave.  On the compact basis $\CP^2$ the same object is read as localized at a point, a
 particle.  By Proposition~\ref{prop:conjugacy} the dual map $\Pi$ exchanges the two readings: a point on
 the compact side (a particle) is a spread mode on the reciprocal side (a wave), and conversely.
 \end{principle}
 
+\begin{principle}[Governing equations are upstream of \(3+1\)]
+\label{prin:upstream}
+The native governing equations of the framework are closure-response equations
+on the reciprocal $\CH^2$ side.  Their continuous response content is sieved by
+the compact dual $\CP^2$ into finite/discrete readouts, and the stabilizer
+rotation then projects those readouts into the $(3,1)$ space--time frame of
+Theorem~\ref{thm:split}.  A rule written solely within the projected $(3,1)$
+frame is therefore an effective rule in a mathematically lossy, convolved basis
+of four real readout degrees of freedom.  The loss is structural: the naked
+$(3,1)$ readout does not retain the full reciprocal response depth, response
+jets, compact-dual selection history, or residual phase data of the upstream
+closure state.  The four independent upstream degrees have already been
+represented through the Hermitian-square projection and its \((3,1)\)-signature
+convolution.  Once the variables have been read in that convolved basis, their
+independent causal generators are no longer fully present.  A projected rule may
+be an accurate collapsed representative, but it is not a
+closure-complete fundamental causal rule unless it is lifted back through the
+compact-dual chain to its $\CH^2$ response origin.
+\end{principle}
+
 \begin{remark}[The division of labour]
 \label{rem:division}
-Throughout this programme the same division recurs: the compact (discrete, finite) basis carries the
-counting content --- positions, particle multiplicities, shell capacities, group representations ---
-while the reciprocal (continuous frequency) basis carries the depth content --- frequencies, masses,
+Throughout the Distinguished Reproducing Kernel framework the same division recurs: the compact (discrete, finite) basis carries the
+counting content, including positions, particle multiplicities, shell capacities, and finite representation content,
+while the reciprocal (continuous frequency) basis carries the depth content, including frequencies, masses,
 orderings.  Space--time itself is on the compact (projected) side; the wave/frequency description is on
 the reciprocal side.  Table~\ref{tab:corpus} collects the instances established elsewhere in the
-programme; each is an application of Principle~\ref{prin:basis}, with the discrete/finite content on
+Distinguished Reproducing Kernel framework; each is an application of Principle~\ref{prin:basis}, with the discrete/finite content on
 $\CP^2$, the continuous/depth content on $\CH^2$, and the special structure on the self-dual locus
 where the two bases meet.
 \end{remark}
 
 \begin{center}
+\small
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.29\linewidth}p{0.27\linewidth}p{0.16\linewidth}@{}}
 \toprule
 Domain & Compact $\CP^2$ (discrete) & Reciprocal $\CH^2$ (continuous) & Self-dual locus \\
 \midrule
 space--time & 3 spatial dirs (rotational vector) & time (noncompact scalar) & null cone (massless) \\
-particles & gauge group, multiplets, spin, charge & mass ($\cosh^3$), generation count & photon (depth-free) \\
-atoms & shell capacities $2(\ell+1)^2$ & filling energy / ordering & --- \\
+particles & Lie-algebra symmetries, multiplets, spin, charge & mass ($\cosh^3$), generation count & photon (depth-free) \\
+atoms & shell capacities $2(\ell+1)^2$ & filling energy / ordering & none \\
 arithmetic & self-adjoint spectrum (real) & determinant / zeta zeros & critical line $\Re s=\tfrac12$ \\
 thermodynamics & frozen discrete states & temperature range (depth) & crossover $\beta_G=\tfrac83$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The reciprocal/compact division across the programme.  In every domain the discrete,
+\captionof{table}{The reciprocal/compact division across the Distinguished Reproducing Kernel framework.  In every domain the discrete,
 finite, counting content is read on the compact basis $\CP^2$, the continuous, depth content on the
 reciprocal basis $\CH^2$, and the physically distinguished structure on the self-dual fixed locus of
 $\Pi$.  References: particles \cite{KrederParticles}; atoms \cite{KrederPeriodic}; arithmetic
 \cite{KrederPrime}; thermodynamics \cite{KrederThermo}.}
 \label{tab:corpus}
 \end{center}
+In the atoms row, ``none'' means only that the periodic-table derivation used
+here does not require a self-dual fixed-locus analogue; its compact/noncompact
+split is shell capacity versus filling energy and ordering.
 
 \section{Comparison with established physics}
 
@@ -559,15 +697,15 @@ We now place the standard descriptions on the two bases.  Criticism is reserved 
 (\S\ref{sec:discussion}); here we only locate each description.
 
 \begin{remark}[Where the wavefunction calculus sits]
-The wavefunction calculus --- states as spread amplitudes in a Hilbert space, observables as spectra,
-evolution as phase rotation --- is a description in the \emph{reciprocal} basis.  Its objects are modes
+The wavefunction calculus, states as spread amplitudes in a Hilbert space, observables as spectra,
+and evolution as phase rotation, is a description in the \emph{reciprocal} basis.  Its objects are modes
 with frequency and phase; its natural home is $\CH^2$.  In the language here, the wavefunction is the
 reciprocal-basis (wave) description of an object.
 \end{remark}
 
 \begin{remark}[Where the space--time calculus sits]
-The space--time calculus --- events located in a $(3,1)$ Lorentzian manifold, dynamics as the geometry
-of that manifold --- is a description in the \emph{compact, projected} basis.  Its objects are
+The space--time calculus, events located in a $(3,1)$ Lorentzian manifold and dynamics as the geometry
+of that manifold, is a description in the \emph{compact, projected} basis.  Its objects are
 locations and worldlines in the projected space--time of \S3.  In the language here, the space--time
 metric is the compact-basis (particle/location) description, read through the rotational projection.
 \end{remark}
@@ -582,61 +720,76 @@ names the dual map; the wave and the particle are not two natures but two bases.
 \section{Discussion}
 \label{sec:discussion}
 
-The locating remarks above lead to a single diagnostic observation, which we state plainly and reserve
-to this section.
+We can now restate the opening thesis with the geometry in place.  The
+wavefunction calculus is written in the reciprocal basis $\CH^2$; the
+space--time calculus is written in the compact, projected basis $\CP^2$.  The
+two are not rival descriptions fighting for one arena.  They are conjugate
+basis descriptions of one structure, and Proposition~\ref{prop:conjugacy} is
+the missing operation between them.
 
-Physics has two extraordinarily successful calculi that resist being matched to each other.  The
-wavefunction calculus is written in the reciprocal basis $\CH^2$; the space--time calculus is written
-in the compact, projected basis $\CP^2$.  By Principle~\ref{prin:basis} these are descriptions in two
-different bases of one structure, related by the dual map $\Pi$ and not by direct identification.  On
-this reading they \emph{should not} coincide as written: the wave calculus and the space--time calculus
-are conjugate descriptions, and expecting them to agree without passing through $\Pi$ is the expectation
-that two bases agree without the transform between them.  The long-standing difficulty of reconciling
-the two is, in these terms, not a failure of either calculus but a basis confusion: each is correct on
-its own basis, and the missing element is the transform relating the bases, not a modification of one to
-look like the other.
+The obstruction appears whenever a reciprocal-basis object is demanded in
+compact-basis form without applying $\Pi$.  Wave--particle duality is exactly
+this situation: a compact point is a reciprocal spread mode, and a reciprocal
+mode is a compact localized readout.  Measurement collapse is the same
+situation at the point of observation: a measurement asks a compact-basis
+question of a reciprocal-basis wave description.  Read in the compact basis the
+object is localized; read in the reciprocal basis it is spread; the discontinuity
+is the unacknowledged basis transition.  The effective non-invertible and
+non-unitary interfaces associated with projected reads are treated in
+\cite{KrederEffectiveNonUnitary}; the present paper identifies their basis
+origin.
 
-The same diagnostic resolves wave--particle duality without paradox.  The wave is the reciprocal-basis
-description and the particle is the compact-basis description of one object; the experimental
-``transition'' between them in different arrangements is the object being read on one basis or the
-other.  Particles are compact-basis objects (localized, in the projected space--time); waves are
-reciprocal-basis objects (spread, in frequency).  The transition is the dual map, and the appearance of
-a deep mystery is, on this account, the residue of treating the two bases as if they were one and
-demanding a single picture.
+The same point applies to law itself.  In this framework the governing
+equations are not born inside the projected $(3,1)$ manifold.  They arise as
+closure-response equations on $\CH^2$, are sieved by the compact-dual $\CP^2$
+readout, and are then projected through the stabilizer rotation into the
+space--time frame.  That final projection is mathematically lossy: it records a
+four-real-dimensional space--time footprint while discarding upstream
+reciprocal depth, response-jet data, compact-dual selection history, and
+residual phase information.  More sharply, the four independent upstream degrees
+are no longer available as independent generators; they have been represented
+only after the Hermitian-square projection has convolved them into a
+$(3,1)$-signature readout.  A law written only inside $(3,1)$ is therefore a law
+written after the decisive information has already been compressed out.  It can
+be a powerful collapsed representative, but it cannot fully describe the
+fundamental causal or deterministic rule of the underlying closure object.
 
-The same diagnostic applies to measurement ``collapse.''  A measurement asks where an object is --- a
-compact-basis question, since location is a compact-basis quantity (\S3, Principle~\ref{prin:basis}).
-The wavefunction is a reciprocal-basis object, a spread mode.  The apparent collapse of the spread wave
-to a localized outcome is, by Proposition~\ref{prop:conjugacy}, not a physical event but a basis read:
-a mode that is spread on the reciprocal basis is localized on the compact basis, and a measurement reads
-the object on the compact basis, i.e.\ applies the dual map $\Pi$.  The discontinuity attributed to
-collapse is the residue of holding the object in the reciprocal basis (the wave) and then demanding the
-compact-basis outcome (the point) of the same object without acknowledging the change of basis.  Read on
-the compact basis the outcome is already a point; read on the reciprocal basis it is already a wave; the
-``collapse'' is the conjugacy between the two, not a process within either.
+The same diagnosis applies to the unification barrier.  Schrodinger and Dirac,
+Newton and Einstein are not to be forced into direct equality.  They are sector
+representatives read on conjugate sides of the compact-dual object, with the
+full response hierarchy supplying their common origin
+\cite{KrederForces,KrederUnified,KrederEinstein}.  The correct operation is not
+to make one calculus imitate the other, but to keep each on its native basis and
+compare them through $\Pi$.  On this reading, quantum gravity is an attempt to
+quantize a mathematically lossy shadow rather than to lift the space--time
+readout back to the closure-response object that generated it.
 
-We make no claim that the established calculi are wrong; each is the correct description on its basis,
-and their empirical success is exactly what one expects of correct single-basis descriptions.  The
-claim is narrower and structural: that they are written on conjugate bases, that comparison between them
-must go through the dual map, and that several of the points at which they are expected to meet directly
---- the matching of the wave and space--time calculi, wave--particle duality, and measurement collapse
---- are the points at which two bases are being mixed and required to agree.
+The conclusion is the one announced at the start: the physics do not need to be
+forced together.  They need the basis distinction that tells us where each
+calculus lives, and the dual map that tells us how the two readings are related.
 
 \section{Motivation}
 
 The selection of $\CH^2$ as the closure space, the kernel that fixes its geometry, and the compact dual
-used throughout, are developed in the Distinguished Reproducing Kernel and Fixed Point Law programme
-\cite{KrederFPL,KrederDRK}; the compact-dual projection to discrete content is used for atomic shell
-structure \cite{KrederPeriodic} and for particle content \cite{KrederParticles}, and the same
-reciprocal/compact division organizes the arithmetic of \cite{KrederPrime}.  The present paper isolates
-the structural relationship --- two bases and a rotational projection to space--time --- that those
-applications share.
+used throughout, are developed in the Distinguished Reproducing Kernel framework and the Fixed Point Law
+\cite{KrederFPL,KrederDRK}.  The response calculus and unified response equation supply the dynamical
+sector derivatives and their classical field representatives \cite{KrederForces,KrederUnified}; the
+radial--metric canonical sector reconstructs Einstein-form space--time dynamics \cite{KrederEinstein};
+the compact-dual projection to discrete content is used for atomic shell structure \cite{KrederPeriodic}
+and for particle content \cite{KrederParticles}; the effective non-unitary interfaces are treated in
+\cite{KrederEffectiveNonUnitary}; and the same reciprocal/compact division organizes the arithmetic of
+\cite{KrederPrime}.  The present paper isolates the structural relationship, two bases and a
+rotational projection to space--time, that those applications share.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{KrederDRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
 \bibitem{KrederFPL} K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$}, preprint, 2026.
+\bibitem{KrederForces} K. J. Kreder III, \emph{A Sectoral Response Calculus for Exact Closure}, preprint, 2026.
+\bibitem{KrederUnified} K. J. Kreder III, \emph{The Unified Closure-Response Equation}, preprint, 2026.
+\bibitem{KrederEinstein} K. J. Kreder III, \emph{Einstein Spacetime from the Distinguished Reproducing Kernel}, preprint, 2026.
 \bibitem{KrederPeriodic} K. J. Kreder III, \emph{The Periodic Table as a Compact-Dual Band Transform}, preprint, 2026.
 \bibitem{KrederParticles} K. J. Kreder III, \emph{Particles as Compact-Dual Modes}, preprint, 2026.
+\bibitem{KrederEffectiveNonUnitary} K. J. Kreder III, \emph{Effective Non-Unitary Dynamics}, preprint, 2026.
 \bibitem{KrederPrime} K. J. Kreder III, \emph{Gaussian-Rational Arithmetic Nodes on $\CH^2$ and Their Compact Dual on $\CP^2$}, preprint, 2026.
 \bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
 \end{thebibliography}
