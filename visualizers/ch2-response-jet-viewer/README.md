@@ -30,15 +30,25 @@ The same state packet can be shown in three presentations.
 ```text
 CH2:
   epsilon = +1
+  display radius chi in [0,infinity)
+  intrinsic ball radius rho = tanh(chi)
   B_epsilon(z,z) = 1 - rho^2
   Theta_CH = -(3/2) log(1 - rho^2)
-  |grad_g E|^2 = (1-rho^2)^2 |grad_Euclid E|^2
+           = 3 log cosh(chi)
 
 CP2:
   epsilon = -1
+  display radius psi in [0,pi/2)
+  affine radius rho = tan(psi)
   B_epsilon(z,z) = 1 + rho^2
   Theta_CP = (3/2) log(1 + rho^2)
-  |grad_g E|^2 = (1+rho^2)^2 |grad_Euclid E|^2
+           = -3 log cos(psi)
+
+The visualizer deliberately does not use the same radial coordinate for these
+two readings. In CH2 a finite display window is finite geodesic depth and the
+ideal boundary remains at infinity. In CP2 the finite projective closure occurs
+at psi=pi/2, so the closure ring is a finite compact endpoint rather than a
+noncompact boundary wall.
 
 3+1:
   x,y are spatial adjacency coordinates in the selected display plane

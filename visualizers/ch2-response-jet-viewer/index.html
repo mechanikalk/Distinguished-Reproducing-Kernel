@@ -340,8 +340,8 @@
       <section class="stage">
         <div class="controls">
           <div class="control">
-            <label for="window">Window <output id="windowOut">0.88</output></label>
-            <input id="window" type="range" min="0.30" max="0.985" value="0.88" step="0.005">
+            <label for="window">Window <output id="windowOut">1.65</output></label>
+            <input id="window" type="range" min="0.30" max="2.40" value="1.65" step="0.01">
           </div>
           <div class="control">
             <label for="evalStep">Evaluation <output id="evalStepOut">0.00</output></label>
@@ -441,7 +441,7 @@ Vectors are projected force directions.</div>
     const state = {
       presentation: "ch2",
       sector: "theta",
-      window: 0.88,
+      window: 1.65,
       evalStep: 0,
       closureStep: 0.18,
       gain: 1,
@@ -457,54 +457,94 @@ Vectors are projected force directions.</div>
         label: "CH2",
         name: "CH2 reciprocal reading",
         chips: ["calculus side", "negative curvature", "inverse response"],
-        description: "The reciprocal reading. States are sampled inside the bounded CH2 ball; the metric amplifies closure behavior near the boundary.",
-        metricName: "(1-rho^2)^2",
+        description: "The reciprocal reading. The displayed radius is geodesic depth chi; the intrinsic ball radius is rho=tanh(chi), so the ideal CH2 boundary is never reached at finite display radius.",
+        metricName: "chi-plane readout; rho=tanh(chi)",
+        map(x, y) {
+          const chi = Math.hypot(x, y);
+          const rho = Math.tanh(chi);
+          const scale = chi > 1e-9 ? rho / chi : 1;
+          return {
+            x: x * scale,
+            y: y * scale,
+            r2: rho * rho,
+            rho,
+            displayRadius: chi,
+            admissible: true,
+            coordinateName: "chi"
+          };
+        },
         theta(r2) {
           return -1.5 * Math.log(Math.max(1e-8, 1 - r2));
         },
-        metricScale(r2) {
-          return Math.pow(Math.max(1e-5, 1 - r2), 2);
+        metricScale() {
+          return 1;
         },
-        admissible(r2) {
-          return r2 < 0.999;
+        sampleR2ForWindow(windowRadius) {
+          const rho = Math.tanh(windowRadius);
+          return rho * rho;
         },
         equations: `CH2 reading:
   epsilon = +1
+  display radius chi in [0,infinity)
+  intrinsic ball radius rho = tanh(chi)
   B_epsilon(z,z) = 1 - rho^2
   K_epsilon(z,z) = (1 - rho^2)^(-3)
 
 contrast:
   Theta_CH = (1/2) log K
            = -(3/2) log(1 - rho^2)
+           = 3 log cosh(chi)
 
 metric readout:
-  |grad_g E|^2 = (1-rho^2)^2 |grad_Euclid E|^2`
+  finite windows never reach the ideal boundary`
       },
       cp2: {
         label: "CP2",
         name: "CP2 compact reading",
         chips: ["algebra side", "compact", "finite packet"],
-        description: "The compact reading. The same sector state is read with the sign-switched compact-dual pair form; infinity is compacted into finite projective behavior.",
-        metricName: "(1+rho^2)^2",
+        description: "The compact reading. The displayed radius is the compact projective angle psi; the affine radius is rho=tan(psi), and the projective closure occurs at finite psi=pi/2.",
+        metricName: "psi-plane readout; rho=tan(psi)",
+        closureRadius: Math.PI / 2,
+        map(x, y) {
+          const psi = Math.hypot(x, y);
+          const admissible = psi < Math.PI / 2 - 0.004;
+          const safePsi = Math.min(psi, Math.PI / 2 - 0.004);
+          const rho = Math.tan(safePsi);
+          const scale = psi > 1e-9 ? rho / psi : 1;
+          return {
+            x: x * scale,
+            y: y * scale,
+            r2: rho * rho,
+            rho,
+            displayRadius: psi,
+            admissible,
+            coordinateName: "psi"
+          };
+        },
         theta(r2) {
           return 1.5 * Math.log(1 + r2);
         },
-        metricScale(r2) {
-          return Math.pow(1 + r2, 2);
+        metricScale() {
+          return 1;
         },
-        admissible() {
-          return true;
+        sampleR2ForWindow(windowRadius) {
+          const psi = Math.min(windowRadius, Math.PI / 2 - 0.01);
+          const rho = Math.tan(psi);
+          return rho * rho;
         },
         equations: `CP2 reading:
   epsilon = -1
+  display radius psi in [0,pi/2)
+  affine radius rho = tan(psi)
   B_epsilon(z,z) = 1 + rho^2
   K_epsilon(z,z) = (1 + rho^2)^(-3)
 
 compact contrast coordinate:
   Theta_CP = (3/2) log(1 + rho^2)
+           = -3 log cos(psi)
 
 metric readout:
-  |grad_g E|^2 = (1+rho^2)^2 |grad_Euclid E|^2`
+  psi=pi/2 is finite projective closure`
       },
       spacetime: {
         label: "3+1",
@@ -512,14 +552,26 @@ metric readout:
         chips: ["presentation", "spatial adjacency", "not primitive"],
         description: "A 3+1 presentation of the same response data. The axes are spatial adjacency coordinates; the energy and force readouts still come from the compact-dual response packet.",
         metricName: "spatial projection",
+        map(x, y) {
+          const r2 = x * x + y * y;
+          return {
+            x,
+            y,
+            r2,
+            rho: Math.sqrt(Math.max(0, r2)),
+            displayRadius: Math.sqrt(Math.max(0, r2)),
+            admissible: true,
+            coordinateName: "r"
+          };
+        },
         theta(r2) {
           return 1.5 * Math.log(1 + 0.55 * r2);
         },
         metricScale() {
           return 1;
         },
-        admissible() {
-          return true;
+        sampleR2ForWindow(windowRadius) {
+          return windowRadius * windowRadius;
         },
         equations: `3+1 projected reading:
   p = spatial presentation of the state packet
@@ -667,18 +719,28 @@ closure residual:
 
     function baseAt(x, y) {
       const presentation = presentations[state.presentation];
-      const r2 = x * x + y * y;
-      const rho = Math.sqrt(Math.max(0, r2));
-      const admissible = presentation.admissible(r2);
-      const theta = admissible ? presentation.theta(r2) : NaN;
-      const metricScale = presentation.metricScale(r2);
-      return { x, y, r2, rho, theta, metricScale, admissible };
+      const mapped = presentation.map(x, y);
+      const theta = mapped.admissible ? presentation.theta(mapped.r2, mapped) : NaN;
+      const metricScale = presentation.metricScale(mapped.r2, mapped);
+      return {
+        displayX: x,
+        displayY: y,
+        x: mapped.x,
+        y: mapped.y,
+        r2: mapped.r2,
+        rho: mapped.rho,
+        displayRadius: mapped.displayRadius,
+        coordinateName: mapped.coordinateName,
+        theta,
+        metricScale,
+        admissible: mapped.admissible
+      };
     }
 
     function energyAt(x, y) {
       const base = baseAt(x, y);
       if (!base.admissible) return NaN;
-      return sectors[state.sector].energy(base, { x, y }, state);
+      return sectors[state.sector].energy(base, { x: base.x, y: base.y, displayX: x, displayY: y }, state);
     }
 
     function differentialAt(x, y) {
@@ -736,9 +798,8 @@ closure residual:
 
     function normalizeValue(value, panelKey) {
       if (!Number.isFinite(value)) return NaN;
-      const w = state.window;
       const pres = presentations[state.presentation];
-      const edgeR2 = state.presentation === "ch2" ? Math.min(0.985, w * w) : 2 * w * w;
+      const edgeR2 = pres.sampleR2ForWindow(state.window);
       const edgeTheta = pres.theta(Math.max(0, edgeR2));
       let max = Math.max(1, edgeTheta);
       if (panelKey === "tk") max = Math.max(0.08, max * 0.45);
@@ -869,14 +930,46 @@ closure residual:
     function drawBoundary(x, y, w, h) {
       const cx = x + w / 2;
       const cy = y + h / 2;
-      const r = w / 2;
       ctx.save();
-      ctx.strokeStyle = state.presentation === "ch2" ? "rgba(255,255,255,0.32)" : "rgba(255,255,255,0.16)";
       ctx.lineWidth = 1;
-      ctx.setLineDash(state.presentation === "ch2" ? [] : [5, 6]);
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
+      if (state.presentation === "cp2") {
+        const closure = presentations.cp2.closureRadius;
+        const r = closure / state.window * w / 2;
+        ctx.strokeStyle = "rgba(255,255,255,0.58)";
+        ctx.setLineDash([]);
+        if (r <= w / 2) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          ctx.setLineDash([6, 7]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, w / 2 - 0.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (state.presentation === "ch2") {
+        ctx.strokeStyle = "rgba(255,255,255,0.18)";
+        ctx.setLineDash([2, 7]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, w / 2 - 0.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(85,215,231,0.38)";
+        for (const chi of [0.5, 1.0, 1.5, 2.0]) {
+          if (chi >= state.window) continue;
+          const r = chi / state.window * w / 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.setLineDash([5, 6]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, w / 2 - 0.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -886,7 +979,9 @@ closure residual:
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 1;
       for (let k = 1; k <= levels; k++) {
-        const r = (k / (levels + 1)) * w / 2;
+        const displayRadius = shellDisplayRadius(k, levels);
+        if (displayRadius <= 0 || displayRadius >= state.window) continue;
+        const r = displayRadius / state.window * w / 2;
         const cx = x + w / 2;
         const cy = y + h / 2;
         ctx.beginPath();
@@ -903,6 +998,18 @@ closure residual:
         }
       }
       ctx.restore();
+    }
+
+    function shellDisplayRadius(k, levels) {
+      const t = k / (levels + 1);
+      if (state.presentation === "ch2") {
+        const rho = Math.min(0.985, t * 0.985);
+        return 0.5 * Math.log((1 + rho) / (1 - rho));
+      }
+      if (state.presentation === "cp2") {
+        return t * presentations.cp2.closureRadius;
+      }
+      return t * state.window;
     }
 
     function drawVectors(x, y, w, h) {
@@ -1034,12 +1141,12 @@ closure residual:
     function updateReadout(diff, panel) {
       readout.presentation.textContent = presentations[state.presentation].label;
       readout.sector.textContent = sectors[state.sector].label;
-      readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)}`;
+      readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)} display`;
       readout.energy.textContent = format(diff.energy, 4);
       readout.force.textContent = format(diff.forceMag, 4);
       readout.tk.textContent = format(diff.tkDelta, 4);
       readout.stiffness.textContent = format(diff.stiffness, 4);
-      readout.rho.textContent = format(diff.base.rho, 4);
+      readout.rho.textContent = `${format(diff.base.rho, 4)} intrinsic`;
       legendText.textContent = `${panel.title}: ${panel.subtitle}`;
     }
 
@@ -1109,7 +1216,6 @@ current controls:
 
     function setPresentation(key) {
       state.presentation = key;
-      if (key === "ch2") state.window = Math.min(state.window, 0.985);
       syncButtons();
       syncControls();
       updateSidebar();
