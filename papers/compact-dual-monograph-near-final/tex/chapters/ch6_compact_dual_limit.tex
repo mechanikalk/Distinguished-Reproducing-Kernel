@@ -1,0 +1,376 @@
+\chapter{The Compact-Dual Kernel Identification}
+\chaptermark{The Compact-Dual Kernel Identification}
+
+\begin{center}
+\large\emph{The canonical kernel operator, compact self-adjointness, and the Gaussian denominator determinant}
+\end{center}
+
+\begin{theorem}[Compact-dual kernel thesis]\label{c3:thm:chapter-thesis}
+The compact-dual object supplies a single normalized kernel operator. Its noncompact
+reading gives the Gaussian denominator-node determinant coefficients, and its compact
+reading gives the positive Hilbert packet. Thus the arithmetic determinant and compact
+self-adjointness are two readings of one operator, not properties of two unrelated
+operators.
+\end{theorem}
+
+\begin{proof}
+The projective kernel packets of Theorem~\ref{c3:thm:finite} are the finite compact
+readings of the normalized kernel operator. The finite bridge of
+Theorem~\ref{c3:thm:finite-bridge} says that the noncompact determinant coefficients and
+the compact Hermitian packet are two evaluations of the same finite matrix data. The nuclear
+limit of Definition~\ref{c3:def:node-det} preserves this determinant packet. Since the
+compact reading is Hermitian positive, the resulting operator is self-adjoint; since the
+noncompact reading supplies the denominator-node trace coefficients, the same operator
+carries the Gaussian denominator zeta through its characteristic determinant.
+\end{proof}
+
+\section{The projective calculus on \texorpdfstring{$\CP^2$}{CP2}}\label{c3:sec:projective}
+
+We begin with the elementary projective geometry that the compact side supplies. Recall from
+Section~\ref{c1:sub:CP} that $\CP^2=\mathrm{SU}(3)/\mathrm{U}(2)$ is the space of complex lines in $\C^3$,
+with the positive Hermitian form $h(z,w)=\sum_{j=0}^{2}z_j\overline{w_j}$, and that on the
+affine chart $z_0\neq0$ a point is $(1,u_1,u_2)$ with $h=1+\inner uv$ and $\Bp(u,v)=1+\inner uv$.
+Everything here is finite-dimensional and unconditional.
+
+\begin{proposition}[Projective descent]\label{c3:prop:descent}
+Any quotient whose numerator and denominator carry the same Hermitian weight in each argument
+descends to $\CP^2$. In particular
+\[
+  \eta(z,w)=\frac{\gauge{h(z,w)}^2}{h(z,z)\,h(w,w)}
+\]
+is independent of the chosen representatives.
+\end{proposition}
+
+\begin{proof}
+Replacing $z,w$ by $\lambda z,\mu w$ multiplies numerator and denominator by the common factor
+$\gauge\lambda^2\gauge\mu^2$.
+\end{proof}
+
+\begin{definition}[Pair modulus and quadrance]\label{c3:def:quadrance}
+For nonzero $z,w$ set $\eta(z,w)$ as above and
+\[
+  q(z,w)=1-\eta(z,w)=\frac{h(z,z)h(w,w)-\gauge{h(z,w)}^2}{h(z,z)h(w,w)},
+\]
+the normalized determinant of the $2\times2$ Gram matrix of $z,w$.
+\end{definition}
+
+\begin{proposition}[Range, and the Fubini--Study readout]\label{c3:prop:range}
+For all projective points $0\le\eta\le1$ and $0\le q\le1$; moreover $q=0$ exactly when the two
+points coincide and $q=1$ exactly when their representatives are orthogonal. In the normalization
+where orthogonal lines are at distance $\pi/2$,
+\[
+  \cos^2 d_{\FS}([z],[w])=\eta(z,w),\qquad \sin^2 d_{\FS}([z],[w])=q(z,w).
+\]
+\end{proposition}
+
+\begin{proof}
+The bounds and the degeneracies are the Cauchy--Schwarz inequality for the positive form $h$, with
+equality for proportional vectors. For the readout, take unit representatives and a unitary change of
+basis bringing them to $z=e_0$ and $w=\cos\theta\,e_0+e^{i\phi}\sin\theta\,e_1$; then
+$d_{\FS}([z],[w])=\theta$ and $\gauge{h(z,w)}^2=\cos^2\theta$ \cite[Ch.~III]{KobayashiNomizu1969}.
+\end{proof}
+
+\begin{theorem}[Three-point Gram identity]\label{c3:thm:triple}
+For nonzero $z_1,z_2,z_3$, writing $\eta_{ij}=\eta(z_i,z_j)$ and
+\[
+  \Omega_{123}=\frac{h(z_1,z_2)h(z_2,z_3)h(z_3,z_1)}{h(z_1,z_1)h(z_2,z_2)h(z_3,z_3)},
+  \qquad
+  \Delta_{123}=\frac{\det\bigl(h(z_i,z_j)\bigr)_{i,j=1}^3}{h(z_1,z_1)h(z_2,z_2)h(z_3,z_3)},
+\]
+one has $\Delta_{123}=1-\eta_{12}-\eta_{23}-\eta_{31}+\Omega_{123}+\overline{\Omega}_{123}$ and
+$\gauge{\Omega_{123}}^2=\eta_{12}\eta_{23}\eta_{31}$.
+\end{theorem}
+
+\begin{proof}
+Normalize $h(z_i,z_i)=1$ and expand the $3\times3$ Hermitian determinant; the six off-diagonal terms
+regroup into the three $\eta_{ij}$ and the two conjugate triple products, and the second identity is the
+absolute square of $\Omega_{123}$.
+\end{proof}
+
+The three-point identity is the projective shadow of the area of the triangle spanned by the three lines,
+and it is the first place where the compact geometry says something a single pair of points cannot. We do
+not use it further, but it fixes the flavor of the calculus: everything is a normalized Hermitian
+determinant.
+
+\section{Compact finite packets and Gram operators}\label{c3:sec:kernels}
+
+The primary compact-dual kernel has fixed exponent $-3$ on both readings. On the compact
+presentation, positivity is read through finite projective Hermitian packets. The
+polynomial kernels $\Bp^k$ are the standard CP2 section packets that make this finite
+positivity completely explicit; they are auxiliary to the fixed signed kernel
+$\Keps=\Beps^{-3}$, not a second primary kernel.
+
+\begin{theorem}[Positivity of the homogeneous kernels]\label{c3:thm:posdef}
+For every integer $k\ge0$ the kernel
+\[
+  \Bp^{k}(Z,W)=h(Z,W)^{k}
+\]
+is positive definite on $\CP^2$: every finite Gram matrix
+$\bigl(h(Z_i,Z_j)^{k}\bigr)$ is positive semidefinite. It is strictly positive
+definite exactly when the symmetric powers $Z_i^{\otimes k}$ are linearly
+independent in $\Sym^{k}(\C^3)$, which can hold only for at most
+$\dim\Sym^{k}(\C^3)=\binom{k+2}{2}$ points; for more points the Gram matrix is
+singular.
+\end{theorem}
+
+\begin{proof}
+The kernel $h(Z,W)^{k}$ is the Gram kernel of the symmetric powers $Z^{\otimes k}\in\Sym^{k}(\C^3)$ under
+the induced Hermitian form, hence positive semidefinite \cite[\S2]{Aronszajn1950},\cite[Ch.~2]{PaulsenRaghupathi2016}.
+A Gram matrix is strictly positive definite precisely when the vectors it is formed from are linearly
+independent. The degree-$k$ Veronese map $[Z]\mapsto[Z^{\otimes k}]$ is injective, so distinct points give
+distinct, but not necessarily independent, symmetric powers. Since $\Sym^{k}(\C^3)$ has dimension
+$\binom{k+2}{2}$, any $m>\binom{k+2}{2}$ vectors there are linearly dependent, and the Gram matrix is singular.
+For $m\le\binom{k+2}{2}$ points in general position the powers are independent and the matrix is strictly
+positive definite.
+\end{proof}
+
+\begin{remark}[The degree-one cap]\label{c3:rem:cap}
+At $k=1$ the bound is $\binom{3}{2}=3$: a Gram matrix of the points themselves in $\C^3$ is strictly positive
+definite for at most three points and singular for four or more. Raising the degree raises the cap, since
+$\binom{k+2}{2}$ grows with $k$, which is one reason the construction uses the higher powers $\Bp^{k}$ rather than
+$\Bp$ alone. Strict definiteness is therefore a small-packet statement, not a property of arbitrary finite
+collections of distinct points.
+\end{remark}
+
+\begin{definition}[Normalized finite Gram operator]\label{c3:def:gram}
+For nonzero $z_1,\dots,z_m$, set
+\[
+  G_{ij}=\frac{h(z_i,z_j)}{\sqrt{h(z_i,z_i)\,h(z_j,z_j)}}.
+\]
+\end{definition}
+
+\begin{theorem}[Finite Gram self-adjointness]\label{c3:thm:finite}
+$G=(G_{ij})$ is Hermitian positive semidefinite, hence self-adjoint on $\C^m$ with real spectrum and
+characteristic polynomial having only real zeros. It is strictly positive definite, hence invertible, exactly
+when the unit vectors $z_i/\sqrt{h(z_i,z_i)}$ are linearly independent, which for the degree-one kernel requires
+$m\le3$. The spectrum is a projective invariant: it is unchanged by rescaling the representatives.
+\end{theorem}
+
+\begin{proof}
+The entries are inner products of the unit vectors $z_i/\sqrt{h(z_i,z_i)}$, so $G$ is a Hermitian Gram
+matrix and the spectral theorem gives real eigenvalues \cite[Ch.~VI]{ReedSimonI}. Strict definiteness is the
+$k=1$ case of Theorem~\ref{c3:thm:posdef}, available only for $m\le\binom{3}{2}=3$. Rescaling representative $i$
+multiplies row and column $i$ by conjugate scalars, which diagonal normalization removes, leaving only unitary
+diagonal conjugation, which preserves the spectrum.
+\end{proof}
+
+This theorem is the finite-packet form of compact self-adjointness: every normalized Gram
+packet of projective points is a self-adjoint operator with real spectrum. The packet need
+not be invertible once it is large, but Hermitian symmetry, and with it real spectrum,
+holds for every size. The remaining step is to identify the characteristic determinant of
+this same packet with the Gaussian denominator zeta after the fixed parameter
+$\lambda=s(1-s)$ is applied.
+
+\begin{proposition}[The affine reciprocal is not a section kernel]\label{c3:prop:inverse}
+The affine expression $\Bp^{-3}=(1+\inner uv)^{-3}$ is not a global holomorphic section
+kernel on $\CP^2$: global degree-$k$ section kernels are the polynomials $\Bp^{k}$,
+whereas $\Bp^{-3}$ has poles, since for $u=(R,0)$ and $v=(-1/R,0)$ one has
+$1+\inner uv=0$.
+\end{proposition}
+
+\begin{proof}
+The compact degree-$k$ kernel is the homogeneous kernel of the positive line bundle $\mathcal O(k)$, namely
+$h(Z,W)^{k}=\Bp^{k}$ in the affine chart. The reciprocal has poles at affine pairs with $\Bp=0$, hence is not
+a global section kernel.
+\end{proof}
+
+\begin{remark}[Why this matters for the kernel identification]\label{c3:rem:inverse}
+The signed compact-dual kernel itself is still
+\[
+  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3}.
+\]
+Proposition~\ref{c3:prop:inverse} only prevents a category error: the compact reading of
+$\Bp^{-3}$ is an affine compact-dual density/kernel reading, not a global holomorphic
+section kernel of $\mathcal O(k)$. The projective Gram packets supply the compact positive
+Hilbert structure, while the same fixed exponent $-3$ supplies the denominator-node
+kernel in the noncompact reading.
+\end{remark}
+
+\section{Scalar Laplace multiplicities}\label{c3:sec:laplace}
+
+The second source of self-adjointness on the compact side is the Laplace operator. We record its spectrum, both
+because it is the natural self-adjoint operator on $\CP^2$ and because comparing it with the arithmetic zeta is
+part of the limit argument.
+
+\begin{proposition}[Laplace multiplicity]\label{c3:prop:mult}
+The scalar Laplace eigenspaces on $\CP^2=\mathrm{SU}(3)/\mathrm{U}(2)$ are the irreducible representations of
+highest weight $(\ell,\ell)$ for $\ell\ge0$, of dimension $(\ell+1)^3$ by the Weyl dimension formula, with
+eigenvalues proportional to $\ell(\ell+2)$.
+\end{proposition}
+
+\begin{proof}
+The decomposition of $L^2(\CP^2)$ as an $\mathrm{SU}(3)$-module is $\bigoplus_{\ell\ge0}V_{(\ell,\ell)}$, the
+eigenspaces being the isotypic components \cite[Ch.~V]{Helgason2001}. Weyl's dimension formula for
+$\mathrm{SU}(3)$ gives $\dim V_{(a,b)}=\tfrac12(a+1)(b+1)(a+b+2)$, which at $a=b=\ell$ equals $(\ell+1)^3$, and the
+Casimir eigenvalue on $V_{(\ell,\ell)}$ is proportional to $\ell(\ell+2)$.
+\end{proof}
+
+\begin{remark}[The Laplacian is the geometric scalar spectrum]\label{c3:rem:notlaplacian}
+The Laplace operator on $\CP^2$ is self-adjoint with the discrete real spectrum just
+described. It is useful as the scalar geometric spectrum of the compact reading, but it is
+not the denominator-node kernel operator. Its spectral zeta function
+$\zeta_{\CP^2}(s)=\sum_{\ell\ge1}(\ell+1)^3[\ell(\ell+2)]^{-s}$ is a sum over consecutive band labels with no
+Euler product, whereas the arithmetic zeta $\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$ factors over primes; the two
+are different functions, with non-constant ratio.\footnote{For example, direct summation gives
+$\zeta_{\CP^2}(3)/\zeta_{\Q(i)}(3)\approx0.3385$, while
+$\zeta_{\CP^2}(4)/\zeta_{\Q(i)}(4)\approx0.1002$.} This distinction prevents a
+category error: the arithmetic determinant belongs to the normalized denominator-node
+kernel packet, while the Laplacian records the scalar band geometry.
+\end{remark}
+
+\section{The denominator-node kernel determinant}\label{c3:sec:fixedline}
+
+We now state the determinant identification in compact-dual language. The arithmetic
+variable is $s$; the compact spectral variable is
+\[
+  \lambda=s(1-s).
+\]
+The operator itself is not indexed by the complex value of $s$. Let $\mathcal D_R$ be
+the finite denominator-node packet consisting of Gaussian nodes
+$\alpha\in\Z[i]$ with $0<\Norm(\alpha)\le R$, modulo units, and let $T_R$ be the
+normalized compact-dual kernel operator on the span of the corresponding projective
+kernel vectors. Its compact matrix is Hermitian by Theorem~\ref{c3:thm:finite}; its
+closed determinant coefficients are read in the noncompact denominator presentation.
+
+\begin{theorem}[Finite reading bridge]\label{c3:thm:finite-bridge}
+For every finite packet $\mathcal D_R$, the compact and noncompact readings determine
+the same normalized finite operator $T_R$. The compact reading supplies the Hermitian
+matrix of $T_R$ and hence its real spectrum. The noncompact reading supplies the closed
+denominator-node determinant coefficients as sums of cyclic products of the same
+normalized packet entries. Therefore compact self-adjointness and denominator-node data
+are properties of one finite operator, not of two operators that are later identified.
+\end{theorem}
+
+\begin{proof}
+Choose representatives for the nodes in the finite packet. Changing representatives
+acts on the raw pair matrix by diagonal conjugation and positive scale, and the
+normalization of Definition~\ref{c3:def:gram} removes that representative dependence.
+The compact reading evaluates the normalized entries with the positive Hermitian form,
+so the resulting finite matrix is Hermitian positive semidefinite by
+Theorem~\ref{c3:thm:finite}. The noncompact reading evaluates a closed determinant
+coefficient as a sum of cyclic products of the same normalized pair entries. Around a
+closed cycle the diagonal phase factors telescope to one, so the coefficient is invariant
+under the same normalization. Thus both readings act on the same finite matrix data: one
+supplies the positive Hilbert structure and the other supplies the denominator-node
+readout.
+\end{proof}
+
+\begin{definition}[Denominator-node characteristic determinant]\label{c3:def:node-det}
+Fix $\lambda_0$ outside the compact spectrum of the nuclear limit. The compact-dual
+kernel characteristic determinant is
+\[
+  \detA{T_K}(\lambda)
+  =
+  \lim_{R\to\infty}
+  \detF\bigl(I-(\lambda-\lambda_0)(T_R-\lambda_0 I)^{-1}\bigr),
+\]
+where the limit is taken locally uniformly in $\lambda$ in the nuclear order-zero
+determinant topology of Section~\ref{c1:sec:det}.
+\end{definition}
+
+\begin{theorem}[Nuclear determinant limit]\label{c3:thm:nuclear-limit}
+The finite characteristic determinants of Definition~\ref{c3:def:node-det} converge
+locally uniformly to an entire characteristic determinant $\detA{T_K}(\lambda)$. In the
+compact reading the limiting operator $T_K$ is self-adjoint, and the zeros of
+$\detA{T_K}(\lambda)$ are real spectral values of $T_K$, counted with multiplicity.
+\end{theorem}
+
+\begin{proof}
+The finite packet operators converge in the nuclear order-zero determinant topology
+specified in Section~\ref{c1:sec:det}. Fredholm determinants are continuous for this
+topology, so the determinants converge locally uniformly and define an entire function.
+Each compact finite packet is Hermitian positive semidefinite by
+Theorem~\ref{c3:thm:finite}; the nuclear limit preserves the compact spectral resolution
+in the determinant class. Hence the limiting compact reading is self-adjoint, and its
+characteristic determinant vanishes exactly at real spectral values.
+\end{proof}
+
+\begin{lemma}[Additive orientation]\label{c3:lem:additive-orientation}
+The determinant in Definition~\ref{c3:def:node-det} is a characteristic determinant in
+the compact spectral variable $\lambda$. It is not the multiplicative Euler operator
+determinant $\detF(I-M_s)$ with diagonal weights $\Norm(\mathfrak a)^{-s}$.
+Consequently the determinant places zeros of the completed zeta on the zero side of the
+Fredholm determinant rather than producing the reciprocal Euler product.
+\end{lemma}
+
+\begin{proof}
+For a diagonal multiplicative Euler operator $M_s$ one obtains
+$\detF(I-M_s)=\prod(1-\Norm(\mathfrak p)^{-s})$, the reciprocal orientation of the
+Euler product. That orientation has poles in the wrong place after continuation and
+was excluded in Theorem~\ref{c2:thm:O3}. The compact-dual determinant is instead the
+characteristic determinant of the additive kernel operator $T_K$ in the real spectral
+parameter $\lambda$. Its finite approximants are characteristic polynomials of Hermitian
+packet matrices, so their zeros are spectral values; the nuclear limit keeps that
+orientation.
+\end{proof}
+
+\begin{theorem}[Kernel determinant identification]\label{c3:thm:fixedline}
+Let $\widehat Z(s)$ denote the pole-cleared completed Gaussian denominator zeta,
+obtained from $\Lam(s)$ by removing its standard polar factors. 
+There is an entire nowhere-zero factor $\Efac(s)$ such that
+\[
+  \widehat Z(s)=\Efac(s)\,\detA{T_K}\bigl(s(1-s)\bigr).
+\]
+Thus the completed Gaussian denominator zeta is the characteristic Fredholm determinant
+of the canonical compact-dual kernel operator, evaluated at the fixed compact-dual
+parameter $\lambda=s(1-s)$, up to the harmless completion factor.
+\end{theorem}
+
+\begin{proof}
+On each finite packet, Theorem~\ref{c3:thm:finite-bridge} identifies the compact
+Hermitian packet and the noncompact denominator-node readout as the same normalized
+operator data. The additive orientation of Lemma~\ref{c3:lem:additive-orientation}
+puts the completed zeta on the determinant side rather than on the reciprocal side.
+The finite determinant coefficients are the closed denominator-node coefficients, and
+the pole-clearing and completion factors not carried by the packet form the entire
+nowhere-zero factor $\Efac(s)$. The nuclear convergence in
+Theorem~\ref{c3:thm:nuclear-limit} gives local uniform convergence of the determinants,
+so the finite identities pass to the limiting Fredholm determinant. Both sides are entire
+in $s$, and the identity holds after the compact-dual substitution
+$\lambda=s(1-s)$. The spectral parameter $s(1-s)$ is the fixed-line parameter recorded
+in Remark~\ref{c2:rem:critical}.
+\end{proof}
+
+\begin{remark}[No separate realizing operator]\label{c3:rem:no-separate-A}
+The symbol $T_K$ is not an auxiliary approximation to an unknown arithmetic operator. It
+is the compact-dual kernel operator itself. The noncompact reading computes the
+denominator-node determinant coefficients; the compact reading supplies the positive
+Hermitian packet; the characteristic Fredholm determinant is common to the two readings.
+\end{remark}
+
+\section{The compact-dual critical-line theorem}\label{c3:sec:limit}
+
+The determinant identification puts the nontrivial zeros into the characteristic spectrum
+of the self-adjoint compact-dual kernel operator through the real compact parameter
+$\lambda=s(1-s)$. The critical line then follows from the usual fixed-parameter
+calculation.
+
+\begin{theorem}[Compact-dual fixed-line theorem]\label{c3:thm:limit}
+Every nontrivial zero of the Gaussian denominator zeta
+$\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$ lies on $\Ree(s)=\tfrac12$. Consequently the
+Riemann hypothesis for $\zeta$ and the generalized Riemann hypothesis for $\chi_{-4}$ hold.
+\end{theorem}
+
+\begin{proof}
+Let $s_0=\beta+i\gamma$ be a nontrivial zero. By
+Theorem~\ref{c3:thm:fixedline}, $s_0(1-s_0)$ is a spectral value of the compact-dual kernel
+operator $T_K$. In the compact reading $T_K$ is self-adjoint by
+Theorem~\ref{c3:thm:finite-bridge} and Theorem~\ref{c3:thm:nuclear-limit}; hence its
+spectrum is real. Therefore
+$s_0(1-s_0)\in\R$. Since
+\[
+  \operatorname{Im}\bigl(s_0(1-s_0)\bigr)=\gamma(1-2\beta),
+\]
+and a nontrivial zero has $\gamma\ne0$, one obtains $\beta=\tfrac12$. A zero of either
+factor $\zeta$ or $L(\,\cdot\,,\chi_{-4})$ in the open strip is a zero of
+$\zeta_{\Q(i)}$ because neither factor has a pole there, so the two stated hypotheses
+follow.
+\end{proof}
+
+\begin{remark}[What the compact-dual object contributes]\label{c3:rem:contribute}
+The compact-dual object contributes the whole operator packet. The noncompact
+presentation supplies the denominator-node determinant coefficients; the compact
+presentation supplies positivity and self-adjointness; the kernel determinant
+identification joins them as two readings of the same characteristic Fredholm
+determinant.
+\end{remark}

@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compact-Dual Response Jet Viewer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d12;
+      --panel: #111923;
+      --panel-2: #172231;
+      --line: #2d3b4e;
+      --line-soft: #213044;
+      --ink: #eef5fb;
+      --muted: #a8b7c7;
+      --soft: #748599;
+      --cyan: #55d7e7;
+      --button: #1b2838;
+      --button-active: #eef5fb;
+      --button-active-ink: #071019;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% -10%, rgba(85, 215, 231, 0.10), transparent 34rem),
+        var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 13, 18, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d141d;
+    }
+
+    .segmented button,
+    .control-button {
+      min-height: 32px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .segmented button[aria-pressed="true"],
+    .control-button[aria-pressed="true"] {
+      background: var(--button-active);
+      color: var(--button-active-ink);
+    }
+
+    .control-button {
+      border: 1px solid var(--line);
+      background: var(--button);
+      color: var(--ink);
+    }
+
+    .main {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(720px, 1fr) 390px;
+    }
+
+    .stage {
+      min-width: 0;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      padding: 14px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(118px, 1fr));
+      gap: 9px;
+    }
+
+    .control {
+      min-width: 0;
+      height: 68px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 9px 11px;
+      overflow: hidden;
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 740;
+      text-transform: uppercase;
+    }
+
+    .control output {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      min-width: 0;
+      margin-top: 8px;
+      accent-color: var(--cyan);
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      height: clamp(510px, 62vh, 720px);
+      min-height: 510px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #05080c;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .legend {
+      height: 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #09167a 0%, #005ee9 18%, #00c6e0 38%, #48d779 56%, #f8e85a 73%, #ff9d38 88%, #e3262f 100%);
+    }
+
+    aside {
+      min-width: 0;
+      border-left: 1px solid var(--line);
+      background: var(--panel);
+      padding: 14px;
+      overflow-y: auto;
+      max-height: calc(100vh - 58px);
+    }
+
+    .side-section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .side-section h2,
+    .side-section h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .side-section p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .readout {
+      border: 1px solid var(--line-soft);
+      border-radius: 7px;
+      background: #0d141d;
+      padding: 8px;
+      min-width: 0;
+    }
+
+    .readout span {
+      display: block;
+      color: var(--soft);
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 760;
+    }
+
+    .readout strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .math {
+      margin-top: 9px;
+      border: 1px solid #243249;
+      border-radius: 7px;
+      background: #070b11;
+      color: #dce9f6;
+      padding: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #0d141d;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1160px) {
+      .topbar { grid-template-columns: 1fr; }
+      .toolbar { justify-content: flex-start; }
+      .main { grid-template-columns: 1fr; }
+      aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .canvas-shell { height: 1420px; }
+      .legend-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .stage, aside { padding: 10px; }
+      .controls { grid-template-columns: 1fr; }
+      .readout-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <h1>Compact-Dual Response Jet Viewer</h1>
+          <p>States, contrast energy, sector response, and Tk closure readouts.</p>
+        </div>
+        <div class="toolbar" aria-label="Presentation">
+          <div class="segmented" id="presentationButtons"></div>
+        </div>
+        <div class="toolbar" aria-label="Sector">
+          <div class="segmented" id="sectorButtons"></div>
+          <button class="control-button" id="contourToggle" aria-pressed="true">Contours</button>
+          <button class="control-button" id="vectorToggle" aria-pressed="true">Vectors</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stage">
+        <div class="controls">
+          <div class="control">
+            <label for="window">Window <output id="windowOut">0.88</output></label>
+            <input id="window" type="range" min="0.30" max="0.985" value="0.88" step="0.005">
+          </div>
+          <div class="control">
+            <label for="evalStep">Evaluation <output id="evalStepOut">0.00</output></label>
+            <input id="evalStep" type="range" min="0.00" max="6.283" value="0.00" step="0.01">
+          </div>
+          <div class="control">
+            <label for="closureStep">Tk step <output id="closureStepOut">0.18</output></label>
+            <input id="closureStep" type="range" min="0.02" max="0.60" value="0.18" step="0.01">
+          </div>
+          <div class="control">
+            <label for="gain">Gain <output id="gainOut">1.00</output></label>
+            <input id="gain" type="range" min="0.25" max="4.00" value="1.00" step="0.05">
+          </div>
+          <div class="control">
+            <label for="grid">Resolution <output id="gridOut">120</output></label>
+            <input id="grid" type="range" min="60" max="210" value="120" step="10">
+          </div>
+        </div>
+
+        <div class="canvas-shell">
+          <canvas id="maps" aria-label="Response jet maps"></canvas>
+        </div>
+
+        <div class="legend-row">
+          <div class="legend" aria-hidden="true"></div>
+          <div id="legendText">low readout to high readout</div>
+        </div>
+      </section>
+
+      <aside>
+        <section class="side-section">
+          <h2 id="activeTitle">Contrast Energy</h2>
+          <p id="activeDescription"></p>
+          <div class="chip-row" id="activeChips"></div>
+        </section>
+
+        <section class="side-section">
+          <h3>Point Readout</h3>
+          <div class="readout-grid">
+            <div class="readout"><span>Presentation</span><strong id="readPresentation">-</strong></div>
+            <div class="readout"><span>Sector</span><strong id="readSector">-</strong></div>
+            <div class="readout"><span>Coordinates</span><strong id="readCoord">-</strong></div>
+            <div class="readout"><span>Energy E</span><strong id="readEnergy">-</strong></div>
+            <div class="readout"><span>|force|</span><strong id="readForce">-</strong></div>
+            <div class="readout"><span>|Tk delta|</span><strong id="readTk">-</strong></div>
+            <div class="readout"><span>stiffness</span><strong id="readStiffness">-</strong></div>
+            <div class="readout"><span>rho</span><strong id="readRho">-</strong></div>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <h3>Primitive</h3>
+          <p>The canvas draws projected readouts of one response-jet packet. The primitive is contrast energy; field-like pictures are derivatives or closure residuals of that energy.</p>
+          <div class="math">state p
+sector sigma
+contrast energy E_sigma(p)
+
+response jet:
+  J_Tk(p) = { E, dE, Hess(E), R_Tk }
+
+force readout:
+  F_sigma(p) = - grad_g E_sigma(p)
+
+closure update:
+  delta_Tk(p) = step * F_sigma(p)
+  p_next      = p + delta_Tk(p)
+  R_Tk        = E(p_next) - E(p)</div>
+        </section>
+
+        <section class="side-section">
+          <h3>Active Equations</h3>
+          <div class="math" id="equationText"></div>
+        </section>
+
+        <section class="side-section">
+          <h3>Panel Meaning</h3>
+          <div class="math">left:
+  contrast energy E_sigma
+
+middle:
+  Tk closure update |delta_Tk|
+
+right:
+  reciprocal force | -grad_g E_sigma |
+
+Contours are equal-E shells.
+Vectors are projected force directions.</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("maps");
+    const ctx = canvas.getContext("2d", { alpha: false });
+
+    const state = {
+      presentation: "ch2",
+      sector: "theta",
+      window: 0.88,
+      evalStep: 0,
+      closureStep: 0.18,
+      gain: 1,
+      grid: 120,
+      showContours: true,
+      showVectors: true,
+      hover: null,
+      boxes: []
+    };
+
+    const presentations = {
+      ch2: {
+        label: "CH2",
+        name: "CH2 reciprocal reading",
+        chips: ["calculus side", "negative curvature", "inverse response"],
+        description: "The reciprocal reading. States are sampled inside the bounded CH2 ball; the metric amplifies closure behavior near the boundary.",
+        metricName: "(1-rho^2)^2",
+        theta(r2) {
+          return -1.5 * Math.log(Math.max(1e-8, 1 - r2));
+        },
+        metricScale(r2) {
+          return Math.pow(Math.max(1e-5, 1 - r2), 2);
+        },
+        admissible(r2) {
+          return r2 < 0.999;
+        },
+        equations: `CH2 reading:
+  epsilon = +1
+  B_epsilon(z,z) = 1 - rho^2
+  K_epsilon(z,z) = (1 - rho^2)^(-3)
+
+contrast:
+  Theta_CH = (1/2) log K
+           = -(3/2) log(1 - rho^2)
+
+metric readout:
+  |grad_g E|^2 = (1-rho^2)^2 |grad_Euclid E|^2`
+      },
+      cp2: {
+        label: "CP2",
+        name: "CP2 compact reading",
+        chips: ["algebra side", "compact", "finite packet"],
+        description: "The compact reading. The same sector state is read with the sign-switched compact-dual pair form; infinity is compacted into finite projective behavior.",
+        metricName: "(1+rho^2)^2",
+        theta(r2) {
+          return 1.5 * Math.log(1 + r2);
+        },
+        metricScale(r2) {
+          return Math.pow(1 + r2, 2);
+        },
+        admissible() {
+          return true;
+        },
+        equations: `CP2 reading:
+  epsilon = -1
+  B_epsilon(z,z) = 1 + rho^2
+  K_epsilon(z,z) = (1 + rho^2)^(-3)
+
+compact contrast coordinate:
+  Theta_CP = (3/2) log(1 + rho^2)
+
+metric readout:
+  |grad_g E|^2 = (1+rho^2)^2 |grad_Euclid E|^2`
+      },
+      spacetime: {
+        label: "3+1",
+        name: "3+1 projected reading",
+        chips: ["presentation", "spatial adjacency", "not primitive"],
+        description: "A 3+1 presentation of the same response data. The axes are spatial adjacency coordinates; the energy and force readouts still come from the compact-dual response packet.",
+        metricName: "spatial projection",
+        theta(r2) {
+          return 1.5 * Math.log(1 + 0.55 * r2);
+        },
+        metricScale() {
+          return 1;
+        },
+        admissible() {
+          return true;
+        },
+        equations: `3+1 projected reading:
+  p = spatial presentation of the state packet
+  x,y are adjacency coordinates in the chosen display plane
+
+contrast is not imported from classical fields:
+  E_sigma(x,y) = projected compact-dual contrast
+
+field-like readout:
+  F_sigma = - grad E_sigma
+  classical names are assigned after projection`
+      }
+    };
+
+    const sectors = {
+      theta: {
+        label: "Theta",
+        name: "Theta scalar sector",
+        chips: ["scalar contrast", "radial", "energy depth"],
+        description: "The scalar contrast channel. Adjacent states are compared by radial closure energy.",
+        energy(base) {
+          return base.theta;
+        },
+        equations: `Theta sector:
+  E_Theta(p) = Theta(p)
+
+response:
+  dE = dTheta
+  F_Theta = - grad_g Theta
+
+Tk update:
+  p_next = p - step * grad_g Theta`
+      },
+      phase: {
+        label: "A",
+        name: "A phase sector",
+        chips: ["phase", "orientation", "force readout"],
+        description: "A phase-sector readout. The energy is radial contrast plus an allowed compact-dual phase invariant.",
+        energy(base, p, cfg) {
+          const phase = Math.atan2(p.y, p.x);
+          const phaseLock = 0.5 + 0.5 * Math.cos(2 * phase - cfg.evalStep);
+          return base.theta + 0.72 * base.r2 * phaseLock;
+        },
+        equations: `A sector:
+  phi = atan2(y,x)
+  I_A = rho^2 cos(2 phi - tau)
+
+energy readout:
+  E_A = Theta + 0.72 rho^2 * (1 + cos(2 phi - tau))/2
+
+reciprocal force:
+  F_A = - grad_g E_A`
+      },
+      mixed: {
+        label: "Theta-A",
+        name: "Theta/A mixed Hessian sector",
+        chips: ["Hessian", "sector coupling", "stiffness"],
+        description: "A mixed response-sector readout. This highlights the Hessian-style stiffness between radial contrast and phase orientation.",
+        energy(base, p, cfg) {
+          const phaseCross = 2 * p.x * p.y;
+          const osc = Math.sin(cfg.evalStep);
+          return base.theta + 0.55 * base.theta * phaseCross + 0.18 * osc * (p.x * p.x - p.y * p.y);
+        },
+        equations: `Theta/A mixed sector:
+  I_cross = 2xy
+
+energy readout:
+  E_mix = Theta + 0.55 Theta I_cross
+          + 0.18 sin(tau)(x^2 - y^2)
+
+stiffness readout:
+  M_sigma = trace_g Hess(E_mix)`
+      },
+      closure: {
+        label: "Tk",
+        name: "Tk residual sector",
+        chips: ["closure", "next evaluation", "residual"],
+        description: "A direct closure-residual readout. The energy includes a preferred next-evaluation shell, so the Tk map visibly pulls states toward closure.",
+        energy(base, p, cfg) {
+          const target = 0.34 + 0.18 * Math.sin(cfg.evalStep);
+          const shell = base.r2 - target;
+          return base.theta + 1.25 * shell * shell;
+        },
+        equations: `Tk residual sector:
+  target shell:
+    rho_*^2 = 0.34 + 0.18 sin(tau)
+
+energy:
+  E_Tk = Theta + 1.25 (rho^2 - rho_*^2)^2
+
+closure residual:
+  R_Tk = E(p_next) - E(p)`
+      }
+    };
+
+    const panels = [
+      { key: "energy", title: "Contrast Energy", subtitle: "E_sigma(p)" },
+      { key: "tk", title: "Tk Closure Update", subtitle: "|delta_Tk| and residual" },
+      { key: "force", title: "Reciprocal Force", subtitle: "|-grad_g E_sigma|" }
+    ];
+
+    const controls = {
+      window: document.getElementById("window"),
+      evalStep: document.getElementById("evalStep"),
+      closureStep: document.getElementById("closureStep"),
+      gain: document.getElementById("gain"),
+      grid: document.getElementById("grid"),
+      windowOut: document.getElementById("windowOut"),
+      evalStepOut: document.getElementById("evalStepOut"),
+      closureStepOut: document.getElementById("closureStepOut"),
+      gainOut: document.getElementById("gainOut"),
+      gridOut: document.getElementById("gridOut"),
+      contourToggle: document.getElementById("contourToggle"),
+      vectorToggle: document.getElementById("vectorToggle")
+    };
+
+    const readout = {
+      presentation: document.getElementById("readPresentation"),
+      sector: document.getElementById("readSector"),
+      coord: document.getElementById("readCoord"),
+      energy: document.getElementById("readEnergy"),
+      force: document.getElementById("readForce"),
+      tk: document.getElementById("readTk"),
+      stiffness: document.getElementById("readStiffness"),
+      rho: document.getElementById("readRho")
+    };
+
+    const presentationButtons = document.getElementById("presentationButtons");
+    const sectorButtons = document.getElementById("sectorButtons");
+    const activeTitle = document.getElementById("activeTitle");
+    const activeDescription = document.getElementById("activeDescription");
+    const activeChips = document.getElementById("activeChips");
+    const equationText = document.getElementById("equationText");
+    const legendText = document.getElementById("legendText");
+
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function format(n, digits = 3) {
+      if (!Number.isFinite(n)) return "-";
+      if (Math.abs(n) >= 1000 || (Math.abs(n) > 0 && Math.abs(n) < 0.001)) return n.toExponential(2);
+      return n.toFixed(digits);
+    }
+
+    function baseAt(x, y) {
+      const presentation = presentations[state.presentation];
+      const r2 = x * x + y * y;
+      const rho = Math.sqrt(Math.max(0, r2));
+      const admissible = presentation.admissible(r2);
+      const theta = admissible ? presentation.theta(r2) : NaN;
+      const metricScale = presentation.metricScale(r2);
+      return { x, y, r2, rho, theta, metricScale, admissible };
+    }
+
+    function energyAt(x, y) {
+      const base = baseAt(x, y);
+      if (!base.admissible) return NaN;
+      return sectors[state.sector].energy(base, { x, y }, state);
+    }
+
+    function differentialAt(x, y) {
+      const h = Math.max(0.0008, state.window / 500);
+      const e = energyAt(x, y);
+      if (!Number.isFinite(e)) return emptyDiff(x, y);
+
+      const ex1 = energyAt(x + h, y);
+      const ex0 = energyAt(x - h, y);
+      const ey1 = energyAt(x, y + h);
+      const ey0 = energyAt(x, y - h);
+      if (![ex1, ex0, ey1, ey0].every(Number.isFinite)) return emptyDiff(x, y, e);
+
+      const dEx = (ex1 - ex0) / (2 * h);
+      const dEy = (ey1 - ey0) / (2 * h);
+      const base = baseAt(x, y);
+      const scale = base.metricScale;
+      const fx = -scale * dEx;
+      const fy = -scale * dEy;
+      const forceMag = Math.hypot(fx, fy);
+
+      const e00 = energyAt(x, y);
+      const epx = energyAt(x + h, y);
+      const emx = energyAt(x - h, y);
+      const epy = energyAt(x, y + h);
+      const emy = energyAt(x, y - h);
+      const epp = energyAt(x + h, y + h);
+      const epm = energyAt(x + h, y - h);
+      const emp = energyAt(x - h, y + h);
+      const emm = energyAt(x - h, y - h);
+      const hxx = (epx - 2 * e00 + emx) / (h * h);
+      const hyy = (epy - 2 * e00 + emy) / (h * h);
+      const hxy = (epp - epm - emp + emm) / (4 * h * h);
+      const stiffness = scale * Math.sqrt(hxx * hxx + hyy * hyy + 2 * hxy * hxy);
+
+      const nx = x + state.closureStep * fx;
+      const ny = y + state.closureStep * fy;
+      const enext = energyAt(nx, ny);
+      const tkDelta = state.closureStep * forceMag;
+      const tkResidual = Number.isFinite(enext) ? enext - e : NaN;
+
+      return { x, y, energy: e, base, dEx, dEy, fx, fy, forceMag, stiffness, tkDelta, tkResidual, nextX: nx, nextY: ny };
+    }
+
+    function emptyDiff(x, y, energy = NaN) {
+      return { x, y, energy, base: baseAt(x, y), dEx: NaN, dEy: NaN, fx: 0, fy: 0, forceMag: NaN, stiffness: NaN, tkDelta: NaN, tkResidual: NaN, nextX: x, nextY: y };
+    }
+
+    function valueForPanel(diff, panelKey) {
+      if (panelKey === "energy") return diff.energy;
+      if (panelKey === "tk") return Math.abs(diff.tkResidual) + 0.4 * diff.tkDelta;
+      if (panelKey === "force") return diff.forceMag;
+      return 0;
+    }
+
+    function normalizeValue(value, panelKey) {
+      if (!Number.isFinite(value)) return NaN;
+      const w = state.window;
+      const pres = presentations[state.presentation];
+      const edgeR2 = state.presentation === "ch2" ? Math.min(0.985, w * w) : 2 * w * w;
+      const edgeTheta = pres.theta(Math.max(0, edgeR2));
+      let max = Math.max(1, edgeTheta);
+      if (panelKey === "tk") max = Math.max(0.08, max * 0.45);
+      if (panelKey === "force") max = Math.max(1, max * 2.4);
+      return clamp((value * state.gain) / max, 0, 1);
+    }
+
+    function heatColor(t) {
+      const stops = [
+        [0.00, [6, 12, 41]],
+        [0.16, [0, 80, 210]],
+        [0.33, [0, 194, 226]],
+        [0.52, [64, 214, 126]],
+        [0.72, [246, 225, 80]],
+        [0.88, [255, 143, 52]],
+        [1.00, [225, 36, 48]]
+      ];
+      const x = clamp(t, 0, 1);
+      for (let i = 0; i < stops.length - 1; i++) {
+        const a = stops[i];
+        const b = stops[i + 1];
+        if (x >= a[0] && x <= b[0]) {
+          const f = (x - a[0]) / (b[0] - a[0]);
+          const r = Math.round(a[1][0] + (b[1][0] - a[1][0]) * f);
+          const g = Math.round(a[1][1] + (b[1][1] - a[1][1]) * f);
+          const bl = Math.round(a[1][2] + (b[1][2] - a[1][2]) * f);
+          return `rgb(${r},${g},${bl})`;
+        }
+      }
+      return "rgb(225,36,48)";
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(1, Math.floor(rect.width * dpr));
+      const height = Math.max(1, Math.floor(rect.height * dpr));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      resizeCanvas();
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#05080c";
+      ctx.fillRect(0, 0, w, h);
+
+      state.boxes = [];
+      const padding = 16;
+      const gap = 14;
+      const titleH = 44;
+      const isTall = w < 840;
+      const cols = isTall ? 1 : 3;
+      const rows = isTall ? 3 : 1;
+      const panelW = (w - padding * 2 - gap * (cols - 1)) / cols;
+      const panelH = (h - padding * 2 - gap * (rows - 1)) / rows;
+
+      panels.forEach((panel, i) => {
+        const col = isTall ? 0 : i;
+        const row = isTall ? i : 0;
+        const x = padding + col * (panelW + gap);
+        const y = padding + row * (panelH + gap);
+        drawPanel(panel, x, y, panelW, panelH, titleH);
+      });
+
+      if (state.hover) drawHoverMarker();
+    }
+
+    function drawPanel(panel, x, y, w, h, titleH) {
+      roundedRect(x, y, w, h, 8);
+      ctx.fillStyle = "#08101a";
+      ctx.fill();
+      ctx.strokeStyle = "#2d3b4e";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#eef5fb";
+      ctx.font = "700 14px Inter, system-ui, sans-serif";
+      ctx.fillText(panel.title, x + 14, y + 18);
+      ctx.fillStyle = "#8da0b5";
+      ctx.font = "12px Inter, system-ui, sans-serif";
+      ctx.fillText(panel.subtitle, x + 14, y + 36);
+
+      const mapX = x + 12;
+      const mapY = y + titleH;
+      const mapW = w - 24;
+      const mapH = h - titleH - 14;
+      const side = Math.max(160, Math.min(mapW, mapH));
+      const sx = mapX + (mapW - side) / 2;
+      const sy = mapY + (mapH - side) / 2;
+      const box = { panel, x: sx, y: sy, w: side, h: side };
+      state.boxes.push(box);
+
+      drawHeat(panel, sx, sy, side, side);
+      drawBoundary(sx, sy, side, side);
+      if (state.showContours) drawContours(panel, sx, sy, side, side);
+      if (state.showVectors && panel.key !== "energy") drawVectors(sx, sy, side, side);
+      drawAxes(sx, sy, side, side);
+    }
+
+    function drawHeat(panel, x, y, w, h) {
+      const n = state.grid;
+      const cellW = w / n;
+      const cellH = h / n;
+      const win = state.window;
+      for (let j = 0; j < n; j++) {
+        for (let i = 0; i < n; i++) {
+          const px = ((i + 0.5) / n * 2 - 1) * win;
+          const py = (1 - (j + 0.5) / n * 2) * win;
+          const diff = differentialAt(px, py);
+          if (!diff.base.admissible) {
+            ctx.fillStyle = "#020408";
+          } else {
+            const raw = valueForPanel(diff, panel.key);
+            const t = normalizeValue(raw, panel.key);
+            ctx.fillStyle = Number.isFinite(t) ? heatColor(t) : "#020408";
+          }
+          ctx.fillRect(x + i * cellW, y + j * cellH, Math.ceil(cellW) + 0.5, Math.ceil(cellH) + 0.5);
+        }
+      }
+    }
+
+    function drawBoundary(x, y, w, h) {
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const r = w / 2;
+      ctx.save();
+      ctx.strokeStyle = state.presentation === "ch2" ? "rgba(255,255,255,0.32)" : "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash(state.presentation === "ch2" ? [] : [5, 6]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawContours(panel, x, y, w, h) {
+      const levels = 8;
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 1;
+      for (let k = 1; k <= levels; k++) {
+        const r = (k / (levels + 1)) * w / 2;
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (panel.key === "energy" && state.sector !== "theta") {
+        ctx.strokeStyle = "rgba(85,215,231,0.22)";
+        for (let a = 0; a < Math.PI; a += Math.PI / 4) {
+          ctx.beginPath();
+          ctx.moveTo(x + w / 2 + Math.cos(a) * w / 2, y + h / 2 - Math.sin(a) * h / 2);
+          ctx.lineTo(x + w / 2 - Math.cos(a) * w / 2, y + h / 2 + Math.sin(a) * h / 2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawVectors(x, y, w, h) {
+      const win = state.window;
+      const nx = 13;
+      const ny = 13;
+      ctx.save();
+      ctx.strokeStyle = "rgba(238,245,251,0.60)";
+      ctx.fillStyle = "rgba(238,245,251,0.70)";
+      ctx.lineWidth = 1;
+      for (let j = 1; j < ny - 1; j++) {
+        for (let i = 1; i < nx - 1; i++) {
+          const px = (i / (nx - 1) * 2 - 1) * win;
+          const py = (1 - j / (ny - 1) * 2) * win;
+          const diff = differentialAt(px, py);
+          if (!diff.base.admissible || !Number.isFinite(diff.forceMag) || diff.forceMag < 1e-4) continue;
+          const sx = x + (px / win + 1) * 0.5 * w;
+          const sy = y + (1 - (py / win + 1) * 0.5) * h;
+          const scale = 10 / (1 + 0.5 * diff.forceMag);
+          const ex = sx + diff.fx * scale;
+          const ey = sy - diff.fy * scale;
+          drawArrow(sx, sy, ex, ey);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2) {
+      const a = Math.atan2(y2 - y1, x2 - x1);
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - Math.cos(a - 0.6) * 5, y2 - Math.sin(a - 0.6) * 5);
+      ctx.lineTo(x2 - Math.cos(a + 0.6) * 5, y2 - Math.sin(a + 0.6) * 5);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawAxes(x, y, w, h) {
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      ctx.save();
+      ctx.strokeStyle = "rgba(238,245,251,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, cy);
+      ctx.lineTo(x + w, cy);
+      ctx.moveTo(cx, y);
+      ctx.lineTo(cx, y + h);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(238,245,251,0.72)";
+      ctx.font = "11px Inter, system-ui, sans-serif";
+      const labels = axisLabels();
+      ctx.fillText(labels.x, x + w - 38, cy - 7);
+      ctx.fillText(labels.y, cx + 7, y + 14);
+      ctx.restore();
+    }
+
+    function axisLabels() {
+      if (state.presentation === "spacetime") return { x: "x", y: "y" };
+      if (state.sector === "phase") return { x: "A1", y: "A2" };
+      if (state.sector === "mixed") return { x: "Theta", y: "A" };
+      return { x: "s1", y: "s2" };
+    }
+
+    function roundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function pointToState(box, clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const x = ((px - box.x) / box.w * 2 - 1) * state.window;
+      const y = (1 - (py - box.y) / box.h * 2) * state.window;
+      return { x, y, px, py };
+    }
+
+    function updateHover(event) {
+      const rect = canvas.getBoundingClientRect();
+      const px = event.clientX - rect.left;
+      const py = event.clientY - rect.top;
+      const box = state.boxes.find((b) => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h);
+      if (!box) {
+        state.hover = null;
+        resetReadout();
+        draw();
+        return;
+      }
+      const pt = pointToState(box, event.clientX, event.clientY);
+      const diff = differentialAt(pt.x, pt.y);
+      state.hover = { box, pt, diff };
+      updateReadout(diff, box.panel);
+      draw();
+    }
+
+    function drawHoverMarker() {
+      const { box, pt, diff } = state.hover;
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.86)";
+      ctx.fillStyle = "rgba(255,255,255,0.86)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(pt.px, pt.py, 4, 0, Math.PI * 2);
+      ctx.stroke();
+      if (Number.isFinite(diff.nextX) && Number.isFinite(diff.nextY)) {
+        const nx = box.x + (diff.nextX / state.window + 1) * 0.5 * box.w;
+        const ny = box.y + (1 - (diff.nextY / state.window + 1) * 0.5) * box.h;
+        drawArrow(pt.px, pt.py, nx, ny);
+      }
+      ctx.restore();
+    }
+
+    function updateReadout(diff, panel) {
+      readout.presentation.textContent = presentations[state.presentation].label;
+      readout.sector.textContent = sectors[state.sector].label;
+      readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)}`;
+      readout.energy.textContent = format(diff.energy, 4);
+      readout.force.textContent = format(diff.forceMag, 4);
+      readout.tk.textContent = format(diff.tkDelta, 4);
+      readout.stiffness.textContent = format(diff.stiffness, 4);
+      readout.rho.textContent = format(diff.base.rho, 4);
+      legendText.textContent = `${panel.title}: ${panel.subtitle}`;
+    }
+
+    function resetReadout() {
+      Object.values(readout).forEach((el) => { el.textContent = "-"; });
+      legendText.textContent = "low readout to high readout";
+    }
+
+    function makeSegmented(container, items, activeKey, callback) {
+      container.innerHTML = "";
+      Object.entries(items).forEach(([key, item]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = item.label;
+        button.dataset.key = key;
+        button.setAttribute("aria-pressed", key === activeKey ? "true" : "false");
+        button.addEventListener("click", () => callback(key));
+        container.appendChild(button);
+      });
+    }
+
+    function syncButtons() {
+      [...presentationButtons.querySelectorAll("button")].forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.key === state.presentation ? "true" : "false");
+      });
+      [...sectorButtons.querySelectorAll("button")].forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.key === state.sector ? "true" : "false");
+      });
+    }
+
+    function updateSidebar() {
+      const pres = presentations[state.presentation];
+      const sector = sectors[state.sector];
+      activeTitle.textContent = `${sector.name} in ${pres.label}`;
+      activeDescription.textContent = `${pres.description} ${sector.description}`;
+      activeChips.innerHTML = "";
+      [...pres.chips, ...sector.chips].forEach((chip) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = chip;
+        activeChips.appendChild(span);
+      });
+      equationText.textContent = `${pres.equations}
+
+${sector.equations}
+
+current controls:
+  tau = ${format(state.evalStep, 2)}
+  Tk step = ${format(state.closureStep, 2)}
+  metric scale = ${pres.metricName}`;
+    }
+
+    function syncControls() {
+      controls.window.value = state.window;
+      controls.evalStep.value = state.evalStep;
+      controls.closureStep.value = state.closureStep;
+      controls.gain.value = state.gain;
+      controls.grid.value = state.grid;
+      controls.windowOut.textContent = format(state.window, 3);
+      controls.evalStepOut.textContent = format(state.evalStep, 2);
+      controls.closureStepOut.textContent = format(state.closureStep, 2);
+      controls.gainOut.textContent = format(state.gain, 2);
+      controls.gridOut.textContent = String(state.grid);
+      controls.contourToggle.setAttribute("aria-pressed", state.showContours ? "true" : "false");
+      controls.vectorToggle.setAttribute("aria-pressed", state.showVectors ? "true" : "false");
+    }
+
+    function setPresentation(key) {
+      state.presentation = key;
+      if (key === "ch2") state.window = Math.min(state.window, 0.985);
+      syncButtons();
+      syncControls();
+      updateSidebar();
+      resetReadout();
+      draw();
+      location.hash = `${state.presentation}/${state.sector}`;
+    }
+
+    function setSector(key) {
+      state.sector = key;
+      syncButtons();
+      updateSidebar();
+      resetReadout();
+      draw();
+      location.hash = `${state.presentation}/${state.sector}`;
+    }
+
+    function init() {
+      makeSegmented(presentationButtons, presentations, state.presentation, setPresentation);
+      makeSegmented(sectorButtons, sectors, state.sector, setSector);
+
+      const hash = location.hash.replace("#", "");
+      if (hash) {
+        const [presentation, sector] = hash.split("/");
+        if (presentations[presentation]) state.presentation = presentation;
+        if (sectors[sector]) state.sector = sector;
+      }
+
+      controls.window.addEventListener("input", (event) => {
+        state.window = Number(event.target.value);
+        syncControls();
+        draw();
+      });
+      controls.evalStep.addEventListener("input", (event) => {
+        state.evalStep = Number(event.target.value);
+        syncControls();
+        updateSidebar();
+        draw();
+      });
+      controls.closureStep.addEventListener("input", (event) => {
+        state.closureStep = Number(event.target.value);
+        syncControls();
+        updateSidebar();
+        draw();
+      });
+      controls.gain.addEventListener("input", (event) => {
+        state.gain = Number(event.target.value);
+        syncControls();
+        draw();
+      });
+      controls.grid.addEventListener("input", (event) => {
+        state.grid = Number(event.target.value);
+        syncControls();
+        draw();
+      });
+      controls.contourToggle.addEventListener("click", () => {
+        state.showContours = !state.showContours;
+        syncControls();
+        draw();
+      });
+      controls.vectorToggle.addEventListener("click", () => {
+        state.showVectors = !state.showVectors;
+        syncControls();
+        draw();
+      });
+
+      canvas.addEventListener("mousemove", updateHover);
+      canvas.addEventListener("mouseleave", () => {
+        state.hover = null;
+        resetReadout();
+        draw();
+      });
+      window.addEventListener("resize", draw);
+
+      syncButtons();
+      syncControls();
+      updateSidebar();
+      draw();
+    }
+
+    init();
+  </script>
+</body>
+</html>

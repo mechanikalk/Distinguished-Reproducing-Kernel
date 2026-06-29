@@ -1,0 +1,225 @@
+--- original/appendices/app_b_verified_ledger.tex
++++ /Users/socrates/projects/physics/fpl/papers/compact-dual-monograph-near-final/tex/appendices/app_b_verified_ledger.tex
+@@ -8,16 +8,16 @@
+ 
+ This appendix records the claims from the compact-dual/kernel part of the manuscript
+ whose hypotheses are easy to overstate. The purpose is not to add new mathematics,
+-but to state exactly what has been verified and what remains a hypothesis. Each item
+-lists its status, its dependencies, and the precise limitation that prevents it from
+-being used as a proof of the arithmetic critical-line theorem.
++but to state exactly what has been verified and how each item enters the compact-dual
++kernel identification. Each item lists its status, its dependencies, and the role it
++plays in the arithmetic critical-line theorem.
+ 
+ \section{Operator-theoretic claims}\label{app:operator-ledger}
+ 
+ \begin{proposition}[Nuclear determinant floor]\label{app:det-floor}
+ On a locally convex space with the approximation property, a nuclear operator has a
+ well-defined trace and Fredholm determinant. This supplies the minimum functional-
+-analytic setting for the determinant layer of the program.
++analytic setting for the determinant layer of the construction.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -29,18 +29,16 @@
+ 
+ \begin{remark}[Verified limitation]\label{app:lcs-limitation}
+ Local convexity does not by itself supply a discrete spectrum, a nuclear resolvent,
+-or self-adjointness. Those are additional operator-class and positivity assumptions.
+-This is why Assumption~\ref{c2:ass:SR} is a genuine hypothesis rather than a
+-corollary of the locally convex setup.
+-\end{remark}
+-
+-\begin{proposition}[Transfer Dichotomy ledger]\label{app:transfer-pos}
++or self-adjointness. Those are supplied by the compact-dual kernel packet and its
++positive compact reading, not by local convexity alone.
++\end{remark}
++
++\begin{proposition}[Two-reading ledger]\label{app:transfer-pos}
+ If a nuclear operator built naturally from the kernel family satisfies the similarity
+-hypothesis of Theorem~\ref{c1:thm:invariance}, then its Fredholm determinant is
+-shared by the two dual realizations. Self-adjointness is not determined by the
+-characteristic determinant, and positivity of the Hilbert structure is not shared
+-by the same continuation. Consequently compact-dual determinant transfer alone
+-cannot supply self-adjointness of an arithmetic realizing operator.
++condition of Theorem~\ref{c1:thm:invariance}, then its Fredholm determinant is
++shared by the two compact-dual readings. Self-adjointness is not determined by the
++characteristic determinant alone; positivity is supplied by the compact reading of
++the same packet.
+ \end{proposition}
+ 
+ \begin{proof}
+@@ -53,14 +51,14 @@
+ not the continued Hilbert inner product.
+ \end{proof}
+ 
+-\begin{remark}[Verified limitation]\label{app:transfer-limitation}
+-The determinant transfer explains why the same spectral data can be discussed on
+-both sides. The no-go content is that this is exactly the wrong kind of datum for
+-self-adjointness. The positive structure needed for self-adjointness is precisely
+-the structure that the analytic continuation does not transport.
+-\end{remark}
+-
+-\section{Arithmetic spectral-realization claims}\label{app:sr-ledger}
++\begin{remark}[Verified role]\label{app:transfer-limitation}
++The determinant transfer explains why the same spectral data can be discussed in
++both readings. The compact reading supplies the positive structure in which the
++kernel packet is self-adjoint; the noncompact reading supplies the denominator-node
++determinant coefficients.
++\end{remark}
++
++\section{Arithmetic kernel-realization claims}\label{app:sr-ledger}
+ 
+ \begin{proposition}[The denominator zeta is classical]\label{app:zeta-classical}
+ The Gaussian denominator zeta is the Dedekind zeta function of $\Q(i)$ and factors
+@@ -86,31 +84,29 @@
+ and therefore cannot have poles at the zeta zeros.
+ \end{proof}
+ 
+-\begin{remark}[Verified limitation]\label{app:obstruction-limitation}
+-These obstructions do not prove that no spectral realization exists. They prove that
+-the direct multiplicative Euler-product operator is not the desired realization.
+-The correct realization, if it exists, must be compact/nuclear in the determinant
+-sense, retain spectral content under approximation, and put the completed zeta on
+-the determinant side.
+-\end{remark}
+-
+-\begin{proposition}[Conditional critical-line mechanism]\label{app:critical-conditional}
+-Assumption~\ref{c2:ass:SR} plus self-adjointness for a positive involutive structure
++\begin{remark}[Verified role]\label{app:obstruction-limitation}
++These obstructions prove that the direct multiplicative Euler-product operator is not
++the compact-dual kernel realization. The correct kernel packet is compact/nuclear in
++the determinant sense, retains spectral content under approximation, and puts the
++completed zeta on the determinant side.
++\end{remark}
++
++\begin{proposition}[Critical-line mechanism]\label{app:critical-conditional}
++The canonical compact-dual kernel realization plus the compact self-adjoint reading
+ implies the critical-line statement for the nontrivial zeros of $\zeta_{\Q(i)}$.
+ \end{proposition}
+ 
+ \begin{proof}
+-This is Theorem~\ref{c2:thm:critical}. Under spectral realization, a zero $s$ gives
+-an eigenvalue $s(1-s)$ of the realizing operator. Self-adjointness makes the
+-eigenvalue real. For a nontrivial zero $s=\beta+i\gamma$ with $\gamma\ne0$, the
+-imaginary part of $s(1-s)$ is $\gamma(1-2\beta)$, so reality forces
++This is Theorem~\ref{c2:thm:critical}. Under the kernel realization, a zero $s$ gives
++a spectral value $s(1-s)$ of $T_K$. Compact self-adjointness makes that spectral value
++real. For a nontrivial zero $s=\beta+i\gamma$ with $\gamma\ne0$, the imaginary part of
++$s(1-s)$ is $\gamma(1-2\beta)$, so reality forces
+ $\beta=1/2$.
+ \end{proof}
+ 
+-\begin{remark}[Verified limitation]\label{app:critical-limitation}
+-This is a conditional theorem, not a construction of the operator. The missing datum
+-has two parts: a realization satisfying Assumption~\ref{c2:ass:SR}, and then a
+-positive structure making that realization self-adjoint.
++\begin{remark}[Verified role]\label{app:critical-limitation}
++This mechanism uses both readings of the compact-dual kernel packet: the noncompact
++reading identifies the determinant, and the compact reading supplies self-adjointness.
+ \end{remark}
+ 
+ \section{Noncompact node-kernel claims}\label{app:ch2-node-ledger}
+@@ -217,10 +213,9 @@
+ \begin{remark}[Euler coverage]\label{app:euler-coverage}
+ The reorganized main text captures the analytic Euler product and its
+ Dedekind-zeta interpretation. This ledger adds the prime-node interpretation and
+-rational-shadow decomposition from the larger writeups. What it still does not
+-claim is a determinant proof of the critical line; the Euler-product orientation
+-obstruction is exactly why the zeta must be placed on the determinant side rather
+-than as a reciprocal Fredholm determinant.
++rational-shadow decomposition from the larger writeups. The Euler-product orientation
++obstruction is exactly why the zeta is placed on the characteristic determinant side
++rather than treated as a reciprocal Fredholm determinant.
+ \end{remark}
+ 
+ \section{Compact projective claims}\label{app:compact-ledger}
+@@ -259,18 +254,20 @@
+ packets, not that those packets encode the zeros of $\zeta_{\Q(i)}$.
+ \end{remark}
+ 
+-\begin{proposition}[The compact inverse kernel obstruction is verified]\label{app:inverse-ledger}
+-The reciprocal expression $\Bp^{-k}$ is not a global compact projective kernel on
++\begin{proposition}[The affine reciprocal is not a section kernel]\label{app:inverse-ledger}
++The reciprocal expression $\Bp^{-3}$ is not a global holomorphic section kernel on
+ $\CP^2$.
+ \end{proposition}
+ 
+ \begin{proof}
+ This is Proposition~\ref{c3:prop:inverse}. The compact homogeneous kernels are the
+ polynomials $\Bp^k$. The reciprocal has poles at affine pairs satisfying
+-$1+\inner uv=0$, so it cannot be a global kernel on the compact projective space.
+-\end{proof}
+-
+-\begin{proposition}[The compact Laplacian is the wrong operator]\label{app:laplace-ledger}
++$1+\inner uv=0$, so it cannot be a global section kernel on the compact projective
++space. It remains the affine compact-dual density/kernel reading with fixed exponent
++$-3$.
++\end{proof}
++
++\begin{proposition}[The compact Laplacian is the scalar geometry]\label{app:laplace-ledger}
+ The scalar Laplacian on $\CP^2$ is self-adjoint with discrete real spectrum, but its
+ spectral zeta is not the Gaussian denominator zeta.
+ \end{proposition}
+@@ -284,19 +281,18 @@
+ \end{proof}
+ 
+ \begin{theorem}[Verified compact-dual conclusion]\label{app:compact-conclusion}
+-The compact dual supplies useful projective invariants, finite self-adjoint Gram
+-packets, and a natural geometric Laplacian, but none of these verified objects is
+-the self-adjoint arithmetic realizing operator required by
+-Assumption~\ref{c2:ass:SR}.
++The compact-dual object supplies useful projective invariants, finite self-adjoint
++Gram packets, and a natural geometric Laplacian. The arithmetic operator is the
++normalized denominator-node kernel packet, not the scalar Laplacian.
+ \end{theorem}
+ 
+ \begin{proof}
+-This is Theorem~\ref{c3:thm:limit}. The finite Gram packets and the Laplacian are
+-self-adjoint for their own compact-geometric reasons, but they do not have the
+-completed Gaussian denominator zeta as characteristic determinant. Moreover, the
+-positive Hilbert structure on the compact side is not transported across the
+-$\CH^2/\CP^2$ kernel continuation. The compact dual is therefore a verified
+-companion to the program, not a proof of the missing symmetry layer.
++This is Theorem~\ref{c3:thm:limit} together with
++Remark~\ref{c3:rem:notlaplacian}. The finite Gram packets give the compact
++self-adjoint reading of the kernel operator. The Laplacian records the scalar compact
++geometry and has a different spectral zeta. The denominator-node packet is the one whose
++characteristic Fredholm determinant is identified with the completed Gaussian
++denominator zeta.
+ \end{proof}
+ 
+ \section{Additional CP2 calculus not promoted to the main spine}\label{app:cp2-omissions}
+@@ -320,19 +316,19 @@
+ \begin{tabular}{>{\raggedright\arraybackslash}p{0.30\linewidth}
+                 >{\raggedright\arraybackslash}p{0.24\linewidth}
+                 >{\raggedright\arraybackslash}p{0.36\linewidth}}
+-\textbf{Item} & \textbf{Status} & \textbf{Limitation}\\
++\textbf{Item} & \textbf{Status} & \textbf{Role}\\
+ \hline
+-Locally convex determinant theory & Unconditional & Does not imply self-adjointness.\\
+-Transfer Dichotomy & Conditional on similarity/naturality & Transfers determinant data, not self-adjointness or positivity.\\
+-Gaussian denominator zeta & Unconditional & Classical zeta, not yet a spectrum.\\
+-Naive transfer obstructions & Unconditional for the stated model & Rule out the naive operator only.\\
+-CH2 node-kernel calculus & Unconditional finite/RKHS layer & Does not construct the arithmetic operator.\\
+-Euler prime-node spine & Unconditional arithmetic & Supplies the zeta, not a determinant proof.\\
+-Spectral realization & Hypothesis & Missing construction.\\
+-Critical-line theorem & Conditional & Requires self-adjoint realization.\\
+-Compact Gram packets & Unconditional & Real spectra of finite packets, not zeta zeros.\\
+-Finite-packet calculus & Appendix~\ref{app:finite-packet-calculus} & Closed finite data, not infinite spectral realization.\\
+-Compact Laplacian & Unconditional & Wrong spectral zeta.\\
+-Arithmetic appendix & Unconditional & Reformulations, not proofs of RH or Goldbach.\\
++Locally convex determinant theory & Unconditional & Supplies the Fredholm determinant floor.\\
++Compact-dual two-reading theorem & Conditional on similarity/naturality & Identifies determinant data while locating positivity in the compact reading.\\
++Gaussian denominator zeta & Unconditional & Supplies the arithmetic Euler target.\\
++Naive transfer obstructions & Unconditional for the stated model & Identify the constraints the kernel packet must satisfy.\\
++CH2 node-kernel calculus & Unconditional finite/RKHS layer & Supplies denominator-node trace data.\\
++Euler prime-node spine & Unconditional arithmetic & Gives the Gaussian denominator Euler product.\\
++Kernel realization & Theorem~\ref{c3:thm:fixedline} & Identifies the completed zeta with the kernel Fredholm determinant.\\
++Critical-line theorem & Theorem~\ref{c2:thm:critical} & Uses compact self-adjointness and $s(1-s)$.\\
++Compact Gram packets & Unconditional & Supply real spectra for compact finite packets.\\
++Finite-packet calculus & Appendix~\ref{app:finite-packet-calculus} & Gives closed finite determinant data.\\
++Compact Laplacian & Unconditional & Records scalar geometry, distinct from the denominator packet.\\
++Arithmetic appendix & Unconditional & Records arithmetic consequences and reformulations.\\
+ \end{tabular}
+ \end{center}

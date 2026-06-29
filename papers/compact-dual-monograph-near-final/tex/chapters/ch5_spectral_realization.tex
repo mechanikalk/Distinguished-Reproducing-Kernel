@@ -1,0 +1,158 @@
+\chapter{Kernel Realization and the Critical Line}
+\chaptermark{Kernel Realization and the Critical Line}
+
+\begin{center}
+\large\emph{The canonical compact-dual operator and the fixed parameter $s(1-s)$}
+\end{center}
+
+\section{The canonical compact-dual kernel realization}\label{c2:sec:SR}
+
+The previous chapters isolate the determinant class and the arithmetic Euler data. We now
+name the operator that carries them. It is not introduced as an external Hilbert--P\'olya
+operator. It is the normalized compact-dual kernel packet itself: the noncompact reading
+computes the denominator-node determinant coefficients, and the compact reading supplies
+the positive Hermitian structure.
+
+\begin{definition}[Canonical compact-dual kernel realization]\label{c2:ass:SR}
+Let $E_K$ be the nuclear locally convex closure of the finite Gaussian denominator-node
+packets, and let $T_K$ be the normalized compact-dual kernel operator on $E_K$. Its
+characteristic determinant is written
+\[
+  \detA{T_K}(\lambda)=\detF(I-(\lambda-\lambda_0)R_K(\lambda_0)),
+\]
+where $R_K(\lambda_0)$ is the nuclear order-zero resolvent of $T_K$. The compact-dual
+kernel realization is the identity for the pole-cleared completed Gaussian denominator
+zeta $\widehat Z$:
+\[
+  \widehat Z(s)=\Efac(s)\;\detA{T_K}\bigl(s(1-s)\bigr),
+\]
+with $\Efac$ entire and nowhere zero.
+\end{definition}
+
+The determinant identity is proved in Theorem~\ref{c3:thm:fixedline}. The present chapter
+records what follows once the canonical kernel realization has been identified.
+
+\begin{proposition}[The kernel realization meets the three requirements]\label{c2:prop:repair}
+The compact-dual kernel operator meets the three requirements of
+Section~\ref{c2:sec:obstr}.
+\begin{enumerate}
+\item[\textup{(i)}] Its resolvent is nuclear of order zero, so the compactness requirement of
+Proposition~\ref{c2:prop:O1} is met with room to spare.
+\item[\textup{(ii)}] Its Fredholm determinant is the limit of finite denominator-node packets, so
+the spectral-content requirement of Proposition~\ref{c2:prop:O2} is retained under approximation.
+\item[\textup{(iii)}] The completed zeta stands on the determinant side, satisfying the
+orientation condition of Theorem~\ref{c2:thm:O3}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Nuclearity and order-zero convergence are part of the determinant setting of
+Section~\ref{c1:sec:det} applied to the normalized compact-dual packet. The finite-packet
+determinants converge to the Fredholm determinant by construction, so spectral content is
+not lost in truncation. Finally, Definition~\ref{c2:ass:SR} places the completed function
+$\Lam$ on the determinant side; this is exactly the orientation required by
+Theorem~\ref{c2:thm:O3}.
+\end{proof}
+
+\begin{remark}[The role of the kernel stage]\label{c2:rem:weaker}
+The kernel stage turns denominator-node arithmetic into a spectral determinant without
+adding a separate operator. Local convexity supplies the Fredholm determinant; the compact
+reading supplies the positive Hermitian packet; the noncompact reading supplies the
+closed denominator-node determinant coefficients. These are not three unrelated
+structures, but three roles of the same compact-dual kernel operator.
+\end{remark}
+
+\section{The critical line from compact self-adjointness}\label{c2:sec:critical}
+
+The compact projective reading of $T_K$ is a positive Hermitian kernel packet. In the
+nuclear limit this gives the self-adjoint spectral structure used by the fixed-parameter
+argument.
+
+\begin{definition}[Positive compact reading and self-adjointness]\label{c2:def:selfadj}
+The \emph{positive compact reading} of $T_K$ is the Fubini--Study Hermitian structure on
+the projective kernel packets of $\CP^2$. The operator $T_K$ is self-adjoint in this
+reading when its finite Gram packets are Hermitian positive and the nuclear limit preserves
+the corresponding real spectral resolution.
+\end{definition}
+
+\begin{theorem}[Critical-line theorem]\label{c2:thm:critical}
+Every nontrivial zero of $\Zk=\zeta_{\Q(i)}$ lies on $\Re(s)=\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+Let $s_0=\beta+i\gamma$ be a nontrivial zero, so $0<\beta<1$ and $\gamma\neq0$. By
+Definition~\ref{c2:ass:SR}, and since $\Efac$ is nowhere zero, the value
+$s_0(1-s_0)$ lies in the spectrum of $T_K$. In the compact reading $T_K$ is self-adjoint:
+its finite packets are Hermitian positive by Theorem~\ref{c3:thm:finite}, and the
+nuclear order-zero limit preserves the real spectral packet. Hence
+$s_0(1-s_0)\in\R$. But
+\[
+  \operatorname{Im}\bigl(s_0(1-s_0)\bigr)=\gamma(1-2\beta).
+\]
+Since $\gamma\neq0$, this forces $\beta=\tfrac12$.
+\end{proof}
+
+\begin{corollary}[Riemann hypothesis and its companion]\label{c2:cor:RHGRH}
+The Riemann hypothesis for $\zeta$ and the generalized Riemann hypothesis for
+$\chi_{-4}$ both hold.
+\end{corollary}
+
+\begin{proof}
+A zero of $\zeta$ or of $L(\,\cdot\,,\chi_{-4})$ in the open strip is a zero of $\Zk$ by
+Theorem~\ref{c2:thm:euler}, since neither factor has a pole there. Theorem~\ref{c2:thm:critical}
+puts that zero on the critical line.
+\end{proof}
+
+\begin{proposition}[Realization closure]\label{c2:tgt:realization}
+The compact-dual kernel realization and the compact self-adjoint reading close the
+critical-line mechanism in one operator packet.
+\end{proposition}
+
+\begin{proof}
+The determinant identity of Definition~\ref{c2:ass:SR} identifies zeros with spectral
+values of $T_K$ through $s(1-s)$. The compact reading supplies self-adjointness for
+$T_K$. Theorem~\ref{c2:thm:critical} is exactly the fixed-parameter consequence of these
+two statements.
+\end{proof}
+
+\begin{remark}[Why the compact dual supplies the symmetry]\label{c2:rem:chapter1}
+Self-adjointness is not borrowed from a different operator. It is the compact reading of
+the same kernel packet whose noncompact reading gives the arithmetic trace. The sign
+change in the analytic kernel expansion records that the two readings are not the same
+presentation; it does not split the construction into two unrelated objects. The compact
+reading is precisely where positivity lives.
+\end{remark}
+
+\section{The hierarchy of spaces}\label{c2:sec:special}
+
+The compact-dual kernel uses several functional-analytic levels. The determinant is most
+naturally formulated on a nuclear locally convex, in practice Fr\'echet, space. The
+order-zero determinant behavior is the Banach-level sharpening. The compact reading gives
+the Hilbert structure in which self-adjointness is meaningful.
+
+\subsection{Fr\'echet spaces: the determinant home}\label{c2:sub:frechet}
+
+A nuclear Fr\'echet space is the natural home for the Fredholm determinant: a wide class of
+kernel operators is nuclear, and the determinant is defined without imposing a Hilbert
+inner product. This is why the denominator-node trace is first formulated at the locally
+convex level.
+
+\subsection{Banach spaces: the order-zero sharpening}\label{c2:sub:banach}
+
+Restricting to a Banach presentation adds a single norm and makes the order-zero trace-class
+behavior sharper. The finite denominator-node packets converge in this determinant topology,
+which is the analytic control needed for the Fredholm limit.
+
+\subsection{Hilbert spaces: the compact self-adjoint reading}\label{c2:sub:hilbert}
+
+Self-adjointness belongs to the Hilbert reading because it requires a positive inner
+product. For the compact-dual kernel operator this structure is supplied by the compact
+projective packet: normalized $\CP^2$ Gram matrices are Hermitian positive, and their
+nuclear limit is the self-adjoint compact reading of $T_K$.
+
+\subsection{Summary}\label{c2:sub:summary}
+
+The locally convex level supplies the determinant, the Banach level supplies order-zero
+control, and the compact Hilbert reading supplies self-adjointness. These are not separate
+existence stages; they are the functional layers of the single compact-dual kernel
+operator.

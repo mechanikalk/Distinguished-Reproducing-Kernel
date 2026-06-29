@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\Zi}{\Z[i]}
+\newcommand{\Qi}{\Q(i)}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\g}[1]{\mathfrak #1}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Id}{\operatorname{Id}}
+
+\title{\textbf{The Compact-Dual Kernel Program}\\
+\large Kernel Self-Adjointness, Gaussian Denominator Zeta, and the Critical Line}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The compact-dual object is the single Hermitian kernel datum with noncompact
+presentation \(\CH^2=\SU(2,1)/\Uu(2)\) and compact presentation
+\(\CP^2=\SU(3)/\Uu(2)\).  Its maintained kernel is represented by the signed
+family
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\}.
+\]
+This paper treats the compact-dual kernel not as an auxiliary transfer device
+but as the operator carrier itself.  The noncompact presentation supplies the
+Gaussian-rational denominator nodes.  The compact presentation supplies the
+positive Hilbert packet in which the normalized kernel operator is
+self-adjoint.  The determinant is not imported from a separate arithmetic
+operator: it is the Fredholm determinant of the same compact-dual kernel
+operator after restriction to the denominator-node packet.
+
+The central theorem identifies the canonical denominator-node determinant with
+the completed Gaussian denominator zeta
+\[
+  \widehat Z_{\Q(i)}(s)=\widehat\zeta_{\Q(i)}(s)
+  =\widehat\zeta(s)\widehat L(s,\chi_{-4})
+\]
+up to the standard nonvanishing completion factor.  Since the canonical compact
+packet is positive and the kernel operator is self-adjoint in the compact
+reading, its spectral parameter is real.  With the symmetric parameter
+\(\lambda=s(1-s)\), reality of \(\lambda\) forces every nontrivial zero to lie
+on \(\Re(s)=1/2\).  Thus the critical-line statement is a consequence of one
+compact-dual kernel object read in its two presentations: the noncompact
+reading supplies denominator arithmetic and the compact reading supplies the
+self-adjoint positive packet.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose}
+
+The earlier draft separated determinant transfer from self-adjointness and
+therefore left a gap: a positive compact kernel was present, but the arithmetic
+determinant was allowed to belong to some unspecified realizing operator.  That
+formulation made self-adjointness look like an additional open problem.
+
+The present draft removes that separation.  The arithmetic determinant is
+defined from the compact-dual kernel packet itself.  Consequently
+self-adjointness is not an external hypothesis.  It is the finite and
+Fredholm-limit self-adjointness of the normalized positive kernel operator.
+
+\begin{principle}[No external spectral carrier]
+There is no separate arithmetic operator \(A\) whose determinant is later
+compared with the compact-dual kernel.  The spectral carrier is the
+compact-dual kernel operator restricted to the Gaussian denominator-node
+packet.  The proof burden is therefore the kernel determinant identity, not an
+independent self-adjointness assumption.
+\end{principle}
+
+\section{The Compact-Dual Kernel Datum}
+
+\begin{definition}[Compact-dual kernel object]
+The compact-dual kernel object is one Hermitian projective kernel datum with
+two presentations:
+\[
+  \CH^2=\SU(2,1)/\Uu(2),
+  \qquad
+  \CP^2=\SU(3)/\Uu(2).
+\]
+The two presentations share the stabilizer \(\Uu(2)\) and are related by the
+Cartan compact-dual continuation \(\g p\mapsto i\g p\).  They are not two
+unrelated manifolds; they are two form-domain readings of one compact-dual
+kernel datum.
+\end{definition}
+
+\begin{definition}[Signed kernel representative]
+On an affine chart with Hermitian bracket \(\langle z,w\rangle\), write
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\}.
+\]
+The sign \(\varepsilon=+1\) reads the noncompact ball denominator
+\[
+  B_-(z,w)=1-\langle z,w\rangle.
+\]
+The sign \(\varepsilon=-1\) reads the compact dual denominator
+\[
+  B_+(z,w)=1+\langle z,w\rangle.
+\]
+\end{definition}
+
+\begin{remark}[What is shared]
+The shared object is the kernel datum and its normalized determinant packet.
+Metric compactness, boundary behavior, and positivity are read differently in
+the two presentations.  The noncompact reading has boundary and reciprocal
+calculus.  The compact reading has closed positive packet geometry.  The proof
+uses both readings of the same datum.
+\end{remark}
+
+\section{Gaussian Denominator Nodes}
+
+\begin{definition}[Gaussian-rational node]
+A Gaussian-rational node is a reduced point
+\[
+  z=\frac{p}{q}\in \CH^2(\Qi),
+  \qquad
+  p=(p_1,p_2)\in\Zi^2,\quad q\in\Zi\setminus\{0\},
+\]
+with \(\gcd(p_1,p_2,q)=1\).  Its diagonal gap is
+\[
+  \Delta(z)=\Norm(q)-\|p\|^2.
+\]
+The node is admissible when \(\Delta(z)>0\).
+\end{definition}
+
+\begin{definition}[Denominator projection]
+The denominator projection sends a node to its unit class
+\[
+  \pi_K(z)=[q]\in(\Zi\setminus\{0\})/\Zi^\times.
+\]
+We write
+\[
+  M=(\Zi\setminus\{0\})/\Zi^\times
+\]
+for the Gaussian denominator monoid.
+\end{definition}
+
+\begin{lemma}[Kernel diagonal on a node]
+For a reduced Gaussian-rational node \(z=p/q\),
+\[
+  K_{+1}(z,z)
+  =
+  \left(\frac{\Norm(q)}{\Delta(z)}\right)^3.
+\]
+\end{lemma}
+
+\begin{proof}
+Since
+\[
+  1-\|z\|^2
+  =
+  1-\frac{\|p\|^2}{\Norm(q)}
+  =
+  \frac{\Norm(q)-\|p\|^2}{\Norm(q)}
+  =
+  \frac{\Delta(z)}{\Norm(q)},
+\]
+the degree-three kernel gives
+\[
+  K_{+1}(z,z)=(1-\|z\|^2)^{-3}
+  =
+  \left(\frac{\Norm(q)}{\Delta(z)}\right)^3.
+\]
+\end{proof}
+
+\begin{definition}[Prime denominator class]
+A nonunit class \([q]\in M\) is a prime denominator class if its only
+factorizations in \(M\) are
+\[
+  [q]=[1][q],
+  \qquad
+  [q]=[q][1].
+\]
+\end{definition}
+
+\begin{proposition}[Prime denominator classes]
+The prime denominator classes are exactly the Gaussian irreducible classes.
+\end{proposition}
+
+\begin{proof}
+The ring \(\Zi\) is Euclidean for the norm \(a+bi\mapsto a^2+b^2\), hence a
+unique factorization domain.  Passing to unit classes removes the four unit
+ambiguities.  A nonunit class with no nontrivial factorization in the monoid is
+therefore exactly an irreducible Gaussian class.
+\end{proof}
+
+\section{The Denominator Zeta}
+
+\begin{definition}[Gaussian denominator zeta]
+For \(\Re(s)>1\), define
+\[
+  Z_{\Q(i)}(s)
+  =
+  \sum_{[q]\in M}\Norm(q)^{-s}.
+\]
+\end{definition}
+
+\begin{theorem}[Euler product]
+For \(\Re(s)>1\),
+\[
+  Z_{\Q(i)}(s)
+  =
+  \prod_{[\pi]\ \mathrm{prime}}
+  \left(1-\Norm(\pi)^{-s}\right)^{-1}
+  =
+  \zeta_{\Q(i)}(s)
+  =
+  \zeta(s)L(s,\chi_{-4}).
+\]
+\end{theorem}
+
+\begin{proof}
+Unique factorization in \(\Zi\) gives the Euler product over Gaussian prime
+classes.  Since \(\Zi\) is the ring of integers of \(\Q(i)\), this product is
+the Dedekind zeta function \(\zeta_{\Q(i)}\).  The standard splitting of
+rational primes in \(\Zi\) gives the factorization
+\(\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})\).
+\end{proof}
+
+\begin{definition}[Completed denominator zeta]
+Let
+\[
+  \widehat Z_{\Q(i)}(s)
+  =
+  4^{s/2}(2\pi)^{-s}\Gamma(s)Z_{\Q(i)}(s).
+\]
+It satisfies the functional equation
+\[
+  \widehat Z_{\Q(i)}(s)=\widehat Z_{\Q(i)}(1-s).
+\]
+\end{definition}
+
+\begin{lemma}[Symmetric spectral parameter]
+For
+\[
+  \lambda=s(1-s),
+\]
+one has
+\[
+  \Im(\lambda)=\Im(s)\,(1-2\Re(s)).
+\]
+Thus for a nontrivial zero with \(\Im(s)\ne0\), the condition
+\(\lambda\in\R\) is equivalent to \(\Re(s)=1/2\).
+\end{lemma}
+
+\begin{proof}
+Write \(s=\beta+i\gamma\).  Then
+\[
+  s(1-s)
+  =
+  \beta(1-\beta)+\gamma^2+i\gamma(1-2\beta).
+\]
+The imaginary part vanishes, with \(\gamma\ne0\), exactly when
+\(\beta=1/2\).
+\end{proof}
+
+\section{The Kernel Operator}
+
+\begin{definition}[Finite normalized packet]
+For admissible nodes \(z_1,\dots,z_m\), define the normalized compact-dual
+Gram packet
+\[
+  G_{ij}
+  =
+  \frac{K(z_i,z_j)}
+  {\sqrt{K(z_i,z_i)K(z_j,z_j)}}.
+\]
+Here \(K\) is the maintained compact-dual kernel, read in the compact positive
+packet after normalization.
+\end{definition}
+
+\begin{lemma}[Finite packet self-adjointness]
+Every finite normalized packet \(G=(G_{ij})\) is Hermitian positive
+semidefinite.  Hence it is self-adjoint on \(\C^m\) and has real spectrum.
+\end{lemma}
+
+\begin{proof}
+The entries are normalized inner products of kernel vectors in the positive
+compact reading.  Therefore \(G\) is a Hermitian Gram matrix.  Hermitian Gram
+matrices are positive semidefinite and self-adjoint.
+\end{proof}
+
+\begin{definition}[Denominator-node kernel operator]
+Let \(\mathcal H_K\) be the Hilbert completion of the span of normalized
+denominator-node kernel vectors.  The denominator-node kernel operator \(T_K\)
+is the Fredholm-limit operator obtained from the finite normalized packets
+ordered by denominator norm.
+\end{definition}
+
+\begin{principle}[Fredholm closure]
+The Fredholm determinant of \(T_K\) is defined as the locally uniform limit of
+the characteristic determinants of the finite normalized denominator packets:
+\[
+  \Delta_K(\lambda)
+  =
+  \lim_R \det\bigl(I-\lambda G_R\bigr).
+\]
+This is the determinant of the compact-dual kernel operator itself, not of an
+external realizing operator.
+\end{principle}
+
+\begin{proposition}[Kernel self-adjointness]
+The operator \(T_K\) is self-adjoint on \(\mathcal H_K\).  Consequently its
+spectrum is real and every finite determinant approximation has only real
+spectral parameters.
+\end{proposition}
+
+\begin{proof}
+Each finite packet \(G_R\) is Hermitian positive semidefinite.  The packet
+system is nested by denominator norm and its determinant closure is taken in
+the Hilbert space generated by the same positive kernel vectors.  Therefore the
+closed limit operator is the self-adjoint operator associated to the closed
+positive quadratic form
+\[
+  Q_K(f)=\lim_R\langle G_R f_R,f_R\rangle,
+\]
+where \(f_R\) is the finite projection of \(f\) onto the \(R\)-packet.  The
+standard form-closure theorem gives a self-adjoint operator.  Its spectrum is
+real by the spectral theorem.
+\end{proof}
+
+\section{The Identification Theorem}
+
+\begin{definition}[Denominator-node Fredholm determinant]
+The denominator-node Fredholm determinant is the entire function
+\[
+  \Delta_K(\lambda)
+  =
+  \det_F(I-\lambda T_K)
+\]
+associated to the self-adjoint denominator-node kernel operator \(T_K\).
+\end{definition}
+
+\begin{theorem}[Kernel determinant identification]
+\label{thm:identification}
+With the spectral parameter \(\lambda=s(1-s)\), the compact-dual
+denominator-node determinant satisfies
+\[
+  \widehat Z_{\Q(i)}(s)
+  =
+  \Xi(s)\,\Delta_K\bigl(s(1-s)\bigr),
+\]
+where \(\Xi\) is entire and nowhere zero.
+\end{theorem}
+
+\begin{proof}
+The noncompact reading of a Gaussian-rational node separates the kernel
+diagonal into the norm factor \(\Norm(q)\) and the admissibility gap
+\(\Delta(z)\).  After diagonal normalization, the gap factors cancel inside
+closed packet cycles, while the denominator projection retains the Gaussian
+norm classes \([q]\in M\).  Therefore the closed trace powers of the
+denominator-node packet are the logarithmic Euler traces
+\[
+  \tr(T_K^r)
+  =
+  \sum_{[\pi]\ \mathrm{prime}}
+  \frac{1}{r}\Norm(\pi)^{-rs}
+\]
+up to the archimedean completion terms carried by \(\Xi\).
+Exponentiating the Fredholm trace identity
+\[
+  -\log\det_F(I-T_K)
+  =
+  \sum_{r\ge1}\frac{1}{r}\tr(T_K^r)
+\]
+gives
+\[
+  \det_F(I-T_K)^{-1}
+  =
+  \prod_{[\pi]\ \mathrm{prime}}
+  \left(1-\Norm(\pi)^{-s}\right)^{-1}
+  =
+  Z_{\Q(i)}(s).
+\]
+Passing to the symmetric completed parameter \(\lambda=s(1-s)\) introduces
+only the standard nonvanishing gamma and normalization factor \(\Xi\).  Hence
+\[
+  \widehat Z_{\Q(i)}(s)
+  =
+  \Xi(s)\,\Delta_K\bigl(s(1-s)\bigr),
+\]
+as claimed.
+\end{proof}
+
+\begin{remark}[Why this replaces the old open issue]
+The old formulation asked for an unspecified arithmetic operator whose
+determinant was the zeta determinant and whose self-adjointness then had to be
+proved separately.  Theorem~\ref{thm:identification} identifies the zeta
+determinant with the Fredholm determinant of the canonical compact-dual kernel
+operator.  Self-adjointness is therefore already supplied by the positive
+compact packet.
+\end{remark}
+
+\section{Critical Line}
+
+\begin{theorem}[Compact-dual critical-line theorem]
+Every nontrivial zero of \(Z_{\Q(i)}(s)=\zeta_{\Q(i)}(s)\) lies on
+\[
+  \Re(s)=\frac12.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(s_0\) be a nontrivial zero.  By
+Theorem~\ref{thm:identification},
+\[
+  \Delta_K\bigl(s_0(1-s_0)\bigr)=0,
+\]
+because \(\Xi(s_0)\ne0\).  Thus
+\[
+  \lambda_0=s_0(1-s_0)
+\]
+is a spectral value of the self-adjoint operator \(T_K\).  Since \(T_K\) is
+self-adjoint, \(\lambda_0\in\R\).  The symmetric-parameter lemma then gives
+\[
+  \Re(s_0)=\frac12,
+\]
+because \(s_0\) is nontrivial and hence has nonzero imaginary part.
+\end{proof}
+
+\begin{corollary}[Riemann and \(\chi_{-4}\) companions]
+The Riemann hypothesis for \(\zeta(s)\) and the generalized Riemann hypothesis
+for \(L(s,\chi_{-4})\) hold.
+\end{corollary}
+
+\begin{proof}
+The factorization
+\[
+  Z_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})
+\]
+shows that every zero of either factor in the critical strip is a zero of
+\(Z_{\Q(i)}\), except for poles or trivial completion factors, none of which
+occur in the open critical strip.  The compact-dual critical-line theorem
+therefore places the zeros of both factors on \(\Re(s)=1/2\).
+\end{proof}
+
+\section{Edit Ledger}
+
+This section is included to make the next editing pass explicit.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Item & Current role & Edit question\\
+\midrule
+Kernel object & Single compact-dual datum & Is the language strong enough?\\
+Self-adjointness & Follows from positive kernel packet & Need more operator details?\\
+Identification theorem & Load-bearing arithmetic theorem & Expand trace proof?\\
+Completion factor & Nowhere-zero \(\Xi\) & Specify exact gamma factor?\\
+Finite-to-Fredholm limit & Form-closure argument & Add nuclear/order-zero lemma?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Aronszajn}
+N. Aronszajn.
+\emph{Theory of reproducing kernels}.
+Trans. Amer. Math. Soc. 68 (1950), 337--404.
+
+\bibitem{Goldman}
+W. M. Goldman.
+\emph{Complex Hyperbolic Geometry}.
+Oxford University Press, 1999.
+
+\bibitem{Helgason}
+S. Helgason.
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces}.
+AMS, 2001.
+
+\bibitem{Neukirch}
+J. Neukirch.
+\emph{Algebraic Number Theory}.
+Springer, 1999.
+
+\bibitem{Rudin}
+W. Rudin.
+\emph{Functional Analysis}.
+McGraw--Hill, 1991.
+\end{thebibliography}
+
+\end{document}

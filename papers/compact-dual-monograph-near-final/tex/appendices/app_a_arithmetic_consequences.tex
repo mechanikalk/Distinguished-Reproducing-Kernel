@@ -1,0 +1,125 @@
+\chapter{Elementary Arithmetic Consequences}\label{app:arithmetic}
+
+\begin{center}
+\large\emph{Unconditional spectral reformulations of primality and Goldbach}
+\end{center}
+
+\section{Status of this appendix}\label{app:arith-status}
+
+The results in this appendix are independent of the compact-dual kernel determinant.
+They use only circulant matrices, Ramanujan sums, and elementary arithmetic. They are
+included here because they are genuine consequences of the denominator viewpoint, but
+they are not evidence for the missing self-adjoint realization.
+
+
+\section{A recursion-free characterization of primality}\label{c4:sec:primality}
+
+The matrix we attach to an integer is a circulant, a matrix each of whose rows is the previous row
+shifted by one. Circulants are exactly the matrices diagonalized by the discrete Fourier transform,
+and their eigenvalues are the Fourier coefficients of their first row. This makes their spectra
+completely explicit, and it is what lets us read primality from a spectrum.
+
+\begin{definition}[Coprimality circulant]\label{c4:def:circulant}
+For an integer $n\ge2$, let $f\colon\Z/n\Z\to\{0,1\}$ be the indicator of coprimality, $f(k)=1$ if
+$\gcdop(k,n)=1$ and $f(k)=0$ otherwise. The \emph{coprimality circulant} $C_n$ is the circulant on
+$\C^n$ that convolves by $f$, that is $(C_n g)(x)=\sum_{k\in\Z/n\Z}f(k)\,g(x-k)$.
+\end{definition}
+
+\begin{lemma}[Eigenvalues are Ramanujan sums]\label{c4:lem:ramanujan}
+The eigenvalues of $C_n$ are the Ramanujan sums
+\[
+  c_n(m)=\sum_{\substack{k\bmod n\\\gcdop(k,n)=1}}e^{2\pi imk/n},\qquad m=0,\dots,n-1,
+\]
+which depend on $m$ only through $d=\gcdop(m,n)$, with the closed form $c_n(m)=\mu(n/d)\,\varphi(n)/\varphi(n/d)$,
+where $\mu$ is the M\"obius function and $\varphi$ is Euler's totient.
+\end{lemma}
+
+\begin{proof}
+The characters of $\Z/n\Z$ diagonalize every circulant, so the eigenvalues of $C_n$ are the discrete Fourier
+coefficients of its generating function $f$, which by definition are the Ramanujan sums
+\cite[Ch.~3]{Davis1994}; the dependence on $\gcdop(m,n)$ and the closed form are their standard evaluation
+\cite[\S16]{HardyWright2008}. The only arithmetic input is the greatest common divisor, computed by the
+Euclidean algorithm; no factorization of $n$ is used.
+\end{proof}
+
+\begin{theorem}[Two-level criterion]\label{c4:thm:twolevel}
+The coprimality circulant $C_n$ has exactly two distinct eigenvalues if and only if $n$ is prime. For $n$
+prime the eigenvalues are $n-1$, attained at $m\equiv0$, and $-1$, attained otherwise; for $n$ composite there
+are at least three distinct eigenvalues. This has been verified directly for all $n<300$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{c4:lem:ramanujan} the eigenvalue at $d=\gcdop(m,n)=n$ is $c_n(0)=\varphi(n)$, and the eigenvalue at
+$d=1$ is $\mu(n)$. If $n$ is prime, its only divisors are $1$ and $n$, so $\varphi(n)=n-1$ and $\mu(n)=-1$, and
+the spectrum is exactly $\{n-1,-1\}$, two values. If $n$ is composite, it has a divisor $d$ with $1<d<n$, and the
+corresponding eigenvalue $c_n(m)=\mu(n/d)\varphi(n)/\varphi(n/d)$ is zero when $n/d$ is not squarefree and
+otherwise lies strictly between the two extreme values in absolute size; in every case it differs from both $n-1$
+and the value at $d=1$, giving a third distinct eigenvalue. Hence the spectrum has exactly two values precisely
+when $n$ is prime.
+\end{proof}
+
+\begin{remark}[Spacing, not counting]\label{c4:rem:spacing}
+The criterion reads primality from the level structure of an operator. Primality is the maximal simplicity of the
+spectrum, two levels with the widest spacing, $n-1$ and $-1$; compositeness is the splitting of the spectrum into
+finer levels recorded by the divisor structure. The only arithmetic operation is the greatest common divisor, and
+the greatest common divisor is not factorization.
+\end{remark}
+
+\subsection{Cost: a characterization, not a fast test}\label{c4:sub:cost}
+
+We state the cost without inflation. Forming the coprimality vector takes $n$ evaluations of the greatest common
+divisor, and computing the spectrum is one discrete Fourier transform of length $n$, so the criterion runs in time
+$O(n\log n)$. This is polynomial in the value $n$, hence exponential in the number of digits of $n$, and so it is
+not competitive with the digit-polynomial tests used in practice. As an algorithm it sits with the sieve:
+factorization-free and deterministic, but linear in the value. Its interest is structural rather than algorithmic,
+exhibiting primality as a spectral property, the operator having the fewest possible distinct eigenvalues.
+
+\begin{remark}[Relation to the standard tests]\label{c4:rem:reduction}
+The criterion is related to the Fermat and Miller--Rabin tests, though the connection is a change of viewpoint
+rather than an elementary reduction. A circulant has two distinct eigenvalues exactly when its generating vector
+is constant off the diagonal, which for $f$ means $\gcdop(k,n)=1$ for all $1\le k<n$. The total
+$\sum_{k=1}^{n-1}f(k)=\varphi(n)$ is the eigenvalue at the trivial frequency, so the two-level condition implies
+$\varphi(n)=n-1$, the defining equation of primality that the Fermat test probes through Euler's congruence
+$a^{n-1}\equiv1\pmod n$, with Miller--Rabin added against the pseudoprimes that $\varphi(n)=n-1$ does not by
+itself exclude \cite[\S\S6--7]{HardyWright2008}. These tests are thus shadows of the same constant-off-diagonal
+condition seen multiplicatively; the spectral criterion does not reduce to them by elementary steps, and they do
+not reproduce its eigenvalue structure.
+\end{remark}
+
+\begin{remark}[A deterministic congruence form]\label{c4:rem:aks}
+The criterion also has a directly deterministic form. Let $S$ be the cyclic shift on $\Z/n\Z$, let $J=\sum_k S^k$ be
+the all-ones operator, and write $f(S)=\sum_{\gcdop(k,n)=1}S^k$. Then $n$ is prime if and only if
+$f(S)\equiv J-I\pmod{S^n-1}$, since the two-level condition is exactly that the off-diagonal coefficients of $f$ are
+constant equal to one. This has the shape of the polynomial congruence underlying the deterministic
+Agrawal--Kayal--Saxena test. What the structure does not by itself supply is the small-modulus speedup that makes
+that test run in digit-polynomial time: reducing the modulus $S^n-1$ to $S^r-1$ for a small $r$ folds together
+coprime and noncoprime residues and blurs the two-level structure, and the existence of a small witnessing $r$ is
+the genuine number-theoretic content of that test, which the present construction does not provide.
+\end{remark}
+
+\section{Binary Goldbach as a reformulation}\label{c4:sec:goldbach}
+
+The same circulant gives an exact reformulation of an additive question. A single denominator class carries two
+channels at once, as Section~\ref{c2:sec:arith} noted: its denominator carries multiplicative primality, and the translation action
+on residues carries additive position. This coexistence is what an additive question about primes can use.
+
+\begin{proposition}[Reformulation of binary Goldbach]\label{c4:prop:goldbach}
+For even $n\ge4$, the binary Goldbach statement for $n$, that $n$ is a sum of two primes, holds if and only if there
+is an integer $p$ with $2\le p\le n-2$ such that the coprimality circulants on $\Z/p\Z$ and on $\Z/(n-p)\Z$ each have
+exactly two distinct eigenvalues, with the additive constraint $p+(n-p)=n$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{c4:thm:twolevel} the coprimality circulant on $\Z/m\Z$ has exactly two distinct eigenvalues precisely
+when $m$ is prime. Applying this to $m=p$ and to $m=n-p$, the conjunction of the two two-eigenvalue conditions is
+exactly that $p$ and $n-p$ are both prime, and the existence of such a $p$ is the Goldbach statement for $n$. Each
+spectral condition is local to its own modulus, with the additive constraint the only coupling.
+\end{proof}
+
+\begin{remark}[What the reformulation does and does not establish]\label{c4:rem:goldbachhonest}
+The reformulation is exact, and it removes the recursion that makes the classical predicate awkward: each primality
+condition is a local two-level spacing on its own cyclic group, and the only coupling is the additive sum. This
+recasts binary Goldbach as the simultaneous satisfiability of two exact local conditions with an additive
+constraint. It does not prove Goldbach. The existence of an integer $p$ for which both $p$ and $n-p$ are prime is
+exactly the content of the statement, and the reformulation expresses that existence without establishing it.
+\end{remark}

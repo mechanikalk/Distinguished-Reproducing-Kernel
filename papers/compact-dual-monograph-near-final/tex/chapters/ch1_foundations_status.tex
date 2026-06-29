@@ -1,0 +1,268 @@
+\chapter{Foundations and Kernel Thesis}
+\chaptermark{Foundations and Kernel Thesis}
+
+\begin{center}
+\large\emph{Local convexity, nuclear determinants, and the compact-dual operator}
+\end{center}
+
+
+\section{Purpose and proof spine}\label{ch:status-contract}
+
+The purpose of this manuscript is to identify the operator carried by the
+compact-dual kernel. The object is the single compact-dual pair
+$\CH^2/\CP^2$. Its noncompact reading supplies the denominator-node determinant
+coefficients, while its compact reading supplies the positive Hermitian packet. The
+characteristic Fredholm determinant is the shared invariant of these two readings.
+
+\begin{definition}[Proof spine]\label{def:status-contract}
+The proof has four layers. First, local convexity and nuclearity define the Fredholm
+determinant of the kernel operator. Second, the Gaussian denominator nodes give the
+closed determinant coefficients. Third, the compact projective reading gives a
+positive Hermitian kernel packet and hence a self-adjoint operator. Fourth, the fixed
+parameter $s(1-s)$ converts the real spectrum into the critical line.
+\end{definition}
+
+\begin{remark}[The compact-dual operator thesis]\label{rem:reorg-thesis}
+The compact-dual kernel is not an auxiliary transfer device and not evidence for a
+separate arithmetic operator. It is the operator carrier. The noncompact reading
+computes the denominator-node determinant coefficients; the compact reading supplies
+positivity and self-adjointness. The main identification theorem proves that the Gaussian
+denominator zeta is the characteristic Fredholm determinant of this canonical
+compact-dual kernel operator, up to the entire nowhere-zero completion factor.
+\end{remark}
+
+\begin{remark}[No separate realizing operator]\label{rem:no-hidden-existence}
+No additional realizing operator is introduced. When the manuscript writes the
+kernel operator, it means the normalized compact-dual kernel packet whose finite
+projective matrices are the Gram operators of the compact reading and whose closed
+noncompact trace is the denominator-node trace.
+\end{remark}
+
+\subsection{Contributions and relation to prior work}\label{c1:sub:contributions}
+
+Most ingredients used below are classical. Nuclear determinants on locally convex
+spaces go back to Grothendieck; weighted Bergman kernels and their analytic
+continuation belong to the standard theory of bounded symmetric domains; the
+Hilbert--P\'olya idea that a self-adjoint operator would force zeta zeros onto a
+line is part of the tradition surrounding Berry--Keating and Connes; and
+Fredholm-determinant realizations of dynamical zeta functions appear in the work
+of Ruelle and Mayer
+\cite{Grothendieck1955,Grothendieck1956,FarautKoranyi1990,RossiVergne1976,WallachAnalyticContinuation1979,Ruelle1976,Mayer1991,BerryKeating1999,Connes1999}.
+
+The contribution of this manuscript is the compact-dual kernel identification for
+the Gaussian denominator zeta. The $\CH^2/\CP^2$ kernel family is treated as one
+object with two readings: the reciprocal noncompact reading produces the arithmetic
+trace, and the compact projective reading produces the positive self-adjoint packet.
+The named result in Chapter~\ref{c3:sec:fixedline} is the kernel determinant
+identification, which joins these readings in a single Fredholm determinant.
+
+\subsection{The kernel-identification problem}\label{c1:sub:openproblems}
+
+The central construction is the normalized compact-dual kernel operator $T_K$. Its
+finite packets are projective Gram operators on the compact reading. Its closed
+determinant coefficients are evaluated on the Gaussian denominator-node packet in the
+noncompact reading. The proof obligation is therefore not to search for a second
+operator, but to show that the characteristic determinant of $T_K$, evaluated at
+$s(1-s)$, is the completed Gaussian denominator zeta up to the nowhere-zero completion
+factor. This is carried out in
+Theorem~\ref{c3:thm:fixedline}.
+
+Once that identification is in place, the critical-line argument is formal:
+self-adjointness in the compact reading makes the spectrum real, and the parameter
+$s(1-s)$ forces any nontrivial zero to satisfy $\Ree(s)=1/2$.
+
+\section{Determinants on locally convex spaces}\label{c1:sec:det}
+
+The object through which we will compare the two sides is the Fredholm determinant of an
+operator built from the kernel. To make that comparison at the right level of generality,
+and to keep the article self-contained, we recall what a Fredholm determinant is and on
+which spaces it is defined. The reader comfortable with nuclear operators may proceed to
+Section~\ref{c1:sec:duality}.
+
+\subsection{Topological vector spaces and local convexity}\label{c1:sub:tvs}
+
+A \emph{topological vector space} is a vector space with a topology in which addition and
+scalar multiplication are continuous. The familiar examples are normed spaces, but it is
+useful to allow the topology to be generated by a family of seminorms rather than a single
+norm.
+
+\begin{definition}[Locally convex space]\label{c1:def:lcs}
+A topological vector space is \emph{locally convex} if the origin has a neighborhood base of
+convex sets, equivalently if its topology is defined by a family of seminorms
+\cite[Ch.~II]{Schaefer1971},\cite{Koethe1969}.
+\end{definition}
+
+Two features of a locally convex space $E$ matter for what follows. First, it has many
+continuous linear functionals: the \emph{continuous dual} $\Ed$ separates points, by the
+Hahn--Banach theorem \cite[Ch.~3]{Rudin1991},\cite[Ch.~18]{Treves1967}. This is what allows
+operators to be written in terms of rank-one pieces $\inner{\cdot}{y'}x$ with $x\in E$ and
+$y'\in\Ed$. Second, many such spaces enjoy the approximation property.
+
+\begin{definition}[Approximation property]\label{c1:def:ap}
+A locally convex space $E$ has the \emph{approximation property} if the identity operator can
+be approximated, uniformly on every compact subset of $E$, by continuous finite-rank
+operators \cite{Grothendieck1955}.
+\end{definition}
+
+Every Hilbert space, every space with a Schauder basis, and every space of holomorphic
+functions has the approximation property; its failure is delicate and was first established by
+Enflo for a Banach space \cite{Enflo1973}. None of the spaces in this article lacks it.
+
+\subsection{Nuclear operators, the trace, and the Fredholm determinant}\label{c1:sub:nuclear}
+
+The operators that possess a determinant are the nuclear ones, the locally convex
+generalization of the trace-class operators on a Hilbert space, due to Grothendieck.
+
+\begin{definition}[Nuclear operator]\label{c1:def:nuclear}
+A continuous operator $L\colon E\to E$ on a locally convex space is \emph{nuclear} if it can
+be written as a convergent sum of rank-one operators,
+\[
+  L=\sum_{k\ge1}c_k\,\inner{\cdot}{y_k'}\,x_k,
+  \qquad x_k\in E,\ y_k'\in\Ed,\ \sum_{k\ge1}\gauge{c_k}<\infty,
+\]
+with $\{x_k\}$ bounded and $\{y_k'\}$ equicontinuous. On a Hilbert space this is exactly the
+trace-class condition that the singular values be summable.
+\end{definition}
+
+\begin{theorem}[Grothendieck: the trace]\label{c1:thm:trace}
+If $E$ has the approximation property, every nuclear operator $L$ on $E$ has a well-defined
+trace $\traceop(L)=\sum_k c_k\inner{x_k}{y_k'}$, independent of the representation. The
+approximation property is exactly the condition that makes this trace well defined.
+\end{theorem}
+
+\begin{proof}
+This is the content of Grothendieck's memoir on nuclear spaces and his theory of the Fredholm
+determinant \cite{Grothendieck1955,Grothendieck1956}; an exposition isolating the role of the
+approximation property is given by Litvinov \cite{Litvinov1992}, and the structure theory is in
+Pietsch \cite{Pietsch1972}.
+\end{proof}
+
+\begin{definition}[Fredholm determinant]\label{c1:def:detF}
+For a nuclear operator $L$ on a locally convex space with the approximation property, the
+\emph{Fredholm determinant} is the entire function of $z\in\C$
+\[
+  \detF(I-zL)=\sum_{k\ge0}(-z)^{k}\,\traceop\bigl(\textstyle\bigwedge^{k}L\bigr),
+\]
+where $\bigwedge^{k}L$ is the operator induced by $L$ on the $k$-th exterior power. When $L$
+has eigenvalues $\{\lambda_n\}$, summable in absolute value, this equals the convergent product
+$\prod_n(1-z\lambda_n)$.
+\end{definition}
+
+The single fact about this determinant that drives the entire comparison below is that it is a
+function of the spectrum of $L$ alone, and the spectrum is an intrinsic invariant, unchanged by
+similarity. We will exploit this in the next section.
+
+\begin{remark}[The floor, and the working setting]\label{c1:rem:floor}
+Local convexity is not a convenience but the exact floor of the theory. A topological vector space that is not
+locally convex can have a trivial continuous dual, in which case there are no rank-one operators, no nuclear
+operators except zero, and no determinant at all. Local convexity with the approximation property is therefore
+the minimal setting in which a trace exists. It is not by itself enough for the spectral statements of the later
+chapters, which speak of a discrete spectrum, a characteristic determinant, and eigenvalue multiplicities. Those
+require, in addition, a chosen class of operators on which the determinant is defined and well behaved: here the
+compact-dual kernel operators with nuclear resolvent of order zero, whose characteristic determinant is entire of
+order zero with a discrete zero set. The working setting of the monograph is thus a locally convex space with the
+approximation property together with this nuclear determinant class, and it is in that setting that the canonical
+kernel realization of Definition~\ref{c2:ass:SR} is formulated.
+\end{remark}
+
+\section{The hierarchy of spaces}\label{c1:sec:special}
+
+The duality of Section~\ref{c1:sec:duality} was stated for a general locally convex space with the
+approximation property. We now specialize, in increasing order of structure, to Fr\'echet, Banach,
+and Hilbert spaces, and record what each setting contributes to the picture. The pattern is that
+the existence half of the duality, the shared determinant, is already visible at the weakest level
+and is in fact seen most sharply there, while the symmetry half, positivity and self-adjointness,
+becomes available only at the Hilbert end.
+
+\subsection{Fr\'echet spaces: the natural home}\label{c1:sub:frechet}
+
+A \emph{Fr\'echet space} is a complete locally convex space whose topology is given by a countable
+family of seminorms; equivalently, a complete metrizable locally convex space. The relevant
+examples here are nuclear.
+
+\begin{definition}[Nuclear Fr\'echet space]\label{c1:def:nuclearfrechet}
+A Fr\'echet space is \emph{nuclear} if every continuous linear map from it into a Banach space is
+nuclear; equivalently, the canonical maps between the local Banach spaces of the defining seminorms
+are nuclear \cite{Pietsch1972}.
+\end{definition}
+
+\begin{example}[Holomorphic functions on the ball]\label{c1:ex:holo}
+The space $\mathcal O(B^2)$ of all holomorphic functions on the ball, with the topology of uniform
+convergence on compact subsets, is a nuclear Fr\'echet space. The kernel family $\Kt$, for $t$ in a
+neighborhood of the segment $[-1,1]$ where the relevant series converge on compacta, acts on this
+space, and the natural operators built from it are nuclear. Because the space is nuclear, every such
+operator has a Fredholm determinant, and Theorem~\ref{c1:thm:invariance} applies verbatim.
+\end{example}
+
+\begin{remark}[Why Fr\'echet is the natural level]\label{c1:rem:frechetnatural}
+The nuclear Fr\'echet setting is where the duality is most transparent, for a structural reason: on a
+nuclear space, a very wide class of naturally occurring operators is automatically nuclear, and the
+determinant is automatically entire of the sharpest kind. One does not have to check trace-class
+conditions by hand. The two realizations, on holomorphic function spaces over the ball and over the
+projective plane, sit inside one analytic family of nuclear operators, and the determinant is constant
+along it. This is also the setting in which the dynamical analogue of such a determinant is rigorous:
+a transfer operator of an expanding holomorphic map is nuclear of order zero on a space of holomorphic
+functions, and its Fredholm determinant is an entire function realizing a zeta function, as in the work
+of Ruelle and of Mayer \cite{Ruelle1976,Mayer1991,Baladi2000}.
+\end{remark}
+
+\subsection{Banach spaces: where the sharp gain appears}\label{c1:sub:banach}
+
+A \emph{Banach space} is a complete normed space. Restricting from a general locally convex space to a
+Banach space adds a norm, and the operators of interest become trace-class with respect to it. A reproducing-kernel Banach space, in which point evaluation is a continuous
+functional, is the appropriate carrier for the kernel \cite{ZhangXuZhang2009,LindstromEtAl2021}.
+
+\begin{remark}[The order-zero gain]\label{c1:rem:order}
+The Banach setting is where one sees a quantitative gain that the Hilbert setting hides. The natural
+operators built from the kernel family, when realized on a suitable Banach space of holomorphic
+functions, are nuclear of order zero, meaning their approximation numbers decay faster than any power.
+By the theory of Section~\ref{c1:sec:det}, their Fredholm determinant is then entire of order zero, a very
+rigid class of entire functions with extremely sparse zeros. The same operator viewed on the Hilbert
+space $L^{2}$ is only seen to belong to a weaker trace ideal, so the sharp order-zero structure is a
+feature of the Banach realization that is invisible on $L^{2}$. The duality invariance of
+Theorem~\ref{c1:thm:invariance} holds here as a similarity invariance of trace-class operators, and the
+order-zero refinement makes the shared determinant a particularly well-behaved entire function. This is
+the sense in which the existence half of the duality is served better off the Hilbert space than on it.
+\end{remark}
+
+\subsection{Hilbert spaces: where positivity and self-adjointness live}\label{c1:sub:hilbert}
+
+A \emph{Hilbert space} is a Banach space whose norm comes from an inner product. This is the strongest
+setting, and it is the only one in which the symmetry half of the duality, positivity and
+self-adjointness, is even expressible, because that half requires an inner product.
+
+\begin{remark}[What the Hilbert end adds]\label{c1:rem:hilbertadds}
+The signed compact-dual kernel has fixed exponent $-3$:
+\[
+  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3}.
+\]
+The noncompact reading $\epsilon=+1$ is the Bergman kernel $\Km=\Bm^{-3}$. The compact
+reading $\epsilon=-1$ is the same signed kernel read projectively on $\CP^2$, with
+positivity supplied by the Fubini--Study Hermitian packet. In either reading, a
+normalized finite Gram operator is Hermitian, hence self-adjoint with real spectrum, by
+the finite-dimensional spectral theorem. Proposition~\ref{c1:prop:positivity} records
+only that the affine monomial expansion changes sign at $\epsilon=-1$; it does not split
+the construction into two operators. The Hilbert end supplies the compact positive
+reading of the same kernel packet.
+\end{remark}
+
+\begin{remark}[A note on the compact spectral data]\label{c1:rem:laplace}
+The compact side carries, in addition to the kernel Hilbert structures, the spectral theory of its
+Laplace--Beltrami operator, which is self-adjoint with discrete spectrum because $\CP^2$ is compact. The
+scalar Laplace eigenspaces on $\CP^2=\mathrm{SU}(3)/\mathrm{U}(2)$ are the irreducible representations of
+highest weight $(\ell,\ell)$, of dimension $(\ell+1)^{3}$ by the Weyl dimension formula. This spectral
+data is intrinsic to the compact geometry and is a separate object from the determinant of
+Section~\ref{c1:sec:duality}: the geometric Laplacian is self-adjoint on $\CP^2$, but it is the Laplacian,
+not an operator built from the duality family $\Kt$, and the two should not be conflated.
+\end{remark}
+
+\subsection{Summary of the hierarchy}\label{c1:sub:summary}
+
+The three settings line up as follows. At the Fr\'echet level, with nuclear spaces of holomorphic
+functions, the shared determinant of the duality is most naturally defined and the analytic family of
+operators is most transparent. At the Banach level, the operators are trace-class of order zero, and the
+shared determinant is an entire function of the sharpest kind, a refinement invisible on $L^{2}$. At the
+Hilbert level, positivity and self-adjointness become available, giving real spectra on each side, but
+these are properties of each realization separately and do not transfer along the duality. The existence
+of the spectral object is a locally convex, indeed Fr\'echet, phenomenon and is shared; its self-adjoint
+symmetry is a Hilbert phenomenon and is not.

@@ -1,0 +1,1696 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\GK}{G_K}
+\newcommand{\barGK}{\overline{G}_K}
+\newcommand{\RTheta}{R_\Theta}
+\newcommand{\HThetaTheta}{H_{\Theta\Theta}}
+\newcommand{\TThetaThetaTheta}{T_{\Theta\Theta\Theta}}
+\newcommand{\Pimet}{\Pi_{\mathrm{met}}}
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\g}{\mathfrak}
+
+\title{\textbf{A Sectoral Response Calculus for Exact Closure}\\
+Mass, charge, radial load, and \(3+1\) projected representatives as sector responses}
+\author{Karl J. Kreder III}
+\date{May 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Standard classical physics isolates mechanics, electromagnetism, and metric
+gravity into separately postulated interactions.  In the Distinguished
+Reproducing Kernel framework these are downstream projections of one operation:
+exact closure.  For force-response purposes the closure law is written as the
+maintained-kernel/state update
+\[
+    T_K(\Sigma)=(K,\Sigma'),
+\]
+where \(K\) is reproduced and \(\Sigma'\) is the closed state carrying local
+response degrees of freedom.  The normalized kernel comparison supplies the
+polar projections \(\Theta\) and \(A\), while the state update supplies local
+configuration \(q\) and closure transport \(u\).  Directional derivatives of
+\(T_K\) along
+\[
+    q,\quad u,\quad A,\quad \Theta
+\]
+generate the response hierarchy \(R_a=D_aT_K\), \(H_{ab}=D_bD_aT_K\), and
+\(T_{abc}=D_cD_bD_aT_K\).
+
+This revision adds the projection layer supplied by the
+\(\CH^2/\CP^2\) compact-dual object.  The response hierarchy is first defined
+upstream of space--time, then read through the chain
+\[
+    \CH^2\longrightarrow \CP^2\longrightarrow (3+1).
+\]
+The projected frame is obtained from the compact tangent frame by the Hermitian
+square \(zz^\dagger=\tfrac12(SI+V_i\sigma_i)\), with the rotational vector
+\(V_i\) read as space and the invariant scalar \(S\) read as the time/phase
+axis.  The four response sectors then acquire precise \(3+1\) representatives:
+\(q\) as configuration support, \(u\) as worldline transport and momentum,
+\(A=d\vartheta\) as phase/connection response, and \(\Theta\) as radial load,
+mass depth, and metric source.  The \(3+1\) representatives are useful but
+lossy: they are projected shadows of the exact closure-response hierarchy, not
+primitive laws written inside space--time.
+
+The revision also makes explicit one scalar object needed by the downstream
+gravity and dark-closure papers.  Metric projection of radial closure response
+does not import a primitive Newton constant.  It produces an effective
+branch-resolved metric coupling
+\[
+    \GK(q,u,A,\Theta),
+\]
+whose branch-background value is
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*}.
+\]
+The measured Newton constant is then a local weak-field approximation
+\(G_N\simeq\barGK\), not an upstream primitive.  The weak scalar and covariant
+metric representatives should therefore use \(\barGK\) in theorem statements.
+\end{abstract}
+
+\section{Exact Closure As A Kernel--State Update}
+
+The earlier shorthand
+\[
+    T_K(\Sigma)=K
+\]
+records the maintained-kernel component of exact closure.  For response
+calculus one must retain the full closed state:
+\[
+    T_K(\Sigma)=(K,\Sigma').
+\]
+The kernel is preserved, while \(\Sigma'\) contains the admissible response
+degrees of freedom not exhausted by the kernel itself.
+
+\begin{definition}[Closed kernel--configuration state]
+A closed kernel--configuration state is a pair \((K,\Sigma')\) obtained from
+\[
+    T_K(\Sigma)=(K,\Sigma'),
+\]
+where \(K\) is maintained and \(\Sigma'\) is the realized state on which local
+response is evaluated.
+\end{definition}
+
+\section{Local Comparison And Polar Projections}
+
+For local states \(X,Y\in\Sigma'\), define the normalized overlap induced by
+the maintained kernel:
+\[
+    \widehat{\Phi}(X,Y)
+    :=\frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}}.
+\]
+Its logarithmic comparison is
+\[
+    \Xi(X,Y):=\log\widehat{\Phi}(X,Y).
+\]
+On a polar branch,
+\[
+    \widehat{\Phi}(X,Y)=e^{-\Theta(X,Y)+i\vartheta(X,Y)},
+    \qquad
+    \Xi=-\Theta+i\vartheta.
+\]
+The real/modulus projection is \(\Theta=-\Re(\Xi)\), and the
+phase/connection projection is
+\[
+    A=d\vartheta.
+\]
+
+\begin{proposition}[Polar projections of one comparison]
+The quantities \(\Theta\) and \(A\) are resolved projections of the single
+local comparison object \(\Xi=\log\widehat{\Phi}\).  They are not independent
+closure laws.
+\end{proposition}
+
+\begin{proof}
+The normalized local comparison is induced by \(K\).  Its logarithm decomposes
+into real and imaginary parts.  The real part supplies the radial/modulus
+contrast \(\Theta\), while the phase differential supplies the connection
+projection \(A=d\vartheta\).
+\end{proof}
+
+\section{Configuration And Transport Directions}
+
+The closed state \(\Sigma'\) supplies the local states on which response is
+evaluated.  A local label \(q\) denotes evaluation of the state:
+\[
+    q\mapsto \Sigma(q),\qquad q\mapsto \Sigma'(q).
+\]
+The local closure-transport direction \(u\) is the tangent direction of the
+update \(\Sigma(q)\to\Sigma'(q)\).
+
+\begin{definition}[Local closure update]
+Let \(\Sigma_\epsilon(q)\) be an admissible path in configuration-state space
+with
+\[
+    \Sigma_0(q)=\Sigma(q),\qquad \Sigma_1(q)=\Sigma'(q).
+\]
+The local closure-transport direction is
+\[
+    u(q):=\left.\frac{d}{d\epsilon}\Sigma_\epsilon(q)\right|_{\epsilon=0}.
+\]
+\end{definition}
+
+The four resolved response directions are therefore
+\[
+    q,\quad u,\quad A,\quad \Theta.
+\]
+The first two arise from the state update, while the second two arise from the
+kernel-maintained comparison.
+
+\section{\texorpdfstring{Response Calculus Of \(T_K\)}{Response Calculus Of TK}}
+
+No auxiliary closure functional is introduced.  The hierarchy is the
+directional derivative hierarchy of \(T_K\).
+
+\begin{definition}[First responses]
+For \(a\in\{q,u,A,\Theta\}\), define
+\[
+    R_a:=D_aT_K.
+\]
+Thus
+\[
+    R_q=D_qT_K,\quad R_u=D_uT_K,\quad
+    R_A=D_AT_K,\quad \RTheta=D_\Theta T_K.
+\]
+\end{definition}
+
+\begin{definition}[Second responses]
+For \(a,b\in\{q,u,A,\Theta\}\), define
+\[
+    H_{ab}:=D_bR_a=D_bD_aT_K.
+\]
+When the relevant derivatives commute, the symmetric second-response matrix
+contains the ten blocks
+\[
+H=
+\begin{pmatrix}
+H_{qq} & H_{qu} & H_{qA} & H_{q\Theta}\\
+       & H_{uu} & H_{uA} & H_{u\Theta}\\
+       &        & H_{AA} & H_{A\Theta}\\
+       &        &        & \HThetaTheta
+\end{pmatrix}.
+\]
+\end{definition}
+
+\begin{definition}[Third responses]
+For \(a,b,c\in\{q,u,A,\Theta\}\), define
+\[
+    T_{abc}:=D_cH_{ab}=D_cD_bD_aT_K.
+\]
+The third responses measure the variation of second-response structures.
+\end{definition}
+
+\section{\texorpdfstring{The \(3+1\) Projection Of The Response Sectors}{The 3+1 Projection Of The Response Sectors}}
+\label{sec:threeplusone}
+
+The response hierarchy above is upstream of space--time.  A \(3+1\) reading is
+obtained only after the compact-dual transform and the stabilizer projection:
+\[
+    \CH^2
+    \xrightarrow{\ \g p\to i\g p\ }
+    \CP^2
+    \xrightarrow{\ zz^\dagger=\frac12(SI+V_i\sigma_i)\ }
+    (V_1,V_2,V_3;S).
+\]
+Here \(z\in\C^2\) is the compact tangent-frame coordinate at the shared
+stabilizer, \(V_i=\langle z|\sigma_i|z\rangle\) is the rotational vector, and
+\(S=\langle z|z\rangle\) is the invariant scalar.  We write
+\[
+    \Pi_{3+1}: \Sigma'\longrightarrow x^\mu=(S,V_1,V_2,V_3)
+\]
+for this projected readout.  It is not an invertible replacement for exact
+closure: it retains the \(3+1\) footprint while compressing the upstream
+response data carried by \(q,u,A,\Theta\).
+
+\begin{definition}[\(3+1\) projected response representatives]
+For a sector \(a\in\{q,u,A,\Theta\}\), the \(3+1\) representative of its first
+response is
+\[
+    R_a^{(3+1)}:=\Pi_{3+1,*}(R_a),
+\]
+where \(\Pi_{3+1,*}\) denotes the projected readout into the frame
+\((S,V_i)\).  Likewise
+\[
+    H_{ab}^{(3+1)}:=\Pi_{3+1,*}(H_{ab}),\qquad
+    T_{abc}^{(3+1)}:=\Pi_{3+1,*}(T_{abc})
+\]
+are the projected second- and third-response representatives.  These are
+representatives of exact response blocks, not new primitive space--time fields.
+\end{definition}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{0.12\linewidth}p{0.35\linewidth}p{0.43\linewidth}@{}}
+\toprule
+Sector & Upstream meaning & \(3+1\) representative \\
+\midrule
+\(q\) & local configuration/evaluation of the realized state \(\Sigma'\) &
+spatial support, event placement, density, boundary shape, and material
+configuration in the compact projected frame \\
+\(u\) & closure transport/update direction \(\Sigma\to\Sigma'\) &
+worldline tangent, transport velocity, momentum carrier, inertial response, and
+branch progression along the projected time/phase axis \\
+\(A=d\vartheta\) & phase/connection projection of the comparison
+\(\Xi=-\Theta+i\vartheta\) & phase connection, radiative source, electromagnetic
+or gauge-like representative, winding, and phase curvature on the projected
+frame \\
+\(\Theta\) & radial/modulus contrast, noncompact depth, closure load &
+mass depth, scalar potential representative, radial metric source, clock-depth
+contrast, and gravitational/load channel \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[First-response \(3+1\) dictionary]
+Under the \(3+1\) projection, the four first responses have the following
+representative roles:
+\[
+\begin{array}{rcl}
+R_q^{(3+1)} &\leadsto& \text{configuration force, spatial potential gradient, or support response},\\[2pt]
+R_u^{(3+1)} &\leadsto& \text{momentum, impulse, or transport current},\\[2pt]
+R_A^{(3+1)} &\leadsto& \text{phase/radiative source current},\\[2pt]
+R_\Theta^{(3+1)} &\leadsto& \text{radial closure load, masslike source, or metric source}.
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+\(q\) and \(u\) arise from the closed state update, so their projections give
+placement and transport in the projected frame.  \(A\) and \(\Theta\) arise
+from the polar decomposition of the maintained-kernel comparison
+\(\Xi=-\Theta+i\vartheta\), so their projections give the phase/connection
+representative and the radial/modulus representative.  The listed \(3+1\)
+roles are the standard classical readings of those four projected response
+slots.
+\end{proof}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.35\linewidth}p{0.40\linewidth}@{}}
+\toprule
+Block & Exact response role & \(3+1\) representative \\
+\midrule
+\(H_{qq}\) & second configuration response & stiffness, local material response,
+shape Hessian, source stretching/damping slot \\
+\(H_{qu}\) & configuration--transport response & geometric transport, advection,
+state-update dependence on placement \\
+\(H_{qA}\) & configuration--phase response & field-gradient response,
+phase-conditioned force, boundary-field coupling \\
+\(H_{q\Theta}\) & configuration--radial response & geometry-conditioned radial
+load, density-gradient source, lens or boundary-shape dependence \\
+\(H_{uu}\) & transport self-response & inertial mass metric, kinetic transport
+Hessian, momentum curvature \\
+\(H_{uA}\) & transport--phase response & minimal-coupling slot, charge transport,
+phase-transport lock and null-carrier weld \\
+\(H_{u\Theta}\) & transport--radial response & variable inertia, radial modulation
+of momentum, transport through load gradients \\
+\(H_{AA}\) & phase self-response & phase susceptibility, radiative kinetic block,
+field oscillation operator \\
+\(H_{A\Theta}\) & phase--radial mixed response & direct phase-radial metric
+coupling, spin/connection-conditioned radial load, null-boundary interface \\
+\(H_{\Theta\Theta}\) & radial self-response & radial susceptibility, dark closure
+load, nonlinear metric-source residual \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[The mixed blocks are where projected theories lose structure]
+The \(3+1\) projection tends to separate mechanics, radiation, and gravity into
+different classical languages.  The exact hierarchy does not.  The mixed blocks
+\[
+    H_{uA},\quad H_{u\Theta},\quad H_{A\Theta},\quad
+    T_{qA\Theta},\quad T_{uA\Theta},\quad T_{A\Theta\Theta}
+\]
+are precisely the slots where the exact response calculus contains couplings
+that ordinary \(3+1\) representatives often express only indirectly, or not at
+all.  In particular, a coherent \(A\)-\(\Theta\) null boundary is naturally a
+condition on \(H_{A\Theta}\) and its higher variations, not a new force inserted
+after projection.
+\end{remark}
+
+\begin{proposition}[No fundamental rule is native to the projected frame]
+If a projected equation uses only the \(3+1\) representatives
+\[
+    R_a^{(3+1)},\qquad H_{ab}^{(3+1)},\qquad T_{abc}^{(3+1)},
+\]
+then it is a representative equation, not a closure-complete governing law.
+The governing law remains the upstream derivative hierarchy of \(T_K\) on the
+closed state and its compact-dual response sectors.
+\end{proposition}
+
+\begin{proof}
+The map \(\Pi_{3+1}\) replaces the compact-dual state data by the
+Hermitian-square readout \((S,V_i)\).  This readout keeps the spacetime
+footprint but forgets the full reciprocal depth, response-jet provenance,
+compact-dual selection data, and residual phase information.  Therefore a rule
+written entirely after \(\Pi_{3+1}\) cannot recover the independent upstream
+generators without being lifted back to \(T_K\) and the sectors
+\(\{q,u,A,\Theta\}\).
+\end{proof}
+
+\section{Classical Correspondences}
+
+Classical equations appear only after a response block is projected into a
+mechanical, radiative, material, or metric representation.  The preceding
+section specifies that, in this paper, those classical forms are \(3+1\)
+representatives of exact closure responses.
+
+\begin{corollary}[Configuration response]
+Under a mechanical potential representation, \(R_q\) gives the
+potential-gradient force form
+\[
+    F_q=-R_q,\qquad F=-\nabla V.
+\]
+\end{corollary}
+
+\begin{corollary}[Transport response]
+Under a mechanical transport representation, \(R_u\) gives the conjugate
+momentum.  In the linear transport limit,
+\[
+    p=mu.
+\]
+\end{corollary}
+
+\begin{corollary}[Phase response]
+Under a connection-field representation, the phase response \(R_A\) gives the
+radiative source response
+\[
+    J:=R_A.
+\]
+With curvature \(F=dA\), the classical representative is
+\[
+    dF=0,\qquad d{*}F=J.
+\]
+\end{corollary}
+
+\begin{corollary}[Radial response]
+The first radial response
+\[
+    \RTheta:=D_\Theta T_K
+\]
+is the exact radial closure load.  It is defined before choosing a scalar
+potential, metric tensor, or classical gravitational equation.
+\end{corollary}
+
+\section{Metric Projection And The Branch-Averaged Coupling}
+
+This section fixes the notation used downstream by the gravitational,
+Einstein-spacetime, and dark-closure papers.
+
+\begin{definition}[Effective branch-resolved metric coupling]
+Let
+\[
+    \GK(q,u,A,\Theta)
+\]
+denote the effective branch-resolved gravitational coupling obtained after
+metric projection of radial closure response.  It is not a new primitive
+constant.  It is a scalar representative of the metric-projected radial
+response state.
+\end{definition}
+
+\begin{definition}[Branch-background coupling]
+The branch-background effective coupling is the exact-normalized background
+average
+\[
+    \barGK:=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*}.
+\]
+Here \(d\mu_*\) is the exact-normalized realized measure of the closure-selected
+branch.  In ordinary local weak-field regimes, the measured Newton constant is
+the approximation
+\[
+    G_N\simeq \barGK.
+\]
+\end{definition}
+
+\begin{remark}[Why not import \(G_N\)]
+Using \(G_N\) directly in theorem statements would import a measured
+low-energy constant before the metric projection has been described.  The
+symbol \(\barGK\) keeps the logic downstream: first exact radial response,
+then metric projection, then branch-background calibration, and only afterward
+local experimental identification with \(G_N\).
+\end{remark}
+
+\begin{proposition}[Weak scalar metric representative]
+Suppose the exact radial response is projected to a weak scalar metric
+representative
+\[
+    \Theta=\Phi/c^2.
+\]
+Assume the leading weak scalar representative is local, rotationally invariant,
+linear in the weak field, second order in spatial derivatives, and normalized
+by the branch-background metric coupling.  Then the leading scalar source
+equation is
+\[
+    \nabla^2\Phi=4\pi\barGK\,\rho_{\mathrm{cl}}.
+\]
+\end{proposition}
+
+\begin{proof}
+A local rotationally invariant linear scalar equation with at most two spatial
+derivatives has leading form \(\lambda\nabla^2\Phi=\rho_{\mathrm{cl}}\).
+The branch-background Gauss-law normalization fixes the flux convention
+\[
+    \int_{S_r}\nabla\Phi\cdot n\,dS
+    =4\pi\barGK\,M_{\mathrm{cl}}.
+\]
+The divergence theorem gives the stated Poisson representative.
+\end{proof}
+
+\begin{proposition}[Covariant metric representative]
+If the same radial closure load admits a covariant metric representative
+\[
+    \RTheta\leadsto T^{\mathrm{cl}}_{\mu\nu},
+\]
+and the metric equation is local, second order in the metric, generally
+covariant, divergence-free, and consistent with the weak scalar limit, then
+the standard covariant completion is
+\[
+    G_{\mu\nu}+\Lambda g_{\mu\nu}
+    =\frac{8\pi\barGK}{c^4}T^{\mathrm{cl}}_{\mu\nu}.
+\]
+\end{proposition}
+
+\begin{proof}
+The weak scalar representative identifies radial closure load with a metric
+source density in the Newtonian limit.  General covariance and divergence-free
+second-order metric response select the Einstein tensor plus the cosmological
+term.  Matching the weak scalar representative fixes the coefficient to
+\(8\pi\barGK/c^4\).
+\end{proof}
+
+\begin{remark}[Exact response versus metric representative]
+The exact radial closure response is \(\RTheta=D_\Theta T_K\).  The Poisson
+and Einstein equations are metric representatives of this response.  The
+second radial response \(\HThetaTheta\) and mixed phase-radial blocks may
+contain closure information invisible after projection to the usual first
+metric source equation.
+\end{remark}
+
+\section{Second And Third Response Blocks}
+
+The second-order objects are linearizations of first responses:
+\[
+    H_{qq},H_{qu},H_{qA},H_{q\Theta},H_{uu},H_{uA},H_{u\Theta},
+    H_{AA},H_{A\Theta},\HThetaTheta.
+\]
+Their projected representatives include stiffness, geometric transport,
+field-gradient response, effective mass, minimal coupling, metric-dependent
+transport, material susceptibility, mixed phase-radial response, and radial
+self-response.
+
+The third-order hierarchy
+\[
+    T_{abc}=D_cD_bD_aT_K
+\]
+measures the variation of those second-response structures.  The direct
+phase-radial mixed entries
+\[
+    H_{A\Theta},\qquad T_{qA\Theta},\qquad
+    T_{uA\Theta},\qquad T_{A\Theta\Theta}
+\]
+are formal closure derivatives without accepted direct classical force
+equations.  They mark the natural mathematical locations for induced metric
+susceptibility, direct radiative-metric response, and dark closure load.
+
+\section{\texorpdfstring{Navier--Stokes Local \(H_{qq}\) Target}{Navier--Stokes Local Hqq Target}}
+
+The downstream Navier--Stokes dominant-balance paper uses the response
+hierarchy above in one especially rigid way.  Its local stretching route does
+not ask for a new force law, a first-response law, or a thermodynamic Hessian.
+It asks for a pointwise identity in the second-response hierarchy before
+periodic integration is used.
+
+\begin{definition}[Forces-local stretching identity target]
+The generalized-forces source target for the Navier--Stokes route is a
+four-slot local identity of the schematic form
+\[
+    \mathcal S_{\mathrm{loc}}
+    =
+    \mathcal R_{\mathrm{mix}}
+    -
+    \mathcal C_{qq}
+    +
+    \operatorname{div}J .
+\]
+Here \(\mathcal S_{\mathrm{loc}}\) is the local stretching-density slot later
+identified downstream with \(\omega\cdot S(u)\omega\);
+\(\mathcal R_{\mathrm{mix}}\) is an exact residual built only from the
+phase--radial and transport--radial mixed response blocks;
+\(\mathcal C_{qq}\) is the projected damping-sign contribution of the second
+configuration Hessian \(H_{qq}=D_qD_qT_K\); and \(J\) is a flux whose
+divergence is identified before any torus cancellation is invoked.
+\end{definition}
+
+\begin{remark}[Why the source target belongs here]
+The equality above is a generalized-forces theorem target, not a
+Navier--Stokes regularity theorem.  The Navier--Stokes paper may later map the
+left-hand slot to the projected vorticity--strain pairing and may integrate
+the divergence flux on the torus, but the source equality itself must first
+identify the response-block provenance, the mixed residual, the \(H_{qq}\)
+penalty sign, and the flux slot inside the exact closure-response hierarchy.
+\end{remark}
+
+\begin{proposition}[No substitution in the local target]
+The \(H_{qq}\) slot in the local stretching target cannot be replaced by
+\(R_q\), \(H_{q\Theta}\), \(\HThetaTheta\), a thermodynamic Hessian, a flow
+field, or a smooth Gaussian prototype.  Those objects may motivate or bound
+other pieces of the argument, but the source theorem target is specifically a
+second-configuration Hessian identity with the residual-minus-penalty-plus-flux
+sign convention.
+\end{proposition}
+
+\begin{proof}
+The response hierarchy distinguishes first responses \(R_a\), second
+configuration response \(H_{qq}\), mixed phase--radial blocks, and radial
+self-response \(\HThetaTheta\) before projection.  Replacing \(H_{qq}\) by a
+first response or by a radial/thermodynamic Hessian changes the source slot and
+therefore changes the theorem.  Likewise, the M16 Gaussian core/shell
+calculation is evidence for an eigenframe target of \(H_{qq}\), but it is a
+representative calculation, not the source equality itself.  The target
+therefore preserves the named second-response slot and its sign convention.
+\end{proof}
+
+\begin{definition}[Source analytic obligation set]
+To turn the source target into a proved pointwise equality, the
+generalized-forces layer must supply the following analytic facts:
+\begin{enumerate}[label=(\roman*)]
+\item the second configuration derivative exists in the selected response
+chart and is \(H_{qq}=D_qD_qT_K\);
+\item the phase--radial and transport--radial mixed expansions are exact at
+the same pointwise level;
+\item the residual \(\mathcal R_{\mathrm{mix}}\) uses only those exact mixed
+blocks and no hidden source or continuation-critical norm;
+\item the sign of \(\mathcal C_{qq}\) is proved from the projected
+second-response structure;
+\item the flux term is written as \(\operatorname{div}J\) before any periodic
+integration;
+\item the scalar four-slot assembly has the form
+\[
+  s=r-c+f,\qquad c\ge 0,
+\]
+so the source-side algebra gives \(s+c\le r+f\) before any periodic
+cancellation or continuation estimate is used;
+\item the residual-minus-penalty-plus-flux equality is proved before any
+Navier--Stokes continuation criterion is invoked.
+\end{enumerate}
+These are source-side analytic obligations.  They are not supplied by the
+statement of the target, by the M16 Gaussian representative, or by the
+thermodynamic control layer.
+\end{definition}
+
+\begin{remark}[Second-configuration derivative audit]
+The first two source obligations are now exposed as their own Lean audit,
+\texttt{SourceSecondConfigurationHqqAudit}.  Its role is narrow: before the
+four-slot equality is assembled, the source proof must establish genuine
+second configuration differentiability and the identification
+\[
+H_{qq}=D_qD_qT_K .
+\]
+This audit also records that the derivative handoff cannot be replaced by a
+first response \(R_q\), by \(H_{q\Theta}\) or \(\HThetaTheta\), by a
+thermodynamic Hessian, or by the M16 Gaussian core/shell representative.  The
+audit is derivative provenance only; it is not the pointwise equality or a
+Navier--Stokes stretching estimate.
+\end{remark}
+
+\begin{remark}[Scalar assembly algebra]
+The source equality now has a separate scalar assembly layer in Lean:
+\texttt{SourceResidualMinusPenaltyFluxScalarIdentity}.  From
+\[
+s=r-c+f,\qquad c\ge 0,
+\]
+the source module proves both
+\[
+s\le r+f
+\]
+and the retained-penalty form
+\[
+s+c\le r+f.
+\]
+This is not the analytic proof of the local identity; it is the algebraic
+step that becomes available once the response calculation has supplied the
+four pointwise slots and the damping-sign penalty.
+\end{remark}
+
+\begin{remark}[Slot-matched scalar assembly]
+The scalar algebra is also guarded by a source-side matching audit,
+\texttt{SourceScalarAssemblyAudit}.  It ties a concrete scalar identity to a
+particular generalized-forces source theorem and its four-term equality audit:
+the scalar \(s,r,c,f\) slots must match the source stretching-density,
+mixed-residual, projected \(H_{qq}\) damping-penalty, and pre-integration flux
+slots before the scalar upper bound or retained-penalty inequality may be read
+as the scalar shadow of the source theorem.  The audit explicitly records that
+the scalar penalty slot still uses the second-configuration \(H_{qq}\)
+provenance from the source theorem; it cannot be a detached nonnegative scalar
+inserted after the four-term equality is named.  The audit also records that
+this algebraic extraction does not prove the analytic response expansions,
+the \(H_{qq}\) sign theorem, or the divergence-form flux.
+\end{remark}
+
+\begin{remark}[Source component factorization]
+The Navier--Stokes route also needs a source-side component factorization of
+the stretching-density left-hand side.  In Lean this is recorded by
+\texttt{SourceStretchingComponentFactorization}: after the
+\texttt{SourceScalarAssemblyAudit} has selected the source scalar \(s\), the
+source theorem may produce abstract three-component factors
+\[
+  L_i,\qquad M_{ij},\qquad R_j,
+  \qquad
+  s=\sum_{i,j=1}^3 L_iM_{ij}R_j .
+\]
+At the generalized-forces layer these are only source factors.  They are not
+yet Navier--Stokes vorticity or velocity-gradient representatives; the
+downstream fluid paper must separately identify \(L_i\) and \(R_j\) with the
+same projected curl representative and \(M_{ij}\) with the projected
+velocity-gradient representative.  The retained scalar inequality
+\(s+c\le r+f\) does not supply this factorization.
+\end{remark}
+
+\begin{remark}[Lean interface]
+In the Lean intake this section is represented by
+\begin{itemize}[leftmargin=2em]
+\item \texttt{ForcesLocalStretchingIdentityTarget};
+\item \texttt{ForcesLocalPointwiseFormulaShape};
+\item \texttt{ForcesSourceManuscriptHqqTargetStatement};
+\item \texttt{ForcesLocalPointwiseAnalyticObligationSet};
+\item \texttt{ForcesLocalPointwiseAnalyticClosurePacket};
+\item \texttt{SecondConfigurationHqqDerivativeClosurePacket};
+\item \texttt{SelectedSecondConfigurationHqqChartWitness};
+\item \texttt{HqqSourceChartAnalyticObligationHandoff};
+\item \texttt{HqqSecondConfigurationSourceChartCert};
+\item \texttt{HqqSecondVariationClosedFormConstruction};
+\item \texttt{ClosedHqqFormDomainCert};
+\item \texttt{HqqEvaluationDomainRouteKind};
+\item \texttt{HqqReducedRepHqqDomainRouteDecision};
+\item \texttt{HqqReducedRepHqqDomainCert};
+\item \texttt{HqqL1ReducedRepresentativeFamily};
+\item \texttt{HqqL1ReducedBilinearProofQueue};
+\item \texttt{HqqReducedBilinearFormulaBranchKind};
+\item \texttt{HqqL1ReducedBilinearSourceFormula};
+\item \texttt{HqqSourceFormulaCandidateRowStatus};
+\item \texttt{HqqL1SourceFormulaCandidateLedger};
+\item \texttt{HqqSourceFormulaRouteKind};
+\item \texttt{HqqL1SourceFormulaRouteDecision};
+\item \texttt{HqqL1SourceFormulaBridge};
+\item \texttt{HqqL1CoefficientCellName};
+\item \texttt{HqqL1CoefficientCellOwnerRoute};
+\item \texttt{HqqL1CoefficientCellDataSheet};
+\item \texttt{HqqL1NormalFormCoefficientPacket};
+\item \texttt{HqqCommonL1RadialityOutcome};
+\item \texttt{HqqCommonL1RadialityWorksheet};
+\item \texttt{L1ExactMultiplierOwnerSourceKind};
+\item \texttt{L1ExactMultiplierOwnerCandidateOutcome};
+\item \texttt{L1ExactMultiplierOwnerCandidate};
+\item \texttt{L1PrimitiveEvidencePacketCriteria};
+\item \texttt{L1PrimitiveEvidencePacketStatus};
+\item \texttt{L1PrimitiveRouteEvidencePackets};
+\item \texttt{L1RouteEvidenceStatus};
+\item \texttt{L1PotentialRouteEvidenceLedger};
+\item \texttt{L1PotentialSourceRouteKind};
+\item \texttt{L1PotentialSourceRouteDecision};
+\item \texttt{L1PotentialCellOwnerSheetRow};
+\item \texttt{L1PotentialCellOwnerOutcome};
+\item \texttt{L1PotentialCellOwnerPacket};
+\item \texttt{L1TextureSeedExecutionRouteKind};
+\item \texttt{L1TextureSeedExecutionManifestRow};
+\item \texttt{L1TextureSeedExecutionManifestOutcome};
+\item \texttt{L1TextureSeedTripleExecutionManifest};
+\item \texttt{L1TextureSeedNodeLabel};
+\item \texttt{L1TextureSeedTripleRow};
+\item \texttt{L1TextureSeedTripleOutcome};
+\item \texttt{L1TextureSeedTriple};
+\item \texttt{QuarkTextureTransportBranch};
+\item \texttt{TextureTransportSeedConstructionRow};
+\item \texttt{TextureTransportSeedConstructionOutcome};
+\item \texttt{TextureTransportSeedConstruction};
+\item \texttt{QuarkTrialSeedRouteKind};
+\item \texttt{QuarkTrialVectorSeedSourceRow};
+\item \texttt{QuarkTrialVectorSeedSourceOutcome};
+\item \texttt{QuarkTrialVectorSeedSource};
+\item \texttt{QuarkEffectivePencilAssemblyWorksheetRow};
+\item \texttt{QuarkEffectivePencilAssemblyWorksheetOutcome};
+\item \texttt{QuarkEffectivePencilAssemblyWorksheet};
+\item \texttt{QuarkEffectivePencilFirstComputationPacketRow};
+\item \texttt{QuarkEffectivePencilFirstComputationPacketOutcome};
+\item \texttt{QuarkEffectivePencilFirstComputationPacket};
+\item \texttt{QuarkEffectiveOwnerIntervalLedgerRow};
+\item \texttt{QuarkEffectiveOwnerIntervalLedgerOutcome};
+\item \texttt{QuarkEffectiveOwnerIntervalLedger};
+\item \texttt{QuarkOwnerIntervalDataSheetRow};
+\item \texttt{QuarkOwnerIntervalDataSheetOutcome};
+\item \texttt{QuarkOwnerIntervalDataSheet};
+\item \texttt{QuarkOwnerMetricThresholdPacketRow};
+\item \texttt{QuarkOwnerMetricThresholdPacketOutcome};
+\item \texttt{QuarkOwnerMetricThresholdPacket};
+\item \texttt{QuarkOwnerSignSourceDecisionRow};
+\item \texttt{QuarkOwnerSignSourceDecisionOutcome};
+\item \texttt{QuarkOwnerSignSourceDecision};
+\item \texttt{QuarkOwnerSignSplitLedgerRow};
+\item \texttt{QuarkOwnerSignSplitLedgerOutcome};
+\item \texttt{QuarkOwnerSignSplitLedger};
+\item \texttt{QuarkOwnerEndpointBudgetRow};
+\item \texttt{QuarkOwnerEndpointBudgetOutcome};
+\item \texttt{QuarkOwnerEndpointBudget};
+\item \texttt{QuarkEndpointBudgetRitzIntakeRow};
+\item \texttt{QuarkEndpointBudgetRitzIntakeOutcome};
+\item \texttt{QuarkEndpointBudgetRitzIntake};
+\item \texttt{QuarkEndpointBudgetNoFourthIntakeRow};
+\item \texttt{QuarkEndpointBudgetNoFourthIntakeOutcome};
+\item \texttt{QuarkEndpointBudgetNoFourthIntake};
+\item \texttt{QuarkSelectedTripleRitzManifestRow};
+\item \texttt{QuarkSelectedTripleRitzManifestOutcome};
+\item \texttt{QuarkSelectedTripleRitzManifest};
+\item \texttt{QuarkLowerRitzEigenvalueRouteKind};
+\item \texttt{QuarkSelectedTripleLowerRitzDecisionRow};
+\item \texttt{QuarkSelectedTripleLowerRitzDecisionOutcome};
+\item \texttt{QuarkSelectedTripleLowerRitzDecision};
+\item \texttt{QuarkSelectedTripleLowerWitnessRouteKind};
+\item \texttt{QuarkSelectedTripleLowerWitnessRow};
+\item \texttt{QuarkSelectedTripleLowerWitnessOutcome};
+\item \texttt{QuarkSelectedTripleLowerWitness};
+\item \texttt{QuarkComplementCoverRouteKind};
+\item \texttt{QuarkComplementCoverSourceRow};
+\item \texttt{QuarkComplementCoverSourceOutcome};
+\item \texttt{QuarkComplementCoverSource};
+\item \texttt{QuarkNoFourthComplementGuardManifestRow};
+\item \texttt{QuarkNoFourthComplementGuardManifestOutcome};
+\item \texttt{QuarkNoFourthComplementGuardManifest};
+\item \texttt{QuarkNoFourthUpperRouteKind};
+\item \texttt{QuarkNoFourthUpperDecisionRow};
+\item \texttt{QuarkNoFourthUpperDecisionOutcome};
+\item \texttt{QuarkNoFourthUpperDecision};
+\item \texttt{QuarkNoFourthComplementWitnessRow};
+\item \texttt{QuarkNoFourthComplementWitnessOutcome};
+\item \texttt{QuarkNoFourthComplementWitness};
+\item \texttt{QuarkTripletCountSqueezeDecisionRow};
+\item \texttt{QuarkTripletCountSqueezeDecisionOutcome};
+\item \texttt{QuarkTripletCountSqueezeDecision};
+\item \texttt{QuarkFirstTripletRunProtocolRow};
+\item \texttt{QuarkFirstTripletRunProtocolOutcome};
+\item \texttt{QuarkFirstTripletRunProtocol};
+\item \texttt{QuarkProjectorNormalizationHandoffRow};
+\item \texttt{QuarkProjectorNormalizationHandoffOutcome};
+\item \texttt{QuarkProjectorNormalizationHandoff};
+\item \texttt{QuarkEffectiveTripletComputationPacketRow};
+\item \texttt{QuarkEffectiveTripletComputationPacketOutcome};
+\item \texttt{QuarkEffectiveTripletComputationPacket};
+\item \texttt{QuarkChargedProjectorWorksheetBridgeRow};
+\item \texttt{QuarkChargedProjectorWorksheetBridgeOutcome};
+\item \texttt{QuarkChargedProjectorWorksheetBridge};
+\item \texttt{QuarkChargedTripletAssemblyDecisionRow};
+\item \texttt{QuarkChargedTripletAssemblyDecisionOutcome};
+\item \texttt{QuarkChargedTripletAssemblyDecision};
+\item \texttt{QuarkSpectralLevelIdentificationRow};
+\item \texttt{QuarkSpectralLevelIdentificationOutcome};
+\item \texttt{QuarkSpectralLevelIdentification};
+\item \texttt{QuarkNamedRowLedgerRow};
+\item \texttt{QuarkNamedRowLedgerOutcome};
+\item \texttt{QuarkNamedRowLedger};
+\item \texttt{QuarkMatterRowAdmissionWorksheetRow};
+\item \texttt{QuarkMatterRowAdmissionWorksheetOutcome};
+\item \texttt{QuarkMatterRowAdmissionWorksheet};
+\item \texttt{QuarkDownstreamCompletionAuditRow};
+\item \texttt{QuarkDownstreamCompletionAuditOutcome};
+\item \texttt{QuarkDownstreamCompletionAudit};
+\item \texttt{MatterMassRowCert};
+\item \texttt{MatterFirstMassComputationPacket};
+\item \texttt{MatterMassRatioGraphWorksheet};
+\item \texttt{MatterMassDecisionCert};
+\item \texttt{MatterMixingComputationPacket};
+\item \texttt{MatterMixingDecisionCert};
+\item \texttt{SpinHolonomyComputationPacket};
+\item \texttt{ChiralityComputationPacket};
+\item \texttt{SpinData};
+\item \texttt{ChiData};
+\item \texttt{SpinChiralityData};
+\item \texttt{MatterSpinChiralityCompatibilityWorksheet};
+\item \texttt{MatterSpinChiralityDecisionCert};
+\item \texttt{MatterConjugationComputationPacket};
+\item \texttt{MatterConjugationDecisionCert};
+\item \texttt{MatterDownstreamActivationDecision};
+\item \texttt{MatterDownstreamActivationAssemblyHandoffCert};
+\item \texttt{MatterDownstreamDecisionCert};
+\item \texttt{MatterRowsComputationPacket};
+\item \texttt{ResponseRowOwner};
+\item \texttt{ResponseRowData};
+\item \texttt{ResidualScalarDerivativeStiffnessWorksheet};
+\item \texttt{ResidualScalarMasslessVectorWorksheet};
+\item \texttt{ResidualScalarPrimitiveSourceWorksheet};
+\item \texttt{PrimitiveSourceEntryPacket};
+\item \texttt{SourceRepresentativeFactorizationWorksheet};
+\item \texttt{RadialSourceNormalizationCert};
+\item \texttt{TripletSourceMomentCert};
+\item \texttt{ResidualScalarSourceAssemblyCert};
+\item \texttt{ResidualScalarGreenBranchWorksheet};
+\item \texttt{ResidualScalarGeneratorNormalizationCert};
+\item \texttt{ExactScalarConstraintEliminationCert};
+\item \texttt{ResidualScalarMasslessModeCert};
+\item \texttt{SourcePullThroughCert};
+\item \texttt{CoulombProjectionCert};
+\item \texttt{ScalarCert};
+\item \texttt{ResidualScalarRowDecisionCert};
+\item \texttt{ResidualScalarAlphaExtractionCert};
+\item \texttt{ResidualScalarFirstAlphaComputationPacket};
+\item \texttt{FineStructureClosureFormulaCert};
+\item \texttt{NeutralPrimitivePencilData};
+\item \texttt{NeutralComplementRowDecisionCert};
+\item \texttt{ChargedRootRowDecisionCert};
+\item \texttt{CarrierAdjointRowDecisionCert};
+\item \texttt{RadialAmplitudeRowDecisionCert};
+\item \texttt{ResponseAssembly};
+\item \texttt{ResponseRowDecisionAssembly};
+\item \texttt{ResponseRowsActivationDecision};
+\item \texttt{ResponseRowsComputationPacket};
+\item \texttt{ResponseFirstMassAuxiliaryLedger};
+\item \texttt{ResponseFirstMassComputationPacket};
+\item \texttt{ResponseMassRatioGraphAuxiliaryLedger};
+\item \texttt{ResponseMassRatioGraphWorksheet};
+\item \texttt{ResponseMassDecisionAuxiliaryLedger};
+\item \texttt{ResponseMassDecisionCert};
+\item \texttt{SpectrumBucketDisjointnessWorksheet};
+\item \texttt{StableModeClassificationDecisionCert};
+\item \texttt{ParticleSpectrumComputationPacket};
+\item \texttt{ParticleSpectrumDecisionCert};
+\item \texttt{ParticleDerivationSpineCoverageAudit};
+\item \texttt{ParticleOpenTheoremObligationLedger};
+\item \texttt{ParticleOpenTheoremDischargeCert};
+\item \texttt{ParticleDerivationObjectiveAudit};
+\item \texttt{NeutralOwnerSourceLedgerFirstFill};
+\item \texttt{NeutralOwnerIntervalSourceLedger};
+\item \texttt{NeutralFirstOwnerComputationPacket};
+\item \texttt{FirstNeutralCountDataSheet};
+\item \texttt{FirstNeutralCountRunProtocol};
+\item \texttt{NeutralCountPrecisionEnclosurePolicy};
+\item \texttt{FirstNeutralCountExecutionManifest};
+\item \texttt{NeutralCountWitnessSourceAuditCert};
+\item \texttt{NeutralCountEvaluationWorksheet};
+\item \texttt{NuCountCert};
+\item \texttt{NeutralTripletProjectorNormalizationWorksheet};
+\item \texttt{NeutralTripletDataAssemblyCert};
+\item \texttt{ChargedPacket};
+\item \texttt{NeutralMEntryFirstComputationPacket};
+\item \texttt{PrimitiveMEntryEvaluationPacket};
+\item \texttt{SourceResidualMinusPenaltyFluxScalarIdentity};
+\item \texttt{SourceScalarAssemblyAudit};
+\item \texttt{SourceStretchingComponentFactorization};
+\item \texttt{SourceSecondConfigurationHqqAudit};
+\item \texttt{ForcesLocalPointwiseIdentitySourceTheorem};
+\item \texttt{ForcesLocalPointwiseSourceProductionAudit};
+\end{itemize}
+The neutral primitive pencil has a worksheet-sourced bridge from the common
+scalar-constraint certificate plus the residual-scalar stiffness and
+massless-vector worksheets, leaving the neutral-complement feed as the
+remaining explicit side of the two-by-two pencil.
+The residual scalar row also has a same-pencil bridge to the neutral-complement
+decision, so the photon-like \texttt{Q} row and massive neutral complement
+cannot be discharged from separate neutral pencils.
+The source-side package also includes the four-term equality audit and ordered
+source proof queue.
+The production audit packages the analytic-obligation set, produced source
+theorem, four-term audit, and ordered source queue as one source-side boundary
+before the downstream Navier--Stokes transfer may import the equality.  Its
+production gate also requires the derivative audit and the termwise analytic
+slots before equality assembly: exact mixed phase--radial and
+transport--radial expansions, residual purity, the second-configuration
+\(H_{qq}\) identification, the projected \(H_{qq}\) penalty sign, and the
+pre-integration divergence flux, plus the scalar residual-minus-penalty-plus-flux
+assembly layer.  It also records that the source second-configuration
+derivative audit feeds the ordered \(H_{qq}\) damping-penalty queue before the
+four-term equality is assembled.  The quark branch now reaches the selected
+effective-pencil intake: the exact assembly worksheet closes
+\(K_u^{\mathrm{eff}}\), \(K_d^{\mathrm{eff}}\), domains, metrics,
+thresholds, owner expansions, quotient weights, color scalarity or routes,
+and no-observed-input rows, and the first computation packet freezes those
+up/down Schur-form rows before owner sheets, Ritz witnesses, or no-fourth
+packets may consume them.  The owner interval ledger then freezes the
+texture, carrier, scalar-incidence, weak/amplitude, interface, reclosure,
+metric, threshold, sign, compactness, and no-double-counting rows, and the
+finite owner data sheet writes the interval, matrix-handoff, sign-source,
+sign-split, endpoint-budget handle, route-exclusion, color-accounting, hash,
+and no-observed-input rows that later witnesses are allowed to count.  The
+metric-threshold packet, sign-source decision, sign-split ledger, and endpoint
+budget then freeze the positive metric, thresholds, signed owner
+decomposition, Ritz-upper budget, and strong no-fourth budget before any
+selected-triple or complement witness can spend those rows.  The Ritz-intake
+handoff ties that passed endpoint budget to the deterministic seed source
+before the selected-triple manifest assembles matrix rows, and the manifest
+constructor itself now records that intake pass.  A parallel no-fourth intake
+handoff ties the same endpoint budget and Ritz intake to the complement-cover
+source before the guard manifest freezes strong no-fourth packet inputs.  The
+quark branch also reaches the selected
+triple lower witness: a passed trial-vector seed source can feed frozen owner,
+Gram, matrix, error, threshold, projector, and color-scalar audit rows; the
+lower Ritz decision adds the certified Gram margins, finite eigenvalue
+enclosures, threshold comparison, nonnegative rows, reclosure, and projector
+promotion; and the lower witness records the at-least-three side while leaving
+no-fourth exclusion to the complement route.  The complement-cover source now
+freezes that route by recording lower projectors, guard complements, cover
+cells, tail, partition, overlap, support-gap, reclosure, hash, and color rows
+before any upper no-fourth test is allowed to run.  The guard manifest then
+freezes the projector algebra, exact-domain preservation, no-gap/no-overlap
+cover rows, guard margins, fourth-gap/Sturm/Birman--Schwinger packet inputs,
+strong endpoint-budget inputs through that no-fourth intake, conservative
+losses, and route ledgers.  The upper
+decision then accepts one guard-compatible route for both quark branches and
+records the strict margin or threshold-resonance exclusion needed before the
+no-fourth complement witness may consume the same complement.  The no-fourth
+complement witness packages that accepted upper decision as the at-most-three
+side, preserving the projector/complement identity later reused by charged
+no-extra and projector-normalization rows.  The count squeeze then combines the
+lower and upper witnesses into the exact reduced verdict \(N_u=N_d=3\), with
+the carrier-color orbit audited separately from generation count.  The first
+triplet run protocol freezes the run order, QO hash, route order,
+charged-complement matching, precision policy, and first-failed-row ledger
+before projector normalization may consume the quark count.  The projector
+handoff now also records that the lower Ritz intake and upper no-fourth intake
+spend the same frozen endpoint-budget branch before it certifies
+B-normalization, spectral-projector equality, color-scalar lift, exact-domain
+preservation, and complement identity with the no-fourth and charged no-extra
+rows.  The effective triplet computation packet
+then writes the class-level quark level, projector, charge, color, and route
+ledger rows while preserving naming as a later spectral-identification layer.
+The charged-projector bridge now copies those quark projector, complement,
+domain, metric, shared endpoint-budget intake, charge, incidence-weight, and
+color-scalar rows into the charged worksheet integrity gate, blocking the
+worksheet whenever it would repair or reselect the already witnessed quark
+packet.  The charged-triplet assembly decision then requires the same shared
+budget agreement, charged handoff, transport, no-extra, projector-normalization,
+and charged triplet data acceptance for both quark
+classes before the quark rows may feed spectral-level identification or the
+matter triplet assembly decision.  Spectral-level identification then names
+the ordered \(j=0,1,2\) rows as \(u,c,t\) and \(d,s,b\) only while preserving
+the same frozen budget provenance, while keeping mass ratios, CKM-like
+overlaps, spin/chirality, conjugation, and final matter-row promotion
+downstream of their own decision gates.
+The named-row ledger freezes those six name-to-spectrum rows and
+conjugation/downstream handles as a non-promoting ledger with the same budget
+provenance, so final particle rows still wait for the matter downstream
+decision.
+The quark matter-row admission worksheet now bridges that named ledger into the
+matter-row computation packet, auditing up/down row consumption, conjugation-only
+anti-quark handling, quotient/color label preservation, downstream slots,
+nonpromotion, disjointness, the same frozen budget provenance, and no observed
+quark-data inputs.
+The quark downstream completion audit then records the honest remaining
+quark obligations: effective triplet spectra, the shared budget provenance,
+mass/inertia rows, \(V_{\mathrm{CKM}}^{\mathrm{DRK}}\) overlap rows,
+spin/chirality rows, conjugation rows, color/interface routing, and stable-mode
+classification coverage must be accepted or explicitly routed before the six
+named quark rows count as completed particle data.
+The minimal fixed-carrier \(H_{uu}\) reduction is now recorded as a
+non-promoting diagnostic layer: it proves the common \(k=\pm 1\)
+charged-texture baseline and regular-core branch, while explicitly routing the
+actual quark triplet spectra to the later \(H_{\mathrm{mix}}\), \(\beta_Q\),
+and Ritz/no-fourth witness gates.
+The first residual-scalar \(H_{\mathrm{mix}}\) certificate then names
+\(\beta_Q\) as a scalar Schur complement and records the closure-owned
+\(Q_{\mathrm{DRK}}^2\) split with weights \(4/9\) and \(1/9\), still without
+promoting masses, generations, or mixing data.
+That split is now threaded into the quark effective-pencil program by a
+scalar-incidence owner handoff, which copies the \(\beta_Q\) provenance and
+\(4/9,1/9\) weights into the \(QO.\mathrm{inc}\) rows before interval, sign,
+Ritz, or no-fourth witnesses may use them.
+The owner ledger has a corresponding constructor that fills its
+scalar-incidence field from this handoff, preventing the \(QO.\mathrm{inc}\)
+row from being supplied by an untracked scalar coefficient.
+The finite witness-data audit then sits immediately after the effective quark
+triplet packet: it requires the \(\beta_Q\)/\(QO.\mathrm{inc}\) handoff,
+the Ritz manifest, lower witness, no-fourth witness, exact-three squeeze,
+first-run protocol, projector handoff, shared endpoint budget, and concrete
+finite witness-row hashes before the quark packet can be cited as spectral
+evidence.
+Those concrete rows are now a separate manifest rather than a loose
+hypothesis: the manifest names the lower trial, Gram, matrix, threshold,
+projector, residual, and count rows, together with the no-fourth complement,
+cover, guard, upper-packet, count, branch, route, color, hash, and no-input
+rows.
+The manifest can be filled directly from the existing scalar-incidence,
+Ritz/lower/no-fourth, squeeze, run, projector-handoff, and packet spine, leaving
+no external proposition inputs in the pipeline constructor; the scalar-incidence
+owner match is filled from the handoff and frozen owner rows, and routing is
+filled from the first-run and packet routing fields.
+The remaining quark calculation is now an explicit finite witness computation
+target: it asks for the frozen \(K_u^{\mathrm{eff}}/K_d^{\mathrm{eff}}\)
+pencils, \(B\)-metric and threshold rows, closure-owned potential or comparison
+envelope rows, trial bases, Gram and operator matrix intervals, tail/error
+budgets, third-level lower Ritz inequalities, projector residual gaps,
+complement covers, and fourth-level exclusion packets on the same endpoint
+budget and no-observed-input discipline.
+The bare common texture block is now separated as a lower-bound certificate:
+since \(U_{\mathrm{geom}}-4>0\), the zero-well baseline cannot be used as
+quark triplet evidence and may only reject binding or serve as a control
+branch.
+A binding-ready \(L_1.V.\mathrm{cell}\) table is therefore the required
+handoff from the potential owner packet into the finite witness screen: it must
+record an exact closure potential or certified comparison envelope, sign-split
+cells, form-bound constants, tail/threshold rows, finite-box export rows, and
+the same no-observed-input audit before any quark Ritz data can count as
+binding evidence.
+The corresponding interval first-fill worksheet freezes the radial partition,
+cell intervals, endpoint budget, and export handles before the lower-triplet
+or no-fourth inequalities are evaluated.
+The Hqq-to-binding evaluation target then ties those intervals back to the
+selected \(H_{qq}\) coefficient cells and radiality rows, with derivative,
+boundary, nonlocal, and carrier/interface remainders routed or covered by the
+accepted envelope.
+The companion interval artifact evaluates this same handoff on finite cells:
+it consumes coefficient-cell or comparison-envelope data, computes
+\(U_{\mathrm{geom}}-4\), applies
+\(V_{\mathrm{loc}}=a_0-\frac12(Wa_1)'/W\) on the exact local route, records the
+positive/negative sign split, and treats the zero-\(H_{qq}\) run only as a
+control branch. It also emits the coefficient-cell JSON contract, so the next
+quark-producing step is to fill that contract from the \(H_{qq}\) coefficient
+sheet rather than inventing a potential after the fact.
+The exact \(CH^2\) radial source artifact now supplies the corresponding
+non-Gaussian shell row: for
+\(W_\gamma(R)=\operatorname{sech}(aR)^{2\gamma}\), the radial switch satisfies
+\(\tanh(aR_{\mathrm{shell}})^2=1/(2\gamma+1)\), giving \(1/7\) at
+\(\gamma=3\). This remains a source row for coefficient-cell extraction, not a
+quark potential or spectrum proof.
+The source-to-coefficient handoff now makes the gate list explicit:
+radial-coordinate compatibility, local projection or envelope routing, scalar
+prefactor normalization, source-hash agreement across consumed artifacts, and
+finite origin endpoint treatment.  The canonical guarded handoff now consumes
+the projection-route and scalar-prefactor audit artifacts directly.  With an
+exact local route and a closed prefactor interval, the candidate evaluator path
+still produces no negative support, so the simplest radial projection is a
+control rather than quark binding evidence; a comparison-envelope route is
+recorded but cannot be emitted as exact local shell cells.  Instead, a
+comparison-envelope route needs a same-source-hash envelope-cell artifact; when
+that artifact is supplied, the handoff passes those cells directly to the
+interval evaluator as `candidate-comparison-envelope' rows and leaves the
+shell-source radial template unpromoted.
+The radial-coordinate audit closes the first of those gates under the current
+normalization: the \(L_1\) coordinate is the geodesic radius with weight
+\(\sinh(\rho)^3\cosh(\rho)\), so the shell-source handoff uses
+\(\rho_{L_1}=R\) and explicitly rejects substituting the ball radius
+\(\rho_{\mathrm{ball}}=\tanh(aR)\).
+The origin-endpoint audit closes the finite evaluator convention for the
+singular core: origin-touching source cells are either truncated to
+\([\epsilon,\rho_{\mathrm{hi}}]\) with \(\epsilon>0\) inside the first cell or
+explicitly dropped, while the regular-core branch \(R(\rho)\sim\rho\)
+(equivalently \(f(\rho)\sim\rho^{5/2}\) in Liouville variables) is recorded and
+the analytic core-limit proof is kept separate.  For the canonical shell
+source with \(\epsilon=10^{-3}\), the first finite cell is
+\([10^{-3},0.5]\), where the shifted geometry interval is large and positive;
+this is endpoint bookkeeping only, not quark binding evidence.
+The projection-route audit then states the next obstruction sharply: a
+radial-looking shell row may feed \(L_1.V\) only through either a full projected
+form identity
+\[
+P_{\mathrm{rad}}P_{\mathrm{fix}}H_{qq}P_{\mathrm{fix}}P_{\mathrm{rad}}
+  =M_{V^{\mathrm{loc}}_{Hqq}}B_{L_1}
+\]
+with all off-radial, boundary, nonlocal, derivative, and carrier/interface
+remainders routed, or through an ordered comparison-envelope certificate.  A
+fiber average is explicitly recorded as diagnostic-only and cannot be promoted
+to an exact local potential.  The audit now also reports coefficient-handoff
+dependencies carried by the route: source-chart normalization for \(k_q\),
+source-density normalization for \(\psi^2\), projection normalization owned by
+the exact identity or envelope widths, and sign-source compatibility.  Thus a
+closed projection route may become ready for scalar-prefactor plumbing without
+being mistaken for a binding or spectrum proof.
+The scalar-prefactor audit separates the remaining amplitude/sign
+normalization from that projection question.  The shell source supplies shape,
+but coefficient cells need a closure-owned factor of the schematic form
+\[
+\sigma_{Hqq}=\frac12\,\mathrm{area}_{\mathrm{cell}}\,
+  k_q\,\psi^2\,N_{\mathrm{proj}}\,s_{\mathrm{orient}}.
+\]
+The canonical audit treats the coefficient row as a pointwise
+\(L_1.V\)-density, so \(\mathrm{area}_{\mathrm{cell}}=1\) and the later Ritz
+form assembly supplies the radial measure only once; a cell-integrated route
+exists only as an explicit alternate mode with an explicit area-cell interval.
+The projection-normalization factor is route-owned: it becomes the unit factor
+only when the exact projected-form identity is closed in the canonical
+\(B_{L_1}\) normalization, while comparison envelopes carry the corresponding
+normalization in their width certificate.  The representative amplitude is
+route-owned in a different sense: \(\psi^2=1\) is allowed only when the
+\(H_{qq}\) source-density representative is normalized at source, while later
+Ritz or \(B\)-Gram normalization of eigenvectors does not close this earlier
+source factor.  The configuration stiffness is source-chart owned:
+\(k_q=1\) is allowed only when the selected second-variation chart normalizes
+the slot as \(H_{qq}=D_qD_qT_K\); otherwise it remains a coefficient-owner
+extraction obligation.  The default audit therefore leaves configuration
+stiffness, representative amplitude, projection normalization, and sign
+orientation open; unit runs only check the bookkeeping formula and do not
+supply closure data.
+The sign is also route-owned: it may be consumed by the quark cells only after
+the local-radiality or envelope row supplies finite sign data and the owner
+sign-source table records the same branch before any Ritz/no-fourth witness is
+run.
+The mass/inertia layer now adds closure-native mass-row certificates, a
+four-row matter mass computation packet, a dimensionless ratio graph, and a
+matter mass decision gate; all of these keep SI/eV units outside the closure
+layer and reject observed mass data as inputs.
+There is also a non-promoting arithmetic closure-contrast candidate:
+on a Gaussian-rational locus \(z=p/q\), the identity
+\(1-\|z\|^2=\Delta(z)/|q|^2\) would rewrite the thermodynamic contrast as
+\(\mathcal E(z)=(3/2)\log(|q|^2/\Delta(z))\).  This is recorded only as an
+open mass-contribution route until node realization, projection into
+mass/inertia rows, \(K_\alpha^{\mathrm{eff}}\) stability, generation
+classification, and finite spectrum selection are proved.  The open-theorem
+ledger and discharge certificate now name this arithmetic bridge explicitly,
+and the late owner-certificate discharge route can source it only from the
+contrast-aware matter mass-decision audit.  The corresponding
+node-realization certificate must first consume a closure-owned node-evaluation
+map certificate: the map must be built from kernel evaluation data and finite
+homogeneous \(\mathbb C^3\) carrier coordinates, be invariant under quotient
+and representative-normalization choices, and land on the same
+\(\mathbb{CH}^2\) branch.  The formula packet fixes these functionals as
+kernel pairings \(X_i(\psi)=\langle\psi,k_i\rangle_{\mathrm{cl}}\), where
+\(k_i\) is the kernel section represented by the \(i\)-th closure-owned carrier
+probe.  A separate homogeneous-carrier probe-frame certificate is required
+before this formula packet may pass: it imports the rank-three
+\(\mathbb C^{2,1}\) carrier, Hermitian form, chart convention, and
+Hermitian/quotient-frame invariance from the finite-symmetry branch theorem,
+while forbidding post-hoc probe selection from observed masses.  A stable
+kernel-pairing model certificate is required as well: it closes the accepted
+stable-representative domain, the representative-to-kernel-domain route, the
+pairing \(\langle\psi,k\rangle_{\mathrm{cl}}\), kernel-section evaluation,
+normalization compatibility, and quotient covariance before any coordinate
+functional is used.  The first coordinate packet then freezes
+\(X_0,X_1,X_2\), the
+homogeneous triple \([X_0:X_1:X_2]\), the affine chart denominator, and the
+rule \(z_\psi=(X_1/X_0,X_2/X_0)\) before any arithmetic test is allowed.  A
+chart/branch landing certificate blocks this packet unless the denominator is
+nonzero or a chart change is routed, the negative-line/unit-ball branch
+inequality holds, boundary drift is excluded, projective drift is rejected, and
+the quotient and representative-scaling laws agree.  The node-evaluation map
+then consumes a Gaussian-rational locus compatibility certificate fixing the
+prime-equation source, active affine chart, Gaussian-integer predicate,
+denominator and norm conventions, quotient invariance, source hashes, and the
+rule that membership is only a test, not a mass assignment.  Node realization
+then splits into three source-owned certificates: exact equality
+\(ev_{\mathrm{node}}(\psi)=z=p/q\), positive integer gap
+\(\Delta=|q|^2-\|p\|^2\), and uniqueness modulo closure symmetry.  Only
+then may one ask whether an accepted stable
+representative is carried to the node \(z=p/q\), with positive integer
+\(\Delta(z)\), uniqueness modulo closure symmetry, branch/source hash
+agreement, and no post-hoc selection from observed masses.  The subsequent
+projection certificate explicitly forbids the shortcut ``mass equals
+\(\mathcal E\)'': functional-domain, first-variation, second-variation-route,
+and mass-pencil-insertion certificates must close before a contrast
+contribution can enter through an owned second-variation route into
+\(K_\alpha^{\mathrm{eff}}\) or
+\(B_\alpha^{\mathrm{eff}}\), with transport normalization, double-counting, and
+unit-layer audits closed before any mass row consumes it.  In the arithmetic
+route the positive denominator gap closes only the logarithm domain, while the
+first variation uses
+\(d\mathcal E_z[\delta z]=3\operatorname{Re}\langle z,\delta z\rangle/
+(1-\|z\|^2)\) and must be stationary or explicitly routed before the
+second-variation gate is eligible.  The second variation then owns the real
+Hessian
+\[
+d^2\mathcal E_z[\xi,\eta]
+=\frac{3\operatorname{Re}\langle\xi,\eta\rangle}{1-\|z\|^2}
++\frac{6\operatorname{Re}\langle z,\xi\rangle
+        \operatorname{Re}\langle z,\eta\rangle}{(1-\|z\|^2)^2},
+\]
+which is only a candidate bilinear form until the effective-pencil route is
+closed.  The insertion guard then names the target \(K\)- or \(B\)-slot,
+subtracts any existing owner already present in the mass pencil, enforces
+transport normalization, blocks double-counting, and keeps the unit layer
+separate before any mass row can consume the contrast contribution.
+The row-consumption gate is still later: it matches the accepted projection to
+one already accepted matter mass row, checks the same class and spectral level,
+updates the owner ledger, and forces the generalized-eigenvalue quotient to be
+recomputed before the dimensionless mass-ratio graph can use the contribution.
+The first mass-computation handoff then forbids direct contrast-ratio edges:
+only recomputed closure-native generalized-eigenvalue quotients may enter the
+ratio graph.  The graph-boundary audit repeats this at the comparison layer,
+so logarithmic contrasts and integer-gap ratios cannot be promoted into mass
+ratios.  The matter mass-decision audit then preserves that rule through
+accepted mass data and downstream matter-row handoff.
+The mixing layer now adds a finite matter mixing computation packet and a
+matter mixing decision certificate, so CKM/PMNS-like entries are reserved for
+closure-owned overlap matrices with transition normalization, leakage, and
+diagonal-route audits rather than inserted as fitted tables.
+The spin/chirality layer now adds the spin holonomy computation packet,
+chirality computation packet, explicit \texttt{SpinData},
+\texttt{ChiData}, and \texttt{SpinChiralityData} wrappers, compatibility
+worksheet, and downstream spin/chirality decision gate, keeping half-spin
+transport, weak-active handedness, vector-like/sterile routes, and
+response-only transitions distinct.
+The conjugation layer now adds the matter conjugation computation packet and
+decision certificate, so antiparticle pairing, neutral self-conjugacy,
+conjugation-breaking splits, and rejected conjugate branches are decided before
+matter rows are promoted.
+The particle-derivation spine coverage audit finally records that admissible
+classes, stability gates, response-sector bosons, mass/inertia targets,
+fine-structure alpha attachment, generations, chirality/spin,
+mixing/conjugation, quark completion, the final spectrum decision gate, and
+open theorem obligations are all represented by named rows, while unresolved
+spectra and interval computations remain open.
+The open theorem-obligation ledger makes those unresolved rows explicit:
+spectral pencils, intervals, source pull-through, transition normalization,
+exact reclosure, mass-ratio, arithmetic contrast, alpha, generation,
+chirality/spin, mixing, quark, and final-spectrum obligations must remain
+routed and non-promoting until their certificates pass.
+The theorem-obligation discharge certificate is the later closed-state partner
+to that ledger: it can pass only when those named obligations have been
+discharged by their owning certificates and no recorded-open row remains.
+Its source-owned constructor already consumes the available owner certificates
+for source pull-through, alpha, response mass, matter mass, mixing,
+spin/chirality, quark completion, and the final spectrum decision, while the
+later neutral-count, arithmetic-contrast, and analytic spectral rows remain
+explicit evidence inputs.
+Once the neutral count witness-source audit is available, the later discharge
+constructor sources the generation row and part of the interval and
+threshold/reclosure evidence from that audit rather than leaving generation as
+a loose input; the arithmetic-contrast row is then sourced later from the
+contrast-aware matter mass-decision audit.
+The remaining analytic residue is named separately as spectral, interval,
+transition-normalization, and exact-reclosure residue, with evidence,
+no-open-row, no-observed-input, and objective-handoff checks, so the strongest
+discharge constructors consume a residue certificate rather than anonymous
+leftover propositions.
+The same residue is now split into four sector-level subcertificates before
+assembly, so a spectral, interval, transition-normalization, or exact-reclosure
+failure remains localized to its own analytic boundary.
+Each sector subcertificate has a proof-owner map that records the theorem
+owner, named packet, failure route, cross-sector no-leakage check, and
+no-observed-input audit before the residue can be assembled.
+The four owner maps are then bundled through the sector subcertificates into
+the residual analytic discharge certificate, giving a single strongest handoff
+from named analytic owner packets to the theorem-obligation discharge layer.
+The discharge constructors also have bundle-sourced variants, so the strongest
+available path consumes the owner bundle directly both before and after the
+neutral count source audit is present.
+Finally, each sector owner map can be sourced from a named packet-family
+assignment, so spectral, interval, transition-normalization, and exact-reclosure
+residue must point to compatible proof-packet families rather than a generic
+owner label.
+The assignment layer has sector-specific packet menus, so compatibility is
+supplied by the selected menu item instead of by an unattached compatibility
+proposition.
+Where owner certificates already exist, packet assignments can now be sourced
+from those certificates for classification, mass-ratio, mixing,
+spin/chirality, and final-spectrum rows.
+The later owner certificates also source response spectral envelopes, matter
+triplet spectral counts, neutral-count intervals, quark finite-witness
+intervals, weak-transition normalization, neutral threshold/reclosure
+clearance, and charged exact reclosure, so the residual assignment layer no
+longer needs loose packet-family propositions for those rows.
+The residual discharge route now distinguishes single packet assignments from
+full packet-family coverage: each residual sector has an all-family coverage
+object, and only the four-sector coverage bundle may build the strongest
+owner-bundle handoff.  Thus one assigned packet family cannot silently
+substitute for the other packet families in the same residual sector.
+The same coverage bundle now builds the residual analytic certificate through
+\texttt{particleDischargeResidualAnalyticCertOfPacketCoverageBundle} and feeds
+both final discharge wrappers, including the later neutral-count route, so the
+strongest closed-obligation path can be read directly as packet-family coverage
+to residual certificate to theorem discharge.
+The bundle is also source-assembled from owner certificates by a named
+coverage-bundle constructor, with a coverage-assembly ledger carrying
+all-family assignment, disjoint failure routes, evidence, no-open/no-observed
+audits, and the final completion handoff.
+A final late wrapper consumes those owner certificates and the assembly ledger
+directly, builds the coverage bundle internally, and discharges through the
+neutral-count packet-coverage route.
+The goal-level objective audit separates a mapped derivation spine from a
+completed particle derivation: the mapped audit consumes the prompt-to-artifact
+checklist, coverage audit, obligation ledger, and verification evidence, while
+the stronger completion gate also requires all open obligations discharged, the
+final spectrum decision accepted, and no unresolved particle rows remaining.
+The specialized final-spectrum constructor sources that accepted final decision
+from an actual \texttt{ParticleSpectrumDecisionCert}, so completion cannot rest
+on a loose acceptance flag outside the final spectrum certificate.
+The tightest objective-audit constructor consumes both the theorem-obligation
+discharge certificate and the final spectrum decision certificate before the
+completion gate can close.
+The neutral M-entry first computation packet begins the actual neutral
+generation path by separating selected-line Cartan owners, paired-root
+numerators, scalar-trace projection, odd-root routes, reclosure separation,
+and Schur handoff rows before any neutral count is attempted.
+The primitive M-entry evaluation packet sits underneath it, freezing the
+selected domain, response chart, scalar-incidence and root mixed entries,
+trace/parity/charge projections, numerator intervals, denominator prechecks,
+and transition/reclosure route separation.
+The neutral owner source first-fill and interval source ledger then enumerate
+the primitive owner rows, assign exactly one legal destination to each row,
+freeze source hashes and subtraction references, and prevent routed,
+zero/rejected, or response-only rows from entering the count ledger.
+The neutral first-owner computation packet consumes that source ledger and
+freezes the count-owned \(A_\nu\) and \(V_\nu^-\) rows, their strong/weak
+envelope bounds, route ledger, hashes, and no-observed-input audit before any
+grid or count data sheet may spend those rows.
+The neutral owner-grid and Liouville comparison certificates then put the
+accepted neutral owner envelopes on one radial partition and convert them once
+to strong/weak unweighted potentials before any Ritz, Sturm, or
+Birman--Schwinger count witness is allowed.  The lower and upper neutral count
+witnesses then separate the two inequalities: three weak-comparison levels and
+no fourth strong-comparison level.  The threshold/reclosure clearance gate
+then removes marginal threshold modes, checks the three accepted eigenfunctions
+against exact closure, and routes any fourth formal level before a neutral
+triplet can be accepted.
+The neutral count evaluation worksheet is the first gate that may turn those
+rows into an exact-three decision: it consumes the lower, upper, and clearance
+certificates and sends every non-triplet outcome to an explicit route before
+charged preservation is invoked.
+The assembled neutral count certificate then wraps that exact-three worksheet
+with Schur-route, compact-bracket, stability-depth, exact-reclosure, zero
+branch, and non-triplet route rows before projector normalization or neutral
+triplet assembly may consume the count.
+The first neutral count data sheet freezes the selected branch, radial domain,
+threshold, owner envelopes, Liouville potentials, branch-local interval rows,
+finite witness rows, tail estimate, and exact reclosure compatibility.  The
+first neutral count run protocol then records the deterministic order in which
+those rows are consumed and names the first failed row when the count does not
+pass.
+The neutral count precision/enclosure policy first fixes the interval,
+quadrature, Ritz, Sturm, Birman--Schwinger, margin, provenance, and
+first-failed-row rules that make the count reproducible.
+The first neutral count execution manifest freezes the branch, grid, witness,
+precision, provenance, and first-failed-row packet before the source audit
+consumes the lower and upper count rows.
+The neutral count witness-source audit additionally forces the exact-three row
+to come from the lower and upper witness certificates rather than from a loose
+target-count proposition.
+The neutral triplet projector and assembly gates then freeze the three
+accepted eigenpairs, normalization form, projector, labels, and extra-mode
+routes into the \(\mathrm{TripletData}(\alpha_\nu)\) packet consumed by charged handoff
+and matter assembly.
+The charged handoff gate locks that neutral packet against branch changes,
+missing projector data, and reclosure repair before any charged transport or
+preservation margin is allowed.
+The charged transport gate then supplies the quotient representative,
+domain/reclosure transport, transported normalization form, threshold data, and
+owner-split audit for the charged fixed sector.
+The charged lift owner assembly freezes the charged difference ledger, keeping
+transported neutral owners separate from positive scalar/carrier lifts,
+negative no-extra owners, and carrier/interface routes.
+The finite charged Ritz budget then bounds transported metric error,
+off-diagonal leakage, and positive/negative remainders before any charged
+incidence margin is evaluated.
+The charged incidence margin worksheet turns those budgets into explicit
+threshold, stability, and no-extra handoff inequalities for each charged class.
+The charged no-extra drift input ledger then names threshold, metric,
+complement-angle, reclosure, finite-leakage, negative-owner, positive-lift, and
+relative-form rows before a no-fourth-level transfer is attempted.
+The sector drift worksheet reduces those rows to the scalar charged no-extra
+margin and routes margin failures before any charged triplet is accepted.
+The transfer inequality then assembles the neutral fourth-margin, charged
+bad-drift, positive-credit, and relative-budget rows into the strict no-extra
+pass condition.
+The preferred transfer certificate packages that inequality with the neutral
+upper witness, charged transport chain, complement-angle audit, and charged
+drift ledger before the no-extra level decision is allowed to pass.
+The direct no-extra witness packet remains the fallback: it can exclude a
+fourth charged level by a direct complement gap, Sturm comparison, or compact
+Birman--Schwinger bound when the transported margin is too weak.
+The no-extra level decision then selects exactly one charged verdict--pass,
+overcount, threshold route, open route, or inconclusive--before downstream
+charged triplet data are promoted.
+The no-extra level certificate packages that verdict with the charged
+complement projection, exact reclosure domain, negative-owner ledger, and
+pass-only charged-triplet handoff.
+The charged packet decision then wraps the charged handoff, transport,
+lift-owner, finite Ritz, incidence margin, no-extra certificate,
+threshold/stability/overcount/carrier routes, exact reclosure, and source
+audit into the single \texttt{ChargedTriplet} verdict or a named charged failure
+route.
+The charged projector/normalization worksheet then fixes the accepted charged
+eigenpairs, \(B_\alpha^{\mathrm{eff}}\)-Gram normalization, transported
+projector compatibility, matching no-extra complement, and label/extra-mode
+ledger before charged triplet data can be promoted.
+The charged triplet data assembly certificate consumes that worksheet and the
+no-extra pass to package the charged eigenpairs, spectral projector, exact
+reclosure acceptance, and route ledger as the charged \(TripletData(\alpha)\)
+handoff.
+The charged triplet data decision then selects exactly one accepted or routed
+charged handoff before any matter triplet assembly, mass, mixing, spin, or
+chirality row is activated.
+The matter packet-consistency worksheet then checks the neutral and three
+charged triplet packets against one branch, quotient, label, projector,
+normalization, conjugation, extra-mode, and downstream-nonpromotion ledger.
+Only after that worksheet passes can the matter triplet assembly decision
+accept the four-packet handoff for downstream matter data.
+The downstream activation handoff then forces the activation row to consume
+that assembly pass, rather than a loose matter-triplet label.
+The downstream matter-row layer now adds activation, decision, and computation
+packets, so named matter and quark rows are promoted only after mass, mixing,
+spin/chirality, conjugation, nonpromotion, and route ledgers are all accepted or
+explicitly routed.
+Its computation packet now has a matter-row auxiliary ledger for base rows,
+conjugates, self-conjugate and split rows, templates, leakage/sterile/composite
+routes, preclassification disjointness, hashes, no-observed-input, and the
+stable-classification handoff.
+The response-row layer now adds the accepted response-row data packet,
+row-specific response decision certificates, response-sector assembly ledger,
+response decision assembly, activation decision, and computation packet, so
+photon-like, charged-root, neutral, carrier-adjoint, and radial-amplitude
+response rows enter the final spectrum only through accepted or explicitly
+routed response owners rather than raw finite response directions.
+Its computation packet now has a response-row auxiliary ledger for the finite
+row-writing and routing side: photon-like, charged-root, neutral, carrier,
+radial, mass-slot, composite/extended/rejected, disjointness, hash,
+no-observed-input, and stable-classification handoff rows.
+The residual-scalar sublayer now separates derivative stiffness, massless
+vector, primitive source worksheets, entry evaluation, representative
+factorization, radial or triplet source normalization, source assembly, Green
+branch projection, alpha extraction, and the first alpha computation packet
+before the photon-like row can own a source strength or fine-structure target.
+The response mass layer now adds the first response mass computation packet,
+response mass-ratio graph worksheet, and response mass decision certificate,
+keeping the photon zero mode, massive response ratios, carrier-interface
+routes, unit-layer separation, and no-observed-mass-input audit in one gate.
+The first response mass packet now has its own auxiliary ledger for photon
+zero-mode, charged mass/conjugacy, neutral/carrier/radial mass rows,
+normalization, ratio inputs, zero-mode division, unit layer, hashes,
+no-observed-input, and response-mass handoff rows.
+The response mass-ratio graph worksheet likewise has an auxiliary ledger for
+photon alpha attachment, the charged denominator, numerator routing, ratio
+edges, denominator bounds, carrier-interface discipline, reciprocal checks,
+hashes, no-observed-input, and the response-mass decision handoff.
+The response mass decision then consumes its own final handoff ledger for the
+accepted-or-routed mass-data verdict, particle-spectrum handoffs, and
+no-observed-input audit.
+The final assembly layer now adds bucket disjointness, stable-mode
+classification, particle-spectrum computation, and the final spectrum decision,
+so a spectrum table can be presented only after matter rows, response rows,
+response masses, extended/composite/rejected buckets, and the empty
+unclassified-stable audit all close.
+The bucket-disjointness worksheet now has an auxiliary audit ledger for the
+non-row-packet rows: composite/interface, extended, rejected, stable-identity,
+owner-support, quotient/reclosure rejection, overlap, leakage, and
+empty-unclassified audits are assembled with hashes, no-observed-input, and
+stable-classification handoff before bucket disjointness can pass.
+The stable-mode classification layer now has its own data ledger between
+bucket disjointness and the classification decision: it carries the final
+classification data, branch ledger, hashes, no-observed-input audit, and
+particle-spectrum handoffs before the classification certificate may pass.
+A final particle-spectrum ledger now sits between classification and spectrum
+computation: it sources spectrum data and the disjoint-union audit from
+classification and bucket disjointness, response-mass and alpha annotations
+from their owner certificates, and the no-observed-input row from the same
+matter, response, response-mass, and fine-structure owners before the
+particle-spectrum computation packet may consume those rows.
+A branch-decision ledger then sits between spectrum computation and the final
+decision certificate: it sources the computation pass, branch-outcome ledger,
+hashes, no-observed-input audit, and decision-only handoff from the computation
+packet, while keeping the minimal-or-extended verdict and rejected/incomplete
+routes as the final explicit decision rows.
+The analytic closure packet is the proof-carrying version of the obligation
+set: it may be built only after each named source obligation has been supplied
+as proof data in one chart and branch.  Its first subpacket is the
+second-configuration derivative closure packet, which proves genuine
+differentiability and \(H_{qq}=D_qD_qT_K\) in the selected chart without
+borrowing the later penalty-sign theorem, mixed residual, flux, or pointwise
+equality.  The derivative closure packet is itself fed by a selected-chart
+witness that fixes the response chart, derivative domain, closure map, branch,
+admissible \(q\)-path, and metric/form pairing for the second derivative.
+The source-chart certificate then combines that selected-chart witness with the
+analytic handoff, while leaving the closed \(H_{qq}\) form and reduced quark
+coefficient formulas as later obligations.
+The second-variation closed-form construction records the dense domain,
+polarized form, lower-bound, closability, boundary/reclosure routing, and hash
+conditions that must be closed before a source-owned \(q_{Hqq}\) can be used by
+the quark reduced-bilinear route.
+The closed-form domain certificate is the next gate: it requires the reduced
+quark representatives to land uniformly in \(\operatorname{Dom}(q_{Hqq})\), with
+projection, reclosure, branch, boundary, and hash compatibility.
+The evaluation-domain route decision then selects the closed-form route from
+that certificate, while keeping operator-domain and comparison-distribution
+routes explicit alternatives rather than hidden assumptions.
+The reduced-representative source-domain certificate is the next inclusion
+gate: it requires \(U_k(f)=\operatorname{Reclose} P_{\mathrm{fix}}
+(f\eta_k\otimes c_0)\) to land in the selected \(H_{qq}\) evaluation domain
+uniformly over the accepted radial test family.
+The reduced representative family then packages that map with angular
+normalization, fixed carrier representative, null-direction routing, pulled-back
+metric comparability, branch data, and hashes before any reduced bilinear formula
+is claimed.
+The reduced-bilinear proof queue then orders source audit, representatives,
+projection/reclosure, pre-averaging pairing, radial/fiber disintegration,
+formula-branch status, boundary/reclosure accounting, commonness, substitute
+rejection, and hashes before any formula branch can be promoted.
+The reduced-bilinear source formula target may then select a proved pointwise,
+closed-kernel, or comparison-form branch for \(B_{Hqq}[f,g]\), but it still
+precedes coefficient-cell extraction.
+The source-formula candidate ledger records those pointwise, kernel, and
+comparison rows as evidence for the route selector and also records the honest
+derivative-only case in which every formula row is absent.
+The route decision then selects a pointwise, closed-kernel, comparison-form, or
+derivative-only source route; the derivative-only outcome is recorded as a
+non-bridge state, not as a coefficient formula.
+The source-formula bridge is the first pass boundary that can feed coefficient
+cells: it requires a non-derivative route with closed source/formula,
+projection, boundary, endpoint, tail, rejection, and hash rows.
+The coefficient-cell data sheet then freezes the primitive \(A_2\), \(A_1^+\),
+\(A_1^-\), and \(A_0\) cell rows and their local, nonlocal, angular, carrier,
+boundary, zero, or comparison routes before any normal-form coefficient packet
+or radiality claim is made.
+The normal-form coefficient packet packages those cell rows as
+\(B_{Hqq}[f,g]\), local radial coefficients, routed remainders, symmetric
+\(a_2,a_1,a_0,q_{\mathrm{rem}}\) data, and coefficient hashes, still without
+integrating by parts or promoting \(H_{qq}\) to an exact potential owner.
+The common \(H_{qq}\) radiality worksheet then records the first source-specific
+exact-potential test: the exact outcome is available only when \(a_2\) vanishes,
+\(q_{\mathrm{rem}}\) is zero or fully routed, the \(a_1\) boundary contribution
+is zero or exact-reclosure-routed, and the resulting \(V_{Hqq}^{\mathrm{loc}}\)
+has finite cell, sign, threshold, and tail rows; otherwise the same data remain
+routed derivative, boundary, off-diagonal, or carrier/interface response data.
+The exact \(L_1\) multiplier owner candidate then consumes only an exact
+radiality worksheet and adds the owner-level tests: the full projected
+multiplier identity, no fiber-average substitution, routed remainders,
+commonness and generation independence, branch/tail compatibility, hashes, and
+no observed-spectrum input.
+The primitive evidence criteria then split the quark \(L_1\) route into three
+auditable packet criteria--exact multiplier, comparison envelope, and zero
+well--while keeping comparison and zero-well evidence independent of the exact
+candidate.
+The primitive route evidence packet layer then records exact, envelope, and
+zero-well packet statuses, writes their route rows, preserves the exact-refines
+envelope audit, and exposes a ready gate for the later non-promoting route
+ledger.
+The route evidence ledger then compares exact, envelope, and zero-well rows in
+one branch convention, freezes source hashes, and records the observed-input
+and double-counting audit before the deterministic route selector may read the
+ledger.
+The potential source-route decision then selects exactly one of
+exact closure, comparison envelope, or zero-well baseline after precedence,
+refinement, rejected-route, sign, threshold, tail, branch, and hash checks.
+The potential-cell owner packet then writes the exact geometry, closure or
+comparison potential, positive/negative split, comparison, threshold, and
+source-hash cells that may fill the finite \(L_1\) execution manifest.
+The texture-seed execution manifest then fixes the finite grid, regular-core
+basis, potential-cell intake, tail, exact reclosure, non-collapse Gram,
+node/support labels, route choice, and hashes before the common \(L_1\) seed
+triple may be assembled.
+The common \(L_1\) texture-seed triple then packages the three raw and reclosed
+radial representatives, their \(0,1,2\) node/support certificates, form bounds,
+tail and reclosure losses, threshold alignment, hashes, and no-promotion audit.
+The texture-transport seed construction then transports that common triple into
+the \( \alpha_u \) and \( \alpha_d \) branches using the fixed lowest-texture
+angular vectors, one carrier representative, branch projectors, exact reclosure
+maps, and transport hashes, while leaving normalization to the later Ritz
+manifest.
+The trial-vector seed source then selects the texture-transport or direct
+owner-grid window route for each quark branch, writes the six branch seed rows,
+and blocks any route that counts carrier basis vectors as the three trial
+generations.
+Those objects deliberately remain theorem targets until the pointwise equality
+is proved at the generalized-forces source level.
+\end{remark}
+
+\section{Conclusion}
+
+The response architecture is:
+\[
+    T_K(\Sigma)=(K,\Sigma')
+    \Longrightarrow (q,u,A,\Theta)
+    \Longrightarrow R_a,H_{ab},T_{abc}
+    \Longrightarrow \Pi_{3+1}(R_a,H_{ab},T_{abc}).
+\]
+Mechanical forces, momentum, radiative source response, and metric gravity are
+not independent primitives.  They are \(3+1\) representatives of this
+derivative hierarchy after the compact-dual projection
+\(\CH^2\to\CP^2\to(3+1)\).  The projected representatives are indispensable
+for comparison with classical physics, but the closure-complete rule remains
+the upstream response calculus of \(T_K\).  For the gravitational branch, the
+precise scalar coupling to carry
+downstream is not a primitive \(G_N\), but the branch-background metric
+projection value
+\[
+    \barGK=\langle \GK(q,u,A,\Theta)\rangle_{\mu_*}.
+\]
+The gravitational-structure paper should import \(\barGK\) as the scalar
+normalization of the radial--metric projection sector, while the Einstein
+spacetime paper should use it only after the canonical sector has been lifted
+and interpreted as Lorentzian spacetime.  The dark-closure paper should use
+\(\barGK\) in galaxy-scale theorem statements and identify it with \(G_N\) only
+as a weak-field empirical approximation.
+
+\appendix
+
+\section{Notation Summary}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+\(T_K(\Sigma)=(K,\Sigma')\) & exact closure update\\
+\(q\) & local configuration direction\\
+\(u\) & local closure transport/update direction\\
+\(A=d\vartheta\) & phase/connection projection\\
+\(\Theta\) & radial/modulus projection\\
+\(R_a=D_aT_K\) & first response\\
+\(H_{ab}=D_bD_aT_K\) & second response / susceptibility\\
+\(T_{abc}=D_cD_bD_aT_K\) & third response\\
+\(\Pi_{3+1}\) & compact-dual projection to \((S,V_1,V_2,V_3)\)\\
+\(R_a^{(3+1)}\) & projected first-response representative\\
+\(H_{ab}^{(3+1)}\) & projected second-response representative\\
+\(T_{abc}^{(3+1)}\) & projected third-response representative\\
+\(\RTheta\) & first radial closure load\\
+\(\HThetaTheta\) & second radial self-response\\
+\(\GK(q,u,A,\Theta)\) & branch-resolved effective metric coupling\\
+\(\barGK\) & branch-background effective metric coupling\\
+\(G_N\) & measured weak-field approximation to \(\barGK\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{ADM}
+R. Arnowitt, S. Deser, and C. W. Misner.
+\newblock The dynamics of general relativity.
+\newblock In \emph{Gravitation: An Introduction to Current Research},
+pages 227--265. Wiley, 1962.
+
+\bibitem{DeWitt}
+B. S. DeWitt.
+\newblock Quantum theory of gravity. I. The canonical theory.
+\newblock \emph{Physical Review}, 160(5):1113--1148, 1967.
+
+\end{thebibliography}
+
+\end{document}

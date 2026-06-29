@@ -1,0 +1,72 @@
+\chapter{Obstructions to the Naive Determinant Proof}
+\chaptermark{Obstructions to the Naive Determinant Proof}
+
+\begin{center}
+\large\emph{Noncompactness, nilpotent truncation, and determinant orientation}
+\end{center}
+
+\section{What the kernel realization must satisfy}\label{c2:sec:obstr}
+
+The Euler product points to a first candidate operator, a multiplicative operator on the sequence space indexed
+by the denominator monoid. Examining it is instructive: it reveals three structural requirements that the
+compact-dual kernel realization must meet. The determinant facts used here are
+those recalled in Section~\ref{c1:sec:det}. To make the first requirement concrete we work on the Hilbert sequence space
+$\ell^{2}(\Mon)$, with orthonormal basis $\{e_m\}_{m\in\Mon}$; the requirement found there, noncompactness,
+is a property of the operator that no choice of locally convex completion removes, so naming a Hilbert model
+here costs nothing and makes the argument explicit.
+
+\begin{definition}[Multiplicative transfer operator]\label{c2:def:transfer}
+For $\Re(s)>1$, define $\Kop(s)$ on $\ell^{2}(\Mon)$ by
+\[
+  \Kop(s)e_m=\sum_{[\pi]\in\Prm}\Norm(\pi)^{-s}e_{m\pi}.
+\]
+It advances a denominator class by one Gaussian prime, weighted by the prime's norm.
+\end{definition}
+
+\begin{proposition}[Compactness is required]\label{c2:prop:O1}
+For $\Re(s)>1$ the candidate $\Kop(s)$ is bounded but not compact, hence not nuclear; the compact-dual kernel
+realization must therefore be compact, indeed of trace class.
+\end{proposition}
+
+\begin{proof}
+Boundedness follows from $\sum_{[\pi]}\Norm(\pi)^{-\Re(s)}<\infty$. Fix a prime class $\rho$ and consider the
+vectors $e_{\rho^n}$. Their images have pairwise disjoint supports, since $\rho^n\pi=\rho^{n'}\pi'$ with $n<n'$
+would force the prime $\pi$ to be divisible by $\rho$. Disjoint supports make the images orthogonal and of equal
+size, so the image of the orthonormal sequence $\{e_{\rho^n}\}$ has no convergent subsequence, the definition of
+noncompactness \cite[Ch.~VI]{ReedSimonI}.
+\end{proof}
+
+\begin{proposition}[Truncations must retain spectral content]\label{c2:prop:O2}
+Let $P_R$ keep only the $e_m$ for which $m$ has at most $R$ prime factors. Then $P_R\Kop(s)P_R$ is nilpotent, so
+$\detF(I-P_R\Kop(s)P_R)=1$; the compact-dual kernel realization must therefore carry spectral content that
+survives truncation.
+\end{proposition}
+
+\begin{proof}
+$\Kop(s)$ raises the number of prime factors by exactly one, so on the finite-dimensional range of $P_R$ it is
+strictly triangular for the degree filtration and $(P_R\Kop(s)P_R)^{R+1}=0$; a nilpotent operator has all
+eigenvalues zero, so its determinant is one.
+\end{proof}
+
+\begin{theorem}[The orientation condition]\label{c2:thm:O3}
+The completed zeta must stand on the determinant side rather than its reciprocal. If an operator $\Kop$ satisfied
+$\detF(I-\Kop(s))^{-1}=\Zk(s)$, then the zeros of $\Zk$ would be poles of the entire function $\detF(I-\Kop(s))$,
+which an entire function does not have. The compact-dual kernel realization must therefore place $\Zk$ on the
+determinant side, where its zeros are zeros of the determinant.
+\end{theorem}
+
+\begin{proof}
+Inverting gives $\detF(I-\Kop(s))=\Zk(s)^{-1}$, whose poles are the zeros of $\Zk$. A Fredholm determinant of a
+nuclear operator depending analytically on $s$ is entire and has no poles
+\cite[Ch.~II]{GohbergGoldbergKrupnik2000},\cite[Ch.~3]{Simon2005}. Hence the reciprocal orientation cannot host
+the zeros as a spectrum, and the correct orientation puts $\Zk$ itself on the determinant side.
+\end{proof}
+
+\begin{remark}[The design principle]\label{c2:rem:cause}
+The three requirements have a single origin: the candidate is multiplicative, built to send an index to a multiple
+of itself. Multiplicativity makes it shift-like, hence the compactness requirement; degree-raising, hence the
+spectral-content requirement; and of Euler type, hence the orientation condition. The compact-dual kernel
+operator is therefore additive rather than multiplicative, of trace class, and oriented so that the completed
+zeta stands on the determinant side. The next section states this precisely, and states it at the locally convex
+level afforded by Section~\ref{c1:sec:det}.
+\end{remark}

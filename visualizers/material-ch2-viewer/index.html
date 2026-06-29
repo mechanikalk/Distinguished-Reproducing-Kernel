@@ -139,6 +139,33 @@
       line-height: 1.2;
       color: #334155;
     }
+    .key[hidden] { display: none; }
+    .map-axis-controls {
+      position: absolute;
+      z-index: 5;
+      right: 12px;
+      top: 164px;
+      display: grid;
+      gap: 6px;
+    }
+    .map-axis-controls[hidden] { display: none; }
+    .map-axis-controls button {
+      width: 42px;
+      min-height: 30px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border-color: rgba(148, 163, 184, 0.78);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.10);
+      font-size: 11px;
+      line-height: 1;
+    }
+    .map-axis-controls button.active {
+      border-color: #0f172a;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.16);
+    }
     .swatch {
       display: inline-block;
       width: 22px;
@@ -271,6 +298,7 @@
         <button data-view="ch2">CH2 Req.</button>
         <button data-view="r3electron">R3 e-</button>
         <button data-view="spacetime">3+1</button>
+        <button data-view="sliceMap">Slice Map</button>
         <button data-view="overlay">Dual</button>
       </div>
       <div class="group">
@@ -298,6 +326,14 @@
         <button id="scaffoldToggle" class="active" title="Show or hide CH2 geometry scaffold loops">Scaffold</button>
         <button id="closureRenderToggle" title="Render single packets as finite CH2 closure fields">Raw req</button>
         <button id="autoToggle" title="Slowly rotate through compact-dual views">Auto</button>
+      </div>
+      <div class="group">
+        <span class="title">Map</span>
+        <button data-map-domain="ch2" class="active">CH2</button>
+        <button data-map-domain="cp2">CP2</button>
+        <button data-map-domain="spacetime">3+1</button>
+        <button data-map-field="radial" class="active">Radial</button>
+        <button data-map-field="phase">Phase</button>
       </div>
       <div class="group wide">
         <span class="title">Slice</span>
@@ -344,9 +380,18 @@
         <label for="electronShells">Shells <output id="electronShellsValue">8</output></label>
         <input id="electronShells" type="range" min="3" max="32" step="1" value="8" />
       </div>
+      <div class="range">
+        <label for="mapOffset">Map <output id="mapOffsetValue">0.00</output></label>
+        <input id="mapOffset" type="range" min="-0.95" max="0.95" step="0.01" value="0.00" />
+      </div>
       <button id="reset">Reset</button>
     </nav>
-    <div class="key" aria-label="Material transform key">
+    <nav id="mapAxisControls" class="map-axis-controls" aria-label="Slice-map normal axis controls" hidden>
+      <button data-map-axis="x" title="Slice normal to x">X</button>
+      <button data-map-axis="y" title="Slice normal to y">Y</button>
+      <button data-map-axis="z" class="active" title="Slice normal to z">Z</button>
+    </nav>
+    <div class="key" aria-label="Material transform key" hidden>
       <div><span class="swatch" style="background:var(--na)"></span>Na+ compact/direct sites</div>
       <div><span class="swatch" style="background:var(--cl)"></span>Cl- compact/direct sites</div>
       <div><span class="swatch" style="background:var(--electron)"></span>single electron compact-dual row</div>
@@ -412,6 +457,8 @@ const windowDepthEl = document.getElementById("windowDepth");
 const windowDepthValue = document.getElementById("windowDepthValue");
 const electronShellsEl = document.getElementById("electronShells");
 const electronShellsValue = document.getElementById("electronShellsValue");
+const mapOffsetEl = document.getElementById("mapOffset");
+const mapOffsetValue = document.getElementById("mapOffsetValue");
 const sliceSelect = document.getElementById("sliceSelect");
 const reset = document.getElementById("reset");
 const scaffoldToggle = document.getElementById("scaffoldToggle");
@@ -424,6 +471,10 @@ const viewButtons = Array.from(document.querySelectorAll("button[data-view]"));
 const fieldButtons = Array.from(document.querySelectorAll("button[data-field]"));
 const moleculeStyleButtons = Array.from(document.querySelectorAll("button[data-molecule-style]"));
 const quarkStyleButtons = Array.from(document.querySelectorAll("button[data-quark-style]"));
+const mapDomainButtons = Array.from(document.querySelectorAll("button[data-map-domain]"));
+const mapFieldButtons = Array.from(document.querySelectorAll("button[data-map-field]"));
+const mapAxisButtons = Array.from(document.querySelectorAll("button[data-map-axis]"));
+const mapAxisControls = document.getElementById("mapAxisControls");
 const packetCards = document.getElementById("packetCards");
 const propertyCards = document.getElementById("propertyCards");
 const peakCards = document.getElementById("peakCards");
@@ -1037,6 +1088,9 @@ const SLICE_DEFS = {
 let viewMode = "space";
 let fieldMode = "theta";
 let sliceKey = "imz2";
+let mapDomain = "ch2";
+let mapField = "radial";
+let mapAxis = "z";
 let showScaffold = true;
 let rawClosureRender = false;
 let moleculeRenderStyle = "electron";
@@ -1049,7 +1103,9 @@ const windowMaterials = {left: "electron", right: "positron"};
 let yaw = -0.68;
 let pitch = 0.48;
 let dragging = false;
+let dragMode = "rotate";
 let last = {x: 0, y: 0};
+let viewOffset = {x: 0, y: 0};
 let cinematicAnimation = null;
 let cinematicIndex = 0;
 
@@ -1162,6 +1218,10 @@ function requirementWindow() {
 
 function electronShellCount() {
   return Math.max(3, Math.min(32, Math.round(Number(electronShellsEl.value) || 8)));
+}
+
+function mapOffset() {
+  return Math.max(-0.95, Math.min(0.95, Number(mapOffsetEl.value) || 0));
 }
 
 function material() {
@@ -1524,6 +1584,14 @@ function updateReadouts() {
   opacityValue.textContent = renderOpacity().toFixed(2);
   windowDepthValue.textContent = requirementWindow().toFixed(2);
   electronShellsValue.textContent = String(electronShellCount());
+  mapOffsetValue.textContent = mapOffset().toFixed(2);
+}
+
+function updateMapControls() {
+  mapDomainButtons.forEach(b => b.classList.toggle("active", b.dataset.mapDomain === mapDomain));
+  mapFieldButtons.forEach(b => b.classList.toggle("active", b.dataset.mapField === mapField));
+  mapAxisButtons.forEach(b => b.classList.toggle("active", b.dataset.mapAxis === mapAxis));
+  mapAxisControls.hidden = viewMode !== "sliceMap";
 }
 
 function rotate(p) {
@@ -1549,7 +1617,7 @@ function project(p, panel = "main") {
   if (panel === "right") cx = canvas.width * 0.80;
   if (panel === "compareLeft") cx = canvas.width * 0.27;
   if (panel === "compareRight") cx = canvas.width * 0.73;
-  return [cx + x * scale, canvas.height * 0.54 - y * scale, z];
+  return [cx + x * scale + viewOffset.x, canvas.height * 0.54 - y * scale + viewOffset.y, z];
 }
 
 function panelCenterX(panel = "main") {
@@ -4709,6 +4777,110 @@ function fieldLabel() {
   return "theta closure-depth field";
 }
 
+function sliceMapAxisData() {
+  if (mapAxis === "x") return {fixed: 0, u: 1, v: 2, label: "X"};
+  if (mapAxis === "y") return {fixed: 1, u: 0, v: 2, label: "Y"};
+  return {fixed: 2, u: 0, v: 1, label: "Z"};
+}
+
+function sliceMapPoint(a, b, c = mapOffset()) {
+  const axis = sliceMapAxisData();
+  const p = [0, 0, 0];
+  p[axis.fixed] = c;
+  p[axis.u] = a;
+  p[axis.v] = b;
+  return p;
+}
+
+function sliceMapDisplayPoint(p) {
+  if (mapDomain === "cp2") return cp2DisplayPoint(p);
+  if (mapDomain === "spacetime") return spacetimePointFromLocal(p);
+  return ch2DisplayPoint(p);
+}
+
+function electronSliceMapValue(p) {
+  const r2 = norm2Z4(localToZ4(p));
+  if (mapField === "phase") return singleElectronPhase(p);
+  return Math.exp(-5.4 * r2);
+}
+
+function sliceMapColor(value, alpha = 1) {
+  if (mapField === "phase") return fieldColor(value, alpha, "phase");
+  const v = Math.max(0, Math.min(1, value));
+  const hue = 240 * (1 - Math.pow(v, 0.58));
+  const light = 32 + 26 * Math.sqrt(v);
+  return `hsla(${hue}, 92%, ${light}%, ${alpha})`;
+}
+
+function fillProjectedQuad(points, color, alpha = 1, panel = "main") {
+  const q = points.map(p => project(sliceMapDisplayPoint(p), panel));
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, alpha * renderOpacity());
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(q[0][0], q[0][1]);
+  for (let i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawElectronSliceMapPlane(panel = "main", alphaScale = 1) {
+  const offset = mapOffset();
+  const ballRadius = 0.985;
+  const extent = Math.sqrt(Math.max(0.0025, ballRadius * ballRadius - offset * offset));
+  const cells = 54;
+  const step = (2 * extent) / cells;
+  const alpha = 0.68 * alphaScale;
+  const oldRenderMat = renderMat;
+  renderMat = materials.electron;
+  for (let iy = 0; iy < cells; iy++) {
+    const y0 = -extent + iy * step;
+    const y1 = y0 + step;
+    for (let ix = 0; ix < cells; ix++) {
+      const x0 = -extent + ix * step;
+      const x1 = x0 + step;
+      const center = sliceMapPoint(0.5 * (x0 + x1), 0.5 * (y0 + y1), offset);
+      if (norm3(center) > ballRadius) continue;
+      const value = electronSliceMapValue(center);
+      const color = sliceMapColor(value, alpha);
+      fillProjectedQuad([
+        sliceMapPoint(x0, y0, offset),
+        sliceMapPoint(x1, y0, offset),
+        sliceMapPoint(x1, y1, offset),
+        sliceMapPoint(x0, y1, offset)
+      ], color, alpha, panel);
+    }
+  }
+  renderMat = oldRenderMat;
+}
+
+function drawElectronSliceMapView(panel = "main", alphaScale = 1) {
+  const n = cells();
+  const maxH = hmax();
+  const oldRenderMat = renderMat;
+  renderMat = materials.electron;
+  if (mapDomain === "cp2") {
+    drawCP2(materials.electron, n, panel, 0.34 * alphaScale);
+  } else if (mapDomain === "spacetime") {
+    drawSpacetimeElectronReadout(panel, 0.34 * alphaScale, false);
+  } else {
+    drawRequirementField(materials.electron, n, maxH, panel, 0.34 * alphaScale);
+  }
+  drawElectronSliceMapPlane(panel, alphaScale);
+  const axis = sliceMapAxisData();
+  drawText(
+    `Electron ${mapField} map: ${mapDomain.toUpperCase()} presentation, ${axis.label}-normal slice ${mapOffset().toFixed(2)}`,
+    panelCenterX(panel),
+    canvas.height - 92,
+    "#64748b",
+    13,
+    "center",
+    "650"
+  );
+  renderMat = oldRenderMat;
+}
+
 function drawDirect(mat, n, panel = "main", alphaScale = 1) {
   if (isSingleElectron(mat)) {
     drawSingleElectronCore(panel, alphaScale);
@@ -4862,6 +5034,10 @@ function drawPanelView(mat, panel = "main", alphaScale = 1) {
       drawR3ElectronDensity(mat, n, maxH, panel, alphaScale);
     }
     if (!cinematic) drawText(single ? `${mat.formula} 3+1 six-reflection Hermitian readout` : "3+1 material readout placeholder", panelCenterX(panel), canvas.height - 92, "#64748b", 13, "center", "650");
+  } else if (viewMode === "sliceMap") {
+    const axisPrefix = mapDomain === "cp2" ? "C" : mapDomain === "spacetime" ? "V" : "G";
+    if (!cinematic) drawAxes(panel, axisPrefix);
+    drawElectronSliceMapView(panel, alphaScale);
   } else {
     if (!cinematic) {
       drawAxes(panel);
@@ -4876,6 +5052,11 @@ function drawPanelView(mat, panel = "main", alphaScale = 1) {
 
 function drawSceneHeader(mat) {
   const single = isSingleElectron(mat);
+  if (viewMode === "sliceMap") {
+    drawText("Single electron CH2 scalar slice map", canvas.width / 2, 112, "#172033", 22, "center", "800");
+    drawText("Radial or phase term sampled on a movable CH2 slice, displayed in CH2, CP2, or 3+1", canvas.width / 2, 144, "#64748b", 14, "center", "550");
+    return;
+  }
   drawText(
     single ? singleParticleHeader(mat) : `${mat.name}: atoms to CP2 shell packet to CH2 closure requirements`,
     canvas.width / 2,
@@ -4918,6 +5099,7 @@ function drawCompareLabels() {
 function drawScene() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const cinematic = cameraMode === "cinematic";
+  updateMapControls();
 
   if (compareMode) {
     if (!cinematic) {
@@ -5156,7 +5338,14 @@ function resize() {
 viewButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     viewMode = btn.dataset.view;
+    if (viewMode === "sliceMap") {
+      compareMode = false;
+      activeWindow = "left";
+      windowMaterials.left = "electron";
+      updateWindowControls();
+    }
     viewButtons.forEach(b => b.classList.toggle("active", b === btn));
+    updateMapControls();
     drawScene();
   });
 });
@@ -5181,6 +5370,30 @@ quarkStyleButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     quarkRenderStyle = btn.dataset.quarkStyle;
     quarkStyleButtons.forEach(b => b.classList.toggle("active", b === btn));
+    drawScene();
+  });
+});
+
+mapDomainButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    mapDomain = btn.dataset.mapDomain;
+    updateMapControls();
+    drawScene();
+  });
+});
+
+mapFieldButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    mapField = btn.dataset.mapField;
+    updateMapControls();
+    drawScene();
+  });
+});
+
+mapAxisButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    mapAxis = btn.dataset.mapAxis;
+    updateMapControls();
     drawScene();
   });
 });
@@ -5237,7 +5450,7 @@ materialSelect.addEventListener("change", () => {
   drawScene();
 });
 
-for (const el of [cellsEl, hmaxEl, tempEl, zoomEl, contrastEl, lineWidthEl, opacityEl, windowDepthEl, electronShellsEl, sliceSelect]) {
+for (const el of [cellsEl, hmaxEl, tempEl, zoomEl, contrastEl, lineWidthEl, opacityEl, windowDepthEl, electronShellsEl, mapOffsetEl, sliceSelect]) {
   el.addEventListener("input", () => {
     sliceKey = sliceSelect.value;
     updateReadouts();
@@ -5265,10 +5478,14 @@ reset.addEventListener("click", () => {
   opacityEl.value = "1.00";
   windowDepthEl.value = "2.34";
   electronShellsEl.value = "8";
+  mapOffsetEl.value = "0.00";
   sliceSelect.value = "imz2";
   sliceKey = "imz2";
   viewMode = "space";
   fieldMode = "theta";
+  mapDomain = "ch2";
+  mapField = "radial";
+  mapAxis = "z";
   showScaffold = true;
   rawClosureRender = false;
   moleculeRenderStyle = "electron";
@@ -5278,11 +5495,14 @@ reset.addEventListener("click", () => {
   fieldButtons.forEach(b => b.classList.toggle("active", b.dataset.field === fieldMode));
   moleculeStyleButtons.forEach(b => b.classList.toggle("active", b.dataset.moleculeStyle === moleculeRenderStyle));
   quarkStyleButtons.forEach(b => b.classList.toggle("active", b.dataset.quarkStyle === quarkRenderStyle));
+  updateMapControls();
   scaffoldToggle.classList.toggle("active", showScaffold);
   closureRenderToggle.classList.toggle("active", rawClosureRender);
   updateWindowControls();
   yaw = -0.68;
   pitch = 0.48;
+  dragMode = "rotate";
+  viewOffset = {x: 0, y: 0};
   updateReadouts();
   drawScene();
 });
@@ -5294,6 +5514,7 @@ canvas.addEventListener("pointerdown", ev => {
     setActiveWindow(ev.clientX - rect.left < rect.width / 2 ? "left" : "right");
   }
   dragging = true;
+  dragMode = ev.shiftKey ? "pan" : "rotate";
   last = {x: ev.clientX, y: ev.clientY};
   canvas.setPointerCapture(ev.pointerId);
 });
@@ -5303,14 +5524,26 @@ canvas.addEventListener("pointermove", ev => {
   const dx = ev.clientX - last.x;
   const dy = ev.clientY - last.y;
   last = {x: ev.clientX, y: ev.clientY};
-  yaw += dx * 0.008;
-  pitch += dy * 0.008;
-  pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  if (dragMode === "pan" || ev.shiftKey) {
+    viewOffset.x += dx;
+    viewOffset.y += dy;
+  } else {
+    yaw += dx * 0.008;
+    pitch += dy * 0.008;
+    pitch = Math.max(-1.45, Math.min(1.45, pitch));
+  }
   drawScene();
 });
 
 canvas.addEventListener("pointerup", ev => {
   dragging = false;
+  dragMode = "rotate";
+  try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+});
+
+canvas.addEventListener("pointercancel", ev => {
+  dragging = false;
+  dragMode = "rotate";
   try { canvas.releasePointerCapture(ev.pointerId); } catch (e) {}
 });
 
@@ -5325,6 +5558,7 @@ window.addEventListener("resize", resize);
 updateReadouts();
 updateCameraButton();
 updateWindowControls();
+updateMapControls();
 resize();
 </script>
 </body>

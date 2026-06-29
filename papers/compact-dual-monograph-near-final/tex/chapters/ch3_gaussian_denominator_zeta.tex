@@ -1,0 +1,96 @@
+\chapter{The Gaussian Denominator Zeta}
+\chaptermark{The Gaussian Denominator Zeta}
+
+\begin{center}
+\large\emph{The arithmetic spine over the Gaussian integers}
+\end{center}
+
+\section{The Gaussian-rational denominator zeta}\label{c2:sec:arith}
+
+We read the arithmetic object off the multiplicative structure of the Gaussian integers. The unit ball
+from Section~\ref{c1:sub:CH} is its geometric home, as we note at the end of the section, but the construction itself is
+purely algebraic. Everything here is classical and unconditional.
+
+\subsection{The Gaussian integers and their denominators}\label{c2:sub:gauss}
+
+The \emph{Gaussian integers} are $\GI=\{a+bi:a,b\in\Z\}$, a ring, with \emph{norm}
+$\Norm(a+bi)=a^2+b^2$, which is multiplicative, and \emph{units} $\Units=\{1,-1,i,-i\}$, the four
+elements of norm one. A Gaussian integer is a \emph{Gaussian prime} if it is not a unit and not a
+product of two nonunits. The ring $\GI$ is Euclidean with the norm as size function, hence a unique
+factorization domain: every nonzero Gaussian integer factors into Gaussian primes, uniquely up to order
+and units \cite[Ch.~I]{Neukirch1999},\cite{HardyWright2008}. Because factorization is unique only up to
+units, it is natural to work with Gaussian integers up to unit multiples.
+
+\begin{definition}[Denominator monoid]\label{c2:def:mon}
+Let $\Mon=(\GI\setminus\{0\})/\Units$ be the set of nonzero Gaussian integers modulo units, a monoid
+under multiplication, with $\Prm\subseteq\Mon$ the classes of Gaussian primes. The norm descends to
+$\Mon$. The name reflects that a class $[q]$ is the denominator of a reduced Gaussian-rational quantity.
+\end{definition}
+
+\begin{remark}[The monoid is intrinsic, and is the ball's denominator data]\label{c2:rem:intrinsic}
+The classes in $\Mon$ are an intrinsic feature of $\GI$, its nonzero elements up to units, equivalently
+its nonzero ideals, and need no ambient space to define. They are also exactly the denominators seen by
+the geometry of Section~\ref{c1:sub:CH}: a point of the unit ball $B^2$ with coordinates in $\Q(i)$ has a reduced
+presentation $z=p/q$ with $p\in\GI^2$ and $q\in\GI\setminus\{0\}$ coprime, and the class $[q]\in\Mon$ is
+its denominator. The ball is thus where these classes live geometrically, while the monoid and the zeta
+function below are defined algebraically and used without reference to it.
+\end{remark}
+
+\subsection{The denominator zeta and its factorization}\label{c2:sub:zeta}
+
+\begin{definition}[Denominator zeta]\label{c2:def:zeta}
+For $\Re(s)>1$, set $\Zk(s)=\sum_{[q]\in\Mon}\Norm(q)^{-s}$.
+\end{definition}
+
+\begin{theorem}[Euler product, Dedekind zeta, and factorization]\label{c2:thm:euler}
+For $\Re(s)>1$,
+\[
+  \Zk(s)=\prod_{[\pi]\in\Prm}\bigl(1-\Norm(\pi)^{-s}\bigr)^{-1}=\zeta_{\Q(i)}(s)=\zeta(s)\,L(s,\chi_{-4}),
+\]
+where $\chi_{-4}(n)$ is $1$ for $n\equiv1\pmod4$, $-1$ for $n\equiv3\pmod4$, and $0$ for even $n$, and
+$L(s,\chi_{-4})=\sum_{n\ge1}\chi_{-4}(n)n^{-s}$. The function $\Zk$ continues meromorphically to $\C$ with a
+single simple pole at $s=1$.
+\end{theorem}
+
+\begin{proof}
+Unique factorization in $\GI$ and multiplicativity of the norm give the Euler product, convergent for
+$\Re(s)>1$, exactly as in Euler's formula for the Riemann zeta function; since $\GI$ is a principal ideal
+domain, classes modulo units are nonzero ideals and the norm is the ideal norm, so $\Zk=\zeta_{\Q(i)}$. The
+factorization into $\zeta\cdot L(\,\cdot\,,\chi_{-4})$ records the splitting of rational primes in $\GI$: at
+$p=2$ the local factor is $(1-2^{-s})^{-1}$, at $p\equiv1\pmod4$ it is $(1-p^{-s})^{-2}$, and at
+$p\equiv3\pmod4$ it is $(1-p^{-2s})^{-1}$, the contributions of the ramified, split, and inert Gaussian
+primes \cite[Ch.~I]{Neukirch1999}. The continuation is the standard theory of the Dedekind zeta function
+\cite[Ch.~VII]{Neukirch1999},\cite{Tate1967}.
+\end{proof}
+
+The factorization is the reason the Gaussian integers are an efficient setting: the zeros of $\Zk$ in the
+critical strip are the zeros of $\zeta$ together with those of $L(\,\cdot\,,\chi_{-4})$, so one critical-line
+statement carries both the Riemann hypothesis and its companion.
+
+\subsection{The functional equation and the critical line}\label{c2:sub:fe}
+
+\begin{definition}[Completed zeta]\label{c2:def:completed}
+Set $\Lam(s)=4^{s/2}(2\pi)^{-s}\Gamma(s)\,\Zk(s)$.
+\end{definition}
+
+\begin{theorem}[Functional equation]\label{c2:thm:fe}
+$\Lam$ is meromorphic on $\C$ and satisfies $\Lam(s)=\Lam(1-s)$. In the open strip $0<\Re(s)<1$, $\Zk$ and
+$\Lam$ have the same zeros.
+\end{theorem}
+
+\begin{proof}
+This is the Hecke functional equation for $\zeta_{\Q(i)}$ \cite[Ch.~VII]{Neukirch1999},\cite{Tate1967}; in the
+open strip the archimedean factors are holomorphic and nonzero, and completing removes the pole at $s=1$.
+\end{proof}
+
+\begin{remark}[Why $s(1-s)$ is the natural spectral parameter]\label{c2:rem:critical}
+The map $s\mapsto1-s$ is the reflection across $\Re(s)=\tfrac12$, and the functional equation makes the zeros
+of $\Lam$ symmetric under it. For a zero $s=\beta+i\gamma$,
+\[
+  s(1-s)=\beta(1-\beta)+\gamma^2+i\,\gamma(1-2\beta)
+\]
+is unchanged under $s\mapsto1-s$ and is real exactly when $\gamma(1-2\beta)=0$, that is when $\gamma=0$ or
+$\beta=\tfrac12$. For a nontrivial zero $\gamma\neq0$, so $s(1-s)$ is real precisely on the critical line. This
+makes $s(1-s)$, rather than $s$, the quantity to realize as an eigenvalue: reality of the eigenvalue is reality
+of the line.
+\end{remark}

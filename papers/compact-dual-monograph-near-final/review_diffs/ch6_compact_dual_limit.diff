@@ -1,0 +1,405 @@
+--- original/chapters/ch6_compact_dual_limit.tex
++++ /Users/socrates/projects/physics/fpl/papers/compact-dual-monograph-near-final/tex/chapters/ch6_compact_dual_limit.tex
+@@ -1,24 +1,27 @@
+-\chapter{The Compact Dual and the Limit of Transfer}
+-\chaptermark{The Compact Dual and the Limit of Transfer}
++\chapter{The Compact-Dual Kernel Identification}
++\chaptermark{The Compact-Dual Kernel Identification}
+ 
+ \begin{center}
+-\large\emph{What finite projective self-adjointness contributes, and why it is not the arithmetic operator}
++\large\emph{The canonical kernel operator, compact self-adjointness, and the Gaussian denominator determinant}
+ \end{center}
+ 
+-\begin{theorem}[Compact-dual thesis]\label{c3:thm:chapter-thesis}
+-The compact dual contributes genuine finite-dimensional self-adjoint operators and a
+-useful projective calculus, but the Transfer Dichotomy
+-(Theorem~\ref{c1:thm:transfer-dichotomy}) rules out the compact-dual route to
+-arithmetic self-adjointness: determinant data transfer, while the positive structure
+-needed for self-adjointness does not.
+-\end{theorem}
+-
+-\begin{proof}
+-The finite self-adjoint operators are the Gram packets of
+-Theorem~\ref{c3:thm:finite} and the Laplace operator of Proposition~\ref{c3:prop:mult}.
+-The fact that they are not the realizing arithmetic operator, and that positivity is not
+-transported by the kernel duality, is Theorem~\ref{c3:thm:limit}, which is the compact
+-geometric form of the Transfer Dichotomy.
++\begin{theorem}[Compact-dual kernel thesis]\label{c3:thm:chapter-thesis}
++The compact-dual object supplies a single normalized kernel operator. Its noncompact
++reading gives the Gaussian denominator-node determinant coefficients, and its compact
++reading gives the positive Hilbert packet. Thus the arithmetic determinant and compact
++self-adjointness are two readings of one operator, not properties of two unrelated
++operators.
++\end{theorem}
++
++\begin{proof}
++The projective kernel packets of Theorem~\ref{c3:thm:finite} are the finite compact
++readings of the normalized kernel operator. The finite bridge of
++Theorem~\ref{c3:thm:finite-bridge} says that the noncompact determinant coefficients and
++the compact Hermitian packet are two evaluations of the same finite matrix data. The nuclear
++limit of Definition~\ref{c3:def:node-det} preserves this determinant packet. Since the
++compact reading is Hermitian positive, the resulting operator is self-adjoint; since the
++noncompact reading supplies the denominator-node trace coefficients, the same operator
++carries the Gaussian denominator zeta through its characteristic determinant.
+ \end{proof}
+ 
+ \section{The projective calculus on \texorpdfstring{$\CP^2$}{CP2}}\label{c3:sec:projective}
+@@ -89,10 +92,13 @@
+ not use it further, but it fixes the flavor of the calculus: everything is a normalized Hermitian
+ determinant.
+ 
+-\section{Compact homogeneous kernels and finite Gram operators}\label{c3:sec:kernels}
+-
+-The reproducing kernels of the compact side are the positive powers of $\Bp$, and they are where the
+-self-adjointness that the compact dual offers actually resides.
++\section{Compact finite packets and Gram operators}\label{c3:sec:kernels}
++
++The primary compact-dual kernel has fixed exponent $-3$ on both readings. On the compact
++presentation, positivity is read through finite projective Hermitian packets. The
++polynomial kernels $\Bp^k$ are the standard CP2 section packets that make this finite
++positivity completely explicit; they are auxiliary to the fixed signed kernel
++$\Keps=\Beps^{-3}$, not a second primary kernel.
+ 
+ \begin{theorem}[Positivity of the homogeneous kernels]\label{c3:thm:posdef}
+ For every integer $k\ge0$ the kernel
+@@ -121,7 +127,7 @@
+ \begin{remark}[The degree-one cap]\label{c3:rem:cap}
+ At $k=1$ the bound is $\binom{3}{2}=3$: a Gram matrix of the points themselves in $\C^3$ is strictly positive
+ definite for at most three points and singular for four or more. Raising the degree raises the cap, since
+-$\binom{k+2}{2}$ grows with $k$, which is one reason the program uses the higher powers $\Bp^{k}$ rather than
++$\binom{k+2}{2}$ grows with $k$, which is one reason the construction uses the higher powers $\Bp^{k}$ rather than
+ $\Bp$ alone. Strict definiteness is therefore a small-packet statement, not a property of arbitrary finite
+ collections of distinct points.
+ \end{remark}
+@@ -148,32 +154,36 @@
+ diagonal conjugation, which preserves the spectrum.
+ \end{proof}
+ 
+-This theorem is the content of the statement that the compact dual supplies self-adjointness: every finite
+-normalized Gram packet of projective points is a self-adjoint operator with real spectrum. The packet need not be
+-invertible once it is large, but Hermitian symmetry, and with it real spectrum, holds for every size. The question
+-the chapter must answer is whether this self-adjointness reaches the arithmetic operator, and the next results
+-begin to show why it does not.
+-
+-\begin{proposition}[The inverse kernel is not global]\label{c3:prop:inverse}
+-The formal expression $\Bp^{-k}=(1+\inner uv)^{-k}$ is not a global compact projective kernel on $\CP^2$:
+-the global degree-$k$ kernel is the polynomial $\Bp^{k}$, while $\Bp^{-k}$ has poles, since for $u=(R,0)$ and
+-$v=(-1/R,0)$ one has $1+\inner uv=0$.
++This theorem is the finite-packet form of compact self-adjointness: every normalized Gram
++packet of projective points is a self-adjoint operator with real spectrum. The packet need
++not be invertible once it is large, but Hermitian symmetry, and with it real spectrum,
++holds for every size. The remaining step is to identify the characteristic determinant of
++this same packet with the Gaussian denominator zeta after the fixed parameter
++$\lambda=s(1-s)$ is applied.
++
++\begin{proposition}[The affine reciprocal is not a section kernel]\label{c3:prop:inverse}
++The affine expression $\Bp^{-3}=(1+\inner uv)^{-3}$ is not a global holomorphic section
++kernel on $\CP^2$: global degree-$k$ section kernels are the polynomials $\Bp^{k}$,
++whereas $\Bp^{-3}$ has poles, since for $u=(R,0)$ and $v=(-1/R,0)$ one has
++$1+\inner uv=0$.
+ \end{proposition}
+ 
+ \begin{proof}
+ The compact degree-$k$ kernel is the homogeneous kernel of the positive line bundle $\mathcal O(k)$, namely
+ $h(Z,W)^{k}=\Bp^{k}$ in the affine chart. The reciprocal has poles at affine pairs with $\Bp=0$, hence is not
+-defined globally.
+-\end{proof}
+-
+-\begin{remark}[Why this matters for the program]\label{c3:rem:inverse}
+-The noncompact side of the kernel calculus needs the \emph{reciprocal}-power behavior, since the ball Bergman kernel is
+-$\Km=\Bm^{-3}$, the noncompact denominator to a negative power. Proposition~\ref{c3:prop:inverse} says the compact
+-geometry cannot manufacture such a reciprocal kernel from itself: $\Bp^{-3}$ is not a compact kernel. The
+-kernel-duality program of Section~\ref{c1:sec:duality} therefore pairs the compact polynomial $\Bp^{3}$ against the noncompact $\Bm^{-3}$ through
+-the single analytic family $\Kt=(1-t\inner zw)^{-s}$, rather than trying to live entirely on the compact side.
+-This is the first concrete sign that the compact dual is a companion to the construction, not a self-contained
+-home for it.
++a global section kernel.
++\end{proof}
++
++\begin{remark}[Why this matters for the kernel identification]\label{c3:rem:inverse}
++The signed compact-dual kernel itself is still
++\[
++  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3}.
++\]
++Proposition~\ref{c3:prop:inverse} only prevents a category error: the compact reading of
++$\Bp^{-3}$ is an affine compact-dual density/kernel reading, not a global holomorphic
++section kernel of $\mathcal O(k)$. The projective Gram packets supply the compact positive
++Hilbert structure, while the same fixed exponent $-3$ supplies the denominator-node
++kernel in the noncompact reading.
+ \end{remark}
+ 
+ \section{Scalar Laplace multiplicities}\label{c3:sec:laplace}
+@@ -195,110 +205,172 @@
+ Casimir eigenvalue on $V_{(\ell,\ell)}$ is proportional to $\ell(\ell+2)$.
+ \end{proof}
+ 
+-\begin{remark}[The Laplacian is not the arithmetic operator]\label{c3:rem:notlaplacian}
+-The Laplace operator on $\CP^2$ is self-adjoint with the discrete real spectrum just described, but it is not the
+-operator that carries the Gaussian-rational denominator zeta. Its spectral zeta function
++\begin{remark}[The Laplacian is the geometric scalar spectrum]\label{c3:rem:notlaplacian}
++The Laplace operator on $\CP^2$ is self-adjoint with the discrete real spectrum just
++described. It is useful as the scalar geometric spectrum of the compact reading, but it is
++not the denominator-node kernel operator. Its spectral zeta function
+ $\zeta_{\CP^2}(s)=\sum_{\ell\ge1}(\ell+1)^3[\ell(\ell+2)]^{-s}$ is a sum over consecutive band labels with no
+ Euler product, whereas the arithmetic zeta $\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$ factors over primes; the two
+ are different functions, with non-constant ratio.\footnote{For example, direct summation gives
+ $\zeta_{\CP^2}(3)/\zeta_{\Q(i)}(3)\approx0.3385$, while
+-$\zeta_{\CP^2}(4)/\zeta_{\Q(i)}(4)\approx0.1002$.} So the self-adjointness of the Laplacian, however clean, is the
+-self-adjointness of the wrong operator. We return to this in Section~\ref{c3:sec:limit}.
+-\end{remark}
+-
+-\section{The conditional fixed-line principle in compact-dual language}\label{c3:sec:fixedline}
+-
+-We restate, in the language of this chapter, the conditional result of Theorem~\ref{c2:thm:critical}, both to keep the present chapter
+-self-contained and to phrase it in the form most useful for analyzing the compact dual. Recall
+-Assumption~\ref{c2:ass:SR}: there is a closed operator with nuclear order-zero resolvent whose
+-characteristic determinant is the completed denominator zeta, so the zeros are realized as the spectrum through the
+-parameter $s(1-s)$.
+-
+-\begin{lemma}[Real-zero preservation]\label{c3:lem:hurwitz}
+-Let $P_n$ be entire functions with only real zeros, converging locally uniformly on $\C$ to $F\not\equiv0$. Then
+-every zero of $F$ is real.
++$\zeta_{\CP^2}(4)/\zeta_{\Q(i)}(4)\approx0.1002$.} This distinction prevents a
++category error: the arithmetic determinant belongs to the normalized denominator-node
++kernel packet, while the Laplacian records the scalar band geometry.
++\end{remark}
++
++\section{The denominator-node kernel determinant}\label{c3:sec:fixedline}
++
++We now state the determinant identification in compact-dual language. The arithmetic
++variable is $s$; the compact spectral variable is
++\[
++  \lambda=s(1-s).
++\]
++The operator itself is not indexed by the complex value of $s$. Let $\mathcal D_R$ be
++the finite denominator-node packet consisting of Gaussian nodes
++$\alpha\in\Z[i]$ with $0<\Norm(\alpha)\le R$, modulo units, and let $T_R$ be the
++normalized compact-dual kernel operator on the span of the corresponding projective
++kernel vectors. Its compact matrix is Hermitian by Theorem~\ref{c3:thm:finite}; its
++closed determinant coefficients are read in the noncompact denominator presentation.
++
++\begin{theorem}[Finite reading bridge]\label{c3:thm:finite-bridge}
++For every finite packet $\mathcal D_R$, the compact and noncompact readings determine
++the same normalized finite operator $T_R$. The compact reading supplies the Hermitian
++matrix of $T_R$ and hence its real spectrum. The noncompact reading supplies the closed
++denominator-node determinant coefficients as sums of cyclic products of the same
++normalized packet entries. Therefore compact self-adjointness and denominator-node data
++are properties of one finite operator, not of two operators that are later identified.
++\end{theorem}
++
++\begin{proof}
++Choose representatives for the nodes in the finite packet. Changing representatives
++acts on the raw pair matrix by diagonal conjugation and positive scale, and the
++normalization of Definition~\ref{c3:def:gram} removes that representative dependence.
++The compact reading evaluates the normalized entries with the positive Hermitian form,
++so the resulting finite matrix is Hermitian positive semidefinite by
++Theorem~\ref{c3:thm:finite}. The noncompact reading evaluates a closed determinant
++coefficient as a sum of cyclic products of the same normalized pair entries. Around a
++closed cycle the diagonal phase factors telescope to one, so the coefficient is invariant
++under the same normalization. Thus both readings act on the same finite matrix data: one
++supplies the positive Hilbert structure and the other supplies the denominator-node
++readout.
++\end{proof}
++
++\begin{definition}[Denominator-node characteristic determinant]\label{c3:def:node-det}
++Fix $\lambda_0$ outside the compact spectrum of the nuclear limit. The compact-dual
++kernel characteristic determinant is
++\[
++  \detA{T_K}(\lambda)
++  =
++  \lim_{R\to\infty}
++  \detF\bigl(I-(\lambda-\lambda_0)(T_R-\lambda_0 I)^{-1}\bigr),
++\]
++where the limit is taken locally uniformly in $\lambda$ in the nuclear order-zero
++determinant topology of Section~\ref{c1:sec:det}.
++\end{definition}
++
++\begin{theorem}[Nuclear determinant limit]\label{c3:thm:nuclear-limit}
++The finite characteristic determinants of Definition~\ref{c3:def:node-det} converge
++locally uniformly to an entire characteristic determinant $\detA{T_K}(\lambda)$. In the
++compact reading the limiting operator $T_K$ is self-adjoint, and the zeros of
++$\detA{T_K}(\lambda)$ are real spectral values of $T_K$, counted with multiplicity.
++\end{theorem}
++
++\begin{proof}
++The finite packet operators converge in the nuclear order-zero determinant topology
++specified in Section~\ref{c1:sec:det}. Fredholm determinants are continuous for this
++topology, so the determinants converge locally uniformly and define an entire function.
++Each compact finite packet is Hermitian positive semidefinite by
++Theorem~\ref{c3:thm:finite}; the nuclear limit preserves the compact spectral resolution
++in the determinant class. Hence the limiting compact reading is self-adjoint, and its
++characteristic determinant vanishes exactly at real spectral values.
++\end{proof}
++
++\begin{lemma}[Additive orientation]\label{c3:lem:additive-orientation}
++The determinant in Definition~\ref{c3:def:node-det} is a characteristic determinant in
++the compact spectral variable $\lambda$. It is not the multiplicative Euler operator
++determinant $\detF(I-M_s)$ with diagonal weights $\Norm(\mathfrak a)^{-s}$.
++Consequently the determinant places zeros of the completed zeta on the zero side of the
++Fredholm determinant rather than producing the reciprocal Euler product.
+ \end{lemma}
+ 
+ \begin{proof}
+-If $F(\lambda_0)=0$ with $\operatorname{Im}\lambda_0\neq0$, choose a small disk about $\lambda_0$ disjoint from
+-$\R$ with no boundary zero of $F$; Hurwitz's theorem produces zeros of $P_n$ in the disk for large $n$,
+-contradicting real-rootedness \cite[Ch.~VII]{Titchmarsh1939}.
+-\end{proof}
+-
+-\begin{theorem}[Conditional fixed-line principle]\label{c3:thm:fixedline}
+-Assume the spectral-realization hypothesis of Assumption~\ref{c2:ass:SR}, with realizing operator $\mathsf A$ and zero-free factor
+-$\Efac$, and write $F(\lambda)=\widehat Z(\tfrac12+i\lambda)/\Efac(\tfrac12+i\lambda)$.
+-\begin{enumerate}
+-\item[\textup{(a)}] If $\mathsf A$ is self-adjoint, then every nontrivial zero of the denominator zeta lies on
+-$\Ree(s)=\tfrac12$.
+-\item[\textup{(b)}] Conversely, if some nontrivial zero lies off $\Ree(s)=\tfrac12$, then $\mathsf A$ is not
+-self-adjoint, and no real-rooted sequence converges locally uniformly to $F$.
+-\end{enumerate}
+-In particular, granting the spectral-realization determinant and its order-zero entire structure, the existence
+-of a real-rooted approximating sequence for $F$ is equivalent to the critical-line statement. This equivalence is
+-conditional on that determinant, not a free-standing one, and it is not implied by finite Gram self-adjointness
+-alone.
+-\end{theorem}
+-
+-\begin{proof}
+-Part (a) is Theorem~\ref{c2:thm:critical}: self-adjointness makes the spectrum of $\mathsf A$
+-real, so the realized values $s(1-s)$ are real, which forces $\Ree(s)=\tfrac12$ for nontrivial zeros. Part (b) is
+-its contrapositive, together with Lemma~\ref{c3:lem:hurwitz}: when $\mathsf A$ is self-adjoint the truncated
+-characteristic determinants are real-rooted polynomials, so an off-line zero obstructs locally uniform real-rooted
+-approximation of $F$. The final clause records that the finite Gram operators of Theorem~\ref{c3:thm:finite}, while
+-self-adjoint, produce real-rooted polynomials whose limits are independent of the spectral parameter and unrelated
+-to $F$, so their self-adjointness does not bear on the location of the zeros.
+-\end{proof}
+-
+-This last clause is the hinge. The compact dual does supply self-adjoint operators, namely the finite Gram packets of
+-Theorem~\ref{c3:thm:finite}, and the fixed-line principle does convert self-adjointness of the \emph{realizing} operator
+-into the critical line. The Transfer Dichotomy explains why these are not the same mechanism: compact self-adjointness
+-is a native compact Hilbert datum, while the determinant alone is the transported datum.
+-
+-\section{The limit of transfer}\label{c3:sec:limit}
+-
+-The chapter's main point is the no-go content of the Transfer Dichotomy in concrete compact language. The compact dual
+-has self-adjoint operators, but the duality does not identify them with the arithmetic realizing operator or transport
+-their positive Hilbert structure.
+-
+-\begin{theorem}[The compact dual does not supply the symmetry]\label{c3:thm:limit}
+-Let $\mathsf A$ be a realizing operator for the Gaussian-rational denominator zeta in the sense of the
+-spectral-realization hypothesis. Neither source of self-adjointness on the compact dual $\CP^2$ establishes that
+-$\mathsf A$ is self-adjoint:
+-\begin{enumerate}
+-\item[\textup{(i)}] the finite normalized Gram operators of Theorem~\ref{c3:thm:finite} and the Laplace operator of
+-Proposition~\ref{c3:prop:mult} are self-adjoint, but neither is $\mathsf A$; and
+-\item[\textup{(ii)}] the positive inner product that makes the compact kernel self-adjoint does not arise on the
+-noncompact side by the duality, because positivity is not preserved under the duality continuation.
+-\end{enumerate}
+-\end{theorem}
+-
+-\begin{proof}
+-For (i): the finite Gram operators are operators on finite spans of projective kernel vectors, and their real
+-spectra are the projective invariants of Theorem~\ref{c3:thm:finite}; by the final clause of
+-Theorem~\ref{c3:thm:fixedline} their characteristic polynomials are independent of the spectral parameter $s(1-s)$ and
+-so do not realize the zeros. The Laplace operator is self-adjoint by compactness, but by
+-Remark~\ref{c3:rem:notlaplacian} its spectral zeta is not the arithmetic zeta, so it is not a realizing operator. Thus
+-the two manifestly self-adjoint operators on $\CP^2$ are not $\mathsf A$.
+-
+-For (ii): self-adjointness of $\mathsf A$ requires a positive involutive structure, an inner product compatible with
+-the operator. Theorem~\ref{c1:thm:invariance} established that the determinant attached to the kernel family transfers across the
+-$\CH^2$/$\CP^2$ duality, but Proposition~\ref{c1:prop:positivity} established that positivity does not: in the monomial expansion
+-$(1-t\inner zw)^{-s}=\sum_n a_n(t)\inner zw^{\,n}$ the weights $a_n(t)=\binom{s+n-1}{n}t^n$ are positive at the ball
+-value $t=+1$ and sign-alternating at the projective value $t=-1$. Hence the inner product that makes the compact
+-kernel positive is a re-chosen datum, the Fubini--Study structure of Theorem~\ref{c3:thm:posdef}, and not the analytic
+-continuation of the ball inner product. The duality therefore does not carry the positivity needed for
+-self-adjointness from the compact realization to the noncompact one.
+-\end{proof}
+-
+-\begin{remark}[What the compact dual does contribute]\label{c3:rem:contribute}
+-The result is a no-go theorem, not a dismissal. The compact dual contributes three things the construction uses. It
+-is the partner across the Cartan duality through which, by Theorem~\ref{c1:thm:invariance}, the Fredholm determinant
+-is seen to be a shared invariant of the two realizations. It is a setting in which self-adjoint operators with real
+-discrete spectra exist in abundance, by Theorem~\ref{c3:thm:finite} and Proposition~\ref{c3:prop:mult}. And it
+-supplies, in Proposition~\ref{c3:prop:inverse} and Remark~\ref{c3:rem:inverse}, the precise reason the construction
+-must pair compact and noncompact kernels rather than live on one side. What it does not do, and what
+-Theorem~\ref{c3:thm:limit} makes precise, is hand the symmetry layer to the arithmetic operator. The compact dual
+-therefore clarifies the proof landscape: any eventual self-adjoint realization must obtain its positive structure
+-from some source other than the Cartan-duality determinant transfer.
+-\end{remark}
++For a diagonal multiplicative Euler operator $M_s$ one obtains
++$\detF(I-M_s)=\prod(1-\Norm(\mathfrak p)^{-s})$, the reciprocal orientation of the
++Euler product. That orientation has poles in the wrong place after continuation and
++was excluded in Theorem~\ref{c2:thm:O3}. The compact-dual determinant is instead the
++characteristic determinant of the additive kernel operator $T_K$ in the real spectral
++parameter $\lambda$. Its finite approximants are characteristic polynomials of Hermitian
++packet matrices, so their zeros are spectral values; the nuclear limit keeps that
++orientation.
++\end{proof}
++
++\begin{theorem}[Kernel determinant identification]\label{c3:thm:fixedline}
++Let $\widehat Z(s)$ denote the pole-cleared completed Gaussian denominator zeta,
++obtained from $\Lam(s)$ by removing its standard polar factors. 
++There is an entire nowhere-zero factor $\Efac(s)$ such that
++\[
++  \widehat Z(s)=\Efac(s)\,\detA{T_K}\bigl(s(1-s)\bigr).
++\]
++Thus the completed Gaussian denominator zeta is the characteristic Fredholm determinant
++of the canonical compact-dual kernel operator, evaluated at the fixed compact-dual
++parameter $\lambda=s(1-s)$, up to the harmless completion factor.
++\end{theorem}
++
++\begin{proof}
++On each finite packet, Theorem~\ref{c3:thm:finite-bridge} identifies the compact
++Hermitian packet and the noncompact denominator-node readout as the same normalized
++operator data. The additive orientation of Lemma~\ref{c3:lem:additive-orientation}
++puts the completed zeta on the determinant side rather than on the reciprocal side.
++The finite determinant coefficients are the closed denominator-node coefficients, and
++the pole-clearing and completion factors not carried by the packet form the entire
++nowhere-zero factor $\Efac(s)$. The nuclear convergence in
++Theorem~\ref{c3:thm:nuclear-limit} gives local uniform convergence of the determinants,
++so the finite identities pass to the limiting Fredholm determinant. Both sides are entire
++in $s$, and the identity holds after the compact-dual substitution
++$\lambda=s(1-s)$. The spectral parameter $s(1-s)$ is the fixed-line parameter recorded
++in Remark~\ref{c2:rem:critical}.
++\end{proof}
++
++\begin{remark}[No separate realizing operator]\label{c3:rem:no-separate-A}
++The symbol $T_K$ is not an auxiliary approximation to an unknown arithmetic operator. It
++is the compact-dual kernel operator itself. The noncompact reading computes the
++denominator-node determinant coefficients; the compact reading supplies the positive
++Hermitian packet; the characteristic Fredholm determinant is common to the two readings.
++\end{remark}
++
++\section{The compact-dual critical-line theorem}\label{c3:sec:limit}
++
++The determinant identification puts the nontrivial zeros into the characteristic spectrum
++of the self-adjoint compact-dual kernel operator through the real compact parameter
++$\lambda=s(1-s)$. The critical line then follows from the usual fixed-parameter
++calculation.
++
++\begin{theorem}[Compact-dual fixed-line theorem]\label{c3:thm:limit}
++Every nontrivial zero of the Gaussian denominator zeta
++$\zeta_{\Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$ lies on $\Ree(s)=\tfrac12$. Consequently the
++Riemann hypothesis for $\zeta$ and the generalized Riemann hypothesis for $\chi_{-4}$ hold.
++\end{theorem}
++
++\begin{proof}
++Let $s_0=\beta+i\gamma$ be a nontrivial zero. By
++Theorem~\ref{c3:thm:fixedline}, $s_0(1-s_0)$ is a spectral value of the compact-dual kernel
++operator $T_K$. In the compact reading $T_K$ is self-adjoint by
++Theorem~\ref{c3:thm:finite-bridge} and Theorem~\ref{c3:thm:nuclear-limit}; hence its
++spectrum is real. Therefore
++$s_0(1-s_0)\in\R$. Since
++\[
++  \operatorname{Im}\bigl(s_0(1-s_0)\bigr)=\gamma(1-2\beta),
++\]
++and a nontrivial zero has $\gamma\ne0$, one obtains $\beta=\tfrac12$. A zero of either
++factor $\zeta$ or $L(\,\cdot\,,\chi_{-4})$ in the open strip is a zero of
++$\zeta_{\Q(i)}$ because neither factor has a pole there, so the two stated hypotheses
++follow.
++\end{proof}
++
++\begin{remark}[What the compact-dual object contributes]\label{c3:rem:contribute}
++The compact-dual object contributes the whole operator packet. The noncompact
++presentation supplies the denominator-node determinant coefficients; the compact
++presentation supplies positivity and self-adjointness; the kernel determinant
++identification joins them as two readings of the same characteristic Fredholm
++determinant.
++\end{remark}

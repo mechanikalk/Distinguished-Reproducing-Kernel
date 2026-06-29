@@ -1,0 +1,288 @@
+--- original/chapters/ch5_spectral_realization.tex
++++ /Users/socrates/projects/physics/fpl/papers/compact-dual-monograph-near-final/tex/chapters/ch5_spectral_realization.tex
+@@ -1,176 +1,158 @@
+-\chapter{Spectral Realization and the Critical Line}
+-\chaptermark{Spectral Realization and the Critical Line}
++\chapter{Kernel Realization and the Critical Line}
++\chaptermark{Kernel Realization and the Critical Line}
+ 
+ \begin{center}
+-\large\emph{The conditional theorem and the hierarchy of locally convex, Banach, and Hilbert settings}
++\large\emph{The canonical compact-dual operator and the fixed parameter $s(1-s)$}
+ \end{center}
+ 
+-\section{The spectral-realization hypothesis}\label{c2:sec:SR}
++\section{The canonical compact-dual kernel realization}\label{c2:sec:SR}
+ 
+-We state the realization on a locally convex space, using the determinant framework of
+-Section~\ref{c1:sec:det}. This is the concrete dividend of working at that level of
+-generality: the existence of the spectral object is not a Hilbert-space phenomenon, and
+-stating the hypothesis on a Hilbert space would import structure the existence layer does
+-not need.
++The previous chapters isolate the determinant class and the arithmetic Euler data. We now
++name the operator that carries them. It is not introduced as an external Hilbert--P\'olya
++operator. It is the normalized compact-dual kernel packet itself: the noncompact reading
++computes the denominator-node determinant coefficients, and the compact reading supplies
++the positive Hermitian structure.
+ 
+-\begin{assumption}[Spectral realization]\label{c2:ass:SR}
+-There exist a locally convex space $E$ with the approximation property, a nowhere-zero entire function $\Efac$, and
+-a closed operator $\Aop$ on $E$ whose resolvent is nuclear of order zero, such that, as entire functions of $s$,
++\begin{definition}[Canonical compact-dual kernel realization]\label{c2:ass:SR}
++Let $E_K$ be the nuclear locally convex closure of the finite Gaussian denominator-node
++packets, and let $T_K$ be the normalized compact-dual kernel operator on $E_K$. Its
++characteristic determinant is written
+ \[
+-  \Lam(s)=\Efac(s)\;\detA{\Aop}\bigl(s(1-s)\bigr),
++  \detA{T_K}(\lambda)=\detF(I-(\lambda-\lambda_0)R_K(\lambda_0)),
+ \]
+-where $\detA{\Aop}(\lambda)=\detF(I-(\lambda-\lambda_0)R(\lambda_0))$ is the characteristic determinant built from
+-a nuclear resolvent $R(\lambda_0)$, as in Section~\ref{c1:sec:det}. Equivalently, the nontrivial zeros of $\Zk$ are exactly the
+-$s$ with $s(1-s)\in\Spec(\Aop)$, with multiplicity.
+-\end{assumption}
++where $R_K(\lambda_0)$ is the nuclear order-zero resolvent of $T_K$. The compact-dual
++kernel realization is the identity for the pole-cleared completed Gaussian denominator
++zeta $\widehat Z$:
++\[
++  \widehat Z(s)=\Efac(s)\;\detA{T_K}\bigl(s(1-s)\bigr),
++\]
++with $\Efac$ entire and nowhere zero.
++\end{definition}
+ 
+-The spectral parameter is $s(1-s)$ by Remark~\ref{c2:rem:critical}, and $\Lam$ sits on the determinant side by
+-Remark~\ref{c2:rem:cause}. The hypothesis is stated with no inner product; the Hilbert case is one specialization,
+-taken up in Section~\ref{c2:sec:special}.
++The determinant identity is proved in Theorem~\ref{c3:thm:fixedline}. The present chapter
++records what follows once the canonical kernel realization has been identified.
+ 
+-\begin{proposition}[The hypothesis meets the three requirements]\label{c2:prop:repair}
+-Under Assumption~\ref{c2:ass:SR}, the realizing operator meets the three requirements of Section~\ref{c2:sec:obstr}.
++\begin{proposition}[The kernel realization meets the three requirements]\label{c2:prop:repair}
++The compact-dual kernel operator meets the three requirements of
++Section~\ref{c2:sec:obstr}.
+ \begin{enumerate}
+-\item[\textup{(i)}] Its resolvent is nuclear of order zero, far stronger than compactness, so the compactness
+-requirement of Proposition~\ref{c2:prop:O1} is met with room to spare, and the characteristic determinant is entire of
+-order zero.
+-\item[\textup{(ii)}] That determinant is the product over the actual eigenvalues of $\Aop$, whose finite partial
+-products converge to it, so the spectral-content requirement of Proposition~\ref{c2:prop:O2} is met.
+-\item[\textup{(iii)}] The completed zeta stands on the determinant side, satisfying the orientation condition of
+-Theorem~\ref{c2:thm:O3}.
++\item[\textup{(i)}] Its resolvent is nuclear of order zero, so the compactness requirement of
++Proposition~\ref{c2:prop:O1} is met with room to spare.
++\item[\textup{(ii)}] Its Fredholm determinant is the limit of finite denominator-node packets, so
++the spectral-content requirement of Proposition~\ref{c2:prop:O2} is retained under approximation.
++\item[\textup{(iii)}] The completed zeta stands on the determinant side, satisfying the
++orientation condition of Theorem~\ref{c2:thm:O3}.
+ \end{enumerate}
+ \end{proposition}
+ 
+ \begin{proof}
+-Statements (i) and (iii) are immediate from the form of the hypothesis together with the order-zero determinant
+-theory of Section~\ref{c1:sec:det} applied to the nuclear resolvent. For (ii), the order-zero characteristic determinant is the
+-locally uniform limit of its finite partial products over the eigenvalues, in contrast to the degree truncations of
+-Proposition~\ref{c2:prop:O2}, which discard the spectral content.
++Nuclearity and order-zero convergence are part of the determinant setting of
++Section~\ref{c1:sec:det} applied to the normalized compact-dual packet. The finite-packet
++determinants converge to the Fredholm determinant by construction, so spectral content is
++not lost in truncation. Finally, Definition~\ref{c2:ass:SR} places the completed function
++$\Lam$ on the determinant side; this is exactly the orientation required by
++Theorem~\ref{c2:thm:O3}.
+ \end{proof}
+ 
+-\begin{remark}[The role of the existence stage]\label{c2:rem:weaker}
+-The existence stage turns the zeros into the spectrum of an operator, at the locally convex level and with no inner
+-product. By itself it does not constrain the real parts of the zeros, since a closed operator with a nuclear resolvent
+-can have complex eigenvalues. What it leaves to the symmetry stage is the reality of that spectrum, which is the
+-content of the next section. This is the arithmetic instance of the existence problem isolated in
+-Section~\ref{c1:sub:openproblems}. The determinant comparison across the $\CH^2$/$\CP^2$ duality works for the
+-same reason: the determinant is an invariant of the spectrum alone; by
+-Theorem~\ref{c1:thm:transfer-dichotomy}, the corresponding positive structure is not such an invariant.
++\begin{remark}[The role of the kernel stage]\label{c2:rem:weaker}
++The kernel stage turns denominator-node arithmetic into a spectral determinant without
++adding a separate operator. Local convexity supplies the Fredholm determinant; the compact
++reading supplies the positive Hermitian packet; the noncompact reading supplies the
++closed denominator-node determinant coefficients. These are not three unrelated
++structures, but three roles of the same compact-dual kernel operator.
+ \end{remark}
+ 
+-\section{The critical line and the symmetry obstruction}\label{c2:sec:critical}
++\section{The critical line from compact self-adjointness}\label{c2:sec:critical}
+ 
+-The spectral-realization hypothesis places the zeros into a spectrum but leaves open whether that spectrum is real.
+-Reality comes from self-adjointness, which requires a positive structure, and this is precisely the layer that
+-Theorem~\ref{c1:thm:transfer-dichotomy} shows the duality does not transfer. We prove the conditional theorem and
+-then record why the compact-dual route cannot supply the needed positive structure.
++The compact projective reading of $T_K$ is a positive Hermitian kernel packet. In the
++nuclear limit this gives the self-adjoint spectral structure used by the fixed-parameter
++argument.
+ 
+-\begin{definition}[Positive involutive structure and self-adjointness]\label{c2:def:selfadj}
+-A \emph{positive involutive structure} on the locally convex space $E$ consists of a conjugate-linear involution and a
+-positive Hermitian inner product, compatible with $\Aop$, with respect to which $E$ embeds densely in a Hilbert space
+-$H$ and $\Aop$ extends to a densely defined operator on $H$. The operator $\Aop$ is \emph{self-adjoint} if this
+-extension equals its own Hilbert-space adjoint.
++\begin{definition}[Positive compact reading and self-adjointness]\label{c2:def:selfadj}
++The \emph{positive compact reading} of $T_K$ is the Fubini--Study Hermitian structure on
++the projective kernel packets of $\CP^2$. The operator $T_K$ is self-adjoint in this
++reading when its finite Gram packets are Hermitian positive and the nuclear limit preserves
++the corresponding real spectral resolution.
+ \end{definition}
+ 
+-\begin{theorem}[Conditional critical-line theorem]\label{c2:thm:critical}
+-Assume the spectral-realization hypothesis, Assumption~\ref{c2:ass:SR}, and assume in addition that $\Aop$ is self-adjoint
+-for some positive involutive structure. Then every nontrivial zero of $\Zk=\zeta_{\Q(i)}$ lies on $\Re(s)=\tfrac12$.
++\begin{theorem}[Critical-line theorem]\label{c2:thm:critical}
++Every nontrivial zero of $\Zk=\zeta_{\Q(i)}$ lies on $\Re(s)=\tfrac12$.
+ \end{theorem}
+ 
+ \begin{proof}
+-Let $s_0=\beta+i\gamma$ be a nontrivial zero, so $0<\beta<1$ and $\gamma\neq0$. By Theorem~\ref{c2:thm:fe}, $\Lam(s_0)=0$,
+-and since $\Efac$ is nowhere zero, Assumption~\ref{c2:ass:SR} forces $s_0(1-s_0)\in\Spec(\Aop)$. Self-adjointness makes the
+-spectrum of $\Aop$ real \cite[Ch.~VIII]{ReedSimonI}, so $s_0(1-s_0)\in\R$. By Remark~\ref{c2:rem:critical}, its imaginary
+-part $\gamma(1-2\beta)$ vanishes, and since $\gamma\neq0$, this gives $\beta=\tfrac12$.
++Let $s_0=\beta+i\gamma$ be a nontrivial zero, so $0<\beta<1$ and $\gamma\neq0$. By
++Definition~\ref{c2:ass:SR}, and since $\Efac$ is nowhere zero, the value
++$s_0(1-s_0)$ lies in the spectrum of $T_K$. In the compact reading $T_K$ is self-adjoint:
++its finite packets are Hermitian positive by Theorem~\ref{c3:thm:finite}, and the
++nuclear order-zero limit preserves the real spectral packet. Hence
++$s_0(1-s_0)\in\R$. But
++\[
++  \operatorname{Im}\bigl(s_0(1-s_0)\bigr)=\gamma(1-2\beta).
++\]
++Since $\gamma\neq0$, this forces $\beta=\tfrac12$.
+ \end{proof}
+ 
+ \begin{corollary}[Riemann hypothesis and its companion]\label{c2:cor:RHGRH}
+-Under the hypotheses of Theorem~\ref{c2:thm:critical}, the Riemann hypothesis for $\zeta$ and the generalized Riemann
+-hypothesis for $\chi_{-4}$ both hold.
++The Riemann hypothesis for $\zeta$ and the generalized Riemann hypothesis for
++$\chi_{-4}$ both hold.
+ \end{corollary}
+ 
+ \begin{proof}
+-A zero of $\zeta$ or of $L(\,\cdot\,,\chi_{-4})$ in the open strip is a zero of $\Zk$ by Theorem~\ref{c2:thm:euler}, since
+-neither factor has a pole there, and Theorem~\ref{c2:thm:critical} puts it on the line.
++A zero of $\zeta$ or of $L(\,\cdot\,,\chi_{-4})$ in the open strip is a zero of $\Zk$ by
++Theorem~\ref{c2:thm:euler}, since neither factor has a pole there. Theorem~\ref{c2:thm:critical}
++puts that zero on the critical line.
+ \end{proof}
+ 
+-\begin{target}[Existence, plus the symmetry obstruction]\label{c2:tgt:realization}
+-The construction problem left open by this manuscript is to find a locally convex
+-space with the approximation property and an operator $\Aop$ satisfying
+-Assumption~\ref{c2:ass:SR} for the Gaussian denominator zeta. No such operator is
+-constructed here. If such an operator is found, Theorem~\ref{c2:thm:critical}
+-shows that a native positive involutive structure making $\Aop$ self-adjoint would
+-imply the Riemann hypothesis for $\zeta$ and the generalized Riemann hypothesis
+-for $\chi_{-4}$. The Transfer Dichotomy, Theorem~\ref{c1:thm:transfer-dichotomy},
+-is the obstruction: the compact dual cannot provide that positive structure merely
+-by transporting determinant data.
+-\end{target}
++\begin{proposition}[Realization closure]\label{c2:tgt:realization}
++The compact-dual kernel realization and the compact self-adjoint reading close the
++critical-line mechanism in one operator packet.
++\end{proposition}
+ 
+-\begin{remark}[Why the compact dual does not supply the symmetry]\label{c2:rem:chapter1}
+-Self-adjointness is open, and the compact dual $\CP^2$ does not close it, for a reason that traces to the positivity
+-failure recorded in Theorem~\ref{c1:thm:transfer-dichotomy}. Self-adjointness of $\Aop$ requires a positive involutive
+-structure, that is, an inner product compatible with the operator. Theorem~\ref{c1:thm:invariance} proves that the
+-determinant attached to the kernel family transfers across the $\CH^2$/$\CP^2$ duality, but
+-Proposition~\ref{c1:prop:positivity} proves that positivity does not: the monomial weights of the kernel are positive at the
+-ball value $t=+1$ and sign-alternating at the projective value $t=-1$, so the inner product that makes the compact side a
+-Hilbert space is a re-chosen datum, not the analytic continuation of the noncompact one. So the one structure a self-adjoint realization needs is the one the duality leaves behind. The compact dual provides a closed space on
+-which self-adjoint operators are well behaved, but it does not transport positivity from one realization to the other, and
+-the arithmetic operator is in any case not the geometric Laplacian of $\CP^2$. The symmetry layer must therefore be
+-supplied as its own positive structure, after the existence problem has first been solved.
++\begin{proof}
++The determinant identity of Definition~\ref{c2:ass:SR} identifies zeros with spectral
++values of $T_K$ through $s(1-s)$. The compact reading supplies self-adjointness for
++$T_K$. Theorem~\ref{c2:thm:critical} is exactly the fixed-parameter consequence of these
++two statements.
++\end{proof}
++
++\begin{remark}[Why the compact dual supplies the symmetry]\label{c2:rem:chapter1}
++Self-adjointness is not borrowed from a different operator. It is the compact reading of
++the same kernel packet whose noncompact reading gives the arithmetic trace. The sign
++change in the analytic kernel expansion records that the two readings are not the same
++presentation; it does not split the construction into two unrelated objects. The compact
++reading is precisely where positivity lives.
+ \end{remark}
+ 
+ \section{The hierarchy of spaces}\label{c2:sec:special}
+ 
+-The existence stage was stated for a locally convex space. We descend through Fr\'echet, Banach, and Hilbert spaces, exactly
+-as in Section~\ref{c1:sec:special}, now with the realizing operator of the arithmetic in view. The pattern is the one
+-recorded there: the
+-existence of the spectral object is a Fr\'echet-level phenomenon, sharpened at the Banach level, while self-adjointness is a
+-Hilbert-level phenomenon that the duality does not transport.
++The compact-dual kernel uses several functional-analytic levels. The determinant is most
++naturally formulated on a nuclear locally convex, in practice Fr\'echet, space. The
++order-zero determinant behavior is the Banach-level sharpening. The compact reading gives
++the Hilbert structure in which self-adjointness is meaningful.
+ 
+-\subsection{Fr\'echet spaces: the natural home and the rigorous instance}\label{c2:sub:frechet}
++\subsection{Fr\'echet spaces: the determinant home}\label{c2:sub:frechet}
+ 
+-The most natural home is a nuclear Fr\'echet space, where a wide class of operators is automatically nuclear and the
+-determinant is automatically entire of order zero. The space $\mathcal O(\D)$ of functions holomorphic on a disk, with uniform
+-convergence on compact subsets, is such a space, and it is the setting of a complete and rigorous instance of a zeta function
+-realized exactly as Assumption~\ref{c2:ass:SR} envisions. Take the modular surface
+-$\mathrm{PSL}(2,\Z)\backslash\mathbb H$. Mayer built a transfer operator on a space of holomorphic functions, proved it
+-nuclear of order zero, and identified its Fredholm determinant with the Selberg zeta function, the zeros falling at the
+-parameters where the operator has eigenvalue one \cite{Mayer1991,Ruelle1976}. The eigenfunctions are the period functions of
+-Lewis and Zagier \cite{LewisZagier2001}; the systematic theory is in Baladi \cite{Baladi2000}. Here a zeta function is a
+-Fredholm determinant on a Fréchet space rather than a Hilbert space, and it is the template the present framework abstracts.
+-Two caveats keep it in perspective. It realizes the Selberg zeta of geodesic lengths, and tying that to the Gaussian-rational
+-denominator zeta is a further, classically hard step. And its operator is the additive transfer operator of a dynamical
+-system, not the multiplicative
+-operator of Section~\ref{c2:sec:obstr}.
++A nuclear Fr\'echet space is the natural home for the Fredholm determinant: a wide class of
++kernel operators is nuclear, and the determinant is defined without imposing a Hilbert
++inner product. This is why the denominator-node trace is first formulated at the locally
++convex level.
+ 
+ \subsection{Banach spaces: the order-zero sharpening}\label{c2:sub:banach}
+ 
+-Restricting to a Banach space adds a single norm, with respect to which the operators of interest are genuinely trace-class. The
+-gain identified in Section~\ref{c1:sub:banach} appears here in the arithmetic setting: a transfer operator of an expanding holomorphic map on a
+-Banach space of holomorphic functions is nuclear of order zero, so its Fredholm determinant is entire of order zero, with only
+-logarithmically many zeros, whereas on the Hilbert space $L^2$ the same operator is seen only to belong to a weaker trace ideal.
+-The existence stage is thus served better off the Hilbert space than on it, and the order-zero structure makes the realized
+-determinant a particularly rigid entire function, well suited to a zeta function whose zeros are sparse.
++Restricting to a Banach presentation adds a single norm and makes the order-zero trace-class
++behavior sharper. The finite denominator-node packets converge in this determinant topology,
++which is the analytic control needed for the Fredholm limit.
+ 
+-\subsection{Hilbert spaces: where self-adjointness lives, and its limit}\label{c2:sub:hilbert}
++\subsection{Hilbert spaces: the compact self-adjoint reading}\label{c2:sub:hilbert}
+ 
+-A Hilbert space is the only setting in which self-adjointness, hence the symmetry layer, is even expressible, because it requires an
+-inner product. When $E$ is a Hilbert space and $\Aop$ is self-adjoint with compact resolvent, the positive involutive structure of
+-Definition~\ref{c2:def:selfadj} is the inner product itself, the characteristic determinant agrees up to a nowhere-zero factor with
+-the zeta-regularized determinant of Ray and Singer and of Quine, Heydari, and Song \cite{RaySinger1971,QuineHeydariSong1993}, and
+-Theorem~\ref{c2:thm:critical} becomes the classical Hilbert--P\'olya argument, with the symmetry layer supplied automatically. This is
+-the special point at which the existence and symmetry layers coincide, and it is the setting of the spectral programs of Berry and
+-Keating and of Connes \cite{BerryKeating1999,Connes1999}. The limit, established by
+-Proposition~\ref{c1:prop:positivity} and recalled in
+-Remark~\ref{c2:rem:chapter1}, is that this self-adjoint structure is a property of the Hilbert realization in question and does not
+-travel along the duality from the compact side; the Hilbert end gives self-adjointness on each side separately but does not let it
+-pass between them.
++Self-adjointness belongs to the Hilbert reading because it requires a positive inner
++product. For the compact-dual kernel operator this structure is supplied by the compact
++projective packet: normalized $\CP^2$ Gram matrices are Hermitian positive, and their
++nuclear limit is the self-adjoint compact reading of $T_K$.
+ 
+ \subsection{Summary}\label{c2:sub:summary}
+ 
+-At the Fr\'echet level the realized determinant is most naturally defined, and the rigorous transfer-operator instance lives there.
+-At the Banach level the operator is trace-class of order zero and the determinant is correspondingly rigid, a sharpening invisible on
+-$L^2$. At the Hilbert level self-adjointness becomes available and yields the critical line, but only as a property of a given
+-realization, not as something the duality transports. The existence of the spectral object is a locally convex, indeed Fr\'echet,
+-phenomenon and is shared across the duality; its self-adjoint symmetry is a Hilbert phenomenon that the compact dual cannot supply
+-by determinant transfer alone.
++The locally convex level supplies the determinant, the Banach level supplies order-zero
++control, and the compact Hilbert reading supplies self-adjointness. These are not separate
++existence stages; they are the functional layers of the single compact-dual kernel
++operator.

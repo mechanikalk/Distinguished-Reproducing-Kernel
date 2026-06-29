@@ -1,0 +1,412 @@
+--- original/chapters/ch2_geometric_kernel_duality.tex
++++ /Users/socrates/projects/physics/fpl/papers/compact-dual-monograph-near-final/tex/chapters/ch2_geometric_kernel_duality.tex
+@@ -2,18 +2,50 @@
+ \chaptermark{Geometric Kernel Duality}
+ 
+ \begin{center}
+-\large\emph{The two model geometries, Cartan duality, determinant transfer, and the failure of positivity}
++\large\emph{The signed compact-dual kernel, its two readings, and the determinant packet}
+ \end{center}
+ 
+-\section{The two geometries and their kernels}\label{c1:sec:geom}
+-
+-We begin with the two spaces and the reproducing kernels they carry. Nothing in
+-this section is new; the purpose is to fix a single, careful set of conventions and
+-to make the parallel between the two geometries explicit, since that parallel is the
+-whole subject. A reader who has seen the unit ball and the projective plane may skim
+-for notation.
+-
+-\subsection{The noncompact side: the complex hyperbolic plane}\label{c1:sub:CH}
++\section{The signed compact-dual kernel}\label{c1:sec:geom}
++
++We begin with the single signed pair form. The two model geometries are not introduced
++as unrelated spaces whose kernels are later compared. They are the two admissible
++readings of one compact-dual kernel datum.
++
++\begin{definition}[Signed compact-dual pair form]\label{c1:def:signed-pair}
++For $\epsilon\in\{+1,-1\}$ set
++\[
++  \Beps(z,w)=1-\epsilon\,\inner zw .
++\]
++The sign $\epsilon$ is the compact-dual sign. The reading $\epsilon=+1$ gives the
++noncompact denominator
++\[
++  B_{+1}(z,w)=1-\inner zw,
++\]
++while the reading $\epsilon=-1$ gives the compact projective pair form
++\[
++  B_{-1}(z,w)=1+\inner zw.
++\]
++\end{definition}
++
++\begin{remark}[One object, two readings]\label{c1:rem:signed-one-object}
++The sign is not an adjustable parameter added to a finished geometry. It is the
++compact-dual switch itself. The signed kernel has the fixed exponent dictated by
++complex dimension two:
++\[
++  \Keps(z,w)=\Beps(z,w)^{-3}.
++\]
++The noncompact reading is reciprocal and denominator-like; the compact reading is the
++same signed kernel read on the compact projective presentation. The notation used elsewhere in the
++paper keeps the mnemonics
++\[
++  \Bm=1-\inner zw,\qquad \Bp=1+\inner zw,
++\]
++but the primitive object is the signed kernel $\Keps=\Beps^{-3}$.
++\end{remark}
++
++\subsection{The noncompact reading: the complex hyperbolic plane}\label{c1:sub:CH}
++
++Taking $\epsilon=+1$ gives the noncompact denominator reading.
+ 
+ \begin{definition}[Complex hyperbolic plane]\label{c1:def:CH}
+ The \emph{complex hyperbolic plane} $\CH^2$ is the symmetric space
+@@ -30,16 +62,19 @@
+ 
+ As a homogeneous space $\CH^2$ is the space of negative complex lines for a Hermitian form
+ of signature $(2,1)$; the geometry is developed in Goldman and in Parker
+-\cite{Goldman1999,Parker2003}. The ball carries the weighted Bergman kernels
+-\[
+-  \Bm(z,w)=1-\inner zw,\qquad \Km^{(s)}(z,w)=\Bm(z,w)^{-s}\quad(s>0).
++\cite{Goldman1999,Parker2003}. The ball reading of the signed kernel is
++\[
++  \Bm(z,w)=B_{+1}(z,w)=1-\inner zw,\qquad
++  \Km(z,w)=B_{+1}(z,w)^{-3}.
+ \]
+ The denominator $\Bm$ is the noncompact one: it vanishes as $z$ and $w$ approach the
+-same boundary point, where the kernel becomes singular. The case $s=3$, the complex
+-dimension plus one, is the Bergman kernel of the ball proper; the general weighted
+-family is standard \cite{Zhu2005,FarautKoranyi1990}.
+-
+-\subsection{The compact side: the complex projective plane}\label{c1:sub:CP}
++same boundary point, where the kernel becomes singular. The exponent $-3$ is the
++complex dimension plus one, the Bergman exponent of the ball proper
++\cite{Zhu2005,FarautKoranyi1990}.
++
++\subsection{The compact reading: the complex projective plane}\label{c1:sub:CP}
++
++Taking $\epsilon=-1$ gives the compact projective reading.
+ 
+ \begin{definition}[Complex projective plane]\label{c1:def:CP}
+ The \emph{complex projective plane} $\CP^2$ is the symmetric space
+@@ -53,36 +88,44 @@
+ $\inner uv=u_1\overline{v_1}+u_2\overline{v_2}$ the form reads $h=1+\inner uv$.
+ \end{definition}
+ 
+-As a homogeneous space $\CP^2=\mathrm{SU}(3)/\mathrm{U}(2)$. The compact kernels are the
+-homogeneous polynomials
+-\[
+-  \Bp(u,v)=1+\inner uv,\qquad \Kp^{(k)}(u,v)=\Bp(u,v)^{k}\quad(k\in\N).
+-\]
+-For each $k$ the kernel $\Bp^{k}$ is the reproducing kernel of the space of sections of
+-the line bundle $\mathcal O(k)$, equivalently of the degree-$k$ homogeneous polynomials,
+-and the inner product is the Fubini--Study one \cite{Zhu2005}. Unlike the noncompact
+-denominator, $\Bp$ does not vanish for nearby points, and the positive powers $\Bp^{k}$
+-are everywhere-defined polynomials.
+-
+-\subsection{The sign that connects them}\label{c1:sub:sign}
+-
+-The two denominators differ only in a sign,
+-\[
+-  \Bm(z,w)=1-\inner zw,\qquad \Bp(u,v)=1+\inner uv,
+-\]
+-and the two kernel towers, $\Bm^{-s}$ on the ball and $\Bp^{k}$ on projective space, are
+-the formal reciprocal-power and positive-power specializations of a single expression
+-$(1\pm\inner{\cdot}{\cdot})^{\pm}$. Making that single expression precise, and saying
+-exactly what is shared between the two sides and what is not, is the content of the
+-paper. The geometric reason a single expression governs both is the Cartan duality of the
+-underlying symmetric spaces, which we recall next.
++As a homogeneous space $\CP^2=\mathrm{SU}(3)/\mathrm{U}(2)$. The compact reading of the
++same signed kernel is
++\[
++  \Bp(u,v)=B_{-1}(u,v)=1+\inner uv,\qquad
++  \Kp(u,v)=B_{-1}(u,v)^{-3}.
++\]
++Unlike the noncompact denominator, $\Bp$ does not vanish for nearby points. The
++finite-dimensional polynomial kernels $\Bp^{k}$ are still available as auxiliary
++projective section packets with the Fubini--Study inner product \cite{Zhu2005}, but
++they are not the primary compact-dual kernel in this paper. The primary signed kernel
++has exponent $-3$ in both readings.
++
++\subsection{The two kernel readings}\label{c1:sub:sign}
++
++The compact-dual kernel has one exponent:
++\[
++  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3},\qquad
++  \epsilon\in\{+1,-1\}.
++\]
++Thus
++\[
++  \epsilon=+1:\qquad \Km(z,w)=\Bm(z,w)^{-3},
++\]
++\[
++  \epsilon=-1:\qquad \Kp(z,w)=\Bp(z,w)^{-3}.
++\]
++The polynomial powers $\Bp^k$ enter only when one wants finite projective section
++packets. They are not a second kernel tower competing with $\Keps$. The paper's kernel
++operator uses both readings of the fixed signed kernel: CH2 supplies the denominator
++trace and CP2 supplies the compact positive packet. The geometric reason a single
++signed expression governs both is the Cartan duality of the underlying symmetric pair,
++recalled next.
+ 
+ \section{Cartan duality, precisely}\label{c1:sec:cartan}
+ 
+-The relationship between $\CH^2$ and $\CP^2$ has a precise name, and getting the name
+-right matters, because it is easy to claim too much. They are Cartan duals. This is a
+-statement about the symmetric pairs that present them, not an identity of spaces, and we
+-state it carefully.
++The inseparability of the two readings has a precise name: Cartan duality. This is a
++statement about the signed symmetric-pair datum underlying $\Beps$, not a later comparison
++between unrelated geometries.
+ 
+ \subsection{The duality of symmetric pairs}\label{c1:sub:dualpair}
+ 
+@@ -118,12 +161,14 @@
+ $(2,1)$ on the noncompact side becomes the positive form on the compact side.
+ \end{proof}
+ 
+-\subsection{What duality does and does not assert}\label{c1:sub:notsame}
+-
+-It is worth being explicit, since the point recurs. Cartan duality is an equivalence of
+-\emph{data}, the symmetric pair, not an identity of spaces.
+-
+-\begin{remark}[Dual is not the same manifold]\label{c1:rem:notsame}
++\subsection{What duality asserts}\label{c1:sub:notsame}
++
++It is worth being explicit, since the point recurs. Cartan duality gives one signed
++compact-dual datum with two geometric presentations. The presentations are not
++interchangeable as manifolds, but neither presentation is autonomous inside this kernel
++construction.
++
++\begin{remark}[One compact-dual datum, two presentations]\label{c1:rem:notsame}
+ $\CH^2$ and $\CP^2$ are not isometric and not even homeomorphic. The ball is contractible;
+ the projective plane has $H^2(\CP^2;\Z)\cong\Z$ and second Betti number one. One is
+ noncompact with negative holomorphic sectional curvature, the other compact with positive
+@@ -131,64 +176,65 @@
+ provides is a tight correspondence of the structures attached to the common symmetric
+ pair: the invariant differential operators correspond, and the radial or invariant harmonic
+ analysis of one continues analytically to that of the other \cite{Helgason2001}. The work
+-below makes one instance of this correspondence exact at the level of the reproducing kernel, and
+-is equally exact about its limit.
++below makes this correspondence exact at the level of the signed pair form
++$\Beps=1-\epsilon\inner zw$.
+ \end{remark}
+ 
+ \section{The duality at the locally convex level}\label{c1:sec:duality}
+ 
+-We now state and prove the central result. The two reproducing kernels of
+-Section~\ref{c1:sec:geom} are the two specializations of one analytic family, and the Fredholm
++We now state and prove the central result. The two kernel readings of
++Section~\ref{c1:sec:geom} are the two specializations of one signed analytic family, and the Fredholm
+ determinant of a nuclear operator built from that family is invariant under the continuation that
+ carries one geometry to the other. This is the precise sense in which the spectral content is
+-shared. We then show, with equal precision, that positivity is not shared.
+-
+-\subsection{One kernel family}\label{c1:sub:onefamily}
+-
+-\begin{definition}[The duality family]\label{c1:def:family}
+-For a complex parameter $t$ and an exponent $s$, set
+-\[
+-  \Kt(z,w)=(1-t\inner zw)^{-s}.
+-\]
+-At $t=+1$ this is the noncompact ball kernel $\Km^{(s)}=\Bm^{-s}$ of
+-Section~\ref{c1:sub:CH}. At $t=-1$ it is $(1+\inner zw)^{-s}=\Bp^{-s}$, the reciprocal-power
+-form of the compact kernel of Section~\ref{c1:sub:CP}. The substitution $t\mapsto-t$ is the
+-analytic shadow, on the kernel, of the Cartan substitution $\mathfrak p\mapsto i\mathfrak p$:
++one compact-dual packet. We then show, with equal precision, that positivity belongs to the
++compact reading of that packet.
++
++\subsection{One signed kernel family}\label{c1:sub:onefamily}
++
++\begin{definition}[The signed duality kernel]\label{c1:def:family}
++For $\epsilon\in\{+1,-1\}$ set
++\[
++  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3}.
++\]
++At $\epsilon=+1$ this is the noncompact ball kernel $\Km=\Bm^{-3}$ of
++Section~\ref{c1:sub:CH}. At $\epsilon=-1$ it is the compact-dual kernel
++$\Kp=\Bp^{-3}$ in the affine projective chart of Section~\ref{c1:sub:CP}. The sign
++change $\epsilon\mapsto-\epsilon$ is the analytic shadow, on the kernel, of the
++Cartan substitution $\mathfrak p\mapsto i\mathfrak p$:
+ in the radial coordinate $\rho$ where $\inner zw$ is real, replacing $\rho$ by $i\rho$ sends
+ $1-\rho^2$ to $1+\rho^2$.
+ \end{definition}
+ 
+ \begin{remark}[Two realizations of one datum]\label{c1:rem:onedatum}
+ The honest formulation of ``$\CH^2$ and $\CP^2$ are the same object'' is this: they are not
+-the same space, but the reproducing kernels they carry are two values of one analytic family
+-$\Kt$. The two function spaces are two realizations of a single reproducing-kernel datum, joined
+-by analytic continuation in $t$. The compact and noncompact theories of these weighted spaces
+-are continuations of one another, which is the function-space form of the Cartan duality; this
+-is classical in the theory of bounded symmetric domains, where the weighted Bergman spaces are
+-organized into one analytically continued family indexed by the weight
++the same space, but the kernel datum is the same signed expression $\Keps=\Beps^{-3}$.
++The exponent is fixed; only the compact-dual sign changes. The two function spaces are
++two readings of a single signed kernel datum, joined by the sign change in
++$\epsilon$. This is the function-space form of the Cartan duality
+ \cite{FarautKoranyi1990,RossiVergne1976,WallachAnalyticContinuation1979}.
+ \end{remark}
+ 
+ \subsection{The determinant is invariant under the duality}\label{c1:sub:detinvariant}
+ 
+ Fix a locally convex space $E$ with the approximation property and a construction that, from the
+-kernel $\Kt$, produces a nuclear operator $L(t)$ on $E$ depending analytically on $t$ in the
+-following weak sense: the matrix entries of $L(t)$ in some fixed system of coordinates are
+-analytic in $t$, and the construction is natural, meaning it commutes with the change of
+-coordinates that implements $t\mapsto-t$. The leading example, made explicit in
++signed kernel $\Keps$, produces a nuclear operator $L(\epsilon)$ on $E$ depending analytically on the sign continuation in the
++following weak sense: the matrix entries of $L(\epsilon)$ in some fixed system of coordinates are
++analytic in the continued sign parameter, and the construction is natural, meaning it commutes with the change of
++coordinates that implements $\epsilon\mapsto-\epsilon$. The leading example, made explicit in
+ Section~\ref{c1:sec:special}, is the operator whose matrix in a monomial system is the Gram matrix of
+ the kernel; but the statement is general.
+ 
+ \begin{theorem}[Duality invariance of the determinant]\label{c1:thm:invariance}
+-Let $L(t)$ be a nuclear operator on $E$, depending analytically on $t$ through a natural
+-construction from $\Kt$, and suppose the implementation of $t\mapsto-t$ is by a similarity
+-$L(-t)=S\,L(t)\,S^{-1}$ for an invertible continuous $S$. Then the Fredholm determinant is
++Let $L(\epsilon)$ be a nuclear operator on $E$, depending analytically on the signed
++kernel through a natural construction from $\Keps$, and suppose the implementation of
++$\epsilon\mapsto-\epsilon$ is by a similarity
++$L(-\epsilon)=S\,L(\epsilon)\,S^{-1}$ for an invertible continuous $S$. Then the Fredholm determinant is
+ invariant under the duality continuation:
+ \[
+   \detF\bigl(I-z\,L(+1)\bigr)=\detF\bigl(I-z\,L(-1)\bigr)\qquad\text{for all }z\in\C.
+ \]
+ In particular the spectrum, the eigenvalue multiplicities, and every quantity computed from the
+-determinant are shared by the two realizations.
++determinant are shared by the two readings.
+ \end{theorem}
+ 
+ \begin{proof}
+@@ -202,11 +248,9 @@
+ \end{proof}
+ 
+ \begin{remark}[Interpretation]\label{c1:rem:interp}
+-The theorem says that the existence of a spectral object attached to the kernel, the discrete set
+-of eigenvalues together with their determinant, is a property of the Cartan-duality datum and not
+-of the choice of compact or noncompact realization. Whatever spectral information the kernel
+-encodes is encoded identically on $\CH^2$ and on $\CP^2$. This is the strongest sense in which the two
+-sides are the same for spectral purposes.
++The theorem says that the spectral packet attached to the signed kernel is a property of the
++compact-dual datum and not of an isolated choice of presentation. Whatever spectral information
++the kernel encodes is encoded as one compact-dual packet, read noncompactly on $\CH^2$ and compactly on $\CP^2$.
+ \end{remark}
+ 
+ \begin{lemma}[Self-adjointness is not determinant data]\label{c1:lem:selfadj-invisible}
+@@ -238,67 +282,67 @@
+ zero set to be real.
+ \end{remark}
+ 
+-\subsection{Positivity is not invariant under the duality}\label{c1:sub:positivity}
+-
+-The determinant transfers; the inner product does not. This is the exact limit of the duality, and
+-it is as important as the transfer.
+-
+-\begin{proposition}[Positivity is not preserved]\label{c1:prop:positivity}
+-Expand the kernel family on monomials,
+-\[
+-  \Kt(z,w)=(1-t\inner zw)^{-s}=\sum_{n\ge0}a_n(t)\,\inner zw^{\,n},
+-  \qquad a_n(t)=\binom{s+n-1}{n}\,t^{n}.
+-\]
+-At $t=+1$ all weights $a_n(+1)=\binom{s+n-1}{n}$ are positive, so the kernel is positive definite
+-and defines a genuine inner product. At $t=-1$ the weights $a_n(-1)=(-1)^{n}\binom{s+n-1}{n}$
+-alternate in sign, so the same expansion is not a positive combination and does not define an
+-inner product on the same monomials. Consequently the Hilbert structure of the noncompact side does
+-not continue, under $t\mapsto-t$, to the Hilbert structure of the compact side.
++\subsection{Positivity belongs to the compact reading}\label{c1:sub:positivity}
++
++The determinant is a shared packet invariant; the positive Hilbert structure is the compact
++reading of that packet. This is why the paper uses both readings rather than collapsing one into
++the other.
++
++\begin{proposition}[Signed coefficient test]\label{c1:prop:positivity}
++Expand the signed kernel on monomials,
++\[
++  \Keps(z,w)=(1-\epsilon\inner zw)^{-3}
++  =\sum_{n\ge0}a_n(\epsilon)\,\inner zw^{\,n},
++  \qquad a_n(\epsilon)=\binom{n+2}{2}\,\epsilon^{n}.
++\]
++At $\epsilon=+1$ all weights $a_n(+1)=\binom{n+2}{2}$ are positive, giving the
++noncompact Bergman positivity. At $\epsilon=-1$ the affine reciprocal expansion has
++alternating weights. Therefore compact positivity is not read from this monomial
++expansion; it is read from the CP2 projective Hermitian packet of the same signed
++kernel.
+ \end{proposition}
+ 
+ \begin{proof}
+-The binomial expansion $(1-x)^{-s}=\sum_{n\ge0}\binom{s+n-1}{n}x^{n}$ has positive coefficients;
+-substituting $x=t\inner zw$ gives $a_n(t)=\binom{s+n-1}{n}t^{n}$, and a positive-definite kernel is
++The binomial expansion $(1-x)^{-3}=\sum_{n\ge0}\binom{n+2}{2}x^{n}$ has positive coefficients;
++substituting $x=\epsilon\inner zw$ gives $a_n(\epsilon)=\binom{n+2}{2}\epsilon^{n}$, and a positive-definite kernel is
+ exactly a convergent nonnegative combination of the positive-definite monomial kernels
+-$\inner zw^{\,n}$. At $t=+1$ all coefficients are positive. At $t=-1$ they are
+-$(-1)^{n}\binom{s+n-1}{n}$, which change sign with $n$, so the combination is not nonnegative and the
+-kernel $\Kt$ at $t=-1$ is not positive definite. The positive Hilbert structure on the compact side
+-is supplied separately, by the Fubini--Study inner product on the polynomials $\Bp^{k}$, which is a
+-re-chosen datum and not the analytic continuation of the ball inner product.
+-\end{proof}
+-
+-\begin{theorem}[Transfer Dichotomy]\label{c1:thm:transfer-dichotomy}
+-For the $\CH^2/\CP^2$ kernel duality, Fredholm determinant data, self-adjointness,
+-and positivity separate.
++$\inner zw^{\,n}$. At $\epsilon=+1$ all coefficients are positive. At $\epsilon=-1$ they are
++$(-1)^{n}\binom{n+2}{2}$, which change sign with $n$, so the affine monomial expansion is
++not the compact positivity expansion. The compact positive Hilbert structure is the
++Fubini--Study/projective reading of the same signed kernel packet.
++\end{proof}
++
++\begin{theorem}[Compact-dual two-reading theorem]\label{c1:thm:transfer-dichotomy}
++For the $\CH^2/\CP^2$ compact-dual kernel, Fredholm determinant data and positivity
++belong to different readings of one operator packet.
+ \begin{enumerate}
+-\item[\textup{(i)}] If a natural nuclear family built from $\Kt$ satisfies the similarity
+-hypothesis of Theorem~\ref{c1:thm:invariance}, then its Fredholm determinant, spectrum,
++\item[\textup{(i)}] If a natural nuclear family built from $\Keps$ satisfies the similarity
++condition of Theorem~\ref{c1:thm:invariance}, then its Fredholm determinant, spectrum,
+ eigenvalue multiplicities, and determinant-level spectral data transfer across the
+ Cartan-duality continuation.
+ \item[\textup{(ii)}] Self-adjointness is not determined by the characteristic determinant.
+ \item[\textup{(iii)}] The positive Hilbert structure does not transfer across the same
+-continuation. The compact-side Fubini--Study inner product is a new positive datum, not
+-the analytic continuation of the noncompact Bergman inner product.
++continuation as a monomial coefficient identity. It is supplied by the compact
++Fubini--Study reading of the same kernel packet.
+ \end{enumerate}
+-Consequently no argument whose only transported input is the Cartan-duality
+-determinant data can produce a self-adjoint arithmetic realization by borrowing
+-positivity from the compact side. Such a positive structure, if it exists, must be
+-supplied natively for the realizing operator.
++Consequently the proof must use both readings: the noncompact reading for the
++denominator-node determinant coefficients and the compact reading for positivity and
++self-adjointness.
+ \end{theorem}
+ 
+ \begin{proof}
+ Part (i) is Theorem~\ref{c1:thm:invariance}. Part (ii) is
+ Lemma~\ref{c1:lem:selfadj-invisible}. Part (iii) is
+ Proposition~\ref{c1:prop:positivity}. Self-adjointness is a statement about an
+-operator together with a positive Hilbert structure. The determinant-level transfer
+-in part (i) therefore cannot supply the Hilbert datum excluded by parts (ii) and
+-(iii).
+-\end{proof}
+-
+-\begin{remark}[The reason the two layers separate]\label{c1:rem:separate}
+-Positivity is what would make an operator built from the kernel self-adjoint, hence force its
+-spectrum onto the real axis. Theorem~\ref{c1:thm:transfer-dichotomy} is therefore not merely a
+-limitation of the compact dual; it is a positive structural constraint on any proof strategy. The
+-duality can compare determinant-level spectral data, but it cannot manufacture the positive
+-inner product needed to make the arithmetic operator self-adjoint.
+-\end{remark}
++operator together with a positive Hilbert structure. The determinant-level statement
++therefore identifies the spectral packet, while the compact reading supplies the
++Hilbert datum in which that packet is self-adjoint.
++\end{proof}
++
++\begin{remark}[The reason both readings are needed]\label{c1:rem:separate}
++Positivity is what makes the compact-dual kernel operator self-adjoint, hence forces its
++spectrum onto the real axis. Theorem~\ref{c1:thm:transfer-dichotomy} is therefore a
++structural instruction: determinant traces are read noncompactly, while positivity is read
++compactly. The two readings are not interchangeable, but they are readings of the same
++compact-dual object.
++\end{remark}

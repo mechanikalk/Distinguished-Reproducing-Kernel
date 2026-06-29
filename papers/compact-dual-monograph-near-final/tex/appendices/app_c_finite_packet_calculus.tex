@@ -1,0 +1,133 @@
+\chapter{Finite-Packet Calculus}\label{app:finite-packet-calculus}
+
+\begin{center}
+\large\emph{Data closure, normalized Gram packets, and what finite algebra can and cannot prove}
+\end{center}
+
+\section{Purpose of this appendix}\label{app:data-closure-ledger}
+
+This appendix collects the elementary finite-dimensional algebra that underlies
+the data-closure layer of the compact-dual calculus. Unlike Appendix~\ref{app:verified-ledger},
+it is not merely a ledger of claims already proved in the main text. It is a
+self-contained finite-packet calculus: the statements are standard linear
+algebra, but they explain exactly what information is closed inside a finite
+projective Gram packet.
+
+The limitation is as important as the calculus. Finite-packet closure gives
+projective invariants, trace data, determinant identities, and phase data for
+finite configurations. It does not construct the infinite arithmetic operator
+whose characteristic determinant is the completed Gaussian denominator zeta.
+
+\section{Normalized packet data}\label{app:normalized-packet-data}
+
+\begin{proposition}[Diagonal Gram normalization]\label{app:diag-normalization}
+For a finite Hermitian packet matrix $A=(a_{ij})$ with nonzero diagonal entries,
+diagonal normalization
+\[
+  \widehat a_{ij}=\frac{a_{ij}}{\sqrt{a_{ii}a_{jj}}}
+\]
+removes representative scale from finite packet data. Spectra, trace powers,
+principal minors, and inertia of the normalized packet are projective
+finite-packet invariants.
+\end{proposition}
+
+\begin{proof}
+Changing representatives acts on a raw Gram matrix by $A\mapsto DAD^*$ for an
+invertible diagonal matrix $D$. Diagonal normalization removes the positive scale
+and leaves only diagonal unitary conjugation. Spectra, traces of powers,
+principal-minor sums, and inertia are invariant under such conjugation.
+\end{proof}
+
+\emph{Role in the construction.} This is the finite mechanism that lets the compact
+calculus speak in projective, rather than representative-dependent, terms.
+
+\begin{proposition}[Closed cycles as trace data]\label{app:closed-cycles}
+For a normalized packet matrix $G$, closed products
+\[
+  G_{i_1i_2}G_{i_2i_3}\cdots G_{i_mi_1}
+\]
+are invariant under diagonal phase gauge. The trace $\traceop(G^m)$ is the sum of
+all closed walks of length $m$ in these normalized entries.
+\end{proposition}
+
+\begin{proof}
+Under diagonal unitary conjugation $G_{ij}$ is multiplied by $u_i\overline{u_j}$.
+Around a closed cycle the phase factors telescope to one. Expanding the matrix
+product defining $\traceop(G^m)$ gives the sum over all closed index walks of
+length $m$.
+\end{proof}
+
+\emph{Role in the construction.} Closed cycles are the gauge-invariant packet data
+seen by trace powers; they are the finite analogue of spectral trace information.
+
+\begin{proposition}[Characteristic coefficients and Schur residuals]\label{app:minors-schur}
+The characteristic coefficients of a finite normalized packet are the elementary
+principal-minor sums. If a nonsingular subpacket $J$ is extended by a new point
+$q$, the determinant factors through the Schur residual
+\[
+  a_{qq}-a_{qJ}A_J^{-1}a_{Jq}.
+\]
+\end{proposition}
+
+\begin{proof}
+The principal-minor formula for characteristic coefficients is the standard
+expansion of $\det(\lambda I-A)$. The Schur complement identity gives
+\[
+  \det A_{J\cup\{q\}}=\det(A_J)\,
+  \bigl(a_{qq}-a_{qJ}A_J^{-1}a_{Jq}\bigr).
+\]
+Both identities are finite-dimensional linear algebra and require no extra
+realization assumption.
+\end{proof}
+
+\emph{Role in the construction.} These formulas describe how finite packet spectra
+change when one point is added; the new datum is exactly the Schur residual.
+
+\begin{proposition}[Rank-three cubic and phase closure]\label{app:rank-three-cubic}
+For a unit-diagonal three-point Hermitian packet with pair moduli
+$\eta_{12},\eta_{23},\eta_{31}$ and cyclic phase $\Omega$, the determinant and
+characteristic cubic are controlled by
+\[
+  1-\eta_{12}-\eta_{23}-\eta_{31}+\Omega+\overline{\Omega}.
+\]
+Pair moduli alone do not determine the rank-three spectrum; the real cyclic phase
+is the additional determinant datum.
+\end{proposition}
+
+\begin{proof}
+This is the normalized $3\times3$ Hermitian determinant expansion from
+Theorem~\ref{c3:thm:triple}. The characteristic cubic is determined by trace,
+pairwise principal minors, and the determinant. With unit diagonal the first two
+pieces are controlled by pair moduli, while the determinant also contains
+$\Omega+\overline{\Omega}$.
+\end{proof}
+
+\emph{Role in the construction.} This is the first place where pairwise data are not
+enough: the finite spectrum also remembers a cyclic phase.
+
+\begin{proposition}[Newton trace-minor closure]\label{app:newton-closure}
+For every finite packet matrix, the power sums $p_k=\traceop(A^k)$ and elementary
+principal-minor sums $e_k(A)$ determine one another by the Newton identities up to
+the packet size; beyond that, Cayley-Hamilton gives a recurrence for all higher
+trace powers.
+\end{proposition}
+
+\begin{proof}
+The Newton identities relate the elementary symmetric polynomials in the
+eigenvalues to the power sums of the eigenvalues. Since $p_k=\traceop(A^k)$ and
+$e_k(A)$ is the $k$th characteristic coefficient, the identities close the finite
+spectral data. Cayley-Hamilton expresses $A^m$ for $m$ above the matrix size in
+terms of lower powers.
+\end{proof}
+
+\emph{Role in the construction.} This is the algebraic closure statement: in finite
+dimension, trace powers and characteristic data determine one another.
+
+\section{What data closure contributes}\label{app:data-closure-limitation}
+
+After diagonal normalization, closed cycles, trace powers, characteristic
+coefficients, Schur residuals, rank-three cyclic phase, and Newton identities form
+a closed algebraic package. This is valuable compact-dual structure, but it is
+still finite-packet data. It supplies invariants and consistency checks for finite
+configurations; the denominator-node Fredholm determinant and the compact positive
+reading are the infinite-packet structures used in the main proof.

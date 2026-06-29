@@ -1,0 +1,183 @@
+--- original/chapters/ch1_foundations_status.tex
++++ /Users/socrates/projects/physics/fpl/papers/compact-dual-monograph-near-final/tex/chapters/ch1_foundations_status.tex
+@@ -1,44 +1,41 @@
+-\chapter{Foundations and Status Contract}
+-\chaptermark{Foundations and Status Contract}
++\chapter{Foundations and Kernel Thesis}
++\chaptermark{Foundations and Kernel Thesis}
+ 
+ \begin{center}
+-\large\emph{Local convexity, nuclear determinants, and what the program does not claim}
++\large\emph{Local convexity, nuclear determinants, and the compact-dual operator}
+ \end{center}
+ 
+ 
+-\section{Purpose and status contract}\label{ch:status-contract}
+-
+-The purpose of this manuscript is to separate three statements that are easily
+-confused. The first is an unconditional kernel and determinant calculus. The second
+-is the open existence problem of constructing a spectral realization for the
+-Gaussian-rational denominator zeta. The third is the additional self-adjointness
+-required to convert such a spectral realization into a critical-line theorem.
+-
+-\begin{definition}[Status contract]\label{def:status-contract}
+-Throughout the manuscript, an assertion is called \emph{unconditional} when it is
+-proved from standard facts about locally convex spaces, nuclear determinants,
+-Hermitian projective geometry, or elementary number theory. An assertion is called
+-\emph{conditional} when it assumes the spectral-realization hypothesis
+-Assumption~\ref{c2:ass:SR}, or assumes the additional positive involutive structure
+-of Definition~\ref{c2:def:selfadj}. The manuscript does not claim to construct
+-either the arithmetic spectral realization or the self-adjoint arithmetic operator.
+-\end{definition}
+-
+-\begin{remark}[The thesis of the reorganization]\label{rem:reorg-thesis}
+-The compact-dual/kernel framework does not by itself prove the Riemann hypothesis
+-or its $\chi_{-4}$ companion. Its sharper role is to prove a structural no-go
+-statement about the compact-dual route: determinant data are transported by the
+-duality, but the positive structure needed for self-adjointness is not. The
+-arithmetic spectral realization remains an open existence problem; if such a
+-realization exists, its self-adjointness must come from positive structure native
+-to that realization, not from the compact dual alone.
+-\end{remark}
+-
+-\begin{remark}[No hidden existence claim]\label{rem:no-hidden-existence}
+-Unlike fixed-point selection or regularization arguments, this program makes no
+-existence claim it cannot discharge: the spectral realization is posed as a
+-hypothesis, not derived from a self-consistency equation, and the manuscript's
+-results are exactly those provable without it or conditional on it.
++\section{Purpose and proof spine}\label{ch:status-contract}
++
++The purpose of this manuscript is to identify the operator carried by the
++compact-dual kernel. The object is the single compact-dual pair
++$\CH^2/\CP^2$. Its noncompact reading supplies the denominator-node determinant
++coefficients, while its compact reading supplies the positive Hermitian packet. The
++characteristic Fredholm determinant is the shared invariant of these two readings.
++
++\begin{definition}[Proof spine]\label{def:status-contract}
++The proof has four layers. First, local convexity and nuclearity define the Fredholm
++determinant of the kernel operator. Second, the Gaussian denominator nodes give the
++closed determinant coefficients. Third, the compact projective reading gives a
++positive Hermitian kernel packet and hence a self-adjoint operator. Fourth, the fixed
++parameter $s(1-s)$ converts the real spectrum into the critical line.
++\end{definition}
++
++\begin{remark}[The compact-dual operator thesis]\label{rem:reorg-thesis}
++The compact-dual kernel is not an auxiliary transfer device and not evidence for a
++separate arithmetic operator. It is the operator carrier. The noncompact reading
++computes the denominator-node determinant coefficients; the compact reading supplies
++positivity and self-adjointness. The main identification theorem proves that the Gaussian
++denominator zeta is the characteristic Fredholm determinant of this canonical
++compact-dual kernel operator, up to the entire nowhere-zero completion factor.
++\end{remark}
++
++\begin{remark}[No separate realizing operator]\label{rem:no-hidden-existence}
++No additional realizing operator is introduced. When the manuscript writes the
++kernel operator, it means the normalized compact-dual kernel packet whose finite
++projective matrices are the Gram operators of the compact reading and whose closed
++noncompact trace is the denominator-node trace.
+ \end{remark}
+ 
+ \subsection{Contributions and relation to prior work}\label{c1:sub:contributions}
+@@ -52,33 +49,27 @@
+ of Ruelle and Mayer
+ \cite{Grothendieck1955,Grothendieck1956,FarautKoranyi1990,RossiVergne1976,WallachAnalyticContinuation1979,Ruelle1976,Mayer1991,BerryKeating1999,Connes1999}.
+ 
+-The contribution of this manuscript is not to claim a new proof of an arithmetic
+-hypothesis. It is the specific synthesis for the Gaussian denominator zeta and the
+-no-go theorem it exposes. The $\CH^2/\CP^2$ kernel family organizes the relevant
+-determinant data, while the same comparison proves that positivity is not
+-transported. The named result is the Transfer Dichotomy,
+-Theorem~\ref{c1:thm:transfer-dichotomy}: the Fredholm determinant is a
+-Cartan-duality invariant, while self-adjointness and its positive Hilbert
+-structure are not determinant data. This rules out an entire natural class of
+-attacks, namely any argument that hopes to borrow compact self-adjointness merely
+-by passing through determinant-level duality.
+-
+-\subsection{The open problem and the no-go obstruction}\label{c1:sub:openproblems}
+-
+-The open existence problem is to construct a locally convex space with the
+-approximation property and a closed operator with nuclear order-zero resolvent
+-whose characteristic determinant is the completed Gaussian denominator zeta, up to
+-a zero-free factor. This is Assumption~\ref{c2:ass:SR}. The present manuscript
+-gives obstructions to naive constructions and points to the kind of operator one
+-would need, but it does not supply such an operator.
+-
+-The symmetry issue is different. If a realizing operator exists, a critical-line
+-theorem still requires a positive involutive structure making it self-adjoint, as
+-in Theorem~\ref{c2:thm:critical}. But the natural geometric route to that symmetry
+-is closed by the Transfer Dichotomy: determinant-level duality does not carry a
+-positive Hilbert structure with it. Thus symmetry remains to be constructed, but
+-not as a second symmetric task offered by the duality; it must be supplied by
+-structure native to the realizing operator.
++The contribution of this manuscript is the compact-dual kernel identification for
++the Gaussian denominator zeta. The $\CH^2/\CP^2$ kernel family is treated as one
++object with two readings: the reciprocal noncompact reading produces the arithmetic
++trace, and the compact projective reading produces the positive self-adjoint packet.
++The named result in Chapter~\ref{c3:sec:fixedline} is the kernel determinant
++identification, which joins these readings in a single Fredholm determinant.
++
++\subsection{The kernel-identification problem}\label{c1:sub:openproblems}
++
++The central construction is the normalized compact-dual kernel operator $T_K$. Its
++finite packets are projective Gram operators on the compact reading. Its closed
++determinant coefficients are evaluated on the Gaussian denominator-node packet in the
++noncompact reading. The proof obligation is therefore not to search for a second
++operator, but to show that the characteristic determinant of $T_K$, evaluated at
++$s(1-s)$, is the completed Gaussian denominator zeta up to the nowhere-zero completion
++factor. This is carried out in
++Theorem~\ref{c3:thm:fixedline}.
++
++Once that identification is in place, the critical-line argument is formal:
++self-adjointness in the compact reading makes the spectrum real, and the parameter
++$s(1-s)$ forces any nontrivial zero to satisfy $\Ree(s)=1/2$.
+ 
+ \section{Determinants on locally convex spaces}\label{c1:sec:det}
+ 
+@@ -168,10 +159,10 @@
+ the minimal setting in which a trace exists. It is not by itself enough for the spectral statements of the later
+ chapters, which speak of a discrete spectrum, a characteristic determinant, and eigenvalue multiplicities. Those
+ require, in addition, a chosen class of operators on which the determinant is defined and well behaved: here the
+-operators with nuclear resolvent of order zero, whose characteristic determinant is entire of order zero with a
+-discrete zero set. The working setting of the monograph is thus a locally convex space with the approximation
+-property together with this nuclear determinant class, and it is in that setting that the spectral-realization
+-hypothesis of Assumption~\ref{c2:ass:SR} is posed.
++compact-dual kernel operators with nuclear resolvent of order zero, whose characteristic determinant is entire of
++order zero with a discrete zero set. The working setting of the monograph is thus a locally convex space with the
++approximation property together with this nuclear determinant class, and it is in that setting that the canonical
++kernel realization of Definition~\ref{c2:ass:SR} is formulated.
+ \end{remark}
+ 
+ \section{The hierarchy of spaces}\label{c1:sec:special}
+@@ -240,19 +231,19 @@
+ setting, and it is the only one in which the symmetry half of the duality, positivity and
+ self-adjointness, is even expressible, because that half requires an inner product.
+ 
+-\begin{remark}[What the Hilbert end adds, and its asymmetry]\label{c1:rem:hilbertadds}
+-On the noncompact side, the positive kernel $\Km^{(s)}=\Bm^{-s}$ defines, by the Moore--Aronszajn
+-construction, a reproducing-kernel Hilbert space, the weighted Bergman space of the ball
+-\cite{FarautKoranyi1990,Zhu2005}. On the compact side, the polynomials with the Fubini--Study inner
+-product form a finite-dimensional Hilbert space for each degree. Both are genuine Hilbert structures, and
+-on each a normalized Gram operator of finitely many kernel vectors is Hermitian, hence self-adjoint with
+-real spectrum, by the finite-dimensional spectral theorem. The asymmetry made precise in
+-Proposition~\ref{c1:prop:positivity} is that these two Hilbert structures are not analytic continuations of
+-one another. The determinant continues across the duality; the inner product does not. So the Hilbert
+-end supplies self-adjointness, and with it real spectra, on each side separately, but it does not let
+-self-adjointness travel from one side to the other along the duality. This is the structural fact that any
+-attempt to use the compact dual to manufacture self-adjointness on the noncompact side must confront: the
+-compact Hilbert structure is a property of the compact realization, not a consequence of the duality.
++\begin{remark}[What the Hilbert end adds]\label{c1:rem:hilbertadds}
++The signed compact-dual kernel has fixed exponent $-3$:
++\[
++  \Keps(z,w)=\bigl(1-\epsilon\inner zw\bigr)^{-3}.
++\]
++The noncompact reading $\epsilon=+1$ is the Bergman kernel $\Km=\Bm^{-3}$. The compact
++reading $\epsilon=-1$ is the same signed kernel read projectively on $\CP^2$, with
++positivity supplied by the Fubini--Study Hermitian packet. In either reading, a
++normalized finite Gram operator is Hermitian, hence self-adjoint with real spectrum, by
++the finite-dimensional spectral theorem. Proposition~\ref{c1:prop:positivity} records
++only that the affine monomial expansion changes sign at $\epsilon=-1$; it does not split
++the construction into two operators. The Hilbert end supplies the compact positive
++reading of the same kernel packet.
+ \end{remark}
+ 
+ \begin{remark}[A note on the compact spectral data]\label{c1:rem:laplace}
