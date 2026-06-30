@@ -83,8 +83,8 @@ spatial presentation.
 ## Sectors
 
 The viewer reads sectors through the selected DRK response row or response
-block. The current choices are electron, up quark, down quark, photon, and the
-A-Theta vector-mixing block.
+packet. The current particle/packet choices are electron, up quark, down quark,
+proton, and photon.
 
 ```text
 electron row:
@@ -124,10 +124,28 @@ quark rows:
   C2(fundamental) = 4/3
   H_CC = 1 in normalized compact-dual units
 
-A-Theta vector-mixing block:
-  H_AA = -omega^2
-  H_ThetaTheta = +mu^2
-  H_ATheta != 0
+proton packet:
+  p = simultaneous closure of (u, u, d)
+  canonical determinant basis:
+    c1 = e1
+    c2 = e2
+    c3 = e3
+  determinant line:
+    D = c1 wedge c2 wedge c3 in Lambda^3 V
+  visible carrier = singlet determinant line
+  locked charge:
+    m_total = 4 + 4 - 2 = 6
+    Q_total = 6/6 = +1
+
+  block matrix:
+    H_p =
+      [ H_up      0         0        B_1D ]
+      [ 0         H_up      0        B_2D ]
+      [ 0         0         H_down   B_3D ]
+      [ B_D1      B_D2      B_D3     H_DD ]
+
+  B_iD = D_Ci D_D T_K enforces C1 wedge C2 wedge C3 = D
+
 ```
 
 The display uses normalized response units for comparing row geometry:
@@ -166,6 +184,11 @@ A:
     determinant-lock numerator m = -2
     E_A = rho^2 sin(-2 phi_lock - tau)
 
+  proton packet:
+    Q = +1
+    determinant-lock numerator m = 6
+    E_A = rho^2 sin(6 phi_lock - tau)
+
 The quark rows do not use naked fractional powers of the base phase. The
 charge value is `Q=m/6`; the rendered compact character is the integer
 determinant-lock numerator `m` on the sixfold lock cover. Plotting
@@ -181,13 +204,19 @@ A-Theta:
   photon row:
     H_ATheta = 0 on the decoupled photon row
 
-  A-Theta block:
+  A-Theta sector:
     R_(A Theta) = H_ATheta * Theta * phase-orientation
 
 Tk:
   photon row:   R_Tk = 0
   electron row: R_Tk = norm(Theta, R_(u|A), R_(ATheta))
   quark rows:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)
+  proton:       R_Tk = norm(R_Tk(u1), R_Tk(u2), R_Tk(d), R_det, R_Q)
+
+Proton determinant closure:
+  R_det = ||c1 wedge c2 wedge c3||^2 - 1
+  R_Q   = 4 + 4 - 2 - 6
+  In the first implementation, c1=e1, c2=e2, c3=e3, so R_det=0 and R_Q=0.
 
 Carrier:
   quark rows:
@@ -213,7 +242,11 @@ Rep:
     R_rep(q_Q) = H_CC (q1^2 + q2^2)
                  [q1 cos(tau/2) + sign(Q) q2 sin(tau/2)]
 
-  A-Theta vector block:
+  proton determinant readout:
+    D = c1 wedge c2 wedge c3
+    R_rep(p) = D [q1 cos(tau/2) + q2 sin(tau/2)]
+
+  A-Theta sector readout:
     R_rep(ATheta) = Theta [V3 cos(tau) + V2 sin(tau)]
 ```
 

@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
 
     .app {
       min-height: 100vh;
@@ -55,7 +55,7 @@
 
     .topbar {
       display: grid;
-      grid-template-columns: minmax(260px, 1fr) auto auto;
+      grid-template-columns: minmax(260px, 1fr) auto minmax(190px, 260px) auto;
       gap: 14px;
       align-items: center;
       padding: 12px 16px;
@@ -113,6 +113,23 @@
       border: 1px solid var(--line);
       background: var(--button);
       color: var(--ink);
+    }
+
+    .select-control {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #0d141d;
+      padding: 7px 34px 7px 11px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-control:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(85, 215, 231, 0.18);
     }
 
     .main {
@@ -328,8 +345,8 @@
         <div class="toolbar" aria-label="Presentation">
           <div class="segmented" id="presentationButtons"></div>
         </div>
-        <div class="toolbar" aria-label="Response row">
-          <div class="segmented" id="modeButtons"></div>
+        <div class="toolbar" aria-label="Particle or packet">
+          <select class="select-control" id="modeSelect" aria-label="Particle or packet"></select>
         </div>
         <div class="toolbar" aria-label="Sector">
           <div class="segmented" id="sectorButtons"></div>
@@ -669,6 +686,7 @@ field-like readout:
 
     function evaluateConstraintPacket(rowKey, base, p, cfg) {
       const row = modes[rowKey];
+      if (row.components) return evaluateCompositePacket(rowKey, base, p, cfg);
       const theta = row.thetaDepth ? base.theta : 0;
       const charge = phaseWeight(row);
       const phase = charge ? phasePacket(base, p, cfg, charge) : { angle: 0, oriented: 0, even: 0 };
@@ -681,6 +699,39 @@ field-like readout:
       const closure = Math.hypot(theta * row.mu * row.mu, uAOwner, aTheta, carrierLoad);
 
       return { theta, phase: phase.oriented, phaseEven: phase.even, phaseAngle: phase.angle, schurUA, uAOwner, aTheta, carrierLoad, closure };
+    }
+
+    function evaluateCompositePacket(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const theta = row.thetaDepth ? base.theta : 0;
+      const charge = phaseWeight(row);
+      const phase = charge ? phasePacket(base, p, cfg, charge) : { angle: 0, oriented: 0, even: 0 };
+      const components = row.components.map((component) => evaluateConstraintPacket(component.mode, base, p, cfg));
+      const componentClosure = Math.hypot(...components.map((packet) => packet.closure));
+      const uAOwner = components.reduce((sum, packet) => sum + packet.uAOwner, 0);
+      const internalATheta = components.reduce((sum, packet) => sum + packet.aTheta, 0);
+      const aTheta = row.visibleDeterminant ? theta * Math.sin(phase.angle) : internalATheta;
+      const detResidual = row.detResidual ?? 0;
+      const chargeResidual = row.chargeResidual ?? 0;
+      const relativeResidual = row.relativeResidual ?? 0;
+      const closure = Math.hypot(componentClosure, detResidual, chargeResidual, relativeResidual);
+
+      return {
+        theta,
+        phase: phase.oriented,
+        phaseEven: phase.even,
+        phaseAngle: phase.angle,
+        schurUA: uAOwner,
+        uAOwner,
+        aTheta,
+        internalATheta,
+        carrierLoad: Math.hypot(detResidual, relativeResidual),
+        componentClosure,
+        detResidual,
+        chargeResidual,
+        relativeResidual,
+        closure
+      };
     }
 
     function compactFramePacket(base, cfg) {
@@ -709,6 +760,16 @@ field-like readout:
         const spinor = frame.q1 * Math.cos(frame.tau / 2) + handed * frame.q2 * Math.sin(frame.tau / 2);
         const carrier = row.carrierC2 ? row.carrierStiffness * row.carrierC2 * frame.s : frame.s;
         return carrier * spinor;
+      }
+      if (row.repType === "determinantSpinor") {
+        const handed = phaseWeight(row) < 0 ? -1 : 1;
+        const determinant = row.detAmplitude ?? 1;
+        return determinant * (frame.q1 * Math.cos(frame.tau / 2) + handed * frame.q2 * Math.sin(frame.tau / 2));
+      }
+      if (row.repType === "neutralPair") {
+        const protonRep = compactRepReadout("proton", base, p, cfg);
+        const electronRep = compactRepReadout("electron", base, p, cfg);
+        return protonRep * electronRep;
       }
       if (row.repType === "adjoint") {
         return frame.v3 * Math.cos(frame.tau) + frame.v2 * Math.sin(frame.tau);
@@ -895,6 +956,130 @@ normalized packet:
   compact rep readout = carrier * [q1 cos(tau/2) - q2 sin(tau/2)]
   Tk readout = norm(Theta, R_(u|A), R_(ATheta), R_C)`
       },
+      proton: {
+        label: "Proton",
+        name: "proton simultaneous closure packet",
+        chips: ["uud determinant", "Lambda^3 carrier", "Q=+1"],
+        description: "The proton is evaluated as one simultaneous closure packet: two up rows and one down row reclosed through the rank-three determinant carrier line. The visible phase is the determinant-closed charge-one character m=4+4-2=6, while Tk carries the three internal quark closure requirements at the same external node.",
+        thetaDepth: true,
+        phaseWinding: 1,
+        lockedCharge: 1,
+        lockedNumerator: 6,
+        visibleDeterminant: true,
+        detAmplitude: 1,
+        detResidual: 0,
+        chargeResidual: 0,
+        components: [
+          { mode: "upQuark", carrier: "e1" },
+          { mode: "upQuark", carrier: "e2" },
+          { mode: "downQuark", carrier: "e3" }
+        ],
+        repType: "determinantSpinor",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("proton", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response packet:
+  proton p = simultaneous closure of (u, u, d)
+
+compact data:
+  carrier V = C^3
+  canonical determinant basis:
+    c1 = e1
+    c2 = e2
+    c3 = e3
+  determinant line:
+    D = c1 wedge c2 wedge c3 in Lambda^3 V
+  visible carrier = singlet determinant line
+
+locked charge:
+  up:   Q = +2/3 = 4/6,  m1 = 4
+  up:   Q = +2/3 = 4/6,  m2 = 4
+  down: Q = -1/3 = -2/6, m3 = -2
+  total: Q = (4 + 4 - 2)/6 = +1
+  determinant-lock numerator m_total = 6
+
+matrix form:
+  X_p = (u1,A1,Theta1,C1,
+         u2,A2,Theta2,C2,
+         u3,A3,Theta3,C3,
+         D)
+
+  H_p =
+    [ H_up      0         0        B_1D ]
+    [ 0         H_up      0        B_2D ]
+    [ 0         0         H_down   B_3D ]
+    [ B_D1      B_D2      B_D3     H_DD ]
+
+  H_up and H_down are the quark row Hessian blocks.
+  B_iD = D_Ci D_D T_K enforces C1 wedge C2 wedge C3 = D.
+
+visible determinant readouts:
+  R_A(p) = rho^2 sin(6 phi_lock - tau)
+  R_(ATheta)(p) = Theta sin(6 phi_lock - tau)
+  R_rep(p) = det[c1 c2 c3] [q1 cos(tau/2) + q2 sin(tau/2)]
+
+simultaneous closure:
+  R_Tk(p) = norm(R_Tk(u1), R_Tk(u2), R_Tk(d), R_det, R_Q)
+  R_det = ||c1 wedge c2 wedge c3||^2 - 1 = 0 in canonical basis
+  R_Q = 4 + 4 - 2 - 6 = 0`
+      },
+      hydrogen: {
+        label: "Hydrogen",
+        name: "hydrogen neutral closure packet",
+        chips: ["p+e simultaneous", "neutral outside", "internal A survives"],
+        description: "Hydrogen is evaluated as one neutral simultaneous closure packet: the proton determinant packet and the electron row are imposed at the same compact-dual evaluation node. The external A character cancels, while Tk and A-Theta still carry the internal proton/electron closure requirements. The relative proton-electron closure residual is named here but set to zero until the relative-coordinate equation is derived.",
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 0,
+        lockedNumerator: 0,
+        visibleDeterminant: false,
+        detResidual: 0,
+        chargeResidual: 0,
+        relativeResidual: 0,
+        components: [
+          { mode: "proton", role: "determinant-nucleus" },
+          { mode: "electron", role: "electron-row" }
+        ],
+        repType: "neutralPair",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("hydrogen", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response packet:
+  hydrogen H = simultaneous closure of (proton, electron)
+
+compact-dual packet:
+  X_H = (X_p, X_e, R_Q, R_rel)
+
+  H_H =
+    [ H_p      0        B_pQ      B_prel ]
+    [ 0        H_e      B_eQ      B_erel ]
+    [ B_Qp     B_Qe     H_QQ      0      ]
+    [ B_relp   B_rele   0         H_rel  ]
+
+charge closure:
+  proton determinant numerator:  m_p = +6
+  electron numerator:            m_e = -6
+  total:                         m_H = 0
+  Q_H = (6 - 6)/6 = 0
+
+external readouts:
+  R_A(H) = 0
+  The neutral packet has no external phase character.
+
+internal simultaneous readouts:
+  R_(ATheta)(H) = R_(ATheta)(p) + R_(ATheta)(e)
+  R_rep(H) = R_rep(p) R_rep(e)
+
+Tk closure:
+  R_Tk(H) = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
+  R_Q = 6 - 6 = 0
+  R_rel is the relative proton-electron closure residual.
+
+first canonical display:
+  R_rel = 0
+  This means the viewer is testing the neutral packet at one evaluation node;
+  it is not yet an orbital or separated-center atom.`
+      },
       photon: {
         label: "Photon",
         name: "photon response row",
@@ -932,43 +1117,6 @@ normalized display:
   Theta readout = 0
   mixed readout = 0
   closure-depth residual = 0`
-      },
-      vectorMix: {
-        label: "A-Theta",
-        name: "A-Theta vector mixing block",
-        chips: ["vector block", "A-Theta", "depth coupling"],
-        description: "The A-Theta block is the DRK vector-mixing interface. It is where phase response couples to radial depth for the electroweak vector split; the photon is the decoupled direction inside this block.",
-        thetaDepth: true,
-        phaseWinding: 1,
-        omega: 1,
-        mu: 1,
-        lambda: 0,
-        hUA: 0,
-        hATheta: 1,
-        transportWeld: false,
-        repType: "depthAdjoint",
-        energy(sectorKey, sector, base, p, cfg) {
-          return drkRowEnergy("vectorMix", sectorKey, sector, base, p, cfg);
-        },
-        equations: `response block:
-  A-Theta vector mixing
-
-DRK data:
-  H_AA = -omega^2
-  H_ThetaTheta = +mu^2
-  H_ATheta != 0
-
-eigen-block:
-  [ -omega^2      H_ATheta ]
-  [ H_ThetaA      +mu^2    ]
-
-normalized display:
-  omega = mu = |H_ATheta| = 1
-  mixed readout = H_ATheta Theta sin(phi - tau)
-
-note:
-  photon is the H_ATheta=0 decoupled direction
-  electron is the u-A charged matter row, not this block`
       }
     };
 
@@ -1009,6 +1157,8 @@ row readout:
   electron: R_A = rho^2 sin(-phi - tau)
   up quark: R_A = rho^2 sin(4 phi_lock - tau), Q=4/6
   down quark: R_A = rho^2 sin(-2 phi_lock - tau), Q=-2/6
+  proton: R_A = rho^2 sin(6 phi_lock - tau), Q=+1
+  hydrogen: R_A = 0 externally; internal A remains inside p+e closure
 
 reciprocal force:
   F_A = - grad_g E_A`
@@ -1037,6 +1187,8 @@ current rows:
   photon:  H_ATheta = 0 on the decoupled photon row
   electron: H_ATheta readout is active
   quarks:   H_ATheta readout is active, with locked charge Q
+  proton:   determinant-closed H_ATheta readout is active
+  hydrogen: internal neutral-pair H_ATheta = R_(ATheta)(p)+R_(ATheta)(e)
   A-Theta: H_ATheta vector block
 
 stiffness readout:
@@ -1069,6 +1221,13 @@ stiffness readout:
     R_rep(q_Q) = H_CC (q1^2 + q2^2)
                  [q1 cos(tau/2) + sign(Q) q2 sin(tau/2)]
 
+  proton determinant readout:
+    D = c1 wedge c2 wedge c3 in Lambda^3 C^3
+    R_rep(p) = D [q1 cos(tau/2) + q2 sin(tau/2)]
+
+  hydrogen neutral-pair readout:
+    R_rep(H) = R_rep(p) R_rep(e)
+
   vector A-Theta block:
     R_rep(ATheta) = Theta [V3 cos(tau) + V2 sin(tau)]`
       },
@@ -1087,7 +1246,9 @@ stiffness readout:
 current rows:
   photon:  R_Tk = 0
   electron: R_Tk = norm(Theta, R_(u|A), R_(ATheta))
-  quarks:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)`
+  quarks:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)
+  proton:   R_Tk = norm(R_Tk(u1), R_Tk(u2), R_Tk(d), R_det, R_Q)
+  hydrogen: R_Tk = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)`
       }
     };
 
@@ -1191,7 +1352,7 @@ current rows:
     };
 
     const presentationButtons = document.getElementById("presentationButtons");
-    const modeButtons = document.getElementById("modeButtons");
+    const modeSelect = document.getElementById("modeSelect");
     const sectorButtons = document.getElementById("sectorButtons");
     const activeTitle = document.getElementById("activeTitle");
     const activeDescription = document.getElementById("activeDescription");
@@ -1821,13 +1982,22 @@ current rows:
       });
     }
 
+    function makeModeSelect() {
+      modeSelect.innerHTML = "";
+      Object.entries(modes).forEach(([key, mode]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = mode.label;
+        modeSelect.appendChild(option);
+      });
+      modeSelect.value = state.mode;
+    }
+
     function syncButtons() {
       [...presentationButtons.querySelectorAll("button")].forEach((button) => {
         button.setAttribute("aria-pressed", button.dataset.key === state.presentation ? "true" : "false");
       });
-      [...modeButtons.querySelectorAll("button")].forEach((button) => {
-        button.setAttribute("aria-pressed", button.dataset.key === state.mode ? "true" : "false");
-      });
+      modeSelect.value = state.mode;
       [...sectorButtons.querySelectorAll("button")].forEach((button) => {
         button.setAttribute("aria-pressed", button.dataset.key === state.sector ? "true" : "false");
       });
@@ -1886,7 +2056,6 @@ current controls:
     function setMode(key) {
       state.mode = key;
       if (key === "photon") state.sector = "phase";
-      if (key === "vectorMix") state.sector = "mixed";
       syncButtons();
       updateSidebar();
       resetReadout();
@@ -1905,7 +2074,7 @@ current controls:
 
     function init() {
       makeSegmented(presentationButtons, presentations, state.presentation, setPresentation);
-      makeSegmented(modeButtons, modes, state.mode, setMode);
+      makeModeSelect();
       makeSegmented(sectorButtons, sectors, state.sector, setSector);
 
       const hash = location.hash.replace("#", "");
@@ -1915,6 +2084,7 @@ current controls:
         if (sectors[sector]) state.sector = sector;
         if (modes[mode]) state.mode = mode;
       }
+      makeModeSelect();
 
       controls.window.addEventListener("input", (event) => {
         state.window = Number(event.target.value);
@@ -1952,6 +2122,9 @@ current controls:
         state.showVectors = !state.showVectors;
         syncControls();
         draw();
+      });
+      modeSelect.addEventListener("change", (event) => {
+        setMode(event.target.value);
       });
 
       canvas.addEventListener("mousemove", updateHover);
