@@ -328,6 +328,9 @@
         <div class="toolbar" aria-label="Presentation">
           <div class="segmented" id="presentationButtons"></div>
         </div>
+        <div class="toolbar" aria-label="Response row">
+          <div class="segmented" id="modeButtons"></div>
+        </div>
         <div class="toolbar" aria-label="Sector">
           <div class="segmented" id="sectorButtons"></div>
           <button class="control-button" id="contourToggle" aria-pressed="true">Contours</button>
@@ -373,7 +376,7 @@
 
       <aside>
         <section class="side-section">
-          <h2 id="activeTitle">Contrast Energy</h2>
+          <h2 id="activeTitle">Response Packet</h2>
           <p id="activeDescription"></p>
           <div class="chip-row" id="activeChips"></div>
         </section>
@@ -384,10 +387,10 @@
             <div class="readout"><span>Presentation</span><strong id="readPresentation">-</strong></div>
             <div class="readout"><span>Sector</span><strong id="readSector">-</strong></div>
             <div class="readout"><span>Coordinates</span><strong id="readCoord">-</strong></div>
-            <div class="readout"><span>Energy E</span><strong id="readEnergy">-</strong></div>
-            <div class="readout"><span>|force|</span><strong id="readForce">-</strong></div>
-            <div class="readout"><span>|Tk delta|</span><strong id="readTk">-</strong></div>
-            <div class="readout"><span>stiffness</span><strong id="readStiffness">-</strong></div>
+            <div class="readout"><span id="readEnergyLabel">selected readout</span><strong id="readEnergy">-</strong></div>
+            <div class="readout"><span id="readForceLabel">|force|</span><strong id="readForce">-</strong></div>
+            <div class="readout"><span id="readTkLabel">|Tk delta|</span><strong id="readTk">-</strong></div>
+            <div class="readout"><span id="readStiffnessLabel">stiffness</span><strong id="readStiffness">-</strong></div>
             <div class="readout"><span>rho</span><strong id="readRho">-</strong></div>
           </div>
         </section>
@@ -440,6 +443,7 @@ Vectors are projected force directions.</div>
 
     const state = {
       presentation: "ch2",
+      mode: "electron",
       sector: "theta",
       window: 1.65,
       evalStep: 0,
@@ -466,7 +470,10 @@ Vectors are projected force directions.</div>
           return {
             x: x * scale,
             y: y * scale,
+            responseX: x * scale,
+            responseY: y * scale,
             r2: rho * rho,
+            thetaR2: rho * rho,
             rho,
             displayRadius: chi,
             admissible: true,
@@ -502,20 +509,25 @@ metric readout:
         label: "CP2",
         name: "CP2 compact reading",
         chips: ["algebra side", "compact", "finite packet"],
-        description: "The compact reading. The displayed radius is the compact projective angle psi; the affine radius is rho=tan(psi), and the projective closure occurs at finite psi=pi/2.",
-        metricName: "psi-plane readout; rho=tan(psi)",
+        description: "The compact reading. The displayed radius is the compact projective angle psi. Response rows are evaluated on the normalized compact coordinate q=sin(psi), while the contrast depth is read from the affine radius rho=tan(psi).",
+        metricName: "psi-plane readout; q=sin(psi), rho=tan(psi)",
         closureRadius: Math.PI / 2,
         map(x, y) {
           const psi = Math.hypot(x, y);
           const admissible = psi < Math.PI / 2 - 0.004;
           const safePsi = Math.min(psi, Math.PI / 2 - 0.004);
-          const rho = Math.tan(safePsi);
-          const scale = psi > 1e-9 ? rho / psi : 1;
+          const affineRho = Math.tan(safePsi);
+          const compactRadius = Math.sin(safePsi);
+          const scale = psi > 1e-9 ? compactRadius / psi : 1;
           return {
             x: x * scale,
             y: y * scale,
-            r2: rho * rho,
-            rho,
+            responseX: x * scale,
+            responseY: y * scale,
+            r2: compactRadius * compactRadius,
+            thetaR2: affineRho * affineRho,
+            rho: compactRadius,
+            affineRho,
             displayRadius: psi,
             admissible,
             coordinateName: "psi"
@@ -535,6 +547,7 @@ metric readout:
         equations: `CP2 reading:
   epsilon = -1
   display radius psi in [0,pi/2)
+  compact response radius q = sin(psi)
   affine radius rho = tan(psi)
   B_epsilon(z,z) = 1 + rho^2
   K_epsilon(z,z) = (1 + rho^2)^(-3)
@@ -548,41 +561,414 @@ metric readout:
       },
       spacetime: {
         label: "3+1",
-        name: "3+1 projected reading",
-        chips: ["presentation", "spatial adjacency", "not primitive"],
-        description: "A 3+1 presentation of the same response data. The axes are spatial adjacency coordinates; the energy and force readouts still come from the compact-dual response packet.",
-        metricName: "spatial projection",
+        name: "3+1 Pauli-bilinear projection",
+        chips: ["projected frame", "Pauli bilinears", "lossy readout"],
+        description: "A 3+1 presentation of the compact frame. The canvas is an unbounded spatial chart (X3,X2); it is compactified smoothly into bounded bilinears (V3,V2) before the compact frame coordinate q=(u,iv) is recovered.",
+        metricName: "spatial chart (X3,X2) -> compact (V3,V2)",
         map(x, y) {
-          const r2 = x * x + y * y;
+          const chartRadius = Math.hypot(x, y);
+          const compactS = Math.tanh(chartRadius);
+          const compactScale = chartRadius > 1e-9 ? compactS / chartRadius : 1;
+          const compactV3 = x * compactScale;
+          const compactV2 = y * compactScale;
+          const projectedPhase = compactS > 1e-9 ? Math.atan2(compactV2, compactV3) : 0;
+          const u2 = Math.max(0, (compactS + compactV3) / 2);
+          const v2frame = Math.max(0, (compactS - compactV3) / 2);
+          const u = Math.sqrt(u2);
+          const vSign = compactV2 < 0 ? -1 : 1;
+          const v = vSign * Math.sqrt(v2frame);
+          const v1 = 0;
+          const projectedV2 = 2 * u * v;
+          const projectedV3 = u * u - v * v;
+          const spatialNorm = Math.hypot(v1, projectedV2, projectedV3);
           return {
-            x,
-            y,
-            r2,
-            rho: Math.sqrt(Math.max(0, r2)),
-            displayRadius: Math.sqrt(Math.max(0, r2)),
+            x: projectedV3,
+            y: projectedV2,
+            responseX: u,
+            responseY: v,
+            phaseAngle: projectedPhase,
+            r2: compactS,
+            thetaR2: compactS,
+            rho: Math.sqrt(compactS),
+            displayRadius: chartRadius,
+            spacetime: {
+              S: compactS,
+              V1: v1,
+              V2: projectedV2,
+              V3: projectedV3,
+              chartX3: x,
+              chartX2: y,
+              lorentz: compactS * compactS - spatialNorm * spatialNorm
+            },
             admissible: true,
-            coordinateName: "r"
+            coordinateName: "X"
           };
         },
         theta(r2) {
-          return 1.5 * Math.log(1 + 0.55 * r2);
+          return 1.5 * Math.log(1 + r2);
         },
         metricScale() {
           return 1;
         },
         sampleR2ForWindow(windowRadius) {
-          return windowRadius * windowRadius;
+          return Math.tanh(windowRadius);
         },
         equations: `3+1 projected reading:
-  p = spatial presentation of the state packet
-  x,y are adjacency coordinates in the chosen display plane
+  canvas coordinates:
+    X3, X2 in an unbounded spatial chart
 
-contrast is not imported from classical fields:
-  E_sigma(x,y) = projected compact-dual contrast
+  compact spatial readout:
+    R = sqrt(X2^2 + X3^2)
+    S = tanh(R)
+    (V3,V2) = (tanh(R)/R)(X3,X2)
+    beta = atan2(V2,V3)
+
+  recovered compact-frame slice:
+    q = (u, i v)
+    u^2 = (S + V3)/2
+    v^2 = (S - V3)/2
+
+  Hermitian square:
+    q q^dagger = (1/2) S I + (1/2) sum V_i sigma_i
+
+  projected components on this slice:
+    S  = u^2 + v^2 <= 1
+    V1 = 0
+    V2 = 2uv
+    V3 = u^2 - v^2
+
+  compact-dual contrast after projection:
+    Theta_3+1 = (3/2) log(1 + S)
+
+  projected phase:
+    A and A-Theta use beta, not a square-root half-angle branch
 
 field-like readout:
   F_sigma = - grad E_sigma
-  classical names are assigned after projection`
+  this is a projected response, not a primitive field`
+      }
+    };
+
+    function phaseAngleOf(p) {
+      return Number.isFinite(p.phaseAngle) ? p.phaseAngle : Math.atan2(p.y, p.x);
+    }
+
+    function phasePacket(base, p, cfg, winding = 1) {
+      const phase = phaseAngleOf(p);
+      const angle = winding * phase - cfg.evalStep;
+      return {
+        angle,
+        oriented: base.r2 * Math.sin(angle),
+        even: base.r2 * (1 - Math.cos(angle))
+      };
+    }
+
+    function phaseWeight(row) {
+      return Number.isFinite(row.lockedNumerator) ? row.lockedNumerator : row.phaseWinding;
+    }
+
+    function evaluateConstraintPacket(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const theta = row.thetaDepth ? base.theta : 0;
+      const charge = phaseWeight(row);
+      const phase = charge ? phasePacket(base, p, cfg, charge) : { angle: 0, oriented: 0, even: 0 };
+      const omega2 = row.omega * row.omega;
+      const schurUA = row.hUA === 0 ? 0 : (row.hUA * row.hUA) / (omega2 + row.lambda);
+      const uAOwner = row.transportWeld ? schurUA * phase.even : 0;
+      const aTheta = row.hATheta === 0 ? 0 : row.hATheta * theta * Math.sin(phase.angle);
+      const frame = compactFramePacket(base, cfg);
+      const carrierLoad = row.carrierC2 ? row.carrierStiffness * row.carrierC2 * frame.s : 0;
+      const closure = Math.hypot(theta * row.mu * row.mu, uAOwner, aTheta, carrierLoad);
+
+      return { theta, phase: phase.oriented, phaseEven: phase.even, phaseAngle: phase.angle, schurUA, uAOwner, aTheta, carrierLoad, closure };
+    }
+
+    function compactFramePacket(base, cfg) {
+      const q1 = base.responseX ?? base.x;
+      const q2 = base.responseY ?? base.y;
+      const s = q1 * q1 + q2 * q2;
+      return {
+        q1,
+        q2,
+        s,
+        v2: 2 * q1 * q2,
+        v3: q1 * q1 - q2 * q2,
+        tau: cfg.evalStep
+      };
+    }
+
+    function compactRepReadout(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const frame = compactFramePacket(base, cfg);
+      if (row.repType === "spinor") {
+        const handed = phaseWeight(row) < 0 ? -1 : 1;
+        return frame.q1 * Math.cos(frame.tau / 2) + handed * frame.q2 * Math.sin(frame.tau / 2);
+      }
+      if (row.repType === "tripletSpinor") {
+        const handed = phaseWeight(row) < 0 ? -1 : 1;
+        const spinor = frame.q1 * Math.cos(frame.tau / 2) + handed * frame.q2 * Math.sin(frame.tau / 2);
+        const carrier = row.carrierC2 ? row.carrierStiffness * row.carrierC2 * frame.s : frame.s;
+        return carrier * spinor;
+      }
+      if (row.repType === "adjoint") {
+        return frame.v3 * Math.cos(frame.tau) + frame.v2 * Math.sin(frame.tau);
+      }
+      if (row.repType === "depthAdjoint") {
+        return base.theta * (frame.v3 * Math.cos(frame.tau) + frame.v2 * Math.sin(frame.tau));
+      }
+      return 0;
+    }
+
+    function drkRowEnergy(rowKey, sectorKey, sector, base, p, cfg) {
+      const row = modes[rowKey];
+      const packet = evaluateConstraintPacket(rowKey, base, p, cfg);
+
+      if (sectorKey === "theta") return packet.theta;
+      if (sectorKey === "phase") return packet.phase;
+      if (sectorKey === "mixed") return packet.aTheta;
+      if (sectorKey === "rep") return compactRepReadout(rowKey, base, p, cfg);
+      if (sectorKey === "closure") return packet.closure;
+      return sector.energy(base, p, cfg);
+    }
+
+    const modes = {
+      electron: {
+        label: "Electron",
+        name: "electron response row",
+        chips: ["charged matter", "u-A welded", "Theta depth"],
+        description: "The electron row is evaluated as one constraint packet. It has phase winding, noncompact Theta depth, and the A-Theta charge-depth response carried by the jet. The u-A Schur block remains the charged-matter closure owner.",
+        thetaDepth: true,
+        phaseWinding: -1,
+        omega: 1,
+        mu: 1,
+        lambda: 0,
+        hUA: 1,
+        hATheta: 1,
+        transportWeld: true,
+        repType: "spinor",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("electron", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response row:
+  electron e-
+
+DRK data:
+  H_AA = -omega^2
+  H_ThetaTheta = +mu^2
+  H_(u|A)(lambda) = H_uu + |H_uA|^2/(omega^2 + lambda)
+  H_ATheta couples phase/charge depth in the response jet
+  Q = -1 phase winding
+  Theta_e != 0
+
+constraint matrix used here:
+  sectors = (u, A, Theta)
+
+  [ H_uu      H_uA        H_uTheta ]
+  [ H_Au     -omega^2     H_ATheta ]
+  [ H_Thetau H_ThetaA    +mu^2    ]
+
+Schur elimination:
+  R_(u|A) = (|H_uA|^2/(omega^2 + lambda)) R_A
+
+normalized packet:
+  omega = mu = |H_uA| = |H_ATheta| = 1
+  oriented A readout = rho^2 sin(-phi - tau)
+  closure A residual = rho^2 [1 - cos(-phi - tau)]
+  A-Theta readout = H_ATheta Theta sin(-phi - tau)
+  compact rep readout = q1 cos(tau/2) - q2 sin(tau/2)
+  Theta readout = Theta
+  Tk readout = norm(Theta, R_(u|A), R_(ATheta))`
+      },
+      upQuark: {
+        label: "Up quark",
+        name: "up-quark response row",
+        chips: ["charged matter", "rank-three carrier", "Q=+2/3"],
+        description: "The up-quark row is the charged matter packet with the rank-three compact carrier attached. Its charge is Q=+2/3, read as the integer character m=4 on the sixfold determinant-lock cover, and its Tk packet includes the compact carrier Hessian H_CC=(3/4)C2.",
+        thetaDepth: true,
+        phaseWinding: 1,
+        lockedCharge: 2 / 3,
+        lockedNumerator: 4,
+        omega: 1,
+        mu: 1,
+        lambda: 0,
+        hUA: 1,
+        hATheta: 1,
+        transportWeld: true,
+        carrierC2: 4 / 3,
+        carrierStiffness: 3 / 4,
+        repType: "tripletSpinor",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("upQuark", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response row:
+  up quark u
+
+compact data:
+  carrier V = C^3
+  frame E = C^2
+  carrier row = triplet
+  spin frame = spinor
+  locked charge Q = +2/3
+  determinant-lock numerator m = 4
+
+DRK data:
+  H_AA = -omega^2
+  H_ThetaTheta = +mu^2
+  H_(u|A)(lambda) = H_uu + |H_uA|^2/(omega^2 + lambda)
+  H_ATheta couples phase/charge depth in the response jet
+  H_CC = (3/4) C2 on the non-singlet carrier
+
+constraint matrix used here:
+  sectors = (u, A, Theta, C)
+
+  [ H_uu      H_uA        H_uTheta     H_uC     ]
+  [ H_Au     -omega^2     H_ATheta     0        ]
+  [ H_Thetau H_ThetaA    +mu^2         H_ThetaC ]
+  [ H_Cu      0           H_CTheta     H_CC     ]
+
+normalized packet:
+  omega = mu = |H_uA| = |H_ATheta| = 1
+  C2(fundamental) = 4/3
+  H_CC = (3/4)(4/3) = 1
+  oriented A readout = rho^2 sin(4 phi_lock - tau)
+  closure A residual = rho^2 [1 - cos(4 phi_lock - tau)]
+  A-Theta readout = H_ATheta Theta sin(4 phi_lock - tau)
+  carrier readout = H_CC (q1^2 + q2^2)
+  compact rep readout = carrier * [q1 cos(tau/2) + q2 sin(tau/2)]
+  Tk readout = norm(Theta, R_(u|A), R_(ATheta), R_C)`
+      },
+      downQuark: {
+        label: "Down quark",
+        name: "down-quark response row",
+        chips: ["charged matter", "rank-three carrier", "Q=-1/3"],
+        description: "The down-quark row is the charged matter packet with the rank-three compact carrier attached. Its charge is Q=-1/3, read as the integer character m=-2 on the sixfold determinant-lock cover, and its Tk packet includes the compact carrier Hessian H_CC=(3/4)C2.",
+        thetaDepth: true,
+        phaseWinding: -1,
+        lockedCharge: -1 / 3,
+        lockedNumerator: -2,
+        omega: 1,
+        mu: 1,
+        lambda: 0,
+        hUA: 1,
+        hATheta: 1,
+        transportWeld: true,
+        carrierC2: 4 / 3,
+        carrierStiffness: 3 / 4,
+        repType: "tripletSpinor",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("downQuark", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response row:
+  down quark d
+
+compact data:
+  carrier V = C^3
+  frame E = C^2
+  carrier row = triplet
+  spin frame = spinor
+  locked charge Q = -1/3
+  determinant-lock numerator m = -2
+
+DRK data:
+  H_AA = -omega^2
+  H_ThetaTheta = +mu^2
+  H_(u|A)(lambda) = H_uu + |H_uA|^2/(omega^2 + lambda)
+  H_ATheta couples phase/charge depth in the response jet
+  H_CC = (3/4) C2 on the non-singlet carrier
+
+constraint matrix used here:
+  sectors = (u, A, Theta, C)
+
+  [ H_uu      H_uA        H_uTheta     H_uC     ]
+  [ H_Au     -omega^2     H_ATheta     0        ]
+  [ H_Thetau H_ThetaA    +mu^2         H_ThetaC ]
+  [ H_Cu      0           H_CTheta     H_CC     ]
+
+normalized packet:
+  omega = mu = |H_uA| = |H_ATheta| = 1
+  C2(fundamental) = 4/3
+  H_CC = (3/4)(4/3) = 1
+  oriented A readout = rho^2 sin(-2 phi_lock - tau)
+  closure A residual = rho^2 [1 - cos(-2 phi_lock - tau)]
+  A-Theta readout = H_ATheta Theta sin(-2 phi_lock - tau)
+  carrier readout = H_CC (q1^2 + q2^2)
+  compact rep readout = carrier * [q1 cos(tau/2) - q2 sin(tau/2)]
+  Tk readout = norm(Theta, R_(u|A), R_(ATheta), R_C)`
+      },
+      photon: {
+        label: "Photon",
+        name: "photon response row",
+        chips: ["pure A", "Theta-decoupled", "massless"],
+        description: "The photon row is the Theta-decoupled pure A response row: phase rotation with J_K^2=-1, no noncompact depth, no u-A matter weld, and no A-Theta mass coupling.",
+        thetaDepth: false,
+        phaseWinding: 1,
+        omega: 1,
+        mu: 0,
+        lambda: 0,
+        hUA: 0,
+        hATheta: 0,
+        transportWeld: false,
+        repType: "adjoint",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("photon", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response row:
+  photon gamma
+
+DRK data:
+  Psi_gamma = exp(J_K vartheta) Psi_0
+  J_K^2 = -1
+  D_A D_A Psi_gamma = - omega^2 Psi_gamma
+  Theta_gamma = 0
+  H_{A Theta} = 0
+  H_uA = 0 on the pure photon row
+
+normalized display:
+  omega = 1
+  vartheta = phi - tau
+  oriented A readout = rho^2 sin(vartheta)
+  closure A residual = rho^2 [1 - cos(vartheta)]
+  compact rep readout = V3 cos(tau) + V2 sin(tau)
+  Theta readout = 0
+  mixed readout = 0
+  closure-depth residual = 0`
+      },
+      vectorMix: {
+        label: "A-Theta",
+        name: "A-Theta vector mixing block",
+        chips: ["vector block", "A-Theta", "depth coupling"],
+        description: "The A-Theta block is the DRK vector-mixing interface. It is where phase response couples to radial depth for the electroweak vector split; the photon is the decoupled direction inside this block.",
+        thetaDepth: true,
+        phaseWinding: 1,
+        omega: 1,
+        mu: 1,
+        lambda: 0,
+        hUA: 0,
+        hATheta: 1,
+        transportWeld: false,
+        repType: "depthAdjoint",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("vectorMix", sectorKey, sector, base, p, cfg);
+        },
+        equations: `response block:
+  A-Theta vector mixing
+
+DRK data:
+  H_AA = -omega^2
+  H_ThetaTheta = +mu^2
+  H_ATheta != 0
+
+eigen-block:
+  [ -omega^2      H_ATheta ]
+  [ H_ThetaA      +mu^2    ]
+
+normalized display:
+  omega = mu = |H_ATheta| = 1
+  mixed readout = H_ATheta Theta sin(phi - tau)
+
+note:
+  photon is the H_ATheta=0 decoupled direction
+  electron is the u-A charged matter row, not this block`
       }
     };
 
@@ -609,41 +995,82 @@ Tk update:
         label: "A",
         name: "A phase sector",
         chips: ["phase", "orientation", "force readout"],
-        description: "A phase-sector readout. The energy is radial contrast plus an allowed compact-dual phase invariant.",
+        description: "A phase-sector readout. For response rows, this is the selected row's A residual. Schur-owner corrections are carried by the Tk closure packet.",
         energy(base, p, cfg) {
-          const phase = Math.atan2(p.y, p.x);
-          const phaseLock = 0.5 + 0.5 * Math.cos(2 * phase - cfg.evalStep);
-          return base.theta + 0.72 * base.r2 * phaseLock;
+          return phasePacket(base, p, cfg, 1).oriented;
         },
         equations: `A sector:
   phi = atan2(y,x)
-  I_A = rho^2 cos(2 phi - tau)
+  oriented A readout = rho^2 sin(n_A phi - tau)
+  closure A residual = rho^2 [1 - cos(n_A phi - tau)]
 
-energy readout:
-  E_A = Theta + 0.72 rho^2 * (1 + cos(2 phi - tau))/2
+row readout:
+  photon:  R_A = rho^2 sin(phi - tau)
+  electron: R_A = rho^2 sin(-phi - tau)
+  up quark: R_A = rho^2 sin(4 phi_lock - tau), Q=4/6
+  down quark: R_A = rho^2 sin(-2 phi_lock - tau), Q=-2/6
 
 reciprocal force:
   F_A = - grad_g E_A`
       },
       mixed: {
-        label: "Theta-A",
-        name: "Theta/A mixed Hessian sector",
-        chips: ["Hessian", "sector coupling", "stiffness"],
-        description: "A mixed response-sector readout. This highlights the Hessian-style stiffness between radial contrast and phase orientation.",
+        label: "A-Theta",
+        name: "A-Theta response sector",
+        chips: ["Hessian", "charge-depth", "stiffness"],
+        description: "The phase-depth cross-response H_ATheta. In the response jet this is the interface where charge/phase depth couples to radial contrast.",
         energy(base, p, cfg) {
           const phaseCross = 2 * p.x * p.y;
-          const osc = Math.sin(cfg.evalStep);
-          return base.theta + 0.55 * base.theta * phaseCross + 0.18 * osc * (p.x * p.x - p.y * p.y);
+          return base.theta * phaseCross;
         },
-        equations: `Theta/A mixed sector:
-  I_cross = 2xy
+        equations: `A-Theta response sector:
+  jet entry:
+    H_ATheta = D_Theta D_A T_K
 
-energy readout:
-  E_mix = Theta + 0.55 Theta I_cross
-          + 0.18 sin(tau)(x^2 - y^2)
+electron row:
+  R_(ATheta) = H_ATheta * Theta * phase-orientation
+  u-A remains in the Tk closure packet
+
+vector-mixing row:
+  R_(A Theta) = H_ATheta * Theta * phase-orientation
+
+current rows:
+  photon:  H_ATheta = 0 on the decoupled photon row
+  electron: H_ATheta readout is active
+  quarks:   H_ATheta readout is active, with locked charge Q
+  A-Theta: H_ATheta vector block
 
 stiffness readout:
-  M_sigma = trace_g Hess(E_mix)`
+  M_sigma = trace_g Hess(R_(ATheta))`
+      },
+      rep: {
+        label: "Rep",
+        name: "compact representation sector",
+        chips: ["compact frame", "finite mode", "spin/polarization"],
+        description: "The finite compact representation readout transported from the selected response row. The electron reads the frame doublet; the photon reads the adjoint Hermitian-square polarization component.",
+        energy(base, p, cfg) {
+          return compactRepReadout(state.mode, base, p, cfg);
+        },
+        equations: `Compact representation sector:
+  compact frame:
+    q = (q1, q2)
+
+  Hermitian-square / adjoint readout:
+    V2 = 2 q1 q2
+    V3 = q1^2 - q2^2
+
+  electron spin-frame readout:
+    R_rep(e-) = q1 cos(tau/2) - q2 sin(tau/2)
+
+  photon polarization readout:
+    R_rep(gamma) = V3 cos(tau) + V2 sin(tau)
+
+  quark carrier-frame readout:
+    H_CC = (3/4) C2
+    R_rep(q_Q) = H_CC (q1^2 + q2^2)
+                 [q1 cos(tau/2) + sign(Q) q2 sin(tau/2)]
+
+  vector A-Theta block:
+    R_rep(ATheta) = Theta [V3 cos(tau) + V2 sin(tau)]`
       },
       closure: {
         label: "Tk",
@@ -651,27 +1078,87 @@ stiffness readout:
         chips: ["closure", "next evaluation", "residual"],
         description: "A direct closure-residual readout. The energy includes a preferred next-evaluation shell, so the Tk map visibly pulls states toward closure.",
         energy(base, p, cfg) {
-          const target = 0.34 + 0.18 * Math.sin(cfg.evalStep);
-          const shell = base.r2 - target;
-          return base.theta + 1.25 * shell * shell;
+          return Math.abs(base.theta);
         },
         equations: `Tk residual sector:
-  target shell:
-    rho_*^2 = 0.34 + 0.18 sin(tau)
+  row closure residual:
+    R_Tk,row = selected-row depth residual
 
-energy:
-  E_Tk = Theta + 1.25 (rho^2 - rho_*^2)^2
-
-closure residual:
-  R_Tk = E(p_next) - E(p)`
+current rows:
+  photon:  R_Tk = 0
+  electron: R_Tk = norm(Theta, R_(u|A), R_(ATheta))
+  quarks:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)`
       }
     };
 
     const panels = [
-      { key: "energy", title: "Contrast Energy", subtitle: "E_sigma(p)" },
+      { key: "energy", title: "Selected Readout", subtitle: "R_sigma(p)" },
       { key: "tk", title: "Tk Closure Update", subtitle: "|delta_Tk| and residual" },
       { key: "force", title: "Reciprocal Force", subtitle: "|-grad_g E_sigma|" }
     ];
+
+    const sectorReadoutMeta = {
+      theta: {
+        energyTitle: "Theta Contrast",
+        energySubtitle: "R_Theta(p) = Theta",
+        energyLabel: "Theta R",
+        forceTitle: "Theta Response Force",
+        forceSubtitle: "|-grad_g R_Theta|",
+        forceLabel: "|Theta force|",
+        tkTitle: "Theta Tk Update",
+        tkSubtitle: "|delta_Tk| from R_Theta",
+        tkLabel: "|Theta Tk|",
+        stiffnessLabel: "Theta stiffness"
+      },
+      phase: {
+        energyTitle: "A Phase Response",
+        energySubtitle: "R_A(p)",
+        energyLabel: "A residual",
+        forceTitle: "A Response Force",
+        forceSubtitle: "|-grad_g R_A|",
+        forceLabel: "|A force|",
+        tkTitle: "A Tk Update",
+        tkSubtitle: "|delta_Tk| from R_A",
+        tkLabel: "|A Tk|",
+        stiffnessLabel: "A stiffness"
+      },
+      mixed: {
+        energyTitle: "A-Theta Response",
+        energySubtitle: "signed R_(ATheta)(p)",
+        energyLabel: "A-Theta R",
+        forceTitle: "A-Theta Response Force",
+        forceSubtitle: "|-grad_g R_(ATheta)|",
+        forceLabel: "|A-Theta force|",
+        tkTitle: "A-Theta Tk Update",
+        tkSubtitle: "|delta_Tk| from R_(ATheta)",
+        tkLabel: "|A-Theta Tk|",
+        stiffnessLabel: "A-Theta stiffness"
+      },
+      rep: {
+        energyTitle: "Compact Representation",
+        energySubtitle: "finite frame readout R_rep(p)",
+        energyLabel: "Rep R",
+        forceTitle: "Representation Gradient",
+        forceSubtitle: "|-grad_g R_rep|",
+        forceLabel: "|Rep force|",
+        tkTitle: "Rep Tk Update",
+        tkSubtitle: "|delta_Tk| from R_rep",
+        tkLabel: "|Rep Tk|",
+        stiffnessLabel: "Rep stiffness"
+      },
+      closure: {
+        energyTitle: "Tk Closure Residual",
+        energySubtitle: "R_Tk,row(p)",
+        energyLabel: "Tk residual",
+        forceTitle: "Closure Gradient",
+        forceSubtitle: "|-grad_g R_Tk|",
+        forceLabel: "|Tk force|",
+        tkTitle: "Tk Closure Update",
+        tkSubtitle: "|delta_Tk| and next residual",
+        tkLabel: "|Tk delta|",
+        stiffnessLabel: "Tk stiffness"
+      }
+    };
 
     const controls = {
       window: document.getElementById("window"),
@@ -696,10 +1183,15 @@ closure residual:
       force: document.getElementById("readForce"),
       tk: document.getElementById("readTk"),
       stiffness: document.getElementById("readStiffness"),
-      rho: document.getElementById("readRho")
+      rho: document.getElementById("readRho"),
+      energyLabel: document.getElementById("readEnergyLabel"),
+      forceLabel: document.getElementById("readForceLabel"),
+      tkLabel: document.getElementById("readTkLabel"),
+      stiffnessLabel: document.getElementById("readStiffnessLabel")
     };
 
     const presentationButtons = document.getElementById("presentationButtons");
+    const modeButtons = document.getElementById("modeButtons");
     const sectorButtons = document.getElementById("sectorButtons");
     const activeTitle = document.getElementById("activeTitle");
     const activeDescription = document.getElementById("activeDescription");
@@ -717,20 +1209,43 @@ closure residual:
       return n.toFixed(digits);
     }
 
+    function formatScale(n) {
+      if (!Number.isFinite(n)) return "-";
+      if (Math.abs(n) >= 100 || (Math.abs(n) > 0 && Math.abs(n) < 0.01)) return n.toExponential(1);
+      return n.toFixed(2);
+    }
+
+    function currentReadoutMeta() {
+      return sectorReadoutMeta[state.sector] || sectorReadoutMeta.theta;
+    }
+
+    function panelTitle(panel) {
+      const meta = currentReadoutMeta();
+      if (panel.key === "energy") return { title: meta.energyTitle, subtitle: meta.energySubtitle };
+      if (panel.key === "tk") return { title: meta.tkTitle, subtitle: meta.tkSubtitle };
+      if (panel.key === "force") return { title: meta.forceTitle, subtitle: meta.forceSubtitle };
+      return { title: panel.title, subtitle: panel.subtitle };
+    }
+
     function baseAt(x, y) {
       const presentation = presentations[state.presentation];
       const mapped = presentation.map(x, y);
-      const theta = mapped.admissible ? presentation.theta(mapped.r2, mapped) : NaN;
+      const theta = mapped.admissible ? presentation.theta(mapped.thetaR2 ?? mapped.r2, mapped) : NaN;
       const metricScale = presentation.metricScale(mapped.r2, mapped);
       return {
         displayX: x,
         displayY: y,
         x: mapped.x,
         y: mapped.y,
+        responseX: mapped.responseX ?? mapped.x,
+        responseY: mapped.responseY ?? mapped.y,
+        phaseAngle: mapped.phaseAngle,
         r2: mapped.r2,
         rho: mapped.rho,
+        affineRho: mapped.affineRho,
         displayRadius: mapped.displayRadius,
         coordinateName: mapped.coordinateName,
+        spacetime: mapped.spacetime,
         theta,
         metricScale,
         admissible: mapped.admissible
@@ -740,7 +1255,11 @@ closure residual:
     function energyAt(x, y) {
       const base = baseAt(x, y);
       if (!base.admissible) return NaN;
-      return sectors[state.sector].energy(base, { x: base.x, y: base.y, displayX: x, displayY: y }, state);
+      const sector = sectors[state.sector];
+      const mode = modes[state.mode];
+      const p = { x: base.responseX, y: base.responseY, phaseAngle: base.phaseAngle, displayX: x, displayY: y, projectedX: base.x, projectedY: base.y };
+      if (mode.energy) return mode.energy(state.sector, sector, base, p, state);
+      return sector.energy(base, p, state);
     }
 
     function differentialAt(x, y) {
@@ -796,15 +1315,71 @@ closure residual:
       return 0;
     }
 
-    function normalizeValue(value, panelKey) {
-      if (!Number.isFinite(value)) return NaN;
+    function normalizationScale(panelKey) {
       const pres = presentations[state.presentation];
       const edgeR2 = pres.sampleR2ForWindow(state.window);
       const edgeTheta = pres.theta(Math.max(0, edgeR2));
       let max = Math.max(1, edgeTheta);
+      if ((state.sector === "phase" || state.sector === "rep") && panelKey === "energy") max = 1;
       if (panelKey === "tk") max = Math.max(0.08, max * 0.45);
       if (panelKey === "force") max = Math.max(1, max * 2.4);
+      return max;
+    }
+
+    function normalizeValue(value, panelKey) {
+      if (!Number.isFinite(value)) return NaN;
+      const max = normalizationScale(panelKey);
       return clamp((value * state.gain) / max, 0, 1);
+    }
+
+    function signedColorScale(panelKey) {
+      return panelKey === "energy" && (state.sector === "phase" || state.sector === "mixed" || state.sector === "rep");
+    }
+
+    function domainScaleLabel() {
+      if (state.presentation === "ch2") return `domain: chi in +/-${formatScale(state.window)}; rho=tanh(chi)`;
+      if (state.presentation === "cp2") return `domain: psi in +/-${formatScale(state.window)} rad; q=sin(psi)`;
+      return `domain: X3,X2 in +/-${formatScale(state.window)}; S=tanh(R)`;
+    }
+
+    function panelScaleInfo(panelKey) {
+      const meta = currentReadoutMeta();
+      const scale = normalizationScale(panelKey) / Math.max(0.001, state.gain);
+      const signed = signedColorScale(panelKey);
+      if (panelKey === "energy") {
+        return {
+          quantity: meta.energyLabel,
+          units: sectorUnits(state.sector),
+          left: signed ? `-${formatScale(scale)}` : "0",
+          mid: signed ? "0" : "",
+          right: formatScale(scale)
+        };
+      }
+      if (panelKey === "tk") {
+        return {
+          quantity: meta.tkLabel,
+          units: "closure-step response units",
+          left: "0",
+          mid: "",
+          right: formatScale(scale)
+        };
+      }
+      return {
+        quantity: meta.forceLabel,
+        units: `${sectorUnits(state.sector)} per display unit`,
+        left: "0",
+        mid: "",
+        right: formatScale(scale)
+      };
+    }
+
+    function sectorUnits(sectorKey) {
+      if (sectorKey === "theta") return "dimensionless contrast";
+      if (sectorKey === "phase") return "signed phase response";
+      if (sectorKey === "mixed") return "signed contrast-phase response";
+      if (sectorKey === "rep") return "dimensionless compact-frame response";
+      if (sectorKey === "closure") return "closure residual";
+      return "response units";
     }
 
     function heatColor(t) {
@@ -830,6 +1405,16 @@ closure residual:
         }
       }
       return "rgb(225,36,48)";
+    }
+
+    function colorForValue(value, panelKey) {
+      if (!Number.isFinite(value)) return "#020408";
+      if ((state.sector === "phase" || state.sector === "mixed" || state.sector === "rep") && panelKey === "energy") {
+        const signed = clamp((value * state.gain) / normalizationScale(panelKey), -1, 1);
+        return heatColor((signed + 1) / 2);
+      }
+      const t = normalizeValue(value, panelKey);
+      return Number.isFinite(t) ? heatColor(t) : "#020408";
     }
 
     function resizeCanvas() {
@@ -874,6 +1459,7 @@ closure residual:
     }
 
     function drawPanel(panel, x, y, w, h, titleH) {
+      const label = panelTitle(panel);
       roundedRect(x, y, w, h, 8);
       ctx.fillStyle = "#08101a";
       ctx.fill();
@@ -883,16 +1469,17 @@ closure residual:
 
       ctx.fillStyle = "#eef5fb";
       ctx.font = "700 14px Inter, system-ui, sans-serif";
-      ctx.fillText(panel.title, x + 14, y + 18);
+      ctx.fillText(label.title, x + 14, y + 18);
       ctx.fillStyle = "#8da0b5";
       ctx.font = "12px Inter, system-ui, sans-serif";
-      ctx.fillText(panel.subtitle, x + 14, y + 36);
+      ctx.fillText(label.subtitle, x + 14, y + 36);
 
       const mapX = x + 12;
       const mapY = y + titleH;
       const mapW = w - 24;
-      const mapH = h - titleH - 14;
-      const side = Math.max(160, Math.min(mapW, mapH));
+      const scaleH = 48;
+      const mapH = h - titleH - 14 - scaleH;
+      const side = Math.max(150, Math.min(mapW, mapH));
       const sx = mapX + (mapW - side) / 2;
       const sy = mapY + (mapH - side) / 2;
       const box = { panel, x: sx, y: sy, w: side, h: side };
@@ -903,6 +1490,7 @@ closure residual:
       if (state.showContours) drawContours(panel, sx, sy, side, side);
       if (state.showVectors && panel.key !== "energy") drawVectors(sx, sy, side, side);
       drawAxes(sx, sy, side, side);
+      drawPanelScale(panel, sx, sy + side + 10, side);
     }
 
     function drawHeat(panel, x, y, w, h) {
@@ -919,8 +1507,7 @@ closure residual:
             ctx.fillStyle = "#020408";
           } else {
             const raw = valueForPanel(diff, panel.key);
-            const t = normalizeValue(raw, panel.key);
-            ctx.fillStyle = Number.isFinite(t) ? heatColor(t) : "#020408";
+            ctx.fillStyle = colorForValue(raw, panel.key);
           }
           ctx.fillRect(x + i * cellW, y + j * cellH, Math.ceil(cellW) + 0.5, Math.ceil(cellH) + 0.5);
         }
@@ -964,10 +1551,13 @@ closure residual:
           ctx.stroke();
         }
       } else {
-        ctx.strokeStyle = "rgba(255,255,255,0.14)";
-        ctx.setLineDash([5, 6]);
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.setLineDash([4, 7]);
         ctx.beginPath();
-        ctx.arc(cx, cy, w / 2 - 0.5, 0, Math.PI * 2);
+        ctx.moveTo(x + w / 2, y + 10);
+        ctx.lineTo(x + w / 2, y + h - 10);
+        ctx.moveTo(x + 10, y + h / 2);
+        ctx.lineTo(x + w - 10, y + h / 2);
         ctx.stroke();
       }
       ctx.restore();
@@ -1073,8 +1663,41 @@ closure residual:
       ctx.restore();
     }
 
+    function drawPanelScale(panel, x, y, w) {
+      const info = panelScaleInfo(panel.key);
+      const barH = 8;
+      const labelY = y + 10;
+      const barY = y + 15;
+      ctx.save();
+      ctx.fillStyle = "rgba(238,245,251,0.76)";
+      ctx.font = "10px Inter, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`${info.quantity}: ${info.units}`, x, labelY);
+      for (let i = 0; i < w; i++) {
+        ctx.fillStyle = heatColor(i / Math.max(1, w - 1));
+        ctx.fillRect(x + i, barY, 1, barH);
+      }
+      ctx.strokeStyle = "rgba(238,245,251,0.22)";
+      ctx.strokeRect(x, barY, w, barH);
+      ctx.fillStyle = "rgba(238,245,251,0.68)";
+      ctx.font = "10px Inter, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(info.left, x, barY + 22);
+      if (info.mid) {
+        ctx.textAlign = "center";
+        ctx.fillText(info.mid, x + w / 2, barY + 22);
+      }
+      ctx.textAlign = "right";
+      ctx.fillText(info.right, x + w, barY + 22);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(141,160,181,0.82)";
+      ctx.fillText(domainScaleLabel(), x, barY + 36);
+      ctx.restore();
+    }
+
     function axisLabels() {
-      if (state.presentation === "spacetime") return { x: "x", y: "y" };
+      if (state.presentation === "spacetime") return { x: "X3", y: "X2" };
+      if (state.sector === "rep") return { x: "q1", y: "q2" };
       if (state.sector === "phase") return { x: "A1", y: "A2" };
       if (state.sector === "mixed") return { x: "Theta", y: "A" };
       return { x: "s1", y: "s2" };
@@ -1139,19 +1762,49 @@ closure residual:
     }
 
     function updateReadout(diff, panel) {
+      const meta = currentReadoutMeta();
+      const label = panelTitle(panel);
+      readout.energyLabel.textContent = meta.energyLabel;
+      readout.forceLabel.textContent = meta.forceLabel;
+      readout.tkLabel.textContent = meta.tkLabel;
+      readout.stiffnessLabel.textContent = meta.stiffnessLabel;
       readout.presentation.textContent = presentations[state.presentation].label;
       readout.sector.textContent = sectors[state.sector].label;
-      readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)} display`;
+      if (state.presentation === "spacetime") {
+        const st = diff.base.spacetime;
+        readout.coord.textContent = `X3 ${format(st.chartX3, 3)}, X2 ${format(st.chartX2, 3)} -> V3 ${format(st.V3, 3)}, V2 ${format(st.V2, 3)}`;
+      } else {
+        readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)} display`;
+      }
       readout.energy.textContent = format(diff.energy, 4);
       readout.force.textContent = format(diff.forceMag, 4);
       readout.tk.textContent = format(diff.tkDelta, 4);
       readout.stiffness.textContent = format(diff.stiffness, 4);
-      readout.rho.textContent = `${format(diff.base.rho, 4)} intrinsic`;
-      legendText.textContent = `${panel.title}: ${panel.subtitle}`;
+      if (state.presentation === "spacetime") {
+        const st = diff.base.spacetime;
+        readout.rho.textContent = `S ${format(st.S, 4)}, L ${format(st.lorentz, 3)}`;
+      } else {
+        readout.rho.textContent = `${format(diff.base.rho, 4)} intrinsic`;
+      }
+      legendText.textContent = `${label.title}: ${label.subtitle}`;
     }
 
     function resetReadout() {
-      Object.values(readout).forEach((el) => { el.textContent = "-"; });
+      const meta = currentReadoutMeta();
+      readout.energyLabel.textContent = meta.energyLabel;
+      readout.forceLabel.textContent = meta.forceLabel;
+      readout.tkLabel.textContent = meta.tkLabel;
+      readout.stiffnessLabel.textContent = meta.stiffnessLabel;
+      [
+        readout.presentation,
+        readout.sector,
+        readout.coord,
+        readout.energy,
+        readout.force,
+        readout.tk,
+        readout.stiffness,
+        readout.rho
+      ].forEach((el) => { el.textContent = "-"; });
       legendText.textContent = "low readout to high readout";
     }
 
@@ -1172,6 +1825,9 @@ closure residual:
       [...presentationButtons.querySelectorAll("button")].forEach((button) => {
         button.setAttribute("aria-pressed", button.dataset.key === state.presentation ? "true" : "false");
       });
+      [...modeButtons.querySelectorAll("button")].forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.key === state.mode ? "true" : "false");
+      });
       [...sectorButtons.querySelectorAll("button")].forEach((button) => {
         button.setAttribute("aria-pressed", button.dataset.key === state.sector ? "true" : "false");
       });
@@ -1179,11 +1835,12 @@ closure residual:
 
     function updateSidebar() {
       const pres = presentations[state.presentation];
+      const mode = modes[state.mode];
       const sector = sectors[state.sector];
-      activeTitle.textContent = `${sector.name} in ${pres.label}`;
-      activeDescription.textContent = `${pres.description} ${sector.description}`;
+      activeTitle.textContent = `${mode.name}: ${sector.name} in ${pres.label}`;
+      activeDescription.textContent = `${pres.description} ${mode.description} ${sector.description}`;
       activeChips.innerHTML = "";
-      [...pres.chips, ...sector.chips].forEach((chip) => {
+      [...pres.chips, ...mode.chips, ...sector.chips].forEach((chip) => {
         const span = document.createElement("span");
         span.className = "chip";
         span.textContent = chip;
@@ -1192,6 +1849,8 @@ closure residual:
       equationText.textContent = `${pres.equations}
 
 ${sector.equations}
+
+${mode.equations}
 
 current controls:
   tau = ${format(state.evalStep, 2)}
@@ -1221,7 +1880,18 @@ current controls:
       updateSidebar();
       resetReadout();
       draw();
-      location.hash = `${state.presentation}/${state.sector}`;
+      location.hash = `${state.presentation}/${state.sector}/${state.mode}`;
+    }
+
+    function setMode(key) {
+      state.mode = key;
+      if (key === "photon") state.sector = "phase";
+      if (key === "vectorMix") state.sector = "mixed";
+      syncButtons();
+      updateSidebar();
+      resetReadout();
+      draw();
+      location.hash = `${state.presentation}/${state.sector}/${state.mode}`;
     }
 
     function setSector(key) {
@@ -1230,18 +1900,20 @@ current controls:
       updateSidebar();
       resetReadout();
       draw();
-      location.hash = `${state.presentation}/${state.sector}`;
+      location.hash = `${state.presentation}/${state.sector}/${state.mode}`;
     }
 
     function init() {
       makeSegmented(presentationButtons, presentations, state.presentation, setPresentation);
+      makeSegmented(modeButtons, modes, state.mode, setMode);
       makeSegmented(sectorButtons, sectors, state.sector, setSector);
 
       const hash = location.hash.replace("#", "");
       if (hash) {
-        const [presentation, sector] = hash.split("/");
+        const [presentation, sector, mode] = hash.split("/");
         if (presentations[presentation]) state.presentation = presentation;
         if (sectors[sector]) state.sector = sector;
+        if (modes[mode]) state.mode = mode;
       }
 
       controls.window.addEventListener("input", (event) => {
