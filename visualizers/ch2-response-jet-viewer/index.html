@@ -686,6 +686,9 @@ field-like readout:
 
     function evaluateConstraintPacket(rowKey, base, p, cfg) {
       const row = modes[rowKey];
+      if (row.sharedElectronPair) return evaluateSharedElectronPairPacket(rowKey, base, p, cfg);
+      if (row.coupledAtomicPair) return evaluateCoupledAtomicPairPacket(rowKey, base, p, cfg);
+      if (row.atomicFilling) return evaluateAtomicFillingPacket(rowKey, base, p, cfg);
       if (row.components) return evaluateCompositePacket(rowKey, base, p, cfg);
       const theta = row.thetaDepth ? base.theta : 0;
       const charge = phaseWeight(row);
@@ -734,6 +737,355 @@ field-like readout:
       };
     }
 
+    function pointFromBase(base, displayX = base.displayX, displayY = base.displayY) {
+      return {
+        x: base.responseX,
+        y: base.responseY,
+        phaseAngle: base.phaseAngle,
+        displayX,
+        displayY,
+        projectedX: base.x,
+        projectedY: base.y
+      };
+    }
+
+    function zeroPacket() {
+      return {
+        theta: 0,
+        phase: 0,
+        phaseEven: 0,
+        phaseAngle: 0,
+        schurUA: 0,
+        uAOwner: 0,
+        aTheta: 0,
+        internalATheta: 0,
+        carrierLoad: 0,
+        sourceCoupling: 0,
+        fillingEnergy: 0,
+        mode: 0,
+        repMode: 0,
+        bandLevel: 0,
+        capacity: 0,
+        occupancy: 0,
+        closure: 0
+      };
+    }
+
+    function residualRadialKernel(base) {
+      if (state.presentation === "ch2") {
+        return 1 / Math.pow(Math.max(1e-6, 1 - base.r2), 2);
+      }
+      if (state.presentation === "cp2") {
+        const affineRho2 = Math.pow(base.affineRho ?? 0, 2);
+        return 1 / Math.pow(1 + affineRho2, 2);
+      }
+      return 1 / Math.pow(1 + base.r2, 2);
+    }
+
+    function atomicAngularMode(row, entry, base, p) {
+      const k = entry.k ?? row.k ?? 0;
+      if (k === 0) return 1;
+      const angle = phaseAngleOf(p);
+      const phase = entry.angularPhase ?? row.angularPhase ?? state.evalStep;
+      return Math.pow(base.rho, k) * Math.cos(k * angle - phase);
+    }
+
+    function evaluateAtomicFillingEntry(row, entry, base, p) {
+      const n = entry.n ?? row.n ?? 0;
+      const k = entry.k ?? row.k ?? 0;
+      const z = row.sourceCharge ?? 1;
+      const alpha = row.alpha ?? 0.78;
+      const s = n + k + 1;
+      const lambda = s * (s + 2);
+      const nodeWeight = n + 1;
+      const omega = alpha * z * nodeWeight / lambda;
+      const radial = residualRadialKernel(base);
+      const angular = atomicAngularMode(row, entry, base, p);
+      const amplitude = entry.amplitude ?? entry.occupancy ?? row.occupancy ?? 1;
+      const capacity = entry.capacity ?? 2 * Math.pow(n + k + 1, 2);
+      const mode = radial * angular;
+      const freeDepth = s * mode;
+      const sourceCoupling = omega * mode;
+      const fillingEnergy = s - omega;
+      const boundDepth = fillingEnergy * mode;
+      const phaseResponse = amplitude * sourceCoupling;
+
+      return {
+        theta: amplitude * freeDepth,
+        phase: phaseResponse,
+        phaseEven: Math.abs(phaseResponse),
+        phaseAngle: 0,
+        schurUA: amplitude * sourceCoupling,
+        uAOwner: amplitude * sourceCoupling,
+        aTheta: -amplitude * sourceCoupling,
+        internalATheta: -amplitude * sourceCoupling,
+        carrierLoad: z,
+        sourceCoupling: amplitude * sourceCoupling,
+        fillingEnergy,
+        mode: amplitude * mode,
+        repMode: ((entry.occupancy ?? row.occupancy ?? 1) / capacity) * mode,
+        bandLevel: n + k,
+        capacity,
+        occupancy: entry.occupancy ?? row.occupancy ?? 1,
+        closure: Math.abs(amplitude * boundDepth)
+      };
+    }
+
+    function evaluateAtomicFillingPacket(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const entries = row.fillings ?? [row];
+      const parts = entries.map((entry) => evaluateAtomicFillingEntry(row, entry, base, p));
+      const sum = (key) => parts.reduce((total, part) => total + (part[key] ?? 0), 0);
+      const closure = Math.hypot(...parts.map((part) => part.closure));
+
+      return {
+        theta: sum("theta"),
+        phase: sum("phase"),
+        phaseEven: sum("phaseEven"),
+        phaseAngle: 0,
+        schurUA: sum("schurUA"),
+        uAOwner: sum("uAOwner"),
+        aTheta: sum("aTheta"),
+        internalATheta: sum("internalATheta"),
+        carrierLoad: row.sourceCharge ?? 1,
+        sourceCoupling: sum("sourceCoupling"),
+        fillingEnergy: parts.length === 1 ? parts[0].fillingEnergy : closure,
+        mode: sum("mode"),
+        repMode: sum("repMode"),
+        bandLevel: Math.max(...parts.map((part) => part.bandLevel)),
+        capacity: parts.reduce((total, part) => total + part.capacity, 0),
+        occupancy: parts.reduce((total, part) => total + part.occupancy, 0),
+        parts,
+        closure
+      };
+    }
+
+    function affineCoordsForBase(base) {
+      if (state.presentation !== "cp2") {
+        return { x: base.responseX, y: base.responseY, r2: base.responseX * base.responseX + base.responseY * base.responseY };
+      }
+      const compactR = Math.sqrt(Math.max(0, base.r2));
+      if (compactR < 1e-9) return { x: 0, y: 0, r2: 0 };
+      const scale = (base.affineRho ?? compactR) / compactR;
+      const x = base.responseX * scale;
+      const y = base.responseY * scale;
+      return { x, y, r2: x * x + y * y };
+    }
+
+    function compactDualPairCoupling(centerA, centerB) {
+      const baseA = baseAt(centerA.x, centerA.y);
+      const baseB = baseAt(centerB.x, centerB.y);
+      if (!baseA.admissible || !baseB.admissible) return 0;
+
+      if (state.presentation === "ch2") {
+        const dot = baseA.responseX * baseB.responseX + baseA.responseY * baseB.responseY;
+        const numerator = Math.sqrt(Math.max(0, 1 - baseA.r2) * Math.max(0, 1 - baseB.r2));
+        const denominator = Math.max(1e-8, 1 - dot);
+        return Math.pow(numerator / denominator, 3);
+      }
+
+      const a = affineCoordsForBase(baseA);
+      const b = affineCoordsForBase(baseB);
+      const h = 1 + a.x * b.x + a.y * b.y;
+      const norm = Math.sqrt((1 + a.r2) * (1 + b.r2));
+      return Math.pow(Math.abs(h) / Math.max(1e-8, norm), 3);
+    }
+
+    function localBaseAroundCenter(center, displayX, displayY) {
+      if (state.presentation === "spacetime") {
+        return baseAt(displayX - center.x, displayY - center.y);
+      }
+
+      const pointBase = baseAt(displayX, displayY);
+      const centerBase = baseAt(center.x, center.y);
+      if (!pointBase.admissible || !centerBase.admissible) return { admissible: false };
+      const angle = Math.atan2(displayY - center.y, displayX - center.x);
+
+      if (state.presentation === "ch2") {
+        const dot = pointBase.responseX * centerBase.responseX + pointBase.responseY * centerBase.responseY;
+        const denom = Math.max(1e-8, (1 - pointBase.r2) * (1 - centerBase.r2));
+        const eta = Math.max(1, ((1 - dot) * (1 - dot)) / denom);
+        const rho = Math.sqrt(Math.max(0, 1 - 1 / eta));
+        const chi = 0.5 * Math.log((1 + Math.min(0.999999, rho)) / Math.max(1e-8, 1 - Math.min(0.999999, rho)));
+        return {
+          displayX: displayX - center.x,
+          displayY: displayY - center.y,
+          x: rho * Math.cos(angle),
+          y: rho * Math.sin(angle),
+          responseX: rho * Math.cos(angle),
+          responseY: rho * Math.sin(angle),
+          phaseAngle: angle,
+          r2: rho * rho,
+          thetaR2: rho * rho,
+          rho,
+          displayRadius: chi,
+          coordinateName: "chi_rel",
+          theta: presentations.ch2.theta(rho * rho),
+          metricScale: 1,
+          admissible: true
+        };
+      }
+
+      const pointAffine = affineCoordsForBase(pointBase);
+      const centerAffine = affineCoordsForBase(centerBase);
+      const h = 1 + pointAffine.x * centerAffine.x + pointAffine.y * centerAffine.y;
+      const norm = Math.max(1e-8, (1 + pointAffine.r2) * (1 + centerAffine.r2));
+      const eta = clamp((h * h) / norm, 0, 1);
+      const q = Math.sqrt(Math.max(0, 1 - eta));
+      const affineRho = q / Math.sqrt(Math.max(1e-8, 1 - q * q));
+      return {
+        displayX: displayX - center.x,
+        displayY: displayY - center.y,
+        x: q * Math.cos(angle),
+        y: q * Math.sin(angle),
+        responseX: q * Math.cos(angle),
+        responseY: q * Math.sin(angle),
+        phaseAngle: angle,
+        r2: q * q,
+        thetaR2: affineRho * affineRho,
+        rho: q,
+        affineRho,
+        displayRadius: Math.asin(Math.min(1, q)),
+        coordinateName: "psi_rel",
+        theta: presentations.cp2.theta(affineRho * affineRho),
+        metricScale: 1,
+        admissible: q < 1 - 1e-6
+      };
+    }
+
+    function localAtomicPacket(row, center, displayX, displayY, cfg) {
+      const localBase = localBaseAroundCenter(center, displayX, displayY);
+      if (!localBase.admissible) return zeroPacket();
+      const localPoint = pointFromBase(localBase, localBase.displayX, localBase.displayY);
+      return evaluateAtomicFillingPacket(row.atomicMode, localBase, localPoint, cfg);
+    }
+
+    function localAtomicEntry(row, entry, center, displayX, displayY) {
+      const localBase = localBaseAroundCenter(center, displayX, displayY);
+      if (!localBase.admissible) return zeroPacket();
+      const localPoint = pointFromBase(localBase, localBase.displayX, localBase.displayY);
+      return evaluateAtomicFillingEntry(row, entry, localBase, localPoint);
+    }
+
+    function evaluateSharedElectronPairPacket(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const separation = row.centerSeparation ?? 0.92;
+      const centers = row.centers ?? [
+        { x: -separation / 2, y: 0 },
+        { x: separation / 2, y: 0 }
+      ];
+      const entry = row.sharedEntry ?? row;
+      const packets = centers.map((center) => localAtomicEntry(row, entry, center, p.displayX, p.displayY));
+      const coupling = compactDualPairCoupling(centers[0], centers[1]);
+      const positiveCross = (key) => 2 * coupling * Math.sqrt(Math.max(0, Math.abs((packets[0][key] ?? 0) * (packets[1][key] ?? 0))));
+      const coherentCross = (key) => {
+        const a = packets[0][key] ?? 0;
+        const b = packets[1][key] ?? 0;
+        if (Math.abs(a) < 1e-12 || Math.abs(b) < 1e-12) return 0;
+        return Math.sign(a * b) * 2 * coupling * Math.sqrt(Math.abs(a * b));
+      };
+      const ownerCross = (key) => {
+        const a = packets[0][key] ?? 0;
+        const b = packets[1][key] ?? 0;
+        const sign = (a + b) < 0 ? -1 : 1;
+        return sign * 2 * coupling * Math.sqrt(Math.max(0, Math.abs(a * b)));
+      };
+      const sum = (key) => packets.reduce((total, packet) => total + (packet[key] ?? 0), 0);
+      const mode = sum("mode") + coherentCross("mode");
+      const phase = sum("phase") + coherentCross("phase");
+      const aTheta = sum("aTheta") + ownerCross("aTheta");
+      const sourceCoupling = sum("sourceCoupling") + positiveCross("sourceCoupling");
+      const repMode = sum("repMode") + coherentCross("repMode");
+      const theta = sum("theta") + coherentCross("theta");
+      const sharedWeight = row.sharedWeight ?? (1 / centers.length);
+      const fillingEnergy = packets[0]?.fillingEnergy ?? 0;
+      const sharedMode = sharedWeight * mode;
+      const sharedTheta = sharedWeight * theta;
+      const sharedPhase = sharedWeight * phase;
+      const sharedATheta = sharedWeight * aTheta;
+      const sharedSourceCoupling = sharedWeight * sourceCoupling;
+      const sharedRepMode = sharedWeight * repMode;
+      const closure = Math.abs(fillingEnergy * sharedMode);
+      const n = entry.n ?? row.n ?? 0;
+      const k = entry.k ?? row.k ?? 0;
+
+      return {
+        theta: sharedTheta,
+        phase: sharedPhase,
+        phaseEven: Math.abs(sharedPhase),
+        phaseAngle: 0,
+        schurUA: sharedSourceCoupling,
+        uAOwner: sharedSourceCoupling,
+        aTheta: sharedATheta,
+        internalATheta: sharedATheta,
+        carrierLoad: coupling,
+        sourceCoupling: sharedSourceCoupling,
+        fillingEnergy,
+        mode: sharedMode,
+        repMode: sharedRepMode,
+        bandLevel: n + k,
+        capacity: entry.capacity ?? 2 * Math.pow(n + k + 1, 2),
+        occupancy: entry.occupancy ?? 1,
+        pairCoupling: coupling,
+        centers,
+        parts: packets,
+        closure
+      };
+    }
+
+    function evaluateCoupledAtomicPairPacket(rowKey, base, p, cfg) {
+      const row = modes[rowKey];
+      const separation = row.centerSeparation ?? 0.92;
+      const centers = row.centers ?? [
+        { x: -separation / 2, y: 0 },
+        { x: separation / 2, y: 0 }
+      ];
+      const packets = centers.map((center) => localAtomicPacket(row, center, p.displayX, p.displayY, cfg));
+      const coupling = compactDualPairCoupling(centers[0], centers[1]);
+      const cross = (key) => 2 * coupling * Math.sqrt(Math.max(0, Math.abs((packets[0][key] ?? 0) * (packets[1][key] ?? 0))));
+      const signedCross = (key) => {
+        const a = packets[0][key] ?? 0;
+        const b = packets[1][key] ?? 0;
+        const sign = (a + b) < 0 ? -1 : 1;
+        return sign * 2 * coupling * Math.sqrt(Math.max(0, Math.abs(a * b)));
+      };
+      const coherentCross = (key) => {
+        const a = packets[0][key] ?? 0;
+        const b = packets[1][key] ?? 0;
+        if (Math.abs(a) < 1e-12 || Math.abs(b) < 1e-12) return 0;
+        return Math.sign(a * b) * 2 * coupling * Math.sqrt(Math.abs(a * b));
+      };
+      const thetaCross = cross("mode");
+      const phaseCross = coherentCross("phase");
+      const sourceCross = signedCross("aTheta");
+      const repCross = cross("repMode");
+      const closureCross = cross("closure");
+      const sum = (key) => packets.reduce((total, packet) => total + (packet[key] ?? 0), 0);
+
+      return {
+        theta: sum("theta") + thetaCross,
+        phase: sum("phase") + phaseCross,
+        phaseEven: sum("phaseEven") + Math.abs(phaseCross),
+        phaseAngle: 0,
+        schurUA: sum("schurUA") + Math.abs(sourceCross),
+        uAOwner: sum("uAOwner") + Math.abs(sourceCross),
+        aTheta: sum("aTheta") + sourceCross,
+        internalATheta: sum("internalATheta") + sourceCross,
+        carrierLoad: coupling,
+        sourceCoupling: sum("sourceCoupling") + Math.abs(sourceCross),
+        fillingEnergy: Math.hypot(...packets.map((packet) => packet.fillingEnergy), coupling),
+        mode: sum("mode") + thetaCross,
+        repMode: sum("repMode") + repCross,
+        bandLevel: Math.max(...packets.map((packet) => packet.bandLevel ?? 0)),
+        capacity: sum("capacity"),
+        occupancy: sum("occupancy"),
+        pairCoupling: coupling,
+        centers,
+        parts: packets,
+        closure: Math.hypot(...packets.map((packet) => packet.closure), closureCross)
+      };
+    }
+
     function compactFramePacket(base, cfg) {
       const q1 = base.responseX ?? base.x;
       const q2 = base.responseY ?? base.y;
@@ -765,6 +1117,18 @@ field-like readout:
         const handed = phaseWeight(row) < 0 ? -1 : 1;
         const determinant = row.detAmplitude ?? 1;
         return determinant * (frame.q1 * Math.cos(frame.tau / 2) + handed * frame.q2 * Math.sin(frame.tau / 2));
+      }
+      if (row.repType === "atomicFilling") {
+        const packet = evaluateAtomicFillingPacket(rowKey, base, p, cfg);
+        return packet.repMode ?? (packet.occupancy / packet.capacity) * packet.mode;
+      }
+      if (row.repType === "coupledAtomicPair") {
+        const packet = evaluateCoupledAtomicPairPacket(rowKey, base, p, cfg);
+        return packet.repMode ?? packet.mode;
+      }
+      if (row.repType === "sharedElectronPair") {
+        const packet = evaluateSharedElectronPairPacket(rowKey, base, p, cfg);
+        return packet.repMode ?? packet.mode;
       }
       if (row.repType === "neutralPair") {
         const protonRep = compactRepReadout("proton", base, p, cfg);
@@ -1025,9 +1389,330 @@ simultaneous closure:
       },
       hydrogen: {
         label: "Hydrogen",
-        name: "hydrogen neutral closure packet",
-        chips: ["p+e simultaneous", "neutral outside", "internal A survives"],
-        description: "Hydrogen is evaluated as one neutral simultaneous closure packet: the proton determinant packet and the electron row are imposed at the same compact-dual evaluation node. The external A character cancels, while Tk and A-Theta still carry the internal proton/electron closure requirements. The relative proton-electron closure residual is named here but set to zero until the relative-coordinate equation is derived.",
+        name: "hydrogen atomic filling packet",
+        chips: ["Z=1 source", "1s entry", "Schur-reduced proton"],
+        description: "Hydrogen is evaluated as one atomic filling packet. The resolved proton determinant packet supplies the compact source channel Z=1, and the electron appears as the occupied CH2 mode (n,k)=(0,0) after Schur reduction against that source. This is not a proton/electron overlay: it is the single 1s filling entry generated by the collapsed proton source.",
+        atomicFilling: true,
+        sourceMode: "proton",
+        sourceCharge: 1,
+        sourceNumerator: 6,
+        electronNumerator: -6,
+        n: 0,
+        k: 0,
+        occupancy: 1,
+        alpha: 0.78,
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 0,
+        lockedNumerator: 0,
+        repType: "atomicFilling",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("hydrogen", sectorKey, sector, base, p, cfg);
+        },
+        equations: `atomic filling packet:
+  hydrogen H = proton determinant source + one electron filling entry
+
+resolved source:
+  proton packet p = simultaneous closure of (u,u,d)
+  determinant numerator m_p = +6
+  source charge Z = m_p/6 = 1
+
+atomic reduction:
+  X_H = (X_p ; e_(n,k) ; S_p)
+
+  H_H =
+    [ H_p       B_pS       0    ]
+    [ B_Sp      H_S        B_Se ]
+    [ 0         B_eS       H_e  ]
+
+  Schur reduce the source channel S_p:
+    H_eff(e | S_p) = H_e - B_eS H_S^(-1) B_Se
+
+periodic-table entry:
+  n = 0
+  k = 0
+  s = n + k + 1 = 1
+  Lambda = s(s+2) = 3
+  w_n = n + 1 = 1
+  alpha_* = 0.78
+
+source/electron coupling:
+  Omega_(n,k)(Z) = alpha_* Z w_n / Lambda
+  Omega_(0,0)(1) = 0.78/3
+
+filling energy:
+  E_(n,k,Z) = s - Omega_(n,k)(Z)
+  E_H(1s) = 1 - 0.78/3
+
+radial source response used for the display:
+  K_res,CH2 = (1 - rho^2)^(-2)
+  K_res,CP2 = (1 + rho^2)^(-2)
+
+readouts:
+  R_Theta(H) = s K_res
+  R_A(H) = Omega K_res
+  R_source/e(H) = - Omega K_res
+  R_rep(H) = (occupancy/capacity) K_res, with ell=n+k=0 and capacity=2
+  R_Tk(H) = |(s - Omega) K_res|`
+      },
+      h2Coupled: {
+        label: "H2 coupled packet",
+        name: "H2 two-node Schur packet",
+        chips: ["H+H block", "off-diagonal kernel", "same-frame diagnostic"],
+        description: "H2 is evaluated as the first coupled-packet diagnostic: two already Schur-reclosed hydrogen packets at two compact-dual nodes. The self terms are ordinary Hydrogen packets; the bridge is the off-diagonal Hermitian block term weighted by the normalized compact-dual pair kernel. The U(2) frame transport is held to the identity here, so this is a same-frame diagnostic rather than the final molecular theorem.",
+        coupledAtomicPair: true,
+        atomicMode: "hydrogen",
+        centerSeparation: 0.92,
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 0,
+        lockedNumerator: 0,
+        repType: "coupledAtomicPair",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("h2Coupled", sectorKey, sector, base, p, cfg);
+        },
+        equations: `coupled reclosed packet:
+  H2 = coupled block of two Schur-reclosed H packets
+
+nodes:
+  X_H2 = { (x_1, R_H), (x_2, R_H) }
+
+block matrix:
+  M_H2 =
+    [ M_11  M_12 ]
+    [ M_21  M_22 ]
+
+diagonal blocks:
+  M_11 = self-closure of H at x_1
+  M_22 = self-closure of H at x_2
+
+off-diagonal blocks:
+  M_12 = R_H(x_1)^* K_hat(x_1,x_2) P_12 R_H(x_2)
+  M_21 = conjugate reverse block
+
+first diagnostic:
+  P_12 = identity
+  This is a same-frame compact-dual diagnostic.
+  Full U(2) frame comparison is the next theorem step.
+
+CH2 pair kernel:
+  K_hat_CH(1,2)
+    =
+    [ sqrt((1-|z_1|^2)(1-|z_2|^2)) / (1-<z_1,z_2>) ]^3
+
+CP2 pair packet:
+  K_hat_CP(1,2)
+    =
+    |h(Z_1,Z_2)|^3 / [h(Z_1,Z_1) h(Z_2,Z_2)]^(3/2)
+
+quadratic block readout:
+  R_H2(p) = R_1(p) + R_2(p)
+            + 2 K_hat(1,2) sqrt(R_1(p) R_2(p))
+
+A readout:
+  each H packet contributes its DRK A response:
+    a_i = R_A(H_i) = Omega K_res
+  same-frame A block readout:
+    R_A(H2) = a_1 + a_2
+              + 2 K_hat sign(a_1 a_2) sqrt(|a_1 a_2|)
+
+interpretation:
+  the bridge is the Hermitian off-diagonal block readout
+  of two reclosed hydrogen packets, not an imported electron orbit.`
+      },
+      h2Plus: {
+        label: "H2+ shared electron",
+        name: "H2+ two-source one-electron packet",
+        chips: ["two proton sources", "one 1s entry", "same-frame diagnostic"],
+        description: "H2+ is evaluated as two proton source nodes coupled to one shared electron filling entry. This is the calibration molecule before H2O: it tests whether one electron closure row can read two compact-dual source nodes through the off-diagonal kernel without duplicating the electron.",
+        sharedElectronPair: true,
+        sourceMode: "proton",
+        sourceCharge: 1,
+        sourceNumerator: 6,
+        electronNumerator: -6,
+        centerSeparation: 0.92,
+        sharedWeight: 0.5,
+        n: 0,
+        k: 0,
+        occupancy: 1,
+        capacity: 2,
+        amplitude: 1,
+        alpha: 0.78,
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 1,
+        lockedNumerator: 6,
+        repType: "sharedElectronPair",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("h2Plus", sectorKey, sector, base, p, cfg);
+        },
+        equations: `shared-electron two-source packet:
+  H2+ = two proton source nodes + one electron filling entry
+
+nodes:
+  X_H2+ = { (x_1,S_p), (x_2,S_p), e_(0,0) }
+
+block form:
+  M_H2+ =
+    [ S_11  S_12  B_1e ]
+    [ S_21  S_22  B_2e ]
+    [ B_e1  B_e2  H_e  ]
+
+same-frame diagnostic:
+  P_12 = identity
+  Full U(2) frame comparison is not applied here yet.
+
+source/source pair kernel:
+  K_hat(1,2) = normalized compact-dual pair kernel
+
+one shared electron entry:
+  n = 0
+  k = 0
+  s = n+k+1 = 1
+  Lambda = s(s+2) = 3
+  w_n = 1
+  Omega = alpha_* / 3
+
+per-source local response:
+  K_i(p) = K_res(p relative to x_i)
+  a_i(p) = Omega K_i(p)
+
+two-center DRK response:
+  electron coefficient vector:
+    c = (1,1)/sqrt(2)
+
+  K_pair(p) = K_1(p) + K_2(p)
+              + 2 K_hat(1,2) sqrt(K_1(p) K_2(p))
+
+  K_shared(p) = c^* K_pair c
+              = (1/2) K_pair(p)
+
+readouts:
+  R_Theta(H2+) = s K_shared
+  R_A(H2+) = Omega K_shared
+  R_(ATheta)(H2+) = - Omega K_shared
+  R_rep(H2+) = (occupancy/capacity) K_shared, with occupancy=1 and capacity=2
+  R_Tk(H2+) = |(s - Omega) K_shared|
+
+status:
+  This is the same-frame DRK block diagnostic for one shared electron.
+  It is not two overlaid hydrogen packets.`
+      },
+      hydrogen2p: {
+        label: "Hydrogen 2p (Schur)",
+        name: "hydrogen angular filling packet",
+        chips: ["Z=1 source", "2p entry", "non-spherical"],
+        description: "This is the same Schur-reduced proton-source construction as Hydrogen, but with the occupied electron entry moved to the angular mode (n,k)=(0,1). Because k=1, the CP2 band has ell=1 and the angular factor rho cos(phi-tau) breaks the spherical 1s symmetry. Use it as the first honest non-spherical electron-cloud diagnostic.",
+        atomicFilling: true,
+        sourceMode: "proton",
+        sourceCharge: 1,
+        sourceNumerator: 6,
+        electronNumerator: -6,
+        n: 0,
+        k: 1,
+        occupancy: 1,
+        alpha: 0.78,
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 0,
+        lockedNumerator: 0,
+        repType: "atomicFilling",
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("hydrogen2p", sectorKey, sector, base, p, cfg);
+        },
+        equations: `angular atomic filling packet:
+  hydrogen 2p = proton determinant source + one angular electron entry
+
+resolved source:
+  proton packet p = simultaneous closure of (u,u,d)
+  determinant numerator m_p = +6
+  source charge Z = m_p/6 = 1
+
+Schur-reduced entry:
+  n = 0
+  k = 1
+  ell = n+k = 1
+  s = n + k + 1 = 2
+  Lambda = s(s+2) = 8
+  w_n = n + 1 = 1
+  alpha_* = 0.78
+
+source/electron coupling:
+  Omega_(0,1)(1) = alpha_* / 8
+
+angular compact-dual mode:
+  Y_k = rho^k cos(k phi - tau)
+  Y_1 = rho cos(phi - tau)
+
+radial source response used for the display:
+  K_res,CH2 = (1 - rho^2)^(-2)
+  K_res,CP2 = (1 + rho^2)^(-2)
+
+readouts:
+  R_Theta(2p) = s K_res Y_1
+  R_A(2p) = Omega K_res Y_1
+  R_source/e(2p) = - Omega K_res Y_1
+  R_rep(2p) = (occupancy/capacity) K_res Y_1, with capacity=2(ell+1)^2=8
+  R_Tk(2p) = |(s - Omega) K_res Y_1|`
+      },
+      carbonSchur: {
+        label: "Carbon (Schur)",
+        name: "carbon atomic filling packet",
+        chips: ["Z=6 source", "1s2 2s2 2p2", "partial p shell"],
+        description: "Carbon is evaluated as one Schur-reduced atomic packet with source charge Z=6 and occupied entries 1s^2, 2s^2, and 2p^2. The closed s entries contribute the scalar core; the partially occupied k=1 p entry supplies the non-spherical angular cloud component.",
+        atomicFilling: true,
+        sourceCharge: 6,
+        sourceNumerator: 36,
+        alpha: 0.78,
+        thetaDepth: true,
+        phaseWinding: 0,
+        lockedCharge: 0,
+        lockedNumerator: 0,
+        repType: "atomicFilling",
+        fillings: [
+          { label: "1s2", n: 0, k: 0, occupancy: 2, capacity: 2, amplitude: 2 },
+          { label: "2s2", n: 1, k: 0, occupancy: 2, capacity: 2, amplitude: 2 },
+          { label: "2p2", n: 0, k: 1, occupancy: 2, capacity: 6, amplitude: 2 }
+        ],
+        energy(sectorKey, sector, base, p, cfg) {
+          return drkRowEnergy("carbonSchur", sectorKey, sector, base, p, cfg);
+        },
+        equations: `atomic filling packet:
+  carbon C = compact source Z=6 + occupied electron filling entries
+
+source:
+  resolved nucleus is collapsed to its compact determinant-source channel
+  source charge Z = 6
+
+occupied CH2 entries:
+  1s^2: (n,k)=(0,0), s=1, Lambda=3,  w_n=1, capacity=2
+  2s^2: (n,k)=(1,0), s=2, Lambda=8,  w_n=2, capacity=2
+  2p^2: (n,k)=(0,1), s=2, Lambda=8,  w_n=1, capacity=6
+
+Schur coupling for each entry:
+  Omega_(n,k)(Z) = alpha_* Z (n+1) / [s(s+2)]
+  alpha_* = 0.78
+
+entry modes:
+  K_res,CH2 = (1 - rho^2)^(-2)
+  K_res,CP2 = (1 + rho^2)^(-2)
+  Y_0 = 1
+  Y_1 = rho cos(phi - tau)
+
+readouts:
+  R_C = sum_entries amplitude_j [s_j - Omega_j] K_res Y_k
+  closed s entries give the scalar core
+  partial 2p^2 entry gives the non-spherical angular component
+
+status:
+  This is the bare Schur carbon packet.
+  Filled-sea screening Pi(Lambda) is not applied in this viewer yet.`
+      },
+      hydrogenNotSchur: {
+        label: "Hydrogen (not Schur)",
+        name: "hydrogen unreduced neutral packet",
+        chips: ["p+e simultaneous", "neutral outside", "diagnostic"],
+        description: "This preserves the unreduced hydrogen diagnostic: the proton determinant packet and electron row are imposed simultaneously at the same compact-dual evaluation node. It is not the atomic filling reduction; it keeps the internal proton/electron closure entries visible before Schur reduction.",
         thetaDepth: true,
         phaseWinding: 0,
         lockedCharge: 0,
@@ -1037,20 +1722,20 @@ simultaneous closure:
         chargeResidual: 0,
         relativeResidual: 0,
         components: [
-          { mode: "proton", role: "determinant-nucleus" },
+          { mode: "proton", role: "determinant-source" },
           { mode: "electron", role: "electron-row" }
         ],
         repType: "neutralPair",
         energy(sectorKey, sector, base, p, cfg) {
-          return drkRowEnergy("hydrogen", sectorKey, sector, base, p, cfg);
+          return drkRowEnergy("hydrogenNotSchur", sectorKey, sector, base, p, cfg);
         },
-        equations: `response packet:
-  hydrogen H = simultaneous closure of (proton, electron)
+        equations: `unreduced neutral packet:
+  hydrogen H_raw = simultaneous closure of (proton, electron)
 
 compact-dual packet:
-  X_H = (X_p, X_e, R_Q, R_rel)
+  X_Hraw = (X_p, X_e, R_Q, R_rel)
 
-  H_H =
+  H_Hraw =
     [ H_p      0        B_pQ      B_prel ]
     [ 0        H_e      B_eQ      B_erel ]
     [ B_Qp     B_Qe     H_QQ      0      ]
@@ -1063,22 +1748,21 @@ charge closure:
   Q_H = (6 - 6)/6 = 0
 
 external readouts:
-  R_A(H) = 0
+  R_A(H_raw) = 0
   The neutral packet has no external phase character.
 
 internal simultaneous readouts:
-  R_(ATheta)(H) = R_(ATheta)(p) + R_(ATheta)(e)
-  R_rep(H) = R_rep(p) R_rep(e)
+  R_(ATheta)(H_raw) = R_(ATheta)(p) + R_(ATheta)(e)
+  R_rep(H_raw) = R_rep(p) R_rep(e)
 
 Tk closure:
-  R_Tk(H) = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
+  R_Tk(H_raw) = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
   R_Q = 6 - 6 = 0
-  R_rel is the relative proton-electron closure residual.
+  R_rel = 0 in this preserved same-node diagnostic.
 
-first canonical display:
-  R_rel = 0
-  This means the viewer is testing the neutral packet at one evaluation node;
-  it is not yet an orbital or separated-center atom.`
+status:
+  This is the unreduced diagnostic packet retained for comparison.
+  The main Hydrogen entry is the Schur-reduced atomic filling packet.`
       },
       photon: {
         label: "Photon",
@@ -1158,7 +1842,12 @@ row readout:
   up quark: R_A = rho^2 sin(4 phi_lock - tau), Q=4/6
   down quark: R_A = rho^2 sin(-2 phi_lock - tau), Q=-2/6
   proton: R_A = rho^2 sin(6 phi_lock - tau), Q=+1
-  hydrogen: R_A = 0 externally; internal A remains inside p+e closure
+  hydrogen: R_A = Omega K_res
+  H2 coupled packet: A panel reads the same-frame DRK A block readout
+  H2+ shared electron: R_A = Omega K_shared for one electron over two source nodes
+  hydrogen 2p: R_A = Omega K_res Y_1
+  carbon: R_A = sum of occupied DRK A response entries
+  hydrogen (not Schur): R_A = 0 externally; internal A remains inside p+e closure
 
 reciprocal force:
   F_A = - grad_g E_A`
@@ -1188,7 +1877,12 @@ current rows:
   electron: H_ATheta readout is active
   quarks:   H_ATheta readout is active, with locked charge Q
   proton:   determinant-closed H_ATheta readout is active
-  hydrogen: internal neutral-pair H_ATheta = R_(ATheta)(p)+R_(ATheta)(e)
+  hydrogen: source/electron Schur coupling R_source/e = -Omega_(n,k)(Z) K_res
+  H2 coupled packet: two H source/electron terms plus the compact-dual off-diagonal block readout
+  H2+ shared electron: one source/electron row over two source nodes, R_(ATheta)=-Omega K_shared
+  hydrogen 2p: source/electron Schur coupling with Y_1 = rho cos(phi-tau)
+  carbon: sum of Schur couplings for 1s2, 2s2, and partial 2p2
+  hydrogen (not Schur): internal neutral-pair H_ATheta = R_(ATheta)(p)+R_(ATheta)(e)
   A-Theta: H_ATheta vector block
 
 stiffness readout:
@@ -1225,8 +1919,28 @@ stiffness readout:
     D = c1 wedge c2 wedge c3 in Lambda^3 C^3
     R_rep(p) = D [q1 cos(tau/2) + q2 sin(tau/2)]
 
-  hydrogen neutral-pair readout:
-    R_rep(H) = R_rep(p) R_rep(e)
+  hydrogen atomic filling readout:
+    ell = n+k = 0, capacity = 2
+    R_rep(H) = (occupancy/capacity) K_res
+
+  H2 coupled packet:
+    R_rep(H2) = R_rep(H1) + R_rep(H2)
+                + 2 K_hat sqrt(R_rep(H1) R_rep(H2))
+
+  H2+ shared electron readout:
+    R_rep(H2+) = (occupancy/capacity) K_shared
+    occupancy=1, capacity=2
+
+  hydrogen 2p Schur readout:
+    ell = n+k = 1, capacity = 8
+    R_rep(2p) = (occupancy/capacity) K_res rho cos(phi-tau)
+
+  carbon Schur readout:
+    R_rep(C) = sum_j (occupancy_j/capacity_j) K_res Y_kj
+    entries = 1s2, 2s2, 2p2
+
+  hydrogen (not Schur) neutral-pair readout:
+    R_rep(H_raw) = R_rep(p) R_rep(e)
 
   vector A-Theta block:
     R_rep(ATheta) = Theta [V3 cos(tau) + V2 sin(tau)]`
@@ -1248,7 +1962,12 @@ current rows:
   electron: R_Tk = norm(Theta, R_(u|A), R_(ATheta))
   quarks:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)
   proton:   R_Tk = norm(R_Tk(u1), R_Tk(u2), R_Tk(d), R_det, R_Q)
-  hydrogen: R_Tk = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)`
+  hydrogen: R_Tk = |(s - Omega_(n,k)(Z)) K_res|
+  H2 coupled packet: R_Tk = norm(R_Tk(H1), R_Tk(H2), off-diagonal cross residual)
+  H2+ shared electron: R_Tk = |(s - Omega) K_shared|
+  hydrogen 2p: R_Tk = |(2 - Omega_(0,1)(1)) K_res rho cos(phi-tau)|
+  carbon: R_Tk = norm(R_Tk(1s2), R_Tk(2s2), R_Tk(2p2))
+  hydrogen (not Schur): R_Tk = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)`
       }
     };
 
@@ -1418,7 +2137,7 @@ current rows:
       if (!base.admissible) return NaN;
       const sector = sectors[state.sector];
       const mode = modes[state.mode];
-      const p = { x: base.responseX, y: base.responseY, phaseAngle: base.phaseAngle, displayX: x, displayY: y, projectedX: base.x, projectedY: base.y };
+      const p = pointFromBase(base, x, y);
       if (mode.energy) return mode.energy(state.sector, sector, base, p, state);
       return sector.energy(base, p, state);
     }

@@ -1,0 +1,1895 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{readerguide}[theorem]{Reader guide}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Ycal}{\mathcal Y}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Gfin}{G_{\mathrm{fin}}}
+\newcommand{\TK}{T_K}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Sigp}{\Sigma'}
+\newcommand{\Phihat}{\widehat\Phi}
+\newcommand{\JK}{J_K}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Collapse}{\operatorname{Collapse}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\SM}{\mathrm{SM}}
+
+\title{\textbf{Generating Lagrangian Terms from Distinguished Reproducing Kernel Closure}\\
+\large Compact-Dual Kinematics, Response-Jet Dynamics, Retained DRK Terms, and the Standard-Model Collapse}
+\author{Karl J. Kreder III}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript begins the construction of Lagrangian representatives from
+Distinguished Reproducing Kernel (DRK) closure.  The starting point is not the
+Standard Model Lagrangian and not a collection of independently postulated
+field sectors.  The starting point is the maintained-kernel closure law
+\[
+    \TK(\Sig)=(K,\Sigp),
+\]
+together with the compact-dual object \(\CH^2/\CP^2\) and the local
+closure-response jet over the four resolved directions
+\[
+    X^a\in\{q,u,A,\Theta\}.
+\]
+The noncompact presentation \(\CH^2\) supplies calculus, depth, transport,
+and response; the compact presentation \(\CP^2\) supplies finite
+representation rows, band capacities, determinant-locked charges, and the
+compact-dual sieve.  A Lagrangian appears only after a scalar representative
+of the response jet is restricted by \(\CH^2\) equivariance, sieved by
+\(\CP^2\), and projected into the lossy \(3+1\) readout.  The construction
+therefore keeps two objects visible: the retained DRK representative and its
+Standard-Model collapse.  The first preserves mixed, compact-dual, radial,
+and higher response terms; the second suppresses them to recover the familiar
+field-theory form.  The difference is not decorative.  It is the predicted
+residual content of the closure theory.  Gauge curvature terms come from the
+\(A\)-sector response; matter kinetic terms from the \(q,u\) transport
+response and, conditionally, a spinorial factorization; masses from
+noncompact depth \(\Theta\); charge and multiplet content from the
+compact-dual determinant lock; electroweak splitting from the
+\(A\)-\(\Theta\) response block; and measurable departures from the ordinary
+collapse from the mixed and higher response blocks that classical projection
+amputates.
+\end{abstract}
+
+\section{Scope and Ordering Principle}
+
+This paper is a construction notebook for the Lagrangian layer of the DRK
+program.  Its purpose is to identify the source of each familiar term family,
+to state the reduction steps that turn the exact closure response into a
+standard \(3+1\) field-theory expression, and to keep the retained DRK
+representative beside the collapsed form so their difference can be tested.
+
+\begin{principle}[Do not begin with the Standard Model Lagrangian]
+The DRK object is not defined by the Standard Model Lagrangian.  The proposed
+order is
+\[
+\boxed{
+\begin{gathered}
+\TK(\Sig)=(K,\Sigp)
+\longrightarrow
+\CH^2 \hbox{ response calculus}
+\longrightarrow
+\CP^2 \hbox{ compact-dual sieve}
+\\
+\longrightarrow
+(3+1) \hbox{ projection}
+\longrightarrow
+\Lcal_K^{\mathrm{ret}}
+\longrightarrow
+\Lcal_{\SM}^{\mathrm{eff}} .
+\end{gathered}
+}
+\]
+Thus the Standard Model Lagrangian is a collapsed effective readout, not the
+primitive closure law.
+\end{principle}
+
+\begin{principle}[Preserve the retained object]
+The goal is not merely to show that DRK can generate the Standard Model
+collapse.  The retained DRK representative must remain visible:
+\[
+  \Lcal_K^{\mathrm{ret}}
+  =
+  \Lcal_{\SM}^{\mathrm{eff}}
+  +\Delta\Lcal_K
+\]
+whenever both sides are expressed in the same projected readout.  The
+residual \(\Delta\Lcal_K\) is not a freely adjustable beyond-Standard-Model
+decoration.  It is the part of the response jet, compact-dual sieve, radial
+depth, and higher closure data that the Standard Model collapse discards.
+\end{principle}
+
+\begin{readerguide}[What ``generated'' means here]
+In this manuscript, a term is \emph{generated} when its coefficient, sign,
+allowed representation row, and projection target are forced by the DRK
+closure data, the \(\CH^2/\CP^2\) compact-dual object, and the response jet.
+A term is not generated merely because it can be written using familiar
+field-theory notation.  Likewise, a residual term is meaningful only if it is
+the retained image of a named DRK response block.
+\end{readerguide}
+
+\section{Imported DRK and Compact-Dual Data}
+
+\subsection{Closure law}
+
+The maintained-kernel closure law is
+\begin{equation}
+    \TK(\Sig)=(K,\Sigp),
+    \label{eq:closure-law}
+\end{equation}
+where \(K\) is reproduced and \(\Sigp\) is the realized closed state carrying
+the response degrees of freedom.  The kernel is not exhausted by the state,
+and the state is not collapsed into the kernel.  The distinction is essential
+because Lagrangian terms live in the response content of \(\Sigp\), not in an
+isolated scalar copy of \(K\).
+
+\subsection{The compact-dual object}
+
+The compact-dual object has noncompact presentation
+\[
+  \CH^2=\SU(2,1)/\Uu(2)
+\]
+and compact presentation
+\[
+  \CP^2=\SU(3)/\Uu(2).
+\]
+The maintained kernel is represented by the signed family
+\begin{equation}
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\},
+  \label{eq:signed-kernel}
+\end{equation}
+where \(\varepsilon=+1\) reads the noncompact presentation and
+\(\varepsilon=-1\) reads the compact presentation.  On the noncompact branch,
+\[
+  K_{+1}(z,z)=(1-\|z\|^2)^{-3},
+  \qquad
+  \Theta(z)=\frac12\log K_{+1}(z,z)
+  =-\frac32\log(1-\|z\|^2).
+\]
+Along radial geodesic distance \(r\),
+\begin{equation}
+  \Theta(r)=3\log\cosh(r/2).
+  \label{eq:theta-depth}
+\end{equation}
+
+\subsection{Shared carriers and compact-dual invariants}
+
+The \(\CH^2/\CP^2\) compact-dual object is not two unrelated spaces connected
+by analogy.  Its invariants must be carried by data shared across the two
+presentations.  This is the reason compact-dual quantities are not allowed to
+float independently in one presentation and then be imported into the other.
+
+\begin{principle}[Shared-carrier rule]
+A quantity is a compact-dual invariant only if it descends to the shared
+carrier data of the compact-dual object.  A quantity that exists only in the
+noncompact presentation or only in the compact presentation is a
+presentation-specific readout until it is represented on the shared carriers.
+\end{principle}
+
+\begin{definition}[The two shared carriers]
+The first shared carrier is the rank-three complex carrier
+\[
+  V\cong\C^3 .
+\]
+It is the carrier on which the indefinite Hermitian form gives the
+\(\CH^2=\SU(2,1)/\Uu(2)\) presentation and the positive Hermitian form gives
+the compact \(\CP^2=\SU(3)/\Uu(2)\) presentation.  After choosing a projective
+line \(L\subset V\), the second shared carrier is the rank-two complementary
+frame
+\[
+  E=L^\perp\cong\C^2 .
+\]
+The stabilizer of the line acts on this \(E\)-frame; it is the common
+rank-two frame from which tangent, spin, weak/stabilizer, and projected
+\(3+1\) readouts are taken.
+\end{definition}
+
+\begin{remark}[What the carriers own]
+The rank-three carrier \(V\cong\C^3\) owns determinant data, color carrier
+data, compact-dual finite rows, the determinant lock
+\(S(\Uu(3)\times\Uu(2))\), and the rank-three generation-depth return
+\(\mathsf D_{\mathrm{cd}}\).  The rank-two carrier \(E\cong\C^2\) owns the
+local tangent/frame data, the spin doublet, the weak/stabilizer frame, and
+the Hermitian-square readout used to project into \(3+1\).  Thus the familiar
+numbers three and two are not independent numerology: they are the two shared
+carrier ranks of the compact-dual object.
+\end{remark}
+
+\begin{proposition}[Invariant test]
+Let \(I\) be a candidate compact-dual invariant.  Then \(I\) is admissible as
+a compact-dual invariant only if one of the following holds:
+\begin{enumerate}[leftmargin=2em]
+\item \(I\) is a scalar, determinant, spectrum, trace, or closure condition
+of the shared rank-three carrier \(V\);
+\item \(I\) is a frame, spin, stabilizer, projected-axis, or local
+Hermitian-square invariant of the shared rank-two carrier \(E\);
+\item \(I\) is a compatible contraction or coupling between the two shared
+carriers, such as the determinant lock or a response block whose row and frame
+indices are both carrier-owned.
+\end{enumerate}
+Otherwise \(I\) is only a presentation-specific coordinate or approximation.
+\end{proposition}
+
+\begin{proof}
+The compact-dual continuation changes the real form of the noncompact
+directions but preserves the carrier and stabilizer data.  Therefore an
+invariant that survives the passage between \(\CH^2\) and \(\CP^2\) must be
+expressible in the data that both presentations share.  The shared data are
+the rank-three carrier \(V\), the selected line \(L\), and the complementary
+rank-two frame \(E=L^\perp\).  Scalar quantities formed from \(V\), frame
+quantities formed from \(E\), and compatible contractions between them are
+therefore admissible compact-dual invariants.  A coordinate or field component
+that lives only in one presentation has no such authority until it descends
+to these carriers.
+\end{proof}
+
+\begin{corollary}[Generation and doublet sources]
+The three-generation count belongs to the rank-three carrier because the
+compact-dual depth return is an endomorphism of \(V\cong\C^3\).  The doublet
+and projected-frame structures belong to the rank-two carrier because
+\(E\cong\C^2\) is the shared frame on which the stabilizer and tangent
+readouts act.
+\end{corollary}
+
+\subsection{Response sectors and jet}
+
+The normalized maintained-kernel comparison is written
+\[
+  \Phihat(X,Y)
+  =
+  \frac{K(X,Y)}{\sqrt{K(X,X)K(Y,Y)}} ,
+  \qquad
+  \log\Phihat=-\Theta+i\vartheta .
+\]
+The real contrast is \(\Theta\), and the phase connection is
+\[
+  A=\dd\vartheta .
+\]
+The local response directions are
+\[
+  X^a\in\{q,u,A,\Theta\},
+\]
+where \(q\) is configuration, \(u\) is closure transport/update, \(A\) is
+phase/connection, and \(\Theta\) is radial/modulus response.  The response
+jet is
+\begin{equation}
+\begin{aligned}
+  R_a&=D_a\TK,\\
+  H_{ab}&=D_bD_a\TK,\\
+  T_{abc}&=D_cD_bD_a\TK,\\
+  Q_{abcd}&=D_dD_cD_bD_a\TK,\ldots .
+\end{aligned}
+\label{eq:response-jet}
+\end{equation}
+Equivalently, near a local branch point,
+\begin{equation}
+\begin{aligned}
+  \Jcal_K^{(3)}(\delta X)
+  =
+  \TK(0)
+  +R_a\delta X^a
+  +\frac12H_{ab}\delta X^a\delta X^b
+  +\frac16T_{abc}\delta X^a\delta X^b\delta X^c
+  +O(|\delta X|^4).
+\end{aligned}
+\label{eq:third-jet}
+\end{equation}
+
+\section{What a DRK Lagrangian Is}
+
+The exact closure law is not itself a Lagrangian.  A Lagrangian is a scalar
+representative obtained by choosing a projection of the response jet into a
+field-theory readout.
+
+\begin{construction}[Closure scalar representative]
+Let \(\chi\) be a selected response readout of the closed state \(\Sigp\).  A
+finite-order DRK Lagrangian representative is a scalar density of the form
+\begin{equation}
+  \Lcal_K^{(r)}[\chi]
+  =
+  \Pi_{3+1}\Pi_{\CP}
+  \Big(
+    \Scal_{\CH}
+    [
+      X^a,DX^a;
+      R_a,H_{ab},T_{abc},Q_{abcd},\ldots,D^r\TK
+    ]
+  \Big),
+  \label{eq:drk-lagrangian-representative}
+\end{equation}
+where \(\Scal_{\CH}\) is first restricted by \(\CH^2\) equivariance,
+\(\Pi_{\CP}\) is the compact-dual sieve, and \(\Pi_{3+1}\) is the lossy
+spacetime projection.
+\end{construction}
+
+\begin{construction}[Retained and collapsed representatives]
+Let \(\mathsf C_{\SM}\) denote the Standard-Model collapse: constant
+low-energy couplings are selected, compact-dual residues not visible in the
+chosen field variables are suppressed, and mixed or higher response terms are
+amputated.  The retained and collapsed pair is
+\begin{align}
+  \Lcal_K^{\mathrm{ret},(r)}
+  &:=
+  \Pi_{3+1}\Pi_{\CP}
+  \Big(
+    \Scal_{\CH}[\Jcal_K^{(r)}]
+  \Big),
+  \label{eq:retained-drk}\\
+  \Lcal_{\SM}^{\mathrm{eff}}
+  &:=
+  \mathsf C_{\SM}
+  \bigl(\Lcal_K^{\mathrm{ret},(r)}\bigr),
+  \label{eq:collapsed-sm}\\
+  \Delta\Lcal_K^{(r)}
+  &:=
+  \Lcal_K^{\mathrm{ret},(r)}
+  -
+  \mathsf C_{\SM}
+  \bigl(\Lcal_K^{\mathrm{ret},(r)}\bigr).
+  \label{eq:drk-residual}
+\end{align}
+The residual is a prediction target only after the retained and collapsed
+objects are expressed in the same observational readout.
+\end{construction}
+
+\begin{remark}[Why this is not arbitrary]
+Equation~\eqref{eq:drk-lagrangian-representative} would be empty if the
+coefficients were freely chosen.  The construction becomes meaningful only
+because the allowed coefficients are response derivatives of \(\TK\), the
+allowed tensor forms are \(\Uu(2)\)-equivariant on \(\CH^2\), and the allowed
+finite rows are sieved by the compact-dual \(\CP^2\) structure.  The same
+discipline applies to \(\Delta\Lcal_K\): a measurable difference from the
+Standard Model collapse must be traced to a specific retained response block.
+\end{remark}
+
+\begin{principle}[Three reductions]
+Every term family below follows the same three reductions:
+\begin{enumerate}[leftmargin=2em]
+\item \(\CH^2\) restriction: arbitrary tensors reduce to combinations of
+\(g\), \(J\), \(\omega=g(J\cdot,\cdot)\), \(A\), \(\Theta\), and scalar
+response functions.
+\item \(\CP^2\) sieve: only compact-dual compatible representation rows,
+charges, bands, and determinant-locked modes survive.
+\item \(3+1\) collapse: the compact-dual readout is projected into a
+Lorentzian field representative, discarding mixed, compact, and higher
+response data unless the selected approximation retains them.
+\end{enumerate}
+\end{principle}
+
+\section{First Derivation Layer: Scalarization and Collapse}
+
+\subsection{Scalarization datum}
+
+The response jet is operator-valued before a field-theory readout is chosen.
+To obtain a Lagrangian density one must specify how a closed-state response
+coefficient is read as a real scalar.  This is not an additional field
+equation.  It is the measurement/readout functional used to compare the
+retained DRK representative with a projected \(3+1\) theory.
+
+\begin{definition}[Scalarization datum]
+A scalarization datum for a selected readout \(\chi\) consists of:
+\begin{enumerate}[leftmargin=2em]
+\item a closed branch state \(\Sigp_\chi\) carrying the selected response
+variables;
+\item a real positive trace or expectation functional
+\(\tau_\chi:\End(\Sigp_\chi)\to\C\);
+\item the maintained-kernel projection \(\Pcal_K\), used to enforce that only
+kernel-compatible response data are retained;
+\item the \(\CH^2\) volume density \(d\mathrm{vol}_{\CH}\), later pushed
+through the \(\CP^2\) and \(3+1\) readouts.
+\end{enumerate}
+For any response coefficient \(Y\) acting on the selected readout, define
+\[
+  \mathfrak s_\chi(Y)
+  :=
+  \Re\,\tau_\chi\!\left(\Pi_\chi\Pcal_K(Y)\right).
+\]
+\end{definition}
+
+\begin{construction}[Scalarizing the response jet]
+The scalarized order-\(r\) response density is
+\begin{equation}
+\begin{aligned}
+  \Scal_{\CH}[\Jcal_K^{(r)}]
+  =
+  &\mathfrak s_\chi(\TK(0))
+  +\mathfrak s_\chi(R_a)\,\delta X^a
+  +\frac12\mathfrak s_\chi(H_{ab})\,\delta X^a\delta X^b\\
+  &+\frac16\mathfrak s_\chi(T_{abc})\,\delta X^a\delta X^b\delta X^c
+  +\cdots ,
+  \qquad
+  a,b,c\in\{q,u,A,\Theta\}.
+\end{aligned}
+\label{eq:scalarized-jet}
+\end{equation}
+The field representative is obtained by replacing the local variations
+\(\delta X^a\) by the selected fields and their covariant derivatives, using
+only \(\CH^2\)-admissible contractions.  Thus derivative terms are contracted
+with \(g\), \(J\), or \(\omega=g(J\cdot,\cdot)\), while algebraic response
+terms are scalarized by \(\mathfrak s_\chi\).
+\end{construction}
+
+\begin{proposition}[No free scalar coefficients at the retained layer]
+In the retained DRK representative, every scalar coefficient in
+\(\Scal_{\CH}[\Jcal_K^{(r)}]\) is the scalarization of a response derivative
+of \(\TK\).  Therefore a coefficient may run, vanish, mix, or collapse under a
+projection, but it is not independently assigned at the retained layer.
+\end{proposition}
+
+\begin{proof}
+By construction, the scalar coefficients in
+\eqref{eq:scalarized-jet} are precisely
+\(\mathfrak s_\chi(R_a)\), \(\mathfrak s_\chi(H_{ab})\),
+\(\mathfrak s_\chi(T_{abc})\), and higher scalarized derivatives of
+\(\TK\).  Any replacement by a constant, such as
+\(\chi_A(\Theta)\to1\), \(m(\Theta)\to m\), or
+\(\Ycal_{\rho\sigma}^K\to y_{\rho\sigma}\), is therefore a collapse
+assumption, not a primitive retained-layer input.
+\end{proof}
+
+\subsection{Collapse map}
+
+The Standard Model collapse is a map on the retained representative.  It is
+not an equality of the retained object with the Standard Model expression.
+
+\begin{definition}[Standard collapse map]
+For the purposes of this paper, \(\mathsf C_{\SM}\) is the operation that:
+\begin{enumerate}[leftmargin=2em]
+\item fixes low-energy scalarized coefficients to constants;
+\item keeps only the projected \(3+1\) field variables of the chosen
+representative;
+\item suppresses compact-dual row, band, determinant, and reclosure residues
+not visible in those variables;
+\item amputates mixed and higher response blocks not retained by the
+approximation.
+\end{enumerate}
+\end{definition}
+
+Hence
+\[
+  \Lcal_{\SM}^{\eff}
+  =
+  \mathsf C_{\SM}(\Lcal_K^{\mathrm{ret},(r)}),
+  \qquad
+  \Delta\Lcal_K^{(r)}
+  =
+  (1-\mathsf C_{\SM})(\Lcal_K^{\mathrm{ret},(r)}).
+\]
+This identity is the main accounting rule for the rest of the manuscript:
+the Standard Model form is recovered by collapse, while the retained
+complement is the predictive residual.
+
+\section{Term Family I: Connection-Curvature Terms}
+
+\subsection{Exact response source}
+
+The phase sector begins with the \(A\)-direction response
+\begin{equation}
+  D_A\TK
+  =
+  R_A+H_{AA}A+H_{A\Theta}\Theta+H_{Au}u+H_{Aq}q+\cdots .
+  \label{eq:a-sector-response}
+\end{equation}
+This is the exact phase/connection response packet, not yet Maxwell theory or
+Yang-Mills theory.
+
+\subsection{\(\CH^2\) restriction}
+
+Phase covariance and stabilizer equivariance forbid an arbitrary dependence
+on \(A\) in the homogeneous vacuum.  The admissible leading readout is the
+curvature
+\[
+  F_A=\dd A + A\wedge A
+\]
+for the selected compact-dual connection representation.  The phase response
+has the schematic restricted form
+\begin{equation}
+  D_A\TK
+  \longmapsto
+  \dd_{\CH}^{*}\bigl(\chi_A(\Theta)F_A\bigr)
+  -J_{\mathrm{jet}}
+  +\Pcal_{A,\mathrm{mix}},
+  \label{eq:phase-restricted}
+\end{equation}
+where
+\[
+  \Pcal_{A,\mathrm{mix}}
+  =
+  \Pi_A(H_{A\Theta},T_{AA\Theta},T_{A\Theta\Theta},
+  H_{Au},H_{Aq},\ldots).
+\]
+
+\subsection{Generated Lagrangian representative}
+
+The corresponding curvature term is
+\begin{equation}
+  \Lcal_A^K
+  =
+  -\frac14\chi_A(\Theta)\,\tr(F_{A,\mu\nu}F_A^{\mu\nu})
+  -\left\langle A_\mu,
+  J_{\mathrm{jet}}^\mu-\Pcal_{A,\mathrm{mix}}^\mu+\Pcal_{A,\CP}^\mu
+  \right\rangle
+  +\Lcal_{A,\mathrm{high}} .
+  \label{eq:gauge-lagrangian}
+\end{equation}
+The sign convention is chosen so that the source side is
+\(J_{\mathrm{jet}}-\Pcal_{A,\mathrm{mix}}+\Pcal_{A,\CP}\).
+Here \(\Pcal_{A,\CP}\) records compact-dual phase residues that survive the
+\(\CP^2\) sieve before the final \(3+1\) collapse.
+
+\begin{proposition}[\(A\)-sector Euler equation]
+Fix \(\Theta,q,u\) during the \(A\)-variation and let \(\delta A\) be compactly
+supported.  Up to the retained higher response variation from
+\(\Lcal_{A,\mathrm{high}}\), the Euler equation of
+\eqref{eq:gauge-lagrangian} is
+\begin{equation}
+  D_{A,\mu}\!\left(\chi_A(\Theta)F_A^{\mu\nu}\right)
+  =
+  J_{\mathrm{jet}}^\nu-\Pcal_{A,\mathrm{mix}}^\nu+\Pcal_{A,\CP}^\nu .
+  \label{eq:gauge-eom}
+\end{equation}
+In differential-form notation this is
+\[
+  D_A *_{3+1}\bigl(\chi_A(\Theta)F_A\bigr)
+  =
+  *_{3+1}
+  \bigl(
+    J_{\mathrm{jet}}-\Pcal_{A,\mathrm{mix}}+\Pcal_{A,\CP}
+  \bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For the selected connection representative,
+\[
+  \delta F_A=D_A(\delta A).
+\]
+The curvature part varies as
+\[
+\begin{aligned}
+  \delta
+  \left[
+  -\frac14\chi_A(\Theta)\tr(F_{\mu\nu}F^{\mu\nu})
+  \right]
+  &=
+  -\frac12\chi_A(\Theta)\tr(F^{\mu\nu}D_{A,\mu}\delta A_\nu)\\
+  &=
+  \tr\!\left[
+    D_{A,\mu}\bigl(\chi_A(\Theta)F^{\mu\nu}\bigr)\delta A_\nu
+  \right],
+\end{aligned}
+\]
+after integration by parts and dropping the boundary term.  The source part
+varies as
+\[
+  -\left\langle
+  \delta A_\nu,
+  J_{\mathrm{jet}}^\nu-\Pcal_{A,\mathrm{mix}}^\nu+\Pcal_{A,\CP}^\nu
+  \right\rangle .
+\]
+Since \(\delta A\) is arbitrary, the coefficient of \(\delta A_\nu\) gives
+\eqref{eq:gauge-eom}.  If the representation is abelian, \(D_A\) reduces to
+\(\dd\), giving the Maxwell-style equation used in the collapsed readout.
+\end{proof}
+
+The ordinary curvature term is obtained by setting
+\[
+  \chi_A(\Theta)\to 1,
+  \qquad
+  \Pcal_{A,\mathrm{mix}}\to0,
+  \qquad
+  \Pcal_{A,\CP}\to0,
+  \qquad
+  J_{\mathrm{jet}}\to J .
+\]
+
+\begin{remark}[Term source]
+The term \(-\tfrac14F^2\) is not inserted as a postulate.  It is the
+connection-curvature representative of the \(A\)-sector response after
+\(\CH^2\) equivariance and \(3+1\) collapse.  The terms normally absent from
+the Standard Model collapse are the phase-radial, phase-transport,
+phase-configuration, compact-dual, and higher-response pieces.
+\end{remark}
+
+\section{Term Family II: Matter Transport and Spinorial Terms}
+
+\subsection{Transport response}
+
+Matter kinetic terms originate in the \(q,u\) transport response.  At the
+jet level,
+\begin{equation}
+  D_u\TK
+  =
+  R_u+H_{uq}\delta q+H_{uu}\delta u+H_{uA}\delta A
+  +H_{u\Theta}\delta\Theta+\cdots .
+  \label{eq:u-response}
+\end{equation}
+The transport Hessian \(H_{uu}\) is the source of the inertial or kinetic
+metric in a matter representative.
+
+\begin{construction}[Transport energy from \(H_{uu}\)]
+Scalarize the transport block by
+\[
+  M^K_{ij}(q,A,\Theta)
+  :=
+  \mathfrak s_\chi\!\left(\Pi_u(H_{u_i u_j})\right).
+\]
+The retained quadratic transport energy is
+\begin{equation}
+  K_u^K
+  =
+  \frac12
+  M^K_{ij}(q,A,\Theta)\,u^iu^j
+  +K_{u,\mathrm{mix}}^K,
+  \label{eq:transport-energy}
+\end{equation}
+where \(K_{u,\mathrm{mix}}^K\) is owned by blocks such as
+\(H_{uA}\), \(H_{u\Theta}\), \(T_{uu\Theta}\), and \(T_{uA\Theta}\).
+\end{construction}
+
+\begin{proposition}[\(\CH^2\) reduction of the transport metric]
+At a homogeneous \(\CH^2\) branch point, the leading symmetric transport
+metric is proportional to the Kähler metric:
+\begin{equation}
+  M^K_{ij}(q,A,\Theta)
+  \longmapsto
+  m(\Theta)\,g_{ij}.
+  \label{eq:transport-metric-reduction}
+\end{equation}
+Equivalently, the inverse kinetic tensor is
+\[
+  (M_K^{-1})^{ij}
+  \longmapsto
+  m(\Theta)^{-1}g^{ij}.
+\]
+\end{proposition}
+
+\begin{proof}
+The homogeneous branch has stabilizer \(\Uu(2)\).  A leading symmetric
+two-index transport response must be \(\Uu(2)\)-equivariant.  On the tangent
+fundamental, the only symmetric Hermitian metric preserved by the stabilizer
+is the Kähler metric \(g\), up to a scalar coefficient depending on invariant
+background data.  The radial invariant is \(\Theta\), so the coefficient is
+written \(m(\Theta)\).  Terms involving \(A,q\), boundary data, source
+defects, or higher response are not part of the homogeneous leading metric;
+they remain in \(K_{u,\mathrm{mix}}^K\).
+\end{proof}
+
+\begin{corollary}[Momentum and Hamiltonian readout]
+The conjugate transport momentum and kinetic Hamiltonian are
+\[
+  p_i
+  =
+  \frac{\partial K_u^K}{\partial u^i}
+  =
+  M^K_{ij}u^j
+  +\frac{\partial K_{u,\mathrm{mix}}^K}{\partial u^i},
+\]
+and, after suppressing the mixed transport terms,
+\[
+  H_u^K
+  =
+  \frac12p_i(M_K^{-1})^{ij}p_j
+  \longmapsto
+  \frac1{2m(\Theta)}\,g^{ij}p_ip_j .
+  \label{eq:transport-hamiltonian}
+\]
+\end{corollary}
+
+\subsection{Scalar matter representative}
+
+For a scalar branch field \(\psi\), \(\CH^2\) equivariance restricts the
+leading second-order transport tensor to the Kähler metric:
+\[
+  M^{ij}(q,u,A,\Theta)
+  \longmapsto
+  m(\Theta)^{-1}g^{ij}.
+\]
+The generated scalar matter Lagrangian representative is
+\begin{equation}
+\begin{aligned}
+  \Lcal_{\psi}^K
+  =
+  &\frac{i\hbar_K}{2}
+  \bigl(\psi^\dagger D_S\psi-(D_S\psi)^\dagger\psi\bigr)
+  -\frac{\hbar_K^2}{2m(\Theta)}
+  g^{ij}(D_i^A\psi)^\dagger(D_j^A\psi)\\
+  &-V_{\mathrm{eff}}(q,A,\Theta)|\psi|^2
+  -\psi^\dagger\Mcal_{\mathrm{mix}}(H_{u\Theta},H_{uA},H_{qA},\ldots)\psi
+  +\Lcal_{\psi,\mathrm{high}} .
+\end{aligned}
+\label{eq:scalar-matter-lagrangian}
+\end{equation}
+This expression is obtained from \eqref{eq:transport-hamiltonian} by the
+phase-action calibration
+\[
+  p_i\longmapsto -i\hbar_K D_i^A,
+  \qquad
+  H_u^K\longmapsto
+  -\frac{\hbar_K^2}{2m(\Theta)}\Delta_{\CH^2,A},
+\]
+with the mixed transport blocks retained in
+\(\Mcal_{\mathrm{mix}}\).  Thus the ordinary scalar kinetic term is the
+constant-mass, mixed-amputated transport representative of \(H_{uu}\).
+The ordinary Schrödinger representative is the collapse
+\[
+  m(\Theta)\to m,\qquad
+  \Mcal_{\mathrm{mix}}\to0,\qquad
+  \hbar_K\to\hbar .
+\]
+
+\subsection{Spinorial representative}
+
+There is no primitive spinor sector in the closure law.  Spinorial form enters
+when the selected representative admits a Clifford factorization of the
+response metric.  The DRK spinorial representative is
+\begin{equation}
+  \Lcal_{\Psi}^K
+  =
+  \overline\Psi
+  \left[
+    i\hbar_K\Gamma^a(D_a+\Omega_a^K)
+    +\Phi_K
+  \right]\Psi ,
+  \qquad
+  a\in\{q,u,A,\Theta\}.
+  \label{eq:spinor-lagrangian}
+\end{equation}
+The availability condition is the existence of a nondegenerate projected
+response metric \(G_K^{ab}\), built from the scalarized second response, whose
+inverse admits a Clifford factorization:
+\begin{equation}
+  \Gamma^a\Gamma^b+\Gamma^b\Gamma^a
+  =
+  2G_K^{ab}\mathbf1 .
+  \label{eq:clifford-availability}
+\end{equation}
+When this condition is absent, the scalar/transport representative may still
+exist, but the Dirac-like first-order representative has not been generated.
+After the compact-dual \(3+1\) collapse, this becomes
+\begin{equation}
+  \Lcal_{\psi,\mathrm{Dirac}}^K
+  =
+  \overline\psi
+  \left[
+    i\hbar c\,\gamma^\mu
+    \left(\nabla_\mu+\frac{i}{\hbar}Q(\Theta)A_\mu\right)
+    -m(\Theta)c^2
+    +\Phi_{\mathrm{mix}}
+  \right]\psi .
+  \label{eq:dirac-collapse}
+\end{equation}
+The usual Dirac term follows by
+\[
+  Q(\Theta)\to Q,\qquad
+  m(\Theta)\to m,\qquad
+  \Phi_{\mathrm{mix}}\to0 .
+\]
+
+\begin{remark}[Spin and weak are not the same frame]
+The spinorial factor belongs to the tangent frame \(E_z=L_z^\perp\cong\C^2\).
+Weak isospin belongs to the internal stabilizer frame of the compact-dual
+object.  The two \(\SU(2)\) appearances are therefore distinct before the
+Lagrangian is written.
+\end{remark}
+
+\section{Term Family III: Radial Depth, Mass, and Scalar Terms}
+
+\subsection{Mass from noncompact depth}
+
+The noncompact depth is
+\[
+  \Theta(r)=3\log\cosh(r/2).
+\]
+The compact-dual particle paper identifies mass with the exponential of
+depth:
+\begin{equation}
+  m_\rho=m_0 e^{\Theta_\rho}
+  =m_0\cosh^3(r_\rho/2),
+  \label{eq:mass-depth}
+\end{equation}
+for a compact-dual mode row \(\rho\).
+
+\subsection{Radial scalar response}
+
+The radial response begins with
+\begin{equation}
+  D_\Theta\TK
+  =
+  R_\Theta
+  +H_{\Theta q}\delta q
+  +H_{\Theta u}\delta u
+  +H_{\Theta A}\delta A
+  +H_{\Theta\Theta}\delta\Theta+\cdots .
+  \label{eq:theta-response}
+\end{equation}
+The pure comparison signs are
+\[
+  H_{AA}<0,
+  \qquad
+  H_{\Theta\Theta}>0 .
+\]
+The positive radial sign comes from the strict convexity of the noncompact
+potential
+\[
+  \Phi_K=\log K(z,z)=-3\log(1-\|z\|^2)=2\Theta .
+\]
+
+\subsection{Generated radial Lagrangian}
+
+A radial scalar representative has the form
+\begin{equation}
+  \Lcal_\Theta^K
+  =
+  \frac12 Z_\Theta(\Theta)\,
+  \partial_\mu\Theta\,\partial^\mu\Theta
+  -V_K(\Theta)
+  +\Theta\,\Pi_\Theta(R_\Theta)
+  +\Lcal_{\Theta,\mathrm{mix}}
+  +\Lcal_{\Theta,\mathrm{high}},
+  \label{eq:theta-lagrangian}
+\end{equation}
+with local expansion
+\begin{equation}
+  V_K(\Theta)
+  =
+  V_0
+  +\frac12\mu^2\Theta^2
+  +\frac16T_{\Theta\Theta\Theta}\Theta^3
+  +\frac1{24}Q_{\Theta\Theta\Theta\Theta}\Theta^4
+  +\cdots .
+  \label{eq:theta-potential}
+\end{equation}
+This is the closure-native source of Higgs-like scalar behavior, dark closure
+load, and mass-depth response.  The Standard Model-like scalar term is the
+low-order, \(3+1\)-collapsed radial representative; it is not a primitive
+Mexican-hat postulate in this construction.
+
+\section{Term Family IV: Compact-Dual Charge and Multiplet Terms}
+
+\subsection{Determinant-locked finite symmetry}
+
+The compact-dual particle paper derives the finite closure symmetry
+\begin{equation}
+  \Gfin
+  =
+  S(\Uu(3)\times\Uu(2))
+  \cong
+  \frac{\SU(3)\times\SU(2)\times\Uu(1)}{\Z_6}.
+  \label{eq:gfin}
+\end{equation}
+This is not imported as an external gauge group.  It is the determinant lock
+between the rank-three carrier and rank-two frame of the compact-dual object.
+
+The residual scalar charge on the \(\Z_6\) quotient is
+\begin{equation}
+  Q=\frac{-2t+3w+3k}{6},
+  \label{eq:q-charge}
+\end{equation}
+where \(t\) is carrier triality, \(w\) is frame texture, and
+\(k\in\{\pm1\}\) is frame orientation.  The allowed compact-dual charge
+weights are
+\[
+  Q\in\left\{0,\,-1,\,\frac23,\,-\frac13\right\}.
+\]
+
+\subsection{Generated representation-row term}
+
+Let \(\rho\) range over compact-dual mode rows.  The matter Lagrangian is a
+sum over admitted rows, not an arbitrary collection of fields:
+\begin{equation}
+  \Lcal_{\mathrm{rows}}^K
+  =
+  \sum_{\rho\in\mathrm{Adm}_{\CP}}
+  \overline\psi_\rho
+  \left[
+    i\hbar c\,\gamma^\mu D_\mu^{\rho}
+    -m_\rho c^2
+    +\Phi_{\rho,\mathrm{mix}}
+  \right]\psi_\rho ,
+  \label{eq:row-lagrangian}
+\end{equation}
+where
+\[
+  D_\mu^\rho
+  =
+  \nabla_\mu
+  +\frac{i}{\hbar}Q_\rho A_\mu
+  +\Omega_{\mu,\rho}^{\mathrm{frame}}
+  +\Omega_{\mu,\rho}^{\mathrm{carrier}},
+\]
+and \(m_\rho=m_0e^{\Theta_\rho}\).  The finite row set is supplied by
+\(\CP^2\); the mass-depth is supplied by \(\CH^2\).
+
+\section{Term Family V: Electroweak Vector Splitting}
+
+The \(A\)-\(\Theta\) comparison block carries the electroweak vector split.
+On the phase-radial plane the quadratic response block is
+\begin{equation}
+  \mathsf H_{A\Theta}
+  =
+  \begin{pmatrix}
+    H_{AA} & H_{A\Theta}\\
+    H_{\Theta A} & H_{\Theta\Theta}
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    -\omega^2 & H_{A\Theta}\\
+    H_{\Theta A} & \mu^2
+  \end{pmatrix}.
+  \label{eq:a-theta-block}
+\end{equation}
+The eigenvalues are
+\begin{equation}
+  \lambda_\pm
+  =
+  \frac12(\mu^2-\omega^2)
+  \pm
+  \frac12\sqrt{(\omega^2+\mu^2)^2+4|H_{A\Theta}|^2}.
+  \label{eq:ew-eigenvalues}
+\end{equation}
+The mixing angle obeys
+\[
+  \tan 2\theta_{\mathrm{mix}}
+  =
+  -\frac{2|H_{A\Theta}|}{\omega^2+\mu^2}.
+\]
+
+The generated vector mass/mixing representative is
+\begin{equation}
+  \Lcal_{\mathrm{EW}}^K
+  =
+  -\frac14\tr(F_W^2)
+  -\frac14F_B^2
+  +\frac12
+  \begin{pmatrix} W^0_\mu & B_\mu \end{pmatrix}
+  \Mcal_{A\Theta}^{\mu\nu}
+  \begin{pmatrix} W^0_\nu \\ B_\nu \end{pmatrix}
+  +\Lcal_{W^\pm,\Theta}
+  +\Lcal_{\mathrm{EW,mix}} .
+  \label{eq:ew-lagrangian}
+\end{equation}
+The photon is the neutral direction whose \(A\)-\(\Theta\) coupling vanishes
+after the compact-dual sieve:
+\[
+  H_{A\Theta}|_\gamma=0.
+\]
+The \(W^\pm\) and \(Z\) are the \(\Theta\)-coupled vector representatives.
+
+\begin{remark}[What is different from the usual presentation]
+The usual electroweak Lagrangian begins with an imposed gauge representation
+and then assigns symmetry breaking data.  The DRK order is reversed:
+compact-dual charge rows are fixed first, the \(A\)-\(\Theta\) response block
+then supplies the vector split, and the standard \(W^\pm,Z,\gamma\) terms are
+the \(3+1\)-collapsed representative.
+\end{remark}
+
+\section{Term Family VI: Color Curvature and the Closure Mass Gap}
+
+The color sector belongs to the rank-three compact carrier.  Its determinant
+part supplies the \(\SU(3)\) factor inside
+\[
+  S(\Uu(3)\times\Uu(2)).
+\]
+The non-singlet color sector cannot be a boundary-reaching massless source.
+The boundary test is not a dynamical mass insertion.  It is a compact-dual
+admissibility test: a massless boundary source must have no radial contrast,
+finite boundary rate, and scalar descent to a determinant-compatible singlet
+readout.  Non-singlet color fails the scalar descent condition.
+
+\begin{definition}[Color boundary-source obstruction]
+Let \(X_C\) be a color-sector mode.  Define
+\[
+  \mathsf B_C(X_C)=0
+\]
+to mean that \(X_C\) passes the boundary-reaching source test: it has
+\[
+  D_{X_C}\Theta=0,
+  \qquad
+  D_{X_C}D_{X_C}\Theta=0,
+\]
+has finite boundary rate in the noncompact presentation, and descends through
+the compact determinant quotient to a scalar source line.  For a non-singlet
+color row,
+\[
+  \Pi_{\mathbf1}X_C=0
+  \quad\Longrightarrow\quad
+  \mathsf B_C(X_C)\neq0 .
+\]
+\end{definition}
+
+The compact-dual carrier response gives the coercive non-singlet criterion
+\begin{equation}
+  H^{\mathrm{cd}}_{CC}
+  =
+  \frac34\,\mathcal C_2
+  \qquad
+  \hbox{on non-singlet color sectors}.
+  \label{eq:color-gap}
+\end{equation}
+
+A color-sector representative therefore separates the curvature readout from
+the physical boundary-source condition:
+\begin{equation}
+  \Lcal_C^K
+  =
+  -\frac14\tr(G_{\mu\nu}G^{\mu\nu})
+  +\frac12\langle C,\Pi_{\not\mathbf1}H^{\mathrm{cd}}_{CC}C\rangle
+  +\Lcal_{C,\mathrm{conf}}
+  +\Lcal_{C,\mathrm{high}} .
+  \label{eq:color-lagrangian}
+\end{equation}
+
+\begin{proposition}[Color term is a closure obstruction, not a Proca mass]
+The term
+\[
+  \frac12\langle C,\Pi_{\not\mathbf1}H^{\mathrm{cd}}_{CC}C\rangle
+  +\Lcal_{C,\mathrm{conf}}
+\]
+does not give an ordinary massive vector Lagrangian for gluons.  It records
+two compact-dual facts: non-singlet color has positive compact carrier
+coercivity, and non-singlet color fails the boundary-reaching scalar-source
+test.
+\end{proposition}
+
+\begin{proof}
+The curvature term \(-\tfrac14\tr(G_{\mu\nu}G^{\mu\nu})\) is the projected
+connection-curvature readout of the color carrier.  A Proca mass would be a
+standalone \(3+1\) vector mass term that breaks the usual gauge curvature
+reading.  That is not the role of \eqref{eq:color-lagrangian}.  The compact
+dual object supplies a rank-three carrier, and on non-singlet color sectors
+the carrier Hessian is
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\mathcal C_2,
+\]
+so non-singlet rows are coercive in compact-dual units.  Independently, a
+physical massless boundary source must descend to a scalar determinant line.
+Non-singlet color has no such scalar image, so it fails the boundary-source
+test.  Thus the retained color residual is a confinement/closure obstruction:
+ordinary color curvature may still be used as a projected field strength, but
+physical massless colored sources are excluded by compact-dual reclosure.
+\end{proof}
+
+\begin{corollary}[Collapsed color readout]
+The ordinary Yang--Mills-like color term is recovered by keeping only the
+curvature part:
+\[
+  \mathsf C_{\SM}(\Lcal_C^K)
+  =
+  -\frac14\tr(G_{\mu\nu}G^{\mu\nu})
+  +\hbox{ordinary confined-sector effective terms}.
+\]
+The retained residual is
+\[
+  \Delta\Lcal_C^K
+  =
+  \frac12\langle C,\Pi_{\not\mathbf1}H^{\mathrm{cd}}_{CC}C\rangle
+  +\Lcal_{C,\mathrm{conf}}
+  +\Lcal_{C,\mathrm{high}},
+\]
+with observable content only after a confinement, hadronization, or
+boundary-source readout is selected.
+\end{corollary}
+
+\section{Term Family VII: Mixed Response and Yukawa-Like Terms}
+
+The ordinary Standard Model packages mass transfer through Yukawa couplings.
+In the DRK response calculus, Yukawa-like terms should be generated from
+mixed blocks involving transport, phase, and radial response:
+\[
+  H_{u\Theta},\quad H_{uA},\quad H_{A\Theta},
+  \quad
+  T_{uA\Theta},\quad T_{uu\Theta},\quad T_{AA\Theta},\ldots .
+\]
+
+\subsection{Generation-depth return}
+
+The compact-dual particle paper does not introduce generations as a free
+family index.  Generation rows are the compact-dual admissible roots of the
+lock equation.  On the lock surface,
+\[
+  D_u\Psi=\kappa\JK\Psi,
+\]
+the CH\(^2\) null-closure condition is a cubic equation
+\[
+  N_{\CH}(\kappa)=0.
+\]
+Compact-dual reclosure identifies this cubic with the characteristic equation
+of a Hermitian rank-three depth-return endomorphism:
+\begin{equation}
+  N_{\CH}(\kappa)
+  \doteq
+  \det(\kappa I-\mathsf D_{\mathrm{cd}}),
+  \qquad
+  \mathsf D_{\mathrm{cd}}^\dagger=\mathsf D_{\mathrm{cd}} .
+  \label{eq:depth-return-characteristic}
+\end{equation}
+Thus the generation labels are not arbitrary:
+\begin{equation}
+  \mathsf D_{\mathrm{cd}}e_g=\kappa_g e_g,
+  \qquad
+  g=1,2,3,
+  \label{eq:generation-eigenrows}
+\end{equation}
+with the admissibility condition that each \(\kappa_g\) also passes the
+\(\CP^2\) finite-readout and fixed-locus return constraints.
+
+\begin{remark}[Depth is not limited to three]
+The noncompact depth \(\Theta\) is a continuous \(\CH^2\) contrast coordinate;
+it is not discretized to three values.  The number three enters only after the
+compact-dual reclosure step.  The depth residue produced by the \(\CH^2\) lock
+is returned to the rank-three compact carrier behind \(\CP^2\), so the
+admissible generation-depth branches are the eigen-branches of the
+rank-three Hermitian endomorphism \(\mathsf D_{\mathrm{cd}}\).  Equivalently,
+the lock condition becomes the cubic characteristic equation
+\[
+  N_{\CH}(\kappa)\doteq\det(\kappa I-\mathsf D_{\mathrm{cd}}),
+\]
+which has three compact-dual eigen-branches.  Thus continuous depth remains
+available for radial running and response, while exactly three generation rows
+come from the rank-three compact-dual return.
+\end{remark}
+
+\begin{construction}[Row and generation projectors]
+Let \(P_\rho\) project onto a compact-dual representation row, such as a
+charged lepton, up-type quark, down-type quark, or neutral row.  Let \(P_g\)
+project onto the depth-return eigenspace of \(\kappa_g\).  The admitted
+particle row is then
+\[
+  P_{\rho g}:=P_\rho P_g,
+\]
+and its mass-depth readout is
+\[
+  m_{\rho g}=m_{\rho0}\,e^{\Theta(\kappa_g)}.
+\]
+\end{construction}
+
+For a compact-dual row \(\rho\), define the generated row-coupling packet
+\begin{equation}
+  \Ycal_{\rho\sigma,gh}^K
+  =
+  P_{\rho g}
+  \left(
+    D_\Theta \Mcal_K
+    +H_{u\Theta}
+    +H_{uA}
+    +H_{A\Theta}
+    +T_{uA\Theta}\delta X
+    +T_{uu\Theta}\delta u
+    +T_{AA\Theta}\delta A
+    +\cdots
+  \right)
+  P_{\sigma h}.
+  \label{eq:yukawa-packet}
+\end{equation}
+Here \(D_\Theta\Mcal_K\) denotes the radial derivative of the row mass-depth
+functional.  The remaining terms record transport-radial, transport-phase,
+and phase-radial response that can mix rows once a particular compact-dual
+readout is chosen.
+
+\begin{proposition}[Yukawa constants are collapsed row-coupling packets]
+The ordinary Yukawa matrix is not a primitive input at the retained DRK layer.
+It is the constant-coefficient collapse of the row and generation coupling
+packet:
+\begin{equation}
+  y_{\rho\sigma,gh}^{\mathrm{eff}}
+  =
+  \mathsf C_{\SM}
+  \left(
+    v_{\mathrm{eff}}^{-1}\,
+    \Ycal_{\rho\sigma,gh}^K
+  \right),
+  \label{eq:yukawa-collapse}
+\end{equation}
+where \(v_{\mathrm{eff}}\) is the scalar normalization chosen by the collapsed
+readout.
+\end{proposition}
+
+\begin{proof}
+At the retained layer, row mass and row coupling depend on compact-dual row
+selection, generation-depth return, and mixed response blocks.  The row mass
+has the form \(m_{\rho g}=m_{\rho0}e^{\Theta(\kappa_g)}\), while changes of
+mass-depth and row transport are governed by response derivatives such as
+\(D_\Theta\Mcal_K\), \(H_{u\Theta}\), \(H_{uA}\), and \(H_{A\Theta}\).  A
+constant Yukawa coefficient appears only after the scalar normalization is
+fixed, the \(\kappa_g\) dependence is evaluated at the chosen row, and
+state-dependent mixed terms are suppressed or averaged.  That operation is
+exactly the collapse map \(\mathsf C_{\SM}\), giving
+\eqref{eq:yukawa-collapse}.
+\end{proof}
+
+The Lagrangian representative is
+\begin{equation}
+  \Lcal_Y^K
+  =
+  -\sum_{\rho,\sigma}\sum_{g,h=1}^3
+  \overline\psi_{\rho g}\,
+  \Ycal_{\rho\sigma,gh}^K(\Theta,A,q,u)\,
+  \psi_{\sigma h}
+  +\Lcal_{Y,\mathrm{high}} .
+  \label{eq:yukawa-lagrangian}
+\end{equation}
+The usual Yukawa matrix is the collapsed constant-coefficient approximation
+\[
+  \Ycal_{\rho\sigma,gh}^K(\Theta,A,q,u)
+  \longrightarrow
+  y_{\rho\sigma,gh}.
+\]
+
+\begin{remark}[Why this is the likely source of generations]
+The compact-dual particle paper places the three generation rows at the
+fixed-locus/depth-return layer.  Therefore row-to-row mass data should not be
+assigned by arbitrary Yukawa matrices at the primitive level.  It should be
+read from the compact-dual row spectrum together with mixed radial-transport
+response.
+\end{remark}
+
+\section{Term Family VIII: Compact-Dual Band and Source Terms}
+
+The periodic-table paper shows that the same compact-dual object generates
+finite band capacities and noncompact spectral ordering.  This is not merely
+chemistry.  It tells us how compact source terms and bound-state spectra
+should enter the Lagrangian layer.
+
+\subsection{Compact band degeneracy}
+
+The compact presentation supplies level degeneracy, but the count is not
+inserted by hand.  It is a compact-dual mode count.
+
+\begin{lemma}[\(S^3\) angular standing waves]
+On the \(S^3\) angular face of the compact affine chart, angular standing
+waves are labeled by an integer \(k=0,1,2,\ldots\), with
+\[
+  \Delta_{S^3}Y_k=-k(k+2)Y_k
+\]
+and angular degeneracy \((k+1)^2\).
+\end{lemma}
+
+\begin{proof}
+The angular face is closed, so a standing wave must be single-valued.  The
+degree-\(k\) angular harmonics are the restrictions to \(S^3\subset\R^4\cong
+\C^2\) of harmonic homogeneous degree-\(k\) polynomials.  Their Laplace
+eigenvalue is \(k(k+2)\), and their dimension is \((k+1)^2\).
+\end{proof}
+
+\begin{remark}[Why the naive sum overcounts]
+At a fixed compact band label \(\ell\), one might try to sum the angular
+counts over radial decompositions.  That counts radial nodes and angular
+harmonics as independent real degrees of freedom.  The compact-dual object is
+Kähler, so radial and angular data are locked by complex bidegree.  The band
+capacity must therefore be counted through the shared \(\Uu(2)\) stabilizer,
+not by a naive independent radial-angular sum.
+\end{remark}
+
+\begin{lemma}[Multiplicity transport]
+The number of independent \(\Uu(2)\)-spherical modes at a given level is the
+same on \(\CH^2\) and \(\CP^2\).
+\end{lemma}
+
+\begin{proof}
+The compact-dual continuation \(\mathfrak p\to i\mathfrak p\) acts only on the
+noncompact directions.  The compact stabilizer
+\(\mathfrak k=\mathfrak u(2)\) is shared by the two real forms.  The level is
+radial data; the multiplicity inside the level is \(\Uu(2)\)-type data.  Since
+the continuation leaves the \(\Uu(2)\) type unchanged, it gives a
+\(\Uu(2)\)-equivariant bijection between the level-\(\ell\) modes of the two
+presentations, and a bijection preserves multiplicity.
+\end{proof}
+
+\begin{proposition}[Compact band degeneracy]
+The degeneracy of compact band \(\ell\) is
+\begin{equation}
+  \dim_\ell=(\ell+1)^2 .
+  \label{eq:band-degeneracy}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By multiplicity transport, count on the \(\CH^2\) presentation.  At level
+\(\ell\), the \(\Uu(2)\)-spherical modes are matched holomorphic and
+antiholomorphic monomials of degree \(\ell\) in the two ball coordinates
+\((z_1,z_2)\).  A holomorphic monomial has the form
+\[
+  z_1^a z_2^b,
+  \qquad
+  a+b=\ell,
+\]
+so there are \(\ell+1\) such monomials.  Likewise there are \(\ell+1\)
+antiholomorphic monomials
+\[
+  \bar z_1^c\bar z_2^d,
+  \qquad
+  c+d=\ell .
+\]
+The \(\Uu(2)\)-invariant pairing gives
+\[
+  \dim_\ell=(\ell+1)(\ell+1)=(\ell+1)^2 .
+\]
+This is the compact-dual count that respects the Kähler locking of radial and
+angular data.
+\end{proof}
+
+\begin{corollary}[Spin-doubled capacity]
+With the tangent-frame spin doublet included, compact band \(\ell\) holds
+\begin{equation}
+  2(\ell+1)^2=2,\ 8,\ 18,\ 32,\ldots .
+  \label{eq:spin-doubled-capacity}
+\end{equation}
+Equivalently,
+\[
+  2(\ell+1)^2=\sum_{k=0}^{\ell}2(2k+1),
+\]
+so the familiar angular sub-piece capacities are \(s,p,d,f=\)
+\(2,6,10,14\).  The capacity is a compact-presentation count; it sizes the
+finite band.
+\end{corollary}
+
+\begin{remark}[Where degeneracy lives]
+In ordinary quantum mechanics or field theory, a Lagrangian usually supplies
+the operator, while degeneracy is counted afterward by solving the eigenvalue
+problem with chosen boundary conditions and symmetry.  In the retained DRK
+action, the compact-dual band capacity is already part of the admissible field
+content of the source-sector effective action: the sum over band fields
+carries \(\alpha=1,\ldots,(\ell+1)^2\) before the final collapse.  Thus
+degeneracy enters as retained compact-dual index structure, not as an external
+after-the-fact count.
+\end{remark}
+
+The noncompact presentation supplies the source-order labels \((n,k)\) used
+below, with bridge
+\[
+  \ell=n+k.
+\]
+A compact point source of charge \(Z\) transforms into the noncompact
+spectral symbol, giving the filling energy
+\begin{equation}
+  \Ecal(n,k;Z)
+  =
+  (n+k+1)
+  -
+  \alpha_*(\beta)\,Z\,
+  \frac{n+1}{(n+k+1)(n+k+3)}.
+  \label{eq:filling-energy}
+\end{equation}
+
+The corresponding bound-state source representative is
+\begin{equation}
+  \Lcal_{\mathrm{band}}^K
+  =
+  \sum_{n,k,\alpha}
+  \psi_{n k \alpha}^\dagger
+  \left(
+    iD_S-\Ecal(n,k;Z)
+  \right)
+  \psi_{n k \alpha}
+  +\Lcal_{\mathrm{screen}}
+  +\Lcal_{\mathrm{band,mix}},
+  \label{eq:band-lagrangian}
+\end{equation}
+where \(\alpha\) ranges over the compact band degeneracy and spin readout.
+This term family is the many-body/material analogue of the same rule used
+above: \(\CP^2\) sizes the finite row space, while \(\CH^2\) orders and
+weights it.
+
+\begin{proposition}[Band terms are source-sector effective actions]
+The band/source term \(\Lcal_{\mathrm{band}}^K\) is not part of the primitive
+free-particle Lagrangian.  It enters when a compact point source, occupancy
+problem, material background, or bound-state sector is selected.
+\end{proposition}
+
+\begin{proof}
+The particle row Lagrangian uses compact-dual representation rows and
+noncompact depth:
+\[
+  \rho,\quad g,\quad Q_\rho,\quad m_{\rho g}=m_{\rho0}e^{\Theta(\kappa_g)} .
+\]
+No external nucleus, occupancy rule, or filled-shell background is required
+to define those rows.  By contrast, \(\Lcal_{\mathrm{band}}^K\) uses a compact
+point source \(Z\), compact band degeneracy \((\ell+1)^2\), the bridge
+\(\ell=n+k\), and a source-transformed filling energy
+\[
+  \Ecal(n,k;Z)
+  =
+  (n+k+1)
+  -
+  \alpha_*(\beta)Z\frac{n+1}{(n+k+1)(n+k+3)}.
+  \]
+These data require a selected source/background problem.  Therefore the band
+term belongs to bound-state, atomic, material, or many-body effective action,
+while the primitive particle-physics collapse keeps only the row, charge,
+depth, and response-coupling terms.
+\end{proof}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.28\linewidth}p{0.29\linewidth}p{0.33\linewidth}}
+\toprule
+Layer & Retained data & Collapse/use \\
+\midrule
+Particle row & \(\rho,g,Q_\rho,m_{\rho g}\), row response packets &
+Free particle or Standard-Model-like field representative. \\
+Bound state & compact source \(Z\), row occupancy, selected background &
+Atomic, molecular, nuclear, or material effective action. \\
+Band/material & \((n,k,\ell)\), capacity \((\ell+1)^2\), screening and
+\(\alpha_*(\beta)\) &
+Spectral ordering, shell closure, material response, condensed-matter
+readout. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Provisional DRK-to-Standard-Model Pair}
+
+Collecting the term families gives the first working form
+\begin{equation}
+\begin{aligned}
+  \Lcal_K^{\mathrm{ret},(r)}
+  =
+  &\Lcal_A^K
+  +\Lcal_C^K
+  +\Lcal_{\mathrm{EW}}^K
+  +\Lcal_{\mathrm{rows}}^K
+  +\Lcal_\Theta^K
+  +\Lcal_Y^K\\
+  &+\Lcal_{\mathrm{band}}^K
+  +\Lcal_{\mathrm{mix}}^K
+  +\Lcal_{\mathrm{high}}^K .
+\end{aligned}
+\label{eq:full-lagrangian-working}
+\end{equation}
+The Standard Model-like collapse is the projection of
+\(\Lcal_K^{\mathrm{ret},(r)}\) under the selected low-energy readout:
+\begin{equation}
+\begin{aligned}
+  \Lcal_{\SM}^{\eff}
+  &=
+  \mathsf C_{\SM}
+  \left(\Lcal_K^{\mathrm{ret},(r)}\right),
+  \\
+  &\hbox{after suppressing }
+  \Lcal_{\mathrm{band}},\,
+  \Lcal_{\mathrm{mix}},\,
+  \Lcal_{\mathrm{high}},
+  \hbox{ and non-retained compact-dual residues.}
+\end{aligned}
+  \label{eq:sm-collapse}
+\end{equation}
+The difference is the retained DRK residual:
+\begin{equation}
+\begin{aligned}
+  \Delta\Lcal_K^{(r)}
+  &=
+  \Lcal_K^{\mathrm{ret},(r)}
+  -
+  \Lcal_{\SM}^{\eff}
+  \\
+  &=
+  \Delta\Lcal_{A\Theta}
+  +\Delta\Lcal_{u\Theta}
+  +\Delta\Lcal_{uA}
+  +\Delta\Lcal_{\Theta\Theta}
+  +\Delta\Lcal_{\CP}
+  +\Delta\Lcal_{\mathrm{high}}
+  +\cdots .
+\end{aligned}
+\label{eq:drk-delta-expanded}
+\end{equation}
+Each summand must be owned by a named response block or compact-dual residue.
+For example, \(\Delta\Lcal_{A\Theta}\) is owned by the phase-radial response
+family \(H_{A\Theta},T_{AA\Theta},T_{A\Theta\Theta},\ldots\), while
+\(\Delta\Lcal_{\CP}\) is owned by compact-dual row, band, determinant, or
+finite-reclosure data not represented in the ordinary field variables.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.22\linewidth}p{0.35\linewidth}p{0.34\linewidth}}
+\toprule
+Collapsed term & DRK source & Ordinary discarded data \\
+\midrule
+\(-\tfrac14F^2\) & \(A\)-sector curvature response \(H_{AA}\) &
+\(H_{A\Theta},H_{Au},H_{Aq},T_{AA\Theta},\ldots\) \\
+Matter kinetic term & \(q,u\) transport response, especially \(H_{uu}\) &
+variable \(m(\Theta)\), compact-dual correction, mixed response \\
+Dirac term & conditional Clifford/spinorial factorization of response metric &
+response connection, compact-dual spin corrections, mixed mass functional \\
+Mass terms & noncompact depth \(m\sim e^\Theta\) &
+radial self-response and higher depth variation \\
+Charge/multiplets & determinant lock \(S(\Uu(3)\times\Uu(2))\), \(\Z_6\) row &
+compact-dual row provenance and finite source data \\
+\(W/Z/\gamma\) split & \(A\)-\(\Theta\) response block &
+phase-radial susceptibility beyond the neutral collapse \\
+Color sector & rank-three carrier and compact-dual non-singlet coercivity &
+confinement functional and boundary-source obstruction \\
+Yukawa-like terms & \(H_{u\Theta},H_{uA},H_{A\Theta}\), higher mixed jet &
+state dependence, generation-depth return, row coupling provenance \\
+Atomic/material terms & \(\CP^2\) band capacity plus \(\CH^2\) spectral order &
+bound-state source transform and screening response \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Predictive Residuals}
+
+The retained DRK representative is useful only if its difference from the
+Standard Model collapse makes testable claims.  The residual
+\(\Delta\Lcal_K\) should therefore be organized as a prediction ledger.  A
+residual channel is admissible only when four items are specified:
+\begin{enumerate}[leftmargin=2em]
+\item the retained DRK owner block, such as \(H_{A\Theta}\) or
+\(T_{uA\Theta}\);
+\item the collapse assumption that removes it from \(\Lcal_{\SM}^{\eff}\);
+\item the projected observable in the same \(3+1\) readout;
+\item the regime where the term should become larger than the collapse error.
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.22\linewidth}p{0.26\linewidth}p{0.42\linewidth}}
+\toprule
+Residual owner & Collapse assumption & Possible measurable difference \\
+\midrule
+\(H_{A\Theta},T_{AA\Theta},T_{A\Theta\Theta}\) &
+\(\chi_A(\Theta)\to1\), no phase-radial susceptibility &
+Depth-dependent electromagnetic response, high-field optical nonlinearity,
+radiative-metric coupling, or small shifts in neutral-vector mixing. \\
+\(H_{u\Theta},T_{uu\Theta}\) &
+constant inertial mass \(m(\Theta)\to m\) &
+Environment- or depth-dependent inertia, mass running with radial closure
+scale, precision spectroscopy shifts, or transport anomalies near strong
+closure gradients. \\
+\(H_{uA},H_{A u},T_{uA\Theta}\) &
+minimal coupling with no retained transport-phase front &
+Corrections to charged transport, phase-memory effects, anomalous material
+conductivity terms, or nonstandard current response in structured media. \\
+\(H_{\Theta\Theta},T_{\Theta\Theta\Theta},Q_{\Theta\Theta\Theta\Theta}\) &
+radial scalar reduced to a low-order constant-mass representative &
+Dark-closure load, scalar self-response, galactic-scale radial residuals, or
+departures from a single fitted scalar potential. \\
+Compact-dual row and band residues &
+ordinary fields ignore finite row provenance after projection &
+Selection rules, shell/band effects, generation-depth constraints, material
+spectral organization, or row-dependent coupling restrictions. \\
+Color non-singlet reclosure obstruction &
+color treated only as ordinary curvature before confinement readout &
+Boundary-source exclusion, mass-gap/confinement signatures, and absence of
+physical massless colored modes as a compact-dual closure effect. \\
+Higher response \(T,Q,\ldots\) &
+second-order truncation of the response jet &
+Saturation, nonlinear susceptibility, finite-response cutoffs, and high-field
+or high-curvature deviations from classical field equations. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{principle}[Residuals must be falsifiable]
+The residual \(\Delta\Lcal_K\) is part of the theory only insofar as it
+survives a named projection and changes a measurable quantity.  A retained
+term with no projected observable remains an internal bookkeeping term until
+its readout is specified.
+\end{principle}
+
+\section{Hardening Pass: Residuals, Projectors, and Targets}
+
+The derivation layer now includes scalarization, \(A\)-sector variation,
+\(H_{uu}\) transport, Yukawa/generation depth, color obstruction, and
+band/source separation.  This section resolves the remaining construction
+items at the level needed for the present manuscript: each retained residual
+is assigned an owner and readout, the schematic row projectors are replaced
+by compact-dual spectral projectors, the color obstruction is written as a
+selected confined-sector effective action, and the first experimental target
+classes are ordered.
+
+\subsection{Residual ledger}
+
+The residual expansion
+\[
+  \Delta\Lcal_K
+  =
+  \Delta\Lcal_{A\Theta}
+  +\Delta\Lcal_{u\Theta}
+  +\Delta\Lcal_{uA}
+  +\Delta\Lcal_{\Theta\Theta}
+  +\Delta\Lcal_{\CP}
+  +\Delta\Lcal_{\mathrm{high}}
+  +\cdots
+\]
+is meaningful only if each summand is owned by a named response block and
+survives into a specified \(3+1\) observable.  The retained terms are
+therefore read as follows.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.16\linewidth}p{0.25\linewidth}p{0.23\linewidth}p{0.25\linewidth}}
+\toprule
+Residual & Owner block & Collapse removed & Observable regime \\
+\midrule
+\(\Delta\Lcal_{A\Theta}\) &
+\(H_{A\Theta},T_{AA\Theta},T_{A\Theta\Theta}\) &
+\(\chi_A(\Theta)\to1\), no phase-radial susceptibility &
+High-field optics, neutral-vector mixing, radiative response in strong
+closure gradients. \\
+\(\Delta\Lcal_{u\Theta}\) &
+\(H_{u\Theta},T_{uu\Theta}\) &
+\(m(\Theta)\to m\), no transport-depth response &
+Precision spectroscopy, inertial response, transport shifts in depth-varying
+backgrounds. \\
+\(\Delta\Lcal_{uA}\) &
+\(H_{uA},H_{Au},T_{uA\Theta}\) &
+minimal coupling only, no transport-phase memory &
+Material conductivity, anomalous current response, phase-memory transport in
+structured media. \\
+\(\Delta\Lcal_{\Theta\Theta}\) &
+\(H_{\Theta\Theta},T_{\Theta\Theta\Theta},
+Q_{\Theta\Theta\Theta\Theta}\) &
+radial response collapsed to a low-order scalar potential &
+Scalar self-response, dark-closure load, large-scale radial residuals. \\
+\(\Delta\Lcal_{\CP}\) &
+compact-dual row, determinant, band, and finite-reclosure data &
+ordinary fields ignore row provenance and compact finite capacity &
+Selection rules, shell or band closure, generation-depth restrictions,
+row-dependent coupling constraints. \\
+\(\Delta\Lcal_C\) &
+\(\Pi_{\not\mathbf1}H^{\mathrm{cd}}_{CC}\) and
+\(\mathsf B_C\) &
+color read only as ordinary curvature before confinement &
+Hadronic spectroscopy, confinement observables, absence of physical
+massless colored boundary sources. \\
+\(\Delta\Lcal_{\mathrm{high}}\) &
+\(T,Q,\ldots\) in any retained sector &
+second-order response-jet truncation &
+Saturation, nonlinear susceptibility, high-field or high-curvature departure
+from classical field equations. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Compact-dual row and generation projectors}
+
+The projectors \(P_{\rho g}\) used in the Yukawa packet are not arbitrary row
+labels.  They are spectral projectors of compact-dual carrier data.  Let the
+rank-three generation-depth return have simple admissible spectrum
+\[
+  \mathsf D_{\mathrm{cd}}e_g=\kappa_g e_g,
+  \qquad g=1,2,3 .
+\]
+The generation projector is the basis-independent spectral projector
+\begin{equation}
+  P_g
+  =
+  \prod_{h\ne g}
+  \frac{\mathsf D_{\mathrm{cd}}-\kappa_h I_V}{\kappa_g-\kappa_h}.
+  \label{eq:generation-projector}
+\end{equation}
+If an admissible degeneracy occurs, \(P_g\) is replaced by the usual Riesz
+spectral projector around the selected compact-dual eigenvalue cluster.
+
+For a compact-dual row \(\rho\), let
+\[
+  (t_\rho,w_\rho,k_\rho,Q_\rho,c_\rho)
+\]
+denote its triality, frame texture, frame orientation, determinant charge,
+and color-singlet/non-singlet carrier label.  Let
+\(\mathsf T,\mathsf W,\mathsf K,\mathsf Q,\mathsf C\) be the commuting
+compact-dual readout operators on the finite row carrier after the determinant
+lock \(S(\Uu(3)\times\Uu(2))\) is imposed.  Their spectral projectors are
+written
+\[
+  P_{\lambda}^{\mathsf X}
+  =
+  \prod_{\lambda'\ne\lambda}
+  \frac{\mathsf X-\lambda'I}{\lambda-\lambda'},
+  \qquad
+  \mathsf X\in\{\mathsf T,\mathsf W,\mathsf K,\mathsf Q,\mathsf C\}.
+\]
+The compact-dual row projector is then
+\begin{equation}
+  P_\rho
+  =
+  P_{t_\rho}^{\mathsf T}
+  P_{w_\rho}^{\mathsf W}
+  P_{k_\rho}^{\mathsf K}
+  P_{Q_\rho}^{\mathsf Q}
+  P_{c_\rho}^{\mathsf C}.
+  \label{eq:row-projector}
+\end{equation}
+Finally,
+\begin{equation}
+  P_{\rho g}=P_\rho P_g,
+  \qquad
+  P_{\rho g}P_{\sigma h}
+  =
+  \delta_{\rho\sigma}\delta_{gh}P_{\rho g}
+  \quad
+  \hbox{on the admitted compact-dual row space}.
+  \label{eq:row-generation-projector}
+\end{equation}
+Thus the row and generation labels in \(\Ycal_{\rho\sigma,gh}^K\) are not
+free flavor indices.  They are the simultaneous compact-dual spectral
+readout of determinant charge, carrier triality, frame data, color descent,
+and generation-depth return.
+
+\subsection{Selected confined-sector effective action}
+
+The color obstruction becomes an effective action only after a confined
+readout is selected.  Let
+\[
+  \Pi_{\mathbf1}:\mathcal H_C\to\mathcal H_{\mathbf1},
+  \qquad
+  \Pi_{\not\mathbf1}=1-\Pi_{\mathbf1},
+\]
+be the compact-dual singlet and non-singlet projectors on the color carrier.
+Write \(B=\Pi_{\mathbf1}\mathcal B(\psi,C)\) for a selected singlet composite
+field and \(\xi=\Pi_{\not\mathbf1}C\) for the non-singlet color component.
+The confined-sector representative is
+\begin{equation}
+\begin{aligned}
+  \Lcal_{C,\mathrm{conf}}^{K,\mathrm{sel}}
+  =
+  &-\frac14\tr(G_{\mu\nu}G^{\mu\nu})
+  +\overline B
+  \left[
+    i\Gamma_B^\mu D_\mu^B-M_B^K(\Theta)
+  \right]B
+  -V_B^K(B,\Theta)
+  \\
+  &-\frac12
+  \left\langle
+    \xi,\,
+    \mathcal O_C^K\xi
+  \right\rangle
+  -\lambda_C
+  \left\|
+    \mathsf B_C(\xi)
+  \right\|^2
+  +\Lcal_{C,\mathrm{singlet\ mix}}^K
+  +\Lcal_{C,\mathrm{high}}^K ,
+\end{aligned}
+  \label{eq:selected-confined-action}
+\end{equation}
+where
+\begin{equation}
+  \mathcal O_C^K
+  =
+  -D_C^*D_C
+  +\Pi_{\not\mathbf1}H_{CC}^{\mathrm{cd}}\Pi_{\not\mathbf1}
+  +\mathcal R_{C\Theta}^K .
+  \label{eq:color-obstruction-operator}
+\end{equation}
+The coefficient \(\lambda_C\ge0\) enforces the boundary-source obstruction.
+In the strict closure limit, \(\lambda_C\to\infty\) removes any non-singlet
+configuration with \(\mathsf B_C(\xi)\ne0\) from the physical
+boundary-reaching readout.  The operator
+\(\mathcal O_C^K\) contains the compact-dual coercive term
+\(\Pi_{\not\mathbf1}H_{CC}^{\mathrm{cd}}\Pi_{\not\mathbf1}\), while the
+singlet composite \(B\) carries the observable confined-sector degrees of
+freedom.
+
+\begin{remark}[What this action says]
+Equation~\eqref{eq:selected-confined-action} does not make gluons massive by
+adding a Proca term.  It says that non-singlet color can appear inside the
+curvature and inside confined composites, but it cannot descend as a
+massless boundary-reaching scalar source.  The observable sector is the
+singlet readout together with compact-dual residual shifts in its spectrum
+and interactions.
+\end{remark}
+
+\subsection{Near-term target ordering}
+
+The first experimental comparisons should use sectors where the projection
+from a retained residual to an observable is short and where conventional
+backgrounds are controllable:
+\begin{enumerate}[leftmargin=2em]
+\item Precision spectroscopy and material response target
+\(\Delta\Lcal_{u\Theta}\), \(\Delta\Lcal_{uA}\), and \(\Delta\Lcal_{\CP}\).
+These are the nearest targets because the observables are frequency shifts,
+selection rules, band organization, and transport coefficients.
+\item High-field optics targets \(\Delta\Lcal_{A\Theta}\) and
+\(\Delta\Lcal_{\mathrm{high}}\).  The expected signal is nonlinear
+phase-radial susceptibility rather than a new freely fitted field.
+\item Neutral-vector mixing targets the same \(A\)-\(\Theta\) block, but its
+comparison requires a more delicate electroweak collapse and is therefore a
+second-pass target.
+\item Hadronic and confinement observables target \(\Delta\Lcal_C\).  They
+are conceptually central because the color obstruction is native to the
+compact carrier, but they require a selected confined-sector readout and are
+therefore later-stage tests.
+\end{enumerate}
+
+\section{Conclusion}
+
+The DRK Lagrangian program should not try to reconstruct the Standard Model by
+choosing the usual terms and decorating them.  The correct object is the
+closure-native scalar representative of the response jet, restricted by
+\(\CH^2\), sieved by \(\CP^2\), and then projected into \(3+1\).  In that
+order, the familiar Lagrangian is a collapsed shadow of a larger retained
+response object.  The retained object must be preserved beside the collapse
+because the discarded part \(\Delta\Lcal_K\) is where DRK differs from
+ordinary Standard Model field theory.  The terms that standard field theory
+treats as separate inputs become different projections of one closure package:
+\(A\)-curvature, \(q,u\) transport, \(\Theta\)-depth, compact-dual row
+selection, determinant-locked charge, and mixed higher response.  The next
+test of the program is to turn each residual term into a projected observable
+with a measurement regime.
+
+\begin{thebibliography}{9}
+
+\bibitem{KrederFPL}
+K. J. Kreder III,
+\emph{No Free Parameters -- The Fixed Point Law: The Distinguished
+Reproducing Kernel and the Unique Selection of \(\CH^2\)},
+preprint, 2026.
+
+\bibitem{KrederParticles}
+K. J. Kreder III,
+\emph{Particles as Compact Dual Modes: Particle Kinematics from the
+\(\CH^2/\CP^2\) Compact Dual Object},
+preprint, 2026.
+
+\bibitem{KrederPeriodic}
+K. J. Kreder III,
+\emph{The Periodic Table as a Compact-Dual Band Transform: Compact
+Capacities, Noncompact Spectral Order, and the Madelung Rule},
+preprint, 2026.
+
+\bibitem{KrederForces}
+K. J. Kreder III,
+\emph{A Specialization Calculus for Exact Closure: Sector Response Packets,
+Compact-Dual Readout, and Branch-Averaged Couplings},
+preprint, 2026.
+
+\bibitem{KrederUnified}
+K. J. Kreder III,
+\emph{The Unified Closure-Response Equation: Exact Sector Projections and
+Classical Field Approximations from Distinguished Reproducing Kernel
+Closure},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

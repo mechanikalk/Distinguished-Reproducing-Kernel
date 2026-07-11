@@ -10,6 +10,16 @@ contrast energy E_sigma(p)
 response jet J_Tk(p) = { E, dE, Hess(E), R_Tk }
 ```
 
+For the current multi-row direction, especially the Schur and non-Schur
+hydrogen implementations, see
+[`multiparticle-closure-note.md`](multiparticle-closure-note.md). That note
+records the intended block-matrix construction: quotient positions, U(2) frame
+comparison, compact-dual pair couplings, and Tk closure on the whole packet.
+The first implementation of that direction is recorded in
+[`h2-coupled-packet-note.md`](h2-coupled-packet-note.md). The first
+two-source/one-electron calibration packet is recorded in
+[`h2-plus-shared-electron-note.md`](h2-plus-shared-electron-note.md).
+
 The field-like pictures are not primitive fields. They are readouts of the
 contrast response:
 
@@ -84,7 +94,13 @@ spatial presentation.
 
 The viewer reads sectors through the selected DRK response row or response
 packet. The current particle/packet choices are electron, up quark, down quark,
-proton, and photon.
+proton, hydrogen, H2 coupled packet, H2+ shared electron, hydrogen 2p (Schur), carbon (Schur),
+hydrogen (not Schur), and photon. Hydrogen is an atomic filling packet, not a
+free particle row; H2 coupled packet is the first same-frame two-node block
+diagnostic; H2+ shared electron is the first two-source/one-electron packet;
+Hydrogen 2p (Schur) is the first angular Schur-reduced cloud diagnostic; Carbon
+(Schur) is the first multi-entry atomic packet; Hydrogen (not Schur) preserves
+the unreduced neutral diagnostic packet.
 
 ```text
 electron row:
@@ -146,6 +162,119 @@ proton packet:
 
   B_iD = D_Ci D_D T_K enforces C1 wedge C2 wedge C3 = D
 
+hydrogen atomic filling packet:
+  resolved source:
+    proton packet p = simultaneous closure of (u,u,d)
+    determinant numerator m_p = +6
+    source charge Z = m_p/6 = 1
+
+  Schur-reduced atomic entry:
+    electron mode (n,k) = (0,0)
+    s = n+k+1 = 1
+    Lambda = s(s+2) = 3
+    w_n = n+1 = 1
+    Omega_(0,0)(1) = alpha_* / 3
+
+  readout:
+    the proton is kept as the determinant source channel;
+    the viewer renders the single 1s CH2 filling entry after reduction,
+    not a proton/electron overlay.
+
+hydrogen 2p (Schur) diagnostic:
+  same resolved proton source:
+    source charge Z = 1
+
+  angular Schur-reduced entry:
+    electron mode (n,k) = (0,1)
+    ell = n+k = 1
+    s = n+k+1 = 2
+    Lambda = s(s+2) = 8
+    w_n = n+1 = 1
+    Omega_(0,1)(1) = alpha_* / 8
+
+  angular factor:
+    Y_1 = rho cos(phi - tau)
+
+  readout:
+    this is not the hydrogen ground state; it is the first
+    non-spherical Schur-reduced filling mode.
+
+H2 coupled packet diagnostic:
+  two reclosed H packets:
+    X_H2 = { (x_1,R_H), (x_2,R_H) }
+
+  block matrix:
+    M_H2 =
+      [ M_11  M_12 ]
+      [ M_21  M_22 ]
+
+  diagonal blocks:
+    M_11 = self-closure of H at x_1
+    M_22 = self-closure of H at x_2
+
+  off-diagonal blocks:
+    M_12 = R_H(x_1)^* K_hat(x_1,x_2) P_12 R_H(x_2)
+    M_21 = conjugate reverse block
+
+  first implementation:
+    P_12 = identity
+    same-frame diagnostic only; full U(2) comparison is not yet applied
+
+  readout:
+    R_H2 = R_1 + R_2 + 2 K_hat sqrt(R_1 R_2)
+
+H2+ shared electron diagnostic:
+  two proton source nodes and one electron entry:
+    X_H2+ = { (x_1,S_p), (x_2,S_p), e_(0,0) }
+
+  block matrix:
+    M_H2+ =
+      [ S_11  S_12  B_1e ]
+      [ S_21  S_22  B_2e ]
+      [ B_e1  B_e2  H_e  ]
+
+  same-frame source/source bridge:
+    K_hat(1,2) = normalized compact-dual pair kernel
+
+  one shared electron:
+    n=0, k=0, s=1, Lambda=3, Omega=alpha_*/3
+
+  two-center response:
+    K_pair = K_1 + K_2 + 2 K_hat sqrt(K_1 K_2)
+    c = (1,1)/sqrt(2)
+    K_shared = (1/2) K_pair
+
+  readout:
+    R_A(H2+) = Omega K_shared
+    R_Tk(H2+) = |(s - Omega) K_shared|
+
+carbon (Schur) packet:
+  source:
+    compact source charge Z = 6
+
+  occupied entries:
+    1s^2: (n,k)=(0,0), s=1, Lambda=3, w_n=1, capacity=2
+    2s^2: (n,k)=(1,0), s=2, Lambda=8, w_n=2, capacity=2
+    2p^2: (n,k)=(0,1), s=2, Lambda=8, w_n=1, capacity=6
+
+  readout:
+    the closed s entries give the scalar core;
+    the partial 2p^2 entry gives the non-spherical angular component.
+    filled-sea screening Pi(Lambda) is not applied in this viewer yet.
+
+hydrogen (not Schur) diagnostic:
+  unreduced packet:
+    X_Hraw = (X_p, X_e, R_Q, R_rel)
+    proton determinant numerator m_p = +6
+    electron numerator m_e = -6
+    total external numerator m_H = 0
+
+  readout:
+    R_A(H_raw) = 0 externally
+    R_(ATheta)(H_raw) = R_(ATheta)(p) + R_(ATheta)(e)
+    R_rep(H_raw) = R_rep(p) R_rep(e)
+    R_Tk(H_raw) = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
+
 ```
 
 The display uses normalized response units for comparing row geometry:
@@ -189,6 +318,27 @@ A:
     determinant-lock numerator m = 6
     E_A = rho^2 sin(6 phi_lock - tau)
 
+  hydrogen atomic packet:
+    A panel plots the DRK response term:
+      R_A = Omega_(n,k)(Z) K_res Y_k
+
+  hydrogen 2p (Schur):
+    A panel plots Omega_(0,1)(1) K_res rho cos(phi - tau)
+
+  H2 coupled packet:
+    A panel plots the DRK A response from each H packet,
+    coupled by the compact-dual off-diagonal block
+
+  H2+ shared electron:
+    A panel plots the single shared electron response over two source nodes:
+      R_A = Omega K_shared
+
+  carbon (Schur):
+    A panel plots the sum of occupied DRK A response entries
+
+  hydrogen (not Schur):
+    external A readout is also zero; internal A remains in the unreduced entries
+
 The quark rows do not use naked fractional powers of the base phase. The
 charge value is `Q=m/6`; the rendered compact character is the integer
 determinant-lock numerator `m` on the sixfold lock cover. Plotting
@@ -204,6 +354,24 @@ A-Theta:
   photon row:
     H_ATheta = 0 on the decoupled photon row
 
+  hydrogen atomic packet:
+    R_source/e = - Omega_(n,k)(Z) K_res
+
+  hydrogen 2p (Schur):
+    R_source/e = - Omega_(0,1)(1) K_res rho cos(phi - tau)
+
+  H2 coupled packet:
+    R_(ATheta) = R_1 + R_2 + off-diagonal Hermitian block cross term
+
+  H2+ shared electron:
+    R_(ATheta) = -Omega K_shared
+
+  carbon (Schur):
+    R_source/e = sum over 1s2, 2s2, and partial 2p2 Schur couplings
+
+  hydrogen (not Schur):
+    R_(ATheta) = R_(ATheta)(p) + R_(ATheta)(e)
+
   A-Theta sector:
     R_(A Theta) = H_ATheta * Theta * phase-orientation
 
@@ -212,6 +380,12 @@ Tk:
   electron row: R_Tk = norm(Theta, R_(u|A), R_(ATheta))
   quark rows:   R_Tk = norm(Theta, R_(u|A), R_(ATheta), R_C)
   proton:       R_Tk = norm(R_Tk(u1), R_Tk(u2), R_Tk(d), R_det, R_Q)
+  hydrogen:     R_Tk = |(s - Omega_(n,k)(Z)) K_res|
+  H2 coupled:   R_Tk = norm(R_Tk(H1), R_Tk(H2), off-diagonal cross residual)
+  H2+ shared:   R_Tk = |(s - Omega) K_shared|
+  hydrogen 2p:  R_Tk = |(2 - Omega_(0,1)(1)) K_res rho cos(phi - tau)|
+  carbon:       R_Tk = norm(R_Tk(1s2), R_Tk(2s2), R_Tk(2p2))
+  hydrogen raw: R_Tk = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
 
 Proton determinant closure:
   R_det = ||c1 wedge c2 wedge c3||^2 - 1
@@ -245,6 +419,29 @@ Rep:
   proton determinant readout:
     D = c1 wedge c2 wedge c3
     R_rep(p) = D [q1 cos(tau/2) + q2 sin(tau/2)]
+
+  hydrogen atomic filling readout:
+    ell = n+k = 0, capacity = 2
+    R_rep(H) = (occupancy/capacity) K_res
+
+  H2 coupled readout:
+    R_rep(H2) = R_rep(H1) + R_rep(H2)
+                + 2 K_hat sqrt(R_rep(H1) R_rep(H2))
+
+  H2+ shared electron readout:
+    R_rep(H2+) = (occupancy/capacity) K_shared
+    occupancy=1, capacity=2
+
+  hydrogen 2p Schur readout:
+    ell = n+k = 1, capacity = 8
+    R_rep(2p) = (occupancy/capacity) K_res rho cos(phi - tau)
+
+  carbon Schur readout:
+    R_rep(C) = sum_j (occupancy_j/capacity_j) K_res Y_kj
+    entries = 1s2, 2s2, 2p2
+
+  hydrogen (not Schur) neutral-pair readout:
+    R_rep(H_raw) = R_rep(p) R_rep(e)
 
   A-Theta sector readout:
     R_rep(ATheta) = Theta [V3 cos(tau) + V2 sin(tau)]
