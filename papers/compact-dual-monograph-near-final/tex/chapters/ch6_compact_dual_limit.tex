@@ -255,6 +255,108 @@ supplies the positive Hilbert structure and the other supplies the denominator-n
 readout.
 \end{proof}
 
+\subsection{Coprimality blocks and anti-smearing}\label{c3:sub:anti-smearing}
+
+The finite arithmetic skeleton of the denominator packet is the coprimality
+circulant. It belongs to the compact reading because it is finite algebra on a
+closed residue packet, while its determinant coefficients are read on the
+noncompact side through the same closed cycles.
+
+\begin{definition}[Coprimality circulant]\label{c3:def:coprimality-circulant}
+For an integer $n\ge2$, let $f_n\colon\Z/n\Z\to\{0,1\}$ be
+\[
+  f_n(a)=
+  \begin{cases}
+  1,& \gcdop(a,n)=1,\\
+  0,& \gcdop(a,n)>1.
+  \end{cases}
+\]
+The coprimality circulant $C_n$ is the convolution operator on $\C^n$,
+\[
+  (C_n g)(x)=\sum_{a\in\Z/n\Z}f_n(a)\,g(x-a).
+\]
+\end{definition}
+
+\begin{lemma}[Ramanujan spectrum]\label{c3:lem:ramanujan-spectrum}
+The characters of $\Z/n\Z$ diagonalize $C_n$. Its eigenvalues are the
+Ramanujan sums
+\[
+  c_n(m)=
+  \sum_{\substack{a\bmod n\\ \gcdop(a,n)=1}}
+  e^{2\pi i ma/n},
+  \qquad m=0,\dots,n-1.
+\]
+In particular, if $p$ is prime, then
+\[
+  \Spec(C_p)=\{p-1,-1\},
+\]
+with $p-1$ occurring on the constant character and $-1$ occurring on the
+remaining $p-1$ characters.
+\end{lemma}
+
+\begin{proof}
+Every circulant is diagonalized by the character basis of the cyclic group.
+The eigenvalue at the character $m$ is the Fourier coefficient of the first row
+$f_n$, which is exactly the Ramanujan sum displayed above. If $p$ is prime,
+then all nonzero residues are coprime to $p$. The trivial character therefore
+gives $p-1$, while each nontrivial character sums to $-1$ over the nonzero
+residues.
+\end{proof}
+
+\begin{remark}[Finite rigidity]\label{c3:rem:finite-rigidity}
+The prime block is maximally simple: it has only two spectral levels. Composite
+blocks split into the additional Ramanujan levels forced by their divisor
+structure. Thus the finite compact packet does not carry a continuous cloud of
+eigenvalues; it carries exact arithmetic levels.
+\end{remark}
+
+\begin{definition}[CH2 nuclear envelope]\label{c3:def:nuclear-envelope}
+Let $w_n>0$ denote the noncompact denominator envelope assigned to the residue
+block of norm $n$. The weighted coprimality skeleton is
+\[
+  \mathcal C_w=\bigoplus_{n\ge2} w_n C_n .
+\]
+The envelope is called order-zero admissible when its weighted block singular
+values form an order-zero nuclear sequence; equivalently, it is enough that for
+every $M\ge0$,
+\[
+  \sum_{n\ge2} n^M\,w_n\,\norm{C_n}_1 < \infty .
+\]
+\end{definition}
+
+\begin{theorem}[Anti-smearing of the compact arithmetic skeleton]
+\label{c3:thm:anti-smearing}
+For an order-zero admissible envelope, the spectrum of $\mathcal C_w$ is
+discrete away from $0$. Its only possible accumulation point is $0$. In
+particular, the finite coprimality spectra cannot smear into a nonzero
+continuous spectrum in the nuclear determinant limit.
+\end{theorem}
+
+\begin{proof}
+Each block $C_n$ is finite dimensional and hence has only finitely many
+eigenvalues, namely the Ramanujan sums of Lemma~\ref{c3:lem:ramanujan-spectrum}.
+The order-zero admissibility condition implies in particular that
+$w_n\norm{C_n}\to0$. Therefore, for any $\varepsilon>0$, only finitely many
+blocks can contribute spectral values of modulus at least $\varepsilon$. The
+part of the spectrum outside the disk $|\lambda|<\varepsilon$ is consequently a
+finite union of finite spectra, so it is finite. Since this holds for every
+$\varepsilon>0$, no nonzero point can be an accumulation point of the weighted
+block spectra. The only possible accumulation occurs at $0$, which is precisely
+the harmless compact-operator accumulation allowed in Fredholm determinant
+theory.
+\end{proof}
+
+\begin{remark}[Where the two factors come from]\label{c3:rem:anti-smearing-sources}
+The anti-smearing mechanism has two independent inputs from the same
+compact-dual object. The compact reading supplies the finite arithmetic
+skeleton $C_n$ and its exact Ramanujan levels. The noncompact reading supplies
+the nuclear envelope $w_n$, through the denominator norm and the locally convex
+seminorms that make the kernel operator nuclear of order zero. The product is a
+discrete finite skeleton damped by a CH2 envelope; this is why the limiting
+determinant is discrete without asking the CP2 side to generate the analytic
+completion.
+\end{remark}
+
 \begin{definition}[Denominator-node characteristic determinant]\label{c3:def:node-det}
 Fix $\lambda_0$ outside the compact spectrum of the nuclear limit. The compact-dual
 kernel characteristic determinant is
@@ -277,8 +379,11 @@ $\detA{T_K}(\lambda)$ are real spectral values of $T_K$, counted with multiplici
 
 \begin{proof}
 The finite packet operators converge in the nuclear order-zero determinant topology
-specified in Section~\ref{c1:sec:det}. Fredholm determinants are continuous for this
-topology, so the determinants converge locally uniformly and define an entire function.
+specified in Section~\ref{c1:sec:det}. The coprimality skeleton is protected from
+nonzero spectral smearing by Theorem~\ref{c3:thm:anti-smearing}: finite compact
+blocks carry only Ramanujan levels, and the CH2 nuclear envelope permits
+accumulation only at $0$. Fredholm determinants are continuous for this topology,
+so the determinants converge locally uniformly and define an entire function.
 Each compact finite packet is Hermitian positive semidefinite by
 Theorem~\ref{c3:thm:finite}; the nuclear limit preserves the compact spectral resolution
 in the determinant class. Hence the limiting compact reading is self-adjoint, and its

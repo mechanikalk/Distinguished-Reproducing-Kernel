@@ -473,6 +473,54 @@ Vectors are projected force directions.</div>
       boxes: []
     };
 
+    function cutPointAt(x, y) {
+      const coords4 = {
+        z1r: x,
+        z1i: 0,
+        z2r: 0,
+        z2i: y
+      };
+      return {
+        displayX: x,
+        displayY: y,
+        coords4,
+        radius: Math.sqrt(norm4(coords4)),
+        activeAxes: ["Re z1", "Im z2"]
+      };
+    }
+
+    function norm4(coords) {
+      return coords.z1r * coords.z1r
+        + coords.z1i * coords.z1i
+        + coords.z2r * coords.z2r
+        + coords.z2i * coords.z2i;
+    }
+
+    function dot4(a, b) {
+      return a.z1r * b.z1r
+        + a.z1i * b.z1i
+        + a.z2r * b.z2r
+        + a.z2i * b.z2i;
+    }
+
+    function scaleCutCoords(coords, scale) {
+      return {
+        z1r: coords.z1r * scale,
+        z1i: coords.z1i * scale,
+        z2r: coords.z2r * scale,
+        z2i: coords.z2i * scale
+      };
+    }
+
+    function coordsFromPlane(x, y) {
+      return {
+        z1r: x,
+        z1i: 0,
+        z2r: 0,
+        z2i: y
+      };
+    }
+
     const presentations = {
       ch2: {
         label: "CH2",
@@ -480,15 +528,17 @@ Vectors are projected force directions.</div>
         chips: ["calculus side", "negative curvature", "inverse response"],
         description: "The reciprocal reading. The displayed radius is geodesic depth chi; the intrinsic ball radius is rho=tanh(chi), so the ideal CH2 boundary is never reached at finite display radius.",
         metricName: "chi-plane readout; rho=tanh(chi)",
-        map(x, y) {
-          const chi = Math.hypot(x, y);
+        map(x, y, cut = cutPointAt(x, y)) {
+          const chi = cut.radius;
           const rho = Math.tanh(chi);
           const scale = chi > 1e-9 ? rho / chi : 1;
+          const coords4 = scaleCutCoords(cut.coords4, scale);
           return {
-            x: x * scale,
-            y: y * scale,
-            responseX: x * scale,
-            responseY: y * scale,
+            x: coords4.z1r,
+            y: coords4.z2i,
+            responseX: coords4.z1r,
+            responseY: coords4.z2i,
+            coords4,
             r2: rho * rho,
             thetaR2: rho * rho,
             rho,
@@ -529,18 +579,23 @@ metric readout:
         description: "The compact reading. The displayed radius is the compact projective angle psi. Response rows are evaluated on the normalized compact coordinate q=sin(psi), while the contrast depth is read from the affine radius rho=tan(psi).",
         metricName: "psi-plane readout; q=sin(psi), rho=tan(psi)",
         closureRadius: Math.PI / 2,
-        map(x, y) {
-          const psi = Math.hypot(x, y);
+        map(x, y, cut = cutPointAt(x, y)) {
+          const psi = cut.radius;
           const admissible = psi < Math.PI / 2 - 0.004;
           const safePsi = Math.min(psi, Math.PI / 2 - 0.004);
           const affineRho = Math.tan(safePsi);
           const compactRadius = Math.sin(safePsi);
           const scale = psi > 1e-9 ? compactRadius / psi : 1;
+          const affineScale = psi > 1e-9 ? affineRho / psi : 1;
+          const coords4 = scaleCutCoords(cut.coords4, scale);
+          const affineCoords4 = scaleCutCoords(cut.coords4, affineScale);
           return {
-            x: x * scale,
-            y: y * scale,
-            responseX: x * scale,
-            responseY: y * scale,
+            x: coords4.z1r,
+            y: coords4.z2i,
+            responseX: coords4.z1r,
+            responseY: coords4.z2i,
+            coords4,
+            affineCoords4,
             r2: compactRadius * compactRadius,
             thetaR2: affineRho * affineRho,
             rho: compactRadius,
@@ -582,27 +637,25 @@ metric readout:
         chips: ["projected frame", "Pauli bilinears", "lossy readout"],
         description: "A 3+1 presentation of the compact frame. The canvas is an unbounded spatial chart (X3,X2); it is compactified smoothly into bounded bilinears (V3,V2) before the compact frame coordinate q=(u,iv) is recovered.",
         metricName: "spatial chart (X3,X2) -> compact (V3,V2)",
-        map(x, y) {
-          const chartRadius = Math.hypot(x, y);
+        map(x, y, cut = cutPointAt(x, y)) {
+          const chartRadius = cut.radius;
           const compactS = Math.tanh(chartRadius);
-          const compactScale = chartRadius > 1e-9 ? compactS / chartRadius : 1;
-          const compactV3 = x * compactScale;
-          const compactV2 = y * compactScale;
-          const projectedPhase = compactS > 1e-9 ? Math.atan2(compactV2, compactV3) : 0;
-          const u2 = Math.max(0, (compactS + compactV3) / 2);
-          const v2frame = Math.max(0, (compactS - compactV3) / 2);
-          const u = Math.sqrt(u2);
-          const vSign = compactV2 < 0 ? -1 : 1;
-          const v = vSign * Math.sqrt(v2frame);
-          const v1 = 0;
-          const projectedV2 = 2 * u * v;
-          const projectedV3 = u * u - v * v;
-          const spatialNorm = Math.hypot(v1, projectedV2, projectedV3);
+          const qRadius = Math.sqrt(Math.max(0, compactS));
+          const compactScale = chartRadius > 1e-9 ? qRadius / chartRadius : 1;
+          const coords4 = scaleCutCoords(cut.coords4, compactScale);
+          const z1Abs2 = coords4.z1r * coords4.z1r + coords4.z1i * coords4.z1i;
+          const z2Abs2 = coords4.z2r * coords4.z2r + coords4.z2i * coords4.z2i;
+          const projectedV1 = 2 * (coords4.z1r * coords4.z2r + coords4.z1i * coords4.z2i);
+          const projectedV2 = 2 * (coords4.z1r * coords4.z2i - coords4.z1i * coords4.z2r);
+          const projectedV3 = z1Abs2 - z2Abs2;
+          const projectedPhase = compactS > 1e-9 ? Math.atan2(coords4.z2i, coords4.z1r) : 0;
+          const spatialNorm = Math.hypot(projectedV1, projectedV2, projectedV3);
           return {
             x: projectedV3,
             y: projectedV2,
-            responseX: u,
-            responseY: v,
+            responseX: coords4.z1r,
+            responseY: coords4.z2i,
+            coords4,
             phaseAngle: projectedPhase,
             r2: compactS,
             thetaR2: compactS,
@@ -610,7 +663,7 @@ metric readout:
             displayRadius: chartRadius,
             spacetime: {
               S: compactS,
-              V1: v1,
+              V1: projectedV1,
               V2: projectedV2,
               V3: projectedV3,
               chartX3: x,
@@ -711,9 +764,13 @@ field-like readout:
       const phase = charge ? phasePacket(base, p, cfg, charge) : { angle: 0, oriented: 0, even: 0 };
       const components = row.components.map((component) => evaluateConstraintPacket(component.mode, base, p, cfg));
       const componentClosure = Math.hypot(...components.map((packet) => packet.closure));
+      const componentPhase = components.reduce((sum, packet) => sum + (packet.phase ?? 0), 0);
+      const componentPhaseEven = components.reduce((sum, packet) => sum + (packet.phaseEven ?? 0), 0);
       const uAOwner = components.reduce((sum, packet) => sum + packet.uAOwner, 0);
       const internalATheta = components.reduce((sum, packet) => sum + packet.aTheta, 0);
       const aTheta = row.visibleDeterminant ? theta * Math.sin(phase.angle) : internalATheta;
+      const phaseReadout = row.visibleDeterminant ? phase.oriented : componentPhase;
+      const phaseEvenReadout = row.visibleDeterminant ? phase.even : componentPhaseEven;
       const detResidual = row.detResidual ?? 0;
       const chargeResidual = row.chargeResidual ?? 0;
       const relativeResidual = row.relativeResidual ?? 0;
@@ -721,8 +778,8 @@ field-like readout:
 
       return {
         theta,
-        phase: phase.oriented,
-        phaseEven: phase.even,
+        phase: phaseReadout,
+        phaseEven: phaseEvenReadout,
         phaseAngle: phase.angle,
         schurUA: uAOwner,
         uAOwner,
@@ -741,6 +798,7 @@ field-like readout:
       return {
         x: base.responseX,
         y: base.responseY,
+        coords4: base.coords4,
         phaseAngle: base.phaseAngle,
         displayX,
         displayY,
@@ -768,6 +826,40 @@ field-like readout:
         capacity: 0,
         occupancy: 0,
         closure: 0
+      };
+    }
+
+    function finiteOrZero(value) {
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function twoNodeCross(a, b, coupling, kind = "coherent") {
+      const left = finiteOrZero(a);
+      const right = finiteOrZero(b);
+      const magnitude = 2 * coupling * Math.sqrt(Math.max(0, Math.abs(left * right)));
+      if (kind === "positive") return magnitude;
+      if (kind === "owner") return (left + right) < 0 ? -magnitude : magnitude;
+      if (Math.abs(left) < 1e-12 || Math.abs(right) < 1e-12) return 0;
+      return Math.sign(left * right) * magnitude;
+    }
+
+    function buildTwoNodeBlockPacket(packets, coupling, options = {}) {
+      const weight = options.weight ?? 1;
+      const values = (key) => packets.map((packet) => finiteOrZero(packet[key]));
+      const read = (key, kind = "coherent") => {
+        const [a, b] = values(key);
+        return weight * (a + b + twoNodeCross(a, b, coupling, kind));
+      };
+      return {
+        type: "two-node-block",
+        weight,
+        coupling,
+        matrix: [
+          [1, coupling],
+          [coupling, 1]
+        ],
+        packets,
+        read
       };
     }
 
@@ -862,14 +954,24 @@ field-like readout:
 
     function affineCoordsForBase(base) {
       if (state.presentation !== "cp2") {
-        return { x: base.responseX, y: base.responseY, r2: base.responseX * base.responseX + base.responseY * base.responseY };
+        const coords4 = base.coords4 ?? coordsFromPlane(base.responseX, base.responseY);
+        return { x: base.responseX, y: base.responseY, coords4, r2: norm4(coords4) };
+      }
+      if (base.affineCoords4) {
+        return {
+          x: base.affineCoords4.z1r,
+          y: base.affineCoords4.z2i,
+          coords4: base.affineCoords4,
+          r2: norm4(base.affineCoords4)
+        };
       }
       const compactR = Math.sqrt(Math.max(0, base.r2));
       if (compactR < 1e-9) return { x: 0, y: 0, r2: 0 };
       const scale = (base.affineRho ?? compactR) / compactR;
       const x = base.responseX * scale;
       const y = base.responseY * scale;
-      return { x, y, r2: x * x + y * y };
+      const coords4 = scaleCutCoords(base.coords4 ?? coordsFromPlane(base.responseX, base.responseY), scale);
+      return { x, y, coords4, r2: norm4(coords4) };
     }
 
     function compactDualPairCoupling(centerA, centerB) {
@@ -878,7 +980,7 @@ field-like readout:
       if (!baseA.admissible || !baseB.admissible) return 0;
 
       if (state.presentation === "ch2") {
-        const dot = baseA.responseX * baseB.responseX + baseA.responseY * baseB.responseY;
+        const dot = dot4(baseA.coords4 ?? coordsFromPlane(baseA.responseX, baseA.responseY), baseB.coords4 ?? coordsFromPlane(baseB.responseX, baseB.responseY));
         const numerator = Math.sqrt(Math.max(0, 1 - baseA.r2) * Math.max(0, 1 - baseB.r2));
         const denominator = Math.max(1e-8, 1 - dot);
         return Math.pow(numerator / denominator, 3);
@@ -886,7 +988,7 @@ field-like readout:
 
       const a = affineCoordsForBase(baseA);
       const b = affineCoordsForBase(baseB);
-      const h = 1 + a.x * b.x + a.y * b.y;
+      const h = 1 + dot4(a.coords4, b.coords4);
       const norm = Math.sqrt((1 + a.r2) * (1 + b.r2));
       return Math.pow(Math.abs(h) / Math.max(1e-8, norm), 3);
     }
@@ -902,7 +1004,7 @@ field-like readout:
       const angle = Math.atan2(displayY - center.y, displayX - center.x);
 
       if (state.presentation === "ch2") {
-        const dot = pointBase.responseX * centerBase.responseX + pointBase.responseY * centerBase.responseY;
+        const dot = dot4(pointBase.coords4 ?? coordsFromPlane(pointBase.responseX, pointBase.responseY), centerBase.coords4 ?? coordsFromPlane(centerBase.responseX, centerBase.responseY));
         const denom = Math.max(1e-8, (1 - pointBase.r2) * (1 - centerBase.r2));
         const eta = Math.max(1, ((1 - dot) * (1 - dot)) / denom);
         const rho = Math.sqrt(Math.max(0, 1 - 1 / eta));
@@ -914,6 +1016,7 @@ field-like readout:
           y: rho * Math.sin(angle),
           responseX: rho * Math.cos(angle),
           responseY: rho * Math.sin(angle),
+          coords4: coordsFromPlane(rho * Math.cos(angle), rho * Math.sin(angle)),
           phaseAngle: angle,
           r2: rho * rho,
           thetaR2: rho * rho,
@@ -928,7 +1031,7 @@ field-like readout:
 
       const pointAffine = affineCoordsForBase(pointBase);
       const centerAffine = affineCoordsForBase(centerBase);
-      const h = 1 + pointAffine.x * centerAffine.x + pointAffine.y * centerAffine.y;
+      const h = 1 + dot4(pointAffine.coords4, centerAffine.coords4);
       const norm = Math.max(1e-8, (1 + pointAffine.r2) * (1 + centerAffine.r2));
       const eta = clamp((h * h) / norm, 0, 1);
       const q = Math.sqrt(Math.max(0, 1 - eta));
@@ -940,6 +1043,8 @@ field-like readout:
         y: q * Math.sin(angle),
         responseX: q * Math.cos(angle),
         responseY: q * Math.sin(angle),
+        coords4: coordsFromPlane(q * Math.cos(angle), q * Math.sin(angle)),
+        affineCoords4: coordsFromPlane(affineRho * Math.cos(angle), affineRho * Math.sin(angle)),
         phaseAngle: angle,
         r2: q * q,
         thetaR2: affineRho * affineRho,
@@ -977,55 +1082,37 @@ field-like readout:
       const entry = row.sharedEntry ?? row;
       const packets = centers.map((center) => localAtomicEntry(row, entry, center, p.displayX, p.displayY));
       const coupling = compactDualPairCoupling(centers[0], centers[1]);
-      const positiveCross = (key) => 2 * coupling * Math.sqrt(Math.max(0, Math.abs((packets[0][key] ?? 0) * (packets[1][key] ?? 0))));
-      const coherentCross = (key) => {
-        const a = packets[0][key] ?? 0;
-        const b = packets[1][key] ?? 0;
-        if (Math.abs(a) < 1e-12 || Math.abs(b) < 1e-12) return 0;
-        return Math.sign(a * b) * 2 * coupling * Math.sqrt(Math.abs(a * b));
-      };
-      const ownerCross = (key) => {
-        const a = packets[0][key] ?? 0;
-        const b = packets[1][key] ?? 0;
-        const sign = (a + b) < 0 ? -1 : 1;
-        return sign * 2 * coupling * Math.sqrt(Math.max(0, Math.abs(a * b)));
-      };
-      const sum = (key) => packets.reduce((total, packet) => total + (packet[key] ?? 0), 0);
-      const mode = sum("mode") + coherentCross("mode");
-      const phase = sum("phase") + coherentCross("phase");
-      const aTheta = sum("aTheta") + ownerCross("aTheta");
-      const sourceCoupling = sum("sourceCoupling") + positiveCross("sourceCoupling");
-      const repMode = sum("repMode") + coherentCross("repMode");
-      const theta = sum("theta") + coherentCross("theta");
       const sharedWeight = row.sharedWeight ?? (1 / centers.length);
+      const block = buildTwoNodeBlockPacket(packets, coupling, { weight: sharedWeight });
+      const mode = block.read("mode", "positive");
+      const phase = block.read("phase", "coherent");
+      const aTheta = block.read("aTheta", "owner");
+      const sourceCoupling = block.read("sourceCoupling", "positive");
+      const repMode = block.read("repMode", "coherent");
+      const theta = block.read("theta", "positive");
       const fillingEnergy = packets[0]?.fillingEnergy ?? 0;
-      const sharedMode = sharedWeight * mode;
-      const sharedTheta = sharedWeight * theta;
-      const sharedPhase = sharedWeight * phase;
-      const sharedATheta = sharedWeight * aTheta;
-      const sharedSourceCoupling = sharedWeight * sourceCoupling;
-      const sharedRepMode = sharedWeight * repMode;
-      const closure = Math.abs(fillingEnergy * sharedMode);
+      const closure = Math.abs(fillingEnergy * mode);
       const n = entry.n ?? row.n ?? 0;
       const k = entry.k ?? row.k ?? 0;
 
       return {
-        theta: sharedTheta,
-        phase: sharedPhase,
-        phaseEven: Math.abs(sharedPhase),
+        theta,
+        phase,
+        phaseEven: Math.abs(phase),
         phaseAngle: 0,
-        schurUA: sharedSourceCoupling,
-        uAOwner: sharedSourceCoupling,
-        aTheta: sharedATheta,
-        internalATheta: sharedATheta,
+        schurUA: sourceCoupling,
+        uAOwner: sourceCoupling,
+        aTheta,
+        internalATheta: aTheta,
         carrierLoad: coupling,
-        sourceCoupling: sharedSourceCoupling,
+        sourceCoupling,
         fillingEnergy,
-        mode: sharedMode,
-        repMode: sharedRepMode,
+        mode,
+        repMode,
         bandLevel: n + k,
         capacity: entry.capacity ?? 2 * Math.pow(n + k + 1, 2),
         occupancy: entry.occupancy ?? 1,
+        block,
         pairCoupling: coupling,
         centers,
         parts: packets,
@@ -1042,43 +1129,27 @@ field-like readout:
       ];
       const packets = centers.map((center) => localAtomicPacket(row, center, p.displayX, p.displayY, cfg));
       const coupling = compactDualPairCoupling(centers[0], centers[1]);
-      const cross = (key) => 2 * coupling * Math.sqrt(Math.max(0, Math.abs((packets[0][key] ?? 0) * (packets[1][key] ?? 0))));
-      const signedCross = (key) => {
-        const a = packets[0][key] ?? 0;
-        const b = packets[1][key] ?? 0;
-        const sign = (a + b) < 0 ? -1 : 1;
-        return sign * 2 * coupling * Math.sqrt(Math.max(0, Math.abs(a * b)));
-      };
-      const coherentCross = (key) => {
-        const a = packets[0][key] ?? 0;
-        const b = packets[1][key] ?? 0;
-        if (Math.abs(a) < 1e-12 || Math.abs(b) < 1e-12) return 0;
-        return Math.sign(a * b) * 2 * coupling * Math.sqrt(Math.abs(a * b));
-      };
-      const thetaCross = cross("mode");
-      const phaseCross = coherentCross("phase");
-      const sourceCross = signedCross("aTheta");
-      const repCross = cross("repMode");
-      const closureCross = cross("closure");
-      const sum = (key) => packets.reduce((total, packet) => total + (packet[key] ?? 0), 0);
+      const block = buildTwoNodeBlockPacket(packets, coupling);
+      const closureCross = twoNodeCross(packets[0]?.closure, packets[1]?.closure, coupling, "positive");
 
       return {
-        theta: sum("theta") + thetaCross,
-        phase: sum("phase") + phaseCross,
-        phaseEven: sum("phaseEven") + Math.abs(phaseCross),
+        theta: block.read("theta", "positive"),
+        phase: block.read("phase", "coherent"),
+        phaseEven: Math.abs(block.read("phase", "coherent")),
         phaseAngle: 0,
-        schurUA: sum("schurUA") + Math.abs(sourceCross),
-        uAOwner: sum("uAOwner") + Math.abs(sourceCross),
-        aTheta: sum("aTheta") + sourceCross,
-        internalATheta: sum("internalATheta") + sourceCross,
+        schurUA: block.read("sourceCoupling", "positive"),
+        uAOwner: block.read("sourceCoupling", "positive"),
+        aTheta: block.read("aTheta", "owner"),
+        internalATheta: block.read("internalATheta", "owner"),
         carrierLoad: coupling,
-        sourceCoupling: sum("sourceCoupling") + Math.abs(sourceCross),
+        sourceCoupling: block.read("sourceCoupling", "positive"),
         fillingEnergy: Math.hypot(...packets.map((packet) => packet.fillingEnergy), coupling),
-        mode: sum("mode") + thetaCross,
-        repMode: sum("repMode") + repCross,
+        mode: block.read("mode", "positive"),
+        repMode: block.read("repMode", "coherent"),
         bandLevel: Math.max(...packets.map((packet) => packet.bandLevel ?? 0)),
-        capacity: sum("capacity"),
-        occupancy: sum("occupancy"),
+        capacity: packets.reduce((total, packet) => total + (packet.capacity ?? 0), 0),
+        occupancy: packets.reduce((total, packet) => total + (packet.occupancy ?? 0), 0),
+        block,
         pairCoupling: coupling,
         centers,
         parts: packets,
@@ -1144,15 +1215,75 @@ field-like readout:
       return 0;
     }
 
-    function drkRowEnergy(rowKey, sectorKey, sector, base, p, cfg) {
-      const row = modes[rowKey];
-      const packet = evaluateConstraintPacket(rowKey, base, p, cfg);
+    function buildResponseMatrix(rowKey, packet, base, p, cfg) {
+      const rep = Number.isFinite(packet.repMode) ? packet.repMode : compactRepReadout(rowKey, base, p, cfg);
+      const entries = [
+        ["theta", finiteOrZero(packet.theta)],
+        ["phase", finiteOrZero(packet.phase)],
+        ["mixed", finiteOrZero(packet.aTheta)],
+        ["rep", finiteOrZero(rep)]
+      ];
+      const diagonal = entries.map(([, value], index) => entries.map(() => 0));
+      entries.forEach(([, value], index) => {
+        diagonal[index][index] = value;
+      });
+      return {
+        rowKey,
+        base,
+        point: p,
+        cfg,
+        packet,
+        entries,
+        matrix: diagonal,
+        block: packet.block ?? null
+      };
+    }
 
-      if (sectorKey === "theta") return packet.theta;
-      if (sectorKey === "phase") return packet.phase;
-      if (sectorKey === "mixed") return packet.aTheta;
-      if (sectorKey === "rep") return compactRepReadout(rowKey, base, p, cfg);
-      if (sectorKey === "closure") return packet.closure;
+    function applyTkResponse(response) {
+      const vector = response.entries.map(([, value]) => value);
+      const packetClosure = finiteOrZero(response.packet.closure);
+      const matrixClosure = Math.hypot(...vector, packetClosure);
+      return {
+        ...response,
+        vector,
+        tk: {
+          closure: packetClosure,
+          matrixClosure
+        }
+      };
+    }
+
+    function computeFourVolume(response) {
+      const [theta, phase, mixed, rep] = response.vector;
+      const fourVolume = Math.hypot(theta, phase, mixed, rep);
+      return {
+        ...response.packet,
+        responseMatrix: response.matrix,
+        responseBlock: response.block,
+        responseEntries: response.entries,
+        fourVolume,
+        tkMatrixClosure: response.tk.matrixClosure,
+        readouts: {
+          theta,
+          phase,
+          mixed,
+          rep,
+          closure: response.tk.closure
+        }
+      };
+    }
+
+    function evaluateFullPacket(rowKey, base, p, cfg) {
+      const packet = evaluateConstraintPacket(rowKey, base, p, cfg);
+      const response = buildResponseMatrix(rowKey, packet, base, p, cfg);
+      return computeFourVolume(applyTkResponse(response));
+    }
+
+    function drkRowEnergy(rowKey, sectorKey, sector, base, p, cfg) {
+      const packet = evaluateFullPacket(rowKey, base, p, cfg);
+      if (packet.readouts && Object.prototype.hasOwnProperty.call(packet.readouts, sectorKey)) {
+        return packet.readouts[sectorKey];
+      }
       return sector.energy(base, p, cfg);
     }
 
@@ -1748,10 +1879,11 @@ charge closure:
   Q_H = (6 - 6)/6 = 0
 
 external readouts:
-  R_A(H_raw) = 0
-  The neutral packet has no external phase character.
+  R_Q(H_raw) = 6 - 6 = 0
+  The charge closure residual is zero.
 
 internal simultaneous readouts:
+  R_A(H_raw) = R_A(p) + R_A(e)
   R_(ATheta)(H_raw) = R_(ATheta)(p) + R_(ATheta)(e)
   R_rep(H_raw) = R_rep(p) R_rep(e)
 
@@ -1847,7 +1979,7 @@ row readout:
   H2+ shared electron: R_A = Omega K_shared for one electron over two source nodes
   hydrogen 2p: R_A = Omega K_res Y_1
   carbon: R_A = sum of occupied DRK A response entries
-  hydrogen (not Schur): R_A = 0 externally; internal A remains inside p+e closure
+  hydrogen (not Schur): R_A = R_A(p) + R_A(e) before Schur reduction; R_Q=0
 
 reciprocal force:
   F_A = - grad_g E_A`
@@ -2109,16 +2241,20 @@ current rows:
 
     function baseAt(x, y) {
       const presentation = presentations[state.presentation];
-      const mapped = presentation.map(x, y);
+      const cut = cutPointAt(x, y);
+      const mapped = presentation.map(x, y, cut);
       const theta = mapped.admissible ? presentation.theta(mapped.thetaR2 ?? mapped.r2, mapped) : NaN;
       const metricScale = presentation.metricScale(mapped.r2, mapped);
       return {
         displayX: x,
         displayY: y,
+        cut,
         x: mapped.x,
         y: mapped.y,
         responseX: mapped.responseX ?? mapped.x,
         responseY: mapped.responseY ?? mapped.y,
+        coords4: mapped.coords4 ?? coordsFromPlane(mapped.responseX ?? mapped.x, mapped.responseY ?? mapped.y),
+        affineCoords4: mapped.affineCoords4,
         phaseAngle: mapped.phaseAngle,
         r2: mapped.r2,
         rho: mapped.rho,
@@ -2217,9 +2353,9 @@ current rows:
     }
 
     function domainScaleLabel() {
-      if (state.presentation === "ch2") return `domain: chi in +/-${formatScale(state.window)}; rho=tanh(chi)`;
-      if (state.presentation === "cp2") return `domain: psi in +/-${formatScale(state.window)} rad; q=sin(psi)`;
-      return `domain: X3,X2 in +/-${formatScale(state.window)}; S=tanh(R)`;
+      if (state.presentation === "ch2") return `cut: (Re z1, Im z2) in +/-${formatScale(state.window)}; rho=tanh(||z||)`;
+      if (state.presentation === "cp2") return `cut: (Re z1, Im z2) in +/-${formatScale(state.window)} rad; q=sin(||z||)`;
+      return `cut: (Re z1, Im z2) in +/-${formatScale(state.window)}; 3+1 from q q^dagger`;
     }
 
     function panelScaleInfo(panelKey) {
@@ -2576,11 +2712,7 @@ current rows:
     }
 
     function axisLabels() {
-      if (state.presentation === "spacetime") return { x: "X3", y: "X2" };
-      if (state.sector === "rep") return { x: "q1", y: "q2" };
-      if (state.sector === "phase") return { x: "A1", y: "A2" };
-      if (state.sector === "mixed") return { x: "Theta", y: "A" };
-      return { x: "s1", y: "s2" };
+      return { x: "Re z1", y: "Im z2" };
     }
 
     function roundedRect(x, y, w, h, r) {
@@ -2652,9 +2784,10 @@ current rows:
       readout.sector.textContent = sectors[state.sector].label;
       if (state.presentation === "spacetime") {
         const st = diff.base.spacetime;
-        readout.coord.textContent = `X3 ${format(st.chartX3, 3)}, X2 ${format(st.chartX2, 3)} -> V3 ${format(st.V3, 3)}, V2 ${format(st.V2, 3)}`;
+        readout.coord.textContent = `cut (${format(diff.x, 3)}, ${format(diff.y, 3)}) -> V ${format(st.V1, 3)}, ${format(st.V2, 3)}, ${format(st.V3, 3)}`;
       } else {
-        readout.coord.textContent = `${format(diff.x, 3)}, ${format(diff.y, 3)} display`;
+        const c = diff.base.coords4;
+        readout.coord.textContent = `z=(${format(c.z1r, 3)}+${format(c.z1i, 3)}i, ${format(c.z2r, 3)}+${format(c.z2i, 3)}i)`;
       }
       readout.energy.textContent = format(diff.energy, 4);
       readout.force.textContent = format(diff.forceMag, 4);

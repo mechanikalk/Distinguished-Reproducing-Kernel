@@ -109,6 +109,33 @@ particle is not several single-particle pictures drawn on top of one another.
 It is a single block closure problem whose off-diagonal entries encode the
 simultaneous requirements.
 
+## Evaluation order
+
+The simulator must evaluate the packet before taking a displayed slice:
+
+```text
+1. choose the 2D cut inside z=(z_1,z_2) in C^2:
+     z_1 = x + 0 i,
+     z_2 = 0 + y i,
+2. build M_ab(p) for that sampled compact-dual point p,
+3. apply T_K to the whole matrix packet,
+4. compute the four-component response packet V_4(p) and the Tk closure readout,
+5. display the selected entry of that finished table.
+```
+
+The selected sector is therefore a projection of the finished packet, not an
+instruction to build a separate scalar formula.  For two-node diagnostics the
+first implemented block is:
+
+```text
+M_pair =
+[ 1       K_hat(x_1,x_2)
+  K_hat(x_1,x_2)  1     ].
+```
+
+Every readout for H2 and H2+ is taken from this same block after the same
+matrix/T_K/V_4 evaluation path.
+
 ## CH2 pair kernel
 
 In the CH2 reading the pair coupling should be built from the normalized ball

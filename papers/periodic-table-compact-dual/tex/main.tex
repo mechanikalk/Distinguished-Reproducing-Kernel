@@ -46,9 +46,10 @@ kernel is represented by the signed family
   \qquad \varepsilon\in\{+1,-1\},
 \]
 with the two signs reading the two presentations of the same compact-dual
-object.  The compact presentation \(\CP^2\) supplies the finite band
-capacities: the level-\(\ell\) degeneracy is \((\ell+1)^2\), so including the
-spin doublet gives shell capacities \(2(\ell+1)^2=2,8,18,32\).  The
+object.  The shared \(\Uu(2)\) stabilizer supplies the finite invariant carrier
+\(\mathcal I_\ell=\operatorname{End}(\operatorname{Sym}^{\ell}\C^2)\), whose
+dimension is \((\ell+1)^2\).  Including the spin doublet therefore gives shell
+capacities \(2(\ell+1)^2=2,8,18,32\).  The
 noncompact presentation \(\CH^2\) supplies the filling order through its
 discrete spectral depth.  Bridging the two presentations by \(\ell=n+k\)
 (radial node count \(n\), angular index \(k\)), and reading a nuclear charge
@@ -57,9 +58,10 @@ symbol, the filling energy is
 \[
   \Ecal(n,k)=(n+k+1)-\alpha_\ast(\beta)\,Z\,\frac{(n+1)}{(n+k+1)(n+k+3)} .
 \]
-We derive each ingredient inside the compact-dual object: the band eigenvalue
-\(\ell(\ell+2)\) and degeneracy \((\ell+1)^2\) from the compact presentation
-and the shared \(\Uu(2)\) stabilizer; the node coupling \((n+1)\) as the
+We derive each ingredient inside the compact-dual object: the signed response
+Hessian from the maintained kernel; the invariant multiplicity
+\((\ell+1)^2\) and its \(2k+1\) sub-pieces from the shared \(\Uu(2)\) carrier;
+the node coupling \((n+1)\) as the
 degree-\(n\) coefficient of the rank-two residual radial kernel
 \((1-\rho^2)^{-2}\) left after the angular content is fixed in the
 \(L_z\oplus E_z\) carrier split; and the coupling strength as the
@@ -84,10 +86,10 @@ after projection; it is not used as an imported chemical premise.  The
 homogeneous-space and spectral notation is introduced only when needed for the
 band capacities, source transform, and filling order.
 
-Two quantities are routed cleanly between the two presentations:
+Two quantities are routed cleanly within the compact-dual object:
 \begin{itemize}[leftmargin=2em]
-\item the compact presentation $\CP^2$ fixes the shell \emph{capacities}, a
-finite count of states;
+\item the shared $\CH^2/\CP^2$ invariant carrier fixes the shell
+\emph{capacities}, a finite count exposed by the compact presentation;
 \item the noncompact presentation $\CH^2$ fixes the \emph{ordering}, a
 spectral-depth datum.
 \end{itemize}
@@ -119,14 +121,54 @@ kernel is written in the signed form
 \]
 The sign \(\varepsilon=+1\) gives the noncompact presentation and
 \(\varepsilon=-1\) gives the compact presentation.  In the noncompact ball
-chart \(B^2=\{z\in\C^2:\|z\|<1\}\), the radial line element is
+chart \(B^2=\{z\in\C^2:\|z\|<1\}\), put
+\[
+  D_\varepsilon(z)=1-\varepsilon\langle z,z\rangle,
+  \qquad
+  \Phi_\varepsilon(z)
+  =\frac{\varepsilon}{3}\log K_\varepsilon(z,z)
+  =-\varepsilon\log D_\varepsilon(z).
+\]
+The compact-dual metric is the Hermitian response Hessian of this signed
+potential:
 \begin{equation}
-  ds^2_{\CH^2}=\frac{d\rho^2}{(1-\rho^2)^2}+\frac{\rho^2}{1-\rho^2}\,d\Omega_{S^3}^2,
+  g^{(\varepsilon)}_{i\bar j}
+  =\partial_i\partial_{\bar j}\Phi_\varepsilon
+  =\frac{\delta_{ij}}{D_\varepsilon}
+   +\varepsilon\frac{\bar z_i z_j}{D_\varepsilon^2}.
+  \label{eq:signedhessian}
+\end{equation}
+This formula is the mixed second-order block of the response jet
+$J^2\Phi_\varepsilon$ and comes directly from the signed kernel family.  To
+read its radial and frame responses, write $z=\rho\xi$ with
+$\langle\xi,\xi\rangle=1$ and decompose a unit-frame variation intrinsically
+as
+\begin{equation}
+  d\xi=d\xi_\perp+i\xi\,\vartheta,
+  \qquad
+  \langle\xi,d\xi_\perp\rangle=0,
+  \qquad \vartheta\in\R.
+  \label{eq:framevariation}
+\end{equation}
+Here $d\xi_\perp$ is the frame-transverse response and $\vartheta$ is the
+carrier-line phase response.  Substitution of \eqref{eq:framevariation} into
+\eqref{eq:signedhessian} gives, in the curvature-one Riemannian normalization,
+\begin{equation}
+  ds^2_{\CH^2}=4\left[
+    \frac{d\rho^2}{(1-\rho^2)^2}
+    +\frac{\rho^2}{1-\rho^2}\,\|d\xi_\perp\|^2
+    +\frac{\rho^2}{(1-\rho^2)^2}\,\vartheta^2
+  \right],
   \qquad \rho=\|z\|\in[0,1).
   \label{eq:chmetric}
 \end{equation}
-The contrast (radial) sector has Kähler potential $\Phi_{\CH^2}=-\log(1-\rho^2)$ (so the contrast is
-$\Theta=-\tfrac32\log(1-\rho^2)=3\log\cosh(r/2)$), with radial Hessian
+The unequal coefficients of $\|d\xi_\perp\|^2$ and $\vartheta^2$ are not an
+imported geometric assumption.  They are the two angular eigenresponses of
+the compact-dual Hessian after the carrier/frame split.  The contrast
+(radial) sector has potential $\Phi_{\CH^2}=-\log(1-\rho^2)$ (up to the
+displayed Riemannian normalization), so the contrast is
+$\Theta=-\tfrac32\log(1-\rho^2)=3\log\cosh(r/2)$ with
+$r=2\operatorname{artanh}\rho$.  Its radial Hessian is
 \begin{equation}
   \Theta''(\rho)=\frac{3(1+\rho^2)}{(1-\rho^2)^2},
   \qquad
@@ -164,7 +206,7 @@ per state), which is the compact-dual form of the exclusion principle
 \cite{KrederParticles}.
 \end{principle}
 
-\section{The Compact Presentation: Metric, Eigenproblem, and Band Tower}
+\section{The Compact Presentation: Metric, Scalar Spectrum, and Invariant Band Tower}
 
 \subsection{The compact-dual metric, derived}
 
@@ -178,12 +220,17 @@ continuation \(\mathfrak p\to i\mathfrak p\) of the Cartan split
 the continuation \(\rho\to i\rho\), i.e.\ \(\rho^2\to-\rho^2\).
 \end{principle}
 
-Apply $\rho^2\to-\rho^2$ to the $\CH^2$ metric \eqref{eq:chmetric} term by term.  The factor
-$1-\rho^2\to1+\rho^2$, and $d\rho^2\to d\rho^2$ (the continuation $\rho\to i\rho$ gives
-$d(i\rho)^2=-d\rho^2$, whose sign combines with the metric coefficient continuation to leave a real,
-positive form), so
+Apply $\rho^2\to-\rho^2$ to the signed Hessian
+\eqref{eq:signedhessian}, equivalently changing $\varepsilon=+1$ to
+$\varepsilon=-1$.  Because the frame-transverse and carrier-phase responses
+are distinct eigenblocks of that Hessian, their coefficients continue
+separately.  The result is
 \begin{equation}
-  ds^2_{\CP^2}=\frac{d\rho^2}{(1+\rho^2)^2}+\frac{\rho^2}{1+\rho^2}\,d\Omega_{S^3}^2,
+  ds^2_{\CP^2}=4\left[
+    \frac{d\rho^2}{(1+\rho^2)^2}
+    +\frac{\rho^2}{1+\rho^2}\,\|d\xi_\perp\|^2
+    +\frac{\rho^2}{(1+\rho^2)^2}\,\vartheta^2
+  \right],
   \qquad \rho\in[0,\infty).
   \label{eq:cpmetric}
 \end{equation}
@@ -191,6 +238,15 @@ This is the compact metric of $\CP^2$ in the affine chart, with curvature $+1$, 
 from the noncompact metric \eqref{eq:chmetric} by the continuation; the Kähler potential continues as
 $\Phi_{\CH^2}=-\log(1-\rho^2)\to\Phi_{\CP^2}=+\log(1+\rho^2)$.  Nothing is imported: the metric and its
 potential are the compact-dual kernel data continued.
+
+\begin{remark}[Standard geometric identification]
+The decomposition \eqref{eq:framevariation} may be recognized in conventional
+differential geometry as the horizontal/vertical decomposition associated
+with the Hopf presentation of the unit three-sphere.  That terminology is not
+an input to the construction.  The decomposition used here was obtained from
+the carrier line $L_z$, its orthogonal frame $E_z$, and the response Hessian
+of the signed $\CH^2/\CP^2$ kernel.
+\end{remark}
 
 \begin{remark}[The continued metric coincides with Fubini--Study]
 \label{rem:fs}
@@ -204,120 +260,69 @@ derivation below uses only \eqref{eq:cpmetric} as continued from the noncompact 
 \begin{remark}[The measure singularity dissolves]
 \label{rem:closing}
 The noncompact ball boundary $\rho=1$, where the noncompact measure $(1-\rho^2)^{-4}$ diverges, maps
-under $\rho^2\to-\rho^2$ to $\rho\to\infty$.  In the compact metric \eqref{eq:cpmetric}, $\rho=\infty$
-is a single regular point at finite geodesic distance (the line at infinity of the chart): the space
-\emph{closes up}, with smooth finite compact volume.  The divergent boundary weight of the
-noncompact presentation becomes the smooth closing point of the compact presentation.  This closing is what quantizes
-the spectrum below.
+under $\rho^2\to-\rho^2$ to $\rho\to\infty$.  In the compact metric \eqref{eq:cpmetric}, the
+carrier-phase coefficient tends to zero while the frame-transverse coefficient tends to a finite value:
+\[
+  \frac{4\rho^2}{(1+\rho^2)^2}\longrightarrow0,
+  \qquad
+  \frac{4\rho^2}{1+\rho^2}\longrightarrow4.
+\]
+Thus the carrier phase closes while the frame-transverse response remains, and
+the affine chart closes on the regular projective line $\CP^1$.  The result
+is the smooth, finite-volume compact manifold $\CP^2$.
 \end{remark}
 
-\subsection{The radial eigenproblem and the integer band label}
+\subsection{\texorpdfstring{The shared invariant carrier has dimension \((\ell+1)^2\)}{The shared invariant carrier has dimension (ell+1) squared}}
 
-The standing waves of \eqref{eq:cpmetric} are the eigenfunctions of the Laplace--Beltrami operator.
-For a metric $ds^2=A(\rho)\,d\rho^2+B(\rho)\,d\Omega_{S^3}^2$ the volume element is
-$\sqrt g=\sqrt A\,B^{3/2}\,\omega_{S^3}$, and the radial Laplacian on $f(\rho,\Omega)=R(\rho)Y(\Omega)$
-is
+The periodic capacity belongs to the $\CH^2/\CP^2$ compact-dual invariant.
+Let $E\cong\C^2$ be the rank-two frame carried by the common $\Uu(2)$
+stabilizer in \eqref{eq:LE}.  At compact-dual level $\ell$, define
 \begin{equation}
-  \Lap f=\frac{1}{\sqrt A\,B^{3/2}}\,\partial_\rho\!\Big(\frac{B^{3/2}}{\sqrt A}\,\partial_\rho R\Big)Y
-  +\frac{1}{B}\,R\,\Lap_{S^3}Y .
-  \label{eq:laplacian}
-\end{equation}
-For \eqref{eq:cpmetric}, $A=(1+\rho^2)^{-2}$ and $B=\rho^2/(1+\rho^2)$, so $\sqrt A=(1+\rho^2)^{-1}$,
-$B^{3/2}=\rho^3(1+\rho^2)^{-3/2}$, and
-\[
-  \frac{B^{3/2}}{\sqrt A}=\rho^3(1+\rho^2)^{-1/2},
+  W_\ell=\operatorname{Sym}^{\ell}E,
   \qquad
-  \sqrt A\,B^{3/2}=\rho^3(1+\rho^2)^{-5/2}.
-\]
-
-\begin{lemma}[$S^3$ angular standing waves]
-\label{lem:s3}
-The eigenfunctions of $\Lap_{S^3}$ are labeled by an integer $k=0,1,2,\dots$ with
-$\Lap_{S^3}Y_k=-k(k+2)Y_k$ and degeneracy $(k+1)^2$.
-\end{lemma}
-
-\begin{proof}
-$S^3$ is closed, so its standing waves must be single-valued on it; this quantizes the harmonic degree
-to an integer $k$.  The degree-$k$ harmonics are the restrictions to $S^3$ of harmonic homogeneous
-degree-$k$ polynomials on $\R^4=\C^2$, of which there are $(k+1)^2$, with Laplace eigenvalue $k(k+2)$.
-The integer $k$ and the value $k(k+2)$ are fixed by single-valuedness on the closed sphere, not by any
-external theorem.
-\end{proof}
-
-\begin{theorem}[Band tower from regularity at both ends]
-\label{thm:tower}
-Separating $f=R(\rho)Y_k$ and substituting $t=\rho^2/(1+\rho^2)\in[0,1]$, the radial equation
-$\Lap f=-\Lambda f$ becomes a hypergeometric equation in $t$.  A solution regular at the origin
-($t=0$, $\rho=0$) \emph{and} at the closing point ($t=1$, $\rho=\infty$) exists only when the
-hypergeometric series terminates, which occurs precisely for
-\begin{equation}
-  \Lambda=\Lambda_\ell=\ell(\ell+2),
-  \qquad
-  \ell=k+2n,\quad n=0,1,2,\dots,
-  \label{eq:bandeig}
+  \mathcal I_\ell=\operatorname{End}(W_\ell)
+  \cong W_\ell\otimes W_\ell^*.
+  \label{eq:invariantpacket}
 \end{equation}
-where $n$ counts radial nodes.  The eigenfunctions form a discrete tower labeled by the integer
-$\ell\ge0$.
-\end{theorem}
+The Cartan continuation $\mathfrak p\to i\mathfrak p$ leaves $\Uu(2)$ and
+$E$ fixed.  Consequently $\mathcal I_\ell$ is the same finite carrier packet
+in the noncompact and compact presentations: it is an invariant of the
+compact-dual object itself.
 
-\begin{proof}
-Near $\rho=0$ the centrifugal term $k(k+2)/B=k(k+2)(1+\rho^2)/\rho^2\sim k(k+2)/\rho^2$ forces the
-regular indicial root $R\sim\rho^k$.  Near the closing point, set $u=1/\rho$; regularity at $u=0$ is a
-second indicial condition.  Writing $R=\rho^k(1+\rho^2)^{-\sigma}P(t)$ and inserting into
-\eqref{eq:laplacian} with the coefficients above reduces the radial equation to the hypergeometric
-form $t(1-t)P''+[\,c-(a+b+1)t\,]P'-abP=0$ with parameters fixed by $k$ and $\Lambda$.  A solution
-finite at both endpoints $t=0$ and $t=1$ requires $P$ to be a polynomial (otherwise the series
-diverges logarithmically at $t=1$), i.e.\ $a=-n$ for a nonnegative integer $n$.  Solving the resulting
-condition for $\Lambda$ gives $\Lambda=(k+2n)(k+2n+2)$, i.e.\ \eqref{eq:bandeig} with $\ell=k+2n$.  The
-joint quantization---regular at the center \emph{and} at the smooth closing point---is the
-two-variable analogue of a standing wave that must close on itself; no representation theory is
-invoked.
-\end{proof}
-
-\subsection{\texorpdfstring{The band degeneracy is \((\ell+1)^2\)}{The band degeneracy is (ell+1) squared}}
-
-The naive count of independent modes at fixed $\ell$ on $\CP^2$---summing the $S^3$ degeneracy
-$(k+1)^2$ over the radial decompositions $k+2n=\ell$---overcounts, because it treats radial nodes and
-angular harmonics as independent real degrees of freedom, whereas the Kähler (complex) structure locks
-them.  The correct count is obtained from the shared \(\Uu(2)\) stabilizer of
-the compact-dual object.
-
-\begin{lemma}[Multiplicity transport]
-\label{lem:mult}
-The number of independent $\Uu(2)$-spherical modes at a given level is the same on $\CH^2$ and on
-$\CP^2$.
-\end{lemma}
-
-\begin{proof}
-The continuation $\mathfrak p\to i\mathfrak p$ acts only on the noncompact directions $\mathfrak p$;
-the compact stabilizer $\mathfrak k=\mathfrak u(2)$ is identical on both real forms.  The level
-degeneracy is the dimension of the space of modes sharing one radial eigenvalue, and what
-distinguishes those modes is their $\Uu(2)$-angular type---data carried entirely by the fixed
-$\mathfrak k$.  The radial coordinate, the only object the continuation touches, labels the level, not
-the modes within it.  Hence the continuation is a $\Uu(2)$-equivariant bijection between the level-$\ell$
-modes of $\CH^2$ and those of $\CP^2$, and a bijection preserves cardinality.
-\end{proof}
-
-\begin{theorem}[Band degeneracy]
+\begin{theorem}[Compact-dual invariant carrier multiplicity]
 \label{thm:deg}
-The degeneracy of band $\ell$ is $(\ell+1)^2$.
+The level-$\ell$ shared invariant carrier has dimension
+\[
+  \dim\mathcal I_\ell=(\ell+1)^2.
+\]
+Under the $\SU(2)$ factor of the shared stabilizer it decomposes as
+\begin{equation}
+  \mathcal I_\ell
+  \cong\bigoplus_{k=0}^{\ell}\operatorname{Sym}^{2k}E,
+  \qquad
+  (\ell+1)^2=\sum_{k=0}^{\ell}(2k+1).
+  \label{eq:carrierdecomp}
+\end{equation}
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:mult} we count on $\CH^2$.  The $\Uu(2)$-spherical modes at level $\ell$ are the
-matched holomorphic/antiholomorphic monomials of degree $\ell$ in the two ball coordinates
-$(z_1,z_2)$: a degree-$\ell$ holomorphic monomial is $z_1^a z_2^b$ with $a+b=\ell$, of which there are
-$\ell+1$, paired with $\ell+1$ antiholomorphic monomials $\bar z_1^c\bar z_2^d$ with $c+d=\ell$.  The
-$\Uu(2)$-invariant pairing gives
+Because $E$ has complex rank two,
+$\dim\operatorname{Sym}^{\ell}E=\ell+1$.  Equation
+\eqref{eq:invariantpacket} therefore gives
 \[
-  \dim_\ell=(\ell+1)\times(\ell+1)=(\ell+1)^2.
+  \dim\mathcal I_\ell
+  =\dim W_\ell\,\dim W_\ell^*
+  =(\ell+1)^2.
 \]
-The naive $\CP^2$ sum $\sum_{k+2n=\ell}(k+1)^2$ gives, e.g., $10$ at $\ell=2$ instead of $9$, because
-it ignores the Kähler locking of radial nodes to holomorphic bidegree; the holomorphic count respects
-the locking.
+As an $\SU(2)$ representation, $W_\ell$ has spin $\ell/2$.  The
+Clebsch--Gordan decomposition of $W_\ell\otimes W_\ell^*$ contains exactly
+one copy of each integer-spin representation from spin $0$ through spin
+$\ell$.  Those representations are $\operatorname{Sym}^{2k}E$ and have
+dimensions $2k+1$, proving \eqref{eq:carrierdecomp}.  This is the precise
+origin of the angular sub-pieces.
 \end{proof}
 
-\begin{corollary}[Shell capacities --- the $\CP^2$ contribution]
+\begin{corollary}[Shell capacities --- the compact-dual invariant]
 \label{cor:cap}
 With the spin doublet (Principle~\ref{ur:spin}), band $\ell$ holds
 \begin{equation}
@@ -329,12 +334,12 @@ These are the shell capacities.  Equivalently, decomposing the band into its ang
   2(\ell+1)^2=\sum_{k=0}^{\ell}2(2k+1),
   \label{eq:capsum}
 \end{equation}
-so a sub-piece of angular index $k$ has capacity $2(2k+1)$ ($s,p,d,f=2,6,10,14$).  This degeneracy
-count is the compact-presentation contribution: it sizes the shells.
+so a sub-piece of angular index $k$ has capacity $2(2k+1)$ ($s,p,d,f=2,6,10,14$).  This invariant
+carrier count sizes the shells; the compact presentation makes the finite count explicit.
 \end{corollary}
 
 \begin{proof}
-$\dim_\ell=(\ell+1)^2$ by Theorem~\ref{thm:deg}; the factor $2$ is the spin doublet.  For
+$\dim\mathcal I_\ell=(\ell+1)^2$ by Theorem~\ref{thm:deg}; the factor $2$ is the spin doublet.  For
 \eqref{eq:capsum}, $\sum_{k=0}^\ell 2(2k+1)=2(\ell+1)^2$ since $\sum_{k=0}^\ell(2k+1)=(\ell+1)^2$.
 \end{proof}
 
@@ -359,8 +364,9 @@ band modes.
 
 \begin{proposition}[The transformed point source]
 \label{prop:source}
-The compact-dual transform of a unit point singularity at $z_0$ onto the band tower assigns to the band of
-eigenvalue $\Lambda$ the symbol $1/\Lambda$.  A nucleus of charge $Z$ therefore has symbol
+The compact-dual transform of a unit point singularity at $z_0$, restricted
+to the nonconstant response bands, assigns to a band of eigenvalue $\Lambda$
+the response factor $1/\Lambda$.  A nucleus of charge $Z$ therefore has symbol
 \begin{equation}
   \widehat V_Z(\Lambda)=\frac{Z}{\Lambda}.
   \label{eq:source}
@@ -368,30 +374,35 @@ eigenvalue $\Lambda$ the symbol $1/\Lambda$.  A nucleus of charge $Z$ therefore 
 \end{proposition}
 
 \begin{proof}
-The band modes $\{\phi_\ell\}$ of Theorem~\ref{thm:tower} are the eigenfunctions of the compact
-Laplacian $\Lap$ on $\CP^2$, $\Lap\phi_\ell=-\Lambda_\ell\phi_\ell$, and they are complete, so any
-field on $\CP^2$ expands as $f=\sum_\ell f_\ell\phi_\ell$ with $f_\ell=\langle\phi_\ell,f\rangle$.  A
-unit point singularity at $z_0$ is the source whose potential $V$ the Laplacian returns to that point,
-$\Lap V=-\delta_{z_0}$.  Expanding both sides in the band modes, the singularity itself has components
-$\langle\phi_\ell,\delta_{z_0}\rangle=\phi_\ell(z_0)$, while the potential has components $V_\ell$, so
-$\Lap V=-\delta_{z_0}$ reads band by band as
+Let $\mathcal L_c=-\Lap_{\CP^2}$ be the compact response operator and let
+$\phi_{\Lambda,a}$ denote a response mode with
+$\mathcal L_c\phi_{\Lambda,a}=\Lambda\phi_{\Lambda,a}$, where $\Lambda>0$
+and $a$ labels the modes in that response band.  On a compact space the
+constant mode lies in the kernel of $\mathcal L_c$, so the Green response to a
+point datum is defined on the nonconstant sector by
 \[
-  \Lambda_\ell V_\ell=\phi_\ell(z_0),
-  \qquad\text{i.e.}\qquad
-  V_\ell=\frac{\phi_\ell(z_0)}{\Lambda_\ell}.
+  \mathcal L_c V
+  =\delta_{z_0}-\frac{1}{\operatorname{Vol}(\CP^2)}.
 \]
-Thus the compact-dual transform carries the compact point singularity to the band amplitude $\phi_\ell(z_0)/
-\Lambda_\ell$: each band of eigenvalue $\Lambda_\ell$ receives the symbol $1/\Lambda_\ell$ (the modal
-weight $\phi_\ell(z_0)$ is the placement of the source and is absorbed into the mode normalization at
-the origin).  For a charge $Z$ this is $Z/\Lambda$, which is \eqref{eq:source}.  The result is forced:
-it is the unique band assignment for which the compact Laplacian returns the point singularity, not a
-borrowed classical formula.
+The uniform subtraction affects only the zero mode.  For every
+$\Lambda>0$, the point datum has component
+$\overline{\phi_{\Lambda,a}(z_0)}$, and the response equation reads
+\[
+  \Lambda V_{\Lambda,a}=\overline{\phi_{\Lambda,a}(z_0)},
+  \qquad\text{i.e.}\qquad
+  V_{\Lambda,a}
+  =\frac{\overline{\phi_{\Lambda,a}(z_0)}}{\Lambda}.
+\]
+Thus source position is carried by the evaluation vector
+$\overline{\phi_{\Lambda,a}(z_0)}$, while inversion of the compact response
+operator contributes the universal band factor $1/\Lambda$.  For a charge
+$Z$, the normalized spectral symbol is $Z/\Lambda$, which is
+\eqref{eq:source}.
 \end{proof}
 
 This is the one compact-to-noncompact readout in the construction: the compact
-point singularity becomes the noncompact spectral symbol $Z/\Lambda$, derived
-band by band from the Laplacian eigenproblem of
-Theorem~\ref{thm:tower}.  (Attempting the coupling instead as a direct radial overlap integral
+point singularity becomes the noncompact spectral symbol $Z/\Lambda$ by
+bandwise inversion of the compact response operator.  (Attempting the coupling instead as a direct radial overlap integral
 $\int |R|^2\,V\,d\mu$ produces a divergence at the boundary $\rho\to1$, the same singularity that
 Remark~\ref{rem:closing} removes by passing to the compact dual; the divergence is the signal that the
 operation belongs in the noncompact spectral presentation.)
@@ -665,18 +676,19 @@ Table~\ref{tab:alpha} shows the order would be wrong.
 
 \section{Discussion: Counting Versus Depth and Collapsed Multiplets}
 
-\subsection{Why capacities are compact and energies noncompact}
+\subsection{Why capacities are invariant and energies noncompact}
 
-The routing of the construction --- capacities from the compact presentation,
-ordering from the noncompact presentation --- is not a bookkeeping
+The routing of the construction --- capacities from the shared invariant
+carrier, ordering from the noncompact presentation --- is not a bookkeeping
 convenience.  It is the compact-dual object assigning each kind of question to
-the reading on which that operation closes natively.
+the layer on which that operation closes natively.
 
-A \emph{capacity} is a count: how many independent states a shell holds.  Counting is what a
-\emph{compact} presentation does.  A closed presentation has a finite, integer-dimensional space of modes at each
-level; the band degeneracy $(\ell+1)^2$ is finite precisely because $\CP^2$ closes up
-(Remark~\ref{rem:closing}).  Capacity is the \emph{dimension} of a $\CP^2$ band --- a topological,
-counting datum.
+A \emph{capacity} is a count: how many independent states a shell holds.  It
+is the dimension of the shared packet
+$\mathcal I_\ell=\operatorname{End}(\operatorname{Sym}^{\ell}E)$.  The common
+$\Uu(2)$ stabilizer makes this packet invariant under compact-dual
+continuation, while the closing of $\CP^2$ makes its finite count explicit.
+Capacity is therefore a compact-dual invariant read as a finite counting datum.
 
 An \emph{energy} is a depth: how far down a mode sits on an open scale.  Depth is what a
 \emph{noncompact} presentation does.  $\CH^2$ runs to its boundary, and the discrete-series label $s$ orders
@@ -685,39 +697,40 @@ of a $\CH^2$ mode --- a metric, depth datum.
 
 Thus ``how many states'' and ``how much energy'' are different kinds of question --- one
 topological/counting, one metric/depth --- and the duality routes each to its natural side.  An
-electron's count (how many fit in a shell, the exclusion datum) is a statement about the compact
-geometry of the compact presentation; its binding (how deep) is a statement about the noncompact geometry of
+electron's count (how many fit in a shell, the exclusion datum) is a statement about the shared
+invariant carrier; its binding (how deep) is a statement about the noncompact geometry of
 the spectral depth.  The recurring discipline of this paper --- that a capacity (a dimension, growing
 with the angular index) must never be substituted for a coupling (a reproducing value, falling with
-it) --- is this same duality: a $\CP^2$ dimension and a $\CH^2$ eigenvalue are different objects and
+it) --- is this same duality: a compact-dual carrier dimension and a $\CH^2$ eigenvalue are different objects and
 cannot be interchanged.
 
 \subsection{\texorpdfstring{Closed shells as collapsed \(\CH^2\) multiplets}{Closed shells as collapsed CH2 multiplets}}
 
-The bridge $\ell=n+k$ means a single $\CP^2$ band of level $\ell$ is the image of \emph{several}
-distinct $\CH^2$ modes --- all the pairs $(n,k)$ with $n+k=\ell$.  One $\CP^2$ capacity is therefore a
-\emph{collapse} of several $\CH^2$ depth-modes into one degenerate compact shell:
+The bridge $\ell=n+k$ means a single invariant carrier packet of level $\ell$
+is the compact readout of \emph{several} distinct $\CH^2$ modes, all the pairs
+$(n,k)$ with $n+k=\ell$.  One compact-dual capacity is therefore a
+\emph{collapse} of several $\CH^2$ depth-modes into one finite carrier packet:
 \[
   \underbrace{(\ell,0),(\ell-1,1),\dots,(0,\ell)}_{\ell+1\ \text{distinct }\CH^2\text{ modes}}
-  \ \xrightarrow{\ \Pi\ }\ \text{one }\CP^2\text{ band }\ell .
+  \ \xrightarrow{\ \Pi\ }\ \text{one invariant packet }\mathcal I_\ell .
 \]
 The number of $\CH^2$ modes collapsed into the band grows with $\ell$.
 
 \begin{remark}[Closed shells]
 \label{rem:collapse}
-A \emph{closed shell} --- the configuration of a noble gas --- is a fully occupied $\CP^2$ band: every
+A \emph{closed shell} --- the configuration of a noble gas --- is a fully occupied invariant packet: every
 $\CH^2$ depth-mode that maps into it is present, so the multiplet is completely collapsed into the
 compact shell.  In that state no $\CH^2$ depth-direction protrudes for the compact-dual response to couple
 to, which would read as chemical inertness: inertness as a \emph{topological} completion of the
 collapse, not merely a filled count.  Conversely a reactive element has an un-collapsed (or missing)
-$\CH^2$ mode occupying an incomplete $\CP^2$ band, leaving a noncompact depth-direction exposed for
+$\CH^2$ mode occupying an incomplete carrier packet, leaving a noncompact depth-direction exposed for
 bonding; the alkali metals (one mode past a closed band) and halogens (one short) are the extreme
 exposed cases.
 \end{remark}
 
 \begin{remark}[Heavy-collapse blocks]
 \label{rem:heavycollapse}
-The collapse is heaviest at high $\ell$, where many $\CH^2$ modes fold into one $\CP^2$ band --- the
+The collapse is heaviest at high $\ell$, where many $\CH^2$ modes fold into one invariant packet --- the
 $d$ and $f$ blocks.  There the occupied modes are many and nearly degenerate, so small $\CH^2$
 energy differences decide their ordering; this is exactly the region (the transition metals and, most
 sharply, the $4f$ lanthanides) where the bare fill required screening and the room-temperature dressing
@@ -736,7 +749,7 @@ order set by fine compact-dual energy differences.
 \toprule
 Quantity & Presentation & Role \\
 \midrule
-capacities $2(\ell+1)^2=2,8,18,32$ & $\CP^2$ & shell sizes ($\ell=n+k$); sub-piece $2(2k+1)$ \\
+capacities $2(\ell+1)^2=2,8,18,32$ & $\CH^2/\CP^2$ invariant & shell sizes ($\ell=n+k$); sub-piece $2(2k+1)$ \\
 level $s=n+k+1$, $\Lambda=s(s+2)$ & $\CH^2$ & base ordering and all angular dependence \\
 node coupling $(n+1)$ & $\CH^2$ (carrier line) & source coupling, from $(1-\rho^2)^{-2}$ \\
 coupling strength $\tfrac34 c(\beta)$ & $\CH^2$ (Hessian) $+$ thermo & frozen $\tfrac34$, dressed by compact-dual shell depth; room-temp $\simeq0.78$ \\
@@ -746,8 +759,8 @@ point source $Z/\Lambda$ & $\CP^2\!\to\!\CH^2$ & compact-to-noncompact source tr
 \end{tabular}
 \end{center}
 
-The compact presentation sizes the shells; the noncompact presentation orders
-them.  The periodic table is the compact-dual band tower filled under the
+The shared invariant carrier sizes the shells; the noncompact presentation
+orders them.  The periodic table is the compact-dual band tower filled under the
 compact-dual exclusion principle.
 
 \section{Auxiliary Energy Corrections}

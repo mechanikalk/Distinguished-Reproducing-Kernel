@@ -33,6 +33,56 @@ closure update:
   R_Tk        = E(p_next) - E(p)
 ```
 
+## Evaluator Order
+
+The renderer does not build a different scalar formula for each displayed
+slice.  The canvas first selects a two-dimensional cut inside the four real
+coordinates of the compact-dual point:
+
+```text
+z = (z_1,z_2) in C^2
+z_1 = x + 0 i
+z_2 = 0 + y i
+```
+
+The inactive coordinates are held fixed at zero for this cut.  The selected
+presentation maps this four-coordinate point into CH2, CP2, or the 3+1
+Hermitian-square readout.  The DRK packet is then evaluated:
+
+```text
+packet(p) = full row/block closure packet at the sampled point p.
+```
+
+The implementation then assembles the response matrix and applies the same
+closure pass before any displayed cut is selected:
+
+```text
+M_packet(p) -> T_K(M_packet)(p) -> V_4(p) -> readouts(p).
+```
+
+Here `V_4` is the four-component response packet carried by the displayed
+coordinates, and `Tk` is the closure readout attached by the same pass:
+
+```text
+V_4(p) = {
+  theta, A, ATheta, rep
+}.
+
+readouts(p) = { V_4(p), Tk(p) }.
+```
+
+The selected view only chooses one entry from this finished table.  For
+two-node packets such as H2 and H2+, the implementation first builds the
+two-node block
+
+```text
+M = [ 1       K_hat
+      K_hat  1     ]
+```
+
+and then evaluates every sector readout from the same block through the same
+matrix/T_K/V_4 path.
+
 ## Presentations
 
 The same state packet can be shown in three presentations.
@@ -270,7 +320,8 @@ hydrogen (not Schur) diagnostic:
     total external numerator m_H = 0
 
   readout:
-    R_A(H_raw) = 0 externally
+    R_Q(H_raw) = 6 - 6 = 0
+    R_A(H_raw) = R_A(p) + R_A(e)
     R_(ATheta)(H_raw) = R_(ATheta)(p) + R_(ATheta)(e)
     R_rep(H_raw) = R_rep(p) R_rep(e)
     R_Tk(H_raw) = norm(R_Tk(p), R_Tk(e), R_Q, R_rel)
@@ -337,7 +388,9 @@ A:
     A panel plots the sum of occupied DRK A response entries
 
   hydrogen (not Schur):
-    external A readout is also zero; internal A remains in the unreduced entries
+    A panel plots the unreduced DRK component readout:
+      R_A = R_A(p) + R_A(e)
+    charge closure is the separate residual R_Q=0
 
 The quark rows do not use naked fractional powers of the base phase. The
 charge value is `Q=m/6`; the rendered compact character is the integer

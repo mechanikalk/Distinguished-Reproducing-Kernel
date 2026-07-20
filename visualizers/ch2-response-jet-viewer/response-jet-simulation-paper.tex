@@ -1,0 +1,919 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newcommand{\CH}{\mathbf{CH}^{2}}
+\newcommand{\CP}{\mathbf{CP}^{2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TK}{T_K}
+\newcommand{\ThetaK}{\Theta_K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{A Compact-Dual Response-Jet Manifest with Example Closure Matrices}
+\author{FPL Compact-Dual Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note states the compact-dual response-jet theory behind the visualization
+program.  The primitive object is not a classical field in space.  It is a
+contrast response on the single compact-dual object
+$\CH/\CP$, together with the closure operator $\TK$.  A particle is represented
+by a stable row of the response jet: a choice of admissible response directions,
+the Hessian of the DRK contrast in those directions, and the closure residual
+of the resulting packet.  Visual displays are then projections of this completed
+packet.  The note gives the general construction and concrete example matrices
+for the electron, photon, quark, proton, hydrogen, and two-center packets.
+\end{abstract}
+
+\section{Thesis}
+
+The compact-dual response theory begins with one object:
+\[
+  \CH/\CP.
+\]
+The two names indicate two readings of a single compact-dual datum.  The
+noncompact reading is the calculus side, and the compact reading is the finite
+algebraic side.  The simulation philosophy is therefore:
+\[
+  \text{do not draw a particle directly;}
+  \qquad
+  \text{draw a projection of its completed closure packet.}
+\]
+
+A particle row is determined by:
+\[
+  \boxed{
+  \text{compact-dual contrast}
+  +
+  \text{admissible response directions}
+  +
+  \text{second variation}
+  +
+  \TK\text{-closure}.
+  }
+\]
+The response matrix is not a hand-assigned particle picture.  It is the Hessian
+of the DRK contrast along the response directions that define the row.
+
+\section{The Compact-Dual Kernel Datum}
+
+Let
+\[
+  z=(z_1,z_2)\in \C^2.
+\]
+The signed compact-dual denominator is
+\[
+  D_\eps(z,w)=1-\eps\langle z,w\rangle,
+  \qquad
+  \eps\in\{+1,-1\}.
+\]
+The two readings are:
+\[
+  \eps=+1 \quad \text{for } \CH,
+\]
+\[
+  \eps=-1 \quad \text{for } \CP.
+\]
+The cubic DRK kernel datum is
+\[
+  K_\eps(z,w)=D_\eps(z,w)^{-3}.
+\]
+
+The contrast depth is the positive closure-depth reading of the same signed
+datum.  On the diagonal, write $\rho^2=\langle z,z\rangle$.  Then
+\[
+  \Theta_{\CH}(\rho)
+  =
+  -\frac32\log(1-\rho^2),
+\]
+and
+\[
+  \Theta_{\CP}(\rho)
+  =
+  +\frac32\log(1+\rho^2).
+\]
+Thus the sign change is not a change of object.  It is the compact-dual change
+of reading.
+
+\section{The Four-Real-Dimensional Carrier}
+
+The primitive coordinate is two complex dimensional:
+\[
+  z=(z_1,z_2)\in\C^2.
+\]
+Equivalently,
+\[
+  z=(x_1,y_1,x_2,y_2)
+  =
+  (\Re z_1,\Im z_1,\Re z_2,\Im z_2)\in\R^4.
+\]
+Any two-dimensional picture is therefore a cut or projection of a
+four-real-dimensional packet.
+
+A convenient example cut is
+\[
+  z_1=x+0i,\qquad z_2=0+yi.
+\]
+Equivalently,
+\[
+  (x_1,y_1,x_2,y_2)=(x,0,0,y).
+\]
+Nothing in the theory privileges this cut.  It is simply a readable plane in
+which one can inspect the response packet.
+
+\subsection{The 3+1 projected reading}
+
+The $3+1$ presentation is obtained by the Hermitian square:
+\[
+  z z^\ast.
+\]
+Define
+\[
+  S=|z_1|^2+|z_2|^2,
+\]
+\[
+  V_1=2\Re(z_1\overline{z_2}),
+\]
+\[
+  V_2=2\Im(\overline{z_1}z_2),
+\]
+\[
+  V_3=|z_1|^2-|z_2|^2.
+\]
+Then
+\[
+  z z^\ast
+  =
+  \frac12 S I
+  +
+  \frac12\left(V_1\sigma_1+V_2\sigma_2+V_3\sigma_3\right).
+\]
+The Pauli matrices enter here as a projected readout of the compact-dual
+coordinate.  They are not the primitive object.
+
+\section{Generating the Hessian for a Particle Row}
+
+Let $\mathcal R$ be a proposed row.  The row is specified by admissible response
+coordinates
+\[
+  X_{\mathcal R}=(X_1,\ldots,X_m).
+\]
+Examples are
+\[
+  X_e=(u,A,\Theta)
+\]
+for the electron row and
+\[
+  X_q=(u,A,\Theta,C)
+\]
+for a quark row.
+
+A row embedding specifies how these coordinates perturb the compact-dual
+packet:
+\[
+  z=z(X_1,\ldots,X_m).
+\]
+The row tangent directions are
+\[
+  v_i=\frac{\partial z}{\partial X_i}.
+\]
+The particle Hessian is the second variation of the DRK contrast:
+\[
+  H^{\mathcal R}_{ij}
+  =
+  D_{v_i}D_{v_j}\ThetaK.
+\]
+The row constraint matrix is
+\[
+  M_{\mathcal R}
+  =
+  \bigl(H^{\mathcal R}_{ij}\bigr)_{i,j=1}^m.
+\]
+
+This gives the rule:
+\[
+  \boxed{
+  \text{particle matrix}
+  =
+  \text{DRK Hessian restricted to the row's admissible directions}.
+  }
+\]
+
+\subsection{Ambient jet versus restricted row jet}
+
+There is one ambient compact-dual response jet.  At a compact-dual point its
+second-order part is
+\[
+  J^2\Theta_K(z),
+  \qquad z\in\CH/\CP.
+\]
+This is the generic four-real-dimensional response jet of the compact-dual
+carrier.  A particle does not introduce a second primitive jet.  A particle is a
+stable row obtained by restricting this ambient jet to the response directions
+that are admissible for that row.
+
+Let
+\[
+  \iota_{\mathcal R}\colon X_{\mathcal R}\longrightarrow X^4_{\mathrm{resp}}
+\]
+denote the row inclusion of admissible response directions.  The row jet is the
+pullback
+\[
+  J_{\mathcal R}
+  =
+  \iota_{\mathcal R}^{*}\bigl(J^2\Theta_K\bigr).
+\]
+Equivalently, if $v_i=\partial z/\partial X_i$ are the row tangent directions,
+then
+\[
+  (M_{\mathcal R})_{ij}
+  =
+  D_{v_i}D_{v_j}\Theta_K.
+\]
+Thus the row matrix is new as a restriction, but the ambient jet is not new.
+
+Compact carriers enter at this point.  A compact carrier is a finite invariant
+of the compact-dual reading.  It does not change the DRK contrast and it does
+not add an independent classical field.  It changes which row directions are
+admissible and therefore which Hessian blocks survive in the row pullback.  For
+example,
+\[
+  X_e=(u,A,\Theta)
+\]
+gives the electron row, while
+\[
+  X_q=(u,A,\Theta,C)
+\]
+gives the quark row with compact carrier sector $C$.  Both are restrictions of
+the same ambient response jet:
+\[
+  M_e=\iota_e^{*}(J^2\Theta_K),
+  \qquad
+  M_q=\iota_q^{*}(J^2\Theta_K).
+\]
+
+This is why adding a carrier can change the displayed Hessian packet.  The
+ambient Hessian is unchanged, but the row pullback has more blocks:
+\[
+M_q=
+\begin{pmatrix}
+M_{(u,A,\Theta)} & B_{(u,A,\Theta),C}\\
+B_{C,(u,A,\Theta)} & H_{CC}
+\end{pmatrix}.
+\]
+If one displays only the visible $(u,A,\Theta)$ sectors after closure, the
+carrier can still modify them through the Schur owner
+\[
+  M_{\mathrm{vis}\,|\,C}
+  =
+  M_{(u,A,\Theta)}
+  -
+  B_{(u,A,\Theta),C}\,H_{CC}^{-1}\,B_{C,(u,A,\Theta)}.
+\]
+This is not a perturbation added by the simulator.  It is the effective visible
+packet produced when the full carrier-compatible row is closed.
+
+The practical rule is:
+\[
+  \boxed{
+  \text{first restrict the ambient jet to the stable row, then apply }\TK,
+  \text{ then project for display.}
+  }
+\]
+
+\section{Where the Row Assignments Come From}
+
+The example matrices below use a compact shorthand.  That shorthand should not
+be read as an independent physical postulate.  Each entry has one of three
+origins:
+
+\begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=2.5em]
+\item \textbf{Compact-dual invariant.}  The sign or block exists because it is
+forced by the $\CH/\CP$ compact-dual geometry, the signed kernel, the complex
+structure, or the finite carrier invariant.
+\item \textbf{Stable-row selection.}  The row keeps the blocks that survive the
+closure test for that particle type and removes the blocks that do not belong
+to that row.
+\item \textbf{Unit normalization.}  Once the row is selected, the readable
+example matrix may set the surviving invariant weights to unit scale.  This is
+not a new assumption about the particle; it is a choice of local units for the
+displayed normal form.
+\end{enumerate}
+
+The most important assignments are the following.
+
+\paragraph{The $A$ direction.}
+The $A$ direction is the compact phase or charge-character direction.  It is
+generated by the complex structure $J$ on the compact-dual packet.  Since
+\[
+  J^2=-1,
+\]
+the second response in this direction has negative sign.  Thus the structural
+statement is
+\[
+  H_{AA}=-\norm{\Omega_A}^2.
+\]
+After unit normalization of the row phase weight, this is written
+\[
+  H_{AA}=-\omega^2,
+  \qquad
+  \omega=1
+  \quad \text{in the simplest displayed normal form.}
+\]
+The negative sign is structural.  The choice $\omega=1$ is normalization.
+
+\paragraph{The $\Theta$ direction.}
+The $\Theta$ direction is the scalar contrast-depth direction of the signed
+kernel.  It is radial in the contrast coordinate and has positive stiffness at
+a stable scalar closure point:
+\[
+  H_{\Theta\Theta}=+\norm{\Omega_\Theta}^2.
+\]
+In normalized examples this is written
+\[
+  H_{\Theta\Theta}=+\mu^2.
+\]
+Again, the positive sign is structural; the magnitude is the local stiffness
+scale of the selected row.
+
+\paragraph{The $A\Theta$ block.}
+The mixed entry
+\[
+  H_{A\Theta}
+\]
+is not present in every row.  It is the charge-depth coupling block.  Its
+presence marks a massive charged row, because compact phase motion is coupled
+to scalar contrast depth.  Its absence marks a phase row that does not close
+through scalar depth.  Thus:
+\[
+  H_{A\Theta}\neq 0
+  \quad \text{for charged massive rows,}
+\]
+while
+\[
+  H_{A\Theta}=0
+  \quad \text{for the decoupled photon row.}
+\]
+
+\paragraph{The $u$ direction.}
+The $u$ direction is the transport or frame direction.  The entry $H_{uA}$
+appears when the row has a transport--phase owner.  The Schur owner
+\[
+  R_{u|A}
+  =
+  \frac{|H_{uA}|^2}{\omega^2+\lambda}R_A
+\]
+is therefore not an added force law.  It is the effective closed owner produced
+by eliminating the transport block inside the response Hessian.
+
+\paragraph{The compact carrier $C$.}
+The carrier sector $C$ is present only for non-singlet compact carrier rows.
+Its stiffness is fixed by the finite compact carrier invariant:
+\[
+  H_{CC}=\frac34 C_2.
+\]
+For the fundamental carrier,
+\[
+  C_2=\frac43,
+\]
+so the normalized carrier stiffness is
+\[
+  H_{CC}=1.
+\]
+
+\paragraph{The determinant carrier $D$.}
+The determinant carrier is not an extra spatial constituent.  It is the
+finite compact closure condition that turns three carrier rows into a single
+singlet packet:
+\[
+  C_1\wedge C_2\wedge C_3=D.
+\]
+The proton block matrix therefore contains off-diagonal determinant constraints
+$B_{iD}$.  These are row-closure constraints, not visual overlay links.
+
+\paragraph{Atomic source/electron blocks.}
+Atomic packets are source/electron closure packets.  The source is not thrown
+away; it is Schur-reduced into the effective electron filling row.  Thus an
+atomic row has the schematic block
+\[
+  \begin{pmatrix}
+  H_{\mathrm{source}} & B_{\mathrm{source},S} & 0\\
+  B_{S,\mathrm{source}} & H_S & B_{S,e}\\
+  0 & B_{e,S} & H_e
+  \end{pmatrix}.
+\]
+The displayed filling row is the effective packet after this source channel is
+closed.
+
+\section{Closure Packet and Display Packet}
+
+The closure operator acts on the full row or block matrix:
+\[
+  M_{\mathcal R}
+  \longmapsto
+  \TK(M_{\mathcal R}).
+\]
+The completed response packet has four standard readout coordinates:
+\[
+  V_4(\mathcal R)
+  =
+  \begin{pmatrix}
+  R_\Theta\\
+  R_A\\
+  R_{A\Theta}\\
+  R_{\mathrm{rep}}
+  \end{pmatrix},
+\]
+and an attached closure residual
+\[
+  R_{\TK}.
+\]
+A picture is a projection of
+\[
+  \left(V_4(\mathcal R),R_{\TK}\right).
+\]
+The picture is not a new mathematical object.
+
+\section{Example I: Electron}
+
+The electron row uses the response coordinates
+\[
+  X_e=(u,A,\Theta).
+\]
+The general Hessian packet is
+\[
+M_e=
+\begin{pmatrix}
+H_{uu} & H_{uA} & H_{u\Theta}\\
+H_{Au} & H_{AA} & H_{A\Theta}\\
+H_{\Theta u} & H_{\Theta A} & H_{\Theta\Theta}
+\end{pmatrix}.
+\]
+The charged massive row has the signs and active couplings
+\[
+  H_{AA}=-\omega^2,
+  \qquad
+  H_{\Theta\Theta}=+\mu^2,
+\]
+\[
+  H_{uA}\neq 0,
+  \qquad
+  H_{A\Theta}\neq 0.
+\]
+The source of these assignments is:
+\[
+\begin{array}{lll}
+H_{AA}<0 &:& \text{compact phase character } A,\ J^2=-1,\\
+H_{\Theta\Theta}>0 &:& \text{scalar contrast-depth stiffness},\\
+H_{uA}\neq 0 &:& \text{transport--phase Schur owner},\\
+H_{A\Theta}\neq 0 &:& \text{massive charge-depth coupling}.
+\end{array}
+\]
+Thus the electron row is not defined by assigning the above signs by hand.  It
+is the stable charged row in which compact phase, scalar depth, and transport
+closure all remain active.
+Thus the normalized electron packet has the readable form
+\[
+M_e=
+\begin{pmatrix}
+H_{uu} & H_{uA} & H_{u\Theta}\\
+H_{Au} & -\omega^2 & H_{A\Theta}\\
+H_{\Theta u} & H_{\Theta A} & +\mu^2
+\end{pmatrix}.
+\]
+
+The $u$-$A$ Schur owner is
+\[
+  R_{u|A}
+  =
+  \frac{|H_{uA}|^2}{\omega^2+\lambda}\,R_A.
+\]
+The mixed response is
+\[
+  R_{A\Theta}
+  =
+  H_{A\Theta}\Theta\,\sin(\phi_A-\tau).
+\]
+The electron closure residual is read as
+\[
+  R_{\TK}(e)
+  =
+  \norm{\bigl(\Theta,\ R_{u|A},\ R_{A\Theta}\bigr)}.
+\]
+
+\section{Example II: Photon}
+
+The photon row is the phase row with scalar-depth coupling removed:
+\[
+  \Theta_\gamma=0,
+  \qquad
+  H_{A\Theta}=0.
+\]
+The assignment comes from stable-row selection.  The photon keeps the compact
+$A$ character but fails to carry the scalar-depth block:
+\[
+\begin{array}{lll}
+H_{AA}<0 &:& \text{same compact phase invariant as any } A\text{ row},\\
+\Theta_\gamma=0 &:& \text{no noncompact scalar-depth packet},\\
+H_{A\Theta}=0 &:& \text{no charge-depth mass closure}.
+\end{array}
+\]
+It therefore has no massive $A$-$\Theta$ closure.  Its row is a pure $A$
+response with compact representation readout:
+\[
+  R_A(\gamma)\neq 0,
+  \qquad
+  R_{A\Theta}(\gamma)=0.
+\]
+In the decoupled row,
+\[
+  R_{\TK}(\gamma)=0.
+\]
+This is why the photon example should not be generated by reusing the electron
+matrix with a different color.  The photon is a different Hessian restriction:
+the $A$-$\Theta$ entry is absent.
+
+\section{Example III: Quarks}
+
+A quark row adds a compact carrier sector:
+\[
+  X_q=(u,A,\Theta,C).
+\]
+The Hessian packet is
+\[
+M_q=
+\begin{pmatrix}
+H_{uu} & H_{uA} & H_{u\Theta} & H_{uC}\\
+H_{Au} & H_{AA} & H_{A\Theta} & H_{AC}\\
+H_{\Theta u} & H_{\Theta A} & H_{\Theta\Theta} & H_{\Theta C}\\
+H_{Cu} & H_{CA} & H_{C\Theta} & H_{CC}
+\end{pmatrix}.
+\]
+The compact carrier theorem supplies the carrier stiffness:
+\[
+  H_{CC}=\frac34 C_2.
+\]
+The source of the additional row is the finite compact carrier invariant.  A
+quark is not merely an electron row with a different phase.  It is a charged
+matter row with a non-singlet compact carrier:
+\[
+\begin{array}{lll}
+(u,A,\Theta) &:& \text{charged matter response packet},\\
+C &:& \text{finite compact carrier sector},\\
+H_{CC}=\frac34 C_2 &:& \text{intrinsic compact carrier stiffness},\\
+m_u=4,\ m_d=-2 &:& \text{sixfold determinant-lock character}.
+\end{array}
+\]
+For a fundamental carrier,
+\[
+  C_2=\frac43,
+\]
+so
+\[
+  H_{CC}=1.
+\]
+
+\subsection{Quark normal form and display meaning}
+
+The quark row should be read as a Hessian restriction before it is read as a
+picture.  The charged matter part is the same type of stable
+$(u,A,\Theta)$ packet used by the electron, but the row is not an electron
+with a different color attached.  The compact carrier $C$ is an additional
+admissible response direction, so it must appear inside the matrix acted on by
+$\TK$:
+\[
+M_q^{\mathrm{nf}}
+=
+\begin{pmatrix}
+H_{uu} & \kappa_{uA} & \kappa_{u\Theta} & \kappa_{uC}\\
+\kappa_{uA} & -\omega_q^2 & \kappa_{A\Theta} & \kappa_{AC}\\
+\kappa_{u\Theta} & \kappa_{A\Theta} & +\mu_q^2 & \kappa_{\Theta C}\\
+\kappa_{uC} & \kappa_{AC} & \kappa_{\Theta C} & \frac34 C_2
+\end{pmatrix}.
+\]
+Here the signs of the $A$ and $\Theta$ diagonal entries are inherited from the
+compact phase direction and the scalar contrast-depth direction, respectively.
+The bottom-right entry is inherited from the compact carrier invariant.  The
+mixed entries $\kappa_{ij}$ are not independent forces; they are the row
+couplings obtained by restricting the DRK Hessian to the admissible quark
+directions.  A simulator may normalize the surviving $\kappa_{ij}$ for display,
+but it should not introduce a coupling that is not present in this Hessian
+restriction.
+
+After inserting the fundamental carrier value $C_2=4/3$, the displayed normal
+form becomes
+\[
+M_q^{\mathrm{nf}}
+=
+\begin{pmatrix}
+H_{uu} & \kappa_{uA} & \kappa_{u\Theta} & \kappa_{uC}\\
+\kappa_{uA} & -\omega_q^2 & \kappa_{A\Theta} & \kappa_{AC}\\
+\kappa_{u\Theta} & \kappa_{A\Theta} & +\mu_q^2 & \kappa_{\Theta C}\\
+\kappa_{uC} & \kappa_{AC} & \kappa_{\Theta C} & 1
+\end{pmatrix}.
+\]
+This is the matrix that should be closed before any CH2, CP2, or $3+1$
+readout is drawn.
+
+\paragraph{Up and down rows.}
+The up/down distinction is the determinant-lock character on the same carrier
+architecture:
+\[
+  m_u=4,\qquad m_d=-2.
+\]
+Thus the two rows share the same fundamental carrier stiffness when they are
+read only through $H_{CC}$.  They differ in the signed determinant-lock phase
+that enters the $A$ readout and the representation readout.  Consequently, a
+display that shows only unsigned magnitude or only the carrier stiffness can
+make up and down rows look identical.  That is not a new physical statement; it
+means the selected projection has thrown away the determinant-lock sign.  The
+projection that distinguishes them must retain the signed $A$ character or the
+representation phase.
+
+\paragraph{Relation to the electron row.}
+The electron and quark both contain a charged massive $(A,\Theta)$ response.
+The difference is that the electron is a compact-carrier singlet row, while the
+quark is a non-singlet compact-carrier row.  In matrix terms, the electron is
+closed on the $(u,A,\Theta)$ Hessian packet; the quark is closed on the
+$(u,A,\Theta,C)$ packet.  Therefore the carrier is not a visual overlay and not
+a postprocessing color label.  It changes the closure residual by adding the
+$R_C$ component and by allowing carrier mixed blocks to contribute to the Schur
+owners of the closed packet.
+
+\paragraph{What the simulator should display.}
+For quarks the simulator should first evaluate the full four-direction Hessian
+packet, apply $\TK$ to that packet, and only then take the requested two-plane
+cut or $3+1$ projection.  If the display is in a ``phase'' style, the carrier
+phase may be shown using the same phase-path readout as the electron or photon,
+but the path is then the phase readout of the quark Hessian packet, not an
+extra curve drawn on top of an electron packet.  If the display is in a
+``carrier'' style, it should emphasize the $C$ row and the signed
+determinant-lock character.  These are two projections of one closed quark
+packet.
+
+The quark closure residual is
+\[
+  R_{\TK}(q)
+  =
+  \norm{\bigl(\Theta,\ R_{u|A},\ R_{A\Theta},\ R_C\bigr)}.
+\]
+
+The charge is read on the determinant-lock cover.  In the sixfold
+normalization:
+\[
+  m_u=4,\qquad m_d=-2,
+\]
+and therefore
+\[
+  Q_u=\frac46=\frac23,\qquad
+  Q_d=-\frac26=-\frac13.
+\]
+
+\section{Example IV: Proton}
+
+The proton is the simultaneous closure of two up rows and one down row:
+\[
+  p=(u,u,d).
+\]
+It is not three quark pictures drawn at the same point.  It is a block
+constraint matrix:
+\[
+M_p=
+\begin{pmatrix}
+M_{u_1} & 0 & 0 & B_{1D}\\
+0 & M_{u_2} & 0 & B_{2D}\\
+0 & 0 & M_d & B_{3D}\\
+B_{D1} & B_{D2} & B_{D3} & M_D
+\end{pmatrix}.
+\]
+Here $D$ is the determinant carrier line and the off-diagonal blocks impose
+\[
+  C_1\wedge C_2\wedge C_3=D.
+\]
+The source of the block assignment is the rank-three singlet closure.  The
+three quark rows remain as internal row constraints, but the external carrier
+is the determinant line:
+\[
+\begin{array}{lll}
+M_{u_1},M_{u_2},M_d &:& \text{three stable quark row packets},\\
+D &:& \text{rank-three determinant carrier},\\
+B_{iD} &:& \text{constraints enforcing } C_1\wedge C_2\wedge C_3=D,\\
+R_Q &:& \text{integer determinant-lock charge residual}.
+\end{array}
+\]
+The determinant-lock numerator is
+\[
+  m_p=4+4-2=6.
+\]
+Thus
+\[
+  Q_p=\frac66=1.
+\]
+The proton closure residual is
+\[
+  R_{\TK}(p)
+  =
+  \norm{\bigl(R_{\TK}(u_1),R_{\TK}(u_2),R_{\TK}(d),R_D,R_Q\bigr)}.
+\]
+
+\section{Example V: Hydrogen}
+
+Hydrogen is not obtained by drawing an electron picture on top of a proton
+picture.  The atomic row is a source/electron closure packet.  The source is
+the reclosed proton determinant packet and the electron is the filling entry:
+\[
+  X_H=(X_p,\ S_p,\ e_{n,k}).
+\]
+The block matrix is
+\[
+M_H=
+\begin{pmatrix}
+H_p & B_{pS} & 0\\
+B_{Sp} & H_S & B_{Se}\\
+0 & B_{eS} & H_e
+\end{pmatrix}.
+\]
+The effective electron row is obtained by Schur reduction through the source
+channel:
+\[
+  H_{\mathrm{eff}}(e|S_p)
+  =
+  H_e-B_{eS}H_S^{-1}B_{Se}.
+\]
+The source of this assignment is the atomic filling construction.  The proton
+determinant packet supplies the compact source channel and the electron is read
+as a filling row in the resulting source/electron closure problem:
+\[
+\begin{array}{lll}
+H_p &:& \text{already reclosed proton determinant packet},\\
+S_p &:& \text{source channel supplied by } H_p,\\
+e_{n,k} &:& \text{electron filling row},\\
+H_{\mathrm{eff}}(e|S_p) &:& \text{Schur-reduced electron packet in the source}.
+\end{array}
+\]
+
+For the hydrogen $1s$ entry:
+\[
+  n=0,\qquad k=0,\qquad Z=1.
+\]
+Set
+\[
+  s=n+k+1,
+  \qquad
+  \Lambda=s(s+2).
+\]
+The compact-dual filling coupling is read as
+\[
+  \Omega_{n,k}(Z)
+  =
+  \frac{\alpha_* Z w_n}{\Lambda}.
+\]
+The atomic closure readout is
+\[
+  R_{\TK}(H)
+  =
+  \left|(s-\Omega_{n,k}(Z))K_{\mathrm{res}}\right|.
+\]
+
+\section{Example VI: Two-Center Packets}
+
+A two-center packet is a block matrix:
+\[
+M_{\mathrm{pair}}=
+\begin{pmatrix}
+M_1 & \widehat K_{12}\\
+\widehat K_{21} & M_2
+\end{pmatrix}.
+\]
+The off-diagonal term is the normalized compact-dual pair kernel.
+The source of this block is compact-dual pair closure.  Two centers are not
+combined by adding two pictures.  They are combined by adding off-diagonal
+kernel entries to the row matrix:
+\[
+\begin{array}{lll}
+M_1,M_2 &:& \text{self-closure packets at the two centers},\\
+\widehat K_{12},\widehat K_{21} &:& \text{normalized compact-dual pair couplings},\\
+M_{\mathrm{pair}} &:& \text{one coupled closure packet}.
+\end{array}
+\]
+
+In the $\CH$ reading:
+\[
+  \widehat K_{\CH}(a,b)
+  =
+  \left[
+  \frac{\sqrt{(1-|z_a|^2)(1-|z_b|^2)}}{1-\langle z_a,z_b\rangle}
+  \right]^3.
+\]
+In the $\CP$ reading:
+\[
+  \widehat K_{\CP}(a,b)
+  =
+  \left[
+  \frac{|1+\langle z_a,z_b\rangle|}
+  {\sqrt{(1+|z_a|^2)(1+|z_b|^2)}}
+  \right]^3.
+\]
+Every response sector of the two-center object is read from this one block.
+
+\section{What a Visualization Is}
+
+A visualization is a sequence of projections:
+\[
+\begin{gathered}
+  z\in\C^2
+  \longmapsto
+  M_{\mathcal R}(z)
+  \longmapsto
+  \TK(M_{\mathcal R})(z)\\
+  \longmapsto
+  (V_4,R_{\TK})(z)
+  \longmapsto
+  \text{chosen two-dimensional picture}.
+\end{gathered}
+\]
+The selected picture may display $R_\Theta$, $R_A$, $R_{A\Theta}$,
+$R_{\mathrm{rep}}$, or $R_{\TK}$.  It may also display the response gradient
+\[
+  -\nabla_g R_\sigma
+\]
+or a closure-step residual
+\[
+  R_\sigma(p+\Delta t(-\nabla_g R_\sigma))-R_\sigma(p).
+\]
+These are readouts of the same completed packet.  They are not independent
+fields assigned after the fact.
+
+\section{No-Overlay Principle}
+
+The theory distinguishes visual overlays from simultaneous closure.
+
+\begin{itemize}[leftmargin=2em]
+\item An electron row is one Hessian packet.
+\item A quark row is one Hessian packet with a compact carrier sector.
+\item A proton is one determinant block matrix.
+\item A hydrogen atom is one source/electron Schur packet.
+\item A molecule is a coupled block packet with compact-dual pair entries.
+\end{itemize}
+
+Thus the rule is:
+\[
+  \boxed{
+  \text{if the object is one closure state, build one closure matrix.}
+  }
+\]
+Only after the closure packet is built may one take a projection for display.
+
+\section{Manifest}
+
+The compact-dual response-jet picture can be summarized as follows.
+
+\begin{enumerate}[label=\textbf{M\arabic*.}, leftmargin=2.5em]
+\item The primitive geometric carrier is the compact-dual point
+$z=(z_1,z_2)\in\C^2$.
+\item The two readings $\CH$ and $\CP$ are two readings of the same signed
+kernel datum.
+\item A particle row is a restriction of the DRK Hessian to admissible response
+directions.
+\item $\TK$ acts on the full row or block matrix.
+\item The standard visible packet is
+\[
+  V_4=(R_\Theta,R_A,R_{A\Theta},R_{\mathrm{rep}}).
+\]
+\item The closure residual $R_{\TK}$ is attached to this same packet.
+\item A plot is only a cut or projection of the completed compact-dual response
+packet.
+\end{enumerate}
+
+This is the guiding equation:
+\[
+  \boxed{
+  \text{compact-dual point}
+  \to
+  \text{DRK Hessian row}
+  \to
+  \TK\text{-closure}
+  \to
+  \text{projected readout}.
+  }
+\]
+
+\end{document}

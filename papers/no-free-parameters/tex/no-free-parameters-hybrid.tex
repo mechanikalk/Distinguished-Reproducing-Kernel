@@ -4,12 +4,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
-\sloppy
-
-\title{No Free Parameters: The Fixed Point Law\\
-\large Intrinsic Closure and the Unique Selection of \(\mathbb{C}H^2\)}
+\title{The Distinguished Reproducing Kernel}
 \author{Karl J. Kreder III}
 \date{June 2026}
 
@@ -19,10 +18,11 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 
 \newcommand{\SigmaClosed}{\Sigma'}
 \newcommand{\TK}{T_K}
-\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Adm}{\operatorname{Adm}}
 \newcommand{\CHtwo}{\mathbb{C}H^2}
 \newcommand{\CHn}{\mathbb{C}H^n}
 \newcommand{\RH}{\mathbb{R}H}
@@ -33,985 +33,916 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Hbb}{\mathbb{H}}
 \newcommand{\Obb}{\mathbb{O}}
-\newcommand{\ImF}{\operatorname{Im}\mathbb{F}}
-\newcommand{\Res}{\operatorname{Res}}
 \newcommand{\ExpK}{\operatorname{Exp}_K}
-\newcommand{\LineR}{\mathcal L_R}
-\newcommand{\Ebdry}{E_{\partial}}
-\newcommand{\Vresp}{V_{\partial}}
-\newcommand{\Miso}{M}
+\newcommand{\ResK}{\operatorname{Res}_K}
+\newcommand{\ImF}{\operatorname{Im}\mathbb{F}}
+\newcommand{\dK}{\delta_K}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The Fixed Point Law is the exact non-projective closure consequence of the
-Distinguished Reproducing Kernel (DRK) \cite{KrederDRK,KrederLogicality}.  The
-DRK is the primitive closure datum in which a maintained reproducing kernel
-\(K\) generates a closure transform \(\TK\) and is reproduced exactly as the
-kernel component of the produced state:
+The Distinguished Reproducing Kernel is a bottom-up exact-closure datum.  It
+does not begin with a domain and then place a transform on that domain.  A
+maintained kernel \(K\), a candidate state \(\Sigma\), a produced state
+\(\SigmaClosed\), and the closure transform \(\TK\) acquire standing together
+only through
 \[
   \TK(\Sigma)=(K,\SigmaClosed),
-  \qquad
-  K\subsetneq\Sigma\subsetneq\SigmaClosed.
+  \qquad K\subsetneq\Sigma\subsetneq\SigmaClosed.
 \]
-The maintained kernel is preserved inside both the candidate state and the
-produced state, but neither state is exhausted by \(K\), and the strict chain
-forces a genuine produced-state transition.  Exact closure then forces an
-intrinsic first-order boundary absorber.  Strictness gives the floor
-\(\dim_{\mathbb R}\Vresp\ge1\); canonical
-single-channel admissibility gives the ceiling \(\dim_{\mathbb R}\Vresp\le1\).
-The rank-one boundary classification has vertical response
-\(\Vresp\simeq\operatorname{Im}\F\), with dimensions \(0,1,3,7\) for
-\(\F=\mathbb R,\mathbb C,\mathbb H,\mathbb O\).  The floor and ceiling therefore
-force \(\dim_{\mathbb R}\Vresp=1\), hence \(\F=\mathbb C\).  The selected field
-produces a distinguished \(J_K^2=-I\), and the native phase-return identity
-\(\ExpK(\pi_KJ_K)+I=0\) follows on that branch.  Finally, the single absorber
-exhausts the first complex boundary response:
-\(\Ebdry=\LineR\), while \(\dim_{\mathbb C}\Ebdry=n-1\).  Hence \(n-1=1\),
-so \(n=2\).  The unique exact closure branch is \(\CHtwo\).
+The displayed coefficient of the kernel is exactly one.  A candidate output
+\((cK,\SigmaClosed)\) with \(c\ne1\) is projective and does not pass the datum.
+All non-kernel content must therefore be realized in the produced state, while
+the complete scalar return must resolve through the unit coefficient of \(K\).
+
+When the non-kernel return is primitive and single-channel, it generates one
+scalar element \(J_K\).  Exact closure makes its quadratic return independent
+of admissible presentation:
+\[
+  \dK(J_K^2)=0.
+\]
+The nilpotent branch has no return, and the split branch has no nontrivial
+finite return.  The unique nondegenerate scalar-return branch is
+\(J_K^2=-I\), and its first half-return is the closure-native Euler identity
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
+This equation is not imported from a previously chosen complex domain.  It is
+the algebraic form of exact scalar closure.  It generates one complex
+horizontal response, one real phase center, and one radial closure direction.
+The resulting solvable algebra is the Iwasawa algebra of \(SU(2,1)\), so its
+canonical geometric realization is \(\CHtwo\).  The familiar \(0,1,3,7\)
+rank-one boundary classification is retained only as an appendix audit of the
+internally generated result.
 \end{abstract}
 
 \section{Introduction}
 
-The usual mathematical order is sequential: choose a domain, specify rules, and
-then prove theorems inside the chosen arena.  That order is useful for formal
-calculation, but it leaves the compatibility between domain and rule outside the
-object-level system.  The match can be checked later only as a separate
-metatheorem, and the chosen arena has already been imported.  The Fixed Point Law
-starts from the opposite direction.  It asks for reproductive co-determination:
-the maintained kernel, the admissible states, and the closure rule are generated
-together by one primitive closure datum.  The simultaneous co-determination of
-kernel and domain defines the Distinguished Reproducing Kernel (DRK)
-\cite{KrederDRK,KrederLogicality}.
+The usual mathematical order is sequential.  One chooses a domain, specifies
+the rules that act on it, and later checks whether the two choices are
+compatible.  Reproducing kernels are ordinarily presented in this order: a
+set, measure, Hilbert space, and evaluation rule are fixed first, and the
+kernel is then studied inside that completed arena \cite{Aronszajn}.
 
-In this respect the move has kinship with inferentialism, proof-theoretic
-semantics, and the internal logic of a category: rules are not treated as
-detached syntax laid over a prior domain, but as part of the structure by which
-admissible objects acquire object-level force.
-
-The closure claim is therefore not that an independently chosen geometry
-happens to carry a nice reproducing kernel.  That would import the arena first.
-The claim is that the maintained reproducing kernel \(K\), the admissible state
-\(\Sigma\), and the closure transform \(\TK\) are co-determined.  The transform
-is existentially constrained, not prescribed.  In particular, \(\TK\) is not a
-specified function and the assignment \(K\mapsto \TK\) is not a background rule.
-They are part of what a solution must realize.  A candidate closes only if it
-admits a transform generated by \(K\) that sends an admitted state to a strictly
-richer admitted state while reproducing \(K\) exactly.  There are no prior
-prescriptions on the domain or on the function beyond this closure achievement.
-A candidate that requires a separately chosen domain, boundary chart, projection,
-regularization, or channel decomposition has not closed as an object-level
-closure state.  It has moved the missing compatibility into metalogical
-bookkeeping.
-
-This is the premise that must be understood before the equation is read.  DRK
-closure is not \(T=\operatorname{Cn}(T)\), which closes a theory under a
-preassigned consequence relation.  It is not a domain with rules imposed on top.
-It is a reproductive closure test: only states that admit a kernel-generated
-closure transform are admitted, and only transforms that reproduce the same
-kernel into a further admitted state count as closure.  Whether a solution
-exists, and whether it is unique, is downstream of this premise; the premise
-itself is the replacement of external domain/rule matching by reproductive
-co-determination.
-
-Equivalently, the equation below should be read as an admission rule rather than
-as a function already living in a background universe.  In the ordinary order one
-writes
-\[
-  \text{domain first},\qquad \text{rule second},\qquad
-  \text{compatibility checked afterward}.
-\]
-In reproductive closure the order is reversed:
-\[
-  K \leadsto \TK,\qquad
-  \Sigma\ \hbox{is admitted only when}\ 
-  \TK(\Sigma)=(K,\SigmaClosed)
-  \ \hbox{with}\ K\subsetneq\Sigma\subsetneq\SigmaClosed.
-\]
-The transform is therefore not a freely chosen map.  It is the closure rule a
-candidate must be able to generate in order to count as admitted at all.  A
-solution determines both the admissible domain and the generated transform.  This
-is the fixed-point content of the datum: \(K\) generates a rule, the rule
-preserves \(K\), and the produced state is a strictly richer admitted state over
-the same kernel.
-
-The proof has four stages.  First, we state the DRK closure datum and unpack its
-immediate consequences: admitted states, exact kernel reproduction,
-reproductive closure, co-determination, and the rejection of externally supplied
-rules, then collect the clauses as one exact-closure predicate.  Second, we show
-that intrinsic exact closure requires a first-order boundary absorber generated
-by \(K\), not an externally selected projection.  Third, the absorber is tested
-against the rank-one boundary classification.  The real case has no vertical
-absorber; the quaternionic and octonionic cases have too many vertical
-directions and no canonical invariant line; only the complex case has exactly
-one.  Fourth, after the complex field is selected, the standard CR count gives
-\(\dim_{\mathbb C}\Ebdry=n-1\), and the single-channel exhaustion equation gives
-\(n=2\).
-
-\section{DRK Closure}
-
-\begin{definition}[DRK Closure Datum]
-The primitive DRK closure datum is the pair-valued closure form
+The Distinguished Reproducing Kernel (DRK) reverses the order.  It begins with
+one reproductive closure statement:
 \begin{equation}
 \tag{DRK}
 \label{eq:drk}
   \TK(\Sigma)=(K,\SigmaClosed),
-  \qquad
-  K\subsetneq\Sigma\subsetneq\SigmaClosed.
+  \qquad K\subsetneq\Sigma\subsetneq\SigmaClosed.
 \end{equation}
-Here \(\Sigma\) is the whole candidate closure state, \(K\) is the
-co-determined reproduced kernel, \(\TK\) is the closure transform over that
-kernel, and \(\SigmaClosed\) is the produced closure state.  There is no
-pointwise admission relation hidden underneath the datum.  The candidate
-state \(\Sigma\) is tested as a whole, the produced state strictly extends it,
-and neither state is exhausted by the reproduced kernel.
-\end{definition}
+The equation is not evaluated on a domain supplied in advance.  Passing the
+equation is what gives the state standing as an input, what realizes \(\TK\)
+as the transform generated by \(K\), and what produces the next state over the
+same maintained kernel.  Domain and rule are outputs of one successful datum,
+not independent inputs to it.  This is the physical closure form of the
+logicality requirement that admissibility and reproduction be determined by
+the same object-level condition \cite{KrederLogicality}.
 
-\begin{remark}[Why pair-valued closure is required]
-Ordinary reproducing-kernel notation records only production over a kernel.  The
-pair-valued DRK datum records the missing condition: the kernel that gives the
-production reproductive closure must itself be reproduced.  Thus
-\(\TK(\Sigma)=(K,\SigmaClosed)\) is not decoration on reproduction.  It is the
-minimal form in which a closure step must show that it preserves the kernel
-under which the step has object-level value.
-\end{remark}
+Two features of \eqref{eq:drk} carry the argument.  First, its kernel component
+is \(K\), not \(cK\).  The coefficient one is not a decorative normalization.
+It says that every scalar contribution of the closure calculation must resolve
+without leaving a projective multiplier on the maintained kernel.  Second,
+the produced state is strictly richer than the input.  Closure is therefore
+not exhausted by the identity return of \(K\); it realizes non-kernel content
+in \(\SigmaClosed\).
 
-\begin{definition}[Admitted State over \(K\)]
-A candidate state \(\Sigma\) is admitted over \(K\) when it survives the
-closure test generated by \(K\):
-\[
-  K\subsetneq\Sigma,\quad
-  \Sigma\in\Dom(\TK).
-\]
-Admissibility is not a separate predicate added after closure.  It is the status
-of a whole candidate state that has survived the primitive closure form.
-\end{definition}
-
-\begin{definition}[Kernel Reproduction]
-The datum reproduces the maintained kernel when the first output component of
-\(\TK\) is exactly \(K\):
-\[
-  \TK(\Sigma)=(K,\SigmaClosed).
-\]
-The output is non-projective when the first component is \(K\), not \(cK\) for
-some residual scalar \(c\ne1\).
-\end{definition}
-
-\begin{definition}[Reproductive Closure]
-The closure datum is reproductive when an admitted state over \(K\) closes to a
-strictly richer produced state that is again admitted over the same \(K\):
-\[
-  K\subsetneq\Sigma\subsetneq\SigmaClosed,\quad
-  \SigmaClosed\in\Dom(\TK).
-\]
-Thus reproduction is the requirement that closure produce another admitted
-closure state under the same reproduced kernel.
-\end{definition}
-
-\begin{proposition}[Closure Unpacking]
-The DRK Closure Datum simultaneously records generated admissibility, kernel
-reproduction, non-projective output, and reproductive closure.
-\end{proposition}
-
-\begin{proof}
-The strict chain \(K\subsetneq\Sigma\subsetneq\SigmaClosed\) records that the
-candidate state properly carries \(K\) and the produced state strictly extends
-the candidate state.  The equation \(\TK(\Sigma)=(K,\SigmaClosed)\) records
-kernel reproduction and non-projective output.  Requiring
-\(\SigmaClosed\in\Dom(\TK)\) is the reproductive part: the produced state is a
-legal next input over the same \(K\).  These are the constitutive clauses of the
-datum, not separate assumptions imposed after it.
-\end{proof}
-
-\begin{theorem}[Intrinsic Generation of the Closure Transform]
-For exact DRK closure, the transform \(\TK\) must be generated by the maintained
-kernel \(K\).  A transform supplied independently of \(K\), even if it is written
-with the subscript \(K\), has not earned admission as the closure transform of
-the produced closure state.
-\end{theorem}
-
-\begin{proof}
-By the DRK Closure Datum, \(\TK\) is the closure transform over the maintained
-kernel \(K\), not an independently chosen rule later decorated with the subscript
-\(K\).  If the rule is supplied independently, then the candidate may satisfy the
-bare displayed syntax, but it has not generated closure from the maintained
-kernel.  Therefore exact DRK closure requires \(\TK\) to be intrinsic to \(K\).
-\end{proof}
-
-\begin{remark}[Self-encoding is stronger than post-hoc invariance]
-Intrinsic generation does not mean that one first chooses a geometric arena and
-then observes that the arena has an invariant kernel.  That is a post-hoc
-kernel-on-domain construction.  Exact DRK closure requires the admissible domain
-and the closure rule to be generated together with \(K\).  Ordinary reproducing
-kernels on already chosen spaces therefore do not answer the fixed point
-problem.
-\end{remark}
-
-\section{Integral Closure and the First-Order Absorber}
-
-\begin{theorem}[Integral Well-Posedness]
-If \(K\) intrinsically generates \(\TK\), then the closure operation must be
-well-posed as a reproducing integral over the admitted state.  A candidate rule
-that cannot survive integration over its admitted state is not a closure
-transform generated by a reproducing kernel.
-\end{theorem}
-
-\begin{proof}
-A reproducing kernel has closure status only through reproduction over its
-admitted state.  If the closure operation cannot be formed as an integral
-operation over that state, then the asserted transform is not generated by the
-kernel as a reproducing object.  It is an external formal rule.  Intrinsic
-Generation of the Closure Transform excludes that possibility.
-\end{proof}
-
-\begin{theorem}[Boundary Response]
-Integral well-posedness for a noncompact exact closure produces a boundary
-response.  The response is the part of the closure calculation that must be
-absorbed into \(\SigmaClosed\) while preserving \(K\) exactly.
-\end{theorem}
-
-\begin{proof}
-Exact non-projective closure preserves the kernel component as \(K\), not as a
-renormalized \(cK\).  Any non-kernel contribution produced by the integral
-closure calculation therefore cannot remain in the kernel component.  Since
-\(\SigmaClosed\) properly contains \(K\), the non-kernel contribution must be
-absorbed as produced-state content.  In a noncompact closure calculation this
-content appears at the boundary of the admitted integral state; otherwise the
-state would be exhausted by \(K\), contradicting \(K\subsetneq\SigmaClosed\).
-\end{proof}
-
-\begin{theorem}[Primitive Absorber Line]
-The boundary response admitted by exact closure is a first-order absorber line
-\[
-  \LineR\subset \Vresp,
-\]
-not a top exterior volume line and not a multi-channel projection.
-\end{theorem}
-
-\begin{proof}
-The closure transform is generated by \(K\) and must return a single produced
-state over the same \(K\).  A top exterior volume line records an already
-aggregated measure of all response directions in \(\Vresp\); it does not select
-the primitive direction into which a first boundary response is absorbed.  A
-multi-channel projection would require an additional rule choosing, weighting, or
-identifying the channels.  Such a rule would be external to \(K\), contradicting
-Intrinsic Generation of the Closure Transform.  Therefore the primitive
-absorber is a first-order line in the vertical response space.
-\end{proof}
-
-\begin{remark}[Why the absorber is not a volume form]
-This distinction is essential.  A top exterior line such as
-\(\Lambda^{\dim V}(V^*)\) can be invariant even when the first-order response
-space \(V\) has no invariant direction.  Exact closure absorbs a generated
-first-order response, so the relevant object is \(\LineR\subset V\), not an
-aggregate volume line.  This is the point at which quaternionic and octonionic
-branches fail: their vertical response spaces are nonzero, but no single
-canonical first-order line is fixed.
-\end{remark}
-
-\begin{theorem}[No External Multiplicity]
-Exact closure cannot absorb boundary response through more than one independent
-first-order channel.  If the response decomposes as
-\[
-  \Ebdry=E_1\oplus E_2,\qquad E_1,E_2\ne0,
-\]
-then the candidate branch does not non-projectively close.
-\end{theorem}
-
-\begin{proof}
-If both summands are retained, the produced state contains two independent
-absorber channels rather than one closure-generated response.  If one summand is
-discarded, an admissible boundary response remains unabsorbed.  If the summands
-are identified by a scalar, projection, or counterterm, the closure rule has
-imported extra bookkeeping not generated by \(K\).  The three alternatives
-violate, respectively, single produced-state absorption, reproduction of
-admissibility, or intrinsic generation.  Therefore a split response does not
-non-projectively close.
-\end{proof}
-
-\section{The Exact-Closure Predicate}
-
-The preceding conditions should be read as one simultaneous predicate, not as a
-serial list of independent filters.  Each candidate must satisfy all clauses at
-once.  A failure of any clause is a failure of exact closure.
-
-\begin{definition}[Exact-Closed Configuration]
-A candidate branch \(X\) with maintained kernel \(K_X\) is exact-closed when it
-satisfies the following clauses simultaneously:
-\[
-\begin{array}{ll}
-\text{(C1)} &
-  T_{K_X}(\Sigma_X)=(K_X,\Sigma'_X),\quad
-  K_X\subsetneq\Sigma_X\subsetneq\Sigma'_X,\quad
-  \Sigma'_X\in\Dom(T_{K_X});\\[2mm]
-\text{(C2)} &
-  \text{the kernel component is exact: }K_X\text{, not }cK_X\text{ with }c\ne1;\\[1mm]
-\text{(C3)} &
-  T_{K_X}\text{ is generated intrinsically by }K_X
-  \text{, not supplied externally;}\\[1mm]
-\text{(C4)} &
-  \text{the reproducing closure operation is integrally well-posed;}\\[1mm]
-\text{(C5)} &
-  \text{there is a nonempty first-order absorber line }
-  \LineR\subset\Vresp;\\[1mm]
-\text{(C6)} &
-  \LineR\text{ is canonical and single-channel, with no external projection or counterterm;}\\[1mm]
-\text{(C7)} &
-  \text{the first boundary response is exhausted by the generated line: }
-  \Ebdry=\LineR.
-\end{array}
-\]
-\end{definition}
-
-\begin{remark}[How the predicate is used]
-The clauses above are not new selection axioms.  They collect the exact-closure
-requirements already developed from the DRK datum, intrinsic generation,
-integral well-posedness, and first-order absorption.  From this point on, each
-elimination has the same form: exact closure requires all of (C1)--(C7), and the
-candidate fails because one of those clauses fails.
-\end{remark}
-
-Table~\ref{tab:exact-closure-candidates} is the audit view of this conjunction.
-It should be read columnwise and conjunctively, not as a sequence of independent
-filters.  A candidate passes only when every relevant closure clause passes; a
-single failed clause gives a failed exact-closure verdict.  The rank-one
-noncompact rows are exhaustive by the Cartan classification once the rank-one
-boundary case is under consideration.  The compact projective and product rows
-are included as stress tests against nearby alternatives.
-
-\begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{l|c|c|c|c|c|c}
-\textbf{candidate} &
-\textbf{C5} &
-\textbf{C6} &
-\textbf{C2} &
-\textbf{C6} &
-\textbf{C7} &
-\textbf{aggregate}\\
-\hline
-\(\mathbb RH^n\) &
-fail &
-no line &
-not decisive &
-fail &
-fail &
-\textbf{FAIL}\\
-\(\mathbb CH^1\) &
-pass &
-pass &
-pass &
-pass &
-fail &
-\textbf{FAIL}\\
-\(\mathbb CH^2\) &
-pass &
-pass &
-pass &
-pass &
-pass &
-\textbf{PASS}\\
-\(\mathbb CH^{n\ge3}\) &
-pass &
-pass &
-pass &
-pass &
-fail &
-\textbf{FAIL}\\
-\(\mathbb HH^n\) &
-pass &
-fail &
-not decisive &
-fail &
-not reached &
-\textbf{FAIL}\\
-\(\mathbb OH^2\) &
-pass &
-fail &
-not decisive &
-fail &
-not reached &
-\textbf{FAIL}\\
-\(\mathbb CP^2\) &
-not decisive &
-not decisive &
-fail &
-not decisive &
-not decisive &
-\textbf{FAIL}\\
-\(\mathbb D\times\mathbb D\) &
-pass &
-fail &
-not decisive &
-fail &
-fail &
-\textbf{FAIL}
-\end{tabular}
-}
-\caption{Exact-closure candidate audit.  The aggregate verdict is conjunctive:
-\(\mathbb CH^2\) is the only row satisfying every displayed closure clause.}
-\label{tab:exact-closure-candidates}
-\end{table}
-
-\section{Field Selection}
-
-\begin{proposition}[Rank-One Boundary Classification]
-By the Cartan classification of rank-one Riemannian symmetric spaces of
-noncompact type, the exhaustive rank-one noncompact models are the real,
-complex, quaternionic, and octonionic hyperbolic families.  In their Iwasawa
-boundary models, the vertical response space is the center of the corresponding
-nilpotent boundary model:
-\[
-  \Vresp\simeq\operatorname{Im}\F,
-  \qquad
-  \dim_{\R}\Vresp\in\{0,1,3,7\}
-\]
-for \(\F=\mathbb R,\mathbb C,\mathbb H,\mathbb O\), respectively
-\cite{Knapp,Helgason}.  The boundary isotropy group \(\Miso\) acts on
-\(\Vresp\) as follows:
-\[
-\begin{array}{llll}
-\F=\mathbb R: & \Vresp=0, & & \text{no vertical response},\\
-\F=\mathbb C: & \Vresp\simeq\mathbb R, & \Miso=U(n-1), &
-  \text{the line is fixed},\\
-\F=\mathbb H: & \Vresp\simeq\operatorname{Im}\mathbb H\simeq\mathbb R^3, &
-  Sp(1)\text{ acts as }SO(3), &
-  \text{no invariant line},\\
-\F=\mathbb O: & \Vresp\simeq\operatorname{Im}\mathbb O\simeq\mathbb R^7, &
-  \mathrm{Spin}(7)\text{ acts irreducibly}, &
-  \text{no invariant line}.
-\end{array}
-\]
-\end{proposition}
-
-\begin{proof}
-Cartan's classification gives the displayed exhaustive list of rank-one
-noncompact symmetric spaces.  The boundary of a rank-one symmetric space over
-\(\F\) is the one-point compactification of the corresponding
-\(\F\)-Heisenberg nilpotent model.  Its vertical response is the center,
-identified with \(\operatorname{Im}\F\).  Thus the real dimensions are
-\(0,1,3,7\).  In the complex case the center is one real dimension and is fixed
-by the isotropy action.  In the quaternionic case the factor \(Sp(1)\) acts on
-\(\operatorname{Im}\mathbb H\) by quaternionic conjugation, giving the standard
-irreducible \(SO(3)\)-action on \(\mathbb R^3\).  In the octonionic case
-\(\mathrm{Spin}(7)\) acts irreducibly on
-\(\operatorname{Im}\mathbb O\simeq\mathbb R^7\).  These irreducible nontrivial
-actions have no invariant line.
-\end{proof}
-
-\begin{lemma}[Exact-Closure Floor]
-Exact non-projective closure forces
-\[
-  \dim_{\R}\Vresp\ge1.
-\]
-\end{lemma}
-
-\begin{proof}
-By clause (C5) of exact-closedness, absorption occurs through a nonempty
-first-order line \(\LineR\subset\Vresp\).  Since \(\LineR\) is a line, \(\Vresp\)
-is nonzero.  Hence \(\dim_{\R}\Vresp\ge1\).  The real hyperbolic case in the
-rank-one boundary classification has \(\Vresp=0\), so it cannot realize exact
-closure.
-\end{proof}
-
-\begin{lemma}[Exact-Closure Ceiling]
-Exact non-projective closure forces
-\[
-  \dim_{\R}\Vresp\le1
-\]
-inside the rank-one boundary classification.
-\end{lemma}
-
-\begin{proof}
-By clause (C6) of exact-closedness, the absorber line
-\(\LineR\subset\Vresp\) must be canonical and single-channel.  It must be
-generated by \(K\), not selected by an external frame, projection, or coordinate
-choice.  In the classification, the complex case has exactly one vertical line
-and that line is fixed.  The quaternionic and octonionic cases have
-\(\dim_{\R}\Vresp=3\) and \(7\), with isotropy acting irreducibly and
-nontrivially; neither contains a canonical invariant first-order line.  Choosing
-one would import extra data.  Therefore the only admissible possibilities
-satisfy \(\dim_{\R}\Vresp\le1\).
-\end{proof}
-
-\begin{theorem}[Field Selection]
-The exact closure field is complex:
-\[
-  \F=\mathbb C.
-\]
-\end{theorem}
-
-\begin{proof}
-For an exact-closed candidate, the floor and ceiling lemmas give the pincer
-\[
-  1\le \dim_{\R}\Vresp\le1,
-  \qquad\text{hence}\qquad
-  \dim_{\R}\Vresp=1.
-\]
-In the rank-one boundary classification, the unique field with
-\(\dim_{\R}\operatorname{Im}\F=1\) is \(\F=\mathbb C\).
-\end{proof}
-
-\begin{remark}[No complex structure is used to select the field]
-The field-selection proof does not assume a complex phase operator.  It uses
-only the strictness floor, the canonical single-channel ceiling, and the
-boundary classification.  The complex structure appears after the field has
-been selected, not before it.
-\end{remark}
-
-\begin{corollary}[Closure Complex Structure]
-The selected closure branch carries a distinguished complex structure \(J_K\)
-with
-\[
-  J_K^2=-I.
-\]
-\end{corollary}
-
-\begin{proof}
-By Field Selection, the selected branch is the complex rank-one boundary case.
-Its single fixed vertical response line is the Reeb direction, and the associated
-contact relation determines the horizontal complex structure \(J_K\).  Therefore
-\(J_K^2=-I\).
-\end{proof}
-
-\section{Native Euler Identity}
-
-\begin{theorem}[Native Euler Identity]
-On the selected branch the phase channel
-\[
-  \Phi_K(\theta)=\ExpK(\theta J_K)
-\]
-has a half-return \(\pi_K\), and
+The conjunction of these features produces the scalar closure problem.  The
+kernel channel must return exactly to its unit, while the strict residual must
+be carried by the produced state.  If that residual is primitive and
+single-channel, its return is generated by one element \(J_K\).  Exactness
+requires the quadratic return \(J_K^2\) to be stable under every admissible
+presentation of the same closure event.  Reproductive nondegeneracy then
+selects the elliptic relation \(J_K^2=-I\), and hence the native Euler identity
 \[
   \ExpK(\pi_KJ_K)+I=0.
 \]
-\end{theorem}
+
+The equation already contains the geometry.  The generated scalar algebra is
+complex, the residual is one complex horizontal line, its phase return is one
+real central line, and strict closure supplies the radial direction.  These
+are exactly the solvable data
+\[
+  \R a_K\ltimes(\C\oplus\R)
+\]
+of the complex hyperbolic plane.  The role of the later identification with
+\(\CHtwo\) is therefore not to import a successful model.  It is to name the
+geometry generated by the algebraic closure datum.
+
+The main text develops only this intrinsic argument.  The appendices retain
+the counterexamples and external audits that are useful in preventing weak
+reproduction, zero kernels, preselected ball models, finite relabelings,
+projective rescalings, product boundaries, or invariant volume lines from
+being mistaken for DRK closure.  The rank-one \(0,1,3,7\) classification is
+also moved there: it confirms the answer but does not select it.
+
+\section{The Primitive Closure Datum}
+
+\begin{definition}[DRK closure event]
+A DRK closure event is a simultaneous realization of a maintained kernel
+\(K\), a whole candidate state \(\Sigma\), a closure transform \(\TK\), and a
+produced state \(\SigmaClosed\) satisfying
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad K\subsetneq\Sigma\subsetneq\SigmaClosed.
+\]
+The notation is an admission judgment.  It does not presuppose an independently
+specified domain of \(\TK\).
+\end{definition}
+
+\begin{definition}[Generated admissibility]
+After a branch with common \(K\) and \(\TK\) has been realized, its admitted
+states are recovered from its successful closure events:
+\[
+  \Adm_K(\TK)
+  :=
+  \left\{
+    \Sigma:
+    \text{there exists }\SigmaClosed\text{ for which }
+    \TK(\Sigma)=(K,\SigmaClosed),
+    \ K\subsetneq\Sigma\subsetneq\SigmaClosed
+  \right\}.
+\]
+Thus \(\Adm_K(\TK)\) records the domain generated by closure.  It is not an
+arena chosen before the datum is tested.
+\end{definition}
+
+\begin{definition}[Reproductive closure]
+A realized event is reproductive when its output passes again under the same
+maintained kernel and the same generated transform:
+\[
+  \SigmaClosed\in\Adm_K(\TK).
+\]
+Equivalently, there is a further state \(\Sigma''\) such that
+\[
+  \TK(\SigmaClosed)=(K,\Sigma''),
+  \qquad K\subsetneq\SigmaClosed\subsetneq\Sigma''.
+\]
+\end{definition}
+
+\begin{proposition}[State failure and reproductive failure are distinct]
+A formal candidate may fail to generate any DRK closure event.  Separately, a
+candidate may generate one closure event while its produced state fails to
+generate a further event over the same \(K\).  The first is failure of
+admission; the second is failure of reproductive closure.
+\end{proposition}
 
 \begin{proof}
-Closure Complex Structure gives a distinguished generator \(J_K\) satisfying
-\(J_K^2=-I\).  The compact phase return generated by \(J_K\) has a first
-half-return \(\pi_K\), by definition of the closure-native phase period.  At that
-half-return the phase channel acts as \(-I\), which is exactly
-\(\ExpK(\pi_KJ_K)+I=0\).
+Admission of \(\Sigma\) requires the existence of a produced state satisfying
+the whole DRK datum.  Reproduction additionally requires the produced state
+\(\SigmaClosed\) to occur as the input of another successful event.  These are
+different existential requirements and may therefore fail independently.
 \end{proof}
 
-\begin{remark}[Euler follows after field selection]
-The native Euler identity is not used to select the field.  The field is selected
-by the floor and ceiling on the first-order absorber line.  Euler is the
-phase-return identity carried by the selected complex branch.
-\end{remark}
-
-\section{Dimension Selection}
-
-At this stage the complex field has already been selected.  The CR-horizontal
-dimension count is therefore not being used to smuggle in complex geometry; it
-is used only after the closure argument has forced the complex branch.
-
-\begin{proposition}[Complex Boundary Response Degree]
-On the selected complex branch \(\CHn\), the first CR-horizontal boundary
-response space has complex dimension
+\begin{proposition}[Strict produced-state transition]
+A DRK closure event is neither kernel exhaustion nor identity bookkeeping.
+Its produced state contains the input properly:
 \[
-  \dim_{\C}\Ebdry=n-1.
+  \Sigma\subsetneq\SigmaClosed.
 \]
 \end{proposition}
 
 \begin{proof}
-After Field Selection, the branch is complex and carries a distinguished Reeb
-direction.  The boundary of \(\CHn\) is a real hypersurface with one complex
-normal/Reeb direction removed from the \(n\)-dimensional complex tangent model.
-The remaining CR-horizontal response space therefore has complex dimension
-\(n-1\).
+This is the second strict inclusion in the primitive datum.  If
+\(\SigmaClosed=\Sigma\), the event would record no produced-state transition.
+If \(\SigmaClosed=K\), it would also contradict
+\(K\subsetneq\Sigma\subsetneq\SigmaClosed\).
 \end{proof}
 
-\begin{theorem}[Boundary Response Exhaustion]
-The single closure-generated absorber line exhausts the admissible first boundary
-response:
+\subsection{Exact \texorpdfstring{\(K\)}{K} versus projective
+\texorpdfstring{\(cK\)}{cK}}
+
+The coefficient carried by the first component of the datum is its scalar
+closure statement.  To expose that content, compare the successful datum with
+the more general candidate form
+\begin{equation}
+\label{eq:projective-candidate}
+  \TK(\Sigma)=(cK,\SigmaClosed),
+  \qquad c\ne0.
+\end{equation}
+
+\begin{definition}[Exact and projective kernel return]
+The candidate \eqref{eq:projective-candidate} is exact and non-projective when
+\(c=1\).  It is projective when \(c\ne1\).  The case \(c=0\) does not reproduce
+the maintained kernel at all.
+\end{definition}
+
+\begin{proposition}[Unit kernel coefficient]
+Every DRK closure event has exact scalar coefficient one in its maintained
+kernel channel.  Any closure content that does not resolve into that unit must
+occur in the produced-state component \(\SigmaClosed\), not as a surviving
+multiplier of \(K\).
+\end{proposition}
+
+\begin{proof}
+The first component of \eqref{eq:drk} is \(K=1\cdot K\).  Replacing it by
+\(cK\) with \(c\ne1\) changes the maintained representative and therefore
+fails the displayed datum.  The second component is precisely where the datum
+records produced content beyond \(K\).
+\end{proof}
+
+\begin{remark}[Coefficient one is not post-hoc normalization]
+One may always take a projective answer \(cK\) and divide it by \(c\) after the
+calculation.  That operation does not establish exact closure.  It imports a
+normalization rule between the raw output and the asserted datum.  DRK closure
+requires the generated calculation itself to return coefficient one.
+\end{remark}
+
+\section{The Single Scalar Residual}
+
+The kernel coefficient is fixed, but strict closure requires produced content
+beyond the maintained kernel.  The primitive residual is the first non-kernel
+content through which the output differs from its input.  Exact DRK closure
+requires this residual to close without introducing an independent family of
+weights, projections, counterterms, or channel identifications.
+
+\begin{definition}[Primitive single-channel residual]
+A DRK branch has a primitive single-channel residual when its first non-kernel
+return is generated by one element \(J_K\) together with the already fixed unit
+\(I\), and when its first presentation-independent scalar return is quadratic.
+The closure-native scalar algebra is the minimal unital real algebra generated
+by these elements:
 \[
-  \Ebdry=\LineR.
+  \mathcal S_K=\R[I,J_K].
+\]
+No complex field, matrix size, domain, or angular frame is assumed in this
+definition.
+\end{definition}
+
+\begin{definition}[Admissible presentation change]
+An admissible presentation change \(\dK\) changes a cutoff, chart, frame, or
+regularization representative used to express the same realized closure event,
+without changing \(K\), \(\Sigma\), \(\SigmaClosed\), or the fact that the
+residual is generated by the single channel \(J_K\).
+\end{definition}
+
+\begin{proposition}[Quadratic return is closure-invariant]
+On a single-channel exact branch,
+\[
+  \dK(J_K^2)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+The first repeated scalar return is the quadratic return \(J_K^2\).  If its
+value changed under two admissible presentations of the same event, the scalar
+channel would produce two different closure values from the same maintained
+kernel and produced state.  The difference would require an additional
+representative-dependent scalar rule.  That contradicts exact single-channel
+closure.  Hence the quadratic return is invariant under admissible
+presentation changes.
+\end{proof}
+
+\begin{remark}[What the variation equation does and does not say]
+The equation \(\dK(J_K^2)=0\) does not assume a complex structure.  It says
+only that the first closed scalar return is presentation-independent.  The
+value of that invariant return is selected by the requirement of a nontrivial
+reproductive cycle.
+\end{remark}
+
+\begin{definition}[Closure exponential]
+For the single generated scalar \(J_K\), define its closure exponential by the
+formal return series
+\[
+  \ExpK(\theta J_K)
+  :=
+  \sum_{m=0}^{\infty}\frac{\theta^mJ_K^m}{m!},
+\]
+whenever the generated quadratic relation reduces this series to a stable
+two-channel expression in \(I\) and \(J_K\).  A nontrivial exact return is a
+parameter \(\tau_K>0\) for which
+\[
+  \ExpK(\tau_KJ_K)=I,
+\]
+while \(\ExpK(\theta J_K)\ne I\) for some \(0<\theta<\tau_K\).
+\end{definition}
+
+By the primitive single-channel requirement, its first closed relation is
+quadratic:
+\[
+  J_K^2=\lambda_K I.
+\]
+The invariant magnitude is recorded by the closure-native parameter scale; the
+three algebraic types are therefore nilpotent \((\lambda_K=0)\), split
+\((\lambda_K>0)\), and elliptic \((\lambda_K<0)\).
+
+\begin{lemma}[Nilpotent return fails]
+If \(J_K^2=0\) and \(J_K\ne0\), then the scalar channel has no nontrivial exact
+return.
+\end{lemma}
+
+\begin{proof}
+The exponential reduces to
+\[
+  \ExpK(\theta J_K)=I+\theta J_K.
+\]
+For \(\theta\ne0\), this equals \(I\) only if \(J_K=0\), which removes the
+strict residual.  Thus the nilpotent branch cannot support a nontrivial
+reproductive return.
+\end{proof}
+
+\begin{lemma}[Split return fails]
+If \(J_K^2=+I\), then the scalar channel has no nontrivial finite return.
+\end{lemma}
+
+\begin{proof}
+The exponential is
+\[
+  \ExpK(\theta J_K)
+  =
+  \cosh(\theta)I+\sinh(\theta)J_K.
+\]
+For real \(\theta\ne0\), \(\sinh(\theta)\ne0\), so this cannot equal \(I\).
+The split branch evolves away from the unit rather than closing back to it.
+\end{proof}
+
+\begin{theorem}[Elliptic scalar closure]
+A primitive single-channel residual with a nontrivial exact return satisfies,
+after closure-native normalization,
+\[
+  J_K^2=-I.
 \]
 \end{theorem}
 
 \begin{proof}
-If \(\Ebdry\) contains a response direction transverse to \(\LineR\), then one of
-three things happens.  The transverse response remains unabsorbed, contradicting
-reproduction of admissibility.  It is absorbed by a second channel, contradicting
-Primitive Absorber Line and No External Multiplicity.  Or it is identified with
-\(\LineR\) by an external projection/counterterm, contradicting Intrinsic
-Generation of the Closure Transform.  Therefore no transverse admissible response
-remains, so \(\Ebdry=\LineR\).
+The quadratic return is stable by \(\dK(J_K^2)=0\).  The nilpotent type cannot
+return without eliminating the residual, and the split type has no nontrivial
+finite return.  The remaining quadratic type is elliptic.  Its invariant
+magnitude is absorbed into the native return parameter, leaving the normalized
+relation \(J_K^2=-I\).
 \end{proof}
 
-\begin{theorem}[Dimension Two]
-The selected complex dimension is \(n=2\).
-\end{theorem}
-
-\begin{proof}
-By Boundary Response Exhaustion, \(\dim_{\C}\Ebdry=\dim_{\C}\LineR=1\).  By
-Complex Boundary Response Degree, \(\dim_{\C}\Ebdry=n-1\).  Hence \(n-1=1\), so
-\(n=2\).
-\end{proof}
-
-\begin{theorem}[Fixed Point Law]
-Exact non-projective DRK closure uniquely selects
+\begin{corollary}[Generated complex scalar]
+The scalar algebra generated by exact closure is
 \[
-  \CHtwo.
+  \mathcal S_K
+  \simeq
+  \R[J_K]/(J_K^2+I)
+  \simeq
+  \C.
 \]
+\end{corollary}
+
+\begin{proof}
+The quotient of the real polynomial algebra by \(J_K^2+I\) is the complex
+field, with \(J_K\) corresponding to multiplication by \(i\).  The complex
+scalar is therefore produced by the return relation rather than assumed before
+closure.
+\end{proof}
+
+\section{The Closure-Native Euler Identity}
+
+\begin{theorem}[Euler closure]
+Let \(\pi_K\) denote the first positive half-return of the elliptic scalar
+channel.  Then
+\[
+  \ExpK(\pi_KJ_K)=-I,
+\]
+and therefore
+\begin{equation}
+\tag{Euler--DRK}
+\label{eq:euler-drk}
+  \ExpK(\pi_KJ_K)+I=0.
+\end{equation}
 \end{theorem}
 
 \begin{proof}
-The DRK closure datum and Closure Unpacking fix admissibility, reproduction, and
-rule generation as co-determined closure clauses.  Intrinsic Generation of
-the Closure Transform excludes externally supplied rules.  Integral
-Well-Posedness and Boundary Response produce a first-order absorber.  Strictness
-forces the absorber space to be nonempty, while canonical single-channel
-admissibility forbids a multi-dimensional vertical ambiguity.  The rank-one
-boundary classification therefore selects \(\F=\mathbb C\).  The selected
-complex branch carries \(J_K^2=-I\), so the native Euler identity follows as its
-phase-return identity.  Boundary Response Exhaustion and the CR count force
-\(n=2\).
-Therefore the exact closure branch is \(\CHtwo\).
+From \(J_K^2=-I\), the return series separates into even and odd powers:
+\[
+  \ExpK(\theta J_K)
+  =
+  \cos_K(\theta)I+\sin_K(\theta)J_K.
+\]
+The first full reproductive return is the first positive value for which the
+odd part vanishes and the even part equals (1).  At its first half-return the
+odd part again vanishes while the even part equals \(-1\).  By definition of
+the closure-native half-period this parameter is \(\pi_K\), yielding
+\eqref{eq:euler-drk}.
 \end{proof}
+
+\begin{remark}[Euler is the closure equation]
+Equation \eqref{eq:euler-drk} is not invoked as a familiar theorem about a
+previously chosen complex number.  The order is the reverse.  Exact
+coefficient-one reproduction, strict residual production, single-channel
+closure, and representative independence force the elliptic scalar return;
+the resulting return equation is Euler.
+\end{remark}
+
+\begin{proposition}[Full return preserves the unit]
+Two successive half-returns reproduce the unit coefficient of the maintained
+kernel:
+\[
+  \bigl(\ExpK(\pi_KJ_K)\bigr)^2=(-I)^2=I.
+\]
+The half-return is nontrivial, while the full return is exact and
+non-projective.
+\end{proposition}
+
+\section{Euler as the Algebraic Form of
+\texorpdfstring{\(\CHtwo\)}{CH2}}
+
+Euler closure supplies more than the name of a scalar field.  The primitive
+residual is one line over the generated complex algebra, its return phase is
+one real central line, and reproductive strictness supplies one radial closure
+direction.  These data generate the complex hyperbolic plane directly.
+
+\begin{definition}[Horizontal residual and phase center]
+Let
+\[
+  \mathfrak v_K:=\C u_K,
+  \qquad
+  \mathfrak z_K:=\R Z_K.
+\]
+Here \(\mathfrak v_K\) is the single residual channel after the scalar algebra
+has been generated as \(\C\), and \(\mathfrak z_K\) records its one real return
+phase.  Define
+\[
+  \mathfrak n_K:=\mathfrak v_K\oplus\mathfrak z_K.
+\]
+\end{definition}
+
+\begin{proposition}[Generated Heisenberg bracket]
+The coefficient-one scalar closure induces the bracket
+\[
+  [(z,t),(w,s)]_K
+  =
+  \bigl(0,2\operatorname{Im}(z\overline w)\bigr)
+\]
+on \(\mathfrak n_K\simeq\C\oplus\R\).  Thus \(\mathfrak n_K\) is the
+three-dimensional Heisenberg algebra.
+\end{proposition}
+
+\begin{proof}
+The bracket must be real-bilinear, alternating, central, and compatible with
+the generated complex scalar action.  On one complex line, the imaginary part
+of the Hermitian product is, up to scale, the unique nonzero alternating real
+form with these properties.  The unit coefficient of the maintained kernel
+fixes the scalar normalization.  The displayed bracket is central, so the
+Jacobi identity follows immediately.
+\end{proof}
+
+\begin{remark}[One phase center, not an imported boundary]
+The space \(\C\oplus\R\) has not been selected from a list of symmetric-space
+boundaries.  Its complex line is the single generated residual, and its real
+line is the scalar return phase of that residual.  The standard Heisenberg
+boundary is recognized only after these components have been produced.
+\end{remark}
+
+\begin{definition}[Radial closure generator]
+Let \(a_K\) denote the direction of strict reproductive evolution.  Its action
+on the residual and phase channels is determined by preservation of the
+Heisenberg bracket:
+\[
+  [a_K,(z,0)]_K=\frac12(z,0),
+  \qquad
+  [a_K,(0,t)]_K=(0,t).
+\]
+Define the solvable closure algebra
+\[
+  \mathfrak s_K
+  :=
+  \R a_K\ltimes\mathfrak n_K.
+\]
+\end{definition}
+
+\begin{proposition}[The radial weights are intrinsic]
+Once the phase-center weight is used to normalize closure time, the horizontal
+weight is forced to be one half.
+\end{proposition}
+
+\begin{proof}
+If the horizontal channel has weight \(\alpha\), then bilinearity of the bracket
+forces its central output to have weight \(2\alpha\).  Normalizing the central
+return weight to one gives \(2\alpha=1\), hence \(\alpha=1/2\).  No second
+dilation parameter remains.
+\end{proof}
+
+\begin{theorem}[Generated \texorpdfstring{\(\CHtwo\)}{CH2} algebra]
+The solvable algebra
+\[
+  \mathfrak s_K
+  =
+  \R a_K\ltimes(\C\oplus\R)
+\]
+with the preceding brackets is the Iwasawa solvable algebra of \(SU(2,1)\).
+Its canonical rank-one Hermitian realization is the complex hyperbolic plane
+\(\CHtwo\).
+\end{theorem}
+
+\begin{proof}
+The nilpotent part is the one-complex-dimensional Heisenberg algebra
+\(\C\oplus\R\).  The radial generator acts with weight \(1/2\) on the
+horizontal complex line and (1) on the center.  These are the standard
+brackets of the solvable factor \(AN\) in the Iwasawa decomposition of
+\(SU(2,1)\) \cite{Helgason,Goldman}.  The associated simply connected solvable
+group acts simply transitively on
+\[
+  SU(2,1)/S(U(2)\times U(1)),
+\]
+which is \(\CHtwo\).  Thus the named geometry is the realization of the
+closure-generated algebra.
+\end{proof}
+
+\begin{corollary}[Complex dimension two]
+The generated geometry has complex dimension two.
+\end{corollary}
+
+\begin{proof}
+The radial direction and phase center form one complex line under the generated
+complex structure:
+\[
+  J_Ka_K=Z_K,
+  \qquad
+  J_KZ_K=-a_K.
+\]
+The horizontal residual \(\mathfrak v_K\simeq\C\) is a second complex line.
+Hence
+\[
+  \dim_{\C}\mathfrak s_K=1+1=2.
+\]
+\end{proof}
+
+\begin{theorem}[Distinguished Reproducing Kernel law]
+A nondegenerate, exact, non-projective DRK branch with a primitive single scalar
+residual generates the Euler closure algebra and has canonical geometric
+realization \(\CHtwo\).
+\end{theorem}
+
+\begin{proof}
+The DRK datum fixes the maintained-kernel coefficient to one and places all
+strict residual content in the produced state.  A primitive single-channel
+residual generates \(J_K\), while exact presentation independence gives
+\(\dK(J_K^2)=0\).  Nilpotent and split quadratic branches have no nontrivial
+exact return, so \(J_K^2=-I\) and the native Euler equation follows.  The
+generated scalar algebra is \(\C\); its single residual line, phase center, and
+radial closure direction form the Iwasawa solvable algebra of \(SU(2,1)\).
+Therefore the generated branch is \(\CHtwo\).
+\end{proof}
+
+\section{Analytic Realization}
+
+The preceding argument is algebraic and does not require a ball, boundary
+chart, measure, or matrix representation to be selected first.  Analytic
+models remain important, but they occur as realizations of the generated
+branch.
+
+\begin{definition}[Regularized closure representatives]
+Let \(T_{K,\varepsilon}\) be an analytic representative of a candidate closure
+calculation.  Its normalized residual is
+\[
+  \ResK(\Sigma)
+  =
+  \lim_{\varepsilon\to0^+}
+  N_\varepsilon^{-1}T_{K,\varepsilon}(\Sigma),
+\]
+when the limit exists and is unchanged by admissible cutoff, chart, angular,
+and regularization changes.
+\end{definition}
+
+\begin{proposition}[The analytic domain is generated]
+A state belongs to the analytic realization of the DRK branch exactly when its
+regularized representatives produce the stable pair
+\[
+  \ResK(\Sigma)=(K,\SigmaClosed)
+\]
+with \(K\subsetneq\Sigma\subsetneq\SigmaClosed\), and the produced state is
+available for a further event on a reproductive branch.
+\end{proposition}
+
+\begin{proof}
+Before the stable residue exists, \(T_{K,\varepsilon}\) is only a candidate
+presentation.  The successful representative-independent limit is what
+realizes \(\TK\) and admits its input.  Reproduction is the further requirement
+that the output pass the same test.
+\end{proof}
+
+\begin{remark}[The ball is downstream]
+After \(\CHtwo\) has been generated, it may be represented by the unit ball in
+\(\C^2\), the Siegel domain, or its solvable \(AN\) model.  These are equivalent
+presentations of the result.  Beginning with a ball and its Bergman kernel does
+not derive DRK closure; it begins with one of the domains that the closure law
+is meant to generate.
+\end{remark}
 
 \section{Conclusion}
 
-The Fixed Point Law is not a claim that one first chooses a geometry and then
-discovers that the geometry has attractive reproducing properties.  It is the
-claim that admissible state, maintained kernel, and closure rule must be
-generated together.  The transform \(\TK\) is therefore not a prescribed
-background function; it is the closure rule a candidate must realize in order to
-count as admitted at all.
+The Distinguished Reproducing Kernel begins with no separately admitted
+domain and no independently prescribed closure rule.  Its primitive statement
+is
+\[
+  \TK(\Sigma)=(K,\SigmaClosed),
+  \qquad K\subsetneq\Sigma\subsetneq\SigmaClosed.
+\]
+The first component fixes the complete kernel coefficient to one.  Strictness
+requires a non-kernel produced state.  When that residual is primitive and
+single-channel, exact closure preserves its quadratic return.  Only the
+elliptic relation \(J_K^2=-I\) gives a nontrivial reproductive scalar cycle,
+and its half-return is Euler:
+\[
+  \ExpK(\pi_KJ_K)+I=0.
+\]
 
-Once this premise is made explicit, the selection argument has a simple form.
-Exact non-projective closure requires a produced state strictly richer than the
-kernel-bearing input state, while still reproducing the same kernel exactly.
-Integral well-posedness then produces a first-order boundary response.  Strict
-closure makes the response nonempty; intrinsic generation forbids an externally
-chosen multi-channel projection.  In the rank-one boundary classification,
-those two constraints leave exactly the complex case.  The selected complex
-branch carries the native phase-return identity, and boundary-response
-exhaustion then forces \(n=2\).
-
-Thus \(\CHtwo\) is not introduced as an arena in which the law is later
-interpreted.  It is the branch left by exact non-projective reproductive closure.
-Mathematics internal to that closed branch has object-level closure status;
-mathematics that requires an independently imported arena or rule remains
-metalogical bookkeeping relative to the Fixed Point Law.
+The equation is the algebraic form of the geometry.  It generates one complex
+residual line, one real phase center, and one radial direction.  Their bracket
+and dilation relations are the Iwasawa solvable algebra of \(SU(2,1)\), whose
+canonical realization is \(\CHtwo\).  Ball coordinates, determinant-one
+matrices, rank-one classifications, and reproducing integrals are useful
+presentations and audits after this derivation.  None is the source of the
+closure law.
 
 \appendix
 
-\section*{Appendices}
+\section{Unified Exact-Closure Test}
 
-The appendices collect the exact-closure tests and common counterexamples.  They
-are not additional selection premises; they record how the same closure
-requirements used in the main proof reject weak reproduction, finite relabelings,
-projective branches, product boundaries, and externally supplied projections.
+The clauses below collect the main argument as an audit.  They do not supply a
+domain before closure; they state what must be present in one successful DRK
+realization.
 
-\section{The Exact-Closure Test}
-
-The alternatives below are tested against the same requirements used in the main
-proof.  A branch is not rejected because it looks unfamiliar; it is rejected only
-when one of the closure requirements fails.
-
-\begin{proposition}[Unified exact-closure test]
-A candidate branch \(X\) with maintained kernel \(K_X\) passes the exact
-non-projective closure test only if it realizes
-\[
-  T_{K_X}(\Sigma_X)=(K_X,\Sigma'_X),\qquad
-  K_X\subsetneq \Sigma_X\subsetneq\Sigma'_X,
-\]
-and its first boundary response satisfies
-\[
-  E_{\partial}(X)=\mathcal L_R,\qquad
-  \mathcal L_R\subset V_{\partial}(X),\qquad
-  \dim_{\mathbb C}\mathcal L_R=1
-\]
-after the complex field has been selected.  Moreover, if the closure calculation
-produces
-\[
-  T_{K_X}(\Sigma_X)=(cK_X,\Sigma'_X),
-\]
-then exact non-projectivity forces \(c=1\), and \(c\) must not be introduced as
-an external counterterm between boundary strata.
+\begin{proposition}[Exact-closure audit]
+A candidate passes the exact DRK test only if all of the following hold:
+\begin{enumerate}
+  \item it realizes
+  \[
+    \TK(\Sigma)=(K,\SigmaClosed),
+    \qquad K\subsetneq\Sigma\subsetneq\SigmaClosed;
+  \]
+  \item the kernel component is \(K\), not \(cK\) with \(c\ne1\);
+  \item the admitted states and \(\TK\) are generated by successful closure,
+        not supplied independently;
+  \item the first residual is primitive and single-channel;
+  \item its quadratic return is presentation-independent:
+        \(\dK(J_K^2)=0\);
+  \item the scalar channel has a nontrivial exact return;
+  \item the resulting Euler algebra exhausts the first closure response.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-The pair-valued equation with \(K_X\subsetneq\Sigma_X\subsetneq\Sigma'_X\) is the
-DRK closure form: closure must produce a strictly richer closed state rather than
-return the input state unchanged.  The equality \(E_{\partial}(X)=\mathcal L_R\) is boundary-response
-exhaustion: once exact closure selects one generated response line, any
-transverse admissible response would either remain unabsorbed, create a second
-channel, or require an identifying counterterm.  Finally, \(c\ne1\) is precisely
-projective closure of the kernel component.  Therefore an exact non-projective
-branch must satisfy all displayed conditions.
+The first three clauses are the primitive datum and exact coefficient-one
+condition.  The fourth through sixth are the scalar closure requirements that
+produce \(J_K^2=-I\) and Euler.  The last clause excludes the addition of
+independent response channels after the purported single-channel closure has
+already been realized.
 \end{proof}
 
-\begin{corollary}[Two failure modes]
-Let \(X\) be a candidate branch.  It fails the unified test if either
-\[
-  E_{\partial}(X)=E_1\oplus E_2,\qquad E_1\ne0,\quad E_2\ne0,
-\]
-with independent first-response channels on \(E_1\) and \(E_2\), or if the
-radial response is absorbed only projectively:
-\[
-  T_{K_X}(\Sigma_X)=(cK_X,\Sigma'_X),\qquad c\ne1.
-\]
-\end{corollary}
+\section{Zero, Ball, Finite, and Linear Proposals}
+
+\begin{proposition}[The zero kernel does not pass]
+The proposal (K=0) does not realize a nondegenerate DRK branch.
+\end{proposition}
 
 \begin{proof}
-In the first case, exact closure would need two response lines or a rule that
-identifies them.  Two lines contradict \(E_{\partial}(X)=\mathcal L_R\), while
-an identifying rule is external counterterm bookkeeping.  In the second case,
-the kernel component is preserved only up to scale.  That is projective closure,
-not exact non-projective closure.
+The datum requires a maintained kernel properly carried by both states and
+reproduced with coefficient one.  The zero object carries no nonzero kernel
+state, has no normalized scalar return, and cannot generate a nontrivial Euler
+channel.  Calling \(0=1\cdot0\) exact reproduction erases the distinction
+between maintained kernel and absent kernel and therefore fails nondegeneracy.
 \end{proof}
 
-\[
-\begin{array}{c|c|c}
-\text{failure} & \text{mathematical form} & \text{closure violation}\\
-\hline
-\text{projective scalar} & T_K(\Sigma)=(cK,\Sigma'),\ c\ne1
-  & \text{kernel not maintained exactly}\\
-\text{identity bookkeeping} & \Sigma=\Sigma'
-  & \text{no produced state transition}\\
-\text{split response} & E_{\partial}=E_1\oplus E_2
-  & \text{more than one response line}\\
-\text{counterterm} & E_1 \xrightarrow{\ C\ } E_2
-  & \text{external identification rule}
-\end{array}
-\]
+\begin{proposition}[A preselected ball is not a derivation]
+Choosing a unit ball, its measure, and its Bergman kernel before writing the
+closure transform does not derive the DRK branch.
+\end{proposition}
 
-\section{Why Finite and Linear Toys Fail}
+\begin{proof}
+The ball construction supplies the domain, complex field, dimension, measure,
+and reproducing rule before closure is tested.  It may verify ordinary
+reproduction inside that arena, but it does not show that the arena was
+generated by the pair-valued datum.  After DRK generates \(\CHtwo\), the
+two-dimensional ball is a valid coordinate model of the result.
+\end{proof}
 
 \begin{proposition}[Finite relabelings do not generate closure]
-Let \(\Sigma\) be a finite set, \(K\subsetneq\Sigma\), and let
-\(T_K\) be stipulated by hand.  Even if the displayed inclusions are arranged to
-hold, this is not exact DRK closure.
+Let \(\Sigma\) be a finite set and stipulate a map by hand so that the displayed
+inclusions hold.  This realizes the syntax of the datum but not intrinsic DRK
+closure.
 \end{proposition}
 
 \begin{proof}
-The transform was supplied independently of \(K\).  Therefore the admissible
-domain and rule are not generated by the maintained kernel.  By Intrinsic
-Generation of the Closure Transform, the stipulated finite system is a model of
-the bare syntax, not of exact DRK closure.
+The finite set, admitted elements, and transition rule were selected
+independently of the maintained kernel.  The construction supplies no generated
+single scalar return and no nontrivial Euler cycle.  Relabeling the stipulated
+map as \(\TK\) does not make it kernel-generated.
 \end{proof}
 
-\begin{proposition}[Linear projection toys do not generate the transform]
-Let \(V\) be a vector space, let \(K\) be a line, and define
-\(T_K(W)=(K,W')\) by an externally chosen projection or transition rule.  This
-does not realize exact DRK closure.
+\begin{proposition}[Externally projected linear toys fail]
+Let a vector space, a kernel line, and a projection be selected independently,
+and use that projection to define a pair-valued output.  The result is not a DRK
+derivation.
 \end{proposition}
 
 \begin{proof}
-The vector space \(V\), the admissible subspaces, and the transition rule have
-been chosen independently of the maintained kernel.  The notation \(T_K\) does
-not make the rule intrinsic to \(K\).  Intrinsic Generation of the Closure
-Transform fails, so the construction is metalogical bookkeeping rather than
-exact closure.
+Linearity is not the problem.  The problem is that the ambient vector space,
+kernel line, and projection were prescribed before the closure event.  A
+linear realization is admissible only after its space and action have been
+generated by the datum.
 \end{proof}
 
-\section{Weak Reproduction Versus Exact Non-Projective Closure}
+\section{Weak Reproduction and Projective Closure}
 
-\begin{proposition}[Weak reproduction is not the fixed point law]
-Ordinary reproducing-kernel identity on an already chosen Hilbert or Bergman
-space does not imply exact non-projective DRK closure.
+\begin{proposition}[Weak reproduction is insufficient]
+Ordinary reproduction in a chosen Hilbert or Bergman space does not imply DRK
+closure.
 \end{proposition}
 
 \begin{proof}
-Weak reproduction verifies that a kernel reproduces functions or kernel sections
-inside a space whose domain, measure, and rule have already been chosen.  Exact
-DRK closure requires more: the rule must be generated by \(K\), the candidate
-and produced states must satisfy \(K\subsetneq\Sigma\subsetneq\Sigma'\), the output must not be projective
-\((cK)\), and all first boundary responses must be absorbed through one generated
-line.  Weak reproduction checks none of those additional requirements.
+Ordinary reproduction verifies evaluation inside a previously selected space.
+It does not produce the strict state transition, generate the transform and its
+admitted states together, eliminate a projective coefficient, or produce the
+single scalar Euler return.
 \end{proof}
 
-\begin{corollary}[The degenerate self-reproduction test is insufficient]
-A calculation of the form \(K*K=K\) tests only kernel self-reproduction.  It does
-not test whether there exists a candidate and produced state pair with
+\begin{proposition}[Kernel idempotency is insufficient]
+A calculation of the form
 \[
-  K\subsetneq\Sigma\subsetneq\Sigma',
+  K*K=K
 \]
-nor whether the non-kernel residue closes without projective normalization or
-external counterterm.
-\end{corollary}
+tests only kernel-level self-reproduction.  It does not establish a pair-valued
+event with \(K\subsetneq\Sigma\subsetneq\SigmaClosed\).
+\end{proposition}
 
-\section{The First-Order Absorber}
+\begin{proposition}[Projective cancellation is not eventwise exactness]
+Two projective events with coefficients \(c\) and \(c^{-1}\) do not become DRK
+events merely because their combined multiplier is one.
+\end{proposition}
 
-\begin{proposition}[First-order line, not top exterior residue]
-Exact closure tests the existence of a canonical first-order absorber line
+\begin{proof}
+Exact non-projective reproduction is required at each completed closure event.
+The first event returns \(cK\) and the second returns \(c^{-1}K\), so each fails
+unless its own coefficient is one.  Later cancellation cannot retroactively
+give either event exact standing.
+\end{proof}
+
+\section{Determinant as a Downstream Matrix Shadow}
+
+The main proof does not require a determinant.  Once the closure-generated
+action has a finite linear realization, however, its unit scalar return has a
+familiar matrix expression.
+
+\begin{proposition}[Determinant-one realization]
+In a finite linear realization for which the complete scalar closure channel is
+the induced action on the determinant line, exact non-projective closure is
+represented by
 \[
-  \LineR\subset \Vresp,
-\]
-not merely the existence of an invariant line in
-\(\Lambda^{\dim V_{\partial}}(V_{\partial}^{*})\).
-\end{proposition}
-
-\begin{proof}
-The boundary response is the primitive direction into which produced-state
-content is absorbed.  Passing directly to a top exterior form aggregates all
-vertical directions into a volume element.  Such a volume element can be
-invariant even when no individual response direction is canonical.  But exact
-closure cannot use an aggregate volume to choose a first-order channel without
-an extra projection rule.  Therefore the relevant object is the first-order line
-\(\LineR\subset\Vresp\).
-\end{proof}
-
-\begin{corollary}[Why quaternionic and octonionic volume lines do not save them]
-The quaternionic and octonionic branches are not admitted merely because their
-top vertical exterior forms may carry invariant volume data.
-\end{corollary}
-
-\begin{proof}
-Their failure is at the first-order absorber level.  The isotropy action rotates
-the vertical response space without fixing a line.  An invariant top volume form
-does not identify a distinguished first-order channel, so using it to absorb the
-response would import a projection from outside \(K\).
-\end{proof}
-
-\section{Rank-One Boundary Classification}
-
-\begin{proposition}[Vertical response dimensions]
-In the classical rank-one boundary classification,
-\[
-  \Vresp\simeq\operatorname{Im}\F,\qquad
-  \dim_{\R}\Vresp\in\{0,1,3,7\}
-\]
-for \(\F=\mathbb R,\mathbb C,\mathbb H,\mathbb O\).  Exact closure admits only
-the case \(\dim_{\R}\Vresp=1\).
-\end{proposition}
-
-\begin{proof}
-The dimensions follow from the rank-one boundary classification.  The floor
-\(\dim_{\R}\Vresp\ge1\) is Exact-Closure Floor.  The ceiling
-\(\dim_{\R}\Vresp\le1\) is Exact-Closure Ceiling.  Hence
-\(\dim_{\R}\Vresp=1\), which is the complex case.
-\end{proof}
-
-\begin{proposition}[Non-complex rank-one branches fail different sides of the test]
-Real hyperbolic branches fail the floor.  Quaternionic and octonionic hyperbolic
-branches fail the ceiling.
-\end{proposition}
-
-\begin{proof}
-The real branch has \(\Vresp=0\), so there is no nonempty first-order absorber.
-The quaternionic and octonionic branches have \(\dim_{\R}\Vresp=3\) and \(7\),
-but the isotropy action fixes no first-order line.  Choosing a line in either
-case requires an external frame or projection, contradicting Intrinsic
-Generation of the Closure Transform.
-\end{proof}
-
-\section{Higher and Lower Complex Hyperbolic Branches}
-
-After Field Selection, the complex family \(\CHn\) remains.  The dimension step
-selects one member of that family.
-
-\begin{proposition}[\(\mathbb C H^1\) fails the exterior-response floor]
-The branch \(\mathbb C H^1\) does not satisfy the nonempty first boundary
-response required by exact closure.
-\end{proposition}
-
-\begin{proof}
-On a selected complex branch, \(\dim_{\C}\Ebdry=n-1\).  For \(n=1\), this gives
-\(\dim_{\C}\Ebdry=0\).  But exact closure requires a nonempty first-order
-absorber line.  Therefore \(\mathbb C H^1\) fails the exterior-response floor.
-\end{proof}
-
-\begin{proposition}[Higher complex hyperbolic branches fail exhaustion]
-For \(n\ge3\), \(\mathbb C H^n\) does not satisfy
-\[
-  \Ebdry=\LineR,\qquad \dim_{\C}\LineR=1.
+  \det[\TK]=1.
 \]
 \end{proposition}
 
 \begin{proof}
-For \(\CHn\), the first CR-horizontal boundary response has dimension
-\[
-  \dim_{\C}\Ebdry=n-1.
-\]
-If \(n\ge3\), then \(n-1\ge2\).  Exact closure supplies one response line, so
-\(\dim_{\C}\LineR=1\).  Hence \(\Ebdry\ne\LineR\), and boundary-response
-exhaustion fails.
+The induced action of \(\TK\) on the one-dimensional line
+\(\Lambda^{\mathrm{top}}V_K\) is multiplication by \(\det[\TK]\).  Exact
+closure requires the complete scalar return to be the unit, so its matrix
+representative has determinant one.
 \end{proof}
 
-\section{Compact Projective Branch}
+\begin{remark}[Why determinant does not select the geometry]
+Determinants exist in every finite dimension.  The condition \(\det=1\) by
+itself does not select \(\CHtwo\), nor does a top exterior volume line supply a
+primitive first-order residual.  Determinant one is the matrix shadow of a
+branch already generated by the scalar closure argument.
+\end{remark}
 
-The compact projective two-branch \(\mathbb C P^2\) has complex dimension two
-but fails the non-projective radial part of the exact-closure test.
+\section{The \texorpdfstring{\(0,1,3,7\)}{0,1,3,7} Rank-One Audit}
 
-\begin{proposition}[\(\mathbb C P^2\) is projective, not exact non-projective]
-\(\mathbb C P^2\) is not an exact non-projective closure branch.
-\end{proposition}
-
-\begin{proof}
-On a compact projective branch, scalar rescaling is identified by projective
-equivalence:
+The main proof obtains the complex scalar from Euler closure.  The standard
+rank-one classification supplies an independent audit.  For the real,
+complex, quaternionic, and octonionic hyperbolic families, the distinguished
+vertical derived layer of the nilpotent boundary model is
 \[
-  [K]=[cK]\qquad(c\in\mathbb C^\times).
-\]
-Thus either the radial channel is quotiented away, so the branch lacks the
-noncompact radial response required by exact closure, or the radial channel is
-reintroduced by a scalar normalization outside the projective quotient.  The
-first alternative loses the radial produced-state response; the second gives
-\(T_K(\Sigma)=(cK,\Sigma')\) or an external normalization rule.  Both violate
-the exact non-projective closure test.
-\end{proof}
-
-\section{Bidisk and Product Stress Test}
-
-The bidisk \(\mathbb D\times\mathbb D\) is a product boundary stress test.  It
-has weak Bergman reproduction in the ordinary analytic sense, but its boundary
-response is split:
-\[
-  \Ebdry(\mathbb D\times\mathbb D)
-  =
-  E_{\partial}^{(1)}\oplus E_{\partial}^{(2)},
+  \mathfrak z_{\F}\simeq\operatorname{Im}\F,
   \qquad
-  E_{\partial}^{(1)},E_{\partial}^{(2)}\ne0.
+  \dim_{\R}\mathfrak z_{\F}\in\{0,1,3,7\}
 \]
+for \(\F=\R,\C,\Hbb,\Obb\), respectively \cite{Knapp,Helgason}.
 
-\begin{proposition}[The bidisk does not non-projectively close]
-The bidisk does not realize the Fixed Point Law as one exact non-projective
-closed state.
+\begin{remark}[Derived layer versus algebraic center]
+For real hyperbolic space the nilpotent boundary algebra is abelian, so its full
+algebraic center is not zero.  The zero in the audit refers to the distinguished
+vertical commutator layer, which is \(\operatorname{Im}\R=0\).
+\end{remark}
+
+\begin{proposition}[Rank-one consistency]
+The rank-one vertical audit agrees with the closure-generated scalar result:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+field & vertical dimension & first-order behavior & DRK audit \\
+\midrule
+\(\R\) & \(0\) & no nontrivial phase return & fail \\
+\(\C\) & \(1\) & one scalar phase line & pass \\
+\(\Hbb\) & \(3\) & rotated family of imaginary lines & fail \\
+\(\Obb\) & \(7\) & rotated family of imaginary lines & fail \\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{proposition}
 
 \begin{proof}
-The two face responses carry independent boundary data.  If both are retained,
-the closure has two first-order channels.  If one is discarded, an admissible
-response remains unabsorbed.  If the two are identified, the identification is an
-external counterterm or projection.  By No External Multiplicity, none of these
-alternatives is exact non-projective closure.  Therefore the bidisk may reproduce
-weakly, but it does not non-projectively close.
+The real branch has no distinguished vertical phase generator.  The complex
+branch has one real imaginary line.  In the quaternionic case (Sp(1)) rotates
+\(\operatorname{Im}\Hbb\simeq\R^3\), and in the octonionic case
+\(\mathrm{Spin}(7)\) acts irreducibly on
+\(\operatorname{Im}\Obb\simeq\R^7\).  The latter two do not contain a unique
+first-order scalar line without further selection.  This reproduces, but does
+not supply, the field conclusion of the intrinsic Euler argument.
 \end{proof}
+
+\section{Nearby Geometric Stress Tests}
+
+\begin{proposition}[Lower and higher complex hyperbolic branches]
+Within the complex hyperbolic family, the single residual exhaustion condition
+selects \(\CHtwo\).
+\end{proposition}
+
+\begin{proof}
+The Heisenberg boundary of \(\CHn\) has horizontal response
+\(\C^{n-1}\) and one real phase center.  For \(n=1\), the horizontal response is
+zero, so there is no strict complex residual line.  For \(n\ge3\), the
+horizontal response has more than one complex scalar direction and is not
+exhausted by the primitive single residual.  For (n=2), it is exactly one
+complex line, giving the algebra \(\C\oplus\R\) generated in the main proof.
+\end{proof}
+
+\begin{proposition}[Compact projective space is not exact non-projective closure]
+A compact projective presentation does not by itself realize the exact
+coefficient-one DRK event.
+\end{proposition}
+
+\begin{proof}
+Projective equivalence identifies scalar representatives before an exact
+representative has been generated.  DRK instead retains the maintained kernel
+itself and requires the closure calculation to return coefficient one.  A
+projective quotient may be used after exact closure, but it cannot replace the
+non-projective datum.
+\end{proof}
+
+\begin{proposition}[The bidisk is a split-response model]
+The bidisk with its two independently selected factors does not realize one
+primitive DRK residual channel.
+\end{proposition}
+
+\begin{proof}
+Its product construction begins with two factor domains and two corresponding
+boundary responses.  Keeping both gives a split first response; discarding one
+loses produced content; identifying them requires an additional rule.  The
+ordinary product Bergman kernel may reproduce on the chosen bidisk, but the
+construction does not generate one scalar Euler channel from the DRK datum.
+\end{proof}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+candidate & what it supplies & missing DRK requirement & verdict \\
+\midrule
+zero kernel & formal zero identity & nonzero maintained state & fail \\
+preselected ball & domain and Bergman kernel & bottom-up generation & fail as derivation \\
+\(\mathbb B^2\) after DRK & coordinate model of \(\CHtwo\) & none & valid realization \\
+finite relabeling & stipulated transition & kernel-generated rule & fail \\
+linear projection & chosen scalar channel & intrinsic generation & fail \\
+\(\RH^n\) & real rank-one model & phase return & fail \\
+\(\mathbb{C}H^1\) & complex rank-one model & horizontal residual & fail \\
+\(\CHtwo\) & \(\C\oplus\R\) response & none & pass \\
+\(\mathbb{C}H^{n\ge3}\) & multiple horizontal directions & single exhaustion & fail \\
+\(\HH^n\) & three vertical directions & unique scalar line & fail \\
+\(\OH^2\) & seven vertical directions & unique scalar line & fail \\
+bidisk & split boundary response & primitive single channel & fail \\
+\bottomrule
+\end{tabular}
+\caption{Audit of common proposed alternatives.  The ball in complex dimension
+two is a valid model after the branch has been generated, but choosing it first
+does not derive the branch.}
+\end{table}
 
 \begin{thebibliography}{9}
 
-\bibitem{KrederDRK}
-K. J. Kreder III,
-\emph{The Distinguished Reproducing Kernel},
-preprint, 2026.
+\bibitem{Aronszajn}
+N. Aronszajn,
+\emph{Theory of Reproducing Kernels},
+Transactions of the American Mathematical Society 68 (1950), 337--404.
 
-\bibitem{KrederLogicality}
-K. J. Kreder III,
-\emph{Logicality: The Boundary Between Formal Syntax and Logical Authority},
-preprint, 2026.
-
-\bibitem{Knapp}
-A. W. Knapp,
-\emph{Lie Groups Beyond an Introduction},
-2nd ed., Birkh\"auser, 2002.
+\bibitem{Goldman}
+W. M. Goldman,
+\emph{Complex Hyperbolic Geometry},
+Oxford University Press, 1999.
 
 \bibitem{Helgason}
 S. Helgason,
 \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
 Academic Press, 1978.
 
-\bibitem{Biquard}
-O. Biquard,
-\emph{M\'etriques d'Einstein asymptotiquement sym\'etriques},
-Ast\'erisque 265, 2000.
+\bibitem{Knapp}
+A. W. Knapp,
+\emph{Lie Groups Beyond an Introduction},
+2nd ed., Birkh\"auser, 2002.
+
+\bibitem{KrederLogicality}
+K. J. Kreder III,
+\emph{Logicality: The Boundary Between Formal Syntax and Logical Authority},
+preprint, 2026.
 
 \end{thebibliography}
 
