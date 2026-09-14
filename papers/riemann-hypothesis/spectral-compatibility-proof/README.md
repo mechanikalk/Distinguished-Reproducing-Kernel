@@ -1,112 +1,62 @@
 # Spectral Compatibility Proof
 
-The scalar route is consolidated in [RootScalarClosure.lean](RootScalarClosure.lean).
-It imports the three existing arithmetic, algebraic, and kernel-reproduction
-modules, including the existing kernel-response companion. All reuse FPL's
-Lean 4.29.1 / Mathlib v4.29.1 environment without new carrier classes or
-transport interfaces.
-
-`ArithmeticKernelReturn.lean` imports this core and retains the Gram and
-coordinate diagnostics. Existing theorem names remain available through that
-import. `KernelCoreTransport.lean` remains supplementary. The standard check
-still compiles the Gram and coordinate diagnostics as regression coverage.
+The canonical coefficient-return calculation is in
+[RootScalarClosure.lean](RootScalarClosure.lean). It uses the fixed signed
+kernel and the evaluated angular/radial moments, with no independently
+inserted arithmetic multiplier, closure certificate, or `hreturn`.
 
 ## Current Scope
 
-The source operator evaluation is in
-[KernelGeneratedAction.lean](KernelGeneratedAction.lean), using the explicit
-section and density operators in the current DRK manuscript's
-`generated-operators.tex`. The maintained kernel and its signed section
-measure occur directly in the integrals. The resulting calculation is
-`P_eps(d*f) = d*P_eps(f)` for section coefficients. A squared-modulus factor
-occurs in a squared observable or when the density input is itself `|d*f|^2`,
-not by applying the section operator to `f`.
+[ExactKernelReproduction.lean](ExactKernelReproduction.lean) now distinguishes
+two computations:
 
-`reciprocalSectionResponse_calculation` and `reciprocalSectionResponse_origin`
-specialize the actual section integral using the existing packet entry.
-`reciprocalSectionResponse_squared_readout` and
-`reciprocalDensityResponse_calculation` derive the residual factor in the
-corresponding squared quantities. These are typed evaluations on functions;
-they do not identify the formal arithmetic radial germ as an integrable
-section or a density. The source's `whole-state-response.tex` still calls
-`f_K` a proposed content update. Consequently the old `reciprocalRootAction`
-on formal series remains a diagnostic, not a derived evaluation of `T_K`.
+- Kernel self-composition has coefficients `a_m^2 * moment_m`.
+- Section reproduction by a fixed kernel has coefficients
+  `K_m * moment_m * f_m`.
 
-The reduced kernel operator is now explicit in
-[ExactKernelReproduction.lean](ExactKernelReproduction.lean).
-`noncompactMomentClosure` and `compactMomentClosure` calculate each returned
-coefficient from the current coefficients and the already evaluated integral
-moments. Their `first_return` theorems calculate the initial return, and their
-`recursion` theorems feed each returned value into the next pass. Neither takes
-a closure certificate, a separately chosen operator, or `hreturn` as input.
-The reconstruction theorems return the signed kernel on both branches, using
-the convergent expansion on the noncompact branch and all compact degrees.
+The actual moment calculations prove `K_m * moment_m = 1` on every noncompact
+degree and every compact degree. Thus `noncompactSectionMomentAction` and
+`compactSectionMomentAction` reproduce their input coefficients. Their
+definitions calculate this product rather than assign the output to the input.
+Regression examples check that an input coefficient of two returns two,
+unlike self-composition, which returns four at degree zero.
 
-This is the angularly reduced kernel-component computation. The full C2
-integral reduction and the pair-valued state update are not thereby formalized.
-In particular, `reciprocalRootAction` is still a distinct quadratic packet
-calculation, not a proved specialization of this reproducing operator.
-`compactMomentReturn_root_normalization` connects the computed return to the
-unscaled root germ's normalization without a supplied closure witness.
-`reciprocalRootResponse_moment_return_defect` computes the difference from the
-quadratically scaled germ; it does not assert that difference vanishes.
+The core specializes this calculated coefficient action to the existing
+arithmetic formal series:
 
-The conditional rootwise scalar calculation is retained:
+1. `arithmeticRootCoefficients_reproduced` proves all coefficient returns.
+2. `arithmeticRootCoefficients_return_one` calculates constant coefficient one.
+3. `arithmeticRootCoefficients_recursion` proves every iterated return.
+4. `radialResponseCoefficients_reproduced` checks the same result for every
+   complex parameter, without an arithmetic-zero or critical-line premise.
 
-One cancellation lemma, `scalar_coefficient_one_of_exact_return`, now handles
-the inference `returned = K`, `returned = c * K`, `K != 0` implies `c = 1`.
-Both the canonical response and the kernel-diagonal calculation reuse it.
-For the same calculated return, exact closure supplies preservation; a second
-preservation law is not required. This refactor does not establish that the
-quadratic root response is the maintained component of a DRK closure event.
+This closes formal coefficient reproduction, not arithmetic confinement.
+The coefficient action is the angularly reduced section calculation. It does
+not identify the radial Casimir variable with a holomorphic coordinate, prove
+that the radial germ is an integrable section, or formalize the full C2
+integral reduction. In particular, reproducing every coefficient does not
+supply a restriction on the complex spectral parameter.
 
-The older abstract recursion helpers remain available. For the original closure
-witness, `compactClosure_kernel_recursion` proves `C^[n] K = K`, and
-`compactClosure_regenerated_certificate` reuses that same witness after
-regenerating its operator. This helper propagates a supplied certificate; it
-does not construct its first certificate. The new moment calculation above
-proves its own first return instead. For the calculated quadratic root action,
-`reciprocalRootAction_iterate` proves that iteration multiplies the response by
-`denominatorResidual b r.val ^ n`. The one-step response definition is unchanged.
-`reciprocalRootResponse_loop_iff` proves that any nonempty closed loop of this
-action is equivalent to one-step return; its multiplier is nonnegative, so
-no nontrivial root-of-unity multiplier is possible. This proves the recursion
-and the loop criterion, not that every arithmetic root's loop closes.
+The unsupported insertion has been removed from the canonical return path.
+Its historical calculation, `reciprocalRootAction`, and the conditional
+`riemannHypothesis_of_reciprocal_root_response` are retained in the existing
+[ArithmeticKernelReturn.lean](ArithmeticKernelReturn.lean) diagnostics module,
+not redefined to have a different meaning. The packet and its arithmetic
+character are unchanged. The old squared-modulus residual is still a correct
+calculation of that separately scaled action; it is not a conclusion of
+unscaled reproduction.
 
-The packet now reads its scale character directly from coefficient zero of
-`kernelScaleOrbit`; it no longer restates that character's exponential formula.
-`arithmeticPacketFrame_from_response_jet` is proved by `rfl`, while
-`kernelScaleOrbit_constant` computes its existing exponential value.
-The response uses the existing reciprocal packet entry directly, without a
-second local coefficient name. No reproduction restriction or return formula
-has been changed, and this source consolidation does not discharge `hreturn`.
+[KernelGeneratedAction.lean](KernelGeneratedAction.lean) retains the actual
+section and density integrals from the current DRK manuscript. Their scaling
+theorems locate the inserted multiplier explicitly: `P(d*f) = d*P(f)`.
+Neither this refactor nor the coefficient-return theorem asserts
+`P(d*f) = P(f)`.
 
-1. `arithmeticKernelReadout_normalized` proves that each root response has
-   constant coefficient one.
-2. `reciprocalRootResponse_eq_residual` and `reciprocalRootResponse_constant`
-   calculate its reciprocal return factor exactly.
-3. `denominatorResidual_one_iff` turns coefficient-one return at one nontrivial
-   positive scale into the critical-line conclusion.
-4. `riemannHypothesis_of_reciprocal_root_response` connects that calculation to
-   the proved arithmetic zero coverage.
-
-This route requires no whole-packet norm preservation, global readout,
-transport construction, or full pair-valued `T_K` closure. The native transport
-module's premises are not obligations of this route. The scalar endpoint's
-`hreturn` is a proof argument to supply from the rootwise identification, not
-an assertion that this must be an independent mathematical assumption.
-
-The original returned kernel is now connected directly to the scalar route:
-`compactClosure_constant_eq_root_coefficient` proves that its normalized
-constant term equals the unscaled root response's constant coefficient.
-`reciprocalRootResponse_closure_coefficient_defect` calculates the transformed
-coefficient minus that returned constant term as `denominatorResidual b r.val - 1`.
-`reciprocalRootResponse_return_iff_closure_coefficient` proves that identifying
-those two coefficients is exactly what supplies `hreturn`. This uses the
-existing exact-closure witness, not a new coefficient-one field or transport
-interface. The normalization identification is proved; the transformed
-coefficient identification remains unproved. No unconditional RH theorem is
-claimed by this connection.
+No whole-state evolution, transport interface, new axiom, or unconditional
+RH theorem is introduced. The standard check still compiles the preserved
+diagnostics as regression coverage. The sections below describe the retained
+earlier calculations; the canonical/diagnostic distinction above supersedes
+their older presentation as one scalar-return route.
 
 ## Paper
 
@@ -680,9 +630,10 @@ sh papers/riemann-hypothesis/spectral-compatibility-proof/check.sh
 
 The script compiles `SpectralCompatibility.lean`, the existing companion
 `../root-packet-proof/lean/KernelRootConstruction.lean`, `AlgebraicClosure.lean`,
-`ExactKernelReproduction.lean`, and `RootScalarClosure.lean` into a fresh
+`ExactKernelReproduction.lean`, `KernelGeneratedAction.lean`, and
+`RootScalarClosure.lean` into a fresh
 temporary import directory, then checks `ArithmeticKernelReturn.lean`.
-Warnings are treated as errors and axiom audits are printed for all six
+Warnings are treated as errors and axiom audits are printed for all seven
 checked source files. The temporary imports are removed on exit.
 It can also be invoked by its absolute path from another working directory.
 To check the preserved supplementary transport module as well, use:
@@ -695,8 +646,8 @@ The script prints an axiom audit for the signed reproduction results as well
 as the existing spectral and algebraic endpoints.
 The complete check, including the reused companion, passed with warnings treated as errors,
 with only `propext`, `Classical.choice`, and `Quot.sound` in the printed
-dependencies. There are no added axioms or unfinished proofs. The arithmetic
-closure endpoint remains conditional on the explicitly stated `hreturn`.
+dependencies. There are no added axioms or unfinished proofs. The canonical coefficient return has no `hreturn` argument. The retained
+scaled-packet RH endpoint remains conditional on its explicitly stated `hreturn`.
 
 The original spectral and resolvent formulations remain available. The new
 covariance route supplies their spectral-inclusion premise from the earlier

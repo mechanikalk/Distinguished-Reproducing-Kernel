@@ -138,6 +138,60 @@ theorem compact_reproducing_coefficient (m : Fin 4) :
   rw [angular_moment, compact_radial_moment]
   fin_cases m <;> norm_num [compactCoefficient]
 
+/-- One fixed-kernel factor, not the two variable factors of self-composition. -/
+theorem noncompact_section_multiplier (m : ℕ) :
+    noncompactCoefficient m * angularMoment m * noncompactRadialMoment m = 1 := by
+  rw [angular_moment, noncompact_radial_moment]
+  dsimp [noncompactCoefficient]
+  rw [Nat.cast_choose_two]
+  push_cast
+  have hm1 : (m : ℝ) + 1 ≠ 0 := by positivity
+  have hm2 : (m : ℝ) + 2 ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem compact_section_multiplier (m : Fin 4) :
+    compactCoefficient m * angularMoment m.val * compactRadialMoment m = 1 := by
+  rw [angular_moment, compact_radial_moment]
+  fin_cases m <;> norm_num [compactCoefficient]
+
+/-- Angularly reduced section-coefficient evaluation by the fixed noncompact
+kernel. This formal action does not assert convergence of the input series or
+identify a nonholomorphic radial series with a holomorphic section. -/
+noncomputable def noncompactSectionMomentAction (a : ℕ → ℂ) : ℕ → ℂ :=
+  fun m => ((noncompactCoefficient m * angularMoment m *
+    noncompactRadialMoment m : ℝ) : ℂ) * a m
+
+/-- The same fixed-kernel action on all four compact homogeneous degrees. -/
+noncomputable def compactSectionMomentAction (a : Fin 4 → ℂ) : Fin 4 → ℂ :=
+  fun m => ((compactCoefficient m * angularMoment m.val *
+    compactRadialMoment m : ℝ) : ℂ) * a m
+
+theorem noncompactSectionMomentAction_first_return (a : ℕ → ℂ) :
+    noncompactSectionMomentAction a = a := by
+  funext m
+  simp [noncompactSectionMomentAction, noncompact_section_multiplier]
+
+theorem compactSectionMomentAction_first_return (a : Fin 4 → ℂ) :
+    compactSectionMomentAction a = a := by
+  funext m
+  simp [compactSectionMomentAction, compact_section_multiplier]
+
+theorem noncompactSectionMomentAction_recursion (n : ℕ) (a : ℕ → ℂ) :
+    noncompactSectionMomentAction^[n] a = a :=
+  Function.iterate_fixed (noncompactSectionMomentAction_first_return a) n
+
+theorem compactSectionMomentAction_recursion (n : ℕ) (a : Fin 4 → ℂ) :
+    compactSectionMomentAction^[n] a = a :=
+  Function.iterate_fixed (compactSectionMomentAction_first_return a) n
+
+-- The action preserves the supplied coefficient; it does not reset it to one.
+example : noncompactSectionMomentAction (fun _ => 2) 0 = 2 := by
+  rw [noncompactSectionMomentAction_first_return]
+
+example : compactSectionMomentAction (fun _ => 2) 0 = 2 := by
+  rw [compactSectionMomentAction_first_return]
+
 /-- The complete convergent noncompact expansion, not just a finite-degree test. -/
 theorem noncompact_reduced_reproduction (z w : CompactChart)
     (hu : ‖chartOverlap z w‖ < 1) :
@@ -249,3 +303,10 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.compactMomentReturnedKernel_eq
 #print axioms CompactDualSpectrum.compactMomentReturnedKernel_constant
 #print axioms CompactDualSpectrum.noncompactMomentClosure_reconstruction
+
+#print axioms CompactDualSpectrum.noncompact_section_multiplier
+#print axioms CompactDualSpectrum.compact_section_multiplier
+#print axioms CompactDualSpectrum.noncompactSectionMomentAction_first_return
+#print axioms CompactDualSpectrum.compactSectionMomentAction_first_return
+#print axioms CompactDualSpectrum.noncompactSectionMomentAction_recursion
+#print axioms CompactDualSpectrum.compactSectionMomentAction_recursion
