@@ -1,9 +1,70 @@
 # Spectral Compatibility Proof
 
-The canonical coefficient-return calculation is in
+The joint kernel/response recursion is in
 [RootScalarClosure.lean](RootScalarClosure.lean). It uses the fixed signed
 kernel and the evaluated angular/radial moments, with no independently
-inserted arithmetic multiplier, closure certificate, or `hreturn`.
+supplied response coefficients, closure certificate, or `hreturn`.
+
+## One Joint Recursion
+
+`noncompactKernelResponseStep` updates the kernel coefficients and the
+formal response in one step. For input `(k, F)`, it calculates one multiplier
+`lambda_m = k_m * angularMoment(m) * noncompactRadialMoment(m)` and returns
+
+\[
+\mathcal R(k,F)=
+\left((\lambda_m k_m)_m,\ \sum_m\lambda_m [y^m]F\;y^m\right).
+\]
+
+For the canonical kernel coefficients, the evaluated moments prove
+`lambda_m = 1`. `noncompactKernelResponseStep_first_return` computes both
+components, and `arithmeticRoot_joint_recursion` feeds that same returned
+pair into every later pass. The root response is the existing
+`arithmeticKernelReadout (rootVector r)`; its coefficients are read from it.
+They are not independently chosen or related by a supplied equality.
+
+`noncompactKernelResponseStep_coefficient_recursion` proves that the older
+coefficient loop is the coefficient readout of this joint loop. The existing
+root coefficient theorems now use that identification. No separate first-pass
+certificate is required for either the root or its coefficients.
+
+`ArithmeticKernelReturn.lean` now builds `arithmeticPacketFrame` from the
+constant coefficient returned by this joint step, rather than reading the
+unprocessed jet separately. `arithmeticPacketFrame_from_response_jet` proves
+that the original formula is unchanged. More specifically,
+`arithmeticPacketFrame_from_joint_root_recursion` identifies all three packet
+entries with the one scalar read from the arithmetic root's joint recursion
+at every iteration. The reciprocal and determinant entries remain functions
+of that scalar, not independently supplied coefficients.
+
+The same operation is tested on the actual `rootScale` response.
+`arithmeticRoot_scaled_joint_return` calculates its returned constant
+coefficient as `exp((r.val - 1/2)*t)` at every iteration. A separate regression
+uses `radialResponse(1/4)` and proves both components return together there
+too. That parameter is not asserted to be an arithmetic zero: the check shows
+that this joint formal reproduction, by itself, does not select the critical
+line. This is still a reduced formal calculation, not a construction of the
+whole-state DRK update or a global analytic realization of the radial germ.
+
+### Maintained Pairing Identification
+
+The non-projective exclusion rule is
+`Drk.NoFreeParameters.exactness_exclusion` in
+`Drk/Papers/NoFreeParameters/Normalization.lean`: it excludes a nonunit
+multiplier on the returned kernel. For the joint reduced step,
+`arithmeticRoot_joint_pairing_identification` identifies the normalized root's
+squared constant coefficient with the maintained kernel reference, in one
+returned state and without a pairing premise.
+
+`reciprocalRoot_joint_return_pairings` evaluates the same two readouts after
+reciprocal scaling as `(1, denominatorResidual b r.val)` at every iteration.
+`reciprocalRoot_joint_pairing_identification_iff` proves exactly when they
+coincide. The code does not currently derive that equality for every arithmetic
+root. In particular, `noncompactKernelResponseStep_kernel_independent` proves
+that the reduced kernel update ignores the response component; the shared
+moment multiplier is not a reconstruction of the kernel from that response.
+This locates the limitation of the implemented step rather than adding an
+axiom identifying the two calculated readouts.
 
 ## Current Scope
 
@@ -57,6 +118,97 @@ RH theorem is introduced. The standard check still compiles the preserved
 diagnostics as regression coverage. The sections below describe the retained
 earlier calculations; the canonical/diagnostic distinction above supersedes
 their older presentation as one scalar-return route.
+
+## Actual Radial Section Evaluation
+
+[radial-section-action.md](radial-section-action.md) derives the section
+operator on the analytic continuation of the existing radial response,
+retaining its variable `y = eps*x/(1+eps*x)`. Angular integration removes
+all nonconstant kernel terms. The two outputs are constant affine section
+coefficients:
+
+\[
+P_-\phi_{-,s}=\frac{\Gamma(1+2s)\Gamma(3-2s)}2\,\mathbf1,
+\qquad
+P_+\phi_{+,s}=\frac{720}{\Gamma(4+2s)\Gamma(6-2s)}\,\mathbf1.
+\]
+
+Their product is `360/((3-lambda)*(8-lambda)*(15-lambda))`, where
+`lambda = 4*s*(s-1)`. The note proves convergence in the open strip and
+derives each integral. This actual radial operation is not the formal
+coefficientwise identity described above.
+
+`RadialSectionChecks.lean` verifies the elementary angular selection and
+Casimir polynomial algebra. The full C2 reduction and Gamma integral
+evaluations are not yet formalized in Lean. The standard checker includes
+this focused module; it can also be run directly:
+
+```sh
+lake env lean -DwarningAsError=true papers/riemann-hypothesis/spectral-compatibility-proof/RadialSectionChecks.lean
+```
+
+The numerical checks require `mpmath==1.3.0`:
+
+```sh
+python3 papers/riemann-hypothesis/spectral-compatibility-proof/check_radial_section_action.py
+```
+
+## Root-Dependent Pairing Evaluation
+
+[root-pairing-evaluation.md](root-pairing-evaluation.md) substitutes the
+existing reciprocal arithmetic multiplier into the evaluated section
+response. The returned positive pairing is `R_b(s) * |C_-(s)|^2`, and its
+defect relative to the unscaled return is `(R_b(s)-1) * |C_-(s)|^2`.
+Gamma nonvanishing proves the second factor is strictly positive throughout
+the strip. The new Lean lemmas prove this positivity and the exact
+critical-line equivalence, not vanishing of the defect at every root.
+
+The same note evaluates the compact density response by four explicit radial
+moments. Its mass preservation compares the output with its actual input;
+it does not erase a multiplier applied to that input. The section candidate's
+second pass similarly reproduces the scaled first output. Neither calculation
+is substituted for the unproved comparison with the unscaled output.
+
+The full `check.sh --with-transport` check passed after these additions,
+with warnings treated as errors and no new axioms. The five numerical
+cases passed at 45-digit precision; the additional fiber-normalized density
+test passed separately and is included in the numerical checker's entry point.
+The Gamma integral identification remains a written derivation.
+
+The closure connection is also evaluated directly inside the section integral.
+`compactClosure_section_evaluation` substitutes `S.closureOutput.1 = K`;
+`compactClosure_arithmetic_pairing_defect_zero` then proves the same-input
+residual zero for every arithmetic root. Comparing against the unscaled
+input instead gives `compactClosure_cross_input_pairing_difference`, retaining
+the calculated factor `(R_b(s)-1)`. These are separate checked statements,
+not an assumption equating the two residuals.
+
+## Generated Scalar Implementation
+
+[GeneratedReadoutTransport.lean](GeneratedReadoutTransport.lean) constructs
+the scalar operator induced by the actual section integral:
+`U(s,t)(v) = arithmeticPacketFrame(s,t)[1,1] * v`. Its covariance is proved
+by evaluating `P_eps(d*f)(z)`, and one nonzero evaluation uniquely determines
+this complex-linear operator. The returned kernel from `ExactClosedState`
+gives the same operator when substituted inside the integral. More directly,
+`reciprocalReadoutTransport_from_moment_recursion` uses the calculated
+`compactMomentReturnedKernel` after every iteration, without any closure
+witness or first-pass certificate.
+
+The reference value `1` generates the scalar evaluation carrier, so its core
+membership is proved directly. The earlier `kernel_transport_pairing_on_core`
+theorem is then applied to this concrete operator. Its section-pairing input
+is calculated, not postulated: at `t = log b`, the reference pairing is
+`denominatorResidual b s`. For positive `b != 1`, preservation is equivalent
+to `s.re = 1/2`. A regression at `s = 1/4` checks determinant one together
+with failure of pairing preservation; that test parameter is not asserted
+to be an arithmetic zero.
+
+This constructs the action on one evaluated scalar. It does not construct
+the older theorem's map from the full formal arithmetic jet into a native
+section Hilbert space, or prove that every arithmetic root passes the
+calculated pairing condition. Run `check.sh --with-transport` to include
+this module and its axiom reports.
 
 ## Paper
 
@@ -632,8 +784,9 @@ The script compiles `SpectralCompatibility.lean`, the existing companion
 `../root-packet-proof/lean/KernelRootConstruction.lean`, `AlgebraicClosure.lean`,
 `ExactKernelReproduction.lean`, `KernelGeneratedAction.lean`, and
 `RootScalarClosure.lean` into a fresh
-temporary import directory, then checks `ArithmeticKernelReturn.lean`.
-Warnings are treated as errors and axiom audits are printed for all seven
+temporary import directory, then checks `ArithmeticKernelReturn.lean` and
+the standalone `RadialSectionChecks.lean`.
+Warnings are treated as errors and axiom audits are printed for all eight
 checked source files. The temporary imports are removed on exit.
 It can also be invoked by its absolute path from another working directory.
 To check the preserved supplementary transport module as well, use:
@@ -644,9 +797,14 @@ sh papers/riemann-hypothesis/spectral-compatibility-proof/check.sh --with-transp
 
 The script prints an axiom audit for the signed reproduction results as well
 as the existing spectral and algebraic endpoints.
-The complete check, including the reused companion, passed with warnings treated as errors,
+Before the radial addition, the complete check and optional transport module
+passed with warnings treated as errors,
 with only `propext`, `Classical.choice`, and `Quot.sound` in the printed
-dependencies. There are no added axioms or unfinished proofs. The canonical coefficient return has no `hreturn` argument. The retained
+dependencies. The new standalone radial module also passed directly, along
+with its numerical companion at 60-digit working precision. The combined
+script was syntax-checked but not rerun after adding that standalone check.
+There are no added axioms or unfinished proofs in these checked modules.
+The canonical coefficient return has no `hreturn` argument. The retained
 scaled-packet RH endpoint remains conditional on its explicitly stated `hreturn`.
 
 The original spectral and resolvent formulations remain available. The new

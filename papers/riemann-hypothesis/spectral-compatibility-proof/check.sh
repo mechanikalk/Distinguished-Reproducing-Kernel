@@ -32,8 +32,13 @@ lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
   -o "$proof_build/RootScalarClosure.olean" \
   "$here/RootScalarClosure.lean"
 lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
+  -o "$proof_build/ArithmeticKernelReturn.olean" \
   "$here/ArithmeticKernelReturn.lean"
+lake env lean -DwarningAsError=true "$here/RadialSectionChecks.lean"
 if [ "$check_transport" = true ]; then
   lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
+    -o "$proof_build/KernelCoreTransport.olean" \
     "$here/KernelCoreTransport.lean"
+  lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
+    "$here/GeneratedReadoutTransport.lean"
 fi
