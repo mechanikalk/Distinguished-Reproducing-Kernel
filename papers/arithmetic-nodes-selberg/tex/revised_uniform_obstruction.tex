@@ -1,0 +1,124 @@
+\section{The remaining pivot inequality and the limits of concavity}
+\label{sec:uniformobstruction}
+The following calculation isolates the new arithmetic input at every
+extension. Suppose $B_d^{(\epsilon)}>0$ and put
+$b=(c_{d+\epsilon},\ldots,c_{2d-1+\epsilon})^{\mathsf T}$.
+The next pivot is the Schur complement
+\begin{equation}\label{eq:nextSchur}
+ h_d^{(\epsilon)}=c_{2d+\epsilon}
+       -b^{\mathsf T}(B_d^{(\epsilon)})^{-1}b.
+\end{equation}
+Coefficient comparison in $G'=RG$ shows
+\begin{equation}
+ c_n=(-1)^n\frac{n+1}{a_0}a_{n+1}
+       +P_n(a_0,\ldots,a_n).
+\end{equation}
+Consequently, when the preceding coefficients are fixed,
+\begin{equation}\label{eq:newpivotcoefficient}
+ h_d^{(\epsilon)}=(-1)^\epsilon
+       \frac{2d+\epsilon+1}{a_0}a_{2d+\epsilon+1}
+       +H_{d,\epsilon}(a_0,\ldots,a_{2d+\epsilon}).
+\end{equation}
+The functions $P_n,H_{d,\epsilon}$ here are real rational expressions,
+defined wherever the preceding inverses exist. Thus the extensions after
+dimension three require new inequalities involving $a_7$ and $a_8$.
+Positivity of the preceding block supplies no sign for
+\eqref{eq:nextSchur}. Calling this expression the squared norm of a new
+orthogonal polynomial would require positivity of the extended functional,
+which is precisely what must be proved.
+
+\begin{proposition}[Concavity and all quadratic shifts are insufficient]
+\label{prop:concavitycounterexample}
+There is a positive even analytic density, strictly decreasing for $u>0$,
+strictly logarithmically concave both in $u$ and after the square-root
+change, whose transform has order one-half and all positive coefficients,
+and satisfies every strict shifted degree-two Jensen inequality, but whose
+shifted logarithmic Hankel matrix of dimension two is indefinite.
+An explicit choice is
+\begin{equation}\label{eq:counterdensity}
+ \delta=10^{-14},\qquad p(v)=1+v/5+v^2/50,\qquad
+ \phi_\delta(u)=e^{-u^2-\delta(\cosh u-1)}p(u^2).
+\end{equation}
+This is a counterexample to an inference from these general kernel
+properties, not a counterexample to the Gaussian critical-line conjecture.
+\end{proposition}
+\begin{proof}
+For $v\ge0$, write $D(v)=v^2+10v+50$ and $g(v)=\cosh\sqrt v$.
+Its power series gives $g''(v)>0$, while
+\begin{equation}
+ (\log p)'=\frac{2(v+5)}{D(v)}\le\frac15,
+ \qquad (\log p)''=-\frac{2v(v+10)}{D(v)^2}\le0.
+\end{equation}
+Thus, for $V(v)=\phi_\delta(\sqrt v)$,
+\begin{equation}
+ (\log V)''=-\delta g''(v)-\frac{2v(v+10)}{D(v)^2}<0.
+\end{equation}
+The same derivatives give $(\log\phi_\delta)'(u)<-8u/5$ for $u>0$
+and $(\log\phi_\delta)''(u)<-8/5$. The density has double-exponential
+decay. Its transform
+\begin{equation}
+ G_\delta(w)=\frac2{\sqrt\pi}\int_0^\infty
+          \phi_\delta(u)\cosh(u\sqrt w)\,du
+\end{equation}
+is entire with positive coefficients. For $R\ge1$, putting $r=\sqrt R$
+and then substituting $x=e^u$ bounds its maximum modulus by
+$C(2/\delta)^r\Gamma(r)$, so its order is at most one-half.
+The integral on $1\le u\le2$ gives a lower bound $c e^{\sqrt R}$ on
+the positive axis, proving exact order one-half. The covariance argument
+of Theorem~\ref{thm:shiftedtwo} applies to $V$ and proves every strict
+quadratic-shift inequality.
+
+It remains to certify the contrary Hankel sign. Write
+$G_\delta(w)=\sum a_n(\delta)w^n$. Gaussian integration at $\delta=0$
+and $0\le1-e^{-x}\le x$, together with $\cosh u\le e^{u^2/2}$,
+give the rational enclosures
+\begin{align}
+ g_n-\delta h_n&\le a_n(\delta)\le g_n,\notag\\
+ g_n&=\frac1{4^n n!}
+ \left(1+\frac{2n+1}{10}+\frac{(2n+1)(2n+3)}{200}\right),\notag\\
+ h_n&=\frac3{2^{n+1}n!}
+ \left(1+\frac{2n+1}{5}+\frac{(2n+1)(2n+3)}{50}\right).
+ \label{eq:countermomentbounds}
+\end{align}
+Indeed $0\le\phi_0-\phi_\delta\le\delta e^{-u^2/2}p(u^2)$;
+the coefficient bound uses $\sqrt2<3/2$. The inequality for $\cosh$
+follows termwise from $(2k)!\ge2^k k!$.
+The exact recursion
+\begin{equation}
+ r_n=\frac{(n+1)a_{n+1}-\sum_{k=1}^n a_kr_{n-k}}{a_0},
+ \qquad c_n=(-1)^nr_n
+\end{equation}
+applied to \eqref{eq:countermomentbounds} for $0\le n\le4$ yields
+\begin{equation}\label{eq:counterHankelbound}
+ c_3<-\frac{117}{10^8},\qquad
+ -\frac{137}{10^{11}}<c_1c_3-c_2^2<-\frac{136}{10^{11}}<0.
+\end{equation}
+These are exact rational comparisons, reproduced by the program
+\path{scripts/check_uniform_kernel_counterexample.py}, which
+uses full interval products and positive-denominator interval division.
+No numerical integration or transcendental-function evaluation enters
+these comparisons. The negative determinant proves the assertion.
+\end{proof}
+
+Finite tests do not repair this inference. For any prescribed $D\ge1$,
+choose $m>2D$ and consider
+\begin{equation}
+ H_m(w)=\cosh\sqrt w+\frac{w^m}{(2m+1)(2m)!}.
+\end{equation}
+Both Hankel families through dimension $D$ coincide with those of
+$\cosh\sqrt w$ and are positive definite. Every quadratic-shift
+inequality remains strict: only $\gamma_m=m!/(2m)!$ is multiplied by
+$1+1/(2m+1)$, and the two affected neighboring inequalities have margins
+$2/(2m-3)$ and $2/(2m+1)$, both larger than this perturbation.
+Yet $H_m(-x)=\cos\sqrt x+(-1)^mx^m/((2m+1)(2m)!)$ is nonzero for
+large $x$, hence has only finitely many real zeros. It is nonpolynomial
+of order one-half and therefore has infinitely many zeros in total;
+infinitely many must be nonreal. The unchanged logarithmic coefficients
+through index $m-2$ justify the finite-Hankel assertion. This example does
+not assert a positive-density representation for $H_m$.
+
+The actual Gaussian theta coefficients have additional arithmetic structure.
+A proof of \eqref{eq:nextSchur} in every dimension, or of the backward
+estimate \eqref{eq:heatloewner}, must use that structure or another
+independently established property. The determinant-one identity and the
+proved concavity do not supply this missing inequality.

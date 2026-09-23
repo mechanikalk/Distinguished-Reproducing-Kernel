@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Joint Gram Identities for the $\CH^2/\CP^2$ Compact-Dual Arithmetic Response\\
+\large Orthogonal remainders, a local positive factorization, and the first mixed-prime window}
+\author{Karl J. Kreder III}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The compact-kernel Gram problem asks for response maps with diagonal forms
+$G_X,M_X$ and exact mixed form $M_X$. We prove that this condition is an
+orthogonal-remainder requirement: the additional compact response must be
+orthogonal to the complete arithmetic response range and have squared norm
+$G_X-M_X$. The Gamma contribution admits an explicit translation-difference
+factorization. It yields an unconditional joint positive realization for
+support widths $0<X\le1/8$, before the first prime edge enters. For the
+first window containing interacting ramified, split, and inert prime-ideal
+edges, we derive exact sine-basis matrix formulas, retaining the full
+Gamma integral and bounding the remaining exponentially convergent series.
+Finite sections through dimension 192 are numerically positive. These tests
+do not establish positivity on the full function space or construct the
+required compact-kernel cross map. The note separates the proved local
+factorization, the finite numerical evidence, and the remaining global
+kernel realization.
+\end{abstract}
+
+\section{The arithmetic form and its two positive diagonals}
+
+Let $I_X=(-X/2,X/2)$ and extend $g\in C_c^\infty(I_X)$ by zero to $\R$.
+We use $\widehat g(\xi)=\int g(t)e^{-i\xi t}\dd t$ and
+$\tau_x g(t)=g(t-x)$. Put
+\begin{align}
+ w(\xi)&=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),\\
+ \alpha&=-w(0)=2\gamma_{\rm E}+4\log2+2\log\pi,\\
+ a_\pm(g)&=\widehat g(\pm i/2)=\int_{I_X}e^{\pm t/2}g(t)\dd t.
+\end{align}
+For a Gaussian prime ideal $\mathfrak p$ and $m\ge1$, write
+$x_e=m\log N\mathfrak p$, $\ell_e=\log N\mathfrak p$ and
+$r_e=e^{-x_e/2}$. The finite edge set $E_X$ contains the pairs with $x_e\le X$,
+including prime-ideal multiplicities. Define
+\begin{align}
+ \mathcal A_X&=\sum_{e\in E_X}\ell_e r_e(\tau_{x_e}+\tau_{-x_e}),&
+ c_X&=\sum_{e\in E_X}\ell_e(1+r_e^2),\\
+ Q_X[g]&=\frac1{2\pi}\int_\R w(\xi)|\widehat g(\xi)|^2\dd\xi
+       +2\operatorname{Re}\bigl(a_+(g)\overline{a_-(g)}\bigr)
+       -\langle\mathcal A_Xg,g\rangle. \label{eq:Q}
+\end{align}
+The inner product is linear in its first entry. The convolution of two
+test functions has support in $(-X,X)$, so this finite prime sum is exact
+on the specified test class, not a truncation of visible arithmetic data.
+
+The positive diagonal forms used in the preceding contractivity audit are
+\begin{align}
+ G_X[g]&=\frac1{2\pi}\int_\R
+    (w(\xi)+\alpha+c_X)|\widehat g(\xi)|^2\dd\xi
+    +|a_+(g)+a_-(g)|^2,\\
+ M_X[g]&=\alpha\norm{g}_2^2+
+    \sum_{e\in E_X}\ell_e\norm{g+r_e\tau_{x_e}g}_2^2
+    +|a_+(g)|^2+|a_-(g)|^2. \label{eq:M}
+\end{align}
+Expansion gives $G_X-M_X=Q_X$ exactly, with the anchors cancelling.
+The Gamma difference series proves $w+\alpha\ge0$.
+The arithmetic diagonal is an explicit squared norm, with feature map
+\begin{equation}
+ R_Xg=\left(\sqrt\alpha\,g,
+       (\sqrt{\ell_e}(g+r_e\tau_{x_e}g))_{e\in E_X},a_+(g),a_-(g)\right).
+ \label{eq:R}
+\end{equation}
+These facts prove positivity of the diagonal blocks separately. They do
+not prove positivity of their difference.
+
+For the completed function
+$s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s)$, positivity of
+\eqref{eq:Q} for all $X$ is the Weil-positivity target of the existing
+audit. Since $\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$, that target
+includes RH and its Dirichlet beta companion. The present calculations
+start from \eqref{eq:Q}; they do not assume its global positivity.
+
+\section{What an exact mixed Gram entry requires}
+
+\begin{theorem}[Orthogonal-remainder criterion]\label{thm:orthogonal}
+Let $\mathcal V$ be a complex vector space. Suppose $F,E:\mathcal V\to
+\mathcal H$ are linear maps into a positive Hilbert space satisfying
+\begin{equation}
+ \langle Fg,Fh\rangle=G[g,h],\quad
+ \langle Eg,Eh\rangle=M[g,h],\quad
+ \langle Fg,Eh\rangle=M[g,h]. \label{eq:joint}
+\end{equation}
+Then $D=F-E$ satisfies
+\begin{equation}
+ D\mathcal V\perp\overline{E\mathcal V},\qquad
+ \langle Dg,Dh\rangle=G[g,h]-M[g,h]. \label{eq:orthogonal}
+\end{equation}
+Conversely, an explicit feature map $R$ for $M$ and an explicit feature
+map $D$ for $G-M$ give a joint realization by
+\begin{equation}
+ E g=(R g,0),\qquad F g=(R g,D g). \label{eq:stack}
+\end{equation}
+If the range of $E$ is dense in $\mathcal H$, then every joint realization
+in that same $\mathcal H$ has $F=E$ and $G=M$.
+\end{theorem}
+\begin{proof}
+Subtract the second mixed pairing from the third to obtain
+$\langle(F-E)g,Eh\rangle=0$ for every $g,h$. Expanding the squared
+difference, and using Hermitian symmetry for the other mixed term, gives
+\eqref{eq:orthogonal}. The formulas \eqref{eq:stack} verify the converse
+directly. Orthogonality to a dense range forces $Dg=0$.
+\end{proof}
+
+The compact degree-three section kernel is
+\begin{equation}
+ K_+(Z,W)=\langle Z,W\rangle^3
+   =\sum_{|\beta|=3}\Phi_\beta(Z)\overline{\Phi_\beta(W)},\qquad
+ \Phi_\beta(Z)=\sqrt{3!/\beta!}\,Z^\beta.
+\end{equation}
+Its tensor grades give the positive Hilbert space
+$\mathcal H_+^\infty=\widehat\bigoplus_{n\ge0}H^0(\CP^2,\mathcal O(3n))$.
+An actual compact-kernel solution must specify the coefficients of $F_Xg$
+and $E_Xg$ in these grades, prove square summability, and verify all three
+pairings in \eqref{eq:joint}. Existence of a positive ambient space supplies
+none of those coefficient identities on its own.
+
+\begin{remark}[The role of the extra response]
+The extra response is an orthogonal remainder with a prescribed norm.
+Adding unused compact grades provides room for it, but does not determine
+its magnitude. Taking $(G_X-M_X)^{1/2}$ would require the desired positivity
+in advance. Likewise, imposing an arbitrary contraction, clipping negative
+eigenvalues, or rescaling the mixed block changes the problem.
+The theorem is a criterion for a construction, not that construction.
+\end{remark}
+
+\section{A translation-difference factorization of the Gamma term}
+
+\begin{proposition}[Exact continuous-edge identity]\label{prop:continuous}
+Set $k(t)=e^{-t/2}/(1-e^{-t})=1/(2\sinh(t/2))$ for $t>0$. Then
+\begin{equation}
+ \frac1{2\pi}\int_\R(w(\xi)+\alpha)|\widehat g(\xi)|^2\dd\xi
+   =\int_0^\infty k(t)\norm{g-\tau_tg}_2^2\dd t. \label{eq:dirichlet}
+\end{equation}
+For $g$ supported in $I_X$, this becomes
+\begin{equation}
+ \int_0^X k(t)\norm{g-\tau_tg}_2^2\dd t+L_X\norm{g}_2^2,
+ \qquad L_X=2\log\coth(X/4). \label{eq:supporttail}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The digamma difference formula \cite{DLMF}, equivalently its convergent partial
+fractions, gives
+\[
+ w(\xi)+\alpha=2\int_0^\infty k(t)(1-\cos(\xi t))\dd t.
+\]
+Plancherel gives
+$\norm{g-\tau_tg}_2^2=(2\pi)^{-1}\int 2(1-\cos(\xi t))
+|\widehat g(\xi)|^2\dd\xi$. Tonelli proves \eqref{eq:dirichlet}.
+The difference is $O(t)$ in $L^2$ near zero for these smooth functions,
+and $k$ decays exponentially at infinity. For $t\ge X$ the two supports
+are disjoint, so the squared difference is $2\norm{g}_2^2$. Finally,
+$\int_X^\infty k(t)\dd t=\log\coth(X/4)$.
+\end{proof}
+
+This representation uses the Gamma term already present in the arithmetic
+response. It introduces neither a new physical field nor an adjustable
+kernel. It places the continuous Gamma edges and discrete prime edges in
+a common language of translated responses.
+
+\section{An unconditional small-support joint Gram realization}
+
+Assume $X<\log2$, so $E_X$ is empty. In $L^2(I_X)$ put
+$b_\pm(t)=e^{\pm t/2}$ and $s_X=2\sinh(X/2)$. The normalized vectors
+\begin{equation}
+ u_e=\frac{b_++b_-}{\sqrt{2(s_X+X)}},\qquad
+ u_o=\frac{b_+-b_-}{\sqrt{2(s_X-X)}}
+\end{equation}
+are orthonormal. Write $P_e,P_o$ for their rank-one projections and
+$P_\perp=I-P_e-P_o$.
+
+\begin{lemma}[Exact reciprocal endpoint eigenvalues]
+The quadratic form $2\operatorname{Re}(a_+\overline{a_-})$ has
+eigenvalue $\beta_e=X+s_X$ on $u_e$, eigenvalue $\beta_o=X-s_X$ on
+$u_o$, and is zero on their orthogonal complement.
+\end{lemma}
+\begin{proof}
+One has $\norm{b_\pm}^2=s_X$ and $\langle b_+,b_-\rangle=X$.
+Apply the rank-two operator
+$g\mapsto\langle g,b_-\rangle b_++\langle g,b_+\rangle b_-$ to
+$b_++b_-$ and $b_+-b_-$.
+\end{proof}
+
+\begin{theorem}[Explicit positive seed factorization]\label{thm:seed}
+Let $c=L_X-\alpha$. Whenever $0<X<\log2$ and $c+\beta_o\ge0$, the map
+\begin{equation}
+ D_Xg=\left(
+  \bigl[\sqrt{k(t)}(g-\tau_tg)\bigr]_{0<t<X},\,
+  \sqrt c\,P_\perp g,\,
+  \sqrt{c+\beta_e}\,P_e g,\,
+  \sqrt{c+\beta_o}\,P_o g
+ \right) \label{eq:explicitD}
+\end{equation}
+is a linear map into a positive direct-sum Hilbert space and obeys
+$Q_X[g]=\norm{D_Xg}^2$. This holds for every $0<X\le1/8$.
+Together with \eqref{eq:R} and \eqref{eq:stack}, it gives an unconditional
+joint Gram realization of $G_X,M_X$ on these support widths.
+\end{theorem}
+\begin{proof}
+Since $\beta_o<0$, the hypothesis implies $c\ge0$; all square roots
+in \eqref{eq:explicitD} are of known nonnegative scalar quantities.
+Insert \eqref{eq:supporttail} and the endpoint eigendecomposition into
+\eqref{eq:Q}. Orthogonality of the three projections proves the identity.
+Both $L_X$ and $\beta_o$ decrease with $X$, so it suffices to check $X=1/8$.
+The elementary bounds
+\[
+ \gamma_{\rm E}<0.6,\quad .69<\log2<.7,\quad
+ \log\pi<1.15,\quad 2\sinh(1/16)-1/8<.01
+\]
+give $\alpha<6.3$, $L_{1/8}>2\log32>6.9$, and
+$\beta_o>-.01$. Hence $c+\beta_o>.59$.
+For example, the first constant bound follows from
+$\gamma_{\rm E}<H_{32}-\log32$, $H_{32}<4.059$ and $\log2>.692$;
+the logarithm and hyperbolic bounds follow from their elementary series.
+\end{proof}
+
+At $X=1/8$, the exact scalar margin is approximately $0.7155614791$.
+This is a proof for every test function of that support width, not a finite
+matrix test. It is still prime-free. Moreover, \eqref{eq:explicitD} is a
+response-space factorization; its coefficients have not been identified
+with specific compact-kernel grades. An abstract Hilbert-space embedding
+into $\mathcal H_+^\infty$ would not establish that identification.
+
+\section{The first mixed arithmetic window}
+
+Choose $X_0=\log10$. The Gaussian prime powers in this window are
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$e^{x_e}$ & $\ell_e$ & multiplicity & arithmetic type\\
+\midrule
+2 & $\log2$ & 1 & ramified\\
+4 & $\log2$ & 1 & ramified repetition\\
+5 & $\log5$ & 2 & split pair\\
+8 & $\log2$ & 1 & ramified repetition\\
+9 & $\log9$ & 1 & inert\\
+\bottomrule
+\end{tabular}
+\end{center}
+The norm-9 weight is $\log9=2\log3$, not $\log3$; the norm-5 edge occurs
+twice. At $X=\log9$ the inert shift equals the support width and
+$\langle\tau_{\log9}g,h\rangle=0$ for all test functions in $I_X$.
+The larger choice $\log10$ makes that cross term participate,
+without adding another prime power. No finite list of zeta zeros is used.
+
+Let
+\begin{equation}
+ \phi_n(t)=\sqrt{2/X}\sin(k_n(t+X/2)),\quad k_n=n\pi/X,\quad p_n=(-1)^n.
+\end{equation}
+These zero-extended sine functions belong to $H^1(\R)$ and to the logarithmic
+Gamma form domain. They can be approximated by interior smooth functions
+in the relevant form norm. Their finite span is a test subspace, not the
+whole support-filtered space.
+
+\subsection{The Gamma integral without a frequency cutoff}
+
+\begin{proposition}[Exact Gamma matrix]\label{prop:gammamatrix}
+The matrix $W_{mn}=(2\pi)^{-1}\int w\widehat\phi_m
+\overline{\widehat\phi_n}$ satisfies
+\begin{equation}
+ W_{mn}=w(k_n)\delta_{mn}
+ -\frac{4k_mk_n}{X}\mathbf1_{p_m=p_n}
+ \sum_{r=0}^\infty
+ \frac{1-p_n e^{-a_rX}}{(a_r^2+k_m^2)(a_r^2+k_n^2)},\qquad a_r=r+1/2.
+ \label{eq:gammaexact}
+\end{equation}
+In particular, the boundary correction is not obtained merely by sampling
+$w$ at the sine frequencies.
+\end{proposition}
+\begin{proof}
+The digamma difference gives
+$w(\xi)+\alpha=2\sum_r(1/a_r-a_r/(a_r^2+\xi^2))$.
+The second multiplier has integral kernel $e^{-a_r|t-u|}/2$. On $0<y<X$,
+direct integration gives
+\[
+ \int_0^X e^{-a|y-v|}\sin(k_nv)\dd v
+ =\frac{2a\sin(k_ny)+k_ne^{-ay}-p_nk_ne^{-a(X-y)}}{a^2+k_n^2}.
+\]
+Taking the sine inner products yields a diagonal term
+$a/(a^2+k_n^2)$ and a correction
+$k_mk_n(1+p_mp_n)(1-p_ne^{-aX})/
+[X(a^2+k_m^2)(a^2+k_n^2)]$.
+Sum the difference multipliers, and subtract $\alpha I$, to obtain
+\eqref{eq:gammaexact}. The boundary correction converges absolutely.
+\end{proof}
+
+The non-exponential sum is available in closed form. Set
+\begin{align}
+ S(k)&=\frac{\pi\tanh(\pi k)}{2k},\\
+ H_{mn}&=\frac{S(k_m)-S(k_n)}{k_n^2-k_m^2}\quad(m\ne n),\\
+ H_{nn}&=\frac{\pi\tanh(\pi k_n)}{4k_n^3}
+      -\frac{\pi^2\operatorname{sech}^2(\pi k_n)}{4k_n^2}.
+\end{align}
+Then $H_{mn}=\sum_r[(a_r^2+k_m^2)(a_r^2+k_n^2)]^{-1}$.
+Indeed, the digamma reflection formula gives
+$\sum_r(a_r^2+k^2)^{-1}=S(k)$; partial fractions and differentiation
+give the two cases. Consequently only the exponential term in
+\eqref{eq:gammaexact} needs numerical summation.
+
+\begin{proposition}[Explicit exponential remainder bound]
+On the first $d$ sine modes, retaining $0\le r<R$ in the exponential sum
+gives a Gamma-matrix error of operator norm at most
+\begin{equation}
+ \varepsilon_{X,d,R}
+ =\frac4X\left(\sum_{n=1}^d k_n^2\right)
+ \frac{e^{-(R+1/2)X}}{(R+1/2)^4(1-e^{-X})}. \label{eq:tail}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each parity block of the omitted term is a signed sum of rank-one matrices
+with vectors $v_{r,n}=k_n/(a_r^2+k_n^2)$. Bound
+$\norm{v_r}^2\le\sum_n k_n^2/a_r^4$, use $a_r\ge R+1/2$, and sum the
+remaining exponential geometric series. The two parity blocks are orthogonal;
+the displayed total-mode bound dominates both.
+\end{proof}
+
+\subsection{The other matrix entries}
+
+The endpoint coefficients are exactly
+\begin{equation}
+ a_\sigma(\phi_n)=\sqrt{2/X}\,e^{-\sigma X/4}
+ \frac{k_n(1-p_ne^{\sigma X/2})}{k_n^2+1/4},\quad \sigma=\pm1.
+\end{equation}
+For $0\le x<X$, the translation matrix is
+\begin{align}
+ B_{mn}(x)&=\frac1X\left[C(k_m-k_n,k_nx)-C(k_m+k_n,-k_nx)\right],\\
+ C(\omega,b)&=(X-x)\cos\bigl(\omega(X+x)/2+b\bigr)
+ \operatorname{sinc}\bigl(\omega(X-x)/2\bigr),
+\end{align}
+where $\operatorname{sinc}(z)=\sin z/z$ with its continuous value at zero.
+For $x\ge X$ put $B(x)=0$. Thus
+$\mathcal A_d=\sum_e\ell_er_e(B(x_e)+B(x_e)^T)$.
+All entries follow by integrating the product of two sine functions.
+
+If $a_\pm$ now denote their coefficient vectors, the finite matrices are
+\begin{align}
+ G_d&=W_d+(\alpha+c_X)I+(a_++a_-)(a_++a_-)^T,\\
+ M_d&=(\alpha+c_X)I+\mathcal A_d+a_+a_+^T+a_-a_-^T,\\
+ Q_d&=W_d+a_+a_-^T+a_-a_+^T-\mathcal A_d=G_d-M_d.
+\end{align}
+The exact mixed block is tested through the congruence
+\begin{equation}
+ \begin{pmatrix}I&-I\\0&I\end{pmatrix}
+ \begin{pmatrix}G_d&M_d\\M_d&M_d\end{pmatrix}
+ \begin{pmatrix}I&0\\-I&I\end{pmatrix}
+ =\begin{pmatrix}Q_d&0\\0&M_d\end{pmatrix}. \label{eq:congruence}
+\end{equation}
+No factorization of $Q_d$ is assumed in this calculation.
+
+\section{Numerical results and what they establish}
+
+The independent script \texttt{audit\_joint\_gram.py} uses the fixed prime
+packet above and \eqref{eq:gammaexact}. It does not import zero data, alter
+the coefficient of the mixed block, or replace eigenvalues by their positive
+parts. With $X=\log10$ and $R=48$:
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+dimension $d$ & smallest eigenvalue of $Q_d$ & bound \eqref{eq:tail}\\
+\midrule
+2 & $8.47283466\times10^{-3}$ & $1.03\times10^{-54}$\\
+4 & $1.88176391\times10^{-4}$ & $6.16\times10^{-54}$\\
+8 & $6.94264116\times10^{-7}$ & $4.19\times10^{-53}$\\
+18 & $1.10985348\times10^{-7}$ & $4.33\times10^{-52}$\\
+48 & $8.98993428\times10^{-8}$ & $7.81\times10^{-51}$\\
+96 & $8.58036716\times10^{-8}$ & $6.15\times10^{-50}$\\
+192 & $8.17935829\times10^{-8}$ & $4.88\times10^{-49}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed tail bound covers only the omitted analytic series. It does
+not bound floating-point roundoff, digamma evaluation error, eigensolver
+error, or omitted sine modes. The finite positivity observations are
+numerical diagnostics, not interval-certified inequalities.
+
+The two-mode example is particularly transparent:
+\begin{align}
+ G_2&\approx\operatorname{diag}(20.2028348,14.4868308),\\
+ M_2&\approx\operatorname{diag}(20.1943620,14.4589217),\\
+ Q_2&\approx\operatorname{diag}(0.00847283466,0.0279091265).
+\end{align}
+Reflection symmetry makes the cross-parity entries vanish; it is preserved
+in the full calculation. For this example the inert adjacency has norm
+approximately $0.00183153$, so it is genuinely being tested.
+
+Twelve regression tests verify the packet, endpoint coefficients, translation
+integrals, compact degree-three Gram identity, full mixed-block congruence,
+reflection symmetry, the explicit seed map, and two independent checks of the Gamma matrix.
+They also confirm that positive diagonals can give an indefinite joint
+block: $G=[1],M=[2]$ is a counterexample to that inference.
+
+\section{The remaining compact-kernel construction}
+
+Three results are now distinct. The orthogonal-remainder criterion is exact.
+The prime-free factorization of Theorem~\ref{thm:seed} is unconditional.
+The first complete arithmetic window has positive finite sections in the
+tests above. No response maps in the compact tensor grades have yet been
+shown to realize the full arithmetic mixed block.
+
+The next construction must identify, from the compact-dual kernel and its
+arithmetic correspondences, which response coefficients form $R_Xg$ and
+which form an orthogonal $D_Xg$. Their inner products must reproduce the
+Gamma contribution, the endpoint pair, and every prime repetition with
+the coefficients in \eqref{eq:Q}. A normalized sum-channel projection that
+produces $R_X/\sqrt2$ does not solve this identity; multiplying it by
+$\sqrt2$ does not preserve orthogonal contractivity.
+
+A rigorous completion of the finite-window numerical evidence is also
+well specified. If a finite-mode projection splits the full form as
+\[
+ Q_X=\begin{pmatrix}Q_{00}&B\\B^*&Q_{11}\end{pmatrix},
+ \qquad Q_{11}\ge bI>0,
+\]
+then the independently verified inequality
+$Q_{00}-b^{-1}BB^*\ge0$ suffices for full positivity, by completing the
+square. Neither the complementary-mode bound nor this Schur estimate has
+been proved here. Positive finite sections alone do not provide them.
+
+For different cutoffs $Y\ge X$, the arithmetic identity gives
+$Q_Y[g,h]=Q_X[g,h]$ on $C_c^\infty(I_X)$. A proposed compact realization
+must respect this compatibility. Small-support positivity cannot be glued
+by ignoring mixed pairings between separated pieces. Ultimately all support
+widths, rather than a single finite matrix or window, must be covered.
+
+\begin{thebibliography}{9}
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\S\S5.5 and 5.9 (digamma reflection and integral formulas),
+\url{https://dlmf.nist.gov/5.5}, \url{https://dlmf.nist.gov/5.9}.
+\bibitem{Weil}
+A.~Weil, Sur les formules explicites de la theorie des nombres premiers,
+\emph{Comm. Sem. Math. Univ. Lund}, supplementary volume (1952), 252--265.
+\bibitem{ConnesConsani}
+A.~Connes and C.~Consani, Weil positivity and trace formula, the
+archimedean place, \emph{Selecta Mathematica} 27 (2021), article 77,
+\url{https://arxiv.org/abs/2006.13771}.
+\end{thebibliography}
+\end{document}

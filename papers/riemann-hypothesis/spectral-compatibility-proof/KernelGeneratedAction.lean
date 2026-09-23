@@ -42,6 +42,32 @@ theorem signedKernel_origin (eps : ℤ) (w : CompactChart) :
     signedKernel eps (0, 0) w = 1 := by
   simp [signedKernel, chartOverlap]
 
+theorem signedKernel_hermitian (eps : ℤ) (z w : CompactChart) :
+    signedKernel eps w z = star (signedKernel eps z w) := by
+  simp [signedKernel, chartOverlap, mul_comm]
+
+/-- Diagonal kernel self-composition and the integrated squared kernel section
+are the same evaluation. This is not the square of a single Taylor coefficient;
+identifying the integral with K(z,z) additionally uses kernel reproduction. -/
+theorem kernelSectionAction_diagonal_evaluation (eps : ℤ) (z : CompactChart) :
+    kernelSectionAction eps (fun w => signedKernel eps w z) z =
+      ∫ w, (Complex.normSq (signedKernel eps z w) : ℂ) ∂signedSectionMeasure eps := by
+  unfold kernelSectionAction
+  apply integral_congr_ae
+  filter_upwards [] with w
+  rw [signedKernel_hermitian eps z w]
+  exact Complex.mul_conj _
+
+/-- Scaling that same kernel section contributes its squared modulus to the
+evaluated self-composition. No arithmetic germ is identified with the section. -/
+theorem kernelSectionAction_scaled_diagonal_evaluation (eps : ℤ) (d : ℂ)
+    (z : CompactChart) :
+    (∫ w, (Complex.normSq (d * signedKernel eps z w) : ℂ) ∂signedSectionMeasure eps) =
+      (Complex.normSq d : ℂ) * kernelSectionAction eps (fun w => signedKernel eps w z) z := by
+  rw [kernelSectionAction_diagonal_evaluation]
+  simp only [Complex.normSq_mul, Complex.ofReal_mul]
+  exact integral_const_mul _ _
+
 /-- Evaluation at the reference point is the actual input integral, not the
 input's constant Taylor coefficient or a prescribed return coefficient. -/
 theorem kernelSectionAction_origin (eps : ℤ) (f : CompactChart → ℂ) :
@@ -64,6 +90,42 @@ theorem kernelSectionAction_scale (eps : ℤ) (d : ℂ) (f : CompactChart → �
       funext w
       ring
     _ = _ := integral_const_mul d _
+
+/-- The section-state candidate in section-state-candidate.tex, eq:sec-candidate.
+Both components use the section integral. This does not assert full DRK
+admission or replace the first component by its expected reproduced value. -/
+noncomputable def kernelSectionStateCandidate (eps : ℤ) (f : CompactChart → ℂ) :
+    (CompactChart → CompactChart → ℂ) × (CompactChart → ℂ) :=
+  (fun z w => kernelSectionAction eps (fun u => signedKernel eps u w) z,
+    kernelSectionAction eps f)
+
+/-- In this specified candidate, scaling content does not scale the maintained
+kernel composition. The section response retains its calculated multiplier. -/
+theorem kernelSectionStateCandidate_scale (eps : ℤ) (d : ℂ) (f : CompactChart → ℂ) :
+    kernelSectionStateCandidate eps (fun u => d * f u) =
+      ((kernelSectionStateCandidate eps f).1,
+        fun z => d * (kernelSectionStateCandidate eps f).2 z) := by
+  apply Prod.ext
+  · rfl
+  · funext z
+    exact kernelSectionAction_scale eps d f z
+
+/-- Contract two scaled kernel-section families before comparing with closure.
+The coefficient is c * conj(d); self-pairing (c = d) gives a squared modulus. -/
+theorem kernelSectionAction_paired_composition (eps : ℤ) (c d : ℂ)
+    (z w : CompactChart) :
+    (∫ u, (c * signedKernel eps z u) * star (d * signedKernel eps w u)
+      ∂signedSectionMeasure eps) =
+      (c * star d) * kernelSectionAction eps (fun u => signedKernel eps u w) z := by
+  unfold kernelSectionAction
+  calc
+    _ = ∫ u, (c * star d) * (signedKernel eps z u * signedKernel eps u w)
+        ∂signedSectionMeasure eps := by
+      apply integral_congr_ae
+      filter_upwards [] with u
+      rw [star_mul, ← signedKernel_hermitian eps w u]
+      ring
+    _ = _ := integral_const_mul _ _
 
 theorem kernelDensityAction_scale (eps : ℤ) (d : ℝ) (f : CompactChart → ℝ)
     (z : CompactChart) :
@@ -107,8 +169,13 @@ example (eps : ℤ) (f : CompactChart → ℂ) (z : CompactChart) :
 end CompactDualSpectrum
 
 #print axioms CompactDualSpectrum.kernelSectionAction_origin
+#print axioms CompactDualSpectrum.signedKernel_hermitian
+#print axioms CompactDualSpectrum.kernelSectionAction_diagonal_evaluation
+#print axioms CompactDualSpectrum.kernelSectionAction_scaled_diagonal_evaluation
 #print axioms CompactDualSpectrum.kernelDensityAction_origin
 #print axioms CompactDualSpectrum.kernelSectionAction_scale
+#print axioms CompactDualSpectrum.kernelSectionStateCandidate_scale
+#print axioms CompactDualSpectrum.kernelSectionAction_paired_composition
 #print axioms CompactDualSpectrum.kernelDensityAction_scale
 #print axioms CompactDualSpectrum.kernelSectionAction_squared_readout
 #print axioms CompactDualSpectrum.kernelDensityAction_squared_input

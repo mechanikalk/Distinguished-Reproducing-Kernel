@@ -58,14 +58,20 @@ entire formal response. Neither component is assigned its desired output. -/
 theorem noncompactKernelResponseStep_first_return (f : PowerSeries ℂ) :
     noncompactKernelResponseStep (noncompactCoefficient, f) =
       (noncompactCoefficient, f) := by
+  -- Every reproduction multiplier is derived to be one, in both outputs.
+  have hunit (m : ℕ) :
+      noncompactCoefficient m * angularMoment m * noncompactRadialMoment m = 1 :=
+    noncompact_section_multiplier m
   apply Prod.ext
   · funext m
     change (noncompactCoefficient m * angularMoment m * noncompactRadialMoment m) *
       noncompactCoefficient m = noncompactCoefficient m
-    rw [noncompact_section_multiplier, one_mul]
+    rw [hunit m, one_mul]
   · apply PowerSeries.ext
     intro m
-    simp [noncompactKernelResponseStep, noncompact_section_multiplier]
+    simp only [noncompactKernelResponseStep, PowerSeries.coeff_mk]
+    rw [hunit m]
+    simp
 
 theorem noncompactKernelResponseStep_recursion (f : PowerSeries ℂ) (n : ℕ) :
     noncompactKernelResponseStep^[n] (noncompactCoefficient, f) =

@@ -1,0 +1,704 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,tabularx,array,xcolor}
+\definecolor{linkblue}{RGB}{24,64,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={No Free Parameters: The Fixed Point Law},
+ pdfauthor={Karl J. Kreder III},
+ pdfsubject={Joint closure restrictions, complex hyperbolic geometry, and the compact-dual kernel; proposed revision}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RH}{\mathbb{RH}}
+\newcommand{\QH}{\mathbb{HH}}
+\newcommand{\OH}{\mathbb{OH}}
+\newcommand{\TK}{T_K}
+\newcommand{\SK}{\mathcal S_K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{No Free Parameters: The Fixed Point Law\\[4pt]
+\large Joint closure restrictions and the compact-dual kernel}
+\author{Karl J. Kreder III}
+\date{September 11, 2026\\[3pt]\small Proposed revision}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Fixed Point Law concerns the geometry compatible with the joint
+requirements of exact reproductive closure. A maintained kernel, its
+generated closure operator, and admitted whole states must satisfy the same
+pair-valued closure law, with the kernel properly carried by both input and
+output. We collect the developed restrictions into one simultaneous test,
+including intrinsic first-order absorption, a canonical phase channel, and
+exhaustion of the complete horizontal response. The real vertical phase line
+and the horizontal response are distinguished throughout. In the scalar
+description, a two-dimensional real return algebra, nontrivial exact periodic
+return, and cyclic exhaustion together force the horizontal response to be
+one complex line. The joint geometric test leaves only $\CH^2$ among the
+noncompact rank-one symmetric boundary models. A complementary recognition
+theorem identifies any complete simply connected homogeneous K\"ahler
+realization of the specified common response structure with $\CH^2$, up to
+metric scale. We then identify its compact dual and develop the positive
+determinant-line kernel representation. The determinant transformation law
+fixes the signed weight-three pair, and direct monomial calculations prove
+its exact reproduction on both branches. The compact kernel is a section
+kernel of $\mathcal O(3)$ on $\CP^2$. These results identify the geometry
+and its kernels under the stated response and determinant representation
+conditions. They do not assert existence of a full admissible closure
+solution.
+\end{abstract}
+\noindent\textbf{Keywords:} exact closure; distinguished reproducing kernel;
+first-order response; complex hyperbolic geometry; compact dual;
+anticanonical bundle; reproducing kernel.
+
+\section{Introduction}
+
+A reproducing kernel links evaluation and comparison. Classical theory
+allows a Hilbert space to determine its reproducing kernel and, conversely,
+a positive kernel to determine its reproducing-kernel Hilbert space
+\cite{Aronszajn,PaulsenRaghupathi}. The Distinguished Reproducing Kernel
+(DRK) asks a further question: can a maintained kernel, the whole states
+carrying it, and the operator through which they close be realized together?
+The foundational formulation develops this reproductive co-determination
+and its necessary restrictions \cite{DRKFoundation}. Its logical motivation
+is that the standing of the objects and the rule acting on them should be
+accounted for within the same closure datum \cite{Logicality}.
+
+The Fixed Point Law addresses the geometric identification question. The
+kernel is fixed under reproduction, while the state component records the
+produced state:
+\begin{equation}
+ \TK(\Sigma)=(K,\Sigma'),\qquad
+ K\subsetneq\Sigma,\quad K\subsetneq\Sigma'.
+ \label{eq:datum}
+\end{equation}
+The operator $\TK$ is generated with the maintained kernel and the admitted
+states. Writing its subscript does not by itself establish that generation.
+Likewise, ordinary reproduction on a selected domain does not settle the
+joint closure question.
+
+The intended geometric conclusion has the form
+\begin{equation}
+ \text{a geometry satisfies the full joint closure requirements}
+ \quad\Longrightarrow\quad
+ \text{its geometry is }\CH^2.
+ \label{eq:target}
+\end{equation}
+Such a necessity statement need not construct an admissible solution. Its
+substantive task is to exclude incompatible geometries using requirements
+that concern one and the same candidate. We extend that identification to
+the kernel pair in a specified geometric representation: the positive
+determinant line, formed from the full complex tangent or cotangent space.
+This provides a concrete relation between the kernel weight, the metric
+determinant, and the reproducing norm.
+
+The conjunction is essential. A complex scalar algebra can act on many
+complex dimensions; complete single-channel exhaustion restricts that
+action. A boundary can have a nonzero vertical response; canonicity restricts
+which response can be used without a further choice. These restrictions are
+applied together. Their presentation in separate sections does not make
+them independent selection tests or require each to select the geometry by
+itself.
+
+Table~\ref{tab:joint} states the common test. The scalar calculation gives a
+precise meaning to horizontal exhaustion. Table~\ref{tab:geometry} then
+displays the joint exclusions in the rank-one symmetric comparison class.
+Theorem~\ref{thm:recognition} provides a second identification through the
+common response algebra and its K\"ahler metric, without assuming symmetry
+in advance. Sections~\ref{sec:dual-kernel}--\ref{sec:kernel-reproduction}
+identify the compact dual, derive the signed kernel from determinant
+compatibility, and verify its reproducing measures. This develops the
+weight-three formulas used in the compact-dual invariant calculus
+\cite{CompactInvariants}, where they occur within a larger integer-weight
+family. The scope of the geometric and kernel identifications is addressed
+in Section~\ref{sec:scope}.
+
+\section{One closure datum and its admitted history}
+\label{sec:datum}
+
+Fix a putative realization with nonzero maintained kernel $K$. Let $W_K$
+denote the whole states on which the candidate operator is technically
+well-defined, and let $D_K\subset W_K$ denote its admitted states. These
+sets are distinguished because a well-defined calculation does not alone
+provide closure-produced admission.
+
+\begin{definition}[Admitted reproductive realization]
+The nonempty admitted domain is realized with $K$ and $\TK$. Every
+$\Sigma\in D_K$ properly carries $K$ and has a predecessor in that same
+domain:
+\begin{equation}
+ K\subsetneq\Sigma,\qquad
+ \exists\,\Sigma_-\in D_K:\quad \TK(\Sigma_-)=(K,\Sigma).
+ \label{eq:predecessor}
+\end{equation}
+A reproductive event is an event \eqref{eq:datum} with
+$\Sigma,\Sigma'\in D_K$. The whole realization is reproductive when every
+admitted state has such an admitted successor under the same operator.
+\end{definition}
+
+These conditions hold simultaneously; admission is not a procedure that
+starts from an arbitrary first state and supplies its history afterward.
+
+The two proper-carriage requirements in \eqref{eq:datum} ensure that neither
+whole state is exhausted by $K$. They do not assert
+$\Sigma\subsetneq\Sigma'$. In particular, first-order geometric response
+must be identified in the candidate closure calculation; it is not inferred
+from an inclusion between its input and output.
+
+\begin{proposition}[Exact return and continued admission]
+For a reproductive event, the maintained kernel component is $K$ itself,
+and the produced state is available as an admitted input for the same
+operator. If the realized kernel component, after the normalization specified
+by the datum, is $cK$ with $c\ne1$, an additional adjustment does not verify
+that event's exact return.
+\end{proposition}
+\begin{proof}
+The first claim is the first component of \eqref{eq:datum}; the second is
+$\Sigma'\in D_K$. Since $K\ne0$, replacing $K$ by $cK$ changes the first
+component unless $c=1$. A newly introduced adjustment changes the prescribed
+operation and does not change the value of the original event.
+\end{proof}
+
+In an integral representation, technical well-posedness includes the
+existence of the regularized value and agreement under equivalent
+presentations of the same event. Such agreement is an intrinsic-closure
+restriction. It is distinct from proving convergence of a particular
+integral, as explained in the foundational paper
+\cite{DRKFoundation}. The geometric exclusions do not require an explicit
+construction of that integral.
+
+\section{The simultaneous closure test}
+\label{sec:joint}
+
+We retain the seven-clause organization of the exact-closure test
+\cite{EarlierFPL}, with response spaces assigned distinct types. For a
+geometric candidate, $V_K$ denotes its complete distinguished vertical
+response and $L_K\subset V_K$ the real first-order phase line. The space
+$E_K$ denotes the complete horizontal first response. These are different
+components of one candidate response calculation.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{.065\textwidth}X@{}}
+\toprule
+Clause & Requirement on the same candidate realization \\
+\midrule
+C1 & Pair-valued reproductive closure \eqref{eq:datum}, with
+admission and prior closure as in \eqref{eq:predecessor}. \\
+C2 & Exact maintained-kernel return: the first component is $K$, with
+coefficient one in the maintained representative. \\
+C3 & The operator, admitted states, and response data are generated
+intrinsically with $K$; equivalent presentations describe the same event. \\
+C4 & The closure calculation is well-defined on admitted whole states;
+in an integral realization, its regularized value is stable. \\
+C5 & The first response contains a nonzero real phase line
+$L_K\subset V_K$ and a nonzero horizontal response $E_K$. \\
+C6 & The first-order phase channel is canonical for the same datum and
+requires no externally selected line, projection, weight, or counterterm. \\
+C7 & The response is exhausted: $V_K=L_K$, and the complete horizontal
+response is $E_K=\mathcal S_Ku_K\ne0$. In the scalar description,
+this same algebra satisfies the quadratic periodic return test
+\eqref{eq:scalar-test}. \\
+\bottomrule
+\end{tabularx}
+\caption{The joint closure test in the first-order response description.
+C5--C7 express the developed absorption and exhaustion requirements in
+separate vertical and horizontal spaces. All clauses concern one datum.}
+\label{tab:joint}
+\end{table}
+
+The scalar description of this test uses a primitive return generator $Q_K$
+and its real unital algebra
+\begin{equation}
+ \SK=\R[I,Q_K],\qquad \dim_\R\SK=2,
+ \qquad e^{\tau Q_K}=I\quad\text{for some }\tau>0,
+ \label{eq:scalar-test}
+\end{equation}
+where the exponential is nonconstant and its quadratic relation is
+independent of equivalent presentations. The action on $E_K$ is unital.
+Equations \eqref{eq:scalar-test} and $E_K=\SK u_K$ must refer to the same
+return channel. They specify the primitive quadratic, periodic response
+considered here. They are not asserted to follow from the pair-valued
+equation alone, and do not add a separate complex-field axiom to the DRK
+foundation.
+
+Canonicity is relative to the symmetries that preserve the candidate datum.
+If a group of presentation changes preserves $K$ and its complete response,
+it must preserve $L_K$ as a subspace. A line chosen by discarding part of
+$V_K$ violates the complete-response equality in C7, even if it can be made
+invariant under a smaller group. An invariant top exterior power does not
+substitute for a line inside the first-order response itself.
+
+\begin{remark}[The meaning of exhaustion]
+The equalities in C7 apply to the complete response, not to a selected
+submodule or a quotient chosen for convenience. The vertical line $L_K$
+has real dimension one. The conclusion that $E_K$ has complex dimension
+one will follow from the joint scalar test. In particular, we do not write
+$E_K=L_K$ or assign a complex dimension to the vertical real line.
+\end{remark}
+
+The clauses are requirements to be met by a proposed geometric realization,
+rather than a choice of geometry supplied as an input. Their use is
+conjunctive: a failed necessary clause excludes a candidate. Survival of the
+geometric clauses does not certify existence of its full closure datum.
+
+\section{Quadratic return and complete horizontal exhaustion}
+\label{sec:scalar}
+
+\begin{theorem}[Joint scalar and horizontal restriction]
+\label{thm:scalar}
+Suppose a candidate satisfies \eqref{eq:scalar-test} and C7, with
+$E_K=\SK u_K$ a nonzero unital module. There is a number $\omega>0$ such
+that
+\begin{equation}
+ Q_K^2=-\omega^2 I,\qquad
+ J_K:=\omega^{-1}Q_K,\qquad J_K^2=-I.
+ \label{eq:complex}
+\end{equation}
+Consequently $\SK\simeq\C$ and $E_K$ is one complex line over that
+generated scalar algebra.
+\end{theorem}
+\begin{proof}
+Because $\SK$ has dimension two and is generated by $Q_K$, the elements
+$I,Q_K$ are linearly independent and the minimal polynomial of $Q_K$ has
+degree two. Write it in its general form
+\[
+ p(t)=t^2-at-b,\qquad Q_K^2=aQ_K+bI.
+\]
+Represent $\SK$ faithfully on itself by left multiplication. The equality
+$e^{\tau Q_K}=I$ implies that every complex eigenvalue $\lambda$ of left
+multiplication by $Q_K$ satisfies $e^{\tau\lambda}=1$.
+
+If the roots of $p$ are real, both must be zero. Distinct real roots are
+therefore impossible. A repeated real root gives $p(t)=t^2$ and a nonzero
+nilpotent operator, whose exponential is $I+\tau Q_K\ne I$. A repeated
+nonreal root is impossible for a real quadratic polynomial. The remaining
+roots are a conjugate pair of nonzero purely imaginary numbers
+$i\omega,-i\omega$. Thus $a=0$, $b=-\omega^2$, and
+\eqref{eq:complex} follows. The algebra is the field
+$\R[t]/(t^2+\omega^2)\simeq\C$.
+
+Now consider $\SK\to E_K$, $s\mapsto su_K$. Exhaustion makes it
+surjective. If $s\ne0$ and $su_K=0$, multiplying by $s^{-1}$ gives
+$u_K=0$, a contradiction. The map is therefore injective as well.
+Hence $E_K\simeq\SK\simeq\C$ as a module.
+\end{proof}
+
+The field conclusion and the dimension conclusion use the joint conditions
+on one action. The existence of several complex coordinates by itself is
+irrelevant: on $\C^m$ with the scalar action, the submodule generated by one
+nonzero vector is one complex line and cannot exhaust $\C^m$ when $m>1$.
+
+\begin{corollary}[The exact half-return]
+For the return generator in Theorem~\ref{thm:scalar}, the least positive full
+period is $2\pi/\omega$ and
+\begin{equation}
+ e^{(\pi/\omega)Q_K}+I=0,
+ \qquad e^{\pi J_K}+I=0.
+ \label{eq:euler}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The convergent exponential series in the finite-dimensional algebra gives
+$e^{tQ_K}=\cos(\omega t)I+\sin(\omega t)J_K$.
+Independence of $I,J_K$ identifies the least full period and its half-return.
+\end{proof}
+
+Equation \eqref{eq:euler} is the Euler identity for the scalar structure
+selected by the joint return test. Normalizing $Q_K$ to $J_K$ changes the
+unit of the return parameter. It does not rescale the maintained kernel and
+does not establish a physical metric scale. Periodic scalar return also
+does not require the whole state history to be periodic.
+
+\section{The geometric conjunction table}
+\label{sec:rankone}
+
+For the standard noncompact rank-one symmetric boundary models, write
+\[
+ \mathfrak n_{\mathbb F}=H_{\mathbb F}\oplus V_{\mathbb F},
+ \qquad V_{\mathbb F}\simeq\operatorname{Im}\mathbb F.
+\]
+The distinguished vertical dimensions are $0,1,3,7$ for
+$\mathbb F=\R,\C,\HH,\OO$. For the complex family,
+$H_\C\simeq\C^{n-1}$. These are the usual horospherical response
+representations of the rank-one spaces \cite{Helgason,Knapp,Goldman}.
+We compare them using their complete response spaces, identifying
+$V_K$ with $V_{\mathbb F}$ and $E_K$ with $H_{\mathbb F}$ whenever
+the candidate has that boundary description.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{.15\textwidth}p{.10\textwidth}p{.24\textwidth}X@{}}
+\toprule
+Candidate & $\dim_\R V$ & Joint obstruction & Geometric result \\
+\midrule
+$\RH^n$ & $0$ & C5: no distinguished vertical phase line & Excluded. \\
+$\CH^1$ & $1$ & C5, C7: $E=0$ & Excluded. \\
+$\CH^2$ & $1$ & No obstruction in the vertical and horizontal test & Sole survivor in this class. \\
+$\CH^{n\ge3}$ & $1$ & C7: $\dim_\C E=n-1>1$ & Excluded. \\
+$\QH^n$ & $3$ & C7: vertical response is not one line; C6 also fails for full boundary isotropy & Excluded. \\
+$\OH^2$ & $7$ & C7: vertical response is not one line; C6 also fails for full boundary isotropy & Excluded. \\
+\bottomrule
+\end{tabularx}
+\caption{The geometric part of the simultaneous test. ``Survivor'' means
+not excluded by these necessary response conditions. C1--C4 still belong
+to the full test; this table does not assert a realized closure solution.}
+\label{tab:geometry}
+\end{table}
+
+\begin{theorem}[Geometric necessity in the rank-one comparison class]
+\label{thm:rankone}
+Let $M$ be a simply connected rank-one symmetric space of noncompact type with its
+standard boundary response. If that complete response satisfies C5--C7 and
+the scalar test \eqref{eq:scalar-test}, then $M$ is $\CH^2$, up to metric
+scale.
+\end{theorem}
+\begin{proof}
+The classification gives the real, complex, quaternionic, and octonionic
+families. The conjunction $0\ne L_K=V_K$ forces the distinguished vertical
+response to have real dimension one. The real family has zero such response,
+and the quaternionic and octonionic families have dimensions three and seven.
+Thus the surviving standard boundary description is complex. By
+Theorem~\ref{thm:scalar}, the complete horizontal response is one complex
+line. The identity $E_K=H_\C\simeq\C^{n-1}$ therefore gives $n-1=1$.
+Hence $n=2$.
+\end{proof}
+
+The canonicity condition supplies a compatible exclusion in the higher
+vertical dimensions: the quaternionic scalar isotropy rotates
+$\operatorname{Im}\HH\simeq\R^3$, and the octonionic boundary isotropy
+acts irreducibly on its seven-dimensional vertical representation. Neither
+action preserves a real line \cite{Helgason,Knapp}. This statement uses the
+full standard isotropy. If the candidate kernel reduces that symmetry, its
+actual stabilizer must be used; the independent complete-response obstruction
+in C7 still applies when $V_K$ is the whole standard vertical response.
+
+For real hyperbolic space, the zero in the table refers to the distinguished
+vertical component. The horospherical algebra is abelian and its algebraic
+center is not zero. In dimension-one exceptional coincidences, the same
+space may have another family name or grading. None gives the required
+combination of a nonzero complex horizontal line and its one-dimensional
+vertical commutator response. In particular, $\CH^1$ has zero horizontal
+response even though its usual complex-family grading records a real
+vertical component.
+
+\section{Recognition from a common geometric response}
+\label{sec:recognition}
+
+The preceding classification compares a stated family. There is also a
+direct geometric recognition result. It is useful because it specifies
+which shared response data suffice for identification and does not assume
+that their geometry is symmetric.
+
+\begin{definition}[Homogeneous common response representation]
+\label{def:common}
+A candidate has such a representation when its geometry is the simply
+connected Lie group with a left-invariant positive K\"ahler structure
+$(g,J)$ and Lie algebra
+\begin{equation}
+ \mathfrak s=\R A\oplus E_K\oplus\R Z,
+ \qquad Z=JA,\qquad J|_{E_K}=J_K.
+ \label{eq:decomposition}
+\end{equation}
+Normalize $A$ to unit length, so $Z=JA$ is also unit. All of the following
+describe the same complete response:
+\begin{enumerate}
+\item $E_K$ satisfies the joint scalar and exhaustion conditions of
+Theorem~\ref{thm:scalar}.
+\item $\mathfrak n=E_K\oplus\R Z$ is a two-step nilpotent ideal, with
+nonzero bracket $[E_K,E_K]\subset\R Z$ and
+$[E_K,Z]=0$. Its central line is the phase line $L_K=V_K$.
+\item The radial action $D=\operatorname{ad}_A|_{E_K}$ preserves $E_K$,
+while $[A,Z]=\gamma Z$ for a real $\gamma$.
+There are no further tangent or response directions.
+\end{enumerate}
+\end{definition}
+
+This is a geometric representation of the proposed response requirements.
+In particular, the nonzero composition bracket, the radial action, and the
+global homogeneous representation are identified explicitly. They are not
+inferred solely from the scalar equality $e^{\tau Q_K}=I$. If a kernel
+description supplies a metric, $g$ in this definition is that same metric;
+substituting a separately chosen metric would not verify the representation.
+
+\begin{theorem}[Recognition of the common response geometry]
+\label{thm:recognition}
+Every geometric candidate with the representation in
+Definition~\ref{def:common} is holomorphically isometric, after a constant
+metric rescaling, to the complex hyperbolic plane of holomorphic sectional
+curvature $-1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:scalar} makes $E_K$ a complex line. Integrability of $J$
+and centrality of $Z$ in $\mathfrak n$ give, for $U\in E_K$,
+\[
+ 0=N_J(A,U)=-DU-JDJU.
+\]
+Thus $D$ commutes with $J|_{E_K}$ and has the form
+$D=\alpha I+\delta J$. Choose a unit vector $X\in E_K$ and set $Y=JX$.
+Each of the pairs $A,Z$ and $X,Y$ is orthonormal. The brackets read
+\begin{align}
+ [A,X]&=\alpha X+\delta Y,&
+ [A,Y]&=-\delta X+\alpha Y,\nonumber\\
+ [X,Y]&=bZ,& [A,Z]&=\gamma Z,
+ \qquad b\ne0.
+ \label{eq:general-brackets}
+\end{align}
+All other brackets between $X,Y,Z$ vanish. Applying the derivation identity
+to $[X,Y]$ gives $\gamma b=2\alpha b$, hence $\gamma=2\alpha$.
+
+Let $\omega(U,V)=g(JU,V)$ be the K\"ahler form. Its exterior derivative
+on left-invariant fields gives
+\begin{align}
+ 0=\dd\omega(A,X,Y)
+ &=-\omega([A,X],Y)+\omega([A,Y],X)-\omega([X,Y],A)\nonumber\\
+ &=b-2\alpha.
+ \label{eq:kahler-ratio}
+\end{align}
+Thus $b=2\alpha\ne0$. The two complex lines are also orthogonal, as a
+consequence of closedness. Indeed, put $\eta(U)=\omega(U,Z)$ for
+$U\in E_K$. Then
+\[
+ 0=\dd\omega(A,U,Z)=-\eta\bigl((3\alpha I+\delta J)U\bigr).
+\]
+Since $\alpha\ne0$, the map $3\alpha I+\delta J$ is invertible, so
+$\eta=0$. The identities $Z=JA$ and $JE_K=E_K$ now imply
+$E_K\perp\operatorname{span}\{A,Z\}$. Hence $A,X,Y,Z$ is an orthonormal
+basis. Replacing $A,Z$ by $-A,-Z$ if necessary makes $\alpha>0$.
+K\"ahler compatibility has fixed the relative metric and bracket data.
+
+The possible rotation $\delta J$ does not change the resulting metric
+geometry. To see this, write the simply connected group as
+$\R\ltimes N$, with $N$ the Heisenberg group and radial parameter $t$.
+Let $\theta_X,\theta_Y,\theta_Z$ be the left-invariant coframe of $N$
+corresponding to $X,Y,Z$. The horizontal rotation is an orthogonal
+automorphism of $N$ and commutes with the dilation. Consequently the metric
+in the coordinates $(t,n)$ is
+\begin{equation}
+ g=\dd t^2+e^{-2\alpha t}(\theta_X^2+\theta_Y^2)
+                  +e^{-4\alpha t}\theta_Z^2,
+ \label{eq:metric}
+\end{equation}
+independently of $\delta$. The horizontal complex structure is unchanged
+by that rotation, and $J\partial_t=e^{2\alpha t}Z^L$, where $Z^L$ is
+the central left-invariant field on $N$. Thus the identification of these
+coordinates with the model having $\delta=0$ preserves both $g$ and $J$.
+
+For that model, rescale the metric to $\widehat g=4\alpha^2g$.
+The corresponding orthonormal basis is
+$(A_0,X_0,Y_0,Z_0)=(A,X,Y,Z)/(2\alpha)$, and
+\begin{equation}
+ [A_0,X_0]=\tfrac12 X_0,\quad
+ [A_0,Y_0]=\tfrac12 Y_0,\quad
+ [A_0,Z_0]=Z_0,\quad [X_0,Y_0]=Z_0.
+ \label{eq:standard-brackets}
+\end{equation}
+Also $JA_0=Z_0$ and $JX_0=Y_0$. These are the metric and complex
+structure of the standard solvable model of $\CH^2$ with holomorphic
+sectional curvature $-1$ \cite[Definition~2.1]{HamadaEtAl}. The simply
+connected Lie group identification is global; left-invariant Riemannian
+metrics are complete. This proves the asserted holomorphic isometry.
+\end{proof}
+
+The rotation in \eqref{eq:general-brackets} is included because preservation
+of the central bracket fixes the ratio of dilation weights but does not
+forbid a horizontal rotation. Its removal above is a geometric isometry,
+not an extra exclusion imposed on the candidate.
+
+\begin{remark}[Phase and horizontal signs]
+In complex coordinates the normalized horizontal bracket can be written
+$[z,w]=\operatorname{Im}(\overline z w)Z_0$, with $Jz=iz$ and
+$JA_0=Z_0$. These conventions give $[1,i]=Z_0$ and the closed positive
+K\"ahler form used above. If instead the bracket is written
+$2\operatorname{Im}(z\overline w)Z$, the compatible radial convention is
+$Ja=-Z$; horizontal vectors $1,i$ then have squared lengths two when
+$a,Z$ have squared lengths one. The two descriptions agree after the
+basis change $(a,1/\sqrt2,i/\sqrt2,-Z)$.
+\end{remark}
+
+\input{compact-dual-kernel}
+
+\section{Scope of the geometric and kernel identification}
+\label{sec:scope}
+
+Theorems~\ref{thm:rankone} and \ref{thm:recognition} establish geometric
+necessity in explicitly identified classes. The first uses the complete
+standard rank-one boundary response. The second uses a complete homogeneous
+common response representation and derives its complex hyperbolic metric.
+They agree on the surviving geometry and provide different ways to check
+the geometric part of a proposed closure realization.
+Theorems~\ref{thm:det-kernel} and \ref{thm:exact-kernels} identify and
+reproduce the signed kernel in the determinant representation of that same
+geometry.
+
+\paragraph{Coverage.}
+To apply \eqref{eq:target} to every possible DRK geometry, one must also
+show that every candidate satisfying the full developed requirements admits
+one of these complete geometric descriptions, or exclude those outside
+them. In particular, cyclic first-order exhaustion alone is not a theorem
+of global homogeneity, and a tangent-space identification alone does not
+establish a global simply connected geometry. The results above do not
+supply that unrestricted coverage statement. This is a geometric
+identification question within the aim of the Fixed Point Law; it does not
+require constructing a full admissible solution.
+
+\paragraph{Compact and product models.}
+The common response representation is noncompact and has the normalized
+complex hyperbolic metric. The compact projective plane with its standard
+positive-curvature metric cannot replace it as the selected noncompact
+response geometry. Its role in Section~\ref{sec:dual-kernel} is the
+associated Cartan dual. This distinction uses the proved
+geometric structure, not the fact that projective coordinates are defined
+up to scale. Projective coordinates by themselves do not calculate a
+closure coefficient $c$ and do not prove failure of exact kernel return.
+
+Similarly, the bidisk with its product metric is not the common response
+geometry: a plane spanning its two factors has zero sectional curvature,
+whereas the standard complex hyperbolic plane has strictly negative
+sectional curvature \cite[Proposition~2.5]{HamadaEtAl}. If a candidate
+closure calculation on a product has two independent nonzero horizontal
+response modules, it also fails cyclic exhaustion. That last exclusion
+requires identifying the complete response of the same candidate, not
+merely observing that its coordinates have a product presentation.
+
+\paragraph{Global form and scale.}
+The simply connected hypothesis identifies $\CH^2$ itself. A local
+recognition result would also be compatible with suitable quotients, until
+the global requirements exclude them. Metric homothety is the equivalence
+in the present geometric identification: normalization to holomorphic
+sectional curvature $-1$ fixes a reference unit. The scalar normalization
+in \eqref{eq:complex} and the metric normalization in
+Theorem~\ref{thm:recognition} are distinct. An absolute physical scale
+would require a further link to the maintained kernel datum.
+
+\paragraph{Necessity and realization.}
+To identify the signed pair as the maintained DRK kernel in every candidate,
+the joint closure argument must identify its kernel sections with the
+positive determinant line, or otherwise establish
+\eqref{eq:det-covariance} for that kernel. This is the remaining link between
+the closure requirements and the representation used in the kernel theorem.
+The determinant calculation proves the consequence of that identification;
+intrinsic generation alone has not been used as a proof of it. Other tensor
+powers also have intrinsic geometric constructions.
+
+These questions do not require existence of a full admissible closure
+solution as a premise. Ordinary section reproduction in
+Theorem~\ref{thm:exact-kernels} verifies the kernel representation and its
+norm. The pair-valued operator $\TK$ and its admitted whole-state history
+remain subject to C1--C7. Kernel reproduction and whole-state closure have
+different mathematical content.
+
+\section{Conclusion}
+
+The Fixed Point Law tests geometric compatibility with a conjunction of
+closure restrictions. Exact kernel return, generated admission with prior
+history, intrinsic first-order absorption, canonicity, and complete response
+exhaustion concern the same putative realization.
+
+The scalar return and exhaustion conditions together select a complex
+horizontal line. The real phase line is a separate component. With the
+complete standard rank-one boundary response, these joint restrictions
+leave $\CH^2$ as the only possible geometry. With a homogeneous common
+response representation, their bracket, radial action, and K\"ahler
+compatibility identify the same geometry up to scale.
+
+The compact dual is $\CP^2$. In the positive determinant-line
+representation, covariance of the maintained kernel with the full complex
+Jacobian fixes the pair
+\[
+ K_\varepsilon(z,w)=(1+\varepsilon\langle z,w\rangle)^{3\varepsilon}.
+\]
+The noncompact canonical-form norm and the compact anticanonical section
+norm give exact reproducing measures for these representatives. The weight
+three follows from their common determinant representation; the larger
+weight family does not reproduce the same fixed spaces and norms.
+
+The remaining identification questions concern geometric coverage and the
+derivation of the determinant representation from the full joint closure
+requirements. A solution to those questions would connect the geometric
+necessity result to a uniquely specified kernel representation, while
+leaving existence and the construction of a full admissible closure
+solution as separate work.
+
+\clearpage
+\begin{thebibliography}{10}
+
+\bibitem{Aronszajn}
+N. Aronszajn, \emph{Theory of reproducing kernels}, Transactions of the
+American Mathematical Society \textbf{68} (1950), 337--404.
+\href{https://doi.org/10.1090/S0002-9947-1950-0051437-7}{doi:10.1090/S0002-9947-1950-0051437-7}.
+
+\bibitem{PaulsenRaghupathi}
+V. I. Paulsen and M. Raghupathi, \emph{An Introduction to the Theory of
+Reproducing Kernel Hilbert Spaces}, Cambridge Studies in Advanced
+Mathematics 152, Cambridge University Press, 2016.
+\href{https://doi.org/10.1017/CBO9781316219232}{doi:10.1017/CBO9781316219232}.
+
+\bibitem{DRKFoundation}
+K. J. Kreder III, \emph{The Distinguished Reproducing Kernel: Exact
+closure, admissibility, and local kernel geometry}, companion manuscript,
+proposed revision dated September 11, 2026.
+
+\bibitem{Logicality}
+K. J. Kreder III, \emph{Logicality: The Boundary Between Formal Syntax
+and Logical Authority}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.20703221}{doi:10.5281/zenodo.20703221}.
+
+\bibitem{EarlierFPL}
+K. J. Kreder III, \emph{No Free Parameters: The Fixed Point Law},
+earlier version, Zenodo, June 8, 2026.
+\href{https://doi.org/10.5281/zenodo.20596855}{doi:10.5281/zenodo.20596855}.
+
+\bibitem{Helgason}
+S. Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric
+Spaces}, Academic Press, 1978.
+
+\bibitem{Knapp}
+A. W. Knapp, \emph{Lie Groups Beyond an Introduction}, 2nd ed.,
+Birkh\"auser, 2002.
+
+\bibitem{Goldman}
+W. M. Goldman, \emph{Complex Hyperbolic Geometry}, Oxford University
+Press, 1999.
+
+\bibitem{HamadaEtAl}
+T. Hamada, Y. Hoshikawa, and H. Tamaru, \emph{Curvature properties of Lie
+hypersurfaces in the complex hyperbolic space}, preprint, 2009.
+\href{https://arxiv.org/abs/0908.3419}{arXiv:0908.3419}.
+
+\bibitem{CompactInvariants}
+K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for
+$\CH^2$ and $\CP^2$: Stable Nodes, Shared Stabilizers, and Hermitian
+Kernel Closure}, Zenodo, June 23, 2026.
+\href{https://doi.org/10.5281/zenodo.20808944}{doi:10.5281/zenodo.20808944}.
+
+\bibitem{VakilEuler}
+R. Vakil, \emph{Foundations of Algebraic Geometry, Class 38},
+lecture notes, April 6, 2006, updated June 25, 2007, Theorem~2.7.
+\href{https://math.stanford.edu/~vakil/0506-216/216class38.pdf}{Stanford University notes}.
+
+\bibitem{ZhaoZhu}
+R. Zhao and K. Zhu, \emph{Theory of Bergman Spaces in the Unit Ball
+of $\C^n$}, preprint, 2006.
+\href{https://arxiv.org/abs/math/0611093}{arXiv:math/0611093}.
+
+\end{thebibliography}
+\end{document}

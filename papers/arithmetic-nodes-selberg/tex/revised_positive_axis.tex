@@ -1,0 +1,60 @@
+\subsection{Strict Laguerre inequalities on the nonnegative axis}
+\label{sec:positiveaxis}
+The uniform quadratic theorem also gives an inequality at every
+nonnegative real argument, for every derivative of $G$.
+\begin{theorem}[Positive-axis derivative inequalities]
+\label{thm:positiveaxis}
+For every integer $n\ge0$ and every $x\ge0$,
+\begin{equation}\label{eq:positiveaxislaguerre}
+ \big(G^{(n+1)}(x)\big)^2
+ -G^{(n)}(x)G^{(n+2)}(x)>0.
+\end{equation}
+Consequently $R=G'/G$ satisfies $-R'(x)>0$ for all $x\ge0$.
+The shifted logarithmic divided-difference kernel
+\begin{equation}\label{eq:shiftedlogkernel}
+ \mathcal K_1(z,w)=
+ \frac{R(z)-R(\overline w)}{\overline w-z}
+\end{equation}
+therefore has strictly positive removable diagonal value
+$\mathcal K_1(x,x)=-R'(x)$ on the nonnegative real axis.
+\end{theorem}
+\begin{proof}
+Write $\gamma_j=G^{(j)}(0)>0$. The strict quadratic inequalities proved
+above state that $\gamma_j^2>\gamma_{j-1}\gamma_{j+1}$ for $j\ge1$.
+Thus, for fixed $n$, the sequence
+\begin{equation}
+ q_k=\frac{\gamma_{n+k+1}}{\gamma_{n+k}},\qquad k\ge0,
+\end{equation}
+is strictly decreasing and bounded between zero and $q_0$.
+For $x>0$, put $H(x)=G^{(n)}(x)$ and define probabilities
+\begin{equation}
+ p_k=\frac{\gamma_{n+k}x^k}{k!H(x)},\qquad k\ge0.
+\end{equation}
+Their sum is one, and every $p_k$ is positive. Differentiation of the
+entire positive-coefficient series gives
+\begin{equation}
+ \mathbb E q_k=\frac{H'}H,\qquad
+ \mathbb E k=x\frac{H'}H,\qquad
+ \mathbb E(kq_k)=x\frac{H''}H.
+\end{equation}
+All sums are finite: the first moment of $k$ is finite by convergence
+of the differentiated entire series, and $0<q_k\le q_0$.
+The covariance identity now gives
+\begin{equation}
+ 2\operatorname{Cov}(k,q_k)
+ =\sum_{j,k\ge0}p_jp_k(j-k)(q_j-q_k)<0.
+\end{equation}
+The double sum converges absolutely by the same first-moment bound;
+every off-diagonal term is negative, and such terms have positive
+weights. Hence $x(H''/H-(H'/H)^2)<0$, proving
+\eqref{eq:positiveaxislaguerre} for $x>0$. At $x=0$ the assertion is
+the strict quadratic inequality itself. Taking $n=0$ proves the claim
+about $R$, and taking the removable value in
+\eqref{eq:shiftedlogkernel} proves the kernel statement.
+\end{proof}
+For these same probabilities one also has
+$\operatorname{Var}(k)<\mathbb E k$ when $x>0$, since
+$\operatorname{Var}(k)=x\,d(\mathbb E k)/dx$ and
+$\mathbb E k=xH'/H$. This is a scalar variance inequality and a diagonal
+kernel result. Positivity of the full kernel matrices, including their
+off-diagonal correlations, is still required by the all-size criterion.

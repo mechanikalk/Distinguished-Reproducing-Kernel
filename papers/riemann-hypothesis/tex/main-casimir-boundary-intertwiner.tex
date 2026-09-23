@@ -1,0 +1,832 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{linkblue}{RGB}{24,64,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={A Kernel-Derived Casimir Intertwiner},
+ pdfauthor={Karl J. Kreder III},
+ pdfsubject={Boundary transport from the kernel of the compact-dual pair, operator domains, and arithmetic Gram obstructions},
+ pdfkeywords={DRK, distinguished reproducing kernel, compact dual, complex hyperbolic space, Casimir operator, Weil form}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CH}{\mathbb C\mathrm H^2}
+\newcommand{\CP}{\mathbb C\mathrm P^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{A Kernel-Derived Casimir Intertwiner\\
+\large Boundary transport from the kernel of the compact-dual pair,\\
+operator domains, and arithmetic Gram obstructions}
+\author{Karl J. Kreder III}
+\date{September 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from the kernel of the compact-dual pair $(\CH,\CP)$
+in its signed form, we construct a
+boundary average on $\CH$ intertwining the
+scalar Casimir with $4\partial_t^2-1$.
+We evaluate this average as an elementary radial integral and prove an
+exact domain criterion: for compactly supported smooth input, its output
+is square-integrable precisely when the input has zero integral. On that
+subspace the output belongs to every power domain of the self-adjoint
+radial Casimir. The average annihilates odd input. A direct high-frequency
+argument shows that this loss is incompatible with the Gaussian
+Dedekind-zeta Weil form, even on zero-mean tests. Separately, a
+domain-correct quadratic intertwiner is shown to induce a bounded cosine
+family. Together with an exact Gram identity, this gives a conditional
+critical-line criterion and excludes the unchanged radial Casimir,
+including countable orthogonal sums, as its arithmetic realization.
+The spectral-domain analysis, a packet with a zero-free Laplace
+transform, and the required covariance proof are included. The geometric
+transform is constructed; an arithmetic Gram realization is not.
+\end{abstract}
+\noindent\textbf{Keywords:} distinguished reproducing kernel; boundary transform;
+Casimir operator; operator domains; Weil form; cosine family.
+
+\section{Introduction}
+
+We take as our starting datum the \emph{distinguished reproducing kernel}
+(DRK) \cite{KrederDRK} of the compact-dual pair $(X_-,X_+)=(\CH,\CP)$, written in
+signed form as
+\begin{equation}
+ K_\varepsilon(z,w)=(1+\varepsilon\langle z,w\rangle)^{3\varepsilon},
+ \qquad \varepsilon\in\{+1,-1\},\label{eq:K}
+\end{equation}
+The compact dual of $\CH$ is $\CP$. The positive branch $K_+$ is
+the reproducing kernel for holomorphic sections of $\mathcal O(3)$ on
+this compact dual, expressed in an affine chart; $K_-$ is the
+noncompact branch \cite{KrederDual}.
+Here $\langle z,w\rangle=\sum_{j=1}^2 z_j\bar w_j$;
+the negative branch is defined on $\CH$, represented in its unit-ball
+model $\mathbb B^2\subset\C^2$.
+
+Boundary integral formulas relate invariant differential operators on
+symmetric spaces to ordinary differential operators in a scale variable.
+In complex dimension two, the relevant spherical functions belong to
+the classical Jacobi family with parameters $(1,0)$
+\cite{Koornwinder,DLMF}. Such an identity is initially an identity of
+smooth functions. An application to a Hilbert-space spectral problem
+also requires a domain, a norm, and a specified spectral realization.
+
+This paper makes those distinctions explicit for a boundary average
+obtained from the negative DRK branch. Its differential
+intertwining is a specialization of classical boundary spherical
+analysis. The contribution here is the elementary formula in the chosen
+scale coordinate, its exact zero-mean domain test, and the consequences
+for a proposed arithmetic Gram realization. No novelty is asserted for
+the underlying Jacobi eigenfunctions or the spectral theorem.
+
+Sections~\ref{sec:geometry}--\ref{sec:domain} prove the geometric
+results without arithmetic input. Section~\ref{sec:arithmetic} defines
+the arithmetic form independently and proves an obstruction to identifying
+the boundary average with it. Section~\ref{sec:cosine} establishes the
+quadratic-intertwining criterion and the obstruction from spectral atoms.
+The appendices supply the explicit-formula normalization and the packet
+argument used there. No theorem depends on an unpublished companion
+manuscript or a numerical certificate.
+
+Throughout, $\Dcal=C_c^\infty(\R;\C)$ has its usual test-function
+topology: on each fixed compact support, all derivatives converge
+uniformly. Hilbert inner products are conjugate-linear in the first
+entry. The coordinate pairing $\langle z,w\rangle=\sum_jz_j\bar w_j$
+used in kernels is linear in $z$.
+
+\section{The DRK and the normalized scalar Casimir}\label{sec:geometry}
+
+The negative branch of \eqref{eq:K} is the Bergman kernel of $\CH$
+in its ball model $\mathbb B^2=\{z\in\C^2:|z|<1\}$,
+with its constant factor removed;
+the positive branch is the affine section kernel of $\mathcal O(3)$
+on $\CP$. Put $b=1-|z|^2$ and $\phi_-=-\log b$. The metric
+$g_{i\bar j}=\partial_i\partial_{\bar j}\phi_-$ has coefficients
+$\delta_{ij}/b+\bar z_i z_j/b^2$. We use the scalar contraction
+\begin{equation}
+ \Ccal_- f
+ =b\sum_{i,j=1}^2(\delta_{ij}-z_i\overline{z_j})
+        \partial_{z_i}\partial_{\bar z_j}f. \label{eq:Cfull}
+\end{equation}
+Thus the factor three in $\log K_-(z,z)=3\phi_-(z)$ is divided out
+before forming the metric. Equation~\eqref{eq:Cfull} fixes our scalar
+Casimir normalization; no real-Laplacian factor convention is implicit.
+For $x=|z|^2$, the signed radial formula, in the normalization of
+\cite[Section~11]{KrederDual}, is
+\begin{equation}
+ \Ccal_\varepsilon^{\rm rad}
+ =-\varepsilon\left\{
+ x(1+\varepsilon x)^2\partial_x^2
+ +(1+\varepsilon x)(2+\varepsilon x)\partial_x\right\}. \label{eq:Crad}
+\end{equation}
+The negative reading acts in
+\[
+ \mathcal H_{\rm rad}=L^2((0,1),w(x)\dd x),\qquad
+ w(x)=\frac{x}{(1-x)^3}.
+\]
+The measure constant is fixed by this formula. The operators act on
+scalar functions, not on holomorphic section vectors.
+
+The negative radial expression has Sturm--Liouville form
+\begin{equation}
+ \Ccal_-^{\rm rad}f=\frac1{w(x)}(p(x)f'(x))',\qquad
+ p(x)=\frac{x^2}{1-x}.\label{eq:SL}
+\end{equation}
+With $r=2\operatorname{arctanh}\sqrt{x}$, direct substitution gives
+\begin{equation}
+ w(x)\dd x=j(r)\dd r,\quad j(r)=\sinh^3(r/2)\cosh(r/2),\quad
+ \Ccal_-^{\rm rad}=\partial_r^2+A(r)\partial_r,\label{eq:rcoord}
+\end{equation}
+where $A=j'/j=\frac32\coth(r/2)+\frac12\tanh(r/2)$.
+
+\begin{proposition}[Self-adjoint domain and absence of eigenvalues]
+\label{prop:spectrum}
+The expression \eqref{eq:SL}, initially on $C_c^\infty(0,1)$, is
+limit-point at both endpoints. Its unique self-adjoint realization,
+also denoted $\Ccal_-$, has domain
+\begin{equation}
+ \Dom\Ccal_-=
+ \{f\in\mathcal H_{\rm rad}: f,pf'\in AC_{\rm loc}(0,1),\quad
+                         w^{-1}(pf')'\in\mathcal H_{\rm rad}\}.
+ \label{eq:maxdomain}
+\end{equation}
+It satisfies $\Ccal_-\le-I$, has spectrum $(-\infty,-1]$, and has
+no eigenvalues. In particular, its vector spectral measures are atomless.
+\end{proposition}
+\begin{proof}
+The unitary map $Uf=j^{1/2}f$ to $L^2((0,\infty),\dd r)$ gives
+\begin{equation}
+ -U\Ccal_-U^{-1}=-\partial_r^2+1+W(r),\qquad
+ W(r)=\frac{3}{16\sinh^2(r/2)}+
+       \frac{1}{16\cosh^2(r/2)}.\label{eq:potential}
+\end{equation}
+The potential is $A'/2+A^2/4$. At zero it equals
+$3/(4r^2)+O(1)$; its Frobenius behaviors are $r^{3/2}$ and
+$r^{-1/2}$, with a possible subleading logarithmic term in the latter.
+Only the first is square-integrable. Infinity is limit-point for this
+real, bounded-below potential. Weyl's endpoint alternative therefore
+gives essential self-adjointness and \eqref{eq:maxdomain}; see
+\cite[Chapter~9]{Teschl} for the general criterion.
+
+Since $W>0$, the closed quadratic form of $-\Ccal_-$ is bounded
+below by one. An eigenvector at one would satisfy
+$\int(|(Uf)'|^2+W|Uf|^2)\dd r=0$ and thus vanish. At energy
+$1+k^2$, $k>0$, the equation at infinity is $u''+k^2u=Wu$, with
+$W(r)=O(e^{-r})$. Variation of constants in the basis
+$e^{ikr},e^{-ikr}$ gives an amplitude system with an integrable
+coefficient matrix. Its fundamental matrix has a nonsingular limit:
+both it and its inverse converge by the integral equation and Gronwall's
+inequality. Every nonzero solution therefore has
+\[
+ u(r)=a e^{ikr}+b e^{-ikr}+o(1),\qquad (a,b)\ne(0,0).
+\]
+Its mean square on long intervals tends to $|a|^2+|b|^2>0$, so it
+cannot be in $L^2$. This excludes embedded eigenvalues. Finally,
+normalized smooth cutoffs of $e^{ikr}$ on intervals whose lengths and
+left endpoints tend to infinity are Weyl sequences for every $1+k^2$,
+including $k=0$. Derivative errors vanish and $W$ tends uniformly to
+zero on their supports. This proves the spectrum. Absence of eigenvalues
+is equivalent to absence of atoms in every vector spectral measure.
+\end{proof}
+
+Only the atomless conclusion is used below; a classification of the
+continuous part of the spectrum is not needed for the obstruction.
+
+\section{The boundary transform and differential intertwining}
+
+Fix the ball origin and let $\omega\in S^3\subset\C^2$. Define
+\begin{equation}
+ p_\omega(z)=\frac{1-|z|^2}{|1-\langle z,\omega\rangle|^2},
+ \qquad B_\omega(z)=\log p_\omega(z),\qquad t_\omega(z)=2B_\omega(z).
+ \label{eq:boundary}
+\end{equation}
+This factor comes directly from the normalized kernel limit:
+\begin{equation}
+ p_\omega(z)=\lim_{a\uparrow1}
+ \frac{|K_-(z,a\omega)|^{2/3}}{K_-(z,z)^{1/3}}. \label{eq:boundarylimit}
+\end{equation}
+It is the positive base factor whose square is the harmonic boundary
+kernel in complex dimension two. No arithmetic zero or fitted spectral
+weight enters \eqref{eq:boundarylimit}.
+
+\begin{lemma}[Exact logarithmic identities]\label{lem:B}
+Writing $a^{i\bar j}=b(\delta_{ij}-z_i\bar z_j)$, one has
+\begin{equation}
+ \Ccal_-B_\omega=-2,\qquad
+ \sum_{i,j}a^{i\bar j}(\partial_iB_\omega)
+                       (\partial_{\bar j}B_\omega)=1. \label{eq:Bidentities}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=1-\langle z,\omega\rangle$. Since $u\ne0$ in the ball,
+\[
+ \partial_i B=-\frac{\bar z_i}{b}+\frac{\bar\omega_i}{u},\qquad
+ \partial_i\partial_{\bar j}B
+ =-\frac{\delta_{ij}}b-\frac{\bar z_i z_j}{b^2}.
+\]
+Contracting the second formula with $a^{i\bar j}$ gives
+$-(2-|z|^2)-|z|^2=-2$. If $v_i=\partial_iB$, then
+\[
+ \sum_i z_i v_i=\frac1u-\frac1b,\qquad
+ \sum_i|v_i|^2-\left|\sum_i z_iv_i\right|^2=\frac1b,
+\]
+using $|\omega|=1$. This proves the second contraction.
+\end{proof}
+
+Let $\dd\sigma$ be probability surface measure on $S^3$.
+For $h\in C^\infty(\R)$ define the boundary transport
+\begin{equation}
+ (\Pcal h)(z)=\int_{S^3}p_\omega(z)
+                         h(2\log p_\omega(z))\dd\sigma(\omega).
+ \label{eq:P}
+\end{equation}
+For each compact subset of the ball, all arguments of $h$ remain in a
+compact interval. Thus this integral defines a smooth scalar function,
+with differentiation under the integral valid to every finite order.
+No $L^2$ claim is included in its definition.
+
+\begin{theorem}[Kernel-derived differential intertwining]\label{thm:local}
+For every smooth $h$,
+\begin{equation}
+ \boxed{\quad\Ccal_-\Pcal h=\Pcal Lh,\qquad
+ L=4\partial_t^2-1.\quad} \label{eq:intertwiner}
+\end{equation}
+The identity holds throughout the ball, without a finite radial boundary.
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:B} gives
+$\Ccal_-F(B)=F''(B)-2F'(B)$. For $F(B)=e^Bh(2B)$,
+\[
+ F'=e^B(h+2h'),\qquad F''=e^B(h+4h'+4h''),
+\]
+so $F''-2F'=e^B(4h''-h)$. Integrating this equality over $\omega$
+proves \eqref{eq:intertwiner}.
+\end{proof}
+
+\section{Mellin characters and compact-dual normalization}
+
+For $h_s(t)=e^{(s-1/2)t}$,
+\begin{equation}
+ (\Pcal h_s)(z)=\int_{S^3}p_\omega(z)^{2s}\dd\sigma(\omega),
+ \qquad Lh_s=4s(s-1)h_s. \label{eq:mellin}
+\end{equation}
+The integral is entire in $s$ at every interior point. Its spherical
+average is radial and equals one at the origin. The unique normalized
+smooth radial solution of \eqref{eq:Crad} is
+\begin{equation}
+ \Pcal h_s=
+ {}_2F_1\left(2-2s,2s;2;-\frac{x}{1-x}\right)
+ =\Phi_{-,2s-2}(x). \label{eq:spherical}
+\end{equation}
+To verify this identification, substitute $y=-x/(1-x)$ in the radial
+equation. It becomes the hypergeometric equation; its normalized regular
+solution at $x=0$ is unique. In standard Jacobi notation,
+\[
+ \varphi_\lambda^{(1,0)}(u)
+ ={}_2F_1(1-i\lambda/2,1+i\lambda/2;2;-\sinh^2u).
+\]
+Thus \eqref{eq:spherical} is $\varphi_\lambda^{(1,0)}(r/2)$ for
+$\lambda=-4i(s-1/2)$ \cite[Section~15.9(ii)]{DLMF}, recording the
+scale conversion to the classical Jacobi family \cite{Koornwinder}.
+The hypergeometric function is continued from its series at zero
+along the negative real axis.
+
+The local signed continuation is
+\begin{equation}
+ \Phi_{\varepsilon,2s-2}(x)
+ ={}_2F_1\left(2-2s,2s;2;\frac{\varepsilon x}{1+\varepsilon x}\right),
+ \qquad\Ccal_\varepsilon\Phi_{\varepsilon,2s-2}
+       =4s(s-1)\Phi_{\varepsilon,2s-2}. \label{eq:signed}
+\end{equation}
+Interchanging $s$ and $1-s$ interchanges the two hypergeometric parameters.
+This proves the local Weyl equality. On the compact branch put
+$y=x/(1+x)\in[0,1]$. The radial operator becomes
+$-[y(1-y)\partial_y^2+(2-3y)\partial_y]$.
+Its globally smooth radial modes are the Jacobi polynomials
+$ {}_2F_1(-\ell,\ell+2;2;y)$ with eigenvalues $\ell(\ell+2)$
+\cite[Section~18.5]{DLMF}. They correspond to $s=1+\ell/2$ or
+$s=-\ell/2$, $\ell\in\Z_{\ge0}$. The generic solution has a
+logarithmic singularity at the second endpoint, excluding other
+parameters from this smooth compact radial domain.
+Local continuation of \eqref{eq:signed} does not continue arbitrary
+compactly supported smooth data between the two Hilbert spaces.
+The Mellin characters themselves are not compactly supported inputs.
+
+\section{An explicit radial integral and its domain}\label{sec:domain}
+
+The spherical average can be evaluated without spectral inversion.
+Write $|z|=a=\tanh(r/2)$, so $x=\tanh^2(r/2)$.
+
+\begin{theorem}[Elementary radial transport]\label{thm:radial}
+For $r>0$,
+\begin{equation}
+ (\Pcal h)(r)=\frac1{2\pi\sinh^2(r/2)}
+ \int_{-2r}^{2r}
+ \arccos\!\left(\frac{\cosh(t/4)}{\cosh(r/2)}\right)h(t)\dd t.
+ \label{eq:elementary}
+\end{equation}
+Its continuous value at $r=0$ is $h(0)$. It annihilates every odd $h$.
+\end{theorem}
+\begin{proof}
+By unitary invariance take $z=(a,0)$. The first complex coordinate of
+uniform $\omega\in S^3$ has uniform probability area measure on the
+unit disk: in
+$\omega=(\sqrt q e^{i\theta},\sqrt{1-q}e^{i\vartheta})$,
+the three variables are uniform on $[0,1]$, $[0,2\pi]$, and
+$[0,2\pi]$. The conjugate coordinate has the same distribution.
+Put $v=1-a\bar\omega_1$ and $y=|v|^2$. The disk for $v$ is
+centered at one with radius $a$. At fixed $y$, its allowed angle has
+length $2\arccos((1+y-a^2)/(2\sqrt y))$, whence
+\[
+ \Pcal h=\frac1{\pi a^2}\int_{(1-a)^2}^{(1+a)^2}
+ \arccos\!\left(\frac{1+y-a^2}{2\sqrt y}\right)
+ \frac{1-a^2}{y}\,h\!\left(2\log\frac{1-a^2}{y}\right)\dd y.
+\]
+Set $t=2\log((1-a^2)/y)$. Then
+$\dd y/y=-\dd t/2$, the limits become $\pm2r$, and the argument
+of arccos becomes $\cosh(t/4)/\cosh(r/2)$. Also
+$(1-a^2)/a^2=1/\sinh^2(r/2)$. This proves
+\eqref{eq:elementary}. At the origin \eqref{eq:P} gives $h(0)$.
+Evenness of the integral kernel proves the last assertion.
+\end{proof}
+
+The exact radial measure in this coordinate is
+\begin{equation}
+ w(x)\dd x=j(r)\dd r,\qquad
+ j(r)=\sinh^3(r/2)\cosh(r/2)
+     \sim\frac{e^{2r}}{16}. \label{eq:j}
+\end{equation}
+For compactly supported $h$ set
+$m_0(h)=\int h(t)\dd t$ and
+$m_c(h)=\int\cosh(t/4)h(t)\dd t$.
+
+\begin{theorem}[Exact threshold condition]\label{thm:domain}
+For $h\in C_c^\infty(\R)$,
+\begin{align}
+ \Pcal h(r)&=e^{-r}m_0(h)-\frac4\pi e^{-3r/2}m_c(h)
+                 +O_h(e^{-2r}), \label{eq:tail}\\
+ \Pcal h\in\mathcal H_{\rm rad}
+      &\quad\Longleftrightarrow\quad m_0(h)=0. \label{eq:threshold}
+\end{align}
+If $m_0(h)=0$, then $\Pcal h\in\bigcap_{m\ge1}\Dom\Ccal_-^m$ and
+\eqref{eq:intertwiner} is an identity in the self-adjoint operator domain.
+\end{theorem}
+\begin{proof}
+Once $r$ contains the support, expand the elementary kernel uniformly
+on that fixed support:
+\[
+ \frac1{2\pi\sinh^2(r/2)}=\frac2\pi e^{-r}(1+O(e^{-r})),\qquad
+ \arccos\frac{\cosh(t/4)}{\cosh(r/2)}
+ =\frac\pi2-2e^{-r/2}\cosh(t/4)+O_h(e^{-3r/2}).
+\]
+This gives \eqref{eq:tail}. In fact when $m_0(h)=0$ the remainder
+there improves to $O_h(e^{-5r/2})$. If $m_0(h)\ne0$, then
+\begin{equation}
+ j(r)|\Pcal h(r)|^2\longrightarrow\frac{|m_0(h)|^2}{16}>0,
+ \label{eq:divergence}
+\end{equation}
+so the norm diverges. If $m_0(h)=0$, the norm integrand is
+$O_h(e^{-r})$ at infinity. Smoothness at the ball origin supplies
+integrability there, since $j(r)=O(r^3)$.
+
+Moreover $m_0(Lh)=-m_0(h)$ by integration by parts. Thus when
+$m_0(h)=0$, both $\Pcal h$ and $\Ccal_-\Pcal h=\Pcal Lh$ are
+square-integrable. Proposition~\ref{prop:spectrum} identifies the maximal domain
+\eqref{eq:maxdomain} with the unique self-adjoint domain. The smooth function
+constructed here has the required local absolute continuity. Iterating
+with $L^mh$, which remains compactly supported and of zero integral,
+proves the claim about powers.
+\end{proof}
+
+This gives a genuine unbounded-radius Casimir intertwiner on the
+invariant test space
+\[
+ \mathcal T_0=\{h\in C_c^\infty(\R):m_0(h)=0\}.
+\]
+It is not asserted to be an isometry or an injective arithmetic map.
+In particular, the odd kernel remains. Every smooth compactly supported
+probability density has $m_0=1$ and fails the Hilbert-domain test.
+For a nontrivial integrable example, put
+$\beta(t)=\exp[-1/(1-t^2)]$ for $|t|<1$ and zero otherwise.
+Then $h=\beta''$ has zero mean and
+$m_c(h)=\frac1{16}\int\cosh(t/4)\beta(t)\dd t>0$ by integration
+by parts. Its $e^{-3r/2}$ tail is nonzero. The criterion is exact
+at unbounded radius and does not use a numerical cutoff.
+
+\section{The arithmetic form and loss of odd data}\label{sec:arithmetic}
+
+We introduce an arithmetic object independently of the geometric kernel.
+Let $Z(s)=\zeta_{\mathbb Q(i)}(s)$, the Dedekind zeta function of the
+Gaussian number field, with completed entire function
+\begin{equation}
+ \Xi(s)=s(s-1)\pi^{-s}\Gamma(s)Z(s).\label{eq:Xi}
+\end{equation}
+The classical analytic continuation, functional equation
+$\Xi(s)=\Xi(1-s)$, conjugation symmetry, and zero count
+$O(T\log(2+T))$, together with the existence of nontrivial zeros,
+are the arithmetic inputs. None is a critical-line
+assumption. The explicit formula below is the classical Weil formula
+in additive scale coordinates; compare \cite[Appendix~II]{Connes}.
+Appendix~\ref{app:formula} records its normalization.
+
+For $h\in\Dcal$ write
+\[
+ \widehat h(\xi)=\int_\R e^{-i\xi t}h(t)\dd t,\qquad
+ \tau_a h(t)=h(t-a),\qquad a_\pm(h)=\int_\R e^{\pm t/2}h(t)\dd t.
+\]
+Let $\psi=\Gamma'/\Gamma$ and
+$w_\infty(\xi)=2(\operatorname{Re}\psi(1/2+i\xi)-\log\pi)$.
+For each nonzero Gaussian prime ideal $\mathfrak p$ and integer $m\ge1$,
+put $x_{\mathfrak p,m}=m\log N\mathfrak p$ and
+$\ell_{\mathfrak p}=\log N\mathfrak p$, where
+$N\mathfrak p=|\Z[i]/\mathfrak p|$. Define
+\begin{align}
+ Q[h,k]={}&\frac1{2\pi}\int_\R w_\infty(\xi)
+             \overline{\widehat h(\xi)}\widehat k(\xi)\dd\xi
+ +\overline{a_+(h)}a_-(k)+\overline{a_-(h)}a_+(k)\notag\\
+ &-\sum_{\mathfrak p,m}\ell_{\mathfrak p}e^{-x_{\mathfrak p,m}/2}
+ \ip{h}{(\tau_{x_{\mathfrak p,m}}+\tau_{-x_{\mathfrak p,m}})k}_{L^2}.
+ \label{eq:Q}
+\end{align}
+The sum is finite for every fixed pair of compact supports. The integral
+converges because $w_\infty$ grows logarithmically and test transforms
+are rapidly decreasing. Thus $Q$ is a continuous Hermitian form on
+tests. All terms are invariant under simultaneous translation of
+$h,k$; the exponential factors in the endpoint pairings cancel.
+Consequently $Q[\tau_a h,\tau_a k]=Q[h,k]$. Differentiating gives
+$Q[Lh,k]=Q[h,Lk]$. These facts do not assert positivity of $Q$.
+
+\begin{proposition}[A positive arithmetic norm lost by the average]
+\label{prop:odd}
+There are nonzero real odd $h\in\mathcal T_0$ with $Q[h,h]>0$.
+For every such $h$, $\Pcal h=0$. Thus $\Pcal$ cannot satisfy
+\begin{equation}
+ \ip{\Pcal h}{\Pcal k}_{\mathcal H_{\rm rad}}=Q[h,k]
+ \label{eq:failedGram}
+\end{equation}
+on $\mathcal T_0$, and it is not Hilbert-valued on all of $\Dcal$.
+\end{proposition}
+\begin{proof}
+Choose a nonzero real even $\phi\in C_c^\infty(-\eta,\eta)$ with
+$0<2\eta<\log2$, and set $h_n(t)=\phi(t)\sin(nt)$.
+All prime-translation overlaps vanish: the least prime-ideal logarithm
+is $\log2$, larger than the support diameter. The endpoint integrals
+are $O_N(n^{-N})$ for every $N$, by integration by parts. Also
+\[
+ \widehat h_n(\xi)=
+ \frac{\widehat\phi(\xi-n)-\widehat\phi(\xi+n)}{2i}.
+\]
+The digamma asymptotic gives
+$w_\infty(\xi)=2\log|\xi|-2\log\pi+O(|\xi|^{-2})$
+as $|\xi|\to\infty$ \cite[Equation~5.11.2]{DLMF}. Plancherel yields
+\begin{equation}
+ \frac{Q[h_n,h_n]}{\log n}\longrightarrow\norm{\phi}_2^2>0.
+ \label{eq:oddnorm}
+\end{equation}
+For detail, in each diagonal Fourier term shift to $\xi=\pm n+u$.
+The ratio $w_\infty(\pm n+u)/\log n$ tends to two for fixed $u$ and
+is bounded in absolute value by a constant times
+$1+\log(2+|u|)$ for $n\ge2$. Rapid decay of $\widehat\phi$ gives
+dominated convergence. In the mixed term the two centers are separated
+by $2n$; splitting at $|\xi-n|=n/2$ and using rapid decay of at least
+one factor gives $o(\log n)$. Each diagonal contributes
+$\norm{\phi}_2^2/2$ to the limit. For large $n$, therefore,
+$Q[h_n,h_n]>0$, whereas Theorem~\ref{thm:radial} gives $\Pcal h_n=0$.
+The failure on all tests follows from Theorem~\ref{thm:domain}
+applied to a nonzero-mean input.
+\end{proof}
+
+This obstruction uses no finite-width positivity certificate and
+persists under scalar rescaling of the output. Keeping angular
+information or changing the synthesis might alter the nullspace or
+tail, but neither change by itself establishes the prime and endpoint
+pairings in \eqref{eq:Q}.
+
+More generally, let $F,E$ be test-domain maps into a Hilbert space,
+with $G[h,k]=\ip{Fh}{Fk}$ and $M[h,k]=\ip{Eh}{Ek}$.
+If $\ip{Fh}{Ek}=M[h,k]$ for all tests, then $D=F-E$ satisfies
+\[
+ \ip{Eh}{Dk}=0,\qquad \ip{Dh}{Dk}=G[h,k]-M[h,k],
+\]
+by expanding the pairings. To obtain the arithmetic form one must
+additionally prove $G-M=Q$. Matching the polynomial $4s(s-1)$
+does not supply these mixed or residual Gram identities.
+
+\section{Quadratic intertwining and the spectral obstruction}
+\label{sec:cosine}
+
+\begin{theorem}[Cosine evolution from a quadratic intertwiner]
+\label{thm:cosine}
+Let $\mathcal H$ be a positive Hilbert space and let $\Ccal$ be
+self-adjoint with $\Ccal\le-I$. Suppose a linear map
+$D:\Dcal\to\Dom\Ccal$ satisfies, for all $h,k\in\Dcal$,
+\begin{equation}
+ \ip{Dh}{Dk}=Q[h,k],\qquad \Ccal Dh=DLh.
+ \label{eq:globaltarget}
+\end{equation}
+Set $B=\frac12\sqrt{-\Ccal-I}$ by spectral calculus. Then
+\begin{equation}
+ D\frac{\tau_a h+\tau_{-a}h}{2}=\cos(aB)Dh
+ \quad(a\in\R,\ h\in\Dcal).\label{eq:cosine}
+\end{equation}
+For every real even test $g$,
+\begin{equation}
+ C_g(a):=Q[g,\tau_a g]=\ip{Dg}{\cos(aB)Dg},\qquad
+ |C_g(a)|\le Q[g,g].\label{eq:bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Continuity of $Q$ and $\norm{Dh}^2=Q[h,h]$ imply continuity of $D$
+from the test-function topology into $\mathcal H$.
+The identity $\Ccal Dh=DLh$ then makes $D$ continuous into the graph
+norm. Translation curves are smooth in this topology on every bounded
+interval of $a$. Hence $v(a)=D(\tau_a h+\tau_{-a}h)/2$ is a classical
+solution of
+\[
+ v''(a)=\frac{\Ccal+I}{4}v(a)=-B^2v(a),\qquad
+ v(0)=Dh,\quad v'(0)=0.
+\]
+The spectral theorem gives $v(a)=\cos(aB)Dh$.
+For uniqueness, apply $\mathbf1_{[0,n]}(B)$ to the equation: each
+projection has a bounded operator coefficient and a unique solution,
+and these projections converge strongly to the identity.
+For real even $g$, reflection invariance of \eqref{eq:Q} makes
+$C_g$ even, and its real coefficients make $C_g$ real.
+Averaging the two translations gives \eqref{eq:bound}, since
+$\norm{\cos(aB)}\le1$.
+\end{proof}
+
+\begin{remark}[The roles of the two hypotheses]
+The Gram identity alone, together with translation invariance, already
+gives $|Q[h,\tau_a h]|\le Q[h,h]$ by Cauchy--Schwarz, since
+$\norm{D\tau_a h}^2=Q[h,h]$. Quadratic intertwining supplies the
+precise cosine representation and its spectral measure, not that
+scalar bound. Neither arithmetic hypothesis in
+\eqref{eq:globaltarget} is established by the geometric differential
+identity.
+\end{remark}
+
+\begin{corollary}[Conditional critical-line criterion]\label{cor:line}
+If \eqref{eq:globaltarget} holds, all nontrivial zeros of
+$\zeta_{\mathbb Q(i)}$ lie on $\operatorname{Re}s=1/2$.
+\end{corollary}
+\begin{proof}
+Appendix~\ref{app:packet} constructs a real even $g\in\Dcal$
+whose Laplace transform has no zeros in
+$|\operatorname{Re}z|\le1/2$. The bound \eqref{eq:bound} and
+Theorem~\ref{thm:growth} give the result. The proof uses nonzero
+residues, not a sign assertion for off-line zero contributions.
+\end{proof}
+
+\begin{theorem}[Exclusion of the unchanged radial realization]
+\label{thm:noD}
+No $D$ satisfying \eqref{eq:globaltarget} exists when $\Ccal$ is
+the radial Casimir of Proposition~\ref{prop:spectrum}, or a finite
+or countable orthogonal direct sum of copies of that realization.
+\end{theorem}
+\begin{proof}
+Assume such a map exists and use the $g$ of
+Appendix~\ref{app:packet}. Corollary~\ref{cor:line} first places
+all zeros on the critical line. The explicit formula then gives
+\begin{equation}
+ C_g(a)=\sum_\gamma m_\gamma M(i\gamma)^2e^{i\gamma a},\qquad
+ M(z)=\int_\R e^{zt}g(t)\dd t.\label{eq:atoms}
+\end{equation}
+Distinct ordinates are indexed by $\gamma$, with multiplicities
+$m_\gamma$. The coefficients are positive, summable, and not all
+zero by Lemma~\ref{lem:packet}, rapid decay, and the classical zero
+count. Positive and negative ordinates occur in pairs.
+
+For $\mu(S)=\ip{Dg}{\mathbf1_S(B)Dg}$ on $[0,\infty)$, the
+cosine formula is the Fourier transform of its symmetrization
+$\frac12(\iota_*\mu+(-\iota)_*\mu)$, where $\iota$ is inclusion
+into $\R$. Uniqueness of Fourier transforms of finite measures
+identifies it with the nonzero atomic measure in \eqref{eq:atoms}.
+But Proposition~\ref{prop:spectrum} makes every Casimir vector
+measure atomless. The one-to-one change
+$\lambda\mapsto\sqrt{-\lambda-1}/2$ preserves this property.
+In a countable orthogonal sum, each vector measure is a convergent
+sum of atomless measures and remains atomless. This is a contradiction.
+\end{proof}
+
+This theorem concerns the specified scalar Hilbert realization.
+It does not exclude different operators, arithmetic quotients, other
+carriers, or couplings that change the spectral measure. Such a
+proposal needs its own operator-domain and Gram proofs; ordinary
+copies of the unchanged radial operator do not suffice.
+
+\section{Conclusions and reproducibility}
+
+The signed DRK yields an explicit differential intertwiner through its
+negative boundary branch, and
+the radial integral determines exactly which compact tests have a
+Hilbert-space image. Zero mean removes the threshold tail and gives
+all power domains, while odd data remain invisible. For
+\eqref{eq:Q}, some invisible tests have positive norm. A different
+map is therefore required even before establishing global arithmetic
+positivity. If an exact global Gram map also intertwines the
+quadratic operator, its cosine covariance fixes a spectral measure
+that the unchanged radial Casimir cannot carry.
+
+The accompanying \path{casimir_boundary_transport.py} and its test
+file require only NumPy. Tests compare independent boundary quadrature
+with the elementary integral and check logarithmic contractions, the
+centered chain rule, signed differential equations, Weyl symmetry,
+the radial measure, and both asymptotic regimes. The Liouville and
+compact-band checks cover the operator normalizations made explicit
+here. These are floating-point regression checks of proved formulas.
+No zero table, prime cutoff, or interval certificate is a premise
+of a theorem. Build and verification commands accompany the source.
+
+\appendix
+\section{Normalization of the explicit formula}\label{app:formula}
+
+For $f\in C_c^\infty(\R)$ put
+$F(z)=\int_\R e^{zu}f(u)\dd u$. With nontrivial zeros $\rho$
+counted with multiplicity, the additive Weil formula is
+\begin{align}
+ \sum_\rho F(\rho-1/2)
+ ={}&F(1/2)+F(-1/2)
+ +\frac1{2\pi}\int_\R w_\infty(\xi)F(i\xi)\dd\xi\notag\\
+ &-\sum_{\mathfrak p,m}\ell_{\mathfrak p}e^{-x_{\mathfrak p,m}/2}
+       \{f(x_{\mathfrak p,m})+f(-x_{\mathfrak p,m})\}.
+ \label{eq:explicit}
+\end{align}
+The zero sum is absolutely convergent by rapid decay of $F$ in
+bounded vertical strips and the zero count. This is the usual
+explicit formula \cite{Connes}; the contour computation below
+records the constants and Fourier signs used in this paper.
+
+Set $\Lambda(s)=\pi^{-s}\Gamma(s)Z(s)$. For $c>1$, integrate
+$F(s-1/2)\Lambda'(s)/\Lambda(s)$ on $\operatorname{Re}s=c$ and
+move the contour to $1-c$. Residues give the zero sum minus
+$F(1/2)+F(-1/2)$, since $\Lambda$ has simple poles at zero and one.
+The functional equation turns the left-line integral into the
+negative of the right-line integral with $F(s-1/2)$ replaced by
+$F(1/2-s)$. Thus the residue sum equals
+\[
+ \frac1{2\pi i}\int_{(c)}\frac{\Lambda'(s)}{\Lambda(s)}
+             \{F(s-1/2)+F(1/2-s)\}\dd s.
+\]
+Use $\Lambda'/\Lambda=-\log\pi+\psi(s)+Z'/Z(s)$.
+In the absolutely convergent Dirichlet series
+$Z'/Z(s)=-\sum_{\mathfrak p,m}\ell_{\mathfrak p}
+e^{-s x_{\mathfrak p,m}}$, Fourier inversion gives
+$-\ell_{\mathfrak p}e^{-x_{\mathfrak p,m}/2}f(x_{\mathfrak p,m})$
+and its reflected term. Move the gamma integrals to
+$\operatorname{Re}s=1/2$, crossing no gamma pole.
+Combining $\xi$ and $-\xi$ yields $w_\infty(\xi)$, proving
+\eqref{eq:explicit}. Contour heights are chosen to avoid zeros;
+the usual logarithmic-derivative bounds and rapid decay of $F$
+make the horizontal contributions vanish. These are the standard
+analytic inputs to the classical formula.
+
+Take $f(u)=\ip{h}{\tau_u k}_{L^2}$. Then
+$F(z)=\overline{M_h(\bar z)}M_k(-z)$, where
+$M_h(z)=\int e^{zt}h(t)\dd t$. The endpoints give the pairings in
+\eqref{eq:Q}, the prime evaluations give its translation terms, and
+the evenness of $w_\infty$ gives its Fourier integral after replacing
+$\xi$ by $-\xi$. In particular, for real even $g$ and $k=\tau_a g$,
+reflection of the zero multiset yields
+\begin{equation}
+ C_g(a)=\sum_\rho M(\rho-1/2)^2e^{(\rho-1/2)a}.
+ \label{eq:resonances}
+\end{equation}
+The sum converges uniformly with all $a$-derivatives on compact
+real intervals. Off the critical line, the coefficients need not be
+real or positive: the square is not an absolute square.
+
+\section{A packet with no blind frequencies}\label{app:packet}
+
+We include the construction and covariance argument so that
+Corollary~\ref{cor:line} needs no companion manuscript.
+Fix $R>0$, put $d_j=R2^{-j-1}$, $j\ge1$, and define
+\[
+ u_j(t)=\frac{e^t}{2\sinh d_j}\mathbf1_{[-d_j,d_j]}(t),\qquad
+ v_j=u_j*\widetilde u_j,\quad \widetilde u_j(t)=u_j(-t).
+\]
+
+\begin{lemma}[A zero-free test transform]\label{lem:packet}
+The infinite convolution $g=v_1*v_2*\cdots$ is a real, even,
+nonnegative probability density in $C_c^\infty([-R,R])$.
+Its bilateral Laplace transform is
+\begin{equation}
+ M(z)=\prod_{j=1}^\infty
+ \frac{\sinhc(d_j(1+z))\sinhc(d_j(1-z))}{\sinhc(d_j)^2},
+ \quad \sinhc(w)=\frac{\sinh w}{w},\quad\sinhc(0)=1.
+ \label{eq:product}
+\end{equation}
+It is entire, $M(0)=1$, and $M(z)\ne0$ for
+$|\operatorname{Re}z|<1$. For every real $\xi$, $M(i\xi)>0$.
+\end{lemma}
+\begin{proof}
+The supports have total radius $2\sum_jd_j=R$, so the convolution
+exists as the law of an absolutely convergent sum of independent
+variables with densities $v_j$. Direct integration gives
+\eqref{eq:product}. Uniformly on each compact set of $z$, a factor
+is $1+O(d_j^2)$; the product therefore converges locally uniformly.
+Its imaginary-axis factors are
+\begin{equation}
+ \frac{\sinh^2 d_j+\sin^2(d_j\xi)}
+ {(1+\xi^2)\sinh^2 d_j}.\label{eq:packetFourier}
+\end{equation}
+They are squared moduli of probability characteristic functions and
+lie in $(0,1]$. The first $n$ factors bound the full product by
+$C_n(1+|\xi|)^{-2n}$. Fourier inversion therefore gives a smooth
+density. Compact support and integration by parts then give rapid
+decay of $M$ in every fixed vertical strip.
+
+Each factor can vanish only at
+$z=-1+i\pi k/d_j$ or $z=1+i\pi k/d_j$,
+$k\in\Z\setminus\{0\}$. Values at $z=\pm1$ are removable and
+nonzero. On any compact set in the open strip, all factors are
+nonzero and their summable deviations from one prevent the limiting
+product from vanishing. Equation~\eqref{eq:packetFourier} and this
+nonvanishing result give $M(i\xi)>0$.
+\end{proof}
+
+The tilt $e^t$ chooses a test function; it moves its transform zeros
+outside $|\operatorname{Re}z|\le1/2$. No arithmetic zero is used
+in the construction.
+
+\begin{theorem}[A bounded faithful covariance confines the zeros]
+\label{thm:growth}
+For the $g$ of Lemma~\ref{lem:packet}, $C_g$ is bounded on $\R$
+if and only if every nontrivial zero of $Z$ lies on the critical line.
+\end{theorem}
+\begin{proof}
+Write $z_\rho=\rho-1/2$ and $c_\rho=M(z_\rho)^2$.
+The $z_\rho$ form a discrete multiset in
+$|\operatorname{Re}z|\le1/2$, invariant under negation and
+conjugation. Rapid vertical decay and the zero count give
+$\sum_\rho|c_\rho|<\infty$, with every $c_\rho\ne0$.
+For $\operatorname{Re}w>1/2$, termwise integration gives
+\begin{equation}
+ \int_0^\infty e^{-wa}C_g(a)\dd a
+ =\sum_\rho\frac{c_\rho}{w-z_\rho}.\label{eq:laplace}
+\end{equation}
+The right-hand side is meromorphic on $\C$, with locally normal
+convergence away from its discrete poles. At a distinct $z_0$ its
+residue is $m_{z_0}M(z_0)^2\ne0$; coincident zeros add their
+multiplicities and cannot cancel it.
+
+If $C_g$ is bounded, the left-hand side is holomorphic on
+$\operatorname{Re}w>0$. Analytic continuation of
+\eqref{eq:laplace} excludes every pole in that half-plane.
+Negation symmetry therefore puts all $z_\rho$ on the imaginary
+axis. Conversely, on the critical line the absolutely convergent
+series \eqref{eq:resonances} has positive coefficients
+$M(i\gamma)^2$ and is bounded by their sum.
+\end{proof}
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{KrederDRK}
+K. J. Kreder III, \emph{The Distinguished Reproducing Kernel},
+Zenodo, June 8, 2026.
+\href{https://doi.org/10.5281/zenodo.20598239}{doi:10.5281/zenodo.20598239}.
+\bibitem{Koornwinder}
+T. H. Koornwinder,
+\emph{Jacobi functions and analysis on noncompact semisimple Lie groups},
+in R. A. Askey, T. H. Koornwinder, and W. Schempp (eds.),
+\emph{Special Functions: Group Theoretical Aspects and Applications},
+Reidel, Dordrecht, 1984, pp. 1--85.
+\href{https://doi.org/10.1007/978-94-010-9787-1_1}
+{doi:10.1007/978-94-010-9787-1\_1}.
+\bibitem{Teschl}
+G. Teschl, \emph{Mathematical Methods in Quantum Mechanics:
+With Applications to Schr\"odinger Operators}, 2nd ed.,
+Graduate Studies in Mathematics 157, American Mathematical Society,
+Providence, 2014, Chapters 2--3 and 9.
+\url{https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/}.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Sections 5.11,
+15.9(ii), and 18.5.
+\url{https://dlmf.nist.gov/}. Accessed September 11, 2026.
+\bibitem{KrederDual}
+K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus for
+$\CH$ and $\CP$: Stable Nodes, Shared Stabilizers, and Hermitian
+Kernel Closure}, Zenodo, June 23, 2026.
+\href{https://doi.org/10.5281/zenodo.20808944}{doi:10.5281/zenodo.20808944}.
+\bibitem{Connes}
+A. Connes, \emph{Trace formula in noncommutative geometry and the
+zeros of the Riemann zeta function}, Publications Math\'ematiques
+de l'IH\'ES \textbf{90} (1999), 29--106, Appendix II.
+\url{https://arxiv.org/abs/math/9811068}.
+\end{thebibliography}
+\endgroup
+\end{document}

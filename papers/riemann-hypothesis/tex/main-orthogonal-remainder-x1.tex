@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{The Arithmetic Orthogonal Remainder\\
+\large A certified construction at support width one}
+\author{Karl J. Kreder III}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The joint Gram identity requires an orthogonal response $D$ whose squared
+norm is the arithmetic difference $G-M$. We construct such a response for
+all smooth tests supported in an interval of width one, where the
+norm-two Gaussian prime-ideal edge is present. The construction separates
+the sine coefficients into a finite block and an infinite tail. Exact
+Gamma and prime-translation coefficients give an analytic coercivity
+bound for the tail and a summable bound for its coupling to the finite
+block. Outward-rounded interval arithmetic then certifies the remaining
+64-dimensional inequality. Completing a square gives the full remainder
+map and proves $G-M\ge 10^{-2}\norm{g}_2^2$ on this test class.
+No arithmetic zero data or global positivity assumption enters the
+construction. The result is a local arithmetic factorization; identifying
+its response with compact-kernel transport, and obtaining compatible
+factorizations for unbounded support widths, are separate requirements.
+\end{abstract}
+
+\section{The remainder to be constructed}
+
+Let $I=(-1/2,1/2)$ and extend $g\in C_c^\infty(I)$ by zero. Write
+\begin{align}
+ \widehat g(\xi)&=\int_\R g(t)e^{-i\xi t}\dd t,&
+ \tau_xg(t)&=g(t-x),\\
+ w(\xi)&=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),&
+ \alpha&=-w(0)=2\gamma_{\rm E}+4\log2+2\log\pi,\\
+ a_\pm(g)&=\int_I e^{\pm t/2}g(t)\dd t.&
+\end{align}
+The compressed translations act on $L^2(I)$ by zero extension and
+restriction. Since $\log2<1<\log4$, the only nonzero Gaussian prime-power
+edge on these tests is the single ramified prime ideal of norm two. Put
+\begin{equation}
+ x=\log2,\qquad a=\frac{\log2}{\sqrt2},\qquad
+ \mathcal A=a(\tau_x+\tau_{-x}),\qquad c=\frac32\log2.
+\end{equation}
+The two positive forms in the joint Gram problem are
+\begin{align}
+ G[g]&=\frac1{2\pi}\int_\R(w+\alpha+c)|\widehat g|^2\dd\xi
+       +|a_+(g)+a_-(g)|^2,\\
+ M[g]&=\alpha\norm{g}_2^2
+       +\log2\,\norm{g+2^{-1/2}\tau_xg}_{L^2(\R)}^2
+       +|a_+(g)|^2+|a_-(g)|^2.
+\end{align}
+Here the norm in $M$ is on the whole line, while the adjacency in
+\begin{equation}
+ Q[g]=G[g]-M[g]
+ =\frac1{2\pi}\int_\R w(\xi)|\widehat g(\xi)|^2\dd\xi
+ +2\operatorname{Re}(a_+(g)\overline{a_-(g)})-\ip{\mathcal A g}{g}
+ \label{eq:Q}
+\end{equation}
+is compressed to $I$. This distinction retains the exact diagonal
+anchor $c$. Inner products are linear in their first entry.
+
+The desired maps satisfy $F^*F=G$, $E^*E=M$ and $E^*F=M$ as form
+identities. Consequently $D=F-E$ must be orthogonal to the range of $E$
+and obey $D^*D=Q$. Conversely, a positive factorization of $Q$ suffices:
+if
+\begin{equation}
+ Rg=\left(\sqrt\alpha g,\sqrt{\log2}(g+2^{-1/2}\tau_xg),a_+(g),a_-(g)\right),
+ \label{eq:R}
+\end{equation}
+then $Eg=(Rg,0)$ and $Fg=(Rg,Dg)$ have all three required pairings.
+This follows directly by expanding the inner products, as in
+\cite{JointGram}. The issue is therefore to construct $D$ without assuming
+$Q\ge0$.
+
+\section{Exact coefficients}
+
+Use the real orthonormal basis
+\begin{equation}
+ \phi_n(t)=\sqrt2\sin(k_n(t+1/2)),\qquad k_n=n\pi,\qquad p_n=(-1)^n.
+\end{equation}
+The Gamma matrix $W$ is the Fourier-integral part of \eqref{eq:Q}.
+
+\begin{proposition}[Gamma matrix]\label{prop:Gamma}
+With $a_r=r+1/2$,
+\begin{equation}
+ W_{mn}=w(k_n)\delta_{mn}-(\mathcal B_\Gamma)_{mn},\qquad
+ (\mathcal B_\Gamma)_{mn}
+ =4k_mk_n\mathbf1_{p_m=p_n}
+ \sum_{r=0}^\infty\frac{1-p_ne^{-a_r}}
+ {(a_r^2+k_m^2)(a_r^2+k_n^2)}. \label{eq:Gamma}
+\end{equation}
+The correction $\mathcal B_\Gamma$ is positive.
+\end{proposition}
+\begin{proof}
+The digamma partial fractions \cite{DLMF} give
+$w(\xi)+\alpha=2\sum_{r\ge0}(a_r^{-1}-a_r/(a_r^2+\xi^2))$.
+The second multiplier has kernel $e^{-a_r|t-u|}/2$.
+On $0<y<1$, direct integration gives
+\[
+ \int_0^1 e^{-a|y-v|}\sin(k_nv)\dd v
+ =\frac{2a\sin(k_ny)+k_ne^{-ay}-p_nk_ne^{-a(1-y)}}{a^2+k_n^2}.
+\]
+Take the sine coefficients and sum the difference multipliers to obtain
+\eqref{eq:Gamma}. In each parity block the correction is a sum of
+rank-one matrices with positive weights $4(1-p_ne^{-a_r})$.
+\end{proof}
+
+Only an exponentially convergent part of this expression needs numerical
+summation. Define
+\begin{align}
+ S_0(k)&=\sum_{r\ge0}\frac1{a_r^2+k^2}
+        =\frac{\pi\tanh(\pi k)}{2k},\\
+ J_{mn}&=\frac{S_0(k_m)-S_0(k_n)}{k_n^2-k_m^2}\quad(m\ne n),\\
+ J_{nn}&=\frac{\pi\tanh(\pi k_n)}{4k_n^3}
+          -\frac{\pi^2\operatorname{sech}^2(\pi k_n)}{4k_n^2}.
+ \label{eq:J}
+\end{align}
+The formula for $S_0$ follows from the digamma reflection formula;
+partial fractions and differentiation give
+$J_{mn}=\sum_r[(a_r^2+k_m^2)(a_r^2+k_n^2)]^{-1}$.
+Thus \eqref{eq:Gamma} uses $J_{mn}$ exactly and a series weighted by
+$e^{-a_r}$.
+
+The endpoint coefficients are
+\begin{equation}
+ a_{\sigma,n}=a_\sigma(\phi_n)
+ =\sqrt2 e^{-\sigma/4}
+   \frac{k_n(1-p_ne^{\sigma/2})}{k_n^2+1/4},\qquad \sigma=\pm1.
+ \label{eq:endpoint}
+\end{equation}
+For $0<x<1$ the symmetric translation matrix $T(x)$ vanishes between
+opposite parities. Within one parity,
+\begin{equation}
+\begin{aligned}
+ T_{mn}(x)&=4\frac{k_n\sin(k_mx)-k_m\sin(k_nx)}{k_n^2-k_m^2}\quad(m\ne n),\\
+ T_{nn}(x)&=2\left((1-x)\cos(k_nx)+\frac{\sin(k_nx)}{k_n}\right).
+\end{aligned}
+ \label{eq:T}
+\end{equation}
+Indeed, its entries are the sum of the integrals
+$2\int_x^1\sin(k_my)\sin(k_n(y-x))\dd y$ and the same expression with
+$m,n$ exchanged. Product-to-sum integration gives \eqref{eq:T}; reflection
+$t\mapsto-t$ proves the parity rule. Consequently every matrix entry is
+\begin{equation}
+ Q_{mn}=W_{mn}+a_{+,m}a_{-,n}+a_{-,m}a_{+,n}-aT_{mn}(\log2).
+ \label{eq:matrix}
+\end{equation}
+No Fourier cutoff, zero list, or fitted spectral data enters this formula.
+
+\section{A bound on every high mode}
+
+\begin{lemma}[Bounded Gamma boundary correction]\label{lem:boundary}
+On $\ell^2(\mathbb N)$,
+\begin{equation}
+ 0\le\mathcal B_\Gamma\le C_\Gamma I,\qquad
+ C_\Gamma=(1+e^{-1/2})(\pi+2/3).
+ \label{eq:boundarybound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Delete the exponential weight from \eqref{eq:Gamma} and call the resulting
+positive matrix $\mathcal B_0$. The rank-one expansion gives
+$\mathcal B_\Gamma\le(1+e^{-1/2})\mathcal B_0$.
+For the decreasing function
+$f(t)=((t^2+k_m^2)(t^2+k_n^2))^{-1}$ one has
+\[
+ \sum_{r\ge0}f(r+1/2)\le f(0)+\int_0^\infty f(t)\dd t
+ =\frac1{k_m^2k_n^2}+\frac\pi{2k_mk_n(k_m+k_n)}.
+\]
+It follows that, within either parity,
+\begin{equation}
+ 0\le (\mathcal B_0)_{mn}\le\frac2{m+n}+\frac4{\pi^2mn}.
+ \label{eq:Hilbertmajorant}
+\end{equation}
+The parity-restricted matrix $2/(m+n)$ has norm at most $\pi$.
+For even indices it is $1/(i+j)$, and for odd indices it is
+$1/(i+j-1)$. Here is a Schur-test proof covering both cases.
+Write the entries as $1/(u_i+u_j)$, where $u_i=i$ or $i-1/2$, and
+choose weights $u_i^{-1/2}$. Then
+\[
+ \sum_j\frac1{(u_i+u_j)\sqrt{u_j}}
+ \le\int_0^\infty\frac{\dd v}{(u_i+v)\sqrt v}
+ =\frac\pi{\sqrt{u_i}}.
+\]
+For integer sampling the inequality follows by monotonicity; for
+half-integer sampling it follows by convexity and the midpoint bound
+on each unit interval. The integrand is convex since it is the product
+of two positive decreasing functions with positive second derivatives.
+Finally the rank-one majorant $4/(\pi^2mn)$ has norm
+$(4/\pi^2)\sum_{n\ge1}n^{-2}=2/3$; restricting parity only decreases it.
+Applying \eqref{eq:Hilbertmajorant} to absolute values of arbitrary
+coefficients proves the operator bound.
+\end{proof}
+
+\begin{lemma}[Prime and endpoint bounds]\label{lem:other}
+The prime adjacency satisfies $\norm{\mathcal A}\le a$. The endpoint
+operator $P$ in \eqref{eq:matrix} satisfies
+$P\ge-(2\sinh(1/2)-1)I$.
+\end{lemma}
+\begin{proof}
+Decompose the interval into translation chains modulo $x=\log2$.
+Because $x<1<2x$, each chain contains at most two points. On a
+two-point chain, $\tau_x+\tau_{-x}$ is the matrix
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, of norm one;
+on a single-point chain it is zero. The direct-integral decomposition
+therefore gives the stated adjacency norm. For $b_\pm(t)=e^{\pm t/2}$,
+$\norm{b_\pm}^2=2\sinh(1/2)$ and $\ip{b_+}{b_-}=1$.
+The rank-two endpoint operator has eigenvalues
+$1+2\sinh(1/2)$ and $1-2\sinh(1/2)$ on $b_++b_-$ and $b_+-b_-$,
+respectively, and vanishes on the orthogonal complement.
+\end{proof}
+
+Let $P_N$ select the first $N$ sine coefficients. Write the form as
+\begin{equation}
+ Q=\begin{pmatrix}Q_{00}&B\\ B^*&Q_{11}\end{pmatrix},\qquad
+ u=P_Ng,\quad v=(I-P_N)g. \label{eq:blocks}
+\end{equation}
+Here and below a function and its sine-coefficient vector are identified.
+The diagonal operator $\operatorname{diag}(w(k_n))$ is self-adjoint on
+its weighted sequence domain. Lemmas \ref{lem:boundary} and
+\ref{lem:other} show that the rest of $Q$ is bounded. They therefore
+define a closed, lower-bounded form with finite sequences as a form core.
+For $g\in C_c^\infty(I)$ the coefficients decrease rapidly. Its sine
+partial sums converge in $H^1$, so their zero extensions converge in
+the Fourier form as well, since $|w(\xi)|\le C(1+\xi^2)$.
+Thus the closed form agrees with \eqref{eq:Q} on the required tests.
+
+\begin{proposition}[Tail coercivity]\label{prop:tail}
+On the tail $n>N$,
+\begin{equation}
+ Q_{11}\ge b_N I,\qquad
+ b_N=w(k_{N+1})-C_\Gamma-a-(2\sinh(1/2)-1).
+ \label{eq:bN}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $\xi\ge0$, the convergent series
+$w(\xi)+\alpha=2\sum_{r\ge0}\xi^2/[a_r(a_r^2+\xi^2)]$
+is increasing in $\xi$. Hence the diagonal on $n>N$ is at least
+$w(k_{N+1})$. Subtract the bounds in the two preceding lemmas.
+\end{proof}
+
+\section{The finite inequality and its infinite remainder}
+
+Let $B_K$ retain the columns $N+1\le n\le K$ of $B$, with $K\ge2N$.
+
+\begin{lemma}[Uncomputed cross columns]\label{lem:cross}
+Set
+\begin{align}
+ c_E&=\frac{2\sqrt2}{\pi}\cosh(1/4),\\
+ C_m&=(1+e^{-1/2})\left(2+\frac4{\pi^2m}\right)
+     +\frac{32a}{3\pi}+c_E(|a_{+,m}|+|a_{-,m}|),\\
+ \varepsilon_{N,K}&=\frac1K\sum_{m=1}^N C_m^2.
+\end{align}
+Then
+\begin{equation}
+ 0\le BB^*-B_KB_K^*\le\varepsilon_{N,K}I.
+ \label{eq:crossbound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $m\le N$, $n>K\ge2N$, the diagonal multiplier contributes nothing.
+The bound \eqref{eq:Hilbertmajorant} gives a Gamma entry of magnitude
+at most $(1+e^{-1/2})(2+4/(\pi^2m))/n$.
+In \eqref{eq:T}, $k_n^2-k_m^2\ge3k_n^2/4$ and
+$|k_n\sin(k_mx)-k_m\sin(k_nx)|\le2k_n$.
+The translation entry is therefore at most $32/(3\pi n)$ in magnitude.
+Equation \eqref{eq:endpoint} gives $|a_{\pm,n}|\le c_E/n$.
+Thus $|Q_{mn}|\le C_m/n$.
+Since $\sum_{n>K}n^{-2}\le1/K$, the squared Hilbert--Schmidt norm of
+the remaining columns is at most $\varepsilon_{N,K}$.
+The column split is orthogonal, so
+$BB^*=B_KB_K^*+B_{>K}B_{>K}^*$, proving the claim.
+\end{proof}
+
+\begin{proposition}[Interval-certified finite inequality]\label{prop:certificate}
+Take
+\begin{equation}
+ N=64,\qquad K=8192,\qquad b=5/3,\qquad\delta=1/100.
+\end{equation}
+Then
+\begin{equation}
+ b_{64}>b+3/100,\qquad
+ Q_{00}-\frac{B_KB_K^*+\varepsilon_{64,8192}I}{b}
+ \ge\delta I. \label{eq:certificate}
+\end{equation}
+The second assertion is a computer-assisted interval certificate.
+\end{proposition}
+\begin{proof}[Certificate and analytic error control]
+The accompanying script \texttt{certify\_remainder\_x1.py} evaluates
+\eqref{eq:matrix}, \eqref{eq:bN} and \eqref{eq:crossbound} in Arb real
+ball arithmetic, through python-flint 0.8.0 \cite{FlintArb,FlintMatrix}.
+All constants and special-function evaluations are outward rounded.
+It retains $0\le r<R$ only in the exponential part of \eqref{eq:Gamma}.
+With $A_R=R+1/2$, the omitted entry is bounded in absolute value by
+\begin{equation}
+ 4k_mk_n\frac{e^{-A_R}}{1-e^{-1}}
+ \min\left\{A_R^{-4},\frac1{k_n^2A_R^2}\right\}. \label{eq:exptail}
+\end{equation}
+This follows from
+$(a_r^2+k_m^2)(a_r^2+k_n^2)\ge a_r^4$ and
+$(a_r^2+k_m^2)(a_r^2+k_n^2)\ge a_r^2k_n^2$.
+For diagonal entries the code uses the first bound only. It adds the
+result as a radius to each computed entry. The non-exponential sum is
+evaluated exactly by \eqref{eq:J}; it has no truncated tail.
+
+Reflection splits the finite certificate into two real symmetric
+$32\times32$ blocks. Interval matrix products enclose $B_KB_K^*$.
+The script subtracts an upper endpoint for $\varepsilon_{64,8192}/b$
+and the exact rational $\delta$ on the diagonal, then performs interval
+$LDL^T$ elimination. Each of the 64 pivot intervals is strictly positive.
+By induction each interval contains the exact pivot; thus the exact
+symmetric matrix is positive definite. No eigenvalue clipping or
+positivity replacement is performed.
+
+At 128-bit precision with $R=24$ the enclosed quantities satisfy
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & certified outer bounds\\
+\midrule
+$b_{64}$ & $1.69836750048 < b_{64} < 1.69836750049$\\
+$\varepsilon_{64,8192}$ & $0.19693046727 < \varepsilon < 0.19693046728$\\
+smallest $LDL^T$ pivot & $>0.103338415410$\\
+Schur lower bound & $\delta=0.01$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pivot bound is not an eigenvalue estimate; positivity of all pivots
+certifies the matrix after subtracting $\delta I$. A second run at
+160-bit precision with $R=32$ verifies the same rational inequality.
+The JSON records contain every pivot interval and the parameters.
+\end{proof}
+
+\section{The constructed response}
+
+\begin{theorem}[A remainder on the full support-width-one space]\label{thm:D}
+With the exact infinite blocks in \eqref{eq:blocks}, define
+\begin{equation}
+ S=Q_{00}-b^{-1}BB^*,\qquad H=Q_{11}-bI,\qquad b=5/3.
+ \label{eq:SH}
+\end{equation}
+Then $S\ge(1/100)I$ and $H\ge(3/100)I$.
+On the form domain of $Q$, the map
+\begin{equation}
+ \boxed{\quad
+ Dg=\left(S^{1/2}u,\ \sqrt b\,v+b^{-1/2}B^*u,\ H^{1/2}v\right),
+ \qquad u=P_{64}g,\quad v=(I-P_{64})g
+ \quad} \label{eq:D}
+\end{equation}
+takes values in $\C^{64}\oplus\ell^2(\{65,66,\ldots\})
+\oplus\ell^2(\{65,66,\ldots\})$ and satisfies
+\begin{equation}
+ \norm{Dg}^2=Q[g]\ge\frac1{100}\norm{g}_2^2.
+ \label{eq:factor}
+\end{equation}
+In particular \eqref{eq:factor} holds for every $g\in C_c^\infty(I)$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:cross} and Proposition \ref{prop:certificate} give
+$S\ge\delta I$. Propositions \ref{prop:tail} and
+\ref{prop:certificate} give $H\ge(3/100)I$ independently.
+The finite block $S$ is therefore positive, and the self-adjoint
+operator $H$ is positive on the tail. Their positive square roots
+are well-defined by spectral calculus. The cross map $B$ is bounded:
+it is a finite-row off-diagonal block of the bounded perturbation of
+$\operatorname{diag}(w(k_n))$, also bounded directly by
+Lemma \ref{lem:cross}. Finite projection preserves the form domain.
+All three entries of \eqref{eq:D} are consequently defined.
+
+For finite coefficient sequences, expansion gives
+\begin{align*}
+ \norm{Dg}^2
+ &=\ip{Su}{u}+b\norm{v}^2+b^{-1}\norm{B^*u}^2
+     +2\operatorname{Re}\ip{Bv}{u}+\ip{Hv}{v}\\
+ &=\ip{Q_{00}u}{u}+2\operatorname{Re}\ip{Bv}{u}+\ip{Q_{11}v}{v}
+ =Q[g].
+\end{align*}
+The identity extends by form closure. Keeping the first and third
+nonnegative terms of the squared norm gives
+$Q[g]\ge(1/100)\norm{u}^2+(3/100)\norm{v}^2$, which implies
+\eqref{eq:factor}.
+\end{proof}
+
+The three entries have precise roles. The first contains the low-mode
+response after the coupling cost has been paid. The middle term retains
+the exact low-to-high coupling instead of discarding it. The third is
+the positive high-mode response after reserving the scalar amount $b$.
+The numbers $N,K,b,\delta$ are certificate parameters; they do not change
+any Gamma, endpoint, or prime coefficient in $Q$.
+
+\begin{corollary}[Joint Gram realization]
+With $R$ from \eqref{eq:R}, the maps
+$Eg=(Rg,0)$ and $Fg=(Rg,Dg)$ satisfy
+\[
+ \ip{Fg}{Fh}=G[g,h],\qquad \ip{Eg}{Eh}=M[g,h],\qquad
+ \ip{Fg}{Eh}=M[g,h].
+\]
+The response $(0,Dg)$ is orthogonal to every $(Rh,0)$.
+\end{corollary}
+\begin{proof}
+Expand the direct-sum pairings and polarize \eqref{eq:factor}.
+\end{proof}
+
+\section{Scope of the construction}
+
+The square roots in \eqref{eq:D} occur after two independently verified
+positive bounds. This is different from defining $D=Q^{1/2}$ while
+assuming the very positivity being sought. Nevertheless, \eqref{eq:D}
+is a spectral-calculus construction from arithmetic coefficients, not a
+closed-form expression in compact-kernel transport coefficients.
+
+The positive compact tower
+\[
+ \mathcal H_+^\infty=\widehat{\bigoplus}_{n\ge0}
+ H^0(\CP^2,\mathcal O(3n))
+\]
+can accommodate a separable response space abstractly. Such an embedding
+does not identify the maps in this note with the transport of
+$K_+(Z,W)=\langle Z,W\rangle^3$. That identification requires the actual
+grade coefficients and intertwining relations; none are inferred from
+an arbitrary Hilbert-space isometry here.
+
+The support width is measured in the logarithmic coordinate in which
+the prime edge is at $\log2$. Width one is not a universal cutoff, and
+the high-mode bound does not remove the restriction on test-function support.
+It accounts for all sine modes \emph{inside this one interval}. Wider
+intervals admit further prime edges and have different finite and tail
+blocks. In particular this certificate does not cover the mixed-prime
+window $X=\log10$ tested numerically in \cite{JointGram}.
+
+The next concrete arithmetic task is to strengthen the Schur estimate
+for wider windows, preserving the exact cross columns and bounding the
+new prime translations. A general result needs an argument valid for
+unbounded $X$, not a claim inferred from finitely many certificates.
+The compact-dual identification is an additional geometric task. The
+present theorem proves neither RH nor that identification.
+
+\begin{thebibliography}{9}
+\bibitem{JointGram} K. J. Kreder III,
+\emph{Joint Gram Identities for the $\CH^2/\CP^2$ Compact-Dual Arithmetic
+Response}, companion note, September 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Chapter 5, Gamma Function,
+\url{https://dlmf.nist.gov/5}.
+\bibitem{FlintArb} python-flint documentation,
+\emph{arb: real numbers in ball arithmetic},
+\url{https://python-flint.readthedocs.io/en/latest/arb.html}.
+\bibitem{FlintMatrix} python-flint documentation,
+\emph{arb\_mat: matrices over real ball arithmetic},
+\url{https://python-flint.readthedocs.io/en/latest/arb_mat.html}.
+\end{thebibliography}
+\end{document}

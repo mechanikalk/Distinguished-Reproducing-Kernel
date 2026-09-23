@@ -1,0 +1,1239 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CHtwo}{\mathbb C\mathrm H^2}
+\newcommand{\CPtwo}{\mathbb C\mathrm P^2}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\frakg}{\mathfrak g}
+\newcommand{\frakk}{\mathfrak k}
+\newcommand{\frakp}{\mathfrak p}
+
+\title{The Distinguished Reproducing Kernel on the Dual Pair
+  \(\CHtwo/\CPtwo\)\\
+\large Self-Adjointness, Unimodular Symmetry, and a Critical-Line Constraint}
+\author{Karl J. Kreder III}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the Distinguished Reproducing Kernel (DRK) on the compact-dual pair
+\(\CHtwo/\CPtwo\).  In affine coordinates, it is
+\[
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+\]
+The sign \(\varepsilon=-1\) reads the noncompact Bergman realization, while
+\(\varepsilon=+1\) reads the compact degree-three realization on
+\(H^0(\CPtwo,\calO(3))\).  Their diagonal
+logarithms induce the complex-hyperbolic and Fubini--Study metrics,
+respectively.  The kernel operators are orthogonal reproducing projections,
+the corresponding Laplace--Beltrami operators have self-adjoint
+realizations, and the projective symmetry groups are \(\PU(2,1)\) and
+\(\PU(3)\).  Removing the central phase gives special-unitary representatives
+up to the finite center \(\mu_3\).
+
+The central spectral invariant is the quadratic Casimir shared by the two
+real forms.  In the scalar radial sector its compact eigenvalues are
+\(\ell(\ell+2)\), and its signed noncompact continuation has the same
+polynomial eigenvalue \(\nu(\nu+2)\).  The Weyl involution
+\(\nu\mapsto-\nu-2\) fixes the shifted center \(\nu=-1\).  We prove directly
+that the noncompact radial operator is self-adjoint with spectrum
+\[
+  \operatorname{Spec}(\mathcal C_-^{\mathrm{rad}})
+  =
+  (-\infty,-1].
+\]
+Equivalently, its spectral parameters are
+\(\nu=-1+i\tau\), \(\tau\in\R\).  In the arithmetic coordinate
+\(\nu=2s-2\), the Weyl involution becomes \(s\mapsto1-s\), the shared
+Casimir is \(4s(s-1)\), and the noncompact spectral locus is exactly
+\[
+  s=\frac12+\frac{i\tau}{2}.
+\]
+Thus the critical line is not imposed as an external balance condition.  It
+is the unitary spectral axis pinned by the compact-dual Casimir invariant.
+The two Weyl-paired Mellin characters of the Gaussian theta transform are
+shown to equal the two boundary exponents of this same Casimir family.  The
+subsequent Euler product is what introduces Gaussian primes.
+\end{abstract}
+
+\section{Introduction}
+
+The Distinguished Reproducing Kernel (DRK) is
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:introdrk}
+\end{equation}
+Here \(\langle z,w\rangle\) is the normalized Hermitian pair invariant.
+The sign does not define a second kernel.  It selects one of the two real
+readings of the same compact-dual object:
+\begin{equation}
+  X_-=\CHtwo=\SU(2,1)/\Uu(2),
+  \qquad
+  X_+=\CPtwo=\SU(3)/\Uu(2)
+  \label{eq:dualpair}
+\end{equation}
+At the Lie-algebra level,
+\[
+  \mathfrak{su}(2,1)=\frakk\oplus\frakp,
+  \qquad
+  \mathfrak{su}(3)=\frakk\oplus i\frakp,
+  \qquad
+  \frakk\simeq\mathfrak u(2).
+\]
+Thus both readings share the stabilizer \(\Uu(2)\), the complexified
+isotropy representation, and the quadratic Casimir.  The exponent three is
+the Bergman exponent of the noncompact reading and the homogeneous degree of
+the compact reading.
+
+Starting from \eqref{eq:introdrk}, this paper derives three results.
+
+\begin{enumerate}
+\item The DRK is Hermitian, reproducing, and geometric.  It induces
+the standard metrics and their self-adjoint Laplace--Beltrami operators.
+\item The compact-dual symmetry is projectively unitary and admits
+determinant-one representatives modulo a finite center.
+\item The shared quadratic Casimir has compact labels
+\(\ell(\ell+2)\), noncompact spectral labels \(-1-\tau^2\), and Weyl
+coordinate \(\nu=2s-2\).  Therefore its nonreal spectral parameters satisfy
+\(\operatorname{Re}(s)=1/2\).
+\end{enumerate}
+
+The spectral pinning invariant is the shifted Casimir
+\[
+  \mathfrak P_\varepsilon
+  =
+  \varepsilon\bigl(\mathcal C_\varepsilon+1\bigr)
+\]
+of the DRK compact-dual pair.  The Gaussian arithmetic section then states
+separately how the theta transform and prime Euler product are attached to
+this spectral coordinate.
+
+\section{The Distinguished Reproducing Kernel}
+
+\subsection{The two real readings}
+
+Let \(\langle z,w\rangle\) denote the normalized Hermitian pair invariant of
+the common affine frame, with
+\(\lVert z\rVert^2=\langle z,z\rangle\).  The sign
+\(\varepsilon=-1\) reads the noncompact branch and
+\(\varepsilon=+1\) reads the compact branch.
+
+\begin{definition}[Distinguished Reproducing Kernel]
+Define
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:signedkernel}
+\end{equation}
+Any scalar required by a chosen volume convention is carried by the
+reproducing measure, not by \(K_\varepsilon\).
+\end{definition}
+
+This is the only kernel definition.  The two signs are evaluations of the
+same compact-dual object, not separately defined kernels.  In the unit-ball
+chart of \(\CHtwo\), Euclidean volume requires the reproducing-operator
+normalization factor \(2/\pi^2\).
+
+\begin{remark}[The compact kernel is a section kernel]
+The \(\varepsilon=+1\) reading is not a globally defined scalar function on
+\(\CPtwo\times\CPtwo\).  It is the affine expression of the reproducing
+kernel for the finite-dimensional section space
+\[
+  \calH_+=H^0(\CPtwo,\calO(3)).
+\]
+Globally it is a section of
+\(\calO(3)\boxtimes\overline{\calO(3)}\).  This distinction matters because
+all global holomorphic scalar functions on \(\CPtwo\) are constant.
+\end{remark}
+
+\subsection{Reproduction}
+
+Let
+\[
+  \calH_-=A^2(\CHtwo)
+\]
+be the square-integrable holomorphic Bergman space, and let
+\(\calH_+=H^0(\CPtwo,\calO(3))\) carry the invariant Fubini--Study inner
+product.  Choose the constants and measures so that
+\begin{equation}
+  f(z)=\int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w),
+  \qquad f\in\calH_\varepsilon,
+  \label{eq:reproduction}
+\end{equation}
+where on the compact branch the fiber metric supplies the contraction.
+
+\begin{proposition}[Positivity and rank]
+Both \(K_-\) and \(K_+\) are positive Hermitian kernels.  The noncompact
+space \(\calH_-\) is infinite-dimensional, while
+\[
+  \rank K_+
+  =
+  \dim H^0(\CPtwo,\calO(3))
+  =
+  \binom{3+2}{2}
+  =
+  10.
+  \label{eq:compactrank}
+\]
+\end{proposition}
+
+\begin{proof}
+The standard Bergman kernel is positive because its Gram matrices are
+evaluation Gram matrices in \(A^2(\CHtwo)\).  On the compact side,
+\[
+  (1+\langle z,w\rangle)^3
+  =
+  \sum_{|\alpha|\le3}
+  \binom{3}{\alpha_0,\alpha_1,\alpha_2}
+  z_1^{\alpha_1}z_2^{\alpha_2}
+  \overline{w_1^{\alpha_1}w_2^{\alpha_2}},
+\]
+with \(\alpha_0=3-\alpha_1-\alpha_2\).  This is a finite sum of positive
+rank-one kernels.  Its number of monomials is
+\(\binom{5}{2}=10\), which is also the dimension of
+\(H^0(\CPtwo,\calO(3))\).
+\end{proof}
+
+\subsection{K\"ahler metric readout}
+
+Discarding the harmless positive constants, define
+\begin{equation}
+  \phi_\varepsilon(z)
+  =
+  \frac13\log K_\varepsilon(z,z)
+  =
+  \varepsilon\log(1+\varepsilon\|z\|^2).
+  \label{eq:potential}
+\end{equation}
+Then
+\begin{equation}
+  g^\varepsilon_{i\overline j}
+  =
+  \frac{\partial^2\phi_\varepsilon}
+       {\partial z_i\,\partial\overline z_j}
+  =
+  \frac{\delta_{ij}}{1+\varepsilon\|z\|^2}
+  -
+  \varepsilon
+  \frac{\overline z_i z_j}{(1+\varepsilon\|z\|^2)^2}.
+  \label{eq:metric}
+\end{equation}
+
+\begin{proposition}[Metric recovery]
+For \(\varepsilon=-1\), \eqref{eq:metric} is the complex-hyperbolic
+Bergman metric on the ball, up to the chosen curvature scale.  For
+\(\varepsilon=+1\), it is the Fubini--Study metric in an affine chart.
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:potential}.  The resulting tensor is positive on
+\(\|z\|<1\) in the negative branch and positive on all of the affine chart in
+the positive branch.  The displayed potentials are the standard
+complex-hyperbolic and Fubini--Study potentials
+\cite{Goldman,Helgason}.
+\end{proof}
+
+\section{Hermitian Symmetry and Self-Adjointness}
+
+\subsection{Hermitian symmetry}
+
+\begin{proposition}[Kernel Hermiticity]
+On both branches,
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \overline{K_\varepsilon(w,z)}.
+  \label{eq:hermitian}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since
+\(\langle z,w\rangle=\overline{\langle w,z\rangle}\),
+the factor \(1+\varepsilon\langle z,w\rangle\) is the conjugate of
+\(1+\varepsilon\langle w,z\rangle\).  The exponent \(3\varepsilon\) is an
+integer, and the factor is nonzero on the noncompact domain.  Equation
+\eqref{eq:hermitian} follows.
+\end{proof}
+
+\subsection{The reproducing operator}
+
+Define the integral operator
+\begin{equation}
+  (P_\varepsilon f)(z)
+  =
+  \int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w).
+  \label{eq:projection}
+\end{equation}
+
+\begin{theorem}[Self-adjoint reproducing projection]
+With the invariant measures and bundle metrics used in
+\eqref{eq:reproduction}, \(P_\varepsilon\) is the orthogonal projection from
+the ambient \(L^2\) space onto \(\calH_\varepsilon\).  Hence
+\[
+  P_\varepsilon^*=P_\varepsilon,
+  \qquad
+  P_\varepsilon^2=P_\varepsilon,
+  \qquad
+  \Spec(P_\varepsilon)\subset\{0,1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Reproduction gives \(P_\varepsilon f=f\) on
+\(\calH_\varepsilon\), while kernel Hermiticity gives
+\(\langle P_\varepsilon f,g\rangle
+=\langle f,P_\varepsilon g\rangle\).
+The range is \(\calH_\varepsilon\), so \(P_\varepsilon\) is its orthogonal
+projection.
+\end{proof}
+
+\begin{remark}[The Bergman projection is not the Hilbert--P\'olya operator]
+The spectrum of \(P_\varepsilon\) is only \(0\) and \(1\).  Hermiticity of the
+kernel projection therefore does not encode the Riemann zeros.  A candidate
+critical-line operator must be a different self-adjoint operator constructed
+from the kernel geometry.
+\end{remark}
+
+\subsection{Laplace--Beltrami operators}
+
+Let
+\[
+  \Delta_\varepsilon
+  =
+  -\operatorname{div}_{g_\varepsilon}\nabla_{g_\varepsilon}
+\]
+denote the nonnegative Laplace--Beltrami operator.
+
+\begin{theorem}[Self-adjoint geometric operators]
+The following statements hold.
+\begin{enumerate}
+\item On complete \(\CHtwo\), the operator
+\(\Delta_-\) with initial domain \(C_c^\infty(\CHtwo)\) is essentially
+self-adjoint.
+\item On compact \(\CPtwo\), \(\Delta_+\) has a unique self-adjoint elliptic
+realization with compact resolvent.
+\item The spectrum of every self-adjoint realization is real.  On
+\(\CPtwo\) it is discrete with finite multiplicities.  On \(\CHtwo\) the
+unquotiented spectrum contains a continuous part.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first statement is the standard essential self-adjointness theorem for
+the scalar Laplacian on a complete Riemannian manifold.  The second follows
+from elliptic theory on compact manifolds.  The remaining assertions follow
+from the spectral theorem and compactness of the resolvent in the compact
+case \cite{ReedSimon,BGV}.
+\end{proof}
+
+\section{Automorphism Groups and the Determinant-One Lift}
+
+\subsection{Homogeneous models}
+
+Let
+\[
+  H_-=\operatorname{diag}(1,1,-1),
+  \qquad
+  H_+=\operatorname{diag}(1,1,1).
+\]
+Then \(\CHtwo\) is the projectivized negative-line domain for \(H_-\), while
+\(\CPtwo\) is the projective space of lines for \(H_+\).  Their projective
+holomorphic isometry groups are
+\begin{equation}
+  \operatorname{Aut}_{\mathrm{hol}}(\CHtwo)
+  \cong\PU(2,1),
+  \qquad
+  \operatorname{Isom}_{\mathrm{hol}}(\CPtwo,g_{\FS})
+  \cong\PU(3).
+  \label{eq:automorphismgroups}
+\end{equation}
+
+In affine coordinates the raw scalar representatives of the kernels are
+covariant rather than literally invariant.  If \(j_h^\varepsilon(z)\) is the
+automorphy factor for a transformation \(h\) in the chosen affine section,
+then
+\begin{equation}
+  K_\varepsilon(hz,hw)
+  =
+  \bigl(
+  j_h^\varepsilon(z)\overline{j_h^\varepsilon(w)}
+  \bigr)^{-3\varepsilon}
+  K_\varepsilon(z,w).
+  \label{eq:kernelcovariance}
+\end{equation}
+The endpoint factors are exactly the change of local frame.  The global
+kernel section, its normalized pair modulus, and the induced metric are
+invariant.
+
+\begin{proposition}[Kernel-determined projective symmetry]
+The transformations preserving the Hermitian projective DRK are
+\(\PU(2,1)\) on the noncompact branch and \(\PU(3)\) on the compact branch.
+No additional gauge group is imported.
+\end{proposition}
+
+\begin{proof}
+Preserving the normalized kernel pairings is equivalent to preserving the
+underlying Hermitian form up to a central unit scalar.  Dividing the unitary
+group by this scalar center gives the projective unitary group.  Conversely,
+each projective unitary transformation preserves the global kernel section
+and the metric, with the affine covariance shown in
+\eqref{eq:kernelcovariance}.
+\end{proof}
+
+\subsection{What determinant one means}
+
+\begin{proposition}[Special-unitary representative]
+Every element of \(\PU(2,1)\) or \(\PU(3)\) has a determinant-one
+representative.  The representative is unique up to the cubic center
+\[
+  \mu_3=\{\omega\Id:\omega^3=1\}.
+\]
+Consequently
+\begin{equation}
+  \PU(2,1)\cong\PSU(2,1)=\SU(2,1)/\mu_3,
+  \qquad
+  \PU(3)\cong\PSU(3)=\SU(3)/\mu_3.
+  \label{eq:psu}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(U\) preserve \(H_-\) or \(H_+\).  Then
+\(|\det U|=1\).  Choose \(\lambda\in\Uu(1)\) satisfying
+\(\lambda^3\det U=1\).  The matrix \(\lambda U\) represents the same
+projective transformation and has determinant one.  Two such choices differ
+by an element of \(\mu_3\).
+\end{proof}
+
+\begin{remark}[Unimodularity is the projective lift]
+Kernel invariance first gives the full projective unitary group.  The
+determinant-one condition appears after the physically invisible central
+phase is removed.  The spectral pinning invariant is not this lift; it is the
+shifted quadratic Casimir derived in the next section.
+\end{remark}
+
+\section{The Shared Quadratic Casimir}
+
+\subsection{One signed radial operator}
+
+Let
+\[
+  x=\lVert z\rVert^2.
+\]
+The radial contraction of the inverse K\"ahler tensor in
+\eqref{eq:metric} is
+\begin{equation}
+  \mathcal L_\varepsilon^{\mathrm{rad}}
+  =
+  x(1+\varepsilon x)^2\frac{\dd^2}{\dd x^2}
+  +
+  (1+\varepsilon x)(2+\varepsilon x)\frac{\dd}{\dd x}.
+  \label{eq:signedradial}
+\end{equation}
+The compact-dual Casimir normalization is
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  =
+  -\varepsilon\mathcal L_\varepsilon^{\mathrm{rad}}.
+  \label{eq:signedcasimir}
+\end{equation}
+It is a single signed formula.  The substitution
+\(x\mapsto-x\), equivalently \(\frakp\mapsto i\frakp\), exchanges its two
+real forms.
+
+\begin{definition}[Scalar Casimir family]
+For \(\nu\in\C\), set
+\begin{equation}
+  \Phi_{\varepsilon,\nu}(x)
+  =
+  {}_2F_1\!\left(
+    -\nu,\nu+2;2;
+    \frac{\varepsilon x}{{1+\varepsilon x}}
+  \right).
+  \label{eq:casimirfamily}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Signed Casimir bridge]
+\label{thm:casimirbridge}
+For both real forms and every \(\nu\in\C\),
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  \Phi_{\varepsilon,\nu}
+  =
+  \nu(\nu+2)\Phi_{\varepsilon,\nu}.
+  \label{eq:casimireigen}
+\end{equation}
+The eigenvalue and eigenfunction are invariant under the Weyl involution
+\begin{equation}
+  \nu\longmapsto\nu^\vee=-\nu-2.
+  \label{eq:weylnu}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+  y=\frac{\varepsilon x}{1+\varepsilon x},
+  \qquad
+  \Phi_{\varepsilon,\nu}(x)=P(y).
+\]
+Substitution in \eqref{eq:signedradial} reduces
+\eqref{eq:casimireigen} to
+\[
+  y(1-y)P''+(2-3y)P'
+  +\nu(\nu+2)P=0.
+\]
+This is the hypergeometric equation with
+\[
+  a=-\nu,\qquad b=\nu+2,\qquad c=2.
+\]
+The involution \eqref{eq:weylnu} interchanges \(a\) and \(b\), so it leaves
+both the differential equation and \(\Phi_{\varepsilon,\nu}\) unchanged.
+\end{proof}
+
+\subsection{What the compact branch fixes}
+
+For \(\ell\in\Z_{\ge0}\), the parameter \(\nu=\ell\) terminates
+\eqref{eq:casimirfamily}.  These are precisely the scalar spherical bands
+\[
+  \mathcal S_\ell=V_{\ell,\ell}
+  \subset L^2(\CPtwo).
+\]
+The \(A_2\) quadratic Casimir on \(V_{p,q}\) is
+\[
+  \operatorname{Cas}(V_{p,q})
+  =
+  \frac{p^2+q^2+pq+3p+3q}{3}.
+\]
+Consequently,
+\begin{equation}
+  \operatorname{Cas}(\mathcal S_\ell)
+  =
+  \ell(\ell+2)
+  =
+  (\ell+1)^2-1.
+  \label{eq:compactcasimir}
+\end{equation}
+The shift by one is not adjustable.  It is the Weyl-vector shift of the
+shared \(A_2\) Casimir, and the two algebraic representatives
+\(\ell\) and \(-\ell-2\) are centered at \(-1\).
+
+\subsection{The noncompact self-adjoint spectrum}
+
+On \(\CHtwo\), \(0\le x<1\), and the radial invariant measure is, up to a
+positive constant,
+\begin{equation}
+  w(x)\dd x
+  =
+  \frac{x}{(1-x)^3}\dd x.
+  \label{eq:radialmeasure}
+\end{equation}
+The noncompact operator has Sturm--Liouville form
+\begin{equation}
+  \mathcal C_-^{\mathrm{rad}}f
+  =
+  \frac1{w(x)}
+  \frac{\dd}{\dd x}
+  \left(
+    \frac{x^2}{1-x}\frac{\dd f}{\dd x}
+  \right).
+  \label{eq:sturmliouville}
+\end{equation}
+Its Friedrichs realization is therefore self-adjoint.
+
+\begin{theorem}[Noncompact radial spectrum]
+\label{thm:noncompactspectrum}
+In the normalization \eqref{eq:signedcasimir},
+\begin{equation}
+  \operatorname{Spec}
+  \bigl(\mathcal C_-^{\mathrm{rad}}\bigr)
+  =
+  (-\infty,-1].
+  \label{eq:ch2spectrum}
+\end{equation}
+The generalized scalar spectral modes are
+\[
+  \Phi_{-,-1+i\tau},
+  \qquad \tau\in\R,
+\]
+with eigenvalue
+\[
+  (-1+i\tau)(1+i\tau)
+  =
+  -1-\tau^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the geodesic coordinate
+\[
+  x=\tanh^2(r/2),\qquad 0\le r<\infty.
+\]
+Then
+\[
+  \mathcal C_-^{\mathrm{rad}}
+  =
+  \frac{\dd^2}{\dd r^2}
+  +
+  \left(
+    \coth(r/2)+\coth r
+  \right)\frac{\dd}{\dd r}.
+\]
+The radial Jacobian is
+\[
+  J(r)=\sinh^2(r/2)\sinh r.
+\]
+Conjugating \(-\mathcal C_-^{\mathrm{rad}}\) by the unitary map
+\(f\mapsto J^{1/2}f\) gives
+\begin{equation}
+  -\frac{\dd^2}{\dd r^2}+V(r),
+  \qquad
+  V(r)
+  =
+  1+
+  \frac{(1-t^2)(3+t^2)}{16t^2},
+  \qquad
+  t=\tanh(r/2).
+  \label{eq:radialpotential}
+\end{equation}
+Thus \(V(r)\ge1\) and \(V(r)\to1\) as \(r\to\infty\).  The quadratic-form
+bound gives no spectrum below \(1\).  Moreover \(V-1\) is nonnegative and
+decays exponentially at infinity.  The half-line Weyl theorem gives
+essential spectrum \([1,\infty)\), and the standard one-dimensional
+short-range absence theorem excludes embedded \(L^2\) eigenvalues
+\cite{ReedSimon}.  Hence the full radial spectrum is \([1,\infty)\);
+equivalently \eqref{eq:ch2spectrum} holds.  Substituting
+\(\nu=-1+i\tau\) in \eqref{eq:casimireigen} supplies the generalized
+eigenfunctions at every point of that spectrum.
+\end{proof}
+
+\subsection{The compact-dual pinning invariant}
+
+\begin{definition}[Shifted compact-dual Casimir]
+Define
+\begin{equation}
+  \mathfrak P_\varepsilon
+  =
+  \varepsilon
+  \bigl(\mathcal C_\varepsilon^{\mathrm{rad}}+1\bigr).
+  \label{eq:pinninginvariant}
+\end{equation}
+\end{definition}
+
+On the compact branch,
+\[
+  \mathfrak P_+\Phi_{+,\ell}
+  =
+  (\ell+1)^2\Phi_{+,\ell}.
+\]
+On the noncompact branch,
+\[
+  \mathfrak P_-\Phi_{-,-1+i\tau}
+  =
+  \tau^2\Phi_{-,-1+i\tau}.
+\]
+Thus the same compact-dual invariant is a nonnegative square in both real
+forms.  Cartan continuation sends the compact shifted coordinate
+\(\ell+1\) to the noncompact coordinate \(i\tau\); it does not move the
+Weyl center \(-1\).
+
+\begin{theorem}[Compact-dual spectral pinning]
+\label{thm:pinning}
+Introduce the arithmetic coordinate
+\begin{equation}
+  \nu=2s-2.
+  \label{eq:arithmeticcoordinate}
+\end{equation}
+Then
+\[
+  \nu^\vee=-\nu-2
+  \quad\Longleftrightarrow\quad
+  s^\vee=1-s,
+\]
+and
+\begin{equation}
+  \nu(\nu+2)=4s(s-1),
+  \qquad
+  (\nu+1)^2=(2s-1)^2.
+  \label{eq:casimirs}
+\end{equation}
+Every nonreal parameter in the self-adjoint scalar spectrum of
+\(\CHtwo\) therefore satisfies
+\begin{equation}
+  \operatorname{Re}(s)=\frac12.
+  \label{eq:criticalpin}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:noncompactspectrum},
+\[
+  \nu=-1+i\tau
+\]
+for a real \(\tau\).  Equation \eqref{eq:arithmeticcoordinate} gives
+\[
+  s=\frac{\nu+2}{2}
+  =
+  \frac12+\frac{i\tau}{2}.
+\]
+This proves \eqref{eq:criticalpin}.  Equivalently, self-adjointness makes
+\(4s(s-1)\) real.  For \(s=\sigma+i\gamma\),
+\[
+  \operatorname{Im}\bigl(4s(s-1)\bigr)
+  =
+  4\gamma(2\sigma-1).
+\]
+For a nonreal spectral parameter \(\gamma\ne0\), reality forces
+\(\sigma=1/2\).
+\end{proof}
+
+\section{Topological Invariants on the Compact Branch}
+
+\subsection{Chern classes of \texorpdfstring{\(\CPtwo\)}{CP2}}
+
+Let \(H=c_1(\calO(1))\) be the positive generator of
+\(H^2(\CPtwo,\Z)\), normalized by
+\[
+  \int_{\CPtwo}H^2=1.
+\]
+The Euler sequence
+\[
+  0\longrightarrow\calO
+  \longrightarrow\calO(1)^{\oplus3}
+  \longrightarrow T\CPtwo
+  \longrightarrow0
+\]
+gives
+\begin{equation}
+  c(T\CPtwo)
+  =
+  (1+H)^3
+  =
+  1+3H+3H^2.
+  \label{eq:totalchern}
+\end{equation}
+
+\begin{theorem}[Compact characteristic numbers]
+For the compact branch,
+\begin{equation}
+  c_1(T\CPtwo)=3H,
+  \qquad
+  c_2(T\CPtwo)=3H^2,
+  \label{eq:chernclasses}
+\end{equation}
+and therefore
+\begin{equation}
+  \int_{\CPtwo}c_1^2=9,
+  \qquad
+  \int_{\CPtwo}c_2=3,
+  \qquad
+  \chi(\CPtwo)=3.
+  \label{eq:chernnumbers}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:totalchern} gives the Chern classes.  Integration against
+\(\int H^2=1\) gives the first two characteristic numbers.  The
+Gauss--Bonnet--Chern theorem identifies
+\(\int_{\CPtwo}c_2\) with the Euler characteristic.
+\end{proof}
+
+\subsection{The compact kernel rank as an index}
+
+The same topology computes the finite rank in \eqref{eq:compactrank}.
+For \(m\ge0\), Hirzebruch--Riemann--Roch gives
+\begin{align}
+  \chi(\CPtwo,\calO(m))
+  &=
+  \int_{\CPtwo}
+  \ch(\calO(m))\Td(T\CPtwo) \notag\\
+  &=
+  \int_{\CPtwo}
+  e^{mH}
+  \left(
+    1+\frac12c_1+\frac1{12}(c_1^2+c_2)
+  \right) \notag\\
+  &=
+  \frac{(m+1)(m+2)}{2}.
+  \label{eq:rr}
+\end{align}
+For \(m=3\),
+\begin{equation}
+  \ind\overline\partial_{\calO(3)}
+  =
+  \chi(\CPtwo,\calO(3))
+  =
+  10.
+  \label{eq:index10}
+\end{equation}
+Kodaira vanishing removes higher cohomology in this positive case.  Therefore
+\[
+  \ind\overline\partial_{\calO(3)}
+  =
+  \dim H^0(\CPtwo,\calO(3)).
+\]
+
+\begin{proposition}[Topological determination of compact multiplicity]
+The rank ten of the compact degree-three kernel is both a representation
+dimension and an elliptic index.  It is fixed by the Chern data of
+\((\CPtwo,\calO(3))\), not by a tunable spectral parameter.
+\end{proposition}
+
+\begin{proof}
+Combine \eqref{eq:compactrank} and \eqref{eq:index10}.
+\end{proof}
+
+\section{From \texorpdfstring{\(\CHtwo\)}{CH2} Boundary Modes to Gaussian Primes}
+
+\subsection{What is contained in \texorpdfstring{\(\CHtwo\)}{CH2}}
+
+The scalar \(\CHtwo\) geometry contains the Casimir eigenvalue problem
+\[
+  \mathcal C_-^{\mathrm{rad}}\Phi_{-,\nu}
+  =
+  \nu(\nu+2)\Phi_{-,\nu}.
+\]
+If
+\[
+  \delta=1-\lVert z\rVert^2
+\]
+is a boundary-defining function, then a generic scalar mode has the two
+Weyl-paired boundary powers
+\begin{equation}
+  \Phi_{-,\nu}
+  \sim
+  A(\nu)\delta^{-\nu}
+  +
+  B(\nu)\delta^{\nu+2}.
+  \label{eq:ch2boundarypair}
+\end{equation}
+The operator, its spectral parameter \(\nu\), and these boundary powers are
+the objects contained in \(\CHtwo\).  The Gaussian lattice and the primes
+enter in the separate arithmetic steps below.
+
+\subsection{The Gaussian theta function and its Mellin transform}
+
+The Gaussian arithmetic branch of the Distinguished Reproducing Kernel
+selects the lattice \(\Z[i]\).  Its norm and theta series are
+\[
+  N(q)=q\overline q,
+  \qquad
+  \Theta_K(t)
+  =
+  \sum_{q\in\Z[i]}e^{-\pi tN(q)}.
+\]
+For \(\operatorname{Re}(s)>1\),
+\begin{equation}
+  \int_0^\infty
+  \bigl(\Theta_K(t)-1\bigr)t^{s-1}\dd t
+  =
+  4\pi^{-s}\Gamma(s)\zeta_{\Q(i)}(s).
+  \label{eq:gaussianmellin}
+\end{equation}
+Indeed, termwise integration gives
+\[
+  \int_0^\infty
+  e^{-\pi tN(q)}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)N(q)^{-s}.
+\]
+Since \(\Z[i]\) is a principal ideal domain, every nonzero ideal is
+principal, and each has four generators differing by the units
+\(\{\pm1,\pm i\}\).  Therefore
+\[
+  \sum_{q\in\Z[i]\setminus\{0\}}N(q)^{-s}
+  =
+  4\zeta_{\Q(i)}(s),
+\]
+which proves \eqref{eq:gaussianmellin}.
+
+Poisson duality gives
+\[
+  \Theta_K(t)=t^{-1}\Theta_K(1/t),
+\]
+so splitting the Mellin integral at \(t=1\) and replacing \(t\) by \(1/t\)
+produces the two Weyl-paired Mellin characters
+\begin{equation}
+  t^{s-1},
+  \qquad
+  t^{-s}.
+  \label{eq:mellinpair}
+\end{equation}
+Here ``Mellin character'' means a power-law basis function for multiplicative
+scale.  After writing \(t=e^y\), it becomes an exponential in the additive
+scale variable \(y\), just as an ordinary Fourier character is exponential
+in position.
+
+\subsection{The geometric-arithmetic coordinate bridge}
+
+\begin{proposition}[Boundary identification of the Weyl pair]
+\label{prop:mellincasimir}
+The two characters in \eqref{eq:mellinpair} are exactly the two boundary
+exponents of the scalar \(\CHtwo\) Casimir family
+\(\Phi_{-,\nu}\) under the coordinate identification
+\(\nu=2s-2\).
+\end{proposition}
+
+\begin{proof}
+Let \(\delta=1-x\) approach the noncompact boundary.  The two
+hypergeometric exponents of \(\Phi_{-,\nu}\) are
+\[
+  \delta^{-\nu},
+  \qquad
+  \delta^{\nu+2}.
+\]
+With \(\nu=2s-2\), these become
+\[
+  \delta^{2-2s},
+  \qquad
+  \delta^{2s}.
+\]
+Set \(t=\delta^{-2}\).  Then
+\[
+  \delta^{2-2s}=t^{s-1},
+  \qquad
+  \delta^{2s}=t^{-s},
+\]
+which is \eqref{eq:mellinpair}.  The exchange of the two Mellin characters is
+therefore exactly the Weyl involution
+\(\nu\mapsto-\nu-2\), equivalently \(s\mapsto1-s\).
+\end{proof}
+
+\begin{corollary}[The unitary \(\CHtwo\) locus in the arithmetic coordinate]
+Under the coordinate bridge \(\nu=2s-2\), the Gaussian Mellin parameter
+belongs to the self-adjoint scalar spectral resolution of \(\CHtwo\)
+exactly when
+\[
+  s=\frac12+\frac{i\tau}{2},
+  \qquad \tau\in\R.
+\]
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:mellincasimir} identifies the Mellin parameter with the
+Casimir parameter.  Theorem~\ref{thm:pinning} then gives the result.
+\end{proof}
+
+\subsection{How the primes enter}
+
+The Mellin transform produces the Gaussian Dedekind zeta function as a norm
+sum.  Unique factorization then rewrites that sum as the Euler product
+\begin{equation}
+  \zeta_{\Q(i)}(s)
+  =
+  \prod_{\mathfrak p}
+  \left(1-N(\mathfrak p)^{-s}\right)^{-1},
+  \qquad
+  \operatorname{Re}(s)>1,
+  \label{eq:gaussianeuler}
+\end{equation}
+over Gaussian prime ideals \(\mathfrak p\).  In terms of rational primes,
+\begin{equation}
+  \zeta_{\Q(i)}(s)
+  =
+  \frac{1}{1-2^{-s}}
+  \prod_{p\equiv1\ (4)}(1-p^{-s})^{-2}
+  \prod_{p\equiv3\ (4)}(1-p^{-2s})^{-1}.
+  \label{eq:rationalprimefactors}
+\end{equation}
+The prime \(2\) ramifies, primes \(p\equiv1\pmod4\) split into two Gaussian
+prime factors of norm \(p\), and primes \(p\equiv3\pmod4\) remain inert with
+norm \(p^2\).  Equivalently,
+\begin{equation}
+  \zeta_{\Q(i)}(s)
+  =
+  \zeta(s)L(s,\chi_{-4}).
+  \label{eq:dedekindfactor}
+\end{equation}
+Thus primes do not appear as points or particles inside \(\CHtwo\).  They
+appear when the Gaussian norm sum is factorized multiplicatively.
+
+\subsection{The exact content of the bridge}
+
+The complete chain is
+\[
+  \underbrace{
+    \mathcal C_-^{\mathrm{rad}},
+    \ \delta^{-\nu},
+    \ \delta^{\nu+2}
+  }_{\CHtwo\ \mathrm{geometry}}
+  \quad
+  \xleftrightarrow[\nu=2s-2]{t=\delta^{-2}}
+  \quad
+  \underbrace{
+    t^{s-1},\ t^{-s},\ \Theta_K(t)
+  }_{\mathrm{Gaussian\ Mellin\ transform}}
+  \quad
+  \longrightarrow
+  \underbrace{
+    \zeta_{\Q(i)}(s)
+    =
+    \prod_{\mathfrak p}(1-N(\mathfrak p)^{-s})^{-1}
+  }_{\mathrm{Gaussian\ primes}}.
+\]
+The proved identification is the middle coordinate bridge: the Mellin
+characters used to construct the completed Gaussian zeta are the boundary
+powers of the \(\CHtwo\) Casimir family.  Meromorphic continuation extends
+the zeta function to parameters outside the unitary \(\CHtwo\) spectrum; it
+does not add those parameters to that spectrum.
+
+\section{Conclusion}
+
+The compact and noncompact branches do not contribute two unrelated
+operators.  They are two real forms of one complexified Casimir.  The compact
+branch fixes the Weyl shift through
+\[
+  \ell(\ell+2)=(\ell+1)^2-1,
+\]
+and the noncompact self-adjoint realization rotates the shifted compact
+coordinate into
+\[
+  -1-\tau^2.
+\]
+The signed invariant
+\[
+  \mathfrak P_\varepsilon
+  =
+  \varepsilon(\mathcal C_\varepsilon+1)
+\]
+is nonnegative on both branches and pins the noncompact parameter to
+\(\nu=-1+i\tau\).  After the exact change of variables
+\(\nu=2s-2\), this becomes
+\[
+  \operatorname{Re}(s)=\frac12.
+\]
+The Weyl-paired Mellin characters \(t^{s-1},t^{-s}\) are not merely
+analogous to this construction.  They are the two boundary powers of the
+same \(\CHtwo\) Casimir eigenfunction.  The Gaussian lattice then supplies
+the theta sum, its Mellin transform supplies
+\(\zeta_{\Q(i)}(s)\), and unique factorization supplies the Gaussian-prime
+Euler product.  These are consecutive geometric and arithmetic operations,
+not objects silently identified with one another.
+
+\appendix
+
+\section{Kernel and Normalization Formulae}
+
+\subsection{Noncompact branch}
+
+For Euclidean volume \(\dd V\) on the unit ball,
+\[
+  \frac{2}{\pi^2}K_-(z,w)
+  =
+  \frac{2}{\pi^2}
+  (1-\langle z,w\rangle)^{-3}
+\]
+reproduces the unit-ball realization \(A^2(\CHtwo,\dd V)\).  Its diagonal
+logarithm gives
+\[
+  \phi_-(z)
+  =
+  -\log(1-\|z\|^2)
+\]
+after division by the exponent and removal of the constant.
+
+\subsection{Compact branch}
+
+Let \([Z_0:Z_1:Z_2]\) be homogeneous coordinates and set
+\[
+  z_1=Z_1/Z_0,\qquad z_2=Z_2/Z_0
+\]
+on \(Z_0\ne0\).  The section kernel of \(\calO(3)\) has local expression
+\[
+  K_+(z,w)=(1+\langle z,w\rangle)^3.
+\]
+Its diagonal logarithm gives
+\[
+  \phi_+(z)=\log(1+\|z\|^2).
+\]
+Changing affine charts multiplies \(K_+\) by one holomorphic endpoint factor
+and one antiholomorphic endpoint factor.  This is bundle covariance, not a
+failure of invariance.
+
+\subsection{Normalized overlap}
+
+The scalar-free pair modulus is
+\begin{equation}
+  \eta_\varepsilon(z,w)
+  =
+  \frac{|1+\varepsilon\langle z,w\rangle|^2}
+       {(1+\varepsilon\langle z,z\rangle)
+        (1+\varepsilon\langle w,w\rangle)}.
+  \label{eq:pairmodulus}
+\end{equation}
+It gives the metric readouts
+\[
+  \cosh^2\!\left(\frac{d_-(z,w)}2\right)=\eta_-(z,w),
+  \qquad
+  \cos^2 d_+(z,w)=\eta_+(z,w)
+\]
+in the corresponding conventional normalizations.
+
+\section{Selected Representation-Theoretic Facts}
+
+Both spaces have the same base-point stabilizer \(\Uu(2)\).  If
+\(V=L\oplus E\) with \(\dim_\C L=1\) and \(\dim_\C E=2\), then
+\[
+  T_{[L]}X_\varepsilon
+  \cong
+  \operatorname{Hom}_\C(L,E)
+\]
+on both branches.  Cartan duality changes the real-form sign on this tangent
+module but not the complex \(\Uu(2)\)-module.
+
+The compact section space is the \(\SU(3)\)-module
+\[
+  H^0(\CPtwo,\calO(3))
+  \cong
+  \operatorname{Sym}^3(\C^3)^*,
+\]
+of dimension ten.  On the noncompact side, the same integer three appears as
+the scalar holomorphic discrete-series weight at the Bergman-kernel
+threshold.  The scalar Casimir family in
+Theorem~\ref{thm:casimirbridge} is the analytic continuation of the compact
+spherical labels through this shared isotropy representation.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aronszajn}
+N.~Aronszajn,
+\emph{Theory of reproducing kernels},
+Transactions of the American Mathematical Society \textbf{68} (1950),
+337--404.
+
+\bibitem{BerryKeating}
+M.~V.~Berry and J.~P.~Keating,
+\emph{The Riemann zeros and eigenvalue asymptotics},
+SIAM Review \textbf{41} (1999), 236--266.
+
+\bibitem{BGV}
+N.~Berline, E.~Getzler, and M.~Vergne,
+\emph{Heat Kernels and Dirac Operators},
+Springer, 1992.
+
+\bibitem{Connes}
+A.~Connes,
+\emph{Trace formula in noncommutative geometry and the zeros of the Riemann
+zeta function},
+Selecta Mathematica, New Series \textbf{5} (1999), 29--106.
+
+\bibitem{Goldman}
+W.~M.~Goldman,
+\emph{Complex Hyperbolic Geometry},
+Oxford University Press, 1999.
+
+\bibitem{Hejhal}
+D.~A.~Hejhal,
+\emph{The Selberg Trace Formula for \(\mathrm{PSL}(2,\R)\), Volumes I--II},
+Springer, 1976 and 1983.
+
+\bibitem{Helgason}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+
+\bibitem{Hirzebruch}
+F.~Hirzebruch,
+\emph{Topological Methods in Algebraic Geometry},
+Springer, 1966.
+
+\bibitem{IwaniecKowalski}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society, 2004.
+
+\bibitem{KrederDRK}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederInvariants}
+K.~J.~Kreder III,
+\emph{A Compact-Dual Invariant Calculus for \(\CHtwo\) and \(\CPtwo\):
+Stable Nodes, Shared Stabilizers, and Hermitian Kernel Closure},
+preprint, 2026.
+
+\bibitem{KrederPrime}
+K.~J.~Kreder III,
+\emph{Gaussian-Rational Prime Nodes on the Compact Dual Object:
+Denominator Arithmetic and the Critical Line},
+preprint, 2026.
+
+\bibitem{KrederGaussianRH}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel and the Riemann Hypothesis for
+\(\zeta_{\Q(i)}\)},
+earlier manuscript, 2026.
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis,
+Self-Adjointness},
+Academic Press, 1975.
+
+\bibitem{Selberg}
+A.~Selberg,
+\emph{Harmonic analysis and discontinuous groups in weakly symmetric
+Riemannian spaces with applications to Dirichlet series},
+Journal of the Indian Mathematical Society \textbf{20} (1956), 47--87.
+
+\end{thebibliography}
+
+\end{document}

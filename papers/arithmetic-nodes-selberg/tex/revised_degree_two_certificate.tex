@@ -1,0 +1,89 @@
+\section{Exact rational enclosure for the first nontrivial Jensen inequality}
+\label{app:certificate}
+This appendix supplies the analytic bounds and finite rational arithmetic
+used in Proposition~\ref{prop:degree2}. The accompanying standard-library
+Python program \texttt{scripts/check\_degree\_two\_certificate.py} evaluates
+all sums with integers and rational numbers. It uses no floating-point
+quadrature. Its constant input is the classical Archimedean bound
+\begin{equation}
+ c_-:=\frac{223}{71}<\pi<\frac{22}{7}=:c_+.
+\end{equation}
+
+\subsection{Integral majorants and minorants}
+For $t\ge1$ put $r=e^{-\pi t}<1/20$. Write
+$\sum_{n\ge1}r^{n^2}=r+b$, where
+$0<b\le r^4/(1-r^5)$. The last inequality uses the fact that consecutive
+squares starting at $2^2$ differ by at least five. Squaring the
+one-dimensional theta series gives
+\begin{equation}\label{eq:certtheta}
+ 4r+4r^2\le\Theta(t)-1\le4r+4r^2+5r^4.
+\end{equation}
+For the upper bound, the extra terms are $4b+8rb+4b^2$, whose ratio to
+$r^4$ is at most
+\begin{equation}
+ \frac{4+8/20}{1-20^{-5}}+
+ \frac{4\,20^{-4}}{(1-20^{-5})^2}<5.
+\end{equation}
+This is a rational inequality. The simpler bound
+$\Theta(t)-1<5e^{-\pi t}$ follows from
+$\Theta(t)-1\le4r/(1-r)^2$.
+
+Since $\log t=2\operatorname{arsinh}((t-1)/(2\sqrt t))\le(t-1)/\sqrt t$,
+the function
+\begin{equation}
+ h(t)=\frac{(t-1)^2}{t^{3/2}}
+\end{equation}
+satisfies $t^{-1/2}(\log t)^2\le h(t)$.
+It is increasing on $[1,\infty)$ because
+$h'(t)=(t-1)(t+3)/(2t^{5/2})\ge0$, and $h(t)\le t$.
+Thus
+\begin{align}
+ A_0&\ge\int_1^5
+       (4e^{-c_+t}+4e^{-2c_+t})t^{-1/2}\,dt,\label{eq:A0bound}\\
+ A_1&\le\int_1^5
+       h(t)(4e^{-c_-t}+4e^{-2c_-t}+5e^{-4c_-t})\,dt\notag\\
+ &\hspace{1em}+5e^{-5c_-}\left(\frac5{c_-}+\frac1{c_-^2}\right).
+ \label{eq:A1bound}
+\end{align}
+The last term bounds the entire tail by integrating $5te^{-c_-t}$.
+There is no discarded uncertified tail.
+
+\subsection{Reproducible endpoint sums}
+Use $D=1000$, $S=10^{24}$ and $t_j=1+j/D$ for $0\le j\le4000$.
+The integrand in \eqref{eq:A0bound} is decreasing, so right endpoints give
+a lower sum. For \eqref{eq:A1bound}, use $h$ at the right endpoint and
+the decreasing exponentials at the left endpoint of each interval. This
+product bounds the integrand throughout that interval without assuming
+the product itself is monotone.
+
+All endpoints are enclosed rationally as follows. For $0\le x\le64$, let
+\begin{equation}
+ T_n(v)=\sum_{k=0}^n\frac{(-v)^k}{k!},\qquad v=x/128.
+\end{equation}
+The alternating-series bound at $0\le v\le1/2$ gives
+$T_{15}(v)\le e^{-v}\le T_{16}(v)$. Round these bounds outward to
+multiples of $1/S$ and square seven times, rounding outward after every
+operation. This encloses $e^{-x}$. Constant-step multiplication with
+outward rounding then encloses $e^{-nc_\pm t_j}$ throughout the mesh.
+Integer square roots enclose $S\sqrt{t_j}$: if
+$\ell_j=\lfloor S\sqrt{t_j}\rfloor$ and $u_j=\lceil S\sqrt{t_j}\rceil$,
+then $S/u_j\le t_j^{-1/2}$ and
+$h(t_j)\le (t_j-1)^2S/(t_j\ell_j)$.
+The program computes these roots by integer division and \texttt{isqrt};
+all rounding directions are explicit in its source.
+
+The resulting lower and upper sums, including the tail above, are the exact
+rational certificates
+\begin{align}
+ A_0&\ge
+ \frac{12423445322066895746886219}{250000000000000000000000000}
+ >\frac{31}{625},\label{eq:certA0}\\
+ A_1&\le
+ \frac{46736993285370540811182906409}{9945800000000000000000000000000}
+ <\frac3{625}.\label{eq:certA1}
+\end{align}
+The two final comparisons are integer cross-multiplications. Together with
+the displayed integral inequalities, they prove the claimed strict bounds.
+The machine-readable fractions and every numerical parameter are preserved
+in \texttt{results/degree-two-certificate.json}. This finite certificate
+establishes degree two only; it supplies no uniform conclusion for larger $d$.

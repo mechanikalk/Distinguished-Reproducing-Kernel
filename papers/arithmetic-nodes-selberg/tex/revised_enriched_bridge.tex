@@ -1,0 +1,250 @@
+\subsection{Complete tensor reconstruction and its adjoint}
+\label{sec:enrichedreconstruction}
+We now make the retained content of $\Sigma'$ explicit. For a kernel
+realized as a closed reproducing subspace of $L^2(\mu_K)$, its integral
+projection satisfies
+\begin{equation}
+ (P_Kf)(z)=\int K(z,w)f(w)\,d\mu_K(w),\qquad P_K^2=P_K.
+\end{equation}
+Thus $P_Kf=f$ on that reproducing space. This statement concerns section
+reproduction; an evolution of additional tensor content is separate data.
+The following construction retains that content exactly.
+
+\begin{theorem}[Complete enriched reconstruction]
+\label{thm:enrichedreconstruction}
+Let positive reproducing kernels satisfy $K_{s+t}=K_sK_t$, with their
+corresponding RKHS inner products. On
+$\mathcal E=\mathcal H_s\widehat\otimes\mathcal H_t$, diagonal restriction
+$M\Psi(z)=\Psi(z,z)$ is a coisometry onto $\mathcal H_{s+t}$, and
+\begin{equation}\label{eq:enrichedDelta}
+ \Delta=M^*,\qquad
+ \Delta k_x^{s+t}=k_x^s\otimes k_x^t,\qquad M\Delta=I.
+\end{equation}
+The operator $Q=I-\Delta M$ is the orthogonal projection onto $\ker M$.
+The complete state map
+\begin{equation}\label{eq:enrichedA}
+ \mathcal A:\mathcal E\longrightarrow
+ \Sigma'=\mathcal H_{s+t}\oplus\ker M,\qquad
+ \mathcal A\Psi=(M\Psi,Q\Psi)
+\end{equation}
+is unitary, with $\mathcal A^*(f,r)=\Delta f+r$. In particular,
+\begin{equation}\label{eq:enrichedinverse}
+ \Psi=\Delta(M\Psi)+Q\Psi,\qquad
+ \norm\Psi^2=\norm{M\Psi}^2+\norm{Q\Psi}^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The product law identifies the Gram matrices of the sections on the two
+sides of \eqref{eq:enrichedDelta}. The dense span of the source kernel
+sections therefore defines an isometry $\Delta$ into $\mathcal E$.
+Evaluation on simple tensors identifies its adjoint
+as diagonal multiplication $M$, so $M\Delta=I$.
+Consequently $\Delta M$ is an orthogonal projection and
+$\Ran Q=\ker M$. The orthogonal decomposition
+$\mathcal E=\Ran\Delta\oplus\ker M$ proves the inverse and norm identities.
+All maps are complex linear, so phases are retained.
+\end{proof}
+
+For the compact weights $1+2=3$, write
+$\mathcal H_m=\operatorname{Sym}^m(\C^3)$ with orthonormal polynomial basis
+\begin{equation}
+ e_\alpha^{(m)}(Z)=\sqrt{\frac{m!}{\alpha!}}Z^\alpha,
+ \qquad |\alpha|=m.
+\end{equation}
+The homogeneous kernel is $(Z\cdot\overline W)^m$; on $Z=(1,z_1,z_2)$
+it is $(1+z\cdot\overline w)^m$. The dimensions are $3,6,10$.
+Let $\varepsilon_i$ be the three coordinate multi-indices, $i=1,2,3$, and
+put $u_{i,\gamma}=e_{\varepsilon_i}^{(1)}\otimes
+e_{\gamma-\varepsilon_i}^{(2)}$ for $\gamma_i>0$, $|\gamma|=3$.
+Comparison of the normalized monomials gives the explicit adjoint factors
+\begin{equation}\label{eq:compactDelta}
+ M u_{i,\gamma}=\sqrt{\frac{\gamma_i}{3}}e_\gamma^{(3)},\qquad
+ \Delta e_\gamma^{(3)}=
+ \sum_{\gamma_i>0}\sqrt{\frac{\gamma_i}{3}}u_{i,\gamma}.
+\end{equation}
+Different $\gamma$ groups are orthogonal, and each displayed column has
+squared norm $\sum_i\gamma_i/3=1$.
+
+Every complementary vector can also be given explicitly. For each of the
+six ordered pairs $a\ne b$, take $\gamma=2\varepsilon_a+\varepsilon_b$ and
+\begin{equation}\label{eq:compactE}
+ c_\gamma=-\frac{u_{a,\gamma}}{\sqrt3}
+             +\sqrt{\frac23}u_{b,\gamma}.
+\end{equation}
+For $\gamma=(1,1,1)$, abbreviate $u_i=u_{i,\gamma}$ and take
+\begin{equation}
+ c^{(1)}_{111}=\frac{u_1-u_2}{\sqrt2},\qquad
+ c^{(2)}_{111}=\frac{u_1+u_2-2u_3}{\sqrt6}.
+\end{equation}
+Let $E:\C^8\to\mathcal E$ have these eight columns. Within each group
+they complete \eqref{eq:compactDelta} to an orthonormal basis. Hence
+\begin{equation}\label{eq:compactW}
+ E^*E=I_8,\quad ME=0,\quad Q=EE^*,\qquad
+ W=\begin{pmatrix}M\\E^*\end{pmatrix},\quad
+ W^{-1}=W^*=\begin{pmatrix}\Delta&E\end{pmatrix}.
+\end{equation}
+This is the full $18=10+8$ complex-dimensional reconstruction.
+The identity $MQ=0$ is the precise sense in which the remainder does not
+affect direct section reproduction. It is nevertheless retained for
+subsequent evolution on $\Sigma'$.
+
+There is an explicit convention for which $\det W=1$. Order the $\gamma$
+groups as
+\begin{equation*}
+ 300,210,201,120,111,102,030,021,012,003,
+\end{equation*}
+putting the doubled coordinate first within each mixed group. Order the output as the ten
+reproduced coordinates, the six mixed complementary coordinates in that
+same group order, and the two $111$ complements last. Each local block
+has determinant one. Moving the reproduced rows first has $38$ inversions,
+and moving the two $111$ complements last adds $6$; the total is even.
+Thus
+\begin{equation}\label{eq:compactdetone}
+ W^*W=WW^*=I_{18},\qquad \det W=1.
+\end{equation}
+The script \texttt{check\_compact\_tensor\_contraction.py} verifies these
+identities by exact arithmetic in $\mathbb Q(\sqrt2,\sqrt3)$ and supplies
+all sparse coefficients. The determinant here belongs to the full square
+map $W$: $M$ is rectangular, while $Q$ is a projection of rank eight.
+
+\subsection{An arithmetic identity sufficient for the full resolvent}
+\label{sec:enrichedtracebridge}
+To represent the nonpolynomial entire function $G$, assemble complete
+packets into an infinite arithmetic carrier, for example
+\begin{equation}
+ \mathcal H=\widehat\bigoplus_{[q]\in M}
+       \bigl(\mathcal H_{3,[q]}\oplus\ker M_{[q]}\bigr).
+\end{equation}
+Here $M$ in the index set denotes the denominator monoid, while
+$M_{[q]}$ denotes a packet contraction. The blockwise reconstruction is
+unitary and retains every packet. Every complete finite packet cutoff
+has determinant one in the convention above. We do not assign an ordinary
+determinant to the infinite unitary. This direct sum is a possible carrier;
+the arithmetic dynamics and couplings still have to be specified.
+
+Let $(X,\mu)$ and a strongly measurable feature map
+$\psi:X\to\mathcal H$ be defined independently from arithmetic nodes,
+and suppose $\int_X\norm{\psi(x)}^2\,d\mu(x)<\infty$.
+Use inner products linear in the second argument. Define
+\begin{equation}\label{eq:enrichedJ}
+ (Jf)(x)=\langle\psi(x),f\rangle,\qquad
+ J:\mathcal H\to L^2(X,\mu),\qquad T=J^*J.
+\end{equation}
+Then $J$ is Hilbert--Schmidt and $T$ is positive trace class. With
+$k(x,y)=\langle\psi(x),\psi(y)\rangle$, the exact cycle identity is
+\begin{equation}\label{eq:enrichedcycles}
+ \Tr T^m=\int_{X^m}
+ k(x_1,x_2)\cdots k(x_m,x_1)\,d\mu^m,\qquad m\ge1.
+\end{equation}
+For $m=1$ this is the diagonal integral. Cauchy--Schwarz bounds the
+integrand's absolute value by $\prod_i\norm{\psi(x_i)}^2$.
+The formula follows first for finite-dimensional simple features and then
+by approximation in $L^2(X;\mathcal H)$: the resulting $J$ converge in
+Hilbert--Schmidt norm and $T$ in trace norm, while the multilinear integral
+bound gives convergence of the right side. This also proves
+$\Tr T=\int\norm\psi^2$.
+
+\begin{theorem}[Trace identity from complete enriched features]
+\label{thm:enrichedtracebridge}
+Write $G(w)=\sum_{n\ge0}a_nw^n$, $a_0>0$, and
+$G'(w)/G(w)=\sum_{n\ge0}(-1)^nc_nw^n$ near zero, as previously defined
+from the theta integrals. If the same independently specified operator
+\eqref{eq:enrichedJ} satisfies
+\begin{equation}\label{eq:enrichedmatching}
+ \Tr T^m=c_{m-1}\qquad\text{for every integer }m\ge1,
+\end{equation}
+then its Fredholm determinant satisfies
+\begin{equation}\label{eq:enricheddet}
+ \det(I+wT)=\frac{G(w)}{a_0}\qquad(w\in\C).
+\end{equation}
+On $\mathcal H_0=(\ker T)^\perp$, the operator
+\begin{equation}\label{eq:enrichedH}
+ H=-T^{-1},\qquad \Dom H=\Ran(T|_{\mathcal H_0})
+\end{equation}
+is self-adjoint with compact, trace-class resolvent, and
+\begin{equation}\label{eq:enrichedresolvent}
+ \frac{G'(w)}{G(w)}=\Tr(wI-H)^{-1}
+ \qquad(w\notin\operatorname{spec}H).
+\end{equation}
+In particular all zeros of $G$ are negative real.
+\end{theorem}
+\begin{proof}
+Let $t_j>0$ be the nonzero eigenvalues of $T$, with multiplicity.
+Since $\sum_jt_j<\infty$, the product
+$D(w)=\prod_j(1+wt_j)$ converges locally uniformly and is entire.
+For sufficiently small $|w|$,
+\begin{equation}
+ \frac{D'(w)}{D(w)}
+ =\Tr\bigl(T(I+wT)^{-1}\bigr)
+ =\sum_{n\ge0}(-1)^nw^n\Tr T^{n+1}
+ =\frac{G'(w)}{G(w)}.
+\end{equation}
+The values $D(0)=1=G(0)/a_0$ give equality near zero, and the identity
+theorem proves \eqref{eq:enricheddet} globally. Its zeros are $-1/t_j$.
+In the eigenbasis of $T$, $He_j=-t_j^{-1}e_j$ with domain
+$\{\sum_jf_je_j:\sum_j|f_j|^2/t_j^2<\infty\}$. This proves
+self-adjointness on the specified dense domain. Its resolvent is
+\begin{equation}
+ (wI-H)^{-1}=T(I+wT)^{-1}\big|_{\mathcal H_0},
+\end{equation}
+which is trace class. Taking its trace proves
+\eqref{eq:enrichedresolvent}. No zero locations were used to define $T$.
+\end{proof}
+The adjoint resolvent identity would consequently give the required
+complex-diagonal inequality in the explicit form
+\begin{equation}
+ \mathcal D_G(w)=|G(w)|^2
+       \norm{(wI-H)^{-1}}_{\mathrm{HS}}^2\ge0,
+       \qquad \Ima w>0.
+\end{equation}
+
+There is an equivalent arithmetic target directly in the original theta
+coefficients. Exterior powers of \eqref{eq:enrichedJ} give
+\begin{equation}
+ \Tr(\wedge^mT)=\frac1{m!}\int_{X^m}
+       \det[k(x_i,x_j)]_{i,j=1}^m\,d\mu^m.
+\end{equation}
+Indeed the Gram determinant is
+$\norm{\psi(x_1)\wedge\cdots\wedge\psi(x_m)}^2$; expansion in an
+orthonormal exterior basis proves the formula for finite features.
+Approximation and Hadamard's bound prove it in general. Comparing the
+Fredholm determinant coefficients, or using Newton identities, shows that
+\eqref{eq:enrichedmatching} is equivalent to
+\begin{equation}\label{eq:enrichedvolumes}
+ \boxed{\frac1{m!}\int_{X^m}\det[k(x_i,x_j)]\,d\mu^m
+ =\frac{a_m}{a_0}
+ =\frac{\int_0^\infty\Phi(u)u^{2m}\,du}{a_0(2m)!},\quad m\ge1.}
+\end{equation}
+This identifies the needed arithmetic calculation: volumes of complete
+enriched features must reproduce every theta coefficient. A Gram
+congruence $B\mapsto L^*BL$ multiplies its determinant by $|\det L|^2$;
+normalizing that determinant to one requires retaining the original volume
+factor in \eqref{eq:enrichedvolumes}. The reconstruction determinant
+\eqref{eq:compactdetone} and the varying Fredholm determinant
+\eqref{eq:enricheddet} are different objects.
+
+The first tests, with $e_j=a_j/a_0$, are
+\begin{equation}
+ \Tr T=e_1,\qquad
+ \Tr T^2=e_1^2-2e_2,\qquad
+ \Tr T^3=e_1^3-3e_1e_2+3e_3.
+\end{equation}
+All retained components participate. If
+$T=\begin{psmallmatrix}B&C\\C^*&D\end{psmallmatrix}$ relative to the
+reproduced and complementary summands, then
+\begin{equation}\label{eq:enrichedblocktraces}
+ \Tr T=\Tr B+\Tr D,\qquad
+ \Tr T^2=\Tr B^2+\Tr D^2+2\norm C_{\mathrm{HS}}^2.
+\end{equation}
+Thus the complement can be invisible to $M$ and still enter the spectral
+coefficients through the full dynamics. Its loss is not assumed here.
+
+The compact reconstruction and every functional-analytic implication above
+are proved. The all-order arithmetic identity
+\eqref{eq:enrichedmatching}, equivalently \eqref{eq:enrichedvolumes},
+is not yet proved for an independently defined arithmetic feature map.
+The existing node operator has first trace $\zK(\sigma)$; rescaling that
+trace to $c_0$ does not prove its higher trace identities. A valid limit
+construction may use complete finite packet operators converging in trace
+norm to one $T$. Fitting a different operator at each order would not
+establish the theorem's hypothesis.

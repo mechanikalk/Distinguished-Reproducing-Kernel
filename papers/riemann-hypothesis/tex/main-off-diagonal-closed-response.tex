@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Off-Diagonal Closure and the Arithmetic Response Operator\\
+\large Exact reduction equations on the $\mathbb{CH}^2/\mathbb{CP}^2$ compact dual}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the response-operator equations with mixed-block closure imposed
+before reduction. For compact and arithmetic synthesis maps $F_X,E_X$,
+exact closure requires $F_X^*E_X=E_X^*E_X$, not merely cancellation
+of a scalar diagonal anchor. It makes $D_X=F_X-E_X$ orthogonal to the
+arithmetic range and fixes its Gram form to the arithmetic remainder.
+Transport then forces $A_KDg=D(-ig')$; a genuine ambient realization must
+also have no transport leakage from the closed response space.
+We give the full block cancellation equation, its normalized response,
+and a computable finite-packet leakage test.
+These are exact reduction identities and conditional realization
+theorems. They do not construct the still-missing global compact synthesis
+or prove all-width positivity.
+\end{abstract}
+
+\section{The full mixed block}
+
+We use inner products conjugate-linear in the first variable.
+The quadratic forms are unchanged from \cite{Joint,Width}. Let
+$\mathcal V_X=C_c^\infty(-X/2,X/2)$, with zero extension to $\R$, and put
+\[
+ \widehat g(\xi)=\int g(t)e^{-i\xi t}\dd t,\qquad
+ \tau_xg(t)=g(t-x),\qquad
+ w(\xi)=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr).
+\]
+For $e=(\mathfrak p,m)$ write $x_e=m\log N\mathfrak p$,
+$\ell_e=\log N\mathfrak p$, $r_e=e^{-x_e/2}$, with Gaussian prime ideals
+counted separately. Set $a_\pm(g)=\int e^{\pm t/2}g(t)\dd t$.
+The exact form is
+\begin{align}
+ Q[g,h]={}&\frac1{2\pi}\int
+  w(\xi)\overline{\widehat g(\xi)}\widehat h(\xi)\dd\xi
+ +\overline{a_+(g)}a_-(h)+\overline{a_-(g)}a_+(h)\notag\\
+ &-\sum_{x_e<X}\ell_e r_e
+   \ip{g}{(\tau_{x_e}+\tau_{-x_e})h}.
+ \label{eq:Q}
+\end{align}
+The cutoff is exact on $\mathcal V_X$, and the forms agree on nested
+windows. Write $Q=G_X-M_X$ using the positive diagonals of \cite{Joint}.
+Each contains the same anchor $c_X\norm{g}^2$, where
+$c_X=\sum_{x_e<X}\ell_e(1+r_e^2)$.
+
+For proposed compact-grade synthesis maps $F_X,E_X$, retain their
+actual mixed form $B_X$:
+\begin{equation}
+ \mathbb G_X=
+ \begin{pmatrix}G_X&B_X\\B_X^*&M_X\end{pmatrix},
+ \qquad B_X=F_X^*E_X,\quad
+ G_X=F_X^*F_X,\quad M_X=E_X^*E_X.
+ \label{eq:joint}
+\end{equation}
+Products involving the unbounded Gamma feature map are identities of
+forms on the common test domain.
+
+\begin{proposition}[Exact off-diagonal cancellation]\label{prop:cross}
+Changing the synthesis columns from $(F_X,E_X)$ to $(F_X-E_X,E_X)$ gives
+\begin{equation}
+ \begin{pmatrix}
+ G_X-B_X-B_X^*+M_X&B_X-M_X\\
+ B_X^*-M_X&M_X
+ \end{pmatrix}. \label{eq:residual}
+\end{equation}
+The mixed block vanishes precisely when $B_X=M_X$. On that locus,
+\begin{equation}
+ D_X=F_X-E_X,\qquad E_X^*D_X=0,\qquad D_X^*D_X=Q_X,
+ \quad\mathbb G_X\sim_{\rm congruence}\operatorname{diag}(Q_X,M_X).
+ \label{eq:closedgram}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply the congruence with
+$T=\left(\begin{smallmatrix}I&0\\-I&I\end{smallmatrix}\right)$ to
+\eqref{eq:joint}, or expand the four pairings of the new columns.
+The mixed entries are $B_X-M_X$ and its adjoint.
+\end{proof}
+
+This is the off-diagonal cancellation required by the joint-Gram
+construction. It is distinct from cancelling $c_XI$ between $G_X$ and
+$M_X$. Neither means setting the off-diagonal entries of $Q_X$ itself
+to zero: those entries retain the actual prime and Gamma correlations.
+
+Positivity follows if \eqref{eq:joint} has been constructed as an actual
+compact-kernel Gram matrix. Merely writing its blocks is insufficient:
+$G=1$, $M=B=2$ gives zero mixed residual but remaining diagonal $(-1,2)$.
+This is not a positive kernel realization. It identifies where the
+kernel realization is essential.
+
+\section{The kernel projection fixes the residual}
+
+For fixed $X$, $M_X\ge\alpha I$ with $\alpha=-w(0)>0$ and $M_X$ is bounded
+on $L^2(I_X)$ \cite{Joint}. An actual synthesis $E_X$ therefore has closed
+range. Its orthogonal projection is
+\begin{equation}
+ P_X=E_XM_X^{-1}E_X^*. \label{eq:projection}
+\end{equation}
+
+\begin{proposition}[Kernel-derived residual projection]
+Closure is equivalent to $P_XF_X=E_X$. When it holds,
+\begin{equation}
+ D_X=(I-P_X)F_X,\qquad
+ D_X^*D_X=F_X^*(I-P_X)F_X=G_X-M_X.
+ \label{eq:projectedD}
+\end{equation}
+Without closure the actual projected Gram form is
+$G_X-B_XM_X^{-1}B_X^*$.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:projection} gives
+$P_XF_X=E_XM_X^{-1}B_X^*$. Injectivity of $E_X$ proves the equivalence;
+$P_X^2=P_X=P_X^*$ proves the remaining statements.
+\end{proof}
+
+For finite compact grades this has a section-kernel expression.
+Let $k_z$ be a kernel section and let the columns of $E$ be independent
+vectors in the same carrier. With $b(z)=E^*k_z$,
+\begin{equation}
+ K_\perp(z,w)=\ip{k_z}{k_w}-b(z)^*M^{-1}b(w)
+            =\ip{(I-P)k_z}{(I-P)k_w}.
+ \label{eq:residualkernel}
+\end{equation}
+This kernel is positive by its Gram expression. The arithmetic task is to
+derive $F_X$ and verify that its pullback of \eqref{eq:residualkernel}
+equals \eqref{eq:Q}, with $B_X=M_X$. Projecting arbitrary sections does
+not establish those arithmetic identities.
+
+The infinite compact carrier is
+$\mathcal H_+^\infty=\widehat\bigoplus_{n\ge0}
+H^0(\mathbb{CP}^2,\mathcal O(3n))$, with grade kernel
+$\ip{Z}{W}^{3n}$. Formula \eqref{eq:residualkernel} applies there to
+square-summable vectors, not to an unweighted sum of point sections.
+Also, $F_X$ and $E_X$ have divergent common anchors as $X$ grows.
+Their separate limits cannot be assumed. The objects to join after
+cancellation are $D_X$ and their exact Gram forms \cite{Width}.
+
+\section{Transport forces the response operator}
+
+Write $P=-i\,\dd/\dd t$ on tests; thus $\tau_t=e^{-itP}$.
+Simultaneous translation invariance of $Q$ gives
+\begin{equation}
+ Q[Pg,h]=Q[g,Ph] \label{eq:derivativesym}
+\end{equation}
+by differentiation in the test-function topology.
+
+\begin{theorem}[Forced response on an admitted global range]\label{thm:forced}
+Suppose exact positive remainder maps have been constructed on an
+unbounded exhaustion and joined to $D$ as in \cite{Width}. Then on
+$\mathcal N=\overline{D C_c^\infty(\R)}$ the rule
+$U(t)Dg=D\tau_tg$ is a strongly continuous unitary group.
+Its self-adjoint generator satisfies
+\begin{equation}
+ \boxed{A_DDg=D(Pg)=D(-ig'),\qquad
+ \ip{Dg}{A_DDh}=Q[g,Ph].} \label{eq:response}
+\end{equation}
+Every exact compact-kernel transport identification has this same action
+on the admitted test range.
+\end{theorem}
+\begin{proof}
+The norm and inverse of $U(t)$ follow from translation invariance.
+Continuity follows from continuity of $Q$ on each compact test space.
+Stone's theorem gives the generator \cite{Stone}.
+The translation difference quotient converges in the test topology,
+hence in $Q$ norm. Since $i\,\partial_t\tau_tg|_{t=0}=-ig'$, it proves
+\eqref{eq:response}. Translating a null vector and differentiating also
+shows that null representatives give the same derivative image.
+\end{proof}
+
+The formula fixes the response, but remains conditional on global Gram
+realization. Taking an unproved positive square root of $Q$ would not
+complete that realization.
+
+If an ambient kernel-derived unitary group $\mathcal U_K(t)$ intertwines
+with $D$, its response range $\mathcal N$ is reducing. With $\Pi$ its
+projection,
+\begin{equation}
+ (I-\Pi)\mathcal U_K(t)\Pi=0,\qquad
+ \Pi\mathcal U_K(t)(I-\Pi)=0\quad(t\in\R).
+ \label{eq:dynamicclosure}
+\end{equation}
+This is the global transport off-diagonal cancellation. It gives the
+self-adjoint restriction $A_K|_{\mathcal N}=A_D$.
+For an unbounded generator, the group identity, or the corresponding
+resolvent commutation, is the domain-safe statement.
+A formal zero commutator on unspecified vectors is insufficient.
+The local arithmetic projections $P_X$ are not asserted to be invariant
+under translations that leave $I_X$.
+
+\section{The full block equation before compression}
+
+The following calculation makes \eqref{eq:dynamicclosure} explicit for
+a graph representation. It is an algebraic reduction, not an additional
+closure rule.
+
+\begin{proposition}[Graph equation for an exact closed response]\label{prop:graph}
+Let an actual finite-dimensional Hermitian response be
+\[
+ \mathbb A=\begin{pmatrix}H&C\\C^*&L\end{pmatrix},\qquad H=H^*,\quad L=L^*.
+\]
+For a graph map $Z$, put $G_Z=I+Z^*Z$,
+$J_Z=\binom{I}{Z}G_Z^{-1/2}$ and
+$J_\perp=\binom{-Z^*}{I}(I+ZZ^*)^{-1/2}$. Then
+\begin{equation}
+ J_\perp^*\mathbb A J_Z
+ =(I+ZZ^*)^{-1/2}
+ \underbrace{(C^*+LZ-ZH-ZCZ)}_{\mathcal L_Z}
+ G_Z^{-1/2}. \label{eq:riccati}
+\end{equation}
+The graph is reducing exactly when $\mathcal L_Z=0$. Its normalized
+response on that locus is
+\begin{equation}
+ \boxed{A_{\rm closed}=G_Z^{1/2}(H+CZ)G_Z^{-1/2}.}
+ \label{eq:graphresponse}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The graph and complement columns form a unitary matrix.
+Multiplication gives \eqref{eq:riccati}; if it vanishes, Hermitian symmetry
+kills the other mixed block. The remaining action is
+$\mathbb A\binom{I}{Z}=\binom{I}{Z}(H+CZ)$.
+Normalizing gives \eqref{eq:graphresponse}, which is Hermitian as a
+unitary block restriction.
+\end{proof}
+
+The coupling $CZ$ survives in the closed response. Deleting $C$ before
+solving \eqref{eq:riccati} changes that response.
+Unbounded blocks additionally require a common domain and a reducing graph
+for the actual operator. No arithmetic values for $H,C,L,Z$ are assigned
+here: they must be calculated from kernel synthesis and transport.
+
+\section{The arithmetic compression and its omitted block}
+
+Take independent smooth tests $g_1,\ldots,g_d$ in a window where $Q>0$.
+Calculate all three moment matrices from \eqref{eq:Q}:
+\begin{equation}
+ q_{ij}=Q[g_i,g_j],\qquad
+ h_{ij}=Q[g_i,Pg_j],\qquad
+ k_{ij}=Q[Pg_i,Pg_j]. \label{eq:moments}
+\end{equation}
+For $\mathcal S c=D\sum_jc_jg_j$, $V=\mathcal S q^{-1/2}$ is an isometry.
+The finite response and its omitted-direction Gram are
+\begin{align}
+ A_d&=q^{-1/2}h q^{-1/2}, \label{eq:compression}\\
+ \mathcal E_d&=q^{-1/2}(k-h^*q^{-1}h)q^{-1/2}
+ =\bigl((I-VV^*)A_DV\bigr)^*
+  \bigl((I-VV^*)A_DV\bigr). \label{eq:leakage}
+\end{align}
+The first is Hermitian by \eqref{eq:derivativesym}.
+Under a global realization the last expression is literal operator leakage.
+Locally it is already the Gram matrix of the components of $D_XPg_j$
+orthogonal to the span of $D_Xg_j$; it is therefore calculable without
+claiming global admission.
+
+\begin{proof}[Proof of the leakage identity]
+The derivative columns have Gram $k$ and mixed Gram $h$ with
+$\mathcal S$. Subtract their orthogonal projection onto
+$\mathcal S\C^d$ and expand, giving $k-h^*q^{-1}h$.
+Normalization gives \eqref{eq:leakage}.
+\end{proof}
+
+Zero leakage is stronger than Hermiticity. It says that this particular
+finite packet is closed under the derivative response. It is not required
+of every numerical truncation of a closed infinite system: the omitted
+directions must account for nonzero leakage, not be deleted.
+
+\begin{proposition}[Finite compact test packets are not exact transport spaces]
+If $Q_X$ is strictly positive on $\mathcal V_X$, no nonzero finite
+dimensional test subspace has $\mathcal E_d=0$.
+\end{proposition}
+\begin{proof}
+Zero leakage and strict positivity imply that $Pg_j$ belong to the span
+of the $g_i$ as functions. The basis functions then satisfy a
+constant-coefficient first-order differential system on $\R$.
+They vanish on an interval outside their support. Uniqueness of that
+system forces them to vanish everywhere, a contradiction.
+\end{proof}
+
+The script \path{closed_response_operator.py} evaluates \eqref{eq:moments}
+by Fourier quadrature on the four tests
+\[
+ g_j(t)=c_jP_j(t/0.9)
+ \begin{cases}
+  \exp[-1/(1-(t/0.9)^2)],&|t|<0.9,\\
+  0,&|t|\ge0.9,
+ \end{cases}
+ \qquad j=0,1,2,3,
+\]
+where $P_j$ are Legendre polynomials and $c_j$ normalize the $L^2$ norms.
+Their support lies in the certified width-two window. The exact form
+includes norms $2,4,5$, with both split norm-five ideals. No arithmetic
+zero is used. The numerical response is
+\begin{equation}
+ A_4\simeq i\begin{pmatrix}
+ 0&-9.081054&0&-6.262032\\
+ 9.081054&0&-5.431727&0\\
+ 0&5.431727&0&-4.088905\\
+ 6.262032&0&4.088905&0
+ \end{pmatrix}. \label{eq:numeric}
+\end{equation}
+It is Hermitian, but
+\[
+ \operatorname{eig}(\mathcal E_4)
+ \simeq(0.0498332,\ 0.0987740,\ 87.78432,\ 111.34847),
+ \qquad\norm{\text{omitted block}}\simeq10.55218.
+\]
+Thus it is not a closed four-state operator.
+Its eigenvalues $\pm6.27577,\pm11.33649$ are test-dependent compression
+values, not identified arithmetic zeros.
+The quadrature is checked under larger padding and finer sampling;
+these numerical values are not interval certificates.
+
+\section{The remaining compact construction}
+
+There are now two explicit off-diagonal tests: the mixed-Gram residual
+$B_X-M_X$ and transport leakage out of the full admitted response range.
+A proposed construction must pass both.
+
+In the normalized compact monomial basis $(n,\beta)$, $|\beta|=3n$,
+let $f_{X,n\beta}(g)$ and $e_{X,n\beta}(g)$ be proposed square-summable
+synthesis coefficients. They must satisfy
+\begin{align}
+ \sum_{n,\beta}\overline{f_{X,n\beta}(g)}f_{X,n\beta}(h)&=G_X[g,h],\\
+ \sum_{n,\beta}\overline{e_{X,n\beta}(g)}e_{X,n\beta}(h)&=M_X[g,h],\\
+ \sum_{n,\beta}
+ \overline{(f_{X,n\beta}(g)-e_{X,n\beta}(g))}
+ e_{X,n\beta}(h)&=0. \label{eq:coefficientclosure}
+\end{align}
+Once derived, these identities give the residual Gram $Q_X$ with no
+positivity adjustment. Their compatible global realization must obey
+Theorem \ref{thm:forced}, with coefficients and transport generated by the
+compact kernel and arithmetic correspondences.
+
+The scalar anchor cancellation is retained, but cannot replace
+\eqref{eq:coefficientclosure}. An arbitrary orthogonal projection or a
+Hermitian finite compression cannot replace exact transport either.
+These equations determine how a successful response must be reduced
+and tested. Construction of the global coefficients and kernel-derived
+ambient transport remains unproved; no global arithmetic self-adjoint
+realization or RH proof is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{Joint} K. J. Kreder III,
+\emph{Joint Gram Identities for the $\mathbb{CH}^2/\mathbb{CP}^2$
+Compact-Dual Arithmetic Response}, companion note, 2026.
+\bibitem{Width} K. J. Kreder III,
+\emph{Width Exhaustion and Compact-Kernel Transport}, companion note, 2026.
+\bibitem{Stone} J. Baez, \emph{Quantum Gravity Seminar, Week 11, Track 2},
+statement of Stone's theorem,
+\url{https://math.ucr.edu/home/baez/qg-winter2001/qg11.2.html}.
+\end{thebibliography}
+\endgroup
+\end{document}

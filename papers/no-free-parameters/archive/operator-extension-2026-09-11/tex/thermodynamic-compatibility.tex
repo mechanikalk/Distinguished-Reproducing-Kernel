@@ -1,0 +1,212 @@
+\section{Thermodynamic compatibility and the carried measure}
+\label{sec:therm-compatibility}
+
+The negative-branch point contrast supplies an explicit scalar energy profile,
+while the carried measure determines its Gibbs integrability.  The
+thermodynamic realization in \cite{Thermodynamics,AcrossScales} uses one
+additional radial weight relative to the invariant measure.  We first
+separate these two ingredients and then give an exact transport of the
+kernel-generated density operator between them.
+
+\subsection{Point contrast and Gibbs integrability}
+
+Fix the base point $o=0$ in $\mathbb B^2$ and abbreviate
+$D(z)=D_-(z)=1-|z|^2$.  The normalized overlap gives
+\begin{equation}
+ E(z):=\Theta_-(z,o)=-\log|\widehat\Phi_-(z,o)|
+       =-\frac32\log D(z).
+ \label{eq:therm-energy}
+\end{equation}
+To display the dependence on the carried measure, consider
+\begin{equation}
+ \dd\mu_p(z)=C D(z)^{-p}\dd V(z),\qquad C>0,
+ \label{eq:therm-measures}
+\end{equation}
+with $C$ and $p$ fixed during a thermodynamic variation.  The index $p$
+compares measures; it is not an additional closure axiom.
+
+\begin{proposition}[Exact Gibbs family]
+\label{prop:therm-gibbs}
+For $\beta\in\R$, put $x=3\beta/2-p+1$.  The partition function is finite
+exactly when $x>0$, and then
+\begin{align}
+ Z_p(\beta)&=\int_{\mathbb B^2}e^{-\beta E}\dd\mu_p
+       =\frac{C\pi^2}{x(x+1)},\qquad
+ \rho_{p,\beta}=Z_p(\beta)^{-1}e^{-\beta E},
+ \label{eq:therm-partition}\\
+ U_p(\beta)&=\int E\rho_{p,\beta}\dd\mu_p
+       =\frac32\left(\frac1x+\frac1{x+1}\right),
+ \label{eq:therm-mean}\\
+ \operatorname{Var}_{p,\beta}(E)
+       &=\frac94\left(\frac1{x^2}+\frac1{(x+1)^2}\right).
+ \label{eq:therm-variance}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Radial integration with $t=|z|^2$ gives
+\[
+ Z_p(\beta)=C\pi^2\int_0^1 t(1-t)^{3\beta/2-p}\dd t.
+\]
+The endpoint $t=1$ is integrable precisely when
+$3\beta/2-p>-1$.  The beta integral evaluates to
+\eqref{eq:therm-partition}.  On this open parameter range,
+logarithmic moments are integrable, so differentiation under the
+integral yields $U_p=-\partial_\beta\log Z_p$ and
+$\operatorname{Var}(E)=\partial_\beta^2\log Z_p$.
+\end{proof}
+
+For $\beta>0$, let $T=\beta^{-1}$ and
+$S_p=-\int\rho_{p,\beta}\log\rho_{p,\beta}\dd\mu_p$.
+The exact identities
+\begin{equation}
+ S_p=\beta U_p+\log Z_p,\qquad
+ \dd U_p=T\dd S_p,
+ \label{eq:therm-first-law}
+\end{equation}
+hold along this fixed-measure Gibbs family.  A convention
+$S_{p,*}=S_p-2\log T$ equivalently gives
+$\dd U_p=T\dd S_{p,*}+2\dd T$; this is an entropy redefinition of the
+same first-law identity.  Multiplying $C$ by a constant changes the
+entropy by an additive constant and leaves $U_p$ and the variance
+unchanged.
+
+The realized measure of \cite{Thermodynamics,AcrossScales} has $p=4$,
+so its Gibbs domain is $\beta>2$.  The invariant reference measure
+of the overlap operator has $p=3$, so its Gibbs domain is
+$\beta>4/3$.  These are also distinct from the flat negative-branch
+section norm measure in \eqref{eq:kernel-measures}.  The exponent $4$
+therefore specifies a carried weight beyond the invariant volume;
+deriving that weight requires a measure-valued realization or an
+equivalent map, in addition to a choice of normalization constant.
+
+\subsection{Exact transport of the overlap operator}
+
+Choose the common constant $C=2/\pi^2$ and write
+\begin{equation}
+ \dd\nu_- =\frac2{\pi^2}D^{-3}\dd V,\qquad
+ w=D^{-1}=e^{2E/3},\qquad
+ \dd\mu_*=w\dd\nu_- =\frac2{\pi^2}D^{-4}\dd V.
+ \label{eq:therm-weight}
+\end{equation}
+The kernel overlap of Theorem~\ref{thm:overlap-markov} is
+\begin{equation}
+ \mathcal B_-(z,y)
+ =\frac{D(z)^3D(y)^3}{|1-\langle z,y\rangle|^6},\qquad
+ (\mathsf M_-P)(z)=\int\mathcal B_-(z,y)P(y)\dd\nu_-(y).
+ \label{eq:therm-overlap}
+\end{equation}
+It is symmetric and has integral one in each variable relative to
+$\nu_-$.  Direct substitution of $\mu_*$ for $\nu_-$ does not preserve
+this normalization.  Indeed, for every fixed $z\in\mathbb B^2$,
+\begin{equation}
+ \int\mathcal B_-(z,y)\dd\mu_*(y)
+ =\frac{2D(z)^3}{\pi^2}
+   \int_{\mathbb B^2}\frac{D(y)^{-1}}{|1-\langle z,y\rangle|^6}
+         \dd V(y)=\infty.
+ \label{eq:therm-direct-divergence}
+\end{equation}
+The bound $|1-\langle z,y\rangle|\leq 1+|z|$ reduces the claim to
+the divergent radial integral $\int_0^1t(1-t)^{-1}\dd t$.
+
+\begin{proposition}[Transport to the realized measure]
+\label{prop:therm-transport}
+The map $\mathsf C\rho=w\rho$ is a positive isometric isomorphism
+from $L^1(\mu_*)$ to $L^1(\nu_-)$.  Consequently
+\begin{equation}
+ \widetilde{\mathsf M}_-
+ =\mathsf C^{-1}\mathsf M_-\mathsf C,\qquad
+ (\widetilde{\mathsf M}_-\rho)(z)
+ =\frac1{w(z)}\int\mathcal B_-(z,y)\rho(y)\dd\mu_*(y)
+ \label{eq:therm-transport}
+\end{equation}
+is a positive, mass-preserving contraction on $L^1(\mu_*)$.
+For every $n\geq1$,
+$\widetilde{\mathsf M}_-^{\,n}
+=\mathsf C^{-1}\mathsf M_-^{\,n}\mathsf C$.
+\end{proposition}
+
+\begin{proof}
+The identity
+$\int|w\rho|\dd\nu_- =\int|\rho|\dd\mu_*$ proves the isometry;
+its inverse is division by the positive function $w$.
+The assertions follow by conjugation, including
+$\int\widetilde{\mathsf M}_-\rho\dd\mu_*
+=\int\rho\dd\mu_*$.  All formulas for $L^1$ densities hold almost
+everywhere, with absolute integrability supplied by the contraction.
+\end{proof}
+
+The transported integral kernel is
+$\widetilde{\mathcal B}(z,y)=\mathcal B_-(z,y)/w(z)$: its column
+integrals relative to $\mu_*$ are one, whereas its row integrals
+diverge by \eqref{eq:therm-direct-divergence}.  The corresponding
+transition law remains
+$Q(y,\dd z)=\mathcal B_-(z,y)\dd\nu_-(z)$.
+It satisfies detailed balance with the sigma-finite measure $\nu_-$,
+whose density relative to $\mu_*$ is $w^{-1}$.  Since
+$\nu_-(\mathbb B^2)=\infty$, this reversible measure is not a
+stationary probability law. More strongly,
+Proposition~\ref{prop:stationary-densities} and the density conjugation
+show that $\widetilde{\mathsf M}_-$ has no stationary probability
+density relative to $\mu_*$, including any of the normalized Gibbs
+densities in Proposition~\ref{prop:therm-gibbs}.
+
+For a probability density $\rho$, the entropy transformation is
+\begin{equation}
+ H_{\nu_-}[w\rho]
+ =H_{\mu_*}[\rho]-\int\rho\log w\dd\mu_*
+ =H_{\mu_*}[\rho]-\frac23\int E\rho\dd\mu_*,
+ \label{eq:therm-entropy-transport}
+\end{equation}
+whenever the terms are finite, where
+$H_\eta[f]=-\int f\log f\dd\eta$.
+Theorem~\ref{thm:generated-entropy} therefore makes
+$H_{\mu_*}[\rho]-(2/3)\int E\rho\dd\mu_*$ nondecreasing under
+the transported evolution.  This holds for its discrete powers and for
+\[
+ \widetilde{\mathsf S}_{-,t}
+ =\mathsf C^{-1}\mathsf S_{-,t}\mathsf C
+ =e^{t(\widetilde{\mathsf M}_--I)},\qquad t\geq0,
+\]
+provided the entropy integrands and energy moments in
+\eqref{eq:therm-entropy-transport} are absolutely integrable at the
+compared states.  Monotonicity of the raw entropy $H_{\mu_*}$ alone
+would require an additional argument controlling the energy term.
+In particular, with the common constant in \eqref{eq:therm-weight},
+\begin{equation}
+ Z_4(\beta)=Z_3(\beta-2/3),\qquad
+ w\rho_{4,\beta}=\rho_{3,\beta-2/3}.
+ \label{eq:therm-gibbs-transport}
+\end{equation}
+Thus $\beta>2$ and $\beta-2/3>4/3$ describe exactly the same
+probability law in its two reference measures.  This shift concerns
+the Gibbs parameter of a density representation.
+
+\begin{corollary}[Base-point transition]
+\label{cor:therm-base-transition}
+The transition probability $Q_o(\dd y)=\mathcal B_-(o,y)\dd\nu_-(y)$
+is uniform Euclidean ball volume and is the $\mu_*$-Gibbs law at
+$\beta=8/3$:
+\begin{equation}
+ Q_o(\dd y)=\frac2{\pi^2}\dd V(y)
+          =D(y)^4\dd\mu_*(y)
+          =\rho_{4,8/3}(y)\dd\mu_*(y),
+ \label{eq:therm-base-transition}
+\end{equation}
+with $Z_4(8/3)=1$.
+\end{corollary}
+
+\begin{proof}
+At $o=0$, $\mathcal B_-(o,y)=D(y)^3$.  Substitution of
+\eqref{eq:therm-weight} gives the first two expressions, and
+\eqref{eq:therm-partition} gives the last.
+\end{proof}
+
+The value $8/3$ agrees with the crossover value considered in
+\cite{AcrossScales}.  Here it characterizes a single transition
+from $o$. This Gibbs law is not stationary under the transported
+overlap operator, by Proposition~\ref{prop:stationary-densities}.
+The transport supplies a kernel-generated update on the realized
+measure and preserves its iterated composition. Selecting the weight
+$w$ remains a closure question; a Gibbs equilibrium would require a
+different, jointly justified state evolution.

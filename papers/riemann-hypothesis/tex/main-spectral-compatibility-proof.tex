@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,needspace}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Spectral Compatibility on the CH2/CP2 Compact Dual}}
+\newcommand{\CH}{\mathbb C\mathrm H^2}
+\newcommand{\CP}{\mathbb C\mathrm P^2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\X}{\Xi_K}
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spectral Compatibility on the\texorpdfstring{\\}{ }\(\CH/\CP\) Compact Dual\\
+\large A minimal critical-line criterion}
+\author{Karl J. Kreder III}
+\date{September 9, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate the spectral implication needed for critical-line confinement
+in the Distinguished Reproducing Kernel construction on \(\CH/\CP\).
+The retained Gaussian denominator sum gives the completed arithmetic
+function \(\X(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s)\).
+The kernel-derived signed radial Casimir has spectrum \((-\infty,-1]\)
+and parameter \(\lambda(s)=4s(s-1)\). We prove that compatibility of
+the arithmetic zero set with this spectrum forces the critical line,
+and express compatibility equivalently as a resolvent nonvanishing
+condition. The argument does not require individual arithmetic packet
+norms or a first-order transport construction. A concise Lean development
+integrates arithmetic zero coverage, the diagonal arithmetic root action,
+and the covariance implication for the Riemann hypothesis. The native
+compact readout and its norm-preserving covariance remain explicitly
+distinguished from these proved consequences.
+\end{abstract}
+
+\section{The DRK and the retained arithmetic function}
+
+The Distinguished Reproducing Kernel has the signed expression
+\begin{equation}
+ K_\varepsilon(z,w)
+   =(1+\varepsilon\langle z,w\rangle)^{3\varepsilon},
+ \qquad \varepsilon\in\{-1,+1\},
+ \qquad \langle z,w\rangle=\sum_{j=1}^2z_j\overline{w_j}.
+ \label{eq:kernel}
+\end{equation}
+The negative reading is on the complex two-ball; the positive reading
+is the affine section kernel of \(\mathcal O(3)\) on \(\CP\).
+These are the two readings of the maintained DRK, not independently
+chosen kernels. The normalized potentials are
+\(\frac13\log K_\varepsilon(z,z)
+=\varepsilon\log(1+\varepsilon|z|^2)\).
+
+Retain the arithmetic construction of \cite{Arithmetic}. Let
+\(M=(\Z[i]\setminus\{0\})/\Z[i]^\times\) and let
+\(Ne_{[q]}=|q|^2e_{[q]}\) on \(\ell^2(M)\), with maximal
+multiplication domain. Since \(\Z[i]\) is a principal ideal domain,
+its nonzero elements modulo units enumerate its nonzero ideals exactly
+once. Therefore
+\begin{equation}
+ \operatorname{Tr}N^{-s}
+ =\sum_{[q]\in M}|q|^{-2s}
+ =\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
+ =\zeta_{\mathbb Q(i)}(s),\qquad \operatorname{Re}s>1.
+ \label{eq:trace}
+\end{equation}
+The completion is fixed by
+\begin{equation}
+ \int_0^\infty e^{-\pi t}t^{s-1}\dd t=\pi^{-s}\Gamma(s),
+ \qquad \operatorname{Re}s>0,
+ \label{eq:gamma}
+\end{equation}
+and by analytic continuation of
+\begin{equation}
+ \X(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s),
+ \qquad \zeta_{\mathbb Q(i)}(s)=\zeta(s)\beta(s),
+ \quad \beta=L(s,\chi_{-4}).
+ \label{eq:arithmetic}
+\end{equation}
+The removable singularities in the completed expression are filled in.
+Equations \eqref{eq:trace}--\eqref{eq:arithmetic} specify the scalar
+arithmetic function. Its identification with a geometric spectral
+problem is the compatibility statement in Section~\ref{sec:compatibility}.
+
+\begin{lemma}[Arithmetic coverage]\label{lem:coverage}
+Every nontrivial zero of \(\zeta\) is a zero of \(\X\).
+\end{lemma}
+\begin{proof}
+Every nontrivial zeta zero lies in \(0<\operatorname{Re}s<1\)
+\cite{DLMF}. On this strip, \(s(s-1)\pi^{-s}\Gamma(s)\) is finite
+and nonzero, and \(\beta\) is holomorphic. Thus multiplication by
+these factors cannot remove a zeta zero. In particular no simplicity
+assumption or nonvanishing of \(\beta\) at that zero is required.
+\end{proof}
+
+\section{The kernel-derived Casimir axis}
+
+Write \(x=|z|^2\). In the fixed normalization of \cite{Casimir,Boundary},
+the negative radial reading of the signed compact-dual Casimir is
+\begin{equation}
+ \Cs f=x(1-x)^2f''+(1-x)(2-x)f'
+      =\frac1{w(x)}\frac{\dd}{\dd x}\left(p(x)f'\right),
+ \quad w(x)=\frac{x}{(1-x)^3},\quad p(x)=\frac{x^2}{1-x}.
+ \label{eq:casimir}
+\end{equation}
+Take the negative of the Friedrichs realization of \(-\Cs\), initially
+on \(C_c^\infty(0,1)\) in \(L^2((0,1),w(x)\dd x)\).
+The resulting \(\Cs\) is self-adjoint on its fixed operator domain.
+
+\begin{proposition}[Signed radial spectrum]\label{prop:spectrum}
+The spectrum of this realization is
+\begin{equation}
+ \Spec(\Cs)=S_-:=\{\lambda\in\C:
+              \operatorname{Im}\lambda=0,\ \operatorname{Re}\lambda\le-1\}
+             =\{-1-\tau^2:\tau\in\R\}.
+ \label{eq:spectrum}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set \(x=\tanh^2(r/2)\), \(t=\tanh(r/2)\). Then
+\[
+ \Cs=\partial_r^2+
+       \bigl(\coth(r/2)+\coth r\bigr)\partial_r,
+ \qquad J(r)=\sinh^2(r/2)\sinh r.
+\]
+Up to a constant normalization of the radial measure, multiplication
+by \(J^{1/2}\) is unitary onto \(L^2(0,\infty)\) and sends \(-\Cs\) to
+\begin{equation}
+ A=-\partial_r^2+V(r),\qquad
+ V(r)=1+\frac{(1-t^2)(3+t^2)}{16t^2}\ge1,
+ \qquad V(r)\longrightarrow1.
+ \label{eq:potential}
+\end{equation}
+The Friedrichs form gives \(A\ge I\), hence \(\Spec(A)\subset[1,\infty)\).
+For the reverse inclusion, fix \(k\ge0\), choose
+\(\chi\in C_c^\infty(0,1)\) with \(\norm\chi_2=1\), and set
+\[
+ u_n(r)=L_n^{-1/2}\chi((r-R_n)/L_n)e^{ikr},
+ \qquad R_n,L_n\longrightarrow\infty.
+\]
+These unit vectors lie in the operator domain, and
+\[
+ \norm{(A-(1+k^2))u_n}_2
+ \le L_n^{-2}\norm{\chi''}_2
+    +2kL_n^{-1}\norm{\chi'}_2
+    +\sup_{r\ge R_n}|V(r)-1|\longrightarrow0.
+\]
+If \(A-(1+k^2)\) had a bounded inverse, this would contradict
+\(\norm{u_n}_2=1\). Thus \([1,\infty)\subset\Spec(A)\).
+Negating the spectrum proves \eqref{eq:spectrum}. This argument needs
+no point-spectrum or spectral-multiplicity identification.
+\end{proof}
+
+\begin{lemma}[The Casimir parameter]\label{lem:parameter}
+The kernel-derived scale character with parameter \(s\) has local
+Casimir value
+\begin{equation}
+ \lambda(s)=4s(s-1)=(2s-1)^2-1.
+ \label{eq:parameter}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(\omega\in S^3\), put
+\[
+ p_\omega(z)=\frac{1-|z|^2}{|1-\langle z,\omega\rangle|^2}
+ =\lim_{a\uparrow1}
+   \frac{|K_-(z,a\omega)|^{2/3}}{K_-(z,z)^{1/3}},
+ \qquad B_\omega=\log p_\omega.
+\]
+For the full normalized scalar expression
+\(\Cs_-=(1-|z|^2)\sum_{ij}(\delta_{ij}-z_i\bar z_j)
+\partial_i\partial_{\bar j}\), direct differentiation gives
+\(\Cs_-B_\omega=-2\) and
+\(\sum_{ij}(1-|z|^2)(\delta_{ij}-z_i\bar z_j)
+\partial_iB_\omega\partial_{\bar j}B_\omega=1\)
+\cite{Boundary}. Hence
+\[
+ \Cs_-e^{2sB_\omega}
+ =\bigl((2s)^2-2(2s)\bigr)e^{2sB_\omega}
+ =4s(s-1)e^{2sB_\omega}.
+\]
+Averaging over \(\omega\) gives the radial identity with the same value.
+This is a local differential identity; spectral membership is a separate
+statement about the realization in Proposition~\ref{prop:spectrum}.
+\end{proof}
+
+\section{The single compatibility implication}\label{sec:compatibility}
+
+Let \(\mathcal S=\{s:0<\operatorname{Re}s<1\}\).
+The required compatibility statement is
+\begin{equation}
+ \boxed{\quad s\in\mathcal S,\quad\X(s)=0
+        \quad\Longrightarrow\quad\lambda(s)\in\Spec(\Cs).\quad}
+ \tag{SC}\label{eq:SC}
+\end{equation}
+Only this inclusion is required. It does not assert equality of the
+entire arithmetic and geometric spectra, require normalizable radial
+eigenvectors, or identify the scalar spectra of \(\CH\) and \(\CP\).
+
+\begin{proposition}[Resolvent formulation]\label{prop:resolvent}
+Condition \eqref{eq:SC} is equivalent to
+\begin{equation}
+ s\in\mathcal S,\quad
+ \lambda(s)\notin\Spec(\Cs)\quad\Longrightarrow\quad\X(s)\ne0.
+ \tag{R}\label{eq:resolvent}
+\end{equation}
+Here nonmembership means that
+\(\Cs-\lambda(s)I:\Dom\Cs\to\mathcal H_{\rm rad}\)
+is bijective with bounded inverse on \(\mathcal H_{\rm rad}\).
+\end{proposition}
+\begin{proof}
+For each \(s\in\mathcal S\), the two implications are contrapositives.
+The operator interpretation is the definition of the resolvent set.
+\end{proof}
+
+\begin{lemma}[Exact confinement criterion]\label{lem:confinement}
+For every \(s\in\C\),
+\begin{equation}
+ \lambda(s)\in S_-\quad\Longleftrightarrow\quad
+ \operatorname{Re}s=\tfrac12.
+ \label{eq:confinement}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(s=\tfrac12+b+i\gamma\). Then
+\begin{equation}
+ \lambda(s)=-1+4b^2-4\gamma^2+8ib\gamma.
+ \label{eq:decomposition}
+\end{equation}
+Membership in \(S_-\) gives \(b\gamma=0\) and \(b^2\le\gamma^2\).
+If \(\gamma\ne0\), the first equality gives \(b=0\).
+If \(\gamma=0\), the inequality gives \(b^2\le0\), again \(b=0\).
+Conversely, \(b=0\) gives \(\lambda(s)=-1-4\gamma^2\in S_-\).
+The bound used here is already part of the computed geometric spectrum,
+not a separate arithmetic positivity premise.
+\end{proof}
+
+\begin{theorem}[Spectral compatibility implies the Riemann hypothesis]
+\label{thm:RH}
+Assume \eqref{eq:SC} for the arithmetic function \eqref{eq:arithmetic}
+and the geometric realization \eqref{eq:casimir}. Then every strip
+zero of \(\zeta_{\mathbb Q(i)}\), and every nontrivial zero of
+\(\zeta\), has real part \(1/2\).
+\end{theorem}
+\begin{proof}
+On \(\mathcal S\), the prefactor in \eqref{eq:arithmetic} is finite
+and nonzero, so \(\zeta_{\mathbb Q(i)}\) and \(\X\) have the same
+zero set there. Apply \eqref{eq:SC},
+Proposition~\ref{prop:spectrum}, and Lemma~\ref{lem:confinement}.
+Lemma~\ref{lem:coverage} then covers every nontrivial Riemann zeta zero.
+\end{proof}
+
+\paragraph{Status of the compatibility step.}
+The scalar arithmetic identification \eqref{eq:arithmetic}, the local
+parameter \eqref{eq:parameter}, and the geometric spectrum
+\eqref{eq:spectrum} are distinct established inputs to the implication.
+They do not by themselves prove \eqref{eq:SC}. In the earlier arithmetic
+root model, the characteristic determinant is realized by a closed
+normal operator; its identification with this geometric spectral problem
+is not supplied merely by that determinant formula \cite{Arithmetic}.
+The simultaneous determinant-one and non-projective reproduction
+requirements must establish \eqref{eq:SC} or \eqref{eq:resolvent} for
+the same realization. This extraction does not add that proof.
+
+\section{Integration of the earlier root action}
+
+Retain the arithmetic root representation of \cite{Arithmetic},
+equation \texttt{eq:global-scale}. For confinement it suffices to use
+the algebraic core on distinct strip roots:
+\begin{equation}
+ \mathcal Z=\{\rho\in\mathcal S:\X(\rho)=0\},\qquad
+ E=\C^{(\mathcal Z)},\qquad
+ V(t)e_\rho=e^{(\rho-1/2)t}e_\rho.
+ \label{eq:rootcore}
+\end{equation}
+Here \(\C^{(\mathcal Z)}\) denotes finite-support coefficient families.
+Every root has a nonzero basis vector, without a critical-line restriction
+on \(\mathcal Z\). The exponential identity gives
+\(V(0)=I\) and \(V(t+v)=V(t)V(v)\). Multiplicity is unnecessary for
+confinement; no determinant formula is inferred from this reduced core.
+
+The earlier common-action identities \cite{Covariance} are
+\begin{equation}
+ WJ=JV(t),\qquad PW=UP.
+ \label{eq:commonaction}
+\end{equation}
+With \(R=PJ\), associativity gives \(RV(t)=UR\). The direct form
+below needs only this projected identity, not an additional graph space.
+
+\begin{theorem}[Integrated covariance criterion]\label{thm:covariance}
+Fix \(t\in\R\setminus\{0\}\), a complex normed space \(H_+\), a
+linear readout \(R:E\to H_+\), and a linear isometry
+\(U:H_+\to H_+\). If
+\begin{equation}
+ RV(t)=UR,\qquad Re_\rho\ne0\quad(\rho\in\mathcal Z),
+ \label{eq:nativecovariance}
+\end{equation}
+then \eqref{eq:SC} holds and the Riemann hypothesis follows.
+\end{theorem}
+\begin{proof}
+For each \(\rho\in\mathcal Z\), covariance gives
+\(URe_\rho=e^{(\rho-1/2)t}Re_\rho\). In the single fixed norm of
+\(H_+\), take norms and cancel \(\norm{Re_\rho}>0\) to obtain
+\(1=e^{(\operatorname{Re}\rho-1/2)t}\). Since \(t\ne0\),
+\(\operatorname{Re}\rho=1/2\). Lemma~\ref{lem:confinement} gives
+\eqref{eq:SC}, and arithmetic coverage gives the Riemann hypothesis.
+\end{proof}
+
+\paragraph{Checked implementation.}
+The companion \texttt{SpectralCompatibility.lean} uses FPL's pinned
+Lean and Mathlib versions. It defines \(\chi_{-4}\) and the actual
+\(\zeta(s)L(s,\chi_{-4})\) product, proves nontrivial-zero strip
+location using the completed functional equation and half-plane
+nonvanishing, and proves Lemma~\ref{lem:coverage}. It constructs
+\eqref{eq:rootcore}, proves its character and composition laws, and
+formalizes Theorem~\ref{thm:covariance} with Mathlib's actual
+\texttt{RiemannHypothesis} as conclusion. Arithmetic coverage and root
+characters are no longer hypotheses of the integrated endpoint.
+
+The remaining inputs are \eqref{eq:nativecovariance} for a native
+compact readout and isometry in one normed space. The root-list
+construction does not by itself instantiate these DRK operators.
+The Gaussian ideal trace, its geometric determinant realization, and
+the unbounded radial operator have not been formalized in this file.
+The completed product is used only on \(\mathcal S\), avoiding the
+totalized values at its removable singularities. No new carrier classes,
+transport interfaces, project-specific axioms, or admitted proofs are used.
+
+\section{Conclusion}
+
+The necessary chain is arithmetic coverage, compatibility with the signed
+Casimir spectrum, and the explicit algebraic confinement identity.
+Individual packet norm checks and a reconstructed first-order scale
+operator are unnecessary if compatibility is proved structurally.
+The geometric spectrum and the confinement implication are established
+here. The remaining proof task is precisely \eqref{eq:SC}, equivalently
+\eqref{eq:resolvent}, for the retained arithmetic function and the same
+DRK realization. An unconditional Riemann hypothesis conclusion requires
+that step.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Arithmetic} K. J. Kreder III,
+\emph{Arithmetic Root Representation and \(\CH/\CP\) Compact-Dual Reproduction},
+September 2026; \texttt{main-arithmetic-root-representation.tex},
+Sections 6--7.
+\bibitem{Casimir} K. J. Kreder III,
+\nolinkurl{main-zeta-gamma-paired-cartan-casimir-admission.tex},
+the signed radial Casimir, noncompact spectrum, and exact Casimir
+pinning criterion.
+\bibitem{Boundary} K. J. Kreder III,
+\emph{A Kernel-Derived Casimir Intertwiner}, September 2026;
+\texttt{main-casimir-boundary-intertwiner.tex}, Sections 1--2.
+\bibitem{Covariance} K. J. Kreder III,
+\nolinkurl{main-grassroots-drk-spectral-closure.tex},
+the common graph action, generated-root transport, and compact readout
+covariance; equations \texttt{eq:graphscale},
+\texttt{eq:roottransportintertwiner}, and
+\texttt{eq:compactrooteigencharacter}.
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/25.10}{Section 25.10}, zeros of the
+Riemann zeta function.
+\bibitem{Mathlib} The Mathlib Community,
+\emph{Mathlib}, version 4.29.1,
+\href{https://github.com/leanprover-community/mathlib4/blob/5e932f97dd25535344f80f9dd8da3aab83df0fe6/Mathlib/NumberTheory/LSeries/RiemannZeta.lean}{\texttt{Mathlib.NumberTheory.LSeries.RiemannZeta}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,158 @@
+\section{Exact certificate for the finite adjoint factors}
+\label{app:adjointcertificate}
+
+This appendix supplies the integral and arithmetic bounds behind the two
+certified $3\times3$ logarithmic Hankel blocks. The standalone program
+\texttt{scripts/check\_adjoint\_factor\_certificate.py} uses only integer
+and rational arithmetic from the Python standard library. Its complete
+enclosures appear in
+\texttt{results/adjoint-factor-certificate.json}.
+
+Let $a_n=M_n/(2n)!$ and define $c_n$ by
+\begin{equation}
+ \frac{G'(w)}{G(w)}=\sum_{n\ge0}(-1)^nc_nw^n.
+\end{equation}
+For $\epsilon=0,1$, put
+\begin{equation}
+ B_3^{(\epsilon)}=(c_{i+j+\epsilon})_{0\le i,j<3},\qquad
+ E=\operatorname{diag}(1,100,10000),\qquad
+ H^{(\epsilon)}=100^\epsilon E B_3^{(\epsilon)}E.
+\end{equation}
+The positive diagonal congruence improves conditioning and preserves inertia.
+The exact interval computation proves the following strict lower bounds for
+the ordered $LDL^T$ pivots of $H^{(\epsilon)}$:
+\begin{equation}\label{eq:adjoint-certified-pivots}
+ \begin{array}{c|ccc}
+ \epsilon&\delta_0&\delta_1&\delta_2\\\hline
+ 0&>1/10&>13/100&>3/100\\
+ 1&>9/100&>7/100&>1/125
+ \end{array}
+\end{equation}
+Thus both arithmetic matrices and their leading principal subblocks are
+positive definite. These are finite certificates, with no assertion about
+all matrix sizes.
+
+\subsection{Theta derivatives and the omitted lattice terms}
+For $x=n\pi e^u$, write
+\begin{equation}
+ \Phi(u)=\frac12e^{u/2}\sum_{n\ge1}r_2(n)Q_0(x)e^{-x},
+ \qquad Q_0(x)=x^2-2x.
+\end{equation}
+Define rational-coefficient polynomials
+\begin{equation}\label{eq:adjoint-derivative-recurrence}
+ Q_{j+1}(x)=xQ_j'(x)+(1/2-x)Q_j(x).
+\end{equation}
+Then $\Phi^{(j)}$ has the same displayed series with $Q_0$ replaced by
+$Q_j$. The extra $1/2$ in \eqref{eq:adjoint-derivative-recurrence} accounts
+for the prefactor $e^{u/2}$.
+
+The program keeps $n\le20$ and uses derivatives through order six. Let
+$C_j$ be the sum of absolute coefficients of $Q_j$. For $x\ge1$,
+$|Q_j(x)|\le C_jx^{j+2}$. For $n\ge21$ and $u\ge0$, use
+$r_2(n)\le4n$, $\pi e^u>3$, and the decrease of $x^{j+2}e^{-x}$ once
+$x\ge j+2$ to obtain
+\begin{equation}
+ r_2(n)|Q_j(n\pi e^u)|e^{-n\pi e^u}
+ <4C_j3^{j+2}n^{j+3}20^{-n}.
+\end{equation}
+Here $e^3>20$. The ratio of consecutive majorants is at most
+$(22/21)^9/20<1/10$, since $0\le j\le6$. Consequently the omitted series,
+before multiplication by $e^{u/2}/2$, has absolute value bounded by
+\begin{equation}\label{eq:adjoint-theta-tail}
+ T_j=\frac{40}{9}C_j3^{j+2}\frac{21^{j+3}}{20^{21}}.
+\end{equation}
+The interval $[-T_j,T_j]$ is included in every derivative evaluation.
+
+\subsection{Integration with a certified remainder}
+For $0\le n\le6$, set
+\begin{equation}
+ f_n(u)=\frac{\Phi(u)u^{2n}}{(2n)!},\qquad
+ f_n^{(j)}(u)=\sum_{k=0}^{\min(j,2n)}\binom jk
+ \Phi^{(j-k)}(u)\frac{u^{2n-k}}{(2n-k)!}.
+\end{equation}
+Partition $[0,4]$ into cells of width $h=1/200$. On the cell centered at
+$m$, Taylor's theorem through degree five gives
+\begin{align}
+ \int_{m-h/2}^{m+h/2}f_n(u)\,du
+ &=h f_n(m)+\frac{h^3}{24}f_n''(m)
+   +\frac{h^5}{1920}f_n^{(4)}(m)+\mathcal E,\notag\\
+ |\mathcal E|&\le\frac{h^7}{322560}
+ \sup_{|u-m|\le h/2}|f_n^{(6)}(u)|.
+ \label{eq:adjoint-midpoint-remainder}
+\end{align}
+The constant is $1/(2^6\,7!)$: integrate the pointwise sixth-order Taylor
+remainder over the symmetric cell. The sixth derivative is enclosed on the
+whole cell, not sampled at its midpoint. Interval bounds for the midpoint
+values, \eqref{eq:adjoint-theta-tail}, and
+\eqref{eq:adjoint-midpoint-remainder} therefore enclose the entire integral
+on $[0,4]$.
+
+\subsection{The infinite integration tail}
+For $t=e^u\ge1$, put $r=e^{-\pi t}<1/20$. The bound $r_2(n)\le4n$ gives
+\begin{equation}
+ \Phi(u)\le2\pi^2e^{5u/2}\sum_{n\ge1}n^3r^n.
+\end{equation}
+Since
+\begin{equation}
+ \sum_{n\ge1}n^3r^n=\frac{r(1+4r+r^2)}{(1-r)^4}<2r,
+ \qquad \pi^2<10,\quad\pi>3,
+\end{equation}
+we have $\Phi(u)<40e^{5u/2}e^{-3e^u}$. Also
+$u^{2n}/(2n)!\le e^u$ for every $n\ge0$, and $e^4>50$. Substitution
+$t=e^u$, followed by $t^{5/2}\le t^3$, yields the same tail bound for every
+coefficient:
+\begin{align}
+ \int_4^\infty f_n(u)\,du
+ &<40\int_{50}^\infty t^3e^{-3t}\,dt\notag\\
+ &<\frac{40}{20^{50}}
+ \left(\frac{50^3}{3}+\frac{50^2}{3}
+       +\frac{100}{9}+\frac2{27}\right).
+ \label{eq:adjoint-integration-tail}
+\end{align}
+The last step uses $e^{-150}<20^{-50}$. This positive rational quantity is
+added to each coefficient enclosure.
+
+\subsection{Exact arithmetic, coefficient division, and pivots}
+All interval endpoints are integers divided by $10^{50}$, with outward
+rounding after every operation. Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating Taylor sums ending
+at indices $41$ and $42$ give the interval for $\pi$. For $e^{-x}$, divide
+the argument by $512$, use the alternating Taylor polynomials of degrees
+$29$ and $30$ on $[0,1/2]$, and square nine times with outward rounding.
+For $x\ge120$, the simpler enclosure
+$0\le e^{-x}<20^{-40}<10^{-50}$ is used.
+
+The elementary constants used above are checked as exact rational
+inequalities in the program:
+\begin{equation}
+ \sum_{k=0}^{8}\frac{3^k}{k!}>20,\qquad
+ \sum_{k=0}^{4}\frac1{k!}>\frac83,\qquad
+ (8/3)^4>50,\qquad
+ \frac{1+4/20+1/400}{(1-1/20)^4}<2.
+\end{equation}
+The computed endpoints for $\pi$ also verify $\pi>3$ and $\pi^2<10$.
+
+The resulting positive intervals for $a_0,\ldots,a_6$ are propagated to
+$r_n=(-1)^nc_n$ by the exact recursion
+\begin{equation}
+ r_n=\frac{(n+1)a_{n+1}-\sum_{k=1}^n a_kr_{n-k}}{a_0},
+ \qquad 0\le n\le5.
+\end{equation}
+Interval $LDL^T$ elimination then proves every lower bound in
+\eqref{eq:adjoint-certified-pivots} before that pivot is used as a divisor.
+For an interval $[l/M,h/M]$ with $M=10^{50}$ and $l\ge0$, square roots are
+enclosed by
+\begin{equation}
+ \frac{\lfloor\sqrt{lM}\rfloor}{M}
+ \le \sqrt{x}\le
+ \frac{\lceil\sqrt{hM}\rceil}{M},
+ \qquad x\in[l/M,h/M],
+\end{equation}
+using integer square roots only. These bounds produce certified enclosures
+for the adjoint factors and their unit-upper, determinant-one pivot
+normalizations. The six readable factor intervals in the main construction
+are additionally checked by exact rational assertions in the script.
+
+The argument certifies the specific arithmetic matrices, not arbitrary
+positive-looking numerical approximations. Extension of the positive
+adjoint-factor construction to every dimension remains a separate theorem.

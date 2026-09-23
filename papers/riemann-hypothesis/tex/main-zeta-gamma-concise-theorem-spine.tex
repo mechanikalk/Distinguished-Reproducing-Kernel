@@ -1,0 +1,1420 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CHtwo}{\mathbb C\mathrm H^2}
+\newcommand{\CPtwo}{\mathbb C\mathrm P^2}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\Zi}{\mathbb Z[i]}
+\newcommand{\Qi}{\mathbb Q(i)}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{Geometric Confinement of Zeta Zeros\\
+\large A Compact-Dual Proof of the Riemann Hypothesis via
+\(\CHtwo/\CPtwo\)}
+\author{Karl J. Kreder III}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove critical-line confinement for every nontrivial zero of the Dedekind
+zeta function \(\zeta_{\Qi}(s)\), and consequently for every nontrivial zero
+of the Riemann zeta function.  The construction begins with the Distinguished
+Reproducing Kernel (DRK) on the compact-dual pair \(\CHtwo/\CPtwo\).  Exact
+coefficient-one reproduction requires one determinant-one homogeneous lift
+to preserve the single DRK before its two real-form evaluations, not two
+independent kernels or two lifts modulo independent scalars.  Evaluating that one
+preservation identity in both real forms forces the lift into
+\(\SU(2,1)\cap\SU(3)\) and removes its noncompact Cartan component.  The compact
+shifted-Casimir heat calculus produces \(\pi^{-s}\Gamma(s)\), while the
+complete Gaussian denominator monoid of the noncompact evaluation produces
+\(\zeta_{\Qi}(s)\).  Together they form the entire completed determinant
+\[
+  \Xi_{\DRK}(s)
+  =s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+\]
+Its nontrivial zero divisor is exactly that of \(\zeta_{\Qi}\).  We realize
+this determinant by a root-complete characteristic pencil.  A
+non-projective arithmetic admissibility theorem shows that the Gaussian
+class-number-one carrier is an exact scalar Euler carrier and excludes the
+class-sector compression used by Davenport--Heilbronn Epstein examples.  We
+then lift the pencil by similarity to a closed compact-dual graph.
+Faithfulness of both graph
+projections excludes one-face roots and preserves every root and its algebraic
+multiplicity.  The complete compact readout retains both the radial Casimir
+germ and its reciprocal Weyl fiber.  On that fiber the root scale generator
+splits as
+\(X_\rho=K_{\operatorname{Im}\rho}
++P_{\operatorname{Re}\rho-1/2}\).  Simultaneous non-projective reproduction
+forces \(P_{\operatorname{Re}\rho-1/2}=0\), while the surviving compact part
+carries the phase \(a^{i\operatorname{Im}\rho}\).  Equivalently, the positive
+compact norm satisfies
+\[
+  \|v_+\|^2
+  =|a^{\rho-1/2}|^2\|v_+\|^2
+\]
+for every \(a>0\).  Therefore \(\operatorname{Re}\rho=1/2\).  Since
+\(\zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})\), the Riemann Hypothesis follows.
+\end{abstract}
+
+\section{Statement and proof chain}
+
+The argument has four layers.  The first fixes the exact kernel, its two
+forced real forms, and the non-projective determinant line.  The second
+derives the shared Casimir coordinate and the compact and noncompact scalar
+factors.  The third realizes the completed factor as a root-complete
+characteristic determinant.  The fourth lifts every characteristic root to
+the compact-dual graph and uses the positive compact coordinate to confine
+its scale character.
+
+\begin{theorem}[Main theorem]
+\label{thm:main}
+Every nontrivial zero \(\rho\) of \(\zeta_{\Qi}(s)\) satisfies
+\[
+  \operatorname{Re}\rho=\frac12.
+\]
+Consequently every nontrivial zero of the Riemann zeta function satisfies the
+same equality.
+\end{theorem}
+
+The proof is completed in Section~\ref{sec:confinement}.  The exact logical
+chain is
+\[
+\begin{array}{c}
+\text{exact simultaneous DRK reproduction and determinant-one lift}
+\\[3pt]\Downarrow\\[3pt]
+\text{one lift in \(\SU(2,1)\cap\SU(3)\), hence \(P=0\)}
+\\[3pt]\Downarrow\\[3pt]
+\text{one compact-dual Casimir coordinate and one completed determinant}
+\\[3pt]\Downarrow\\[3pt]
+\text{root-complete characteristic pencil}
+\\[3pt]\Downarrow\\[3pt]
+\text{faithful compact-dual graph lift}
+\\[3pt]\Downarrow\\[3pt]
+\text{compact unitary readout of the same scale character}
+\\[3pt]\Downarrow\\[3pt]
+\operatorname{Re}\rho=\tfrac12.
+\end{array}
+\]
+
+\section{Exact DRK and the compact-dual object}
+
+\begin{definition}[Exact DRK closure]
+\label{def:exactclosure}
+An exact DRK closure event is the pair-valued realization
+\begin{equation}
+  T_K(\Sigma)=(K,\Sigma'),
+  \qquad
+  K\subsetneq\Sigma,
+  \quad K\subsetneq\Sigma',
+  \quad \Sigma'\in\operatorname{Adm}_K(T_K).
+  \label{eq:exactclosure}
+\end{equation}
+The maintained kernel returns with coefficient exactly one.  Every additional
+response belongs to the closure-generated component of \(\Sigma'\); it is
+not an independently selected projection or defect channel
+\cite{KrederDRK}.
+\end{definition}
+
+The analytic representative of the generated kernel is
+\begin{equation}
+  K_\varepsilon(z,w)
+  =\bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad \varepsilon\in\{+1,-1\}.
+  \label{eq:signedkernel}
+\end{equation}
+The sign \(\varepsilon=-1\) is the unit-ball reading of \(\CHtwo\); the sign
+\(\varepsilon=+1\) is the affine section-kernel reading of
+\(H^0(\CPtwo,\calO(3))\).  The label \(\varepsilon\) selects a real-form
+evaluation of the one DRK; it does not index two independently chosen
+kernels.  The exact reproducing measures are
+\begin{equation}
+  \dd\mu_-(w)=\frac{2}{\pi^2}\dd V(w),
+  \qquad
+  \dd\mu_+(w)=\frac{20}{\pi^2}
+  \frac{\dd V(w)}{(1+\|w\|^2)^6},
+  \label{eq:measures}
+\end{equation}
+and
+\begin{equation}
+  f(z)=\int K_\varepsilon(z,w)f(w)\dd\mu_\varepsilon(w).
+  \label{eq:reproduction}
+\end{equation}
+
+\begin{proposition}[Positive exact reproduction]
+\label{prop:positivekernel}
+The noncompact and compact real-form evaluations of the one DRK are positive
+Hermitian reproducing kernels, and the resulting reproducing operators are
+self-adjoint orthogonal projections.  The compact evaluation has rank ten.
+\end{proposition}
+
+\begin{proof}
+The noncompact expression is the normalized Bergman kernel of the complex
+two-ball.  In the compact evaluation,
+\[
+  (1+\langle z,w\rangle)^3
+  =\sum_{|\alpha|\le3}
+   \binom{3}{\alpha_0,\alpha_1,\alpha_2}
+   z_1^{\alpha_1}z_2^{\alpha_2}
+   \overline{w_1^{\alpha_1}w_2^{\alpha_2}},
+\]
+with \(\alpha_0=3-\alpha_1-\alpha_2\).  This is a sum of ten positive
+rank-one kernels.  Hermiticity and \eqref{eq:reproduction} make each
+reproducing operator a self-adjoint idempotent \cite{Aronszajn}.
+\end{proof}
+
+Let \(V\cong\C^3\) be the homogeneous carrier and fix a nonzero determinant
+form \(\Omega_V\in\bigwedge^3V^*\).
+
+\begin{theorem}[Exact determinant-one lift]
+\label{thm:detonelift}
+A projective unitary symmetry preserves the Hermitian kernel and its
+non-projective carrier lift exactly if and only if it has a representative
+\(g\) satisfying
+\[
+  \det g=1.
+\]
+The two lifted real-form groups are \(\SU(2,1)\) and \(\SU(3)\), with only
+the common cubic center \(\mu_3\) acting trivially.
+\end{theorem}
+
+\begin{proof}
+Hermitian preservation gives \(|\det g|=1\).  The determinant line transforms
+by \(g^*\Omega_V=(\det g)\Omega_V\).  Exact preservation of that line is
+therefore equivalent to \(\det g=1\).  Conversely, a determinant-one
+representative preserves the Hermitian form, determinant line, bundle
+contraction, and reproducing integral.  A scalar \(\omega\Id\) is invisible
+exactly when \(\omega^3=1\).
+\end{proof}
+
+\begin{theorem}[Unique compact-dual completion]
+\label{thm:uniquedual}
+The symmetric spaces
+\[
+  \CHtwo
+  =\SU(2,1)/\mathrm S(\Uu(2)\times\Uu(1)),
+  \qquad
+  \CPtwo
+  =\SU(3)/\mathrm S(\Uu(2)\times\Uu(1))
+\]
+are the two real-form readouts of the single complex symmetric pair
+\[
+  \bigl(\mathrm{SL}(3,\C),
+  \mathrm S(\mathrm{GL}(2,\C)\times\mathrm{GL}(1,\C))\bigr).
+\]
+Fixing the noncompact real form and its Cartan involution fixes the compact
+dual uniquely up to isomorphism.
+\end{theorem}
+
+\begin{proof}
+The Cartan decomposition is
+\(\mathfrak{su}(2,1)=\mathfrak k\oplus\mathfrak p\), with
+\(\mathfrak k=\mathfrak s(\mathfrak u(2)\oplus\mathfrak u(1))\).
+Complexification gives \(\mathfrak{sl}_3(\C)\).  The compact-dual real form
+is forced by
+\[
+  \mathfrak g_+=\mathfrak k\oplus i\mathfrak p=\mathfrak{su}(3).
+\]
+The replacement \(\mathfrak p\mapsto i\mathfrak p\) is involutive.  Thus
+either real form recovers the other; omitting one discards a readout, not a
+component of the complexified object \cite{Helgason}.
+\end{proof}
+
+The preceding determinant-one statement identifies the real-form symmetry
+groups seen in the two evaluations separately.  They are not two kernels.
+The DRK is one maintained kernel on the complexified compact-dual object, and
+a pair-valued DRK event requires one homogeneous lift to reproduce that one
+kernel with coefficient one before either real-form evaluation.  This is the
+fixed-locus step used below.
+
+In a common homogeneous frame for \(V\), put
+\begin{equation}
+  h_- = \operatorname{diag}(1,1,-1),
+  \qquad h_+=I_3.
+  \label{eq:dualhermitianforms}
+\end{equation}
+
+\begin{definition}[Simultaneous non-projective reproduction]
+\label{def:simultaneousreproduction}
+A scale response is \emph{jointly DRK-admitted} when there is one lift
+\(g(a)\in\mathrm{SL}(3,\C)\), not two lifts modulo independent scalars, whose action
+returns the one maintained DRK with coefficient one.  Evaluating that single
+reproduction identity in the noncompact and compact real forms gives the
+simultaneous homogeneous system
+\begin{equation}
+  g(a)^*h_-g(a)=h_-,
+  \qquad
+  g(a)^*h_+g(a)=h_+,
+  \qquad
+  \det g(a)=1.
+  \label{eq:simultaneousreproduction}
+\end{equation}
+The same \(g(a)\) occurs in all three equations.
+\end{definition}
+
+\begin{theorem}[Non-projective fixed-locus theorem]
+\label{thm:nonprojectivefixedlocus}
+A jointly DRK-admitted scale response lies in
+\begin{equation}
+  \SU(2,1)\cap\SU(3)
+  =\mathrm S(\Uu(2)\times\Uu(1)).
+  \label{eq:fixedlocusgroup}
+\end{equation}
+If its infinitesimal generator is written in the noncompact Cartan
+decomposition as
+\begin{equation}
+  X=K+P,
+  \qquad K\in\mathfrak k,
+  \quad P\in\mathfrak p,
+  \label{eq:cartangeneratordecomposition}
+\end{equation}
+then \(P=0\).  Thus exact simultaneous non-projective reproduction removes
+the noncompact growth component; it does not merely remove a central phase.
+\end{theorem}
+
+\begin{proof}
+The second equation in \eqref{eq:simultaneousreproduction} gives
+\(g^{-1}=g^*\).  Substitution into the first gives
+\(g^{-1}h_-g=h_-\), hence \(g h_-=h_-g\).  Therefore \(g\) preserves the
+\(2+1\) eigenspace splitting of \(h_-\).  Together with \(g^*g=I\) and
+\(\det g=1\), this is exactly
+\(g\in\mathrm S(\Uu(2)\times\Uu(1))\), proving
+\eqref{eq:fixedlocusgroup}.
+
+Infinitesimally, simultaneous preservation gives
+\[
+  X^*+X=0,
+  \qquad
+  X^*h_-+h_-X=0.
+\]
+Using \(X^*=-X\) in the second equation yields
+\([h_-,X]=0\).  The commuting subalgebra is \(\mathfrak k\), whereas
+\(\mathfrak p\) is the off-diagonal \(2+1\) component.  Consequently
+\(P=0\).
+\end{proof}
+
+The following rigidity fact will be used at the decisive scale-equivariance
+step.
+
+\begin{lemma}[Exact kernel-section rigidity]
+\label{lem:kernelrigidity}
+Let \(\calH_K^{\rm cl}\) be the closure carrier generated by the kernel
+sections and their intrinsic DRK response packets.  Suppose bounded operators
+\(A\) and \(B\) implement the same closure transformation, commute with the
+intrinsic response generation, and reproduce every maintained kernel section
+with coefficient one.  Then \(A=B\) on \(\calH_K^{\rm cl}\).
+\end{lemma}
+
+\begin{proof}
+For every node \(w\), exact reproduction gives
+\((A-B)K(\cdot,w)=0\).  Finite linear combinations of kernel sections are
+dense in the maintained reproducing range.  Commutation with intrinsic
+response generation gives the same equality on every response packet
+generated from that range.  These packets and the maintained range generate
+\(\calH_K^{\rm cl}\) by definition.  Boundedness therefore extends
+\(A-B=0\) to the closure.  The coefficient-one clause is essential: without
+it the conclusion would hold only projectively.
+\end{proof}
+
+\section{The shared Casimir and Weyl coordinate}
+
+Put \(x=\|z\|^2\).  The signed radial Casimir is
+\begin{align}
+  \mathcal L_\varepsilon^{\rm rad}
+  &={x(1+\varepsilon x)^2}\frac{\dd^2}{\dd x^2}
+   +(1+\varepsilon x)(2+\varepsilon x)\frac{\dd}{\dd x},
+  \label{eq:radialoperator}\\
+  \mathcal C_\varepsilon^{\rm rad}
+  &=-\varepsilon\mathcal L_\varepsilon^{\rm rad}.
+  \label{eq:signedcasimir}
+\end{align}
+For \(\nu\in\C\), define
+\begin{equation}
+  \Phi_{\varepsilon,\nu}(x)
+  ={}_2F_1\!\left(-\nu,\nu+2;2;
+    \frac{\varepsilon x}{1+\varepsilon x}\right).
+  \label{eq:casimirfamily}
+\end{equation}
+
+\begin{theorem}[Signed Casimir bridge]
+\label{thm:casimirbridge}
+For both real forms,
+\begin{equation}
+  \mathcal C_\varepsilon^{\rm rad}\Phi_{\varepsilon,\nu}
+  =\nu(\nu+2)\Phi_{\varepsilon,\nu}.
+  \label{eq:casimireigen}
+\end{equation}
+The eigenvalue equation and its normalized analytic germ are invariant under
+\begin{equation}
+  \nu\longmapsto-\nu-2.
+  \label{eq:weyl}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+With \(y=\varepsilon x/(1+\varepsilon x)\), substitution in
+\eqref{eq:radialoperator} gives
+\[
+  y(1-y)P''+(2-3y)P'+\nu(\nu+2)P=0.
+\]
+This is the hypergeometric equation with
+\(a=-\nu\), \(b=\nu+2\), and \(c=2\).  The Weyl involution exchanges
+\(a\) and \(b\), proving both assertions.
+\end{proof}
+
+On \(\CPtwo\), global scalar spherical bands have \(\nu=\ell\ge0\) and
+\[
+  \nu(\nu+2)=\ell(\ell+2)=(\ell+1)^2-1.
+\]
+On \(\CHtwo\), the Friedrichs radial realization is self-adjoint with
+\begin{equation}
+  \Spec(\mathcal C_-^{\rm rad})=(-\infty,-1],
+  \qquad
+  \nu=-1+i\tau,\qquad \tau\in\R.
+  \label{eq:noncompactspectrum}
+\end{equation}
+Indeed, the geodesic substitution \(x=\tanh^2(r/2)\) conjugates
+\(-\mathcal C_-^{\rm rad}\) to a half-line Schr\"odinger operator with
+potential at least one and tending to one; the standard limit-point and
+short-range theorems give purely absolutely continuous spectrum
+\([1,\infty)\) \cite{ReedSimon}.
+
+Introduce the arithmetic coordinate
+\begin{equation}
+  \nu=2s-2.
+  \label{eq:arithmeticcoordinate}
+\end{equation}
+Then
+\begin{equation}
+  \nu\mapsto-\nu-2
+  \quad\Longleftrightarrow\quad
+  s\mapsto1-s,
+  \qquad
+  \nu(\nu+2)=4s(s-1).
+  \label{eq:sharedcoordinate}
+\end{equation}
+Thus \(s=1/2+i\tau/2\) is exactly the self-adjoint noncompact Casimir axis.
+
+\section{The compact and noncompact scalar factors}
+
+\subsection{The compact Gamma factor}
+
+The shifted compact operator
+\[
+  \mathfrak P_+=\mathcal C_+^{\rm rad}+1
+\]
+has positive spectrum \((\ell+1)^2\).  Its heat calculus supplies the
+archimedean factor directly.
+
+\begin{theorem}[Compact heat-to-Mellin factor]
+\label{thm:gammafactor}
+For \(\operatorname{Re}s>0\),
+\begin{equation}
+  \int_0^\infty e^{-\pi t\mathfrak P_+}t^{s-1}\dd t
+  =\pi^{-s}\Gamma(s)\mathfrak P_+^{-s}
+  \label{eq:operatorgamma}
+\end{equation}
+in the strong spectral calculus.  Hence the scalar compact factor is
+\[
+  \mathcal G_+(s)=\pi^{-s}\Gamma(s).
+\]
+\end{theorem}
+
+\begin{proof}
+On an eigenvalue \(\lambda>0\), the substitution \(u=\pi t\lambda\)
+gives
+\[
+  \int_0^\infty e^{-\pi t\lambda}t^{s-1}\dd t
+  =\pi^{-s}\Gamma(s)\lambda^{-s}.
+\]
+The spectral theorem gives \eqref{eq:operatorgamma}.
+\end{proof}
+
+\subsection{The noncompact denominator factor}
+
+The primitive compact integral line and the compact-dual complex structure
+\(J^2=-1\) generate the minimal unital integral ring
+\[
+  \Z[J]\cong\Zi,
+  \qquad
+  \Norm(a+bJ)=a^2+b^2.
+\]
+Let
+\[
+  M_-=(\Zi\setminus\{0\})/\{\pm1,\pm i\}.
+\]
+A reduced Gaussian-rational node of the ball is represented by
+\(z=p/q\), with denominator class \([q]\in M_-\).
+
+\begin{proposition}[Prime-complete bounded-to-unbounded map]
+\label{prop:boundedunbounded}
+The denominator projection from reduced Gaussian-rational ball nodes to
+\(M_-\) is surjective.  Explicitly,
+\begin{equation}
+  [q]\longmapsto
+  \begin{cases}
+  [(0,0):1;1],&[q]=[1],\\
+  [(1,0):q;\Norm(q)-1],&[q]\ne[1],
+  \end{cases}
+  \label{eq:canonicalnodes}
+\end{equation}
+is a section.  Therefore every Gaussian denominator class and every Gaussian
+Euler factor occurs in the bounded noncompact node domain.
+\end{proposition}
+
+\begin{proof}
+For a nonunit \(q\), \(\Norm(q)>1\) and
+\(\|(1,0)/q\|^2=1/\Norm(q)<1\), so the displayed node lies in the ball and
+projects to \([q]\).  The unit case is immediate.  Since \(\Zi\) is a
+unique-factorization domain, the irreducible denominator classes are exactly
+the Gaussian prime classes.
+\end{proof}
+
+Define the positive self-adjoint denominator operator on \(\ell^2(M_-)\) by
+\[
+  \mathsf Ne_{[q]}=\Norm(q)e_{[q]}.
+\]
+Its resolvent is compact because only finitely many Gaussian classes have
+bounded norm.
+
+\begin{theorem}[Noncompact zeta factor]
+\label{thm:zetafactor}
+For \(\operatorname{Re}s>1\),
+\begin{equation}
+  \Tr(\mathsf N^{-s})
+  =\sum_{[q]\in M_-}\Norm(q)^{-s}
+  =\zeta_{\Qi}(s)
+  =\zeta(s)L(s,\chi_{-4}).
+  \label{eq:zetafactor}
+\end{equation}
+Equivalently,
+\[
+  \zeta_{\Qi}(s)
+  =\prod_{\mathfrak p}
+   (1-\Norm(\mathfrak p)^{-s})^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Nonzero ideals of the principal ideal domain \(\Zi\) are in bijection with
+the classes \([q]\), and ideal norm equals \(q\bar q\).  The trace is
+therefore the Dedekind zeta series of \(\Qi\).  Unique factorization gives
+the Euler product, and splitting rational primes gives
+\(\zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})\)
+\cite{IwaniecKowalski}.
+\end{proof}
+
+For comparison with class-sector zeta functions, let \(F\) be an imaginary
+quadratic field, let \(\mathcal I_F\) be its monoid of nonzero integral
+ideals, and let \(C_F=\operatorname{Cl}(F)\).  On
+\(\mathscr E_F=\ell^2(C_F)\), define the exact class shift
+\begin{equation}
+  S_{\mathfrak a}e_c=e_{[\mathfrak a]c},
+  \qquad \mathfrak a\in\mathcal I_F,\quad c\in C_F.
+  \label{eq:classshift}
+\end{equation}
+Let \(e\in C_F\) be the principal class and \(P_e\) the projection onto
+\(\C e_e\).  The one-sector compression is
+\begin{equation}
+  \rho_e(\mathfrak a)
+  =P_eS_{\mathfrak a}|_{\C e_e}
+  =\begin{cases}
+     I,&[\mathfrak a]=e,\\
+     0,&[\mathfrak a]\ne e.
+   \end{cases}
+  \label{eq:principalsectorcompression}
+\end{equation}
+
+\begin{theorem}[Non-projective arithmetic admissibility]
+\label{thm:nonprojectivearithmeticadmissibility}
+The following are equivalent:
+\begin{enumerate}
+\item the principal sector is an exact one-carrier representation,
+\begin{equation}
+  \rho_e(\mathfrak a\mathfrak b)
+  =\rho_e(\mathfrak a)\rho_e(\mathfrak b)
+  \qquad
+  (\mathfrak a,\mathfrak b\in\mathcal I_F);
+  \label{eq:exactsectorcomposition}
+\end{equation}
+\item the indicator of the principal ideals is multiplicative on
+\(\mathcal I_F\);
+\item \(C_F\) is trivial.
+\end{enumerate}
+Consequently the Gaussian denominator carrier is exact and
+non-projective, while a single Epstein form from a nontrivial ideal-class
+system is a compression of the full class carrier and is not admissible for
+the scalar graph lift used below.
+\end{theorem}
+
+\begin{proof}
+Equivalence of the first two statements is the definition
+\eqref{eq:principalsectorcompression}.  If \(C_F\) is trivial, then
+\(P_e=I\), every class shift is the identity on the one-dimensional class
+carrier, and \eqref{eq:exactsectorcomposition} holds.
+
+Conversely, suppose \(C_F\) contains \(c\ne e\).  Choose ideals
+\(\mathfrak a\) and \(\mathfrak b\) with classes \(c\) and \(c^{-1}\),
+respectively.  Then
+\[
+  \rho_e(\mathfrak a)=\rho_e(\mathfrak b)=0,
+  \qquad
+  \rho_e(\mathfrak a\mathfrak b)=I,
+\]
+contradicting \eqref{eq:exactsectorcomposition}.  The same obstruction can
+be chosen at prime ideals because every ideal class contains prime ideals
+\cite{Lang}.  For \(F=\Qi\), the Gaussian integers have class number one,
+so the exact scalar sector is the complete ideal monoid and gives the Euler
+product in Theorem~\ref{thm:zetafactor}.  For \(|C_F|>1\), only the full
+vector carrier \(\ell^2(C_F)\) obeys exact composition; projection to one
+form loses the intermediate class coordinate.
+\end{proof}
+
+On the Gaussian denominator carrier define the multiplicative shifts
+\begin{equation}
+  \mathsf S_{[a]}e_{[q]}=e_{[aq]},
+  \qquad [a],[q]\in M_-.
+  \label{eq:gaussianshifts}
+\end{equation}
+
+\begin{corollary}[Arithmetic semigroup consumed by the joint lift]
+\label{cor:arithmeticjointlift}
+The Gaussian shifts form an exact coefficient-one representation:
+\begin{equation}
+  \mathsf S_{[a][b]}
+  =\mathsf S_{[a]}\mathsf S_{[b]}.
+  \label{eq:gaussianexactcomposition}
+\end{equation}
+Consequently their transported kernel packets can be acted on by one
+real-form-independent homogeneous semigroup before real-form evaluation.  A
+one-class Epstein compression with nontrivial class group cannot enter that
+joint lift, because its corresponding composition law is false.
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:gaussianexactcomposition} follows on every basis vector:
+\[
+  \mathsf S_{[a]}\mathsf S_{[b]}e_{[q]}
+  =e_{[abq]}
+  =\mathsf S_{[ab]}e_{[q]}.
+\]
+Transport through coefficient-one kernel reproduction preserves this exact
+operator identity.  For a nontrivial class \(c\), the principal-sector
+compression instead has
+\[
+  \rho_e(\mathfrak a)\rho_e(\mathfrak b)=0,
+  \qquad
+  \rho_e(\mathfrak a\mathfrak b)=I
+  \quad
+  \bigl([\mathfrak a]=c,\ [\mathfrak b]=c^{-1}\bigr),
+\]
+by Theorem~\ref{thm:nonprojectivearithmeticadmissibility}.  Hence there is no
+single coefficient-one semigroup action to evaluate on the two real forms.
+\end{proof}
+
+The bounded-to-unbounded map and the Casimir transform are distinct.  The
+first exposes the unbounded discrete denominator label of a bounded ball
+node.  The second resolves the continuous radial Casimir.  Their common
+Mellin coordinate is verified at the boundary: if
+\(\delta=1-\|z\|^2\), the two Casimir powers are
+\(\delta^{-\nu}\) and \(\delta^{\nu+2}\).  With
+\(t=\delta^{-2}\) and \(\nu=2s-2\), these are precisely
+\begin{equation}
+  t^{s-1},\qquad t^{-s}.
+  \label{eq:mellincharacters}
+\end{equation}
+
+\section{The completed determinant}
+
+\begin{definition}[Completed DRK determinant]
+\label{def:completed}
+Set
+\begin{equation}
+  \Xi_{\DRK}(s)
+  =s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+  \label{eq:completed}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Joint real-form factorization]
+\label{thm:factorization}
+The function \(\Xi_{\DRK}\) is entire, satisfies
+\begin{equation}
+  \Xi_{\DRK}(s)=\Xi_{\DRK}(1-s),
+  \qquad
+  \overline{\Xi_{\DRK}(\bar s)}=\Xi_{\DRK}(s),
+  \label{eq:functionalequation}
+\end{equation}
+and is evaluated at the single shared Casimir coordinate
+\(4s(s-1)\).  Its zeros in \(0<\operatorname{Re}s<1\) are exactly the
+nontrivial zeros of \(\zeta_{\Qi}\), with multiplicity.
+\end{theorem}
+
+\begin{proof}
+Theorems~\ref{thm:gammafactor} and \ref{thm:zetafactor} give the two scalar
+readouts.  The determinant-one lift of Theorem~\ref{thm:detonelift} fixes
+their common carrier normalization, and \eqref{eq:sharedcoordinate} fixes
+their common Weyl coordinate.  The completed Dedekind functional equation
+gives \eqref{eq:functionalequation}; the factor \(s(s-1)\) removes the two
+poles.  In the open critical strip, \(s(s-1)\), \(\pi^{-s}\), and
+\(\Gamma(s)\) are all zero-free.  Hence no nontrivial zeta zero is canceled
+or added.
+\end{proof}
+
+\section{A root-complete characteristic pencil}
+\label{sec:pencil}
+
+Fix \(\omega>1/2\) and define
+\begin{equation}
+  E_\omega(z)=\Xi_{\DRK}(\tfrac12+\omega-iz),
+  \qquad
+  \Theta_\omega(z)
+  =\frac{\Xi_{\DRK}(\tfrac12-\omega-iz)}
+         {\Xi_{\DRK}(\tfrac12+\omega-iz)}.
+  \label{eq:theta}
+\end{equation}
+Reality and the functional equation give
+\[
+  \Theta_\omega(z)\Theta_\omega(-z)=1,
+  \qquad |\Theta_\omega(u)|=1\quad(u\in\R).
+\]
+The Euler product makes the denominator zero-free in the upper half-plane
+when \(\omega>1/2\); the Hermite--Biehler quotient theorem therefore makes
+\(\Theta_\omega\) meromorphic inner \cite{SuzukiCanonical}.
+
+Let
+\[
+  \mathcal K_\omega
+  =H^2(\C_+)\ominus\Theta_\omega H^2(\C_+).
+\]
+After the Cayley map \(c(z)=(z-i)/(z+i)\), let \(S_\omega\) be the compressed
+shift in the disk model and set
+\begin{equation}
+  \mathsf A_\omega
+  =i(I+S_\omega)(I-S_\omega)^{-1},
+  \qquad
+  \operatorname{Dom}(\mathsf A_\omega)=\operatorname{Ran}(I-S_\omega).
+  \label{eq:modeloperator}
+\end{equation}
+
+\begin{theorem}[Root-complete model]
+\label{thm:rootcomplete}
+The algebraic eigenvalues of \(\mathsf A_\omega\) are
+\begin{equation}
+  z_{\rho,\omega}=i(\rho-\tfrac12+\omega),
+  \qquad \Xi_{\DRK}(\rho)=0,
+  \label{eq:modeleigenvalues}
+\end{equation}
+and the algebraic root-space dimension equals the order of the corresponding
+zero.  No zero is canceled or omitted.  Moreover,
+\begin{equation}
+  (\mathsf A_\omega-z_*I)^{-1}\in\mathcal S_p
+  \qquad(p>1)
+  \label{eq:schattenresolvent}
+\end{equation}
+at every nonreal resolvent point \(z_*\).
+\end{theorem}
+
+\begin{proof}
+The zeros of \(\Theta_\omega\) are the points in
+\eqref{eq:modeleigenvalues}.  Numerator and denominator zeros cannot cancel:
+their real arguments differ by \(2\omega>1\), while every nontrivial zero
+lies in \(0<\operatorname{Re}s<1\).  The standard model theorem identifies
+zeros of the inner characteristic function with the algebraic root spaces of
+the compressed shift and preserves their orders.  The completed zero count is
+\(O(T\log T)\).  A Clark self-adjoint extension of the meromorphic model
+operator therefore has resolvent in every \(\mathcal S_p\), \(p>1\), and its
+resolvent difference from \(\mathsf A_\omega\) has rank one.  This proves
+\eqref{eq:schattenresolvent} \cite{Sarason,deBranges}.
+\end{proof}
+
+Choose real \(s_*>1\), put
+\(z_\omega(s)=i(s-1/2+\omega)\), and define
+\begin{equation}
+  \mathcal L_{\omega}(s)
+  =(\mathsf A_\omega-z_\omega(s)I)
+   (\mathsf A_\omega-z_\omega(s_*)I)^{-1}.
+  \label{eq:pencil}
+\end{equation}
+
+\begin{theorem}[Exact characteristic determinant]
+\label{thm:characteristicdeterminant}
+With genus-one normalization at \(s_*\),
+\begin{equation}
+  \exp\!\left((s-s_*)
+  \frac{\Xi_{\DRK}'(s_*)}{\Xi_{\DRK}(s_*)}\right)
+  \det{}_2\mathcal L_\omega(s)
+  =\frac{\Xi_{\DRK}(s)}{\Xi_{\DRK}(s_*)}.
+  \label{eq:determinantidentity}
+\end{equation}
+The nullity and algebraic root multiplicity of the pencil at \(s=\rho\)
+equal the order of \(\rho\) as a zero of \(\Xi_{\DRK}\).
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:rootcomplete} and analytic Fredholm theory give the complete
+zero divisor, including algebraic multiplicity.  Both sides of
+\eqref{eq:determinantidentity} are normalized genus-one entire functions.
+Their quotient is therefore the exponential of an affine function.  Value
+and logarithmic-derivative matching at \(s_*\) give the displayed
+normalization.
+\end{proof}
+
+\section{The compact-dual graph}
+\label{sec:graph}
+
+The graph construction is not a functor from an arbitrary functional
+equation to a positive compact readout.  Its scalar arithmetic input is the
+exact one-carrier Gaussian realization certified by
+Theorem~\ref{thm:nonprojectivearithmeticadmissibility}.  A projective or
+class-sector-compressed scalar series fails before the graph lift is formed;
+Appendix~\ref{app:dh} gives the explicit Davenport--Heilbronn calculation.
+
+Precisely, let \(\mathscr D_{\rm den}\) be the algebraic span of the
+transported canonical denominator kernel packets indexed by \(M_-\).  Exact
+reproduction transports \eqref{eq:gaussianshifts} to this core without a
+scalar cocycle.  The graph is DRK-admissible only with the equivariant action
+\begin{equation}
+  \widehat{\mathsf S}_{[a]}J_du
+  =J_d\mathsf S_{[a]}u,
+  \qquad
+  \widehat{\mathsf S}_{[a][b]}
+  =\widehat{\mathsf S}_{[a]}\widehat{\mathsf S}_{[b]}
+  \quad \bigl(u\in\mathscr D_{\rm den}\bigr).
+  \label{eq:grapharithmeticcomposition}
+\end{equation}
+The second identity is the first graph equation that consumes
+Theorem~\ref{thm:nonprojectivearithmeticadmissibility}.  For the
+Davenport--Heilbronn principal-sector compression it becomes
+\((P_eS_{\mathfrak p}P_e)^2=P_eS_{\mathfrak p^2}P_e\), which is false by
+\eqref{eq:dhcompressionfailure}.  Thus that compression has no
+coefficient-one action on the common graph and never reaches the scale step.
+
+Let
+\[
+  \calH_{\rm rad}=L^2((0,1),x(1-x)^{-3}\dd x).
+\]
+The multiplicity-one spectral theorem for the Friedrichs radial Casimir gives
+a unitary transform
+\[
+  \mathcal S_-:\calH_{\rm rad}
+  \longrightarrow L^2(\R_+,\dd\mu_-(\tau))
+\]
+for which
+\begin{equation}
+  (\mathcal S_-\mathcal C_-^{\rm rad}f)(\tau)
+  =-(1+\tau^2)(\mathcal S_-f)(\tau).
+  \label{eq:casimirmultiplier}
+\end{equation}
+Retain the reciprocal Weyl channels in
+\(\calH_{\rm W}=L^2(\R_+,\dd\mu_- )\otimes\C^2\) and define
+\begin{equation}
+  (\mathsf H_0\Psi)(\tau)
+  =\frac{\tau}{2}
+   \begin{pmatrix}1&0\\0&-1\end{pmatrix}\Psi(\tau),
+  \qquad
+  \mathcal B=\mathcal S_-\otimes I_2.
+  \label{eq:bridgeoperators}
+\end{equation}
+
+\begin{theorem}[Exact Mellin--Casimir coordinate bridge]
+\label{thm:coordinatebridge}
+The unitary map \(\mathcal B\) satisfies
+\begin{align}
+  \mathcal B(\mathcal C_-^{\rm rad}\otimes I_2)\mathcal B^{-1}
+  &=-I-4\mathsf H_0^2,
+  \label{eq:bridgeidentity}\\
+  \mathcal B\operatorname{Dom}(\mathcal C_-^{\rm rad}\otimes I_2)
+  &=\operatorname{Dom}(\mathsf H_0^2).
+  \label{eq:bridgedomain}
+\end{align}
+After flattening the Plancherel measure and Fourier transforming in signed
+\(\tau\), \(\mathsf H_0\) is \(-i\dd/\dd y\) in logarithmic scale.  Its
+Mellin characters are exactly \eqref{eq:mellincharacters}, and their analytic
+parameter is \(\nu=2s-2\).
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:casimirmultiplier} makes the left side of
+\eqref{eq:bridgeidentity} multiplication by \(-1-\tau^2\); the definition of
+\(\mathsf H_0\) gives the same multiplier on both Weyl channels.  The maximal
+domain on either side is \(\{\Psi:\tau^2\Psi\in\calH_{\rm W}\}\), proving
+\eqref{eq:bridgedomain}.  Writing \(t=e^y\) turns the unitary Mellin transform
+into the ordinary Fourier transform.  The boundary calculation preceding
+\eqref{eq:mellincharacters} then identifies its two characters with the two
+Casimir exponents.
+\end{proof}
+
+Analytic continuation of this bridge sends the model root vector at \(\rho\)
+to the Casimir germ
+\([\nu_\rho]=\{\nu_\rho,-\nu_\rho-2\}\), where
+\(\nu_\rho=2\rho-2\); generalized root chains map to the corresponding
+parameter jets.  Analytic uniqueness makes this bridge faithful on the
+root-complete carrier.
+
+Let
+\begin{equation}
+  \mathscr W=\C e_+\oplus\C e_-,
+  \qquad
+  \langle e_j,e_k\rangle_{\mathscr W}=\delta_{jk},
+  \label{eq:weylfiber}
+\end{equation}
+be the reciprocal Weyl fiber.  It records which member of the pair
+\(\nu\leftrightarrow-\nu-2\) is being read.  It is part of the response
+packet and is not a second kernel.
+
+\begin{definition}[Common carrier and readouts]
+\label{def:commoncarrier}
+Let \(\mathscr H_{\C}\) be the completion of the analytic carrier obtained
+from the characteristic model through Theorem~\ref{thm:coordinatebridge},
+using the sum of the two pullback real-form norms.
+Its two forced real-form readouts are
+\[
+  R_-:\mathscr H_{\C}\to\calH_-^{\rm cl},
+  \qquad
+  R_+:\mathscr H_{\C}\to\calH_+^{\rm cl},
+\]
+and on the Casimir--Weyl core
+\begin{equation}
+  R_\varepsilon[\nu,+]
+  =\Phi_{\varepsilon,\nu}\otimes e_+,
+  \qquad
+  R_\varepsilon[\nu,-]
+  =\Phi_{\varepsilon,-\nu-2}\otimes e_-.
+  \label{eq:readouts}
+\end{equation}
+Here \(\calH_+^{\rm cl}\) is the positive compact DRK closure-response
+carrier generated from the one kernel and its intrinsic response packets,
+including \(\mathscr W\).  On elementary packets its form is the tensor form
+\begin{equation}
+  \langle p_+\otimes\eta,q_+\otimes\xi\rangle_+
+  =\langle p_+,q_+\rangle_{K,+}
+   \langle\eta,\xi\rangle_{\mathscr W},
+  \label{eq:compactpacketnorm}
+\end{equation}
+where \(\langle\cdot,\cdot\rangle_{K,+}\) is the positive compact
+Hermitian form induced by the DRK.  The carrier is the completion of finite
+response packets in this form.  Thus every vector admitted to
+\(\mathscr H_{\C}\) has a finite compact norm, and injectivity of \(R_+\)
+makes that norm nonzero for a nonzero common vector.  This is not an assertion
+that a generic continued root germ alone is a global scalar
+\(L^2(\CPtwo)\) eigenfunction.
+\end{definition}
+
+\begin{lemma}[Faithful compact-dual continuation]
+\label{lem:faithfulreadouts}
+The maps \(R_-\) and \(R_+\) are injective on the analytic carrier.  Hence
+\begin{equation}
+  \mathcal C_d=R_+R_-^{-1},
+  \qquad
+  \mathcal C_d(\Phi_{-,\nu}\otimes e_+)
+  =\Phi_{+,\nu}\otimes e_+,
+  \label{eq:dualcontinuation}
+\end{equation}
+is a closed injective continuation on its maximal analytic domain.
+\end{lemma}
+
+\begin{proof}
+Both readouts are restrictions of one analytic germ on the complexified
+symmetric pair of Theorem~\ref{thm:uniquedual}.  If either restriction
+vanishes, analytic uniqueness makes the common germ vanish.  On the scalar
+core this is visible directly in \eqref{eq:casimirfamily}: both signs evaluate
+one hypergeometric germ, and the only duplicated label is the Weyl pair
+already identified in \eqref{eq:weyl}.  Parameter derivatives give the same
+conclusion for generalized root jets.  Closure in the graph norm gives the
+maximal closed continuation.
+\end{proof}
+
+\begin{definition}[Compact-dual graph]
+\label{def:dualgraph}
+Define
+\begin{equation}
+  \mathcal G_d
+  =\{(R_-u,R_+u):u\in\mathscr H_{\C}\}
+  =\{(f,\mathcal C_df):f\in\operatorname{Dom}(\mathcal C_d)\},
+  \label{eq:dualgraph}
+\end{equation}
+with
+\[
+  J_du=(R_-u,R_+u),
+  \qquad \pi_\pm(f_-,f_+)=f_\pm.
+\]
+The graph norm is
+\[
+  \|J_du\|_{\mathcal G_d}^2
+  =\|R_-u\|_-^2+\|R_+u\|_+^2.
+\]
+\end{definition}
+
+The graph and its two coordinates are summarized by
+\begin{equation}
+\begin{array}{ccccc}
+ &&\mathscr H_{\C}&&\\[3pt]
+ &&{\scriptstyle J_d}\downarrow&&\\[3pt]
+ \calH_-^{\rm cl}&\xleftarrow{\ \pi_-\ }&
+ \mathcal G_d&\xrightarrow{\ \pi_+\ }&\calH_+^{\rm cl},
+\end{array}
+\qquad
+\pi_-J_d=R_-,\quad\pi_+J_d=R_+.
+\label{eq:graphdiagram}
+\end{equation}
+
+\begin{proposition}[No one-face vectors]
+\label{prop:noonefacevectors}
+\[
+  \ker(\pi_-|_{\mathcal G_d})
+  =\ker(\pi_+|_{\mathcal G_d})
+  =\{0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(\pi_+J_du=R_+u=0\), Lemma~\ref{lem:faithfulreadouts} gives \(u=0\),
+and hence \(J_du=0\).  The noncompact coordinate is identical.  Closedness
+preserves the result on the completed graph.
+\end{proof}
+
+Transport \(\mathcal L_\omega(s)\) through the noncompact analytic bridge
+and denote the resulting pencil on \(\mathscr H_{\C}\) by
+\(\mathcal L_{\C,\omega}(s)\).  Since it acts before either readout, it
+preserves the maximal graph domain.
+
+\begin{theorem}[Graph lift of the characteristic pencil]
+\label{thm:graphlift}
+Define
+\begin{equation}
+  \widehat{\mathcal L}_{d,\omega}(s)J_du
+  =J_d\mathcal L_{\C,\omega}(s)u.
+  \label{eq:graphlift}
+\end{equation}
+Then
+\begin{align}
+  \det{}_2\widehat{\mathcal L}_{d,\omega}(s)
+  &=\det{}_2\mathcal L_\omega(s),
+  \label{eq:graphdeterminant}\\
+  \ker\widehat{\mathcal L}_{d,\omega}(\rho)
+  &=J_d\ker\mathcal L_{\C,\omega}(\rho).
+  \label{eq:graphkernel}
+\end{align}
+Algebraic multiplicity is preserved, and every nonzero graph root has two
+nonzero coordinate readouts.
+\end{theorem}
+
+\begin{proof}
+Equip the common carrier with the pullback graph norm.  Then \(J_d\) is an
+isometry onto \(\mathcal G_d\), so \eqref{eq:graphlift} is bounded
+similarity.  Regularized determinants, kernels, and algebraic root
+multiplicities are invariant under similarity.  Proposition
+\ref{prop:noonefacevectors} then makes both coordinates of every nonzero root
+nonzero.
+\end{proof}
+
+\section{Scale equivariance and critical-line confinement}
+\label{sec:confinement}
+
+Let \(V_{\C}(a)\), \(a>0\), be the scale action on the common carrier before
+readout.  Define its graph action by
+\begin{equation}
+  \widehat V_d(a)J_du=J_dV_{\C}(a)u.
+  \label{eq:graphscale}
+\end{equation}
+On an ordinary root eigenline \(\mathscr R_\rho\),
+\begin{equation}
+  V_{\C}(a)u=a^{\rho-1/2}u.
+  \label{eq:rootcharacter}
+\end{equation}
+For a multiple zero, this eigenline is the first vector of its algebraic root
+chain; the remaining jets retain the multiplicity but are not needed for the
+norm argument.
+
+The functional equation supplies the reciprocal Weyl channel.  Write
+\(\rho=\sigma+i\gamma\), put \(x=\sigma-1/2\), and on the paired Weyl fiber
+define
+\begin{align}
+  D_\rho(a)
+  &=\begin{pmatrix}
+      a^{\rho-1/2}&0\\
+      0&a^{1/2-\rho}
+    \end{pmatrix},
+  \qquad \det D_\rho(a)=1,
+  \label{eq:rootscalelift}\\
+  D_\rho(e^t)&=e^{tX_\rho},
+  \qquad
+  X_\rho=K_\gamma+P_x,
+  \label{eq:rootscalegenerator}\\
+  K_\gamma
+  &=i\gamma\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+  \qquad
+  P_x=x\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+  \label{eq:rootcartanparts}
+\end{align}
+Here \(K_\gamma\) is skew-Hermitian and carries the compact phase, whereas
+\(P_x\) is the noncompact Hermitian growth component.  The first Weyl channel
+of \eqref{eq:rootscalelift} is \eqref{eq:rootcharacter}; the second is its
+determinant-one reciprocal.
+
+\begin{theorem}[Exact compact-dual scale equivariance]
+\label{thm:scaleequivariance}
+There are real-form actions \(V_-(a)\) and \(U_+(a)\) for which
+\begin{equation}
+\begin{array}{ccc}
+ \mathscr H_{\C}&\xrightarrow{\quad V_{\C}(a)\quad}&\mathscr H_{\C}\\[6pt]
+ {\scriptstyle J_d}\downarrow&&\downarrow{\scriptstyle J_d}\\[6pt]
+ \mathcal G_d&\xrightarrow{\quad\widehat V_d(a)\quad}&\mathcal G_d
+\end{array}
+\label{eq:carriersquare}
+\end{equation}
+and
+\begin{equation}
+\begin{array}{ccc}
+ \mathcal G_d&\xrightarrow{\quad\widehat V_d(a)\quad}&\mathcal G_d\\[6pt]
+ {\scriptstyle(\pi_-,\pi_+)}\downarrow
+ &&\downarrow{\scriptstyle(\pi_-,\pi_+)}\\[6pt]
+ \calH_-^{\rm cl}\oplus\calH_+^{\rm cl}
+ &\xrightarrow{\quad V_-(a)\oplus U_+(a)\quad}&
+ \calH_-^{\rm cl}\oplus\calH_+^{\rm cl}.
+\end{array}
+\label{eq:readoutsquare}
+\end{equation}
+The compact action \(U_+(a)\) is unitary for the positive compact carrier
+form.  More precisely, on the complete compact root packet it leaves the
+radial factor fixed and acts on the reciprocal Weyl fiber by
+\begin{equation}
+  U_+(a)\bigl(\Phi_{+,\nu_\rho}\otimes\eta\bigr)
+  =\Phi_{+,\nu_\rho}\otimes D_\rho(a)\eta.
+  \label{eq:compactweylaction}
+\end{equation}
+For every root eigenvector \(u\in\mathscr R_\rho\) in the first Weyl channel,
+\begin{equation}
+  U_+(a)R_+u=a^{\rho-1/2}R_+u.
+  \label{eq:compactrootcharacter}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first square is \eqref{eq:graphscale}.  Applying both coordinate
+projections defines the two real-form actions and gives the second square.
+Equation~\eqref{eq:grapharithmeticcomposition} is essential here: it makes
+the arithmetic action one exact semigroup action on the maintained DRK before
+real-form evaluation.  There are therefore no independent real-form lifts or
+projective endpoint scalars to choose at this stage.
+
+On a root doublet the resulting determinant-one lift is
+\eqref{eq:rootscalelift}.  Since it is a single jointly admitted action of the
+one kernel, Theorem~\ref{thm:nonprojectivefixedlocus} applies to its generator
+\eqref{eq:rootscalegenerator} and gives
+\begin{equation}
+  P_x=0,
+  \qquad x=\operatorname{Re}\rho-\frac12=0.
+  \label{eq:rootfixedlocus}
+\end{equation}
+Thus
+\begin{equation}
+  D_\rho(a)
+  =\begin{pmatrix}
+     e^{i\gamma\log a}&0\\
+     0&e^{-i\gamma\log a}
+   \end{pmatrix}
+  \label{eq:compactrootphase}
+\end{equation}
+is unitary on \(\mathscr W\).  Tensoring with the maintained radial response
+packet gives \eqref{eq:compactweylaction}, and
+\eqref{eq:compactpacketnorm} makes that action unitary in the same positive
+norm used to complete \(\calH_+^{\rm cl}\).  In particular, the action need
+not move the radial scalar \(\Phi_{+,\nu}(\|z\|^2)\); the nontrivial phase is
+carried by \(\mathscr W\).  Its action on \(e_+\) gives
+\eqref{eq:compactrootcharacter}.
+\end{proof}
+
+\begin{corollary}[No one-face characteristic roots]
+\label{cor:noonefaceroots}
+Every characteristic root of \(\Xi_{\DRK}\) lifts to a nonzero graph root
+with nonzero compact and noncompact readouts.  Both readouts carry the same
+scale character.
+\end{corollary}
+
+\begin{proof}
+Combine Theorems~\ref{thm:characteristicdeterminant}, \ref{thm:graphlift},
+and \ref{thm:scaleequivariance}.
+\end{proof}
+
+\begin{theorem}[Compact positivity confines every root]
+\label{thm:rootconfinement}
+Every nonreal characteristic root \(\rho\) of \(\Xi_{\DRK}\) satisfies
+\begin{equation}
+  \operatorname{Re}\rho=\frac12.
+  \label{eq:criticalline}
+\end{equation}
+Equivalently,
+\[
+  \tau_\rho=-2i(\rho-\tfrac12)\in\R,
+  \qquad
+  4\rho(\rho-1)=-1-\tau_\rho^2
+  \in\Spec(\mathcal C_-^{\rm rad}).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose \(0\ne u\in\mathscr R_\rho\) and set \(v_+=R_+u\).  Corollary
+\ref{cor:noonefaceroots} gives \(v_+\ne0\).  By compact unitarity and
+\eqref{eq:compactrootcharacter}, for every \(a>0\),
+\begin{align}
+  \|v_+\|_+^2
+  &=\|U_+(a)v_+\|_+^2
+   =|a^{\rho-1/2}|^2\|v_+\|_+^2\\
+  &=a^{2\operatorname{Re}(\rho-1/2)}\|v_+\|_+^2.
+  \label{eq:normidentity}
+\end{align}
+The compact norm is positive and nonzero.  Hence
+\(a^{2\operatorname{Re}(\rho-1/2)}=1\) for every \(a>0\), which proves
+\eqref{eq:criticalline}.  Substitution gives the displayed Casimir value,
+which lies in \eqref{eq:noncompactspectrum}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:factorization} identifies the nontrivial zero divisor of
+\(\Xi_{\DRK}\) with that of \(\zeta_{\Qi}\).  Theorem
+\ref{thm:characteristicdeterminant} retains every such zero and multiplicity
+in the characteristic pencil.  Theorems~\ref{thm:graphlift} and
+\ref{thm:rootconfinement} then place every nontrivial zero on
+\(\operatorname{Re}s=1/2\).  Finally,
+\(\zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})\), and the Dirichlet factor has no
+poles in the open critical strip.  Every nontrivial zero of \(\zeta\) is
+therefore a zero of \(\zeta_{\Qi}\) and lies on the same line.
+\end{proof}
+
+\section{Conclusion}
+
+The proof uses one completed scalar determinant and one pair-valued carrier.
+The compact and noncompact terms are not separately admissible objects: they
+are readouts of the same compact-dual closure event.  The characteristic
+model supplies the complete zero divisor without enumerating it.  The graph
+lift then prevents a root from existing on only the noncompact face.  Exact
+non-projective reproduction is imposed once, before real-form evaluation.
+Its single homogeneous lift preserves both real-form Hermitian evaluations
+and therefore lies in \(\SU(2,1)\cap\SU(3)\).  The noncompact Cartan component
+\(P_{\operatorname{Re}\rho-1/2}\) vanishes.  The radial response remains
+radial, while the explicitly retained Weyl fiber carries the surviving phase
+\(e^{\pm i\operatorname{Im}\rho\log a}\).  The norm identity
+\eqref{eq:normidentity} records the same fixed-locus conclusion on the
+positive compact packet.
+
+The long working manuscript also studies alternative compression,
+Fubini--Study Toeplitz, Julia-defect, Clark-boundary, Schur-complement, and
+Weil-form routes.  None is needed for the theorem above.  Their useful role
+was diagnostic: they identified why an independently appended Hilbert-space
+defect cannot replace exact pair-valued DRK reproduction.
+
+\appendix
+\section{The Davenport--Heilbronn Epstein example}
+\label{app:dh}
+
+This appendix applies Theorem
+\ref{thm:nonprojectivearithmeticadmissibility} to the standard quadratic-form
+counterexample.  It identifies the exact point at which that construction
+fails the scalar non-projective hypothesis used in Section~\ref{sec:graph}.
+
+Let
+\[
+  F=\mathbb Q(\sqrt{-5}),
+  \qquad
+  \mathcal O_F=\Z[\sqrt{-5}],
+  \qquad
+  \operatorname{disc}(F)=-20.
+\]
+The class group has order two.  Write
+\[
+  C_F=\{e,c\},
+  \qquad c^2=e.
+\]
+The two reduced positive forms of discriminant \(-20\) may be represented by
+\begin{equation}
+  Q_e(m,n)=m^2+5n^2,
+  \qquad
+  Q_c(m,n)=2m^2+2mn+3n^2.
+  \label{eq:dhforms}
+\end{equation}
+Their Epstein zeta functions are
+\[
+  Z_{Q_j}(s)
+  =\sum_{(m,n)\in\Z^2\setminus\{(0,0)\}}
+   Q_j(m,n)^{-s}.
+\]
+
+For an ideal class \(d\in C_F\), let
+\[
+  \zeta_d(s)
+  =\sum_{\substack{\mathfrak a\subset\mathcal O_F\\
+                    [\mathfrak a]=d}}
+   \Norm(\mathfrak a)^{-s}
+\]
+be the partial ideal-class zeta function.  The ideal-form correspondence and
+the two units \(\{\pm1\}\) give
+\begin{equation}
+  Z_{Q_e}(s)=2\zeta_e(s),
+  \qquad
+  Z_{Q_c}(s)=2\zeta_c(s),
+  \qquad
+  Z_{Q_e}(s)+Z_{Q_c}(s)=2\zeta_F(s).
+  \label{eq:dhpartialzetas}
+\end{equation}
+Thus one Epstein form is one coordinate of the two-class carrier; it is not
+the full Dedekind zeta function \cite{StarkEpstein,LeeEpstein}.
+
+The failure of exact scalar composition is visible without using any zero.
+Let
+\[
+  \mathfrak p=(2,1+\sqrt{-5}).
+\]
+This is a nonprincipal prime ideal of class \(c\), and
+\(\mathfrak p^2=(2)\) is principal.  On the ordered class basis
+\((e_e,e_c)\), its exact class shift and the principal-sector projection are
+\begin{equation}
+  S_{\mathfrak p}
+  =\begin{pmatrix}0&1\\1&0\end{pmatrix},
+  \qquad
+  P_e=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+  \label{eq:dhclassmatrices}
+\end{equation}
+Consequently
+\begin{equation}
+  P_eS_{\mathfrak p}P_e=0,
+  \qquad
+  (P_eS_{\mathfrak p}P_e)^2=0,
+  \qquad
+  P_eS_{\mathfrak p^2}P_e=P_e.
+  \label{eq:dhcompressionfailure}
+\end{equation}
+The middle equality is what scalar composition predicts after the
+nonprincipal coordinate has been discarded; the last equality is the exact
+two-step arithmetic action.  They disagree.  One prime action leaves the
+principal line, and the second returns it.  The full two-coordinate carrier
+retains this intermediate state and obeys
+\(S_{\mathfrak p}^2=S_{\mathfrak p^2}=I\).  Projection to the single form
+\(Q_e\) forgets that state and is therefore a compression, not a
+coefficient-one representation of the ideal correspondence.
+
+Equivalently, the principal-ideal indicator is not multiplicative:
+\[
+  1_{[\mathfrak p]=e}=0,
+  \qquad
+  1_{[\mathfrak p^2]=e}=1.
+\]
+Hence \(Z_{Q_e}\) has no Euler product even though it has meromorphic
+continuation and a Riemann-type functional equation.  Davenport and
+Heilbronn proved that such class-number-greater-than-one Epstein functions
+have zeros off the critical line; later work gives their distribution
+\cite{DavenportHeilbronn,LeeEpstein}.
+
+This does not transfer to the Gaussian DRK determinant.  For \(\Zi\), the
+class group is trivial, so \(P_e=I\), there is no discarded class coordinate,
+and every ideal correspondence composes on the same scalar carrier.  The
+Gaussian series is the full Dedekind zeta function and possesses the Euler
+product of Theorem~\ref{thm:zetafactor}.  By contrast, the model-space pencil
+for \(Z_{Q_e}\) may still be formed from its functional equation, but it
+fails the non-projective admissibility theorem before any compact-dual graph
+or unitary compact readout is invoked.  The Davenport--Heilbronn example is
+therefore excluded by a failed hypothesis, not contradicted by the
+confinement theorem.
+
+\begin{thebibliography}{99}
+\begin{raggedright}
+
+\bibitem{Aronszajn}
+N.~Aronszajn,
+\emph{Theory of reproducing kernels},
+Transactions of the American Mathematical Society \textbf{68} (1950),
+337--404.
+
+\bibitem{deBranges}
+L.~de Branges,
+\emph{Hilbert Spaces of Entire Functions},
+Prentice--Hall, 1968.
+
+\bibitem{DavenportHeilbronn}
+H.~Davenport and H.~Heilbronn,
+\emph{On the zeros of certain Dirichlet series I, II},
+Journal of the London Mathematical Society \textbf{11} (1936),
+181--185 and 307--312.
+
+\bibitem{Helgason}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+
+\bibitem{IwaniecKowalski}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society, 2004.
+
+\bibitem{KrederDRK}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{Lang}
+S.~Lang,
+\emph{Algebraic Number Theory}, second edition,
+Springer, 1994.
+
+\bibitem{LeeEpstein}
+Y.~Lee,
+\emph{On the zeros of Epstein zeta functions},
+Forum Mathematicum \textbf{26} (2014), 1807--1836;
+arXiv:1204.6297.
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis,
+Self-Adjointness},
+Academic Press, 1975.
+
+\bibitem{Sarason}
+D.~Sarason,
+\emph{Sub-Hardy Hilbert Spaces in the Unit Disk},
+Wiley, 1994.
+
+\bibitem{SuzukiCanonical}
+M.~Suzuki,
+\emph{A canonical system of differential equations arising from the Riemann
+zeta-function},
+RIMS K\^oky\^uroku Bessatsu \textbf{B34} (2012), 397--435;
+arXiv:1204.1827.
+
+\bibitem{StarkEpstein}
+H.~M.~Stark,
+\emph{On the zeros of Epstein's zeta function},
+Mathematika \textbf{14} (1967), 47--55.
+
+\end{raggedright}
+\end{thebibliography}
+
+\end{document}

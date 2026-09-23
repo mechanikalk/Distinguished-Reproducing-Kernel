@@ -1,0 +1,1038 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Schat}{\mathcal S}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Graph-Lift Spectral Transfer for the Compact-Dual Response\\
+\large A replacement for the bounded-similarity argument}
+\author{Technical working note}
+\date{September 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We repair the functional-analytic inference used in the compact-dual
+characteristic-pencil graph lift. A bounded inverse between the original
+and graph norms is unnecessary: a bounded, injective, dense-range
+intertwiner between two Hilbert--Schmidt operators preserves every nonzero
+algebraic root space and the second regularized determinant. We prove this
+with Riesz projections and give a sufficient graph-core estimate. Exact
+two-sided graph closure makes that estimate automatic by polar
+decomposition. Retaining the arithmetic model's explicit rank-one boundary
+term further reduces its graph estimate to one vector-domain test,
+conditional on auxiliary transport covariance. We express that norm in
+the fixed compact kernel basis and, under the covariance hypothesis, in
+the boundary spectral basis. Exact shared Gram packets instead give an
+isometry directly, so individual compact coefficients are not necessary.
+We verify this cross-reading identity for the existing ball-to-compact
+tensor map and isolate its identification with the arithmetic readout.
+An exact
+weighted-shift example shows why merely declaring the graph map isometric
+does not establish determinant transfer. We retain the global arithmetic
+continuation, joint Gram cancellation, and conditional gluing results
+together, and also give the weaker root-by-root confinement argument that
+does not require a graph determinant. The replacement theorem is proved;
+its applicability to the manuscript's particular arithmetic-to-kernel
+readout is not yet established. No proof of RH is claimed in this note.
+\end{abstract}
+
+\section{The earlier results retained together}
+The arithmetic form $Q$ is defined on all of
+$\mathcal V=C_c^\infty(\R)$, with the full Gaussian prime-power, Gamma,
+and endpoint contributions. The non-recursive prime selector and the
+arithmetic continuation have no support-width restriction. Restricting
+$Q$ to $\mathcal V_X=C_c^\infty((-X/2,X/2))$ does not truncate any prime
+term visible to that test class. These statements are retained, not posed
+as new obligations.
+
+For a joint realization on an admitted test space, the previously derived
+identities are
+\begin{equation}
+ F_X^*F_X=G_X,\qquad E_X^*E_X=M_X,\qquad F_X^*E_X=M_X,
+ \qquad G_X-M_X=Q_X. \label{eq:retained}
+\end{equation}
+Adjoints here denote pairings on that common test space. Subtraction gives
+\begin{equation}
+ D_X=F_X-E_X,\qquad E_X^*D_X=0,\qquad D_X^*D_X=Q_X.
+ \label{eq:residual}
+\end{equation}
+Thus positivity is a consequence of the actual compact-kernel Gram
+realization, not a separate axiom. The common anchors in $G_X$ and $M_X$
+can diverge with $X$; it is the residual $D_X$ that the gluing theorem
+joins. That theorem gives a global isometric realization and translation
+group if such realizations are available on an unbounded exhaustion.
+It needs no uniform lower bound on their positive forms.
+
+The existing Schur construction establishes all-mode realization for
+$0<X\le2$ using the independent width-two certificate, and finite-mode
+realizations at several larger widths. The earlier global graph-lift
+argument claims the stronger global admission. The purpose here is to
+check that argument, not to infer a restriction on the already global
+arithmetic expression from the narrower certificates \cite{Schur,Width}.
+
+\section{Spectral transfer without bounded similarity}
+All Hilbert spaces below are complex and separable. Neither operator in
+the next theorem is assumed self-adjoint or positive.
+
+\begin{theorem}[Dense graph-intertwiner transfer]\label{thm:transfer}
+Let $B\in\Schat_2(\Hh)$ and $B_{\Ee}\in\Schat_2(\Ee)$. Suppose
+$J:\Ee\to\Hh$ is bounded, injective, has dense range, and satisfies
+\begin{equation}
+ BJ=JB_{\Ee}. \label{eq:intertwiner}
+\end{equation}
+Then the nonzero spectra of $B$ and $B_{\Ee}$ agree. For every nonzero
+spectral value $\lambda$, $J$ maps the complete generalized eigenspace
+of $B_{\Ee}$ bijectively onto that of $B$, preserving its Jordan structure.
+Consequently, for every $z\in\C$,
+\begin{equation}
+ \det{}_2(I-zB_{\Ee})=\det{}_2(I-zB). \label{eq:dettransfer}
+\end{equation}
+No bounded inverse of $J$ on its range is required.
+\end{theorem}
+\begin{proof}
+Both operators are compact. Every nonzero spectral value of $B_{\Ee}$
+is an eigenvalue; injectivity and \eqref{eq:intertwiner} map an eigenvector
+to a nonzero eigenvector of $B$. Hence
+$\sigma(B_{\Ee})\setminus\{0\}\subset\sigma(B)\setminus\{0\}$.
+
+Fix a nonzero $\lambda\in\sigma(B)$ and a small circular contour
+$\Gamma$ enclosing $\lambda$ but neither zero nor another spectral value
+of $B$. The contour is in both resolvent sets. On it,
+\[
+ (\zeta I-B)^{-1}J=J(\zeta I-B_{\Ee})^{-1}.
+\]
+Integrating yields $P_\lambda J=JP_{\lambda,\Ee}$ for the two Riesz
+projections; if $\lambda$ is absent from $\sigma(B_{\Ee})$, its projection
+is zero. Density of $\Ran J$ makes $\Ran(P_\lambda J)$ dense in the
+finite-dimensional space $\Ran P_\lambda$. But this range equals
+$J\Ran P_{\lambda,\Ee}$, which is finite-dimensional and therefore
+closed. It must be all of $\Ran P_\lambda$. It is nonzero, so $\lambda$
+also belongs to $\sigma(B_{\Ee})$. Injectivity of $J$ gives an isomorphism
+of the two Riesz spaces. Restricting \eqref{eq:intertwiner} to them gives
+finite-dimensional similarity, including all generalized vectors.
+
+For a Hilbert--Schmidt operator $T$, its regularized determinant is
+\[
+ \det{}_2(I-zT)=\prod_{\lambda\ne0}
+                  (1-z\lambda)^{m_\lambda}e^{zm_\lambda\lambda}.
+\]
+The product converges locally uniformly, counting algebraic multiplicity
+\cite{Simon}. The identical spectral data just proved give
+\eqref{eq:dettransfer}. This argument does not require completeness of
+the eigenvectors or normality of either operator.
+\end{proof}
+
+\begin{remark}[What the original isometry proves]
+The map from a graph-norm domain to its graph is indeed isometric.
+That compares two descriptions of the graph completion, not automatically
+the graph completion with the original arithmetic Hilbert space. Theorem
+\ref{thm:transfer} supplies a valid comparison without requiring equivalent
+norms. Hilbert--Schmidt membership is required in both completions; it does
+not follow just by introducing the graph norm.
+\end{remark}
+
+\section{A checkable sufficient estimate on the kernel graph}
+Let $C:\Dom C\subset\Hh\to\Kk$ be densely defined and closed. The
+space $\Ee=\Dom C$ with
+\begin{equation}
+ \norm{u}_{\Ee}^2=\norm{u}_{\Hh}^2+\norm{Cu}_{\Kk}^2
+ \label{eq:graphnorm}
+\end{equation}
+is Hilbert, and its inclusion $J:\Ee\to\Hh$ is bounded, injective, and
+dense-range. The extra source term in \eqref{eq:graphnorm} controls the
+operator domain; it is not a replacement for the compact physical pairing.
+For an already specified two-readout norm, the corresponding inclusion
+bound must instead be checked in that norm.
+
+\begin{proposition}[Hilbert--Schmidt graph-core criterion]\label{prop:core}
+Suppose $B\in\Schat_2(\Hh)$, $S\in\Schat_2(\Kk)$, and
+$T\in\Schat_2(\Hh,\Kk)$. On a graph core $\mathscr D$ for $C$, assume
+$B\mathscr D\subset\Dom C$ and
+\begin{equation}
+ CBu=SCu+Tu\qquad(u\in\mathscr D). \label{eq:coreidentity}
+\end{equation}
+Then $B$ preserves $\Dom C$, its restriction $B_{\Ee}$ is
+Hilbert--Schmidt, and
+\begin{equation}
+ \norm{B_{\Ee}}_2^2\le\norm B_2^2+\norm S_2^2+\norm T_2^2.
+ \label{eq:hsbound}
+\end{equation}
+Theorem \ref{thm:transfer} applies.
+\end{proposition}
+\begin{proof}
+For $u\in\Dom C$, choose $u_n\in\mathscr D$ converging to $u$ in
+graph norm. Then $Bu_n\to Bu$ in $\Hh$, and
+$CBu_n=SCu_n+Tu_n\to SCu+Tu$ in $\Kk$. Closedness puts $Bu$ in
+$\Dom C$ and proves \eqref{eq:coreidentity} on the full domain.
+
+On $\Hh\oplus\Kk$ the operator
+\[
+ \mathbb B=\begin{pmatrix}B&0\\T&S\end{pmatrix}
+\]
+is Hilbert--Schmidt and preserves the closed graph of $C$. The isometry
+$u\mapsto(u,Cu)$ identifies $B_{\Ee}$ with its restriction to that graph.
+Restriction to a closed invariant subspace cannot increase the
+Hilbert--Schmidt norm, giving \eqref{eq:hsbound}.
+\end{proof}
+
+This is a sufficient criterion, not a new closure rule. Exact covariance
+can give $T=0$; alternatively $T$ can be a rigorously computed residual.
+No residual may be discarded or declared zero to force the estimate.
+Bounded $S$ and $T$ alone prove graph boundedness, not graph
+Hilbert--Schmidt membership.
+
+\subsection{Two-sided closure supplies the estimate}
+There is a stronger consequence when both off-diagonal blocks vanish for
+the same operator. It uses the earlier closure condition, not a new
+positivity assumption.
+
+\begin{theorem}[Adjoint-compatible transfer]\label{thm:adjoint}
+Let $B\in\mathcal B(\Hh)$ and $T\in\mathcal B(\Ee)$, and let
+$J:\Ee\to\Hh$ be bounded, injective, and dense-range. If
+\begin{equation}
+ BJ=JT,\qquad B^*J=JT^*, \label{eq:twointertwiners}
+\end{equation}
+then $B$ and $T$ are unitarily equivalent. In particular, if
+$B\in\Schat_2$, then $T\in\Schat_2$ and
+$\norm T_2=\norm B_2$; their regularized determinants agree.
+\end{theorem}
+\begin{proof}
+Taking the adjoint of the second identity and using the first gives
+\[
+ J^*BJ=J^*JT=TJ^*J.
+\]
+Thus $|J|=(J^*J)^{1/2}$ commutes with $T$. In the polar decomposition
+$J=V|J|$, $V:\Ee\to\Hh$ is unitary, since $J$ is injective and has
+dense range. Hence
+$BV|J|=V|J|T=VT|J|$. The range of $|J|$ is dense, so $BV=VT$.
+No inverse norm bound or positivity of $B$ was used.
+\end{proof}
+
+\begin{corollary}[Reducing graph estimate]\label{cor:reducing}
+Let $C$ be as in \eqref{eq:graphnorm}, and let $S$ be any bounded
+operator on $\Kk$. If the closed graph $\mathcal G(C)$ reduces
+$\mathbb B=B\oplus S$, then its induced restriction $B_{\Ee}$ is
+unitarily equivalent to $B$. Consequently, $B\in\Schat_2$ alone gives
+the graph Hilbert--Schmidt bound, with equality of norms.
+\end{corollary}
+\begin{proof}
+Let $P$ project onto $\mathcal G(C)$. The reducing condition is exactly
+\begin{equation}
+ (I-P)\mathbb B P=0=P\mathbb B(I-P). \label{eq:graphclosure}
+\end{equation}
+The source projection $J=\pi_{\Hh}|_{\mathcal G(C)}$ is bounded,
+injective, and dense-range. Graph invariance gives the first identity in
+\eqref{eq:twointertwiners}; invariance under $\mathbb B^*$ gives the
+second. Apply Theorem \ref{thm:adjoint}.
+\end{proof}
+
+For unitary $U,V$, the domain identities $CU=VC$ and $CU^*=V^*C$
+give a reducing graph for $U\oplus V$. They may be verified on a graph
+core preserved by $U,U^*$ and extended by closedness. Invariance under
+one bounded operator alone does not give \eqref{eq:graphclosure}.
+For unbounded generators the corresponding group or bounded-resolvent
+identities avoid an unspecified-domain adjoint calculation.
+
+The earlier transport result \cite{OffDiagonal} proves this two-sided
+cancellation on $\overline{D\mathcal V}$ once the actual global Gram
+realization is intertwined with the kernel group. To use it here, that
+range and operator must be identified with the proposed arithmetic graph
+and its transport. A reducing kernel response cannot simply be substituted
+for a different arithmetic operator.
+
+\subsection{Retaining the arithmetic rank-one term}
+The arithmetic model already has an exact rank-one decomposition
+\cite{ModelDefect}. It allows the preceding estimate to be used without
+asserting that the arithmetic compressed shift itself is unitary.
+In disk coordinates write its inner function as $\theta_\omega$, and set
+\begin{align}
+ a&=\theta_\omega(0),&\delta&=1-|a|^2>0,\nonumber\\
+ k(\lambda)&=1-\bar a\theta_\omega(\lambda),&
+ \widetilde k(\lambda)&=
+       \frac{\theta_\omega(\lambda)-a}{\lambda}. \label{eq:boundaryvectors}
+\end{align}
+The quotient is continued at zero. Both vectors have squared model norm
+$\delta$. For this calculation let the inner product be linear in its
+first argument and put $(x\otimes y)f=\ip{f}{y}x$.
+If $S_\omega$ is the compressed shift, the existing identities are
+\[
+ I-S_\omega^*S_\omega=\widetilde k\otimes\widetilde k,
+ \quad I-S_\omega S_\omega^*=k\otimes k,
+ \quad S_\omega\widetilde k=-ak.
+\]
+For $|\gamma|=1$, the boundary completion
+\begin{equation}
+ U_\gamma=S_\omega+
+       \frac{\gamma}{1-\bar a\gamma}\,k\otimes\widetilde k
+ \label{eq:clark}
+\end{equation}
+is unitary: it agrees with $S_\omega$ isometrically on the orthogonal
+complement of $\widetilde k$, and maps $\widetilde k$ to
+$(\gamma-a)/(1-\bar a\gamma)\,k$, with unimodular coefficient.
+
+Use $-i$ only as an auxiliary resolvent point. The original arithmetic
+operator $\mathsf A_\omega=i(I+S_\omega)(I-S_\omega)^{-1}$ satisfies
+the exact bounded identity
+\begin{align}
+ B_-:=(\mathsf A_\omega+iI)^{-1}
+   &=\frac{I-S_\omega}{2i}
+     =B_\gamma+\mu_\gamma k\otimes\widetilde k,\label{eq:rankoneresolvent}\\
+ B_\gamma&=\frac{I-U_\gamma}{2i},&
+ \mu_\gamma&=\frac{\gamma}{2i(1-\bar a\gamma)}.\nonumber
+\end{align}
+The original source estimate gives $B_-\in\Schat_2$, and thus
+$B_\gamma\in\Schat_2$ by the finite-rank difference. No claim about a
+Cayley transform at a point of the spectrum of $U_\gamma$ is needed.
+
+\begin{theorem}[One-vector arithmetic graph criterion]\label{thm:onevector}
+Let $C$ be the actual closed densely defined kernel readout from the
+original arithmetic model space. Suppose, for some $\gamma$, its graph
+reduces $U_\gamma\oplus V_\gamma$, where $V_\gamma$ is a unitary on
+the target carrier. Under this covariance hypothesis the following are
+equivalent:
+\begin{enumerate}
+ \item $B_-$ preserves $\Dom C$;
+ \item $k\in\Dom C$;
+ \item $B_-$ induces a Hilbert--Schmidt operator on $\Ee$.
+\end{enumerate}
+When they hold,
+\begin{equation}
+ \norm{B_{-,\Ee}}_2
+ \le \norm{B_\gamma}_2+
+ |\mu_\gamma|\sqrt{\delta+\norm{Ck}^2}\sqrt\delta.
+ \label{eq:onevectorbound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Corollary \ref{cor:reducing}, applied to
+$(I-U_\gamma)/(2i)\oplus(I-V_\gamma)/(2i)$, gives a graph
+restriction $B_{\gamma,\Ee}$ with Hilbert--Schmidt norm
+$\norm{B_\gamma}_2$. If $k\in\Dom C$, the other term in
+\eqref{eq:rankoneresolvent} is the graph rank-one operator
+\[
+ \mu_\gamma k\otimes_{\Ee}(J^*\widetilde k).
+\]
+Its Hilbert--Schmidt norm is
+$|\mu_\gamma|\norm k_{\Ee}\norm{J^*\widetilde k}_{\Ee}$.
+Use $\norm J\le1$, $\norm{\widetilde k}=\sqrt\delta$, and
+$\norm k_{\Ee}^2=\delta+\norm{Ck}^2$ to prove
+\eqref{eq:onevectorbound} and (2)$\Rightarrow$(3).
+Statement (3) includes domain preservation. Conversely, if $B_-$
+preserves the domain, subtract the domain-preserving $B_\gamma$.
+Density of $\Dom C$ and $\widetilde k\ne0$ give a domain vector $u$
+with $\ip{u}{\widetilde k}\ne0$. Its image under the difference in
+\eqref{eq:rankoneresolvent} is a nonzero multiple of $k$, proving (2).
+\end{proof}
+
+Finite rank in the source norm does not itself imply $k\in\Dom C$.
+For instance, with graph weights $a_n=2(n+1)!$, the source vector
+$k_n=1/a_n$ belongs to $\ell^2$, but has infinite graph norm. Replacing
+it by $k_n=1/[a_n(n+1)]$ makes its squared graph norm $\pi^2/6$.
+An exact numerical check of this distinction is included below.
+
+The auxiliary phase $\gamma$ does not choose a new arithmetic spectrum:
+the rank-one term is retained in full. Replacing $B_-$ by $B_\gamma$
+would change the determinant and is not this argument. Nor is
+$V_\gamma$ defined by transporting $U_\gamma$ through an unverified
+inverse; its actual kernel covariance has to be established.
+
+\begin{corollary}[Corrected characteristic-pencil graph lift]\label{cor:pencil}
+Let the existing arithmetic pencil on its original Hilbert space be
+\[
+ \mathcal L_\omega(s)=I-i(s-s_*)B_\omega,\qquad
+ B_\omega=(\mathsf A_\omega-z_\omega(s_*)I)^{-1}\in\Schat_2,
+ \quad z_\omega(s)=i(s-\tfrac12+\omega).
+\]
+If its proposed graph completion and restriction satisfy Theorem
+\ref{thm:transfer}, the lifted pencil has the same $\det_2$ and the same
+algebraic root multiplicities. Every original root vector and generalized
+root vector is in the range of the graph inclusion.
+\end{corollary}
+\begin{proof}
+Apply Theorem \ref{thm:transfer} with $z=i(s-s_*)$. A zero of the pencil
+corresponds to the nonzero eigenvalue $1/[i(s-s_*)]$ of $B_\omega$.
+The Riesz-space isomorphism proves admission of its complete algebraic root
+space. The original genus-one normalization factor is unchanged.
+\end{proof}
+
+If Theorem \ref{thm:onevector} is used, working at $-i$ leaves the
+original normalization point $s_*$ unchanged. Indeed, for an original
+resolvent point $z_*$ put $d=z_*+i$. Spectral transfer for $B_-$ makes
+$I-dB_{-,\Ee}$ invertible whenever $I-dB_-$ is invertible, and
+\[
+ B_\omega=(\mathsf A_\omega-z_*I)^{-1}
+       =B_-(I-dB_-)^{-1}
+\]
+has the analogous graph restriction. It remains Hilbert--Schmidt as a
+product with a bounded operator. This returns exactly to the original
+characteristic pencil, without a limit interchange in a determinant.
+
+If the actual compact readout $C$ is injective on these admitted root
+spaces, each nonzero root also has a nonzero compact readout. Closedness
+alone does not assert that injectivity. Analytic faithfulness must apply to
+the vectors in this completed domain, not only to their formal germs.
+
+\section{Calculating the compact boundary norm}\label{sec:compactnorm}
+
+\subsection{The fixed compact pairing}
+The infinite compact carrier already constructed in \cite{CompactTower} is
+\begin{equation}
+ \Kk_+^\infty=\widehat\bigoplus_{n\ge0}
+       H^0(\mathbb{CP}^2,\mathcal O(3n)),\qquad
+ K_n(Z,W)=\ip{Z}{W}^{3n}. \label{eq:fixedtower}
+\end{equation}
+Here homogeneous lifts and the grade inner products use the normalization
+of that construction. The multinomial expansion gives an orthonormal
+section basis
+\begin{equation}
+ b_{n,\alpha}(Z)=\sqrt{\frac{(3n)!}{\alpha!}}Z^\alpha,
+ \qquad |\alpha|=3n,\quad
+ \alpha!=\alpha_0!\alpha_1!\alpha_2!. \label{eq:compactbasis}
+\end{equation}
+For the proposed readout into this fixed realization, the norm to be
+calculated is
+\begin{equation}
+ \boxed{\norm{C_\omega k}_+^2
+   =\sum_{n\ge0}\sum_{|\alpha|=3n}|c_{n,\alpha}|^2,\qquad
+   C_\omega k=\sum_{n,\alpha}c_{n,\alpha}b_{n,\alpha}.}
+ \label{eq:compactnormcoeff}
+\end{equation}
+For a grade written in ordinary monomials as
+$f_n=\sum_\alpha d_{n,\alpha}Z^\alpha$, its squared norm is
+\begin{equation}
+ \norm{f_n}_+^2
+   =\sum_{|\alpha|=3n}\frac{\alpha!}{(3n)!}|d_{n,\alpha}|^2.
+ \label{eq:rawcoeffnorm}
+\end{equation}
+An intrinsic finite response fiber adds a sum over a kernel-orthonormal
+fiber basis; it does not change this calculation. These formulas follow
+from the existing kernels, not a newly chosen metric. Finiteness of the
+sum is precisely admission to the Hilbert direct sum, once the formal
+coefficients have actually been specified.
+If the closure-response carrier is intended to be another realization,
+its kernel-induced pairing and realization map must be specified there
+instead. No identification with the tower is inferred merely from the
+name ``compact response.''
+
+For comparison, a genuine section $K_n(\cdot,W)$ has squared norm
+$K_n(W,W)=\norm W^{6n}$, equal to one for a unit lift. That calculation
+cannot be used for $C_\omega k$ until its section synthesis is known.
+The degree-three kernel alone has a ten-dimensional section space;
+passing to the infinite tower fixes its norm but does not assign every
+arithmetic vector an image in it.
+
+\subsection{A computable boundary spectral formula}
+Under the two-sided covariance hypothesis of Theorem \ref{thm:onevector},
+the norm has a more focused expression. Let $(e_j)$ be the normalized
+eigenbasis of the cyclic boundary unitary $U_\gamma$, with distinct
+eigenvalues $\xi_j$. This basis exists here: $U_\gamma-I= -2iB_\gamma$
+is compact and normal, so the compact spectral theorem applies, including
+any eigenspace at $1$; cyclicity makes the eigenspaces one-dimensional.
+Set
+\begin{equation}
+ \mu_j=|\ip{k}{e_j}|^2,\qquad
+ q_j=\norm{C_\omega e_j}_+^2. \label{eq:weightdefinitions}
+\end{equation}
+All $e_j$ belong to $\Dom C_\omega$. Indeed, the graph intertwines the
+spectral projections of the two unitary operators. Projecting its dense
+source domain onto a one-dimensional source eigenspace gives that whole
+eigenspace. The vectors $C_\omega e_j$ for distinct $j$ are orthogonal,
+as eigenvectors of the target unitary with distinct eigenvalues.
+
+\begin{proposition}[Exact weighted norm test]\label{prop:weightednorm}
+Under these covariance hypotheses,
+\begin{equation}
+ k\in\Dom C_\omega
+ \quad\Longleftrightarrow\quad
+ \sum_j\mu_jq_j<\infty,
+ \qquad
+ \norm{C_\omega k}_+^2=\sum_j\mu_jq_j
+ \quad\hbox{when finite}. \label{eq:weightednorm}
+\end{equation}
+The source weights satisfy $\sum_j\mu_j=\delta$ independently of this
+compact-norm test.
+\end{proposition}
+\begin{proof}
+The finite spectral sums of $k$ converge in the source norm. Their images
+are orthogonal sums with squared norms $\sum_{j\le N}\mu_jq_j$.
+If the series converges, the images are Cauchy and closedness of
+$C_\omega$ proves admission and the norm identity. Conversely, if $k$
+is in the domain, the reducing graph has the complete source pure-point
+spectral resolution, by Theorem \ref{thm:adjoint}. Its finite spectral
+sums converge in graph norm, giving the identity. Source Parseval gives
+$\sum_j\mu_j=\norm k^2=\delta$.
+\end{proof}
+
+The source weights are explicit, not fitting parameters. At a boundary
+point with finite angular derivative and $\theta_\omega(\xi_j)=\gamma$,
+the normalized model kernel is
+\[
+ e_j(\lambda)=\frac{1-\bar\gamma\theta_\omega(\lambda)}
+ {(1-\bar\xi_j\lambda)\sqrt{|\theta_\omega'(\xi_j)|}}.
+\]
+The reproducing property gives
+\begin{equation}
+ \mu_j=\frac{|1-\bar a\gamma|^2}{|\theta_\omega'(\xi_j)|}.
+ \label{eq:clarkweights}
+\end{equation}
+These are the standard boundary spectral weights \cite{Ross} with the
+normalization of $k$ retained. Any atom at the Cayley accumulation point
+must also be included, using its angular derivative or its spectral
+projection. Dropping such an atom would change the norm.
+The compact factors in \eqref{eq:weightdefinitions} are instead
+\[
+ q_j=\sum_{n,\alpha}|c_{j,n,\alpha}|^2,
+ \qquad C_\omega e_j=\sum_{n,\alpha}c_{j,n,\alpha}b_{n,\alpha}.
+\]
+They require the actual kernel readout or a proof of its Gram identity.
+Exact Gram reproduction on the original normalized source packets gives
+$q_j=1$ without calculating these coefficients, as proved in
+Section \ref{sec:crossreading}. Positivity or orthogonality alone does
+not give that identity.
+
+\subsection{Calculated values and the missing image}
+At the explicit admissible shift $\omega=1$, the source vector is fixed by
+\[
+ a=\Theta_1(i)=\frac{\mathfrak X_K(1/2)}{\mathfrak X_K(5/2)},\qquad
+ \mathfrak X_K(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta(s)\beta(s),
+\]
+where $\beta(s)=4^{-s}[\zeta(s,1/4)-\zeta(s,3/4)]$. The accompanying
+disk coordinate is
+$\theta_\omega(\lambda)=\Theta_\omega(i(1+\lambda)/(1-\lambda))$.
+The accompanying
+192-bit ball calculation gives
+\begin{align*}
+ a&\simeq0.672204653635617201989018603978,\\
+ \norm{k}_{\mathcal K_\omega}^2=1-a^2
+  &\simeq0.548140903630619909188272451540.
+\end{align*}
+This is unconditionally the arithmetic source norm. It is also the
+compact norm if the actual readout preserves the source Gram form;
+Corollary \ref{cor:arithmeticgram} proves this implication directly.
+The source definition of $k$ and this value use no root-location assumption.
+
+An exact finite example illustrates the missing factor without substituting
+a new arithmetic model. For the diagnostic Blaschke product with zeros
+$3/5,5/13$ and $\gamma=1$, the two boundary points are $1,-1$ and
+\[
+ (\mu_1,\mu_2)=\left(\frac{16}{169},\frac{144}{169}\right).
+\]
+If the specified compact images are $2Z_0^3$ and $3Z_0^6$, then the
+fixed kernel norm gives
+\[
+ \norm{Ck}_+^2
+ =\frac{16}{169}\,4+\frac{144}{169}\,9
+ =\frac{1360}{169},
+ \qquad \norm k^2=\frac{160}{169}.
+\]
+This is a fully determined compact norm because the compact images were
+provided. It is only a diagnostic, not the Gaussian arithmetic readout.
+
+Even positivity, finite norms of all individual basis images, and
+two-sided covariance do not imply finiteness for their infinite boundary
+sum. On a fixed positive compact subspace with orthonormal sections
+$b_j=Z_0^{3j}$, take a source vector with squared spectral weights
+$\mu_j=3\,4^{-j}$, $j\ge1$. The closed maps
+$C_0e_j=b_j$ and $C_1e_j=2^jb_j$ intertwine the same diagonal unitaries
+on their maximal domains: take
+$Ue_j=\xi_je_j$, $Vb_j=\xi_jb_j$, with $\xi_j=(j-i)/(j+i)$.
+The second domain is $\{x:\sum_j4^j|x_j|^2<\infty\}$.
+Their source boundary vector has norm one,
+but its first compact norm is one and its second formal compact sum is
+$\sum_{j\ge1}3=\infty$. These are not alternative DRK readouts; they
+demonstrate why positivity and covariance alone do not evaluate the
+unspecified image.
+
+In the inspected manuscripts, $R_+[\nu,\pm]$ is named as an analytic
+response and its norm is described through a packet inclusion. Neither
+the grade coefficients of that inclusion nor the coefficients of
+$C_\omega k$ are supplied. The finite Schur scripts give coefficients
+for different, explicitly specified compactly supported test packets;
+they do not identify the present model boundary vector with such a packet.
+Replacing the compact response pairing by a scalar
+$L^2(\mathbb{CP}^2)$ integral would contradict the stated distinction
+between that scalar space and the closure-response carrier.
+
+Thus \eqref{eq:compactnormcoeff} is the unconditional native norm formula,
+and \eqref{eq:weightednorm} is its spectral form under the preceding
+covariance hypothesis. A proved cross-reading Gram identity is an
+alternative to coefficient evaluation, not an additional requirement
+after it. The following section establishes exactly what equality of
+the packets supplies and calculates the identity for the existing
+explicit tensor map. It does not replace the arithmetic readout by
+that map without an identification.
+
+\section{The same Gram packets in the two faces}\label{sec:crossreading}
+
+\subsection{Cross-reading from the common packet form}
+The statement that the Gram packets are the same in both faces has an
+exact operator consequence. The word ``same'' here includes every mixed
+entry on finite unions of packets, not just their diagonals, determinants,
+or the number of responses. Let $\mathcal V$ be their algebraic span,
+with linear readouts $R_\pm:\mathcal V\to\Hh_\pm$. Suppose their native
+pairings obey
+\begin{equation}
+ \ip{R_-u}{R_-v}_-=G(u,v)=\ip{R_+u}{R_+v}_+
+ \qquad(u,v\in\mathcal V). \label{eq:sharedgram}
+\end{equation}
+There is one packet form $G$, not a new form fitted to either readout.
+
+\begin{theorem}[Shared-Gram cross-reading]\label{thm:sharedgram}
+Under \eqref{eq:sharedgram}, the map
+\begin{equation}
+ U_0R_-u=R_+u
+ \label{eq:crossmap}
+\end{equation}
+is well-defined and extends uniquely to a unitary map
+\[
+ U:\overline{R_-\mathcal V}\longrightarrow
+       \overline{R_+\mathcal V}.
+\]
+No uniform lower bound for finite packet matrices is needed. If a closed
+readout $C$ on $\overline{R_-\mathcal V}$ agrees with $U_0$ on the core,
+then $\Dom C=\overline{R_-\mathcal V}$ and $C=U$.
+\end{theorem}
+\begin{proof}
+If $R_-u=0$, then \eqref{eq:sharedgram} gives $\norm{R_+u}_+^2=0$;
+the reverse implication also holds. Thus the two readouts have the same
+null relations, and \eqref{eq:crossmap} is well-defined. For a finite
+packet $p_1,\ldots,p_N$ and coefficients $c_i$, both norms equal
+\[
+ \left\|\sum_i c_iR_\pm p_i\right\|_\pm^2
+ =\sum_{i,j}c_i\overline{c_j}\,G(p_i,p_j).
+\]
+Consequently source Cauchy sequences and their image sequences have
+exactly the same distances. Completion gives the isometry $U$; its
+range is closed and contains the dense range of $U_0$, so it is onto
+the stated target. If $C$ is closed, approximate any source vector $f$
+by core vectors $f_n$. The pairs $(f_n,Cf_n)=(f_n,Uf_n)$ converge to
+$(f,Uf)$, so $(f,Uf)$ belongs to the graph of $C$. A graph is
+single-valued, which proves the last assertion.
+\end{proof}
+
+This also covers response jets when they are bounded derivative
+evaluations of a verified kernel identity: differentiating the identity
+in the two packet labels gives their mixed Gram entries, with the same
+chain and endpoint factors. It does not admit an arbitrary continued
+germ merely because that germ has a formal parameter label.
+
+\begin{corollary}[Arithmetic norm and admission from the same packets]
+\label{cor:arithmeticgram}
+Let $\mathcal D$ be dense in the original arithmetic Hilbert space
+$\Hh_\omega$. Suppose its specified response map
+$\mathcal I_\omega:\mathcal D\to\mathcal V$ satisfies
+\begin{equation}
+ \ip{R_-\mathcal I_\omega f}{R_-\mathcal I_\omega g}_-
+       =\ip{f}{g}_{\Hh_\omega},
+ \qquad
+ C_\omega f=R_+\mathcal I_\omega f,
+ \label{eq:sourceanchor}
+\end{equation}
+and \eqref{eq:sharedgram} holds on its image. Then $C_\omega$ extends
+isometrically to all of $\Hh_\omega$. Any closed actual readout
+agreeing with it on $\mathcal D$ is this extension. In particular,
+\begin{equation}
+ \ip{C_\omega e_i}{C_\omega e_j}_+=\delta_{ij},\qquad
+ q_j=1,\qquad
+ \boxed{\norm{C_\omega k}_+^2=1-|\theta_\omega(0)|^2.}
+ \label{eq:unitweights}
+\end{equation}
+Here $(e_j)$ may be any orthonormal source basis. Auxiliary Clark
+covariance and individual section coefficients are unnecessary for
+this norm conclusion.
+\end{corollary}
+\begin{proof}
+Combine \eqref{eq:sourceanchor} with \eqref{eq:sharedgram} on
+$\mathcal D$ and apply the completion argument of
+Theorem \ref{thm:sharedgram}. The result is an isometry in the original
+arithmetic norm, not a norm newly defined by pullback. Apply it to the
+orthonormal basis and to $k$.
+\end{proof}
+
+For the graph norm $\norm f_\Ee^2=\norm f_{\Hh_\omega}^2+
+\norm{C_\omega f}_+^2$, this gives $\norm f_\Ee^2=2\norm f^2$.
+Thus $f\mapsto f/\sqrt2$ is unitary from $\Hh_\omega$ to $\Ee$;
+the original arithmetic operator on the graph has exactly its original
+Schatten norms and regularized determinant. There is no remaining graph
+estimate once \eqref{eq:sharedgram}--\eqref{eq:sourceanchor} are proved.
+Confinement still uses covariance with the specified compact scale
+action, rather than merely defining a conjugate copy of an operator.
+
+\subsection{An explicit cross-reading already in the project}
+The tensor-response construction of \cite{Reproduction} proves
+\eqref{eq:sharedgram} on a concrete entire source space. We repeat its
+calculation to distinguish an established identity from an abstract
+norm assignment. In the ball $B\subset\C^2$ its source is
+$H_B=A^2(B,2\pi^{-2}\dd V)$, where here $\dd V$ denotes Euclidean
+volume. For $\alpha=(\alpha_1,\alpha_2)$ and $m=|\alpha|$, set
+\begin{align}
+ a^-_\alpha&=\frac{(m+2)!}{2\alpha!},&
+ \norm{z^\alpha}_{H_B}^2&=\frac{2\alpha!}{(m+2)!},\\
+ d(m)&=3\lceil m/3\rceil,&
+ a^+_{\alpha,d}&=\frac{d!}{\alpha!(d-m)!}.
+ \label{eq:bothmoments}
+\end{align}
+The compact affine monomial $z^\alpha$ in grade $d=3n$ means the
+homogeneous section $Z_0^{d-m}Z_1^{\alpha_1}Z_2^{\alpha_2}$; its
+squared norm is $1/a^+_{\alpha,d}$. Store degree $m$ in the lowest
+such grade and use the existing map
+\begin{equation}
+ \Pi z^\alpha=c_m z^\alpha\ \hbox{in grade }d(m),\qquad
+ c_m^2=\frac{a^+_{\alpha,d(m)}}{a^-_\alpha}
+       =\frac{2d(m)!}{(d(m)-m)!(m+2)!}.
+ \label{eq:explicitcrossmap}
+\end{equation}
+These factors are the ratios of the fixed kernel moments. They do not
+depend on an arithmetic root. The grade assignment is the specified
+encoding of \cite{Reproduction}, not a uniqueness conclusion about
+every DRK response.
+
+For $w\in B$, write $k_w^B=K_-(\cdot,w)$, with
+$K_-(z,w)=(1-z\cdot\bar w)^{-3}$. Orthogonality of the stored
+monomials gives the full cross-reading calculation
+\begin{align}
+ \ip{\Pi k_w^B}{\Pi k_v^B}_+
+ &=\sum_{\alpha\ge0}
+       \frac{c_{|\alpha|}^2(a^-_\alpha)^2}
+            {a^+_{\alpha,d(|\alpha|)}}
+       v^\alpha\bar w^\alpha \notag\\
+ &=\sum_{\alpha\ge0}a^-_\alpha v^\alpha\bar w^\alpha
+   =(1-v\cdot\bar w)^{-3}
+   =\ip{k_w^B}{k_v^B}_{H_B}. \label{eq:computedcrossgram}
+\end{align}
+The series converges absolutely by Cauchy--Schwarz and the finite
+diagonal values $(1-\norm w^2)^{-3}$. The polynomial calculation first
+makes $\Pi$ isometric; completion therefore justifies its use on these
+infinite kernel sections. This proves the identity for arbitrary finite
+unions of ball packets and their Hilbert completion, with no degree or
+width ceiling. In the normalized monomial frames it reads
+\[
+ \Pi\bigl(\sqrt{a^-_\alpha}z^\alpha\bigr)
+     =\sqrt{a^+_{\alpha,d(m)}}z^\alpha,
+ \qquad \Pi^*\Pi=I_{H_B}.
+\]
+Thus the compact squared norm of every normalized source vector is
+one. This is a derived normalization, not a choice of the numbers $q_j$.
+
+The transported response $\Pi k_w^B$ is a sequence of compact sections,
+not the unchanged cubic section $K_+(\cdot,w)$. For example, at
+$w=(1/2,0)$ their native squared norms are respectively
+\[
+ \norm{\Pi k_w^B}_+^2=\frac{64}{27},\qquad
+ \norm{K_+(\cdot,w)}_+^2=\frac{125}{64}.
+\]
+Consequently the literal substitution $K_-\mapsto K_+$ at the same
+affine coordinates is not this shared-Gram map. The tensor response is
+what preserves the packet.
+
+\subsection{The precise arithmetic identification}
+The preceding cross-reading is proved. To use it for $C_\omega$, the
+actual noncompact arithmetic readout must land isometrically in its
+source and its compact readout must agree with $\Pi$ there. The
+currently explicit arithmetic Casimir embedding in \cite{Intertwiner}
+instead lands in the two-channel radial Plancherel space $H_{\rm W}$,
+unitarily equivalent to $H_{\rm rad}\otimes\C^2$, where
+\begin{equation}
+ H_{\rm rad}=L^2\!\left((0,1),\frac{x}{(1-x)^3}\,\mathrm dx\right),
+ \label{eq:radialsource}
+\end{equation}
+not the holomorphic space $H_B$. These are different carriers and
+norms even though both arise on the noncompact face. The map $\Pi$
+cannot simply be composed with that radial embedding. Nor has its
+compact tensor image been identified with the continued Casimir
+response $R_+[\nu,+]=\Phi_{+,\nu}\otimes e_+$ and its partner.
+
+The arithmetic source Gram on this radial range is already known and
+must not be posed as a fresh existence problem. In the disk convention
+used here the normalized Cayley boundary embedding is
+\[
+ (\mathcal B_\omega f)(u)=\frac{1}{\sqrt\pi(u+i)}
+       f\!\left(\frac{u-i}{u+i}\right).
+\]
+The change of angular variable satisfies
+$|\mathrm d\arg((u-i)/(u+i))|=2\,\mathrm du/(1+u^2)$; hence this
+map preserves the disk Hardy norm with normalized circle measure.
+It also carries multiplication by $\theta_\omega$ to multiplication
+by $\Theta_\omega$, so it identifies their model subspaces. With the
+unitary signed radial coordinate map $\mathcal U_{\rm sp}$ of
+\cite{Intertwiner}, the existing isometric adjoint is therefore
+\begin{equation}
+ J_\omega=\mathcal U_{\rm sp}^*\mathcal B_\omega,
+ \qquad J_\omega^*J_\omega=I_{\Hh_\omega}.
+ \label{eq:radialarithmeticanchor}
+\end{equation}
+This is an identity in the original arithmetic norm. In the original
+upper-half-plane convention $\mathcal B_\omega$ is simply the boundary
+inclusion and the formula reduces to the one already proved there.
+
+There is a direct way to state the remaining identification without
+requiring monomial coefficients. The original arithmetic model has
+the total kernel family
+\begin{equation}
+ k_w^\omega(\lambda)
+  =\frac{1-\overline{\theta_\omega(w)}\theta_\omega(\lambda)}
+         {1-\bar w\lambda},\qquad |w|<1.
+ \label{eq:arithmetickernelfamily}
+\end{equation}
+Its actual radial packet family $g_w=J_\omega k_w^\omega$ thus obeys
+\begin{equation}
+ \ip{g_w}{g_z}_{H_{\rm W}}
+   =\frac{1-\theta_\omega(z)\overline{\theta_\omega(w)}}
+          {1-z\bar w}. \label{eq:radialpacketgram}
+\end{equation}
+Equation \eqref{eq:radialarithmeticanchor} proves this equality for the
+whole model space, not just finitely many computed roots.
+For its actual compact packet images $h_w=C_\omega k_w^\omega$, the
+identity to establish is exactly
+\begin{equation}
+ \boxed{\ip{h_w}{h_z}_+
+  =\frac{1-\theta_\omega(z)\overline{\theta_\omega(w)}}
+         {1-z\bar w}\quad(z,w\in\mathbb D).}
+ \label{eq:actualcrossgram}
+\end{equation}
+If those images are first specified only as a labeled compact family,
+this identity itself makes their linear synthesis well-defined on
+the source kernel span and extends it isometrically. No assertion of
+admission for infinite sums is needed beforehand. At $w=z=0$ it gives
+the requested compact norm immediately; a countable dense set of
+kernel labels also suffices to construct the full isometry. It must
+agree with the manuscript's specified readout on its core to identify
+that readout, rather than construct an unrelated Hilbert-space copy.
+
+Thus the source isometry \eqref{eq:radialarithmeticanchor} and radial
+Gram \eqref{eq:radialpacketgram} are retained as proved. Equality of
+the compact Gram with this same radial Gram would give
+\eqref{eq:actualcrossgram} immediately. The inspected root-core
+argument instead completes analytic germs in a sum of pullback norms;
+it does not establish that its compact pairing equals
+\eqref{eq:radialpacketgram}. Analytic uniqueness identifies germs,
+but does not identify those Hilbert pairings. This is the specific
+identification that the explicit holomorphic calculation
+\eqref{eq:computedcrossgram} does not yet supply for the radial family
+$g_w$. It is not a new
+support-width or continuation condition. A separately proved global
+arithmetic Gram factorization of \eqref{eq:retained} remains an
+alternative route and need not pass through this model-kernel test.
+
+\section{An exact counterexample to the unqualified inference}
+The following is a test of the graph-norm argument, not an arithmetic
+counterexample and not a proposed replacement kernel.
+
+\begin{proposition}[Graph isometry need not preserve the determinant class]
+There are a positive closed injective $C$ and an injective
+$B\in\Schat_2(\ell^2(\mathbb N_0))$ such that $B$ preserves $\Dom C$
+and is bounded in graph norm, but its graph restriction is not compact.
+Every finite coordinate compression nevertheless has identical
+regularized determinants in the original and graph coordinates.
+\end{proposition}
+\begin{proof}
+For the standard orthonormal basis $e_n$, set
+\begin{equation}
+ a_n=2(n+1)!,\quad Ce_n=\sqrt{a_n^2-1}\,e_n,\quad
+ Be_n=\frac1{n+2}e_{n+1},\quad n\ge0, \label{eq:example}
+\end{equation}
+with $C$ on its maximal diagonal domain. Then
+\[
+ \norm B_2^2=\sum_{n\ge0}\frac1{(n+2)^2}=\frac{\pi^2}{6}-1,
+ \qquad \norm{B^k}=\frac1{(k+1)!}.
+\]
+In particular $B$ is compact and has spectrum $\{0\}$. Its graph norm
+is $\norm x_{\Ee}^2=\sum_n a_n^2|x_n|^2$, so
+$f_n=e_n/a_n$ is a graph-orthonormal basis. Direct calculation gives
+\begin{equation}
+ B_{\Ee}f_n=f_{n+1}. \label{eq:unilateral}
+\end{equation}
+This proves domain preservation and graph boundedness. It also proves
+noncompactness: the images of the orthonormal sequence have mutual
+distance $\sqrt2$. Its graph Hilbert--Schmidt sum is infinite.
+
+In both norms the compression to the first $N$ basis vectors is strictly
+triangular with zero diagonal. Thus
+$\det{}_2(I-zB_N)=1$ in either set of coordinates for every finite $N$.
+In the graph limit, however, the operator is the unilateral shift and is
+not in $\Schat_2$. Its $\det_2$ is not defined. The source determinant
+remains identically one.
+\end{proof}
+
+This example satisfies density, injectivity, a positive graph norm,
+domain preservation, exact intertwining, and graph boundedness.
+The missing hypothesis is graph compactness/Schatten control, not an
+arithmetic width bound. Finite determinant preservation cannot supply
+that hypothesis by itself.
+
+\section{The shorter route: no graph determinant is necessary}
+The arithmetic characteristic model already identifies the complete zero
+divisor. A confinement proof can therefore avoid transporting its entire
+determinant.
+
+\begin{theorem}[Rootwise compact confinement]\label{thm:rootwise}
+For each arithmetic root $\rho$, suppose the actual kernel construction
+gives a nonzero finite-norm vector $v_\rho$ in its positive compact carrier
+and its kernel-preserving transport satisfies
+\begin{equation}
+ U_K(a)v_\rho=a^{\rho-1/2}v_\rho,\qquad
+ U_K(a)^*U_K(a)=I\quad(a>0). \label{eq:rootwise}
+\end{equation}
+Then $\operatorname{Re}\rho=1/2$ for every arithmetic root.
+\end{theorem}
+\begin{proof}
+Taking norms in \eqref{eq:rootwise} gives
+\[
+ 0<\norm{v_\rho}^2
+   =a^{2\operatorname{Re}\rho-1}\norm{v_\rho}^2<\infty.
+\]
+Choose any $a\ne1$ to obtain the result.
+\end{proof}
+
+For the complete three-channel packet this is the $(1,1)$ entry of
+$W_\rho(a)^*G_\rho W_\rho(a)=G_\rho$, where
+$G_\rho=\iota_\rho^*\iota_\rho$ and
+$W_\rho=\operatorname{diag}(a^{\rho-1/2},a^{1/2-\bar\rho},
+a^{\bar\rho-\rho})$. Only $G_{\rho,11}>0$ is needed for this step;
+no uniform norm bound over roots, bounded inverse for the global root map,
+or independent positivity postulate is needed. The reciprocal and
+determinant-lock conditions remain part of how the packet is generated.
+
+The global joint Gram route \eqref{eq:retained}, the faithful all-time
+orbit route, and this rootwise route are alternatives. It would be
+incorrect to require the graph Hilbert--Schmidt estimate as an extra
+assumption after a direct global arithmetic Gram identity had already
+been independently proved.
+
+\section{Application to the existing proof and current outcome}
+In the grassroots manuscript \cite{Grassroots}, the common-carrier section
+defines readouts of analytic response germs. The root-core map sends an
+arithmetic root chain to their parameter jets. The graph-lift theorem then
+claims determinant preservation by bounded similarity after equipping
+that range with its pullback graph norm. The more extensive dual-graph
+version makes the same inference \cite{DualGraph}.
+
+Theorem \ref{thm:transfer} repairs the operator-theoretic statement.
+Theorems \ref{thm:adjoint} and \ref{thm:onevector} now remove the need
+for an independent graph Schatten estimate if the stated exact operator
+covariance and boundary-vector admission are established. A zero count
+alone does not prove those identities in the changed norm.
+
+For a closed actual readout $C_\omega$, a direct target is the following
+sum over a graph-orthonormal basis $(u_j)$:
+\begin{equation}
+ \sum_j\left(\norm{B_\omega u_j}_{\Hh_\omega}^2+
+       \norm{C_\omega B_\omega u_j}_{\Kk_+}^2\right)<\infty.
+ \label{eq:target}
+\end{equation}
+It is precisely the graph Hilbert--Schmidt condition, not a bound on
+arithmetic continuation. The new calculation reduces it to the explicit
+boundary vector \eqref{eq:boundaryvectors} once the same auxiliary
+transport is intertwined in both directions. The source fact
+$\norm k^2=\delta$ does not calculate $\norm{C_\omega k}^2$ in
+the compact carrier without a readout identity. Section
+\ref{sec:compactnorm} gives its coefficient formula, while Section
+\ref{sec:crossreading} gives the stronger shared-Gram route which
+eliminates both the coefficient calculation and the auxiliary
+covariance requirement for that norm step.
+
+The source audit therefore has a specific outcome. The off-diagonal note
+proves reducing closure on an already admitted range of $D$; the
+characteristic model gives the explicit $U_\gamma,k,\widetilde k$; the
+grassroots root map specifies analytic jets. The inspected proofs do not
+identify an actual $V_\gamma$ satisfying the two-sided graph covariance
+for this $C_\omega$, or calculate the compact norm of this boundary
+vector. The graph-scale equation is defined on the new graph; by itself
+it is not an estimate or adjoint identity relative to the original
+arithmetic Hilbert norm. These statements cannot be joined by silently
+changing the operator or Hilbert pairing.
+
+For the separate confinement step, the resulting arithmetic root readout
+must still intertwine with the kernel-preserving scale transport as in
+\eqref{eq:rootwise}. A unitary auxiliary boundary completion is not that
+identification: its rank-one difference was deliberately retained.
+Alternatively a direct proof of \eqref{eq:rootwise} avoids the entire
+graph determinant route.
+
+All results recorded in Section 1 remain in force together. The
+counterexample refutes only the unqualified graph-norm inference, not
+the global arithmetic continuation or intrinsic kernel positivity.
+
+\paragraph{Outcome.}
+Two-sided exact closure now proves graph Schatten control automatically;
+with the original arithmetic rank-one term retained, the estimate reduces
+to one explicit boundary-vector domain test under the auxiliary covariance
+hypothesis. Exact shared Gram packets close the norm and graph estimate
+directly; the ball-to-compact tensor construction already verifies that
+identity on its entire holomorphic source. The separate arithmetic
+isometric adjoint already supplies its exact radial packet Gram. What
+has not been identified is the compact readout's Gram with that same
+radial Gram for the specified Casimir/root response.
+Equation \eqref{eq:actualcrossgram}
+states that identification without demanding individual coefficients.
+The corresponding arithmetic/compact scale covariance also cannot be
+inferred merely by renaming a conjugated action. These concrete
+identifications are not proved here, and RH is not proved. No arithmetic
+data or closure axioms have been changed.
+
+\paragraph{Reproducible checks.}
+The accompanying \texttt{graph\_lift\_checks.py} and tests verify the
+finite shift and Jordan identities, the extra adjoint condition, and the
+good and bad rank-one graph sums with exact rational matrices. A rational
+finite Blaschke model checks the boundary completion and resolvent
+decomposition. The infinite-dimensional statements are proved above,
+not inferred from finite computations.
+The separate \texttt{compact\_boundary\_norm.py} checks the fixed
+multinomial pairing and weighted norm formula. Its optional arithmetic
+calculation certifies the source norm only; its requested-compact-norm
+field is explicitly uncomputed. The additional
+\texttt{cross\_reading\_checks.py} verifies exact moment ratios,
+mixed finite Gram entries, and shared null relations for the existing
+tensor map; it does not label that map as the arithmetic readout.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Simon} B. Simon, ``Notes on infinite determinants of Hilbert
+space operators,'' \emph{Advances in Mathematics} 24 (1977), 244--273.
+\href{https://doi.org/10.1016/0001-8708(77)90057-3}{doi:10.1016/0001-8708(77)90057-3}.
+\bibitem{Grassroots} K. J. Kreder III, \emph{Exact Spectral Closure of the
+$\mathbb{CH}^2/\mathbb{CP}^2$ Compact Dual}, August 2026, common-carrier,
+graph-lift, and kernel-core covariance sections.
+\bibitem{DualGraph} K. J. Kreder III, compact-dual graph revision,
+``Graph lift of the characteristic pencil.'' Source files for these
+working manuscripts are identified in the companion README.
+\bibitem{Schur} K. J. Kreder III, \emph{Arithmetic Compact-Kernel Schur
+Identification}, September 2026, exact cancellation, prefix compatibility,
+and all-mode admission.
+\bibitem{Width} K. J. Kreder III, \emph{Width Exhaustion and Compact-Kernel
+Transport}, September 2026, canonical gluing and translation transport.
+\bibitem{OffDiagonal} K. J. Kreder III, \emph{Off-Diagonal Closure and the
+Arithmetic Response}, September 2026, forced global response and
+two-sided dynamic closure.
+\bibitem{ModelDefect} K. J. Kreder III, \emph{Exact Model Leakage and
+Boundary Completion}, exact Hardy leakage and Clark boundary completion
+sections. Source labels are recorded in the companion README.
+\bibitem{CompactTower} K. J. Kreder III, \emph{Infinite Compact Carrier
+and Arithmetic Root Admission}, canonical positive completion and its
+degree-$3n$ section kernels.
+\bibitem{Reproduction} K. J. Kreder III, \emph{Exact Reproduction Across
+the $\mathbb{CH}^2/\mathbb{CP}^2$ Compact Dual}, September 2026,
+faithful tensor-response map and kernel Gram identity.
+\bibitem{Intertwiner} K. J. Kreder III, explicit-kernel-core intertwiner
+revision, radial Casimir bridge and characteristic-model coisometry.
+\bibitem{Ross} W. T. Ross, \emph{Helsinki Lectures on Model Spaces},
+2013, kernel functions and Clark spectral theory.
+\href{https://facultystaff.richmond.edu/~wross/PDF/Helsinki.pdf}{Author's lecture notes}.
+\end{thebibliography}
+\end{document}

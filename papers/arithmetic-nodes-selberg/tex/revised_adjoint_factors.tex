@@ -1,0 +1,265 @@
+\section{Explicit adjoint factors from the arithmetic coefficients}
+\label{sec:constructedfactors}
+We now construct actual factors in two proved cases: every shifted quadratic
+Hermite matrix, and the first three dimensions of each logarithmic-moment
+family. Their uniform extension in matrix dimension is stated separately.
+All adjoints below are for the positive Euclidean inner product.
+
+\subsection{Every shifted quadratic: factors, polar decomposition, and path}
+Recall $\gamma_n=G^{(n)}(0)>0$. Theorem~\ref{thm:shiftedtwo} proves
+\begin{equation}
+ \delta_n=\gamma_{n+1}^2-\gamma_n\gamma_{n+2}>0
+ \qquad(n\ge0).
+\end{equation}
+Define, directly from these coefficients,
+\begin{equation}\label{eq:factorparameters}
+ m_n=-\frac{\gamma_{n+1}}{\gamma_{n+2}},\qquad
+ r_n=\frac{\sqrt{\delta_n}}{\gamma_{n+2}}>0,\qquad
+ \tau_n=\frac{m_n}{r_n}=-\frac{\gamma_{n+1}}{\sqrt{\delta_n}}.
+\end{equation}
+The coefficient-built Hermite matrix of $J^{2,n}$ is
+\begin{equation}\label{eq:quadraticGram}
+ \mathsf K_n=2\begin{pmatrix}1&m_n\\m_n&m_n^2+r_n^2\end{pmatrix}.
+\end{equation}
+Indeed its Newton sums are $p_0=2$, $p_1=2m_n$, and
+$p_2=2(m_n^2+r_n^2)$. This calculation requires no zero locations.
+Use the positive diagonal normalization
+\begin{equation}\label{eq:quadraticnormalization}
+ D_n=\operatorname{diag}(2,2r_n^2),\qquad
+ A_n=D_n^{-1/2}\mathsf K_nD_n^{-1/2}
+ =\begin{pmatrix}1&\tau_n\\\tau_n&1+\tau_n^2\end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Constructed determinant-one adjoint factors]
+\label{thm:explicitquadraticfactors}
+For every $n\ge0$, the matrices
+\begin{align}
+ S_n&=\begin{pmatrix}1&\tau_n\\0&1\end{pmatrix},\notag\\
+ P_n&=\frac1{\sqrt{\tau_n^2+4}}
+       \begin{pmatrix}2&\tau_n\\\tau_n&\tau_n^2+2\end{pmatrix},\notag\\
+ U_n&=\frac1{\sqrt{\tau_n^2+4}}
+       \begin{pmatrix}2&\tau_n\\-\tau_n&2\end{pmatrix}
+       \label{eq:explicitfactors}
+\end{align}
+satisfy the exact identities
+\begin{equation}\label{eq:factoridentities}
+ S_n^*S_n=A_n=P_n^2,\qquad P_n=P_n^*>0,\qquad
+ U_n^*U_n=I,\qquad S_n=U_nP_n.
+\end{equation}
+Each of $S_n,S_n^*,P_n,U_n,A_n$ has determinant one.
+Replacing $\tau_n$ by $t\tau_n$, $0\le t\le1$, gives explicit paths from
+the identity preserving all these identities and determinants.
+\end{theorem}
+\begin{proof}
+All entries are well-defined because the strict inequality $\delta_n>0$
+has already been proved independently of this factorization. Matrix
+multiplication gives \eqref{eq:factoridentities}. Alternatively,
+$\det A_n=1$ and Cayley--Hamilton give
+$(A_n+I)^2=(\Tr A_n+2)A_n$, so
+$P_n=(A_n+I)/\sqrt{\Tr A_n+2}$ squares to $A_n$.
+Its first diagonal entry and determinant are positive, so it is positive
+definite. The remaining determinants follow directly from
+\eqref{eq:explicitfactors}. The same computations hold for any real value
+of $\tau_n$, proving the path statement.
+\end{proof}
+Thus the adjoint pair $S_n,S_n^*$, the self-adjoint factor $P_n$, and the
+inverse-adjoint transfer $U_n^{-1}=U_n^*$ are all constructed explicitly.
+These are different matrices, with their roles fixed by
+\eqref{eq:factoridentities}.
+
+\begin{proposition}[An unconditional closed operator from the factors]
+\label{prop:directsumfactors}
+On $\mathcal H=\ell^2(\mathbb N_0;\C^2)$ define
+\begin{equation}
+ \mathcal S=\bigoplus_{n\ge0}S_n,\qquad
+ \Dom\mathcal S=\left\{v\in\mathcal H:
+             \sum_n\norm{S_nv_n}^2<\infty\right\}.
+\end{equation}
+Then $\mathcal S$ is closed and densely defined,
+$\mathcal S^*=\bigoplus_nS_n^*$ on its maximal domain, and
+\begin{equation}\label{eq:directsumadjoint}
+ \mathcal S=\mathcal U\mathcal P,\qquad
+ \mathcal U=\bigoplus_nU_n\ \hbox{unitary},\qquad
+ \mathcal P=\bigoplus_nP_n=\mathcal P^*\ge0.
+\end{equation}
+Moreover
+\begin{equation}
+ \mathcal S^*\mathcal S=\mathcal P^2=\bigoplus_nA_n,
+ \quad
+ \Dom(\mathcal S^*\mathcal S)=
+ \left\{v\in\mathcal H:\sum_n\norm{A_nv_n}^2<\infty\right\}.
+\end{equation}
+All finite cutoffs containing complete blocks have determinant one for
+each of these matrices.
+\end{proposition}
+\begin{proof}
+Orthogonal direct sums of the finite positive self-adjoint $P_n$, with
+the stated maximal square-summability domain, are positive self-adjoint.
+The $U_n$ give a bounded unitary direct sum, and
+$\norm{P_nv_n}=\norm{S_nv_n}$ proves equality of the domains and the polar
+identity. This gives closedness; finite-support vectors give density.
+Testing the adjoint against such vectors gives the asserted maximal
+adjoint domain. The product identity follows blockwise. If
+$\sum\norm{A_nv_n}^2<\infty$, Cauchy--Schwarz gives
+$\sum\norm{S_nv_n}^2=\sum\langle v_n,A_nv_n\rangle<\infty$,
+which verifies the product domain. The determinant assertion is the finite
+product of the block determinants.
+\end{proof}
+There is no ordinary infinite Fredholm determinant claimed here. In fact
+$|\tau_n|>1$, since $0<\delta_n<\gamma_{n+1}^2$, so
+$\mathcal S-I$ is not compact: it sends the unit vectors in the second
+coordinate of each block to mutually orthogonal vectors of norm greater
+than one. This constructed operator encodes the proved quadratic
+inequalities; no identity with the full completed zeta divisor is asserted.
+Indeed $\mathcal P$ and $\mathcal S^*\mathcal S$ do not have compact
+resolvent. Each positive determinant-one two-dimensional block has an
+eigenvalue at most one, giving infinitely many mutually orthogonal
+eigenvectors of bounded energy. Thus these operators cannot serve as the
+Hilbert--Schmidt-resolvent operator required in the zeta bridge.
+
+\subsection{A recursive factorization of the logarithmic-moment matrices}
+Fix $\epsilon\in\{0,1\}$ and write $b_{ij}=c_{i+j+\epsilon}$.
+When the previous pivots are positive, define
+\begin{align}
+ h_j&=b_{jj}-\sum_{k<j}h_k\ell_{jk}^2,\notag\\
+ \ell_{jj}&=1,\qquad
+ \ell_{ij}=\frac{b_{ij}-\sum_{k<j}h_k\ell_{ik}\ell_{jk}}{h_j}
+ \quad(i>j).\label{eq:arithLDL}
+\end{align}
+All entries are real. For the leading $d$-dimensional block let
+$L_d=(\ell_{ij})$ be unit lower triangular and
+$D_d=\operatorname{diag}(h_0,\ldots,h_{d-1})$.
+
+\begin{proposition}[Compatible determinant-one factors]
+\label{prop:pivotfactors}
+If $h_0,\ldots,h_{d-1}>0$, then
+\begin{align}
+ B_d^{(\epsilon)}&=L_dD_dL_d^*,\notag\\
+ S_d&=D_d^{1/2}L_d^*D_d^{-1/2},\notag\\
+ A_d&=D_d^{-1/2}B_d^{(\epsilon)}D_d^{-1/2}=S_d^*S_d.
+ \label{eq:pivotfactorization}
+\end{align}
+The factors $S_d$ are upper triangular with every diagonal entry equal to
+one. Hence $\det S_d=\det A_d=1$. Whenever the construction extends, its
+leading corners agree with the previous factors and Gram matrices.
+The path $S_d(t)=I+t(S_d-I)$, $0\le t\le1$, has determinant one and
+$A_d(t)=S_d(t)^*S_d(t)>0$ throughout.
+\end{proposition}
+\begin{proof}
+Eliminating one column at a time gives the first identity by induction
+using \eqref{eq:arithLDL}. The second and third then follow by
+multiplication. The entries of each leading corner use only its own
+coefficients and preceding pivots, so they are independent of a later
+dimension. Unit triangularity proves every determinant assertion, including
+the path statement. The factors are invertible, so their adjoint products
+are positive definite.
+\end{proof}
+This diagonal congruence is essential for compatibility. Rescaling each
+$B_d$ by its own scalar determinant root generally changes the earlier
+corners. Congruence preserves inertia, so it cannot repair a negative
+pivot. If an exact leading pivot vanishes, this nonsingular recursion must
+stop; if a pivot is negative, a signed factorization is possible but is
+not a positive adjoint product.
+
+For a three-dimensional block
+$B=(b_{i+j})_{0\le i,j<3}$, the formulas are especially explicit:
+\begin{align}
+ h_0&=b_0,\qquad h_1=b_2-\frac{b_1^2}{b_0},\notag\\
+ v&=b_3-\frac{b_1b_2}{b_0},\qquad
+ h_2=b_4-\frac{b_2^2}{b_0}-\frac{v^2}{h_1},\label{eq:threepivots}\\
+ S&=\begin{pmatrix}
+ 1&\dfrac{b_1}{\sqrt{h_0h_1}}&\dfrac{b_2}{\sqrt{h_0h_2}}\\[5pt]
+ 0&1&\dfrac{v}{\sqrt{h_1h_2}}\\[5pt]
+ 0&0&1
+ \end{pmatrix}.\label{eq:threefactor}
+\end{align}
+Once the three pivots are proved positive, this is an actual factor and
+its exact adjoint is its transpose. Its Gram matrix is precisely
+$D^{-1/2}BD^{-1/2}$, with $D=\operatorname{diag}(h_0,h_1,h_2)$.
+
+\begin{theorem}[Certified arithmetic factors through dimension three]
+\label{thm:certifiedthreefactors}
+For $\epsilon=0,1$, both $B_3^{(\epsilon)}$ are positive definite.
+Set $E=\operatorname{diag}(1,100,10000)$ and
+$\widetilde B^{(\epsilon)}=100^\epsilon E B_3^{(\epsilon)}E$.
+Its three LDL pivots satisfy the following strict lower bounds:
+\begin{equation}\label{eq:certifiedpivots}
+ \begin{array}{c|ccc}
+ \epsilon&\widetilde h_0&\widetilde h_1&\widetilde h_2\\\hline
+ 0&1/10&13/100&3/100\\
+ 1&9/100&7/100&1/125
+ \end{array}
+ \qquad\text{(each entry is a strict lower bound).}
+\end{equation}
+Consequently \eqref{eq:threefactor} constructs real adjoint factors for
+both families, with the exact identities \eqref{eq:pivotfactorization}
+and determinant one at dimensions $1,2,3$.
+\end{theorem}
+\begin{proof}
+Appendix~\ref{app:adjointcertificate} encloses $a_0,\ldots,a_6$ by exact
+integer interval integration, including all infinite theta and integration
+tails. Interval power-series division then encloses $c_0,\ldots,c_5$.
+The exact LDL recursion proves each comparison in
+\eqref{eq:certifiedpivots}, before using a pivot as a divisor or taking its
+square root. Thus the signs needed for the factorization are proved
+independently of the factorization itself. Positive diagonal congruence
+transfers positivity to the unscaled arithmetic matrices, and
+Proposition~\ref{prop:pivotfactors} gives the factors and identities.
+\end{proof}
+
+Positive diagonal conditioning does not change the pivot-normalized factor.
+Indeed under $B\mapsto kEBE$ with $k>0$ and $E$ positive diagonal, its
+upper Cholesky factor changes as $R\mapsto\sqrt k\,RE$, while
+$h_j\mapsto kE_{jj}^2h_j$. These changes cancel in $S=RD^{-1/2}$.
+The exact factors for the original $B_3^{(\epsilon)}$ therefore have the
+following rational enclosures for their only three nonzero off-diagonal
+entries:
+\begin{center}\small
+\begin{tabular}{c c c c}
+\toprule
+$\epsilon$ & $S_{01}$ & $S_{02}$ & $S_{12}$\\
+\midrule
+0 & $[0.839801,0.839802]$ & $[3.945152,3.945153]$ & $[5.848630,5.848631]$\\
+1 & $[2.638266,2.638267]$ & $[19.960357,19.960359]$ & $[9.459550,9.459552]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every decimal endpoint is an exact rational with denominator $10^6$.
+The diagonal entries are exactly one and the entries below it are exactly
+zero. The factor is defined by the integrals and radicals in
+\eqref{eq:threepivots}--\eqref{eq:threefactor}; choosing arbitrary points
+from these enclosures would not preserve its exact arithmetic identity.
+
+\subsection{Why adjoint pairs and self-adjoint factors have different nesting}
+For each positive determinant-one matrix $A_d$, a positive self-adjoint
+factor $A_d^{1/2}$ exists and also has determinant one. Those square roots
+generally do not have compatible leading corners, even when the matrices
+$A_d$ do.
+
+\begin{proposition}[Self-adjoint nesting obstruction]\label{prop:sqrtnesting}
+Suppose $P_{d+1}$ is Hermitian with leading block $P_d$, and $P_{d+1}^2$
+has leading block $P_d^2$, for every $d\ge1$. If also $\det P_d=1$
+for every $d$, then $P_d=I_d$ for every $d$.
+\end{proposition}
+\begin{proof}
+Write $P_{d+1}=\begin{psmallmatrix}P_d&v\\v^*&p\end{psmallmatrix}$.
+The leading block of its square is $P_d^2+vv^*$, so $v=0$.
+Since $P_1=1$ and each determinant equals one, induction forces $p=1$
+and hence every $P_d=I_d$.
+\end{proof}
+Thus the nontrivial compatible construction uses the adjoint pair
+$S_d,S_d^*$ and the self-adjoint Gram matrix $A_d=S_d^*S_d$.
+The factor itself need not be self-adjoint. The separate block construction
+in Proposition~\ref{prop:directsumfactors} permits self-adjoint factors
+because its compatibility is through complete independent blocks.
+
+\paragraph{The exact all-dimension obligation.}
+The recursion \eqref{eq:arithLDL} specifies the desired arithmetic factors,
+but constructs positive factors only through the pivots whose signs have
+been established. Proving these signs for every index would complete the
+logarithmic-moment route. Determinant one of a normalized factor is an exact
+invariant of the construction, not a proof that all remaining square roots
+are real. Equivalently, if a fixed Hermitian matrix has every leading
+principal determinant equal to one, elimination gives all pivots equal to
+one and proves positivity; it remains necessary to establish that property
+for the arithmetic matrix without assuming it.

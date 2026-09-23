@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={The CH2/CP2 Compact-Dual Object: A Minimal Rank-Two Constructor for Reductive Lie Symmetry},
+  pdfauthor={Karl J. Kreder III},
+  pdfsubject={Compact duality and the construction of connected reductive Lie symmetry},
+  pdfkeywords={compact duality, reductive Lie groups, root data, Dynkin diagrams, diagram folding}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\g}[1]{\mathfrak{#1}}
+
+\title{\textbf{The \(\CH^2/\CP^2\) Compact-Dual Object}\\
+\large A Minimal Rank-Two Constructor for Reductive Lie Symmetry}
+\author{Karl J. Kreder III}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We regard the Hermitian symmetric pair
+\[
+  \CH^2=\SU(2,1)/S(\Uu(2)\times\Uu(1)),
+  \qquad
+  \CP^2=\SU(3)/S(\Uu(2)\times\Uu(1))
+\]
+as one marked compact-dual datum with common isotropy, complexification
+\(\g{sl}_3(\C)\), and tangent summands related by \(\g p\mapsto i\g p\).
+It contains type \(A_2\), a marked \(A_1\) stabilizer, and a central
+\(\g u(1)\).
+
+We define a constructor in which finite Cartan data are assembled from
+rank-two local relations, admissible diagram folding, torus adjunction, and
+central quotient.  The \(A_2\) seed is minimal: rank one contains no
+interaction between distinct simple roots, while \(A_2\) is the smallest
+irreducible finite rank-two root system.  The Chevalley--Serre presentation
+reconstructs every simply-laced finite Cartan matrix from \(A_2\) edge data and
+commuting nonedge data.  The foldings
+\[
+  D_{n+1}\!\to B_n,\quad A_{2n-1}\!\to C_n,\quad
+  E_6\!\to F_4,\quad D_4\!\to G_2
+\]
+recover the remaining finite crystallographic types.  Torus adjunction,
+simply connected compact integration, and finite central quotient then give
+every connected compact reductive Lie group.  Real forms require an additional
+conjugate-linear involution; the geometry directly realizes only the compact and
+Hermitian noncompact \(A_2\) forms.  The tangent carrier \(\C^2\) is
+quaternionic under the derived stabilizer \(\SU(2)\cong\Sp(1)\).  The result is
+a precise synthesis of classical classification theorems.
+
+\medskip
+\noindent\textbf{Keywords:} compact duality, reductive Lie groups, root data,
+Dynkin diagrams, diagram folding, Hermitian symmetric spaces.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification:}
+22E15, 17B20, 53C35.
+\end{abstract}
+
+\section{Introduction}
+
+Finite-dimensional reductive Lie symmetry is classified at three distinct
+levels.  A Cartan matrix or root datum determines infinitesimal commutator
+relations.  A real structure selects a real form of the resulting complex Lie
+algebra.  A lattice and a central quotient determine the global Lie group.
+Conflating these levels turns a graphical observation about Dynkin diagrams into
+an incorrect group-level claim.
+
+This paper asks a narrower construction question:
+
+\begin{quote}
+What is the smallest geometric datum that contains a nonabelian rank-one
+carrier, an abelian phase direction, and a genuine interaction between two
+simple-root generators, and from which all connected compact reductive Lie
+groups can be reconstructed by stated operations?
+\end{quote}
+
+The answer developed here is the marked \(A_2\) datum carried by the
+\(\CH^2/\CP^2\) compact-dual object.  The word \emph{object} refers to the
+ordered dual datum defined in Section~\ref{sec:geometry}; it does not identify
+the compact and noncompact manifolds as topological spaces.
+
+The proof has four ingredients.  First, the common complexification of the two
+presentations is \(\g{sl}_3(\C)\), whose based root system is \(A_2\).
+Second, the Chevalley--Serre presentation is local in pairs of simple roots:
+an edge contributes an \(A_2\) relation and a nonedge contributes an
+\(A_1\sqcup A_1\) commuting relation.  Third, orbit folding of simply-laced
+root systems produces the non-simply-laced finite types.  Fourth, the structure
+theorem for connected compact Lie groups adds central tori and finite central
+quotients.
+
+All classification results used in that chain are classical
+\cite{Bourbaki,BrockerTomDieck,Humphreys,OnishchikVinberg,Serre}.  The contribution here is the
+definition of the constructor, the proof of its minimality in that category,
+and the identification of its seed with one compact-dual geometry.  No claim is
+made that the pair of manifolds literally contains every Lie group, or that
+real forms and global topology arise without additional data.
+
+\section{The marked compact-dual datum}
+\label{sec:geometry}
+
+Let \(V=\C^3\), and give \(V\) the two Hermitian forms
+\[
+  h_+(z,z)=|z_1|^2+|z_2|^2+|z_3|^2,
+  \qquad
+  h_-(z,z)=|z_1|^2+|z_2|^2-|z_3|^2.
+\]
+Let \(L_0=\C e_3\).  The compact and noncompact presentations are
+\[
+  X_+=\CP^2=\mathbb P(V),
+  \qquad
+  X_-=\CH^2=\{L\in\mathbb P(V):h_-|_L<0\}.
+\]
+Both are homogeneous at \(L_0\):
+\[
+  X_+=\SU(3)/K,
+  \qquad
+  X_-=\SU(2,1)/K,
+  \qquad
+  K=S(\Uu(2)\times\Uu(1))\cong\Uu(2).
+\]
+The effective holomorphic symmetry groups are the corresponding projective
+groups \(\PU(3)\) and \(\PU(2,1)\).  We use the special-unitary covers above so
+that the common stabilizer and its representations remain explicit.
+
+\begin{definition}[Compact-dual object]
+The marked compact-dual object is the datum
+\[
+  \mathcal X_{\mathrm{CD}}
+  =
+  (X_-,X_+;K,L_0,\g g_-,\g g_+,\g g_{\C}),
+\]
+where
+\[
+  \g g_-=\g{su}(2,1),\qquad
+  \g g_+=\g{su}(3),\qquad
+  \g g_{\C}=\g{sl}_3(\C),
+\]
+and the two real forms contain the same marked isotropy algebra
+\(\g k=\g s(\g u(2)\oplus\g u(1))\cong\g u(2)\).
+\end{definition}
+
+\begin{proposition}[Cartan compact duality]
+\label{prop:cartandual}
+Inside \(\g g_{\C}\), there is a Cartan decomposition
+\[
+  \g g_-=\g k\oplus\g p
+\]
+for which
+\[
+  \g g_+=\g k\oplus i\g p.
+\]
+Both real algebras complexify to \(\g{sl}_3(\C)\), and their symmetric-space
+curvature tensors have opposite sign under \(\g p\mapsto i\g p\).
+\end{proposition}
+
+\begin{proof}
+Let the Cartan involution of \(\g{su}(2,1)\) be induced by the decomposition
+\(V=\C^2\oplus L_0\).  Its fixed algebra is
+\(\g k=\g s(\g u(2)\oplus\g u(1))\), and its \((-1)\)-eigenspace is
+\(\g p\).  The bracket relations are
+\[
+ [\g k,\g k]\subseteq\g k,\qquad
+ [\g k,\g p]\subseteq\g p,\qquad
+ [\g p,\g p]\subseteq\g k.
+\]
+Consequently \(\g k\oplus i\g p\) is a real Lie algebra because
+\([i\g p,i\g p]=-[\g p,\g p]\).  Direct comparison with the
+positive-definite Hermitian form identifies it with \(\g{su}(3)\).
+Both are real forms of \(\g{sl}_3(\C)\).  The curvature of a Riemannian
+symmetric space is expressed at the origin by a fixed sign multiple of
+\([[X,Y],Z]\); replacing \(X,Y\in\g p\) by \(iX,iY\) reverses that sign.
+This is the standard Cartan compact-dual construction
+\cite[Ch.~V]{Helgason}.
+\end{proof}
+
+\begin{proposition}[The marked \(A_2\), \(A_1\), and torus data]
+\label{prop:markeddata}
+The complex algebra \(\g g_{\C}\) has a based root system of type \(A_2\).
+The derived isotropy algebra marks an \(A_1\) subsystem, while the center of
+\(\g k\) supplies one \(\g u(1)\) direction.  Moreover,
+\[
+  T_{L_0}X_\pm
+  \cong
+  \Hom(L_0,V/L_0)
+  \cong\C^2
+\]
+as a \(K\)-module.
+\end{proposition}
+
+\begin{proof}
+For the diagonal Cartan subalgebra of traceless matrices, set
+\(\alpha_1=\varepsilon_1-\varepsilon_2\) and
+\(\alpha_2=\varepsilon_2-\varepsilon_3\).  Their Cartan matrix is
+\[
+  A_2=
+  \begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+The root spaces for \(\pm\alpha_1\) lie in
+\(\g k_{\C}=\g s(\g{gl}_2(\C)\oplus\g{gl}_1(\C))\); they generate the
+marked \(\g{sl}_2(\C)\) subsystem.  The decomposition
+\[
+  \g k\cong\g{su}(2)\oplus\g u(1)
+\]
+gives the rank-one semisimple and central directions.  Finally, the tangent
+space to projective space at a line \(L_0\) is canonically
+\(\Hom(L_0,V/L_0)\), which has complex dimension two.  The same isotropy
+representation occurs on both compact-dual presentations.
+\end{proof}
+
+\section{Exponential closure in the marked torus}
+
+The compact/noncompact distinction already appears in rank one, but it must be
+stated at the level of a whole torus rather than of an arbitrary
+one-parameter subgroup.
+
+\begin{proposition}[Compact and split exponential data]
+\label{prop:exp}
+Let \(T\) be a compact torus with Lie algebra \(\g t\).  Its exponential map is
+surjective and has a full lattice
+\[
+  \ker(\exp_T)=2\pi\Lambda_T\subset\g t.
+\]
+For the split torus \(A=(\R_{>0})^r\), the exponential map
+\(\R^r\to A\) is an isomorphism and has zero kernel.  In a primitive rank-one
+lattice direction these become
+\[
+  \R\longrightarrow\R_{>0},\quad t\longmapsto e^t,
+  \qquad
+  \R\longrightarrow\Uu(1),\quad t\longmapsto e^{it},
+\]
+with kernels \(0\) and \(2\pi\Z\), respectively.
+\end{proposition}
+
+\begin{proof}
+The first statement is the standard description
+\(T\cong\g t/(2\pi\Lambda_T)\), where \(\Lambda_T\) is the cocharacter
+lattice.  The coordinatewise real exponential is a diffeomorphism
+\(\R^r\to(\R_{>0})^r\).  Restricting to a primitive cocharacter gives the
+displayed rank-one formulas.
+\end{proof}
+
+\begin{remark}[The necessary qualification]
+An arbitrary one-parameter subgroup of a higher-dimensional compact torus can
+be injective with dense image.  Periodicity holds in directions rational with
+respect to \(\Lambda_T\), not for every \(X\in\g t\).  Thus Euler's identity
+\(e^{2\pi i}=1\) is the normalized rank-one model of compact closure, while the
+coordinate-free datum is the full cocharacter lattice.
+\end{remark}
+
+If \(X^2=I\), the same continuation is visible in the elementary identities
+\[
+  e^{tX}=\cosh(t)I+\sinh(t)X,
+  \qquad
+  e^{tiX}=\cos(t)I+i\sin(t)X.
+\]
+These formulas explain the local line/circle relation; they are not used as a
+substitute for the global lattice in Proposition~\ref{prop:exp}.
+
+\section{The constructor category}
+\label{sec:constructor}
+
+\begin{definition}[Finite Cartan datum]
+A finite Cartan datum is a pair \((I,A)\), where \(I\) is finite and
+\(A=(a_{ij})_{i,j\in I}\) is a symmetrizable generalized Cartan matrix:
+\[
+  a_{ii}=2,\qquad a_{ij}\in\Z_{\leq0},\qquad
+  a_{ij}=0\Longleftrightarrow a_{ji}=0.
+\]
+It is of \emph{finite type} when there is a positive diagonal matrix \(D\) for
+which \(DA\) is symmetric positive definite.
+It is \emph{simply laced} when every nonzero off-diagonal entry is \(-1\).
+\end{definition}
+
+\begin{definition}[Rank-two local assembly]
+\label{def:assembly}
+Let \(\Gamma\) be a finite simple graph with vertex set \(I\).  Its
+simply-laced local assembly is
+\[
+  a_{ij}=
+  \begin{cases}
+    2,&i=j,\\
+    -1,&\{i,j\}\text{ is an edge of }\Gamma,\\
+    0,&\text{otherwise}.
+  \end{cases}
+\]
+Each vertex carries the marked \(A_1\) datum of
+Proposition~\ref{prop:markeddata}; each edge carries a copy of the \(A_2\)
+matrix; and each nonedge carries the commuting \(A_1\sqcup A_1\) relation.
+Copies are labeled independently, so either \(A_2\) node may be identified
+with a given vertex.
+The assembly is \emph{finite admissible} when \(A_\Gamma\) is positive
+definite.
+\end{definition}
+
+The associated complex Lie algebra is defined by generators
+\(e_i,f_i,h_i\) and the Chevalley--Serre relations
+\begin{align}
+ [h_i,h_j]&=0,&
+ [h_i,e_j]&=a_{ij}e_j,&
+ [h_i,f_j]&=-a_{ij}f_j,\label{eq:serre1}\\
+ [e_i,f_j]&=\delta_{ij}h_i,&
+ (\ad e_i)^{1-a_{ij}}e_j&=0,&
+ (\ad f_i)^{1-a_{ij}}f_j&=0
+ \quad(i\ne j).\label{eq:serre2}
+\end{align}
+This is an assembly of presentations, not a free amalgam of Lie algebras.
+The nonedge relations in \eqref{eq:serre2} are indispensable.
+
+\begin{remark}[Recipe versus seed]
+The graph \(\Gamma\) is the finite assembly instruction.  It specifies which
+copies of the local relation block are used and how their marked vertices are
+identified; it is not claimed to be generated without input.  The universality
+statement is that no additional kind of simply-laced rank-two relation is
+needed.  Finite admissibility is a property to be checked on the assembled
+matrix.
+\end{remark}
+
+\begin{definition}[Allowed constructor operations]
+The constructor uses the following operations:
+\begin{enumerate}[label=\textup{(O\arabic*)}]
+\item finite direct sum of Cartan data and direct product of groups;
+\item finite admissible rank-two local assembly as in
+      Definition~\ref{def:assembly};
+\item admissible finite diagram folding, retaining orbit lengths;
+\item adjunction of finite products of the central \(\Uu(1)\) seed;
+\item integration of each compact simple Lie algebra to its simply connected
+      compact group, followed by product with a torus and quotient by a finite
+      central subgroup.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Minimal interacting seed]
+\label{thm:minimal}
+A connected finite Cartan datum with two distinct interacting simple roots has
+rank at least two.  Among irreducible reduced finite root systems of rank two,
+\(A_2\) is uniquely minimal by number of roots and by dimension of the
+associated complex simple Lie algebra:
+\[
+\begin{array}{c|ccc}
+ \text{type}&A_2&B_2=C_2&G_2\\ \hline
+ |\Phi|&6&8&12\\
+ \dim\g g_{\C}&8&10&14.
+\end{array}
+\]
+Consequently the marked \(A_2\) datum of
+\(\mathcal X_{\mathrm{CD}}\) is a minimal connected interaction seed for
+operations \textup{(O1)--(O5)}.
+\end{theorem}
+
+\begin{proof}
+Rank zero is toral, and rank one contains no pair of distinct simple roots.
+The disconnected rank-two matrix
+\(\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)\)
+has commuting factors.  The classification of reduced irreducible rank-two
+root systems leaves \(A_2,B_2,G_2\), with the root counts displayed above.
+For a complex semisimple algebra,
+\(\dim\g g_{\C}=\rk\Phi+|\Phi|\), which gives the second row.
+Thus \(A_2\) is the smallest connected rank-two interaction.  Operations
+\textup{(O1), (O4), and (O5)} cannot create a nonzero off-diagonal Cartan
+integer, and folding cannot create an edge from a diagram with none.
+Operation \textup{(O2)} therefore requires an interacting rank-two seed, for
+which \(A_2\) is minimal.
+\end{proof}
+
+\section{Simply-laced reconstruction}
+
+\begin{theorem}[Rank-two local reconstruction]
+\label{thm:simplylaced}
+Every finite simply-laced Cartan datum is reconstructed uniquely from its
+\(A_1\) vertex data, its \(A_2\) edge data, and its commuting nonedge data.
+The corresponding complex semisimple Lie algebra is reconstructed by
+\eqref{eq:serre1}--\eqref{eq:serre2}.  Its irreducible components have type
+\[
+  A_n,\qquad D_n,\qquad E_6,\ E_7,\ E_8.
+\]
+\end{theorem}
+
+\begin{proof}
+For a simply-laced datum, every diagonal entry is \(2\), every adjacent
+rank-two principal submatrix is
+\[
+  \begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+\]
+and every nonadjacent rank-two principal submatrix is
+\[
+  \begin{pmatrix}2&0\\0&2\end{pmatrix}.
+\]
+These pairwise entries determine the full matrix \(A\) uniquely.  The
+Chevalley--Serre theorem then states that the generators and relations
+\eqref{eq:serre1}--\eqref{eq:serre2} produce the semisimple complex Lie
+algebra with Cartan matrix \(A\) \cite[Chs.~III--IV]{Serre}.  Positive
+definiteness is precisely the finite-type condition.  The classification of
+connected positive-definite simply-laced Cartan matrices gives the listed
+\(A,D,E\) types \cite[Chs.~IV--VI]{Bourbaki}.
+\end{proof}
+
+\begin{remark}[What ``assembled from \(A_2\)'' means]
+The theorem does not identify a semisimple Lie algebra with a categorical
+colimit of embedded \(\g{sl}_3\) subalgebras.  It says that the complete
+Chevalley--Serre presentation is determined by rank-two local Cartan data.
+This distinction prevents extra brackets from entering through an unrestricted
+amalgam.
+\end{remark}
+
+\section{Folding and the non-simply-laced types}
+
+Let \(\widetilde\Phi\) be a simply-laced root system with simple roots
+\(\{\alpha_i\}_{i\in\widetilde I}\), normalized by
+\((\alpha_i,\alpha_i)=2\).  A diagram automorphism \(\sigma\) is
+\emph{admissible} here when distinct vertices in one orbit are nonadjacent.
+For each orbit \(O\subset\widetilde I\), define the orbit average
+\[
+  \beta_O=\frac1{|O|}\sum_{i\in O}\alpha_i.
+\]
+If \(E(O,P)\) is the number of edges between two distinct orbits, then
+\[
+  (\beta_O,\beta_O)=\frac2{|O|},
+  \qquad
+  (\beta_O,\beta_P)
+  =-\frac{E(O,P)}{|O||P|},
+\]
+and hence the folded Cartan integer is
+\begin{equation}
+  a^\sigma_{OP}
+  =
+  \frac{2(\beta_O,\beta_P)}{(\beta_O,\beta_O)}
+  =
+  -\frac{E(O,P)}{|P|}.
+  \label{eq:fold}
+\end{equation}
+
+\begin{theorem}[Finite folding theorem]
+\label{thm:folding}
+The orbit averages in the following admissible foldings have Cartan matrices of
+the indicated type:
+\[
+\begin{array}{ccl}
+  D_{n+1}/\Z_2&\longrightarrow&B_n\quad(n\geq3),\\
+  A_{2n-1}/\Z_2&\longrightarrow&C_n\quad(n\geq2),\\
+  E_6/\Z_2&\longrightarrow&F_4,\\
+  D_4/\Z_3&\longrightarrow&G_2.
+\end{array}
+\]
+Consequently every irreducible non-simply-laced finite Cartan datum is obtained
+from a simply-laced datum by an admissible folding.
+\end{theorem}
+
+\begin{proof}
+For \(D_{n+1}\), the involution exchanges the two terminal vertices.  The
+terminal orbit has size two, the adjacent orbit has size one, and there are two
+edges between them.  Formula~\eqref{eq:fold} gives the terminal block
+\[
+  \begin{pmatrix}2&-1\\-2&2\end{pmatrix},
+\]
+which is \(B_n\).  For \(A_{2n-1}\), reflection fixes the middle vertex and
+pairs the remaining vertices.  At the middle, the adjacent orbit has size two
+and again contributes two edges, giving
+\[
+  \begin{pmatrix}2&-2\\-1&2\end{pmatrix},
+\]
+which is \(C_n\).
+
+The nontrivial involution of \(E_6\) has two two-element orbits and two fixed
+vertices.  Applying \eqref{eq:fold} gives, after ordering the orbits,
+\[
+  A(F_4)=
+  \begin{pmatrix}
+    2&-1&0&0\\
+    -1&2&-2&0\\
+    0&-1&2&-1\\
+    0&0&-1&2
+  \end{pmatrix}.
+\]
+Triality on \(D_4\) fixes the central vertex and cycles the three outer
+vertices.  There are three edges from the fixed orbit to the orbit of size
+three, so \eqref{eq:fold} gives
+\[
+  A(G_2)=
+  \begin{pmatrix}2&-1\\-3&2\end{pmatrix}.
+\]
+These are precisely the irreducible non-simply-laced finite types
+\cite[Ch.~VI, \S4]{Bourbaki}.  Together with
+Theorem~\ref{thm:simplylaced}, they exhaust all irreducible reduced finite root
+systems.
+\end{proof}
+
+\begin{remark}[Roots, coroots, and orientation]
+Using orbit sums instead of orbit averages transposes the multiple-edge Cartan
+blocks and exchanges a root system with its dual.  The averages above fix the
+convention and distinguish \(B_n\) from \(C_n\).
+\end{remark}
+
+\section{The compact reductive constructor theorem}
+
+\begin{theorem}[Minimal compact-dual constructor]
+\label{thm:main}
+Starting from the marked root and torus data in
+\(\mathcal X_{\mathrm{CD}}\), operations \textup{(O1)--(O5)} construct every
+connected compact reductive Lie group up to isomorphism.  No seed of rank less
+than two can do so while retaining a connected interaction between distinct
+simple roots.  Among finite reduced irreducible rank-two seeds, the
+\(A_2\) seed is minimal in the sense of Theorem~\ref{thm:minimal}.
+\end{theorem}
+
+\begin{proof}
+Let \(G\) be a connected compact reductive Lie group.  Its Lie algebra has the
+orthogonal decomposition
+\[
+  \g g=\g z\oplus[\g g,\g g],
+\]
+where \(\g z\) is abelian and \([\g g,\g g]\) is compact semisimple.
+The complexification of the semisimple summand is a direct sum of complex
+simple algebras.  Theorems~\ref{thm:simplylaced} and \ref{thm:folding}
+construct the Cartan type of every simple summand from the marked \(A_2\)
+datum.  Operation \textup{(O1)} forms their product.
+
+Let \(G_{\mathrm{sc}}\) be the simply connected compact semisimple group
+integrating \([\g g,\g g]\), and let \(T=Z(G)^\circ\) be the identity component
+of the center.  The compact-group structure theorem gives a surjective
+homomorphism
+\[
+  T\times G_{\mathrm{sc}}\longrightarrow G
+\]
+with finite central kernel \(F\) \cite[Ch.~V]{BrockerTomDieck}.  The
+\(\g u(1)\) direction in Proposition~\ref{prop:markeddata}, under finite
+products, constructs \(T\).  Operation \textup{(O5)} then forms
+\[
+  G\cong(T\times G_{\mathrm{sc}})/F.
+\]
+This operation permits \(F\) to meet both factors; it therefore includes mixed
+central identifications such as
+\(\Uu(n)\cong(\Uu(1)\times\SU(n))/\Z_n\).
+
+Conversely, every quotient of this form is connected, compact, and reductive.
+The minimality statement is Theorem~\ref{thm:minimal}.
+\end{proof}
+
+\begin{remark}[Equivalent lattice formulation]
+For a semisimple factor, the character lattice lies between the root lattice
+\(Q\) and the weight lattice \(P\).  The choices \(Q\subseteq X^*(T)\subseteq P\)
+encode the isogeny class, with the adjoint and simply connected forms at the two
+extremes.  For a reductive group, the finite subgroup \(F\) also records
+identifications with the central torus.  Thus ``central lattice selection'' is
+not merely a choice made independently in each simple factor.
+\end{remark}
+
+\section{Decorated extension to real reductive symmetry}
+\label{sec:realforms}
+
+Theorem~\ref{thm:main} is the main constructor theorem.  Passing to noncompact
+real forms requires information not selected by the \(\CH^2/\CP^2\) geometry.
+
+\begin{definition}[Real-form decoration]
+A real-form decoration of a constructed complex reductive algebra
+\(\g g_{\C}\) is a conjugate-linear involutive automorphism
+\(\sigma:\g g_{\C}\to\g g_{\C}\).  Its fixed algebra
+\[
+  \g g_0=\g g_{\C}^{\sigma}
+\]
+is the corresponding real form.  On the semisimple part this information may
+be encoded by a Satake diagram.  On the center it selects a real vector-space
+form; compact versus noncompact global central directions are subsequently
+distinguished by the exponential lattice in
+Proposition~\ref{prop:globalreal}.
+\end{definition}
+
+\begin{theorem}[Decorated real-form extension]
+\label{thm:realforms}
+After adjoining real-form decorations, the constructor describes every
+finite-dimensional real reductive Lie algebra.  If
+\(\g g_0=\g k\oplus\g p\) is a Cartan decomposition, then
+\[
+  \g g_c=\g k\oplus i\g p
+\]
+is its compact dual inside \(\g g_{\C}\).
+\end{theorem}
+
+\begin{proof}
+Every finite-dimensional real reductive algebra complexifies to a complex
+reductive algebra and is the fixed algebra of a conjugate-linear involution of
+that complexification.  The complex semisimple types and central directions are
+constructed by Theorem~\ref{thm:main}.  Conversely, the fixed algebra of such
+an involution is a real form.  Classification by Satake diagrams supplies all
+semisimple real forms \cite[Chs.~VI--VII]{Knapp}.
+
+For a Cartan involution of \(\g g_0\), the eigenspace decomposition satisfies
+the three bracket inclusions used in Proposition~\ref{prop:cartandual}.
+Replacing \(\g p\) by \(i\g p\) therefore produces the compact real form
+\(\g g_c\).
+\end{proof}
+
+\begin{proposition}[Connected global integrations]
+\label{prop:globalreal}
+Let \(\widetilde G_0\) be the simply connected Lie group integrating a real
+reductive Lie algebra \(\g g_0\).  Every connected Lie group with Lie algebra
+\(\g g_0\) is
+\[
+  \widetilde G_0/\Gamma
+\]
+for a closed discrete subgroup
+\(\Gamma\subseteq Z(\widetilde G_0)\), and every such quotient has Lie algebra
+\(\g g_0\).
+\end{proposition}
+
+\begin{proof}
+The universal covering homomorphism of a connected Lie group is a local
+isomorphism.  Its kernel is discrete and central.  Conversely, quotienting a
+simply connected Lie group by a discrete central subgroup preserves its Lie
+algebra \cite[Ch.~I]{Knapp}.
+\end{proof}
+
+\begin{remark}[The \(A_2\) test case]
+The complex algebra \(\g{sl}_3(\C)\) has the compact form
+\(\g{su}(3)\), the Hermitian noncompact form \(\g{su}(2,1)\), and the split
+form \(\g{sl}_3(\R)\).  The compact-dual object directly realizes the first
+two.  The split form requires a different conjugate-linear involution.  Thus
+Theorem~\ref{thm:realforms} is a decorated extension, not evidence that one
+geometric pair selects every real form by itself.
+\end{remark}
+
+\section{The quaternionic tangent carrier}
+
+The local rank-one carrier is a consequence of the marked stabilizer, not a
+separate axiom.
+
+\begin{proposition}[Quaternionic type of the tangent doublet]
+\label{prop:quaternionic}
+Restrict the tangent representation
+\(T_{L_0}X_\pm\cong\C^2\) from \(K\cong\Uu(2)\) to its derived subgroup
+\[
+  [K,K]\cong\SU(2)\cong\Sp(1).
+\]
+The antilinear map
+\[
+  J(z_1,z_2)=(-\overline z_2,\overline z_1)
+\]
+satisfies \(J^2=-I\) and commutes with the \(\SU(2)\) action.  Hence the
+tangent doublet is a one-dimensional quaternionic representation.
+\end{proposition}
+
+\begin{proof}
+Every element of \(\SU(2)\) has the form
+\[
+  g=
+  \begin{pmatrix}
+    a&b\\-\overline b&\overline a
+  \end{pmatrix},
+  \qquad |a|^2+|b|^2=1.
+\]
+A direct substitution gives \(Jg=gJ\), and applying \(J\) twice gives
+\(J^2=-I\).  Multiplication by \(i\) together with \(J\) therefore defines the
+usual quaternionic structure on \(\C^2\).  The full central \(\Uu(1)\) action
+need not commute with \(J\); the quaternionic statement concerns the derived
+\(\SU(2)\) stabilizer.
+\end{proof}
+
+\section{Boundary of the theorem}
+
+The constructor is complete for connected compact reductive groups and, after
+the explicit decorations of Section~\ref{sec:realforms}, for connected
+integrations of real reductive Lie algebras.  It is not a constructor for all
+finite-dimensional Lie groups.
+
+Indeed, an arbitrary finite-dimensional real Lie algebra has a Levi
+decomposition
+\[
+  \g g=\g r\rtimes\g s,
+\]
+where \(\g r\) is the solvable radical and \(\g s\) is semisimple.  The present
+constructor recovers \(\g s\) and abelian central factors.  It does not select
+an arbitrary noncentral radical, the representation of \(\g s\) on its derived
+layers, or the extension cocycles.  Disconnected groups additionally require a
+component group and its action; infinite-dimensional Lie theory requires a
+different category.
+
+These exclusions are structural, not technical omissions.  Permitting arbitrary
+semidirect products and arbitrary cocycles would make a broad generation
+statement formally easy while destroying the minimality content of
+Theorem~\ref{thm:main}.
+
+\section{Conclusion}
+
+The \(\CH^2/\CP^2\) compact-dual object supplies a concrete marked datum:
+common complex type \(A_2\), a shared \(A_1\) stabilizer, a central
+\(\g u(1)\), and a tangent carrier \(\C^2\).  Once the constructor operations
+are fixed, this datum is both sufficient and minimal.  Rank-two
+Chevalley--Serre assembly recovers the simply-laced finite types; admissible
+folding recovers \(B,C,F_4,G_2\); and torus adjunction with finite central
+quotient recovers every connected compact reductive group.  Real forms and
+their connected global integrations follow only after the requisite
+involution and central data are supplied.
+
+The theorem is therefore neither the assertion that two four-dimensional
+manifolds contain all groups nor a new proof of the classification of Lie
+groups.  It is an exact constructor theorem built from that classification.
+Its geometric content is that the smallest interacting root block and its
+rank-one carrier occur together in one irreducible Hermitian compact-dual
+datum.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bourbaki}
+N.~Bourbaki,
+\emph{Lie Groups and Lie Algebras, Chapters 4--6},
+Elements of Mathematics, Springer, Berlin, 2002.
+
+\bibitem{BrockerTomDieck}
+T.~Br\"ocker and T.~tom Dieck,
+\emph{Representations of Compact Lie Groups},
+Graduate Texts in Mathematics 98, Springer, New York, 1985.
+
+\bibitem{Helgason}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Graduate Studies in Mathematics 34, American Mathematical Society,
+Providence, RI, 2001.
+
+\bibitem{Humphreys}
+J.~E.~Humphreys,
+\emph{Introduction to Lie Algebras and Representation Theory},
+Graduate Texts in Mathematics 9, Springer, New York, 1972.
+
+\bibitem{Knapp}
+A.~W.~Knapp,
+\emph{Lie Groups Beyond an Introduction}, second edition,
+Progress in Mathematics 140, Birkh\"auser, Boston, 2002.
+
+\bibitem{OnishchikVinberg}
+A.~L.~Onishchik and E.~B.~Vinberg, eds.,
+\emph{Lie Groups and Lie Algebras III: Structure of Lie Groups and Lie Algebras},
+Encyclopaedia of Mathematical Sciences 41, Springer, Berlin, 1994.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Complex Semisimple Lie Algebras},
+Springer Monographs in Mathematics, Springer, Berlin, 1987.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,607 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Width Exhaustion and Compact-Kernel Transport\\
+\large Weighted arithmetic remainders and their global compatibility}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the arithmetic orthogonal-remainder construction from support
+width one to width two by retaining the individual high-mode weights and
+the leading correlated part of the infinite cross block. An interval
+certificate proves $Q[g]\ge10^{-6}\norm{g}_2^2$ for every smooth test
+supported in $(-1,1)$, including the ramified norm-two edge, its first
+repetition, and both split norm-five edges. We then prove an exhaustion
+theorem: exact positive factorizations on an unbounded sequence of
+windows join by canonical isometries and carry a strongly continuous
+unitary translation action. This theorem is conditional on positivity
+at every width, not an inference from the finite certificates.
+On the compact side, the prime correspondence reproduces the required
+half-density weights, but its raw orthogonal edge sum diverges.
+We also prove that the periodic geometric Cartan action cannot intertwine
+the full arithmetic remainder. These results locate the unproved
+identification in a kernel-derived response operator and its exact Gram
+identity, rather than in an arbitrary embedding into a positive carrier.
+\end{abstract}
+
+\section{The arithmetic form is consistent across widths}
+
+For $I_X=(-X/2,X/2)$ let $\mathcal V_X=C_c^\infty(I_X)$, extending tests
+by zero to $\R$. Put
+\begin{align}
+ \widehat g(\xi)&=\int_\R g(t)e^{-i\xi t}\dd t,&
+ \tau_xg(t)&=g(t-x),\\
+ w(\xi)&=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),&
+ a_\pm(g)&=\int_\R e^{\pm t/2}g(t)\dd t.
+\end{align}
+For Gaussian prime ideals and positive powers $e=(\mathfrak p,m)$ set
+$x_e=m\log N\mathfrak p$, $\ell_e=\log N\mathfrak p$ and
+$r_e=e^{-x_e/2}$. Prime ideals are counted separately, including the
+two ideals over a split rational prime. On $\mathcal V_X$ define
+\begin{equation}
+ \begin{aligned}
+ Q_X[g]={}&\frac1{2\pi}\int_\R w(\xi)|\widehat g(\xi)|^2\dd\xi
+  +2\operatorname{Re}\bigl(a_+(g)\overline{a_-(g)}\bigr)\\
+ &-\sum_{x_e<X}\ell_e r_e
+       \ip{(\tau_{x_e}+\tau_{-x_e})g}{g}.
+ \end{aligned} \label{eq:Q}
+\end{equation}
+The inner product is linear in its first entry. The translated functions
+are zero extended; their matrix coefficients equal those of the
+compressed translations on $I_X$. An edge at $x_e=X$ also has zero
+matrix coefficient and may be included without changing $Q_X$.
+
+\begin{lemma}[Exact support consistency]\label{lem:consistency}
+For $0<X<Y$, $Q_Y[g,h]=Q_X[g,h]$ on $\mathcal V_X$.
+Consequently these forms define one continuous Hermitian form $Q$ on
+$C_c^\infty(\R)$. It obeys
+$Q[\tau_tg,\tau_th]=Q[g,h]$.
+\end{lemma}
+\begin{proof}
+The supports of $g$ and $\tau_xh$ are disjoint when $|x|\ge X$,
+so every newly admitted prime edge has zero matrix coefficient.
+The Gamma and endpoint terms have not changed. For simultaneous
+translation the Fourier phases cancel, while
+$a_\pm(\tau_tg)=e^{\pm t/2}a_\pm(g)$ cancels the two reciprocal
+endpoint factors. The prime terms commute with translation.
+On each fixed compact support there are finitely many prime edges,
+and the Fourier multiplier grows only logarithmically. These facts
+give continuity in the test-function topology.
+\end{proof}
+
+The notation $Q=G_X-M_X$ uses the exact two positive diagonals of
+\cite{Joint,WidthOne}. Although $Q_X$ is consistent, those two diagonals
+are not separately consistent: each contains
+$c_X\norm{g}^2$, where
+$c_X=\sum_{x_e<X}\ell_e(1+r_e^2)$.
+Their common anchor must cancel before taking an unbounded-width limit.
+
+\section{Retaining the high-mode weights}
+
+Let $\phi_n(t)=\sqrt{2/X}\sin(k_n(t+X/2))$, $k_n=n\pi/X$ and
+$p_n=(-1)^n$. The exact Gamma coefficients are
+\begin{equation}
+ W_{mn}=w(k_n)\delta_{mn}
+ -\frac{4k_mk_n}{X}\mathbf1_{p_m=p_n}
+  \sum_{j\ge0}\frac{1-p_ne^{-a_jX}}
+  {(a_j^2+k_m^2)(a_j^2+k_n^2)},\qquad a_j=j+\tfrac12.
+ \label{eq:Gamma}
+\end{equation}
+This follows by integrating the resolvent kernel $e^{-a|t-u|}/2$
+against the sine basis and using the digamma difference series
+\cite{WidthOne,DLMF}. Write $W=\operatorname{diag}(w(k_n))-\mathcal B_X$.
+The rank-one expansion and the parity-restricted Hilbert-matrix
+bound from \cite{WidthOne}, with the factors of $X$ retained, give
+\begin{equation}
+ 0\le\mathcal B_X\le C_\Gamma(X)I,\qquad
+ C_\Gamma(X)=(1+e^{-X/2})(\pi+2X/3). \label{eq:GammaBound}
+\end{equation}
+For clarity, the entry majorant before the exponential factor is
+$2/(m+n)+4X/(\pi^2mn)$ within each parity. The first matrix has norm
+at most $\pi$, by the weighted Schur test, and the second has norm at
+most $2X/3$.
+
+For each edge let $L_e=\lceil X/x_e\rceil$. The compressed translation
+chains have at most $L_e$ nodes, so the path-matrix eigenvalues give
+\begin{equation}
+ \norm{\mathcal A_X}\le C_A(X):=
+ \sum_{x_e<X}2\ell_e r_e\cos\frac{\pi}{L_e+1}. \label{eq:AdjBound}
+\end{equation}
+Indeed, the tridiagonal chain of length $L$ has eigenvectors
+$(\sin(jr\pi/(L+1)))_{j=1}^L$ and eigenvalues
+$2\cos(r\pi/(L+1))$.
+The reciprocal endpoint operator $P_X$ has its only nonzero
+eigenvalues $X+2\sinh(X/2)$ and $X-2\sinh(X/2)$. Hence
+$P_X\ge-\beta_XI$, where $\beta_X=2\sinh(X/2)-X$.
+
+Fix a positive reserve $h$ and set
+\begin{equation}
+ C_X=C_\Gamma(X)+C_A(X)+\beta_X+h,\qquad
+ \lambda_n=w(k_n)-C_X. \label{eq:weights}
+\end{equation}
+The multiplier $w(k_n)$ is increasing to infinity. Thus for every
+finite $X$ there is an $N$ with $\lambda_{N+1}>0$.
+Split the exact matrix at $N$:
+\begin{equation}
+ Q_X=\begin{pmatrix}Q_{00}&B\\B^*&Q_{11}\end{pmatrix},\qquad
+ \Lambda=\operatorname{diag}(\lambda_n)_{n>N}.
+ \label{eq:split}
+\end{equation}
+Equations \eqref{eq:GammaBound}--\eqref{eq:weights} prove
+\begin{equation}
+ H:=Q_{11}-\Lambda\ge hI. \label{eq:H}
+\end{equation}
+Unlike a scalar tail bound, $\Lambda$ retains logarithmic growth.
+The operator $H$ is a bounded perturbation with the diagonal growth
+cancelled.
+
+\begin{theorem}[Weighted remainder]\label{thm:weighted}
+If the exact finite matrix
+\begin{equation}
+ S=Q_{00}-B\Lambda^{-1}B^*\ge\delta I,\qquad \delta>0, \label{eq:Schur}
+\end{equation}
+then, with $u=P_Ng$ and $v=(I-P_N)g$,
+\begin{equation}
+ D_Xg=\left(S^{1/2}u,\ \Lambda^{1/2}v+
+             \Lambda^{-1/2}B^*u,\ H^{1/2}v\right) \label{eq:D}
+\end{equation}
+satisfies
+$\norm{D_Xg}^2=Q_X[g]\ge\min(\delta,h)\norm{g}^2$.
+\end{theorem}
+\begin{proof}
+The off-diagonal $B$ comes from a bounded perturbation of
+$\operatorname{diag}(w(k_n))$. Since $\Lambda$ is bounded below by a
+positive number, all terms in \eqref{eq:D} are defined on the form
+domain. Expanding its middle square cancels $B\Lambda^{-1}B^*$ and
+restores the exact cross term $2\operatorname{Re}\ip{Bv}{u}$.
+Equations \eqref{eq:H} and \eqref{eq:Schur} make the other terms
+nonnegative before any square root is taken.
+\end{proof}
+
+\section{The correlated infinite cross block}
+
+The finite certificate must account for every column of $B$, not just
+the computed ones. The endpoint coefficients and symmetric translations
+are, within equal parity,
+\begin{align}
+ a_{\sigma,n}&=\sqrt{2/X}\,e^{-\sigma X/4}
+   \frac{k_n(1-p_ne^{\sigma X/2})}{k_n^2+1/4}, \label{eq:endpoints}\\
+ T_{mn}(x)&=\frac4X
+ \frac{k_n\sin(k_mx)-k_m\sin(k_nx)}{k_n^2-k_m^2}\quad(m\ne n),\\
+ T_{nn}(x)&=2\left((1-x/X)\cos(k_nx)+\frac{\sin(k_nx)}{Xk_n}\right).
+ \label{eq:trans}
+\end{align}
+Opposite parities have zero entries. Thus
+$Q_{mn}=W_{mn}+a_{+,m}a_{-,n}+a_{-,m}a_{+,n}
+-\sum_e\ell_e r_eT_{mn}(x_e)$.
+
+For each low mode $m$ define
+\begin{align}
+ s_m&=\frac{\pi\tanh(\pi k_m)}{2k_m},&
+ E_m&=\sum_{j\ge0}\frac{e^{-a_jX}}{a_j^2+k_m^2},\\
+ e_{\sigma,p}&=\sqrt{2/X}\,e^{-\sigma X/4}(1-pe^{\sigma X/2}),&
+ F_m&=a_{+,m}e_{-,p_m}+a_{-,m}e_{+,p_m},\\
+ v_m&=\frac{4k_m}{\pi}(-s_m+p_mE_m)
+       +\frac X\pi F_m
+       -\frac4\pi\sum_e\ell_e r_e\sin(k_mx_e), \label{eq:leading}\\
+ d_m&=4m+\frac X{\pi^2}\frac{e^{-X/2}}{1-e^{-X}}
+       +\frac{8m}{\pi}\sum_e\ell_e r_e
+       +\frac{X^2|F_m|}{8\pi^2k_m}. \label{eq:remainder}
+\end{align}
+
+\begin{lemma}[An explicit leading column]\label{lem:leading}
+For $n\ge2m$ of the same parity,
+\begin{equation}
+ Q_{mn}=\frac{v_m}{n}+R_{mn},\qquad |R_{mn}|\le\frac{d_m}{n^2}.
+ \label{eq:column}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $k=k_m$, $z=k_n$. The non-exponential Gamma sum equals
+$(s_m-s_n)/(z^2-k^2)$; the leading term after multiplication by
+$-4kz/X$ is $-4ks_m/(Xz)$.
+Since $z\ge2k$ and $s_j\le\pi/(2k_j)$, the error is at most
+$4\pi k/(Xz^2)$.
+For the exponential part use
+\[
+ \left|\frac{z}{a^2+z^2}-\frac1z\right|
+ =\frac{a^2}{z(a^2+z^2)}\le\frac a{2z^2},\qquad
+ \frac a{a^2+k^2}\le\frac1{2k}.
+\]
+Its leading term is $4p_mkE_m/(Xz)$ and its error is at most
+$e^{-X/2}/[Xz^2(1-e^{-X})]$.
+The endpoint term is exactly $F_m z/(z^2+1/4)$, with leading
+$F_m/z$ and error at most $|F_m|/(8kz^2)$.
+The leading translation term is $4\sin(kx)/(Xz)$.
+Bounding its two remaining terms using
+$z^2-k^2\ge3z^2/4$ gives an error at most $8k/(Xz^2)$.
+Multiply by the edge weights and use $z=n\pi/X$ to obtain
+\eqref{eq:leading}--\eqref{eq:column}.
+\end{proof}
+
+Let $v^{(p)}$ be the vector $(v_m)_{m\le N}$ with the opposite
+parity entries set to zero. For $K\ge2N$ let $B_K$ retain columns
+$N+1,\ldots,K$, and let $\Lambda_K$ be the corresponding weights.
+
+\begin{proposition}[Structured weighted tail]\label{prop:structured}
+One has
+\begin{equation}
+ \begin{aligned}
+ B\Lambda^{-1}B^*
+ &\le B_K\Lambda_K^{-1}B_K^*+T_K+\varepsilon_K I,\\
+ T_K&=\frac{2}{K\lambda_{K+1}}\sum_{p=\pm1}v^{(p)}v^{(p)*},\\
+ \varepsilon_K&=\frac{2\sum_{m=1}^Nd_m^2}{3K^3\lambda_{K+1}}.
+ \end{aligned} \label{eq:tail}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Split the omitted columns into their leading term and $R$.
+For any two operators, $(L+R)(L+R)^*\le2LL^*+2RR^*$,
+as follows from $(L-R)(L-R)^*\ge0$.
+Monotonicity of $\lambda_n$ and
+$\sum_{n>K}n^{-2}\le1/K$ give the displayed rank-two leading bound.
+The Hilbert--Schmidt estimate for the remainder uses
+$\sum_{n>K}n^{-4}\le1/(3K^3)$ and Lemma \ref{lem:leading}.
+\end{proof}
+
+The leading vector has been computed from the arithmetic matrix, not
+fitted to its eigenvectors. Retaining this vector avoids replacing an
+entire correlated tail by a large scalar error.
+
+\section{A certificate at width two}
+
+At $X=2$ the nonzero prime-power norms are $2,4,5$, with multiplicities
+$1,1,2$ and weights $\log2,\log2,\log5$, respectively.
+Take
+\begin{equation}
+ N=256,\qquad K=32768,\qquad h=1/100,\qquad \delta=10^{-6}. \label{eq:params}
+\end{equation}
+The script \texttt{certify\_width\_transport.py} encloses the exact
+coefficients in Arb ball arithmetic \cite{Arb}. The Gamma
+non-exponential series is evaluated using
+\[
+ \sum_{j\ge0}\frac1{a_j^2+k^2}=\frac{\pi\tanh(\pi k)}{2k}
+\]
+and its divided differences, with the derivative on the diagonal.
+If the exponential sum is retained through $j<R$, put $A_R=R+1/2$.
+The error in a Gamma entry is at most
+\begin{equation}
+ \frac{4k_mk_n}{X}\frac{e^{-A_RX}}{1-e^{-X}}
+ \min\left(A_R^{-4},\,k_n^{-2}A_R^{-2}\right). \label{eq:GammaTail}
+\end{equation}
+On the diagonal the implementation uses the first bound only.
+The error in $E_m$ is at most
+$e^{-A_RX}/[A_R^2(1-e^{-X})]$.
+All these errors enter as interval radii, including their effect on
+$v^{(p)}v^{(p)*}$.
+
+\begin{theorem}[Width-two positive remainder, computer assisted]\label{thm:widthtwo}
+For all $g\in C_c^\infty(-1,1)$,
+\begin{equation}
+ Q_2[g]=\norm{D_2g}^2\ge10^{-6}\norm{g}_2^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+With \eqref{eq:params}, the interval computation verifies
+$\lambda_{257}>0$ and
+\begin{equation}
+ Q_{00}-B_K\Lambda_K^{-1}B_K^*-T_K-\varepsilon_KI-\delta I>0.
+ \label{eq:finitecert}
+\end{equation}
+Reflection gives two $128\times128$ real symmetric blocks.
+Outward-rounded $LDL^T$ elimination has a strictly positive interval
+for every pivot. This certifies the exact matrices; their special
+functions, the exponential remainder, matrix products, and elimination
+roundoff are enclosed. At 160-bit precision with $R=32$,
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & certified outer bounds\\
+\midrule
+$\lambda_{257}$ & $0.75104984981<\lambda_{257}<0.75104984982$\\
+$\varepsilon_K$ & $9.7918716169\,10^{-7}<\varepsilon_K<9.7918716170\,10^{-7}$\\
+smallest pivot & $>0.016467673920$\\
+finite Schur margin & $\delta=10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A second run at 192-bit precision with $R=40$ verifies the same
+rational margin. The positive pivots certify \eqref{eq:finitecert};
+the pivot lower bound is not an eigenvalue bound.
+Proposition \ref{prop:structured} proves \eqref{eq:Schur} for the
+exact infinite cross block. Theorem \ref{thm:weighted} completes
+the proof.
+\end{proof}
+
+The certificate script has a deliberately finite arithmetic scope,
+$0<X<\log13$, for which its fixed prime packet is complete.
+The estimates preceding it are valid for every finite $X$ with its
+complete edge set. Neither the scope of the script nor the theorem
+above asserts that the required finite inequality holds at every width.
+
+\begin{proposition}[What a strictly positive window would permit]
+For a fixed finite $X$, if $Q_X\ge\mu_X I$ with $\mu_X>0$ on its
+closed form domain, then the weighted Schur inequality succeeds
+for all sufficiently large $N$, followed by sufficiently large
+$K$ and sufficiently accurate interval evaluation.
+\end{proposition}
+\begin{proof}
+Write $Q_X=\operatorname{diag}(w(k_n))+V_X$ with $V_X$ bounded.
+For the cross block $\norm{B}\le\norm{V_X}$, while
+$\lambda_{N+1}\to\infty$. Hence
+$S\ge(\mu_X-\norm{V_X}^2/\lambda_{N+1})I>0$ for large $N$.
+At fixed $N$, both bounds in \eqref{eq:tail} tend to zero as
+$K\to\infty$. The exponential series and ball-arithmetic errors
+can then be made arbitrarily small in the finite matrices.
+\end{proof}
+
+This is a termination statement \emph{under a strictly positive gap},
+not a proof of that gap. A failed sufficient bound does not imply
+that $Q_X$ is negative.
+
+\section{An exact exhaustion theorem}
+
+\begin{theorem}[Canonical gluing]\label{thm:gluing}
+Suppose $X_j\to\infty$ is increasing and, for every $j$, a linear map
+$D_j:\mathcal V_{X_j}\to\mathcal K_j$ into a positive Hilbert space
+has exact Gram form
+\begin{equation}
+ \ip{D_jg}{D_jh}=Q[g,h]. \label{eq:localGram}
+\end{equation}
+There is a positive Hilbert space $\mathcal H_Q$ and a linear
+$D:C_c^\infty(\R)\to\mathcal H_Q$ with dense range and $D^*D=Q$.
+The local maps join by unique isometries on the closures of their
+ranges. No uniform lower bound in $j$ and no initially chosen
+identification of their ambient spaces are required.
+\end{theorem}
+\begin{proof}
+For $i<j$ define on the local range
+$J_{ji}(D_i g)=D_jg$. If $D_i g=0$, its squared norm is $Q[g]=0$,
+and therefore $D_jg=0$. The same argument for differences proves
+well-definedness; polarization proves that $J_{ji}$ is an isometry.
+It extends uniquely to the closure of the local range and
+$J_{kj}J_{ji}=J_{ki}$. Their Hilbert direct limit gives the result.
+Equivalently, take the completion of
+$C_c^\infty(\R)/\{g:Q[g]=0\}$ with its Gram form. Positivity on
+every finite set of tests follows by placing all of them in one
+sufficiently large window.
+\end{proof}
+
+\begin{corollary}[Translation transport of the glued remainder]\label{cor:translation}
+Under the hypotheses of Theorem \ref{thm:gluing},
+\begin{equation}
+ U(t)Dg=D(\tau_tg)
+ \label{eq:U}
+\end{equation}
+defines a strongly continuous unitary group on $\mathcal H_Q$.
+In particular it has a self-adjoint generator.
+\end{corollary}
+\begin{proof}
+Lemma \ref{lem:consistency} makes \eqref{eq:U} a well-defined
+isometry on the dense range. Its inverse is $U(-t)$, and the group
+law follows from translation. In a common compact support,
+$\tau_tg\to g$ in the test-function topology, so
+$\norm{D(\tau_tg-g)}^2=Q[\tau_tg-g]\to0$.
+Strong continuity extends from the dense range. Stone's theorem
+then supplies the generator.
+\end{proof}
+
+Thus compatibility is automatic for the \emph{arithmetic} Hilbert space
+once the exact positive forms have been proved on an exhaustion.
+The corresponding construction for the Riemann zeta Weil form is
+studied under RH in \cite{Suzuki}; here the gluing argument above is
+proved directly. Neither construction supplies positivity by naming
+the completed space.
+
+\section{What the compact kernel actually supplies}
+
+The compact section kernel and its positive tensor tower are
+\begin{equation}
+ K_{+,n}(Z,W)=\langle Z,W\rangle^{3n},\qquad
+ \mathcal H_+^\infty=\widehat{\bigoplus}_{n\ge0}
+ H^0(\CP^2,\mathcal O(3n)).
+ \label{eq:tower}
+\end{equation}
+The pairing is the standard positive Hermitian form. The kernel
+is a section kernel, not a scalar function independent of
+projective frame. Split $\C^3=L\oplus E$
+with dimensions one and two. On monomials of total degree $3n$
+with $Z_0$-degree $k$, the positive determinant-one prime lift
+\[
+ \operatorname{diag}(|\pi|^{2/3},|\pi|^{-1/3},|\pi|^{-1/3})
+\]
+acts by $|\pi|^{k-n}=N(\mathfrak p)^{(k-n)/2}$.
+The stabilizer branch $k=n-1$ therefore has the exact
+half-density weight $N(\mathfrak p)^{-1/2}$ and, on iteration,
+$N(\mathfrak p)^{-m/2}$. This branch exists for every $n\ge1$.
+The substitution convention and the degree-three cancellation of
+the cube-root ambiguity are derived in \cite{Carrier,Audit}.
+
+On this branch the edge response is precisely
+\begin{equation}
+ d_e g=\sqrt{\ell_e}(I-r_e\tau_{x_e})g,\qquad
+ d_e^*d_e=\ell_e\bigl((1+r_e^2)I-r_e(\tau_{x_e}+\tau_{-x_e})\bigr).
+ \label{eq:edge}
+\end{equation}
+Thus the prime coefficient is genuinely reproduced by the compact
+correspondence. Selecting this branch and obtaining its weight
+does not by itself determine the full arithmetic response operator.
+
+\begin{proposition}[The raw edge sum has no Hilbert-space limit]\label{prop:diverge}
+For every nonzero compactly supported $g$,
+$\sum_e\norm{d_eg}_{L^2(\R)}^2=\infty$. Powers of the ramified
+norm-two prime alone suffice.
+\end{proposition}
+\begin{proof}
+If $g$ has support width $W$, then for $m\log2>W$ the two
+supports in \eqref{eq:edge} are disjoint and
+\[
+ \norm{d_{(2,m)}g}^2=\log2(1+2^{-m})\norm{g}^2
+ \ge\log2\,\norm{g}^2.
+\]
+Summing over arbitrarily many such $m$ diverges.
+\end{proof}
+
+There is no contradiction with finite $Q[g]$. At each cutoff,
+\begin{equation}
+ Q[g]=\sum_{x_e<X}\norm{d_eg}^2
+   +\frac1{2\pi}\int_\R w|\widehat g|^2\dd\xi
+   +2\operatorname{Re}(a_+\overline{a_-})-c_X\norm{g}^2
+ \label{eq:anchor}
+\end{equation}
+once $X$ covers its support. The new edge norm and its diagonal
+anchor cancel exactly. An orthogonal direct sum retains the
+divergent positive term but cannot implement the negative anchor
+as a positive squared norm. Therefore the map $D$ cannot simply
+be the concatenation of \eqref{eq:edge}. The cancellation must be
+realized in the coupled response before completing the positive space.
+Likewise, $G_X$ and $M_X$ separately diverge on a fixed nonzero test;
+their difference, not an undefined subtraction of two infinite
+norms, is the object glued in Theorem \ref{thm:gluing}.
+
+\section{The transport identity and a periodicity test}
+
+For a proposed kernel-derived self-adjoint response $A_K$ on the
+compact carrier, the exact identification required is an isometry
+\begin{equation}
+ V:\mathcal H_Q\longrightarrow\mathcal H_+^\infty,\qquad
+ VU(t)=e^{-itA_K}V. \label{eq:intertwiner}
+\end{equation}
+Equivalently, one must construct compact-grade coefficients
+$\mathscr D_n(g)$ with
+\begin{equation}
+ \sum_{n\ge0}\ip{\mathscr D_n(g)}{\mathscr D_n(h)}=Q[g,h],
+ \qquad
+ \mathscr D(\tau_tg)=e^{-itA_K}\mathscr D(g).
+ \label{eq:kernelGram}
+\end{equation}
+If these identities and square summability are proved from the kernel
+and prime correspondences, they give \eqref{eq:intertwiner} by extension
+from the dense range of $D$. Conversely \eqref{eq:intertwiner} gives
+them. An arbitrary isometry between separable Hilbert spaces proves
+only the first norm identity, not the fixed transport identity.
+
+This formulation assumes no global evaluation vector for
+\eqref{eq:tower}: at a unit homogeneous vector $Z$, each grade's
+coherent vector has norm one, so their unweighted direct sum is not
+in $\mathcal H_+^\infty$. Square summability of actual response
+coefficients has to be proved, not inferred from finite-grade
+kernel positivity.
+
+\begin{theorem}[A periodic compact action cannot be the global transport]
+\label{thm:period}
+There is no map with exact Gram form $Q$ on all compactly supported
+tests which intertwines translations with a unitary group having
+a nonzero period. In particular the raw integral-weight Cartan
+action on the compact tensor tower cannot be the response in
+\eqref{eq:kernelGram}.
+\end{theorem}
+\begin{proof}
+Let $\widetilde h(t)=\overline{h(-t)}$.
+The arithmetic form is $Q[g,h]=\mathcal W(g*\widetilde h)$ for
+the explicit-formula distribution $\mathcal W$.
+If the target group has period $T\ne0$, an intertwining map has
+$\mathscr D(\tau_Tg)=\mathscr D(g)$ and hence
+$Q[\tau_Tg,h]=Q[g,h]$ for every pair. Convolving with a smooth
+approximate identity and passing to the test-function limit implies
+that $\mathcal W$ is $T$-periodic.
+
+It is not. The digamma translation-difference identity is
+\[
+ w(\xi)-w(0)=2\int_0^\infty
+   \frac{1-\cos(\xi t)}{2\sinh(t/2)}\dd t.
+\]
+Consequently, away from zero the distribution is
+\begin{equation}
+ \mathcal W(t)=2\cosh(t/2)-\frac1{2\sinh(|t|/2)}
+ -\sum_e\ell_e r_e(\delta_{x_e}+\delta_{-x_e}). \label{eq:distribution}
+\end{equation}
+The equality is distributional; the first two terms are its regular
+part off zero. In a punctured neighborhood of zero with no prime
+edge, this part behaves as $-1/|t|+O(1)$. In a punctured neighborhood
+of any fixed $T\ne0$, it is bounded, with at most a Dirac atom at
+$T$ and finitely many other isolated prime edges nearby.
+Choose the neighborhood to exclude the other edges. These two
+punctured restrictions cannot be translates of one another.
+This contradicts periodicity without using any zero data.
+
+Finally an integral-weight Cartan subgroup returns to the identity
+at $2\pi$, and so does its action on every symmetric tensor grade.
+It is covered by the first assertion.
+\end{proof}
+
+This theorem excludes the specified periodic geometric action, not
+all self-adjoint operators on the compact carrier. A response
+operator assembled from the arithmetic correspondences can have
+different, nonperiodic transport. Its existence with
+\eqref{eq:kernelGram} has not been established here.
+
+\section{The remaining positive-proof task}
+
+The width-two result is a genuine extension of the local factorization.
+The general weighted estimate makes every finite-width tail manageable
+once its remaining low block has a positive margin. The exhaustion
+theorem removes a separate compatibility assumption: exact local
+Gram identities already fix the transition isometries.
+
+What is still needed is a proof of positivity on an unbounded
+sequence of support widths, or a direct construction of
+\eqref{eq:kernelGram} that proves it at once.
+The compact correspondence already fixes the local edge weights,
+but its unbounded sum must realize the common-anchor cancellation
+before the Hilbert norm is taken. A valid next construction must
+specify that coupling and derive the compact-grade coefficients
+of its response. Proving convergence alone, or transporting only
+the determinant, would not verify their Gram identity.
+
+For the present arithmetic form, the all-width positivity statement
+is the Weil criterion for the completed Gaussian zeta and therefore
+includes RH and its $\chi_{-4}$ companion. Neither a finite collection
+of certificates nor the conditional gluing theorem proves this
+all-width assertion. The periodicity test and the divergence
+calculation identify which proposed transport constructions cannot
+supply it; they do not rule out a nonperiodic coupled response.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{Joint} K. J. Kreder III,
+\emph{Joint Gram Identities for the $\CH^2/\CP^2$ Compact-Dual
+Arithmetic Response}, companion note, 2026.
+\bibitem{WidthOne} K. J. Kreder III,
+\emph{The Arithmetic Orthogonal Remainder: A certified construction
+at support width one}, companion note, 2026.
+\bibitem{Carrier} K. J. Kreder III,
+\emph{Infinite Compact-Kernel Carriage and Arithmetic Root Admission},
+companion note, 2026.
+\bibitem{Audit} K. J. Kreder III,
+contractivity-estimate audit,
+\path{main-zeta-gamma-contractivity-estimate-audit.tex}, 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+Chapter 5, \url{https://dlmf.nist.gov/5}.
+\bibitem{Arb} python-flint, real ball and matrix arithmetic documentation,
+\url{https://python-flint.readthedocs.io/en/latest/arb.html},
+\url{https://python-flint.readthedocs.io/en/latest/arb_mat.html}.
+\bibitem{Suzuki} M. Suzuki,
+\emph{On the Hilbert space derived from the Weil distribution},
+\url{https://arxiv.org/abs/2301.00421}.
+\end{thebibliography}
+\endgroup
+\end{document}

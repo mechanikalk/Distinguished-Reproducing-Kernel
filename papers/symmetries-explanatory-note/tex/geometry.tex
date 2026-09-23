@@ -1,0 +1,147 @@
+\section{Meeting the compact dual}
+\label{sec:object}
+
+The simplest way into the geometry is through its coordinates. Take a nonzero
+vector $Z=(Z_1,Z_2,Z_3)$ in $\C^3$ and regard all its nonzero complex multiples
+as equivalent. What remains is the complex line through $Z$, written
+$[Z_1:Z_2:Z_3]$. For example, $[1:2:i]$ and $[2:4:2i]$ are the same point.
+The set of these lines is $\CP^2$.
+
+Three coordinates are needed to describe a line, but their common complex
+scale carries no information about which line it is. In a region where
+$Z_3\ne0$, we can divide by $Z_3$ and write the point as $[z_1:z_2:1]$.
+Two complex coordinates remain. This is the first useful distinction:
+the homogeneous carrier has dimension three, while the geometry of its
+lines has complex dimension two. The carrier coordinates are not three
+additional spatial directions.
+
+The noncompact realization uses the same projective language, now with the
+Hermitian form
+\begin{equation}
+ h_-(Z,Z)=|Z_1|^2+|Z_2|^2-|Z_3|^2.
+ \label{eq:hermitian-form}
+\end{equation}
+A Hermitian form is the complex counterpart of an inner product; the minus
+sign allows its squared lengths to have either sign. The negative lines,
+those with $h_-(Z,Z)<0$, form $\CH^2$. In the chart just used, this condition
+becomes $|z_1|^2+|z_2|^2<1$: the complex two-ball. Its ideal boundary consists
+of null lines, with $h_-(Z,Z)=0$ \cite{parker,hermitian-calculus}. The positive definite form
+$h_+(Z,Z)=\sum_j|Z_j|^2$ supplies the compact realization with its
+Fubini--Study metric.
+
+The expression \emph{$\CH^2/\CP^2$ compact dual} refers here to this linked
+symmetric-space structure, with its compact and noncompact realizations.
+The slash in the name denotes their dual relationship; it is not a quotient.
+The link is exact. Their transitive group descriptions are
+\begin{equation}
+ X_-=\CH^2=\frac{\SU(2,1)}{H},\qquad
+ X_+=\CP^2=\frac{\SU(3)}{H},\qquad
+ H=S(\U(2)\times\U(1)).
+ \label{eq:symmetric-spaces}
+\end{equation}
+The denominator is the subgroup that fixes a chosen point. At the Lie algebra
+level, write $\mathfrak{su}(2,1)=\mathfrak h\oplus\mathfrak p$, where
+$\mathfrak h$ generates point-fixing transformations and $\mathfrak p$
+generates motion away from the point. Inside the common complexification,
+the compact form is $\mathfrak h\oplus i\mathfrak p$. This is Cartan
+duality: the isotropy algebra is retained while the tangent part changes
+real form \cite[Section 2]{compact-dual-calculus}.
+
+Figure~\ref{fig:shared-lie-algebra} illustrates this relationship in one
+complex dimension, where the compact and noncompact spaces can be pictured
+as a sphere and a hyperboloid. These are models of corresponding complex-line
+slices of the full $\CH^2/\CP^2$ compact dual; each pictured surface has
+two real dimensions, while each full space has four.
+
+\input{../figures/shared-lie-algebra-caption}
+
+The unity of the construction coexists with different curvature and global
+topology. It does not identify the two manifolds point by point or form an
+eight-dimensional Cartesian product. A useful local expression of the
+relationship is the signed potential
+\begin{equation}
+ \phi_\varepsilon(z)=\varepsilon\log(1+\varepsilon|z|^2),\qquad
+ h^{(\varepsilon)}_{i\bar j}
+   =\partial_i\partial_{\bar j}\phi_\varepsilon,
+ \qquad \varepsilon=\pm1.
+ \label{eq:potential}
+\end{equation}
+The plus sign describes an affine chart of the compact realization; the
+minus sign describes the ball. A potential is a scalar function from which
+the metric is obtained by differentiation. Here it also exhibits the
+K\"ahler property: complex structure, metric, and the associated closed
+two-form fit together. With the convention
+$g_\varepsilon=4\operatorname{Re}\sum h^{(\varepsilon)}_{i\bar j}
+\dd z_i\otimes\dd\bar z_j$, the holomorphic sectional curvatures are
+$+1$ and $-1$. Both metrics are positive definite. Later, we will build
+Lorentzian vectors from two-component spinors. The resulting $2\times2$
+Hermitian matrices carry a determinant with the familiar time-minus-space
+form (Section~\ref{sec:lorentz}).
+
+\section{Moving points and rotating local frames}
+\label{sec:frames}
+
+The group $\SU(3)$ acts on the carrier $\C^3$ by unitary matrices of
+determinant one. Unitary means that the Hermitian inner product is preserved.
+Because a linear transformation sends a line to a line, this action also
+moves points of $\CP^2$. Every point can be reached from every other: the
+action is transitive. On the noncompact realization, $\SU(2,1)$ plays the
+corresponding role while preserving \eqref{eq:hermitian-form}.
+
+A small distinction becomes essential when we later discuss charges. The
+three scalar matrices $\zeta I_3$ with $\zeta^3=1$ act trivially on
+projective points. Their nonidentity elements still rotate carrier vectors.
+The effective connected holomorphic isometry groups are therefore
+$\PU(3)=\SU(3)/\mathbb Z_3$ and
+$\PU(2,1)=\SU(2,1)/\mathbb Z_3$. Both groups act on $\C^3$: the
+$(2,1)$ records the Hermitian signature, while
+$\det(\zeta I_3)=\zeta^3$ fixes the scalar centre \cite{parker}.
+The $\mathbb Z_2$ in \eqref{eq:u2} instead arises from the two-component
+local frame. The lifted carrier action remembers a
+phase that the base point does not see. Keeping track of the space acted
+upon resolves the apparent choice between $\SU(3)$ and $\PU(3)$.
+
+Now fix a point represented by a line $L$. On the noncompact realization,
+its Hermitian orthogonal complement $E=L^\perp$ is positive definite and
+has complex dimension two. A small displacement of the line is a map
+from $L$ into its complement. Intrinsically,
+\begin{equation}
+ T_L^{1,0}X\simeq\Hom(L,V/L)\simeq L^*\otimes E.
+ \label{eq:tangent}
+\end{equation}
+The same tangent formula holds on the compact realization. Choosing a unit
+representative of $L$ turns it into an ordinary two-component description.
+The factor $L^*$ records how that description changes when the chosen
+representative changes phase.
+
+In a basis adapted to $E\oplus L$, an element of the point stabilizer in
+the special unitary group has the form
+\begin{equation}
+ \begin{pmatrix}A&0\\0&\lambda\end{pmatrix},
+ \qquad A\in\U(2),\quad \lambda\in\U(1),\quad
+ \det A\,\lambda=1.
+ \label{eq:stabilizer}
+\end{equation}
+Thus $H\simeq\U(2)$. On the projective tangent the action is
+$v\mapsto\lambda^{-1}Av$, so the complement and tangent carry the same
+two-dimensional rotational structure with a different scalar weight in
+this lifted description. After removing the central kernel, the effective
+point stabilizer again acts as the usual $\U(2)$ on the tangent
+\cite{parker,hermitian-calculus}.
+
+The decomposition
+\begin{equation}
+ \U(2)\simeq\frac{\SU(2)\times\U(1)}{\mathbb Z_2}
+ \label{eq:u2}
+\end{equation}
+separates determinant-one rotations from an overall phase. The quotient
+has a concrete meaning: $(B,\eta)$ and $(-B,-\eta)$ give the same matrix
+$\eta B$. The dimensions provide an immediate check. The transitive
+group has eight generators and the stabilizer four; the remaining four
+directions move the point through the base geometry.
+
+We have now encountered a rank-three carrier and a rank-two local frame.
+The next step concerns their joint transformation law. Simply multiplying
+a transitive group by its own stabilizer would count related actions as
+independent. To obtain a combined symmetry we must specify the combined
+datum that it preserves.

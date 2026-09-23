@@ -1,5 +1,7 @@
 # Paper Workspaces
 
+[September 2026 updated manuscripts and preserved versions](../docs/updated-manuscripts-2026-09-12.md)
+
 Each paper folder is the human-facing workspace for that paper:
 
 - `tex/` contains editable TeX sources or a note when the standalone TeX source
@@ -35,6 +37,11 @@ formalization target.
 
 ## Active Downstream Working Papers
 
+- `symmetries-explanatory-note/` contains the prose-led explanatory note
+  *Symmetry from Geometry: The CH2/CP2 Compact Dual*, with prior work,
+  Killing vectors, holomorphic data, induced transport, and the carrier/frame
+  determinant construction, representation table, spinor and Lorentzian
+  examples, source notes, and an [reading draft](symmetries-explanatory-note/pdf/symmetries-explanatory-note.pdf).
 - `distinguished-reproducing-kernel/` contains the standalone DRK
   exact-closure manuscript, generated PDF, claim table, and Lean map for the
   primitive pair-valued closure datum and kernel-generated geometry.

@@ -1,0 +1,251 @@
+\section{A fixed moment sequence for the all-degree problem}
+\label{sec:logmoments}
+The Hermite matrices in Theorem~\ref{thm:criterion} change their defining
+polynomial with the dimension. There is also a criterion using principal
+corners of two fixed infinite matrices. Define real numbers $c_n$ locally by
+\begin{equation}\label{eq:logmoments}
+ R(w):=\frac{G'(w)}{G(w)}=\sum_{n\ge0}(-1)^nc_nw^n.
+\end{equation}
+This definition is unconditional because $a_0>0$. It uses the theta
+coefficients alone: with $r_n=(-1)^nc_n$,
+\begin{equation}\label{eq:logrecursion}
+ r_n=\frac{(n+1)a_{n+1}-\sum_{k=1}^n a_kr_{n-k}}{a_0}.
+\end{equation}
+Put
+\begin{equation}\label{eq:nestedhankel}
+ B_d^{(0)}=(c_{i+j})_{0\le i,j<d},\qquad
+ B_d^{(1)}=(c_{i+j+1})_{0\le i,j<d}.
+\end{equation}
+These are not the positive moment matrices $(M_{i+j})$ of
+Corollary~\ref{cor:moments}.
+
+\begin{theorem}[Fixed logarithmic-moment criterion]\label{thm:stieltjes}
+For the function $G$ of \eqref{eq:G}, the following are equivalent:
+all its zeros are negative real; $B_d^{(0)}\succeq0$ for every $d\ge1$;
+$B_d^{(1)}\succeq0$ for every $d\ge1$.
+Thus either nested family alone is sufficient, and implies positivity of
+the other. Under either assumption, the polynomial moment construction gives
+a bounded positive self-adjoint operator $T$ and a vector $\xi$ such that
+\begin{equation}\label{eq:Stieltjesop}
+ c_n=\langle\xi,T^n\xi\rangle,\qquad
+ R(w)=\langle\xi,(I+wT)^{-1}\xi\rangle
+ \quad(w\in\C\setminus(-\infty,0]).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First suppose the zeros are negative. The genus-zero product from
+Theorem~\ref{thm:criterion} gives
+\begin{equation}
+ G(w)=a_0\prod_j(1+\alpha_jw),\qquad
+ \alpha_j>0,\qquad\sum_j\alpha_j<\infty.
+\end{equation}
+Repeated zeros occur with their multiplicities. Logarithmic differentiation
+near zero gives $c_n=\sum_j\alpha_j^{n+1}$. Hence, for any real polynomial $p$,
+the two Hankel quadratic forms are respectively
+$\sum_j\alpha_jp(\alpha_j)^2$ and
+$\sum_j\alpha_j^2p(\alpha_j)^2$, both nonnegative.
+
+Conversely assume both families positive. On complex polynomials define the
+linear functional $\mathcal L(t^n)=c_n$ and the semidefinite inner product
+$\langle p,q\rangle=\mathcal L(\overline p q)$, where the bar conjugates
+coefficients. Multiplication $T_0p=tp$ is symmetric and nonnegative.
+It preserves null vectors: if $\norm p=0$, then Cauchy--Schwarz gives
+$\norm{T_0p}^2=\langle p,T_0^2p\rangle=0$. Thus it acts on the quotient.
+
+Choose any sufficiently small $\rho>0$ such that $R$ is analytic on a
+neighborhood of $|w|\le\rho$. Cauchy's estimate gives
+$|c_n|\le C\rho^{-n}$. For a fixed polynomial $p$, expansion of its
+coefficients therefore gives
+\begin{equation}
+ \norm{T_0^kp}^2=\mathcal L(t^{2k}\overline p p)
+ \le C_p\rho^{-2k}.
+\end{equation}
+Repeated Cauchy--Schwarz using symmetry gives
+\begin{equation}
+ \norm{T_0p}\le
+ \norm{T_0^{2^m}p}^{1/2^m}\norm p^{1-1/2^m}.
+\end{equation}
+Let $m\to\infty$. The exponential coefficient bound proves
+$\norm{T_0p}\le\rho^{-1}\norm p$. It extends to a bounded positive
+self-adjoint operator $T$ on the Hilbert completion. For the class $\xi$ of
+$1$, its moments are exactly $c_n$, and the Neumann series proves
+\eqref{eq:Stieltjesop} near zero.
+
+The scalar resolvent on its right is holomorphic off the negative axis,
+since $T\ge0$. Call it $S(w)$. The entire function $G$ satisfies
+$G'=SG$ near zero and hence throughout the connected slit plane by the
+identity theorem. If $G$ had a zero there of order $m\ge1$, the two sides
+would have orders $m-1$ and at least $m$, a contradiction. Thus every zero
+is on the nonpositive axis. The constant $a_0>0$ excludes the origin.
+
+\smallskip\noindent\emph{One family alone.}
+The boundedness argument just given uses positivity of $B_d^{(0)}$ but
+does not use $B_d^{(1)}$. Assuming only the unshifted family, it therefore
+constructs a bounded self-adjoint $T$, initially without a sign conclusion.
+The scalar resolvent in \eqref{eq:Stieltjesop} is holomorphic in each
+open half-plane. On each, the identity $G'=SG$ continues from the initial
+disk and excludes zeros by the same vanishing-order argument. Thus all
+zeros are real. Since $G(x)>0$ for $x\ge0$ by its positive coefficients,
+they are negative. The genus-zero product now proves the shifted family's
+positivity as well, and hence $T\ge0$.
+
+Alternatively assume only $B_d^{(1)}\succeq0$ at every size. Apply the same
+bounded self-adjoint construction to the moments $c_{n+1}$ to obtain
+$T_1,\eta$. The local identity becomes
+\begin{equation}
+ R(w)=c_0-w\langle\eta,(I+wT_1)^{-1}\eta\rangle.
+\end{equation}
+Its right side is holomorphic in both open half-planes. The identical ODE
+argument and coefficient positivity again force every zero negative;
+the product then recovers both Hankel families. This uses the global entire
+function and its positive coefficients, not a general equivalence between
+Hamburger and Stieltjes moment problems.
+\end{proof}
+
+Under these equivalent conditions, both finite Hankel families are in fact
+positive definite. The positive coefficients make $G$ nonpolynomial, and
+an entire function of order less than one with finitely many zeros would
+be a polynomial. Hence the product has infinitely many distinct
+$\alpha_j$. A nonzero polynomial cannot vanish at all of them, making
+each of the two atomic Gram quadratic forms strictly positive.
+
+The first scalar conditions already hold:
+\begin{equation}
+ c_0=\frac{M_1}{2M_0}>0,\qquad
+ c_1=\frac{3M_1^2-M_0M_2}{12M_0^2}>\frac4{10^6},
+\end{equation}
+by Proposition~\ref{prop:degree2} and $M_0<1/4$. The next conditions include
+$c_0c_2-c_1^2\ge0$ and $c_1c_3-c_2^2\ge0$. Positivity of scalar entries
+alone does not prove these determinants or higher matrix positivity.
+The finite certificate below establishes both families through dimension
+three, while their all-dimension extension remains unproved.
+
+\begin{corollary}[Conditional spectral determinant]\label{cor:conditionalT}
+Under the positivity assumption of Theorem~\ref{thm:stieltjes}, there is a
+positive injective trace-class operator $T_{\mathrm{mult}}$ for which
+\begin{equation}
+ \frac{F(z)}{F(0)}=\det(I-z^2T_{\mathrm{mult}}).
+\end{equation}
+The operator
+$H=T_{\mathrm{mult}}^{-1/2}\oplus(-T_{\mathrm{mult}}^{-1/2})$, on its
+maximal diagonal domain, is self-adjoint and has Hilbert--Schmidt resolvent.
+For $z_0=-2i$ and $z$ outside its spectrum,
+\begin{equation}\label{eq:conditionalmomentbridge}
+ \frac{F'(z)}{F(z)}-\frac{F'(z_0)}{F(z_0)}
+ =\Tr\big((zI-H)^{-1}-(z_0I-H)^{-1}\big).
+\end{equation}
+\end{corollary}
+\begin{proof}
+After the theorem proves negative zeros, take the diagonal operator with
+entries $\alpha_j$ from the genus-zero product, including multiplicities.
+It is trace class because $\sum_j\alpha_j<\infty$. The Fredholm product
+gives the identity. The real eigenvalues of $H$ are
+$\pm\alpha_j^{-1/2}$, on the domain
+$\sum_j\alpha_j^{-1}(|v_j^+|^2+|v_j^-|^2)<\infty$.
+Their squared inverse magnitudes are summable. Differentiating the
+convergent product gives the paired sum over these two eigenvalues.
+Subtracting its value at $z_0$ gives the trace-class resolvent difference
+in \eqref{eq:conditionalmomentbridge}.
+\end{proof}
+The subscript distinguishes this multiplicity realization from the cyclic
+moment operator $T$, whose atomic weights encode multiplicity without
+necessarily supplying eigenspaces of that dimension. This is a reconstruction
+\emph{after} positivity, not an unconditional construction of the missing
+zeta-zero operator.
+
+\section{Determinant-one closure and adjoint compatibility}
+\label{sec:detadjoint}
+The proposed closure invariant can be stated exactly, but the carrier,
+Gram form, and characteristic determinant play different roles.
+For a symmetry transfer $U$ on a positive Hilbert space, adjoint compatibility
+means $U^{-1}=U^*$, equivalently unitarity. For a Gram matrix $A$, it means
+$A=A^*$, with positivity an additional condition. For a factor map $S$,
+the associated positive Gram form is $S^*S$. The generator of a strongly
+continuous unitary one-parameter group is self-adjoint, although the transfer itself need not
+be self-adjoint.
+
+\begin{proposition}[The determinant-one Weyl pair]\label{prop:weyladjoint}
+For $s=\sigma+i\gamma$ and $a>0$, define
+\begin{equation}
+ D_s(a)=\begin{pmatrix}a^{s-1/2}&0\\0&a^{1/2-s}\end{pmatrix}.
+\end{equation}
+Then $\det D_s(a)=1$ for every $s$, while
+$D_s(a)^{-1}=D_s(a)^*$ for every $a>0$ if and only if $\sigma=1/2$.
+The exact nonnegative defect is
+\begin{equation}\label{eq:weyldefect}
+ \Tr(D_s(a)^*D_s(a))-2
+ =4\sinh^2((\sigma-1/2)\log a).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The exponents sum to zero, proving the determinant identity. Directly,
+\begin{equation}
+ D_s(a)^*D_s(a)=
+ \operatorname{diag}(a^{2\sigma-1},a^{1-2\sigma}).
+\end{equation}
+It equals $I$ for every positive $a$ exactly when $\sigma=1/2$; subtracting
+two from its trace gives \eqref{eq:weyldefect}.
+\end{proof}
+This identifies the unitary locus of the specified transfer. A proof that
+every zero of $\Xi_K$ supplies such a unitary transfer is still required;
+imposing unitarity on its parameter cannot replace that correspondence.
+
+The underlying Hermitian form must also be specified. For an indefinite
+form $J$, its adjoint is $U^{\sharp}=J^{-1}U^*J$. The identity
+$U^{-1}=U^{\sharp}$ does not imply $U^{-1}=U^*$ in a positive Hilbert space.
+For example,
+\begin{equation}
+ B_t=\begin{pmatrix}\cosh t&\sinh t\\\sinh t&\cosh t\end{pmatrix},
+ \qquad J=\operatorname{diag}(1,-1),
+\end{equation}
+satisfies $B_t=B_t^*$, $\det B_t=1$ and $B_t^*JB_t=J$, but has eigenvalues
+$e^t,e^{-t}$ and is not unitary for $t\ne0$. Thus the indefinite carrier's
+adjoint relation cannot be silently substituted for positive unitarity.
+
+\begin{theorem}[Determinant-one Hermitian continuation]\label{thm:detpath}
+For a fixed $d$, let $A_d(t)$, $0\le t\le1$, be a continuous Hermitian
+matrix path with $A_d(0)>0$ and $\det A_d(t)=1$ for every $t$. Then
+$A_d(t)>0$ for every $t$. In particular, an independently constructed
+factorization
+\begin{equation}\label{eq:adjointfactor}
+ A_d(t)=S_d(t)^*S_d(t),\qquad \det S_d(t)=1,
+\end{equation}
+has the required positivity and determinant invariant.
+\end{theorem}
+\begin{proof}
+The ordered eigenvalues of a Hermitian matrix vary continuously. To leave
+the positive cone an eigenvalue must pass through zero, contradicting the
+nonzero determinant. For the factorization, $S_d$ is invertible,
+$v^*A_dv=\norm{S_dv}^2>0$ for $v\ne0$, and
+$\det A_d=|\det S_d|^2=1$.
+\end{proof}
+An arithmetic construction of such paths or adjoint factorizations, with
+endpoints equal to the required matrices up to known positive scalars or
+invertible congruences, would prove their positivity in every dimension.
+That endpoint identity must be proved from the theta or node data.
+Taking the positive square root or Cholesky factor of the target matrix
+before its positivity is established would assume the desired conclusion.
+
+Hermiticity and determinant one at the endpoint alone are insufficient:
+$\operatorname{diag}(-1,-1,1,\ldots,1)$ is a counterexample. If a Gram
+matrix $A$ is already positive definite, it has the canonical normalization
+\begin{equation}
+ \widehat A=(\det A)^{-1/d}A=S^*S,
+ \qquad S=(\det A)^{-1/(2d)}A^{1/2},\quad \det S=1.
+\end{equation}
+This preserves positivity but does not prove it. A singular positive
+semidefinite matrix cannot be normalized this way. Singular endpoints must
+instead be obtained as limits before normalization, or after restoring the
+normalizing scalars: a finite-dimensional determinant-one sequence cannot
+itself converge to a singular matrix. Imposing determinant one directly on
+a singular endpoint would exclude legitimate rank deficiency.
+Requiring the positive factor $S$ to be unitary as well
+would force $S=I$, an unnecessary extra restriction.
+
+Finally, the determinant of a transfer is not the determinant of a spectral
+pencil. A characteristic Fredholm determinant is normalized by $D(0)=1$
+(or $D(z_0)=1$ for a regularized pencil); it must vary with the spectral
+parameter to encode zeros. Requiring $\det(I-z^2T)=1$ identically would
+erase its spectral divisor. Determinant-one transfers are compatible with
+a varying boundary-condition determinant, but do not identify that
+determinant with $F/F(0)$ without a separate identity.

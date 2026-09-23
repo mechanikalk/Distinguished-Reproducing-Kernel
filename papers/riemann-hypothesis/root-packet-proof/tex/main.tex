@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Compact-Dual Root Closure: The Rootwise Casimir Criterion},
+ pdfauthor={Karl J. Kreder III}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\XiK}{\mathfrak X_K}
+\newcommand{\CH}{\mathbb{CH}^2}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Compact-Dual Root Closure\\
+\large The Rootwise Casimir Criterion on \(\CH/\CP\)}
+\author{Karl J. Kreder III}
+\date{September 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The compact-dual confinement argument needs no Gram-preservation identity
+or separately constructed transport action. Its reduced form uses one
+identified real Casimir diagonal on each nonreal arithmetic root response,
+with a finite positive response norm. The arithmetic roots and Casimir
+parameter are retained from the existing construction. The monograph's
+characteristic resolvent pencil supplies the original route to a native
+root vector. In a Hilbert realization, the Fredholm alternative and
+resolvent identity give a nonzero domain eigenvector and its calculated
+diagonal. Reality of that same diagonal forces the critical line.
+Lean checks this resolvent-to-vector step and imports the companion's
+normalized formal kernel root response and its exact Casimir
+identification without changing the proof route. The concrete kernel
+realization and its arithmetic determinant identity remain analytic
+claims of the source manuscript, not axioms introduced into the
+formal proof.
+\end{abstract}
+
+\section{The retained arithmetic data}
+The existing arithmetic construction supplies
+\begin{equation}
+ \XiK(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s)
+       =s(s-1)\pi^{-s}\Gamma(s)\zeta(s)L(s,\chi_{-4}).
+ \label{eq:arithmetic}
+\end{equation}
+Its continuation and complete zero multiset are retained
+\cite{Main,Arithmetic}; no finite cutoff or new root enumeration is used.
+Every nontrivial zero of \(\zeta\) is a zero of \(\XiK\): all remaining
+factors are finite in the open strip, and an additional zero increases
+multiplicity rather than cancelling it.
+
+The signed Casimir calculation already identifies the parameter
+\begin{equation}
+ \nu_\rho=2\rho-2,\qquad
+ \lambda_\rho=\nu_\rho(\nu_\rho+2)=4\rho(\rho-1).
+ \label{eq:casimir}
+\end{equation}
+This is the arithmetic value, fixed before taking a compact response
+diagonal \cite{Rootwise}. It is not replaced by its real part.
+
+\begin{lemma}[The arithmetic roots in the open strip are nonreal]
+If \(\XiK(\rho)=0\) and \(0<\operatorname{Re}\rho<1\), then
+\(\operatorname{Im}\rho\ne0\).
+\end{lemma}
+\begin{proof}
+For real \(0<s<1\), the convergent paired alternating sums
+\[
+ \eta(s)=\sum_{n\ge1}\bigl((2n-1)^{-s}-(2n)^{-s}\bigr)>0,\qquad
+ \beta(s)=\sum_{n\ge0}\bigl((4n+1)^{-s}-(4n+3)^{-s}\bigr)>0
+\]
+satisfy \(\eta(s)=(1-2^{1-s})\zeta(s)\) and
+\(\beta(s)=L(s,\chi_{-4})\). Consequently \(\zeta(s)<0\),
+while \(\beta(s)>0\). The remaining factors in
+\eqref{eq:arithmetic} are nonzero there, so \(\XiK(s)\ne0\).
+\end{proof}
+
+\section{The original characteristic resolvent route}
+The monograph constructs its native arithmetic response through a
+characteristic resolvent pencil \cite[Chapters 5--6]{Monograph}:
+\begin{align}
+ R_0&=(T_K-\mu_0 I)^{-1}, &
+ P(\mu)&=I-(\mu-\mu_0)R_0,\label{eq:pencil}\\
+ \widehat Z(s)&=E(s)\det_F P\bigl(s(1-s)\bigr), & E(s)&\ne0.
+ \label{eq:native-identification}
+\end{align}
+Here \(\widehat Z\) is the pole-cleared Gaussian completion; with the
+normalization in \eqref{eq:arithmetic} it is \(\XiK\).
+This construction is retained. Neither a scalar boundary function nor a
+holomorphic reproducing return is substituted for its root vector.
+
+\begin{theorem}[The domain vector of a singular resolvent pencil]
+Let \(H_K\) be a complex Hilbert realization, and let
+\(T_K:D\subseteq H_K\to H_K\) be linear, possibly unbounded.
+Suppose \(R_0:H_K\to D\) is a resolvent whose underlying operator on
+\(H_K\) is compact and
+\[
+ (T_K-\mu_0 I)R_0x=x\qquad(x\in H_K).
+\]
+If \(P(\mu)\) in \eqref{eq:pencil} is not invertible, there exists
+\(v\in D\setminus\{0\}\) such that
+\[
+ T_Kv=\mu v,\qquad
+ g=\|v\|_K^2>0,\qquad
+ \langle v,T_Kv\rangle_K=\mu g.
+\]
+\end{theorem}
+\begin{proof}
+Apply the Fredholm alternative to the compact operator
+\((\mu-\mu_0)R_0\) at the nonzero spectral value \(1\).
+It supplies \(u\ne0\) with
+\[
+ u=(\mu-\mu_0)R_0u.
+\]
+Set \(v=R_0u\in D\). If \(v=0\), the displayed equation would give
+\(u=0\). Thus \(v\ne0\), and the resolvent identity gives
+\[
+ T_Kv-\mu_0v=u=(\mu-\mu_0)v,\qquad T_Kv=\mu v.
+\]
+Positive definiteness gives \(g>0\), and linearity in the second
+inner-product argument gives the diagonal formula. No boundedness of
+\(T_K\) or independent assignment of \(g\) is used.
+\end{proof}
+
+When \eqref{eq:native-identification} is established in this same
+realization, with determinant vanishing equivalent to pencil
+noninvertibility, an arithmetic zero \(\rho\) makes
+\(P(\rho(1-\rho))\) singular. The theorem then calculates
+\begin{equation}
+ \operatorname{Im}\langle v,T_Kv\rangle_K
+  =\operatorname{Im}\rho\,
+    (1-2\operatorname{Re}\rho)\|v\|_K^2.
+ \label{eq:native-diagonal}
+\end{equation}
+For nonreal \(\rho\), reality of this one diagonal forces
+\(\operatorname{Re}\rho=1/2\). Full operator self-adjointness is
+sufficient but stronger than the diagonal fact used here.
+
+The scalar parameters satisfy
+\[
+ \lambda_\rho=4\rho(\rho-1)=-4\rho(1-\rho).
+\]
+This numerical relation does not identify a geometric Casimir operator
+with \(-4T_K\). The original resolvent route already gives
+\eqref{eq:native-diagonal} directly, so that stronger operator
+identification is unnecessary for confinement.
+
+\section{The weaker response requirement}
+For the actual response \(v_\rho\), write
+\begin{equation}
+ 0<g_\rho=\lVert v_\rho\rVert_K^2<\infty,\qquad
+ d_\rho=\mathfrak c_K[v_\rho,v_\rho].
+ \label{eq:response}
+\end{equation}
+Here \(\mathfrak c_K\) denotes its Casimir response form. The required
+identification is only
+\begin{equation}
+ \boxed{\ d_\rho=\lambda_\rho g_\rho,\qquad d_\rho\in\R.\ }
+ \label{eq:diagonal}
+\end{equation}
+A Hermitian form on these response vectors supplies the reality of the
+diagonal. There is no requirement to prove preservation of an entire
+Gram matrix, or even return of a norm under an arithmetic scale action.
+The earlier rootwise Hermitian-diagonal criterion states precisely this
+reduction \cite[Section 2]{Rootwise}.
+
+\begin{theorem}[Confinement from one real Casimir diagonal]
+Let \(\rho\) be nonreal. If its response satisfies
+\eqref{eq:response} and \eqref{eq:diagonal} with the identified parameter
+\eqref{eq:casimir}, then \(\operatorname{Re}\rho=1/2\).
+\end{theorem}
+\begin{proof}
+Write \(\rho=1/2+b+i\gamma\). Direct multiplication gives
+\[
+ \lambda_\rho=-1+4b^2-4\gamma^2+8ib\gamma.
+\]
+Taking imaginary parts of the same response diagonal gives
+\[
+ 0=\operatorname{Im}d_\rho
+   =\operatorname{Im}(\lambda_\rho g_\rho)
+   =8b\gamma g_\rho.
+\]
+Since \(\gamma\ne0\) and \(g_\rho>0\), this forces \(b=0\).
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{corollary}[Arithmetic consequence]
+If the identified real diagonal \eqref{eq:diagonal} holds on a finite
+positive response at every nontrivial zero of \(\XiK\), all those
+zeros lie on the critical line. In particular, RH holds for \(\zeta\).
+\end{corollary}
+\begin{proof}
+The lemma excludes real roots in the open strip. Apply the theorem
+to each remaining root and use the coverage in
+\eqref{eq:arithmetic}.
+\end{proof}
+
+Even an exact eigenvector equation is stronger than necessary. With
+the inner product conjugate-linear in its first argument,
+\[
+ \mathcal C v_\rho=\lambda_\rho v_\rho+r_\rho,\qquad
+ \langle v_\rho,r_\rho\rangle_K=0
+\]
+already gives \(d_\rho=\lambda_\rho g_\rho\). Only this identified
+diagonal needs to be real. The norm need not equal one, and no
+cross-root pairing, self-adjoint extension, global isometry, unitary
+transport group, or lower Casimir spectral bound is used.
+The result does not assert simplicity of the zeros.
+
+\newpage
+\section{What the formal proof checks}
+\texttt{RootPacket.lean} imports the earlier arithmetic development:
+the actual factor \(\zeta(s)L(s,\chi_{-4})\), its completed product
+in the strip, coverage of every nontrivial zeta zero, and the nonzero
+arithmetic root vectors. It calculates their arithmetic Casimir action.
+\texttt{RealZeroExclusion.lean} proves real-strip zeta nonvanishing
+from Mathlib's theta--Mellin formula. Thus nonreality of a nontrivial
+zeta zero is proved, not a remaining hypothesis. This formal analytic
+proof uses a different route from the paired alternating sums above;
+nonvanishing of the companion factor on the real strip is not required
+by the Lean RH endpoint.
+
+The current integration imports only the needed identification results
+from \path{AlgebraicClosure.lean} in
+\path{spectral-compatibility-proof}.
+The companion constructs \(\Phi_\rho=J e_\rho\) as a formal power
+series with constant coefficient one, and proves
+\[
+ \Phi_\rho\ne0,\qquad
+ C_{\rm kernel}\Phi_\rho=4\rho(\rho-1)\Phi_\rho.
+\]
+\texttt{RootPacket.lean} now combines these facts with arithmetic
+coverage directly; neither a chosen readout nor a Casimir-action
+hypothesis is needed for this formal response.
+
+\texttt{NativeResolventRoot.lean} retains the original pencil route.
+Mathlib's Fredholm alternative supplies \(u\), and the domain-valued
+resolvent gives \(v=R_0u\). The proof calculates its eigenvalue,
+finite positive norm, and complex diagonal. No scalar-return RH
+endpoint replaces this argument or the existing rootwise criterion.
+
+The imported identification constructs a formal power series
+\(\Phi_\rho\); the original pencil produces a vector \(v\) in a
+Hilbert operator domain. Identifying these as readings of the same
+native response is not a consequence of their shared spectral
+parameter alone. Likewise, the companion's finite Hermitian matrix
+lemmas do not by themselves identify that matrix action with the
+formal differential operator. No new norm or domain membership is
+silently assigned to the series.
+
+The concrete realization supporting
+\eqref{eq:native-identification} and the real diagonal on these
+same vectors remain the analytic inputs of the original route.
+Chapter 6 of the monograph asserts the finite coefficient and
+nuclear-limit properties used there; the downstream vector
+calculation does not verify those assertions. The formal series is
+now reused as an identification dependency, while the separate
+cubic denominator-shift test remains optional. The existing RH
+endpoints are unchanged and conditional; no project-added axiom
+or unconditional RH proof is introduced.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Main} K. J. Kreder III, \emph{Exact Spectral Closure of the
+\(\CH/\CP\) Compact Dual}, August 2026.
+Source: \texttt{main-grassroots-drk-spectral-closure.tex}.
+\bibitem{Arithmetic} K. J. Kreder III, \emph{Arithmetic Root Representation
+and \(\CH/\CP\) Compact-Dual Reproduction}, September 2026.
+Source: \texttt{main-arithmetic-root-representation.tex}.
+\bibitem{Monograph} K. J. Kreder III, \emph{The
+\(\CH/\CP\) Compact-Dual Object}, working monograph, Chapters 5--6,
+\emph{Canonical compact-dual kernel realization} and
+\emph{Kernel determinant identification}.
+Source: \texttt{compact-dual-monograph-near-final}.
+\bibitem{Rootwise} \emph{Rootwise Casimir Closure: A minimal confinement
+criterion and the exact scalar boundary term}, September 9, 2026,
+Section 2, \emph{The smallest Casimir implication}, and Section 5,
+\emph{Taking the existing requirements together}.
+Source: \texttt{main-casimir-rootwise-closure-check.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,515 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\CH}{\mathbf{CH}^{2}}
+\newcommand{\CP}{\mathbf{CP}^{2}}
+\newcommand{\Zi}{\mathbb Z[i]}
+\newcommand{\Qi}{\mathbb Q(i)}
+\newcommand{\zK}{\zeta_{\Qi}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{Arithmetic Nodes and Selberg's Trace Method\\\large Proof Review, Exact Completion, and a Conditional Spectral Bridge}
+\author{Research review prepared for Karl J. Kreder III}
+\date{September 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Gaussian denominator construction correctly identifies its Dirichlet series with
+$\zK(s)=\zeta(s)L(s,\chi_{-4})$. The critical-line proof in Section~12 of the supplied
+Arithmetic Nodes manuscript does not follow: its forward shift has no closed
+multiplicative paths, its stated inverse determinant reverses the required zero/pole
+correspondence, and its compact-dual normalization does not establish a self-adjoint
+realization of the same arithmetic operator. We give explicit algebraic checks and
+compare the argument with Selberg's original 1956 method. As a constructive step, we
+derive the exact Gaussian theta completion from the denominator classes. We then
+prove a conditional resolvent-to-determinant theorem that specifies a sufficient
+remaining analytic bridge. This review does not prove RH or GRH.
+\end{abstract}
+
+\section{Scope and the arithmetic that survives}
+The reviewed version is \texttt{primes\_sriram.pdf}, 29 pages, titled
+\emph{Gaussian-Rational Arithmetic Nodes on $\CH$ and Their Compact Dual on $\CP$},
+June 2026~\cite{nodes}. All references to its section, theorem, and page numbers refer
+to that PDF. The current neighboring \texttt{tex/main.tex} has a different title and
+is not silently substituted for the supplied version. The second primary paper is
+Selberg's original 1956 article~\cite{selberg}. Marklof's exposition~\cite{marklof}
+is used only to check a modern resolvent formulation.
+
+The target here is the critical-line theorem for $\zK$, not a theorem about all
+Dirichlet or automorphic $L$-functions. In the open strip $0<\Rea s<1$, the zeros
+of $\zK=\zeta L(s,\chi_{-4})$ are precisely the union of the zeros of its two factors,
+with multiplicities added. Neither factor has a pole there. Thus the target is
+RH for $\zeta$ together with GRH for this particular quadratic $L$-function.
+
+For the chosen Gaussian-rational locus, the following arguments in Sections~2--9
+are sound. Every denominator class occurs: for a nonunit $q$, the point
+$(1/q,0)$ is reduced and lies inside the ball. Classes of nonzero Gaussian integers
+modulo units correspond to nonzero ideals, since $\Zi$ is a PID, and norms agree.
+Consequently, for $\Rea s>1$,
+\begin{equation}\label{eq:euler}
+ Z_K(s)=\sum_{[q]}N(q)^{-s}
+ =\prod_{[\pi]}(1-N(\pi)^{-s})^{-1}
+ =\zK(s)=\zeta(s)L(s,\chi_{-4}).
+\end{equation}
+Absolute convergence can be checked directly from the two-dimensional lattice sum
+$\frac14\sum_{(a,b)\ne(0,0)}(a^2+b^2)^{-\Rea s}$. This also justifies the
+rearrangement used in the Euler product. The factorization-count predicate is the
+ordinary irreducibility predicate on the supplied monoid. The off-diagonal Bergman
+kernel supplies genuine additional geometric information, but it does not occur in
+\eqref{eq:euler}. An operator identity involving that kernel therefore needs a
+separate proof.
+
+\section{What Selberg's argument supplies}
+Selberg begins with invariant kernels and a discrete group, periodizes the kernel,
+and evaluates one trace both spectrally and by conjugacy classes. He establishes
+convergence conditions rather than deducing traceability from symmetry alone
+(Section~2, pp.~59--68). For the hyperbolic plane, the trace formula is (3.2),
+p.~74; the zeta product is (3.3), p.~75. Its nontrivial spectral zeros are described
+on p.~76, including possible real exceptions from small eigenvalues. The
+noncompact case introduces continuous-spectrum corrections (pp.~76--79).
+These are properties of his quotient-space operator and his zeta, not an
+identification with a number-field Dedekind zeta~\cite{selberg}.
+
+For clarity, a modern scalar, torsion-free compact-surface normalization is
+\begin{align}
+ \sum_j h(r_j)
+ &=\frac{\operatorname{Area}(X)}{4\pi}
+       \int_{\mathbb R}rh(r)\tanh(\pi r)\,dr \notag\\
+ &\quad+\sum_{\{P\}_{\rm prim}}\sum_{m\ge1}
+       \frac{\ell(P)}{2\sinh(m\ell(P)/2)}g(m\ell(P)),\label{eq:selberg}
+\end{align}
+where $X=\Gamma\backslash\mathbb H^2$, $\lambda_j=1/4+r_j^2$ are eigenvalues of
+$-\Delta_X$, $g(u)=(2\pi)^{-1}\int_{\mathbb R}h(r)e^{-iru}\,dr$, and $h$ is even,
+holomorphic in a strip $|\Ima r|\le1/2+\epsilon$, with sufficient decay there.
+Marklof derives the regularized resolvent difference before the zeta continuation
+(Sections~13--14). This subtraction makes the spectral sum convergent. The
+logarithmic derivative of
+\begin{equation}\label{eq:selprod}
+ Z_X(s)=\prod_{\{P\}_{\rm prim}}\prod_{k\ge0}
+                (1-e^{-(s+k)\ell(P)})
+\end{equation}
+is then matched to that resolvent; its residues determine spectral-zero
+multiplicities~\cite{marklof}.
+
+\paragraph{Implications for the proposed transfer.}
+A compact quotient of a negatively curved space and the compact dual $\CP$ are
+different geometric constructions. Replacing one by the other does not preserve
+its $L^2$ space, trace, or spectrum by definition. In addition, prime ideal norms
+$N(\pi)$ are not supplied as lengths of primitive closed geodesics by the
+Arithmetic Nodes construction. Even a proposed match $\ell(P)=\log N(\pi)$ would
+leave the entire extra $k$-product in \eqref{eq:selprod} and the orbital weights in
+\eqref{eq:selberg} to account for.
+
+Self-adjointness of a Laplacian also does not by itself make its shifted spectral
+parameter real. Indeed, solving $\lambda=s(1-s)$ gives
+\begin{equation}
+ s=\tfrac12\pm\sqrt{\tfrac14-\lambda}.
+\end{equation}
+For $0<\lambda<1/4$, these are real points off the midpoint line. A proposed
+Laplacian-based proof must either exclude the relevant small spectrum or account
+for it. This differs from constructing an operator whose eigenvalue is directly
+$(s-1/2)/i$, as in the conditional theorem below.
+
+\section{Decisive problems in the compact-dual proof}
+\subsection{The forward shift does not give the asserted Euler determinant}
+On the natural counting Hilbert space $\ell^2(M_K)$, write
+\begin{equation}\label{eq:shift}
+ S_\pi e_{[q]}=e_{[q\pi]},\qquad
+ T(s)=\sum_{[\pi]}N(\pi)^{-s}S_\pi.
+\end{equation}
+This is the displayed operator of Section~12.3, p.~14, with its name changed from
+$K$ to $T$ to avoid confusing it with the Bergman kernel.
+
+\begin{proposition}\label{prop:nilpotent}
+Every finite coordinate compression $T_F(s)=P_FT(s)P_F$ to denominator classes is
+nilpotent. In particular, $\det(I-T_F(s))=1$.
+\end{proposition}
+\begin{proof}
+Every nonzero transition strictly increases the norm: $N(q\pi)>N(q)$.
+Order the finite set by norm. The compressed matrix is strictly triangular, so
+all its eigenvalues are zero and $I-T_F(s)$ is triangular with diagonal $1$.
+\end{proof}
+
+For example, take the nine classes $[\pi_1^a\pi_2^b]$, $0\le a,b\le2$, with
+$N(\pi_1)=2$, $N(\pi_2)=5$. At $s=2$, the inverse compressed determinant is $1$,
+whereas the two-prime Euler product is
+\begin{equation}
+ (1-2^{-2})^{-1}(1-5^{-2})^{-1}=\frac{25}{18}.
+\end{equation}
+This is an exact countercheck of the proposed determinant mechanism, not a
+numerical truncation error. Norm-increasing paths never return to their starting
+class, whereas determinant trace expansions count closed paths.
+
+There is also an infinite-dimensional obstruction in this natural realization.
+For $\Rea s>1$, \eqref{eq:shift} defines a bounded operator by absolute convergence
+in operator norm. For every basis vector,
+\begin{equation}
+ \|T(s)e_{[q]}\|^2=\sum_{[\pi]}N(\pi)^{-2\Rea s}>0,
+\end{equation}
+independently of $[q]$. Any sequence of distinct basis vectors is weakly null.
+A compact operator sends such a sequence to a norm-null sequence. Thus $T(s)$ is
+not compact, hence not trace class. Its ordinary Fredholm determinant is not
+available. Other Hilbert norms or regularizations would require an explicit
+construction and proof; unique factorization does not provide them.
+
+A different operator does reproduce the Euler product. On the space indexed by
+prime classes, let $D(s)e_{[\pi]}=N(\pi)^{-s}e_{[\pi]}$. For $\Rea s>1$ it is
+trace class and
+\begin{equation}\label{eq:diagdet}
+ \det(I-D(s))=\prod_{[\pi]}(1-N(\pi)^{-s})=\zK(s)^{-1}.
+\end{equation}
+This arithmetic diagonal operator is not the forward node shift and does not
+supply a spectral realization of the continued zeta's zeros.
+
+\subsection{The reciprocal reverses zeros and poles}
+Theorem~12.2 asserts $\det(I-T(s))^{-1}=\zK(s)$. Theorem~12.5 then treats a zero
+of $\zK$ as a zero of $\det(I-T)$. These statements are incompatible. If a
+meromorphic determinant $d$ satisfies $d=1/\zK$, then at a zero $s_0$ of order $m$,
+\begin{equation}
+ \operatorname{ord}_{s_0}d=-m.
+\end{equation}
+It has a pole there. Conversely, a zero of $d$ produces a pole of its reciprocal.
+An everywhere holomorphic Fredholm determinant cannot have those poles. One
+cannot repair this by deleting the inverse without constructing a new operator
+identity: \eqref{eq:diagdet} fixes the orientation of the elementary Euler product.
+
+Moreover, the product identity in $\Rea s>1$ is not a determinant theorem in the
+critical strip. The completed function also has an archimedean factor absent from
+that product. Its continuation and the continued operator's domain must be
+established, even when the scalar zeta's continuation is already known.
+
+\subsection{The stated Gram residual is not derived from the node kernel}
+For a node $x=[p:q;\Delta_x]$ the actual diagonal is
+\begin{equation}
+ K_B(x,x)=c_K\left(\frac{N(q)}{\Delta_x}\right)^3.
+\end{equation}
+Thus division by $\sqrt{K_B(x,x)K_B(y,y)}$ depends on both numerator gaps and
+denominators. It is not a universal division by $N(\pi)^{-1}$ as used in
+Lemma~12.3, p.~15. The transfer rule does not even specify how $p$ changes when
+$q$ is replaced by $q\pi$.
+
+For a concrete natural lift, put $x=(1/q,0)$, $y=(1/(3q),0)$, with real integer
+$q>1$. These are reduced nodes, and $3$ is a Gaussian prime of norm $9$.
+Their true normalized overlap satisfies
+\begin{equation}
+ |G(x,y)|^2=
+ \left(\frac{(1-q^{-2})(1-(9q^2)^{-1})}
+ {(1-(3q^2)^{-1})^2}\right)^3.
+\end{equation}
+It is $(105/121)^3$ for $q=2$ and $(160/169)^3$ for $q=3$.
+Even along the same prime step, the geometry retains denominator dependence.
+An alternative lift must be specified and analyzed, not suppressed.
+
+There is a separate one-sided-shift problem:
+\begin{equation}
+ S_\pi^*S_\pi=I,\qquad
+ S_\pi S_\pi^*=P_{\pi\mid q}\ne I.
+\end{equation}
+Making its scalar weight have modulus one yields an isometry, not a unitary
+operator. For the full sum, $T(s)T(s)^*$ also contains the nonzero cross terms
+$N(\pi)^{-s}\overline{N(\rho)^{-s}}S_\pi S_\rho^*$ for $\pi\ne\rho$.
+Unique factorization does not turn that sum into a product of unitary operators.
+
+\subsection{Compact duality does not identify the two operators}
+A finite positive kernel matrix and its diagonal Gram normalization are Hermitian.
+But the normalization is a congruence $A\mapsto D^{-1}AD^{-1}$, not generally a
+similarity; eigenvalues need not be preserved. No map between the denominator
+shift and this Gram operator is constructed in Section~12.6. A valid transfer
+would need an intertwiner, compatible domains and inner products, and a proof
+that it preserves the required determinant divisor.
+
+The literal proposed compact-side kernel also fails a basic positivity check.
+Restrict $(1+\langle z,w\rangle)^{-3}$ to $0$ and $(t,0)$ with $t>0$. Its matrix is
+\begin{equation}
+ \begin{pmatrix}1&1\\1&(1+t^2)^{-3}\end{pmatrix},\qquad
+ \det=(1+t^2)^{-3}-1<0.
+\end{equation}
+At $t=1/2$ this determinant is $-61/125$. Therefore this literal scalar kernel is
+not a positive reproducing kernel, even locally on these two points. A different
+bundle kernel or dual construction may be meaningful, but requires its own
+positivity and operator analysis. Cartan duality of symmetric spaces alone does
+not give these assertions. Also, ordinary simultaneous multiplication of $z,w$
+by $i$ preserves $\langle z,w\rangle$; it does not implement the claimed sign
+change of a sesquilinear kernel.
+
+Finally, a compact base space does not make every operator self-adjoint or every
+spectrum discrete. Bounded Hermitian integral operators, and properly realized
+elliptic differential operators, have additional hypotheses that yield appropriate
+spectral theorems. An unspecified infinite Hermitian matrix or arithmetic shift
+has no such automatic conclusion. A self-adjoint operator can also be nonunitary
+and have eigenvalue $1$, for example $\operatorname{diag}(1,2)$. Thus the step
+``not unitary off the line, hence no eigenvalue there'' has no general validity.
+
+\subsection{A correction to the quoted compact spectrum}
+For scalar functions on $\CP$, with metric scaled so the eigenvalue is
+$\ell(\ell+2)$, its multiplicity is $(\ell+1)^3$, not $(\ell+1)^2$ as on p.~14.
+One sees the multiplicity from harmonic polynomials of bidegree $(\ell,\ell)$:
+\begin{equation}
+ \binom{\ell+2}{2}^{\!2}-\binom{\ell+1}{2}^{\!2}=(\ell+1)^3.
+\end{equation}
+Here the subtraction removes the $|z|^2$-multiple of the preceding bidegree;
+restriction to the unit sphere and the circle quotient gives the scalar projective
+harmonics. In particular the first nonconstant multiplicity is $8$, not $4$.
+Metric rescaling changes eigenvalues, not these multiplicities. The paper's
+conclusion that the bare compact Laplacian is not its arithmetic operator remains
+correct; the displayed spectrum and resulting comparison values need correction.
+
+\section{An exact Gaussian theta bridge}
+A useful part of the analytic program can be completed without the disputed
+operator statements. It comes directly from the denominator lattice.
+Define
+\begin{equation}
+ \Theta(t)=\sum_{(a,b)\in\mathbb Z^2}e^{-\pi t(a^2+b^2)},\qquad t>0.
+\end{equation}
+Four Gaussian units act freely on every nonzero Gaussian integer, so every
+denominator class contributes four lattice points. The Fourier transform of
+$e^{-\pi t|x|^2}$ on $\mathbb R^2$ is $t^{-1}e^{-\pi|\xi|^2/t}$.
+Poisson summation therefore gives
+\begin{equation}\label{eq:poisson}
+ \Theta(t)=t^{-1}\Theta(1/t).
+\end{equation}
+
+\begin{proposition}[Exact completion from the denominator lattice]\label{prop:theta}
+Set $\Lambda_K(s)=\pi^{-s}\Gamma(s)\zK(s)$ and
+$\Xi_K(s)=s(s-1)\Lambda_K(s)$. Then
+\begin{equation}\label{eq:mellin}
+ \Lambda_K(s)=\frac14\int_0^\infty(\Theta(t)-1)t^{s-1}\,dt,
+ \qquad \Rea s>1,
+\end{equation}
+and the following formula extends $\Xi_K$ to an entire function:
+\begin{equation}\label{eq:theta}
+ \boxed{\ \Xi_K(s)=\frac14+
+ \frac{s(s-1)}4\int_1^\infty(\Theta(t)-1)
+                    (t^{s-1}+t^{-s})\,dt.\ }
+\end{equation}
+It satisfies $\Xi_K(s)=\Xi_K(1-s)$ and
+$\Xi_K(\bar s)=\overline{\Xi_K(s)}$.
+\end{proposition}
+\begin{proof}
+Mellin integration of each nonzero lattice term gives
+$\pi^{-s}\Gamma(s)(a^2+b^2)^{-s}$. Absolute convergence for $\Rea s>1$
+justifies summation under the integral and gives \eqref{eq:mellin}.
+Split its integral at $1$ and use \eqref{eq:poisson} on $(0,1)$. Substituting
+$t=1/u$ in the decaying part gives
+\begin{equation}
+ 4\Lambda_K(s)=\frac1{s-1}-\frac1s+
+ \int_1^\infty(\Theta(t)-1)(t^{s-1}+t^{-s})\,dt.
+\end{equation}
+The first two terms sum to $1/(s(s-1))$. Multiplication gives
+\eqref{eq:theta}. Since $\Theta(t)-1$ decays exponentially as $t\to\infty$, the
+last integral and all its $s$ derivatives converge uniformly on compact subsets
+of $\mathbb C$. It is entire. Both symmetries now follow directly from the formula.
+\end{proof}
+
+Writing $F(z)=\Xi_K(1/2+iz)$ and $t=e^u$ gives the explicit even entire function
+\begin{equation}\label{eq:cosine}
+ F(z)=\frac14-\frac{z^2+1/4}{2}
+ \int_0^\infty (\Theta(e^u)-1)e^{u/2}\cos(zu)\,du.
+\end{equation}
+This establishes the completion, pole removal, symmetry, and exact scalar
+normalization. It does not show that $F$ has only real zeros. A positive integrand
+weight in a cosine transform is not itself a real-zero theorem. Nor does the
+symmetry $F(-z)=F(z)$ exclude nonreal zero pairs.
+
+The formula uses the projected Gaussian lattice; it does not derive the
+self-adjoint operator from the full off-diagonal $\CH$ kernel. That distinction
+keeps the remaining spectral obligation visible.
+
+\section{A sufficient Selberg-style bridge, stated precisely}
+The arithmetic side of the needed logarithmic derivative is now fixed. For
+$\Rea s>1$, let
+\begin{equation}
+ A_K(s)=\sum_{[\pi]}\sum_{m\ge1}
+            \log N(\pi)\,N(\pi)^{-ms}.
+\end{equation}
+Termwise differentiation of the absolutely convergent Euler logarithm gives
+\begin{equation}\label{eq:logder}
+ \frac{\Xi_K'}{\Xi_K}(s)=
+ \frac1s+\frac1{s-1}-\log\pi+\psi(s)-A_K(s),
+ \qquad \psi(s)=\frac{\Gamma'(s)}{\Gamma(s)}.
+\end{equation}
+The target is an independently constructed spectral evaluation of this
+expression, including its sign and all non-prime terms.
+
+\begin{theorem}[Conditional resolvent bridge]\label{thm:bridge}
+Let $H$ be a self-adjoint operator on a Hilbert space and set $z_0=-2i$.
+Assume $(H-z_0I)^{-1}$ is Hilbert--Schmidt. Suppose an entire function $a(z)$
+and a nonempty connected open set $U\subset\{\Ima z<-1/2\}$ satisfy
+\begin{equation}\label{eq:bridge}
+ \frac{F'(z)}{F(z)}=a'(z)+
+ \Tr\left((zI-H)^{-1}-(z_0I-H)^{-1}\right),\qquad z\in U.
+\end{equation}
+Then every nontrivial zero of $\zK$ lies on $\Rea s=1/2$.
+\end{theorem}
+\begin{proof}
+The resolvent assumption implies compact resolvent and discrete real eigenvalues
+$\lambda_j$ of finite multiplicity, with
+$\sum_j|\lambda_j-z_0|^{-2}<\infty$. Put
+\begin{equation}
+ D_2(z)=\det{}_2\!\left(I-(z-z_0)(H-z_0I)^{-1}\right).
+\end{equation}
+The Hilbert--Schmidt regularized determinant is entire in $z$, with zeros exactly
+at the eigenvalues of $H$, with multiplicities. Equivalently, it is the normally
+convergent product
+\begin{equation}
+ D_2(z)=\prod_j
+ \left(1-\frac{z-z_0}{\lambda_j-z_0}\right)
+ \exp\left(\frac{z-z_0}{\lambda_j-z_0}\right).
+\end{equation}
+Differentiating locally off the real spectrum gives
+\begin{equation}
+ \frac{D_2'(z)}{D_2(z)}=
+ \sum_j\left(\frac1{z-\lambda_j}-\frac1{z_0-\lambda_j}\right)
+ =\Tr\left((zI-H)^{-1}-(z_0I-H)^{-1}\right).
+\end{equation}
+The resolvent difference is trace class by the resolvent identity and the product
+of two Hilbert--Schmidt resolvents. On $U$, $F$ is nonzero since $\Rea(1/2+iz)>1$,
+and $D_2$ is nonzero since $H$ has real spectrum. Equation~\eqref{eq:bridge}
+therefore yields $F=C e^a D_2$ on $U$, with $C\ne0$. Both sides are entire, so the
+identity theorem extends the equality to all $z$. Its zeros are real. The
+completion factors have no zeros or poles inside $0<\Rea s<1$, so the
+nontrivial zeta zeros correspond to these real $z$.
+\end{proof}
+
+\paragraph{What this theorem does and does not establish.}
+The theorem is a proved implication. Its operator $H$, global entire correction
+$a$, and identity \eqref{eq:bridge} have not been constructed from the arithmetic
+nodes. Defining $H$ from presumed real zero ordinates, or defining $a$ by a
+logarithm whose global existence already requires zero confinement, would be
+circular. In the convergence region the left side to be matched is explicitly
+$i$ times the right side of \eqref{eq:logder}, at $s=1/2+iz$.
+
+This formulation makes the task concrete: construct the actual operator and its
+resolvent from the proposed geometry; prove the Hilbert--Schmidt estimate; evaluate
+the regularized trace; and show the residual correction is the derivative of an
+entire function. A sufficiently regular trace identity on one open convergence
+region would then finish the analytic continuation and zero correspondence.
+The mere equality of scalar Euler products does not supply that identity.
+
+\section{The finite-packet alternative and a restriction on raw Gram packets}
+Theorem Target~10.1 in the source points toward a different sufficient criterion.
+Its limit needs a topology and a nonzero limiting function.
+
+\begin{proposition}[A precise finite-determinant criterion]\label{prop:hurwitz}
+Let $H_n$ be finite Hermitian matrices and $b_n$ entire nonvanishing functions.
+If $b_n(z)\det(H_n-zI)$ converges locally uniformly on $\mathbb C$ to the
+nonzero entire function $F(z)$, then every zero of $F$ is real.
+\end{proposition}
+\begin{proof}
+Every approximating function is holomorphic and zero-free on each open
+half-plane. Hurwitz's theorem says that its locally uniform limit on each
+half-plane is either zero-free or identically zero. The latter alternative is
+excluded by analyticity and $F\not\equiv0$.
+\end{proof}
+
+There is an additional constraint if $H_n$ is literally the positive Gram matrix
+of the normalized Bergman kernel. Then $\Spec(H_n)\subset[0,\infty)$.
+The same argument applies on $\mathbb C\setminus[0,\infty)$, so a nonzero locally
+uniform limit cannot have any negative real zero. But $F$ is even and has the
+known paired nontrivial zero ordinates, including negative ones. Therefore raw
+positive Gram matrices in the linear spectral parameter cannot be the required
+packets. A centered or signed self-adjoint generator, or a rigorously defined
+quadratic spectral parameter, would be needed. Such a replacement is a new
+construction, not a diagonal normalization convention.
+
+Neither pointwise convergence on the real axis nor agreement at finitely many
+values establishes Proposition~\ref{prop:hurwitz}'s hypothesis. A regularization
+may be legitimate; its convergence and its zero-free correction must be proved.
+
+\section{Secondary corrections to the Arithmetic Nodes paper}
+These do not resolve the zeta question, but should be separated from established
+results in a revision.
+
+\paragraph{Two-eigenvalue primality criterion.}
+For $n\ge2$, the coprimality Cayley graph on $\mathbb Z/n$ is connected, since
+$1$ is a unit. Its adjacency matrix $A$ is real symmetric and regular of degree
+$d=\varphi(n)$. If it has only two distinct eigenvalues $d$ and $r$, connectedness
+makes the $d$ eigenspace the constants. Hence
+\begin{equation}
+ A=rI+\frac{d-r}{n}J.
+\end{equation}
+Every off-diagonal entry is equal; since the graph has an edge, all are $1$.
+It is the complete graph, so $\gcd(k,n)=1$ for every $1\le k<n$, which is equivalent
+to primality. The converse is immediate. This repairs the proof of Theorem~13.2.
+The displayed equality $\varphi(n)=n-1$ inside its composite discussion is false.
+The broader statement that any circulant with two eigenvalues is constant off
+the diagonal is also false; connectedness and the adjacency assumptions matter.
+
+\paragraph{Fermat is not an equivalent reduction.}
+Proposition~13.4, p.~19, replaces a primality characterization by a necessary
+congruence. The converse fails: $561=3\cdot11\cdot17$ has $\varphi(561)=320$, yet
+$a^{560}\equiv1\pmod{561}$ for all $a$ coprime to $561$. The exponent is divisible
+by $2$, $10$, and $16$, so Fermat at each prime factor and the Chinese remainder
+theorem prove this statement. Miller--Rabin is not obtained by this asserted
+chain of equivalences. No fast-test complexity claim follows from it.
+
+\paragraph{Goldbach existence is not definitional.}
+Section~14 correctly restates Goldbach as existence of two prime summands and can
+express each primality condition spectrally. Realizing a denominator or an
+additive decomposition does not ensure that both summands are prime. No theorem
+relates the zeta operator's spectral parameter to a good summand pair for every
+even $n$. Proposition~14.6 and the claimed occupancy argument therefore do not
+establish Goldbach, even conditional on a zeta critical-line theorem.
+
+\paragraph{The Gaussian field and dimension are inputs at this stage.}
+The supplied paper explicitly chooses $B^2\cap\Qi^2$. The same denominator
+surjectivity argument works in $B^d\cap\Qi^d$ for every $d\ge1$, using
+$(1/q,0,\ldots,0)$. The kernel exponent and numerator fibers change with $d$,
+but the projected denominator monoid and zeta do not. Thus these projected
+arithmetic statements alone do not distinguish complex dimension two or derive
+the choice of $\Qi$ from complex geometry.
+
+\section{Recommended next mathematical step}
+The new folder preserves the supplied PDF and the original Selberg proceedings,
+records their hashes and page mappings, and keeps this review separate from the
+source manuscript. Exact finite checks accompany the counterexamples; a
+high-precision diagnostic checks the theta normalization.
+
+For a continuation of the proof program, the first object to specify is an
+arithmetic operator on a stated Hilbert space, with a stated domain and a stated
+map from full nodes to its vectors. Its first nontrivial trace or resolvent
+coefficient should then be computed and compared with \eqref{eq:logder}.
+A mismatch already at this stage rules out that candidate without a long
+continuation argument. A match is only initial evidence; the complete trace
+identity and analytic estimates remain necessary.
+
+The unconditional outcome of this review is the retained denominator arithmetic,
+the exact theta completion, and the demonstrated failures of the claimed
+Section~12 mechanism. The conditional outcome is
+Theorem~\ref{thm:bridge} (or alternatively Proposition~\ref{prop:hurwitz}).
+Neither primary paper proves the remaining arithmetic-to-spectral bridge for
+$\zK$. The generalized zeta zero theorem is therefore still open within this
+construction.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{nodes} Karl J. Kreder III,
+\emph{Gaussian-Rational Arithmetic Nodes on $\CH$ and Their Compact Dual on $\CP$},
+June 2026. Supplied file \texttt{primes\_sriram.pdf}, 29 pp.
+\bibitem{selberg} Atle Selberg,
+\emph{Harmonic analysis and discontinuous groups in weakly symmetric Riemannian
+spaces with applications to Dirichlet series},
+J. Indian Math. Soc. 20 (1956), 47--87.
+\href{https://mathweb.tifr.res.in/Documents/Publications/Studies/Zeta_Functions.pdf}{TIFR proceedings scan}:
+PDF pp.~63--103 correspond to printed pp.~47--87.
+The trace and zeta formulas were visually checked against the scan, not inferred
+from OCR alone.
+\bibitem{marklof} Jens Marklof,
+\emph{Selberg's trace formula: an introduction},
+\href{https://arxiv.org/abs/math/0407288}{arXiv:math/0407288v2}, 2008;
+published in \emph{Hyperbolic Geometry and Applications in Quantum Chaos and
+Cosmology}, Cambridge University Press, 2011, 83--119.
+See Sections~13--14, particularly (226), (233), (238), and (245).
+\end{thebibliography}
+\end{document}

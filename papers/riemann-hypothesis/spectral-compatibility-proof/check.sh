@@ -34,6 +34,12 @@ lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
 lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
   -o "$proof_build/ArithmeticKernelReturn.olean" \
   "$here/ArithmeticKernelReturn.lean"
+lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
+  -o "$proof_build/JointKernelCharacteristic.olean" \
+  "$here/JointKernelCharacteristic.lean"
+lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \
+  -o "$proof_build/KernelDualAdjoint.olean" \
+  "$here/KernelDualAdjoint.lean"
 lake env lean -DwarningAsError=true "$here/RadialSectionChecks.lean"
 if [ "$check_transport" = true ]; then
   lake env env LEAN_PATH="$proof_build:$lean_path" lean -DwarningAsError=true \

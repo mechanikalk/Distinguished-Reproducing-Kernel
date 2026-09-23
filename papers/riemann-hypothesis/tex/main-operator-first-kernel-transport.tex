@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CHtwo}{\mathbb{CH}^2}
+\newcommand{\CPtwo}{\mathbb{CP}^2}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{\textbf{Operator-First Spectral Closure on the
+\(\CHtwo/\CPtwo\) Compact Dual}\\
+\large A reverse-order audit of the arithmetic intertwiner}
+\author{Karl J. Kreder III}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note reverses the determinant-first order of the compact-dual spectral
+argument.  It first constructs the positive operator supplied directly by
+the compact kernel, then calculates the determinant class of that operator,
+and only afterward asks whether it can equal the completed arithmetic
+determinant.  The compact kernel
+\(K_+(z,w)=(1+\langle z,w\rangle)^3\) has rank ten.  Its transport generator
+is self-adjoint in the kernel Gram metric, but every one of its characteristic
+determinants has only finitely many zeros.  It therefore cannot itself be the
+operator whose determinant is the completed Gaussian denominator zeta.
+
+The reciprocal three-coordinate root packet does preserve a canonical
+indefinite Hermitian form for every complex root parameter.  It preserves a
+positive Hermitian form exactly when the root lies on the critical line.
+Consequently, embedding every arithmetic root packet into positive compact
+transport is equivalent to the critical-line statement and cannot be used as
+an unproved intermediate lemma.  The minimal infinite radial completion is
+self-adjoint but has continuous spectrum.  A discrete operator-first proof
+therefore requires an additional kernel-positive closure construction.  We
+show that its exact remaining condition is positivity of the zero-shift
+Pick/Weil kernel, equivalently the filtered operator inequality
+\(\mathbf M_X\preccurlyeq\mathbf G_X\) for every finite interval.  This
+identifies a concrete factorization theorem that would complete the
+operator-first route without presupposing the root packet.
+\end{abstract}
+
+\section{The operator-first requirement}
+
+Let \(\mathfrak X_K(s)\) denote the completed arithmetic response and set
+\begin{equation}
+  \tau=-2i(s-\tfrac12),
+  \qquad
+  F_K(\tau)=\mathfrak X_K(\tfrac12+\tfrac{i}{2}\tau).
+  \label{eq:taucoordinate}
+\end{equation}
+The functional equation makes \(F_K\) even, and arithmetic reality gives
+\(F_K(\bar\tau)=\overline{F_K(\tau)}\).
+
+An operator-first construction must provide, before using the zero set of
+\(F_K\), a Hilbert space \(\calH_K\), a self-adjoint operator \(A_K\) with
+discrete spectrum, and a zero-free entire factor \(E_K\) such that
+\begin{equation}
+  F_K(\tau)=E_K(\tau)\det_{*}(A_K-\tau I).
+  \label{eq:operatorfirsttarget}
+\end{equation}
+The determinant may be a canonical regularized determinant.  The essential
+requirements are that \(A_K\) be fixed independently of \(\tau\), that its
+positive inner product be derived before its spectrum is read, and that the
+equality in \eqref{eq:operatorfirsttarget} be proved as an operator trace
+identity rather than by assigning one vector to each known zero.
+
+\section{The operator supplied by the compact kernel}
+
+Use homogeneous coordinates \(Z=(Z_0,Z_1,Z_2)\in\C^3\).  The compact
+evaluation is
+\begin{equation}
+  K_+(Z,W)=\langle Z,W\rangle^3.
+  \label{eq:compactkernel}
+\end{equation}
+For a multi-index \(\alpha=(\alpha_0,\alpha_1,\alpha_2)\) with
+\(|\alpha|=3\), define
+\begin{equation}
+  \Phi_\alpha(Z)
+  =\sqrt{\frac{3!}{\alpha_0!\alpha_1!\alpha_2!}}\,Z^\alpha.
+  \label{eq:featuremap}
+\end{equation}
+The multinomial identity gives
+\begin{equation}
+  K_+(Z,W)=\sum_{|\alpha|=3}
+  \Phi_\alpha(Z)\overline{\Phi_\alpha(W)}.
+  \label{eq:kernelgramfactor}
+\end{equation}
+
+\begin{proposition}[Exact compact kernel carrier]
+\label{prop:rankten}
+The reproducing space of \(K_+\) is
+\begin{equation}
+  \calH_{K,+}=\operatorname{Sym}^3(\C^3),
+  \qquad
+  \dim\calH_{K,+}=\binom{5}{3}=10.
+  \label{eq:rankten}
+\end{equation}
+For any finite spanning packet of kernel sections with synthesis matrix
+\(C\), its Gram matrix is \(G_K=C^*C>0\).
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:kernelgramfactor} is a Gram factorization by the ten
+normalized degree-three monomials.  They are linearly independent and span
+the reproducing range, proving \eqref{eq:rankten}.  If the packet spans this
+range, its synthesis matrix is invertible, and therefore
+\(c^*G_Kc=\|Cc\|^2>0\) for every nonzero coefficient vector \(c\).
+\end{proof}
+
+Let \(g(t)=e^{-itH}\in\mathrm{SU}(3)\), where \(H=H^*\) and
+\(\Tr H=0\).  The compact action is
+\begin{equation}
+  U_+(t)=\operatorname{Sym}^3(g(t)).
+  \label{eq:compactaction}
+\end{equation}
+
+\begin{theorem}[Kernel-derived compact intertwiner]
+\label{thm:compactintertwiner}
+The generator
+\begin{equation}
+  A_+=i\left.\frac{\dd}{\dd t}U_+(t)\right|_{t=0}
+  \label{eq:compactgenerator}
+\end{equation}
+is self-adjoint.  In a nonorthogonal kernel-section packet its coordinate
+matrix \(A_C=C^{-1}A_+C\) obeys
+\begin{equation}
+  G_KA_C=A_C^*G_K.
+  \label{eq:gramintertwiner}
+\end{equation}
+Thus the Mannheim metric intertwiner is exactly the kernel Gram matrix on
+this compact carrier.
+\end{theorem}
+
+\begin{proof}
+The symmetric-power representation of a unitary matrix is unitary, so
+\(U_+(t)^*U_+(t)=I\).  Differentiation at zero makes the infinitesimal
+generator skew-adjoint and hence makes \(A_+\) self-adjoint.  Substituting
+\(A_C=C^{-1}A_+C\) and \(G_K=C^*C\) gives
+\[
+ G_KA_C=C^*A_+C=A_C^*G_K.
+\]
+\end{proof}
+
+\begin{example}[A compact Cartan generator]
+For \(H=\operatorname{diag}(-1,0,1)\), the weights of \(A_+\) on
+\(\operatorname{Sym}^3(\C^3)\) are
+\[
+ -3,-2,-1,-1,0,0,1,1,2,3.
+\]
+Consequently
+\begin{equation}
+ \det(\lambda I-A_+)
+ =\lambda^2(\lambda^2-1)^2(\lambda^2-4)(\lambda^2-9).
+ \label{eq:compactpolynomial}
+\end{equation}
+\end{example}
+
+\begin{theorem}[Finite-rank obstruction]
+\label{thm:finiterankobstruction}
+No operator acting only on the reproducing carrier of \(K_+\) can satisfy
+\eqref{eq:operatorfirsttarget} for the completed Gaussian denominator zeta.
+\end{theorem}
+
+\begin{proof}
+Every characteristic determinant on the ten-dimensional carrier is a
+polynomial of degree at most ten.  The completed Gaussian denominator zeta
+is an entire function of order one with infinitely many nontrivial zeros.
+Multiplication by a zero-free entire factor cannot change a zero divisor.
+The two determinant classes therefore cannot agree.
+\end{proof}
+
+\section{What the reciprocal root packet actually preserves}
+
+Write \(\rho=\tfrac12+x+i\gamma\), let \(a=e^t>0\), and put
+\begin{equation}
+ \mathcal W_\rho(a)
+ =\operatorname{diag}\left(
+ e^{t(x+i\gamma)},
+ e^{t(-x+i\gamma)},
+ e^{-2it\gamma}
+ \right).
+ \label{eq:roottransport}
+\end{equation}
+Define
+\begin{equation}
+ J_{\rm rec}
+ =\begin{pmatrix}
+ 0&1&0\\
+ 1&0&0\\
+ 0&0&1
+ \end{pmatrix}.
+ \label{eq:reciprocalform}
+\end{equation}
+
+\begin{proposition}[Indefinite reciprocal invariance]
+For every \(\rho\in\C\) and every \(a>0\),
+\begin{equation}
+ \mathcal W_\rho(a)^*J_{\rm rec}\mathcal W_\rho(a)
+ =J_{\rm rec}.
+ \label{eq:indefiniteinvariance}
+\end{equation}
+The form \(J_{\rm rec}\) has signature \((2,1)\).
+\end{proposition}
+
+\begin{proof}
+The product of the conjugate of the first character with the second is one,
+and the third character has unit modulus.  These are exactly the nonzero
+entries of \eqref{eq:reciprocalform}.  The first two coordinates contribute
+one positive and one negative eigenvalue, while the third contributes one
+positive eigenvalue.
+\end{proof}
+
+\begin{theorem}[Positive transport criterion]
+\label{thm:positivecriterion}
+There exists a positive-definite Hermitian matrix \(G_\rho\) satisfying
+\begin{equation}
+ \mathcal W_\rho(a)^*G_\rho\mathcal W_\rho(a)=G_\rho
+ \qquad\text{for every }a>0
+ \label{eq:positiveinvariance}
+\end{equation}
+if and only if \(x=0\), equivalently
+\(\operatorname{Re}\rho=1/2\).
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:positiveinvariance} to the first coordinate vector.  Since
+\((G_\rho)_{11}>0\), it gives
+\[
+ e^{2tx}(G_\rho)_{11}=(G_\rho)_{11}
+ \qquad(t\in\R),
+\]
+and hence \(x=0\).  Conversely, if \(x=0\), every diagonal entry of
+\(\mathcal W_\rho(a)\) has unit modulus, so \(G_\rho=I_3\) satisfies
+\eqref{eq:positiveinvariance}.
+\end{proof}
+
+\begin{corollary}[Status of compact root carriage]
+Constructing an injective intertwiner from every arithmetic root packet into
+a positive compact transport carrier is equivalent to proving that every
+arithmetic root lies on the critical line.  It is not a consequence of the
+reciprocal packet or determinant one alone.
+\end{corollary}
+
+\section{Self-adjoint realization is equivalent to the line theorem}
+
+The reverse-order burden can be stated without reference to a proposed root
+packet.
+
+\begin{theorem}[Operator-first equivalence]
+\label{thm:operatorequivalence}
+Assume \(F_K(0)\ne0\), that \(F_K\) is even, real entire of order one, and
+that its zeros \(\{\tau_n\}\), counted with multiplicity, satisfy
+\(\sum_n|\tau_n|^{-2}<\infty\).  The following are equivalent:
+\begin{enumerate}
+\item every zero of \(F_K\) is real;
+\item there is a self-adjoint operator \(A_K\) with compact resolvent and a
+zero-free entire function \(E_K\) satisfying
+\begin{equation}
+ F_K(\tau)=E_K(\tau)\det{}_2(I-\tau A_K^{-1}).
+ \label{eq:det2realization}
+\end{equation}
+\end{enumerate}
+For \(F_K\) defined in \eqref{eq:taucoordinate}, these statements are
+equivalent to \(\operatorname{Re}\rho=1/2\) for every characteristic root.
+\end{theorem}
+
+\begin{proof}
+If \eqref{eq:det2realization} holds, every zero of \(F_K\) is an eigenvalue
+of the self-adjoint operator \(A_K\), and is therefore real.  Conversely,
+suppose every \(\tau_n\) is real.  On \(\ell^2\) define the diagonal operator
+\(A_Ke_n=\tau_ne_n\), including multiplicity and pairing the even zeros as
+\(\pm\tau_n\).  Then \(A_K\) is self-adjoint with compact resolvent, and
+\(A_K^{-1}\) is Hilbert--Schmidt by the stated summability.  The genus-one
+canonical product for \(F_K\) and the regularized determinant have the same
+zero divisor.  Their quotient is zero-free entire; call it \(E_K\).  Finally,
+\eqref{eq:taucoordinate} maps real \(\tau\) exactly to
+\(\operatorname{Re}s=1/2\).
+\end{proof}
+
+\begin{remark}[Why this is not yet a construction]
+The converse part of Theorem~\ref{thm:operatorequivalence} builds \(A_K\)
+from the zeros themselves.  It proves equivalence but cannot prove the line
+theorem.  A DRK proof must construct \(A_K\) from the kernel and closure law
+before its eigenvalues are known.
+\end{remark}
+
+\section{The minimal infinite completion}
+
+The noncompact radial transform supplies the positive space
+\begin{equation}
+ \calH_{\rm rad}
+ =L^2(\R_+,\dd\mu_-(\tau))\otimes\C^2
+ \label{eq:radialspace}
+\end{equation}
+and the self-adjoint multiplication operator
+\begin{equation}
+ (A_0\Psi)(\tau)
+ =\frac{\tau}{2}
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}\Psi(\tau).
+ \label{eq:radialoperator}
+\end{equation}
+Tensoring \eqref{eq:radialspace} with the compact carrier gives the canonical
+infinite common response space
+\begin{equation}
+ \calH_{\rm resp}=\calH_{K,+}\widehat\otimes\calH_{\rm rad}.
+ \label{eq:responsecompletion}
+\end{equation}
+This completion is positive and its scale generator is self-adjoint.  It does
+not yet solve the spectral problem: \(A_0\) has continuous spectrum.  A
+reducing subspace of an absolutely continuous multiplication operator remains
+absolutely continuous, while a generic non-reducing compression need not be
+self-adjoint.  Therefore discrete arithmetic roots require a kernel-derived
+symmetric restriction together with a self-adjoint closure condition, not
+only a projection of \(A_0\).
+
+Let \(m_K\) be the Weyl function of such a proposed closure.  The required
+operator-first identification is
+\begin{equation}
+ m_K(\tau)=-\frac{F_K'(\tau)}{F_K(\tau)}
+ \label{eq:weylfunction}
+\end{equation}
+up to the fixed normalization determined by the kernel.  A Weyl function of
+a self-adjoint realization is Herglotz.  Hence its Pick kernel
+\begin{equation}
+ \mathcal P_K(z,w)
+ =\frac{m_K(z)-\overline{m_K(w)}}{z-\bar w}
+ \label{eq:pickkernel}
+\end{equation}
+must be positive.
+
+\begin{theorem}[Exact remaining operator criterion]
+\label{thm:remainingcriterion}
+For the completed denominator response, positivity of
+\eqref{eq:pickkernel} is equivalent, under support exhaustion, to positivity
+of the Weil form.  In the filtered DRK edge construction this is the explicit
+operator inequality
+\begin{equation}
+ \boxed{\mathbf M_X\preccurlyeq\mathbf G_X
+ \quad\text{for every }X>0.}
+ \label{eq:filteredinequality}
+\end{equation}
+Equivalently, there must exist kernel-derived operators \(D_X\) satisfying
+\begin{equation}
+ \mathbf G_X-\mathbf M_X=D_X^*D_X
+ \qquad(X>0).
+ \label{eq:factorizationtarget}
+\end{equation}
+If \eqref{eq:factorizationtarget} is proved compatibly under interval
+exhaustion, the resulting positive Pick space supplies the self-adjoint
+operator required by \eqref{eq:operatorfirsttarget}.
+\end{theorem}
+
+\begin{proof}
+The zero-shift logarithmic derivative in \eqref{eq:weylfunction} has boundary
+quadratic form equal to the explicit formula.  On a test function supported
+in the interval \(I_X=(-X/2,X/2)\), the DRK cross-packet calculation splits
+that form into the anchored compact diagonal \(\mathbf G_X\) minus the
+prime-power co-edge Gram operator \(\mathbf M_X\).  Therefore positivity of
+the Pick kernel on every filtered packet is exactly
+\eqref{eq:filteredinequality}.  A bounded positive operator admits the square
+root factorization \eqref{eq:factorizationtarget}; conversely that
+factorization proves positivity.  Exhaustion by the intervals \(I_X\) gives
+the full test-function form.  The standard reproducing-kernel construction
+for a positive Pick kernel then produces the Hilbert carrier and its
+self-adjoint multiplication realization.
+\end{proof}
+
+\begin{remark}[What determinant one proves]
+The determinant-one reciprocal transfer has positive defect
+\[
+ 4\sinh^2\!\left(
+  (\operatorname{Re}s-\tfrac12)\log a
+ \right),
+\]
+which vanishes precisely on the critical line.  This proves rigidity once a
+positive compact transport exists.  It does not prove
+\eqref{eq:filteredinequality}; determinant one preserves volume, not Hilbert
+contractivity.
+\end{remark}
+
+\section{Numerical falsification audit}
+
+The accompanying script constructs the compact symmetric-power generator on
+ten generic nonorthogonal kernel sections and evaluates
+\(G_KA-A^*G_K\).  It also evaluates finite Galerkin compressions of
+\(\mathbf G_X-\mathbf M_X\).  A representative run gives
+\begin{center}
+\begin{tabular}{@{}rcr@{}}
+\toprule
+\(X\)&Galerkin dimension&smallest eigenvalue\\
+\midrule
+1&18&\(1.64\times10^{-1}\)\\
+2&18&\(6.49\times10^{-6}\)\\
+4&18&\(2.13\times10^{-11}\)\\
+6&18&\(1.70\times10^{-11}\)\\
+8&18&\(1.72\times10^{-11}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The compact intertwining defect is at machine precision.  The filtered
+matrices are positive in these tests, but their smallest eigenvalues approach
+the numerical resolution scale.  This is evidence for
+\eqref{eq:filteredinequality}, not a proof.  The falsifiable analytic target
+remains the uniform factorization \eqref{eq:factorizationtarget}.
+
+\section{Conclusion}
+
+The reverse-order derivation cleanly separates three facts.  First, the
+maintained compact kernel derives a positive metric intertwiner and a
+self-adjoint compact transport generator.  Second, this bare carrier has
+rank ten and cannot generate an arithmetic entire determinant with infinitely
+many zeros.  Third, the reciprocal root packet possesses an indefinite
+invariant form for every complex root, while a positive invariant form exists
+exactly on the critical line.
+
+It follows that root-packet carriage by positive compact transport cannot be
+inserted between determinant construction and confinement without an
+independent proof.  The operator-first route replaces that assertion with one
+explicit theorem target: construct the kernel-derived square
+\(D_X^*D_X=\mathbf G_X-\mathbf M_X\) compatibly for every interval.  Such a
+factorization would build the positive infinite response carrier first,
+produce its self-adjoint closure operator second, and identify the arithmetic
+determinant only afterward.  Until that factorization is proved, the compact
+intertwiner mechanism is verified but the arithmetic self-adjoint realization
+is not closed.
+
+\begin{thebibliography}{9}
+
+\bibitem{Simon}
+B.~Simon,
+\emph{Trace Ideals and Their Applications}, second edition,
+American Mathematical Society, 2005.
+
+\bibitem{Titchmarsh}
+E.~C.~Titchmarsh and D.~R.~Heath-Brown,
+\emph{The Theory of the Riemann Zeta-Function}, second edition,
+Oxford University Press, 1986.
+
+\bibitem{Weil}
+A.~Weil,
+Sur les ``formules explicites'' de la theorie des nombres premiers,
+\emph{Comm. Sem. Math. Univ. Lund}, volume supplementaire (1952), 252--265.
+
+\end{thebibliography}
+
+\end{document}

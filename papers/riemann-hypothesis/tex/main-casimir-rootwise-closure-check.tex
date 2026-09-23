@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,needspace}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Rootwise Casimir Closure},pdfauthor={Technical working note}}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace*{1em}}
+\makeatother
+\allowdisplaybreaks
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbb{CH}^2}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Rootwise Casimir Closure\\
+\large A minimal confinement criterion and the exact scalar boundary term}
+\author{Technical working note}
+\date{September 9, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We combine the existing arithmetic determinant, compact-dual parameter,
+and packet-closure results without asking for an equivalence on larger
+Hilbert spaces. For a nonreal arithmetic root, a single real Casimir
+diagonal forces the critical line. Neither the lower Casimir spectral
+bound nor a new transport group is needed. We state this criterion in
+terms of a Hermitian response form, retain the original arithmetic
+operator, and identify its exact adjoint defect. We then compute the
+Green boundary term of the specified compact scalar continuation for
+arbitrary strip parameters. Its positive scalar Gram does not make its
+formal Casimir action Hermitian: the boundary term accounts exactly for
+the imaginary eigenvalue. The computation extends the recent real-axis
+radial Gram calculation to complex parameters. It tests that specified
+scalar readout, not every possible DRK closure-response carrier.
+The minimal criterion and boundary identities are proved; their
+unconditional application to every arithmetic root is not established.
+\end{abstract}
+
+\section{What is retained}
+
+The realized Distinguished Reproducing Kernel has the two evaluations
+\[
+ K_\varepsilon(z,w)=(1+\varepsilon z\cdot\bar w)^{3\varepsilon},
+ \qquad\varepsilon\in\{-1,+1\}.
+\]
+We retain the scalar arithmetic identification and its complete
+characteristic zero divisor from \cite{Arithmetic,Grassroots}:
+\begin{equation}
+ \mathfrak X_K(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s),
+ \qquad\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4}).
+ \label{eq:arithmetic}
+\end{equation}
+The present check does not reconstruct this determinant or discard any
+root. The existing normalized signed radial equation supplies
+\begin{equation}
+ \nu_s=2s-2,\qquad z_s=2s-1,\qquad
+ \lambda_s=\nu_s(\nu_s+2)=4s(s-1)=z_s^2-1.
+ \label{eq:parameter}
+\end{equation}
+This equation and the local analytic compact-dual readouts are already
+proved in \cite{Paired,Boundary}. The earlier Casimir pinning criterion
+also already contains the elementary imaginary-part calculation below.
+The refinement here is to use only its rootwise Hermitian diagonal,
+without adding global spectral or transport obligations.
+
+The actual joint-Gram construction retains
+\begin{equation}
+ \begin{gathered}
+ F_X^*F_X=G_X,\quad E_X^*E_X=M_X,\quad F_X^*E_X=M_X,\\
+ D_X=F_X-E_X,\qquad D_X^*D_X=Q_X.
+ \end{gathered}
+ \label{eq:joint}
+\end{equation}
+Its established compact realization is on the admitted spaces described
+in \cite{Schur}. The source arithmetic isometry and the holomorphic
+ball-to-compact tensor isometry are retained separately as well
+\cite{Repair}. Neither is silently identified with an isometry of the
+entire scalar radial space.
+
+\section{The smallest Casimir implication}
+
+\begin{lemma}[No real arithmetic zero in the open strip]
+The function \eqref{eq:arithmetic} has no zero at real \(0<s<1\).
+\end{lemma}
+\begin{proof}
+For real \(s>0\), the paired alternating sums
+\[
+ \eta(s)=\sum_{n\ge1}\bigl((2n-1)^{-s}-(2n)^{-s}\bigr)>0,
+ \qquad
+ \beta(s)=\sum_{n\ge0}\bigl((4n+1)^{-s}-(4n+3)^{-s}\bigr)>0
+\]
+converge. The first is \((1-2^{1-s})\zeta(s)\) \cite{DLMF}; the second
+is \(L(s,\chi_{-4})\). Thus \(\zeta(s)<0\) on \((0,1)\), and its
+product with \(\beta(s)>0\) is nonzero. The remaining factors in
+\eqref{eq:arithmetic} are nonzero there.
+\end{proof}
+
+\begin{theorem}[Rootwise Hermitian-diagonal criterion]
+\label{thm:minimal}
+For every arithmetic root \(\rho\) in the open strip, suppose its
+actual closure response supplies a vector \(v_\rho\) in a positive
+response space, with
+\begin{equation}
+ 0<g_\rho=\norm{v_\rho}^2<\infty.
+ \label{eq:positive}
+\end{equation}
+Suppose a Hermitian sesquilinear Casimir response form \(\mathfrak c\),
+defined on these vectors, has the identified diagonal
+\begin{equation}
+ \mathfrak c[v_\rho,v_\rho]=\lambda_\rho g_\rho.
+ \label{eq:diagonal}
+\end{equation}
+Then every such root satisfies \(\operatorname{Re}\rho=1/2\).
+\end{theorem}
+\begin{proof}
+All inner products and forms in this note are conjugate-linear in the
+first argument. Hermitian symmetry makes the left side of
+\eqref{eq:diagonal} real. Write \(\rho=1/2+b+i\gamma\). Then
+\begin{equation}
+ \lambda_\rho=-1+4b^2-4\gamma^2+8ib\gamma,
+ \qquad 0=\operatorname{Im}\mathfrak c[v_\rho,v_\rho]
+          =8b\gamma g_\rho.
+ \label{eq:pinning}
+\end{equation}
+The preceding lemma gives \(\gamma\ne0\); \eqref{eq:positive} gives
+\(g_\rho>0\). Hence \(b=0\).
+\end{proof}
+
+No assumption \(\mathcal C\le-I\) is used. The value
+\(\lambda_\rho=-1-4\gamma^2\le-1\) follows \emph{after} confinement.
+No self-adjoint extension, first-order square-root choice, transport
+group, global bounded inverse, uniform root-norm bound, or second
+determinant-transfer theorem is needed for this implication. Independence
+of the entire reciprocal packet is unnecessary; one positive diagonal
+per root suffices. Multiple zeros need not supply a unitary Jordan chain.
+
+For an actual symmetric operator, \(\mathfrak c[u,v]=\ip u{\mathcal C v}\)
+is one way to satisfy the premise. A Hermitian form on its form domain
+is enough. Even full invariance of the root line is stronger than needed:
+\begin{equation}
+ \mathcal C v_\rho=\lambda_\rho v_\rho+r_\rho,
+ \qquad\ip{v_\rho}{r_\rho}=0
+ \label{eq:weakremainder}
+\end{equation}
+would give the same diagonal. The value \(\lambda_\rho\) must remain the
+one in \eqref{eq:parameter}; choosing a real Rayleigh quotient and
+renaming it \(\lambda_\rho\) does not verify the premise.
+
+\Needspace{18\baselineskip}
+\section{Keep the original arithmetic operator}
+
+The exact normal root model in \cite{Arithmetic} is
+\[
+ \mathsf H e_\rho=(\gamma_\rho-ib_\rho)e_\rho,
+ \qquad\mathsf H=\mathsf A-i\mathsf B,
+ \quad\mathsf A e_\rho=\gamma_\rho e_\rho,\quad
+ \mathsf B e_\rho=b_\rho e_\rho.
+\]
+On the finite root core, its Casimir polynomial is exactly
+\begin{align}
+ \mathsf C_{\rm ar}&=-I-4\mathsf H^2
+ =-I-4\mathsf A^2+4\mathsf B^2+8i\mathsf A\mathsf B,\notag\\*
+ \mathsf C_{\rm ar}e_\rho&=\lambda_\rho e_\rho,\qquad
+ \mathsf C_{\rm ar}-\mathsf C_{\rm ar}^*
+ =16i\mathsf A\mathsf B.
+ \label{eq:sameoperator}
+\end{align}
+These identities are not a new spectral model. They preserve the earlier
+characteristic function, all roots, and multiplicities. A compact
+identification proving the Hermitian diagonal of this same polynomial
+would discharge Theorem~\ref{thm:minimal} directly. Replacing
+\(\mathsf C_{\rm ar}\) by its Hermitian part instead removes the
+\(8i\mathsf A\mathsf B\) term and changes the spectral question.
+
+The determinant-one reciprocal packet also remains
+\begin{equation}
+ W_\rho(t)=\operatorname{diag}
+ \bigl(e^{(b+i\gamma)t},e^{(-b+i\gamma)t},e^{-2i\gamma t}\bigr),
+ \qquad\det W_\rho(t)=1.
+ \label{eq:W}
+\end{equation}
+If the same packet has compact Gram \(G_\rho\) preserved at one
+\(t\ne0\), its first diagonal gives
+\((e^{2bt}-1)G_{\rho,11}=0\). This is the already established
+first-order alternative. Neither trace nor determinant of the
+reciprocal pair replaces its Hermitian diagonal: conjugate Casimir
+values have a real sum even when each is nonreal.
+
+\Needspace{9\baselineskip}
+\section{Direct check of the specified scalar continuation}
+
+The manuscript's local scalar compact readout is
+\begin{equation}
+ F_s(y)={}_2F_1(2-2s,2s;2;y),\qquad 0<y<1,
+ \quad\mathcal C_+=-\frac1y\frac{\dd}{\dd y}
+       \left(y^2(1-y)\frac{\dd}{\dd y}\right).
+ \label{eq:scalar}
+\end{equation}
+Here \(y=x/(1+x)\) in the compact affine chart. Its fixed scalar
+pairing is \(L^2((0,1),y\dd y)\), and locally
+\(\mathcal C_+F_s=\lambda_sF_s\). This is a test of that scalar
+readout, not an identification of it with the enlarged DRK response
+carrier. The real spectral-parameter Gram in \cite{Radial} is extended
+to arbitrary \(0<\operatorname{Re}s<1\) below.
+
+Put
+\begin{equation}
+ A_s=\frac1{\Gamma(2-2s)\Gamma(2s)},\qquad
+ B_s=2\psi(1)-\psi(2-2s)-\psi(2s).
+ \label{eq:AB}
+\end{equation}
+The zero-balanced expansion \cite{DLMF} gives, for \(\delta=1-y\),
+\begin{equation}
+ F_s(y)=A_s[-\log\delta+B_s]+O_s(\delta|\log\delta|),
+ \qquad F_s'(y)=\frac{A_s}{\delta}+O_s(|\log\delta|).
+ \label{eq:asymptotic}
+\end{equation}
+Throughout the open strip, \(A_s\ne0\). Thus the norm
+\(N_s=\int_0^1y|F_s|^2\dd y\) is finite and positive, whereas
+\begin{equation}
+ \int_0^1y^2(1-y)|F_s'(y)|^2\dd y=\infty.
+ \label{eq:energy}
+\end{equation}
+The scalar continuation is not in the Friedrichs compact Casimir
+form domain, even at a critical-line parameter.
+
+\begin{theorem}[Exact complex-parameter Green identity]
+\label{thm:green}
+For strip parameters \(s,t\), let
+\(G(s,t)=\int_0^1y\overline{F_s(y)}F_t(y)\dd y\). Then
+\begin{equation}
+ (\lambda_t-\overline{\lambda_s})G(s,t)
+ =\overline{A_s}A_t(B_t-\overline{B_s}).
+ \label{eq:mixedgreen}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{\quad\operatorname{Im}\lambda_s\,N_s
+       =|A_s|^2\operatorname{Im}B_s.\quad}
+ \label{eq:diagonalgreen}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set \(p(y)=y^2(1-y)\). On \((0,1-\epsilon)\), integration by parts
+in the two local differential equations gives
+\[
+ (\lambda_t-\overline{\lambda_s})
+ \int_0^{1-\epsilon}y\overline{F_s}F_t\dd y
+ =\left[p\bigl(\overline{F_s'}F_t-\overline{F_s}F_t'\bigr)
+   \right]_0^{1-\epsilon}.
+\]
+The lower boundary vanishes by regularity at zero. Inserting
+\eqref{eq:asymptotic} at the upper boundary cancels the logarithms
+and leaves \(\overline{A_s}A_t(B_t-\overline{B_s})\). The integral
+converges by the finite scalar norms. Setting \(t=s\) and dividing
+by \(2i\) proves \eqref{eq:diagonalgreen}.
+\end{proof}
+
+Consequently the local differential action has the precise skew pairing
+\begin{equation}
+ \ip{F_s}{\mathcal C_+F_s}
+ -\ip{\mathcal C_+F_s}{F_s}
+ =2i|A_s|^2\operatorname{Im}B_s
+ =16i(\operatorname{Re}s-1/2)\operatorname{Im}s\,N_s.
+ \label{eq:skew}
+\end{equation}
+The displayed pairings use the differential expression acting on this
+smooth interior function, not the self-adjoint compact operator whose
+domain excludes it. Dropping this boundary term would assume the
+Hermitian diagonal being tested.
+
+\subsection{Independent compact coefficient calculation}
+The real normalized compact radial polynomials are
+\[
+ e_\ell(y)=\sqrt{2(\ell+1)^3}\,
+ {}_2F_1(-\ell,\ell+2;2;y),\qquad\ell\ge0.
+\]
+They form an orthonormal basis with compact eigenvalues
+\(\ell(\ell+2)\). Define \(c_\ell(s)=\ip{e_\ell}{F_s}\).
+The same Green identity against a polynomial gives
+\begin{equation}
+ c_\ell(s)=
+ \frac{(-1)^\ell\sqrt{2(\ell+1)}A_s}
+      {(\ell+1)^2-z_s^2}.
+ \label{eq:coefficients}
+\end{equation}
+Indeed the unnormalized polynomial has value
+\((-1)^\ell/(\ell+1)\) at \(y=1\), so the boundary term is
+\(-A_s(-1)^\ell/(\ell+1)\). Dividing by
+\(\lambda_s-\ell(\ell+2)=z_s^2-(\ell+1)^2\) and normalizing
+gives \eqref{eq:coefficients}. No denominator vanishes in the open strip.
+Parseval therefore gives the positive mixed Gram explicitly:
+\begin{equation}
+ G(s,t)=2\overline{A_s}A_t
+ \sum_{n=1}^\infty
+ \frac{n}{(n^2-\overline{z_s}^{\,2})(n^2-z_t^2)}.
+ \label{eq:complexgram}
+\end{equation}
+The terms are absolutely summable. On the diagonal they are positive.
+Also \(|c_\ell(s)|^2\sim2|A_s|^2/(\ell+1)^3\); the compact
+energy sum diverges harmonically, independently confirming
+\eqref{eq:energy}.
+
+The boundary term against the constant is \(-A_s\ne0\), even when
+the diagonal skew term vanishes. Hence a real formal eigenvalue alone
+does not admit this scalar function to the ordinary compact domain.
+Conversely, that scalar-domain failure is not a refutation of an
+independently specified closure-response realization.
+
+\Needspace{14\baselineskip}
+\section{Taking the existing requirements together}
+
+The rootwise proof has three necessary identifications: the root is in
+the retained arithmetic zero set; its response has a finite positive
+native norm; and its \emph{identified Casimir diagonal} is Hermitian.
+They need hold for the same response, not on every vector of a larger
+ball or radial space. The source audit gives the following account.
+
+\begin{enumerate}
+\item The arithmetic characteristic model and \eqref{eq:parameter}
+are retained. They fix every \(\lambda_\rho\) before any compact
+test. No arithmetic reidentification is required.
+\item The full-reproduction argument in \cite{Grassroots} claims that
+each root packet is generated, has positive compact Gram, and inherits
+the compact transport. If its stated covariance is established for
+that actual packet, the first-order diagonal in \eqref{eq:W} already
+closes the proof; Casimir transport is then unnecessary.
+\item The companion positive joint-Gram and graph theorems supply
+their conclusions on their stated admitted ranges. Once their
+hypotheses hold on the same root response, their consequences need
+not be proved again as independent positivity or Schatten estimates.
+\item The explicit scalar continuation tested above does not verify
+the Hermitian-diagonal premise. Its finite norm and formal eigenvalue
+coexist with the nonzero boundary term \eqref{eq:skew}. The compact
+scalar domain cannot be substituted for the separate response domain.
+\item The holomorphic tensor isometry preserves its computed kernel
+Gram. The arithmetic radial isometry preserves its computed source
+Gram. The existing calculations do not identify the Casimir response
+diagonal across those different carriers. This is an identity to
+check only on the arithmetic root responses, not a demand for a
+global equivalence of the ambient spaces.
+\end{enumerate}
+
+The original DRK manuscript defines admitted states through successful
+closure events \cite{DRK}. Thus a parameter that has a local analytic
+readout is not admitted solely by being a formal candidate. Equally,
+a model satisfying determinant one but failing the full compact
+reproduction requirement is not a counterexample to the conjunction
+of all DRK requirements. The correct question is where the arithmetic
+root construction proves that conjunction for its actual response.
+
+The exact target after this reduction is
+\begin{equation}
+ \mathfrak X_K(\rho)=0
+ \ \Longrightarrow\ 
+ \begin{cases}
+ 0<\norm{v_\rho}_K^2<\infty,\\
+ \mathfrak c_K[v_\rho,v_\rho]
+     =4\rho(\rho-1)\norm{v_\rho}_K^2\in\R.
+ \end{cases}
+ \label{eq:finaltarget}
+\end{equation}
+Here both objects are the native closed response and Casimir form
+from the existing construction. The note does not independently
+establish this implication for all roots. It removes stronger
+obligations and computes what the specified scalar implementation
+actually contributes. If additional closure channels complete that
+implementation, their contribution must account for its boundary
+pairing while retaining \eqref{eq:parameter}; it cannot be assigned
+afterward by discarding its imaginary part.
+
+\Needspace{16\baselineskip}
+\section{Checks and conclusion}
+
+The accompanying script passed 57 checks at 45 decimal digits. It checks
+\eqref{eq:sameoperator}, the local
+differential equation, Jacobi coefficients, the complex mixed Gram,
+and both the diagonal and mixed Green identities. Hypergeometric
+quadrature is compared with the independent coefficient sum and
+Gamma--digamma boundary expression. Diagnostic parameters are
+\(0.4+0.7i\), \(0.5+0.7i\), \(0.6+1.2i\), and \(0.75\);
+none is asserted to be an arithmetic zero. The real parameter checks
+why the nonreal-root condition must be justified. These are
+high-precision numerical cross-checks, not interval certificates;
+the displayed proofs establish the infinite identities.
+
+The Casimir route is simpler than a new transport construction:
+reality of one identified Casimir diagonal per nonreal root suffices.
+The determinant-one and reproduction conditions should be consumed
+where they establish that native response pairing, not converted into
+unnecessary full-space equivalences. The inspected scalar readout
+does not yet supply it, and the existing broader response claim is
+not validated by this check. Thus the proof obligation is reduced,
+but an unconditional RH conclusion is not obtained here.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Arithmetic} K. J. Kreder III, \emph{Arithmetic Root Representation
+and \(\CH/\CP\) Compact-Dual Reproduction}, September 2026;
+\texttt{main-arithmetic-root-representation.tex}, Sections 6--9.
+\bibitem{Grassroots} K. J. Kreder III,
+\texttt{main-grassroots-drk-spectral-closure.tex}, August 2026;
+the common analytic carrier, graph lift, and generated root-packet
+covariance. This citation identifies the existing claims being checked.
+\bibitem{Paired} K. J. Kreder III,
+\texttt{main-zeta-gamma-paired-cartan-casimir-admission.tex}, August 2026;
+the signed Casimir bridge and exact Casimir pinning criterion.
+\bibitem{Boundary} K. J. Kreder III, \emph{A Kernel-Derived Casimir
+Intertwiner: Boundary transport, operator domains, and arithmetic admission},
+September 2026; \texttt{main-casimir-boundary-intertwiner.tex}.
+\bibitem{Schur} K. J. Kreder III, \emph{Arithmetic Admission by
+Compact-Kernel Schur Extension}, September 2026;
+\texttt{main-arithmetic-compact-schur-identification.tex}.
+\bibitem{Repair} \emph{Graph-Lift Spectral Transfer for the Compact-Dual
+Response}, September 9, 2026; \texttt{main-graph-lift-spectral-repair.tex},
+shared-Gram cross-reading and rootwise confinement.
+\bibitem{Radial} \emph{Radial Compact-Dual Gram Preservation:
+Direct calculation of the specified Casimir waves}, September 9, 2026;
+\texttt{main-radial-compact-gram-test.tex}.
+\bibitem{DRK} K. J. Kreder III,
+\texttt{papers/no-free-parameters/tex/no-free-parameters-hybrid.tex};
+DRK closure events, generated admissibility, and reproductive closure.
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/15.8.E10}{15.8.10}
+(zero-balanced hypergeometric expansion) and
+\href{https://dlmf.nist.gov/25.2.E3}{25.2.3}
+(alternating zeta representation).
+\end{thebibliography}
+\end{document}

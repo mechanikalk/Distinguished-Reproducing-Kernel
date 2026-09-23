@@ -15,20 +15,23 @@ matches the LaTeX. No external dependencies (pure standard library); all
 Sections:
   S3  Compact dual: band tower (eigenvalues, degeneracies)
   S4  Capacities  ->  Table: capacities 2(l+1)^2 and sub-piece decomposition
+  S4  Static screening: one- and two-response Schur identity checks
   S5  Filling energy E(n,k) and the fill        ->  Table tab:fill
   S5  The 4s/3d decisive comparison (proof of thm:madelung)
-  S6  Coupling-strength window                  ->  Table tab:alpha
+  S6  Bare coupling-strength sensitivity        ->  Table tab:alpha
   S6  Thermodynamic alpha*(beta) landmarks
 
-SCOPE: this script implements the BARE fill (single room-temperature alpha*,
-no screening). It reproduces the paper's tables tab:fill and tab:alpha exactly,
-and the fill order through period 5 (Xe, Z=54). The full-table 4f/5f placement
-(6s 4f 5d 6p ..., Rn=86) requires the screening + temperature dressing of
-Remark rem:4f and is NOT implemented here -- see section_full_order() note.
+SCOPE: this script implements the BARE specialization R_F=0 and checks the
+one- and two-response Schur screening identities. It reproduces the paper's
+tables tab:fill and tab:alpha and verifies the fill through period 5 (Xe,
+Z=54). It does not generate the physical occupied response vectors r_a, their
+Gram packets M_F, or the relaxation operator Pi_F, so it does not test the
+screened 4f/5f ordering or a screened alpha interval.
 ====================================================================
 """
 
 import math
+from fractions import Fraction
 
 # --------------------------------------------------------------------
 # Closure-derived inputs (NOT fitted; each is stated/derived in the paper)
@@ -57,6 +60,26 @@ BETA_G = 8.0 / 3.0         # shell-core crossover
 def fill_energy(n, k, Z, alpha=ALPHA_STAR):
     s = s_label(n, k)
     return s - alpha * Z * node_coupling(n) / (s * (s + 2))
+
+def screened_fill_energy(n, k, Z, gamma_F, alpha=ALPHA_STAR):
+    """E_F = s - alpha Z (n+1) gamma_F for a supplied screened matrix element."""
+    return s_label(n, k) - alpha * Z * node_coupling(n) * gamma_F
+
+def one_response_screen_factor(eta):
+    """Normalized one-response Schur residual: 1 - eta."""
+    return 1 - eta
+
+def two_response_screen_factor(a, b, c):
+    """Normalized three-response determinant divided by the occupied 2x2 determinant.
+
+    a=<r1,r2>, b=<r1,e>, c=<r2,e> for a real unit-diagonal test packet.
+    """
+    determinant = 1 - a * a - b * b - c * c + 2 * a * b * c
+    return determinant / (1 - a * a)
+
+def two_response_schur_direct(a, b, c):
+    """Direct 2x2 Schur calculation of the same normalized residual."""
+    return 1 - (b * b - 2 * a * b * c + c * c) / (1 - a * a)
 
 SPDF = "spdfgh"
 
@@ -163,12 +186,34 @@ def section_full_order():
     print(f"  np / 1s closures (bare model): {sorted(set(closures))[:6]}")
     print(f"  noble gases (real)           : [2, 10, 18, 36, 54, 86]")
     print()
-    print("  NOTE: this is the BARE (unscreened, frozen) fill. It is correct through")
+    print("  NOTE: this is the BARE (unscreened) fill. It is correct through")
     print("  period 5 (Xe, Z=54) but OMITS the 4f/5f blocks, closing period 6 at 72.")
-    print("  The paper's full-table result (6s 4f 5d 6p ..., Rn=86) requires the")
-    print("  screening + room-temperature dressing of Remark rem:4f, which raises the")
-    print("  high-k f orbitals into place; that screening is NOT implemented here.")
+    print("  Testing 6s/4f/5d requires the occupied vectors r_a and Gram packets M_F;")
+    print("  their physical band values are NOT implemented here.")
     print("  This script reproduces the bare fill and the tables tab:fill / tab:alpha.")
+    print()
+
+# ====================================================================
+# S4 :  Static screening as compact-dual Schur residuals
+# ====================================================================
+def section_screening_identities():
+    print("=" * 68)
+    print("S4  STATIC SCREENING IDENTITIES (GRAM/SCHUR CHECKS)")
+    print("=" * 68)
+
+    eta = Fraction(1, 4)
+    one = one_response_screen_factor(eta)
+    print(f"  one occupied response: eta={eta} -> gamma/d = 1-eta = {one}")
+
+    a, b, c = Fraction(1, 5), Fraction(3, 10), Fraction(2, 5)
+    by_determinant = two_response_screen_factor(a, b, c)
+    by_schur = two_response_schur_direct(a, b, c)
+    assert by_determinant == by_schur
+    print("  two occupied responses (identity-check packet):")
+    print(f"    overlaps (a,b,c)=({a},{b},{c})")
+    print(f"    det(M_12i)/det(M_12) = {by_determinant}")
+    print(f"    1 - b^T M_12^-1 b   = {by_schur}  [EXACT MATCH]")
+    print("  These values test the invariant identities; they are not atomic inputs.")
     print()
 
 # ====================================================================
@@ -184,24 +229,21 @@ def section_alpha_thermo():
     for beta in [3.0, 4.0, 8.0, 20.0, 1e6]:
         b = "inf" if beta > 1e5 else f"{beta:.1f}"
         print(f"  {b:>6} {cosh_depth(beta):>9.4f} {alpha_of_beta(beta):>13.4f}")
-    print("  (cold regime beta large -> c -> 1 -> alpha* -> frozen 3/4; window [0.6,0.8])")
+    print("  (cold regime beta large -> c -> 1 -> alpha* -> frozen 3/4)")
     print()
 
 # ====================================================================
-# S6 :  Table tab:alpha  -- coupling-strength window (sensitivity scan)
+# S6 :  Table tab:alpha  -- bare coupling-strength sensitivity
 # ====================================================================
-def table_alpha_window():
+def table_bare_alpha_sensitivity():
     print("=" * 68)
-    print("S6  TABLE tab:alpha   fill-order sensitivity to alpha* (window scan)")
+    print("S6  TABLE tab:alpha   BARE fill-order sensitivity to alpha*")
     print("=" * 68)
     for alpha in [0.4, 0.78, 1.2]:
         seq = run_fill(Z_max=30, alpha=alpha)
         order = " ".join(d['lab'] for d in seq[:9])
-        regime = ("hydrogenic (no inversion)" if alpha < 0.6 else
-                  "MADELUNG" if alpha <= 0.8 else
-                  "s/p over-sink")
-        print(f"  alpha*={alpha:<4}: {order:<40} {regime}")
-    print("  -> Madelung order holds for alpha* in [0.6,0.8]; room-temp 0.78 is inside.")
+        print(f"  alpha*={alpha:<4}: {order}")
+    print("  These are R_F=0 examples, not a screened ordering window.")
     print()
 
 # ====================================================================
@@ -209,11 +251,12 @@ def main():
     print("\nRegenerating tables for "
           "'The Periodic Table as a Compact-Dual Band Transform'\n")
     section_capacities()
+    section_screening_identities()
     table_fill()
     proof_4s_3d()
     section_full_order()
     section_alpha_thermo()
-    table_alpha_window()
+    table_bare_alpha_sensitivity()
     print("Done.\n")
 
 if __name__ == "__main__":

@@ -1,0 +1,126 @@
+\section{A uniform theta inequality and all shifts in degree two}
+\label{sec:uniformtheta}
+The logarithmic concavity of a transformed theta kernel can control an
+infinite family of moment inequalities. This method has a classical precedent
+for the Riemann kernel in the work of Csordas, Norfolk, and
+Varga~\cite{csordasnorfolkvarga}. We prove the required concavity for the
+Gaussian kernel of Theorem~\ref{thm:positive}, using an analytic estimate on
+an infinite interval and an exact rational interval certificate on its
+complement.
+
+Set
+\begin{equation}\label{eq:uniformdefinitions}
+ L(u)=\log\Phi(u),\qquad V(v)=\Phi(\sqrt v),\qquad
+ Q(u)=L'(u)-uL''(u).
+\end{equation}
+The positivity of $\Phi$ makes these definitions valid for $u,v\ge0$.
+For $u>0$, differentiation gives
+\begin{equation}\label{eq:uniformdifferential}
+ \left.\frac{d^2}{dv^2}\log V(v)\right|_{v=u^2}
+ =-\frac{Q(u)}{4u^3}.
+\end{equation}
+
+\begin{theorem}[Strict square-root logarithmic concavity]
+\label{thm:uniformtheta}
+The Gaussian theta kernel satisfies
+\begin{equation}\label{eq:uniformQbounds}
+ Q(u)>
+ \begin{cases}
+  \dfrac{14}{3}u^3,&0<u\le1/10,\\[3pt]
+  \dfrac7{2500},&1/10<u\le1,\\[3pt]
+  \dfrac{39}{100}u,&u>1.
+ \end{cases}
+\end{equation}
+In particular, $(\log V)''(v)<0$ for every $v>0$.
+\end{theorem}
+\begin{proof}
+The complete estimates and reproducible integer certificate are given in
+Appendix~\ref{app:uniformcertificate}. The certificate covers every point of
+$[0,1]$ by intervals of width $1/10000$, bounds the omitted infinite theta
+series and its needed derivatives, and proves
+\begin{equation}\label{eq:uniformcompact}
+ L''''(u)<-14\quad(0\le u\le1/10),\qquad
+ Q(u)>7/2500\quad(1/10\le u\le1).
+\end{equation}
+Theta symmetry makes $\Phi$ even, so $L'(0)=L'''(0)=0$. Integrating the
+first inequality in \eqref{eq:uniformcompact} gives $L'''(u)<-14u$.
+Since $Q'(u)=-uL'''(u)$ and $Q(0)=0$, another integration gives
+$Q(u)>(14/3)u^3$ for $0<u\le1/10$.
+
+For $u\ge1$, write $\Phi=\phi_1(1+R)$, where $\phi_1$ is its first
+positive theta summand. The analytic bounds in the appendix give
+\begin{equation}
+ (\log\phi_1)'-u(\log\phi_1)''>\frac52u,\qquad
+ |R'|<\frac1{10},\qquad |R''|<2,\qquad R\ge0.
+\end{equation}
+Thus, for $B=\log(1+R)$,
+$|B'|<1/10$ and $|B''|<201/100$. Consequently
+\begin{equation}
+ Q(u)>\frac52u-\frac1{10}-\frac{201}{100}u
+ \ge\frac{39}{100}u.
+\end{equation}
+This proves \eqref{eq:uniformQbounds};
+\eqref{eq:uniformdifferential} proves the concavity assertion.
+\end{proof}
+
+\begin{theorem}[Every shifted degree-two Jensen polynomial]
+\label{thm:shiftedtwo}
+Let $M_n=\int_0^\infty\Phi(u)u^{2n}\,du$. For every integer $n\ge1$,
+\begin{equation}\label{eq:uniformmomentratio}
+ \frac{M_{n-1}M_{n+1}}{M_n^2}<\frac{2n+1}{2n-1}.
+\end{equation}
+Equivalently, the coefficients
+$\gamma_n=n!M_n/(2n)!=G^{(n)}(0)$ satisfy
+\begin{equation}\label{eq:uniformTuran}
+ \gamma_n^2>\gamma_{n-1}\gamma_{n+1}\qquad(n\ge1).
+\end{equation}
+Hence, for every integer $n\ge0$, the shifted Jensen polynomial
+\begin{equation}\label{eq:shiftedtwo}
+ J^{2,n}(x)=\gamma_n+2\gamma_{n+1}x+\gamma_{n+2}x^2
+\end{equation}
+has two distinct negative real roots.
+\end{theorem}
+\begin{proof}
+Put
+\begin{equation}
+ I_p=\int_0^\infty v^{p-1}V(v)\,dv,\qquad
+ q(v)=-\frac{V'(v)}{V(v)}.
+\end{equation}
+Then $M_n=I_{n+1/2}/2$, and Theorem~\ref{thm:uniformtheta} gives
+$q'(v)>0$ for $v>0$. For $p>1$, integration by parts gives
+\begin{align}
+ \int_0^\infty v^{p-1}q(v)V(v)\,dv&=(p-1)I_{p-1},\notag\\
+ \int_0^\infty v^pq(v)V(v)\,dv&=pI_p.\label{eq:uniformIBP}
+\end{align}
+The boundary terms vanish: $V$ is smooth and positive at zero, and the
+superexponential theta decay controls the integrands and their derivatives
+at infinity.
+
+Under the probability density $v^{p-1}V(v)/I_p$, the covariance of $v$ and
+$q(v)$ is strictly positive. Indeed, twice this covariance is the double
+integral of $(v-w)(q(v)-q(w))$ against the product probability measure.
+The integrand is positive off the diagonal because $q$ is strictly
+increasing. Therefore \eqref{eq:uniformIBP} implies
+\begin{equation}
+ p=\mathbb E_p[vq(v)]>
+ \mathbb E_p[v]\,\mathbb E_p[q(v)]
+ =(p-1)\frac{I_{p+1}I_{p-1}}{I_p^2}.
+\end{equation}
+Taking $p=n+1/2$ proves \eqref{eq:uniformmomentratio}. The factorial identity
+\begin{equation}
+ \frac{\gamma_{n-1}\gamma_{n+1}}{\gamma_n^2}
+ =\frac{2n-1}{2n+1}\frac{M_{n-1}M_{n+1}}{M_n^2}
+\end{equation}
+proves \eqref{eq:uniformTuran}. Applied at index $n+1$, it makes the
+discriminant of \eqref{eq:shiftedtwo} strictly positive. Its coefficients
+are positive, so both real roots are negative.
+\end{proof}
+
+\paragraph{Scope of the uniform result.}
+Theorem~\ref{thm:shiftedtwo} proves degree two for every shift, with no
+exceptional shift. It does not prove hyperbolicity in every degree. The
+all-degree condition in Theorem~\ref{thm:criterion}, and therefore the
+Gaussian critical-line theorem, remains unproved. The finite certificate
+used above establishes a differential inequality on entire intervals;
+the covariance argument then supplies the infinitely many inequalities
+\eqref{eq:uniformTuran} without evaluating their moments one at a time.

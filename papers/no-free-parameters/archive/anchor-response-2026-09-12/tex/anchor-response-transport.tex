@@ -1,0 +1,394 @@
+\section{A complete response packet and transport of the anchor}
+\label{sec:anchor-transport}
+
+The preceding calculation gives a contact fiber but also retains responses
+transverse to it. We now organize all of them intrinsically using the same
+signed metric, connection, and coherent sections. The resulting transport
+preserves the geometric return and has nonzero curvature. It therefore
+accounts for anchor motion and its coupling to the contact response without
+identifying that motion as a passive presentation change.
+
+\subsection{The whole coherent pair in geometric coordinates}
+
+Let $\pi(b)=w$ be the base point of the coherent anchor section. On
+$\mathcal M_K^*$ set
+\begin{equation}
+ c=\langle a,b\rangle_K,\qquad E=-\log|c|,\qquad
+ r=d_g(w,z),\qquad n=r^{-1}\operatorname{Log}_w(z).
+ \label{eq:anchor-coordinates}
+\end{equation}
+The vector $n\in T_wX_\varepsilon$ has $g$-norm one. The logarithm is
+single-valued here: on $\CH^2$ it is global, and on $\CP^2$ the regular
+nonorthogonal locus has $0<r<\pi$, before the cut locus of $w$. In terms
+of the signed centered coordinate radius $\rho$, the distance and contrast
+relations of Section~\ref{sec:local-response} give
+\begin{equation}
+ \begin{gathered}
+ D=1+\varepsilon\rho^2=e^{2\varepsilon E/3},\qquad
+ \rho=\sqrt{\varepsilon(e^{2\varepsilon E/3}-1)},\qquad
+ \frac{\dd r}{\dd E}=\frac{2}{3\rho},\\
+ r=2\arctan\rho\quad(\varepsilon=+1),\qquad
+ r=2\operatorname{artanh}\rho\quad(\varepsilon=-1).
+ \end{gathered}
+ \label{eq:anchor-distance}
+\end{equation}
+
+\begin{proposition}[An intrinsic presentation of every regular pair]
+\label{prop:anchor-coordinates}
+The map $(a,b)\mapsto(b,c,n)$ identifies $\mathcal M_K^*$ smoothly with
+\begin{equation}
+ \{(b,c,n):b\in\mathscr C_K,\quad0<|c|<1,\quad
+                  n\in T_{\pi(b)}X_\varepsilon,\quad g(n,n)=1\}.
+ \label{eq:anchor-state-bundle}
+\end{equation}
+In particular, this is a presentation of all the actual pair content,
+not a quotient by its anchor or section phases.
+\end{proposition}
+\begin{proof}
+Given $(b,c,n)$, equations \eqref{eq:anchor-distance} determine $r$, and
+$z=\operatorname{Exp}_{\pi(b)}(rn)$. Choose any unit coherent section
+$\widetilde a$ over $z$. Its overlap with $b$ has modulus $|c|$ by the
+kernel distance formula, and is nonzero. The section
+\begin{equation}
+ a=\frac{c}{\langle\widetilde a,b\rangle_K}\widetilde a
+ \label{eq:anchor-reconstruct-state}
+\end{equation}
+is unit, has the specified complex overlap, and is independent of the
+phase chosen for $\widetilde a$. It is the unique such actual section.
+This gives the inverse smoothly, using local coherent frames when needed.
+\end{proof}
+
+The anchor section records its own point and phase, the complex overlap
+records contrast and relative phase, and $n$ records the direction between
+the endpoints. Their real dimensions are $5+2+3=10$. All values remain
+state content; no fixed anchor or common contrast has been selected.
+
+\subsection{Reconstruction of the complete first response}
+
+For a smooth pair curve, define the response packet
+\begin{equation}
+ \begin{gathered}
+ \eta=\dot w,\qquad s=\alpha_b(\dot b),\qquad
+ \dot E=-\operatorname{Re}(\dot c/c),\qquad
+ \dot\chi=\operatorname{Im}(\dot c/c),\\
+ \zeta=\nabla_t n=jJn+h,\qquad
+ j=g(\zeta,Jn),\qquad h\perp n,Jn.
+ \end{gathered}
+ \label{eq:anchor-packet}
+\end{equation}
+Here $\nabla$ is the Levi--Civita connection of the kernel metric.
+Differentiating $g(n,n)=1$ gives $\zeta\perp n$. Thus $h$ belongs to one
+complex line in $T_wX_\varepsilon$. This packet has real dimensions
+$4+1+1+1+1+2=10$.
+
+Let $P:T_wX_\varepsilon\to T_zX_\varepsilon$ be parallel transport
+along the radial geodesic from $w$ to $z$. Decompose
+$\eta=\eta_n n+\eta_JJn+\eta_H$. Define the four Jacobi coefficients by
+\begin{equation}
+ C_\varepsilon=\frac{1-\varepsilon\rho^2}{D},\quad
+ S_\varepsilon=\frac{2\rho}{D},\qquad
+ C_{\varepsilon/4}=\frac1{\sqrt D},\quad
+ S_{\varepsilon/4}=\frac{2\rho}{\sqrt D}.
+ \label{eq:anchor-jacobi-coefficients}
+\end{equation}
+The notation records their curvature: $C_k(r)$ and $S_k(r)$ solve
+$y''+ky=0$ with initial data $(1,0)$ and $(0,1)$, respectively.
+For example, $C_1=\cos r$, $S_1=\sin r$, while
+$C_{-1}=\cosh r$, $S_{-1}=\sinh r$.
+
+\begin{theorem}[Complete response reconstruction]
+\label{thm:anchor-response}
+The packet \eqref{eq:anchor-packet} determines every pair tangent uniquely.
+The first endpoint velocity $\xi=\dot z$ and section phase coefficient are
+\begin{align}
+ \xi=P\bigl[& (\eta_n+2\dot E/(3\rho))n
+       +(C_\varepsilon\eta_J+S_\varepsilon j)Jn\nonumber\\
+       &+C_{\varepsilon/4}\eta_H+S_{\varepsilon/4}h\bigr],
+ \label{eq:anchor-endpoint-response}\\
+ \alpha_a(\dot a)&=s+\dot\chi
+       -\frac{3\rho}{D}\eta_J-\frac{3\rho^2}{D}j.
+ \label{eq:anchor-section-phase}
+\end{align}
+In coherent frames this reconstructs the actual section velocities as
+\begin{equation}
+ \dot a=e^{i\theta}\bigl(C_z(\xi)+i\alpha_a(\dot a)e_z\bigr),
+ \qquad
+ \dot b=e^{i\phi}\bigl(C_w(\eta)+is e_w\bigr).
+ \label{eq:anchor-section-response}
+\end{equation}
+Consequently the produced-content response of $T_K^{\mathrm{sec},2}$
+retains the entire packet.
+\end{theorem}
+\begin{proof}
+Vary the geodesic $u\mapsto\operatorname{Exp}_w(un)$. Its variation field
+$Y$ has $Y(0)=\eta$ and $\nabla_uY(0)=\zeta$. The signed metric has
+radial sectional curvature $\varepsilon$ on $\R Jn$ and
+$\varepsilon/4$ on $(\R n\oplus\R Jn)^\perp$. Parallel transport
+preserves these spaces since the metric is K\"ahler. Solving the Jacobi
+equations on them, then adding the endpoint-length variation
+$\dot r\,P n$, gives \eqref{eq:anchor-endpoint-response}.
+The radial equation has zero curvature and no initial radial derivative.
+Equation~\eqref{eq:anchor-distance} gives $\dot r=2\dot E/(3\rho)$.
+The coefficients in \eqref{eq:anchor-jacobi-coefficients} follow from the
+half-angle distance formulas.
+
+The two pointed forms in \eqref{eq:pair-relative-connection} satisfy
+\[
+ \mathcal A_z^{(w)}(\xi)
+   =\frac{3\rho}{2}(C_\varepsilon\eta_J+S_\varepsilon j),
+ \qquad
+ \mathcal A_w^{(z)}(\eta)=-\frac{3\rho}{2}\eta_J.
+\]
+Indeed the endpoint gradients of $E$ are
+$(3\rho/2)Pn$ and $-(3\rho/2)n$, respectively, and
+$\mathcal A=-\dd E\circ J$. Substitution into that relative connection
+identity proves \eqref{eq:anchor-section-phase}.
+The coherent differential from Theorem~\ref{thm:sec-coherent-response}
+gives \eqref{eq:anchor-section-response}. Both $S_\varepsilon$ and
+$S_{\varepsilon/4}$ are positive throughout the regular locus, so the
+endpoint equation can also be inverted for $\dot E,j,h$ once $\eta$ is
+known. This proves completeness directly as well as through
+Proposition~\ref{prop:anchor-coordinates}. The section update is the
+identity on all these reproduced variations.
+\end{proof}
+
+This reconstruction supplies the terms that a calculation with a moving
+anchor requires. Its metric diagnostic is
+\begin{equation}
+ \|(\dot a,\dot b)\|_{G_{\rm pair}}^2
+   =\left(s+\dot\chi-\frac{3\rho}{D}\eta_J
+                         -\frac{3\rho^2}{D}j\right)^2
+        +s^2+\frac34\bigl(|\xi|_g^2+|\eta|_g^2\bigr).
+ \label{eq:anchor-packet-metric}
+\end{equation}
+It is positive on every nonzero packet. Neither a common section phase
+nor anchor motion has been erased by introducing the geometric direction.
+On a fiber of $\mathfrak f=(b,c)$, the packet has
+$\eta=s=\dot E=\dot\chi=0$ and
+\begin{equation}
+ \lambda=\frac{3\rho^2}{D}j,\qquad
+ \mathcal R:\ j=\frac{D}{3\rho^2},\ h=0.
+ \label{eq:anchor-fiber-packet}
+\end{equation}
+Thus its phase and horizontal line occur as identified parts of this
+complete response presentation.
+
+\subsection{Anchor transport preserves the geometric return}
+
+Given an anchor path $w(t)$, lift its coherent section by
+$\alpha_b(\dot b)=0$, hold the actual complex overlap $c$ fixed, and
+parallel transport $n$ by $\nabla_t n=0$. Reconstruct $a(t)$ by
+\eqref{eq:anchor-reconstruct-state}. This defines an intrinsic pair
+transport whose infinitesimal packet is
+\begin{equation}
+ H_\eta:\quad (\eta,s,\dot E,\dot\chi,j,h)
+                 =(\eta,0,0,0,0,0).
+ \label{eq:anchor-horizontal-lift}
+\end{equation}
+It retains the moving anchor as actual content and uses the already
+calculated section and metric connections.
+
+\begin{proposition}[Compatibility of transport and fiber return]
+\label{prop:anchor-return-transport}
+Transport along an anchor path maps the initial contact fiber to the fiber
+with the transported $b$ and the same $c$. It preserves their contact
+forms and intertwines their Reeb flows and geometric horizontal generators,
+using the orbit identification specified in Section~\ref{sec:paired-response}.
+\end{proposition}
+\begin{proof}
+On the unit tangent sphere at the anchor, the contact form is
+$\lambda=(3\rho^2/D)g(\dd n,Jn)$. At fixed $c$, its coefficient and
+$\kappa=D/(3\rho^2)$ are constant. Parallel transport is an isometry and
+commutes with $J$. It therefore preserves $\lambda$ and intertwines the
+sphere rotations $n\mapsto e^{t\kappa J}n$. These rotations are exactly
+the fiber Reeb flow under \eqref{eq:anchor-reconstruct-state}.
+Their horizontal differentials and generators are intertwined as well.
+\end{proof}
+
+This supplies a common geometric return across varying anchors. The
+transport, where admitted, commutes with the identity produced-content
+action. Transport compatibility does not identify the full
+section generator with the quadratic action on the contact line.
+
+There is also a direct section-operator expression for the anchor lift.
+In a centered standard signed chart, use the linear-first convention and
+write $\mathcal N=\sum u_j\partial_{u_j}$. Then
+\begin{equation}
+ V_\eta(z)=\eta+\varepsilon z\langle z,\eta\rangle,
+ \qquad
+ \mathcal L_\eta f
+   =-\sum_j\eta_j\partial_{u_j}f
+              +\langle u,\eta\rangle(3-\varepsilon\mathcal N)f.
+ \label{eq:anchor-section-generator}
+\end{equation}
+Here $V_\eta$ is the holomorphic Killing field with value $\eta$ and
+vanishing covariant derivative at the anchor. To derive its lift, exponentiate
+\[
+ X_\eta=\begin{pmatrix}0&-\varepsilon\eta^*\\\eta&0\end{pmatrix},
+ \qquad
+ X_\eta^*\operatorname{diag}(1,\varepsilon,\varepsilon)
+ +\operatorname{diag}(1,\varepsilon,\varepsilon)X_\eta=0.
+\]
+Let $g_t$ be the projective action and $j_t(u)$ its first homogeneous
+component. Differentiation gives
+$j_t(u)=1-\varepsilon t\langle u,\eta\rangle+O(t^2)$.
+The determinant covariance of the same kernel gives the section action
+\begin{equation}
+ U_t f(u)=j_{-t}(u)^{3\varepsilon}f(g_{-t}u),\qquad
+ U_te_z=e^{-3i\varepsilon\arg j_t(z)}e_{g_tz}.
+ \label{eq:anchor-exact-section-lift}
+\end{equation}
+These are determinant-frame formulas wherever the projective coordinates
+are defined; the compact action extends globally on $\mathcal O(3)$.
+Differentiating proves \eqref{eq:anchor-section-generator}. This action
+preserves the reproducing inner product and the complex pair overlap.
+At $w=0$, $z=(\rho,0)$, its pair velocity is
+\begin{equation}
+ (\xi,\tau;\eta,\sigma)
+   =\bigl(\eta+\varepsilon z\langle z,\eta\rangle,
+                  -3\rho\operatorname{Im}\eta_1;\eta,0\bigr).
+ \label{eq:anchor-centered-lift}
+\end{equation}
+It agrees with \eqref{eq:anchor-horizontal-lift}. On the compact section
+space the raising term vanishes at degree three; on the negative branch
+\eqref{eq:anchor-section-generator} is a differential expression on the
+common invariant dense polynomial domain. No bounded-generator assertion
+is made there.
+
+\subsection{Curvature couples anchor motion to the contact response}
+
+At fixed $c$, the projection $(a,b)\mapsto w$ has four-dimensional fibers:
+common section phase and the three-dimensional unit-direction sphere.
+The lifts $H_\eta$ define a connection for this projection. Its vertical
+space differs from that of $\mathfrak f=(b,c)$: a common phase changes
+$b$ and hence is not vertical for $\mathfrak f$.
+
+\begin{theorem}[Curvature and the responses generated by anchor motion]
+\label{thm:anchor-curvature}
+For base vector fields $\eta_1,\eta_2$, the vertical response
+$[H_{\eta_1},H_{\eta_2}]-H_{[\eta_1,\eta_2]}$ has packet
+\begin{equation}
+ \eta=0,\qquad s=F(\eta_1,\eta_2),\qquad
+ \dot E=\dot\chi=0,\qquad
+ \zeta=-R(\eta_1,\eta_2)n.
+ \label{eq:anchor-curvature-packet}
+\end{equation}
+Here $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$.
+At every regular pair, the four anchor lifts together with their brackets
+span the entire eight-dimensional tangent of its fixed-complex-overlap
+level.
+\end{theorem}
+\begin{proof}
+The coherent anchor connection has curvature $\dd\alpha_b=-F$.
+Since $\alpha_b(H_\eta)=0$, its value on the horizontal bracket is $F$.
+The unit-tangent connection induced by $\nabla$ gives the vertical bracket
+$-R(\eta_1,\eta_2)n$. Both lifts keep $c$ fixed, proving the packet formula.
+These identities also follow in local bundle coordinates by commuting
+$\partial_i-\Gamma_i n\cdot\partial_n$ and the phase-horizontal lifts.
+
+For completeness, differentiating the signed metric in a centered chart,
+where its first derivatives vanish, gives the space-form tensor
+\begin{equation}
+ \begin{split}
+ R(X,Y)Z=\frac\varepsilon4\bigl(&g(Y,Z)X-g(X,Z)Y
+       +g(JY,Z)JX-g(JX,Z)JY\\
+       &+2g(X,JY)JZ\bigr),
+ \qquad F(X,Y)=\tfrac32g(JX,Y).
+ \end{split}
+ \label{eq:anchor-curvature-tensor}
+\end{equation}
+Choose a unit $v\perp n,Jn$. Substitution yields
+\begin{equation}
+ \begin{array}{c|c|c}
+ (\eta_1,\eta_2)&s&\zeta\\ \hline
+ (n,Jn)&3/2&\varepsilon Jn\\
+ (v,Jv)&3/2&(\varepsilon/2)Jn\\
+ (n,v)&0&(\varepsilon/4)v\\
+ (n,Jv)&0&(\varepsilon/4)Jv
+ \end{array}
+ \label{eq:anchor-curvature-spanning}
+\end{equation}
+The first two responses are independent in the common-phase and $Jn$
+directions. The last two span the complex horizontal line. Thus the
+brackets span all four vertical directions. Together with the four
+independent anchor lifts they span $\ker Dc$.
+\end{proof}
+
+This is nonflat transport of actual content. An infinitesimal anchor loop
+in the $(n,v)$ plane has zero scalar phase curvature and nonzero complex
+horizontal curvature response, as the third row of
+\eqref{eq:anchor-curvature-spanning} shows.
+Conversely, the first two rows couple common section phase to geometric
+phase. The return compatibility in Proposition~\ref{prop:anchor-return-transport}
+still holds: complex-linear transport preserves the geometric line action
+while its curvature moves the states on which that action is represented.
+
+The coupling has a corresponding exact calculation on sections. For
+centered coordinate vectors $\eta,\upsilon$, set
+\begin{equation}
+ a_0=\langle\eta,\upsilon\rangle,\qquad
+ B=\varepsilon\bigl(\eta\upsilon^*-\upsilon\eta^*
+                              +(a_0-\overline{a_0})I\bigr).
+ \label{eq:anchor-isotropy-matrix}
+\end{equation}
+Then $R_0(\eta,\upsilon)n=Bn$, and direct commutation of
+\eqref{eq:anchor-section-generator} gives
+\begin{equation}
+ [\mathcal L_\eta,\mathcal L_\upsilon]f
+       =(Bu)\cdot\partial_u f-3(a_0-\overline{a_0})f.
+ \label{eq:anchor-section-commutator}
+\end{equation}
+The non-scalar term records the geometric isotropy response. The scalar
+term agrees with $F_0(\eta,\upsilon)=-6\operatorname{Im}a_0$ on the
+constant anchor section. The curvature statement above concerns the
+moving-anchor connection; it is not obtained by identifying its bracket
+with that of fixed fundamental fields while ignoring their dependence on
+where the anchor is centered. These are responses of the geometric
+connections and their varying lifts. They are not nonzero second ambient
+derivatives of $\mathsf P_K\oplus\mathsf P_K$, which remain zero.
+
+\subsection{A domain restriction when anchor transport is admitted}
+
+\begin{corollary}[Domains that allow all anchor transport]
+\label{cor:anchor-domain}
+Let $\mathcal D\subset\mathcal M_K^*$ be a smooth local embedded state
+domain. Suppose every lift $H_\eta$ is tangent to $\mathcal D$ at each of
+its points. Then
+\begin{equation}
+ \ker Dc\subseteq T\mathcal D,\qquad
+ \dim_\R\mathcal D\ge8.
+ \label{eq:anchor-domain-bound}
+\end{equation}
+If its dimension is eight, it is locally open in a fixed-$c$ level.
+More generally, locally $\mathcal D$ is an open part of $c^{-1}(S)$ for
+a submanifold $S\subset\{0<|c|<1\}$ of dimension $\dim\mathcal D-8$.
+\end{corollary}
+\begin{proof}
+Brackets of vector fields tangent to a smooth embedded submanifold are
+tangent to it. Theorem~\ref{thm:anchor-curvature} therefore implies
+$\ker Dc\subseteq T\mathcal D$. The rank of $c|_{\mathcal D}$ is
+$\dim\mathcal D-8$; the constant-rank theorem and the local submersion
+coordinates for $c$ give the remaining assertions.
+\end{proof}
+
+The transport condition is a stated condition on the domain being tested.
+It does not follow from predecessor admission alone. Its status under
+the conjunction C1--C7 remains part of the joint identification. If a proposed realization permits unrestricted
+transport of its carried anchor, the condition and its consequence apply.
+If it restricts that motion, the same joint construction must account for
+the restriction. A three-dimensional contact fiber alone cannot be stable
+under all these anchor transports. This does not impose a common contrast
+on all states: the set $S$ may have dimension one or two.
+
+We have consequently advanced the joint construction in two ways. The
+packet \eqref{eq:anchor-packet} is an intrinsic, complete representation
+of the proposed pair response, and its transport preserves the geometric
+return across anchors. Its curvature then supplies a concrete restriction
+on any admitted domain allowing that transport. The remaining question
+is which such state content and response roles the full datum admits.
+Exact projection closure fixes all these states and does not choose $S$;
+the roles of common section phase, relative overlap phase, radial response,
+and transported contact response must satisfy the remaining clauses
+together. Neither transport compatibility nor a restriction of the domain
+by itself identifies the full $\TK$ or exhausts its specified boundary
+response.

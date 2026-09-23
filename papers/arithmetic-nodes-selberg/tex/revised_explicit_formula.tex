@@ -1,0 +1,186 @@
+\section{The exact prime-power trace formula and positivity problem}
+Selberg's method~\cite{selberg} evaluates a trace using independently
+constructed spectral and geometric data. For the present arithmetic function,
+the exact comparison is the Gaussian Guinand--Weil explicit formula.
+We give its normalization and the positivity equivalence directly; this
+is a specialization of the classical framework, not a new zero-location
+criterion~\cite{connes,ccm}.
+
+For $g\in C_c^\infty(\R)$, possibly complex-valued, set
+\begin{equation}\label{eq:Fourier}
+ h(z)=\int_\R g(u)e^{izu}\,du,\qquad
+ g(u)=\frac1{2\pi}\int_\R h(r)e^{-iru}\,dr.
+\end{equation}
+The entire $h$ decreases faster than every inverse power of $|\Rea z|$
+in a fixed horizontal strip. Write $\lambda_\rho=(\rho-1/2)/i$ for each
+zero $\rho$ of $\Xi_K$, counted with multiplicity. These ordinates are not
+assumed real.
+
+\Needspace{14\baselineskip}
+\begin{theorem}[Gaussian explicit formula]\label{thm:explicit}
+With $\psi=\Gamma'/\Gamma$,
+\begin{align}
+ \sum_\rho h(\lambda_\rho)
+ ={}&h(i/2)+h(-i/2)\notag\\
+ &+\frac1\pi\int_\R h(r)
+   [\Rea\psi(1/2+ir)-\log\pi]\,dr\notag\\
+ &-\sum_{[\pi],m\ge1}\frac{\log N(\pi)}{N(\pi)^{m/2}}
+   [g(m\log N(\pi))+g(-m\log N(\pi))].\label{eq:EF}
+\end{align}
+The zero sum and gamma integral converge absolutely; the prime-power sum is
+finite for each chosen $g$.
+\end{theorem}
+\begin{proof}
+Let $\Lambda(s)=\pi^{-s}\Gamma(s)\zK(s)$,
+$V(s)=\Lambda'(s)/\Lambda(s)$ and $b(s)=h((s-1/2)/i)$.
+The only poles of $\Lambda$ are simple ones at $0,1$, and
+$V(1-s)=-V(s)$. Residues on a rectangle with vertical sides $c>1$ and $1-c$
+give
+\begin{equation}\label{eq:contour}
+ \sum_\rho b(\rho)-b(0)-b(1)
+ =\frac1{2\pi i}\int_{(c)}V(s)[b(s)+b(1-s)]\,ds.
+\end{equation}
+Here the horizontal limits can be taken along heights separated from zeros.
+The growth estimate in Theorem~\ref{thm:positive} and Jensen's formula give
+$N_F(R)=O(R\log(R+2))$. In each height interval $[n,n+1]$, excluding
+intervals of radius $n^{-3}$ around the relevant zero heights removes
+$O(\log n/n^2)$ total length. Along a remaining horizontal edge the
+Hadamard logarithmic derivative is polynomially bounded: nearby terms
+are $O(n^4\log n)$, and the tails converge using $\sum|\lambda|^{-2}<\infty$.
+The rapid strip decay of $b$ eliminates the horizontal integrals.
+It also proves absolute convergence of the zero sum, so the limit is
+independent of the sequence of admissible heights.
+
+On $\Rea s=c$, the absolutely convergent Euler logarithmic derivative is
+\begin{equation}
+ V(s)=-\log\pi+\psi(s)
+ -\sum_{[\pi],m\ge1}\log N(\pi)N(\pi)^{-ms}.
+\end{equation}
+Shift the gamma part of \eqref{eq:contour} to $\Rea s=1/2$; no gamma pole
+is crossed. Replacing $r$ by $-r$ in the term with $h(-r)$ gives the real
+part of $\psi$ and the factor $1/\pi$ in \eqref{eq:EF}. Fourier inversion
+and a horizontal contour shift yield, for $x>1$,
+\begin{equation}
+ \frac1{2\pi i}\int_{(c)}x^{-s}b(s)\,ds=x^{-1/2}g(\log x),\qquad
+ \frac1{2\pi i}\int_{(c)}x^{-s}b(1-s)\,ds=x^{-1/2}g(-\log x).
+\end{equation}
+Termwise integration is allowed by absolute convergence at $c$.
+Finally $b(0)=h(i/2)$ and $b(1)=h(-i/2)$. Compact support makes the resulting
+prime sum finite, proving the formula and its signs.
+\end{proof}
+
+The prime multiplicities matter: $2$ contributes at lengths $m\log2$ with
+coefficient $\log2$; split primes $p\equiv1\pmod4$ contribute at $m\log p$
+with coefficient $2\log p$; inert primes $p\equiv3\pmod4$ contribute at
+$2m\log p$ with coefficient $2\log p$.
+
+For $\varphi\in C_c^\infty(\R)$ define
+\begin{equation}
+ G_\varphi(z)=\int_\R\varphi(u)e^{izu}\,du,\qquad
+ C_\varphi(u)=\int_\R\varphi(v)\overline{\varphi(v-u)}\,dv,\qquad
+ M_\pm=\int_\R\varphi(u)e^{\pm u/2}\,du.
+\end{equation}
+\Needspace{9\baselineskip}
+The arithmetic side of \eqref{eq:EF} on this autocorrelation is the real form
+\begin{align}
+ Q_K(\varphi)={}&2\Rea(M_-\overline{M_+})\notag\\
+ &+\frac1\pi\int_\R |G_\varphi(r)|^2
+       [\Rea\psi(1/2+ir)-\log\pi]\,dr\notag\\
+ &-2\sum_{[\pi],m\ge1}\frac{\log N(\pi)}{N(\pi)^{m/2}}
+       \Rea C_\varphi(m\log N(\pi)).\label{eq:Q}
+\end{align}
+Its definition uses arithmetic data, not zero locations. If the support of
+$\varphi$ has diameter at most $L$, only prime powers of logarithmic length
+at most $L$ occur. The first term is a cross product, not a sum of squares;
+neither the gamma term nor the prime term is individually nonnegative.
+
+\begin{theorem}[Exact positivity criterion]\label{thm:Weil}
+Every zero of $F$ is real if and only if
+\begin{equation}\label{eq:Qpositive}
+ Q_K(\varphi)\ge0\qquad\text{for every }\varphi\in C_c^\infty(\R).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The Fourier transform of $C_\varphi$ is the entire function
+$G_\varphi(z)\overline{G_\varphi(\overline z)}$. It equals an absolute square
+only at real $z$. Thus \eqref{eq:EF} gives unconditionally
+\begin{equation}\label{eq:Qzeros}
+ Q_K(\varphi)=\sum_\lambda m_\lambda
+ G_\varphi(\lambda)\overline{G_\varphi(\overline\lambda)},
+\end{equation}
+where $\lambda$ ranges over distinct zeros with multiplicities $m_\lambda$.
+Real ordinates make this a convergent sum of nonnegative terms.
+
+For the converse suppose \eqref{eq:Qpositive}. The polarized Hermitian form
+\begin{equation}
+ \mathfrak Q(\varphi,\chi)=\sum_\lambda m_\lambda
+ G_\chi(\lambda)\overline{G_\varphi(\overline\lambda)}
+\end{equation}
+obeys Cauchy--Schwarz. Conjugation invariance of the zero multiset proves
+Hermitian symmetry. Translation $T_t\varphi(u)=\varphi(u-t)$ multiplies
+$G_\varphi(z)$ by $e^{izt}$; simultaneous translation of both entries leaves
+$\mathfrak Q$ unchanged, even for nonreal ordinates. For fixed $\varphi$,
+\begin{equation}
+ c(t)=\mathfrak Q(\varphi,T_t\varphi)
+ =\sum_\lambda a_\lambda e^{i\lambda t},\qquad
+ a_\lambda=m_\lambda G_\varphi(\lambda)
+            \overline{G_\varphi(\overline\lambda)},
+ \qquad |c(t)|\le Q_K(\varphi).
+\end{equation}
+The coefficients are absolutely summable, and $|\Ima\lambda|\le1/2$.
+Consequently the bounded correlation has a holomorphic Laplace transform
+on $\Rea w>0$, while on $\Rea w>1/2$ termwise integration gives
+\begin{equation}\label{eq:Laplace}
+ \int_0^\infty e^{-wt}c(t)\,dt
+ =\sum_\lambda\frac{a_\lambda}{w-i\lambda}.
+\end{equation}
+The right side converges normally on compact sets avoiding its discrete poles,
+since the coefficients are summable and denominators grow at infinity.
+It is therefore meromorphic and can have no nonremovable pole in $\Rea w>0$.
+
+If a nonreal zero existed, conjugation would supply one $\lambda_0$ with
+$\Ima\lambda_0<0$. A smooth unit-integral bump compressed near zero has
+Fourier transform tending to one at both $\lambda_0$ and
+$\overline\lambda_0$. Choose it so neither value vanishes. Then
+$a_{\lambda_0}\ne0$, and the right side of \eqref{eq:Laplace} has a genuine
+pole at $i\lambda_0$, in the right half-plane. Other distinct zeros have
+different pole locations and cannot cancel it. This contradicts holomorphy
+of the left side. All zeros are therefore real.
+\end{proof}
+
+\subsection{Conditional reconstruction of a spectral operator}
+If \eqref{eq:Qpositive} is proved, quotient the test functions by the null
+space of $\mathfrak Q$ and complete. Translation becomes a strongly continuous
+unitary group, hence has a self-adjoint Stone generator. Strong continuity
+follows from continuity of the explicit-formula functional on each compact
+test-function support.
+
+An ordinary trace requires care with multiplicities. The scalar spectral
+measure $\nu=\sum_\lambda m_\lambda\delta_\lambda$ has one scalar fiber per
+atom; a weight $m_\lambda$ does not itself make that fiber
+$m_\lambda$-dimensional. Once positivity is established and the support is
+real, its multiplicity realization is
+\begin{equation}
+ \mathcal H_\nu=\bigoplus_\lambda\C^{m_\lambda},\qquad
+ (H_\nu v)_\lambda=\lambda v_\lambda,\qquad
+ \Dom(H_\nu)=\left\{v:\sum_\lambda\lambda^2\norm{v_\lambda}^2<\infty\right\}.
+\end{equation}
+It is self-adjoint, with Hilbert--Schmidt nonreal resolvent by the zero-count
+bound. The genus-one Hadamard product then proves, for $z_0=-2i$ and off the spectrum,
+\begin{equation}\label{eq:conditionalreconstruction}
+ \frac{F'}F(z)-\frac{F'}F(z_0)
+ =\Tr\big((zI-H_\nu)^{-1}-(z_0I-H_\nu)^{-1}\big).
+\end{equation}
+The subtraction removes the constant exponential term in the product.
+This explains how a proof of the explicit arithmetic inequality would supply
+the desired operator identity. Constructing the Hilbert norm before proving
+positivity would assume the missing theorem.
+
+A concrete sufficient target is a linear map $\mathcal J$ into a Hilbert
+space, defined from the node data, for which
+\begin{equation}\label{eq:factorizationtarget}
+ Q_K(\varphi)=\norm{\mathcal J\varphi}^2\quad\text{for every test function.}
+\end{equation}
+The equality must retain every pole, gamma, and prime-power term in
+\eqref{eq:Q}. It is not established by the positive Bergman Gram matrices
+or by the moment matrices of Corollary~\ref{cor:moments}.

@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\id}{\operatorname{id}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Compact-Kernel Orbits of the Arithmetic Response\\
+\large Exact local construction and the rank-one continuation test}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On each certified positive arithmetic support window, we construct an
+infinite-dimensional response orbit inside the degree-three compact
+section tower of $\CP^2$. The construction specifies every section
+coefficient, the unbounded generator and its domain, and a rational
+strong-limit formula for the orbit. Orthogonal homogeneous directions
+give exact mixed-Gram cancellation in every positive grade. The orbit
+reproduces the arithmetic covariance for translations that fit inside
+the window. We compute the rank-one difference between its self-adjoint
+continuations and certify that two reflection-symmetric continuations
+have different global covariances despite identical local derivatives
+of every order. One continuation is excluded from the full arithmetic
+identity by a spurious central spectral atom. The construction is local
+and uses the independently certified arithmetic metric. It does not
+derive all-width positivity or identify a global transport from the
+compact kernel alone.
+\end{abstract}
+
+\section{The exact arithmetic input}
+
+Inner products are conjugate-linear in their first argument. For
+$I_X=(-X/2,X/2)$, tests are zero extended to $\R$. Set
+\[
+ \widehat h(\xi)=\int h(t)e^{-i\xi t}\dd t,\quad
+ w(\xi)=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),\quad
+ a_\pm(h)=\int e^{\pm t/2}h(t)\dd t .
+\]
+An edge $e=(\mathfrak p,m)$ has
+$x_e=m\log N\mathfrak p$, $\ell_e=\log N\mathfrak p$, and
+$r_e=e^{-x_e/2}$. Prime-ideal multiplicities are retained. The form is
+\begin{align}
+ Q_X[h,k]={}&\frac1{2\pi}\int w(\xi)
+          \overline{\widehat h(\xi)}\widehat k(\xi)\dd\xi
+       +\overline{a_+(h)}a_-(k)+\overline{a_-(h)}a_+(k)\notag\\
+ &-\sum_{x_e<X}\ell_e r_e\ip{h}{(\tau_{x_e}+\tau_{-x_e})k},
+ \qquad \tau_x k(t)=k(t-x). \label{eq:Q}
+\end{align}
+There is no prime-tail truncation on this test class: larger translations
+have disjoint supports. The closed $L^2(I_X)$ form operator satisfies
+\begin{equation}
+ q_X=\operatorname{diag}_{n\ge1}\bigl(w(n\pi/X)\bigr)+V_X,
+ \qquad V_X=V_X^*\text{ bounded}. \label{eq:q}
+\end{equation}
+We use the all-mode estimates already certified in \cite{One,Width}:
+\begin{equation}
+ q_1\succeq\tfrac1{100}I,\qquad q_2\succeq10^{-6}I.
+ \label{eq:certified}
+\end{equation}
+More generally the following construction applies whenever a fixed
+$q_X\succeq\delta_XI$, $\delta_X>0$, has been established independently.
+No such estimate at unbounded widths is assumed.
+
+Let $\mathcal H_X=\Dom(q_X^{1/2})$ with inner product $Q_X$.
+The map $q_X^{1/2}:\mathcal H_X\to L^2(I_X)$ is unitary for these
+respective norms: surjectivity follows from the bounded inverse
+$q_X^{-1/2}$. Interior smooth tests form a core for $Q_X$.
+On this space the minimal arithmetic response is
+\begin{equation}
+ S_X h=-ih',\qquad \Dom S_X=C_c^\infty(I_X). \label{eq:S}
+\end{equation}
+Simultaneous translation invariance of \eqref{eq:Q} makes $S_X$
+symmetric. Its unboundedness, closed form domain, and deficiency spaces
+were derived in \cite{Response}. We recall the precise domain data below.
+
+For the mixed-Gram construction let $M_X$ denote the bounded positive
+$L^2$ operator with quadratic form
+\begin{equation}
+ M_X[h]=\alpha\norm{h}_2^2+
+ \sum_{x_e<X}\ell_e\norm{h+r_e\tau_{x_e}h}_2^2
+ +|a_+(h)|^2+|a_-(h)|^2,
+ \quad\alpha=-w(0)>0. \label{eq:M}
+\end{equation}
+Its shifted norms are on $\R$. The anchored Gamma form $G_X$ in
+\cite{Gram} obeys $G_X=M_X+Q_X$ exactly. All Gram products below refer
+to these sesquilinear forms on $\mathcal H_X$, not to replacing the
+$\mathcal H_X$ inner product by its $L^2$ counterpart.
+
+\section{Two orthogonal chains of actual compact sections}
+
+The positive compact carrier is the Hilbert direct sum
+\begin{equation}
+ \mathcal K=\widehat\bigoplus_{n\ge0}\mathcal K_n,
+ \qquad \mathcal K_n=H^0(\CP^2,\mathcal O(3n)),\qquad
+ \dim\mathcal K_n=\binom{3n+2}{2}. \label{eq:tower}
+\end{equation}
+Use the normalized homogeneous monomial basis, equivalently the
+symmetric-tensor metric. For a unit homogeneous representative
+$Z\in\C^3$ the coherent vector in grade $n$ has components
+\begin{equation}
+ (k_{Z,n})_\beta=\sqrt{(3n)!/\beta!}\,Z^\beta,
+ \qquad |\beta|=3n. \label{eq:coherent}
+\end{equation}
+The multinomial theorem gives the signed-datum compact-side kernel
+pairing, in our inner-product convention,
+\begin{equation}
+ \ip{k_{Z,n}}{k_{W,n}}=\ip{Z}{W}^{3n},\qquad
+ \norm{k_{Z,n}}=1. \label{eq:kernel}
+\end{equation}
+Different grades are orthogonal. We do not sum the diagonal kernels
+$\sum_n K_n(Z,Z)$: that series diverges. The carrier is the Hilbert
+tower \eqref{eq:tower}, whose vectors have square-summable grade norms,
+not an unweighted scalar reproducing kernel obtained by summing all
+grades at a point.
+
+Let $\mathcal C_X:L^2(I_X)\to\ell^2(\mathbb N)$ be the unitary
+coefficient map for
+\[
+ \phi_n(t)=\sqrt{2/X}\sin\bigl(n\pi(t+X/2)/X\bigr),\qquad n\ge1.
+\]
+Define
+\begin{equation}
+ J_Z a=\sum_{n\ge1}a_n k_{Z,n},\qquad
+ \mathcal L_Z=\Ran J_Z. \label{eq:J}
+\end{equation}
+
+\begin{lemma}[Kernel-chain isometries]\label{lem:chains}
+$J_Z$ is an isometry onto a closed subspace. If $\ip{Z}{W}=0$, then
+$J_W^*J_Z=0$.
+\end{lemma}
+\begin{proof}
+Orthogonality of the grades makes the squared norm of a finite sum
+equal to $\sum|a_n|^2$, so the partial sums converge and preserve norm.
+For the mixed pairing each matching grade contributes
+$\overline{b_n}a_n\ip{W}{Z}^{3n}=0$. Grade zero is deliberately absent:
+its constant kernel would not give orthogonality.
+\end{proof}
+
+For example, $Z=(1,0,0)$ and $W=(0,1,0)$ use the pure monomials
+$Z_0^{3n}$ and $Z_1^{3n}$. Simultaneous $SU(3)$ frame changes preserve
+all pairings. Choosing a representative and matching sine index $n$
+to grade $n$ supplies a coordinate dictionary. The compact kernel does
+not uniquely prescribe that dictionary.
+
+\section{The section coefficients and full mixed closure}
+
+Fix orthogonal $Z,W$. The synthesis maps are
+\begin{equation}
+ D_X=J_Z\mathcal C_Xq_X^{1/2},\qquad
+ E_X=J_W\mathcal C_XM_X^{1/2},\qquad F_X=D_X+E_X.
+ \label{eq:synthesis}
+\end{equation}
+In particular every coefficient is specified:
+\begin{align}
+ (D_Xh)_{n,\beta}
+ &=\ip{\phi_n}{q_X^{1/2}h}
+       \sqrt{(3n)!/\beta!}\,Z^\beta,\label{eq:coefficients}\\
+ (E_Xh)_{n,\beta}
+ &=\ip{\phi_n}{M_X^{1/2}h}
+       \sqrt{(3n)!/\beta!}\,W^\beta.\notag
+\end{align}
+The square root is of the full operator, not of its diagonal entries.
+One spectral-free prescription in terms of positive resolvents is
+\begin{equation}
+ q_X^{1/2}h=\frac1\pi\lim_{a\downarrow0,\,b\uparrow\infty}
+ \int_a^b u^{-1/2}q_X(q_X+uI)^{-1}h\dd u.
+ \label{eq:sqrt}
+\end{equation}
+The limit is strong for $h\in\Dom q_X^{1/2}$. The scalar integral is
+$\sqrt\lambda$, and its truncated values are bounded by
+$\sqrt\lambda$, which proves the assertion by the spectral theorem.
+No arithmetic zero list is used to define the resolvents.
+
+\begin{theorem}[Exact local compact realization]\label{thm:synthesis}
+All grade sums in \eqref{eq:synthesis} converge. The map
+$D_X:\mathcal H_X\to\mathcal L_Z$ is unitary, and
+\begin{align}
+ \ip{D_Xh}{D_Xk}&=Q_X[h,k],&
+ \ip{E_Xh}{D_Xk}&=0,\label{eq:closure}\\
+ \ip{E_Xh}{E_Xk}&=M_X[h,k],&
+ \ip{F_Xh}{E_Xk}&=M_X[h,k],\notag\\
+ \ip{F_Xh}{F_Xk}&=G_X[h,k].&&\notag
+\end{align}
+The mixed cancellation holds in each positive compact grade.
+\end{theorem}
+\begin{proof}
+Parseval and Lemma \ref{lem:chains} give
+$\norm{D_Xh}^2=\norm{q_X^{1/2}h}_2^2=Q_X[h]$ and
+$\norm{E_Xh}^2=M_X[h]<\infty$.
+Surjectivity of $q_X^{1/2}$ gives that of $D_X$ onto
+$\mathcal L_Z$. The mixed pairing vanishes by \eqref{eq:kernel}.
+Expanding $F_X=D_X+E_X$ now gives all remaining identities, retaining
+every entry of $Q_X$ and $M_X$.
+\end{proof}
+
+This solves the local mixed-Gram synthesis problem with actual compact
+sections. Its logical order matters: \eqref{eq:certified} is proved
+before taking $q_X^{1/2}$. Applying the same formula at an uncertified
+width would assume the positivity it is supposed to establish. The
+construction is an arithmetic-loaded realization in the compact kernel
+tower, not a derivation of the arithmetic norm from that tower alone.
+
+\section{The unbounded orbit and a resolvent construction}
+
+The exact deficiency vectors and their common norm are
+\begin{equation}
+ f_+=q_X^{-1}e^{-t},\qquad f_-=q_X^{-1}e^t,\qquad
+ n_X=\norm{f_+}_Q=\norm{f_-}_Q,
+ \qquad \eta_\pm=f_\pm/n_X. \label{eq:defects}
+\end{equation}
+Indeed $Q_X[S_Xh,q_X^{-1}e^{izt}]=zQ_X[h,q_X^{-1}e^{izt}]$
+by integration by parts. Conversely the adjoint equation implies that
+the distribution representing $Q_X[\cdot,f]$ solves $-iu'=zu$;
+on an interval it is a multiple of $e^{izt}$. Thus
+$\ker(S_X^*\mp i)=\C\eta_\pm$ and the deficiency indices are $(1,1)$.
+The von Neumann domain theorem \cite{DLMF}, or the boundary-form
+calculation in \cite{Response}, gives all completions:
+\begin{align}
+ \Dom S_{X,\theta}
+ &=\Dom\overline S_X\dotplus\C(\eta_++e^{i\theta}\eta_-),\label{eq:domain}\\
+ S_{X,\theta}\bigl(h+c(\eta_++e^{i\theta}\eta_-)\bigr)
+ &=\overline S_Xh+ic\eta_+-ic e^{i\theta}\eta_- .\notag
+\end{align}
+The full boundary form is
+$2i(\overline{c_-}d_--\overline{c_+}d_+)$; substituting the same phase
+in both arguments cancels it exactly. This is separate from, and
+compatible with, the mixed-Gram cancellation in \eqref{eq:closure}.
+
+\begin{theorem}[Compact-section orbit]\label{thm:orbit}
+On $\mathcal L_Z$ define
+\begin{equation}
+ A_{X,\theta}=D_XS_{X,\theta}D_X^{-1},\qquad
+ \Dom A_{X,\theta}=D_X\Dom S_{X,\theta}. \label{eq:A}
+\end{equation}
+Extend this by the zero operator on $\mathcal L_Z^\perp$.
+Then $A_{X,\theta}$ is an unbounded self-adjoint operator on
+$\mathcal K$, and
+\begin{equation}
+ U_{X,\theta}(t)=e^{-itA_{X,\theta}},\qquad
+ U_{X,\theta}(t)D_Xh=D_Xe^{-itS_{X,\theta}}h. \label{eq:U}
+\end{equation}
+The projection onto $\mathcal L_Z$ commutes with every $U_{X,\theta}(t)$,
+and $E_X\mathcal H_X\subset\mathcal L_Z^\perp$. Consequently the
+response orbit has no mixed transport leakage into the arithmetic chain.
+\end{theorem}
+\begin{proof}
+Unitary conjugation by Theorem \ref{thm:synthesis} transports the
+self-adjoint domain as well as the action. An orthogonal direct sum
+with a bounded zero operator is self-adjoint. Both summands reduce
+the resulting group. Since $\mathcal L_W\perp\mathcal L_Z$, the
+arithmetic chain lies in the fixed complement.
+\end{proof}
+
+Here is a construction without specifying any response eigenvalues.
+The Cayley isometry of the minimal response is given on the closed range
+$\Ran(\overline S_X+i)$ by
+\[
+ \mathcal V_X(\overline S_X+i)h=(\overline S_X-i)h.
+\]
+Symmetry gives equality of the two norms. Its missing input and output
+directions are respectively $\eta_+$ and $\eta_-$. Complete it by
+\begin{equation}
+ \mathcal V_{X,\theta}\eta_+=-e^{i\theta}\eta_- . \label{eq:cayley}
+\end{equation}
+This gives the unitary Cayley transform
+$(S_{X,\theta}-i)(S_{X,\theta}+i)^{-1}$; the minus sign follows
+directly by applying $S_{X,\theta}\pm i$ to the boundary vector
+in \eqref{eq:domain}. After conjugation by $D_X$, one obtains
+\eqref{eq:A} from $i(I+\mathcal V)(I-\mathcal V)^{-1}$ on
+$\Ran(I-\mathcal V)$ in the response chain.
+The orbit can then be evaluated as the exact strong limit
+\begin{equation}
+ U_{X,\theta}(t)=\underset{N\to\infty}{\operatorname{s-lim}}
+ \left[(I-itA_{X,\theta}/(2N))
+       (I+itA_{X,\theta}/(2N))^{-1}\right]^N . \label{eq:rational}
+\end{equation}
+For real spectral $\lambda$, each factor has modulus one and its
+$N$th power tends to $e^{-it\lambda}$. Dominated spectral convergence
+proves \eqref{eq:rational}, with $t=0$ interpreted as the identity.
+
+This response is not identified with a one-parameter subgroup of
+$SU(3)$. The latter acts grade by grade; the transported arithmetic
+response need not preserve grades. The compact carrier, its positive
+metric, and the operator placed in it are specified separately.
+
+\section{What the orbit reproduces exactly}
+
+Use the faithful packet of \cite{Packet}, with radius $r=1/4$.
+For $h_j=r2^{-j-1}$, let
+\[
+ u_j(t)=\frac{e^t}{2\sinh h_j}\mathbf1_{[-h_j,h_j]}(t),
+ \quad v_j=u_j*\widetilde u_j,\quad
+ g=\mathop{*}_{j\ge1}v_j,\quad \widetilde u(t)=u(-t).
+\]
+This is a real even nonnegative $C_c^\infty$ probability density with
+support $[-r,r]$. Its transform is
+\begin{equation}
+ M(z)=\int g(t)e^{zt}\dd t
+ =\prod_{j\ge1}
+ \frac{\operatorname{sinhc}(h_j(1+z))
+       \operatorname{sinhc}(h_j(1-z))}
+      {\operatorname{sinhc}(h_j)^2}. \label{eq:Mpacket}
+\end{equation}
+It is zero-free for $|\operatorname{Re}z|<1$, and
+$\widehat g(\lambda)=M(i\lambda)>0$ on $\R$.
+Let
+\begin{equation}
+ v_X=D_Xg,\qquad
+ C_{X,\theta}(t)=\ip{v_X}{U_{X,\theta}(t)v_X},\qquad
+ C_g(t)=Q[g,\tau_tg]. \label{eq:covariances}
+\end{equation}
+In $C_g$ one may use any interval containing both supports.
+It is independent of that interval by \eqref{eq:Q}.
+
+\begin{theorem}[Exact local arithmetic identity]\label{thm:local}
+For every $X>2r$ satisfying the positivity assumption and every phase,
+\begin{equation}
+ C_{X,\theta}(t)=C_g(t)\quad (|t|<X-2r),\qquad
+ |C_{X,\theta}(t)|\le C_g(0)\quad (t\in\R). \label{eq:local}
+\end{equation}
+The derivatives at zero of all orders are independent of $\theta$.
+\end{theorem}
+\begin{proof}
+While a translate stays strictly inside $I_X$, its $Q_X$ derivative
+is $-\partial_t\tau_sg=-iS_{X,\theta}\tau_sg$. Uniqueness of the
+unitary evolution on this smooth domain gives
+$e^{-isS_{X,\theta}}g=\tau_sg$ there. For $|t|<X-2r$, both
+half-translates fit, so
+\[
+ \ip{v_X}{U_{X,\theta}(t)v_X}
+ =Q_X[\tau_{-t/2}g,\tau_{t/2}g]=Q[g,\tau_tg].
+\]
+Unitarity gives the global scalar bound. Repeated derivatives of $g$
+remain interior tests, hence $g\in\bigcap_m\Dom S_{X,\theta}^m$
+with $S_{X,\theta}^mg=(-i\partial_t)^mg$, independent of the phase.
+\end{proof}
+
+The proved matching intervals are $|t|<1/2$ at $X=1$ and $|t|<3/2$
+at $X=2$. The bound in \eqref{eq:local} is a bound for the constructed
+orbit, not a bound for the arithmetic function $C_g$ outside these
+intervals. Moreover every prime edge is absent from
+$Q[g,(-i\partial_t)^mg]$, since its two supports have total diameter
+$2r=1/2<\log2$. Thus every local moment of this packet is prime-blind;
+finite and even all-order derivative matching cannot replace the
+displaced arithmetic comparison.
+
+\section{An exact test of the continuation}
+
+Write $R_{X,\theta}(i)=(S_{X,\theta}-i)^{-1}$ and use
+$|a\rangle\langle b|$ for $h\mapsto aQ_X[b,h]$.
+
+\begin{theorem}[Rank-one resolvent difference]\label{thm:rankone}
+The local continuations satisfy
+\begin{equation}
+ R_{X,\theta}(i)-R_{X,\varphi}(i)
+ =-\frac{e^{-i\theta}-e^{-i\varphi}}{2i}
+       |\eta_+\rangle\langle\eta_-|. \label{eq:rankone}
+\end{equation}
+For the faithful even packet,
+\begin{equation}
+ \int_0^\infty e^{-t}\bigl(C_{X,0}(t)-C_{X,\pi}(t)\bigr)\dd t
+ =\frac{M(1)^2}{n_X^2}>0. \label{eq:separation}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The range of $\overline S_X-i$ is closed, with orthogonal complement
+$\ker(S_X^*+i)=\C\eta_-$. Both resolvents send
+$(\overline S_X-i)h$ to $h$. On the missing direction,
+\[
+ R_{X,\theta}(i)\eta_-
+ =-\frac{e^{-i\theta}}{2i}\eta_+-\frac1{2i}\eta_-;
+\]
+applying $S_{X,\theta}-i$ verifies this identity. Subtraction proves
+\eqref{eq:rankone}. Since $g$ is real and even,
+\[
+ Q_X[g,\eta_+]=Q_X[\eta_-,g]=M(1)/n_X.
+\]
+The resolvent Laplace formula is
+$(S-i)^{-1}=i\int_0^\infty e^{-t}e^{-itS}\dd t$.
+Taking the $g$ pairing in \eqref{eq:rankone} at $(\theta,\varphi)=(0,\pi)$
+therefore gives \eqref{eq:separation}.
+\end{proof}
+
+Reflection sends $S_{X,\theta}$ to $-S_{X,-\theta}$. In particular
+both phases $0$ and $\pi$ respect reflection and give real even
+covariances. Their strict separation is not a failure to impose this
+symmetry. They also have the same kernel-chain orthogonality and the
+same complete local boundary cancellation.
+
+\begin{corollary}[All-order agreement is not analytic continuation]
+For every phase and every $\epsilon>0$,
+\begin{equation}
+ v_X\in\bigcap_{m\ge0}\Dom A_{X,\theta}^m,
+ \qquad v_X\notin\Dom e^{\epsilon|A_{X,\theta}|}. \label{eq:nonanalytic}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Smoothness was proved in Theorem \ref{thm:local}. All spectral measures
+of $v_X$ have the same even moments $\norm{S_X^mg}_Q^2$.
+If one had a finite exponential moment, monotone convergence of the
+positive series for $\cosh$ would give the same finite exponential
+moment for all phases. Their covariances would be holomorphic on a
+common strip. Equality on the interval \eqref{eq:local} would imply
+equality everywhere by the identity theorem, contradicting
+\eqref{eq:separation}.
+\end{proof}
+
+There is also a direct exclusion of one apparently natural completion.
+\begin{proposition}[The phase-zero central atom]\label{prop:central}
+The phase-zero orbit has a spectral atom at frequency zero of mass
+\begin{equation}
+ \frac1{\ip{1}{q_X^{-1}1}_{L^2}}>0,
+ \qquad \frac1{\ip{1}{q_X^{-1}1}_{L^2}}\ge\frac{\delta_X}{X}.
+ \label{eq:centralmass}
+\end{equation}
+It cannot satisfy $C_{X,0}(t)=C_g(t)$ for every real $t$.
+\end{proposition}
+\begin{proof}
+The vector $f_0=q_X^{-1}1$ lies in $\ker S_X^*$ and is even.
+Reflection swaps $\eta_+$ and $\eta_-$ and preserves
+$\Dom\overline S_X$. Uniqueness of the adjoint-domain decomposition
+therefore gives equal deficiency coefficients for $f_0$, placing it
+in \eqref{eq:domain} with $\theta=0$. This eigenline is one-dimensional.
+Its overlap with $g$ is $Q_X[g,f_0]=\int g=1$; its squared norm is
+$\ip{1}{q_X^{-1}1}$. This proves the mass formula, and
+$q_X^{-1}\preccurlyeq\delta_X^{-1}I$ proves the bound.
+
+If the full orbit identity held, the faithful-packet theorem
+\cite{Packet} would force the arithmetic root packet onto the critical
+line and identify this positive spectral measure with
+$\sum_\gamma m_\gamma M(i\gamma)^2\delta_\gamma$.
+There is no arithmetic root at $s=1/2$: the alternating eta series
+gives $\zeta(1/2)<0$, and the alternating beta series gives
+$L(1/2,\chi_{-4})>0$. The remaining factors of the completed function
+are nonzero there. Hence its spectral measure has no atom at zero,
+contradicting \eqref{eq:centralmass}.
+\end{proof}
+
+No arithmetic zero is used as a construction input in this exclusion.
+Excluding phase zero does not establish the identity for phase $\pi$
+or any other phase.
+
+\section{Certified size and reproducible checks}
+
+The refined width-one certificate of \cite{Response} bounds the full
+infinite deficiency norm by
+\[
+ 2.577931<n_1<6.568047.
+\]
+The accompanying script uses its unrounded Arb bounds. From
+\eqref{eq:Mpacket},
+$M(1)=\prod_j h_j\coth h_j$. All factors are at least one. If $P_J$
+is the first $J$ factors, the product-tail estimate in \cite{Packet} gives
+\begin{equation}
+ P_J\le M(1)\le P_J\exp\left(
+       \frac{r^2}{6}4^{-J}e^{2h_{J+1}}\right). \label{eq:producttail}
+\end{equation}
+Using 32 factors and 160-bit outward-rounded arithmetic yields
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Quantity & Certified enclosure, rounded outwards\\
+\midrule
+$M(1)$ & $[1.0017363522362307,\ 1.0017363522362308]$\\
+$M(1)^2/n_1^2$ & $[0.0232613,\ 0.1509956]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This certifies a nonzero global separation, including the omitted
+product factors and the inherited all-mode inverse bound. The source
+certificate filename and SHA-256 digest are recorded; the inverse
+certificate is not silently recomputed or replaced by a finite matrix.
+
+Separately, a 32-mode floating-point algebra check gives residuals
+below $5\cdot10^{-14}$ for the finite versions of \eqref{eq:closure}.
+Its mixed residual is exactly zero in the coordinate chains, while
+the norm of the off-diagonal part of $Q$ is about $1.1175$.
+Thus the calculation retains the nontrivial off-diagonal arithmetic
+entries. This finite check is not a positivity certificate or a
+simulation of the infinite orbit. The twelve additional tests also
+check the normalized kernel, frame covariance, excluded grade zero,
+rejection of indefinite square roots, product tails, Cayley signs,
+and the resolvent sign against an independent elementary derivative
+model. No desired arithmetic frequencies are supplied.
+
+\section{Compatibility across widths}
+
+Suppose $X<Y$ are both certified. Zero extension gives an isometry
+$\iota_{XY}:\mathcal H_X\to\mathcal H_Y$ because the exact arithmetic
+forms agree on common tests. In compact coordinates the corresponding
+isometry is explicitly
+\begin{equation}
+ W_{XY}=D_Y\iota_{XY}D_X^{-1}:
+       \mathcal L_Z\longrightarrow\mathcal L_Z. \label{eq:widthmap}
+\end{equation}
+Although the displayed source and target subspace are the same chain,
+their coordinate dictionaries depend on the width; $W_{XY}$ is not
+asserted to be the identity. These maps satisfy
+$W_{YL}W_{XY}=W_{XL}$ when $X<Y<L$ are certified. For interior tests,
+\begin{equation}
+ A_{Y,\varphi}W_{XY}D_Xh
+ =W_{XY}A_{X,\theta}D_Xh . \label{eq:coreintertwining}
+\end{equation}
+Both sides equal $D_Y\iota_{XY}(-ih')$.
+This is a core intertwining statement, not an assertion that arbitrary
+local extensions intertwine for all times after the support exits.
+
+The unbounded-exhaustion theorem in \cite{Response} establishes a
+phase-independent global response if positivity is supplied on an
+unbounded exhaustion. Formula \eqref{eq:widthmap} now gives actual
+compact coordinates for each certified local step. It does not supply
+the missing positivity estimates at the other widths. Alternatively,
+one could construct a kernel-determined global pair $(A_K,v)$ and prove
+\begin{equation}
+ \ip{v}{e^{-itA_K}v}=C_g(t)\qquad(t\in\R). \label{eq:remaining}
+\end{equation}
+The faithful packet would then recover the full arithmetic Gram form
+without smearing away roots, as proved in \cite{Packet}.
+
+The completed construction here consists of the coefficients
+\eqref{eq:coefficients}, the domain \eqref{eq:A}, the orbit
+\eqref{eq:rational}, and exact local reproduction \eqref{eq:local}.
+Its positive compact metric and exact off-diagonal cancellation do not
+remove the measurable continuation difference \eqref{eq:separation}.
+Consequently these local data alone do not prove \eqref{eq:remaining}.
+The next arithmetic task is compatible unbounded-width transport, not
+a choice of boundary phase made solely from local symmetry.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gram} K. J. Kreder III, \emph{Joint Gram Identities for the
+$\mathbb{CH}^2/\CP^2$ Compact-Dual Arithmetic Response}, companion note,
+\path{main-joint-gram-identity.tex}.
+\bibitem{One} K. J. Kreder III, \emph{The Arithmetic Orthogonal
+Remainder}, companion note, \path{main-orthogonal-remainder-x1.tex}.
+\bibitem{Width} K. J. Kreder III, \emph{Width Exhaustion and Compact
+Kernel Transport}, companion note,
+\path{main-width-exhaustion-kernel-transport.tex}.
+\bibitem{Response} K. J. Kreder III, \emph{Unbounded Arithmetic Response
+and the Exhaustion Limit}, companion note,
+\path{main-unbounded-response-exhaustion.tex}.
+\bibitem{Packet} K. J. Kreder III, \emph{One Faithful Packet for
+Unbounded Arithmetic Closure}, companion note,
+\path{main-faithful-packet-cancellation.tex}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\S1.18(ix), Self-adjoint extensions of a symmetric operator,
+\url{https://dlmf.nist.gov/1.18.ix}.
+\end{thebibliography}
+\end{document}

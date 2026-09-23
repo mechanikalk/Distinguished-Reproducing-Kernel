@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Radial Compact-Dual Gram Preservation},pdfauthor={Technical working note}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Radial Compact-Dual Gram Preservation\\
+\large Direct calculation of the specified Casimir waves}
+\author{Technical working note}
+\date{September 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The shared-Gram theorem reduces the compact boundary norm to an isometry
+identity on the original arithmetic packets. We test the proposed route
+through the radial Casimir readout. The scalar compact continuations have
+an explicit Jacobi expansion and an exact positive Gram kernel. This
+kernel is not the identity of the noncompact Plancherel space: on every
+bounded spectral interval the literal continuation is Hilbert--Schmidt,
+not isometric. For the previously used arithmetic boundary vector, the
+unchanged-coefficient compact spectral synthesis already diverges in one
+Weyl channel. These results identify a failed implementation of the
+cross-reading, not a counterexample to RH or to every possible DRK
+closure-response carrier. The manuscript explicitly distinguishes that
+carrier from scalar compact $L^2$; we do not erase the distinction.
+The remaining test is preservation on the selected arithmetic radial
+range by its actual, independently specified compact response map.
+\end{abstract}
+
+\section{The precise map being tested}
+The established arithmetic model is
+$\mathcal K_\omega=H^2(\mathbb D)\ominus\theta_\omega H^2(\mathbb D)$,
+with $\omega>1/2$, and has reproducing kernel
+\begin{equation}
+ K_\omega(z,w)=\frac{1-\theta_\omega(z)
+                    \overline{\theta_\omega(w)}}{1-z\bar w}.
+ \label{eq:modelkernel}
+\end{equation}
+The previous isometric adjoint $J_\omega$ embeds this space in the
+two-channel radial Plancherel space $H_{\rm W}$ without changing its
+Gram. If $S$ is the actual compact readout on that radial range, the
+desired equality is
+\begin{equation}
+ \ip{S J_\omega k_w}{S J_\omega k_z}_+
+ =\ip{J_\omega k_w}{J_\omega k_z}_{H_{\rm W}}
+ =K_\omega(z,w). \label{eq:target}
+\end{equation}
+This is not a demand for a new source isometry; $J_\omega^*J_\omega=I$
+is retained as proved \cite{Repair,Intertwiner}.
+
+The specified analytic wave readouts in \cite{Grassroots} are
+\begin{equation}
+ \Phi_{\varepsilon,\nu}(x)
+ ={}_2F_1\!\left(-\nu,\nu+2;2;
+                 \frac{\varepsilon x}{1+\varepsilon x}\right),
+ \qquad \nu=-1+i\tau.
+ \label{eq:waves}
+\end{equation}
+They satisfy $\mathcal C_\varepsilon\Phi_{\varepsilon,\nu}
+=\nu(\nu+2)\Phi_{\varepsilon,\nu}$ as analytic differential identities.
+The literal attempt at $S$ replaces the noncompact wave by its compact
+wave inside the same spectral integral, with its spectral coefficients
+unchanged. The calculations below test that attempt.
+
+\paragraph{Scope of the target norm.}
+Sections 2--4 compute the natural \emph{scalar} compact radial pairing.
+This pairing is fixed by the Fubini--Study radial measure, but is not
+silently identified with the paper's separate kernel-generated
+closure-response carrier. Section 5 additionally tests whether the
+literal spectral integral exists even pointwise. A different response
+norm or distributional synthesis would require its own definition and
+proof of \eqref{eq:target}; none is introduced here.
+
+\section{The radial normalization, computed explicitly}
+Use $t=x/(1-x)$ on the ball and $y=u/(1+u)$ on the compact affine
+chart. Up to a common angular constant, the radial measures become
+\begin{equation}
+ \frac{x}{(1-x)^3}\dd x=t\dd t,\qquad
+ \frac{u}{(1+u)^3}\dd u=y\dd y.
+ \label{eq:measures}
+\end{equation}
+We fix these exact displayed normalizations. Put
+\[
+ \phi_\tau(t)={}_2F_1(1-i\tau,1+i\tau;2;-t),\qquad
+ F_\tau(y)={}_2F_1(1-i\tau,1+i\tau;2;y).
+\]
+The noncompact transform and inverse use
+\begin{equation}
+ \widehat f(\tau)=\int_0^\infty f(t)\phi_\tau(t)t\dd t,
+ \quad f(t)=\int_0^\infty\widehat f(\tau)\phi_\tau(t)m(\tau)\dd\tau,
+ \quad m(\tau)=2\tau^3\coth(\pi\tau). \label{eq:plancherel}
+\end{equation}
+They are unitary between the corresponding $L^2$ spaces.
+
+For clarity, this is the ordinary Jacobi transform with
+$(\alpha,\beta)=(1,0)$ and spectral parameter $\lambda=2\tau$.
+Its radial variable $r$ has $t=\sinh^2r$ and measure
+$16\sinh^3r\cosh r\dd r=8t\dd t$. Substitution in the Jacobi
+$c$-function and Plancherel formula \cite{Jacobi}, followed by this
+factor of eight, gives \eqref{eq:plancherel}. Equivalently the
+large-$t$ wave coefficient is
+\[
+ c_0(\tau)=\frac{\Gamma(2i\tau)}{\Gamma(1+i\tau)^2},\qquad
+ m(\tau)=\frac1{2\pi|c_0(\tau)|^2}
+        =2\tau^3\coth(\pi\tau).
+\]
+The Gamma quotient follows directly from the hypergeometric connection
+formula \cite{DLMF}. The limit $m(0)=0$ is immaterial for integration.
+
+An independent normalization check is available without locating any
+arithmetic zeros. For $p>1$, the beta integral gives
+\begin{equation}
+ \widehat{(1+t)^{-p}}(\tau)
+   =\frac{\Gamma(p-1+i\tau)\Gamma(p-1-i\tau)}{\Gamma(p)^2}.
+ \label{eq:betatest}
+\end{equation}
+For $p=2$, the source squared norm and the spectral squared norm are
+both $1/6$. Indeed, the spectral integral is
+\[
+ 2\pi^2\int_0^\infty
+   \frac{\tau^5\cosh(\pi\tau)}{\sinh^3(\pi\tau)}\dd\tau
+ =\frac{15}{\pi^4}\zeta(4)=\frac16.
+\]
+Integration by parts and the positive exponential series for
+$\sinh^{-2}$ prove this identity, fixing the normalization.
+
+\section{The compact Gram kernel}
+Define
+\begin{equation}
+ A(\tau)=\frac{1}{\Gamma(1+i\tau)\Gamma(1-i\tau)}
+        =\frac{\sinh(\pi\tau)}{\pi\tau},\qquad A(0)=1.
+ \label{eq:A}
+\end{equation}
+Euler's integral \cite{DLMF} gives the useful uniform bound
+\begin{equation}
+ |F_\tau(y)|\le A(\tau)\frac{-\log(1-y)}{y},\qquad
+ \int_0^1\frac{\log^2(1-y)}{y}\dd y=2\zeta(3).
+ \label{eq:bound}
+\end{equation}
+Thus each compact scalar wave has finite $L^2((0,1),y\dd y)$ norm.
+The value at $y=0$ in the bound is its continuous limit.
+
+An orthonormal basis for this compact radial scalar space is
+\begin{equation}
+ e_\ell(y)=\sqrt{2(\ell+1)^3}\,
+ {}_2F_1(-\ell,\ell+2;2;y),\qquad \ell=0,1,\ldots.
+ \label{eq:jacobibasis}
+\end{equation}
+These are normalized Jacobi polynomials, dense because polynomials are
+dense in the weighted $L^2$ space.
+
+\begin{theorem}[Exact compact coefficients and mixed Gram]
+For real $\tau,\sigma\ge0$,
+\begin{align}
+ \ip{F_\tau}{e_\ell}_+
+   &=\frac{(-1)^\ell\sqrt{2(\ell+1)}\,A(\tau)}
+           {(\ell+1)^2+\tau^2}, \label{eq:coeff}\\
+ G_+(\tau,\sigma):=\ip{F_\tau}{F_\sigma}_+
+   &=2A(\tau)A(\sigma)
+     \sum_{n=1}^\infty
+        \frac{n}{(n^2+\tau^2)(n^2+\sigma^2)}. \label{eq:gram}
+\end{align}
+In particular $G_+(0,0)=2\zeta(3)$, and every mixed entry in
+\eqref{eq:gram} is strictly positive, including when $\tau\ne\sigma$.
+\end{theorem}
+\begin{proof}
+Let $P_\ell={}_2F_1(-\ell,\ell+2;2;y)$ and
+$p(y)=y^2(1-y)$. The compact radial expression is
+$\mathcal C_+=-y^{-1}(p\partial_y)'$, with eigenvalues
+$\lambda_\tau=-1-\tau^2$ and $\lambda_\ell=\ell(\ell+2)$.
+The zero-balanced hypergeometric expansion \cite{DLMF} gives
+\[
+ F_\tau(y)=A(\tau)[-\log(1-y)+b(\tau)]+o(1),\qquad
+ b(\tau)=2\psi(1)-2\operatorname{Re}\psi(1+i\tau),
+\]
+and $P_\ell(1)=(-1)^\ell/(\ell+1)$. Apply Green's identity on
+$(0,1-\epsilon)$ and take its boundary limit:
+\[
+ (\lambda_\tau-\lambda_\ell)\int_0^1 y F_\tau P_\ell\dd y
+ =\lim_{y\uparrow1}p(F_\tau P_\ell'-F_\tau'P_\ell)
+ =-A(\tau)\frac{(-1)^\ell}{\ell+1}.
+\]
+The boundary term at zero vanishes. Multiplication by the normalization
+in \eqref{eq:jacobibasis} proves \eqref{eq:coeff}. Parseval proves
+\eqref{eq:gram}; its summands are positive and $O(n^{-3})$.
+\end{proof}
+
+For independent evaluation at $\tau\ne\sigma$, the same boundary
+identity yields
+\begin{equation}
+ G_+(\tau,\sigma)=A(\tau)A(\sigma)
+       \frac{b(\tau)-b(\sigma)}{\sigma^2-\tau^2}.
+ \label{eq:digamma}
+\end{equation}
+The diagonal is its continuous limit. Positivity of this Gram is not
+in dispute. It is the equality of this Gram with the required source
+pairing that must be tested.
+
+\begin{remark}[Finite norm is not the Casimir operator domain]
+The compact waves for real $\tau$ have a logarithmic boundary
+singularity. Their gradient form contains
+$\int_0^1p(y)|F_\tau'(y)|^2\dd y=\infty$, since its integrand is
+asymptotic to $A(\tau)^2/(1-y)$. They therefore do not belong to the
+Friedrichs compact Casimir form domain. Their formal negative
+eigenvalues do not contradict nonnegativity of that self-adjoint
+operator. In particular, finite positive norm alone does not supply
+its spectral admission.
+\end{remark}
+
+\section{Testing whole wave packets, not single spectral labels}
+An individual noncompact Casimir wave is a generalized spectral vector,
+not a unit vector in the radial $L^2$ space. The correct comparison
+uses wave packets. For a bounded interval $I\subset(0,\infty)$, define
+the literal compact continuation
+\begin{equation}
+ (T_Ia)(y)=\int_I a(\tau)F_\tau(y)\dd\mu(\tau),\qquad
+ \dd\mu=m(\tau)\dd\tau.
+ \label{eq:TI}
+\end{equation}
+The corresponding noncompact synthesis has squared norm
+$\int_I|a|^2\dd\mu$ by \eqref{eq:plancherel}.
+
+\begin{proposition}[The literal continuation is not isometric]
+For every nondegenerate bounded $I$, $T_I$ is Hilbert--Schmidt and
+cannot preserve the Gram on all of $L^2(I,\dd\mu)$. Its target pairing
+is
+\begin{equation}
+ \ip{T_Ia}{T_Ib}_+
+ =\int_I\int_I a(\tau)\overline{b(\sigma)}
+       G_+(\tau,\sigma)\dd\mu(\tau)\dd\mu(\sigma),
+ \label{eq:packetgram}
+\end{equation}
+not the source identity pairing.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:bound} gives
+$\norm{T_I}_{\mathrm{HS}}^2
+ \le2\zeta(3)\int_I A(\tau)^2\dd\mu(\tau)<\infty$.
+It justifies the integrals and \eqref{eq:packetgram}. The source is
+infinite-dimensional and nonatomic; an isometry on it has infinite
+Hilbert--Schmidt norm. More directly, two nonzero nonnegative packets
+with disjoint spectral supports have source inner product zero but
+strictly positive compact inner product by \eqref{eq:gram}.
+\end{proof}
+
+This is not cured by declaring the individual compact waves normalized:
+their mixed pairings remain nonzero. A fixed finite response fiber also
+does not cure the Hilbert--Schmidt obstruction. More generally, a
+norm-continuous family of finite vectors in any positive Hilbert space
+produces the same obstruction on bounded spectral intervals. A unitary
+continuous spectral resolution instead uses generalized vectors or a
+different synthesis; its delta pairing must actually be derived.
+
+This full-radial test alone does \emph{not} rule out preservation on the
+proper arithmetic range $J_\omega\mathcal K_\omega$. Spectral cuts
+need not preserve that range. We therefore also inspect the particular
+arithmetic boundary packet.
+
+\section{The original boundary vector under literal synthesis}
+Retain the existing boundary vector
+\[
+ a_0=\theta_\omega(0),\quad r=|a_0|<1,\quad
+ k(\lambda)=1-\overline{a_0}\theta_\omega(\lambda),\quad
+ \norm{k}^2=1-r^2.
+\]
+The disk-to-line isometry sends it to
+\begin{equation}
+ g(u)=\frac{1-\overline{a_0}\Theta_\omega(u)}{\sqrt\pi(u+i)}.
+ \label{eq:boundaryfunction}
+\end{equation}
+Undoing the already specified signed radial coordinate map
+$(\mathcal U_{\rm sp}\Psi)(u)=\sqrt{2m(2|u|)}\,
+\Psi_{\operatorname{sgn}(-u)}(2|u|)$ gives, in the positive spectral
+channel,
+\begin{equation}
+ \Psi_+(\tau)=
+ \frac{1-\overline{a_0}\Theta_\omega(-\tau/2)}
+      {\sqrt{2\pi m(\tau)}(-\tau/2+i)}.
+ \label{eq:actualamplitude}
+\end{equation}
+This uses the original arithmetic model, not fitted compact coefficients.
+
+\begin{theorem}[Divergence of the unchanged-coefficient readout]
+For the packet \eqref{eq:actualamplitude}, the ordinary integral
+$\int_0^\infty\Psi_+(\tau)F_\tau(y)\dd\mu(\tau)$ diverges for
+every $0\le y<1$. The compact images of its finite spectral cutoffs
+are not Cauchy even in scalar compact $L^2$.
+\end{theorem}
+\begin{proof}
+Write $N=1-\overline{a_0}\Theta_\omega(-\tau/2)$. The inner-function
+boundary values satisfy $|\Theta_\omega|=1$ almost everywhere, so
+$\operatorname{Re}N\ge1-r$ and $|\operatorname{Im}N|\le r$.
+For $\tau\ge T:=\max(2,4r/(1-r))$, elementary division gives
+\begin{equation}
+ -\operatorname{Re}\Psi_+(\tau)
+ \ge\frac{1-r}{2\tau\sqrt{2\pi m(\tau)}}.
+ \label{eq:phaselowerbound}
+\end{equation}
+All Taylor coefficients of $F_\tau(y)$ are nonnegative real, since
+its numerator coefficients are $|(1+i\tau)_j|^2$. Hence
+$F_\tau(y)\ge1$ on the displayed interval. Since
+$m(\tau)\ge2\tau^3$, the negative real part of the tail integral is
+bounded below by a positive constant times
+$\int_T^R\tau^{1/2}\dd\tau$, which diverges. No oscillatory
+cancellation can remove this bound.
+
+For the Hilbert-space statement, test the cutoff image against the
+unit compact constant $e_0=\sqrt2$. Equation \eqref{eq:coeff} gives
+$\ip{F_\tau}{e_0}_+=\sqrt2 A(\tau)/(1+\tau^2)>0$.
+For $R>T$ its tail coefficient has negative real part at least
+\begin{equation}
+ \frac{1-r}{2\sqrt\pi}
+ \int_T^R\frac{\sqrt{m(\tau)}A(\tau)}
+                   {\tau(1+\tau^2)}\dd\tau, \label{eq:constantdivergence}
+\end{equation}
+which diverges exponentially. Testing against a fixed unit vector
+proves failure of the Cauchy property. The bounded initial spectral
+part cannot cancel this tail.
+\end{proof}
+
+At $\omega=1$, the previous interval calculation gives $r<7/10$, so
+$T=10$ is a valid conservative threshold. For $R\ge11$, just the
+last unit interval gives the certified lower bound
+\begin{equation}
+ \frac{3\sqrt2}{160\pi^{3/2}}
+       \frac{e^{\pi(R-1)}}{R^{5/2}}
+ \label{eq:numericbound}
+\end{equation}
+for \eqref{eq:constantdivergence}. This bound uses $r<7/10$ only;
+no arithmetic root locations or sampled boundary phases enter it.
+
+\paragraph{What this theorem does not say.}
+It rules out the ordinary spectral integral with the coefficients
+unchanged. It does not prove nonexistence of every unbounded analytic
+continuation domain, because the cutoff sequence need not converge
+in such a graph norm. It also does not replace the manuscript's
+abstract closure-response norm with the scalar norm. A regularized
+or differently synthesized response would be a further construction,
+whose agreement with the original readout and Gram must be proved.
+The two Weyl channels are separate finite-dimensional coordinates;
+discarding or cancelling one against the other is not allowed.
+
+\section{What remains to establish preservation}
+The calculations locate the issue more precisely than a generic
+``missing positivity'' statement. The source norm is known. The
+literal compact scalar continuation is positive but has the explicit
+different Gram \eqref{eq:gram}; the literal spectral integral does
+not even assign a finite compact field to the original boundary packet.
+It therefore cannot be substituted for the required compact response.
+
+The arithmetic requirement is only on the selected radial range. For
+an independently specified compact synthesis $S$ it is the form identity
+\begin{equation}
+ J_\omega^*S^*S J_\omega=I_{\mathcal K_\omega},
+ \label{eq:restrictedframe}
+\end{equation}
+understood first on an actual dense source core. This notation neither
+presumes boundedness of $S$ on the whole radial space nor changes its
+native pairing. In a fixed orthonormal compact kernel basis $b_j$, if
+$d_j(f)=\ip{S J_\omega f}{b_j}_+$, the same requirement is
+\[
+ \sum_j d_j(f)\overline{d_j(g)}=\ip f g_{\mathcal K_\omega}.
+\]
+An exact kernel proof of this identity suffices; individual coefficients
+are not logically necessary. But the identity cannot be obtained by
+replacing the computed compact Gram with a delta function, assigning
+unit norms, or defining the target pairing by pullback.
+
+The existing holomorphic ball-to-tensor isometry remains valid, as does
+the arithmetic radial isometric embedding. Neither is changed by this
+test. What is not supplied is a proof that their compact packet transport
+is the specified Casimir/root readout. This note does not establish
+\eqref{eq:target}, and does not claim RH.
+
+\paragraph{Checks.}
+The companion script verifies the compact polynomial moments, the exact
+threshold-wave coefficients, the positive series tail bounds, the
+Gamma/Plancherel normalization, and the arithmetic tail estimate.
+Interval calculations and finite checks corroborate the displayed
+identities; the infinite-dimensional conclusions follow from the proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Repair} \emph{Graph-Lift Spectral Transfer for the Compact-Dual
+Response}, working note, September 9, 2026, Section 5 (shared Gram
+packets and the radial arithmetic isometry).
+\bibitem{Grassroots} K. J. Kreder III, \emph{Geometric Confinement of
+Zeta Zeros: A Compact-Dual Proof of the Riemann Hypothesis via
+$\mathbb{CH}^2/\mathbb{CP}^2$}, August 2026, kernel-metric transport
+revision, Casimir family and common analytic carrier sections.
+The title records the source's claim, not a conclusion of this note.
+\bibitem{Intertwiner} K. J. Kreder III, \emph{Geometric Confinement of
+Zeta Zeros: The Explicit Model-to-Kernel Intertwiner and Its Covariance
+Defect on $\mathbb{CH}^2/\mathbb{CP}^2$}, August 2026, signed Weyl
+merge, spectral coordinate map, and characteristic-model isometric adjoint.
+\bibitem{Jacobi} D. V. Gorbachev, V. I. Ivanov, and S. Yu. Tikhonov,
+\emph{Logan's problem for Jacobi transforms}, 2022, Section 2.
+\href{https://arxiv.org/abs/2112.05802}{arXiv:2112.05802}.
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical Functions},
+hypergeometric integral and connection formulas:
+\href{https://dlmf.nist.gov/15.6.E1}{15.6.1},
+\href{https://dlmf.nist.gov/15.8.E2}{15.8.2}, and
+\href{https://dlmf.nist.gov/15.8.E10}{15.8.10}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,386 @@
+\section{An explicit section-state candidate and its response}
+\label{sec:section-state}
+
+We now replace the unspecified content action in
+\eqref{eq:hist-chart-action} by the section projection already calculated.
+The purpose is to test one state representation and one action against the
+joint requirements. This supplies a concrete candidate for $\TK$; whether
+its states and response realize the full datum remains part of the test.
+
+\subsection{The pair-valued action and all predecessor domains}
+
+Fix either signed determinant representation. Write $\mathcal L_K$ for
+its ambient complex $L^2$ section space, $\mathcal H_K$ for its reproducing
+subspace, and $\mathsf P_K$ for the projection in
+Proposition~\ref{prop:section-projection}. We use the inner product linear
+in the first argument,
+$\langle a,b\rangle_K=\int a\overline b\,\dd\mu_K$.
+As a proposed whole-state presentation, let $\Sigma_a=(K,a)$, where $a$
+is an actual section coefficient in the chosen frame. Define
+\begin{align}
+ \mathcal C_K(z,w)
+   &:=\int K(z,u)K(u,w)\dd\mu_K(u),\nonumber\\
+ T_K^{\mathrm{sec}}(\Sigma_a)
+   &:=\bigl(\mathcal C_K,\Sigma_{\mathsf P_Ka}\bigr)
+    =\bigl(K,\Sigma_{\mathsf P_Ka}\bigr).
+ \label{eq:sec-candidate}
+\end{align}
+Here both returned components are calculated: the first equality defines
+the construction, and the second uses exact kernel composition. The kernel
+integral converges absolutely, and the content action is bounded on
+$\mathcal L_K$. Passive determinant-frame changes give equivalent section
+presentations of the same action. The pair notation records additional
+content; establishing its meaning as intrinsic proper carriage still
+requires identifying these pairs with the whole states of the closure datum.
+
+\begin{theorem}[Predecessor domains for the section candidate]
+\label{thm:sec-admission}
+A nonempty coefficient domain $\mathcal D\subseteq\mathcal L_K$ satisfies
+\begin{equation}
+ \mathsf P_K\mathcal D\subseteq\mathcal D,
+ \qquad
+ (\forall a\in\mathcal D)(\exists b\in\mathcal D)\quad
+                 \mathsf P_Kb=a
+ \label{eq:sec-predecessors}
+\end{equation}
+if and only if $\mathcal D\subseteq\mathcal H_K$.
+On every such domain, the produced state equals its input state and every
+admitted history is constant. The content differential and higher ambient
+derivatives are
+\begin{equation}
+ D(\mathsf P_K)_a[h]=\mathsf P_Kh,\qquad
+ D(\mathsf P_K|_{\mathcal H_K})_a[h]=h,\qquad
+ D^m\mathsf P_K=0\quad(m\ge2).
+ \label{eq:sec-derivatives}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $a=\mathsf P_Kb$, idempotence gives
+$\mathsf P_Ka=\mathsf P_K^2b=\mathsf P_Kb=a$. Hence every member of
+$\mathcal D$ belongs to $\operatorname{ran}\mathsf P_K=\mathcal H_K$.
+Conversely every member of a nonempty subset of that range is its own
+predecessor and successor. This proves the domain characterization and
+the history assertion. The derivative statements follow from bounded
+linearity and the identity action on the range.
+\end{proof}
+
+Constant histories satisfy the predecessor condition; the datum does not
+require nonconstant temporal evolution. They also do not make first
+response vanish. On any smooth admitted submanifold, the restricted
+content differential is the identity on its tangent space. Conditions
+\eqref{eq:sec-predecessors} alone leave every nonempty subset of the range
+available. They therefore do not select the intrinsic admitted domain or
+verify proper carriage and C3--C7.
+
+\subsection{The complete response of unrestricted section content}
+
+At $a\ne0$, the real tangent of the full nonzero reproducing space splits as
+\begin{equation}
+ (\mathcal H_K)_{\R}
+ =\R a\oplus\R ia\oplus(\C a)^\perp.
+ \label{eq:sec-full-tangent}
+\end{equation}
+The first direction changes amplitude, the second changes scalar phase,
+and the last is a complex orthogonal complement. As another explicit
+candidate state domain, consider the unit sphere
+$S(\mathcal H_K)=\{a:\|a\|_K=1\}$. This normalization is a choice of
+state family to test, not a new closure axiom. Its tangent and phase form are
+\begin{equation}
+ T_aS(\mathcal H_K)=\R ia\oplus a^\perp,
+ \qquad
+ \alpha_a(h)=\operatorname{Im}\langle h,a\rangle_K,
+ \qquad \alpha_a(ia)=1.
+ \label{eq:sec-sphere}
+\end{equation}
+Indeed differentiating the norm constraint gives
+$\operatorname{Re}\langle h,a\rangle_K=0$; imposing $\alpha_a(h)=0$
+then gives $h\in a^\perp$. Both summands are retained by the identity
+response of $T_K^{\mathrm{sec}}$.
+
+The scalar phase here is active multiplication of an actual section.
+If the state is instead a ray, that phase is quotiented out. Neither
+operation is a passive change of determinant frame.
+
+\begin{proposition}[Full-sphere response test]
+\label{prop:sec-sphere-test}
+For the complete unit-section family, the scalar phase is one real line
+and the connection-horizontal tangent has complex dimension
+\begin{equation}
+ \dim_\C a^\perp=
+ \begin{cases}
+ 9,&\mathcal H_K=\mathcal H_+,\\
+ \infty,&\mathcal H_K=\mathcal H_-.
+ \end{cases}
+ \label{eq:sec-horizontal-count}
+\end{equation}
+Consequently identifying these entire spaces with the complete $V_K$ and
+$E_K$ of the joint test fails the single-complex-line exhaustion condition.
+\end{proposition}
+\begin{proof}
+The dimensions follow from Theorem~\ref{thm:exact-kernels} and
+\eqref{eq:sec-sphere}. Under the quadratic periodic scalar algebra in
+Theorem~\ref{thm:scalar}, a nonzero cyclic module is one complex line.
+Neither horizontal space in \eqref{eq:sec-horizontal-count} has that
+dimension.
+\end{proof}
+
+This excludes the stated complete-response identification, not the signed
+kernel or every possible section-state domain. A unit sphere in a chosen
+complex two-plane has the desired local dimensions, but reproduction and
+predecessor admission do not select that plane. Moreover, the sphere's
+horizontal tangent has not been identified with the geometric boundary
+response used in Section~\ref{sec:rankone}.
+
+\subsection{Coherent sections: exact phase, metric, and response jets}
+
+A smaller state family comes directly from evaluation. In a determinant
+frame, set
+\begin{equation}
+ k_z(u)=K_\varepsilon(u,z),\qquad
+ N(z)=K_\varepsilon(z,z),\qquad
+ e_z=N(z)^{-1/2}k_z,\qquad
+ \iota(z,\theta)=e^{i\theta}e_z.
+ \label{eq:sec-coherent-family}
+\end{equation}
+These are unit vectors in $\mathcal H_\varepsilon$, so the section
+candidate fixes each one. Globally the family is the unit circle bundle
+of the coherent kernel lines. The negative chart gives
+$\mathbb B^2\times S^1$; the compact branch uses determinant-frame
+transitions. Let $G_{\mathcal H}(h,k)=\operatorname{Re}\langle h,k\rangle_K$.
+
+\begin{theorem}[Coherent-state response]
+\label{thm:sec-coherent-response}
+With the phase convention of \eqref{eq:resp-endpoint},
+\begin{align}
+ \iota^*\alpha&=\dd\theta-A_\varepsilon,
+ &\dd(\iota^*\alpha)&=-F_\varepsilon,\nonumber\\
+ \iota^*G_{\mathcal H}
+   &=(\dd\theta-A_\varepsilon)\otimes(\dd\theta-A_\varepsilon)
+                         +\tfrac34g_\varepsilon.
+ \label{eq:sec-coherent-metric}
+\end{align}
+Thus this family is immersed with a real one-dimensional scalar-phase
+fiber and a horizontal tangent of complex dimension two. The content
+differential of $T_K^{\mathrm{sec}}$ is the identity on that full tangent.
+\end{theorem}
+\begin{proof}
+Put $f=\log N$ and $k_{\bar j}=\partial_{\bar z_j}k_z$.
+Reproduction and the linear-first convention give
+$\langle k_z,k_w\rangle_K=K_\varepsilon(w,z)$. Differentiating gives
+\[
+ \langle k_{\bar j},k_z\rangle_K=Nf_{\bar j},\qquad
+ \langle k_{\bar j},k_{\bar l}\rangle_K
+                       =N(f_{l\bar j}+f_lf_{\bar j}).
+\]
+Consequently $c_{\bar j}=N^{-1/2}(k_{\bar j}-f_{\bar j}k_z)$ is
+orthogonal to $e_z$ and
+$\langle c_{\bar j},c_{\bar l}\rangle_K=f_{l\bar j}$.
+Also
+\[
+ \langle\dd e_z,e_z\rangle_K
+  =\bar\partial f-\tfrac12\dd f=-iA_\varepsilon.
+\]
+For a real base tangent $\xi$, put
+$C_z(\xi)=\dd e_z[\xi]+iA_\varepsilon(\xi)e_z
+=\sum_jc_{\bar j}\overline{\xi_j}$. Then
+\[
+ \langle C_z(\xi),C_z(\eta)\rangle_K
+  =\sum_{l,j}f_{l\bar j}\eta_l\overline{\xi_j}
+  =3h_\varepsilon(\eta,\xi).
+\]
+The decomposition
+\[
+ \dd\iota[\xi,\tau]
+   =e^{i\theta}\bigl(C_z(\xi)
+                +i(\tau-A_\varepsilon(\xi))e_z\bigr)
+\]
+is orthogonal. Since $g_\varepsilon=4\operatorname{Re}h_\varepsilon$,
+it proves the metric formula, and positivity proves immersion. Exterior
+differentiation gives its curvature. Equation~\eqref{eq:sec-derivatives}
+gives the asserted operator differential.
+\end{proof}
+
+The sign in \eqref{eq:sec-coherent-metric} follows from using actual
+kernel vectors $K(\cdot,z)$, which depend antiholomorphically on $z$.
+In particular $C_z(J\xi)=-iC_z(\xi)$; this reverses the transported
+complex-structure convention but does not change its dimension.
+Under a holomorphic coefficient change by $b$, the identified normalized
+vector changes by $e_z\mapsto e^{-i\arg b(z)}e_z$ and the circle coordinate
+by $\theta\mapsto\theta+\arg b(z)$. Together with
+$A\mapsto A+\dd\arg b$, this makes the formulas global.
+
+The response can also be evaluated explicitly at the origin. Write
+$\ell_\xi(u)=\sum_j u_j\overline{\xi_j}$. The Hilbert-valued expansion is
+\begin{equation}
+ e_z(u)=1+3\ell_z(u)
+       +\frac{9-3\varepsilon}{2}\ell_z(u)^2
+       -\frac32|z|^2+O(|z|^3).
+ \label{eq:sec-coherent-taylor}
+\end{equation}
+For $C^2$ curves $z(t)=t\xi+t^2\eta/2+o(t^2)$ and
+$\theta(t)=t\tau+t^2\sigma/2+o(t^2)$, with $\theta(0)=0$, it gives
+\begin{align}
+ a'(0)&=i\tau+3\ell_\xi,\nonumber\\
+ a''(0)&=i\sigma-\tau^2+3\ell_\eta+6i\tau\ell_\xi
+                  +(9-3\varepsilon)\ell_\xi^2-3|\xi|^2.
+ \label{eq:sec-coherent-jets}
+\end{align}
+These follow by expanding the same signed kernel and its normalization.
+The homogeneous kernel terms are orthogonal: their squared norms are
+$\binom{m+2}{2}|z|^{2m}$ on the negative branch and
+$\binom3m|z|^{2m}$ for $0\le m\le3$ on the compact branch.
+The squared tail norm from degree three is therefore $O(|z|^6)$;
+expanding the smooth normalization factor proves the Hilbert-norm
+remainder in \eqref{eq:sec-coherent-taylor}.
+The moment $\|\ell_\xi\|_K^2=|\xi|^2/3$ also gives
+$\|a'(0)\|_K^2=\tau^2+3|\xi|^2$.
+The nonzero second expression is the curvature of the state embedding:
+$D^2(\mathsf P_K\circ\iota)=D^2\iota$, while $D^2\mathsf P_K=0$ on
+the linear ambient space. It is not a nonlinear ambient closure action.
+
+The coherent-circle family has five real tangent dimensions. Its phase
+fiber and its two-complex-dimensional horizontal space are not the
+three-dimensional boundary response of Section~\ref{sec:rankone}.
+Nor is its added fiber the geometric central direction $Z$ in
+Theorem~\ref{thm:recognition}, whose bulk tangent already has the form
+$\R A\oplus E_K\oplus\R Z$. Identifying these different phase and
+horizontal spaces would require a derived geometric map.
+
+\subsection{The pointed contrast supplies a geometric phase and line}
+
+There is a direct geometric response calculation that does produce one
+complex horizontal line, without choosing a section subspace. Carry an
+anchor $o\in X_\varepsilon$ and work where the normalized overlap with
+$o$ is nonzero. Let $E_o(z)=\Theta_\varepsilon(z,o)$ and define
+\begin{equation}
+ \mathcal A^{(o)}
+   :=A_\varepsilon-\dd_z\vartheta_\varepsilon(z,o)
+    =-\dd E_o\circ J.
+ \label{eq:sec-pointed-phase}
+\end{equation}
+The phase derivative is independent of its local logarithm branch.
+Both subtracted terms acquire $\dd\arg b(z)$ under a frame change, so
+$\mathcal A^{(o)}$ is a well-defined pointed one-form. The last identity
+follows from
+$E_o=\tfrac12\log K(z,z)-\operatorname{Re}\log K(z,o)
++\tfrac12\log K(o,o)$ and the Cauchy--Riemann equations.
+
+\begin{proposition}[Regular pointed-level response]
+\label{prop:sec-pointed-level}
+In coordinates centered at $o$, put $\rho=|z|>0$ and
+$D=1+\varepsilon\rho^2$. A regular contrast level is the sphere
+$S_\rho$, where $0<\rho<1$ on the negative branch and
+$0<\rho<\infty$ in the compact affine chart. Its tangent splits as
+\begin{equation}
+ T_zS_\rho=\R\mathcal R_\rho(z)\oplus\mathscr H^{(o)}_z,
+ \qquad
+ \mathscr H^{(o)}_z
+  =\ker\dd E_o\cap\ker(\dd E_o\circ J)
+  =\{\xi:\textstyle\sum_j\overline z_j\xi_j=0\},
+ \label{eq:sec-pointed-split}
+\end{equation}
+where $\mathscr H^{(o)}_z$ is a complex line. The restricted one-form is
+contact, with Reeb vector and least positive phase period
+\begin{equation}
+ \mathcal R_\rho(z)=\frac{D}{3\rho^2}iz,
+ \qquad
+ \operatorname{period}(\mathcal R_\rho)=\frac{6\pi\rho^2}{D}.
+ \label{eq:sec-pointed-reeb}
+\end{equation}
+Its phase line is $\R J\nabla_{g_\varepsilon}E_o$.
+\end{proposition}
+\begin{proof}
+At $o=0$, $K(z,o)=1$ and
+\[
+ E_o=\frac{3\varepsilon}{2}\log D,\qquad
+ \mathcal A^{(o)}=\frac3D\operatorname{Im}\sum_j\overline z_j\dd z_j,
+ \qquad
+ \nabla_{g_\varepsilon}E_o=\frac{3D}{4}z.
+\]
+The level tangent satisfies
+$\operatorname{Re}\sum\overline z_j\xi_j=0$. Requiring also
+$\mathcal A^{(o)}(\xi)=0$ gives the complex line in
+\eqref{eq:sec-pointed-split}. Writing $z_j=x_j+iy_j$, restriction to the
+level gives
+\[
+ \dd\mathcal A^{(o)}\big|_{TS_\rho}
+   =\frac6D\sum_j\dd x_j\wedge\dd y_j\big|_{TS_\rho}.
+\]
+This is nondegenerate on $\mathscr H^{(o)}$, and
+$\mathcal A^{(o)}(\mathcal R_\rho)=1$ while
+$\dd\mathcal A^{(o)}(\mathcal R_\rho,\xi)=0$ for every level tangent.
+These are the defining Reeb identities. Its flow is
+$z(t)=\exp(iDt/(3\rho^2))z(0)$, proving the period. The gradient formula
+identifies its line with $J\nabla_gE_o$.
+\end{proof}
+
+This produces a real geometric phase line and a complex horizontal line
+from the same pointed kernel contrast. It also distinguishes them from
+the scalar fiber of the coherent-circle family. Given $o$ and the current
+point, their contrast level is determined; introducing a separate free
+radius is unnecessary. Selecting a fixed-level admitted state domain,
+accounting for the anchor as carried content, and identifying this Reeb
+flow with the scalar return channel of the whole-state action remain
+joint construction questions. Exact section reproduction fixes coherent
+states on every level and therefore does not select one of them.
+
+An anchor can be represented explicitly as additional section content:
+\begin{equation}
+ \Sigma_{a,b}=(K,a,b),\qquad
+ T_K^{\mathrm{sec},2}(\Sigma_{a,b})
+   =\bigl(\mathcal C_K,\Sigma_{\mathsf P_Ka,\mathsf P_Kb}\bigr).
+ \label{eq:sec-carried-anchor}
+\end{equation}
+For coherent $b=e_o$, the same action reproduces the section representing
+the anchor. The proof of Theorem~\ref{thm:sec-admission} applies componentwise
+and makes every coefficient predecessor domain a subset of
+$\mathcal H_K\oplus\mathcal H_K$. Thus recording the anchor need not
+introduce a second update rule. It does introduce a proposed state format:
+the distinction between the two section roles, and the allowed variation
+of the anchor, must be accounted for. A response calculated with $o$ fixed
+cannot be called complete if the same admitted states carry independent
+anchor variation that the calculation has omitted.
+
+\subsection{What the simultaneous test now decides}
+
+Table~\ref{tab:sec-joint-test} applies the requirements to this same
+section-state construction. Its qualifications identify the missing
+common construction; they are not additional independent selection axioms.
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{.09\textwidth}XX@{}}
+\toprule
+Clause & Calculated for this candidate & Remaining joint identification \\
+\midrule
+C1 & Every nonempty coefficient subset of $\mathcal H_K$ supports
+predecessors and successors. & Intrinsic whole-state carriage and selection
+of the admitted domain. \\
+C2, C4 & Both integrals in \eqref{eq:sec-candidate} are well-defined;
+the maintained-kernel return is exactly $K$. & These statements hold in
+the specified determinant representation and norm. \\
+C3 & The projection and reproducing space come from the kernel;
+passive frame changes preserve the action. & The same construction must
+account for its state content, anchor if used, and response domain. \\
+C5, C6 & Section phase, coherent metric, and pointed geometric phase
+are calculated explicitly. & The geometric phase used by the whole-state
+return must be identified among these distinct objects. \\
+C7 & Full-section and coherent-circle tangents exceed a complex line;
+pointed regular levels supply one. & Complete-response exhaustion must
+justify the level/readout and its return channel without discarding
+independent response by hand. \\
+\bottomrule
+\end{tabularx}
+\caption{The joint test of the explicit section-state candidate.
+Tangent counts refer to the indicated state or geometric representation;
+they are not universal exclusions of the signed kernels.}
+\label{tab:sec-joint-test}
+\end{table}
+\FloatBarrier
+
+The candidate thus has a computed pair-valued action, a classified family
+of predecessor domains, and explicit nonzero response. The pointed
+calculation supplies a geometric phase and horizontal line from the
+kernel itself. What remains is to identify these geometric data as the
+complete response of the same intrinsically admitted whole states. The
+section candidate is not yet proved to be the full $\TK$.

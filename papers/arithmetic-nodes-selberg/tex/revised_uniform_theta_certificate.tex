@@ -1,0 +1,198 @@
+\section{Certificate for the uniform theta inequality}
+\label{app:uniformcertificate}
+This appendix supplies the analytic estimates and the exact finite
+certificate used in Theorem~\ref{thm:uniformtheta}. The source and stored
+output are supplied in the companion files
+\begin{quote}\small
+\path{scripts/check_uniform_theta_concavity.py}\\
+\path{results/uniform-theta-concavity.json}.
+\end{quote}
+The program uses only standard-library integers and rational fractions,
+with explicitly directed rounding. Its compact-interval estimates include
+the omitted infinite theta series and all required derivatives.
+
+\subsection{The infinite interval}
+Let $y=\pi e^u$, and separate the first summand of $\Phi$:
+\begin{equation}
+ \Phi(u)=\phi_1(u)(1+R(u)),\qquad
+ \phi_1(u)=2e^{u/2}y(y-2)e^{-y}.
+\end{equation}
+For $L_1=\log\phi_1$,
+\begin{equation}\label{eq:uniformfirstderivatives}
+ L_1'=\frac52+\frac2{y-2}-y,\qquad
+ L_1''=-y-\frac{2y}{(y-2)^2}.
+\end{equation}
+When $u\ge1$, we have $y>8$ and $e^{-y}<1/2000$. Indeed, $\pi>3$,
+$e>8/3$, and $(8/3)^8>2000$; the exponential-series partial sum through
+degree four proves $e>8/3$. It follows that
+\begin{equation}\label{eq:uniformQfirst}
+ L_1'-uL_1''
+ =y(u-1)+\frac52+\frac2{y-2}+\frac{2uy}{(y-2)^2}
+ >\frac52u.
+\end{equation}
+
+Write the relative remainder exactly as
+\begin{equation}\label{eq:uniformR}
+ R(u)=\sum_{n\ge2}\omega_nA_n(y)e^{-(n-1)y},\qquad
+ \omega_n=\frac{r_2(n)}4\le n,\qquad
+ A_n(y)=n^2+\frac{2n(n-1)}{y-2}.
+\end{equation}
+The elementary bound $r_2(n)\le4n$ follows by counting at most
+$2\lfloor\sqrt n\rfloor+1$ possible first coordinates and at most two
+second coordinates for each; the resulting bound is at most $4n$ for
+$n\ge2$.
+For $y\ge8$, differentiation with respect to $y$ gives
+\begin{equation}
+ A_n\le\frac43n^2,\qquad |A_n'|\le\frac1{18}n^2,\qquad
+ |A_n''|\le\frac1{54}n^2.
+\end{equation}
+Put $k=n-1$. Since $d/du=y\,d/dy$, a summand's first derivative is
+$\omega_ny(A_n'-kA_n)e^{-ky}$ and its second derivative is
+\begin{equation}
+ \omega_n\big(yA_n'+y^2A_n''-kyA_n-2ky^2A_n'+k^2y^2A_n\big)e^{-ky}.
+\end{equation}
+For $j=1,2$, $y^je^{-ky}$ decreases on $y\ge8$. Substituting $y=8$ in
+these majorants yields
+\begin{align}
+ |R'|&\le\sum_{n\ge2}n^3
+       \left(\frac49+\frac{32}3k\right)e^{-8k}
+       \le12\sum_{n\ge2}n^4\left(\frac1{2000}\right)^{n-1},\notag\\
+ |R''|&\le\sum_{n\ge2}n^3
+       \left(\frac{44}{27}+\frac{160}{9}k+\frac{256}3k^2\right)e^{-8k}
+       \le95\sum_{n\ge2}n^5\left(\frac1{2000}\right)^{n-1}.
+       \label{eq:uniformRmajorants}
+\end{align}
+The ratios of successive terms in the last two series are at most
+$(3/2)^4/2000$ and $(3/2)^5/2000$, respectively. Geometric summation gives
+\begin{equation}\label{eq:uniformRbounds}
+ |R'|\le\frac{3072}{31919}<\frac1{10},\qquad
+ |R''|\le\frac{97280}{63757}<2.
+\end{equation}
+Termwise differentiation is justified by the same uniformly convergent
+majorants. Since $R\ge0$, the function $B=\log(1+R)$ satisfies
+\begin{equation}
+ |B'|<\frac1{10},\qquad
+ |B''|\le |R''|+(R')^2<\frac{201}{100}.
+\end{equation}
+Combining this with \eqref{eq:uniformQfirst} gives
+$Q(u)>(39/100)u$ for every $u\ge1$.
+
+\subsection{Derivative polynomials and the omitted theta terms}
+Let
+\begin{equation}
+ S_j(y)=\sum_{n\ge1}r_2(n)P_j(ny)e^{-ny},\qquad
+ P_0(x)=x^2-2x,\qquad P_{j+1}(x)=xP_j'(x)-xP_j(x).
+\end{equation}
+Then $S_j=(y\,d/dy)^jS_0$ and
+$L(u)=-\log2+u/2+\log S_0(\pi e^u)$. The required polynomials are
+\begin{align}
+ P_0(x)&=x^2-2x,\notag\\
+ P_1(x)&=-x^3+4x^2-2x,\notag\\
+ P_2(x)&=x^4-7x^3+10x^2-2x,\notag\\
+ P_3(x)&=-x^5+11x^4-31x^3+22x^2-2x,\notag\\
+ P_4(x)&=x^6-16x^5+75x^4-115x^3+46x^2-2x.
+ \label{eq:uniformderivativepolynomials}
+\end{align}
+Their absolute coefficient sums are
+$(C_0,C_1,C_2,C_3,C_4)=(3,7,20,67,255)$; hence
+$|P_j(x)|\le C_jx^{j+2}$ for $x\ge1$.
+
+The finite calculation retains $n\le20$. Uniformly for $u\ge0$, the
+absolute tail omitted from $S_j$, for $0\le j\le4$, is bounded by
+\begin{equation}\label{eq:uniformthetatiltail}
+ T_j=\frac{40}{9}C_j3^{j+2}\frac{21^{j+3}}{20^{21}}.
+\end{equation}
+To verify this, use $y\ge\pi>3$ and the decrease of
+$x^{j+2}e^{-x}$ for $x\ge j+2$. For $n\ge21$,
+\begin{equation}
+ r_2(n)|P_j(ny)|e^{-ny}
+ \le4C_j3^{j+2}n^{j+3}e^{-3n}
+ <4C_j3^{j+2}n^{j+3}20^{-n}.
+\end{equation}
+Here
+$e^3>\sum_{k=0}^8 3^k/k!=89641/4480>20$.
+Successive terms of the last majorant have ratio at most
+$(22/21)^7/20<1/10$. Summing the geometric bound proves
+\eqref{eq:uniformthetatiltail}.
+
+For $r_j=S_j/S_0$, the quantities enclosed by the certificate are
+\begin{align}
+ Q(u)&=\frac12+r_1-u(r_2-r_1^2),\notag\\
+ L''''(u)&=r_4-4r_3r_1-3r_2^2+12r_2r_1^2-6r_1^4.
+ \label{eq:uniformcertifiedexpressions}
+\end{align}
+Every $S_j$ enclosure includes the interval $[-T_j,T_j]$.
+Before division, the program verifies that the lower endpoint of the
+$S_0$ enclosure is positive.
+
+\subsection{The finite covering and exact rational margins}
+The compact interval is covered by
+$[j/10000,(j+1)/10000]$, $0\le j<10000$.
+All arithmetic is performed with outward rounding at scale $10^{40}$.
+The first 1,000 intervals cover $[0,1/10]$; their upper endpoints for the
+$L''''$ enclosure are all at most
+\begin{equation}\label{eq:uniformfourthmargin}
+ \frac{-140225521092860281964686913945727799709996}{10^{40}}<-14.
+\end{equation}
+On the remaining 9,000 intervals, covering $[1/10,1]$, every lower endpoint
+for the $Q$ enclosure is at least
+\begin{equation}\label{eq:uniformQmargin}
+ \frac{28480478777404368720440593320856756750}{10^{40}}>\frac7{2500}.
+\end{equation}
+These are bounds on all points in the intervals, not evaluations at their
+centers. The program asserts the displayed strict rational comparisons and
+stores the full results.
+
+\subsection{Transcendental bounds and directed rounding}
+No decimal constant or floating-point transcendental evaluation enters the
+certificate. The interval for $\pi$ comes from Machin's identity
+\begin{equation}
+ \pi=16\arctan(1/5)-4\arctan(1/239).
+\end{equation}
+For each arctangent, the alternating Taylor sums ending at indices 31 and
+32 give lower and upper rational bounds. Machin's identity follows from
+\begin{equation}
+ \tan\big(4\arctan(1/5)-\arctan(1/239)\big)=1
+\end{equation}
+and the fact that this angle lies in $(0,\pi/2)$.
+At the stated arithmetic scale the resulting interval is
+\begin{align}
+ p_\pi&=31415926535897932384626433832795028841971,\notag\\
+ \frac{p_\pi}{10^{40}}&<\pi<\frac{p_\pi+1}{10^{40}}.
+\end{align}
+
+Every exponential input interval lies in $[0,256]$, a condition asserted
+by the program. Divide the argument by 512. On $[0,1/2]$, the alternating
+Taylor polynomial of degree 19 bounds $e^{-x}$ below, while the polynomial
+of degree 20 bounds it above. Their errors are bounded by the first omitted
+terms. Interval evaluation of these polynomials, followed by nine
+outward-rounded squarings, encloses the original exponential throughout
+the input interval. Reciprocals of the positive enclosure for $e^{-u}$
+provide the required enclosure for $e^u$.
+
+All interval products use the minimum and maximum of the four endpoint
+products. Integer floor and ceiling operations round each result outward.
+Division uses the similarly enclosed reciprocal and is performed only
+after checking that the divisor interval excludes zero. Polynomial
+coefficients, theta multiplicities, tail bounds, and input endpoints are
+exact integers or fractions. Thus every operation preserves the stated
+enclosures.
+
+\subsection{Evenness and the endpoint at zero}
+The Poisson symmetry gives
+\begin{equation}
+ W(-u)=W(u)+2\sinh(u/2).
+\end{equation}
+The operator $(D^2-1/4)/2$ annihilates the last term. Therefore $\Phi$ is
+even, and $L$ is even near zero. In particular,
+$L'(0)=L'''(0)=0$.
+The bound \eqref{eq:uniformfourthmargin} implies
+\begin{equation}
+ L'''(u)<-14u,\qquad Q'(u)=-uL'''(u)>14u^2,
+ \qquad Q(u)>\frac{14}{3}u^3
+ \quad(0<u\le1/10).
+\end{equation}
+This handles the cubic vanishing of $Q$ at the origin analytically. No
+rounded value is divided by a vanishing power of $u$.
+Together with \eqref{eq:uniformQmargin} and the infinite-interval estimate,
+this completes the proof of \eqref{eq:uniformQbounds}.

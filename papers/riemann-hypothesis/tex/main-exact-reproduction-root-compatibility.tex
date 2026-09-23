@@ -1,0 +1,717 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact Reproduction and Root Compatibility on the CH2/CP2 Compact Dual},
+ pdfauthor={Karl J. Kreder III}}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbb{CH}^2}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{I}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Exact Reproduction and Root Compatibility\\
+on the \(\CH/\CP\) Compact Dual}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We calculate the compatibility of a general complex scale character with
+the two evaluations of the Distinguished Reproducing Kernel (DRK).
+The reciprocal three-coordinate lift has determinant one and preserves
+the noncompact Hermitian form for every complex parameter. Preservation
+of the compact positive form is equivalent to the critical-line condition.
+We derive this equivalence both from the packet Gram matrix and directly
+from the kernels, including the endpoint factors and the noncompact
+Jacobian. The compact kernel defect is explicit.
+We then evaluate the proposed radial root readout under the compact
+reproducing integral. Its exact return is a constant with a calculable
+Gamma quotient, rather than the original radial function. Its scalar
+compact rotation is trivial, and its continuation has a logarithmic
+singularity outside the compact Laplacian form domain. A degree-one
+compact response supplies the homogeneous character with an explicit
+positive reproducing measure. These calculations
+specify the response generation and covariance identities needed to pass
+from the proved compatibility criterion to confinement of arithmetic
+zeros. Exact return of the maintained kernel is kept distinct from
+fixing the entire produced state.
+\end{abstract}
+
+\section{The maintained kernel and the reproductive state}
+
+The original DRK definition \cite{DRK} has the form
+\begin{equation}
+ T_K(\Sigma_n)=(K,\Sigma_{n+1}),
+ \qquad K\subsetneq\Sigma_n\subsetneq\Sigma_{n+1}.
+ \label{eq:return}
+\end{equation}
+Reproductive closure means that \(\Sigma_{n+1}\) is itself admitted to a
+further event under the same \(K\) and \(T_K\). The maintained kernel has
+coefficient exactly one at every event. The produced state grows strictly.
+Thus a fixed maintained kernel does not mean
+\(T_K(\Sigma_{n+1})=(K,\Sigma_{n+1})\). The latter equation would remove
+the strict produced-state transition. Throughout this calculation,
+``exact reproduction'' refers to the maintained kernel in
+\eqref{eq:return}.
+
+The two evaluations of the realized kernel are
+\begin{equation}
+ K_\varepsilon(z,w)
+  =(1+\varepsilon\ip{z}{w})^{3\varepsilon},
+ \qquad \varepsilon\in\{-1,+1\},
+ \quad \ip{z}{w}=z_1\bar w_1+z_2\bar w_2.
+ \label{eq:kernel}
+\end{equation}
+The negative sign is the ball evaluation of \(\CH\); the positive sign
+is the degree-three section evaluation on an affine chart of \(\CP\).
+This paper starts with this realized formula. Its derivation from the
+primitive DRK requirements belongs to \cite{DRK}.
+
+Three identities enter the proposed arithmetic argument. They have
+different mathematical content:
+\begin{align}
+ T_K(\Sigma)&=(K,\Sigma'), &&\text{exact kernel return},
+ \label{eq:event}\\
+ P_\varepsilon f(z)
+  :=\int K_\varepsilon(z,w)f(w)\dd\mu_\varepsilon(w)&=f(z),
+  &&\text{reproduction of an admitted function},
+ \label{eq:integral}\\
+ q(z)\overline{q(w)}
+  K_\varepsilon(\phi z,\phi w)&=K_\varepsilon(z,w),
+  &&\text{covariance under a specified transport}.
+ \label{eq:covariance}
+\end{align}
+In \eqref{eq:covariance}, \(q\) is the endpoint factor determined by
+the section lift. The factor is part of the kernel transformation law;
+it is not a posterior normalization of a projective return.
+Equation \eqref{eq:event} specifies the output of \(T_K\).
+To deduce \eqref{eq:covariance} from it, one must identify the induced
+node map and endpoint factor of that event. Those quantities are
+calculated below for the proposed reciprocal matrix.
+
+\section{The exact packet constraint}
+
+Let \(s=\tfrac12+b+i\omega\), with \(b,\omega\in\R\), and let
+\(a=e^t>0\). Define
+\begin{equation}
+ \chi_s(a)=a^{s-1/2},\qquad
+ W_s(a)=\operatorname{diag}
+  \bigl(e^{(b+i\omega)t},e^{(-b+i\omega)t},e^{-2i\omega t}\bigr).
+ \label{eq:W}
+\end{equation}
+The first two entries are Hermitian reciprocal, and the third closes
+the determinant line. This is the packet matrix used in
+\cite{Concise}. At this stage \(s\) is arbitrary; it has not been
+assumed to be a zero of any function.
+
+In the reciprocal frame, put
+\begin{equation}
+ J=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
+ \label{eq:J}
+\end{equation}
+Direct multiplication gives
+\begin{equation}
+ \det W_s(a)=1,\qquad W_s(a)^*J W_s(a)=J
+ \quad\text{for every }s\in\C\text{ and }a>0.
+ \label{eq:indefinite}
+\end{equation}
+In particular, both conditions admit \(b\ne0\).
+
+\begin{theorem}[Positive packet compatibility]
+\label{thm:packet}
+For the diagonal packet \eqref{eq:W}, the following are equivalent:
+\begin{enumerate}
+\item There is a fixed Hermitian matrix \(G>0\) such that
+\(W_s(a)^*G W_s(a)=G\) for every \(a>0\).
+\item The same identity holds for some \(G>0\) and one \(a\ne1\).
+\item \(b=0\), equivalently \(\operatorname{Re}s=1/2\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The \((1,1)\) entry of the identity in item 2 is
+\begin{equation}
+ (e^{2bt}-1)G_{11}=0.
+ \label{eq:entry}
+\end{equation}
+Since \(G_{11}>0\), \(t\ne0\), and \(b\) is real, this forces \(b=0\).
+If \(b=0\), all diagonal entries of \(W_s(a)\) have modulus one,
+so \(G=I_3\) proves item 1. The remaining implication is immediate.
+\end{proof}
+
+The full entrywise defect and its infinitesimal version are
+\begin{align}
+ \bigl(W_s(a)^*G W_s(a)-G\bigr)_{jk}
+  &=\bigl(e^{(\bar\lambda_j+\lambda_k)t}-1\bigr)G_{jk},
+ \label{eq:full-defect}\\
+ A_s&=\operatorname{diag}(b+i\omega,-b+i\omega,-2i\omega),
+ \nonumber\\
+ \left.\frac{\dd}{\dd t}
+  \bigl(W_s(e^t)^*G W_s(e^t)\bigr)\right|_{t=0}
+  &=A_s^*G+GA_s,
+ \label{eq:generator-defect}
+\end{align}
+where \(\lambda_j\) are the entries of \(A_s\). In particular,
+\((A_s^*G+GA_s)_{11}=2bG_{11}\). These expressions quantify the
+positive-form defect while determinant one remains exact.
+
+\begin{remark}[The meaning of the reverse implication]
+Theorem~\ref{thm:packet} proves an equivalence for specified diagonal
+packets. Its reverse implication supplies an abstract positive packet
+metric. It does not construct a DRK response map or prove the strict
+state transitions in \eqref{eq:return}. Multiplicities may be recorded
+by repeated eigenline copies; this equivalence does not require or
+assert a unitary action on a nontrivial Jordan chain.
+\end{remark}
+
+\section{The same calculation in the two kernel evaluations}
+
+Use the unitary change of frame
+\begin{equation}
+ P=\begin{pmatrix}
+  1/\sqrt2&0&1/\sqrt2\\
+  1/\sqrt2&0&-1/\sqrt2\\
+  0&1&0
+ \end{pmatrix},\qquad P^*JP=\operatorname{diag}(1,1,-1).
+ \label{eq:frame}
+\end{equation}
+Writing \(c=\cosh(bt)\), \(d=\sinh(bt)\), and
+\(e=e^{i\omega t}\), the homogeneous lift is
+\begin{equation}
+ g_s(t)=P^*W_s(e^t)P
+ =\begin{pmatrix} ec&0&ed\\0&e^{-2}&0\\ed&0&ec\end{pmatrix}.
+ \label{eq:g}
+\end{equation}
+For \(v(z)=(z_1,z_2,1)^T\), define \(\phi_t\) and \(j_t\) by
+\(g_s(t)v(z)=j_t(z)v(\phi_t z)\). Explicitly,
+\begin{equation}
+ \phi_t(z)=\left(
+  \frac{cz_1+d}{dz_1+c},\frac{e^{-3i\omega t}z_2}{dz_1+c}
+ \right),\qquad j_t(z)=e^{i\omega t}(dz_1+c).
+ \label{eq:phi}
+\end{equation}
+The denominator has no zeros in the ball because \(c>|d|\).
+
+\subsection{Noncompact reproduction and the Jacobian}
+
+Preservation of \(\operatorname{diag}(1,1,-1)\) gives
+\begin{equation}
+ 1-\ip{\phi_t z}{\phi_t w}
+ =\frac{1-\ip{z}{w}}{j_t(z)\overline{j_t(w)}}.
+ \label{eq:ball-identity}
+\end{equation}
+Substitution in \eqref{eq:kernel} proves the exact identity
+\begin{equation}
+ j_t(z)^{-3}\overline{j_t(w)}^{-3}
+ K_-(\phi_t z,\phi_t w)=K_-(z,w).
+ \label{eq:ball-covariance}
+\end{equation}
+Differentiating \eqref{eq:phi} also gives
+\begin{equation}
+ \det_{\C}D\phi_t(z)=j_t(z)^{-3}.
+ \label{eq:jacobian}
+\end{equation}
+With \(\dd\mu_-=2\pi^{-2}\dd V\), the weighted composition operator
+\begin{equation}
+ (\mathcal U_-(t)f)(z)=j_t(z)^{-3}f(\phi_t z)
+ \label{eq:ball-operator}
+\end{equation}
+therefore satisfies
+\begin{equation}
+ \int |\mathcal U_-(t)f(z)|^2\dd\mu_-(z)
+ =\int |f(\phi_t z)|^2|\det_\C D\phi_t(z)|^2\dd\mu_-(z)
+ =\norm f_-^2.
+ \label{eq:ball-norm}
+\end{equation}
+Its domain is the full holomorphic ball space \(A^2(\mathbb B^2,\mu_-)\),
+and its inverse is \(\mathcal U_-(-t)\). Thus this is an actual unitary
+kernel transport for every \(b\). This verifies one real-form transport;
+it does not assert that an arbitrary \(b\) satisfies the whole DRK event.
+
+\subsection{Compact covariance and its exact defect}
+
+Let
+\begin{equation}
+ B_t(z,w)=v(w)^*g_s(t)^*g_s(t)v(z).
+\end{equation}
+The positive Hermitian calculation gives
+\begin{equation}
+ j_t(z)^3\overline{j_t(w)}^3
+ K_+(\phi_t z,\phi_t w)=B_t(z,w)^3.
+ \label{eq:compact-pullback}
+\end{equation}
+This identity is understood in the affine chart where \(j_t\ne0\);
+the expression after clearing the endpoint factors is global.
+
+\begin{theorem}[Kernel-level compatibility criterion]
+\label{thm:kernel-criterion}
+The lift \eqref{eq:g} preserves both kernel evaluations, with their
+specified endpoint factors, for all \(t\in\R\) if and only if
+\(\operatorname{Re}s=1/2\). In the compact chart its defect is
+\begin{equation}
+ \Delta_{+,s}(t;z,w)
+  :=B_t(z,w)^3-(1+\ip{z}{w})^3,
+ \label{eq:compact-defect}
+\end{equation}
+and already at the chart origin,
+\begin{equation}
+ \Delta_{+,s}(t;0,0)=\cosh^3(2bt)-1
+ =6b^2t^2+O(t^4).
+ \label{eq:origin-defect}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The negative evaluation is preserved by \eqref{eq:ball-covariance}.
+At \(z=w=0\),
+\(B_t(0,0)=\norm{g_s(t)v(0)}^2=c^2+d^2=\cosh(2bt)\).
+Consequently compact covariance at any nonzero \(t\) forces \(b=0\).
+For \(b=0\), \(g_s(t)\) is unitary and \(B_t(z,w)=1+\ip{z}{w}\),
+which proves compact covariance everywhere. The Taylor expansion gives
+the last expression.
+\end{proof}
+
+The defect in \eqref{eq:compact-defect} is a discrepancy between kernel
+pairings. It is not the determinant multiplier: \(\det g_s(t)=1\)
+throughout this calculation. It is also not automatically the first
+component coefficient of \(T_K\). Identifying the generated event with
+this kernel pullback is the covariance statement that an arithmetic
+root realization must supply.
+
+For any homogeneous lift \(g\), equality of the two sides of compact
+covariance on the diagonal implies
+\(\norm{gv(z)}^6=\norm{v(z)}^6\). Taking the positive cube root and
+polarizing gives \(g^*g=I\). This derives the positive-form requirement
+from the actual compact kernel, rather than from an assigned packet norm.
+
+\section{Exact reproduction of the proposed radial root readout}
+
+The readout in \cite{Concise} is the scalar germ
+\begin{equation}
+ F_\nu(x)={}_2F_1\left(-\nu,\nu+2;2;\frac{x}{1+x}\right),
+ \qquad x=\norm z^2,\quad \nu=2s-2.
+ \label{eq:radial-germ}
+\end{equation}
+We now apply the compact reproducing integral to this function exactly.
+The measure is
+\begin{equation}
+ \dd\mu_+(w)=\frac{20}{\pi^2}
+   \frac{\dd V(w)}{(1+\norm w^2)^6}.
+ \label{eq:compact-measure}
+\end{equation}
+
+\subsection{The range and its inherited positive pairing}
+
+For \(p=(p_1,p_2)\), \(m=p_1+p_2\le3\), write
+\begin{equation}
+ K_+(z,w)=\sum_{m\le3}\alpha_p z^p\bar w^p,
+ \qquad \alpha_p=\frac{3!}{p_1!p_2!(3-m)!}.
+ \label{eq:finite-kernel}
+\end{equation}
+Here and below a sum indexed by \(m\le3\) runs over both nonnegative
+components of \(p\). Angular integration and the radial beta integral give
+\begin{equation}
+ \int w^p\bar w^q\dd\mu_+(w)
+ =\delta_{pq}\frac{p_1!p_2!(3-m)!}{3!}
+ =\delta_{pq}\alpha_p^{-1}.
+ \label{eq:moments}
+\end{equation}
+Thus \(P_+\) is the orthogonal projection onto the ten-dimensional
+space of holomorphic polynomials of total degree at most three,
+equivalently the section space of \(\mathcal O(3)\). Its pairing is
+\begin{equation}
+ \norm{\sum c_p z^p}_+^2=\sum_{m\le3}\frac{|c_p|^2}{\alpha_p}.
+ \label{eq:polynomial-norm}
+\end{equation}
+This is the positive norm reproduced by the displayed compact kernel.
+An enlarged DRK response space requires the corresponding response
+generation and pairing to be specified as well.
+
+There is a direct test of the distinction between reproduction and
+transport covariance. For the constant section, the polynomial
+\(\mathcal U_+(t)1=j_t^3\) satisfies
+\begin{equation}
+ P_+\bigl(j_t^3\bigr)=j_t^3,\qquad
+ \det g_s(t)=1,\qquad
+ \norm{j_t^3}_+^2=(c^2+d^2)^3=\cosh^3(2bt).
+ \label{eq:reproduction-versus-covariance}
+\end{equation}
+The norm formula follows by expanding \(e^{3i\omega t}(c+dz_1)^3\)
+and using \eqref{eq:polynomial-norm}. Thus exact reproduction inside
+the section space and determinant one both hold at \(b\ne0\), while
+the transport changes the section norm. This is a computation in the
+realized section calculus. Admission of this transport to the full
+DRK event would additionally require its generated-state and
+kernel-covariance conditions; it is not asserted here.
+
+\begin{proposition}[Exact radial return]
+\label{prop:radial-return}
+For \(0<\operatorname{Re}s<1\) and \(\nu=2s-2\),
+\begin{equation}
+ P_+F_\nu(z)=C(\nu),\qquad
+ C(\nu)=\frac{720}{\Gamma(6+\nu)\Gamma(4-\nu)}.
+ \label{eq:radial-return}
+\end{equation}
+In particular, for \(s=\rho\) the proposed scalar root readout returns
+\begin{equation}
+ P_+F_{2\rho-2}
+  =\frac{720}{\Gamma(2\rho+4)\Gamma(6-2\rho)}.
+ \label{eq:root-return}
+\end{equation}
+This is not \(F_{2\rho-2}(\norm z^2)\).
+\end{proposition}
+\begin{proof}
+Since \(F_\nu(\norm w^2)\) is radial, every nonconstant term
+\(\bar w^p\) in \eqref{eq:finite-kernel} integrates to zero under the
+coordinate rotations \(w_j\mapsto e^{i\theta_j}w_j\). The constant
+term gives, using \(\dd V=\pi^2x\dd x\) after angular integration,
+\begin{align}
+ C(\nu)
+ &=20\int_0^\infty \frac{x}{(1+x)^6}F_\nu(x)\dd x
+ \nonumber\\*
+ &=20\int_0^1 y(1-y)^3\,
+   {}_2F_1(-\nu,\nu+2;2;y)\dd y
+ \nonumber\\*
+ &={}_2F_1(-\nu,\nu+2;6;1)
+ =\frac{\Gamma(6)\Gamma(4)}
+  {\Gamma(6+\nu)\Gamma(4-\nu)}.
+ \label{eq:return-integral}
+\end{align}
+Termwise integration is justified absolutely: for the coefficients
+\(a_n\) of the zero-balanced hypergeometric series, \(|a_n|=O(n^{-1})\),
+and the integrated weight is \(O(n^{-4})\). The terminating cases are
+finite sums. The final value is the hypergeometric summation at unity
+\cite[Eq.~15.4.20]{DLMF}.
+Finally,
+\begin{equation}
+ F_\nu(0)=1,\qquad
+ F_\nu'(0)=-\frac{\nu(\nu+2)}2=-2s(s-1),
+ \label{eq:nonconstant}
+\end{equation}
+which is nonzero in the open strip. Hence the returned constant cannot
+equal the original function.
+\end{proof}
+
+The decomposition supplied by this particular integral is
+\begin{equation}
+ F_\nu=C(\nu)\,1+\bigl(F_\nu-C(\nu)\bigr),\qquad
+ P_+\bigl(F_\nu-C(\nu)\bigr)=0.
+ \label{eq:radial-residual}
+\end{equation}
+This residual is nonzero in the strip. The coefficient \(C(\nu)\)
+is the scalar constant-section return of the integral, not a computed
+coefficient of the pair-valued transform \(T_K\). Tensoring this scalar
+readout with a passive finite-dimensional fiber leaves
+\eqref{eq:radial-residual} unchanged component by component.
+
+\subsection{The compact scalar domain}
+
+One could instead place \(F_\nu\) in the scalar metric space on \(\CP\).
+That is a different carrier from the section space in
+\eqref{eq:polynomial-norm}. Up to positive normalization constants its
+radial measure and nonnegative Laplacian are
+\begin{equation}
+ w(x)\dd x=\frac{x}{(1+x)^3}\dd x,\qquad
+ \mathcal C_+=-\frac1{w(x)}\frac{\dd}{\dd x}
+  \left(p(x)\frac{\dd}{\dd x}\right),\qquad
+ p(x)=\frac{x^2}{1+x}.
+ \label{eq:scalar-operator}
+\end{equation}
+This uses the dimensionless Casimir normalization of \cite{Concise};
+the overall factor from the kernel metric does not affect the domain
+or the sign conclusions below. Locally,
+\begin{equation}
+ \mathcal C_+F_\nu=\nu(\nu+2)F_\nu.
+ \label{eq:local-scalar}
+\end{equation}
+
+\begin{proposition}[Finite scalar norm and divergent energy]
+\label{prop:domain}
+For \(0<\operatorname{Re}s<1\), \(\nu=2s-2\), the germ \(F_\nu\)
+has finite nonzero scalar \(L^2\) norm but lies outside the compact
+Laplacian quadratic-form domain. In fact,
+\begin{equation}
+ F_\nu(x)=A(\nu)\log(1+x)+O(1),\quad
+ A(\nu)=\frac1{\Gamma(-\nu)\Gamma(\nu+2)}\ne0,
+ \label{eq:logarithm}
+\end{equation}
+and
+\begin{equation}
+ \int_0^\infty w(x)|F_\nu(x)|^2\dd x<\infty,
+ \qquad
+ \int_0^\infty p(x)|F_\nu'(x)|^2\dd x=\infty.
+ \label{eq:energy}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The hypergeometric parameters satisfy \((-\nu)+(\nu+2)=2\).
+The zero-balanced expansion at unity gives \eqref{eq:logarithm}
+\cite[Eq.~15.4.21]{DLMF}. In the strip both Gamma arguments have
+positive real part, so \(A(\nu)\ne0\). The expansion and its
+derivative give \(F_\nu'(x)=A(\nu)/x+O(x^{-2}\log x)\).
+Since \(w(x)\sim x^{-2}\) and \(p(x)\sim x\), the norm tail is
+integrable while the energy tail is asymptotic to
+\(|A(\nu)|^2\int\dd x/x\). There is no singularity at the origin.
+\end{proof}
+
+The truncation \(\nu=\ell\ge0\) gives global compact radial
+polynomials with eigenvalues \(\ell(\ell+2)\). In contrast, when
+\(s=1/2+i\omega\), equation \eqref{eq:local-scalar} has value
+\(-1-4\omega^2\). The logarithmic boundary behavior explains why
+this local solution is not a negative eigenvector of the nonnegative
+global compact operator. Thus analytic continuation of a local
+response equation does not by itself give operator-domain admission.
+
+\section{Which compact action carries the root character?}
+
+At \(b=0\), the same lift \eqref{eq:g} and node map become
+\begin{equation}
+ g_s(t)=\operatorname{diag}
+  (e^{i\omega t},e^{-2i\omega t},e^{i\omega t}),\qquad
+ \phi_t(z)=(z_1,e^{-3i\omega t}z_2).
+ \label{eq:compact-rotation}
+\end{equation}
+The scalar pullback \(\mathcal V(t)f=f\circ\phi_t\), defined on all
+scalar \(L^2(\CP)\), is unitary because this is an isometry of the
+kernel-generated compact metric. But
+\begin{equation}
+ \mathcal V(t)F_\nu=F_\nu
+ \label{eq:radial-invariance}
+\end{equation}
+for every radial \(F_\nu\), including those with finite scalar norm
+in Proposition~\ref{prop:domain}. The scalar action therefore has
+eigenvalue one on this readout, not \(e^{i\omega t}\) when
+\(\omega\ne0\).
+
+The section action includes the endpoint factor dictated by
+\eqref{eq:compact-pullback}:
+\begin{equation}
+ (\mathcal U_+(t)f)(z)=j_t(z)^3 f(\phi_t z).
+ \label{eq:section-action}
+\end{equation}
+On the degree-three polynomial space it is everywhere defined, and
+at \(b=0\) it is unitary in \eqref{eq:polynomial-norm}. Its monomial
+characters are
+\begin{equation}
+ \mathcal U_+(t)(z_1^{p_1}z_2^{p_2})
+ =e^{3i\omega(1-p_2)t}z_1^{p_1}z_2^{p_2},\qquad
+ p_1+p_2\le3.
+ \label{eq:section-weights}
+\end{equation}
+For the specified lift and scale parameter, none of these characters
+is \(e^{i\omega t}\) when \(\omega\ne0\).
+
+The homogeneous vector representation does have the character
+\(e^{i\omega t}\) on its first coordinate. This distinguishes
+scalar, section, and homogeneous-vector actions explicitly. A response
+construction may retain such a vector fiber, but its pairing, kernel
+return, and connection to an arithmetic root must then be derived.
+Assigning a formal fiber label does not establish these identities.
+Also, when \(\rho^\dagger=1-\bar\rho=\rho\), the two scalar germs
+coincide; two independent packet directions require separately specified
+fiber directions rather than distinct names for that same function.
+
+\subsection{An explicit degree-one compact response}
+
+The homogeneous representation has a concrete compact reproducing
+calculus. Define the polynomial kernel
+\begin{equation}
+ K_+^{(1)}(z,w)=1+\ip{z}{w},\qquad
+ \bigl(K_+^{(1)}(z,w)\bigr)^3=K_+(z,w).
+ \label{eq:linear-kernel}
+\end{equation}
+This is the polynomial cube root normalized to one at \((0,0)\),
+not a pointwise choice of branches of a multivalued function. Its
+homogeneous form is \(W^*Z\); cubing gives the degree-three section
+kernel. It is a derived response kernel, with its own section pairing.
+
+\begin{proposition}[Reproduced homogeneous character]
+\label{prop:linear-response}
+The kernel \(K_+^{(1)}\) reproduces
+\(\mathcal H_+^{(1)}=\operatorname{span}\{1,z_1,z_2\}\) with
+\begin{equation}
+ \dd\mu_+^{(1)}(w)=\frac6{\pi^2}
+     \frac{\dd V(w)}{(1+\norm w^2)^4},\qquad
+ \norm{c_0+c_1z_1+c_2z_2}_{(1)}^2
+     =|c_0|^2+|c_1|^2+|c_2|^2.
+ \label{eq:linear-pairing}
+\end{equation}
+For the lift \eqref{eq:g}, the induced action is
+\begin{equation}
+ (\mathcal U_+^{(1)}(t)f)(z)=j_t(z)f(\phi_t z).
+ \label{eq:linear-action}
+\end{equation}
+It preserves \(\mathcal H_+^{(1)}\) for every \(b\), and it is
+unitary for all \(t\) exactly when \(b=0\). At \(b=0\),
+\begin{equation}
+ \mathcal U_+^{(1)}(t)1=e^{i\omega t}1,
+ \qquad \norm1_{(1)}=1.
+ \label{eq:linear-character}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Angular and radial integration give
+\(\int1\dd\mu_+^{(1)}=1\),
+\(\int w_j\dd\mu_+^{(1)}=0\), and
+\(\int w_j\bar w_k\dd\mu_+^{(1)}=\delta_{jk}\).
+These three moment identities prove reproduction and
+\eqref{eq:linear-pairing}. The denominator in \(f(\phi_t z)\)
+cancels against \(j_t(z)\), giving a linear polynomial. In the
+ordered basis \((z_1,z_2,1)\), its coefficient action is
+\(g_s(t)^T\). The norm is Euclidean in that basis, so unitarity
+is equivalent to \(g_s(t)^*g_s(t)=I\). Alternatively,
+\(\norm{\mathcal U_+^{(1)}(t)1}_{(1)}^2=c^2+d^2\) already
+excludes \(b\ne0\). The diagonal lift at \(b=0\) proves
+\eqref{eq:linear-character}.
+\end{proof}
+
+Thus the desired phase character has an explicitly reproduced,
+finite positive vector in a compact response kernel derived from
+\(K_+\). This construction resolves the representation-type
+mismatch of the scalar radial readout. It does not yet identify
+that vector with a root of \(\mathfrak X\): \(\omega\) is a free
+parameter of the chosen lift here. A single arithmetic transport
+must generate its root characters without choosing a different
+operator for each root. In addition, the pairing in
+\eqref{eq:linear-pairing} is not the restriction of the degree-three
+pairing: \(\norm{z_j}_{(1)}^2=1\), whereas
+\(\norm{z_j}_+^2=1/3\). An implementation by the full \(T_K\)
+must specify how this derived kernel and pairing occur in its
+produced state while the maintained kernel remains \(K\).
+
+\section{Arithmetic admission and the exact remaining identity}
+
+For the Gaussian arithmetic factor used in \cite{Concise}, write
+\begin{equation}
+ \mathfrak X(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s).
+ \label{eq:arithmetic}
+\end{equation}
+This fixes the scalar arithmetic target. Its geometric determinant
+identification and a reproducing realization of its roots are separate
+identities to be supplied by the response construction.
+
+\begin{theorem}[Confinement from an exact arithmetic response]
+\label{thm:admission}
+Suppose a kernel-generated positive response space \(\mathcal H_K\)
+has an everywhere-defined unitary scale group \(\mathcal U_K(t)\),
+specified independently of a chosen root. Suppose every nontrivial zero
+\(\rho\) of \(\mathfrak X\) generates a response \(v_\rho\) for which
+the following identities have been derived from its actual kernel return:
+\begin{equation}
+ 0<\norm{v_\rho}_K^2<\infty,\qquad
+ \mathcal U_K(t)v_\rho=e^{(\rho-1/2)t}v_\rho
+ \quad(t\in\R).
+ \label{eq:admission-target}
+\end{equation}
+Then every such zero has real part \(1/2\).
+\end{theorem}
+\begin{proof}
+Unitarity and \eqref{eq:admission-target} give
+\(\norm{v_\rho}_K^2=e^{(2\operatorname{Re}\rho-1)t}
+\norm{v_\rho}_K^2\). The norm is finite and strictly positive.
+Taking any \(t\ne0\) proves the result.
+\end{proof}
+
+In the three-coordinate notation, a stronger packet realization would
+give a concrete map \(\iota_\rho:\C^3\to\mathcal H_K\) with
+\begin{equation}
+ G_{K,\rho}=\iota_\rho^*\iota_\rho>0,\qquad
+ \mathcal U_K(t)\iota_\rho=\iota_\rho W_\rho(e^t).
+ \label{eq:actual-intertwiner}
+\end{equation}
+Taking pairings then proves the Gram identity of
+Theorem~\ref{thm:packet}. The first nonzero eigenline already suffices
+for Theorem~\ref{thm:admission}; a three-dimensional injection is not
+needed merely to confine each zero.
+
+The calculations above locate the precise failures of the scalar
+candidate \(v_\rho=F_{2\rho-2}\): its compact integral return is
+\eqref{eq:root-return}, its scalar rotation is
+\eqref{eq:radial-invariance}, and it is outside the compact Casimir
+form domain. A replacement response must specify how it is generated
+from \(K\), how its finite positive pairing is obtained, and how the
+same transport produces the arithmetic character. If that response
+uses a fiber or a completion, these data must be checked there.
+
+The noncompact boundary and quadratic-intertwiner construction in
+\cite{Boundary} provides an independently calculated geometric response
+map. That manuscript also distinguishes its geometric pairing from the
+arithmetic Gram identity. It is a relevant starting point for this
+response construction; it does not make the scalar return
+\eqref{eq:root-return} reproductive.
+
+Finally, the factorization
+\begin{equation}
+ \zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})
+ \label{eq:factorization}
+\end{equation}
+is the cyclotomic factorization at conductor four
+\cite[Theorem~19.15]{Sutherland}. The other factors in
+\eqref{eq:arithmetic} are finite and zero-free in the open strip.
+Thus confinement of its complete zero set is equivalent to the
+critical-line assertions for both factors in \eqref{eq:factorization}.
+It implies classical RH. It is not an equivalence with classical RH
+alone.
+
+\section{Conclusion}
+
+The reciprocal determinant-one lift satisfies the noncompact kernel
+identity for every complex scale parameter. Its simultaneous compact
+kernel identity holds exactly when \(\operatorname{Re}s=1/2\).
+The positive Gram defect and the compact kernel defect give two
+explicit versions of this compatibility theorem.
+
+The general root calculation also determines what the displayed
+compact reproducing integral actually returns: the proposed radial
+root germ becomes the constant Gamma quotient
+\eqref{eq:root-return}. Its radial scalar action and its operator
+domain likewise do not supply the required arithmetic eigencharacter.
+The degree-one response kernel supplies an explicitly reproduced
+homogeneous character and identifies a concrete alternative
+representation. Its arithmetic admission remains to be derived.
+Consequently this calculation establishes the constraint equivalence
+and rules out that particular scalar readout as its reproducing
+arithmetic realization. Critical-line confinement of every arithmetic
+zero requires the kernel-generated response and covariance in
+\eqref{eq:admission-target}, or the packet identity
+\eqref{eq:actual-intertwiner}. Those are the concrete identities to
+derive next from exact DRK reproduction.
+
+\begin{thebibliography}{9}
+\bibitem{DRK} K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel}, hybrid manuscript,
+June 2026, \texttt{no-free-parameters-hybrid.tex}.
+Definitions of generated admissibility, reproductive closure, and
+exact kernel return.
+\bibitem{Concise} K. J. Kreder III,
+\emph{Exact Spectral Closure of the \(\CH/\CP\) Compact Dual},
+August 2026 manuscript,
+\texttt{main-grassroots-drk-spectral-closure.tex}.
+\bibitem{Boundary} K. J. Kreder III,
+\emph{A Kernel-Derived Casimir Intertwiner: Boundary transport,
+operator domains, and arithmetic admission}, September 2026,
+\texttt{main-casimir-boundary-intertwiner.tex}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\S15.4(ii), hypergeometric summation and the zero-balanced limit;
+\S15.8(ii), continuation at an integer exponent difference.
+\url{https://dlmf.nist.gov/15.4.ii};
+\url{https://dlmf.nist.gov/15.8.ii}.
+\bibitem{Sutherland} A. V. Sutherland,
+\emph{Number Theory I}, MIT 18.785, Lecture 19, Fall 2016,
+Theorem 19.15.
+\url{https://math.mit.edu/classes/18.785/2016fa/LectureNotes19.pdf}.
+\end{thebibliography}
+\end{document}

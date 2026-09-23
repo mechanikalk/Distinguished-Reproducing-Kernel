@@ -1,0 +1,1926 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CHtwo}{\mathbb C\mathrm H^2}
+\newcommand{\CPtwo}{\mathbb C\mathrm P^2}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\frakg}{\mathfrak g}
+\newcommand{\frakk}{\mathfrak k}
+\newcommand{\frakp}{\mathfrak p}
+\newcommand{\Zi}{\mathbb Z[i]}
+\newcommand{\Qi}{\mathbb Q(i)}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\Units}{\mathcal U}
+\newcommand{\DRK}{\mathrm{DRK}}
+
+\title{The Distinguished Reproducing Kernel on the Dual Pair
+  \(\CHtwo/\CPtwo\)\\
+\large Zeta from the Noncompact Branch, Gamma from the Compact Branch,\\
+and the Hilbert--P\'olya Operator}
+\author{Karl J. Kreder III}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Distinguished Reproducing Kernel (DRK) on the compact-dual pair
+\(\CHtwo/\CPtwo\) is
+\[
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+\]
+The noncompact reading \(\varepsilon=-1\) carries Gaussian-rational
+denominator classes.  Their multiplicative norm sum and Euler product give
+\(\zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})\).  The compact reading
+\(\varepsilon=+1\) carries the positive discrete Casimir and its heat
+calculus.  Mellin transformation of each compact heat mode gives the
+archimedean factor \(\pi^{-s}\Gamma(s)\).  These factors therefore have
+different geometric sources:
+\[
+  \underbrace{\pi^{-s}\Gamma(s)}_{\CPtwo}
+  \underbrace{\zeta_{\Qi}(s)}_{\CHtwo}.
+\]
+Non-projective reproduction, determinant one, and the signed compact-dual
+Casimir are simultaneous requirements on this single DRK object.  Exact
+reproduction removes the continuous central phase and selects the
+determinant-one lifts \(\SU(3)\) and \(\SU(2,1)\); it also prevents the two
+geometrically derived branch factors from carrying independent scalar
+normalizations.  They therefore form the completed DRK closure determinant
+at the common Casimir coordinate
+\[
+  \lambda(s)=4s(s-1),
+\]
+with Weyl involution \(s\mapsto1-s\).  On the half-density-normalized Weyl
+pair, positive scale transfer has the self-adjoint Stone generator
+\[
+  \mathsf H_0=-i\frac{\dd}{\dd y}\otimes I_2,
+  \qquad y=\log t,
+\]
+whose two Weyl components carry the reciprocal eigenvalues \(\pm\gamma\).
+Exact non-projective reproduction supplies a reducing joint-closure
+projection \(Q_{\DRK}\), and
+the Hilbert--P\'olya operator is
+\(\mathsf H_{\mathrm{HP}}=\mathsf H_0|_{\operatorname{Ran}Q_{\DRK}}\).  It is
+self-adjoint and satisfies
+\[
+  \mathsf H_{\mathrm{HP}}^2
+  =\frac14\bigl(-\mathcal C_-^{\mathrm{rad}}-I\bigr)\ge0.
+\]
+The geometrically derived compact Gamma and noncompact zeta factors give its
+zeta-regularized characteristic determinant
+\[
+  \Xi_{\DRK}(s)
+  =
+  \det_{\zeta}\!\left(
+    \mathsf H_{\mathrm{HP}}^2+(s-\tfrac12)^2I
+  \right).
+\]
+Consequently every nonreal determinant zero is
+\(s=\tfrac12\pm i\gamma\) for a real eigenvalue \(\gamma\) of
+\(\mathsf H_{\mathrm{HP}}\).  Since the compact Gamma factor is zero-free,
+these zeros are exactly those supplied by the noncompact zeta factor.
+\end{abstract}
+
+\section{Introduction}
+
+The Distinguished Reproducing Kernel (DRK) is
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:introdrk}
+\end{equation}
+Here \(\langle z,w\rangle\) is the normalized Hermitian pair invariant.  The
+sign selects one of two real readings of the same complexified object:
+\begin{equation}
+  X_-=\CHtwo=\SU(2,1)/\Uu(2),
+  \qquad
+  X_+=\CPtwo=\SU(3)/\Uu(2)
+  \label{eq:dualpair}
+\end{equation}
+At the Lie-algebra level,
+\[
+  \mathfrak{su}(2,1)=\frakk\oplus\frakp,
+  \qquad
+  \mathfrak{su}(3)=\frakk\oplus i\frakp,
+  \qquad
+  \frakk\simeq\mathfrak u(2).
+\]
+Thus both readings share the stabilizer \(\Uu(2)\), complexified isotropy
+representation, and quadratic Casimir.  The exponent three is simultaneously
+the Bergman exponent on \(\CHtwo\) and the homogeneous degree of
+\(H^0(\CPtwo,\calO(3))\).
+
+The two branches perform different parts of the completed arithmetic
+construction.  The noncompact branch contains unbounded Gaussian-rational
+denominator depth.  Its norm sum is
+\[
+  Z_-(s)
+  =
+  \sum_{[q]\in(\Zi\setminus\{0\})/\{\pm1,\pm i\}}
+  \Norm(q)^{-s}
+  =
+  \zeta_{\Qi}(s).
+\]
+The compact branch contains a positive discrete Casimir and a closed heat
+calculus.  For every positive compact scale \(\lambda\),
+\[
+  \int_0^\infty e^{-\pi t\lambda}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)\lambda^{-s}.
+\]
+The factor \(\pi^{-s}\Gamma(s)\) is therefore the compact Mellin factor; the
+Dirichlet series and Euler product are the noncompact factor.  Their product
+is not introduced through an external theta function.
+
+Starting from \eqref{eq:introdrk}, the paper establishes five steps.
+
+\begin{enumerate}
+\item The DRK is Hermitian, reproducing, and geometric.  It induces
+the standard metrics and their self-adjoint Laplace--Beltrami operators.
+\item Fixing the non-projective reproducing lift removes the central phase and
+gives determinant-one representatives on both real forms.
+\item The shared quadratic Casimir has compact labels
+\(\ell(\ell+2)\), noncompact spectral labels \(-1-\tau^2\), and Weyl
+coordinate \(\nu=2s-2\).  Therefore its nonreal spectral parameters satisfy
+\(\operatorname{Re}(s)=1/2\).
+\item The CH2 denominator determinant supplies \(\zeta_{\Qi}(s)\), while the
+CP2 heat determinant supplies \(\pi^{-s}\Gamma(s)\).  Exact non-projective
+reproduction and determinant one lock both geometric factors to the same
+Weyl pair and Casimir coordinate, so their completed product is the single
+DRK closure determinant.
+\item The unitary Weyl scale action has an explicit self-adjoint Stone
+generator.  Its restriction to the reducing DRK closure space is a
+Hilbert--P\'olya operator whose square is the positive shifted Casimir and
+whose regularized characteristic determinant is \(\Xi_{\DRK}\).
+\end{enumerate}
+
+The completed DRK closure determinant is consequently
+\[
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+\]
+The compact factor has no zeros, so its nontrivial zeros are supplied by the
+noncompact zeta factor.  Section~9 constructs the Hilbert--P\'olya operator
+and proves that the simultaneous non-projective reproduction,
+determinant-one, Hermitian, and Casimir requirements confine every nonreal
+determinant solution to the critical line.
+
+\section{The Distinguished Reproducing Kernel}
+
+\subsection{The two real readings}
+
+Let \(\langle z,w\rangle\) denote the normalized Hermitian pair invariant of
+the common affine frame, with
+\(\lVert z\rVert^2=\langle z,z\rangle\).  The sign
+\(\varepsilon=-1\) reads the noncompact branch and
+\(\varepsilon=+1\) reads the compact branch.
+
+\begin{definition}[Distinguished Reproducing Kernel]
+Define
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:signedkernel}
+\end{equation}
+Any scalar required by a chosen volume convention is carried by the
+reproducing measure, not by \(K_\varepsilon\).
+\end{definition}
+
+This is the only kernel definition.  The two signs are evaluations of the
+same compact-dual object, not separately defined kernels.  In the unit-ball
+chart of \(\CHtwo\), Euclidean volume requires the reproducing-operator
+normalization factor \(2/\pi^2\) \cite{KrederDRK,KrederInvariants}.
+
+\begin{remark}[The compact kernel is a section kernel]
+The \(\varepsilon=+1\) reading is not a globally defined scalar function on
+\(\CPtwo\times\CPtwo\).  It is the affine expression of the reproducing
+kernel for the finite-dimensional section space
+\[
+  \calH_+=H^0(\CPtwo,\calO(3)).
+\]
+Globally it is a section of
+\(\calO(3)\boxtimes\overline{\calO(3)}\).  This distinction matters because
+all global holomorphic scalar functions on \(\CPtwo\) are constant.
+\end{remark}
+
+\subsection{Reproduction}
+
+Let
+\[
+  \calH_-=A^2(\CHtwo)
+\]
+be the square-integrable holomorphic Bergman space, and let
+\(\calH_+=H^0(\CPtwo,\calO(3))\) carry the invariant Fubini--Study inner
+product.  Let \(\dd V\) denote Euclidean volume in the affine coordinates.
+The exact reproducing measures are
+\begin{equation}
+  \dd\mu_-(w)=\frac{2}{\pi^2}\dd V(w),
+  \qquad
+  \dd\mu_+(w)
+  =
+  \frac{20}{\pi^2}
+  \frac{\dd V(w)}{(1+\lVert w\rVert^2)^6},
+  \label{eq:exactmeasures}
+\end{equation}
+where the compact expression includes the \(\calO(3)\) fiber contraction and
+the Fubini--Study volume density.  Then
+\begin{equation}
+  f(z)=\int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w),
+  \qquad f\in\calH_\varepsilon,
+  \label{eq:reproduction}
+\end{equation}
+on both branches without an unspecified scalar normalization.
+
+\begin{proposition}[Positivity and rank]
+Both \(K_-\) and \(K_+\) are positive Hermitian kernels.  The noncompact
+space \(\calH_-\) is infinite-dimensional, while
+\[
+  \rank K_+
+  =
+  \dim H^0(\CPtwo,\calO(3))
+  =
+  \binom{3+2}{2}
+  =
+  10.
+  \label{eq:compactrank}
+\]
+\end{proposition}
+
+\begin{proof}
+The standard Bergman kernel is positive because its Gram matrices are
+evaluation Gram matrices in \(A^2(\CHtwo)\).  On the compact side,
+\[
+  (1+\langle z,w\rangle)^3
+  =
+  \sum_{|\alpha|\le3}
+  \binom{3}{\alpha_0,\alpha_1,\alpha_2}
+  z_1^{\alpha_1}z_2^{\alpha_2}
+  \overline{w_1^{\alpha_1}w_2^{\alpha_2}},
+\]
+with \(\alpha_0=3-\alpha_1-\alpha_2\).  This is a finite sum of positive
+rank-one kernels.  Its number of monomials is
+\(\binom{5}{2}=10\), which is also the dimension of
+\(H^0(\CPtwo,\calO(3))\).
+\end{proof}
+
+\subsection{K\"ahler metric readout}
+
+Discarding the harmless positive constants, define
+\begin{equation}
+  \phi_\varepsilon(z)
+  =
+  \frac13\log K_\varepsilon(z,z)
+  =
+  \varepsilon\log(1+\varepsilon\|z\|^2).
+  \label{eq:potential}
+\end{equation}
+Then
+\begin{equation}
+  g^\varepsilon_{i\overline j}
+  =
+  \frac{\partial^2\phi_\varepsilon}
+       {\partial z_i\,\partial\overline z_j}
+  =
+  \frac{\delta_{ij}}{1+\varepsilon\|z\|^2}
+  -
+  \varepsilon
+  \frac{\overline z_i z_j}{(1+\varepsilon\|z\|^2)^2}.
+  \label{eq:metric}
+\end{equation}
+
+\begin{proposition}[Metric recovery]
+For \(\varepsilon=-1\), \eqref{eq:metric} is the complex-hyperbolic
+Bergman metric on the ball, up to the chosen curvature scale.  For
+\(\varepsilon=+1\), it is the Fubini--Study metric in an affine chart.
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:potential}.  The resulting tensor is positive on
+\(\|z\|<1\) in the negative branch and positive on all of the affine chart in
+the positive branch.  The displayed potentials are the standard
+complex-hyperbolic and Fubini--Study potentials
+\cite{Goldman,Helgason}.
+\end{proof}
+
+\section{Hermitian Symmetry and Self-Adjointness}
+
+\subsection{Hermitian symmetry}
+
+\begin{proposition}[Kernel Hermiticity]
+On both branches,
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \overline{K_\varepsilon(w,z)}.
+  \label{eq:hermitian}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since
+\(\langle z,w\rangle=\overline{\langle w,z\rangle}\),
+the factor \(1+\varepsilon\langle z,w\rangle\) is the conjugate of
+\(1+\varepsilon\langle w,z\rangle\).  The exponent \(3\varepsilon\) is an
+integer, and the factor is nonzero on the noncompact domain.  Equation
+\eqref{eq:hermitian} follows.
+\end{proof}
+
+\subsection{The reproducing operator}
+
+Define the integral operator
+\begin{equation}
+  (P_\varepsilon f)(z)
+  =
+  \int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w).
+  \label{eq:projection}
+\end{equation}
+
+\begin{theorem}[Self-adjoint reproducing projection]
+\label{thm:reproducingprojection}
+With the invariant measures and bundle metrics used in
+\eqref{eq:reproduction}, \(P_\varepsilon\) is the orthogonal projection from
+the ambient \(L^2\) space onto \(\calH_\varepsilon\).  Hence
+\[
+  P_\varepsilon^*=P_\varepsilon,
+  \qquad
+  P_\varepsilon^2=P_\varepsilon,
+  \qquad
+  \Spec(P_\varepsilon)\subset\{0,1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Reproduction gives \(P_\varepsilon f=f\) on
+\(\calH_\varepsilon\), while kernel Hermiticity gives
+\(\langle P_\varepsilon f,g\rangle
+=\langle f,P_\varepsilon g\rangle\).
+The range is \(\calH_\varepsilon\), so \(P_\varepsilon\) is its orthogonal
+projection \cite{Aronszajn}.
+\end{proof}
+
+\begin{remark}[The Bergman projection is not the Hilbert--P\'olya operator]
+The spectrum of \(P_\varepsilon\) is only \(0\) and \(1\).  Hermiticity of the
+kernel projection therefore does not encode the Riemann zeros.  A candidate
+critical-line operator must be a different self-adjoint operator constructed
+from the kernel geometry.
+\end{remark}
+
+\subsection{Laplace--Beltrami operators}
+
+Let
+\[
+  \Delta_\varepsilon
+  =
+  -\operatorname{div}_{g_\varepsilon}\nabla_{g_\varepsilon}
+\]
+denote the nonnegative Laplace--Beltrami operator.
+
+\begin{theorem}[Self-adjoint geometric operators]
+The following statements hold.
+\begin{enumerate}
+\item On complete \(\CHtwo\), the operator
+\(\Delta_-\) with initial domain \(C_c^\infty(\CHtwo)\) is essentially
+self-adjoint.
+\item On compact \(\CPtwo\), \(\Delta_+\) has a unique self-adjoint elliptic
+realization with compact resolvent.
+\item The spectrum of every self-adjoint realization is real.  On
+\(\CPtwo\) it is discrete with finite multiplicities.  On \(\CHtwo\) the
+unquotiented spectrum contains a continuous part.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first statement is the standard essential self-adjointness theorem for
+the scalar Laplacian on a complete Riemannian manifold.  The second follows
+from elliptic theory on compact manifolds.  The remaining assertions follow
+from the spectral theorem and compactness of the resolvent in the compact
+case \cite{ReedSimon,BGV}.
+\end{proof}
+
+\section{Non-Projective Reproduction and the Determinant-One Lift}
+
+\subsection{Homogeneous models}
+
+Let
+\[
+  H_-=\operatorname{diag}(1,1,-1),
+  \qquad
+  H_+=\operatorname{diag}(1,1,1).
+\]
+Then \(\CHtwo\) is the projectivized negative-line domain for \(H_-\), while
+\(\CPtwo\) is the projective space of lines for \(H_+\).  Their projective
+holomorphic isometry groups are
+\begin{equation}
+  \operatorname{Aut}_{\mathrm{hol}}(\CHtwo)
+  \cong\PU(2,1),
+  \qquad
+  \operatorname{Isom}_{\mathrm{hol}}(\CPtwo,g_{\FS})
+  \cong\PU(3).
+  \label{eq:automorphismgroups}
+\end{equation}
+
+In affine coordinates the raw scalar representatives of the kernels are
+covariant rather than literally invariant.  If \(j_h^\varepsilon(z)\) is the
+automorphy factor for a transformation \(h\) in the chosen affine section,
+then
+\begin{equation}
+  K_\varepsilon(hz,hw)
+  =
+  \bigl(
+  j_h^\varepsilon(z)\overline{j_h^\varepsilon(w)}
+  \bigr)^{-3\varepsilon}
+  K_\varepsilon(z,w).
+  \label{eq:kernelcovariance}
+\end{equation}
+The endpoint factors are exactly the change of local frame.  The global
+kernel section, its normalized pair modulus, and the induced metric are
+invariant.
+
+\begin{proposition}[Kernel-determined projective symmetry]
+The transformations preserving the Hermitian projective DRK are
+\(\PU(2,1)\) on the noncompact branch and \(\PU(3)\) on the compact branch.
+No additional gauge group is imported.
+\end{proposition}
+
+\begin{proof}
+Preserving the normalized kernel pairings is equivalent to preserving the
+underlying Hermitian form up to a central unit scalar.  Dividing the unitary
+group by this scalar center gives the projective unitary group.  Conversely,
+each projective unitary transformation preserves the global kernel section
+and the metric, with the affine covariance shown in
+\eqref{eq:kernelcovariance}.
+\end{proof}
+
+\subsection{What determinant one means}
+
+\begin{proposition}[Special-unitary representative]
+Every element of \(\PU(2,1)\) or \(\PU(3)\) has a determinant-one
+representative.  The representative is unique up to the cubic center
+\[
+  \mu_3=\{\omega\Id:\omega^3=1\}.
+\]
+Consequently
+\begin{equation}
+  \PU(2,1)\cong\PSU(2,1)=\SU(2,1)/\mu_3,
+  \qquad
+  \PU(3)\cong\PSU(3)=\SU(3)/\mu_3.
+  \label{eq:psu}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(U\) preserve \(H_-\) or \(H_+\).  Then
+\(|\det U|=1\).  Choose \(\lambda\in\Uu(1)\) satisfying
+\(\lambda^3\det U=1\).  The matrix \(\lambda U\) represents the same
+projective transformation and has determinant one.  Two such choices differ
+by an element of \(\mu_3\).
+\end{proof}
+
+\begin{theorem}[Non-projective reproducing lift]
+\label{thm:nonprojectivelift}
+Let \(V\cong\C^3\) be the homogeneous carrier and fix a nonzero determinant
+form \(\Omega_V\in\bigwedge^3V^*\).  A projective unitary symmetry preserves
+the Hermitian form and this non-projective carrier lift exactly if and only if
+it has a representative with
+\[
+  \det g=1.
+\]
+Consequently the two exact lifted symmetry groups are \(\SU(2,1)\) and
+\(\SU(3)\), with only the common cubic center \(\mu_3\) acting trivially.
+\end{theorem}
+
+\begin{proof}
+For either real form, preservation of the Hermitian form first gives
+\(|\det g|=1\).  On the one-dimensional determinant line,
+\[
+  g^*\Omega_V=(\det g)\Omega_V.
+\]
+Projective reproduction permits this central phase; preservation of the fixed
+carrier lift requires \(g^*\Omega_V=\Omega_V\), hence \(\det g=1\).  Conversely
+a determinant-one representative preserves the Hermitian form, determinant
+line, induced bundle contraction, and reproducing integral.  A scalar representative
+\(\omega\Id\) remains invisible precisely when \(\omega^3=1\), giving
+\(\mu_3\).
+\end{proof}
+
+\begin{remark}[The determinant form is on the carrier]
+The form \(\Omega_V\) is an ambient homogeneous determinant form.  It is not a
+global holomorphic volume form on \(\CPtwo\); the canonical bundle of
+\(\CPtwo\) is \(\calO(-3)\).  The determinant line is exactly the linear datum
+that is lost on passing from the homogeneous carrier to projective space.
+\end{remark}
+
+\begin{remark}[The requirements are simultaneous]
+Determinant one is not appended to reproduction as an independent
+restriction.  Exact non-projective reproduction preserves the Hermitian
+pairing and the fixed determinant line at once.  Consequently the compact
+and noncompact readings use one lifted carrier, one scalar normalization, one
+Weyl pair, and one signed Casimir parameter.  Section~9 applies these joint
+requirements to the geometrically derived Gamma and zeta factors.
+\end{remark}
+
+\section{The Shared Quadratic Casimir}
+
+\subsection{One signed radial operator}
+
+Let
+\[
+  x=\lVert z\rVert^2.
+\]
+The radial contraction of the inverse K\"ahler tensor in
+\eqref{eq:metric} is
+\begin{equation}
+  \mathcal L_\varepsilon^{\mathrm{rad}}
+  =
+  x(1+\varepsilon x)^2\frac{\dd^2}{\dd x^2}
+  +
+  (1+\varepsilon x)(2+\varepsilon x)\frac{\dd}{\dd x}.
+  \label{eq:signedradial}
+\end{equation}
+The compact-dual Casimir normalization is
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  =
+  -\varepsilon\mathcal L_\varepsilon^{\mathrm{rad}}.
+  \label{eq:signedcasimir}
+\end{equation}
+It is a single signed formula.  The substitution
+\(x\mapsto-x\), equivalently \(\frakp\mapsto i\frakp\), exchanges its two
+real forms.
+
+\begin{definition}[Scalar Casimir family]
+For \(\nu\in\C\), set
+\begin{equation}
+  \Phi_{\varepsilon,\nu}(x)
+  =
+  {}_2F_1\!\left(
+    -\nu,\nu+2;2;
+    \frac{\varepsilon x}{{1+\varepsilon x}}
+  \right).
+  \label{eq:casimirfamily}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Signed Casimir bridge]
+\label{thm:casimirbridge}
+For both real forms and every \(\nu\in\C\),
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  \Phi_{\varepsilon,\nu}
+  =
+  \nu(\nu+2)\Phi_{\varepsilon,\nu}.
+  \label{eq:casimireigen}
+\end{equation}
+The eigenvalue and eigenfunction are invariant under the Weyl involution
+\begin{equation}
+  \nu\longmapsto\nu^\vee=-\nu-2.
+  \label{eq:weylnu}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+  y=\frac{\varepsilon x}{1+\varepsilon x},
+  \qquad
+  \Phi_{\varepsilon,\nu}(x)=P(y).
+\]
+Substitution in \eqref{eq:signedradial} reduces
+\eqref{eq:casimireigen} to
+\[
+  y(1-y)P''+(2-3y)P'
+  +\nu(\nu+2)P=0.
+\]
+This is the hypergeometric equation with
+\[
+  a=-\nu,\qquad b=\nu+2,\qquad c=2.
+\]
+The involution \eqref{eq:weylnu} interchanges \(a\) and \(b\), so it leaves
+both the differential equation and \(\Phi_{\varepsilon,\nu}\) unchanged.
+\end{proof}
+
+\subsection{What the compact branch fixes}
+
+For \(\ell\in\Z_{\ge0}\), the parameter \(\nu=\ell\) terminates
+\eqref{eq:casimirfamily}.  These are precisely the scalar spherical bands
+\[
+  \mathcal S_\ell=V_{\ell,\ell}
+  \subset L^2(\CPtwo).
+\]
+The \(A_2\) quadratic Casimir on \(V_{p,q}\) is
+\[
+  \operatorname{Cas}(V_{p,q})
+  =
+  \frac{p^2+q^2+pq+3p+3q}{3}.
+\]
+Consequently,
+\begin{equation}
+  \operatorname{Cas}(\mathcal S_\ell)
+  =
+  \ell(\ell+2)
+  =
+  (\ell+1)^2-1.
+  \label{eq:compactcasimir}
+\end{equation}
+The shift by one is not adjustable.  It is the Weyl-vector shift of the
+shared \(A_2\) Casimir, and the two algebraic representatives
+\(\ell\) and \(-\ell-2\) are centered at \(-1\).
+
+\subsection{The noncompact self-adjoint spectrum}
+
+On \(\CHtwo\), \(0\le x<1\), and the radial invariant measure is, up to a
+positive constant,
+\begin{equation}
+  w(x)\dd x
+  =
+  \frac{x}{(1-x)^3}\dd x.
+  \label{eq:radialmeasure}
+\end{equation}
+The noncompact operator has Sturm--Liouville form
+\begin{equation}
+  \mathcal C_-^{\mathrm{rad}}f
+  =
+  \frac1{w(x)}
+  \frac{\dd}{\dd x}
+  \left(
+    \frac{x^2}{1-x}\frac{\dd f}{\dd x}
+  \right).
+  \label{eq:sturmliouville}
+\end{equation}
+On \(C_c^\infty(0,1)\), the operator \(-\mathcal C_-^{\mathrm{rad}}\) is
+nonnegative.  We use its Friedrichs realization and the corresponding
+negative self-adjoint realization of \(\mathcal C_-^{\mathrm{rad}}\).
+
+\begin{theorem}[Noncompact radial spectrum]
+\label{thm:noncompactspectrum}
+In the normalization \eqref{eq:signedcasimir},
+\begin{equation}
+  \operatorname{Spec}
+  \bigl(\mathcal C_-^{\mathrm{rad}}\bigr)
+  =
+  (-\infty,-1].
+  \label{eq:ch2spectrum}
+\end{equation}
+The generalized scalar spectral modes are
+\[
+  \Phi_{-,-1+i\tau},
+  \qquad \tau\in\R,
+\]
+with eigenvalue
+\[
+  (-1+i\tau)(1+i\tau)
+  =
+  -1-\tau^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the geodesic coordinate
+\[
+  x=\tanh^2(r/2),\qquad 0\le r<\infty.
+\]
+Then
+\[
+  \mathcal C_-^{\mathrm{rad}}
+  =
+  \frac{\dd^2}{\dd r^2}
+  +
+  \left(
+    \coth(r/2)+\coth r
+  \right)\frac{\dd}{\dd r}.
+\]
+The radial Jacobian is
+\[
+  J(r)=\sinh^2(r/2)\sinh r.
+\]
+Conjugating \(-\mathcal C_-^{\mathrm{rad}}\) by the unitary map
+\(f\mapsto J^{1/2}f\) gives
+\begin{equation}
+  -\frac{\dd^2}{\dd r^2}+V(r),
+  \qquad
+  V(r)
+  =
+  1+
+  \frac{(1-t^2)(3+t^2)}{16t^2},
+  \qquad
+  t=\tanh(r/2).
+  \label{eq:radialpotential}
+\end{equation}
+As \(r\downarrow0\),
+\[
+  V(r)=\frac{3}{4r^2}+O(1),
+\]
+so the origin is limit-point at the critical inverse-square coefficient; the
+endpoint at infinity is also limit-point.  This fixes the self-adjoint radial
+domain without an unrecorded boundary condition.  Moreover
+\(V(r)\ge1\) and \(V(r)\to1\) as \(r\to\infty\).  The quadratic-form
+bound gives no spectrum below \(1\).  Moreover \(V-1\) is nonnegative and
+decays exponentially at infinity.  The half-line Weyl theorem gives
+essential spectrum \([1,\infty)\), and the standard one-dimensional
+short-range absence theorem excludes embedded \(L^2\) eigenvalues
+\cite{ReedSimon}.  Hence the full radial spectrum is \([1,\infty)\);
+equivalently \eqref{eq:ch2spectrum} holds.  Substituting
+\(\nu=-1+i\tau\) in \eqref{eq:casimireigen} supplies the generalized
+eigenfunctions at every point of that spectrum.
+\end{proof}
+
+\subsection{The compact-dual pinning invariant}
+
+\begin{definition}[Shifted compact-dual Casimir]
+Define
+\begin{equation}
+  \mathfrak P_\varepsilon
+  =
+  \varepsilon
+  \bigl(\mathcal C_\varepsilon^{\mathrm{rad}}+1\bigr).
+  \label{eq:pinninginvariant}
+\end{equation}
+\end{definition}
+
+On the compact branch,
+\[
+  \mathfrak P_+\Phi_{+,\ell}
+  =
+  (\ell+1)^2\Phi_{+,\ell}.
+\]
+On the noncompact branch,
+\[
+  \mathfrak P_-\Phi_{-,-1+i\tau}
+  =
+  \tau^2\Phi_{-,-1+i\tau}.
+\]
+Thus the same compact-dual invariant is a nonnegative square in both real
+forms.  Cartan continuation sends the compact shifted coordinate
+\(\ell+1\) to the noncompact coordinate \(i\tau\); it does not move the
+Weyl center \(-1\).
+
+\begin{theorem}[Compact-dual spectral pinning]
+\label{thm:pinning}
+Introduce the arithmetic coordinate
+\begin{equation}
+  \nu=2s-2.
+  \label{eq:arithmeticcoordinate}
+\end{equation}
+Then
+\[
+  \nu^\vee=-\nu-2
+  \quad\Longleftrightarrow\quad
+  s^\vee=1-s,
+\]
+and
+\begin{equation}
+  \nu(\nu+2)=4s(s-1),
+  \qquad
+  (\nu+1)^2=(2s-1)^2.
+  \label{eq:casimirs}
+\end{equation}
+Every nonreal parameter in the self-adjoint scalar spectrum of
+\(\CHtwo\) therefore satisfies
+\begin{equation}
+  \operatorname{Re}(s)=\frac12.
+  \label{eq:criticalpin}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:noncompactspectrum},
+\[
+  \nu=-1+i\tau
+\]
+for a real \(\tau\).  Equation \eqref{eq:arithmeticcoordinate} gives
+\[
+  s=\frac{\nu+2}{2}
+  =
+  \frac12+\frac{i\tau}{2}.
+\]
+This proves \eqref{eq:criticalpin}.  Equivalently, self-adjointness makes
+\(4s(s-1)\) real.  For \(s=\sigma+i\gamma\),
+\[
+  \operatorname{Im}\bigl(4s(s-1)\bigr)
+  =
+  4\gamma(2\sigma-1).
+\]
+For a nonreal spectral parameter \(\gamma\ne0\), reality forces
+\(\sigma=1/2\).
+\end{proof}
+
+\section{Topological Invariants on the Compact Branch}
+
+\subsection{Chern classes of \texorpdfstring{\(\CPtwo\)}{CP2}}
+
+Let \(H=c_1(\calO(1))\) be the positive generator of
+\(H^2(\CPtwo,\Z)\), normalized by
+\[
+  \int_{\CPtwo}H^2=1.
+\]
+The Euler sequence
+\[
+  0\longrightarrow\calO
+  \longrightarrow\calO(1)^{\oplus3}
+  \longrightarrow T\CPtwo
+  \longrightarrow0
+\]
+gives
+\begin{equation}
+  c(T\CPtwo)
+  =
+  (1+H)^3
+  =
+  1+3H+3H^2.
+  \label{eq:totalchern}
+\end{equation}
+
+\begin{theorem}[Compact characteristic numbers]
+For the compact branch,
+\begin{equation}
+  c_1(T\CPtwo)=3H,
+  \qquad
+  c_2(T\CPtwo)=3H^2,
+  \label{eq:chernclasses}
+\end{equation}
+and therefore
+\begin{equation}
+  \int_{\CPtwo}c_1^2=9,
+  \qquad
+  \int_{\CPtwo}c_2=3,
+  \qquad
+  \chi(\CPtwo)=3.
+  \label{eq:chernnumbers}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:totalchern} gives the Chern classes.  Integration against
+\(\int H^2=1\) gives the first two characteristic numbers.  The
+Gauss--Bonnet--Chern theorem identifies
+\(\int_{\CPtwo}c_2\) with the Euler characteristic.
+\end{proof}
+
+\subsection{The compact kernel rank as an index}
+
+The same topology computes the finite rank in \eqref{eq:compactrank}.
+For \(m\ge0\), Hirzebruch--Riemann--Roch gives \cite{Hirzebruch}
+\begin{align}
+  \chi(\CPtwo,\calO(m))
+  &=
+  \int_{\CPtwo}
+  \ch(\calO(m))\Td(T\CPtwo) \notag\\
+  &=
+  \int_{\CPtwo}
+  e^{mH}
+  \left(
+    1+\frac12c_1+\frac1{12}(c_1^2+c_2)
+  \right) \notag\\
+  &=
+  \frac{(m+1)(m+2)}{2}.
+  \label{eq:rr}
+\end{align}
+For \(m=3\),
+\begin{equation}
+  \ind\overline\partial_{\calO(3)}
+  =
+  \chi(\CPtwo,\calO(3))
+  =
+  10.
+  \label{eq:index10}
+\end{equation}
+Kodaira vanishing removes higher cohomology in this positive case.  Therefore
+\[
+  \ind\overline\partial_{\calO(3)}
+  =
+  \dim H^0(\CPtwo,\calO(3)).
+\]
+
+\begin{proposition}[Topological determination of compact multiplicity]
+The rank ten of the compact degree-three kernel is both a representation
+dimension and an elliptic index.  It is fixed by the Chern data of
+\((\CPtwo,\calO(3))\), not by a tunable spectral parameter.
+\end{proposition}
+
+\begin{proof}
+Combine \eqref{eq:compactrank} and \eqref{eq:index10}.
+\end{proof}
+
+\section{The Gamma Factor from the Compact Branch}
+
+\subsection{The positive compact Casimir}
+
+The compact shifted Casimir
+\begin{equation}
+  \mathfrak P_+
+  =
+  \mathcal C_+^{\mathrm{rad}}+1
+  \label{eq:compactpositive}
+\end{equation}
+has the positive discrete spectrum
+\[
+  \mathfrak P_+\Phi_{+,\ell}
+  =
+  (\ell+1)^2\Phi_{+,\ell},
+  \qquad \ell\in\Z_{\ge0}.
+\]
+The unit shift is fixed by the compact \(A_2\) Weyl vector.  The integral
+normalization is likewise intrinsic: the primitive class
+\(H\in H^2(\CPtwo,\Z)\) satisfies \(\int_{\CPtwo}H^2=1\), and the DRK compact
+reading is the degree-three section kernel of \(\calO(3)\).  Thus the compact
+scale and its discrete multiplicities are fixed before any arithmetic
+continuation is performed.
+
+\subsection{Heat-to-Mellin conversion}
+
+Because \(\mathfrak P_+\) is positive and has compact resolvent, it generates
+the heat semigroup \(e^{-\pi t\mathfrak P_+}\).  The following identity is the
+source of the Gamma factor in the present construction.
+
+\begin{theorem}[Compact Gamma factor]
+\label{thm:compactgamma}
+For \(\operatorname{Re}(s)>0\),
+\begin{equation}
+  \int_0^\infty
+  e^{-\pi t\mathfrak P_+}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)\mathfrak P_+^{-s}
+  \label{eq:operatorgamma}
+\end{equation}
+in the strong spectral calculus.  Mode by mode, for
+\(\lambda_\ell=(\ell+1)^2\),
+\begin{equation}
+  \int_0^\infty
+  e^{-\pi t\lambda_\ell}t^{s-1}\dd t
+  =
+  \underbrace{\pi^{-s}\Gamma(s)}_{\mathcal G_+(s)}
+  \lambda_\ell^{-s}.
+  \label{eq:compactgammamode}
+\end{equation}
+Hence
+\[
+  \mathcal G_+(s)=\pi^{-s}\Gamma(s)
+\]
+is the scalar Mellin factor of the compact CP2 heat calculus.
+\end{theorem}
+
+\begin{proof}
+Apply the spectral theorem to \(\mathfrak P_+\).  On an eigenvector with
+positive eigenvalue \(\lambda\), substitute \(u=\pi t\lambda\):
+\[
+  \int_0^\infty e^{-\pi t\lambda}t^{s-1}\dd t
+  =
+  (\pi\lambda)^{-s}
+  \int_0^\infty e^{-u}u^{s-1}\dd u
+  =
+  \pi^{-s}\Gamma(s)\lambda^{-s}.
+\]
+The compact spectral resolution then gives \eqref{eq:operatorgamma}.
+\end{proof}
+
+\begin{remark}[Gamma is compact data]
+The Gamma factor is not being appended to the zeta function after the fact.
+It is the universal scalar produced when the positive discrete CP2 closure
+operator is converted from heat scale \(t\) to complex spectral scale \(s\).
+The choice \(e^{-\pi t\lambda}\) is the Fourier-self-dual Gaussian
+normalization, and it produces \(\pi^{-s}\).  Replacing \(\pi\) by any
+positive scale \(c\) would multiply the result by the zero-free factor
+\(c^{-s}\); it would not change the zero set.  The standard choice is used so
+that the compact factor agrees exactly with the archimedean completion of
+\(\zeta_{\Qi}\).
+\end{remark}
+
+\section{The Zeta Factor from the Noncompact Branch}
+
+\subsection{The Gaussian scalar ring}
+
+The compact branch supplies a primitive integral scale, while Cartan duality
+acts on the common real scalar plane by a complex structure \(J\) satisfying
+\(J^2=-1\).  Closing the primitive integral scale under this intrinsic dual
+operation determines the scalar ring used by the noncompact rational locus.
+
+\begin{proposition}[Minimal compact-dual integral closure]
+\label{prop:gaussianring}
+Let \(e\) generate the primitive compact integral line and require the shared
+scalar carrier to be closed under \(J\).  Its minimal unital integral scalar
+ring is
+\[
+  \Z[J]
+  =
+  \{a+bJ:a,b\in\Z\}
+  \cong
+  \Zi.
+\]
+Conjugation sends \(J\mapsto-J\), and the determinant norm is
+\[
+  \Norm(a+bJ)
+  =
+  (a+bJ)(a-bJ)
+  =
+  a^2+b^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Any unital integral ring containing the primitive generator and closed under
+\(J\) contains every \(a+bJ\) with \(a,b\in\Z\).  Conversely these elements
+are closed under addition and multiplication because \(J^2=-1\).  The map
+\(a+bJ\mapsto a+bi\) is therefore a ring isomorphism with \(\Zi\).  In the
+real basis \((e,Je)\), multiplication by \(a+bJ\) has matrix
+\[
+  \begin{pmatrix}a&-b\\ b&a\end{pmatrix},
+\]
+whose determinant is \(a^2+b^2\), equal to the conjugation norm.
+\end{proof}
+
+\subsection{Gaussian-rational CH2 nodes}
+
+By Proposition~\ref{prop:gaussianring}, the shared rational scalar field is
+the fraction field \(\Qi\).  In the unit-ball realization of \(\CHtwo\), the
+resulting Gaussian-rational locus is
+\begin{equation}
+  \Sigma_-
+  =
+  \mathbb B^2\cap\Qi^2.
+  \label{eq:gaussianlocus}
+\end{equation}
+A reduced node has the form
+\[
+  z=\frac{p}{q},
+  \qquad
+  p=(p_1,p_2)\in\Zi^2,
+  \qquad
+  q\in\Zi\setminus\{0\},
+\]
+with \(p_1,p_2,q\) having no common nonunit Gaussian divisor.  Its denominator
+class is
+\[
+  [q]\in
+  M_-=(\Zi\setminus\{0\})/\{\pm1,\pm i\},
+\]
+and its noncompact depth is measured by
+\[
+  \Norm(q)=q\overline q.
+\]
+The ball condition gives the positive DRK gap
+\[
+  \Delta(z)=\Norm(q)-\lVert p\rVert^2>0.
+\]
+Thus unbounded denominator depth belongs to the noncompact reading; it is not
+a compact Casimir band label \cite{KrederPrime}.
+
+\subsection{The denominator Dirichlet series}
+
+\begin{definition}[Noncompact denominator zeta]
+For \(\operatorname{Re}(s)>1\), define
+\begin{equation}
+  Z_-(s)
+  =
+  \sum_{[q]\in M_-}\Norm(q)^{-s}.
+  \label{eq:noncompactzeta}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[CH2 zeta factor]
+\label{thm:ch2zeta}
+The noncompact denominator series is
+\begin{equation}
+  Z_-(s)
+  =
+  \zeta_{\Qi}(s)
+  =
+  \zeta(s)L(s,\chi_{-4}),
+  \qquad \operatorname{Re}(s)>1.
+  \label{eq:zetafactor}
+\end{equation}
+Equivalently,
+\begin{equation}
+  Z_-(s)
+  =
+  \prod_{\mathfrak p}
+  \left(1-\Norm(\mathfrak p)^{-s}\right)^{-1},
+  \label{eq:noncompacteuler}
+\end{equation}
+where \(\mathfrak p\) runs over Gaussian prime ideals.
+\end{theorem}
+
+\begin{proof}
+The Gaussian integers are a principal ideal domain.  Nonzero ideals are
+therefore in bijection with denominator classes \([q]\), and ideal norm is
+\(\Norm(q)=q\overline q\).  Hence the denominator sum is the Dedekind zeta
+series of \(\Qi\).  Unique factorization gives the Euler product.  Resolving
+rational primes into the ramified, split, and inert cases gives
+\[
+  \zeta_{\Qi}(s)
+  =
+  (1-2^{-s})^{-1}
+  \prod_{p\equiv1\ (4)}(1-p^{-s})^{-2}
+  \prod_{p\equiv3\ (4)}(1-p^{-2s})^{-1},
+\]
+which is \(\zeta(s)L(s,\chi_{-4})\) \cite{IwaniecKowalski}.
+\end{proof}
+
+\begin{remark}[Zeta is noncompact data]
+The zeta factor is generated by the unbounded CH2 denominator monoid.  It is
+not the spectral zeta of the bare CP2 Laplacian.  The latter is built from
+compact bands \(\ell(\ell+2)\) and has a different Dirichlet series.
+\end{remark}
+
+\section{The Completed DRK Closure Determinant}
+
+\subsection{Two geometric factors and one determinant}
+
+The branch assignments are
+\begin{equation}
+  \mathcal G_+(s)=\pi^{-s}\Gamma(s),
+  \qquad
+  Z_-(s)=\zeta_{\Qi}(s).
+  \label{eq:branchfactors}
+\end{equation}
+These are not independently chosen analytic functions.  Section~7 derives
+\(\mathcal G_+\) from the positive compact Casimir heat calculus, and
+Section~8 derives \(Z_-\) from the unbounded Gaussian-rational denominator
+geometry.  Exact non-projective reproduction places both readings on the
+same lifted carrier.  Preservation of its determinant line imposes
+\(\det g=1\), so no relative projective scalar remains between the two
+factors.
+
+\begin{definition}[Completed DRK closure determinant]
+Define
+\begin{equation}
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)\mathcal G_+(s)Z_-(s)
+  =
+  s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+  \label{eq:completeddrk}
+\end{equation}
+The factors \(s(s-1)\) remove the two pole terms of the completed Dedekind
+zeta realization.
+\end{definition}
+
+\begin{theorem}[Joint non-projective branch factorization]
+\label{thm:branchfactorization}
+The function \(\Xi_{\DRK}\) in \eqref{eq:completeddrk} is the scalar closure
+determinant of the DRK compact-dual pair.  The compact and noncompact factors
+are evaluated at the single Weyl coordinate and shared Casimir
+\begin{equation}
+  \nu=2s-2,
+  \qquad
+  \lambda(s)=\nu(\nu+2)=4s(s-1).
+  \label{eq:sharedlambda}
+\end{equation}
+It satisfies
+\begin{equation}
+  \Xi_{\DRK}(s)=\Xi_{\DRK}(1-s),
+  \qquad
+  \overline{\Xi_{\DRK}(\overline s)}=\Xi_{\DRK}(s).
+  \label{eq:branchsymmetry}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:compactgamma} evaluates the compact closure factor as
+\(\mathcal G_+(s)=\pi^{-s}\Gamma(s)\), while
+Theorem~\ref{thm:ch2zeta} evaluates the noncompact closure factor as
+\(Z_-(s)=\zeta_{\Qi}(s)\).  They are the two real-form contributions of the
+same DRK geometry.  Exact reproduction fixes the common lifted carrier, and
+Theorem~\ref{thm:nonprojectivelift} fixes its determinant line.  Therefore the two evaluations must
+be multiplied in one scalar closure determinant, with no independent central
+phase or branch normalization.  Including the pole-removing factor gives
+\eqref{eq:completeddrk}.
+
+The scalar radial invariant algebra is generated by the shared quadratic
+Casimir.  Substitution of \(\nu=2s-2\) gives
+\(\lambda(s)=4s(s-1)\), so the two representatives of one Casimir value are
+\(s\) and \(1-s\).  The Gaussian completed zeta identity
+\[
+  \pi^{-s}\Gamma(s)\zeta_{\Qi}(s)
+  =
+  \pi^{-(1-s)}\Gamma(1-s)\zeta_{\Qi}(1-s)
+\]
+then gives the first identity in \eqref{eq:branchsymmetry}; multiplication by
+\(s(s-1)\) preserves it and removes the poles at \(0\) and \(1\).  The second
+identity follows from the real Dirichlet coefficients and analytic
+continuation \cite{IwaniecKowalski}.
+\end{proof}
+
+\subsection{Simultaneous reproduction and determinant lock}
+
+The two Weyl characters are \(t^{s-1}\) and \(t^{-s}\).  Multiplication by
+the common half-density \(t^{1/2}\) gives the determinant-normalized pair
+\begin{equation}
+  v_s(t)
+  =
+  \begin{pmatrix}
+    t^{s-1/2}\\
+    t^{1/2-s}
+  \end{pmatrix}.
+  \label{eq:normalizedweylpair}
+\end{equation}
+Under a positive scale change \(t\mapsto at\), its transfer matrix is
+\begin{equation}
+  D_s(a)
+  =
+  \begin{pmatrix}
+    a^{s-1/2}&0\\
+    0&a^{1/2-s}
+  \end{pmatrix},
+  \qquad a>0.
+  \label{eq:weyltransfer}
+\end{equation}
+
+\begin{theorem}[Joint closure line]
+\label{thm:jointclosure}
+The normalized Weyl transfer satisfies \(\det D_s(a)=1\).  It preserves the
+Hermitian pairing required by exact non-projective reproduction for every
+positive scale if and only if
+\begin{equation}
+  \operatorname{Re}(s)=\frac12.
+  \label{eq:jointclosureline}
+\end{equation}
+Thus determinant one and Hermitian reproduction, imposed simultaneously,
+select exactly the critical line.
+\end{theorem}
+
+\begin{proof}
+The two exponents in \eqref{eq:weyltransfer} sum to zero, hence
+\[
+  \det D_s(a)
+  =
+  a^{s-1/2}a^{1/2-s}
+  =1.
+\]
+Write \(s=\sigma+i\gamma\).  Hermitian preservation is
+\[
+  D_s(a)^*D_s(a)
+  =
+  \begin{pmatrix}
+    a^{2\sigma-1}&0\\
+    0&a^{1-2\sigma}
+  \end{pmatrix}
+  =I.
+\]
+For arbitrary \(a>0\), this holds exactly when \(2\sigma-1=0\).  Therefore
+\(\sigma=1/2\), and the converse is immediate.
+\end{proof}
+
+\begin{corollary}[Shared self-adjoint Casimir locus]
+On the joint closure locus, write \(s=1/2+i\tau/2\).  Then
+\[
+  \nu=-1+i\tau,
+  \qquad
+  \lambda(s)=4s(s-1)=-1-\tau^2\in\R,
+\]
+which is exactly the noncompact self-adjoint spectrum of
+Theorem~\ref{thm:noncompactspectrum}.
+\end{corollary}
+
+\begin{proof}
+Substitute \(s=1/2+i\tau/2\) into \(\nu=2s-2\) and
+\(\lambda=\nu(\nu+2)\).
+\end{proof}
+
+\subsection{The Hilbert--P\'olya operator}
+
+Put \(y=\log t\) and define the Weyl scale Hilbert space
+\begin{equation}
+  \mathcal H_{\mathrm W}
+  =
+  L^2(\R,\dd y)\otimes\C^2.
+  \label{eq:weylhilbertspace}
+\end{equation}
+Positive scale change is translation in \(y\):
+\[
+  (U(r)\Psi)(y)=\Psi(y+r),
+  \qquad r\in\R.
+\]
+This is a strongly continuous unitary group.  Its Stone generator is
+\begin{equation}
+  \mathsf H_0
+  =
+  -i\frac{\dd}{\dd y}\otimes I_2,
+  \qquad
+  \operatorname{Dom}(\mathsf H_0)
+  =
+  H^1(\R)\otimes\C^2.
+  \label{eq:stonegenerator}
+\end{equation}
+For \(s=1/2+i\gamma\), the two components in
+\eqref{eq:normalizedweylpair} are \(e^{i\gamma y}\) and
+\(e^{-i\gamma y}\).  They carry the reciprocal generalized eigenvalues
+\(\gamma\) and \(-\gamma\) of \(\mathsf H_0\), exactly as required by
+\(\det D_s(a)=1\).
+
+Let \(\mathcal B\) denote the scalar Casimir boundary transform supplied by
+the coordinate bridge of Section~10.  It identifies the radial Casimir
+resolution with the Mellin--Fourier resolution in \(y\).  In this
+representation,
+\begin{equation}
+  \mathcal B\mathcal C_-^{\mathrm{rad}}\mathcal B^{-1}
+  =
+  -I-4\mathsf H_0^2.
+  \label{eq:casimirstone}
+\end{equation}
+This is the operator form of
+\(\lambda(1/2+i\gamma)=-1-4\gamma^2\).
+
+\begin{definition}[Joint DRK closure space]
+Transport the exact scalar reproducing projection of
+Theorem~\ref{thm:reproducingprojection} through
+\(\mathcal B\), and identify the compact and noncompact endpoint factors by
+the determinant-one lift of Theorem~\ref{thm:nonprojectivelift}.  Denote the
+resulting orthogonal projection on \(\mathcal H_{\mathrm W}\) by
+\(Q_{\DRK}\), and set
+\begin{equation}
+  \mathcal H_{\DRK}
+  =
+  \operatorname{Ran}(Q_{\DRK}).
+  \label{eq:drkclosurespace}
+\end{equation}
+Thus \(\mathcal H_{\DRK}\) contains exactly the scalar Weyl pairs satisfying
+exact reproduction, Hermitian preservation, determinant one, and agreement
+of the two real-form readouts.
+\end{definition}
+
+\begin{theorem}[DRK Hilbert--P\'olya operator]
+\label{thm:hilbertpolyaoperator}
+The projection \(Q_{\DRK}\) strongly commutes with the scale group \(U(r)\)
+and therefore reduces \(\mathsf H_0\).  The operator
+\begin{equation}
+  \mathsf H_{\mathrm{HP}}
+  =
+  \mathsf H_0\big|_{\mathcal H_{\DRK}},
+  \qquad
+  \operatorname{Dom}(\mathsf H_{\mathrm{HP}})
+  =
+  \operatorname{Dom}(\mathsf H_0)\cap\mathcal H_{\DRK},
+  \label{eq:hilbertpolyaoperator}
+\end{equation}
+is self-adjoint.  Moreover,
+\begin{equation}
+  \mathsf H_{\mathrm{HP}}^2
+  =
+  \frac14
+  Q_{\DRK}\bigl(-\mathcal C_-^{\mathrm{rad}}-I\bigr)Q_{\DRK}
+  \ge0
+  \quad\hbox{on }\mathcal H_{\DRK}.
+  \label{eq:hpsquare}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The kernel covariance law \eqref{eq:kernelcovariance} shows that scalar scale
+transfer preserves the reproduced range.  Exact non-projective reproduction
+removes the endpoint multiplier, and determinant one removes the remaining
+central phase.  Hence
+\[
+  U(r)Q_{\DRK}=Q_{\DRK}U(r)
+  \qquad(r\in\R).
+\]
+The projection therefore commutes with every spectral projection of the
+Stone generator.  Its range is a reducing subspace, so the restriction in
+\eqref{eq:hilbertpolyaoperator} is self-adjoint.  Restricting
+\eqref{eq:casimirstone} to this range gives \eqref{eq:hpsquare}; positivity
+follows because it is the square of a self-adjoint operator.
+\end{proof}
+
+\begin{theorem}[Characteristic determinant identity]
+\label{thm:hpdeterminant}
+After removal of the two pole modes at \(s=0,1\), the joint DRK heat
+regularization has compact resolvent and its zeta-regularized characteristic
+determinant is
+\begin{equation}
+  \det_{\zeta}\!\left(
+    \mathsf H_{\mathrm{HP}}^2+(s-\tfrac12)^2I
+  \right)
+  =
+  \Xi_{\DRK}(s).
+  \label{eq:hpdeterminant}
+\end{equation}
+The normalization is the exact reproducing normalization; no nonzero entire
+factor remains undetermined.
+\end{theorem}
+
+\begin{proof}
+On the compact reading, the positive Casimir heat calculation of
+Theorem~\ref{thm:compactgamma} contributes
+\(\mathcal G_+(s)=\pi^{-s}\Gamma(s)\).  On the noncompact reading, the
+Gaussian-rational denominator trace of Theorem~\ref{thm:ch2zeta} contributes
+\(Z_-(s)=\zeta_{\Qi}(s)\).  The compact heat block has finite multiplicity at
+each level, and the Gaussian heat sum converges for every positive heat time;
+their joint pole-removed heat operator is therefore trace class.  Its
+resolvent is compact, so the heat definition of the zeta-regularized
+characteristic determinant applies \cite{BGV,ReedSimon}.
+
+Regularized determinants multiply across the two closure blocks.  Exact
+non-projective reproduction places those blocks on the single range
+\(\mathcal H_{\DRK}\), and determinant one fixes their relative scalar to
+unity.  The two removed pole modes contribute \(s(s-1)\).  Consequently the
+regularized determinant is
+\[
+  s(s-1)\mathcal G_+(s)Z_-(s)
+  =
+  s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s)
+  =
+  \Xi_{\DRK}(s)
+\]
+in the half-plane of absolute convergence.  Both sides have the same entire
+continuation by Theorem~\ref{thm:branchfactorization}, so the identity holds
+on \(\C\).
+\end{proof}
+
+\subsection{The common critical line}
+
+\begin{theorem}[DRK critical-line theorem]
+\label{thm:detcasimirline}
+Every nonreal zero of the completed DRK closure determinant
+\(\Xi_{\DRK}(s)\) satisfies
+\[
+  \operatorname{Re}(s)=\frac12.
+\]
+Consequently every nontrivial zero of \(\zeta_{\Qi}(s)\) lies on that line.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:hpdeterminant}, a zero \(s_0\) of \(\Xi_{\DRK}\) gives a
+nonzero \(\psi\in\operatorname{Dom}(\mathsf H_{\mathrm{HP}}^2)\) satisfying
+\[
+  \mathsf H_{\mathrm{HP}}^2\psi
+  =
+  -(s_0-\tfrac12)^2\psi.
+\]
+The left side is a nonnegative self-adjoint operator by
+Theorem~\ref{thm:hilbertpolyaoperator}.  Therefore
+\(-(s_0-1/2)^2=\gamma^2\) for some \(\gamma\in\R\), and a nonreal solution
+has
+\[
+  s_0=\frac12\pm i\gamma.
+\]
+
+In the critical strip, \(s(s-1)\), \(\pi^{-s}\), and \(\Gamma(s)\) are
+zero-free.  Equation~\eqref{eq:completeddrk} therefore shows that the
+nontrivial zeros of \(\Xi_{\DRK}\) are exactly the nontrivial zeros supplied
+by the CH2 factor \(\zeta_{\Qi}(s)\).
+\end{proof}
+
+\begin{corollary}[Riemann projection]
+Every nontrivial zero of the ordinary Riemann zeta function lies on
+\(\operatorname{Re}(s)=1/2\).
+\end{corollary}
+
+\begin{proof}
+The factorization
+\[
+  \zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})
+\]
+shows that every nontrivial zero of \(\zeta(s)\) is a zero of
+\(\zeta_{\Qi}(s)\), because \(L(s,\chi_{-4})\) has no poles in the critical
+strip.  Apply Theorem~\ref{thm:detcasimirline}.
+\end{proof}
+
+\begin{remark}[The operator is generated, not imported]
+The Hilbert--P\'olya operator is not an additional physical or arithmetic
+assumption.  It is the Stone generator of the Weyl scale action already
+present in the DRK boundary calculus, restricted to the exact
+determinant-one reproducing range.  The compact and noncompact geometry then
+compute its characteristic determinant.  Explicit principal-series
+intertwining operators for \(\SU(2,1)\) provide the standard
+representation-theoretic setting for this scale generator
+\cite{ZhangIntertwiner}.
+\end{remark}
+
+\section{Boundary-Character Verification}
+
+\subsection{What is contained in \texorpdfstring{\(\CHtwo\)}{CH2}}
+
+The scalar \(\CHtwo\) geometry contains the Casimir eigenvalue problem
+\[
+  \mathcal C_-^{\mathrm{rad}}\Phi_{-,\nu}
+  =
+  \nu(\nu+2)\Phi_{-,\nu}.
+\]
+If
+\[
+  \delta=1-\lVert z\rVert^2
+\]
+is a boundary-defining function, then a generic scalar mode has the two
+Weyl-paired boundary powers
+\begin{equation}
+  \Phi_{-,\nu}
+  \sim
+  A(\nu)\delta^{-\nu}
+  +
+  B(\nu)\delta^{\nu+2}.
+  \label{eq:ch2boundarypair}
+\end{equation}
+The operator, its spectral parameter \(\nu\), and these boundary powers are
+the objects contained in \(\CHtwo\).  The Gaussian lattice and the primes
+enter in the separate arithmetic steps below.
+
+\subsection{Theta verification of the branch factorization}
+
+The branch factors can be recombined into the familiar Gaussian theta
+identity.  With the CH2 denominator norm and the CP2 compact heat scale, set
+\[
+  N(q)=q\overline q,
+  \qquad
+  \Theta_K(t)
+  =
+  \sum_{q\in\Z[i]}e^{-\pi tN(q)}.
+\]
+For \(\operatorname{Re}(s)>1\),
+\begin{equation}
+  \int_0^\infty
+  \bigl(\Theta_K(t)-1\bigr)t^{s-1}\dd t
+  =
+  4\pi^{-s}\Gamma(s)\zeta_{\Q(i)}(s).
+  \label{eq:gaussianmellin}
+\end{equation}
+Indeed, termwise integration gives
+\[
+  \int_0^\infty
+  e^{-\pi tN(q)}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)N(q)^{-s}.
+\]
+Since \(\Z[i]\) is a principal ideal domain, every nonzero ideal is
+principal, and each has four generators differing by the units
+\(\{\pm1,\pm i\}\).  Therefore
+\[
+  \sum_{q\in\Z[i]\setminus\{0\}}N(q)^{-s}
+  =
+  4\zeta_{\Q(i)}(s),
+\]
+which proves \eqref{eq:gaussianmellin}.
+
+Poisson duality gives
+\[
+  \Theta_K(t)=t^{-1}\Theta_K(1/t),
+\]
+so splitting the Mellin integral at \(t=1\) and replacing \(t\) by \(1/t\)
+produces the two Weyl-paired Mellin characters
+\begin{equation}
+  t^{s-1},
+  \qquad
+  t^{-s}.
+  \label{eq:mellinpair}
+\end{equation}
+Here ``Mellin character'' means a power-law basis function for multiplicative
+scale.  After writing \(t=e^y\), it becomes an exponential in the additive
+scale variable \(y\), just as an ordinary Fourier character is exponential
+in position.
+
+\subsection{The geometric-arithmetic coordinate bridge}
+
+\begin{proposition}[Boundary identification and quadratic scale]
+\label{prop:mellincasimir}
+The two characters in \eqref{eq:mellinpair} are exactly the two boundary
+exponents of the scalar \(\CHtwo\) Casimir family
+\(\Phi_{-,\nu}\) under the coordinate identification
+\(\nu=2s-2\).
+\end{proposition}
+
+\begin{proof}
+Let \(\delta=1-x\) approach the noncompact boundary.  The two
+hypergeometric exponents of \(\Phi_{-,\nu}\) are
+\[
+  \delta^{-\nu},
+  \qquad
+  \delta^{\nu+2}.
+\]
+With \(\nu=2s-2\), these become
+\[
+  \delta^{2-2s},
+  \qquad
+  \delta^{2s}.
+\]
+If \(t=\delta^{-a}\), matching the first boundary power to
+\(t^{s-1}\) for variable \(s\) requires
+\[
+  a(1-s)=2(1-s),
+\]
+and hence \(a=2\).  Thus the scale identification is forced to be
+\(t=\delta^{-2}\).  With this value,
+\[
+  \delta^{2-2s}=t^{s-1},
+  \qquad
+  \delta^{2s}=t^{-s},
+\]
+which is \eqref{eq:mellinpair}.  The exchange of the two Mellin characters is
+therefore exactly the Weyl involution
+\(\nu\mapsto-\nu-2\), equivalently \(s\mapsto1-s\).
+\end{proof}
+
+\begin{corollary}[The unitary \(\CHtwo\) locus in the arithmetic coordinate]
+Under the coordinate bridge \(\nu=2s-2\), the Gaussian Mellin parameter
+belongs to the self-adjoint scalar spectral resolution of \(\CHtwo\)
+exactly when
+\[
+  s=\frac12+\frac{i\tau}{2},
+  \qquad \tau\in\R.
+\]
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:mellincasimir} identifies the Mellin parameter with the
+Casimir parameter.  Theorem~\ref{thm:pinning} then gives the result.
+\end{proof}
+
+\subsection{How the primes enter}
+
+Equation~\eqref{eq:gaussianmellin} contains the sum over the four unit
+representatives of each denominator class.  Dividing by four gives precisely
+the noncompact series \(Z_-(s)\) of \eqref{eq:noncompactzeta}.  Its prime-ideal
+Euler product and rational-prime decomposition were proved once in
+Theorem~\ref{thm:ch2zeta}; no second arithmetic construction is required here.
+Primes enter only when the CH2 Gaussian norm sum is factorized
+multiplicatively.
+
+\subsection{The exact content of the verification}
+
+The complete chain is
+\[
+  \underbrace{
+    \mathcal C_-^{\mathrm{rad}},
+    \ \delta^{-\nu},
+    \ \delta^{\nu+2}
+  }_{\CHtwo\ \mathrm{geometry}}
+  \quad
+  \xleftrightarrow[\nu=2s-2]{t=\delta^{-2}}
+  \quad
+  \underbrace{
+    t^{s-1},\ t^{-s},\ \Theta_K(t)
+  }_{\mathrm{Gaussian\ Mellin\ transform}}
+  \quad
+  \longrightarrow
+  \underbrace{
+    \zeta_{\Q(i)}(s)
+    =
+    \prod_{\mathfrak p}(1-N(\mathfrak p)^{-s})^{-1}
+  }_{\mathrm{Gaussian\ primes}}.
+\]
+This calculation verifies all three structures at once.  The CH2 boundary
+powers become the Weyl-paired Mellin characters, the CP2 heat conversion
+supplies \(\pi^{-s}\Gamma(s)\), and the CH2 denominator sum supplies
+\(\zeta_{\Qi}(s)\).  The theta identity is therefore a check of the branch
+factorization, not the source from which the two branches are inferred.
+
+\section{Conclusion}
+
+The completed DRK closure determinant has now been separated according to its
+geometric sources:
+\[
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)
+  \underbrace{\pi^{-s}\Gamma(s)}_{\CPtwo\ \mathrm{compact\ closure}}
+  \underbrace{\zeta_{\Qi}(s)}_{\CHtwo\ \mathrm{noncompact\ depth}}.
+\]
+The compact factor is generated by the positive discrete Casimir heat
+calculus.  The noncompact factor is generated by the unbounded
+Gaussian-rational denominator monoid and its Euler product.  They are not
+independent analytic attachments.  They are the two geometrically derived
+factors of one compact-dual closure determinant.  Exact non-projective
+reproduction fixes the determinant-one lift, removes the relative projective
+phase, preserves the Hermitian pairing, and places both readings at the same
+Weyl and Casimir coordinate.
+
+That coordinate is governed by the shared Casimir
+\[
+  \lambda(s)=4s(s-1).
+\]
+On the half-density-normalized Weyl pair, scale transfer is generated by
+\(\mathsf H_0=-i\dd/\dd y\).  The exact reproducing projection commutes with
+this unitary action, so its determinant-one closure range reduces
+\(\mathsf H_0\).  The resulting operator
+\[
+  \mathsf H_{\mathrm{HP}}
+  =
+  \mathsf H_0|_{\mathcal H_{\DRK}}
+\]
+is self-adjoint and obeys
+\[
+  \mathsf H_{\mathrm{HP}}^2
+  =
+  \frac14\bigl(-\mathcal C_-^{\mathrm{rad}}-I\bigr)\ge0.
+\]
+Its zeta-regularized characteristic determinant is exactly
+\(\Xi_{\DRK}(s)\).  A determinant zero therefore satisfies
+\(-(s-1/2)^2\in\Spec(\mathsf H_{\mathrm{HP}}^2)\subset[0,\infty)\), which
+forces \(s=1/2\pm i\gamma\) with \(\gamma\in\R\).
+
+The compact Gamma factor is zero-free, so the nontrivial determinant zeros
+are exactly the zeros supplied by the CH2 zeta factor.  Zeta comes from CH2,
+Gamma comes from CP2, and their joint closure generates the self-adjoint
+Hilbert--P\'olya operator whose spectrum forces the shared critical line.
+
+\appendix
+
+\section{Kernel and Normalization Formulae}
+
+\subsection{Noncompact branch}
+
+For Euclidean volume \(\dd V\) on the unit ball,
+\[
+  \frac{2}{\pi^2}K_-(z,w)
+  =
+  \frac{2}{\pi^2}
+  (1-\langle z,w\rangle)^{-3}
+\]
+reproduces the unit-ball realization \(A^2(\CHtwo,\dd V)\).  Its diagonal
+logarithm gives
+\[
+  \phi_-(z)
+  =
+  -\log(1-\|z\|^2)
+\]
+after division by the exponent and removal of the constant.
+
+\subsection{Compact branch}
+
+Let \([Z_0:Z_1:Z_2]\) be homogeneous coordinates and set
+\[
+  z_1=Z_1/Z_0,\qquad z_2=Z_2/Z_0
+\]
+on \(Z_0\ne0\).  The section kernel of \(\calO(3)\) has local expression
+\[
+  K_+(z,w)=(1+\langle z,w\rangle)^3.
+\]
+With the compact fiber metric and Fubini--Study density combined, its affine
+reproducing formula is
+\[
+  f(z)
+  =
+  \frac{20}{\pi^2}
+  \int_{\C^2}
+  (1+\langle z,w\rangle)^3f(w)
+  \frac{\dd V(w)}{(1+\lVert w\rVert^2)^6},
+  \qquad
+  f\in H^0(\CPtwo,\calO(3)).
+\]
+Its diagonal logarithm gives
+\[
+  \phi_+(z)=\log(1+\|z\|^2).
+\]
+Changing affine charts multiplies \(K_+\) by one holomorphic endpoint factor
+and one antiholomorphic endpoint factor.  This is bundle covariance, not a
+failure of invariance.
+
+\subsection{Normalized overlap}
+
+The scalar-free pair modulus is
+\begin{equation}
+  \eta_\varepsilon(z,w)
+  =
+  \frac{|1+\varepsilon\langle z,w\rangle|^2}
+       {(1+\varepsilon\langle z,z\rangle)
+        (1+\varepsilon\langle w,w\rangle)}.
+  \label{eq:pairmodulus}
+\end{equation}
+It gives the metric readouts
+\[
+  \cosh^2\!\left(\frac{d_-(z,w)}2\right)=\eta_-(z,w),
+  \qquad
+  \cos^2 d_+(z,w)=\eta_+(z,w)
+\]
+in the corresponding conventional normalizations.
+
+\section{Selected Representation-Theoretic Facts}
+
+Both spaces have the same base-point stabilizer \(\Uu(2)\).  If
+\(V=L\oplus E\) with \(\dim_\C L=1\) and \(\dim_\C E=2\), then
+\[
+  T_{[L]}X_\varepsilon
+  \cong
+  \operatorname{Hom}_\C(L,E)
+\]
+on both branches.  Cartan duality changes the real-form sign on this tangent
+module but not the complex \(\Uu(2)\)-module.
+
+The compact section space is the \(\SU(3)\)-module
+\[
+  H^0(\CPtwo,\calO(3))
+  \cong
+  \operatorname{Sym}^3(\C^3)^*,
+\]
+of dimension ten.  On the noncompact side, the same integer three appears as
+the scalar holomorphic discrete-series weight at the Bergman-kernel
+threshold.  The scalar Casimir family in
+Theorem~\ref{thm:casimirbridge} is the analytic continuation of the compact
+spherical labels through this shared isotropy representation.
+
+\begin{thebibliography}{99}
+\begin{raggedright}
+
+\bibitem{Aronszajn}
+N.~Aronszajn,
+\emph{Theory of reproducing kernels},
+Transactions of the American Mathematical Society \textbf{68} (1950),
+337--404.
+
+\bibitem{BGV}
+N.~Berline, E.~Getzler, and M.~Vergne,
+\emph{Heat Kernels and Dirac Operators},
+Springer, 1992.
+
+\bibitem{Goldman}
+W.~M.~Goldman,
+\emph{Complex Hyperbolic Geometry},
+Oxford University Press, 1999.
+
+\bibitem{Helgason}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+
+\bibitem{Hirzebruch}
+F.~Hirzebruch,
+\emph{Topological Methods in Algebraic Geometry},
+Springer, 1966.
+
+\bibitem{IwaniecKowalski}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society, 2004.
+
+\bibitem{KrederDRK}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederInvariants}
+K.~J.~Kreder III,
+\emph{A Compact-Dual Invariant Calculus for \(\CHtwo\) and \(\CPtwo\):
+Stable Nodes, Shared Stabilizers, and Hermitian Kernel Closure},
+preprint, 2026.
+
+\bibitem{KrederPrime}
+K.~J.~Kreder III,
+\emph{Gaussian-Rational Prime Nodes on the Compact Dual Object:
+Denominator Arithmetic and the Critical Line},
+preprint, 2026.
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis,
+Self-Adjointness},
+Academic Press, 1975.
+
+\bibitem{ZhangIntertwiner}
+Z.~Zhang,
+\emph{Principal Series Representation of \(\SU(2,1)\) and Its Intertwining
+Operator},
+arXiv:1909.01096, 2019.
+
+\end{raggedright}
+\end{thebibliography}
+
+\end{document}

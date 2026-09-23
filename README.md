@@ -1,5 +1,11 @@
 # Distinguished Reproducing Kernel
 
+Current manuscript copies were integrated on September 12, 2026. See the
+[updated manuscript index](docs/updated-manuscripts-2026-09-12.md) for the DRK
+foundation, extended FPL, preserved 14-page FPL and standalone Casimir paper.
+The overview below documents the earlier formalization program; current
+manuscript claims and scope are recorded in the linked revisions.
+
 Karl J. Kreder III, "No Free Parameters -- The Fixed Point Law: The
 Distinguished Reproducing Kernel and the Unique Selection of CH^2",
 May 2026.
@@ -68,9 +74,9 @@ This repository is the active DRK/FPL formalization workspace.  It collects the
 paper sources, generated PDFs, claim tables, Lean maps, upstream-candidate
 geometry primitives, and Lean files for the proof ladder.
 
-- `papers/no-free-parameters/tex/no-free-parameters.tex` - source for the
+- `papers/no-free-parameters/tex/no-free-parameters-hybrid.tex` - source for the
   standalone FPL manuscript.
-- `papers/no-free-parameters/pdf/no-free-parameters-unified.pdf` - generated
+- `papers/no-free-parameters/pdf/no-free-parameters-hybrid.pdf` - generated
   manuscript PDF.
 - `papers/` - paper-first workspaces.  Each active paper has `pdf/`, `tex/`,
   `claims.md`, and `lean.md` where applicable.
@@ -121,7 +127,8 @@ geometry primitives, and Lean files for the proof ladder.
 Drk.NoFreeParameters
 ```
 
-The FPL claim table is tracked in `papers/no-free-parameters/claims.md`.
+The current FPL revision and verification notes are tracked in
+`papers/no-free-parameters/REVISION_NOTES.md` and `VERIFICATION.md`.
 Thermodynamic downstream primitives are currently exposed through
 `Drk.Papers.Thermodynamics`.
 

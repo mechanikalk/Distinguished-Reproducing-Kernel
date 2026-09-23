@@ -13,7 +13,7 @@ Inventory command:
 rg --files papers -g '*.pdf'
 ```
 
-Current count: 54 PDFs.
+Current inventory: 199 PDFs, including 31 in archive folders. This command counts all paper PDFs, not just the active reference rows below.
 
 ## Formalization Queue
 
@@ -34,9 +34,9 @@ pass finds a specific formal claim.
 
 | ID | Source | Pages | Role | First Lean target |
 | --- | --- | ---: | --- | --- |
-| `fpl-unified` | [`../papers/no-free-parameters/pdf/no-free-parameters-unified.pdf`](../papers/no-free-parameters/pdf/no-free-parameters-unified.pdf) | 20 | Current unified FPL manuscript and canonical statement spine. | `Drk.Papers.NoFreeParameters` |
-| `distinguished-reproducing-kernel` | [`../papers/distinguished-reproducing-kernel/pdf/distinguished_reproducing_kernel.pdf`](../papers/distinguished-reproducing-kernel/pdf/distinguished_reproducing_kernel.pdf) | 12 | Standalone DRK exact-closure manuscript: reproductive co-determination, pair-valued closure datum, admissibility/reproduction over `K`, realized integral admissibility, normalized overlap geometry, local potentials, and metric identity. | `Drk.Papers.DistinguishedReproducingKernel` |
-| `fpl-legacy` | [`../papers/no-free-parameters/pdf/No_Free_Parameters-19.pdf`](../papers/no-free-parameters/pdf/No_Free_Parameters-19.pdf) | 17 | Earlier fixed-point-law manuscript, retained as a claim-label and regression cross-check. | `Drk.Papers.NoFreeParameters` |
+| `fpl-extended` | [Current FPL](../papers/no-free-parameters/pdf/no-free-parameters-hybrid.pdf) | 45 | Joint closure restrictions, compact-dual kernels, complete pair response, anchor transport, dual-composite relative return and restricted domains preserving geometry; extended working manuscript. | `Drk.Papers.NoFreeParameters` (existing mapping; revision not newly formalized) |
+| `distinguished-reproducing-kernel` | [Current DRK](../papers/distinguished-reproducing-kernel/pdf/distinguished_reproducing_kernel.pdf) | 9 | General closure datum, prior-history admission, necessary restrictions and conditional local kernel geometry. | `Drk.Papers.DistinguishedReproducingKernel` (existing mapping; revision not newly formalized) |
+| `fpl-geometry-kernel-preserved` | [Preserved FPL](../papers/no-free-parameters/pdf/No_Free_Parameters_Fixed_Point_Law_Proposed_Revision.pdf) | 14 | September 11 geometry-and-kernel version, preserved separately before operator extension. | Reference version |
 
 ## Expository Reference Notes
 

@@ -3,7 +3,9 @@
 The joint kernel/response recursion is in
 [RootScalarClosure.lean](RootScalarClosure.lean). It uses the fixed signed
 kernel and the evaluated angular/radial moments, with no independently
-supplied response coefficients, closure certificate, or `hreturn`.
+supplied response coefficients, closure certificate, or `hreturn`. This reduced
+recursion does not test compact-dual geometric admissibility. Its successful
+reproduction is not a proof that an arithmetic action is an isometry.
 
 ## One Joint Recursion
 
@@ -66,7 +68,140 @@ moment multiplier is not a reconstruction of the kernel from that response.
 This locates the limitation of the implemented step rather than adding an
 axiom identifying the two calculated readouts.
 
+`reciprocalRootResponse_return_iff_joint_pairing` connects the existing
+reciprocal-return condition to the scaled and unscaled outputs of that same
+recursion. It proves both directions: reciprocal return is equivalent to
+equality of the outputs' squared constant coefficients. No pairing-preservation
+premise is supplied to prove this equivalence. Applying either direction still
+requires establishing its premise; canonical reproduction of each input alone
+does not establish equality of the two pairings.
+
+`compactClosure_nonprojective` derives the original `NonProjectiveExact`
+property from the existing `ExactClosedState` for the compact kernel. Exact
+kernel return and the calculated value `K(0,0) = 1` exclude every scalar return
+with scalar different from one. This requires no separate non-projectivity
+input. It does not identify the arithmetic packet factor as a scalar on the
+maintained kernel.
+
+The actual integral evaluation is now explicit in `KernelGeneratedAction.lean`:
+`kernelSectionAction_diagonal_evaluation` proves that applying the section
+operator to `K(.,z)` and evaluating
+at `z` is exactly the integral of `|K(z,w)|^2`. The scaled version calculates
+the factor `|d|^2` on this same integral. Neither identity uses a separately
+supplied pairing-preservation premise. This integrated kernel-section quantity
+is not the squared constant coefficient of an arbitrary formal root response.
+Identifying this integral with `K(z,z)`, and relating the arithmetic response
+to this kernel-section calculation, are separate obligations not supplied by
+these algebraic integral identities.
+
+### Direct Paired Composition
+
+`kernelSectionStateCandidate` now formalizes the explicit pair-valued candidate
+in `no-free-parameters/tex/section-state-candidate.tex`, equation `eq:sec-candidate`:
+its first component is the integral composition of K with itself, and its second
+is the section projection of the input. Neither component is assigned its
+expected return. This candidate has not been established as the full DRK action.
+
+The paired integral is calculated in `kernelSectionAction_paired_composition`:
+with `C_K(z,w) = integral K(z,u) K(u,w) dmu(u)`,
+
+\[
+\int (cK(z,u))\overline{dK(w,u)}\,d\mu(u)
+  =c\overline d\,C_K(z,w).
+\]
+
+For the existing arithmetic packet, both scalars come from the same returned
+character: `c = exp((rho-1/2)*t)` and `d = 1/conj(c)`. The new arithmetic
+composition theorems prove `c*conj(d) = 1` and identify this reciprocal integral
+with the candidate's maintained return. Using `d` at both endpoints instead
+gives `denominatorResidual(b,rho) * C_K`, where `t = log(b)` and `b > 0`.
+The difference from the candidate's maintained return is calculated as
+`(1 - denominatorResidual(b,rho)) * C_K`, not assumed to vanish.
+
+This calculates the squared-multiplier reconstruction but does not identify it
+with the candidate's maintained return. The new results establish exact
+evaluated identities on both signed branches, without another closure premise,
+but do not prove arithmetic confinement. The full C2 integral reproduction
+remains subject to the formalization limitation stated above.
+
+`arithmeticKernel_joint_closure_iff` now states the joint requirement directly:
+at one nonzero diagonal composition and a positive scale `b != 1`, equality of
+the reciprocal and self-pairing integrals is equivalent to `Re(rho) = 1/2`.
+The forward proof cancels that same evaluated composition; the reverse proof
+substitutes the calculated unit multiplier. No full pairing or transport
+condition is used. `riemannHypothesis_of_joint_kernel_closure` connects this
+equality to the existing RH endpoint. Its rootwise equality hypothesis `hjoint`
+and nonzero-evaluation hypothesis `hK` remain explicit. It does not prove that
+every arithmetic root satisfies joint closure or change `ArithmeticRoot`.
+
+### Shared Geometric Restriction
+
+The geometry is not two independently chosen kernels or actions: `signedKernel`
+has one overlap formula, and `arithmeticChartAction` is the affine action of the
+same `arithmeticPacketFrame` whose entries come from the response recursion.
+`arithmeticChartAction_overlap_preserved_iff` explicitly checks preservation of
+that shared Hermitian overlap by this origin-fixing action.
+
+`arithmeticCoordinatePullback_dual_preservation_iff` proves that this restriction
+is equivalent to simultaneous preservation of the minus and plus readings.
+`arithmeticKernel_joint_closure_iff_dual_preservation` connects it directly to
+`C_reciprocal = C_self` at the existing nonzero diagonal composition and scale.
+Thus the geometric and integral tests are related by proved equivalences, not
+separately supplied packet variables. The off-line regression
+`arithmeticPacket_det_one_not_dual_preserving` passes determinant one but fails
+this joint test, demonstrating the restriction's selective role.
+
+These are calculations for the shared origin-fixing chart action. They do not
+formalize the full curved manifolds, their metric tensors, or their measure
+transport. In particular, the reduced moment recursion does not yet construct
+an arithmetic action satisfying this restriction at every root. The new bridge
+does not discharge `hjoint` by treating that geometric admission as automatic.
+
 ## Current Scope
+
+### Calculated Dual Adjoint
+
+[KernelDualAdjoint.lean](KernelDualAdjoint.lean) uses the existing signed-kernel
+moments to calculate the positive dual map and its adjoint on the common
+section channels. Its conversion factors have squares `1, 1, 1/2, 1/10`.
+The unscaled adjoint is the inverse on that range. For the existing packet
+character `c`, the forward action `c Pi` has adjoint `conj(c) Pi^dagger` and
+adjoint return `normSq(c) I`. The module also calculates the same return in
+one coupled graph projection, with cross blocks and both readouts present.
+
+[The adjoint derivation](kernel-dual-adjoint.md) includes the cross-kernel
+integrals and states the domains explicitly. No admission of the whole
+arithmetic radial germ to the section carrier follows just from this mode
+calculation. The pure dual map's closure is proved internally; closure of
+its root-scaled adjoint return is calculated to be the critical-line condition.
+
+`arithmeticRoot_jointSection_forward` identifies the constant-section
+readout of the existing arithmetic-root recursion with that joint action
+at every iteration. `arithmeticRoot_jointSection_adjoint_return` then
+evaluates the positive adjoint on the actual returned readout. There is
+no independent response coefficient or covariance input in these proofs.
+`arithmeticRoot_jointSection_return_identification_iff` compares this with
+the maintained kernel coefficient from the same state. Equality is
+equivalent to the critical-line condition, not yet proved for every root.
+This is a scalar observable calculation, not a whole-germ section embedding.
+
+### Characteristic Calculation
+
+[JointKernelCharacteristic.lean](JointKernelCharacteristic.lean) restricts the
+existing response generator to a Casimir mode and calculates its two-dimensional
+characteristic determinant as `(casimir(s) - lambda)/4`. On the real Casimir axis
+this is `(s - 1/2)^2 + tau^2`. Its roots pass the same signed-kernel preservation
+test; every real `tau` remains possible at this local level. The file does not
+define the frequencies from arithmetic roots or claim a global determinant.
+
+[The derivation](joint-kernel-characteristic.md) also recovers the completed
+arithmetic scalar from one Gaussian-lattice heat integral, retaining the earlier
+manuscript's lattice realization. It distinguishes this inverse-determinant
+readout from a spectral characteristic determinant and states the exact
+resolvent-trace identity needed to identify them. The infinite heat integral and
+that global operator identity are not formalized by the finite Lean results.
+Run `python3 papers/riemann-hypothesis/spectral-compatibility-proof/check_joint_characteristic.py`
+with `mpmath==1.3.0` for independent numerical checks of the heat formula.
 
 [ExactKernelReproduction.lean](ExactKernelReproduction.lean) now distinguishes
 two computations:

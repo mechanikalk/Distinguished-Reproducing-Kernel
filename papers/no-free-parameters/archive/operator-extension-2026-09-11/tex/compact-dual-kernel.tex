@@ -1,0 +1,382 @@
+\section{The compact dual and the determinant kernel}
+\label{sec:dual-kernel}
+
+The geometric result has an associated compact dual. We write
+$X_-=\CH^2$ and $X_+=\CP^2$, using $\varepsilon=-1$ for the
+noncompact branch and $\varepsilon=+1$ for the compact branch throughout.
+
+\begin{proposition}[The compact-dual pair]
+\label{prop:cartan-dual}
+The simply connected compact dual of $\CH^2$ is $\CP^2$. Their symmetric
+space descriptions are
+\[
+ X_-=\mathrm{SU}(2,1)/S(\mathrm U(2)\times\mathrm U(1)),\qquad
+ X_+=\mathrm{SU}(3)/S(\mathrm U(2)\times\mathrm U(1)).
+\]
+\end{proposition}
+\begin{proof}
+The Cartan decomposition is
+$\mathfrak{su}(2,1)=\mathfrak k\oplus\mathfrak p$, with
+$\mathfrak k\simeq\mathfrak u(2)$. Within the common complexification,
+replacing $\mathfrak p$ by $i\mathfrak p$ gives the compact real form
+$\mathfrak{su}(3)$. The stabilizer is unchanged. The compact quotient is
+the space of complex lines in $\C^3$, namely $\CP^2$
+\cite{Helgason,Goldman}.
+\end{proof}
+
+The two spaces have different global topology and curvature signs. The
+compact dual is the associated compact symmetric space, not an additional
+candidate for the noncompact response geometry of
+Theorem~\ref{thm:recognition}.
+
+\subsection{One signed metric determinant}
+
+In the unit-ball model $\mathbb B^2\subset\C^2$ of $X_-$ and an affine
+chart $\C^2\subset X_+$, set
+\begin{equation}
+ B_\varepsilon(z,w)=1+\varepsilon\langle z,w\rangle,\qquad
+ D_\varepsilon(z)=B_\varepsilon(z,z),\qquad
+ \langle z,w\rangle=z_1\overline w_1+z_2\overline w_2.
+ \label{eq:signed-pair}
+\end{equation}
+The standard signed potentials and their Hermitian Hessians are
+\begin{align}
+ \phi_\varepsilon(z)&=\varepsilon\log D_\varepsilon(z),\nonumber\\
+ (h_\varepsilon)_{i\bar j}
+ &=\partial_i\partial_{\bar j}\phi_\varepsilon
+ =\frac{\delta_{ij}}{D_\varepsilon}
+  -\frac{\varepsilon\overline z_i z_j}{D_\varepsilon^2}.
+ \label{eq:signed-hessian}
+\end{align}
+With the real metric convention
+$g_\varepsilon=4\operatorname{Re}\sum h_{i\bar j}\dd z_i\otimes
+\dd\overline z_j$, the holomorphic sectional curvature is
+$\varepsilon$. This agrees with the normalization of
+Theorem~\ref{thm:recognition} on $X_-$. The Hermitian matrix $h$ is
+kept separate from the real metric convention in determinant formulas.
+
+\begin{proposition}[Determinant of the full complex metric]
+\label{prop:metric-det}
+On both branches,
+\begin{equation}
+ \det h_\varepsilon(z)=D_\varepsilon(z)^{-3}.
+ \label{eq:metric-det}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $s=|z|^2$ and $D=1+\varepsilon s$. The rank-one determinant identity
+applied to \eqref{eq:signed-hessian} gives
+\[
+ \det h=D^{-2}\left(1-\frac{\varepsilon s}{D}\right)=D^{-3}.
+\]
+Thus the exponent is fixed by the determinant of the two-dimensional
+complex metric. The same identity is part of the invariant calculus
+\cite{CompactInvariants}.
+\end{proof}
+
+\subsection{The determinant line and weight three}
+
+Write $\mathscr K_X=\det(T^{1,0}X)^*$ for the canonical bundle, reserving
+$K$ for the maintained kernel. The positive determinant line in this
+signed pair is
+\begin{equation}
+ \mathcal L_\varepsilon
+   =\bigl(\det T^{1,0}X_\varepsilon\bigr)^\varepsilon
+   =\mathscr K_{X_\varepsilon}^{-\varepsilon}.
+ \label{eq:det-line}
+\end{equation}
+It is the canonical cotangent determinant on the noncompact branch and
+the anticanonical tangent determinant on the compact branch. In the
+coordinate determinant frame its induced squared fiber norm is
+\begin{equation}
+ H_\varepsilon(z)=\bigl(\det h_\varepsilon(z)\bigr)^\varepsilon
+                 =D_\varepsilon(z)^{-3\varepsilon}.
+ \label{eq:fiber-metric}
+\end{equation}
+Indeed, the tangent determinant frame has norm $\det h$, whereas the
+cotangent determinant frame has its reciprocal. The local potential
+$-\log H_\varepsilon=3\phi_\varepsilon$ shows that the line has positive
+curvature on both branches.
+
+\begin{proposition}[The compact determinant line]
+\label{prop:anticanonical}
+On $\CP^2$ one has $\mathcal L_+=\mathcal O(3)$.
+\end{proposition}
+\begin{proof}
+The Euler sequence on $\CP^2$ is
+\[
+ 0\longrightarrow\mathcal O\longrightarrow\mathcal O(1)^{\oplus3}
+  \longrightarrow T^{1,0}\CP^2\longrightarrow0.
+\]
+Taking determinants gives
+$\det T^{1,0}\CP^2\simeq\mathcal O(3)$
+\cite[Theorem~2.7, dual sequence]{VakilEuler}. This degree is a property
+of the full tangent determinant, not a choice of polynomial degree made
+after the kernel has been written down.
+\end{proof}
+
+To use this geometry for kernel identification, the kernel must carry the
+same determinant transformation law. This specifies a concrete candidate
+representation of the maintained kernel.
+
+\begin{definition}[Determinant compatibility]
+\label{def:det-compatible}
+A Hermitian kernel representative $K_\varepsilon(z,w)$ is determinant
+compatible when it is holomorphic in $z$, antiholomorphic in $w$, normalized
+by $K_\varepsilon(0,0)=1$, and satisfies
+\begin{equation}
+ K_\varepsilon(Fz,Fw)
+ =\bigl[j_F(z)\overline{j_F(w)}\bigr]^\varepsilon
+     K_\varepsilon(z,w),\qquad
+ j_F(z)=\det_{\C}DF(z),
+ \label{eq:det-covariance}
+\end{equation}
+for the transitive holomorphic isometry group of the same metric
+$h_\varepsilon$, wherever the affine expressions are defined. On the
+compact side the representatives are those of a section kernel on
+$\mathcal L_+$; changes of frame use its bundle transition law.
+\end{definition}
+
+This is the covariance of a kernel on the line
+\eqref{eq:det-line}. An invariant section inner product with its induced
+metric gives this law. It links the kernel to the determinant of the
+entire identified complex geometry; it is stronger than assigning a
+formal weight to a scalar expression.
+
+\begin{theorem}[Kernel identification by determinant compatibility]
+\label{thm:det-kernel}
+The unique determinant-compatible Hermitian holomorphic kernel
+representatives are
+\begin{equation}
+ \boxed{\quad K_\varepsilon(z,w)
+       =B_\varepsilon(z,w)^{3\varepsilon},\qquad
+       \varepsilon\in\{-1,+1\}.\quad}
+ \label{eq:identified-kernel}
+\end{equation}
+In particular,
+\[
+ K_-(z,w)=(1-\langle z,w\rangle)^{-3},\qquad
+ K_+(z,w)=(1+\langle z,w\rangle)^3.
+\]
+The negative branch is defined on $\CH^2$ in its ball model; the positive
+expression represents a kernel of $\mathcal O(3)$ sections on $\CP^2$.
+\end{theorem}
+\begin{proof}
+Isometry of $h_\varepsilon$ gives
+\[
+ \det h_\varepsilon(Fz)\,|j_F(z)|^2=\det h_\varepsilon(z).
+\]
+Together with \eqref{eq:det-covariance}, this makes
+$K_\varepsilon(z,z)(\det h_\varepsilon(z))^\varepsilon$ invariant.
+Transitivity and the normalization at zero therefore imply
+\begin{equation}
+ K_\varepsilon(z,z)
+  =(\det h_\varepsilon(z))^{-\varepsilon}
+  =D_\varepsilon(z)^{3\varepsilon}.
+ \label{eq:kernel-det-diagonal}
+\end{equation}
+A function holomorphic in its first variable and antiholomorphic in its
+second is uniquely determined by its diagonal: in a local power series,
+the coefficients of $z^\alpha\overline z^\beta$ determine those of
+$z^\alpha\overline w^\beta$, and analytic continuation extends the
+identity. Polarizing \eqref{eq:kernel-det-diagonal} gives
+\eqref{eq:identified-kernel}. Conversely, the same metric identity and
+polarization show that these expressions satisfy
+\eqref{eq:det-covariance}. The compact representative has the
+$\mathcal O(3)$ transition law by Proposition~\ref{prop:anticanonical}.
+\end{proof}
+
+The determinant representation is being tested as a realization of the
+joint kernel data. The theorem proves its kernel identification; it does
+not assert that C1--C7 already imply Definition~\ref{def:det-compatible}.
+Also, the determinant line used here does not replace the first-order
+phase line in C5--C7. It is formed from the full tangent space after the
+geometric response has been identified.
+
+\section{Exact reproduction and the role of the weight tower}
+\label{sec:kernel-reproduction}
+
+\subsection{The spaces and measures generated by this representation}
+
+Let $\dd V$ be Euclidean volume in the affine coordinates. Up to a common
+constant convention for volume, the squared norm of a local section
+coefficient $f$ on $\mathcal L_\varepsilon$ has density
+\begin{equation}
+ |f(w)|^2 H_\varepsilon(w)\det h_\varepsilon(w)\dd V(w)
+ =|f(w)|^2D_\varepsilon(w)^{-3(1+\varepsilon)}\dd V(w).
+ \label{eq:combined-density}
+\end{equation}
+On the negative branch the canonical-form fiber metric cancels the
+metric volume density. This gives ordinary unweighted Bergman
+coefficients on the ball. On the compact branch the anticanonical fiber
+metric and volume density multiply, giving the exponent $-6$.
+
+Normalize these norms so that the constant coefficient has norm one.
+The resulting spaces and measures are
+\begin{align}
+ \mathcal H_-&=A^2(\mathbb B^2,\dd\mu_-),&
+ \dd\mu_-&=\frac{2}{\pi^2}\dd V,\nonumber\\
+ \mathcal H_+&=H^0(\CP^2,\mathcal O(3)),&
+ \dd\mu_+&=\frac{20}{\pi^2}\frac{\dd V}{(1+|w|^2)^6}.
+ \label{eq:kernel-measures}
+\end{align}
+Equivalently, the compact inner product is ten times the section inner
+product formed with Fubini--Study probability volume and the fiber metric
+$H_+$. This factor is fixed by the stated constant-coefficient normalization.
+On the negative branch $f$ is the coefficient of
+$f\,\dd z_1\wedge\dd z_2$. On the compact branch $f$ is a polynomial
+of total degree at most three in the affine determinant frame. The
+compact integral over $\C^2$ is the global section inner product written
+on its full-measure affine chart. In particular, $\dd\mu_-$ is not
+hyperbolic volume for scalar functions, and $\dd\mu_+$ incorporates the
+line-bundle metric rather than being a scalar volume measure alone.
+
+\begin{theorem}[Exact kernel reproduction in both representations]
+\label{thm:exact-kernels}
+The kernels \eqref{eq:identified-kernel} reproduce their respective spaces
+with the measures \eqref{eq:kernel-measures}:
+\begin{equation}
+ f(z)=\int K_\varepsilon(z,w)f(w)\dd\mu_\varepsilon(w),
+ \qquad f\in\mathcal H_\varepsilon.
+ \label{eq:kernel-reproduction}
+\end{equation}
+The integral is over $\mathbb B^2$ for $\varepsilon=-1$ and over the
+compact affine chart $\C^2$ for $\varepsilon=+1$. Both kernels are
+positive Hermitian kernels in their respective frames. The compact
+section space has dimension ten; the noncompact space is infinite
+dimensional.
+\end{theorem}
+\begin{proof}
+For $\alpha=(\alpha_1,\alpha_2)$, write
+$m=|\alpha|$ and $\alpha!=\alpha_1!\alpha_2!$.
+Angular integration makes distinct monomials orthogonal. The radial
+integrals give
+\begin{align}
+ \int_{\mathbb B^2}|w^\alpha|^2\dd\mu_-(w)
+     &=\frac{2\alpha!}{(m+2)!},\qquad m\ge0,\nonumber\\
+ \int_{\C^2}|w^\alpha|^2\dd\mu_+(w)
+     &=\frac{\alpha!(3-m)!}{3!},\qquad 0\le m\le3.
+ \label{eq:kernel-moments}
+\end{align}
+For example, with $t_j=|w_j|^2$, the unnormalized radial integrals are
+$\pi^2\int_{t_1+t_2<1}t_1^{\alpha_1}t_2^{\alpha_2}\dd t_1\dd t_2$
+and
+$\pi^2\int_{\R_+^2}t_1^{\alpha_1}t_2^{\alpha_2}
+(1+t_1+t_2)^{-6}\dd t_1\dd t_2$.
+The elementary simplex and beta integrals yield
+$\pi^2\alpha!/(m+2)!$ and
+$\pi^2\alpha!(3-m)!/5!$, respectively.
+
+The corresponding sums of orthonormal monomial kernels are
+\begin{align}
+ \sum_{\alpha\in\mathbb N^2}
+   \frac{(m+2)!}{2\alpha!}z^\alpha\overline w^\alpha
+     &=(1-\langle z,w\rangle)^{-3},\nonumber\\
+ \sum_{|\alpha|\le3}
+   \frac{3!}{\alpha!(3-m)!}z^\alpha\overline w^\alpha
+     &=(1+\langle z,w\rangle)^3.
+ \label{eq:monomial-kernels}
+\end{align}
+The first monomial system is complete in the ball Bergman space; Taylor
+expansion and radial orthogonality give its usual Hilbert expansion
+\cite{ZhaoZhu}. The second is a basis of the compact section space.
+Thus both sums reproduce evaluation. For a fixed interior $z$, the
+noncompact kernel vector has finite norm, so its pairing with any
+$f\in\mathcal H_-$ converges by Cauchy--Schwarz. Positivity follows
+from the positive sums of rank-one kernels. There are
+$\binom{3+2}{2}=10$ compact monomials and infinitely many noncompact ones.
+\end{proof}
+
+The constants in \eqref{eq:kernel-measures} are now part of the prescribed
+representation. They make the displayed kernels reproduce exactly. An
+additional normalization inserted after a closure calculation remains
+distinct from using these specified measures in that calculation.
+
+\subsection{Metric readout and compact covariance}
+
+The kernel and metric agree through
+\begin{equation}
+ \frac13\log K_\varepsilon(z,z)=\phi_\varepsilon(z),\qquad
+ \partial\bar\partial\log K_\varepsilon(z,z)=3h_\varepsilon.
+ \label{eq:kernel-metric-readout}
+\end{equation}
+Here the second equality denotes equality of the Hermitian coefficient
+matrices. It identifies the scale of the raw kernel Hessian relative to
+the geometric Hessian; it does not assert that the scalar period sets a
+physical length unit.
+
+Globally, $K_+$ is a section of
+$\mathcal O(3)\boxtimes\overline{\mathcal O(3)}$, with one endpoint
+factor at each argument. It is not a nonconstant globally defined
+holomorphic scalar kernel on $\CP^2$. Bundle covariance is compatible
+with an exact maintained section: it does not amount to an arbitrary
+rescaling of $K$ after an event. Normalized kernel overlaps are defined
+in local frames; their absolute values are independent of those frames.
+
+The compact inverse cube $(1+\langle z,w\rangle)^{-3}$ is not this
+positive section kernel. At the two nodes $0$ and $v\ne0$, its Gram
+determinant is $(1+|v|^2)^{-3}-1<0$. Analytic sign substitution in a
+denominator must therefore be distinguished from the positive
+determinant-line duality used here.
+
+\subsection{Why the other weights do not give the same realization}
+
+The invariant calculus records the entire integer family
+\begin{equation}
+ K_{\varepsilon,k}(z,w)=B_\varepsilon(z,w)^{k\varepsilon},
+ \qquad k=0,1,2,\ldots,
+ \label{eq:weight-tower}
+\end{equation}
+with $K_{\varepsilon,k+\ell}=K_{\varepsilon,k}K_{\varepsilon,\ell}$
+\cite{CompactInvariants}. The family is useful for tensor and section
+calculations. It is not a list of established admissible DRK solutions.
+
+\begin{proposition}[Weight selection in the same determinant realization]
+\label{prop:weight-three}
+Among \eqref{eq:weight-tower}, determinant compatibility selects $k=3$.
+The same weight is required for reproduction on the fixed spaces with
+the fixed norms in \eqref{eq:kernel-measures}.
+\end{proposition}
+\begin{proof}
+The diagonal required by \eqref{eq:kernel-det-diagonal} is
+$D_\varepsilon^{3\varepsilon}$. The weight-$k$ diagonal is
+$D_\varepsilon^{k\varepsilon}$. Since $D_\varepsilon$ is nonconstant,
+their equality gives $k=3$. On the compact side the same conclusion is
+$\mathcal O(k)\simeq\det T^{1,0}\CP^2=\mathcal O(3)$; restriction
+to a projective line compares degrees and gives $k=3$.
+
+For the norm statement, a Hilbert space with bounded evaluations has a
+unique reproducing kernel \cite{Aronszajn,PaulsenRaghupathi}. Concretely,
+\eqref{eq:kernel-moments} gives $\|w_1\|^2=1/3$ on each branch and
+orthogonality of the monomials. Thus the coefficient of
+$z_1\overline w_1$ in its reproducing kernel must be three. In
+\eqref{eq:weight-tower} that coefficient is $k$, giving the same result.
+\end{proof}
+
+Changing both the representation and its norm gives other valid
+reproducing kernels. On $\mathcal O(k)$, for example, the affine norm
+density is
+\begin{equation}
+ \dd\mu_{+,k}(w)
+  =\frac{(k+1)(k+2)}{\pi^2}
+       \frac{\dd V(w)}{(1+|w|^2)^{k+3}},
+ \label{eq:other-compact-measures}
+\end{equation}
+and the same monomial calculation gives $K_{+,k}$.
+\begin{samepage}
+On the noncompact side, for integer $k\ge3$, the normalized weighted Bergman density
+\[
+ \dd\mu_{-,k}(w)=\frac{(k-1)(k-2)}{\pi^2}
+                 (1-|w|^2)^{k-3}\dd V(w)
+\]
+gives $K_{-,k}$ \cite{ZhaoZhu}. Weights one and two are not realized by
+that integrable volume density.
+\end{samepage}
+These observations establish what the
+weight comparison tests: the same maintained representation and norm,
+not an isolated power formula with its surrounding data changed.
+
+Within the positive determinant representation, the kernel weight,
+bundle covariance, metric determinant, and reproducing norm constrain
+one and the same pair. Their agreement supplies an explicit kernel
+identification to accompany the geometric necessity result.

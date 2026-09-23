@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Arithmetic Admission by Compact-Kernel Schur Extension\\
+\large Explicit joint-Gram coefficients on the $\mathbb{CH}^2/\mathbb{CP}^2$ compact dual}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We apply the compact-dual invariant calculus to the joint arithmetic Gram
+packet itself. Its columns are admitted successively into positive homogeneous
+kernel grades by exact Schur extension. The construction specifies the compact
+coefficients of the two response maps and verifies their mixed pairing before
+taking their difference. It uses neither a spectral square root of the unknown
+arithmetic remainder nor an arithmetic zero list. Previously certified
+width-two positivity makes this construction valid on the full test space for
+every support width at most two. At widths one, two, four, six, and eight,
+interval arithmetic additionally certifies the full joint packet on the first
+48 sine modes. The latter are finite-space certificates, not all-mode or
+unbounded-width results. An all-mode Schur admission theorem and identification
+with geometric transport remain necessary for a global positive realization.
+\end{abstract}
+
+\section{The arithmetic datum to be identified}
+We use inner products conjugate-linear in the first entry. Let
+$I_X=(-X/2,X/2)$, and extend functions by zero outside $I_X$. Set
+\[
+ \widehat h(\xi)=\int h(t)e^{-i\xi t}\dd t,\qquad
+ \tau_xh(t)=h(t-x),\qquad a_\pm(h)=\int e^{\pm t/2}h(t)\dd t.
+\]
+For Gaussian prime ideals, including their multiplicities, put
+\[
+ e=(\mathfrak p,m),\quad x_e=m\log N\mathfrak p,\quad
+ \ell_e=\log N\mathfrak p,\quad r_e=e^{-x_e/2},\quad
+ E_X=\{e:x_e<X\}.
+\]
+The Gamma weight and scalar anchors are
+\[
+ w(\xi)=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),\quad
+ \alpha=-w(0)>0,\quad c_X=\sum_{e\in E_X}\ell_e(1+r_e^2).
+\]
+The exact arithmetic form of \cite{Joint} is
+\begin{align}
+ Q_X[h,k]={}&\frac1{2\pi}\int_\R w(\xi)
+        \overline{\widehat h(\xi)}\widehat k(\xi)\dd\xi
+ +\overline{a_+(h)}a_-(k)+\overline{a_-(h)}a_+(k)\notag\\
+ &-\sum_{e\in E_X}\ell_e r_e\ip{h}{(\tau_{x_e}+\tau_{-x_e})k}.
+ \label{eq:Q}
+\end{align}
+The finite edge set is exact on this support class. A shift of size at least
+$X$ has zero overlap; no visible prime contribution is omitted. The two
+positive diagonal forms are
+\begin{align}
+ G_X[h]&=\frac1{2\pi}\int (w+\alpha+c_X)|\widehat h|^2\dd\xi
+                   +|a_+(h)+a_-(h)|^2,\notag\\
+ M_X[h]&=\alpha\norm h_2^2+
+     \sum_{e\in E_X}\ell_e\norm{h+r_e\tau_{x_e}h}_2^2
+                        +|a_+(h)|^2+|a_-(h)|^2.\label{eq:diagonals}
+\end{align}
+Polarization gives $G_X-M_X=Q_X$. The Gamma difference identity is
+\[
+ \frac1{2\pi}\int (w+\alpha)|\widehat h|^2\dd\xi
+ =\int_0^\infty\frac{\norm{h-\tau_th}_2^2}{2\sinh(t/2)}\dd t\ge0.
+\]
+Thus both diagonals have independent positive feature maps. Their prescribed
+joint pairing is the additional datum that must be realized.
+
+\section{The full joint packet, before taking a residual}
+For $n\ge1$ define the real zero-extended sine functions
+\[
+ \phi_n(t)=\sqrt{2/X}\sin\bigl(n\pi(t+X/2)/X\bigr),\quad t\in I_X.
+\]
+They lie in $H^1(\R)$ and in the Gamma form domain. Let $G_N,M_N,Q_N$ denote
+the forms on their first $N$ coordinates. Prescribe the joint matrix
+\begin{equation}
+ H_N=\begin{pmatrix}G_N&M_N\\M_N&M_N\end{pmatrix}.
+ \label{eq:joint}
+\end{equation}
+For extension, order its labels as $F_1,E_1,F_2,E_2,\ldots,F_N,E_N$;
+this is a simultaneous row and column permutation of \eqref{eq:joint}.
+
+\begin{proposition}[Exact cancellation test]\label{prop:cancellation}
+If $H_N$ is an actual positive Gram matrix with synthesis columns $F_i,E_i$,
+then $D_i=F_i-E_i$ satisfies
+\[
+ E^*D=0,\qquad D^*D=Q_N.
+\]
+Moreover, $H_N>0$ if and only if $Q_N>0$, since $M_N>0$.
+\end{proposition}
+\begin{proof}
+The common-domain identity $F^*E=E^*E=M_N$ gives the first assertion.
+Expanding $(F-E)^*(F-E)$ gives $G_N-M_N$. The invertible column change
+$(F,E)\mapsto(F-E,E)$ is a congruence taking \eqref{eq:joint} to
+$\operatorname{diag}(Q_N,M_N)$. Finally $M_X\ge\alpha I$.
+\end{proof}
+This proposition does not erase off-diagonal entries of $Q_N$. It cancels
+the mixed block between two response ranges, retaining all arithmetic
+correlations inside the remainder.
+
+\section{Compact-kernel admission by Schur extension}
+The compact carrier is
+\[
+ \mathcal K=\widehat\bigoplus_{r\ge1}
+ H^0(\mathbb{CP}^2,\mathcal O(3r)),\qquad
+ K_r(Z,W)=\ip ZW^{3r}.
+\]
+The normalized homogeneous monomials give this kernel by the multinomial
+theorem. Fix the unit representative $Z=(1,0,0)$ and let $b_r=k_{Z,r}$
+be its coherent vector in grade $r$. Then
+\begin{equation}
+ \ip{b_r}{b_s}=\delta_{rs}.\label{eq:grades}
+\end{equation}
+Explicitly $b_r$ is the pure monomial $Z_0^{3r}$, with norm one in the
+symmetric-tensor metric. No unweighted infinite point-kernel sum is taken.
+
+\begin{theorem}[Explicit finite joint-kernel identification]\label{thm:admission}
+Let $H$ be the prescribed interleaved joint matrix of order $2N$. Starting
+with a unit lower-triangular matrix $L$, calculate successively
+\begin{align}
+ p_j&=H_{jj}-\sum_{r<j}|L_{jr}|^2p_r,\label{eq:pivot}\\
+ L_{ij}&=\frac{H_{ij}-\sum_{r<j}L_{ir}p_r\overline{L_{jr}}}{p_j},
+       \qquad i>j.\label{eq:lower}
+\end{align}
+If every $p_j>0$, define
+\begin{equation}
+ C=\operatorname{diag}(\sqrt{p_1},\ldots,\sqrt{p_{2N}})L^*,\qquad
+ v_j=\sum_{r\le j} C_{rj}b_r.\label{eq:coefficients}
+\end{equation}
+Then $F_i=v_{2i-1}$ and $E_i=v_{2i}$ realize all three specified forms:
+\[
+ F^*F=G_N,\qquad E^*E=M_N,\qquad F^*E=M_N.
+\]
+Consequently $D=F-E$ is an explicitly specified compact-kernel realization
+of $Q_N$ and is orthogonal to the complete finite arithmetic range.
+\end{theorem}
+\begin{proof}
+The recursion is the exact identity $H=L\operatorname{diag}(p_j)L^*$,
+verified by induction on the leading principal blocks. Its pivot $p_j$ is
+the Schur residual of the next vector over the admitted preceding span.
+When $p_j>0$, the new coefficient $\sqrt{p_j}$ is the norm of that vector's
+orthogonal component. This is the compact projection interpretation proved
+in \cite{Invariants}, applied to kernel vectors rather than raw homogeneous
+representatives. Equations \eqref{eq:grades} and \eqref{eq:coefficients} give
+\[
+ (\ip{v_i}{v_j})_{ij}=C^*C=H.
+\]
+Reading the indicated blocks proves the three pairings. Proposition
+\ref{prop:cancellation} gives the residual and its orthogonality.
+\end{proof}
+
+\begin{remark}[What is and is not assumed]
+The construction never evaluates the spectral square root of $Q_N$. Its
+scalar square roots are taken only after the respective Schur residual has
+been proved positive. Without such a proof the next vector is not admitted.
+A rigorously negative pivot refutes that proposed positive extension;
+an interval containing zero is inconclusive. An exactly zero pivot can also
+be legitimate: it requires the compatible dependent-vector branch, rather
+than the strict-positive algorithm used for the certificates below.
+\end{remark}
+
+\begin{remark}[Carrier versus transport]
+The coefficients \eqref{eq:coefficients} are arithmetic coefficients in
+actual compact kernel grades. The use of one pure monomial per grade and the
+assignment of ordered labels to those grades is a coordinate dictionary,
+not a derivation of arithmetic from the bare homogeneous kernel. Neither
+the recursion nor a unitary frame change identifies the induced arithmetic
+translation with the ambient geometric Casimir or its transport.
+\end{remark}
+
+\section{Exact coefficients, including all visible prime edges}
+The matrix entries are computable without zero data. Here are the formulas
+used in the interval verification, taken from the full-line calculation
+in \cite{Joint,Width}. Put $k_n=n\pi/X$, $\epsilon_n=(-1)^n$, and
+\[
+ a_n^\pm=\sqrt{2/X}\,e^{\mp X/4}
+       \frac{k_n(1-\epsilon_ne^{\pm X/2})}{k_n^2+1/4}.
+\]
+For $0<x<X$ the symmetric translation coefficient is zero when $m,n$
+have different parity; otherwise it is
+\begin{equation}
+ T_{mn}(x)=
+ \begin{cases}
+ 2\bigl[(1-x/X)\cos(k_nx)+\sin(k_nx)/(Xk_n)\bigr],&m=n,\\
+ \displaystyle\frac4X\frac{k_n\sin(k_mx)-k_m\sin(k_nx)}{k_n^2-k_m^2},&m\ne n.
+ \end{cases}\label{eq:translation}
+\end{equation}
+Let $a_j=j+1/2$, $s(k)=\pi\tanh(\pi k)/(2k)$, and
+\[
+ J_{mn}=\begin{cases}
+ [s(k_m)-s(k_n)]/(k_n^2-k_m^2),&m\ne n,\\
+ \pi\tanh(\pi k_n)/(4k_n^3)-\pi^2\operatorname{sech}^2(\pi k_n)/(4k_n^2),&m=n.
+ \end{cases}
+\]
+For matching parity the exact Gamma coefficient is
+\begin{equation}
+ \Gamma_{mn}=\delta_{mn}w(k_n)-\frac4X k_mk_nJ_{mn}
+ +\frac4X\epsilon_m k_mk_n\sum_{j=0}^\infty
+       \frac{e^{-a_jX}}{(a_j^2+k_m^2)(a_j^2+k_n^2)}.
+ \label{eq:gamma}
+\end{equation}
+It is zero for opposite parity. The complete arithmetic entries are
+\begin{align}
+ Q_{mn}&=\Gamma_{mn}+a_m^+a_n^-+a_m^-a_n^+
+                 -\sum_{e\in E_X}\ell_e r_e T_{mn}(x_e),\label{eq:Qentries}\\
+ M_{mn}&=(\alpha+c_X)\delta_{mn}+a_m^+a_n^++a_m^-a_n^-
+                 +\sum_{e\in E_X}\ell_e r_e T_{mn}(x_e),\notag\\
+ G_{mn}&=Q_{mn}+M_{mn}.\notag
+\end{align}
+Thus reflection parity zeros are exact identities of the complete forms,
+not a sparsification rule.
+
+If the Gamma sum stops before $j=T$, the omitted entry has absolute value
+at most
+\begin{equation}
+ \frac{4k_mk_n}{X}
+ \frac{e^{-(T+1/2)X}}{(T+1/2)^4(1-e^{-X})}.
+ \label{eq:tail}
+\end{equation}
+Indeed each denominator is at least $(T+1/2)^4$, and the exponential tail
+is a geometric series. The finite certificate includes this bound as an
+interval radius before performing any Schur divisions. Arb evaluates all
+remaining transcendental operations and rounding with enclosure arithmetic.
+
+\section{A worked arithmetic packet}
+For $X=2$ the visible prime-power norms are $2,4,5$, with the norm-five
+edge counted twice. The first three sine modes give, to six decimal places,
+\[
+ G_3\simeq\begin{pmatrix}
+ 16.103796&0&1.871828\\0&11.554836&0\\1.871828&0&13.318465
+ \end{pmatrix},\qquad
+ M_3\simeq\begin{pmatrix}
+ 16.085570&0&1.748172\\0&11.537946&0\\1.748172&0&12.453225
+ \end{pmatrix}.
+\]
+The interleaved grade-coefficient matrix is
+\[
+ C\simeq\begin{pmatrix}
+ 4.012953&4.008412&0&0&0.466447&0.435632\\
+ 0&0.134926&0&0&-0.900776&0.014664\\
+ 0&0&3.399240&3.394272&0&0\\
+ 0&0&0&0.129864&0&0\\
+ 0&0&0&0&3.505637&3.498147\\
+ 0&0&0&0&0&0.161876
+ \end{pmatrix}.
+\]
+For example, $F_1\simeq4.012953b_1$ whereas
+$E_1\simeq4.008412b_1+0.134926b_2$. Their difference is an orthogonal
+residual relative to the admitted $E$ range, not a separately assigned
+diagonal correction. All displayed decimals are explanatory approximations;
+the certificate uses the exact expressions and enclosing balls.
+
+The remainder retains a substantial non-diagonal pairing:
+\[
+ D^*D=Q_3\simeq
+ \begin{pmatrix}
+ 0.018226&0&0.123657\\0&0.016889&0\\0.123657&0&0.865240
+ \end{pmatrix}.
+\]
+In particular, cancellation has not replaced the arithmetic form by its
+diagonal, modulus, or spectrum.
+
+\section{Verified finite identifications}
+The accompanying script constructs $H_{48}$, of order 96, independently
+at each width in the table. It uses 2048-bit Arb precision and 256 terms in
+\eqref{eq:gamma}, with \eqref{eq:tail} included. Every pivot is strictly
+positive. Conservative rational lower bounds verified against the pivot
+enclosures are shown; these are pivot bounds, not eigenvalue bounds.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$X$ & Prime-power records & Joint columns & All Schur pivots exceed\\
+\midrule
+1&1&96&$2\cdot10^{-1}$\\
+2&3&96&$10^{-2}$\\
+4&15&96&$10^{-7}$\\
+6&55&96&$10^{-15}$\\
+8&243&96&$2\cdot10^{-27}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Prime-power records aggregate identical shifts but preserve Gaussian
+prime-ideal multiplicity in their weights. Integer trial division supplies
+the finite prime input, with no arithmetic zero input. An Arb bound verifies
+that the enumeration extends beyond $e^X$; every record with $x_e<X$ is
+retained. These are arithmetic inputs, not quantities inferred from the
+geometric kernel.
+
+The computed compact coefficients also enclose the five identities
+\[
+ F^*F-G=0,\quad E^*E-M=0,\quad F^*E-M=0,\quad
+ E^*(F-E)=0,\quad (F-E)^*(F-E)-Q=0.
+\]
+Each residual-entry interval contains zero and has absolute upper bound
+less than $10^{-110}$. Containing zero alone is not the proof of equality:
+the exact recursion proves equality, and the enclosures audit its evaluation.
+The decisive finite-positivity certificates are the strictly positive pivot
+intervals including the Gamma tail. Uncomputed sine modes are not covered
+by these finite tests. Very small pivots require high precision; changing
+precision or increasing the Gamma term count changes only the enclosure,
+not the arithmetic form.
+
+\section{The infinite extension and its exact remaining condition}
+\begin{proposition}[Prefix compatibility]
+For fixed $X$, successful extension from $H_N$ to $H_{N+1}$ leaves every
+previous coefficient $v_j$ unchanged. New compact grades have zero
+coefficients in all old columns.
+\end{proposition}
+\begin{proof}
+Each recursion step depends only on the preceding leading block and its
+next prescribed column. Thus its values do not depend on future labels.
+The upper-triangular support in \eqref{eq:coefficients} proves the last claim.
+\end{proof}
+
+\begin{theorem}[All-mode admission criterion]\label{thm:infinite}
+Fix $X$. If every finite leading joint packet is strictly positive, the
+recursion defines $F_X,E_X,D_X$ on the finite sine span, with values in
+$\mathcal K$ and with the exact full Gram identities. The maps extend to
+$C_c^\infty(I_X)$ and satisfy
+\[
+ E_X^*D_X=0,\qquad \ip{D_Xh}{D_Xk}=Q_X[h,k].
+\]
+Using the independently certified estimate $Q_2\ge10^{-6}I$ from
+\cite{Width}, the hypothesis holds for every $0<X\le2$.
+\end{theorem}
+\begin{proof}
+Prefix compatibility defines all columns consistently in the Hilbert tower;
+each individual column uses finitely many grades. Finite combinations
+therefore have the exact pairings of Theorem \ref{thm:admission}.
+The sine partial sums of a compactly supported smooth function converge in
+$H^1_0(I_X)$; their zero extensions converge in $H^1(\R)$. The weight
+$w+\alpha+c_X$ grows logarithmically and is bounded above by a constant
+times $1+\xi^2$. Endpoint and shift terms are continuous on this fixed
+support class. Hence partial sums are Cauchy in both the $G_X$ and $M_X$
+norms, so their $F_X$ and $E_X$ images converge in $\mathcal K$.
+Pass to the limit in the Gram identities and subtract to obtain $D_X$.
+
+For $X\le2$, zero extension into $I_2$ leaves $Q$ unchanged: added prime
+shifts have no overlap. The certified width-two bound and density therefore
+give $Q_X\ge10^{-6}I$. Together with $M_X\ge\alpha I$, the congruence in
+Proposition \ref{prop:cancellation} makes every finite joint packet strictly
+positive. All its leading Schur pivots are consequently positive.
+\end{proof}
+
+The width-two result is an independent existing input, not a conclusion
+drawn from the finite table. For widths four, six, and eight, this note proves
+admission only on the displayed finite test spaces. To extend the construction
+to all compactly supported tests on $\R$, one must establish all-mode
+admission on an unbounded sequence of widths. No uniform positive lower bound
+on the pivots is asserted or required merely for positive semidefiniteness.
+If dependent columns occur, the corresponding zero-residual compatibility
+must be treated rather than declared a failure of positivity.
+
+On overlapping admitted windows, $D_X$ and $D_Y$ have the same inner products
+on their shared test space, since both equal the exact form $Q$. This gives
+an isometry between those images; it does not identify their initial grade
+coordinates or prescribe a geometric transport operator. Those distinctions
+are addressed by the separate exhaustion and Casimir analyses
+\cite{Exhaustion,Casimir}.
+
+\section{Identification status}
+The algebraic compact-closure argument now has explicit arithmetic columns:
+\eqref{eq:Qentries} supplies each target entry, \eqref{eq:pivot} tests its
+Schur admission, and \eqref{eq:coefficients} supplies the actual compact
+kernel vector. The mixed identity is verified on the full joint packet,
+before taking the residual. This completes a noncircular identification on
+the admitted spaces described above.
+
+It does not prove that every arithmetic packet is admitted at arbitrary
+width. The denominator fixed-line calculation in \cite{Invariants}
+characterizes a specified scalar closure normalization; it supplies no
+bound on all the Schur pivots \eqref{eq:pivot}. Replacing the latter bounds
+by the phrase ``compact packet'' would assume the admission being tested.
+Likewise a Gram realization alone does not prove the geometric transport
+intertwining identity. Neither global identification nor RH is claimed here.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant Calculus
+for $\mathbb{CH}^2$ and $\mathbb{CP}^2$}, June 2026; sections ``Stable Gram
+Packets,'' ``Schur Residuals and Packet Extension,'' and ``Denominator
+Residual Nodes.''
+\bibitem{Joint} K. J. Kreder III, \emph{Joint Gram Identities for the
+$\mathbb{CH}^2/\mathbb{CP}^2$ Compact-Dual Arithmetic Response}, September 2026.
+\bibitem{Width} K. J. Kreder III, \emph{Width Exhaustion and Compact-Kernel
+Transport}, September 2026; the width-two weighted Schur certificate and
+the accompanying \texttt{certify\_width\_transport.py} calculation.
+\bibitem{Exhaustion} K. J. Kreder III, \emph{Unbounded Arithmetic Response
+and the Exhaustion Limit}, September 2026.
+\bibitem{Casimir} K. J. Kreder III, \emph{A Kernel-Derived Casimir Intertwiner},
+September 2026.
+\end{thebibliography}
+\end{document}

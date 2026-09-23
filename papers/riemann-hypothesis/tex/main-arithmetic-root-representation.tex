@@ -1,0 +1,1079 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Arithmetic Root Representation and Compact-Dual Reproduction},
+ pdfauthor={Karl J. Kreder III}}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbb{CH}^2}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{I}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Arithmetic Root Representation\\
+and \(\CH/\CP\) Compact-Dual Reproduction}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We retain the arithmetic function already identified by the Distinguished
+Reproducing Kernel (DRK) denominator and compact radial constructions.
+Its complete zero divisor defines a closed normal operator with an exact
+normalized characteristic determinant. Every root is an actual eigenvector,
+with its multiplicity retained. One bounded scale group acts on all roots;
+the reciprocal involution determines the Hermitian form that it preserves.
+The arithmetic test response intertwines with this group exactly and
+reproduces the full Gamma and prime-ideal pairing in that form.
+We also derive the compact kernel compatibility criterion, calculate the
+failure of the scalar radial readout, and construct a degree-one compact
+response carrying the homogeneous character. Combining the global root
+representation with a faithful arithmetic test gives an explicit
+nonnegative norm defect. Its vanishing is equivalent to confinement of
+every arithmetic root, and determinant one alone does not make it vanish.
+The arithmetic representation and its determinant identity are exact;
+identification of its transport with positive compact-kernel transport
+remains unproved. The remaining issue is therefore positive reproduction
+of the identified response, not arithmetic identification of the function.
+\end{abstract}
+
+\section{The maintained kernel and the reproductive state}
+
+The original DRK definition \cite{DRK} has the form
+\begin{equation}
+ T_K(\Sigma_n)=(K,\Sigma_{n+1}),
+ \qquad K\subsetneq\Sigma_n\subsetneq\Sigma_{n+1}.
+ \label{eq:return}
+\end{equation}
+Reproductive closure means that \(\Sigma_{n+1}\) is itself admitted to a
+further event under the same \(K\) and \(T_K\). The maintained kernel has
+coefficient exactly one at every event. The produced state grows strictly.
+Thus a fixed maintained kernel does not mean
+\(T_K(\Sigma_{n+1})=(K,\Sigma_{n+1})\). The latter equation would remove
+the strict produced-state transition. Throughout this calculation,
+``exact reproduction'' refers to the maintained kernel in
+\eqref{eq:return}.
+
+The two evaluations of the realized kernel are
+\begin{equation}
+ K_\varepsilon(z,w)
+  =(1+\varepsilon\ip{z}{w})^{3\varepsilon},
+ \qquad \varepsilon\in\{-1,+1\},
+ \quad \ip{z}{w}=z_1\bar w_1+z_2\bar w_2.
+ \label{eq:kernel}
+\end{equation}
+The negative sign is the ball evaluation of \(\CH\); the positive sign
+is the degree-three section evaluation on an affine chart of \(\CP\).
+This paper starts with this realized formula. Its derivation from the
+primitive DRK requirements belongs to \cite{DRK}.
+
+Three identities enter the proposed arithmetic argument. They have
+different mathematical content:
+\begin{align}
+ T_K(\Sigma)&=(K,\Sigma'), &&\text{exact kernel return},
+ \label{eq:event}\\
+ P_\varepsilon f(z)
+  :=\int K_\varepsilon(z,w)f(w)\dd\mu_\varepsilon(w)&=f(z),
+  &&\text{reproduction of an admitted function},
+ \label{eq:integral}\\
+ q(z)\overline{q(w)}
+  K_\varepsilon(\phi z,\phi w)&=K_\varepsilon(z,w),
+  &&\text{covariance under a specified transport}.
+ \label{eq:covariance}
+\end{align}
+In \eqref{eq:covariance}, \(q\) is the endpoint factor determined by
+the section lift. The factor is part of the kernel transformation law;
+it is not a posterior normalization of a projective return.
+Equation \eqref{eq:event} specifies the output of \(T_K\).
+To deduce \eqref{eq:covariance} from it, one must identify the induced
+node map and endpoint factor of that event. Those quantities are
+calculated below for the proposed reciprocal matrix.
+
+\section{The exact packet constraint}
+
+Let \(s=\tfrac12+b+i\omega\), with \(b,\omega\in\R\), and let
+\(a=e^t>0\). Define
+\begin{equation}
+ \chi_s(a)=a^{s-1/2},\qquad
+ W_s(a)=\operatorname{diag}
+  \bigl(e^{(b+i\omega)t},e^{(-b+i\omega)t},e^{-2i\omega t}\bigr).
+ \label{eq:W}
+\end{equation}
+The first two entries are Hermitian reciprocal, and the third closes
+the determinant line. This is the packet matrix used in
+\cite{Concise}. At this stage \(s\) is arbitrary; it has not been
+assumed to be a zero of any function.
+
+In the reciprocal frame, put
+\begin{equation}
+ J=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
+ \label{eq:J}
+\end{equation}
+Direct multiplication gives
+\begin{equation}
+ \det W_s(a)=1,\qquad W_s(a)^*J W_s(a)=J
+ \quad\text{for every }s\in\C\text{ and }a>0.
+ \label{eq:indefinite}
+\end{equation}
+In particular, both conditions admit \(b\ne0\).
+
+\begin{theorem}[Positive packet compatibility]
+\label{thm:packet}
+For the diagonal packet \eqref{eq:W}, the following are equivalent:
+\begin{enumerate}
+\item There is a fixed Hermitian matrix \(G>0\) such that
+\(W_s(a)^*G W_s(a)=G\) for every \(a>0\).
+\item The same identity holds for some \(G>0\) and one \(a\ne1\).
+\item \(b=0\), equivalently \(\operatorname{Re}s=1/2\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The \((1,1)\) entry of the identity in item 2 is
+\begin{equation}
+ (e^{2bt}-1)G_{11}=0.
+ \label{eq:entry}
+\end{equation}
+Since \(G_{11}>0\), \(t\ne0\), and \(b\) is real, this forces \(b=0\).
+If \(b=0\), all diagonal entries of \(W_s(a)\) have modulus one,
+so \(G=I_3\) proves item 1. The remaining implication is immediate.
+\end{proof}
+
+The full entrywise defect and its infinitesimal version are
+\begin{align}
+ \bigl(W_s(a)^*G W_s(a)-G\bigr)_{jk}
+  &=\bigl(e^{(\bar\lambda_j+\lambda_k)t}-1\bigr)G_{jk},
+ \label{eq:full-defect}\\
+ A_s&=\operatorname{diag}(b+i\omega,-b+i\omega,-2i\omega),
+ \nonumber\\
+ \left.\frac{\dd}{\dd t}
+  \bigl(W_s(e^t)^*G W_s(e^t)\bigr)\right|_{t=0}
+  &=A_s^*G+GA_s,
+ \label{eq:generator-defect}
+\end{align}
+where \(\lambda_j\) are the entries of \(A_s\). In particular,
+\((A_s^*G+GA_s)_{11}=2bG_{11}\). These expressions quantify the
+positive-form defect while determinant one remains exact.
+
+\begin{remark}[The meaning of the reverse implication]
+Theorem~\ref{thm:packet} proves an equivalence for specified diagonal
+packets. Its reverse implication supplies an abstract positive packet
+metric. It does not construct a DRK response map or prove the strict
+state transitions in \eqref{eq:return}. Multiplicities may be recorded
+by repeated eigenline copies; this equivalence does not require or
+assert a unitary action on a nontrivial Jordan chain.
+\end{remark}
+
+\section{The same calculation in the two kernel evaluations}
+
+Use the unitary change of frame
+\begin{equation}
+ P=\begin{pmatrix}
+  1/\sqrt2&0&1/\sqrt2\\
+  1/\sqrt2&0&-1/\sqrt2\\
+  0&1&0
+ \end{pmatrix},\qquad P^*JP=\operatorname{diag}(1,1,-1).
+ \label{eq:frame}
+\end{equation}
+Writing \(c=\cosh(bt)\), \(d=\sinh(bt)\), and
+\(e=e^{i\omega t}\), the homogeneous lift is
+\begin{equation}
+ g_s(t)=P^*W_s(e^t)P
+ =\begin{pmatrix} ec&0&ed\\0&e^{-2}&0\\ed&0&ec\end{pmatrix}.
+ \label{eq:g}
+\end{equation}
+For \(v(z)=(z_1,z_2,1)^T\), define \(\phi_t\) and \(j_t\) by
+\(g_s(t)v(z)=j_t(z)v(\phi_t z)\). Explicitly,
+\begin{equation}
+ \phi_t(z)=\left(
+  \frac{cz_1+d}{dz_1+c},\frac{e^{-3i\omega t}z_2}{dz_1+c}
+ \right),\qquad j_t(z)=e^{i\omega t}(dz_1+c).
+ \label{eq:phi}
+\end{equation}
+The denominator has no zeros in the ball because \(c>|d|\).
+
+\subsection{Noncompact reproduction and the Jacobian}
+
+Preservation of \(\operatorname{diag}(1,1,-1)\) gives
+\begin{equation}
+ 1-\ip{\phi_t z}{\phi_t w}
+ =\frac{1-\ip{z}{w}}{j_t(z)\overline{j_t(w)}}.
+ \label{eq:ball-identity}
+\end{equation}
+Substitution in \eqref{eq:kernel} proves the exact identity
+\begin{equation}
+ j_t(z)^{-3}\overline{j_t(w)}^{-3}
+ K_-(\phi_t z,\phi_t w)=K_-(z,w).
+ \label{eq:ball-covariance}
+\end{equation}
+Differentiating \eqref{eq:phi} also gives
+\begin{equation}
+ \det_{\C}D\phi_t(z)=j_t(z)^{-3}.
+ \label{eq:jacobian}
+\end{equation}
+With \(\dd\mu_-=2\pi^{-2}\dd V\), the weighted composition operator
+\begin{equation}
+ (\mathcal U_-(t)f)(z)=j_t(z)^{-3}f(\phi_t z)
+ \label{eq:ball-operator}
+\end{equation}
+therefore satisfies
+\begin{equation}
+ \int |\mathcal U_-(t)f(z)|^2\dd\mu_-(z)
+ =\int |f(\phi_t z)|^2|\det_\C D\phi_t(z)|^2\dd\mu_-(z)
+ =\norm f_-^2.
+ \label{eq:ball-norm}
+\end{equation}
+Its domain is the full holomorphic ball space \(A^2(\mathbb B^2,\mu_-)\),
+and its inverse is \(\mathcal U_-(-t)\). Thus this is an actual unitary
+kernel transport for every \(b\). This verifies one real-form transport;
+it does not assert that an arbitrary \(b\) satisfies the whole DRK event.
+
+\subsection{Compact covariance and its exact defect}
+
+Let
+\begin{equation}
+ B_t(z,w)=v(w)^*g_s(t)^*g_s(t)v(z).
+\end{equation}
+The positive Hermitian calculation gives
+\begin{equation}
+ j_t(z)^3\overline{j_t(w)}^3
+ K_+(\phi_t z,\phi_t w)=B_t(z,w)^3.
+ \label{eq:compact-pullback}
+\end{equation}
+This identity is understood in the affine chart where \(j_t\ne0\);
+the expression after clearing the endpoint factors is global.
+
+\begin{theorem}[Kernel-level compatibility criterion]
+\label{thm:kernel-criterion}
+The lift \eqref{eq:g} preserves both kernel evaluations, with their
+specified endpoint factors, for all \(t\in\R\) if and only if
+\(\operatorname{Re}s=1/2\). In the compact chart its defect is
+\begin{equation}
+ \Delta_{+,s}(t;z,w)
+  :=B_t(z,w)^3-(1+\ip{z}{w})^3,
+ \label{eq:compact-defect}
+\end{equation}
+and already at the chart origin,
+\begin{equation}
+ \Delta_{+,s}(t;0,0)=\cosh^3(2bt)-1
+ =6b^2t^2+O(t^4).
+ \label{eq:origin-defect}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The negative evaluation is preserved by \eqref{eq:ball-covariance}.
+At \(z=w=0\),
+\(B_t(0,0)=\norm{g_s(t)v(0)}^2=c^2+d^2=\cosh(2bt)\).
+Consequently compact covariance at any nonzero \(t\) forces \(b=0\).
+For \(b=0\), \(g_s(t)\) is unitary and \(B_t(z,w)=1+\ip{z}{w}\),
+which proves compact covariance everywhere. The Taylor expansion gives
+the last expression.
+\end{proof}
+
+The defect in \eqref{eq:compact-defect} is a discrepancy between kernel
+pairings. It is not the determinant multiplier: \(\det g_s(t)=1\)
+throughout this calculation. It is also not automatically the first
+component coefficient of \(T_K\). Identifying the generated event with
+this kernel pullback is the covariance statement that an arithmetic
+root realization must supply.
+
+For any homogeneous lift \(g\), equality of the two sides of compact
+covariance on the diagonal implies
+\(\norm{gv(z)}^6=\norm{v(z)}^6\). Taking the positive cube root and
+polarizing gives \(g^*g=I\). This derives the positive-form requirement
+from the actual compact kernel, rather than from an assigned packet norm.
+
+\section{Exact reproduction of the proposed radial root readout}
+
+The readout in \cite{Concise} is the scalar germ
+\begin{equation}
+ F_\nu(x)={}_2F_1\left(-\nu,\nu+2;2;\frac{x}{1+x}\right),
+ \qquad x=\norm z^2,\quad \nu=2s-2.
+ \label{eq:radial-germ}
+\end{equation}
+We now apply the compact reproducing integral to this function exactly.
+The measure is
+\begin{equation}
+ \dd\mu_+(w)=\frac{20}{\pi^2}
+   \frac{\dd V(w)}{(1+\norm w^2)^6}.
+ \label{eq:compact-measure}
+\end{equation}
+
+\subsection{The range and its inherited positive pairing}
+
+For \(p=(p_1,p_2)\), \(m=p_1+p_2\le3\), write
+\begin{equation}
+ K_+(z,w)=\sum_{m\le3}\alpha_p z^p\bar w^p,
+ \qquad \alpha_p=\frac{3!}{p_1!p_2!(3-m)!}.
+ \label{eq:finite-kernel}
+\end{equation}
+Here and below a sum indexed by \(m\le3\) runs over both nonnegative
+components of \(p\). Angular integration and the radial beta integral give
+\begin{equation}
+ \int w^p\bar w^q\dd\mu_+(w)
+ =\delta_{pq}\frac{p_1!p_2!(3-m)!}{3!}
+ =\delta_{pq}\alpha_p^{-1}.
+ \label{eq:moments}
+\end{equation}
+Thus \(P_+\) is the orthogonal projection onto the ten-dimensional
+space of holomorphic polynomials of total degree at most three,
+equivalently the section space of \(\mathcal O(3)\). Its pairing is
+\begin{equation}
+ \norm{\sum c_p z^p}_+^2=\sum_{m\le3}\frac{|c_p|^2}{\alpha_p}.
+ \label{eq:polynomial-norm}
+\end{equation}
+This is the positive norm reproduced by the displayed compact kernel.
+An enlarged DRK response space requires the corresponding response
+generation and pairing to be specified as well.
+
+There is a direct test of the distinction between reproduction and
+transport covariance. For the constant section, the polynomial
+\(\mathcal U_+(t)1=j_t^3\) satisfies
+\begin{equation}
+ P_+\bigl(j_t^3\bigr)=j_t^3,\qquad
+ \det g_s(t)=1,\qquad
+ \norm{j_t^3}_+^2=(c^2+d^2)^3=\cosh^3(2bt).
+ \label{eq:reproduction-versus-covariance}
+\end{equation}
+The norm formula follows by expanding \(e^{3i\omega t}(c+dz_1)^3\)
+and using \eqref{eq:polynomial-norm}. Thus exact reproduction inside
+the section space and determinant one both hold at \(b\ne0\), while
+the transport changes the section norm. This is a computation in the
+realized section calculus. Admission of this transport to the full
+DRK event would additionally require its generated-state and
+kernel-covariance conditions; it is not asserted here.
+
+\begin{proposition}[Exact radial return]
+\label{prop:radial-return}
+For \(0<\operatorname{Re}s<1\) and \(\nu=2s-2\),
+\begin{equation}
+ P_+F_\nu(z)=C(\nu),\qquad
+ C(\nu)=\frac{720}{\Gamma(6+\nu)\Gamma(4-\nu)}.
+ \label{eq:radial-return}
+\end{equation}
+In particular, for \(s=\rho\) the proposed scalar root readout returns
+\begin{equation}
+ P_+F_{2\rho-2}
+  =\frac{720}{\Gamma(2\rho+4)\Gamma(6-2\rho)}.
+ \label{eq:root-return}
+\end{equation}
+This is not \(F_{2\rho-2}(\norm z^2)\).
+\end{proposition}
+\begin{proof}
+Since \(F_\nu(\norm w^2)\) is radial, every nonconstant term
+\(\bar w^p\) in \eqref{eq:finite-kernel} integrates to zero under the
+coordinate rotations \(w_j\mapsto e^{i\theta_j}w_j\). The constant
+term gives, using \(\dd V=\pi^2x\dd x\) after angular integration,
+\begin{align}
+ C(\nu)
+ &=20\int_0^\infty \frac{x}{(1+x)^6}F_\nu(x)\dd x
+ \nonumber\\*
+ &=20\int_0^1 y(1-y)^3\,
+   {}_2F_1(-\nu,\nu+2;2;y)\dd y
+ \nonumber\\*
+ &={}_2F_1(-\nu,\nu+2;6;1)
+ =\frac{\Gamma(6)\Gamma(4)}
+  {\Gamma(6+\nu)\Gamma(4-\nu)}.
+ \label{eq:return-integral}
+\end{align}
+Termwise integration is justified absolutely: for the coefficients
+\(a_n\) of the zero-balanced hypergeometric series, \(|a_n|=O(n^{-1})\),
+and the integrated weight is \(O(n^{-4})\). The terminating cases are
+finite sums. The final value is the hypergeometric summation at unity
+\cite[Eq.~15.4.20]{DLMF}.
+Finally,
+\begin{equation}
+ F_\nu(0)=1,\qquad
+ F_\nu'(0)=-\frac{\nu(\nu+2)}2=-2s(s-1),
+ \label{eq:nonconstant}
+\end{equation}
+which is nonzero in the open strip. Hence the returned constant cannot
+equal the original function.
+\end{proof}
+
+The decomposition supplied by this particular integral is
+\begin{equation}
+ F_\nu=C(\nu)\,1+\bigl(F_\nu-C(\nu)\bigr),\qquad
+ P_+\bigl(F_\nu-C(\nu)\bigr)=0.
+ \label{eq:radial-residual}
+\end{equation}
+This residual is nonzero in the strip. The coefficient \(C(\nu)\)
+is the scalar constant-section return of the integral, not a computed
+coefficient of the pair-valued transform \(T_K\). Tensoring this scalar
+readout with a passive finite-dimensional fiber leaves
+\eqref{eq:radial-residual} unchanged component by component.
+
+\subsection{The compact scalar domain}
+
+One could instead place \(F_\nu\) in the scalar metric space on \(\CP\).
+That is a different carrier from the section space in
+\eqref{eq:polynomial-norm}. Up to positive normalization constants its
+radial measure and nonnegative Laplacian are
+\begin{equation}
+ w(x)\dd x=\frac{x}{(1+x)^3}\dd x,\qquad
+ \mathcal C_+=-\frac1{w(x)}\frac{\dd}{\dd x}
+  \left(p(x)\frac{\dd}{\dd x}\right),\qquad
+ p(x)=\frac{x^2}{1+x}.
+ \label{eq:scalar-operator}
+\end{equation}
+This uses the dimensionless Casimir normalization of \cite{Concise};
+the overall factor from the kernel metric does not affect the domain
+or the sign conclusions below. Locally,
+\begin{equation}
+ \mathcal C_+F_\nu=\nu(\nu+2)F_\nu.
+ \label{eq:local-scalar}
+\end{equation}
+
+\begin{proposition}[Finite scalar norm and divergent energy]
+\label{prop:domain}
+For \(0<\operatorname{Re}s<1\), \(\nu=2s-2\), the germ \(F_\nu\)
+has finite nonzero scalar \(L^2\) norm but lies outside the compact
+Laplacian quadratic-form domain. In fact,
+\begin{equation}
+ F_\nu(x)=A(\nu)\log(1+x)+O(1),\quad
+ A(\nu)=\frac1{\Gamma(-\nu)\Gamma(\nu+2)}\ne0,
+ \label{eq:logarithm}
+\end{equation}
+and
+\begin{equation}
+ \int_0^\infty w(x)|F_\nu(x)|^2\dd x<\infty,
+ \qquad
+ \int_0^\infty p(x)|F_\nu'(x)|^2\dd x=\infty.
+ \label{eq:energy}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The hypergeometric parameters satisfy \((-\nu)+(\nu+2)=2\).
+The zero-balanced expansion at unity gives \eqref{eq:logarithm}
+\cite[Eq.~15.4.21]{DLMF}. In the strip both Gamma arguments have
+positive real part, so \(A(\nu)\ne0\). The expansion and its
+derivative give \(F_\nu'(x)=A(\nu)/x+O(x^{-2}\log x)\).
+Since \(w(x)\sim x^{-2}\) and \(p(x)\sim x\), the norm tail is
+integrable while the energy tail is asymptotic to
+\(|A(\nu)|^2\int\dd x/x\). There is no singularity at the origin.
+\end{proof}
+
+The truncation \(\nu=\ell\ge0\) gives global compact radial
+polynomials with eigenvalues \(\ell(\ell+2)\). In contrast, when
+\(s=1/2+i\omega\), equation \eqref{eq:local-scalar} has value
+\(-1-4\omega^2\). The logarithmic boundary behavior explains why
+this local solution is not a negative eigenvector of the nonnegative
+global compact operator. Thus analytic continuation of a local
+response equation does not by itself give operator-domain admission.
+
+\section{Which compact action carries the root character?}
+
+At \(b=0\), the same lift \eqref{eq:g} and node map become
+\begin{equation}
+ g_s(t)=\operatorname{diag}
+  (e^{i\omega t},e^{-2i\omega t},e^{i\omega t}),\qquad
+ \phi_t(z)=(z_1,e^{-3i\omega t}z_2).
+ \label{eq:compact-rotation}
+\end{equation}
+The scalar pullback \(\mathcal V(t)f=f\circ\phi_t\), defined on all
+scalar \(L^2(\CP)\), is unitary because this is an isometry of the
+kernel-generated compact metric. But
+\begin{equation}
+ \mathcal V(t)F_\nu=F_\nu
+ \label{eq:radial-invariance}
+\end{equation}
+for every radial \(F_\nu\), including those with finite scalar norm
+in Proposition~\ref{prop:domain}. The scalar action therefore has
+eigenvalue one on this readout, not \(e^{i\omega t}\) when
+\(\omega\ne0\).
+
+The section action includes the endpoint factor dictated by
+\eqref{eq:compact-pullback}:
+\begin{equation}
+ (\mathcal U_+(t)f)(z)=j_t(z)^3 f(\phi_t z).
+ \label{eq:section-action}
+\end{equation}
+On the degree-three polynomial space it is everywhere defined, and
+at \(b=0\) it is unitary in \eqref{eq:polynomial-norm}. Its monomial
+characters are
+\begin{equation}
+ \mathcal U_+(t)(z_1^{p_1}z_2^{p_2})
+ =e^{3i\omega(1-p_2)t}z_1^{p_1}z_2^{p_2},\qquad
+ p_1+p_2\le3.
+ \label{eq:section-weights}
+\end{equation}
+For the specified lift and scale parameter, none of these characters
+is \(e^{i\omega t}\) when \(\omega\ne0\).
+
+The homogeneous vector representation does have the character
+\(e^{i\omega t}\) on its first coordinate. This distinguishes
+scalar, section, and homogeneous-vector actions explicitly. A response
+construction may retain such a vector fiber, but its pairing, kernel
+return, and connection to an arithmetic root must then be derived.
+Assigning a formal fiber label does not establish these identities.
+Also, when \(\rho^\dagger=1-\bar\rho=\rho\), the two scalar germs
+coincide; two independent packet directions require separately specified
+fiber directions rather than distinct names for that same function.
+
+\subsection{An explicit degree-one compact response}
+
+The homogeneous representation has a concrete compact reproducing
+calculus. Define the polynomial kernel
+\begin{equation}
+ K_+^{(1)}(z,w)=1+\ip{z}{w},\qquad
+ \bigl(K_+^{(1)}(z,w)\bigr)^3=K_+(z,w).
+ \label{eq:linear-kernel}
+\end{equation}
+This is the polynomial cube root normalized to one at \((0,0)\),
+not a pointwise choice of branches of a multivalued function. Its
+homogeneous form is \(W^*Z\); cubing gives the degree-three section
+kernel. It is a derived response kernel, with its own section pairing.
+
+\begin{proposition}[Reproduced homogeneous character]
+\label{prop:linear-response}
+The kernel \(K_+^{(1)}\) reproduces
+\(\mathcal H_+^{(1)}=\operatorname{span}\{1,z_1,z_2\}\) with
+\begin{equation}
+ \dd\mu_+^{(1)}(w)=\frac6{\pi^2}
+     \frac{\dd V(w)}{(1+\norm w^2)^4},\qquad
+ \norm{c_0+c_1z_1+c_2z_2}_{(1)}^2
+     =|c_0|^2+|c_1|^2+|c_2|^2.
+ \label{eq:linear-pairing}
+\end{equation}
+For the lift \eqref{eq:g}, the induced action is
+\begin{equation}
+ (\mathcal U_+^{(1)}(t)f)(z)=j_t(z)f(\phi_t z).
+ \label{eq:linear-action}
+\end{equation}
+It preserves \(\mathcal H_+^{(1)}\) for every \(b\), and it is
+unitary for all \(t\) exactly when \(b=0\). At \(b=0\),
+\begin{equation}
+ \mathcal U_+^{(1)}(t)1=e^{i\omega t}1,
+ \qquad \norm1_{(1)}=1.
+ \label{eq:linear-character}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Angular and radial integration give
+\(\int1\dd\mu_+^{(1)}=1\),
+\(\int w_j\dd\mu_+^{(1)}=0\), and
+\(\int w_j\bar w_k\dd\mu_+^{(1)}=\delta_{jk}\).
+These three moment identities prove reproduction and
+\eqref{eq:linear-pairing}. The denominator in \(f(\phi_t z)\)
+cancels against \(j_t(z)\), giving a linear polynomial. In the
+ordered basis \((z_1,z_2,1)\), its coefficient action is
+\(g_s(t)^T\). The norm is Euclidean in that basis, so unitarity
+is equivalent to \(g_s(t)^*g_s(t)=I\). Alternatively,
+\(\norm{\mathcal U_+^{(1)}(t)1}_{(1)}^2=c^2+d^2\) already
+excludes \(b\ne0\). The diagonal lift at \(b=0\) proves
+\eqref{eq:linear-character}.
+\end{proof}
+
+Thus the desired phase character has an explicitly reproduced,
+finite positive vector in a compact response kernel derived from
+\(K_+\). This construction resolves the representation-type
+mismatch of the scalar radial readout. It does not yet identify
+that vector with a root of \(\mathfrak X\): \(\omega\) is a free
+parameter of the chosen lift here. A single arithmetic transport
+must generate its root characters without choosing a different
+operator for each root. In addition, the pairing in
+\eqref{eq:linear-pairing} is not the restriction of the degree-three
+pairing: \(\norm{z_j}_{(1)}^2=1\), whereas
+\(\norm{z_j}_+^2=1/3\). An implementation by the full \(T_K\)
+must specify how this derived kernel and pairing occur in its
+produced state while the maintained kernel remains \(K\).
+
+\section{The retained arithmetic identification}
+
+The denominator construction in \cite{Concise} uses
+\(M=(\mathbb Z[i]\setminus\{0\})/\mathbb Z[i]^\times\),
+\(Ne_{[q]}=|q|^2e_{[q]}\), and all Gaussian prime-ideal classes.
+With that construction retained, its exact identities are
+\begin{align}
+ D_-(s)^{-1}
+ &=\operatorname{Tr}N^{-s}
+ =\sum_{[q]\in M}|q|^{-2s}
+ =\zeta_{\mathbb Q(i)}(s), &&\operatorname{Re}s>1,\\
+ D_+(s)^{-1}&=\pi^{-s}\Gamma(s), &&\operatorname{Re}s>0.
+\end{align}
+The completed scalar function is consequently
+\begin{equation}
+ \mathfrak X_K(s)=s(s-1)D_+(s)^{-1}D_-(s)^{-1}
+ =s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s).
+ \label{eq:arithmetic}
+\end{equation}
+The theta continuation in that manuscript makes it entire of order at
+most one, with the functional and reality symmetries and the usual
+\(O(T\log T)\) zero count. This arithmetic identification is carried
+forward. The following operator represents this same identified function.
+
+The earlier normal resonance construction \cite{Resonance} already
+provides a characteristic determinant without assuming the critical
+line. We use its full zero multiset here so that the reciprocal pairing,
+multiplicities, and arithmetic test transport can all be written on
+one common domain. It is a spectral realization of
+\eqref{eq:arithmetic}; its positive compact geometric interpretation
+must be tested rather than inferred from the identity alone.
+
+\section{One complete arithmetic root representation}
+
+Let \(\mathcal Z\) be the nontrivial zero multiset of \(\mathfrak X_K\),
+with a separate index for each occurrence of a multiple zero. Put
+\begin{equation}
+ z_\rho=\rho-\tfrac12=b_\rho+i\gamma_\rho,\qquad
+ \mathcal H_0=\ell^2(\mathcal Z),\qquad |b_\rho|<\tfrac12.
+\end{equation}
+In this section inner products are conjugate-linear in the first
+variable. Define
+\begin{align}
+ \mathsf H e_\rho&=-iz_\rho e_\rho,\qquad
+ \operatorname{Dom}\mathsf H
+ =\left\{c:\sum_\rho |z_\rho|^2|c_\rho|^2<\infty\right\},
+ \label{eq:normal-model}\\
+ \mathsf A e_\rho&=\gamma_\rho e_\rho,\qquad
+ \mathsf B e_\rho=b_\rho e_\rho,\qquad
+ \mathsf H=\mathsf A-i\mathsf B.
+ \label{eq:real-parts}
+\end{align}
+Here \(\mathsf A\) is self-adjoint on the corresponding maximal
+diagonal domain, \(\mathsf B\) is bounded self-adjoint, and they
+strongly commute. This reference positive norm is explicit. It is not
+declared to be the inherited compact response norm.
+
+\begin{theorem}[Exact normalized characteristic determinant]
+\label{thm:characteristic}
+The operator \(\mathsf H\) is closed and normal. For a real \(s_*>1\),
+the bounded pencil
+\begin{equation}
+ \mathcal L(s)=
+ (\mathsf H+i(s-\tfrac12)I)
+ (\mathsf H+i(s_*-\tfrac12)I)^{-1}
+ \label{eq:pencil}
+\end{equation}
+satisfies \(\mathcal L(s)-I\in\mathcal S_2\), and
+\begin{equation}
+ e^{(s-s_*)\mathfrak X_K'(s_*)/\mathfrak X_K(s_*)}
+ \det{}_2\mathcal L(s)
+ =\frac{\mathfrak X_K(s)}{\mathfrak X_K(s_*)}.
+ \label{eq:exact-characteristic}
+\end{equation}
+At every root \(\rho\), its basis vectors belong to
+\(\operatorname{Dom}\mathsf H\), and
+\(\dim\ker\mathcal L(\rho)\) is the order of that zero.
+\end{theorem}
+\begin{proof}
+Closedness and normality follow from the maximal diagonal domain.
+The strip and the zero count give
+\(\sum_\rho |s_*-\rho|^{-2}<\infty\). The entries of the bounded
+pencil and its regularized determinant are therefore
+\begin{align}
+ \mathcal L(s)e_\rho&=\frac{s-\rho}{s_*-\rho}e_\rho,\\
+ \det{}_2\mathcal L(s)
+ &=\prod_\rho\left(1+\frac{s-s_*}{s_*-\rho}\right)
+      e^{-(s-s_*)/(s_*-\rho)}.
+\end{align}
+Hadamard factorization at the regular point \(s_*\), for an entire
+function of order at most one, gives exactly
+\eqref{eq:exact-characteristic} \cite{Hadamard}. The product has
+logarithmic derivative zero at \(s_*\), fixing the displayed
+exponential. Every zero occurrence has its own diagonal coordinate;
+these coordinates, and only these, vanish at that root. No simplicity
+or Jordan-chain assertion is used.
+\end{proof}
+
+Define one scale group on all roots by
+\begin{equation}
+ \mathsf D(t)=e^{i\mathsf Ht}
+ =e^{i\mathsf At}e^{\mathsf Bt},\qquad
+ \mathsf D(t)e_\rho=e^{z_\rho t}e_\rho.
+ \label{eq:global-scale}
+\end{equation}
+It is bounded, boundedly invertible, and strongly continuous, with
+\(\norm{\mathsf D(t)}\le e^{|t|/2}\). These facts follow from the
+boundedness of \(\mathsf B\), the unitary group of \(\mathsf A\),
+and their strong commutation. Thus the roots remain actual eigenmodes
+of one complete operator, including any off-line roots if they exist.
+
+\subsection{The exact reciprocal Hermitian form}
+
+Let \(\rho^\dagger=1-\bar\rho\) and pair equal multiplicity indices.
+The resulting linear permutation
+\begin{equation}
+ \mathsf J e_\rho=e_{\rho^\dagger},\qquad
+ \mathsf J^*=\mathsf J,\quad \mathsf J^2=I,
+ \qquad [f,h]=\ip{f}{\mathsf Jh}_0
+ \label{eq:reciprocal-form}
+\end{equation}
+is determined by the functional and reality symmetries of the same
+arithmetic function. It is distinct from the geometric complex
+structure \(J_K\).
+
+\begin{proposition}[Exact reciprocal covariance]
+\label{prop:J}
+The full scale group obeys
+\begin{equation}
+ \mathsf D(t)^*\mathsf J\mathsf D(t)=\mathsf J,\qquad
+ \mathsf H^*\mathsf J=\mathsf J\mathsf H
+ \label{eq:J-covariance}
+\end{equation}
+with equality of operator domains in the second identity.
+The form \([\ ,\ ]\) is positive on the full root space exactly
+when every root lies on the critical line.
+\end{proposition}
+\begin{proof}
+Since \(z_{\rho^\dagger}=-\bar z_\rho\), the paired exponential
+factors satisfy \(\overline{e^{z_\rho t}}e^{z_{\rho^\dagger}t}=1\).
+Also \(|z_{\rho^\dagger}|=|z_\rho|\), so \(\mathsf J\) preserves
+the maximal operator domain. These prove both identities. An off-line
+pair has matrix \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\)
+and a negative direction \(e_\rho-e_{\rho^\dagger}\). On the line,
+each occurrence is fixed by \(\dagger\), and \(\mathsf J=I\).
+\end{proof}
+
+Each pair extends to the three-coordinate lift \eqref{eq:W} by the
+determinant-closing phase. Its determinant remains one regardless of
+\(b_\rho\). This statement concerns each finite homogeneous packet;
+an infinite-dimensional determinant of \(\mathsf D(t)\) is not used.
+
+\section{The arithmetic test response and its actual pairing}
+
+For \(h\in C_c^\infty(\R)\), put
+\begin{equation}
+ M_h(z)=\int_\R e^{zu}h(u)\dd u,\qquad
+ (\mathcal T h)_\rho=M_h(z_\rho),\qquad
+ (\tau_t h)(u)=h(u-t).
+ \label{eq:test-map}
+\end{equation}
+Integration by parts makes \(M_h\) rapidly decreasing on the fixed
+vertical arithmetic strip. Therefore \(\mathcal T h\in\mathcal H_0\)
+and in every polynomial domain of \(\mathsf H\). A change of variables
+now proves the complete intertwining, with no dropped root:
+\begin{equation}
+ \mathcal T\tau_t h=\mathsf D(t)\mathcal T h.
+ \label{eq:exact-test-intertwiner}
+\end{equation}
+
+The inherited explicit formula \cite{Faithful,Joint} fixes the pairing.
+Let \(\widehat h(\xi)=\int h(u)e^{-i\xi u}\dd u\),
+\(a_\pm(h)=\int e^{\pm u/2}h(u)\dd u\), and
+\(w(\xi)=2(\operatorname{Re}\psi(1/2+i\xi)-\log\pi)\).
+For Gaussian prime-ideal powers set
+\(x_e=m\log N\mathfrak p\), \(\ell_e=\log N\mathfrak p\).
+Then the exact arithmetic form is
+\begin{align}
+ Q[h,k]={}&\frac1{2\pi}\int_\R
+   w(\xi)\overline{\widehat h(\xi)}\widehat k(\xi)\dd\xi
+ +\overline{a_+(h)}a_-(k)+\overline{a_-(h)}a_+(k)\nonumber\\
+ &-\sum_e\ell_e e^{-x_e/2}
+    \ip{h}{(\tau_{x_e}+\tau_{-x_e})k}_{L^2}.
+ \label{eq:arithmetic-form}
+\end{align}
+The sum is finite for a fixed pair of compact tests; it retains the
+ramified norm-2, twice-occurring split-prime, and inert norm-\(p^2\)
+contributions with their full weights. Polarizing the explicit formula
+in the same Mellin convention gives
+\begin{equation}
+ Q[h,k]=\sum_\rho
+   \overline{M_h(-\bar z_\rho)}M_k(z_\rho)
+ =[\mathcal T h,\mathcal T k].
+ \label{eq:exact-arithmetic-pairing}
+\end{equation}
+Absolute convergence follows from rapid strip decay and the zero count.
+The last equality is a direct calculation using \eqref{eq:reciprocal-form}.
+In particular, \(Q\) has not been replaced by
+\(\ip{\mathcal T h}{\mathcal T k}_0\). Such a replacement would change
+its off-line terms. Equations \eqref{eq:exact-test-intertwiner} and
+\eqref{eq:exact-arithmetic-pairing} repair the arithmetic representation:
+the complete scale action and the exact arithmetic pairing coexist on
+one specified domain.
+
+\subsection{One test that retains every root}
+
+Use the faithful test constructed in \cite{Faithful}. For precision,
+choose \(r=1/32\), let \(h_j=r2^{-j-1}\), and convolve the reflected
+pairs of normalized densities
+\[
+ u_j(u)=\frac{e^u}{2\sinh h_j}\,\mathbf1_{[-h_j,h_j]}(u),
+ \qquad g=*_{j\ge1}(u_j*\widetilde u_j),\quad
+ \widetilde u_j(u)=u_j(-u).
+\]
+The result is real, even, nonnegative, smooth, supported in \([-r,r]\),
+and has integral one. Its transform is
+\begin{equation}
+ M(z)=\prod_{j\ge1}
+ \frac{\operatorname{sinhc}(h_j(1+z))
+       \operatorname{sinhc}(h_j(1-z))}
+      {\operatorname{sinhc}(h_j)^2},\qquad
+ \operatorname{sinhc}(z)=\frac{\sinh z}{z}.
+ \label{eq:faithful}
+\end{equation}
+The value at zero is interpreted continuously. The factors differ from
+one by a summable sequence uniformly on compact sets, and their zeros
+have real part \(\pm1\). Hence \(M\) has no zeros on
+\(|\operatorname{Re}z|\le1/2\). Smoothness follows by retaining any
+finite number of factors to bound its Fourier transform by arbitrarily
+high inverse powers, as proved in \cite{Faithful}. This test is chosen
+before any zero location is known.
+
+For \(v=\mathcal Tg\), every root coordinate is nonzero and
+\(\norm v_0<\infty\). Since
+\(M(-\bar z)=\overline{M(z)}\), the exact orbit is
+\begin{equation}
+ C_g(t):=Q[g,\tau_tg]
+ =[v,\mathsf D(t)v]
+ =\sum_\rho M(z_\rho)^2e^{z_\rho t}.
+ \label{eq:faithful-orbit}
+\end{equation}
+For \(\operatorname{Re}w>1/2\), termwise Laplace transformation gives
+\begin{equation}
+ \int_0^\infty e^{-wt}C_g(t)\dd t
+ =\sum_\rho\frac{M(z_\rho)^2}{w-z_\rho}.
+ \label{eq:all-poles}
+\end{equation}
+The sum extends meromorphically, normally away from its poles. At a
+distinct root \(\rho\), the residue is
+\(m_\rho M(z_\rho)^2\ne0\). Thus the repaired representation retains
+every root and its multiplicity. The residue argument does not presume
+that the root lies on the line.
+
+\section{The compact preservation test}
+
+The complete representation provides an explicit positive reference
+norm and an explicit preserved reciprocal form. Their roles cannot be
+interchanged. The following calculation measures growth in the
+reference norm, without first declaring it to be the compact norm.
+
+\begin{theorem}[A faithful nonnegative preservation defect]
+\label{thm:faithful-defect}
+For \(v=\mathcal Tg\) above, define
+\begin{equation}
+ E_g(t)=\norm{\mathsf D(t)v}_0^2-\norm v_0^2.
+\end{equation}
+Then
+\begin{align}
+ E_g(t)&=\sum_\rho |M(z_\rho)|^2
+       \bigl(\cosh(2b_\rho t)-1\bigr)\ge0,
+ \label{eq:faithful-defect}\\
+ E_g(t)&\ge2t^2\norm{\mathsf Bv}_0^2,\qquad
+ E_g''(0)=4\norm{\mathsf Bv}_0^2.
+ \label{eq:coercive-defect}
+\end{align}
+For any \(t\ne0\), the equality \(E_g(t)=0\) is equivalent to
+\(b_\rho=0\) for every arithmetic root.
+\end{theorem}
+\begin{proof}
+Direct evaluation of the norm gives
+\(E_g(t)=\sum_\rho |M(z_\rho)|^2(e^{2b_\rho t}-1)\).
+The reciprocal involution changes \(b_\rho\) to \(-b_\rho\)
+and leaves \(|M(z_\rho)|\) unchanged. Averaging these equal sums
+gives \eqref{eq:faithful-defect}. Boundedness of \(b_\rho\) and
+\(v\in\ell^2\) justify the sum and differentiation. The elementary
+inequality \(\cosh x-1\ge x^2/2\) proves
+\eqref{eq:coercive-defect}. Every weight is strictly positive, so
+no off-line root can be hidden by cancellation in this defect.
+\end{proof}
+
+This formula extends the earlier resonance-pair defect
+\(4\sinh^2(t\mathsf B)\) of \cite{Resonance} to one faithful vector
+whose preserved reciprocal pairing is exactly the arithmetic response.
+It does not prove that the defect vanishes.
+
+\subsection{Why determinant one does not remove the defect}
+
+On one packet,
+\begin{equation}
+ W_\rho(e^t)=\operatorname{diag}
+  (e^{(b+i\gamma)t},e^{(-b+i\gamma)t},e^{-2i\gamma t})
+\end{equation}
+still has determinant one when \(b\ne0\). Its positive squared-norm
+trace is
+\begin{equation}
+ \operatorname{Tr}(W_\rho(e^t)^*W_\rho(e^t))-3
+ =2\cosh(2bt)-2=4\sinh^2(bt).
+ \label{eq:det-vs-norm}
+\end{equation}
+The determinant cancels the growth factors multiplicatively. It does
+not cancel their positive norm excess. For example \(b=1/10\),
+\(t=1\) gives a strictly positive excess while the determinant is
+exactly one. This is a test of that algebraic implication, not an
+assertion that such a value is an arithmetic root or a complete DRK
+closure event.
+
+The same issue appears infinitesimally. If a positive response metric
+\(G\) made the arithmetic generator symmetric on its eigenvectors,
+then at a root coordinate it would require
+\begin{equation}
+ 0=\bigl(\mathsf H^*G-G\mathsf H\bigr)_{\rho\rho}
+   =2i b_\rho G_{\rho\rho},\qquad G_{\rho\rho}>0.
+ \label{eq:metric-equation}
+\end{equation}
+Solving the full positive metric equation is therefore substantive;
+assigning its solution would already exclude every off-line root.
+Likewise, replacing \(\mathsf H=\mathsf A-i\mathsf B\) by the
+self-adjoint \(\mathsf A\) changes the characteristic roots to
+\(1/2+i\gamma_\rho\). It preserves the original determinant only
+if the defect has already been shown to vanish.
+
+\subsection{The exact compact identity that would finish}
+
+\begin{theorem}[Full joint closure leaves no defect]
+\label{thm:joint-closure}
+Suppose the complete arithmetic root representation has a faithful
+linear readout \(R\), defined on the finite span of its root vectors,
+into a positive compact-kernel response space. Suppose
+every \(Re_\rho\) has finite nonzero norm and the same exact scale
+transport satisfies
+\begin{equation}
+ \mathcal U_K(t)Re_\rho=R\mathsf D(t)e_\rho,
+ \qquad \mathcal U_K(t)^*\mathcal U_K(t)=I
+ \quad\text{for every root and every real }t.
+ \label{eq:full-joint-closure}
+\end{equation}
+Then every arithmetic root lies on the critical line. The
+determinant-one packets preserve both forms, and the full faithful
+defect \(E_g(t)\) is identically zero.
+\end{theorem}
+\begin{proof}
+For each root, \eqref{eq:full-joint-closure} gives
+\[
+ \norm{Re_\rho}_K^2
+ =\norm{\mathcal U_K(t)Re_\rho}_K^2
+ =e^{2b_\rho t}\norm{Re_\rho}_K^2.
+\]
+The finite positive norm is nonzero, hence \(b_\rho=0\).
+Theorem~\ref{thm:packet} gives simultaneous form preservation,
+and \eqref{eq:faithful-defect} gives \(E_g(t)=0\).
+\end{proof}
+
+Thus a fully closed joint DRK realization cannot retain this defect.
+The defect calculated above is a test of the proposed representation's
+admission to that realization. The required premise is
+\eqref{eq:full-joint-closure} for the complete arithmetic root space.
+The scalar arithmetic identification fixes the function and all its
+roots, but does not itself provide the map \(R\) or this covariance
+identity. Restricting admission to the roots for which that identity
+holds would not establish the required statement for every root.
+
+The finite degree-one kernel supplies the correct representation type,
+but its three-dimensional space cannot contain the complete arithmetic
+response. The orbit in \eqref{eq:all-poles} has infinitely many distinct
+poles. An orbit of a finite-dimensional strongly continuous group has
+a rational Laplace transform with finitely many poles. This remains
+true with Jordan blocks. Thus a full compact realization must use
+an infinite response space.
+
+Let \(\mathcal U_K(t)\) be an actually constructed unitary group in
+the positive compact response pairing. A sufficient identity is
+\begin{equation}
+ \ip{V}{\mathcal U_K(t)V}_K=C_g(t)
+ \quad\text{for every }t\in\R,
+ \qquad 0<\norm V_K<\infty.
+ \label{eq:compact-orbit-target}
+\end{equation}
+Every arithmetic term on the right is already fixed by
+\eqref{eq:arithmetic-form}. No new arithmetic identification is needed.
+
+\begin{theorem}[What the compact orbit identity proves]
+\label{thm:final-criterion}
+If \eqref{eq:compact-orbit-target} is derived from the compact
+kernel response, every nontrivial zero of \(\mathfrak X_K\) lies
+on \(\operatorname{Re}s=1/2\).
+\end{theorem}
+\begin{proof}
+Unitarity and Cauchy--Schwarz give \(|C_g(t)|\le\norm V_K^2\).
+Consequently the Laplace integral in \eqref{eq:all-poles} is
+holomorphic for \(\operatorname{Re}w>0\). An arithmetic root with
+\(\operatorname{Re}z_\rho>0\) would give a nonzero pole there,
+contradicting analytic continuation from \(\operatorname{Re}w>1/2\).
+The reciprocal symmetry excludes negative real parts as well.
+\end{proof}
+
+The constructed identity \eqref{eq:faithful-orbit} has the
+reciprocal form \([\ ,\ ]\) on its left. It is not
+\eqref{eq:compact-orbit-target}. Proving that these are the same
+positive compact pairing is the remaining representation problem.
+The earlier boundary intertwiner \cite{Boundary} and joint Gram
+construction \cite{Joint} are relevant constructions, but neither
+establishes that global pairing identity. All-width positivity of
+the translated matrices \([C_g(t_j-t_i)]\) is exactly equivalent
+to it at the abstract Hilbert-space level \cite{Faithful}; the
+compact geometric realization is additional structure.
+
+Finally,
+\begin{equation}
+ \zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4}).
+ \label{eq:factorization}
+\end{equation}
+This is the conductor-four cyclotomic factorization
+\cite[Theorem~19.15]{Sutherland}. The other factors in
+\eqref{eq:arithmetic} are zero-free in the open strip. Confinement
+of the complete arithmetic zero set would therefore prove classical
+RH and the corresponding assertion for the Dirichlet beta factor.
+
+\section{Conclusion}
+
+The arithmetic scalar identification is retained, and the repaired
+normal representation has its exact characteristic determinant,
+every root eigenvector, all multiplicities, and one complete scale
+group. Its test map intertwines with translation exactly. Its
+preserved reciprocal pairing equals the full arithmetic pairing,
+including the prime-ideal terms.
+
+The compact positive pairing is the remaining issue. The faithful
+norm defect is an explicit nonnegative sum with a strictly positive
+weight at every root. Determinant one does not make that sum zero.
+The degree-one compact response repairs the representation type
+of the scalar radial ansatz, but cannot by itself represent the
+infinite arithmetic response. The global positive compact orbit
+identity \eqref{eq:compact-orbit-target} has not been derived here.
+Accordingly, this revision repairs the complete arithmetic
+representation but does not complete a proof of the Riemann Hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{DRK} K. J. Kreder III,
+\emph{The Distinguished Reproducing Kernel}, hybrid manuscript,
+June 2026, \texttt{no-free-parameters-hybrid.tex}.
+Definitions of generated admissibility, reproductive closure, and
+exact kernel return.
+\bibitem{Concise} K. J. Kreder III,
+\emph{Exact Spectral Closure of the \(\CH/\CP\) Compact Dual},
+August 2026 manuscript,
+\texttt{main-grassroots-drk-spectral-closure.tex}.
+\bibitem{Boundary} K. J. Kreder III,
+\emph{A Kernel-Derived Casimir Intertwiner: Boundary transport,
+operator domains, and arithmetic admission}, September 2026,
+\texttt{main-casimir-boundary-intertwiner.tex}.
+\bibitem{Resonance} K. J. Kreder III,
+\emph{Exact Pair-Valued Closure for the Distinguished Reproducing Kernel
+on the Compact Dual}, August 2026,
+\texttt{main-zeta-gamma-proper-root-lift-audit.tex}; sections on the
+normal resonance operator and positive resonance-pair defect.
+\bibitem{Faithful} K. J. Kreder III,
+\emph{One Faithful Packet for Unbounded Arithmetic Closure},
+September 2026, \texttt{main-faithful-packet-cancellation.tex}.
+\bibitem{Joint} K. J. Kreder III,
+\emph{Joint Gram Identities for the Compact-Dual Arithmetic Response},
+September 2026, \texttt{main-joint-gram-identity.tex}.
+\bibitem{Hadamard} C. T. McMullen,
+\emph{Advanced Complex Analysis}, Harvard Math 213a course notes,
+Theorem 3.7 (Hadamard factorization).
+\url{https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/10/html/home/course/course.pdf}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\S15.4(ii), hypergeometric summation and the zero-balanced limit;
+\S15.8(ii), continuation at an integer exponent difference.
+\url{https://dlmf.nist.gov/15.4.ii};
+\url{https://dlmf.nist.gov/15.8.ii}.
+\bibitem{Sutherland} A. V. Sutherland,
+\emph{Number Theory I}, MIT 18.785, Lecture 19, Fall 2016,
+Theorem 19.15.
+\url{https://math.mit.edu/classes/18.785/2016fa/LectureNotes19.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sinhc}{\operatorname{sinhc}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{One Faithful Packet for Unbounded Arithmetic Closure\\
+\large A zero-free test transform and the remaining prime cancellation}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one real, even, nonnegative compactly supported smooth test
+packet whose bilateral Laplace transform has no zeros in the closed
+arithmetic strip. Its translated covariance retains every arithmetic
+resonance. An exact Laplace-transform argument proves that its exponential
+growth rate equals the largest real displacement of an arithmetic zero
+from the critical line. Consequently, a subexponential bound on this single
+covariance is equivalent to positivity of the full arithmetic Gram form.
+We express the bound as one explicit weighted prime-ideal-power remainder
+and give a sufficient compact-kernel orbit identity that would establish it.
+Any such realization needs a smooth vector with no exponential spectral
+moment. The orbit identity and the required unbounded remainder bound
+are not proved here. Finite-displacement computations are diagnostics only.
+\end{abstract}
+
+\section{The unchanged arithmetic form}
+
+Let $Z(s)=\zeta_{\mathbb Q(i)}(s)$ and
+$\Xi(s)=s(s-1)\pi^{-s}\Gamma(s)Z(s)$. We use the unconditional
+explicit formula developed in the companion notes \cite{Trace,Unbounded}.
+Its hypotheses are analytic continuation, the functional equation and
+the usual $O(T\log T)$ zero count. No critical-line assumption is used.
+For its nontrivial zeros, counted with multiplicity, write
+\[
+ z_\rho=\rho-\tfrac12,\qquad
+ |\operatorname{Re}z_\rho|\le\tfrac12.
+\]
+The multiset is invariant under $z\mapsto-z$ and conjugation.
+
+All Hilbert inner products below are conjugate-linear in the first entry.
+For compact tests, $\widehat h(\xi)=\int h(u)e^{-i\xi u}\dd u$ and
+$\tau_t h(u)=h(u-t)$. The arithmetic form is
+\begin{align}
+ Q[h,k]={}&\frac1{2\pi}\int_\R
+  w(\xi)\overline{\widehat h(\xi)}\widehat k(\xi)\dd\xi
+  +\overline{a_+(h)}a_-(k)+\overline{a_-(h)}a_+(k)\notag\\
+ &-\sum_e\ell_e e^{-x_e/2}
+       \ip{h}{(\tau_{x_e}+\tau_{-x_e})k}, \label{eq:Q}\\
+ w(\xi)={}&2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),
+ \quad a_\pm(h)=\int e^{\pm u/2}h(u)\dd u.\notag
+\end{align}
+Here $e=(\mathfrak p,m)$ runs through Gaussian prime-ideal powers,
+$x_e=m\log N\mathfrak p$ and $\ell_e=\log N\mathfrak p$.
+Every sum on a fixed compact pair is finite. The common divergent
+diagonal anchor has already cancelled; no off-diagonal term is deleted.
+
+For a real even $g\in C_c^\infty([-r,r])$, set
+\begin{equation}
+ M(z)=\int e^{zu}g(u)\dd u,\quad
+ R_g(u)=\int g(v)g(v-u)\dd v,\quad C_g(t)=Q[g,\tau_tg].
+ \label{eq:packet}
+\end{equation}
+The arithmetic expression defines $C_g$ without assuming $Q\ge0$.
+The explicit formula gives
+\begin{equation}
+ C_g(t)=\sum_\rho M(z_\rho)^2e^{z_\rho t}. \label{eq:resonances}
+\end{equation}
+Indeed, the Fourier transform of the autocorrelation evaluates to
+$\widehat g(\lambda)^2=M(-i\lambda)^2$, and the translated test supplies
+the exponential. Reindexing by $z\mapsto-z$ fixes the displayed sign.
+The sum and each of its real-$t$ derivatives converge normally on compact
+sets: $M$ decays faster than every power in the fixed vertical strip,
+while the zero count is $O(T\log T)$.
+At an off-line zero the coefficient $M(z_\rho)^2$ need not be real or
+positive. It must not be replaced by $|M(z_\rho)|^2$.
+
+\section{A test packet with no blind frequencies}
+
+Fix $r>0$; the numerical diagnostic uses $r=1/4$.
+For $j\ge1$ put
+\[
+ h_j=r2^{-j-1},\qquad
+ u_j(t)=\frac{e^t}{2\sinh h_j}\,\mathbf1_{[-h_j,h_j]}(t),
+ \qquad v_j=u_j*\widetilde u_j,
+ \quad\widetilde u_j(t)=u_j(-t).
+\]
+Each $u_j$ is a probability density. The density $v_j$ is real, even,
+nonnegative and supported in $[-2h_j,2h_j]$. Define
+\begin{equation}
+ g=v_1*v_2*v_3*\cdots . \label{eq:probe}
+\end{equation}
+The number one in $e^t$ only defines this test packet. Any fixed tilt
+larger than $1/2$ would move the transform zeros outside the arithmetic
+strip. It changes neither the kernel nor any coefficient of \eqref{eq:Q}.
+
+\begin{theorem}[Explicit faithful transform]\label{thm:probe}
+The convolution \eqref{eq:probe} exists as a probability density in
+$C_c^\infty([-r,r])$. Its transform is
+\begin{equation}
+ \boxed{M(z)=\prod_{j=1}^\infty
+ \frac{\sinhc(h_j(1+z))\sinhc(h_j(1-z))}{\sinhc(h_j)^2},
+ \qquad \sinhc(w)=\frac{\sinh w}{w},\quad\sinhc(0)=1.}
+ \label{eq:product}
+\end{equation}
+It is entire and even, with $M(0)=1$. It has no zeros for
+$|\operatorname{Re}z|<1$, in particular none in the closed arithmetic
+strip. For every real $\xi$,
+\begin{equation}
+ \widehat g(\xi)=M(i\xi)
+ =\prod_{j=1}^\infty
+ \frac{\sinh^2h_j+\sin^2(h_j\xi)}{(1+\xi^2)\sinh^2h_j}>0.
+ \label{eq:fourier}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The finite convolutions have total mass one and support in $[-r,r]$,
+since $2\sum_jh_j=r$. Their transforms are the finite products in
+\eqref{eq:product}, obtained by integrating $e^{(1+z)t}$ on each interval
+and multiplying by the reflected factor.
+Each factor is $1+O_K(h_j^2)$ uniformly on every compact $K\subset\C$.
+Thus the products converge locally uniformly, and the compactly supported
+probability measures converge weakly to the measure with that transform.
+
+For real $\xi$, each factor is the squared modulus of the characteristic
+function of $u_j$, hence is at most one. The first $n$ factors bound the
+whole product by $C_n(1+|\xi|)^{-2n}$. Fourier inversion therefore gives
+a smooth density with compact support. The same rapid vertical decay
+holds in every fixed real strip, by retaining finitely many factors and
+bounding the remainder by the compact support of its probability measure.
+
+The zeros of the $j$th factor are
+$z=-1+i\pi k/h_j$ and $z=1+i\pi k/h_j$, with nonzero integers $k$.
+The values at $z=\pm1$ are removable and nonzero.
+On a compact set avoiding these zeros, summability of the factor
+deviations proves that the limiting product is nonzero.
+This proves the zero-free strip; \eqref{eq:fourier} follows from
+$\sinh(h(1+i\xi))\sinh(h(1-i\xi))
+=\sinh^2h+\sin^2(h\xi)$.
+\end{proof}
+
+The tilt is important: ordinary symmetric-box convolutions have sinc
+zeros on the real frequency axis. They can erase spectral information.
+The packet \eqref{eq:probe} erases none of the frequencies in question.
+There is no uniform positive lower bound on $M(i\xi)$ as
+$|\xi|\to\infty$; faithful does not mean numerically well-conditioned.
+
+For a finite product $M_J$, the omitted product obeys
+\begin{equation}
+ \left|\frac{M(z)}{M_J(z)}-1\right|
+ \le \exp\left(\frac{r^2|z|^2}{6}\,4^{-J}
+                     e^{2h_{J+1}|z|}\right)-1, \label{eq:producttail}
+\end{equation}
+where $M_J(z)\ne0$; the analogous absolute bound uses $|M_J(z)|$.
+Indeed, a centered random variable of magnitude at most $2h_j$ gives
+$|\int e^{zt}v_j(t)\dd t-1|\le2h_j^2|z|^2e^{2h_j|z|}$, and
+$\sum_{j>J}h_j^2=r^2 4^{-J}/12$.
+
+\section{Unbounded growth detects every off-line root}
+
+For the remainder of the note, $g$ is the single packet
+\eqref{eq:probe}. No arithmetic roots are used to choose it.
+
+\begin{theorem}[Exact growth exponent]\label{thm:growth}
+Define
+\[
+ b=\sup_\rho\left|\operatorname{Re}\rho-\tfrac12\right|,
+ \qquad
+ \beta_g=\limsup_{t\to+\infty}
+        \frac{\log(1+|C_g(t)|)}t .
+\]
+Then $\beta_g=b$.
+\end{theorem}
+\begin{proof}
+The coefficients in \eqref{eq:resonances} are absolutely summable.
+The strip and functional symmetries give
+$|C_g(t)|\le e^{bt}\sum_\rho|M(z_\rho)|^2$ for $t\ge0$.
+Therefore $0\le\beta_g\le b$.
+
+For $\operatorname{Re}w>b$, termwise integration is valid and gives
+\begin{equation}
+ \int_0^\infty e^{-wt}C_g(t)\dd t
+ =\sum_\rho\frac{M(z_\rho)^2}{w-z_\rho}. \label{eq:laplace}
+\end{equation}
+The right side extends meromorphically to the plane, normally away from
+its discrete poles. At a distinct $z_0=z_\rho$, its residue is
+$m_\rho M(z_0)^2\ne0$, where $m_\rho$ is the positive zero multiplicity.
+Distinct roots cannot cancel this residue, and coincident roots add it.
+
+If $\beta_g<b$, choose a zero with
+$\operatorname{Re}z_\rho>\beta_g$, using the symmetry $z\mapsto-z$.
+The definition of the limsup makes the left side of \eqref{eq:laplace}
+holomorphic throughout $\operatorname{Re}w>\beta_g$.
+Analytic continuation from $\operatorname{Re}w>b$ then contradicts the
+nonzero pole at that root. Thus $\beta_g\ge b$.
+\end{proof}
+
+This argument does not assume that a most distant zero is attained,
+that zeros are simple, or that oscillatory terms have a pointwise sign.
+It uses a pole that cannot be removed by the chosen test transform.
+
+\begin{theorem}[One packet suffices for full positivity]\label{thm:equivalence}
+The following statements are equivalent:
+\begin{enumerate}
+\item $C_g$ is bounded on $\R$.
+\item For every $\epsilon>0$, $|C_g(t)|=O_\epsilon(e^{\epsilon t})$
+as $t\to+\infty$.
+\item Every nontrivial zero of $Z$ lies on $\operatorname{Re}s=1/2$.
+\item $Q[h,h]\ge0$ for every $h\in C_c^\infty(\R)$.
+\item $[C_g(t_j-t_i)]_{i,j=1}^n$ is positive semidefinite for every
+finite set of real translations.
+\end{enumerate}
+When these statements hold, $|C_g(t)|\le C_g(0)=Q[g,g]$.
+\end{theorem}
+\begin{proof}
+Boundedness implies the second statement, which implies the third by
+Theorem \ref{thm:growth}. On the critical line write $\rho=1/2+i\gamma$.
+The polarized explicit formula then reads
+\begin{equation}
+ Q[h,k]=\sum_\gamma m_\gamma
+          \overline{\widehat h(\gamma)}\widehat k(\gamma),
+ \label{eq:positiveexpansion}
+\end{equation}
+with absolute convergence. It proves the fourth statement.
+Applying it to linear combinations of translates of $g$ gives the fifth.
+A two-by-two positive semidefinite matrix has
+$|C_g(t)|\le C_g(0)$, proving the first statement and the final bound.
+\end{proof}
+
+This is a sharpening of the necessary two-vector test in \cite{Unbounded}:
+for the specifically constructed faithful packet, a global scalar growth
+bound suffices. A finite collection of translated matrices does not suffice.
+The theorem concerns both $\zeta(s)$ and $L(s,\chi_{-4})$, because their
+product is $Z(s)$. It is an equivalent criterion, not a proof that any
+of its five conditions holds.
+
+\section{The exact prime estimate still required}
+
+For $t>2r$, the separated-packet identity is
+\begin{align}
+ C_g(t)&=M(1/2)^2e^{t/2}-P_g(t)-T_g(t), \label{eq:separated}\\
+ P_g(t)&=\sum_e\ell_e e^{-x_e/2}R_g(t-x_e),\notag\\
+ T_g(t)&=\sum_{j=1}^\infty M(j+1/2)^2e^{-(j+1/2)t}.\notag
+\end{align}
+For completeness, the off-origin Gamma distribution is
+$-[2\sinh(|u|/2)]^{-1}$. Pairing separated autocorrelations expands it
+as $-\sum_{j\ge0}M(j+1/2)^2e^{-(j+1/2)t}$.
+The $j=0$ term cancels the $e^{-t/2}$ half of the endpoint term.
+The remaining prime translation is exactly $P_g(t)$.
+This proves \eqref{eq:separated} without altering the coefficients.
+
+Since $g$ is a nonnegative probability density supported in $[-r,r]$,
+\begin{equation}
+ 0\le T_g(t)\le
+ \frac{e^{-3(t-2r)/2}}{1-e^{-(t-2r)}}. \label{eq:gammatail}
+\end{equation}
+It follows that the five conditions of Theorem \ref{thm:equivalence}
+are also equivalent to the single arithmetic estimate
+\begin{equation}
+ \boxed{\left|P_g(t)-M(1/2)^2e^{t/2}\right|
+       =O_\epsilon(e^{\epsilon t})\quad\text{for every }\epsilon>0.}
+ \label{eq:target}
+\end{equation}
+Only norms in $e^{t-2r}<N\mathfrak p^m<e^{t+2r}$ contribute.
+Writing $x=e^t$ makes the strength of the estimate explicit:
+\begin{equation}
+ \sum_e\ell_e\sqrt{\frac{x}{N\mathfrak p^m}}\,
+ R_g\!\left(\log\frac{x}{N\mathfrak p^m}\right)
+ =M(1/2)^2x+O_\epsilon(x^{1/2+\epsilon}). \label{eq:squareroot}
+\end{equation}
+Thus ordinary relative cancellation of the main term is not enough;
+the required remainder has square-root scale, for this fixed explicit
+weight. The Gamma tail is controlled; the unbounded prime remainder is not.
+
+For truncation after $j=J$, the omitted Gamma tail is at most
+\[
+ \frac{e^{-(J+3/2)(t-2r)}}{1-e^{-(t-2r)}}.
+\]
+This bound concerns that convergent series only, not prime cancellation.
+
+\section{A sufficient compact-kernel identity and unsmoothing}
+
+The previous sections identify one concrete transport target without
+constructing its solution. Let $\mathcal H_+^\infty$ be the infinite compact
+carrier, and let $U_K(t)=e^{-itA_K}$ be an actually constructed strongly
+continuous unitary group there. Its origin in compact-kernel transport,
+including its operator domain, must be established independently.
+
+\begin{theorem}[One faithful orbit would admit the response]\label{thm:orbit}
+Suppose a vector $v\in\mathcal H_+^\infty$ satisfies the exact identity
+\begin{equation}
+ \boxed{\ip{v}{U_K(t)v}=C_g(t)\qquad\text{for every }t\in\R.}
+ \label{eq:orbit}
+\end{equation}
+Then $Q$ is positive on all compact tests. On the cyclic reducing subspace
+$\mathcal N=\overline{\operatorname{span}\{U_K(t)v:t\in\R\}}$ there is
+a map $D$ with
+\begin{equation}
+ Dg=v,\qquad D^*D=Q,\qquad
+ A_KDh=D(-ih')\quad(h\in C_c^\infty(\R)). \label{eq:D}
+\end{equation}
+It is given by spectral calculus as
+\begin{equation}
+ Dh=\left(\frac{\widehat h}{\widehat g}\right)(A_K)v.
+ \label{eq:unsmooth}
+\end{equation}
+The generally unbounded quotient in \eqref{eq:unsmooth} is defined on
+$v$ for every compact smooth test $h$.
+\end{theorem}
+\begin{proof}
+Unitarity bounds the left side of \eqref{eq:orbit} by $\norm{v}^2$.
+Theorem \ref{thm:equivalence} gives the critical line and positivity.
+Uniqueness of the Fourier transform of a finite measure identifies the
+spectral measure of $v$ as
+\[
+ \dd\nu_g(\lambda)=\sum_\gamma
+ m_\gamma|\widehat g(\gamma)|^2\delta_\gamma(\dd\lambda).
+\]
+Evenness of $g$ and of the zero set makes the Fourier sign consistent
+with $U_K(t)=e^{-itA_K}$. There are no additional invisible frequencies:
+the measure is fixed by the full orbit identity.
+
+Since $\widehat g(\gamma)>0$, the spectral-calculus domain test is
+\[
+ \int\left|\frac{\widehat h(\lambda)}{\widehat g(\lambda)}\right|^2
+      \dd\nu_g(\lambda)
+ =\sum_\gamma m_\gamma|\widehat h(\gamma)|^2<\infty.
+\]
+The same argument with an extra factor $\lambda^2$ puts $Dh$ in
+the generator domain. Equations \eqref{eq:D} follow from
+\eqref{eq:positiveexpansion} and
+$\widehat{(-ih')}(\lambda)=\lambda\widehat h(\lambda)$.
+The cyclic subspace is reducing because it is invariant under both
+$U_K(t)$ and $U_K(-t)$.
+\end{proof}
+
+The formula \eqref{eq:unsmooth} removes smoothing exactly, without
+discarding the high-frequency response. It is not a bounded numerical
+inverse, and a finite-precision implementation would need separate error
+control. The arithmetic roots appear in this proof to establish domain
+membership, not as inputs for constructing $v$ or $U_K$.
+
+To retain a prescribed arithmetic synthesis $E$ and its mixed-Gram
+closure, one needs additionally
+\begin{equation}
+ \operatorname{Ran}E\perp\mathcal N. \label{eq:orthogonal}
+\end{equation}
+Then $F=E+D$ gives $E^*D=0$ and $F^*E=E^*E$ on the common test domain.
+A sufficient geometric way to obtain \eqref{eq:orthogonal} is a projection
+$P$ containing $\operatorname{Ran}E$, commuting with every $U_K(t)$, with
+$v\in\ker P$. This is a requirement on the actual compact construction,
+not an available projection asserted without proof.
+Likewise, the reducing subspace gives the exact transport cancellation
+$(I-\Pi_{\mathcal N})U_K(t)\Pi_{\mathcal N}=0$.
+
+No finite-dimensional cyclic carrier can satisfy \eqref{eq:orbit}:
+the faithful spectral measure has infinitely many distinct arithmetic
+frequencies. Its masses retain the zero multiplicities, but spectral
+measure masses are not automatically eigenspace dimensions.
+This theorem therefore does not establish a Fredholm determinant identity.
+The orbit identity itself remains unproved; assigning $A_K$ its desired
+arithmetic spectrum would assume the required result.
+
+\section{The infinite carrier cannot be over-smoothed}
+
+\begin{lemma}[A quantitative lower bound]\label{lem:lower}
+For real $\xi$ put
+$J(\xi)=\lceil\log_2\max(1,r|\xi|)\rceil$. Then
+\begin{equation}
+ M(i\xi)\ge\frac56(1+\xi^2)^{-J(\xi)}.
+ \label{eq:lower}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each of the first $J$ factors in \eqref{eq:fourier} is at least
+$(1+\xi^2)^{-1}$. For the remaining factors, $v_j$ is a centered
+probability density supported in $[-2h_j,2h_j]$. Thus
+\[
+ \int\cos(\xi u)v_j(u)\dd u\ge1-2h_j^2\xi^2,
+ \qquad
+ \sum_{j>J}2h_j^2\xi^2=\frac{r^2\xi^2}{6}4^{-J}\le\frac16.
+\]
+The elementary inequality $\prod(1-a_j)\ge1-\sum a_j$ for
+$a_j\ge0$ with sum at most one bounds their product below by $5/6$.
+Combining the two parts proves \eqref{eq:lower}.
+\end{proof}
+
+\begin{corollary}[Necessary domain regularity]\label{cor:regularity}
+If the compact orbit identity \eqref{eq:orbit} holds, its vector satisfies
+\begin{equation}
+ v\in\bigcap_{n\ge0}\operatorname{Dom}(A_K^n),\qquad
+ v\notin\operatorname{Dom}(e^{\epsilon|A_K|})
+ \quad\text{for every }\epsilon>0.
+ \label{eq:regularity}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The spectral measure in Theorem \ref{thm:orbit} and rapid decay of
+$M(i\gamma)$ give every polynomial moment. On the other hand,
+\eqref{eq:lower} is $\exp[-O((\log(2+|\gamma|))^2)]$.
+Along the unbounded sequence of arithmetic ordinates, the individual
+terms $e^{2\epsilon|\gamma|}m_\gamma M(i\gamma)^2$ fail even to tend to
+zero. Hence the exponential spectral moment diverges.
+\end{proof}
+
+This gives a concrete restriction on a proposed infinite-grade synthesis:
+the faithful vector is smooth for the response but not analytic.
+A response confined to finitely many compact grades, or a construction
+making this vector an exponentially damped vector of its proposed response
+generator, cannot satisfy the exact orbit identity. A finite-grade starting
+vector is not excluded if its response mixes it into an infinite cyclic
+subspace. This does not prohibit exponential
+weights on unrelated compact grades; their relation to $A_K$ must first
+be derived. It is a constraint, not a construction of the required tail.
+
+\section{Finite-displacement diagnostics}
+
+The script \path{faithful_packet_cancellation.py} evaluates the unchanged
+arithmetic side with $r=1/4$. Gaussian prime-ideal powers are generated
+from their exact splitting rule: 2 ramifies, primes $1\bmod4$ split with
+multiplicity two, and primes $3\bmod4$ give a norm-$p^2$ prime ideal.
+Every power inside the requested norm bound is retained. Integer trial
+division supplies this finite arithmetic list; no zero ordinates, fitted
+eigenvalues or positivity clipping are used.
+
+For $0\le t\le10$, the list extends through norm 36316 and contains
+1982 prime-ideal-power events, with multiplicities stored as weights.
+Two Fourier-grid refinements give:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & first grid & refined grid\\
+\midrule
+Fourier samples & 65536 & 131072\\
+Product factors & 32 & 36\\
+Translation samples & 501 & 1001\\
+$C_g(0)$ & 8.3076050031 & 8.3076050031\\
+$C_g(10)$ & $-1.9270275597$ & $-1.9270275578$\\
+Minimum sampled $C_g$ & $-4.6916333199$ & $-4.6916335383$\\
+Minimum eigenvalue, 41 translates & 0.0001835000 & 0.0001833266\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 41 translates are $t_j=j/4$, $0\le j\le40$, and all their mutual
+covariances are retained. Negative scalar covariances are permitted;
+positive definiteness concerns the complete matrix, not entrywise signs.
+
+A further run reaches $t=13$, includes every prime-ideal power through
+norm 729417, and retains 29527 weighted events. On 1301 sampled
+displacements, the largest $|C_g(t)|$ with $t>2r$ is approximately
+5.564747, below $C_g(0)\approx8.307605$.
+No sampled value violates $|C_g(t)|\le C_g(0)$ in these runs.
+These are floating-point diagnostics, not interval certificates for the
+matrix eigenvalue, the entire displacement interval, or unbounded $t$.
+The large-displacement bound \eqref{eq:target} cannot be inferred from them.
+
+\section{The remaining construction}
+
+The packet and its zero-free transform are explicit. The growth criterion,
+the equivalence to full Gram positivity, and the conditional unsmoothing
+map have been derived. They reduce the all-width task to one faithful
+covariance, while retaining the full prime packet and off-diagonal closure.
+
+What remains is an independent proof of \eqref{eq:target}, or an actual
+compact-kernel vector and unitary transport satisfying \eqref{eq:orbit}
+and the required orthogonality. This is a precise unbounded target, not
+a completed positive proof. General Weil-space constructions likewise
+depend on positivity; see \cite{Suzuki} for the classical setting.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{Trace} K. J. Kreder III,
+\emph{Wave Trace and Gram Factorization for the Distinguished Reproducing
+Kernel on $\mathbb{CH}^2/\mathbb{CP}^2$}, companion manuscript, 2026,
+section on the exact Weil form and its Gram equivalences.
+\bibitem{Unbounded} K. J. Kreder III,
+\emph{Unbounded Arithmetic Response and the Exhaustion Limit},
+companion note, 2026.
+\bibitem{Suzuki} M. Suzuki,
+\emph{On the Hilbert space derived from the Weil distribution},
+\url{https://arxiv.org/abs/2301.00421}.
+\end{thebibliography}
+\endgroup
+\end{document}

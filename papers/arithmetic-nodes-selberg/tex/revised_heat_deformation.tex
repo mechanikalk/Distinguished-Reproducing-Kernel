@@ -1,0 +1,112 @@
+\section{Heat deformation and an all-dimension starting region}
+\label{sec:heatdeformation}
+There is an unconditional region in which the nested adjoint factors exist
+in every dimension. Introduce the real parameter $t$ by
+\begin{equation}\label{eq:heattheta}
+ \Phi_t(u)=e^{tu^2}\Phi(u),\quad
+ F_t(z)=\int_0^\infty\Phi_t(u)\cos(zu)\,du,\quad
+ G_t(w)=\int_0^\infty\Phi_t(u)\cosh(u\sqrt w)\,du.
+\end{equation}
+Thus $F_t(z)=G_t(-z^2)$ and $F_0=F$. The square root in this formula denotes
+the entire power series for the hyperbolic cosine. The bound
+\eqref{eq:PhiBound} permits all differentiations locally uniformly, including
+in $t$. For fixed $t$, the bound
+$|t|u^2+5u/2\le(\pi/2)e^u+C_t$ also gives, by the same integral estimate
+as for $F$, order at most one for $F_t$ and at most one-half for $G_t$.
+Every Taylor coefficient of $G_t$ is positive.
+
+\begin{theorem}[All-size positivity after heat deformation]
+\label{thm:heatstarting}
+For every $t\ge1/8$, all zeros of $G_t$ are negative real. Define
+\begin{equation}\label{eq:heatlogmoments}
+ \frac{G_t'(w)}{G_t(w)}=\sum_{n\ge0}(-1)^nc_n(t)w^n,
+ \qquad B_d^{(\epsilon)}(t)=(c_{i+j+\epsilon}(t))_{i,j<d}.
+\end{equation}
+Then $B_d^{(0)}(t)>0$ and $B_d^{(1)}(t)>0$ for every $d\ge1$.
+The nested pivot normalization therefore gives determinant-one adjoint
+factors in every dimension throughout this parameter range.
+\end{theorem}
+\begin{proof}
+The Euler product and functional equation place all zeros of the completed
+Gaussian zeta in $0\le\Rea s\le1$; the completion cancels the trivial
+zeros. In the normalization $s=1/2+iz$, the zeros of $F_0$ therefore lie
+in $|\Ima z|\le1/2$.
+De Bruijn's strip theorem~\cite[Theorem~13, pp.~204--205]{debruijn1950}
+says that multiplying a real even Fourier kernel by
+$e^{\lambda^2u^2/2}$ shrinks a zero strip of half-width $\Delta$ to
+half-width $\sqrt{\max(\Delta^2-\lambda^2,0)}$.
+Its decay hypothesis $O(e^{-|u|^\gamma})$ for some $\gamma>2$ follows
+from \eqref{eq:PhiBound}. The full Fourier transform of the even kernel
+is $2F_t$, so its zeros are unchanged by this factor. Taking
+$\Delta=1/2$ and $\lambda^2=2t\ge1/4$ gives only real zeros of $F_t$.
+Since $F_t(0)>0$, the corresponding zeros of $G_t$ are negative.
+
+Its order is less than one, so the genus-zero product gives
+\begin{equation}
+ G_t(w)=a_0(t)\prod_j(1+\alpha_j(t)w),\qquad
+ \alpha_j(t)>0,\qquad\sum_j\alpha_j(t)<\infty.
+\end{equation}
+Hence $c_n(t)=\sum_j\alpha_j(t)^{n+1}$, and the two Hankel quadratic
+forms are $\sum_j\alpha_j(t)^{1+\epsilon}p(\alpha_j(t))^2$.
+All coefficients of $G_t$ are positive, so it is nonpolynomial. Its order
+bound then implies infinitely many distinct zeros. A nonzero polynomial
+cannot vanish at every reciprocal node, proving strict positivity.
+The preceding nested LDL construction now applies in every dimension.
+\end{proof}
+The threshold $1/8$ belongs to the parameter convention in
+\eqref{eq:heattheta}; it is $(1/2)^2/2$. This theorem establishes a starting
+region for a deformation argument. It does not establish positivity at
+the target parameter $t=0$.
+
+\begin{proposition}[Exact evolution and a backward propagation condition]
+\label{prop:heatpropagation}
+The logarithmic coefficients satisfy, for every real $t$,
+\begin{equation}\label{eq:heatcevolution}
+ \dot c_n(t)=-2(n+1)(2n+3)c_{n+1}(t)
+ +4(n+1)\sum_{k=0}^n c_k(t)c_{n-k}(t).
+\end{equation}
+Fix either $\epsilon=0$ or $\epsilon=1$. If, for every $d$, an integrable
+real function $m_d$ can be proved to satisfy
+\begin{equation}\label{eq:heatloewner}
+ \dot B_d^{(\epsilon)}(t)\preceq
+ m_d(t)B_d^{(\epsilon)}(t)\qquad(0\le t\le1/8),
+\end{equation}
+then
+\begin{equation}\label{eq:heatlowerbound}
+ B_d^{(\epsilon)}(t)\succeq
+ \exp\!\left(-\int_t^{1/8}m_d(s)\,ds\right)
+ B_d^{(\epsilon)}(1/8)>0.
+\end{equation}
+In particular this condition would establish the all-size criterion at zero.
+\end{proposition}
+\begin{proof}
+Writing $a_n(t)=\int_0^\infty\Phi_t(u)u^{2n}\,du/(2n)!$ gives
+$\dot a_n=2(n+1)(2n+1)a_{n+1}$ and
+$\partial_tG_t=4wG_t''+2G_t'$. For $R_t=G_t'/G_t$, locally near zero,
+\begin{equation}
+ \partial_tR_t=4wR_t''+6R_t'+4R_t^2+8wR_tR_t'.
+\end{equation}
+Coefficient comparison proves \eqref{eq:heatcevolution}, using symmetry
+to combine the convolution terms. Under \eqref{eq:heatloewner}, the matrix
+$e^{-q(t)}B_d^{(\epsilon)}(t)$ has negative semidefinite derivative,
+where $q(t)=\int_0^t m_d(s)\,ds$. Integration from $t$ to $1/8$ proves
+\eqref{eq:heatlowerbound}; its strictness follows from
+Theorem~\ref{thm:heatstarting}.
+\end{proof}
+The estimate \eqref{eq:heatloewner} remains unproved. In particular,
+defining $m_d$ through the inverse positive square root of the unknown
+matrix would assume the positivity that the estimate is meant to prove.
+An alternative sufficient target is nonsingularity of every
+$B_d^{(\epsilon)}(t)$ throughout $[0,1/8]$: inertia would then stay
+positive from the known endpoint. A determinant-one normalization of the
+path requires this nonvanishing before it is valid.
+
+The proved quadratic inequalities do continue throughout this deformation:
+for $V_t(v)=\Phi_t(\sqrt v)$,
+\begin{equation}
+ (\log V_t)''(v)=(\log V_0)''(v)<0.
+\end{equation}
+The covariance proof therefore gives every shifted degree-two Jensen
+inequality for every real $t$. This does not prove
+\eqref{eq:heatloewner}. The missing step is the backward matrix estimate
+or another independent argument that reaches $t=0$.

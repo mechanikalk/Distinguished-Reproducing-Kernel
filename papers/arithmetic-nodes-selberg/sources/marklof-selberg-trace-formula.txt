@@ -1,0 +1,2628 @@
+===== PDF PAGE 1 =====
+arXiv:math/0407288v2  [math.SP]  13 Feb 2008
+Selberg’s trace formula: an introduction
+Jens Marklof
+School of Mathematics, University of Bristol, Bristol BS8 1 TW, U.K.
+j.marklof@bristol.ac.uk
+The aim of this short lecture course is to develop Selberg’s t race formula for
+a compact hyperbolic surface M, and discuss some of its applications. The
+main motivation for our studies is quantum chaos: the Laplace-Beltrami oper-
+ator −∆ on the surface M represents the quantum Hamiltonian of a particle,
+whose classical dynamics is governed by the (strongly chaot ic) geodesic ﬂow
+on the unit tangent bundle of M. The trace formula is currently the only avail-
+able tool to analyze the ﬁne structure of the spectrum of −∆ ; no individual
+formulas for its eigenvalues are known. In the case of more ge neral quan-
+tum systems, the role of Selberg’s formula is taken over by th e semiclassical
+Gutzwiller trace formula [11], [7].
+We begin by reviewing the trace formulas for the simplest com pact man-
+ifolds, the circle S1 (Section 1) and the sphere S2 (Section 2). In both cases,
+the corresponding geodesic ﬂow is integrable, and the trace formula is a con-
+sequence of the Poisson summation formula . In the remaining sections we
+shall discuss the following topics: the Laplacian on the hyperbolic plane and
+isometries (Section 3); Green’s functions (Section 4); Selberg’s point pair in-
+variants (Section 5); The ghost of the sphere (Section 6); Linear operators on
+hyperbolic surfaces (Section 7); A trace formula for hyperbolic cylinders and
+poles of the scattering matrix (Section 8); Back to general hyperbolic surfaces
+(Section 9); The spectrum of a compact surface, Selberg’s pre-trace and t race
+formulas (Section 10); Heat kernel and Weyl’s law (Section 11); Density of
+closed geodesics (Section 12); Trace of the resolvent (Section 13); Selberg’s
+zeta function (Section 14); Suggestions for exercises and further reading (Sec-
+tion 15).
+Our main references are Hejhal’s classic lecture notes [13, Chapters one
+and two], Balazs and Voros’ excellent introduction [1], and Cartie r and Voros’
+nouvelle interpr´ etation[6]. Section 15 comprises a list of references for further
+reading.
+These notes are based on lectures given at the International School Quan-
+tum Chaos on Hyperbolic Manifolds , Schloss Reisensburg (G¨ unzburg, Ger-
+many), 4-11 October 2003.
+
+===== PDF PAGE 2 =====
+2 Jens Marklof
+1 Poisson summation
+The Poisson summation formula reads
+∑
+m∈Z
+h(m) =
+∑
+n∈Z
+∫
+R
+h(ρ ) e2π ınρ dρ (1)
+for any suﬃciently nice test function h : R → C. One may for instance take
+h ∈ C2(R) with |h(ρ )| ≪ (1 + |ρ |)− 1−δ for some δ > 0. (The notation x ≪ y
+means here there exists a constant C >0 such that x ≤ Cy .) Then both sums
+in (1) converge absolutely. (1) is proved by expanding the pe riodic function
+f (ρ ) =
+∑
+m∈Z
+h(ρ +m) (2)
+in its Fourier series, and then setting ρ = 0.
+The Poisson summation formula is our ﬁrst example of a trace formula :
+The eigenvalues of the positive Laplacian −∆ = − d2
+dx2 on the circle S1 of
+length 2π arem2 wherem = 0, ±1, ±2,... , with corresponding eigenfunctions
+ϕ m(x) = (2π )− 1/ 2eımx. Consider the linear operator L acting on 2π -periodic
+functions by
+[Lf ](x) :=
+∫ 2π
+0
+k(x,y )f (y)dy (3)
+with kernel
+k(x,y ) =
+∑
+m∈Z
+h(m)ϕ m(x)ϕ m(y). (4)
+Then
+Lϕ m =h(m)ϕ m (5)
+and hence the Poisson summation formula says that
+TrL =
+∑
+m∈Z
+h(m) =
+∑
+n∈Z
+∫
+R
+h(ρ ) e2π ınρ dρ. (6)
+The right hand side in turn has a geometric interpretation as a sum over the
+periodic orbits of the geodesic ﬂow on S1, whose lengths are 2 π |n|,n ∈ Z.
+An important example for a linear operator of the above type i s the re-
+solvent of the Laplacian, ( ∆ +ρ 2)− 1, with Im ρ < 0. The corresponding test
+function is h(ρ ′) = (ρ 2 −ρ ′2)− 1. Poisson summation yields in this case
+∑
+m∈Z
+(ρ 2 −m2)− 1 =
+∑
+n∈Z
+∫
+R
+e− 2π ı|n|ρ ′
+ρ 2 −ρ ′2 dρ ′ (7)
+and by shifting the contour to −ı∞ and collecting the residue at ρ ′=ρ ,
+
+===== PDF PAGE 3 =====
+Selberg’s trace formula: an introduction 3
+ρ
+−ρ
+Reρ
+Im ρ
+'
+'
+we ﬁnd ∑
+m∈Z
+(ρ 2 −m2)− 1 = π ı
+ρ
+∑
+n∈Z
+e− 2π ı|n|ρ. (8)
+The right hand side resembles the geometric series expansio n of cot z for
+Imz <0,
+cotz = 2ıe− ız cosz
+1 −e− 2ız = ı(1 + e− 2ız)
+∞∑
+n=0
+e− 2ınz = ı
+∑
+n∈Z
+e− 2ı|n|z. (9)
+Hence ∑
+m∈Z
+(ρ 2 −m2)− 1 = π
+ρ cot(πρ ), (10)
+which can also be written in the form
+1
+2
+∑
+m∈Z
+[ 1
+ρ −m + 1
+ρ +m
+]
+=π cot(πρ ), (11)
+The aboveh is an example of a test function with particularly useful ana lytical
+properties. More generally, suppose
+(i) h is analytic for |Imρ | ≤σ for some σ> 0;
+(ii) |h(ρ )| ≪ (1 + |Reρ |)− 1−δ for some δ >0, uniformly for all ρ in the strip
+|Imρ | ≤σ .
+Theorem 1. If h satisﬁes (i), (ii) , then
+∑
+m∈Z
+h(m) = 1
+2ı
+∫
+C=
+h(ρ ) cot(πρ )dρ (12)
+where the path of integration C= is
+σ
+σ Reρ
+Im ρ
+
+===== PDF PAGE 4 =====
+4 Jens Marklof
+Proof. The Poisson summation formula (1) may be written in the form
+∑
+m∈Z
+h(m) = 1
+2
+∑
+n∈Z
+∫
+R
+[h(ρ ) +h(−ρ )] e− 2π ı|n|ρ dρ. (13)
+We shift the contour of the integral to
+∫ ∞− ıσ
+−∞− ıσ . The geometric series expansion
+of cot z in (9) converges absolutely, uniformly for all z with ﬁxed negative
+imaginary part. We may therefore exchange summation and int egration,
+∑
+m∈Z
+h(m) = 1
+2ı
+∫ ∞− ıσ
+−∞− ıσ
+[h(ρ ) +h(−ρ )] cot(πρ )dρ. (14)
+We conclude with the observation that
+1
+2ı
+∫ ∞− ıσ
+−∞− ıσ
+h(−ρ ) cot(πρ )dρ = 1
+2ı
+∫ −∞ +ıσ
+∞ +ıσ
+h(ρ ) cot(πρ )dρ (15)
+since cotz is odd. ⊓ ⊔
+Remark 1. This theorem can of course also be proved by shifting the lowe r
+contour in (12) across the poles to the upper contour, and eva luating the
+corresponding residues.
+2 A trace formula for the sphere
+The Laplacian on the sphere S2 is given by
+∆ = 1
+sinθ
+∂
+∂θ
+(
+sinθ ∂
+∂θ
+)
++ 1
+sin2θ
+∂ 2
+∂φ 2 (16)
+where θ ∈ [0,π ), φ ∈ [0, 2π ) are the standard spherical coordinates. The
+eigenvalue problem
+(∆ +λ )f = 0 (17)
+is solved by the spherical harmonics f = Ym
+l for integers l = 0 , 1, 2,... ,
+m = 0, ±1, ±2,..., ±l, where
+Ym
+l (θ,φ ) = ( −1)m
+[ (2l + 1)
+4π
+(l −m)!
+(l +m)!
+] 1/ 2
+Pm
+l (cosθ ) eımφ (18)
+andPm
+l denotes the associated Legendre function of the ﬁrst kind. T he eigen-
+value corresponding to Ym
+l isλ =l(l +1), and hence appears with multiplicity
+2l + 1. Let us label all eigenvalues (counting multiplicity) by
+0 = λ 0 <λ 1 ≤ λ 2 ≤ ... → ∞ , (19)
+
+===== PDF PAGE 5 =====
+Selberg’s trace formula: an introduction 5
+and set ρj =
+√
+λj + 1
+4 > 0. For any even test function h ∈ C2(R) with the
+bound |h(ρ )| ≪ (1 +|Reρ |)− 2−δ for some δ >0 (assume this bound also holds
+for the ﬁrst and second derivative) we have
+∞∑
+j=0
+h(ρj) =
+∞∑
+l=0
+(2l + 1)h(l + 1
+2 ) (20)
+=
+∞∑
+l=−∞
+|l + 1
+2 |h(l + 1
+2 ) (21)
+=
+∞∑
+n=−∞
+∫
+R
+|l + 1
+2 |h(l + 1
+2 )e2π ılndl (22)
+= 2
+∑
+n∈Z
+(−1)n
+∫ ∞
+0
+ρh (ρ ) cos(2πnρ )dρ, (23)
+in view of the Poisson summation formula. We used the test fun ction |ρ |h(ρ )
+which is not continuously diﬀerentiable at ρ = 0. This is not a problem, since
+we check that (using integration by parts twice)
+∫ ∞
+0
+ρh (ρ ) cos(2πnρ )dρ =O(n− 2) (24)
+hence all sums are absolutely convergent. With Area( S2) = 4π , it is suggestive
+to write the trace formula (23) for the sphere in the form
+∞∑
+j=0
+h(ρj) = Area(S2)
+4π
+∫
+R
+|ρ |h(ρ )dρ +
+∑
+n̸=0
+(−1)n
+∫
+R
+|ρ |h(ρ ) e2π ınρ dρ. (25)
+As in the trace formula for the circle, the sum on the right han d side may
+again be viewed as a sum over the closed geodesics of the spher e which, of
+course, all have lengths 2 π |n|. The factor ( −1)n accounts for the number of
+conjugate points traversed by the corresponding orbit.
+The sum in (23) resembles the geometric series expansion for tanz for
+Imz <0,
+tanz = − cot(z +π/ 2) = −ı
+∑
+n∈Z
+(−1)ne− 2ı|n|z. (26)
+As remarked earlier, the sum converges uniformly for all z with ﬁxed Im z <0.
+We have in fact the uniform bound
+∑
+n∈Z
+⏐
+⏐
+⏐(−1)ne− 2ı|n|z
+⏐
+⏐
+⏐ ≤ 1+2
+∞∑
+n=1
+e2n Imz ≤ 1+2
+∫ ∞
+0
+e2x Imzdx = 1 − 1
+Imz (27)
+which holds for all z with Imz <0.
+Let us use this identity to rewrite the trace formula. Assume h satisﬁes
+the following hypotheses.
+
+===== PDF PAGE 6 =====
+6 Jens Marklof
+(i) h is analytic for |Imρ | ≤σ for some σ> 0;
+(ii) h is even, i.e., h(−ρ ) = h(ρ );
+(iii) |h(ρ )| ≪ (1 + |Reρ |)− 2−δ for some δ >0, uniformly for all ρ in the strip
+|Imρ | ≤σ .
+Theorem 2. If h satisﬁes (i), (ii), (iii) , then
+∞∑
+j=0
+h(ρj) = − 1
+2ı
+∫
+C×
+h(ρ )ρ tan(πρ )dρ, (28)
+with the path of integration
+σ
+σ Reρ
+Im ρ
+Proof. We express (23) in the form
+∑
+n∈Z
+(−1)n
+∫ ∞
+0
+ρh (ρ ) e2π ı|n|ρ dρ +
+∑
+n∈Z
+(−1)n
+∫ ∞
+0
+ρh (ρ ) e− 2π ı|n|ρ dρ. (29)
+which equals
+−
+∑
+n∈Z
+(−1)n
+∫ 0
+−∞
+ρh (ρ ) e− 2π ı|n|ρ dρ +
+∑
+n∈Z
+(−1)n
+∫ ∞
+0
+ρh (ρ ) e− 2π ı|n|ρ dρ. (30)
+Let us ﬁrst consider the second integral. We change the path o f integration to
+C1:
+σ
+σ
+C C
+-C
+1
+1
+2
+Im ρ
+Reρ
+Due to the uniform bound (27) and
+∫
+C1
+⏐
+⏐ρh (ρ )[1 − (2π Imρ )− 1]dρ
+⏐
+⏐< ∞ (31)
+we may exchange integration and summation, and hence the sec ond integral
+in (30) evaluates to
+
+===== PDF PAGE 7 =====
+Selberg’s trace formula: an introduction 7
+∑
+n∈Z
+(−1)n
+∫ ∞
+0
+ρh (ρ ) e− 2π ı|n|ρ dρ = ı
+∫
+C1
+h(ρ )ρ tan(πρ )dρ (32)
+The ﬁrst integral in (30) is analogous, we have
+−
+∑
+n∈Z
+(−1)n
+∫ 0
+−∞
+ρh (ρ ) e− 2π ı|n|ρ dρ = −ı
+∫
+C2
+h(ρ )ρ tan(πρ )dρ (33)
+= ı
+∫
+C− 1
+2
+h(ρ )ρ tan(πρ )dρ. (34)
+The ﬁnal result is obtained by reﬂecting these paths at the or igin, using the
+fact that h is even. ⊓ ⊔
+Remark 2. The poles of tan z and corresponding residues can be easily worked
+out from (11),
+π tan(πρ ) = −π cot
+[
+π (ρ + 1
+2 )
+]
+(35)
+= − 1
+2
+∞∑
+l=−∞
+[ 1
+ρ − (l − 1
+2 ) + 1
+ρ + (l + 1
+2 )
+]
+(36)
+= − 1
+2
+∞∑
+l=−∞
+[ 1
+ρ + (l + 1
+2 ) + 1
+ρ − (l + 1
+2 )
+]
+(37)
+(the sum has not been reordered, we have simply shifted the br acket)
+= −
+∞∑
+l=0
+[ 1
+ρ + (l + 1
+2 ) + 1
+ρ − (l + 1
+2 )
+]
+. (38)
+Note that the extra factor ρ in the integral (28), as compared to Theorem 1,
+yields the multiplicity of the eigenvalues of the sphere.
+3 The hyperbolic plane
+In this section we brieﬂy summarize some basic features of hy perbolic geom-
+etry; for a detailed discussion see Buser’s lecture notes [5 ].
+The hyperbolic plane H2 may be abstractly deﬁned as the simply con-
+nected two-dimensional Riemannian manifold with Gaussian curvature −1.
+Let us introduce three convenient coordinate systems for H2: the Poincare
+disk D = {z : |z|< 1}, the upper half plane H = {z : Imz >0} and polar co-
+ordinates (τ,φ ) ∈ R≥ 0 × [0, 2π ). In these parametrizations, the line element ds,
+volume element dµ and the Riemannian distance d(z,z ′) between two points
+z,z ′∈ H2 are as follows.
+
+===== PDF PAGE 8 =====
+8 Jens Marklof
+H2 ds2 dµ coshd(z,z ′)
+D 4(dx2 +dy2)
+(1 −x2 −y2)2
+4dxdy
+(1 −x2 −y2)2 1 + 2|z −z′|2
+(1 − |z|)2(1 − |z′|)2
+H dx2 +dy2
+y2
+dxdy
+y2 1 + |z −z′|2
+2 Imz Imz′
+polar dτ 2 + sinh2τdφ 2 sinhτdτdφ coshτ [for z = (τ,φ ), z′= (0, 0)]
+The group of isometries of H2, denoted by Isom( H2), is the group of smooth
+coordinate transformations which leave the Riemannian met ric invariant. The
+group of orientation preserving isometries is called Isom +(H2). We deﬁne the
+length of an isometry g ∈ Isom(H2) by
+ℓg =ℓ(g) = inf
+z∈H2
+d(gz,z ). (39)
+Those g ∈ Isom+(H2) for which ℓ> 0 are called hyperbolic. In the half plane
+model, Isom +(H2) acts by fractional linear transformations,
+g : H → H, z ↦→ gz := az +b
+cz +d,
+(
+a b
+c d
+)
+∈ SL(2, R) (40)
+(we only consider orientation-preserving isometries here ). We may therefore
+identify g with a matrix in SL(2 , R), where the matrices g and −g obviously
+correspond to the same fractional linear transformation. I som+(H2) may thus
+be identiﬁed with the group PSL(2 , R) = SL(2, R)/ {±1}. In this representa-
+tion,
+2 cosh
+(
+ℓg/ 2
+)
+= max{|trg|, 2}, (41)
+since every matrix g ∈ SL(2, R) is conjugate to one of the following three,
+(1 b
+0 1
+)
+,
+(a 0
+0a− 1
+)
+,
+( cos(θ/ 2) sin( θ/ 2)
+− sin(θ/ 2) cos(θ/ 2)
+)
+, (42)
+with b ∈ R, a ∈ R>0, θ ∈ [0, 2π ).
+The Laplace-Beltrami operator (or Laplacian for short) ∆ of a smooth
+Riemannian manifold with metric
+ds2 =
+∑
+ij
+gjkdxjdxk (43)
+is given by the formula
+∆ =
+∑
+ij
+1√g
+∂
+∂xj
+(√ggjk ∂
+∂xk
+)
+(44)
+where gjk are the matrix coeﬃcients of the the inverse of the matrix ( gjk),
+and g = |det(gjk )|. In the above coordinate systems for H2 the Laplacian
+takes the following form.
+
+===== PDF PAGE 9 =====
+Selberg’s trace formula: an introduction 9
+H2 ∆
+D (1 −x2 −y2)2
+4
+( ∂ 2
+∂x 2 + ∂ 2
+∂y 2
+)
+H y2
+( ∂ 2
+∂x 2 + ∂ 2
+∂y 2
+)
+polar 1
+sinhτ
+∂
+∂τ
+(
+sinhτ ∂
+∂τ
+)
++ 1
+sinh2τ
+∂ 2
+∂φ 2
+One of the important properties of the Laplacian is that it co mmutes with
+every isometry g ∈ Isom(H2). That is,
+∆T g =Tg∆ ∀g ∈ Isom(H2). (45)
+where the left translation operator Tg acting on functions f on H2 is deﬁned
+by
+[Tgf ](z) = f (g− 1z) (46)
+with g ∈ Isom(H2). Even though (45) is an intrinsic property of the Lapla-
+cian and is directly related to the invariance of the Riemann ian metric under
+isometries, it is a useful exercise to verify (45) explicitl y. To this end note that
+every isometry may be represented as a product of fractional linear transfor-
+mations of the form z ↦→ az (a >0), z ↦→ z +b (b ∈ R), z ↦→ − 1/z ,z ↦→ − z.
+It is therefore suﬃcient to check (45) only for these four tra nsformations.
+4 Green’s functions
+The Green’s function G(z,w ;λ ) corresponding to the diﬀerential equation
+(∆ +λ )f (z) = 0 is formally deﬁned as the integral kernel of the resolven t
+(∆ +λ )− 1, i.e., by the equation
+(∆ +λ )− 1f (z) =
+∫
+G(z,w ;λ )f (w)dµ (w) (47)
+for a suitable class of test functions f . A more precise characterization is as
+follows:
+(G1) G( ·,w ;λ ) ∈ C∞ (H2 − {w}) for every ﬁxed w;
+(G2) (∆ +λ )G(z,w ;λ ) = δ (z,w ) for every ﬁxed w;
+(G3) as a function of ( z,w ),G(z,w ;λ ) depends on the distance d(z,w ) only;
+(G4) G(z,w ;λ ) → 0 as d(z,w ) → ∞ .
+Hereδ (z,w ) is the Dirac distribution at w with respect to the measure dµ . It
+is deﬁned by the properties that
+(D1) δ (z,w )dµ (z) is a probability measure on H2;
+(D2) ∫
+H2f (z)δ (z,w )dµ (z) = f (w) for all f ∈ C(H2).
+
+===== PDF PAGE 10 =====
+10 Jens Marklof
+E.g., in the disk coordinates z =x + ıy, w =u + ıv ∈ D we then have
+δ (z,w ) = (1 −x2 −y2)2
+4 δ (x −u)δ (y −v) (48)
+where δ (x) is the usual Dirac distribution with respect to Lebesgue me asure
+on R. In polar coordinates, where w is taken as the origin, τ =d(z,w ), and
+δ (z,w ) = δ (τ )
+2π sinhτ . (49)
+Property (G2) therefore says that ( ∆ +λ )G(z,w ;λ ) = 0 for z ̸=w, and
+∫
+d(z,w )<ǫ
+(∆ +λ )G(z,w ;λ )dµ (z) = 1 ∀ǫ> 0. (50)
+In view of (G3), there is a function f ∈ C∞ (R>0) such that f (τ ) = G(z,w ;λ ).
+Then
+1 =
+∫
+d(z,w )<ǫ
+(∆ +λ )G(z,w ;λ )dµ (z) (51)
+= 2π
+∫ ǫ
+0
+( d
+dτ
+(
+sinhτ d
+dτ
+)
++λ sinhτ
+)
+f (τ )dτ (52)
+= 2π sinhǫf ′(ǫ) + 2πλ
+∫ ǫ
+0
+sinhτf (τ )dτ. (53)
+Taylor expansion around ǫ = 0 yields f ′(ǫ) = 1/ (2πǫ ) +O(1) and thus f (ǫ) =
+(1/ 2π ) logǫ +O(1) as ǫ → 0. Equation (G2) is therefore equivalent to
+{
+(∆ +λ )G(z,w ;λ ) = 0, d (z,w )> 0,
+G(z,w ;λ ) = (1/ 2π ) logd(z,w ) +O(1), d (z,w ) → 0. (54)
+Proposition 1. If ρ ∈ C with Imρ< 1/ 2, and λ =ρ 2 + 1
+4 , then
+G(z,w ;λ ) = − 1
+2π Q− 1
+2 +ıρ
+(
+coshd(z,w )
+)
+(55)
+satisﬁes (G1)-(G4), where Qν is the Legendre function of the second kind.
+Proof. With f (τ ) = G(z,w ;λ ), (54) becomes
+[ 1
+sinhτ
+d
+dτ
+(
+sinhτ d
+dτ
+)
++λ
+]
+f (τ ) = 0. (56)
+Set r = cosh τ , ˜f (coshτ ) = f (τ ), and λ = −ν (ν + 1), to obtain Legendre’s
+diﬀerential equation
+[
+(1 −r2) d2
+dr2 − 2r d
+dr +ν (ν + 1)
+]
+˜f (r) = 0, (57)
+
+===== PDF PAGE 11 =====
+Selberg’s trace formula: an introduction 11
+whose solutions are the associated Legendre functions Pν (r) and Qν (r). Qν
+has the integral representation
+Q− 1
+2 +ıρ (coshτ ) = 1√
+2
+∫ ∞
+τ
+e− ıρt
+√
+cosht − coshτ dt (58)
+which converges absolutely for Im ρ< 1/ 2 and τ > 0. From this it is evident
+thatQ− 1
+2 +ıρ (coshτ ) → 0 as τ → ∞ (see also Lemma 1 below), so (G4) holds.
+Fort → 0 (ρ ﬁxed) it has the asymptotics required in (54), cf. the well kn own
+relation
+Q− 1
+2 +ıρ (coshτ ) ∼ −
+(
+log(τ/ 2) +γ +ψ ( 1
+2 + ıρ )
+)
+(59)
+where γ is Euler’s constant and ψ the logarithmic derivative of Euler’s Γ
+function. ⊓ ⊔
+Lemma 1. Given any ǫ> 0 there is a constant Cǫ > 0 such that
+|Q− 1
+2 +ıρ (coshτ )| ≤Cǫ (1 + |logτ |)eτ (Imρ − 1
+2 +ǫ ) (60)
+uniformly for all τ > 0 and ρ ∈ C with Imρ< 1
+2 −ǫ.
+Proof. From the integral representation (58) we infer
+|Q− 1
+2 +ıρ (coshτ )| ≤ 1√
+2
+∫ ∞
+τ
+et Imρ
+√
+cosht − coshτ dt (61)
+≤ 1√
+2 eτ (Imρ − 1
+2 +ǫ )
+∫ ∞
+τ
+et( 1
+2 −ǫ )
+√
+cosht − coshτ dt (62)
+since
+et(Imρ − 1
+2 +ǫ ) ≤ eτ (Imρ − 1
+2 +ǫ ) (63)
+for all t ≥ τ , if Im ρ − 1
+2 +ǫ< 0 as assumed. The remaining integral
+∫ ∞
+τ
+et( 1
+2 −ǫ )
+√
+cosht − coshτ dt (64)
+has a log τ singularity at τ = 0 and is otherwise uniformly bounded for all
+τ → ∞ . ⊓ ⊔
+Remark 3. This is only a crude upper bound, but suﬃcient for our purpose s.
+To highlight the ρ dependence, we shall use
+Gρ (z,w ) = − 1
+2π Q− 1
+2 +ıρ
+(
+coshd(z,w )
+)
+(65)
+instead of G(z,w ;λ ).
+
+===== PDF PAGE 12 =====
+12 Jens Marklof
+Lemma 2. Suppose f : H2 → C with |f (z)| ≤ Aeαd (z,o ), with constants
+A,α> 0. Then the integral
+∫
+H2
+Gρ (z,w )f (w)dµ (w) (66)
+converges absolutely, uniformly in Reρ , provided Imρ< −(α + 1
+2 ). The con-
+vergence is also uniform in z in compact sets in H2.
+Proof. Note that |f (w)| ≤Aeαd (o,w ) ≤ Aeαd (o,z )eαd (z,w ). In polar coordinates
+(take w as the origin) τ =d(z,w ), and dµ = sinhτdτdφ . In view of Lemma
+1, the integral (66) is bounded by
+≪ ǫ
+∫ ∞
+0
+|logτ |e− ( 1
+2 − Imρ −ǫ −α )τ sinhτdτ (67)
+which converges under the hypothesis on Im ρ . ⊓ ⊔
+5 Selberg’s point-pair invariants
+LetH be a subgroup of Isom( H2). An H-point-pair invariantk : H2 × H2 → C
+is deﬁned by the relations
+(K1) k(gz,gw ) = k(z,w ) for all g ∈H,z,w ∈ H2;
+(K2) k(w,z ) = k(z,w ) for all z,w ∈ H2.
+Here we will only consider point-pair invariants which are f unctions of the
+distance between z,w , such as the Green’s function Gρ (z,w ) studied in the
+previous section. Hence H = Isom( H2) in this case. We sometimes use the
+notation k(τ ) = k(z,w ) with τ =d(z,w ). Let us consider
+k(z,w ) = 1
+π ı
+∫ ∞
+−∞
+Gρ (z,w )ρh (ρ )dρ (68)
+where the test function h : C → C satisﬁes the following conditions.
+(H1) h is analytic for |Imρ | ≤σ for some σ> 1/ 2;
+(H2) h is even, i.e., h(−ρ ) = h(ρ );
+(H3) |h(ρ )| ≪ (1 + |Reρ |)− 2−δ for some ﬁxed δ > 0, uniformly for all ρ in
+the strip |Imρ | ≤σ .
+For technical reasons we will sometimes use the stronger hyp othesis
+(H3*) |h(ρ )| ≪N (1 + |Reρ |)−N for any ﬁxed N > 1, uniformly for all ρ in
+the strip |Imρ | ≤σ .
+
+===== PDF PAGE 13 =====
+Selberg’s trace formula: an introduction 13
+The Fourier transform of h is
+g(t) = 1
+2π
+∫
+R
+h(ρ ) e− ıρtdρ. (69)
+With the integral representation (58) one immediately ﬁnds
+k(z,w ) = − 1
+π
+√
+2
+∫ ∞
+τ
+g′(t)√
+cosht − coshτ dt, τ =d(z,w ). (70)
+The analyticity of h and (H3) imply that g and its ﬁrst derivative ( all deriva-
+tives provided (H3*) holds) are exponentially decaying for |t| → ∞ . To see
+this, consider
+g(ν )(t) = 1
+2π
+∫
+R
+(−ıρ )νh(ρ ) e− ıρtdρ (71)
+= 1
+2π
+∫
+R− ıσ
+(−ıρ )νh(ρ ) e− ıρtdρ (72)
+= 1
+2π e−σt
+∫
+R
+[−ı(ρ − ıσ )]νh(ρ − ıσ ) e− ıρtdρ. (73)
+Since, due to (H3*),
+∫
+R
+|(ρ − ıσ )νh(ρ − ıσ )|dρ< ∞ (74)
+we ﬁnd
+|g(ν )(t)| ≪ν e−σ |t|. (75)
+The point-pair invariant k(z,w ) gives rise to the linear operator L deﬁned
+by
+[Lf ](z) :=
+∫
+H2
+k(z,w )f (w)dµ (w). (76)
+Proposition 2. Supposef ∈ C2(H2) is a solution of (∆ +ρ 2 + 1
+4 )f = 0 with
+|Imρ | ≤σ and |f (z)| ≤Aeαd (z,o ), with constants A> 0, 0 ≤ α<σ − 1
+2 . Then,
+for h satisfying (H1), (H2), (H3) ,
+Lf =h(ρ )f. (77)
+Proof. We have
+[Lf ](z) =
+∫
+H2
+k(z,w )f (w)dµ (w) (78)
+= 1
+π ı
+∫
+H2
+{ ∫ ∞
+−∞
+Gρ ′(z,w )ρ ′h(ρ ′)dρ ′
+}
+f (w)dµ (w) (79)
+= 1
+π ı
+∫
+H2
+{ ∫ ∞− ıσ
+−∞− ıσ
+Gρ ′(z,w )ρ ′h(ρ ′)dρ ′
+}
+f (w)dµ (w) (80)
+
+===== PDF PAGE 14 =====
+14 Jens Marklof
+where we have shifted the contour of integration by σ . Then
+= 1
+π ı
+∫ ∞− ıσ
+−∞− ıσ
+{ ∫
+H2
+Gρ ′(z,w )f (w)dµ (w)
+}
+ρ ′h(ρ ′)dρ ′ (81)
+since the inner integral converges absolutely, uniformly i n Reρ , see Lemma 2.
+We have
+∫
+H2
+Gρ ′(z,w )f (w)dµ (w) = (∆ +ρ ′2 + 1
+4 )− 1f (z) = (ρ ′2 −ρ 2)− 1f (z) (82)
+and thus
+[Lf ](z) = 1
+π ıf (z)
+∫ ∞− ıσ
+−∞− ıσ
+ρ ′h(ρ ′)
+ρ ′2 −ρ 2 dρ ′. (83)
+This integral converges absolutely, cf. (H3), and is easily calculated. We shift
+the contour from −ıσ to +ıσ and collect residues, so that
+1
+2π ı
+∫ ∞− ıσ
+−∞− ıσ
+2ρ ′h(ρ ′)
+ρ ′2 −ρ 2 dρ ′=h(ρ ) +h(−ρ ) + 1
+2π ı
+∫ ∞ +ıσ
+−∞ +ıσ
+2ρ ′h(ρ ′)
+ρ ′2 −ρ 2 dρ ′. (84)
+Sinceh is even, the integral on the right hand side equals the negati ve of the
+left hand side, and thus
+1
+2π ı
+∫ ∞− ıσ
+−∞− ıσ
+2ρ ′h(ρ ′)
+ρ ′2 −ρ 2 =h(ρ ), (85)
+which concludes the proof. ⊓ ⊔
+It is useful to deﬁne the auxiliary functions Φ,Q : R≥ 0 → C by the relations
+Φ
+(
+2
+(
+coshτ − 1)
+)
+=k(τ ) = k(z,w ), τ =d(z,w ), (86)
+and
+Q
+(
+2(cosht − 1)
+)
+=g(t). (87)
+Lemma 3. The following statements are equivalent.
+(i)h satisﬁes (H1), (H2), (H3*) .
+(ii)Q ∈ C∞ (R≥ 0) with
+⏐
+⏐Q(ν )(η )
+⏐
+⏐ ≪ ν
+(
+1 +η
+) −σ −ν
+∀η ≥ 0. (88)
+Proof. Clearly g ∈ C∞ (R) if and only if Q ∈ C∞ (R≥ 0) (this is obvious for
+t ̸= 0; the problem at t = 0 can be resolved by expanding in Taylor series).
+In view of (75), the bound (88) is evident for ν = 0. The ν th derivative of g
+is of the form
+g(ν )(t) =
+ν∑
+j=0
+ajν ej|t|Q(j)(2(cosht − 1)) (1 +O(e−|t|)) (89)
+
+===== PDF PAGE 15 =====
+Selberg’s trace formula: an introduction 15
+with suitable coeﬃcients ajν . Hence, by induction on ν ,
+eν |t|⏐
+⏐Q(ν )(2(cosht − 1))
+⏐
+⏐ ≪ ν
+⏐
+⏐g(ν )(t)
+⏐
+⏐ +
+⏐
+⏐
+ν − 1∑
+j=0
+ajν ej|t|Q(j)(2(cosht − 1))
+⏐
+⏐
+(90)
+≪ ν
+⏐
+⏐g(ν )(t)
+⏐
+⏐ +
+ν − 1∑
+j=0
+ej|t|e(−σ −j)|t| (91)
+≪ ν e−σ |t|. (92)
+This proves (i) ⇒ (ii). Conversely, (88) implies via (89) the exponential dec ay
+of g, which proves (H1). (H3*) follows from g ∈ C∞ (R). ⊓ ⊔
+The integral transform (70) reads in terms of the functions Q,Φ ,
+Φ (ξ ) = − 1
+π
+∫ ∞
+ξ
+Q′(η )√η −ξ dη. (93)
+In order to specify Q uniquely for a given Φ , we always assume in the following
+that Q(η ) → 0 for η → ∞ .
+Lemma 4. Consider the following conditions.
+(i)Q ∈ C∞ (R≥ 0) and
+⏐
+⏐Q(ν )(η )
+⏐
+⏐ ≪ ν
+(
+1 +η
+) −σ −ν
+.
+(ii)Φ ∈ C∞ (R≥ 0) and
+⏐
+⏐Φ (ν )(ξ )
+⏐
+⏐ ≪ ν
+(
+1 +ξ
+) −σ −ν − 1/ 2+ǫ
+.
+Then (i) implies (ii) for any ﬁxed ǫ > 0, and (ii) implies (i) for any ﬁxed
+ǫ< 0.
+Proof. The ν th derivative of Φ is
+Φ (ν )(ξ ) = − 1
+π
+dν
+dξν
+∫ ∞
+0
+Q′(η +ξ )√η dη (94)
+= − 1
+π
+∫ ∞
+0
+Q(ν +1)(η +ξ )√η dη (95)
+= − 1
+π
+∫ ∞
+ξ
+Q(ν +1)(η )√η −ξ dη. (96)
+Therefore (i) implies Φ ∈ C∞ (R≥ 0). Furthermore, from (95),
+⏐
+⏐Φ (ν )(ξ )
+⏐
+⏐ ≪ ν
+∫ ∞
+0
+(
+1 +η +ξ
+) −σ −ν − 1
+√η dη (97)
+≪ ν
+(
+1 +ξ
+) −σ −ν − 1/ 2+ǫ
+∫ ∞
+0
+(
+1 +η
+) − 1/ 2−ǫ
+√η dη, (98)
+
+===== PDF PAGE 16 =====
+16 Jens Marklof
+for ǫ> 0 small enough. The last integral converges for any ǫ> 0.
+The implication (ii) ⇒ (i) follows analogously from the inversion formula
+Q(η ) =
+∫ ∞
+η
+Φ (ξ )
+√ξ −η dξ. (99)
+To show that (99) is indeed consistent with (93), write (99) i n the form
+Q(η ) =
+∫ ∞
+−∞
+Φ (η +ξ 2)dξ (100)
+and thus
+Q′(η ) =
+∫ ∞
+−∞
+Φ ′(η +ξ 2)dξ. (101)
+The right hand side of (93) is
+− 1
+π
+∫ ∞
+ξ
+Q′(η )√η −ξ dη = − 1
+π
+∫
+R
+Q′(ξ +η 2)dη (102)
+= − 1
+π
+∫
+R
+∫
+R
+Φ ′(ξ +η 2
+1 +η 2
+2)dη 1dη 2, (103)
+where we have used (101) in the last step. This equals of cours e
+= −2
+∫ ∞
+0
+Φ ′(ξ +r2)rdr = −
+∫ ∞
+0
+Φ ′(ξ +r)dr =Φ (ξ ) (104)
+which yields the left hand side of (93). ⊓ ⊔
+Proposition 3. The following statements are equivalent.
+(i)h satisﬁes (H1), (H2), (H3*) .
+(ii)k(z,w ) is in C∞ (H2 × H2) with the bound on the ν th derivative,
+⏐
+⏐k(ν )(τ )
+⏐
+⏐ ≪ ν e− (σ +1/ 2−ǫ )τ ∀τ ≥ 0, (105)
+for any ﬁxed ǫ> 0.
+Proof. In view of Lemmas 3 and 4, the statement (i) is equivalent to th e condi-
+tion forΦ , statement (ii) in Lemma 4. Since k(z,w ) = k(τ ) = Φ
+(
+2(coshτ − 1)
+)
+,
+the proof is exactly the same as that of Lemma 3 with g(t) replaced by k(τ ),
+and Q
+(
+2(cosht − 1)
+)
+byΦ
+(
+2(coshτ − 1)
+)
+. ⊓ ⊔
+6 The ghost of the sphere
+Note that forz =w, the kernelk(z,w ) has a ﬁnite value, unlike the logarithmic
+divergence of the Green’s function Gρ (z,w ). In fact,
+
+===== PDF PAGE 17 =====
+Selberg’s trace formula: an introduction 17
+k(z,z ) = − 1
+π
+√
+2
+∫ ∞
+0
+g′(t)√
+cosht − 1dt (106)
+= − 1
+2π
+∫ ∞
+0
+g′(t)
+sinh(t/ 2)dt (107)
+= 1
+4π 2
+∫ ∞
+0
+{ ∫ ∞
+−∞
+sin(ρt )
+sinh(t/ 2)h(ρ )ρdρ
+}
+dt (108)
+= 1
+4π 2
+∫ ∞
+−∞
+{ ∫ ∞
+0
+sin(ρt )
+sinh(t/ 2)dt
+}
+h(ρ )ρdρ (109)
+where changing the order of integration is justiﬁed, since
+∫ ∞
+0
+⏐
+⏐
+⏐
+⏐
+sin(ρt )
+sinh(t/ 2)
+⏐
+⏐
+⏐
+⏐dt ≤ |ρ |
+∫ ∞
+0
+t
+sinh(t/ 2)dt ≪ |ρ | (110)
+and |h(ρ )| ≪ (1 + |ρ |)− 4, assuming (H3*). We use the geometric series expan-
+sion
+1
+sinh(t/ 2) = 2e−t/ 2
+1 − e−t = 2
+∞∑
+l=0
+exp
+[
+−
+(
+l + 1
+2
+)
+t
+]
+, (111)
+so for |Imρ |< 1/ 2
+∫ ∞
+0
+sin(ρt )
+sinh(t/ 2)dt = ı
+∞∑
+l=0
+[ 1
+ıρ − (l + 1
+2 ) + 1
+ıρ + (l + 1
+2 )
+]
+(112)
+= −π ı tan(π ıρ ) = π tanh(πρ ), (113)
+compare (38). We conclude
+k(z,z ) = 1
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ. (114)
+Let us conclude this section by noting that the logarithmic d ivergence of
+the Green’s function is independent of ρ , see (54). It may therefore be removed
+by using instead
+Gρ (z,w ) −Gρ ∗(z,w ) (115)
+where ρ ∗ ̸=ρ is a ﬁxed constant in C with |Imρ ∗|< 1/ 2. We then have from
+(58)
+lim
+w→ z
+[Gρ (z,w ) −Gρ ∗(z,w )] = − 1
+2π
+√
+2
+∫ ∞
+τ
+e− ıρt − e− ıρ ∗t
+√
+cosht − coshτ dt (116)
+= − 1
+4π
+∫ ∞
+0
+e− ıρt − e− ıρ ∗t
+sinh(t/ 2) dt (117)
+= − 1
+2π ı
+∞∑
+l=0
+[ 1
+ρ − ı(l + 1
+2 ) − 1
+ρ ∗ − ı(l + 1
+2 )
+]
+,
+(118)
+
+===== PDF PAGE 18 =====
+18 Jens Marklof
+where we have used the geometric series expansion (111) as ab ove. The last
+sum clearly converges since
+1
+ρ − ı(l + 1
+2 ) − 1
+ρ ∗ − ı(l + 1
+2 ) =O(l− 2). (119)
+Remark 4. In analogy with the trace formula for the sphere, we may view t he
+geometric series expansion,
+tanh(πρ ) =
+∑
+n∈Z
+(−1)ne− 2π |n|ρ, (120)
+cf. (26), as a sum over closed orbits on the sphere, but now wit h imaginary
+action. These orbits have an interpretation as tunneling (o r ghost) orbits.
+7 Hyperbolic surfaces
+Let M be a smooth Riemannian surface (ﬁnite or inﬁnite) of constan t negative
+curvature which can be represented as the quotient Γ \ H2, whereΓ is a strictly
+hyperbolic Fuchsian group (i.e., all elements γ ∈Γ − {1} haveℓγ > 0). The
+space of square integrable functions on M may therefore be identiﬁed with
+the space of measurable functions f : H2 → C satisfying the properties
+Tγf =f ∀γ ∈Γ (121)
+and
+∥f ∥2 :=
+∫
+FΓ
+|f |2dµ< ∞ (122)
+whereTγ is the translation operator deﬁned in (46) and FΓ is any fundamental
+domain of Γ in H2. We denote this space by /suppress L2(Γ \ H2). The inner product
+⟨f1,f 2⟩ =
+∫
+FΓ
+f1
+f 2dµ (123)
+makes /suppress L2(Γ \ H2) a Hilbert space. Similarly, we may identify C ∞ (Γ \ H2) with
+the space of functions f ∈ C∞ (H2) satisfying (121) (note that more care has
+to be taken here when Γ contains elliptic elements). Since ∆ commutes with
+Tγ , it maps C ∞ (Γ \ H2) → C∞ (Γ \ H2).
+To study the spectrum of the Laplacian on Γ \ H2, let us consider the linear
+operator L of functions on Γ \ H2,
+[Lf ](z) :=
+∫
+Γ \ H2
+kΓ (z,w )f (w)dµ (w) (124)
+with kernel
+kΓ (z,w ) =
+∑
+γ ∈Γ
+k(γz,w ) (125)
+with the point-pair invariant k as deﬁned in (68). The convergence of the sum
+is guaranteed by the following lemma, cf. Proposition 4 belo w.
+
+===== PDF PAGE 19 =====
+Selberg’s trace formula: an introduction 19
+Lemma 5. For every δ >0, there is a Cδ > 0 such that
+∑
+γ ∈Γ
+e− (1+δ )d(γz,w ) ≤ Cδ (126)
+for all (z,w ) ∈ H2 × H2.
+Proof. Place a disk Dγ (r) = {z′ ∈ H : d(γz,z ′) ≤ r} around every point
+zγ =γz , and denote the area of Dγ (r) by Area(r). Then
+e− (1+δ )d(γz,w ) ≤ er(1+δ )
+Area(r)
+∫
+Dγ (r)
+e− (1+δ )d(z′,w )dµ (z′). (127)
+If
+r< 1
+2 min
+γ ∈Γ −{1}
+ℓγ (128)
+the disks Dγ (r) do not overlap. (Note that min γ ∈Γ −{1}ℓγ > 0 since Γ is
+strictly hyperbolic and acts properly discontinuously on H2.) Therefore
+∑
+γ ∈Γ
+e− (1+δ )d(γz,w ) ≤ er(1+δ )
+Area(r)
+∫
+H2
+e− (1+δ )d(z′,w )dµ (z′) (129)
+= 2π er(1+δ )
+Area(r)
+∫ ∞
+0
+e− (1+δ )τ sinhτdτ. (130)
+This integral converges for any δ >0. ⊓ ⊔
+Proposition 4. If h satisﬁes (H1), (H2), (H3*) , then the kernel kΓ (z,w ) is
+in C∞ (Γ \ H2 ×Γ \ H2), with kΓ (z,w ) = kΓ (w,z ).
+Proof. Proposition 3 and Lemma 5 show that the sum over k(γz,w ) converges
+absolutely and uniformly (take δ =σ − 1/ 2 −ǫ> 0). The same holds for sums
+over any derivative of k(γz,w ). Hence kΓ (z,w ) is in C ∞ (H2 × H2). To prove
+invariance under Γ , note that
+kΓ (γz,w ) =
+∑
+γ ′∈Γ
+k(γ ′γz,w ) =
+∑
+γ ′∈Γ
+k(γ ′z,w ) = kΓ (z,w ). (131)
+Thus kΓ (z,w ) is a function on Γ \ H2 with respect to the ﬁrst argument.
+Secondly
+kΓ (z,w ) =
+∑
+γ ′∈Γ
+k(γ ′z,w ) =
+∑
+γ ′∈Γ
+k(w,γ ′z)
+=
+∑
+γ ′∈Γ
+k(γ ′− 1
+w,γ ′− 1
+γ ′z) =
+∑
+γ ′∈Γ
+k(γ ′− 1
+w,z ) = kΓ (w,z ), (132)
+which proves symmetry. Both relations imply immediately kΓ (z,γw ) =
+kΓ (z,w ). ⊓ ⊔
+
+===== PDF PAGE 20 =====
+20 Jens Marklof
+Proposition 5. Suppose f ∈ C2(Γ \ H2) is a solution of (∆ +ρ 2 + 1
+4 )f = 0
+with |Imρ | ≤σ and |f (z)| ≤Aeαd (z,o ), with constants A> 0, 0 ≤ α<σ − 1
+2 .
+Then, for h satisfying (H1), (H2), (H3) ,
+Lf =h(ρ )f. (133)
+Proof. Note that
+∫
+FΓ
+kΓ (z,w )f (w)dµ (w) =
+∫
+H2
+k(z,w )f (w)dµ (w) (134)
+and recall Proposition 2. ⊓ ⊔
+8 A trace formula for hyperbolic cylinders
+The simplest non-trivial example of a hyperbolic surface is a hyperbolic cylin-
+der. To construct one, ﬁx some γ ∈ Isom+(H2) of length ℓ = ℓ(γ ) > 0, and
+set Γ = Z, where Z is the discrete subgroup generated by γ , i.e.,
+Z = {γn : n ∈ Z}. (135)
+We may represent Z\ H2 in halfplane coordinates, which are chosen in such a
+way that
+γ =
+(eℓ/ 2 0
+0 e −ℓ/ 2
+)
+. (136)
+A fundamental domain for the action of γ on H, z ↦→ eℓz, is given by
+{z ∈ H : 1 ≤ y< eℓ }. (137)
+It is therefore evident that Z\ H2 has inﬁnite volume. A more convenient set
+of parameters for the cylinder are the coordinates ( s,u ) ∈ R2, with
+x =ues, y = es, (138)
+where the volume element reads now
+dµ =dsdu. (139)
+In these coordinates, the action of γ is (s,u ) ↦→ (s +ℓ,u ), and hence a funda-
+mental domain is
+FZ = {(s,u ) ∈ R2 : 0 ≤ s<ℓ }. (140)
+Note that
+coshd(γnz,z ) = 1 + |enℓz −z|2
+2enℓy2 = 1 + 2 sinh 2(nℓ/ 2)(1 +u2) (141)
+
+===== PDF PAGE 21 =====
+Selberg’s trace formula: an introduction 21
+and hence
+kZ(z,z ) = k(z,z ) +
+∞∑
+n̸=0
+k(γnz,z ) (142)
+=k(z,z ) + 2
+∞∑
+n=1
+k(γnz,z ) (143)
+=k(z,z ) + 2
+∞∑
+n=1
+Φ
+(
+4 sinh2(nℓ/ 2)(1 +u2)
+)
+. (144)
+From this we can easily work out a trace formula for the hyperb olic cylinder:
+Proposition 6. If h satisﬁes (H1), (H2), (H3) , then
+∫
+Z\ H2
+[
+kZ(z,z ) −k(z,z )
+]
+dµ =
+∞∑
+n=1
+ℓg (nℓ)
+sinh(nℓ/ 2). (145)
+Proof. We have
+∫
+R
+∫ ℓ
+0
+Φ
+(
+4 sinh2(nℓ/ 2)(1 +u2)
+)
+dsdu (146)
+= ℓ
+2 sinh(nℓ/ 2)
+∫
+R
+Φ
+(
+4 sinh2(nℓ/ 2) +ξ 2)
+dξ (147)
+and with (100),
+= ℓ
+2 sinh(nℓ/ 2)Q
+(
+4 sinh2(nℓ/ 2)
+)
+(148)
+= ℓ
+2 sinh(nℓ/ 2)Q
+(
+2(cosh(nℓ) − 1)
+)
+(149)
+which yields the right hand side of (145), cf. (87). ⊓ ⊔
+Proposition 7. If h satisﬁes (H1), (H2), (H3) , then
+∫
+Z\ H2
+[
+kZ(z,z ) −k(z,z )
+]
+dµ =
+∫
+R
+h(ρ )nZ(ρ )dρ (150)
+where
+nZ(ρ ) = ℓ
+π
+∞∑
+m=0
+{
+exp
+[(
+m + 1
+2 + ıρ
+)
+ℓ
+]
+− 1
+}− 1
+(151)
+is a meromorphic function in C with simple poles at the points
+ρνm = ν
+2πℓ + ı
+(
+m + 1
+2
+)
+, ν ∈ Z, m = 0, 1, 2,..., (152)
+and residues resρ νmnZ = 1/ (π ı).
+
+===== PDF PAGE 22 =====
+22 Jens Marklof
+Proof. The geometric series expansion of 1 / sinh (111) yields
+∞∑
+n=1
+ℓg (nℓ)
+sinh(nℓ/ 2) = ℓ
+π
+∫
+R
+∞∑
+m=0
+∞∑
+n=1
+exp
+[
+−
+(
+m + 1
+2 + ıρ
+)
+nℓ
+]
+h(ρ )dρ (153)
+and using again the geometric series, this time for the sum ov ern,
+∞∑
+n=1
+exp
+[
+−
+(
+m + 1
+2 + ıρ
+)
+nℓ
+]
+=
+{
+1 − exp
+[
+−
+(
+m + 1
+2 + ıρ
+)
+ℓ
+]} − 1
+− 1 (154)
+=
+{
+exp
+[(
+m + 1
+2 + ıρ
+)
+ℓ
+]
+− 1
+}− 1
+. (155)
+This proves the formula for nZ(ρ ). Near each pole ρνm we have
+nZ(ρ ) ∼ ℓ
+π
+{
+exp
+[(
+m + 1
+2 + ıρ
+)
+ℓ
+]
+− 1
+}− 1
+(156)
+∼ 1
+π ı
+1
+ρ −
+[
+(2π/ℓ )ν + ı
+(
+m + 1
+2
+)] (157)
+and so res ρ νmnZ = 1/ (π ı). ⊓ ⊔
+The poles of nZ(ρ ) are called the scattering poles of the hyperbolic cylinder.
+A useful formula for nZ is
+nZ(ρ ) = 1
+2π
+∞∑
+n=1
+ℓ e− ıρnℓ
+sinh(nℓ/ 2), Imρ< 1/ 2, (158)
+which follows immediately from the above proof. Furthermor e, by shifting the
+path of integration to −ı∞ , we have the identity
+∫
+R
+nZ(ρ ′)
+ρ 2 −ρ ′2 dρ ′= π ı
+ρ nZ(ρ ), Imρ< 0. (159)
+9 Back to general hyperbolic surfaces
+Let us now show that the kernel kΓ (z,w ) of a general hyperbolic surface
+Γ \ H2 (withΓ strictly hyperbolic) can be written as a superposition of ke rnels
+corresponding to hyperbolic cylinders.
+Deﬁne the conjugacy class of any element γ ∈Γ as
+{γ }:= {˜γ ∈Γ : ˜γ =gγg − 1 for some g ∈Γ }. (160)
+Clearly the length ℓγ is the same for all elements in one conjugacy class. The
+centralizer of γ is
+Zγ := {g ∈Γ : gγ =γg }. (161)
+
+===== PDF PAGE 23 =====
+Selberg’s trace formula: an introduction 23
+Lemma 6. If γ ∈ Γ is hyperbolic, then the centralizer is the inﬁnite cyclic
+subgroup
+Zγ = {γn
+∗ : n ∈ Z}, (162)
+whereγ ∗ ∈Γ is unique element such that γm
+∗ =γ for some m ∈ N and there
+is no ˜γ ∈Γ such that ˜γn =γ ∗ for any n ∈ N, n> 1.
+(The element γ ∗ is called the primitive of γ .)
+Proof. γ ∈ PSL(2, R) ≃ Isom+(H2) is conjugate to a diagonal matrix
+(
+eℓ γ/ 2 0
+0 e −ℓ γ/ 2
+)
+(163)
+with ℓγ > 0. The equation
+(
+eℓ γ/ 2 0
+0 e −ℓ γ/ 2
+) (
+a b
+c d
+)
+=
+(
+a b
+c d
+) (
+eℓ γ/ 2 0
+0 e −ℓ γ/ 2
+)
+(164)
+has the only solution b =c = 0, a =d− 1. Hence the centralizer is a diagonal
+subgroup of (a conjugate of) Γ . Since Γ is discrete, the centralizer must be
+discrete, which forces it to be cyclic. ⊓ ⊔
+Remark 5. If γ is hyperbolic and Γ strictly hyperbolic, then {γ } ̸= {γn} for
+all n ̸= 1. Furthermore, the centralizers of γ and γn coincide.
+The sum in (125) can now be expressed as
+∑
+γ ∈Γ
+k(γz,w ) = k(z,w ) +
+∑
+γ ∈H
+∑
+g∈Zγ \ Γ
+k(g− 1γgz,w ) (165)
+=k(z,w ) +
+∑
+γ ∈H
+∑
+g∈Zγ \ Γ
+k(γgz,gw ) (166)
+where the respective ﬁrst sums run over a set H of hyperbolic elements, which
+contains one representative for each conjugacy class {γ }. We may replace this
+sum by a sum over primitive elements. If we denote by H∗ ⊂ H the subset of
+primitive elements, (166) equals
+=k(z,w ) +
+∑
+γ ∈H
+∑
+g∈Zγ \ Γ
+k(γgz,gw ) (167)
+=k(z,w ) +
+∑
+γ ∈H∗
+∑
+g∈Zγ \ Γ
+∞∑
+n=1
+k(γngz,gw ) (168)
+and hence, ﬁnally,
+kΓ (z,w ) −k(z,w ) = 1
+2
+∑
+γ ∈H∗
+∑
+g∈Zγ \ Γ
+{
+kZγ (gz,gw ) −k(gz,gw )
+}
+; (169)
+recall that
+kZγ (z,w ) =
+∑
+n∈Z
+k(γnz,w ). (170)
+
+===== PDF PAGE 24 =====
+24 Jens Marklof
+10 The spectrum of a compact surface
+It is well known that for any compact Riemannian manifold, −∆ has positive
+discrete spectrum, i.e.,
+0 = λ 0 <λ 1 ≤ λ 2 ≤ ... → ∞ , (171)
+with corresponding eigenfunctions ϕ 0 = const,ϕ 1,ϕ 2,... ∈ C∞ (Γ \ H2), which
+satisfy
+(∆ +λj)ϕ j = 0 (172)
+and form an orthonormal basis of /suppress L2(Γ \ H2). Furthermore, since ∆ is real-
+symmetric, the ϕ j can be chosen to be real-valued. We furthermore deﬁne
+ρj =
+√
+λj − 1
+4, −π/ 2 ≤ argρj <π/ 2. (173)
+If f ∈ C2(Γ \ H2), the expansion
+f (z) =
+∑
+j
+cjϕ j(z), c j = ⟨f,ϕ j⟩, (174)
+converges absolutely, uniformly for all z ∈ H2. This follows from general spec-
+tral theoretic arguments, compare [13, p. 3 and Chapter three].
+Proposition 8. If h satisﬁes (H1), (H2), (H3) , then
+Lϕ j =h(ρj)ϕ j. (175)
+Proof. Apply Proposition 5. Each eigenfunction ϕ j is bounded so α = 0.
+Furthermore, by the positivity of −∆ , we have |Imρ | ≤1/ 2<σ . ⊓ ⊔
+Proposition 9. If h satisﬁes (H1), (H2), (H3*) , then
+kΓ (z,w ) =
+∞∑
+j=0
+h(ρj)ϕ j(z)ϕ j(w), (176)
+which converges absolutely, uniformly in z,w ∈ H2.
+Proof. The spectral expansion (174) of kΓ (z,w ) as a function of z yields
+kΓ (z,w ) =
+∞∑
+j=0
+cjϕ j(z), (177)
+with
+cj =
+∫
+Γ \ H2
+kΓ (z,w )ϕ j(z)dµ (z) = [Lϕ j](w) = h(ρj)ϕ j(w) = h(ρj)ϕ j(w).
+(178)
+The proof of uniform convergence follows from standard spec tral theoretic
+arguments [13, Prop. 3.4, p.12]. ⊓ ⊔
+
+===== PDF PAGE 25 =====
+Selberg’s trace formula: an introduction 25
+In the case z = w, Proposition 9 implies immediately the following theo-
+rem.
+Theorem 3 (Selberg’s pre-trace formula). If h satisﬁes (H1), (H2),
+(H3*), then
+∞∑
+j=0
+h(ρj) |ϕ j(z)|2 = 1
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ +
+∑
+γ ∈Γ −{1}
+k(γz,z ). (179)
+which converges absolutely, uniformly in z ∈ H2.
+Proof. Use (114) for the γ = 1 term. ⊓ ⊔
+Using (169), the pre-trace formula (179) becomes
+∞∑
+j=0
+h(ρj) |ϕ j(z)|2 = 1
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ (180)
++ 1
+2
+∑
+γ ∈H∗
+∑
+g∈Zγ \ Γ
+{
+kZγ (gz,gz ) −k(gz,gz )
+}
+. (181)
+Theorem 4 (Selberg’s trace formula). If h satisﬁes (H1), (H2), (H3*) ,
+then
+∞∑
+j=0
+h(ρj) = Area(M)
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ +
+∑
+γ ∈H∗
+∞∑
+n=1
+ℓγ g(nℓγ )
+2 sinh(nℓγ/ 2),
+(182)
+which converges absolutely.
+(We will see in the next section (Corollary 1) that the condit ion (H3*)
+may in fact be replaced by (H3).)
+Proof. We integrate both sides of the pre-trace formula (179) over Γ \ H2. By
+the /suppress L2 normalization of the eigenfunctions ϕ j , the left hand side of (179)
+yields the left hand side of (182). The ﬁrst term on the right h and side is
+trivial, and the second term follows from the observation th at
+∑
+g∈Zγ \ Γ
+∫
+Γ \ H2
+f (gz)dµ =
+∫
+Z\ H2
+f (z)dµ, (183)
+which allows us to apply Proposition 6 to the inner sum in (181 ). ⊓ ⊔
+Remark 6. The absolute convergence of the sum on the right hand side of
+(182) only requires (H1), or
+|g(t)| ≪ e−σ |t|, ∀t> 0. (184)
+
+===== PDF PAGE 26 =====
+26 Jens Marklof
+One way of seeing this is is that, since g is only evaluated on the discrete
+subset (the length spectrum)
+{ℓγ : γ ∈Γ − {1}} ⊂R>0, (185)
+we may replaceg by an even C∞ (R) function ˜g (for which absolute convergence
+is granted) so that g(ℓγ ) = ˜g(ℓγ ) for all γ , and
+|˜g(t)| ≪ e−σ |t|, ∀t> 0. (186)
+Remark 7. We may interpret the sum over conjugacy classes in the spirit of
+Propositions 6 and 7: provided h satisﬁes (H1), (H2), (H3*), we have
+∞∑
+j=0
+h(ρj) = Area(M)
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ + 1
+2
+∑
+γ ∈H∗
+∫
+R
+h(ρ )nZγ (ρ )dρ.
+(187)
+Alternatively, replace the ﬁrst term on the right hand side i n (182) by (108),
+then
+∞∑
+j=0
+h(ρj) = − Area(M)
+2π
+∫ ∞
+0
+g′(t)
+sinh(t/ 2)dt +
+∑
+γ ∈H∗
+∞∑
+n=1
+ℓγ g(nℓγ )
+2 sinh(nℓγ/ 2). (188)
+11 The heat kernel and Weyl’s law
+As a ﬁrst application of the trace formula, we now prove Weyl’ s law for the
+asymptotic number of eigenvalues λj below a given λ ,
+N (λ ) = # {j :λj ≤ λ }, (189)
+as λ → ∞ .
+Proposition 10 (Weyl’s law).
+N (λ ) ∼ Area(M)
+4π λ, λ → ∞ . (190)
+Proof. For any β > 0, the test function
+h(ρ ) = e −βρ 2
+(191)
+is admissible in the trace formula. The Fourier transform is
+g(t) = e−t2/ (2β )
+√ 4πβ , (192)
+and so (182) reads in this special case (with λj =ρ 2
+j + 1
+4 )
+
+===== PDF PAGE 27 =====
+Selberg’s trace formula: an introduction 27
+∞∑
+j=0
+e−βλ j = Area(M)
+4π
+∫ ∞
+−∞
+e−β (ρ 2+ 1
+4 ) tanh(πρ )ρdρ
++ e−β/ 4
+√ 4πβ
+∑
+γ ∈H∗
+∞∑
+n=1
+ℓγ e− (nℓ γ )2/ (2β )
+2 sinh(nℓγ/ 2) . (193)
+The sum on the right hand side clearly tends to zero in the limi tβ → 0. Since
+tanh(πρ ) = 1 + O(e− 2π |ρ |) for all ρ ∈ R, we obtain
+∞∑
+j=0
+e−βλ j = Area(M)
+4πβ +O(1), β → 0. (194)
+The Proposition now follows from a classical Tauberian theo rem [18]. ⊓ ⊔
+The sum ∑∞
+j=0 e−βλ j represents of course the trace of the heat kernel eβ∆ .
+Corollary 1. The condition (H3*) in Theorem 4 and Remark 7 can be re-
+placed by (H3).
+Proof. Weyl’s law implies that, for any δ >0
+∞∑
+j=0
+(1 +λj )− 1−δ/ 2< ∞, i.e.,
+∞∑
+j=0
+(1 + Reρj)− 2−δ < ∞. (195)
+To prove this claim, note that
+∞∑
+j=0
+(1 +λj)− 1−δ/ 2 =
+∫ ∞
+0
+(1 +x)− 1−δ/ 2dN (x) (196)
+= (1 +x)− 1−δ/ 2N (x)
+⏐
+⏐
+⏐
+⏐
+∞
+x=0
+(197)
++
+(
+1 + δ
+2
+) ∫ ∞
+0
+(1 +x)− 2−δ/ 2N (x)dx (198)
+(use integration by parts) which is ﬁnite since N (x) grows linearly with x.
+Ifh satisﬁes (H1), (H2), (H3), then the function hǫ (ρ ) = h(ρ )e−ǫρ 2
+clearly
+satisﬁes (H1), (H2), (H3*) for any ǫ> 0, with the additional uniform bound
+|hǫ (ρ )| ≪ (1 + |Reρ |)− 2−δ. (199)
+where the implied constant is independent of ǫ. By repeating the calculation
+that leads to (75), we obtain the following estimate for the F ourier transform
+of hǫ ,
+|gǫ (t)| ≪ e−σ |t|, (200)
+where the implied constant is again independent of ǫ. Theorem 4 yields
+
+===== PDF PAGE 28 =====
+28 Jens Marklof
+∞∑
+j=0
+hǫ (ρj) = Area(M)
+4π
+∫ ∞
+−∞
+hǫ (ρ ) tanh(πρ )ρdρ +
+∑
+γ ∈H∗
+∞∑
+n=1
+ℓγ gǫ (nℓγ )
+2 sinh(nℓγ/ 2).
+(201)
+Due to the above ǫ-uniform bounds, both sides of the trace formula converge
+absolutely, uniformly for all ǫ > 0. We may therefore take the limit ǫ → 0
+inside the sums and integral.
+12 The density of closed geodesics
+In the previous section we have used the trace formula to obta in Weyl’s law
+on the distribution of eigenvalues λj. By using the appropriate test function,
+one can similarly work out the asymptotic number of primitiv e closed geodesic
+with lengths ℓγ ≤ L,
+Π (L) = # {γ ∈H∗ :ℓγ ≤ L}. (202)
+In view of Remark 6 we know that, for any δ >0,
+∑
+γ ∈H∗
+ℓγ e−ℓ γ (1+δ ) < ∞ (203)
+which implies that, for any ǫ> 0,
+Π (L) ≪ ǫ eL(1+ǫ ). (204)
+There is in fact an a priori geometric argument (cf. [13]) whi ch yields this
+bounds with ǫ = 0, but the rough estimate (204) is suﬃcient for the followin g
+argument.
+Let us consider the density of closed geodesics in the interv al [a +L,b +L]
+wherea andb are ﬁxed and L → ∞ . To avoid technicalities, we will here only
+use smoothed counting functions
+∑
+γ ∈H∗
+ψ L(ℓγ ) =
+∫ ∞
+0
+ψ L(t)dΠ (t) (205)
+where ψ L(t) = ψ (t −L) and ψ ∈ C∞
+0 (R). One may think of ψ as a smoothed
+characteristic function of [ a,b ]. Stronger results for true counting functions
+require a detailed analysis of Selberg’s zeta function, whi ch will be introduced
+in Section 14.
+Letρ 0,...,ρ M be those ρj with Imρj < 0. The corresponding eigenvalues
+λ 0,...,λ M are referred to as the small eigenvalues.
+Proposition 11. Letψ ∈ C∞
+0 (R). Then, for L> 1,
+∫ ∞
+0
+ψ L(t)dΠ (t) =
+∫ ∞
+0
+ψ L(t)d ˜Π (t) +O
+(eL/ 2
+L
+)
+, (206)
+
+===== PDF PAGE 29 =====
+Selberg’s trace formula: an introduction 29
+where
+d ˜Π (t) =
+M∑
+j=0
+e( 1
+2 +ıρ j )t
+t dt. (207)
+Proof. The plan is to apply the trace formula with
+g(t) = 2 sinh(t/ 2)
+t [ψ (t −L) +ψ (−t −L)] (208)
+which is even and, for L large enough, in C ∞
+0 (R). Hence its Fourier transform,
+h(ρ ) =
+∫
+R
+1
+t
+(
+e( 1
+2 +ıρ )t − e(− 1
+2 +ıρ )t)
+[ψ (t −L) +ψ (−t −L)]dt (209)
+=
+∫
+R
+1
+t
+(
+e( 1
+2 +ıρ )t − e(− 1
+2 +ıρ )t + e(− 1
+2 − ıρ )t − e( 1
+2 − ıρ )t)
+ψ (t −L)dt, (210)
+satisﬁes (H1), (H2), (H3). Let us begin with the integral
+∫
+R
+1
+t e( 1
+2 +ıρ )tψ (t −L)dt = e ( 1
+2 +ıρ )L
+∫
+R
+1
+t +L e( 1
+2 +ıρ )tψ (t)dt. (211)
+Repeated integration by parts yields the upper bound
+⏐
+⏐
+⏐
+⏐
+∫
+R
+1
+t +L e( 1
+2 +ıρ )tψ (t)dt
+⏐
+⏐
+⏐
+⏐ ≪ N
+1
+(1 + |ρ |)N
+∫
+suppψ
+1
+t +L etdt (212)
+≪ N
+1
+L(1 + |ρ |)N. (213)
+So ∫
+R
+1
+t e( 1
+2 +ıρ )tψ (t −L)dt ≪ N
+e( 1
+2 − Imρ )L
+L(1 + |ρ |)N. (214)
+This bound is useful for Im ρ = 0. The other corresponding integrals can be
+estimated in a similar way, to obtain the bounds (assume −1/ 2 ≤ Imρ ≤ 0)
+∫
+R
+1
+t e(− 1
+2 +ıρ )tψ (t −L)dt ≪ N
+1
+L(1 + |ρ |)N, (215)
+∫
+R
+1
+t e(− 1
+2 − ıρ )tψ (t −L)dt ≪ N
+1
+L(1 + |ρ |)N, (216)
+and ∫
+R
+1
+t e( 1
+2 − ıρ )tψ (t −L)dt ≪ N
+eL/ 2
+L(1 + |ρ |)N. (217)
+Therefore, using the above bound with N = 3, say, yields
+M∑
+j=0
+h(ρj) =
+∫ ∞
+0
+ψ L(t)d ˜Π (t) +O
+(eL/ 2
+L
+)
+(218)
+
+===== PDF PAGE 30 =====
+30 Jens Marklof
+and
+∞∑
+j=M+1
+h(ρj) − Area(M)
+4π
+∫ ∞
+−∞
+h(ρ ) tanh(πρ )ρdρ =ON
+(eL/ 2
+L
+)
+. (219)
+The sum of the above terms equals, by the trace formula, the ex pression
+∑
+γ ∈H∗
+∞∑
+n=1
+1
+nψ L(nℓγ ). (220)
+The a priori bound (204) tells us that terms with n ≥ 2 (corresponding to
+repetitions of primitive closed geodesics) are of lower ord er. To be precise,
+∑
+γ ∈H∗
+∞∑
+n=2
+1
+nψ L(nℓγ ) ≪ ǫ
+∑
+2≤n≤ (L+b)/ℓ min
+1
+n e(L+b)(1+ǫ )/n ≪ ǫ eL(1+ǫ )/ 2, (221)
+where we assume that ψ L is supported in [a +L,b +L], and ℓ min is the length
+of the shortest primitive closed geodesic. Therefore
+∑
+γ ∈H∗
+ψ L(ℓγ ) =
+∫ ∞
+0
+ψ L(t)d ˜Π (t) +O
+(
+eL(1+ǫ )/ 2
+)
+. (222)
+The leading order term as L → ∞ is
+∑
+γ ∈H∗
+ψ L(ℓγ ) ∼
+∫ ∞
+0
+ψ L(t) et
+t dt ≪ eL+b
+L +b (223)
+which leads to the improved upper bound for the sum involving repetitions,
+∑
+γ ∈H∗
+∞∑
+n=2
+1
+nψ L(nℓγ ) ≪
+∑
+2≤n≤ (L+b)/ℓ min
+e(L+b)/n
+L +b ≪ eL/ 2
+L , (224)
+and hence leads to the desired improved error estimate in (22 2). ⊓ ⊔
+13 Trace of the resolvent
+The trace of the resolvent R(λ ) = (∆ +λ )− 1 is formally
+TrR(λ ) =
+∞∑
+j=0
+(λ −λj)− 1 =
+∞∑
+j=0
+h(ρj), h (ρ ′) = (ρ 2 −ρ ′2)− 1, (225)
+where ρ =
+√
+λ − 1
+4 as usual. The test function h does not, however, respect
+condition (H3). To overcome this diﬃculty, we deﬁne the regu larized resolvent
+
+===== PDF PAGE 31 =====
+Selberg’s trace formula: an introduction 31
+˜R(λ ) = (∆ +λ )− 1 − (∆ +λ ∗)− 1 (226)
+for some ﬁxed λ ∗. The corresponding test function is
+h(ρ ′) = (ρ 2 −ρ ′2)− 1 − (ρ 2
+∗ −ρ ′2)− 1, (227)
+which clearly satisﬁes (H3), since
+h(ρ ′) = ρ 2
+∗ −ρ 2
+(ρ 2 −ρ ′2)(ρ 2
+∗ −ρ ′2) =O(ρ ′− 4). (228)
+We have already encountered the kernel of the regularized re solvent,
+k(z,w ) = Gρ (z,w ) −Gρ ∗(z,w ), (229)
+in Section 6. The trace of the regularized resolvent is thus
+Tr ˜R(ρ ) =
+∞∑
+j=0
+[
+(ρ 2 −ρj
+2)− 1 − (ρ 2
+∗ −ρj
+2)− 1]
+(230)
+which, for any ﬁxed ρ ∗/∈ {±ρj}, is a meromorphic function in C with simple
+poles at ρ = ±ρj.h is analytic in the strip |Imρ ′| ≤σ providedσ< |Imρ |<
+|Imρ ∗|where σ> 1/ 2.
+The trace formula (187) implies therefore (use formula (118 ) for the ﬁrst
+term on the right hand side, and (159) for the second)
+Tr ˜R(ρ ) = − Area(M)
+2π ı
+∞∑
+l=0
+[ 1
+ρ − ı(l + 1
+2 ) − 1
+ρ ∗ − ı(l + 1
+2 )
+]
++ π ı
+2ρ
+∑
+γ ∈H∗
+nZγ (ρ ) +C(ρ ∗). (231)
+where
+C(ρ ∗) = − π ı
+2ρ ∗
+∑
+γ ∈H∗
+nZγ (ρ ∗) (232)
+converges absolutely, cf. Remark 6.
+Let us rewrite this formula as
+1
+2ρ
+∑
+γ ∈H∗
+nZγ (ρ ) = 1
+π ı
+∞∑
+j=0
+[ 1
+ρ 2 −ρj 2 − 1
+ρ 2
+∗ −ρj 2
+]
+− Area(M)
+2π 2
+∞∑
+l=0
+[ 1
+ρ − ı(l + 1
+2 ) − 1
+ρ ∗ − ı(l + 1
+2 )
+]
+− 1
+π ıC(ρ ∗). (233)
+All quantities on the right hand side are meromorphic for all ρ ∈ C, for every
+ﬁxed ρ ∗ ∈ C away from the singularities (this is guaranteed for |Imρ ∗|> 1/ 2).
+Therefore (233) provides a meromorphic continuation of
+
+===== PDF PAGE 32 =====
+32 Jens Marklof
+nΓ (ρ ) :=
+∑
+γ ∈H∗
+nZγ (ρ ) (234)
+to the whole complex plane.
+Proposition 12. The function nΓ (ρ ) has a meromorphic continuation to the
+whole complex plane, with
+(i) simple poles at ρ =ρ 0, ±ρ 1, ±ρ 2,... with residue resρ 0nΓ = 1
+π ı , and
+res±ρ jnΓ =
+{ 2µ j
+π ı if ρj = 0,
+µ j
+π ı if ρj ̸= 0, (235)
+whereµ j is the multiplicity of ρj.
+(ii) simple poles at ρ = ı(l + 1
+2 ) with residue
+resı(l+ 1
+2 )nΓ =
+{ Area(M)
+2π 2ı (2l + 1) + 1
+π ı if l = 0,
+Area(M)
+2π 2ı (2l + 1) if l> 0, (236)
+(iii) the functional relation
+nΓ (ρ ) +nΓ (−ρ ) = − Area(M)
+π ρ tanh(πρ ). (237)
+Proof. (i) and (ii) are clear. (iii) follows from the identity (112) . ⊓ ⊔
+14 Selberg’s zeta function
+Selberg’s zeta function is deﬁned by
+Z(s) =
+∏
+γ ∈H∗
+∞∏
+m=0
+(
+1 − e−ℓ γ (s+m)
+)
+, (238)
+which converges absolutely for Res> 1; this will become clear below, cf. (241)
+and (242). Each factor
+∞∏
+m=0
+(
+1 − e−ℓ γ (s+m)
+)
+(239)
+converges for all s ∈ C, with zeros at
+s =sνm = −m + ı(2π/ℓ γ )ν, ν ∈ Z, m = 0, 1, 2,.... (240)
+Note thatsνm = 1
+2 +ıρνm whereρνm are the scattering poles for the hyperbolic
+cylinder Zγ \ H2. What is more,
+d
+ds log
+∞∏
+m=0
+(
+1 − e−ℓ γ (s+m)
+)
+= −ℓγ
+∞∑
+m=0
+(
+1 − eℓ γ (s+m)
+) − 1
+=πn Zγ (ρ ), (241)
+
+===== PDF PAGE 33 =====
+Selberg’s trace formula: an introduction 33
+with s = 1
+2 + ıρ , and thus
+Z ′
+Z (s) = πn Γ (ρ ), Res> 1 (i.e., Im ρ< −1/ 2). (242)
+Recall the the genus is related to the area of M by Area(M) = 4π (g − 1).
+Theorem 5. The Selberg zeta function can be analytically continued to a n
+entire function Z(s) whose zeros are characterized as follows. (We divide the
+set of zeros into two classes, trivial and non-trivial).
+(i) The non-trivial zeros of Z(s) are located at s = 1 and s = 1
+2 ± ıρj (j =
+1, 2, 3,... ) with multiplicity
+{
+2µ j if ρj = 0
+µ j if ρj ̸= 0. (243)
+The zero at s = 1 (corresponding to j = 0) has multiplicity 1.
+(ii) The trivial zeros are located at at s = −l, l = 0, 1, 2,... and have multi-
+plicity 2g − 1 for l = 0 and 2(g − 1)(2l + 1) for l> 0.
+FurthermoreZ(s) satisﬁes the functional equation
+Z(s) = Z(1 −s) exp
+
+ 4π (g − 1)
+∫ s− 1
+2
+0
+v tan(πv )dv
+
+ . (244)
+Proof. Equation (233) yields
+1
+2s − 1
+Z ′
+Z (s) =
+∞∑
+j=0
+[ 1
+(s − 1
+2 )2 +ρj 2 + 1
+ρ 2
+∗ −ρj 2
+]
+− 2(g − 1)
+∞∑
+l=0
+[ 1
+s +l − 1
+l + 1
+2 + ıρ ∗
+]
++C(ρ ∗). (245)
+Note that 2s − 1
+(s − 1
+2 )2 +ρj 2 = 1
+s − ( 1
+2 + ıρj) + 1
+s − ( 1
+2 − ıρj), (246)
+hence the corresponding residue is 1. Furthermore
+− 2(g − 1) 2s − 1
+s +l (247)
+has residue 2(g − 1)(2l + 1) ats = −l. Statements (i) and (ii) are now evident.
+The functional relation follows from (237), which can be wri tten as
+Z ′
+Z (s) + Z ′
+Z (1 −s) = 4π (g − 1)(s − 1
+2 ) tan[π (s − 1
+2 )]. (248)
+
+===== PDF PAGE 34 =====
+34 Jens Marklof
+Integrating this yields
+logZ(s) − logZ(1 −s) = 4π (g − 1)
+∫ s− 1/ 2
+0
+v tan(πv )dv +c, (249)
+that is
+Z(s)/Z (1 −s) = exp
+[
+4π (g − 1)
+∫ s− 1/ 2
+0
+v tan(πv )dv +c
+]
+, (250)
+The constant of integration c is determined by setting s = 1/ 2. Notice that
+the exponential is independent of the path of integration. ⊓ ⊔
+One important application of the zeta function is a precise a symptotics
+for the number of primitive closed geodesics of length less t han L, L → ∞ ;
+we have [13]
+Π (L) =
+∫ L
+1
+d ˜Π (t) +O
+(
+e
+3
+4L
+√
+L
+)
+. (251)
+The error estimate is worse than in Proposition 11, since we h ave replaced the
+smooth test functions by a characteristic function. The asy mptotic relation
+(251) is often referred to as Prime Geodesic Theorem , due to its similarity
+with the Prime Number Theorem. The proof of (251) in fact follows the same
+strategy as in the Prime Number Theorem, where the Selberg ze ta function
+plays the role of Riemann’s zeta function.
+15 Suggestions for exercises and further reading
+1. Poisson summation.
+a) The Poisson summation formula (1) reads in higher dimensi on d
+∑
+m∈Zd
+f (m) =
+∑
+n∈Zd
+ˆf (n) (252)
+with the Fourier transform
+ˆf (τ ) =
+∫
+Rd
+f (ρ) e2π ıτ ·ρdρ. (253)
+Prove (252) for a suitable class of test functions f .
+b) Show that (252) can be written in the form
+∑
+m∈L∗
+f (m) = Vol(L\ Rd)
+∑
+n∈L
+ˆf (n) (254)
+where L is any lattice in Rd and L∗ its dual lattice.
+
+===== PDF PAGE 35 =====
+Selberg’s trace formula: an introduction 35
+c) Any ﬂat torus can be represented as the quotient L\ Rd, where the
+Riemannian metric is the usual euclidean metric. Show that t he nor-
+malized eigenfunctions of the Laplacian are
+ϕ m(x) = Vol(L\ Rd)− 1/ 2e2π ım·x (255)
+for every m ∈L∗ and work out the corresponding eigenvalues λj .
+d) Use (254) to derive a trace formula for
+∞∑
+j=0
+h(ρj)
+where ρj =
+√
+λj (this formula is the famous Hardy-Voronoi formula,
+cf. [12]).
+2. Semiclassics.
+a) Show that for ρ → ∞
+Gρ (z,w ) = − 1
+2π
+√ π
+2ρ sinhτ e− ıρτ − ıπ/ 4 +O(ρ − 1), (256)
+for all ﬁxed τ = d(z,w ) > 0. Hint: divide the integral (58) into the
+ranges [τ, 2τ ) and [2 τ, ∞ ). The second range is easily controlled. For
+the ﬁrst range, use the Taylor expansion for cosh t att =τ to expand
+the denominator of the integrand. Relation (256) can also be obtained
+from the connection of the Legendre function with the conﬂue nt hy-
+pergeometric series F (a,b,c ;z),
+Qν (coshτ ) = √π Γ (ν + 1)
+Γ (ν + 3
+2 )
+e− (ν +1)τ
+(1 − e− 2τ )1/ 2F
+(1
+2, 1
+2,ν + 3
+2 ; 1
+1 − e2τ
+)
+.
+(257)
+b) Show that (256) is consistent with [11, eq. (41)]. Hint: us e the (s,u )-
+coordinates deﬁned in (138).
+c) Compare the Gutzwiller trace formula [11], [7], with the S elberg trace
+formula. (Analogues of the ghost of the sphere (Section 6) for more
+general systems are discussed in [2].)
+3. The Riemann-Weil explicit formula.
+a) Compare the Selberg trace formula with the Riemann-Weil e xplicit
+formula [12, eq. (6.7)], by identifying Riemann zeros with t he square-
+root
+√
+λj − 1
+4 of eigenvalues λj of the Laplacian, and logs of prime
+numbers with lengths of closed geodesics. See [3] for more on this.
+b) What is the analogue of the ghost of the sphere?
+4. F urther reading. In this course we have discussed Selberg’s trace for-
+mula in the simplest possible set-up, for the spectrum of the Laplacian
+on a compact surface. The full theory, which is only outlined in Selberg’s
+original paper [16], is developed in great detail in Hejhal’ s lecture notes
+[13], [14], where the following generalizations are discus sed.
+
+===== PDF PAGE 36 =====
+36 Jens Marklof
+a) The discrete subgroup Γ may contain elliptic elements, which leads
+to conical singularities on the surface, and reﬂections (i. e., orientation
+reversing isometries). Technically more challenging is th e treatment of
+groups Γ which contain parabolic elements. In this case Γ \ H2 is no
+longer compact, and the spectrum has a continuous part, cf. [ 14].
+b) Suppose the Laplacian acts on vector valued functions f : H2 → CN
+which are not invariant under the action of Tγ , but satisfy
+Tγf =χ (γ )f ∀γ ∈Γ (258)
+for some ﬁxed unitary representation χ : Γ → U(N ). The physical
+interpretation of this set-up, in the case N = 1, is that Aharonov-
+Bohm ﬂux lines thread the holes of the surface.
+c) The Laplacian may act on automorphic forms of weight α , which cor-
+responds, in physical terms, to the Hamiltonian for a consta nt mag-
+netic ﬁeld B perpendicular to the surface, where the strength of B is
+proportional to α . See Comtet’s article [8] for details.
+I also recommend Balazs and Voros’ Physics Reports article [ 1] and the
+books by Buser [4], Iwaniec [15] and Terras [17], which give a beautiful
+introduction to the theory. Readers interested in hyperbol ic three-space
+will enjoy the book by Elstrodt, Grunewald and Mennicke [9]. Gelfand,
+Graev and Pyatetskii-Shapiro [10] take a representation-t heoretic view on
+Selberg’s trace formula.
+Acknowledgement. The author has been supported by an EPSRC Advanced Re-
+search Fellowship and the EC Research Training Network (Mat hematical Aspects
+of Quantum Chaos) HPRN-CT-2000-00103.
+References
+1. N.L. Balazs and A. Voros, Chaos on the pseudosphere, Phys. Rep. 143 (1986)
+109-240.
+2. M.V. Berry and C.J. Howls, High orders of the Weyl expansio n for quantum
+billiards: resurgence of periodic orbits, and the Stokes ph enomenon, Proc. Roy.
+Soc. London Ser. A 447 (1994) 527-555.
+3. M.V. Berry and J.P. Keating, The Riemann zeros and eigenva lue asymptotics,
+SIAM Rev. 41 (1999) 236-266.
+4. P. Buser, Geometry and spectra of compact Riemann surfaces , Progr. Math. 106,
+Birkh¨ auser Boston, Inc., Boston, MA, 1992.
+5. P. Buser, Lectures on hyperbolic geometry, this volume .
+6. P. Cartier and A. Voros, Une nouvelle interpr´ etation de l a formule des traces de
+Selberg, The Grothendieck Festschrift, Vol. II, 1-67, Progr. Math. 87, Birkh¨ auser
+Boston, Boston, MA, 1990.
+7. M. Combescure, J. Ralston and D. Robert, A proof of the Gutz willer semiclassi-
+cal trace formula using coherent states decomposition, Comm. Math. Phys. 202
+(1999) 463-480.
+
+===== PDF PAGE 37 =====
+Selberg’s trace formula: an introduction 37
+8. A. Comtet, On the Landau levels on the hyperbolic plane, Ann. Physics 173
+(1987) 185-209.
+9. J. Elstrodt, F. Grunewald and J. Mennicke, Groups acting on hyperbolic space ,
+Springer-Verlag, Berlin, 1998.
+10. I.M. Gelfand, M.I. Graev and I.I. Pyatetskii-Shapiro, Representation theory and
+automorphic functions , Academic Press, Inc., Boston, MA, 1990 (Reprint of the
+1969 edition).
+11. M.C. Gutzwiller, The semi-classical quantization of ch aotic Hamiltonian sys-
+tems. Chaos et physique quantique (Les Houches, 1989), 201-250, North-Holland,
+Amsterdam, 1991.
+12. D.A. Hejhal, The Selberg trace formula and the Riemann ze ta function, Duke
+Math. J. 43 (1976) 441-482.
+13. D.A. Hejhal, The Selberg trace formula for PSL(2, R), Vol. 1. Lecture Notes in
+Mathematics 548, Springer-Verlag, Berlin-New York, 1976.
+14. D.A. Hejhal, The Selberg trace formula for PSL(2, R), Vol. 2. Lecture Notes in
+Mathematics 1001, Springer-Verlag, Berlin-New York, 1983.
+15. H. Iwaniec, Spectral methods of automorphic forms , 2nd ed., Graduate Studies
+in Mathematics 53, AMS, Providence, RI; Rev. Mat. Iberoamericana, Madrid,
+2002.
+16. A. Selberg, Harmonic analysis and discontinuous groups in weakly symmetric
+Riemannian spaces with applications to Dirichlet series, J. Indian Math. Soc.
+20 (1956) 47-87.
+17. A. Terras, Harmonic analysis on symmetric spaces and applications I, Springer-
+Verlag, New York, 1985.
+18. D.V. Widder, The Laplace Transform, Princeton Math. Series 6, Princeton Uni-
+versity Press, Princeton, 1941.

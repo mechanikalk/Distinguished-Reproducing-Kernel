@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zi}{\mathbb Z[i]}
+\newcommand{\zK}{\zeta_{\mathbb Q(i)}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\HH}{\mathcal H_B}
+\title{Explicit Arithmetic-Node Operators\\\large Proved Trace Identities and the Remaining Spectral Obstruction}
+\author{Operator construction and proof audit}
+\date{September 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a trace-class operator family directly from the full off-diagonal
+Bergman kernel on Gaussian-rational nodes, and prove that its trace is
+$\zK(s)$ for $\Rea s>1$. For real $s>1$ the operator is positive, self-adjoint,
+and injective. Its inverse, with a signed doubling, gives a fixed self-adjoint
+operator with trace-class resolvent and a proved spectral determinant identity.
+However, that determinant cannot equal the completed Gaussian zeta up to a
+nonvanishing entire factor: it has a real zero in an interval where the completed
+zeta is strictly positive. We also construct the Gaussian torus norm operator,
+prove its heat trace and prime-mode determinant identities, and exhibit an
+entire nonlinear Fredholm pencil whose determinant equals the completed zeta.
+These are explicit operator constructions with proofs. None establishes the
+fixed-self-adjoint zero correspondence required to prove RH and the corresponding
+GRH statement for $L(s,\chi_{-4})$.
+\end{abstract}
+
+\section{The identity we are trying to obtain}
+The supplied Arithmetic Nodes paper~\cite{nodes} has the established denominator
+identity $Z_K(s)=\zK(s)=\zeta(s)L(s,\chi_{-4})$ on $\Rea s>1$. Set
+\begin{equation}\label{eq:F}
+ \Xi_K(s)=s(s-1)\pi^{-s}\Gamma(s)\zK(s),\qquad
+ F(z)=\Xi_K(\tfrac12+iz).
+\end{equation}
+The earlier review~\cite{review} proves that the needed spectral bridge would
+follow from a fixed self-adjoint $H$ with Hilbert--Schmidt resolvent and an entire
+$a$ satisfying, on a nonempty open convergence region,
+\begin{equation}\label{eq:target}
+ \frac{F'(z)}{F(z)}=a'(z)+
+ \Tr\big((zI-H)^{-1}-(z_0I-H)^{-1}\big),\qquad z_0=-2i.
+\end{equation}
+This is stronger than expressing zeta as a trace of complex powers or as a
+Fredholm determinant of an arbitrary nonlinear operator family. We keep these
+three kinds of identity distinct throughout the construction.
+
+Selberg's original method supplies the methodological model: an independently
+defined quotient-space operator, a trace evaluated spectrally and geometrically,
+and a proved relation to the zeta logarithmic derivative~\cite{selberg}.
+The constructions below use explicit Gaussian nodes and domains instead of
+assuming that compact duality itself identifies the operators.
+
+\section{An operator using the full off-diagonal node kernel}
+Normalize the scalar Bergman kernel by
+\begin{equation}
+ K_B(z,w)=(1-z_1\overline w_1-z_2\overline w_2)^{-3},\qquad z,w\in B^2.
+\end{equation}
+A positive constant multiplying this kernel disappears from the normalized
+vectors. Let $\HH$ be its reproducing-kernel Hilbert space, and write
+\begin{equation}
+ \kappa_x=\frac{K_B(\,\cdot\,,x)}{\sqrt{K_B(x,x)}},\qquad
+ P_x f=\langle\kappa_x,f\rangle\kappa_x.
+\end{equation}
+Here Hilbert inner products are conjugate-linear in the first variable;
+the coordinate pairing below is $\langle x,y\rangle=\sum_j\overline x_jy_j$.
+Then $P_x$ is a positive rank-one orthogonal projection with trace and trace norm
+both $1$. All off-diagonal interactions are retained by
+\begin{equation}\label{eq:overlap}
+ |\langle\kappa_x,\kappa_y\rangle|^2
+ =\frac{(1-\|x\|^2)^3(1-\|y\|^2)^3}
+ {|1-\langle x,y\rangle|^6}.
+\end{equation}
+
+Let $M=(\Zi\setminus\{0\})/\Zi^\times$. For each $[q]\in M$, define its finite
+node fiber
+\begin{equation}
+ X_{[q]}=\left\{p/q:\ p=(p_1,p_2)\in\Zi^2,\quad
+ \|p\|^2<N(q),\quad \gcd(p_1,p_2,q)=1\right\}.
+\end{equation}
+It is independent of the chosen unit associate of $q$. It is nonempty: the unit
+fiber contains $0$, and $(1/q,0)$ belongs to every nonunit fiber. Put
+$m_q=|X_{[q]}|$ and
+\begin{equation}\label{eq:Bq}
+ B_{[q]}=\frac1{m_q}\sum_{x\in X_{[q]}}P_x.
+\end{equation}
+This averages over the full numerator fiber; it does not select a single
+numerator. Each $B_{[q]}$ is positive and has trace $1$.
+
+\begin{theorem}[Full-kernel trace construction]\label{thm:C}
+For $\Rea s>1$, the series
+\begin{equation}\label{eq:C}
+ \boxed{\ C(s)=\sum_{[q]\in M}N(q)^{-s}B_{[q]}\ }
+\end{equation}
+converges in trace norm, is holomorphic with values in the trace class, and satisfies
+\begin{equation}\label{eq:tracezeta}
+ \boxed{\ \Tr C(s)=\zK(s).\ }
+\end{equation}
+For real $\sigma>1$, $C(\sigma)$ is positive, self-adjoint, compact, and injective.
+\end{theorem}
+\begin{proof}
+Since $\|B_{[q]}\|_1=1$,
+\begin{equation}
+ \sum_{[q]}\|N(q)^{-s}B_{[q]}\|_1
+ =\sum_{[q]}N(q)^{-\Rea s}=\zK(\Rea s)<\infty.
+\end{equation}
+The convergence is uniform on compact subsets of the half-plane. Derivatives
+introduce powers of $\log N(q)$, which are dominated by $N(q)^\epsilon$ with an
+arbitrarily small positive $\epsilon$; hence the series is trace-norm holomorphic.
+Continuity of the trace and $\Tr B_{[q]}=1$ prove \eqref{eq:tracezeta}.
+For real $\sigma$, positivity and self-adjointness pass to the trace-norm limit.
+If $\langle f,C(\sigma)f\rangle=0$, then
+\begin{equation}
+ \sum_{[q]}\frac{N(q)^{-\sigma}}{m_q}
+       \sum_{x\in X_{[q]}}|\langle\kappa_x,f\rangle|^2=0.
+\end{equation}
+Every summand is nonnegative, so $f(x)=0$ at every Gaussian-rational point in the
+ball. Those points are dense, and RKHS functions are continuous. Thus $f=0$.
+Trace-class operators are compact.
+\end{proof}
+
+The displayed averaging is an explicit choice, not a claim that an upstream
+closure principle uniquely forces this measure. Its purpose is to count each
+denominator class once while retaining its kernel interactions. The first trace
+uses only the normalized diagonal; the higher traces contain the off-diagonal
+geometry. In particular, with $w_x(s)=N(q_x)^{-s}/m_{q_x}$,
+\begin{equation}\label{eq:cycles}
+ \Tr C(s)^r=\sum_{x_1,\ldots,x_r}
+ \left(\prod_{j=1}^r w_{x_j}(s)\right)
+ \langle\kappa_{x_1},\kappa_{x_2}\rangle\cdots
+ \langle\kappa_{x_r},\kappa_{x_1}\rangle.
+\end{equation}
+This is absolutely convergent, since each overlap has modulus at most one and
+$\sum_x|w_x(s)|=\zK(\Rea s)$. It follows either by expanding finite sums and
+passing to the trace-norm limit, or by this direct absolute bound.
+
+\begin{proposition}[The actual Fredholm identity]\label{prop:detC}
+For $\Rea s>1$, $\mathcal D(s,u)=\det(I-uC(s))$ is entire in $u$. With the
+logarithm normalized to vanish at $u=0$, when $|u|\|C(s)\|<1$,
+\begin{equation}\label{eq:detcycles}
+ \log\mathcal D(s,u)=-\sum_{r\ge1}\frac{u^r}{r}\Tr C(s)^r,
+ \qquad -\partial_u\mathcal D(s,0)=\zK(s).
+\end{equation}
+\end{proposition}
+\begin{proof}
+These are the trace-class Fredholm determinant expansion and its derivative at
+$u=0$; \eqref{eq:cycles} supplies every coefficient explicitly from the kernel.
+\end{proof}
+Thus the arithmetic zeta is the first determinant coefficient. It is not, from
+this calculation, the determinant itself or its reciprocal.
+
+\section{Two exact tests of the proposed arithmetic correspondence}
+\subsection{The kernel family is not a heat semigroup}
+There is one denominator class of norm $2$, represented by $1+i$. Its fiber has
+exactly eight points: one of the two numerator coordinates is a Gaussian unit
+and the other is zero. All eight points have squared radius $1/2$. Let $B_2$
+denote their average \eqref{eq:Bq}, and let $P_0$ be the unit-fiber projection.
+Equation~\eqref{eq:overlap} gives
+\begin{equation}\label{eq:P0B2}
+ \Tr(P_0B_2)=\frac18.
+\end{equation}
+There is no Gaussian norm $3$, so, as real $\sigma\to\infty$,
+\begin{equation}
+ C(\sigma)=P_0+2^{-\sigma}B_2+O_1(4^{-\sigma}),
+\end{equation}
+where $O_1$ denotes a trace-norm bound. For example, for $\sigma\ge2$ the remaining
+norms are bounded by $4^{-(\sigma-2)}\sum_{N(q)\ge4}N(q)^{-2}$.
+Consequently
+\begin{equation}\label{eq:semifail}
+ \Tr C(\sigma)^2=1+\frac14\,2^{-\sigma}+O(4^{-\sigma}),\qquad
+ \Tr C(2\sigma)=1+O(4^{-\sigma}).
+\end{equation}
+The nonzero leading difference proves that $C(\sigma)^2\ne C(2\sigma)$ for all
+sufficiently large $\sigma$. Therefore no fixed self-adjoint $H$ can satisfy
+$C(s)=e^{-sH}$ throughout $s>1$. This is a failure of a specific operator
+identification, not an obstruction to all possible constructions.
+
+\subsection{The Euler determinant fails at the second coefficient}
+Restrict the fiber sum to Gaussian prime classes:
+\begin{equation}
+ C_{\rm pr}(s)=\sum_{[\pi]}N(\pi)^{-s}B_{[\pi]}.
+\end{equation}
+Its first trace is the prime-norm series. But for an Euler identity with an
+auxiliary variable $u$,
+\begin{equation}\label{eq:wrongEuler}
+ \det(I-uC_{\rm pr}(s))^{-1}\stackrel{?}{=}
+ \prod_{[\pi]}(1-uN(\pi)^{-s})^{-1},
+\end{equation}
+comparison of logarithms at order $u^2$ requires
+$\Tr C_{\rm pr}(s)^2=\sum_{[\pi]}N(\pi)^{-2s}$.
+
+The norm-$2$ packet gives an exact contradiction. From a fixed point in that
+packet, the squared normalized overlaps with the eight points are
+\begin{equation}
+ 1,\quad\frac1{729},\quad\frac1{125},\quad\frac1{125},
+ \quad\frac1{64},\quad\frac1{64},\quad\frac1{64},\quad\frac1{64}.
+\end{equation}
+They correspond to equal, opposite, quarter-turn, and orthogonal-coordinate
+numerator positions. Thus
+\begin{equation}\label{eq:B2sq}
+ \boxed{\ \Tr B_2^2=
+ \frac18\left(1+\frac1{729}+\frac2{125}+\frac1{16}\right)
+ =\frac{1574453}{11664000}\ne1.\ }
+\end{equation}
+The next prime norm is $5$, and therefore
+\begin{align}
+ \Tr C_{\rm pr}(\sigma)^2
+ &=\frac{1574453}{11664000}\,4^{-\sigma}+O(10^{-\sigma}),\\
+ \sum_{[\pi]}N(\pi)^{-2\sigma}
+ &=4^{-\sigma}+O(25^{-\sigma}).
+\end{align}
+Equation~\eqref{eq:wrongEuler} cannot hold as an analytic identity near $u=0$.
+Even setting $u=1$ does not save the identity for all large $\sigma$: its
+logarithmic difference has leading term
+$\tfrac12(1574453/11664000-1)4^{-\sigma}$, since the first traces cancel and
+all terms of order at least three are $O(8^{-\sigma})$.
+
+This calculation locates the exact failure: the full kernel contributes closed
+node cycles, whereas the Euler product asks for powers of independent prime
+modes. Unique factorization does not identify these two sets of traces.
+
+\section{A fixed self-adjoint kernel operator and its determinant}
+We can also meet the self-adjointness and resolvent requirements explicitly.
+Fix $C=C(2)$, and define
+\begin{equation}\label{eq:H}
+ A_B=C^{-1},\quad\Dom(A_B)=\Ran C,\qquad
+ H_B=A_B\oplus(-A_B)
+\end{equation}
+on $\HH\oplus\HH$, with domain $\Ran C\oplus\Ran C$.
+
+\begin{theorem}[A genuine self-adjoint spectral construction]\label{thm:HB}
+$H_B$ is self-adjoint, has compact resolvent, and its nonreal resolvents are trace
+class. If $c_j>0$ are the eigenvalues of $C$, with multiplicity, then
+\begin{equation}
+ \Spec(H_B)=\{\pm c_j^{-1}\},\qquad \sum_j c_j=\zK(2)<\infty.
+\end{equation}
+The even entire determinant
+\begin{equation}\label{eq:DB}
+ D_B(z)=\det(I-z^2C^2)=\prod_j(1-z^2c_j^2)
+\end{equation}
+has exactly those zeros, with multiplicity. Off this spectrum,
+\begin{equation}\label{eq:HBtrace}
+ \boxed{\ \frac{D_B'(z)}{D_B(z)}=
+ -2z\Tr\big(C^2(I-z^2C^2)^{-1}\big)
+ =\Tr(zI-H_B)^{-1}.\ }
+\end{equation}
+\end{theorem}
+\begin{proof}
+The compact positive injective $C$ has an orthonormal eigenbasis with $c_j>0$
+and $c_j\to0$. Its inverse has maximal self-adjoint domain
+$\{\sum f_jv_j:\sum|f_j/c_j|^2<\infty\}=\Ran C$. The signed direct sum is
+self-adjoint. The resolvent eigenvalues behave as $O(c_j)$, so the resolvent is
+trace class, since $\sum c_j<\infty$. The determinant product converges normally
+on every compact $z$ set because $\sum c_j^2<\infty$. Differentiation gives
+\begin{equation}
+ \sum_j\frac{-2zc_j^2}{1-z^2c_j^2}
+ =\sum_j\left(\frac1{z-c_j^{-1}}+\frac1{z+c_j^{-1}}\right),
+\end{equation}
+which is precisely the trace of the resolvent of $H_B$.
+\end{proof}
+This constructs the operator, its domain, and its spectral identity without
+assuming zeta zero locations. The identity concerns $D_B$, which must still be
+compared with $F$.
+
+\subsection{A strict mismatch with the completed zeta}
+The Gaussian theta representation is
+\begin{equation}\label{eq:thetaF}
+ F(z)=\frac14-\frac{z^2+1/4}{2}
+ \int_1^\infty(\Theta(t)-1)t^{-1/2}\cos(z\log t)\,dt,
+\end{equation}
+where $\Theta(t)=\sum_{a,b\in\mathbb Z}e^{-\pi t(a^2+b^2)}$.
+The Mellin and Poisson argument proving this identity is also reproduced below.
+
+\begin{lemma}[An elementary zero-free real interval]\label{lem:positive}
+For real $|z|\le1$, $F(z)>19/96$.
+\end{lemma}
+\begin{proof}
+For $t\ge1$, put $r=e^{-\pi t}<1/20$. Since $n^2\ge n$,
+$\sum_{n\ge1}r^{n^2}\le r/(1-r)$. Squaring the one-dimensional theta sum gives
+\begin{equation}
+ \Theta(t)-1\le\frac{4r}{(1-r)^2}<5e^{-\pi t}.
+\end{equation}
+Hence
+\begin{equation}\label{eq:Ibound}
+ I_0=\int_1^\infty(\Theta(t)-1)t^{-1/2}\,dt
+ <\frac{5e^{-\pi}}\pi<\frac1{12},
+\end{equation}
+using $\pi>3$ and $e^3>20$. The absolute value of the integral in
+\eqref{eq:thetaF} is at most $I_0$. On $|z|\le1$, its coefficient is at most
+$5/8$, so $F(z)>1/4-5/96=19/96$.
+\end{proof}
+
+\begin{proposition}[The constructed kernel determinant is not the zeta determinant]
+There is no entire nonvanishing $E$ such that $F(z)=E(z)D_B(z)$.
+Consequently $H_B$ cannot satisfy \eqref{eq:target} for an entire correction $a$.
+\end{proposition}
+\begin{proof}
+The unit fiber contributes $P_0$ to $C(2)$. Equation~\eqref{eq:P0B2} and all
+remaining positive contributions give
+\begin{equation}
+ \langle\kappa_0,C(2)\kappa_0\rangle
+ \ge1+2^{-2}\Tr(P_0B_2)=1+\frac1{32}>1.
+\end{equation}
+Thus the largest eigenvalue $c_{\max}$ of $C(2)$ is greater than one.
+The number $a_0=1/c_{\max}$ lies in $(0,1)$ and is a zero of $D_B$. But
+Lemma~\ref{lem:positive} gives $F(a_0)>19/96$. A zero-free factor cannot change
+this. Likewise the right side of \eqref{eq:target} has a resolvent pole at $a_0$
+with positive integer residue; the left side is holomorphic there. An entire
+$a'$ cannot remove the pole. An identity on the stated open set would continue
+meromorphically, leading to this contradiction.
+\end{proof}
+
+This is not a theorem excluding every arithmetic-node operator. It excludes
+this explicit inverse-frame construction with its stated normalization. Rescaling
+or replacing it gives a different candidate and does not automatically establish
+the missing identity.
+
+\section{An exact prime-mode operator identity}
+For comparison, a different Hilbert space gives a fully proved Euler identity.
+On $\ell^2(M)$, define the positive norm operator
+\begin{equation}\label{eq:AN}
+ A_N e_{[q]}=N(q)e_{[q]},\qquad
+ \Dom(A_N)=\left\{f:\sum_{[q]}N(q)^2|f_{[q]}|^2<\infty\right\}.
+\end{equation}
+It is self-adjoint by the maximal multiplication-operator domain. It has compact
+resolvent and $A_N^{-1}$ is Hilbert--Schmidt, since $\sum N(q)^{-2}<\infty$.
+Its logarithm $L=\log A_N$ has the analogous domain weighted by
+$(\log N(q))^2$. Direct spectral calculus proves
+\begin{equation}\label{eq:partition}
+ \Tr A_N^{-s}=\Tr e^{-sL}=\zK(s),\qquad\Rea s>1.
+\end{equation}
+
+Let $\mathcal P$ be the Gaussian prime classes. On $\ell^2(\mathcal P)$ put
+$h e_{[\pi]}=\log N(\pi)e_{[\pi]}$ with its maximal self-adjoint domain.
+The bosonic occupation basis is indexed by finitely supported
+$n:\mathcal P\to\mathbb Z_{\ge0}$. Unique factorization defines a unitary map
+\begin{equation}
+ |n\rangle\longmapsto e_{[\prod_\pi\pi^{n_\pi}]},
+ \qquad d\Gamma(h)\longmapsto L.
+\end{equation}
+The generator domains also agree, since both are square-summability domains with
+the energy $\sum_\pi n_\pi\log N(\pi)$.
+
+\begin{theorem}[Euler and prime-power trace identities]\label{thm:prime}
+For $\Rea s>1$, $Q(s)=e^{-sh}$ is trace class and
+\begin{align}
+ \det(I-Q(s))^{-1}&=\Tr e^{-sL}=\zK(s),\label{eq:primeDet}\\
+ -\frac{\zK'}{\zK}(s)
+ &=\Tr\big(hQ(s)(I-Q(s))^{-1}\big)\notag\\
+ &=\sum_{[\pi]}\sum_{m\ge1}\log N(\pi)\,N(\pi)^{-ms}.
+ \label{eq:primeTrace}
+\end{align}
+\end{theorem}
+\begin{proof}
+The diagonal eigenvalues of $Q(s)$ are $N(\pi)^{-s}$, their absolute sum is
+finite, and $\|Q(s)\|\le2^{-\Rea s}<1$. Thus the Fredholm product converges and
+its reciprocal is the Euler product. The same product is the bosonic partition
+trace by independent geometric sums in the occupation basis. The sums converge
+absolutely, so their order can be interchanged. The operator $hQ(s)$ is trace
+class by logarithmic domination, and $(I-Q(s))^{-1}$ is bounded. Expanding this
+inverse geometrically and taking the trace proves \eqref{eq:primeTrace}, with
+the sign also obtained by differentiating \eqref{eq:primeDet}.
+\end{proof}
+
+This is a valid operator replacement for the erroneous forward-shift Euler
+determinant in the original paper. It is a change of operator: $Q(s)$ is diagonal
+on prime modes; it is not a sum of forward shifts on denominator classes or the
+full-kernel family $C(s)$.
+
+It also has the correct reciprocal orientation. The trace formula is initially
+proved only on $\Rea s>1$, and the spectral parameter occurs exponentially.
+It is not the resolvent trace \eqref{eq:target}. In particular the resolvent of
+$L$ is in no finite Schatten class: the classes $[n]$ already give the divergent
+subseries $\sum_{n\ge2}|2\log n-z|^{-p}$ for every finite $p>0$.
+Self-adjointness of $L$ does not turn partition-function zeros into eigenvalues.
+
+\section{A compact geometric realization and exact completion}
+There is an explicit geometric model for \eqref{eq:AN}, without invoking a
+$\mathbf{CH}^2/\mathbf{CP}^2$ spectral identification. On
+$T=\mathbb R^2/\mathbb Z^2$, let $e_q(x,y)=e^{2\pi i(ax+by)}$ for $q=a+ib$.
+Restrict $L^2(T)$ to the mean-zero subspace invariant under quarter turns.
+The functions
+\begin{equation}
+ \phi_{[q]}=\tfrac12\sum_{u\in\{1,i,-1,-i\}}e_{uq},\qquad q\ne0,
+\end{equation}
+are an orthonormal basis. Their Fourier supports are disjoint four-element unit
+orbits, which proves both normalization and completeness in this subspace.
+The unitary map $e_{[q]}\mapsto\phi_{[q]}$ identifies $A_N$ with
+$-\Delta_T/(4\pi^2)$, with domain $H^2(T)$ intersected with that subspace.
+This construction uses denominator data; it does not preserve the original
+numerator kernel geometry.
+
+Directly from the spectrum,
+\begin{equation}\label{eq:heat}
+ \Tr e^{-\pi tA_N}=\frac{\Theta(t)-1}{4},\qquad t>0.
+\end{equation}
+Poisson summation gives $\Theta(t)=t^{-1}\Theta(1/t)$. For $\Rea s>1$, Mellin
+integration of \eqref{eq:heat} gives
+\begin{equation}
+ \pi^{-s}\Gamma(s)\zK(s)=
+ \int_0^\infty\Tr(e^{-\pi tA_N})t^{s-1}\,dt.
+\end{equation}
+Splitting the integral at one and substituting $t\mapsto1/t$ in its small-time
+part yields
+\begin{equation}\label{eq:Xitheta}
+ \Xi_K(s)=\frac14+\frac{s(s-1)}4
+ \int_1^\infty(\Theta(t)-1)(t^{s-1}+t^{-s})\,dt.
+\end{equation}
+The elementary small-time terms are $1/(s-1)-1/s$ before multiplication by
+$s(s-1)/4$. This fixes the constant $1/4$ and all completion factors.
+The remaining integral is entire by exponential decay. Substituting
+$s=1/2+iz$ proves \eqref{eq:thetaF}. This is the usual heat-trace/Mellin
+mechanism for spectral zeta functions, applied here with explicit Gaussian
+normalizations~\cite{karlsson,dlmf}.
+
+A useful entire operator formula follows as well:
+\begin{equation}
+ J(s)=\int_1^\infty e^{-\pi tA_N}(t^{s-1}+t^{-s})\,dt,
+ \qquad\boxed{\ \Xi_K(s)=\frac14+s(s-1)\Tr J(s).\ }
+\end{equation}
+The integral converges in trace norm uniformly on compact $s$ sets, together
+with all its derivatives. Thus $J$ is an entire trace-class-valued function.
+This proves an entire trace representation; it does not identify zeros with the
+spectrum of $A_N$. Indeed $A_N$ has eigenvalue $1$, while
+Lemma~\ref{lem:positive} gives $F(1)>0$.
+
+\section{An exact entire determinant, and why it is still insufficient}
+For completeness, it is possible to construct an entire Fredholm determinant
+that equals the completed zeta without using its zeros. This also demonstrates
+why the requirement that the operator be fixed and self-adjoint is substantive.
+Let
+\begin{equation}
+ d\mu(t)=(\Theta(t)-1)\,dt\quad(t\ge1),\qquad
+ \mathcal K=L^2([1,\infty),\mu),\qquad
+ u_s(t)=t^{s-1}+t^{-s}.
+\end{equation}
+The measure is finite, $1\in\mathcal K$, and $u_s\in\mathcal K$ for every $s$.
+Define the rank-one pencil
+\begin{equation}\label{eq:rankone}
+ (\mathcal B(s)f)(t)=-s(s-1)u_s(t)\int_1^\infty f(v)\,d\mu(v).
+\end{equation}
+
+\begin{proposition}[Entire rank-one determinant]\label{prop:rankone}
+$\mathcal B(s)$ is entire with values in the trace class, and
+\begin{equation}\label{eq:exactXiDet}
+ \boxed{\ \det(I-\mathcal B(s))=4\Xi_K(s)\quad(s\in\mathbb C).\ }
+\end{equation}
+\end{proposition}
+\begin{proof}
+On compact $s$ sets, every derivative of $u_s(t)$ is bounded by a fixed power
+of $t$ times a power of $\log t$. These bounds are square-integrable against
+$\mu$ by exponential decay, so $s\mapsto u_s$ is entire as a $\mathcal K$-valued
+map. Equation~\eqref{eq:rankone} is therefore entire in trace norm, with
+\begin{equation}
+ \|\mathcal B(s)\|_1=|s(s-1)|\,\|u_s\|\,\|1\|.
+\end{equation}
+The rank-one determinant formula gives
+\begin{equation}
+ \det(I-\mathcal B(s))=1+s(s-1)\int_1^\infty u_s(t)\,d\mu(t),
+\end{equation}
+which equals $4\Xi_K(s)$ by \eqref{eq:Xitheta}.
+\end{proof}
+The coefficients here come from the explicit Gaussian lattice, not from a list
+of zeta zeros. Nevertheless this is a repackaging of the scalar theta identity.
+It is not a construction of the $H$ in \eqref{eq:target}.
+
+On the critical line, with real $z$, $u_{1/2+iz}(t)=2t^{-1/2}\cos(z\log t)$
+is real, but nonconstant. The adjoint of $|u_s\rangle\langle1|$ is
+$|1\rangle\langle u_s|$, and these are unequal here. Thus $\mathcal B$ is not
+self-adjoint on that line. More fundamentally, it depends nonlinearly on $s$.
+Even a nonlinear pencil that is self-adjoint for all real $z$ can have nonreal
+determinant zeros: the scalar pencil $1+z^2$ has zeros $\pm i$.
+The spectral theorem applies to a fixed self-adjoint operator with its spectral
+parameter, not to an arbitrary entire pencil.
+
+\section{Result and precise remaining obligation}
+We have now constructed, rather than postulated:
+\begin{enumerate}
+\item A full off-diagonal Gaussian-node operator $C(s)$ with the proved trace
+identity \eqref{eq:tracezeta}, and explicit cycle formulas for its determinant.
+\item A fixed self-adjoint operator $H_B$ on the kernel Hilbert space, with its
+domain, Schatten estimates, and exact resolvent/determinant identity
+\eqref{eq:HBtrace}.
+\item A prime-mode operator with the correct Euler Fredholm identity and
+prime-power logarithmic-derivative trace \eqref{eq:primeDet}--\eqref{eq:primeTrace}.
+\item A compact torus realization, exact heat trace, and an entire trace formula
+for the completion.
+\item An entire Fredholm pencil with determinant $4\Xi_K(s)$, explicitly
+identified as nonlinear scalar packaging.
+\end{enumerate}
+The fixed kernel operator's determinant has the wrong zero set, as proved in
+Section~4. The prime-mode identity has the wrong type of spectral dependence for
+the zero theorem. The exact completed-zeta pencil lacks the required fixed
+self-adjoint realization. These failures cannot be removed by merely renaming
+one of the operators or citing compactness of a dual space.
+
+The remaining task is still to construct a \emph{different} fixed self-adjoint
+arithmetic operator and prove \eqref{eq:target}, or prove an equivalent
+positivity/real-zero theorem by another argument. This note proves the identities
+that the explicit constructions actually possess; it does not prove that
+remaining theorem, RH, or GRH. The obstructions established here are specific
+to the displayed constructions and are not an impossibility theorem for every
+future approach.
+
+\paragraph{Verification.}
+The eight-node packet, the rational second-trace coefficient, and the elementary
+bounds were checked with exact rational arithmetic. Four complex values of the
+rank-one determinant were checked against $4s(s-1)\pi^{-s}\Gamma(s)\zK(s)$ at
+45-digit working precision, with discrepancies below $10^{-35}$.
+These are diagnostics supporting the formulas; the proofs above establish the
+infinite-dimensional statements. No Lean formalization is claimed.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{nodes} Karl J. Kreder III,
+\emph{Gaussian-Rational Arithmetic Nodes on $\mathbf{CH}^2$ and Their Compact Dual
+on $\mathbf{CP}^2$}, June 2026. Supplied \texttt{primes\_sriram.pdf}, 29 pp.
+\bibitem{review} \emph{Arithmetic Nodes and Selberg's Trace Method: Proof Review,
+Exact Completion, and a Conditional Spectral Bridge}, September 16, 2026.
+Companion review in this paper workspace, \texttt{tex/main.tex}, especially
+Theorem~5.1 and equation~(23).
+\bibitem{selberg} Atle Selberg,
+\emph{Harmonic analysis and discontinuous groups in weakly symmetric Riemannian
+spaces with applications to Dirichlet series}, J. Indian Math. Soc. 20 (1956),
+47--87. \href{https://mathweb.tifr.res.in/Documents/Publications/Studies/Zeta_Functions.pdf}{Original proceedings scan}.
+\bibitem{karlsson} Anders Karlsson, \emph{Spectral zeta functions}, 2019.
+\href{https://arxiv.org/abs/1907.01832}{arXiv:1907.01832}.
+The distinction between spectral zeta and a Laplacian determinant is discussed
+in Sections~1--2; the Gaussian-unit restriction above is derived explicitly here.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.10}{Section~20.10: Theta-function Mellin transforms}.
+Accessed September 17, 2026. Our two-dimensional completion constants are proved
+from the Gaussian lattice in Section~6.
+\end{thebibliography}
+\end{document}

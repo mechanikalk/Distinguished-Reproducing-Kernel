@@ -1,0 +1,4643 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CHtwo}{\mathbb C\mathrm H^2}
+\newcommand{\CPtwo}{\mathbb C\mathrm P^2}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Str}{\operatorname{Str}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\frakg}{\mathfrak g}
+\newcommand{\frakk}{\mathfrak k}
+\newcommand{\frakp}{\mathfrak p}
+\newcommand{\Zi}{\mathbb Z[i]}
+\newcommand{\Qi}{\mathbb Q(i)}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\Units}{\mathcal U}
+\newcommand{\DRK}{\mathrm{DRK}}
+\newcommand{\Prime}{\operatorname{Prime}}
+\newcommand{\Torus}{\mathbb T^2}
+
+\title{Determinant-One Coercivity in Exact Cross-Packet Reproduction for the
+  Distinguished Reproducing Kernel on \(\CHtwo/\CPtwo\)\\
+\large The Stabilizer Half-Density, Casimir Anchor,\\
+and the Filtered Schur Operator}
+\author{Karl J. Kreder III}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct the arithmetic determinant of the Distinguished Reproducing
+Kernel (DRK)
+\[
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+\]
+on the compact-dual pair \(\CHtwo/\CPtwo\).  For a Gaussian prime generator
+\(\pi\), the projective correspondence
+\(g_\pi[Z_0:Z_1:Z_2]=[\pi Z_0:Z_1:Z_2]\) fixes
+\(P_\infty=[1:0:0]\).  Its Fubini--Study action on the complex determinant
+line at \(P_\infty\) has norm \(N(\pi)^{-1}\).  These correspondences compose
+exactly, and their determinant-one lifts are unambiguous on every
+anticanonical section space \(H^0(\CPtwo,\mathcal O(3n))\).  Thus iteration
+produces the prime-power weight \(N(\pi)^{-m}\) without importing an Euler
+factor.
+
+The logarithms of these determinant-line contractions define a positive
+self-adjoint prime-energy operator \(\mathsf A_{\rm pr}\).  We prove on
+\(\operatorname{Re}(s)>1\) the Fredholm identity
+\[
+  \det_{\rm F}(I-e^{-s\mathsf A_{\rm pr}})^{-1}
+  =\zeta_{\Qi}(s),
+\]
+and identify its bosonic occupation basis with the complete Gaussian ideal
+monoid.  A zeta-regularized integer ladder supplies \(\Gamma(s)\), giving an
+exact operator factorization of the completed arithmetic function
+\(\Xi_{\DRK}(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s)\).
+
+We then distinguish this Euler determinant from a self-adjoint characteristic
+determinant.  Hadamard factorization gives an unconditional normal resonance
+operator whose regularized characteristic determinant is exactly
+\(\Xi_{\DRK}\).  Its frequencies are real precisely when the nontrivial zeros
+lie on the critical line.  We derive its regularized wave trace, including an
+explicit finite-part formula for the archimedean distribution.  On the finite
+side, every Fubini--Study prime correspondence becomes a log-scale adjacency,
+and its iterates give exactly the atoms at \(m\log N(\mathfrak p)\), weighted
+by \(\log N(\mathfrak p)N(\mathfrak p)^{-m/2}\).
+
+The associated Weil form is written both as a resonance sum and as a signed
+adjacency form.  We prove that positive DRK Gram factorization is equivalent
+to positivity of this form, hence to the critical-line statement for
+\(\zeta_{\Qi}\).  We also give the concrete operator identity needed to prove
+it: a non-reducing positive DRK operator \(\mathsf S_{\rm adj}\) must satisfy
+\(\langle\mathcal D_{\Qi},g*\widetilde h\rangle
+=\operatorname{Tr}(\vartheta(g)\mathsf S_{\rm adj}
+\vartheta(h)^*)\).  The existing reproducing projection cannot play this
+role because it fixes every arithmetic node and leaves the scale generator
+absolutely continuous.  This identifies the required new construction
+without treating Hermitian kernel positivity as the missing arithmetic
+identity.
+
+We then test whether the shared \(\Uu(2)\) stabilizer and Casimir provide that
+construction.  The determinant-one prime lift on
+\(H^0(\CPtwo,\calO(3n))\) has radial weight
+\(N(\mathfrak p)^{(k-n)/2}\) on the \(Z_0^k\)-type.  The unique type
+\(k=n-1\) therefore carries exactly the required half-density
+\(N(\mathfrak p)^{-1/2}\).  Its prime-edge closure defect has a positive Gram
+square whose two cross terms are precisely the two orientations of the
+prime-power adjacency.  The accompanying diagonal is computed explicitly.
+The archimedean form is not only its real-axis digamma multiplier: the
+determinant-one factor \(s(s-1)\) contributes a reciprocal pair of endpoint
+functionals at \(\pm i/2\).  Keeping that pair resolves the diagonal split.
+The zero-mode value fixes a unique positive Casimir anchor, while the sum
+edge defects, endpoint diagonal, and anchor channel form a positive co-edge
+Gram operator \(M_X\).  Exact non-projective reproduction forces the mixed
+block, without an adjustable scalar or phase, to be \(B_X=M_X\).  On the
+logarithmic-scale interval
+\((-X/2,X/2)\), its Schur residual is exactly the full
+archimedean-minus-prime Weil form for every test function supported there.
+The cross-packet identity is therefore proved.  The critical-line problem is
+reduced to the single non-circular question whether the resulting filtered
+identity inclusion is contractive, equivalently whether the explicit Schur
+operator is positive on every interval in the exhaustion.  We isolate the
+precise contribution of determinant one to this last question.  It gives the
+strict defect
+\(4\sinh^2((\operatorname{Re}s-1/2)\log a)\), which vanishes exactly on the
+Hermitian scale locus.  It does not by itself make the edge inclusion
+contractive.  The required additional statement is an explicit factorization
+of that inclusion as a Hermitian determinant-one lift followed by an
+orthogonal, non-reducing adjacency compression.
+\end{abstract}
+
+\section{Introduction}
+
+The Distinguished Reproducing Kernel (DRK) is
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:introdrk}
+\end{equation}
+Here \(\langle z,w\rangle\) is the normalized Hermitian pair invariant.  The
+sign selects one of two real readings of the same complexified object:
+\begin{equation}
+  X_-=\CHtwo=\SU(2,1)/\Uu(2),
+  \qquad
+  X_+=\CPtwo=\SU(3)/\Uu(2)
+  \label{eq:dualpair}
+\end{equation}
+At the Lie-algebra level,
+\[
+  \mathfrak{su}(2,1)=\frakk\oplus\frakp,
+  \qquad
+  \mathfrak{su}(3)=\frakk\oplus i\frakp,
+  \qquad
+  \frakk\simeq\mathfrak u(2).
+\]
+Thus both readings share the stabilizer \(\Uu(2)\), complexified isotropy
+representation, and quadratic Casimir.  The exponent three is simultaneously
+the Bergman exponent on \(\CHtwo\) and the homogeneous degree of
+\(H^0(\CPtwo,\calO(3))\).
+
+The two branches perform different parts of the completed arithmetic
+construction.  The noncompact branch contains unbounded Gaussian-rational
+denominator depth.  Its norm sum is
+\[
+  Z_-(s)
+  =
+  \sum_{[q]\in(\Zi\setminus\{0\})/\{\pm1,\pm i\}}
+  \Norm(q)^{-s}
+  =
+  \zeta_{\Qi}(s).
+\]
+The compact branch contains a positive discrete Casimir and a closed heat
+calculus.  For every positive compact scale \(\lambda\),
+\[
+  \int_0^\infty e^{-\pi t\lambda}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)\lambda^{-s}.
+\]
+The factor \(\pi^{-s}\Gamma(s)\) is therefore the compact Mellin factor; the
+Dirichlet series and Euler product are the noncompact factor.  The Gaussian
+theta transform used below is derived from the complete DRK denominator basis
+by an explicit isometry; it is not imported as an external starting point.
+
+Starting from \eqref{eq:introdrk}, the paper establishes seven steps.
+
+\begin{enumerate}
+\item The DRK is Hermitian, reproducing, and geometric.  It induces
+the standard metrics and their self-adjoint Laplace--Beltrami operators.
+\item Fixing the non-projective reproducing lift removes the central phase and
+gives determinant-one representatives on both real forms.
+\item The shared quadratic Casimir has compact labels
+\(\ell(\ell+2)\), noncompact spectral labels \(-1-\tau^2\), and Weyl
+coordinate \(\nu=2s-2\).  Therefore its nonreal spectral parameters satisfy
+\(\operatorname{Re}(s)=1/2\).
+\item The CH2 denominator series supplies \(\zeta_{\Qi}(s)\), while the
+CP2 heat calculation supplies \(\pi^{-s}\Gamma(s)\).  The Gaussian
+theta-synthesis isometry places the discrete norm operator and the continuous
+Casimir resolution in one scale-lattice space as strongly commuting operators
+with explicit domains.  Exact non-projective reproduction and determinant one
+then lock both geometric factors to the same Weyl and Casimir coordinate.
+\item The unitary Weyl scale action has an explicit self-adjoint Stone
+generator, but its full scale-orbit closure is absolutely continuous and does
+not have compact resolvent.
+\item Tensor powers of the compact DRK generate the Fubini--Study
+anticanonical tower.  A theta-derived Toeplitz response gives a
+compact-resolvent operator there.  Spectral counting rules out the naive
+first-order candidate, while an exact lowest-grade calculation gives a direct
+zero-divisor diagnostic that the order-corrected candidate fails numerically.
+\item Gaussian-prime projective correspondences act on the Fubini--Study
+determinant line with norm \(N(\mathfrak p)^{-1}\).  Their determinant-one
+lifts compose on the anticanonical tower, and their prime-energy operator has
+Fredholm determinant \(\zeta_{\Qi}(s)\).  Hadamard factorization supplies the
+exact normal resonance operator and wave trace.  A self-adjoint realization
+is equivalent to positive type of the resulting Weil distribution.  The
+required DRK implementation is an explicit non-reducing adjacency
+compression, not the existing arithmetic-completeness projection.
+The shared \(\Uu(2)\) branching contains a unique half-density type on which
+the positive determinant-one lift has eigenvalue
+\(N(\mathfrak p)^{-1/2}\).  Its closure-defect Gram square generates the
+signed adjacency cross terms exactly.  The full archimedean form separates
+into a tempered digamma multiplier and the reciprocal determinant-one
+endpoint pair at \(\pm i/2\).  The archimedean zero mode fixes the positive
+Casimir anchor, and the resulting co-edge Gram operator is the unique mixed
+block allowed by exact non-projective reproduction.  After compression to
+each logarithmic-scale interval, its Schur residual is exactly the Weil form.
+Thus the cross-packet identity is closed, and the remaining condition is the
+explicit contractive inclusion of the reproduced edge packet into the
+anchored Casimir packet.
+\end{enumerate}
+
+The completed DRK closure determinant is consequently
+\[
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+\]
+The compact factor has no zeros, so the nontrivial zeros of this completed
+function are supplied by the noncompact zeta factor.  Section~9 constructs
+the continuous scale operator and proves the compactness obstruction.
+Section~10 constructs and tests the scalar Fubini--Study compact replacement.
+Section~11 replaces the scalar symbol by composition-preserving prime
+correspondences, proves the arithmetic determinant, constructs the exact
+normal resonance trace, and derives the Gram/compression criterion for a
+self-adjoint characteristic realization.  It then performs the
+stabilizer--Casimir adjacency test, constructs the coupled cross block, and
+reduces positivity to a filtered kernel-domination inequality.
+
+\section{The Distinguished Reproducing Kernel}
+
+\subsection{The two real readings}
+
+Let \(\langle z,w\rangle\) denote the normalized Hermitian pair invariant of
+the common affine frame, with
+\(\lVert z\rVert^2=\langle z,z\rangle\).  The sign
+\(\varepsilon=-1\) reads the noncompact branch and
+\(\varepsilon=+1\) reads the compact branch.
+
+\begin{definition}[Distinguished Reproducing Kernel]
+Define
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \bigl(1+\varepsilon\langle z,w\rangle\bigr)^{3\varepsilon},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+  \label{eq:signedkernel}
+\end{equation}
+Any scalar required by a chosen volume convention is carried by the
+reproducing measure, not by \(K_\varepsilon\).
+\end{definition}
+
+This is the only kernel definition.  The two signs are evaluations of the
+same compact-dual object, not separately defined kernels.  In the unit-ball
+chart of \(\CHtwo\), Euclidean volume requires the reproducing-operator
+normalization factor \(2/\pi^2\) \cite{KrederDRK,KrederInvariants}.
+
+\begin{remark}[The compact kernel is a section kernel]
+The \(\varepsilon=+1\) reading is not a globally defined scalar function on
+\(\CPtwo\times\CPtwo\).  It is the affine expression of the reproducing
+kernel for the finite-dimensional section space
+\[
+  \calH_+=H^0(\CPtwo,\calO(3)).
+\]
+Globally it is a section of
+\(\calO(3)\boxtimes\overline{\calO(3)}\).  This distinction matters because
+all global holomorphic scalar functions on \(\CPtwo\) are constant.
+\end{remark}
+
+\subsection{Reproduction}
+
+Let
+\[
+  \calH_-=A^2(\CHtwo)
+\]
+be the square-integrable holomorphic Bergman space, and let
+\(\calH_+=H^0(\CPtwo,\calO(3))\) carry the invariant Fubini--Study inner
+product.  Let \(\dd V\) denote Euclidean volume in the affine coordinates.
+The exact reproducing measures are
+\begin{equation}
+  \dd\mu_-(w)=\frac{2}{\pi^2}\dd V(w),
+  \qquad
+  \dd\mu_+(w)
+  =
+  \frac{20}{\pi^2}
+  \frac{\dd V(w)}{(1+\lVert w\rVert^2)^6},
+  \label{eq:exactmeasures}
+\end{equation}
+where the compact expression includes the \(\calO(3)\) fiber contraction and
+the Fubini--Study volume density.  Then
+\begin{equation}
+  f(z)=\int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w),
+  \qquad f\in\calH_\varepsilon,
+  \label{eq:reproduction}
+\end{equation}
+on both branches without an unspecified scalar normalization.
+
+\begin{proposition}[Positivity and rank]
+Both \(K_-\) and \(K_+\) are positive Hermitian kernels.  The noncompact
+space \(\calH_-\) is infinite-dimensional, while
+\[
+  \rank K_+
+  =
+  \dim H^0(\CPtwo,\calO(3))
+  =
+  \binom{3+2}{2}
+  =
+  10.
+  \label{eq:compactrank}
+\]
+\end{proposition}
+
+\begin{proof}
+The standard Bergman kernel is positive because its Gram matrices are
+evaluation Gram matrices in \(A^2(\CHtwo)\).  On the compact side,
+\[
+  (1+\langle z,w\rangle)^3
+  =
+  \sum_{|\alpha|\le3}
+  \binom{3}{\alpha_0,\alpha_1,\alpha_2}
+  z_1^{\alpha_1}z_2^{\alpha_2}
+  \overline{w_1^{\alpha_1}w_2^{\alpha_2}},
+\]
+with \(\alpha_0=3-\alpha_1-\alpha_2\).  This is a finite sum of positive
+rank-one kernels.  Its number of monomials is
+\(\binom{5}{2}=10\), which is also the dimension of
+\(H^0(\CPtwo,\calO(3))\).
+\end{proof}
+
+\subsection{K\"ahler metric readout}
+
+Discarding the harmless positive constants, define
+\begin{equation}
+  \phi_\varepsilon(z)
+  =
+  \frac13\log K_\varepsilon(z,z)
+  =
+  \varepsilon\log(1+\varepsilon\|z\|^2).
+  \label{eq:potential}
+\end{equation}
+Then
+\begin{equation}
+  g^\varepsilon_{i\overline j}
+  =
+  \frac{\partial^2\phi_\varepsilon}
+       {\partial z_i\,\partial\overline z_j}
+  =
+  \frac{\delta_{ij}}{1+\varepsilon\|z\|^2}
+  -
+  \varepsilon
+  \frac{\overline z_i z_j}{(1+\varepsilon\|z\|^2)^2}.
+  \label{eq:metric}
+\end{equation}
+
+\begin{proposition}[Metric recovery]
+For \(\varepsilon=-1\), \eqref{eq:metric} is the complex-hyperbolic
+Bergman metric on the ball, up to the chosen curvature scale.  For
+\(\varepsilon=+1\), it is the Fubini--Study metric in an affine chart.
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:potential}.  The resulting tensor is positive on
+\(\|z\|<1\) in the negative branch and positive on all of the affine chart in
+the positive branch.  The displayed potentials are the standard
+complex-hyperbolic and Fubini--Study potentials
+\cite{Goldman,Helgason}.
+\end{proof}
+
+\section{Hermitian Symmetry and Self-Adjointness}
+
+\subsection{Hermitian symmetry}
+
+\begin{proposition}[Kernel Hermiticity]
+On both branches,
+\begin{equation}
+  K_\varepsilon(z,w)
+  =
+  \overline{K_\varepsilon(w,z)}.
+  \label{eq:hermitian}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since
+\(\langle z,w\rangle=\overline{\langle w,z\rangle}\),
+the factor \(1+\varepsilon\langle z,w\rangle\) is the conjugate of
+\(1+\varepsilon\langle w,z\rangle\).  The exponent \(3\varepsilon\) is an
+integer, and the factor is nonzero on the noncompact domain.  Equation
+\eqref{eq:hermitian} follows.
+\end{proof}
+
+\subsection{The reproducing operator}
+
+Define the integral operator
+\begin{equation}
+  (P_\varepsilon f)(z)
+  =
+  \int_{X_\varepsilon}
+  K_\varepsilon(z,w)f(w)\,\dd\mu_\varepsilon(w).
+  \label{eq:projection}
+\end{equation}
+
+\begin{theorem}[Self-adjoint reproducing projection]
+\label{thm:reproducingprojection}
+With the invariant measures and bundle metrics used in
+\eqref{eq:reproduction}, \(P_\varepsilon\) is the orthogonal projection from
+the ambient \(L^2\) space onto \(\calH_\varepsilon\).  Hence
+\[
+  P_\varepsilon^*=P_\varepsilon,
+  \qquad
+  P_\varepsilon^2=P_\varepsilon,
+  \qquad
+  \Spec(P_\varepsilon)\subset\{0,1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Reproduction gives \(P_\varepsilon f=f\) on
+\(\calH_\varepsilon\), while kernel Hermiticity gives
+\(\langle P_\varepsilon f,g\rangle
+=\langle f,P_\varepsilon g\rangle\).
+The range is \(\calH_\varepsilon\), so \(P_\varepsilon\) is its orthogonal
+projection \cite{Aronszajn}.
+\end{proof}
+
+\begin{remark}[The Bergman projection is not the Hilbert--P\'olya operator]
+The spectrum of \(P_\varepsilon\) is only \(0\) and \(1\).  Hermiticity of the
+kernel projection therefore does not encode the Riemann zeros.  A candidate
+critical-line operator must be a different self-adjoint operator constructed
+from the kernel geometry.
+\end{remark}
+
+\subsection{Laplace--Beltrami operators}
+
+Let
+\[
+  \Delta_\varepsilon
+  =
+  -\operatorname{div}_{g_\varepsilon}\nabla_{g_\varepsilon}
+\]
+denote the nonnegative Laplace--Beltrami operator.
+
+\begin{theorem}[Self-adjoint geometric operators]
+The following statements hold.
+\begin{enumerate}
+\item On complete \(\CHtwo\), the operator
+\(\Delta_-\) with initial domain \(C_c^\infty(\CHtwo)\) is essentially
+self-adjoint.
+\item On compact \(\CPtwo\), \(\Delta_+\) has a unique self-adjoint elliptic
+realization with compact resolvent.
+\item The spectrum of every self-adjoint realization is real.  On
+\(\CPtwo\) it is discrete with finite multiplicities.  On \(\CHtwo\) the
+unquotiented spectrum contains a continuous part.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first statement is the standard essential self-adjointness theorem for
+the scalar Laplacian on a complete Riemannian manifold.  The second follows
+from elliptic theory on compact manifolds.  The remaining assertions follow
+from the spectral theorem and compactness of the resolvent in the compact
+case \cite{ReedSimon,BGV}.
+\end{proof}
+
+\section{Non-Projective Reproduction and the Determinant-One Lift}
+
+\subsection{Homogeneous models}
+
+Let
+\[
+  H_-=\operatorname{diag}(1,1,-1),
+  \qquad
+  H_+=\operatorname{diag}(1,1,1).
+\]
+Then \(\CHtwo\) is the projectivized negative-line domain for \(H_-\), while
+\(\CPtwo\) is the projective space of lines for \(H_+\).  Their projective
+holomorphic isometry groups are
+\begin{equation}
+  \operatorname{Aut}_{\mathrm{hol}}(\CHtwo)
+  \cong\PU(2,1),
+  \qquad
+  \operatorname{Isom}_{\mathrm{hol}}(\CPtwo,g_{\FS})
+  \cong\PU(3).
+  \label{eq:automorphismgroups}
+\end{equation}
+
+In affine coordinates the raw scalar representatives of the kernels are
+covariant rather than literally invariant.  If \(j_h^\varepsilon(z)\) is the
+automorphy factor for a transformation \(h\) in the chosen affine section,
+then
+\begin{equation}
+  K_\varepsilon(hz,hw)
+  =
+  \bigl(
+  j_h^\varepsilon(z)\overline{j_h^\varepsilon(w)}
+  \bigr)^{-3\varepsilon}
+  K_\varepsilon(z,w).
+  \label{eq:kernelcovariance}
+\end{equation}
+The endpoint factors are exactly the change of local frame.  The global
+kernel section, its normalized pair modulus, and the induced metric are
+invariant.
+
+\begin{proposition}[Kernel-determined projective symmetry]
+The transformations preserving the Hermitian projective DRK are
+\(\PU(2,1)\) on the noncompact branch and \(\PU(3)\) on the compact branch.
+No additional gauge group is imported.
+\end{proposition}
+
+\begin{proof}
+Preserving the normalized kernel pairings is equivalent to preserving the
+underlying Hermitian form up to a central unit scalar.  Dividing the unitary
+group by this scalar center gives the projective unitary group.  Conversely,
+each projective unitary transformation preserves the global kernel section
+and the metric, with the affine covariance shown in
+\eqref{eq:kernelcovariance}.
+\end{proof}
+
+\subsection{What determinant one means}
+
+\begin{proposition}[Special-unitary representative]
+Every element of \(\PU(2,1)\) or \(\PU(3)\) has a determinant-one
+representative.  The representative is unique up to the cubic center
+\[
+  \mu_3=\{\omega\Id:\omega^3=1\}.
+\]
+Consequently
+\begin{equation}
+  \PU(2,1)\cong\PSU(2,1)=\SU(2,1)/\mu_3,
+  \qquad
+  \PU(3)\cong\PSU(3)=\SU(3)/\mu_3.
+  \label{eq:psu}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(U\) preserve \(H_-\) or \(H_+\).  Then
+\(|\det U|=1\).  Choose \(\lambda\in\Uu(1)\) satisfying
+\(\lambda^3\det U=1\).  The matrix \(\lambda U\) represents the same
+projective transformation and has determinant one.  Two such choices differ
+by an element of \(\mu_3\).
+\end{proof}
+
+\begin{theorem}[Non-projective reproducing lift]
+\label{thm:nonprojectivelift}
+Let \(V\cong\C^3\) be the homogeneous carrier and fix a nonzero determinant
+form \(\Omega_V\in\bigwedge^3V^*\).  A projective unitary symmetry preserves
+the Hermitian form and this non-projective carrier lift exactly if and only if
+it has a representative with
+\[
+  \det g=1.
+\]
+Consequently the two exact lifted symmetry groups are \(\SU(2,1)\) and
+\(\SU(3)\), with only the common cubic center \(\mu_3\) acting trivially.
+\end{theorem}
+
+\begin{proof}
+For either real form, preservation of the Hermitian form first gives
+\(|\det g|=1\).  On the one-dimensional determinant line,
+\[
+  g^*\Omega_V=(\det g)\Omega_V.
+\]
+Projective reproduction permits this central phase; preservation of the fixed
+carrier lift requires \(g^*\Omega_V=\Omega_V\), hence \(\det g=1\).  Conversely
+a determinant-one representative preserves the Hermitian form, determinant
+line, induced bundle contraction, and reproducing integral.  A scalar representative
+\(\omega\Id\) remains invisible precisely when \(\omega^3=1\), giving
+\(\mu_3\).
+\end{proof}
+
+\begin{remark}[The determinant form is on the carrier]
+The form \(\Omega_V\) is an ambient homogeneous determinant form.  It is not a
+global holomorphic volume form on \(\CPtwo\); the canonical bundle of
+\(\CPtwo\) is \(\calO(-3)\).  The determinant line is exactly the linear object
+that is lost on passing from the homogeneous carrier to projective space.
+\end{remark}
+
+\begin{remark}[The requirements are simultaneous]
+Determinant one is not appended to reproduction as an independent
+restriction.  Exact non-projective reproduction preserves the Hermitian
+pairing and the fixed determinant line at once.  Consequently the compact
+and noncompact readings use one lifted carrier, one scalar normalization, one
+Weyl pair, and one signed Casimir parameter.  Section~9 applies these joint
+requirements to the geometrically derived Gamma and zeta factors.
+\end{remark}
+
+\section{The Shared Quadratic Casimir}
+
+\subsection{One signed radial operator}
+
+Let
+\[
+  x=\lVert z\rVert^2.
+\]
+The radial contraction of the inverse K\"ahler tensor in
+\eqref{eq:metric} is
+\begin{equation}
+  \mathcal L_\varepsilon^{\mathrm{rad}}
+  =
+  x(1+\varepsilon x)^2\frac{\dd^2}{\dd x^2}
+  +
+  (1+\varepsilon x)(2+\varepsilon x)\frac{\dd}{\dd x}.
+  \label{eq:signedradial}
+\end{equation}
+The compact-dual Casimir normalization is
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  =
+  -\varepsilon\mathcal L_\varepsilon^{\mathrm{rad}}.
+  \label{eq:signedcasimir}
+\end{equation}
+It is a single signed formula.  The substitution
+\(x\mapsto-x\), equivalently \(\frakp\mapsto i\frakp\), exchanges its two
+real forms.
+
+\begin{definition}[Scalar Casimir family]
+For \(\nu\in\C\), set
+\begin{equation}
+  \Phi_{\varepsilon,\nu}(x)
+  =
+  {}_2F_1\!\left(
+    -\nu,\nu+2;2;
+    \frac{\varepsilon x}{{1+\varepsilon x}}
+  \right).
+  \label{eq:casimirfamily}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Signed Casimir bridge]
+\label{thm:casimirbridge}
+For both real forms and every \(\nu\in\C\),
+\begin{equation}
+  \mathcal C_\varepsilon^{\mathrm{rad}}
+  \Phi_{\varepsilon,\nu}
+  =
+  \nu(\nu+2)\Phi_{\varepsilon,\nu}.
+  \label{eq:casimireigen}
+\end{equation}
+The eigenvalue and eigenfunction are invariant under the Weyl involution
+\begin{equation}
+  \nu\longmapsto\nu^\vee=-\nu-2.
+  \label{eq:weylnu}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+  y=\frac{\varepsilon x}{1+\varepsilon x},
+  \qquad
+  \Phi_{\varepsilon,\nu}(x)=P(y).
+\]
+Substitution in \eqref{eq:signedradial} reduces
+\eqref{eq:casimireigen} to
+\[
+  y(1-y)P''+(2-3y)P'
+  +\nu(\nu+2)P=0.
+\]
+This is the hypergeometric equation with
+\[
+  a=-\nu,\qquad b=\nu+2,\qquad c=2.
+\]
+The involution \eqref{eq:weylnu} interchanges \(a\) and \(b\), so it leaves
+both the differential equation and \(\Phi_{\varepsilon,\nu}\) unchanged.
+\end{proof}
+
+\subsection{What the compact branch fixes}
+
+For \(\ell\in\Z_{\ge0}\), the parameter \(\nu=\ell\) terminates
+\eqref{eq:casimirfamily}.  These are precisely the scalar spherical bands
+\[
+  \mathcal S_\ell=V_{\ell,\ell}
+  \subset L^2(\CPtwo).
+\]
+The \(A_2\) quadratic Casimir on \(V_{p,q}\) is
+\[
+  \operatorname{Cas}(V_{p,q})
+  =
+  \frac{p^2+q^2+pq+3p+3q}{3}.
+\]
+Consequently,
+\begin{equation}
+  \operatorname{Cas}(\mathcal S_\ell)
+  =
+  \ell(\ell+2)
+  =
+  (\ell+1)^2-1.
+  \label{eq:compactcasimir}
+\end{equation}
+The shift by one is not adjustable.  It is the Weyl-vector shift of the
+shared \(A_2\) Casimir, and the two algebraic representatives
+\(\ell\) and \(-\ell-2\) are centered at \(-1\).
+
+\subsection{The noncompact self-adjoint spectrum}
+
+On \(\CHtwo\), \(0\le x<1\), and the radial invariant measure is, up to a
+positive constant,
+\begin{equation}
+  w(x)\dd x
+  =
+  \frac{x}{(1-x)^3}\dd x.
+  \label{eq:radialmeasure}
+\end{equation}
+The noncompact operator has Sturm--Liouville form
+\begin{equation}
+  \mathcal C_-^{\mathrm{rad}}f
+  =
+  \frac1{w(x)}
+  \frac{\dd}{\dd x}
+  \left(
+    \frac{x^2}{1-x}\frac{\dd f}{\dd x}
+  \right).
+  \label{eq:sturmliouville}
+\end{equation}
+On \(C_c^\infty(0,1)\), the operator \(-\mathcal C_-^{\mathrm{rad}}\) is
+nonnegative.  We use its Friedrichs realization and the corresponding
+negative self-adjoint realization of \(\mathcal C_-^{\mathrm{rad}}\).
+
+\begin{theorem}[Noncompact radial spectrum]
+\label{thm:noncompactspectrum}
+In the normalization \eqref{eq:signedcasimir},
+\begin{equation}
+  \operatorname{Spec}
+  \bigl(\mathcal C_-^{\mathrm{rad}}\bigr)
+  =
+  (-\infty,-1].
+  \label{eq:ch2spectrum}
+\end{equation}
+This spectrum is purely absolutely continuous.
+The generalized scalar spectral modes are
+\[
+  \Phi_{-,-1+i\tau},
+  \qquad \tau\in\R,
+\]
+with eigenvalue
+\[
+  (-1+i\tau)(1+i\tau)
+  =
+  -1-\tau^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the geodesic coordinate
+\[
+  x=\tanh^2(r/2),\qquad 0\le r<\infty.
+\]
+Then
+\[
+  \mathcal C_-^{\mathrm{rad}}
+  =
+  \frac{\dd^2}{\dd r^2}
+  +
+  \left(
+    \coth(r/2)+\coth r
+  \right)\frac{\dd}{\dd r}.
+\]
+The radial Jacobian is
+\[
+  J(r)=\sinh^2(r/2)\sinh r.
+\]
+Conjugating \(-\mathcal C_-^{\mathrm{rad}}\) by the unitary map
+\(f\mapsto J^{1/2}f\) gives
+\begin{equation}
+  -\frac{\dd^2}{\dd r^2}+V(r),
+  \qquad
+  V(r)
+  =
+  1+
+  \frac{(1-t^2)(3+t^2)}{16t^2},
+  \qquad
+  t=\tanh(r/2).
+  \label{eq:radialpotential}
+\end{equation}
+As \(r\downarrow0\),
+\[
+  V(r)=\frac{3}{4r^2}+O(1),
+\]
+so the origin is limit-point at the critical inverse-square coefficient; the
+endpoint at infinity is also limit-point.  This fixes the self-adjoint radial
+domain without an unrecorded boundary condition.  Moreover
+\(V(r)\ge1\) and \(V(r)\to1\) as \(r\to\infty\).  The quadratic-form
+bound gives no spectrum below \(1\).  Moreover \(V-1\) is nonnegative and
+decays exponentially at infinity.  The half-line Weyl theorem gives
+essential spectrum \([1,\infty)\), and the standard one-dimensional
+short-range spectral theorem excludes embedded \(L^2\) eigenvalues and
+singular continuous spectrum \cite{ReedSimon}.  Hence the full radial
+spectrum is purely absolutely continuous on \([1,\infty)\);
+equivalently \eqref{eq:ch2spectrum} holds.  Substituting
+\(\nu=-1+i\tau\) in \eqref{eq:casimireigen} supplies the generalized
+eigenfunctions at every point of that spectrum.
+\end{proof}
+
+\subsection{The compact-dual pinning invariant}
+
+\begin{definition}[Shifted compact-dual Casimir]
+Define
+\begin{equation}
+  \mathfrak P_\varepsilon
+  =
+  \varepsilon
+  \bigl(\mathcal C_\varepsilon^{\mathrm{rad}}+1\bigr).
+  \label{eq:pinninginvariant}
+\end{equation}
+\end{definition}
+
+On the compact branch,
+\[
+  \mathfrak P_+\Phi_{+,\ell}
+  =
+  (\ell+1)^2\Phi_{+,\ell}.
+\]
+On the noncompact branch,
+\[
+  \mathfrak P_-\Phi_{-,-1+i\tau}
+  =
+  \tau^2\Phi_{-,-1+i\tau}.
+\]
+Thus the same compact-dual invariant is a nonnegative square in both real
+forms.  Cartan continuation sends the compact shifted coordinate
+\(\ell+1\) to the noncompact coordinate \(i\tau\); it does not move the
+Weyl center \(-1\).
+
+\begin{theorem}[Compact-dual spectral pinning]
+\label{thm:pinning}
+Introduce the arithmetic coordinate
+\begin{equation}
+  \nu=2s-2.
+  \label{eq:arithmeticcoordinate}
+\end{equation}
+Then
+\[
+  \nu^\vee=-\nu-2
+  \quad\Longleftrightarrow\quad
+  s^\vee=1-s,
+\]
+and
+\begin{equation}
+  \nu(\nu+2)=4s(s-1),
+  \qquad
+  (\nu+1)^2=(2s-1)^2.
+  \label{eq:casimirs}
+\end{equation}
+Every nonreal parameter in the self-adjoint scalar spectrum of
+\(\CHtwo\) therefore satisfies
+\begin{equation}
+  \operatorname{Re}(s)=\frac12.
+  \label{eq:criticalpin}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:noncompactspectrum},
+\[
+  \nu=-1+i\tau
+\]
+for a real \(\tau\).  Equation \eqref{eq:arithmeticcoordinate} gives
+\[
+  s=\frac{\nu+2}{2}
+  =
+  \frac12+\frac{i\tau}{2}.
+\]
+This proves \eqref{eq:criticalpin}.  Equivalently, self-adjointness makes
+\(4s(s-1)\) real.  For \(s=\sigma+i\gamma\),
+\[
+  \operatorname{Im}\bigl(4s(s-1)\bigr)
+  =
+  4\gamma(2\sigma-1).
+\]
+For a nonreal spectral parameter \(\gamma\ne0\), reality forces
+\(\sigma=1/2\).
+\end{proof}
+
+\section{Topological Invariants on the Compact Branch}
+
+\subsection{Chern classes of \texorpdfstring{\(\CPtwo\)}{CP2}}
+
+Let \(H=c_1(\calO(1))\) be the positive generator of
+\(H^2(\CPtwo,\Z)\), normalized by
+\[
+  \int_{\CPtwo}H^2=1.
+\]
+The Euler sequence
+\[
+  0\longrightarrow\calO
+  \longrightarrow\calO(1)^{\oplus3}
+  \longrightarrow T\CPtwo
+  \longrightarrow0
+\]
+gives
+\begin{equation}
+  c(T\CPtwo)
+  =
+  (1+H)^3
+  =
+  1+3H+3H^2.
+  \label{eq:totalchern}
+\end{equation}
+
+\begin{theorem}[Compact characteristic numbers]
+For the compact branch,
+\begin{equation}
+  c_1(T\CPtwo)=3H,
+  \qquad
+  c_2(T\CPtwo)=3H^2,
+  \label{eq:chernclasses}
+\end{equation}
+and therefore
+\begin{equation}
+  \int_{\CPtwo}c_1^2=9,
+  \qquad
+  \int_{\CPtwo}c_2=3,
+  \qquad
+  \chi(\CPtwo)=3.
+  \label{eq:chernnumbers}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:totalchern} gives the Chern classes.  Integration against
+\(\int H^2=1\) gives the first two characteristic numbers.  The
+Gauss--Bonnet--Chern theorem identifies
+\(\int_{\CPtwo}c_2\) with the Euler characteristic.
+\end{proof}
+
+\subsection{The compact kernel rank as an index}
+
+The same topology computes the finite rank in \eqref{eq:compactrank}.
+For \(m\ge0\), Hirzebruch--Riemann--Roch gives \cite{Hirzebruch}
+\begin{align}
+  \chi(\CPtwo,\calO(m))
+  &=
+  \int_{\CPtwo}
+  \ch(\calO(m))\Td(T\CPtwo) \notag\\
+  &=
+  \int_{\CPtwo}
+  e^{mH}
+  \left(
+    1+\frac12c_1+\frac1{12}(c_1^2+c_2)
+  \right) \notag\\
+  &=
+  \frac{(m+1)(m+2)}{2}.
+  \label{eq:rr}
+\end{align}
+For \(m=3\),
+\begin{equation}
+  \ind\overline\partial_{\calO(3)}
+  =
+  \chi(\CPtwo,\calO(3))
+  =
+  10.
+  \label{eq:index10}
+\end{equation}
+Kodaira vanishing removes higher cohomology in this positive case.  Therefore
+\[
+  \ind\overline\partial_{\calO(3)}
+  =
+  \dim H^0(\CPtwo,\calO(3)).
+\]
+
+\begin{proposition}[Topological determination of compact multiplicity]
+The rank ten of the compact degree-three kernel is both a representation
+dimension and an elliptic index.  It is fixed by the Chern data of
+\((\CPtwo,\calO(3))\), not by a tunable spectral parameter.
+\end{proposition}
+
+\begin{proof}
+Combine \eqref{eq:compactrank} and \eqref{eq:index10}.
+\end{proof}
+
+\section{The Gamma Factor from the Compact Branch}
+
+\subsection{The positive compact Casimir}
+
+The compact shifted Casimir
+\begin{equation}
+  \mathfrak P_+
+  =
+  \mathcal C_+^{\mathrm{rad}}+1
+  \label{eq:compactpositive}
+\end{equation}
+has the positive discrete spectrum
+\[
+  \mathfrak P_+\Phi_{+,\ell}
+  =
+  (\ell+1)^2\Phi_{+,\ell},
+  \qquad \ell\in\Z_{\ge0}.
+\]
+The unit shift is fixed by the compact \(A_2\) Weyl vector.  The integral
+normalization is likewise intrinsic: the primitive class
+\(H\in H^2(\CPtwo,\Z)\) satisfies \(\int_{\CPtwo}H^2=1\), and the DRK compact
+reading is the degree-three section kernel of \(\calO(3)\).  Thus the compact
+scale and its discrete multiplicities are fixed before any arithmetic
+continuation is performed.
+
+\subsection{Heat-to-Mellin conversion}
+
+Because \(\mathfrak P_+\) is positive and has compact resolvent, it generates
+the heat semigroup \(e^{-\pi t\mathfrak P_+}\).  The following identity is the
+source of the Gamma factor in the present construction.
+
+\begin{theorem}[Compact Gamma factor]
+\label{thm:compactgamma}
+For \(\operatorname{Re}(s)>0\),
+\begin{equation}
+  \int_0^\infty
+  e^{-\pi t\mathfrak P_+}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)\mathfrak P_+^{-s}
+  \label{eq:operatorgamma}
+\end{equation}
+in the strong spectral calculus.  Mode by mode, for
+\(\lambda_\ell=(\ell+1)^2\),
+\begin{equation}
+  \int_0^\infty
+  e^{-\pi t\lambda_\ell}t^{s-1}\dd t
+  =
+  \underbrace{\pi^{-s}\Gamma(s)}_{\mathcal G_+(s)}
+  \lambda_\ell^{-s}.
+  \label{eq:compactgammamode}
+\end{equation}
+Hence
+\[
+  \mathcal G_+(s)=\pi^{-s}\Gamma(s)
+\]
+is the scalar Mellin factor of the compact CP2 heat calculus.
+\end{theorem}
+
+\begin{proof}
+Apply the spectral theorem to \(\mathfrak P_+\).  On an eigenvector with
+positive eigenvalue \(\lambda\), substitute \(u=\pi t\lambda\):
+\[
+  \int_0^\infty e^{-\pi t\lambda}t^{s-1}\dd t
+  =
+  (\pi\lambda)^{-s}
+  \int_0^\infty e^{-u}u^{s-1}\dd u
+  =
+  \pi^{-s}\Gamma(s)\lambda^{-s}.
+\]
+The compact spectral resolution then gives \eqref{eq:operatorgamma}.
+\end{proof}
+
+\begin{remark}[Gamma is compact data]
+The Gamma factor is not being appended to the zeta function after the fact.
+It is the universal scalar produced when the positive discrete CP2 closure
+operator is converted from heat scale \(t\) to complex spectral scale \(s\).
+The choice \(e^{-\pi t\lambda}\) is the Fourier-self-dual Gaussian
+normalization, and it produces \(\pi^{-s}\).  Replacing \(\pi\) by any
+positive scale \(c\) would multiply the result by the zero-free factor
+\(c^{-s}\); it would not change the zero set.  The standard choice is used so
+that the compact factor agrees exactly with the archimedean completion of
+\(\zeta_{\Qi}\).
+\end{remark}
+
+\section{The Zeta Factor from the Noncompact Branch}
+
+\subsection{The Gaussian scalar ring}
+
+The compact branch supplies a primitive integral scale, while Cartan duality
+acts on the common real scalar plane by a complex structure \(J\) satisfying
+\(J^2=-1\).  Closing the primitive integral scale under this intrinsic dual
+operation determines the scalar ring used by the noncompact rational locus.
+
+\begin{proposition}[Minimal compact-dual integral closure]
+\label{prop:gaussianring}
+Let \(e\) generate the primitive compact integral line and require the shared
+scalar carrier to be closed under \(J\).  Its minimal unital integral scalar
+ring is
+\[
+  \Z[J]
+  =
+  \{a+bJ:a,b\in\Z\}
+  \cong
+  \Zi.
+\]
+Conjugation sends \(J\mapsto-J\), and the determinant norm is
+\[
+  \Norm(a+bJ)
+  =
+  (a+bJ)(a-bJ)
+  =
+  a^2+b^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Any unital integral ring containing the primitive generator and closed under
+\(J\) contains every \(a+bJ\) with \(a,b\in\Z\).  Conversely these elements
+are closed under addition and multiplication because \(J^2=-1\).  The map
+\(a+bJ\mapsto a+bi\) is therefore a ring isomorphism with \(\Zi\).  In the
+real basis \((e,Je)\), multiplication by \(a+bJ\) has matrix
+\[
+  \begin{pmatrix}a&-b\\ b&a\end{pmatrix},
+\]
+whose determinant is \(a^2+b^2\), equal to the conjugation norm.
+\end{proof}
+
+\subsection{Gaussian-rational CH2 nodes}
+
+By Proposition~\ref{prop:gaussianring}, the shared rational scalar field is
+the fraction field \(\Qi\).  In the unit-ball realization of \(\CHtwo\), the
+resulting Gaussian-rational locus is
+\begin{equation}
+  \Sigma_-
+  =
+  \mathbb B^2\cap\Qi^2.
+  \label{eq:gaussianlocus}
+\end{equation}
+A reduced node has the form
+\[
+  z=\frac{p}{q},
+  \qquad
+  p=(p_1,p_2)\in\Zi^2,
+  \qquad
+  q\in\Zi\setminus\{0\},
+\]
+with \(p_1,p_2,q\) having no common nonunit Gaussian divisor.  Its denominator
+class is
+\[
+  [q]\in
+  M_-=(\Zi\setminus\{0\})/\{\pm1,\pm i\},
+\]
+and its noncompact depth is measured by
+\[
+  \Norm(q)=q\overline q.
+\]
+The ball condition gives the positive DRK gap
+\[
+  \Delta(z)=\Norm(q)-\lVert p\rVert^2>0.
+\]
+Thus unbounded denominator depth belongs to the noncompact reading; it is not
+a compact Casimir band label \cite{KrederPrime}.
+
+\subsection{The recursion-free bounded-to-unbounded bridge}
+
+Let \(A_-\) be the set of reduced Gaussian-rational DRK nodes
+\[
+  x=[p:q;\Delta],
+  \qquad
+  \Delta=\Norm(q)-\lVert p\rVert^2>0,
+\]
+modulo simultaneous multiplication of \((p,q)\) by a Gaussian unit.  Define
+the denominator projection
+\begin{equation}
+  \pi_-:A_-\longrightarrow M_-,
+  \qquad
+  \pi_-([p:q;\Delta])=[q].
+  \label{eq:denominatorprojection}
+\end{equation}
+For \([q]\in M_-\), put
+\begin{equation}
+  \tau_-([q])
+  =
+  \#\{([a],[b])\in M_-^2:[q]=[a][b]\}.
+  \label{eq:gaussiandivisorcount}
+\end{equation}
+The recursion-free prime equation is
+\begin{equation}
+  \Prime_-(x)
+  \quad\Longleftrightarrow\quad
+  \pi_-(x)\ne[1]
+  \quad\hbox{and}\quad
+  \tau_-(\pi_-(x))=2.
+  \label{eq:recursionfreeprime}
+\end{equation}
+It refers only to the factorization count of the node's own denominator
+class.  It does not use a previously generated list of primes.
+
+\begin{theorem}[Prime-complete bounded-to-unbounded projection]
+\label{thm:boundedunbounded}
+The map \(\pi_-\) in \eqref{eq:denominatorprojection} is surjective onto the
+entire unbounded monoid
+\[
+  M_-=(\Zi\setminus\{0\})/\Units.
+\]
+The predicate \(\Prime_-\) is constant on every fiber of \(\pi_-\), and its
+projected solutions are exactly the Gaussian irreducible classes.  Hence the
+bounded DRK node domain contains a representative of every denominator class
+and of every Euler factor in \eqref{eq:noncompacteuler}.
+\end{theorem}
+
+\begin{proof}
+Choose one representative \(q\) of each class.  For the unit class take
+\[
+  \iota([1])=[(0,0):1;1].
+\]
+If \(q\) is a nonunit, then \(\Norm(q)>1\), and
+\begin{equation}
+  \iota([q])
+  =
+  [(1,0):q;\Norm(q)-1]
+  \label{eq:canonicalnodelift}
+\end{equation}
+is reduced and belongs to the ball because
+\[
+  \left\|\frac{(1,0)}q\right\|^2
+  =\frac1{\Norm(q)}<1.
+\]
+Moreover \(\pi_-\iota([q])=[q]\), so \(\pi_-\) is surjective.  Although all
+points \(\iota([q])\) lie in the bounded ball, the values \(\Norm(q)\) are
+unbounded.  This is the precise bounded-to-unbounded passage: the unbounded
+coordinate is the denominator label exposed by projection, not an assertion
+that the ball coordinate itself is unbounded.
+
+Equation~\eqref{eq:recursionfreeprime} depends on a node only through
+\(\pi_-(x)\).  It is therefore constant on every projection fiber.  Since
+\(\Zi\) is a unique-factorization domain, a nonunit class has exactly the two
+ordered unit-trivial factorizations \([1][q]\) and \([q][1]\) precisely when
+it is irreducible.  Thus the projected solutions are exactly the Gaussian
+prime classes.  Surjectivity then shows that none of those classes is absent
+from the bounded node realization.
+\end{proof}
+
+\begin{remark}[Two maps, not one ambiguous map]
+The arithmetic quotient \(\pi_-\) and the Casimir spectral transform
+\(\mathcal B\) used below perform different operations.  The first sends
+bounded Gaussian-rational nodes to unbounded discrete denominator labels and
+is prime-complete by Theorem~\ref{thm:boundedunbounded}.  The second is a
+unitary transform between Hilbert-space realizations of the radial Casimir.
+Keeping these operations distinct removes the apparent conflict between a
+bounded ball coordinate and an unbounded Mellin or spectral parameter.
+\end{remark}
+
+\subsection{The unbounded denominator operator}
+
+Define
+\[
+  \mathcal H_{\mathrm{den}}=\ell^2(M_-)
+\]
+and let \(\mathsf N\) be multiplication by the Gaussian norm:
+\begin{equation}
+  (\mathsf Na)_{[q]}=\Norm(q)a_{[q]},
+  \qquad
+  \operatorname{Dom}(\mathsf N)
+  =
+  \left\{a:\sum_{[q]\in M_-}\Norm(q)^2|a_{[q]}|^2<\infty\right\}.
+  \label{eq:denominatoroperator}
+\end{equation}
+
+\begin{proposition}[Exact unbounded-domain realization]
+\label{prop:denominatoroperator}
+The operator \(\mathsf N\) is positive and self-adjoint, and its resolvent is
+compact.  For \(\operatorname{Re}(s)>1\),
+\begin{equation}
+  \Tr(\mathsf N^{-s})
+  =
+  \sum_{[q]\in M_-}\Norm(q)^{-s}
+  =Z_-(s).
+  \label{eq:denominatortrace}
+\end{equation}
+Thus the unbounded denominator domain and its operator domain are fixed
+explicitly by the bounded-node projection.
+\end{proposition}
+
+\begin{proof}
+Multiplication by a real sequence on its maximal weighted domain is
+self-adjoint.  For every \(R>0\), only finitely many Gaussian integers satisfy
+\(\Norm(q)\le R\), modulo units.  Hence the eigenvalues of \(\mathsf N\) have
+finite multiplicity and escape to infinity, which makes
+\((\mathsf N+I)^{-1}\) compact.  The spectral trace is then the displayed sum.
+Theorem~\ref{thm:boundedunbounded} identifies its complete index set with the
+image of the bounded DRK node domain.
+\end{proof}
+
+\subsection{Gaussian theta synthesis}
+
+Let
+\[
+  \Torus=\R^2/\Z^2
+\]
+be the flat torus associated with the Gaussian lattice, with Haar probability
+measure \(\dd\xi\).  Using the Euclidean pairing under
+\(\Zi\cong\Z^2\), define the normalized unit-orbit character
+\begin{equation}
+  \chi_{[q]}(\xi)
+  =
+  \frac12\sum_{u\in\Units}
+  \exp\!\bigl(2\pi i\langle uq,\xi\rangle_{\R^2}\bigr).
+  \label{eq:unitorbitcharacter}
+\end{equation}
+This definition is independent of the chosen representative of \([q]\).
+
+\begin{lemma}[The denominator classes remain distinct]
+\label{lem:orbitcharacters}
+The family \(\{\chi_{[q]}:[q]\in M_-\}\) is orthonormal in
+\(L^2(\Torus,\dd\xi)\), and
+\begin{equation}
+  -\frac1{4\pi^2}\Delta_{\Torus}\chi_{[q]}
+  =\Norm(q)\chi_{[q]}.
+  \label{eq:torusnormspectrum}
+\end{equation}
+In particular, classes having the same norm remain orthogonal rather than
+being collapsed to one scalar mode.
+\end{lemma}
+
+\begin{proof}
+The ordinary torus characters indexed by \(m\in\Z^2\) are an orthonormal
+basis.  A nonzero Gaussian integer has four distinct unit multiples.  The
+factor \(1/2\) in \eqref{eq:unitorbitcharacter} therefore gives unit norm.
+Distinct unit classes have disjoint four-element frequency orbits, so their
+orbit sums are orthogonal.  The flat Laplacian acts on the character of
+frequency \(uq\) by \(4\pi^2\Norm(uq)=4\pi^2\Norm(q)\), proving
+\eqref{eq:torusnormspectrum}.
+\end{proof}
+
+Put
+\begin{equation}
+  \mathcal H_{\Theta}
+  =
+  L^2\!\left(\R_+\times\Torus,
+    \frac{\dd t}{t}\,\dd\xi\right).
+  \label{eq:thetahilbertspace}
+\end{equation}
+For a fixed \(a>0\), set
+\[
+  c_a=\frac{(2\pi)^a}{\sqrt{\Gamma(2a)}}
+\]
+and define on the standard denominator basis
+\begin{equation}
+  (\mathcal T_a e_{[q]})(t,\xi)
+  =
+  c_a\Norm(q)^a t^a e^{-\pi t\Norm(q)}\chi_{[q]}(\xi).
+  \label{eq:thetasynthesis}
+\end{equation}
+
+\begin{theorem}[Theta-synthesis isometry and norm intertwiner]
+\label{thm:thetaisometry}
+The map \(\mathcal T_a\) extends uniquely to an isometry
+\[
+  \mathcal T_a:\mathcal H_{\mathrm{den}}\longrightarrow\mathcal H_{\Theta}
+\]
+with closed range.  If
+\[
+  \mathsf L_{\Torus}=-\frac1{4\pi^2}\Delta_{\Torus},
+\]
+then
+\begin{equation}
+  \mathcal T_a\mathsf N
+  =
+  \mathsf L_{\Torus}\mathcal T_a
+  \label{eq:normintertwiner}
+\end{equation}
+on \(\operatorname{Dom}(\mathsf N)\), and
+\begin{equation}
+  \mathcal T_a\operatorname{Dom}(\mathsf N)
+  =
+  \operatorname{Ran}(\mathcal T_a)
+  \cap\operatorname{Dom}(\mathsf L_{\Torus}).
+  \label{eq:normdomainintertwiner}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:orbitcharacters}, distinct denominator classes are
+orthogonal in the torus variable.  For one basis vector,
+\begin{align*}
+  \|\mathcal T_a e_{[q]}\|^2
+  &=
+  c_a^2\Norm(q)^{2a}
+  \int_0^\infty t^{2a-1}e^{-2\pi t\Norm(q)}\dd t\\
+  &=
+  c_a^2\Norm(q)^{2a}
+  \frac{\Gamma(2a)}{(2\pi\Norm(q))^{2a}}
+  =1.
+\end{align*}
+Thus the basis is carried to an orthonormal family, proving isometry and
+closedness of the range.  Equations~\eqref{eq:denominatoroperator} and
+\eqref{eq:torusnormspectrum} agree on every basis vector, which proves
+\eqref{eq:normintertwiner}.  The maximal multiplication domains on the two
+sides are both the condition
+\(\sum\Norm(q)^2|a_{[q]}|^2<\infty\), proving
+\eqref{eq:normdomainintertwiner}.
+\end{proof}
+
+\begin{theorem}[Recovery of the complete scalar heat trace]
+\label{thm:thetatracerecovery}
+Fix \(a>1/2\) and define
+\[
+  b_a=\sum_{[q]\in M_-}\Norm(q)^{-a}e_{[q]}
+  \in\mathcal H_{\mathrm{den}}.
+\]
+Then, for every \(t>0\),
+\begin{equation}
+  \Theta_-(t)
+  :=\sum_{[q]\in M_-}e^{-\pi t\Norm(q)}
+  =
+  \frac{(\mathcal T_ab_a)(t,0)}{2c_at^a}.
+  \label{eq:thetatracerecovery}
+\end{equation}
+Consequently, for \(\operatorname{Re}(s)>1\),
+\begin{equation}
+  \int_0^\infty\Theta_-(t)t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)Z_-(s).
+  \label{eq:thetaexactmellin}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The condition \(a>1/2\) gives
+\(\|b_a\|^2=Z_-(2a)<\infty\).  Since
+\(\chi_{[q]}(0)=2\), substitution in \eqref{eq:thetasynthesis} gives
+\eqref{eq:thetatracerecovery}.  The heat factor makes the resulting torus
+series smooth for every \(t>0\), so evaluation at \(\xi=0\) is performed
+after heat smoothing and introduces no unbounded point-evaluation operation
+on raw \(L^2(\Torus)\).  Termwise Mellin integration is absolutely convergent
+for \(\operatorname{Re}(s)>1\), and
+\[
+  \int_0^\infty e^{-\pi t\Norm(q)}t^{s-1}\dd t
+  =\pi^{-s}\Gamma(s)\Norm(q)^{-s}.
+\]
+Summing over the complete denominator monoid proves
+\eqref{eq:thetaexactmellin}.
+\end{proof}
+
+\begin{remark}[What the intertwiner does and does not identify]
+Theorem~\ref{thm:thetaisometry} does not assert that the pure-point operator
+\(\mathsf N\) is unitarily equivalent to the continuous radial Casimir.
+It realizes \(\mathsf N\) exactly as the torus Laplacian in the lattice
+variable of a larger scale-lattice space.  The Casimir will act in the
+independent scale variable.  This distinction is what prevents a hidden
+change of spectral type.
+\end{remark}
+
+\subsection{The denominator Dirichlet series}
+
+\begin{definition}[Noncompact denominator zeta]
+For \(\operatorname{Re}(s)>1\), define
+\begin{equation}
+  Z_-(s)
+  =
+  \sum_{[q]\in M_-}\Norm(q)^{-s}.
+  \label{eq:noncompactzeta}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[CH2 zeta factor]
+\label{thm:ch2zeta}
+The noncompact denominator series is
+\begin{equation}
+  Z_-(s)
+  =
+  \zeta_{\Qi}(s)
+  =
+  \zeta(s)L(s,\chi_{-4}),
+  \qquad \operatorname{Re}(s)>1.
+  \label{eq:zetafactor}
+\end{equation}
+Equivalently,
+\begin{equation}
+  Z_-(s)
+  =
+  \prod_{\mathfrak p}
+  \left(1-\Norm(\mathfrak p)^{-s}\right)^{-1},
+  \label{eq:noncompacteuler}
+\end{equation}
+where \(\mathfrak p\) runs over Gaussian prime ideals.
+\end{theorem}
+
+\begin{proof}
+The Gaussian integers are a principal ideal domain.  Nonzero ideals are
+therefore in bijection with denominator classes \([q]\), and ideal norm is
+\(\Norm(q)=q\overline q\).  Hence the denominator sum is the Dedekind zeta
+series of \(\Qi\).  Unique factorization gives the Euler product.  Resolving
+rational primes into the ramified, split, and inert cases gives
+\[
+  \zeta_{\Qi}(s)
+  =
+  (1-2^{-s})^{-1}
+  \prod_{p\equiv1\ (4)}(1-p^{-s})^{-2}
+  \prod_{p\equiv3\ (4)}(1-p^{-2s})^{-1},
+\]
+which is \(\zeta(s)L(s,\chi_{-4})\) \cite{IwaniecKowalski}.
+\end{proof}
+
+\begin{remark}[Zeta is noncompact data]
+The zeta factor is generated by the unbounded CH2 denominator monoid.  It is
+not the spectral zeta of the bare CP2 Laplacian.  The latter is built from
+compact bands \(\ell(\ell+2)\) and has a different Dirichlet series.
+\end{remark}
+
+\section{The Completed DRK Closure Determinant}
+
+\subsection{Two geometric factors and one determinant}
+
+The branch assignments are
+\begin{equation}
+  \mathcal G_+(s)=\pi^{-s}\Gamma(s),
+  \qquad
+  Z_-(s)=\zeta_{\Qi}(s).
+  \label{eq:branchfactors}
+\end{equation}
+These are not independently chosen analytic functions.  Section~7 derives
+\(\mathcal G_+\) from the positive compact Casimir heat calculus, and
+Section~8 derives \(Z_-\) from the unbounded Gaussian-rational denominator
+geometry.  Exact non-projective reproduction places both readings on the
+same lifted carrier.  Preservation of its determinant line imposes
+\(\det g=1\), so no relative projective scalar remains between the two
+factors.
+
+\begin{definition}[Completed DRK closure determinant]
+Define
+\begin{equation}
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)\mathcal G_+(s)Z_-(s)
+  =
+  s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s).
+  \label{eq:completeddrk}
+\end{equation}
+The factors \(s(s-1)\) remove the two pole terms of the completed Dedekind
+zeta realization.
+\end{definition}
+
+\begin{theorem}[Joint non-projective branch factorization]
+\label{thm:branchfactorization}
+The function \(\Xi_{\DRK}\) in \eqref{eq:completeddrk} is the scalar closure
+determinant of the DRK compact-dual pair.  The compact and noncompact factors
+are evaluated at the single Weyl coordinate and shared Casimir
+\begin{equation}
+  \nu=2s-2,
+  \qquad
+  \lambda(s)=\nu(\nu+2)=4s(s-1).
+  \label{eq:sharedlambda}
+\end{equation}
+It satisfies
+\begin{equation}
+  \Xi_{\DRK}(s)=\Xi_{\DRK}(1-s),
+  \qquad
+  \overline{\Xi_{\DRK}(\overline s)}=\Xi_{\DRK}(s).
+  \label{eq:branchsymmetry}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:compactgamma} evaluates the compact closure factor as
+\(\mathcal G_+(s)=\pi^{-s}\Gamma(s)\), while
+Theorem~\ref{thm:ch2zeta} evaluates the noncompact closure factor as
+\(Z_-(s)=\zeta_{\Qi}(s)\).  They are the two real-form contributions of the
+same DRK geometry.  Exact reproduction fixes the common lifted carrier, and
+Theorem~\ref{thm:nonprojectivelift} fixes its determinant line.  Therefore the two evaluations must
+be multiplied in one scalar closure determinant, with no independent central
+phase or branch normalization.  Including the pole-removing factor gives
+\eqref{eq:completeddrk}.
+
+The scalar radial invariant algebra is generated by the shared quadratic
+Casimir.  Substitution of \(\nu=2s-2\) gives
+\(\lambda(s)=4s(s-1)\), so the two representatives of one Casimir value are
+\(s\) and \(1-s\).  The Gaussian completed zeta identity
+\[
+  \pi^{-s}\Gamma(s)\zeta_{\Qi}(s)
+  =
+  \pi^{-(1-s)}\Gamma(1-s)\zeta_{\Qi}(1-s)
+\]
+then gives the first identity in \eqref{eq:branchsymmetry}; multiplication by
+\(s(s-1)\) preserves it and removes the poles at \(0\) and \(1\).  The second
+identity follows from the real Dirichlet coefficients and analytic
+continuation \cite{IwaniecKowalski}.
+\end{proof}
+
+\subsection{Simultaneous reproduction and determinant lock}
+
+The two Weyl characters are \(t^{s-1}\) and \(t^{-s}\).  Multiplication by
+the common half-density \(t^{1/2}\) gives the determinant-normalized pair
+\begin{equation}
+  v_s(t)
+  =
+  \begin{pmatrix}
+    t^{s-1/2}\\
+    t^{1/2-s}
+  \end{pmatrix}.
+  \label{eq:normalizedweylpair}
+\end{equation}
+Under a positive scale change \(t\mapsto at\), its transfer matrix is
+\begin{equation}
+  D_s(a)
+  =
+  \begin{pmatrix}
+    a^{s-1/2}&0\\
+    0&a^{1/2-s}
+  \end{pmatrix},
+  \qquad a>0.
+  \label{eq:weyltransfer}
+\end{equation}
+
+\begin{theorem}[Joint closure line]
+\label{thm:jointclosure}
+The normalized Weyl transfer satisfies \(\det D_s(a)=1\).  It preserves the
+Hermitian pairing required by exact non-projective reproduction for every
+positive scale if and only if
+\begin{equation}
+  \operatorname{Re}(s)=\frac12.
+  \label{eq:jointclosureline}
+\end{equation}
+Thus determinant one and Hermitian reproduction, imposed simultaneously,
+select exactly the critical line.
+\end{theorem}
+
+\begin{proof}
+The two exponents in \eqref{eq:weyltransfer} sum to zero, hence
+\[
+  \det D_s(a)
+  =
+  a^{s-1/2}a^{1/2-s}
+  =1.
+\]
+Write \(s=\sigma+i\gamma\).  Hermitian preservation is
+\[
+  D_s(a)^*D_s(a)
+  =
+  \begin{pmatrix}
+    a^{2\sigma-1}&0\\
+    0&a^{1-2\sigma}
+  \end{pmatrix}
+  =I.
+\]
+For arbitrary \(a>0\), this holds exactly when \(2\sigma-1=0\).  Therefore
+\(\sigma=1/2\), and the converse is immediate.
+\end{proof}
+
+\begin{corollary}[Shared self-adjoint Casimir locus]
+On the joint closure locus, write \(s=1/2+i\tau/2\).  Then
+\[
+  \nu=-1+i\tau,
+  \qquad
+  \lambda(s)=4s(s-1)=-1-\tau^2\in\R,
+\]
+which is exactly the noncompact self-adjoint spectrum of
+Theorem~\ref{thm:noncompactspectrum}.
+\end{corollary}
+
+\begin{proof}
+Substitute \(s=1/2+i\tau/2\) into \(\nu=2s-2\) and
+\(\lambda=\nu(\nu+2)\).
+\end{proof}
+
+\subsection{The continuous DRK scale generator}
+
+Let
+\[
+  \mathcal H_{\mathrm{rad}}
+  =L^2((0,1),w(x)\dd x),
+  \qquad
+  w(x)=\frac{x}{(1-x)^3},
+\]
+and give \(\mathcal C_-^{\mathrm{rad}}\) the Friedrichs domain fixed in
+Theorem~\ref{thm:noncompactspectrum}.  The multiplicity-one spectral theorem
+for this limit-point Sturm--Liouville operator supplies a positive Plancherel
+measure \(\dd\mu_-(\tau)\) and a unitary scalar transform
+\begin{equation}
+  \mathcal S_-:
+  \mathcal H_{\mathrm{rad}}
+  \longrightarrow
+  L^2(\R_+,\dd\mu_-(\tau))
+  \label{eq:scalarspectraltransform}
+\end{equation}
+such that
+\begin{equation}
+  (\mathcal S_-\mathcal C_-^{\mathrm{rad}}f)(\tau)
+  =-(1+\tau^2)(\mathcal S_-f)(\tau).
+  \label{eq:casimirmultiplier}
+\end{equation}
+The two Weyl boundary characters are retained as reciprocal channels.  Define
+\begin{equation}
+  \mathcal H_{\mathrm W}
+  =
+  L^2(\R_+,\dd\mu_-(\tau))\otimes\C^2
+  \label{eq:weylhilbertspace}
+\end{equation}
+and the self-adjoint multiplier
+\begin{equation}
+  (\mathsf H_0\Psi)(\tau)
+  =
+  \frac{\tau}{2}
+  \begin{pmatrix}1&0\\0&-1\end{pmatrix}\Psi(\tau),
+  \qquad
+  \operatorname{Dom}(\mathsf H_0)
+  =
+  \left\{\Psi:\tau\Psi\in\mathcal H_{\mathrm W}\right\}.
+  \label{eq:stonegenerator}
+\end{equation}
+Its unitary group is
+\begin{equation}
+  (U(r)\Psi)(\tau)
+  =
+  \begin{pmatrix}
+    e^{ir\tau/2}&0\\
+    0&e^{-ir\tau/2}
+  \end{pmatrix}\Psi(\tau),
+  \qquad r\in\R.
+  \label{eq:spectral-scalegroup}
+\end{equation}
+Thus the two channels carry the reciprocal scale eigenvalues
+\(\pm\tau/2\), exactly as required by \(\det D_s(a)=1\).
+
+Define the coordinate bridge on the doubled radial space by
+\begin{equation}
+  \mathcal B=\mathcal S_-\otimes I_2:
+  \mathcal H_{\mathrm{rad}}\otimes\C^2
+  \longrightarrow\mathcal H_{\mathrm W}.
+  \label{eq:coordinatebridge}
+\end{equation}
+This is unitary.  Equations~\eqref{eq:casimirmultiplier} and
+\eqref{eq:stonegenerator} give the exact operator identity
+\begin{equation}
+  \mathcal B(\mathcal C_-^{\mathrm{rad}}\otimes I_2)\mathcal B^{-1}
+  =
+  -I-4\mathsf H_0^2.
+  \label{eq:casimirstone}
+\end{equation}
+They also give the domain equality
+\begin{equation}
+  \mathcal B\operatorname{Dom}(\mathcal C_-^{\mathrm{rad}}\otimes I_2)
+  =
+  \operatorname{Dom}(\mathsf H_0^2)
+  =
+  \left\{\Psi:\tau^2\Psi\in\mathcal H_{\mathrm W}\right\}.
+  \label{eq:bridgedomain}
+\end{equation}
+Therefore \(\mathcal B\) maps both the bounded radial Hilbert space and the
+unbounded operator domain, not merely the formal eigenvalue equation.  After
+flattening the Plancherel density, Weyl doubling to the signed variable
+\(\gamma=\pm\tau/2\), and Fourier transformation, the multiplier
+\(\mathsf H_0\) is unitarily equivalent to \(-i\dd/\dd y\) on its Sobolev
+domain.  Here \(y\) is the Fourier-dual logarithmic scale.  The multiplier
+form above is primary and avoids confusing that spectral coordinate with the
+bounded ball coordinate.  This is the operator form of
+\(\lambda(1/2+i\gamma)=-1-4\gamma^2\).
+
+\subsection{The common Mellin--Casimir scale space}
+
+Define the rescaled unitary Mellin transform by
+\begin{equation}
+  (\mathcal M_{\mathrm W}F)(\tau,\xi)
+  =
+  \frac1{\sqrt{4\pi}}
+  \int_0^\infty F(t,\xi)t^{-i\tau/2}\frac{\dd t}{t}.
+  \label{eq:unitarymellin}
+\end{equation}
+The substitution \(y=\log t\) reduces this to the ordinary Fourier transform,
+so
+\[
+  \mathcal M_{\mathrm W}:
+  \mathcal H_\Theta
+  \longrightarrow
+  L^2(\R,\dd\tau)\otimes L^2(\Torus,\dd\xi)
+\]
+is unitary and
+\begin{equation}
+  \mathcal M_{\mathrm W}
+  \left(-it\frac{\dd}{\dd t}\right)
+  \mathcal M_{\mathrm W}^{-1}
+  =M_{\tau/2}.
+  \label{eq:mellindilation}
+\end{equation}
+
+The radial spectrum in Theorem~\ref{thm:noncompactspectrum} is purely
+absolutely continuous.  Write
+\(\dd\mu_-(\tau)=m_-(\tau)\dd\tau\), with \(m_->0\) almost everywhere.
+Flattening this density and combining the two Weyl channels defines the
+unitary map
+\begin{equation}
+  \mathcal J_-:\mathcal H_{\mathrm W}\longrightarrow L^2(\R,\dd\tau),
+  \qquad
+  (\mathcal J_-\Psi)(\tau)
+  =
+  \begin{cases}
+    m_-(\tau)^{1/2}\Psi_1(\tau),&\tau>0,\\
+    m_-(-\tau)^{1/2}\Psi_2(-\tau),&\tau<0.
+  \end{cases}
+  \label{eq:weylchannelunitary}
+\end{equation}
+It sends \(\mathsf H_0\) to multiplication by \(\tau/2\).  Thus
+\(\mathcal J_-\mathcal B\) and \(\mathcal M_{\mathrm W}\) reach the same
+signed scale variable by independent unitary transforms.
+
+Set
+\begin{equation}
+  \mathcal H_{\mathrm J}
+  =L^2(\R,\dd\tau)\otimes L^2(\Torus,\dd\xi),
+  \label{eq:jointhilbertspace}
+\end{equation}
+and define
+\begin{equation}
+  \mathsf H_{\mathrm{sc}}=M_{\tau/2}\otimes I,
+  \qquad
+  \mathsf N_{\mathrm J}=I\otimes\mathsf L_{\Torus},
+  \qquad
+  \mathsf C_{\mathrm J}=-I-4\mathsf H_{\mathrm{sc}}^2.
+  \label{eq:jointoperators}
+\end{equation}
+
+\begin{theorem}[Strongly commuting scale and denominator operators]
+\label{thm:strongcommutingbridge}
+The operators \(\mathsf C_{\mathrm J}\) and \(\mathsf N_{\mathrm J}\) are
+self-adjoint and strongly commute.  Their joint maximal domain is
+\begin{equation}
+  \mathcal D_{\mathrm J}
+  =
+  \left\{\Psi\in\mathcal H_{\mathrm J}:
+    (1+\tau^2)\Psi\in\mathcal H_{\mathrm J},\quad
+    \mathsf L_{\Torus}\Psi\in\mathcal H_{\mathrm J}
+  \right\}.
+  \label{eq:jointmaximaldomain}
+\end{equation}
+Under \(\mathcal J_-\mathcal B\), \(\mathsf C_{\mathrm J}\) is the radial
+Casimir acting in the scale variable.  Under
+\(\widehat{\mathcal T}_a=(\mathcal M_{\mathrm W}\mathcal T_a)\),
+\(\mathsf N_{\mathrm J}\) is the Gaussian norm operator acting in the
+lattice variable.  No spectral-type conversion occurs.
+\end{theorem}
+
+\begin{proof}
+The first operator is multiplication by \(-1-\tau^2\) in the scale variable.
+The second is the positive torus Laplacian in the independent lattice
+variable.  Their spectral projections are tensor products
+\[
+  E_{\mathsf C}(A)\otimes I,
+  \qquad
+  I\otimes E_{\mathsf L}(B),
+\]
+and therefore commute for all Borel sets \(A,B\).  This is strong
+commutation.  The intersection of their maximal domains is exactly
+\eqref{eq:jointmaximaldomain}.  Equations~\eqref{eq:casimirstone},
+\eqref{eq:weylchannelunitary}, \eqref{eq:normintertwiner}, and
+\eqref{eq:unitarymellin} give the two stated realizations.
+\end{proof}
+
+The map \(\widehat{\mathcal T}_a\) is an isometry with closed range.  To make
+that range reducing for scale transfer, define
+\begin{equation}
+  \mathcal H_{\Theta}^{\mathrm{cl}}
+  =
+  \overline{\operatorname{span}}
+  \left\{
+    e^{ir\mathsf H_{\mathrm{sc}}}
+    \widehat{\mathcal T}_ae_{[q]}:
+    r\in\R,\ [q]\in M_-
+  \right\}
+  \label{eq:thetaclosurerange}
+\end{equation}
+and let \(Q_\Theta\) be its orthogonal projection.  The range is invariant
+under the full scale group and under every spectral projection of
+\(\mathsf N_{\mathrm J}\).  Hence
+\begin{equation}
+  [Q_\Theta,e^{ir\mathsf H_{\mathrm{sc}}}]=0,
+  \qquad
+  [Q_\Theta,E_{\mathsf N_{\mathrm J}}(B)]=0,
+  \label{eq:thetaprojectioncommutes}
+\end{equation}
+and \(Q_\Theta\widehat{\mathcal T}_ae_{[q]}
+=\widehat{\mathcal T}_ae_{[q]}\) for every denominator class.
+
+\begin{definition}[Joint DRK closure space]
+Transport the exact scalar reproducing projection of
+Theorem~\ref{thm:reproducingprojection} through
+\(\mathcal B\), extended type by type in the scalar Casimir decomposition,
+identify the compact and noncompact endpoint factors by the unitary
+determinant-one lift of Theorem~\ref{thm:nonprojectivelift}, and retain the
+scale-invariant arithmetic range \(\mathcal H_\Theta^{\mathrm{cl}}\) of
+\eqref{eq:thetaclosurerange}.  Denote the resulting reducing projection on
+the common scale-lattice realization by \(Q_{\DRK}\), and set
+\begin{equation}
+  \mathcal H_{\DRK}
+  =
+  \operatorname{Ran}(Q_{\DRK}).
+  \label{eq:drkclosurespace}
+\end{equation}
+Thus \(\mathcal H_{\DRK}\) contains exactly the scalar Weyl pairs satisfying
+exact reproduction, Hermitian preservation, determinant one, and agreement
+of the two real-form readouts, while retaining every theta-synthesized
+denominator channel.
+In particular,
+\begin{equation}
+  Q_{\DRK}\widehat{\mathcal T}_ae_{[q]}
+  =\widehat{\mathcal T}_ae_{[q]}
+  \qquad([q]\in M_-).
+  \label{eq:drkfixesthetamodes}
+\end{equation}
+\end{definition}
+
+For the canonical node lift \(\iota([q])\) in
+\eqref{eq:canonicalnodelift}, let
+\[
+  k_{[q]}(z)=K_-(z,\iota([q]))
+\]
+be its noncompact kernel section.  Write \(\mathcal L_{\det}\) for the unitary
+determinant-one endpoint lift.  More explicitly, if \(g\) is the chosen
+determinant-one representative and \(j_g\) is the endpoint factor in
+\eqref{eq:kernelcovariance}, the covariance operator on reproduced sections
+has the form
+\begin{equation}
+  (\mathcal L_{\det}(g)f)(z)
+  =j_{g^{-1}}(z)^{-3}f(g^{-1}z),
+  \qquad
+  \mathcal L_{\det}(g)^{-1}=\mathcal L_{\det}(g^{-1}).
+  \label{eq:determinantliftoperator}
+\end{equation}
+Kernel covariance and the invariant reproducing measure give
+\begin{equation}
+  \langle\mathcal L_{\det}(g)f,
+    \mathcal L_{\det}(g)h\rangle
+  =\langle f,h\rangle.
+  \label{eq:determinantliftisometry}
+\end{equation}
+Thus this step is an invertible unitary change of carrier frame, not a
+quotient or projection.  Suppressing the fixed \(g\) from the notation, set
+\begin{equation}
+  \kappa_{[q]}
+  =
+  \bigl(\mathcal J_-\mathcal L_{\det}\mathcal Bk_{[q]}\bigr)
+  \otimes\chi_{[1]}
+  \in\mathcal H_{\mathrm J}.
+  \label{eq:liftedkernelsection}
+\end{equation}
+These are the closure-space images of the arithmetic labels indexed in the
+heat trace \eqref{eq:denominatortrace}.
+
+\begin{theorem}[Arithmetic completeness of the closure projection]
+\label{thm:qcompleteness}
+For every \([q]\in M_-\),
+\begin{equation}
+  \kappa_{[q]}\ne0,
+  \qquad
+  Q_{\DRK}\kappa_{[q]}=\kappa_{[q]}.
+  \label{eq:qfixesnodes}
+\end{equation}
+Every finite family of vectors associated with distinct canonical nodes is
+linearly independent.  Consequently \(Q_{\DRK}\) preserves every denominator
+class, every norm multiplicity, and every Gaussian-prime Euler factor.
+\end{theorem}
+
+\begin{proof}
+If \(P_-\) is the noncompact reproducing projection, then the defining
+reproduction identity gives
+\[
+  P_-k_{[q]}=k_{[q]}.
+\]
+The DRK is strictly positive definite, so kernel sections at finitely many
+distinct nodes have a positive-definite Gram matrix.  They are therefore
+nonzero and linearly independent.  The Casimir transform \(\mathcal B\) is
+unitary by \eqref{eq:coordinatebridge}, and the determinant-one endpoint lift
+and channel map \(\mathcal J_-\) are unitary rather than quotients.  Tensoring
+with the unit vector \(\chi_{[1]}\) is also isometric.  Transporting the
+identity \(P_-k_{[q]}=k_{[q]}\) through these maps gives
+\eqref{eq:qfixesnodes} and preserves finite linear independence.
+
+By Theorem~\ref{thm:boundedunbounded}, the index \([q]\) runs over the complete
+Gaussian denominator monoid and the solutions of the recursion-free equation
+run over all Gaussian irreducibles.  Thus no denominator multiplicity or
+Euler factor can lie in the kernel of \(Q_{\DRK}\).
+\end{proof}
+
+\begin{theorem}[Exact preservation of finite Gram determinants]
+\label{thm:grampreservation}
+Let \([q_1],\ldots,[q_m]\) be distinct denominator classes and define
+\[
+  G^K_{ij}=\langle k_{[q_i]},k_{[q_j]}\rangle,
+  \qquad
+  G^\kappa_{ij}=\langle\kappa_{[q_i]},\kappa_{[q_j]}\rangle.
+\]
+Then
+\begin{equation}
+  G^\kappa=G^K,
+  \qquad
+  \bigl(\langle Q_{\DRK}\kappa_{[q_i]},
+    Q_{\DRK}\kappa_{[q_j]}\rangle\bigr)_{i,j}=G^K,
+  \qquad
+  \det G^K>0.
+  \label{eq:grampreservation}
+\end{equation}
+Thus no partial linear dependence can be introduced by the Casimir transform,
+the endpoint lift, or the closure projection.
+\end{theorem}
+
+\begin{proof}
+Using \eqref{eq:liftedkernelsection}, the unitarity of
+\(\mathcal B\), \(\mathcal L_{\det}\), and \(\mathcal J_-\), and the unit norm
+of \(\chi_{[1]}\) gives, entry by entry,
+\[
+  \langle\kappa_{[q_i]},\kappa_{[q_j]}\rangle
+  =
+  \langle\mathcal J_-\mathcal L_{\det}\mathcal Bk_{[q_i]},
+          \mathcal J_-\mathcal L_{\det}\mathcal Bk_{[q_j]}\rangle
+  \langle\chi_{[1]},\chi_{[1]}\rangle
+  =
+  \langle k_{[q_i]},k_{[q_j]}\rangle.
+\]
+Theorem~\ref{thm:qcompleteness} gives
+\(Q_{\DRK}\kappa_{[q_j]}=\kappa_{[q_j]}\), so the projected Gram matrix is
+the same matrix again.  Strict positive definiteness of the DRK makes
+\(G^K\) positive definite at distinct nodes, hence \(\det G^K>0\).
+\end{proof}
+
+\begin{theorem}[Continuous DRK Stone operator]
+\label{thm:continuousdrkoperator}
+The projection \(Q_{\DRK}\) strongly commutes with the scale group
+\(e^{ir\mathsf H_{\mathrm{sc}}}\) and with every spectral projection of
+\(\mathsf N_{\mathrm J}\).  It therefore reduces both operators.  The operator
+\begin{equation}
+  \mathsf H_{\mathrm{cont}}
+  =
+  \mathsf H_{\mathrm{sc}}\big|_{\mathcal H_{\DRK}},
+  \qquad
+  \operatorname{Dom}(\mathsf H_{\mathrm{cont}})
+  =
+  \operatorname{Dom}(\mathsf H_{\mathrm{sc}})\cap\mathcal H_{\DRK},
+  \label{eq:continuousdrkoperator}
+\end{equation}
+is self-adjoint.  Moreover,
+\begin{equation}
+  \mathsf H_{\mathrm{cont}}^2
+  =
+  \frac14
+  Q_{\DRK}\bigl(-\mathsf C_{\mathrm J}-I\bigr)Q_{\DRK}
+  \ge0
+  \quad\hbox{on }\mathcal H_{\DRK}.
+  \label{eq:continuousdrksquare}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the common representation \eqref{eq:jointhilbertspace}, scale transfer
+acts by the scalar principal-series characters on each Casimir fiber.  The
+kernel covariance law \eqref{eq:kernelcovariance} shows that these characters
+preserve the reproduced range.  Exact non-projective reproduction removes the
+endpoint multiplier, and determinant one removes the remaining central phase.
+The theta-generated component commutes with scale and denominator spectral
+projections by \eqref{eq:thetaprojectioncommutes}.  Hence
+\[
+  e^{ir\mathsf H_{\mathrm{sc}}}Q_{\DRK}
+  =Q_{\DRK}e^{ir\mathsf H_{\mathrm{sc}}},
+  \qquad
+  E_{\mathsf N_{\mathrm J}}(B)Q_{\DRK}
+  =Q_{\DRK}E_{\mathsf N_{\mathrm J}}(B).
+\]
+The projection therefore commutes with every spectral projection of the
+Stone generator.  Its range is a reducing subspace, so the restriction in
+\eqref{eq:continuousdrkoperator} is self-adjoint.  Restricting
+the exact joint identity \eqref{eq:jointoperators} to this range gives
+\eqref{eq:continuousdrksquare}; positivity follows because it is the square of a
+self-adjoint operator.  Equations~\eqref{eq:jointmaximaldomain} and
+\eqref{eq:normdomainintertwiner} show that neither the Casimir domain nor the
+unbounded denominator domain is lost under the restriction.
+\end{proof}
+
+\subsection{Why the scale-orbit closure is not compact}
+
+The Mellin transform of one theta-synthesized denominator vector can be
+computed explicitly from \eqref{eq:thetasynthesis}:
+\begin{equation}
+  \widehat{\mathcal T}_ae_{[q]}(\tau,\xi)
+  =
+  \frac{c_a}{\sqrt{4\pi}}
+  \pi^{-a+i\tau/2}\Norm(q)^{i\tau/2}
+  \Gamma\!\left(a-\frac{i\tau}{2}\right)
+  \chi_{[q]}(\xi).
+  \label{eq:explicitmellintheta}
+\end{equation}
+
+\begin{theorem}[Exact scale-orbit closure]
+\label{thm:scaleorbitclosure}
+Let
+\[
+  \mathcal H_{\mathrm{orb}}
+  =\overline{\operatorname{span}}
+  \{\chi_{[q]}:[q]\in M_-\}
+  \subset L^2(\Torus).
+\]
+Then the closure in \eqref{eq:thetaclosurerange} is
+\begin{equation}
+  \mathcal H_\Theta^{\mathrm{cl}}
+  =L^2(\R,\dd\tau)\otimes\mathcal H_{\mathrm{orb}}.
+  \label{eq:fullscaleorbit}
+\end{equation}
+The restriction of \(\mathsf H_{\mathrm{sc}}\) to this space has purely
+absolutely continuous spectrum \(\R\) and does not have compact resolvent.
+\end{theorem}
+
+\begin{proof}
+The Gamma function has no zeros, so the scalar factor multiplying
+\(\chi_{[q]}\) in \eqref{eq:explicitmellintheta} is nonzero for every real
+\(\tau\).  Suppose \(g\in L^2(\R)\) is orthogonal to its full scale orbit.
+Then the Fourier transform of the integrable function
+\(g(\tau)\overline{\widehat{\mathcal T}_ae_{[q]}(\tau)}\) vanishes at every
+frequency \(r/2\).  Fourier uniqueness gives \(g=0\) almost everywhere.
+Thus each theta vector is cyclic for multiplication by
+\(e^{ir\tau/2}\) in its torus channel.  Orthogonality of the
+\(\chi_{[q]}\) proves \eqref{eq:fullscaleorbit}.
+
+On this non-atomic \(L^2\) space, \(\mathsf H_{\mathrm{sc}}\) is multiplication
+by \(\tau/2\).  Its spectral measure is absolutely continuous.  A nonzero
+multiplication operator on a non-atomic \(L^2\) space is not compact; hence
+\((\mathsf H_{\mathrm{sc}}-iI)^{-1}\) is not compact.
+\end{proof}
+
+\begin{corollary}[Obstruction to the previous determinant step]
+\label{cor:nocompactscale}
+Any closure space that retains \(\mathcal H_\Theta^{\mathrm{cl}}\) as in
+\eqref{eq:drkfixesthetamodes} retains continuous scale spectrum.  Therefore
+exact coefficient retention does not turn the Stone generator into a
+compact-resolvent operator, and an ordinary zeta-regularized characteristic
+determinant cannot be inferred from the two branch traces alone.
+\end{corollary}
+
+\begin{proof}
+The retained scale-lattice subspace already has the noncompact resolvent of
+Theorem~\ref{thm:scaleorbitclosure}.  Multiplying the compact heat factor and
+the denominator Dirichlet series computes a scalar completed function, but it
+does not change the spectral type of this subspace or prove that its heat
+operator is trace class.
+\end{proof}
+
+\section{Fubini--Study Compact Quantization}
+
+\subsection{The intrinsic anticanonical tower}
+
+The degree-three compact kernel is the section kernel of
+\(\mathcal O(3)=K_{\CPtwo}^{-1}\).  Its tensor powers therefore generate an
+infinite compact Hilbert space without selecting an unrelated line bundle.
+
+\begin{definition}[Graded compact DRK space]
+\label{def:gradedcompactspace}
+Define
+\begin{equation}
+  \mathcal H_+^{\mathrm{gr}}
+  =
+  \widehat\bigoplus_{n\ge0}
+  \mathcal H_{+,n},
+  \qquad
+  \mathcal H_{+,n}=H^0(\CPtwo,\mathcal O(3n)),
+  \label{eq:gradedcompactspace}
+\end{equation}
+using the Fubini--Study inner product in every summand.  The invariant inner
+product on each irreducible summand is normalized so that its reproducing
+kernel is the corresponding tensor power of the degree-three DRK.  Let the
+grade operator
+\(\mathsf D\) act by
+\begin{equation}
+  \mathsf D|_{\mathcal H_{+,n}}=nI,
+  \qquad
+  \operatorname{Dom}(\mathsf D)
+  =\left\{\psi:\sum_{n\ge0}n^2\|\psi_n\|^2<\infty\right\}.
+  \label{eq:gradeoperator}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Kernel generation and grade multiplicity]
+\label{prop:gradedkernel}
+The reproducing kernel of \(\mathcal H_{+,n}\) is the \(n\)-fold tensor
+power
+\[
+  K_{+,n}(z,w)=K_+(z,w)^n
+  =(1+\langle z,w\rangle)^{3n}.
+\]
+Moreover,
+\begin{equation}
+  d_n:=\dim\mathcal H_{+,n}
+  =\frac{(3n+1)(3n+2)}2,
+  \qquad
+  \sum_{k=0}^n d_k
+  =\frac32n^3+O(n^2).
+  \label{eq:grademultiplicity}
+\end{equation}
+The operator \(\mathsf D\) is self-adjoint with compact resolvent.
+\end{proposition}
+
+\begin{proof}
+Tensor products multiply reproducing kernels and
+\(\mathcal O(3)^{\otimes n}=\mathcal O(3n)\).  The dimension formula is the
+standard count of homogeneous degree-\(3n\) polynomials in three variables,
+equivalently Hirzebruch--Riemann--Roch as in \eqref{eq:rr}.  Each grade is
+finite-dimensional and the grade eigenvalues escape to infinity, proving
+compactness of \((\mathsf D+I)^{-1}\).
+\end{proof}
+
+\subsection{A theta-derived compact symbol}
+
+For nonzero homogeneous vectors \(Z,W\in\C^3\), put
+\[
+  \eta_+([Z],[W])
+  =\frac{|\langle Z,W\rangle|^2}
+  {\langle Z,Z\rangle\langle W,W\rangle}.
+\]
+For \([q]\in M_-\), let \(Z_{uq}=(uq,1,0)\) and define the unit-invariant
+compact DRK overlap
+\begin{equation}
+  \rho_{[q]}([Z])
+  =\frac14\sum_{u\in\Units}
+  \eta_+([Z],[Z_{uq}])^3.
+  \label{eq:orbitcompactoverlap}
+\end{equation}
+The exponent three is the compact DRK degree, and the unit average makes the
+definition independent of the representative of \([q]\).
+
+\begin{definition}[Theta response symbol]
+\label{def:thetaresponsesymbol}
+At the primitive Fubini--Study heat scale define
+\begin{equation}
+  V_\Theta([Z])
+  =\frac{1}{\Theta_-(1)}
+  \sum_{[q]\in M_-}e^{-\pi\Norm(q)}\rho_{[q]}([Z]),
+  \qquad
+  \Theta_-(1)=\sum_{[q]\in M_-}e^{-\pi\Norm(q)}.
+  \label{eq:thetaresponsesymbol}
+\end{equation}
+Let \(\Pi_{3n}\) be the Fubini--Study orthogonal projection onto
+\(\mathcal H_{+,n}\), and set
+\begin{equation}
+  \mathsf T_{\Theta,n}
+  =\Pi_{3n}M_{V_\Theta}\Pi_{3n},
+  \qquad
+  \mathsf T_\Theta=\widehat\bigoplus_{n\ge0}\mathsf T_{\Theta,n}.
+  \label{eq:thetatoeplitz}
+\end{equation}
+\end{definition}
+
+\begin{remark}[The unit heat normalization]
+The value \(t=1\) in \eqref{eq:thetaresponsesymbol} uses the unit heat time of
+the fixed Fubini--Study normalization.  Replacing it by any fixed \(t>0\)
+produces the same boundedness and compactness conclusions.  No claim that
+compactness alone selects this heat time is used below; the determinant test
+in \eqref{eq:resolventtracecriterion} is sensitive to the actual choice.
+\end{remark}
+
+\begin{theorem}[Bounded Fubini--Study theta response]
+\label{thm:boundedthetaresponse}
+The series \eqref{eq:thetaresponsesymbol} converges uniformly,
+\(V_\Theta\) is continuous and satisfies \(0\le V_\Theta\le1\), and
+\(\mathsf T_\Theta\) is a bounded positive self-adjoint contraction on
+\(\mathcal H_+^{\mathrm{gr}}\).
+\end{theorem}
+
+\begin{proof}
+Every normalized overlap lies in \([0,1]\), while the Gaussian heat weights
+are summable.  The Weierstrass test gives uniform convergence and continuity;
+normalization by \(\Theta_-(1)\) gives the displayed bounds.  Compression of
+multiplication by a real function in \([0,1]\) is a positive self-adjoint
+contraction on each holomorphic section space, uniformly in \(n\).  Their
+Hilbert direct sum has the same properties \cite{Schlichenmaier}.
+\end{proof}
+
+\subsection{The naive compact candidate and its obstruction}
+
+Define
+\begin{equation}
+  \mathsf H_{\FS}^{(1)}=\mathsf D+\mathsf T_\Theta,
+  \qquad
+  \operatorname{Dom}(\mathsf H_{\FS}^{(1)})
+  =\operatorname{Dom}(\mathsf D).
+  \label{eq:naivefsoperator}
+\end{equation}
+
+\begin{theorem}[Compactness succeeds but zero density fails]
+\label{thm:naivecounting}
+The operator \(\mathsf H_{\FS}^{(1)}\) is positive and self-adjoint with
+compact resolvent.  Its positive eigenvalue counting function satisfies
+\begin{equation}
+  N_{\FS}^{(1)}(T)
+  =\frac32T^3+O(T^2).
+  \label{eq:naivecounting}
+\end{equation}
+It therefore cannot have \(\Xi_{\DRK}\) as the characteristic determinant.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:boundedthetaresponse} and the bounded perturbation theorem
+give self-adjointness and compact resolvent.  On grade \(n\), every eigenvalue
+lies in \([n,n+1]\).  Summing the finite grade dimensions in
+\eqref{eq:grademultiplicity} gives \eqref{eq:naivecounting}.
+
+On the other hand, the standard zero-counting formula for the degree-two
+Dedekind zeta function of \(\Qi\), whose discriminant has absolute value
+four, gives
+\begin{equation}
+  N_{\Qi}^+(T)
+  =\frac{T}{2\pi}
+  \log\!\left(4\left(\frac{T}{2\pi e}\right)^2\right)
+  +O(\log T)
+  =\frac{T}{\pi}\log T+O(T).
+  \label{eq:gaussianzerocount}
+\end{equation}
+The zeros of a determinant
+\(\det(\mathsf H^2+(s-1/2)^2I)\) count the positive eigenvalues of
+\(\mathsf H\).  The cubic law \eqref{eq:naivecounting} is incompatible with
+\eqref{eq:gaussianzerocount} \cite{IwaniecKowalski}.
+\end{proof}
+
+\subsection{The forced logarithmic grade order}
+
+\begin{theorem}[Necessary principal grade scale]
+\label{thm:forcedgradescale}
+Suppose a compact DRK operator on \(\mathcal H_+^{\mathrm{gr}}\) is block
+diagonal by grade and places the \(d_n\) eigenvalues of grade \(n\) between
+successive principal levels \(h(n)\) and \(h(n+1)\).  If its counting
+function has the Gaussian-zeta leading term
+\(\pi^{-1}T\log T\), then necessarily
+\begin{equation}
+  h(n)\sim\frac{\pi}{2}\frac{n^3}{\log n}.
+  \label{eq:forcedgradescale}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At the end of grade \(n\), equation \eqref{eq:grademultiplicity} and the
+assumed counting law give
+\[
+  h(n)\log h(n)\sim\frac{3\pi}{2}n^3.
+\]
+This relation implies \(\log h(n)\sim3\log n\).  Substitution back into the
+same relation yields
+\(h(n)\sim(\pi/2)n^3/\log n\).  Any different power of \(n\), or omission of
+the logarithm, gives a different counting order.
+\end{proof}
+
+For a concrete compact test, set \(h(0)=0\) and
+\begin{equation}
+  h(n)=\frac{\pi}{2}\frac{n^3}{\log(n+1)},
+  \quad n\ge1,
+  \qquad
+  \delta h_n=h(n+1)-h(n)>0,
+  \label{eq:exactgradescale}
+\end{equation}
+and define the order-corrected Fubini--Study response operator grade by grade:
+\begin{equation}
+  \left.\mathsf H_{\FS,\Theta}\right|_{\mathcal H_{+,n}}
+  =h(n)I+\delta h_n\mathsf T_{\Theta,n}.
+  \label{eq:ordercorrectedfsoperator}
+\end{equation}
+Its maximal block domain is
+\begin{equation}
+  \operatorname{Dom}(\mathsf H_{\FS,\Theta})
+  =\left\{\psi:\sum_{n\ge0}
+  \left\|\bigl(h(n)I+\delta h_n\mathsf T_{\Theta,n}\bigr)
+  \psi_n\right\|^2<\infty\right\}.
+  \label{eq:ordercorrecteddomain}
+\end{equation}
+
+\begin{theorem}[Compact order-corrected response operator]
+\label{thm:ordercorrectedoperator}
+The operator \(\mathsf H_{\FS,\Theta}\), on its maximal block domain, is
+positive and self-adjoint with compact resolvent.  Moreover,
+\begin{equation}
+  \bigl(\mathsf H_{\FS,\Theta}^2+I\bigr)^{-1}
+  \quad\hbox{is trace class},
+  \qquad
+  N_{\FS,\Theta}(T)
+  \sim\frac{T}{\pi}\log T.
+  \label{eq:correctedproperties}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each block in \eqref{eq:ordercorrectedfsoperator} is a finite-dimensional
+positive self-adjoint operator with spectrum in \([h(n),h(n+1)]\).  The
+levels escape to infinity, so the block direct sum is self-adjoint on its
+maximal domain and has compact resolvent.  Using \(d_n=O(n^2)\) and
+\(h(n)\asymp n^3/\log n\),
+\[
+  \Tr\bigl(\mathsf H_{\FS,\Theta}^2+I\bigr)^{-1}
+  \ll1+\sum_{n\ge1}\frac{n^2\log^2 n}{n^6}<\infty.
+\]
+Finally, the number of eigenvalues below the end of grade \(n\) is
+\(\tfrac32n^3+O(n^2)\).  Equations \eqref{eq:exactgradescale} and
+\(\log h(n)=3\log n+O(\log\log n)\) convert this to the last asymptotic in
+\eqref{eq:correctedproperties}.
+\end{proof}
+
+\begin{remark}[What has and has not been derived]
+The compact geometry, tensor tower, theta symbol, Toeplitz blocks, and
+compactness proof are generated by the DRK data.  The principal function
+\(h(n)\) in \eqref{eq:exactgradescale} is forced by the known zero density if
+one demands a determinant realization on the full anticanonical tower.  It
+has not yet been derived independently from the response jet.  Matching the
+leading density is necessary but does not identify individual eigenvalues or
+the characteristic determinant.
+\end{remark}
+
+\subsection{The exact characteristic-determinant test}
+
+Fix a real \(s_*>1\).  Since the shifted inverse in
+\eqref{eq:correctedproperties} is trace class, the normalized Fredholm
+determinant
+\begin{equation}
+  \mathcal D_{\FS}(s;s_*)
+  =\det_{\mathrm F}\!\left[
+  \bigl(\mathsf H_{\FS,\Theta}^2+(s-\tfrac12)^2I\bigr)
+  \bigl(\mathsf H_{\FS,\Theta}^2+(s_*-\tfrac12)^2I\bigr)^{-1}
+  \right]
+  \label{eq:normalizedfsdeterminant}
+\end{equation}
+is well defined and has zeros only at
+\(s=\tfrac12\pm i\gamma\), where \(\gamma\) is a nonnegative eigenvalue of
+\(\mathsf H_{\FS,\Theta}\).
+
+\begin{theorem}[Exact determinant-identification criterion]
+\label{thm:determinantcriterion}
+The identity
+\begin{equation}
+  \mathcal D_{\FS}(s;s_*)
+  =\frac{\Xi_{\DRK}(s)}{\Xi_{\DRK}(s_*)}
+  \label{eq:exactdeterminantcriterion}
+\end{equation}
+holds if and only if, on \(\operatorname{Re}(s)>1\),
+\begin{align}
+  2(s-\tfrac12)
+  \Tr\!\left(
+    \mathsf H_{\FS,\Theta}^2+(s-\tfrac12)^2I
+  \right)^{-1}
+  &=\frac1s+\frac1{s-1}-\log\pi+\psi(s)
+  +\frac{\zeta_{\Qi}'}{\zeta_{\Qi}}(s).
+  \label{eq:resolventtracecriterion}
+\end{align}
+Here \(\psi=\Gamma'/\Gamma\).  Thus
+\eqref{eq:resolventtracecriterion}, not compactness alone, is the remaining
+operator identity required for the critical-line argument.
+\end{theorem}
+
+\begin{proof}
+Differentiate the logarithm of \eqref{eq:normalizedfsdeterminant}.  The
+trace-class shifted inverse permits the standard Fredholm determinant
+derivative and gives the left side of
+\eqref{eq:resolventtracecriterion}.  Direct logarithmic differentiation of
+\[
+  \Xi_{\DRK}(s)
+  =s(s-1)\pi^{-s}\Gamma(s)\zeta_{\Qi}(s)
+\]
+gives the right side.  Equality of the logarithmic derivatives and equality
+at \(s=s_*\) prove \eqref{eq:exactdeterminantcriterion}; the converse follows
+by differentiation.
+\end{proof}
+
+\begin{corollary}[Prime-power form of the response target]
+\label{cor:primepowertarget}
+On \(\operatorname{Re}(s)>1\), the criterion
+\eqref{eq:resolventtracecriterion} is equivalent to
+\begin{align}
+  &2(s-\tfrac12)
+  \Tr\!\left(
+    \mathsf H_{\FS,\Theta}^2+(s-\tfrac12)^2I
+  \right)^{-1}
+  -\frac1s-\frac1{s-1}+\log\pi-\psi(s)
+  \notag\\
+  &\hspace{2.5cm}
+  =-\sum_{\mathfrak p}\sum_{m\ge1}
+  \log\Norm(\mathfrak p)\,\Norm(\mathfrak p)^{-ms},
+  \label{eq:primepowerresolventtarget}
+\end{align}
+where \(\mathfrak p\) ranges over the prime ideals of \(\Zi\).
+Consequently, an exact response-jet derivation must recover not only one
+state for every denominator class, but the logarithmic prime-norm weight and
+every prime-power repetition appearing on the right side.
+\end{corollary}
+
+\begin{proof}
+For \(\operatorname{Re}(s)>1\), absolute convergence of the Euler product
+permits termwise logarithmic differentiation and gives
+\[
+  \frac{\zeta_{\Qi}'}{\zeta_{\Qi}}(s)
+  =-\sum_{\mathfrak p}\sum_{m\ge1}
+    \log\Norm(\mathfrak p)\,\Norm(\mathfrak p)^{-ms}.
+\]
+Substitution into \eqref{eq:resolventtracecriterion} proves the equivalence.
+\end{proof}
+
+\begin{remark}[What the bounded theta symbol does not yet prove]
+The symbol \(V_\Theta\) in \eqref{eq:thetaresponsesymbol} retains every
+Gaussian denominator class and therefore does not discard Euler factors.
+That completeness alone does not establish
+\eqref{eq:primepowerresolventtarget}.  The missing specialization is the
+derivation, from the response calculus, of a compact block response whose
+resolvent trace produces the prime-power weights exactly.
+\end{remark}
+
+\begin{corollary}[Consequence of closing the trace identity]
+If the DRK response calculus proves \eqref{eq:resolventtracecriterion} for
+the operator \eqref{eq:ordercorrectedfsoperator}, then every nontrivial zero
+of \(\zeta_{\Qi}\), and hence every nontrivial zero of \(\zeta\), lies on
+\(\operatorname{Re}(s)=1/2\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:determinantcriterion} identifies the zero divisor with that
+of a characteristic Fredholm determinant of a self-adjoint compact-resolvent
+operator.  Its zeros have the form \(1/2\pm i\gamma\).  The factors
+\(s(s-1)\pi^{-s}\Gamma(s)\) introduce no nontrivial zeros, and
+\(\zeta_{\Qi}=\zeta L(\,\cdot\,,\chi_{-4})\).
+\end{proof}
+
+\section{Fubini--Study Prime Correspondences and the Arithmetic Determinant}
+
+The scalar symbol of Section~10 records all denominator classes, but its
+operator product is Toeplitz multiplication rather than multiplication in the
+Gaussian ideal monoid.  The arithmetic determinant requires a correspondence
+whose iterates are literally the prime powers.  The Fubini--Study action below
+provides that correspondence and fixes its weight geometrically.
+
+\subsection{Projective multiplication and its determinant line}
+
+Let \(\mathfrak P_{\Qi}\) denote the nonzero prime ideals of \(\Zi\).  Since
+\(\Zi\) is a principal ideal domain, write \(\mathfrak p=(\pi)\) and define
+the projective automorphism
+\begin{equation}
+  g_\pi[Z_0:Z_1:Z_2]
+  =
+  [\pi Z_0:Z_1:Z_2].
+  \label{eq:primeprojectivecorrespondence}
+\end{equation}
+Set \(P_\infty=[1:0:0]\) and let
+\[
+  \mathcal L_\infty
+  =\Lambda_{\C}^{2}T_{P_\infty}\CPtwo
+\]
+be the complex determinant line with its Fubini--Study norm.  It is the fiber
+of the anticanonical bundle \(K_{\CPtwo}^{-1}\cong\calO(3)\) at
+\(P_\infty\).
+
+\begin{theorem}[Fubini--Study prime contraction]
+\label{thm:fsprimecontraction}
+The maps \(g_\pi\) have the following properties.
+\begin{enumerate}
+\item \(g_\pi g_\rho=g_{\pi\rho}\).
+\item \(P_\infty\) is fixed, and in the affine coordinates
+\(x=Z_1/Z_0\), \(y=Z_2/Z_0\) centered there,
+\[
+  g_\pi(x,y)=(\pi^{-1}x,\pi^{-1}y).
+\]
+\item The induced map on \(\mathcal L_\infty\) has Fubini--Study norm
+\begin{equation}
+  j_{\mathfrak p}
+  :=\left\|\Lambda^2_{\C}Dg_\pi(P_\infty)\right\|_{\FS}
+  =|\pi|^{-2}
+  =\Norm(\mathfrak p)^{-1}.
+  \label{eq:primejacobianweight}
+\end{equation}
+This scalar is independent of the unit chosen to generate \(\mathfrak p\),
+and iteration gives
+\begin{equation}
+  \left\|\Lambda^2_{\C}Dg_\pi^m(P_\infty)\right\|_{\FS}
+  =\Norm(\mathfrak p)^{-m}.
+  \label{eq:primepowerjacobian}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first statement is matrix multiplication.  In the chart \(Z_0\ne0\),
+division by the new first homogeneous coordinate gives the displayed affine
+map, so its complex tangent matrix at the origin is \(\pi^{-1}I_2\).  Its
+second exterior power is multiplication by \(\pi^{-2}\).  The Fubini--Study
+metric at the origin is the standard Hermitian metric, hence the norm of this
+complex determinant is \(|\pi|^{-2}=\Norm(\mathfrak p)^{-1}\).  A Gaussian
+unit has modulus one, proving generator independence.  Composition or direct
+iteration proves \eqref{eq:primepowerjacobian}.
+\end{proof}
+
+The exponent in \eqref{eq:primejacobianweight} is not selected to imitate an
+Euler factor.  It is forced by the two complex tangent directions of
+\(\CPtwo\).  The Gaussian norm is exactly the Hermitian norm of their complex
+Jacobian.
+
+\subsection{The determinant-one lift on the anticanonical tower}
+
+Choose a cube root temporarily and set
+\begin{equation}
+  \widetilde G_\pi
+  =\pi^{-1/3}\operatorname{diag}(\pi,1,1)
+  \in\operatorname{SL}(3,\C).
+  \label{eq:primeSLlift}
+\end{equation}
+Let \(\mathsf C_{\pi,n}\) be its induced substitution action on
+\(H^0(\CPtwo,\calO(3n))\).
+
+\begin{proposition}[Exact anticanonical correspondence]
+\label{prop:exactanticanonicalcorrespondence}
+The operator \(\mathsf C_{\pi,n}\) is independent of the cube root in
+\eqref{eq:primeSLlift}, and
+\begin{equation}
+  \mathsf C_{\pi,n}\mathsf C_{\rho,n}
+  =\mathsf C_{\pi\rho,n}.
+  \label{eq:primecorrespondencecomposition}
+\end{equation}
+If \(\pi=re^{i\theta}\), the positive part of the lift is
+\[
+  \operatorname{diag}(r^{2/3},r^{-1/3},r^{-1/3}).
+\]
+With the substitution convention, its weight on
+\(Z_0^kZ_1^\ell Z_2^m\), where \(k+\ell+m=3n\), is
+\begin{equation}
+  r^{k-n}=\Norm(\mathfrak p)^{(k-n)/2}.
+  \label{eq:anticanonicalmonomialweight}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Changing the cube root multiplies \(\widetilde G_\pi\) by an element of the
+center \(\mu_3\subset\operatorname{SL}(3,\C)\).  A central cube root acts on
+degree \(3n\) sections by its \(3n\)-th power, which is one.  The same
+observation removes the central discrepancy between the two sides of
+\eqref{eq:primecorrespondencecomposition}.  The polar factor and
+\eqref{eq:anticanonicalmonomialweight} follow by direct multiplication:
+\((r^{2/3})^k(r^{-1/3})^{\ell+m}=r^{k-n}\).
+\end{proof}
+
+Thus the DRK degree three is what makes the determinant-one prime action
+single-valued on the full anticanonical tower.  Replacing \(\pi\) by a
+Gaussian unit times \(\pi\) changes the lift by a compact unitary factor but
+does not change the scalar contraction \eqref{eq:primejacobianweight}.
+
+\subsection{Prime energy, ideal shifts, and the occupation basis}
+
+Give one copy of \(\mathcal L_\infty\) to each prime ideal and define
+\[
+  \mathcal K_{\rm pr}
+  =\ell^2(\mathfrak P_{\Qi})\otimes\mathcal L_\infty.
+\]
+After choosing unit vectors \(e_{\mathfrak p}\) in these one-dimensional
+fibers, define
+\begin{equation}
+  \mathsf A_{\rm pr}e_{\mathfrak p}
+  =\ell_{\mathfrak p}e_{\mathfrak p},
+  \qquad
+  \ell_{\mathfrak p}
+  =-\log j_{\mathfrak p}
+  =\log\Norm(\mathfrak p),
+  \label{eq:primeenergyoperator}
+\end{equation}
+on the maximal domain
+\begin{equation}
+  \operatorname{Dom}(\mathsf A_{\rm pr})
+  =\left\{c:\sum_{\mathfrak p}
+  \ell_{\mathfrak p}^{2}|c_{\mathfrak p}|^2<\infty\right\}.
+  \label{eq:primeenergydomain}
+\end{equation}
+
+Let \(\mathcal I_{\Qi}\) be the monoid of nonzero integral ideals and put
+\(\mathcal H_{\rm id}=\ell^2(\mathcal I_{\Qi})\).  For every prime ideal,
+define the multiplication correspondence
+\begin{equation}
+  \mathsf S_{\mathfrak p}e_{\mathfrak a}
+  =e_{\mathfrak p\mathfrak a},
+  \qquad
+  \mathsf A_{\rm id}e_{\mathfrak a}
+  =\log\Norm(\mathfrak a)e_{\mathfrak a}.
+  \label{eq:idealshiftandenergy}
+\end{equation}
+Give \(\mathsf A_{\rm id}\) its maximal multiplication domain
+\begin{equation}
+  \operatorname{Dom}(\mathsf A_{\rm id})
+  =\left\{c:\sum_{\mathfrak a}
+  \log^2\Norm(\mathfrak a)|c_{\mathfrak a}|^2<\infty\right\}.
+  \label{eq:idealenergydomain}
+\end{equation}
+
+\begin{theorem}[Composition-preserving arithmetic response]
+\label{thm:compositionpreservingresponse}
+The operators \(\mathsf A_{\rm pr}\) and \(\mathsf A_{\rm id}\) are positive
+self-adjoint on their displayed maximal domains.  The operators
+\(\mathsf S_{\mathfrak p}\) are commuting isometries and
+\begin{equation}
+  \mathsf S_{\mathfrak p}^{m}e_{\mathfrak a}
+  =e_{\mathfrak p^m\mathfrak a},
+  \qquad
+  [\mathsf A_{\rm id},\mathsf S_{\mathfrak p}]
+  =\ell_{\mathfrak p}\mathsf S_{\mathfrak p}
+  \label{eq:primeenergycommutator}
+\end{equation}
+on the finite-support core.  Moreover,
+\(\mathcal H_{\rm id}\) is canonically the finite-occupation basis of the
+bosonic Fock space over \(\mathcal K_{\rm pr}\), and under this identification
+\begin{equation}
+  \mathsf A_{\rm id}=\mathrm d\Gamma(\mathsf A_{\rm pr}).
+  \label{eq:secondquantizedprimeenergy}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Real diagonal multiplication on an orthonormal basis is self-adjoint on its
+maximal domain, proving the first statement.  Ideal multiplication is
+injective, commutative, and norm multiplicative, so
+the shifts are commuting isometries and their iterates are the prime powers.
+The commutator follows from
+\(\log\Norm(\mathfrak p\mathfrak a)
+=\ell_{\mathfrak p}+\log\Norm(\mathfrak a)\).
+Unique factorization of ideals gives the bijection
+\[
+  \mathfrak a=\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(\mathfrak a)}
+  \longleftrightarrow
+  (v_{\mathfrak p}(\mathfrak a))_{\mathfrak p},
+\]
+where only finitely many occupations are nonzero.  The energy of this
+occupation vector is the sum
+\(\sum_{\mathfrak p}v_{\mathfrak p}(\mathfrak a)\ell_{\mathfrak p}\), proving
+\eqref{eq:secondquantizedprimeenergy}.
+\end{proof}
+
+Equation~\eqref{eq:primeenergycommutator} is the infinitesimal response law:
+one application of the \(\mathfrak p\)-correspondence changes logarithmic
+closure depth by exactly \(\log\Norm(\mathfrak p)\).
+
+\subsection{The exact Euler--Fredholm determinant}
+
+\begin{theorem}[Arithmetic determinant]
+\label{thm:exactarithmeticdeterminant}
+For \(\operatorname{Re}(s)>1\), the operator
+\(e^{-s\mathsf A_{\rm pr}}\) is trace class, has norm less than one, and
+\begin{equation}
+  \det_{\rm F}(I-e^{-s\mathsf A_{\rm pr}})^{-1}
+  =\zeta_{\Qi}(s).
+  \label{eq:exactarithmeticdeterminant}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \Tr_{\mathcal H_{\rm id}}e^{-s\mathsf A_{\rm id}}
+  =\zeta_{\Qi}(s).
+  \label{eq:idealpartitiontrace}
+\end{equation}
+Its logarithmic derivative is
+\begin{equation}
+  \frac{\zeta_{\Qi}'}{\zeta_{\Qi}}(s)
+  =-\Tr\!\left[
+    \mathsf A_{\rm pr}(e^{s\mathsf A_{\rm pr}}-I)^{-1}
+  \right]
+  =-\sum_{\mathfrak p}\sum_{m\ge1}
+  \ell_{\mathfrak p}e^{-ms\ell_{\mathfrak p}}.
+  \label{eq:primeenergylogderivative}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(\sigma=\operatorname{Re}(s)>1\),
+\[
+  \Tr|e^{-s\mathsf A_{\rm pr}}|
+  =\sum_{\mathfrak p}\Norm(\mathfrak p)^{-\sigma}
+  \le \zeta_{\Qi}(\sigma)-1<\infty,
+\]
+and its norm is at most \(2^{-\sigma}<1\).  Therefore the Fredholm logarithm
+converges absolutely and
+\begin{align*}
+  \log\det_{\rm F}(I-e^{-s\mathsf A_{\rm pr}})^{-1}
+  &=\sum_{m\ge1}\frac1m
+    \Tr(e^{-ms\mathsf A_{\rm pr}})\\
+  &=\sum_{\mathfrak p}\sum_{m\ge1}
+    \frac{\Norm(\mathfrak p)^{-ms}}m\\
+  &=\log\prod_{\mathfrak p}
+    (1-\Norm(\mathfrak p)^{-s})^{-1}.
+\end{align*}
+This is the Euler product for \(\zeta_{\Qi}\).  The occupation-basis trace is
+the corresponding sum over all ideals.  Termwise differentiation gives
+\eqref{eq:primeenergylogderivative}.
+\end{proof}
+
+This theorem replaces a formal determinant of a sum of unilateral prime
+shifts.  The shifts establish composition and prime powers; the trace-class
+one-particle contraction establishes the Fredholm determinant.  These are
+different operator roles and are not interchangeable.
+
+\subsection{The archimedean ladder and the completed determinant}
+
+Let \(\mathsf N_\infty e_n=ne_n\) on \(\ell^2(\Z_{\ge0})\).  Its shifted
+spectral zeta is the Hurwitz zeta function:
+\[
+  \Tr(\mathsf N_\infty+s)^{-w}=\zeta_H(w,s).
+\]
+The classical values at \(w=0\) give
+\begin{equation}
+  \det_\zeta(\mathsf N_\infty+s)
+  =\exp[-\zeta_H'(0,s)]
+  =\frac{\sqrt{2\pi}}{\Gamma(s)}.
+  \label{eq:archimedeanzetadeterminant}
+\end{equation}
+
+\begin{theorem}[Completed arithmetic determinant]
+\label{thm:completedarithmeticdeterminant}
+Fix a real \(s_*>1\).  On \(\operatorname{Re}(s)>1\),
+\begin{align}
+  \frac{\Xi_{\DRK}(s)}{\Xi_{\DRK}(s_*)}
+  &=
+  \frac{s(s-1)}{s_*(s_*-1)}\pi^{-(s-s_*)}
+  \frac{\det_\zeta(\mathsf N_\infty+s_*)}
+       {\det_\zeta(\mathsf N_\infty+s)}
+  \notag\\
+  &\quad\times
+  \frac{\det_{\rm F}(I-e^{-s_*\mathsf A_{\rm pr}})}
+       {\det_{\rm F}(I-e^{-s\mathsf A_{\rm pr}})}.
+  \label{eq:completedarithmeticdeterminant}
+\end{align}
+The analytic continuation of the right side is the normalized completed
+function \(\Xi_{\DRK}(s)/\Xi_{\DRK}(s_*)\).
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:archimedeanzetadeterminant} makes the zeta-determinant
+ratio equal to \(\Gamma(s)/\Gamma(s_*)\).  Theorem
+\ref{thm:exactarithmeticdeterminant} makes the Fredholm ratio equal to
+\(\zeta_{\Qi}(s)/\zeta_{\Qi}(s_*)\).  Multiplication by the displayed finite
+and exponential factors gives the definition of \(\Xi_{\DRK}\).
+\end{proof}
+
+Theorem~\ref{thm:completedarithmeticdeterminant} is an exact operator
+factorization, but it is not yet a Hilbert--P\'olya characteristic
+determinant.  The Fredholm factor is an Euler determinant in a half-plane;
+the zeros of the analytically continued completed function are not the
+eigenvalues of \(\mathsf A_{\rm pr}\).
+
+\subsection{The lowest-grade test of the scalar Toeplitz candidate}
+
+The scalar candidate of Section~10 can be tested before any asymptotic
+counting.  Let \(\mu_{\FS}\) be normalized Fubini--Study volume.
+
+\begin{proposition}[Exact grade-zero response]
+\label{prop:gradezerodiagnostic}
+For every fixed \([W]\in\CPtwo\),
+\begin{equation}
+  \int_{\CPtwo}\eta_+([Z],[W])^3\dd\mu_{\FS}([Z])
+  =\frac1{10}.
+  \label{eq:coherentoverlapaverage}
+\end{equation}
+Consequently,
+\begin{equation}
+  \mathsf T_{\Theta,0}=\frac1{10}I,
+  \qquad
+  \left.\mathsf H_{\FS,\Theta}\right|_{\mathcal H_{+,0}}
+  =\frac{\pi}{20\log2}I.
+  \label{eq:gradezeroeigenvalue}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The function \(\eta_+^3\) is the squared normalized coherent-state overlap
+for \(H^0(\CPtwo,\calO(3))\).  Its invariant resolution of the identity has
+average equal to the reciprocal of the representation dimension,
+\(\dim H^0(\CPtwo,\calO(3))=10\).  Equivalently, after fixing \([W]\), the
+variable \(\eta_+([Z],[W])\) has density \(2(1-u)\dd u\) on \([0,1]\), and
+\(\int_0^1 2u^3(1-u)\dd u=1/10\).  The unit average and normalized heat sum
+in \eqref{eq:thetaresponsesymbol} preserve this value.  Finally,
+\(h(0)=0\), \(\delta h_0=h(1)=\pi/(2\log2)\) in
+\eqref{eq:exactgradescale}, proving \eqref{eq:gradezeroeigenvalue}.
+\end{proof}
+
+Thus this candidate characteristic determinant necessarily has zeros at
+\[
+  s=\frac12\pm i\frac{\pi}{20\log2}.
+\]
+A direct numerical evaluation, used here only as a diagnostic, gives
+\begin{equation}
+  \left|\zeta_{\Qi}\!\left(
+  \frac12+i\frac{\pi}{20\log2}\right)\right|
+  \approx0.90483.
+  \label{eq:gradezeronumericaldiagnostic}
+\end{equation}
+The scalar Toeplitz operator therefore should not be identified with the
+arithmetic zero operator.  Its value was to establish a compact carrier and
+the necessary counting scale; the arithmetic response must instead preserve
+the correspondence composition proved above.
+
+\subsection{The archimedean distribution without shorthand}
+
+Put \(a=s-1/2\).  Let \(\gamma_{\rm E}\) be Euler's constant.  For
+\(\varphi\in C_c^\infty([0,\infty))\), define the finite-part Gamma
+distribution by
+\begin{equation}
+  \left\langle\mathcal G_\infty,\varphi\right\rangle
+  =-\gamma_{\rm E}\varphi(0)
+  +\int_0^\infty
+  \frac{e^{-t}\varphi(0)-e^{-t/2}\varphi(t)}{1-e^{-t}}\dd t.
+  \label{eq:explicitgammadistribution}
+\end{equation}
+The numerator vanishes to first order at zero, so the integral is an ordinary
+convergent integral.  Define
+\begin{align}
+  \left\langle\mathcal W_\infty,\varphi\right\rangle
+  &:=\int_0^\infty(e^{-t/2}+e^{t/2})\varphi(t)\dd t
+  -(\log\pi)\varphi(0)
+  +\left\langle\mathcal G_\infty,\varphi\right\rangle.
+  \label{eq:explicitarchimedeandistribution}
+\end{align}
+
+\begin{proposition}[Exact archimedean transform]
+\label{prop:exactarchimedeantransform}
+For \(\operatorname{Re}(a)>1/2\),
+\begin{equation}
+  \mathcal L\mathcal W_\infty(a)
+  =\frac1{a+1/2}+\frac1{a-1/2}
+  -\log\pi+\psi(a+1/2).
+  \label{eq:archimedeanwavetransform}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first two integrals give the two rational terms.  Substituting
+\(\varphi(t)=e^{-at}\) in \eqref{eq:explicitgammadistribution} and using
+\[
+  \psi(z)=-\gamma_{\rm E}
+  +\int_0^\infty\frac{e^{-t}-e^{-zt}}{1-e^{-t}}\dd t
+\]
+gives \(\psi(a+1/2)\).  The delta term gives \(-\log\pi\).
+\end{proof}
+
+The finite-place distribution on the positive log-scale axis is
+\begin{equation}
+  \mathcal P_{\Qi}(t)
+  =\sum_{\mathfrak p}\sum_{m\ge1}
+  \ell_{\mathfrak p}e^{-m\ell_{\mathfrak p}/2}
+  \delta(t-m\ell_{\mathfrak p}).
+  \label{eq:primepowerdistribution}
+\end{equation}
+Its Laplace transform is
+\(-\zeta_{\Qi}'/\zeta_{\Qi}(a+1/2)\).  Hence
+\begin{equation}
+  \mathcal L(\mathcal W_\infty-\mathcal P_{\Qi})(a)
+  =\frac{\Xi_{\DRK}'}{\Xi_{\DRK}}(a+1/2).
+  \label{eq:geometriclogderivative}
+\end{equation}
+
+\subsection{The unconditional normal resonance operator}
+
+Set
+\[
+  F(a)=\Xi_{\DRK}(1/2+a).
+\]
+The functional equation makes \(F\) even.  If \(\rho\) is a nontrivial zero,
+write
+\begin{equation}
+  \gamma_\rho=-i(\rho-1/2),
+  \qquad \rho=1/2+i\gamma_\rho.
+  \label{eq:resonancecoordinate}
+\end{equation}
+Choose the representative with \(\operatorname{Re}(\gamma)>0\), using
+\(\operatorname{Im}(\gamma)\ge0\) only when the real part vanishes, from each
+pair \(\{\gamma_\rho,-\gamma_\rho\}\), with multiplicity.  Call the resulting
+multiset \(\Gamma_{\Qi}^+\).  Define the maximal diagonal operator
+\begin{equation}
+  \mathsf H_{\rm res}e_\gamma=\gamma e_\gamma,
+  \qquad
+  \operatorname{Dom}(\mathsf H_{\rm res})
+  =\left\{c:\sum_{\gamma\in\Gamma_{\Qi}^+}
+  |\gamma|^2|c_\gamma|^2<\infty\right\}
+  \label{eq:normalresonanceoperator}
+\end{equation}
+on \(\ell^2(\Gamma_{\Qi}^+)\).
+
+\begin{theorem}[Exact resonance determinant and wave trace]
+\label{thm:exactresonancetrace}
+The operator \(\mathsf H_{\rm res}\) is closed and normal, and
+\((\mathsf H_{\rm res}^2+a_*^2I)^{-1}\) is trace class for real
+\(a_*>1/2\).  Moreover,
+\begin{equation}
+  \det_{\rm F}\!\left[
+  (\mathsf H_{\rm res}^2+a^2I)
+  (\mathsf H_{\rm res}^2+a_*^2I)^{-1}
+  \right]
+  =\frac{\Xi_{\DRK}(1/2+a)}{\Xi_{\DRK}(1/2+a_*)}.
+  \label{eq:normalresonancedeterminant}
+\end{equation}
+As a regularized distribution on \(t>0\),
+\begin{equation}
+  2\Tr^{\rm reg}\cos(t\mathsf H_{\rm res})
+  =\mathcal W_\infty(t)-\mathcal P_{\Qi}(t).
+  \label{eq:exactwavetraceidentity}
+\end{equation}
+The operator \(\mathsf H_{\rm res}\) is self-adjoint if and only if every
+nontrivial zero of \(\zeta_{\Qi}\) lies on
+\(\operatorname{Re}(s)=1/2\).
+\end{theorem}
+
+\begin{proof}
+The completed function is entire of order one and its zero count is
+\(O(T\log T)\).  Therefore
+\(\sum_{\gamma\in\Gamma_{\Qi}^+}(1+|\gamma|^2)^{-1}<\infty\).
+Also \(F(0)\ne0\): the alternating-series representations give
+\(\zeta(1/2)\ne0\) and \(L(1/2,\chi_{-4})\ne0\).
+Even Hadamard factorization has no linear exponential factor and gives
+\begin{equation}
+  \frac{F(a)}{F(a_*)}
+  =\prod_{\gamma\in\Gamma_{\Qi}^+}
+  \frac{\gamma^2+a^2}{\gamma^2+a_*^2}.
+  \label{eq:evenhadamardproduct}
+\end{equation}
+The product is exactly the Fredholm determinant in
+\eqref{eq:normalresonancedeterminant}.  Logarithmic differentiation gives
+\[
+  \frac{F'(a)}{F(a)}
+  =\sum_{\gamma\in\Gamma_{\Qi}^+}^{\rm reg}
+  \frac{2a}{\gamma^2+a^2}.
+\]
+Since
+\[
+  \frac{2a}{\gamma^2+a^2}
+  =2\int_0^\infty e^{-at}\cos(\gamma t)\dd t,
+\]
+equation~\eqref{eq:geometriclogderivative} and uniqueness of the Laplace
+transform prove \eqref{eq:exactwavetraceidentity}.  A maximal diagonal
+operator is self-adjoint exactly when all its diagonal entries are real.
+By \eqref{eq:resonancecoordinate}, this is exactly the critical-line
+condition.
+\end{proof}
+
+Theorem~\ref{thm:exactresonancetrace} completes the wave trace without
+assuming a critical-line result.  What it gives unconditionally is a normal
+resonance operator.  Replacing the word ``normal'' by ``self-adjoint'' is not
+a change of presentation: it is the positivity problem itself.
+
+\begin{theorem}[Self-adjoint characteristic criterion]
+\label{thm:wavetracecriterion}
+Let \(\mathsf H\ge0\) be self-adjoint with compact resolvent and suppose
+\((\mathsf H^2+I)^{-1}\) is trace class.  Then
+\begin{equation}
+  \det_{\rm F}\!\left[
+  (\mathsf H^2+(s-\tfrac12)^2I)
+  (\mathsf H^2+(s_*-\tfrac12)^2I)^{-1}
+  \right]
+  =\frac{\Xi_{\DRK}(s)}{\Xi_{\DRK}(s_*)}
+  \label{eq:characteristicarithmeticidentity}
+\end{equation}
+if and only if
+\begin{equation}
+  2\Tr^{\rm reg}\cos(t\mathsf H)
+  =\mathcal W_\infty(t)-\mathcal P_{\Qi}(t).
+  \label{eq:selfadjointwavetracecriterion}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Laplace transform of the left side is
+\(2a\Tr(\mathsf H^2+a^2I)^{-1}\).  The transform of the right side is
+\(\Xi_{\DRK}'/\Xi_{\DRK}(1/2+a)\) by
+\eqref{eq:geometriclogderivative}.  Integration in \(a\), normalized at
+\(a_*=s_*-1/2\), proves the determinant identity.  Differentiation proves
+the converse.
+\end{proof}
+
+\subsection{Prime powers as log-scale adjacency}
+
+For \(x\in\R\), let \((\tau_xh)(u)=h(u-x)\) on \(L^2(\R)\).  If
+\(\widetilde h(t)=\overline{h(-t)}\), then
+\begin{equation}
+  (g*\widetilde h)(x)=\langle g,\tau_xh\rangle_{L^2(\R)}.
+  \label{eq:convolutiontranslationmatrixcoefficient}
+\end{equation}
+For \(R>0\), define the bounded self-adjoint finite adjacency operator
+\begin{equation}
+  \mathsf A_{\rm fin}^{(R)}
+  =\sum_{m\ell_{\mathfrak p}\le R}
+  \ell_{\mathfrak p}e^{-m\ell_{\mathfrak p}/2}
+  (\tau_{m\ell_{\mathfrak p}}+\tau_{-m\ell_{\mathfrak p}}).
+  \label{eq:finiteprimeadjacency}
+\end{equation}
+
+\begin{proposition}[Exact adjacency form of the finite places]
+\label{prop:exactprimeadjacency}
+If \(g*\widetilde h\) is supported in \([-R,R]\), then the even finite-place
+term is
+\begin{equation}
+  \left\langle\mathcal P_{\Qi}^{\rm ev},
+  g*\widetilde h\right\rangle
+  =\left\langle g,\mathsf A_{\rm fin}^{(R)}h\right\rangle.
+  \label{eq:primeadjacencyform}
+\end{equation}
+Every summand is the log-scale image of the two orientations of
+\(g_\pi^m\).  The factor \(e^{-m\ell_{\mathfrak p}/2}\) is the half-density
+normalization of the determinant-line contraction
+\(j_{\mathfrak p}^m=e^{-m\ell_{\mathfrak p}}\).
+\end{proposition}
+
+\begin{proof}
+Only finitely many prime powers satisfy \(m\ell_{\mathfrak p}\le R\).
+Substitute \eqref{eq:convolutiontranslationmatrixcoefficient} into
+\eqref{eq:primepowerdistribution} and include the reflected atom.  The
+geometric interpretation of the coefficient follows from
+\eqref{eq:primepowerjacobian}.
+\end{proof}
+
+The word ``adjacency'' matters.  The Fourier multiplier of
+\(\tau_x+\tau_{-x}\) is \(2\cos(x\xi)\), which changes sign.  Thus strict
+positivity of the DRK node Gram matrices does not make the signed
+prime-adjacency form positive.  A closure projection must convert the full
+archimedean-minus-adjacency distribution into a square.
+
+\subsection{The exact Weil form and its Gram equivalences}
+
+Let \(\mathcal D_{\Qi}\) be the even regularized distribution determined by
+the resonance trace in Theorem~\ref{thm:exactresonancetrace}; on \(t>0\) it
+is \(\mathcal W_\infty-\mathcal P_{\Qi}\).  For
+\(g,h\in C_c^\infty(\R)\), set
+\begin{equation}
+  \mathfrak W_{\Qi}(g,h)
+  =\left\langle\mathcal D_{\Qi},g*\widetilde h\right\rangle,
+  \qquad
+  \widehat g(\xi)=\int_\R g(t)e^{-i\xi t}\dd t.
+  \label{eq:polarizedweilform}
+\end{equation}
+
+\begin{proposition}[Resonance expansion of the Weil form]
+\label{prop:weilresonanceexpansion}
+The form \eqref{eq:polarizedweilform} has the absolutely convergent expansion
+\begin{align}
+  \mathfrak W_{\Qi}(g,h)
+  =\sum_{\gamma\in\Gamma_{\Qi}^+}
+  \bigl(&\widehat g(\gamma)
+    \overline{\widehat h(\overline\gamma)}
+  +\widehat g(-\gamma)
+    \overline{\widehat h(-\overline\gamma)}\bigr).
+  \label{eq:weilresonancesum}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The Fourier transform of \(g*\widetilde h\) is
+\(\widehat g(\xi)\overline{\widehat h(\overline\xi)}\).  Pairing it with
+\(2\cos(t\gamma)\) gives the two displayed evaluations.  Paley--Wiener decay
+is faster than every power in the fixed strip
+\(|\operatorname{Im}\gamma|<1/2\), while the resonance count is
+\(O(T\log T)\), proving absolute convergence.
+\end{proof}
+
+\begin{theorem}[Gram positivity is exactly the critical-line theorem]
+\label{thm:exactgramequivalence}
+The following are equivalent.
+\begin{enumerate}
+\item Every nontrivial zero of \(\zeta_{\Qi}\) lies on
+\(\operatorname{Re}(s)=1/2\).
+\item \(\mathsf H_{\rm res}\) is self-adjoint.
+\item \(\mathcal D_{\Qi}\) is a distribution of positive type.
+\item \(\mathfrak W_{\Qi}(g,g)\ge0\) for every
+\(g\in C_c^\infty(\R)\).
+\item There are a Hilbert space \(\mathcal H_{\rm W}\) and a linear map
+\(\mathcal R_{\rm W}:C_c^\infty(\R)\to\mathcal H_{\rm W}\) such that
+\begin{equation}
+  \mathfrak W_{\Qi}(g,h)
+  =\langle\mathcal R_{\rm W}g,\mathcal R_{\rm W}h\rangle.
+  \label{eq:abstractgramfactorization}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first two statements are equivalent by
+\eqref{eq:resonancecoordinate}.  If the resonances are real,
+\eqref{eq:weilresonancesum} is a sum of squared moduli when \(h=g\), proving
+positivity.  Conversely, Weil's positivity criterion for the completed
+Dedekind zeta function says that positivity of this explicit-formula form on
+the stated test class forces every resonance to be real
+\cite{IwaniecKowalski,ConnesTrace}.  The equivalence of positive type and the
+quadratic inequality is the definition.  Finally, a positive form gives
+\(\mathcal H_{\rm W}\) by quotienting by its null space and completing;
+\eqref{eq:abstractgramfactorization} follows.  Any Hilbert-space Gram
+factorization implies the quadratic inequality.
+\end{proof}
+
+Because \(\zeta_{\Qi}(s)=\zeta(s)L(s,\chi_{-4})\), the first statement of
+Theorem~\ref{thm:exactgramequivalence} includes both the Riemann hypothesis
+for \(\zeta\) and the critical-line statement for the Dirichlet beta factor.
+The theorem therefore prevents a formal Gram completion from being mistaken
+for a proof: constructing the Hilbert space by first assuming positivity is
+equivalent to assuming the desired conclusion.
+
+\subsection{The DRK compression that would prove positivity}
+
+Let \(\mathsf U(t)=e^{it\mathsf H_{\rm sc}}\) be the DRK scale group on a
+common compact-dual carrier \(\mathcal K\), and define
+\begin{equation}
+  \vartheta(g)=\int_\R g(t)\mathsf U(t)\dd t.
+  \label{eq:integratedscaleaction}
+\end{equation}
+
+\begin{theorem}[Exact DRK compression criterion]
+\label{thm:drkcompressioncriterion}
+Suppose a bounded positive operator \(\mathsf S_{\rm adj}\) on \(\mathcal K\)
+has the following two properties:
+\begin{enumerate}
+\item \(\vartheta(g)\mathsf S_{\rm adj}^{1/2}\) is Hilbert--Schmidt for every
+\(g\in C_c^\infty(\R)\);
+\item the polarized trace identity
+\begin{equation}
+  \left\langle\mathcal D_{\Qi},g*\widetilde h\right\rangle
+  =\Tr\!\left(
+  \vartheta(g)\mathsf S_{\rm adj}\vartheta(h)^*
+  \right)
+  \label{eq:drkcompressionidentity}
+\end{equation}
+holds for every \(g,h\in C_c^\infty(\R)\).
+\end{enumerate}
+Then
+\begin{equation}
+  \mathcal R_{\DRK}g
+  =\vartheta(g)\mathsf S_{\rm adj}^{1/2}
+  \quad\hbox{in }\mathcal S_2(\mathcal K)
+  \label{eq:concretedrkresponsemap}
+\end{equation}
+is an exact DRK Gram factorization, and every nontrivial zero of
+\(\zeta_{\Qi}\) lies on the critical line.  Its polarized trace distribution
+is the wave trace \eqref{eq:exactwavetraceidentity}.
+\end{theorem}
+
+\begin{proof}
+Putting \(h=g\) in \eqref{eq:drkcompressionidentity} gives
+\begin{align*}
+  \mathfrak W_{\Qi}(g,g)
+  &=\Tr\!\left(
+    \vartheta(g)\mathsf S_{\rm adj}\vartheta(g)^*\right)\\
+  &=\|\vartheta(g)\mathsf S_{\rm adj}^{1/2}\|_{\mathcal S_2}^2\ge0.
+\end{align*}
+Thus \eqref{eq:concretedrkresponsemap} realizes
+\eqref{eq:abstractgramfactorization}.  Theorem
+\ref{thm:exactgramequivalence} gives the critical-line conclusion, and
+polarization gives the full trace distribution.
+\end{proof}
+
+The criterion is deliberately an operator equality rather than an appeal to
+the positivity of \(K_\varepsilon\).  It requires the compact/noncompact
+geometry to produce the archimedean finite part, every adjacency coefficient
+in Proposition~\ref{prop:exactprimeadjacency}, and the subtraction sign in one
+actual compressed trace.  This is the compact-dual analogue of the
+compression mechanism in the semilocal trace framework
+\cite{ConnesTrace,ConnesConsaniWeil}.
+
+\begin{proposition}[The reproducing projection is not the adjacency cutoff]
+\label{prop:reproducingprojectionnogo}
+Neither the existing projection \(Q_{\DRK}\) nor its complement can be
+substituted directly for
+\(\mathsf S_{\rm adj}\) in the canonical arithmetic-node construction.
+Indeed,
+\begin{equation}
+  (I-Q_{\DRK})\kappa_{[q]}=0
+  \qquad([q]\in M_-),
+  \label{eq:reproducingcomplementkillsnodes}
+\end{equation}
+so its complement removes every prime-power node direction.  On the other
+hand, \(Q_{\DRK}\) commutes with the scale group and its restricted Stone
+generator is absolutely continuous and has no compact resolvent.  It
+therefore supplies arithmetic completeness, but not the non-reducing cutoff
+required by \eqref{eq:drkcompressionidentity}.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:reproducingcomplementkillsnodes} is Theorem
+\ref{thm:qcompleteness}.  Strong commutation and absolute continuity are
+Theorems~\ref{thm:continuousdrkoperator} and
+\ref{thm:scaleorbitclosure}.  A reducing projection preserves that continuous
+spectral type; it does not create the discrete regularized trace in
+\eqref{eq:exactwavetraceidentity}.
+\end{proof}
+
+Thus the next construction is sharply specified.  It must be a second,
+non-reducing positive compact-dual operator built from prime adjacency rather
+than node retention.  Proving \eqref{eq:drkcompressionidentity} for that
+operator would complete Gram positivity.  The arithmetic determinant,
+resonance wave trace, and all local coefficients are already exact; the
+unresolved content is the global compressed-trace equality, which by Theorem
+\ref{thm:exactgramequivalence} is equivalent to the critical-line theorem.
+
+\subsection{What the stabilizer and Casimir can and cannot supply}
+
+The shared stabilizer and Casimir commute with the scale action.  If
+\(\Pi_\mu\) is a \(\Uu(2)\)-isotypic projection and \(f\) is a bounded Borel
+function, then
+\begin{equation}
+  [\Pi_\mu,\mathsf U(x)]=0,
+  \qquad
+  [f(\mathcal C_-^{\rm rad}),\mathsf U(x)]=0.
+  \label{eq:stabilizercasimirreducing}
+\end{equation}
+The second identity follows from
+\(\mathcal C_-^{\rm rad}=-I-4\mathsf H_{\rm sc}^2\).  Thus neither a
+stabilizer average nor Casimir functional calculus alone can be the required
+non-reducing operator.  They can, however, fix its carrier, half-density, and
+diagonal scale.
+
+Write the compact frame as \(V=L\oplus E\), with
+\(\dim_\C L=1\) and \(\dim_\C E=2\).  Stabilizer branching gives
+\begin{equation}
+  H^0(\CPtwo,\calO(3n))
+  \cong
+  \bigoplus_{k=0}^{3n}
+  (L^*)^{\otimes k}\otimes\operatorname{Sym}^{3n-k}(E^*).
+  \label{eq:anticanonicalstabilizerbranching}
+\end{equation}
+Let \(\Pi_{n,k}\) denote the corresponding isotypic projection.  For
+\(\pi=re^{i\theta}\), the positive polar part of
+\eqref{eq:primeSLlift} is
+\[
+  \widetilde G_{\pi,+}
+  =\operatorname{diag}(r^{2/3},r^{-1/3},r^{-1/3}).
+\]
+It commutes with \(\Uu(2)\), and Proposition
+\ref{prop:exactanticanonicalcorrespondence} gives
+\begin{equation}
+  \Pi_{n,k}|\mathsf C_{\pi,n}|^m\Pi_{n,k}
+  =r^{m(k-n)}\Pi_{n,k}.
+  \label{eq:primeliftisotypicweight}
+\end{equation}
+
+\begin{theorem}[The intrinsic prime half-density type]
+\label{thm:intrinsichalfdensitytype}
+For every \(n\ge1\), the unique stabilizer type on which the positive
+determinant-one prime lift has weight
+\(N(\mathfrak p)^{-m/2}\) is
+\begin{equation}
+  \mathcal K_n^{\rm hd}
+  =(L^*)^{\otimes(n-1)}
+  \otimes\operatorname{Sym}^{2n+1}(E^*).
+  \label{eq:halfdensitytype}
+\end{equation}
+Equivalently,
+\begin{equation}
+  \Pi_n^{\rm hd}|\mathsf C_{\pi,n}|^m\Pi_n^{\rm hd}
+  =e^{-m\ell_{\mathfrak p}/2}\Pi_n^{\rm hd},
+  \qquad
+  \Pi_n^{\rm hd}:=\Pi_{n,n-1}.
+  \label{eq:halfdensityprimeaction}
+\end{equation}
+The minimal such carrier is
+\(\mathcal K_1^{\rm hd}=\operatorname{Sym}^3(E^*)\), of dimension four.
+\end{theorem}
+
+\begin{proof}
+Since \(r=N(\mathfrak p)^{1/2}\), equation
+\eqref{eq:primeliftisotypicweight} equals
+\(N(\mathfrak p)^{m(k-n)/2}\).  Equality with
+\(N(\mathfrak p)^{-m/2}\) requires \(k-n=-1\), hence \(k=n-1\), uniquely.
+Substitution into \eqref{eq:anticanonicalstabilizerbranching} gives
+\eqref{eq:halfdensitytype}.  At \(n=1\), the line exponent is zero and the
+remaining symmetric power is three.
+\end{proof}
+
+This half-density is not inserted into the Euler coefficient.  It is selected
+by the shared stabilizer branching and the determinant-one lift.  Passing to
+the positive polar part removes the generator phase, so
+\eqref{eq:halfdensityprimeaction} depends only on the prime ideal.
+
+\subsection{The half-density edge Gram square}
+
+Use the logarithmic-scale realization
+\(\mathcal H_{\rm sc}=L^2(\R,\dd y)\), in which
+\(\mathsf H_{\rm sc}=-i\dd/\dd y\) and
+\(e^{ix\mathsf H_{\rm sc}}=\tau_x\) with the convention of
+\eqref{eq:convolutiontranslationmatrixcoefficient}.  Work on
+\(\mathcal H_{\rm sc}\otimes\mathcal K_n^{\rm hd}\), normalize the trace on
+the finite stabilizer factor by its dimension, and put
+\[
+  x_{\mathfrak p,m}=m\ell_{\mathfrak p},
+  \qquad
+  \mathsf U_x=e^{ix\mathsf H_{\rm sc}},
+  \qquad
+  \widehat\Pi_n^{\rm hd}=I_{\mathcal H_{\rm sc}}\otimes\Pi_n^{\rm hd}.
+\]
+Define the prime-edge closure defect
+\begin{equation}
+  \mathsf D_{\mathfrak p,m}^{(n)}
+  =\sqrt{\ell_{\mathfrak p}}\,
+  \widehat\Pi_n^{\rm hd}
+  \left[I-\left(
+    \mathsf U_{x_{\mathfrak p,m}}\otimes
+    |\mathsf C_{\pi,n}|^m\right)\right]
+  \widehat\Pi_n^{\rm hd}.
+  \label{eq:primeedgeclosuredefect}
+\end{equation}
+
+\begin{theorem}[Exact prime adjacency as a Gram cross term]
+\label{thm:primeadjacencygramcross}
+On the half-density type,
+\begin{align}
+  (\mathsf D_{\mathfrak p,m}^{(n)})^*
+  \mathsf D_{\mathfrak p,m}^{(n)}
+  =\ell_{\mathfrak p}\widehat\Pi_n^{\rm hd}
+  \bigl[&(1+e^{-x_{\mathfrak p,m}})I
+  \notag\\
+  &-e^{-x_{\mathfrak p,m}/2}
+  (\mathsf U_{x_{\mathfrak p,m}}
+   +\mathsf U_{-x_{\mathfrak p,m}})\otimes I\bigr]
+  \widehat\Pi_n^{\rm hd}.
+  \label{eq:primeedgegramsquare}
+\end{align}
+Consequently, for the finite set
+\(E_X=\{(\mathfrak p,m):x_{\mathfrak p,m}\le X\}\),
+\begin{equation}
+  \mathsf L_X^{(n)}
+  :=\sum_{(\mathfrak p,m)\in E_X}
+  (\mathsf D_{\mathfrak p,m}^{(n)})^*
+  \mathsf D_{\mathfrak p,m}^{(n)}
+  =\widehat\Pi_n^{\rm hd}
+  \bigl[(c_XI-\mathsf A_{\rm fin}^{(X)})\otimes I\bigr]
+  \widehat\Pi_n^{\rm hd},
+  \label{eq:finiteedgegramoperator}
+\end{equation}
+where
+\begin{equation}
+  c_X
+  =\sum_{(\mathfrak p,m)\in E_X}
+  \ell_{\mathfrak p}(1+e^{-x_{\mathfrak p,m}}).
+  \label{eq:edgegramdiagonal}
+\end{equation}
+Thus the two orientations and the exact coefficient of every prime-power atom
+are the cross terms of a positive compact-dual Gram square.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:halfdensityprimeaction} reduces
+\eqref{eq:primeedgeclosuredefect} to
+\[
+  \sqrt{\ell_{\mathfrak p}}\,
+  \widehat\Pi_n^{\rm hd}
+  [(I-e^{-x_{\mathfrak p,m}/2}\mathsf U_{x_{\mathfrak p,m}})\otimes I]
+  \widehat\Pi_n^{\rm hd}.
+\]
+The stabilizer projection commutes with the scale group.  Multiplication by
+the adjoint gives \eqref{eq:primeedgegramsquare}.  Summing the diagonal terms
+gives \(c_XI\), while the two cross terms give exactly
+\eqref{eq:finiteprimeadjacency}.
+\end{proof}
+
+Let \(\mathcal P_{\Qi,X}^{\rm ev}\) be the sum of the two reflected atoms in
+\eqref{eq:primepowerdistribution} over \(E_X\), and let
+\(\mathcal W_\infty^{\rm ev}\) denote the canonical even extension fixed by
+the two Fourier--Laplace boundary values.  For
+\(f=g*\widetilde h\) supported in \([-X,X]\), normalized trace over the
+finite stabilizer carrier gives the exact form identity
+\begin{equation}
+  \langle g,\mathsf L_X^{(n)}h\rangle
+  =c_Xf(0)
+  -\left\langle\mathcal P_{\Qi,X}^{\rm ev},f\right\rangle.
+  \label{eq:edgegramformidentity}
+\end{equation}
+Therefore the truncated explicit-formula form splits algebraically as
+\begin{align}
+  \left\langle
+  \mathcal W_\infty^{\rm ev}-\mathcal P_{\Qi,X}^{\rm ev},f
+  \right\rangle
+  &
+  =\langle g,\mathsf L_X^{(n)}h\rangle
+  +\left\langle
+  \mathcal W_\infty^{\rm ev}-c_X\delta_0,f
+  \right\rangle.
+  \label{eq:edgegramarchimedeansplit}
+\end{align}
+The first term is positive when \(h=g\).  The next question is whether the
+second term has been written with the complete archimedean endpoint data.
+
+\subsection{The reciprocal endpoint term in the archimedean form}
+
+The real-axis digamma multiplier is only the tempered part of the
+archimedean form.  The rational terms contributed by \(s(s-1)\) are endpoint
+evaluations at the reciprocal imaginary frequencies.  For
+\(g\in C_c^\infty(\R)\), put
+\begin{equation}
+  a_+(g)=\widehat g(i/2),
+  \qquad
+  a_-(g)=\widehat g(-i/2).
+  \label{eq:reciprocalendpointfunctionals}
+\end{equation}
+Define the tempered Gamma multiplier
+\begin{equation}
+  w_\Gamma(\xi)
+  =2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr).
+  \label{eq:archimedeanfouriermultiplier}
+\end{equation}
+
+\begin{proposition}[Exact Fourier--endpoint decomposition]
+\label{prop:exactfourierendpointdecomposition}
+For \(g,h\in C_c^\infty(\R)\),
+\begin{align}
+  \left\langle\mathcal W_\infty^{\rm ev},
+    g*\widetilde h\right\rangle
+  &=\frac1{2\pi}\int_\R
+    w_\Gamma(\xi)\widehat g(\xi)
+    \overline{\widehat h(\xi)}\dd\xi
+  \notag\\
+  &\quad
+  +a_+(g)\overline{a_-(h)}
+  +a_-(g)\overline{a_+(h)}.
+  \label{eq:exactarchimedeanendpointform}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The finite-part Gamma distribution and the term
+\(-\log\pi\,\delta_0\) have the two boundary values whose sum is
+\eqref{eq:archimedeanfouriermultiplier}.  The two remaining terms in
+\eqref{eq:explicitarchimedeandistribution} extend evenly to
+\(e^{t/2}+e^{-t/2}\) on \(\R\).  Hence their pairing with
+\(f=g*\widetilde h\) is
+\[
+  \widehat f(i/2)+\widehat f(-i/2).
+\]
+The entire Fourier transform of the convolution obeys
+\[
+  \widehat f(z)
+  =\widehat g(z)\overline{\widehat h(\overline z)}.
+\]
+Substitution at \(z=\pm i/2\) gives the two endpoint terms in
+\eqref{eq:exactarchimedeanendpointform}.
+\end{proof}
+
+The endpoint pair cannot be discarded by analytically continuing the two
+rational functions to the real Fourier axis and observing their pointwise
+cancellation.  Such a continuation loses the compact-support endpoint
+functionals in \eqref{eq:exactarchimedeanendpointform}.  In particular, the
+negative value \(w_\Gamma(0)\) is not a sign test for the full archimedean
+form.  The reciprocal pair is part of the exact non-projective packet.
+
+\begin{remark}[The determinant-one endpoint pair]
+Under \(s=1/2+i\xi\), the two evaluation points
+\(\xi=i/2\) and \(\xi=-i/2\) are exactly \(s=0\) and \(s=1\).  They are
+exchanged by the Weyl involution and are the reciprocal eigenchannels of the
+determinant-one scale transfer.  Thus
+\eqref{eq:exactarchimedeanendpointform} does not add external boundary data;
+it retains the two endpoints of the same determinant-one pair already used
+to define the common Casimir coordinate.
+\end{remark}
+
+\subsection{The zero-mode Casimir anchor}
+
+The Fourier--endpoint decomposition identifies the normalization needed for
+the tempered Casimir channel.  Define the archimedean zero-mode constant
+\begin{equation}
+  \alpha_\infty
+  :=-w_\Gamma(0)
+  =2\gamma_{\rm E}+4\log2+2\log\pi>0.
+  \label{eq:archimedeanzeroanchor}
+\end{equation}
+This is not a free shift.  It is fixed by the value
+\(\psi(1/2)=-\gamma_{\rm E}-2\log2\) and the \(\pi\)-normalization of the
+compact heat factor.
+
+\begin{proposition}[Positive anchored Casimir multiplier]
+\label{prop:positiveanchoredcasimir}
+For every cutoff \(X\), put
+\begin{equation}
+  g_{\infty,X}(\xi)
+  :=w_\Gamma(\xi)
+    +\alpha_\infty+c_X.
+  \label{eq:anchoredcasimirmultiplier}
+\end{equation}
+Then
+\begin{equation}
+  g_{\infty,X}(\xi)
+  =c_X+2\sum_{r=0}^{\infty}
+  \frac{\xi^2}
+  {(r+\tfrac12)((r+\tfrac12)^2+\xi^2)}
+  \ge c_X.
+  \label{eq:anchoredcasimirseries}
+\end{equation}
+Consequently \eqref{eq:anchoredcasimirmultiplier} defines a positive closed
+tempered Casimir form \(\mathfrak g_{\Gamma,X}\) on logarithmic scale by
+\begin{equation}
+  \mathfrak g_{\Gamma,X}[f,h]
+  =\frac1{2\pi}\int_\R
+  g_{\infty,X}(\xi)\widehat f(\xi)
+  \overline{\widehat h(\xi)}\dd\xi.
+  \label{eq:anchoredcasimirform}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The convergent digamma difference gives
+\[
+  \operatorname{Re}\psi(1/2+i\xi)-\psi(1/2)
+  =\sum_{r=0}^{\infty}
+  \left[
+  \frac1{r+1/2}
+  -\frac{r+1/2}{(r+1/2)^2+\xi^2}
+  \right],
+\]
+which is the nonnegative series in
+\eqref{eq:anchoredcasimirseries} after multiplication by two.  The multiplier
+has logarithmic growth, is bounded below by \(c_X\), and is measurable.
+The standard multiplication-form construction therefore gives a positive
+closed form.
+\end{proof}
+
+Equation~\eqref{eq:anchoredcasimirseries} also proves minimality: subtracting
+any positive amount from \(\alpha_\infty\) makes the multiplier negative at
+\(\xi=0\).  Thus \(\alpha_\infty\) is the unique smallest scalar anchor
+compatible with positivity of the tempered Casimir channel.
+
+\subsection{The augmented co-edge Gram operator}
+
+The difference defects in \eqref{eq:primeedgeclosuredefect} produce
+\(c_XI-\mathsf A_{\rm fin}^{(X)}\).  The cross packet requires the conjugate
+sum defects.  On the half-density type define
+\begin{equation}
+  \mathsf E_{\mathfrak p,m}^{(n)}
+  =\sqrt{\ell_{\mathfrak p}}\,
+  \widehat\Pi_n^{\rm hd}
+  \left[I+\left(
+    \mathsf U_{x_{\mathfrak p,m}}\otimes
+    |\mathsf C_{\pi,n}|^m\right)\right]
+  \widehat\Pi_n^{\rm hd}.
+  \label{eq:primeedgecosumdefect}
+\end{equation}
+
+\begin{proposition}[Exact positive co-edge block]
+\label{prop:exactpositivecoedge}
+After normalized trace over the finite stabilizer carrier,
+\begin{equation}
+  \sum_{(\mathfrak p,m)\in E_X}
+  (\mathsf E_{\mathfrak p,m}^{(n)})^*
+  \mathsf E_{\mathfrak p,m}^{(n)}
+  =c_XI+\mathsf A_{\rm fin}^{(X)}.
+  \label{eq:coedgegramsquare}
+\end{equation}
+Add the zero-mode anchor channel and define the analysis operator
+\begin{equation}
+  \mathsf R_Xf
+  =\left(
+    \sqrt{\alpha_\infty}f,
+    (\mathsf E_{\mathfrak p,m}^{(n)}f)_{(\mathfrak p,m)\in E_X}
+  \right).
+  \label{eq:coedgeanalysisoperator}
+\end{equation}
+Its Gram operator is
+\begin{equation}
+  \mathsf M_X
+  :=\mathsf R_X^*\mathsf R_X
+  =(\alpha_\infty+c_X)I+\mathsf A_{\rm fin}^{(X)}
+  \ge\alpha_\infty I.
+  \label{eq:augmentedcoedgegram}
+\end{equation}
+In particular, \(\mathsf M_X\) is positive and boundedly invertible.
+\end{proposition}
+
+\begin{proof}
+On \(\mathcal K_n^{\rm hd}\), equation
+\eqref{eq:halfdensityprimeaction} turns
+\eqref{eq:primeedgecosumdefect} into
+\[
+  \sqrt{\ell_{\mathfrak p}}
+  (I+e^{-x_{\mathfrak p,m}/2}\mathsf U_{x_{\mathfrak p,m}}).
+\]
+Its Gram square has diagonal
+\(\ell_{\mathfrak p}(1+e^{-x_{\mathfrak p,m}})I\) and cross term
+\(\ell_{\mathfrak p}e^{-x_{\mathfrak p,m}/2}
+(\mathsf U_{x_{\mathfrak p,m}}+
+\mathsf U_{-x_{\mathfrak p,m}})\).  Summation gives
+\eqref{eq:coedgegramsquare}; adjoining
+\(\sqrt{\alpha_\infty}I\) gives
+\eqref{eq:augmentedcoedgegram}.
+\end{proof}
+
+Thus both diagonal pieces are now positive for reasons internal to the dual
+construction.  The Casimir side is positive by
+\eqref{eq:anchoredcasimirseries}; the compact edge side is positive because
+it is an explicit Gram square.  Their common scalar anchor is fixed by
+\eqref{eq:archimedeanzeroanchor}.
+
+\subsection{The support filter required by the explicit formula}
+
+A prime cutoff is exact only for test functions whose convolution cannot see
+beyond that cutoff.  Put
+\begin{equation}
+  I_X=(-X/2,X/2),
+  \qquad
+  \mathsf P_X^{\rm loc}=M_{\mathbf1_{I_X}}
+  \quad\hbox{on }L^2(\R,\dd y).
+  \label{eq:localsupportprojection}
+\end{equation}
+For \(g,h\in C_c^\infty(I_X)\), one has
+\(\operatorname{supp}(g*\widetilde h)\subset(-X,X)\); hence the full prime
+distribution and its truncation to \(E_X\) have the same pairing with
+\(g*\widetilde h\).
+
+On \(L^2(I_X)\), the endpoint functionals in
+\eqref{eq:reciprocalendpointfunctionals} are bounded.  Define the positive
+endpoint-sum and endpoint-diagonal forms
+\begin{align}
+  \mathfrak q_{\Sigma,X}[g,h]
+  &=\bigl(a_+(g)+a_-(g)\bigr)
+    \overline{\bigl(a_+(h)+a_-(h)\bigr)},
+  \label{eq:endpointsumform}\\
+  \mathfrak q_{\rm diag,X}[g,h]
+  &=a_+(g)\overline{a_+(h)}
+    +a_-(g)\overline{a_-(h)}.
+  \label{eq:endpointdiagonalform}
+\end{align}
+Their difference is exactly the reciprocal endpoint cross term:
+\begin{equation}
+  \mathfrak q_{\Sigma,X}-\mathfrak q_{\rm diag,X}
+  =a_+(\,cdot\,)\overline{a_-(\,\cdot\,)}
+   +a_-(\,\cdot\,)\overline{a_+(\,\cdot\,)}.
+  \label{eq:endpointschurdifference}
+\end{equation}
+The determinant-one condition by itself permits the reciprocal rewriting
+\(a_+\mapsto\lambda a_+\),
+\(a_-\mapsto\lambda^{-1}a_-\).  Exact non-projective reproduction fixes the
+endpoint sections themselves, hence fixes \(\lambda=1\).  Therefore
+\eqref{eq:endpointsumform} and \eqref{eq:endpointdiagonalform} contain no
+hidden endpoint normalization.
+
+Define the localized positive diagonal forms by
+\begin{align}
+  \mathbf G_X
+  &=\mathsf P_X^{\rm loc}\mathfrak g_{\Gamma,X}
+    \mathsf P_X^{\rm loc}
+    +\mathfrak q_{\Sigma,X},
+  \label{eq:localizedanchoredcasimir}\\
+  \mathbf M_X
+  &=\mathsf P_X^{\rm loc}\mathsf M_X\mathsf P_X^{\rm loc}
+    +\mathfrak q_{\rm diag,X}.
+  \label{eq:localizedcoedgegram}
+\end{align}
+Here the first equality is an equality of closed forms.  Both endpoint forms
+are positive, and the lower bound in
+\eqref{eq:augmentedcoedgegram} survives compression, so
+\(\mathbf M_X\ge\alpha_\infty I_{L^2(I_X)}\).
+
+These forms have explicit feature maps.  With extension by zero outside
+\(I_X\), define
+\begin{align}
+  \mathbf T_Xg
+  &=\left(
+    (2\pi)^{-1/2}g_{\infty,X}^{1/2}\widehat g,
+    a_+(g)+a_-(g)
+  \right),
+  \label{eq:anchoredcasimirfeaturemap}\\
+  \mathbf R_Xg
+  &=\left(
+    \mathsf R_Xg,
+    a_+(g),a_-(g)
+  \right).
+  \label{eq:localizededgefeaturemap}
+\end{align}
+Then
+\begin{equation}
+  \langle\mathbf T_Xg,\mathbf T_Xh\rangle
+  =\mathbf G_X[g,h],
+  \qquad
+  \langle\mathbf R_Xg,\mathbf R_Xh\rangle
+  =\langle g,\mathbf M_Xh\rangle.
+  \label{eq:diagonalfeatureidentities}
+\end{equation}
+
+The support filter is essential for two independent reasons.  First, the
+imaginary-frequency endpoint evaluations are bounded on \(L^2(I_X)\) but not
+on unrestricted \(L^2(\R)\).  Second, it is exactly the support condition
+under which the finite prime packet equals the full arithmetic distribution.
+The real-axis expression
+\begin{equation}
+  w_\Gamma(\xi)
+  -2\sum_{(\mathfrak p,m)\in E_X}
+  \ell_{\mathfrak p}e^{-x_{\mathfrak p,m}/2}
+  \cos(x_{\mathfrak p,m}\xi)
+  \label{eq:uncompressedweilmultiplier}
+\end{equation}
+is therefore not the complete finite-cutoff Schur form: it omits the
+reciprocal endpoint term \eqref{eq:endpointschurdifference}.
+
+\subsection{Exact reproduction forces the cross block}
+
+The two positive diagonal forms leave no normalization freedom in the mixed
+entry.  Exact non-projective reproduction seeks an operator \(\mathsf C_X\)
+between the two feature carriers such that
+\begin{equation}
+  \mathbf R_X=\mathsf C_X\mathbf T_X.
+  \label{eq:featureintertwiningrequirement}
+\end{equation}
+It means that an edge feature is reproduced in the Casimir carrier as the
+same vector, not as a scalar or phase multiple.  The resulting mixed form is
+\begin{equation}
+  \mathfrak b_X[g,u]
+  =\langle\mathbf T_Xg,\mathsf C_X^*\mathbf R_Xu\rangle
+  =\langle g,\mathbf M_Xu\rangle_{L^2(I_X)}
+  \qquad
+  (g\in\operatorname{Dom}\mathfrak g_{\Gamma,X},\ u\in L^2(I_X)).
+  \label{eq:exactcrossreproduction}
+\end{equation}
+
+\begin{theorem}[Uniqueness of the non-projective cross block]
+\label{thm:uniquecrossblock}
+For fixed diagonal blocks \(\mathbf G_X\) and \(\mathbf M_X\), exact
+non-projective reproduction \eqref{eq:exactcrossreproduction} forces
+\begin{equation}
+  \boxed{\mathbf B_X=\mathbf M_X.}
+  \label{eq:crossblockequalsedgegram}
+\end{equation}
+No additional scalar, unitary phase, or cutoff coefficient is allowed.
+\end{theorem}
+
+\begin{proof}
+Equations~\eqref{eq:featureintertwiningrequirement} and
+\eqref{eq:diagonalfeatureidentities} give
+\[
+  \langle\mathbf T_Xg,\mathsf C_X^*\mathbf R_Xu\rangle
+  =\langle\mathbf R_Xg,\mathbf R_Xu\rangle
+  =\langle g,\mathbf M_Xu\rangle.
+\]
+If \(\mathbf B_X\) is the mixed block, its mixed form is
+\(\langle g,\mathbf B_Xu\rangle\).  Hence
+\[
+  \langle g,(\mathbf B_X-\mathbf M_X)u\rangle=0
+\]
+for a form-core of \(g\)'s and every \(u\).  Density gives
+\(\mathbf B_X=\mathbf M_X\).  A projective multiplier would remain in this
+identity and is therefore excluded; determinant-one lifting has already
+fixed the edge normalization in \eqref{eq:augmentedcoedgegram}.
+\end{proof}
+
+\subsection{The exact filtered Schur identity}
+
+Form the joint compact/noncompact packet
+\begin{equation}
+  \mathbb M_X
+  =\begin{pmatrix}
+    \mathbf G_X & \mathbf M_X\\
+    \mathbf M_X & \mathbf M_X
+  \end{pmatrix}
+  \label{eq:exactjointcrosspacket}
+\end{equation}
+on
+\(\operatorname{Dom}(\mathfrak g_{\Gamma,X})\oplus L^2(I_X)\).
+Since \(\mathbf M_X\) is invertible, its Schur form is
+\begin{equation}
+  \mathfrak s_X
+  =\mathbf G_X-\mathbf M_X.
+  \label{eq:filteredschurform}
+\end{equation}
+
+\begin{theorem}[Exact cross-packet identity]
+\label{thm:exactcrosspacketidentity}
+For every \(g,h\in C_c^\infty(I_X)\),
+\begin{align}
+  \mathfrak s_X[g,h]
+  &=\left\langle
+    \mathcal W_\infty^{\rm ev}-\mathcal P_{\Qi,X}^{\rm ev},
+    g*\widetilde h\right\rangle
+  \notag\\
+  &=\left\langle
+    \mathcal D_{\Qi},g*\widetilde h\right\rangle.
+  \label{eq:exactfilteredcrosspacketidentity}
+\end{align}
+Thus the Schur residual of \eqref{eq:exactjointcrosspacket} is exactly the
+full Weil form on the support-filtered carrier.
+\end{theorem}
+
+\begin{proof}
+The anchored Casimir block contributes
+\[
+  \frac1{2\pi}\int_\R
+  w_\Gamma(\xi)\widehat g(\xi)
+  \overline{\widehat h(\xi)}\dd\xi
+  +(\alpha_\infty+c_X)\langle g,h\rangle
+  +\mathfrak q_{\Sigma,X}[g,h].
+\]
+The co-edge block contributes
+\[
+  (\alpha_\infty+c_X)\langle g,h\rangle
+  +\langle g,\mathsf A_{\rm fin}^{(X)}h\rangle
+  +\mathfrak q_{\rm diag,X}[g,h].
+\]
+Their anchored diagonals cancel in
+\eqref{eq:filteredschurform}.  Equations
+\eqref{eq:endpointschurdifference} and
+\eqref{eq:exactarchimedeanendpointform} reconstruct the complete
+archimedean distribution, while Proposition
+\ref{prop:exactprimeadjacency} identifies the remaining adjacency with
+\(\mathcal P_{\Qi,X}^{\rm ev}\).  The support statement following
+\eqref{eq:localsupportprojection} replaces the truncated distribution by the
+full one, proving the second equality.
+\end{proof}
+
+\begin{corollary}[Cutoff compatibility and the global adjacency form]
+\label{cor:crosspacketcutoffcompatibility}
+If \(Y\ge X\) and \(g,h\in C_c^\infty(I_X)\), then
+\begin{equation}
+  \mathfrak s_Y[g,h]=\mathfrak s_X[g,h].
+  \label{eq:filteredschurcompatibility}
+\end{equation}
+Hence
+\begin{equation}
+  \mathfrak s_{\rm adj}[g,h]
+  :=\mathfrak s_X[g,h]
+  \quad\text{for any }X\text{ with }
+  \operatorname{supp}g\cup\operatorname{supp}h\subset I_X
+  \label{eq:globaladjacencyform}
+\end{equation}
+is well defined on \(C_c^\infty(\R)\), and
+\begin{equation}
+  \mathfrak s_{\rm adj}[g,h]
+  =\left\langle\mathcal D_{\Qi},g*\widetilde h\right\rangle.
+  \label{eq:globaladjacencyweilidentity}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Both filtered forms equal the same full-distribution pairing by Theorem
+\ref{thm:exactcrosspacketidentity}.  This proves compatibility,
+well-definedness, and the final identity.
+\end{proof}
+
+The block completion is equally explicit.  For
+\(g\in\operatorname{Dom}(\mathfrak g_{\Gamma,X})\) and
+\(u\in L^2(I_X)\),
+\begin{equation}
+  \mathfrak m_X[(g,u)]
+  =\mathfrak s_X[g,g]
+  +\langle u+g,\mathbf M_X(u+g)\rangle.
+  \label{eq:jointpacketcompletesquare}
+\end{equation}
+Therefore the joint packet is positive exactly when its Weil Schur form is
+positive.  Positivity has not been inserted into the construction of
+\(\mathbf B_X\); the cross block and the Schur identity were obtained before
+asking for this inequality.
+
+\subsection{The precise remaining contractivity problem}
+
+\begin{theorem}[Filtered kernel domination criterion]
+\label{thm:filteredkerneldomination}
+The following are equivalent for each cutoff \(X\):
+\begin{enumerate}
+\item the joint form \(\mathbb M_X\) is positive;
+\item there is a contraction \(\mathsf C_X\) satisfying
+\(\mathbf R_X=\mathsf C_X\mathbf T_X\);
+\item the anchored diagonal forms obey
+\begin{equation}
+  \mathbf M_X\preccurlyeq\mathbf G_X;
+  \label{eq:filteredkernelordering}
+\end{equation}
+\item \(\mathfrak s_X[g,g]\ge0\) for every
+\(g\in C_c^\infty(I_X)\).
+\end{enumerate}
+The inequalities \eqref{eq:filteredkernelordering} for every \(X>0\) are
+equivalent to the critical-line statement in Theorem
+\ref{thm:exactgramequivalence}.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:jointpacketcompletesquare} proves the equivalence of the
+first and third statements.  Smooth interior cutoff followed by mollification
+shows that \(C_c^\infty(I_X)\) is a form core for the compressed logarithmic
+multiplier; the edge and endpoint terms are bounded on \(L^2(I_X)\).  This
+gives equivalence with the fourth statement.  The Douglas factorization
+criterion applied to the feature maps
+\eqref{eq:anchoredcasimirfeaturemap} and
+\eqref{eq:localizededgefeaturemap} gives a contraction
+\(\mathsf C_X\) with
+\(\mathbf R_X=\mathsf C_X\mathbf T_X\) exactly when
+\(\mathbf M_X\preccurlyeq\mathbf G_X\).  Finally, every compactly supported
+smooth function lies in \(C_c^\infty(I_X)\) for some \(X\).  Theorem
+\ref{thm:exactcrosspacketidentity} and exhaustion by these intervals turn the
+family of fourth statements into positivity of the full Weil form.  Theorem
+\ref{thm:exactgramequivalence} gives the final equivalence.
+\end{proof}
+
+\subsection{The determinant-one coercivity test}
+
+The determinant-one condition has a genuine coercive consequence, but it
+acts first on the two-channel Weyl transfer rather than directly on the
+filtered edge inclusion.  The distinction can be made exact.
+
+\begin{lemma}[Determinant-one Weyl defect]
+\label{lem:detoneweyldefect}
+Let \(s=\sigma+i\gamma\), let \(a>0\), and let \(D_s(a)\) be the
+determinant-normalized transfer in \eqref{eq:weyltransfer}.  Then
+\begin{equation}
+  \kappa_s(a)
+  :=\operatorname{tr}\bigl(D_s(a)^*D_s(a)\bigr)-2
+  =4\sinh^2\!\left((\sigma-\tfrac12)\log a\right)
+  \ge4(\sigma-\tfrac12)^2(\log a)^2.
+  \label{eq:detoneweyldefect}
+\end{equation}
+If \(a\ne1\), equality \(\kappa_s(a)=0\) holds exactly when
+\(\sigma=1/2\).
+\end{lemma}
+
+\begin{proof}
+Put \(\delta=\sigma-1/2\).  Since the two singular values of
+\(D_s(a)\) are \(a^\delta\) and \(a^{-\delta}\),
+\[
+  \operatorname{tr}(D_s(a)^*D_s(a))-2
+  =a^{2\delta}+a^{-2\delta}-2
+  =4\sinh^2(\delta\log a).
+\]
+The lower bound follows from \(|\sinh x|\ge|x|\).  For \(a\ne1\), the
+right side vanishes exactly when \(\delta=0\).
+\end{proof}
+
+Thus determinant one turns displacement away from the Hermitian locus into a
+strict quadratic penalty.  It also explains why the half-density in
+Theorem~\ref{thm:intrinsichalfdensitytype} is reciprocal and why the endpoint
+channels occur as a pair.  It does not, however, supply an operator ordering
+by itself.
+
+\begin{proposition}[Determinant one alone is not kernel domination]
+\label{prop:detonenotdomination}
+The condition \(\det D=1\), even with \(D\) positive and with no projective
+phase freedom, does not imply \(D^*D\preccurlyeq I\).  More strongly, if a
+finite-dimensional determinant-one operator is a contraction, then it is
+unitary.
+\end{proposition}
+
+\begin{proof}
+For \(r>1\), the positive matrix
+\[
+  D=\begin{pmatrix}r&0\\0&r^{-1}\end{pmatrix}
+\]
+has determinant one, while \(D^*D\) has eigenvalue \(r^2>1\).  This proves
+the first assertion.  For the second, let
+\(\sigma_1,\ldots,\sigma_d\) be the singular values of a
+finite-dimensional contraction \(C\) with \(|\det C|=1\).  Each
+\(\sigma_j\le1\), whereas
+\(\prod_j\sigma_j=|\det C|=1\).  Hence every \(\sigma_j=1\), so
+\(C^*C=I\).
+\end{proof}
+
+This proposition prevents the determinant of the carrier lift from being
+identified with the norm of the lossy edge inclusion.  They are different
+operators.  The lift can be determinant one and Hermitian unitary; the
+filtered inclusion must be a compression of that lift.
+
+For clarity, the desired ordering in
+\eqref{eq:filteredkernelordering} can be written without block notation.  For
+\(g\in C_c^\infty(I_X)\), it is exactly
+\begin{align}
+  &\alpha_\infty\lVert g\rVert_2^2
+  +\sum_{(\mathfrak p,m)\in E_X}\ell_{\mathfrak p}
+    \left\lVert
+      g+e^{-x_{\mathfrak p,m}/2}
+      \tau_{x_{\mathfrak p,m}}g
+    \right\rVert_2^2
+  +|a_+(g)|^2+|a_-(g)|^2
+  \notag\\
+  &\qquad\le
+  \frac1{2\pi}\int_\R
+  \left[
+    c_X+2\sum_{r=0}^\infty
+    \frac{\xi^2}
+    {(r+\tfrac12)((r+\tfrac12)^2+\xi^2)}
+  \right]|\widehat g(\xi)|^2\dd\xi
+  +|a_+(g)+a_-(g)|^2.
+  \label{eq:explicitfiltereddomination}
+\end{align}
+The determinant-one lift fixes every factor
+\(e^{-x_{\mathfrak p,m}/2}\) on the left and fixes the reciprocal endpoint
+normalization.  Inequality \eqref{eq:explicitfiltereddomination} additionally
+asserts a Bessel bound for the entire prime-edge family.  That family bound
+does not follow from the determinant of any one edge transfer.
+
+\begin{theorem}[Exact compression condition supplied by coercivity]
+\label{thm:detonecompressioncondition}
+Let \(\mathcal E_{\Gamma,X}\) and \(\mathcal E_{E,X}\) be the closures of
+the ranges of \(\mathbf T_X\) and \(\mathbf R_X\), respectively.  Suppose
+there are isometric embeddings
+\[
+  J_{\Gamma,X}:\mathcal E_{\Gamma,X}\longrightarrow\mathcal K_X,
+  \qquad
+  J_{E,X}:\mathcal E_{E,X}\longrightarrow\mathcal K_X,
+\]
+a Hermitian unitary \(\mathcal U_X\) induced by the determinant-one carrier
+lift, and an orthogonal projection \(\mathcal P_{\rm adj,X}\) such that
+\begin{equation}
+  J_{E,X}\mathbf R_Xg
+  =\mathcal P_{\rm adj,X}\mathcal U_X
+   J_{\Gamma,X}\mathbf T_Xg
+  \qquad(g\in C_c^\infty(I_X)).
+  \label{eq:detoneorthogonalcompression}
+\end{equation}
+Then
+\begin{equation}
+  \mathbf M_X\preccurlyeq\mathbf G_X.
+  \label{eq:detoneprovesordering}
+\end{equation}
+Consequently the Weil form is positive and the critical-line statement in
+Theorem~\ref{thm:exactgramequivalence} follows.
+\end{theorem}
+
+\begin{proof}
+For \(g\in C_c^\infty(I_X)\), isometry of the embeddings, unitarity of
+\(\mathcal U_X\), and contractivity of an orthogonal projection give
+\begin{align*}
+  \langle g,\mathbf M_Xg\rangle
+  &=\lVert\mathbf R_Xg\rVert^2
+   =\left\lVert
+     \mathcal P_{\rm adj,X}\mathcal U_X
+     J_{\Gamma,X}\mathbf T_Xg
+    \right\rVert^2\\
+  &\le\left\lVert
+     \mathcal U_XJ_{\Gamma,X}\mathbf T_Xg
+    \right\rVert^2
+   =\lVert\mathbf T_Xg\rVert^2
+   =\mathbf G_X[g,g].
+\end{align*}
+The form-core argument in Theorem~\ref{thm:filteredkerneldomination} extends
+the inequality to the closed form domains.  That theorem and
+Theorem~\ref{thm:exactgramequivalence} give the conclusion.
+\end{proof}
+
+Equation \eqref{eq:detoneorthogonalcompression} is therefore the exact point
+at which determinant-one coercivity can prove the inequality.  Determinant
+one fixes the reciprocal carrier and Lemma~\ref{lem:detoneweyldefect} excludes
+a non-Hermitian scale displacement from the unitary part.  Hermitian
+reproduction makes \(\mathcal U_X\) unitary.  The remaining loss is supplied
+by the orthogonal adjacency compression.  Proposition
+\ref{prop:reproducingprojectionnogo} proves that the reducing projection
+\(Q_{\DRK}\) is not \(\mathcal P_{\rm adj,X}\).  Constructing the latter and
+proving \eqref{eq:detoneorthogonalcompression} remains equivalent to proving
+\eqref{eq:explicitfiltereddomination}; assigning it without an independent
+construction would merely assume the desired inequality.
+
+This closes the cross-packet calculation.  The determinant-one lift fixes the
+half-density, the archimedean zero mode fixes the anchor, exact
+non-projective reproduction fixes \(\mathbf B_X\), and the Schur residual is
+the desired arithmetic form term by term.  The remaining issue is no longer
+the definition of a mixed block or an unproved trace identity.  It is the
+single explicit norm inequality \eqref{eq:filteredkernelordering}.  Proving
+that inequality from an independent DRK estimate would prove the
+critical-line statement; assuming it would be exactly the circular Gram
+completion excluded by Theorem~\ref{thm:exactgramequivalence}.
+
+\section{Boundary-Character Verification}
+
+\subsection{What is contained in \texorpdfstring{\(\CHtwo\)}{CH2}}
+
+The scalar \(\CHtwo\) geometry contains the Casimir eigenvalue problem
+\[
+  \mathcal C_-^{\mathrm{rad}}\Phi_{-,\nu}
+  =
+  \nu(\nu+2)\Phi_{-,\nu}.
+\]
+If
+\[
+  \delta=1-\lVert z\rVert^2
+\]
+is a boundary-defining function, then a generic scalar mode has the two
+Weyl-paired boundary powers
+\begin{equation}
+  \Phi_{-,\nu}
+  \sim
+  A(\nu)\delta^{-\nu}
+  +
+  B(\nu)\delta^{\nu+2}.
+  \label{eq:ch2boundarypair}
+\end{equation}
+The operator, its spectral parameter \(\nu\), and these boundary powers are
+the objects contained in \(\CHtwo\).  The Gaussian lattice and the primes
+enter in the separate arithmetic steps below.
+
+\subsection{Theta verification of the branch factorization}
+
+The branch factors can be recombined into the familiar Gaussian theta
+identity.  With the CH2 denominator norm and the CP2 compact heat scale, set
+\[
+  N(q)=q\overline q,
+  \qquad
+  \Theta_K(t)
+  =
+  \sum_{q\in\Z[i]}e^{-\pi tN(q)}.
+\]
+For \(\operatorname{Re}(s)>1\),
+\begin{equation}
+  \int_0^\infty
+  \bigl(\Theta_K(t)-1\bigr)t^{s-1}\dd t
+  =
+  4\pi^{-s}\Gamma(s)\zeta_{\Q(i)}(s).
+  \label{eq:gaussianmellin}
+\end{equation}
+Indeed, termwise integration gives
+\[
+  \int_0^\infty
+  e^{-\pi tN(q)}t^{s-1}\dd t
+  =
+  \pi^{-s}\Gamma(s)N(q)^{-s}.
+\]
+Since \(\Z[i]\) is a principal ideal domain, every nonzero ideal is
+principal, and each has four generators differing by the units
+\(\{\pm1,\pm i\}\).  Therefore
+\[
+  \sum_{q\in\Z[i]\setminus\{0\}}N(q)^{-s}
+  =
+  4\zeta_{\Q(i)}(s),
+\]
+which proves \eqref{eq:gaussianmellin}.
+
+Poisson duality gives
+\[
+  \Theta_K(t)=t^{-1}\Theta_K(1/t),
+\]
+so splitting the Mellin integral at \(t=1\) and replacing \(t\) by \(1/t\)
+produces the two Weyl-paired Mellin characters
+\begin{equation}
+  t^{s-1},
+  \qquad
+  t^{-s}.
+  \label{eq:mellinpair}
+\end{equation}
+Here ``Mellin character'' means a power-law basis function for multiplicative
+scale.  After writing \(t=e^y\), it becomes an exponential in the additive
+scale variable \(y\), just as an ordinary Fourier character is exponential
+in position.
+
+\subsection{The geometric-arithmetic coordinate bridge}
+
+\begin{proposition}[Boundary identification and quadratic scale]
+\label{prop:mellincasimir}
+The two characters in \eqref{eq:mellinpair} are exactly the two boundary
+exponents of the scalar \(\CHtwo\) Casimir family
+\(\Phi_{-,\nu}\) under the coordinate identification
+\(\nu=2s-2\).
+\end{proposition}
+
+\begin{proof}
+Let \(\delta=1-x\) approach the noncompact boundary.  The two
+hypergeometric exponents of \(\Phi_{-,\nu}\) are
+\[
+  \delta^{-\nu},
+  \qquad
+  \delta^{\nu+2}.
+\]
+With \(\nu=2s-2\), these become
+\[
+  \delta^{2-2s},
+  \qquad
+  \delta^{2s}.
+\]
+If \(t=\delta^{-a}\), matching the first boundary power to
+\(t^{s-1}\) for variable \(s\) requires
+\[
+  a(1-s)=2(1-s),
+\]
+and hence \(a=2\).  Thus the scale identification is forced to be
+\(t=\delta^{-2}\).  With this value,
+\[
+  \delta^{2-2s}=t^{s-1},
+  \qquad
+  \delta^{2s}=t^{-s},
+\]
+which is \eqref{eq:mellinpair}.  The exchange of the two Mellin characters is
+therefore exactly the Weyl involution
+\(\nu\mapsto-\nu-2\), equivalently \(s\mapsto1-s\).
+\end{proof}
+
+\begin{corollary}[The unitary \(\CHtwo\) locus in the arithmetic coordinate]
+Under the coordinate bridge \(\nu=2s-2\), the Gaussian Mellin parameter
+belongs to the self-adjoint scalar spectral resolution of \(\CHtwo\)
+exactly when
+\[
+  s=\frac12+\frac{i\tau}{2},
+  \qquad \tau\in\R.
+\]
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:mellincasimir} identifies the Mellin parameter with the
+Casimir parameter.  Theorem~\ref{thm:pinning} then gives the result.
+\end{proof}
+
+\begin{remark}[Boundary characters versus the global transform]
+Proposition~\ref{prop:mellincasimir} identifies the two endpoint exponents; it
+is not being used as a shortcut for global operator equivalence.  The global
+map is the unitary spectral transform \(\mathcal B\) of
+\eqref{eq:coordinatebridge}, with the exact domain statement
+\eqref{eq:bridgedomain}.  The separate arithmetic passage from bounded nodes
+to unbounded denominator labels is the surjective map \(\pi_-\) proved in
+Theorem~\ref{thm:boundedunbounded}.  These two theorems jointly supply the
+analytic and arithmetic sides of the bridge.
+\end{remark}
+
+\subsection{How the primes enter}
+
+Equation~\eqref{eq:gaussianmellin} contains the sum over the four unit
+representatives of each denominator class.  Dividing by four gives precisely
+the noncompact series \(Z_-(s)\) of \eqref{eq:noncompactzeta}.  Theorem
+\ref{thm:boundedunbounded} proves that this sum is the projection of the
+complete bounded-node domain and that its atoms are exactly the solutions of
+the recursion-free equation \eqref{eq:recursionfreeprime}.  Its prime-ideal
+Euler product and rational-prime decomposition were then proved once in
+Theorem~\ref{thm:ch2zeta}; no second arithmetic construction is required here.
+Primes enter only when the complete CH2 Gaussian norm sum is factorized
+multiplicatively.
+
+\subsection{The exact content of the verification}
+
+The complete chain is
+\[
+  \underbrace{
+    \mathcal C_-^{\mathrm{rad}},
+    \ \delta^{-\nu},
+    \ \delta^{\nu+2}
+  }_{\CHtwo\ \mathrm{geometry}}
+  \quad
+  \xleftrightarrow[\nu=2s-2]{t=\delta^{-2}}
+  \quad
+  \underbrace{
+    t^{s-1},\ t^{-s},\ \Theta_K(t)
+  }_{\mathrm{Gaussian\ Mellin\ transform}}
+  \quad
+  \longrightarrow
+  \underbrace{
+    \zeta_{\Q(i)}(s)
+    =
+    \prod_{\mathfrak p}(1-N(\mathfrak p)^{-s})^{-1}
+  }_{\mathrm{Gaussian\ primes}}.
+\]
+This calculation verifies all three structures at once.  The CH2 boundary
+powers become the Weyl-paired Mellin characters, the CP2 heat conversion
+supplies \(\pi^{-s}\Gamma(s)\), and the CH2 denominator sum supplies
+\(\zeta_{\Qi}(s)\).  The scalar theta identity is therefore the trace-level
+check of the branch construction: it recombines the two independently
+derived branch readings without replacing either operator by a formal
+integral identity.
+
+\section{Conclusion}
+
+The completed DRK scalar function has been separated according to its
+geometric sources:
+\[
+  \Xi_{\DRK}(s)
+  =
+  s(s-1)
+  \underbrace{\pi^{-s}\Gamma(s)}_{\CPtwo\ \mathrm{compact\ closure}}
+  \underbrace{\zeta_{\Qi}(s)}_{\CHtwo\ \mathrm{noncompact\ depth}}.
+\]
+The compact factor is generated by the positive discrete Casimir heat
+calculus.  The noncompact factor is generated by the unbounded
+Gaussian-rational denominator monoid and its Euler product.  Exact
+non-projective reproduction fixes the determinant-one lift, removes the
+relative projective phase, preserves the Hermitian pairing, and places both
+readings at the same Weyl and Casimir coordinate.
+
+The bounded-to-unbounded step is now explicit.  The canonical lift
+\eqref{eq:canonicalnodelift} places every Gaussian denominator class inside
+the bounded CH2 ball, while \(\pi_-\) recovers its unbounded norm label.  The
+recursion-free equation is invariant on the projection fibers and selects
+every Gaussian irreducible.  The norm operator \(\mathsf N\) supplies the
+exact maximal unbounded domain.  The theta-synthesis isometry
+\(\mathcal T_a\) carries it to the torus Laplacian without changing its
+spectral type or collapsing equal-norm classes.  Mellin transformation in the
+independent heat scale and Casimir transformation in the radial variable meet
+in the common space \(\mathcal H_{\mathrm J}\).  There the norm operator and
+Casimir strongly commute on the explicit domain
+\eqref{eq:jointmaximaldomain}.  Theorems~\ref{thm:qcompleteness} and
+\ref{thm:grampreservation} prove that the closure projection fixes every
+canonical arithmetic vector and preserves every finite Gram determinant.  No
+Euler factor, denominator multiplicity, or node direction is discarded.
+
+That coordinate is governed by the shared Casimir
+\[
+  \lambda(s)=4s(s-1).
+\]
+On the common signed scale coordinate, scale transfer is generated by
+\(\mathsf H_{\mathrm{sc}}=M_{\tau/2}\otimes I\).  Its Fourier-equivalent
+logarithmic-scale representation is \(-i\dd/\dd y\).  The explicit Mellin
+formula \eqref{eq:explicitmellintheta} proves that every retained theta vector
+is cyclic for the full scale action.  Consequently the scale restriction
+remains absolutely continuous and has no compact resolvent.  Self-adjointness
+of this Stone generator does not by itself define an ordinary characteristic
+determinant.
+
+The Fubini--Study branch supplies a compact anticanonical tower, but the scalar
+Toeplitz trial on that tower does not supply the arithmetic spectrum.  The
+naive grade operator has the wrong cubic counting law.  Correcting its leading
+order gives the required \(T\log T\) density, but Proposition
+\ref{prop:gradezerodiagnostic} shows that its lowest eigenvalue is already
+fixed independently of the Gaussian-zeta zero divisor.  Density matching is
+therefore a necessary diagnostic, not an eigenvalue derivation.
+
+The arithmetic response instead comes from projective multiplication.  The
+map \(g_\pi\) acts on the Fubini--Study determinant line with contraction
+\(N(\mathfrak p)^{-1}\), its determinant-one lift is single-valued on every
+degree \(3n\) section space, and its iterates are exactly the prime powers.
+The resulting prime-energy operator is self-adjoint on an explicit maximal
+domain.  Its one-particle Fredholm determinant and ideal-monoid partition
+trace both equal \(\zeta_{\Qi}(s)\).  Together with the zeta-regularized
+integer ladder, this proves the completed arithmetic factorization
+\eqref{eq:completedarithmeticdeterminant}.
+
+An Euler determinant and a Hilbert--P\'olya characteristic determinant are
+not the same object.  Theorem~\ref{thm:exactresonancetrace} constructs the
+exact normal resonance operator and proves its regularized wave trace.  The
+operator becomes self-adjoint precisely when the resonance frequencies are
+real.  Proposition~\ref{prop:exactprimeadjacency} shows that every finite-place
+atom is the log-scale adjacency of a Fubini--Study prime correspondence, with
+the half-density and logarithmic weights fixed by its determinant line.
+
+Theorem~\ref{thm:exactgramequivalence} proves that positivity of the full
+signed form is exactly the critical-line theorem, while Theorem
+\ref{thm:drkcompressioncriterion} gives a concrete route to that positivity:
+the form must be the Hilbert--Schmidt Gram trace of a non-reducing adjacency
+operator.  Proposition~\ref{prop:reproducingprojectionnogo} shows why the
+existing arithmetic-completeness projection is not that operator.  The next
+stabilizer--Casimir test identifies part of its construction exactly.  The
+unique \(\Uu(2)\)-type \(k=n-1\) in the anticanonical tower carries the
+prime half-density \(N(\mathfrak p)^{-m/2}\).  On that type, the positive edge
+defects \eqref{eq:primeedgeclosuredefect} have Gram squares whose cross terms
+are precisely the signed prime adjacency, including both orientations and
+every logarithmic coefficient.
+
+The full archimedean form requires more than the real-axis digamma multiplier.
+Proposition~\ref{prop:exactfourierendpointdecomposition} retains the reciprocal
+endpoint evaluations at \(\pm i/2\) contributed by \(s(s-1)\).  Their
+endpoint-sum square, together with the zero-mode anchor, makes the Casimir
+diagonal positive.  The matching endpoint diagonal, the same anchor, and the
+sum edge defects produce the positive co-edge Gram operator
+\eqref{eq:localizedcoedgegram}.  Exact non-projective reproduction then forces
+the cross block \(\mathbf B_X=\mathbf M_X\) without an adjustable term.
+
+The Schur residual is no longer an unspecified target.  Theorem
+\ref{thm:exactcrosspacketidentity} proves that it equals the full Weil form on
+every support-filtered carrier \(L^2((-X/2,X/2))\).  The filter is required:
+it makes the reciprocal endpoint evaluations bounded, and it makes the
+finite prime packet exactly the part visible to the test-function convolution.
+The only remaining condition is the concrete kernel ordering
+\(\mathbf M_X\preccurlyeq\mathbf G_X\) for every \(X\).  By Theorem
+\ref{thm:filteredkerneldomination}, this is exactly contractivity of the
+non-projective edge inclusion and exactly positivity of the Weil form.  A
+determinant-one estimate does contribute coercivity: its Weyl defect is
+\(4\sinh^2((\operatorname{Re}s-1/2)\log a)\), which vanishes only on the
+Hermitian scale locus.  Proposition~\ref{prop:detonenotdomination} shows why
+this scalar determinant condition is not itself the filtered operator
+ordering.  Theorem~\ref{thm:detonecompressioncondition} gives the exact final
+route: realize the edge feature map as an orthogonal non-reducing compression
+of the Hermitian determinant-one lift.  That compression identity implies the
+inequality in one line.  Constructing its adjacency projection remains the
+independent DRK estimate required for a critical-line proof; the cross block,
+its normalization, and its arithmetic Schur identity are now explicit.
+
+\appendix
+
+\section{Kernel and Normalization Formulae}
+
+\subsection{Noncompact branch}
+
+For Euclidean volume \(\dd V\) on the unit ball,
+\[
+  \frac{2}{\pi^2}K_-(z,w)
+  =
+  \frac{2}{\pi^2}
+  (1-\langle z,w\rangle)^{-3}
+\]
+reproduces the unit-ball realization \(A^2(\CHtwo,\dd V)\).  Its diagonal
+logarithm gives
+\[
+  \phi_-(z)
+  =
+  -\log(1-\|z\|^2)
+\]
+after division by the exponent and removal of the constant.
+
+\subsection{Compact branch}
+
+Let \([Z_0:Z_1:Z_2]\) be homogeneous coordinates and set
+\[
+  z_1=Z_1/Z_0,\qquad z_2=Z_2/Z_0
+\]
+on \(Z_0\ne0\).  The section kernel of \(\calO(3)\) has local expression
+\[
+  K_+(z,w)=(1+\langle z,w\rangle)^3.
+\]
+With the compact fiber metric and Fubini--Study density combined, its affine
+reproducing formula is
+\[
+  f(z)
+  =
+  \frac{20}{\pi^2}
+  \int_{\C^2}
+  (1+\langle z,w\rangle)^3f(w)
+  \frac{\dd V(w)}{(1+\lVert w\rVert^2)^6},
+  \qquad
+  f\in H^0(\CPtwo,\calO(3)).
+\]
+Its diagonal logarithm gives
+\[
+  \phi_+(z)=\log(1+\|z\|^2).
+\]
+Changing affine charts multiplies \(K_+\) by one holomorphic endpoint factor
+and one antiholomorphic endpoint factor.  This is bundle covariance, not a
+failure of invariance.
+
+\subsection{Normalized overlap}
+
+The scalar-free pair modulus is
+\begin{equation}
+  \eta_\varepsilon(z,w)
+  =
+  \frac{|1+\varepsilon\langle z,w\rangle|^2}
+       {(1+\varepsilon\langle z,z\rangle)
+        (1+\varepsilon\langle w,w\rangle)}.
+  \label{eq:pairmodulus}
+\end{equation}
+It gives the metric readouts
+\[
+  \cosh^2\!\left(\frac{d_-(z,w)}2\right)=\eta_-(z,w),
+  \qquad
+  \cos^2 d_+(z,w)=\eta_+(z,w)
+\]
+in the corresponding conventional normalizations.
+
+\section{Selected Representation-Theoretic Facts}
+
+Both spaces have the same base-point stabilizer \(\Uu(2)\).  If
+\(V=L\oplus E\) with \(\dim_\C L=1\) and \(\dim_\C E=2\), then
+\[
+  T_{[L]}X_\varepsilon
+  \cong
+  \operatorname{Hom}_\C(L,E)
+\]
+on both branches.  Cartan duality changes the real-form sign on this tangent
+module but not the complex \(\Uu(2)\)-module.
+
+The compact section space is the \(\SU(3)\)-module
+\[
+  H^0(\CPtwo,\calO(3))
+  \cong
+  \operatorname{Sym}^3(\C^3)^*,
+\]
+of dimension ten.  On the noncompact side, the same integer three appears as
+the scalar holomorphic discrete-series weight at the Bergman-kernel
+threshold.  The scalar Casimir family in
+Theorem~\ref{thm:casimirbridge} is the analytic continuation of the compact
+spherical labels through this shared isotropy representation.
+
+\begin{thebibliography}{99}
+\begin{raggedright}
+
+\bibitem{Aronszajn}
+N.~Aronszajn,
+\emph{Theory of reproducing kernels},
+Transactions of the American Mathematical Society \textbf{68} (1950),
+337--404.
+
+\bibitem{BGV}
+N.~Berline, E.~Getzler, and M.~Vergne,
+\emph{Heat Kernels and Dirac Operators},
+Springer, 1992.
+
+\bibitem{ConnesTrace}
+A.~Connes,
+\emph{Trace formula in noncommutative geometry and the zeros of the Riemann
+zeta function},
+Selecta Mathematica, New Series \textbf{5} (1999), 29--106.
+
+\bibitem{ConnesConsani}
+A.~Connes and C.~Consani,
+\emph{The scaling Hamiltonian},
+arXiv:1910.14368, 2019.
+
+\bibitem{ConnesConsaniWeil}
+A.~Connes and C.~Consani,
+\emph{Weil positivity and trace formula, the archimedean place},
+arXiv:2006.13771, 2020.
+
+\bibitem{Goldman}
+W.~M.~Goldman,
+\emph{Complex Hyperbolic Geometry},
+Oxford University Press, 1999.
+
+\bibitem{Helgason}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+
+\bibitem{Hirzebruch}
+F.~Hirzebruch,
+\emph{Topological Methods in Algebraic Geometry},
+Springer, 1966.
+
+\bibitem{IwaniecKowalski}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society, 2004.
+
+\bibitem{KrederDRK}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{KrederInvariants}
+K.~J.~Kreder III,
+\emph{A Compact-Dual Invariant Calculus for \(\CHtwo\) and \(\CPtwo\):
+Stable Nodes, Shared Stabilizers, and Hermitian Kernel Closure},
+preprint, 2026.
+
+\bibitem{KrederPrime}
+K.~J.~Kreder III,
+\emph{Gaussian-Rational Prime Nodes on the Compact Dual Object:
+Denominator Arithmetic and the Critical Line},
+preprint, 2026.
+
+\bibitem{ReedSimon}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis,
+Self-Adjointness},
+Academic Press, 1975.
+
+\bibitem{Schlichenmaier}
+M.~Schlichenmaier,
+\emph{Berezin--Toeplitz quantization for compact K\"ahler manifolds:
+A review of results},
+Advances in Mathematical Physics, 2010, Article ID 927280.
+
+\bibitem{ZhangIntertwiner}
+Z.~Zhang,
+\emph{Principal Series Representation of \(\SU(2,1)\) and Its Intertwining
+Operator},
+arXiv:1909.01096, 2019.
+
+\end{raggedright}
+\end{thebibliography}
+
+\end{document}

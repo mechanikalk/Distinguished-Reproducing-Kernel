@@ -1,0 +1,129 @@
+\section{Reading the representations as particle symmetries}
+\label{sec:particles}
+
+A representation tells us how the components of an object change under a
+symmetry. A color triplet has three components mixed by $\SU(3)$; a weak
+doublet has two mixed by $\SU(2)$. A $\U(1)$ representation contributes a
+phase. The significant question is therefore how these actions appear
+together on the same object.
+
+Use the conventional hypercharge normalization in which
+$Q_{\mathrm{em}}=T_3+Y$. Under \eqref{eq:cover}, a vector in $V$ carries
+integer phase weight $q=-2$, while a vector in $W$ carries $q=3$.
+Writing $Y=q/6$ gives
+\begin{equation}
+ V:(\mathbf3,\mathbf1)_{-1/3},\qquad
+ W:(\mathbf1,\mathbf2)_{1/2}.
+ \label{eq:basic-reps}
+\end{equation}
+The two bold entries specify the $\SU(3)$ and $\SU(2)$ representations;
+the subscript is hypercharge. This normalization and the orientation of
+the circle are stated conventions. The determinant relation fixes the
+relative weights once the primitive circle has been chosen; it does not
+fix a gauge coupling.
+
+Tensor products combine component labels, so their phase weights add.
+Dual spaces reverse the phase weight. Exterior powers antisymmetrize
+several component labels. Applying these elementary operations gives
+Table~\ref{tab:particles}. As one example, $V\otimes W$ has six internal
+components and hypercharge $-1/3+1/2=1/6$, exactly the representation used
+for a left-handed quark doublet. The representation algebra is also
+familiar from grand-unified bookkeeping \cite{baez-huerta}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l c c X@{}}
+\toprule
+Construction & $(\SU(3),\SU(2))$ & $Y$ & Familiar field assignment\\
+\midrule
+$V\otimes W$ & $(\mathbf3,\mathbf2)$ & $1/6$ & $q_L=(u_L,d_L)$\\
+$\Lambda^2 V$ & $(\overline{\mathbf3},\mathbf1)$ & $-2/3$ & $u_R^c$\\
+$V^*$ & $(\overline{\mathbf3},\mathbf1)$ & $1/3$ & $d_R^c$\\
+$W^*$ & $(\mathbf1,\mathbf2)$ & $-1/2$ & $\ell_L=(\nu_L,e_L)$\\
+$\Lambda^2 W$ & $(\mathbf1,\mathbf1)$ & $1$ & $e_R^c$\\
+\bottomrule
+\end{tabularx}
+\caption{One generation's usual internal fermion representations, assembled
+from $V$ and $W$. All entries are written as left-handed Weyl fields;
+$c$ denotes the charge conjugate of a right-handed field. The dual
+$\SU(2)$ doublet is equivalent to the fundamental doublet.}
+\label{tab:particles}
+\end{table}
+
+For clarity, these are representations available in the specified datum.
+Choosing these five constructions as dynamical fermion fields gives the
+usual fifteen internal components of one generation. Their occurrence as
+physical modes, their handedness, and the repetition into generations
+require a state and dynamics argument. The group itself also admits other
+representations. In particular, a scalar in $W$ has the usual Higgs-doublet
+quantum numbers, while a trivial representation can carry a sterile
+neutrino. The symmetry does not by itself require either field to occur.
+
+The quotient provides an independent way to check the table. Let $t$ be
+the color triality, defined by the phase $e^{2\pi i t/3}$ of the
+$\SU(3)$ center, and let $s\in\{0,1\}$ specify whether the $\SU(2)$
+center acts as $+1$ or $-1$. A representation of integer circle weight
+$q$ descends to $G$ exactly when the generator in \eqref{eq:center}
+acts trivially:
+\begin{equation}
+ q+2t+3s\equiv0\pmod6.
+ \label{eq:charge-test}
+\end{equation}
+For $q_L$, the values are $(q,t,s)=(1,1,1)$, whose sum is six.
+For the lepton doublet they are $(-3,0,1)$, whose sum is zero. A
+colorless weak singlet has $q\in6\mathbb Z$, so its hypercharge is
+integral in this normalization. The fractional charges of colored and
+weakly charged representations fit the common quotient.
+
+The familiar electric charges now follow by resolving the weak doublet
+into the two eigenvalues $T_3=\pm\tfrac12$. For the quark doublet,
+$Q_{\mathrm{em}}=\tfrac16\pm\tfrac12$ gives $2/3$ and $-1/3$.
+For the lepton doublet, $-\tfrac12\pm\tfrac12$ gives $0$ and $-1$.
+Hypercharge and electromagnetism therefore name different generators.
+In electroweak theory, $Q_{\mathrm{em}}$ is the combination preserved by
+the neutral Higgs vacuum. The photon is the associated mixture of the
+neutral weak and hypercharge gauge fields.
+
+There is a compact way to organize the same algebra. Set $F=V\oplus W$.
+Then $G$ acts on $F$ by block-diagonal matrices of determinant one, giving
+an embedding into $\SU(5)$. The identity
+\begin{equation}
+ \Lambda^2F=(\Lambda^2V)\oplus(V\otimes W)\oplus(\Lambda^2W)
+ \label{eq:exterior}
+\end{equation}
+organizes the ten internal components in three rows of the table; $F^*$
+supplies the remaining five. The embedding is a useful relationship
+between representations. Enlarging the actual gauge symmetry to
+$\SU(5)$ would additionally introduce transformations that mix $V$ and
+$W$, with new dynamical consequences.
+
+\subsection{From a finite symmetry to a gauge description}
+
+The word \emph{local} has two roles here. A point stabilizer concerns
+transformations around a fixed geometric point. A gauge transformation
+allows a choice of internal frame to vary from point to point over the
+domain on which fields are defined. To compare those frames at nearby
+points, one introduces a connection: a rule for parallel transport.
+In a field representation the corresponding derivative is schematically
+\begin{equation}
+ D_\mu=\partial_\mu-i g_s G_\mu^a t_a-i g W_\mu^i\tau_i
+                         -i g' B_\mu Y.
+ \label{eq:gauge-derivative}
+\end{equation}
+Here $t_a$, $\tau_i$ and $Y$ act on the internal representation.
+The eight, three and one connection components follow the dimensions
+of the three Lie algebra factors. The connection's curvature measures
+the failure of transport around a small loop to return a vector
+unchanged. A physical theory must also specify the connection's dynamics,
+its coupling to states, and how its normalization is determined.
+
+This makes the physical content of the symmetry calculation quite
+concrete. It supplies a group, its global quotient, and a collection of
+compatible representation spaces. Observable interactions require those
+spaces to be populated by states with a specified transport law. Even
+the global quotient contains information beyond ordinary perturbative
+particle labels: smaller quotients have the same Lie algebra and can
+admit the familiar matter fields, while differing in their allowed line
+operators and topological sectors \cite{tong}.

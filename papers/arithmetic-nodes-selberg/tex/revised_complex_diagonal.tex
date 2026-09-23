@@ -1,0 +1,101 @@
+\subsection{A sufficient complex-diagonal condition}
+\label{sec:complexdiagonal}
+It is not necessary to verify every off-diagonal entry independently.
+For this logarithmic kernel, a global diagonal inequality suffices.
+Its domain, however, must extend beyond the nonnegative real axis.
+
+\begin{theorem}[Complex-diagonal criterion]
+\label{thm:complexdiagonal}
+For $z=x+iy$ with $y>0$, define the numerator-diagonal quantity
+\begin{equation}\label{eq:complexdiagonal}
+ \mathcal D_G(z)=-\frac{\Ima(G'(z)\overline{G(z)})}{y}
+ =\frac1{2y}\frac{\partial}{\partial y}|G(x+iy)|^2.
+\end{equation}
+This expression is defined even at zeros of $G$. The following are
+equivalent: $\mathcal D_G(z)\ge0$ for every $y>0$; all zeros of $G$
+are negative real; either logarithmic Hankel family is positive in every
+dimension. Under these conditions, $\mathcal D_G(z)>0$ throughout the
+upper half-plane and the full logarithmic kernel has the Gram formula
+\begin{equation}\label{eq:complexdiagonalGram}
+ \mathcal K_1(z,w)=\sum_j
+ \frac{\alpha_j^2}{(1+\alpha_jz)(1+\alpha_j\overline w)},
+ \qquad \alpha_j>0,\quad\sum_j\alpha_j<\infty.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Differentiating the squared modulus proves \eqref{eq:complexdiagonal}.
+If its left side is nonnegative, then for each fixed $x$ the function
+$y\mapsto|G(x+iy)|^2$ is nondecreasing on $y>0$. A zero at $x+iy_0$,
+$y_0>0$, would force this nonnegative function to vanish for every
+$0<y\le y_0$. The identity theorem would give $G\equiv0$, contrary
+to $G(0)>0$. Thus there are no upper-half-plane zeros. Real coefficients
+exclude lower-half-plane zeros by conjugation, and positive coefficients
+exclude nonnegative real zeros.
+
+Conversely, the genus-zero product for negative zeros gives
+$R(z)=\sum_j\alpha_j/(1+\alpha_jz)$. Therefore
+\begin{equation}
+ \mathcal D_G(z)=|G(z)|^2
+       \sum_j\frac{\alpha_j^2}{|1+\alpha_jz|^2}>0.
+\end{equation}
+There is at least one zero, since $G$ is nonconstant of order less than
+one. The same product proves \eqref{eq:complexdiagonalGram}; its locally
+convergent sum of rank-one positive kernels proves full positivity.
+The Hankel equivalence is Theorem~\ref{thm:stieltjes}.
+\end{proof}
+Where $G(z)\ne0$, this is precisely
+$\mathcal D_G(z)=|G(z)|^2\mathcal K_1(z,z)$.
+Thus the complex diagonal can encode all the required off-diagonal
+positivity through the analytic structure. It has not been proved
+nonnegative throughout this domain for the arithmetic $G$.
+Theorem~\ref{thm:positiveaxis} proves the boundary expression
+$\mathcal D_G(x)=G'(x)^2-G(x)G''(x)>0$ for $x\ge0$;
+this is not the global hypothesis of Theorem~\ref{thm:complexdiagonal}.
+
+For this particular arithmetic $G$, the known critical strip reduces
+the sufficient region to
+\begin{equation}
+ \Omega=\{x+iy:y>0,\ x+y^2\le1/4\}.
+\end{equation}
+Indeed any zero has $w=-(a+ib)^2$ with $|b|\le1/2$, so
+$x+y^2=b^2-a^2+4a^2b^2\le1/4$.
+The entire vertical segment below a point of $\Omega$ stays in $\Omega$.
+Thus the same monotonicity proof excludes every possible nonreal zero
+if $\mathcal D_G\ge0$ throughout $\Omega$. This is still an unproved
+inequality on an unbounded complex domain.
+
+For clarity, diagonal positivity alone is insufficient for a general
+holomorphic--antiholomorphic kernel: $K(z,w)=1-z\overline w$ has
+$K(z,z)>0$ on the unit disk, but its Gram determinant at $0,r$ is
+$-r^2$ for $0<r<1$. The preceding criterion works because of the
+specific logarithmic-derivative form and the entire-function hypotheses.
+
+\subsection{The enriched state space, reproduction, and determinant normalization}
+We use $\Sigma'$ to denote the enriched kernel state space, retaining
+the full node vectors and their pairwise inner products. This notation
+does not assume an additional spectral correspondence. Its denominator
+projection forgets those correlations. For the already constructed
+Bergman family, the first trace depends only on
+$\langle\kappa_x,\kappa_x\rangle=1$ and gives $\zK(s)$, whereas
+the higher traces in \eqref{eq:cycles} retain the correlations in $\Sigma'$.
+
+Once the Hilbert space and kernel are established, reproduction reads
+$f(x)=\langle K_x,f\rangle$. Taking $f=K_y$ also gives
+$K(x,y)=\langle K_x,K_y\rangle$. Consequently the off-diagonal data
+enter norms of combinations and higher traces, as well as determinants.
+These effects are compatible with describing them as information retained
+by $\Sigma'$; they are not removed by fixing a determinant normalization.
+For example, the positive Gram matrices
+\begin{equation}
+ C_r=\begin{pmatrix}1&r\\r&1\end{pmatrix},\qquad
+ \widehat C_r=\frac{C_r}{\sqrt{1-r^2}},\qquad 0<r<1,
+\end{equation}
+all have $\det\widehat C_r=1$, yet
+\begin{equation}
+ \det(I-z\widehat C_r)=1-\frac{2z}{\sqrt{1-r^2}}+z^2
+\end{equation}
+varies with the off-diagonal correlation $r$. Thus determinant one and
+positive self-adjointness do not fix the characteristic divisor.
+The missing arithmetic identity must show how the correlations in
+$\Sigma'$ produce the required determinant or resolvent, rather than
+only its first trace or its value at a reference parameter.

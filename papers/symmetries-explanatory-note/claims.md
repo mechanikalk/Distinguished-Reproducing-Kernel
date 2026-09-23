@@ -1,0 +1,35 @@
+# Claim and dependency record
+
+This is an explanatory note, not a new foundational selection proof. Section numbers refer to the September 18 revision.
+
+| Section | Statement | Basis and scope |
+| --- | --- | --- |
+| 3 | CH2 and CP2 are the noncompact/compact symmetric realizations with shared isotropy algebra u(2). | Standard Cartan duality; current FPL compact-dual source. The linked object is not a product or an identification of the two manifolds. |
+| 3–4 | Projective lines require a rank-three carrier; projective tangent has rank two. | Coordinate construction and T = Hom(L,V/L). The L-dual twist is retained in the equivariant tangent action. |
+| 4 | Connected effective holomorphic isometries are PU(3) and PU(2,1); the lifted groups are SU(3) and SU(2,1). | Projective scalar center; Parker and the public CH2 Hermitian calculus, arXiv:2606.26129. Anti-holomorphic/disconnected isometries are outside this statement. |
+| 4 | The lifted point stabilizer is S(U(2) × U(1)); the effective local action is U(2). | Explicit block matrix and quotient action. |
+| 5 | The specified datum (V,W,Omega) has full unitary automorphism group S(U(3) × U(2)). | Conditional on the two retained representation spaces and a nonzero preserved representative Omega in det V tensor det W. This datum is explicitly distinguished from the pointed incidence geometry alone. |
+| 5 | S(U(3) × U(2)) is (SU(3) × SU(2) × U(1))/Z6. | Surjective explicit map with six-element kernel, proved in the note. The circle orientation is reversed from the existing companion's convention. |
+| 7 | The representation descent rule is q + 2t + 3s = 0 modulo 6. | Direct action of the kernel generator in the convention Phi(A,B,zeta) = (zeta^-2 A, zeta^3 B). |
+| 7 | Five specified tensor/dual/exterior constructions have one generation's standard internal quantum numbers. | Explicit calculation, checked independently. Availability of representations is not a proof that these are the selected dynamical modes or that there are three generations. |
+| 7 | Hypercharge Y=q/6 and Qem=T3+Y reproduce the usual quark and lepton charges. | Stated physical normalization and elementary weight calculation; no gauge coupling or Higgs vacuum selected. |
+| 7 | The combined group admits the block embedding into SU(5), with the familiar 10 plus conjugate 5 representation. | Baez-Huerta Section 3.1 and Georgi-Glashow. Algebraic embedding only; extra gauge fields of an enlarged group are not assumed. |
+| 7 | Gauging the additional SU(5) generators with the usual fermion assignment allows gauge-boson-mediated proton decay. | Fornal-Grinstein Sections II-III describe the standard mechanism and an altered matter assignment that avoids it. This is not asserted for every SU(5) theory or for the compact-dual representation embedding alone. |
+| 8 | Critical superstring theory has ten real target-spacetime dimensions; the ten cubic modes and the SU(5) ten count complex internal components. | Green-Schwarz-Witten Chapter 14 for the string-spacetime statement; displayed section count and representation decomposition for the other two. No identification of these structures is asserted from the shared number. |
+| 8 | CP2 has a canonical Spin-c structure with determinant O(3), while its ordinary spin obstruction is nonzero. | Canonical bundle/Euler sequence; Dai. CH2 is contractible and does not share this topological obstruction. |
+| 8 | D=sqrt(2)(dbar+dbar*) and D²=2 Delta_dbar on the canonical Kähler spinor construction. | Standard Kähler–Dirac identity with induced connections; distinguishes the bundle Laplacian from a componentwise scalar Laplacian. |
+| 8 | The O(3)-twisted Dirac construction has 10 cubic zero modes and determinant O(9). | Projective-space cohomology, Dolan–Nash and Dai; the internal Dirac note is historical development material. Selection of that twist by primitive closure is not proved. |
+| 9 | Herm(2) carries the determinant form of signature (1,3) and the SL(2,C) double cover of SO+(1,3). | Explicit Hermitian matrix and congruence action, with a worked boost and rank-one null example. Full tensor product is complex dimension four; the reality condition is essential. |
+| 9 | Lorentzian spacetime requires soldering/transport and an identified SL(2,C) action. | The algebraic fiber construction alone does not supply a spacetime manifold or dynamical equations. Weak and Lorentz spinor indices are distinguished. |
+| 10 | Primitive exact closure is pair-valued and retains produced content beyond the kernel. | Public DRK v5, June 8, 2026, DOI 10.5281/zenodo.20598239. Exact return of the kernel does not imply a frozen or norm-preserving whole-state history. |
+| 10 | The published closure classification yields one real phase channel and one complex horizontal line; the rank-one boundary dimensions then give n-1=1 and n=2. | Attributed to FPL v6, Sections 3–7, DOI 10.5281/zenodo.20596855. The explanatory note summarizes that argument and its dimension count; this edit is not an independent verification of its foundational derivation. |
+
+| 2 | Witten's 1981 paper explores the Standard Model group in eleven-dimensional Kaluza–Klein supergravity. | Verified from the author's institutional publication record and abstract; no specific CP2 model is attributed to him without full-text evidence. |
+| 2 | Dolan–Nash obtain electroweak representations from CP2 twists and a fermion spectrum using CP2 and CP3 holonomy. | Primary papers hep-th/0207007 and hep-th/0207078; their chosen bundles/gauge backgrounds are stated. |
+| 2 | Twistor constructions use CP3 regions, projective lines, holomorphic cohomology, and bundle correspondences to reconstruct specified spacetime fields. | Penrose 1967 and Atiyah–Dunajski–Mason 2017, Sections 2 and 5; self-dual sector stated for Ward correspondence. No claim of a universal field elimination theorem. |
+| 6 | Each standard realization has eight real Killing generators; the twelve-dimensional combined datum group has a different action. | Lie algebra dimensions and differentiated projective action; explicit transvection generator checked against both signed metrics. |
+| 6 | Global holomorphic scalars on CP2 are constant, while holomorphic sections can be nonconstant. | Maximum-modulus argument and homogeneous-polynomial description of O(3). |
+| 6 | Determinant-compatible kernels are (1+epsilon〈z,w〉)^(3epsilon); their Hermitian line metrics induce Chern connections. | Current FPL kernel source and standard Chern connection uniqueness. Compatibility and normalization assumptions retained. |
+| 6 | No independently postulated fields or gauge potentials is the proposed starting point. | The induced determinant connection is an exact example. Recovery of the complete physical state space, local interactions, and evolution remains a reconstruction question. Gauge frame freedom persists in local formulas. |
+
+No new Lean formalization is claimed. The exact checker verifies selected displayed algebra and the introduction with only the requested naming changes, not the foundational or physical selection questions.

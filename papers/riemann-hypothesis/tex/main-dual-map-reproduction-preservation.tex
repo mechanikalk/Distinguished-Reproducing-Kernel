@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact Reproduction Across the CH2/CP2 Compact Dual},pdfauthor={Karl J. Kreder III}}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CH}{\mathbb{CH}^2}
+\newcommand{\CP}{\mathbb{CP}^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\title{Exact Reproduction Across the \(\CH/\CP\) Compact Dual\\
+\large Finite-grade and faithful tensor-response maps}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from the two signed evaluations of the Distinguished Reproducing
+Kernel, we construct explicit maps between their reproducing response spaces.
+The signed analytic continuation exchanges a kernel with the reciprocal of
+the other evaluation. It is not itself a linear reproducing intertwiner.
+On the ten common polynomial modes, a uniquely normalized degree-preserving
+map is an isometry; its extension to the entire ball space loses every
+degree above three. Retaining tensor powers of the cubic compact kernel
+removes that loss. A specified minimal-grade map then embeds the entire
+ball reproducing space isometrically into a closed subspace of compact
+section responses. We prove the reproducing-integral identities, exact
+kernel Gram preservation, and inherited unitary transport, with operator
+domains specified. An explicit generator calculation distinguishes this
+transport from ordinary compact Cartan rotation. We also prove that this
+particular boost has no nonzero square-integrable eigenvectors. These results establish
+reproduction inheritance for the constructed tensor-response map. They do
+not establish that every arithmetic characteristic root is an admitted
+state of that reproducing space.
+\end{abstract}
+
+\section{Which preservation is being proved}
+
+The original DRK requirement maintains the same kernel under successive
+reproductive events \cite{DRK}. Here the calculation begins with its
+realized signed evaluations
+\begin{equation}
+ K_-(z,w)=(1-z\cdot\bar w)^{-3},\qquad
+ K_+(z,w)=(1+z\cdot\bar w)^3.
+ \label{eq:K}
+\end{equation}
+They are two evaluations of the maintained kernel, not two independently
+chosen inputs. Nevertheless, their scalar reproducing ranges and measures
+are different. We compute those ranges before defining a map between them.
+Reproducing an admitted function means \(P f=f\), where \(P\) is the
+specified kernel integral. This is not a replacement of the pair-valued
+event \(T_K\) by a scalar projection operator.
+
+The result sought is a map \(\Pi\) for which
+\begin{equation}
+ P_{\rm c}\Pi=\Pi P_-,\qquad
+ \ip{\Pi f}{\Pi h}_{\rm c}=\ip f h_-.
+ \label{eq:target}
+\end{equation}
+The first identity transfers reproduction. The second prevents norm loss
+on the admitted source space. Transport inheritance additionally requires
+an explicit action satisfying \(U_{\rm c}(t)\Pi=\Pi U_-(t)\).
+All inner products below are linear in their first argument.
+
+\section{The signed analytic map}
+
+In the projective model, \(\CH\) is the negative-line domain in
+\(\mathbb P(\C^3)\), with its negative-sign Hermitian geometry
+\cite{Parker}. Its compact symmetric dual has Lie algebra
+\(\mathfrak k\oplus i\mathfrak p\), instead of
+\(\mathfrak k\oplus\mathfrak p\) \cite{Donaldson,Invariants}.
+Neither construction is a real isometry from the whole hyperbolic space
+to the compact space.
+
+Polarize the kernels by replacing \(\bar w\) with an independent complex
+variable \(\zeta\). Put
+\(\mathcal K_\pm(z,\zeta)=(1\pm z\cdot\zeta)^{\pm3}\).
+On any chart avoiding their singular loci,
+\begin{equation}
+ \mathcal K_-(iz,i\zeta)=\mathcal K_+(z,\zeta)^{-1},\qquad
+ \mathcal K_+(iz,i\zeta)=\mathcal K_-(z,\zeta)^{-1}.
+ \label{eq:analyticdual}
+\end{equation}
+This follows by substituting \((iz)\cdot(i\zeta)=-z\cdot\zeta\).
+Thus \(\mathcal D F(z,\zeta)=F(iz,i\zeta)^{-1}\) exchanges these
+kernel expressions. It is nonlinear in \(F\), so it cannot simply be
+moved through a reproducing integral.
+
+There is also a real-form distinction. If initially \(\zeta=\bar w\),
+the continued value \(i\bar w\) is not \(\overline{iw}=-i\bar w\).
+Rotating both actual points by \(i\) instead leaves
+\(\ip{iz}{iw}=\ip z w\) unchanged. Equation
+\eqref{eq:analyticdual} is therefore a polarized signed continuation,
+not a pointwise unitary change of coordinates giving \(K_+=K_-\).
+The linear response map is derived separately below.
+
+\section{Measures and polynomial coefficients}
+
+Write \(\alpha=(\alpha_1,\alpha_2)\),
+\(m=|\alpha|\), and \(\alpha!=\alpha_1!\alpha_2!\).
+Let \(B=\{z\in\C^2:\norm z<1\}\). The ball measure and reproducing
+space are
+\begin{equation}
+ \dd\mu_-=\frac{2}{\pi^2}\dd V,\qquad
+ H_-=A^2(B,\mu_-),\qquad P_-:L^2(B,\mu_-)\longrightarrow H_-.
+\end{equation}
+The orthogonal monomial expansion is
+\begin{equation}
+ K_-(z,w)=\sum_{\alpha\ge0}a^-_\alpha z^\alpha\bar w^\alpha,
+ \qquad a^-_\alpha=\frac{(m+2)!}{2\alpha!},\qquad
+ \norm{z^\alpha}_-^2=\frac{2\alpha!}{(m+2)!}.
+ \label{eq:ballcoeff}
+\end{equation}
+
+For an integer \(d\ge0\), introduce the compact section kernel and measure
+\begin{equation}
+ K^{[d]}_+(z,w)=(1+z\cdot\bar w)^d,\qquad
+ \dd\mu_d=\frac{(d+1)(d+2)}{\pi^2}
+       \frac{\dd V}{(1+\norm z^2)^{d+3}}.
+ \label{eq:compactmeasure}
+\end{equation}
+Its range \(H_d=H^0(\CP,\mathcal O(d))\) is represented in this chart
+by polynomials of total degree at most \(d\). For \(m\le d\),
+\begin{equation}
+ a^{[d]}_\alpha=\frac{d!}{\alpha!(d-m)!},\qquad
+ \norm{z^\alpha}_d^2=\frac{\alpha!(d-m)!}{d!},\qquad
+ P_d F(z)=\int_{\C^2}K^{[d]}_+(z,w)F(w)\dd\mu_d(w).
+ \label{eq:compactcoeff}
+\end{equation}
+In particular \(H_3\) is ten-dimensional and \(K_+^{[3]}=K_+\).
+For each section the measure in \eqref{eq:compactmeasure} includes its
+line-metric contraction; it is not just the unweighted metric volume.
+
+\begin{proof}[Proof of the moment formulas]
+Angular integration makes distinct monomials orthogonal. After integrating
+the two phases, set \(x_j=|z_j|^2\); then \(\dd V=\pi^2\dd x_1\dd x_2\).
+The ball moment is
+\[
+ 2\int_{x_1+x_2<1}x_1^{\alpha_1}x_2^{\alpha_2}\dd x_1\dd x_2
+ =\frac{2\alpha!}{(m+2)!}.
+\]
+For the compact moment, use \(x_1=rt\), \(x_2=r(1-t)\).
+The angular beta integral equals \(\alpha!/(m+1)!\); the radial
+integral is
+\[
+ \int_0^\infty \frac{r^{m+1}}{(1+r)^{d+3}}\dd r
+ =\frac{(m+1)!(d-m)!}{(d+2)!}.
+\]
+Multiplying by \((d+1)(d+2)\) gives \eqref{eq:compactcoeff}.
+Expanding the displayed kernels now proves exact reproduction term by
+term. Density and bounded orthogonal projection extend it to the stated
+Hilbert domains.
+\end{proof}
+
+\section{The exact map on the cubic range}
+
+For \(f\in H_-\), let \(f_m\) be its homogeneous Taylor term of degree
+\(m\). Define
+\begin{equation}
+ D_3 f=\sum_{m=0}^3 d_m f_m,\qquad
+ d_m^2=\frac{a^{[3]}_\alpha}{a^-_\alpha}
+ =\frac{12}{(3-m)!(m+2)!}.
+ \label{eq:finiteD}
+\end{equation}
+Thus \((d_0,d_1,d_2,d_3)=(1,1,1/\sqrt2,1/\sqrt{10})\).
+The factors are determined by the two reproducing measures. They are not
+adjustable response weights.
+
+\begin{theorem}[Finite-grade reproduction preservation]
+Let \(E_{\le3}\) be the ball orthogonal projection onto degrees at most
+three. The map \(D_3:H_-\to H_3\) satisfies
+\begin{equation}
+ D_3^*D_3=E_{\le3},\qquad D_3D_3^*=I_{H_3},\qquad
+ \norm{D_3f}_3^2=\sum_{m=0}^3\norm{f_m}_-^2.
+ \label{eq:finiteiso}
+\end{equation}
+It is the positive scalar-on-each-degree isometry from
+\(E_{\le3}H_-\) onto \(H_3\). Extending it to \(L^2(B,\mu_-)\)
+by \(D_3P_-\) gives exact integral intertwining
+\(P_3(D_3P_-)=(D_3P_-)P_-\).
+\end{theorem}
+\begin{proof}
+For \(m\le3\),
+\(\norm{d_m z^\alpha}_3^2=d_m^2/a^{[3]}_\alpha=1/a^-_\alpha\).
+Orthogonality proves all identities, and positivity selects the stated
+square root. The extension takes its values in \(H_3\), where \(P_3=I\).
+\end{proof}
+
+This is not a faithful map on the whole ball space. For example
+\(D_3z_1^4=0\), although \(\norm{z_1^4}_-^2=1/15\).
+No linear injection from the infinite-dimensional \(H_-\) into the
+ten-dimensional \(H_3\) exists. A nonvanishing weighted point map that
+preserved the full kernel Gram matrix would give such an injection, so
+it cannot solve the full problem either. Tensor response spaces provide
+an explicit way to retain the missing degrees.
+
+\section{A faithful map using only cubic tensor powers}
+
+The compact tensor carrier already considered in \cite{Tensor} is
+\begin{equation}
+ \mathscr C=\widehat{\bigoplus}_{n\ge0}H_{3n},\qquad
+ K_+^{[3n]}=K_+^n,\qquad
+ \mathscr L_{\rm c}=\widehat{\bigoplus}_{n\ge0}L^2(\C^2,\mu_{3n}).
+ \label{eq:tensorcarrier}
+\end{equation}
+The block reproducing projection is \(P_{\rm c}=\bigoplus_n P_{3n}\).
+Only integer tensor powers of the original cubic kernel are used.
+
+Choose the shared base-point frame and store each Taylor degree at the
+lowest tensor grade that can contain it. Explicitly,
+\begin{equation}
+ n(m)=\lceil m/3\rceil,\quad d(m)=3n(m),\quad
+ I_0=\{0\},\quad I_n=\{3n-2,3n-1,3n\}\ (n\ge1).
+ \label{eq:assignment}
+\end{equation}
+Let \(\mathscr R\subset\mathscr C\) consist of sequences whose
+\(n\)-th entry contains just the homogeneous degrees in \(I_n\).
+The component spaces are orthogonal and finite-dimensional, so this is a
+closed subspace. The minimum-grade assignment is a specified choice of
+response encoding. It is not a proof that this is the unique encoding
+generated by the full event \(T_K\).
+
+Define
+\begin{equation}
+ c_m=\sqrt{\frac{2d(m)!}{(d(m)-m)!(m+2)!}},\qquad
+ (\Pi f)_n=\sum_{m\in I_n}c_m f_m.
+ \label{eq:Pi}
+\end{equation}
+The first seven factors are
+\[
+ c_0,c_1,\ldots,c_6
+ =1,1,1/\sqrt2,1/\sqrt{10},1,\sqrt{2/7},1/\sqrt{28}.
+\]
+All factors follow from measure ratios, exactly as in
+\eqref{eq:finiteD}. No arithmetic zeros enter the assignment or factors.
+
+\begin{theorem}[Faithful reproduction inheritance]
+\label{thm:Pi}
+The map \(\Pi:H_-\to\mathscr R\) is a surjective linear isometry.
+For \(F\in L^2(B,\mu_-)\), put \(\widetilde\Pi F=\Pi P_-F\).
+Then, as bounded maps on the stated ambient spaces,
+\begin{align}
+ P_{\rm c}\widetilde\Pi&=\widetilde\Pi P_-=\widetilde\Pi,
+ \label{eq:reproductioninheritance}\\
+ \widetilde\Pi^*\widetilde\Pi&=P_-,\qquad
+ \widetilde\Pi\widetilde\Pi^*=Q_{\mathscr R},
+ \label{eq:projectionidentities}\\
+ \ip{\Pi f}{\Pi h}_{\rm c}&=\ip f h_-\quad(f,h\in H_-).
+ \label{eq:Gram}
+\end{align}
+Here \(Q_{\mathscr R}\) is the orthogonal projection in
+\(\mathscr L_{\rm c}\) onto \(\mathscr R\).
+Every nonzero admitted ball state therefore has a finite nonzero compact
+tensor-response norm and is reproduced there with coefficient one.
+\end{theorem}
+\begin{proof}
+For every \(\alpha\), with \(m=|\alpha|\), the target moment gives
+\[
+ c_m^2\norm{z^\alpha}_{d(m)}^2
+ =\frac{2d(m)!}{(d(m)-m)!(m+2)!}
+   \frac{\alpha!(d(m)-m)!}{d(m)!}
+ =\frac{2\alpha!}{(m+2)!}.
+\]
+All source monomials have mutually orthogonal images, including those
+sharing a tensor grade. Thus the map is isometric on polynomials and
+extends by completion. Each basis element of \(\mathscr R\) is its
+image, proving surjectivity. Its extension annihilates exactly
+\(H_-^\perp\), proving \eqref{eq:projectionidentities}.
+Every component is a degree-at-most-\(3n\) section reproduced by its
+own \(P_{3n}\), which gives \eqref{eq:reproductioninheritance}.
+\end{proof}
+
+This also gives a concrete formula on the full ambient source space:
+\begin{equation}
+ (\widetilde\Pi F)_n(z)=
+ \sum_{m\in I_n}\ \sum_{|\alpha|=m}
+ c_m a^-_\alpha z^\alpha
+ \int_B F(w)\bar w^\alpha\dd\mu_-(w).
+ \label{eq:Pi-integral}
+\end{equation}
+For instance \(P_-\bar z_1=0\), \(P_-|z_1|^2=1/3\), and
+\(P_-(z_1^2\bar z_1)=z_1/2\). Applying
+\eqref{eq:Pi-integral} and then the compact block integral returns,
+respectively, zero, the constant \(1/3\) in grade zero, and \(z_1/2\)
+in grade one. These identities verify that the map transports the
+actual source projection, not the compact projection of an unchanged
+scalar input.
+
+\subsection{Kernel sections and recovery}
+
+For \(w\in B\), the transported ball kernel section is the explicit
+sequence
+\begin{equation}
+ (\Pi K_{-,w})_n(z)=
+ \sum_{m\in I_n}\ \sum_{|\alpha|=m}
+ c_m a^-_\alpha z^\alpha\bar w^\alpha.
+ \label{eq:transportedkernel}
+\end{equation}
+Theorem~\ref{thm:Pi} gives
+\begin{equation}
+ \ip{\Pi K_{-,w}}{\Pi K_{-,v}}_{\rm c}=K_-(v,w),\qquad
+ \norm{\Pi K_{-,w}}_{\rm c}^2=(1-\norm w^2)^{-3}.
+ \label{eq:kernelGram}
+\end{equation}
+Thus every finite ball kernel Gram matrix is preserved, not merely its
+determinant. Recovery consists of taking each stored homogeneous term,
+dividing by \(c_m\), and summing its Taylor series on \(B\).
+Convergence is local uniform there because point evaluation is bounded
+by the ball kernel norm. The image is a sequence of global compact
+sections, not one global scalar function on \(\CP\).
+
+The construction commutes with affine unitary coordinate pullbacks
+\(f(z)\mapsto f(Az)\), \(A\in U(2)\): they preserve each Taylor degree
+and each moment. This statement does not identify the degree-dependent
+endpoint phases of all natural homogeneous determinant-one lifts.
+
+\subsection{Finite determinant normalization}
+
+On any equal-dimensional finite source and image cutoff, use the normalized
+monomial frames \(e_\alpha=\sqrt{a^-_\alpha}z^\alpha\) and
+\(E_\alpha=\sqrt{a^{[d(m)]}_\alpha}z^\alpha\), in the same order.
+The identity \(\Pi e_\alpha=E_\alpha\) makes the matrix of the map
+exactly \(I\). It therefore has determinant one relative to these
+unit-volume frames. Its diagonal matrix in unnormalized monomials instead
+contains the factors \(c_m\), since those coordinate frames have different
+metric volumes. This finite response-space normalization is distinct from
+the determinant-one condition on the homogeneous three-coordinate lift.
+No determinant is assigned to the infinite-dimensional map \(\Pi\).
+
+\section{Endpoint factors and inherited transport}
+
+Consider the exact determinant-one hyperbolic lift
+\begin{equation}
+ g_t=\begin{pmatrix}\cosh t&0&\sinh t\\0&1&0\\\sinh t&0&\cosh t\end{pmatrix},
+ \quad J=\operatorname{diag}(1,1,-1),\quad
+ g_t^*Jg_t=J,\quad \det g_t=1.
+ \label{eq:boost}
+\end{equation}
+With \(c=\cosh t\), \(s=\sinh t\), its node map and endpoint factor are
+\begin{equation}
+ \phi_t(z)=\left(\frac{cz_1+s}{sz_1+c},\frac{z_2}{sz_1+c}\right),
+ \qquad j_t(z)=sz_1+c.
+\end{equation}
+The denominator is nonzero on \(B\). Direct calculation gives
+\begin{align}
+ 1-\phi_t(z)\cdot\overline{\phi_t(w)}
+ &=\frac{1-z\cdot\bar w}{j_t(z)\overline{j_t(w)}},\\
+ j_t(z)^{-3}\overline{j_t(w)}^{-3}
+ K_-(\phi_t(z),\phi_t(w))&=K_-(z,w),
+ \label{eq:ballcovariance}\\
+ \det_{\C}D\phi_t(z)&=j_t(z)^{-3}.
+ \label{eq:jacobian}
+\end{align}
+Consequently
+\begin{equation}
+ (U_-(t)f)(z)=j_t(z)^{-3}f(\phi_t(z)),\qquad
+ \norm{U_-(t)f}_-^2
+ =\int_B |f(\phi_t(z))|^2|j_t(z)|^{-6}\dd\mu_-(z)
+ =\norm f_-^2.
+ \label{eq:ballU}
+\end{equation}
+The Jacobian, not an assertion of pointwise Lebesgue-measure invariance,
+supplies the last equality. The lift fixes the endpoint factor exactly.
+The maps form a strongly continuous unitary group on \(H_-\).
+Continuity follows first on polynomials by dominated convergence near
+\(t=0\), then on the full space by density and unitarity.
+
+\begin{theorem}[Exact transport inheritance on the tensor range]
+\label{thm:transport}
+Define \(\mathbb U(t)=\Pi U_-(t)\Pi^{-1}\) on \(\mathscr R\).
+This is a strongly continuous unitary group, and
+\begin{equation}
+ \mathbb U(t)\Pi=\Pi U_-(t),\qquad
+ \ip{\mathbb U(t)\Pi f}{\mathbb U(t)\Pi h}_{\rm c}=\ip f h_-.
+ \label{eq:transportinheritance}
+\end{equation}
+For the infinitesimal generators \(L_-\) and \(\mathbb L\),
+\begin{equation}
+ \operatorname{Dom}\mathbb L=\Pi\operatorname{Dom}L_-,\qquad
+ \mathbb L\Pi f=\Pi L_-f.
+ \label{eq:domain}
+\end{equation}
+Here \(\operatorname{Dom}L_-\) is precisely the set of \(f\in H_-\)
+for which \(\lim_{t\to0}(U_-(t)f-f)/t\) exists in \(H_-\).
+\end{theorem}
+\begin{proof}
+Isometry and surjectivity in Theorem~\ref{thm:Pi} make every formula
+well-defined. Group composition, unitarity, and strong continuity pass
+through this fixed isometry. Passing the norm difference quotient through
+it proves both directions of the domain equality.
+\end{proof}
+
+This is constructive rather than an unspecified change of norm. If
+\(F=\Pi f\), recover \(f_m\) from its stored terms and calculate
+\begin{equation}
+ (\mathbb U(t)F)_n
+ =\sum_{m\in I_n}c_m\left[j_t^{-3}
+     \left(\sum_{k\ge0}f_k\right)\circ\phi_t\right]_m,
+ \label{eq:transportalgorithm}
+\end{equation}
+where the brackets take the degree-\(m\) Taylor term. Equations
+\eqref{eq:ballcovariance}--\eqref{eq:jacobian} prove its preservation
+using the actual kernel and measure.
+
+\subsection{The generator, term by term}
+
+Every polynomial belongs to \(\operatorname{Dom}L_-\).
+Differentiating the displayed node map and endpoint gives
+\begin{equation}
+ L_-f=(1-z_1^2)\partial_1f-z_1z_2\partial_2f-3z_1f
+ =\partial_1f-z_1(N+3)f,\qquad
+ N=z_1\partial_1+z_2\partial_2.
+ \label{eq:generator}
+\end{equation}
+Let \(e_\alpha=\sqrt{a^-_\alpha}z^\alpha\) and
+\(E_\alpha=\Pi e_\alpha=\sqrt{a^{[d(m)]}_\alpha}z^\alpha\)
+in its assigned tensor grade. Then
+\begin{equation}
+ \mathbb L E_\alpha
+ =\sqrt{\alpha_1(m+2)}\,E_{\alpha-(1,0)}
+  -\sqrt{(\alpha_1+1)(m+3)}\,E_{\alpha+(1,0)}.
+ \label{eq:ladder}
+\end{equation}
+The first term is zero when \(\alpha_1=0\). Its two coefficients follow
+by dividing the monomial coefficients in \eqref{eq:generator} by the
+normalizations in \eqref{eq:ballcoeff}. Adjacent matrix entries are exact
+negatives of one another, consistent with the skew-adjoint group generator.
+The operator changes tensor grades whenever the stored degree crosses a
+multiple of three. No infinite-dimensional determinant of this operator
+is asserted; determinant one in this construction refers to \(g_t\).
+
+\section{What this map does not identify}
+
+\subsection{Compact Cartan transport is a different action}
+
+For \(X=g'_0\), Cartan duality replaces \(X\) by \(iX\). Its compact
+lift is
+\begin{equation}
+ k_t=\begin{pmatrix}\cos t&0&i\sin t\\0&1&0\\i\sin t&0&\cos t\end{pmatrix},
+ \qquad k_t^*k_t=I,\qquad \det k_t=1.
+\end{equation}
+On \(H_d\), the natural compact section action has the endpoint power
+\(j_{+,t}^{d}\), with \(j_{+,t}=\cos t+i z_1\sin t\).
+Its derivative on polynomials is
+\begin{equation}
+ L_{+,d}=i\bigl(\partial_1+z_1(d-N)\bigr).
+ \label{eq:compactgenerator}
+\end{equation}
+It preserves each tensor grade, unlike \eqref{eq:ladder}. For example
+the natural compact action fixes the constant in \(H_0\), whereas
+\begin{equation}
+ \mathbb L E_{(0,0)}=-\sqrt3\,E_{(1,0)}\ne0.
+ \label{eq:actiondifference}
+\end{equation}
+Moreover \(L_{+,6}z_1^4=i(4z_1^3+2z_1^5)\), so the natural compact
+action does not preserve the minimum-grade subspace \(\mathscr R\).
+
+Thus Theorem~\ref{thm:transport} proves an actual unitary transport on
+compact section responses, but does not identify it with the natural
+compact Cartan group. That group identification is false for this
+particular map. Both finite homogeneous lifts have determinant one;
+duality changes \(e^{\pm t}\) to \(e^{\pm it}\), not the same scale
+characters under a fixed intertwiner.
+
+\subsection{Arithmetic root admission}
+
+The arithmetic scalar identification from the preceding manuscripts is
+retained:
+\begin{equation}
+ \mathfrak X_K(s)=s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s).
+\end{equation}
+The new map uses no root location and does not alter this function.
+For any root state \(f_\rho\) that is actually in \(H_-\), has nonzero
+norm, and satisfies \(U_-(t)f_\rho=e^{(\rho-1/2)t}f_\rho\), the image
+is reproduced and inherits exactly that transport:
+\begin{equation}
+ P_{\rm c}\Pi f_\rho=\Pi f_\rho,\quad
+ 0<\norm{\Pi f_\rho}_{\rm c}=\norm{f_\rho}_-<\infty,\quad
+ \mathbb U(t)\Pi f_\rho=e^{(\rho-1/2)t}\Pi f_\rho.
+\end{equation}
+Unitarity then forces \(\operatorname{Re}\rho=1/2\).
+In this case inheritance needs no additional positive-norm assumption.
+
+What is not proved is that every scalar characteristic zero supplies
+such an \(H_-\) state for this geometric group. The normal root
+representation in \cite{Root} is a different, explicitly specified
+Hilbert space. Analytically continued response germs need not be
+holomorphic ball states with finite norm. A map out of \(H_-\) cannot
+establish their prior membership in \(H_-\).
+
+\subsection{The geometric boost has no point eigenstates}
+
+For the specific boost used in Section 6, there is a stronger conclusion
+than an unverified admission statement.
+
+\begin{proposition}[No square-integrable boost eigenvector]
+\label{prop:no-point}
+There is no nonzero \(f\in H_-\) satisfying
+\(U_-(t)f=e^{\lambda t}f\) for every real \(t\), for any
+\(\lambda\in\C\). The same is true of \(\mathbb U\) on \(\mathscr R\).
+\end{proposition}
+\begin{proof}
+Use the Cayley coordinates
+\[
+ x=\frac{1+z_1}{1-z_1},\qquad y=\frac{z_2}{1-z_1},\qquad
+ \mathcal S=\{(x,y)\in\C^2:\operatorname{Re}x>|y|^2\}.
+\]
+Writing \(\psi(z)=(x,y)\), its complex Jacobian is
+\(\det D\psi=2/(1-z_1)^3\). The isometric coordinate change with
+the same constant Lebesgue normalization is
+\[
+ F(\psi(z))=\frac{(1-z_1)^3}{2}f(z).
+\]
+Direct substitution into \eqref{eq:ballU} gives
+\[
+ \delta_t(x,y)=(e^{2t}x,e^ty),\qquad
+ (U_{\mathcal S}(t)F)(x,y)=e^{3t}F(\delta_t(x,y)).
+\]
+Unitarity would first force \(\operatorname{Re}\lambda=0\).
+Set \(h(x,y)=\operatorname{Re}x-|y|^2\) and
+\(A=\{1\le h<e^2\}\). The sets \(\delta_k A\), \(k\in\Z\),
+partition \(\mathcal S\) up to null sets. Since the real Jacobian of
+\(\delta_k\) is \(e^{6k}\), an eigenvector would satisfy
+\[
+ \int_{\delta_k A}|F|^2\dd V
+ =\int_A|F(\delta_k\xi)|^2e^{6k}\dd V(\xi)
+ =\int_A|F(\xi)|^2\dd V(\xi).
+\]
+Finite total norm forces this common mass to be zero. The partition then
+gives \(F=0\), and hence \(f=0\). The fixed isometry \(\Pi\)
+transfers the same conclusion to \(\mathbb U\).
+\end{proof}
+
+Thus a root-complete point-eigenvector construction cannot be obtained by
+inserting arithmetic roots into this particular geometric boost space.
+Generalized spectral modes are a different notion: they need not have
+finite norm, so the finite-norm eigenvector argument does not apply to
+them. A different arithmetic response operator or a domain construction
+that changes this spectral situation would have to be specified and
+proved, not inferred from the existence of the compact tensor carrier.
+
+\section{Conclusion}
+
+The reproducing-integral preservation requested in
+\eqref{eq:target} is established for an explicit tensor-response map.
+It retains every ball mode, its positive norm, all finite kernel Gram
+matrices, and the exact inherited scale action. The coefficient factors
+are fixed by the original ball measure and compact cubic tensor measures.
+No source mode loses reproduction or norm in this map.
+
+The target must be stated correctly: it is a closed space of graded
+compact sections, not the ten-dimensional cubic scalar range. Its
+inherited transport is also not ordinary compact Cartan rotation.
+These distinctions delimit the preservation theorem without weakening
+its exact identities. The displayed geometric boost has no finite-norm
+point eigenstates, so it cannot itself be the arithmetic root operator.
+The preservation theorem supplies an exact response-space map, not a
+proof of arithmetic spectral identification for its transported group.
+
+\begin{thebibliography}{9}
+\small
+\raggedright
+\bibitem{DRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel},
+hybrid manuscript, June 2026.
+\bibitem{Invariants} K. J. Kreder III, \emph{A Compact-Dual Invariant
+Calculus for \(\CH\) and \(\CP\): Stable Nodes, Shared Stabilizers,
+and Hermitian Kernel Closure}, June 2026,
+\texttt{algebraic/compact-dual-invariants/tex/main.tex}, section
+``The Compact-Dual Pair'' and signed affine kernel calculus.
+\bibitem{Tensor} K. J. Kreder III, \emph{Infinite Compact-Kernel Carriage
+and Arithmetic Root Admission}, August 2026,
+\texttt{main-infinite-compact-carrier-admission.tex}.
+\bibitem{Root} K. J. Kreder III, \emph{Arithmetic Root Representation and
+\(\CH/\CP\) Compact-Dual Reproduction}, September 2026,
+\texttt{main-arithmetic-root-representation.tex}.
+\bibitem{Parker} J. R. Parker, \emph{Notes on Complex Hyperbolic Geometry},
+sections 2--3.
+\url{https://www.maths.dur.ac.uk/users/j.r.parker/img/NCHG.pdf}.
+\bibitem{Donaldson} S. K. Donaldson, \emph{Lectures on Lie Groups and
+Geometry}, discussion of compact/noncompact symmetric-space duality.
+\url{https://wwwf.imperial.ac.uk/~skdona/Liegroups/LIEGROUPSFINAL.PDF}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,135 @@
+<div id="compact-dual-tangent-slices">
+  <style>
+    #compact-dual-tangent-slices .slice-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0; }
+    #compact-dual-tangent-slices .slice-key { display: inline-flex; align-items: center; gap: 7px; }
+    #compact-dual-tangent-slices .slice-swatch { display: inline-block; width: 23px; height: 3px; }
+    #compact-dual-tangent-slices .slice-drawing { display: block; width: 100%; overflow: visible; }
+    #compact-dual-tangent-slices .slice-drawing text { fill: var(--foreground); font-size: 12px; }
+    #compact-dual-tangent-slices .slice-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+    @media (max-width: 440px) { #compact-dual-tangent-slices .slice-controls { grid-template-columns: 1fr; } }
+  </style>
+  <h3>One tangent plane, opposite curvature</h3>
+  <div class="text-small">One complex-dimensional slice of the CH²/CP² compact dual</div>
+  <div class="slice-legend" aria-label="Surface key">
+    <span class="slice-key"><span class="slice-swatch" style="background:var(--viz-series-1)"></span>CP¹ · spherical patch</span>
+    <span class="slice-key"><span class="slice-swatch" style="background:var(--viz-series-2)"></span>CH¹ · hyperbolic patch</span>
+    <span class="slice-key"><span class="slice-swatch" style="background:var(--muted-foreground)"></span>Common tangent plane</span>
+  </div>
+  <svg class="slice-drawing" role="img" aria-label="A spherical cap below a common tangent plane and the upper sheet of a hyperboloid above it. Both touch at the point p. Highlighted geodesics start with the same tangent vector. The hyperbolic patch uses its Minkowski-induced metric, not the Euclidean metric of the drawing."></svg>
+  <div class="slice-controls">
+    <label class="form-label">Geodesic radius <output class="tabular-nums" data-radius-value>0.90</output> · curvature radius = 1
+      <input class="form-range" data-radius type="range" min="0.12" max="1.20" step="0.01" value="0.90" aria-label="Geodesic radius in units of curvature radius">
+    </label>
+    <label class="form-label">View elevation <output class="tabular-nums" data-elevation-value>24°</output>
+      <input class="form-range" data-elevation type="range" min="8" max="65" step="1" value="24" aria-label="View elevation in degrees">
+    </label>
+  </div>
+  <div class="text-small" aria-live="polite" data-detail>Both highlighted geodesics leave p with the same initial direction and speed.</div>
+  <script>
+    (() => {
+      const root = document.getElementById('compact-dual-tangent-slices');
+      const svg = root.querySelector('svg');
+      const radiusControl = root.querySelector('[data-radius]');
+      const elevationControl = root.querySelector('[data-elevation]');
+      const namespace = 'http://www.w3.org/2000/svg';
+      const compactColor = 'var(--viz-series-1)';
+      const hyperbolicColor = 'var(--viz-series-2)';
+      const neutralColor = 'var(--muted-foreground)';
+      function element(tag, attrs, parent = svg) {
+        const node = document.createElementNS(namespace, tag);
+        for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+        parent.appendChild(node);
+        return node;
+      }
+      function draw() {
+        const radius = Number(radiusControl.value);
+        const elevation = Number(elevationControl.value) * Math.PI / 180;
+        const width = Math.max(1, root.getBoundingClientRect().width);
+        const height = Math.min(440, Math.max(290, width * 0.57));
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.style.height = `${height}px`;
+        svg.replaceChildren();
+        const title = element('title', {});
+        title.textContent = 'Spherical and hyperbolic complex-line slices with an identified tangent plane';
+        const desc = element('desc', {});
+        desc.textContent = 'The full tangent spaces have four real dimensions. These patches show one complex line, with two real dimensions. The sphere has curvature plus one under the Euclidean ambient metric; the hyperboloid has curvature minus one under the Minkowski ambient metric. They share p and their tangent plane under the chosen coordinate identification.';
+        const cosE = Math.cos(elevation), sinE = Math.sin(elevation);
+        const azimuth = -0.72, cosA = Math.cos(azimuth), sinA = Math.sin(azimuth);
+        function point(kind, distance, angle) {
+          const radial = kind === 'compact' ? Math.sin(distance) : kind === 'hyperbolic' ? Math.sinh(distance) : distance;
+          const z = kind === 'compact' ? Math.cos(distance) - 1 : kind === 'hyperbolic' ? Math.cosh(distance) - 1 : 0;
+          return [radial * Math.cos(angle), radial * Math.sin(angle), z];
+        }
+        function camera(p) {
+          const x = p[0] * cosA - p[1] * sinA;
+          const y = p[0] * sinA + p[1] * cosA;
+          return [x, p[2] * cosE - y * sinE, y * cosE + p[2] * sinE];
+        }
+        // Keep a fixed scale across radius changes; both surfaces approach the same plane.
+        const bounds = [];
+        for (const kind of ['compact', 'hyperbolic', 'tangent']) {
+          for (let j = 0; j < 72; j++) bounds.push(camera(point(kind, 1.2, j * Math.PI / 36)));
+        }
+        const minX = Math.min(...bounds.map(p => p[0]));
+        const maxX = Math.max(...bounds.map(p => p[0]));
+        const minY = Math.min(...bounds.map(p => p[1]));
+        const maxY = Math.max(...bounds.map(p => p[1]));
+        const scale = Math.min((width - 42) / (maxX - minX), (height - 54) / (maxY - minY));
+        const centerX = width / 2 - scale * (maxX + minX) / 2;
+        const centerY = height / 2 + scale * (maxY + minY) / 2;
+        const project = p => { const q = camera(p); return [centerX + scale*q[0], centerY - scale*q[1], q[2]]; };
+        const pathFor = points => points.map((p, i) => {
+          const q = project(p); return `${i ? 'L' : 'M'}${q[0].toFixed(2)},${q[1].toFixed(2)}`;
+        }).join(' ');
+        const colors = {compact: compactColor, hyperbolic: hyperbolicColor, tangent: neutralColor};
+        const faces = [];
+        for (const kind of ['compact', 'hyperbolic', 'tangent']) {
+          for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 40; j++) {
+              const a = 2*Math.PI*j/40, b = 2*Math.PI*(j+1)/40;
+              const lo = radius*i/10, hi = radius*(i+1)/10;
+              const points = [point(kind,lo,a),point(kind,hi,a),point(kind,hi,b),point(kind,lo,b)];
+              faces.push({kind, points, depth:points.reduce((sum,p) => sum+camera(p)[2],0)/4});
+            }
+          }
+        }
+        faces.sort((a,b) => a.depth-b.depth);
+        for (const face of faces) element('path', {
+          d:pathFor(face.points)+' Z', fill:colors[face.kind],
+          'fill-opacity':face.kind === 'tangent' ? 0.12 : 0.15, stroke:'none'
+        });
+        for (const kind of ['compact','hyperbolic','tangent']) {
+          for (let k = 1; k <= 5; k++) {
+            const points = Array.from({length:81}, (_,j) => point(kind,radius*k/5,j*2*Math.PI/80));
+            element('path',{d:pathFor(points),fill:'none',stroke:colors[kind],
+              'stroke-width':k === 5 ? 1.6 : 0.8,'stroke-opacity':k === 5 ? 0.85 : 0.4});
+          }
+          for (let j = 0; j < 12; j++) {
+            const points = Array.from({length:25},(_,i) => point(kind,radius*i/24,j*2*Math.PI/12));
+            element('path',{d:pathFor(points),fill:'none',stroke:colors[kind],
+              'stroke-width':0.8,'stroke-opacity':0.38});
+          }
+        }
+        const direction = 0.30;
+        for (const kind of ['compact','hyperbolic','tangent']) {
+          const points = Array.from({length:61},(_,i) => point(kind,radius*i/60,direction));
+          const attrs = {d:pathFor(points),fill:'none',stroke:colors[kind],'stroke-width':kind === 'tangent'?1.8:3};
+          if (kind === 'tangent') attrs['stroke-dasharray'] = '5 4';
+          element('path',attrs);
+          const end = project(points[points.length-1]);
+          element('circle',{cx:end[0],cy:end[1],r:3.5,fill:colors[kind]});
+        }
+        const origin = project([0,0,0]);
+        element('circle',{cx:origin[0],cy:origin[1],r:4,fill:'var(--foreground)'});
+        const label = element('text',{x:origin[0]-12,y:origin[1]-12,'text-anchor':'end'});
+        label.textContent = 'p';
+        root.querySelector('[data-radius-value]').textContent = radius.toFixed(2);
+        root.querySelector('[data-elevation-value]').textContent = `${elevationControl.value}°`;
+      }
+      radiusControl.addEventListener('input',draw);
+      elevationControl.addEventListener('input',draw);
+      new ResizeObserver(draw).observe(root);
+      draw();
+    })();
+  </script>
+</div>

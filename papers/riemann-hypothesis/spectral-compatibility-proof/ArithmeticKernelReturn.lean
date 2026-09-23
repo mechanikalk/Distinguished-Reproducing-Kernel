@@ -92,6 +92,89 @@ theorem arithmeticPacketFrame_reciprocal_norm {b : ℝ} (hb : 0 < b) (s : ℂ) :
   congr 1
   ring
 
+/-- The reciprocal contraction is exactly one. Both entries come from the
+same returned character; no equality of their squared magnitudes is used. -/
+theorem arithmeticPacketFrame_reciprocal_pairing (s : ℂ) (t : ℝ) :
+    (arithmeticPacketFrame s t) 0 0 * star ((arithmeticPacketFrame s t) 1 1) = 1 := by
+  simp [arithmeticPacketFrame_from_response_jet, kernelScaleOrbit_constant,
+    Complex.exp_ne_zero]
+
+/-- Reciprocal endpoint scaling gives the original integral composition on
+either signed branch. It does not require a critical-line or return premise. -/
+theorem arithmeticKernel_reciprocal_composition (eps : ℤ) (r : ArithmeticRoot)
+    (t : ℝ) (z w : CompactChart) :
+    (∫ u, ((arithmeticPacketFrame r.val t) 0 0 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val t) 1 1 * signedKernel eps w u)
+      ∂signedSectionMeasure eps) =
+      kernelSectionAction eps (fun u => signedKernel eps u w) z := by
+  rw [kernelSectionAction_paired_composition, arithmeticPacketFrame_reciprocal_pairing,
+    one_mul]
+
+/-- Using the reciprocal entry at both endpoints instead calculates a
+different composition, with the existing squared-modulus residual. -/
+theorem arithmeticKernel_self_composition (eps : ℤ) {b : ℝ} (hb : 0 < b)
+    (r : ArithmeticRoot) (z w : CompactChart) :
+    (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps w u)
+      ∂signedSectionMeasure eps) =
+      (denominatorResidual b r.val : ℂ) *
+        kernelSectionAction eps (fun u => signedKernel eps u w) z := by
+  rw [kernelSectionAction_paired_composition]
+  change ((arithmeticPacketFrame r.val (Real.log b)) 1 1 *
+    (starRingEnd ℂ) ((arithmeticPacketFrame r.val (Real.log b)) 1 1)) * _ = _
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, arithmeticPacketFrame_reciprocal_norm hb]
+
+/-- Equality of the reciprocal and self-pairing returns at one nonzero
+diagonal evaluation is exactly the joint critical-line condition. This proves
+both directions without asserting that every arithmetic root satisfies it. -/
+theorem arithmeticKernel_joint_closure_iff (eps : ℤ) {b : ℝ}
+    (hb : 0 < b) (hb1 : b ≠ 1) (r : ArithmeticRoot) (z : CompactChart)
+    (hK : kernelSectionAction eps (fun u => signedKernel eps u z) z ≠ 0) :
+    ((∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 0 0 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+      ∂signedSectionMeasure eps) =
+    (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+      ∂signedSectionMeasure eps)) ↔ r.val.re = 1 / 2 := by
+  rw [arithmeticKernel_reciprocal_composition, arithmeticKernel_self_composition eps hb]
+  constructor
+  · intro h
+    have hunit : (denominatorResidual b r.val : ℂ) = 1 :=
+      mul_right_cancel₀ hK (by simpa only [one_mul] using h.symm)
+    apply (denominatorResidual_one_iff hb hb1 r.val).mp
+    exact_mod_cast hunit
+  · intro h
+    rw [(denominatorResidual_one_iff hb hb1 r.val).mpr h]
+    simp
+
+/-- Identify the candidate's maintained return with the actual reciprocal
+contraction. This is an evaluated equality, not an additional closure field. -/
+theorem arithmeticSectionStateCandidate_reciprocal_composition (eps : ℤ)
+    (r : ArithmeticRoot) (t : ℝ) (f : CompactChart → ℂ) (z w : CompactChart) :
+    (kernelSectionStateCandidate eps
+      (fun u => (arithmeticPacketFrame r.val t) 1 1 * f u)).1 z w =
+    (∫ u, ((arithmeticPacketFrame r.val t) 0 0 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val t) 1 1 * signedKernel eps w u)
+      ∂signedSectionMeasure eps) := by
+  rw [arithmeticKernel_reciprocal_composition]
+  rfl
+
+/-- Comparing that same maintained return with self-pairing leaves the
+residual explicitly. This calculation does not assert that it vanishes. -/
+theorem arithmeticSectionStateCandidate_self_composition_defect (eps : ℤ)
+    {b : ℝ} (hb : 0 < b) (r : ArithmeticRoot) (f : CompactChart → ℂ)
+    (z w : CompactChart) :
+    (kernelSectionStateCandidate eps
+      (fun u => (arithmeticPacketFrame r.val (Real.log b)) 1 1 * f u)).1 z w -
+    (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps w u)
+      ∂signedSectionMeasure eps) =
+      (1 - (denominatorResidual b r.val : ℂ)) *
+        kernelSectionAction eps (fun u => signedKernel eps u w) z := by
+  rw [arithmeticKernel_self_composition eps hb]
+  change kernelSectionAction eps (fun u => signedKernel eps u w) z - _ = _
+  ring
+
 /-- Read both quantities from one joint return of the same reciprocal-scaled
 root. The first is the maintained kernel reference, the second the squared
 constant coefficient of the response; no independent returned value is used. -/
@@ -308,6 +391,26 @@ theorem reciprocalRootResponse_return_iff {b : ℝ} (hb : 0 < b) (r : Arithmetic
     rw [reciprocalRootResponse_eq_residual hb, h]
     simp
 
+/-- The reciprocal return condition is exactly preservation of the squared
+constant coefficient between the scaled and unscaled joint returns. Both
+outputs are calculated by the same recursion. This proves the equivalence,
+not that either equivalent return condition holds for every arithmetic root. -/
+theorem reciprocalRootResponse_return_iff_joint_pairing {b : ℝ} (hb : 0 < b)
+    (r : ArithmeticRoot) (n : ℕ) :
+    let original := noncompactKernelResponseStep^[n]
+      (noncompactCoefficient, arithmeticKernelReadout (rootVector r))
+    let scaled := noncompactKernelResponseStep^[n]
+      (noncompactCoefficient, (arithmeticPacketFrame r.val (Real.log b)) 1 1 •
+        arithmeticKernelReadout (rootVector r))
+    reciprocalRootResponse r (Real.log b) = original.2 ↔
+      Complex.normSq (PowerSeries.coeff 0 scaled.2) =
+        Complex.normSq (PowerSeries.coeff 0 original.2) := by
+  dsimp only
+  simp only [noncompactKernelResponseStep_recursion]
+  rw [reciprocalRootResponse_return_iff hb]
+  simp only [map_smul, arithmeticKernelReadout_normalized, smul_eq_mul, mul_one,
+    Complex.normSq_eq_norm_sq, norm_one, one_pow, arithmeticPacketFrame_reciprocal_norm hb]
+
 /-- Every pass uses the same calculated action and retains its scalar factor. -/
 theorem reciprocalRootAction_iterate {b : ℝ} (hb : 0 < b) (r : ArithmeticRoot)
     (n : ℕ) (f : PowerSeries ℂ) :
@@ -419,6 +522,19 @@ theorem compactClosure_constant_eq_one
   rw [compactClosure_kernel_component S]
   norm_num [signedKernel, chartOverlap]
 
+/-- Exact return of this nonzero kernel already excludes every nontrivial
+scalar return. Non-projectivity is derived, not supplied separately. -/
+theorem compactClosure_nonprojective
+    (S : Drk.ExactClosedState (compactKernelClosureProblem C)) :
+    Drk.NonProjectiveExact (compactKernelClosureProblem C) := by
+  apply S.toNonProjectiveExact
+  rintro ⟨c, hc, hreturn⟩
+  have h0 := congrArg (fun F => F (0, 0) (0, 0)) hreturn
+  change C (signedKernel 1) (0, 0) (0, 0) =
+    c * signedKernel 1 (0, 0) (0, 0) at h0
+  apply hc
+  simpa only [compactClosure_operator_kernel S, signedKernel_origin, mul_one] using h0.symm
+
 /-- The root response and the returned kernel have the same normalization. -/
 theorem compactClosure_constant_eq_root_coefficient
     (S : Drk.ExactClosedState (compactKernelClosureProblem C)) (r : ArithmeticRoot) :
@@ -501,8 +617,12 @@ theorem reciprocalRootResponse_return_iff_closure_coefficient
     reciprocalRootResponse r (Real.log b) = arithmeticKernelReadout (rootVector r) ↔
       PowerSeries.coeff 0 (reciprocalRootResponse r (Real.log b)) =
         S.closureOutput.1 (0, 0) (0, 0) := by
-  rw [reciprocalRootResponse_return_iff hb, reciprocalRootResponse_constant hb,
-    compactClosure_constant_eq_one S]
+  have hpair := reciprocalRootResponse_return_iff_joint_pairing hb r 1
+  simp only [noncompactKernelResponseStep_recursion, map_smul,
+    arithmeticKernelReadout_normalized, smul_eq_mul, mul_one,
+    Complex.normSq_eq_norm_sq, norm_one, one_pow,
+    arithmeticPacketFrame_reciprocal_norm hb] at hpair
+  rw [hpair, reciprocalRootResponse_constant hb, compactClosure_constant_eq_one S]
   exact_mod_cast (Iff.rfl : denominatorResidual b r.val = 1 ↔
     denominatorResidual b r.val = 1)
 
@@ -518,6 +638,25 @@ theorem riemannHypothesis_of_reciprocal_root_response {b : ℝ} (hb : 0 < b) (hb
   apply riemannHypothesis_of_denominator_residual hb hb1
   intro r hr
   exact (reciprocalRootResponse_return_iff hb r).mp (hreturn r hr)
+
+/-- Conditional endpoint for the evaluated joint-closure equality. The
+rootwise equality is an explicit hypothesis, not a field added to ArithmeticRoot
+or a consequence asserted from reciprocal reproduction alone. -/
+theorem riemannHypothesis_of_joint_kernel_closure (eps : ℤ) {b : ℝ}
+    (hb : 0 < b) (hb1 : b ≠ 1) (z : CompactChart)
+    (hK : kernelSectionAction eps (fun u => signedKernel eps u z) z ≠ 0)
+    (hjoint : ∀ r : ArithmeticRoot, riemannZeta r.val = 0 →
+      (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 0 0 * signedKernel eps z u) *
+        star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+        ∂signedSectionMeasure eps) =
+      (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u) *
+        star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+        ∂signedSectionMeasure eps)) :
+    RiemannHypothesis := by
+  apply riemannHypothesis_of_denominator_residual hb hb1
+  intro r hr
+  exact (denominatorResidual_one_iff hb hb1 r.val).mpr
+    ((arithmeticKernel_joint_closure_iff eps hb hb1 r z hK).mp (hjoint r hr))
 
 
 /-- The actual test integral in main-arithmetic-root-representation.tex, eq:test-map. -/
@@ -875,6 +1014,72 @@ theorem arithmeticCoordinatePullback_preserves_iff (s : ℂ) {t : ℝ} (ht : t �
         simp [compactReciprocalKernelValue, compactReciprocalProbe, arithmeticPacketFrame_from_response_jet]
   · exact arithmeticCoordinatePullback_signedKernel_of_line 1 s t
 
+/-- The origin-fixing packet preserves the common Hermitian overlap exactly
+on the unitary locus. This tests its calculated chart action, not a separately
+supplied isometry. It is not a construction of the full curved manifolds. -/
+theorem arithmeticChartAction_overlap_preserved_iff (s : ℂ) {t : ℝ} (ht : t ≠ 0) :
+    (∀ z w, chartOverlap (arithmeticChartAction s t z) (arithmeticChartAction s t w) =
+      chartOverlap z w) ↔ s.re = 1 / 2 := by
+  constructor
+  · intro h
+    apply (arithmeticCoordinatePullback_preserves_iff s ht).mp
+    funext z w
+    rw [arithmeticCoordinatePullback_apply]
+    simp only [signedKernel, h z w]
+  · intro hs z w
+    rw [arithmeticChartAction_overlap]
+    simp [arithmeticScaleReturn_exp, hs, chartOverlap]
+
+/-- Both readings use the same packet and overlap. Simultaneous preservation
+is equivalent to its shared Hermitian restriction, not two independent actions.
+The noncompact formula alone does not assert admission to the ball. -/
+theorem arithmeticCoordinatePullback_dual_preservation_iff (s : ℂ) {t : ℝ}
+    (ht : t ≠ 0) :
+    (arithmeticCoordinatePullback (-1) s t (signedKernel (-1)) = signedKernel (-1) ∧
+      arithmeticCoordinatePullback 1 s t (signedKernel 1) = signedKernel 1) ↔
+    (∀ z w, chartOverlap (arithmeticChartAction s t z) (arithmeticChartAction s t w) =
+      chartOverlap z w) := by
+  rw [arithmeticChartAction_overlap_preserved_iff s ht]
+  constructor
+  · exact fun h => (arithmeticCoordinatePullback_preserves_iff s ht).mp h.2
+  · intro hs
+    exact ⟨arithmeticCoordinatePullback_signedKernel_of_line (-1) s t hs,
+      arithmeticCoordinatePullback_signedKernel_of_line 1 s t hs⟩
+
+/-- The same restriction is exactly the previously calculated joint integral
+condition at one nonzero evaluation. No second packet or root-admission field
+is introduced. Neither side is asserted for every arithmetic root. -/
+theorem arithmeticKernel_joint_closure_iff_dual_preservation (eps : ℤ) {b : ℝ}
+    (hb : 0 < b) (hb1 : b ≠ 1) (r : ArithmeticRoot) (z : CompactChart)
+    (hK : kernelSectionAction eps (fun u => signedKernel eps u z) z ≠ 0) :
+    ((∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 0 0 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+      ∂signedSectionMeasure eps) =
+    (∫ u, ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u) *
+      star ((arithmeticPacketFrame r.val (Real.log b)) 1 1 * signedKernel eps z u)
+      ∂signedSectionMeasure eps)) ↔
+    (arithmeticCoordinatePullback (-1) r.val (Real.log b) (signedKernel (-1)) =
+        signedKernel (-1) ∧
+      arithmeticCoordinatePullback 1 r.val (Real.log b) (signedKernel 1) =
+        signedKernel 1) := by
+  have ht := Real.log_ne_zero_of_pos_of_ne_one hb hb1
+  rw [arithmeticKernel_joint_closure_iff eps hb hb1 r z hK,
+    arithmeticCoordinatePullback_dual_preservation_iff r.val ht,
+    arithmeticChartAction_overlap_preserved_iff r.val ht]
+
+/-- A generic off-line parameter passes determinant one but fails the joint
+geometric test. This parameter is not asserted to be an arithmetic root. -/
+theorem arithmeticPacket_det_one_not_dual_preserving :
+    let s : ℂ := 3 / 4 + Complex.I
+    (arithmeticPacketFrame s 1).det = 1 ∧
+      ¬ (arithmeticCoordinatePullback (-1) s 1 (signedKernel (-1)) = signedKernel (-1) ∧
+        arithmeticCoordinatePullback 1 s 1 (signedKernel 1) = signedKernel 1) := by
+  dsimp only
+  refine ⟨arithmeticPacketFrame_det_one _ _, ?_⟩
+  rw [arithmeticCoordinatePullback_dual_preservation_iff _ one_ne_zero,
+    arithmeticChartAction_overlap_preserved_iff _ one_ne_zero]
+  norm_num
+
 /-- The recursive chart orbit of the same packet; no new transport is chosen. -/
 theorem arithmeticChartAction_iterate (s : ℂ) (t : ℝ) (n : ℕ) (z : CompactChart) :
     (arithmeticChartAction s t)^[n] z =
@@ -1227,6 +1432,10 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.compactReciprocalKernelValue_hasDerivAt
 #print axioms CompactDualSpectrum.compactReciprocalKernelValue_first_jet
 #print axioms CompactDualSpectrum.compactReciprocalKernelValue_preserved_iff
+#print axioms CompactDualSpectrum.arithmeticChartAction_overlap_preserved_iff
+#print axioms CompactDualSpectrum.arithmeticCoordinatePullback_dual_preservation_iff
+#print axioms CompactDualSpectrum.arithmeticKernel_joint_closure_iff_dual_preservation
+#print axioms CompactDualSpectrum.arithmeticPacket_det_one_not_dual_preserving
 #print axioms CompactDualSpectrum.arithmeticChartAction_overlap
 #print axioms CompactDualSpectrum.arithmeticCoordinatePullback_apply
 #print axioms CompactDualSpectrum.arithmeticCoordinatePullback_zero
@@ -1271,6 +1480,12 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.arithmeticPacketFrame_det_one
 #print axioms CompactDualSpectrum.arithmeticPacketFrame_root_character
 #print axioms CompactDualSpectrum.arithmeticPacketFrame_reciprocal_norm
+#print axioms CompactDualSpectrum.arithmeticPacketFrame_reciprocal_pairing
+#print axioms CompactDualSpectrum.arithmeticKernel_reciprocal_composition
+#print axioms CompactDualSpectrum.arithmeticKernel_self_composition
+#print axioms CompactDualSpectrum.arithmeticKernel_joint_closure_iff
+#print axioms CompactDualSpectrum.arithmeticSectionStateCandidate_reciprocal_composition
+#print axioms CompactDualSpectrum.arithmeticSectionStateCandidate_self_composition_defect
 #print axioms CompactDualSpectrum.reciprocalRoot_joint_return_pairings
 #print axioms CompactDualSpectrum.reciprocalRoot_joint_pairing_identification_iff
 #print axioms CompactDualSpectrum.reciprocalSectionResponse_calculation
@@ -1286,6 +1501,7 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.reciprocalRootResponse_eq_residual
 #print axioms CompactDualSpectrum.reciprocalRootResponse_constant
 #print axioms CompactDualSpectrum.reciprocalRootResponse_return_iff
+#print axioms CompactDualSpectrum.reciprocalRootResponse_return_iff_joint_pairing
 #print axioms CompactDualSpectrum.reciprocalRootAction_iterate
 #print axioms CompactDualSpectrum.reciprocalRootResponse_iterate_coefficient
 #print axioms CompactDualSpectrum.reciprocalRootResponse_loop_iff
@@ -1293,6 +1509,7 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.compactClosure_kernel_component
 #print axioms CompactDualSpectrum.compactClosure_operator_kernel
 #print axioms CompactDualSpectrum.compactClosure_constant_eq_one
+#print axioms CompactDualSpectrum.compactClosure_nonprojective
 #print axioms CompactDualSpectrum.compactClosure_constant_eq_root_coefficient
 #print axioms CompactDualSpectrum.compactClosure_section_evaluation
 #print axioms CompactDualSpectrum.compactClosure_section_pairing_defect_zero
@@ -1302,6 +1519,7 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.reciprocalRootResponse_closure_coefficient_defect
 #print axioms CompactDualSpectrum.reciprocalRootResponse_return_iff_closure_coefficient
 #print axioms CompactDualSpectrum.riemannHypothesis_of_reciprocal_root_response
+#print axioms CompactDualSpectrum.riemannHypothesis_of_joint_kernel_closure
 #print axioms CompactDualSpectrum.compactClosure_kernel_recursion
 #print axioms CompactDualSpectrum.compactClosure_construction_recursion
 #print axioms CompactDualSpectrum.compactClosure_regenerated_certificate

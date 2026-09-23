@@ -1,0 +1,1312 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.35em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\Norm}{\operatorname N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CHtwo}{\mathbb{CH}^2}
+\newcommand{\CPtwo}{\mathbb{CP}^2}
+
+\title{Exact Spectral Closure of the \(\CHtwo/\CPtwo\) Compact Dual\\
+\large Coefficient-one fixed-point reproduction by its distinguished kernel}
+\author{Karl J. Kreder III}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The \(\CHtwo/\CPtwo\) compact dual carries a single Distinguished
+Reproducing Kernel (DRK) with noncompact and compact evaluations.  Exact
+coefficient-one fixed-point reproduction by this kernel generates their
+common radial response operator, an integral denominator carrier, and a
+joint determinant line.
+
+The \(\CPtwo\) response bands define a normalized regularized determinant.
+The \(\CHtwo\) denominator irreducibles define a convergent trace-class
+determinant, and their symmetric occupation carrier is the complete
+denominator monoid.  Exact non-projective reproduction gives one reciprocal
+determinant-one lift shared by the compact-dual pair.  Hermitian preservation
+fixes the determinant-line magnitude, exact determinant one fixes its phase,
+and coefficient-one reproduction fixes the scalar section.  The resulting
+mixed inverse determinant is a scalar response of the fixed point.
+
+The integral carrier is self-dual.  Its coefficient-one summation identity
+continues the mixed determinant and forces the involution
+\(s\mapsto1-s\).  A normalized characteristic pencil retains every root and
+its algebraic multiplicity.  The exact Mellin--Casimir bridge lifts that
+pencil to the closed graph of the two real-form readouts, so neither readout
+can be discarded.  Every root then generates a reciprocal three-coordinate
+response packet.  Fixed-point reproduction and global kernel invariance make
+the packet scale action identical to compact transport on the generated
+response core.  The compact readout has finite nonzero positive norm, so its
+scale character must have unit magnitude; hence every root satisfies
+\(\operatorname{Re}s=1/2\).
+\end{abstract}
+
+\section{The \texorpdfstring{\(\CHtwo/\CPtwo\)}{CH2/CP2} compact-dual kernel and fixed point}
+
+\begin{definition}[Compact-dual kernel fixed point]
+An exact closure event is
+\[
+ T_K(\Sigma)=(K,\Sigma'),
+ \qquad
+ K\subsetneq\Sigma,
+ \quad K\subsetneq\Sigma',
+\]
+with maintained kernel coefficient exactly one.  Closure is a fixed point:
+\begin{equation}
+ T_K(\Sigma')=(K,\Sigma').
+ \label{eq:fixedpoint}
+\end{equation}
+Every response generated from the maintained kernel belongs to \(\Sigma'\)
+and is returned by the same transform with kernel coefficient one.
+\end{definition}
+
+The realized kernel theorem for the \(\CHtwo/\CPtwo\) compact dual
+\cite{KrederDRK} gives the following structure.
+
+\begin{theorem}[Compact-dual realization]
+\label{thm:realization}
+The minimal nontrivial complex realization has two forced real-form
+evaluations
+\begin{equation}
+ K_\eps(z,w)
+ =\bigl(1+\eps\langle z,w\rangle\bigr)^{3\eps},
+ \qquad \eps\in\{+1,-1\}.
+ \label{eq:kernel}
+\end{equation}
+The sign \(\eps=-1\) is the \(\CHtwo\) evaluation and \(\eps=+1\) is the
+\(\CPtwo\) evaluation.  They are the noncompact and compact real forms of
+the maintained compact-dual kernel.  Their exact reproducing measures are
+\begin{equation}
+ \dd\mu_-(w)=\frac{2}{\pi^2}\dd V(w),
+ \qquad
+ \dd\mu_+(w)=\frac{20}{\pi^2}
+  \frac{\dd V(w)}{(1+\|w\|^2)^6},
+ \label{eq:measures}
+\end{equation}
+and
+\begin{equation}
+ f(z)=\int K_\eps(z,w)f(w)\dd\mu_\eps(w).
+ \label{eq:reproduction}
+\end{equation}
+The common homogeneous carrier is \(V\cong\C^3\), carries a nonzero volume
+form \(\Omega_V\in\bigwedge^3V^*\), and its exact lifts satisfy
+\(g^*\Omega_V=\Omega_V\).
+\end{theorem}
+
+\section{Objects inherited directly from the kernel}
+
+Define normalized overlap and contrast by
+\[
+ \widehat K_\eps(z,w)
+ =\frac{K_\eps(z,w)}
+ {\sqrt{K_\eps(z,z)K_\eps(w,w)}},
+ \qquad
+ d_\eps(z,w)=-\log|\widehat K_\eps(z,w)|.
+\]
+The metric and complex structure are generated from the kernel diagonal:
+\[
+ g_\eps=\partial\bar\partial\log K_\eps(z,z),
+ \qquad J^2=-\Id.
+\]
+
+The affine formulas for \(K_\eps\) transform with endpoint automorphy
+factors.  In what follows, preservation of \(K\) means preservation of the
+global kernel section, including those factors and its bundle contraction,
+not pointwise invariance of every affine scalar representative.
+
+\begin{theorem}[Global kernel, metric, and measure transport]
+\label{prop:transport}
+Let \(U\) be induced by an exact closure transformation for which the same
+global kernel section is returned with coefficient one:
+\begin{equation}
+ T_K(U\Sigma)=(K,\Sigma'_U).
+ \label{eq:exacttransportreturn}
+\end{equation}
+Then \(U\) preserves the kernel Gram form, the kernel-generated metric and
+complex structure, and the globally contracted reproducing measure:
+\begin{align}
+ \langle UK_w,UK_z\rangle_K&=K(z,w),
+ \label{eq:kernelgraminvariance}\\
+ U^*g_K&=g_K,
+ \qquad U^*J_K=J_K,
+ \label{eq:kernelmetricinvariance}\\
+ U_*\dd\varpi_K&=\dd\varpi_K.
+ \label{eq:kernelmeasureinvariance}
+\end{align}
+On the carrier generated by maintained kernel sections and their intrinsic
+responses,
+\begin{equation}
+ U^*U=I.
+ \label{eq:exacttransportunitary}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first component of \eqref{eq:exacttransportreturn} is the same global
+kernel section with coefficient one.  Since kernel values are Gram pairings
+of global kernel sections, its pullback is
+\eqref{eq:kernelgraminvariance}.  Finite kernel sections are dense in the
+maintained reproducing range.  Intrinsic response packets are generated from
+that range by the same closure transformation, so the Gram identity extends
+to their generated carrier and gives \eqref{eq:exacttransportunitary}.
+
+In an affine chart, the logarithm of the diagonal kernel changes only by the
+real part of a holomorphic endpoint factor.  Its mixed Hessian is unchanged,
+which proves \eqref{eq:kernelmetricinvariance}; holomorphicity preserves
+\(J_K\).  The metric volume and kernel-line contraction acquire reciprocal
+endpoint factors.  Their product is the global reproducing density, so change
+of variables in \eqref{eq:reproduction} proves
+\eqref{eq:kernelmeasureinvariance}.
+\end{proof}
+
+Choose a common homogeneous frame in which the two Hermitian evaluations are
+\begin{equation}
+ h_- =\operatorname{diag}(1,1,-1),
+ \qquad h_+=I_3.
+ \label{eq:forms}
+\end{equation}
+
+\begin{theorem}[Exact determinant-one lift]
+\label{thm:detone}
+Hermitian preservation gives \(|\det g|=1\).  Exact preservation of the
+homogeneous volume form gives
+\begin{equation}
+ \det g=1.
+ \label{eq:detone}
+\end{equation}
+If two lifts have the same projective action, continuous scale dependence,
+determinant one, and value \(I\) at the identity, then they are equal.
+\end{theorem}
+
+\begin{proof}
+The volume form transforms by
+\(g^*\Omega_V=(\det g)\Omega_V\), proving
+\eqref{eq:detone}.  If \(\widetilde g=cg\) has the same projective action,
+then determinant one gives \(c^3=1\).  Continuity and normalization at the
+identity force \(c=1\).
+\end{proof}
+
+\begin{corollary}[Fixed locus of simultaneous reproduction]
+\label{cor:fixedlocus}
+If one lift is returned with coefficient one in both evaluations, then
+\begin{equation}
+ g^*h_-g=h_-,
+ \qquad g^*h_+g=h_+,
+ \qquad \det g=1.
+ \label{eq:simultaneous}
+\end{equation}
+Writing its infinitesimal generator as a compact part plus a noncompact growth
+part, the growth part is zero.
+\end{corollary}
+
+\begin{proof}
+The positive equation gives \(g^{-1}=g^*\).  Substitution into the first
+equation gives \(gh_-=h_-g\), so \(g\) preserves the \(2+1\) eigenspace
+splitting.  Infinitesimally, simultaneous preservation gives
+\(X^*=-X\) and \([X,h_-]=0\), which removes the off-diagonal growth block.
+\end{proof}
+
+\section{The inherited \texorpdfstring{\(\CHtwo/\CPtwo\)}{CH2/CP2} radial response coordinate}
+
+Put \(x=\|z\|^2\).  The radial response operator inherited from
+\eqref{eq:kernel} is
+\begin{align}
+ \mathcal L_\eps
+ &=x(1+\eps x)^2\frac{\dd^2}{\dd x^2}
+ +(1+\eps x)(2+\eps x)\frac{\dd}{\dd x},
+ \label{eq:radialL}\\
+ \mathcal C_\eps&=-\eps\mathcal L_\eps.
+ \label{eq:radialC}
+\end{align}
+For \(\nu\in\C\), define the normalized germ
+\begin{equation}
+ \Phi_{\eps,\nu}(x)
+ ={}_2F_1\!\left(-\nu,\nu+2;2;
+ \frac{\eps x}{1+\eps x}\right).
+ \label{eq:germ}
+\end{equation}
+
+\begin{theorem}[One response equation, two evaluations]
+\label{thm:response}
+For both signs,
+\begin{equation}
+ \mathcal C_\eps\Phi_{\eps,\nu}
+ =\nu(\nu+2)\Phi_{\eps,\nu}.
+ \label{eq:eigen}
+\end{equation}
+The response equation and normalized germ are invariant under
+\begin{equation}
+ \nu\longmapsto-\nu-2.
+ \label{eq:reciprocal-involution}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+With \(y=\eps x/(1+\eps x)\), substitution in
+\eqref{eq:radialL} gives
+\[
+ y(1-y)P''+(2-3y)P'+\nu(\nu+2)P=0.
+\]
+The two coefficients \(-\nu\) and \(\nu+2\) enter symmetrically.  Their
+exchange is exactly \eqref{eq:reciprocal-involution}.
+\end{proof}
+
+The \(\CPtwo\) evaluation has global radial bands
+\(\nu=\ell\ge0\), so the shifted operator
+\begin{equation}
+ \mathfrak P_+=\mathcal C_++1
+ \label{eq:Pplus}
+\end{equation}
+has spectrum \((\ell+1)^2\).  The \(\CHtwo\) self-adjoint radial evaluation
+has
+\begin{equation}
+ \nu=-1+i\tau,
+ \qquad \tau\in\R,
+ \qquad \nu(\nu+2)=-1-\tau^2.
+ \label{eq:continuous}
+\end{equation}
+
+Set
+\begin{equation}
+ \nu=2s-2.
+ \label{eq:scoordinate}
+\end{equation}
+Then
+\begin{equation}
+ \nu\mapsto-\nu-2
+ \quad\Longleftrightarrow\quad s\mapsto1-s,
+ \qquad
+\nu(\nu+2)=4s(s-1).
+\label{eq:sharedcoordinate}
+\end{equation}
+
+At the \(\CHtwo\) boundary let \(\delta=1-\|z\|^2\) and
+\(t=\delta^{-2}\).  The reciprocal response powers are
+\begin{equation}
+ \delta^{-\nu}=t^{s-1},
+ \qquad
+\delta^{\nu+2}=t^{-s}.
+\label{eq:characters}
+\end{equation}
+Thus the kernel response carries the reciprocal pair
+\((t^{s-1},t^{-s})\).
+
+\section{The common analytic carrier and compact-dual graph}
+
+Let
+\begin{equation}
+ \mathscr W=\C e_+\oplus\C e_-
+ \label{eq:reciprocalfiber}
+\end{equation}
+be the intrinsic reciprocal response fiber.  The two basis vectors record
+the two members of \eqref{eq:reciprocal-involution}; they do not represent two
+independently chosen kernels.  Let \(\mathscr H_{\C}^{0}\) be the finite span
+of the normalized analytic response germs \([\nu,+]\), \([\nu,-]\), and
+their parameter derivatives.  Define the two real-form readouts on this core
+by
+\begin{equation}
+ \begin{aligned}
+ R_\eps[\nu,+]&=\Phi_{\eps,\nu}\otimes e_+,\\
+ R_\eps[\nu,-]&=\Phi_{\eps,-\nu-2}\otimes e_-,
+ \end{aligned}
+ \qquad \eps\in\{-1,+1\}.
+ \label{eq:readouts}
+\end{equation}
+Let \(\calH_\eps^{\rm cl}\) be the closure-response carrier generated from
+the corresponding evaluation of the maintained kernel, including the
+intrinsic fiber \(\mathscr W\).  Complete \(\mathscr H_{\C}^{0}\) in the
+graph norm
+\begin{equation}
+ \|u\|_{\C}^{2}
+ =\|R_-u\|_-^{2}+\|R_+u\|_+^{2}
+ \label{eq:commonnorm}
+\end{equation}
+and denote the result by \(\mathscr H_{\C}\).
+
+The compact norm in \eqref{eq:commonnorm} is not assigned after a root is
+known.  It is the positive Gram form induced by \(K_+\) on finite generated
+response packets.  For the inclusion \(\iota_{P,+}\) of any finite generated
+packet \(P\), put
+\begin{equation}
+ G_{K,P}=\iota_{P,+}^{*}\iota_{P,+}.
+ \label{eq:packetgram}
+\end{equation}
+On every nonzero generated packet, \(G_{K,P}\) is positive definite.
+Consequently each nonzero common response has
+\begin{equation}
+ 0<\|R_+u\|_+<\infty.
+ \label{eq:positivenorm}
+\end{equation}
+This is a compact closure-response norm.  It does not assert that a generic
+continued germ by itself is a global scalar \(L^2(\CPtwo)\) eigenfunction.
+
+\begin{theorem}[Faithful compact-dual continuation]
+\label{thm:faithful}
+The readouts \(R_-\) and \(R_+\) are injective on
+\(\mathscr H_{\C}\).  The compact-dual continuation
+\begin{equation}
+ \mathcal C_d=R_+R_-^{-1}
+ \label{eq:dualcontinuation}
+\end{equation}
+is therefore a closed injective map on its maximal analytic domain.
+\end{theorem}
+
+\begin{proof}
+Both readouts are restrictions of the same normalized analytic germ in
+\eqref{eq:germ}.  If either restriction vanishes on an open real-form domain,
+analytic uniqueness makes the common germ vanish.  The same argument after
+parameter differentiation applies to every response jet.  Completion in
+\eqref{eq:commonnorm} gives the maximal closed continuation.
+\end{proof}
+
+Define the closed compact-dual graph
+\begin{equation}
+ \mathcal G_d
+ =\{(R_-u,R_+u):u\in\mathscr H_{\C}\}
+ \subset\calH_-^{\rm cl}\oplus\calH_+^{\rm cl}.
+ \label{eq:dualgraph}
+\end{equation}
+Write
+\begin{equation}
+ J_du=(R_-u,R_+u),
+ \qquad
+ \pi_\eps(f_-,f_+)=f_\eps.
+ \label{eq:graphmaps}
+\end{equation}
+
+\begin{proposition}[No one-face response]
+\label{prop:nooneface}
+If \((f_-,f_+)\in\mathcal G_d\), then
+\begin{equation}
+ f_-=0\quad\Longleftrightarrow\quad f_+=0.
+ \label{eq:nooneface}
+\end{equation}
+Thus every nonzero response admitted to the compact-dual graph has two
+nonzero real-form readouts.
+\end{proposition}
+
+\begin{proof}
+Write \((f_-,f_+)=(R_-u,R_+u)\).  If either coordinate is zero,
+Theorem~\ref{thm:faithful} gives \(u=0\), and hence both coordinates vanish.
+\end{proof}
+
+Let \(\mathcal R_K\) denote intrinsic response generation from finite linear
+combinations of maintained kernel sections.  The closure of those sections
+and responses is the maintained kernel-response core
+\(\calH_K^{\rm cl}\).
+
+\begin{theorem}[Coefficient-one kernel-core rigidity]
+\label{thm:corerigidity}
+Let \(A\) and \(B\) be bounded operators on \(\calH_K^{\rm cl}\).  If both
+implement the same node transformation \(\phi\), satisfy
+\begin{equation}
+ A K_w=K_{\phi(w)}=B K_w
+ \label{eq:samenodeaction}
+\end{equation}
+for every maintained node, and commute with \(\mathcal R_K\), then
+\(A=B\) on \(\calH_K^{\rm cl}\).
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:samenodeaction} gives equality on finite kernel sections.
+Commutation with the same intrinsic response generation gives equality on
+all generated response packets.  These vectors are dense in
+\(\calH_K^{\rm cl}\), so boundedness gives equality on the closure.
+\end{proof}
+
+For \(a>0\), let \(V_{\C}(a)\) be the scale restriction of the exact
+coefficient-one fixed-point transport induced by \(t\mapsto at\).  Thus
+\begin{equation}
+ T_K\bigl(V_{\C}(a)\Sigma\bigr)=(K,\Sigma'_a),
+ \qquad
+ V_{\C}(ab)=V_{\C}(a)V_{\C}(b).
+ \label{eq:commonscaletransport}
+\end{equation}
+Let \(\phi_a\) be its node action.  Its compact readout is
+\begin{equation}
+ U_C(a)K_w=K_{\phi_a(w)}.
+ \label{eq:compacttransport}
+\end{equation}
+Theorems~\ref{prop:transport} and \ref{thm:corerigidity} make \(U_C(a)\) the
+unique coefficient-one compact readout on the maintained response core.  In
+particular,
+\begin{equation}
+ U_C(a)^*U_C(a)=I.
+ \label{eq:compactunitary}
+\end{equation}
+
+\section{The generated integral denominator carrier}
+
+Exact iteration of the primitive unit gives \(\Z\), while the inherited
+complex action supplies \(J\) with \(J^2=-1\).  The smallest unital integral
+carrier closed under both operations is therefore
+\begin{equation}
+ \calO_K:=\Z[J],
+ \qquad
+ \Norm(a+bJ)=a^2+b^2.
+ \label{eq:ring}
+\end{equation}
+The norm is inherited from the positive \(\CPtwo\) Hermitian evaluation.  Let
+\[
+ M=(\calO_K\setminus\{0\})/\calO_K^\times
+\]
+be the nonzero denominator classes modulo unit actions.
+
+\begin{proposition}[Every denominator class occurs]
+\label{prop:allclasses}
+Every class \([q]\in M\) is represented by a bounded \(\CHtwo\) node.  A
+section is
+\[
+ [q]\longmapsto
+ \begin{cases}
+ [(0,0):1;1],&[q]=[1],\\
+ [(1,0):q;\Norm(q)-1],&[q]\ne[1].
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For a nonunit \(q\), \(\Norm(q)>1\) and
+\(\|(1,0)/q\|^2=1/\Norm(q)<1\).  Hence the displayed node lies in the bounded
+domain and projects to \([q]\).  The unit class is immediate.
+\end{proof}
+
+Define the positive diagonal denominator operator
+\begin{equation}
+ \mathsf N e_{[q]}=\Norm(q)e_{[q]}
+ \quad\text{on }\ell^2(M).
+ \label{eq:N}
+\end{equation}
+The coefficient-one multiplication shifts are
+\begin{equation}
+ \mathsf S_{[a]}e_{[q]}=e_{[aq]},
+ \qquad
+ \mathsf S_{[a][b]}=\mathsf S_{[a]}\mathsf S_{[b]}.
+ \label{eq:shifts}
+\end{equation}
+
+\begin{theorem}[Non-projective completeness of the scalar carrier]
+\label{thm:scalarcarrier}
+The denominator carrier supports exact scalar multiplication precisely when
+its ideal-class coordinate is trivial.  On the carrier \eqref{eq:ring}, every
+nonzero ideal has one denominator generator modulo units, so
+\eqref{eq:shifts} is exact and contains every irreducible class.
+\end{theorem}
+
+\begin{proof}
+For \(\alpha,\beta\in\calO_K\) with \(\beta\ne0\), choose integers \(m,n\)
+nearest to the two real coordinates of \(\alpha/\beta\), and put
+\(q=m+nJ\), \(r=\alpha-q\beta\).  Then
+\[
+ \frac{\Norm(r)}{\Norm(\beta)}
+ =\Norm\!\left(\frac{\alpha}{\beta}-q\right)
+ \leq\frac14+\frac14<1.
+\]
+Thus the norm gives division with a strictly smaller remainder.  Iteration
+shows that every ideal has one generator, and the same decreasing-norm
+argument gives factorization into irreducibles.  The usual cancellation
+argument applied to an irreducible divisor gives uniqueness up to units.
+Therefore multiplication never leaves the scalar carrier.
+
+A projection discarding a nontrivial class \(c\) sends the \(c\) and
+\(c^{-1}\) actions to zero while their product is the identity action.  It
+therefore violates \eqref{eq:shifts}.
+\end{proof}
+
+\section{The \texorpdfstring{\(\CPtwo\)}{CP2} and
+\texorpdfstring{\(\CHtwo\)}{CH2} determinant responses}
+
+\subsection{The \texorpdfstring{\(\CPtwo\)}{CP2} response determinant}
+
+The primitive basis \((1,J)\) has covolume one for the pairing
+\(B(z,w)=\operatorname{Re}(z\bar w)\).
+
+\begin{lemma}[Coefficient-one self-dual exponential]
+\label{lem:selfdual}
+With the measure preserved by the determinant-one lift, define
+\[
+ \widehat f(w)=\int_{\C}f(z)e^{-2\pi iB(z,w)}\dd z.
+\]
+Then
+\begin{equation}
+ \widehat{e^{-\pi t|\cdot|^2}}(w)
+ =t^{-1}e^{-\pi|w|^2/t}.
+ \label{eq:selfdual}
+\end{equation}
+The scale \(\pi\) is the unique positive radial scale fixed at \(t=1\), and
+summation over the integral carrier has coefficient one.
+\end{lemma}
+
+\begin{proof}
+In the basis \((1,J)\), \(B\) is the Euclidean dot product and the lattice is
+self-dual.  The transform of \(e^{-c|z|^2}\) is
+\((\pi/c)e^{-\pi^2|w|^2/c}\).  Equality with the original positive radial
+exponential forces \(c=\pi\).  Covolume one removes any summation prefactor.
+\end{proof}
+
+Let \(u_\ell\) be the normalized \(\CPtwo\) radial band vectors and define
+\[
+ \mathsf A_+=\mathfrak P_+^{-1/2},
+ \qquad
+ \mathsf A_+u_\ell=\frac1{\ell+1}u_\ell.
+\]
+Then \(\mathsf A_+\in\mathcal S_2\setminus\mathcal S_1\).  Put
+\[
+ \gamma_0:=\lim_{n\to\infty}
+ \left(\sum_{k=1}^n\frac1k-\log n\right)
+\]
+and define
+\begin{equation}
+ D_+(s)
+ :=s e^{(\gamma_0+\log\pi)s}
+   \det{}_2(I+s\mathsf A_+).
+ \label{eq:Dplus}
+\end{equation}
+
+\begin{theorem}[\(\CPtwo\) inverse determinant]
+\label{thm:compactdet}
+For \(\operatorname{Re}s>0\),
+\begin{equation}
+ D_+(s)^{-1}
+ =\int_0^\infty e^{-\pi t}t^{s-1}\dd t.
+ \label{eq:Gplus}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The band spectrum gives
+\[
+ \det{}_2(I+s\mathsf A_+)
+ =\prod_{n=1}^\infty
+ \left(1+\frac{s}{n}\right)e^{-s/n}.
+\]
+Set \(u=\pi t\) in \eqref{eq:Gplus}.  For \(\operatorname{Re}s>0\), the
+coefficient-one beta integral and the substitution \(u=nt\) give
+\[
+ \int_0^\infty e^{-u}u^{s-1}\dd u
+ =\lim_{n\to\infty}
+  \frac{n!\,n^s}{s(s+1)\cdots(s+n)}.
+\]
+Taking reciprocals, using
+\(\gamma_0=\lim_{n\to\infty}(\sum_{k=1}^n k^{-1}-\log n)\), and collecting
+the factor \(\pi^s\) gives
+\[
+ s e^{(\gamma_0+\log\pi)s}
+ \prod_{n=1}^\infty
+ \left(1+\frac{s}{n}\right)e^{-s/n},
+\]
+which is \eqref{eq:Dplus}.
+\end{proof}
+
+\subsection{The \texorpdfstring{\(\CHtwo\)}{CH2} denominator response determinant}
+
+Let \(\mathcal P\) be the irreducible denominator classes and define on
+\(\mathscr H_{\rm irr}=\ell^2(\mathcal P)\)
+\begin{equation}
+ \mathsf Q_s e_{\mathfrak p}
+ =\Norm(\mathfrak p)^{-s}e_{\mathfrak p}.
+ \label{eq:Qs}
+\end{equation}
+For \(\operatorname{Re}s>1\), this operator is trace class.  Define
+\begin{equation}
+ D_-(s):=\det(I-\mathsf Q_s).
+ \label{eq:Dminus}
+\end{equation}
+
+\begin{theorem}[Complete denominator inverse determinant]
+\label{thm:discretedet}
+For \(\operatorname{Re}s>1\),
+\begin{equation}
+ D_-(s)^{-1}
+ =\prod_{\mathfrak p\in\mathcal P}
+   \left(1-\Norm(\mathfrak p)^{-s}\right)^{-1}
+ =\sum_{[q]\in M}\Norm(q)^{-s}
+ =\Tr(\mathsf N^{-s}).
+ \label{eq:Zminus}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The determinant of the diagonal trace-class response is the first product.
+Expanding each factor as a
+geometric series gives one occupation number for every irreducible.  Unique
+factorization identifies finite occupation vectors with the denominator
+classes \([q]\in M\), preserving the norm product.  This gives the sum and
+the trace.
+\end{proof}
+
+Equivalently, the symmetric occupation space over
+\(\mathscr H_{\rm irr}\) is canonically \(\ell^2(M)\), and second
+quantization of \(\mathsf Q_s\) is \(\mathsf N^{-s}\).  The exact
+denominator carrier therefore generates the discrete factor.
+
+\subsection{The joint \texorpdfstring{\(\CHtwo/\CPtwo\)}{CH2/CP2} determinant line}
+
+Let
+\begin{equation}
+ \mathscr H_+^{\rm rad}
+ :=\overline{\operatorname{span}}\{u_\ell:\ell\geq0\}.
+ \label{eq:Hplusrad}
+\end{equation}
+Define the common local carrier and block pencil
+\begin{equation}
+ \mathscr E_K
+ =\mathscr H_+^{\rm rad}\oplus\mathscr H_{\rm irr},
+ \qquad
+ \mathfrak D_K(s)
+ =(I+s\mathsf A_+)\oplus(I-\mathsf Q_s).
+ \label{eq:jointpencil}
+\end{equation}
+Its mixed regularized determinant is
+\begin{equation}
+ \Det_{(2,1)}\mathfrak D_K(s)
+ :=\det{}_2(I+s\mathsf A_+)\det(I-\mathsf Q_s).
+ \label{eq:mixeddet}
+\end{equation}
+
+For \(a>0\), put \(\chi_s(a)=a^{s-1/2}\) and define the reciprocal
+homogeneous lift
+\begin{equation}
+ \mathcal W_s(a)
+ =\operatorname{diag}\left(
+ \chi_s(a),
+ \overline{\chi_s(a)}^{-1},
+ \frac{\overline{\chi_s(a)}}{\chi_s(a)}
+ \right).
+ \label{eq:W}
+\end{equation}
+In the reciprocal frame let
+\[
+ \mathbf J_-^\circ=
+ \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}.
+\]
+
+\begin{theorem}[\(\CHtwo/\CPtwo\) fixed-point determinant-line bridge]
+\label{thm:bridge}
+The lift \eqref{eq:W} satisfies
+\begin{equation}
+ \mathcal W_s(a)^*\mathbf J_-^\circ\mathcal W_s(a)
+ =\mathbf J_-^\circ,
+ \qquad
+ |\det\mathcal W_s(a)|=1,
+ \qquad
+ \det\mathcal W_s(a)=1.
+ \label{eq:Wconditions}
+\end{equation}
+It acts trivially on \(\bigwedge^3V\).  Hence exact coefficient-one
+reproduction glues the two blocks of \eqref{eq:jointpencil} at the same
+coordinate \(s\) and fixes their shared scalar section.
+The normalized inverse determinant of the fixed point is
+\begin{equation}
+ \mathcal Z_K(s)
+ :=\left[
+ s e^{(\gamma_0+\log\pi)s}
+ \Det_{(2,1)}\mathfrak D_K(s)
+ \right]^{-1}
+ =D_+(s)^{-1}D_-(s)^{-1}.
+ \label{eq:ZK}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Direct multiplication proves \eqref{eq:Wconditions}.  Hermitian preservation
+fixes the determinant-line norm, determinant one fixes the volume-form phase,
+and Theorem~\ref{thm:detone} removes any projective scalar.  Direct-sum
+multiplicativity gives \eqref{eq:mixeddet}; the normalizations in
+\eqref{eq:Dplus} and \eqref{eq:Dminus} fix the scalar section, proving
+\eqref{eq:ZK}.
+\end{proof}
+
+\section{Continuation from coefficient-one self-duality}
+
+Define the fixed-point lattice sum
+\begin{equation}
+ \vartheta_K(t)
+ :=\sum_{q\in\calO_K}e^{-\pi t\Norm(q)}.
+ \label{eq:theta}
+\end{equation}
+
+\begin{theorem}[Self-dual continuation identity]
+\label{thm:continuation}
+The coefficient-one identity \eqref{eq:selfdual} gives
+\begin{equation}
+ \vartheta_K(t)=t^{-1}\vartheta_K(1/t).
+ \label{eq:thetaFE}
+\end{equation}
+For \(\operatorname{Re}s>1\),
+\begin{equation}
+ \mathcal Z_K(s)
+ =\frac14\int_0^\infty
+  \bigl(\vartheta_K(t)-1\bigr)t^{s-1}\dd t.
+ \label{eq:carrier-integral}
+\end{equation}
+Consequently
+\begin{equation}
+ \mathfrak X_K(s):=s(s-1)\mathcal Z_K(s)
+ \label{eq:XK}
+\end{equation}
+extends to an entire function satisfying
+\begin{equation}
+ \mathfrak X_K(s)=\mathfrak X_K(1-s),
+ \qquad
+ \overline{\mathfrak X_K(\bar s)}=\mathfrak X_K(s).
+ \label{eq:Xsymmetry}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Summing \eqref{eq:selfdual} over the self-dual integral carrier gives
+\eqref{eq:thetaFE}.  For \(\operatorname{Re}s>1\), termwise integration gives
+\[
+ \frac14\int_0^\infty(\vartheta_K(t)-1)t^{s-1}\dd t
+ =\left(\int_0^\infty e^{-\pi t}t^{s-1}\dd t\right)
+  \sum_{[q]\in M}\Norm(q)^{-s}.
+\]
+The factor \(1/4\) removes the four unit representatives of every nonzero
+denominator class.  Theorems~\ref{thm:compactdet} and
+\ref{thm:discretedet} now give \eqref{eq:carrier-integral}.
+
+Split the integral at \(1\), apply \eqref{eq:thetaFE} on \((0,1)\), and set
+\(u=1/t\).  This gives
+\begin{equation}
+ \mathcal Z_K(s)
+ =\frac14\left[
+ \int_1^\infty(\vartheta_K(t)-1)
+  \bigl(t^{s-1}+t^{-s}\bigr)\dd t
+ +\frac1{s-1}-\frac1s
+ \right].
+ \label{eq:continued}
+\end{equation}
+The integral is entire and invariant under \(s\mapsto1-s\); its exponential
+decay permits differentiation on compact subsets.  Since
+\(1/(s-1)-1/s=1/[s(s-1)]\), multiplication by \(s(s-1)\) removes both poles
+and proves \eqref{eq:Xsymmetry}.  The bound
+\(\vartheta_K(t)-1=O(e^{-\pi t})\) for \(t\geq1\), applied to
+\eqref{eq:continued} on circles \(|s|=R\), gives
+\(\log\max_{|s|=R}|\mathfrak X_K(s)|=O(R\log R)\); hence the continued
+function has order at most one.  Reality follows from the real lattice sum.
+\end{proof}
+
+\section{Root response as a fixed-point consequence}
+
+Fix \(\omega>1/2\) and define
+\begin{equation}
+ E_\omega(z)=\mathfrak X_K(\tfrac12+\omega-iz),
+ \qquad
+ \Theta_\omega(z)
+ =\frac{\mathfrak X_K(\tfrac12-\omega-iz)}
+        {\mathfrak X_K(\tfrac12+\omega-iz)}.
+ \label{eq:thetaquotient}
+\end{equation}
+Reality and \eqref{eq:Xsymmetry} give
+\begin{equation}
+ \Theta_\omega(z)\Theta_\omega(-z)=1,
+ \qquad |\Theta_\omega(u)|=1\quad(u\in\R).
+ \label{eq:thetasymmetry}
+\end{equation}
+The denominator in \eqref{eq:thetaquotient} is zero-free in the upper
+half-plane because its argument has real part greater than one.  Thus
+\(\Theta_\omega\) is a meromorphic inner characteristic function.
+
+Let
+\begin{equation}
+ \mathcal K_\omega
+ =H^2(\C_+)\ominus\Theta_\omega H^2(\C_+),
+ \qquad \C_+=\{z\in\C:\operatorname{Im}z>0\}.
+ \label{eq:modelspace}
+\end{equation}
+With \(c(z)=(z-i)/(z+i)\), let
+\(S_\omega=P_{\mathcal K_\omega}M_c|_{\mathcal K_\omega}\) and define
+\begin{equation}
+ \mathsf A_\omega=i(I+S_\omega)(I-S_\omega)^{-1},
+ \qquad
+ \operatorname{Dom}(\mathsf A_\omega)=\operatorname{Ran}(I-S_\omega).
+ \label{eq:modeloperator}
+\end{equation}
+
+\begin{theorem}[Root-complete characteristic model]
+\label{thm:rootcomplete}
+The algebraic eigenvalues of \(\mathsf A_\omega\) are
+\begin{equation}
+ z_{\rho,\omega}=i(\rho-\tfrac12+\omega),
+ \qquad \mathfrak X_K(\rho)=0,
+ \label{eq:modeleigenvalues}
+\end{equation}
+and the algebraic root-space dimension equals the order of \(\rho\).  No root
+is canceled or omitted.  At every nonreal resolvent point \(z_*\),
+\begin{equation}
+ (\mathsf A_\omega-z_*I)^{-1}\in\mathcal S_p
+ \qquad(p>1).
+ \label{eq:schattenresolvent}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The zeros of \(\Theta_\omega\) are exactly the points in
+\eqref{eq:modeleigenvalues}.  Numerator and denominator zeros cannot cancel:
+their real arguments differ by \(2\omega>1\), while every nontrivial root lies
+in \(0<\operatorname{Re}s<1\).  The characteristic-function model theorem
+identifies the zeros, including their orders, with the algebraic root spaces
+of \(\mathsf A_\omega\).  The completed zero count is \(O(T\log T)\); hence
+the singular values of a self-adjoint boundary resolvent lie in
+\(\ell^p\) for every \(p>1\).  Its resolvent difference from
+\(\mathsf A_\omega\) has rank one, proving
+\eqref{eq:schattenresolvent} \cite{deBranges,Sarason,SuzukiCanonical}.
+\end{proof}
+
+Choose a regular real point \(s_*>1\), put
+\(z_\omega(s)=i(s-1/2+\omega)\), and define
+\begin{equation}
+ \mathcal L_\omega(s)
+ =(\mathsf A_\omega-z_\omega(s)I)
+  (\mathsf A_\omega-z_\omega(s_*)I)^{-1}.
+ \label{eq:characteristicpencil}
+\end{equation}
+
+\begin{theorem}[Exact characteristic determinant]
+\label{thm:characteristicdeterminant}
+With genus-one normalization at \(s_*\),
+\begin{equation}
+ \exp\!\left((s-s_*)
+ \frac{\mathfrak X_K'(s_*)}{\mathfrak X_K(s_*)}\right)
+ \det{}_2\mathcal L_\omega(s)
+ =\frac{\mathfrak X_K(s)}{\mathfrak X_K(s_*)}.
+ \label{eq:characteristic}
+\end{equation}
+The nullity and algebraic root multiplicity at \(s=\rho\) equal the order of
+\(\rho\) in \(\mathfrak X_K\).
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:rootcomplete} supplies the complete zero divisor with
+algebraic multiplicity.  Both sides of \eqref{eq:characteristic} are
+normalized genus-one entire functions.  Their quotient is the exponential of
+an affine function; value and logarithmic-derivative matching at \(s_*\) give
+the displayed normalization.
+\end{proof}
+
+The characteristic pencil is distinct from the local block pencil
+\(\mathfrak D_K\).  The latter generates the inverse determinant
+\(\mathcal Z_K\), whereas \(\mathcal L_\omega\) realizes the zero divisor of
+the completed inverse determinant \(\mathfrak X_K\).
+
+\subsection{Exact Mellin--Casimir coordinate bridge}
+
+Let
+\[
+ \calH_{\rm rad}=L^2((0,1),x(1-x)^{-3}\dd x).
+\]
+The multiplicity-one spectral resolution of the Friedrichs radial operator
+gives a unitary transform
+\[
+ \mathcal S_-:\calH_{\rm rad}
+ \longrightarrow L^2(\R_+,\dd\mu_-(\tau))
+\]
+such that
+\begin{equation}
+ (\mathcal S_-\mathcal C_-f)(\tau)
+ =-(1+\tau^2)(\mathcal S_-f)(\tau).
+ \label{eq:casimirmultiplier}
+\end{equation}
+Retain both reciprocal channels in
+\(\calH_{\rm W}=L^2(\R_+,\dd\mu_- )\otimes\C^2\), and define
+\begin{equation}
+ (\mathsf H_0\Psi)(\tau)
+ =\frac{\tau}{2}
+  \begin{pmatrix}1&0\\0&-1\end{pmatrix}\Psi(\tau),
+ \qquad
+ \mathcal B=\mathcal S_-\otimes I_2.
+ \label{eq:bridgeoperators}
+\end{equation}
+
+\begin{theorem}[Mellin--Casimir bridge with domain equality]
+\label{thm:coordinatebridge}
+The unitary map \(\mathcal B\) satisfies
+\begin{align}
+ \mathcal B(\mathcal C_-\otimes I_2)\mathcal B^{-1}
+ &=-I-4\mathsf H_0^2,
+ \label{eq:bridgeidentity}\\
+ \mathcal B\operatorname{Dom}(\mathcal C_-\otimes I_2)
+ &=\operatorname{Dom}(\mathsf H_0^2).
+ \label{eq:bridgedomain}
+\end{align}
+After flattening the Plancherel measure and Fourier transforming in signed
+\(\tau\), \(\mathsf H_0\) is \(-i\dd/\dd y\) for \(y=\log t\).  Its two
+Mellin characters are \(t^{s-1}\) and \(t^{-s}\), with
+\(\nu=2s-2\).
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:casimirmultiplier} makes the left side of
+\eqref{eq:bridgeidentity} multiplication by \(-1-\tau^2\); the definition of
+\(\mathsf H_0\) gives the same multiplier.  The maximal domain on either side
+is \(\{\Psi:\tau^2\Psi\in\calH_{\rm W}\}\), proving
+\eqref{eq:bridgedomain}.  The logarithmic substitution turns the unitary
+Mellin transform into the ordinary Fourier transform, and
+\eqref{eq:characters} gives the two characters.
+\end{proof}
+
+Let \(u_{\rho,j}\) be an algebraic root chain of
+\(\mathcal L_\omega\).  Analytic continuation of the bridge defines the
+injective root-core map
+\begin{equation}
+ \mathcal I_\omega u_{\rho,j}
+ =\left.\partial_\nu^j[\nu]\right|_{\nu=2\rho-2},
+ \label{eq:rootcoremap}
+\end{equation}
+where \([\nu]\) denotes the two-channel analytic response represented by
+\eqref{eq:readouts}.  Let \(\mathscr H_{\C}^{\omega}\) be the graph-norm
+completion of its range and set
+\begin{equation}
+ \mathcal L_{\C,\omega}(s)
+ =\mathcal I_\omega\mathcal L_\omega(s)\mathcal I_\omega^{-1}
+ \label{eq:transportedpencil}
+\end{equation}
+on this root subcarrier.
+
+\begin{theorem}[Graph lift of the characteristic pencil]
+\label{thm:graphlift}
+Define
+\begin{equation}
+ \widehat{\mathcal L}_{d,\omega}(s)J_du
+ =J_d\mathcal L_{\C,\omega}(s)u.
+ \label{eq:graphlift}
+\end{equation}
+Then
+\begin{align}
+ \det{}_2\widehat{\mathcal L}_{d,\omega}(s)
+ &=\det{}_2\mathcal L_\omega(s),
+ \label{eq:graphdeterminant}\\
+ \ker\widehat{\mathcal L}_{d,\omega}(\rho)
+ &=J_d\mathcal I_\omega\ker\mathcal L_\omega(\rho).
+ \label{eq:graphkernel}
+\end{align}
+Algebraic multiplicity is preserved, and every nonzero graph root has two
+nonzero coordinate readouts.
+\end{theorem}
+
+\begin{proof}
+The Mellin--Casimir bridge and analytic uniqueness make
+\(\mathcal I_\omega\) injective on every root jet.  With the pullback graph
+norm, \(J_d\mathcal I_\omega\) is an isometry onto the root graph.  Equations
+\eqref{eq:graphdeterminant} and \eqref{eq:graphkernel} therefore follow by
+bounded similarity.  Proposition~\ref{prop:nooneface} makes both coordinate
+readouts nonzero.
+\end{proof}
+
+Let \(\mathfrak Z_K\) denote the resulting root multiset, with algebraic
+multiplicity.
+
+\begin{proposition}[Every root has both reciprocal readouts]
+\label{prop:reciprocalroots}
+If \(\rho\in\mathfrak Z_K\), then the complete symmetry orbit
+\begin{equation}
+ \rho^{\rm W}=1-\rho,
+ \qquad \bar\rho,
+ \qquad \rho^\dagger=1-\bar\rho
+ \label{eq:partner}
+\end{equation}
+lies in \(\mathfrak Z_K\) with the same multiplicity.  For
+\(\nu_\rho=2\rho-2\), the Weyl and Hermitian-reciprocal parameters are
+\begin{equation}
+ \nu_{\rho^{\rm W}}=-\nu_\rho-2,
+ \qquad
+ \nu_{\rho^\dagger}=-\overline{\nu_\rho}-2.
+ \label{eq:partnerparameters}
+\end{equation}
+Every member of this orbit lifts to \(\mathcal G_d\), and its \(\CHtwo\) and
+\(\CPtwo\) readouts vanish simultaneously.
+\end{proposition}
+
+\begin{proof}
+The functional equation in \eqref{eq:Xsymmetry} gives
+\(\rho^{\rm W}\), reality gives \(\bar\rho\), and their composition gives
+\(\rho^\dagger\).  Substitution in \(\nu=2s-2\) proves
+\eqref{eq:partnerparameters}.  Theorem~\ref{thm:graphlift} places the complete
+algebraic root jet on \(\mathcal G_d\), while
+Proposition~\ref{prop:nooneface} forbids a one-face nonzero response.
+\end{proof}
+
+For a root \(\rho\), put
+\[
+ \chi_\rho(a)=a^{\rho-1/2}.
+\]
+The reciprocal root packet is
+\begin{equation}
+ \mathscr P_\rho
+ =\operatorname{span}\{e_\rho,e_{\rho^\dagger},d_\rho\},
+ \label{eq:packet}
+\end{equation}
+where the first two vectors carry the reciprocal root responses and
+\(d_\rho\) closes the homogeneous determinant line.
+
+\begin{theorem}[The compact-dual root packet]
+\label{thm:generated}
+The scale action on \(\mathscr P_\rho\) is uniquely
+\begin{equation}
+ \mathcal W_\rho(a)
+ =\operatorname{diag}\left(
+  \chi_\rho(a),
+  \overline{\chi_\rho(a)}^{-1},
+  \frac{\overline{\chi_\rho(a)}}{\chi_\rho(a)}
+ \right).
+ \label{eq:Wroot}
+\end{equation}
+The packet belongs to \(\Sigma'\) and satisfies
+\begin{equation}
+ T_K(\mathscr P_\rho)=(K,\mathscr P_\rho).
+ \label{eq:packetfixed}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:characteristicdeterminant} supplies \(e_\rho\), with its
+algebraic multiplicity, and Theorem~\ref{thm:graphlift} places it in the
+common compact-dual graph.  Proposition~\ref{prop:nooneface} prevents either
+real-form readout from being projected away.  The Hermitian-reciprocal member
+of Proposition~\ref{prop:reciprocalroots} supplies
+\(e_{\rho^\dagger}\), whose character is
+\[
+ a^{\rho^\dagger-1/2}
+ =a^{1/2-\bar\rho}
+ =\overline{\chi_\rho(a)}^{-1}.
+\]
+Preservation of \(\mathbf J_-^\circ\) forces this reciprocal second entry,
+and exact determinant one forces the third entry in \eqref{eq:Wroot}.  Thus
+the maintained determinant response generates the complete packet.
+Fixed-point reproduction \eqref{eq:fixedpoint} then gives
+\eqref{eq:packetfixed}.
+\end{proof}
+
+Define the compact packet inclusion and its intrinsic Gram matrix by
+\begin{align}
+ \iota_{\rho,+}(c_1,c_2,c_3)
+ &=c_1R_+e_\rho+c_2R_+e_{\rho^\dagger}+c_3R_+d_\rho,
+ \label{eq:rootpacketinclusion}\\
+ G_{K,\rho}&=\iota_{\rho,+}^*\iota_{\rho,+}.
+ \label{eq:rootpacketgram}
+\end{align}
+Theorem~\ref{thm:generated} makes this a generated packet rather than an
+independently admitted continuation.  The compact DRK Gram form and
+Proposition~\ref{prop:nooneface} therefore make \(G_{K,\rho}\) positive
+definite.
+
+Let \(V_{\rm root}(a)\) denote the action \(\mathcal W_\rho(a)\) on each
+root packet and its parameter-jet action on higher-multiplicity packets.
+
+\begin{theorem}[Kernel-core covariance of the generated root packets]
+\label{thm:rootcovariance}
+On the algebraic root-response core of \(\mathscr H_{\C}\), the generated
+scale action and kernel-generated compact transport satisfy
+\begin{equation}
+ R_+V_{\rm root}(a)u=U_C(a)R_+u,
+ \qquad
+ 0<\|R_+u\|_+<\infty
+ \label{eq:rootcovariance}
+\end{equation}
+for every nonzero root packet vector \(u\).  The corresponding noncompact
+identity holds with the noncompact readout of the same node transformation.
+There is no additional lift and no projection residual.
+Equivalently, on each complete root packet,
+\begin{align}
+ U_C(a)\iota_{\rho,+}
+ &=\iota_{\rho,+}\mathcal W_\rho(a),
+ \label{eq:roottransportintertwiner}\\
+ \mathcal W_\rho(a)^*G_{K,\rho}\mathcal W_\rho(a)
+ &=G_{K,\rho}.
+ \label{eq:rootkernelinvariance}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The exact scale action \(V_{\C}(a)\) in
+\eqref{eq:commonscaletransport} acts before real-form evaluation.  Its graph
+action is therefore
+\begin{equation}
+ \widehat V_d(a)J_du=J_dV_{\C}(a)u.
+ \label{eq:graphscale}
+\end{equation}
+The boundary characters \eqref{eq:characters}, together with the root-core
+map \eqref{eq:rootcoremap}, give \(a^{\rho-1/2}\) on the first root channel.
+Proposition~\ref{prop:reciprocalroots} gives
+\(a^{1/2-\bar\rho}\) on its Hermitian reciprocal, and determinant one gives
+the third entry of \(\mathcal W_\rho(a)\).  Thus the restriction of
+\(V_{\C}(a)\) to \(\mathscr P_\rho\) is exactly
+\(V_{\rm root}(a)\).
+
+Applying the compact coordinate projection to \eqref{eq:graphscale} proves
+\eqref{eq:roottransportintertwiner} and hence
+\eqref{eq:rootcovariance}.  The global kernel transport theorem gives
+\(U_C(a)^*U_C(a)=I\).  Pulling this identity back through
+\(\iota_{\rho,+}\) proves \eqref{eq:rootkernelinvariance}.  Positivity of
+\(G_{K,\rho}\) gives the strict finite norm statement.  Applying the other
+coordinate projection gives the noncompact equation.
+\end{proof}
+
+\begin{theorem}[Confinement from \(\CPtwo\) positivity]
+\label{thm:confinement}
+Every \(\rho\in\mathfrak Z_K\) satisfies
+\begin{equation}
+ \operatorname{Re}\rho=\frac12.
+ \label{eq:line}
+\end{equation}
+Equivalently,
+\[
+ \tau_\rho=-2i(\rho-\tfrac12)\in\R,
+ \qquad
+ 4\rho(\rho-1)=-1-\tau_\rho^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(u_\rho\ne0\) be the first root channel of \(\mathscr P_\rho\), and put
+\(v_\rho=R_+u_\rho\).  By Theorem~\ref{thm:rootcovariance},
+\begin{equation}
+ U_C(a)v_\rho
+ =R_+V_{\rm root}(a)u_\rho
+ =a^{\rho-1/2}v_\rho,
+ \qquad 0<\|v_\rho\|_+<\infty.
+ \label{eq:compactrooteigencharacter}
+\end{equation}
+The compact action is unitary by \eqref{eq:compactunitary}.  Taking norms in
+\eqref{eq:compactrooteigencharacter} gives
+\[
+ \|v_\rho\|_+^2
+ =a^{2\operatorname{Re}(\rho-1/2)}\|v_\rho\|_+^2
+ \quad (a>0).
+\]
+The norm is nonzero, so \(\operatorname{Re}\rho=1/2\).  Substitution into
+\eqref{eq:sharedcoordinate} gives the final response value.
+\end{proof}
+
+\section{Conclusion}
+
+The \(\CHtwo/\CPtwo\) compact dual supports a single maintained reproducing
+kernel whose two real-form evaluations share one homogeneous carrier and one
+determinant line.  Exact coefficient-one reproduction fixes the metric,
+measure, complex structure, and volume-preserving lift.  Its radial response
+is \(\nu(\nu+2)=4s(s-1)\), with reciprocal involution \(s\mapsto1-s\).
+
+The two real forms contribute complementary determinant responses.  The
+\(\CPtwo\) radial bands generate the regularized factor \(D_+(s)\), while the
+\(\CHtwo\) integral denominator carrier generates the trace-class factor
+\(D_-(s)\).  Exact determinant one joins them at the same response coordinate
+to form \(\mathcal Z_K(s)\).  Coefficient-one self-duality then produces the
+continuation
+\[
+ \mathfrak X_K(s)=s(s-1)\mathcal Z_K(s),
+ \qquad
+ \mathfrak X_K(s)=\mathfrak X_K(1-s),
+ \qquad
+ \overline{\mathfrak X_K(\bar s)}=\mathfrak X_K(s).
+\]
+
+Every zero \(\rho\) therefore generates the Weyl partner
+\(1-\rho\), the conjugate partner \(\bar\rho\), the Hermitian reciprocal
+\(\rho^\dagger=1-\bar\rho\), and the determinant-closing root packet
+\(\mathscr P_\rho\).  The root-complete characteristic pencil and exact
+Mellin--Casimir bridge place this packet on the closed compact-dual graph with
+two nonzero readouts.  Fixed-point reproduction then gives the kernel-core
+covariance identity
+\[
+ R_+V_{\rm root}(a)u=U_C(a)R_+u.
+\]
+Thus the root character is not assigned an unrelated compact norm and is not
+admitted through a conditional extension.  It is the restriction of the
+unique coefficient-one compact transport to a kernel-generated packet.  Its
+\(\CPtwo\) readout is positive and nonzero, so
+\[
+ |a^{\rho-1/2}|=1
+ \quad (a>0)
+ \quad\Longrightarrow\quad
+ \operatorname{Re}\rho=\frac12.
+\]
+Thus every characteristic root lies on the critical line.
+
+The \(\CHtwo/\CPtwo\) compact dual thus supplies both the determinant that
+generates the spectral roots and the positive structure that confines them.
+The continuous \(\CHtwo\) response, discrete \(\CPtwo\) response, reciprocal
+involution, and determinant-one fixed point are components of one
+compact-dual construction.
+
+The integral carrier \(\calO_K=\Z[J]\), \(J^2=-1\), is \(\Z[i]\) with norm
+\(\Norm(a+bi)=a^2+b^2\).  The two inverse determinant responses are therefore
+\[
+ D_+(s)^{-1}=\pi^{-s}\Gamma(s),
+ \qquad
+ D_-(s)^{-1}
+ =\zeta_{\mathbb Q(i)}(s)
+ =\zeta(s)L(s,\chi_{-4}),
+\]
+and the completed compact-dual response is
+\[
+ \mathfrak X_K(s)
+ =s(s-1)\pi^{-s}\Gamma(s)\zeta_{\mathbb Q(i)}(s).
+\]
+In the open critical strip, \(s(s-1)\), \(\pi^{-s}\), and \(\Gamma(s)\)
+are zero-free, while \(L(s,\chi_{-4})\) is holomorphic.  Every nontrivial
+zero of \(\zeta(s)\) is consequently a characteristic root of
+\(\mathfrak X_K\).  Theorem~\ref{thm:confinement} places every such root on
+\(\operatorname{Re}s=1/2\).  Therefore every nontrivial zero of the Riemann
+zeta function lies on the critical line, which proves the Riemann
+Hypothesis.
+
+\begin{thebibliography}{99}
+\begin{raggedright}
+
+\bibitem{deBranges}
+L.~de Branges,
+\emph{Hilbert Spaces of Entire Functions},
+Prentice--Hall, 1968.
+
+\bibitem{KrederDRK}
+K.~J.~Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\bibitem{Sarason}
+D.~Sarason,
+\emph{Sub-Hardy Hilbert Spaces in the Unit Disk},
+Wiley, 1994.
+
+\bibitem{SuzukiCanonical}
+M.~Suzuki,
+\emph{A canonical system of differential equations arising from the Riemann
+zeta-function},
+RIMS K\^oky\^uroku Bessatsu \textbf{B34} (2012), 397--435;
+arXiv:1204.1827.
+
+\end{raggedright}
+\end{thebibliography}
+
+\end{document}

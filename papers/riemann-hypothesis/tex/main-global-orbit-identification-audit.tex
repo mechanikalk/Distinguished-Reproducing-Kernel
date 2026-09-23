@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The Global Arithmetic Orbit Identification\\
+\large A fixed-width spectral obstruction and the unbounded requirement}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether a self-adjoint completion of the local arithmetic response
+can give the full compact-kernel orbit identity. For every fixed certified
+support width, its eigenvalue condition is a nonzero entire function of
+finite exponential type. A direct Jensen estimate bounds the number of
+distinct real eigenfrequencies of every completion by $O_X(T)$, uniformly
+in the boundary phase. The faithful arithmetic packet must retain at least
+$cT\log T$ distinct frequencies, already from the unconditionally known
+simple critical-line zeros of the Riemann zeta function. Consequently no
+fixed-width completion, and no finite direct sum of such completions,
+has the required global covariance. This rules out phase selection as a
+globalization of that construction. It does not rule out a genuinely
+unbounded-width compact transport. We identify the remaining positivity
+condition without assuming it and do not claim a proof of RH.
+\end{abstract}
+
+\section{The local operator and the requested identity}
+
+We use the exact arithmetic form $Q_X$ and its self-adjoint $L^2(I_X)$
+form operator $q_X$ from \cite{Local,Response}, where
+$I_X=(-X/2,X/2)$. Fix a width for which
+\begin{equation}
+ q_X\succeq\delta_X I,\qquad\delta_X>0. \label{eq:positive}
+\end{equation}
+The currently certified examples are $X=1,2$. The Hilbert space
+$\mathcal H_X=\Dom q_X^{1/2}$ has inner product $Q_X$, conjugate-linear
+in the first argument. Its minimal response is
+\[
+ S_Xh=-ih',\qquad\Dom S_X=C_c^\infty(I_X).
+\]
+Define the full inverse-operator vectors
+\begin{equation}
+ f_z=q_X^{-1}e^{izt},\quad
+ n_X=\norm{f_i}_Q=\norm{f_{-i}}_Q>0,\quad
+ \eta_+=f_i/n_X,\quad\eta_-=f_{-i}/n_X. \label{eq:fz}
+\end{equation}
+The adjoint eigenspace at $z$ is $\C f_z$, and the deficiency indices
+are $(1,1)$. All local self-adjoint completions have domains
+\begin{equation}
+ \Dom S_{X,\theta}=\Dom\overline S_X\dotplus
+                  \C(\eta_++e^{i\theta}\eta_-). \label{eq:domain}
+\end{equation}
+The compact-section embedding $D_X$ constructed in \cite{Local} is
+unitary from $\mathcal H_X$ onto its response chain. Thus
+$A_{X,\theta}=D_XS_{X,\theta}D_X^{-1}$ has exactly the same point
+spectrum on that chain. Its zero extension on the orthogonal complement
+adds no nonzero eigenfrequencies and is invisible to $D_Xg$.
+
+Let $g$ be the real even faithful packet supported in $[-1/4,1/4]$
+from \cite{Packet}. With
+$M(z)=\int e^{zt}g(t)\dd t$, it has
+\begin{equation}
+ M(z)\ne0\quad(|\operatorname{Re}z|<1),\qquad
+ \widehat g(\lambda)=M(i\lambda)>0\quad(\lambda\in\R). \label{eq:faithful}
+\end{equation}
+The proposed fixed-width identification is
+\begin{equation}
+ Q_X[g,e^{-itS_{X,\theta}}g]=C_g(t),\qquad
+ C_g(t)=Q[g,\tau_tg],\qquad t\in\R. \label{eq:target}
+\end{equation}
+The construction proves this only for $|t|<X-1/2$. Here we test the
+all-time assertion, not merely that local agreement.
+
+\section{An entire boundary characteristic}
+
+Set
+\begin{align}
+ B_\pm(z)&=Q_X[\eta_\pm,f_z]
+          =\int_{I_X}\overline{\eta_\pm(t)}e^{izt}\dd t,\label{eq:B}\\
+ P_{X,\theta}(z)&=(i-z)B_-(z)
+                    -e^{i\theta}(z+i)B_+(z). \label{eq:P}
+\end{align}
+The equality in \eqref{eq:B} uses $q_Xf_z=e^{izt}$, not a
+diagonal approximation to $q_X$.
+
+\begin{lemma}[Exact characteristic and its growth]\label{lem:entire}
+$P_{X,\theta}$ is entire and not identically zero. Its real zeros
+are exactly the eigenvalues of $S_{X,\theta}$. For $a=X/2$ and
+$b_X=\sqrt{X/\delta_X}$,
+\begin{equation}
+ |P_{X,\theta}(z)|\le2b_X(1+|z|)e^{a|\operatorname{Im}z|},
+ \qquad P_{X,\theta}(i)=-2i e^{i\theta}n_X. \label{eq:growth}
+\end{equation}
+Both bounds are uniform in $\theta$.
+\end{lemma}
+\begin{proof}
+The inverse $q_X^{-1}:L^2(I_X)\to\mathcal H_X$ is bounded. The
+$L^2$-valued function $z\mapsto e^{izt}$ is entire on a finite interval,
+so $f_z$ and $B_\pm(z)$ are entire. Equivalently this follows by
+differentiating the compact-support integral in \eqref{eq:B}.
+
+The adjoint domain has the unique decomposition
+$f_z=h+c_+\eta_++c_-\eta_-$, with $h\in\Dom\overline S_X$.
+Its Green form is
+\[
+ Q_X[S_X^*u,v]-Q_X[u,S_X^*v]
+   =2i(\overline{u_-}v_--\overline{u_+}v_+).
+\]
+Pairing first with $\eta_+$ and then with $\eta_-$ gives
+\[
+ c_+=\frac{z+i}{2i}B_+(z),\qquad
+ c_-=\frac{i-z}{2i}B_-(z).
+\]
+Thus $c_-=e^{i\theta}c_+$ is precisely $P_{X,\theta}(z)=0$.
+Since every adjoint eigenvector is a multiple of $f_z$, this is the
+eigenvalue condition. It also implies that all zeros of $P_{X,\theta}$
+are real, since a self-adjoint operator has no nonreal eigenvalues.
+
+Coercivity and normalization give $\norm{\eta_\pm}_2\le\delta_X^{-1/2}$.
+Consequently $\norm{\eta_\pm}_1\le b_X$ and
+$|B_\pm(z)|\le b_X e^{a|\operatorname{Im}z|}$. This proves the
+growth bound. Finally $f_i=n_X\eta_+$ gives $B_+(i)=n_X$.
+Substitution in \eqref{eq:P} proves its stated nonzero value at $i$.
+\end{proof}
+
+This uses the full infinite local inverse and domain, not the eigenvalues
+of a finite Galerkin section. No compact-resolvent assertion is needed
+in what follows: a bound on the point spectrum already suffices.
+
+\section{The fixed-width spectral count}
+
+\begin{theorem}[Uniform linear count]\label{thm:count}
+Let $N_{X,\theta}^{\rm pt}(T)$ be the number of distinct eigenvalues
+of $S_{X,\theta}$ in $[-T,T]$. For $T\ge0$,
+\begin{equation}
+ N_{X,\theta}^{\rm pt}(T)
+ \le\frac{X(T+3/2)+
+     \log\!\left(\dfrac{b_X(2T+4)}{n_X}\right)}{\log2}
+ =O_X(T+1). \label{eq:count}
+\end{equation}
+The implied constant may depend on the fixed metric $q_X$, but not
+on the boundary phase.
+\end{theorem}
+\begin{proof}
+Apply Jensen's formula to $P=P_{X,\theta}$ in a disk centered at $i$
+of radius $R=2(T+1)$. The center is not a zero by \eqref{eq:growth}.
+Every real zero $\lambda$ with $|\lambda|\le T$ satisfies
+$|\lambda-i|\le T+1=R/2$, so its contribution
+$\log(R/|\lambda-i|)$ is at least $\log2$.
+Zeros are counted with their analytic multiplicities by Jensen, which
+can only increase the bound needed for distinct eigenvalues. Therefore
+\[
+ N_{X,\theta}^{\rm pt}(T)\log2
+ \le \frac1{2\pi}\int_0^{2\pi}
+       \log|P(i+Re^{iu})|\dd u-\log|P(i)|.
+\]
+On this circle $|z|\le1+R$, $|\operatorname{Im}z|\le1+R$.
+Equation \eqref{eq:growth} bounds the right side by
+$a(1+R)+\log(b_X(2+R)/n_X)$. Substituting $R=2(T+1)$ gives
+\eqref{eq:count}. If a zero lies on the outer circle, use nearby
+radii and take the limit. No assertion that all zeros are simple is used.
+\end{proof}
+
+It is important to count distinct frequencies. The total arithmetic
+zero count, which includes multiplicities, would not by itself
+contradict \eqref{eq:count}: spectral weights could encode
+multiplicity at a single frequency. The following comparison uses a
+proven supply of distinct zeros.
+
+\section{No boundary phase gives the full arithmetic orbit}
+
+We make one external arithmetic input explicit. Conrey's 1989 theorem
+\cite{Conrey} proves a positive proportion of \emph{simple} zeta zeros
+on the critical line. With the Riemann--von Mangoldt count, also recalled
+there, its consequence needed here is
+\begin{equation}
+ \#\{\gamma\in(0,T):\zeta(1/2+i\gamma)=0,
+                \ \zeta'(1/2+i\gamma)\ne0\}\ge cT\log T
+ \label{eq:simplezeros}
+\end{equation}
+for some fixed $c>0$ and all sufficiently large $T$. This theorem is
+used as a classical test of the proposed spectral identification;
+we do not claim to rederive its number-theoretic proof from the compact
+kernel. In particular, it assumes neither RH nor simplicity of all zeros.
+
+\begin{theorem}[Fixed-width exclusion]\label{thm:exclusion}
+For every fixed certified $X>1/2$ and every $\theta$, the all-time
+identity \eqref{eq:target} is false.
+\end{theorem}
+\begin{proof}
+Assume \eqref{eq:target}. Its left side is a unitary covariance and
+is bounded by $Q_X[g,g]$. The faithful-packet theorem \cite{Packet}
+then forces the zeros of
+$\zeta_{\mathbb Q(i)}(s)=\zeta(s)L(s,\chi_{-4})$ onto the critical line.
+The same theorem and uniqueness of the Fourier transform of a finite
+measure identify the spectral measure of $g$ as
+\begin{equation}
+ \nu_g=\sum_\gamma m_\gamma M(i\gamma)^2\delta_\gamma,
+ \qquad m_\gamma>0. \label{eq:measure}
+\end{equation}
+Every term has positive mass by \eqref{eq:faithful}.
+
+For a self-adjoint operator a positive spectral atom at $\gamma$
+means that its spectral projection $E(\{\gamma\})g$ is a nonzero
+eigenvector at $\gamma$. Each simple critical-line zero counted in
+\eqref{eq:simplezeros} is also a zero of $\zeta_{\mathbb Q(i)}$:
+the Dirichlet factor is holomorphic there and cannot cancel it.
+A coincident Dirichlet zero only increases the positive mass.
+Thus $S_{X,\theta}$ must have at least $cT\log T$ distinct
+positive eigenvalues below $T$. This contradicts Theorem \ref{thm:count}.
+\end{proof}
+
+The contradiction does not assume RH as an input: RH is a consequence
+of the orbit identity being tested. The critical zeros used in the
+counting comparison already exist unconditionally. No zero ordinates
+are inserted into the constructed operator.
+
+\begin{corollary}[Finite assemblies do not repair the count]
+No finite orthogonal direct sum of fixed-width local response chains,
+with a vector in that sum, can realize the faithful arithmetic
+covariance. Unitary changes of compact coordinates and the addition
+of finitely many extra eigenfrequencies do not change this conclusion.
+\end{corollary}
+\begin{proof}
+The union of finitely many sets with counts $O_{X_j}(T+1)$ still has
+count $O(T+1)$. Every spectral atom of the vector belongs to this
+union. The positive measure \eqref{eq:measure} would require
+\eqref{eq:simplezeros}, giving the same contradiction.
+\end{proof}
+
+This does not exclude infinitely many coupled degrees of freedom, an
+unbounded-width limit, or other operators in the full compact section
+tower. The restriction comes from transporting the \emph{fixed-interval
+derivative with its single boundary phase}, not from the dimension
+or compactness of $\mathbb{CP}^2$.
+
+\section{What a global construction still must establish}
+
+The local compact synthesis was
+\begin{equation}
+ D_X=J_Z\mathcal C_Xq_X^{1/2},\qquad
+ E_X=J_W\mathcal C_XM_X^{1/2},\qquad F_X=D_X+E_X,
+ \qquad J_W^*J_Z=0. \label{eq:D}
+\end{equation}
+It realizes $\ip{D_Xh}{D_Xk}=Q_X[h,k]$ with exact mixed cancellation,
+\emph{after} \eqref{eq:positive} has been independently established.
+There is no missing normalization or boundary phase that removes
+Theorem \ref{thm:exclusion}. Replacing $X$ by infinity in
+\eqref{eq:D} would require positivity of the full arithmetic form
+before its positive square root could be taken.
+
+The arithmetic form $Q$ is defined on every compact test without
+assuming that positivity. At the level of abstract Hilbert-space
+realization, the following equivalence is exact:
+\begin{equation}
+ \begin{split}
+ &\text{a unitary orbit with covariance }C_g(t)\text{ for all }t\in\R\\
+ &\quad\Longleftrightarrow Q[h,h]\ge0\text{ for all }h\in C_c^\infty(\R)\\
+ &\quad\Longleftrightarrow
+   \text{RH for }\zeta(s)\text{ and }L(s,\chi_{-4}).
+ \end{split} \label{eq:equivalence}
+\end{equation}
+The forward implications and arithmetic equivalence are proved in
+\cite{Packet}. For the converse, complete the positive form modulo
+its null space. Exact translation invariance gives the strongly
+continuous unitary group $[h]\mapsto[\tau_t h]$, with orbit vector
+$[g]$. The global derivative is essentially self-adjoint by
+\cite{Response}. This proves existence of an abstract realization
+\emph{conditional on positivity}. It does not identify its origin
+with the native compact-kernel transport.
+
+One concrete formulation of the needed global estimate is supplied by
+the successive translated-packet Gram matrices. Take the known positive
+block $A$ and the new arithmetic covariance blocks $B,C$:
+\begin{equation}
+ \Gamma=\begin{pmatrix}A&B\\B^*&C\end{pmatrix},\qquad A>0,
+ \qquad \Gamma_{ij}=C_g(t_j-t_i). \label{eq:gram}
+\end{equation}
+These entries must be computed from the unchanged arithmetic expression.
+For vectors $u,v$,
+\begin{equation}
+ \begin{pmatrix}u\\v\end{pmatrix}^{\!*}\Gamma
+ \begin{pmatrix}u\\v\end{pmatrix}
+ =(u+A^{-1}Bv)^*A(u+A^{-1}Bv)
+       +v^*(C-B^*A^{-1}B)v. \label{eq:schur}
+\end{equation}
+Hence each such enlargement is positive precisely when
+$C-B^*A^{-1}B\succeq0$. The invertibility assumption in
+\eqref{eq:gram} is essential for this formula; a singular block
+requires the corresponding range condition and null-space quotient.
+Positivity of $A$ and $C$ separately does not establish this inequality.
+Off-diagonal cancellation must control the actual block $B$.
+
+No bound proving all these arithmetic Schur remainders nonnegative,
+and no independently defined compact transport proving the same global
+pairings, has been obtained here. Establishing either would resolve
+the abstract global orbit existence problem in \eqref{eq:equivalence};
+identifying a particular compact-kernel generator additionally requires
+an explicit domain-preserving intertwiner. The present result closes
+off the fixed-width phase-selection route, not the RH problem itself.
+
+\section{Checks and scope}
+
+The counting argument uses the full infinite operators and Jensen's
+formula; it is not extrapolated from numerical root counts. The external
+arithmetic input is precisely \eqref{eq:simplezeros}. The accompanying
+eight numerical regression tests check the characteristic signs and
+growth formulas against the independent model $q_X=I$ in ordinary
+$L^2(I_X)$. In that model $n_X^2=\sinh X$ and
+\[
+ P_{X,0}(z)=-\frac{4\cosh(X/2)}{n_X}\sin(Xz/2),\qquad
+ P_{X,\pi}(z)=\frac{4i\sinh(X/2)}{n_X}\cos(Xz/2).
+\]
+Their zeros are the expected periodic and antiperiodic derivative
+frequencies, respectively. These elementary frequencies are test data
+for the formulas, not arithmetic input to the construction. The tests
+are not numerical certificates of an infinite zero-count theorem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Local} K. J. Kreder III, \emph{Compact-Kernel Orbits of the
+Arithmetic Response}, companion note,
+\path{main-compact-kernel-local-orbits.tex}.
+\bibitem{Response} K. J. Kreder III, \emph{Unbounded Arithmetic Response
+and the Exhaustion Limit}, companion note,
+\path{main-unbounded-response-exhaustion.tex}.
+\bibitem{Packet} K. J. Kreder III, \emph{One Faithful Packet for
+Unbounded Arithmetic Closure}, companion note,
+\path{main-faithful-packet-cancellation.tex}.
+\bibitem{Conrey} J. B. Conrey, \emph{More than two fifths of the zeros
+of the Riemann zeta function are on the critical line}, Journal f\"ur
+die reine und angewandte Mathematik \textbf{399} (1989), 1--26,
+Theorem 1. \url{https://aimath.org/~kaur/publications/24.pdf}.
+\end{thebibliography}
+\end{document}

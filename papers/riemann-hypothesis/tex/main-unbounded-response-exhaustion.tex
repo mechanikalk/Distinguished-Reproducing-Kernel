@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Unbounded Arithmetic Response and the Exhaustion Limit\\
+\large Boundary defects and exact off-diagonal cancellation}
+\author{Karl J. Kreder III}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On every strictly positive support window, we construct the exact
+deficiency vectors of the arithmetic derivative response:
+$f_z=q_X^{-1}e^{izt}$. The minimal response has deficiency indices
+$(1,1)$, and all its unbounded self-adjoint completions are obtained by
+matching its two normalized boundary-defect vectors by a phase. This
+matching cancels the complete boundary form, not only its diagonal values.
+We then prove that, if the arithmetic form is positive on an unbounded
+exhaustion, the global response is essentially self-adjoint and every
+sequence of these local phase completions has the same strong-resolvent
+limit after the natural embeddings. No boundary phase survives that limit.
+The all-width positivity premise and compact-kernel identification remain
+unproved. An exact separated-packet formula makes the remaining
+large-displacement arithmetic cancellation explicit.
+\end{abstract}
+
+\section{The arithmetic metric and its minimal response}
+
+Inner products are conjugate-linear in the first variable.
+For $I_X=(-X/2,X/2)$, tests are zero extended to $\R$. Write
+\[
+ \widehat g(\xi)=\int_\R g(t)e^{-i\xi t}\dd t,\qquad
+ w(\xi)=2\bigl(\operatorname{Re}\psi(1/2+i\xi)-\log\pi\bigr),\qquad
+ a_\pm(g)=\int_{I_X}e^{\pm t/2}g(t)\dd t .
+\]
+For Gaussian prime-ideal powers set
+$x_e=m\log N\mathfrak p$, $\ell_e=\log N\mathfrak p$,
+$r_e=e^{-x_e/2}$. The exact arithmetic form is
+\begin{align}
+ Q_X[g,h]={}&\frac1{2\pi}\int_\R
+ w(\xi)\overline{\widehat g(\xi)}\widehat h(\xi)\dd\xi
+ +\overline{a_+(g)}a_-(h)+\overline{a_-(g)}a_+(h)\notag\\
+ &-\sum_{x_e<X}\ell_e r_e
+ \ip{g}{(\tau_{x_e}+\tau_{-x_e})h},\qquad
+ \tau_xh(t)=h(t-x).
+ \label{eq:Q}
+\end{align}
+Prime-ideal multiplicities are retained. This is the form $G_X-M_X$
+after the common diagonal anchor is cancelled. The mixed-Gram closure
+$F_X^*E_X=E_X^*E_X$, equivalently $E_X^*(F_X-E_X)=0$, remains required
+for its compact realization \cite{Cross}. No off-diagonal entries of
+\eqref{eq:Q} are deleted.
+
+Fix a window with the already established estimate
+\begin{equation}
+ Q_X[g]\ge\delta_X\norm{g}_{L^2(I_X)}^2,\qquad \delta_X>0.
+ \label{eq:coercive}
+\end{equation}
+This holds, in particular, at $X=1$ with $\delta_X=1/100$ and at
+$X=2$ with $\delta_X=10^{-6}$ by the all-mode certificates
+\cite{One,Width}. No claim of \eqref{eq:coercive} for unbounded widths
+is made here.
+
+The sine-basis formula from \cite{Width} writes the $L^2$ form operator as
+\begin{equation}
+ q_X=\operatorname{diag}\bigl(w(n\pi/X)\bigr)+V_X,
+ \qquad V_X=V_X^*\text{ bounded}.
+ \label{eq:q}
+\end{equation}
+It is the self-adjoint operator of the closed form \eqref{eq:Q};
+$q_X^{-1}$ is bounded by $\delta_X^{-1}$.
+The completion
+\[
+ \mathcal H_X=\overline{C_c^\infty(I_X)}^{\,Q_X}
+             =\Dom(q_X^{1/2})
+\]
+has inner product $Q_X$ and embeds continuously in $L^2(I_X)$.
+To see the core assertion, finite sine sums are dense in the
+logarithmically weighted form domain. They are $H^1_0$ functions and
+can be approximated by interior smooth cutoffs in $H^1$, hence in
+the weaker logarithmic form norm.
+
+Define the minimal response
+\begin{equation}
+ S_Xg=-ig',\qquad \Dom(S_X)=C_c^\infty(I_X)
+ \quad\text{in }\mathcal H_X.
+ \label{eq:minimal}
+\end{equation}
+Simultaneous translation invariance of \eqref{eq:Q}, differentiated
+while the translated supports stay inside $I_X$, proves
+$Q_X[S_Xg,h]=Q_X[g,S_Xh]$. Thus $S_X$ is densely defined, symmetric,
+and closable. It is unbounded: for a nonzero fixed test $g$, the
+logarithmic Fourier multiplier gives
+$\norm{e^{int}g}_Q^2\sim2\log n\,\norm{g}_2^2$ and
+$\norm{S_X(e^{int}g)}_Q/\norm{e^{int}g}_Q\sim n$.
+
+\section{The exact two boundary defects}
+
+For any $z\in\C$, put
+\begin{equation}
+ b_z(t)=e^{izt},\qquad f_z=q_X^{-1}b_z.
+ \label{eq:defect}
+\end{equation}
+These are full inverse-operator expressions, not inverses of truncated
+matrices. Each $f_z$ lies in $\Dom(q_X)\subset\mathcal H_X$.
+
+\begin{theorem}[Explicit deficiency spaces]\label{thm:deficiency}
+For every $z\in\C$,
+$S_X^*f_z=zf_z$, and this eigenspace is one-dimensional.
+In particular the deficiency indices of $S_X$ are $(1,1)$, with
+\begin{equation}
+ \ker(S_X^*-i)=\C q_X^{-1}e^{-t},\qquad
+ \ker(S_X^*+i)=\C q_X^{-1}e^t.
+ \label{eq:deficiencypair}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For an interior test,
+\[
+ Q_X[S_Xg,f_z]
+ =\int_{I_X} i\overline{g'(t)}e^{izt}\dd t
+ =z\int_{I_X}\overline{g(t)}e^{izt}\dd t
+ =zQ_X[g,f_z].
+\]
+Thus $f_z$ is in the adjoint domain with the stated eigenvalue.
+It is nonzero because $q_X^{-1}$ is injective.
+
+Conversely, if $S_X^*f=zf$, the continuous test functional
+$g\mapsto Q_X[g,f]$ is a distributional pairing with a density $u_f$
+on the open interval. The adjoint equation says
+$-iu_f'=zu_f$. Every distributional solution on an interval is
+$u_f=c e^{izt}$. Since $q_Xf_z=b_z$, this gives
+$Q_X[g,f-cf_z]=0$ for all tests. Their density in $\mathcal H_X$
+proves $f=cf_z$.
+\end{proof}
+
+Reflection $t\mapsto-t$ commutes with $q_X$, so
+$\norm{f_i}_Q=\norm{f_{-i}}_Q=:n_X>0$.
+Set $\eta_\pm=f_{\pm i}/n_X$.
+The direct-sum adjoint-domain decomposition is
+\[
+ \Dom(S_X^*)=\Dom(\overline S_X)
+             \dotplus\C\eta_+\dotplus\C\eta_- .
+\]
+It is a decomposition in the adjoint graph norm; the two deficiency
+vectors need not be orthogonal in $Q_X$.
+
+\begin{theorem}[All local unbounded completions]\label{thm:extensions}
+For each $\theta\in\R/(2\pi\mathbb Z)$, define
+\begin{align}
+ \Dom(S_{X,\theta})
+ &=\Dom(\overline S_X)\dotplus
+   \C(\eta_++e^{i\theta}\eta_-), \label{eq:extensiondomain}\\
+ S_{X,\theta}\bigl(g+c(\eta_++e^{i\theta}\eta_-)\bigr)
+ &=\overline S_Xg+ic\eta_+-ic e^{i\theta}\eta_- .
+ \label{eq:extensionaction}
+\end{align}
+These are precisely all self-adjoint extensions of $S_X$.
+\end{theorem}
+\begin{proof}
+For adjoint-domain vectors with defect coefficients $c_\pm,d_\pm$,
+the full boundary form is
+\begin{equation}
+ Q_X[S_X^*f,h]-Q_X[f,S_X^*h]
+ =2i(\overline{c_-}d_--\overline{c_+}d_+).
+ \label{eq:green}
+\end{equation}
+Terms involving $\Dom(\overline S_X)$ vanish by adjointness.
+Mixed defect terms vanish because their eigenvalues are $i$ and $-i$;
+the diagonal terms give \eqref{eq:green}.
+The substitution $c_-=e^{i\theta}c_+$ and
+$d_-=e^{i\theta}d_+$ cancels the form for every pair.
+These are exactly the maximal neutral lines in this two-dimensional
+boundary form. Equivalently, the von Neumann extension theorem
+\cite{DLMF} identifies them with all unitary maps from
+$\C\eta_+$ to $\C\eta_-$, proving self-adjointness and completeness.
+\end{proof}
+
+This constructs genuinely unbounded operators, not merely Hermitian
+finite sections. However, $\theta$ is not a new DRK parameter: it is
+the unresolved boundary choice created by retaining a finite support
+window. No value is selected as the arithmetic answer.
+The boundary cancellation in \eqref{eq:green} is distinct from the
+mixed-Gram closure $E_X^*(F_X-E_X)=0$. It makes the response
+self-adjoint in the already positive arithmetic metric; it does not
+construct $F_X,E_X$ from compact-kernel transport or prove that metric
+positive at other widths.
+
+There is an exact real-eigenvalue test, expressed through the same inverse.
+For real $\lambda$, $f_\lambda$ lies in the domain
+\eqref{eq:extensiondomain} precisely when
+\begin{equation}
+ (i-\lambda)Q_X[\eta_-,f_\lambda]
+ =e^{i\theta}(\lambda+i)Q_X[\eta_+,f_\lambda].
+ \label{eq:eigencondition}
+\end{equation}
+Indeed, pairing $f_\lambda$ against the two defects in
+\eqref{eq:green} gives
+$c_+=(\lambda+i)Q_X[\eta_+,f_\lambda]/(2i)$ and
+$c_-=(i-\lambda)Q_X[\eta_-,f_\lambda]/(2i)$.
+This is a boundary spectral equation, not an identification with
+arithmetic zeros.
+
+\section{An all-mode computation of a defect vector}
+
+At width one we compute an approximation to $f_i=q_1^{-1}e^{-t}$
+using outward-rounded Arb arithmetic. Let $\phi_n$ be the normalized
+Dirichlet sine basis, $k_n=n\pi/X$, $p_n=(-1)^n$. For real $\sigma$,
+\begin{equation}
+ b_{\sigma,n}
+ =\ip{\phi_n}{e^{\sigma t}}
+ =\sqrt{2/X}\,e^{-\sigma X/2}
+   \frac{k_n(1-p_ne^{\sigma X})}{k_n^2+\sigma^2}.
+ \label{eq:sourcecoefficients}
+\end{equation}
+Use $\sigma=-1$ for $f_i$ and reflect for $f_{-i}$.
+The script solves the finite Galerkin equations and takes exact dyadic
+midpoints as coefficients of $v_N$. It then bounds the residual
+$r=e^{-t}-q_1v_N$ in every sine mode.
+
+A sharper inverse bound is available from the earlier width-one
+certificate. Split at mode 64. It proves
+\[
+ q_1=\begin{pmatrix}q_{00}&B\\B^*&q_{11}\end{pmatrix}
+ \succeq
+ \widetilde q=\begin{pmatrix}q_{00}&B\\B^*&bI\end{pmatrix}>0,
+ \quad b=\tfrac53,\quad
+ q_{00}-b^{-1}BB^*\succeq\delta I,\quad\delta=\tfrac1{100}.
+\]
+Consequently
+\begin{equation}
+ \norm{f_i-v_N}_Q^2
+ =\ip{r}{q_1^{-1}r}
+ \le b^{-1}\norm{r_1}_2^2+
+       \delta^{-1}\norm{r_0-b^{-1}Br_1}_2^2.
+ \label{eq:inversebound}
+\end{equation}
+This follows by inverting the positive block matrix $\widetilde q$
+and using $q_1^{-1}\preccurlyeq\widetilde q^{-1}$.
+It retains the off-diagonal $B$ rather than replacing the inverse
+by only $\delta^{-1}I$.
+
+For the omitted modes, the proved expansion from \cite{Width} is
+$q_{mn}=\nu_m/n+O(d_m/n^2)$ within each parity for $n\ge2m$.
+Equation \eqref{eq:sourcecoefficients} has a $1/n$ leading term
+and an explicit $O(n^{-3})$ remainder. Thus, after mode
+$K\ge2\max(N,64)$,
+\[
+ r_n=\rho_p/n+\epsilon_n,\quad|\epsilon_n|\le D_p/n^2
+ \quad(p=(-1)^n).
+\]
+The corresponding squared tail is bounded by
+\[
+ \sum_{n>K}|r_n|^2
+ \le\sum_{p=\pm1}\left(\frac{2|\rho_p|^2}{K}
+              +\frac{2D_p^2}{3K^3}\right).
+\]
+For the $m$th component of $Br_1$, the omitted absolute error is at most
+\begin{equation}
+ \frac{|\nu_m\rho_p|}{K}
+ +\frac{|\nu_m|D_p+d_m|\rho_p|}{2K^2}
+ +\frac{d_mD_p}{3K^3}.
+ \label{eq:projectedtail}
+\end{equation}
+These estimates include every residual mode. They are implemented in
+\path{certify_response_deficiency.py}. The saved coefficient mantissas
+and binary exponents specify the finite approximation exactly.
+The bounds may be conservative; the numerical calculation is not used
+to replace the domain proof of Theorem \ref{thm:deficiency}.
+
+With $N=128$, 40 Gamma terms and 160-bit Arb precision, the saved
+certificates give the following outward-rounded bounds:
+\begin{center}
+\begin{tabular}{rrcc}
+\toprule
+$N$ & $K$ & $\norm{f_i-v_N}_Q$ at most & enclosure for $\norm{f_i}_Q$\\
+\midrule
+128 & 8192  & 4.055518 & $[2.577931,\,6.633449]$\\
+128 & 65536 & 3.990116 & $[2.577931,\,6.568047]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These error bounds include the full infinite tail but are larger than
+the approximate vector norm. They establish a controlled approximation,
+not high relative accuracy. The positive norm lower bound is obtained
+variationally from
+$|\ip{e^{-t}}{v_N}_{L^2}|/\norm{v_N}_Q$, not by subtracting the error
+from $\norm{v_N}_Q$.
+
+\section{The global response has no boundary parameter}
+
+We now distinguish an unbounded operator on one fixed support window
+from a solution on unbounded support widths.
+
+\begin{theorem}[Global essential self-adjointness]\label{thm:global}
+Assume $Q$ is nonnegative on all of $C_c^\infty(\R)$.
+Let $\mathcal H_Q$ be its completion after quotienting the null space,
+with canonical map $D:g\mapsto[g]$.
+The minimal operator
+\[
+ S[Dg]=D(-ig'),\qquad \Dom(S)=D C_c^\infty(\R)
+\]
+is essentially self-adjoint. Its closure $A$ is the unique generator
+of $U(t)Dg=D\tau_tg$, with $U(t)=e^{-itA}$.
+\end{theorem}
+\begin{proof}
+Translation invariance makes $U(t)$ an isometric group; continuity
+follows from test-topology continuity of $Q$. Differentiating a
+translated null test shows that its derivative is also null, so $S$
+is well-defined and symmetric.
+
+Let $S^*f=zf$ for $\operatorname{Im}z\ne0$. As in
+Theorem \ref{thm:deficiency}, the continuous functional
+$g\mapsto\ip{Dg}{f}_{\mathcal H_Q}$ has the distributional form
+$c\int\overline{g(u)}e^{izu}\dd u$. Therefore
+\[
+ \ip{D\tau_tg}{f}_{\mathcal H_Q}
+ =e^{izt}\ip{Dg}{f}_{\mathcal H_Q}.
+\]
+But its absolute value is at most
+$\norm{Dg}\norm{f}$ for every real $t$.
+The exponential is unbounded in one time direction. Hence the
+functional is zero, and density gives $f=0$.
+Both global deficiency spaces vanish. Thus $S$ is essentially
+self-adjoint. Differentiation of the translation group identifies
+its generator with the closure of $S$.
+\end{proof}
+
+Unlike the finite interval, the full line admits no nonzero bounded
+functional represented by $e^{-t}$ or $e^t$. This removes the endpoint
+defects; it does not supply the positivity premise.
+
+\begin{theorem}[Phase-independent strong-resolvent limit]\label{thm:limit}
+Suppose $X_j\uparrow\infty$ and each $Q_{X_j}$ satisfies
+\eqref{eq:coercive}, with no uniform lower bound required.
+Embed $\mathcal H_{X_j}$ isometrically in the global completion.
+For any phases $\theta_j$, extend $S_{X_j,\theta_j}$ by zero on the
+orthogonal complement of that embedded space, calling the result $A_j$.
+Then
+\begin{equation}
+ (A_j-z)^{-1}\longrightarrow(A-z)^{-1}\quad\text{strongly},
+ \qquad z\in\C\setminus\R.
+ \label{eq:limit}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Exact support consistency supplies the embeddings and global positivity.
+For every compact test $g$, all sufficiently large $j$ contain its
+support and have $A_jDg=ADg=D(-ig')$, irrespective of $\theta_j$.
+For $v=(A-z)Dg$, this gives
+$(A_j-z)^{-1}v=Dg=(A-z)^{-1}v$ eventually.
+By Theorem \ref{thm:global}, the tests are an operator core for $A$,
+so these $v$ form a dense subset. The uniform resolvent bound
+$\norm{(A_j-z)^{-1}}\le|\operatorname{Im}z|^{-1}$ extends convergence
+to the entire Hilbert space.
+\end{proof}
+
+Thus boundary-phase selection is not an additional obstruction once an
+unbounded positive exhaustion exists. This is strong-resolvent
+convergence, not norm-resolvent convergence or determinant convergence.
+It does not by itself identify $A$ with an operator on the compact
+tensor carrier.
+
+\section{The remaining large-displacement cancellation}
+
+There is an exact scalar test of the missing global transport. Let $g$
+be a real even smooth test supported in $[-r,r]$. Set
+\[
+ R_g(u)=\int_\R g(v)g(v-u)\dd v,\qquad
+ m_g(a)=\int_\R e^{av}g(v)\dd v,\qquad
+ C_g(t)=Q[g,\tau_tg].
+\]
+Here $Q$ on arbitrary pairs is the arithmetic expression, whether or
+not global positivity has been proved.
+
+\begin{proposition}[Separated-packet identity]\label{prop:separated}
+For $t>2r$,
+\begin{equation}
+ \boxed{
+ C_g(t)=m_g(1/2)^2 e^{t/2}
+ -\sum_e\ell_e e^{-x_e/2}R_g(t-x_e)
+ -\sum_{j=1}^\infty m_g(j+1/2)^2e^{-(j+1/2)t}.}
+ \label{eq:separated}
+\end{equation}
+The prime sum is finite at each $t$: only $|t-x_e|<2r$ contributes.
+\end{proposition}
+\begin{proof}
+Away from zero the Gamma distribution equals
+$-[2\sinh(|u|/2)]^{-1}$, by the digamma translation-difference identity.
+For separated supports, its pairing is consequently
+\[
+ -\int R_g(u)\frac{\dd u}{2\sinh((t-u)/2)}
+ =-\sum_{j=0}^\infty m_g(j+1/2)^2e^{-(j+1/2)t}.
+\]
+The endpoint term is
+$m_g(1/2)^2(e^{t/2}+e^{-t/2})$.
+Its negative-exponent half cancels the $j=0$ Gamma term exactly.
+The term $\tau_{-x_e}\tau_tg$ gives $R_g(t-x_e)$;
+$\tau_{x_e}\tau_tg$ has disjoint support.
+This proves \eqref{eq:separated}.
+The series converges since
+$|m_g(a)|\le\norm{g}_1e^{ra}$ and $t>2r$.
+\end{proof}
+
+Any exact global unitary realization necessarily satisfies
+\begin{equation}
+ |C_g(t)|\le Q[g]\qquad(t\in\R), \label{eq:offdiagbound}
+\end{equation}
+by Cauchy--Schwarz on the two translated response vectors.
+Thus \eqref{eq:separated} identifies the actual large-distance
+off-diagonal cancellation: the weighted prime packet and the
+specified Gamma tail must leave a uniformly bounded residual after
+the $e^{t/2}$ term is included.
+No additional subtraction coefficient is free.
+Condition \eqref{eq:offdiagbound} is a necessary two-vector test;
+it is not asserted here to replace all finite Gram positivity tests.
+
+Every local extension in Theorem \ref{thm:extensions} has its own bounded
+unitary covariance. It agrees with $C_g(t)$ while the entire translated
+support stays inside that local interval: the path $\tau_tg$ then lies
+in the common test domain and solves the same generator equation.
+Agreement at arbitrary displacement is a separate requirement.
+The existence of the local unitary group therefore cannot be used to
+declare \eqref{eq:offdiagbound} true for the arithmetic expression.
+
+\section{Status of the unbounded construction}
+
+The exact fixed-window unbounded operator family, its defect vectors,
+and its full boundary cancellation are constructed. Under all-width
+positivity, the infinite response is uniquely self-adjoint and the
+local phase completions converge to it independently of phase.
+The common-anchor and mixed-Gram cancellations are retained throughout.
+
+What is not proved is positivity on an unbounded exhaustion, or the
+compact-kernel synthesis that would prove it directly.
+Equation \eqref{eq:separated} gives a concrete test that any such
+transport must satisfy at all displacements.
+No boundary phase is chosen, no arithmetic roots are inserted, and
+no finite cutoff is called the global solution.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{One} K. J. Kreder III,
+\emph{The Arithmetic Orthogonal Remainder: A certified construction
+at support width one}, companion note, 2026.
+\bibitem{Width} K. J. Kreder III,
+\emph{Width Exhaustion and Compact-Kernel Transport}, companion note, 2026.
+\bibitem{Cross} K. J. Kreder III,
+\emph{Off-Diagonal Closure and the Arithmetic Response Operator},
+companion note, 2026.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\S1.18(ix), self-adjoint extensions of a symmetric operator,
+\url{https://dlmf.nist.gov/1.18.ix}.
+\end{thebibliography}
+\endgroup
+\end{document}
