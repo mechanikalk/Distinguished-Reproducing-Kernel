@@ -127,7 +127,8 @@ example : ‖(-1 : ℂ)‖ = 1 :=
 #print axioms GeneratedResponse.closedHistory_lam
 #print axioms GeneratedResponse.unit_scalar_of_wellPosed
 #print axioms GeneratedResponse.exists_closedHistory_of_wellPosed
-#print axioms GeneratedResponse.selection_on_chart
+#print axioms GeneratedResponse.kernelOnly_state_response_zero
+#print axioms GeneratedResponse.content_beyond_kernel_of_response
 #print axioms ClosedHistory.gram
 #print axioms ClosedHistory.eigen
 #print axioms ClosedHistory.norm_lam

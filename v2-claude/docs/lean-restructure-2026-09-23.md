@@ -179,53 +179,29 @@ that subspace is in dimension two with no count hypothesis
 (`ClosedHistory.chart_dimension`). A separate "law on a closed history" was
 added and then removed as redundant with `ClosedHistory.dimension_two`.
 
-### Fifth pass: C7 proved, the count computed
+### Fifth and sixth passes, corrected by review
 
-`GeneratedResponse` proves C7 on the produced line from the DRK admission
-rule. Under a unit-scalar return the states closure produces from the seed
-form the phase orbit; that orbit is an `AdmittedDomain` with a
-`ReproductiveBranch` (generated, not supplied); its admitted variations at
-the seed lie in `ℂ·u` and include `i·u`; so the closure-generated response
-is `ℂ·u`. `closedHistory` therefore has no C7 field left to supply.
-`selection_on_chart` combines this with `ChartDimension`: the generated
-response equals the ball chart's horizontal subspace iff `m + 1 = 2`.
+The fifth pass claimed C7 proved from generated admission and the sixth
+claimed the geometry closed with nothing cited. The September 23 review
+found four substantive errors: the two-point condition was vacuous (the
+basepoint and the response directions were one vector), the generated domain
+was the phase circle rather than anything the recursion produces, the line
+it produced was the radial/phase line through the point (C5), not the
+horizontal exhaustion (C7), the final theorem carried an identification
+hypothesis between unrelated objects, and the "`CH²`" predicate enforced
+nothing. See [the review response](review-response-2026-09-23.md).
 
-What remains unproved is that the candidate's kernel is a ball kernel on
-some `ℂ^(m+1)`. The paper takes this from the Cartan classification once a
-rank-one boundary is assumed; no theorem in either paper derives it from
-the datum, and it would need a rigidity result (every DRK realization is a
-rank-one symmetric space with its Bergman kernel). Irreducibility of the
-presentation equivalences on the candidate's response is likewise a
-per-candidate fact (classical for the unitary group), stated as a
-hypothesis of `unit_scalar_of_wellPosed`.
-
-### Sixth pass: the geometry closed from C6, nothing cited
-
-After reviewing the April Zenodo versions (19639442 to 19779033) and the
-June unified version (20497622): those versions start on the ball and cite
-Cartan, Wang and Mok; v4 §12 obtains the ball from constant holomorphic
-sectional curvature, completeness and simple connectedness, with constant
-curvature from the assumed kernel form. `Classification` derives constant
-curvature from C6 in its full form (no angular invariants,
-`TwoPointHomogeneous`): every isotropy-invariant function of direction is
-constant at the seed, and homogeneity, proved from generated admission
-(`transitive_of_phases`), continues the constant along the admitted domain
-(`constant_curvature_of_closure`). The same clause gives irreducibility
-(`irreducible_of_twoPoint`), hence Schur's scalar return and the generated
-C7 line. The contrapositive `not_twoPoint_of_nonconstant_curvature` is the
-bidisk exclusion, checked on the bidisk's curvature profile.
-
-Two imports were then removed. "Isometries preserve curvature" is a theorem
-once curvature is a functional of the kernel (`CurvatureData.ofKernel`),
-because the equivalences preserve the kernel. The space-form uniqueness
-theorem is not needed: `n = 2` comes from `selection_of_jet`, the
-codimension-one count of the jet-horizontal subspace on any finite-dimensional
-state space with nonzero first-order response, and the endpoint
-`IsComplexHyperbolicPlane` is the definition of `CH²`, whose uniqueness up
-to isometry is never invoked. The remaining datum inputs are: phases among
-the presentation equivalences, C6, C5's nonzero response, the negative sign
-of the curvature, completeness and simple connectedness, each with v4 §12's
-justification where the paper gives one.
+What stands after the correction. `GeneratedResponse`: the phase channel's
+orbit is an admitted domain whose response at the seed is the phase line;
+the kernel section alone has no response, so C5 forces content beyond `K`
+(C1's proper carriage as a consequence). `ChartDimension`: the horizontal
+subspace of any kernel has codimension one where the response is nonzero.
+`Classification`: with the basepoint, response functional and horizontal
+subspace separated, C6 on the horizontal subspace is satisfiable, and C7 as
+a single horizontal line, natural under the isotropy, gives `dim H = 2`; C7
+is not derivable from the rest (`ℂ³`). Kernel-line functionals are
+equivariant and constant on horizontal unit directions under C6; no claim
+about holomorphic sectional curvature or `CH²` is made.
 
 ## Old-to-new name map
 

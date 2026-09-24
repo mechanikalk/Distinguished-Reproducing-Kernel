@@ -1,146 +1,170 @@
 import Drk.Papers.NoFreeParameters.GeneratedResponse
 
 /-!
-Closing the geometry: from C6 to constant curvature to the ball.
+Dimension two from single-channel absorption, with the objects typed correctly.
 
-The April 2026 versions of the Fixed Point Law obtain the ball from three
-facts about the kernel-induced metric `g_K = i∂∂̄ log K(z,z)`: constant
-holomorphic sectional curvature, completeness, and simple connectedness
-(v4 §12, Zenodo 19779033). Constant curvature there came from the assumed
-kernel form. Here it is derived from the paper's C6 in its full reading,
-"no angular invariants": the isotropy of the seed acts transitively on
-unit directions (`TwoPointHomogeneous`, Wang 1952). Then:
+Corrected after the September 23 review. The earlier version put the
+basepoint and the response directions in one place and asked the isotropy
+of a nonzero vector to be transitive on all unit vectors, which is
+impossible; it also equated the phase line through a state with the
+horizontal subspace at another point. Both are gone.
 
-- `invariant_const_of_twoPoint`: every isotropy-invariant function of
-  direction is constant. Holomorphic sectional curvature at the seed is such
-  a function (isometries preserve curvature), so it is constant at the seed.
-- `transitive_of_phases` (homogeneity from generated admission) spreads the
-  constant to every admitted point: `constant_curvature_of_closure`.
-- Contrapositive: `not_twoPoint_of_nonconstant_curvature`. Non-constant
-  curvature is a nonzero angular invariant, contradicting scalar-only
-  obstruction.
-- The same clause gives `irreducible_of_twoPoint`, hence the scalar return by
-  Schur, hence the generated C7 line. One clause drives both halves.
+Objects, now separated:
 
-Nothing is cited. Curvature is a functional of the kernel
-(`CurvatureData.ofKernel`), so its equivariance under kernel-preserving
-equivalences is a theorem. The endpoint `IsComplexHyperbolicPlane` is the
-definition of `CH²` (homogeneous, constant negative holomorphic sectional
-curvature, complex dimension two, complete, simply connected); the
-uniqueness of that model up to isometry (Hawley 1953, Igusa 1954) is never
-used. The dimension comes from `GeneratedResponse.selection_of_jet`, which
-needs no ball: the jet-horizontal subspace of any kernel has codimension one
-where the first-order response is nonzero. Completeness, simple
-connectedness and the negative sign (noncompactness, from the boundary
-response) are the datum's, with v4 §12's justifications.
+- a basepoint `p : H` and the kernel's first-order response `r` there;
+- the horizontal subspace `W = jetHorizontal r` (codimension one when
+  `r ≠ 0`, C5);
+- the isotropy of `p` among the presentation equivalences, acting on `W`
+  (it preserves `W` because it preserves `r`);
+- C6 in full, on `W` only: the isotropy is transitive on unit vectors of
+  `W` (`TwoPointHomogeneousOn`). Satisfiable: `U(n−1)` on `ℂ^{n−1}`;
+  `FixedPointLawChecks` exhibits it on `ℂ²`.
+- C7, single-channel absorption, on the right object: the admitted
+  horizontal response at `p` is one nonzero complex line
+  (`hC7 : A = span {u}`, `A ≤ W`). This is an INPUT of the datum. It is not
+  derivable from the other clauses: the ball in `ℂ³` satisfies every other
+  clause with a two-dimensional admitted horizontal response, which is why
+  the paper needs C7 to select `n = 2`.
+- Naturality of admission: the isotropy maps admitted horizontal responses
+  to admitted horizontal responses.
+
+Then `horizontal_eq_line_of_single_channel`: the admitted line is all of
+`W`, so `dim W = 1`, so `dim H = 2` (`dimension_two_of_single_channel`).
+No identification hypothesis between unrelated objects remains.
+
+The curvature statements are reduced to what they are: any functional of
+the kernel restricted to a complex line is invariant under kernel-preserving
+equivalences (`CurvatureData.ofKernel`), hence constant on horizontal unit
+directions under C6 (`kernel_line_functional_const`). Whether such a
+functional is holomorphic sectional curvature is not addressed; mathlib has
+no curvature, and no predicate here should be read as "is `CH²`".
 -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace Drk.FPL.Classification
 
-open Drk.DRK Drk.DRK.RecursiveResponse Drk.FPL.GeneratedResponse
+open Drk.DRK Drk.FPL.GeneratedResponse Drk.FPL.ChartDimension
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
-section Homogeneity
+section Isotropy
 
-/-- The presentation equivalences act transitively on an admitted domain from
-the seed: every admitted state is the image of the seed under an equivalence. -/
-def Transitive (S : Set (H ≃ₗᵢ[ℂ] H)) (admitted : H → Prop) (u : H) : Prop :=
-  ∀ s, admitted s → ∃ g ∈ S, g u = s
+/-- The isotropy of a basepoint among the presentation equivalences. -/
+def Isotropy (S : Set (H ≃ₗᵢ[ℂ] H)) (p : H) : Set (H ≃ₗᵢ[ℂ] H) :=
+  {g | g ∈ S ∧ g p = p}
 
-/-- Homogeneity, proved: if the equivalences contain the phases, they act
-transitively on the closure-generated domain. -/
-theorem transitive_of_phases {S : Set (H ≃ₗᵢ[ℂ] H)}
-    (phase : ∀ c : ℂ, ‖c‖ = 1 → H ≃ₗᵢ[ℂ] H)
-    (hphase : ∀ c hc, ∀ v, phase c hc v = c • v)
-    (hS : ∀ c hc, phase c hc ∈ S) (u : H) :
-    Transitive S (fun s => s ∈ phaseOrbit u) u := by
-  rintro s ⟨c, hc, rfl⟩
-  exact ⟨phase c hc, hS c hc, hphase c hc u⟩
+/-- C6 in full, on a subspace `W` of directions at `p`: the isotropy of `p`
+acts transitively on unit vectors of `W`. -/
+def TwoPointHomogeneousOn (S : Set (H ≃ₗᵢ[ℂ] H)) (p : H) (W : Submodule ℂ H) : Prop :=
+  ∀ v ∈ W, ∀ w ∈ W, ‖v‖ = 1 → ‖w‖ = 1 → ∃ g ∈ Isotropy S p, g v = w
 
-end Homogeneity
+/-- Naturality of admission: the isotropy of `p` maps admitted responses at
+`p` to admitted responses at `p`. -/
+def Natural (S : Set (H ≃ₗᵢ[ℂ] H)) (p : H) (A : Submodule ℂ H) : Prop :=
+  ∀ g ∈ Isotropy S p, ∀ v ∈ A, g v ∈ A
 
-section TwoPoint
+/-- An equivalence preserving the response functional preserves the
+horizontal subspace. -/
+theorem jetHorizontal_natural {r : H →L[ℂ] ℂ} (g : H ≃ₗᵢ[ℂ] H)
+    (hg : ∀ v, r (g v) = r v) {v : H} (hv : v ∈ jetHorizontal r) :
+    g v ∈ jetHorizontal r := by
+  change r (g v) = 0
+  rw [hg v]
+  exact hv
 
-/-- The isotropy of the seed: equivalences fixing it. -/
-def Isotropy (S : Set (H ≃ₗᵢ[ℂ] H)) (u : H) : Set (H ≃ₗᵢ[ℂ] H) :=
-  {g | g ∈ S ∧ g u = u}
-
-/-- C6 in full: no angular invariants. The isotropy acts transitively on unit
-directions at the seed (two-point homogeneity, Wang 1952). For a compact
-isotropy group this is equivalent to "every invariant function of direction
-is constant", which is the paper's "No angular invariants" lemma. -/
-def TwoPointHomogeneous (S : Set (H ≃ₗᵢ[ℂ] H)) (u : H) : Prop :=
-  ∀ v w : H, ‖v‖ = 1 → ‖w‖ = 1 → ∃ g ∈ Isotropy S u, g v = w
-
-/-- No angular invariants: an isotropy-invariant function of direction is
-constant on unit directions. -/
-theorem invariant_const_of_twoPoint {S : Set (H ≃ₗᵢ[ℂ] H)} {u : H}
-    (h2 : TwoPointHomogeneous S u) {α : Type*} (f : H → α)
-    (hinv : ∀ g ∈ Isotropy S u, ∀ v, f (g v) = f v)
-    {v w : H} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) : f v = f w := by
-  obtain ⟨g, hg, hgv⟩ := h2 v w hv hw
+/-- No angular invariants: a function of direction invariant under the
+isotropy is constant on unit vectors of `W`. -/
+theorem invariant_const_of_twoPointOn {S : Set (H ≃ₗᵢ[ℂ] H)} {p : H}
+    {W : Submodule ℂ H} (h2 : TwoPointHomogeneousOn S p W) {α : Type*} (f : H → α)
+    (hinv : ∀ g ∈ Isotropy S p, ∀ v, f (g v) = f v)
+    {v w : H} (hv : v ∈ W) (hw : w ∈ W) (hv1 : ‖v‖ = 1) (hw1 : ‖w‖ = 1) :
+    f v = f w := by
+  obtain ⟨g, hg, hgv⟩ := h2 v hv w hw hv1 hw1
   rw [← hgv, hinv g hg]
 
-/-- The contrapositive: a nonconstant invariant function of direction is an
-angular invariant, and refutes C6. -/
-theorem not_twoPoint_of_nonconstant {S : Set (H ≃ₗᵢ[ℂ] H)} {u : H}
-    {α : Type*} (f : H → α)
-    (hinv : ∀ g ∈ Isotropy S u, ∀ v, f (g v) = f v)
-    {v w : H} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hne : f v ≠ f w) :
-    ¬ TwoPointHomogeneous S u :=
-  fun h2 => hne (invariant_const_of_twoPoint h2 f hinv hv hw)
+/-- The contrapositive: a nonconstant invariant function of horizontal
+direction refutes C6 on `W`. -/
+theorem not_twoPointOn_of_nonconstant {S : Set (H ≃ₗᵢ[ℂ] H)} {p : H}
+    {W : Submodule ℂ H} {α : Type*} (f : H → α)
+    (hinv : ∀ g ∈ Isotropy S p, ∀ v, f (g v) = f v)
+    {v w : H} (hv : v ∈ W) (hw : w ∈ W) (hv1 : ‖v‖ = 1) (hw1 : ‖w‖ = 1)
+    (hne : f v ≠ f w) : ¬ TwoPointHomogeneousOn S p W :=
+  fun h2 => hne (invariant_const_of_twoPointOn h2 f hinv hv hw hv1 hw1)
 
-/-- The isotropy as linear maps, for Schur. -/
-def isotropyMaps (S : Set (H ≃ₗᵢ[ℂ] H)) (u : H) : Set (H →ₗ[ℂ] H) :=
-  {f | ∃ g ∈ Isotropy S u, f = g.toLinearEquiv.toLinearMap}
+end Isotropy
 
-/-- Two-point homogeneity gives irreducibility of the isotropy on the whole
-space: an invariant subspace containing one unit vector contains them all. -/
-theorem irreducible_of_twoPoint {S : Set (H ≃ₗᵢ[ℂ] H)} {u : H}
-    (h2 : TwoPointHomogeneous S u) : Covariance.Irreducible (isotropyMaps S u) := by
-  intro W hW
-  by_cases hbot : W = ⊥
-  · exact Or.inl hbot
-  · right
-    obtain ⟨w, hwW, hw0⟩ := (Submodule.ne_bot_iff W).mp hbot
-    have hnorm : ‖w‖ ≠ 0 := norm_ne_zero_iff.mpr hw0
-    set w₁ : H := (‖w‖⁻¹ : ℂ) • w with hw₁
-    have hw₁W : w₁ ∈ W := W.smul_mem _ hwW
-    have hw₁ : ‖w₁‖ = 1 := by
-      simp [hw₁, norm_smul, hnorm]
-    apply eq_top_iff.mpr
-    intro v _
-    by_cases hv0 : v = 0
-    · rw [hv0]; exact W.zero_mem
-    · have hvn : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv0
-      have hvC : (‖v‖ : ℂ) ≠ 0 := by exact_mod_cast hvn
-      have hv₁ : ‖(‖v‖ : ℂ)⁻¹ • v‖ = 1 := by simp [norm_smul, hvn]
-      obtain ⟨g, hg, hgv⟩ := h2 w₁ ((‖v‖ : ℂ)⁻¹ • v) hw₁ hv₁
-      have hmem : (‖v‖ : ℂ)⁻¹ • v ∈ W := by
+section SingleChannel
+
+/-- Single-channel absorption (C7) on the horizontal response, natural under
+an isotropy that is transitive on unit horizontal directions (C6), exhausts
+the whole horizontal subspace. -/
+theorem horizontal_eq_line_of_single_channel {S : Set (H ≃ₗᵢ[ℂ] H)} {p : H}
+    {W : Submodule ℂ H} (h2 : TwoPointHomogeneousOn S p W)
+    {A : Submodule ℂ H} (hnat : Natural S p A) (hAW : A ≤ W)
+    {u : H} (hu : u ≠ 0) (hC7 : A = Submodule.span ℂ {u}) :
+    W = Submodule.span ℂ {u} := by
+  have huA : u ∈ A := by rw [hC7]; exact Submodule.mem_span_singleton_self u
+  have huW : u ∈ W := hAW huA
+  have hun : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
+  have huC : (‖u‖ : ℂ) ≠ 0 := by exact_mod_cast hun
+  have hu₁W : (‖u‖ : ℂ)⁻¹ • u ∈ W := W.smul_mem _ huW
+  have hu₁ : ‖(‖u‖ : ℂ)⁻¹ • u‖ = 1 := by simp [norm_smul, hun]
+  apply le_antisymm
+  · intro w hwW
+    by_cases hw0 : w = 0
+    · rw [hw0]; exact Submodule.zero_mem _
+    · have hwn : ‖w‖ ≠ 0 := norm_ne_zero_iff.mpr hw0
+      have hwC : (‖w‖ : ℂ) ≠ 0 := by exact_mod_cast hwn
+      have hw₁W : (‖w‖ : ℂ)⁻¹ • w ∈ W := W.smul_mem _ hwW
+      have hw₁ : ‖(‖w‖ : ℂ)⁻¹ • w‖ = 1 := by simp [norm_smul, hwn]
+      obtain ⟨g, hg, hgv⟩ := h2 _ hu₁W _ hw₁W hu₁ hw₁
+      have hmem : (‖w‖ : ℂ)⁻¹ • w ∈ A := by
         rw [← hgv]
-        exact hW _ ⟨g, hg, rfl⟩ w₁ hw₁W
-      have hsm := W.smul_mem (‖v‖ : ℂ) hmem
-      rwa [smul_smul, mul_inv_cancel₀ hvC, one_smul] at hsm
+        exact hnat g hg _ (A.smul_mem _ huA)
+      have hsm := A.smul_mem (‖w‖ : ℂ) hmem
+      rw [smul_smul, mul_inv_cancel₀ hwC, one_smul] at hsm
+      rw [← hC7]
+      exact hsm
+  · exact (Submodule.span_singleton_le_iff_mem u W).mpr huW
 
-end TwoPoint
+/-- Dimension two, with every object in its place: C5 (`r ≠ 0`), C6 on the
+horizontal subspace, naturality, and C7 as a single nonzero horizontal line.
+The count is `jetHorizontal_finrank`; nothing is identified by hypothesis. -/
+theorem dimension_two_of_single_channel [FiniteDimensional ℂ H]
+    {S : Set (H ≃ₗᵢ[ℂ] H)} {p : H} {r : H →L[ℂ] ℂ} (hr : r ≠ 0)
+    (h2 : TwoPointHomogeneousOn S p (jetHorizontal r))
+    {A : Submodule ℂ H} (hnat : Natural S p A) (hAW : A ≤ jetHorizontal r)
+    {u : H} (hu : u ≠ 0) (hC7 : A = Submodule.span ℂ {u}) :
+    Module.finrank ℂ H = 2 := by
+  have hW := horizontal_eq_line_of_single_channel h2 hnat hAW hu hC7
+  have huW : u ∈ jetHorizontal r := hAW (by rw [hC7]; exact Submodule.mem_span_singleton_self u)
+  exact (line_eq_jetHorizontal_iff hr hu huW).mp hW.symm
+
+/-- Without C7 nothing selects the dimension: whenever the horizontal
+subspace has dimension at least two, no single line exhausts it. This is
+the `ℂ³` ball with its full horizontal response admitted. -/
+theorem no_single_channel_of_finrank_ge_two [FiniteDimensional ℂ H]
+    {W : Submodule ℂ H} (hW : 2 ≤ Module.finrank ℂ W) {u : H} (hu : u ≠ 0) :
+    W ≠ Submodule.span ℂ {u} := by
+  intro h
+  rw [h, finrank_span_singleton hu] at hW
+  omega
+
+end SingleChannel
 
 section Curvature
 
-/-- Holomorphic sectional curvature as data: a function of a point and a
-direction, equivariant under the equivalences. The equivariance field is
-the geometric fact that isometries of `g_K` preserve holomorphic sectional
-curvature; the equivalences preserve `K`, hence `log K(z,z)`, hence `g_K`. -/
+/-- Curvature-type data: a function of a point and a direction, equivariant
+under the equivalences. -/
 structure CurvatureData (S : Set (H ≃ₗᵢ[ℂ] H)) where
   curv : H → H → ℝ
   equivariant : ∀ g ∈ S, ∀ x v, curv (g x) (g v) = curv x v
 
-/-- Curvature as a functional of the kernel: any recipe `Ψ` applied to the
-kernel restricted to the complex line through `x` in direction `v`. Under
-kernel-preserving equivalences its equivariance is a THEOREM, so no
-"isometries preserve curvature" field is needed. -/
+/-- Any recipe applied to the kernel restricted to the complex line through
+`x` in direction `v` is equivariant under kernel-preserving equivalences.
+This is the only sense in which "isometries preserve curvature" is proved
+here; whether a given recipe is holomorphic sectional curvature is not. -/
 def CurvatureData.ofKernel (S : Set (H ≃ₗᵢ[ℂ] H)) (K : H → H → ℂ)
     (Ψ : (ℂ → ℂ → ℂ) → ℝ) (hK : ∀ g ∈ S, ∀ z w, K (g z) (g w) = K z w) :
     CurvatureData S where
@@ -154,84 +178,20 @@ def CurvatureData.ofKernel (S : Set (H ≃ₗᵢ[ℂ] H)) (K : H → H → ℂ)
     rw [show g x + s • g v = g (x + s • v) by simp,
       show g x + t • g v = g (x + t • v) by simp, hK g hg]
 
-/-- Constant holomorphic sectional curvature on the admitted domain. -/
-def ConstantCurvature (S : Set (H ≃ₗᵢ[ℂ] H)) (C : CurvatureData S)
-    (admitted : H → Prop) (κ : ℝ) : Prop :=
-  ∀ x, admitted x → ∀ v, ‖v‖ = 1 → C.curv x v = κ
-
-/-- Curvature at the seed is an isotropy-invariant function of direction. -/
-theorem curv_isotropy_invariant {S : Set (H ≃ₗᵢ[ℂ] H)} (C : CurvatureData S) (u : H) :
-    ∀ g ∈ Isotropy S u, ∀ v, C.curv u (g v) = C.curv u v := by
+/-- At the basepoint, such a functional is isotropy-invariant in the direction. -/
+theorem curv_isotropy_invariant {S : Set (H ≃ₗᵢ[ℂ] H)} (C : CurvatureData S) (p : H) :
+    ∀ g ∈ Isotropy S p, ∀ v, C.curv p (g v) = C.curv p v := by
   intro g hg v
-  have := C.equivariant g hg.1 u v
+  have := C.equivariant g hg.1 p v
   rwa [hg.2] at this
 
-/-- Constant curvature, derived: C6 (no angular invariants) makes curvature
-constant at the seed; homogeneity spreads it to the admitted domain. -/
-theorem constant_curvature_of_closure {S : Set (H ≃ₗᵢ[ℂ] H)} (C : CurvatureData S)
-    {u : H} (hu : u ≠ 0) (h2 : TwoPointHomogeneous S u)
-    {admitted : H → Prop} (htrans : Transitive S admitted u) :
-    ∃ κ, ConstantCurvature S C admitted κ := by
-  set u₁ : H := (‖u‖⁻¹ : ℂ) • u with hu₁
-  have hu₁ : ‖u₁‖ = 1 := by
-    simp [hu₁, norm_smul, norm_ne_zero_iff.mpr hu]
-  refine ⟨C.curv u u₁, ?_⟩
-  intro x hx v hv
-  obtain ⟨g, hg, rfl⟩ := htrans x hx
-  have hv' : ‖g.symm v‖ = 1 := by rw [g.symm.norm_map, hv]
-  have hgv : g (g.symm v) = v := g.apply_symm_apply v
-  rw [← hgv, C.equivariant g hg]
-  exact invariant_const_of_twoPoint h2 (C.curv u) (curv_isotropy_invariant C u) hv' hu₁
-
-/-- The contrapositive: nonconstant curvature at the seed refutes C6. -/
-theorem not_twoPoint_of_nonconstant_curvature {S : Set (H ≃ₗᵢ[ℂ] H)}
-    (C : CurvatureData S) (u : H) {v w : H} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
-    (hne : C.curv u v ≠ C.curv u w) : ¬ TwoPointHomogeneous S u :=
-  not_twoPoint_of_nonconstant (C.curv u) (curv_isotropy_invariant C u) hv hw hne
+/-- Under C6 on `W`, every kernel-line functional is constant on unit
+horizontal directions at the basepoint. -/
+theorem kernel_line_functional_const {S : Set (H ≃ₗᵢ[ℂ] H)} (C : CurvatureData S)
+    {p : H} {W : Submodule ℂ H} (h2 : TwoPointHomogeneousOn S p W)
+    {v w : H} (hv : v ∈ W) (hw : w ∈ W) (hv1 : ‖v‖ = 1) (hw1 : ‖w‖ = 1) :
+    C.curv p v = C.curv p w :=
+  invariant_const_of_twoPointOn h2 (C.curv p) (curv_isotropy_invariant C p) hv hw hv1 hw1
 
 end Curvature
-
-section Characterization
-
-/-- What "is `CH²`" means: homogeneous, constant negative holomorphic
-sectional curvature, complex dimension two, together with the datum's
-completeness and simple connectedness. This is the definition of the
-complex hyperbolic plane. Hawley 1953 and Igusa 1954 show the model is
-unique up to isometry; that uniqueness is NOT used anywhere here. -/
-structure IsComplexHyperbolicPlane (S : Set (H ≃ₗᵢ[ℂ] H)) (C : CurvatureData S)
-    (admitted : H → Prop) (Complete SimplyConnected : Prop) : Prop where
-  homogeneous : ∃ u, Transitive S admitted u
-  curvature : ∃ κ, κ < 0 ∧ ConstantCurvature S C admitted κ
-  dimension : Module.finrank ℂ H = 2
-  complete : Complete
-  simplyConnected : SimplyConnected
-
-/-- The closure is the complex hyperbolic plane. Inputs: C6 in full (no
-angular invariants at the seed), homogeneity (proved from generated
-admission when the equivalences contain the phases), curvature computed
-from the kernel (equivariance derived), the datum's sign, completeness and
-simple connectedness, and the jet-horizontal identification of the
-closure-generated response (C7 proved) with a nonzero first-order
-response (C5). Nothing is cited. -/
-theorem complexHyperbolicPlane_of_closure {X : Type*} [FiniteDimensional ℂ H]
-    [CompleteSpace H] [RKHS ℂ H X ℂ]
-    {S : Set (H ≃ₗᵢ[ℂ] H)} (C : CurvatureData S)
-    (P : ClosureProposal (X → X → ℂ) H) (T : H →L[ℂ] H) {l : ℂ} (hl : ‖l‖ = 1)
-    (u : H) (hu : u ≠ 0) (hT : ∀ x, T x = l • x)
-    (hact : ∀ x, P.action x = some (P.kernel, T x))
-    (hcarry : ∀ s : H, s ≠ 0 → P.properlyCarries P.kernel s)
-    (h2 : TwoPointHomogeneous S u)
-    (htrans : Transitive S (generatedDomain P T hl u hu hT hact hcarry).admitted u)
-    (hneg : ∀ κ, ConstantCurvature S C
-      (generatedDomain P T hl u hu hT hact hcarry).admitted κ → κ < 0)
-    {Complete SimplyConnected : Prop} (hC : Complete) (hS : SimplyConnected)
-    {r : H →L[ℂ] ℂ} (hr : r ≠ 0) (hmem : u ∈ ChartDimension.jetHorizontal r)
-    (hgen : generatedResponse P T hl u hu hT hact hcarry = ChartDimension.jetHorizontal r) :
-    IsComplexHyperbolicPlane S C (generatedDomain P T hl u hu hT hact hcarry).admitted
-      Complete SimplyConnected := by
-  obtain ⟨κ, hκ⟩ := constant_curvature_of_closure C hu h2 htrans
-  exact ⟨⟨u, htrans⟩, ⟨κ, hneg κ hκ, hκ⟩,
-    (selection_of_jet P T hl u hu hT hact hcarry hr hmem).mp hgen, hC, hS⟩
-
-end Characterization
 end Drk.FPL.Classification

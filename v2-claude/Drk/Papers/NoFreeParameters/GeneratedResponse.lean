@@ -3,26 +3,29 @@ import Drk.Papers.NoFreeParameters.Covariance
 import Drk.Papers.NoFreeParameters.ChartDimension
 
 /-!
-C7 on the produced line, proved from generated admission.
+The phase line through a state, from the phase-saturated orbit.
 
-DRK admits a state only if it is produced by closure over the same kernel.
-For a unit-scalar return `T x = λ x` (what well-posedness forces through
-Schur, and what `ClosedHistory` computes), closure from the seed `u`
-produces exactly the phase orbit `{c·u : |c| = 1}`. That orbit is itself an
-admitted domain with a reproductive branch: every point has a predecessor
-and a successor on the orbit. The domain is generated, not supplied.
+Corrected after the September 23 review. For a unit-scalar return
+`T x = λ x` acting on the kernel section alone, the recursion produces only
+`{λⁿ u}`, with no response (`kernelOnly_state_response_zero`); the response
+is carried by the content of `Σ` beyond `K` (C1). The phase orbit
+`{c·u : |c| = 1}` is the phase channel's content at `u`: the presentation
+equivalences containing the phases, an input of well-posedness (C4). It is
+not produced by iterating a scalar return on the kernel section.
 
-Every admitted variation at `u` is the derivative of a curve inside that
-orbit, hence lies in the closed line `ℂ·u`; and `i·u` is the derivative of
-the phase curve, so it is admitted. The closure-generated response at the
-seed is therefore exactly `ℂ·u`. This discharges every field of
-`ClosedHistory`: `closedHistory` below has no C7 hypothesis.
+Given the saturation, the phase orbit is an admitted domain with a
+reproductive branch (`generatedDomain`, `generatedBranch`), its admitted
+variations at `u` lie in `ℂ·u`, and `i·u` is admitted. So the response of
+the saturated orbit at `u` is exactly the complex line through `u`
+(`generatedResponse_eq_line`). In a chart this is the line through the
+point, i.e. the radial and phase directions: the paper's C5 line `L_R`.
+It is NOT the horizontal exhaustion C7; an earlier version of this file
+called it C7, which was wrong. C7 is stated and used on the horizontal
+response in `Classification`.
 
-On the ball chart the generated response equals the candidate's horizontal
-subspace iff `m + 1 = 2` (`selection_on_chart`), with no count and no C7
-hypothesis. What remains is that the candidate's kernel is a ball kernel on
-some `ℂ^(m+1)`: candidate-class membership, which the paper takes from the
-Cartan classification and which no theorem in either paper derives.
+`closedHistory` packages this: its `exhausted` field is the phase line
+through the seed. `exists_closedHistory_of_wellPosed` obtains the unit
+scalar from covariance, irreducibility and exact return.
 -/
 
 noncomputable section
@@ -207,44 +210,51 @@ theorem exists_closedHistory_of_wellPosed [FiniteDimensional ℂ H] [Nontrivial 
 
 end WellPosed
 
-section Jet
+section DiscreteOrbit
 
 omit [CompleteSpace H] [RKHS ℂ H X ℂ] in
-/-- Selection with no ball: the closure-generated response is the kernel's
-jet-horizontal subspace at the seed iff the state space has complex
-dimension two. Inputs: a nonzero first-order response (C5) with the seed
-in its kernel. -/
-theorem selection_of_jet [FiniteDimensional ℂ H] (P : ClosureProposal (X → X → ℂ) H)
-    (T : H →L[ℂ] H) {l : ℂ} (hl : ‖l‖ = 1) (u : H) (hu : u ≠ 0) (hT : ∀ x, T x = l • x)
-    (hact : ∀ x, P.action x = some (P.kernel, T x))
-    (hcarry : ∀ s : H, s ≠ 0 → P.properlyCarries P.kernel s)
-    {r : H →L[ℂ] ℂ} (hr : r ≠ 0) (hmem : u ∈ ChartDimension.jetHorizontal r) :
-    generatedResponse P T hl u hu hT hact hcarry = ChartDimension.jetHorizontal r ↔
-      Module.finrank ℂ H = 2 := by
-  rw [generatedResponse_eq_line]
-  exact ChartDimension.line_eq_jetHorizontal_iff hr hu hmem
+/-- A state consisting of the kernel section ALONE, under the two-step
+scalar return, has no response: a curve that stays in `{u, −u}` is locally
+constant. This is C1's proper carriage `K ⊊ Σ` seen from the recursion:
+the produced response lives in the content of `Σ` beyond `K` (what
+`ProducedResponse` retains as `(0, w)`), not in the kernel section. It is
+not a statement about the DRK datum, whose states carry that content. -/
+theorem kernelOnly_state_response_zero {u : H} (hu : u ≠ 0) {γ : ℝ → H} {v : H}
+    (hγ0 : γ 0 = u) (hd : HasDerivAt γ v 0)
+    (horbit : ∀ᶠ t in 𝓝 (0 : ℝ), γ t = u ∨ γ t = -u) : v = 0 := by
+  have hpos : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  have hcont : Tendsto γ (𝓝 0) (𝓝 u) := by
+    have := hd.continuousAt.tendsto
+    rwa [hγ0] at this
+  have hclose : ∀ᶠ t in 𝓝 (0 : ℝ), ‖γ t - u‖ < ‖u‖ := by
+    have hball : Metric.ball u ‖u‖ ∈ 𝓝 u := Metric.ball_mem_nhds u hpos
+    filter_upwards [hcont hball] with t ht
+    simpa [dist_eq_norm] using ht
+  have hconst : γ =ᶠ[𝓝 (0 : ℝ)] fun _ => u := by
+    filter_upwards [horbit, hclose] with t ht hlt
+    rcases ht with h | h
+    · exact h
+    · exfalso
+      rw [h] at hlt
+      have : ‖-u - u‖ = 2 * ‖u‖ := by
+        rw [show -u - u = -(2 : ℝ) • u by module, norm_smul]
+        norm_num
+      rw [this] at hlt
+      linarith
+  have hd' : HasDerivAt γ 0 0 :=
+    (hasDerivAt_const (0 : ℝ) u).congr_of_eventuallyEq hconst
+  exact hd.unique hd'
 
-end Jet
+omit [CompleteSpace H] [RKHS ℂ H X ℂ] in
+/-- The contrapositive the datum uses: a nonzero admitted variation (C5)
+cannot arise from a curve confined to the kernel-only orbit. So the
+response requirement FORCES content beyond the kernel section: C1's proper
+carriage `K ⊊ Σ` is a consequence, not a separate clause. -/
+theorem content_beyond_kernel_of_response {u : H} (hu : u ≠ 0) {γ : ℝ → H} {v : H}
+    (hγ0 : γ 0 = u) (hd : HasDerivAt γ v 0) (hv : v ≠ 0) :
+    ¬ ∀ᶠ t in 𝓝 (0 : ℝ), γ t = u ∨ γ t = -u :=
+  fun horbit => hv (kernelOnly_state_response_zero hu hγ0 hd horbit)
 
-section Chart
+end DiscreteOrbit
 
-open KernelBoundaryResponse
-
-variable {m : ℕ} {X : Type*}
-
-/-- Selection on the ball chart with no C7 and no count hypothesis: the
-closure-generated response is the candidate's horizontal subspace iff the
-complex dimension is two. The only remaining input is that the candidate
-is a ball kernel on `ℂ^(m+1)`. -/
-theorem selection_on_chart (P : ClosureProposal (X → X → ℂ) (Chart m))
-    (T : Chart m →L[ℂ] Chart m) {l : ℂ} (hl : ‖l‖ = 1)
-    (u : Chart m) (hu : u ≠ 0) (hT : ∀ x, T x = l • x)
-    (hact : ∀ x, P.action x = some (P.kernel, T x))
-    (hcarry : ∀ s : Chart m, s ≠ 0 → P.properlyCarries P.kernel s)
-    {ρ : ℝ} (hρ : ρ ≠ 0) (hmem : u ∈ horizontal (center m ρ)) :
-    generatedResponse P T hl u hu hT hact hcarry = horizontal (center m ρ) ↔ m + 1 = 2 := by
-  rw [generatedResponse_eq_line, eq_comm]
-  exact ChartDimension.horizontal_eq_line_iff hρ hu hmem
-
-end Chart
 end Drk.FPL.GeneratedResponse

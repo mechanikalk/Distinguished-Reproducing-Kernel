@@ -17,8 +17,8 @@ for path, expected in [("checks/ClosureChecks.lean", 11), ("checks/BoundaryCheck
                        ("checks/ProducedResponseChecks.lean", 6),
                        ("checks/ReturnInvariantChecks.lean", 16),
                        ("checks/ReturnRealizationChecks.lean", 40),
-                       ("checks/FixedPointLawChecks.lean", 26),
-                       ("checks/ClosedHistoryChecks.lean", 27),
+                       ("checks/FixedPointLawChecks.lean", 25),
+                       ("checks/ClosedHistoryChecks.lean", 28),
                        ("checks/KernelBoundaryResponseChecks.lean", 26)]:
     result = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", path],

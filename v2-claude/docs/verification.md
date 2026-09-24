@@ -587,5 +587,12 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
   sources are copied under `papers/no-free-parameters/working-sources/` but
   this folder's `docs/source-manifest.json` was not extended; `make sources`
   still verifies the original 72 files. Counts updated below.
+- September 23 review correction: the "C7 proved" and "geometry closed"
+  claims of the fifth and sixth passes were wrong and are retracted; see
+  `review-response-2026-09-23.md`. `Classification` rewritten with basepoint
+  and horizontal subspace separated; `selection_on_chart`, `selection_of_jet`,
+  `IsComplexHyperbolicPlane` removed; `dimension_two_of_single_channel`,
+  `no_single_channel_of_finrank_ge_two`, `content_beyond_kernel_of_response`
+  added; checks exhibit satisfiable C6 on `ℂ²` and the `ℂ³` failure of C7.
 - The earlier entries above describe the pre-restructure state and are kept
   as history.

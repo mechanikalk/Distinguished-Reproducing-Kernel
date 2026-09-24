@@ -49,23 +49,17 @@ and states its **upstream half** as named open obligations:
   line through the response seed (C7) and has complex dimension `n − 1` (the
   CR count), then `n = 2`.
 - `Drk.FPL.ClosedHistory`: the conjunction on one history (exact return,
-  renewed admission, C7 on the produced line) with no form of the return
-  assumed. `T u = λ u`, `|λ| = 1`, `Tⁿ u = λⁿ u`, and `λ = −1` from two-step
-  closure are theorems: the Euler identity is the history closing in two
-  returns. `Drk.FPL.Covariance`: well-posedness as covariance with the
-  presentation equivalences; Schur gives a scalar return, exact return a
-  unit phase. `Drk.FPL.KernelBoundaryResponse` (ported from `v2`): C7
-  computed on the Bergman chart, true in `ℂ²`, false in `ℂ³`.
-  `Drk.FPL.ChartDimension`: the count `n − 1` computed as the horizontal
-  dimension of the ball chart. `Drk.FPL.GeneratedResponse`: C7 on the
-  produced line proved from generated admission (the phase orbit is the
-  admitted domain; its variations span `ℂ·u`); `selection_on_chart` gives
-  `n = 2` on the ball chart with no C7 and no count hypothesis. `Drk.FPL.Classification`: C6 in full (no angular invariants) gives
-  irreducibility and constant holomorphic sectional curvature, homogeneity
-  is proved from generated admission, curvature equivariance is derived from
-  kernel preservation, and `complexHyperbolicPlane_of_closure` reaches the
-  defining characterization of `CH²` with nothing cited; `selection_of_jet`
-  gives `dim H = 2` on any state space with nonzero first-order response.
+  renewed admission, a line as the admitted response) gives `T u = λ u`,
+  `|λ| = 1`, `Tⁿ u = λⁿ u`, and `λ = −1` from two-step closure.
+  `Drk.FPL.Covariance`: well-posedness as covariance; Schur gives a scalar
+  return. `Drk.FPL.GeneratedResponse`: the phase channel's orbit is an
+  admitted domain whose response at the seed is the phase line (C5, not C7);
+  C5 forces content beyond `K`. `Drk.FPL.ChartDimension`: the horizontal
+  subspace of any kernel has codimension one where the response is nonzero.
+  `Drk.FPL.Classification`: with basepoint and horizontal subspace
+  separated, C7 (a single horizontal line) with naturality and C6 gives
+  `dim H = 2`; C7 is an input, not derivable from the rest. See
+  [the review response](docs/review-response-2026-09-23.md).
 - `Drk.FPL.OpenObligations`: C5/C6 at the return level. `phase_invariant`
   (`∃ ω > 0, Q² = −ω²·1 ∧ a² + ω²b² = 1`) is a theorem of the realization;
   `CanonicalAbsorber` (the phase generators span one real line) is refuted

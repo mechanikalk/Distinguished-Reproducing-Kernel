@@ -125,65 +125,6 @@ example (C : ClosedHistory (Fin 2) (KernelBoundaryResponse.Chart 1))
       (KernelBoundaryResponse.center 1 (1 / 2))) : 1 + 1 = 2 :=
   ChartDimension.ClosedHistory.chart_dimension C (by norm_num) hadm
 
--- Selection on the ℂ² chart with no C7 and no count hypothesis: the
--- closure-generated response of the phase return IS the horizontal subspace.
-private def GP : ClosureProposal (Fin 2 → Fin 2 → ℂ) (KernelBoundaryResponse.Chart 1) where
-  kernel := fun _ _ => 1
-  kernel_ne_zero := by
-    intro h
-    have := congrFun (congrFun h 0) 0
-    simp at this
-  properlyCarries := fun _ s => s ≠ 0
-  action := fun s => some (fun _ _ => 1, Complex.I • s)
-
-private theorem seed_horizontal_center :
-    KernelBoundaryResponse.seed 0 ∈
-      KernelBoundaryResponse.horizontal (KernelBoundaryResponse.center 1 (1 / 2)) := by
-  rw [KernelBoundaryResponse.mem_horizontal]
-  simp [KernelBoundaryResponse.center, KernelBoundaryResponse.seed,
-    EuclideanSpace.inner_single_left]
-
-example : GeneratedResponse.generatedResponse GP (Complex.I • 1) (by simp)
-      (KernelBoundaryResponse.seed 0) (KernelBoundaryResponse.seed_ne_zero 0)
-      (fun x => rfl) (fun x => rfl) (fun _ h => h) =
-    KernelBoundaryResponse.horizontal (KernelBoundaryResponse.center 1 (1 / 2)) :=
-  (GeneratedResponse.selection_on_chart GP (Complex.I • 1) (by simp)
-    (KernelBoundaryResponse.seed 0) (KernelBoundaryResponse.seed_ne_zero 0)
-    (fun x => rfl) (fun x => rfl) (fun _ h => h) (by norm_num) seed_horizontal_center).mpr rfl
-
--- The bidisk row, as a contradiction. The holomorphic sectional curvature
--- of the bidisk at the origin is a nonconstant function of direction:
--- proportional to |v₁|⁴ + |v₂|⁴ on the unit sphere, equal to 1 at e₁ and
--- 1/2 at (e₁ + e₂)/√2. Let S be its full symmetry group (every isometry
--- equivalence preserving that profile). The profile is then equivariant,
--- so it is a curvature datum for S, and its nonconstancy refutes C6 for S:
--- no such geometry has a seed with no angular invariants.
-private def bidiscProfile (v : Two) : ℝ := ‖v 0‖ ^ 4 + ‖v 1‖ ^ 4
-
-private def bidiscSymmetries : Set (Two ≃ₗᵢ[ℂ] Two) :=
-  {g | ∀ v, bidiscProfile (g v) = bidiscProfile v}
-
-private def bidiscCurvature : Classification.CurvatureData bidiscSymmetries where
-  curv := fun _ v => -2 * bidiscProfile v
-  equivariant := fun g hg _ v => by
-    have hg' : ∀ v, bidiscProfile (g v) = bidiscProfile v := hg
-    rw [hg' v]
-
-private def e₁ : Two := PiLp.single 2 0 1
-private def w : Two := PiLp.single 2 0 ((3 / 5 : ℝ) : ℂ) + PiLp.single 2 1 ((4 / 5 : ℝ) : ℂ)
-
-private theorem e₁_apply : e₁ 0 = 1 ∧ e₁ 1 = 0 := by simp [e₁]
-private theorem w_apply : w 0 = ((3 / 5 : ℝ) : ℂ) ∧ w 1 = ((4 / 5 : ℝ) : ℂ) := by simp [w]
-
-private theorem e₁_norm : ‖e₁‖ = 1 := by simp [e₁]
-
-private theorem w_norm : ‖w‖ = 1 := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, w_apply.1, w_apply.2]
-  simp only [Complex.norm_real, Real.norm_eq_abs]
-  rw [abs_of_pos (by norm_num), abs_of_pos (by norm_num)]
-  rw [show ((3 / 5 : ℝ)) ^ 2 + (4 / 5 : ℝ) ^ 2 = 1 by norm_num]
-  exact Real.sqrt_one
-
 -- Curvature computed from the ball kernel is equivariant under every
 -- isometry equivalence by construction: no "isometries preserve curvature"
 -- input. `kernel_isometry` is the kernel-preservation fact it consumes.
@@ -196,40 +137,123 @@ example (Ψ : (ℂ → ℂ → ℂ) → ℝ) (g : Two ≃ₗᵢ[ℂ] Two) (x v :
     (ballCurvature Ψ).curv (g x) (g v) = (ballCurvature Ψ).curv x v :=
   (ballCurvature Ψ).equivariant g (Set.mem_univ g) x v
 
--- Selection with no ball: on any two-dimensional state space the generated
--- line is the jet-horizontal subspace of a nonzero first-order response.
-example : GeneratedResponse.generatedResponse GP (Complex.I • 1) (by simp)
-      (KernelBoundaryResponse.seed 0) (KernelBoundaryResponse.seed_ne_zero 0)
-      (fun x => rfl) (fun x => rfl) (fun _ h => h) =
-    ChartDimension.jetHorizontal (innerSL ℂ (KernelBoundaryResponse.center 1 (1 / 2))) :=
-  (GeneratedResponse.selection_of_jet GP (Complex.I • 1) (by simp)
-    (KernelBoundaryResponse.seed 0) (KernelBoundaryResponse.seed_ne_zero 0)
-    (fun x => rfl) (fun x => rfl) (fun _ h => h)
-    (by
-      intro h
-      have := congrArg (fun f : Two →L[ℂ] ℂ => f (KernelBoundaryResponse.center 1 (1 / 2))) h
-      simp [KernelBoundaryResponse.center] at this)
-    seed_horizontal_center).mpr (by simp)
+-- C6 on the horizontal subspace is SATISFIABLE (the earlier version was
+-- not): at the basepoint e₀ of ℂ², the horizontal subspace is ℂ·e₁ and the
+-- diagonal isometries diag(1, c) fix e₀ and act transitively on its unit
+-- vectors.
+private def e₀ : Two := PiLp.single 2 0 1
 
--- No seed of the bidisk profile's symmetry group has "no angular invariants".
-example (u : Two) : ¬ Classification.TwoPointHomogeneous bidiscSymmetries u :=
-  Classification.not_twoPoint_of_nonconstant_curvature bidiscCurvature u
-    e₁_norm w_norm (by
-      simp only [bidiscCurvature, bidiscProfile, e₁_apply.1, e₁_apply.2, w_apply.1, w_apply.2,
-        Complex.norm_real, Real.norm_eq_abs]
-      norm_num)
+private def rot (c : ℂ) (hc : ‖c‖ = 1) : ℂ ≃ₗᵢ[ℂ] ℂ :=
+  (LinearEquiv.smulOfNeZero ℂ ℂ c (GeneratedResponse.ne_zero_of_norm_one hc)).isometryOfInner
+    (fun x y => by
+      have h1 : star c * c = 1 := by
+        rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq, hc]
+        norm_num
+      exact PhaseResponse.common_phase_preserves_pairing c h1 x y)
 
-#print axioms Classification.transitive_of_phases
-#print axioms Classification.invariant_const_of_twoPoint
-#print axioms Classification.not_twoPoint_of_nonconstant
-#print axioms Classification.irreducible_of_twoPoint
+private theorem rot_apply (c : ℂ) (hc : ‖c‖ = 1) (x : ℂ) : rot c hc x = c * x := rfl
+
+private def diagIso (c : ℂ) (hc : ‖c‖ = 1) : Two ≃ₗᵢ[ℂ] Two :=
+  LinearIsometryEquiv.piLpCongrRight 2 ![LinearIsometryEquiv.refl ℂ ℂ, rot c hc]
+
+private theorem diagIso_apply (c : ℂ) (hc : ‖c‖ = 1) (v : Two) :
+    diagIso c hc v 0 = v 0 ∧ diagIso c hc v 1 = c * v 1 := by
+  constructor <;> simp [diagIso, LinearIsometryEquiv.piLpCongrRight_apply, rot_apply]
+
+private theorem diagIso_fix (c : ℂ) (hc : ‖c‖ = 1) : diagIso c hc e₀ = e₀ := by
+  ext i
+  fin_cases i
+  · simpa using (diagIso_apply c hc e₀).1
+  · simpa [e₀] using (diagIso_apply c hc e₀).2
+
+private abbrev W₀ : Submodule ℂ Two := ChartDimension.jetHorizontal (innerSL ℂ e₀)
+
+private theorem mem_W₀ (v : Two) : v ∈ W₀ ↔ v 0 = 0 := by
+  change inner ℂ e₀ v = 0 ↔ _
+  simp [e₀, EuclideanSpace.inner_single_left]
+
+private theorem norm_coord_one (v : Two) (hv0 : v 0 = 0) (h : ‖v‖ = 1) : ‖v 1‖ = 1 := by
+  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, hv0, norm_zero] at h
+  have h2 : ‖v 1‖ ^ 2 = 1 := by
+    have := Real.sqrt_eq_one.mp h
+    simpa using this
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h2
+
+private theorem twoPoint_W₀ :
+    Classification.TwoPointHomogeneousOn (Set.univ : Set (Two ≃ₗᵢ[ℂ] Two)) e₀ W₀ := by
+  intro v hv w hw hv1 hw1
+  rw [mem_W₀] at hv hw
+  have hv' := norm_coord_one v hv hv1
+  have hw' := norm_coord_one w hw hw1
+  have hvne : v 1 ≠ 0 := GeneratedResponse.ne_zero_of_norm_one hv'
+  have hc : ‖w 1 / v 1‖ = 1 := by rw [norm_div, hv', hw']; norm_num
+  refine ⟨diagIso (w 1 / v 1) hc, ⟨Set.mem_univ _, diagIso_fix _ _⟩, ?_⟩
+  ext i
+  fin_cases i
+  · simpa [hv, hw] using (diagIso_apply (w 1 / v 1) hc v).1
+  · show diagIso (w 1 / v 1) hc v 1 = w 1
+    rw [(diagIso_apply (w 1 / v 1) hc v).2, div_mul_cancel₀ _ hvne]
+
+-- Naturality of admission for the whole horizontal subspace at e₀.
+private theorem natural_W₀ : Classification.Natural (Set.univ : Set (Two ≃ₗᵢ[ℂ] Two)) e₀ W₀ := by
+  intro g hg v hv
+  rw [mem_W₀] at hv ⊢
+  have h : inner ℂ e₀ (g v) = inner ℂ e₀ v := by
+    conv_lhs => rw [← hg.2]
+    exact g.inner_map_map e₀ v
+  have hv' : inner ℂ e₀ v = 0 := by simpa [e₀, EuclideanSpace.inner_single_left] using hv
+  have hgv : inner ℂ e₀ (g v) = 0 := h.trans hv'
+  simpa [e₀, EuclideanSpace.inner_single_left] using hgv
+
+private theorem innerSL_e₀_ne_zero : innerSL ℂ e₀ ≠ 0 := by
+  intro h
+  have h1 : inner ℂ e₀ e₀ = 0 := by
+    simpa using congrArg (fun f : Two →L[ℂ] ℂ => f e₀) h
+  rw [inner_self_eq_zero] at h1
+  exact (by simp [e₀] : e₀ ≠ 0) h1
+
+private def e₁ : Two := PiLp.single 2 1 1
+
+private theorem e₁_mem_W₀ : e₁ ∈ W₀ := by
+  rw [mem_W₀]
+  simp [e₁]
+
+-- The corrected dimension theorem on ℂ²: C5, C6 on the horizontal subspace,
+-- naturality, and C7 as the single horizontal line through e₁.
+example : Module.finrank ℂ Two = 2 :=
+  Classification.dimension_two_of_single_channel innerSL_e₀_ne_zero twoPoint_W₀ natural_W₀
+    le_rfl (u := e₁) (by simp [e₁])
+    ((ChartDimension.line_eq_jetHorizontal_iff innerSL_e₀_ne_zero (by simp [e₁]) e₁_mem_W₀).mpr
+      (by simp)).symm
+
+-- The ℂ³ row: the horizontal subspace at e₀ has dimension two, so no single
+-- line exhausts it. Every clause but C7 can hold there.
+private abbrev Three := EuclideanSpace ℂ (Fin 3)
+private def f₀ : Three := PiLp.single 2 0 1
+
+private theorem innerSL_f₀_ne_zero : innerSL ℂ f₀ ≠ 0 := by
+  intro h
+  have h1 : inner ℂ f₀ f₀ = 0 := by
+    simpa using congrArg (fun f : Three →L[ℂ] ℂ => f f₀) h
+  rw [inner_self_eq_zero] at h1
+  exact (by simp [f₀] : f₀ ≠ 0) h1
+
+example (u : Three) (hu : u ≠ 0) :
+    ChartDimension.jetHorizontal (innerSL ℂ f₀) ≠ Submodule.span ℂ {u} :=
+  Classification.no_single_channel_of_finrank_ge_two (by
+    rw [ChartDimension.jetHorizontal_finrank innerSL_f₀_ne_zero]
+    simp) hu
+
+#print axioms Classification.jetHorizontal_natural
+#print axioms Classification.invariant_const_of_twoPointOn
+#print axioms Classification.not_twoPointOn_of_nonconstant
+#print axioms Classification.horizontal_eq_line_of_single_channel
+#print axioms Classification.dimension_two_of_single_channel
+#print axioms Classification.no_single_channel_of_finrank_ge_two
 #print axioms Classification.curv_isotropy_invariant
-#print axioms Classification.constant_curvature_of_closure
-#print axioms Classification.not_twoPoint_of_nonconstant_curvature
+#print axioms Classification.kernel_line_functional_const
 #print axioms ChartDimension.jetHorizontal_finrank
 #print axioms ChartDimension.line_eq_jetHorizontal_iff
-#print axioms GeneratedResponse.selection_of_jet
-#print axioms Classification.complexHyperbolicPlane_of_closure
 #print axioms ChartDimension.horizontal_eq_orthogonal
 #print axioms ChartDimension.horizontal_finrank
 #print axioms ChartDimension.horizontal_center_finrank
