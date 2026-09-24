@@ -1,0 +1,43 @@
+# New Lean map
+
+Namespace: `Drk.DRK`. Entry module: `Drk.Papers.DistinguishedReproducingKernel`.
+
+| Claim | Declarations | Explicit assumptions |
+| --- | --- | --- |
+| Mixed return invariant | `ReturnInvariant.skew_of_kernel_flow`, `quadratic_of_return`, `sq_lt_one_of_return`, `ellipse_iff_return`, `twoTerm_inverse_identity` | A differentiable family of bounded complex-linear Gram-kernel transports supplies skew-adjointness. An exact aI+bQ return with b≠0 forces quadratic closure; nonzero response gives a positive frequency and the ellipse invariant. The intrinsic DRK boundary/action identification and multiplicity are not supplied or proved. See [the calculation](../no-free-parameters/return-invariant.md). |
+| Recursive response | `RecursiveResponse.orbit_output`, `hasFDerivAt_orbit`, `transport_cocycle`, `AdmittedVariation.iterate`, `recursive_constraint`, `recursive_balance` | The actual produced state and variation are fed through the same action. Every later return constrains the same transported variation. The "future detection" exhaustion routes were removed on September 23, 2026: their detection premise was proved equivalent to the conclusion. |
+| DRK-001/002 | `ClosureProposal`, `WellDefined`, `AdmittedDomain` | Nonzero designated kernel; abstract proper-carriage relation; partial single-valued action; admission predicate satisfying the three stated conditions |
+| DRK-003 | `Transition`, `Reproduces`, `ReproductiveBranch` | Branch nonemptiness and forward continuation are supplied, not proved |
+| DRK-004 | `Chain`, `finite_predecessors`, `finite_successors`, `finite_prior_and_further_closure` | Admitted center; predecessors from the domain; successors additionally require a branch |
+| DRK-005 | `kernel_drift_excludes_transition` | Existing output and inequality of its kernel component |
+| DRK-006 | `transition_carries_both`, `output_without_proper_carriage_excludes_transition` | Domain carriage property |
+| DRK-007 | `reproduces_iff_output_admitted`, `transition_output_unique` | Given action is a partial function; input admitted and specified output |
+| DRK-008 | `Analytic.Presentations.stable_unique`, `unequal_limits_exclude_stability`, `missing_limit_excludes_stability`; `admitted_has_common_limit`, `transition_has_common_exact_pair`, `unstable_excludes_admission` | Fixed nonempty presentation family; Hausdorff output and nontrivial limit filter for uniqueness; explicit correspondence to the same closure action for admission results |
+| C4 analytic bridge | `Analytic.kernel_integrand_integrable`, `integral_returns_kernel`, `generated_kernel_integral` | Positive kernel/RKHS and supplied isometric L² realization; the last theorem uses H_K actually constructed from K; measure and whole-state construction remain open |
+| DRK-A01 | `KernelRepresentation.basis_integrand_integrable`, `basis_integral_returns_kernel`, `basis_independent`, `exists_counting_representation`, `generated_counting_representation` | Positive K constructs H_K and an integral on basis indices, with no supplied isometry or density. The integral's value is independent of basis. Does not construct the whole-state action. |
+| DRK-A02 | `PointMeasureObstruction.finiteKernel_posDef`, `no_diagonal_reproduction` | Positive 2×2 kernel with no scalar point weights satisfying K diag(d) K = K; tests an inference, not a full DRK realization |
+| DRK-A03 | `FixedMeasure.convolution_scale`, `scale_eq_one_of_same_measure` | Actual scalar kernel integral with the same measure; both reproduction hypotheses include integrability. No metric or dimension is assumed; the whole-state bridge remains open. |
+| DRK-A04 | `PhaseResponse.generated_kernel_supplies_phase`, `orbit_hasDerivAt_zero`, `phaseLine_equivariant` | Nonzero positive complex K, with H_K constructed from K. The real section-fiber phase line is not yet identified with boundary response. |
+| DRK-A05 | `KernelTransport.adjoint_comp_eq_id`, `inner_preserved`, `norm_preserved` | One continuous complex-linear transport returns the exact Gram kernel. Density of sections extends preservation to the entire H_K. |
+| DRK-A06 | `WholeStateResponse.response`, `response_eq_of_stable_presentations`, `pair_response_of_branch`, `response_injective`, `response_metric_of_gram_action`, `phase_survives_gram_action` | Response is computed from P.action in a differentiable real chart. A specified common Gram/state-transport formula plus an actual reproductive transition gives preservation of the actual response norm. No intrinsic-generation or single-channel assertion is hidden in the construction. |
+| DRK-A07 | `ReturnBalance.return_hasFDerivAt_zero_of_branch`, `return_hasGradientAt_zero`, `branch_balance`, `exact_return_of_stationary`, `branch_of_stationary_return` | Differentiable joint formula identifies the two contributions to actual return. Connected-chart stationarity and an exact anchor recover kernel return; renewed admission is an explicit additional premise for a structural branch. |
+
+The structural declarations after `ClosureProposal` are in
+`Drk.DRK.ClosureProposal.AdmittedDomain` except `WellDefined` and
+`AdmittedDomain` themselves. See [Closure.lean](../../Drk/Papers/DistinguishedReproducingKernel/Closure.lean)
+and [History.lean](../../Drk/Papers/DistinguishedReproducingKernel/History.lean).
+The analytic declarations are in `Drk.DRK.Analytic`, in
+[Analytic.lean](../../Drk/Papers/DistinguishedReproducingKernel/Analytic.lean).
+
+`Option.none` represents absence of a realized technical value; it does not
+encode or prove analytic divergence. Both kernel and state are arbitrary types.
+The arbitrary map is a structural interface, not evidence of co-determination.
+The proper-carriage relation has no built-in order laws until a realization
+supplies them. Histories retain every admitted edge; no choice axiom is needed
+for the finite existential chains.
+
+No global axioms, proof placeholders, or inherited DRK modules are used.
+Run `make check` for compilation, examples, and dependency reports. Eleven
+structural theorems use no axioms; the analytic results use standard mathlib
+foundations. DRK-009–013 remain documentation targets. See the
+[derivation report](../no-free-parameters/c4-c6-derivation.md) for exact scope.

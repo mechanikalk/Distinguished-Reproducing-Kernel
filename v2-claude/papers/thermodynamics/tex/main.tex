@@ -1,0 +1,1128 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CH}{\mathbb{CH}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\dmu}{\,d\mu_*}
+\newcommand{\dflat}{\,dV_{\mathrm{flat}}}
+\newcommand{\domega}{\,d\omega}
+\newcommand{\Zstar}{Z_*}
+\newcommand{\mustar}{\mu_*}
+\newcommand{\Phihat}{\widehat{\Phi}}
+\newcommand{\Es}{E}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+
+\title{Exact Thermodynamic Laws on the Forced $\CH^2$ Geometry\\
+\large Thermodynamic consequences of the Distinguished Reproducing Kernel fixed-point law}
+\author{Karl J. Kreder III}
+\date{April 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Taking as upstream input the exact Distinguished Reproducing Kernel fixed-point law
+\[
+T_K(\Sigma)=K,
+\]
+and the already-established rigidity theorem that exact non-projective closure forces the
+canonically normalized realized branch
+\[
+(\Sigma,g_*)\cong \CH^2,
+\]
+this paper derives the downstream thermodynamic consequences of that exact branch. The inherited
+one-point contrast profile
+\[
+\Es(A):=d(A,A_*)
+\]
+generates a canonical one-parameter exponential family together with exact formal identities
+relating partition function, mean energy, free energy, and entropy. After physical interpretation,
+these yield the first and second laws on the exact branch: the first law follows from the exact
+exponential-family identity and differential relation, while the second law follows from
+monotonicity of the Shannon functional under admissible doubly stochastic evolution.
+
+On the forced $\CH^2$ branch the one-point contrast can be computed exactly:
+\[
+\Es(z)=-\frac{3}{2}\log(1-\|z\|^2)
+      =\frac{3\log\cosh r(z)}{2}.
+\]
+The thermodynamic measure is not the raw Riemannian volume form but the exact-normalized realized
+measure obtained by absorbing both the radial and boundary/contact normalization channels already
+forced upstream by exact closure. In the $n=2$ ball model this measure is
+\[
+d\mu_* = C_\mu(1-\|z\|^2)^{-4}\dflat,
+\]
+and its exact contrast-shell Jacobian satisfies
+\[
+J_*(R)\asymp e^{2R}.
+\]
+Consequently the exact saturation value is
+\[
+\beta_{\mathrm{sat}}=2,\qquad T_{\mathrm{sat}}=\frac12,
+\]
+and the normalized canonical family exists precisely for
+\[
+\beta>2,\qquad 0<T<T_{\mathrm{sat}}.
+\]
+Thus absolute zero appears only as the limiting concentrated state of the exact branch and not as
+any finite-temperature equilibrium state.
+
+The exact large-$\beta$ asymptotics determine the renormalized third-law statement. The raw
+continuous Shannon functional has the universal collapse form
+\[
+H(\beta)=-2\log\beta+\Lambda_*+o(1),
+\]
+with the logarithmic term fixed by the real dimension four of the forced branch. After removing
+that exact collapse term, the exact-normalized equilibrium entropy
+\[
+S_*(\beta):=H(\beta)+2\log\beta-\Lambda_*
+\]
+satisfies
+\[
+S_*(\beta)\to 0\qquad(\beta\to\infty),
+\]
+which gives the exact third law on the forced branch. The relation between the distinguished
+codimension-one normalization channel and Lorentzian time is deferred to a separate note.
+\end{abstract}
+
+\section{Logical order and imported upstream structure}
+
+The logical order of the thermodynamic argument is as follows.
+\begin{enumerate}[label=(\roman*)]
+\item The primitive law is the exact self-reproduction equation
+\[
+T_K(\Sigma)=K.
+\]
+\item Normalized overlap, contrast, and kernel-induced metric are derived from $K$ rather than
+assumed independently.
+\item Exact non-projective closure forces a unified exact normalization package and selects the
+canonically normalized realized branch
+\[
+(\Sigma,g_*)\cong \CH^2
+\]
+as proved in \cite{fixedpoint}.
+\item Thermodynamic identities are then developed downstream from the one-point contrast profile
+induced by that exact branch, within the broader Distinguished Reproducing Kernel framework
+\cite{drk}.
+\end{enumerate}
+
+Thus the present paper is not another geometry-selection paper. Geometry is handled upstream. The
+job here is to determine what formal and interpreted thermodynamic laws follow once the exact
+branch has already been selected.
+
+\begin{theorem}[Imported upstream input]
+Assume the exact fixed-point law
+\[
+T_K(\Sigma)=K.
+\]
+Then, on the realized hyperbolic branch, exact non-projective closure forces the canonically
+normalized realization
+\[
+(\Sigma,g_*)\cong \CH^2
+\]
+as proved in \cite{fixedpoint}. Moreover the normalized overlap
+\[
+\Phihat(A,B):=\frac{K(A,B)}{\sqrt{K(A,A)K(B,B)}}
+\]
+and the contrast
+\[
+d(A,B):=-\log|\Phihat(A,B)|
+\]
+are inherited from $K$, and exact normalized identity is diagonal:
+\[
+\Phihat(A,B)=1\iff A=B,\qquad d(A,B)=0\iff A=B.
+\]
+\end{theorem}
+
+\begin{remark}
+The last statement is the key imported fact needed below. It means that the one-point contrast
+profile based at the distinguished point is exactly anchored at a unique zero and is not merely
+nonnegative up to projective ambiguity.
+\end{remark}
+
+\section{Inherited one-point family and formal functionals}
+
+Fix the distinguished point $A_*\in\Sigma$ on the exact branch. Define the inherited one-point
+contrast profile by
+\[
+\Es(A):=d(A,A_*).
+\]
+By the imported exact-normalized-identity theorem,
+\[
+\Es(A)=0\iff A=A_*.
+\]
+For every $\beta>0$ such that
+\[
+\Zstar(\beta):=\int_\Sigma e^{-\beta\Es(A)}\dmu(A)<\infty,
+\]
+define the normalized one-point exponential family
+\[
+P_\beta(A):=\frac{e^{-\beta\Es(A)}}{\Zstar(\beta)}.
+\]
+We further define
+\[
+U(\beta):=\int_\Sigma \Es(A)P_\beta(A)\dmu(A),
+\]
+\[
+H(\beta):=-\int_\Sigma P_\beta(A)\log P_\beta(A)\dmu(A),
+\]
+and
+\[
+F(\beta):=-\frac{1}{\beta}\log\Zstar(\beta).
+\]
+The results of Sections~2--4 are purely formal statements about this one-point exponential family.
+Physical interpretation is deferred to Section~7.
+
+\section{Formal exponential-family identities}
+
+\begin{theorem}[Exponential-family identity]
+For every $\beta>0$ such that $\Zstar(\beta)<\infty$ and $U(\beta)<\infty$,
+\[
+H(\beta)=\beta U(\beta)+\log\Zstar(\beta).
+\]
+\end{theorem}
+
+\begin{proof}
+From
+\[
+P_\beta(A)=\frac{e^{-\beta\Es(A)}}{\Zstar(\beta)},
+\]
+we have
+\[
+\log P_\beta(A)=-\beta\Es(A)-\log\Zstar(\beta).
+\]
+Therefore
+\[
+H(\beta)=-\int_\Sigma P_\beta(A)\log P_\beta(A)\dmu(A)
+\]
+becomes
+\[
+H(\beta)=-\int_\Sigma P_\beta(A)
+\bigl(-\beta\Es(A)-\log\Zstar(\beta)\bigr)\dmu(A).
+\]
+Expanding gives
+\[
+H(\beta)=\beta\int_\Sigma \Es(A)P_\beta(A)\dmu(A)
+        +\log\Zstar(\beta)\int_\Sigma P_\beta(A)\dmu(A).
+\]
+The first integral is $U(\beta)$ by definition, and the second is $1$ because $P_\beta$ is
+normalized. Hence
+\[
+H(\beta)=\beta U(\beta)+\log\Zstar(\beta).
+\]
+\end{proof}
+
+\begin{lemma}[Partition differentiation]
+Assume differentiation under the integral sign is justified for $\Zstar(\beta)$. Then
+\[
+\frac{d}{d\beta}\log\Zstar(\beta)=-U(\beta).
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiating under the integral sign gives
+\[
+\frac{dZ}{d\beta}
+=-\int_\Sigma \Es(A)e^{-\beta\Es(A)}\dmu(A).
+\]
+Dividing by $\Zstar(\beta)$ yields
+\[
+\frac{d}{d\beta}\log\Zstar(\beta)
+=-\frac{1}{\Zstar(\beta)}
+\int_\Sigma \Es(A)e^{-\beta\Es(A)}\dmu(A)
+=-U(\beta).
+\]
+\end{proof}
+
+\begin{theorem}[Differential identity]
+Assume differentiation under the integral sign is justified for both $\Zstar(\beta)$ and
+$U(\beta)$. Then
+\[
+\frac{dH}{d\beta}=\beta\frac{dU}{d\beta}.
+\]
+Equivalently,
+\[
+dU=\beta^{-1}dH
+\]
+along the one-parameter family.
+\end{theorem}
+
+\begin{proof}
+Differentiate the identity
+\[
+H(\beta)=\beta U(\beta)+\log\Zstar(\beta).
+\]
+This gives
+\[
+\frac{dH}{d\beta}
+=U(\beta)+\beta\frac{dU}{d\beta}
+ + \frac{d}{d\beta}\log\Zstar(\beta).
+\]
+By the previous lemma,
+\[
+\frac{d}{d\beta}\log\Zstar(\beta)=-U(\beta),
+\]
+so the $U(\beta)$ terms cancel and we obtain
+\[
+\frac{dH}{d\beta}=\beta\frac{dU}{d\beta}.
+\]
+\end{proof}
+
+\begin{remark}
+This is the formal backbone of the later interpreted first law. At the theorem level no physical
+meaning has yet been assigned to $H$, $U$, or $\beta^{-1}$.
+\end{remark}
+
+\section{Admissible evolution and monotonicity}
+
+We now consider evolution on the exact branch through kernels acting on densities relative to the
+exact-normalized realized measure $d\mu_*$.
+
+\begin{definition}[Admissible evolution kernel]
+A family of measurable kernels
+\[
+\{K_t\}_{t\ge 0},\qquad K_t:\Sigma\times\Sigma\to[0,\infty),
+\]
+is called an admissible evolution family on the exact branch if, for every $t\ge 0$,
+\[
+\int_\Sigma K_t(A,B)\dmu(A)=1\qquad\text{for every }B\in\Sigma,
+\]
+and
+\[
+\int_\Sigma K_t(A,B)\dmu(B)=1\qquad\text{for every }A\in\Sigma.
+\]
+That is, each $K_t$ is doubly stochastic with respect to the exact-normalized realized measure.
+\end{definition}
+
+\begin{definition}[Evolved density]
+Let $\rho_0$ be a probability density on $\Sigma$ with respect to $d\mu_*$. The evolved density at
+time $t$ is
+\[
+\rho_t(A):=\int_\Sigma K_t(A,B)\rho_0(B)\dmu(B).
+\]
+\end{definition}
+
+\begin{proposition}[Preservation of normalization]
+If $\rho_0$ is a probability density and $\{K_t\}_{t\ge 0}$ is an admissible evolution family, then
+each $\rho_t$ is again a probability density:
+\[
+\int_\Sigma \rho_t(A)\dmu(A)=1.
+\]
+\end{proposition}
+
+\begin{proof}
+Using the definition of $\rho_t$ and Fubini's theorem,
+\[
+\int_\Sigma \rho_t(A)\dmu(A)
+=\int_\Sigma\int_\Sigma K_t(A,B)\rho_0(B)\dmu(B)\dmu(A).
+\]
+Interchanging the order of integration gives
+\[
+\int_\Sigma \rho_0(B)
+\left(\int_\Sigma K_t(A,B)\dmu(A)\right)\dmu(B).
+\]
+Since $K_t$ is column-stochastic,
+\[
+\int_\Sigma K_t(A,B)\dmu(A)=1,
+\]
+so the expression reduces to
+\[
+\int_\Sigma \rho_0(B)\dmu(B)=1.
+\]
+\end{proof}
+
+\begin{definition}[Shannon functional]
+For any probability density $\rho$ on $\Sigma$, define
+\[
+H[\rho]:=-\int_\Sigma \rho(A)\log\rho(A)\dmu(A),
+\]
+whenever the integral is well-defined.
+\end{definition}
+
+\begin{theorem}[Monotonicity under admissible evolution]
+Let $\{K_t\}_{t\ge 0}$ be an admissible evolution family on the exact branch. Assume that for each
+time under consideration the kernel defines a positivity-preserving, mass-preserving operator on
+$L^1(\Sigma,d\mu_*)$, and that
+\[
+\rho_0\log\rho_0\in L^1(\Sigma,d\mu_*),\qquad
+\rho_t\log\rho_t\in L^1(\Sigma,d\mu_*).
+\]
+Then
+\[
+H[\rho_t]\ge H[\rho_0]\qquad\text{for every }t\ge 0.
+\]
+More generally, if $t_2\ge t_1$ and the evolution is composable, then
+\[
+H[\rho_{t_2}]\ge H[\rho_{t_1}].
+\]
+\end{theorem}
+
+\begin{proof}
+The function
+\[
+f(x):=-x\log x
+\]
+is concave on $[0,\infty)$. For each fixed $A\in\Sigma$,
+\[
+\rho_t(A)=\int_\Sigma K_t(A,B)\rho_0(B)\dmu(B),
+\]
+and since
+\[
+\int_\Sigma K_t(A,B)\dmu(B)=1,
+\]
+Jensen's inequality gives
+\[
+f(\rho_t(A))\ge
+\int_\Sigma K_t(A,B)f(\rho_0(B))\dmu(B).
+\]
+Integrating over $A$ yields
+\[
+\int_\Sigma f(\rho_t(A))\dmu(A)\ge
+\int_\Sigma\int_\Sigma K_t(A,B)f(\rho_0(B))\dmu(B)\dmu(A).
+\]
+Interchanging the order of integration,
+\[
+\int_\Sigma f(\rho_t(A))\dmu(A)\ge
+\int_\Sigma f(\rho_0(B))
+\left(\int_\Sigma K_t(A,B)\dmu(A)\right)\dmu(B).
+\]
+Using
+\[
+\int_\Sigma K_t(A,B)\dmu(A)=1,
+\]
+we obtain
+\[
+\int_\Sigma f(\rho_t(A))\dmu(A)\ge
+\int_\Sigma f(\rho_0(B))\dmu(B).
+\]
+Since $f(x)=-x\log x$, this is exactly
+\[
+H[\rho_t]\ge H[\rho_0].
+\]
+The composable case follows by applying the same argument to the evolution from $t_1$ to $t_2$.
+\end{proof}
+
+\begin{remark}
+At this stage, $H$ is only a monotone functional on densities under admissible evolution. The later
+identification with thermodynamic entropy is interpretive rather than primitive.
+\end{remark}
+
+\section{Exact one-point profile, exact-normalized measure, and saturation}
+
+We now specialize to the exact $\CH^2$ branch and compute the inherited one-point contrast profile
+explicitly.
+
+\begin{proposition}[Exact one-point contrast profile on the ball model]
+On the exact branch, identify
+\[
+(\Sigma,g_*)\cong \BB^2\subset\CC^2
+\]
+with distinguished point $A_*=0$. Then the normalized overlap with the distinguished point is
+\[
+\Phihat(z,0)=(1-\|z\|^2)^{3/2},
+\]
+and therefore the one-point contrast profile is exactly
+\[
+\Es(z):=d(z,0)=-\frac{3}{2}\log(1-\|z\|^2).
+\]
+\end{proposition}
+
+\begin{proof}
+On the exact complex-hyperbolic branch in complex dimension $2$, the raw kernel is
+\[
+K(z,w)=c_K(1-\langle z,w\rangle)^{-3}.
+\]
+Hence
+\[
+K(z,z)=c_K(1-\|z\|^2)^{-3},\qquad K(0,0)=c_K,\qquad K(z,0)=c_K.
+\]
+Therefore
+\[
+\Phihat(z,0)=\frac{K(z,0)}{\sqrt{K(z,z)K(0,0)}}
+=\frac{c_K}{\sqrt{c_K(1-\|z\|^2)^{-3}\cdot c_K}}
+=(1-\|z\|^2)^{3/2}.
+\]
+Taking the contrast gives
+\[
+\Es(z)=d(z,0)=-\log|\Phihat(z,0)|
+=-\frac{3}{2}\log(1-\|z\|^2).
+\]
+\end{proof}
+
+\begin{proposition}[Exact radial distance and asymptotic slope]
+Let $r(z)=d_{g_*}(0,z)$ denote the geodesic radius in the canonically normalized metric
+\[
+g_* = 2\partial\bar\partial\bigl(-\log(1-\|z\|^2)\bigr).
+\]
+Then for $\rho=\|z\|$ one has
+\[
+r(\rho)=2\arctanh(\rho)=\log\frac{1+\rho}{1-\rho}.
+\]
+Consequently,
+\[
+1-\rho^2=\sech^2\frac{r}{2},\qquad
+\Es(r)=3\log\cosh\frac{r}{2},
+\]
+and therefore
+\[
+\Es(r)=\frac{3}{2}r+O(1)\qquad(r\to\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $z=\rho\xi$ with $\|\xi\|=1$ and $0\le\rho<1$. For
+\[
+\phi(z)=-\log(1-\|z\|^2),
+\]
+one computes
+\[
+\partial\bar\partial\phi
+=\sum_{i,j}
+\left(
+\frac{\delta_{ij}}{1-\|z\|^2}
++\frac{\bar z_i z_j}{(1-\|z\|^2)^2}
+\right)
+dz_i\,d\bar z_j.
+\]
+Along the radial path $z=\rho\xi$, one has $dz_i=\xi_i\,d\rho$, so
+\[
+\partial\bar\partial\phi(\dot z,\dot z)
+=\frac{1}{1-\rho^2}+\frac{\rho^2}{(1-\rho^2)^2}
+=\frac{1}{(1-\rho^2)^2}.
+\]
+Since $g_*=2\partial\bar\partial\phi$, the real radial line element is
+\[
+ds^2=\frac{4\,d\rho^2}{(1-\rho^2)^2},\qquad
+ds=\frac{2\,d\rho}{1-\rho^2}.
+\]
+Therefore the geodesic radius from the origin is
+\[
+r(\rho)=\int_0^\rho \frac{2\,du}{1-u^2}
+=2\arctanh(\rho)
+=\log\frac{1+\rho}{1-\rho}.
+\]
+Thus $\rho=\tanh(r/2)$ and
+\[
+1-\rho^2=\sech^2\frac{r}{2}.
+\]
+Substituting this into the exact one-point contrast formula gives
+\[
+\Es(r)=-\frac{3}{2}\log\left(\sech^2\frac{r}{2}\right)
+=3\log\cosh\frac{r}{2}.
+\]
+Finally, as $r\to\infty$,
+\[
+\log\cosh\frac{r}{2}=\frac{r}{2}-\log 2+o(1),
+\]
+so
+\[
+\Es(r)=\frac{3}{2}r-3\log 2+o(1)=\frac{3}{2}r+O(1).
+\]
+\end{proof}
+
+\begin{proposition}[Raw contrast-shell Jacobian]
+Let
+\[
+R:=\Es(z)=-\frac{3}{2}\log(1-\|z\|^2).
+\]
+Then the raw canonical volume form has exact shell density
+\[
+dV_{g_*}=C_V\bigl(e^{4R/3}-e^{2R/3}\bigr)\dd R\,\domega
+\]
+for a positive constant $C_V$. In particular,
+\[
+J_{\mathrm{raw}}(R)\asymp e^{4R/3}\qquad(R\to\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\rho=\|z\|$ and set
+\[
+R=-\frac{3}{2}\log(1-\rho^2).
+\]
+Then
+\[
+1-\rho^2=e^{-2R/3},\qquad
+\rho^2=1-e^{-2R/3},\qquad
+\rho\,d\rho=\frac{1}{3}e^{-2R/3}\dd R.
+\]
+On the exact branch,
+\[
+dV_{g_*}=C_0(1-\rho^2)^{-3}\rho^3\,d\rho\,\domega.
+\]
+Substituting the preceding identities gives
+\[
+dV_{g_*}
+=C_0e^{2R}\rho^2
+\left(\frac{1}{3}e^{-2R/3}\dd R\right)\domega
+=\frac{C_0}{3}e^{2R}\bigl(1-e^{-2R/3}\bigr)e^{-2R/3}\dd R\,\domega.
+\]
+Thus
+\[
+dV_{g_*}=C_V\bigl(e^{4R/3}-e^{2R/3}\bigr)\dd R\,\domega
+\]
+for a positive constant $C_V$.
+\end{proof}
+
+\begin{theorem}[Exact-normalized thermodynamic measure]
+On the exact non-projective branch, thermodynamics is governed not by the raw Riemannian volume
+form $dV_{g_*}$ but by the exact-normalized realized measure $d\mu_*$ obtained by absorbing both
+normalization channels forced upstream by exact closure:
+\begin{enumerate}[label=(\alph*)]
+\item the radial channel of exponent $n$;
+\item the boundary/contact channel of complex degree $n-1$.
+\end{enumerate}
+In complex dimension $n=2$, the resulting exact-normalized shell exponent is
+\[
+2n-1=3.
+\]
+Equivalently, in the ball model one may write
+\[
+d\mu_* = C_\mu(1-\|z\|^2)^{-4}\dflat
+\]
+for a positive constant $C_\mu$, and in the exact contrast variable $R=\Es(z)$ the shell Jacobian
+satisfies
+\[
+d\mu_* = C_*\bigl(e^{2R}-e^{4R/3}\bigr)\dd R\,\domega.
+\]
+In particular,
+\[
+J_*(R)\asymp e^{2R}\qquad(R\to\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+The fixed-point paper \cite{fixedpoint} shows that exact non-projective closure forces the radial
+and boundary/contact normalization channels to collapse into one exact normalization package; they
+cannot remain independently renormalized. On the realized hyperbolic branch, the raw radial
+divergence has exponent $n$, while the boundary/contact contribution has complex degree $n-1$.
+Thus the exact-normalized shell exponent is the imported consequence
+\[
+n+(n-1)=2n-1.
+\]
+In complex dimension $n=2$, this gives shell exponent $3$, so in the boundary variable
+\[
+\varepsilon:=1-\|z\|^2
+\]
+the exact-normalized shell density scales like
+\[
+\varepsilon^{-4}\dd\varepsilon\,\domega.
+\]
+Since $dV_{g_*}\propto \varepsilon^{-3}\dflat$, the corresponding exact-normalized realized
+measure is
+\[
+d\mu_* = C_\mu(1-\|z\|^2)^{-4}\dflat.
+\]
+Using
+\[
+1-\|z\|^2=e^{-2R/3},\qquad
+\rho^2=1-e^{-2R/3},\qquad
+\rho\,d\rho=\frac{1}{3}e^{-2R/3}\dd R,
+\]
+we obtain
+\[
+d\mu_* = C_\mu e^{8R/3}\rho^3\,d\rho\,\domega
+=C_*\bigl(e^{2R}-e^{4R/3}\bigr)\dd R\,\domega.
+\]
+The final asymptotic follows immediately.
+\end{proof}
+
+\begin{theorem}[Exact saturation value on the exact branch]
+With respect to the exact-normalized realized measure $d\mu_*$, the asymptotic balance of one-point
+contrast decay and shell growth fixes the critical inverse parameter exactly at
+\[
+\beta_{\mathrm{sat}}=2.
+\]
+\end{theorem}
+
+\begin{proof}
+By the previous theorem,
+\[
+d\mu_* = C_*\bigl(e^{2R}-e^{4R/3}\bigr)\dd R\,\domega,
+\]
+so the exact shell Jacobian grows like $e^{2R}$. Therefore the tail of the partition integrand
+\[
+e^{-\beta R}\,d\mu_*
+\]
+is asymptotic to
+\[
+e^{-(\beta-2)R}\dd R\,\domega.
+\]
+The exact balance point is the equality of the decay exponent and the shell-growth exponent,
+namely
+\[
+\beta_{\mathrm{sat}}=2.
+\]
+\end{proof}
+
+\begin{corollary}[Admissible canonical regime]
+The partition function
+\[
+\Zstar(\beta)=\int_\Sigma e^{-\beta\Es(A)}\dmu(A)
+\]
+is finite exactly for
+\[
+\beta>2.
+\]
+Equivalently, the normalized one-point exponential family exists precisely on the open side
+\[
+\beta>\beta_{\mathrm{sat}}=2.
+\]
+\end{corollary}
+
+\begin{proof}
+In the ball model,
+\[
+\Zstar(\beta)=C_\mu\int_{\BB^2}(1-\|z\|^2)^{3\beta/2-4}\dflat(z).
+\]
+Using flat polar coordinates in real dimension $4$ gives
+\[
+\Zstar(\beta)=C\int_0^1 \rho^3(1-\rho^2)^{3\beta/2-4}\dd\rho.
+\]
+Setting $u=\rho^2$ yields
+\[
+\Zstar(\beta)=\frac{C}{2}\int_0^1 u(1-u)^{3\beta/2-4}\dd u
+=\frac{C}{2}B\left(2,\frac{3\beta}{2}-3\right).
+\]
+This Beta integral is finite if and only if
+\[
+\frac{3\beta}{2}-3>0,
+\]
+that is, if and only if $\beta>2$.
+\end{proof}
+
+\begin{remark}
+The distinguished theorem-level statement is the equality
+\[
+\beta_{\mathrm{sat}}=2.
+\]
+The open inequality $\beta>2$ is secondary: it specifies the domain on which the normalized
+one-point family exists. The equality is the selected critical value; the inequality is the
+admissible canonical side of that boundary.
+\end{remark}
+
+\section{Concentration and exact large-\texorpdfstring{$\beta$}{beta} asymptotics}
+
+\begin{corollary}[Concentration at the distinguished point]
+Assume the inherited contrast profile is continuous on the exact branch. Then along the admissible
+large-$\beta$ regime,
+\[
+P_\beta \rightharpoonup \delta_{A_*}\qquad\text{as }\beta\to\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix an open neighborhood $U$ of $A_*$. Choose an open neighborhood $V\subset U$ of $A_*$ and
+numbers $0<\delta<c_U$ such that
+\[
+\Es(A)\le\delta\text{ on }V,\qquad
+\Es(A)\ge c_U\text{ on }\Sigma\setminus U.
+\]
+The existence of $c_U>0$ follows from continuity of $\Es$ and the fact that $\Es(A)=0$ only at
+$A_*$. Since
+\[
+\Es(r)=3\log\cosh\frac{r}{2},
+\]
+its sublevel sets are geodesic balls, hence compact on the exact $\CH^2$ branch; therefore
+\[
+\mu_*(\{A:\Es(A)\le M\})<\infty
+\]
+for every finite $M$.
+
+Now split the numerator outside $U$ into bounded-energy and large-energy pieces:
+\[
+N_\beta(U):=\int_{\Sigma\setminus U}e^{-\beta\Es(A)}\dmu(A)
+\le e^{-\beta c_U}\mu_*(\{\Es\le M\})
+ + e^{-(\beta-3)M}\Zstar(3)
+\]
+for every $\beta\ge 3$ and every $M>c_U$, where
+\[
+\Zstar(3):=\int_\Sigma e^{-3\Es(A)}\dmu(A)<\infty
+\]
+by the admissible-canonical-regime corollary.
+On the other hand, the denominator has the lower bound
+\[
+\Zstar(\beta)\ge\int_V e^{-\beta\Es(A)}\dmu(A)
+\ge e^{-\beta\delta}\mu_*(V).
+\]
+Therefore
+\[
+\frac{N_\beta(U)}{\Zstar(\beta)}
+\le
+\frac{\mu_*(\{\Es\le M\})}{\mu_*(V)}e^{-\beta(c_U-\delta)}
++\frac{\Zstar(3)}{\mu_*(V)}e^{-\beta(M-\delta)}e^{3M}.
+\]
+Since $\delta<c_U$ and $M>\delta$, the right-hand side tends to $0$ as $\beta\to\infty$. Thus
+\[
+\int_{\Sigma\setminus U}P_\beta(A)\dmu(A)\to 0,\qquad
+\int_U P_\beta(A)\dmu(A)\to 1.
+\]
+Since this holds for every open neighborhood $U$ of $A_*$, we conclude
+\[
+P_\beta \rightharpoonup \delta_{A_*}.
+\]
+\end{proof}
+
+\begin{proposition}[Exact partition function on the exact-normalized branch]
+For $\beta>2$, the exact-normalized partition function is
+\[
+\Zstar(\beta)=
+\frac{C_Z}
+{\left(\frac{3\beta}{2}-3\right)\left(\frac{3\beta}{2}-2\right)}
+\]
+for a positive constant $C_Z$ fixed by the exact normalization package.
+\end{proposition}
+
+\begin{proof}
+By the exact-normalized-measure theorem,
+\[
+d\mu_* = C_\mu(1-\|z\|^2)^{-4}\dflat.
+\]
+Together with
+\[
+\Es(z)=-\frac{3}{2}\log(1-\|z\|^2),
+\]
+this gives
+\[
+\Zstar(\beta)=C_\mu\int_{\BB^2}
+(1-\|z\|^2)^{3\beta/2-4}\dflat(z).
+\]
+In flat polar coordinates on $\RR^4$,
+\[
+\Zstar(\beta)=C\int_0^1 \rho^3(1-\rho^2)^{3\beta/2-4}\dd\rho.
+\]
+Setting $u=\rho^2$ yields
+\[
+\Zstar(\beta)=\frac{C}{2}\int_0^1 u(1-u)^{3\beta/2-4}\dd u
+=\frac{C}{2}B\left(2,\frac{3\beta}{2}-3\right).
+\]
+Using
+\[
+B(2,a)=\frac{1}{a(a+1)}
+\]
+gives
+\[
+\Zstar(\beta)=
+\frac{C_Z}
+{\left(\frac{3\beta}{2}-3\right)\left(\frac{3\beta}{2}-2\right)}.
+\]
+\end{proof}
+
+\begin{corollary}[Exact large-$\beta$ asymptotics]
+On the exact-normalized branch,
+\[
+U(\beta)=
+\frac{3/2}{\frac{3\beta}{2}-3}
++\frac{3/2}{\frac{3\beta}{2}-2}
+\]
+and
+\[
+H(\beta)=-2\log\beta+\Lambda_*+o(1)\qquad(\beta\to\infty),
+\]
+where
+\[
+\Lambda_*:=2+\log\left(\frac{4C_Z}{9}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Differentiating the exact partition function gives
+\[
+U(\beta)=-\frac{d}{d\beta}\log\Zstar(\beta)
+=
+\frac{3/2}{\frac{3\beta}{2}-3}
++\frac{3/2}{\frac{3\beta}{2}-2}.
+\]
+Hence
+\[
+\beta U(\beta)\to 2.
+\]
+Also,
+\[
+\log\Zstar(\beta)
+=\log C_Z
+-\log\left(\frac{3\beta}{2}-3\right)
+-\log\left(\frac{3\beta}{2}-2\right)
+=-2\log\beta+\log\left(\frac{4C_Z}{9}\right)+o(1).
+\]
+Using
+\[
+H(\beta)=\beta U(\beta)+\log\Zstar(\beta)
+\]
+gives
+\[
+H(\beta)=-2\log\beta+\Lambda_*+o(1),
+\]
+with
+\[
+\Lambda_*:=2+\log\left(\frac{4C_Z}{9}\right).
+\]
+\end{proof}
+
+\begin{definition}[Exact-normalized equilibrium entropy]
+Define the exact-normalized equilibrium entropy by
+\[
+S_*(\beta):=H(\beta)+2\log\beta-\Lambda_*.
+\]
+\end{definition}
+
+\begin{theorem}[Third law on the exact branch]
+Along the admissible large-$\beta$ regime,
+\[
+S_*(\beta)\to 0\qquad(\beta\to\infty).
+\]
+Equivalently, after the temperature identification $T=\beta^{-1}$,
+\[
+S_*(T)\to 0\qquad(T\to 0).
+\]
+\end{theorem}
+
+\begin{proof}
+This is immediate from the exact large-$\beta$ asymptotic formula
+\[
+H(\beta)=-2\log\beta+\Lambda_*+o(1).
+\]
+By definition,
+\[
+S_*(\beta)=H(\beta)+2\log\beta-\Lambda_*,
+\]
+so
+\[
+S_*(\beta)\to 0\qquad(\beta\to\infty).
+\]
+Since $T=\beta^{-1}$, this is equivalent to
+\[
+S_*(T)\to 0\qquad(T\to 0).
+\]
+\end{proof}
+
+\section{Interpretive postulates and thermodynamic corollaries}
+
+Up to this point, the paper has proved formal statements about the one-point exponential family on
+the exact branch. We now record the physical identifications.
+
+\begin{postulate}[Energy interpretation]
+The inherited one-point contrast profile
+\[
+\Es(A)=d(A,A_*)
+\]
+is interpreted as physical energy relative to the distinguished vacuum/ground state $A_*$.
+\end{postulate}
+
+\begin{postulate}[Entropy interpretation]
+The functionals
+\[
+H(\beta),\qquad H[\rho]
+\]
+represent the raw equilibrium and dynamical entropy functionals on the exact-normalized branch.
+The physically normalized zero-temperature entropy is the exact-normalized equilibrium entropy
+\[
+S_*(\beta):=H(\beta)+2\log\beta-\Lambda_*.
+\]
+\end{postulate}
+
+\begin{postulate}[Temperature interpretation]
+The inverse family parameter is interpreted as inverse absolute temperature:
+\[
+T:=\beta^{-1}.
+\]
+\end{postulate}
+
+\begin{postulate}[Time-orientation interpretation]
+The monotone direction selected by entropy increase under admissible evolution is interpreted as
+the physical arrow of time.
+\end{postulate}
+
+\begin{corollary}[First-law form for the raw equilibrium entropy]
+Under the interpretation postulates,
+\[
+dU=T\,dH
+\]
+along the equilibrium one-parameter family at fixed external data.
+\end{corollary}
+
+\begin{proof}
+This is exactly the differential identity of Section~3 after the identifications of $U$, $H$, and
+$T$.
+\end{proof}
+
+\begin{remark}[Renormalized first-law form]
+Because
+\[
+S_*(\beta)=H(\beta)+2\log\beta-\Lambda_*,
+\]
+the renormalized entropy differs from the raw equilibrium entropy by a $\beta$-dependent
+subtraction. Therefore the differential identity for $S_*$ acquires an additional exact term and is
+not identical to the raw first-law form above.
+\end{remark}
+
+\begin{corollary}[Second-law form on the exact branch]
+Under the interpretation postulates, admissible doubly stochastic evolution satisfies
+\[
+H[\rho_{t_2}]\ge H[\rho_{t_1}]\qquad(t_2\ge t_1),
+\]
+so entropy increase selects the physical orientation of evolution.
+\end{corollary}
+
+\begin{proof}
+This is the monotonicity theorem of Section~4 after interpreting $H$ as physical entropy.
+\end{proof}
+
+\begin{corollary}[Third-law form]
+Under the entropy and temperature interpretation postulates, the exact-normalized equilibrium
+entropy satisfies
+\[
+S_*(T)\to 0\qquad(T\to 0).
+\]
+\end{corollary}
+
+\begin{proof}
+This is exactly the third-law theorem of Section~6 after the identifications
+\[
+T=\beta^{-1},\qquad S_*(\beta)=H(\beta)+2\log\beta-\Lambda_*.
+\]
+\end{proof}
+
+\begin{corollary}[Exact saturation temperature and canonical regime]
+Under the temperature interpretation,
+\[
+T_{\mathrm{sat}}=\beta_{\mathrm{sat}}^{-1}=\frac12.
+\]
+The normalized canonical family exists exactly for
+\[
+0<T<T_{\mathrm{sat}}=\frac12.
+\]
+\end{corollary}
+
+\begin{proof}
+This is the saturation theorem and admissible-canonical-regime corollary rewritten in terms of
+$T=\beta^{-1}$.
+\end{proof}
+
+\begin{remark}[Absolute zero and unattainability]
+On the exact branch, absolute zero is the limiting concentrated state reached only as
+\[
+\beta\to\infty,\qquad T\to 0.
+\]
+Since the normalized canonical family exists only for
+\[
+\beta>2,\qquad 0<T<\frac12,
+\]
+absolute zero is not itself a finite-temperature equilibrium state. In this equilibrium sense,
+absolute zero is unattained within the canonical family and appears only as the infinite-$\beta$
+limit of exact-normalized concentration at the distinguished point.
+\end{remark}
+
+\section{Conclusion}
+
+The thermodynamic conclusions of exact DRK closure may now be stated in final form.
+\begin{enumerate}[label=(\arabic*)]
+\item Exact non-projective fixed-point closure first selects the canonically normalized branch
+\[
+(\Sigma,g_*)\cong \CH^2.
+\]
+\item The inherited one-point contrast profile
+\[
+\Es(A)=d(A,A_*)
+\]
+generates a normalized one-parameter exponential family.
+\item The exponential-family identities and entropy-monotonicity theorem are proved formally,
+without introducing physical meaning into the theorem statements themselves.
+\item On the exact branch one can compute the one-point contrast exactly:
+\[
+\Es(z)=-\frac{3}{2}\log(1-\|z\|^2)=3\log\cosh\frac{r(z)}{2}.
+\]
+Consequently,
+\[
+\Es(r)=\frac{3}{2}r+O(1).
+\]
+\item The key correction is that thermodynamics must be built not from the raw Riemannian volume
+form $dV_{g_*}$ but from the exact-normalized realized measure $d\mu_*$ obtained by absorbing both
+the radial and boundary/contact normalization channels already forced upstream by exact closure.
+\item In complex dimension $2$, this exact-normalized measure may be written explicitly in the ball
+model as
+\[
+d\mu_* = C_\mu(1-\|z\|^2)^{-4}\dflat,
+\]
+and its contrast-shell Jacobian satisfies
+\[
+J_*(R)\asymp e^{2R}.
+\]
+\item Consequently the exact selected saturation value is
+\[
+\beta_{\mathrm{sat}}=2,\qquad T_{\mathrm{sat}}=\frac12,
+\]
+while the normalized canonical family exists precisely on the strict side
+\[
+\beta>2,\qquad 0<T<\frac12.
+\]
+\item The canonical family concentrates at the distinguished point as $\beta\to\infty$, and the
+exact-normalized equilibrium entropy satisfies
+\[
+S_*(T)\to 0\qquad(T\to 0).
+\]
+\end{enumerate}
+
+The main conceptual gain is therefore twofold. First, geometry remains selected upstream by exact
+closure \cite{fixedpoint}. Second, the downstream thermodynamic measure must inherit the same exact
+normalization collapse rather than being identified naively with raw metric volume, in a manner
+consistent with the broader DRK framework \cite{drk}. Once that correction is made, the
+thermodynamic saturation value is again exact and fully compatible with the forced branch $n=2$.
+
+The strongest theorem-level outputs of the paper are therefore the exact one-point contrast profile
+on $\CH^2$, the exact-normalized realized measure, the exact saturation value
+$\beta_{\mathrm{sat}}=2$, concentration of the canonical family at the distinguished point in the
+admissible large-$\beta$ regime, and the exact-normalized third law
+\[
+S_*(T)\to 0\qquad(T\to 0).
+\]
+The raw continuous Shannon functional retains the universal collapse logarithm
+\[
+H(\beta)=-2\log\beta+\Lambda_*+o(1),
+\]
+while the exact-normalized equilibrium entropy removes that forced collapse term and therefore
+vanishes at zero temperature. The identification of the distinguished codimension-one normalization
+channel with a Lorentzian structure is deferred to a separate note.
+
+\begin{thebibliography}{9}
+
+\bibitem{fixedpoint}
+Karl J. Kreder III,
+\emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the
+Unique Selection of $\CH^2$},
+preprint, 2026.
+
+\bibitem{drk}
+Karl J. Kreder III,
+\emph{The Distinguished Reproducing Kernel},
+preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}
