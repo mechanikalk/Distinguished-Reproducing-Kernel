@@ -1,0 +1,41 @@
+import Drk.Papers.NoFreeParameters
+
+/-! The proof worked backwards: `CH²` in its centered chart satisfies the
+clauses. These examples exercise the model at radius 1/2. -/
+
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+open Drk.FPL Drk.FPL.CH2Model KernelBoundaryResponse
+
+private theorem half_ne : (1 / 2 : ℝ) ≠ 0 := by norm_num
+
+example : r (1 / 2) ≠ 0 := r_ne_zero half_ne
+example : Module.finrank ℂ (horizontal (center 1 (1 / 2))) = 1 := count half_ne
+example (t : ℝ) (z w : H) : kernel 2 (geometricFlow 1 t z) (geometricFlow 1 t w) = kernel 2 z w :=
+  c2_phase 1 t z w
+example : NormedSpace.exp ((Real.pi / 1) • geometricGenerator (H := H) 1) + 1 = 0 :=
+  euler one_pos
+example : Classification.TwoPointHomogeneousOn (Set.univ : Set (H ≃ₗᵢ[ℂ] H))
+    (center 1 (1 / 2)) (horizontal (center 1 (1 / 2))) := c6 half_ne
+example : horizontal (center 1 (1 / 2)) = Submodule.span ℂ {seed 0} := c7 half_ne
+example : Module.finrank ℂ H = 2 := dimension half_ne
+example : Submodule.span ℂ {center 1 (1 / 2)} ⊓ horizontal (center 1 (1 / 2)) = ⊥ :=
+  vertical_meets_horizontal half_ne
+example (u : Chart 2) (hu : u ≠ 0) : horizontal (center 2 (1 / 2)) ≠ Submodule.span ℂ {u} :=
+  ch3_fails_c7 half_ne hu
+
+#print axioms r_ne_zero
+#print axioms count
+#print axioms c2_phase
+#print axioms c2_isometry
+#print axioms generator_square
+#print axioms euler
+#print axioms diagIso_fixes_center
+#print axioms c6
+#print axioms natural
+#print axioms c7
+#print axioms transport_factors
+#print axioms dimension
+#print axioms c5_vertical_line
+#print axioms vertical_meets_horizontal
+#print axioms ch3_fails_c7

@@ -563,7 +563,7 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
 [the restructure note](lean-restructure-2026-09-23.md).
 
 - `lake build` passes (2,914 jobs).
-- `scripts/check_lean_axioms.py` passes: 15 check files, 250 theorem
+- `scripts/check_lean_axioms.py` passes: 16 check files, 265 theorem
   dependency reports (13 / 180 before the fourth pass). `ClosureChecks` uses no axioms; all others only
   `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, `axiom`,
   or `unsafe` in the active sources.
@@ -594,5 +594,7 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
   `IsComplexHyperbolicPlane` removed; `dimension_two_of_single_channel`,
   `no_single_channel_of_finrank_ge_two`, `content_beyond_kernel_of_response`
   added; checks exhibit satisfiable C6 on `ℂ²` and the `ℂ³` failure of C7.
+- September 24: `CH2Model` added (the proof worked backwards on the `CH²`
+  chart) with `CH2ModelChecks`; counts updated below.
 - The earlier entries above describe the pre-restructure state and are kept
   as history.

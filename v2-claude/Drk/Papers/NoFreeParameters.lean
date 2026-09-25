@@ -10,5 +10,6 @@ import Drk.Papers.NoFreeParameters.KernelBoundaryResponse
 import Drk.Papers.NoFreeParameters.ChartDimension
 import Drk.Papers.NoFreeParameters.GeneratedResponse
 import Drk.Papers.NoFreeParameters.Classification
+import Drk.Papers.NoFreeParameters.CH2Model
 import Drk.Papers.NoFreeParameters.OpenObligations
 import Drk.Papers.NoFreeParameters.ResponseGap

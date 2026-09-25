@@ -12,7 +12,7 @@ untouched; this folder (`v2-claude`) carries the restructured build.
 | Lines under `Drk/Papers` (implementation modules) | 4,819 | 3,422 (2,657 after the cut; the fourth pass added `ClosedHistory`, `Covariance` and the ported `KernelBoundaryResponse`) |
 | Theorems | 288 | 247 (181 after the cut) |
 | Definitions | 69 | 70 |
-| Check files / theorem reports | 17 / 291 | 15 / 250 |
+| Check files / theorem reports | 17 / 291 | 16 / 265 |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` | same; no `sorry`, no custom axiom |
 
 `lake build` and `make check` pass.
@@ -202,6 +202,23 @@ a single horizontal line, natural under the isotropy, gives `dim H = 2`; C7
 is not derivable from the rest (`ℂ³`). Kernel-line functionals are
 equivariant and constant on horizontal unit directions under C6; no claim
 about holomorphic sectional curvature or `CH²` is made.
+
+### Seventh pass (September 24): the proof worked backwards
+
+`CH2Model` assumes `CH²` in its centered chart with the ball kernel and
+checks the clauses one by one: C2 (kernel preserved by the phase transport
+and by every isometry), Euler on the geometric generator, C5 (nonzero
+first-order response; horizontal subspace of dimension one; the vertical
+line from the phase channel meets it only in `0`), C6 (isotropy `diag(1,c)`
+transitive on horizontal unit vectors; admission natural), C7 (the
+horizontal response is the single line through the seed, computed), and
+the corrected dimension theorem returning `dim H = 2`. On this model the
+phase transport on the horizontal line factors through one complex
+amplitude, so the residue-absorption and phase-transport readings of the
+return coincide: `CH²` satisfies both and cannot distinguish them. `CH³`
+fails C7 with the kernel still preserved. C4, the integral reproduction on
+the ball, is the one clause not in Lean (numerically verified by the
+script); it is the remaining piece of the existence obligation FPL-007.
 
 ## Old-to-new name map
 
