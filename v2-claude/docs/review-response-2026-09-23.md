@@ -76,7 +76,12 @@ from the phase channel; proper carriage from the response requirement; the
 codimension-one horizontal count; C7 with naturality and C6 gives `n = 2`;
 equivariance of kernel-line functionals.
 
-Inputs of the datum, with no theorem behind them: the phase channel (C4),
+Proved on the `CH²` model (September 24): every clause, including C4, the
+integral reproduction on the ball (`BallReproduction.reproduction`,
+`CH2Model.c4`).
+
+Inputs of the datum, with no theorem behind them in the abstract
+development: the phase channel (C4),
 C5 (`r ≠ 0`, nonzero response), C6 on the horizontal subspace, C7 as a single
 horizontal line, naturality of admission. Not represented at all:
 completeness, simple connectedness, curvature sign, and the identification

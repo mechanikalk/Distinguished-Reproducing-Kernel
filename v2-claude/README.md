@@ -61,8 +61,10 @@ and states its **upstream half** as named open obligations:
   `dim H = 2`; C7 is an input, not derivable from the rest. See
   [the review response](docs/review-response-2026-09-23.md).
   `Drk.FPL.CH2Model`: the proof worked backwards; `CH²` in its centered
-  chart satisfies every clause in Lean except the integral reproduction C4,
-  which is verified numerically; `CH³` fails C7.
+  chart satisfies every clause in Lean, including the integral reproduction
+  C4 (`c4`, from `Drk.FPL.BallReproduction`: `∫_{B²} K K dV = (π²/2) K`
+  proved on `ℂ × ℂ` by Fubini, Beta integrals, and two dominated series
+  exchanges); `CH³` fails C7.
 - `Drk.FPL.OpenObligations`: C5/C6 at the return level. `phase_invariant`
   (`∃ ω > 0, Q² = −ω²·1 ∧ a² + ω²b² = 1`) is a theorem of the realization;
   `CanonicalAbsorber` (the phase generators span one real line) is refuted

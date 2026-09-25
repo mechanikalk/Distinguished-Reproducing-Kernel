@@ -23,6 +23,10 @@ example : Submodule.span ℂ {center 1 (1 / 2)} ⊓ horizontal (center 1 (1 / 2)
   vertical_meets_horizontal half_ne
 example (u : Chart 2) (hu : u ≠ 0) : horizontal (center 2 (1 / 2)) ≠ Submodule.span ℂ {u} :=
   ch3_fails_c7 half_ne hu
+example (z w : Chart 1) (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
+    (∫ ζ in BallReproduction.ball,
+        BallReproduction.kernel (z 0, z 1) ζ * BallReproduction.kernel ζ (w 0, w 1)) =
+      ((Real.pi ^ 2 / 2 : ℝ) : ℂ) * kernel 2 z w := c4 hz hw
 
 #print axioms r_ne_zero
 #print axioms count
@@ -39,3 +43,6 @@ example (u : Chart 2) (hu : u ≠ 0) : horizontal (center 2 (1 / 2)) ≠ Submodu
 #print axioms c5_vertical_line
 #print axioms vertical_meets_horizontal
 #print axioms ch3_fails_c7
+#print axioms kernel_eq_ball_kernel
+#print axioms mem_ball_of_norm_lt
+#print axioms c4

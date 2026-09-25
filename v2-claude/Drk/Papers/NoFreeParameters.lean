@@ -7,6 +7,7 @@ import Drk.Papers.NoFreeParameters.Selection
 import Drk.Papers.NoFreeParameters.ClosedHistory
 import Drk.Papers.NoFreeParameters.Covariance
 import Drk.Papers.NoFreeParameters.KernelBoundaryResponse
+import Drk.Papers.NoFreeParameters.BallReproduction
 import Drk.Papers.NoFreeParameters.ChartDimension
 import Drk.Papers.NoFreeParameters.GeneratedResponse
 import Drk.Papers.NoFreeParameters.Classification

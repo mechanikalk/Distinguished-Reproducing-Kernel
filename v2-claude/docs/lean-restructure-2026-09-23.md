@@ -12,7 +12,7 @@ untouched; this folder (`v2-claude`) carries the restructured build.
 | Lines under `Drk/Papers` (implementation modules) | 4,819 | 3,422 (2,657 after the cut; the fourth pass added `ClosedHistory`, `Covariance` and the ported `KernelBoundaryResponse`) |
 | Theorems | 288 | 247 (181 after the cut) |
 | Definitions | 69 | 70 |
-| Check files / theorem reports | 17 / 291 | 16 / 265 |
+| Check files / theorem reports | 17 / 291 | 17 / 281 |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` | same; no `sorry`, no custom axiom |
 
 `lake build` and `make check` pass.
@@ -216,9 +216,32 @@ the corrected dimension theorem returning `dim H = 2`. On this model the
 phase transport on the horizontal line factors through one complex
 amplitude, so the residue-absorption and phase-transport readings of the
 return coincide: `CH²` satisfies both and cannot distinguish them. `CH³`
-fails C7 with the kernel still preserved. C4, the integral reproduction on
-the ball, is the one clause not in Lean (numerically verified by the
-script); it is the remaining piece of the existence obligation FPL-007.
+fails C7 with the kernel still preserved.
+
+### Eighth pass (September 24): C4 on the ball
+
+`BallReproduction` proves the integral reproduction
+`∫_{B²} K(z,ζ) K(ζ,w) dV(ζ) = (π²/2) K(z,w)` for `K(z,w) = (1 − ⟪w,z⟫)⁻³`
+under the raw volume of the unit ball of `ℂ × ℂ`, with `z, w` in the ball.
+The chain is elementary and complete on mathlib: the angular integral
+`∫ e^{ikθ} = 2π δ_{k0}`; a radial weight times `ζ^a ζ̄^b` in polar
+coordinates; the disc moments `π R^{2a+2}/(a+1) δ_{ab}`; the Beta integral
+at natural arguments from `Complex.betaIntegral` and the substitution
+`u = r²`; the ball moments `π² a₁! a₂!/(a₁+a₂+2)! δ_{αβ}` by Fubini with
+the second disc of radius `√(1−‖ζ₁‖²)`; the pairing moments
+`δ_{kl} π² k!/(k+2)! ⟪w,z⟫^k` by the binomial expansion and
+`C(k,j) j! (k−j)! = k!`; the kernel series `Σ C(k+2,2) x^k = (1−x)⁻³`,
+exchanged with the integral twice using `integral_tsum_of_summable_integral_norm`
+under the Cauchy–Schwarz bound `‖⟪ζ,z⟫‖ ≤ ‖z‖` on the ball; and the constant
+`C(k+2,2) k!/(k+2)! = 1/2`. `CH2Model.c4` transports the result to the
+chart `EuclideanSpace ℂ (Fin 2)` through `kernel_eq_ball_kernel`, the
+coordinate identification of the kernel. The integral itself is stated on
+`ℂ × ℂ`; the identification of the chart's own Haar volume with the product
+volume is not needed for the statement and is not formalized. With this,
+every clause of the datum, as formalized, holds on `CH²` in Lean: the
+existence half of FPL-007 is closed. Uniqueness is a separate obligation
+and is untouched by this pass. `scripts/check_ball_family.py` is now an
+independent numerical check rather than the only evidence.
 
 ## Old-to-new name map
 

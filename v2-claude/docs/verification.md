@@ -563,7 +563,7 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
 [the restructure note](lean-restructure-2026-09-23.md).
 
 - `lake build` passes (2,914 jobs).
-- `scripts/check_lean_axioms.py` passes: 16 check files, 265 theorem
+- `scripts/check_lean_axioms.py` passes: 17 check files, 281 theorem
   dependency reports (13 / 180 before the fourth pass). `ClosureChecks` uses no axioms; all others only
   `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, `axiom`,
   or `unsafe` in the active sources.
@@ -596,5 +596,13 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
   added; checks exhibit satisfiable C6 on `ℂ²` and the `ℂ³` failure of C7.
 - September 24: `CH2Model` added (the proof worked backwards on the `CH²`
   chart) with `CH2ModelChecks`; counts updated below.
+- September 24, later: `BallReproduction` added with `BallReproductionChecks`
+  (13 reports): C4, the integral reproduction of `(1 − ⟪w,z⟫)⁻³` on the unit
+  ball of `ℂ × ℂ` with constant `π²/2`, proved from mathlib (polar
+  coordinates, Beta integrals, Fubini, binomial pairing moments, dominated
+  series exchange). `CH2Model.c4` transports it to the chart through
+  `kernel_eq_ball_kernel`; `CH2ModelChecks` grows to 18 reports. The
+  numerical script `check_ball_family.py` is now an independent check, not
+  the only evidence.
 - The earlier entries above describe the pre-restructure state and are kept
   as history.

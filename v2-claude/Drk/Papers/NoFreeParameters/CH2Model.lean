@@ -1,5 +1,6 @@
 import Drk.Papers.NoFreeParameters.Classification
 import Drk.Papers.NoFreeParameters.EulerAlgebra
+import Drk.Papers.NoFreeParameters.BallReproduction
 
 /-!
 Working the proof backwards: assume `CH²` and check that it satisfies the
@@ -30,10 +31,14 @@ Proved here, on this model:
 - Contrast `CH³`: the horizontal subspace has dimension two, so C7 fails
   (`ch3_fails_c7`), while the kernel is still preserved.
 
-Not formalized: C4, the integral reproduction `∫ K(z,ζ)K(ζ,w) dμ = K(z,w)`
-on the ball. It is verified numerically by `scripts/check_ball_family.py`
-(461 monomial moments) and is the remaining piece of the existence
-obligation FPL-007 in Lean.
+- C4: the integral reproduction `∫_{B²} K(z,ζ)K(ζ,w) dV = (π²/2) K(z,w)`
+  under the raw volume of the ball (`c4`), proved in `BallReproduction` on
+  `ℂ × ℂ` and transported to the chart by the coordinate identification of
+  the kernel (`kernel_eq_ball_kernel`). With it every clause of the datum,
+  as formalized, holds on `CH²`: the existence half of FPL-007 is in Lean.
+  Uniqueness (that nothing else satisfies the clauses) is a separate
+  obligation and is not claimed here. `scripts/check_ball_family.py`
+  remains as the independent numerical check.
 -/
 
 noncomputable section
@@ -234,4 +239,35 @@ theorem ch3_fails_c7 {ρ : ℝ} (hρ : ρ ≠ 0) {u : Chart 2} (hu : u ≠ 0) :
   no_single_channel_of_finrank_ge_two (by rw [horizontal_center_finrank hρ]) hu
 
 end CH3
+section C4
+
+/-- The chart kernel `(1 − ⟨w,z⟩)⁻³` is the `ℂ × ℂ` ball kernel under the coordinate
+identification `z ↦ (z 0, z 1)`. -/
+theorem kernel_eq_ball_kernel (z w : Chart 1) :
+    kernel 2 z w = BallReproduction.kernel (z 0, z 1) (w 0, w 1) := by
+  unfold KernelBoundaryResponse.kernel BallReproduction.kernel BallReproduction.pair
+  rw [PiLp.inner_apply, Fin.sum_univ_two]
+  simp only [RCLike.inner_apply]
+  ring
+
+/-- A chart point of norm less than one lies in the `ℂ × ℂ` ball. -/
+theorem mem_ball_of_norm_lt {z : Chart 1} (hz : ‖z‖ < 1) :
+    (z 0, z 1) ∈ BallReproduction.ball := by
+  rw [BallReproduction.mem_ball]
+  have h := hz
+  rw [EuclideanSpace.norm_eq, Real.sqrt_lt' one_pos, one_pow, Fin.sum_univ_two] at h
+  exact h
+
+/-- **C4 on `CH²`.** The chart kernel reproduces itself under the raw volume of the
+unit ball, with the Bergman constant `π²/2`. The integral is taken on `ℂ × ℂ`
+through the coordinate identification. -/
+theorem c4 {z w : Chart 1} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
+    (∫ ζ in BallReproduction.ball,
+        BallReproduction.kernel (z 0, z 1) ζ * BallReproduction.kernel ζ (w 0, w 1)) =
+      ((Real.pi ^ 2 / 2 : ℝ) : ℂ) * kernel 2 z w := by
+  rw [kernel_eq_ball_kernel]
+  exact BallReproduction.reproduction (mem_ball_of_norm_lt hz) (mem_ball_of_norm_lt hw)
+
+end C4
+
 end Drk.FPL.CH2Model
