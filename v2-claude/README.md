@@ -64,7 +64,12 @@ and states its **upstream half** as named open obligations:
   chart satisfies every clause in Lean, including the integral reproduction
   C4 (`c4`, from `Drk.FPL.BallReproduction`: `∫_{B²} K K dV = (π²/2) K`
   proved on `ℂ × ℂ` by Fubini, Beta integrals, and two dominated series
-  exchanges); `CH³` fails C7.
+  exchanges); `CH³` fails C7. `Drk.FPL.BalancedTransport`: a conditional
+  selection theorem; horizontal symmetry, the whole-space quadratic return,
+  and tracelessness of the generator (no free overall phase) force `n = 2`.
+  Tracelessness is an input: on `CH²` the traceless representative
+  `diag(iκ, −iκ)` and the common phase `iκ·1` agree on the basepoint and
+  differ only on the horizontal line, which the datum does not decide.
 - `Drk.FPL.OpenObligations`: C5/C6 at the return level. `phase_invariant`
   (`∃ ω > 0, Q² = −ω²·1 ∧ a² + ω²b² = 1`) is a theorem of the realization;
   `CanonicalAbsorber` (the phase generators span one real line) is refuted

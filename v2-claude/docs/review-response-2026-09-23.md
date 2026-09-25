@@ -80,6 +80,12 @@ Proved on the `CH²` model (September 24): every clause, including C4, the
 integral reproduction on the ball (`BallReproduction.reproduction`,
 `CH2Model.c4`).
 
+Conditional (September 25): with horizontal symmetry and the whole-space
+quadratic return, tracelessness of the generator alone gives `n = 2`
+(`BalancedTransport`). Tracelessness is not derived; on `CH²` the common
+phase has trace `2iκ` and the traceless `diag(iκ, −iκ)` agrees with it on
+the basepoint, so the choice is the residue-absorption question on `W`.
+
 Inputs of the datum, with no theorem behind them in the abstract
 development: the phase channel (C4),
 C5 (`r ≠ 0`, nonzero response), C6 on the horizontal subspace, C7 as a single

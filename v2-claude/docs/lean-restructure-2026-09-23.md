@@ -12,7 +12,7 @@ untouched; this folder (`v2-claude`) carries the restructured build.
 | Lines under `Drk/Papers` (implementation modules) | 4,819 | 3,422 (2,657 after the cut; the fourth pass added `ClosedHistory`, `Covariance` and the ported `KernelBoundaryResponse`) |
 | Theorems | 288 | 247 (181 after the cut) |
 | Definitions | 69 | 70 |
-| Check files / theorem reports | 17 / 291 | 17 / 281 |
+| Check files / theorem reports | 17 / 291 | 18 / 294 |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` | same; no `sorry`, no custom axiom |
 
 `lake build` and `make check` pass.
@@ -242,6 +242,29 @@ every clause of the datum, as formalized, holds on `CH²` in Lean: the
 existence half of FPL-007 is closed. Uniqueness is a separate obligation
 and is untouched by this pass. `scripts/check_ball_family.py` is now an
 independent numerical check rather than the only evidence.
+
+### Ninth pass (September 25): the balanced transport, conditionally
+
+A reviewer's calculation: if the return generator is `diag(a, b, …, b)`
+by horizontal symmetry, the whole-space quadratic return gives
+`a² = b² ≠ 0`, and determinant-one transport along the Euler flow gives
+`a + (n−1) b = 0`, then `n = 2` with C7 as a conclusion. `BalancedTransport`
+records this as a theorem with the trace condition as a named hypothesis:
+`Split.trace_add` is the trace formula, `Split.finrank_eq_two_of_quadratic`
+the selection. It is not a derivation from the datum. On the model the
+premise fails for the generator actually computed: `geometricGenerator_trace`
+gives `tr(iκ·1) = 2iκ`. The traceless representative `diag(iκ, −iκ)`
+(`balanced`) moves the basepoint identically (`balancedFlow_center`),
+squares to `−κ²`, preserves the kernel along its flow (`c2_balanced`), has
+the Euler half-return `−1` (`balanced_half_return`), and is the derivative
+of its flow; it differs from the common phase only by conjugating the phase
+on the horizontal line (`balanced_horizontal`). So the vertical orbit does
+not distinguish the two, and the trace condition is the same open question
+as the phase-transport versus residue-absorption reading of the return on
+`W`. If the no-free-parameters principle is read as "no free overall phase
+in the transport", the balanced representative is forced and `n = 2`
+follows without C7 as an input; that reading is a claim about the datum,
+not a theorem here.
 
 ## Old-to-new name map
 

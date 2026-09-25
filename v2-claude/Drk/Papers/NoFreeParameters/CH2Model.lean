@@ -1,6 +1,7 @@
 import Drk.Papers.NoFreeParameters.Classification
 import Drk.Papers.NoFreeParameters.EulerAlgebra
 import Drk.Papers.NoFreeParameters.BallReproduction
+import Drk.Papers.NoFreeParameters.BalancedTransport
 
 /-!
 Working the proof backwards: assume `CH²` and check that it satisfies the
@@ -269,5 +270,189 @@ theorem c4 {z w : Chart 1} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
   exact BallReproduction.reproduction (mem_ball_of_norm_lt hz) (mem_ball_of_norm_lt hw)
 
 end C4
+
+section Balanced
+
+/-!
+The balanced (traceless) representative of the transport on `CH²`:
+`diag(iκ, −iκ)`. It moves the basepoint exactly as the common phase
+`iκ·1` does, squares to `−κ²`, preserves the kernel along its flow, and has
+the Euler half-return, but it conjugates the phase on the horizontal line
+and has trace `0`, whereas the common phase has trace `2iκ`. The datum as
+formalized does not choose between the two; the vertical orbit is the same.
+-/
+
+variable {ρ : ℝ}
+
+/-- The balanced generator `diag(iκ, −iκ)` on the chart. -/
+def balanced (κ : ℝ) : H →ₗ[ℂ] H where
+  toFun v := WithLp.toLp 2 (fun i => (if i = 0 then (κ : ℂ) * Complex.I else -((κ : ℂ) * Complex.I)) * v i)
+  map_add' v w := by
+    ext i
+    simp [mul_add]
+  map_smul' c v := by
+    ext i
+    simp only [PiLp.smul_apply, RingHom.id_apply, smul_eq_mul]
+    ring
+
+theorem balanced_apply (κ : ℝ) (v : H) :
+    balanced κ v 0 = ((κ : ℂ) * Complex.I) * v 0 ∧
+      balanced κ v 1 = -((κ : ℂ) * Complex.I) * v 1 := by
+  constructor <;> simp [balanced]
+
+/-- On the basepoint the balanced generator agrees with the common phase. -/
+theorem balanced_center (κ : ℝ) (ρ : ℝ) :
+    balanced κ (center 1 ρ) = geometricGenerator κ (center 1 ρ) := by
+  ext i
+  fin_cases i
+  · simpa [geometricGenerator] using (balanced_apply κ (center 1 ρ)).1
+  · simpa [geometricGenerator, center] using (balanced_apply κ (center 1 ρ)).2
+
+/-- On the horizontal line the balanced generator is the conjugate phase. -/
+theorem balanced_horizontal (κ : ℝ) (hρ : ρ ≠ 0) (w : H) (hw : w ∈ horizontal (center 1 ρ)) :
+    balanced κ w = (-((κ : ℂ) * Complex.I)) • w := by
+  have hw0 := (center_horizontal_iff 1 hρ w).mp hw
+  ext i
+  fin_cases i
+  · simpa [hw0] using (balanced_apply κ w).1
+  · simpa using (balanced_apply κ w).2
+
+/-- The balanced generator squares to `−κ²`: the same Euler algebra. -/
+theorem balanced_square (κ : ℝ) :
+    balanced κ ∘ₗ balanced κ = (-((κ : ℂ) ^ 2)) • (LinearMap.id : H →ₗ[ℂ] H) := by
+  ext v i
+  fin_cases i
+  · simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, PiLp.smul_apply,
+      smul_eq_mul]
+    show balanced κ (balanced κ v) 0 = _
+    rw [(balanced_apply κ _).1, (balanced_apply κ v).1]
+    ring_nf
+    simp [Complex.I_sq]
+  · simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, PiLp.smul_apply,
+      smul_eq_mul]
+    show balanced κ (balanced κ v) 1 = _
+    rw [(balanced_apply κ _).2, (balanced_apply κ v).2]
+    ring_nf
+    simp [Complex.I_sq]
+
+/-- The basepoint line and the horizontal subspace are complementary. -/
+theorem isCompl_vertical_horizontal (hρ : ρ ≠ 0) :
+    IsCompl (Submodule.span ℂ {center 1 ρ}) (horizontal (center 1 ρ)) := by
+  refine IsCompl.of_eq (vertical_meets_horizontal hρ) ?_
+  rw [eq_top_iff]
+  intro v _
+  have hr : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
+  refine Submodule.mem_sup.mpr ⟨(v 0 / ρ) • center 1 ρ, Submodule.mem_span_singleton.mpr ⟨_, rfl⟩,
+    v - (v 0 / ρ) • center 1 ρ, ?_, by abel⟩
+  rw [center_horizontal_iff 1 hρ]
+  simp [center, hr]
+
+/-- The eigen-split of the balanced generator: `iκ` vertical, `−iκ` horizontal. -/
+theorem balanced_split (κ : ℝ) (hρ : ρ ≠ 0) :
+    BalancedTransport.Split (balanced κ) (center 1 ρ) (horizontal (center 1 ρ))
+      ((κ : ℂ) * Complex.I) (-((κ : ℂ) * Complex.I)) where
+  p_ne := center_ne_zero' hρ
+  compl := isCompl_vertical_horizontal hρ
+  vert := by rw [balanced_center]; rfl
+  horiz := balanced_horizontal κ hρ
+
+/-- The balanced generator is traceless: `iκ + (−iκ) = 0`. -/
+theorem balanced_trace (κ : ℝ) (hρ : ρ ≠ 0) : LinearMap.trace ℂ H (balanced κ) = 0 := by
+  have h := (balanced_split κ hρ).trace_add
+  rw [dimension hρ] at h
+  push_cast at h
+  linear_combination h
+
+/-- The common phase is not traceless: its trace is `2iκ`. -/
+theorem geometricGenerator_trace (κ : ℝ) (hρ : ρ ≠ 0) :
+    LinearMap.trace ℂ H ((geometricGenerator (H := H) κ : H →L[ℂ] H) : H →ₗ[ℂ] H) =
+      2 * ((κ : ℂ) * Complex.I) := by
+  have : ((geometricGenerator (H := H) κ : H →L[ℂ] H) : H →ₗ[ℂ] H) =
+      ((κ : ℂ) * Complex.I) • LinearMap.id := by
+    ext v i
+    rfl
+  rw [this, map_smul, LinearMap.trace_id, dimension hρ]
+  simp only [smul_eq_mul]
+  push_cast
+  ring
+
+/-- The balanced selection theorem, instantiated: consistent on the model. -/
+theorem balanced_dimension (hρ : ρ ≠ 0) {κ : ℝ} (hκ : κ ≠ 0) : Module.finrank ℂ H = 2 :=
+  (balanced_split κ hρ).finrank_eq_two_of_quadratic (ω := (κ : ℂ))
+    (by exact_mod_cast hκ) (balanced_square κ) (balanced_trace κ hρ)
+
+/-- The balanced flow `diag(e^{iκt}, e^{−iκt})`, written on the coordinate lines. -/
+def balancedFlow (κ t : ℝ) (v : H) : H :=
+  Complex.exp (((κ * t : ℝ) : ℂ) * Complex.I) • (PiLp.single 2 0 (v 0) : H) +
+    Complex.exp (-(((κ * t : ℝ) : ℂ) * Complex.I)) • (PiLp.single 2 1 (v 1) : H)
+
+theorem balancedFlow_apply (κ t : ℝ) (v : H) :
+    balancedFlow κ t v 0 = Complex.exp (((κ * t : ℝ) : ℂ) * Complex.I) * v 0 ∧
+      balancedFlow κ t v 1 = Complex.exp (-(((κ * t : ℝ) : ℂ) * Complex.I)) * v 1 := by
+  constructor <;> simp [balancedFlow]
+
+/-- The balanced flow is the common phase followed by the isotropy element
+`diag(1, e^{−2iκt})`, so it preserves the kernel (C2). -/
+theorem balancedFlow_eq (κ t : ℝ) (v : H) :
+    balancedFlow κ t v =
+      geometricFlow κ t (diagIso (Complex.exp (-(2 * ((κ * t : ℝ) : ℂ) * Complex.I)))
+        (by rw [show -(2 * ((κ * t : ℝ) : ℂ) * Complex.I) = ((-(2 * (κ * t)) : ℝ) : ℂ) * Complex.I by
+              push_cast; ring, Complex.norm_exp_ofReal_mul_I]) v) := by
+  ext i
+  fin_cases i
+  · simp only [Fin.zero_eta, geometricFlow, PiLp.smul_apply, smul_eq_mul]
+    rw [(balancedFlow_apply κ t v).1, (diagIso_apply _ _ v).1]
+  · simp only [Fin.mk_one, geometricFlow, PiLp.smul_apply, smul_eq_mul]
+    rw [(balancedFlow_apply κ t v).2, (diagIso_apply _ _ v).2, ← mul_assoc, ← Complex.exp_add]
+    congr 2
+    ring
+
+theorem c2_balanced (κ t : ℝ) (z w : H) :
+    kernel 2 (balancedFlow κ t z) (balancedFlow κ t w) = kernel 2 z w := by
+  rw [balancedFlow_eq, balancedFlow_eq, c2_phase, c2_isometry]
+
+/-- The balanced flow moves the basepoint exactly as the common phase does:
+the vertical orbit is the same line. -/
+theorem balancedFlow_center (κ t : ℝ) (ρ : ℝ) :
+    balancedFlow κ t (center 1 ρ) = geometricFlow κ t (center 1 ρ) := by
+  ext i
+  fin_cases i
+  · simpa [geometricFlow] using (balancedFlow_apply κ t (center 1 ρ)).1
+  · simpa [geometricFlow, center] using (balancedFlow_apply κ t (center 1 ρ)).2
+
+/-- Euler on the balanced flow: the half-return is `−1` on the whole chart. -/
+theorem balanced_half_return {κ : ℝ} (hκ : κ ≠ 0) (v : H) :
+    balancedFlow κ (Real.pi / κ) v = -v := by
+  have hπ : ((κ * (Real.pi / κ) : ℝ) : ℂ) = Real.pi := by
+    rw [mul_div_cancel₀ _ hκ]
+  ext i
+  fin_cases i
+  · simp only [Fin.zero_eta, PiLp.neg_apply]
+    rw [(balancedFlow_apply κ _ v).1, hπ, Complex.exp_pi_mul_I]
+    ring
+  · simp only [Fin.mk_one, PiLp.neg_apply]
+    rw [(balancedFlow_apply κ _ v).2, hπ, Complex.exp_neg, Complex.exp_pi_mul_I]
+    simp
+
+/-- The balanced flow has the balanced generator as its derivative at `t = 0`. -/
+theorem balancedFlow_hasDerivAt_zero (κ : ℝ) (v : H) :
+    HasDerivAt (fun t => balancedFlow κ t v) (balanced κ v) 0 := by
+  have h : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by
+    simpa using Complex.ofRealCLM.hasDerivAt
+  have h1 := ((h.const_mul (κ : ℂ)).mul_const Complex.I).cexp.smul_const
+    (PiLp.single 2 0 (v 0) : H)
+  have h2 := ((h.const_mul (κ : ℂ)).mul_const Complex.I).neg.cexp.smul_const
+    (PiLp.single 2 1 (v 1) : H)
+  have h12 := h1.add h2
+  simp only [mul_one] at h12
+  convert h12 using 1
+  · funext t
+    simp [balancedFlow, Complex.ofReal_mul]
+  · ext i
+    fin_cases i
+    · simpa using (balanced_apply κ v).1
+    · simpa using (balanced_apply κ v).2
+
+end Balanced
 
 end Drk.FPL.CH2Model

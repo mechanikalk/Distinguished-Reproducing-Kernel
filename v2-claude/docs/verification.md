@@ -563,7 +563,7 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
 [the restructure note](lean-restructure-2026-09-23.md).
 
 - `lake build` passes (2,914 jobs).
-- `scripts/check_lean_axioms.py` passes: 17 check files, 281 theorem
+- `scripts/check_lean_axioms.py` passes: 18 check files, 294 theorem
   dependency reports (13 / 180 before the fourth pass). `ClosureChecks` uses no axioms; all others only
   `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, `axiom`,
   or `unsafe` in the active sources.
@@ -604,5 +604,12 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
   `kernel_eq_ball_kernel`; `CH2ModelChecks` grows to 18 reports. The
   numerical script `check_ball_family.py` is now an independent check, not
   the only evidence.
+- September 25: `BalancedTransport` added with `BalancedTransportChecks`
+  (3 reports): the trace formula `tr Q = a + (n−1) b` for a generator split
+  by horizontal symmetry, and `n = 2` from the whole-space quadratic return
+  plus tracelessness (a named input). `CH2Model` gains the balanced
+  representative `diag(iκ, −iκ)` with its flow, kernel preservation, Euler
+  half-return, derivative, trace `0`, and the common phase's trace `2iκ`;
+  `CH2ModelChecks` grows to 28 reports.
 - The earlier entries above describe the pre-restructure state and are kept
   as history.

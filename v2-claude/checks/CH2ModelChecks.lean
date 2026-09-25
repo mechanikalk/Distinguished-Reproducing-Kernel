@@ -27,6 +27,14 @@ example (z w : Chart 1) (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     (∫ ζ in BallReproduction.ball,
         BallReproduction.kernel (z 0, z 1) ζ * BallReproduction.kernel ζ (w 0, w 1)) =
       ((Real.pi ^ 2 / 2 : ℝ) : ℂ) * kernel 2 z w := c4 hz hw
+example (κ : ℝ) (hκ : κ ≠ 0) (v : H) : balancedFlow κ (Real.pi / κ) v = -v :=
+  balanced_half_return hκ v
+example (κ t : ℝ) (z w : H) : kernel 2 (balancedFlow κ t z) (balancedFlow κ t w) = kernel 2 z w :=
+  c2_balanced κ t z w
+example (κ : ℝ) : LinearMap.trace ℂ H (balanced κ) = 0 := balanced_trace κ half_ne
+example (κ : ℝ) :
+    LinearMap.trace ℂ H ((geometricGenerator (H := H) κ : H →L[ℂ] H) : H →ₗ[ℂ] H) =
+      2 * ((κ : ℂ) * Complex.I) := geometricGenerator_trace κ half_ne
 
 #print axioms r_ne_zero
 #print axioms count
@@ -46,3 +54,13 @@ example (z w : Chart 1) (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
 #print axioms kernel_eq_ball_kernel
 #print axioms mem_ball_of_norm_lt
 #print axioms c4
+#print axioms balanced_center
+#print axioms balanced_horizontal
+#print axioms balanced_square
+#print axioms balanced_trace
+#print axioms geometricGenerator_trace
+#print axioms balanced_dimension
+#print axioms c2_balanced
+#print axioms balancedFlow_center
+#print axioms balanced_half_return
+#print axioms balancedFlow_hasDerivAt_zero
