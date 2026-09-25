@@ -32,6 +32,17 @@ example (κ : ℝ) (hκ : κ ≠ 0) (v : H) : balancedFlow κ (Real.pi / κ) v =
 example (κ t : ℝ) (z w : H) : kernel 2 (balancedFlow κ t z) (balancedFlow κ t w) = kernel 2 z w :=
   c2_balanced κ t z w
 example (κ : ℝ) : LinearMap.trace ℂ H (balanced κ) = 0 := balanced_trace κ half_ne
+/-- The partner of `e₀` with determinant `1` is `e₁ = seed 0`. -/
+example : partner 1 (center 1 1) = seed 0 := by
+  symm
+  refine partner_unique (by simp [center]) (m := seed 0) ?_ ?_
+  · rw [center_horizontal_iff 1 one_ne_zero]; simp [seed]
+  · simp [det2, center, seed]
+example (m : H) (hm : m ∈ horizontal (center 1 (1 / 2)))
+    (hinv : ∀ (c : ℂ) (hc : ‖c‖ = 1), diagIso c hc m = m) : m = 0 :=
+  no_invariant_partner half_ne hm hinv
+example (κ t : ℝ) (u v : H) : det2 (balancedFlow κ t u) (balancedFlow κ t v) = det2 u v :=
+  balancedFlow_det κ t u v
 example (κ : ℝ) :
     LinearMap.trace ℂ H ((geometricGenerator (H := H) κ : H →L[ℂ] H) : H →ₗ[ℂ] H) =
       2 * ((κ : ℂ) * Complex.I) := geometricGenerator_trace κ half_ne
@@ -64,3 +75,11 @@ example (κ : ℝ) :
 #print axioms balancedFlow_center
 #print axioms balanced_half_return
 #print axioms balancedFlow_hasDerivAt_zero
+#print axioms partner_horizontal
+#print axioms det2_partner
+#print axioms partner_norm
+#print axioms partner_unique
+#print axioms no_invariant_partner
+#print axioms diagIso_det2
+#print axioms balancedFlow_det
+#print axioms geometricFlow_det

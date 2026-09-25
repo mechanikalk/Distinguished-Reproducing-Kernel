@@ -20,7 +20,7 @@ for path, expected in [("checks/ClosureChecks.lean", 11), ("checks/BoundaryCheck
                        ("checks/FixedPointLawChecks.lean", 25),
                        ("checks/ClosedHistoryChecks.lean", 28),
                        ("checks/KernelBoundaryResponseChecks.lean", 26),
-                       ("checks/CH2ModelChecks.lean", 28),
+                       ("checks/CH2ModelChecks.lean", 36),
                        ("checks/BallReproductionChecks.lean", 13),
                        ("checks/BalancedTransportChecks.lean", 3)]:
     result = subprocess.run(

@@ -563,7 +563,7 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
 [the restructure note](lean-restructure-2026-09-23.md).
 
 - `lake build` passes (2,914 jobs).
-- `scripts/check_lean_axioms.py` passes: 18 check files, 294 theorem
+- `scripts/check_lean_axioms.py` passes: 18 check files, 302 theorem
   dependency reports (13 / 180 before the fourth pass). `ClosureChecks` uses no axioms; all others only
   `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit`, `axiom`,
   or `unsafe` in the active sources.
@@ -611,5 +611,9 @@ Implements [the Lean review](lean-review-claude-2026-09-23.md); details in
   representative `diag(iκ, −iκ)` with its flow, kernel preservation, Euler
   half-return, derivative, trace `0`, and the common phase's trace `2iκ`;
   `CH2ModelChecks` grows to 28 reports.
+- September 25, later: frame reconstruction in `CH2Model` (`partner`,
+  `partner_unique`, `no_invariant_partner`, `diagIso_det2`,
+  `balancedFlow_det`, `geometricFlow_det`); `CH2ModelChecks` grows to 36
+  reports, checking that the determinant-one partner of `e₀` is the seed.
 - The earlier entries above describe the pre-restructure state and are kept
   as history.

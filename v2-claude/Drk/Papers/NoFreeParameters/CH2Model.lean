@@ -455,4 +455,123 @@ theorem balancedFlow_hasDerivAt_zero (κ : ℝ) (v : H) :
 
 end Balanced
 
+section Frame
+
+/-!
+Frame reconstruction in `ℂ²` (a reviewer's route, September 25). A unit
+direction `ν` has a horizontal line `ν^⊥`; a unit vector in it is fixed
+only up to a phase. Fixing the determinant `det[ν, m] = δ` fixes the phase:
+`m = δ(−ν̄₂, ν̄₁)`, the quaternionic partner. Under the isotropy `U(2)` of
+the datum no equivariant partner exists even in `ℂ²` (`no_invariant_partner`):
+the datum yields the line, not a vector. The determinant is preserved by
+the balanced flow and scaled by the common phase (`balancedFlow_det`,
+`geometricFlow_det`), so "fixed determinant" is the unimodular reading once
+more.
+-/
+
+/-- The `2 × 2` determinant of a pair of chart vectors. -/
+def det2 (u v : H) : ℂ := u 0 * v 1 - u 1 * v 0
+
+/-- The partner `δ(−ν̄₂, ν̄₁)` of a direction `ν` with prescribed determinant `δ`. -/
+def partner (δ : ℂ) (ν : H) : H :=
+  (-(δ * starRingEnd ℂ (ν 1))) • (PiLp.single 2 0 1 : H) +
+    (δ * starRingEnd ℂ (ν 0)) • (PiLp.single 2 1 1 : H)
+
+theorem partner_apply (δ : ℂ) (ν : H) :
+    partner δ ν 0 = -(δ * starRingEnd ℂ (ν 1)) ∧ partner δ ν 1 = δ * starRingEnd ℂ (ν 0) := by
+  constructor <;> simp [partner]
+
+/-- The unit-norm identity `ν₀ ν̄₀ + ν₁ ν̄₁ = 1`. -/
+theorem unit_sum {ν : H} (hν : ‖ν‖ = 1) :
+    ν 0 * starRingEnd ℂ (ν 0) + ν 1 * starRingEnd ℂ (ν 1) = 1 := by
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_two] at hν
+  rw [Complex.mul_conj, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq,
+    ← Complex.ofReal_add, hν]
+  simp
+
+/-- The partner is horizontal to `ν`. -/
+theorem partner_horizontal (δ : ℂ) (ν : H) : partner δ ν ∈ horizontal ν := by
+  rw [mem_horizontal, PiLp.inner_apply, Fin.sum_univ_two, (partner_apply δ ν).1,
+    (partner_apply δ ν).2]
+  simp only [RCLike.inner_apply]
+  ring
+
+/-- The partner has the prescribed determinant. -/
+theorem det2_partner {ν : H} (hν : ‖ν‖ = 1) (δ : ℂ) : det2 ν (partner δ ν) = δ := by
+  unfold det2
+  rw [(partner_apply δ ν).1, (partner_apply δ ν).2]
+  linear_combination δ * unit_sum hν
+
+/-- The partner is a unit vector. -/
+theorem partner_norm {ν : H} (hν : ‖ν‖ = 1) {δ : ℂ} (hδ : ‖δ‖ = 1) : ‖partner δ ν‖ = 1 := by
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_two, (partner_apply δ ν).1,
+    (partner_apply δ ν).2, norm_neg, norm_mul, norm_mul, Complex.norm_conj, Complex.norm_conj,
+    hδ, one_mul, one_mul, add_comm]
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_two] at hν
+  exact hν
+
+/-- **Reconstruction.** A horizontal vector with the prescribed determinant is the partner. -/
+theorem partner_unique {ν : H} (hν : ‖ν‖ = 1) {δ : ℂ} {m : H} (hm : m ∈ horizontal ν)
+    (hdet : det2 ν m = δ) : m = partner δ ν := by
+  have h1 : m 0 * starRingEnd ℂ (ν 0) + m 1 * starRingEnd ℂ (ν 1) = 0 := by
+    rw [mem_horizontal, PiLp.inner_apply, Fin.sum_univ_two] at hm
+    simpa only [RCLike.inner_apply] using hm
+  have h2 : ν 0 * m 1 - ν 1 * m 0 = δ := hdet
+  have hn := unit_sum hν
+  ext i
+  fin_cases i
+  · show m 0 = partner δ ν 0
+    rw [(partner_apply δ ν).1]
+    linear_combination (-(m 0)) * hn + ν 0 * h1 - starRingEnd ℂ (ν 1) * h2
+  · show m 1 = partner δ ν 1
+    rw [(partner_apply δ ν).2]
+    linear_combination (-(m 1)) * hn + ν 1 * h1 + starRingEnd ℂ (ν 0) * h2
+
+/-- Under the isotropy `U(2)` of the basepoint, a horizontal vector fixed by every
+`diag(1, c)` vanishes: the datum selects the horizontal line, not a partner. -/
+theorem no_invariant_partner {ρ : ℝ} (hρ : ρ ≠ 0) {m : H} (hm : m ∈ horizontal (center 1 ρ))
+    (hinv : ∀ (c : ℂ) (hc : ‖c‖ = 1), diagIso c hc m = m) : m = 0 := by
+  have h0 := (center_horizontal_iff 1 hρ m).mp hm
+  have hneg : ‖(-1 : ℂ)‖ = 1 := by simp
+  have h1 := congrArg (fun v : H => v 1) (hinv (-1) hneg)
+  simp only at h1
+  rw [(diagIso_apply (-1) hneg m).2] at h1
+  have hm1 : m 1 = 0 := by linear_combination -h1 / 2
+  ext i
+  fin_cases i
+  · simpa using h0
+  · simpa using hm1
+
+/-- The isotropy element `diag(1, c)` has frame determinant `c`, so the fixed
+determinant `1` leaves only the identity. -/
+theorem diagIso_det2 (c : ℂ) (hc : ‖c‖ = 1) (u v : H) :
+    det2 (diagIso c hc u) (diagIso c hc v) = c * det2 u v := by
+  unfold det2
+  rw [(diagIso_apply c hc u).1, (diagIso_apply c hc u).2, (diagIso_apply c hc v).1,
+    (diagIso_apply c hc v).2]
+  ring
+
+/-- The balanced flow preserves the frame determinant. -/
+theorem balancedFlow_det (κ t : ℝ) (u v : H) :
+    det2 (balancedFlow κ t u) (balancedFlow κ t v) = det2 u v := by
+  unfold det2
+  rw [(balancedFlow_apply κ t u).1, (balancedFlow_apply κ t u).2, (balancedFlow_apply κ t v).1,
+    (balancedFlow_apply κ t v).2]
+  have h : Complex.exp (((κ * t : ℝ) : ℂ) * Complex.I) *
+      Complex.exp (-(((κ * t : ℝ) : ℂ) * Complex.I)) = 1 := by
+    rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
+  linear_combination (u 0 * v 1 - u 1 * v 0) * h
+
+/-- The common phase scales the frame determinant by `e^{2iκt}`: it is not unimodular. -/
+theorem geometricFlow_det (κ t : ℝ) (u v : H) :
+    det2 (geometricFlow κ t u) (geometricFlow κ t v) =
+      Complex.exp (2 * (((κ * t : ℝ) : ℂ) * Complex.I)) * det2 u v := by
+  unfold det2 geometricFlow
+  simp only [PiLp.smul_apply, smul_eq_mul]
+  rw [show (2 : ℂ) * (((κ * t : ℝ) : ℂ) * Complex.I) =
+    ((κ * t : ℝ) : ℂ) * Complex.I + ((κ * t : ℝ) : ℂ) * Complex.I by ring, Complex.exp_add]
+  ring
+
+end Frame
+
 end Drk.FPL.CH2Model

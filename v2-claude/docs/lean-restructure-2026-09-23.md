@@ -12,7 +12,7 @@ untouched; this folder (`v2-claude`) carries the restructured build.
 | Lines under `Drk/Papers` (implementation modules) | 4,819 | 3,422 (2,657 after the cut; the fourth pass added `ClosedHistory`, `Covariance` and the ported `KernelBoundaryResponse`) |
 | Theorems | 288 | 247 (181 after the cut) |
 | Definitions | 69 | 70 |
-| Check files / theorem reports | 17 / 291 | 18 / 294 |
+| Check files / theorem reports | 17 / 291 | 18 / 302 |
 | Axioms | `propext`, `Classical.choice`, `Quot.sound` | same; no `sorry`, no custom axiom |
 
 `lake build` and `make check` pass.
@@ -265,6 +265,28 @@ as the phase-transport versus residue-absorption reading of the return on
 in the transport", the balanced representative is forced and `n = 2`
 follows without C7 as an input; that reading is a claim about the datum,
 not a theorem here.
+
+### Tenth pass (September 25): frame reconstruction in `ℂ²`
+
+A reviewer's route: a unit direction `ν` together with a fixed frame
+determinant `δ` determines the unit horizontal partner
+`m = δ(−ν̄₂, ν̄₁)` (the quaternionic `j` on `ℂ² = ℍ`), and the frame
+`[ν, m]` carries the transport `diag(d, d̄)`, which is the balanced flow in
+that frame. `CH2Model` records the reconstruction (`partner_unique`, with
+`partner_horizontal`, `det2_partner`, `partner_norm`) and the two facts
+that locate its premise. First, under the isotropy `U(2)` of the datum the
+stabilizer of `ν` acts on the line `ν^⊥` by phases, so no equivariant
+partner exists even in `ℂ²` (`no_invariant_partner`): the datum yields the
+horizontal line (C7), not a vector in it. Second, the frame determinant is
+scaled by `c` under the isotropy element `diag(1, c)` (`diagIso_det2`),
+preserved by the balanced flow (`balancedFlow_det`), and scaled by
+`e^{2iκt}` under the common phase (`geometricFlow_det`). So "one direction
+plus a fixed determinant" is the unimodular reading of the ninth pass: the
+determinant removes the free overall phase, which is what turns the line
+into a frame. The `n ≥ 3` obstruction in the reviewer's note is the
+naturality argument already in `Classification` and does not need the
+determinant. The connection to the DRK operator's actual response is
+unchanged (V2-025, V2-027).
 
 ## Old-to-new name map
 

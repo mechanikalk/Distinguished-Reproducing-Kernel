@@ -85,6 +85,9 @@ quadratic return, tracelessness of the generator alone gives `n = 2`
 (`BalancedTransport`). Tracelessness is not derived; on `CH²` the common
 phase has trace `2iκ` and the traceless `diag(iκ, −iκ)` agrees with it on
 the basepoint, so the choice is the residue-absorption question on `W`.
+The `ℂ²` frame reconstruction (`partner_unique`) needs the same input: the
+fixed determinant is what selects a vector in the horizontal line, and
+under `U(2)` no equivariant partner exists (`no_invariant_partner`).
 
 Inputs of the datum, with no theorem behind them in the abstract
 development: the phase channel (C4),
