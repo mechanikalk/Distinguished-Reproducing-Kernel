@@ -61,13 +61,13 @@ private theorem branch : admitted.ReproductiveBranch :=
   ⟨⟨0, trivial⟩, fun {s} _ => ⟨s, trivial, rfl, trivial⟩⟩
 
 private theorem increments (v : ℂ) : ∀ᶠ t : ℝ in 𝓝 0,
-    WholeStateResponse.producedState proposal (0 + t • v) -
-      WholeStateResponse.producedState proposal 0 ∈
+    proposal.successor (0 + t • v) -
+      proposal.successor 0 ∈
         (channel (A := ℂ) (1 : ℂ)).map (LinearMap.id : ℂ →ₗ[ℝ] ℂ) := by
   apply Eventually.of_forall
   intro t
   refine ⟨t • v, ⟨t • v, by simp [orbitMap]⟩, ?_⟩
-  simp [WholeStateResponse.producedState, proposal]
+  simp [Drk.DRK.ClosureProposal.successor, proposal]
 
 -- Exercise the combined theorem. Cyclicity and periodicity are outputs here.
 example : Conclusions Q (1 : ℂ) := by
@@ -122,7 +122,7 @@ example : ∀ v : ℂ, ∃ a : ℂ, a • (1 : ℂ) = v := by
   apply Eventually.of_forall
   intro t
   refine ⟨t • v, ⟨t • v, by simp [orbitMap]⟩, ?_⟩
-  simp [WholeStateResponse.producedState, largerProposal]
+  simp [Drk.DRK.ClosureProposal.successor, largerProposal]
 
 -- Metric preservation alone permits more directions; the channel-increment
 -- premise must do real work. This is NOT a counterexample to full DRK.

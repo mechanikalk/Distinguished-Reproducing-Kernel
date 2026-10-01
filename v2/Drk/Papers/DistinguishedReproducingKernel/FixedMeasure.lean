@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic.Ring
@@ -18,14 +19,17 @@ open MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X]
 
+-- Review role: SUPPORT | FixedMeasure.convolution
 def convolution (μ : Measure X) (K : X → X → ℂ) (z w : X) : ℂ :=
   ∫ x, K z x * K x w ∂μ
 
 /-- Include integrability explicitly; the totalized integral alone is not well-posedness. -/
+-- Review role: SUPPORT | FixedMeasure.ReproducesWith
 def ReproducesWith (μ : Measure X) (K : X → X → ℂ) : Prop :=
   (∀ z w, Integrable (fun x => K z x * K x w) μ) ∧
     ∀ z w, convolution μ K z w = K z w
 
+-- Review role: SUPPORT | FixedMeasure.convolution_scale
 theorem convolution_scale (μ : Measure X) (K : X → X → ℂ) (c : ℂ) (z w : X) :
     convolution μ (fun x y => c * K x y) z w = c * c * convolution μ K z w := by
   unfold convolution
@@ -37,6 +41,7 @@ theorem convolution_scale (μ : Measure X) (K : X → X → ℂ) (c : ℂ) (z w 
   exact integral_const_mul (μ := μ) (c * c) (fun x => K z x * K x w)
 
 /-- Two nonzero scalar representatives cannot both reproduce under the same measure. -/
+-- Review role: MAIN | FixedMeasure.scale_eq_one_of_same_measure
 theorem scale_eq_one_of_same_measure (μ : Measure X) (K : X → X → ℂ)
     (hK : ReproducesWith μ K) (hne : ∃ z w, K z w ≠ 0)
     (c : ℂ) (hc : c ≠ 0)

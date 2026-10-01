@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Mathlib.Analysis.InnerProductSpace.Reproducing
 
 /-!
@@ -18,11 +19,13 @@ open scoped InnerProductSpace
 variable {X H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [RKHS ℂ H X ℂ]
 
+-- Review role: MAIN | KernelTransport.ReturnsKernel
 def ReturnsKernel (T : H →L[ℂ] H) : Prop :=
   ∀ z w : X, ⟪T (RKHS.kerFun H z 1), T (RKHS.kerFun H w 1)⟫_ℂ =
     RKHS.kernel H z w 1
 
 /-- Section comparisons determine the entire continuous operator T* T. -/
+-- Review role: MAIN | KernelTransport.adjoint_comp_eq_id
 theorem adjoint_comp_eq_id (T : H →L[ℂ] H) (hK : ReturnsKernel T) :
     T.adjoint.comp T = ContinuousLinearMap.id ℂ H := by
   apply ContinuousLinearMap.ext_on
@@ -42,12 +45,14 @@ theorem adjoint_comp_eq_id (T : H →L[ℂ] H) (hK : ReturnsKernel T) :
     simp [hscale, hunit]
 
 /-- Exact Gram-kernel return preserves the entire inner product, not just samples. -/
+-- Review role: SUPPORT | KernelTransport.inner_preserved
 theorem inner_preserved (T : H →L[ℂ] H) (hK : ReturnsKernel T) (v w : H) :
     ⟪T v, T w⟫_ℂ = ⟪v, w⟫_ℂ := by
   have hw := congrArg (fun S : H →L[ℂ] H => S w) (adjoint_comp_eq_id T hK)
   change T.adjoint (T w) = w at hw
   rw [← T.adjoint_inner_right, hw]
 
+-- Review role: SUPPORT | KernelTransport.norm_preserved
 theorem norm_preserved (T : H →L[ℂ] H) (hK : ReturnsKernel T) (v : H) :
     ‖T v‖ = ‖v‖ :=
   (T.toLinearMap.isometryOfInner (inner_preserved T hK)).norm_map v

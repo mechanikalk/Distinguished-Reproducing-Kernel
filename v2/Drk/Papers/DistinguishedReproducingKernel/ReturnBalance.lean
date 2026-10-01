@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Drk.Papers.DistinguishedReproducingKernel.WholeStateResponse
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.MeanValue
@@ -26,16 +27,19 @@ variable {Kernel E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The kernel component of the actual partial action, totalized only for calculus. -/
+-- Review role: SUPPORT | ReturnBalance.kernelReturn
 def kernelReturn (P : ClosureProposal Kernel E) (s : E) : Kernel :=
   (realizedPair P s).1
 
 omit [NormedSpace ℝ Kernel] [NormedSpace ℝ E] in
+-- Review role: SUPPORT | ReturnBalance.kernelReturn_of_output
 theorem kernelReturn_of_output (P : ClosureProposal Kernel E) {s t : E} {k : Kernel}
     (hout : P.action s = some (k, t)) : kernelReturn P s = k := by
   simp [kernelReturn, realizedPair, hout]
 
 /-- Exact local return has zero derivative without requiring differentiability
 of the produced-state component. This is variation in state at fixed K. -/
+-- Review role: SUPPORT | ReturnBalance.return_hasFDerivAt_zero
 theorem return_hasFDerivAt_zero (P : ClosureProposal Kernel E) {s : E}
     (hreturn : ∀ᶠ x in 𝓝 s, ∃ t, P.action x = some (P.kernel, t)) :
     HasFDerivAt (kernelReturn P) (0 : E →L[ℝ] Kernel) s := by
@@ -45,6 +49,7 @@ theorem return_hasFDerivAt_zero (P : ClosureProposal Kernel E) {s : E}
   exact kernelReturn_of_output P ht
 
 /-- C1/C2 on an open reproductive chart supply stationarity; it is not a new axiom. -/
+-- Review role: MAIN | ReturnBalance.return_hasFDerivAt_zero_of_branch
 theorem return_hasFDerivAt_zero_of_branch (P : ClosureProposal Kernel E)
     (D : P.AdmittedDomain) (B : D.ReproductiveBranch) {s : E}
     (hopen : ∀ᶠ x in 𝓝 s, D.admitted x) :
@@ -60,6 +65,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteS
 
 /-- For a real scalar readout on a Hilbert state chart, this is literally a zero
 gradient. It is not a claim that the spatial gradient of K(z,w) vanishes. -/
+-- Review role: MAIN | ReturnBalance.return_hasGradientAt_zero
 theorem return_hasGradientAt_zero (P : ClosureProposal Kernel F)
     (readout : Kernel →L[ℝ] ℝ) {s : F}
     (hreturn : ∀ᶠ x in 𝓝 s, ∃ t, P.action x = some (P.kernel, t)) :
@@ -79,6 +85,7 @@ variable {H V : Type*}
 
 /-- Differentiate a verified two-input formula for the actual return. The local
 formula is a construction obligation; an arbitrary split is not declared intrinsic. -/
+-- Review role: MAIN | ReturnBalance.stationary_balance
 theorem stationary_balance (P : ClosureProposal Kernel E) {s : E}
     {horizontal : E → H} {phase : E → V} {joint : H × V → Kernel}
     {dH : E →L[ℝ] H} {dV : E →L[ℝ] V} {dJoint : H × V →L[ℝ] Kernel}
@@ -97,6 +104,7 @@ theorem stationary_balance (P : ClosureProposal Kernel E) {s : E}
 
 /-- Balance from an actual reproductive branch, with no separately assumed
 stationarity or scalar defect. All contributions concern the same return. -/
+-- Review role: MAIN | ReturnBalance.branch_balance
 theorem branch_balance (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
     (B : D.ReproductiveBranch) {s : E} (hopen : ∀ᶠ x in 𝓝 s, D.admitted x)
     {horizontal : E → H} {phase : E → V} {joint : H × V → Kernel}
@@ -111,6 +119,7 @@ theorem branch_balance (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
 omit [NormedSpace ℝ Kernel] in
 /-- Nonzero phase CONTRIBUTION to the return forces a nonzero horizontal
 contribution. A nonzero phase tangent alone need not have a nonzero image. -/
+-- Review role: SUPPORT | ReturnBalance.horizontal_nonzero_of_balance
 theorem horizontal_nonzero_of_balance {a b : Kernel} (hbalance : a + b = 0)
     (hphase : b ≠ 0) : a ≠ 0 := by
   intro ha
@@ -120,6 +129,7 @@ end Coupled
 
 /-- A converse at the kernel-component level: stationarity everywhere plus an
 exact anchor gives exact return throughout a connected open state chart. -/
+-- Review role: ALTERNATIVE | ReturnBalance.exact_return_of_stationary
 theorem exact_return_of_stationary (P : ClosureProposal Kernel E) {U : Set E}
     (hopen : IsOpen U) (hconnected : IsPreconnected U)
     (hzero : ∀ x ∈ U, HasFDerivAt (kernelReturn P) (0 : E →L[ℝ] Kernel) x)
@@ -132,6 +142,7 @@ theorem exact_return_of_stationary (P : ClosureProposal Kernel E) {U : Set E}
 
 /-- At the structural interface, renewed output admission upgrades the preceding
 kernel result to a reproductive branch. Intrinsic generation is still separate. -/
+-- Review role: ALTERNATIVE | ReturnBalance.branch_of_stationary_return
 theorem branch_of_stationary_return (P : ClosureProposal Kernel E)
     (D : P.AdmittedDomain)
     (hopen : IsOpen {x | D.admitted x})
@@ -139,7 +150,7 @@ theorem branch_of_stationary_return (P : ClosureProposal Kernel E)
     (hzero : ∀ x, D.admitted x →
       HasFDerivAt (kernelReturn P) (0 : E →L[ℝ] Kernel) x)
     {a : E} (ha : D.admitted a) (hanchor : kernelReturn P a = P.kernel)
-    (hrenew : ∀ x, D.admitted x → D.admitted (producedState P x)) :
+    (hrenew : ∀ x, D.admitted x → D.admitted (P.successor x)) :
     D.ReproductiveBranch := by
   refine ⟨⟨a, ha⟩, ?_⟩
   intro s hs
@@ -148,6 +159,6 @@ theorem branch_of_stationary_return (P : ClosureProposal Kernel E)
     (exact_return_of_stationary P hopen hconnected hzero ha hanchor hs)
   refine ⟨t, hs, ?_, ?_⟩
   · simpa only [hk] using hout
-  · simpa only [producedState_of_output P hout] using hrenew s hs
+  · simpa only [P.successor_of_output hout] using hrenew s hs
 
 end Drk.DRK.ReturnBalance

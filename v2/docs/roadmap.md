@@ -7,7 +7,9 @@ are not silently imported as DRK assumptions.
 
 1. **DRK structural layer (started).** Definitions for technical well-posedness,
    proper carriage, prior admission, events and branches; exact-return
-   restrictions and finite histories. Check their source correspondence before
+   restrictions and finite histories. Exactness fixes K, not the whole state.
+   The [state-return audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit)
+   keeps mandatory state change open and idempotence conditional. Check source correspondence before
    extending the interface. The abstract action is not a construction proof.
 2. **DRK analytic layer (started).** Common-limit uniqueness, presentation
    obstructions and their admission consequences are checked. The positive

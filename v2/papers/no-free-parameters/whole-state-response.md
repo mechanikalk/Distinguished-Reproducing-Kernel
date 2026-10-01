@@ -103,7 +103,9 @@ The parent project's working [section-state candidate](../../../papers/no-free-p
 was inspected read-only; it is not an imported v2 source. Its admitted
 coefficient states are fixed by an idempotent reproducing projection. Lean
 now proves the underlying implication using C1's predecessor condition:
-every admitted state is fixed by an idempotent content update. Where the
+every admitted state is fixed **when the content update is additionally
+idempotent**. Neither idempotence nor state equality follows from exact K
+return. No requirement of state inequality is added either. Where the
 admitted chart is open, its response is the full identity.
 
 Thus that admission argument retains all variations of its admitted chart.

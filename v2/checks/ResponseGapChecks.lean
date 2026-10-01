@@ -20,7 +20,7 @@ example : HasGradientAt (Drk.DRK.ReturnBalance.kernelReturn proposal) (0 : H) u 
 -- The extra direction changes only the produced-state component; it does not
 -- change K or prevent the next state from being admitted in this example.
 example : fderiv ℝ (realizedPair proposal) u extra = (0, -extra) ∧
-    -extra ≠ 0 ∧ domain.admitted (producedState proposal u) := by
+    -extra ≠ 0 ∧ domain.admitted (proposal.successor u) := by
   refine ⟨actual_pair_response u extra, ?_, ?_⟩
   · apply neg_ne_zero.mpr
     intro h
@@ -44,12 +44,12 @@ example : jointDerivative (-transport proposal 1 u extra, 0) = 1 ∧
     jointDerivative (0, phase (transport proposal 1 u extra)) = -1 := by
   simpa using extra_balances_forever 1
 
-example : producedState proposal u ≠ u := by
+example : proposal.successor u ≠ u := by
   intro h
   have h0 := congrArg (fun v : H => (v 0).im) h
-  norm_num [producedState, proposal, u] at h0
+  norm_num [Drk.DRK.ClosureProposal.successor, proposal, u] at h0
 
-example : producedState proposal (producedState proposal u) = u := by
+example : proposal.successor (proposal.successor u) = u := by
   change -(-u) = u
   exact neg_neg u
 

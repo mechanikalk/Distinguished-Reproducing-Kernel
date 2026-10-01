@@ -21,7 +21,7 @@ and [RecursiveJoint.lean](../../Drk/Papers/NoFreeParameters/RecursiveJoint.lean)
 
 **Calculated follow-up:** the [section-state calculation](section-recursion-calculation.md)
 now evaluates this route for the source's explicit projection action. Prior
-production fixes its admitted states, and all admitted variations are
+production together with that update's idempotence fixes its admitted states, and all admitted variations are
 transported unchanged. Its coupled tests repeat their initial values; the
 future-detection premise below is not discharged by that construction.
 
@@ -46,7 +46,9 @@ P(\Sigma_n)=(K,\Sigma_{n+1}),\qquad \Sigma_n\in D.
 The output is therefore a new input for the **same** proposal and admitted
 domain. This is not a procedure that first stipulates an initial state and
 then grants admission to whatever it produces. The maintained K is the same
-throughout. Its metric and measure, when identified by the construction, must
+throughout; `Σₙ₊₁ = Σₙ` is not required. The equality f(D)=D is setwise,
+not a statement that f fixes each state. Mandatory inequality is not
+established either. Its metric and measure, when identified by the construction, must
 be used throughout as well.
 
 The response is differentiated through that actual feedback:

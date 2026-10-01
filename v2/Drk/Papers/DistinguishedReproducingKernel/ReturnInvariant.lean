@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Drk.Papers.DistinguishedReproducingKernel.KernelTransport
 import Drk.Papers.DistinguishedReproducingKernel.PhaseResponse
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -23,10 +24,12 @@ open Filter Topology
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
 
+-- Review role: MAIN | ReturnInvariant.twoTerm
 def twoTerm (Q : H →L[ℂ] H) (a b : ℝ) : H →L[ℂ] H :=
   (a : ℂ) • 1 + (b : ℂ) • Q
 
 /-- The complete Gram operator, before assuming a quadratic relation. -/
+-- Review role: MAIN | ReturnInvariant.gram_identity
 theorem gram_identity (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q) (a b : ℝ) :
     (twoTerm Q a b).adjoint * twoTerm Q a b =
       ((a ^ 2 : ℝ) : ℂ) • 1 - ((b ^ 2 : ℝ) : ℂ) • (Q * Q) := by
@@ -40,6 +43,7 @@ theorem gram_identity (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q) (a b : ℝ) :
 
 omit [CompleteSpace H] in
 /-- The coefficient composition law uses the very same generator. -/
+-- Review role: SUPPORT | ReturnInvariant.twoTerm_mul
 theorem twoTerm_mul (Q : H →L[ℂ] H)
     {w : ℝ} (hquad : Q * Q = (-(w ^ 2 : ℝ) : ℂ) • 1) (a b c d : ℝ) :
     twoTerm Q a b * twoTerm Q c d =
@@ -54,6 +58,7 @@ section Kernel
 variable {X : Type*} [RKHS ℂ H X ℂ]
 
 /-- Exact Gram return is equivalent to its operator invariant. -/
+-- Review role: MAIN | ReturnInvariant.returns_iff_gram
 theorem returns_iff_gram (T : H →L[ℂ] H) :
     KernelTransport.ReturnsKernel T ↔ T.adjoint * T = 1 := by
   constructor
@@ -65,6 +70,7 @@ theorem returns_iff_gram (T : H →L[ℂ] H) :
       hi (RKHS.kerFun H z 1) (RKHS.kerFun H w 1)
 
 /-- Skew-adjointness follows from the same locally maintained kernel. -/
+-- Review role: MAIN | ReturnInvariant.skew_of_kernel_flow
 theorem skew_of_kernel_flow [NormedSpace ℝ H]
     (U : ℝ → H →L[ℂ] H) (Q : H →L[ℂ] H) (hzero : U 0 = 1)
     (hderiv : ∀ v : H, HasDerivAt (fun t => U t v) (Q v) 0)
@@ -87,12 +93,14 @@ theorem skew_of_kernel_flow [NormedSpace ℝ H]
   exact eq_neg_of_add_eq_zero_right heq
 
 /-- Necessity and sufficiency before a frequency has been selected. -/
+-- Review role: SUPPORT | ReturnInvariant.twoTerm_returns_iff
 theorem twoTerm_returns_iff (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q) (a b : ℝ) :
     KernelTransport.ReturnsKernel (twoTerm Q a b) ↔
       ((a ^ 2 : ℝ) : ℂ) • 1 - ((b ^ 2 : ℝ) : ℂ) • (Q * Q) = 1 := by
   rw [returns_iff_gram, gram_identity Q hQ]
 
 /-- A nontrivial mixed return forces the quadratic relation; it is not assumed. -/
+-- Review role: MAIN | ReturnInvariant.quadratic_of_return
 theorem quadratic_of_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {a b : ℝ} (hb : b ≠ 0) (hreturn : KernelTransport.ReturnsKernel (twoTerm Q a b)) :
     Q * Q = (((a ^ 2 - 1) / b ^ 2 : ℝ) : ℂ) • 1 := by
@@ -107,6 +115,7 @@ theorem quadratic_of_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
   simpa [smul_smul, hbC, div_eq_mul_inv, mul_comm] using hi
 
 /-- The quadratic relation from maintained-kernel transport and its actual derivative. -/
+-- Review role: SUPPORT | ReturnInvariant.quadratic_of_kernel_flow
 theorem quadratic_of_kernel_flow [NormedSpace ℝ H]
     (U : ℝ → H →L[ℂ] H) (Q : H →L[ℂ] H) (hzero : U 0 = 1)
     (hderiv : ∀ v : H, HasDerivAt (fun t => U t v) (Q v) 0)
@@ -116,6 +125,7 @@ theorem quadratic_of_kernel_flow [NormedSpace ℝ H]
   quadratic_of_return Q (skew_of_kernel_flow U Q hzero hderiv hflow) hb hreturn
 
 /-- Nonzero response makes the forced quadratic coefficient strictly negative. -/
+-- Review role: MAIN | ReturnInvariant.negative_quadratic_of_return
 theorem negative_quadratic_of_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {a b : ℝ} (hb : b ≠ 0) (hreturn : KernelTransport.ReturnsKernel (twoTerm Q a b))
     {v : H} (hv : Q v ≠ 0) :
@@ -158,6 +168,7 @@ theorem negative_quadratic_of_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     ring
 
 /-- With the quadratic frequency identified, the operator invariant is scalar. -/
+-- Review role: SUPPORT | ReturnInvariant.gram_of_quadratic
 theorem gram_of_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {w : ℝ} (hquad : Q * Q = (-(w ^ 2 : ℝ) : ℂ) • 1) (a b : ℝ) :
     (twoTerm Q a b).adjoint * twoTerm Q a b =
@@ -167,10 +178,12 @@ theorem gram_of_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
   module
 
 /-- The returned kernel minus the maintained kernel, at one pair of points. -/
+-- Review role: MAIN | ReturnInvariant.kernelDefect
 def kernelDefect (T : H →L[ℂ] H) (z w : X) : ℂ :=
   ⟪T (RKHS.kerFun H z 1), T (RKHS.kerFun H w 1)⟫_ℂ - RKHS.kernel H z w 1
 
 /-- The operator defect can be read directly from the two-point kernel. -/
+-- Review role: SUPPORT | ReturnInvariant.kernelDefect_eq_gram
 theorem kernelDefect_eq_gram (T : H →L[ℂ] H) (z w : X) :
     kernelDefect T z w =
       ⟪RKHS.kerFun H z 1, (T.adjoint * T - 1) (RKHS.kerFun H w 1)⟫_ℂ := by
@@ -180,17 +193,20 @@ theorem kernelDefect_eq_gram (T : H →L[ℂ] H) (z w : X) :
   rw [inner_sub_right, T.adjoint_inner_right, RKHS.kerFun_inner, RKHS.kerFun_apply]
   simp
 
+-- Review role: MAIN | ReturnInvariant.returns_iff_defect_zero
 theorem returns_iff_defect_zero (T : H →L[ℂ] H) :
     KernelTransport.ReturnsKernel T ↔ ∀ z w : X, kernelDefect T z w = 0 := by
   simp only [KernelTransport.ReturnsKernel, kernelDefect, sub_eq_zero]
 
 /-- A single nonzero kernel defect excludes exact return, without C7. -/
+-- Review role: MAIN | ReturnInvariant.not_returns_of_defect_ne_zero
 theorem not_returns_of_defect_ne_zero (T : H →L[ℂ] H) {z w : X}
     (h : kernelDefect T z w ≠ 0) : ¬ KernelTransport.ReturnsKernel T := by
   intro hreturn
   exact h ((returns_iff_defect_zero T).mp hreturn z w)
 
 /-- Density guarantees a kernel-pair witness to any nonzero Gram defect. -/
+-- Review role: MAIN | ReturnInvariant.nonzero_gram_has_defect
 theorem nonzero_gram_has_defect (T : H →L[ℂ] H) (h : T.adjoint * T ≠ 1) :
     ∃ z w : X, kernelDefect T z w ≠ 0 := by
   by_contra! hz
@@ -198,6 +214,7 @@ theorem nonzero_gram_has_defect (T : H →L[ℂ] H) (h : T.adjoint * T ≠ 1) :
 
 /-- For a nontrivial mixed return, the forced quadratic relation is also sufficient.
 This is an operator criterion, with no boundary exhaustion in its hypotheses. -/
+-- Review role: MAIN | ReturnInvariant.twoTerm_returns_iff_quadratic
 theorem twoTerm_returns_iff_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {a b : ℝ} (hb : b ≠ 0) :
     KernelTransport.ReturnsKernel (twoTerm Q a b) ↔
@@ -215,6 +232,7 @@ theorem twoTerm_returns_iff_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
 
 /-- One kernel-pair witness exists exactly when the mixed-return quadratic
 identity fails. Failure of C7 is not substituted for this operator failure. -/
+-- Review role: SUPPORT | ReturnInvariant.exists_defect_iff_quadratic_failure
 theorem exists_defect_iff_quadratic_failure (Q : H →L[ℂ] H)
     (hQ : Q.adjoint = -Q) {a b : ℝ} (hb : b ≠ 0) :
     (∃ z w : X, kernelDefect (twoTerm Q a b) z w ≠ 0) ↔
@@ -232,6 +250,7 @@ theorem exists_defect_iff_quadratic_failure (Q : H →L[ℂ] H)
 /-- A failure on just one vector supplies a kernel-pair defect; it need not
 be an eigenvector and no statement about every extra direction is required.
 Identification of this vector with an admitted boundary response is separate. -/
+-- Review role: SUPPORT | ReturnInvariant.exists_defect_of_one_quadratic_failure
 theorem exists_defect_of_one_quadratic_failure (Q : H →L[ℂ] H)
     (hQ : Q.adjoint = -Q) {a b : ℝ} (hb : b ≠ 0) {v : H}
     (hv : Q (Q v) ≠ (((a ^ 2 - 1) / b ^ 2 : ℝ) : ℂ) • v) :
@@ -241,6 +260,7 @@ theorem exists_defect_of_one_quadratic_failure (Q : H →L[ℂ] H)
   exact hv (congrArg (fun T : H →L[ℂ] H => T v) hquad)
 
 /-- Mixed return can be tested pointwise, without finding eigenvectors. -/
+-- Review role: SUPPORT | ReturnInvariant.kernelDefect_twoTerm
 theorem kernelDefect_twoTerm (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     (a b : ℝ) (z w : X) :
     kernelDefect (twoTerm Q a b) z w =
@@ -250,6 +270,7 @@ theorem kernelDefect_twoTerm (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
   rw [kernelDefect_eq_gram, gram_identity Q hQ]
 
 /-- The scalar defect factor multiplies the existing kernel, with no repair. -/
+-- Review role: MAIN | ReturnInvariant.kernelDefect_of_quadratic
 theorem kernelDefect_of_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {ω : ℝ} (hquad : Q * Q = (-(ω ^ 2 : ℝ) : ℂ) • 1)
     (a b : ℝ) (z w : X) :
@@ -265,6 +286,7 @@ theorem kernelDefect_of_quadratic (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
   ring
 
 /-- Exact return, with C1's nonzero kernel, selects precisely the ellipse. -/
+-- Review role: MAIN | ReturnInvariant.ellipse_iff_return
 theorem ellipse_iff_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {w : ℝ} (hquad : Q * Q = (-(w ^ 2 : ℝ) : ℂ) • 1)
     (hK : ∃ z v : X, RKHS.kernel H z v 1 ≠ 0) (a b : ℝ) :
@@ -281,6 +303,7 @@ theorem ellipse_iff_return (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     simp [h]
 
 /-- The normalized generator I·id gives the full circle, not just 1 and i. -/
+-- Review role: SUPPORT | ReturnInvariant.phase_return_iff
 theorem phase_return_iff
     (hK : ∃ z v : X, RKHS.kernel H z v 1 ≠ 0) (a b : ℝ) :
     KernelTransport.ReturnsKernel (twoTerm (Complex.I • (1 : H →L[ℂ] H)) a b) ↔
@@ -295,6 +318,7 @@ theorem phase_return_iff
   simpa using ellipse_iff_return _ hskew (w := 1) (by simpa using hquad) hK a b
 
 /-- Every actual eigenmode must satisfy the same coefficient invariant. -/
+-- Review role: SUPPORT | ReturnInvariant.eigenmode_invariant
 theorem eigenmode_invariant (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
     {a b w : ℝ} (hreturn : KernelTransport.ReturnsKernel (twoTerm Q a b))
     {v : H} (hv : v ≠ 0) (heigen : Q v = ((w : ℂ) * Complex.I) • v) :
@@ -320,6 +344,7 @@ theorem eigenmode_invariant (Q : H →L[ℂ] H) (hQ : Q.adjoint = -Q)
   exact_mod_cast heq
 
 /-- Kernel-preserving transports remain so on composition. -/
+-- Review role: SUPPORT | ReturnInvariant.returns_mul
 theorem returns_mul (T U : H →L[ℂ] H)
     (hT : KernelTransport.ReturnsKernel T) (hU : KernelTransport.ReturnsKernel U) :
     KernelTransport.ReturnsKernel (T * U) := by
@@ -331,20 +356,24 @@ theorem returns_mul (T U : H →L[ℂ] H)
 end Kernel
 
 /-- Multiplication preserves the same invariant, so successive returns compose. -/
+-- Review role: SUPPORT | ReturnInvariant.ellipse_multiplicative
 theorem ellipse_multiplicative (w a b c d : ℝ) :
     (a * c - w ^ 2 * b * d) ^ 2 + w ^ 2 * (a * d + b * c) ^ 2 =
       (a ^ 2 + w ^ 2 * b ^ 2) * (c ^ 2 + w ^ 2 * d ^ 2) := by ring
 
 /-- A common nontrivial two-term return cannot support different squared frequencies. -/
+-- Review role: SUPPORT | ReturnInvariant.frequency_square_eq
 theorem frequency_square_eq {a b w₁ w₂ : ℝ} (hb : b ≠ 0)
     (h₁ : a ^ 2 + w₁ ^ 2 * b ^ 2 = 1)
     (h₂ : a ^ 2 + w₂ ^ 2 * b ^ 2 = 1) : w₁ ^ 2 = w₂ ^ 2 := by
   exact (mul_right_cancel₀ (pow_ne_zero 2 hb)) (by linarith)
 
 /-- Matrix of a I + b Q in a real cyclic basis (u, Q u), when that is a basis. -/
+-- Review role: SUPPORT | ReturnInvariant.returnMatrix
 def returnMatrix (w a b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![a, -(w ^ 2) * b; b, a]
 
+-- Review role: SUPPORT | ReturnInvariant.det_returnMatrix
 theorem det_returnMatrix (w a b : ℝ) :
     (returnMatrix w a b).det = a ^ 2 + w ^ 2 * b ^ 2 := by
   simp [returnMatrix, Matrix.det_fin_two]

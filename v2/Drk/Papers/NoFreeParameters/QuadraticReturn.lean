@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Complex.Basic
@@ -33,6 +34,7 @@ variable {A : Type*} [CommRing A] [Algebra ℝ A] [Nontrivial A]
     [FiniteDimensional ℝ A]
 
 omit [FiniteDimensional ℝ A] in
+-- Review role: SUPPORT | QuadraticReturn.generator_independent
 theorem generator_independent (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤) : LinearIndependent ℝ ![1, Q] := by
   rw [LinearIndependent.pair_iff' one_ne_zero]
@@ -48,6 +50,7 @@ theorem generator_independent (Q : A) (hdim : Module.finrank ℝ A = 2)
   omega
 
 omit [FiniteDimensional ℝ A] in
+-- Review role: SUPPORT | QuadraticReturn.generator_spans
 theorem generator_spans (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤) : Submodule.span ℝ ({1, Q} : Set A) = ⊤ := by
   have h := (generator_independent Q hdim hgen).span_eq_top_of_card_eq_finrank
@@ -56,6 +59,7 @@ theorem generator_spans (Q : A) (hdim : Module.finrank ℝ A = 2)
     Set.singleton_union] using h
 
 omit [FiniteDimensional ℝ A] in
+-- Review role: SUPPORT | QuadraticReturn.exists_quadratic_relation
 theorem exists_quadratic_relation (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤) :
     ∃ a b : ℝ, Q * Q = a • 1 + b • Q := by
@@ -66,6 +70,7 @@ theorem exists_quadratic_relation (Q : A) (hdim : Module.finrank ℝ A = 2)
   exact ⟨a, b, h.symm⟩
 
 /-- Coordinates in the generated algebra, without imposing a sign on its relation. -/
+-- Review role: SUPPORT | QuadraticReturn.presentationEquiv
 def presentationEquiv (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hspan : Submodule.span ℝ ({1, Q} : Set A) = ⊤)
     {a b : ℝ} (hquad : Q * Q = a • 1 + b • Q) :
@@ -83,6 +88,7 @@ def presentationEquiv (Q : A) (hdim : Module.finrank ℝ A = 2)
   exact AlgEquiv.ofBijective f ⟨hinj, hsurj⟩
 
 omit [Nontrivial A] in
+-- Review role: SUPPORT | QuadraticReturn.presentationEquiv_generator
 theorem presentationEquiv_generator (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hspan : Submodule.span ℝ ({1, Q} : Set A) = ⊤)
     {a b : ℝ} (hquad : Q * Q = a • 1 + b • Q) :
@@ -93,6 +99,7 @@ theorem presentationEquiv_generator (Q : A) (hdim : Module.finrank ℝ A = 2)
 
 omit [Nontrivial A] in
 /-- Every scalar root gives a character of this same generated algebra. -/
+-- Review role: SUPPORT | QuadraticReturn.exists_character
 theorem exists_character {B : Type*} [CommRing B] [Algebra ℝ B]
     (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hspan : Submodule.span ℝ ({1, Q} : Set A) = ⊤)
@@ -116,6 +123,7 @@ variable {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
 
 omit [Nontrivial A] [FiniteDimensional ℝ A] [CompleteSpace A] in
 /-- The exponential of a square-zero element has exactly its two initial terms. -/
+-- Review role: SUPPORT | QuadraticReturn.exp_of_square_zero
 theorem exp_of_square_zero (x : A) (hx : x ^ 2 = 0) : NormedSpace.exp x = 1 + x := by
   rw [NormedSpace.exp_eq_tsum ℝ]
   dsimp only
@@ -125,6 +133,7 @@ theorem exp_of_square_zero (x : A) (hx : x ^ 2 = 0) : NormedSpace.exp x = 1 + x 
   simp [Finset.sum_range_succ]
 
 omit [Nontrivial A] in
+-- Review role: SUPPORT | QuadraticReturn.real_character_generator_zero
 theorem real_character_generator_zero (Q : A) {τ : ℝ} (hτ : 0 < τ)
     (hperiod : NormedSpace.exp (τ • Q) = 1) (f : A →ₐ[ℝ] ℝ) : f Q = 0 := by
   have hf := NormedSpace.map_exp_of_mem_ball (𝕂 := ℝ) f
@@ -135,6 +144,7 @@ theorem real_character_generator_zero (Q : A) {τ : ℝ} (hτ : 0 < τ)
   exact (mul_eq_zero.mp hz).resolve_left hτ.ne'
 
 omit [Nontrivial A] in
+-- Review role: SUPPORT | QuadraticReturn.real_root_zero
 theorem real_root_zero (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hspan : Submodule.span ℝ ({1, Q} : Set A) = ⊤)
     {a b : ℝ} (hquad : Q * Q = a • 1 + b • Q)
@@ -145,6 +155,7 @@ theorem real_root_zero (Q : A) (hdim : Module.finrank ℝ A = 2)
   exact real_character_generator_zero Q hτ hperiod f
 
 /-- Periodicity excludes both real split roots and the repeated nilpotent root. -/
+-- Review role: SUPPORT | QuadraticReturn.discriminant_negative
 theorem discriminant_negative (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤)
     {a b : ℝ} (hquad : Q * Q = a • 1 + b • Q)
@@ -174,6 +185,7 @@ theorem discriminant_negative (Q : A) (hdim : Module.finrank ℝ A = 2)
 
 /-- The nonreal roots have zero real part: the linear coefficient vanishes,
 and the remaining constant coefficient is strictly negative. -/
+-- Review role: SUPPORT | QuadraticReturn.coefficients_of_periodic_return
 theorem coefficients_of_periodic_return (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤)
     {a b : ℝ} (hquad : Q * Q = a • 1 + b • Q)
@@ -202,6 +214,7 @@ theorem coefficients_of_periodic_return (Q : A) (hdim : Module.finrank ℝ A = 2
 omit [CompleteSpace A] in
 /-- A negative quadratic relation constructs the complex algebra. This algebraic
 step can also be used when the relation comes from metric preservation. -/
+-- Review role: SUPPORT | QuadraticReturn.complex_classification_of_negative_relation
 theorem complex_classification_of_negative_relation (Q : A)
     (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤)
@@ -228,6 +241,7 @@ theorem complex_classification_of_negative_relation (Q : A)
 
 /-- The complex scalar algebra is constructed from quadratic generation and
 periodicity. The positive frequency and the image of Q fix its orientation. -/
+-- Review role: ALTERNATIVE | QuadraticReturn.complex_classification
 theorem complex_classification (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤)
     {τ : ℝ} (hτ : 0 < τ) (hperiod : NormedSpace.exp (τ • Q) = 1) :

@@ -15,7 +15,9 @@ R_K(s)=K,\qquad D R_K(s)=0.
 
 This consequence of C1/C2 is now explicit in Lean, alongside the existing
 pair derivative (0,Df_K). It does not require the produced-state derivative
-to vanish. For any continuous real-linear scalar readout of R_K on a real
+to vanish, and it does not equate the successor with the input. Here
+“stationary” describes the returned kernel component only. For any continuous
+real-linear scalar readout of R_K on a real
 Hilbert state chart, Lean also proves a literal zero-gradient statement.
 These are variations of the return with respect to state; they do not assert
 that K(z,w) is spatially constant.

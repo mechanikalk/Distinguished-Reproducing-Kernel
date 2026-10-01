@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Drk.Papers.NoFreeParameters.MetricReturn
 import Drk.Papers.DistinguishedReproducingKernel.RecursiveResponse
 
@@ -32,9 +33,10 @@ omit [FiniteDimensional ℝ A] in
 /-- The generated horizontal channel exhausts all admitted horizontal
 variations if every direction outside it would break a subsequent return.
 No separate cyclicity, horizontal rank, or one-step image bound is assumed. -/
+-- Review role: ALTERNATIVE | RecursiveJoint.cyclicity_of_recursive_constraints
 theorem cyclicity_of_recursive_constraints (P : ClosureProposal Kernel F)
     (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
-    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (producedState P) s)
+    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (P.successor) s)
     {g : F → G} {c : G} (C : F → F →L[ℝ] G)
     (hlevel : ∀ x, D.admitted x → g x = c)
     (hg : ∀ x, D.admitted x → HasFDerivAt g (C x) x)
@@ -65,9 +67,10 @@ omit [FiniteDimensional ℝ A] in
 recursive constraint. Detecting all off-channel admitted variations is thus
 equivalent to there being none. Only an independently verified construction
 calculation can discharge this premise. -/
+-- Review role: ALTERNATIVE | RecursiveJoint.recursive_detection_iff_cyclicity
 theorem recursive_detection_iff_cyclicity (P : ClosureProposal Kernel F)
     (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
-    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (producedState P) s)
+    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (P.successor) s)
     {g : F → G} {c : G} (C : F → F →L[ℝ] G)
     (hlevel : ∀ x, D.admitted x → g x = c)
     (hg : ∀ x, D.admitted x → HasFDerivAt g (C x) x)
@@ -87,9 +90,10 @@ horizontal/real-phase return derivative from `recursive_balance`.
 Quadratic generation, the metric scalar flow, nonzero response and future
 separation still require their intrinsic construction; no full-datum necessity
 claim is introduced by this theorem. -/
+-- Review role: ALTERNATIVE | RecursiveJoint.joint_consequences_of_recursion
 theorem joint_consequences_of_recursion [Nontrivial A] [CompleteSpace A]
     (P : ClosureProposal Kernel F) (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
-    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (producedState P) s)
+    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (P.successor) s)
     {g : F → G} {c : G} (C : F → F →L[ℝ] G)
     (hlevel : ∀ x, D.admitted x → g x = c)
     (hg : ∀ x, D.admitted x → HasFDerivAt g (C x) x)

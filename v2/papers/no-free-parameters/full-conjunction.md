@@ -5,9 +5,20 @@ Lean, with C7 as their proposed conclusion. The new
 [ConjunctiveReturn.lean](../../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean)
 records that target and connects the existing analytic results on one
 reproductive history. The recursive proof now also derives response exhaustion
-in the existing finite-channel model, with C7 as a result rather than an input.
-Its channel/action hypotheses still require an intrinsic DRK derivation before
-the unrestricted geometric necessity claim is proved.
+in the skew two-term model without a finite-dimensional hypothesis, with C7
+as a result rather than an input. An evaluated-image construction also
+supplies containment directly. The later single-channel identification attempt
+is withdrawn as a datum bridge: the September 23 audit proves that its added
+premise is equivalent to C7 when the primitive absorber is a nonzero line.
+The conditional theorem remains valid; intrinsic identification remains open. See the current
+[C7 evaluation connection](c7-evaluation-connection.md); the sections below
+also retain the earlier generic finite-channel route and its distinct scope.
+
+The subsequent September 23 instruction to build on C7 is now implemented:
+[C7 + Euler selection](c7-euler-selection.md) derives the complex response
+line and n=2 for the return-generated absorber. The existing C7 argument
+feeds this downstream result through a shared inverse-identity proof, retaining
+its original containment input and the geometric n−1 count.
 
 ## The combined calculation
 
@@ -238,7 +249,8 @@ now connect the results.
 3. `recursive_scalar_conclusions_with_c7` also consumes the scalar output
    of the existing `joint_recursive_consequences` directly. Its already
    proved zero-defect consequence closes the same contradiction. It returns
-   the scalar conclusions, zero defect and C7 together for every n.
+   the scalar conclusions, zero defect and C7 together for every n. It now
+   uses the skew two-term defect theorem and has no `hfinite` input.
 4. `recursive_c7_and_renewed_response` couples the resulting C7 with the
    actual pair output and the complete Σ′ response. The transported variation
    is admitted at Σₙ₊₁, and C7 is derived there as well. The next state is
@@ -255,14 +267,18 @@ The dependence is
 \therefore C7_n.
 \]
 
-The second arrow here uses the **same hypotheses as the proved conditional
-defect lemma**: the finite absorber and containment of that event's returned
-boundary response in it. No C7 premise occurs in the new connector theorems.
-Those remaining construction hypotheses are not erased by using the theorem
-recursively, nor are they derived by feeding C7 back into its own proof.
-They constrain the identified boundary response, not every component of Σ′.
-The unrestricted `C7FromFullConjunction` target remains open until their
-intrinsic justification is supplied.
+For arbitrary T, the second arrow uses finite-dimensionality and containment.
+For the established skew two-term T, only containment remains: the adjoint
+polynomial proves exhaustion without dimension counting. The new
+`recursive_evaluated_response_with_c7` constructs the absorber as T(A), with
+containment proved by construction and forward preservation obtained from
+Q(A)⊆A. `recursive_evaluated_c7_and_renewed_response` connects that route to
+the next actual state and full response. No C7 premise occurs. The boundary
+identification remains open. The follow-up
+`recursive_primitive_absorber_identification` is a conditional theorem whose
+single-channel input has the strength of C7 for a nonzero primitive line.
+The September 23 audit withdraws it as an independent C6 bridge, as detailed in the
+[current connection report](c7-evaluation-connection.md).
 
 The tests feed the actual scalar output of `joint_recursive_consequences`
 into the C7 connector. A second test uses the changing history 0→1→0 and
@@ -270,6 +286,26 @@ state-dependent Gram transport U(x). The transported state velocity changes
 sign. C7 and renewed response admission are obtained at every event, without
 passing a proof of C7 to either connector. These are tests of the theorem
 interfaces, not assertions of an intrinsic DRK realization.
+
+## Building on C7 with Euler
+
+`C7Euler.boundary_selection_of_return_c7` consumes the scalar output of the existing
+joint theorem and C7 for its generated response. The positive frequency and
+negative quadratic relation are extracted from that output. They construct
+the algebra ℝ[Q]≃ℂ and the response's complex action. The generated absorber
+is proved to be exactly the real return algebra's orbit of the nonzero
+response seed. C7 then gives complex response rank one, and the geometric
+n−1 count gives n=2.
+
+The response rank is a result, not another input. The alternative connector
+`C7Euler.boundary_dimension_two_of_return_containment` obtains C7 using the same
+inverse-identity argument as `exhaustion_of_twoTerm_kernel_return`; the latter
+has unchanged hypotheses after factoring out its shared algebraic core.
+`C7Euler.recursive_boundary_dimension_two` performs that connection at the actual produced states,
+keeping the boundary subspace separate from the ambient RKHS and full state.
+No single-channel premise is introduced. The count is in the induced complex
+structure, and C7 concerns the calculated generated absorber rather than an
+arbitrary preserved image. See [the exact theorem inputs](c7-euler-selection.md).
 
 ## Verification
 
@@ -279,13 +315,17 @@ negative-square root, and instantiates the combined recursive theorem with a
 consistent analytic interface. That interface is a test of the theorem, not
 an asserted intrinsically generated DRK realization. It also checks that the
 recursive scalar conclusions give zero kernel defect and feed the C7
-contradiction, and tests renewed admission along a changing history. Fifteen theorem
-dependency reports from this file are included in the standard axiom audit.
+contradiction, and tests renewed admission along a changing history. Eighteen theorem
+dependency reports from this file are included in the standard axiom audit,
+including the evaluated-image connectors and the primitive-absorber identification.
+The joint-response checks also
+exercise arbitrary-dimensional invariant subspaces under nontrivial phase
+transport and failure of image exhaustion for zero evaluation.
 The existential-witness checks in `ReturnInvariantChecks.lean` cover distinct
 squared frequencies and a single nonzero vector annihilated by Q.
 
-The full `make check` run passes: 2919 build jobs, sixteen check files and
-262 theorem reports, including the recursive C7 connections, direct non-C7
+The full `make check` run passes: 2920 build jobs, seventeen check files and
+291 theorem reports, including the new C7/Euler dimension connection, the premise-equivalence audit, recursive C7 connections, direct non-C7
 implication and candidate application checks, all source-integrity checks, and all existing exact
 candidate/matrix checks. Only `propext`, `Classical.choice` and `Quot.sound`
 occur in the new theorem dependencies. No proof placeholder or custom axiom

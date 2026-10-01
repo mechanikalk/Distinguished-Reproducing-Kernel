@@ -1,0 +1,727 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.77in,headheight=15pt,headsep=17pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,mathtools,array,booktabs,tabularx,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,xurl}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\definecolor{Ink}{HTML}{203341}
+\definecolor{Teal}{HTML}{196D72}
+\definecolor{Muted}{HTML}{53616B}
+\definecolor{Pale}{HTML}{EFF5F5}
+\definecolor{Warm}{HTML}{FAF5EE}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{Muted}DRK / FPL v2\quad |\quad Kernel and state experiments}
+\fancyhead[R]{\small\sffamily\color{Muted}26 September 2026}
+\fancyfoot[L]{\scriptsize\sffamily\color{Muted}Working manuscript\quad /\quad Exact calculations and proof scope}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlist[itemize]{leftmargin=16pt,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=3pt,topsep=4pt}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}\newcommand{\HH}{\mathcal H}
+\newcommand{\CH}[1]{\mathbf{CH}^{#1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\newcommand{\topic}[2]{\section{#1}\label{#2}}
+\newcommand{\result}[2]{\par\vspace{3pt}\textbf{#1.} #2\par}
+\newcommand{\proof}{\textit{Proof.} }
+\newcommand{\qedherebox}{\hfill$\square$}
+\newcommand{\lean}[1]{\par{\footnotesize\color{Muted}\textsf{Lean:}\ \path{#1}}\par}
+\newtcolorbox{finding}{colback=Pale,colframe=Teal,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=7pt,after skip=7pt}
+\newtcolorbox{scope}{colback=Warm,colframe=Muted,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=7pt,after skip=7pt}
+\begin{document}
+\setcounter{page}{2}
+
+\topic{The datum and the test realization}{sec:setup}
+The starting requirement retains a kernel and a produced whole state:
+\begin{equation}
+T_K(\Sigma)=(K,\Sigma'),\qquad K\subsetneq\Sigma,\qquad K\subsetneq\Sigma'.
+\label{eq:datum}
+\end{equation}
+The successor is admitted for the same action, and every admitted state has an admitted predecessor. The first component returns exactly; the second may change. The experiments below ask which explicit actions preserve that first component, permit changing content, and distinguish complex dimensions.
+
+\textbf{Fixed conventions.} Let $d$ denote the complex dimension of the ball realization of $\CH d$. Choose once and for all
+\begin{equation}
+\begin{split}
+\B^d&=\{z\in\C^d:\|z\|<1\},\qquad
+d\mu_d(w)=\frac{d!}{\pi^d}\,dV(w),\\
+K_d(z,w)&=(1-z\cdot\overline w)^{-(d+1)},\qquad
+\HH_d=A^2(\B^d,\mu_d).
+\end{split}\label{eq:kernel}
+\end{equation}
+This is the unweighted Bergman space with normalized Lebesgue measure. Its reproducing projection is \cite{bergman}
+\begin{equation}
+(P_df)(z)=\int_{\B^d}K_d(z,w)f(w)\,d\mu_d(w).
+\label{eq:projection}
+\end{equation}
+For $f\in\HH_d$, $P_df=f$. More generally $P_d^2=P_d$ on $L^2(\mu_d)$, and
+\begin{equation}
+\int_{\B^d}K_d(z,u)K_d(u,w)\,d\mu_d(u)=K_d(z,w).
+\label{eq:composition}
+\end{equation}
+The kernel and measure in these formulas form a single fixed pair. No measure factor or scalar is changed after evaluating a failed return. The coefficient-space measure in \eqref{eq:kernel} is not the unweighted hyperbolic volume measure. In the project's canonical-section presentation, the fiber norm and geometric volume combine to give the coefficient norm \cite{localdrafts}.
+
+\textbf{State notation.} Write $\Sigma_a=(K_d,a)$ for a candidate state carrying a section or an array of sections. The section-projection candidate is
+\[
+T_d^{\rm sec}(\Sigma_a)=(K_d,\Sigma_{P_da}).
+\]
+This notation keeps the returned kernel separate from the content $a$. Establishing an intrinsic proper-carriage relation for a full DRK realization requires more than naming an ordered pair. Arrays below are finite families of explicitly given functions, not extra geometric coordinates.
+
+\begin{scope}
+\textbf{Terminology.} Exact, non-projective kernel return means $K'=K$, with the representative fixed. An orthogonal projection such as $P_d$ is a different use of the word ``projection.'' Its idempotence alone does not mean it returns only a projective class.
+\end{scope}
+
+\newpage
+\topic{Constants, symmetry, and prime-valued arrays}{sec:static}
+\result{Test 1: $\Sigma_1$ and $\Sigma_2$}{Both constants are holomorphic, so $P_d1=1$ and $P_d2=2$. The candidate returns $(K_d,\Sigma_1)$ or $(K_d,\Sigma_2)$ respectively. The constant $2$ is carried content; it does not turn the maintained kernel into $2K_d$.}
+
+\result{Test 2: a $180^\circ$ rotation}{The half-turn $z\mapsto-z$ preserves $K_d$ and $\mu_d$. Hence $P_d$ commutes with this symmetry and preserves the even sector. In $\CH2$, the even polynomial $a(z)=1+z_1^2+z_2^2$ reproduces exactly. Half-turn symmetry alone does not imply that an arbitrary nonholomorphic function is fixed by $P_d$.}
+
+For the next three tests, rows correspond to $z_1=1/4,-1/4$, and columns to $z_2=1/4,-1/4$. All four points lie strictly inside $\B^2$.
+
+\result{Test 3: an asymmetric array}{For $a(z)=1+z_1+2z_2$, the sampled values are
+\[
+\begin{pmatrix}7/4&3/4\\5/4&1/4\end{pmatrix}.
+\]
+The section is holomorphic and asymmetric under the half-turn. Nevertheless $P_2a=a$.}
+
+\result{Test 4: an array of rational primes}{The array and one exact interpolating section are
+\begin{equation}
+\begin{pmatrix}2&3\\5&7\end{pmatrix},\qquad
+a(z)=\frac{17}{4}-7z_1-3z_2+4z_1z_2.
+\end{equation}
+Thus the array is reproduced at its sample points because its specified section is reproduced everywhere.}
+
+\result{Test 5: an array of Gaussian primes}{Here ``complex primes'' means Gaussian primes in $\mathbb Z[i]$. Take
+\begin{equation}
+\begin{pmatrix}1+i&2+i\\3+2i&4+i\end{pmatrix}.
+\end{equation}
+Their norms are $2,5,13,17$, each a rational prime. An interpolant is
+\begin{equation}
+a(z)=\frac52+\frac54i-(4+i)z_1+(-2+i)z_2-4iz_1z_2.
+\end{equation}
+Again $P_2a=a$, without a scalar correction.}
+
+\begin{finding}
+\textbf{What these tests establish.} Symmetry, asymmetry, and prime-valued samples are compatible with exact reproduction of the specified holomorphic sections. They do not distinguish $\CH2$ from higher-dimensional balls.
+\end{finding}
+An array of values does not uniquely specify the function to which the integral operator applies. For example, $1+z_1$ and $1+\overline z_1$ agree at these real nodes but have different projection outputs. Each test therefore includes its interpolating section.
+
+\newpage
+\topic{Changing content under a projection}{sec:projection}
+\result{Test 6: one-step evolution}{The nonholomorphic input
+\[
+a(z)=1+\overline z_1
+\]
+satisfies $P_da=1$. Indeed, $\overline z_1$ is orthogonal to every holomorphic monomial by angular integration. Consequently
+\begin{equation}
+(K_d,1+\overline z_1)\ \longmapsto\ (K_d,1)\ \longmapsto\ (K_d,1).
+\end{equation}
+This gives a changed content component with exact kernel maintenance, but the change stops after one step.}
+
+The predecessor condition in the datum reveals a stronger obstruction to using this projection as the entire recursive content action.
+
+\result{Proposition 1: an idempotent action is fixed on a predecessor-closed domain}{Let $F:S\to S$ satisfy $F\circ F=F$. If every $s$ in an admitted domain $D$ has a predecessor $p\in D$ satisfying $F(p)=s$, then $F(s)=s$ for every $s\in D$.}
+\proof Choose such a $p$. Then
+\[
+F(s)=F(F(p))=F(p)=s.
+\]
+No finite-dimensional assumption is used.\qedherebox
+
+Applied to $P_d$, every state in a predecessor-closed section domain must already be holomorphic and fixed under projection. In particular, $1+\overline z_1$ has no predecessor under $P_d$: every output of $P_d$ lies in its fixed space. Thus the one-step example cannot be promoted to an admitted two-sided recursive evolution under that same action.
+
+\lean{SectionRecursion.recursive_domain_iff_fixed}
+\lean{SectionRecursion.orbit_eq_of_idempotent}
+
+\textbf{Fixed content is not zero response.} The derivative of a bounded linear projection is the projection itself. Along a holomorphic variation $h$,
+\[
+D(P_d)_a[h]=P_dh=h.
+\]
+For example $P_di=i$ and $P_dz_j=z_j$. An orbit fixed by iteration can still respond nontrivially to a changed input. These are distinct statements.
+
+\begin{finding}
+\textbf{Consequence for the next experiment.} Sustained changing content with predecessors calls for an explicitly specified action beyond the idempotent content update $a\mapsto P_da$. A kernel symmetry supplies such an action while retaining the same kernel and measure.
+\end{finding}
+
+\newpage
+\topic{An evolving four-component state on complex dimension two}{sec:rotation}
+For $\theta\in\R$, define the coordinate transformation
+\begin{equation}
+R_\theta=\diag(e^{i\theta},e^{-i\theta}).
+\end{equation}
+It is unitary, has determinant one, and preserves the kernel and measure. Define the content action, using the same reproducing integral, by
+\begin{equation}
+(U_\theta a)(z)=\int_{\B^2}K_2(R_\theta z,w)a(w)\,d\mu_2(w)
+=a(R_\theta z),\quad a\in\HH_2.
+\label{eq:transport}
+\end{equation}
+The inverse is $U_{-\theta}$, giving an explicit predecessor for every such section. The associated kernel return is
+\begin{equation}
+\begin{split}
+\int_{\B^2}K_2(R_\theta z,u)K_2(u,R_\theta w)\,d\mu_2(u)
+&=K_2(R_\theta z,R_\theta w)\\
+&=K_2(z,w).
+\end{split}\label{eq:rotreturn}
+\end{equation}
+Thus the candidate whole-state update $(K_2,a)\mapsto(K_2,U_\theta a)$ can preserve $K_2$ while changing $a$. The rotation is specified as part of this construction; exact reproduction by itself has not singled out this rotation.
+
+\result{Test 7: a four-step evolving section}{At $\theta=\pi/2$,
+\[
+1+z_1\ \longmapsto\ 1+iz_1\ \longmapsto\ 1-z_1
+\ \longmapsto\ 1-iz_1\ \longmapsto\ 1+z_1.
+\]
+The distinct sections are not scalar multiples of one another: their constant coefficient is always one.}
+
+\result{Test 8: four components on $\CH2$}{Take
+\begin{equation}
+A^{(0)}(z)=
+\begin{pmatrix}
+1+z_1&1+z_2\\
+1+z_1^2z_2&1+z_1z_2^2
+\end{pmatrix}.
+\end{equation}
+Apply $U_{\pi/2}$ entrywise. After $k$ steps,
+\begin{equation}
+A^{(k)}(z)=
+\begin{pmatrix}
+1+i^kz_1&1+(-i)^kz_2\\
+1+i^kz_1^2z_2&1+(-i)^kz_1z_2^2
+\end{pmatrix}.
+\end{equation}
+Every entry changes as a section, and $A^{(k+4)}=A^{(k)}$.}
+
+\begin{scope}
+The four entries are carried content over two complex coordinates. They do not make the space $\CH4$. Neither the number of entries nor the determinant of the content array is a determinant condition on the coordinate transformation.
+\end{scope}
+
+\newpage
+\topic{Evolving matrices of sizes two through five}{sec:matrices}
+Use the following prime-valued constant arrays:
+\[
+C_2=\begin{pmatrix}2&3\\5&7\end{pmatrix},\qquad
+C_3=\begin{pmatrix}2&3&5\\7&11&13\\17&19&23\end{pmatrix},
+\]
+\[
+C_4=\begin{pmatrix}2&3&5&7\\11&13&17&19\\23&29&31&37\\41&43&47&53\end{pmatrix},\qquad
+C_5=\begin{pmatrix}
+2&3&5&7&11\\13&17&19&23&29\\31&37&41&43&47\\
+53&59&61&67&71\\73&79&83&89&97
+\end{pmatrix}.
+\]
+For $N\in\{2,3,4,5\}$ and $0\le r,s<N$, define a matrix of sections by
+\begin{equation}
+[A_N^{(0)}(z)]_{rs}=(C_N)_{rs}+z_1^{2r+1}z_2^{2s}.
+\label{eq:matrixseed}
+\end{equation}
+Each component has a distinct nonconstant monomial. Under the same quarter-turn action,
+\begin{equation}
+[A_N^{(k)}(z)]_{rs}=(C_N)_{rs}
++i^k(-1)^{k(r+s)}z_1^{2r+1}z_2^{2s}.
+\label{eq:matrixevolve}
+\end{equation}
+\proof The monomial has rotation weight $2r+1-2s$, an odd integer. Thus
+\[
+i^{k(2r+1-2s)}=i^k(-1)^{k(r+s)}.
+\]
+Every weight is nonzero modulo four, so each component has exact period four as a section. At any point with $z_1z_2\ne0$, every entry changes at each step.\qedherebox
+
+\textbf{Exact sample check.} At $z=(1/4,1/5)$, the upper-left entry follows
+\begin{equation}
+\frac94\ \longmapsto\ 2+\frac{i}{4}\ \longmapsto\ \frac74
+\ \longmapsto\ 2-\frac{i}{4}\ \longmapsto\ \frac94.
+\end{equation}
+Exact rational arithmetic checks all entries through steps $0,1,2,3,4$ for each of the four sizes. It verifies adjacent changes and the return at step four. Equation \eqref{eq:rotreturn} supplies the unchanged kernel independently of the sample check.
+
+\begin{finding}
+\textbf{Result.} All four matrix sizes admit changing content, exact kernel return, and explicit predecessors under this candidate action. Array size does not select complex dimension. Determinant one belongs to $R_\theta$, not to $C_N$ or $A_N(z)$.
+\end{finding}
+
+\newpage
+\topic{No finite cycle and higher-rank arrays}{sec:tensors}
+The quarter-turn has order four. No choice of initial content can remove that finite period while keeping that same action. Instead choose a fixed irrational angle
+\begin{equation}
+\theta=2\pi\sqrt2.
+\end{equation}
+For any monomial and any integer $k$,
+\begin{equation}
+U_\theta^k(z_1^pz_2^q)=e^{ik\theta(p-q)}z_1^pz_2^q.
+\label{eq:weight}
+\end{equation}
+If $p-q\ne0$, a positive integer period would imply $k\sqrt2(p-q)\in\mathbb Z$, which is impossible. Every matrix in \eqref{eq:matrixseed} therefore has no finite exact period as a section under this new action. Both $K_2$ and $\mu_2$ remain unchanged, and negative iterates supply predecessors.
+
+\result{Test 9: $n\times n\times n$ content}{For indices $0\le r,s,t<n$, set
+\begin{equation}
+A_{rst}(z)=c_{rst}+z_1^{\,2(nr+s)+1}z_2^{\,2t}.
+\label{eq:rank3}
+\end{equation}
+These are $n^3$ distinct monomials. Every weight $2(nr+s)+1-2t$ is odd and nonzero.}
+
+\result{Test 10: $n\times n\times n\times n$ content}{For $0\le r,s,t,u<n$, set
+\begin{equation}
+B_{rstu}(z)=d_{rstu}+z_1^{\,2(nr+s)+1}z_2^{\,2(nt+u)}.
+\label{eq:rank4}
+\end{equation}
+These are $n^4$ distinct monomials, again all with nonzero odd weights.}
+
+The constants may be chosen as primes in lexicographic index order, or as any fixed complex numbers. The indexing maps are injective because $nr+s$ and $nt+u$ are base-$n$ encodings. Equation \eqref{eq:weight} proves absence of finite exact cycles for every $n\ge1$. The companion script checks distinctness, counts, and nonzero odd weights for $n=1,\ldots,5$.
+
+\begin{finding}
+\textbf{Meaning of ``no closed cycle.''} These discrete sequences never return exactly after a positive integer number of steps. They are bounded and have arbitrarily close returns. The underlying continuous rotation orbit can still be a closed circle. Absence of an exact discrete period is not absence of recurrence.
+\end{finding}
+All these sections live over the same two complex coordinates. The rank of a carried array does not count intrinsic horizontal response directions. Extra content in $\Sigma$ is allowed by the strict inclusion in \eqref{eq:datum}; it cannot be discarded merely because it has many entries.
+
+\newpage
+\topic{Which evolving examples also work in higher dimensions?}{sec:higher}
+The canonical kernels in dimensions three and four, in the same convention, are
+\begin{equation}
+K_3(z,w)=(1-z\cdot\bar w)^{-4},\qquad
+K_4(z,w)=(1-z\cdot\bar w)^{-5},
+\end{equation}
+with $d\mu_3=6\pi^{-3}dV$ and $d\mu_4=24\pi^{-4}dV$. Their reproducing projections fix every square-integrable holomorphic polynomial. Consequently the interpolation and array tests extend to these dimensions.
+
+This extension need not leave the extra coordinates inactive. Consider
+\begin{equation}
+\begin{split}
+R_{3,\theta}&=\diag(e^{i\theta},e^{i\theta},e^{-2i\theta}),\\
+R_{4,\theta}&=\diag(e^{i\theta},e^{-i\theta},e^{i\theta},e^{-i\theta}).
+\end{split}\label{eq:higherrot}
+\end{equation}
+Each transformation is unitary and has determinant one. Therefore
+\begin{equation}
+K_d(R_{d,\theta}z,R_{d,\theta}w)=K_d(z,w),\qquad d=3,4.
+\end{equation}
+The transported sections $a_k(z)=a_0(R_{d,\theta}^kz)$ have explicit predecessors. Taking $a_0(z)=1+\sum_{j=1}^d z_j$ and $\theta=2\pi\sqrt2$ makes all coordinates participate and gives no finite exact period.
+
+\textbf{Why these tests do not select $\CH2$.} Holomorphic reproduction, changing content, determinant-one coordinate symmetries, and predecessor availability coexist in these higher-dimensional examples. These checks alone therefore do not distinguish dimension two. This statement does not certify that the examples meet every requirement of the full DRK construction.
+
+\textbf{A useful comparison of generators.} The first generator in \eqref{eq:higherrot} has frequencies $(1,1,-2)$ and does not square to $-I$. The second has frequencies $(1,-1,1,-1)$ and does square to $-I$. Thus a quadratic Euler identity and determinant balance do not by themselves distinguish dimension two from all even dimensions.
+
+\begin{scope}
+The next calculation uses the entire complement of one distinguished direction and requires one common action on that complement. The balanced four-dimensional example above fails that condition: its horizontal frequencies are $-1,1,-1$. This is the exact additional distinction used by that calculation. Whether it is forced for the intrinsic DRK response must be established from the same datum and previously proved requirements.
+\end{scope}
+
+\newpage
+\topic{A dimension-sensitive Euler return}{sec:euler}
+Let $d\ge2$, let $u$ be a unit distinguished direction, and let $P_u$ be the orthogonal projector onto $\C u$. Put
+\begin{equation}
+Q_d=iP_u-\frac{i}{d-1}(I-P_u).
+\label{eq:q}
+\end{equation}
+In coordinates with $u=e_1$,
+\[
+Q_d=i\,\diag\left(1,-\frac1{d-1},\ldots,-\frac1{d-1}\right).
+\]
+The matrix is skew-Hermitian and has trace zero. It acts on every coordinate; no extra coordinate is projected away. A distinguished phase rate of one is balanced against one common rate on the entire $(d-1)$-dimensional orthogonal complement.
+
+Test the two-term return
+\begin{equation}
+E_d(t)=\cos t\,I+\sin t\,Q_d.
+\label{eq:e}
+\end{equation}
+For $d=2$, $Q_2^2=-I$, so this is the genuine Euler exponential:
+\[
+E_2(t)=e^{tQ_2}=\diag(e^{it},e^{-it}).
+\]
+It preserves the kernel, the measure, and the determinant representative exactly.
+
+\result{Proposition 2: higher-dimensional horizontal contraction}{For $d>2$ and $\sin t\ne0$, the squared gain of $E_d(t)$ on every horizontal coordinate is
+\begin{equation}
+g_d(t)=\cos^2t+\frac{\sin^2t}{(d-1)^2}<1.
+\label{eq:gain}
+\end{equation}}
+\proof On the distinguished line the multiplier is $\cos t+i\sin t$, of modulus one. On the complement it is $\cos t-i\sin t/(d-1)$. Since $(d-1)^2>1$, its squared modulus is strictly less than $\cos^2t+\sin^2t=1$.\qedherebox
+
+Thus $E_d(t)$ maps the unit ball into itself but fails to preserve horizontal lengths. Its pullback changes the canonical kernel; the next page exhibits the change exactly.
+
+\begin{scope}
+\textbf{What defines this test.} The common horizontal action in \eqref{eq:q} and the two-term formula \eqref{eq:e} are explicit conditions of the construction. They are not inferred just from the existence of a reproducing kernel. The calculation tests their simultaneous compatibility with exact kernel return and trace balance.
+\end{scope}
+\lean{ReadOnlyIsotropicEulerDefect.action_of_Q}
+\lean{ReadOnlyIsotropicEulerDefect.horizontal_gain_lt_one}
+
+\newpage
+\topic{The explicit kernel defect in dimensions three and four}{sec:defect}
+At $t=\pi/2$, the tested return is $E_d(t)=Q_d$. Define its evaluated kernel by the same composition integral:
+\begin{equation}
+\begin{split}
+K'_d(z,w)&=\int_{\B^d}K_d(Q_dz,v)K_d(v,Q_dw)\,d\mu_d(v)\\
+&=K_d(Q_dz,Q_dw).
+\end{split}\label{eq:kprime}
+\end{equation}
+The second equality is the reproducing identity \eqref{eq:composition}; $Q_dz$ and $Q_dw$ remain inside the ball. Choose $x=e_2/2$. Then
+\begin{equation}
+K_d(x,x)=\left(\frac43\right)^{d+1},\qquad
+K'_d(x,x)=\left(1-\frac1{4(d-1)^2}\right)^{-(d+1)}.
+\end{equation}
+Their exact ratio is
+\begin{equation}
+c_d=\frac{K'_d(x,x)}{K_d(x,x)}
+=\left[\frac{3(d-1)^2}{4(d-1)^2-1}\right]^{d+1}.
+\label{eq:ratio}
+\end{equation}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+Space & $K_d(x,x)$ & $K'_d(x,x)$ & $c_d$\\
+\midrule
+$\CH2$ & $64/27$ & $64/27$ & $1$\\
+$\CH3$ & $256/81$ & $65536/50625$ & $256/625$\\
+$\CH4$ & $1024/243$ & $60466176/52521875$ & $14348907/52521875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\result{Proposition 3: this return fails in every higher complex dimension}{For the construction \eqref{eq:q}--\eqref{eq:kprime}, $K'_d=K_d$ holds at $d=2$, whereas $K'_d\ne K_d$ for every integer $d>2$.}
+\proof For $d=2$, $Q_2$ is unitary, which preserves the full kernel. For $d>2$, put $h=d-1>1$. Since $3h^2<4h^2-1$, equation \eqref{eq:ratio} gives $0<c_d<1$. The single pair $(x,x)$ witnesses failure of exact return.\qedherebox
+
+\textbf{No scalar repair.} At the origin $K'_d(0,0)=K_d(0,0)=1$. Hence for $d>2$ there is no global scalar $c$ with $K'_d=cK_d$: the origin would force $c=1$, contradicting the probe. The factor $c_d$ is a local ratio, not a global projective rescaling. Exact DRK return fails already at the probe, without requiring any scalar correction to be considered.
+
+The defect also changes the diagonal metric. In the convention $g=\partial\bar\partial\log K(z,z)$, at the origin $g_d=(d+1)I$, while $g'_d=(d+1)Q_d^*Q_d$. The horizontal metric entries are multiplied by $(d-1)^{-2}$.
+\lean{ReadOnlyIsotropicEulerDefect.CH2_exact; CH3_ratio; CH3_defect; CH4_ratio; CH4_defect}
+
+\newpage
+\topic{The conditional uniqueness argument}{sec:selection}
+The same dimension distinction can be expressed without choosing the phase rate in advance. Suppose a full coordinate matrix $Q$ acts as $\alpha$ on one distinguished complex line and as $\beta$ on its orthogonal complement:
+\begin{equation}
+Q=\alpha P_u+\beta(I-P_u).
+\label{eq:axisform}
+\end{equation}
+For example, commuting with all unitary symmetries fixing $u$ forces this form. The finite Lean proof uses horizontal sign flips to eliminate off-diagonal entries and horizontal swaps to equate the remaining diagonal entries.
+
+\result{Theorem 4: common horizontal action, nonzero quadratic return, and trace balance select $d=2$}{If $d\ge2$, $\omega>0$, and the same matrix satisfies \eqref{eq:axisform}, $Q^2=-\omega^2I$, and $\tr Q=0$, then $d=2$.}
+\proof The quadratic identity gives $\alpha^2=\beta^2=-\omega^2$, so $\beta\ne0$. Trace balance gives $\alpha=-(d-1)\beta$. Squaring and canceling $\beta^2$ yields $(d-1)^2=1$. Since $d-1$ is a positive integer, $d=2$.\qedherebox
+\lean{ReadOnlyIsotropicSelection.dimension_two_of_covariance_trace_quadratic}
+
+\textbf{Determinant balance.} If $\det(\cos t\,I+\sin t\,Q)=1$ for all $t$, differentiating at $t=0$ gives $\tr Q=0$. The companion Lean proof verifies this for \eqref{eq:axisform}. Thus determinant preservation of the same Euler family can supply the trace premise.
+\lean{ReadOnlyIsotropicSelection.dimension_two_of_covariance_det_euler}
+
+\textbf{The existing Euler connection.} The project already proves the Euler formula for a generated real algebra with $J^2=-1$. For a unital real-algebra representation $\rho$ into matrices, the identity transports directly:
+\begin{equation}
+\rho\bigl(e^{tJ}\bigr)=\cos t\,I+\sin t\,\rho(J),\qquad
+\rho(J)^2=-I.
+\label{eq:representation}
+\end{equation}
+This bridge is checked in the companion proofs. With the stated horizontal symmetry and determinant conditions on that same representation, it yields dimension two.
+\lean{ReadOnlyIsotropicSelection.represented_euler_formula}
+\lean{ReadOnlyIsotropicSelection.dimension_two_from_existing_euler}
+
+\begin{finding}
+The kernel defect on the previous page is a direct calculation. It does not depend on imposing an Euler identity on every section carried by $\Sigma$. For a DRK selection theorem, the task is to establish the hypotheses above for the actual intrinsic response and its representation. The formal Euler-to-matrix transfer is already available.
+\end{finding}
+
+\newpage
+\topic{What is established, and what remains to be connected}{sec:scope}
+The explicit defect excludes the tested higher-dimensional return. To exclude a space as a DRK realization, the necessary return conditions must apply to every admissible realization of that space. These are different quantifiers, not different standards of exact kernel return.
+
+\textbf{A comparison that fixes the scope.} The genuine exponential of the same trace-zero matrix \eqref{eq:q} is
+\begin{equation}
+\exp(tQ_d)=\diag\left(e^{it},e^{-it/(d-1)},\ldots,e^{-it/(d-1)}\right).
+\label{eq:trueexp}
+\end{equation}
+It is unitary, determinant one, and kernel-preserving in every dimension. For $d>2$ it differs from $\cos t\,I+\sin t\,Q_d$. Thus the failed two-term return cannot establish that every trace-zero flow fails in higher dimensions. If the DRK argument forces the common quadratic Euler relation on this representation, \eqref{eq:trueexp} fails that requirement for $d>2$ and is excluded for that precise reason.
+
+\textbf{The proved implication.} Let $\mathcal A_d(Q)$ denote the conjunction of the common horizontal action, a nonzero scalar quadratic identity, and trace balance on the same $d$-dimensional response matrix. Then Theorem 4 proves
+\begin{equation}
+\forall d\ge2\ \forall Q,\qquad \mathcal A_d(Q)\ \Longrightarrow\ d=2.
+\end{equation}
+The direct kernel calculation supplies an explicit witness of failure when the trace-balanced common rates are substituted into the two-term Euler return in any $d>2$.
+
+\textbf{The DRK connection to establish.} For each proposed full realization, identify its intrinsic return representation and show that the preceding hypotheses follow from its datum and the already developed conjunction of requirements. The existing recursive-return theorem derives scalar Euler consequences using an explicit Gram-return formula and a response identification. The new matrix theorem can consume those consequences once the same response representation is instantiated; no additional restriction on arbitrary carried content is warranted.
+
+\begin{scope}
+Covariance of a construction under a change of state is not automatically invariance under every horizontal symmetry at one fixed state. Extra structure carried by $\Sigma$ may transform with the state. The common horizontal action must follow for the intrinsic reproducing response itself. This is the symmetry premise used here; neither a finite number of content entries nor an assumed C7 bound replaces its derivation.
+\end{scope}
+
+No C7 hypothesis appears in the explicit kernel-defect computation or in Theorem 4. After the complete horizontal factorization and one real phase channel are obtained for the same intrinsic response, the familiar rank-one boundary dimension count gives $n-1=1$, hence $\CH2$ and compact dual $\mathbf{CP}^2$. This manuscript does not supply a new classification proof for the real, quaternionic, or octonionic families.
+
+\newpage
+\topic{Rotation, angular speed, and horizontal symmetry}{sec:angularspeed}
+The higher-dimensional comparisons concern distinct algebraic properties. A kernel-preserving unitary rotation preserves lengths and pairings. A common quadratic generator additionally forces one angular speed. Uniform action on the entire horizontal complement is the stabilizer symmetry used by Theorem 4. These properties should not be conflated by the word ``twist.''
+
+\result{Proposition 5: the existing return fixes angular speed}{The scalar conclusions already derived for the joint return include $Q^2=-\omega^2I$ with $\omega>0$. Consequently,
+\begin{equation}
+v\ne0,\quad Qv=irv,\quad r\in\R
+\quad\Longrightarrow\quad r^2=\omega^2
+\quad\Longrightarrow\quad r=\omega\ \text{or}\ r=-\omega.
+\end{equation}}
+\proof Applying $Q^2=-\omega^2I$ to the eigenvector gives $-r^2v=-\omega^2v$; cancel $v$. This does not require an eigenbasis or finite dimension.\qedherebox
+\lean{Drk.FPL.GeometricReturn.signed_rates_of_scalar_conclusions}
+
+The two signs are orientations relative to the original complex coordinates. They have the same speed. In particular, the established Euler identity does not on its own count their multiplicities.
+
+\textbf{A checked four-dimensional rotation.} Set
+\begin{equation}
+J_4=\diag(i,-i,i,-i),\qquad
+R_4(t)=\cos t\,I+\sin t\,J_4
+=\diag(e^{it},e^{-it},e^{it},e^{-it}).
+\end{equation}
+Then $J_4^2=-I$, $\tr J_4=0$, and $\det R_4(t)=1$. The diagonal formula also shows $R_4(t)^*R_4(t)=I$, hence exact canonical-kernel return. This is a common-speed rotation; unequal angular speeds are not its obstruction.
+\lean{ReadOnlyIsotropicSelection.balanced4_square; balanced4_trace; balanced4_euler_det}
+
+Choose the first coordinate as the distinguished line. Its complement has rates $-1,+1,-1$, so it is not acted on by one common signed scalar. A determinant-one horizontal rotation mixing the second and third coordinates does not commute with $J_4$. The companion proof checks this obstruction.
+\lean{ReadOnlyIsotropicSelection.balanced4_not_commute_volume_preserving_horizontal_rotation}
+
+\begin{finding}
+The matrix argument distinguishes three cases: the tested higher-dimensional two-term map changes the metric; its genuine exponential preserves the kernel but has unequal speeds; $R_4(t)$ has one speed but fails the common horizontal action. The existing conjunction excludes both alternatives once that symmetry is established for the same intrinsic response. No new restriction on carried arrays is introduced here.
+\end{finding}
+
+\newpage
+\topic{Global return from the existing conjunction}{sec:globalreturn}
+This section adds checked consequences of the existing return theorem. It does not strengthen the datum or add surjectivity, finite dimension, C7, or a covering assumption.
+
+Let $\HH$ be the same complete reproducing-kernel Hilbert space used in the current formalization. Its established scalar conclusions include
+\begin{equation}
+Q^*=-Q,\quad Q^2=-\omega^2I,\quad
+a^2+\omega^2b^2=1,\qquad \omega>0.
+\label{eq:geometricinputs}
+\end{equation}
+Write $T=aI+bQ$. Exact kernel return is already a consequence of these conclusions. Since kernel sections span densely, the existing kernel-transport theorem gives $T^*T=I$ and preservation of the inner product on all of $\HH$.
+
+\result{Theorem 6: the reverse return is a global inverse}{Under the same conclusions,
+\begin{equation}
+T^{-1}=aI-bQ,\qquad T^*T=TT^*=I.
+\label{eq:globalinverse}
+\end{equation}
+Thus $T$ is a surjective isometry $\HH\to\HH$.}
+\proof The adjoint is $T^*=aI-bQ$. Both products agree because they are polynomials in the same $Q$. Since one product is $I$, so is the other. Every $y$ therefore has the explicit preimage $(aI-bQ)y$.\qedherebox
+\lean{Drk.FPL.GeometricReturn.isometryEquiv_of_scalar_conclusions}
+
+\result{Theorem 7: a Cauchy continuation has a preserved endpoint}{If $\gamma:\mathbb N\to\HH$ is Cauchy, then there is a unique $x\in\HH$ with $\gamma_n\to x$, and $T\gamma_n\to Tx$.}
+\proof Completeness of this same $\HH$ supplies $x$; the isometry is continuous. The metric topology gives uniqueness. A sufficient Cauchy criterion, also checked, is
+\begin{equation}
+d(\gamma_m,\gamma_n)\le |r_m|+|r_n|,\qquad r_n\longrightarrow0.
+\end{equation}
+For a continuation with finite remaining length, a corresponding distance estimate is the geometric input to this elementary endpoint argument.\qedherebox
+\lean{Drk.FPL.GeometricReturn.endpoint_of_scalar_conclusions}
+\lean{Drk.FPL.GeometricReturn.unique_endpoint_of_remaining_length}
+
+\textbf{Recursive connection.} Apply Theorem 6 to the scalar conclusions returned by the existing joint theorem at every reproductive step. Each resulting transport is surjective, with its own explicit reverse. No additional extension condition is passed to this connector.
+\lean{Drk.FPL.GeometricReturn.recursive_surjective_of_scalar_conclusions}
+
+\begin{scope}
+These statements concern the already formalized kernel space $\HH$. The completeness instance used here is its Hilbert-space completeness. A theorem about geodesic completeness of the evaluation geometry must be connected to the kernel-generated metric on that geometry; it is not supplied merely by this typeclass instance.
+\end{scope}
+
+\newpage
+\topic{Spatial covering: checked theorem and open connection}{sec:cover}
+The geometric proposal keeps $K$ intrinsic to $\Sigma$. The pair notation records exact return; it does not make the kernel an external decoration. A cover of the geometry inside a state concerns its evaluation points. A cover of the domain of whole admitted states concerns the reproductive action on those states. The following results state which map they address.
+
+\result{Theorem 8: a complete open isometric copy covers its target}{Let $M$ be a nonempty complete metric space, $N$ a connected metric space, and $f:M\to N$ a global isometry and a local homeomorphism. Then $f$ is surjective and is a covering map. In fact, it is a homeomorphism.}
+\proof Completeness makes the isometric image closed. The local charts make it open. A nonempty open-and-closed subset of a connected space is the whole space. An isometry is injective, so the resulting covering has one sheet.\qedherebox
+\lean{Drk.FPL.KernelGeometryCover.surjective_of_complete_isometry}
+\lean{Drk.FPL.KernelGeometryCover.covering_of_complete_isometry}
+
+\textbf{Kernel connection.} If both distances are the same fixed readout of their four kernel values, exact kernel comparison under $f$ proves the isometry. The CH2 specialization uses a supplied global chart $\chi:M\cong\B^2$ and proves that $f\circ\chi^{-1}$ is a surjective covering.
+\lean{Drk.FPL.KernelGeometryCover.CH2_surjective_covering}
+
+\begin{scope}
+This complete-copy theorem is conditional on its metric realization and local charts. It already starts with a whole CH2 copy. It does not extend one small spatial patch or derive the global chart from the datum. Those inputs belonged to this proof route; they were not proved to be extra necessary DRK requirements.
+\end{scope}
+
+\textbf{The intended spatial endpoint.} For the intrinsic evaluation manifold $N$, the remaining route is to construct its kernel metric
+\[
+g_{j\bar k}=\partial_j\partial_{\bar k}\log K(z,z)
+\]
+at the fixed scale, and establish the complete local geometry needed for
+\begin{equation}
+p:\CH2\longrightarrow N
+\label{eq:cover}
+\end{equation}
+to be a surjective local isometry. The standard real-analytic isometry-extension and complete local-isometry theorems give this geometric route \cite{extension,covering}. A spatial cover may have multiple sheets; Theorem 8, with its global isometry, only gives the one-sheet case.
+
+\textbf{Current connection.} The next two sections construct local charts and exact kernel return for the canonical return itself, and connect verified whole-state action formulas to the datum's predecessors. They remove several independently supplied compatibilities. They do not yet construct the spatial identification in \eqref{eq:cover}.
+
+\newpage
+\topic{Constructing the canonical return and its charts}{sec:canonicalbridge}
+The existing scalar conclusions \eqref{eq:geometricinputs} now feed directly into a complex linear isometry equivalence. Put $T=aI+bQ$ and $S=aI-bQ$. The existing Gram calculation and reverse-product identity give
+\[
+T^*T=I,\qquad ST=TS=I.
+\]
+The bridge retains the explicit inverse $S$; it does not introduce a separate surjectivity or chart assumption. For the CH2 candidate below, these relations are instantiated on its coordinate space $\C^2$.
+\lean{Drk.FPL.KernelGeometryBridge.linearReturn}
+
+\result{Theorem 9: the canonical ball return supplies its own local charts}{On $\B^2$, define $F(z)=Tz$. Norm preservation admits both $Tz$ and $Sz$, so $F$ is a homeomorphism with inverse $F^{-1}(z)=Sz$. Consequently, $F$ is a local homeomorphism and a surjective covering.}
+\lean{Drk.FPL.KernelGeometryBridge.CH2Return_covering}
+The topology here is the ball's existing topology. No false completeness instance for the Euclidean open ball is used.
+
+\textbf{Same kernel, same point map.} The established unitary-invariance calculation now applies to the constructed $T$:
+\begin{equation}
+K_2(Fz,Fw)=K_2(z,w).
+\label{eq:bridgekernel}
+\end{equation}
+It also preserves the computed first-endpoint kernel derivative when its direction is transported by $T$. For the fixed distance formula implemented in Lean,
+\begin{equation}
+d_K(z,w)=2\operatorname{arcosh}\!\left[
+\left(\frac{|K_2(z,z)|\,|K_2(w,w)|}
+{|K_2(z,w)|\,|K_2(w,z)|}\right)^{1/6}\right],
+\label{eq:kernelreadout}
+\end{equation}
+\eqref{eq:bridgekernel} proves $d_K(Fz,Fw)=d_K(z,w)$. The sixth root is inside $\operatorname{arcosh}$. This preservation theorem needs no independent metric-compatibility input; it does not itself prove the metric axioms or completeness of \eqref{eq:kernelreadout}.
+\lean{Drk.FPL.KernelGeometryBridge.CH2Return_kernel}
+\lean{Drk.FPL.KernelGeometryBridge.CH2Return_distance}
+
+\textbf{Section transport is calculated.} Write $k_z(w)=K_2(w,z)$. Then exact kernel return gives the function identity
+\begin{equation}
+k_{Fz}=k_z\circ F^{-1}.
+\end{equation}
+Thus the section and point formulas agree for this constructed action; that agreement is no longer supplied as a separate equation.
+\lean{Drk.FPL.KernelGeometryBridge.ballReturn_kernelSection}
+
+\begin{finding}
+The canonical return's inverse, local charts, kernel compatibility and fixed-distance preservation are now constructed or proved together. These symmetry arguments also hold on higher-dimensional balls. Their CH2 specialization verifies this candidate's geometry; dimension selection still uses the separate response restrictions.
+\end{finding}
+
+\newpage
+\topic{Connecting the actual action and recursive return}{sec:actionbridge}
+Let $P$ be the existing closure proposal, $A$ its admitted domain, and assume its verified output formula is
+\begin{equation}
+P.\mathrm{action}(s)=\operatorname{some}(K,Ts),\qquad
+T=aI+bQ,\qquad s\in A.
+\label{eq:actualformula}
+\end{equation}
+This is an evaluated formula for the same action, not a new definition of the datum. The bridge consumes the existing scalar conclusions for $Q,a,b$ on this state chart.
+
+\result{Theorem 10: local geometry follows from the evaluated formula}{If \eqref{eq:actualformula} holds near $s$, then the actual produced-state function $f$ satisfies
+\[
+D f_s=T,\qquad
+\|f(x)-f(s)\|=\|x-s\|\quad\text{for }x\text{ near }s.
+\]
+Thus the differentiability and local metric-preservation inputs of the existing recursive theorem are derived from that formula and the scalar results.}
+\lean{Drk.FPL.KernelGeometryBridge.actual_local_geometry_of_scalar_action}
+The standalone joint-return theorem supplies the scalar results without using these two geometric inputs, so this connection need not be circular.
+
+\result{Theorem 11: predecessors close the admitted return}{Forward reproduction defines the existing map $f_A:A\to A$. Formula \eqref{eq:actualformula} makes it an isometry. The datum's predecessor clause makes it surjective. Therefore $f_A$ has local charts and is a covering map; every iterate $f_A^n$ is also a covering.}
+\proof Each admitted target has an admitted predecessor under the same action. A surjective isometry is a homeomorphism. Compose its isometry and surjectivity statements to obtain the iterates.\qedherebox
+\lean{Drk.FPL.KernelGeometryBridge.admitted_covering_of_scalar_action}
+\lean{Drk.FPL.KernelGeometryBridge.admitted_recursive_covering_of_scalar_action}
+
+\textbf{C4 supplies the formula when its presentations are evaluated.}
+The existing $\mathrm{Analytic.Realizes}$ interface identifies a technical stable limit with the action's output. A proved stable presentation of $(K,Ts)$ therefore discharges \eqref{eq:actualformula}.
+\lean{Drk.FPL.KernelGeometryBridge.admitted_covering_of_stable_presentations}
+The evaluated stable-presentation formula still has to be proved for the realization in question; the existence of a stable limit alone does not compute it.
+
+\textbf{Changing operators between returns.} For canonical point evolution, the bridge also permits a different verified $T_n$ at each stage:
+\[
+F_0=\mathrm{id},\qquad F_{n+1}=T_n\circ F_n.
+\]
+Every $F_n$ covers the same ball and satisfies $K_2(F_nz,F_nw)=K_2(z,w)$.
+\lean{Drk.FPL.KernelGeometryBridge.CH2_recursive_covering}
+
+\begin{scope}
+This proves a canonical point self-cover and, with the verified action formula, a covering of the admitted-state domain. It does not equate that domain with the spatial geometry inside one whole state.
+\end{scope}
+
+\newpage
+\topic{Input audit: what the bridges discharge}{sec:inputaudit}
+The audit traced the v2 proofs, the parent FPL geometry and algebraic interfaces, and the sibling v2-claude calculations. The following table separates the supporting proofs from stored data.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}X@{}}
+\toprule
+Earlier input & Current connection and precise scope\\
+\midrule
+Kernel comparison & The existing unitary kernel theorem applies to the constructed $T$. Exact canonical kernel return is now a conclusion.\\
+Metric compatibility & The four kernel values are preserved, so every fixed readout is preserved, including \eqref{eq:kernelreadout}. A complete hyperbolic metric instance is not constructed by this equality.\\
+Local charts & The canonical map's explicit inverse constructs the charts. For the actual admitted action, its verified two-term formula and predecessors give the same conclusion.\\
+Point/section formula & Pullback along the inverse computes $k_{Fz}=k_z\circ F^{-1}$ for the canonical kernel. It does not identify an arbitrary RKHS operator with this pullback.\\
+Differentiability and local norm preservation & A verified local action formula supplies both inputs for the existing recursive theorem.\\
+Recursive surjectivity & The datum's predecessor clause supplies surjectivity of the actual admitted return. No ambient openness assumption is needed.\\
+Global CH2 chart & The older \texttt{NormalizedBallModel} stores its homeomorphism as a field. No independent derivation for arbitrary $\Sigma$ was found.\\
+Spatial completeness & The older \texttt{CompleteGlobalModel} stores its completeness instance. Hilbert-space completeness does not instantiate the spatial metric.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{finding}
+\textbf{Resolved connection.} The canonical return's geometry is no longer supplied piecemeal. The same constructed map carries its inverse, kernel return, section action and distance preservation. A verified whole-state formula also connects to recursive admitted covering through C4 and predecessors.
+\end{finding}
+
+\textbf{Remaining spatial obligation.} Construct or identify the kernel-generated point geometry of an arbitrary admitted state, with its complete local CH2 realization. The original arbitrary-target theorem still has geometric inputs until that identification is proved. Extracting a stored global-chart field would only pass the same premise through another interface.
+
+\textbf{No change to the datum.} No global-chart, completeness or covering field was added to the DRK definitions. The new results have checked Lean proofs. They establish the stated bridges without claiming the entire selection argument is complete.
+
+\newpage
+\topic{Verification, source map, and reproducibility}{sec:verification}
+\textbf{Companion files.} The source and verification files are in
+\path{output/pdf/kernel-state-tests/}
+relative to the v2 project. The geometric modules are imported by the project's \path{NoFreeParameters.lean} entry point. Existing datum definitions were not changed.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}X@{}}
+\toprule
+Artifact & Verified content\\
+\midrule
+\path{check_exact.py} & Rational and Gaussian-prime interpolation; all entries of $2,3,4,5$ matrix cycles; rank-three and rank-four index tests for $n=1,\ldots,5$; rational kernel ratios for $d=2,\ldots,10$.\\
+{\scriptsize\path{IsotropicEulerDefect.lean}} & Full matrix action; exact CH2 kernel invariance; CH3 and CH4 probe values, ratios, and defects; generic horizontal contraction inequality; probe membership in the ball.\\
+{\scriptsize\path{IsotropicSelection.lean}} & Matrix form from horizontal symmetries; determinant-to-trace implication; conditional dimension-two theorem; transfer of the existing Euler identity through a real-algebra representation; CH4 symmetry obstruction.\\
+{\scriptsize\path{GeometricReturn.lean}} & Explicit two-sided inverse, global isometry, recursive surjectivity, preserved Cauchy endpoints, and the two possible signed rates, from existing scalar conclusions.\\
+{\scriptsize\path{KernelGeometryCover.lean}} & Complete-copy covering; canonical CH2 distance readout; admitted-domain surjectivity from predecessors; 19 dependency reports.\\
+{\scriptsize\path{KernelGeometryBridge.lean}} & Constructed canonical return and charts; exact kernel, section and distance preservation; evaluated-action and C4 connectors; recursive covering; 21 dependency reports.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The Lean checks treat warnings as errors. Reported dependencies use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no \texttt{sorry} is used. The bridge's concrete $z\mapsto iz$ test proves its scalar, quadratic and Euler properties, then checks kernel, distance and section transport. The main paper build passed with 3054 jobs on 26 September 2026.
+
+\textbf{Reproduce from the v2 project root:}
+\begin{quote}\small\ttfamily\setlength{\parskip}{2pt}
+python3 output/pdf/kernel-state-tests/check\_exact.py\par
+lake env lean -DwarningAsError=true \textbackslash\par
+\hspace*{1em}output/pdf/kernel-state-tests/IsotropicEulerDefect.lean\par
+lake env lean -DwarningAsError=true \textbackslash\par
+\hspace*{1em}output/pdf/kernel-state-tests/IsotropicSelection.lean\par
+lake build Drk.Papers.NoFreeParameters\par
+lake env lean -DwarningAsError=true \textbackslash\par
+\hspace*{1em}checks/GeometricReturnChecks.lean\par
+lake env lean -DwarningAsError=true \textbackslash\par
+\hspace*{1em}checks/KernelGeometryCoverChecks.lean\par
+lake env lean -DwarningAsError=true \textbackslash\par
+\hspace*{1em}checks/KernelGeometryBridgeChecks.lean\par
+\end{quote}
+Each backslash continues a command on the next line. The arithmetic script writes \path{exact-checks.json} alongside itself. Copies of the proof files, arithmetic script, and verification results are also embedded as PDF attachments.
+
+The general-$d$ kernel-ratio proof, integral realization, array-evolution arguments, and full datum-to-spatial-cover implication remain outside the completed Lean results summarized here. The embedded JSON audits retain their own dates and source hashes.
+
+\newpage
+\topic{Proof locations and references}{sec:references}
+
+\begin{flushleft}
+\textbf{DRK proof locations}\par
+{\small\texttt{Drk/Papers/DistinguishedReproducingKernel/}}\par
+\mbox{\small\texttt{SectionRecursion.lean}} contains the idempotent predecessor argument. \mbox{\small\texttt{KernelTransport.lean}} and \mbox{\small\texttt{ReturnInvariant.lean}} contain exact Gram return, the quadratic consequence of a nontrivial two-term return, and defect witnesses.
+
+\textbf{Selection proof locations}\par
+{\small\texttt{Drk/Papers/NoFreeParameters/}}\par
+\mbox{\small\texttt{ConjunctiveReturn.lean}} contains the scalar Euler formula and recursive consequence theorem. \mbox{\small\texttt{KernelBoundaryResponse.lean}} contains the canonical-kernel formula and the concrete two-dimensional horizontal factorization.
+
+\textbf{New geometry proof locations}\par
+\mbox{\small\texttt{KernelGeometryCover.lean}} proves the complete-copy and admitted-domain covering statements. \mbox{\small\texttt{KernelGeometryBridge.lean}} connects the canonical point return and verified whole-state formulas to those results. The corresponding check files and verification JSON records are in \path{checks/}.\par
+The detailed connection audit is in \path{papers/no-free-parameters/kernel-geometry-bridge.md}.
+\end{flushleft}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{bergman} M. Dawson, V. Dewage, M. Mitkovski, and G. \'Olafsson.
+\emph{Quantum Harmonic Analysis on the Unweighted Bergman Space of the Unit Ball}.
+Integral Equations and Operator Theory \textbf{97}, article 23 (2025), Section 2.
+\href{https://doi.org/10.1007/s00020-025-02803-z}{doi:10.1007/s00020-025-02803-z}.
+\bibitem{localdrafts} FPL project, working TeX sources (local, not identified here with a published deposit):
+\path{papers/no-free-parameters/tex/generated-operators.tex},
+\path{compact-dual-kernel.tex}, and \path{section-state-candidate.tex}.
+Paths are relative to the parent FPL project; the last two filenames share the first directory.
+\bibitem{extension} ETH Zurich. \emph{Symmetric Spaces}, lecture notes (2018), Theorem 2.22, printed p. 76.
+\href{https://metaphor.ethz.ch/x/2018/fs/401-3226-00L/symmetric_spaces_notes.pdf}{Local-isometry extension theorem}.
+\bibitem{covering} B. Martelli. \emph{An Introduction to Geometric Topology}, Proposition 1.2.19.
+\href{https://people.dm.unipi.it/martelli/Geometric_topology.pdf}{Complete local isometries are coverings}.
+\bibitem{leanproject} DRK / FPL v2 Lean development and the proof files listed above.
+Working state checked for this manuscript, 25--26 September 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

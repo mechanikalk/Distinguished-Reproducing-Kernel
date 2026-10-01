@@ -6,11 +6,12 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-for path, expected in [("checks/ClosureChecks.lean", 11), ("checks/SelectionChecks.lean", 17),
-                       ("checks/ExhaustionChecks.lean", 6),
+for path, expected in [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17),
+                       ("checks/ExhaustionChecks.lean", 10),
                        ("checks/DerivationChecks.lean", 23),
                        ("checks/KernelRepresentationChecks.lean", 7),
-                       ("checks/JointResponseChecks.lean", 26),
+                       ("checks/KernelRealizationChecks.lean", 18),
+                       ("checks/JointResponseChecks.lean", 35),
                        ("checks/WholeStateResponseChecks.lean", 21),
                        ("checks/ReturnBalanceChecks.lean", 9),
                        ("checks/QuadraticReturnChecks.lean", 29),
@@ -20,7 +21,14 @@ for path, expected in [("checks/ClosureChecks.lean", 11), ("checks/SelectionChec
                        ("checks/ResponseGapChecks.lean", 24),
                        ("checks/ProducedResponseChecks.lean", 6),
                        ("checks/ReturnInvariantChecks.lean", 25),
-                       ("checks/ConjunctiveReturnChecks.lean", 15)]:
+                       ("checks/ConjunctiveReturnChecks.lean", 18),
+                       ("checks/C7EulerChecks.lean", 13),
+                       ("checks/KernelBoundaryResponseChecks.lean", 26),
+                       ("checks/GeometricReturnChecks.lean", 15),
+                       ("checks/KernelGeometryCoverChecks.lean", 19),
+                       ("checks/KernelGeometryBridgeChecks.lean", 28),
+                       ("checks/KernelGeometryMeasureChecks.lean", 10),
+                       ("checks/CH2LieCommutatorsChecks.lean", 30)]:
     result = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", path],
         cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

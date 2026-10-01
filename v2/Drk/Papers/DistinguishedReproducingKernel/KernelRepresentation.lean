@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Drk.Papers.DistinguishedReproducingKernel.Analytic
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
@@ -22,9 +23,11 @@ open scoped InnerProductSpace
 variable {X H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [RKHS ℂ H X ℂ]
 
+-- Review role: SUPPORT | KernelRepresentation.integrand
 def integrand {ι : Type*} (b : HilbertBasis ι ℂ H) (z w : X) (i : ι) : ℂ :=
   ⟪RKHS.kerFun H z 1, b i⟫_ℂ * ⟪b i, RKHS.kerFun H w 1⟫_ℂ
 
+-- Review role: SUPPORT | KernelRepresentation.basis_integrand_integrable
 theorem basis_integrand_integrable {ι : Type*}
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
     (b : HilbertBasis ι ℂ H) (z w : X) :
@@ -32,6 +35,7 @@ theorem basis_integrand_integrable {ι : Type*}
   apply integrable_count_iff.mpr
   exact (b.summable_inner_mul_inner (RKHS.kerFun H z 1) (RKHS.kerFun H w 1)).norm
 
+-- Review role: SUPPORT | KernelRepresentation.basis_integral_returns_kernel
 theorem basis_integral_returns_kernel {ι : Type*}
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
     (b : HilbertBasis ι ℂ H) (z w : X) :
@@ -47,6 +51,7 @@ theorem basis_integral_returns_kernel {ι : Type*}
   simp
 
 /-- Two Hilbert-basis presentations return the same kernel, without choosing a preferred basis. -/
+-- Review role: BRIDGE | KernelRepresentation.basis_independent
 theorem basis_independent {ι κ : Type*}
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
     [MeasurableSpace κ] [MeasurableSingletonClass κ]
@@ -57,6 +62,7 @@ theorem basis_independent {ι κ : Type*}
 
 /-- Existence of a summation/integral presentation requires no supplied J or measure density.
 The Borel structure here is the one supplied by the Hilbert norm topology. -/
+-- Review role: BRIDGE | KernelRepresentation.exists_counting_representation
 theorem exists_counting_representation [MeasurableSpace H] [BorelSpace H] :
     ∃ (s : Set H) (b : HilbertBasis s ℂ H), ∀ z w : X,
       Integrable (integrand b z w) Measure.count ∧
@@ -67,6 +73,7 @@ theorem exists_counting_representation [MeasurableSpace H] [BorelSpace H] :
 
 /-- A positive kernel supplies its own Hilbert space; the basis integral then exists.
 Neither an integral density nor a linear isometry into an externally given L² space is input. -/
+-- Review role: BRIDGE | KernelRepresentation.generated_counting_representation
 theorem generated_counting_representation
     (K : Matrix X X (ℂ →L[ℂ] ℂ)) [Fact K.PosSemidef] :
     letI : MeasurableSpace (RKHS.OfKernel K) := borel (RKHS.OfKernel K)

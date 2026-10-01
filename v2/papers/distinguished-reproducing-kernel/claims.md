@@ -1,15 +1,19 @@
 # DRK claim intake
 
+Exact kernel return retains K while allowing the whole state to evolve.
+Neither `Σ′ = Σ` nor `Σ′ ≠ Σ` is a general premise; both endpoints must
+remain admitted and properly carry K. See the [state-return audit](../../docs/kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit).
+
 Source: September 11, 2026 proposed revision. Status describes v2 only.
 
 | ID | Source locator | Claim / obligation | Status |
 | --- | --- | --- | --- |
 | DRK-001 | §2; §3 Joint closure proposal | Joint kernel/operator/state generation and proper carriage | Open realization; structural interface only |
 | DRK-002 | §3 Admissibility over the maintained kernel | Technical value, proper carriage, admitted predecessor under the same action | Definition implemented |
-| DRK-003 | §3 Reproductive closure | An admitted input returns K and another admitted state; a branch is nonempty and continues | Definition implemented |
+| DRK-003 | §3 Reproductive closure | An admitted input returns K and an admitted successor, which may differ from the input; a branch is nonempty and continues | Definition implemented |
 | DRK-004 | §3 Prior and further closure | Arbitrary finite predecessor and successor chains through an admitted state | Proved-conditional on the interface and branch |
 | DRK-005 | §4 Unabsorbed kernel drift | A different returned kernel cannot be the exact pair | Proved-conditional; linear/scalar specialization still open |
-| DRK-006 | §4 State nondegeneracy | Output without proper carriage fails the event | Proved-conditional on the carriage relation; concrete meaning remains open |
+| DRK-006 | §4 State nondegeneracy | Output without proper carriage fails the event | Proved-conditional on the carriage relation. Meaning: K exists as a proper substructure inside each state; a structural realization must implement that meaning |
 | DRK-007 | §4 Kernel agreement does not establish reproduction | Given admitted input and exact pair, reproduction iff output admitted | Proved-conditional |
 | DRK-008 | §5 Stable analytic closure value; Presentation obstruction | Fixed normalized presentations have one common limit; disagreement/nonconvergence obstructs realization | Proved-conditional in `Analytic.lean`; family/action correspondence explicit; concrete generated construction and convergence remain open |
 | DRK-009 | §6 Finite nonzero sections and positive diagonal | Positive Hilbert realization gives nonzero section iff positive diagonal | Open |

@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.NormNum
@@ -14,12 +15,15 @@ The RKHS pairing and basis-indexed representations remain available.
 
 namespace Drk.DRK.PointMeasureObstruction
 
+-- Review role: DIAGNOSTIC | PointMeasureObstruction.finiteKernel
 def finiteKernel : Matrix (Fin 2) (Fin 2) ℝ :=
   1 + Matrix.vecMulVec (fun _ => 1) (star (fun _ => 1))
 
+-- Review role: DIAGNOSTIC | PointMeasureObstruction.finiteKernel_posDef
 theorem finiteKernel_posDef : finiteKernel.PosDef :=
   Matrix.PosDef.one.add_posSemidef (Matrix.posSemidef_vecMulVec_self_star (fun _ => (1 : ℝ)))
 
+-- Review role: DIAGNOSTIC | PointMeasureObstruction.no_diagonal_reproduction
 theorem no_diagonal_reproduction (d : Fin 2 → ℝ) :
     finiteKernel * Matrix.diagonal d * finiteKernel ≠ finiteKernel := by
   intro h

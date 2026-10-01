@@ -50,7 +50,9 @@ then f(a)=f²(b)=f(b)=a. Conversely, each fixed state supplies its own predecess
 and successor. Proper carriage must still be checked by the construction;
 this identity alone does not choose D.
 
-Every admitted section-state history is consequently constant: aₙ=a₀.
+For this idempotent section update, every admitted history is consequently
+constant: aₙ=a₀. This uses P_K²=P_K in addition to predecessors; exact K
+return alone does not make the history constant.
 This does **not** imply a zero response. For a differentiable admitted curve
 γ, f∘γ=γ near zero, hence Dfₐv=v and Jₙv=v for every n, where v=γ′(0).
 This is proved without assuming D is open in the ambient coefficient space.

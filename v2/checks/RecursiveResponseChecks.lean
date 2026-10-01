@@ -28,25 +28,25 @@ private def flipDomain : flipProposal.AdmittedDomain where
   prior := by
     intro s hs
     rcases hs with rfl | rfl
-    · exact ⟨1, Or.inr rfl, by norm_num [flipProposal]⟩
-    · exact ⟨0, Or.inl rfl, by norm_num [flipProposal]⟩
+    · exact ⟨1, Or.inr rfl, by norm_num [ClosureProposal.ExactReturn, flipProposal]⟩
+    · exact ⟨0, Or.inl rfl, by norm_num [ClosureProposal.ExactReturn, flipProposal]⟩
 
 private theorem flipBranch : flipDomain.ReproductiveBranch := by
   refine ⟨⟨0, Or.inl rfl⟩, ?_⟩
   intro s hs
   rcases hs with rfl | rfl
-  · exact ⟨1, Or.inl rfl, by norm_num [flipProposal], Or.inr rfl⟩
-  · exact ⟨0, Or.inr rfl, by norm_num [flipProposal], Or.inl rfl⟩
+  · exact ⟨1, Or.inl rfl, by norm_num [ClosureProposal.ExactReturn, flipProposal], Or.inr rfl⟩
+  · exact ⟨0, Or.inr rfl, by norm_num [ClosureProposal.ExactReturn, flipProposal], Or.inl rfl⟩
 
 private theorem flipDerivative (s : ℝ) :
-    HasFDerivAt (producedState flipProposal) (-ContinuousLinearMap.id ℝ ℝ) s := by
+    HasFDerivAt (flipProposal.successor) (-ContinuousLinearMap.id ℝ ℝ) s := by
   simpa only [zero_sub] using (hasFDerivAt_const (1 : ℝ) s).sub (hasFDerivAt_id (𝕜 := ℝ) s)
 
 private theorem flipDiff (s : ℝ) (_ : flipDomain.admitted s) :
-    DifferentiableAt ℝ (producedState flipProposal) s := (flipDerivative s).differentiableAt
+    DifferentiableAt ℝ (flipProposal.successor) s := (flipDerivative s).differentiableAt
 
 private theorem flipMetric (s : ℝ) (_ : flipDomain.admitted s) :
-    ∀ᶠ x in 𝓝 s, ‖producedState flipProposal x - producedState flipProposal s‖ = ‖x - s‖ := by
+    ∀ᶠ x in 𝓝 s, ‖flipProposal.successor x - flipProposal.successor s‖ = ‖x - s‖ := by
   apply Eventually.of_forall
   intro x
   change ‖(1 - x) - (1 - s)‖ = ‖x - s‖
@@ -69,7 +69,7 @@ private theorem level (x : ℝ) (hx : flipDomain.admitted x) : returnFormula x =
   rcases hx with rfl | rfl <;> norm_num [returnFormula]
 
 -- Prior and further production use the very same admitted domain.
-example : producedState flipProposal '' {s | flipDomain.admitted s} =
+example : flipProposal.successor '' {s | flipDomain.admitted s} =
     {s | flipDomain.admitted s} := admitted_image_eq flipProposal flipDomain flipBranch
 
 -- All recursive responses retain their norm; later failure below cannot be
@@ -86,7 +86,7 @@ example : returnDerivative 0 (transport flipProposal 0 0 1) = 0 := by
 private theorem later_failure :
     returnDerivative (orbit flipProposal 1 0) (transport flipProposal 1 0 1) ≠ 0 := by
   simp only [transport, flipResponse]
-  norm_num [orbit, returnDerivative, producedState, flipProposal]
+  norm_num [orbit, returnDerivative, Drk.DRK.ClosureProposal.successor, flipProposal]
 
 example : ¬ AdmittedVariation flipProposal flipDomain 0 1 :=
   future_failure_excludes_variation flipProposal flipDomain flipBranch flipDiff
@@ -107,7 +107,7 @@ example : recursiveConstraintSpace flipProposal returnDerivative 0 = ⊥ := by
   have h1 := hall 1
   simp only [transport, flipResponse] at h1
   have hz : v = 0 := by
-    norm_num [orbit, returnDerivative, producedState, flipProposal] at h1
+    norm_num [orbit, returnDerivative, Drk.DRK.ClosureProposal.successor, flipProposal] at h1
     exact h1
   exact hz ▸ Submodule.zero_mem _
 
@@ -132,7 +132,7 @@ example : ¬ AdmittedVariation flipProposal flipDomain 0 1 := by
     (fun x _ => by change 1 + x ^ 3 - x ^ 2 = 1 + ((x + x ^ 3) - (x + x ^ 2)); ring)
     (fun x _ => hH x) (fun x _ => hV x) (fun x _ => hJ x) hv 1
   simp only [transport, flipResponse] at hb
-  norm_num [orbit, producedState, flipProposal, dH, dV, dJ] at hb
+  norm_num [orbit, Drk.DRK.ClosureProposal.successor, flipProposal, dH, dV, dJ] at hb
 
 -- A separate derivative check: when the whole state changes, the second
 -- derivative factor is evaluated at that produced state, not at the input.
@@ -144,13 +144,13 @@ private def squareProposal : ClosureProposal ℝ ℝ where
 
 private theorem squareResponse (x : ℝ) : response squareProposal x =
     ContinuousLinearMap.toSpanSingleton ℝ (2 * x) := by
-  have h : HasDerivAt (producedState squareProposal) (2 * x) x := by
+  have h : HasDerivAt (squareProposal.successor) (2 * x) x := by
     simpa using (hasDerivAt_id x).pow 2
   exact h.hasFDerivAt.fderiv
 
 example : transport squareProposal 2 2 1 = 32 := by
   simp only [transport, squareResponse]
-  norm_num [orbit, producedState, squareProposal]
+  norm_num [orbit, Drk.DRK.ClosureProposal.successor, squareProposal]
 
 example : (response squareProposal 2).comp (response squareProposal 2) 1 = 16 := by
   norm_num [squareResponse]
@@ -191,6 +191,17 @@ example : Drk.FPL.MetricReturn.Conclusions Complex.I (1 : ℂ) := by
     simpa using (hasDerivAt_id (0 : ℝ)).smul_const v
   · intro v hv
     exact (hv ⟨v, mul_one v⟩).elim
+
+-- FOL 04.1 uses exactly D.admitted from the existing domain. Unpacking the
+-- image theorem requires no separate admission set, state type or update.
+example {Kernel State : Type*} [Zero Kernel] [Zero State]
+    (P : ClosureProposal Kernel State) (D : P.AdmittedDomain)
+    (B : D.ReproductiveBranch) (state : State) :
+    D.admitted state ↔
+      ∃ prior : State, D.admitted prior ∧ P.successor prior = state := by
+  change state ∈ {s | D.admitted s} ↔
+    state ∈ P.successor '' {s | D.admitted s}
+  rw [admitted_image_eq P D B]
 
 #print axioms produced_transition
 #print axioms admitted_image_eq

@@ -1,3 +1,4 @@
+-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
 import Drk.Papers.NoFreeParameters.QuadraticEuler
 import Drk.Papers.DistinguishedReproducingKernel.ReturnBalance
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -24,6 +25,7 @@ section Infinitesimal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- A locally constant response norm has a tangent perpendicular to its state. -/
+-- Review role: ALTERNATIVE | MetricReturn.inner_zero_of_preserved_norm
 theorem inner_zero_of_preserved_norm {f : ℝ → E} {v w : E}
     (hzero : f 0 = v) (hf : HasDerivAt f w 0)
     (hmetric : ∀ᶠ t in 𝓝 (0 : ℝ), ‖f t‖ = ‖v‖) : inner ℝ v w = 0 := by
@@ -45,16 +47,20 @@ variable {A E : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
     [Module A E] [IsScalarTower ℝ A E]
 
 /-- Real-linear orbit map for the existing scalar action; no cyclicity is assumed. -/
+-- Review role: ALTERNATIVE | MetricReturn.orbitMap
 def orbitMap (u : E) : A →ₗ[ℝ] E :=
   (LinearMap.toSpanSingleton A E u).restrictScalars ℝ
 
 /-- The generated channel before any assertion that it exhausts the response. -/
+-- Review role: ALTERNATIVE | MetricReturn.channel
 def channel (u : E) : Submodule ℝ E := (orbitMap (A := A) u).range
 
+-- Review role: ALTERNATIVE | MetricReturn.channel_finiteDimensional
 instance channel_finiteDimensional (u : E) : FiniteDimensional ℝ (channel (A := A) u) :=
   LinearMap.finiteDimensional_range _
 
 /-- Differentiation uses the actual algebra exponential and the given action. -/
+-- Review role: ALTERNATIVE | MetricReturn.scalar_flow_derivative
 theorem scalar_flow_derivative [CompleteSpace A] (Q : A) (v : E) :
     HasDerivAt (fun t : ℝ => NormedSpace.exp (t • Q) • v) (Q • v) 0 := by
   let f := (orbitMap (A := A) v).toContinuousLinearMap
@@ -64,6 +70,7 @@ theorem scalar_flow_derivative [CompleteSpace A] (Q : A) (v : E) :
 
 /-- The maintained real metric supplies the infinitesimal condition; it is
 not imposed as a complex/skew generator axiom. -/
+-- Review role: ALTERNATIVE | MetricReturn.generator_inner_zero
 theorem generator_inner_zero [CompleteSpace A] (Q : A)
     (hmetric : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
       ‖NormedSpace.exp (t • Q) • v‖ = ‖v‖) (v : E) :
@@ -73,6 +80,7 @@ theorem generator_inner_zero [CompleteSpace A] (Q : A)
 omit [FiniteDimensional ℝ A] in
 /-- Nonzero response plus preservation of the real metric fixes BOTH
 quadratic coefficients. No period, complex structure, or cyclicity is used. -/
+-- Review role: ALTERNATIVE | MetricReturn.coefficients_of_metric_response
 theorem coefficients_of_metric_response (Q : A) {a b : ℝ}
     (hquad : Q * Q = a • 1 + b • Q)
     (horth : ∀ v : E, inner ℝ v (Q • v) = 0)
@@ -95,6 +103,7 @@ theorem coefficients_of_metric_response (Q : A) {a b : ℝ}
 /-- Classification now follows from the conjunction of quadratic generation,
 nonzero response and the maintained metric. Positive periodicity is no longer
 an input. The identification of this scalar flow with DRK remains explicit. -/
+-- Review role: ALTERNATIVE | MetricReturn.complex_classification_of_metric
 theorem complex_classification_of_metric [Nontrivial A] [CompleteSpace A]
     (Q : A) (hdim : Module.finrank ℝ A = 2)
     (hgen : Algebra.adjoin ℝ {Q} = ⊤)
@@ -111,17 +120,18 @@ theorem complex_classification_of_metric [Nontrivial A] [CompleteSpace A]
 /-- Complete horizontal exhaustion from actual whole-state increments. The
 horizontal chart E embeds isometrically in the separate whole-state chart F;
 no complex scalar action is imposed on the real phase or on all of F. -/
+-- Review role: ALTERNATIVE | MetricReturn.cyclicity_of_actual_action
 theorem cyclicity_of_actual_action {Kernel F : Type*} [Zero Kernel]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (P : DRK.ClosureProposal Kernel F) {s : F}
-    (hdiff : DifferentiableAt ℝ (DRK.WholeStateResponse.producedState P) s)
+    (hdiff : DifferentiableAt ℝ (P.successor) s)
     (hmetric : ∀ᶠ x in 𝓝 s,
-      ‖DRK.WholeStateResponse.producedState P x -
-        DRK.WholeStateResponse.producedState P s‖ = ‖x - s‖)
+      ‖P.successor x -
+        P.successor s‖ = ‖x - s‖)
     (ι : E →ₗᵢ[ℝ] F) (u : E)
     (hincrements : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
-      DRK.WholeStateResponse.producedState P (s + t • ι v) -
-        DRK.WholeStateResponse.producedState P s ∈
+      P.successor (s + t • ι v) -
+        P.successor s ∈
           (channel (A := A) u).map ι.toLinearMap) :
     ∀ v : E, ∃ a : A, a • u = v := by
   let L := (channel (A := A) u).map ι.toLinearMap
@@ -148,6 +158,7 @@ variable {A E : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
 
 /-- Results only: cyclic exhaustion, the derived scalar field, quadratic
 identity, Euler half-return, full return, minimal period and horizontal rank. -/
+-- Review role: ALTERNATIVE | MetricReturn.Conclusions
 def Conclusions (Q : A) (u : E) : Prop :=
   (∀ v : E, ∃ a : A, a • u = v) ∧
   ∃ w : ℝ, 0 < w ∧ ∃ e : A ≃ₐ[ℝ] ℂ,
@@ -163,21 +174,22 @@ def Conclusions (Q : A) (u : E) : Prop :=
 /-- Use the joint restrictions on the same action. Positive periodicity,
 cyclic exhaustion and complex dimension one do not occur among the premises.
 The quadratic channel and its actual-increment containment still do. -/
+-- Review role: ALTERNATIVE | MetricReturn.joint_consequences
 theorem joint_consequences {Kernel F : Type*} [Zero Kernel]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (P : DRK.ClosureProposal Kernel F) {s : F}
-    (hdiff : DifferentiableAt ℝ (DRK.WholeStateResponse.producedState P) s)
+    (hdiff : DifferentiableAt ℝ (P.successor) s)
     (hmetric : ∀ᶠ x in 𝓝 s,
-      ‖DRK.WholeStateResponse.producedState P x -
-        DRK.WholeStateResponse.producedState P s‖ = ‖x - s‖)
+      ‖P.successor x -
+        P.successor s‖ = ‖x - s‖)
     (ι : E →ₗᵢ[ℝ] F) (Q : A) (u : E)
     (hdim : Module.finrank ℝ A = 2) (hgen : Algebra.adjoin ℝ {Q} = ⊤)
     (hscalar : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
       ‖NormedSpace.exp (t • Q) • v‖ = ‖v‖)
     (hresponse : Q • u ≠ 0)
     (hincrements : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
-      DRK.WholeStateResponse.producedState P (s + t • ι v) -
-        DRK.WholeStateResponse.producedState P s ∈
+      P.successor (s + t • ι v) -
+        P.successor s ∈
           (channel (A := A) u).map ι.toLinearMap) : Conclusions Q u := by
   have hcyclic := cyclicity_of_actual_action P hdiff hmetric ι u hincrements
   have hu : u ≠ 0 := by intro h; exact hresponse (by simp [h])
@@ -192,22 +204,23 @@ the joint argument. Stationarity, cancellation and nonzero horizontal generator
 response are derived from the branch and the nonzero phase CONTRIBUTION.
 This is conditional on the displayed response realization, not an inhabitant
 of the unrestricted full-datum C5–C7 necessity target. -/
+-- Review role: ALTERNATIVE | MetricReturn.joint_consequences_of_branch
 theorem joint_consequences_of_branch {Kernel F : Type*}
     [NormedAddCommGroup Kernel] [NormedSpace ℝ Kernel]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (P : DRK.ClosureProposal Kernel F) (D : P.AdmittedDomain)
     (B : D.ReproductiveBranch) {s : F} (hopen : ∀ᶠ x in 𝓝 s, D.admitted x)
-    (hdiff : DifferentiableAt ℝ (DRK.WholeStateResponse.producedState P) s)
+    (hdiff : DifferentiableAt ℝ (P.successor) s)
     (hmetric : ∀ᶠ x in 𝓝 s,
-      ‖DRK.WholeStateResponse.producedState P x -
-        DRK.WholeStateResponse.producedState P s‖ = ‖x - s‖)
+      ‖P.successor x -
+        P.successor s‖ = ‖x - s‖)
     (ι : E →ₗᵢ[ℝ] F) (Q : A) (u : E)
     (hdim : Module.finrank ℝ A = 2) (hgen : Algebra.adjoin ℝ {Q} = ⊤)
     (hscalar : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
       ‖NormedSpace.exp (t • Q) • v‖ = ‖v‖)
     (hincrements : ∀ v : E, ∀ᶠ t : ℝ in 𝓝 0,
-      DRK.WholeStateResponse.producedState P (s + t • ι v) -
-        DRK.WholeStateResponse.producedState P s ∈
+      P.successor (s + t • ι v) -
+        P.successor s ∈
           (channel (A := A) u).map ι.toLinearMap)
     {horizontal : F → E} {phase : F → ℝ} {joint : E × ℝ → Kernel}
     {dH : F →L[ℝ] E} {dV : F →L[ℝ] ℝ} {dJoint : E × ℝ →L[ℝ] Kernel}

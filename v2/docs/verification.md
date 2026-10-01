@@ -452,3 +452,340 @@ determinants, five pair-invariance checks, nine matrices, 45 Jacobians and
 225 kernel pairs. All 88 local links in the five updated proof/status files
 resolve. No proof placeholder or custom axiom was added; parent and frozen
 manuscripts were not edited.
+
+September 22, evaluated-return connection after the review: the recursive
+scalar C7 theorem now uses the skew two-term contradiction and no longer
+takes `hfinite`. `ResponseData.evaluated` constructs the absorber as T(A)
+from forward preservation of the admitted boundary response. Generator
+preservation supplies that forward preservation for aI+bQ, and image
+membership supplies containment. The new recursive connectors retain the
+scalar conclusions and exhaustion at current and next states together with
+the full produced-state response and renewed admission. Identification with
+the manuscript's primitive absorber remains explicit and open; angular
+vanishing is not a premise. See the
+[connection report](../papers/no-free-parameters/c7-evaluation-connection.md).
+
+`PYTHONUNBUFFERED=1 make check` passes: 2919 build jobs, sixteen check files,
+and 269 theorem dependency reports, including 31 in `JointResponseChecks`
+and 17 in `ConjunctiveReturnChecks`. The new regression checks use a nontrivial
+phase return on an arbitrary submodule without a finite-dimensional instance,
+show that zero evaluation fails exhaustion on a nonzero response, and connect
+the existing scalar result with evaluated exhaustion and actual response
+renewal. All dependencies remain within `propext`, `Classical.choice` and
+`Quot.sound`. All 72 imported-file hashes and three publication checksums
+pass, as do 461 monomial moments, five metric determinants, five pair-invariance
+checks, nine matrices, 45 Jacobians and 225 kernel pairs. The 120 local links
+checked across the seven updated connection/review/status documents resolve.
+No parent or frozen manuscript was edited, and no custom axiom or proof
+placeholder was added.
+
+September 22, primitive-absorber identification by contradiction: the new
+field-generic `independent_pair_of_absorber_mismatch` and
+`absorber_eq_of_single_channel` isolate the contradiction with one-channel
+evaluation. The same exact skew two-term return supplies A=T(A), so every
+nonzero admitted primitive absorber L is included in T(A). A mismatch then
+produces two independent actual evaluated responses. `identify_evaluated_absorber`
+excludes that pair under `SingleChannel T(A)` and concludes T(A)=L and C7;
+`recursive_primitive_absorber_identification` connects it to the existing
+joint scalar result at each produced state. No image equality or containment
+in L is supplied. Single-channel evaluation is an explicit proposed C6
+interpretation, not a result derived here from the full datum or the opaque
+`Requirements.c6` predicate. See the
+[identification proof](../papers/no-free-parameters/c7-evaluation-connection.md).
+
+`PYTHONUNBUFFERED=1 make check` passes: 2919 build jobs, sixteen check files,
+and 274 theorem dependency reports, including eight in `ExhaustionChecks`,
+33 in `JointResponseChecks` and eighteen in `ConjunctiveReturnChecks`.
+The tests cover the real-field identification, the recursively identified
+complex response, and an interface example showing that exact kernel return
+does not by itself supply the single-channel input. All proof dependencies
+are among `propext`, `Classical.choice` and `Quot.sound`. All 72 imported-file
+hashes and three publication checksums pass, as do 461 monomial moments,
+five metric determinants, five pair-invariance checks, nine matrices,
+45 Jacobians and 225 kernel pairs. All 115 checked local links in the six
+updated connection, claim and review files resolve. No parent or frozen
+manuscript, custom axiom, or proof placeholder was introduced or changed.
+
+September 23, correction to the primitive-absorber identification claim:
+`singleChannel_iff_eq` proves that a response containing a nonzero primitive
+line is single-channel exactly when it equals that line.
+`single_channel_evaluation_iff_c7` applies the established exact skew return
+to prove that the later `SingleChannel T(A)` premise is equivalent to C7.
+The conditional identification theorems are retained, but withdrawn as an
+independent datum/C6 bridge. This correction leaves the original conditional
+kernel-defect contradiction and all Euler/recursive-return results intact.
+The report also distinguishes a stronger construction-and-exhaustion theorem
+that could subsume C5/C6 from the current equality-only C7 definition.
+
+`PYTHONUNBUFFERED=1 make check` passed: 2919 build jobs, sixteen check files,
+and 276 theorem dependency reports, including nine in `ExhaustionChecks`
+and 34 in `JointResponseChecks`. All dependencies remain among `propext`,
+`Classical.choice` and `Quot.sound`. The additional interface checks show
+that bare C7 permits both zero and higher-dimensional equal subspaces;
+neither example is claimed to realize full DRK. All 72 imported-file hashes,
+three publication checksums, 461 monomial moments, five metric determinants,
+five pair-invariance checks, nine matrices, 45 Jacobians and 225 kernel pairs
+passed. All 124 local links in the seven updated status documents resolve.
+No parent or frozen manuscript was edited, and no custom axiom or proof
+placeholder was added.
+
+
+September 23, building on C7 with the Euler return: the new
+`C7Euler` module constructs the complex scalar action from the already
+established negative quadratic return and proves that its generated absorber
+is exactly the real return algebra's orbit of the response seed. C7 on this
+generated boundary gives complex rank one, and the same geometric response
+count n−1 gives n=2. The existing C7 proof is reused through
+`ResponseData.c7_of_return_identity` and `JointResponse.twoTerm_return_identity`;
+its original hypotheses are unchanged. The recursive connector keeps the
+boundary subspace, ambient RKHS, and produced-state chart separate. It retains
+the existing boundary preservation, seed membership, returned-response
+containment and geometric count, without adding SingleChannel or rank-one
+hypotheses. See [the connected proof](../papers/no-free-parameters/c7-euler-selection.md).
+
+`PYTHONUNBUFFERED=1 make check` passed: 2920 build jobs, seventeen check files,
+and 291 theorem dependency reports. The new `C7EulerChecks` contributes
+thirteen reports; the shared C7 lemmas raise `ExhaustionChecks` to ten and
+`JointResponseChecks` to 35. The new checks start from a real rotation plane,
+verify a proper boundary inside a larger RKHS, and feed the existing joint
+recursive result into the C7-to-dimension connector. All dependencies are
+among `propext`, `Classical.choice` and `Quot.sound`. All 72 imported-file
+hashes, three publication checksums, 461 monomial moments, five metric
+determinants, five pair-invariance checks, nine matrices, 45 Jacobians and
+225 kernel pairs passed. All 138 local links checked in the eight updated
+status documents resolve. No proof placeholder or custom axiom was added,
+and no parent or frozen manuscript was edited.
+
+September 23, kernel-derived geometric factorization: `KernelBoundaryResponse`
+differentiates the explicit negative kernel, calculates its diagonal endpoint
+response and horizontal null space, and differentiates the geometric phase
+flow. At every nonzero radius in the centered C² chart it obtains explicit
+real coefficients in u,Qu. The computed containment feeds the existing
+`c7_of_return_identity` theorem. This is a candidate calculation; the source
+does not yet identify the geometric flow with full whole-state evaluation,
+so the universal DRK-to-C7 bridge remains open. C¹/C³ comparison calculations
+retain their component scope, and a surviving C³ response is not declared
+a kernel defect. See [the calculation](../papers/no-free-parameters/kernel-boundary-factorization.md).
+
+`PYTHONUNBUFFERED=1 make check` passed after the final Lean changes:
+2921 build jobs, eighteen check files, and 317 theorem dependency reports.
+The new `KernelBoundaryResponseChecks` contributes 26 reports and tests an
+actual endpoint derivative, nonzero real and phase responses, the arbitrary
+radius factorization, and retained higher-dimensional geometric response.
+Every dependency is among `propext`, `Classical.choice`, and `Quot.sound`;
+no proof placeholder or custom axiom was introduced. All 76 source hashes
+and three publication checksums passed. The four additional sources are
+unchanged snapshots of working supplements, explicitly separated from the
+published intake. Parent originals and previously frozen sources remain
+unchanged. Exact arithmetic also passed: 461 moments, five metric determinants,
+five pair-invariance checks, nine matrices, 45 Jacobians and 225 kernel pairs.
+All 85 local links in the four calculation/status documents resolve.
+
+
+September 30: the [kernel/state notation refactor](kernel-state-notation.md)
+moves the actual successor into `ClosureProposal`, centralizes the existing
+evaluator/RKHS equality in `KernelRealization`, and derives values and sections
+from that shared connection. Combined recursive-return and maintained-kernel
+covering results consume the interface. The generated positive-kernel
+constructor proves its realization equality. Existing theorem hypotheses keep
+their mathematical role.
+
+The full `lake build Drk` passed (3,075 jobs), followed by all 23 registered
+check files and 408 axiom reports. The registry was run with four workers,
+using its warning-as-error, expected-report-count, standard-axiom-allowlist,
+and `sorryAx` rejection rules. No previous results were reused. The new
+examples exercise evolving carried content with the same kernel, section
+evaluation and inner products, and the generated-RKHS constructor. Exact
+source/check hashes are in
+`checks/kernel-state-notation-verification.json`.
+
+September 30, FOL 01.4 state-return clarification: the review now states
+exact return of K with an admitted successor, without requiring that the
+successor equal the input. The former formula compared two outputs of one
+input; that functional uniqueness remains correctly labelled in Step 03.
+The [dependency audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit)
+covers the closure, recursion, analytic uniqueness, response and conditional
+idempotence results. Related review notes, claim records, the roadmap and
+issue V2-028 now distinguish these statements. Mandatory `Σ′ ≠ Σ` remains
+unproved for the full datum and was not inserted.
+
+No Lean sources, theorem hypotheses, or check files changed in this
+documentation correction. The completed 3,075-job build and 23-file / 408-report
+axiom audit are reused after checking their source/check hashes. The corrected
+PDF is regenerated with paired FOL/English lines and source links; its document
+verification is recorded in `output/pdf/lean-review-guide/review-verification.json`.
+
+September 30, proper-carriage clarification: Step 01 now records the agreed
+meaning `K ⊊ Σ` and refers forward to the symmetry/metric/section results in
+Steps 26–28. The discussion no longer asks for a new meaning of carriage.
+The [connection note](kernel-state-notation.md#proper-carriage-and-kernel-symmetry)
+and issue V2-029 distinguish the intended internal structure from the current
+abstract predicate and list the actual checked geometry bridges. The state can
+change under those symmetries. No Lean definition, proof or hypothesis changed;
+the existing proof validation is reused with matching source/check hashes.
+
+September 30, internal-kernel Lean connection: `KernelCarriage.lean` now
+reads the maintained kernel from the whole state and connects proper carriage
+to its evaluated geometry. It proves equality of kernel-comparison symmetries,
+section covariance, fixed-readout invariance, and persistence through the
+actual successor iterates and existing response orbit. `KernelGeometryBridge`
+consumes these results in its metric and canonical CH² connections. The
+structural projection agreement is explicit; no symmetry or fixed-state
+hypothesis is stored in the bridge.
+
+The concrete CH² check constructs `(K,(v,m))` with nonzero v and returns
+`(K,(K,(i v,m+1)))`. Its kernel projection, predecessors, renewed admission,
+recursive kernel symmetry, readout invariance and changed whole states are
+checked. This is an interface realization, not a full intrinsic selection
+proof. The FOL review adds Step 36 for these results without renumbering the
+previous steps.
+
+A fresh `lake build Drk` passed (3,076 jobs), and all 23 registered check files
+passed with 426 axiom reports. The full audit uses warnings as errors, exact
+report counts, the existing `propext` / `Classical.choice` / `Quot.sound`
+allowlist, and `sorryAx` rejection. No previous check results were reused.
+The source and check hashes are recorded in
+[the validation record](../checks/kernel-carriage-verification.json).
+
+September 30, closure consolidation: the review defines exact return once,
+then states the four recursive-domain clauses. `recursiveClosure_iff` proves
+these equivalent to the existing admitted domain and reproductive branch,
+deriving definedness from forward exact reproduction. The weaker admitted
+domain retains definedness for pre-branch analytic results. Output uniqueness
+is shared, and generic history theorems now serve response and internal-kernel
+recursion, including the CH² geometry bridge.
+
+The fresh full `lake build Drk` passed (3,076 jobs). All 23 registered check
+files passed with 428 axiom reports, using warnings as errors, exact counts,
+the standard axiom allowlist and `sorryAx` rejection. The source-integrity,
+candidate-family and matrix check targets also passed. The structural checks
+exercise Nat-state recursion and reject forward closure for a domain that
+has defined action, proper carriage and predecessors but returns a changed
+kernel. Existing stationary and evolving-state tests remain active.
+
+No previous revision's audit results were reused. The source/check hashes
+and logs are recorded in [the closure validation record](../checks/closure-consolidation-verification.json).
+The PDF retains its 36 review steps, with FOL lines relabelled within
+Steps 01-03, paired English, resolved source references and the current
+source snapshot. PDF rendering verification is recorded separately in
+`output/pdf/lean-review-guide/review-verification.json`.
+
+September 30, FOL 04.1 admission-predicate correction: the review now states
+that a state is admitted exactly when it is the successor of an admitted
+state, using the same predicate as Step 02. The existing Lean theorem already
+uses only `D.admitted`; no independent admission set, state type or update
+was supplied. Related notation in Steps 05, 27 and 33 is clarified as well.
+
+An anonymous example in `RecursiveResponseChecks.lean` verifies this form by
+rewriting with `admitted_image_eq`. The entire check file passed with warnings
+as errors and all 21 existing axiom reports checked. Active Lean library hashes
+and the registry are unchanged, so the previous full build and the other 22
+check records are reused after hash verification. The current combined record
+covers 23 check files and 428 reports; this is a targeted refresh, not a newly
+run full build or full audit. See [the validation record](../checks/admission-predicate-verification.json).
+
+September 30, Step 05 regularity connection: two theorems in
+`KernelGeometryBridge.lean` derive the actual successor's derivative from
+its verified local two-term output formula and pass that derivative directly
+to the existing recursive admitted-variation theorem. The scalar-action
+geometry theorem reuses the same proof. No library data object, structure
+field, state type or datum assumption was added. The new proofs need neither
+an independent differentiability input nor scalar conclusions or completeness.
+The formula itself remains an explicit realization obligation.
+
+A fresh `lake build Drk` passed (3,076 jobs). All three check files whose
+local import dependencies include the changed module were recompiled with
+warnings as errors: `ClosureChecks`, `SelectionChecks`, and
+`KernelGeometryBridgeChecks`. All 59 axiom reports passed. The added rotation
+checks calculate the derivative and retain an admitted variation at every
+recursive stage without supplying `hdiff`.
+
+The 20 unaffected check records were reused only after matching their check
+hashes and verifying unchanged transitive local import hashes. The registry
+change is solely the two additional bridge reports. The combined current
+record covers 23 files and 430 reports; it is a fresh full build and targeted
+audit, not a fresh run of every check. See
+[the validation record](../checks/step05-regularity-verification.json).
+
+September 30, kernel/metric/measure connection: the new
+`KernelGeometryMeasure` module adds ten proved theorems. It consumes the
+existing exact section return and whole admitted-state metric readout,
+derives onto-ness from predecessors, and proves preservation of Hausdorff
+measure with a fixed measurable weight read from the same kernel diagonal.
+`recursive_maintained_geometry` keeps the actual orbit, internal K, exact
+pair output, evaluated kernel, metric and measure in one statement. No new
+state type, admission predicate, datum field or custom axiom was added.
+
+`KernelGeometryMeasureChecks.lean` verifies a nonidentity admitted reflection
+with the nonconstant density 1+x², checks the actual orbit identification,
+and composes derived measure preservation with the existing no-rescaling
+proof. It also proves that the constant comparison K(x,y)=1 cannot determine
+the ordinary real-line metric. A fixed maintained kernel object is not thereby
+being confused with a comparison function constant in its arguments.
+
+The [proof note](../papers/no-free-parameters/kernel-metric-measure.md) records
+logical statements, English explanations and all realization inputs.
+Preservation of this concrete measure is proved; its identification with the
+intended DRK measure and integral reproduction under it are not claimed.
+The initial Lean-only update did not regenerate the PDF. The subsequent
+PDF refresh is recorded below.
+
+Full validation results are recorded in
+[the validation record](../checks/kernel-metric-measure-verification.json).
+
+The fresh `make check` run passed: 3085 build jobs,
+24 check files and 440 theorem-dependency reports,
+all rerun without reusing prior check results. Dependencies are limited to
+`propext`, `Classical.choice` and `Quot.sound`; there are no custom axioms or
+`sorryAx`. All 76 imported files and three publication checksums matched.
+Exact arithmetic also passed: 461 monomial moments, five Hermitian metric
+determinants, five pair-invariance checks, nine matrices, 45 Jacobians and
+225 ordered kernel pairs.
+
+September 30, PDF synchronization: `drk-lean-step-by-step-review.pdf` now
+includes Step 37 on pages 45-46. It has 49 pages, 37 steps, 137 paired
+FOL/English lines, 34 implementation modules and 581 indexed declarations.
+The preceding 36 steps retain all their FOL statements and English readings.
+The new step distinguishes exact recursive comparisons, whole-state metric
+faithfulness, fixed kernel-weighted measure preservation, and the remaining
+measure-identification/reproduction obligations.
+
+The PDF embeds the current source snapshot and completed full validation
+from `kernel-metric-measure-verification.json`: 24 check files and 440 theorem
+reports. Source/check hashes and all six attachments were verified; all 74
+internal navigation links resolve. No Lean source changed during this PDF
+update, so no duplicate Lean build or audit was needed. All 49 rendered pages
+were inspected in contact sheets, and pages 45-47 were inspected at full size.
+No overflow, clipping or broken formulas were found. See
+[the PDF verification record](../output/pdf/lean-review-guide/review-verification.json).
+
+September 30, argument-role audit: all 581 indexed declarations in the 34
+active implementation modules now have matching role comments and entries
+in the [role index](lean-review-roles.md). The roles are MAIN, BRIDGE,
+SUPPORT, ALTERNATIVE, DIAGNOSTIC and OPEN TARGET. They describe argumentative
+use separately from formal proof status. No statement, proof, hypothesis or
+existing source comment changed: removing only the new role comments recovers
+the preceding active Lean sources byte for byte.
+
+The dependency exporter inspected 988 compiled local constants and recorded
+references in declaration types and bodies separately. Module imports are not
+counted as theorem calls. Step 05 supports the current recursive response and
+balance proof. The particular two-term derivative/iteration wrapper remains
+an available helper without a named active-library consumer; that does not
+make the underlying recursive-variation machinery unused.
+
+A fresh full `make check` passed: 3,085 build jobs, all 24 check files and
+440 axiom reports. Only the existing allowed axioms occurred. All imported
+source checksums, 461 monomial moments, five metric determinants, five
+pair-invariance tests, nine matrices, 45 Jacobians and 225 kernel pairs passed.
+See [the role-audit validation record](../checks/review-role-verification.json).
+
+The current review PDF has 50 pages. Matching labels appear on all 37 steps,
+all 137 FOL/English pairs, and every cited source declaration. All existing
+formulas and English readings are unchanged. The role legend is on page 3;
+Step 05 is on page 11 and Step 37 is on pages 46-47. All nine attachments,
+source/check hashes and 74 navigation links were verified. All 50 rendered
+pages were inspected, with 13 pages also inspected at full size. There are
+no LaTeX overflow warnings or observed clipping, overlap or missing glyphs.
+The [PDF verification record](../output/pdf/lean-review-guide/review-verification.json)
+now records this labelled revision and its fresh proof-validation provenance.

@@ -48,7 +48,7 @@ private theorem admitted_velocity :
   refine ⟨fun t : ℝ => (t, 0), rfl, ?_, Eventually.of_forall (fun _ => rfl)⟩
   exact (hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ))
 
-example : producedState proposal '' {s | domain.admitted s} =
+example : proposal.successor '' {s | domain.admitted s} =
     {s | domain.admitted s} := admitted_image_eq proposal domain branch
 
 -- Full ambient response kills the transverse vector; admitted response survives.

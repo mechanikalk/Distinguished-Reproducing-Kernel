@@ -40,13 +40,16 @@ private def D : P.AdmittedDomain where
   carries := fun h => h.1
   prior := by
     intro s hs
-    exact ⟨(-s.1, s.2), ⟨neg_ne_zero.mpr hs.1, hs.2⟩,
-      by simpa [P, hs.2] using (Prod.ext rfl hs.2.symm : (s.1, 0) = s)⟩
+    refine ⟨(-s.1, s.2), ⟨neg_ne_zero.mpr hs.1, hs.2⟩, ?_⟩
+    change P.action (-s.1, s.2) = some (P.kernel, s)
+    simpa [P, hs.2] using (Prod.ext rfl hs.2.symm : (s.1, 0) = s)
 
 private theorem B : D.ReproductiveBranch := by
   refine ⟨⟨(1, 0), by simp [D]⟩, ?_⟩
   intro s hs
-  exact ⟨(-s.1, s.2), hs, by simp [P, hs.2], neg_ne_zero.mpr hs.1, hs.2⟩
+  refine ⟨(-s.1, s.2), hs, ?_, neg_ne_zero.mpr hs.1, hs.2⟩
+  change P.action s = some (P.kernel, (-s.1, s.2))
+  simp [P, hs.2]
 
 private def γ (t : ℝ) : ℝ × ℝ := (Real.exp t, 0)
 
@@ -58,8 +61,8 @@ private theorem admitted_curve : ∀ᶠ t in 𝓝 0, D.admitted (γ t) :=
   Eventually.of_forall (fun t => ⟨Real.exp_ne_zero t, rfl⟩)
 
 private theorem state_derivative :
-    HasDerivAt (fun t => producedState P (γ t)) (-1, 0) 0 := by
-  simpa [producedState, P, γ] using
+    HasDerivAt (fun t => P.successor (γ t)) (-1, 0) 0 := by
+  simpa [Drk.DRK.ClosureProposal.successor, P, γ] using
     HasDerivAt.prodMk (Real.hasDerivAt_exp (0 : ℝ)).neg
       (hasDerivAt_const (0 : ℝ) (0 : ℝ))
 
@@ -67,7 +70,7 @@ example : HasDerivAt (fun t => realizedPair P (γ t)) (0, (-1, 0)) 0 :=
   (pair_hasDerivAt_iff P D B admitted_curve).mpr ⟨rfl, state_derivative⟩
 
 example : AdmittedVariation P D (-1, 0) (-1, 0) := by
-  have hw : (-1, 0) ∈ responseSet P D (producedState P) (1, 0) :=
+  have hw : (-1, 0) ∈ responseSet P D (P.successor) (1, 0) :=
     ⟨γ, (1, 0), by simp [γ], input_derivative, admitted_curve, state_derivative⟩
   exact produced_response_admitted P D B hw
 

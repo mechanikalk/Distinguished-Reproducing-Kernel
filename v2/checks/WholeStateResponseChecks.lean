@@ -43,12 +43,12 @@ private abbrev Two := ℝ × ℝ
 private def flipProposal : ClosureProposal ℝ Two := chartProposal (fun x => -x)
 
 private theorem flip_differentiable (s : Two) :
-    DifferentiableAt ℝ (producedState flipProposal) s := by
+    DifferentiableAt ℝ (flipProposal.successor) s := by
   change DifferentiableAt ℝ (fun x : Two => -x) s
   fun_prop
 
 private theorem flip_metric (s : Two) : ∀ᶠ x in 𝓝 s,
-    ‖producedState flipProposal x - producedState flipProposal s‖ = ‖x - s‖ := by
+    ‖flipProposal.successor x - flipProposal.successor s‖ = ‖x - s‖ := by
   apply Eventually.of_forall
   intro x
   change ‖-x - -s‖ = ‖x - s‖
@@ -79,15 +79,15 @@ private def nonzeroDomain : identityProposal.AdmittedDomain where
   carries := fun h => h
   prior := fun h => ⟨_, h, rfl⟩
 
-example : producedState identityProposal 1 = 1 :=
+example : identityProposal.successor 1 = 1 :=
   admitted_fixed_of_idempotent identityProposal nonzeroDomain (fun _ => rfl) one_ne_zero
 
 example : response identityProposal 1 = ContinuousLinearMap.id ℝ ℝ := by
   apply response_identity_of_open_admission identityProposal nonzeroDomain (fun _ => rfl)
   exact isOpen_ne.mem_nhds one_ne_zero
 
-#print axioms producedState_of_output
-#print axioms producedState_of_transition
+#print axioms Drk.DRK.ClosureProposal.successor_of_output
+#print axioms Drk.DRK.ClosureProposal.AdmittedDomain.successor_of_transition
 #print axioms response_eq_of_local_action
 #print axioms hasResponse_of_local_action
 #print axioms response_unique
