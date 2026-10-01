@@ -485,8 +485,8 @@
     "inputs": "The branch, actual produced-state map, and admitted curves. The iterated statement consumes differentiability of $\\operatorname{next}$, supplied by Step 05 for the verified local return formula.",
     "fol": "\\begin{gathered}\n\\forall \\Sigma\\;\\operatorname{Resp}_{\\mathrm{pair}}(\\Sigma)\n=\\{(0,w):w\\in\\operatorname{Resp}_{\\operatorname{next}}(\\Sigma)\\},\\\\\n\\forall \\Sigma,v,n\\;[\\operatorname{AV}(\\Sigma,v)\\Rightarrow\\\\\n (0,M_{n+1}(\\Sigma)v)\\in\\operatorname{Resp}_{\\mathrm{pair}}(\\Sigma_n)\n\\land\\operatorname{AV}(\\Sigma_{n+1},M_{n+1}(\\Sigma)v)].\n\\end{gathered}",
     "proof": "Along an admitted curve only the first component is constantly $K$. The second component has the actual derivative of $\\operatorname{next}$. Neither a zero state derivative nor equality of successive states follows.",
-    "boundary": "Exact kernel return does not annihilate every direction in $\\Sigma'$. A later exhaustion claim must specify which boundary response it concerns; it cannot discard all other produced content by notation.",
-    "question": "Are we keeping the whole-state response and the boundary response distinct while connecting them explicitly?",
+    "boundary": "This is response retained in $\\Sigma'$. It places no rank, cyclicity or single-line restriction on that response. Equality of a chosen boundary space with an absorber is a different assertion in the C7 route, not the meaning of retaining the produced response.",
+    "question": "Does any later step restrict the retained response beyond its renewed admission?",
     "logic_lines": [
       {
         "label": "06.1",
@@ -508,7 +508,7 @@
       }
     ],
     "review_role": "BRIDGE",
-    "role_reason": "Connects whole-state derivative response to the produced pair and renewed admission.",
+    "role_reason": "Retains the actual produced-state response in Sigma-prime. No rank, cyclicity or generated-line restriction follows from this retention.",
     "step": 6,
     "sources": [
       {
@@ -1106,7 +1106,7 @@
     "fol": "\\begin{gathered}\nT=aI+bQ\\quad\\Rightarrow\\quad T^*T=a^2I-b^2Q^2,\\\\\n\\operatorname{Ret}(T)\\land b\\ne0\\Rightarrow\nQ^2=\\frac{a^2-1}{b^2}I,\\\\\n\\operatorname{Ret}(T)\\land b\\ne0\\land(\\exists v\\;Qv\\ne0)\\\\\n\\Rightarrow\\exists\\omega>0\\;[Q^2=-\\omega^2I\\land a^2+\\omega^2b^2=1].\n\\end{gathered}",
     "proof": "Multiply $aI-bQ$ by $aI+bQ$. Exact return sets the result equal to $I$. Pairing $Q^2$ with a vector having nonzero $Qv$ forces its scalar coefficient to be negative.",
     "boundary": "This derives the quadratic relation and its sign. It does not yet restrict how many independent response vectors carry the same generated algebra.",
-    "question": "Have we proved the two-term formula for the full response that the selection argument uses?",
+    "question": "Have we proved the two-term formula for the same operator used in this dimension argument?",
     "logic_lines": [
       {
         "label": "14.1",
@@ -1275,7 +1275,7 @@
         "joint_recursive_consequences"
       ]
     ],
-    "purpose": "This theorem brings the actual state orbit, analytic evaluation, retained whole response, balance, and scalar Euler conclusions into one statement. It is the main assembly theorem for those results.",
+    "purpose": "This theorem packages actual state history, analytic evaluation, retained produced response, balance and scalar Euler conclusions. This recursive assembly is useful for that route; the standalone scalar theorem and direct matrix dimension theorem do not require it.",
     "inputs": "Branch; analytic realization; one shared kernel realization; differentiability and local metric preservation of $\\operatorname{next}$ (supplied by the formula bridges when applicable); a differentiable joint formula; preserving flows $U_\\Sigma$; nonzero $b_\\Sigma$; an actual Gram formula; an admitted variation; and the two orbitwise identifications listed below.",
     "fol": "\\begin{gathered}\nw_n=M_n(\\Sigma)v,\\quad Dh_{\\Sigma_n}w_n=Q_{\\Sigma_n}u_{\\Sigma_n},\\quad P_n\\ne0,\\\\\n\\text{these inputs}\\Rightarrow\\forall n\\;\\bigl[\nO(\\Sigma_n,K,\\Sigma_{n+1})\\land\\operatorname{Stable}(\\Sigma_n,(K,\\Sigma_{n+1}))\\\\\n\\land(0,w_{n+1})\\in\\operatorname{Resp}_{\\mathrm{pair}}(\\Sigma_n)\n\\land\\operatorname{AV}(\\Sigma_{n+1},w_{n+1})\\\\\n\\land\\|w_n\\|=\\|v\\|\\land H_n+P_n=0\n\\land\\operatorname{SC}(Q_{\\Sigma_n},u_{\\Sigma_n},a_{\\Sigma_n},b_{\\Sigma_n})\\bigr].\n\\end{gathered}",
     "proof": "At each updated state, exact output plus the Gram identification supplies kernel return. Differentiated balance and the nonzero phase contribution supply $Qu\\ne0$. The flow supplies skewness. Steps 14--15 then supply the scalar conclusions.",
@@ -1308,7 +1308,7 @@
       }
     ],
     "review_role": "MAIN",
-    "role_reason": "Combines the actual recursive state, balance and scalar results; uses Step 05 support.",
+    "role_reason": "Packages scalar conclusions and retained response over the actual state history. This assembly is not a dependency of the standalone scalar theorem or direct matrix dimension theorem.",
     "step": 16,
     "sources": [
       {
@@ -1435,7 +1435,7 @@
         "c7_of_return_identity"
       ]
     ],
-    "purpose": "A response package specifies an admitted vector subspace $V$ and an absorber subspace $L\\subseteq V$. C7 is their equality. The key algebraic theorem derives this equality from a return identity and containment of the full returned response.",
+    "purpose": "This C7 route specifies a boundary response subspace $V$ and an absorber $L\\subseteq V$. C7 is their equality. The theorem derives it from a return identity and $T(V)\\subseteq L$. Here $V$ does not denote all produced content or every variation retained in $\\Sigma'$.",
     "inputs": "Subspaces $L\\subseteq V$; a map $T$ and scalar $c$; $cTv-T(Tv)=v$ for all $v$; and $T(V)\\subseteq L$.",
     "fol": "\\begin{gathered}\n\\operatorname{C7}(V,L)\\leftrightarrow V=L,\\\\\nL\\subseteq V\\land\\forall v\\;(cTv-T(Tv)=v)\\\\\n\\land\\forall v\\;(v\\in V\\Rightarrow Tv\\in L)\n\\quad\\Rightarrow\\quad V=L.\n\\end{gathered}",
     "proof": "For $v\\in V$, the image $Tv$ belongs to $L\\subseteq V$, so $T(Tv)$ also belongs to $L$. The return identity writes $v$ as a linear combination of two members of $L$. Thus $V\\subseteq L$, giving equality.",
@@ -1462,7 +1462,7 @@
       }
     ],
     "review_role": "MAIN",
-    "role_reason": "States precisely which response/absorber equality is C7.",
+    "role_reason": "C7 is equality of a specified boundary subspace and absorber; it is distinct from retaining the whole produced response in Sigma-prime.",
     "step": 18,
     "sources": [
       {
@@ -1513,12 +1513,12 @@
         "nonzero_gram_has_defect"
       ]
     ],
-    "purpose": "This is the proved contradiction argument: under the full-response containment, failure of C7 forces a nonzero kernel defect. Exact reproduction rules out that defect and therefore forces C7.",
+    "purpose": "This is the proved contradiction argument for the specified boundary subspace $V$: under $T(V)\\subseteq L$, failure of C7 forces a nonzero kernel defect. Exact reproduction rules out that defect and therefore forces C7.",
     "inputs": "$T=aI+bQ$, $Q^*=-Q$, $L\\subseteq V$, and $T(V)\\subseteq L$. These same response objects occur throughout the argument. No finite-dimensional absorber is assumed.",
     "fol": "\\begin{gathered}\n\\Delta_T(z,w):=\\langle T[K(\\cdot,z)],T[K(\\cdot,w)]\\rangle-K(z,w),\\\\\n\\operatorname{Ret}(T)\\Rightarrow\\forall v\\;(2aTv-T^2v=v),\\\\\nV\\ne L\\Rightarrow\\exists z,w\\;\\Delta_T(z,w)\\ne0,\\\\\n(\\forall z,w\\;\\Delta_T(z,w)=0)\\Rightarrow V=L.\n\\end{gathered}",
     "proof": "Assume all defects vanish. The Gram theorem gives $T^*T=I$; skewness gives $T^*=2aI-T$. Step 18 yields $V=L$, contradicting the assumed inequality. Equivalently, a nonidentity Gram operator has a detectable section pairing.",
     "boundary": "The defect is existential: some pair of evaluations fails. It need not be a uniform factor $c\\ne1$ multiplying every kernel value. Containment is a premise of this proved implication; C7 itself is not.",
-    "question": "Where does the intended evaluation formula establish the full-response containment used here?",
+    "question": "For this C7 route, which evaluation formula supplies $T(V)\\subseteq L$ on the specified boundary subspace?",
     "logic_lines": [
       {
         "label": "19.1",
@@ -1546,7 +1546,7 @@
       }
     ],
     "review_role": "MAIN",
-    "role_reason": "The established non-C7 defect contradiction on the skew two-term route.",
+    "role_reason": "Established non-C7 defect contradiction for the specified boundary subspace. Its containment premise is local to this route, not a restriction on all produced content.",
     "step": 19,
     "sources": [
       {
@@ -1679,8 +1679,8 @@
     "inputs": "$Q(V)\\subseteq V$, $T=aI+bQ$, skewness and exact return. In the recursive version these statements are supplied along the actual orbit.",
     "fol": "\\begin{gathered}\nQ(V)\\subseteq V\\Rightarrow T(V)\\subseteq V,\\\\\nL:=T(V),\\\\\nQ^*=-Q\\land\\operatorname{Ret}(T)\\land Q(V)\\subseteq V\n\\Rightarrow V=T(V)=L.\n\\end{gathered}",
     "proof": "Containment into $L$ is true by construction. The inverse-polynomial identity proves $V\\subseteq T(V)$, and stability gives the reverse inclusion.",
-    "boundary": "This establishes C7 for the evaluated-image response with no independent line-containment assumption. It asserts surjectivity on $V$. It does not say that $T(V)$ is generated by one vector; the size of that image is the next identification to review.",
-    "question": "Can the complete evaluated image be proved equal to the absorber generated by the distinguished response vector?",
+    "boundary": "This establishes C7 for the evaluated-image response with no independent line-containment assumption. It asserts surjectivity on $V$, without identifying it with one generated line. Such a line identification belongs to the subsequent C7-based dimension route; it is not required by the direct matrix route.",
+    "question": "If using the C7-based dimension route, which result identifies this image with its generated absorber?",
     "logic_lines": [
       {
         "label": "21.1",
@@ -1825,7 +1825,7 @@
         "boundary_dimension_two_of_return_containment"
       ]
     ],
-    "purpose": "The generated Euler algebra acts as complex scalars on the response. If its orbit of a nonzero vector exhausts the complete boundary response, that response has complex dimension one. The boundary count then gives $n=2$.",
+    "purpose": "On this C7-based route, the Euler algebra acts on a specified boundary subspace $V$. If the generated orbit of one nonzero vector equals $V$, then $V$ has complex dimension one, and the geometric count gives $n=2$. This is not a restriction on the response retained in $\\Sigma'$, or an input to the direct matrix route.",
     "inputs": "Scalar conclusions; a $Q$-stable boundary subspace $V$ containing $u\\ne0$; containment into $L=\\operatorname{span}_{\\mathbb C_Q}\\{u\\}$, or C7 for this same absorber; and $\\dim_{\\mathbb C_Q}V=n-1$.",
     "fol": "\\begin{gathered}\n\\operatorname{C7}(V,L)\\leftrightarrow\n\\forall v\\in V\\;\\exists q\\in\\mathbb R[Q]\\;(qu=v),\\\\\n\\operatorname{C7}(V,L)\\land u\\ne0\\Rightarrow\\dim_{\\mathbb C_Q}V=1,\\\\\n\\dim_{\\mathbb C_Q}V=1\\land\\dim_{\\mathbb C_Q}V=n-1\\Rightarrow n=2.\n\\end{gathered}",
     "proof": "The complex scalar action is induced by the generated algebra. Exhaustion makes $c\\mapsto cu$ surjective; nonzero $u$ makes it injective. Thus the response is one complex line. The last step is arithmetic.",
@@ -1852,7 +1852,7 @@
       }
     ],
     "review_role": "MAIN",
-    "role_reason": "Downstream C7/Euler implication to complex rank one and n=2, with the geometric count explicit.",
+    "role_reason": "C7-based dimension route for a generated boundary absorber. Its algebraic orbit and boundary count are not inputs to the direct matrix route.",
     "step": 23,
     "sources": [
       {
@@ -2732,7 +2732,7 @@
     ]
   },
   {
-    "title": "What a complete selection theorem must connect",
+    "title": "Optional target interfaces and a direct route",
     "refs": [
       [
         "JointResponse",
@@ -2751,34 +2751,34 @@
         "boundary_selection_of_return_c7"
       ]
     ],
-    "purpose": "The C1--C7 interface names requirements as predicates. A definition of their necessity is a target statement; the substantive results above provide particular implications toward it. A complete selection proof must use the same realization objects all the way through.",
-    "inputs": "A realization sort $\\mathcal R$, datum predicate $D$, and the seven requirement predicates. The selected geometry predicate must refer to the intrinsic space of that realization, with its maintained kernel, measure, and operator.",
+    "purpose": "These interfaces package one route through C1--C7 necessity, selection and existence. They are optional bookkeeping, not mandatory intermediate lemmas. A direct dimension proof can bypass this packaging and obtain horizontal factorization afterwards.",
+    "inputs": "For the displayed target statements: a realization sort $\\mathcal R$, datum predicate $D$, and seven requirement predicates. These are parameters used to express goals, not additional datum hypotheses.",
     "fol": "\\begin{gathered}\n\\operatorname{NecessityTarget}\\leftrightarrow\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\bigwedge_{j=1}^{7}C_j(r)],\\\\\n\\text{selection target: }\\quad\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\operatorname{GeomCH2}(r)],\\\\\n\\text{existence target: }\\quad\n\\exists r\\in\\mathcal R\\;[D(r)\\land\\operatorname{GeomCH2}(r)].\n\\end{gathered}",
-    "proof": "The existing chain proves exact return, recursive balance, the quadratic and Euler algebra, the C7 contradiction, conditional boundary dimension, and concrete covering bridges. To compose them into the displayed target, identify the actual evaluation with the two-term boundary return, identify its complete absorber with the generated line, and connect that same boundary to the geometric classification and count.",
-    "boundary": "These are connection obligations visible in the current signatures, not proposed extra axioms. This review found no single active theorem discharging the complete displayed selection and realization targets from \\texttt{ClosureProposal} alone. Each obligation should be matched to an existing proof or a specific construction before new premises are introduced.",
-    "question": "After agreeing on Steps 01--02, which existing theorem should provide the first concrete realization bridge?",
+    "proof": "The companion \\texttt{IsotropicSelection.lean} already proves \\nolinkurl{dimension_two_from_existing_euler}. For $d\\ge2$, uniform horizontal covariance gives $Q=\\operatorname{diag}(\\alpha,\\beta,\\ldots,\\beta)$. The existing nonzero Euler quadratic gives $\\alpha^2=\\beta^2=-\\omega^2$. Determinant-one preservation throughout that same Euler flow gives $\\alpha+(d-1)\\beta=0$. Therefore $(d-1)^2=1$, so $d=2$. Its next theorem derives complete horizontal factorization.",
+    "boundary": "The direct matrix route has no separate full-geometric-response, exhaustion or C7 premise. Its remaining supplied conditions are horizontal covariance and determinant-one flow for the represented Euler generator. The companion is checked separately and is outside the active import closure. The formulas above still describe intended endpoints; their particular interface names do not have to occur in the proof.",
+    "question": "Which existing symmetry and determinant results supply the two conditions for this same Euler flow?",
     "logic_lines": [
       {
         "label": "34.1",
         "math": "\\operatorname{NecessityTarget}\\leftrightarrow\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\bigwedge_{j=1}^{7}C_j(r)],",
         "english": "The necessity target says that every realization satisfying the datum satisfies all seven requirements, C1 through C7.",
-        "review_role": "OPEN TARGET"
+        "review_role": "OPTIONAL TARGET"
       },
       {
         "label": "34.2",
         "math": "\\text{selection target: }\\quad\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\operatorname{GeomCH2}(r)],",
         "english": "The selection target says that every realization satisfying the datum has the specified intrinsic CH$^2$ geometry.",
-        "review_role": "OPEN TARGET"
+        "review_role": "OPTIONAL TARGET"
       },
       {
         "label": "34.3",
         "math": "\\text{existence target: }\\quad\n\\exists r\\in\\mathcal R\\;[D(r)\\land\\operatorname{GeomCH2}(r)].",
         "english": "The existence target says that at least one realization both satisfies the datum and has that geometry.",
-        "review_role": "OPEN TARGET"
+        "review_role": "OPTIONAL TARGET"
       }
     ],
-    "review_role": "OPEN TARGET",
-    "role_reason": "Names the full selection and existence goals; the current interfaces do not discharge these goals by definition.",
+    "review_role": "OPTIONAL TARGET",
+    "role_reason": "Optional necessity/selection packaging. The direct matrix dimension route uses the established Euler quadratic, horizontal covariance and determinant-one flow; no additional full-response or exhaustion hypothesis is supplied.",
     "step": 34,
     "sources": [
       {
@@ -2787,7 +2787,7 @@
         "kind": "structure",
         "name": "Requirements",
         "line": 32,
-        "review_role": "OPEN TARGET",
+        "review_role": "OPTIONAL TARGET",
         "formal_status": "definition / interface / instance",
         "library_use": "library body reference"
       },
@@ -2797,7 +2797,7 @@
         "kind": "def",
         "name": "NecessityTarget",
         "line": 56,
-        "review_role": "OPEN TARGET",
+        "review_role": "OPTIONAL TARGET",
         "formal_status": "definition / interface / instance",
         "library_use": "library body reference"
       },
@@ -2807,7 +2807,7 @@
         "kind": "def",
         "name": "C7FromFullConjunction",
         "line": 34,
-        "review_role": "OPEN TARGET",
+        "review_role": "OPTIONAL TARGET",
         "formal_status": "definition / interface / instance",
         "library_use": "no named active-library consumer"
       },

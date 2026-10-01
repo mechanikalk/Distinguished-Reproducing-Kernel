@@ -789,3 +789,64 @@ pages were inspected, with 13 pages also inspected at full size. There are
 no LaTeX overflow warnings or observed clipping, overlap or missing glyphs.
 The [PDF verification record](../output/pdf/lean-review-guide/review-verification.json)
 now records this labelled revision and its fresh proof-validation provenance.
+
+October 1, optional targets and direct-route scope: five role comments in
+`JointResponse.lean` and `ConjunctiveReturn.lean` now say OPTIONAL TARGET.
+Removing role comments recovers the preceding active Lean sources byte for
+byte; no definition, theorem statement, hypothesis or proof changed.
+The review distinguishes response retained in the produced state from the
+boundary equality used in the C7 route, and actual state histories from
+generated algebra orbits. Neither orbit machinery nor response-exhaustion is
+a dependency of the companion direct matrix dimension theorem.
+
+The [direct-route audit](lean-direct-route-audit.json) records compiled
+declaration dependencies and existing suppliers for the frequency, quadratic,
+normalized generator, Euler formula and trace balance. The direct theorem
+still has its stated covariance and determinant-one flow inputs. Their
+suppliers must be connected for the same represented operator; this editorial
+update does not claim to have completed that connection or the full selection
+proof. Five optional target interfaces do not constitute five mandatory proof
+gaps.
+
+A fresh full `make check` passed: 3,085 build jobs, 24 check files and 440 axiom
+reports, with only `propext`, `Classical.choice` and `Quot.sound`. All imported
+source and publication checksums matched. Exact arithmetic passed for 461
+monomial moments, five metric determinants, five pair-invariance checks, nine
+matrices, 45 Jacobians and 225 kernel pairs. The companion direct-route audit
+also compiled successfully, with 16 allowed-axiom reports. See
+[the fresh validation record](../checks/optional-target-verification.json).
+
+The updated PDF has 51 pages, 37 steps and 137 unchanged FOL/English pairs.
+The new scope explanation is on page 4; Step 34 on page 42 describes the direct
+dimension route. All nine attachments, current source/check hashes and 74
+internal navigation links were verified. All 51 pages were visually inspected
+in six contact sheets; pages 3, 4, 7, 13, 26, 27, 31, 42 and 49 were also
+inspected at full size. No clipping, overlap, missing glyphs or LaTeX overflow
+warnings were found. The [PDF verification record](../output/pdf/lean-review-guide/review-verification.json)
+records this revision and its fresh validation provenance.
+
+October 1, dynamic kernel-defect review supplement: the review PDF now has
+53 pages. Pages 43-44, immediately after Step 34, add seven FOL/English pairs
+D.1-D.7. They record the evolving two-term family, its general horizontal
+contraction, the exact CH3/CH4 Lean ratios, the analytic probe formula for
+every n>2, the single-witness contradiction, the failure of global scalar
+repair, and the existing algebraic dimension obstruction. The general kernel
+ratio and its no-scalar consequence are explicitly labelled analytic results;
+they are not claimed as new Lean theorems. The link to the datum still concerns
+the same operator and representation, without a new exhaustion requirement.
+
+All 37 step numbers and 137 prior FOL/English pairs are unchanged; the total
+is now 144 pairs. No Lean source changed. The completed 24-file, 440-report
+validation was reused after matching every current source and check hash.
+The eight defect and sixteen dimension-companion axiom reports were compiled
+successfully in the preceding review turn. Their unchanged sources and
+validation provenance, together with the experiment manuscript and supplement
+text, are included in the PDF's source archive. See
+[the companion validation record](../output/pdf/lean-review-guide/companion-validation.json).
+
+All nine attachments, active and companion source hashes, 39 bookmarks and
+78 internal navigation links were verified. All 53 pages were rendered and
+inspected in six contact sheets; pages 1, 2, 7, 43, 44 and 51 were also inspected
+at full size. No clipping, overlap, missing glyphs or LaTeX warnings were found.
+The [PDF verification record](../output/pdf/lean-review-guide/review-verification.json)
+records this document-only revision and the reused proof-validation provenance.

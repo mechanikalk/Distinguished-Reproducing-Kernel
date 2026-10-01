@@ -28,7 +28,7 @@ namespace Drk.FPL.JointResponse
 
 /-- A specification for the intended predicates on one common realization type.
 No proof of any clause, implication, or realization is stored in this structure. -/
--- Review role: OPEN TARGET | JointResponse.Requirements
+-- Review role: OPTIONAL TARGET | JointResponse.Requirements
 structure Requirements (R : Type*) where
   c1 : R → Prop
   c2 : R → Prop
@@ -42,17 +42,17 @@ namespace Requirements
 
 variable {R : Type*}
 
--- Review role: OPEN TARGET | JointResponse.Prior
+-- Review role: OPTIONAL TARGET | JointResponse.Prior
 def Prior (Q : Requirements R) (r : R) : Prop :=
   Q.c1 r ∧ Q.c2 r ∧ Q.c3 r ∧ Q.c4 r
 
--- Review role: OPEN TARGET | JointResponse.Response
+-- Review role: OPTIONAL TARGET | JointResponse.Response
 def Response (Q : Requirements R) (r : R) : Prop :=
   Q.c5 r ∧ Q.c6 r ∧ Q.c7 r
 
 /-- Open proof obligation: full datum AND C1–C4 may be used simultaneously.
 Keeping the full datum is essential: C1–C4 alone are not asserted sufficient. -/
--- Review role: OPEN TARGET | JointResponse.NecessityTarget
+-- Review role: OPTIONAL TARGET | JointResponse.NecessityTarget
 def NecessityTarget (Q : Requirements R) (datum : R → Prop) : Prop :=
   ∀ r, datum r → Q.Prior r → Q.Response r
 

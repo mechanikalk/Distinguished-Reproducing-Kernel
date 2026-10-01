@@ -123,6 +123,9 @@ result={'scope':spec['scope'],'legend':spec['legend'],'notes':spec['notes'],
  'steps':spec['steps'],'step05_evidence':evidence,'declarations':rows,
  'source_hashes':{r['path']:hashlib.sha256((root/r['path']).read_bytes()).hexdigest() for r in rows},
  'compiled_export_sha256':hashlib.sha256((root/args.dependencies).read_bytes()).hexdigest()}
+direct_audit=root/'docs/lean-direct-route-audit.json'
+if direct_audit.exists():
+ result['direct_dimension_route']=json.loads(direct_audit.read_text())
 (root/'docs/lean-review-roles.json').write_text(json.dumps(result,indent=2)+'\n')
 fields=['id','role','formal_status','path','line','qualified_name','use_status','body_users','type_users','reason']
 s=io.StringIO();w=csv.DictWriter(s,fieldnames=fields,delimiter='\t');w.writeheader()
@@ -132,8 +135,10 @@ text=['# Roles in the active Lean argument and review paper\n',spec['scope']+'\n
 'This is a reading and dependency guide. Roles do not change any theorem, hypothesis, definition, or proof status. A support result can be required by its callers. An exported result can have no library callers and still be worth keeping.\n',
 '## Labels\n','| Label | Meaning |','| --- | --- |']
 text += [f'| **{k}** | {v} |' for k,v in spec['legend'].items()]
-text += ['\n## Recommended reading\n','For the central algebraic argument, read Steps 01-04, 12-15, 18-19 and 23, then inspect the complete selection target in Step 34. This is a conceptual route, not a claim that every realization input has been discharged. Step 11 is the fixed-measure normalization branch. Steps 07 and 16 explain the current actual-history derivation of balance and scalar conclusions. The BRIDGE steps identify what must connect those results to the same intended realization.\n',
+text += ['\n## Recommended reading\n','Read Steps 01-04 for the datum and actual recursion, then 12-15 for the return invariant and Euler algebra. Step 34 describes optional target bookkeeping and the separate symmetry/Euler/determinant dimension route; its target interfaces are not mandatory prerequisites. Steps 18-19 and 23 retain the C7-based route. Step 11 is the fixed-measure normalization branch. Steps 07 and 16 explain the current actual-history derivation of balance and scalar conclusions.\n',
+'The checked companion `output/pdf/kernel-state-tests/IsotropicSelection.lean` proves `dimension_two_from_existing_euler`: the established nonzero Euler quadratic, horizontal covariance and determinant-one flow for the same representation imply matrix dimension two. Complete horizontal factorization follows afterwards. No separate full-geometric-response or exhaustion premise occurs in this theorem. The companion is outside the active Drk import closure; connecting the supplied symmetry and determinant facts is the next task on that route.\n',
 'Step 05 is SUPPORT: admitted curves and derivative transport support the recursive response proof. Ordinary state reproduction already appears in Step 04. The particular local two-term derivative wrapper is an available helper, not an added selection requirement.\n',
+'Response retained in Sigma-prime is the actual successor component. It is not an assertion that every produced variation lies in a generated boundary line. A temporal state history and an algebra-generated response orbit are also different constructions. Neither belongs in the direct matrix theorem as an additional hypothesis.\n',
 '## Compiler evidence for Step 05\n']
 for key,v in evidence.items():
  text.append(f'**{key}**\n')
@@ -141,6 +146,12 @@ for key,v in evidence.items():
  if v['from_joint_recursive_consequences']:text.append('Actual-history path: '+' → '.join(f'`{x}`' for x in v['from_joint_recursive_consequences'])+'.\n')
  else:text.append('No compiled body-reference path from `joint_recursive_consequences` to this particular declaration.\n')
  text.append('A missing path describes this implementation; it does not prove that every mathematically possible proof can omit the concept.\n')
+if 'direct_dimension_route' in result:
+ text += ['\n## Direct route: existing suppliers, not new inputs\n',
+ 'The [compiled route audit](lean-direct-route-audit.json) finds no state-history, derivative-transport, produced-response, or C7 dependency in either the standalone scalar-return theorem or the direct matrix dimension theorem. This does not erase their actual signature inputs.\n',
+ '| Item | Existing supplier | Treatment |','| --- | --- | --- |']
+ for d in result['direct_dimension_route']['input_sources']:
+  text.append(f'| {d["item"]} | {d["supplier"]} | {d["disposition"]} |')
 text += ['\n## Review steps\n','| Step | Role | Reason |','| --- | --- | --- |']
 for c in cards:
  d=spec['steps'][str(c['step'])];text.append(f'| {c["step"]:02d}. {c["title"]} | **{d["role"]}** | {d["reason"]} |')

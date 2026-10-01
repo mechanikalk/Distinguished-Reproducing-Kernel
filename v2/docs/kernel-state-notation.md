@@ -165,7 +165,7 @@ From this structural connection Lean now proves:
 - `transition_kernelIn` and `transition_symmetry`: both ends of an actual
   transition carry the same internal kernel and have the same kernel symmetries.
 - `iterate_kernelIn`, `iterate_symmetry`, and `orbit_kernelIn`: these facts
-  hold along the existing successor iterates and the existing response orbit.
+  hold along the existing successor iterates (the actual state history).
 - `readout_invariant`: every fixed readout of the same four kernel values is
   invariant under those symmetries.
 - `KernelRealization.carried_section_apply` and `carried_section_symmetry`:
@@ -317,3 +317,25 @@ with the intended DRK measure, and analytic reproduction under that measure,
 remain explicit obligations. See the [proof and English logical steps](../papers/no-free-parameters/kernel-metric-measure.md).
 The PDF review now includes this addition as Step 37 (pages 45-46), with
 seven FOL/English pairs and refreshed embedded source and proof records.
+
+## Direct dimension route: response and orbit scope
+
+The produced response is retained in Sigma-prime. In the derivative statement,
+the returned pair has response `(0, w)`, with `w` retained as a successor-state
+variation. This is not an assertion that all such variations lie in a line or
+an algebra-generated orbit. The boundary equality `V = L` in the C7 lemmas
+concerns their specified boundary subspaces. It is not another name for
+retaining the response in Sigma-prime.
+
+The actual state history repeats the datum action. A generated response orbit
+`{q u | q in R[Q]}` is a separate algebraic construction used by one dimension
+route. The checked direct matrix theorem uses neither construction. Its
+nonzero Euler quadratic, horizontal covariance and determinant-one flow are
+all statements about the same represented generator. Complete horizontal
+factorization is a downstream conclusion.
+
+The positive frequency, normalization, Euler formula and trace balance have
+existing suppliers. Reuse those results before introducing a repeated input.
+A representation map records the coordinates of the existing operator; it
+should not silently become a separately chosen physical operator. See the
+[role index and supplier audit](lean-review-roles.md).

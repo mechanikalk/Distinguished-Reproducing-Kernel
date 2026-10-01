@@ -2,7 +2,7 @@
 
 **Current role audit:** see [the labelled declaration and step index](lean-review-roles.md).
 It records compiled uses and separates supporting machinery from central
-results, available bridges, alternatives, diagnostics and open targets.
+results, available bridges, alternatives, diagnostics and optional target bookkeeping.
 
 **September 30 clarification:** exact return is `T_K(Σ) = (K, Σ′)`;
 it does not require `Σ′ = Σ`. Nor is `Σ′ ≠ Σ` assumed. Same-input output

@@ -75,6 +75,18 @@ necessary requirements is sufficient to exclude a candidate; an explicit
 failed operator is not additionally required. Existence of the surviving
 realization and coverage of the classification still need their own proofs.
 
+The later direct matrix route is not required to instantiate the abstract
+`Requirements`, `NecessityTarget` or `C7FromFullConjunction` interfaces. These
+are optional target bookkeeping. With the existing nonzero Euler quadratic,
+the matrix dimension theorem uses horizontal covariance and determinant-one
+flow for the same represented generator. It has no additional full-geometric-
+response, state-orbit, derivative-transport or boundary-exhaustion premise.
+Response retained in the produced state is a different statement from a
+specified boundary response being exhausted by a generated line. Do not
+substitute one for the other. Trace existing suppliers and identify aliases,
+coordinate maps and derived values before treating a repeated parameter as
+a new input. Preserve any actual signature input until its supplier is connected.
+
 Keep imported manuscripts unchanged. Put corrections and proposed replacements
 in the audit or a separately versioned revision. Run `make check` after changing
 Lean or the intake; record actual results and remaining scope.

@@ -24,6 +24,15 @@ TMP = ROOT / 'tmp/pdfs/lean-review-guide'
 OUT = ROOT / 'output/pdf/drk-lean-step-by-step-review.pdf'
 TMP.mkdir(parents=True, exist_ok=True)
 attach_english(CARDS)
+supplement = (HERE / 'dynamic-defect-supplement.tex').read_text()
+supplement_logic_count = supplement.count(r'\begin{logicpair}')
+companion_paths = [ROOT / 'output/pdf/kernel-state-tests' / name for name in
+                   ['IsotropicEulerDefect.lean', 'IsotropicSelection.lean']]
+companion_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in companion_paths}
+companion_validation = json.loads((HERE / 'companion-validation.json').read_text())
+if companion_hashes != companion_validation['source_hashes']:
+    raise ValueError('Companion sources differ from the recorded validation')
 roles = json.loads((ROOT / 'docs/lean-review-roles.json').read_text())
 role_declarations = {d['id']: d for d in roles['declarations']}
 for step, card in enumerate(CARDS, 1):
@@ -112,12 +121,18 @@ w.writeheader(); w.writerows(decls)
 (HERE / 'declaration-index.tsv').write_text(inventory.getvalue())
 (HERE / 'review-index.json').write_text(json.dumps(CARDS, indent=2))
 manifest = {
-    'date': '2026-09-30', 'scope': 'Active transitive local imports of Drk.lean',
+    'date': '2026-10-01', 'scope': 'Active transitive local imports of Drk.lean',
     'root': str(ROOT), 'review_steps': len(CARDS), 'implementation_modules': len(leafs),
     'named_declarations_indexed': len(decls),
     'paired_logic_lines': sum(len(c['logic_lines']) for c in CARDS),
-    'review_revision': 'All active declarations and review steps labelled by argument role',
-    'proof_validation_reused': False,
+    'review_revision': 'Dynamic kernel-defect supplement and the direct dimension obstruction',
+    'supplemental_paired_logic_lines': supplement_logic_count,
+    'total_paired_logic_lines': sum(len(c['logic_lines']) for c in CARDS) + supplement_logic_count,
+    'supplement_source_sha256': hashlib.sha256(supplement.encode()).hexdigest(),
+    'companion_source_hashes': companion_hashes,
+    'companion_manuscript_sha256': hashlib.sha256((ROOT / 'output/pdf/kernel-state-tests/manuscript.tex').read_bytes()).hexdigest(),
+    'companion_validation_sha256': hashlib.sha256((HERE / 'companion-validation.json').read_bytes()).hexdigest(),
+    'proof_validation_reused': True,
     'source_hashes': active_hashes,
     'coverage': coverage,
     'review_role_counts': roles['counts'],
@@ -131,6 +146,8 @@ with zipfile.ZipFile(HERE / 'lean-source-snapshot.zip', 'w', zipfile.ZIP_DEFLATE
     for p in [ROOT/'lean-toolchain', ROOT/'lakefile.lean', ROOT/'lake-manifest.json', ROOT/'scripts/check_lean_axioms.py']:
         z.write(p, str(p.relative_to(ROOT)))
     for p in sorted((ROOT/'checks').glob('*.lean')): z.write(p, str(p.relative_to(ROOT)))
+    for p in companion_paths + [ROOT/'output/pdf/kernel-state-tests/manuscript.tex', HERE/'dynamic-defect-supplement.tex', HERE/'companion-validation.json']:
+        z.write(p, str(p.relative_to(ROOT)))
 
 audit = (HERE / 'axiom-audit.txt').read_text()
 reports = re.findall(r'examples passed; (\d+) (?:declaration|theorem) reports checked', audit)
@@ -143,7 +160,7 @@ def esc(t):
     return ''.join({'\\':r'\textbackslash{}','&':r'\&','%':r'\%','$':r'\$','#':r'\#','_':r'\_','{':r'\{','}':r'\}','~':r'\textasciitilde{}','^':r'\textasciicircum{}'}.get(ch,ch) for ch in t)
 
 ROLE_COLORS = {'MAIN': 'roleMain', 'BRIDGE': 'roleBridge', 'SUPPORT': 'roleSupport',
-               'ALTERNATIVE': 'roleAlternative', 'DIAGNOSTIC': 'roleDiagnostic', 'OPEN TARGET': 'roleOpen'}
+               'ALTERNATIVE': 'roleAlternative', 'DIAGNOSTIC': 'roleDiagnostic', 'OPTIONAL TARGET': 'roleOptional'}
 def badge(role):
     return r'\rolelabel{' + ROLE_COLORS[role] + '}{' + role + '}'
 
@@ -160,12 +177,12 @@ PREAMBLE = r'''\documentclass[11pt,letterpaper]{article}
 \definecolor{roleSupport}{HTML}{646C74}
 \definecolor{roleAlternative}{HTML}{836138}
 \definecolor{roleDiagnostic}{HTML}{805370}
-\definecolor{roleOpen}{HTML}{A14949}
+\definecolor{roleOptional}{HTML}{74664B}
 \newcommand{\rolelabel}[2]{{\sffamily\bfseries\scriptsize\color{#1}#2}}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRK Lean: a step-by-step review},pdfauthor={DRK / FPL v2 review}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}DRK / FPL v2\quad|\quad LEAN REVIEW}
-\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}1 OCTOBER 2026}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}Working review\quad\textbullet\quad Not yet reviewed together}
 \fancyfoot[R]{\sffamily\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0pt}
@@ -204,12 +221,12 @@ A Lean \texttt{def} introduces an object or predicate. A structure field of type
 \labeltext{Scope}
 ''', rf'''There are {len(CARDS)} review steps covering all {len(leafs)} implementation modules in the local import closure of \texttt{{Drk.lean}}. Related helper declarations are grouped; this is not a separate prose entry for every declaration. The embedded inventory indexes {len(decls)} named declarations, and the source snapshot preserves exact signatures and proofs.\par
 ''', r'''
-The archived algebraic library, sibling \texttt{v2-claude}, parent FPL developments, and standalone experiment companions are outside this active-build review. Their results are not silently imported into this proof chain.
+The archived algebraic library, sibling \texttt{v2-claude}, and parent FPL developments are outside this active-build review. Two separately checked experiment companions are included in the supplement after Step 34. They remain outside the active import closure; their use and proof status are stated explicitly.
 
 \labeltext{Review agreement}
 All steps are awaiting our joint review. For each, we can record: accepted meaning; correction needed; supplied assumption to replace; existing bridge to connect; or supporting result to keep off the main path. The notation and shared interfaces have been consolidated; no step is marked accepted by this editorial revision.
 
-This edition labels every active named Lean declaration, every review step, and every FOL line by its role in the argument. Step 05 is explicitly supporting machinery. All 37 step numbers and all existing FOL/English pairs are retained. The new role index distinguishes actual compiled uses from bridges merely available for later connection. No theorem, hypothesis or proof has been changed.
+Every active named Lean declaration, review step and FOL line is labelled by argument role. Step 05 is SUPPORT. The five target interfaces and Step 34 are OPTIONAL TARGET: they package one route and are not mandatory prerequisites. Step 34 now points to the direct symmetry/Euler/determinant dimension proof. All 37 step numbers and existing FOL/English pairs are retained. Seven additional FOL/English pairs in the Step 34 supplement explain the dynamic kernel defects and their connection to dimension exclusion. No theorem, hypothesis or proof has changed.
 Each formula stays on the same page as its English reading. Longer steps continue with the same step number in the page header.
 \clearpage
 \pagetitle{Notation and first-order reading}
@@ -255,7 +272,7 @@ Differentiation, integration, convergence, dimensions, isometry, and covering ar
 \textbf{Keep the object fixed.} A theorem about $\mathbb R[Q]$ counts operators. A theorem about $V$ counts response vectors. A theorem about $X$ concerns spatial points. An identification between these objects must be a stated map or theorem.
 \clearpage
 \pagetitle{Review route}
-The order below follows dependencies rather than file order. Start at Step 01; each step has its own discussion question.
+Start at Step 01. After Step 34, see \hyperref[supplement:dynamic]{dynamic kernel defects} (p.\,\pageref{supplement:dynamic}) and \hyperref[supplement:dynamic-connection]{dimension exclusion} (p.\,\pageref{supplement:dynamic-connection}).
 \begingroup\small\setlength{\parskip}{4pt}
 ''']
 
@@ -264,7 +281,7 @@ role_page += r"The labels describe each item's job in this argument. They do not
 for role, meaning in roles['legend'].items():
     role_page += r'\par\vspace{5pt}' + badge(role) + r'\par ' + esc(meaning) + '\n'
 role_page += r'''\labeltext{A shorter first pass}
-Read Steps 01--04 for the datum and actual state recursion; 12--15 for the return invariant and Euler algebra; 18--19 for C7 and its contradiction; and 23 for the conditional dimension consequence. Then read Step 34 to inspect the complete selection target. Step 11 is the fixed-measure normalization branch.
+Read Steps 01--04 for the datum and actual recursion, then 12--15 for the return invariant and Euler algebra. Step 34 explains optional target bookkeeping and the separate symmetry/Euler/determinant dimension route. Steps 18--19 and 23 retain the C7-based route. Step 11 is the fixed-measure normalization branch.
 
 Steps 07 and 16 show how the current proof obtains balance and scalar conclusions along the actual history. Step 05 supports that differentiated-history route. Its details can be deferred until needed; ordinary state recursion already appears in Step 04.
 
@@ -274,6 +291,24 @@ The role index records references in compiled declaration types and proof bodies
 \labeltext{Complete coverage}
 '''
 role_page += esc(f"All {len(decls)} indexed declarations across {len(leafs)} implementation modules have matching source comments and role-index entries. Anonymous instances and section setup are SUPPORT at module level. The JSON/TSV attachments give exact source locations and consumers.") + '\n'
+role_page += r'''\clearpage\pagetitle{Response and state-history scope}
+\labeltext{The response stays in the produced state}
+The same action returns $T_K(\Sigma)=(K,\Sigma')$. Along an admitted differentiable curve, the exact kernel component has zero derivative and the actual produced-state derivative is retained:
+\fol{\delta T_K=(0,\delta\Sigma').}
+Step 06 proves this component statement. It introduces no rank bound, generated-line condition or projection on $\delta\Sigma'$. The successor is admitted again. Neither equality nor inequality of successive whole states is required.
+
+\labeltext{Boundary exhaustion is a separate, route-specific statement}
+The C7 lemmas in Steps 18--23 use a specified boundary subspace $V$ and absorber $L$. Their equality $V=L$ refers to those objects. It does not mean that all content of $\Sigma'$ or all its retained variations belong to one scalar line. A generated absorber $\mathbb C_Q u$ is used by one dimension route; the direct matrix route does not require this construction as an input.
+
+\labeltext{Two meanings of orbit}
+The state history $\Sigma_n=\operatorname{next}^{n}(\Sigma)$ repeats the datum's actual action. A generated response orbit $\{qu:q\in\mathbb R[Q]\}$ is an algebraic construction from a vector and an operator. These are different statements. Iterating an admitted state does not say that its entire response is generated by one vector.
+
+\labeltext{The direct dimension route}
+Step 34 points to the checked companion matrix theorem. Its signature uses the established nonzero Euler quadratic, horizontal covariance and determinant-one flow on the same represented generator. It contains no state-orbit, derivative-transport, boundary-rank or C7 premise. Complete horizontal factorization is obtained after dimension two. The recursion and covering results remain available for the tasks that use them.
+
+\labeltext{Audit connections before introducing inputs}
+The existing scalar conclusions already supply the positive frequency and quadratic identity; the normalized generator and Euler formula are derived from them. The representation preserves that algebraic identity. Determinant-one flow supplies trace balance. Those facts should be passed forward from their existing suppliers, not requested again as independent assumptions. A different name does not create a different object; a required equality or representation map should be proved or reused where the types differ.
+'''
 legend_insertions = 0
 for piece_index, piece in enumerate(parts):
     parts[piece_index], inserted = re.subn(
@@ -287,7 +322,7 @@ groups = [(1,8,'Datum, actual states, and analytic evaluation'),
           (9,17,'Phase, fixed measure, return invariant, and conjunction'),
           (18,24,'C7 contradiction, absorber identification, and dimension'),
           (25,28,'Geometry and the existing covering bridges'),
-          (29,34,'Supporting tests, alternative routes, and the selection target'),
+          (29,34,'Supporting tests, alternative routes, and optional targets'),
           (35,37,'New connections: tangent algebra, internal kernel, metric and measure')]
 for lo,hi,label in groups:
     parts.append(r'\labeltext{'+label+r'}\vspace{-2pt}'+'\n')
@@ -315,11 +350,13 @@ for c in CARDS:
     parts.append(r'\labeltext{Connection to review}'+c['boundary']+'\n')
     parts.append(r'\labeltext{Discussion}'+c['question']+'\n')
     parts.append(r'\clearpage'+'\n')
+    if i == 34:
+        parts.append(supplement)
 
-parts.append(r'''\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+parts.append(r'''\fancyhead[R]{\sffamily\footnotesize\color{muted}1 OCTOBER 2026}
 \pagetitle{Verification and source scope}
 \labeltext{Checked in this review}
-This edition adds role comments to every indexed active Lean declaration and matching labels throughout the review. Removing those added comment lines recovers the preceding Lean source byte for byte. A fresh full \texttt{make check} validates the labelled sources with warnings treated as errors. Compiled declaration references separately verify the recorded consumers; editorial roles do not change proof status.
+This PDF-only update preserves every Lean source. The completed full \texttt{make check} record is reused after matching current source and check hashes. The two unchanged companions were separately recompiled in the preceding review turn: eight axiom reports for the defect file and sixteen for the dimension file, all using only the allowed axioms.
 
 '''+esc(audit_summary)+r'''
 The audit compiles the example/check files with warnings treated as errors and checks the printed dependencies against the existing allowlist: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It rejects \texttt{sorryAx} and unexpected named axioms in the audited theorem reports.
@@ -328,8 +365,8 @@ An axiom report is not a premise audit. Theorems with explicit hypotheses can pa
 
 \labeltext{What is embedded in this PDF}
 \begin{itemize}
-\item \texttt{lean-source-snapshot.zip}: the active local Lean sources, toolchain/configuration, and check sources at generation time.
-\item \texttt{source-manifest.json}: SHA-256 hashes of the active sources and the module-to-review-step map.
+\item \texttt{lean-source-snapshot.zip}: the active local Lean sources, toolchain/configuration and checks, plus the two companion sources, their manuscript, supplement text and companion-validation record.
+\item \texttt{source-manifest.json}: SHA-256 hashes of the active and companion sources, supplement, and module-to-review-step map.
 \item \texttt{declaration-index.tsv}: names, kinds, files, and lines for the indexed declarations.
 \item \texttt{review-index.json}: review text with resolved source references.
 \item \texttt{axiom-audit.txt}: the completed proof audit for this Lean revision.
@@ -344,9 +381,9 @@ All source paths on the following pages are relative to:
 The review cards give module, declaration, and original line number. The coverage index resolves each module to its path. Line numbers refer to this snapshot and may move after later edits.
 
 \labeltext{What changed}
-The main route is separated from support, bridges, alternative routes, diagnostics and open targets. Step 05 is labelled SUPPORT; its actual use by the recursive balance/conjunction proof is recorded. The special two-term transport wrapper has no named library consumer. This does not make the underlying recursive-variation machinery unused.
+All 137 existing FOL/English pairs are retained. The seven new pairs D.1--D.7 distinguish exact CH$^3$/CH$^4$ Lean examples, the general contraction inequality, the analytic all-dimension kernel ratio, and the proved algebraic dimension obstruction. One failed admitted evaluation is enough for the required operator; the connection from the datum to that operator remains explicit.
 
-All 137 existing FOL/English pairs are retained. A role label describes the use of a line in the argument, not a new premise. The current C7 contradiction remains a proved result; primitive response identification, geometric realization and the complete selection target retain their explicit scope.
+The five interfaces remain OPTIONAL TARGET. The direct matrix route uses the existing Euler quadratic, horizontal covariance and determinant-one flow, without an added response-exhaustion premise. No full selection theorem is claimed by this document update.
 \clearpage
 \pagetitle{Module coverage: DRK}
 ''')
@@ -380,7 +417,7 @@ ink,teal,muted=map(HexColor,['#203341','#196D72','#53616B'])
 c=canvas.Canvas(str(TMP/'cover.pdf'),pagesize=(612,792))
 c.setTitle('DRK Lean: a step-by-step review')
 c.setFillColor(teal);c.setFont('ReviewSansBold',10);c.drawString(56,737,'DRK / FPL v2')
-c.setFillColor(muted);c.setFont('ReviewSans',9);c.drawRightString(556,737,'ARGUMENT ROLES  |  30 SEPTEMBER 2026')
+c.setFillColor(muted);c.setFont('ReviewSans',9);c.drawRightString(556,737,'ARGUMENT ROLES  |  1 OCTOBER 2026')
 c.setStrokeColor(teal);c.setLineWidth(1.2);c.line(56,722,556,722)
 def para(t,y,size=12,leading=17,font='ReviewSerif',color=ink):
     p=Paragraph(t,ParagraphStyle('p',fontName=font,fontSize=size,leading=leading,textColor=color))
@@ -388,9 +425,9 @@ def para(t,y,size=12,leading=17,font='ReviewSerif',color=ink):
 y=para('DRK Lean:<br/>a step-by-step review',682,32,38,'ReviewBold')
 y=para('Each line of formal logic, its English meaning,<br/>and its place in the selection argument.',y-23,15,21,color=muted)
 y=para('A document for working through the proof together',y-40,11,15,'ReviewSansBold',teal)
-y=para(f'{len(CARDS)} numbered review steps contain {logic_count} logic lines. Each line is followed immediately by its English reading, alongside explicit inputs, source references, and a discussion question.',y-12)
-y=para('The route begins with proper carriage and exact recursive reproduction. It continues through the return invariant and Euler algebra, the established C7 contradiction, boundary dimension, and the recent geometry and covering bridges.',y-12)
-y=para('Every step and FOL line is labelled MAIN, BRIDGE, SUPPORT, ALTERNATIVE, DIAGNOSTIC or OPEN TARGET. The matching Lean labels and dependency index show which material supports a result and which connections remain to be made.',y-12)
+y=para(f'{len(CARDS)} numbered review steps contain {logic_count} logic lines, with {supplement_logic_count} additional lines in the dynamic-defect supplement. Each has its English reading and explicit proof status.',y-12)
+y=para('The route follows exact reproduction, Euler return, C7 and the direct dimension argument. The new supplement after Step 34 records the higher-dimensional kernel defects and how they guide the remaining proof connections.',y-12)
+y=para('Every step and FOL line is labelled MAIN, BRIDGE, SUPPORT, ALTERNATIVE, DIAGNOSTIC or OPTIONAL TARGET. Target interfaces are optional bookkeeping. The matching Lean labels and dependency index distinguish supporting results from each route\'s connections.',y-12)
 y-=27
 c.setFillColor(HexColor('#EFF5F5'));c.rect(56,y-91,500,91,fill=1,stroke=0)
 c.setFillColor(teal);c.rect(56,y-91,3,91,fill=1,stroke=0)
@@ -407,7 +444,7 @@ for name in ['source-manifest.json','declaration-index.tsv','review-index.json',
     writer.add_attachment(name,(HERE/name).read_bytes())
 writer.add_attachment('axiom-audit.txt',(HERE/'axiom-audit.txt').read_bytes())
 writer.add_metadata({'/Title':'DRK Lean: a step-by-step review','/Author':'DRK / FPL v2',
-                     '/Subject':'Exact kernel return with an evolving whole state; line-by-line English and checked Lean connections; 2026-09-30'})
+                     '/Subject':'Exact kernel return with an evolving whole state; line-by-line English and checked Lean connections; dynamic kernel-defect supplement; 2026-10-01'})
 writer.write(OUT)
 print(json.dumps({'output':str(OUT),'pages':len(PdfReader(OUT).pages),'steps':len(CARDS),
-                  'modules':len(leafs),'declarations':len(decls),'audit':audit_summary},indent=2))
+                  'modules':len(leafs),'declarations':len(decls),'supplement_logic_lines':supplement_logic_count,'audit':audit_summary},indent=2))

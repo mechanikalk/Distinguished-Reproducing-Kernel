@@ -30,7 +30,7 @@ open Drk.DRK
 on one actual realization. In the current interface C3/C6 are specifications,
 not yet concrete intrinsic-construction formulas. This defines an obligation;
 it neither proves it nor replaces C7 with the conjunction. -/
--- Review role: OPEN TARGET | ConjunctiveReturn.C7FromFullConjunction
+-- Review role: OPTIONAL TARGET | ConjunctiveReturn.C7FromFullConjunction
 def C7FromFullConjunction {R : Type*} (requirements : JointResponse.Requirements R)
     (datum established : R → Prop) : Prop :=
   ∀ r, datum r → requirements.Prior r → requirements.c5 r → requirements.c6 r →

@@ -11,12 +11,12 @@
 \definecolor{roleSupport}{HTML}{646C74}
 \definecolor{roleAlternative}{HTML}{836138}
 \definecolor{roleDiagnostic}{HTML}{805370}
-\definecolor{roleOpen}{HTML}{A14949}
+\definecolor{roleOptional}{HTML}{74664B}
 \newcommand{\rolelabel}[2]{{\sffamily\bfseries\scriptsize\color{#1}#2}}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRK Lean: a step-by-step review},pdfauthor={DRK / FPL v2 review}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}DRK / FPL v2\quad|\quad LEAN REVIEW}
-\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}1 OCTOBER 2026}
 \fancyfoot[L]{\sffamily\footnotesize\color{muted}Working review\quad\textbullet\quad Not yet reviewed together}
 \fancyfoot[R]{\sffamily\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0pt}
@@ -53,12 +53,12 @@ A Lean \texttt{def} introduces an object or predicate. A structure field of type
 \labeltext{Scope}
 There are 37 review steps covering all 34 implementation modules in the local import closure of \texttt{Drk.lean}. Related helper declarations are grouped; this is not a separate prose entry for every declaration. The embedded inventory indexes 581 named declarations, and the source snapshot preserves exact signatures and proofs.\par
 
-The archived algebraic library, sibling \texttt{v2-claude}, parent FPL developments, and standalone experiment companions are outside this active-build review. Their results are not silently imported into this proof chain.
+The archived algebraic library, sibling \texttt{v2-claude}, and parent FPL developments are outside this active-build review. Two separately checked experiment companions are included in the supplement after Step 34. They remain outside the active import closure; their use and proof status are stated explicitly.
 
 \labeltext{Review agreement}
 All steps are awaiting our joint review. For each, we can record: accepted meaning; correction needed; supplied assumption to replace; existing bridge to connect; or supporting result to keep off the main path. The notation and shared interfaces have been consolidated; no step is marked accepted by this editorial revision.
 
-This edition labels every active named Lean declaration, every review step, and every FOL line by its role in the argument. Step 05 is explicitly supporting machinery. All 37 step numbers and all existing FOL/English pairs are retained. The new role index distinguishes actual compiled uses from bridges merely available for later connection. No theorem, hypothesis or proof has been changed.
+Every active named Lean declaration, review step and FOL line is labelled by argument role. Step 05 is SUPPORT. The five target interfaces and Step 34 are OPTIONAL TARGET: they package one route and are not mandatory prerequisites. Step 34 now points to the direct symmetry/Euler/determinant dimension proof. All 37 step numbers and existing FOL/English pairs are retained. Seven additional FOL/English pairs in the Step 34 supplement explain the dynamic kernel defects and their connection to dimension exclusion. No theorem, hypothesis or proof has changed.
 Each formula stays on the same page as its English reading. Longer steps continue with the same step number in the page header.
 \clearpage\pagetitle{Role labels and reading route}
 The labels describe each item's job in this argument. They do not replace its Inputs block or certify that the full datum has supplied those inputs.
@@ -67,9 +67,9 @@ The labels describe each item's job in this argument. They do not replace its In
 \par\vspace{5pt}\rolelabel{roleSupport}{SUPPORT}\par A definition, calculation, or proof helper used to establish or express other results. Keep its details outside the shortest conceptual reading path; support does not mean dispensable.
 \par\vspace{5pt}\rolelabel{roleAlternative}{ALTERNATIVE}\par A sufficient route with additional or different hypotheses. It is retained for reference and is not another requirement imposed on the datum.
 \par\vspace{5pt}\rolelabel{roleDiagnostic}{DIAGNOSTIC}\par A candidate calculation, test model, obstruction, or audit of a proposed inference. It is not a universal selection result.
-\par\vspace{5pt}\rolelabel{roleOpen}{OPEN TARGET}\par A named goal or requirement interface whose intended full-datum instantiation remains to be established. A definition is not a proof of the target.
+\par\vspace{5pt}\rolelabel{roleOptional}{OPTIONAL TARGET}\par Optional bookkeeping for one necessity/selection proof route. These interfaces are not mandatory intermediate results or additional hypotheses. Their definitions do not assert a proof of the displayed endpoint.
 \labeltext{A shorter first pass}
-Read Steps 01--04 for the datum and actual state recursion; 12--15 for the return invariant and Euler algebra; 18--19 for C7 and its contradiction; and 23 for the conditional dimension consequence. Then read Step 34 to inspect the complete selection target. Step 11 is the fixed-measure normalization branch.
+Read Steps 01--04 for the datum and actual recursion, then 12--15 for the return invariant and Euler algebra. Step 34 explains optional target bookkeeping and the separate symmetry/Euler/determinant dimension route. Steps 18--19 and 23 retain the C7-based route. Step 11 is the fixed-measure normalization branch.
 
 Steps 07 and 16 show how the current proof obtains balance and scalar conclusions along the actual history. Step 05 supports that differentiated-history route. Its details can be deferred until needed; ordinary state recursion already appears in Step 04.
 
@@ -78,6 +78,23 @@ The role index records references in compiled declaration types and proof bodies
 
 \labeltext{Complete coverage}
 All 581 indexed declarations across 34 implementation modules have matching source comments and role-index entries. Anonymous instances and section setup are SUPPORT at module level. The JSON/TSV attachments give exact source locations and consumers.
+\clearpage\pagetitle{Response and state-history scope}
+\labeltext{The response stays in the produced state}
+The same action returns $T_K(\Sigma)=(K,\Sigma')$. Along an admitted differentiable curve, the exact kernel component has zero derivative and the actual produced-state derivative is retained:
+\fol{\delta T_K=(0,\delta\Sigma').}
+Step 06 proves this component statement. It introduces no rank bound, generated-line condition or projection on $\delta\Sigma'$. The successor is admitted again. Neither equality nor inequality of successive whole states is required.
+
+\labeltext{Boundary exhaustion is a separate, route-specific statement}
+The C7 lemmas in Steps 18--23 use a specified boundary subspace $V$ and absorber $L$. Their equality $V=L$ refers to those objects. It does not mean that all content of $\Sigma'$ or all its retained variations belong to one scalar line. A generated absorber $\mathbb C_Q u$ is used by one dimension route; the direct matrix route does not require this construction as an input.
+
+\labeltext{Two meanings of orbit}
+The state history $\Sigma_n=\operatorname{next}^{n}(\Sigma)$ repeats the datum's actual action. A generated response orbit $\{qu:q\in\mathbb R[Q]\}$ is an algebraic construction from a vector and an operator. These are different statements. Iterating an admitted state does not say that its entire response is generated by one vector.
+
+\labeltext{The direct dimension route}
+Step 34 points to the checked companion matrix theorem. Its signature uses the established nonzero Euler quadratic, horizontal covariance and determinant-one flow on the same represented generator. It contains no state-orbit, derivative-transport, boundary-rank or C7 premise. Complete horizontal factorization is obtained after dimension two. The recursion and covering results remain available for the tasks that use them.
+
+\labeltext{Audit connections before introducing inputs}
+The existing scalar conclusions already supply the positive frequency and quadratic identity; the normalized generator and Euler formula are derived from them. The representation preserves that algebraic identity. Determinant-one flow supplies trace balance. Those facts should be passed forward from their existing suppliers, not requested again as independent assumptions. A different name does not create a different object; a required equality or representation map should be proved or reused where the types differ.
 \clearpage\pagetitle{Notation and first-order reading}
 Lean uses dependent type theory. These pages give a \textbf{many-sorted first-order transcription} of the main statements, not a machine-checked translation into a separate logic. Functions, operators, subspaces, curves, and presentation systems are objects in appropriate sorts. Application and membership are relations or functions of that language.
 
@@ -121,7 +138,7 @@ Differentiation, integration, convergence, dimensions, isometry, and covering ar
 \textbf{Keep the object fixed.} A theorem about $\mathbb R[Q]$ counts operators. A theorem about $V$ counts response vectors. A theorem about $X$ concerns spatial points. An identification between these objects must be a stated map or theorem.
 \clearpage
 \pagetitle{Review route}
-The order below follows dependencies rather than file order. Start at Step 01; each step has its own discussion question.
+Start at Step 01. After Step 34, see \hyperref[supplement:dynamic]{dynamic kernel defects} (p.\,\pageref{supplement:dynamic}) and \hyperref[supplement:dynamic-connection]{dimension exclusion} (p.\,\pageref{supplement:dynamic-connection}).
 \begingroup\small\setlength{\parskip}{4pt}
 \labeltext{Datum, actual states, and analytic evaluation}\vspace{-2pt}
 \hyperref[step:1]{\textbf{01} \quad The datum and one exact kernel return}\hfill \rolelabel{roleMain}{MAIN}\;\pageref{step:1}\par\vspace{-3pt}
@@ -155,13 +172,13 @@ The order below follows dependencies rather than file order. Start at Step 01; e
 \hyperref[step:26]{\textbf{26} \quad Exact point kernels, metrics, and a covering}\hfill \rolelabel{roleBridge}{BRIDGE}\;\pageref{step:26}\par\vspace{-3pt}
 \hyperref[step:27]{\textbf{27} \quad Bridges from a verified actual-action formula}\hfill \rolelabel{roleBridge}{BRIDGE}\;\pageref{step:27}\par\vspace{-3pt}
 \hyperref[step:28]{\textbf{28} \quad The canonical ball return has its own charts and cover}\hfill \rolelabel{roleBridge}{BRIDGE}\;\pageref{step:28}\par\vspace{-3pt}
-\labeltext{Supporting tests, alternative routes, and the selection target}\vspace{-2pt}
+\labeltext{Supporting tests, alternative routes, and optional targets}\vspace{-2pt}
 \hyperref[step:29]{\textbf{29} \quad The vertical center and horizontal dimension}\hfill \rolelabel{roleDiagnostic}{DIAGNOSTIC}\;\pageref{step:29}\par\vspace{-3pt}
 \hyperref[step:30]{\textbf{30} \quad Radial normalization tests}\hfill \rolelabel{roleDiagnostic}{DIAGNOSTIC}\;\pageref{step:30}\par\vspace{-3pt}
 \hyperref[step:31]{\textbf{31} \quad The scalar Riesz absorber is an optional route}\hfill \rolelabel{roleAlternative}{ALTERNATIVE}\;\pageref{step:31}\par\vspace{-3pt}
 \hyperref[step:32]{\textbf{32} \quad Earlier quadratic and metric routes}\hfill \rolelabel{roleAlternative}{ALTERNATIVE}\;\pageref{step:32}\par\vspace{-3pt}
 \hyperref[step:33]{\textbf{33} \quad Recursive detection and the idempotence diagnostic}\hfill \rolelabel{roleDiagnostic}{DIAGNOSTIC}\;\pageref{step:33}\par\vspace{-3pt}
-\hyperref[step:34]{\textbf{34} \quad What a complete selection theorem must connect}\hfill \rolelabel{roleOpen}{OPEN TARGET}\;\pageref{step:34}\par\vspace{-3pt}
+\hyperref[step:34]{\textbf{34} \quad Optional target interfaces and a direct route}\hfill \rolelabel{roleOptional}{OPTIONAL TARGET}\;\pageref{step:34}\par\vspace{-3pt}
 \labeltext{New connections: tangent algebra, internal kernel, metric and measure}\vspace{-2pt}
 \hyperref[step:35]{\textbf{35} \quad The CH2 tangent commutators and Euler action}\hfill \rolelabel{roleDiagnostic}{DIAGNOSTIC}\;\pageref{step:35}\par\vspace{-3pt}
 \hyperref[step:36]{\textbf{36} \quad The internal kernel inherits symmetry through reproduction}\hfill \rolelabel{roleBridge}{BRIDGE}\;\pageref{step:36}\par\vspace{-3pt}
@@ -348,8 +365,8 @@ The order below follows dependencies rather than file order. Start at Step 01; e
 \textbf{English.} The next transported direction occurs in the returned pair with zero kernel component, and it is an admitted variation at the successor state.
 \end{logicpair}
 \labeltext{Why it follows}Along an admitted curve only the first component is constantly $K$. The second component has the actual derivative of $\operatorname{next}$. Neither a zero state derivative nor equality of successive states follows.
-\labeltext{Connection to review}Exact kernel return does not annihilate every direction in $\Sigma'$. A later exhaustion claim must specify which boundary response it concerns; it cannot discard all other produced content by notation.
-\labeltext{Discussion}Are we keeping the whole-state response and the boundary response distinct while connecting them explicitly?
+\labeltext{Connection to review}This is response retained in $\Sigma'$. It places no rank, cyclicity or single-line restriction on that response. Equality of a chosen boundary space with an absorber is a different assertion in the C7 route, not the meaning of retaining the produced response.
+\labeltext{Discussion}Does any later step restrict the retained response beyond its renewed admission?
 \clearpage
 \fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 07 / 37 \quad MAIN}
 \phantomsection\label{step:7}\pdfbookmark[1]{Step 07: Stationary kernel return and response balance}{bookmark:7}
@@ -575,7 +592,7 @@ Q^2=\frac{a^2-1}{b^2}I,}
 \end{logicpair}
 \labeltext{Why it follows}Multiply $aI-bQ$ by $aI+bQ$. Exact return sets the result equal to $I$. Pairing $Q^2$ with a vector having nonzero $Qv$ forces its scalar coefficient to be negative.
 \labeltext{Connection to review}This derives the quadratic relation and its sign. It does not yet restrict how many independent response vectors carry the same generated algebra.
-\labeltext{Discussion}Have we proved the two-term formula for the full response that the selection argument uses?
+\labeltext{Discussion}Have we proved the two-term formula for the same operator used in this dimension argument?
 \clearpage
 \fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 15 / 37 \quad MAIN}
 \phantomsection\label{step:15}\pdfbookmark[1]{Step 15: Complexity and Euler return from the quadratic}{bookmark:15}
@@ -614,7 +631,7 @@ Q^2=\frac{a^2-1}{b^2}I,}
 {\sffamily\bfseries\small\color{teal}STEP 16 \quad / \quad 37}\hfill \rolelabel{roleMain}{MAIN}\par
 \pagetitle{The full conjunction on the actual orbit}
 \refcode{ConjunctiveReturn.joint_recursive_consequences} {\footnotesize\color{muted}(line 214)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
-\vspace{4pt}\labeltext{Purpose}This theorem brings the actual state orbit, analytic evaluation, retained whole response, balance, and scalar Euler conclusions into one statement. It is the main assembly theorem for those results.
+\vspace{4pt}\labeltext{Purpose}This theorem packages actual state history, analytic evaluation, retained produced response, balance and scalar Euler conclusions. This recursive assembly is useful for that route; the standalone scalar theorem and direct matrix dimension theorem do not require it.
 \labeltext{Inputs}Branch; analytic realization; one shared kernel realization; differentiability and local metric preservation of $\operatorname{next}$ (supplied by the formula bridges when applicable); a differentiable joint formula; preserving flows $U_\Sigma$; nonzero $b_\Sigma$; an actual Gram formula; an admitted variation; and the two orbitwise identifications listed below.
 \labeltext{Logical statement, line by line}
 \begin{logicpair}{16.1}{\rolelabel{roleMain}{MAIN}}
@@ -686,7 +703,7 @@ O(\Sigma_n,K,\Sigma_{n+1})\land\operatorname{Stable}(\Sigma_n,(K,\Sigma_{n+1}))}
 \refcode{Exhaustion.ResponseData} {\footnotesize\color{muted}(line 82)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{Exhaustion.C7} {\footnotesize\color{muted}(line 91)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{Exhaustion.c7_of_return_identity} {\footnotesize\color{muted}(line 97)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
-\vspace{4pt}\labeltext{Purpose}A response package specifies an admitted vector subspace $V$ and an absorber subspace $L\subseteq V$. C7 is their equality. The key algebraic theorem derives this equality from a return identity and containment of the full returned response.
+\vspace{4pt}\labeltext{Purpose}This C7 route specifies a boundary response subspace $V$ and an absorber $L\subseteq V$. C7 is their equality. The theorem derives it from a return identity and $T(V)\subseteq L$. Here $V$ does not denote all produced content or every variation retained in $\Sigma'$.
 \labeltext{Inputs}Subspaces $L\subseteq V$; a map $T$ and scalar $c$; $cTv-T(Tv)=v$ for all $v$; and $T(V)\subseteq L$.
 \labeltext{Logical statement, line by line}
 \begin{logicpair}{18.1}{\rolelabel{roleMain}{MAIN}}
@@ -713,7 +730,7 @@ O(\Sigma_n,K,\Sigma_{n+1})\land\operatorname{Stable}(\Sigma_n,(K,\Sigma_{n+1}))}
 \refcode{JointResponse.twoTerm_return_identity} {\footnotesize\color{muted}(line 230)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{JointResponse.kernel_defect_of_not_c7_twoTerm} {\footnotesize\color{muted}(line 263)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{ReturnInvariant.nonzero_gram_has_defect} {\footnotesize\color{muted}(line 210)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
-\vspace{4pt}\labeltext{Purpose}This is the proved contradiction argument: under the full-response containment, failure of C7 forces a nonzero kernel defect. Exact reproduction rules out that defect and therefore forces C7.
+\vspace{4pt}\labeltext{Purpose}This is the proved contradiction argument for the specified boundary subspace $V$: under $T(V)\subseteq L$, failure of C7 forces a nonzero kernel defect. Exact reproduction rules out that defect and therefore forces C7.
 \labeltext{Inputs}$T=aI+bQ$, $Q^*=-Q$, $L\subseteq V$, and $T(V)\subseteq L$. These same response objects occur throughout the argument. No finite-dimensional absorber is assumed.
 \labeltext{Logical statement, line by line}
 \begin{logicpair}{19.1}{\rolelabel{roleMain}{MAIN}}
@@ -734,7 +751,7 @@ O(\Sigma_n,K,\Sigma_{n+1})\land\operatorname{Stable}(\Sigma_n,(K,\Sigma_{n+1}))}
 \end{logicpair}
 \labeltext{Why it follows}Assume all defects vanish. The Gram theorem gives $T^*T=I$; skewness gives $T^*=2aI-T$. Step 18 yields $V=L$, contradicting the assumed inequality. Equivalently, a nonidentity Gram operator has a detectable section pairing.
 \labeltext{Connection to review}The defect is existential: some pair of evaluations fails. It need not be a uniform factor $c\ne1$ multiplying every kernel value. Containment is a premise of this proved implication; C7 itself is not.
-\labeltext{Discussion}Where does the intended evaluation formula establish the full-response containment used here?
+\labeltext{Discussion}For this C7 route, which evaluation formula supplies $T(V)\subseteq L$ on the specified boundary subspace?
 \clearpage
 \fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 20 / 37 \quad BRIDGE}
 \phantomsection\label{step:20}\pdfbookmark[1]{Step 20: C7 is connected to the actual recursive return}{bookmark:20}
@@ -788,8 +805,8 @@ O(\Sigma_n,K,\Sigma_{n+1})\land\operatorname{Stable}(\Sigma_n,(K,\Sigma_{n+1}))}
 \textbf{English.} Skew-adjointness, exact kernel return, and invariance under the generator then imply that the admitted response, its returned image, and this absorber are all equal.
 \end{logicpair}
 \labeltext{Why it follows}Containment into $L$ is true by construction. The inverse-polynomial identity proves $V\subseteq T(V)$, and stability gives the reverse inclusion.
-\labeltext{Connection to review}This establishes C7 for the evaluated-image response with no independent line-containment assumption. It asserts surjectivity on $V$. It does not say that $T(V)$ is generated by one vector; the size of that image is the next identification to review.
-\labeltext{Discussion}Can the complete evaluated image be proved equal to the absorber generated by the distinguished response vector?
+\labeltext{Connection to review}This establishes C7 for the evaluated-image response with no independent line-containment assumption. It asserts surjectivity on $V$, without identifying it with one generated line. Such a line identification belongs to the subsequent C7-based dimension route; it is not required by the direct matrix route.
+\labeltext{Discussion}If using the C7-based dimension route, which result identifies this image with its generated absorber?
 \clearpage
 \fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 22 / 37 \quad DIAGNOSTIC}
 \phantomsection\label{step:22}\pdfbookmark[1]{Step 22: Auditing a proposed single-channel bridge}{bookmark:22}
@@ -821,7 +838,7 @@ O(\Sigma_n,K,\Sigma_{n+1})\land\operatorname{Stable}(\Sigma_n,(K,\Sigma_{n+1}))}
 \refcode{C7Euler.c7_iff_generated_exhaustion} {\footnotesize\color{muted}(line 94)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{C7Euler.complex_dimension_of_c7} {\footnotesize\color{muted}(line 114)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
 \refcode{C7Euler.boundary_dimension_two_of_return_containment} {\footnotesize\color{muted}(line 285)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
-\vspace{4pt}\labeltext{Purpose}The generated Euler algebra acts as complex scalars on the response. If its orbit of a nonzero vector exhausts the complete boundary response, that response has complex dimension one. The boundary count then gives $n=2$.
+\vspace{4pt}\labeltext{Purpose}On this C7-based route, the Euler algebra acts on a specified boundary subspace $V$. If the generated orbit of one nonzero vector equals $V$, then $V$ has complex dimension one, and the geometric count gives $n=2$. This is not a restriction on the response retained in $\Sigma'$, or an input to the direct matrix route.
 \labeltext{Inputs}Scalar conclusions; a $Q$-stable boundary subspace $V$ containing $u\ne0$; containment into $L=\operatorname{span}_{\mathbb C_Q}\{u\}$, or C7 for this same absorber; and $\dim_{\mathbb C_Q}V=n-1$.
 \labeltext{Logical statement, line by line}
 \begin{logicpair}{23.1}{\rolelabel{roleMain}{MAIN}}
@@ -1151,35 +1168,110 @@ d_{\mathrm{CH2}}(U_Bz,U_Bw)=d_{\mathrm{CH2}}(z,w),}
 \labeltext{Connection to review}Without idempotence, the fixed-state conclusion does not follow. Neither mandatory state equality nor mandatory inequality is established for full DRK. Future detection needs proof from the evaluator. The half-turn is a weaker-interface diagnostic, not a full DRK realization.
 \labeltext{Discussion}Does our selected action evolve content, and what concrete evaluation detects any forbidden extra boundary response?
 \clearpage
-\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 / 37 \quad OPEN TARGET}
-\phantomsection\label{step:34}\pdfbookmark[1]{Step 34: What a complete selection theorem must connect}{bookmark:34}
-{\sffamily\bfseries\small\color{teal}STEP 34 \quad / \quad 37}\hfill \rolelabel{roleOpen}{OPEN TARGET}\par
-\pagetitle{What a complete selection theorem must connect}
-\refcode{JointResponse.Requirements} {\footnotesize\color{muted}(line 32)} \rolelabel{roleOpen}{OPEN TARGET}\par\vspace{-5pt}
-\refcode{JointResponse.NecessityTarget} {\footnotesize\color{muted}(line 56)} \rolelabel{roleOpen}{OPEN TARGET}\par\vspace{-5pt}
-\refcode{ConjunctiveReturn.C7FromFullConjunction} {\footnotesize\color{muted}(line 34)} \rolelabel{roleOpen}{OPEN TARGET}\par\vspace{-5pt}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 / 37 \quad OPTIONAL TARGET}
+\phantomsection\label{step:34}\pdfbookmark[1]{Step 34: Optional target interfaces and a direct route}{bookmark:34}
+{\sffamily\bfseries\small\color{teal}STEP 34 \quad / \quad 37}\hfill \rolelabel{roleOptional}{OPTIONAL TARGET}\par
+\pagetitle{Optional target interfaces and a direct route}
+\refcode{JointResponse.Requirements} {\footnotesize\color{muted}(line 32)} \rolelabel{roleOptional}{OPTIONAL TARGET}\par\vspace{-5pt}
+\refcode{JointResponse.NecessityTarget} {\footnotesize\color{muted}(line 56)} \rolelabel{roleOptional}{OPTIONAL TARGET}\par\vspace{-5pt}
+\refcode{ConjunctiveReturn.C7FromFullConjunction} {\footnotesize\color{muted}(line 34)} \rolelabel{roleOptional}{OPTIONAL TARGET}\par\vspace{-5pt}
 \refcode{C7Euler.boundary_selection_of_return_c7} {\footnotesize\color{muted}(line 234)} \rolelabel{roleMain}{MAIN}\par\vspace{-5pt}
-\vspace{4pt}\labeltext{Purpose}The C1--C7 interface names requirements as predicates. A definition of their necessity is a target statement; the substantive results above provide particular implications toward it. A complete selection proof must use the same realization objects all the way through.
-\labeltext{Inputs}A realization sort $\mathcal R$, datum predicate $D$, and the seven requirement predicates. The selected geometry predicate must refer to the intrinsic space of that realization, with its maintained kernel, measure, and operator.
+\vspace{4pt}\labeltext{Purpose}These interfaces package one route through C1--C7 necessity, selection and existence. They are optional bookkeeping, not mandatory intermediate lemmas. A direct dimension proof can bypass this packaging and obtain horizontal factorization afterwards.
+\labeltext{Inputs}For the displayed target statements: a realization sort $\mathcal R$, datum predicate $D$, and seven requirement predicates. These are parameters used to express goals, not additional datum hypotheses.
 \labeltext{Logical statement, line by line}
-\begin{logicpair}{34.1}{\rolelabel{roleOpen}{OPEN TARGET}}
+\begin{logicpair}{34.1}{\rolelabel{roleOptional}{OPTIONAL TARGET}}
 \fol{\operatorname{NecessityTarget}\leftrightarrow
 \forall r\in\mathcal R\;[D(r)\Rightarrow\bigwedge_{j=1}^{7}C_j(r)],}
 \textbf{English.} The necessity target says that every realization satisfying the datum satisfies all seven requirements, C1 through C7.
 \end{logicpair}
-\begin{logicpair}{34.2}{\rolelabel{roleOpen}{OPEN TARGET}}
+\begin{logicpair}{34.2}{\rolelabel{roleOptional}{OPTIONAL TARGET}}
 \fol{\text{selection target: }\quad
 \forall r\in\mathcal R\;[D(r)\Rightarrow\operatorname{GeomCH2}(r)],}
 \textbf{English.} The selection target says that every realization satisfying the datum has the specified intrinsic CH$^2$ geometry.
 \end{logicpair}
-\begin{logicpair}{34.3}{\rolelabel{roleOpen}{OPEN TARGET}}
+\begin{logicpair}{34.3}{\rolelabel{roleOptional}{OPTIONAL TARGET}}
 \fol{\text{existence target: }\quad
 \exists r\in\mathcal R\;[D(r)\land\operatorname{GeomCH2}(r)].}
 \textbf{English.} The existence target says that at least one realization both satisfies the datum and has that geometry.
 \end{logicpair}
-\labeltext{Why it follows}The existing chain proves exact return, recursive balance, the quadratic and Euler algebra, the C7 contradiction, conditional boundary dimension, and concrete covering bridges. To compose them into the displayed target, identify the actual evaluation with the two-term boundary return, identify its complete absorber with the generated line, and connect that same boundary to the geometric classification and count.
-\labeltext{Connection to review}These are connection obligations visible in the current signatures, not proposed extra axioms. This review found no single active theorem discharging the complete displayed selection and realization targets from \texttt{ClosureProposal} alone. Each obligation should be matched to an existing proof or a specific construction before new premises are introduced.
-\labeltext{Discussion}After agreeing on Steps 01--02, which existing theorem should provide the first concrete realization bridge?
+\labeltext{Why it follows}The companion \texttt{IsotropicSelection.lean} already proves \nolinkurl{dimension_two_from_existing_euler}. For $d\ge2$, uniform horizontal covariance gives $Q=\operatorname{diag}(\alpha,\beta,\ldots,\beta)$. The existing nonzero Euler quadratic gives $\alpha^2=\beta^2=-\omega^2$. Determinant-one preservation throughout that same Euler flow gives $\alpha+(d-1)\beta=0$. Therefore $(d-1)^2=1$, so $d=2$. Its next theorem derives complete horizontal factorization.
+\labeltext{Connection to review}The direct matrix route has no separate full-geometric-response, exhaustion or C7 premise. Its remaining supplied conditions are horizontal covariance and determinant-one flow for the represented Euler generator. The companion is checked separately and is outside the active import closure. The formulas above still describe intended endpoints; their particular interface names do not have to occur in the proof.
+\labeltext{Discussion}Which existing symmetry and determinant results supply the two conditions for this same Euler flow?
+\clearpage
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 SUPPLEMENT\quad DIAGNOSTIC}
+\phantomsection\label{supplement:dynamic}\pdfbookmark[1]{Dynamic kernel defects: examples and generalization}{dynamic-defects}
+\pagetitle{Dynamic kernel defects}
+\labeltext{Purpose and setup}
+The higher-dimensional examples expose a conflict between common horizontal action, trace balance and exact Euler return. Here $n\ge2$, $B^n$ is the complex unit ball, and $K_n(z,w)=(1-\langle w,z\rangle)^{-(n+1)}$ is its fixed canonical kernel. The subscript identifies the candidate dimension; it does not introduce another kernel within a realization. Use one-based coordinates and $x=e_2/2\in B^n$.
+
+\begin{logicpair}{D.1}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\begin{gathered}
+Q_n=i\,\operatorname{diag}\!\left(1,-\frac1{n-1},\ldots,-\frac1{n-1}\right),\\
+E_n(t)=\cos t\,I+\sin t\,Q_n.
+\end{gathered}}
+\textbf{English.} This tested return balances one distinguished phase rate against a common rate on its entire orthogonal complement. Every coordinate participates. At $t=\pi/2$, the return is $Q_n$.
+\end{logicpair}
+
+\begin{logicpair}{D.2}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n\ge2\;\forall t\in\mathbb R\quad
+[n>2\land\sin t\ne0\ \Rightarrow\ \cos^2t+\sin^2t/(n-1)^2<1].}
+\textbf{English.} Above dimension two, every nontrivial Euler time contracts horizontal lengths. The displayed quantity is their squared gain. In dimension two it equals one.
+\end{logicpair}
+\textbf{Lean status.} \refcode{IsotropicEulerDefect.horizontal_gain_lt_one} (line 102) proves the general inequality for $a^2+b^2=1$, $b\ne0$ and $h>1$; here $a=\cos t$, $b=\sin t$, $h=n-1$.
+
+\begin{logicpair}{D.3}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\begin{gathered}
+K_3(Q_3x,Q_3x)=\frac{256}{625}K_3(x,x),\\
+K_4(Q_4x,Q_4x)=\frac{14348907}{52521875}K_4(x,x).
+\end{gathered}}
+\textbf{English.} The tested CH$^3$ and CH$^4$ returns change the kernel at this interior probe. Both ratios are strictly below one. The corresponding CH$^2$ return preserves the kernel at every pair.
+\end{logicpair}
+\textbf{Lean status.} Exact results: \refcode{CH2_exact} (line 43), \refcode{CH3_ratio} (66), \refcode{CH3_defect} (72), \refcode{CH4_ratio} (90), \refcode{CH4_defect} (96), and \refcode{probe_in_ball} (113), all in \refcode{IsotropicEulerDefect.lean}.
+
+\begin{logicpair}{D.4}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n>2\quad
+0<\frac{K_n(Q_nx,Q_nx)}{K_n(x,x)}=
+\left[\frac{3(n-1)^2}{4(n-1)^2-1}\right]^{n+1}<1.}
+\textbf{English.} The same interior probe detects failure in every higher complex dimension for this return family.
+\end{logicpair}
+\textbf{Status: analytic calculation.} The kernel diagonal gives this formula directly; $(n-1)^2>1$ makes the ratio less than one. Proposition 3 of the kernel-state manuscript proves it, but this complete quantified kernel statement is not yet a standalone Lean theorem. D.2 and the exact cases in D.3 are already checked.
+\clearpage
+
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 SUPPLEMENT\quad CONNECTION}
+\phantomsection\label{supplement:dynamic-connection}\pdfbookmark[1]{From a kernel defect to dimension exclusion}{dynamic-connection}
+\pagetitle{From one defect to dimension exclusion}
+\labeltext{The quantifier that makes one witness enough}
+For a fixed candidate dimension, exact kernel return requires equality at every admitted evaluation pair. In D.5, $T:B^n\to B^n$ is the candidate point action; the comparison uses the same kernel before and after evaluation.
+
+\begin{logicpair}{D.5}{\rolelabel{roleSupport}{SUPPORT}}
+\fol{\begin{gathered}
+\forall T\quad[\exists z,w\in B^n\;K_n(Tz,Tw)\ne K_n(z,w)]\\
+\Rightarrow\neg[\forall z,w\in B^n\;K_n(Tz,Tw)=K_n(z,w)].
+\end{gathered}}
+\textbf{English.} One admitted pair with a nonzero defect disproves exact return for that operator. There is no need to show that every direction or every time fails.
+\end{logicpair}
+\textbf{Status: logical consequence.} This negates universal exactness. Excluding a dimension additionally requires that the datum's operator obey the constraints producing the witness. Failure of an arbitrary chosen evolution alone does not establish that connection.
+
+\begin{logicpair}{D.6}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n>2\quad\neg\exists c\in\mathbb C\;\forall z,w\in B^n\quad
+K_n(Q_nz,Q_nw)=cK_n(z,w).}
+\textbf{English.} For this return there is no global scalar repair: the origin forces $c=1$, while the interior probe requires a different ratio. The factors in D.3--D.4 are local ratios, not one constant multiplying the whole kernel.
+\end{logicpair}
+\textbf{Status: analytic consequence of D.4.} At the origin both kernel values are one. Exactness already fails at the probe; no normalization is introduced or permitted by this argument.
+
+\labeltext{The general algebraic obstruction is already in Lean}
+Horizontal covariance (Step 34) reduces the same represented generator to $\operatorname{diag}(\alpha,\beta,\ldots,\beta)$. Its nonzero Euler quadratic gives $\alpha^2=\beta^2\ne0$. Determinant-one flow supplies $\alpha+(n-1)\beta=0$ by differentiation at zero.
+\begin{logicpair}{D.7}{\rolelabel{roleMain}{MAIN}}
+\fol{\forall n\ge2\;\forall\alpha,\beta\in\mathbb C\quad
+[\beta\ne0\land\alpha^2=\beta^2\land\alpha+(n-1)\beta=0\ \Rightarrow\ n=2].}
+\textbf{English.} A nonzero common Euler rate and the trace balance of that same generator leave exactly one horizontal complex direction, hence complex dimension two.
+\end{logicpair}
+\textbf{Lean status.} \refcode{IsotropicSelection.multiplicity_one_of_balance} (line 71) proves the cancellation; \refcode{dimension_two_of_covariance_trace_quadratic} (84) supplies the matrix theorem. \refcode{dimension_two_from_existing_euler} (235) already transports the established Euler identity through a real-algebra representation.
+
+\labeltext{Connection to review}
+The example shows where to connect the existing proofs: use the same intrinsic generator and its representation for symmetry, Euler return and determinant balance. Trace their existing suppliers before declaring a new datum input. Once connected, D.7 excludes all $n>2$; D.4 provides an explicit defect witness for the tested family. Neither route adds response-exhaustion or restricts the content retained in $\Sigma'$.
+
+\textbf{Scope.} $E_n(t)$ is the two-term test. For $n>2$ it differs from $\exp(tQ_n)$, which preserves the canonical kernel but does not have the required common quadratic rate. This is why the conjunction matters. Both companion files are checked separately from the active import closure; this PDF update changes no Lean proof.
 \clearpage
 \fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 35 / 37 \quad DIAGNOSTIC}
 \phantomsection\label{step:35}\pdfbookmark[1]{Step 35: The CH2 tangent commutators and Euler action}{bookmark:35}
@@ -1314,10 +1406,10 @@ Q^2=-I\land\forall t\in\mathbb R\;e^{tQ}=\cos(t)I+\sin(t)Q.}
 \labeltext{Connection to review}No independent isometry or measure-preservation premise is added. The section/action formula and full whole-state metric readout remain explicit realization evidence; extracting a stored kernel alone does not prove them. The prescription $\mu$ is fixed, with no later normalization adjustment. Identifying it with the manuscript's measure and proving reproduction under it remain open. In particular, this does not identify Hausdorff measure with the thermodynamic density. The concrete reflection check changes the state and preserves a nonconstant kernel-derived weight. This is a preservation bridge, not a completed CH$^2$ selection theorem.
 \labeltext{Discussion}Which existing formula identifies this preserved measure with the measure prescribed by the intended DRK realization?
 \clearpage
-\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}1 OCTOBER 2026}
 \pagetitle{Verification and source scope}
 \labeltext{Checked in this review}
-This edition adds role comments to every indexed active Lean declaration and matching labels throughout the review. Removing those added comment lines recovers the preceding Lean source byte for byte. A fresh full \texttt{make check} validates the labelled sources with warnings treated as errors. Compiled declaration references separately verify the recorded consumers; editorial roles do not change proof status.
+This PDF-only update preserves every Lean source. The completed full \texttt{make check} record is reused after matching current source and check hashes. The two unchanged companions were separately recompiled in the preceding review turn: eight axiom reports for the defect file and sixteen for the dimension file, all using only the allowed axioms.
 
 All 24 check files passed, with 440 declaration axiom reports checked.
 The audit compiles the example/check files with warnings treated as errors and checks the printed dependencies against the existing allowlist: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It rejects \texttt{sorryAx} and unexpected named axioms in the audited theorem reports.
@@ -1326,8 +1418,8 @@ An axiom report is not a premise audit. Theorems with explicit hypotheses can pa
 
 \labeltext{What is embedded in this PDF}
 \begin{itemize}
-\item \texttt{lean-source-snapshot.zip}: the active local Lean sources, toolchain/configuration, and check sources at generation time.
-\item \texttt{source-manifest.json}: SHA-256 hashes of the active sources and the module-to-review-step map.
+\item \texttt{lean-source-snapshot.zip}: the active local Lean sources, toolchain/configuration and checks, plus the two companion sources, their manuscript, supplement text and companion-validation record.
+\item \texttt{source-manifest.json}: SHA-256 hashes of the active and companion sources, supplement, and module-to-review-step map.
 \item \texttt{declaration-index.tsv}: names, kinds, files, and lines for the indexed declarations.
 \item \texttt{review-index.json}: review text with resolved source references.
 \item \texttt{axiom-audit.txt}: the completed proof audit for this Lean revision.
@@ -1342,9 +1434,9 @@ All source paths on the following pages are relative to:
 The review cards give module, declaration, and original line number. The coverage index resolves each module to its path. Line numbers refer to this snapshot and may move after later edits.
 
 \labeltext{What changed}
-The main route is separated from support, bridges, alternative routes, diagnostics and open targets. Step 05 is labelled SUPPORT; its actual use by the recursive balance/conjunction proof is recorded. The special two-term transport wrapper has no named library consumer. This does not make the underlying recursive-variation machinery unused.
+All 137 existing FOL/English pairs are retained. The seven new pairs D.1--D.7 distinguish exact CH$^3$/CH$^4$ Lean examples, the general contraction inequality, the analytic all-dimension kernel ratio, and the proved algebraic dimension obstruction. One failed admitted evaluation is enough for the required operator; the connection from the datum to that operator remains explicit.
 
-All 137 existing FOL/English pairs are retained. A role label describes the use of a line in the argument, not a new premise. The current C7 contradiction remains a proved result; primitive response identification, geometric realization and the complete selection target retain their explicit scope.
+The five interfaces remain OPTIONAL TARGET. The direct matrix route uses the existing Euler quadratic, horizontal covariance and determinant-one flow, without an added response-exhaustion premise. No full selection theorem is claimed by this document update.
 \clearpage
 \pagetitle{Module coverage: DRK}
 {\small\nolinkurl{Drk/Papers/DistinguishedReproducingKernel/}}\par

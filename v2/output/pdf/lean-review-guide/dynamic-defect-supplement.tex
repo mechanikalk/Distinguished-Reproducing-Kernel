@@ -1,0 +1,75 @@
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 SUPPLEMENT\quad DIAGNOSTIC}
+\phantomsection\label{supplement:dynamic}\pdfbookmark[1]{Dynamic kernel defects: examples and generalization}{dynamic-defects}
+\pagetitle{Dynamic kernel defects}
+\labeltext{Purpose and setup}
+The higher-dimensional examples expose a conflict between common horizontal action, trace balance and exact Euler return. Here $n\ge2$, $B^n$ is the complex unit ball, and $K_n(z,w)=(1-\langle w,z\rangle)^{-(n+1)}$ is its fixed canonical kernel. The subscript identifies the candidate dimension; it does not introduce another kernel within a realization. Use one-based coordinates and $x=e_2/2\in B^n$.
+
+\begin{logicpair}{D.1}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\begin{gathered}
+Q_n=i\,\operatorname{diag}\!\left(1,-\frac1{n-1},\ldots,-\frac1{n-1}\right),\\
+E_n(t)=\cos t\,I+\sin t\,Q_n.
+\end{gathered}}
+\textbf{English.} This tested return balances one distinguished phase rate against a common rate on its entire orthogonal complement. Every coordinate participates. At $t=\pi/2$, the return is $Q_n$.
+\end{logicpair}
+
+\begin{logicpair}{D.2}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n\ge2\;\forall t\in\mathbb R\quad
+[n>2\land\sin t\ne0\ \Rightarrow\ \cos^2t+\sin^2t/(n-1)^2<1].}
+\textbf{English.} Above dimension two, every nontrivial Euler time contracts horizontal lengths. The displayed quantity is their squared gain. In dimension two it equals one.
+\end{logicpair}
+\textbf{Lean status.} \refcode{IsotropicEulerDefect.horizontal_gain_lt_one} (line 102) proves the general inequality for $a^2+b^2=1$, $b\ne0$ and $h>1$; here $a=\cos t$, $b=\sin t$, $h=n-1$.
+
+\begin{logicpair}{D.3}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\begin{gathered}
+K_3(Q_3x,Q_3x)=\frac{256}{625}K_3(x,x),\\
+K_4(Q_4x,Q_4x)=\frac{14348907}{52521875}K_4(x,x).
+\end{gathered}}
+\textbf{English.} The tested CH$^3$ and CH$^4$ returns change the kernel at this interior probe. Both ratios are strictly below one. The corresponding CH$^2$ return preserves the kernel at every pair.
+\end{logicpair}
+\textbf{Lean status.} Exact results: \refcode{CH2_exact} (line 43), \refcode{CH3_ratio} (66), \refcode{CH3_defect} (72), \refcode{CH4_ratio} (90), \refcode{CH4_defect} (96), and \refcode{probe_in_ball} (113), all in \refcode{IsotropicEulerDefect.lean}.
+
+\begin{logicpair}{D.4}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n>2\quad
+0<\frac{K_n(Q_nx,Q_nx)}{K_n(x,x)}=
+\left[\frac{3(n-1)^2}{4(n-1)^2-1}\right]^{n+1}<1.}
+\textbf{English.} The same interior probe detects failure in every higher complex dimension for this return family.
+\end{logicpair}
+\textbf{Status: analytic calculation.} The kernel diagonal gives this formula directly; $(n-1)^2>1$ makes the ratio less than one. Proposition 3 of the kernel-state manuscript proves it, but this complete quantified kernel statement is not yet a standalone Lean theorem. D.2 and the exact cases in D.3 are already checked.
+\clearpage
+
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 34 SUPPLEMENT\quad CONNECTION}
+\phantomsection\label{supplement:dynamic-connection}\pdfbookmark[1]{From a kernel defect to dimension exclusion}{dynamic-connection}
+\pagetitle{From one defect to dimension exclusion}
+\labeltext{The quantifier that makes one witness enough}
+For a fixed candidate dimension, exact kernel return requires equality at every admitted evaluation pair. In D.5, $T:B^n\to B^n$ is the candidate point action; the comparison uses the same kernel before and after evaluation.
+
+\begin{logicpair}{D.5}{\rolelabel{roleSupport}{SUPPORT}}
+\fol{\begin{gathered}
+\forall T\quad[\exists z,w\in B^n\;K_n(Tz,Tw)\ne K_n(z,w)]\\
+\Rightarrow\neg[\forall z,w\in B^n\;K_n(Tz,Tw)=K_n(z,w)].
+\end{gathered}}
+\textbf{English.} One admitted pair with a nonzero defect disproves exact return for that operator. There is no need to show that every direction or every time fails.
+\end{logicpair}
+\textbf{Status: logical consequence.} This negates universal exactness. Excluding a dimension additionally requires that the datum's operator obey the constraints producing the witness. Failure of an arbitrary chosen evolution alone does not establish that connection.
+
+\begin{logicpair}{D.6}{\rolelabel{roleDiagnostic}{DIAGNOSTIC}}
+\fol{\forall n>2\quad\neg\exists c\in\mathbb C\;\forall z,w\in B^n\quad
+K_n(Q_nz,Q_nw)=cK_n(z,w).}
+\textbf{English.} For this return there is no global scalar repair: the origin forces $c=1$, while the interior probe requires a different ratio. The factors in D.3--D.4 are local ratios, not one constant multiplying the whole kernel.
+\end{logicpair}
+\textbf{Status: analytic consequence of D.4.} At the origin both kernel values are one. Exactness already fails at the probe; no normalization is introduced or permitted by this argument.
+
+\labeltext{The general algebraic obstruction is already in Lean}
+Horizontal covariance (Step 34) reduces the same represented generator to $\operatorname{diag}(\alpha,\beta,\ldots,\beta)$. Its nonzero Euler quadratic gives $\alpha^2=\beta^2\ne0$. Determinant-one flow supplies $\alpha+(n-1)\beta=0$ by differentiation at zero.
+\begin{logicpair}{D.7}{\rolelabel{roleMain}{MAIN}}
+\fol{\forall n\ge2\;\forall\alpha,\beta\in\mathbb C\quad
+[\beta\ne0\land\alpha^2=\beta^2\land\alpha+(n-1)\beta=0\ \Rightarrow\ n=2].}
+\textbf{English.} A nonzero common Euler rate and the trace balance of that same generator leave exactly one horizontal complex direction, hence complex dimension two.
+\end{logicpair}
+\textbf{Lean status.} \refcode{IsotropicSelection.multiplicity_one_of_balance} (line 71) proves the cancellation; \refcode{dimension_two_of_covariance_trace_quadratic} (84) supplies the matrix theorem. \refcode{dimension_two_from_existing_euler} (235) already transports the established Euler identity through a real-algebra representation.
+
+\labeltext{Connection to review}
+The example shows where to connect the existing proofs: use the same intrinsic generator and its representation for symmetry, Euler return and determinant balance. Trace their existing suppliers before declaring a new datum input. Once connected, D.7 excludes all $n>2$; D.4 provides an explicit defect witness for the tested family. Neither route adds response-exhaustion or restricts the content retained in $\Sigma'$.
+
+\textbf{Scope.} $E_n(t)$ is the two-term test. For $n>2$ it differs from $\exp(tQ_n)$, which preserves the canonical kernel but does not have the required common quadratic rate. This is why the conjunction matters. Both companion files are checked separately from the active import closure; this PDF update changes no Lean proof.
+\clearpage

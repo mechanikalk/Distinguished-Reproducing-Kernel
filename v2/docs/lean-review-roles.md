@@ -13,13 +13,17 @@ This is a reading and dependency guide. Roles do not change any theorem, hypothe
 | **SUPPORT** | A definition, calculation, or proof helper used to establish or express other results. Keep its details outside the shortest conceptual reading path; support does not mean dispensable. |
 | **ALTERNATIVE** | A sufficient route with additional or different hypotheses. It is retained for reference and is not another requirement imposed on the datum. |
 | **DIAGNOSTIC** | A candidate calculation, test model, obstruction, or audit of a proposed inference. It is not a universal selection result. |
-| **OPEN TARGET** | A named goal or requirement interface whose intended full-datum instantiation remains to be established. A definition is not a proof of the target. |
+| **OPTIONAL TARGET** | Optional bookkeeping for one necessity/selection proof route. These interfaces are not mandatory intermediate results or additional hypotheses. Their definitions do not assert a proof of the displayed endpoint. |
 
 ## Recommended reading
 
-For the central algebraic argument, read Steps 01-04, 12-15, 18-19 and 23, then inspect the complete selection target in Step 34. This is a conceptual route, not a claim that every realization input has been discharged. Step 11 is the fixed-measure normalization branch. Steps 07 and 16 explain the current actual-history derivation of balance and scalar conclusions. The BRIDGE steps identify what must connect those results to the same intended realization.
+Read Steps 01-04 for the datum and actual recursion, then 12-15 for the return invariant and Euler algebra. Step 34 describes optional target bookkeeping and the separate symmetry/Euler/determinant dimension route; its target interfaces are not mandatory prerequisites. Steps 18-19 and 23 retain the C7-based route. Step 11 is the fixed-measure normalization branch. Steps 07 and 16 explain the current actual-history derivation of balance and scalar conclusions.
+
+The checked companion `output/pdf/kernel-state-tests/IsotropicSelection.lean` proves `dimension_two_from_existing_euler`: the established nonzero Euler quadratic, horizontal covariance and determinant-one flow for the same representation imply matrix dimension two. Complete horizontal factorization follows afterwards. No separate full-geometric-response or exhaustion premise occurs in this theorem. The companion is outside the active Drk import closure; connecting the supplied symmetry and determinant facts is the next task on that route.
 
 Step 05 is SUPPORT: admitted curves and derivative transport support the recursive response proof. Ordinary state reproduction already appears in Step 04. The particular local two-term derivative wrapper is an available helper, not an added selection requirement.
+
+Response retained in Sigma-prime is the actual successor component. It is not an assertion that every produced variation lies in a generated boundary line. A temporal state history and an algebra-generated response orbit are also different constructions. Neither belongs in the direct matrix theorem as an additional hypothesis.
 
 ## Compiler evidence for Step 05
 
@@ -56,6 +60,19 @@ No compiled body-reference path from `joint_recursive_consequences` to this part
 A missing path describes this implementation; it does not prove that every mathematically possible proof can omit the concept.
 
 
+## Direct route: existing suppliers, not new inputs
+
+The [compiled route audit](lean-direct-route-audit.json) finds no state-history, derivative-transport, produced-response, or C7 dependency in either the standalone scalar-return theorem or the direct matrix dimension theorem. This does not erase their actual signature inputs.
+
+| Item | Existing supplier | Treatment |
+| --- | --- | --- |
+| Positive frequency and quadratic identity | C7Euler.returnFrequency_pos and C7Euler.returnFrequency_square extract the existing ScalarConclusions witness. | Derived; reuse, do not resupply independently. |
+| Normalized generator | ConjunctiveReturn.normalized Q omega and normalized_mul. | A definition from the same Q, not a new physical operator or extra hypothesis. |
+| Represented Euler formula | IsotropicSelection.represented_euler_formula transfers the established exponential identity through the existing real-algebra representation. | Derived; no second unrelated flow required. |
+| Trace balance | IsotropicSelection.trace_zero_of_covariance_det_euler. | Derived from the same determinant-one Euler flow and covariance; not an additional assumption. |
+| Complete horizontal factorization | IsotropicSelection.complete_factorization_of_matrix_conditions. | Downstream result of dimension selection; no input exhaustion premise. |
+| Horizontal covariance and determinant-one flow | Supplied hflip/hswap and hdet of dimension_two_from_existing_euler. | Trace existing symmetry/determinant results for this same represented generator before calling either a missing datum requirement. Kernel symmetry alone and a differently represented determinant must not be identified merely by renaming. |
+
 ## Review steps
 
 | Step | Role | Reason |
@@ -65,7 +82,7 @@ A missing path describes this implementation; it does not prove that every mathe
 | 03. Exact return excludes a changed representative | **MAIN** | Exact representative and proper carriage constrain an admitted return. |
 | 04. Histories and the actual recursive state map | **MAIN** | Ordinary histories and state recursion; no derivative transport is needed. |
 | 05. Admitted variations and recursive transport | **SUPPORT** | Technical machinery for differentiating recursion. Used by Steps 06, 07 and 16; the special two-term wrapper is an available helper, not a required selection premise. |
-| 06. The whole produced response is retained | **BRIDGE** | Connects whole-state derivative response to the produced pair and renewed admission. |
+| 06. The whole produced response is retained | **BRIDGE** | Retains the actual produced-state response in Sigma-prime. No rank, cyclicity or generated-line restriction follows from this retention. |
 | 07. Stationary kernel return and response balance | **MAIN** | Stationarity and joint balance feed the scalar-return argument; the recursive version uses Step 05 support. |
 | 08. Analytic evaluation and presentation independence | **BRIDGE** | Connects analytic presentation limits to the actual pair output. |
 | 09. A nonzero complex kernel supplies a real phase line | **BRIDGE** | Supplies a phase tangent in a complex realization; its nonzero joint contribution still needs identification. |
@@ -75,14 +92,14 @@ A missing path describes this implementation; it does not prove that every mathe
 | 13. A preserving flow gives a skew generator | **MAIN** | The kernel-preserving flow gives the skew generator. |
 | 14. The two-term return and its invariant | **MAIN** | The two-term invariant yields quadratic closure from nontrivial exact return. |
 | 15. Complexity and Euler return from the quadratic | **MAIN** | Constructs the return-generated complex algebra and Euler return. |
-| 16. The full conjunction on the actual orbit | **MAIN** | Combines the actual recursive state, balance and scalar results; uses Step 05 support. |
+| 16. The full conjunction on the actual orbit | **MAIN** | Packages scalar conclusions and retained response over the actual state history. This assembly is not a dependency of the standalone scalar theorem or direct matrix dimension theorem. |
 | 17. Which conjunction inputs are actually used? | **SUPPORT** | Audits which inputs supply which conclusions; not an additional mathematical requirement. |
-| 18. C7: what equality is being proved? | **MAIN** | States precisely which response/absorber equality is C7. |
-| 19. The established C7 contradiction and kernel defect | **MAIN** | The established non-C7 defect contradiction on the skew two-term route. |
+| 18. C7: what equality is being proved? | **MAIN** | C7 is equality of a specified boundary subspace and absorber; it is distinct from retaining the whole produced response in Sigma-prime. |
+| 19. The established C7 contradiction and kernel defect | **MAIN** | Established non-C7 defect contradiction for the specified boundary subspace. Its containment premise is local to this route, not a restriction on all produced content. |
 | 20. C7 is connected to the actual recursive return | **BRIDGE** | Applies the contradiction/scalar results at the actual recursive events. |
 | 21. The evaluated-image absorber closes without a size bound | **BRIDGE** | Constructs an evaluated-image absorber and proves its equality, with boundary preservation explicit. |
 | 22. Auditing a proposed single-channel bridge | **DIAGNOSTIC** | Shows why a single-channel premise cannot silently supply the missing primitive identification. |
-| 23. From C7 and Euler action to complex dimension two | **MAIN** | Downstream C7/Euler implication to complex rank one and n=2, with the geometric count explicit. |
+| 23. From C7 and Euler action to complex dimension two | **MAIN** | C7-based dimension route for a generated boundary absorber. Its algebraic orbit and boundary count are not inputs to the direct matrix route. |
 | 24. Concrete factorization in two complex dimensions | **DIAGNOSTIC** | Dimension-specific candidate factorization; not a proof that all admissible realizations have this dimension. |
 | 25. The reverse return and geometric completeness | **SUPPORT** | Inverse/isometry and endpoint tools for geometry after exact return is established. |
 | 26. Exact point kernels, metrics, and a covering | **BRIDGE** | Connects kernel comparisons to metric and covering claims under geometric realization inputs. |
@@ -93,7 +110,7 @@ A missing path describes this implementation; it does not prove that every mathe
 | 31. The scalar Riesz absorber is an optional route | **ALTERNATIVE** | Optional scalar-defect/Riesz construction; not an added DRK necessity. |
 | 32. Earlier quadratic and metric routes | **ALTERNATIVE** | Earlier quadratic/periodic/cyclic routes; preserve their extra inputs and any reused helpers. |
 | 33. Recursive detection and the idempotence diagnostic | **DIAGNOSTIC** | Future-detection and idempotence diagnostics. Their extra hypotheses do not follow merely from exact kernel return. |
-| 34. What a complete selection theorem must connect | **OPEN TARGET** | Names the full selection and existence goals; the current interfaces do not discharge these goals by definition. |
+| 34. Optional target interfaces and a direct route | **OPTIONAL TARGET** | Optional necessity/selection packaging. The direct matrix dimension route uses the established Euler quadratic, horizontal covariance and determinant-one flow; no additional full-response or exhaustion hypothesis is supplied. |
 | 35. The CH2 tangent commutators and Euler action | **DIAGNOSTIC** | Explicit CH2 Lie brackets and dimension; does not establish uniqueness among realizations. |
 | 36. The internal kernel inherits symmetry through reproduction | **BRIDGE** | Connects the kernel inside the state to its evaluated symmetries. |
 | 37. Exact return, whole-state metric, and measure | **BRIDGE** | Connects exact comparisons to the whole-state metric and a fixed measure; intended measure identification remains explicit. |
@@ -108,12 +125,12 @@ A missing path describes this implementation; it does not prove that every mathe
 | C7Euler | 19 | BRIDGE: 4, MAIN: 9, SUPPORT: 6 |
 | CH2LieCommutators | 50 | BRIDGE: 2, DIAGNOSTIC: 10, SUPPORT: 38 |
 | Closure | 18 | MAIN: 10, SUPPORT: 8 |
-| ConjunctiveReturn | 22 | ALTERNATIVE: 2, BRIDGE: 6, MAIN: 8, OPEN TARGET: 1, SUPPORT: 5 |
+| ConjunctiveReturn | 22 | ALTERNATIVE: 2, BRIDGE: 6, MAIN: 8, OPTIONAL TARGET: 1, SUPPORT: 5 |
 | Exhaustion | 16 | ALTERNATIVE: 1, BRIDGE: 1, DIAGNOSTIC: 6, MAIN: 5, SUPPORT: 3 |
 | FixedMeasure | 4 | MAIN: 1, SUPPORT: 3 |
 | GeometricReturn | 18 | BRIDGE: 3, SUPPORT: 15 |
 | History | 13 | MAIN: 4, SUPPORT: 9 |
-| JointResponse | 26 | ALTERNATIVE: 8, BRIDGE: 1, DIAGNOSTIC: 4, MAIN: 3, OPEN TARGET: 4, SUPPORT: 6 |
+| JointResponse | 26 | ALTERNATIVE: 8, BRIDGE: 1, DIAGNOSTIC: 4, MAIN: 3, OPTIONAL TARGET: 4, SUPPORT: 6 |
 | KernelBoundaryResponse | 52 | BRIDGE: 3, DIAGNOSTIC: 13, SUPPORT: 36 |
 | KernelCarriage | 15 | BRIDGE: 7, SUPPORT: 8 |
 | KernelGeometryBridge | 32 | BRIDGE: 23, SUPPORT: 9 |
@@ -428,7 +445,7 @@ The full [TSV index](lean-review-roles.tsv) and [JSON dependency record](lean-re
 | `CH2LieCommutators.Q_flow_eq_geometricFlow` | **BRIDGE** | proved with signature inputs | [line 348](../Drk/Papers/NoFreeParameters/CH2LieCommutators.lean#L348) |
 | `CH2LieCommutators.Q_half_return` | **DIAGNOSTIC** | proved with signature inputs | [line 358](../Drk/Papers/NoFreeParameters/CH2LieCommutators.lean#L358) |
 | `CH2LieCommutators.Q_full_return` | **DIAGNOSTIC** | proved with signature inputs | [line 363](../Drk/Papers/NoFreeParameters/CH2LieCommutators.lean#L363) |
-| `ConjunctiveReturn.C7FromFullConjunction` | **OPEN TARGET** | definition / interface / instance | [line 34](../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean#L34) |
+| `ConjunctiveReturn.C7FromFullConjunction` | **OPTIONAL TARGET** | definition / interface / instance | [line 34](../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean#L34) |
 | `ConjunctiveReturn.normalized` | **SUPPORT** | definition / interface / instance | [line 50](../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean#L50) |
 | `ConjunctiveReturn.normalized_mul` | **SUPPORT** | proved with signature inputs | [line 53](../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean#L53) |
 | `ConjunctiveReturn.scalarMap` | **SUPPORT** | definition / interface / instance | [line 62](../Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean#L62) |
@@ -484,10 +501,10 @@ The full [TSV index](lean-review-roles.tsv) and [JSON dependency record](lean-re
 | `GeometricReturn.eigenrate_square_of_quadratic` | **SUPPORT** | proved with signature inputs | [line 184](../Drk/Papers/NoFreeParameters/GeometricReturn.lean#L184) |
 | `GeometricReturn.signed_rates_of_scalar_conclusions` | **SUPPORT** | proved with signature inputs | [line 203](../Drk/Papers/NoFreeParameters/GeometricReturn.lean#L203) |
 | `GeometricReturn.recursive_surjective_of_scalar_conclusions` | **BRIDGE** | proved with signature inputs | [line 215](../Drk/Papers/NoFreeParameters/GeometricReturn.lean#L215) |
-| `JointResponse.Requirements` | **OPEN TARGET** | definition / interface / instance | [line 32](../Drk/Papers/NoFreeParameters/JointResponse.lean#L32) |
-| `JointResponse.Prior` | **OPEN TARGET** | definition / interface / instance | [line 46](../Drk/Papers/NoFreeParameters/JointResponse.lean#L46) |
-| `JointResponse.Response` | **OPEN TARGET** | definition / interface / instance | [line 50](../Drk/Papers/NoFreeParameters/JointResponse.lean#L50) |
-| `JointResponse.NecessityTarget` | **OPEN TARGET** | definition / interface / instance | [line 56](../Drk/Papers/NoFreeParameters/JointResponse.lean#L56) |
+| `JointResponse.Requirements` | **OPTIONAL TARGET** | definition / interface / instance | [line 32](../Drk/Papers/NoFreeParameters/JointResponse.lean#L32) |
+| `JointResponse.Prior` | **OPTIONAL TARGET** | definition / interface / instance | [line 46](../Drk/Papers/NoFreeParameters/JointResponse.lean#L46) |
+| `JointResponse.Response` | **OPTIONAL TARGET** | definition / interface / instance | [line 50](../Drk/Papers/NoFreeParameters/JointResponse.lean#L50) |
+| `JointResponse.NecessityTarget` | **OPTIONAL TARGET** | definition / interface / instance | [line 56](../Drk/Papers/NoFreeParameters/JointResponse.lean#L56) |
 | `JointResponse.necessity_iff_each` | **SUPPORT** | proved with signature inputs | [line 62](../Drk/Papers/NoFreeParameters/JointResponse.lean#L62) |
 | `JointResponse.from_datum` | **SUPPORT** | proved with signature inputs | [line 76](../Drk/Papers/NoFreeParameters/JointResponse.lean#L76) |
 | `JointResponse.failure_excludes_datum` | **SUPPORT** | proved with signature inputs | [line 84](../Drk/Papers/NoFreeParameters/JointResponse.lean#L84) |
