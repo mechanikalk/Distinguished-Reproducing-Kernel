@@ -5,6 +5,55 @@ main results, bridges, support, alternative routes, diagnostics and open
 targets. The labels describe their role, not whether their realization inputs
 have been discharged. Matching comments appear in every indexed Lean declaration.
 
+October 3 addition: [TraceReturn.lean](../../Drk/Papers/NoFreeParameters/TraceReturn.lean)
+computes the determinant derivative of an arbitrary full matrix response:
+`d(det U)/dt at 0 = trace Q` when `U(0)=I` and `U'(0)=Q`. No common horizontal
+action, covariance, diagonal form, or C7 is used. For a specified block
+decomposition, the trace is `trace A + trace D`, with unrestricted cross-block
+couplings. Those couplings remain in the determinant and can affect higher
+orders.
+
+The existing `trace_zero_of_represented_flow` supplier now calls this general
+derivative and no longer takes horizontal sign-flip or swap conditions. Its
+dimension-selection caller is otherwise unchanged; that caller still uses
+horizontal covariance in the separate dimension-dependent rate argument.
+
+The module connects this derivative to the SAME actual kernel return along
+admitted curves. Given a verified local formula
+`kernelReturn P (γ t) = det(U t) • P.kernel`, exact reproduction and the datum's
+nonzero kernel force `trace Q = 0`; nonzero trace gives actual kernel drift
+arbitrarily close to the return. That return formula is a realization input,
+not a newly asserted datum clause or a consequence proved from proper carriage.
+
+The Hermitian formula `det(U t) * conj(det(U t)) • P.kernel` instead yields
+`Re(trace Q) = 0`. This distinction matters for the existing determinant-kernel
+source, whose transformation law pairs holomorphic and antiholomorphic
+determinant factors (with a reciprocal on the negative branch). A common unit
+phase cancels in that pairing. Identifying a phase-sensitive determinant
+representative with the maintained return is still unresolved; neither trace
+balance alone nor these bridges prove dimension two. The focused checks are in
+[TraceReturnChecks.lean](../../checks/TraceReturnChecks.lean).
+
+October 3 validation: the full `make check` passed (3,092 build jobs,
+26 check files and 463 axiom reports), as did the separate supplier audit
+(26 reports). Only the existing allowed axioms occurred. The original forward
+and contrapositive proof sources were preserved, and all exact arithmetic and
+imported-source checks passed. See the
+[trace-return validation record](../../output/pdf/contrapositive-selection/trace-return-regression.json).
+
+October 2 addition: [CH2BalancedReturn.lean](../../Drk/Papers/NoFreeParameters/CH2BalancedReturn.lean)
+derives the balanced tangent generator `diag(i,-i)` from the existing
+commutator difference `H1-H2`, then proves its quadratic, Euler exponential,
+determinant-one flow and half/full returns. Its declarations have BRIDGE and
+SUPPORT source labels; this addition is not yet included in the earlier review
+PDF or generated declaration index. The [supplier audit](return-supplier-audit.md)
+records its checked connection to the shorter route's matrix conditions and
+the scope of the CH² candidate calculation.
+
+Validation: `make check` passed all 25 check files (451 axiom reports), and the
+separate supplier check passed 26 reports. The exact arithmetic checks also
+passed. See the [balanced-return verification record](../../output/pdf/contrapositive-selection/balanced-return-regression.json).
+
 September 23 source calculation: [kernel boundary factorization](kernel-boundary-factorization.md)
 derives the negative kernel's endpoint response and explicit real return
 coefficients in the source's centered C² geometric chart. It proves C7 for

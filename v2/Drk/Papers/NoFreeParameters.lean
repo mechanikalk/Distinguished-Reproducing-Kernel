@@ -15,3 +15,5 @@ import Drk.Papers.NoFreeParameters.KernelGeometryCover
 import Drk.Papers.NoFreeParameters.KernelGeometryBridge
 import Drk.Papers.NoFreeParameters.KernelGeometryMeasure
 import Drk.Papers.NoFreeParameters.CH2LieCommutators
+import Drk.Papers.NoFreeParameters.CH2BalancedReturn
+import Drk.Papers.NoFreeParameters.TraceReturn

@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.76in,top=0.76in,bottom=0.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,mathtools,microtype,xcolor,booktabs,array,enumitem,fancyhdr,hyperref,needspace}
+\definecolor{ink}{HTML}{203341}
+\definecolor{teal}{HTML}{196D72}
+\definecolor{muted}{HTML}{53616B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={DRK: the minimal selection path},pdfauthor={DRK / FPL v2 review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}DRK / FPL v2\quad|\quad MAIN-PATH AUDIT}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}1 OCTOBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Minimal proof route and connection audit}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=16pt,itemsep=4pt,topsep=3pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\LARGE\color{ink}#1}\par\vspace{8pt}}
+\newcommand{\labeltext}[1]{\par\Needspace{3\baselineskip}{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\code}[1]{{\small\ttfamily\nolinkurl{#1}}}
+\newenvironment{pair}[1]{\par\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}\textbf{\color{teal}FOL #1}\par}{\end{minipage}\par\vspace{3pt}}
+\begin{document}\color{ink}
+\pdfbookmark[0]{The shortest dimension argument}{minimal}
+\titleline{The minimal selection path}
+\textbf{Assessment.} The final dimension implication is proved. The current Lean development does not yet provide a closed theorem from the full DRK datum alone to CH$^2$. The remaining issue is connecting the actual return and its representation to the hypotheses already visible in the dimension theorem. This audit adds no datum clauses.
+
+\labeltext{Keep one generator throughout}
+Let $Q$ denote the same generator in the kernel transport and in its specified candidate representation. A representation map must carry its algebraic identities; it is not an independent choice of a second generator. Within a CH$^n$ candidate, the matrix acts on that candidate's complex $n$-dimensional representation. The output is a dimension statement about that representation.
+
+\begin{pair}{M.1}
+\[
+\begin{gathered}
+T=aI+bQ,\quad Q^*=-Q,\quad b\ne0,\quad Qu\ne0,\quad\operatorname{Ret}_K(T)\\
+\Longrightarrow\ \exists\omega>0:\ Q^2=-\omega^2 I.
+\end{gathered}
+\]
+\textbf{English.} Exact nontrivial two-term kernel return forces a common nonzero quadratic rate. The quadratic relation and frequency are results, not new selection assumptions.
+\end{pair}
+\textbf{Lean:} \code{ReturnInvariant.negative_quadratic_of_return} (line 129). Skewness comes from \code{skew_of_kernel_flow} (74); the existing joint balance supplies $Qu\ne0$ when its nonzero phase contribution is connected.
+For the remaining steps, choose time units so that $\omega=1$. This rescales the generator's time parameter, not the maintained kernel.
+
+\begin{pair}{M.2}
+\[
+\text{horizontal covariance of }Q\quad\Longrightarrow\quad
+Q=\operatorname{diag}(\alpha,\beta,\ldots,\beta).
+\]
+\textbf{English.} The distinguished complex direction has one rate, and symmetry forces a common rate on its orthogonal complement. This is covariance of the generator, not just preservation of kernel comparisons.
+\end{pair}
+\textbf{Lean:} \code{IsotropicSelection.axis_form_of_covariance} (42). The checked finite formulation uses horizontal sign flips and swaps.
+
+\begin{pair}{M.3}
+\[
+\begin{gathered}
+U(t):=\cos(t)I+\sin(t)Q,\qquad \det U(t)=1\ \text{near }0\\
+\Longrightarrow\quad\operatorname{tr}Q=\alpha+(n-1)\beta=0.
+\end{gathered}
+\]
+\textbf{English.} Preservation of the determinant representative gives trace balance for this same generator. The local Euler version is checked in this audit; a global evolution theorem is unnecessary for this step.
+\end{pair}
+
+\begin{pair}{M.4}
+\[
+\beta\ne0,\quad\alpha^2=\beta^2,\quad\alpha=-(n-1)\beta
+\quad\Longrightarrow\quad (n-1)^2=1\quad\Longrightarrow\quad n=2.
+\]
+\textbf{English.} The common nonzero rate and trace balance allow exactly one horizontal complex direction. M.1 supplies the equality of squared rates used here. For $n\ge2$, this is the existing checked dimension theorem.
+\end{pair}
+\textbf{Lean:} \code{IsotropicSelection.multiplicity_one_of_balance} (71) and \code{dimension_two_of_covariance_trace_quadratic} (84).
+
+\clearpage
+\pdfbookmark[0]{What is supplied and what must connect}{connections}
+\titleline{The connection audit}
+\labeltext{1. Actual return to the quadratic identity}
+\code{WholeStateResponse.gram_return_of_transition} (line 253) derives exact Gram return from an actual reproductive transition when its action is expressed using that same transport. \code{ConjunctiveReturn.joint_recursive_consequences} (214) connects the recursive action to scalar conclusions.
+
+The latter still receives the actual Gram formula, the local kernel-preserving flow and its derivative, $b\ne0$, the identification of horizontal variation with $Qu$, and a nonzero phase contribution. It derives balance, skewness, the frequency and quadratic relation from that package. It does not construct the entire package from \code{ClosureProposal} alone.
+
+\textbf{What can be deduplicated.} Once \code{ScalarConclusions} is obtained, reuse its frequency, quadratic identity, complex algebra and Euler formula. None should be requested again. A nonzero phase tangent is already proved for a complex positive kernel; its nonzero image in the actual joint return is a separate expression to identify, not another kernel.
+
+\labeltext{2. Carried-kernel symmetry to generator covariance}
+\code{KernelCarriage.symmetry_iff} (66) proves that the kernel read inside the admitted state has exactly the maintained kernel's comparison symmetries. This is an established identification, not an assumed extra symmetry of a second kernel.
+
+The dimension theorem uses commutation of $Q$ with horizontal symmetries and equality of horizontal diagonal entries. No active supplier was found that turns the comparison-symmetry result into those conditions for the actual generator. The existing CH$^4$ rotation diagnostic preserves the canonical kernel while failing this commutation condition. It diagnoses that particular implication; it is not a counterexample to the full DRK datum.
+
+\labeltext{3. The determinant of that same representation}
+\code{ReturnInvariant.det_returnMatrix} (377) proves
+\[
+\det\begin{pmatrix}a&-\omega^2b\\b&a\end{pmatrix}=a^2+\omega^2b^2=1
+\]
+for the established return. This is a real $2\times2$ cyclic matrix. The selection theorem needs the complex determinant of the generator's candidate representation. No supplier identifying these determinant statements was found. The representation and preserved determinant object must be matched before the theorem can consume this result.
+
+\textbf{Scope of this finding.} These are connections required by the current theorem signatures, not a proposal to add independent postulates to DRK. Renaming an object can remove an alias; it cannot change which action or determinant a theorem proves invariant.
+
+\labeltext{The precise closure status}
+In CH$^3$, covariance gives $(\alpha,\beta,\beta)$ and determinant balance gives $\alpha=-2\beta$. The common quadratic would then require $4\beta^2=\beta^2$ with $\beta\ne0$, which is impossible. This exclusion is already proved; it is not the unresolved connection.
+
+The checked endpoint is
+\[
+\text{same nonzero quadratic generator}
++\text{ horizontal covariance}+\text{ trace balance}
+\ \Longrightarrow\ n=2.
+\]
+The preceding connections must still be supplied for the intended datum. Also, the matrix theorem works within a specified complex representation. A full classification over real, complex, quaternionic and octonionic candidates is not formalized by that matrix theorem. Canonical CH$^2$ return examples establish their stated kernel and geometry properties; they are not, by themselves, a full intrinsic-generation existence theorem.
+
+\clearpage
+\pdfbookmark[0]{Reductions and verification}{reductions}
+\titleline{What the minimal path can omit}
+\labeltext{Keep off the dimension calculation}
+\begin{itemize}
+\item \textbf{C7 and absorber identification.} The direct matrix route does not use them. The existing C7 contradiction remains valid on its own route.
+\item \textbf{Full state-history and derivative-transport packages.} Admission and recursion remain part of the datum. The dimension calculation itself is local to a return; history machinery need only be used where it supplies an input to that return.
+\item \textbf{Covering and completeness bridges.} These address geometric continuation and global realization, rather than the scalar cancellation selecting $n=2$.
+\item \textbf{Explicit higher-dimensional defect values.} They explain and test the obstruction, but the general matrix theorem already excludes all higher dimensions satisfying its hypotheses.
+\item \textbf{Separate algebra-dimension, frequency and Euler assumptions.} Reuse the outputs of the proved quadratic-return chain.
+\item \textbf{Target interfaces C1--C7.} They organize goals; their names need not occur in a proof that directly establishes the desired conclusion.
+\end{itemize}
+
+\labeltext{Two reductions checked during this review}
+\textbf{Only the generated algebra needs a representation.} The audit composes the existing \code{ScalarConclusions} with the dimension argument using a representation of $\mathbb R[Q]$. It does not require a finite-dimensional representation of the entire algebra of operators on the RKHS. The frequency and normalized generator are derived from the same $Q$; the kernel is not rescaled.
+
+\textbf{Only local determinant preservation is used.} The trace calculation consumes determinant preservation near the identity. In fact, its key fact is the vanishing first derivative of the determinant there. Requiring a global determinant-one flow is stronger than this calculation needs.
+
+\textbf{Dimension one.} The existing main matrix theorem is parameterized by dimensions $m+2$, so it does not itself test CH$^1$. A separate audit lemma checks that a $1\times1$ matrix with trace zero cannot satisfy $Q^2=-\omega^2I$ for $\omega>0$. This closes the one-dimensional algebraic case under the same quadratic and trace conditions.
+
+\labeltext{Verification and provenance}
+The standalone \code{MainPathAudit.lean} compiles the unchanged matrix companion together with five audit lemmas: the algebraic cancellation, the one-dimensional incompatibility, local determinant-to-balance, dimension selection from local determinant preservation, and the connection from existing scalar conclusions through the generated algebra. It does not modify or enter the active \code{Drk} import closure. Its validation record states the actual compiler results and source hashes.
+
+The active library and both original companions are unchanged by this review. The validation record distinguishes the full project check from the standalone audit. The source archive embedded in this PDF contains the audit, the two original companions and its validation record. A successful conditional proof is not recorded as a proof that its inputs follow from the full datum.
+
+\labeltext{Recommended short reading order}
+Read review Steps 01--04 for the datum, 12--15 for exact return and the quadratic/Euler consequences, then Step 34 and this note's M.1--M.4. Consult Steps 07 and 16 when tracing the balance supplier. The dynamic supplement D.1--D.7 is an explanation of the same obstruction, not an extra premise.
+\end{document}

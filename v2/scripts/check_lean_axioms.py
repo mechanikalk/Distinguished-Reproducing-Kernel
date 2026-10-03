@@ -28,7 +28,9 @@ for path, expected in [("checks/ClosureChecks.lean", 14), ("checks/SelectionChec
                        ("checks/KernelGeometryCoverChecks.lean", 19),
                        ("checks/KernelGeometryBridgeChecks.lean", 28),
                        ("checks/KernelGeometryMeasureChecks.lean", 10),
-                       ("checks/CH2LieCommutatorsChecks.lean", 30)]:
+                       ("checks/CH2LieCommutatorsChecks.lean", 30),
+                       ("checks/CH2BalancedReturnChecks.lean", 11),
+                       ("checks/TraceReturnChecks.lean", 12)]:
     result = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", path],
         cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

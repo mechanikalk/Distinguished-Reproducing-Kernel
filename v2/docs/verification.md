@@ -850,3 +850,28 @@ inspected in six contact sheets; pages 1, 2, 7, 43, 44 and 51 were also inspecte
 at full size. No clipping, overlap, missing glyphs or LaTeX warnings were found.
 The [PDF verification record](../output/pdf/lean-review-guide/review-verification.json)
 records this document-only revision and the reused proof-validation provenance.
+
+October 3, coupled trace connection: `TraceReturn.lean` proves Jacobi's
+determinant derivative at identity for an arbitrary full matrix curve, including
+unrestricted off-diagonal coupling. The existing represented-flow supplier now
+uses this calculation without horizontal sign-flip or swap inputs. Those
+conditions remain in the separate dimension-dependent rate argument.
+
+The new actual-return bridge proves trace zero by comparing the computed
+derivative `trace(Q) • K` with the zero derivative supplied by an admitted
+reproductive branch. It uses the datum's nonzero K and does not fix the whole
+successor state. Its local formula identifying the actual return with
+`det(U) • K` remains explicit. Under that formula, nonzero trace gives kernel
+drift arbitrarily near the return. The common-factor Hermitian formula
+`det(U) * conj(det(U)) • K` instead gives real trace zero. No unconditional
+datum-to-complex-determinant or CH² uniqueness theorem is asserted.
+
+A fresh full `make check` passed: 3,092 build jobs, all 26 check files and
+463 axiom reports. Only `propext`, `Classical.choice` and `Quot.sound` occurred.
+The separate supplier audit passed 26 reports and preserved all earlier route
+source hashes. All 76 imported files and three publication checksums matched;
+the exact arithmetic checks passed for 461 monomial moments, five metric
+determinants, five pair-invariance tests, nine matrices, 45 Jacobians and
+225 ordered kernel pairs. The focused trace checks also passed independently.
+See [the trace-return validation record](../output/pdf/contrapositive-selection/trace-return-regression.json).
+The existing review PDFs were not regenerated in this Lean update.
