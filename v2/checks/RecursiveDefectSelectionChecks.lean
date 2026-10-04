@@ -105,6 +105,8 @@ private theorem admitted_ch2_quarter_with_changing_state :
 #print axioms Drk.FPL.RecursiveDefectSelection.output_defect_excludes_admission
 #print axioms Drk.FPL.RecursiveDefectSelection.future_output_defect_excludes_admission
 #print axioms Drk.FPL.RecursiveDefectSelection.unavoidable_defect_excludes_branch
+#print axioms Drk.FPL.RecursiveDefectSelection.future_parts_failure_excludes_admission
+#print axioms Drk.FPL.RecursiveDefectSelection.parts_constraints_of_admitted_future_output
 #print axioms Drk.FPL.RecursiveDefectSelection.higher_dimension_future_local_defect
 #print axioms Drk.FPL.RecursiveDefectSelection.dimension_two_of_admitted_future_test
 #print axioms Drk.FPL.RecursiveDefectSelection.dimension_two_of_admitted_quarter_test

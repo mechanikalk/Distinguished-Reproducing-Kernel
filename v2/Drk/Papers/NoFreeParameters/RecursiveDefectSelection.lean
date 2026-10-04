@@ -1,5 +1,6 @@
 import Drk.Papers.DistinguishedReproducingKernel.History
 import Drk.Papers.NoFreeParameters.BackwardReturnSelection
+import Drk.Papers.NoFreeParameters.ReturnObstructionUnion
 
 /-!
 One calculated defect in one actual returned kernel excludes that history.
@@ -74,6 +75,67 @@ theorem unavoidable_defect_excludes_branch (P : ClosureProposal Kernel State)
   obtain ⟨s, hs⟩ := B.nonempty
   obtain ⟨j, k, next, readout, hout, hne⟩ := hdefect s hs
   exact future_output_defect_excludes_admission P D B readout j hout hne hs
+
+/-- Apply the union of the two general Gram obstructions to one actual future
+output. The return matrix is arbitrary: no two-term formula, scalar Hermitian
+part, single-pair factorization, dimension bound or C7 is requested.
+
+The local evaluation formula must describe this output of this same action.
+This theorem connects an already calculated obstruction to admission; it does
+not assert that failure of a desired return form supplies an obstruction. -/
+-- Review role: BRIDGE | RecursiveDefectSelection.future_parts_failure_excludes_admission
+theorem future_parts_failure_excludes_admission
+    {n : Type*} [Fintype n] [DecidableEq n]
+    (P : ClosureProposal Kernel State) (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+    (compact : Bool) (p : ℕ) (hp : p ≠ 0)
+    (evaluate : Kernel → (n → ℂ) → (n → ℂ) → ℂ)
+    (R : Matrix n n ℂ) (ε : ℝ) (hε : 0 < ε)
+    {s next : State} {k : Kernel} (j : ℕ)
+    (hout : P.action (orbit P j s) = some (k, next))
+    (hmaintained : ∀ z w, ‖z‖ < ε → ‖w‖ < ε →
+      evaluate P.kernel z w = kernel compact p z w)
+    (houtput : ∀ z w, ‖z‖ < ε → ‖w‖ < ε →
+      evaluate k z w = kernel compact p (R.mulVec z) (R.mulVec w))
+    (hfailure :
+      ReturnReconstruction.selfPart R * ReturnReconstruction.skewPart R ≠
+        ReturnReconstruction.skewPart R * ReturnReconstruction.selfPart R ∨
+      ReturnReconstruction.selfPart R * ReturnReconstruction.selfPart R -
+        ReturnReconstruction.skewPart R * ReturnReconstruction.skewPart R ≠ 1) :
+    ¬ D.admitted s := by
+  obtain ⟨z, w, hz, hw, hdefect⟩ :=
+    (ReturnObstructionUnion.local_kernel_defect_iff_parts_failure compact p hp R ε hε).mpr
+      hfailure
+  apply future_output_defect_excludes_admission P D B (fun l => evaluate l z w) j hout
+  rw [houtput z w hz hw, hmaintained z w hz hw]
+  exact hdefect
+
+/-- Exact recursive admission simultaneously excludes both general Gram
+obstructions for the actual computed return. This proves coupled constraints
+on its own Hermitian and skew parts, not scalarity of either part. -/
+-- Review role: BRIDGE | RecursiveDefectSelection.parts_constraints_of_admitted_future_output
+theorem parts_constraints_of_admitted_future_output
+    {n : Type*} [Fintype n] [DecidableEq n]
+    (P : ClosureProposal Kernel State) (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+    (compact : Bool) (p : ℕ) (hp : p ≠ 0)
+    (evaluate : Kernel → (n → ℂ) → (n → ℂ) → ℂ)
+    (R : Matrix n n ℂ) (ε : ℝ) (hε : 0 < ε)
+    {s next : State} {k : Kernel} (hs : D.admitted s) (j : ℕ)
+    (hout : P.action (orbit P j s) = some (k, next))
+    (hmaintained : ∀ z w, ‖z‖ < ε → ‖w‖ < ε →
+      evaluate P.kernel z w = kernel compact p z w)
+    (houtput : ∀ z w, ‖z‖ < ε → ‖w‖ < ε →
+      evaluate k z w = kernel compact p (R.mulVec z) (R.mulVec w)) :
+    ReturnReconstruction.selfPart R * ReturnReconstruction.skewPart R =
+      ReturnReconstruction.skewPart R * ReturnReconstruction.selfPart R ∧
+    ReturnReconstruction.selfPart R * ReturnReconstruction.selfPart R -
+      ReturnReconstruction.skewPart R * ReturnReconstruction.skewPart R = 1 := by
+  constructor
+  · by_contra hfailure
+    exact future_parts_failure_excludes_admission P D B compact p hp evaluate R ε hε j
+      hout hmaintained houtput (Or.inl hfailure) hs
+  · by_contra hfailure
+    exact future_parts_failure_excludes_admission P D B compact p hp evaluate R ε hε j
+      hout hmaintained houtput (Or.inr hfailure) hs
 
 /-- The higher-dimensional calculation supplies a defect inside any positive
 test ball. Only this future output's evaluated formula on that ball is used;

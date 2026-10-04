@@ -9,6 +9,256 @@ record verified parts of that joint problem; their presentation order is not
 an additional requirement on a solution, and this clarification does not
 change their currently checked hypotheses or assert that selection is closed.
 
+October 4, scalar and pair terms calculated from the explicit signed kernel:
+[KernelMixedResponse.lean](../../Drk/Papers/NoFreeParameters/KernelMixedResponse.lean)
+differentiates the existing `KernelJetCarrier.kernel` at arbitrary valid
+evaluation points. In the current signed convention,
+
+\[
+q=\langle z,w\rangle,\quad D=1+\varepsilon q,\quad
+K_\varepsilon(z,w)=D^{\varepsilon p},\qquad p\geq2.
+\]
+
+The negative branch is the normalized ball Bergman expression when p=n+1;
+the positive branch is the compact polynomial section kernel. The first
+label response and its mixed derivative are proved, rather than supplied
+with differentiability premises. For real directional parameters,
+
+\[
+D_{z,u}D_{w,v}K_\varepsilon
+=A(q)\langle u,v\rangle+B(q)\langle u,w\rangle\langle z,v\rangle,
+\quad
+A=pD^{\varepsilon p-1},\quad
+B=p(p-\varepsilon)D^{\varepsilon p-2}.
+\]
+
+English: the actual mixed kernel response consists of a common scalar
+pairing and one dyadic term built from the same evaluation pair. As an
+operator on u, its matrix is A I+B z w†. This structure therefore has an
+explicit kernel source; it was not chosen as a return ansatz. The only
+negative-branch chart condition is D≠0, where the displayed rational kernel
+is analytic. The coefficients can be complex off the diagonal.
+
+October 4, direct calculation before the optional two-stage route:
+`kernel_mixed_operator` now proves the matrix representation itself. Write
+M=A I+B z w† for this calculated differential, q=⟨z,w⟩ and u=(B/2)z.
+These are abbreviations of the same kernel coefficients and evaluation
+points, not new independent datum objects. With the existing full intrinsic
+generator Q(u,w)=u w†−w u†+tr(u w†−w u†)I, the direct identities are
+
+\[
+\operatorname{selfPart}(M)
+=\operatorname{Re}(A)I+\tfrac{1}{2}(Bzw^\dagger+\overline B wz^\dagger),
+\]
+
+\[
+\operatorname{skewPart}(M)
+=Q(u,w)+i\operatorname{Im}(A-Bq)I.
+\]
+
+English: antisymmetrization recovers the pair formed from the original
+evaluation points. The trace correction in the intrinsic generator is
+retained, and its difference from the actual skew response is an explicitly
+calculated central term. For a nonempty carrier,
+
+\[
+\operatorname{skewPart}(M)=Q(u,w)
+\quad\Longleftrightarrow\quad\operatorname{Im}(A-Bq)=0.
+\]
+
+This equivalence concerns this natural pair. It neither excludes alternative
+pair factorizations nor declares the displayed equality a new DRK axiom.
+The signed kernel supplies the coefficient itself:
+
+\[
+A-Bq=p(1+\varepsilon q)^{\varepsilon p-2}
+       \bigl(1+(2\varepsilon-p)q\bigr).
+\]
+
+The same calculation gives the exact quadratic
+
+\[
+(M-AI)\bigl(M-(A+Bq)I\bigr)=0.
+\]
+
+English: the scalar-plus-dyad response satisfies a computed quadratic with
+complex, evaluation-dependent roots. This is not yet the scalar-square
+quadratic of the nonzero skew generator required by the selection endpoint.
+
+There is also a direct connection to exact kernel return:
+
+\[
+\bigl(\forall x,y:\ K(Rx,Ry)=K(x,y)\bigr)
+\ \Longrightarrow\
+M(Rz,Rw)=R\,M(z,w)R^\dagger.
+\]
+
+`mixed_transport_of_kernel_return` derives this from existing kernel
+rigidity and the explicit coefficients. Thus transport of this mixed
+response is proved, not supplied as an independent covariance assumption.
+This is covariance of the calculated differential under the specified
+kernel-preserving matrix; it is not the older, stronger common horizontal
+action condition. It does not identify M with the finite return R.
+
+| Lean theorem | Status and role |
+| --- | --- |
+| `kernel_mixed_operator` | **proved-conditional / BRIDGE**: derivative matrix from the explicit kernel; only the negative-branch analytic chart restriction is supplied. |
+| `scalarDyad_selfPart`, `scalarDyad_skewPart` | **proved / BRIDGE**: exact algebraic parts, including the symmetric dyad. |
+| `kernel_mixed_skew_generator` | **proved / BRIDGE**: natural intrinsic pair plus the calculated central remainder. |
+| `scalarDyad_skew_generator_iff` | **proved-conditional / BRIDGE**: exact criterion for that natural-pair identification on a nonempty carrier. |
+| `kernel_central_coefficient` | **proved-conditional / BRIDGE**: central coefficient evaluated from the signed kernel on its chart. |
+| `scalarDyad_quadratic` | **proved / BRIDGE**: the mixed response's own quadratic, without a dimension assumption. |
+| `mixed_transport_of_kernel_return` | **proved-conditional / BRIDGE**: exact kernel return implies mixed-response transport. |
+
+The remaining **open** construction calculation concerns the actual finite
+reproductive event on the first-jet carrier, including its coupling to the
+whole state. The directly calculated M is a differential of the kernel;
+the current proofs do not identify it with that finite event. In particular,
+its symmetric dyad and central term cannot be discarded to obtain the
+selection theorem's return form. No kernel normalization has been made.
+
+The fallback audit found no existing two-stage supplier of those equations.
+The recursive tests below renew actual response constraints, but their
+unfolding does not calculate the reproductive event from this M. Under the
+specified kernel-preserving matrix, q and the calculated coefficients are
+unchanged, so repeating that transport alone cannot establish that a
+nonzero central remainder vanishes. This is a statement about that computed
+transport, not a counterexample to the full simultaneous datum. The two-stage
+route remains available if an actual event equation requires it; no
+half-turn or periodic-state condition has been added. Unconditional CH2
+selection remains open.
+
+October 4, two coupled reproductive stages:
+[RecursiveConstraintLoop.lean](../../Drk/Papers/NoFreeParameters/RecursiveConstraintLoop.lean)
+unfolds the existing recursive constraints using the already proved
+`ClosureConnections.transport_cocycle`. Abbreviate the existing successor by
+F, its existing response at Sigma by L_Sigma, and the existing recursive
+constraint space for the specified test C by V_Sigma. These abbreviations
+add no fields to the datum. The two-stage identity is
+
+\[
+v\in V_\Sigma\quad\Longleftrightarrow\quad
+C_\Sigma v=0\ \land\
+C_{F\Sigma}L_\Sigma v=0\ \land\
+L_{F\Sigma}L_\Sigma v\in V_{F^2\Sigma}.
+\]
+
+English: the first event imposes its test; the produced response must pass
+the next event's test; after both events, that transported response must
+again satisfy the same full family of recursive constraints at the new
+state. Both response factors belong to the actual produced history. Whole
+states can evolve throughout. The identity requires no separate recurrence,
+periodicity, scalar-pair or two-term assumption.
+
+The one-stage equality also shows that this is a simultaneous fixed-point
+description of a family of subspaces. Any family obeying its current test
+and renewing itself through the actual response is contained in this full
+recursive constraint family; `closed_family_le_constraintSpace` proves this
+by induction. These identities do not assert that arbitrary tested variations
+are admitted. The existing `variation_mem_recursiveConstraintSpace` supplies
+the implication from actual admitted variations under its verified derivative
+hypotheses. The construction calculation still needed is to show that these
+coupled tests force the scalar pair structure. Unfolding alone does not
+identify the twice-transported test with the original test operator.
+
+October 4, obstruction-union route: the requested target is to prove that
+failure of the return formula forces at least one of the obstructions already
+forbidden by the same joint recursive construction. In logical form,
+
+\[
+\neg\operatorname{ReturnForm}(R)
+\ \Longrightarrow\ \bigvee_i O_i(R),\qquad
+\operatorname{Datum}\ \Longrightarrow\ \bigwedge_i\neg O_i(R).
+\]
+
+The two implications together would force the return formula. The first is
+the coverage claim to prove; it must not be inserted as a new datum clause.
+The obstructions can depend on other parts of the same realization, suppressed
+in the notation above. Their formulas and operators must refer to that same
+realization before taking the union.
+
+Recursion is available in proving this coverage; it is not itself circular
+reasoning. `History.orbit_output` proves exact kernel return at every iterate
+of the actual successor, with no premise that any return already has the
+desired scalar pair form. One sufficient recursive contradiction route is
+
+\[
+\neg\operatorname{ReturnForm}(R_\Sigma)
+\ \Longrightarrow\ \exists j\geq0:\
+\operatorname{Defect}(T_K(F^j\Sigma)),
+\qquad F=P.\operatorname{successor}.
+\]
+
+Here the implication must be proved using the simultaneous constraints on
+that same construction; it is not a new admission condition.
+`future_output_defect_excludes_admission` already excludes such a witness
+anywhere in an admitted history. The label j=0 selects an arbitrary event
+for inspection, not a privileged beginning of reproduction. This is a
+sufficient route; a proof may also use an obstruction to an allowed analytic
+presentation of the whole history. What is not yet established is the
+coverage calculation that rules out scalar-pair failure by one of these
+routes. Reusing an Euler-return theorem whose hypotheses already include
+the desired form does not, by itself, provide that calculation.
+
+[ReturnObstructionUnion.lean](../../Drk/Papers/NoFreeParameters/ReturnObstructionUnion.lean)
+establishes exhaustive coverage of the **canonical-kernel defect component**
+for an arbitrary matrix R. With H and S calculated from R as below, and
+nonzero kernel degree,
+
+\[
+\begin{gathered}
+H=(R+R^\dagger)/2,\qquad S=(R-R^\dagger)/2,\\
+R^\dagger R=I
+\quad\Longleftrightarrow\quad
+(HS=SH)\ \land\ (H^2-S^2=I),\\
+\exists z,w:\ K(Rz,Rw)\ne K(z,w)
+\quad\Longleftrightarrow\quad
+(HS\ne SH)\ \lor\ (H^2-S^2\ne I).
+\end{gathered}
+\]
+
+The local version finds such a defect inside any positive test ball.
+`RecursiveDefectSelection.future_parts_failure_excludes_admission` connects
+either failure to one actual future output. Its companion
+`parts_constraints_of_admitted_future_output` derives both equations
+simultaneously from exact recursive admission and that output's calculated
+local evaluation formula. These results do not assume a two-term return,
+a scalar Hermitian part, a single-pair generator, or dimension two.
+H and S are calculated from the same R, not additional independently chosen
+data. Both equations are used together. Their equivalence to the Gram
+identity is proved in both directions; neither equation states that H is a
+scalar multiple of I or identifies S with the intrinsic pair generator.
+
+The other existing exclusions concern actual scalar/determinant output
+defects (`DeterminantConnections`), incompatible or missing allowed-presentation
+limits (`Analytic`), improper returned carriage (`Closure`), incompatible
+fixed-measure reproduction (`FixedMeasure`), failed actual recursive
+response constraints (`RecursiveResponse`), and failed absorption under its
+specified response construction (`JointResponse`). Each applies with its
+existing construction hypotheses. None is silently made applicable to an
+unidentified return or response by putting it in a disjunction.
+
+**Remaining coverage:** `IntrinsicGeneratorRecovery.twoTerm_iff_recovered_pairBlock`
+characterizes the formula for specified coefficients. For a fixed intrinsic
+pair u,v with nonzero full generator Q, forcing a nontrivial formula requires
+
+\[
+\exists a,b\in\mathbb R:\quad b\ne0\ \land\ H=aI\ \land\
+\operatorname{traceReduced}(S)=b(uv^\dagger-vu^\dagger).
+\]
+
+The existing exclusions have not yet proved that failure of this existence statement
+forces a member of the full obstruction union. The Gram equations are one
+component of the full conjunction; satisfying them alone is not asserted to
+give an admitted DRK realization. In particular, this update does not assert
+that a solution of the full datum can lack the scalar pair structure.
+The source bridge also retains
+the evaluated-output formula for the actual arbitrary R; it derives no
+identification of an unspecified state action with R. Thus this update proves
+and connects one component of the union; unconditional DRK-to-return-form
+coverage and CH2 selection remain open. Existing dimension-obstruction proofs
+are retained intact.
+
 October 4, the direct one-defect connection:
 [RecursiveDefectSelection.lean](../../Drk/Papers/NoFreeParameters/RecursiveDefectSelection.lean)
 connects a single computed kernel defect to the actual recursive history.
