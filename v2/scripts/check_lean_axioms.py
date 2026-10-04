@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Compile the meaningful examples and reject unexpected proof dependencies."""
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import os
 import re
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-for path, expected in [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17),
+checks = [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17),
                        ("checks/ExhaustionChecks.lean", 10),
                        ("checks/DerivationChecks.lean", 23),
                        ("checks/KernelRepresentationChecks.lean", 7),
@@ -30,7 +32,40 @@ for path, expected in [("checks/ClosureChecks.lean", 14), ("checks/SelectionChec
                        ("checks/KernelGeometryMeasureChecks.lean", 10),
                        ("checks/CH2LieCommutatorsChecks.lean", 30),
                        ("checks/CH2BalancedReturnChecks.lean", 11),
-                       ("checks/TraceReturnChecks.lean", 12)]:
+                       ("checks/TraceReturnChecks.lean", 12),
+                       ("checks/ClosureConnectionsChecks.lean", 10),
+                       ("checks/DeterminantConnectionsChecks.lean", 7),
+                       ("checks/BoundaryConnectionsChecks.lean", 10),
+                       ("checks/CommutatorSelectionChecks.lean", 14),
+                       ("checks/DenseCouplingChecks.lean", 6),
+                       ("checks/SpectralMultiplicityChecks.lean", 4),
+                       ("checks/ReturnConstructionConnectionsChecks.lean", 6),
+                       ("checks/IntrinsicDeterminantLineChecks.lean", 12),
+                       ("checks/DeterminantLineFlowChecks.lean", 19),
+                       ("checks/DeterminantEulerReturnChecks.lean", 11),
+                       ("checks/IntrinsicReturnConnectionsChecks.lean", 4),
+                       ("checks/HermitianVolumeConnectionsChecks.lean", 8),
+                       ("checks/CarrierIntertwiningConnectionsChecks.lean", 4),
+                       ("checks/QuadraticCommutatorSelectionChecks.lean", 5),
+                       ("checks/KernelJetTransportChecks.lean", 8),
+                       ("checks/KernelJetCarrierChecks.lean", 4),
+                       ("checks/KernelSectionTransportChecks.lean", 8),
+                       ("checks/KernelJetGeneratorChecks.lean", 16),
+                       ("checks/KernelReturnRigidityChecks.lean", 5),
+                       ("checks/BackwardReturnSelectionChecks.lean", 13),
+                       ("checks/BackwardReturnDiagnosticChecks.lean", 6),
+                       ("checks/ReturnReconstructionChecks.lean", 11),
+                       ("checks/IntrinsicGeneratorRecoveryChecks.lean", 15),
+                       ("checks/CentralBracketObstructionChecks.lean", 5),
+                       ("checks/CommonPhaseReturnChecks.lean", 7),
+                       ("checks/IntrinsicTraceBalanceChecks.lean", 7),
+                       ("checks/IntrinsicGeneratorRecursionChecks.lean", 15),
+                       ("checks/IntrinsicRecursionDiagnosticChecks.lean", 5),
+                       ("checks/RecursiveDefectSelectionChecks.lean", 9)]
+
+
+def check_one(check):
+    path, expected = check
     result = subprocess.run(
         ["lake", "env", "lean", "-DwarningAsError=true", path],
         cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -42,5 +77,13 @@ for path, expected in [("checks/ClosureChecks.lean", 14), ("checks/SelectionChec
     dependencies = {x.strip() for report in reports for x in report.split(",") if x.strip()}
     if free + len(reports) != expected or not dependencies <= allowed or "sorryAx" in result.stdout:
         raise SystemExit("Unexpected axiom report:\n" + result.stdout)
-    print(f"{path}: examples passed; {expected} theorem reports checked; "
-          f"axioms: {', '.join(sorted(dependencies)) or 'none'}.")
+    return (f"{path}: examples passed; {expected} theorem reports checked; "
+            f"axioms: {', '.join(sorted(dependencies)) or 'none'}.")
+
+
+# Checks have independent read-only compiler invocations. Preserve serial
+# execution by default; larger audits may explicitly request bounded workers.
+jobs = max(1, min(4, int(os.environ.get("DRK_LEAN_CHECK_JOBS", "1"))))
+with ThreadPoolExecutor(max_workers=jobs) as executor:
+    for report in executor.map(check_one, checks):
+        print(report, flush=True)

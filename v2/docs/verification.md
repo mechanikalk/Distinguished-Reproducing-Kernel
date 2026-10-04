@@ -875,3 +875,299 @@ determinants, five pair-invariance tests, nine matrices, 45 Jacobians and
 225 ordered kernel pairs. The focused trace checks also passed independently.
 See [the trace-return validation record](../output/pdf/contrapositive-selection/trace-return-regression.json).
 The existing review PDFs were not regenerated in this Lean update.
+
+October 3, full selection audit after checkpoint `ff0cad6`: five additional
+modules connect actual local action/Gram return, nonzero kernel evaluation,
+recursive determinant cancellation, canonical boundary dimension, and a
+computed single-commutator dimension bound. The combined endpoint in
+`ReturnConstructionConnections` defines the represented exponential from the
+existing generator and derives its frequency, quadratic, initial value and
+derivative from existing scalar conclusions. Actual exact determinant return
+then supplies trace balance; the computed commutator image bound and quadratic
+surjectivity give dimension two, including exclusion of dimension one.
+
+The endpoint retains the existing scalar conclusions, the supplied
+representation, an admitted parameter family, the computed commutator identity,
+and the actual determinant-output formula. It does not claim unconditional
+DRK-to-CH² selection. The dense 4×4 diagnostic is a model of reduced matrix
+conditions, not a full DRK countermodel. The existing routes and earlier review
+artifacts remain unchanged apart from extending the umbrella import.
+
+`PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=3 make check` passed: 3,097 build jobs,
+33 check files and 520 axiom reports, including 57 new reports. Only
+`propext`, `Classical.choice` and `Quot.sound` occurred. All 76 imported files
+and three publication checksums matched. Exact arithmetic passed for 461
+monomial moments, five metric determinants, five pair-invariance tests, nine
+matrices, 45 Jacobians and 225 ordered kernel pairs. The checker now permits
+explicit bounded parallel execution; its default remains serial.
+
+See the [full audit PDF](../output/pdf/drk-full-selection-audit.pdf) and
+[verification record](../output/pdf/full-selection-audit/verification.json).
+The PDF has 10 pages and 21 logical-statement/English pairs. It records the
+removed inputs, recursion and contradiction scope, alternative dimension
+argument, residual construction identities, and complete module inventory.
+The final PDF verification record records its visual inspection and embedded
+source/validation attachments.
+
+October 3, intrinsic determinant-line return in general dimension: three new
+modules calculate the induced Hom action, signed determinant characters,
+continuous diagonal stabilizer return and the common Euler determinant.
+`IntrinsicDeterminantLine` derives the tangent action `lam⁻¹ A` from
+`Hom(L,V/L)` coordinates and its determinant `lam^(-(n+1))` when the ambient
+carrier has determinant one. A separate `lam ≠ 0` input is unnecessary.
+`DeterminantLineFlow` computes the character `exp(i t (n+1) sum b)` and proves
+that exact individual nonzero signed-representative return for all times is
+equivalent to `sum b=0`. It also computes the inverse-character cancellation
+and simultaneous Hermitian-pairing invariance in every finite dimension.
+
+`DeterminantEulerReturn` identifies the balanced two-coordinate generator
+with the existing single-commutator construction, retaining every extra
+coordinate. Its common Euler return has determinant `cos(t)^(n-2)` for
+`n>=2`. A quarter turn destroys every nonzero tangent determinant volume in
+dimensions greater than two. Exact volume return for every time is proved
+equivalent to dimension two within this calculated family. The exponential
+keeps the additional coordinates fixed and has determinant one instead.
+This distinction is recorded explicitly; the new results do not assert an
+unconditional identification of this Euler action or individual determinant
+representative with the actual maintained DRK kernel return.
+
+The derivative observation `chi''(0)=2-n` and its local nonzero-time defect
+are recorded as analytic consequences of the proved determinant formula,
+not as additional Lean declarations. They explain why first-order trace
+balance alone misses this common Euler defect.
+
+The full `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=3 make check` passed:
+3,100 build jobs, 36 check files and 562 axiom reports (42 new). Only
+`propext`, `Classical.choice` and `Quot.sound` occurred. All 76 imported
+files and three publication checksums matched. Exact arithmetic passed for
+461 monomial moments, five metric determinants, five pair-invariance checks,
+nine matrices, 45 Jacobians and 225 ordered kernel pairs. The three new
+modules and their focused checks also passed individually with warnings
+treated as errors. Earlier proof sources are preserved; the umbrella import
+and check registry are extended. See the
+[verification record](../checks/intrinsic-determinant-verification.json).
+The earlier PDFs were not regenerated in this calculation update.
+
+October 3, mechanical return connections and stronger commutator argument:
+`IntrinsicReturnConnections` connects the existing represented exponential
+to the calculated balanced common Euler return at its already derived
+frequency. On that branch the existing quadratic yields dimension two and
+determinant one, with no determinant-output, admitted-curve or fixed-volume
+input. `CarrierIntertwiningConnections` transfers the same quadratic through
+an injective real-linear carrier map and its actual intertwining identity;
+it requires neither an abstract algebra representation nor exhaustion of the
+whole RKHS. Real-linearity suffices, so compatibility with a separately chosen
+complex structure is not added.
+
+`QuadraticCommutatorSelection` supplies a stronger result for arbitrary
+single tangent commutators. For any finite complex matrix A, the identity
+`(A + trace(A) I)^2 = c I`, `c != 0`, forces A nonsingular. Otherwise the
+nonzero null vector gives `c = trace(A)^2`, and `-A/(2 trace(A))` would be an
+idempotent of trace `-1/2`. The proved projection trace/rank theorem excludes
+that. For the computed pair block `A=uv†-vu†`, surjectivity and its existing
+two-vector image bound give complex dimension at most two. The dimension-two
+endpoints reuse either the represented quadratic or the same real-linear
+carrier intertwining. They do not request trace balance, determinant output,
+horizontal covariance or a balanced diagonal choice. Dimension exactly two
+retains the candidate lower bound by two; a checked one-dimensional reduced
+algebra example shows that this distinction is necessary. A further check
+excludes a nonzero scalar quadratic for every single tangent commutator in
+complex dimension four.
+
+`HermitianVolumeConnections` supplies an independent actual-kernel route:
+the same evaluated kernel output yields Gram congruence, which fixes
+`conj(det U) det U`. The common Euler defect violates this modulus condition,
+so no identification of K with an oriented complex volume is needed. Its
+actual-event and future-defect endpoints use the existing admitted branch
+and recursion. The actual evaluated action formula and nondegenerate Gram
+evaluation remain explicit construction data.
+
+The remaining construction equation on the strongest route identifies the
+same Q, through the actual injective carrier map, with one computed tangent
+commutator. The audit did not find an existing supplier of that identity in
+the abstract closure, carriage, kernel-realization or canonical Hom modules.
+The new results therefore strengthen and connect the construction-specific
+selection proof; they do not assert unconditional full DRK-to-CH2 selection.
+
+The full `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
+3,104 build jobs, 40 check files and 583 axiom reports (21 new). Only
+`propext`, `Classical.choice` and `Quot.sound` occurred. All 76 imported
+files and three publication checksums matched. Exact arithmetic passed for
+461 monomial moments, five metric determinants, five pair-invariance checks,
+nine matrices, 45 Jacobians and 225 ordered kernel pairs. The four new
+modules and their focused checks also passed individually. Earlier Lean
+proof sources and checks are unchanged; the umbrella import and check
+registry are extended. See the
+[verification record](../checks/return-connections-verification.json) and
+[complete regression log](../checks/return-connections-make-check.log).
+The earlier PDFs were not regenerated in this Lean update.
+
+October 3, the three kernel-jet construction steps:
+`KernelJetCarrier` differentiates both fixed chart kernels pointwise and
+proves that their common first-jet map is real-linear and injective for a
+nonzero exponent. `KernelSectionTransport` calculates section and jet
+transport from the Hermitian coordinate pairing. It retains the raw line
+character and proves its cancellation in the induced relative Hom action.
+`KernelJetGenerator` differentiates the explicit matrix-exponential flow,
+proving the carrier intertwining rather than assuming it. It also derives
+skewness for the single tangent commutator, exact geometric kernel
+invariance, the two determinant-character derivatives, the raw weighted
+jet derivative and the relative determinant-line jet derivative.
+
+The existing dimension theorem is connected using only a quadratic on the
+complete first-jet carrier. No independent carrier/injectivity/intertwining
+or full-section quadratic is requested by this new endpoint. It remains a
+construction-specific implication: selection of the actual single-bracket
+DRK flow and the same-carrier quadratic are not derived here. The explicit
+constant origin section rules out a nonzero scalar quadratic on the entire
+unweighted geometric section action; it is a scope check, not a full DRK
+counterexample. Tests cover the balanced CH2 quadratic, arbitrary single
+commutators in dimensions three and four, off-diagonal unitary transport,
+retained nontrivial phase and a nonunitary dilation defect.
+
+`KernelJetTransport` ports and generalizes the non-arithmetic derivative/core
+lemmas from the parent RH formalization, retaining source attribution but
+using only Mathlib imports. Derivative membership and inherited transport
+are proved recursively. Its weakest generator theorem is vectorwise and
+does not assume a bounded full-section generator. No Selberg or classical
+RH theorem is added as an axiom or used as a hypothesis.
+
+The full `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
+3,108 build jobs, 44 check files and 619 axiom reports (36 new). Only
+`propext`, `Classical.choice` and `Quot.sound` occurred. Source verification
+matched 76 imported files and all three publication checksums. Exact
+arithmetic passed for 461 monomial moments, five metric determinants,
+five pair-invariance checks, nine matrices, 45 Jacobians and 225 ordered
+kernel pairs. Earlier Lean proof sources and checks remain unchanged;
+the two umbrella imports and check registry are extended. See the
+[verification record](../checks/kernel-jet-verification.json) and
+[complete regression log](../checks/kernel-jet-make-check.log).
+The existing PDFs were not regenerated in this Lean update.
+
+October 3, backwards reconstruction from the proposed return:
+`KernelReturnRigidity` derives `RᴴR=I` from exact equality of either explicit
+chart kernel near the origin. `BackwardReturnSelection` derives the
+quadratic on the complete matrix and every first kernel jet from a
+nontrivial real two-term return `R=aI+bQ`. When Q is the calculated nonzero
+single tangent commutator, this selects dimension two within `n≥2`.
+The first-jet endpoint identifies R from its common return formula by
+injectivity. The higher-dimensional defect theorem supplies a witness in
+every neighborhood of the origin. Metric preservation and the carrier
+quadratic are conclusions on this route; the actual common two-term,
+single-bracket DRK construction is still the explicit working hypothesis.
+
+The new diagnostic uses a genuinely off-diagonal CH3 single bracket. Its
+exponential preserves the entire kernel, while its proposed two-term
+quarter return changes the explicit diagonal kernel value from `256/81`
+to `1`. This distinguishes those two operations; it is not a full DRK
+counterexample. Tests also cover the balanced CH2 positive branch, local
+kernel return, a dilation defect, and the excluded trivial-return cases.
+
+The full `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
+3,110 build jobs, 47 check files and 643 axiom reports (24 new). Only the
+permitted standard axioms occurred. All 76 imported source hashes and three
+publication checksums matched; the existing exact ball and matrix tests
+passed. Earlier proof sources and check files remain unchanged. The new
+modules, umbrella imports, registry and review notes are the additions.
+See the [verification record](../checks/backward-return-verification.json)
+and [full regression log](../checks/backward-return-make-check.log).
+No PDF was regenerated for this follow-up.
+
+October 3, recovery of the full intrinsic generator:
+`ReturnReconstruction` computes the Hermitian and skew-Hermitian parts of
+the same return matrix. `IntrinsicGeneratorRecovery` inverts
+`Q=A+trace(A)I` without dropping the trace contribution. It recovers `bA`
+from a specified real two-term return and proves an equivalence between
+that return formula and identities of its calculated parts. The original
+pair remains connected: multiplying the first vector by real b gives the
+recovered block. A nonbalanced concrete example has `A=diag(i,0)` and
+`Q=diag(2i,i)`, and checks that recovery returns A and that `trace(Q)=3i`.
+
+`IntrinsicTraceBalance` derives dimension two, both zero traces, equality
+of Q with A, and determinant one for the same nontrivial exact two-term
+kernel return, within complex dimensions at least two. The dimension
+theorem retains the full trace correction; the Fin 2 characteristic
+identity and single-pair scalar obstruction then force trace cancellation.
+No trace-zero or determinant-one premise is added. These are consequences
+of the specified actual-return formula, whose derivation from the complete
+DRK operation remains open. An endpoint's skew part is not identified with
+the infinitesimal generator of an unspecified flow.
+
+`CommonPhaseReturn` separately wires the earlier geometric phase formula to
+the actual first jets. `CentralBracketObstruction` proves that its nonzero
+central generator cannot be one full intrinsic pair generator in dimension
+at least two. This support calculation does not replace the full generator
+used by the selection argument and is not a counterexample to the full DRK
+datum. The old proof sources and check files remain intact.
+
+The user's recursive follow-up is connected in `IntrinsicGeneratorRecursion`:
+the current pair supplies its full Q; its computed flow transports that pair;
+recomputing Q returns the identical matrix, including its trace correction.
+The update has forward/backward steps, composes at added times, and iterates
+at accumulated time. The complete canonical kernel returns at each step
+and along the accumulated transport. Fifteen focused axiom reports cover
+these identities. No equality to the complete DRK state-to-pair operation
+is asserted merely by defining the geometric update.
+
+Five focused diagnostic reports test the full dense CH3 generator
+`Q=iI+(i/3)J`, where J is the all-ones matrix. Its trace is 4i, every
+off-diagonal entry is nonzero, and its explicit left inverse proves
+injectivity. Its flow preserves the complete kernel and recursively
+regenerates Q, but has no nontrivial real two-term event. The earlier
+recursive theorem's `hgram` already contains the two-term formula; its Euler
+supplier depends on the resulting quadratic. These checks identify that
+logical dependency without claiming a complete DRK counterexample.
+
+Validation passed in two stages. The full
+`PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` run covered 52 check
+files and 688 theorem reports, the 76 imported sources, three publication
+checksums, and all existing exact ball and matrix regressions. The recursive
+follow-up, added while that run was in progress, passed its two focused
+check files with 20 further reports and warnings treated as errors. A final
+`lake build` passed with all six new modules imported (3,116 jobs).
+Together these cover all 54 currently registered check files and 708
+reports, using only the permitted standard axioms. No older proof source
+or older check file changed between the stages. The source-hash comparison
+and exact validation stages are recorded in
+[intrinsic-recovery-verification.json](../checks/intrinsic-recovery-verification.json),
+with the [regression log](../checks/intrinsic-recovery-make-check.log),
+[recursive check output](../checks/intrinsic-recursion-focused.log), and
+[final build log](../checks/intrinsic-recursion-build.log). No PDF was
+regenerated for this update.
+
+October 4, one actual defect and dimension selection:
+`RecursiveDefectSelection` connects one unequal kernel readout to the exact
+output of the actual state-to-pair action. One future mismatch excludes
+admission of the original state by the existing recursive history theorem.
+Branch exclusion obtains an admitted state from branch nonemptiness, and
+allows the defect readout to vary with that state and event. It requires no
+injectivity of the evaluator and no equality between input and successor.
+
+The higher-dimensional endpoint now consumes the existing local defect
+witness and an evaluated-output calculation on a small ball at just one
+actual future event. It concludes dimension two among candidates n≥2 by
+contradiction at that single witness. The quarter-return specialization
+derives nonzero Q from exactness; it does not request a separate nonzero
+response premise. No whole-state matrix-action equality, determinant
+condition, trace condition, or response-exhaustion premise is added.
+
+This is a proved connection, not unconditional selection from the datum:
+the actual output's local evaluation formula remains an explicit input.
+Independent audits of v2, the parent formalization and v2-claude found no
+supplier without the old `hgram`/quadratic dependency. The checks instantiate
+the CH2 endpoint with a changing successor, distinguish an unadmitted bad
+input from a reproductive branch, and reject vacuous empty-domain branches.
+These test constructions are structural consistency checks, not new claims
+of fully intrinsic DRK realizations.
+
+The complete `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` run
+passed with 3,117 build jobs, all 55 registered Lean check files and 717
+theorem reports, including the nine new reports. Only the permitted
+standard axioms occur. The run also verified 76 imported files, all three
+publication checksums, 461 monomial moments, five Hermitian metric
+determinants, five pair-invariance checks, nine matrices, 45 Jacobians and
+225 ordered kernel pairs. The prior 128 unchanged source hashes and the
+four updated integration/review files are recorded in
+[recursive-defect-verification.json](../checks/recursive-defect-verification.json),
+alongside the [complete log](../checks/recursive-defect-make-check.log).
+No older Lean proof or check file changed, and no PDF was regenerated.

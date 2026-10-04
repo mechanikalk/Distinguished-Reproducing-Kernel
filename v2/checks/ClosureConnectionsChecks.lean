@@ -1,0 +1,12 @@
+import Drk.Papers.NoFreeParameters.ClosureConnections
+
+#print axioms Drk.FPL.ClosureConnections.transport_cocycle
+#print axioms Drk.FPL.ClosureConnections.orbit_property_of_step
+#print axioms Drk.FPL.ClosureConnections.admitted_orbit_curve_of_linear_action
+#print axioms Drk.FPL.ClosureConnections.admitted_variation_iterate_of_linear_action
+#print axioms Drk.FPL.ClosureConnections.transport_return_of_actual_gram
+#print axioms Drk.FPL.ClosureConnections.local_geometry_of_actual_gram
+#print axioms Drk.FPL.ClosureConnections.joint_recursive_consequences_of_local_action
+#print axioms Drk.FPL.ClosureConnections.scalar_kernel_has_nonzero_value
+#print axioms Drk.FPL.ClosureConnections.operator_kernel_has_nonzero_value
+#print axioms Drk.FPL.ClosureConnections.generated_kernel_phase_from_datum

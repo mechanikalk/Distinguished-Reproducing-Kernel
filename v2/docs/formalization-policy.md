@@ -31,6 +31,17 @@ to investigate, not an established construction. See the
 The current `ClosureProposal` interface does not encode complete co-determination and must
 not silently stand in for the full datum in selection or counterexample claims.
 
+The author's October 4 clarification is to solve the datum as one simultaneous
+recursive fixed point. Kernel, generated action, admitted states and renewed
+return constrain the same closed loop; the argument has no distinguished
+starting event or prescribed order in which those objects must be obtained.
+The dimension and the form of the return R are solution quantities of those
+joint constraints. Treat intermediate return formulas as partial calculations
+within that problem, and distinguish the order of Lean lemmas from an asserted
+order of mathematical generation. Completing the formal loop requires proving
+its simultaneous constraints, without introducing a separate initial-event
+requirement or declaring the current partial interface to be the whole datum.
+
 The September 22 kernel-defect shortcut retains that full conjunction. Evaluate
 the defect with the same construction constrained by all prior requirements;
 do not replace the selection problem by the last scalar-return equation.
@@ -90,3 +101,67 @@ a new input. Preserve any actual signature input until its supplier is connected
 Keep imported manuscripts unchanged. Put corrections and proposed replacements
 in the audit or a separately versioned revision. Run `make check` after changing
 Lean or the intake; record actual results and remaining scope.
+
+The October 3 full audit adds a different direct route: a computed single
+tangent commutator, trace balance and the existing nonzero quadratic imply
+the dimension bound without horizontal covariance or C7. The two-vector
+image bound is calculated, not postulated. Identify this commutator with the
+same represented actual generator before applying it to DRK. Lie-algebra
+membership or a sum of commutators is not that identity. A computed actual
+determinant multiplier gives determinant one directly from exact kernel
+return; the multiplier formula itself must be proved for that construction.
+Dense higher-dimensional matrix diagnostics test reduced hypotheses only;
+they are not full DRK counterexamples. Preserve this scope distinction in
+both positive selection claims and negative examples.
+
+The subsequent intrinsic-return connection strengthens that algebraic route:
+the nonzero scalar quadratic of `A + trace(A) I` already forces `A` nonsingular.
+For a single pair block, its computed two-vector image therefore gives
+dimension at most two without trace balance or determinant preservation.
+Dimension exactly two still uses the candidate lower bound by two; the reduced
+algebraic conditions alone permit dimension one. The quadratic can pass through
+an injective real-linear intertwiner of the same operator, without an abstract
+algebra representation or exhaustion of the whole RKHS. This intertwining
+identity must be calculated for the actual intrinsic carrier. The common Euler
+volume defect can also be tested through the Hermitian Gram determinant, so
+that test does not require identifying K with an oriented complex volume.
+
+The subsequent kernel-jet construction derives an injective real-linear
+carrier map from the explicit compact/noncompact kernel and proves its
+geometric transport and differentiated intertwining. These calculated
+geometric identities are no longer supplied hypotheses. Raw determinant-line
+characters and their trace derivatives are retained; their cancellation is
+proved only for the induced Hom from the base line, not used to normalize K.
+The construction-specific dimension endpoint asks for the quadratic only on
+all of these first jets. It does not identify the geometric generator with
+the whole-state DRK generator or establish that DRK chooses one bracket.
+Do not apply a contact-line quadratic to the complete tangent carrier without
+checking its domain. Equally, do not impose a one-frequency quadratic on the
+entire section space: the calculated unweighted geometric lift fixes the
+origin section and has degree-dependent weights. Preserve existing abstract
+scalar theorems while auditing which concrete response space realizes H.
+
+The backwards reconstruction now derives the carrier quadratic from local
+exact kernel return of a specified nontrivial real two-term map `aI+bQ`.
+The same first-jet return formula identifies that map by injectivity. Do not
+continue listing the quadratic or metric identity as separate assumptions
+of this new endpoint. Its explicit construction hypothesis is that the
+actual return has this common form with the calculated single-bracket Q.
+An exact exponential flow is not sufficient to supply it: the checked
+off-diagonal CH3 bracket has an exact exponential kernel symmetry while its
+two-term quarter return has a defect. This remains a diagnostic of the
+intermediate implication, not a full DRK counterexample. No new datum axiom
+or unconditional selection claim is introduced by working backwards.
+
+The full intrinsic generator remains `Q=A+trace(A)I`, with
+`A=u vᴴ-v uᴴ`. Backwards recovery must retain that trace contribution:
+`A=Q-trace(Q)/(n+1) I`. The Hermitian and skew parts calculated from a
+specified return R are not independent operators. Within a verified real
+two-term formula they recover the same Q up to its fixed real coefficient;
+one endpoint alone does not identify an unspecified flow generator.
+Trace reduction is an invertible algebraic calculation, not a proof that
+the reduced block factors as a single pair. The scalar geometric phase
+supplier is kept as support and is not substituted for the full intrinsic
+generator. If trace balance is derived downstream of the nonzero quadratic
+and dimension theorem, label it as a result of that specified return,
+without claiming that the actual DRK return formula has thereby been proved.
