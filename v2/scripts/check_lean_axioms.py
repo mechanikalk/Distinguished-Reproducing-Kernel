@@ -61,10 +61,19 @@ checks = [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17)
                        ("checks/IntrinsicTraceBalanceChecks.lean", 7),
                        ("checks/IntrinsicGeneratorRecursionChecks.lean", 15),
                        ("checks/IntrinsicRecursionDiagnosticChecks.lean", 5),
-                       ("checks/ReturnObstructionUnionChecks.lean", 4),
+                       ("checks/ReturnObstructionUnionChecks.lean", 5),
                        ("checks/RecursiveConstraintLoopChecks.lean", 3),
                        ("checks/KernelMixedResponseChecks.lean", 11),
-                       ("checks/RecursiveDefectSelectionChecks.lean", 11)]
+                       ("checks/RecursiveDefectSelectionChecks.lean", 11),
+                       ("checks/RecursiveReadoutChecks.lean", 5),
+                       ("checks/DirectJetObstructionChecks.lean", 7),
+                       ("checks/ProjectiveKernelTransportChecks.lean", 14),
+                       ("checks/CarriedAnchorFrameChecks.lean", 9),
+                       ("checks/KernelReturnAccelerationChecks.lean", 4),
+                       ("checks/KernelSectionExtensionChecks.lean", 12),
+                       ("checks/GlobalReturnSuccessorChecks.lean", 18),
+                       ("checks/GlobalReturnRealizationChecks.lean", 17),
+                       ("checks/GlobalReturnSelectionChecks.lean", 7)]
 
 
 def check_one(check):

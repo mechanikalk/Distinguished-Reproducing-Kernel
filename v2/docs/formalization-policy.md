@@ -42,6 +42,17 @@ order of mathematical generation. Completing the formal loop requires proving
 its simultaneous constraints, without introducing a separate initial-event
 requirement or declaring the current partial interface to be the whole datum.
 
+The subsequent October 4 clarification requires one return spanning the whole
+admitted configuration. Do not regenerate a different physical operator from
+each piece of content. Carried local frames, tangent matrices, homogeneous
+transport, and section lifts must represent the same action; changing source
+and successor frames can change its coordinate matrix. Transport every part
+with the common action, including the data that regenerates it on the next
+cycle. The independently reseeded pair trial is a diagnostic of a rejected
+construction, not a substitute for this shared return. This clarification does
+not assert that the entire abstract state map is complex-linear or that the
+full section representation has the tangent carrier's two-term quadratic.
+
 The September 22 kernel-defect shortcut retains that full conjunction. Evaluate
 the defect with the same construction constrained by all prior requirements;
 do not replace the selection problem by the last scalar-return equation.
@@ -165,3 +176,29 @@ supplier is kept as support and is not substituted for the full intrinsic
 generator. If trace balance is derived downstream of the nonzero quadratic
 and dimension theorem, label it as a result of that specified return,
 without claiming that the actual DRK return formula has thereby been proved.
+
+The subsequent direct-contradiction review takes the full recursive datum as
+the premise throughout. Do not ask its outputs to prove that premise again.
+Reconstructing a finite two-term return is optional: a contradiction between
+one required actual event and one higher-dimensional obstruction suffices.
+The first-jet quadratic route already bypasses finite-return reconstruction,
+covariance, determinant preservation and C7, provided its quadratic is derived
+on that same carrier. The new direct jet residual is a quadratic residual,
+not yet an actual returned-kernel defect. Exact recursive return proves local
+constancy of every fixed kernel readout along an eventually admitted family,
+without regularity of the family or successor. Calculate the proposed
+residual's connection to that same event; neither moving kernel evaluation
+arguments nor geometric section-label variation alone supplies an admitted
+whole-state variation. These are scope checks on the calculation, not new
+clauses to add to the datum.
+
+The author's subsequent local/global clarification allows different local
+regions or content components of a successor to display different parts of
+the kernel symmetry. Global symmetries may exchange those regions; neither
+each region nor its content must be fixed by every symmetry. Preserve the
+distinction between the carried kernel geometry and the evolving whole state.
+For a line-valued kernel, retain the prescribed chart and fiber transport when
+expressing exactness; do not reinterpret a freely chosen scalar normalization
+as transport. Local redistribution of content does not by itself weaken the
+existing one-event exact-return clause. The proposed finite-return variant
+remains under discussion and has not replaced the core datum.

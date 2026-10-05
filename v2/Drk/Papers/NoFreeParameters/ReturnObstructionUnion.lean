@@ -9,8 +9,13 @@ existence of a kernel defect, including a defect in every positive ball.
 
 This exhausts Gram/kernel defects for the specified matrix action. It does
 not assert that these are every DRK obstruction, that H is scalar, or that
-S is the intrinsic generator of one displacement pair. No two-term form or
-such generator identification is supplied as an input.
+S is the intrinsic generator of one displacement pair. The obstruction
+equivalences use no two-term form or such generator identification as input.
+
+The final conditional selection theorem needs only a scalar square for H,
+not scalar H itself, together with the computed identification S = b Q for
+one full intrinsic tangent commutator. These construction identities remain
+explicit; they are not asserted to follow from exact kernel return alone.
 -/
 
 noncomputable section
@@ -94,5 +99,39 @@ theorem local_kernel_defect_iff_parts_failure (compact : Bool) (p : ℕ) (hp : p
     have hR := KernelReturnRigidity.unitary_of_local_kernel_return compact p hp R hr
     obtain ⟨hcomm, hbalance⟩ := (unitary_iff_parts R).mp hR
     exact hparts.elim (fun hc => hc hcomm) (fun hb => hb hbalance)
+
+/-- A scalar square of the actual return's Hermitian part is enough for
+selection once its skew part is identified with a nonzero real multiple of
+the full intrinsic tangent generator. No scalar Hermitian part or finite
+two-term return formula is required. The two computed-part identities are
+explicit construction inputs, not consequences assumed from the datum. -/
+-- Review role: ALTERNATIVE | ReturnObstructionUnion.dimension_two_of_local_return_and_selfPart_square
+theorem dimension_two_of_local_return_and_selfPart_square
+    (compact : Bool) (p : ℕ) (hp : p ≠ 0) {m : ℕ}
+    (R : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ)
+    (u v : Fin (m + 2) → ℂ) (a b : ℝ) (ha : a ≠ 1) (hb : b ≠ 0)
+    (hreturn : ∀ᶠ z in 𝓝 (0 : Fin (m + 2) → ℂ),
+      ∀ᶠ w in 𝓝 (0 : Fin (m + 2) → ℂ),
+      kernel compact p (R.mulVec z) (R.mulVec w) = kernel compact p z w)
+    (hskew : skewPart R = (b : ℂ) • CommutatorSelection.tangentGenerator u v)
+    (hselfSquare : selfPart R * selfPart R = (a : ℂ) • 1) : m + 2 = 2 := by
+  have hR := KernelReturnRigidity.unitary_of_local_kernel_return compact p hp R hreturn
+  have hbalance := unitary_parts_quadratic R hR
+  rw [hselfSquare, hskew, smul_mul_assoc, mul_smul_comm, smul_smul] at hbalance
+  have hbC : (b : ℂ) ≠ 0 := by exact_mod_cast hb
+  have hs : (b : ℂ) ^ 2 • (CommutatorSelection.tangentGenerator u v *
+      CommutatorSelection.tangentGenerator u v) = ((a : ℂ) - 1) • 1 := by
+    have hh : (b : ℂ) ^ 2 • (CommutatorSelection.tangentGenerator u v *
+        CommutatorSelection.tangentGenerator u v) + 1 = (a : ℂ) • 1 := by
+      simpa only [pow_two, add_comm] using (sub_eq_iff_eq_add.mp hbalance).symm
+    simpa [sub_smul] using eq_sub_of_add_eq hh
+  have hquad : CommutatorSelection.tangentGenerator u v *
+      CommutatorSelection.tangentGenerator u v = (((a - 1) / b ^ 2 : ℝ) : ℂ) • 1 := by
+    have hi := congrArg
+      (fun M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ => ((b : ℂ) ^ 2)⁻¹ • M) hs
+    simpa [smul_smul, hbC, div_eq_mul_inv, mul_comm] using hi
+  have hc : (((a - 1) / b ^ 2 : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast div_ne_zero (sub_ne_zero.mpr ha) (pow_ne_zero 2 hb)
+  exact QuadraticCommutatorSelection.dimension_two u v _ hc hquad
 
 end Drk.FPL.ReturnObstructionUnion

@@ -31,10 +31,13 @@ import Drk.Papers.NoFreeParameters.CarrierIntertwiningConnections
 import Drk.Papers.NoFreeParameters.QuadraticCommutatorSelection
 import Drk.Papers.NoFreeParameters.KernelJetCarrier
 import Drk.Papers.NoFreeParameters.KernelSectionTransport
+import Drk.Papers.NoFreeParameters.ProjectiveKernelTransport
 import Drk.Papers.NoFreeParameters.KernelJetGenerator
+import Drk.Papers.NoFreeParameters.DirectJetObstruction
 import Drk.Papers.NoFreeParameters.KernelReturnRigidity
 import Drk.Papers.NoFreeParameters.BackwardReturnSelection
 import Drk.Papers.NoFreeParameters.ReturnReconstruction
+import Drk.Papers.NoFreeParameters.KernelReturnAcceleration
 import Drk.Papers.NoFreeParameters.ReturnObstructionUnion
 import Drk.Papers.NoFreeParameters.RecursiveConstraintLoop
 import Drk.Papers.NoFreeParameters.KernelMixedResponse
@@ -43,4 +46,8 @@ import Drk.Papers.NoFreeParameters.CentralBracketObstruction
 import Drk.Papers.NoFreeParameters.CommonPhaseReturn
 import Drk.Papers.NoFreeParameters.IntrinsicTraceBalance
 import Drk.Papers.NoFreeParameters.IntrinsicGeneratorRecursion
+import Drk.Papers.NoFreeParameters.CarriedAnchorFrame
+import Drk.Papers.NoFreeParameters.GlobalReturnSuccessor
+import Drk.Papers.NoFreeParameters.GlobalReturnRealization
+import Drk.Papers.NoFreeParameters.GlobalReturnSelection
 import Drk.Papers.NoFreeParameters.RecursiveDefectSelection

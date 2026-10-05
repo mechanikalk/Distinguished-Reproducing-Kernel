@@ -1,5 +1,1855 @@
 # FPL Lean map
 
+Current status, dimension-variable shared-return connection:
+**the generalized higher-dimensional obstruction is now applied to the actual
+computed action. Every nonempty reproductive branch of this shared-return
+construction has complex dimension two, among candidates of dimension at
+least two. The existing CH2 branch is the surviving instance of the SAME
+constructor.**
+
+The new `FPL.GlobalReturnSelection` keeps the whole-state type, the internal
+kernel projection, the additional carriage condition, and the whole-state
+successor content arbitrary. For the full intrinsic generator
+
+\[
+ Q=A+\operatorname{tr}(A)I,\qquad A=uv^\dagger-vu^\dagger,
+\]
+
+its action calculates the returned kernel by evaluating the kernel INSIDE
+the input state at \(Qz,Qw\). On an admitted state, carriage supplies
+\(K_\Sigma=K_n\). Exact return therefore gives
+
+\[
+ K_n(Qz,Qw)=K_n(z,w).
+\]
+
+The existing generalized obstruction contradicts this in every \(n>2\).
+Only one admitted event is needed; no statement that every conceivable
+operator fails is used. The higher-dimensional proof does not require
+constructing the special two-dimensional companion vector.
+
+The FOL statement, for every intrinsic pair and every additional whole-state
+update in this construction, is
+
+\[
+ \bigl[n\ge2\ \land\ \exists D\,
+       \operatorname{ReproductiveBranch}(P_n,D)\bigr]
+       \Longrightarrow n=2.
+\]
+
+`dimension_two_of_reproductive_branch` proves this directly. Its only
+proof inputs beyond the concrete constructor are the admitted domain and
+its nonempty reproductive branch. It has NO `hact`, `houtput`, nonzero-Q,
+quadratic, determinant, trace-balance, covariance, or response-exhaustion
+premise. Carriage and the action definition discharge the old local-output
+condition. `higher_dimension_no_branch` states the exclusion explicitly.
+
+`ch2_proposal` identifies the ENTIRE dimension-two proposal with the existing
+`GlobalReturnSuccessor.proposal` by `rfl`: kernel, carriage, action, and whole
+successor all coincide. `ch2_branch` then reuses its already constructed
+nonempty recursive branch. The arbitrary successor parameter strengthens
+the exclusion: additional evolving content cannot repair a defective first
+component. It does not introduce a second return for that content.
+
+This closes the dimension-selection connection for the implemented
+shared intrinsic return. The scope remains explicit: its defining action
+uses \(R=Q\). No theorem here says that every unspecified abstract
+`ClosureProposal`, or every flow with generator Q, uses that action.
+Complete DRK co-generation must not be silently replaced by that partial
+interface. No further higher-dimensional counterexamples are needed for
+this construction.
+
+Verification: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
+3,129 build jobs, 67 check files, and 831 dependency reports. The new module's
+seven reports use only the permitted standard Lean axioms. Checks include
+the concrete nonempty CH2 branch, exclusion in every higher dimension,
+evolving whole-state content, a computed zero output from a zero internal
+kernel, and retention of the full trace correction. Imported-source and
+exact numerical checks also passed. The complete record is
+`checks/global-return-selection-verification.json`, with the full log in
+`checks/global-return-selection-make-check.log`.
+
+October 4, constructive identification of the global successor:
+**the shared action is now the actual successor of an explicitly constructed
+closure proposal, with kernel exactness and recursive admission proved**.
+This construction needs no supplied `hact` equality. It does not identify
+an arbitrary pre-existing `P.action` with the global action by assumption,
+and it does not assert that the complete DRK datum uniquely forces this
+realization. Dimension selection within its dimension-variable constructor
+is now supplied by `GlobalReturnSelection` above.
+
+There are three connected parts to the calculation.
+
+**One operator on the entire generated section space.** Starting with the
+computed section images \(\psi_z\), the new
+`DRK.KernelSectionExtension` constructs the operator on the existing RKHS.
+Exact Gram return makes all finite linear relations between kernel sections
+hold between their images; the dense kernel span gives a unique continuous
+linear extension. No Hilbert operator or isometry is supplied as an input.
+For the geometric action, the images are
+
+\[
+ \psi_z=\overline{\mu_G(z)}\,k_{\phi_G z}.
+\]
+
+The already calculated weighted kernel covariance gives their Gram identity.
+The inverse label action and nonzero line factors make the extension onto.
+The evaluation theorem derives, for EVERY section \(a\),
+
+\[
+ \mu_G(z)(U_Ga)(\phi_Gz)=a(z),\qquad
+ (U_Ga)(x)=\mu_G(\phi_G^{-1}x)^{-1}a(\phi_G^{-1}x).
+\]
+
+The cocycle identifies the factor with \(\mu_{G^{-1}}(x)\).
+This connects the completed Hilbert operator to the same explicit weighted
+pullback used in the carrier calculations; it is not a second operator
+chosen to agree only on test sections. The extension's covariance hypothesis
+is a construction identity supplied by the geometric kernel calculation,
+not an added DRK postulate. The theorem works in an existing realized RKHS;
+it does not separately formalize the analytic Bergman-space construction.
+
+**An explicit whole-state action with a computed first component.**
+`FPL.GlobalReturnSuccessor` implements the anchor-centered quarter event of
+the shared action. The state contains the internal kernel, its carried
+unit determinant phase and unit direction, and arbitrarily indexed content
+in the algebraic span of the SAME signed kernel sections. The companion is
+derived rather than stored as another independent variable. The stored
+phase is the tangent determinant datum \(\delta=\beta^\varepsilon\).
+
+From the distinguished unit frame, calculate ONCE
+
+\[
+ Q=\operatorname{tangentGenerator}(\nu_0,m_0),\qquad
+ Q^2=-I_2,\quad Q^\dagger Q=I_2.
+\]
+
+The concrete quarter event uses the full homogeneous carrier
+\(\operatorname{diag}(Q,1)\). Its line denominator is one in this common
+reference chart, so its section action is the previously derived
+\(U_Qa(z)=a(Q^\dagger z)\). The full carrier's determinant one, inverse,
+signed-form preservation, projective action, and section action are proved
+and connected to that same successor. This orientation is a kernel-compatible
+stabilizer on both signed branches; it is not silently equated to the
+compact transvection bracket, whose source sign is reversed.
+
+For a whole state \(\Sigma=(\kappa,\delta,\nu,(a_i)_i)\), compute
+
+\[
+ \kappa'(z,w)=\kappa(Qz,Qw),\qquad
+ \Sigma'=(\kappa',\delta,Q\nu,(U_Qa_i)_i),\qquad
+ \mathcal T(\Sigma)=(\kappa',\Sigma').
+\]
+
+Every content component uses the same \(Q\). The kernel really occurs
+inside both states. The additional unit direction is proved nonzero, so
+proper carriage is not represented by the proposition `True` or by the
+kernel alone. The algebraic section span is preserved by the actual
+pullback, rather than assuming arbitrary scalar functions are RKHS sections.
+
+The maintained kernel is the explicit signed degree-three kernel. On the
+constructed admitted sector, \(\kappa=K\), the frame is unit, and its
+regenerated generator equals the ONE shared \(Q\). Kernel covariance now
+proves \(\kappa'=K\); the action definition did not assign that answer
+in advance. `actual_successor` identifies this computed update with
+`proposal.successor` directly. The other core theorems prove exact kernel
+return, frame/generator regeneration, and admission of the produced state.
+
+The predecessor is explicit: retain the internal kernel and determinant
+phase, use the companion as the prior direction, and apply the inverse
+section transport to every content component. The forward action returns
+exactly the given state. Together with the seed state this constructs the
+nonempty reproductive branch. `KernelCarriage` is connected to the actual
+internal-kernel field, enabling the existing history, symmetry, and fixed
+kernel-readout theorems to use this branch without fresh admission or renewal
+assumptions.
+
+**The finite update and completed section operator are explicitly connected.**
+`FPL.GlobalReturnRealization` restricts the chart formulas to the actual
+evaluation domain \(X\), through its coordinate map \(c:X\to\mathbb C^2\).
+The analytic realization identifies the maintained signed kernel there with
+the existing RKHS kernel. The label action represents the SAME \(Q\).
+On the noncompact unit ball, that label bijection and its inverse are
+constructed from \(Q\) and \(Q^\dagger\); preservation of the ball is proved.
+No separate ball-action or covariance hypothesis is needed there.
+Kernel covariance is then derived from the already proved unitarity;
+it is not another supplied return condition. The module constructs the
+section operator above and proves both connections:
+
+\[
+ K_{\mathrm{out}}(c(z),c(w))
+   =\langle U_Q k_z,U_Q k_w\rangle,
+ \qquad
+ [\forall x,\ a(x)=a_i(c(x))]\ \Longrightarrow
+ [\forall x,\ (U_Qa)(x)=a_i'(c(x))].
+\]
+
+Here \(a_i'\) is read from the ACTUAL `proposal.successor`, not a separately
+supplied update. The existing `KernelRealization` packages the same kernel
+evaluator. For the noncompact branch this restriction matters: totalized
+chart formulas on all of \(\mathbb C^2\) are not being called the Bergman
+space. Construction of the analytic RKHS is still outside this adapter's
+scope; its kernel realization is explicit. Likewise, the displayed content
+identity applies when the restricted content has an RKHS representative.
+It does not assert that every totalized algebraic section is such a section:
+in the noncompact case a kernel label outside the ball can fail that condition.
+
+The adapter therefore also constructs an analytic admitted sector for the
+SAME proposal and action: every indexed content component must have an RKHS
+representative. This property is proved equivalent before and after the
+successor, using \(U_Q\) forward and \(U_Q^{-1}\) backward. It supplies a
+nonempty reproductive branch with predecessors. On that branch, section
+representatives come from admission, and their continued representation is
+proved rather than assumed anew on each cycle. This is a restriction to
+actual section content in the constructed realization, not another return
+or a new necessity claim about every abstract DRK realization.
+
+**What was constructed, and what was not equated.** The existing manuscript's
+section-projection candidate applies \(P_K\), which is identity on admitted
+RKHS coefficients. The source separately derives \(U_G\) and says it
+commutes with that candidate; it does not claim these two actions coincide.
+The transported candidate has content formula
+
+\[
+ (U_GP_Ka)(z)=\int
+ \mu_{G^{-1}}(z)K(\phi_{G^{-1}}z,w)a(w)\,d\mu_K(w),
+\]
+
+which equals \(U_Ga\) for admitted RKHS content. The new construction is
+therefore an explicit transported candidate, not a proof that the old
+identity projection was secretly this nonidentity return. Source locators:
+`generated-operators.tex`, `eq:section-operator` and `prop:section-projection`;
+`section-state-candidate.tex`, `eq:sec-candidate` and `thm:sec-admission`;
+`anchor-response-transport.tex`, `eq:anchor-exact-section-lift`.
+
+The existence construction uses complex dimension two, the quarter event,
+and the compatible-frame admitted sector. `GlobalReturnSelection` now
+generalizes its computed action and proves that a nonempty reproductive
+branch of that constructor forces dimension two. The finite existence module
+proves chart and algebraic-section identities;
+the RKHS-extension module proves the completion step once the analytic RKHS
+and the same kernel covariance are realized. Neither silently substitutes
+the partial `ClosureProposal` interface for complete kernel/state/operator
+co-generation. Both the concrete successor and its dimension-variable
+selection theorem avoid an `hact` premise. Necessity of this defining action
+for every unspecified full-datum realization is outside these construction
+theorems.
+
+Verification: the final `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check`
+passed: 3,128 build jobs, 66 check files, and 824 dependency reports.
+The three new modules account for 47 reports; all dependencies are within
+`propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx`.
+The checks include changing whole states and nonzero section content,
+arbitrary-cycle transport by the SAME completed operator, and analytic
+admission supplying representatives throughout the recursive history.
+The imported-source verification and all exact ball, matrix, and
+carried-anchor transport checks also passed. See
+`checks/global-return-successor-verification.json` and
+`checks/global-return-successor-make-check.log` for the complete record.
+
+October 4, correction to the return's scope: **one return must act on the
+whole admitted configuration**. The author explicitly rejects separate
+returns reconstructed independently for different pieces of its content.
+The carried frames, tangent action, homogeneous action, and section lift
+must represent that same return. The previous independently reseeded
+quarter-turn example is retained only as a diagnostic of the rejected
+recipe; its discrepancy is not an obstruction to a shared CH2 return.
+
+**Generate once, act everywhere.** In the carried reference frame, form the
+single generator from the determinant companion as below, and retain its
+full homogeneous return \(G_t\). Every section and every anchor is then
+transported by that same \(G_t\). Other carried frames are data to transport,
+not new occasions to choose a physical generator. The required scope is
+
+\[
+ \exists G\;\forall z,w:\quad
+ \mu_G(z)\overline{\mu_G(w)}
+ K(\phi_Gz,\phi_Gw)=K(z,w),
+ \qquad \mu_G(z)=d_G(z)^{\varepsilon p}.
+\]
+
+Here the realization fixes the signed kernel, exponent, pairing, and line
+factor. For the present CH2/CP2 section calculation \(p=3\).
+This is a single action with exact comparisons across all its inputs.
+Checking each input against an independently changed \(G_z\) does not
+establish it. The displayed condition concerns the section realization;
+it is not a new assertion that the entire abstract whole-state map must
+be complex-linear.
+
+The source's single section action is
+
+\[
+ (U_Gf)(z)=\mu_{G^{-1}}(z)f(\phi_{G^{-1}}z),\qquad
+ U_G k_w=\overline{\mu_G(w)}k_{\phi_Gw}.
+\]
+
+The first formula acts on every section, not just the one used to identify
+the carried frame. It determines the produced section content of the whole
+configuration at once. The inverse and cocycle give
+\(U_GU_H=U_{GH}\); for the fixed generated flow,
+\(U_{G_t}^{\,j}=U_{G_{jt}}\). The generating frame travels with the
+whole configuration and regenerates its generator along this orbit.
+The construction does not reset that generator from each other content item.
+
+**Different frame matrices can describe the same return.** If \(C_w\)
+centers an input anchor and \(w'=\phi_Gw\), the representation between
+centered input and output frames is
+
+\[
+ L_w(G)=C_{w'}G C_w^{-1},\qquad
+ C_{w'}^{-1}L_w(G)C_w=G.
+\]
+
+Every such matrix reassembles to the identical \(G\). In particular, a
+moving anchor requires its produced frame \(C_{w'}\); using \(C_w\)
+on both ends would instead describe a fixed chart, not a recentered output.
+For successive returns,
+
+\[
+ L_w(GH)=L_{\phi_Hw}(G)L_w(H),\qquad
+ U_{C_{w'}}U_G=U_{L_w(G)}U_{C_w}.
+\]
+
+The section factors travel with these equations. If
+\(y=\phi_{C_w}x\), then
+
+\[
+ \mu_{L_w(G)}(y)=
+ \mu_{C_w^{-1}}(y)\mu_G(x)\mu_{C_{w'}}(\phi_Gx).
+\]
+
+Thus local frame changes do not introduce separate returns or adjustable
+kernel multipliers. In a common tangent carrier, a passive unitary frame
+\(F_i\) represents the fixed generator by \(F_i^\dagger QF_i\).
+Replacing that matrix by the same numerical quarter-turn \(J\) in every
+frame would produce different physical operators \(F_iJF_i^\dagger\).
+Those agree only when the frame transitions commute with \(J\); this is a
+test of that attempted reseeding prescription, not a restriction on
+legitimate coordinate changes.
+
+**The earlier phase test passes with the one shared return.** Let
+\(Q=J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\)
+be generated once. Its quarter return sends
+
+\[
+ e_1\longmapsto-e_2,\qquad
+ ie_1\longmapsto-ie_2.
+\]
+
+Consequently the nonreal comparison
+\(\left(16/(25-9i)\right)^3\) is returned unchanged. The earlier
+independent construction instead used \(Q_{ie_1}=-J\) for the second
+input, sending it to \(+ie_2\) and conjugating the comparison. That
+was a change of physical return between inputs. The shared return also
+passes arbitrary probe-pair comparisons and repeated-cycle tests.
+
+**The associated compact dual can use the same action.** If that associated
+geometry is retained, the one base return induces
+
+\[
+ (w,[s:v])\longmapsto
+ \bigl(\phi_G(w),[s:D\phi_G|_w\,v]\bigr)
+ \quad\text{on}\quad
+ \mathbb P(\underline{\mathbb C}\oplus T^{1,0}\mathrm{CH}^2).
+\]
+
+The derivative preserves the tangent Hermitian metrics at source and
+successor, hence the compact metric in each fiber. Composition is the
+chain rule. This supplies no independent compact-fiber return and does
+not declare the bundle to be the required whole-state format. It also does
+not assert that a general SU(2,1) matrix preserves the fixed Fubini--Study
+kernel on the underlying global projective CP2.
+
+**Existing Lean already has the shared-action quantifiers.**
+`KernelSectionTransport.kernel_unitary_invariant` uses one matrix for all
+point pairs, and its `pullback`/`weightedAction` is one linear map on
+functions. `ProjectiveKernelTransport.kernel_covariance` and
+`chartPullback_section` use one full carrier for all sections; its
+composition theorems retain all line factors.
+`KernelTransport.adjoint_comp_eq_id` and `inner_preserved` extend exact
+kernel-section comparisons to the entire generated Hilbert space through
+the density of kernel sections. They assume one continuous linear section
+operator; they do not already construct the explicit canonical-RKHS lift.
+The manuscript supplies that lift analytically. No new conditional Lean
+wrapper was added for this correction.
+
+The remaining identification is between this one represented action and
+the complete reproductive successor. The carried-frame construction alone
+does not prove uniqueness of the global action or dimension selection.
+The numerical regression now includes eight shared-return checks, sixteen
+shared kernel-pair checks, and four passive-frame compatibility checks.
+All pass. See `checks/single-return-transport-verification.json`.
+
+October 4, carried-anchor reconstruction: **the anchor already supplies the
+missing second tangent input in the CH2 coherent-pair realization**. The
+following construction uses the determinant phase retained in the actual
+anchor section. It corrects the earlier statement that a coherent pair
+necessarily needs an independently supplied second tangent. That statement
+missed the determinant datum in complex rank two. This is a construction
+on CH2, with its compact counterpart retained; it is not a derivation of
+rank two from the full datum.
+
+**Extract the inputs from the same state.** On the regular coherent-pair
+locus write the carried content as
+
+\[
+ a=e^{i\theta}e_z,\quad b=e^{i\phi}e_w,\quad
+ c=\langle a,b\rangle_K,\quad 0<|c|<1,
+ \qquad n=\frac{\operatorname{Log}_wz}{d_g(w,z)}.
+\]
+
+The paper identifies this pair with \((b,c,n)\); these are coordinates of
+its existing content, not three new state objects. Its metric convention
+is \(g=4\operatorname{Re}h\), so \(\nu=2n\) is an \(h\)-unit tangent
+vector. The coherent anchor gives a unit element of
+\((\det T^{1,0}X)^\varepsilon\), with \(\varepsilon=-1\) for CH2 and
+\(+1\) for CP2. In an orthonormal anchor-centered frame, let its actual
+phase be \(\beta\). The tangent determinant datum is
+\(\delta=\beta^\varepsilon\), and its companion is forced:
+
+\[
+ m=\delta(-\overline\nu_2,\overline\nu_1),\qquad
+ \nu^\dagger m=0,\quad m^\dagger m=\nu^\dagger\nu=1,
+ \quad\det[\nu,m]=\delta.
+\]
+
+This retains the anchor phase that the raw affine point-pair trial lost.
+For a unitary tangent chart change \(V\), the anchor transforms by
+\(\beta'=(\det V)^\varepsilon\beta\); consequently
+\(\delta'=(\det V)\delta\) and \(m'=Vm\). The second input is
+therefore intrinsic, including when \(\det V\ne1\).
+The source calculation is
+`../papers/no-free-parameters/tex/dual-and-restricted-realizations.tex`,
+Proposition `dual-frame-bundle`, especially `dual-frame-reconstruction`.
+The extraction and reconstruction of \((b,c,n)\) are in
+`anchor-response-transport.tex`, Proposition `anchor-coordinates`.
+
+**Transport the whole homogeneous carrier.** In line-last order \((z,1)\),
+put
+
+\[
+ X_\eta=\begin{pmatrix}0&\eta\\-\varepsilon\eta^\dagger&0\end{pmatrix},
+ \quad A=\nu m^\dagger-m\nu^\dagger,\qquad
+ [X_\nu,X_m]=\begin{pmatrix}-\varepsilon A&0\\0&0\end{pmatrix}.
+\]
+
+The zero bottom-right entry is calculated from orthogonality, rather than
+imposed by dropping a line term. Likewise,
+
+\[
+ \operatorname{tr}A=0,\quad A^2=-I_2,\qquad
+ Q=-\varepsilon A,\quad Q^2=-I_2,\qquad
+ R_t=\cos t\,I_2+\sin t\,Q.
+\]
+
+Thus on the noncompact branch this is exactly the existing intrinsic
+formula \(Q=A+\operatorname{tr}(A)I=A\). The compact branch has the
+source bracket's opposite sign. No independent scalar-quadratic or
+trace-balance premise was used in this CH2 frame calculation.
+
+For an arbitrary anchor \(w\) in the affine chart, set
+
+\[
+ s=\sqrt{1+\varepsilon\|w\|^2},\quad
+ M=I_2-\frac{\varepsilon ww^\dagger}{s(1+s)},\quad
+ H_w=\begin{pmatrix}M&w/s\\-\varepsilon w^\dagger/s&1/s\end{pmatrix},
+ \quad C_w=H_w^{-1}.
+\]
+
+These preserve \(\operatorname{diag}(\varepsilon I_2,1)\), have determinant
+one, and send \(0\) to \(w\) and \(w\) to \(0\), respectively.
+Transport the actual sections by \(U_{C_w}\), read the resulting anchor
+phase \(\beta\), and set
+\(q=\phi_{C_w}(z)\), \(\nu=q/\|q\|\). These supply exactly the
+centered frame above. The complete carrier return in the original chart is
+
+\[
+ G_t=H_w\begin{pmatrix}R_t&0\\0&1\end{pmatrix}C_w.
+\]
+
+It generally has nonzero entries coupling the distinguished line to the
+tangent coordinates. These entries must travel with the state. A further
+carrier chart change \(B\) replaces \(G_t\) by \(BG_tB^{-1}\), not by
+recomputing a tangent generator from two transformed point labels.
+
+**Reconstruct the produced sections, including their phases.** Write
+\(d_G(x)=(G(x,1))_{\rm last}\),
+\(\phi_G(x)=(G(x,1))_{\rm tangent}/d_G(x)\), and
+\(\mu_G(x)=d_G(x)^{3\varepsilon}\). Then
+
+\[
+ (U_Gf)(x)=\mu_{G^{-1}}(x)f(\phi_{G^{-1}}x),\qquad
+ U_Ge_x=\frac{\overline{\mu_G(x)}}{|\mu_G(x)|}e_{\phi_Gx}.
+\]
+
+Accordingly the produced carried sections for this family are
+\(a_t=U_{G_t}a\), \(b_t=U_{G_t}b\). In this particular anchor-fixing
+flow \(b_t=b\) and \(\langle a_t,b_t\rangle_K=c\). Equivalently, with
+\(r=d_g(w,z)\), reconstruct
+
+\[
+ \nu_t=R_t\nu,\quad n_t=\nu_t/2,\quad
+ z_t=\operatorname{Exp}_w(rn_t),\qquad
+ a_t=\frac{c}{\langle\widetilde a_t,b\rangle_K}\widetilde a_t,
+\]
+
+where \(\widetilde a_t\) is any unit coherent section above \(z_t\).
+Here tangent vectors in the centered chart are transported back to \(w\)
+before applying \(\operatorname{Exp}_w\). The coefficient has modulus one
+and removes only the arbitrary choice of section representative. It is
+not an adjustment of the maintained kernel or measure. The source section
+lift and its pairing preservation are in `anchor-response-transport.tex`,
+`eq:anchor-section-generator` and `eq:anchor-exact-section-lift`.
+
+The generating-frame reconstruction is recursive: \(m_t=R_tm\), the carried
+determinant is unchanged, and \(A_t=R_tAR_t^\dagger=A\). Hence
+reconstructing this generating frame in the produced whole state recovers
+the same generator, and another step gives \(G_sG_t=G_{s+t}\).
+The family still has a parameter \(t\); this calculation does not assert
+that a particular event in it has already been identified with the full
+DRK successor. Independently repeating the generator construction for
+each other content item does not establish the required common action.
+The shared-return calculation above instead keeps one physical return
+and proves exact kernel comparisons across its inputs.
+
+A concrete comparison diagnoses the discarded independent construction.
+On the noncompact branch,
+take the same anchor \(b=e_0\), determinant phase one, and radius
+\(\rho=3/5\). The two state directions \(e_1\) and \(ie_1\) produce
+quarter-turn endpoints \(-e_2\) and \(ie_2\), respectively. Their normalized
+section comparison changes from
+
+\[
+ \left(\frac{16}{25-9i}\right)^3
+ \quad\hbox{to}\quad
+ \left(\frac{16}{25+9i}\right)^3.
+\]
+
+These are distinct complex conjugates. All carrier denominators in this
+centered test are one, so no section factor was omitted. This rules out
+identifying the separately generated returns with one common linear RKHS
+unitary. Under the author's clarification, this independently reseeded
+recipe is not a construction of the required single return. The shared
+return above preserves the same comparison exactly. The diagnostic does
+not impose complex linearity on the abstract whole-state map or claim
+that all nonlinear state dynamics fail.
+
+**What the compact dual contributes.** In the present construction,
+\(\mathbb C^2\) is the tangent space
+\(T_L^{1,0}X\simeq\operatorname{Hom}(L,\mathbb C^3/L)\);
+\(\mathbb C^3\) retains both the homogeneous line and its quotient.
+The negative lines form CH2 inside the underlying projective space
+\(\mathbb P(\mathbb C^3)=\mathrm{CP}^2\). The inclusion preserves complex
+and projective structure, but it does not replace the hyperbolic metric
+and kernel with their compact counterparts:
+
+\[
+ K_-(z,w)=(1-z\cdot\bar w)^{-3},\qquad
+ K_+(z,w)=(1+z\cdot\bar w)^3.
+\]
+
+There is also an intrinsic associated compact-dual bundle
+\(\mathbb P(\underline{\mathbb C}\oplus T^{1,0}\mathrm{CH}^2)\).
+The source constructs these CP2 fibers; it does not identify them with
+the entire state or with the U(2) frame fiber. Using a CH2-by-CP2 product
+would instead give the separately proposed kernel \(K_-K_+\).
+For this reconstruction, retain \(K_-\) as the maintained candidate and
+retain the compact dual as associated geometry. Treating CP2 as a
+projection of the whole state would lose at least the coherent section
+phase unless that data is separately retained.
+
+**Verification scope.** The source supplies the coherent-state/determinant
+identification. `CarriedAnchorFrame.lean` proves nine statements, including
+companion uniqueness and the existing intrinsic generator's quadratic.
+`ProjectiveKernelTransport.lean` now also proves full-carrier composition,
+the denominator and section-factor cocycles, and composed section
+reconstruction. The analytic state-to-frame map, full successor
+identification, and dimension selection are not thereby formalized.
+
+The full `make check` passed: 3,125 build jobs, 63 check files, and 777
+theorem dependency reports, using only the existing foundational axioms.
+The new exact Gaussian-rational probes check 216 weighted kernel pairs,
+216 reconstructed section values, 36 fixed-anchor values, determinant-phase
+covariance, centering independence, and generator regeneration. They also
+verify the expected cross-state mismatch above. Both signed branches are
+retained. The verification record is
+`checks/carried-anchor-transport-verification.json`.
+
+October 4, origin of the CH2 phase defect: **the tested point-pair
+interpretation has a presentation obstruction before dimension selection**.
+The intrinsic commutator takes tangent vectors at a carried basepoint.
+The failing trial instead inserted two affine point coordinates into that
+formula and interpreted its exponential as their whole-state successor.
+The resulting rule depends on the coordinate origin. This diagnosis does
+not change the correct tangent-vector theorems in Lean or assert a defect
+of CH2. The following is a written exact calculation, not a new Lean theorem.
+
+**First trace the phase signal without changing the kernel.** For an
+orthogonal pair with squared radii alpha,beta in (0,1), compare (u,v)
+with (-u,v). At t=pi/(2 sqrt(alpha beta)), the prescribed coherent-section
+comparison before and after the raw pair update is, on BOTH signed branches,
+
+\[
+1+\left(\frac{1-\alpha}{1+\alpha}\right)^p,
+\qquad
+1+\left(\frac{1-\beta}{1+\beta}\right)^p,
+\qquad p=n+1>0.
+\]
+
+Exactness of this particular comparison forces alpha=beta. This is a
+necessary balance for that prescription and slice, not a new universal
+datum clause. No determinant character was dropped: tr(A)=0 for the
+entire phase family, hence the output character is identically one.
+Including the input rotation's prescribed common character multiplies
+both comparisons by the same phase and leaves their difference nonzero.
+
+Equal radii still do not repair the full coherent-circle prescription.
+For u perpendicular to v, both with squared radius r in (0,1), put
+kappa=((1-r)/(1+r))^p. Compare the actual section pairs
+S=(e_u,e_v) and S'=(-e_(-u),e_v). The same quarter-turn, with the
+generator recomputed and the extra section phase retained, gives
+
+\[
+\begin{aligned}
+S&\longmapsto(e_{-v},e_u),&
+S'&\longmapsto(-e_{-v},e_{-u}),\\
+\langle S,S'\rangle&=1-\kappa,&
+\langle F(S),F(S')\rangle&=-1+\kappa.
+\end{aligned}
+\]
+
+The defect is -2(1-kappa), nonzero in both branches. The base endpoint
+motion changes components while the linear section lift retains the
+independent phase on its original component. This is an active-content
+test; it must not be relabeled as two passive presentations of one state.
+
+**An earlier, genuinely passive presentation test isolates the origin.**
+Work in complex dimension two, with epsilon=-1 for the ball and +1
+for the compact chart. Let u=a e_1, v=b e_2, 0<a,b<1, D=1+epsilon b^2.
+The SAME canonical geometry has a determinant-one form-preserving carrier
+change
+
+\[
+g=\begin{pmatrix}
+1&0&0\\
+0&D^{-1/2}&-bD^{-1/2}\\
+0&\varepsilon bD^{-1/2}&D^{-1/2}
+\end{pmatrix},\qquad
+g^\dagger\operatorname{diag}(\varepsilon,\varepsilon,1)g
+=\operatorname{diag}(\varepsilon,\varepsilon,1).
+\]
+
+Its projective coordinate change is
+
+\[
+\phi(z_1,z_2)=\left(
+\frac{\sqrt D\,z_1}{1+\varepsilon b z_2},
+\frac{z_2-b}{1+\varepsilon b z_2}\right).
+\]
+
+It centers the chart at the second point: phi(v)=0 and
+phi(u)=(a sqrt(D),-b). In the original chart Q=ab J_2, so at
+t=pi/(2ab) the raw point prescription gives F_t(u,v)=(-a e_2,b e_1).
+But recomputing the same raw formula in the recentered coordinates gives
+Q(phi(u),0)=0, hence
+
+\[
+F_t(\phi(u),\phi(v))=(\phi(u),0),\qquad
+(\phi\times\phi)F_t(u,v)
+=\left(\left(0,-\frac{a+b}{1-\varepsilon ab}\right),
+        (b\sqrt D,-b)\right).
+\]
+
+Their second endpoints differ. This also holds for a=b; imposing equal
+radii cannot remove the chart dependence. All relevant denominators are
+positive. Thus the prescribed coherent-section frame phases are one on
+this test, and retaining the raw nonzero bundle factors cannot identify
+the different endpoints. The recentered anchor is still the nonzero
+section e_0: a zero point coordinate is not zero carried content.
+
+This is a direct instance of the DRK presentation obstruction when both
+charts describe the same intrinsic candidate event. The source explicitly
+specifies transporting chart outputs to a common space
+(`distinguished-reproducing-kernel/tex/main.tex`, lines 314–338), and rejects
+unequal outputs there (lines 362–371). Lean already has
+`Analytic.unequal_limits_exclude_stability` and
+`Analytic.unstable_excludes_admission`. Inequality in the produced-state
+component suffices; this route does not require promoting the optional
+pair metric to a datum assumption. If a reference point is itself carried,
+it must be transformed too; it cannot silently reset to the new chart origin.
+
+**The missing terms are computable carrier transport.** Put k=ab and
+H=diag(Q,0) for this trace-zero example. The correct transformed generator
+is
+
+\[
+\widetilde H=gHg^{-1}
+=\begin{pmatrix}
+0&k/\sqrt D&kb/\sqrt D\\
+-k/\sqrt D&0&0\\
+-\varepsilon kb/\sqrt D&0&0
+\end{pmatrix}.
+\]
+
+It has a nonzero projective velocity (kb/sqrt(D),0) at the new origin.
+The raw recomputation Q(phi(u),0)=0 loses precisely these terms involving
+the carried line. The exponential identity
+exp(t gHg^(-1))=g exp(tH)g^(-1) restores consistency between charts for
+this same flow. Correct tangent transport uses the derivative of phi
+and the moved basepoint; in particular Dphi_0(v)=bD e_2, not phi(v)=0.
+
+This identifies the next construction calculation without adding a new
+selection hypothesis: derive the tangent inputs and base line from the
+same whole state, transport the full homogeneous generator, and reconstruct
+the produced sections with their prescribed connection. The source's
+whole coherent pair is represented by the carried anchor, overlap and
+unit tangent direction (`anchor-response-transport.tex`, lines 13–57);
+its commutator inputs are tangent directions (lines 326–339).
+The compact-dual construction explicitly uses the moving tangent
+Hom(L,V/L), including its source line. The raw replacement of these data
+by two endpoint coordinates was not proved by `IntrinsicGeneratorRecursion`.
+
+Exact rational checks of the carrier form, inverse, conjugated generator
+and differing output anchors passed on both signs (compact b=3/4,
+sqrt(D)=5/4; noncompact b=3/5, sqrt(D)=4/5). This diagnoses the failed
+successor interpretation. It does not yet identify the corrected intrinsic
+construction as the full DRK action or close dimension selection.
+
+October 4, exclusion clarification and a new failing family: **one actual
+required kernel defect suffices to exclude a realization; a successful
+orbit does not rescue it**. To exclude a dimension, derive such a failure
+for every purported DRK realization in that dimension. No proof that every
+extra direction fails is needed. The successful component cycles recorded
+below are not evidence that a higher dimension satisfies the full datum.
+
+There is now an exact defect for the state-dependent pair update, with Q
+recomputed from each pair. It uses the source's kernel-derived coherent
+comparison, rather than an independently chosen Euclidean norm. For every
+n>2, take three mutually orthogonal carrier vectors u,u',v with
+
+\[
+\|u\|^2=\|u'\|^2=\alpha,\qquad \|v\|^2=\beta,\qquad
+0<\alpha,\beta<1,\quad\alpha\ne\beta.
+\]
+
+The pairs W=(u,v) and W'=(u',v) have the same Gram matrix
+diag(alpha,beta). They are related by a unitary fixing v. Their full
+computed generators Q=A+tr(A)I both have tr(A)=0. At the same time
+t=pi/(2 sqrt(alpha beta)), their actual pair updates are
+
+\[
+F_t(W)=\left(-\sqrt{\alpha/\beta}\,v,
+                  \sqrt{\beta/\alpha}\,u\right),\qquad
+F_t(W')=\left(-\sqrt{\alpha/\beta}\,v,
+                  \sqrt{\beta/\alpha}\,u'\right).
+\]
+
+Use the source's prescribed coherent sections
+e_z=K(.,z)/sqrt(K(z,z)), with p=n+1, and its direct-sum comparison
+
+\[
+C((z,w),(z',w'))=\langle e_z,e_{z'}\rangle+
+                           \langle e_w,e_{w'}\rangle.
+\]
+
+No factor of the returned kernel is adjusted. For the noncompact kernel,
+the two evaluated comparisons are exactly
+
+\[
+\boxed{C(W,W')=1+(1-\alpha)^p,\qquad
+       C(F_tW,F_tW')=1+(1-\beta)^p.}
+\]
+
+For the compact kernel they are 1+(1+alpha)^(-p) and
+1+(1+beta)^(-p). Hence both branches have a nonzero comparison defect.
+The choice u=e_1/2, u'=e_3/2, v=e_2/3 gives t=3pi and the respective
+noncompact values 1+(3/4)^p and 1+(8/9)^p; compactly they are
+1+(4/5)^p and 1+(9/10)^p. All unused coordinates can be zero, so this
+is one symbolic family in every n>2. Both input pairs have the same
+internal coherent overlap and contrast.
+
+This is a failure of the recomputed pair map in an actual comparison
+derived from K. If the first component of an actual DRK event evaluates
+as C_F(x,y)=C(Fx,Fy), this mismatch immediately excludes that event by
+`RecursiveDefectSelection`. The two pairs would then be evaluation
+arguments, and need not separately be admitted states. What is not yet
+supplied is that actual-output identification: the current intrinsic
+pairStep acts on tangent-carrier vectors, while the source's coherent
+pair is a proposed whole-state presentation. Its direct-sum comparison
+and metric are computed in `paired-section-response.tex`, lines 13–36;
+the source labels the embedding metric a diagnostic and does not identify
+pairStep as its reproductive action.
+
+A check of the intended surviving dimension prevents overstating this
+result. The same unrestricted coherent-pair interpretation of pairStep
+also fails in n=2. At an orthogonal unequal-radius pair, use the
+fixed-Gram phase variation (iu,0). The same quarter-turn moves it to
+(0,iv_out). With the prescribed coherent-section lift, including its
+connection term, its squared norm changes from f(alpha) to f(beta), where
+
+\[
+f(r)=\frac{p r(1+p r)}{(1+\varepsilon r)^2},\qquad
+f'(r)=\frac{p[1+(2p-\varepsilon)r]}{(1+\varepsilon r)^3}>0.
+\]
+
+Here epsilon=-1 or +1 is the signed branch. The connection and metric
+are calculated in `section-state-candidate.tex`, lines 152–199. Thus
+unequal radii produce a defect there as well. The result rejects the
+unrestricted successor interpretation under this comparison; it does
+not by itself prove the desired dimension selection. No new admission,
+metric-preservation, exhaustion or scalar-return premise has been added
+to the datum or to Lean. The first task remains identification of the
+actual reproductive output, with this explicit failing family available
+for the contradiction route once that identification is proved.
+
+October 4, attempt to identify the computed return as the DRK successor and
+force P=I: **neither conclusion has been established**. The attempted
+connections below expose a distinction between the state derivative and
+the fixed-generator carrier flow. These are new written calculations;
+Lean and the datum's assumptions are unchanged.
+
+**Identifying the successor by an actual presentation.** The existing C4
+interface offers a direct uniqueness argument. On an admitted branch,
+`Analytic.Realizes` makes every presentation of the actual output converge
+to (K, successor(Sigma)). Therefore computing just one of those same
+presentations as
+
+\[
+\lim_i A(\Sigma,\pi,i)=(K,F(\Sigma))
+\]
+
+would prove successor(Sigma)=F(Sigma), by uniqueness of limits in the
+Hausdorff output space with a nontrivial limit filter. No separately
+postulated action equality, ambient admitted neighborhood or differentiability
+would be needed for that step. Both output components must be calculated.
+The section convolution and the transported Gram integral calculate the
+kernel component; neither calculates the full produced state as pairStep.
+
+The source's explicit section-state construction instead calculates
+Sigma_a -> Sigma_(P_K a): `section-state-candidate.tex`, equations
+sec-candidate and sec-derivatives. Its anchor transport is shown to commute
+with the identity action on admitted section content, rather than being
+identified with that action (`anchor-response-transport.tex`, immediately
+after Proposition anchor-return-transport). `KernelCarriage` identifies the
+internal kernel; `KernelRealization` constructs its sections. Neither defines
+a pair-valued readout of the whole successor or provides the missing content
+presentation. Thus the unique-limit route has not yet identified pairStep
+as the full DRK successor.
+
+**Compute the pair successor before differentiating it.** In the specified
+pair construction, let W=[u v] and use its actual Gram matrix G=W^dagger W.
+Set
+
+\[
+J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+A=WJ_2W^\dagger,\quad \tau=\operatorname{tr}(J_2G),\quad
+Q=A+\tau I,\quad M=J_2G+\tau I_2.
+\]
+
+Then QW=WM, so induction on powers and the exponential series calculate
+the successor on the same pair as
+
+\[
+\boxed{F_t(W)=e^{tQ(W)}W=W e^{tM(G(W))}.}
+\]
+
+This is the existing `IntrinsicGeneratorRecursion.pairStep`, expressed with
+two columns. The same unitary step preserves G, so iteration gives
+F_t^[k](W)=W exp(ktM) and recomputes the same Q. These are consequences
+of the specified construction, without assuming the generator stays fixed
+under a variation of the input state.
+
+Indeed, write B=exp(tM). For an arbitrary real variation V of W,
+
+\[
+\begin{aligned}
+\delta G&=V^\dagger W+W^\dagger V,\\
+\delta M&=J_2\delta G+\operatorname{tr}(J_2\delta G)I_2,\\
+DF_t(W)[V]
+ &=VB+W\int_0^1e^{(1-r)tM}(t\,\delta M)e^{rtM}\,dr.
+\end{aligned}
+\]
+
+This is the full derivative of this candidate pair update. It includes the
+variation of its regenerated generator. For the projector P onto im(W),
+
+\[
+(I-P)DF_t(W)[V]=(I-P)V B.
+\]
+
+Since B is invertible, transverse variations are retained. Along a
+fixed-Gram family, delta G=0, so the derivative simplifies to VB. In
+particular, for an orthonormal pair and a unit w orthogonal to it, the
+curve W(s)=[cos(s)u+sin(s)w, v] has fixed Gram I_2. Directly,
+
+\[
+F_t(u,v)=(\cos t\,u-\sin t\,v,\ \sin t\,u+\cos t\,v),\qquad
+DF_t(W)[(w,0)]=(\cos t\,w,\sin t\,w).
+\]
+
+The frozen matrix exp(tQ(W)) would instead send (w,0) to (w,0).
+These are different derivatives: `KernelJetGenerator.flow_derivative`
+varies time with Q fixed, whereas `RecursiveResponse.hasFDerivAt_orbit`
+varies the input to the actual whole-state successor. Their identification
+cannot be made by renaming variables.
+
+There is also a precise failure of the attempted channel-containment step.
+The calculated displacement (R-I)x is pair-supported when tau=0.
+`WholeStateResponse.exhaustion_of_actual_action` needs full successor
+differences F(s+hv)-F(s) in that channel. The transverse calculation above
+does not satisfy that containment. In particular, a half-turn on a fixed
+balanced Gram leaf gives F(W)=-W and DF[V]=-V, while the ambient coordinate
+return remains I-2P. A whole-state half-turn does not by itself establish
+P=I on the ambient kernel carrier.
+
+**Forward composition and several cycles.** Define star here as kernel
+convolution with the same maintained measure, without an adjoint. The
+explicit transported-section kernel in the calculation below satisfies
+
+\[
+G_s\star G_t=G_{s+t},\qquad K\star G_t=G_t\star K=G_t.
+\]
+
+This follows by inserting G_t(z,w)=chi(t)K(z,R(t)w), applying the same
+kernel covariance and reproduction integral, and retaining
+chi(s)chi(t)=chi(s+t). Under trace balance, at t=pi/omega,
+
+\[
+R(t)=I-2P,\qquad R(t)^2=I,\qquad G_t\star G_t=K,
+\qquad (u,v)\longmapsto(-u,-v)\longmapsto(u,v).
+\]
+
+Therefore this explicit recursive two-cycle does not force P=I. The
+calculation concerns the section/pair construction; it is not a claimed
+realization or counterexample to the complete DRK datum.
+
+**Symmetry route.** Transport of the same pair gives
+P_(Uu,Uv)=U P_(u,v) U^dagger. Admitting all such pairs would make their
+planes collectively span the carrier. It would not make one pair's plane
+the whole carrier. A nonzero projector invariant under every unitary
+isotropy symmetry would equal I: otherwise a unitary exchanging a vector
+in its image with one in its orthogonal complement contradicts invariance.
+Here the current projector moves with the pair. No existing supplier proves
+that it depends only on the maintained K and basepoint. `KernelCarriage`'s
+kernel-symmetry equality does not assert that evolving content or its
+current pair plane is fixed by every symmetry.
+
+The current result is thus an explicit candidate successor formula, its
+full state derivative and its forward recursive composition. Identifying
+it with the full DRK successor still requires calculating the produced-state
+part of an actual reproductive presentation. Even that identification,
+by itself, would not turn the displayed recursive identities into P=I.
+A selection proof must derive a constraint from the joint construction
+that excludes this surviving complement, or use a different obstruction.
+No exhaustion, single-channel or scalar-quadratic premise has been added.
+
+October 4, explicit finite-return calculation: the specified transported-section
+construction and the existing intrinsic pair update can now be evaluated
+without assuming a common Euler formula. The results below are written
+calculations, checked against the cited Lean definitions and identities;
+the new integral composition and closed exponential expression have not been
+added as Lean theorems. They do not declare the section/pair construction to
+be the complete co-generated DRK successor.
+
+**The actual section integral.** Put p=n+1. In the noncompact ball model,
+
+\[
+K_-(z,w)=(1-z\cdot\bar w)^{-p},\qquad
+d\mu_- = \frac{n!}{\pi^n}\,d\lambda_{2n}.
+\]
+
+For a multi-index alpha, the kernel coefficient and the fixed-measure moment
+are reciprocal:
+
+\[
+C_\alpha=\frac{(n+|\alpha|)!}{n!\alpha!},\qquad
+\int x^\beta\bar x^\alpha\,d\mu_-(x)
+=\frac{\delta_{\alpha\beta}}{C_\alpha}.
+\]
+
+Consequently the calculated reproduction and its complete first-jet matrix
+are
+
+\[
+\int K_-(z,x)K_-(x,w)\,d\mu_-(x)=K_-(z,w),\qquad
+p\int\bar x_i x_j\,d\mu_-(x)=\delta_{ij}.
+\]
+
+These are the coefficients of the maintained pairing, not an adjustment
+at evaluation. The compact calculation has the same reciprocal-moment
+identity, with
+
+\[
+K_+(z,w)=(1+z\cdot\bar w)^p,\qquad
+C^+_\alpha=\frac{p!}{\alpha!(p-|\alpha|)!},\quad |\alpha|\le p,
+\qquad
+d\mu_+=\frac{(2n+1)!}{\pi^n(n+1)!}
+ (1+|x|^2)^{-2n-2}d\lambda_{2n}.
+\]
+
+Angular orthogonality and the radial beta integral give
+integral x^beta conjugate(x^alpha) dmu_+ = delta_(alpha,beta)/C^+_alpha
+on these polynomial degrees. Thus its convolution also returns K_+
+exactly and its complete first-jet matrix is I_n.
+
+On the section candidate Sigma_a -> Sigma_(P_K a), the
+produced-state derivative is P_K and its first-jet restriction is I_n.
+This is the linear section candidate described in `SectionRecursion`,
+not the commutator flow and not a requirement that every DRK state be fixed.
+
+**Transport followed by reproduction.** Keep both branches, with epsilon=-1
+for the noncompact kernel and epsilon=+1 for the compact determinant-section
+kernel. For a form-preserving homogeneous transformation g, let phi_g be its
+affine action and d_g its affine denominator. Its prescribed section factor is
+m_g(z)=d_g(z)^(epsilon p). On the common charts, the actual kernel of U_g P_K is
+
+\[
+\begin{aligned}
+(U_gf)(z)&=m_{g^{-1}}(z)f(\phi_{g^{-1}}z),\\
+G_g(z,w)&=m_{g^{-1}}(z)K(\phi_{g^{-1}}z,w)
+          =\overline{m_g(w)}K(z,\phi_gw).
+\end{aligned}
+\]
+
+Use the original reproducing measure on the same section space. At n=2,
+these are dmu_- = 2/pi^2 dV and
+dmu_+ = 20/pi^2 (1+|x|^2)^(-6) dV, as fixed in the source
+`compact-dual-kernel.tex`. Hermitian symmetry, the reproduction integral and
+`ProjectiveKernelTransport.kernel_covariance` give the first composition
+directly:
+
+\[
+\begin{aligned}
+\int G_g(x,w)\overline{G_g(x,z)}\,d\mu(x)
+ &=m_g(z)\overline{m_g(w)}
+   \int K(\phi_gz,x)K(x,\phi_gw)\,d\mu(x)\\
+ &=m_g(z)\overline{m_g(w)}K(\phi_gz,\phi_gw)\\
+ &=K(z,w).
+\end{aligned}
+\]
+
+The inverse-pullback expression gives the other composition by the same
+reproduction calculation:
+
+\[
+\int G_g(z,x)\overline{G_g(w,x)}\,d\mu(x)=K(z,w).
+\]
+
+Thus (U_g P_K)^* (U_g P_K) = (U_g P_K)(U_g P_K)^* = P_K.
+These are equalities for the two composed kernels. The transported kernel
+G_g itself need not equal K. In particular, this calculation supplies no
+formula identifying the output of the full DRK action with det(R) times K.
+All prescribed section factors remain in the calculation.
+
+**The intrinsic finite return on first jets.** Now use the same single pair,
+A=uv^dagger-vu^dagger and tau=tr(A). Its homogeneous stabilizer flow is
+
+\[
+g(t)=\operatorname{diag}(e^{tA},e^{-t\tau}),\qquad
+\det g(t)=1.
+\]
+
+The affine return and the section character are therefore calculated as
+
+\[
+Q=A+\tau I,\qquad R(t)=e^{t\tau}e^{tA}=e^{tQ},\qquad
+\chi_\varepsilon(t)=e^{\varepsilon pt\tau}
+                     =(\det R(t))^\varepsilon.
+\]
+
+For j_v(z)=p z dot conjugate(v), the actual section and relative jet actions
+are
+
+\[
+U_tj_v=\chi_\varepsilon(t)j_{R(t)v},\qquad
+U_tk_0=\chi_\varepsilon(t)k_0,\qquad
+\operatorname{Hom}(\mathbb Ck_0,\text{first jets}):
+  j_v\longmapsto j_{R(t)v}.
+\]
+
+The character cancels in this induced Hom because its source and target
+carry that same calculated character. This is
+`KernelSectionTransport.relative_jet_transport`; no returned kernel is
+rescaled. The first and second real-time derivatives at zero are j_(Qv)
+and j_(Q^2 v), respectively. The remaining calculation is the complete
+matrix exponential, not a postulated two-term return.
+
+For an independent pair, set Delta=||u||^2 ||v||^2-|v^dagger u|^2>0 and
+let P project orthogonally onto span_C{u,v}. P is calculated from this
+pair's Gram matrix, as in the square calculation below. Since
+A^2=tau A-Delta P, putting J=A-(tau/2)P gives
+
+\[
+J^2=-\omega^2P,\qquad
+\omega^2=\Delta+\frac{(\operatorname{Im}\tau)^2}{4}.
+\]
+
+On the pair plane Q=(3 tau/2)I+J; on its orthogonal complement Q=tau I.
+The resulting full return is
+
+\[
+\boxed{\displaystyle
+R(t)=e^{t\tau}(I-P)+e^{3t\tau/2}
+ \left(\cos(\omega t)P+\frac{\sin(\omega t)}{\omega}J\right).}
+\]
+
+This expression has R(0)=I and R'(t)=Q R(t), which also verifies it without
+assuming the desired quadratic on the complete carrier. Trace balance is
+not imposed in this formula. Under the specialization tau=0, it becomes
+
+\[
+\boxed{\displaystyle
+R(t)=I+(\cos(\omega t)-1)P+\frac{\sin(\omega t)}{\omega}Q,
+\qquad Q^2=-\Delta P,\quad\omega=\sqrt\Delta.}
+\]
+
+Its Hermitian and skew-Hermitian parts are H=I-P+cos(omega t)P and
+S=sin(omega t)Q/omega. Direct multiplication gives
+
+\[
+[H,S]=0,\qquad H^2-S^2=I,\qquad R(t)^\dagger R(t)=I.
+\]
+
+The difference from the previously proposed common Euler return is exactly
+
+\[
+R(t)-\left(\cos(\omega t)I+
+              \frac{\sin(\omega t)}{\omega}Q\right)
+   =(1-\cos(\omega t))(I-P).
+\]
+
+Away from full-period times, that common formula holds precisely when P=I.
+At the half-turn the calculated return is I-2P, becoming -I when P=I.
+Dropping the complement term gives a Gram defect
+-sin^2(omega t)(I-P); keeping the calculated term gives exact Gram return.
+Thus that defect belongs to the truncated formula, and cannot be attributed
+to this actual exponential. At half-period times the displayed Gram defect
+is zero even if the two returns differ; a Gram identity alone does not
+identify their finite action.
+
+Finally, `IntrinsicGeneratorRecursion.pairStep_generator` and
+`pairStep_iterate` recompute the same Q from the moved pair and give this
+same return with t replaced by kt after k cycles. The pair plane, its
+projector and its Gram invariants are preserved. This checks the recursive
+loop of the specified pair update; iteration retains the complement term.
+The new result is the explicit finite return and both section compositions.
+Unconditional DRK selection still needs the full reproductive construction
+to supply a further constraint that eliminates the complement, or a
+different dimension obstruction derived from the full joint datum.
+
+Independent numerical verification checked the closed expression against a
+separately coded Taylor matrix exponential with scaling and squaring, using
+standard-library complex arithmetic: six dense independent pairs in
+dimensions 2, 3 and 4, including nonzero-trace and trace-balanced cases,
+at 39 times. Maximum entrywise differences were 2.85e-15 for the full
+exponential, below 8.2e-15 for the balanced residual identity and 4.20e-15 for
+the half-turn. These are numerical checks of the written derivation,
+not additional Lean verification or full DRK realization tests.
+
+Earlier Lean verification, before the written calculation above: the integrated
+`make check`, including the acceleration module, passed:
+3124 build jobs, 62 check files and 763 theorem dependency reports, using only
+Lean's standard `propext`, `Classical.choice` and `Quot.sound` axioms.
+Imported-source, ball-family and matrix checks also passed. The actual run
+and source hashes are recorded in
+[the verification record](../../checks/actual-return-acceleration-verification.json).
+
+October 4, audit of the revised determinant / central-remainder / evaluated-image
+routes: the determinant cancellation route is valid with its calculated
+actual-output formula, but the other two proposed shortcuts do not discharge
+the remaining construction. This is a written audit; Lean is unchanged.
+
+1. `DeterminantConnections.orbit_determinant_one` consumes the formula that
+   the actual output is det(U(state)) times K. Exactness then fixes that
+   determinant to one at each admitted event. `TraceReturn` additionally
+   needs an admitted continuous variation and its computed derivative to
+   identify the same Q. Differentiating the discrete orbit index does not
+   supply that variation. `CommutatorSelection.dimension_two_of_actual_return`
+   already packages this chain with a nonzero scalar quadratic. For n>=2,
+   `QuadraticCommutatorSelection.dimension_two` does not need the trace
+   step at all once that same full single-pair quadratic is proved.
+2. `KernelMixedResponse.scalarDyad_skew_generator_iff` detects failure of
+   identification with a specified tangent generator, not a Gram defect.
+   `RecursiveDefectSelection.future_parts_failure_excludes_admission`
+   requires an actual future output and an already proved parts failure;
+   it does not produce either from a nonzero central remainder.
+3. `ConjunctiveReturn.recursive_evaluated_response_with_c7` constructs
+   the absorber as T(A), and proves T(A)=A. Its inputs already include
+   `ScalarConclusions` (hence the quadratic) and invariance of the supplied
+   A. Surjectivity on A does not prove dim_C A=1 or cyclicity from a seed.
+   `JointResponse.higher_complex_dimension_kernel_defect` still needs the
+   one-dimensional absorber and n-1-dimensional admitted response.
+
+The central-remainder issue has a direct algebraic check. If S=Q+i rho I,
+then [H,S]=[H,Q]. The remainder cannot create noncommutation. Its other
+contributions also need not cause a balance failure:
+
+\[
+H^2-S^2=H^2-Q^2-2i\rho Q+\rho^2I.
+\]
+
+This is not merely an arbitrary choice of scalar-dyad coefficients. For the
+actual noncompact degree-three mixed kernel derivative, take
+
+\[
+d=\frac{2+\sqrt3+i\sqrt{5\sqrt3-7}}3,\qquad q=1-d,
+\qquad a=\frac3{d^4},\qquad b=\frac{12}{d^5}.
+\]
+
+These are `scalarCoefficient false 1` and `pairCoefficient false 1` at
+overlap q. Let e=(1,1)/sqrt(2), w=sqrt(|q|) e and z=q/sqrt(|q|) e.
+Both points lie inside the unit ball since |q|^2=(sqrt(3)-1)/3<1, and
+their linear-first overlap is q. With P=e e^dagger, their calculated mixed
+matrix is M=aI+bqP, with nonzero off-diagonal entries. The identities
+
+\[
+|d|^2=|4-3d|^2=\sqrt3,\qquad
+|a|=|a+bq|=1
+\]
+
+give M^dagger M=I. Consequently both reconstructed-part equations hold,
+while its calculated central remainder is nonzero:
+
+\[
+\operatorname{Im}(a-bq)
+=-\frac{4(705+41\sqrt3)}{729}\operatorname{Im}d<0.
+\]
+
+These identities were independently checked in exact quadratic-field
+arithmetic. They are written calculations, not newly added Lean theorems.
+They refute the implication from nonzero central remainder to Gram failure
+for the actual mixed-kernel coefficients. They do not identify M as the full
+DRK successor or assert a full DRK realization. The existing mixed-operator
+covariance preserves its Gram identity under exact unitary transport; it
+does not supply an inevitable later defect. A future defect must still be
+calculated from the actual successor's output law.
+
+October 4, follow-up calculation of the reproductive action: **the requested
+scalar acceleration and same-action commutator identification remain open**.
+The following is a written calculation added after the recorded verification;
+it does not change Lean or claim a new formal theorem.
+
+The section reproducer is P_K f(z)=integral K(z,x)f(x) dmu(x), with
+P_K restricted to H_K equal to the identity. For a calculated section symmetry
+U(t) preserving H_K, reproduction on both sides therefore gives
+
+\[
+P_K U(t) P_K\big|_{H_K}=U(t).
+\]
+
+Thus inserting actual section reproduction preserves the differentiated
+transport; it does not introduce a scalar acceleration. On the relative
+first-jet carrier the already calculated intertwiner gives
+
+\[
+G_Q J_p(v)=J_p(Qv),\qquad G_Q^2J_p(v)=J_p(Q^2v).
+\]
+
+The raw section action also has its prescribed determinant character. Its
+generator on these jets is G_Q+lambda I, so its square retains
+G_Q^2+2 lambda G_Q+lambda^2 I. The intrinsic relative Hom action cancels that
+character and leaves Q^2, rather than changing Q^2 to a scalar. See
+`KernelJetGenerator.determinant_weighted_jet_derivative`,
+`relative_determinant_jet_derivative` and `generator_intertwines_jet`.
+The section candidate is not asserted to be the full co-generated DRK action.
+
+Here is the full matrix calculation for that remaining square. Write
+
+\[
+\begin{gathered}
+A=uv^\dagger-vu^\dagger,\quad Q=A+tI,\quad
+\alpha=u^\dagger u,\quad\beta=v^\dagger v,\quad c=v^\dagger u,\quad
+t=c-\bar c=\operatorname{tr}A,\\
+\Delta=\alpha\beta-|c|^2,\qquad
+D=\beta uu^\dagger+\alpha vv^\dagger-\bar c\,uv^\dagger-c\,vu^\dagger.
+\end{gathered}
+\]
+
+Multiplication, with no dimension or quadratic premise, gives
+
+\[
+A^2=tA-D,\qquad Q^2=t^2I+3tA-D.
+\]
+
+For an independent pair, Delta>0 and D=Delta P_E, where P_E is the
+orthogonal projection onto E=span_C{u,v}. This follows by expanding
+P_E=W(W^dagger W)^{-1}W^dagger for W=[u v]. Even if trace balance t=0
+is obtained, the complete-carrier result is therefore
+
+\[
+Q^2=-\Delta P_E.
+\]
+
+English: the square is the desired scalar on the generated pair plane. The
+same scalar on the complete carrier requires the actual return to force
+P_E=I. This is the remaining term in the calculation, not an exhaustion
+assumption to add to the datum. `IntrinsicGeneratorRecursion.pairStep_generator`
+and `recursive_generator` preserve the same Q on successive generated pair
+steps; repeating those identities does not remove this projector.
+Determinant one on the homogeneous carrier does not independently set t=0:
+its distinguished-line block compensates the trace. Determinant one of the
+same tangent flow would set t=0, but that is a different calculated character.
+
+There is an explicit way the projector would be eliminated. If the actual
+return is calculated as R=aI+bQ, with a,b real, then trace balance gives
+
+\[
+R^\dagger R=a^2I+b^2\Delta P_E.
+\]
+
+Exact return, b nonzero and Delta>0 then force P_E=I: restriction to the
+nonzero space E fixes a^2+b^2 Delta=1, whereas a nonzero orthogonal complement
+would force a^2=1. The existing backwards-return theorem implements this
+kind of cancellation, but its actual two-term return formula is not yet
+supplied by the reproductive construction. A unitary return with actual
+skew part bQ instead gives H^2=I-b^2 Delta P_E for its Hermitian part H, so
+the two-term formula cannot be replaced merely by the existing Gram identity.
+
+Two further source constructions were checked. The moving-anchor bracket in
+the parent `anchor-response-transport.tex` computes the intrinsic tangent
+commutator (up to its prescribed sign) while distinguishing that transport
+from the section successor. The equal-contrast dual return in
+`dual-and-restricted-realizations.tex` computes a scalar square on a relative
+horizontal Hom space; its matching condition is proposed and that space is
+not identified with the full tangent first-jet carrier. Finally, its
+determinant-based companion vector completes a pair in C^2, but the
+dimension-independent construction produces an (n-1)-vector. Using that
+already complete pair to select dimension two would assume the relevant
+dimension step. None of these computations supplies the missing actual
+two-term identity or a scalar complete-carrier acceleration here.
+
+October 4, subsequent attempt to derive the quadratic from the actual return:
+the required scalar quadratic has not yet been derived. Differentiating the
+same represented return gives a precise second-order identity. For a twice
+differentiable carrier curve R with R(0)=I and exact local kernel return,
+
+\[
+\begin{aligned}
+R(t)^\dagger R(t)&=I,\\
+R'(0)^\dagger+R'(0)&=0,\\
+R''(0)^\dagger+2R'(0)^\dagger R'(0)+R''(0)&=0,\\
+\operatorname{Herm}\bigl(R''(0)\bigr)&=R'(0)^2.
+\end{aligned}
+\]
+
+English: exact return determines the Hermitian acceleration from the square
+of its own derivative. There is no independently supplied generator in this
+formula. To obtain a common nonzero scalar square, the actual acceleration
+must now be calculated as that scalar on the same carrier. If R is the
+exponential of its generator, its acceleration is already that generator's
+square; substituting this only reproduces the displayed identity. The
+semigroup recursion does not supply a new scalar equation by that step.
+At a nonidentity base return, no chosen reset is required. Use its inverse,
+already fixed by exactness, to express both derivatives in the same frame:
+
+\[
+\begin{aligned}
+Q&=R(0)^\dagger R'(0),\\
+Q^\dagger&=-Q,\\
+\operatorname{Herm}\bigl(R(0)^\dagger R''(0)\bigr)&=Q^2.
+\end{aligned}
+\]
+
+The differentiability in this calculation concerns the represented return
+curve, not an additional differentiability requirement on the datum's whole
+state. This is a conditional carrier calculation: the curve is not yet
+constructed from `ClosureProposal.successor`, nor is its relative velocity
+identified with `CommutatorSelection.tangentGenerator`.
+[KernelReturnAcceleration.lean](../../Drk/Papers/NoFreeParameters/KernelReturnAcceleration.lean)
+now proves these identities, including the nonidentity-base form. Both
+regression examples passed: a reparameterized return with an additional skew
+acceleration term, and a return with a nonidentity unitary base. Its four
+public theorems use only Lean's standard axioms. This verifies the displayed
+conditional identity, not the required scalar quadratic or unconditional
+dimension selection.
+
+The symmetry audit does not yet supply scalarity either. `KernelCarriage`
+transfers kernel-comparison symmetries, while `IntrinsicGeneratorRecursion`
+proves Q(Uu,Uv)=U Q(u,v) U^dagger. This covariance transforms the pair as
+well as the operator; it does not say that the acceleration at the original
+state commutes with every unitary symmetry. One possible calculation would
+show that its Hermitian acceleration depends only on the maintained kernel
+and basepoint, with the additional state dependence cancelling. This has not
+been proved or added as a datum requirement.
+
+The source audit distinguishes the following calculated objects:
+
+| Calculated object | Actual polynomial or return | What the source connects |
+| --- | --- | --- |
+| The section operator P_K from exact integral reproduction | P_K^2=P_K | `generated-operators.tex`, equations `section-operator` and `operator-kernel-composition`. |
+| The candidate whole-state action (K,a) -> (K,P_K a) | On a predecessor-closed domain, P_K a=a | `section-state-candidate.tex`, equations `sec-candidate` and `sec-predecessors`; this candidate is not asserted to be the full datum. `SectionRecursion` already formalizes this consequence. |
+| The kernel/contact-generated Reeb response | Q_geom= kappa J and Q_geom^2=-kappa^2 I | `paired-section-response.tex`, equation `pair-geometric-generator`; the source explicitly leaves its equality with the whole-state generator unproved. |
+| The full tangent commutator | Q=A+trace(A)I, A=uv^dagger-vu^dagger | `anchor-response-transport.tex`, equation `anchor-isotropy-matrix`, and the existing `CommutatorSelection` calculation. |
+
+The first three source files are also in the frozen September 23 working
+sources. The anchor-transport calculation is in the later parent manuscript.
+The Reeb response acts on its calculated geometric horizontal space. Its
+quadratic is not thereby an equation on the full first-jet carrier of the
+single-pair tangent commutator. In particular,
+`CentralBracketObstruction.central_phase_ne_tangentGenerator` already proves
+that a nonzero scalar complex rotation cannot equal that full single-pair
+matrix in complex dimension at least two. This rules out one incorrect
+identification, not every possible representation or restricted-carrier
+connection.
+
+There is an alternative with no second derivatives: a calculated required
+event acting by the same Q (up to a fixed nonzero real coefficient) gives its
+quadratic immediately from the event's Gram identity and Q's proved skewness.
+`RecursiveDefectSelection.dimension_two_of_admitted_quarter_test` already
+implements that endpoint, with exactness also proving Q nonzero. No existing
+source calculation yet supplies its actual-output formula. Likewise, the
+actual produced-state derivative preserves the maintained metric, but the
+current single-variation `hidentify` does not identify that derivative with
+the intrinsic time generator on every carrier vector. Neither of these
+identifications is inserted into the datum as a new premise here.
+
+The review traced exact recursive return, internal carriage, symmetry
+transport, the actual response iteration, scalar balance, fixed metric and
+measure, the intrinsic commutator, its kernel-jet carrier, and the existing
+dimension and C7 endpoints. Two simplifications are now formalized in Lean:
+
+1. Exact return makes any fixed readout of the actual returned kernel locally
+   constant along an admitted family, at every future event. Regularity of
+   that family, readout or successor need not be supplied.
+2. In every complex dimension greater than two, the full intrinsic pair
+   generator has a nonzero quadratic residual on one first kernel jet, at one
+   evaluation point. A finite return, horizontal covariance, determinant-one
+   flow and C7 are not inputs to this obstruction.
+
+Here is what these statements say, keeping the same K, whole state Sigma and
+actual successor F throughout. Write first(T_K(Sigma)) for the kernel component
+of the existing action; this introduces no new kernel object.
+
+\[
+\begin{gathered}
+\operatorname{Admitted}(\Sigma)
+\Longrightarrow
+\forall j\in\mathbb N:\quad T_K(F^j\Sigma)=(K,F^{j+1}\Sigma),\\
+\left[\forall t\text{ sufficiently near }t_0:\
+\operatorname{Admitted}(\Sigma(t))\right]
+\Longrightarrow
+\left.\frac{d}{dt}\rho\bigl(
+\operatorname{first}(T_K(F^j\Sigma(t)))\bigr)\right|_{t=t_0}=0.
+\end{gathered}
+\]
+
+English: the whole state can change, while every fixed kernel readout rho
+returns the same value. The derivative exists because the composite is
+locally constant. rho may be a fixed evaluation of K, or any other fixed
+readout. A varying readout or moving evaluation arguments require their own
+chain-rule terms; they are not asserted to have zero derivative here.
+
+[RecursiveReadout.lean](../../Drk/Papers/DistinguishedReproducingKernel/RecursiveReadout.lean)
+proves both statements from the existing recursive branch. In particular,
+`nonzero_orbit_kernel_readout_derivative_excludes_admission` connects an
+independently calculated nonzero derivative of this same readout to a
+contradiction. The new interface needs neither ambient open admission nor
+whole-state differentiability, an independent level-set identity, a period,
+or any matrix form of the return.
+
+For the dimension side, retain the full calculated generator
+
+\[
+A=uv^\dagger-vu^\dagger,\qquad Q=A+\operatorname{tr}(A)I.
+\]
+
+The existing matrix theorem proves
+
+\[
+c\ne0\ \land\ Q^2=cI\quad\Longrightarrow\quad n\le2.
+\]
+
+Its first-jet version uses the injective jet map already differentiated from
+the signed kernel. Let J_p(x) denote that existing first jet and G_Q the
+computed geometric section generator. The new direct contrapositive is
+
+\[
+\begin{gathered}
+n>2,\quad p\ne0,\quad c\in\mathbb R\setminus\{0\}\\
+\Longrightarrow\quad
+\exists x,z:\quad
+\bigl(G_Q^2J_p(x)-cJ_p(x)\bigr)(z)\ne0.
+\end{gathered}
+\]
+
+English: one kernel-jet direction and one evaluation detect failure of a
+common nonzero scalar square. This holds for every pair u,v in the indicated
+dimension. [DirectJetObstruction.lean](../../Drk/Papers/NoFreeParameters/DirectJetObstruction.lean)
+also specializes to the canonical degree p=n+1. This is a proved quadratic
+jet residual; it has not been relabeled as a defect of the actual output K.
+The local theorem puts z in every positive ball for the finite function-space
+norm. Thus the obstruction is detectable arbitrarily close to the chart
+origin, rather than only at a distant evaluation point. This does not assert
+that a label direction x is an admitted whole-state variation.
+
+There is also a weaker finite-return endpoint than the earlier two-term
+formula. Compute the existing parts of the same return R:
+
+\[
+H=(R+R^\dagger)/2,\qquad S=(R-R^\dagger)/2.
+\]
+
+`ReturnObstructionUnion.dimension_two_of_local_return_and_selfPart_square`
+uses local exact canonical-kernel return and the two construction identities
+
+\[
+S=bQ,\quad H^2=aI,\quad b\ne0,\quad a\ne1
+\]
+
+to derive
+
+\[
+H^2-S^2=I
+\quad\Longrightarrow\quad
+Q^2=\frac{a-1}{b^2}I
+\quad\Longrightarrow\quad n=2\quad(n\ge2).
+\]
+
+English: only the square of the self-adjoint part needs to be scalar. The
+theorem does not require the self-adjoint part itself to be scalar or the
+return to have the earlier two-term form. The identities S=bQ and H^2=aI
+remain explicit construction hypotheses of this endpoint; the present
+review has not derived them from the full joint construction.
+
+The dependency audit distinguishes existing suppliers from the construction
+calculation still needed.
+
+| Item | Existing supplier and scope |
+| --- | --- |
+| Exact return, renewed admission, predecessor, recursive history | `Closure`, `History`; these are already supplied by the branch and are not requested again. |
+| K inside Sigma and preservation of its evaluation symmetries | `KernelCarriage`; these concern the same carried kernel. They do not construct every proposed whole-state variation. |
+| Fixed kernel readout has zero derivative at every future event | **New BRIDGE:** `RecursiveReadout`; no added regularity premise. |
+| Calculated first jets and their geometric intertwining | `KernelJetCarrier`, `KernelSectionTransport`, `KernelJetGenerator`; injectivity and intertwining are proved. |
+| Full finite projective kernel and section transport in a chart | **New BRIDGE:** `ProjectiveKernelTransport`; calculated endpoint fiber factors and the existing tangent/stabilizer specialization. |
+| One quadratic jet residual in every n>2 | **New ALTERNATIVE:** `DirectJetObstruction`; no finite R, covariance, trace balance, determinant condition or C7. |
+| Scalar square of the self-adjoint part suffices | **New ALTERNATIVE:** `ReturnObstructionUnion.dimension_two_of_local_return_and_selfPart_square`; weakens the finite-return route, with the two actual-part identities explicit. |
+| Actual nonzero output defect contradicts admission | `RecursiveDefectSelection`; one required future event is sufficient. |
+| Actual nonzero derivative contradicts admitted variation | `RecursiveResponse`, and the simpler new `RecursiveReadout` route. |
+| Common nonzero quadratic on the first-jet carrier from the joint construction | **Open:** the existing scalar-return supplier assumes a two-term return; the mixed-kernel calculation supplies a different quadratic. |
+| Identification of the new residual with a forbidden actual output response | **Open alternative:** no existing supplier establishes this identity along an admitted family. It is not a new datum axiom. |
+
+The unsuccessful connection is specific. `KernelMixedResponse` computes a
+matrix M for a mixed derivative of K and proves its transport identity
+
+\[
+M(Rz,Rw)=R\,M(z,w)R^\dagger.
+\]
+
+This equation transports M under the kernel-preserving return R. It does
+not establish a Gram identity for M. Consequently the calculated polynomial
+for M cannot be substituted for the return's Gram equation or for Q^2=cI.
+The calculated self-adjoint part of M retains a symmetric dyad, and its skew
+part retains the computed central remainder. Neither can be discarded when
+attempting the new, weaker actual-return endpoint.
+Likewise, `ConjunctiveReturn.generated_algebra_dimension` consumes the nonzero
+quadratic; it is not an independent supplier of it. Its earlier supplier
+`scalar_consequences_of_joint_return` consumes exact return of a specified
+two-term map. Reusing that result does not yet remove the formula premise.
+
+The recursive constraint identity remains useful:
+
+\[
+V_\Sigma=\ker C_\Sigma\cap(DF_\Sigma)^{-1}V_{F\Sigma}.
+\]
+
+`RecursiveConstraintLoop` proves this equality and its two-event unfolding,
+and proves by induction that any family satisfying the current test and
+renewal lies in V. These theorems use the actual successor. They do not yet
+compute the test C from the intrinsic pair or calculate the size of that
+intersection. A half-turn, frozen whole state or two-cycle is unnecessary
+for the new readout contradiction.
+
+Thus the shortest remaining task is a calculation within the given joint
+construction: either derive the common nonzero quadratic on its first jets,
+or show that one of the calculated higher-dimensional residuals violates an
+actual required event or variation. In the second route, only one witness is
+needed; full response exhaustion and detection of every extra direction are
+unnecessary. It is not necessary to reconstruct every finite return first.
+
+The matrix endpoint gives n≤2; its existing n=2 specialization assumes the
+complex candidate has n≥2. Excluding n=1 through the actual horizontal
+response, classifying the other rank-one families, and realizing the full
+datum in the surviving candidate remain separate scopes. The new obstruction
+does not silently settle those by its indexing. The abstract `Requirements`
+and `C7FromFullConjunction` definitions still have no complete instantiation;
+they are optional bookkeeping, not required gates for a direct contradiction.
+The partial `ClosureProposal` is not substituted for the full joint datum.
+
+October 4, follow-up review of admission and symmetry: the author's intended
+carriage is geometric throughout Sigma, not merely storage of an unrelated
+kernel object. The present `KernelCarriage` interface reads the internal K
+and proves equality with the maintained K. Its `symmetry_iff` consequently
+preserves the entire comparison-symmetry set, at every point of its evaluation
+domain and at every admitted successor. It does not weaken that set to a
+chosen subgroup. The extent to which this evaluation domain represents the
+whole geometry of Sigma remains part of the realization to connect.
+
+For the explicit canonical kernels and linear matrix transformations, the
+local-to-global kernel-symmetry step is already closed by composing
+`KernelReturnRigidity.unitary_of_local_kernel_return` with
+`KernelReturnRigidity.kernel_return_iff_unitary`:
+
+\[
+\bigl[K(Rz,Rw)=K(z,w)\text{ locally near }(0,0)\bigr]
+\Longrightarrow R^\dagger R=I
+\Longrightarrow\forall z,w:\ K(Rz,Rw)=K(z,w).
+\]
+
+No extra analyticity assumption is needed for that calculated kernel route.
+It should not be recorded as an open global-symmetry requirement. For a more
+general analytic realization, mathlib's
+`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` supplies continuation of
+a local identity on a connected domain. Continuation extends each established
+symmetry across the domain; it does not supply additional group elements for
+which no local identity has been established.
+
+If a whole-state compatibility identity is needed, there is already a useful
+faithfulness supplier: `KernelGeometryMeasure.state_eq_of_section_eq` proves
+that equal sections imply equal admitted states when those sections determine
+the whole admitted-state metric. No separate injectivity axiom is needed in
+that realization. The existing `Analytic.Realizes` interface concerns limits
+of allowed presentations, not power-series analyticity of whole-state maps.
+The covering theorem similarly uses an already globally kernel-preserving
+complete copy; it is not an analytic-continuation theorem for a local germ.
+This discussion changes no admission definition or theorem hypothesis.
+
+October 4, clarification of local and global symmetry: a global symmetry can
+move one local region of Sigma to another. It need not preserve each region
+separately or fix the evolving content in that region. If G acts on the whole
+geometry, the subgroup preserving a particular region U may be smaller than
+G, even though the full action is defined on Sigma. Thus local components
+may display different parts of the symmetry at one reproductive event,
+while their relations realize the same global kernel symmetry. This is
+consistent with exact K at every event and with an evolving whole state.
+It does not require F(Sigma)=Sigma or a period for the whole state.
+
+There is a concrete conditional calculation for the author's opposite-sign
+proposal. If the SELF-ADJOINT PART OF THE ACTUAL RETURN has two orthogonal
+sectors with eigenvalues +h and -h, write its orthogonal projection as P:
+
+\[
+P^2=P=P^\dagger,\qquad H=h(2P-I)
+\quad\Longrightarrow\quad H^2=h^2I.
+\]
+
+The already proved Gram balance then gives
+
+\[
+S^2=(h^2-1)I;
+\qquad h=\tfrac12\ \Longrightarrow\ S^2=-\tfrac34I.
+\]
+
+Thus opposite signs are compatible with the new weaker endpoint: it asks
+for a common square, not a common scalar value of H. If the same S is the
+calculated bQ with b nonzero, the existing endpoint gives the dimension
+bound. This paragraph records conditional algebra, not a new datum premise
+or a proved identification of local content with H. The density-mode
+eigenvalues and carrier weights in the papers are not silently substituted
+for eigenvalues of this actual return operator.
+Nor does this calculation establish determinant one for that finite R.
+In complex dimension two, imposing unitarity and det(R)=1 on the same
+matrix makes H scalar, so two distinct nonzero opposite eigenvalues of H
+would be incompatible with that additional identity. Local content signs,
+generator-flow determinants and eigenvalues of the finite return must
+therefore be connected by their actual calculations, not identified by name.
+
+The global claim concerns compatible transformations between regions, not
+merely a list of local symmetry labels. For a scalar kernel and a global
+comparison symmetry g, the relation compares both endpoints:
+
+\[
+K(gx,gy)=K(x,y),\qquad gU\text{ need not equal }U.
+\]
+
+For the canonical line-valued kernel, this equality uses its prescribed
+fiber transport; local scalar coefficients need not be identical in
+different frames. The current projective-transport calculation below keeps
+those factors explicit. These are coordinate identifications of the same
+kernel, not a freely chosen scalar correction to a failed return.
+
+The compact-dual manuscript supplies a concrete calculation of those local
+representatives. Write a carrier transformation and its affine action as
+
+\[
+g=\begin{pmatrix}A&b\\c&d\end{pmatrix},\qquad
+d_g(z)=cz+d,\qquad
+\phi_g(z)=\frac{Az+b}{d_g(z)}.
+\]
+
+Preservation of the homogeneous Hermitian form gives, on the indicated
+affine charts,
+
+\[
+1\mathbin{\pm}\langle\phi_g(z),\phi_g(w)\rangle
+=\frac{1\mathbin{\pm}\langle z,w\rangle}
+       {d_g(z)\overline{d_g(w)}}.
+\]
+
+For the same signed kernels, the exact identities are therefore
+
+\[
+\begin{aligned}
+d_g(z)^p\overline{d_g(w)^p}\,
+K_+(\phi_g(z),\phi_g(w))&=K_+(z,w),\\
+d_g(z)^{-p}\overline{d_g(w)^{-p}}\,
+K_-(\phi_g(z),\phi_g(w))&=K_-(z,w).
+\end{aligned}
+\]
+
+English: the local coefficient changes by exactly the endpoint fiber factors
+prescribed by the carrier action. Including those factors preserves the same
+section-valued kernel. At the stabilizer g=diag(A,lambda), its coordinate
+action is the existing tangent map lambda^(-1) A. At canonical degree p=n+1,
+the determinant relation already calculated in `IntrinsicDeterminantLine`
+identifies the corresponding line character. The full projective action
+moves a base kernel section and its jets to a new base; the old fixed-origin
+jet action is its stabilizer specialization.
+
+For the noncompact ball, the denominator cannot vanish under a transformation
+preserving its homogeneous form. On the compact dual it can vanish in one
+affine chart: that means the image belongs to another chart, not that the
+kernel failed. The geometric metric, volume and section pairing are the
+invariant objects. The scalar density in a coordinate integral may transform
+with its chart and fiber factors; it is not an independently adjusted measure.
+These observations follow from the actual homogeneous and section formulas
+in the publication draft's `compact-dual.tex`, `geometric-generators.tex` and
+`quantum-kernel.tex`. They hold in arbitrary dimension and do not by themselves
+supply the single-pair quadratic or select n=2.
+
+[ProjectiveKernelTransport.lean](../../Drk/Papers/NoFreeParameters/ProjectiveKernelTransport.lean)
+now proves the finite carrier reconstruction, signed base and kernel
+transformation, exact weighted covariance, section pullback, and the existing
+stabilizer/tangent and determinant-character specializations. The finite
+kernel calculation uses preservation of the given homogeneous form and
+nonzero chart denominators; determinant one is needed only for its stated
+determinant-character identification. It does not assume dimension two or
+alter DRK admission. Source compilation, its nine focused theorem dependency
+reports and moving-chart examples, and the integrated `make check` all passed.
+Denominator nonvanishing on the geometric ball, global manifold/chart
+assembly and the Chern connection are not new theorems of this module.
+
+The author has also proposed replacing one-event exactness by a finite
+return. Whether that means exact recovery of K after several events or a
+finite, well-defined output at each event is still being clarified. No
+core datum definition has been changed. In particular, the local/global
+distinction above alone does not require weakening exact kernel return.
+If exact recovery is instead required only after N events, the new fixed-readout
+stationarity theorem applies to that N-event return once its exactness is
+established. It cannot automatically be applied to each intermediate event.
+The corresponding obstruction calculation would then have to test that same
+composite return. This is a consequence to review for the proposed variant,
+not a change already made to the selection argument.
+
+October 4, clarification of C2 and C3: the author means the complex carrier
+C^3 and its local complex tangent C^2, not a cyclic group of order three.
+At a represented line L in V, the intrinsic tangent is Hom(L,V/L).
+Consequently dim_C(V)=3 gives dim_C(T_L)=2. These are not independently
+chosen geometries or unrelated carrier objects. `IntrinsicDeterminantLine`
+already calculates this Hom action in coordinates for a general carrier of
+dimension n+1, and `ProjectiveKernelTransport` now connects its finite affine
+action to that same tangent action. A proof that the complete intrinsic
+carrier must have dimension three would therefore select n=2 through the
+existing connection. The remaining source audit concerns that necessity of
+carrier dimension three; the C^2-to-C^3 relationship itself is not an open
+bridge. No temporal order-three requirement is inferred from this notation.
+
+The source audit found that the common-origin draft starts with su(2,1) and
+su(3) in `compact-dual.tex`, then introduces their common three-dimensional
+carrier. Likewise `CH2LieCommutators` sets `Mat` to Fin 3 matrices and
+`Tangent` to Fin 2 vectors. Those calculations verify the chosen carrier
+and its tangent; they do not independently derive its rank from reproduction.
+The existing single-pair nonzero-quadratic theorem can already be read as a
+carrier bound: n<=2 means n+1<=3, with the candidate lower bound giving
+carrier dimension three. Thus changing from tangent language to carrier
+language introduces no extra selection hypothesis, but also does not remove
+the remaining calculation of that quadratic from the actual return.
+More specifically, `QuadraticCommutatorSelection.dimension_le_two` derives
+nonsingularity of the pair block from the nonzero quadratic and then proves
+span{u,v}=the complete tangent carrier. Adding the represented line gives
+the complete homogeneous carrier. Identification of that generated carrier
+with the complete one is therefore already a conclusion of this route;
+it should not be requested as a separate exhaustion or identification input.
+
+October 4, follow-up audit of two- and three-event proofs: a proof may use
+several successive reproductions without requiring Sigma to be periodic.
+`History.orbit_output` already supplies exact K at every event, and
+`RecursiveConstraintLoop.constraintSpace_two_steps` keeps the later tests
+at their actual produced states. `IntrinsicGeneratorRecursion.pairStep_generator`
+also computes regeneration of Q from its moved pair; `pairStep_add` and
+`pairStep_iterate` genuinely connect repeated pair evaluation to accumulated
+flow time. This last construction has not been identified with the whole
+DRK successor.
+
+The candidate calculation distinguishes an order-two tangent half-return
+from an order-three central lift. Its central carrier generator is
+
+\[
+Z=\operatorname{diag}(i/3,i/3,-2i/3),\qquad
+e^{tZ}=\operatorname{diag}(e^{it/3},e^{it/3},e^{-2it/3}).
+\]
+
+The induced tangent action is e^(it) I_2. At t=pi it is -I_2; at t=2pi it
+is I_2, while the lifted carrier is a scalar cube root of unity. These are
+different representation periods. They are not yet equations for two and
+three applications of `P.successor`. Likewise the 1/2 compact density-mode
+eigenvalue and the 2/3 matrix moment in the working operator calculation
+are not temporal periods. The candidate's ranks two and three cannot be
+silently assumed in a dimension-selection argument.
+
+The following algebraic reduction records a useful mixed-cycle calculation;
+it is not a new proved DRK endpoint. For the same actual successor F and
+the same complex readout g, calculate factors r_2 and r_3 with
+
+\[
+g(F^2\Sigma)=r_2(\Sigma)g(\Sigma),\qquad
+g(F^3\Sigma)=r_3(\Sigma)g(\Sigma)
+\]
+
+at every required event. The two-step equation at F Sigma gives
+
+\[
+r_2(F\Sigma)g(F\Sigma)=r_3(\Sigma)g(\Sigma).
+\]
+
+Comparing three two-step blocks with two three-step blocks, a nonzero
+g(Sigma) forces
+
+\[
+r_2(F^4\Sigma)r_2(F^2\Sigma)r_2(\Sigma)
+=r_3(F^3\Sigma)r_3(\Sigma).
+\]
+
+English: the two descriptions of the same six-event result must agree.
+Both the states and factors may change. For a fixed readout of the maintained
+kernel, exact return already gives factor one at every step; that comparison
+adds information only when the construction independently computes the
+factors of a relevant coupled response. The source fractions have not yet
+provided those actual-event equations.
+
+There is also a possible two-/three-event weakening of the self-square route.
+Transport each event's Gram identity to the initial carrier. If its calculated
+skew part is b_j Q_j and Q_j is the transported same Q, those equations read
+
+\[
+A_j-b_j^2Q^2=I,
+\qquad A_j=P_j^\dagger H(R_j)^2P_j,
+\]
+
+where P_j is the actual accumulated carrier transport. A separately computed
+cross-event identity sum_j lambda_j A_j=nu I would then give
+
+\[
+Q^2=\frac{\nu-\sum_j\lambda_j}{\sum_j\lambda_j b_j^2}I
+\]
+
+when the denominator is nonzero. A nonzero numerator supplies the existing
+dimension theorem. This could avoid asking for a scalar self-square at any
+individual event. The cross-event identity must be calculated, not inserted
+as a new datum clause. The existing covariance equations only conjugate M
+and Q, and hence conjugate Q^2; they preserve scalar-square status rather
+than establish it. These cycle reductions are possible calculation targets,
+not a claim that the half-/third-turn route now closes selection.
+
 October 4, author's clarification of the proof target: the datum is a
 simultaneous recursive fixed point. The maintained kernel, generated action,
 admitted whole states and renewed return must satisfy one closed loop. There
@@ -110,7 +1960,7 @@ action condition. It does not identify M with the finite return R.
 | `scalarDyad_quadratic` | **proved / BRIDGE**: the mixed response's own quadratic, without a dimension assumption. |
 | `mixed_transport_of_kernel_return` | **proved-conditional / BRIDGE**: exact kernel return implies mixed-response transport. |
 
-The remaining **open** construction calculation concerns the actual finite
+For the finite-return reconstruction route, the **open** calculation concerns the actual finite
 reproductive event on the first-jet carrier, including its coupling to the
 whole state. The directly calculated M is a differential of the kernel;
 the current proofs do not identify it with that finite event. In particular,
@@ -157,8 +2007,9 @@ recursive constraint family; `closed_family_le_constraintSpace` proves this
 by induction. These identities do not assert that arbitrary tested variations
 are admitted. The existing `variation_mem_recursiveConstraintSpace` supplies
 the implication from actual admitted variations under its verified derivative
-hypotheses. The construction calculation still needed is to show that these
-coupled tests force the scalar pair structure. Unfolding alone does not
+hypotheses. On the return-form route, the construction calculation still needed
+is to show that these coupled tests force the scalar pair structure. A direct
+dimension obstruction can bypass that route. Unfolding alone does not
 identify the twice-transported test with the original test operator.
 
 October 4, obstruction-union route: the requested target is to prove that
@@ -238,7 +2089,7 @@ specified response construction (`JointResponse`). Each applies with its
 existing construction hypotheses. None is silently made applicable to an
 unidentified return or response by putting it in a disjunction.
 
-**Remaining coverage:** `IntrinsicGeneratorRecovery.twoTerm_iff_recovered_pairBlock`
+**Remaining coverage for the return-form route:** `IntrinsicGeneratorRecovery.twoTerm_iff_recovered_pairBlock`
 characterizes the formula for specified coefficients. For a fixed intrinsic
 pair u,v with nonzero full generator Q, forcing a nontrivial formula requires
 
@@ -1024,8 +2875,10 @@ September 23 source calculation: [kernel boundary factorization](kernel-boundary
 derives the negative kernel's endpoint response and explicit real return
 coefficients in the source's centered C² geometric chart. It proves C7 for
 that calculated candidate response without a containment premise. Identifying
-this geometric response/flow with the intrinsic whole-state evaluation, and
-proving it must have this dimension, remain open. See FPL-T11.
+this earlier geometric response/flow with the intrinsic whole-state evaluation
+remains an obligation of that route. The new shared-return dimension theorem
+above does not require that boundary-response identification. See FPL-T11 for
+the earlier route's scope.
 
 Entry module: `Drk.Papers.NoFreeParameters`. The C7/Euler implication to n=2
 is now connected for the generated-boundary response. Full geometric existence

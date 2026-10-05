@@ -14,3 +14,4 @@ candidates:
 
 matrices:
 	python3 scripts/check_matrix_examples.py
+	python3 scripts/check_carried_anchor_transport.py
