@@ -78,7 +78,8 @@ checks = [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17)
                        ("checks/GeneratedOperatorCoherenceChecks.lean", 4),
                        ("checks/GeneratedPresentationSelectionChecks.lean", 8),
                        ("checks/GeneratedContentConnectionsChecks.lean", 5),
-                       ("checks/SuccessiveReturnEvaluationChecks.lean", 7)]
+                       ("checks/SuccessiveReturnEvaluationChecks.lean", 7),
+                       ("checks/HamiltonianReturnChecks.lean", 10)]
 
 
 def check_one(check):

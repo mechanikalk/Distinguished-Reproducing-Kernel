@@ -56,3 +56,4 @@ import Drk.Papers.NoFreeParameters.GeneratedOperatorCoherence
 import Drk.Papers.NoFreeParameters.GeneratedPresentationSelection
 import Drk.Papers.NoFreeParameters.GeneratedContentConnections
 import Drk.Papers.NoFreeParameters.SuccessiveReturnEvaluation
+import Drk.Papers.NoFreeParameters.HamiltonianReturn
