@@ -1,5 +1,6 @@
 -- Review setup: SUPPORT | connections using the same actual closure action
 import Drk.Papers.NoFreeParameters.KernelGeometryBridge
+import Drk.Papers.NoFreeParameters.RecursiveDefectSelection
 
 /-!
 Remove independent recurrence and regularity inputs where the existing
@@ -12,6 +13,57 @@ set_option backward.isDefEq.respectTransparency false
 namespace Drk.FPL.ClosureConnections
 
 open Drk.DRK Drk.DRK.RecursiveResponse Filter Topology
+
+section Presentations
+
+variable {Kernel State I : Type*} [Zero Kernel]
+    [TopologicalSpace (Kernel × State)] [T2Space (Kernel × State)]
+
+/-- C4's common limit identifies the actual output from the calculated limit
+of ONE already allowed presentation. No new presentation is inserted and no
+action formula, exactness, response or dimension is supplied separately. -/
+-- Review role: BRIDGE | ClosureConnections.action_of_presentation_limit
+theorem action_of_presentation_limit
+    (A : Analytic.Presentations State (Kernel × State) I) (l : Filter I) [NeBot l]
+    (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
+    {s : State} (hs : P.WellDefined s) (p : A.presentation s)
+    {output : Kernel × State} (hcalc : Tendsto (A.value s p) l (𝓝 output)) :
+    P.action s = some output := by
+  obtain ⟨y, hy⟩ := hs
+  have he : y = output := tendsto_nhds_unique (((hreal s y).mp hy) p) hcalc
+  simpa only [he] using hy
+
+/-- A single calculated presentation at any actual future event identifies
+that output. Recursive admission supplies its well-definedness. -/
+-- Review role: BRIDGE | ClosureConnections.future_action_of_presentation_limit
+theorem future_action_of_presentation_limit [Zero State]
+    (A : Analytic.Presentations State (Kernel × State) I) (l : Filter I) [NeBot l]
+    (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
+    (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+    {s : State} (hs : D.admitted s) (j : ℕ) (p : A.presentation (orbit P j s))
+    {output : Kernel × State}
+    (hcalc : Tendsto (A.value (orbit P j s) p) l (𝓝 output)) :
+    P.action (orbit P j s) = some output :=
+  action_of_presentation_limit A l P hreal (D.wellDefined (orbit_admitted P D B hs j))
+    p hcalc
+
+/-- One future presentation with a defective calculated kernel readout
+excludes admission. The actual-output equation is obtained from C4, rather
+than assumed; the whole successor remains unrestricted. -/
+-- Review role: BRIDGE | ClosureConnections.future_presentation_defect_excludes_admission
+theorem future_presentation_defect_excludes_admission [Zero State] {Value : Type*}
+    (A : Analytic.Presentations State (Kernel × State) I) (l : Filter I) [NeBot l]
+    (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
+    (D : P.AdmittedDomain) (B : D.ReproductiveBranch) (readout : Kernel → Value)
+    {s next : State} {k : Kernel} (j : ℕ) (p : A.presentation (orbit P j s))
+    (hcalc : Tendsto (A.value (orbit P j s) p) l (𝓝 (k, next)))
+    (hdefect : readout k ≠ readout P.kernel) : ¬ D.admitted s := by
+  intro hs
+  have hout := future_action_of_presentation_limit A l P hreal D B hs j p hcalc
+  exact RecursiveDefectSelection.future_output_defect_excludes_admission
+    P D B readout j hout hdefect hs
+
+end Presentations
 
 section Recursion
 
@@ -72,6 +124,26 @@ theorem admitted_orbit_curve_of_linear_action (P : ClosureProposal Kernel E)
     change (P.successor)^[n + 1] (γ t) = T (orbit P n (γ t))
     rw [Function.iterate_succ_apply']
     exact P.successor_of_output (hact _ (orbit_admitted P D B ht n))
+
+/-- Calculate one allowed presentation on each admitted input instead of
+supplying an action identity. C4 identifies the actual linear update, and
+the existing recurrence theorem differentiates its admitted curves. The
+computed limits remain construction calculations, not new datum clauses. -/
+-- Review role: BRIDGE | ClosureConnections.admitted_orbit_curve_of_presentation_limits
+theorem admitted_orbit_curve_of_presentation_limits {I : Type*}
+    [TopologicalSpace (Kernel × E)] [T2Space (Kernel × E)]
+    (A : Analytic.Presentations E (Kernel × E) I) (l : Filter I) [NeBot l]
+    (P : ClosureProposal Kernel E) (hreal : Analytic.Realizes A l P)
+    (D : P.AdmittedDomain) (B : D.ReproductiveBranch) (T : E →L[ℝ] E)
+    (hcalc : ∀ x, D.admitted x → ∃ p : A.presentation x,
+      Tendsto (A.value x p) l (𝓝 (P.kernel, T x)))
+    {γ : ℝ → E} {v : E} (hγ : HasDerivAt γ v 0)
+    (hadm : ∀ᶠ t in 𝓝 0, D.admitted (γ t)) (n : ℕ) :
+    HasDerivAt (fun t => orbit P n (γ t)) ((T : E → E)^[n] v) 0 := by
+  apply admitted_orbit_curve_of_linear_action P D B T ?_ hγ hadm n
+  intro x hx
+  obtain ⟨p, hp⟩ := hcalc x hx
+  exact action_of_presentation_limit A l P hreal (D.wellDefined hx) p hp
 
 /-- The derivative calculated on that admitted curve is admitted again at
 every produced state. It is not an independently chosen response. -/

@@ -33,7 +33,7 @@ checks = [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17)
                        ("checks/CH2LieCommutatorsChecks.lean", 30),
                        ("checks/CH2BalancedReturnChecks.lean", 11),
                        ("checks/TraceReturnChecks.lean", 12),
-                       ("checks/ClosureConnectionsChecks.lean", 10),
+                       ("checks/ClosureConnectionsChecks.lean", 14),
                        ("checks/DeterminantConnectionsChecks.lean", 7),
                        ("checks/BoundaryConnectionsChecks.lean", 10),
                        ("checks/CommutatorSelectionChecks.lean", 14),
@@ -73,7 +73,12 @@ checks = [("checks/ClosureChecks.lean", 14), ("checks/SelectionChecks.lean", 17)
                        ("checks/KernelSectionExtensionChecks.lean", 12),
                        ("checks/GlobalReturnSuccessorChecks.lean", 18),
                        ("checks/GlobalReturnRealizationChecks.lean", 17),
-                       ("checks/GlobalReturnSelectionChecks.lean", 7)]
+                       ("checks/GlobalReturnSelectionChecks.lean", 13),
+                       ("checks/ActualSuccessorJetsChecks.lean", 10),
+                       ("checks/GeneratedOperatorCoherenceChecks.lean", 4),
+                       ("checks/GeneratedPresentationSelectionChecks.lean", 8),
+                       ("checks/GeneratedContentConnectionsChecks.lean", 5),
+                       ("checks/SuccessiveReturnEvaluationChecks.lean", 7)]
 
 
 def check_one(check):

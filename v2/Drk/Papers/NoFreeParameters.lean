@@ -49,5 +49,10 @@ import Drk.Papers.NoFreeParameters.IntrinsicGeneratorRecursion
 import Drk.Papers.NoFreeParameters.CarriedAnchorFrame
 import Drk.Papers.NoFreeParameters.GlobalReturnSuccessor
 import Drk.Papers.NoFreeParameters.GlobalReturnRealization
+import Drk.Papers.NoFreeParameters.ActualSuccessorJets
 import Drk.Papers.NoFreeParameters.GlobalReturnSelection
 import Drk.Papers.NoFreeParameters.RecursiveDefectSelection
+import Drk.Papers.NoFreeParameters.GeneratedOperatorCoherence
+import Drk.Papers.NoFreeParameters.GeneratedPresentationSelection
+import Drk.Papers.NoFreeParameters.GeneratedContentConnections
+import Drk.Papers.NoFreeParameters.SuccessiveReturnEvaluation

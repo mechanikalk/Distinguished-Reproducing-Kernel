@@ -1,5 +1,411 @@
 # FPL Lean map
 
+October 5, two successive evaluations: **the actual shared successor has now
+been calculated twice, carrying its produced kernel and content into the next
+evaluation. The result retains the kernel and transports the direction and
+content antipodally.**
+The existing one-event construction and core datum are unchanged.
+
+[SuccessiveReturnEvaluation](../../Drk/Papers/NoFreeParameters/SuccessiveReturnEvaluation.lean)
+uses the existing `GlobalReturnSuccessor` action on either signed kernel
+branch. Write an admitted state as
+\(\Sigma=(K,\delta,\nu,\{f_i\})\), let
+\(\eta=\operatorname{companion}(\delta,\nu)\), and let \(Q\) be its same
+regenerated intrinsic commutator. The carried unit frame already gives
+\(Q^\dagger=-Q\), \(Q\nu=-\eta\), and \(Q^2=-I\); these identities are
+not added as return assumptions. Direct substitution in the actual successor
+gives
+
+\[
+\begin{aligned}
+\Sigma_1&=\bigl(K,\delta,-\eta,\{z\mapsto f_i(Q^\dagger z)\}\bigr),\\
+\Sigma_2&=\bigl(K,\delta,-\nu,\{z\mapsto f_i(-z)\}\bigr).
+\end{aligned}
+\]
+
+In English: the first evaluation turns the carried direction into its
+negative companion. The second turns it into its negative original direction.
+Each content component follows the same return. The internal kernel field is
+the calculated first output, and the second evaluation reads that produced
+field; it is not reset independently. Before invoking kernel invariance, the
+second kernel calculation is \(K(Q^2z,Q^2w)=K(-z,-w)\). Canonical kernel
+invariance makes this exactly \(K(z,w)\), with no scalar normalization.
+
+The forward coordinate actions are \(Q,Q\). Section evaluation uses inverse
+pullbacks \(Q^\dagger,Q^\dagger\). Since \(Q^\dagger=-Q\), these inverse
+factors can also be written as the proposed pair \(-Q,Q^\dagger\), whose
+composite is \(-I\). This is one action represented on coordinates and
+sections, not two separately chosen returns. On the full homogeneous
+\(\mathbb C^3\) carrier, the composite is
+\(\operatorname{diag}(-I_2,1)\), not \(-I_3\); the distinguished line is
+retained. Both compact and noncompact branches use this same calculation.
+
+The section formula is \(f(-z)\), not generally \(-f(z)\). It negates first
+jets, fixes constant sections, and takes a kernel section \(k_w\) to
+\(k_{-w}\). The maintained two-argument kernel itself is unchanged. Because
+the carried direction is nonzero, \(\Sigma_2\ne\Sigma\). Four evaluations
+return the entire stored state: \(\Sigma_4=\Sigma\).
+
+Scope: these are derived identities of the existing CH2 construction, whose
+kernel already returns at every evaluation. They establish its whole-state
+four-cycle; they do not impose that period on other DRK realizations or prove
+that a general realization must use this finite commutator action. No
+finite-cycle weakening of the core datum is made here.
+
+Verification: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed
+with 3,134 build jobs, 72 check files and 875 dependency reports, including
+seven new theorem reports. The regression proving
+\(\operatorname{succ}^2(\Sigma)\ne\Sigma\) passed. Only the permitted standard
+axioms occurred. All source-integrity and exact-arithmetic checks passed;
+161 pre-existing source files remained unchanged. See the
+[verification record](../../checks/successive-return-evaluation-verification.json)
+and [full log](../../checks/successive-return-evaluation-make-check.log).
+
+October 5, universal-selection attempt: **universal selection is not yet
+established. The remaining scalar presentation condition is now audited in
+both directions, rather than treated as an independent action identification.**
+The existing constructor-specific selection proof remains intact, and its
+quadratic remains a derived result.
+
+Under the existing exact-branch and C4 hypotheses, carriage, and initial
+canonical-kernel identification in `GeneratedPresentationSelection`, fix a
+pair \(u,v\), its associated full commutator matrix \(Q\), an actual event
+\(\Sigma_j\), and an allowed presentation
+\(\alpha\). The new converse theorems prove
+
+\[
+ \begin{aligned}
+ &\left[\forall z,w,\quad
+   \lim_{\epsilon}[V^\alpha_{K,\epsilon}(\Sigma_j)]_1(z,w)
+       =K_{\Sigma_j}(Qz,Qw)\right]\\
+ &\qquad\Longleftrightarrow
+    \left[\forall z,w,\quad K_n(Qz,Qw)=K_n(z,w)\right]\\
+ &\qquad\Longleftrightarrow Q^2=-I.
+ \end{aligned}
+\]
+
+In English: exact closure already fixes every allowed presentation's kernel
+limit to \(K\). Specifying that same limit as \(K(Qz,Qw)\) therefore tests
+whether the proposed \(Q\) preserves \(K\); it does not determine how the
+actual successor transports its content. `presentation_limit_iff_kernel_return`
+and `presentation_limit_iff_quadratic` prove this without assuming the
+calculated limit or quadratic in either equivalence.
+
+The existential version allows the event, presentation and pair to vary:
+
+\[
+ \begin{aligned}
+ &\exists j,\alpha,u,v,\quad
+   \forall z,w,\ \lim_{\epsilon}[V^\alpha_{K,\epsilon}(\Sigma_j)]_1(z,w)
+           =K_{\Sigma_j}(Q(u,v)z,Q(u,v)w)\\
+ &\qquad\Longleftrightarrow
+   \exists u,v,\quad Q(u,v)^2=-I
+   \quad\Longleftrightarrow\quad n=2\qquad(n=m+2).
+ \end{aligned}
+\]
+
+`exists_future_presentation_iff_quadratic_pair` and
+`exists_future_presentation_iff_dimension_two` establish these equivalences.
+The converse uses the previously calculated CH2 companion pair. It identifies
+no arbitrary successor with that pair's action. The existential pair is the
+freely quantified pair of the existing scalar endpoint; it is not asserted
+to be extracted from an arbitrary state's carried data. Allowing later events does
+not strengthen this particular scalar criterion, even when the whole state
+evolves. This does not rule out a proof using constraints on the actual
+section action across several events.
+
+The source and dependency audit located the same unresolved construction:
+the full intrinsic-generation requirement must constrain the **actual
+produced sections**, or force an actual future kernel defect. The generic
+`JointResponse.Requirements.c3` is still an uninterpreted predicate; no
+operational relation connects it to those section images. The frozen
+[FPL intrinsic-generation statement](tex/no-free-parameters-hybrid.tex)
+requires that connection but does not prescribe a finite update. The current
+[section-commutator calculation](/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/anchor-response-transport.tex:326)
+derives the geometric generator and distinguishes its curvature response
+from the section projection update. Neither result establishes that an
+arbitrary reproductive event acts by the finite matrix \(Q\).
+
+Consequently the scalar supplier has not been proved from C3 here, and its
+existence cannot be inserted as C3's definition to claim universal selection.
+This is a limitation of the current formal construction, not a counterexample
+to the intended full datum. No extra requirement or axiom has been added.
+
+Verification: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed
+with 3,133 build jobs, 71 check files and 868 dependency reports. The
+presentation-selection suite now has eight reports, including all four new
+converses. Compiled signature checks confirm that the equivalences have no
+external calculated-limit premise; the existential statements also have no
+externally supplied event, presentation or pair. Only the permitted standard
+axioms occurred. Source integrity, all exact-arithmetic checks, and the
+unchanged-source hash comparison passed. See the
+[verification record](../../checks/universal-selection-supplier-verification.json)
+and [full log](../../checks/universal-selection-supplier-make-check.log).
+
+October 5, generated-action connections: **the existing content, carrier,
+section-operator and presentation results are now connected without adding a
+datum clause or changing C3.** The earlier routes remain intact.
+
+[GeneratedContentConnections](../../Drk/Papers/NoFreeParameters/GeneratedContentConnections.lean)
+uses admission in the existing analytic sector
+to obtain the unique RKHS representative of each content component. It then
+identifies the representative of the actual produced content with the same
+generated section operator, through every recursive iterate. Writing
+\(c_i(\Sigma)\) for that derived representative and \(U\) for the existing
+section operator, the result is
+
+\[
+ c_i(\operatorname{succ}(\Sigma))=U c_i(\Sigma),\qquad
+ c_i(\operatorname{succ}^{\,j}(\Sigma))=U^j c_i(\Sigma).
+\]
+
+In English: there is no separately chosen section attached to each cycle.
+Its evaluations determine it uniquely from the actual state's content.
+Testing another continuous section operator on admitted kernel-section states
+likewise identifies it with this same \(U\). These statements use the existing
+analytic realization; they do not construct a new RKHS or equate the whole
+state with a section.
+
+[GeneratedOperatorCoherence.operator_comp](../../Drk/Papers/NoFreeParameters/GeneratedOperatorCoherence.lean)
+connects the calculated weighted
+kernel-section images to composition on the complete section space:
+
+\[
+ U_{f,\mu}U_{g,\nu}=U_{f\circ g,\,\nu(\mu\circ g)},\qquad
+ U_{f,\mu}k_x=\overline{\mu(x)}\,k_{f(x)}.
+\]
+
+In English: the same carrier composition determines the full operator
+composition, including its line factors. `projective_operator_comp` derives
+the composite labels and factors from the existing homogeneous matrix
+multiplication formulas for both signed kernels. The represented domain and
+nonvanishing chart denominators remain explicit. No independent composition
+law or inverse label map is needed for this equality.
+
+[GeneratedPresentationSelection](../../Drk/Papers/NoFreeParameters/GeneratedPresentationSelection.lean)
+connects one calculated future presentation
+directly to selection. Let \(\Sigma_j=\operatorname{succ}^{\,j}(\Sigma)\) and
+\(Q=uv^\dagger-vu^\dagger+\operatorname{tr}(uv^\dagger-vu^\dagger)I\). For one
+already allowed presentation \(\alpha\), the construction calculation is
+
+\[
+ \forall z,w,\quad
+ \lim_{\epsilon}\bigl[V^\alpha_{K,\epsilon}(\Sigma_j)\bigr]_1(z,w)
+       =K_{\Sigma_j}(Qz,Qw).
+\]
+
+Given the initial identification with the canonical \(K_n\), carriage and
+recursive admission propagate it to the future event. C4 and exact
+reproduction then give the proved chain
+
+\[
+ \forall z,w,\ K_n(Qz,Qw)=K_n(z,w)
+ \quad\Longrightarrow\quad Q^\dagger Q=I
+ \quad\Longrightarrow\quad Q^2=-I
+ \quad\Longrightarrow\quad n=2\quad(n\ge2).
+\]
+
+In English: only the presentation's evaluated kernel component needs
+calculating. Its produced whole state is unrestricted. Limit uniqueness is
+used in \(\mathbb C\), so the new endpoint also removes the earlier
+Hausdorff-state requirement. The quadratic, independent action equation,
+repeated internal-kernel identifications, covariance, and determinant balance
+are not supplied selection premises. The constructor specialization supplies
+the calculation from the already defined shared action; it is a compatibility
+check of that existing selection theorem.
+
+**Remaining scope:** the presentation limit displayed above is still a
+construction calculation for the same allowed event. These bridges do not
+prove that every solution of the full intrinsic-generation requirement has
+that return. C3 has not been redefined to assume it. Selection is proved for
+the calculated shared-return construction; universal necessity of that
+construction remains to be established.
+
+Verification: the full `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check`
+passed with 3,133 build jobs, 71 check files and 864 dependency reports,
+including all thirteen new reports. Only the permitted standard Lean axioms
+occurred. Imported-source integrity and all exact-arithmetic checks passed.
+The verified Lean and check sources remained unchanged during the run. See
+the [verification record](../../checks/generated-action-connections-verification.json)
+and [full log](../../checks/generated-action-connections-make-check.log).
+
+October 5, C1–C4 connection audit: **C4 supplies the identification with the
+actual action once ONE already allowed presentation has been calculated.**
+It is unnecessary to supply a separate action equality or to calculate every
+equivalent presentation again. This is a consequence of the existing
+requirements, not a new datum condition.
+
+On an admitted input, well-definedness and the existing analytic realization
+give a common output \(y\). Every allowed presentation converges to \(y\).
+If the calculation of one such presentation gives \(y_{\mathrm{calc}}\),
+uniqueness of the limit in the same Hausdorff output space gives
+\(y=y_{\mathrm{calc}}\). `ClosureConnections.action_of_presentation_limit`
+formalizes this using only well-definedness, the existing C4 realization,
+and the calculated limit. The limiting filter is nontrivial, as in the
+existing uniqueness theorem.
+
+`future_action_of_presentation_limit` obtains well-definedness at any
+actual future event from recursive admission. In particular, the following
+contradiction is now connected directly to the existing defect theorem:
+
+\[
+ \begin{gathered}
+  \Sigma_j=\operatorname{succ}^{\,j}(\Sigma),\qquad
+  \lim_{\epsilon}V^\alpha_{K,\epsilon}(\Sigma_j)=(k,\Sigma'),\\
+  \alpha\text{ is an allowed presentation},\qquad
+  \operatorname{readout}(k)\ne\operatorname{readout}(K)\\
+  \Longrightarrow\quad \Sigma\text{ is not admitted on that reproductive branch}.
+ \end{gathered}
+\]
+
+`future_presentation_defect_excludes_admission` proves this without taking
+the actual-output equation as a hypothesis. C4 supplies that equation;
+C1/C2 and recursion supply its contradiction. The successor state is
+unrestricted, and the test can occur at any finite iterate. The companion
+`admitted_orbit_curve_of_presentation_limits` likewise derives the action
+identity used in the existing recursive response calculation from one
+calculated presentation per admitted input.
+
+**C3 remains a requirement of the same datum throughout.** The general
+`JointResponse.Requirements` currently stores `c3` as an uninterpreted
+predicate. Its C1–C4 conjunction does not contain an operational equation
+linking that predicate to the actual section images. This interface's
+incompleteness is not a proof that the intended C3 is insufficient.
+The concrete constructors and their proved returns remain available.
+
+The source audit found no additional existing calculation making their
+nontrivial common return an allowed presentation in every realization.
+The next construction calculation is therefore narrower than independently
+identifying an entire operator: establish one such presentation from C3
+and compute it. C4 then identifies its output, and one calculated defect
+in that presentation suffices for the recursive contradiction. An arbitrary
+expression involving K cannot simply be added to the allowed presentations
+to obtain the desired result. No new presentation, C3 axiom, or return-form
+condition has been inserted by these bridges.
+
+Verification: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed
+with 3,130 build jobs, 68 check files and 851 dependency reports. The
+closure-connections suite now has fourteen reports, including all four new
+bridges. Its regression checks use two presentations with different finite
+prefixes, an evolving whole state, and a single future defect with arbitrary
+produced state. Source integrity and exact numerical checks passed. See
+`checks/c4-presentation-connection-verification.json` and
+`checks/c4-presentation-connection-make-check.log`.
+
+October 5, actual first-response calculation and necessity audit:
+**the constructed successor now supplies its first-response identity directly
+from actual admitted whole-state variations. Universal necessity of that
+successor's finite-return formula remains open.** No datum field, admission
+condition, or successor definition was changed in this step.
+
+`FPL.ActualSuccessorJets.kernelSectionState` puts the actual section
+\(k_{tv}\) into the existing whole state, retaining its carried kernel and
+frame. For either signed kernel, the theorem
+`successor_kernelSection_derivative` proves
+
+\[
+ \left.\frac{d}{dt}\right|_{t=0}
+  \operatorname{content}\bigl(\operatorname{succ}(\Sigma_{tv})\bigr)(z)
+   =J(Qv)(z).
+\]
+
+Here \(J(v)(z)=3\sum_i z_i\overline{v_i}\), and \(Q\) is exactly the shared intrinsic
+return already computed from the carried frame. The parameter \(t\) varies
+the section label in the input state; it is not flow time or an iteration
+number. The derivative is pointwise in \(z\). No separate response identity
+is assumed. `successor_derivative_matrix_unique` then proves the FOL statement
+
+\[
+ \forall R,\quad
+ \left[\forall v,z,\quad
+  \left.\frac{d}{dt}\right|_{0}
+   \operatorname{content}\bigl(\operatorname{succ}(\Sigma_{tv})\bigr)(z)
+      =J(Rv)(z)\right]
+       \Longrightarrow R=Q.
+\]
+
+In English: any matrix describing all these actual first responses is the
+same calculated carrier matrix. Derivative uniqueness and the injectivity
+of the kernel's first-jet map supply this identification.
+
+The admission and analytic scope are checked explicitly. On the noncompact
+ball, each in-ball kernel section is represented by the existing RKHS's
+`kerFun`; every tangent-label family is analytically admitted near zero.
+This uses the existing realization equality between its RKHS kernel and
+the signed kernel, not a newly supplied section representative. It asserts
+neither RKHS-norm differentiability nor membership of a noncompact jet in
+the finite algebraic section span. On the compact branch, the explicit
+cubic calculation gives
+
+\[
+ J(v)=\tfrac14\bigl(k_v+i k_{iv}-k_{-v}-i k_{-iv}\bigr).
+\]
+
+Consequently a literal compact jet is admissible content, and the existing
+finite successor sends it to \(J(Qv)\). This realizes the requested common
+formula with \(a=0,b=1\); `sharedReturn_nonzero` proves \(bQ\ne0\).
+The checks include actual changing compact content and the combined local
+analytic-admission/derivative statement for the noncompact ball.
+
+**What the universal audit found.** These theorems calculate and identify
+the existing CH2 successor, whose definition already uses the shared return.
+They do not quantify over every jointly generated solution in arbitrary
+dimension. For such solutions, the remaining calculation is the actually
+produced section image \(k_z\mapsto\psi_z(\Sigma)\) under their reproductive
+event. The existing section-extension theorem determines the entire
+continuous operator once those images are calculated. The existing
+recursive-defect endpoint needs only one unavoidable actual event on a
+branch, possibly at a future iterate; it does not require every possible
+operator or state to fail.
+
+The explicit source prescriptions were checked for this missing supplier:
+
+- [generated-operators.tex:14](/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/generated-operators.tex:14)
+  calculates the kernel projection, and
+  [section-state-candidate.tex:327](/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/section-state-candidate.tex:327)
+  proposes applying it to both carried
+  sections. On their admitted RKHS sections that update is identity; the
+  reconstructed packet is fixed (`anchor-response-transport.tex:119–152`).
+  This is a calculation of that candidate, not a full-DRK counterexample.
+- [anchor-response-transport.tex:178](/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/anchor-response-transport.tex:178)
+  and lines 225–244 calculate the weighted
+  section lift once a carrier motion is specified. Lines 326–348 explicitly
+  distinguish its curvature commutator from the projection's update.
+- The [DRK source:314](/Users/socrates/projects/physics/fpl/papers/distinguished-reproducing-kernel/tex/main.tex:314)
+  defines evaluation through a realization's
+  stable family. It does not give an additional formula for that family's
+  produced section images. Its co-generation requirement remains part of
+  the target; `ClosureProposal` is not substituted for that full requirement.
+
+The mixed-response quadratic is also retained with its exact operator.
+For \(M=a_KI+b_Kzw^\dagger\), \(q=w^\dagger z\),
+`KernelMixedResponse.scalarDyad_quadratic` implies
+
+\[
+ \bigl[M-(a_K+b_Kq/2)I\bigr]^2=(b_Kq/2)^2I.
+\]
+
+This centered operator has not been identified with the intrinsic skew
+commutator. The already proved skew-part formula is instead
+
+\[
+ S(M)=Q((b_K/2)z,w)+i\operatorname{Im}(a_K-b_Kq)I.
+\]
+
+Exact kernel transport preserves this overlap-dependent scalar remainder
+and conjugates the mixed response. Recursion alone therefore does not
+eliminate it. A phase remainder must be connected to an actual output
+defect before the existing future-defect exclusion theorem applies.
+Neither this remainder nor an independently supplied finite-response
+identity has been inserted into the datum.
+
+Verification of this addition: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check`
+passed with 3,130 build jobs, 68 check files and 847 dependency reports.
+The ten new reports use only the permitted standard Lean axioms. Imported
+source checks and all exact numerical checks also passed. The full log is
+`checks/actual-successor-jets-make-check.log`; the scope and file hashes are
+recorded in `checks/actual-successor-jets-verification.json`.
+
 Current status, dimension-variable shared-return connection:
 **the generalized higher-dimensional obstruction is now applied to the actual
 computed action. Every nonempty reproductive branch of this shared-return
@@ -27,6 +433,55 @@ The existing generalized obstruction contradicts this in every \(n>2\).
 Only one admitted event is needed; no statement that every conceivable
 operator fails is used. The higher-dimensional proof does not require
 constructing the special two-dimensional companion vector.
+
+**Quadratic dependency correction.** The quadratic is already a consequence
+of this actual return, not an additional selection input. On the same
+dimension-variable carrier, the calculation is
+
+\[
+ \begin{aligned}
+  &\forall z,w,\ K_n(Qz,Qw)=K_n(z,w)\\
+  &\quad\Longrightarrow Q^\dagger Q=I,\\
+  &Q^\dagger=-Q\quad\Longrightarrow\quad Q^2=-I.
+ \end{aligned}
+\]
+
+The first implication is the existing canonical-kernel rigidity theorem.
+Skew-Hermitian symmetry is calculated for the full intrinsic commutator
+\(Q=A+\operatorname{tr}(A)I\). Neither step assumes \(n=2\), uses the
+two-dimensional companion construction, or supplies a quadratic separately.
+The nonzero scalar quadratic then feeds the existing dimension theorem.
+The same proved identity supplies the Euler exponential formula; it is not
+requested again as an independent property of another operator.
+
+`canonical_kernel_return_of_reproductive_branch`,
+`unitary_of_reproductive_branch`, and `quadratic_of_reproductive_branch`
+expose these steps in `GlobalReturnSelection`.
+`dimension_two_of_reproductive_branch` consumes the last result directly.
+`exponential_formula_of_reproductive_branch`,
+`quarter_return_of_reproductive_branch`, and
+`euler_half_return_of_reproductive_branch` supply, for that same generator,
+
+\[
+ e^{tQ}=\cos(t)I+\sin(t)Q,\qquad
+ e^{(\pi/2)Q}=Q,\qquad e^{\pi Q}+I=0.
+\]
+
+All six new endpoints take the concrete construction, its admitted domain,
+and its nonempty reproductive branch. None takes `hquad`, a separate
+frequency, a represented second generator, or a dimension-two proof.
+This exposes and connects a consequence already used inside the earlier
+selection proof; it does not change the definition of the successor.
+
+The older general `hquad` arguments in algebra and transport lemmas describe
+what those reusable lemmas consume. They must not be counted as additional
+DRK assumptions when their caller supplies this derived proof. In particular,
+`ReturnInvariant.quadratic_of_return` and
+`BackwardReturnSelection.quadratic_of_local_kernel_return` already derive
+the corresponding quadratic for a specified nontrivial two-term return.
+`CarriedAnchorFrame.tangentGenerator_square` separately calculates it for
+the concrete CH2 existence construction. These are proved suppliers with
+different scopes, not outstanding requests to assume the quadratic.
 
 The FOL statement, for every intrinsic pair and every additional whole-state
 update in this construction, is
@@ -60,14 +515,17 @@ interface. No further higher-dimensional counterexamples are needed for
 this construction.
 
 Verification: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
-3,129 build jobs, 67 check files, and 831 dependency reports. The new module's
-seven reports use only the permitted standard Lean axioms. Checks include
+3,129 build jobs, 67 check files, and 837 dependency reports. This module's
+thirteen reports use only the permitted standard Lean axioms. Checks include
 the concrete nonempty CH2 branch, exclusion in every higher dimension,
 evolving whole-state content, a computed zero output from a zero internal
-kernel, and retention of the full trace correction. Imported-source and
-exact numerical checks also passed. The complete record is
-`checks/global-return-selection-verification.json`, with the full log in
-`checks/global-return-selection-make-check.log`.
+kernel, retention of the full trace correction, and consumption of the derived
+quadratic by Euler return, first jets, and the existing trace-balance results.
+Imported-source and exact numerical checks also passed. The complete updated
+record is `checks/global-return-quadratic-wiring-verification.json`, with the
+full log in `checks/global-return-quadratic-wiring-make-check.log`. The earlier
+`checks/global-return-selection-verification.json` records the pre-refactor
+baseline with 831 reports.
 
 October 4, constructive identification of the global successor:
 **the shared action is now the actual successor of an explicitly constructed
@@ -1762,7 +2220,11 @@ The existing single-pair nonzero-quadratic theorem can already be read as a
 carrier bound: n<=2 means n+1<=3, with the candidate lower bound giving
 carrier dimension three. Thus changing from tangent language to carrier
 language introduces no extra selection hypothesis, but also does not remove
-the remaining calculation of that quadratic from the actual return.
+the need to use the actual return in the argument. The subsequent shared
+return connection at the top of this document supplies the quadratic directly
+from that construction's actual kernel output; it is no longer an open
+calculation on that path. Necessity of the defining action for every full-datum
+realization is a separate question.
 More specifically, `QuadraticCommutatorSelection.dimension_le_two` derives
 nonsingularity of the pair block from the nonzero quadratic and then proves
 span{u,v}=the complete tangent carrier. Adding the represented line gives
