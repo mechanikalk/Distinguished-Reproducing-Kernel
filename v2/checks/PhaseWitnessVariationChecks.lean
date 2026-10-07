@@ -1,0 +1,8 @@
+import Drk.Papers.NoFreeParameters.PhaseWitnessVariation
+
+#print axioms Drk.FPL.PhaseWitnessVariation.exists_nonzero_near_of_derivative
+#print axioms Drk.FPL.PhaseWitnessVariation.exists_punctured_nonzero_near_of_derivative
+#print axioms Drk.FPL.PhaseWitnessVariation.dimension_two_of_phaseWitness_derivative
+#print axioms Drk.FPL.PhaseWitnessVariation.variedWitness_zero
+#print axioms Drk.FPL.PhaseWitnessVariation.variedWitness_hasDerivAt
+#print axioms Drk.FPL.PhaseWitnessVariation.variedWitness_nonzero_near

@@ -1,6 +1,7 @@
 import Drk.Papers.DistinguishedReproducingKernel.Closure
 import Drk.Papers.DistinguishedReproducingKernel.History
 import Drk.Papers.DistinguishedReproducingKernel.Analytic
+import Drk.Papers.DistinguishedReproducingKernel.SpecificationSymmetry
 import Drk.Papers.DistinguishedReproducingKernel.KernelRealization
 import Drk.Papers.DistinguishedReproducingKernel.KernelRepresentation
 import Drk.Papers.DistinguishedReproducingKernel.PointMeasureObstruction
@@ -8,6 +9,8 @@ import Drk.Papers.DistinguishedReproducingKernel.FixedMeasure
 import Drk.Papers.DistinguishedReproducingKernel.PhaseResponse
 import Drk.Papers.DistinguishedReproducingKernel.KernelTransport
 import Drk.Papers.DistinguishedReproducingKernel.KernelSectionExtension
+import Drk.Papers.DistinguishedReproducingKernel.PresentationSectionExtension
+import Drk.Papers.DistinguishedReproducingKernel.SectionExtensionCovariance
 import Drk.Papers.DistinguishedReproducingKernel.ReturnInvariant
 import Drk.Papers.DistinguishedReproducingKernel.WholeStateResponse
 import Drk.Papers.DistinguishedReproducingKernel.ReturnBalance

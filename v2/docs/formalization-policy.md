@@ -31,6 +31,22 @@ to investigate, not an established construction. See the
 The current `ClosureProposal` interface does not encode complete co-determination and must
 not silently stand in for the full datum in selection or counterexample claims.
 
+The author's October 6 admission clarification fixes the intended membership
+criterion: Sigma carries the selected K and realizes its symmetries throughout
+the carried geometry. Content may transform or be exchanged under those
+symmetries; every field need not be pointwise fixed. Admission is not an
+independent filter that can discard a symmetry-compatible test state after
+its actual return fails. The current generic `AdmittedDomain.admitted` API
+permits an arbitrary predicate, so its one-way carriage/symmetry theorems do
+not yet express this intended equivalence. Well-defined action, predecessors
+and forward reproduction certify a solution on the symmetry-defined domain;
+they are not additional hidden membership tests. Keep exact carriage of the
+selected representative: equality of abstract symmetry groups alone does not
+identify the kernel or its normalization. A fixed-input stabilizer and its
+allowed-presentation transport must still be calculated on the whole packet.
+Nonzero section-fiber phase motion must not be substituted for a nonzero
+produced tangent-direction response without proving their connection.
+
 The author's October 4 clarification is to solve the datum as one simultaneous
 recursive fixed point. Kernel, generated action, admitted states and renewed
 return constrain the same closed loop; the argument has no distinguished

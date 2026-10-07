@@ -11,6 +11,7 @@ lean:
 
 candidates:
 	python3 scripts/check_ball_family.py
+	python3 scripts/check_symmetric_candidates.py
 
 matrices:
 	python3 scripts/check_matrix_examples.py
