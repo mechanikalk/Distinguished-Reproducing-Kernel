@@ -1,0 +1,114 @@
+\section{Killing vectors, holomorphic states, and transport}
+\label{sec:generators}
+
+The compact-dual geometry supplies symmetry motions, state spaces, and
+rules for comparing nearby fibers. Killing vectors generate the
+infinitesimal motions, holomorphic sections carry the states, and
+connections describe transport. The action on these objects makes the
+symmetry an explicit part of the geometric construction.
+
+\subsection{Infinitesimal motions of the projective geometry}
+
+A Killing vector field $X$ generates a local flow that preserves the
+metric. Its defining equation is
+\begin{equation}
+ \mathcal L_Xg=0,
+ \qquad\text{equivalently}\qquad
+ \nabla_aX_b+\nabla_bX_a=0.
+ \label{eq:killing}
+\end{equation}
+Here $X$ is a tangent-vector assignment on the base, determined by an
+infinitesimal isometry. The matrix actions in \eqref{eq:spaces} give
+these assignments explicitly.
+
+Let $A\in\mathfrak{su}(3)$ on $X_+$ or
+$A\in\mathfrak{su}(2,1)$ on $X_-$. In the chart $[z_1:z_2:1]$,
+differentiate the projective action
+$[Z]\mapsto[\exp(tA)Z]$. The resulting holomorphic coefficients are
+\begin{equation}
+ v_A^i(z)=A_{i3}+\sum_{j=1}^2A_{ij}z_j
+       -z_i\left(A_{33}+\sum_{j=1}^2A_{3j}z_j\right),
+ \qquad i=1,2.
+ \label{eq:projective-generator}
+\end{equation}
+The first two terms differentiate the homogeneous numerator; the final
+term differentiates the denominator used to return to the affine chart.
+The real vector field is
+\begin{equation}
+ X_A=\sum_{i=1}^2\left(v_A^i\partial_{z_i}
+                +\overline{v_A^i}\partial_{\bar z_i}\right).
+ \label{eq:real-generator}
+\end{equation}
+Since the finite action preserves the corresponding metric,
+$X_A$ satisfies \eqref{eq:killing}. Equation~\eqref{eq:projective-generator}
+therefore turns each carrier generator into a differential operator on
+the geometry. On a holomorphic scalar function $f$,
+$X_Af=\sum_i v_A^i\partial_i f$.
+
+Each realization has eight independent real Killing generators, with
+Lie algebras $\mathfrak{su}(3)$ and $\mathfrak{su}(2,1)$ respectively.
+Their isotropy and tangent parts are related by \eqref{eq:cartan}.
+The twelve-dimensional group in Section~\ref{sec:internal} acts on the
+specified carrier/frame datum. Its generator count concerns that
+representation action, whereas the eight Killing directions describe
+isometries of the base.
+
+\subsection{The lifted action on holomorphic sections}
+
+The state spaces carry both the action on the base and the action on
+their fibers. On the ball there are nonconstant holomorphic functions.
+On compact $\CP^2$, the maximum-modulus principle makes every globally
+holomorphic scalar function constant. Nonconstant holomorphic state data
+on the compact realization are therefore sections. A homogeneous cubic
+$P(Z_1,Z_2,Z_3)$, satisfying $P(\lambda Z)=\lambda^3P(Z)$, represents
+a section of $\OO(3)$, with its local expressions related by the
+line-bundle transition law.
+
+The lift can be exhibited directly in this compact realization. For
+$g\in\SU(3)$, let
+\begin{equation}
+ (\mathcal U_gP)(Z)=P(g^{-1}Z).
+ \label{eq:section-action}
+\end{equation}
+This action preserves homogeneous degree. Put $f(z)=P(z_1,z_2,1)$
+and $a_A(z)=A_{33}+\sum_{j=1}^2A_{3j}z_j$. Differentiating
+\eqref{eq:section-action} gives
+\begin{equation}
+ \left.\frac{\dd}{\dd t}\right|_{t=0}\mathcal U_{\exp(tA)}f
+ =-\sum_{i=1}^2v_A^i(z)\partial_i f-3a_A(z)f.
+ \label{eq:section-generator}
+\end{equation}
+To obtain this expression, differentiate $P(\exp(-tA)Z)$ and use
+Euler's identity $\sum_j Z_j\partial_{Z_j}P=3P$.
+The minus sign follows from the inverse in the pullback action;
+the term $-3a_Af$ records the degree-three fiber transformation.
+Thus the lifted generator acts on sections through both a derivative
+on the base and the induced action on the line. This term is required
+even though the underlying base motion is already given by $X_A$.
+
+The kernel of Section~\ref{sec:quantum} equips this section space with
+its Hilbert inner product. The $\SU(3)$ action preserves the induced
+fiber metric and Fubini--Study volume, so \eqref{eq:section-action}
+is unitary for that pairing. Its infinitesimal generators are therefore
+skew-Hermitian; multiplication by $i$ gives Hermitian operators on the
+finite-dimensional state space. The geometry has supplied an action on
+states as well as a group acting on points.
+
+\subsection{Symmetry motion and geometric transport}
+
+A connection gives a covariant derivative for comparing section values
+at nearby points. For a holomorphic line with local metric $h$, its
+Chern connection is fixed by the holomorphic structure and $h$.
+Section~\ref{sec:kernel-connection} obtains this metric from the kernel
+diagonal and computes the resulting connection. The Killing flow,
+the lifted section action, and this induced transport can therefore
+all be described using the native geometric data.
+
+Their roles remain distinct. A symmetry lift acts on a section under
+a transformation of the geometry; covariant differentiation describes
+transport along a direction. Multiplying a Killing field by an arbitrary
+position-dependent function generally violates \eqref{eq:killing}.
+A general local gauge transformation must instead be formulated on the
+relevant bundle and its connection. This keeps the connection between
+geometric symmetry and physical state transformations explicit while
+allowing the subsequent dynamics to be stated separately.

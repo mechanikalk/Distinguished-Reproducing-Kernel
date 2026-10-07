@@ -1,0 +1,4 @@
+import Drk.Papers.NoFreeParameters.GeneratedPresentationSelection
+
+#check @Drk.FPL.GeneratedPresentationSelection.presentation_limit_iff_quadratic
+#check @Drk.FPL.GeneratedPresentationSelection.exists_future_presentation_iff_dimension_two

@@ -1,0 +1,476 @@
+--- output/pdf/lean-review-guide/review_content.py (before)
++++ output/pdf/lean-review-guide/review_content.py
+@@ -7,15 +7,15 @@
+                       fol=fol, proof=proof, boundary=boundary, question=question))
+ 
+ card('The datum: a carried kernel and a whole state',
+-[('Closure', 'ClosureProposal'), ('Closure', 'WellDefined')],
++[('Closure', 'ClosureProposal'), ('Closure', 'WellDefined'), ('Closure', 'transition_carries_both')],
+ r"""This structure records a candidate maintained kernel $K$, a relation saying that a state properly carries it, and a possibly undefined action. The output is a pair. The kernel and successor state have different roles, while the carriage relation records that the kernel belongs to the state as a substructure.""",
+-r"""Two object types, a distinguished zero on kernels, $K\ne0$, a carriage relation $C$, and an action. Write $O(\Sigma,K',\Sigma')$ when the action returns $(K',\Sigma')$ at $\Sigma$. Being a function makes its output unique.""",
++r"""Two object types, a distinguished zero on kernels, $K\ne0$, a carriage relation $C$, and an action. Write $O(\Sigma,K',\Sigma')$ when the action returns $(K',\Sigma')$ at $\Sigma$. Write $\operatorname{Tr}(\Sigma,\Sigma^{\prime})$ for an admitted reproductive transition, defined in Step 02. Exactness concerns the returned kernel; the successor may change.""",
+ r"""\begin{gathered} K\ne0,\\
+ \forall \Sigma\;\bigl(\operatorname{WD}(\Sigma)\leftrightarrow\exists K'\exists \Sigma'\;O(\Sigma,K',\Sigma')\bigr),\\
+-\forall \Sigma,K',\Sigma',K'',\Sigma''\;\bigl(O(\Sigma,K',\Sigma')\land O(\Sigma,K'',\Sigma'')\\
+-\Longrightarrow K'=K''\land \Sigma'=\Sigma''\bigr).
+-\end{gathered}""",
+-r"""This is a data definition, not an existence theorem for a DRK realization. Later structures restrict which states and outputs count as admitted reproduction.""",
++\forall \Sigma,\Sigma'\;\bigl(\operatorname{Tr}(\Sigma,\Sigma')\Longrightarrow\\
++O(\Sigma,K,\Sigma')\land C(K,\Sigma)\land C(K,\Sigma')\bigr).
++\end{gathered}""",
++r"""The first two lines describe the proposal. The last two follow from an admitted transition: the action returns $(K,\Sigma^{\prime})$ and both endpoints properly carry $K$. Neither $\Sigma^{\prime}=\Sigma$ nor $\Sigma^{\prime}\ne\Sigma$ is required.""",
+ r"""The current Lean interface calls the supplied predicate \texttt{properlyCarries}; it does not itself define a substructure embedding or prove strictness. The intended reading is $K\subsetneq\Sigma$. Verifying that interpretation in a concrete realization is part of reviewing the model.""",
+ r"""What concrete substructure relation should implement proper carriage, including the exclusion of a state consisting only of $K$?""")
+ 
+@@ -42,9 +42,9 @@
+ \forall \Sigma,K',\Sigma'\;[O(\Sigma,K',\Sigma')\land K'\ne K\Rightarrow\forall \Sigma''\;\neg\operatorname{Tr}(\Sigma,\Sigma'')],\\
+ \forall \Sigma,\Sigma'\;[A(\Sigma)\land O(\Sigma,K,\Sigma')\Rightarrow
+ (\operatorname{Reproduces}(\Sigma)\leftrightarrow A(\Sigma'))],\\
+-\forall \Sigma,\Sigma',\Sigma''\;[\operatorname{Tr}(\Sigma,\Sigma')\land\operatorname{Tr}(\Sigma,\Sigma'')\Rightarrow \Sigma'=\Sigma''].
+-\end{gathered}""",
+-r"""Two values of the same function must be the same pair. Equality of first components rules out drift; equality of second components gives a unique successor.""",
++\forall \Sigma,\Sigma'_1,\Sigma'_2\;[\operatorname{Tr}(\Sigma,\Sigma'_1)\land\operatorname{Tr}(\Sigma,\Sigma'_2)\Rightarrow \Sigma'_1=\Sigma'_2].
++\end{gathered}""",
++r"""The same input has one action value. Its first component rules out kernel drift; its second component gives one successor. Line 03.3 compares two descriptions of that output, not the input with its successor. Determinism does not imply $\Sigma^{\prime}=\Sigma$.""",
+ r"""In a complex vector space, $K\ne0$ and $c\ne1$ imply $cK\ne K$, so the first implication excludes that return. This argument concerns exact representatives. It does not say that an idempotent operator and projective equivalence are the same concept.""",
+ r"""Is this the exact-return criterion we should use for every later defect calculation?""")
+ 
+@@ -59,7 +59,7 @@
+ \forall m,n,\Sigma\;[A(\Sigma)\Rightarrow\exists \Sigma_{-},\Sigma_{+}\;
+ (\operatorname{Chain}_m(\Sigma_{-},\Sigma)\land\operatorname{Chain}_n(\Sigma,\Sigma_{+}))].
+ \end{gathered}""",
+-r"""Forward closure gives $\operatorname{next}(A)\subseteq A$; the predecessor clause gives the reverse inclusion. Induction builds finite histories and the forward orbit.""",
++r"""Forward closure gives $\operatorname{next}(A)\subseteq A$; predecessors give the reverse inclusion. This is equality of sets, not $\operatorname{next}(\Sigma)=\Sigma$ pointwise. Induction builds the actual, possibly changing, history.""",
+ r"""These theorems allow evolving content and also allow fixed or periodic states. Arbitrarily long finite histories are proved; no strict-growth claim is made.""",
+ r"""Which later response calculations must be indexed by these actual updated states?""")
+ 
+@@ -90,11 +90,11 @@
+  (0,M_{n+1}(\Sigma)v)\in\operatorname{Resp}_{\mathrm{pair}}(\Sigma_n)
+ \land\operatorname{AV}(\Sigma_{n+1},M_{n+1}(\Sigma)v)].
+ \end{gathered}""",
+-r"""Along an admitted curve the first component is constantly $K$. Its derivative is zero. The second component is the actual derivative of $\operatorname{next}$ along the curve.""",
++r"""Along an admitted curve only the first component is constantly $K$. The second component has the actual derivative of $\operatorname{next}$. Neither a zero state derivative nor equality of successive states follows.""",
+ r"""Exact kernel return does not annihilate every direction in $\Sigma'$. A later exhaustion claim must specify which boundary response it concerns; it cannot discard all other produced content by notation.""",
+ r"""Are we keeping the whole-state response and the boundary response distinct while connecting them explicitly?""")
+ 
+-card('Stationary return and horizontal-phase balance',
++card('Stationary kernel return and response balance',
+ [('ReturnBalance', 'return_hasGradientAt_zero'), ('ReturnBalance', 'stationary_balance'), ('RecursiveResponse', 'recursive_balance')],
+ r"""Exact return makes the kernel component stationary under admitted variation. If the returned kernel has a verified joint expression in horizontal and phase variables, its two derivative contributions must sum to zero.""",
+ r"""A differentiable formula $R(\Sigma)=J(h(\Sigma),p(\Sigma))$ for the returned kernel. Ambient zero-gradient results use a neighborhood of exact return; the recursive curve theorem only needs the formula on admitted states and an admitted variation.""",
+@@ -106,7 +106,7 @@
+ \forall n\;(P_n\ne0\leftrightarrow H_n\ne0).
+ \end{gathered}""",
+ r"""Differentiate the composition. The derivative of a constant is zero; linearity separates the horizontal and phase terms. If either contribution is nonzero, its balancing partner is nonzero.""",
+-r"""This is stationarity with respect to the state or an admitted curve. It does not assert that the spatial function $K(z,w)$ has zero gradient. No separate vanishing of an angular contribution is required.""",
++r"""This is stationarity of the returned kernel as the state varies, not stationarity of the whole state. It does not assert a zero spatial gradient of $K(z,w)$. No separate vanishing of an angular contribution is required.""",
+ r"""What verified joint formula identifies the two contributions for our intended realization?""")
+ 
+ card('Analytic evaluation and presentation independence',
+@@ -120,7 +120,7 @@
+ \operatorname{Realizes}\leftrightarrow
+ \forall \Sigma,K',\Sigma'\;[O(\Sigma,K',\Sigma')\leftrightarrow\operatorname{Stable}(\Sigma,(K',\Sigma'))].
+ \end{gathered}""",
+-r"""Choose a presentation and apply uniqueness of limits. Combining \texttt{Realizes} with a transition gives a stable exact pair.""",
++r"""Choose a presentation of the same input and apply uniqueness of limits. Combining \texttt{Realizes} with a transition gives the stable pair $(K,\Sigma^{\prime})$. Different inputs may have different successor components.""",
+ r"""This formalizes the consistency test associated with analytic evaluation. It does not calculate an unknown limit or prove that a chosen presentation system realizes the action simply by naming it.""",
+ r"""Which concrete presentation and convergence proofs should supply this bridge?""")
+ 
+@@ -486,7 +486,7 @@
+ card('Recursive detection and the idempotence diagnostic',
+ [('RecursiveResponse', 'future_failure_excludes_variation'), ('RecursiveJoint', 'recursive_detection_iff_cyclicity'), ('SectionRecursion', 'recursive_domain_iff_fixed'), ('ResponseGap', 'extra_balances_forever')],
+ r"""Recursive constraints reject a direction if some future evaluation detects it. The code also checks when this detection assumption is already equivalent to exhaustion, and when an idempotent update prevents state evolution on a predecessor-closed domain.""",
+-r"""For detection, constraints $g=c$ on admitted states with derivatives $C_x$, and differentiable actual transport. For idempotence, $\operatorname{next}^2=\operatorname{next}$. The response-gap construction tests selected abstract interfaces only.""",
++r"""For detection, constraints $g=c$ on admitted states with derivatives $C_x$, and differentiable actual transport. For the fixed-state diagnostic only, add $\operatorname{next}^2=\operatorname{next}$; this is not a datum requirement. The response-gap construction tests selected abstract interfaces only.""",
+ r"""\begin{gathered}
+ \operatorname{AV}(\Sigma,v)\Rightarrow\forall n\;C_{\Sigma_n}M_nv=0,\\
+ (\exists n\;C_{\Sigma_n}M_nv\ne0)\Rightarrow\neg\operatorname{AV}(\Sigma,v),\\
+@@ -494,7 +494,7 @@
+ [\operatorname{next}(A)=A\leftrightarrow\forall \Sigma\in A\;\operatorname{next}(\Sigma)=\Sigma].
+ \end{gathered}""",
+ r"""Differentiate an admitted constraint along the iterated curve. For idempotence, write an admitted state as a predecessor's output and apply $\operatorname{next}^2=\operatorname{next}$. The explicit half-turn example separately exhibits an extra direction that balances at every step in a weaker model.""",
+-r"""The future-detection premise must be proved by the actual evaluator; recursion alone does not supply it. The half-turn model is not established as a realization of the full intended geometric datum. It diagnoses which interface clauses do or do not force exhaustion.""",
++r"""Without idempotence, the fixed-state conclusion does not follow. Neither mandatory state equality nor mandatory inequality is established for full DRK. Future detection needs proof from the evaluator. The half-turn is a weaker-interface diagnostic, not a full DRK realization.""",
+ r"""Does our selected action evolve content, and what concrete evaluation detects any forbidden extra boundary response?""")
+ 
+ card('What a complete selection theorem must connect',
+--- output/pdf/lean-review-guide/review_english.py (before)
++++ output/pdf/lean-review-guide/review_english.py
+@@ -51,8 +51,8 @@
+ 1: [
+     r"The maintained kernel is nonzero.",
+     r"For every state $\Sigma$, the action is well-defined at $\Sigma$ exactly when it returns some kernel $K'$ together with some successor state $\Sigma'$.",
+-    r"Take any state and any two proposed output pairs. If the action returns both pairs from that same state, then the next line applies.",
+-    r"The two returned kernels must be equal, and the two successor states must be equal. This completes the uniqueness statement begun above.",
++    r"For every admitted reproductive transition from a state to its successor, the next line holds.",
++    r"The action returns the same maintained kernel $K$ together with $\Sigma^{\prime}$, and both states properly carry $K$. The successor is not required to equal the input; it is not required to differ either.",
+ ],
+ 2: [
+     r"Every admitted state has a well-defined action and properly carries the maintained kernel.",
+@@ -63,10 +63,10 @@
+ 3: [
+     r"If the action at a state returns a kernel different from the maintained kernel, that state cannot make an admitted reproductive transition to any successor.",
+     r"If an admitted state returns the maintained kernel and a successor $\Sigma'$, it reproduces exactly when that successor is admitted.",
+-    r"If two transitions start at the same state, their successor states are equal.",
++    r"The two proposed successors of one fixed input are equal because the action is a function. This does not equate either successor with the input, nor two successive states in a history.",
+ ],
+ 4: [
+-    r"The actual update maps the admitted set onto itself. Start the orbit at $\Sigma$ and obtain each next state by applying that same update.",
++    r"The update maps the admitted set onto itself; it need not fix its individual states. Start at $\Sigma$ and repeatedly apply the same update.",
+     r"Starting from any admitted state, every natural-number stage is admitted, and the action returns the maintained kernel together with the next actual state.",
+     r"For any admitted state and any two finite lengths, there is a transition history of the first length ending there and a transition history of the second length starting there.",
+ ],
+@@ -88,7 +88,7 @@
+ ],
+ 8: [
+     r"An output is stable at a state exactly when every allowed presentation at that state converges to that output.",
+-    r"If two outputs are stable at the same state, they are equal, under the limit-uniqueness assumptions listed above.",
++    r"Two stable outputs for the same input are equal under the listed limit-uniqueness assumptions. This compares output descriptions, not input and successor.",
+     r"The presentations realize the action exactly when, for every state and output pair, being an actual output is equivalent to being a stable output.",
+ ],
+ 9: [
+@@ -110,7 +110,7 @@
+ ],
+ 12: [
+     r"The operator returns the kernel exactly when the inner product of every pair of transformed kernel sections equals the original kernel value.",
+-    r"For every operator in the stated class, exact kernel return is equivalent to its adjoint followed by the operator being the identity.",
++    r"For every operator in the stated class, exact kernel return is equivalent to its adjoint followed by the operator being the identity. The operator itself need not be the identity.",
+     r"An operator that returns the kernel therefore preserves the inner product of every pair of vectors in the Hilbert space.",
+ ],
+ 13: [
+@@ -227,7 +227,7 @@
+ 33: [
+     r"An admitted variation satisfies the differentiated constraint at every future stage after transport.",
+     r"If some future stage detects a nonzero constraint value on the transported direction, that direction was not an admitted variation.",
+-    r"If applying the update twice is the same as applying it once, then the admitted set is mapped onto itself exactly when every admitted state is fixed by the update.",
++    r"With the additional idempotence hypothesis (applying the update twice equals applying it once), the admitted set is mapped onto itself exactly when every admitted state is fixed. Exact kernel return alone does not supply idempotence.",
+ ],
+ 34: [
+     r"The necessity target says that every realization satisfying the datum satisfies all seven requirements, C1 through C7.",
+--- output/pdf/lean-review-guide/build_review.py (before)
++++ output/pdf/lean-review-guide/build_review.py
+@@ -98,6 +98,8 @@
+     'root': str(ROOT), 'review_steps': len(CARDS), 'implementation_modules': len(leafs),
+     'named_declarations_indexed': len(decls),
+     'paired_logic_lines': sum(len(c['logic_lines']) for c in CARDS),
++    'review_revision': 'Exact kernel return; whole-state equality is not required',
++    'proof_validation_reused': True,
+     'source_hashes': active_hashes,
+     'coverage': coverage,
+ }
+@@ -202,9 +204,9 @@
+ \labeltext{One object, several operations}
+ The datum owns $K$ and the action. Lean's \texttt{KernelRealization} connects their evaluator to the RKHS once; values and sections are derived from that connection. Its \texttt{ofKernel} constructor proves the connection when $H$ is constructed from the positive maintained kernel. For an externally supplied RKHS, the existing equality remains an explicit realization input.
+ 
+-The relation $O(\Sigma,K',\Sigma')$ spells out an output of the same partial action written $T_K(\Sigma)=(K',\Sigma')$ in the paper's notation. Exact reproduction requires its first component to be $K$.
+-
+-The update is \texttt{ClosureProposal.successor}, extracted from the same action. Derivatives use the name $\operatorname{next}$ because they concern the update function; $\Sigma'$ names its output. The prime does not mean a second independently chosen state.
++The relation $O(\Sigma,K',\Sigma')$ spells out an output of the same partial action written $T_K(\Sigma)=(K',\Sigma')$ in the paper's notation. Exact reproduction requires its first component to be $K$. The successor remains admitted and properly carries $K$; neither $\Sigma^{\prime}=\Sigma$ nor $\Sigma^{\prime}\ne\Sigma$ is imposed.
++
++The update is \texttt{ClosureProposal.successor}, extracted from the same action. Derivatives use the name $\operatorname{next}$ because they concern the update function; $\Sigma'$ names its output. The prime names the returned state, which may differ from the input. Same-input output uniqueness is a separate property of the functional action (Step 03).
+ 
+ \clearpage\pagetitle{How to read the FOL lines}
+ All free object parameters are universally quantified under the stated inputs. A displayed $P\Rightarrow Q$ says that those inputs and $P$ imply $Q$. Definitions use $=$ or $\leftrightarrow$. Restricted quantifiers abbreviate ordinary first-order quantifiers: $\forall v\in V\;P(v)$ means $\forall v\;(v\in V\Rightarrow P(v))$.
+@@ -258,7 +260,7 @@
+ parts.append(r'''\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+ \pagetitle{Verification and source scope}
+ \labeltext{Checked in this review}
+-This notation-and-interface revision was checked with \texttt{lake build Drk} and the complete registered example/axiom audit. It uses Lean 4.29.1 and the pinned dependencies. The embedded validation record contains the run details and exact source hashes, which the builder checks before exporting this PDF. Existing working-tree changes are included; no commit or clean-tree status is implied.
++This document correction clarifies exact kernel return and evolving whole states; it changes no Lean source or theorem hypothesis. The unchanged Lean snapshot passed \texttt{lake build Drk} and the complete registered example/axiom audit on 30 September 2026, using Lean 4.29.1 and pinned dependencies. Those results are reused after checking source hashes against the embedded validation record; no new proof run is claimed. Existing working-tree changes are included.
+ 
+ '''+esc(audit_summary)+r'''
+ The audit compiles the example/check files with warnings treated as errors and checks the printed dependencies against the existing allowlist: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It rejects \texttt{sorryAx} and unexpected named axioms in the audited theorem reports.
+@@ -271,8 +273,8 @@
+ \item \texttt{source-manifest.json}: SHA-256 hashes of the active sources and the module-to-review-step map.
+ \item \texttt{declaration-index.tsv}: names, kinds, files, and lines for the indexed declarations.
+ \item \texttt{review-index.json}: review text with resolved source references.
+-\item \texttt{axiom-audit.txt}: the record of the completed proof audit for this revision.
+-\item \texttt{proof-validation.json}: source hashes and the provenance of this revision's build and axiom audit.
++\item \texttt{axiom-audit.txt}: the completed proof audit for the unchanged Lean snapshot.
++\item \texttt{proof-validation.json}: source hashes and provenance of the reused build and axiom audit.
+ \end{itemize}
+ These attachments can be opened in a PDF reader that supports attachments. The same supporting files are retained beside the document builder under \texttt{output/pdf/lean-review-guide/}.
+ 
+@@ -318,7 +320,7 @@
+ c=canvas.Canvas(str(TMP/'cover.pdf'),pagesize=(612,792))
+ c.setTitle('DRK Lean: a step-by-step review')
+ c.setFillColor(teal);c.setFont('ReviewSansBold',10);c.drawString(56,737,'DRK / FPL v2')
+-c.setFillColor(muted);c.setFont('ReviewSans',9);c.drawRightString(556,737,'UNIFIED NOTATION EDITION  |  30 SEPTEMBER 2026')
++c.setFillColor(muted);c.setFont('ReviewSans',9);c.drawRightString(556,737,'KERNEL RETURN CORRECTION  |  30 SEPTEMBER 2026')
+ c.setStrokeColor(teal);c.setLineWidth(1.2);c.line(56,722,556,722)
+ def para(t,y,size=12,leading=17,font='ReviewSerif',color=ink):
+     p=Paragraph(t,ParagraphStyle('p',fontName=font,fontSize=size,leading=leading,textColor=color))
+@@ -345,7 +347,7 @@
+     writer.add_attachment(name,(HERE/name).read_bytes())
+ writer.add_attachment('axiom-audit.txt',(HERE/'axiom-audit.txt').read_bytes())
+ writer.add_metadata({'/Title':'DRK Lean: a step-by-step review','/Author':'DRK / FPL v2',
+-                     '/Subject':'Unified kernel and state notation, line-by-line English, and checked Lean connections; 2026-09-30'})
++                     '/Subject':'Exact kernel return with an evolving whole state; line-by-line English and checked Lean connections; 2026-09-30'})
+ writer.write(OUT)
+ print(json.dumps({'output':str(OUT),'pages':len(PdfReader(OUT).pages),'steps':len(CARDS),
+                   'modules':len(leafs),'declarations':len(decls),'audit':audit_summary},indent=2))
+--- docs/kernel-state-notation.md (before)
++++ docs/kernel-state-notation.md
+@@ -1,4 +1,9 @@
+ # One maintained kernel and one state history
++
++**September 30 review correction:** exact reproduction returns the maintained
++kernel with an admitted successor: `T_K(Σ) = (K, Σ′)`. Both states properly
++carry K. There is no foundational requirement `Σ′ = Σ`, and `Σ′ ≠ Σ` has
++not been added. FOL 01.4 now states this reproductive law explicitly.
+ 
+ The review uses `K` for the maintained kernel, `K(z,w)` for its evaluation,
+ and `K(·,z)` for the section obtained by fixing its second argument. These
+@@ -54,3 +59,45 @@
+ `checks/kernel-state-notation-verification.json`; no previous check results
+ were reused. The new examples retain a fixed kernel while the carried state
+ evolves, and exercise the section identities for the kernel-generated RKHS.
++
++## Kernel return and state evolution: dependency audit
++
++The previous FOL 01.3–01.4 compared two outputs of **one fixed input**.
++Its equality `Σ′ = Σ″` was determinism, not `Σ′ = Σ`. That valid fact now
++appears only in Step 03, with two proposed successors labelled `Σ′₁, Σ′₂`.
++Step 01 instead states that a reproductive transition returns `(K, Σ′)` and
++both endpoints properly carry K. Step 02 defines transition and admission.
++
++The audit of active Lean definitions and uses found no general frozen-state
++premise to remove. These distinctions govern the review and its notes:
++
++| Statement / source | Meaning and dependency |
++| --- | --- |
++| `Closure.Transition`, `transition_carries_both` | Exact first component K; admitted input and successor, each properly carrying K. No equality between them. |
++| `transition_output_unique`, `reproduces_iff_output_admitted` | Equality identifies two descriptions of one function output. It does not identify input with successor. |
++| `Analytic.Presentations.stable_unique` | Equivalent presentations of the same input have one common output. Different inputs need not have the same successor. |
++| `RecursiveResponse.admitted_image_eq`, `orbit_output` | `next(A)=A` is setwise closure with predecessors, not pointwise `next(Σ)=Σ`. The orbit feeds each actual successor into the next evaluation. |
++| `ProducedResponse`, `ReturnBalance` | The returned kernel has zero variation; the successor retains its own response. Kernel stationarity is not state stationarity. |
++| `KernelTransport.adjoint_comp_eq_id` | `T* T = I` is kernel/inner-product preservation, not `T = I` on states. |
++| `WholeStateResponse.admitted_fixed_of_idempotent` and `SectionRecursion` | Fixed states and constant histories require the additional hypothesis `next ∘ next = next`. All active applications retain that hypothesis or prove it for the specified projection. It is not obtained from the datum. |
++
++The idempotence theorem is used within the conditional section-state analysis
++and its checks. A source search found no invocation of `transition_output_unique`
++inside the active selection modules; its check confirms the stated functional
++property. The correction therefore changes explanation and tracking, not Lean
++proofs or C7 hypotheses.
++
++The existing [evolving-state checks](../checks/KernelRealizationChecks.lean)
++prove `(1,n) ↦ (1,n+1)` with kernel 1, admitted predecessors and renewed
++admission. The [stationary checks](../checks/ClosureChecks.lean) prove an
++abstract stationary branch. These are interface tests, not full intrinsic DRK
++realizations. Together they show that this interface requires neither equality
++nor inequality of consecutive states. Whether the **full intended datum**
++forces `Σ′ ≠ Σ` remains an open derivation. Proper carriage `K ⊊ Σ` and
++`K ⊊ Σ′` alone does not compare Σ with Σ′. Strict growth `Σ ⊊ Σ′` would be
++stronger still; the published-source divergence remains recorded as V2-001.
++
++The PDF, its English readings, and current notes were corrected together.
++Lean source and check hashes remain those of the completed 23-file / 408-report
++audit above. This documentation correction reuses that validation; it does not
++claim another build or axiom audit.
+--- docs/issues.md (before)
++++ docs/issues.md
+@@ -5,9 +5,10 @@
+ 
+ | ID | Class | Source / observation | Required resolution |
+ | --- | --- | --- | --- |
++| V2-028 | Review ambiguity corrected; stronger inequality open | Old FOL 01.4 compared two outputs of one input and could be read as requiring a frozen state. The corrected line states exact K return and proper carriage of both endpoints; no `Σ′ = Σ` premise occurs in the general Lean closure. | Keep same-input determinism separate from state stationarity. `Σ′ ≠ Σ` is not added; any derivation from the full datum remains to be established. Fixed-state diagnostics retain their explicit idempotence hypothesis. See [the audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit). |
+ | V2-027 | Kernel-derived factorization calculated; action bridge open | `KernelBoundaryResponse` proves the endpoint jet, geometric horizontal subspace, phase transport and explicit u,Qu factorization in the source's centered C² chart. Its C³ calculation retains a nonzero remainder while the raw kernel is preserved. | Identify the boundary and return from the same whole-state action before applying the C7 contradiction. The working source expressly leaves that identification open. Neither the centered C² calculation nor a retained C³ state direction settles full DRK selection. See [the calculation](../papers/no-free-parameters/kernel-boundary-factorization.md). |
+ | V2-026 | Downstream C7/Euler dimension implication connected | The September 23 `C7Euler` module calculates the generated absorber from the existing quadratic/Euler return, derives its complex scalar action, and uses C7 to obtain response rank one and n=2 from the geometric n−1 count. The original C7 inverse-identity proof feeds this route, including through actual recursion. | Keep the existing return containment and the geometric count visible. No SingleChannel, assumed complex-line rank, or angular-zero condition is added. This is a dimension implication for the generated-response model; full geometric realization and classification coverage retain their separate scope. See [the connected proof](../papers/no-free-parameters/c7-euler-selection.md). |
+-| V2-001 | Divergence | DRK §3 requires K properly carried by each state separately. Published FPL C1 requires the strict chain K ⊊ Σ ⊊ Σ′. | Identify whether strict transition growth is an extra FPL premise or can be derived for a realized branch. The structural DRK interface does not imply it; the check file supplies a stationary abstract model. |
++| V2-001 | Divergence | DRK §3 requires K properly carried by each state separately. Published FPL C1 requires the strict chain K ⊊ Σ ⊊ Σ′. | Identify whether strict transition growth is an extra FPL premise or can be derived for a realized branch. The structural DRK interface implies neither fixed states nor obligatory change; its checks include stationary and evolving abstract models. A full-datum proof of `Σ′ ≠ Σ` also remains open (V2-028). |
+ | V2-002 | Conditional hypothesis / joint derivation open | C7 is active in selection and derived by the connected skew two-term contradiction without finite-dimensionality; older generic finite-channel results remain available. | Follow [the evaluation connection](../papers/no-free-parameters/c7-evaluation-connection.md). Identify the actual phase/horizontal response and primitive absorber from the same whole-state action; each clause must follow from the full datum, and dependencies are allowed. |
+ | V2-003 | Open construction | DRK §§2–3 require the same kernel-generated construction to support the action and admitted states. | The new Lean structures are interfaces only. Construct intrinsic generation, analytic realization, and a nonempty branch; do not infer them from a freely assigned map. |
+ | V2-004 | Scope difference | DRK §§6–7 give conditional geometry and leave identification open; published FPL claims CH² uniqueness. | Establish the bridge with explicit hypotheses and a complete candidate class. |
+@@ -26,7 +27,7 @@
+ | V2-017 | Stationarity and joint balance | Zero variation of the actual returned kernel now gives cancellation of the contributions in a verified horizontal/phase formula. A connected-chart converse is also checked with an exact anchor and renewed admission. | Derive that intrinsic formula, nonzero contributions and exhaustive response identification in the C5–C7 argument. Stationarity alone does not fix the returned constant or channel rank. See [the stationary-return report](../papers/no-free-parameters/return-stationarity.md). |
+ | V2-018 | Optional metric/channel route | The combined theorem derives scalar periodicity and cyclic exhaustion from its explicit quadratic, metric and channel-increment hypotheses. | Keep its inputs as sufficient hypotheses, not extra necessities imposed on the datum. C7 still needs its intrinsic boundary identification and proof; whole-state containment is not required. See [the joint result](../papers/no-free-parameters/joint-datum-results.md). |
+ | V2-019 | Recursion proved; detection optional | Lean proves actual derivative composition, recursive balance and exclusion of a variation that fails an actual later return. | A theorem detecting every off-channel direction is only an optional sufficient route to cyclicity. It is not required of retained Σ′ content. The actual pair-response theorem now retains that content with renewed admission. See [the corrected development](../papers/no-free-parameters/produced-response.md). |
+-| V2-020 | Scope of section-state calculation | The section projection fixes admitted states and velocities; its recursive intersection is ker C ∩ ker(CP). A joint test cannot gain a later failure on an admitted variation. | This does not require changing the action or excluding its surviving state directions. Identify its relevant boundary response before any C7 conclusion. This is not a full DRK counterexample. See [the calculation](../papers/no-free-parameters/section-recursion-calculation.md). |
++| V2-020 | Scope of section-state calculation | For the explicitly idempotent section projection, predecessor admission fixes states and velocities; its recursive intersection is ker C ∩ ker(CP). A joint test cannot gain a later failure on an admitted variation. | This does not require changing the action or excluding its surviving state directions. Identify its relevant boundary response before any C7 conclusion. This is not a full DRK counterexample. See [the calculation](../papers/no-free-parameters/section-recursion-calculation.md). |
+ | V2-021 | Produced-response absorption proved | The complete actual pair-response set equals the actual Σ′ response embedded as (0,w); the same transported response remains admitted at every return. | The component-level result is proved without channel or rank premises. Its identification with a geometric boundary and the claimed single boundary line remain unproved; do not rename the result C7. See [the proof](../papers/no-free-parameters/produced-response.md). |
+ | V2-022 | Mixed return invariant and direct selection | The exact operator invariant is a²I−b²Q²=I. A nontrivial two-term return derives quadratic closure, and nonzero response gives a²+ω²b²=1, matching the cyclic-plane determinant. | Derive the relevant return from the same datum and test candidate compatibility jointly with the other requirements. Exhaustion and counting copies are not prerequisites for direct exclusion; candidate-specific failures remain unproved. Do not impose the family on all whole-state content. See [the invariant](../papers/no-free-parameters/return-invariant.md). |
+ | V2-023 | Full-conjunction attempt; scalar progress | The same analytic reproductive history now gives joint balance, derived quadratic algebra dimension, Euler return, and recursive response preservation without channel containment. | C3/C6 still lack a concrete intrinsic-construction interpretation in the generic requirement interface. Derive that interpretation and the complete vertical/horizontal response equalities before claiming full C7. See [the combined proof and exact scope](../papers/no-free-parameters/full-conjunction.md). |
+--- docs/roadmap.md (before)
++++ docs/roadmap.md
+@@ -7,7 +7,9 @@
+ 
+ 1. **DRK structural layer (started).** Definitions for technical well-posedness,
+    proper carriage, prior admission, events and branches; exact-return
+-   restrictions and finite histories. Check their source correspondence before
++   restrictions and finite histories. Exactness fixes K, not the whole state.
++   The [state-return audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit)
++   keeps mandatory state change open and idempotence conditional. Check source correspondence before
+    extending the interface. The abstract action is not a construction proof.
+ 2. **DRK analytic layer (started).** Common-limit uniqueness, presentation
+    obstructions and their admission consequences are checked. The positive
+--- docs/lean-state-review-2026-09-22.md (before)
++++ docs/lean-state-review-2026-09-22.md
+@@ -1,4 +1,10 @@
+ # Lean state review — September 22, 2026
++
++**September 30 clarification:** exact return is `T_K(Σ) = (K, Σ′)`;
++it does not require `Σ′ = Σ`. Nor is `Σ′ ≠ Σ` assumed. Same-input output
++uniqueness, setwise admission closure and zero kernel variation must not be
++read as freezing the state. Fixed-state results are conditional on idempotence.
++See the [dependency audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit).
+ 
+ This review was prepared during the discussion pause. At the author's subsequent request to connect C7, proof work resumed: the no-finiteness lemmas are now integrated, and an evaluated-image absorber construction has been added. The updates are distinguished below; see the [current connection report](../papers/no-free-parameters/c7-evaluation-connection.md).
+ 
+--- docs/lean-state-review-assumptions-2026-09-22.md (before)
++++ docs/lean-state-review-assumptions-2026-09-22.md
+@@ -1,4 +1,10 @@
+ # Assumption ledger and module inventory
++
++**September 30 clarification:** exact return is `T_K(Σ) = (K, Σ′)`;
++it does not require `Σ′ = Σ`. Nor is `Σ′ ≠ Σ` assumed. Same-input output
++uniqueness, setwise admission closure and zero kernel variation must not be
++read as freezing the state. Fixed-state results are conditional on idempotence.
++See the [dependency audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit).
+ 
+ Companion to the [review summary](lean-state-review-2026-09-22.md). Updated after the author's request to connect C7: the no-finiteness lemmas are integrated and the evaluated-image route is included. It proposes no new DRK clauses.
+ 
+--- papers/distinguished-reproducing-kernel/claims.md (before)
++++ papers/distinguished-reproducing-kernel/claims.md
+@@ -1,4 +1,8 @@
+ # DRK claim intake
++
++Exact kernel return retains K while allowing the whole state to evolve.
++Neither `Σ′ = Σ` nor `Σ′ ≠ Σ` is a general premise; both endpoints must
++remain admitted and properly carry K. See the [state-return audit](../../docs/kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit).
+ 
+ Source: September 11, 2026 proposed revision. Status describes v2 only.
+ 
+@@ -6,7 +10,7 @@
+ | --- | --- | --- | --- |
+ | DRK-001 | §2; §3 Joint closure proposal | Joint kernel/operator/state generation and proper carriage | Open realization; structural interface only |
+ | DRK-002 | §3 Admissibility over the maintained kernel | Technical value, proper carriage, admitted predecessor under the same action | Definition implemented |
+-| DRK-003 | §3 Reproductive closure | An admitted input returns K and another admitted state; a branch is nonempty and continues | Definition implemented |
++| DRK-003 | §3 Reproductive closure | An admitted input returns K and an admitted successor, which may differ from the input; a branch is nonempty and continues | Definition implemented |
+ | DRK-004 | §3 Prior and further closure | Arbitrary finite predecessor and successor chains through an admitted state | Proved-conditional on the interface and branch |
+ | DRK-005 | §4 Unabsorbed kernel drift | A different returned kernel cannot be the exact pair | Proved-conditional; linear/scalar specialization still open |
+ | DRK-006 | §4 State nondegeneracy | Output without proper carriage fails the event | Proved-conditional on the carriage relation; concrete meaning remains open |
+--- papers/distinguished-reproducing-kernel/lean.md (before)
++++ papers/distinguished-reproducing-kernel/lean.md
+@@ -6,13 +6,13 @@
+ | --- | --- | --- |
+ | Mixed return invariant | `ReturnInvariant.quadratic_of_kernel_flow`, `negative_quadratic_of_return`, `ellipse_iff_return`, `eigenmode_invariant` | A differentiable family of bounded complex-linear Gram-kernel transports supplies skew-adjointness. An exact aI+bQ return with b≠0 forces quadratic closure; nonzero response gives a positive frequency and the ellipse invariant. The intrinsic DRK boundary/action identification and multiplicity are not supplied or proved. See [the calculation](../no-free-parameters/return-invariant.md). |
+ | Recursive response | `RecursiveResponse.orbit_output`, `hasFDerivAt_orbit`, `AdmittedVariation.iterate`, `recursive_balance` | The actual produced state and variation are fed through the same action. Every later return constrains the same transported variation. Future detection is an optional sufficient route, not a requirement on all state content. |
+-| Section-state recursion | `SectionRecursion.recursive_domain_iff_fixed`, `response_fixes_admitted_variation`, `recursive_test_eq_initial`, `section_constraintSpace` | Idempotent update and predecessor admission fix states and admitted variations, without ambient openness. For the source projection formula every coupled test repeats its initial value. No full intrinsic DRK realization or counterexample is asserted. |
++| Section-state recursion | `SectionRecursion.recursive_domain_iff_fixed`, `response_fixes_admitted_variation`, `recursive_test_eq_initial`, `section_constraintSpace` | An additional idempotence hypothesis, together with predecessor admission, fixes states and admitted variations without ambient openness; state equality is not a datum premise. For the source projection formula every coupled test repeats its initial value. No full intrinsic DRK realization or counterexample is asserted. |
+ | DRK-001/002 | `ClosureProposal`, `WellDefined`, `AdmittedDomain` | Nonzero designated kernel; abstract proper-carriage relation; partial single-valued action; admission predicate satisfying the three stated conditions |
+ | DRK-003 | `Transition`, `Reproduces`, `ReproductiveBranch` | Branch nonemptiness and forward continuation are supplied, not proved |
+ | DRK-004 | `Chain`, `finite_predecessors`, `finite_successors`, `finite_prior_and_further_closure` | Admitted center; predecessors from the domain; successors additionally require a branch |
+ | DRK-005 | `kernel_drift_excludes_transition` | Existing output and inequality of its kernel component |
+ | DRK-006 | `transition_carries_both`, `output_without_proper_carriage_excludes_transition` | Domain carriage property |
+-| DRK-007 | `reproduces_iff_output_admitted`, `transition_output_unique` | Given action is a partial function; input admitted and specified output |
++| DRK-007 | `reproduces_iff_output_admitted`, `transition_output_unique` | Given action is a partial function; input admitted and specified output. Uniqueness compares two outputs of that same input, not input with successor |
+ | DRK-008 | `Analytic.Presentations.stable_unique`, `unequal_limits_exclude_stability`, `missing_limit_excludes_stability`; `admitted_has_common_limit`, `transition_has_common_exact_pair`, `unstable_excludes_admission` | Fixed nonempty presentation family; Hausdorff output and nontrivial limit filter for uniqueness; explicit correspondence to the same closure action for admission results |
+ | C4 analytic bridge | `Analytic.kernel_integrand_integrable`, `integral_returns_kernel`, `generated_kernel_integral` | Positive kernel/RKHS and supplied isometric L² realization; the last theorem uses H_K actually constructed from K; measure and whole-state construction remain open |
+ | DRK-A01 | `KernelRepresentation.basis_integrand_integrable`, `basis_integral_returns_kernel`, `basis_independent`, `exists_counting_representation`, `generated_counting_representation` | Positive K constructs H_K and an integral on basis indices, with no supplied isometry or density. The integral's value is independent of basis. Does not construct the whole-state action. |
+--- papers/no-free-parameters/section-recursion-calculation.md (before)
++++ papers/no-free-parameters/section-recursion-calculation.md
+@@ -50,7 +50,9 @@
+ and successor. Proper carriage must still be checked by the construction;
+ this identity alone does not choose D.
+ 
+-Every admitted section-state history is consequently constant: aₙ=a₀.
++For this idempotent section update, every admitted history is consequently
++constant: aₙ=a₀. This uses P_K²=P_K in addition to predecessors; exact K
++return alone does not make the history constant.
+ This does **not** imply a zero response. For a differentiable admitted curve
+ γ, f∘γ=γ near zero, hence Dfₐv=v and Jₙv=v for every n, where v=γ′(0).
+ This is proved without assuming D is open in the ambient coefficient space.
+--- papers/no-free-parameters/whole-state-response.md (before)
++++ papers/no-free-parameters/whole-state-response.md
+@@ -103,7 +103,9 @@
+ was inspected read-only; it is not an imported v2 source. Its admitted
+ coefficient states are fixed by an idempotent reproducing projection. Lean
+ now proves the underlying implication using C1's predecessor condition:
+-every admitted state is fixed by an idempotent content update. Where the
++every admitted state is fixed **when the content update is additionally
++idempotent**. Neither idempotence nor state equality follows from exact K
++return. No requirement of state inequality is added either. Where the
+ admitted chart is open, its response is the full identity.
+ 
+ Thus that admission argument retains all variations of its admitted chart.
+--- papers/no-free-parameters/recursive-closure.md (before)
++++ papers/no-free-parameters/recursive-closure.md
+@@ -21,7 +21,7 @@
+ 
+ **Calculated follow-up:** the [section-state calculation](section-recursion-calculation.md)
+ now evaluates this route for the source's explicit projection action. Prior
+-production fixes its admitted states, and all admitted variations are
++production together with that update's idempotence fixes its admitted states, and all admitted variations are
+ transported unchanged. Its coupled tests repeat their initial values; the
+ future-detection premise below is not discharged by that construction.
+ 
+@@ -46,7 +46,9 @@
+ The output is therefore a new input for the **same** proposal and admitted
+ domain. This is not a procedure that first stipulates an initial state and
+ then grants admission to whatever it produces. The maintained K is the same
+-throughout. Its metric and measure, when identified by the construction, must
++throughout; `Σₙ₊₁ = Σₙ` is not required. The equality f(D)=D is setwise,
++not a statement that f fixes each state. Mandatory inequality is not
++established either. Its metric and measure, when identified by the construction, must
+ be used throughout as well.
+ 
+ The response is differentiated through that actual feedback:
+--- papers/no-free-parameters/return-stationarity.md (before)
++++ papers/no-free-parameters/return-stationarity.md
+@@ -15,7 +15,9 @@
+ 
+ This consequence of C1/C2 is now explicit in Lean, alongside the existing
+ pair derivative (0,Df_K). It does not require the produced-state derivative
+-to vanish. For any continuous real-linear scalar readout of R_K on a real
++to vanish, and it does not equate the successor with the input. Here
++“stationary” describes the returned kernel component only. For any continuous
++real-linear scalar readout of R_K on a real
+ Hilbert state chart, Lean also proves a literal zero-gradient statement.
+ These are variations of the return with respect to state; they do not assert
+ that K(z,w) is spatially constant.
+--- papers/no-free-parameters/claims.md (before)
++++ papers/no-free-parameters/claims.md
+@@ -55,7 +55,9 @@
+ route to horizontal exhaustion, not a necessary condition on all state content.
+ 
+ The [section-state calculation](section-recursion-calculation.md) now evaluates
+-the explicit source projection. Its admitted states and variations are fixed;
++the explicit source projection. Its idempotence together with predecessor
++admission fixes its admitted states and variations; this is not a general
++consequence of exact K return;
+ repeated joint tests add no failures. This construction does not discharge
+ the recursive exhaustion premise or establish FPL's full necessity claim.
+ 
+--- papers/no-free-parameters/lean.md (before)
++++ papers/no-free-parameters/lean.md
+@@ -35,7 +35,7 @@
+ | Mixed real–phase return invariant | [ReturnInvariant.lean](../../Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean): `quadratic_of_kernel_flow`, `negative_quadratic_of_return`, `ellipse_iff_return`, `eigenmode_invariant`, `det_returnMatrix` | Exact return in aI+bQ is equivalent to a²I−b²Q²=I. For b≠0 it derives quadratic closure; nonzero response gives a positive frequency and a²+ω²b²=1. The same invariant composes and constrains eigenfrequencies, without assuming rank or determining multiplicity. Identifying this family with the intrinsic DRK boundary action remains open. |
+ | Actual produced response and recursive admission | [ProducedResponse.lean](../../Drk/Papers/DistinguishedReproducingKernel/ProducedResponse.lean): `pair_hasDerivAt_iff`, `pair_responseSet_eq`, `produced_response_admitted`, `recursive_pair_response`, `recursive_pair_response_mem` | Every actual pair response is exactly (0,w), with w the full actual Σ′ response. Renewed admission retains it through the same recursive history. No chosen channel, rank, future detection or ambient-open admission. This is not a proof of the geometric boundary line claim. |
+ | Remaining-premise audit | `RecursiveJoint.recursive_detection_iff_cyclicity`; [ResponseGap.lean](../../Drk/Papers/NoFreeParameters/ResponseGap.lean): `actual_pair_response`, `actual_update_is_euler_half_return`, `extra_survives_with_nonzero_balance`, `not_joint_conclusions` | Future detection is equivalent to cyclicity under the other premises. The example's pair derivative is (0,-v): an extra state direction survives in Σ′ without changing K. It refutes whole-chart cyclicity from the analytic conditions, but that chart has not been identified with C7's boundary response. No C7 obstruction or full DRK model is established. |
+-| Calculated section-state recursion | [SectionRecursion.lean](../../Drk/Papers/DistinguishedReproducingKernel/SectionRecursion.lean): `recursive_domain_iff_fixed`, `transport_fixes_admitted_variation`, `future_detection_iff_initial`, `section_constraintSpace`, `section_return_constraintSpace` | For the source projection action, prior production fixes admitted states and all admitted curve velocities. Repeated coupled tests equal their initial values. The ambient intersection is ker C ∩ ker(CP); the actual returned-kernel derivative gives the whole ambient space. Intrinsic admission/response identification and C5–C7 remain open. |
++| Calculated section-state recursion | [SectionRecursion.lean](../../Drk/Papers/DistinguishedReproducingKernel/SectionRecursion.lean): `recursive_domain_iff_fixed`, `transport_fixes_admitted_variation`, `future_detection_iff_initial`, `section_constraintSpace`, `section_return_constraintSpace` | For the explicitly idempotent source projection action, prior production fixes admitted states and admitted curve velocities. Idempotence is an additional hypothesis, not a consequence of exact K return. Repeated coupled tests equal their initial values. The ambient intersection is ker C ∩ ker(CP); the actual returned-kernel derivative gives the whole ambient space. Intrinsic admission/response identification and C5–C7 remain open. |
+ | Quadratic scalar classification | [QuadraticReturn.lean](../../Drk/Papers/NoFreeParameters/QuadraticReturn.lean): `complex_classification`, `coefficients_of_periodic_return` | A=ℝ[Q], real dimension two, and an actual positive exponential return produce A≃ℂ and e(Q)=iω with ω>0. The quadratic relation and its negative coefficient are derived. These return premises still need a full-datum derivation. |
+ | Euler and complete horizontal exhaustion | [QuadraticEuler.lean](../../Drk/Papers/NoFreeParameters/QuadraticEuler.lean): `joint_scalar_horizontal_restriction`, `return_flow_formula`, `half_return`, `normalized_half_return`, `least_positive_return`, `cyclicEquiv` | Proves J²=−1, both exact Euler half-returns and least period 2π/ω. C7's nonzero cyclic A-module becomes a complex line under the derived scalar action; no prior complex rank is assumed. Compatible real scalar multiplication is preserved. |
+ | Joint reproduction/metric results | [MetricReturn.lean](../../Drk/Papers/NoFreeParameters/MetricReturn.lean): `coefficients_of_metric_response`, `complex_classification_of_metric`, `cyclicity_of_actual_action`, `joint_consequences_of_branch` | Exact reproduction supplies stationarity/balance; nonzero phase contribution forces nonzero horizontal response. The quadratic scalar action preserving the real metric gives the complex algebra and positive period; actual channel increments plus metric preservation give complete horizontal cyclic exhaustion. Periodicity and cyclicity are outputs. Intrinsic quadratic generation, the common response realization, phase contribution and channel containment remain explicit. |
+--- docs/verification.md (before)
++++ docs/verification.md
+@@ -598,3 +598,19 @@
+ evaluation and inner products, and the generated-RKHS constructor. Exact
+ source/check hashes are in
+ `checks/kernel-state-notation-verification.json`.
++
++September 30, FOL 01.4 state-return clarification: the review now states
++exact return of K with an admitted successor, without requiring that the
++successor equal the input. The former formula compared two outputs of one
++input; that functional uniqueness remains correctly labelled in Step 03.
++The [dependency audit](kernel-state-notation.md#kernel-return-and-state-evolution-dependency-audit)
++covers the closure, recursion, analytic uniqueness, response and conditional
++idempotence results. Related review notes, claim records, the roadmap and
++issue V2-028 now distinguish these statements. Mandatory `Σ′ ≠ Σ` remains
++unproved for the full datum and was not inserted.
++
++No Lean sources, theorem hypotheses, or check files changed in this
++documentation correction. The completed 3,075-job build and 23-file / 408-report
++axiom audit are reused after checking their source/check hashes. The corrected
++PDF is regenerated with paired FOL/English lines and source links; its document
++verification is recorded in `output/pdf/lean-review-guide/review-verification.json`.

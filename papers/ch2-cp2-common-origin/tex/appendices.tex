@@ -1,0 +1,59 @@
+\section{Geometric selection}
+\label{app:selection}
+
+The main text takes complex dimension two as part of the starting
+datum. Companion studies \cite{drk,fpl} address its selection
+using the exact kernel-return condition
+\begin{equation}
+ T_K(\Sigma)=(K,\Sigma'),
+ \label{eq:kernel-return}
+\end{equation}
+where a state carries $K$ as a proper substructure. Returning the
+kernel exactly permits evolution in the remaining state content.
+Equation~\eqref{eq:kernel-return} is therefore different from asserting
+that the entire state is a fixed point.
+
+The dimension count can be stated conditionally. Among the rank-one
+symmetric boundary geometries, the real, complex, quaternionic, and
+octonionic families have vertical dimensions $0,1,3,7$. If exact kernel
+return establishes that the complete boundary response has
+one real phase channel and one complex horizontal line, the complex
+family is selected. Its horizontal complex dimension is $n-1$, so
+\begin{equation}
+ n-1=1\quad\Longrightarrow\quad n=2.
+\end{equation}
+The exhaustion of the complete response by that line is the substantive
+premise. It is not proved by the dimension count or by the fixed-measure
+scalar theorem. The results of the main text depend on the specified
+$\CH^2/\CP^2$ datum and do not require this selection argument.
+
+\section{Formal verification of exact reproduction}
+\label{app:formal}
+
+The companion Lean development separates the integral identity from
+its geometric realization. In the namespace
+\path{Drk.DRK.FixedMeasure}, the predicate
+\path{ReproducesWith} includes integrability of each kernel product
+and the equality of its integral with the kernel. The theorem
+\path{scale_eq_one_of_same_measure} proves
+Theorem~\ref{thm:scalar} with the explicit hypotheses that the kernel
+and scalar are nonzero and that both kernels reproduce with the same
+measure.
+
+The theorem \path{scale_eq_one_after_measure_transport} in
+\path{Drk.FPL.KernelGeometryMeasure} extends this conclusion to a
+transported measure when the transport is measure preserving. It uses
+the equality of the transported and original measures; it still
+requires the reproducing identities.
+
+Related modules construct the Hilbert realization from a positive
+kernel and prove an exact representation using Hilbert-basis
+coefficients with counting measure. These statements establish the
+abstract kernel identities. The concrete geometric measures in
+\eqref{eq:measures} are justified here by the analytic moment
+calculation. The heat projection and a real-time path-integral limit
+are not claimed as consequences of the fixed-measure Lean theorem.
+
+The source files and verification notes accompanying this working
+manuscript record the relevant theorem locations and checks. Only the
+identified formal statements are described as machine verified.

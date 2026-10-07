@@ -1,0 +1,112 @@
+\section{Lorentzian geometry from the rank-two frame}
+\label{sec:lorentz}
+
+\subsection{The Hermitian square}
+
+Return to the geometric complement $E=L_0^\perp$ of
+Section~\ref{sec:datum}. Set $S=E$ as a complex Hermitian vector space,
+now used for the spinor construction. Define
+\begin{equation}
+ \mathcal M(S)=\{X\in S\otimes\overline S:X^\dagger=X\}.
+ \label{eq:hermsquare}
+\end{equation}
+The Hermitian structure identifies this real vector space with
+Hermitian endomorphisms of $S$. It has dimension four. In a unitary
+basis write
+\begin{equation}
+ X=x^0I+\sum_{a=1}^3x^a\sigma_a
+ =\begin{pmatrix}
+ x^0+x^3 & x^1-i x^2\\
+ x^1+i x^2 & x^0-x^3
+ \end{pmatrix},\qquad x^\mu\in\R.
+ \label{eq:pauli}
+\end{equation}
+Here the $\sigma_a$ are the Pauli matrices. The determinant does not
+depend on the unitary basis, and
+\begin{equation}
+ q(X)=\det X=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2.
+ \label{eq:lorentzq}
+\end{equation}
+
+\begin{proposition}[Lorentzian frame construction]
+\label{prop:lorentz}
+The space $\mathcal M(S)$ has the determinant quadratic form of
+signature $(1,3)$. The action
+\begin{equation}
+ X\longmapsto AXA^\dagger,\qquad A\in\SL(S),
+ \label{eq:slact}
+\end{equation}
+induces the spin covering
+$\SL(2,\C)\longrightarrow\SO^+(1,3)$ with kernel $\{\pm I\}$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:lorentzq} gives the signature.
+Moreover $\det(AXA^\dagger)=|\det A|^2\det X=\det X$.
+Congruence preserves positive definite matrices, which define the
+future timelike cone. Connectedness of $\SL(2,\C)$ places the image
+in the proper orthochronous component. If $A$ fixes every Hermitian
+matrix, applying the action to $I$ first makes $A$ unitary; commuting
+with every Hermitian matrix then makes it scalar. Its determinant gives
+$A=\pm I$. The induced Lie algebra map is injective between real
+six-dimensional Lie algebras, hence has the full image. The resulting
+open subgroup is all of the connected group $\SO^+(1,3)$.
+\end{proof}
+
+This is the standard two-spinor construction \cite{spinors}, applied
+to the rank-two space furnished by $\cD$. It therefore supplies a
+Lorentzian vector representation without changing the signature of
+either K\"ahler base metric.
+
+\subsection{Rotations, boosts, and null vectors}
+
+The subgroup $\SU(S)$ preserves the Hermitian metric on $S$, fixes
+$I\in\mathcal M(S)$, and acts by rotations on traceless Hermitian
+matrices. The central $\U(1)$ in $\U(S)$ acts trivially on
+$\mathcal M(S)$. The determinant on $\mathcal M(S)$ has the larger
+symmetry \eqref{eq:slact}, including nonunitary transformations. For
+example,
+\begin{equation}
+ A=\diag(e^{\eta/2},e^{-\eta/2})
+ \quad\Longrightarrow\quad
+ \begin{pmatrix}x^{0\prime}\\x^{3\prime}\end{pmatrix}
+ =\begin{pmatrix}\cosh\eta&\sinh\eta\\
+                  \sinh\eta&\cosh\eta\end{pmatrix}
+   \begin{pmatrix}x^0\\x^3\end{pmatrix},
+ \label{eq:boost}
+\end{equation}
+with $x^{1\prime}=x^1$ and $x^{2\prime}=x^2$.
+This is the boost of rapidity $\eta$ along the third spatial axis.
+The passage to the symmetry of the derived determinant is the step
+that supplies boosts.
+
+For $0\ne\psi\in S$, the tensor $X=\psi\psi^\dagger$ is positive
+semidefinite of rank one. Consequently $q(X)=0$ and $\tr X>0$:
+it is future null. Every future null vector has such a factorization,
+unique up to the phase of $\psi$. General Hermitian matrices are
+real linear combinations of these rank-one products. This links
+spinor rays to null directions within the same construction.
+
+\subsection{Geometric provenance and physical indices}
+
+The spaces $W$ and $S$ both originate in the same geometric rank-two
+frame. Their representation roles differ. Internal weak transformations
+act on $W$; Lorentz spin transformations act on $S$. A field carrying
+both labels is represented on a tensor product, such as
+\begin{equation}
+ (V\otimes W)\otimes S,
+ \qquad q^{ai}_{\alpha},
+ \label{eq:indices}
+\end{equation}
+where $a$, $i$, and $\alpha$ are color, weak, and spinor indices.
+Copies used as separate tensor factors permit the corresponding
+actions to commute. Identifying the weak index with the spinor index
+would be a different representation and is not implied by their
+common geometric source.
+
+To interpret $\mathcal M(S)$ as a spacetime tangent space, one must
+construct a Lorentz vector bundle over a physical base and specify a
+soldering map to its tangent bundle. A compatible spin connection then
+defines spacetime transport. Proposition~\ref{prop:lorentz} supplies
+the local quadratic space and its symmetry; it does not by itself
+construct that base or the soldering map.

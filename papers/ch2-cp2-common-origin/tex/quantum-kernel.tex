@@ -1,0 +1,222 @@
+\section{Quantum kinematics and exact reproduction}
+\label{sec:quantum}
+
+\subsection{The two positive kernels}
+
+In the affine frames of Section~\ref{sec:datum}, put
+$\langle z,w\rangle=z_1\bar w_1+z_2\bar w_2$ and define
+\begin{equation}
+ K_-(z,w)=(1-\langle z,w\rangle)^{-3},\qquad
+ K_+(z,w)=(1+\langle z,w\rangle)^3.
+ \label{eq:kernels}
+\end{equation}
+These are the determinant-degree representatives of the compact-dual
+construction \cite{compact-dual-calculus}. The compact kernel is a
+section of $\OO(3)\boxtimes\overline{\OO(3)}$; its scalar expression
+is local. The noncompact representative is the holomorphic Bergman
+kernel of the ball with the measure specified below. Equivalently,
+it can be read in a trivializing frame of the canonical line on the ball.
+The associated line metrics are
+\begin{equation}
+ h_-(z)=(1-|z|^2)^3,\qquad h_+(z)=(1+|z|^2)^{-3},
+ \qquad h_\varepsilon=K_\varepsilon(z,z)^{-1}.
+ \label{eq:linemetrics}
+\end{equation}
+Here $h_-$ is the canonical-line metric up to its constant frame
+convention, whereas $h_+$ is the anticanonical-line metric on $X_+$.
+
+Let $\alpha=(\alpha_1,\alpha_2)$, $|\alpha|=\alpha_1+\alpha_2$,
+$\alpha!=\alpha_1!\alpha_2!$, and $z^\alpha=z_1^{\alpha_1}z_2^{\alpha_2}$.
+The expansions
+\begin{align}
+ K_-(z,w)&=\sum_{\alpha\in\mathbb N^2}
+ \frac{(|\alpha|+2)!}{2\alpha!}\,z^\alpha\bar w^\alpha,
+ \label{eq:ballseries}\\
+ K_+(z,w)&=\sum_{|\alpha|\leq3}
+ \frac{3!}{\alpha!(3-|\alpha|)!}\,z^\alpha\bar w^\alpha
+ \label{eq:compactseries}
+\end{align}
+prove positive definiteness. The first converges on the ball and the
+second is a finite sum. The corresponding reproducing-kernel Hilbert
+spaces $\cH_-$ and $\cH_+$ are the completions of the kernel-section
+spans with their kernel inner products \cite{aronszajn}.
+In particular,
+\begin{equation}
+ \cH_+\simeq H^0(\CP^2,\OO(3)),\qquad \dim_\C\cH_+=10.
+ \label{eq:compactspace}
+\end{equation}
+The Hilbert space on the ball is infinite-dimensional. Cartan duality
+relates the geometric constructions without asserting equality of these
+global Hilbert spaces.
+
+\subsection{Measures and the exact integral identity}
+
+Write $\dd\lambda_4$ for Lebesgue measure on $\C^2$. The affine measures
+for the scalar coefficients in \eqref{eq:kernels} are
+\begin{equation}
+ \dd\mu_- =\frac{2}{\pi^2}\dd\lambda_4\quad (|z|<1),\qquad
+ \dd\mu_+ =\frac{20}{\pi^2}(1+|z|^2)^{-6}\dd\lambda_4\quad (z\in\C^2).
+ \label{eq:measures}
+\end{equation}
+The compact expression includes the fiber metric. More invariantly, if
+$\nu_{\mathrm{FS}}$ is Fubini--Study probability volume, then
+\begin{equation}
+ \dd\nu_{\mathrm{FS}}=\frac{2}{\pi^2}(1+|z|^2)^{-3}\dd\lambda_4,
+ \qquad \|s\|_+^2=10\int_{X_+}|s|_{h_+}^2\,\dd\nu_{\mathrm{FS}}.
+ \label{eq:compactpairing}
+\end{equation}
+The chart complement has zero volume. A change of holomorphic frame
+changes the coefficient of $s$ and the fiber metric inversely, preserving
+the pairing. With the metric convention \eqref{eq:potential},
+$\dd\operatorname{vol}_{g_\varepsilon}
+=16(1+\varepsilon|z|^2)^{-3}\dd\lambda_4$.
+Thus both measures in \eqref{eq:measures} are constant multiples of
+the corresponding line metric times geometric volume. Their constants
+are fixed by the exact reproducing identity for \eqref{eq:kernels}.
+
+\begin{proposition}[Exact reproduction]
+\label{prop:reproduction}
+With the pairings just specified, both kernels satisfy
+\begin{equation}
+ \int K_\varepsilon(z,x)K_\varepsilon(x,w)\,\dd\mu_\varepsilon(x)
+      =K_\varepsilon(z,w).
+ \label{eq:reproduction}
+\end{equation}
+For $\varepsilon=+$ this is the affine expression of the intrinsic
+section-kernel contraction.
+\end{proposition}
+
+\begin{proof}
+Angular integration makes distinct monomials orthogonal. Radial beta
+integrals give
+\begin{align}
+ \int_{|z|<1}|z^\alpha|^2\,\dd\lambda_4
+ &=\frac{\pi^2\alpha!}{(|\alpha|+2)!},
+ \label{eq:ballmoments}\\
+ \int_{\C^2}|z^\alpha|^2(1+|z|^2)^{-6}\,\dd\lambda_4
+ &=\frac{\pi^2\alpha!(3-|\alpha|)!}{5!},\qquad |\alpha|\leq3.
+ \label{eq:compactmoments}
+\end{align}
+Multiplication by the constants in \eqref{eq:measures} gives the
+reciprocals of the coefficients in \eqref{eq:ballseries} and
+\eqref{eq:compactseries}. The scaled monomials in those expansions are
+therefore orthonormal. Summing their evaluation products proves
+\eqref{eq:reproduction}. On the ball, the series is the Hilbert-space
+expansion of evaluation sections; Cauchy--Schwarz ensures integrability
+of their product. The compact sum is finite.
+\end{proof}
+
+The numerical coefficients in \eqref{eq:measures} are consequently part
+of the exact pairing, with no fitted parameter. For example, changing
+the compact pairing in \eqref{eq:compactpairing} to probability volume
+alone would replace $K_+$ by $10K_+$. It would be a different pairing.
+The relevant assertion is that kernel and measure must be kept together.
+
+\begin{theorem}[The scalar is forced to one]
+\label{thm:scalar}
+Let $K\ne0$ reproduce with a fixed measure $\mu$ and a fixed section
+pairing. If $c\in\C\setminus\{0\}$ and $cK$ also reproduces with that
+same measure and pairing, then $c=1$.
+\end{theorem}
+
+\begin{proof}
+Write $*$ for the integral contraction. Bilinearity and reproduction give
+\begin{equation}
+ (cK)*(cK)=c^2(K*K)=c^2K.
+\end{equation}
+Reproduction of $cK$ gives $(cK)*(cK)=cK$. Since $K$ is nonzero,
+$c^2=c$, and $c\ne0$ implies $c=1$.
+\end{proof}
+
+Theorem~\ref{thm:scalar} expresses exact, rather than projective,
+reproduction. It holds for every nonzero reproducing kernel with a fixed
+pairing. In the present construction its significance is that the kernel,
+line metric, and geometric volume are specified together. It does not
+assert uniqueness among all positive kernels or all possible measures.
+The fixed-measure theorem has a Lean formalization described in
+Appendix~\ref{app:formal}.
+
+\subsection{States, overlaps, and composition}
+
+Use the inner-product convention linear in the second argument, and
+write $k_z=K(\,\cdot\,,z)$. Then
+$f(z)=\langle k_z,f\rangle$ and $\langle k_z,k_w\rangle=K(z,w)$.
+The unit vectors $|z\rangle=k_z/\sqrt{K(z,z)}$ have overlap
+\begin{equation}
+ \langle z|w\rangle=
+ \frac{K(z,w)}{\sqrt{K(z,z)K(w,w)}}.
+ \label{eq:overlap}
+\end{equation}
+This passage to unit vectors describes rays in an already fixed Hilbert
+space; it does not rescale the reproducing kernel. Under the usual Born
+interpretation, the squared modulus of \eqref{eq:overlap} is the
+transition probability between these coherent states. The interpretation
+is distinct from the kernel identity that supplies the inner product.
+
+The resolution of the identity is
+\begin{equation}
+ I_{\cH}=\int |z\rangle\langle z|\,\dd\rho(z),\qquad
+ \dd\rho(z)=K(z,z)\dd\mu(z),
+ \label{eq:resolution}
+\end{equation}
+in the weak operator sense. On the compact member
+$\dd\rho_+=10\dd\nu_{\mathrm{FS}}$; on the ball
+$\dd\rho_-=(2/\pi^2)(1-|z|^2)^{-3}\dd\lambda_4$.
+Thus the measure for unit coherent states is proportional to geometric
+volume, while the affine coefficient measure also contains the line
+metric. This distinction is essential when writing the same identity
+in different frames.
+
+Successive insertions of \eqref{eq:resolution}, or successive
+reproductions in \eqref{eq:reproduction}, give exact composition through
+intermediate states. For example,
+\begin{equation}
+ K(z,w)=\int\!\int K(z,x)K(x,y)K(y,w)\,
+                 \dd\mu(y)\dd\mu(x).
+ \label{eq:chains}
+\end{equation}
+This equality is read as an iterated integral; interchanging integration
+orders requires the corresponding integrability condition.
+It supplies the composition structure used in coherent-state
+path-integral constructions. The time-dependent and projection
+realizations are developed in Section~\ref{sec:dirac}.
+
+The compact coherent-state family is parametrized by $\CP^2$ inside
+the full ray space $\mathbb P(\cH_+)\simeq\CP^9$. Its evaluation map
+is the cubic Veronese construction, with the appropriate projective-dual
+convention. General superpositions need not be coherent states. The
+four-real-dimensional geometric label space and the Hilbert-space
+dimension therefore play different roles.
+
+\subsection{Connection induced by the kernel}
+\label{sec:kernel-connection}
+
+In a local holomorphic frame the Chern connection of the line metric is
+\begin{equation}
+ \mathcal A_\varepsilon=-\partial\log K_\varepsilon(z,z),\qquad
+ \mathcal F_\varepsilon=\dbar\mathcal A_\varepsilon
+             =\partial\dbar\log K_\varepsilon(z,z).
+ \label{eq:connection}
+\end{equation}
+It is fixed by the Hermitian metric and holomorphic structure
+\cite{chern}. Since $\log K_\varepsilon(z,z)=3\phi_\varepsilon(z)$,
+the curvature is tied directly to the K\"ahler geometry. This gives an
+explicit transport law generated by the same kernel. Its interpretation
+as part of a physical gauge theory requires the representation and
+dynamics of the states on which it acts.
+
+The geometric connection retains the usual freedom to change local
+frames. In a unitary frame, write its connection form as $a$ and
+its curvature as $F$. Under a frame change $u$,
+\begin{equation}
+ a'=u^{-1}au+u^{-1}\dd u,\qquad F'=u^{-1}Fu.
+ \label{eq:frame-change}
+\end{equation}
+These formulas describe the same transport in different frames, even
+when the connection has been fixed by geometric data. Together with
+the lifted Killing action of Section~\ref{sec:generators}, they make
+precise the sequence from symmetry motions to transformations of
+states and their transport. The determinant-line connection supplies
+this explicit example; the reconstruction of the full nonabelian
+interactions requires the additional physical realization discussed in
+Section~\ref{sec:discussion}.

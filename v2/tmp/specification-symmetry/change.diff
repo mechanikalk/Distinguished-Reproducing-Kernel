@@ -1,0 +1,627 @@
+--- before/Drk/Papers/DistinguishedReproducingKernel.lean
++++ after/Drk/Papers/DistinguishedReproducingKernel.lean
+@@ -1,6 +1,7 @@
+ import Drk.Papers.DistinguishedReproducingKernel.Closure
+ import Drk.Papers.DistinguishedReproducingKernel.History
+ import Drk.Papers.DistinguishedReproducingKernel.Analytic
++import Drk.Papers.DistinguishedReproducingKernel.SpecificationSymmetry
+ import Drk.Papers.DistinguishedReproducingKernel.KernelRealization
+ import Drk.Papers.DistinguishedReproducingKernel.KernelRepresentation
+ import Drk.Papers.DistinguishedReproducingKernel.PointMeasureObstruction
+--- before/Drk/Papers/NoFreeParameters.lean
++++ after/Drk/Papers/NoFreeParameters.lean
+@@ -88,3 +88,4 @@
+ import Drk.Papers.NoFreeParameters.SymmetricGeneratorConnections
+ import Drk.Papers.NoFreeParameters.KernelEvaluationNaturality
+ import Drk.Papers.NoFreeParameters.ConstructedSelection
++import Drk.Papers.NoFreeParameters.ReproductiveSpecificationSymmetry
+--- before/scripts/check_lean_axioms.py
++++ after/scripts/check_lean_axioms.py
+@@ -112,7 +112,9 @@
+                        ("checks/SymmetricGeneratorSelectionChecks.lean", 14),
+                        ("checks/SymmetricGeneratorConnectionsChecks.lean", 3),
+                        ("checks/KernelEvaluationNaturalityChecks.lean", 17),
+-                       ("checks/ConstructedSelectionChecks.lean", 4)]
++                       ("checks/ConstructedSelectionChecks.lean", 4),
++                       ("checks/SpecificationSymmetryChecks.lean", 8),
++                       ("checks/ReproductiveSpecificationSymmetryChecks.lean", 12)]
+ 
+ 
+ def check_one(check):
+--- before/papers/no-free-parameters/lean.md
++++ after/papers/no-free-parameters/lean.md
+@@ -1,4 +1,80 @@
+ # FPL Lean map
++
++October 7, symmetry of the defining specification, then of its unique output:
++[ReproductiveSpecificationSymmetry](../../Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean)
++proves this order directly for the full implemented CH2/CP2 reproductive
++construction on its admitted domain. No covariance of the successor or of the
++previous presentation values is used to prove preservation of the specification.
++
++`Specification(s,y)` is stated independently of `P.action` and `P.successor`.
++For an admitted state s, it quantifies a companion mu satisfying
++
++\[
++ \langle u,\mu\rangle=0,\qquad \det[u,\mu]=\delta,
++ \qquad Q=u\mu^\dagger-\mu u^\dagger+
++                \operatorname{tr}(u\mu^\dagger-\mu u^\dagger)I.
++\]
++
++The same Q computes the returned kernel, the successor's internal kernel,
++the produced anchor and every indexed section. The successor phase equals
++the entering phase. For **every** finite expansion of each input section,
++the output section is the same coefficient sum at the Q-transported labels.
++The relation therefore fixes the entire output pair, not just a kernel or
++anchor readout. It is the generating specification of this particular
++construction; its single-pair return is not asserted to follow from every
++abstract `ClosureProposal`.
++
++The checked proof chain is
++
++\[
++ C(s,y)\Longrightarrow C(Ws,\widehat W y),\qquad
++ C(s,y_1)\land C(s,y_2)\Longrightarrow y_1=y_2,
++\]
++\[
++ F(Ws)=\widehat W F(s),\qquad
++ Ws=s\Longrightarrow\widehat W F(s)=F(s).
++\]
++
++English: transport the companion witness to W mu, prove preservation of
++orthogonality and the frame determinant, calculate the conjugation of Q,
++and transport every kernel and section equation. Uniqueness of the companion
++and of all output fields then forces output covariance. The first implication
++is `specification_transport`; the actual successor consequence is
++`successor_covariant_of_specification`, obtained through the generic unique-output
++lemma. The complete kernel/state pair is transported, including its first
++component. Under a coordinate change W the frame phase becomes det(W) delta;
++this is distinct from the determinant-one reproductive return Q.
++
++`specification_iff_actual_output` proves exact agreement with the admitted
++graph of our existing action. `recursive_specification` supplies a nonempty
++domain, a unique output at every admitted input, exact kernel return, renewed
++admission, and a predecessor. `history_covariant_of_specification` carries the
++derived symmetry through every reproduction. The finite presentation values
++and their common limits are connected to this same specification by
++`presentation_values_transport` and `specification_iff_presentation_limit`.
++The topology in the latter is only for identifying limits; the direct
++specification and covariance proofs need no continuity premise.
++
++[SpecificationSymmetry](../../Drk/Papers/DistinguishedReproducingKernel/SpecificationSymmetry.lean)
++also provides a reusable abstract analytic bridge. Reversible transport of
++all allowed presentations, a calculated transport law for their evaluated
++values, and a homeomorphism of outputs imply preservation of `StableAt`.
++`Realizes` then yields equivariance of the partial action, including its
++undefined domain. These suppliers remain explicit for an arbitrary realization.
++Calling an arbitrary function field parameter-free does not supply them.
++The three generic relation/uniqueness lemmas themselves require no axioms.
++
++Status: **proved for the complete constructed specification**; reusable
++abstract presentation theorem **proved conditional on its transport suppliers**.
++No core interface fields were added. The completed construction-family
++selection below is unchanged; this adds a specification-first symmetry proof.
++
++Validation: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
++108 check files, 1,204 dependency reports, and all four exact-arithmetic
++suites. All 20 new reports use only standard axioms; the three pure
++relation/uniqueness lemmas require none. No proof sources changed during
++verification. See the
++[verification record](../../checks/specification-symmetry-verification.json).
+ 
+ October 7, completed selection for the constructed reproductive rule:
+ [ConstructedSelection](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean)
+--- /dev/null
++++ after/Drk/Papers/DistinguishedReproducingKernel/SpecificationSymmetry.lean
+@@ -0,0 +1,161 @@
++-- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md
++import Drk.Papers.DistinguishedReproducingKernel.Analytic
++import Mathlib.Topology.Homeomorph.Defs
++
++/-!
++Symmetry of an independently specified output.
++
++Preservation of a relation and uniqueness of its output imply output covariance.
++For the analytic specification, preservation is proved from a reversible transport
++of all allowed presentations and covariance of their normalized evaluated values.
++The same filter is used on both sides. The realized partial action is then
++transported using `Analytic.Realizes`; its covariance is not an input.
++
++These theorems do not equip an arbitrary `ClosureProposal` with a symmetry. The
++presentation equivalences, value calculation, and realization link remain explicit
++supplier hypotheses, and add no fields to the core proposal.
++-/
++
++namespace Drk.DRK.SpecificationSymmetry
++
++universe u v
++
++/-- Local uniqueness suffices: neither output existence nor uniqueness is needed
++outside the transformed input under consideration. -/
++-- Review role: SUPPORT | SpecificationSymmetry.unique_output_transport
++theorem unique_output_transport {State : Type u} {Y : Type v}
++    (R : State → Y → Prop) (stateMap : State → State) (outputMap : Y → Y)
++    {s : State} {y z : Y} (hy : R s y) (hz : R (stateMap s) z)
++    (hunique : ∀ {x y}, R (stateMap s) x → R (stateMap s) y → x = y)
++    (hpreserves : ∀ {y}, R s y → R (stateMap s) (outputMap y)) :
++    z = outputMap y :=
++  hunique hz (hpreserves hy)
++
++/-- Preservation of the output relation and uniqueness identify the transformed
++output. The relation can describe a full specification independently of an action. -/
++-- Review role: SUPPORT | SpecificationSymmetry.relation_output_equivariant
++theorem relation_output_equivariant {State : Type u} {Y : Type v}
++    (R : State → Y → Prop)
++    (hunique : ∀ {s x y}, R s x → R s y → x = y)
++    (stateMap : State → State) (outputMap : Y → Y)
++    (hpreserves : ∀ {s y}, R s y → R (stateMap s) (outputMap y))
++    {s : State} {y z : Y} (hy : R s y) (hz : R (stateMap s) z) :
++    z = outputMap y :=
++  unique_output_transport R stateMap outputMap hy hz hunique hpreserves
++
++/-- A symmetry fixing the input fixes its unique specified output. -/
++-- Review role: SUPPORT | SpecificationSymmetry.relation_output_fixed
++theorem relation_output_fixed {State : Type u} {Y : Type v}
++    (R : State → Y → Prop)
++    (hunique : ∀ {s x y}, R s x → R s y → x = y)
++    (stateMap : State → State) (outputMap : Y → Y)
++    (hpreserves : ∀ {s y}, R s y → R (stateMap s) (outputMap y))
++    {s : State} {y : Y} (hs : stateMap s = s) (hy : R s y) :
++    outputMap y = y := by
++  apply hunique (s := s) ?_ hy
++  simpa only [hs] using hpreserves hy
++
++end Drk.DRK.SpecificationSymmetry
++
++namespace Drk.DRK.Analytic
++
++open Filter Topology
++
++universe u v w
++
++namespace Presentations
++
++variable {State : Type u} {Y : Type v} {I : Type w} [TopologicalSpace Y]
++    (A : Presentations State Y I) (l : Filter I)
++    (stateEquiv : State ≃ State) (outputEquiv : Y ≃ₜ Y)
++    (presentationEquiv : ∀ s, A.presentation s ≃ A.presentation (stateEquiv s))
++    (hvalue : ∀ s p i,
++      A.value (stateEquiv s) (presentationEquiv s p) i = outputEquiv (A.value s p i))
++
++include hvalue
++
++/-- Transport every allowed presentation, in both directions. Continuity and the
++evaluated-value calculation then transport the common-limit specification. No
++separation or nontrivial-filter hypothesis is needed for this equivalence. -/
++-- Review role: BRIDGE | SpecificationSymmetry.stableAt_transport_iff
++theorem stableAt_transport_iff {s : State} {y : Y} :
++    A.StableAt l (stateEquiv s) (outputEquiv y) ↔ A.StableAt l s y := by
++  constructor
++  · intro h p
++    have ht := outputEquiv.symm.continuous.continuousAt.tendsto.comp
++      (h (presentationEquiv s p))
++    simpa only [Function.comp_def, hvalue, Homeomorph.symm_apply_apply] using ht
++  · intro h q
++    obtain ⟨p, rfl⟩ := (presentationEquiv s).surjective q
++    have ht := outputEquiv.continuous.continuousAt.tendsto.comp (h p)
++    simpa only [Function.comp_def, ← hvalue] using ht
++
++/-- Once stability has a unique value, an input stabilizer fixes that value.
++Hausdorff separation and `NeBot` are used here exactly for limit uniqueness. -/
++-- Review role: BRIDGE | SpecificationSymmetry.stable_output_fixed
++theorem stable_output_fixed [T2Space Y] [NeBot l] {s : State} {y : Y}
++    (hs : stateEquiv s = s) (hy : A.StableAt l s y) : outputEquiv y = y := by
++  have ht := (A.stableAt_transport_iff l stateEquiv outputEquiv presentationEquiv
++    hvalue).mpr hy
++  rw [hs] at ht
++  exact A.stable_unique l ht hy
++
++end Presentations
++
++section RealizedAction
++
++variable {Kernel : Type v} {State : Type u} {I : Type w} [Zero Kernel]
++    [TopologicalSpace (Kernel × State)]
++    (A : Presentations State (Kernel × State) I) (l : Filter I)
++    (P : ClosureProposal Kernel State) (hrealizes : Realizes A l P)
++    (stateEquiv : State ≃ State) (outputEquiv : (Kernel × State) ≃ₜ (Kernel × State))
++    (presentationEquiv : ∀ s, A.presentation s ≃ A.presentation (stateEquiv s))
++    (hvalue : ∀ s p i,
++      A.value (stateEquiv s) (presentationEquiv s p) i = outputEquiv (A.value s p i))
++
++include hrealizes hvalue
++
++/-- The actual output equation follows from analytic specification transport and
++the realization link. No covariance equation for `P.action` is assumed. -/
++-- Review role: BRIDGE | SpecificationSymmetry.action_output_transport_iff
++theorem action_output_transport_iff {s : State} {y : Kernel × State} :
++    P.action (stateEquiv s) = some (outputEquiv y) ↔ P.action s = some y := by
++  rw [hrealizes, hrealizes]
++  exact A.stableAt_transport_iff l stateEquiv outputEquiv presentationEquiv hvalue
++
++/-- Covariance includes undefined inputs: their transformed inputs also have no
++output. Reversibility is essential to this conclusion about the partial domain. -/
++-- Review role: BRIDGE | SpecificationSymmetry.action_transport
++theorem action_transport (s : State) :
++    P.action (stateEquiv s) = (P.action s).map outputEquiv := by
++  cases hout : P.action s with
++  | none =>
++      cases htrans : P.action (stateEquiv s) with
++      | none => rfl
++      | some y =>
++          have hy : P.action (stateEquiv s) = some (outputEquiv (outputEquiv.symm y)) := by
++            simpa only [Homeomorph.apply_symm_apply] using htrans
++          have horiginal := (action_output_transport_iff A l P hrealizes stateEquiv
++            outputEquiv presentationEquiv hvalue).mp hy
++          rw [hout] at horiginal
++          cases horiginal
++  | some y =>
++      exact (action_output_transport_iff A l P hrealizes stateEquiv outputEquiv
++        presentationEquiv hvalue).mpr hout
++
++/-- The realized analytic domain is invariant under the supplied symmetry. -/
++-- Review role: BRIDGE | SpecificationSymmetry.wellDefined_transport_iff
++theorem wellDefined_transport_iff (s : State) :
++    P.WellDefined (stateEquiv s) ↔ P.WellDefined s := by
++  constructor
++  · rintro ⟨y, hy⟩
++    refine ⟨outputEquiv.symm y, ?_⟩
++    apply (action_output_transport_iff A l P hrealizes stateEquiv outputEquiv
++      presentationEquiv hvalue).mp
++    simpa only [Homeomorph.apply_symm_apply] using hy
++  · rintro ⟨y, hy⟩
++    exact ⟨outputEquiv y, (action_output_transport_iff A l P hrealizes stateEquiv
++      outputEquiv presentationEquiv hvalue).mpr hy⟩
++
++end RealizedAction
++end Drk.DRK.Analytic
+--- /dev/null
++++ after/Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean
+@@ -0,0 +1,289 @@
++import Drk.Papers.NoFreeParameters.GeneratedSectionPresentations
++import Drk.Papers.DistinguishedReproducingKernel.SpecificationSymmetry
++
++/-!
++Symmetry of the full defining equations of the implemented reproductive rule.
++
++The specification is a relation on an input and a candidate whole output. It
++does not mention `action`, `successor`, or an assumed output covariance law.
++An existential companion is constrained by orthogonality and the carried
++frame determinant; the resulting common return computes both kernel fields,
++the anchor, the phase and every finite expansion of every indexed section.
++
++We prove preservation of these defining equations under unitary coordinate
++transport, then identify the unique solution with the existing actual output.
++Exact return, output admission and predecessors complete the recursive rule.
++This is the full specified CH2/CP2 construction, not a claim that arbitrary
++fields in ClosureProposal or Analytic.Presentations are intrinsically natural.
++-/
++
++noncomputable section
++set_option backward.isDefEq.respectTransparency false
++namespace Drk.FPL.ReproductiveSpecificationSymmetry
++
++open Matrix Filter Topology GlobalReturnSuccessor IntrinsicPhaseSuccessor
++open KernelJetCarrier KernelSectionTransport CarriedAnchorFrame CommutatorSelection
++open GeneratedSectionPresentations ActualSuccessorCovariance
++
++/-- All output fields are specified from the same carried data. The companion
++is quantified and uniquely constrained, rather than given as an extra input. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.Specification
++def Specification {compact : Bool} {Index : Type*}
++    (s : State compact Index) (y : Kernel × State compact Index) : Prop :=
++  GluedAdmitted compact Index s ∧ ∃ μ : Vec,
++    (∑ i, star (s.direction i) * μ i) = 0 ∧
++    (!![s.direction 0, μ 0; s.direction 1, μ 1]).det = s.phase ∧
++    y.1 = (fun z w => s.kernelIn ((tangentGenerator s.direction μ).mulVec z)
++      ((tangentGenerator s.direction μ).mulVec w)) ∧
++    y.2.kernelIn = y.1 ∧
++    y.2.phase = s.phase ∧
++    y.2.direction = (tangentGenerator s.direction μ).mulVec s.direction ∧
++    ∀ (i : Index) (p : Expansion compact (s.content i)),
++      (y.2.content i : Section) = Finsupp.linearCombination ℂ
++        (fun w => kernelSection compact 3 ((tangentGenerator s.direction μ).mulVec w)) p.val
++
++/-- Transform the kernel representative and the complete state together. -/
++-- Review role: SUPPORT | ReproductiveSpecificationSymmetry.transportOutput
++def transportOutput {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (y : Kernel × State compact Index) :
++    Kernel × State compact Index :=
++  (fun z w => y.1 (U.conjTranspose.mulVec z) (U.conjTranspose.mulVec w),
++    transportState compact Index U y.2)
++
++private theorem state_ext {compact : Bool} {Index : Type*} {s t : State compact Index}
++    (hk : s.kernelIn = t.kernelIn) (hp : s.phase = t.phase)
++    (hd : s.direction = t.direction) (hc : s.content = t.content) : s = t := by
++  cases s
++  cases t
++  cases hk
++  cases hp
++  cases hd
++  cases hc
++  rfl
++
++/-- The defining relation determines a unique whole output, including every
++indexed section. No covariance or action-identification premise is used. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.output_unique
++theorem output_unique {compact : Bool} {Index : Type*} {s : State compact Index}
++    {x y : Kernel × State compact Index} (hx : Specification s x)
++    (hy : Specification s y) : x = y := by
++  rcases hx with ⟨hs, μ, ho, hdet, hk, hi, hp, hd, hc⟩
++  rcases hy with ⟨_, ν, ho', hdet', hk', hi', hp', hd', hc'⟩
++  have hμ := companion_unique s.phase hs.2.2 ho hdet
++  have hν := companion_unique s.phase hs.2.2 ho' hdet'
++  rw [hμ] at hk hd hc
++  rw [hν] at hk' hd' hc'
++  apply Prod.ext (hk.trans hk'.symm)
++  apply state_ext (hi.trans ((hk.trans hk'.symm).trans hi'.symm))
++    (hp.trans hp'.symm) (hd.trans hd'.symm)
++  funext i
++  apply Subtype.ext
++  obtain ⟨p⟩ := expansion_nonempty compact (s.content i)
++  exact (hc i p).trans (hc' i p).symm
++
++private theorem companion_conditions_transport {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    (s : State compact Index) (μ : Vec)
++    (ho : (∑ i, star (s.direction i) * μ i) = 0)
++    (hdet : (!![s.direction 0, μ 0; s.direction 1, μ 1]).det = s.phase) :
++    (∑ i, star ((U.mulVec s.direction) i) * (U.mulVec μ) i) = 0 ∧
++    (!![(U.mulVec s.direction) 0, (U.mulVec μ) 0;
++      (U.mulVec s.direction) 1, (U.mulVec μ) 1]).det = U.det * s.phase := by
++  constructor
++  · have hov : overlap (U.mulVec μ) (U.mulVec s.direction) = overlap μ s.direction := by
++      simpa only [conjTranspose_conjTranspose, mulVec_mulVec, hU, one_mulVec] using
++        overlap_adjoint U.conjTranspose μ (U.mulVec s.direction)
++    simpa [overlap, mul_comm] using hov.trans (by simpa [overlap, mul_comm] using ho)
++  · have he : (!![(U.mulVec s.direction) 0, (U.mulVec μ) 0;
++        (U.mulVec s.direction) 1, (U.mulVec μ) 1]) =
++        U * (!![s.direction 0, μ 0; s.direction 1, μ 1]) := by
++      ext i j
++      fin_cases i <;> fin_cases j <;>
++        simp [Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
++    rw [he, Matrix.det_mul, hdet]
++
++/-- Every defining equation is preserved. The proof transports the companion
++witness and expands the same section pullback; it does not use successor
++covariance or covariance of the existing presentation values. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.specification_transport
++theorem specification_transport {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    {s : State compact Index} {y : Kernel × State compact Index}
++    (h : Specification s y) :
++    Specification (transportState compact Index U s) (transportOutput U y) := by
++  rcases h with ⟨hs, μ, ho, hdet, hk, hi, hp, hd, hc⟩
++  have hframe := companion_conditions_transport U hU s μ ho hdet
++  let Q := tangentGenerator s.direction μ
++  let Q' := tangentGenerator (U.mulVec s.direction) (U.mulVec μ)
++  have hq : Q' = U * Q * U.conjTranspose :=
++    IntrinsicGeneratorRecursion.tangentGenerator_covariance U hU _ _
++  have hleft : U.conjTranspose * Q' = Q * U.conjTranspose := by
++    rw [hq]
++    calc
++      _ = (U.conjTranspose * U) * Q * U.conjTranspose := by noncomm_ring
++      _ = Q * U.conjTranspose := by rw [hU, one_mul]
++  have hright : Q' * U = U * Q := by
++    rw [hq]
++    calc
++      _ = U * Q * (U.conjTranspose * U) := by noncomm_ring
++      _ = U * Q := by rw [hU, mul_one]
++  refine ⟨transportState_admitted compact Index U hU hs, U.mulVec μ,
++    hframe.1, hframe.2, ?_, ?_, ?_, ?_, ?_⟩
++  · funext z w
++    change y.1 (U.conjTranspose.mulVec z) (U.conjTranspose.mulVec w) =
++      s.kernelIn (U.conjTranspose.mulVec (Q'.mulVec z))
++        (U.conjTranspose.mulVec (Q'.mulVec w))
++    rw [hk]
++    simp only [mulVec_mulVec, hleft, Q]
++  · change (fun z w => y.2.kernelIn (U.conjTranspose.mulVec z)
++        (U.conjTranspose.mulVec w)) = _
++    rw [hi]
++    rfl
++  · change U.det * y.2.phase = U.det * s.phase
++    rw [hp]
++  · change U.mulVec y.2.direction = Q'.mulVec (U.mulVec s.direction)
++    rw [hd]
++    simp only [mulVec_mulVec, hright, Q]
++  · intro i p
++    rw [transported_expansion]
++    obtain ⟨p₀⟩ := expansion_nonempty compact (s.content i)
++    have hci := hc i p₀
++    rw [transported_expansion] at hci
++    funext z
++    change (y.2.content i : Section) (U.conjTranspose.mulVec z) =
++      (s.content i : Section) (U.conjTranspose.mulVec (Q'.conjTranspose.mulVec z))
++    rw [hci]
++    change (s.content i : Section) (Q.conjTranspose.mulVec (U.conjTranspose.mulVec z)) = _
++    have ha : Q.conjTranspose * U.conjTranspose = U.conjTranspose * Q'.conjTranspose := by
++      simpa only [conjTranspose_mul] using (congrArg Matrix.conjTranspose hright).symm
++    simp only [mulVec_mulVec, ha]
++
++/-- The existing evaluated construction satisfies the independently stated
++relation. The candidate companion is supplied by its already calculated frame. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.actual_output_satisfies
++theorem actual_output_satisfies {compact : Bool} {Index : Type*}
++    {s : State compact Index} (hs : GluedAdmitted compact Index s) :
++    Specification s (gluedKernel compact Index s, (gluedProposal compact Index).successor s) := by
++  refine ⟨hs, companion s.phase s.direction, companion_orthogonal _ _,
++    frame_det s.phase hs.2.2, rfl, rfl, rfl, rfl, ?_⟩
++  intro i p
++  exact (transported_expansion compact (stateGenerator s) (s.content i) p).symm
++
++/-- The independent full specification is exactly the admitted graph of the
++same actual action, rather than an extra class of admissible outputs. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.specification_iff_actual_output
++theorem specification_iff_actual_output {compact : Bool} {Index : Type*}
++    (s : State compact Index) (y : Kernel × State compact Index) :
++    Specification s y ↔ GluedAdmitted compact Index s ∧
++      (gluedProposal compact Index).action s = some y := by
++  constructor
++  · intro h
++    refine ⟨h.1, ?_⟩
++    have he := output_unique (actual_output_satisfies h.1) h
++    exact congrArg some he
++  · rintro ⟨hs, hout⟩
++    have he : (gluedKernel compact Index s, (gluedProposal compact Index).successor s) = y :=
++      Option.some.inj hout
++    exact he ▸ actual_output_satisfies hs
++
++/-- The relation reproduces exactly K and renews admission of the whole state. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.exact_return_and_admission
++theorem exact_return_and_admission {compact : Bool} {Index : Type*}
++    {s : State compact Index} {y : Kernel × State compact Index}
++    (h : Specification s y) : y.1 = kernel compact 3 ∧ GluedAdmitted compact Index y.2 := by
++  have he := output_unique h (actual_output_satisfies h.1)
++  rw [he]
++  exact ⟨exact_kernel_return compact Index s.phase s.direction h.1.2.1 h.1.2.2
++    (own_sector compact Index h.1), glued_step_admitted compact Index h.1⟩
++
++/-- Nonempty solutions, a unique successor, exact renewed carriage, and a
++predecessor all follow for this same independently specified relation. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.recursive_specification
++theorem recursive_specification (compact : Bool) (Index : Type*) :
++    (∃ s : State compact Index, GluedAdmitted compact Index s) ∧
++    (∀ s : State compact Index, GluedAdmitted compact Index s → ∃! y, Specification s y) ∧
++    (∀ (s : State compact Index) y, Specification s y →
++      y.1 = kernel compact 3 ∧ GluedAdmitted compact Index y.2) ∧
++    (∀ s : State compact Index, GluedAdmitted compact Index s →
++      ∃ p, Specification p (kernel compact 3, s)) := by
++  refine ⟨(glued_branch compact Index).nonempty, ?_, ?_, ?_⟩
++  · intro s hs
++    exact ⟨_, actual_output_satisfies hs, fun _ hy => output_unique hy (actual_output_satisfies hs)⟩
++  · intro s y h
++    exact exact_return_and_admission h
++  · intro s hs
++    obtain ⟨p, hp, hout⟩ := (gluedDomain compact Index).prior hs
++    exact ⟨p, (specification_iff_actual_output p _).mpr ⟨hp, hout⟩⟩
++
++/-- Symmetry of the unique output is obtained from symmetry of its defining
++conditions. The prior whole-state covariance theorem is not used. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.successor_covariant_of_specification
++theorem successor_covariant_of_specification {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    {s : State compact Index} (hs : GluedAdmitted compact Index s) :
++    (gluedProposal compact Index).successor (transportState compact Index U s) =
++      transportState compact Index U ((gluedProposal compact Index).successor s) := by
++  have hleft := actual_output_satisfies (transportState_admitted compact Index U hU hs)
++  have he := DRK.SpecificationSymmetry.unique_output_transport Specification
++    (transportState compact Index U) (transportOutput U)
++    (actual_output_satisfies hs) hleft (fun hx hy => output_unique hx hy)
++    (fun hy => specification_transport U hU hy)
++  exact congrArg Prod.snd he
++
++/-- A symmetry fixing the complete input fixes its uniquely specified whole
++output. The kernel component is transported as well as the whole state. -/
++-- Review role: MAIN | ReproductiveSpecificationSymmetry.output_fixed_of_specification
++theorem output_fixed_of_specification {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    {s : State compact Index} {y : Kernel × State compact Index}
++    (h : Specification s y) (hfix : transportState compact Index U s = s) :
++    transportOutput U y = y :=
++  DRK.SpecificationSymmetry.relation_output_fixed Specification
++    (fun hx hy => output_unique hx hy) (transportState compact Index U) (transportOutput U)
++    (fun hy => specification_transport U hU hy) hfix h
++
++/-- The same derived covariance holds at every event of the recursive branch. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.history_covariant_of_specification
++theorem history_covariant_of_specification {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    {s : State compact Index} (hs : GluedAdmitted compact Index s) (r : ℕ) :
++    ((gluedProposal compact Index).successor^[r]) (transportState compact Index U s) =
++      transportState compact Index U (((gluedProposal compact Index).successor^[r]) s) :=
++  RecursivePhaseWitness.successor_iterate_covariance
++    (gluedProposal compact Index) (gluedDomain compact Index) (glued_branch compact Index)
++    (transportState compact Index U)
++    (fun _ ht => successor_covariant_of_specification U hU ht) hs r
++
++/-- The actual allowed finite evaluations solve the independently stated
++specification. All input expansions and all indexed sections are retained. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.presentation_satisfies_specification
++theorem presentation_satisfies_specification {compact : Bool} {Index : Type*}
++    {s : State compact Index} (hs : GluedAdmitted compact Index s) (p : Presentation s) :
++    Specification s (value s p) := by
++  rw [value_eq_actual_output]
++  exact actual_output_satisfies hs
++
++/-- Evaluated naturality follows from the primitive specification calculation
++and uniqueness. Neither the previous value-covariance theorem nor an action
++covariance premise is used. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.presentation_values_transport
++theorem presentation_values_transport {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    {s : State compact Index} (hs : GluedAdmitted compact Index s)
++    (p : Presentation s) (q : Presentation (transportState compact Index U s)) :
++    value _ q = transportOutput U (value s p) := by
++  exact output_unique
++    (presentation_satisfies_specification (transportState_admitted compact Index U hU hs) q)
++    (specification_transport U hU (presentation_satisfies_specification hs p))
++
++/-- The specification is also exactly the common-limit specification of the
++existing actual presentations, including renewed admissible input carriage. -/
++-- Review role: BRIDGE | ReproductiveSpecificationSymmetry.specification_iff_presentation_limit
++theorem specification_iff_presentation_limit {compact : Bool} {Index : Type*}
++    [TopologicalSpace (Kernel × State compact Index)] [T2Space (Kernel × State compact Index)]
++    (s : State compact Index) (y : Kernel × State compact Index) :
++    Specification s y ↔ GluedAdmitted compact Index s ∧
++      (presentations compact Index).StableAt atTop s y := by
++  rw [specification_iff_actual_output, presentations_realize compact Index s y]
++
++end Drk.FPL.ReproductiveSpecificationSymmetry
+--- /dev/null
++++ after/checks/SpecificationSymmetryChecks.lean
+@@ -0,0 +1,10 @@
++import Drk.Papers.DistinguishedReproducingKernel.SpecificationSymmetry
++
++#print axioms Drk.DRK.SpecificationSymmetry.unique_output_transport
++#print axioms Drk.DRK.SpecificationSymmetry.relation_output_equivariant
++#print axioms Drk.DRK.SpecificationSymmetry.relation_output_fixed
++#print axioms Drk.DRK.Analytic.Presentations.stableAt_transport_iff
++#print axioms Drk.DRK.Analytic.Presentations.stable_output_fixed
++#print axioms Drk.DRK.Analytic.action_output_transport_iff
++#print axioms Drk.DRK.Analytic.action_transport
++#print axioms Drk.DRK.Analytic.wellDefined_transport_iff
+--- /dev/null
++++ after/checks/ReproductiveSpecificationSymmetryChecks.lean
+@@ -0,0 +1,42 @@
++import Drk.Papers.NoFreeParameters.ReproductiveSpecificationSymmetry
++
++noncomputable section
++open Drk.FPL Drk.FPL.ReproductiveSpecificationSymmetry
++open GlobalReturnSuccessor IntrinsicPhaseSuccessor ActualSuccessorCovariance
++open GeneratedSectionPresentations RecursivePhaseWitness
++
++#print axioms output_unique
++#print axioms specification_transport
++#print axioms actual_output_satisfies
++#print axioms specification_iff_actual_output
++#print axioms exact_return_and_admission
++#print axioms recursive_specification
++#print axioms successor_covariant_of_specification
++#print axioms output_fixed_of_specification
++#print axioms history_covariant_of_specification
++#print axioms presentation_satisfies_specification
++#print axioms presentation_values_transport
++#print axioms specification_iff_presentation_limit
++
++-- The complete symmetric packet is fixed only when its anchor AND carried
++-- determinant are fixed. Then the same symmetry fixes the entire output.
++example (compact : Bool) (δ : ℂ) (hδ : ‖δ‖ = 1)
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    (hdet : U.det = 1) (hanchor : U.mulVec (![1, 0] : Vec) = ![1, 0]) :
++    transportOutput U (value (phaseSeed compact δ)
++      (Classical.choice ((presentations compact Unit).nonempty (phaseSeed compact δ)))) =
++      value (phaseSeed compact δ)
++        (Classical.choice ((presentations compact Unit).nonempty (phaseSeed compact δ))) := by
++  apply output_fixed_of_specification U hU
++  · apply presentation_satisfies_specification
++    exact PhaseSectionCalculation.phaseAxisCandidate_admitted compact Unit δ hδ
++      (fun _ => (1 / 2 : ℂ))
++  · simpa only [hdet, one_mul] using transportState_phaseSeed compact U hU hanchor δ
++
++-- Every allowed input expansion transports to an allowed expansion, and the
++-- full pair-valued evaluation transports with it. No hcalc is supplied.
++example {compact : Bool} {Index : Type*} (U : Matrix (Fin 2) (Fin 2) ℂ)
++    (hU : U.conjTranspose * U = 1) {s : State compact Index}
++    (hs : GluedAdmitted compact Index s) (p : Presentation s) :
++    value _ (transportPresentation U s p) = transportOutput U (value s p) :=
++  presentation_values_transport U hU hs p (transportPresentation U s p)

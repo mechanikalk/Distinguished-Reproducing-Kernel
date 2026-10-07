@@ -81,6 +81,47 @@ The bracket inclusions for
 \(\mathfrak k\oplus i\mathfrak p\) is the compact form
 \(\mathfrak{su}(3)\). The two symmetric-space curvature signs are opposite.
 
+#### Explicit tangent generation and Euler action
+
+Before using root-system minimality, Section 2.1 now calculates the connection
+between the tangent and stabilizer in the signature (2,1) matrix model:
+
+\[
+[X(u),X(v)]=H(uv^\dagger-vu^\dagger),\qquad
+[H(A),X(u)]=X((A+\operatorname{tr}(A)I)u).
+\]
+
+The four real tangent generators produce all four stabilizer generators.
+Their real Lie closure is therefore the full eight-dimensional
+\(\mathfrak{su}(2,1)\). The central stabilizer element
+
+\[
+Z=-\tfrac16([X_1,Y_1]+[X_2,Y_2])
+\]
+
+acts on the same tangent by \(QX(u)=X(iu)\), giving \(Q^2=-I\) and
+\(\exp(tQ)=\cos(t)I+\sin(t)Q\). This is an explicit construction in the
+CH2 candidate; the Euler identity alone does not exclude higher dimensions.
+
+The companion implementation is
+[`CH2LieCommutators.lean`](../../v2/Drk/Papers/NoFreeParameters/CH2LieCommutators.lean)
+in namespace `Drk.FPL.CH2LieCommutators`:
+
+| Paper statement | Lean declaration |
+| --- | --- |
+| Three block commutator identities | `tangent_commutator`, `stabilizer_tangent_commutator`, `stabilizer_commutator` |
+| Full tangent-generated Lie algebra | `tangentLieSpan_eq_su21` |
+| Eight independent real coordinates | `coordinateEquiv`, `su21_real_dimension` |
+| Central phase from tangent brackets | `Z_from_tangent_commutators`, `Z_tangent_action` |
+| Identification with the existing kernel generator | `ad_Z_eq_geometricGenerator` |
+| Identification with the existing geometric flow | `Q_flow_eq_geometricFlow` |
+| Quadratic identity and exponential return | `Q_square`, `Q_euler`, `Q_half_return`, `Q_full_return` |
+
+`Q_euler` uses the existing `ConjunctiveReturn.exponential_formula` theorem.
+The definitions and proofs are audited by
+[`CH2LieCommutatorsChecks.lean`](../../v2/checks/CH2LieCommutatorsChecks.lean),
+which is included in the v2 axiom-check script.
+
 ### 2. Minimality
 
 Rank one contains no pair of distinct simple roots. The irreducible finite
@@ -190,4 +231,3 @@ group. No rank-one seed contains a connected rank-two interaction, and \(A_2\)
 is minimal among irreducible finite rank-two seeds. Real reductive forms and
 their global integrations follow only after adjoining the involution and
 central quotient data stated above.
-

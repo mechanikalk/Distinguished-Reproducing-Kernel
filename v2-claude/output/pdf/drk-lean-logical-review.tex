@@ -1,0 +1,724 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.72in,headheight=16pt,headsep=17pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,mathtools,array,booktabs,tabularx,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage,xurl}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\definecolor{Ink}{HTML}{203341}
+\definecolor{Teal}{HTML}{196D72}
+\definecolor{Pale}{HTML}{F0F6F6}
+\definecolor{Muted}{HTML}{53616B}
+\definecolor{Amber}{HTML}{98602A}
+\definecolor{Warm}{HTML}{FBF5EB}
+\hypersetup{pdftitle={DRK / FPL v2: Logical Review of the Lean Development},pdfauthor={DRK / FPL v2},pdfsubject={First-order transcriptions, hypotheses, proof summaries, and open connections}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{Muted}DRK / FPL v2\quad |\quad Logical review}
+\fancyhead[R]{\small\sffamily\color{Muted}23 September 2026}
+\fancyfoot[L]{\scriptsize\sffamily\color{Muted}Source-based review; theorem premises remain explicit}
+\fancyfoot[R]{\small\sffamily\thepage\ /\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlist[itemize]{leftmargin=15pt,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=19pt,itemsep=3pt,topsep=4pt}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}\newcommand{\A}{\mathcal A}
+\newcommand{\Ret}{\operatorname{Ret}}
+\newcommand{\Adm}{\operatorname{Adm}}\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\AV}{\operatorname{AV}}\newcommand{\SC}{\operatorname{SC}}
+\newcommand{\CSeven}{\operatorname{C7}}
+\newcommand{\finrank}{\operatorname{finrank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\EqSp}[2]{\forall v\,(v\in #1\leftrightarrow v\in #2)}
+\newcommand{\src}[2]{\par{\footnotesize\color{Muted}\textsf{Lean #1:} \texttt{\detokenize{#2}}}\par}
+\newcommand{\topic}[2]{\pdfbookmark[0]{#2}{page#1}{\small\sffamily\bfseries\color{Teal}#1}\par\vspace{2pt}{\LARGE\bfseries\color{Ink}#2}\par\vspace{6pt}}
+\newcommand{\claim}[2]{\vspace{5pt}{\large\bfseries\color{Ink}#1\quad #2}\par}
+\newcommand{\plainmeaning}[1]{\textbf{Meaning.} #1\par}
+\newcommand{\given}[1]{\textbf{Premises.} #1\par}
+\newcommand{\proofidea}[1]{\textbf{Argument.} #1\par}
+\newtcolorbox{logic}{colback=Pale,colframe=Teal,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=7pt}
+\newtcolorbox{scope}{colback=Warm,colframe=Amber,boxrule=0pt,leftrule=2pt,arc=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=7pt,after skip=7pt}
+\newcommand{\nextpage}{\newpage}
+\begin{document}
+
+\topic{01 / READING GUIDE}{What the Lean development proves}
+\textbf{This review isolates the main arguments, writes their logical form, and records what each proof actually consumes.} It covers the active v2 DRK and No Free Parameters development. It is a reading document, not a new proof or a change to Lean.
+
+\begin{logic}
+\textbf{The central connected chain}
+\[
+\begin{gathered}
+\text{exact return of the same Gram kernel}
+\Longleftrightarrow T^*T=I,\\
+T=aI+bQ,\quad Q^*=-Q,\quad b\ne0,\quad Qu\ne0\\
+\Longrightarrow\ \exists\omega>0:\quad
+Q^2=-\omega^2 I,\qquad a^2+\omega^2b^2=1\\
+\Longrightarrow\ \R[Q]\simeq_{\R}\C,\qquad
+e^{(\pi/\omega)Q}+I=0.
+\end{gathered}
+\]
+The C7 contradiction is proved for a specified admitted response and absorber. The later dimension argument must use that same absorber; the distinction is made explicit on pages 8--10.
+\end{logic}
+
+\claim{}{How to read the logic}
+This is \textbf{many-sorted first-order logic over the mathematical background used in Lean}. States, kernels, vectors, operators, subspaces, curves and presentations are objects of separate sorts. An operator applied to a vector is an application function; subspace membership is a relation. Quantifying an operator therefore quantifies an object, not a predicate variable.
+
+Analytic expressions such as derivatives, integrals, exponential functions and finite rank abbreviate the corresponding mathematical functions or relations. We do not re-axiomatize analysis here. Lean itself uses dependent type theory; the formulas below are transcriptions of its results, not a separately checked first-order formalization.
+
+\textbf{Quantifiers.} Every unbound parameter in a displayed claim is universally quantified over its stated sort. The surrounding premises are part of its antecedent. Bounded quantifiers expand, for example, as
+\[
+\forall v\in V\,P(v)\ \equiv\ \forall v\,(v\in V\Rightarrow P(v)),
+\qquad
+V=L\ \equiv\ \EqSp{V}{L}.
+\]
+Here $P$ is a fixed formula abbreviation, not a quantified predicate. A statement containing an existential quantifier asserts a witness. A definition only gives a meaning; it does not assert existence of a realization.
+
+\textbf{Shared notation.} $s$ is a whole state; $K_0$ is the maintained nonzero kernel; $F(s)$ is the actual produced state. $H$ is the complex RKHS, $k_z$ its kernel section, and $K(z,w)=\langle k_z,k_w\rangle$. $Q,T$ are continuous complex-linear operators on $H$ unless a real-algebra setting is specified. $V$ is a boundary-response subspace; $L\subseteq V$ is its absorber. $V$ is not automatically the whole state space or the whole RKHS.
+
+\textbf{Navigation.} Structural closure and recursion: pp.\ 2--3. Return balance: p.\ 4. Analytic representation: p.\ 5. Kernel invariant and Euler: pp.\ 6--7. C7 and dimension: pp.\ 8--10. Full conjunction: p.\ 11. Other proved routes: p.\ 12. C1--C7 and remaining work: p.\ 13. Source map and verification: p.\ 14.
+
+\nextpage
+\topic{02 / STRUCTURE}{Exact pair return and actual recursion}
+\claim{D1}{The structural interface}
+The supplied proposal has $K_0\ne0$, a proper-carriage relation, and a partial action. Write $\Out(s,k,t)$ when that action returns the pair $(k,t)$. It is functional. An admitted domain satisfies:
+\begin{logic}
+\[
+\begin{aligned}
+\forall s\;\Adm(s)\Rightarrow{}&
+ (\exists k,t\;\Out(s,k,t))\ \land\ \operatorname{Carries}(K_0,s)\\
+&{}\land\ \exists p\,(\Adm(p)\land\Out(p,K_0,s)).
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\Tr(s,t)&\ \leftrightarrow\ \Adm(s)\land\Out(s,K_0,t)\land\Adm(t),\\
+\Br&\ \leftrightarrow\ (\exists s\;\Adm(s))\land
+ \forall s\,(\Adm(s)\Rightarrow\exists t\;\Tr(s,t)).
+\end{aligned}
+\]
+\end{logic}
+\plainmeaning{Admission includes a predecessor and proper carriage. A reproductive branch adds forward continuation. Their existence is supplied, not proved for a full geometric DRK realization.}
+\src{CL}{ClosureProposal; AdmittedDomain; Transition; ReproductiveBranch}
+
+\claim{T1}{A changed kernel cannot be the same reproductive output}
+\begin{logic}
+\[
+\forall s,t,k\quad
+\bigl(\Out(s,k,t)\land k\ne K_0\bigr)
+\Rightarrow\forall u\;\neg\Tr(s,u).
+\]
+\[
+\forall s,t\quad
+\bigl(\Adm(s)\land\Out(s,K_0,t)\bigr)
+\Rightarrow\bigl((\exists u\;\Tr(s,u))\leftrightarrow\Adm(t)\bigr).
+\]
+\end{logic}
+\proofidea{The partial action has one output. Its first component must be $K_0$; its second component must be admitted. Exact kernel return alone does not supply renewed admission.}
+\src{CL}{kernel_drift_excludes_transition; reproduces_iff_output_admitted}
+
+\claim{T2}{The next input is the actual produced state}
+Set $s_0=s$ and $s_{j+1}=F(s_j)$, with $F$ extracted from the action. The totalized fallback in Lean is irrelevant on admitted branches.
+\begin{logic}
+\[
+\Br\Rightarrow
+\forall s,j\;\bigl(\Adm(s)\Rightarrow
+ [\Adm(s_j)\land\Out(s_j,K_0,s_{j+1})]\bigr).
+\]
+\[
+\Br\Rightarrow\forall t\;
+\bigl(\Adm(t)\leftrightarrow\exists s\,(\Adm(s)\land F(s)=t)\bigr).
+\]
+\end{logic}
+\plainmeaning{The same proposal reproduces throughout the history; the admitted set equals its produced image. Finite predecessor and successor chains are also proved. This does not assert strict growth of states.}
+\src{RR}{orbit_admitted; orbit_output; admitted_image_eq}
+\src{HI}{finite_prior_and_further_closure}
+
+\nextpage
+\topic{03 / RESPONSE}{The full response survives in the produced state}
+\claim{D2}{Admitted variations and recursive transport}
+$\AV(s,v)$ means that some differentiable curve $\gamma$ passes through $s$, has velocity $v$, and is admitted near $0$. Near means within some positive-radius neighbourhood, so this abbreviation has a first-order expansion over real parameters and curve objects.
+\[
+\AV(s,v)\ \leftrightarrow\
+\exists\gamma\,[\gamma(0)=s\land\gamma'(0)=v\land
+ \exists\epsilon>0\;\forall t\,(|t|<\epsilon\Rightarrow\Adm(\gamma(t)))].
+\]
+Where $F$ is differentiable, define $M_0(s)=I$ and
+\[
+M_{j+1}(s)=DF(s_j)\,M_j(s),\qquad v_j=M_j(s)v.
+\]
+\src{RR}{AdmittedVariation; transport; hasFDerivAt_orbit}
+
+\claim{T3}{Zero kernel variation, with all actual state variation retained}
+\given{The supplied admitted domain and reproductive branch. For the recursive statement, $F$ is differentiable at every admitted state.}
+\begin{logic}
+\[
+\forall s,k,w\quad
+\operatorname{PairResp}(s,(k,w))
+\leftrightarrow[k=0\land\operatorname{StateResp}(s,w)].
+\]
+\[
+\forall s,v,j\quad \AV(s,v)\Rightarrow
+\bigl[\operatorname{PairResp}(s_j,(0,v_{j+1}))
+\land\AV(s_{j+1},v_{j+1})\bigr].
+\]
+\end{logic}
+$\operatorname{PairResp}$ and $\operatorname{StateResp}$ mean membership in the computed response sets from admitted differentiable input curves and actual output derivatives.
+\plainmeaning{A surviving extra state direction belongs to $\Sigma'$; it need not change $K$. No assumption puts all produced-state content in a line.}
+\src{PR}{pair_responseSet_eq; recursive_pair_response_mem}
+
+\claim{T4}{Every later constraint acts on the same transported variation}
+\given{The branch and differentiability above, a fixed level equation $g(x)=c$ on admitted states, and $Dg(x)=C_x$ there.}
+\begin{logic}
+\[
+\forall s,v\quad\AV(s,v)\Rightarrow\forall j\;C_{s_j}(v_j)=0.
+\]
+\[
+\forall s,v\quad (\exists j\;C_{s_j}(v_j)\ne0)\Rightarrow\neg\AV(s,v).
+\]
+\end{logic}
+\proofidea{Differentiate the same level equation along the admitted curve after each actual update. One future failure suffices to exclude a proposed variation. The theorem does not assert that such a failure exists for every off-line direction.}
+\src{RR}{recursive_constraint; future_failure_excludes_variation}
+The derivative also satisfies the state-dependent composition law
+$M_{m+n}(s)=M_m(s_n)M_n(s)$, proved by the chain rule.
+\src{RR}{transport_cocycle}
+
+\nextpage
+\topic{04 / BALANCE}{Stationarity and coupled horizontal--phase return}
+Let $R_K(s)$ be the kernel component of the actual action, totalized for calculus. This is variation in the state argument at fixed maintained $K_0$.
+
+\claim{T5}{Local exact return gives zero derivative and zero scalar gradient}
+\begin{logic}
+\[
+\begin{aligned}
+\forall s\quad
+\bigl[\exists\epsilon>0\;\forall x\;(&\|x-s\|<\epsilon\Rightarrow
+ \exists t\;\Out(x,K_0,t))\bigr]\\
+&\Rightarrow DR_K(s)=0.
+\end{aligned}
+\]
+\[
+\forall s,\ell\quad\operatorname{LocalExact}(s)
+\Rightarrow\nabla(\ell\circ R_K)(s)=0.
+\]
+\end{logic}
+For the second formula the state chart is a real Hilbert space and $\ell$ is a continuous real-linear scalar readout. $\operatorname{LocalExact}$ abbreviates the antecedent of the first formula.
+\plainmeaning{The return is locally constant in its kernel component. This does not say the spatial gradient of $K(z,w)$ vanishes. On a non-open admitted set, T3--T4 give the corresponding along-curve statements.}
+\src{RB}{return_hasFDerivAt_zero; return_hasGradientAt_zero}
+
+\claim{T6}{The two contributions cancel; a nonzero phase image forces a response}
+\given{A verified local formula $R_K(x)=J(h(x),p(x))$ for that same return, differentiability, and $DR_K(s)=0$. Define}
+\[
+B_H(v)=DJ_{(h(s),p(s))}(Dh_s v,0),\qquad
+B_P(v)=DJ_{(h(s),p(s))}(0,Dp_s v).
+\]
+\begin{logic}
+\[
+\forall v\quad B_H(v)+B_P(v)=0,
+\qquad
+\forall v\quad B_P(v)\ne0\Rightarrow B_H(v)\ne0.
+\]
+\end{logic}
+\proofidea{The chain rule differentiates the joint formula; linearity splits its image into two terms. If the phase contribution is nonzero, cancellation makes the horizontal contribution nonzero. A nonzero phase tangent alone need not have a nonzero image under $DJ$.}
+\src{RB}{stationary_balance; branch_balance; horizontal_nonzero_of_balance}
+
+\claim{T7}{Stationarity needs an anchor to recover exact return}
+\begin{logic}
+\[
+\begin{aligned}
+\forall U,s_0\quad[&\operatorname{Open}(U)\land\operatorname{Connected}(U)
+ \land s_0\in U\land R_K(s_0)=K_0\\
+&{}\land\forall x\in U\;DR_K(x)=0]
+\Rightarrow\forall x\in U\;R_K(x)=K_0.
+\end{aligned}
+\]
+\end{logic}
+\plainmeaning{A zero derivative fixes a constant, not its value. Lean uses preconnectedness. Renewed output admission and a nonempty admitted chart then give a structural reproductive branch.}
+\src{RB}{exact_return_of_stationary; branch_of_stationary_return}
+
+\nextpage
+\topic{05 / ANALYSIS}{Representation, a phase line, and fixed normalization}
+\claim{T8}{Analytic stability is transferred through an explicit realization}
+Define $\operatorname{Stable}(s,y)$ by: every allowed normalized presentation of $s$ converges to $y$ along the specified filter. Assume
+\[
+\forall s,y\quad\operatorname{Action}(s)=\operatorname{some}(y)
+\leftrightarrow\operatorname{Stable}(s,y).
+\]
+Then the checked implications include
+\begin{logic}
+\[
+\forall s,t\quad\Tr(s,t)\Rightarrow
+ [\operatorname{Stable}(s,(K_0,t))\land\Adm(t)],
+\]
+\[
+\forall s\quad (\neg\exists y\;\operatorname{Stable}(s,y))\Rightarrow\neg\Adm(s).
+\]
+\end{logic}
+\plainmeaning{This links a supplied presentation family to the action. It does not construct that family. Uniqueness of stable limits also uses a Hausdorff output space and a nontrivial filter.}
+\src{AN}{Realizes; transition_has_common_exact_pair; unstable_excludes_admission}
+
+\claim{T9}{A positive kernel supplies a counting representation and phase motion}
+In the RKHS constructed from a positive semidefinite complex kernel, there is a Hilbert basis $b$ with integrable basis-indexed products and
+\begin{logic}
+\[
+\operatorname{Positive}(K)\Rightarrow\exists b\;\forall z,w\quad
+\int\langle k_z,b_i\rangle\langle b_i,k_w\rangle\,d\#(i)=K(z,w).
+\]
+\[
+\begin{aligned}
+(\exists z,w\;K(z,w)\ne0)\Rightarrow\exists w\quad[&k_w\ne0
+ \land (e^{it}k_w)'_{t=0}=ik_w\ne0\\
+&{}\land\finrank_{\R}\Span_{\R}\{ik_w\}=1].
+\end{aligned}
+\]
+\end{logic}
+\plainmeaning{The integral is independent of the chosen Hilbert basis. Its measure is counting measure on basis indices. The phase line is a real section-fiber line in this complex representation. Neither object is automatically the intrinsic whole-state boundary construction.}
+\src{KR}{generated_counting_representation; basis_independent}
+\src{PH}{generated_kernel_supplies_phase}
+
+\claim{T10}{The same reproducing measure fixes a nonzero scalar normalization}
+Define $\operatorname{Rep}_{\mu}(K)$ to include integrability and
+$\int K(z,x)K(x,w)\,d\mu(x)=K(z,w)$ for every pair.
+\begin{logic}
+\[
+\begin{aligned}
+\forall\mu,K,c\quad[&\operatorname{Rep}_{\mu}(K)\land
+ (\exists z,w\;K(z,w)\ne0)\land c\ne0\\
+&{}\land\operatorname{Rep}_{\mu}(cK)]\Rightarrow c=1.
+\end{aligned}
+\]
+\end{logic}
+\proofidea{Scaling both kernel factors scales the convolution by $c^2$. Reproduction of both kernels gives $c^2K=cK$; cancel a nonzero value and $c$.}
+\src{FM}{convolution_scale; scale_eq_one_of_same_measure}
+
+\nextpage
+\topic{06 / INVARIANT}{Exact Gram return and a single defect witness}
+In this section the background is a complete complex RKHS. The operator is continuous and complex-linear; kernel sections have dense linear span. Define
+\[
+\begin{aligned}
+\Ret(T)&\ \leftrightarrow\ \forall z,w\;
+ \langle Tk_z,Tk_w\rangle=K(z,w),\\
+\Delta(T,z,w)&=\langle Tk_z,Tk_w\rangle-K(z,w).
+\end{aligned}
+\]
+\claim{T11}{The kernel determines the full Gram operator}
+\begin{logic}
+\[
+\forall T\quad\Ret(T)\leftrightarrow T^*T=I
+\leftrightarrow\forall z,w\;\Delta(T,z,w)=0.
+\]
+\[
+\forall T\quad\Ret(T)\Rightarrow\forall v,w\;
+ [\langle Tv,Tw\rangle=\langle v,w\rangle\land\|Tv\|=\|v\|].
+\]
+\end{logic}
+\proofidea{Section pairings determine $T^*T$ on a dense set, hence everywhere. The metric preservation here concerns this same RKHS transport. Identification with the whole-state derivative is a separate formula.}
+\src{KT}{adjoint_comp_eq_id; inner_preserved; norm_preserved}
+\src{RI}{returns_iff_gram; returns_iff_defect_zero}
+
+\claim{T12}{One nonzero pair defect is enough to fail exact return}
+\begin{logic}
+\[
+\forall T\quad T^*T\ne I\Rightarrow\exists z,w\;\Delta(T,z,w)\ne0,
+\]
+\[
+\forall T,z,w\quad\Delta(T,z,w)\ne0\Rightarrow\neg\Ret(T).
+\]
+\end{logic}
+\plainmeaning{No claim that every extra direction causes a defect is needed. A general nonzero defect is failure of exact return; it is a scalar/projective discrepancy only when it is shown to be a non-unit multiple of $K$.}
+\src{RI}{nonzero_gram_has_defect; not_returns_of_defect_ne_zero}
+
+\claim{T13}{The mixed return has an exact operator invariant}
+Set $T_{a,b}=aI+bQ$, with $a,b\in\R$. Then
+\begin{logic}
+\[
+\forall Q,a,b\quad Q^*=-Q\Rightarrow
+ [\Ret(T_{a,b})\leftrightarrow a^2I-b^2Q^2=I].
+\]
+\[
+\begin{aligned}
+\forall Q,a,b,v\quad[Q^*=-Q\land b\ne0\land
+ Q^2v\ne\tfrac{a^2-1}{b^2}v]\\
+\Rightarrow\exists z,w\;\Delta(T_{a,b},z,w)\ne0.
+\end{aligned}
+\]
+\end{logic}
+\proofidea{Expand $(aI-bQ)(aI+bQ)$ and cancel the cross terms. A failure on one vector prevents the required operator equality.}
+\src{RI}{twoTerm_returns_iff; exists_defect_of_one_quadratic_failure}
+
+\nextpage
+\topic{07 / EULER}{Quadratic closure, complexity and the determinant}
+\claim{T14}{A nonzero mixed response forces a negative quadratic}
+\begin{logic}
+\[
+\begin{aligned}
+\forall Q,a,b,u\quad[Q^*=-Q\land b\ne0\land\Ret(T_{a,b})\land Qu\ne0]\\
+\Rightarrow\exists\omega>0\quad
+[Q^2=-\omega^2I\land a^2+\omega^2b^2=1].
+\end{aligned}
+\]
+\end{logic}
+\proofidea{T13 first yields $Q^2=((a^2-1)/b^2)I$. Skew-adjointness and $Qu\ne0$ force that coefficient to be negative.}
+Skew-adjointness itself is derived when a differentiable kernel-preserving flow satisfies $U(0)=I$ and $\frac{d}{dt}U(t)v|_0=Qv$. In the joint theorem, a nonzero phase contribution balanced by a linear image of $Qu$ supplies $Qu\ne0$.
+\src{RI}{skew_of_kernel_flow; quadratic_of_return; negative_quadratic_of_return}
+\src{CR}{scalar_consequences_of_joint_return}
+
+\claim{T15}{The generated real algebra is complex, with Euler return}
+\given{A nontrivial real normed algebra, $\omega>0$, $Q^2=-\omega^2I$. Set $J=Q/\omega$ and $\A_Q=\R[Q]$.}
+\begin{logic}
+\[
+\begin{gathered}
+J^2=-I,\qquad \exists e\;\operatorname{AlgIso}_{\R}(e,\A_Q,\C),
+\qquad\finrank_{\R}\A_Q=2,\\
+\forall t\in\R\quad e^{tQ}=\cos(\omega t)I+\sin(\omega t)J,\\
+e^{(\pi/\omega)Q}+I=0,\qquad
+2\pi/\omega>0\ \land\ e^{(2\pi/\omega)Q}=I.
+\end{gathered}
+\]
+\end{logic}
+\proofidea{Map $x+iy$ to $xI+yJ$. Its range is exactly $\R[Q]$; injectivity follows from the field structure and nontrivial target. Transport the complex exponential through this map. Algebra dimension two and periodicity are outputs here.}
+\src{CR}{scalarMap_range; generated_algebra_dimension; exponential_formula; euler_half_return; positive_full_return}
+\src{CE}{generatedComplexEquiv}
+
+\claim{T16}{The ellipse is also the determinant of the cyclic return matrix}
+Under T14's quadratic relation and a nonzero kernel:
+\begin{logic}
+\[
+\Ret(T_{a,b})\leftrightarrow a^2+\omega^2b^2=1,
+\qquad
+\Delta(T_{a,b},z,w)=(a^2+\omega^2b^2-1)K(z,w).
+\]
+\[
+M_{\omega,a,b}=\begin{pmatrix}a&-\omega^2b\\b&a\end{pmatrix},
+\qquad\det M_{\omega,a,b}=a^2+\omega^2b^2.
+\]
+\end{logic}
+\plainmeaning{Determinant one characterizes return in this two-term quadratic model. The matrix represents a cyclic real plane when $(u,Qu)$ is a basis. This is not a theorem that an arbitrary ambient determinant-one matrix reproduces $K$.}
+\src{RI}{ellipse_iff_return; kernelDefect_of_quadratic; det_returnMatrix}
+
+\nextpage
+\topic{08 / C7}{The established exhaustion contradiction}
+\claim{D3}{What the response interface calls C7}
+For subspaces $V,L$ over the same scalar field, with $L\subseteq V$:
+\begin{logic}
+\[
+\CSeven(V,L)\ \leftrightarrow\ \forall v\;(v\in V\leftrightarrow v\in L).
+\]
+\end{logic}
+The general interface uses complex subspaces. C7 is equality of the specified subspaces. By itself it does not assert nonzero response, a line, canonicity, or a geometric dimension count.
+\src{EX}{ResponseData; ResponseData.C7}
+
+\claim{T17}{Exact return and containment imply exhaustion without finiteness}
+\given{$T=aI+bQ$, $Q^*=-Q$, the same RKHS return as in T11, and $L\subseteq V$.}
+\begin{logic}
+\[
+\forall V,L,Q,a,b\quad
+[\Ret(T)\land\forall v\in V\;Tv\in L]
+\Rightarrow\CSeven(V,L).
+\]
+\end{logic}
+\proofidea{Exact return gives $T^*T=I$, while the two-term skew form gives $T^*=2aI-T$. Therefore}
+\[
+\forall v\qquad v=2a\,Tv-T(Tv).
+\]
+If $v\in V$, containment puts $Tv\in L\subseteq V$ and then $T(Tv)\in L$. Since $L$ is a subspace, the displayed identity puts $v\in L$. Reverse inclusion is already supplied.
+\src{JR}{twoTerm_return_identity; exhaustion_of_twoTerm_kernel_return}
+\src{EX}{ResponseData.c7_of_return_identity}
+
+\claim{T18}{Non-C7 yields a kernel-pair defect; exact return contradicts it}
+\given{The same skew two-term form and $L\subseteq V$. Exact return is \emph{not} a premise of the defect implication.}
+\begin{logic}
+\[
+\begin{aligned}
+\forall V,L,Q,a,b\quad
+[(\forall v\in V\;Tv\in L)\land\neg\CSeven(V,L)]\\
+\Rightarrow\exists z,w\;\Delta(T,z,w)\ne0.
+\end{aligned}
+\]
+\end{logic}
+\proofidea{If $T^*T=I$, T17 would prove C7, contradicting its negation. Thus $T^*T\ne I$; T12 supplies a pair defect. If exact reproduction is also established, all pair defects are zero, so the assumption $\neg\CSeven$ is impossible.}
+\src{JR}{kernel_defect_of_not_c7_twoTerm}
+\src{CR}{recursive_scalar_conclusions_with_c7}
+
+\begin{scope}
+\textbf{Status.} This contradiction is proved. It assumes returned-response containment in the specified absorber, not C7 itself. It needs neither a finite absorber nor a separate dimension bound in the skew two-term route. Recursion applies it at every actual produced state when the same stated premises hold there.
+\end{scope}
+
+\nextpage
+\topic{09 / IDENTIFICATION}{Two absorbers must remain distinguishable}
+\claim{T19}{Exhaustion by the evaluated image is proved}
+Given a subspace $V$ preserved by $T$, define its evaluated absorber by
+\[
+v\in L_{\rm ev}\ \leftrightarrow\ \exists u\;(u\in V\land Tu=v).
+\]
+Containment $T(V)\subseteq L_{\rm ev}$ follows from this definition. Under the skew two-term return:
+\begin{logic}
+\[
+\forall V,Q,a,b\quad
+[\Ret(T_{a,b})\land T_{a,b}(V)\subseteq V\land Q^*=-Q]
+\Rightarrow\CSeven(V,L_{\rm ev}).
+\]
+\end{logic}
+\plainmeaning{The proof yields $V=T(V)$. It does not count the dimension of $T(V)$. Supplying $Q(V)\subseteq V$ is enough to establish the required preservation for $T=aI+bQ$.}
+\src{EX}{ResponseData.evaluated; ResponseData.evaluated_mem}
+\src{JR}{twoTerm_preserves; evaluated_response_c7}
+\src{CR}{recursive_evaluated_response_with_c7; recursive_evaluated_c7_and_renewed_response}
+
+\claim{T20}{The single-channel shortcut is equivalent to exhaustion}
+Over a fixed field $\mathbb F$, use the first-order abbreviation
+\[
+\SC(B)\ \leftrightarrow\ \forall u,v\in B\;\exists\alpha,\beta\in\mathbb F\;
+[(\alpha\ne0\lor\beta\ne0)\land\alpha u+\beta v=0].
+\]
+This says no pair in $B$ is linearly independent. The checked audit result is
+\begin{logic}
+\[
+\begin{aligned}
+\forall L,B\quad[L\subseteq B\land(\exists u\in L\;u\ne0)\land\SC(L)]\\
+\Rightarrow[\SC(B)\leftrightarrow B=L].
+\end{aligned}
+\]
+\end{logic}
+\proofidea{If $B\ne L$, choose a nonzero $u\in L$ and $v\in B\setminus L$. They are independent. Conversely, equality transfers the single-channel property of $L$ to $B$.}
+\src{EX}{independent_pair_of_absorber_mismatch; singleChannel_iff_eq}
+\src{JR}{single_channel_evaluation_iff_c7}
+
+\begin{scope}
+\textbf{The precise distinction in the latest connection.}
+The evaluated-image theorem proves $V=L_{\rm ev}=T(V)$. The new dimension route constructs another absorber,
+\[
+L_Q=\R[Q]u=\Span_{\C_J}\{u\},\qquad J=Q/\omega.
+\]
+Its required C7 is $V=L_Q$. The current connector assumes $T(V)\subseteq L_Q$ and applies T17. It does not derive that containment from $V=T(V)$. Describing that application as a completed transfer of the earlier C7 result was too strong. The existing contradiction remains valid.
+\end{scope}
+
+\nextpage
+\topic{10 / DIMENSION}{The proved C7--Euler implication to \texorpdfstring{$n=2$}{n=2}}
+\claim{D4}{Complex scalars constructed from the return}
+From $Q^2=-\omega^2I$, $\omega>0$, define a complex action on the underlying real response space:
+\[
+(x+iy)\mathbin{\cdot_J}v=xv+yJv,\qquad J=Q/\omega.
+\]
+Write $\C_J$ to mark this action. It extends the original real action. It is not silently identified with any pre-existing complex structure on the geometric boundary. For $Q$-stable $V$ and $u\in V$, set
+\[
+L_Q=\Span_{\C_J}\{u\},\qquad
+v\in L_Q\ \leftrightarrow\ \exists q\in\R[Q]\;(q\cdot u=v).
+\]
+\src{CE}{complexAction_extends_real; mem_generated_absorber_iff; boundaryOfReturn; boundaryResponseOfReturn}
+
+\claim{T21}{Generated-absorber exhaustion yields one complex response dimension}
+\given{$\omega>0$, $Q^2=-\omega^2I$, $Q(V)\subseteq V$, $u\in V$, and $u\ne0$. The action and subspaces are those just defined.}
+\begin{logic}
+\[
+\forall V,Q,\omega,u\quad
+\CSeven(V,L_Q)\Rightarrow\finrank_{\C_J}V=1.
+\]
+\[
+\forall V,Q,\omega,u,n\quad
+[\CSeven(V,L_Q)\land\finrank_{\C_J}V=n-1]\Rightarrow n=2.
+\]
+\end{logic}
+\proofidea{A nonzero vector spans a one-dimensional complex subspace. C7 transfers its rank to $V$. Combining rank one with the supplied $n-1$ count gives $n=2$. Here $n\in\N$ and subtraction is natural-number subtraction, as in Lean.}
+\src{CE}{complex_dimension_of_c7; dimension_two_of_c7; boundary_selection_of_return_c7}
+
+\claim{T22}{What the current return-to-dimension connector proves}
+Let $\operatorname{Scalar}(Q,u,a,b)$ denote the scalar conclusions on page 11; they supply $\omega>0$, the quadratic identity, exact return and $Qu\ne0$. Then
+\begin{logic}
+\[
+\begin{aligned}
+\forall V,Q,u,a,b,n\quad[&\operatorname{Scalar}(Q,u,a,b)
+ \land Q(V)\subseteq V\land u\in V\\
+&{}\land T_{a,b}(V)\subseteq L_Q
+ \land\finrank_{\C_J}V=n-1]\Rightarrow n=2.
+\end{aligned}
+\]
+\end{logic}
+\plainmeaning{The connector reuses the proved C7 argument with the newly constructed absorber. Its containment premise and geometric count remain inputs. Complex rank one is an output. The recursive version requires these inputs at each actual produced state.}
+\src{CE}{boundary_dimension_two_of_return_containment; recursive_boundary_dimension_two}
+
+\begin{scope}
+\textbf{Still to connect.} Establish the relevant intrinsic boundary and its generated absorber from the same DRK construction, discharge containment for that absorber, and justify the $n-1$ count for the induced complex action. The result above is not yet an unconditional classification of all DRK realizations as $\mathrm{CH}^2$.
+\end{scope}
+
+\nextpage
+\topic{11 / CONJUNCTION}{What is connected along the same history}
+The central wrapper is \texttt{joint\_recursive\_consequences}. The following antecedent $\Gamma$ is a conjunction of its inputs, not a new axiom and not a synonym for the full DRK datum.
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item A proposal $P$, admitted domain, reproductive branch and initial admitted variation $\AV(s,v)$; differentiability of the actual update $F$ on admitted states.
+\item A presentation family realizing the same pair action, and a kernel-value map identifying $K_0$ with this RKHS kernel.
+\item Local preservation of state distances: at each admitted $x$, near $y=x$, $\|F(y)-F(x)\|=\|y-x\|$.
+\item A verified joint formula $R_K(x)=J(h(x),p(x))$ on admitted states, with the stated derivatives of $h,p,J$.
+\item At each admitted $x$, a differentiable kernel-preserving flow $U_x(t)$ with $U_x(0)=I$ and derivative $Q_x$.
+\item A same-return Gram formula for $T_x=a_xI+b_xQ_x$, with $b_x\ne0$:
+\[
+\operatorname{kernelValue}(R_K(x),z,w)=\langle T_xk_z,T_xk_w\rangle.
+\]
+\item Along the actual orbit, $Dh_{s_j}(v_j)=Q_{s_j}u_{s_j}$, and the phase contribution $DJ_{s_j}(0,Dp_{s_j}v_j)$ is nonzero.
+\end{enumerate}
+
+\claim{T23}{The simultaneous recursive conclusion}
+Define $\operatorname{Scalar}(Q,u,a,b)$ to mean
+\[
+\begin{gathered}
+Q^*=-Q\ \land\ Qu\ne0\ \land\ \exists\omega>0\;[
+Q^2=-\omega^2I\ \land\ a^2+\omega^2b^2=1\\
+{}\land\finrank_{\R}\R[Q]=2
+\ \land\ e^{(\pi/\omega)Q}+I=0
+\ \land\ (2\pi/\omega>0\land e^{(2\pi/\omega)Q}=I)].
+\end{gathered}
+\]
+\begin{logic}
+\[
+\begin{aligned}
+\Gamma\Rightarrow\forall j\quad[&\Out(s_j,K_0,s_{j+1})
+\land\operatorname{Stable}(s_j,(K_0,s_{j+1}))\\
+&{}\land\operatorname{PairResp}(s_j,(0,v_{j+1}))\land\AV(s_{j+1},v_{j+1})\\
+&{}\land\|v_j\|=\|v\|\land B_{H,j}(v_j)+B_{P,j}(v_j)=0\\
+&{}\land\operatorname{Scalar}(Q_{s_j},u_{s_j},a_{s_j},b_{s_j})].
+\end{aligned}
+\]
+\end{logic}
+\src{CR}{ScalarConclusions; joint_recursive_consequences}
+
+\claim{}{Which inputs do which work}
+Exact pair return and the verified Gram formula give zero kernel defect. The flow derivative gives skew-adjointness. Joint balance, the identification of $Dh(v_j)$ and nonzero phase image give $Qu\ne0$. These yield T14--T15. Presentation stability and state-distance preservation support additional returned conclusions; their presence does not itself prove absorber containment.
+
+\textbf{Adding C7.} $\operatorname{Scalar}$ at every event plus $T_{s_j}(V_j)\subseteq L_j$ gives $\CSeven(V_j,L_j)$ at every event. Choosing $L_j=T_{s_j}(V_j)$ instead gives the evaluated-image result under boundary preservation. Neither wrapper replaces the absorber by $L_{Q_j}$ without the corresponding premise.
+\src{CR}{recursive_scalar_conclusions_with_c7; recursive_evaluated_response_with_c7}
+
+\nextpage
+\topic{12 / OTHER RESULTS}{Useful proved routes and checks of assumptions}
+\claim{T24}{The scalar-defect construction produces a real line}
+For a real Hilbert space and nonzero continuous real-linear readout $r$, Riesz representation constructs $n_r$ with $r(v)=\langle n_r,v\rangle$. Set $L_r=\R n_r$.
+\begin{logic}
+\[
+\forall r\quad r\ne0\Rightarrow
+[n_r\ne0\land\finrank_{\R}L_r=1
+\land\forall a\in\R\;\exists!v\,(v\in L_r\land r(v)=a)].
+\]
+\end{logic}
+The unique correction is $c_r(a)=a\,n_r/\langle n_r,n_r\rangle$. The symbol $\exists!$ abbreviates existence plus equality of any two witnesses. Also $v-c_r(r(v))\in\ker r$. Scalar correction can therefore leave other components. Exhaustion is proved if this correction additionally preserves the norm of every admitted response and $L_r$ is included in that response space.
+\src{SR}{absorber_rank_one; unique_correction; remainder_in_kernel; exhaustion_of_metric_preserving_correction}
+
+\claim{T25}{Older routes to complex algebra remain valid}
+In the real normed algebra/module settings specified in these files:
+\begin{logic}
+\[
+\begin{aligned}
+\forall\A,Q,\tau\quad[\finrank_{\R}\A=2\land\R[Q]=\A
+ \land\tau>0\land e^{\tau Q}=I]\\
+\Rightarrow\exists\omega>0,e\;[
+\operatorname{AlgIso}_{\R}(e,\A,\C)\land e(Q)=i\omega].
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\forall Q,\alpha,\beta,u\quad[Q^2=\alpha I+\beta Q
+\land\forall v\;\langle v,Qv\rangle_{\R}=0\land Qu\ne0]\\
+\Rightarrow[\beta=0\land\alpha<0].
+\end{aligned}
+\]
+\end{logic}
+The first route supplies algebra dimension two and positive period. The metric route derives the sign and removes the period input. The newer T14--T15 route derives the quadratic relation and algebra dimension from the same nontrivial mixed return. These are alternative routes, not extra simultaneous obligations.
+\src{QR}{complex_classification}
+\src{MR}{coefficients_of_metric_response; complex_classification_of_metric}
+
+\claim{T26}{Recursion and representation do not automatically remove extra content}
+Three checked scope tests are particularly useful:
+\begin{itemize}
+\item For an idempotent update, $F(Fx)=Fx$, the formula
+$F(S)=S\leftrightarrow\forall s\in S\;F(s)=s$ is proved. On admitted variations, recursive tests repeat the initial test.
+\item Under admitted-variation and derivative premises, ``every off-orbit vector fails a future constraint'' is proved equivalent to cyclicity. It is an optional sufficient input, not a derived DRK requirement.
+\item The response-chart example has an extra admitted variation with nonzero cancelling contributions at every return, and pair derivative $(0,-v)$. It checks a whole-state inference; it is not a full DRK counterexample or a C7 boundary counterexample.
+\end{itemize}
+\src{SE}{recursive_domain_iff_fixed; recursive_test_eq_initial}
+\src{RJ}{recursive_detection_iff_cyclicity}
+\src{RG}{actual_pair_response; extra_survives_with_nonzero_balance}
+
+\nextpage
+\topic{13 / REVIEW}{C1--C7: what is supplied, proved, and still needed}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}p{0.35in}p{1.69in}X@{}}
+\toprule
+\textbf{Clause}&\textbf{Intended content}&\textbf{Status in the active Lean development}\\
+\midrule
+C1&Pair return, carriage, renewed admission&Structural definitions and branch consequences are proved. Proposal/domain/branch data are supplied. Published strict state growth is not part of the active interface.\\
+C2&Return exactly the same kernel&Kernel drift is excluded; exact Gram return, defect tests, and fixed-measure normalization are proved within their stated realizations.\\
+C3&Intrinsic generation by $K$&An intended predicate in the requirements interface. The structural proposal does not yet construct the full action from $K$.\\
+C4&Integral well-posedness&Stability, supplied $L^2$ realizations and the kernel-generated counting integral are proved. The counting measure is not identified with the maintained geometric whole-state measure.\\
+C5&Nonempty first-order real absorber line&Section-phase and Riesz constructions produce nonzero real lines under explicit inputs. Their identification with the intrinsic boundary absorber is not established.\\
+C6&Canonical single channel, no external projection&Equivariance/canonicity results hold for those supplied constructions. The full intrinsic clause is not a proved consequence of the proposal interface.\\
+C7&Boundary exhausted by generated absorber&T17--T19 prove the specified-absorber and evaluated-image statements. T21--T22 use the Euler-generated absorber. The transfer between those absorbers remains unproved.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\claim{T27}{Conjunction expresses necessity without independence}
+Let $D(r)$ denote the intended full datum for one realization and
+$\operatorname{Prior}(r)=C_1(r)\land\cdots\land C_4(r)$. The interface proves the bookkeeping equivalence
+\begin{logic}
+\[
+\begin{aligned}
+&\forall r\;[D(r)\land\operatorname{Prior}(r)\Rightarrow C_5(r)\land C_6(r)\land C_7(r)]\\
+&\quad\leftrightarrow
+\bigwedge_{i=5}^{7}\forall r\;[D(r)\land\operatorname{Prior}(r)\Rightarrow C_i(r)].
+\end{aligned}
+\]
+\end{logic}
+The finite conjunction is shorthand for three formulas. Once necessity is proved for the same realization, failure of any clause excludes it. The interface proves that logical implication; it does not supply the necessity premises.
+\src{JR}{Requirements.necessity_iff_each; Requirements.from_datum; Requirements.failure_excludes_datum}
+
+\textbf{What remains necessary for full selection.} Connect the intrinsic boundary/action/absorber and maintained measure to one realization; close the generated-absorber premise; justify the geometric count with the same complex action; prove existence of the surviving realization and coverage of the candidate classification. These are separate from the already proved contradiction and dimension implications.
+
+\textbf{What the newer route does not need.} A finite absorber for T17--T19, an assumed two-dimensional scalar algebra for T14--T15, an assumed positive period there, angular vanishing, or exhaustion of all $\Sigma'$ content. Whole-image single-channel and universal future detection are not independent gap-closing premises.
+
+\nextpage
+\topic{14 / TRACEABILITY}{Source map and verification}
+All source references above point into the active package at
+\begin{center}\small\path{/Users/socrates/projects/physics/fpl/v2}\end{center}
+Prefixes below abbreviate \path{Drk/Papers/DistinguishedReproducingKernel/} (DRK) and \path{Drk/Papers/NoFreeParameters/} (FPL). Declaration names are printed beside each result so the exact signature can be inspected.
+
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{@{}p{0.4in}p{0.45in}X@{}}
+\toprule\textbf{Key}&\textbf{Root}&\textbf{File}\\\midrule
+CL&DRK&\texttt{Closure.lean}\\
+HI&DRK&\texttt{History.lean}\\
+RR&DRK&\texttt{RecursiveResponse.lean}\\
+PR&DRK&\texttt{ProducedResponse.lean}\\
+RB&DRK&\texttt{ReturnBalance.lean}\\
+AN&DRK&\texttt{Analytic.lean}\\
+KR&DRK&\texttt{KernelRepresentation.lean}\\
+PH&DRK&\texttt{PhaseResponse.lean}\\
+FM&DRK&\texttt{FixedMeasure.lean}\\
+KT&DRK&\texttt{KernelTransport.lean}\\
+RI&DRK&\texttt{ReturnInvariant.lean}\\
+SE&DRK&\texttt{SectionRecursion.lean}\\
+EX&FPL&\texttt{Exhaustion.lean}\\
+JR&FPL&\texttt{JointResponse.lean}\\
+CR&FPL&\texttt{ConjunctiveReturn.lean}\\
+CE&FPL&\texttt{C7Euler.lean}\\
+SR&FPL&\texttt{ScalarResponse.lean}\\
+QR&FPL&\texttt{QuadraticReturn.lean}\\
+MR&FPL&\texttt{MetricReturn.lean}\\
+RJ&FPL&\texttt{RecursiveJoint.lean}\\
+RG&FPL&\texttt{ResponseGap.lean}\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\claim{}{Additional results outside the central chain}
+\texttt{BoundaryTest.lean} proves the real vertical center and phase-square identity in arbitrary complex horizontal dimension; those facts alone do not select dimension. \texttt{BallNormalization.lean} proves normalized radial mass one and raw radial cutoff divergence. \texttt{PointMeasureObstruction.lean} gives a positive two-point kernel $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ for which no diagonal weights give $K\,\mathrm{diag}(d)\,K=K$. These are component results and inference checks, not a complete candidate classification.
+
+\textbf{Build checked for this review.} \texttt{lake build Drk} completed successfully: 2,920 jobs. No Lean source or imported manuscript was changed to make this document.
+
+\textbf{Previously recorded full verification.} The latest \texttt{make check} entry in \path{docs/verification.md} reports 17 check files and 291 theorem dependency reports, with dependencies only among \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Source integrity and candidate/matrix calculations also passed. That full suite was not rerun for this document-only task.
+
+\textbf{Scope.} Imported Logicality and Thermodynamics manuscripts, and the preserved algebraic archive, are not active proved extensions in \texttt{Drk.lean}. This review follows Lean signatures rather than earlier prose claiming that the final C7-to-dimension connection was complete. It is a curated map of the important arguments, not a listing of every helper lemma.
+
+\end{document}

@@ -1,0 +1,99 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,top=0.76in,bottom=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,mathtools}
+\usepackage{microtype,xcolor,booktabs,longtable,array,enumitem,fancyhdr,hyperref,adjustbox,needspace}
+\definecolor{ink}{HTML}{203341}
+\definecolor{teal}{HTML}{196D72}
+\definecolor{muted}{HTML}{53616B}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRK Lean: a step-by-step review},pdfauthor={DRK / FPL v2 review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}DRK / FPL v2\quad|\quad LEAN REVIEW}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working review\quad\textbullet\quad Not yet reviewed together}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000\clubpenalty=10000
+\setlist[itemize]{leftmargin=16pt,itemsep=4pt,topsep=3pt}
+\newcommand{\labeltext}[1]{\par\Needspace{3\baselineskip}\vspace{3pt}{\sffamily\bfseries\small\color{teal}#1}\par\vspace{-2pt}}
+\newcommand{\pagetitle}[1]{{\sffamily\bfseries\LARGE\color{ink}#1}\par\vspace{8pt}}
+\newcommand{\fol}[1]{\par\vspace{1pt}{\centering\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}\par}\vspace{1pt}}
+\newcommand{\refcode}[1]{{\footnotesize\ttfamily\color{muted}\nolinkurl{#1}}}
+\newenvironment{logicpair}[1]{\par\vspace{2pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}
+  {\sffamily\bfseries\footnotesize\color{teal}FOL #1}\par}
+  {\end{minipage}\par\vspace{1pt}}
+\begin{document}\color{ink}\setcounter{page}{2}
+\pagetitle{How we will review this}
+This document follows the current active v2 Lean development from the datum to the proposed CH$^2$ selection chain. Each numbered step explains one function, definition, theorem, or closely related group. The source references identify exactly where to inspect the code.
+
+\labeltext{Read each page in this order}
+\begin{enumerate}[leftmargin=19pt,itemsep=6pt]
+\item \textbf{Purpose:} what the declaration contributes to the mathematical argument.
+\item \textbf{Inputs:} objects, hypotheses, and relevant analytic setting already available at that point.
+\item \textbf{Logic and English:} each numbered line of the logical statement is immediately followed by its matching English reading. Read continuation lines together.
+\item \textbf{Why it follows:} the proof idea rather than a tactic-by-tactic translation.
+\item \textbf{Connection to review:} which identification or scope issue matters when composing proofs.
+\item \textbf{Discussion:} one question to resolve before moving on.
+\end{enumerate}
+
+\labeltext{What counts as established}
+The C7 contradiction is a proved theorem and is presented as such. Its assumptions, the choice of response and absorber, and the later identification with a generated complex line are written separately. The newer route does not require an inherited finite-channel assumption.
+
+A Lean \texttt{def} introduces an object or predicate. A structure field of type \texttt{Prop} is supplied evidence when an instance is constructed. A theorem checks an implication from its entire signature and ambient typeclass context. Proving the implication does not by itself construct all of its inputs from the datum.
+
+\labeltext{Scope}
+There are 36 review steps covering all 33 implementation modules in the local import closure of \texttt{Drk.lean}. Related helper declarations are grouped; this is not a separate prose entry for every declaration. The embedded inventory indexes 569 named declarations, and the source snapshot preserves exact signatures and proofs.\par
+
+The archived algebraic library, sibling \texttt{v2-claude}, parent FPL developments, and standalone experiment companions are outside this active-build review. Their results are not silently imported into this proof chain.
+
+\labeltext{Review agreement}
+All steps are awaiting our joint review. For each, we can record: accepted meaning; correction needed; supplied assumption to replace; existing bridge to connect; or supporting result to keep off the main path. The notation and shared interfaces have been consolidated; no step is marked accepted by this editorial revision.
+
+This edition removes the overlap between Steps 01 and 02. Step 01 defines one exact-return relation; Step 02 states the four recursive-domain clauses and records their proved equivalence to the Lean structures. Step 03 names an admitted transition and separates output uniqueness from state equality. Step 33 retains its idempotence hypothesis, and Step 36 the internal-kernel bridge. Step numbers are unchanged; individual FOL lines in Steps 01--03 have been relabelled.
+Each formula stays on the same page as its English reading. Longer steps continue with the same step number in the page header.
+\clearpage
+\pagetitle{Notation and first-order reading}
+Lean uses dependent type theory. These pages give a \textbf{many-sorted first-order transcription} of the main statements, not a machine-checked translation into a separate logic. Functions, operators, subspaces, curves, and presentation systems are objects in appropriate sorts. Application and membership are relations or functions of that language.
+
+\begin{tabular}{@{}p{0.20\linewidth}p{0.75\linewidth}@{}}
+\toprule
+Symbol & Meaning\\\midrule
+$K$ & The one maintained kernel carried by the whole state.\\
+$K(z,w)$ & That kernel evaluated at two points.\\
+$K(\cdot,z)$ & That same kernel with its second argument fixed; a section in $H$.\\
+$\Sigma,\ \Sigma',\ \Sigma_n$ & A whole state, its actual successor, and its successive iterates.\\
+$\operatorname{next}$ & The successor extracted from the datum's action; $\Sigma'=\operatorname{next}(\Sigma)$.\\
+$A(\Sigma)$ & Admission; $A$ also denotes the admitted set.\\
+$O(\Sigma,K',\Sigma')$ & The action returns $(K',\Sigma')$ at $\Sigma$; reproduction requires $K'=K$.\\
+$C(K,\Sigma)$ & The realization's proper-carriage relation.\\
+$R(\Sigma,\Sigma')$ & Exact kernel return, defined once in Step 01.\\
+$H,\ X$ & The Hilbert space of sections and the evaluation-point space.\\
+$V,\ L$ & The admitted boundary response and its absorber.\\
+$T,\ Q,\ U(t)$ & A return operator, its generator, and a preserving flow.\\
+$M_n$ & Derivative transport along the actual states $\Sigma_n$.\\
+$\operatorname{Ret},\Delta$ & Exact Gram kernel return and its evaluated defect.\\
+$\operatorname{SC},\ \mathbb C_Q$ & Scalar conclusions (Step 15) and their induced complex action.\\
+\bottomrule
+\end{tabular}
+
+\labeltext{One object, several operations}
+The datum owns $K$ and the action. Lean's \texttt{KernelRealization} connects their evaluator to the RKHS once; values and sections are derived from that connection. Its \texttt{ofKernel} constructor proves the connection when $H$ is constructed from the positive maintained kernel. For an externally supplied RKHS, the existing equality remains an explicit realization input.
+
+The relation $O(\Sigma,K',\Sigma')$ spells out an output of the same partial action written $T_K(\Sigma)=(K',\Sigma')$ in the paper's notation. Exact reproduction requires its first component to be $K$. Proper carriage means that $K$ exists inside the whole state as a proper substructure. Steps 26--28 describe the kernel symmetry acting on its carried geometry. The successor remains admitted and properly carries $K$; neither $\Sigma^{\prime}=\Sigma$ nor $\Sigma^{\prime}\ne\Sigma$ is imposed.
+
+The update is \texttt{ClosureProposal.successor}, extracted from the same action. Derivatives use the name $\operatorname{next}$ because they concern the update function; $\Sigma'$ names its output. The prime names the returned state, which may differ from the input. Same-input output uniqueness is a separate property of the functional action (Step 03).
+
+\clearpage\pagetitle{How to read the FOL lines}
+All free object parameters are universally quantified under the stated inputs. A displayed $P\Rightarrow Q$ says that those inputs and $P$ imply $Q$. Definitions use $=$ or $\leftrightarrow$. Restricted quantifiers abbreviate ordinary first-order quantifiers: $\forall v\in V\;P(v)$ means $\forall v\;(v\in V\Rightarrow P(v))$.
+
+Read $\forall$ as ``for every,'' $\exists$ as ``there exists,'' $\land$ as ``and,'' $\lor$ as ``or,'' $\neg$ as ``not,'' $\Rightarrow$ as ``implies,'' and $\leftrightarrow$ as ``if and only if.'' An English reading shares the inputs and quantifier scope of its formula. A line beginning with ``and'' or completing an implication continues the preceding line; it is not a separate assertion.
+
+$\exists!v\;P(v)$ abbreviates $\exists v\,[P(v)\land\forall w(P(w)\Rightarrow w=v)]$. Set equality abbreviates equality of membership for every element. Indexed finite conjunctions such as C1--C7 abbreviate seven ordinary conjuncts. Natural numbers form an object sort for recursive statements.
+
+Differentiation, integration, convergence, dimensions, isometry, and covering are named mathematical relations or operations, interpreted by their Lean/mathlib definitions. We do not reaxiomatize all of analysis on each page. $\operatorname{Near}_0$ denotes an eventual neighborhood property; it is shorthand for the corresponding neighborhood and membership relations.
+
+\textbf{Keep the object fixed.} A theorem about $\mathbb R[Q]$ counts operators. A theorem about $V$ counts response vectors. A theorem about $X$ concerns spatial points. An identification between these objects must be a stated map or theorem.
+\clearpage
+\end{document}

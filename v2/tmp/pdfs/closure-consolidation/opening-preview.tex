@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,top=0.76in,bottom=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,mathtools}
+\usepackage{microtype,xcolor,booktabs,longtable,array,enumitem,fancyhdr,hyperref,adjustbox,needspace}
+\definecolor{ink}{HTML}{203341}
+\definecolor{teal}{HTML}{196D72}
+\definecolor{muted}{HTML}{53616B}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={DRK Lean: a step-by-step review},pdfauthor={DRK / FPL v2 review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}DRK / FPL v2\quad|\quad LEAN REVIEW}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}30 SEPTEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working review\quad\textbullet\quad Not yet reviewed together}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000\clubpenalty=10000
+\setlist[itemize]{leftmargin=16pt,itemsep=4pt,topsep=3pt}
+\newcommand{\labeltext}[1]{\par\Needspace{3\baselineskip}\vspace{3pt}{\sffamily\bfseries\small\color{teal}#1}\par\vspace{-2pt}}
+\newcommand{\pagetitle}[1]{{\sffamily\bfseries\LARGE\color{ink}#1}\par\vspace{8pt}}
+\newcommand{\fol}[1]{\par\vspace{1pt}{\centering\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}\par}\vspace{1pt}}
+\newcommand{\refcode}[1]{{\footnotesize\ttfamily\color{muted}\nolinkurl{#1}}}
+\newenvironment{logicpair}[1]{\par\vspace{2pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}
+  {\sffamily\bfseries\footnotesize\color{teal}FOL #1}\par}
+  {\end{minipage}\par\vspace{1pt}}
+\begin{document}\color{ink}\setcounter{page}{2}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 01 / 36}
+\phantomsection\label{step:1}\pdfbookmark[1]{Step 01: The datum and one exact kernel return}{bookmark:1}
+{\sffamily\bfseries\small\color{teal}STEP 01 \quad / \quad 36}\par
+\pagetitle{The datum and one exact kernel return}
+\refcode{Closure.ClosureProposal} {\footnotesize\color{muted}(line 19)}\par\vspace{-5pt}
+\refcode{Closure.ExactReturn} {\footnotesize\color{muted}(line 44)}\par\vspace{-5pt}
+\refcode{Closure.WellDefined} {\footnotesize\color{muted}(line 39)}\par\vspace{-5pt}
+\refcode{Closure.exactReturn_wellDefined} {\footnotesize\color{muted}(line 47)}\par\vspace{-5pt}
+\vspace{4pt}\labeltext{Purpose}The proposal records one maintained kernel $K$, a proper-carriage relation, and a possibly undefined action. Proper carriage means $K\subsetneq\Sigma$: the kernel exists inside the whole state. Define exact kernel return here, once. Admission and continued reproduction are the domain requirements of Step 02.
+\labeltext{Inputs}Kernel and state types, zero on kernels, a nonzero $K$, the carriage relation $C$, and the action. Write $O(\Sigma,K',\Sigma')$ for its output $(K',\Sigma')$. Write $R(\Sigma,\Sigma')$ for exact kernel return and $\operatorname{WD}$ for definedness. The pair exposes the return components; it does not put $K$ outside the state.
+\labeltext{Logical statement, line by line}
+\begin{logicpair}{01.1}
+\fol{K\ne0,}
+\textbf{English.} The maintained kernel is nonzero.
+\end{logicpair}
+\begin{logicpair}{01.2}
+\fol{\forall \Sigma,\Sigma'\;\bigl(R(\Sigma,\Sigma')\leftrightarrow O(\Sigma,K,\Sigma')\bigr),}
+\textbf{English.} An exact kernel return from $\Sigma$ to $\Sigma'$ means that the action returns the same maintained $K$ together with $\Sigma'$. The successor is not required to equal the input; it is not required to differ either.
+\end{logicpair}
+\begin{logicpair}{01.3}
+\fol{\forall \Sigma\;\bigl(\operatorname{WD}(\Sigma)\leftrightarrow\exists K'\exists \Sigma'\;O(\Sigma,K',\Sigma')\bigr).}
+\textbf{English.} For every state $\Sigma$, the action is well-defined at $\Sigma$ exactly when it returns some kernel $K'$ together with some successor state $\Sigma'$.
+\end{logicpair}
+\labeltext{Why it follows}The nonzero condition is part of the proposal. The next two lines define exact return and definedness. An exact return supplies a defined output directly. Neither $\Sigma'=\Sigma$ nor $\Sigma'\ne\Sigma$ is required.
+\labeltext{Connection to review}One exact return does not establish a recursively admitted domain. Step 02 states that domain's requirements without repeating the output formula. Step 36 connects proper carriage to the kernel read from the actual state and its symmetry; Steps 26--28 supply the geometry bridges.
+\labeltext{Discussion}Does this distinguish exact return of the internal kernel from possible evolution of the whole state?
+\clearpage
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 02 / 36}
+\phantomsection\label{step:2}\pdfbookmark[1]{Step 02: The recursively admitted domain}{bookmark:2}
+{\sffamily\bfseries\small\color{teal}STEP 02 \quad / \quad 36}\par
+\pagetitle{The recursively admitted domain}
+\refcode{Closure.AdmittedDomain} {\footnotesize\color{muted}(line 57)}\par\vspace{-5pt}
+\refcode{Closure.ReproductiveBranch} {\footnotesize\color{muted}(line 79)}\par\vspace{-5pt}
+\refcode{Closure.recursiveClosure_iff} {\footnotesize\color{muted}(line 124)}\par\vspace{-5pt}
+\vspace{4pt}\labeltext{Purpose}These four clauses characterize a nonempty reproductive domain for the proposal in Step 01. They use its exact-return relation $R$ without restating it. The same admission predicate applies before and after each return.
+\labeltext{Inputs}The proposal and a predicate $A$ on its whole states. Lean proves that the conjunction below is equivalent to an \texttt{AdmittedDomain} with this predicate and a \texttt{ReproductiveBranch}. This is a characterization; it does not assume that such a domain exists for every proposal.
+\labeltext{Logical statement, line by line}
+\begin{logicpair}{02.1}
+\fol{\exists \Sigma\;A(\Sigma),}
+\textbf{English.} At least one whole state is admitted.
+\end{logicpair}
+\begin{logicpair}{02.2}
+\fol{\forall \Sigma\;\bigl(A(\Sigma)\Rightarrow C(K,\Sigma)\bigr),}
+\textbf{English.} Every admitted state properly carries the maintained kernel inside it.
+\end{logicpair}
+\begin{logicpair}{02.3}
+\fol{\forall \Sigma\;\bigl(A(\Sigma)\Rightarrow\exists \Sigma_{-}\,[A(\Sigma_{-})\land R(\Sigma_{-},\Sigma)]\bigr),}
+\textbf{English.} Every admitted state has an admitted predecessor related to it by the exact return defined in Step 01.
+\end{logicpair}
+\begin{logicpair}{02.4}
+\fol{\forall \Sigma\;\bigl(A(\Sigma)\Rightarrow\exists \Sigma'\,[R(\Sigma,\Sigma')\land A(\Sigma')]\bigr).}
+\textbf{English.} Every admitted state has a successor under that same exact return, and that successor is admitted again.
+\end{logicpair}
+\labeltext{Why it follows}Unpacking a domain and branch gives these clauses. Conversely, the last clause supplies a defined action at every admitted state, so Lean reconstructs both structures without a separate definedness input. Carriage at both ends follows from admission. The whole successor may change.
+\labeltext{Connection to review}The weaker \texttt{AdmittedDomain} interface retains definedness for lemmas used before forward closure is known. It is derived when constructing the closed domain here. No analytic operator or candidate geometry is constructed by this logical equivalence.
+\labeltext{Discussion}Do these four clauses capture the recursive datum, using the one return relation already defined?
+\clearpage
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 03 / 36}
+\phantomsection\label{step:3}\pdfbookmark[1]{Step 03: Exact return excludes a changed representative}{bookmark:3}
+{\sffamily\bfseries\small\color{teal}STEP 03 \quad / \quad 36}\par
+\pagetitle{Exact return excludes a changed representative}
+\refcode{Closure.Transition} {\footnotesize\color{muted}(line 68)}\par\vspace{-5pt}
+\refcode{Closure.kernel_drift_excludes_transition} {\footnotesize\color{muted}(line 84)}\par\vspace{-5pt}
+\refcode{Closure.reproduces_iff_output_admitted} {\footnotesize\color{muted}(line 93)}\par\vspace{-5pt}
+\refcode{Closure.transition_output_unique} {\footnotesize\color{muted}(line 113)}\par\vspace{-5pt}
+\vspace{4pt}\labeltext{Purpose}These lemmas distinguish returning the maintained kernel from returning a different first component. They also keep the successor-admission requirement visible.
+\labeltext{Inputs}The same proposal, admission predicate $A$, and exact-return relation $R$. A transition $\operatorname{Tr}$ is shorthand for an exact return between admitted endpoints; $\operatorname{Reproduces}(\Sigma)$ means an admitted transition exists from $\Sigma$.
+\labeltext{Logical statement, line by line}
+\begin{logicpair}{03.1}
+\fol{\forall \Sigma,\Sigma'\;[\operatorname{Tr}(\Sigma,\Sigma')\leftrightarrow A(\Sigma)\land R(\Sigma,\Sigma')\land A(\Sigma')],}
+\textbf{English.} A transition is an exact kernel return whose input and successor are both admitted. This names the event already used in Step 02.
+\end{logicpair}
+\begin{logicpair}{03.2}
+\fol{\forall \Sigma,K',\Sigma'\;[O(\Sigma,K',\Sigma')\land K'\ne K\Rightarrow\forall \Sigma''\;\neg\operatorname{Tr}(\Sigma,\Sigma'')],}
+\textbf{English.} If the action at a state returns a kernel different from the maintained kernel, that state cannot make an admitted reproductive transition to any successor.
+\end{logicpair}
+\begin{logicpair}{03.3}
+\fol{\forall \Sigma,\Sigma'\;[A(\Sigma)\land R(\Sigma,\Sigma')\Rightarrow
+(\operatorname{Reproduces}(\Sigma)\leftrightarrow A(\Sigma'))],}
+\textbf{English.} If an admitted state returns the maintained kernel and a successor $\Sigma'$, it reproduces exactly when that successor is admitted.
+\end{logicpair}
+\begin{logicpair}{03.4}
+\fol{\forall \Sigma,\Sigma'_1,\Sigma'_2\;[\operatorname{Tr}(\Sigma,\Sigma'_1)\land\operatorname{Tr}(\Sigma,\Sigma'_2)\Rightarrow \Sigma'_1=\Sigma'_2].}
+\textbf{English.} The two proposed successors of one fixed input are equal because the action is a function. This does not equate either successor with the input, nor two successive states in a history.
+\end{logicpair}
+\labeltext{Why it follows}The same input has one action value. Its first component rules out kernel drift; its second component gives one successor. Line 03.4 compares two descriptions of that output, not the input with its successor. Both uniqueness proofs use the shared exact-return lemma. Determinism does not imply $\Sigma^{\prime}=\Sigma$.
+\labeltext{Connection to review}In a complex vector space, $K\ne0$ and $c\ne1$ imply $cK\ne K$, so the first implication excludes that return. This argument concerns exact representatives. It does not say that an idempotent operator and projective equivalence are the same concept.
+\labeltext{Discussion}Is this the exact-return criterion we should use for every later defect calculation?
+\clearpage
+\fancyhead[R]{\sffamily\footnotesize\color{muted}STEP 04 / 36}
+\phantomsection\label{step:4}\pdfbookmark[1]{Step 04: Histories and the actual recursive state map}{bookmark:4}
+{\sffamily\bfseries\small\color{teal}STEP 04 \quad / \quad 36}\par
+\pagetitle{Histories and the actual recursive state map}
+\refcode{Closure.successor} {\footnotesize\color{muted}(line 31)}\par\vspace{-5pt}
+\refcode{History.finite_prior_and_further_closure} {\footnotesize\color{muted}(line 53)}\par\vspace{-5pt}
+\refcode{History.admitted_image_eq} {\footnotesize\color{muted}(line 83)}\par\vspace{-5pt}
+\refcode{History.orbit_output} {\footnotesize\color{muted}(line 104)}\par\vspace{-5pt}
+\vspace{4pt}\labeltext{Purpose}The datum owns its successor: $\operatorname{next}(\Sigma)$ is the second component of its actual action. Write $\Sigma'=\operatorname{next}(\Sigma)$ and $\Sigma_n$ for the successive states. No separate evolution function is supplied.
+\labeltext{Inputs}An admitted domain, a reproductive branch, and an initial admitted state. The successor helper uses zero outside defined outputs; all statements here concern the admitted branch.
+\labeltext{Logical statement, line by line}
+\begin{logicpair}{04.1}
+\fol{\operatorname{next}(A)=A,\qquad \Sigma_0=\Sigma,\quad \Sigma_{n+1}=\operatorname{next}(\Sigma_n),}
+\textbf{English.} The update maps the admitted set onto itself; it need not fix its individual states. Start at $\Sigma$ and repeatedly apply the same update.
+\end{logicpair}
+\begin{logicpair}{04.2}
+\fol{\forall \Sigma\;[A(\Sigma)\Rightarrow\forall n\in\mathbb N\;
+(A(\Sigma_n)\land O(\Sigma_n,K,\Sigma_{n+1}))],}
+\textbf{English.} Starting from any admitted state, every natural-number stage is admitted, and the action returns the maintained kernel together with the next actual state.
+\end{logicpair}
+\begin{logicpair}{04.3}
+\fol{\forall m,n,\Sigma\;[A(\Sigma)\Rightarrow\exists \Sigma_{-},\Sigma_{+}\;
+(\operatorname{Chain}_m(\Sigma_{-},\Sigma)\land\operatorname{Chain}_n(\Sigma,\Sigma_{+}))].}
+\textbf{English.} For any admitted state and any two finite lengths, there is a transition history of the first length ending there and a transition history of the second length starting there.
+\end{logicpair}
+\labeltext{Why it follows}Forward closure gives $\operatorname{next}(A)\subseteq A$; predecessors give the reverse inclusion. This is set equality, not pointwise state equality. One induction proves renewed admission for arbitrary whole-state types; response and internal-kernel recursion reuse it.
+\labeltext{Connection to review}These theorems allow evolving content and also allow fixed or periodic states. Arbitrarily long finite histories are proved; no strict-growth claim is made.
+\labeltext{Discussion}Which later response calculations must be indexed by these actual updated states?
+\clearpage
+\end{document}

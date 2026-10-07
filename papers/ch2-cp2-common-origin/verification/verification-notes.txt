@@ -1,0 +1,56 @@
+VERIFICATION OF WORKING MANUSCRIPT 0.2
+
+Build and document checks
+- make pdf completed successfully: 16 pages.
+- Final LaTeX log contains no warnings, overfull/underfull boxes, undefined
+  references, or errors.
+- All 73 cross-references resolve to defined labels; no duplicate labels.
+- All cited keys resolve within the 17-entry bibliography.
+- PDF text contains no unresolved reference markers or replacement glyphs.
+- All 16 pages of version 0.2 were rendered and visually inspected.
+  Headers, page numbers, restored equations, and section transitions were
+  checked. document-results.json records the current document checks.
+- The terminology edit retains all 17 references and uses American
+  spelling in manuscript prose, preserving published reference titles.
+  The five changed pages were visually inspected; the other eleven
+  rendered pages are identical to the previously inspected versions.
+
+Mathematical checks
+- check_algebra.py passed using exact rational arithmetic.
+- All 10 compact monomial norms match the reciprocal kernel coefficients.
+- Ball monomial norms match through total degree 40 (861 monomials).
+- Compact projector trace is 10.
+- All five representation rows satisfy the Z6 descent congruence, have
+  the stated hypercharges, and total 15 internal components.
+- Pauli-coordinate determinant identity checked on 625 integer examples.
+- General statements are established by the manuscript proofs; finite
+  checks do not prove infinite-series convergence or Lie-group results.
+- Version 0.2: check_generators.py compares the new affine cubic-section
+  generator formula against direct differentiation of the homogeneous
+  action for all eight su(3) basis generators and all ten cubic monomials.
+  All 80 comparisons pass. The 800 entries of the corresponding Gram
+  skew-Hermiticity identities vanish. See generator-results.json.
+
+Lean checks (run from fpl/v2 for version 0.1; unchanged kernel results)
+- lake env lean checks/DerivationChecks.lean: exit 0.
+- lake env lean checks/KernelGeometryMeasureChecks.lean: exit 0.
+- Neither output contains an error or sorryAx.
+- The relevant printed axiom dependencies are propext, Classical.choice,
+  and Quot.sound. Full outputs are stored in this directory.
+- The identified scalar and measure-transport theorems are formalized;
+  the whole manuscript is not represented as a Lean-verified result.
+
+Source provenance
+- source-provenance.json records the repository HEAD and SHA-256 hashes
+  of relevant Lean files, check files, toolchain/manifest, original PDF,
+  and determinant companion source.
+- The original explanatory-note PDF still has MD5
+  c574c928691104318dbd43b49d11b22a.
+- Existing Lean and original explanatory-note sources were not modified.
+- The complete version 0.1 source and PDF are retained in
+  ../archive/v0.1-source-and-pdf.zip.
+
+Scope
+This is a reviewed working draft. Mathematical questions that remain
+before a stronger common-origin claim or journal submission are listed in
+../development-notes.txt. No external submission has been made.

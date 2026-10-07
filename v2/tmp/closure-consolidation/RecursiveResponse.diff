@@ -1,0 +1,69 @@
+--- before/Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean
+
++++ Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean
+
+@@ -22,63 +22,6 @@
+
+ 
+ variable {Kernel E : Type*} [Zero Kernel]
+     [NormedAddCommGroup E] [NormedSpace ℝ E]
+-
+-/-- Actual repeated produced-state update, with the maintained proposal fixed. -/
+-def orbit (P : ClosureProposal Kernel E) (n : ℕ) (s : E) : E :=
+-  (P.successor)^[n] s
+-
+-omit [NormedSpace ℝ E] in
+-/-- Forward reproduction supplies the actual output and renewed admission together. -/
+-theorem produced_transition (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+-    (B : D.ReproductiveBranch) {s : E} (hs : D.admitted s) :
+-    D.Transition s (P.successor s) := by
+-  obtain ⟨t, ht⟩ := B.continues hs
+-  rw [D.successor_of_transition ht]
+-  exact ht
+-
+-omit [NormedSpace ℝ E] in
+-/-- Prior production and renewed output admission give equality, not just
+-forward invariance, of the admitted set with its produced image. -/
+-theorem admitted_image_eq (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+-    (B : D.ReproductiveBranch) :
+-    P.successor '' {s | D.admitted s} = {s | D.admitted s} := by
+-  ext s
+-  constructor
+-  · rintro ⟨p, hp, rfl⟩
+-    exact (produced_transition P D B hp).2.2
+-  · intro hs
+-    obtain ⟨p, hp, hout⟩ := D.prior hs
+-    exact ⟨p, hp, P.successor_of_output hout⟩
+-
+-omit [NormedSpace ℝ E] in
+-theorem orbit_admitted (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+-    (B : D.ReproductiveBranch) {s : E} (hs : D.admitted s) (n : ℕ) :
+-    D.admitted (orbit P n s) := by
+-  induction n with
+-  | zero => exact hs
+-  | succ n ih =>
+-    rw [orbit, Function.iterate_succ_apply']
+-    exact (produced_transition P D B ih).2.2
+-
+-omit [NormedSpace ℝ E] in
+-/-- Every recursive event returns the same K and its actual next state. -/
+-theorem orbit_output (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+-    (B : D.ReproductiveBranch) {s : E} (hs : D.admitted s) (n : ℕ) :
+-    P.action (orbit P n s) = some (P.kernel, orbit P (n + 1) s) := by
+-  have h := (produced_transition P D B (orbit_admitted P D B hs n)).2.1
+-  simpa only [orbit, Function.iterate_succ_apply'] using h
+-
+-omit [NormedSpace ℝ E] in
+-/-- Connect the recursive update directly to the previously proved histories. -/
+-theorem orbit_chain (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+-    (B : D.ReproductiveBranch) {s : E} (hs : D.admitted s) (n : ℕ) :
+-    D.Chain n s (orbit P n s) := by
+-  induction n with
+-  | zero => exact .nil hs
+-  | succ n ih =>
+-    apply ih.snoc D
+-    exact ⟨orbit_admitted P D B hs n, orbit_output P D B hs n,
+-      orbit_admitted P D B hs (n + 1)⟩
+ 
+ /-- State-dependent response composition along the actual produced history. -/
+ def transport (P : ClosureProposal Kernel E) : ℕ → E → E →L[ℝ] E

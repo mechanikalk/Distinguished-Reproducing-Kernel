@@ -1,0 +1,38 @@
+Drk.FPL.GeneratedPresentationSelection.presentation_limit_iff_quadratic : ∀ (compact : Bool) (m : ℕ) {State : Type u_1}
+  {I : Type u_2} [inst : Zero State] [inst_1 : TopologicalSpace State]
+  (A : Drk.DRK.Analytic.Presentations State (Drk.FPL.GlobalReturnSelection.Kernel m × State) I) (l : Filter I) [l.NeBot]
+  (P : Drk.DRK.ClosureProposal (Drk.FPL.GlobalReturnSelection.Kernel m) State),
+  Drk.DRK.Analytic.Realizes A l P →
+    ∀ (C : Drk.DRK.KernelCarriage P) (D : P.AdmittedDomain),
+      D.ReproductiveBranch →
+        ∀ {s : State},
+          D.admitted s →
+            C.kernelIn s = Drk.FPL.KernelJetCarrier.kernel compact (m + 3) →
+              ∀ (j : ℕ) (p : A.presentation (Drk.DRK.RecursiveResponse.orbit P j s))
+                (u v : Drk.FPL.GlobalReturnSelection.Coordinate m),
+                (∀ (z w : Drk.FPL.GlobalReturnSelection.Coordinate m),
+                    Filter.Tendsto (fun i => (A.value (Drk.DRK.RecursiveResponse.orbit P j s) p i).1 z w) l
+                      (nhds
+                        (C.kernelIn (Drk.DRK.RecursiveResponse.orbit P j s)
+                          ((Drk.FPL.CommutatorSelection.tangentGenerator u v).mulVec z)
+                          ((Drk.FPL.CommutatorSelection.tangentGenerator u v).mulVec w)))) ↔
+                  Drk.FPL.CommutatorSelection.tangentGenerator u v * Drk.FPL.CommutatorSelection.tangentGenerator u v =
+                    -1
+Drk.FPL.GeneratedPresentationSelection.exists_future_presentation_iff_dimension_two : ∀ (compact : Bool) (m : ℕ)
+  {State : Type u_1} {I : Type u_2} [inst : Zero State] [inst_1 : TopologicalSpace State]
+  (A : Drk.DRK.Analytic.Presentations State (Drk.FPL.GlobalReturnSelection.Kernel m × State) I) (l : Filter I) [l.NeBot]
+  (P : Drk.DRK.ClosureProposal (Drk.FPL.GlobalReturnSelection.Kernel m) State),
+  Drk.DRK.Analytic.Realizes A l P →
+    ∀ (C : Drk.DRK.KernelCarriage P) (D : P.AdmittedDomain),
+      D.ReproductiveBranch →
+        ∀ {s : State},
+          D.admitted s →
+            C.kernelIn s = Drk.FPL.KernelJetCarrier.kernel compact (m + 3) →
+              ((∃ j p u v,
+                  ∀ (z w : Drk.FPL.GlobalReturnSelection.Coordinate m),
+                    Filter.Tendsto (fun i => (A.value (Drk.DRK.RecursiveResponse.orbit P j s) p i).1 z w) l
+                      (nhds
+                        (C.kernelIn (Drk.DRK.RecursiveResponse.orbit P j s)
+                          ((Drk.FPL.CommutatorSelection.tangentGenerator u v).mulVec z)
+                          ((Drk.FPL.CommutatorSelection.tangentGenerator u v).mulVec w)))) ↔
+                m + 2 = 2)

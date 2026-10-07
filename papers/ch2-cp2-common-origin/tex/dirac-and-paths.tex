@@ -1,0 +1,106 @@
+\section{Dirac operators, projections, and path composition}
+\label{sec:dirac}
+
+\subsection{The canonical complex spinor construction}
+
+The compact member carries a canonical $\mathrm{Spin}^c$ structure,
+\begin{equation}
+ \mathscr S=\Lambda^{0,*}T^*X_+,\qquad
+ \mathscr S^+=\Lambda^{0,0}\oplus\Lambda^{0,2},\qquad
+ \mathscr S^-=\Lambda^{0,1}.
+ \label{eq:spinc}
+\end{equation}
+Its determinant line is $\Kcan_{X_+}^{-1}=\OO(3)$.
+Since $c_1(T\CP^2)=3h$, with $h=c_1(\OO(1))$, the second
+Stiefel--Whitney class is nonzero. Thus $\CP^2$ is not spin, while
+its complex structure supplies precisely the canonical
+$\mathrm{Spin}^c$ construction \cite{dai,dolan-nash-spinc}.
+
+Twist \eqref{eq:spinc} by $\OO(3)$ and use its induced Chern connection.
+The resulting self-adjoint Dirac operator on compact $X_+$ is
+\begin{equation}
+ D_3=\sqrt2(\dbar_{\OO(3)}+\dbar_{\OO(3)}^*),\qquad
+ D_3^2=2\Delta_{\dbar,\OO(3)}.
+ \label{eq:D3}
+\end{equation}
+Hodge theory identifies its kernel with Dolbeault cohomology.
+For $\OO(3)$ on $\CP^2$, the higher cohomology groups vanish and
+the degree-zero cohomology consists of the ten homogeneous cubics.
+Consequently
+\begin{equation}
+ \ker D_3\simeq H^0(\CP^2,\OO(3))=\cH_+.
+ \label{eq:dirackernel}
+\end{equation}
+The determinant line of the twisted $\mathrm{Spin}^c$ structure is
+$\OO(3)\otimes\OO(3)^2=\OO(9)$. The twisting line, the
+canonical determinant line, and the twisted determinant line therefore
+have distinct roles even when the same degree appears in the first two.
+
+\subsection{The reproducing operator as a heat limit}
+
+Let $P_+$ be the orthogonal projection onto $\ker D_3$, using the
+degree-zero pairing in \eqref{eq:compactpairing} and the associated
+pairings on higher forms. Its degree-zero integral kernel is $K_+$
+with the measure and fiber contraction of
+Section~\ref{sec:quantum}.
+
+\begin{proposition}[Heat projection]
+\label{prop:heat}
+For the nonnegative self-adjoint elliptic operator $D_3^2$ on compact
+$X_+$,
+\begin{equation}
+ \lim_{\tau\to\infty}e^{-\tau D_3^2}=P_+
+ \label{eq:heatlimit}
+\end{equation}
+in operator norm on $L^2$ spinors.
+\end{proposition}
+
+\begin{proof}
+The spectrum is discrete, nonnegative, and has a positive gap
+$\lambda_1$ above the zero eigenspace. On that eigenspace the heat
+operator is the identity. On its orthogonal complement its norm is
+at most $e^{-\tau\lambda_1}$, which tends to zero.
+\end{proof}
+
+This gives a precise Euclidean evolution whose long-time limit is the
+reproducing projection. Bergman projectors obtained as long-time limits
+are also the setting of the path-integral analysis of Douglas and
+Klevtsov \cite{douglas-klevtsov}. To turn \eqref{eq:heatlimit} into a
+specific path-integral formula for this $D_3$, one must supply the
+appropriate bundle transport and curvature terms of its heat kernel.
+The operator limit itself follows directly from the spectral argument.
+
+\subsection{Time-dependent amplitudes}
+
+There is a related exact construction once a self-adjoint Hamiltonian
+$H$ on $\cH$ is specified. Define coherent-state amplitudes
+\begin{equation}
+ G_t(z,w)=\langle z|e^{-itH/\hbar}|w\rangle.
+ \label{eq:propagator}
+\end{equation}
+The resolution \eqref{eq:resolution} implies
+\begin{equation}
+ G_{t+s}(z,w)=\int G_t(z,x)G_s(x,w)\,\dd\rho(x).
+ \label{eq:propcomp}
+\end{equation}
+For $t=N\delta t$, repeated insertion gives the exact finite-slicing
+identity
+\begin{equation}
+ G_t(z_N,z_0)=
+ \int\cdots\int\prod_{j=0}^{N-1}G_{\delta t}(z_{j+1},z_j)
+ \prod_{j=1}^{N-1}\dd\rho(z_j).
+ \label{eq:slicing}
+\end{equation}
+For infinite-dimensional spaces this is understood through successive
+weak resolutions with the requisite domains and integrability. The
+compact coherent-state realization is finite-dimensional and its
+measure is finite.
+
+Equations~\eqref{eq:chains} and~\eqref{eq:slicing} locate the role of
+exact reproduction in a path description. At $t=0$, $G_0(z,w)$ is the
+coherent-state overlap. A Feynman representation of nontrivial
+evolution additionally requires a Hamiltonian or action and control
+of the slicing limit. The time-independent reproducing operator is
+idempotent on the ambient section space and the identity on $\cH$.
+It can occur as a path-integral projection, as \eqref{eq:heatlimit}
+suggests, without already being a general real-time propagator.

@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-10-01T02:31:31.973195+00:00",
+  "repository_head": "143a26cea244b704ab32f1b0305beda30d6ef0a9",
+  "working_tree_note": "The source repository has existing uncommitted changes; hashes identify the inspected files. No Lean source was edited for this draft.",
+  "files": {
+    "v2/Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean": "4a795b065ea1bfa71cf87edf4b8e8212f91a93b1470b64e53d748ade745d4747",
+    "v2/Drk/Papers/DistinguishedReproducingKernel/KernelRepresentation.lean": "5c745577518217f107fe88c4aa5aeff518c6e1a3e880d8a740c0efc8eb033c16",
+    "v2/Drk/Papers/DistinguishedReproducingKernel/KernelRealization.lean": "cee5ec7763c1dcb46ea7514528af7b6c212d84ace95da30e5db626363f6fc89f",
+    "v2/Drk/Papers/DistinguishedReproducingKernel/Analytic.lean": "0d1320b856fb23187280f8dd0d427d36bf06ee6fd830f9ad119be5d452e51e89",
+    "v2/Drk/Papers/NoFreeParameters/KernelGeometryMeasure.lean": "813d4aef056f5c714ba3aa49a11f1830ad596609ddc52422ee0bbf0584ee7d2d",
+    "v2/checks/DerivationChecks.lean": "61a819c5e4bdabf53f7216066f14ec0b0e9ca15256fd3cba6e751b252752afb2",
+    "v2/checks/KernelGeometryMeasureChecks.lean": "77104eb3ac661d80a819b5d5f3987f6460baae34720b77a51db7a4f13bbb3627",
+    "v2/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+    "v2/lake-manifest.json": "cc9e3b8f6cbad86440628cf723f26ad4c50589525e51f13c0154012b88b6b183",
+    "papers/symmetries-explanatory-note/pdf/symmetries-explanatory-note.pdf": "ee01c990de35af21ffeb00565c55e721af5e658e8b275b1a2a91d7053dade21b",
+    "papers/finite-closure-symmetry-ch2/tex/main.tex": "7df3aba7c9ad8bcdda55264f61be6a7540fe7be333e7d09a6e1830c806fcb04b"
+  },
+  "checks": [
+    {
+      "command": "lake env lean checks/DerivationChecks.lean",
+      "exit_code": 0,
+      "log": "lean-derivation-check.txt"
+    },
+    {
+      "command": "lake env lean checks/KernelGeometryMeasureChecks.lean",
+      "exit_code": 0,
+      "log": "lean-measure-check.txt"
+    },
+    {
+      "command": "python3 verification/check_algebra.py",
+      "exit_code": 0,
+      "report": "algebra-results.json"
+    }
+  ],
+  "formal_scope": "Only identified kernel results are claimed as formalized. The explicit measures, group and Lorentz proofs, and heat projection are manuscript arguments; a Feynman path-integral equality is not claimed as formalized."
+}

@@ -1,0 +1,36 @@
+--- before/Drk/Papers/DistinguishedReproducingKernel/KernelCarriage.lean
+
++++ Drk/Papers/DistinguishedReproducingKernel/KernelCarriage.lean
+
+@@ -78,28 +78,17 @@
+
+   have h := (C.symmetry_iff evaluate D hs f).mpr hf
+   rw [h z z, h z w, h w z, h w w]
+ 
+-/-- Generic recursion uses the existing successor, including for non-vector states. -/
+-theorem iterate_admitted [Zero State] (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+-    {state : State} (hs : D.admitted state) (n : ℕ) :
+-    D.admitted ((P.successor^[n]) state) := by
+-  induction n with
+-  | zero => exact hs
+-  | succ n ih =>
+-    obtain ⟨next, ht⟩ := B.continues ih
+-    rw [Function.iterate_succ_apply', D.successor_of_transition ht]
+-    exact ht.2.2
+-
+ theorem iterate_kernelIn [Zero State] (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+     {state : State} (hs : D.admitted state) (n : ℕ) :
+     C.kernelIn ((P.successor^[n]) state) = P.kernel :=
+-  C.kernelIn_eq D (iterate_admitted D B hs n)
++  C.kernelIn_eq D (RecursiveResponse.orbit_admitted P D B hs n)
+ 
+ theorem iterate_symmetry [Zero State] {X V : Type*}
+     (evaluate : Kernel → X → X → V) (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
+     {state : State} (hs : D.admitted state) (n : ℕ) (f : X → X) :
+     Symmetry (C.value evaluate ((P.successor^[n]) state)) f ↔
+       Symmetry (evaluate P.kernel) f :=
+-  C.symmetry_iff evaluate D (iterate_admitted D B hs n) f
++  C.symmetry_iff evaluate D (RecursiveResponse.orbit_admitted P D B hs n) f
+ 
+ /-- Explicitly connects to the orbit used by the existing response theorems. -/
+ theorem orbit_kernelIn {E : Type*} [NormedAddCommGroup E]

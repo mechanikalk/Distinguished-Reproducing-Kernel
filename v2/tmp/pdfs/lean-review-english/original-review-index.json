@@ -1,0 +1,1578 @@
+[
+  {
+    "title": "The datum: a carried kernel and a whole state",
+    "refs": [
+      [
+        "Closure",
+        "ClosureProposal"
+      ],
+      [
+        "Closure",
+        "WellDefined"
+      ]
+    ],
+    "purpose": "This structure records a candidate maintained kernel $K_0$, a relation saying that a state properly carries it, and a possibly undefined action. The output is a pair. The kernel and successor state have different roles, while the carriage relation records that the kernel belongs to the state as a substructure.",
+    "inputs": "Two object types, a distinguished zero on kernels, $K_0\\ne0$, a carriage relation $C$, and an action. Write $O(s,k,t)$ for \\texttt{action s = some (k,t)}. Being a function makes its output unique.",
+    "fol": "\\begin{gathered} K_0\\ne0,\\\\\n\\forall s\\;\\bigl(\\operatorname{WD}(s)\\leftrightarrow\\exists k\\exists t\\;O(s,k,t)\\bigr),\\\\\n\\forall s,k,t,k',t'\\;\\bigl(O(s,k,t)\\land O(s,k',t')\\\\\n\\Longrightarrow k=k'\\land t=t'\\bigr).\n\\end{gathered}",
+    "proof": "This is a data definition, not an existence theorem for a DRK realization. Later structures restrict which states and outputs count as admitted reproduction.",
+    "boundary": "The current Lean interface calls the supplied predicate \\texttt{properlyCarries}; it does not itself define a substructure embedding or prove strictness. The intended reading is $K_0\\subsetneq\\Sigma$. Verifying that interpretation in a concrete realization is part of reviewing the model.",
+    "question": "What concrete substructure relation should implement proper carriage, including the exclusion of a state consisting only of $K_0$?",
+    "step": 1,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "structure",
+        "name": "ClosureProposal",
+        "line": 19
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "def",
+        "name": "WellDefined",
+        "line": 29
+      }
+    ]
+  },
+  {
+    "title": "Admission, predecessors, and renewed reproduction",
+    "refs": [
+      [
+        "Closure",
+        "AdmittedDomain"
+      ],
+      [
+        "Closure",
+        "Transition"
+      ],
+      [
+        "Closure",
+        "ReproductiveBranch"
+      ]
+    ],
+    "purpose": "Admission requires a defined action, proper carriage, and an admitted predecessor. A reproductive branch adds a nonempty domain and an admitted successor for every admitted state. Both temporal directions refer to the same action and maintained kernel.",
+    "inputs": "The candidate from Step 01; an admitted-state predicate $A$. A branch is supplied when a theorem needs ongoing reproduction.",
+    "fol": "\\begin{gathered}\n\\forall s\\;\\bigl(A(s)\\Rightarrow\\operatorname{WD}(s)\\land C(K_0,s)\\bigr),\\\\\n\\forall s\\;\\bigl(A(s)\\Rightarrow\\exists p\\,[A(p)\\land O(p,K_0,s)]\\bigr),\\\\\n\\operatorname{Tr}(s,t)\\leftrightarrow A(s)\\land O(s,K_0,t)\\land A(t),\\\\\n\\operatorname{Branch}\\leftrightarrow\n(\\exists s\\;A(s))\\land\\forall s\\,[A(s)\\Rightarrow\\exists t\\;\\operatorname{Tr}(s,t)].\n\\end{gathered}",
+    "proof": "Unpacking the structures gives precisely these clauses. Proper carriage of both endpoints follows from their admission. There is no requirement that the whole successor equal its predecessor.",
+    "boundary": "Existence of a branch is an input to the general closure lemmas. The definition does not construct an analytic operator from $K_0$ or show that any particular geometry realizes a branch.",
+    "question": "Do these admission clauses capture the intended recursive datum before we choose an analytic realization?",
+    "step": 2,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "structure",
+        "name": "AdmittedDomain",
+        "line": 33
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "def",
+        "name": "Transition",
+        "line": 44
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "structure",
+        "name": "ReproductiveBranch",
+        "line": 51
+      }
+    ]
+  },
+  {
+    "title": "Exact return excludes a changed representative",
+    "refs": [
+      [
+        "Closure",
+        "kernel_drift_excludes_transition"
+      ],
+      [
+        "Closure",
+        "reproduces_iff_output_admitted"
+      ],
+      [
+        "Closure",
+        "transition_output_unique"
+      ]
+    ],
+    "purpose": "These lemmas distinguish returning the maintained kernel from returning a different first component. They also keep the successor-admission requirement visible.",
+    "inputs": "The same proposal and admitted domain. Scalar multiplication is not needed for the abstract rejection theorem; it applies to any unequal kernel value.",
+    "fol": "\\begin{gathered}\n\\forall s,k,t\\;[O(s,k,t)\\land k\\ne K_0\\Rightarrow\\forall u\\;\\neg\\operatorname{Tr}(s,u)],\\\\\n\\forall s,t\\;[A(s)\\land O(s,K_0,t)\\Rightarrow\n(\\operatorname{Reproduces}(s)\\leftrightarrow A(t))],\\\\\n\\forall s,t,u\\;[\\operatorname{Tr}(s,t)\\land\\operatorname{Tr}(s,u)\\Rightarrow t=u].\n\\end{gathered}",
+    "proof": "Two values of the same function must be the same pair. Equality of first components rules out drift; equality of second components gives a unique successor.",
+    "boundary": "In a complex vector space, $K_0\\ne0$ and $c\\ne1$ imply $cK_0\\ne K_0$, so the first implication excludes that return. This argument concerns exact representatives. It does not say that an idempotent operator and projective equivalence are the same concept.",
+    "question": "Is this the exact-return criterion we should use for every later defect calculation?",
+    "step": 3,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "theorem",
+        "name": "kernel_drift_excludes_transition",
+        "line": 56
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "theorem",
+        "name": "reproduces_iff_output_admitted",
+        "line": 65
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "module": "Closure",
+        "kind": "theorem",
+        "name": "transition_output_unique",
+        "line": 87
+      }
+    ]
+  },
+  {
+    "title": "Histories and the actual recursive state map",
+    "refs": [
+      [
+        "History",
+        "finite_prior_and_further_closure"
+      ],
+      [
+        "RecursiveResponse",
+        "admitted_image_eq"
+      ],
+      [
+        "RecursiveResponse",
+        "orbit_output"
+      ]
+    ],
+    "purpose": "The recursive state map $F$ extracts the successor from the actual action. On admitted states it is determined by the output. Its iterates stay admitted and continue returning the same kernel.",
+    "inputs": "An admitted domain and reproductive branch; an initial admitted state. Away from defined outputs the total helper $F$ uses a fallback value, which is irrelevant on the admitted branch.",
+    "fol": "\\begin{gathered}\nF(A)=A,\\qquad s_0=s,\\quad s_{n+1}=F(s_n),\\\\\n\\forall s\\;[A(s)\\Rightarrow\\forall n\\in\\mathbb N\\;\n(A(s_n)\\land O(s_n,K_0,s_{n+1}))],\\\\\n\\forall m,n,s\\;[A(s)\\Rightarrow\\exists p,t\\;\n(\\operatorname{Chain}_m(p,s)\\land\\operatorname{Chain}_n(s,t))].\n\\end{gathered}",
+    "proof": "Forward closure gives $F(A)\\subseteq A$; the predecessor clause gives the reverse inclusion. Induction builds finite histories and the forward orbit.",
+    "boundary": "These theorems allow evolving content and also allow fixed or periodic states. Arbitrarily long finite histories are proved; no strict-growth claim is made.",
+    "question": "Which later response calculations must be indexed by these actual updated states?",
+    "step": 4,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/History.lean",
+        "module": "History",
+        "kind": "theorem",
+        "name": "finite_prior_and_further_closure",
+        "line": 51
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "theorem",
+        "name": "admitted_image_eq",
+        "line": 42
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "theorem",
+        "name": "orbit_output",
+        "line": 65
+      }
+    ]
+  },
+  {
+    "title": "Admitted variations and recursive transport",
+    "refs": [
+      [
+        "RecursiveResponse",
+        "AdmittedVariation"
+      ],
+      [
+        "RecursiveResponse",
+        "transport"
+      ],
+      [
+        "RecursiveResponse",
+        "AdmittedVariation.iterate"
+      ]
+    ],
+    "purpose": "A response direction is admitted when it is the velocity of a curve of admitted states. The derivative of the actual update transports that direction into an admitted direction at the successor.",
+    "inputs": "A branch and differentiability of $F$ at every admitted state. Curves are objects of a separate sort; $\\operatorname{Deriv}(\\gamma,0,v)$ is the usual derivative relation.",
+    "fol": "\\begin{gathered}\n\\operatorname{AV}(s,v)\\leftrightarrow A(s)\\land\\exists\\gamma\\;\n[\\gamma(0)=s\\land\\operatorname{Deriv}(\\gamma,0,v)\\\\\n\\hfill{}\\land\\operatorname{Near}_0(\\gamma(t)\\in A)],\\\\\nM_0(s)=I,\\qquad M_{n+1}(s)=DF(s_n)\\,M_n(s),\\\\\n\\forall s,v,n\\;[\\operatorname{AV}(s,v)\\Rightarrow\n\\operatorname{AV}(s_n,M_n(s)v)].\n\\end{gathered}",
+    "proof": "Compose an admitted curve with the update and use the chain rule, then iterate. The transport cocycle records composition across successive portions of the orbit.",
+    "boundary": "Differentiability is an analytic input. Norm preservation of $M_n$ additionally needs local metric preservation, unless that input is discharged by a verified action formula as in Step 27.",
+    "question": "Have the boundary directions used later actually been identified with these admitted variations?",
+    "step": 5,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "def",
+        "name": "AdmittedVariation",
+        "line": 151
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "def",
+        "name": "transport",
+        "line": 84
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "theorem",
+        "name": "AdmittedVariation.iterate",
+        "line": 162
+      }
+    ]
+  },
+  {
+    "title": "The whole produced response is retained",
+    "refs": [
+      [
+        "ProducedResponse",
+        "pair_responseSet_eq"
+      ],
+      [
+        "ProducedResponse",
+        "recursive_pair_response_mem"
+      ]
+    ],
+    "purpose": "The derivative of the returned pair separates a zero kernel component from the possibly nonzero successor-state component. The second component is retained in the next admitted state.",
+    "inputs": "The branch, actual produced-state map, and admitted curves. For the iterated statement, differentiability of $F$ at admitted states.",
+    "fol": "\\begin{gathered}\n\\forall s\\;\\operatorname{Resp}_{\\mathrm{pair}}(s)\n=\\{(0,w):w\\in\\operatorname{Resp}_{F}(s)\\},\\\\\n\\forall s,v,n\\;[\\operatorname{AV}(s,v)\\Rightarrow\\\\\n (0,M_{n+1}(s)v)\\in\\operatorname{Resp}_{\\mathrm{pair}}(s_n)\n\\land\\operatorname{AV}(s_{n+1},M_{n+1}(s)v)].\n\\end{gathered}",
+    "proof": "Along an admitted curve the first component is constantly $K_0$. Its derivative is zero. The second component is the actual derivative of $F$ along the curve.",
+    "boundary": "Exact kernel return does not annihilate every direction in $\\Sigma'$. A later exhaustion claim must specify which boundary response it concerns; it cannot discard all other produced content by notation.",
+    "question": "Are we keeping the whole-state response and the boundary response distinct while connecting them explicitly?",
+    "step": 6,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ProducedResponse.lean",
+        "module": "ProducedResponse",
+        "kind": "theorem",
+        "name": "pair_responseSet_eq",
+        "line": 70
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ProducedResponse.lean",
+        "module": "ProducedResponse",
+        "kind": "theorem",
+        "name": "recursive_pair_response_mem",
+        "line": 116
+      }
+    ]
+  },
+  {
+    "title": "Stationary return and horizontal-phase balance",
+    "refs": [
+      [
+        "ReturnBalance",
+        "return_hasGradientAt_zero"
+      ],
+      [
+        "ReturnBalance",
+        "stationary_balance"
+      ],
+      [
+        "RecursiveResponse",
+        "recursive_balance"
+      ]
+    ],
+    "purpose": "Exact return makes the kernel component stationary under admitted variation. If the returned kernel has a verified joint expression in horizontal and phase variables, its two derivative contributions must sum to zero.",
+    "inputs": "A differentiable formula $R(s)=J(h(s),p(s))$ for the returned kernel. Ambient zero-gradient results use a neighborhood of exact return; the recursive curve theorem only needs the formula on admitted states and an admitted variation.",
+    "fol": "\\begin{gathered}\nR(s)=K_0\\text{ locally}\\Rightarrow DR(s)=0,\\\\\nH_n:=DJ_{s_n}(Dh_{s_n}M_nv,0),\\qquad\nP_n:=DJ_{s_n}(0,Dp_{s_n}M_nv),\\\\\n\\forall n\\;(H_n+P_n=0),\\qquad\n\\forall n\\;(P_n\\ne0\\leftrightarrow H_n\\ne0).\n\\end{gathered}",
+    "proof": "Differentiate the composition. The derivative of a constant is zero; linearity separates the horizontal and phase terms. If either contribution is nonzero, its balancing partner is nonzero.",
+    "boundary": "This is stationarity with respect to the state or an admitted curve. It does not assert that the spatial function $k(z,w)$ has zero gradient. No separate vanishing of an angular contribution is required.",
+    "question": "What verified joint formula identifies the two contributions for our intended realization?",
+    "step": 7,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnBalance.lean",
+        "module": "ReturnBalance",
+        "kind": "theorem",
+        "name": "return_hasGradientAt_zero",
+        "line": 63
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnBalance.lean",
+        "module": "ReturnBalance",
+        "kind": "theorem",
+        "name": "stationary_balance",
+        "line": 82
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "theorem",
+        "name": "recursive_balance",
+        "line": 268
+      }
+    ]
+  },
+  {
+    "title": "Analytic evaluation and presentation independence",
+    "refs": [
+      [
+        "Analytic",
+        "StableAt"
+      ],
+      [
+        "Analytic",
+        "stable_unique"
+      ],
+      [
+        "Analytic",
+        "Realizes"
+      ]
+    ],
+    "purpose": "An analytic presentation is a family of approximations to an output. Stability means that every allowed presentation converges to the same output. The realization bridge identifies these stable outputs with the actual action.",
+    "inputs": "Nonempty presentation types and a filter. Uniqueness needs a Hausdorff output space and a nontrivial filter. The correspondence \\texttt{Realizes} is an explicit bridge supplied to downstream theorems.",
+    "fol": "\\begin{gathered}\n\\operatorname{Stable}(s,y)\\leftrightarrow\n\\forall p\\;[\\operatorname{Pres}(s,p)\\Rightarrow\\operatorname{Lim}(p,y)],\\\\\n\\forall s,x,y\\;[\\operatorname{Stable}(s,x)\\land\\operatorname{Stable}(s,y)\\Rightarrow x=y],\\\\\n\\operatorname{Realizes}\\leftrightarrow\n\\forall s,k,t\\;[O(s,k,t)\\leftrightarrow\\operatorname{Stable}(s,(k,t))].\n\\end{gathered}",
+    "proof": "Choose a presentation and apply uniqueness of limits. Combining \\texttt{Realizes} with a transition gives a stable exact pair.",
+    "boundary": "This formalizes the consistency test associated with analytic evaluation. It does not calculate an unknown limit or prove that a chosen presentation system realizes the action simply by naming it.",
+    "question": "Which concrete presentation and convergence proofs should supply this bridge?",
+    "step": 8,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Analytic.lean",
+        "module": "Analytic",
+        "kind": "def",
+        "name": "StableAt",
+        "line": 33
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Analytic.lean",
+        "module": "Analytic",
+        "kind": "theorem",
+        "name": "stable_unique",
+        "line": 38
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/Analytic.lean",
+        "module": "Analytic",
+        "kind": "def",
+        "name": "Realizes",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "title": "A nonzero complex kernel supplies a real phase line",
+    "refs": [
+      [
+        "PhaseResponse",
+        "phaseLine"
+      ],
+      [
+        "PhaseResponse",
+        "kernel_supplies_phase"
+      ],
+      [
+        "PhaseResponse",
+        "generated_kernel_supplies_phase"
+      ]
+    ],
+    "purpose": "In a complex RKHS, a nonzero kernel has a nonzero kernel section. Multiplying that section by a unit complex phase produces a nonzero real tangent and a one-dimensional real phase line.",
+    "inputs": "A complex RKHS $H$, or its construction from a positive kernel; $\\exists z,w\\;k(z,w)\\ne0$. Write $k_w$ for a section.",
+    "fol": "\\begin{gathered}\n(\\exists z,w\\;k(z,w)\\ne0)\\Rightarrow\\exists w\\;[k_w\\ne0\\\\\n\\land\\operatorname{Deriv}(t\\mapsto e^{it}k_w,0,ik_w)\n\\land ik_w\\ne0\\\\\n\\land\\dim_{\\mathbb R}\\operatorname{span}_{\\mathbb R}\\{ik_w\\}=1].\n\\end{gathered}",
+    "proof": "A nonzero pairing requires a nonzero section. Multiplication by $i$ is injective, the phase curve has derivative $ik_w$, and a nonzero real singleton spans a real line.",
+    "boundary": "This supplies a phase tangent in the complex realization. Step 07 needs a nonzero contribution after applying the joint derivative. Identifying that contribution with this tangent is a separate use of the realization, not an automatic property of a nonzero vector.",
+    "question": "Does our joint evaluation transmit this phase tangent nontrivially?",
+    "step": 9,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/PhaseResponse.lean",
+        "module": "PhaseResponse",
+        "kind": "def",
+        "name": "phaseLine",
+        "line": 31
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/PhaseResponse.lean",
+        "module": "PhaseResponse",
+        "kind": "theorem",
+        "name": "kernel_supplies_phase",
+        "line": 75
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/PhaseResponse.lean",
+        "module": "PhaseResponse",
+        "kind": "theorem",
+        "name": "generated_kernel_supplies_phase",
+        "line": 87
+      }
+    ]
+  },
+  {
+    "title": "Kernel-generated representation and its measure",
+    "refs": [
+      [
+        "KernelRepresentation",
+        "generated_counting_representation"
+      ],
+      [
+        "KernelRepresentation",
+        "basis_independent"
+      ],
+      [
+        "PointMeasureObstruction",
+        "no_diagonal_reproduction"
+      ]
+    ],
+    "purpose": "A positive kernel constructs its RKHS. Expansion in a Hilbert basis then gives an exact counting-measure integral. A separate finite example tests whether positivity alone supplies a reproducing measure on the original evaluation points.",
+    "inputs": "The positive-kernel hypotheses and the analytic background for the RKHS construction. The counting variable $i$ indexes a Hilbert basis, not automatically points $z\\in X$.",
+    "fol": "\\begin{gathered}\n\\operatorname{Positive}(k)\\Rightarrow\\exists H,b\\;\\forall z,w\\;\\left[\nk(z,w)=\\int\\!\\langle k_z,b_i\\rangle\\langle b_i,k_w\\rangle\\,d\\#(i)\\right],\\\\\nG=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\quad\\Rightarrow\\quad\n\\forall d_1,d_2\\in\\mathbb R\\;G\\operatorname{diag}(d_1,d_2)G\\ne G.\n\\end{gathered}",
+    "proof": "The representation uses the Hilbert-basis inner-product expansion and is basis independent. The finite obstruction follows by comparing matrix entries.",
+    "boundary": "The obstruction addresses only the inference from positivity to a diagonal measure on the same finite point set. It is not a counterexample satisfying the complete intended DRK datum. An integral representation and the required spatial measure must be identified when connecting them.",
+    "question": "Which measure in the intended model is the one retained through reproduction?",
+    "step": 10,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/KernelRepresentation.lean",
+        "module": "KernelRepresentation",
+        "kind": "theorem",
+        "name": "generated_counting_representation",
+        "line": 70
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/KernelRepresentation.lean",
+        "module": "KernelRepresentation",
+        "kind": "theorem",
+        "name": "basis_independent",
+        "line": 50
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/PointMeasureObstruction.lean",
+        "module": "PointMeasureObstruction",
+        "kind": "theorem",
+        "name": "no_diagonal_reproduction",
+        "line": 23
+      }
+    ]
+  },
+  {
+    "title": "Fixed measure forbids scalar repair",
+    "refs": [
+      [
+        "FixedMeasure",
+        "ReproducesWith"
+      ],
+      [
+        "FixedMeasure",
+        "convolution_scale"
+      ],
+      [
+        "FixedMeasure",
+        "scale_eq_one_of_same_measure"
+      ]
+    ],
+    "purpose": "Once kernel reproduction is expressed using a fixed measure, rescaling a nonzero kernel cannot preserve the same reproducing equation unless the scalar is one.",
+    "inputs": "Integrability and reproduction for $k$ and $ck$ with the same $\\mu$; $c\\ne0$; a nonzero value of $k$.",
+    "fol": "\\begin{gathered}\n(k*_{\\mu}k)(z,w):=\\int k(z,x)k(x,w)\\,d\\mu(x),\\\\\n(ck)*_{\\mu}(ck)=c^2(k*_{\\mu}k),\\\\\n\\forall c\\;[(k*_{\\mu}k=k)\\land((ck)*_{\\mu}(ck)=ck)\\\\\n\\land c\\ne0\\land(\\exists z,w\\;k(z,w)\\ne0)\\Rightarrow c=1].\n\\end{gathered}",
+    "proof": "Substitute the two reproduction equations into the scaling identity. At a nonzero kernel value, cancellation gives $c^2=c$ and then $c=1$.",
+    "boundary": "This theorem compares kernels under one fixed measure. It does not authorize replacing the measure after an unsuccessful return. Connecting the measure to the same metric and action remains a realization task.",
+    "question": "Are all later proposed returns tested against this same fixed measure and representative?",
+    "step": 11,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean",
+        "module": "FixedMeasure",
+        "kind": "def",
+        "name": "ReproducesWith",
+        "line": 25
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean",
+        "module": "FixedMeasure",
+        "kind": "theorem",
+        "name": "convolution_scale",
+        "line": 29
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean",
+        "module": "FixedMeasure",
+        "kind": "theorem",
+        "name": "scale_eq_one_of_same_measure",
+        "line": 40
+      }
+    ]
+  },
+  {
+    "title": "Kernel preservation determines the Gram operator",
+    "refs": [
+      [
+        "KernelTransport",
+        "ReturnsKernel"
+      ],
+      [
+        "KernelTransport",
+        "adjoint_comp_eq_id"
+      ],
+      [
+        "ReturnInvariant",
+        "returns_iff_gram"
+      ]
+    ],
+    "purpose": "Testing a bounded complex-linear map on every pair of kernel sections determines its Gram operator on the entire RKHS. Exact kernel return is equivalent to $T^*T=I$.",
+    "inputs": "A complex Hilbert RKHS and a bounded complex-linear map $T$. Completeness and the reproducing-kernel density facts are part of this analytic setting.",
+    "fol": "\\begin{gathered}\n\\operatorname{Ret}(T)\\leftrightarrow\\forall z,w\\;\n\\langle Tk_z,Tk_w\\rangle=k(z,w),\\\\\n\\forall T\\;[\\operatorname{Ret}(T)\\leftrightarrow T^*T=I],\\\\\n\\forall T\\;[\\operatorname{Ret}(T)\\Rightarrow\\forall v,w\\;\n\\langle Tv,Tw\\rangle=\\langle v,w\\rangle].\n\\end{gathered}",
+    "proof": "The section pairings force $T^*T-I$ to vanish on a dense generating family. Continuity extends the identity to $H$; the converse follows by substitution.",
+    "boundary": "The action must be connected to these evaluated pairings. \\texttt{gram_return_of_transition} supplies that connection when the actual output has the verified Gram formula. The theorem alone does not declare an arbitrary $T$ to be the DRK action.",
+    "question": "Where is the actual returned first component proved equal to this Gram evaluation?",
+    "step": 12,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/KernelTransport.lean",
+        "module": "KernelTransport",
+        "kind": "def",
+        "name": "ReturnsKernel",
+        "line": 21
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/KernelTransport.lean",
+        "module": "KernelTransport",
+        "kind": "theorem",
+        "name": "adjoint_comp_eq_id",
+        "line": 26
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "theorem",
+        "name": "returns_iff_gram",
+        "line": 57
+      }
+    ]
+  },
+  {
+    "title": "A preserving flow gives a skew generator",
+    "refs": [
+      [
+        "ReturnInvariant",
+        "skew_of_kernel_flow"
+      ]
+    ],
+    "purpose": "The infinitesimal generator of a differentiable kernel-preserving flow is skew-adjoint. This provides the sign structure used in the return invariant.",
+    "inputs": "A family $U(t)$ with $U(0)=I$, derivative $Qv$ at zero for each $v$, and exact kernel return for $U(t)$ near zero.",
+    "fol": "\\begin{gathered}\nU(0)=I\\land\\forall v\\;\\operatorname{Deriv}(t\\mapsto U(t)v,0,Qv)\\\\\n\\land\\operatorname{Near}_0(\\operatorname{Ret}(U(t)))\n\\quad\\Rightarrow\\quad Q^*=-Q.\n\\end{gathered}",
+    "proof": "Differentiate the preserved inner product $\\langle U(t)v,U(t)w\\rangle$. The derivative is $\\langle Qv,w\\rangle+\\langle v,Qw\\rangle=0$ for every pair, which is the skew-adjoint identity.",
+    "boundary": "The flow and its relation to the actual return must be exhibited. No eigenbasis or finite-dimensional channel hypothesis is used in this argument.",
+    "question": "What construction supplies this flow from the same operator and kernel used in the datum?",
+    "step": 13,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "theorem",
+        "name": "skew_of_kernel_flow",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "title": "The two-term return and its invariant",
+    "refs": [
+      [
+        "ReturnInvariant",
+        "twoTerm"
+      ],
+      [
+        "ReturnInvariant",
+        "gram_identity"
+      ],
+      [
+        "ReturnInvariant",
+        "negative_quadratic_of_return"
+      ]
+    ],
+    "purpose": "For the two-term return $T=aI+bQ$, exact reproduction constrains the square of the generator. A nonzero response forces a negative quadratic relation and an ellipse for the return coefficients.",
+    "inputs": "$a,b\\in\\mathbb R$, $Q^*=-Q$, $b\\ne0$, $\\operatorname{Ret}(T)$, and $\\exists v\\;Qv\\ne0$. The two-term form is an explicit operator formula in this theorem.",
+    "fol": "\\begin{gathered}\nT=aI+bQ\\quad\\Rightarrow\\quad T^*T=a^2I-b^2Q^2,\\\\\n\\operatorname{Ret}(T)\\land b\\ne0\\Rightarrow\nQ^2=\\frac{a^2-1}{b^2}I,\\\\\n\\operatorname{Ret}(T)\\land b\\ne0\\land(\\exists v\\;Qv\\ne0)\\\\\n\\Rightarrow\\exists\\omega>0\\;[Q^2=-\\omega^2I\\land a^2+\\omega^2b^2=1].\n\\end{gathered}",
+    "proof": "Multiply $aI-bQ$ by $aI+bQ$. Exact return sets the result equal to $I$. Pairing $Q^2$ with a vector having nonzero $Qv$ forces its scalar coefficient to be negative.",
+    "boundary": "This derives the quadratic relation and its sign. It does not yet restrict how many independent response vectors carry the same generated algebra.",
+    "question": "Have we proved the two-term formula for the full response that the selection argument uses?",
+    "step": 14,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "def",
+        "name": "twoTerm",
+        "line": 26
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "theorem",
+        "name": "gram_identity",
+        "line": 30
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "theorem",
+        "name": "negative_quadratic_of_return",
+        "line": 119
+      }
+    ]
+  },
+  {
+    "title": "Complexity and Euler return from the quadratic",
+    "refs": [
+      [
+        "ConjunctiveReturn",
+        "scalarMap"
+      ],
+      [
+        "ConjunctiveReturn",
+        "generated_algebra_dimension"
+      ],
+      [
+        "ConjunctiveReturn",
+        "exponential_formula"
+      ],
+      [
+        "ConjunctiveReturn",
+        "ScalarConclusions"
+      ]
+    ],
+    "purpose": "Normalize $Q$ to an operator $J$ with $J^2=-I$. The real algebra generated by this operator is isomorphic to the complex numbers, and its exponential gives the Euler return.",
+    "inputs": "A nontrivial real normed algebra; $\\omega>0$ and $Q^2=-\\omega^2I$. Completeness is used for the exponential results. In the main route these facts come from Step 14.",
+    "fol": "\\begin{gathered}\nJ=\\omega^{-1}Q,\\qquad J^2=-I,\\qquad\n\\mathbb R[Q]\\simeq_{\\mathbb R\\text{-alg}}\\mathbb C,\\\\\n\\dim_{\\mathbb R}\\mathbb R[Q]=2,\\\\\n\\forall t\\in\\mathbb R\\;\\exp(tQ)=\\cos(t\\omega)I+\\sin(t\\omega)J,\\\\\n\\exp(\\pi Q/\\omega)+I=0,\\qquad \\exp(2\\pi Q/\\omega)=I.\n\\end{gathered}",
+    "proof": "Send $i$ to $J$ and identify the range with the generated algebra. The quadratic relation reduces the exponential series to its even and odd parts.",
+    "boundary": "\\texttt{ScalarConclusions} packages skewness, $Qu\\ne0$, the negative quadratic, ellipse, two-dimensional generated algebra, and Euler returns. Its algebra dimension counts independent operators $I,Q$; a boundary dimension count needs an action on the specified response, treated in Step 23.",
+    "question": "Is the generated complex action the same complex structure used in the geometric dimension formula?",
+    "step": 15,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "def",
+        "name": "scalarMap",
+        "line": 57
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "generated_algebra_dimension",
+        "line": 85
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "exponential_formula",
+        "line": 94
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "def",
+        "name": "ScalarConclusions",
+        "line": 142
+      }
+    ]
+  },
+  {
+    "title": "The full conjunction on the actual orbit",
+    "refs": [
+      [
+        "ConjunctiveReturn",
+        "joint_recursive_consequences"
+      ]
+    ],
+    "purpose": "This theorem brings the actual state orbit, analytic evaluation, retained whole response, balance, and scalar Euler conclusions into one statement. It is the main assembly theorem for those results.",
+    "inputs": "Branch; analytic realization; maintained-kernel identification with the RKHS; differentiability and local metric preservation of $F$; a differentiable joint formula; preserving flows $U_x$; nonzero $b_x$; an actual Gram formula; an admitted variation; and the two orbitwise identifications listed below.",
+    "fol": "\\begin{gathered}\nw_n=M_n(s)v,\\quad Dh_{s_n}w_n=Q_{s_n}u_{s_n},\\quad P_n\\ne0,\\\\\n\\text{these inputs}\\Rightarrow\\forall n\\;\\bigl[\nO(s_n,K_0,s_{n+1})\\land\\operatorname{Stable}(s_n,(K_0,s_{n+1}))\\\\\n\\land(0,w_{n+1})\\in\\operatorname{Resp}_{\\mathrm{pair}}(s_n)\n\\land\\operatorname{AV}(s_{n+1},w_{n+1})\\\\\n\\land\\|w_n\\|=\\|v\\|\\land H_n+P_n=0\n\\land\\operatorname{SC}(Q_{s_n},u_{s_n},a_{s_n},b_{s_n})\\bigr].\n\\end{gathered}",
+    "proof": "At each updated state, exact output plus the Gram identification supplies kernel return. Differentiated balance and the nonzero phase contribution supply $Qu\\ne0$. The flow supplies skewness. Steps 14--15 then supply the scalar conclusions.",
+    "boundary": "The conjunction uses every listed family of inputs, but not every conclusion depends on every input. The next page records those uses. This theorem does not include a boundary-absorber equality in its conclusion.",
+    "question": "Which realization formulas in this signature have already been proved for our chosen construction?",
+    "step": 16,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "joint_recursive_consequences",
+        "line": 199
+      }
+    ]
+  },
+  {
+    "title": "Which conjunction inputs are actually used?",
+    "refs": [
+      [
+        "ConjunctiveReturn",
+        "joint_recursive_consequences"
+      ],
+      [
+        "WholeStateResponse",
+        "response_metric_of_gram_action"
+      ],
+      [
+        "KernelGeometryBridge",
+        "actual_local_geometry_of_scalar_action"
+      ]
+    ],
+    "purpose": "This dependency review separates independent outputs of Step 16. It also records existing bridges that can supply analytic inputs when their verified action formula applies.",
+    "inputs": "Use $B$ for branch data, $D$ for differentiability, $M$ for local metric preservation, $G$ for the actual Gram formula and maintained-kernel identification, $J$ for the differentiated joint formula, $U$ for the preserving flow, and $N$ for response identification and nonzero phase contribution.",
+    "fol": "\\begin{aligned}\nB&\\Rightarrow\\text{exact output at each }s_n,\\\\\nB+\\operatorname{Realizes}&\\Rightarrow\\text{stable output},\\\\\nB+D+\\operatorname{AV}&\\Rightarrow\\text{retained recursive response},\\\\\nB+D+M&\\Rightarrow\\|M_nv\\|=\\|v\\|,\\\\\nB+D+J+\\operatorname{AV}&\\Rightarrow H_n+P_n=0,\\\\\nB+G+J+D+U+N+\\operatorname{AV}+(b\\ne0)&\\Rightarrow\\operatorname{SC}\\text{ along the orbit}.\n\\end{aligned}",
+    "proof": "These are dependency summaries of the proof, with $+$ meaning conjunction, not numerical addition. A verified local Gram action gives the actual derivative and metric preservation. Alternatively, independently established scalar conclusions plus a local formula $(K_0,Tx)$ give the same geometry directly.",
+    "boundary": "Do not use a scalar conclusion to justify a premise of its own derivation without an independent route. The proof currently obtains scalar conclusions without using the metric-preservation output. Neither metric preservation nor analytic stability alone supplies primitive-line containment.",
+    "question": "Can we replace a supplied input here with an existing formula theorem without creating a dependency cycle?",
+    "step": 17,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "joint_recursive_consequences",
+        "line": 199
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/WholeStateResponse.lean",
+        "module": "WholeStateResponse",
+        "kind": "theorem",
+        "name": "response_metric_of_gram_action",
+        "line": 279
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "actual_local_geometry_of_scalar_action",
+        "line": 85
+      }
+    ]
+  },
+  {
+    "title": "C7: what equality is being proved?",
+    "refs": [
+      [
+        "Exhaustion",
+        "ResponseData"
+      ],
+      [
+        "Exhaustion",
+        "C7"
+      ],
+      [
+        "Exhaustion",
+        "c7_of_return_identity"
+      ]
+    ],
+    "purpose": "A response package specifies an admitted vector subspace $V$ and an absorber subspace $L\\subseteq V$. C7 is their equality. The key algebraic theorem derives this equality from a return identity and containment of the full returned response.",
+    "inputs": "Subspaces $L\\subseteq V$; a map $T$ and scalar $c$; $cTv-T(Tv)=v$ for all $v$; and $T(V)\\subseteq L$.",
+    "fol": "\\begin{gathered}\n\\operatorname{C7}(V,L)\\leftrightarrow V=L,\\\\\nL\\subseteq V\\land\\forall v\\;(cTv-T(Tv)=v)\\\\\n\\land\\forall v\\;(v\\in V\\Rightarrow Tv\\in L)\n\\quad\\Rightarrow\\quad V=L.\n\\end{gathered}",
+    "proof": "For $v\\in V$, the image $Tv$ belongs to $L\\subseteq V$, so $T(Tv)$ also belongs to $L$. The return identity writes $v$ as a linear combination of two members of $L$. Thus $V\\subseteq L$, giving equality.",
+    "boundary": "No inherited finite-channel or finite-dimensional absorber premise occurs in this route. The meaning of C7 depends on which $V$ and $L$ are supplied; it is not a predicate with one hidden universal absorber.",
+    "question": "Which concrete response and absorber should instantiate this equality in the selection argument?",
+    "step": 18,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/Exhaustion.lean",
+        "module": "Exhaustion",
+        "kind": "structure",
+        "name": "ResponseData",
+        "line": 76
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/Exhaustion.lean",
+        "module": "Exhaustion",
+        "kind": "def",
+        "name": "C7",
+        "line": 84
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/Exhaustion.lean",
+        "module": "Exhaustion",
+        "kind": "theorem",
+        "name": "c7_of_return_identity",
+        "line": 89
+      }
+    ]
+  },
+  {
+    "title": "The established C7 contradiction and kernel defect",
+    "refs": [
+      [
+        "JointResponse",
+        "twoTerm_return_identity"
+      ],
+      [
+        "JointResponse",
+        "kernel_defect_of_not_c7_twoTerm"
+      ],
+      [
+        "ReturnInvariant",
+        "nonzero_gram_has_defect"
+      ]
+    ],
+    "purpose": "This is the proved contradiction argument: under the full-response containment, failure of C7 forces a nonzero kernel defect. Exact reproduction rules out that defect and therefore forces C7.",
+    "inputs": "$T=aI+bQ$, $Q^*=-Q$, $L\\subseteq V$, and $T(V)\\subseteq L$. These same response objects occur throughout the argument. No finite-dimensional absorber is assumed.",
+    "fol": "\\begin{gathered}\n\\Delta_T(z,w):=\\langle Tk_z,Tk_w\\rangle-k(z,w),\\\\\n\\operatorname{Ret}(T)\\Rightarrow\\forall v\\;(2aTv-T^2v=v),\\\\\nV\\ne L\\Rightarrow\\exists z,w\\;\\Delta_T(z,w)\\ne0,\\\\\n(\\forall z,w\\;\\Delta_T(z,w)=0)\\Rightarrow V=L.\n\\end{gathered}",
+    "proof": "Assume all defects vanish. The Gram theorem gives $T^*T=I$; skewness gives $T^*=2aI-T$. Step 18 yields $V=L$, contradicting the assumed inequality. Equivalently, a nonidentity Gram operator has a detectable section pairing.",
+    "boundary": "The defect is existential: some pair of evaluations fails. It need not be a uniform factor $c\\ne1$ multiplying every kernel value. Containment is a premise of this proved implication; C7 itself is not.",
+    "question": "Where does the intended evaluation formula establish the full-response containment used here?",
+    "step": 19,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "theorem",
+        "name": "twoTerm_return_identity",
+        "line": 211
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "theorem",
+        "name": "kernel_defect_of_not_c7_twoTerm",
+        "line": 242
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/ReturnInvariant.lean",
+        "module": "ReturnInvariant",
+        "kind": "theorem",
+        "name": "nonzero_gram_has_defect",
+        "line": 194
+      }
+    ]
+  },
+  {
+    "title": "C7 is connected to the actual recursive return",
+    "refs": [
+      [
+        "ConjunctiveReturn",
+        "kernel_defect_zero_at_recursive_return"
+      ],
+      [
+        "ConjunctiveReturn",
+        "recursive_scalar_conclusions_with_c7"
+      ],
+      [
+        "ConjunctiveReturn",
+        "recursive_evaluated_c7_and_renewed_response"
+      ]
+    ],
+    "purpose": "The contradiction is applied at the actual updated states, not to an unrelated sequence of operators. The actual first component supplies zero defect at each return, while the whole produced variation continues to the next state.",
+    "inputs": "A branch and maintained-kernel/Gram identification; scalar conclusions and the corresponding containment at each $s_n$. The retained-response theorem also uses the differentiability and admitted-variation data.",
+    "fol": "\\begin{gathered}\n\\forall n,z,w\\;\\Delta_{T_{s_n}}(z,w)=0,\\\\\n\\forall n\\;[\\operatorname{SC}_{s_n}\\land T_{s_n}(V_n)\\subseteq L_n]\n\\Rightarrow\\forall n\\;V_n=L_n,\\\\\n\\forall n\\;\\operatorname{AV}(s_{n+1},M_{n+1}v)\n\\quad\\text{with the same actual orbit }s_{n+1}=F(s_n).\n\\end{gathered}",
+    "proof": "At each admitted state, substitute the actual exact output into the Gram formula. Apply the C7 contradiction from Step 19. The separate produced-response theorem supplies renewed admissibility of the transported whole-state response.",
+    "boundary": "The recursive theorem quantifies over all stages and connects their states and derivatives. Orbitwise scalar and containment formulas still have to be available at each stage; the theorem does not derive every next-stage formula from C7 alone.",
+    "question": "Can the needed formulas be stated once on all admitted states, so that admission automatically renews them?",
+    "step": 20,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "kernel_defect_zero_at_recursive_return",
+        "line": 284
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "recursive_scalar_conclusions_with_c7",
+        "line": 334
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "recursive_evaluated_c7_and_renewed_response",
+        "line": 391
+      }
+    ]
+  },
+  {
+    "title": "The evaluated-image absorber closes without a size bound",
+    "refs": [
+      [
+        "Exhaustion",
+        "evaluated"
+      ],
+      [
+        "JointResponse",
+        "evaluated_response_c7"
+      ],
+      [
+        "ConjunctiveReturn",
+        "recursive_evaluated_response_with_c7"
+      ]
+    ],
+    "purpose": "Choose the absorber to be the entire evaluated image $L=T(V)$. If $V$ is stable under $Q$, the return maps it into itself. The C7 identity then shows that the image is all of $V$.",
+    "inputs": "$Q(V)\\subseteq V$, $T=aI+bQ$, skewness and exact return. In the recursive version these statements are supplied along the actual orbit.",
+    "fol": "\\begin{gathered}\nQ(V)\\subseteq V\\Rightarrow T(V)\\subseteq V,\\\\\nL:=T(V),\\\\\nQ^*=-Q\\land\\operatorname{Ret}(T)\\land Q(V)\\subseteq V\n\\Rightarrow V=T(V)=L.\n\\end{gathered}",
+    "proof": "Containment into $L$ is true by construction. The inverse-polynomial identity proves $V\\subseteq T(V)$, and stability gives the reverse inclusion.",
+    "boundary": "This establishes C7 for the evaluated-image response with no independent line-containment assumption. It asserts surjectivity on $V$. It does not say that $T(V)$ is generated by one vector; the size of that image is the next identification to review.",
+    "question": "Can the complete evaluated image be proved equal to the absorber generated by the distinguished response vector?",
+    "step": 21,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/Exhaustion.lean",
+        "module": "Exhaustion",
+        "kind": "def",
+        "name": "evaluated",
+        "line": 105
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "theorem",
+        "name": "evaluated_response_c7",
+        "line": 269
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "theorem",
+        "name": "recursive_evaluated_response_with_c7",
+        "line": 364
+      }
+    ]
+  },
+  {
+    "title": "Auditing a proposed single-channel bridge",
+    "refs": [
+      [
+        "Exhaustion",
+        "SingleChannel"
+      ],
+      [
+        "JointResponse",
+        "single_channel_evaluation_iff_c7"
+      ],
+      [
+        "JointResponse",
+        "identify_evaluated_absorber"
+      ]
+    ],
+    "purpose": "The code tests the strength of assuming that the full evaluated image is a single channel. For a nonzero primitive line, this assumption is equivalent to the required exhaustion under the stated return and stability conditions.",
+    "inputs": "A nonzero single-channel subspace $L\\subseteq V$; $Q(V)\\subseteq V$; skew two-term exact return. Here linear independence is over the relevant complex scalar field.",
+    "fol": "\\begin{gathered}\n\\operatorname{Single}(W)\\leftrightarrow\n\\forall u,v\\;[(u\\in W\\land v\\in W)\\Rightarrow\\neg\\operatorname{LI}(u,v)],\\\\\n\\operatorname{Single}(T(V))\\leftrightarrow V=L.\n\\end{gathered}",
+    "proof": "Step 21 gives $T(V)=V$. A nonzero line inside a space with no independent pair must equal that space. Conversely, if $V=L$, its returned image is single-channel.",
+    "boundary": "This is a useful proved equivalence, not a derivation of single-channel behavior from the abstract datum. An independent factorization calculation can establish the left side; merely supplying it as a field does not close the identification.",
+    "question": "Which existing calculation proves the complete-image factorization without assuming its conclusion?",
+    "step": 22,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/Exhaustion.lean",
+        "module": "Exhaustion",
+        "kind": "def",
+        "name": "SingleChannel",
+        "line": 29
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "theorem",
+        "name": "single_channel_evaluation_iff_c7",
+        "line": 340
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "theorem",
+        "name": "identify_evaluated_absorber",
+        "line": 317
+      }
+    ]
+  },
+  {
+    "title": "From C7 and Euler action to complex dimension two",
+    "refs": [
+      [
+        "C7Euler",
+        "c7_iff_generated_exhaustion"
+      ],
+      [
+        "C7Euler",
+        "complex_dimension_of_c7"
+      ],
+      [
+        "C7Euler",
+        "boundary_dimension_two_of_return_containment"
+      ]
+    ],
+    "purpose": "The generated Euler algebra acts as complex scalars on the response. If its orbit of a nonzero vector exhausts the complete boundary response, that response has complex dimension one. The boundary count then gives $n=2$.",
+    "inputs": "Scalar conclusions; a $Q$-stable boundary subspace $V$ containing $u\\ne0$; containment into $L=\\operatorname{span}_{\\mathbb C_Q}\\{u\\}$, or C7 for this same absorber; and $\\dim_{\\mathbb C_Q}V=n-1$.",
+    "fol": "\\begin{gathered}\n\\operatorname{C7}(V,L)\\leftrightarrow\n\\forall v\\in V\\;\\exists q\\in\\mathbb R[Q]\\;(qu=v),\\\\\n\\operatorname{C7}(V,L)\\land u\\ne0\\Rightarrow\\dim_{\\mathbb C_Q}V=1,\\\\\n\\dim_{\\mathbb C_Q}V=1\\land\\dim_{\\mathbb C_Q}V=n-1\\Rightarrow n=2.\n\\end{gathered}",
+    "proof": "The complex scalar action is induced by the generated algebra. Exhaustion makes $c\\mapsto cu$ surjective; nonzero $u$ makes it injective. Thus the response is one complex line. The last step is arithmetic.",
+    "boundary": "$\\mathbb C_Q$ names the induced scalar structure. The geometric boundary count must concern that same structure. C7 for $L=T(V)$ alone does not substitute for C7 with $L=\\mathbb C_Q u$ until those absorbers are identified.",
+    "question": "Is the induced complex line already identified with the entire geometric horizontal boundary?",
+    "step": 23,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/C7Euler.lean",
+        "module": "C7Euler",
+        "kind": "theorem",
+        "name": "c7_iff_generated_exhaustion",
+        "line": 87
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/C7Euler.lean",
+        "module": "C7Euler",
+        "kind": "theorem",
+        "name": "complex_dimension_of_c7",
+        "line": 106
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/C7Euler.lean",
+        "module": "C7Euler",
+        "kind": "theorem",
+        "name": "boundary_dimension_two_of_return_containment",
+        "line": 266
+      }
+    ]
+  },
+  {
+    "title": "Concrete factorization in two complex dimensions",
+    "refs": [
+      [
+        "KernelBoundaryResponse",
+        "kernel"
+      ],
+      [
+        "KernelBoundaryResponse",
+        "centered_two_return_real_factorization"
+      ],
+      [
+        "KernelBoundaryResponse",
+        "third_remainder_survives"
+      ]
+    ],
+    "purpose": "The canonical ball formula supplies explicit kernel symmetries and horizontal response tests. At a nonzero centered point in $\\mathbb C^2$, the horizontal space is precisely one complex line. In $\\mathbb C^3$, a second horizontal coordinate gives a nonzero remainder.",
+    "inputs": "$k_m(z,w)=(1-\\langle w,z\\rangle)^{-m-1}$; centered point $z=(\\rho,0,\\ldots)$ with $\\rho\\ne0$; horizontal vectors satisfy $\\langle z,v\\rangle=0$. For the real return basis, $Q=i\\kappa I$ with $\\kappa\\ne0$.",
+    "fol": "\\begin{gathered}\nv\\in z^\\perp\\subset\\mathbb C^2\\Rightarrow\\exists\\alpha,\\beta\\in\\mathbb R\\;\ncv=\\alpha u+\\beta Qu,\\quad u=e_1,\\\\\ne_2\\in(\\tfrac12e_0)^\\perp\\subset\\mathbb C^3,\\qquad\n\\operatorname{rem}_{e_1}(e_2)=e_2,\\\\\n\\forall c\\ne0\\;\\operatorname{rem}_{e_1}(ce_2)=ce_2\\ne0.\n\\end{gathered}",
+    "proof": "The horizontal equation removes coordinate zero. In two dimensions only coordinate one remains, and its complex coefficient expands in the real basis $u,Qu$. In three dimensions coordinate two survives that decomposition.",
+    "boundary": "This proves the factorization for the chosen two-dimensional model and failure of that particular line factorization in the three-dimensional model. A returned remainder becomes a kernel defect only through a verified evaluation law such as the containment/defect bridge in Step 19.",
+    "question": "Which evaluation law turns the surviving remainder into failure of the required full reproduction?",
+    "step": 24,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelBoundaryResponse.lean",
+        "module": "KernelBoundaryResponse",
+        "kind": "def",
+        "name": "kernel",
+        "line": 40
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelBoundaryResponse.lean",
+        "module": "KernelBoundaryResponse",
+        "kind": "theorem",
+        "name": "centered_two_return_real_factorization",
+        "line": 239
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelBoundaryResponse.lean",
+        "module": "KernelBoundaryResponse",
+        "kind": "theorem",
+        "name": "third_remainder_survives",
+        "line": 344
+      }
+    ]
+  },
+  {
+    "title": "The reverse return and geometric completeness",
+    "refs": [
+      [
+        "GeometricReturn",
+        "two_sided_inverse_of_return"
+      ],
+      [
+        "GeometricReturn",
+        "endpoint_of_scalar_conclusions"
+      ],
+      [
+        "GeometricReturn",
+        "signed_rates_of_scalar_conclusions"
+      ]
+    ],
+    "purpose": "A skew two-term exact return has the explicit inverse $aI-bQ$. It is a surjective isometry, so it preserves Cauchy limits. The quadratic also restricts nonzero eigenvectors to two signed frequencies.",
+    "inputs": "A complete complex Hilbert space, skew $Q$, and exact return of $T=aI+bQ$; scalar conclusions for the frequency statements.",
+    "fol": "\\begin{gathered}\nS=aI-bQ,\\qquad ST=TS=I,\\\\\n\\operatorname{Ret}(T)\\land Q^*=-Q\\Rightarrow\n\\operatorname{Surj}(T)\\land\\operatorname{Isom}(T),\\\\\n\\operatorname{Cauchy}(x_j)\\Rightarrow\\exists x\\;\n[x_j\\to x\\land Tx_j\\to Tx],\\\\\nQv=irv\\land v\\ne0\\Rightarrow r=\\omega\\lor r=-\\omega.\n\\end{gathered}",
+    "proof": "The two polynomials in $Q$ commute, so the one-sided Gram identity gives both inverse products. Completeness supplies the limit; isometry supplies continuity. Applying $Q^2=-\\omega^2I$ to an eigenvector gives $r^2=\\omega^2$.",
+    "boundary": "Frequency restriction does not count eigenvector multiplicities. These are results on the specified Hilbert space; an intrinsic spatial covering needs a point map, addressed next.",
+    "question": "Which geometric space is the domain of the return map when we invoke completeness?",
+    "step": 25,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/GeometricReturn.lean",
+        "module": "GeometricReturn",
+        "kind": "theorem",
+        "name": "two_sided_inverse_of_return",
+        "line": 105
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/GeometricReturn.lean",
+        "module": "GeometricReturn",
+        "kind": "theorem",
+        "name": "endpoint_of_scalar_conclusions",
+        "line": 156
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/GeometricReturn.lean",
+        "module": "GeometricReturn",
+        "kind": "theorem",
+        "name": "signed_rates_of_scalar_conclusions",
+        "line": 185
+      }
+    ]
+  },
+  {
+    "title": "Exact point kernels, metrics, and a covering",
+    "refs": [
+      [
+        "KernelGeometryCover",
+        "MetricFromKernel"
+      ],
+      [
+        "KernelGeometryCover",
+        "surjective_covering_of_exact_kernel"
+      ],
+      [
+        "KernelGeometryCover",
+        "CH2_surjective_covering"
+      ]
+    ],
+    "purpose": "A shared distance readout converts exact point-kernel preservation into an isometry. A complete isometric copy with local charts has closed and open image; connectedness then gives a surjective covering.",
+    "inputs": "Metric spaces $M,N$ with $M$ complete and nonempty, $N$ connected; a map $f$; the same distance readout $r$ for both kernels; exact kernel preservation; and $f$ a local homeomorphism.",
+    "fol": "\\begin{gathered}\n\\forall x,y\\;d_M(x,y)=r(k_M(x,x),k_M(x,y),k_M(y,x),k_M(y,y)),\\\\\n\\text{the same relation on }N,\\qquad\n\\forall x,y\\;k_N(fx,fy)=k_M(x,y),\\\\\n\\Longrightarrow\\operatorname{Isom}(f),\\\\\n\\operatorname{Complete}(M)\\land\\operatorname{Connected}(N)\n\\land\\operatorname{LocalHomeo}(f)\\\\\n\\Longrightarrow\\operatorname{Surj}(f)\\land\\operatorname{Cover}(f).\n\\end{gathered}",
+    "proof": "Isometry gives closed image from completeness; local homeomorphism gives open image. A nonempty clopen subset of a connected target is the whole target. Because this map is globally isometric, the resulting cover is one-sheeted.",
+    "boundary": "The specialized CH$^2$ theorem transports this result through a supplied global chart $M\\simeq\\mathrm{CH2Ball}$. It does not construct an arbitrary state's intrinsic CH$^2$ geometry from one local patch. Step 28 supplies the charts for the explicit canonical return.",
+    "question": "Which of these geometric inputs belong to the explicit canonical construction, and which still need identification for an arbitrary admitted state?",
+    "step": 26,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryCover.lean",
+        "module": "KernelGeometryCover",
+        "kind": "def",
+        "name": "MetricFromKernel",
+        "line": 115
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryCover.lean",
+        "module": "KernelGeometryCover",
+        "kind": "theorem",
+        "name": "surjective_covering_of_exact_kernel",
+        "line": 138
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryCover.lean",
+        "module": "KernelGeometryCover",
+        "kind": "theorem",
+        "name": "CH2_surjective_covering",
+        "line": 342
+      }
+    ]
+  },
+  {
+    "title": "Existing bridges discharge actual-action geometry inputs",
+    "refs": [
+      [
+        "KernelGeometryBridge",
+        "actual_local_geometry_of_scalar_action"
+      ],
+      [
+        "KernelGeometryBridge",
+        "admitted_covering_of_scalar_action"
+      ],
+      [
+        "KernelGeometryBridge",
+        "admitted_covering_of_stable_presentations"
+      ]
+    ],
+    "purpose": "For a verified scalar action on the same state Hilbert space, the code derives differentiability, local metric preservation, and an admitted covering. The predecessor clause supplies onto-ness. A stable analytic pair formula can supply the required action formula.",
+    "inputs": "Independently established scalar conclusions for $T$; an actual local formula $O(x,K_0,Tx)$ for the differential result; that formula on all admitted states plus a branch for the covering result. The analytic variant adds \\texttt{Realizes} and the stable pair formula.",
+    "fol": "\\begin{gathered}\n\\operatorname{SC}\\land\\operatorname{Near}_s(O(x,K_0,Tx))\n\\Rightarrow DF(s)=T\\land\\operatorname{LocalMetric}(F,s),\\\\\n\\operatorname{SC}\\land\\operatorname{Branch}\\land\n\\forall s\\,[A(s)\\Rightarrow O(s,K_0,Ts)]\\\\\n\\Rightarrow\\operatorname{Surj}(F|_A)\\land\\operatorname{Cover}(F|_A),\\\\\n\\operatorname{Realizes}\\land\\operatorname{Stable}(s,(K_0,Ts))\n\\Rightarrow O(s,K_0,Ts).\n\\end{gathered}",
+    "proof": "The scalar return is a linear isometry with explicit inverse. Its verified formula identifies it with $F$. On the admitted subtype, prior production gives surjectivity, and a surjective isometry is a covering.",
+    "boundary": "No extra completeness or openness assumption on the admitted subset is required for this covering route. The formula linking the operator to the actual action remains essential; stable existence alone does not compute that formula.",
+    "question": "Can this verified action bridge replace the supplied metric and covering inputs in the chosen realization?",
+    "step": 27,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "actual_local_geometry_of_scalar_action",
+        "line": 85
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "admitted_covering_of_scalar_action",
+        "line": 124
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "admitted_covering_of_stable_presentations",
+        "line": 151
+      }
+    ]
+  },
+  {
+    "title": "The canonical ball return has its own charts and cover",
+    "refs": [
+      [
+        "KernelGeometryBridge",
+        "ballReturn"
+      ],
+      [
+        "KernelGeometryBridge",
+        "ballReturn_kernelSection"
+      ],
+      [
+        "KernelGeometryBridge",
+        "CH2Return_distance"
+      ],
+      [
+        "KernelGeometryBridge",
+        "CH2_recursive_covering"
+      ]
+    ],
+    "purpose": "A complex-linear isometry restricts to an explicit bijective isometry of the unit ball. Its inverse supplies local charts and a covering. The same map preserves the canonical kernel, its sections, and a fixed distance readout, including through recursive compositions.",
+    "inputs": "A complex-linear isometry $U$ on the coordinate space. For \\texttt{CH2Return}, scalar conclusions act specifically on \\texttt{Chart 1}, which is $\\mathbb C^2$.",
+    "fol": "\\begin{gathered}\nF_U:B\\simeq B,\\qquad F_U(z)=Uz,\\\\\n\\forall z,w\\;k_m(F_Uz,F_Uw)=k_m(z,w),\\\\\n\\forall z,w\\;k_m(w,F_Uz)=k_m(F_U^{-1}w,z),\\\\\n\\operatorname{Cover}(F_U),\\qquad\nd_{\\mathrm{CH2}}(F_Uz,F_Uw)=d_{\\mathrm{CH2}}(z,w),\\\\\n\\forall n\\;\\operatorname{Cover}(F_{U_{n-1}}\\circ\\cdots\\circ F_{U_0}).\n\\end{gathered}",
+    "proof": "Norm preservation establishes forward and inverse membership in the ball. Inner-product preservation gives kernel equality. Substitution gives the kernel-section relation and preservation of every fixed readout of the four kernel values.",
+    "boundary": "The CH$^2$ readout is a defined distance expression; this file does not construct its complete intrinsic metric-space instance. The generic ball construction works in other dimensions too. Its CH$^2$ specialization proves existence of that return, not uniqueness among all DRK realizations.",
+    "question": "What connects this coordinate-ball return to the intrinsic evaluation geometry carried by $\\Sigma$?",
+    "step": 28,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "def",
+        "name": "ballReturn",
+        "line": 175
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "ballReturn_kernelSection",
+        "line": 224
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "CH2Return_distance",
+        "line": 269
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/KernelGeometryBridge.lean",
+        "module": "KernelGeometryBridge",
+        "kind": "theorem",
+        "name": "CH2_recursive_covering",
+        "line": 284
+      }
+    ]
+  },
+  {
+    "title": "The vertical center and horizontal dimension",
+    "refs": [
+      [
+        "BoundaryTest",
+        "central_iff_horizontal_zero"
+      ],
+      [
+        "BoundaryTest",
+        "invariant_real_linear_readout_zero"
+      ],
+      [
+        "BoundaryTest",
+        "ch3_center_test"
+      ]
+    ],
+    "purpose": "The boundary test computes the center of the model $E\\times\\mathbb R$ with its Heisenberg bracket. Unitary rotations preserve the bracket and fix the real vertical axis. This checks the phase/horizontal distinction inside the complex model.",
+    "inputs": "A complex inner-product space $E$ and the chosen bracket $[(x,t),(y,s)]=(0,2\\operatorname{Im}\\langle x,y\\rangle)$.",
+    "fol": "\\begin{gathered}\n\\forall x,t\\;[\\operatorname{Central}(x,t)\\leftrightarrow x=0],\\\\\n\\forall U,a,b\\;[\\operatorname{Unitary}(U)\\Rightarrow\n[\\operatorname{rot}_U a,\\operatorname{rot}_U b]=\\operatorname{rot}_U[a,b]],\\\\\n\\forall U,t\\;[\\operatorname{Unitary}(U)\\Rightarrow\\operatorname{rot}_U(0,t)=(0,t)],\\\\\nE=\\mathbb C^2\\Rightarrow\n\\dim_{\\mathbb C}E=2\\land\\operatorname{Center}(E\\times\\mathbb R)=\\{0\\}\\times\\mathbb R.\n\\end{gathered}",
+    "proof": "Pair a proposed nonzero horizontal central vector with $ix$; the bracket gives $2\\|x\\|^2$, a contradiction. Unitary invariance follows from inner-product preservation.",
+    "boundary": "This model has a single real center in every horizontal complex dimension. Thus its center calculation does not by itself select $n=2$. The full rank-one real/complex/quaternionic/octonionic classification is not constructed in this active module.",
+    "question": "Where is the actual DRK boundary identified with this model before applying a family classification?",
+    "step": 29,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/BoundaryTest.lean",
+        "module": "BoundaryTest",
+        "kind": "theorem",
+        "name": "central_iff_horizontal_zero",
+        "line": 63
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/BoundaryTest.lean",
+        "module": "BoundaryTest",
+        "kind": "theorem",
+        "name": "invariant_real_linear_readout_zero",
+        "line": 86
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/BoundaryTest.lean",
+        "module": "BoundaryTest",
+        "kind": "theorem",
+        "name": "ch3_center_test",
+        "line": 102
+      }
+    ]
+  },
+  {
+    "title": "Radial normalization tests",
+    "refs": [
+      [
+        "BallNormalization",
+        "normalized_radial_mass"
+      ],
+      [
+        "BallNormalization",
+        "raw_radial_cutoff"
+      ],
+      [
+        "BallNormalization",
+        "raw_radial_cutoff_tendsto_atTop"
+      ]
+    ],
+    "purpose": "These scalar integrals distinguish a normalized radial mass from a raw divergent cutoff. They are explicit tests relevant to proposed ball measures.",
+    "inputs": "A natural number $n$ and cutoff $0\\le a<1$. Relating these one-variable integrals to an actual multivariable kernel measure requires the appropriate polar-coordinate calculation.",
+    "fol": "\\begin{gathered}\n\\forall n\\in\\mathbb N\\;\\int_0^1(n+1)t^n\\,dt=1,\\\\\n\\forall n,a\\;[0\\le a<1\\Rightarrow\n\\int_0^a\\frac{t^n}{(1-t)^{n+2}}\\,dt\n=\\frac{1}{n+1}\\left(\\frac{a}{1-a}\\right)^{n+1}],\\\\\n\\forall n\\;\\lim_{R\\to\\infty}\\frac{R^{n+1}}{n+1}=+\\infty.\n\\end{gathered}",
+    "proof": "Differentiate the displayed primitive and use the fundamental theorem of calculus. Substitute $a=R/(1+R)$ to prove divergence.",
+    "boundary": "The divergence occurs for every $n$ in this test. It is not a proof that only CH$^3$ fails, nor a complete multivariable Bergman reproduction calculation. The normalized integral is a mathematical identity, not permission for post-return normalization.",
+    "question": "Which integral in the actual action is represented by each radial test?",
+    "step": 30,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/BallNormalization.lean",
+        "module": "BallNormalization",
+        "kind": "theorem",
+        "name": "normalized_radial_mass",
+        "line": 20
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/BallNormalization.lean",
+        "module": "BallNormalization",
+        "kind": "theorem",
+        "name": "raw_radial_cutoff",
+        "line": 56
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/BallNormalization.lean",
+        "module": "BallNormalization",
+        "kind": "theorem",
+        "name": "raw_radial_cutoff_tendsto_atTop",
+        "line": 76
+      }
+    ]
+  },
+  {
+    "title": "The scalar Riesz absorber is an optional route",
+    "refs": [
+      [
+        "ScalarResponse",
+        "unique_correction"
+      ],
+      [
+        "ScalarResponse",
+        "remainder_in_kernel"
+      ],
+      [
+        "ScalarResponse",
+        "exhaustion_of_metric_preserving_correction"
+      ]
+    ],
+    "purpose": "A nonzero real linear readout has a unique correction on its Riesz normal line. This separates balancing one scalar from exhausting the entire response.",
+    "inputs": "A real Hilbert space and nonzero continuous linear readout $r$; $n$ is its Riesz vector, $L=\\mathbb Rn$, and $C_r(a)=a n/\\|n\\|^2$. For exhaustion, $L\\subseteq V$ and norm preservation of the entire correction on $V$ are supplied.",
+    "fol": "\\begin{gathered}\n\\forall a\\;\\exists!v\\in L\\;(r(v)=a),\\\\\n\\forall v\\;r(v-C_r(r(v)))=0,\\\\\nL\\subseteq V\\land\\forall v\\in V\\;(\\|C_r(r(v))\\|=\\|v\\|)\n\\Rightarrow V=L.\n\\end{gathered}",
+    "proof": "The Riesz formula evaluates the normal-line correction exactly. The remainder lies in the orthogonal kernel. Pythagoras shows that preserving the full norm forces this remainder to vanish.",
+    "boundary": "This route is proved but is not needed for the inverse-polynomial C7 argument. A scalar readout can miss a nonzero vector; exact scalar balance alone is not the norm-preserving correction hypothesis.",
+    "question": "Does this route describe the actual evaluator, or should it remain a diagnostic lemma?",
+    "step": 31,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/ScalarResponse.lean",
+        "module": "ScalarResponse",
+        "kind": "theorem",
+        "name": "unique_correction",
+        "line": 81
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ScalarResponse.lean",
+        "module": "ScalarResponse",
+        "kind": "theorem",
+        "name": "remainder_in_kernel",
+        "line": 89
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ScalarResponse.lean",
+        "module": "ScalarResponse",
+        "kind": "theorem",
+        "name": "exhaustion_of_metric_preserving_correction",
+        "line": 98
+      }
+    ]
+  },
+  {
+    "title": "Earlier quadratic and metric routes",
+    "refs": [
+      [
+        "QuadraticReturn",
+        "complex_classification"
+      ],
+      [
+        "QuadraticEuler",
+        "dimension_two_of_cyclic_response"
+      ],
+      [
+        "MetricReturn",
+        "complex_classification_of_metric"
+      ]
+    ],
+    "purpose": "The earlier route starts from a two-dimensional real algebra generated by $Q$. A positive periodic return or suitable metric-preserving flow classifies it as complex. Cyclic action then gives a one-dimensional complex response.",
+    "inputs": "A nontrivial complete commutative real normed algebra $\\mathcal A$ with $\\dim_{\\mathbb R}\\mathcal A=2$ and $Q$ generating it; a positive period for the periodic route, or the stated nonzero metric-response data for the metric route; cyclicity for the response dimension.",
+    "fol": "\\begin{gathered}\n\\dim_{\\mathbb R}\\mathcal A=2\\land\\operatorname{Generates}(Q,\\mathcal A)\n\\land\\exists\\tau>0\\;e^{\\tau Q}=I\n\\Rightarrow\\mathcal A\\simeq_{\\mathbb R\\text{-alg}}\\mathbb C,\\\\\nu\\ne0\\land\\forall v\\in V\\;\\exists q\\in\\mathcal A\\;(qu=v)\n\\Rightarrow\\dim_{\\mathbb C}V=1.\n\\end{gathered}",
+    "proof": "A generated two-dimensional algebra has a quadratic relation. Periodicity rules out the real-root alternatives; the metric route forces the negative relation using preserved norms. An algebra equivalence then supplies the complex action.",
+    "boundary": "The newer Gram route derives the two-dimensional generated algebra in Step 15. It therefore does not need to inherit the old algebra-dimension premise. The earlier route remains useful as an independent result, rather than an extra requirement on the new proof.",
+    "question": "Which earlier lemmas should remain on the main path, and which should be supporting alternatives?",
+    "step": 32,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/QuadraticReturn.lean",
+        "module": "QuadraticReturn",
+        "kind": "theorem",
+        "name": "complex_classification",
+        "line": 231
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/QuadraticEuler.lean",
+        "module": "QuadraticEuler",
+        "kind": "theorem",
+        "name": "dimension_two_of_cyclic_response",
+        "line": 164
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/MetricReturn.lean",
+        "module": "MetricReturn",
+        "kind": "theorem",
+        "name": "complex_classification_of_metric",
+        "line": 98
+      }
+    ]
+  },
+  {
+    "title": "Recursive detection and the idempotence diagnostic",
+    "refs": [
+      [
+        "RecursiveResponse",
+        "future_failure_excludes_variation"
+      ],
+      [
+        "RecursiveJoint",
+        "recursive_detection_iff_cyclicity"
+      ],
+      [
+        "SectionRecursion",
+        "recursive_domain_iff_fixed"
+      ],
+      [
+        "ResponseGap",
+        "extra_balances_forever"
+      ]
+    ],
+    "purpose": "Recursive constraints reject a direction if some future evaluation detects it. The code also checks when this detection assumption is already equivalent to exhaustion, and when an idempotent update prevents state evolution on a predecessor-closed domain.",
+    "inputs": "For detection, constraints $g=c$ on admitted states with derivatives $C_x$, and differentiable actual transport. For idempotence, $F^2=F$. The response-gap construction tests selected abstract interfaces only.",
+    "fol": "\\begin{gathered}\n\\operatorname{AV}(s,v)\\Rightarrow\\forall n\\;C_{s_n}M_nv=0,\\\\\n(\\exists n\\;C_{s_n}M_nv\\ne0)\\Rightarrow\\neg\\operatorname{AV}(s,v),\\\\\nF^2=F\\Rightarrow\n[F(A)=A\\leftrightarrow\\forall s\\in A\\;F(s)=s].\n\\end{gathered}",
+    "proof": "Differentiate an admitted constraint along the iterated curve. For idempotence, write an admitted state as a predecessor's output and apply $F^2=F$. The explicit half-turn example separately exhibits an extra direction that balances at every step in a weaker model.",
+    "boundary": "The future-detection premise must be proved by the actual evaluator; recursion alone does not supply it. The half-turn model is not established as a realization of the full intended geometric datum. It diagnoses which interface clauses do or do not force exhaustion.",
+    "question": "Does our selected action evolve content, and what concrete evaluation detects any forbidden extra boundary response?",
+    "step": 33,
+    "sources": [
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/RecursiveResponse.lean",
+        "module": "RecursiveResponse",
+        "kind": "theorem",
+        "name": "future_failure_excludes_variation",
+        "line": 209
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/RecursiveJoint.lean",
+        "module": "RecursiveJoint",
+        "kind": "theorem",
+        "name": "recursive_detection_iff_cyclicity",
+        "line": 68
+      },
+      {
+        "path": "Drk/Papers/DistinguishedReproducingKernel/SectionRecursion.lean",
+        "module": "SectionRecursion",
+        "kind": "theorem",
+        "name": "recursive_domain_iff_fixed",
+        "line": 31
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ResponseGap.lean",
+        "module": "ResponseGap",
+        "kind": "theorem",
+        "name": "extra_balances_forever",
+        "line": 211
+      }
+    ]
+  },
+  {
+    "title": "What a complete selection theorem must connect",
+    "refs": [
+      [
+        "JointResponse",
+        "Requirements"
+      ],
+      [
+        "JointResponse",
+        "NecessityTarget"
+      ],
+      [
+        "ConjunctiveReturn",
+        "C7FromFullConjunction"
+      ],
+      [
+        "C7Euler",
+        "boundary_selection_of_return_c7"
+      ]
+    ],
+    "purpose": "The C1--C7 interface names requirements as predicates. A definition of their necessity is a target statement; the substantive results above provide particular implications toward it. A complete selection proof must use the same realization objects all the way through.",
+    "inputs": "A realization sort $\\mathcal R$, datum predicate $D$, and the seven requirement predicates. The selected geometry predicate must refer to the intrinsic space of that realization, with its maintained kernel, measure, and operator.",
+    "fol": "\\begin{gathered}\n\\operatorname{NecessityTarget}\\leftrightarrow\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\bigwedge_{j=1}^{7}C_j(r)],\\\\\n\\text{selection target: }\\quad\n\\forall r\\in\\mathcal R\\;[D(r)\\Rightarrow\\operatorname{GeomCH2}(r)],\\\\\n\\text{existence target: }\\quad\n\\exists r\\in\\mathcal R\\;[D(r)\\land\\operatorname{GeomCH2}(r)].\n\\end{gathered}",
+    "proof": "The existing chain proves exact return, recursive balance, the quadratic and Euler algebra, the C7 contradiction, conditional boundary dimension, and concrete covering bridges. To compose them into the displayed target, identify the actual evaluation with the two-term boundary return, identify its complete absorber with the generated line, and connect that same boundary to the geometric classification and count.",
+    "boundary": "These are connection obligations visible in the current signatures, not proposed extra axioms. This review found no single active theorem discharging the complete displayed selection and realization targets from \\texttt{ClosureProposal} alone. Each obligation should be matched to an existing proof or a specific construction before new premises are introduced.",
+    "question": "After agreeing on Steps 01--02, which existing theorem should provide the first concrete realization bridge?",
+    "step": 34,
+    "sources": [
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "structure",
+        "name": "Requirements",
+        "line": 30
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/JointResponse.lean",
+        "module": "JointResponse",
+        "kind": "def",
+        "name": "NecessityTarget",
+        "line": 51
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/ConjunctiveReturn.lean",
+        "module": "ConjunctiveReturn",
+        "kind": "def",
+        "name": "C7FromFullConjunction",
+        "line": 32
+      },
+      {
+        "path": "Drk/Papers/NoFreeParameters/C7Euler.lean",
+        "module": "C7Euler",
+        "kind": "theorem",
+        "name": "boundary_selection_of_return_c7",
+        "line": 217
+      }
+    ]
+  }
+]
