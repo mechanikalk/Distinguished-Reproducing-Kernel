@@ -10,6 +10,7 @@ open Drk.FPL.IntrinsicPhaseSuccessor Drk.FPL.GlobalReturnSuccessor
 #print axioms intrinsic_domain_conjugacy
 #print axioms intrinsic_section_covariance
 #print axioms intrinsic_presentation_covariance
+#print axioms intrinsic_fixed_input_presentation_covariance
 #print axioms intrinsic_returned_kernel_covariance
 #print axioms intrinsic_transport_determinant
 #print axioms intrinsic_phase_covariance
@@ -37,3 +38,27 @@ example (U : Matrix (Fin 3) (Fin 3) ℂ) (hU : U.conjTranspose * U = 1)
         (Drk.FPL.KernelSectionTransport.pullback
           (Drk.FPL.CommutatorSelection.tangentGenerator ![1,0,0] ![0,1,0]) f) :=
   intrinsic_section_covariance U hU ![1,0,0] ![0,1,0] f
+
+-- A fixed packet gives same-input allowedness in dimension three, but the
+-- evaluated matrix still uses BOTH moved vectors; no fixed-v premise is hidden.
+example (compact : Bool) {Index : Type*} (δ : ℂ) (a : Fin 3) (c : Index → ℂ)
+    (U : Matrix (Fin 3) (Fin 3) ℂ) (hU : U.conjTranspose * U = 1)
+    (hdet : U.det = 1)
+    (ha : U.mulVec (Drk.FPL.SymmetricCandidateStates.coordinateAnchor a) =
+      Drk.FPL.SymmetricCandidateStates.coordinateAnchor a)
+    (u v : Fin 3 → ℂ)
+    (e : Drk.FPL.SectionPresentationTransport.Presentation compact 4
+      (Drk.FPL.SymmetricCandidateStates.testPacket compact 3 Index δ a c))
+    (i : Index) :
+    let s := Drk.FPL.SymmetricCandidateStates.testPacket compact 3 Index δ a c
+    let E := Drk.FPL.SectionPresentationTransport.testPacketPresentationEquiv
+      compact Index δ a c U hU hdet ha
+    Drk.FPL.SectionPresentationTransport.evaluate compact 4
+        (Drk.FPL.CommutatorSelection.tangentGenerator (U.mulVec u) (U.mulVec v))
+        (s.content i) (E e i) =
+      Drk.FPL.KernelSectionTransport.pullback U
+        (Drk.FPL.SectionPresentationTransport.evaluate compact 4
+          (Drk.FPL.CommutatorSelection.tangentGenerator u v) (s.content i) (e i)) :=
+  intrinsic_fixed_input_presentation_covariance compact 4 U hU u v _
+    (Drk.FPL.SymmetricCandidateStates.testPacket_stabilizer_fixed
+      compact Index δ a c U hU hdet ha) e i

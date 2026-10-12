@@ -1,0 +1,5 @@
+import Drk.Papers.NoFreeParameters.PrimitiveLineFromPresentations
+
+#print axioms Drk.FPL.PrimitiveLineFromPresentations.line_of_actual_scalar_curve
+#print axioms Drk.FPL.PrimitiveLineFromPresentations.output_line_of_actual_scalar_curve
+#print axioms Drk.FPL.PrimitiveLineFromPresentations.output_line_of_reproductive_scalar_curve

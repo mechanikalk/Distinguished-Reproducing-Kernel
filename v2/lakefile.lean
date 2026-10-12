@@ -9,3 +9,10 @@ require mathlib from git
 
 @[default_target]
 lean_lib Drk where
+
+-- Built explicitly by scripts/check_lean_axioms.py, not by the default target.
+-- Lake tracks each check's complete import graph and replays its axiom reports.
+lean_lib CheckSuite where
+  roots := #[`checks]
+  globs := #[.submodules `checks]
+  moreLeanArgs := #["-j1"]

@@ -1,4 +1,5 @@
 import Drk.Papers.NoFreeParameters.GlobalReturnSuccessor
+import Drk.Papers.NoFreeParameters.BackwardReturnSelection
 import Drk.Papers.NoFreeParameters.RecursiveDefectSelection
 import Drk.Papers.NoFreeParameters.ConjunctiveReturn
 
@@ -12,7 +13,8 @@ carriage identifies the input's internal kernel with the maintained kernel.
 Consequently any nonempty reproductive branch of this constructed action has
 an exactly returned canonical kernel, unitary carrier return, and full
 intrinsic quadratic Q² = -I, before any dimension restriction. The dimension
-and Euler conclusions consume that derived quadratic. The actual-output
+upper bound and Euler conclusions consume that derived quadratic. Dimension
+two also requires the lower-dimensional exclusions. The actual-output
 identity is proved by reduction, not requested as a hypothesis.
 
 The existing CH2 shared successor is a definitional instance of this same
@@ -28,7 +30,7 @@ namespace Drk.FPL.GlobalReturnSelection
 open Drk.DRK KernelJetCarrier CommutatorSelection
 open scoped Matrix.Norms.Operator
 
-abbrev Coordinate (m : ℕ) := Fin (m + 2) → ℂ
+abbrev Coordinate (m : ℕ) := Fin m → ℂ
 abbrev Kernel (m : ℕ) := Coordinate m → Coordinate m → ℂ
 
 variable (compact : Bool) (m : ℕ) (u v : Coordinate m)
@@ -41,7 +43,7 @@ def returnedKernel (s : State) : Kernel m :=
   fun z w => kernelIn s ((tangentGenerator u v).mulVec z)
     ((tangentGenerator u v).mulVec w)
 
-private theorem canonical_nonzero : (kernel compact (m + 3) : Kernel m) ≠ 0 := by
+private theorem canonical_nonzero : (kernel compact (m + 1) : Kernel m) ≠ 0 := by
   intro h
   have h0 := congrFun (congrFun h 0) 0
   cases compact <;> norm_num [kernel, overlap] at h0
@@ -50,7 +52,7 @@ private theorem canonical_nonzero : (kernel compact (m + 3) : Kernel m) ≠ 0 :=
 The returned kernel is calculated from the internal field, not hard-coded. -/
 -- Review role: BRIDGE | GlobalReturnSelection.proposal
 def proposal : ClosureProposal (Kernel m) State where
-  kernel := kernel compact (m + 3)
+  kernel := kernel compact (m + 1)
   kernel_ne_zero := canonical_nonzero compact m
   properlyCarries := fun k s => kernelIn s = k ∧ extra s
   action := fun s => some (returnedKernel m u v kernelIn s, next s)
@@ -73,12 +75,12 @@ computed output to literal return of this same canonical kernel. -/
 theorem canonical_kernel_return_of_reproductive_branch
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
     (B : D.ReproductiveBranch) (z w : Coordinate m) :
-    kernel compact (m + 3) ((tangentGenerator u v).mulVec z)
-      ((tangentGenerator u v).mulVec w) = kernel compact (m + 3) z w := by
+    kernel compact (m + 1) ((tangentGenerator u v).mulVec z)
+      ((tangentGenerator u v).mulVec w) = kernel compact (m + 1) z w := by
   obtain ⟨s, hs⟩ := B.nonempty
   obtain ⟨t, ht⟩ := B.continues hs
-  have hcarry : kernelIn s = kernel compact (m + 3) := (D.carries hs).1
-  have hout : returnedKernel m u v kernelIn s = kernel compact (m + 3) :=
+  have hcarry : kernelIn s = kernel compact (m + 1) := (D.carries hs).1
+  have hout : returnedKernel m u v kernelIn s = kernel compact (m + 1) :=
     congrArg Prod.fst (Option.some.inj ht.2.1)
   simpa only [returnedKernel, hcarry] using congrFun (congrFun hout z) w
 
@@ -89,31 +91,48 @@ theorem unitary_of_reproductive_branch
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
     (B : D.ReproductiveBranch) :
     (tangentGenerator u v).conjTranspose * tangentGenerator u v = 1 :=
-  KernelReturnRigidity.unitary_of_kernel_return compact (m + 3) (by omega)
+  KernelReturnRigidity.unitary_of_kernel_return compact (m + 1) (by omega)
     (tangentGenerator u v)
     (canonical_kernel_return_of_reproductive_branch compact m u v kernelIn extra next D B)
 
 /-- The complete intrinsic generator's scalar quadratic is DERIVED from the
 actual reproductive return before selecting a dimension. The trace term is
-retained, and no companion or independently supplied quadratic is used. -/
+retained, and no companion or independently supplied quadratic is used.
+The calculated finite return is exactly a=0, b=1 in the backwards interface;
+nonzero b is numerical, not inferred from a phase-variation derivative. -/
 -- Review role: MAIN | GlobalReturnSelection.quadratic_of_reproductive_branch
 theorem quadratic_of_reproductive_branch
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
     (B : D.ReproductiveBranch) : tangentGenerator u v * tangentGenerator u v = -1 := by
-  calc
-    _ = -((tangentGenerator u v).conjTranspose * tangentGenerator u v) := by
-      simp only [KernelJetGenerator.tangentGenerator_skew, neg_mul, neg_neg]
-    _ = -1 := by rw [unitary_of_reproductive_branch compact m u v kernelIn extra next D B]
+  have hquad := BackwardReturnSelection.quadratic_of_local_kernel_return
+    compact (m + 1) (by omega) (tangentGenerator u v)
+    (KernelJetGenerator.tangentGenerator_skew u v) (a := 0) (b := 1)
+    (by norm_num) (Filter.Eventually.of_forall (fun z =>
+      Filter.Eventually.of_forall (fun w => by
+        simpa [BackwardReturnSelection.twoTerm] using
+          canonical_kernel_return_of_reproductive_branch compact m u v kernelIn extra next D B z w)))
+  simpa using hquad
 
-/-- One admitted history of this computed action selects dimension two.
-There is no nonzero-generator, output-formula, state-periodicity, determinant,
-covariance or separately supplied quadratic hypothesis. -/
+/-- One admitted history of this computed action bounds the ambient dimension
+by two. Neither a positive dimension nor the exclusion of dimension one is
+hidden in the index type. -/
+-- Review role: MAIN | GlobalReturnSelection.dimension_le_two_of_reproductive_branch
+theorem dimension_le_two_of_reproductive_branch
+    (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
+    (B : D.ReproductiveBranch) : m ≤ 2 := by
+  simpa only [Fintype.card_fin] using
+    QuadraticCommutatorSelection.dimension_le_two u v (-1) (by norm_num)
+      (by simpa using quadratic_of_reproductive_branch compact m u v kernelIn extra next D B)
+
+/-- Exact dimension two follows once the separate lower-dimensional exclusions
+supply `2 ≤ m`. The return and carrier calculation itself only supplies the
+upper bound and places no lower bound in the ambient coordinate type. -/
 -- Review role: MAIN | GlobalReturnSelection.dimension_two_of_reproductive_branch
 theorem dimension_two_of_reproductive_branch
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
-    (B : D.ReproductiveBranch) : m + 2 = 2 := by
-  exact QuadraticCommutatorSelection.dimension_two u v (-1) (by norm_num)
-    (by simpa using quadratic_of_reproductive_branch compact m u v kernelIn extra next D B)
+    (B : D.ReproductiveBranch) (hm : 2 ≤ m) : m = 2 := by
+  exact Nat.le_antisymm
+    (dimension_le_two_of_reproductive_branch compact m u v kernelIn extra next D B) hm
 
 /-- The same derived intrinsic quadratic supplies the existing Euler formula
 for its matrix exponential. This is a downstream flow calculation, not a
@@ -123,7 +142,7 @@ theorem exponential_formula_of_reproductive_branch
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
     (B : D.ReproductiveBranch) (t : ℝ) :
     NormedSpace.exp (t • tangentGenerator u v) =
-      Real.cos t • (1 : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ) +
+      Real.cos t • (1 : Matrix (Fin m) (Fin m) ℂ) +
         Real.sin t • tangentGenerator u v := by
   simpa [ConjunctiveReturn.normalized] using
     ConjunctiveReturn.exponential_formula (tangentGenerator u v) (w := 1)
@@ -153,19 +172,18 @@ theorem euler_half_return_of_reproductive_branch
 /-- Every higher-dimensional member of this same construction has no nonempty
 reproductive branch, regardless of the additional whole-state update. -/
 -- Review role: MAIN | GlobalReturnSelection.higher_dimension_no_branch
-theorem higher_dimension_no_branch
-    (u v : Coordinate (m + 1)) (kernelIn : State → Kernel (m + 1))
-    (D : (proposal compact (m + 1) u v kernelIn extra next).AdmittedDomain) :
+theorem higher_dimension_no_branch (hm : 2 < m)
+    (D : (proposal compact m u v kernelIn extra next).AdmittedDomain) :
     ¬ D.ReproductiveBranch := by
   intro B
-  have hd := dimension_two_of_reproductive_branch compact (m + 1) u v kernelIn extra next D B
+  have hd := dimension_le_two_of_reproductive_branch compact m u v kernelIn extra next D B
   omega
 
 /-- The concrete CH2 successor is this constructor's dimension-two instance,
 with exactly the same carried kernel, frame predicate and whole-state update. -/
 -- Review role: BRIDGE | GlobalReturnSelection.ch2_proposal
 theorem ch2_proposal (Index : Type*) (δ : ℂ) (ν : GlobalReturnSuccessor.Vec) :
-    proposal compact 0 ν (CarriedAnchorFrame.companion δ ν)
+    proposal compact 2 ν (CarriedAnchorFrame.companion δ ν)
       (GlobalReturnSuccessor.State.kernelIn (compact := compact) (Index := Index))
       GlobalReturnSuccessor.ValidFrame
       (GlobalReturnSuccessor.step compact Index δ ν) =
@@ -177,7 +195,7 @@ branch; no existence of a higher-dimensional branch is assumed. -/
 -- Review role: BRIDGE | GlobalReturnSelection.ch2_branch
 theorem ch2_branch (Index : Type*) (δ : ℂ) (ν : GlobalReturnSuccessor.Vec)
     (hδ : ‖δ‖ = 1) (hν : ∑ i, Complex.normSq (ν i) = 1) :
-    ∃ D : (proposal compact 0 ν (CarriedAnchorFrame.companion δ ν)
+    ∃ D : (proposal compact 2 ν (CarriedAnchorFrame.companion δ ν)
       (GlobalReturnSuccessor.State.kernelIn (compact := compact) (Index := Index))
       GlobalReturnSuccessor.ValidFrame
       (GlobalReturnSuccessor.step compact Index δ ν)).AdmittedDomain,

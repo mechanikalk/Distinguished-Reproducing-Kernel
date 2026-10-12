@@ -129,6 +129,11 @@ cd /Users/socrates/projects/physics/fpl/v2
 make check
 ```
 
+Lean checks are incremental: unchanged compiled checks are reused, and their
+axiom reports are revalidated on every run. Use `make check-fresh` to recompile
+all registered checks. See [incremental checking](docs/incremental-lean-checks.md)
+for targeted checks, worker settings, and cache validation.
+
 ## Research direction
 
 The FPL target starts from **the DRK datum**. At the author's latest direction,

@@ -36,7 +36,7 @@ variable (compact : Bool) (m : ℕ)
     (P : ClosureProposal (Kernel m) State) (hreal : Analytic.Realizes A l P)
     (C : KernelCarriage P) (D : P.AdmittedDomain) (B : D.ReproductiveBranch)
     {s : State} (hs : D.admitted s)
-    (hcanonical : C.kernelIn s = kernel compact (m + 3))
+    (hcanonical : C.kernelIn s = kernel compact (m + 1))
     (j : ℕ) (p : A.presentation (orbit P j s)) (u v : Coordinate m)
     (hcalc : ∀ z w, Tendsto
       (fun i => (A.value (orbit P j s) p i).1 z w) l
@@ -50,15 +50,15 @@ same exact canonical kernel. Only one presentation at one actual future event
 is calculated; neither a separate action formula nor a successor is supplied. -/
 -- Review role: BRIDGE | GeneratedPresentationSelection.canonical_return_of_future_presentation
 theorem canonical_return_of_future_presentation (z w : Coordinate m) :
-    kernel compact (m + 3) ((tangentGenerator u v).mulVec z)
-      ((tangentGenerator u v).mulVec w) = kernel compact (m + 3) z w := by
+    kernel compact (m + 1) ((tangentGenerator u v).mulVec z)
+      ((tangentGenerator u v).mulVec w) = kernel compact (m + 1) z w := by
   have hstable := ((hreal _ _).mp (orbit_output P D B hs j)) p
   have heval : Continuous (fun output : Kernel m × State => output.1 z w) :=
     (continuous_apply w).comp ((continuous_apply z).comp continuous_fst)
   have he := tendsto_nhds_unique ((heval.tendsto _).comp hstable) (hcalc z w)
   have hcarried : C.kernelIn (orbit P j s) = P.kernel :=
     C.kernelIn_eq D (orbit_admitted P D B hs j)
-  have hcanonical' : P.kernel = kernel compact (m + 3) :=
+  have hcanonical' : P.kernel = kernel compact (m + 1) :=
     (C.kernelIn_eq D hs).symm.trans hcanonical
   simpa only [hcarried, hcanonical'] using he.symm
 
@@ -67,7 +67,7 @@ and exact reproductive return, before imposing any dimension restriction. -/
 -- Review role: BRIDGE | GeneratedPresentationSelection.quadratic_of_future_presentation
 theorem quadratic_of_future_presentation :
     tangentGenerator u v * tangentGenerator u v = -1 := by
-  have hunitary := KernelReturnRigidity.unitary_of_kernel_return compact (m + 3)
+  have hunitary := KernelReturnRigidity.unitary_of_kernel_return compact (m + 1)
     (by omega) (tangentGenerator u v)
     (canonical_return_of_future_presentation compact m A l P hreal C D B hs
       hcanonical j p u v hcalc)
@@ -76,14 +76,21 @@ theorem quadratic_of_future_presentation :
       simp only [KernelJetGenerator.tangentGenerator_skew, neg_mul, neg_neg]
     _ = -1 := by rw [hunitary]
 
-/-- One admitted history and one calculated presentation select dimension two
-within this full intrinsic return calculation. Nonzero Q, trace balance and
-the quadratic are conclusions of the same return, not extra inputs. -/
--- Review role: MAIN | GeneratedPresentationSelection.dimension_two_of_future_presentation
-theorem dimension_two_of_future_presentation : m + 2 = 2 := by
-  exact QuadraticCommutatorSelection.dimension_two u v (-1) (by norm_num)
+/-- One calculated future presentation bounds arbitrary ambient dimension.
+No lower-dimensional exclusion is built into the coordinate type. -/
+-- Review role: MAIN | GeneratedPresentationSelection.dimension_le_two_of_future_presentation
+theorem dimension_le_two_of_future_presentation : m ≤ 2 := by
+  have h := QuadraticCommutatorSelection.dimension_le_two u v (-1) (by norm_num)
     (by simpa using (quadratic_of_future_presentation compact m A l P hreal C D B hs
       hcanonical j p u v hcalc))
+  simpa using h
+
+/-- Retain the original dimension-two endpoint with the candidate lower bound
+explicit; the quadratic and upper bound are calculated from the same event. -/
+-- Review role: MAIN | GeneratedPresentationSelection.dimension_two_of_future_presentation
+theorem dimension_two_of_future_presentation (hm : 2 ≤ m) : m = 2 :=
+  Nat.le_antisymm (dimension_le_two_of_future_presentation compact m A l P hreal C D B hs
+    hcanonical j p u v hcalc) hm
 
 omit hcalc in
 /-- On the admitted branch every presentation already returns the same K.
@@ -94,8 +101,8 @@ theorem presentation_limit_iff_kernel_return :
     (∀ z w, Tendsto (fun i => (A.value (orbit P j s) p i).1 z w) l
       (𝓝 (C.kernelIn (orbit P j s)
         ((tangentGenerator u v).mulVec z) ((tangentGenerator u v).mulVec w)))) ↔
-    (∀ z w, kernel compact (m + 3) ((tangentGenerator u v).mulVec z)
-      ((tangentGenerator u v).mulVec w) = kernel compact (m + 3) z w) := by
+    (∀ z w, kernel compact (m + 1) ((tangentGenerator u v).mulVec z)
+      ((tangentGenerator u v).mulVec w) = kernel compact (m + 1) z w) := by
   constructor
   · intro hc
     exact canonical_return_of_future_presentation compact m A l P hreal C D B hs
@@ -106,7 +113,7 @@ theorem presentation_limit_iff_kernel_return :
       (continuous_apply w).comp ((continuous_apply z).comp continuous_fst)
     have hcarried : C.kernelIn (orbit P j s) = P.kernel :=
       C.kernelIn_eq D (orbit_admitted P D B hs j)
-    have hcanonical' : P.kernel = kernel compact (m + 3) :=
+    have hcanonical' : P.kernel = kernel compact (m + 1) :=
       (C.kernelIn_eq D hs).symm.trans hcanonical
     simpa only [hcarried, hcanonical', hreturn] using
       ((heval.tendsto _).comp hstable)
@@ -129,7 +136,7 @@ theorem presentation_limit_iff_quadratic :
       hcanonical j p u v).mpr
     have hunitary : (tangentGenerator u v).conjTranspose * tangentGenerator u v = 1 := by
       rw [KernelJetGenerator.tangentGenerator_skew, neg_mul, hquad, neg_neg]
-    exact KernelSectionTransport.kernel_unitary_invariant compact (m + 3) _ hunitary
+    exact KernelSectionTransport.kernel_unitary_invariant compact (m + 1) _ hunitary
 
 omit hcalc in
 /-- Even when the event, presentation and intrinsic pair may all be chosen,
@@ -156,19 +163,20 @@ omit hcalc in
 coverage is selection reformulated. The CH2 direction uses the existing
 calculated companion pair; it does not identify an arbitrary successor. -/
 -- Review role: DIAGNOSTIC | GeneratedPresentationSelection.exists_future_presentation_iff_dimension_two
-theorem exists_future_presentation_iff_dimension_two :
+theorem exists_future_presentation_iff_dimension_two (hm : 2 ≤ m) :
     (∃ j, ∃ p : A.presentation (orbit P j s), ∃ u v : Coordinate m,
       ∀ z w, Tendsto (fun i => (A.value (orbit P j s) p i).1 z w) l
         (𝓝 (C.kernelIn (orbit P j s)
           ((tangentGenerator u v).mulVec z) ((tangentGenerator u v).mulVec w)))) ↔
-    m + 2 = 2 := by
+    m = 2 := by
   rw [exists_future_presentation_iff_quadratic_pair compact m A l P hreal C D B hs hcanonical]
   constructor
   · rintro ⟨u', v', hquad⟩
-    exact QuadraticCommutatorSelection.dimension_two u' v' (-1) (by norm_num)
+    have hle := QuadraticCommutatorSelection.dimension_le_two u' v' (-1) (by norm_num)
       (by simpa using hquad)
+    simp only [Fintype.card_fin] at hle
+    omega
   · intro hdim
-    have hm : m = 0 := by omega
     subst m
     let ν : Fin 2 → ℂ := ![1, 0]
     refine ⟨ν, CarriedAnchorFrame.companion 1 ν, ?_⟩
@@ -190,12 +198,12 @@ theorem dimension_two_of_shared_constructor
     (l : Filter I) [NeBot l]
     (hreal : Analytic.Realizes A l (proposal compact m u v kernelIn extra next))
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
-    (B : D.ReproductiveBranch) : m + 2 = 2 := by
+    (B : D.ReproductiveBranch) (hm : 2 ≤ m) : m = 2 := by
   obtain ⟨s, hs⟩ := B.nonempty
   obtain ⟨p⟩ := A.nonempty s
   apply dimension_two_of_future_presentation compact m A l
     (proposal compact m u v kernelIn extra next) hreal
-    (carriage compact m u v kernelIn extra next) D B hs (D.carries hs).1 0 p u v
+    (carriage compact m u v kernelIn extra next) D B hs (D.carries hs).1 0 p u v _ hm
   intro z w
   have hstable := ((hreal s _).mp
     (actual_output compact m u v kernelIn extra next s)) p

@@ -14,6 +14,7 @@ open scoped Matrix.Norms.Operator
 #print axioms exponential_formula_of_reproductive_branch
 #print axioms quarter_return_of_reproductive_branch
 #print axioms euler_half_return_of_reproductive_branch
+#print axioms dimension_le_two_of_reproductive_branch
 #print axioms dimension_two_of_reproductive_branch
 #print axioms higher_dimension_no_branch
 #print axioms ch2_proposal
@@ -21,7 +22,7 @@ open scoped Matrix.Norms.Operator
 
 -- A real surviving branch is supplied by the SAME computed whole-state action.
 private theorem two_survives :
-    ∃ D : (proposal false 0 ![1, 0]
+    ∃ D : (proposal false 2 ![1, 0]
       (Drk.FPL.CarriedAnchorFrame.companion 1 ![1, 0])
       (Drk.FPL.GlobalReturnSuccessor.State.kernelIn
         (compact := false) (Index := Fin 2))
@@ -36,11 +37,11 @@ private theorem two_survives :
 
 -- One generic statement covers CH3, CH4 and every higher member. The
 -- successor may evolve arbitrarily; it cannot repair this first-component defect.
-example (m : ℕ) {State : Type*} (u v : Coordinate (m + 1))
-    (kernelIn : State → Kernel (m + 1)) (extra : State → Prop) (next : State → State)
-    (D : (proposal false (m + 1) u v kernelIn extra next).AdmittedDomain) :
+example (m : ℕ) (hm : 2 < m) {State : Type*} (u v : Coordinate m)
+    (kernelIn : State → Kernel m) (extra : State → Prop) (next : State → State)
+    (D : (proposal false m u v kernelIn extra next).AdmittedDomain) :
     ¬ D.ReproductiveBranch :=
-  higher_dimension_no_branch false m extra next u v kernelIn D
+  higher_dimension_no_branch false m u v kernelIn extra next hm D
 
 -- The constructor preserves an independently evolving second component.
 -- This is an output-equation regression, not an asserted admitted branch.
@@ -88,11 +89,28 @@ variable (compact : Bool) (m : ℕ) (u v : Coordinate m) {State : Type*}
     (D : (proposal compact m u v kernelIn extra next).AdmittedDomain)
     (B : D.ReproductiveBranch)
 
+-- The actual quarter event supplies b=1 in every candidate dimension.
+-- On a nonempty carrier its nonzero quadratic also excludes a zero return,
+-- without a phase-velocity premise or a separately assumed hquad.
+example (hm : 0 < m) :
+    Drk.FPL.BackwardReturnSelection.twoTerm (tangentGenerator u v) 0 1 =
+      tangentGenerator u v ∧ tangentGenerator u v ≠ 0 := by
+  refine ⟨by simp [Drk.FPL.BackwardReturnSelection.twoTerm], ?_⟩
+  intro hz
+  have hquad := quadratic_of_reproductive_branch compact m u v kernelIn extra next D B
+  rw [hz, Matrix.zero_mul] at hquad
+  have hentry := congrArg (fun M => M (⟨0, hm⟩ : Fin m) ⟨0, hm⟩) hquad
+  norm_num at hentry
+
 -- The previously conditional trace endpoint now consumes the DERIVED
--- quadratic from this actual branch, with no new hquad or trace input.
-example : (tangentGenerator u v).trace = 0 ∧ tangentGenerator u v = pairBlock u v := by
+-- quadratic from this actual branch after the lower-dimensional exclusions,
+-- with no new hquad or trace input.
+example (hm : 2 ≤ m) :
+    (tangentGenerator u v).trace = 0 ∧ tangentGenerator u v = pairBlock u v := by
+  have hd := dimension_two_of_reproductive_branch compact m u v kernelIn extra next D B hm
+  subst m
   have hquad : tangentGenerator u v * tangentGenerator u v = (-1 : ℂ) • 1 := by
-    simpa using quadratic_of_reproductive_branch compact m u v kernelIn extra next D B
+    simpa using quadratic_of_reproductive_branch compact 2 u v kernelIn extra next D B
   exact ⟨Drk.FPL.IntrinsicTraceBalance.trace_zero_of_quadratic u v (-1) (by norm_num) hquad,
     Drk.FPL.IntrinsicTraceBalance.generator_eq_pairBlock_of_quadratic
       u v (-1) (by norm_num) hquad⟩
@@ -102,12 +120,12 @@ example : (tangentGenerator u v).trace = 0 ∧ tangentGenerator u v = pairBlock 
 example (w : Coordinate m) :
     Drk.FPL.KernelJetGenerator.generator (tangentGenerator u v)
       (Drk.FPL.KernelJetGenerator.generator (tangentGenerator u v)
-        (Drk.FPL.KernelJetCarrier.jet (m + 3) w)) =
-      -Drk.FPL.KernelJetCarrier.jet (m + 3) w := by
+        (Drk.FPL.KernelJetCarrier.jet (m + 1) w)) =
+      -Drk.FPL.KernelJetCarrier.jet (m + 1) w := by
   rw [Drk.FPL.KernelJetGenerator.generator_intertwines_jet,
     Drk.FPL.KernelJetGenerator.generator_intertwines_jet, Matrix.mulVec_mulVec,
     quadratic_of_reproductive_branch compact m u v kernelIn extra next D B,
     Matrix.neg_mulVec, Matrix.one_mulVec]
-  exact (Drk.FPL.KernelJetCarrier.jetMap (m + 3)).map_neg w
+  exact (Drk.FPL.KernelJetCarrier.jetMap (m + 1)).map_neg w
 
 end Downstream

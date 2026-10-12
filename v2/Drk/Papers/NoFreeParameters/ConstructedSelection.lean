@@ -1,9 +1,11 @@
-import Drk.Papers.NoFreeParameters.GlobalReturnSelection
+import Drk.Papers.NoFreeParameters.ActualGeneratedCarrier
 import Drk.Papers.NoFreeParameters.GeneratedSectionPresentations
 
 /-!
-The explicit dimension-variable intrinsic-return construction has a nonempty
-reproductive branch exactly in complex dimension two. Both signs of the
+The intrinsic-return construction is indexed by its actual dimension m.
+Among candidates with m ≥ 2 it has a nonempty reproductive branch exactly in
+complex dimension two. The upper bound itself includes m=0 and m=1; their
+separate exclusions are connected in ActualGeneratedCarrier. Both signs of the
 canonical chart kernel are covered. No arbitrary abstract DRK action is
 identified with this constructor by this theorem.
 -/
@@ -15,9 +17,22 @@ namespace Drk.FPL.ConstructedSelection
 section DimensionVariable
 open GlobalReturnSelection
 
-/-- One exact event of this calculated action already forces dimension two.
-The recursive branch is sufficient to supply such an event but is not needed
-as a separate premise for this local necessity calculation. -/
+/-- One exact event bounds the arbitrary ambient dimension. The same actual
+kernel return supplies its quadratic; zero and one remain explicit lower cases. -/
+-- Review role: MAIN | ConstructedSelection.dimension_le_two_of_exact_event
+theorem dimension_le_two_of_exact_event (compact : Bool) (m : ℕ)
+    {State : Type*} (u v : Coordinate m) (kernelIn : State → Kernel m)
+    (extra : State → Prop) (next : State → State) {s t : State}
+    (hcarry : (proposal compact m u v kernelIn extra next).properlyCarries
+      (proposal compact m u v kernelIn extra next).kernel s)
+    (hout : (proposal compact m u v kernelIn extra next).action s =
+      some ((proposal compact m u v kernelIn extra next).kernel, t)) : m ≤ 2 := by
+  have hquad := ActualGeneratedCarrier.quadratic_of_actual_output
+    compact m u v kernelIn extra next hcarry.1 hout
+  simpa using QuadraticCommutatorSelection.dimension_le_two u v (-1) (by norm_num) hquad
+
+/-- Retain the original range-restricted endpoint with its lower bound visible.
+The unrestricted carrier theorem above has no such dimension premise. -/
 -- Review role: MAIN | ConstructedSelection.dimension_two_of_exact_event
 theorem dimension_two_of_exact_event (compact : Bool) (m : ℕ)
     {State : Type*} (u v : Coordinate m) (kernelIn : State → Kernel m)
@@ -25,45 +40,26 @@ theorem dimension_two_of_exact_event (compact : Bool) (m : ℕ)
     (hcarry : (proposal compact m u v kernelIn extra next).properlyCarries
       (proposal compact m u v kernelIn extra next).kernel s)
     (hout : (proposal compact m u v kernelIn extra next).action s =
-      some ((proposal compact m u v kernelIn extra next).kernel, t)) : m + 2 = 2 := by
-  have hk : kernelIn s = KernelJetCarrier.kernel compact (m + 3) := hcarry.1
-  have hret : returnedKernel m u v kernelIn s = KernelJetCarrier.kernel compact (m + 3) :=
-    congrArg Prod.fst (Option.some.inj hout)
-  have hinv : ∀ z w : Coordinate m,
-      KernelJetCarrier.kernel compact (m + 3)
-        ((CommutatorSelection.tangentGenerator u v).mulVec z)
-        ((CommutatorSelection.tangentGenerator u v).mulVec w) =
-          KernelJetCarrier.kernel compact (m + 3) z w := by
-    intro z w
-    simpa only [returnedKernel, hk] using congrFun (congrFun hret z) w
-  have hunit := KernelReturnRigidity.unitary_of_kernel_return compact (m + 3) (by omega)
-    (CommutatorSelection.tangentGenerator u v) hinv
-  have hquad : CommutatorSelection.tangentGenerator u v *
-      CommutatorSelection.tangentGenerator u v = -1 := by
-    calc
-      _ = -((CommutatorSelection.tangentGenerator u v).conjTranspose *
-          CommutatorSelection.tangentGenerator u v) := by
-        simp only [KernelJetGenerator.tangentGenerator_skew, neg_mul, neg_neg]
-      _ = -1 := by rw [hunit]
-  exact QuadraticCommutatorSelection.dimension_two u v (-1) (by norm_num)
-    (by simpa using hquad)
+      some ((proposal compact m u v kernelIn extra next).kernel, t))
+    (hm : 2 ≤ m) : m = 2 :=
+  Nat.le_antisymm (dimension_le_two_of_exact_event compact m u v kernelIn extra next hcarry hout) hm
 
-/-- Complete existence-and-necessity statement for the specified constructor.
+/-- Existence and necessity for the specified constructor on the original
+candidate range m ≥ 2, now expressed explicitly.
 The surviving branch is the already implemented whole-state CH2/CP2 successor,
 including its carried kernel, full frame, and indexed section content. -/
 -- Review role: MAIN | ConstructedSelection.reproductive_branch_iff_dimension_two
-theorem reproductive_branch_iff_dimension_two (compact : Bool) (m : ℕ) :
+theorem reproductive_branch_iff_dimension_two (compact : Bool) (m : ℕ) (hm : 2 ≤ m) :
     (∃ (State : Type) (u v : Coordinate m) (kernelIn : State → Kernel m)
       (extra : State → Prop) (next : State → State)
       (D : (proposal compact m u v kernelIn extra next).AdmittedDomain),
-        D.ReproductiveBranch) ↔ m + 2 = 2 := by
+        D.ReproductiveBranch) ↔ m = 2 := by
   constructor
   · rintro ⟨State, u, v, kernelIn, extra, next, D, B⟩
     obtain ⟨s, hs⟩ := B.nonempty
     obtain ⟨t, ht⟩ := B.continues hs
-    exact dimension_two_of_exact_event compact m u v kernelIn extra next (D.carries hs) ht.2.1
-  · intro hm
-    have hm0 : m = 0 := by omega
+    exact dimension_two_of_exact_event compact m u v kernelIn extra next (D.carries hs) ht.2.1 hm
+  · intro hdim
     subst m
     let ν : GlobalReturnSuccessor.Vec := ![1, 0]
     have hν : ∑ i, Complex.normSq (ν i) = 1 := by
@@ -72,6 +68,35 @@ theorem reproductive_branch_iff_dimension_two (compact : Bool) (m : ℕ) :
     exact ⟨GlobalReturnSuccessor.State compact Unit, ν, CarriedAnchorFrame.companion 1 ν,
       GlobalReturnSuccessor.State.kernelIn, GlobalReturnSuccessor.ValidFrame,
       GlobalReturnSuccessor.step compact Unit 1 ν, D, B⟩
+
+/-- Selection over every natural dimension using explicit existing geometric
+certificates: a unit anchor excludes zero and the same generator's trace
+balance excludes one. The backward direction supplies both certificates from
+the constructed CH2/CP2 branch. No dimension lower bound is assumed. -/
+-- Review role: MAIN | ConstructedSelection.unit_trace_branch_iff_dimension_two
+theorem unit_trace_branch_iff_dimension_two (compact : Bool) (m : ℕ) :
+    (∃ (State : Type) (u v : Coordinate m) (kernelIn : State → Kernel m)
+      (extra : State → Prop) (next : State → State)
+      (D : (proposal compact m u v kernelIn extra next).AdmittedDomain),
+        (∑ i, Complex.normSq (u i) = 1) ∧
+        (CommutatorSelection.tangentGenerator u v).trace = 0 ∧
+        D.ReproductiveBranch) ↔ m = 2 := by
+  constructor
+  · rintro ⟨State, u, v, kernelIn, extra, next, D, hu, htrace, B⟩
+    obtain ⟨s, hs⟩ := B.nonempty
+    exact ActualGeneratedCarrier.dimension_two_of_admitted_state_of_trace
+      compact m u v kernelIn extra next D hs hu htrace
+  · intro hdim
+    subst m
+    let ν : GlobalReturnSuccessor.Vec := ![1, 0]
+    have hν : ∑ i, Complex.normSq (ν i) = 1 := by
+      norm_num [ν, Fin.sum_univ_two]
+    obtain ⟨D, B⟩ := ch2_branch compact Unit 1 ν (by norm_num) hν
+    refine ⟨GlobalReturnSuccessor.State compact Unit, ν, CarriedAnchorFrame.companion 1 ν,
+      GlobalReturnSuccessor.State.kernelIn, GlobalReturnSuccessor.ValidFrame,
+      GlobalReturnSuccessor.step compact Unit 1 ν, D, hν, ?_, B⟩
+    rw [CarriedAnchorFrame.tangentGenerator_eq_pairBlock,
+      CarriedAnchorFrame.pairBlock_trace]
 
 end DimensionVariable
 
@@ -121,7 +146,7 @@ theorem implemented_history_eq_selected_sector
     (compact : Bool) (Index : Type*) (s : State compact Index)
     (hs : GluedAdmitted compact Index s) (r : ℕ) :
     ((gluedProposal compact Index).successor^[r]) s =
-      ((GlobalReturnSelection.proposal compact 0 s.direction
+      ((GlobalReturnSelection.proposal compact 2 s.direction
         (CarriedAnchorFrame.companion s.phase s.direction)
         State.kernelIn ValidFrame (step compact Index s.phase s.direction)).successor^[r]) s := by
   rw [GlobalReturnSelection.ch2_proposal]

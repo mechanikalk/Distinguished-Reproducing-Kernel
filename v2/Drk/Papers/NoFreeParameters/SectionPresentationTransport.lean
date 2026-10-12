@@ -79,6 +79,18 @@ def transportExpansion (compact : Bool) (p : ℕ) (U : Matrix (Fin n) (Fin n) �
     rw [Finsupp.linearCombination_mapDomain]
     exact transported_expansion compact p U f e⟩
 
+/-- Unitary reindexing keeps the coefficient of each moved label exactly;
+distinct labels cannot merge under this transport. -/
+-- Review role: BRIDGE | SectionPresentationTransport.transportExpansion_coefficient
+theorem transportExpansion_coefficient (compact : Bool) (p : ℕ)
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (f : Section n) (e : Expansion compact p f) (w : Vec n) :
+    (transportExpansion compact p U f e).val (U.mulVec w) = e.val w := by
+  apply Finsupp.mapDomain_apply
+  intro x y hxy
+  have h := congrArg U.conjTranspose.mulVec hxy
+  simpa only [mulVec_mulVec, hU, one_mulVec] using h
+
 /-- Every input expansion is transported with the same full-packet action. -/
 -- Review role: SUPPORT | SectionPresentationTransport.transportPresentation
 def transportPresentation (compact : Bool) (p : ℕ) {Index : Type*}
@@ -162,6 +174,64 @@ theorem transportPresentation_bijective (compact : Bool) (p : ℕ) {Index : Type
     (s : Packet n Index) :
     Function.Bijective (transportPresentation compact p U s) :=
   (presentationEquiv compact p U hU s).bijective
+
+/-- A symmetry of the complete input reindexes its own allowed family.
+The equality cast changes no coefficients or content slots. -/
+-- Review role: BRIDGE | SectionPresentationTransport.fixedPresentationEquiv
+def fixedPresentationEquiv (compact : Bool) (p : ℕ) {Index : Type*}
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (s : Packet n Index) (hfix : transport U s = s) :
+    Presentation compact p s ≃ Presentation compact p s :=
+  (presentationEquiv compact p U hU s).trans
+    (Equiv.cast (congrArg (Presentation compact p) hfix))
+
+private theorem cast_presentation_val (compact : Bool) (p : ℕ) {Index : Type*}
+    {s t : Packet n Index} (h : s = t) (e : Presentation compact p s) (i : Index) :
+    ((Equiv.cast (congrArg (Presentation compact p) h)) e i).val = (e i).val := by
+  subst t
+  rfl
+
+/-- Fixed-input allowedness preserves the entire finitely supported coefficient
+packet, reindexed only at its geometric labels. -/
+-- Review role: BRIDGE | SectionPresentationTransport.fixedPresentationEquiv_coefficients
+theorem fixedPresentationEquiv_coefficients (compact : Bool) (p : ℕ) {Index : Type*}
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (s : Packet n Index) (hfix : transport U s = s)
+    (e : Presentation compact p s) (i : Index) :
+    (fixedPresentationEquiv compact p U hU s hfix e i).val =
+      (e i).val.mapDomain U.mulVec := by
+  change ((Equiv.cast (congrArg (Presentation compact p) hfix))
+    (presentationEquiv compact p U hU s e) i).val = _
+  rw [cast_presentation_val compact p hfix]
+  rfl
+
+/-- The inverse within the same allowed family is exactly adjoint label
+transport, not a new choice of expansion. -/
+-- Review role: BRIDGE | SectionPresentationTransport.fixedPresentationEquiv_inverse_coefficients
+theorem fixedPresentationEquiv_inverse_coefficients
+    (compact : Bool) (p : ℕ) {Index : Type*}
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (s : Packet n Index) (hfix : transport U s = s)
+    (e : Presentation compact p s) (i : Index) :
+    ((fixedPresentationEquiv compact p U hU s hfix).symm e i).val =
+      (e i).val.mapDomain U.conjTranspose.mulVec := by
+  let E := fixedPresentationEquiv compact p U hU s hfix
+  have h := fixedPresentationEquiv_coefficients compact p U hU s hfix (E.symm e) i
+  change (E (E.symm e) i).val = _ at h
+  rw [E.apply_symm_apply] at h
+  rw [h, transport_coefficients_inverse U hU]
+
+/-- The anchor stabilizer acts reversibly on presentations of the SAME
+symmetric packet in arbitrary dimension, for either signed kernel. -/
+-- Review role: BRIDGE | SectionPresentationTransport.testPacketPresentationEquiv
+def testPacketPresentationEquiv (compact : Bool) (Index : Type*) (δ : ℂ)
+    (a : Fin n) (c : Index → ℂ)
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (hdet : U.det = 1) (hfix : U.mulVec (coordinateAnchor a) = coordinateAnchor a) :
+    Presentation compact (n + 1) (testPacket compact n Index δ a c) ≃
+      Presentation compact (n + 1) (testPacket compact n Index δ a c) :=
+  fixedPresentationEquiv compact (n + 1) U hU _
+    (testPacket_stabilizer_fixed compact Index δ a c U hU hdet hfix)
 
 /-- Evaluate an allowed expansion by the common finite label action. -/
 -- Review role: SUPPORT | SectionPresentationTransport.evaluate

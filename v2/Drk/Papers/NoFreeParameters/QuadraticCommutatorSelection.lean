@@ -103,6 +103,53 @@ theorem dimension_le_two (u v : n → ℂ) (c : ℂ) (hc : c ≠ 0)
   rw [hspan] at hdim
   simpa using hdim
 
+/-- A nonzero carried anchor excludes the empty tangent carrier, without
+assuming that the carrier already has two coordinates. -/
+-- Review role: SUPPORT | QuadraticCommutatorSelection.dimension_pos_of_nonzero_anchor
+theorem dimension_pos_of_nonzero_anchor {m : ℕ} (u : Fin m → ℂ) (hu : u ≠ 0) :
+    0 < m := by
+  by_contra hm
+  have hm0 : m = 0 := by omega
+  subst m
+  apply hu
+  funext i
+  exact Fin.elim0 i
+
+/-- A unit carried anchor supplies the same positive-dimension conclusion. -/
+-- Review role: SUPPORT | QuadraticCommutatorSelection.dimension_pos_of_unit_anchor
+theorem dimension_pos_of_unit_anchor {m : ℕ} (u : Fin m → ℂ)
+    (hu : ∑ i, Complex.normSq (u i) = 1) : 0 < m := by
+  apply dimension_pos_of_nonzero_anchor u
+  intro hz
+  simp [hz] at hu
+
+/-- Starting in arbitrary positive dimension, trace balance of the SAME
+intrinsic generator excludes dimension one. The quadratic supplies the upper
+bound; kernel return alone is not asserted to supply trace balance. -/
+-- Review role: ALTERNATIVE | QuadraticCommutatorSelection.dimension_eq_two_of_trace_zero
+theorem dimension_eq_two_of_trace_zero {m : ℕ} (hm : 0 < m)
+    (u v : Fin m → ℂ) (c : ℂ) (hc : c ≠ 0)
+    (hquad : CommutatorSelection.tangentGenerator u v *
+      CommutatorSelection.tangentGenerator u v = c • 1)
+    (htrace : (CommutatorSelection.tangentGenerator u v).trace = 0) : m = 2 := by
+  cases m with
+  | zero => omega
+  | succ k =>
+      exact ReturnConstructionConnections.dimension_two_of_positive_commutator
+        u v c hc htrace hquad
+
+/-- Independence of the SAME defining pair is an alternative lower bound.
+It is explicit evidence, not a consequence of the scalar quadratic alone. -/
+-- Review role: ALTERNATIVE | QuadraticCommutatorSelection.dimension_eq_two_of_independent_pair
+theorem dimension_eq_two_of_independent_pair {m : ℕ}
+    (u v : Fin m → ℂ) (hpair : LinearIndependent ℂ ![u, v])
+    (c : ℂ) (hc : c ≠ 0)
+    (hquad : CommutatorSelection.tangentGenerator u v *
+      CommutatorSelection.tangentGenerator u v = c • 1) : m = 2 := by
+  have hle : m ≤ 2 := by simpa using dimension_le_two u v c hc hquad
+  have hge : 2 ≤ m := by simpa using hpair.fintype_card_le_finrank
+  omega
+
 /-- In complex dimension at least two, the full quadratic of one calculated
 tangent commutator selects dimension two, without a separate trace premise. -/
 -- Review role: ALTERNATIVE | QuadraticCommutatorSelection.dimension_two

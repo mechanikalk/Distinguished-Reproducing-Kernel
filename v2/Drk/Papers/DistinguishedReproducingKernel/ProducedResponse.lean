@@ -141,4 +141,24 @@ theorem recursive_pair_response_mem (P : ClosureProposal Kernel E)
   · filter_upwards [hadm] with t ht
     exact orbit_admitted P D B ht n
 
+omit [NormedSpace ℝ Kernel] in
+/-- A readout recovering the SAME actual recursive response cannot vanish.
+Differentiability, local metric preservation, and this recovery identity are
+explicit construction hypotheses; no universal H/O supplier is asserted.
+Recovery need only preserve zero and identify this one response, with no global
+injectivity or confinement of the whole produced response space. -/
+-- Review role: BRIDGE | ProducedResponse.readout_nonzero_of_recursive_response
+theorem readout_nonzero_of_recursive_response {V : Type*} [Zero V]
+    (P : ClosureProposal Kernel E) (D : P.AdmittedDomain)
+    (B : D.ReproductiveBranch)
+    (hdiff : ∀ s, D.admitted s → DifferentiableAt ℝ (P.successor) s)
+    (hmetric : ∀ s, D.admitted s → ∀ᶠ x in 𝓝 s,
+      ‖P.successor x - P.successor s‖ = ‖x - s‖)
+    {s v : E} (hv : AdmittedVariation P D s v) (hv0 : v ≠ 0)
+    (n : ℕ) (c : V) (recover : V → E) (recover_zero : recover 0 = 0)
+    (hidentify : recover c = transport P (n + 1) s v) : c ≠ 0 := by
+  intro hc
+  apply transport_ne_zero P D B hdiff hmetric hv.admitted hv0 (n + 1)
+  rw [← hidentify, hc, recover_zero]
+
 end Drk.DRK.ProducedResponse

@@ -1,5 +1,48 @@
 # FPL Lean map
 
+## Completed exclusion for the specified H/O reproductive constructions
+
+`ConstructedCandidateExclusion.candidate_exclusion_certificate` now combines
+the actual CH2/CP2 recursive branches and their `Analytic.Realizes` certificates
+with **empty admitted domains** for the displayed quaternionic compact and
+octonionic interior convolution constructors. The complex certificates use
+`ActualStateTopology`, which observes all carried fields. These are positive
+and negative results under the common recursive admission requirements;
+the complex pullback and noncomplex convolution actions remain explicit.
+
+The negative conclusion uses the datum's existing predecessor clause. If
+`D.admitted s`, then `D.prior` supplies an admitted predecessor `p` whose
+actual output is `(K,s)`. Together these form `D.Transition p s`. The
+calculated reproducing-integral obstructions forbid that transition, so
+`D.admitted s` is impossible. No forward-branch assumption, primitive-line
+condition, covariance premise, or additional datum clause is needed.
+
+For H, the compact affine endpoint covers every positive quaternionic
+dimension. `QuaternionicCandidateRuleExclusion` additionally excludes the
+homogeneous norm-cubic constructor in every homogeneous dimension at least
+two, retaining all ambient samples, including those off the tested plane
+and at infinity. The actual guarded convolution supplies integrability and
+exact reproduction; the four-probe restriction supplies the contradiction.
+A joint compact/noncompact candidate requiring this compact face therefore
+fails already on that face. The inverse constructor is separately excluded
+in quaternionic dimension at least two; no standalone inverse-dimension-one
+exclusion is claimed. Its label type records closed-ball sampling.
+
+For O, `OctonionicConvolutionReturn` connects the existing seventeen-point
+negative-energy calculation directly to the actual ordered octonionic
+convolution. The interior version evaluates both source and sampling labels
+strictly inside the ball, on the full eight-dimensional value carrier. Its
+transition supplies both analytic premises of the obstruction under the
+same measure and multiplication order. Neither an assumed Gram identity
+nor an independently supplied flow is needed.
+
+This completes the comparison of these reproductive constructions. The
+theorems keep their kernel and action constructors visible; they do not
+classify every possible kernel on an H/O geometry. Broader identification and primitive-response questions remain distinct
+from this completed candidate exclusion. Regression checks include the sharp
+one-coordinate homogeneous positive control, empty admission even for a
+length-zero history, both complex signs, and the strict-interior O endpoint.
+
 October 7, symmetry of the defining specification, then of its unique output:
 [ReproductiveSpecificationSymmetry](../../Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean)
 proves this order directly for the full implemented CH2/CP2 reproductive

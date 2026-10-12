@@ -1,33 +1,30 @@
 import Drk.Papers.NoFreeParameters.SymmetricGeneratorSelection
-import Drk.Papers.NoFreeParameters.ReturnSupplierBridge
-import Drk.Papers.NoFreeParameters.ReturnConstructionConnections
-import Drk.Papers.NoFreeParameters.SymmetricCandidateStates
+import Drk.Papers.NoFreeParameters.TraceReturn
+import Drk.Papers.DistinguishedReproducingKernel.Analytic
 
 /-!
-Connect the one-anchor symmetry selector to the SAME represented generated flow
-and the actual outputs of one analytically realized action.
+Connect the one-anchor selector directly to the matrix readout of actual outputs.
 
-Allowed-presentation matrix readouts determine flow covariance by uniqueness of
-limits; differentiation is applied only after that equality. The existing
-scalar conclusions calculate the flow's base value, derivative, nonzero
-frequency, and quadratic. Exact reproduction of a nonzero carried frame phase,
-together with its calculated transport by that same matrix, supplies determinant
-one along the flow and hence trace zero. The frame coefficient delta is never
-identified with the transport determinant.
+Calculated presentation transport first gives covariance of that readout by
+uniqueness of limits. Differentiating the resulting equality gives covariance
+of its actual derivative. The same readout transports and reproduces a nonzero
+frame phase; scalar cancellation gives determinant one, and its derivative at
+the identity gives trace zero. The calculated nonzero scalar quadratic then
+supplies the remaining algebraic dimension restriction.
 
-The endpoint has no independent covariance, trace, quadratic, skewness,
-commutator, full-frame, or transverse-response premise. The actual stage
-transport, matrix readout, and phase transport/return calculations remain
-explicit construction obligations. Realizes alone does not supply them. The
-continuous readout is a represented matrix field, not a spatial derivative
-asserted continuous in the topology of pointwise section convergence.
+There is no identification with a prescribed exponential, abstract operator
+algebra, representation map, or separately generated flow. The actual readout's
+base value, derivative, scalar quadratic, stage transport and phase identities
+remain explicit construction calculations, supplied for the implemented branch
+by ActualReproductiveSuppliers. They are not inferred from Realizes alone.
+The frame phase remains distinct from the transport determinant.
 -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 namespace Drk.FPL.SymmetricGeneratorConnections
 
-open Drk.DRK Filter Topology ReturnConstructionConnections
+open Drk.DRK Filter Topology
 open scoped Matrix.Norms.Operator
 
 local instance : NormedSpace ℝ ℂ := NormedSpace.restrictScalars ℝ ℂ ℂ
@@ -40,6 +37,31 @@ section Readout
 
 variable {n : ℕ} {Kernel State I : Type*} [Zero Kernel]
     [TopologicalSpace (Kernel × State)]
+
+/-- A calculated matrix identity between allowed presentations of two actual
+inputs passes to their realized readouts. Only the readout must be continuous;
+neither whole-state covariance nor unitarity of the comparison matrix is assumed. -/
+-- Review role: BRIDGE | SymmetricGeneratorConnections.readout_transport_of_presentations
+theorem readout_transport_of_presentations
+    (A : Analytic.Presentations State (Kernel × State) I)
+    (l : Filter I) [NeBot l]
+    (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
+    {s t : State} {x y : Kernel × State}
+    (hx : P.action s = some x) (hy : P.action t = some y)
+    (readout : Kernel × State → Matrix (Fin n) (Fin n) ℂ) (hr : Continuous readout)
+    (U : Matrix (Fin n) (Fin n) ℂ) (p : A.presentation t) (q : A.presentation s)
+    (hstage : ∀ᶠ j in l, readout (A.value t p j) =
+      U * readout (A.value s q j) * U.conjTranspose) :
+    readout y = U * readout x * U.conjTranspose := by
+  have hp := (hr.tendsto y).comp (((hreal t y).mp hy) p)
+  have hq := (hr.tendsto x).comp (((hreal s x).mp hx) q)
+  have hc : Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => U * M * U.conjTranspose) :=
+    (continuous_const.mul continuous_id).mul continuous_const
+  have hrot := (hc.tendsto (readout x)).comp hq
+  have heq : Tendsto (fun j => readout (A.value t p j)) l
+      (𝓝 (U * readout x * U.conjTranspose)) :=
+    hrot.congr' (by filter_upwards [hstage] with j hj; exact hj.symm)
+  exact tendsto_nhds_unique hp heq
 
 /-- The actual operator readout inherits a calculated symmetry of two allowed
 presentations of the same input. Neither the action nor its readout is assumed
@@ -54,123 +76,82 @@ theorem readout_fixed_of_presentation_transport
     (U : Matrix (Fin n) (Fin n) ℂ) (p q : A.presentation s)
     (hstage : ∀ᶠ j in l, readout (A.value s p j) =
       U * readout (A.value s q j) * U.conjTranspose) :
-    U * readout output * U.conjTranspose = readout output := by
-  have hs := (hreal s output).mp hout
-  have hp := (hr.tendsto output).comp (hs p)
-  have hq := (hr.tendsto output).comp (hs q)
-  have hc : Continuous (fun M : Matrix (Fin n) (Fin n) ℂ => U * M * U.conjTranspose) :=
-    (continuous_const.mul continuous_id).mul continuous_const
-  have hrot := (hc.tendsto (readout output)).comp hq
-  have heq : Tendsto (fun j => readout (A.value s p j)) l
-      (𝓝 (U * readout output * U.conjTranspose)) :=
-    hrot.congr' (by filter_upwards [hstage] with j hj; exact hj.symm)
-  exact tendsto_nhds_unique heq hp
+    U * readout output * U.conjTranspose = readout output :=
+  (readout_transport_of_presentations A l P hreal hout hout readout hr U p q hstage).symm
 
 end Readout
 
-section Represented
+section ActualMatrix
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 variable {n : ℕ} {Kernel State I : Type*} [Zero Kernel]
     [TopologicalSpace (Kernel × State)]
 
-local instance : NormedSpace ℝ H := NormedSpace.restrictScalars ℝ ℂ H
-local instance : IsScalarTower ℝ ℂ H where
-  smul_assoc r c v := by
-    change ((r : ℂ) * c) • v = (r : ℂ) • (c • v)
-    exact mul_smul (r : ℂ) c v
-local instance : NormedRing (H →L[ℂ] H) := ContinuousLinearMap.toNormedRing
-local instance : NormedAlgebra ℝ (H →L[ℂ] H) := NormedAlgebra.complexToReal
-local instance (Q : H →L[ℂ] H) : NormedRing (Algebra.adjoin ℝ {Q}) := Subalgebra.normedRing _
-local instance (Q : H →L[ℂ] H) : NormedAlgebra ℝ (Algebra.adjoin ℝ {Q}) :=
-  Subalgebra.toNormedAlgebra _
-local instance (Q : H →L[ℂ] H) : IsTopologicalRing (Algebra.adjoin ℝ {Q}) :=
-  NonUnitalSeminormedRing.toIsTopologicalRing
-
-/-- The existing exponential derivative transfers actual presentation
-covariance to the SAME represented generator. No derivative-limit interchange
-or independent generator-covariance input is needed. -/
--- Review role: BRIDGE | SymmetricGeneratorConnections.represented_covariance_of_actual_limits
-theorem represented_covariance_of_actual_limits
+/-- Differentiate the symmetry of the actual matrix readout after its limit
+has been identified. No prescribed exponential or representation map is used;
+no derivative of a presentation sequence is interchanged with its limit. -/
+-- Review role: BRIDGE | SymmetricGeneratorConnections.generator_covariance_of_actual_limits
+theorem generator_covariance_of_actual_limits
     (A : Analytic.Presentations State (Kernel × State) I)
     (l : Filter I) [NeBot l]
     (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
-    {Q : H →L[ℂ] H} {seed : H} {a b : ℝ}
-    (h : ConjunctiveReturn.ScalarConclusions Q seed a b)
-    (ρ : Algebra.adjoin ℝ {Q} →ₐ[ℝ] Matrix (Fin n) (Fin n) ℂ)
     (source : ℝ → State) (output : ℝ → Kernel × State)
     (hout : ∀ᶠ t in 𝓝 (0 : ℝ), P.action (source t) = some (output t))
     (readout : Kernel × State → Matrix (Fin n) (Fin n) ℂ) (hr : Continuous readout)
-    (hmatrix : ∀ᶠ t in 𝓝 (0 : ℝ), readout (output t) = representedFlow Q ρ t)
+    (Q : Matrix (Fin n) (Fin n) ℂ)
+    (hderiv : HasDerivAt (fun t => readout (output t)) Q 0)
     (U : Matrix (Fin n) (Fin n) ℂ)
     (hstage : ∀ᶠ t in 𝓝 (0 : ℝ), ∃ p q : A.presentation (source t),
       ∀ᶠ j in l, readout (A.value (source t) p j) =
         U * readout (A.value (source t) q j) * U.conjTranspose) :
-    U * ρ ⟨Q, Algebra.subset_adjoin (by simp)⟩ * U.conjTranspose =
-      ρ ⟨Q, Algebra.subset_adjoin (by simp)⟩ := by
+    U * Q * U.conjTranspose = Q := by
   have hfix : ∀ᶠ t in 𝓝 (0 : ℝ),
-      U * representedFlow Q ρ t * U.conjTranspose = representedFlow Q ρ t := by
-    filter_upwards [hout, hmatrix, hstage] with t ht hm hs
+      U * readout (output t) * U.conjTranspose = readout (output t) := by
+    filter_upwards [hout, hstage] with t ht hs
     obtain ⟨p, q, hc⟩ := hs
-    have hfixed := readout_fixed_of_presentation_transport A l P hreal ht readout hr U p q hc
-    simpa only [hm] using hfixed
-  have hd := representedFlow_hasDerivAt_zero h ρ
-  have hrot := (hd.const_mul U).mul_const U.conjTranspose
-  exact hrot.unique (hd.congr_of_eventuallyEq hfix)
+    exact readout_fixed_of_presentation_transport A l P hreal ht readout hr U p q hc
+  exact ((hderiv.const_mul U).mul_const U.conjTranspose).unique
+    (hderiv.congr_of_eventuallyEq hfix)
 
-/-- Supply all three algebraic selection hypotheses from one actual readout
-construction: presentation transport supplies covariance, transported phase
-reproduction supplies trace zero, and existing scalar conclusions supply the
-nonzero quadratic. All calculations use the same represented generated flow.
-No raw-kernel determinant multiplier or single-pair formula is requested. -/
+/-- A direct endpoint for a calculated matrix readout of actual outputs. The
+readout may compare two actual returns; the discrete return itself need not
+start at the identity. No abstract operator algebra, prescribed exponential,
+or separate identification with `representedFlow` is required. The derivative,
+quadratic and stage laws are calculations to supply from the same construction.
+The frame coefficient is cancelled, never identified with the matrix determinant. -/
 -- Review role: ALTERNATIVE | SymmetricGeneratorConnections.dimension_eq_two_of_actual_limits
-theorem dimension_eq_two_of_actual_limits [Zero State] {Index : Type*}
+theorem dimension_eq_two_of_actual_limits
     (anchor : Fin n)
     (A : Analytic.Presentations State (Kernel × State) I)
     (l : Filter I) [NeBot l]
     (P : ClosureProposal Kernel State) (hreal : Analytic.Realizes A l P)
-    {Q : H →L[ℂ] H} {seed : H} {a b : ℝ}
-    (h : ConjunctiveReturn.ScalarConclusions Q seed a b)
-    (ρ : Algebra.adjoin ℝ {Q} →ₐ[ℝ] Matrix (Fin n) (Fin n) ℂ)
     (source : ℝ → State) (output : ℝ → Kernel × State)
     (hout : ∀ᶠ t in 𝓝 (0 : ℝ), P.action (source t) = some (output t))
-    (matrixReadout : Kernel × State → Matrix (Fin n) (Fin n) ℂ)
-    (hr : Continuous matrixReadout)
-    (hmatrix : ∀ᶠ t in 𝓝 (0 : ℝ), matrixReadout (output t) = representedFlow Q ρ t)
-    (packetReadout : State → SymmetricCandidateStates.Packet n Index)
-    (hne : ∀ᶠ t in 𝓝 (0 : ℝ), (packetReadout (source t)).determinantPhase ≠ 0)
+    (readout : Kernel × State → Matrix (Fin n) (Fin n) ℂ)
+    (hr : Continuous readout)
+    (Q : Matrix (Fin n) (Fin n) ℂ)
+    (hzero : readout (output 0) = 1)
+    (hderiv : HasDerivAt (fun t => readout (output t)) Q 0)
+    (κ : ℂ) (hκ : κ ≠ 0) (hquad : Q * Q = κ • 1)
+    (phase : State → ℂ)
+    (hne : ∀ᶠ t in 𝓝 (0 : ℝ), phase (source t) ≠ 0)
     (hphaseTransport : ∀ᶠ t in 𝓝 (0 : ℝ),
-      (packetReadout (output t).2).determinantPhase =
-        (SymmetricCandidateStates.transport (matrixReadout (output t))
-          (packetReadout (source t))).determinantPhase)
-    (hphaseReturn : ∀ᶠ t in 𝓝 (0 : ℝ),
-      (packetReadout (P.successor (source t))).determinantPhase =
-        (packetReadout (source t)).determinantPhase)
+      phase (output t).2 = (readout (output t)).det * phase (source t))
+    (hphaseReturn : ∀ᶠ t in 𝓝 (0 : ℝ), phase (output t).2 = phase (source t))
     (hstage : ∀ U : Matrix (Fin n) (Fin n) ℂ,
       U.conjTranspose * U = 1 → U.det = 1 →
       U.mulVec (Pi.single anchor (1 : ℂ)) = Pi.single anchor 1 →
       ∀ᶠ t in 𝓝 (0 : ℝ), ∃ p q : A.presentation (source t),
-        ∀ᶠ j in l, matrixReadout (A.value (source t) p j) =
-          U * matrixReadout (A.value (source t) q j) * U.conjTranspose) : n = 2 := by
-  have hdet : ∀ᶠ t in 𝓝 (0 : ℝ), (representedFlow Q ρ t).det = 1 := by
-    filter_upwards [hout, hmatrix, hne, hphaseTransport, hphaseReturn] with
-      t ht hm hn htrans hret
-    rw [P.successor_of_output ht] at hret
-    rw [hm] at htrans
-    apply mul_right_cancel₀ hn
-    change (representedFlow Q ρ t).det * (packetReadout (source t)).determinantPhase =
-      1 * (packetReadout (source t)).determinantPhase
-    rw [one_mul]
-    exact htrans.symm.trans hret
-  have htrace := TraceReturn.trace_zero_of_determinant_one _ _
-    (representedFlow_zero Q ρ) (representedFlow_hasDerivAt_zero h ρ) hdet
-  have hquad := represented_quadratic_of_scalar_conclusions h ρ
-  have hκ : ((-(C7Euler.returnFrequency h ^ 2) : ℝ) : ℂ) ≠ 0 := by
-    exact_mod_cast neg_ne_zero.mpr (pow_ne_zero 2 (C7Euler.returnFrequency_pos h).ne')
-  apply SymmetricGeneratorSelection.dimension_eq_two_of_covariance anchor _ ?_ _ hκ hquad htrace
+        ∀ᶠ j in l, readout (A.value (source t) p j) =
+          U * readout (A.value (source t) q j) * U.conjTranspose) : n = 2 := by
+  have hdet : ∀ᶠ t in 𝓝 (0 : ℝ), (readout (output t)).det = 1 := by
+    filter_upwards [hne, hphaseTransport, hphaseReturn] with t hn ht hr
+    exact mul_right_cancel₀ hn (ht.symm.trans (hr.trans (one_mul _).symm))
+  have htrace := TraceReturn.trace_zero_of_determinant_one _ _ hzero hderiv hdet
+  apply SymmetricGeneratorSelection.dimension_eq_two_of_covariance anchor Q ?_ κ hκ hquad htrace
   intro U hU hUd hUa
-  exact represented_covariance_of_actual_limits A l P hreal h ρ source output
-    hout matrixReadout hr hmatrix U (hstage U hU hUd hUa)
+  exact generator_covariance_of_actual_limits A l P hreal source output hout
+    readout hr Q hderiv U (hstage U hU hUd hUa)
 
-end Represented
+end ActualMatrix
+
 end Drk.FPL.SymmetricGeneratorConnections

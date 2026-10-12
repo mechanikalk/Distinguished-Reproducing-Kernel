@@ -26,6 +26,42 @@ example (n : ℕ) :
     (fun s _ => (FPL.ResponseGap.actual_derivative s).differentiableAt)
     (FPL.ResponseGap.all_variations _) n
 
+-- Direct identity with the actual recursive response, with differentiability
+-- and metric preservation proved for the same example action.
+example (n : ℕ) :
+    transport FPL.ResponseGap.proposal (n + 1) FPL.ResponseGap.u
+      FPL.ResponseGap.u ≠ 0 := by
+  exact readout_nonzero_of_recursive_response _ _ FPL.ResponseGap.branch
+    (fun s _ => (FPL.ResponseGap.actual_derivative s).differentiableAt)
+    (fun s _ => Eventually.of_forall (fun x => FPL.ResponseGap.actual_metric x s))
+    (FPL.ResponseGap.all_variations _) FPL.ResponseGap.u_ne_zero n
+    _ id rfl rfl
+
+-- Even a non-injective recovery is allowed: only recovery of this one
+-- transported response matters. A zero readout cannot fulfill that identity.
+example {V : Type*} [Zero V] (recover : V → FPL.ResponseGap.H)
+    (recover_zero : recover 0 = 0) (n : ℕ) :
+    recover 0 ≠ transport FPL.ResponseGap.proposal (n + 1)
+      FPL.ResponseGap.u FPL.ResponseGap.u := by
+  intro hidentify
+  exact readout_nonzero_of_recursive_response _ _ FPL.ResponseGap.branch
+    (fun s _ => (FPL.ResponseGap.actual_derivative s).differentiableAt)
+    (fun s _ => Eventually.of_forall (fun x => FPL.ResponseGap.actual_metric x s))
+    (FPL.ResponseGap.all_variations _) FPL.ResponseGap.u_ne_zero n
+    (0 : V) recover recover_zero hidentify rfl
+
+-- A nonzero real normalization can be recovered before applying the bridge;
+-- it does not become an independent primitive-nonvanishing premise.
+example (n : ℕ) (a : ℝ) (ha : a ≠ 0) :
+    a • transport FPL.ResponseGap.proposal (n + 1) FPL.ResponseGap.u
+      FPL.ResponseGap.u ≠ 0 := by
+  apply readout_nonzero_of_recursive_response _ _ FPL.ResponseGap.branch
+    (fun s _ => (FPL.ResponseGap.actual_derivative s).differentiableAt)
+    (fun s _ => Eventually.of_forall (fun x => FPL.ResponseGap.actual_metric x s))
+    (FPL.ResponseGap.all_variations _) FPL.ResponseGap.u_ne_zero n
+    _ (fun w => a⁻¹ • w) (smul_zero _)
+  simp only [smul_smul, inv_mul_cancel₀ ha, one_smul]
+
 -- An admitted domain need not be open in its ambient chart. The kernel return
 -- here has a nonzero transverse derivative, but zero variation along admission.
 private def P : ClosureProposal ℝ (ℝ × ℝ) where
@@ -87,3 +123,4 @@ example : ((1 : ℝ), (-1, 0)) ∉ responseSet P D (realizedPair P) (1, 0) := by
 #print axioms produced_response_admitted
 #print axioms recursive_pair_response
 #print axioms recursive_pair_response_mem
+#print axioms readout_nonzero_of_recursive_response

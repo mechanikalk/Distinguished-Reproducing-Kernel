@@ -115,6 +115,28 @@ theorem intrinsic_presentation_covariance (compact : Bool) (p : ℕ)
     (intrinsic_return_intertwines U hU u v) s e
     (SectionPresentationTransport.transportPresentation compact p U s e) i
 
+/-- The reindexed expansion belongs to the SAME fixed packet. Its evaluated
+return still uses both transported displacement vectors; packet fixedness alone
+does not identify that return with the original matrix. -/
+-- Review role: BRIDGE | IntrinsicPresentationTransport.intrinsic_fixed_input_presentation_covariance
+theorem intrinsic_fixed_input_presentation_covariance (compact : Bool) (p : ℕ)
+    (U : Matrix (Fin n) (Fin n) ℂ) (hU : U.conjTranspose * U = 1)
+    (u v : Vec n) (s : Packet n Index) (hfix : transport U s = s)
+    (e : SectionPresentationTransport.Presentation compact p s) (i : Index) :
+    SectionPresentationTransport.evaluate compact p
+        (tangentGenerator (U.mulVec u) (U.mulVec v)) (s.content i)
+        (SectionPresentationTransport.fixedPresentationEquiv compact p U hU s hfix e i) =
+      pullback U (SectionPresentationTransport.evaluate compact p
+        (tangentGenerator u v) (s.content i) (e i)) := by
+  have hc : pullback U (s.content i) = s.content i :=
+    congrArg (fun t : Packet n Index => t.content i) hfix
+  rw [SectionPresentationTransport.evaluate_eq_pullback,
+    SectionPresentationTransport.evaluate_eq_pullback]
+  calc
+    _ = pullback (tangentGenerator (U.mulVec u) (U.mulVec v))
+        (pullback U (s.content i)) := congrArg _ hc.symm
+    _ = _ := intrinsic_section_covariance U hU u v (s.content i)
+
 /-- Covariance of the returned internal field is calculated on the same raw
 packet. No canonical-kernel identification or exact-return premise is needed. -/
 -- Review role: BRIDGE | IntrinsicPresentationTransport.intrinsic_returned_kernel_covariance
