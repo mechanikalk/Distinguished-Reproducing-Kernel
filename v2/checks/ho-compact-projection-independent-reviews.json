@@ -1,0 +1,79 @@
+{
+  "reviewer": "/root/contact_datum_audit",
+  "date": "2026-10-11",
+  "mode": "Fresh read-only source and mathematical audit; no repository edits or builds",
+  "conclusion": "Cubic raw diagonal, compact group covariance, and the same local metric/phase jet do not determine K0 times |K0|^2. A concrete higher-mode positive mixture in the same half-spin bundle has all these data but a different fourth-order origin coefficient. Exact reproduction in the same local section measure is the decisive additional equation; its actual derivation from the full construction remains the upstream target.",
+  "source_findings": [
+    {
+      "path": "papers/distinguished-reproducing-kernel/tex/main.tex:108-146,264-268,314-339",
+      "finding": "The kernel, admitted states and whole action must be co-generated. Exactness uses the construction-prescribed normalization and presentation identifications. These clauses forbid post hoc repair but do not specify a compact spinor value bundle, its degree, its full origin row, or its L2 spectral projector."
+    },
+    {
+      "path": "papers/distinguished-reproducing-kernel/tex/main.tex:395-418,480-557",
+      "finding": "Positive complex holomorphic representation is an explicitly conditional analytic candidate. The diagonal and phase/metric polarization calculations use that holomorphicity. They cannot identify an arbitrary quaternion-valued compact kernel from its diagonal."
+    },
+    {
+      "path": "papers/no-free-parameters/tex/no-free-parameters-hybrid.tex:235-281,345-380,939-959",
+      "finding": "Intrinsic generation and integral well-posedness are joint requirements; ordinary invariant kernels alone are insufficient. The original compact projective branch is a stress test rather than a global compact half-spin projection axiom. No exact field-neutral finite evaluator or fiber degree is supplied here."
+    },
+    {
+      "path": "/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/compact-dual-kernel.tex:118-194",
+      "finding": "The stated determinant-compatibility definition includes complex holomorphicity, its specific line cocycle, and K(0,0)=1. Diagonal determination then uses holomorphic polarization. Lines189-194 explicitly retain necessity of that representation as open."
+    },
+    {
+      "path": "/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/compact-dual-kernel.tex:201-232,297-320",
+      "finding": "The coefficient measure is fiber metric times geometric volume, then normalized using a constant coefficient section. The raw Hessian metric identity is derived for the selected holomorphic representation. Bundle covariance is distinguished from post-event kernel rescaling."
+    },
+    {
+      "path": "docs/formalization-policy.md:74-97",
+      "finding": "The same joint metric, measure, response and prescribed identifications must be preserved. A section Hilbert integral is auxiliary until identified with the maintained measure; metric volume and weighted coefficient measure are distinct."
+    }
+  ],
+  "existing_exact_supplier": {
+    "path": "Drk/Papers/NoFreeParameters/QuaternionicCompactRecentring.lean:154-183,209-229",
+    "identity": "Continuity, the exact rho3(d)=|d|^2 d compact recentering cocycle, and the WHOLE origin row K(0,r)=1 determine the full literal K_mid(q,r)=|1+q conjugate(r)|^2(1+q conjugate(r)).",
+    "missing_supplier": "Both the full value cocycle and the constant whole origin section must be derived for the same candidate, in the fixed cubic frame. K(0,0)=1 is insufficient. Free gauge can make an origin section constant but changes its raw diagonal and coefficient measure, so it cannot be used to supply these simultaneously for free."
+  },
+  "primary_reference": {
+    "url": "https://arxiv.org/pdf/gr-qc/9505009",
+    "locations": "Camporesi-Higuchi equations(4.13), (5.34), (5.38)-(5.40), (5.47), (5.51)-(5.57), PDFpages16,27-31.",
+    "content": "On the S4 half-spin bundle, normalized radial sector functions are phi_k(theta)=cos(theta/2) P_k^(1,2)(cos theta)/(k+1). The first three are c, c(5x-1)/4, c(7x^2-2x-1)/4 for c=cos(theta/2), x=cos theta. Their dimensions are4,16,40 and canonical rough energies1,6,13. Multiplicity one and homogeneous projector formulas are stated in the source.",
+    "status": "Primary text equations checked with the web tool. Representation theory and candidate identification are not newly formalized in Lean."
+  },
+  "new_exact_analytical_calculations": {
+    "literal_mixture": "K_mid normalized is (3/5)Phi0+(2/5)Phi1, since its radial coefficient is c^3=c(1+x)/2. The coefficient ratios to sector dimensions are3/20 and1/40, differing by factor6; no single measure rescaling turns both into projector weights.",
+    "higher_mode_control": "K_alt=(5/6)Phi0+(1/6)Phi2 is positive and covariant in the SAME half-spin bundle, with normalized diagonal1 and mean energy3. Its radial difference from K_mid is (7/24)c(x-1)^2, hence it has the same quadratic jet but differs at fourth order. Their induced canonical connection and phase curvature agree. This is an explicit counter-calculation to the proposed low-order uniqueness, not a full DRK counterexample.",
+    "raw_cubic_gauge": "With h(q)=(1+|q|^2)^(3/2), both raw kernels h(q)K_norm(q,r)h(r) have diagonal(1+|q|^2)^3. Let R=|q|^2. Their origin rows are respectively1 and1+7R^2/[6(1+R)]. The stronger origin-section equation is therefore a concrete discriminator absent from diagonal and jet data.",
+    "exact_projector_comparison": "The normalized projector on distinct sectors{0,1} instead has weights1/5,4/5 and radial coefficient c x=2c^3-c. Its cubic raw representative is K_proj(q,r)=tau[2|tau|^2-Dq Dr], tau=1+q conjugate(r), Dq=1+|q|^2. This has the same cubic diagonal, origin row1-|q|^2 and metric coefficient5. Its expected coefficient measure is(60/pi^2)D^-7 d^4q, from rank20/value-rank2 and invariant probability volume(6/pi^2)D^-4 d^4q. This is a primary-representation-theoretic analytical derivation, not a verified local Lean evaluator or full reproductive model.",
+    "interpretation": "Invariant positive kernels may have independently weighted spectral components; exact same-measure reproduction requires a selfadjoint projection. The latter, not low-order kernel geometry alone, fixes the dimension weights.",
+    "exact_phase_control": "For x=cos(theta)>-1, the ratio of K_alt to K_mid is [7x^2-2x+19]/[12(x+1)]>0. Thus both have the same local unitary polar/phase factor directly, not merely an inferred equality of canonical connections; their amplitude difference begins at fourth order."
+  },
+  "carrier_distinction": {
+    "path": "scripts/check_quaternionic_mixed_sectors.py:7-23,139-155,215-238",
+    "frozen_carrier": "The prior carrier is the irreducible Sym^3(C4), dimension20, whose displayed isotropy summands have dimensions4,6,6,4. Its explicit quotient maps and isotropy circle actions are calculated from the same coefficients. There is no rank-two half-spin summand among them.",
+    "new_halfspin_carrier": "The minimal support of K_mid is the different reducible representation V0 direct-sum V1, dimensions4+16=20. Equal total dimension does not identify these carriers or permit use of the earlier pure/mixed tensor computations as a rank-two classification.",
+    "existing_positive_feature_model": "QuaternionicWeightedCubicEvaluation.lean:4-14,126-147 calculates K_mid from twelve quaternionic coefficient slots, with full value real rank4. That feature realization intentionally makes no minimality or representation decomposition claim."
+  },
+  "direct_finite_measure_test": {
+    "kernel": "K_mid(p,q)=|1+p conjugate(q)|^2(1+p conjugate(q))",
+    "extraction": "For a unit axis a and b=a conjugate(q), expand K_mid(t a,q)=1+t F1+t^2 F2+t^3 F3 with F1=2 Re(b)+b and F3=|q|^2 b. Odd differences at two distinct nonzero real radii isolate F1,F3 exactly using finite sections.",
+    "orthogonality": "Because the kernel has only matched bidegrees(0,0),(1,1),(2,2),(3,3), same-kernel reproduction makes the F1/F3 integral zero; the F1 norm integral is3.",
+    "positive_sum": "For R=|q|^2, Re(F1 star(F3))=R(2 Re(b)^2+R). Summing the four real unit axes gives6R^2. A positive measure therefore has q=0 almost everywhere, contradicting the first norm identity.",
+    "scope": "The arithmetic is independently verified and requires no derivative/integral exchange. It is a structural finite-section explanation of the existing literal K_mid measure obstruction. It does not identify generic metric-three kernels with K_mid. Under a nonzero real gauge, the SAME coefficient measure must change by the inverse squared gauge and finite section coefficients must be rescaled explicitly."
+  },
+  "larger_fiber_and_higher_mode_scope": {
+    "higher_modes": "Arbitrary positive half-spin mixtures yield low-order matches, but no finite distinct exact projector has dimension-weighted mean3, as the existing arithmetic theorem proves. Actual identification with that section bundle and its projector measure remains required.",
+    "repeated_fibers": "Repeated ground copies can defeat a scalar trace test. If a stronger actual FULL operator metric3I is derived, the multiplicity-space defect equation -8P0+sum_{k>=1}d_k(e_k-3)Pk=0 is impossible: P0<=I, while any nonzero positive-sector projection has coefficient>=48. This operator refinement is analytical and must not be inferred from scalar geometric metric equality.",
+    "other_isotropy_types": "The half-spin tower does not classify larger value representations. The existing compact pure Sym3 quotients of value dimension4 already have positive fixed-measure reproduction and metric coefficient3; pairing them with a noncompact fiber and the same recursive construction remains separate. No exhaustive H/O exclusion follows from the half-spin calculation.",
+    "field_category": "For real-linear projection, justify the actual real irreducible/quaternionic commutant or scalar structure before using complex multiplicity-one. Selfadjoint idempotents in the division commutant are0/1, but this representation supplier is not yet a Lean identification from the datum."
+  },
+  "best_next_supplier": "Compute the full origin evaluation section and quotient isotropy directly from the kernel-generated compact reproductive construction in its prescribed frame. If the literal rho3 cocycle and constant origin row follow, existing recentering and finite measure obstruction apply. If they do not, identify its actual local section-L2 projection and derive the spectral support/weights from that same measure. Do not force K_mid from diagonal/metric/phase data, and do not conflate the two different twenty-dimensional carriers.",
+  "required_repairs": [],
+  "evidence_limits": "New calculations above are analytical/source-supported and separately labeled; no new formal classification or universal datum supplier is asserted. No partial ClosureProposal countermodel is used.",
+  "new_module_reviews": {
+    "SameMeasureProjectionCoefficients": "PASS source and all eight checks. Real matrix-valued finite convolution under one actual measure derives sector coefficient idempotence without assuming linear independence. Concrete tests retain four real values and distinguish arbitrary convex weights, nonempty/zero selection, and a genuine measure-rescaling control. Geometric sector completeness and actual metric trace are not claimed.",
+    "QuaternionicCompactNormCubic": "PASS final source and all eight checks (12 public reports). The same twelve-slot positive quaternionic feature carrier extends to infinity through its final cubic slot, so the compact endpoint is not a new pairing. Controls retain a noncommuting affine coefficient, nonzero infinity fiber, genuine two-point reproduction on origin/infinity, and the extra marker defect65/64 versus125/64. Unit frames have norm one and exact identity diagonal; arbitrary nonnegative weights and real gauge normalization preserve the obstruction. Full quaternionic products are integrated before real projection. The final whole-label normalized reproduction check merely specializes its own integrability/return hypotheses to the four probes. No arbitrary candidate identification or full H/O exclusion is claimed.",
+    "EvaluationIsotropyParity": "PASS source and all five checks. The same real carrier coisometry U, evaluation and explicit curve derivative yield opposite parities and hence J E*=0. No complex field, normalization, generic-limit differentiability, or full compact bundle is inferred. Actual quaternionic curve and moving-frame controls are meaningful. The use of U U*=I is sufficient, without U*U=I."
+  },
+  "review_status": "Final independent read-only source/check review complete: QuaternionicCompactNormCubic12reports/8examples, EvaluationIsotropyParity6reports/5examples, SameMeasureProjectionCoefficients7reports/8examples. No mathematical or scope defects found. Compilation/build evidence belongs to the authors/root; this reviewer ran no builds and made no repository edits."
+}

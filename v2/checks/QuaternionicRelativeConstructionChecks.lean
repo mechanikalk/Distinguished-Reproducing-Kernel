@@ -85,6 +85,30 @@ example {I : Type*} {s : State I} (hs : Admitted false s) (t : ℝ) :
     (domain false I).Transition (phaseState s iUnit t) (step (phaseState s iUnit t)) :=
   inverse_phase_transition hs iUnit rfl iUnit_normSq t
 
+-- One of these actual inverse events fails the compact face under precisely
+-- the same generator, with its carried kernel and arbitrary content retained.
+example {I : Type*} {s : State I} (hs : Admitted false s) :
+    ∃ r : ℝ, ∃ x y : Vec,
+      (domain false I).Transition (phaseState s iUnit r) (step (phaseState s iUnit r)) ∧
+      (phaseState s iUnit r).kernelIn = s.kernelIn ∧
+      (phaseState s iUnit r).content = s.content ∧
+      quaternionicKernel true (stateGenerator (phaseState s iUnit r) x)
+        (stateGenerator (phaseState s iUnit r) y) ≠ quaternionicKernel true x y := by
+  obtain ⟨r, x, y, ht, hbad⟩ := inverse_event_compact_failure hs
+  exact ⟨r, x, y, ht, rfl, rfl, hbad⟩
+
+-- A literal inverse seed with any indexed content supplies the final
+-- contradiction; neither a phase-family assumption nor compact admission
+-- appears at this call site.
+example {I : Type*} (content : I → Vec) :
+    ¬ ∀ r : ℝ, ∀ x y : Vec,
+      quaternionicKernel true
+        (stateGenerator (phaseState (⟨quaternionicKernel false,1,0,content⟩ : State I) iUnit r) x)
+        (stateGenerator (phaseState (⟨quaternionicKernel false,1,0,content⟩ : State I) iUnit r) y) =
+          quaternionicKernel true x y :=
+  no_joint_phase_return (show Admitted false
+    (⟨quaternionicKernel false,1,0,content⟩ : State I) from ⟨rfl,by simp [phaseAllowed]⟩)
+
 -- Phase variation retains every internal-kernel and indexed-content field at input.
 example {I : Type*} (s : State I) (z : ℍ) (t : ℝ) :
     (phaseState s z t).kernelIn = s.kernelIn ∧ (phaseState s z t).content = s.content :=
@@ -125,6 +149,9 @@ example {I : Type*} {s : State I} (hs : Admitted false s) (hstage : s.stage=0) :
 #print axioms branch
 #print axioms inverse_phase_admitted
 #print axioms inverse_phase_transition
+#print axioms inverse_phase_event_compact_failure
+#print axioms inverse_event_compact_failure
+#print axioms no_joint_phase_return
 #print axioms actual_comparison_derivative
 #print axioms actual_primitive_zero
 #print axioms actual_horizontal_at_seed

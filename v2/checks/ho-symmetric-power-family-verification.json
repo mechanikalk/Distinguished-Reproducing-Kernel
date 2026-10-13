@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-11",
+  "kind": "Radial symmetric-power Gram obstruction and mixed compact isotropy audit",
+  "goal_thread_id": "01a0b62d-0797-71a0-a3d7-c90fbb3a6864",
+  "goal_turn_since_comprehensive_review": 2,
+  "new_work": [
+    {
+      "module": "CompactRadialCubicObstruction",
+      "reports": 8,
+      "examples": 8,
+      "result": "Literal quaternionic norm-cubic compact kernel has six-point real Gram energy -1400. Nonzero real endpoint gauges cannot repair it; exact Fano octonionic norm kernel inherits the obstruction on its embedded quaternionic slice. Signed-cubic control is +6700 and squared-norm control is +200."
+    },
+    {
+      "module": "RadialSymmetricPowerEnergy",
+      "reports": 13,
+      "examples": 8,
+      "result": "Actual derivatives and lHopital give E(a)/a^2 -> 32(s+1)(s-m); negative coefficient yields a strictly interior positive radius parameter. No assumed Taylor coefficient or derivative through abstract presentation limits."
+    },
+    {
+      "module": "QuaternionicSymmetricPowerDual",
+      "reports": 11,
+      "examples": 8,
+      "result": "Computes the actual quaternionic full inverse at 81 variable-radius pairs, derives the general energy identity and same cubic diagonal. No Gram realization for all positive unweighted symmetric degrees, or all degrees m>1 with radial exponent (m-3)/2. A fixed value coefficient suffices without line invariance."
+    },
+    {
+      "module": "CompactMixedIsotropyAudit",
+      "reports": 7,
+      "examples": 7,
+      "result": "Actual normalized cubic two-mode substitution has mixed gauged coefficient 1-2t^2, while pure highest coefficient gauges to 1. Same base is unitary and full four-coefficient transformed column has norm one."
+    }
+  ],
+  "source_audit": {
+    "path": "/Users/socrates/projects/physics/fpl/papers/no-free-parameters/tex/compact-dual-kernel.tex",
+    "finding": "Exponent three and O(3) are obtained after choosing complex dimension two; lines189-194 explicitly leave compatibility with C1-C7 unproved. Origin normalization K(0,0)=I is not the whole origin row K(0,x)=I.",
+    "additional_finding": "Compact quaternionic isotropy has two factors. The tested denominator family uses one. The mixed-sector calculation shows that whole origin-row normalization cannot be inferred just from the same cubic diagonal and normalized substitution."
+  },
+  "scope_limits": [
+    "Universal H/O exclusion remains open. These theorems exclude specified kernel/representation families, not every candidate satisfying the full datum.",
+    "No identity between Euler algebra R[Q], spatial multiplication by i, relative phase generator and evaluation-energy operators is assumed.",
+    "The complex two-by-two quaternion representation computes full quaternion products; the spatial base and Gram carrier in the new exclusions are real, and no invariant complex value line is required.",
+    "The Sym^m coefficient is formalized by actual homogeneous polynomial substitution. The new module does not implement a complete bundle-valued representation API.",
+    "Compact scalar probes include plus/minus4 and are not asserted to lie in a noncompact ball.",
+    "The noncompact variable-radius probes are strictly inside the same unit ball, and a check excludes totalized zero inversion.",
+    "Pairwise radial multipliers are distinct from endpoint gauges. Only the stated radial exponent preserves the specified cubic diagonal in this family.",
+    "The m=1 corrected second-order coefficient is zero, and its finite sample has positive energy; the new noncompact theorem correctly does not exclude it. Its compact norm-weighted case is covered by the previous full-valued reproducing-measure obstruction.",
+    "The mixed compact calculation is a two-mode restriction, not a full twenty-dimensional mixed-fiber reproducing kernel.",
+    "Full two-factor evaluation-quotient isotropy, whole origin-row normalization, allowed radial degree and same compact/noncompact fiber identification remain construction suppliers.",
+    "Analytical central-difference/dominated-convergence moment route is recorded for future work only, not counted as a Lean result."
+  ],
+  "next_calculation": "Derive the full real evaluation-quotient isotropy action from the same evaluation, adjoint and transport; calculate both quaternionic isotropy factors and their compact/noncompact relationship before imposing a one-factor class or constant origin row.",
+  "review": [
+    "Root fresh reads of all four source modules, relevant checks, object identities and family scope.",
+    "Independent contact_datum_audit review of final private Nat pair classification, calculus limit, ball and inverse conditions, real Gram endpoint and scope: PASS.",
+    "Independent contact_pullback_transfer review of actual calculus derivatives, lHopital neighborhoods and radius substitution: PASS.",
+    "CompactMixedIsotropyAudit checked as local polynomial substitution only; no full mixed-kernel reproduction claim."
+  ],
+  "implementation_repairs": "Private Fin pair classes were replaced by Nat classes to make numeral reduction efficient; same table and actual pair proofs retained. Unused tactics were removed without disabling linters. An initial signed-cubic control target zero was corrected to its actual value6700 before final validation; main negative-energy proof unchanged.",
+  "completed_at": "2026-10-11T20:51:41.803439+00:00",
+  "status": "passed with open construction suppliers",
+  "turn_classification": "progress",
+  "verification": {
+    "command": "DRK_LEAN_CHECK_JOBS=4 make check",
+    "exit_code": 0,
+    "log": "checks/ho-symmetric-power-family-make-check.log",
+    "log_sha256": "e18b0550dcad2a067b92e8612e621e0f548a90a0bc7ceca5b7829297a175840e",
+    "registered_checks": 288,
+    "standard_axiom_dependency_reports": 2814,
+    "compiled_checks": 6,
+    "cached_checks": 282,
+    "audit_seconds": 34.21,
+    "root_build_jobs": 3816,
+    "imported_source_files_verified": 76,
+    "publication_checksums_verified": 3,
+    "proof_hole_and_declaration_scan": {
+      "files": 585,
+      "findings": [],
+      "method": "Remove nested Lean block comments, line comments and string literals, then scan sorry/admit/axiom/opaque tokens."
+    },
+    "checker_tests": "Checker implementation unchanged. Previously passed 19 unit and 8 integration tests in comprehensive review; not rerun this turn.",
+    "existing_exact_and_numerical_diagnostics": "All existing make check diagnostics passed, including438 exact rational compact Sym3 checks; evidence category remains separate from Lean."
+  },
+  "coverage": {
+    "local_modules": 297,
+    "root_reachable": 295,
+    "root_plus_registered_checks": 297,
+    "uncovered_modules": [],
+    "unregistered_check_files": []
+  },
+  "new_source_sha256": {
+    "Drk/Papers/NoFreeParameters/CompactRadialCubicObstruction.lean": "1f55123635d3ba7f4472d96f56253442ad26466cd01889fc092df4133bae793a",
+    "Drk/Papers/NoFreeParameters/RadialSymmetricPowerEnergy.lean": "23844315fb2d4770bb2a3cdd36912c262b854718b93d5b7a236c78a0ff95e31c",
+    "Drk/Papers/NoFreeParameters/QuaternionicSymmetricPowerDual.lean": "f9a0e65d3c99d936502166bdab4e2a9960be4dd22de68d3b8b71667d07a41c14",
+    "Drk/Papers/NoFreeParameters/CompactMixedIsotropyAudit.lean": "8160f7dd90ea3e5fbf4d777ac818755c9c5f224d98be5c73c27910a01f8378f9",
+    "checks/CompactRadialCubicObstructionChecks.lean": "8f97537487e9285223cce0d84bdb6e1d32fcbc9aa8a6a2100ce6a960985a8ff8",
+    "checks/RadialSymmetricPowerEnergyChecks.lean": "6e72633e58064a1bbd96adb48585246b65df9e93fa738511117e0a3c07c3afec",
+    "checks/QuaternionicSymmetricPowerDualChecks.lean": "172bdd92ae636ababaa5c982d513959a803edf228f276f2885ead5414fb133b7",
+    "checks/CompactMixedIsotropyAuditChecks.lean": "ac918ced6531ac7c4334d29979e16b4f94eb4f15cbce98447c8a593e244651de"
+  },
+  "integration_sha256": {
+    "Drk/Papers/NoFreeParameters.lean": "af7cf00c688ce5597b538f8068bbd018506f3b059e79dd9af3010d5cefd5a67e",
+    "scripts/check_lean_axioms.py": "f1317ae849bcd39eb547665ffe50722837caf6fd54d78749833fec4d616fd302",
+    "Makefile": "f177682e78c62e92c711359f92b745fe6292caaec8faa1afd412601ea2db6a8f"
+  },
+  "documentation_sha256": {
+    "papers/no-free-parameters/lean.md": "bd416f230faa5031316bf3d8cae23222a1bb48a6cf4dee3143b28cf9bb666653",
+    "papers/no-free-parameters/primitive-boundary-identification.md": "44716e2dd06310db8125da88b26d02970ab38bef8109155a93a949725c581974"
+  },
+  "next_supplier_detail": {
+    "normalization": "Calculate E_o E_o* = d_o I, with its actual positive factor.",
+    "zero_fiber": "Prove from the actual transported finite evaluations that required isotropy preserves ker(E_o); do not infer quotient representation just from an operator formula.",
+    "quotient_action": "Then calculate E_o U_k E_o* (E_o E_o*)^(-1) for both quaternionic compact isotropy factors, retaining the same evaluations and adjoints.",
+    "coverage": "Determine whether one factor vanishes and what radial weight is forced. Mixed sectors cannot be discarded using parameter-free language or diagonal normalization."
+  }
+}

@@ -1,5 +1,6 @@
 import Drk.Papers.DistinguishedReproducingKernel.CarriedKernelConvolution
 import Drk.Papers.NoFreeParameters.OctonionicCubicEndpointFiniteObstruction
+import Drk.Papers.NoFreeParameters.OctonionicWeightedCubicMeasure
 
 /-!
 The specified full literal octonionic cubic endpoint cannot reproduce under
@@ -10,11 +11,16 @@ supplies integrability and exact return; neither is an independent hypothesis.
 
 Only the seventeen strictly interior source probes of the existing finite
 obstruction are used. The first endpoints allow arbitrary sampling labels in
-the full eight-dimensional space. The final endpoints restrict both source
+the full eight-dimensional space. The interior endpoints restrict both source
 and sampling labels to the strict ball, so no boundary or pole value is used.
 The rest of the whole state and its successor remain arbitrary. This excludes
 this literal kernel/convolution candidate, without classifying other O kernels
 or identifying every reproductive action with convolution.
+
+The compact endpoints apply the same carried-kernel action to the
+norm-weighted cubic. Its three-probe obstruction obtains normalization and
+support collapse from the actual reproduction identities. Sampling labels
+remain unrestricted in the full eight-dimensional carrier.
 -/
 
 noncomputable section
@@ -120,5 +126,63 @@ theorem no_interior_branch (μ : Measure Ω) (label : Ω → Ball)
   obtain ⟨s, hs⟩ := B.nonempty
   obtain ⟨t, ht⟩ := B.continues hs
   exact no_interior_transition μ label kernelIn extra next D s t ht
+
+private theorem compact_kernel_nonzero : OctonionicWeightedCubicMeasure.kernel ≠ 0 := by
+  intro h
+  have he := congrArg Prod.fst (congrFun (congrFun h 0) 0)
+  norm_num [OctonionicWeightedCubicMeasure.kernel_zero_left] at he
+
+/-- The compact norm-weighted cubic is evaluated by the same ordered,
+integrability-guarded carried-kernel construction. -/
+-- Review role: BRIDGE | OctonionicConvolutionReturn.compactProposal
+def compactProposal (μ : Measure Ω) (label : Ω → Horizontal)
+    (kernelIn : State → Horizontal → Horizontal → Horizontal)
+    (extra : State → Prop) (next : State → State) :
+    ClosureProposal (Horizontal → Horizontal → Horizontal) State :=
+  CarriedKernelConvolution.proposal OctonionicWeightedCubicMeasure.kernel
+    compact_kernel_nonzero μ label octMul kernelIn extra next
+
+/-- Actual admission supplies both analytic inputs of the three-probe compact
+obstruction. Normalization, positivity and support restrictions are not
+independent hypotheses. -/
+-- Review role: MAIN | OctonionicConvolutionReturn.no_compact_transition
+theorem no_compact_transition (μ : Measure Ω) (label : Ω → Horizontal)
+    (kernelIn : State → Horizontal → Horizontal → Horizontal)
+    (extra : State → Prop) (next : State → State)
+    (D : (compactProposal μ label kernelIn extra next).AdmittedDomain)
+    (s t : State) : ¬ D.Transition s t := by
+  intro h
+  obtain ⟨hi, hr⟩ := CarriedKernelConvolution.reproduction_of_transition
+    OctonionicWeightedCubicMeasure.kernel compact_kernel_nonzero
+      μ label octMul kernelIn extra next D h
+  exact OctonionicWeightedCubicMeasure.no_positive_reproducing_measure μ label
+    (fun a b => hi (OctonionicWeightedCubicMeasure.probe a)
+      (OctonionicWeightedCubicMeasure.probe b))
+    (fun a b => congrFun (congrFun hr (OctonionicWeightedCubicMeasure.probe a))
+      (OctonionicWeightedCubicMeasure.probe b))
+
+/-- Prior production would give a forbidden compact transition, so even one
+admitted state is impossible for this construction. -/
+-- Review role: MAIN | OctonionicConvolutionReturn.compact_admitted_empty
+theorem compact_admitted_empty (μ : Measure Ω) (label : Ω → Horizontal)
+    (kernelIn : State → Horizontal → Horizontal → Horizontal)
+    (extra : State → Prop) (next : State → State)
+    (D : (compactProposal μ label kernelIn extra next).AdmittedDomain)
+    (s : State) : ¬ D.admitted s := by
+  intro hs
+  obtain ⟨p, hp, hout⟩ := D.prior hs
+  exact no_compact_transition μ label kernelIn extra next D p s ⟨hp, hout, hs⟩
+
+/-- Arbitrary remaining content, successor, measure and full-carrier sampling
+labels cannot provide a compact reproductive branch. -/
+-- Review role: MAIN | OctonionicConvolutionReturn.no_compact_branch
+theorem no_compact_branch (μ : Measure Ω) (label : Ω → Horizontal)
+    (kernelIn : State → Horizontal → Horizontal → Horizontal)
+    (extra : State → Prop) (next : State → State)
+    (D : (compactProposal μ label kernelIn extra next).AdmittedDomain) :
+    ¬ D.ReproductiveBranch := by
+  intro B
+  obtain ⟨s, hs⟩ := B.nonempty
+  exact compact_admitted_empty μ label kernelIn extra next D s hs
 
 end Drk.FPL.OctonionicConvolutionReturn

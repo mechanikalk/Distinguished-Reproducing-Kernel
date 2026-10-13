@@ -1,4 +1,5 @@
 import Drk.Papers.NoFreeParameters.QuaternionicPhaseEmbedding
+import Drk.Papers.NoFreeParameters.QuaternionicCoordinateRestriction
 
 /-!
 A direct test of extending the actual compact scalar kernel to quaternionic
@@ -106,6 +107,31 @@ theorem compact_kernel_defect :
   ring_nf
   norm_num [pow_succ]
   ring
+
+/-- The literal quaternionic norm-cubic has a different value on these SAME
+interior probes. Its compact diagonal does not identify its complex restriction. -/
+-- Review role: DIAGNOSTIC | QuaternionicCompactPhaseAudit.norm_cubic_probe_value
+theorem norm_cubic_probe_value :
+    QuaternionicCoordinateRestriction.compactKernel
+      (complexVector imaginaryProbe) (complexVector realProbe) =
+        (⟨17 / 16, 17 / 64, 0, 0⟩ : ℍ) := by
+  apply Quaternion.ext <;>
+    norm_num [QuaternionicCoordinateRestriction.compactKernel, complexVector,
+      complexScalar, imaginaryProbe, realProbe, Fin.sum_univ_two, normSq_def']
+
+/-- The norm-cubic constructor cannot supply the literal complex-cubic
+restriction used below, even at this one pair of interior labels. -/
+-- Review role: DIAGNOSTIC | QuaternionicCompactPhaseAudit.norm_cubic_probe_ne_complex_cubic
+theorem norm_cubic_probe_ne_complex_cubic :
+    QuaternionicCoordinateRestriction.compactKernel
+      (complexVector imaginaryProbe) (complexVector realProbe) ≠
+        complexScalar (kernel true 3 imaginaryProbe realProbe) := by
+  rw [norm_cubic_probe_value]
+  intro h
+  have hr := congrArg (fun q : ℍ => q.re) h
+  norm_num [complexScalar, kernel, overlap, imaginaryProbe, realProbe,
+    Fin.sum_univ_two, Complex.mul_re, Complex.mul_im, Complex.inv_re,
+    Complex.inv_im, Complex.normSq_apply, pow_succ] at hr
 
 /-- No scalar kernel on the quaternionic carrier can retain this exact
 compact restriction and this geometric symmetry simultaneously. No lift,

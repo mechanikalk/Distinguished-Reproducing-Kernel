@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-13T17:26:48.779916+00:00",
+  "task": "Test complex matrix-ball candidates by a contradiction among jointly necessary requirements on the same return",
+  "status": "passed",
+  "modules": 5,
+  "new_axiom_reports": 70,
+  "kernel_representatives": {
+    "compact": "det(I+ZW*)^4",
+    "noncompact": "det(I-ZW*)^(-4)"
+  },
+  "native_generator": "Q(U,V)(X)=(UV*-VU*)X-X(U*V-V*U)",
+  "joint_exclusions": [
+    {
+      "endpoint": "MatrixBallAnchorSymmetry.no_interior_return_of_commutes",
+      "inputs": [
+        "native generator at E11",
+        "commutation with S(X)=diag(1,-1)Xdiag(1,-1)",
+        "exact same-kernel return on interior points"
+      ],
+      "contradiction": "Q(E22/2)=0; diagonal kernels are 625/256 or 256/81, returned value is 1"
+    },
+    {
+      "endpoint": "MatrixBallAnchorTrace.no_covariant_traceless_nonzero_pair",
+      "inputs": [
+        "same native generator at E11",
+        "same input symmetry covariance",
+        "trace zero",
+        "nonzero response"
+      ],
+      "contradiction": "covariance and trace zero force the entire generator to vanish"
+    },
+    {
+      "endpoint": "MatrixBallAnchorTrace.no_diagonal_nonzero_quadratic",
+      "inputs": [
+        "native generator at any real diagonal anchor, including I",
+        "same input symmetry covariance",
+        "trace zero",
+        "Q squared equals kappa I with kappa nonzero"
+      ],
+      "contradiction": "Q(E12)=0 but its scalar square is nonzero on E12"
+    },
+    {
+      "endpoint": "MatrixBallProducedAnchor.no_return_of_unique_output_specification",
+      "inputs": [
+        "preserved unique whole-output specification",
+        "fixed full input",
+        "equivariant actual anchor readout",
+        "same native returned anchor and kernel"
+      ],
+      "contradiction": "produced-anchor fixedness annihilates the interior probe response"
+    },
+    {
+      "endpoint": "MatrixBallVectorPairObstruction.no_flat_pair_quarter_return",
+      "inputs": [
+        "transplanted CHn vector-pair Q event on flattened 4D carrier",
+        "exact compact determinant-kernel return"
+      ],
+      "contradiction": "first jet forces Gram identity and pair-quadratic dimension bound 4<=2"
+    }
+  ],
+  "scope": "The joint implications are proved. Applying them to an unspecified full DRK realization requires its actual input, native return, and preserved presentation/specification transport to be identified. No generic Realizes-to-naturality theorem or SVD coverage theorem is claimed.",
+  "partial_tests": "Native u=E11,v=E21 passes kernel/Gram/quadratic/trace/determinant checks but fails the fixed-anchor symmetry. Partial successes are not an alternative full-datum verdict and do not oppose exclusion by a required joint failure.",
+  "independent_semantic_review": {
+    "reviewer": "closed_o_routes",
+    "result": "PASS",
+    "same_generator": true,
+    "full_four_dimensional_carrier": true,
+    "strict_interior_probe": true,
+    "no_added_datum_fields": true
+  },
+  "files": {
+    "Drk/Papers/NoFreeParameters/MatrixBallAnchorSymmetry.lean": "483ec7ef17be099644b522ed5b04dabaf5e8cc4e428fec205a06f46167930e28",
+    "Drk/Papers/NoFreeParameters/MatrixBallAnchorTrace.lean": "4fee977e42ad8f93acd8f6b59f00c707ae54044de9e8bf70103f68d3ff9a069c",
+    "Drk/Papers/NoFreeParameters/MatrixBallPairReturnAudit.lean": "9e70a60dcd75d0bb832028db3e599291be09116a5b8551487ab4e18bb5968be8",
+    "Drk/Papers/NoFreeParameters/MatrixBallProducedAnchor.lean": "ecfe7c3f068983d6f6c7febb13f0ca2d3155ff56dcb2ac84e644073e110ac649",
+    "Drk/Papers/NoFreeParameters/MatrixBallVectorPairObstruction.lean": "861740e3ac8cf3ea66235d4f3d81dab2f9aa70e2027393fc4363e800078b524f",
+    "checks/MatrixBallAnchorSymmetryChecks.lean": "58c2c3c467816eccfd007e9833e051439bc7ffd0126a8dc5f4cc849038bf7d99",
+    "checks/MatrixBallAnchorTraceChecks.lean": "2e2eee3d4bb8da681f4442169ef91c1a894e6df386c3619d6cf93eea11c54cfd",
+    "checks/MatrixBallPairReturnAuditChecks.lean": "51f4cff6d6be3df64408610465a0f9a9749cde7bf159948434249a03b6dccb19",
+    "checks/MatrixBallProducedAnchorChecks.lean": "b192c3f34cd41b564d593a0788f65f9c7c551b0e3cdef2c2cf4d643587ee8c9b",
+    "checks/MatrixBallVectorPairObstructionChecks.lean": "f84fa35e23b6d2b917a523784897018fbc03363098307a062975cc3e1f98ae48"
+  },
+  "verification_log": "checks/matrix-ball-joint-exclusion-make-check.log",
+  "validation": {
+    "make_check_exit_code": 0,
+    "lean_targets": 368,
+    "axiom_reports": 3513,
+    "new_axiom_reports": 70,
+    "compiled_check_targets": 7,
+    "cached_check_targets": 361,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_semantic_review": "passed",
+    "diff_whitespace_check": "passed",
+    "source_and_check_hashes_revalidated": true
+  },
+  "completed_at": "2026-10-13T17:27:18.917233+00:00"
+}

@@ -1,5 +1,7 @@
 import Drk.Papers.NoFreeParameters.ConstructedCandidateExclusion
 
+#print axioms Drk.FPL.ConstructedCandidateExclusion.evaluation_candidate_exclusion_certificate
+
 noncomputable section
 open MeasureTheory Drk.DRK Drk.FPL
 open ConstructedCandidateExclusion
@@ -10,7 +12,10 @@ open scoped ActualStateTopology
 #print axioms quaternionic_homogeneous_admitted_empty
 #print axioms quaternionic_inverse_admitted_empty
 #print axioms octonionic_admitted_empty
+#print axioms octonionic_compact_admitted_empty
+#print axioms compact_candidate_exclusion_certificate
 #print axioms candidate_exclusion_certificate
+#print axioms direct_return_candidate_exclusion_certificate
 
 -- Both surviving signs have genuine admitted states and evaluated limits.
 -- The faithful ordinary topology is inferred; it is not a hypothesis.
@@ -68,5 +73,18 @@ example {Ω State : Type*} [MeasurableSpace Ω]
       μ label kernelIn extra next).AdmittedDomain, ∃ s, D.admitted s := by
   rintro ⟨D, s, hs⟩
   exact octonionic_admitted_empty μ label kernelIn extra next D s hs
+
+-- The compact O face alone also excludes any admitted state, for arbitrary
+-- positive measure, full-carrier samples, content and successor. No analytic
+-- premise or nonzero phase-response hypothesis is added to admission.
+example {Ω State : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) (label : Ω → OctonionicBoundaryObstruction.Horizontal)
+    (kernelIn : State → OctonionicBoundaryObstruction.Horizontal →
+      OctonionicBoundaryObstruction.Horizontal → OctonionicBoundaryObstruction.Horizontal)
+    (extra : State → Prop) (next : State → State) :
+    ¬ ∃ D : (OctonionicConvolutionReturn.compactProposal
+      μ label kernelIn extra next).AdmittedDomain, ∃ s, D.admitted s := by
+  rintro ⟨D, s, hs⟩
+  exact octonionic_compact_admitted_empty μ label kernelIn extra next D s hs
 
 -- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md

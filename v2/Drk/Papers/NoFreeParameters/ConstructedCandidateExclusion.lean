@@ -2,6 +2,10 @@ import Drk.Papers.NoFreeParameters.ConstructedSelection
 import Drk.Papers.NoFreeParameters.ActualStateTopology
 import Drk.Papers.NoFreeParameters.QuaternionicCandidateRuleExclusion
 import Drk.Papers.NoFreeParameters.OctonionicConvolutionReturn
+import Drk.Papers.NoFreeParameters.QuaternionicFiniteProbeExclusion
+import Drk.Papers.NoFreeParameters.OctonionicEvaluationPresentationExclusion
+import Drk.Papers.NoFreeParameters.QuaternionicRelativeConstruction
+import Drk.Papers.NoFreeParameters.OctonionicLeftReturnConstruction
 
 /-!
 Close the recursive-admission comparison for the implemented candidates.
@@ -16,12 +20,19 @@ and every homogeneous carrier of dimension at least two. It therefore
 rejects a joint compact/noncompact candidate that requires that compact face,
 without needing a separate failure of the one-dimensional inverse face.
 The inverse constructor is also excluded directly in dimension at least two.
-The octonionic endpoint uses only strictly interior source and sampling labels.
+The inverse octonionic endpoint uses only strictly interior source and sampling
+labels. The compact endpoint permits arbitrary full octonionic samples; three
+interior source probes already contradict the reproduction identity.
 
 These conclusions concern the displayed candidate kernels and actual actions.
 They neither classify arbitrary kernels nor identify the complex successor's
 pullback action with the noncomplex convolution actions. No primitive-line,
 phase-covariance or additional datum requirement is introduced.
+
+The direct-return certificate also connects the existing quaternionic inverse
+phase events to failure of compact return by their SAME generated operators,
+and the octonionic left-return obstruction to empty admission. These paths
+do not require the evaluation-family premises of the separate certificate.
 -/
 
 noncomputable section
@@ -104,6 +115,49 @@ theorem octonionic_admitted_empty
   not_admitted_of_no_transition _ D
     (OctonionicConvolutionReturn.no_interior_transition μ label kernelIn extra next D) s
 
+/-- The compact octonionic face independently has empty admission. Its
+three-probe contradiction receives integrability and exact reproduction from
+the actual transition, with no restriction on the full-carrier samples. -/
+-- Review role: MAIN | ConstructedCandidateExclusion.octonionic_compact_admitted_empty
+theorem octonionic_compact_admitted_empty
+    {Ω State : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) (label : Ω → OctonionicBoundaryObstruction.Horizontal)
+    (kernelIn : State → OctonionicBoundaryObstruction.Horizontal →
+      OctonionicBoundaryObstruction.Horizontal → OctonionicBoundaryObstruction.Horizontal)
+    (extra : State → Prop) (next : State → State)
+    (D : (OctonionicConvolutionReturn.compactProposal
+      μ label kernelIn extra next).AdmittedDomain)
+    (s : State) : ¬ D.admitted s :=
+  OctonionicConvolutionReturn.compact_admitted_empty μ label kernelIn extra next D s
+
+/-- The required compact faces suffice for this comparison: no noncompact
+flow, boundary readout, or additional analytic premise is needed. Measures,
+sampling labels, carried content and successors remain arbitrary within the
+displayed homogeneous H and affine O kernel/action families. -/
+-- Review role: MAIN | ConstructedCandidateExclusion.compact_candidate_exclusion_certificate
+theorem compact_candidate_exclusion_certificate
+    {ι ΩH ΩO StateH StateO : Type*} [Fintype ι] [Nonempty ι]
+    [MeasurableSpace ΩH] [MeasurableSpace ΩO]
+    (μH : Measure ΩH) (labelH : ΩH → ι → Quaternion ℝ)
+    (kernelH : StateH → (ι → Quaternion ℝ) → (ι → Quaternion ℝ) → Quaternion ℝ)
+    (extraH : StateH → Prop) (nextH : StateH → StateH) (hdim : 2 ≤ Fintype.card ι)
+    (DH : (QuaternionicCandidateRuleExclusion.homogeneousProposal
+      μH labelH kernelH extraH nextH).AdmittedDomain)
+    (μO : Measure ΩO) (labelO : ΩO → OctonionicBoundaryObstruction.Horizontal)
+    (kernelO : StateO → OctonionicBoundaryObstruction.Horizontal →
+      OctonionicBoundaryObstruction.Horizontal → OctonionicBoundaryObstruction.Horizontal)
+    (extraO : StateO → Prop) (nextO : StateO → StateO)
+    (DO : (OctonionicConvolutionReturn.compactProposal
+      μO labelO kernelO extraO nextO).AdmittedDomain) :
+    (∀ compact : Bool,
+      (IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+        Analytic.Realizes (GeneratedSectionPresentations.presentations compact Unit)
+          Filter.atTop (IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+      (∀ s, ¬ DH.admitted s) ∧ (∀ s, ¬ DO.admitted s) :=
+  ⟨fun compact => complex_certificate compact Unit,
+    quaternionic_homogeneous_admitted_empty μH labelH kernelH extraH nextH hdim DH,
+    octonionic_compact_admitted_empty μO labelO kernelO extraO nextO DO⟩
+
 /-- Positive complex witnesses and negative noncomplex admission statements
 under the common recursive rule. Constructor data remain visible; neither a
 classification premise nor an independent return identity is requested. -/
@@ -130,6 +184,78 @@ theorem candidate_exclusion_certificate
   ⟨fun compact => complex_certificate compact Unit,
     quaternionic_compact_admitted_empty μH labelH kernelH extraH nextH DH,
     octonionic_admitted_empty μO labelO kernelO extraO nextO DO⟩
+
+/-- Connect the broadened evaluation exclusions to the existing positive
+recursive construction. H value frames may be singular away from nine
+probes; O may use any action realizing evaluation-generated stages, not just
+convolution. The finite Gram and target-value formulas are calculated by
+the imported suppliers. No primitive descent, C7, global frame inverse,
+independent kernel formula, or finite Gram-stage identity is requested. -/
+-- Review role: MAIN | ConstructedCandidateExclusion.evaluation_candidate_exclusion_certificate
+theorem evaluation_candidate_exclusion_certificate
+    {Ω StateH StateO I H V : Type*} [MeasurableSpace Ω] [TopologicalSpace StateO]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    (B : Quaternion ℝ → Quaternion ℝ →L[ℝ] V)
+    (hB : ∀ a, Function.Injective (B (QuaternionicFiniteProbeExclusion.probe a)))
+    (μ : Measure Ω) (label : Ω → Quaternion ℝ)
+    (kernelIn : StateH → Quaternion ℝ → Quaternion ℝ → (V →L[ℝ] V))
+    (extra : StateH → Prop) (next : StateH → StateH)
+    (DH : (CarriedKernelConvolution.proposal
+      (EvaluationKernelReproduction.kernel (QuaternionicFiniteProbeExclusion.framedEvaluation B))
+      (QuaternionicFiniteProbeExclusion.framed_kernel_nonzero B hB)
+      μ label (fun A B => A ∘L B) kernelIn extra next).AdmittedDomain)
+    (PO : ClosureProposal OctonionicEvaluationPresentationExclusion.Kernel StateO)
+    (A : Analytic.Presentations StateO
+      ((OctonionicEvaluationReproduction.Ball →
+        H →L[ℝ] OctonionicEvaluationReproduction.Value) × StateO) I)
+    (l : Filter I) [Filter.NeBot l]
+    (hreal : Analytic.Realizes
+      (OctonionicEvaluationPresentationExclusion.evaluationPresentations A) l PO) :
+    (∀ compact : Bool,
+      (IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+        Analytic.Realizes (GeneratedSectionPresentations.presentations compact Unit)
+          Filter.atTop (IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+      (∀ s, ¬ DH.admitted s) ∧
+      (∀ s t, PO.action s ≠ some (OctonionicOperatorKernelObstruction.operatorKernel, t)) :=
+  ⟨fun compact => complex_certificate compact Unit,
+    QuaternionicFiniteProbeExclusion.framed_admitted_empty B hB μ label kernelIn extra next DH,
+    OctonionicEvaluationPresentationExclusion.no_literal_output PO A l hreal⟩
+
+/-- Simpler direct-return paths. Quaternionic phase admission and the common
+generator are supplied by the actual inverse construction; the SAME phase
+event fails compact return. The octonionic actual left return has no admitted
+states. No evaluator identification, Gram packet, measure, C7, primitive line,
+or independently supplied phase-admission premise is used in this certificate.
+The displayed pair/left constructions and their kernel representatives remain
+the scope of the statement. -/
+-- Review role: MAIN | ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate
+theorem direct_return_candidate_exclusion_certificate
+    {Index StateO : Type*}
+    (kernelIn : StateO → OctonionicBoundaryObstruction.Horizontal →
+      OctonionicBoundaryObstruction.Horizontal → OctonionicBoundaryObstruction.Horizontal)
+    (extra : StateO → Prop) (z : StateO → OctonionicBoundaryObstruction.Vertical)
+    (next : StateO → StateO)
+    (DO : (OctonionicLeftReturnConstruction.proposal kernelIn extra z next).AdmittedDomain) :
+    (∀ compact : Bool,
+      (IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+        Analytic.Realizes (GeneratedSectionPresentations.presentations compact Unit)
+          Filter.atTop (IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+      (∀ s : QuaternionicRelativeConstruction.State Index,
+        QuaternionicRelativeConstruction.Admitted false s →
+          ∃ r x y,
+            let t := QuaternionicRelativeConstruction.phaseState s
+              QuaternionicGeneratorContraction.iUnit r
+            (QuaternionicRelativeConstruction.domain false Index).Transition t
+                (QuaternionicRelativeConstruction.step t) ∧
+              ConstructedKernelReturnConnections.quaternionicKernel true
+                (QuaternionicRelativeConstruction.stateGenerator t x)
+                (QuaternionicRelativeConstruction.stateGenerator t y) ≠
+                  ConstructedKernelReturnConnections.quaternionicKernel true x y) ∧
+      (∀ s, ¬ DO.admitted s) :=
+  ⟨fun compact => complex_certificate compact Unit,
+    fun _ hs => QuaternionicRelativeConstruction.inverse_event_compact_failure hs,
+    OctonionicLeftReturnConstruction.admitted_empty kernelIn extra z next DO⟩
 
 end Drk.FPL.ConstructedCandidateExclusion
 -- Review setup: SUPPORT | unnamed instances and section setup; roles: docs/lean-review-roles.md

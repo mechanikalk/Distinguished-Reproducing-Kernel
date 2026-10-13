@@ -1,0 +1,2401 @@
+{
+  "status": "all alternative return diagnostics passed",
+  "total_checks": 1456,
+  "counts": {
+    "exact_normalized_orthopair": 10,
+    "exact_Q_squared_minus_projector": 10,
+    "exact_complement_polynomial": 10,
+    "exact_quadratic_polynomial_conversion": 60,
+    "exact_general_Gram_formula": 60,
+    "exact_general_determinant_formula": 60,
+    "exact_isometry_classification": 60,
+    "exact_homogeneous_determinant": 60,
+    "exact_both_homogeneous_forms": 120,
+    "exact_both_signed_kernel_covariance": 48,
+    "exact_actual_section_pullback": 48,
+    "exact_recursive_generator_and_return_regeneration": 160,
+    "exact_recursive_carried_frame_phase": 160,
+    "exact_recursive_label_composition": 160,
+    "exact_recursive_section_pullback": 320,
+    "exact_failed_kernel_diagonal_witness": 72,
+    "exact_Cayley_denominator_inverse": 10,
+    "exact_same_Q_Cayley_is_quadratic_repair": 10,
+    "exact_two_independent_plane_return": 6,
+    "exact_two_plane_signed_kernel_covariance": 12
+  },
+  "arithmetic": "Exact Fraction rational and Gaussian rational; no floating tolerances",
+  "dimensions": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "frames_per_dimension": 2,
+  "provenance": {
+    "scripts/check_alternative_returns.py": "c124982fab713f7846c0765f05f643657d44b6309778ff275d7da5b0c2b321f5",
+    "scripts/check_oscillator_full_return.py": "9c3b4c6959e4a5306c341d4c46c0f95b68b5ec3a533dc83631bd59963e7d3f56",
+    "scripts/check_carried_anchor_transport.py": "f2e82cb4de085bffd4cd35e337e09ce02ab98b8fb7ee327615004803d62e2efa",
+    "scripts/check_matrix_examples.py": "5d6be98c6bcf9c202d6b54716743a010db618222d471248f1f52353adbcc3063",
+    "scripts/check_ball_family.py": "7fe4eb12f03172d417fa88897a937ef70bc2794766e7e5f7f4c1580e60f76c34"
+  },
+  "general_real_coefficient_formulas": {
+    "setup": "Q=u v*-v u* for an orthonormal complex pair; Pi=-Q^2; Pi_perp=I+Q^2.",
+    "family": "R=alpha Pi+beta Q+gamma Pi_perp, with alpha,beta,gamma real.",
+    "Gram": "R*R=(alpha^2+beta^2)Pi+gamma^2 Pi_perp.",
+    "determinant": "det R=(alpha^2+beta^2) gamma^(n-2), with gamma^0=1 also when gamma=0.",
+    "polynomial": "The canonical conversion to R=aI+bQ+cQ^2 is a=gamma, b=beta, c=gamma-alpha. In n=2 the coefficients are not unique because Q^2=-I and the spectator coefficient has no effect.",
+    "survival_criterion": "For n=2: alpha^2+beta^2=1. For n>2, isometry also requires gamma^2=1; determinant one additionally requires gamma^(n-2)=1.",
+    "negative_complement": "gamma=-1 passes the determinant-one condition exactly when the spectator dimension n-2 is even.",
+    "canonical_kernels": "K_epsilon(z,w)=(1+epsilon z.conjugate(w))^(epsilon(n+1)), epsilon=-1,+1; on their canonical charts.",
+    "section_action": "The homogeneous carrier is diag(R,1); its inverse pullback has line denominator one. Unitary R gives U_R k_w=k_(Rw). A determinant-minus-one case preserves both kernels but fails this carrier's determinant lock.",
+    "regeneration": "For pair_norm=alpha^2+beta^2=1, the transported pair reconstructs Q and Pi; with det R=1 a complete frame retains its determinant phase."
+  },
+  "case_results": [
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": true
+    },
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "15625/13824",
+            "imag": "0"
+          },
+          "after": {
+            "real": "15625/12167",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "17576/15625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "19683/15625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "15625/13824",
+            "imag": "0"
+          },
+          "after": {
+            "real": "8000/6859",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "17576/15625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "9261/8000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": true
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "15625/13824",
+            "imag": "0"
+          },
+          "after": {
+            "real": "15625/12167",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "17576/15625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "19683/15625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "15625/13824",
+            "imag": "0"
+          },
+          "after": {
+            "real": "8000/6859",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "17576/15625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "9261/8000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "390625/279841",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "531441/390625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "160000/130321",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "194481/160000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "3/5",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "152587890625/143986855936",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "161568625936/152587890625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "-1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "390625/279841",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "531441/390625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "160000/130321",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "194481/160000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "3/5",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "390625/331776",
+            "imag": "0"
+          },
+          "after": {
+            "real": "152587890625/143986855936",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "456976/390625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "161568625936/152587890625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "-1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "9765625/6436343",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "14348907/9765625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "3200000/2476099",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "4084101/3200000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "9/25",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "95367431640625/88695903256576",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "102434508843424/95367431640625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "9765625/6436343",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "14348907/9765625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "3200000/2476099",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "4084101/3200000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "9/25",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "9765625/7962624",
+            "imag": "0"
+          },
+          "after": {
+            "real": "95367431640625/88695903256576",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "11881376/9765625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "102434508843424/95367431640625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "244140625/148035889",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "387420489/244140625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "64000000/47045881",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "85766121/64000000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "27/125",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "59604644775390625/54636676406050816",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "64943478606730816/59604644775390625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "-1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "244140625/148035889",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "387420489/244140625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "64000000/47045881",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "85766121/64000000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "27/125",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "244140625/191102976",
+            "imag": "0"
+          },
+          "after": {
+            "real": "59604644775390625/54636676406050816",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "308915776/244140625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "64943478606730816/59604644775390625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "-1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "6103515625/3404825447",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "10460353203/6103515625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1280000000/893871739",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1801088541/1280000000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "81/625",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "37252902984619140625/33656192666127302656",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "41174165436667337344/37252902984619140625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "raw_Q",
+      "pair_coefficients": {
+        "alpha": "0",
+        "beta": "1",
+        "gamma": "0"
+      },
+      "polynomial_coefficients": {
+        "a": "0",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "0",
+      "determinant": "0",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "I_plus_Q",
+      "pair_coefficients": {
+        "alpha": "1",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "2",
+      "spectator_Gram_scalar": "1",
+      "determinant": "2",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "6103515625/3404825447",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "10460353203/6103515625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "second_order_Taylor",
+      "pair_coefficients": {
+        "alpha": "1/2",
+        "beta": "1",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "1",
+        "c": "1/2"
+      },
+      "pair_Gram_scalar": "5/4",
+      "spectator_Gram_scalar": "1",
+      "determinant": "5/4",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1280000000/893871739",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "1801088541/1280000000",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "original_two_term_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "3/5"
+      },
+      "polynomial_coefficients": {
+        "a": "3/5",
+        "b": "4/5",
+        "c": "0"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "9/25",
+      "determinant": "81/625",
+      "both_kernel_and_form_isometry": false,
+      "homogeneous_determinant_one": false,
+      "passes_tested_carrier_kernel_section_conditions": false,
+      "kernel_failure_witnesses": {
+        "-1": {
+          "before": {
+            "real": "6103515625/4586471424",
+            "imag": "0"
+          },
+          "after": {
+            "real": "37252902984619140625/33656192666127302656",
+            "imag": "0"
+          }
+        },
+        "1": {
+          "before": {
+            "real": "8031810176/6103515625",
+            "imag": "0"
+          },
+          "after": {
+            "real": "41174165436667337344/37252902984619140625",
+            "imag": "0"
+          }
+        }
+      },
+      "regeneration_steps_checked": 0,
+      "eighth_iterate_is_identity_observed_not_required": null
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "spectator_preserving_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "1"
+      },
+      "polynomial_coefficients": {
+        "a": "1",
+        "b": "4/5",
+        "c": "2/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "case": "negative_spectator_pair_rotation",
+      "pair_coefficients": {
+        "alpha": "3/5",
+        "beta": "4/5",
+        "gamma": "-1"
+      },
+      "polynomial_coefficients": {
+        "a": "-1",
+        "b": "4/5",
+        "c": "-8/5"
+      },
+      "pair_Gram_scalar": "1",
+      "spectator_Gram_scalar": "1",
+      "determinant": "1",
+      "both_kernel_and_form_isometry": true,
+      "homogeneous_determinant_one": true,
+      "passes_tested_carrier_kernel_section_conditions": true,
+      "kernel_failure_witnesses": {},
+      "regeneration_steps_checked": 8,
+      "eighth_iterate_is_identity_observed_not_required": false
+    }
+  ],
+  "same_Q_Cayley": [
+    {
+      "dimension": 2,
+      "frame": "coordinate",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 2,
+      "frame": "Gaussian rational mixed",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 3,
+      "frame": "coordinate",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 3,
+      "frame": "Gaussian rational mixed",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "t": "1/2",
+      "verified": "(I+tQ)(I-tQ)^(-1)=I+(4/5)Q+(2/5)Q^2"
+    }
+  ],
+  "additional_pair_examples": [
+    {
+      "dimension": 4,
+      "frame": "coordinate",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    },
+    {
+      "dimension": 4,
+      "frame": "Gaussian rational mixed",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    },
+    {
+      "dimension": 5,
+      "frame": "coordinate",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    },
+    {
+      "dimension": 5,
+      "frame": "Gaussian rational mixed",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    },
+    {
+      "dimension": 6,
+      "frame": "coordinate",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    },
+    {
+      "dimension": 6,
+      "frame": "Gaussian rational mixed",
+      "first_pair_cos_sin": [
+        "3/5",
+        "4/5"
+      ],
+      "second_pair_cos_sin": [
+        "-7/25",
+        "24/25"
+      ],
+      "extra_input": "A second orthonormal carried pair is supplied; it is not determined by the original Q."
+    }
+  ],
+  "scope": [
+    "These finite diagnostics test specific carrier, kernel, section, and regeneration conditions; they are not a universal counterexample to the full abstract DRK conjunction.",
+    "The all-dimension survivor I+(4/5)Q+(2/5)Q^2 uses only the original pair generator, through its canonical spectator projector; no second pair is needed for this repair.",
+    "Eight recursive steps are checked without requiring a finite cycle. The rational-angle pair rotation need not be a prescribed quarter/sixth event.",
+    "The multi-plane examples require a separately supplied second pair. Their tested symmetry does not show that the existing data intrinsically generate that pair.",
+    "General formulas are elementary analytic algebra recorded for interpretation; finite rational instances do not replace Lean proofs or verify a changed nonlinear successor specification."
+  ]
+}

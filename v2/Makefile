@@ -1,8 +1,10 @@
-.PHONY: check check-fresh lean lean-fresh checker-tests sources candidates matrices
+.PHONY: check check-fresh lean lean-fresh checker-tests sources candidates candidate-tests matrices
 
-check: sources lean candidates matrices
+check: sources lean candidates matrices candidate-tests
 
 check-fresh: sources lean-fresh candidates matrices
+	python3 scripts/check_candidate_tests.py --require-lean-audit
+	python3 scripts/test_candidate_tests.py
 
 sources:
 	python3 scripts/verify_sources.py
@@ -22,6 +24,10 @@ checker-tests:
 candidates:
 	python3 scripts/check_ball_family.py
 	python3 scripts/check_symmetric_candidates.py
+
+candidate-tests: lean
+	python3 scripts/check_candidate_tests.py --require-lean-audit
+	python3 scripts/test_candidate_tests.py
 
 matrices:
 	python3 scripts/check_matrix_examples.py

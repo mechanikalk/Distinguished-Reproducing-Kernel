@@ -1,0 +1,59 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3761/3765] Built Drk.Papers.NoFreeParameters.CompactCubicEvaluationFiber (20s)
+✔ [3762/3765] Built Drk.Papers.NoFreeParameters.ReproductiveAdjointCovariance (24s)
+✔ [3763/3765] Built Drk.Papers.NoFreeParameters (10s)
+✔ [3764/3765] Built Drk (22s)
+Build completed successfully (3765 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 241 targets; 4 Lake worker threads; incremental build.
+ℹ [3911/3920] Built checks.ClosureChecks (20s)
+ℹ [4003/4005] Built checks.CompactCubicEvaluationFiberChecks (24s)
+ℹ [4004/4005] Built checks.SelectionChecks (31s)
+error: checks/ReproductiveAdjointCovarianceChecks.lean:51:31: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+error: checks/ReproductiveAdjointCovarianceChecks.lean:98:4: Type mismatch: After simplification, term
+error: Lean exited with code 1
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+trace: .> LEAN_PATH=/Users/socrates/projects/physics/fpl/v2/.lake/packages/Cli/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/batteries/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/Qq/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/aesop/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/importGraph/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/plausible/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/mathlib/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean /Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean -DwarningAsError=true -j1 /Users/socrates/projects/physics/fpl/v2/checks/ReproductiveAdjointCovarianceChecks.lean -o /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/ReproductiveAdjointCovarianceChecks.olean -i /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/ReproductiveAdjointCovarianceChecks.ilean -c /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/ReproductiveAdjointCovarianceChecks.c --setup /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/ReproductiveAdjointCovarianceChecks.setup.json --json
+error: checks/ReproductiveAdjointCovarianceChecks.lean:51:31: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: checks/ReproductiveAdjointCovarianceChecks.lean:98:4: Type mismatch: After simplification, term
+  HasFDerivAtFilter.add (HasDerivAt.smul_const (hasDerivAt_id 0) (ContinuousLinearMap.id ℝ ℝ)) (hasDerivAt_const 0 1)
+ has type
+  HasFDerivAtFilter ((fun y => y • ContinuousLinearMap.id ℝ ℝ) + fun x => 1)
+    (ContinuousLinearMap.toSpanSingleton ℝ (ContinuousLinearMap.id ℝ ℝ)) (map (fun x => (x, 0)) (𝓝 0))
+but is expected to have type
+  HasDerivAt (fun t => t • ContinuousLinearMap.id ℝ ℝ + 1) (ContinuousLinearMap.id ℝ ℝ) 0
+info: checks/ReproductiveAdjointCovarianceChecks.lean:104:0: 'Drk.FPL.ReproductiveAdjointCovariance.gram_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:105:0: 'Drk.FPL.ReproductiveAdjointCovariance.gram_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:106:0: 'Drk.FPL.ReproductiveAdjointCovariance.gram_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:107:0: 'Drk.FPL.ReproductiveAdjointCovariance.norm_of_gram_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:108:0: 'Drk.FPL.ReproductiveAdjointCovariance.nullspace_transport_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:109:0: 'Drk.FPL.ReproductiveAdjointCovariance.nullspace_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:110:0: 'Drk.FPL.ReproductiveAdjointCovariance.quotientEquiv_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:111:0: 'Drk.FPL.ReproductiveAdjointCovariance.gram_covariance_of_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:112:0: 'Drk.FPL.ReproductiveAdjointCovariance.stationary_of_gram_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:113:0: 'Drk.FPL.ReproductiveAdjointCovariance.gram_commutes_of_skew_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/ReproductiveAdjointCovarianceChecks.lean:114:0: 'Drk.FPL.ReproductiveAdjointCovariance.generator_preserves_nullspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- checks.ReproductiveAdjointCovarianceChecks
+error: build failed
+make: *** [lean] Error 1

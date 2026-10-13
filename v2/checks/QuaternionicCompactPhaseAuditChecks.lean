@@ -34,6 +34,22 @@ example (K : QuaternionicPhaseEmbedding.Vec → QuaternionicPhaseEmbedding.Vec �
     (hB : ∀ x y, K (reflection x) (reflection y) = K x y) : False :=
   no_invariant_kernel_extension K hK hB
 
+-- The actual norm-cubic uses the identical embedded labels but cannot supply
+-- the complex-cubic restriction premise of the extension obstruction.
+example : QuaternionicCoordinateRestriction.compactKernel
+      (complexVector imaginaryProbe) (complexVector realProbe) =
+        (⟨17 / 16, 17 / 64, 0, 0⟩ : Quaternion ℝ) ∧
+    QuaternionicCoordinateRestriction.compactKernel
+      (complexVector imaginaryProbe) (complexVector realProbe) ≠
+        complexScalar (kernel true 3 imaginaryProbe realProbe) :=
+  ⟨norm_cubic_probe_value, norm_cubic_probe_ne_complex_cubic⟩
+
+example : ¬ ∀ z w : Fin 2 → ℂ,
+    QuaternionicCoordinateRestriction.compactKernel (complexVector z) (complexVector w) =
+      complexScalar (kernel true 3 z w) := by
+  intro h
+  exact norm_cubic_probe_ne_complex_cubic (h imaginaryProbe realProbe)
+
 #print axioms reflection_gram
 #print axioms reflection_bracket
 #print axioms reflection_involutive
@@ -42,4 +58,6 @@ example (K : QuaternionicPhaseEmbedding.Vec → QuaternionicPhaseEmbedding.Vec �
 #print axioms reflection_inverts_quarter
 #print axioms probes_inside
 #print axioms compact_kernel_defect
+#print axioms norm_cubic_probe_value
+#print axioms norm_cubic_probe_ne_complex_cubic
 #print axioms no_invariant_kernel_extension

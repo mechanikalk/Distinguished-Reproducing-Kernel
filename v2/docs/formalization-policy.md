@@ -145,8 +145,12 @@ The subsequent intrinsic-return connection strengthens that algebraic route:
 the nonzero scalar quadratic of `A + trace(A) I` already forces `A` nonsingular.
 For a single pair block, its computed two-vector image therefore gives
 dimension at most two without trace balance or determinant preservation.
-Dimension exactly two still uses the candidate lower bound by two; the reduced
-algebraic conditions alone permit dimension one. The quadratic can pass through
+The constructor now uses the ambient dimension m directly (Fin m, degree m+1).
+The reduced algebraic conditions alone permit dimension one. Exact dimension
+two follows after connecting the same-generator trace-zero exclusion and a
+unit anchor, or an independent defining pair; the historical range-restricted
+endpoints retain an explicit 2 ≤ m hypothesis. Proper carriage alone is not
+silently identified with any of these geometric lower-bound suppliers. The quadratic can pass through
 an injective real-linear intertwiner of the same operator, without an abstract
 algebra representation or exhaustion of the whole RKHS. This intertwining
 identity must be calculated for the actual intrinsic carrier. The common Euler
@@ -167,6 +171,36 @@ checking its domain. Equally, do not impose a one-frequency quadratic on the
 entire section space: the calculated unweighted geometric lift fixes the
 origin section and has degree-dependent weights. Preserve existing abstract
 scalar theorems while auditing which concrete response space realizes H.
+
+For scalar-field selection, distinguish the generated algebra R[Q], its
+commutant, and the full operator algebra. `GeneratedScalarCommutant` identifies
+the first two on a faithful response exhausted by a single generated orbit.
+It identifies the full candidate scalar algebra only when every scalar
+commutes with Q. `GeneratedScalarFlow` can derive that commutation from
+calculated same-input presentation identities followed by differentiation of
+the actual readout. Covariance between different input states is not the
+same-input identity. Existing two-vector tangent-carrier exhaustion is not
+single-orbit real exhaustion; even the implemented CH2 seed has an original
+scalar iI commuting with Q but outside R[Q]. A field-classification claim must
+connect the relevant faithful scalar action and generated response, rather
+than treating a complex subalgebra as exclusion of every larger geometry.
+
+For an associative division algebra D, `GeneratedScalarDivision` removes
+commutation and faithfulness as separate premises: a nonzero vector permits
+scalar cancellation. It still requires Q to belong to D itself and the
+response to be exhausted by R[Q]u. Do not substitute a matrix generator on a
+D-module or a two-vector span over another field for these identifications.
+
+The original-paper boundary-line alternative uses a real invariant subspace,
+not necessarily a fixed vector. `VerticalRotationObstruction` supplies the
+zero/one/three/seven-dimensional representation test; geometric application
+still identifies the same primitive response with the second boundary layer
+and supplies its rotations as symmetries fixing the complete generating input.
+The real boundary is abelian, so its zero second layer is not a zero center.
+The Riesz scalar-response bridge is sufficient and requires exact invariance
+of the scalar functional. Actual C2 phase-direction covariance does not by
+itself supply a field-neutral primitive boundary response or a nontrivial
+complete-input stabilizer.
 
 The backwards reconstruction now derives the carrier quadratic from local
 exact kernel return of a specified nontrivial real two-term map `aI+bQ`.

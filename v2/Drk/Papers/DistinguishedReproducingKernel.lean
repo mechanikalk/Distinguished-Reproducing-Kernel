@@ -25,4 +25,6 @@ import Drk.Papers.DistinguishedReproducingKernel.PrimitiveBoundaryLayer
 import Drk.Papers.DistinguishedReproducingKernel.KernelCarriage
 import Drk.Papers.DistinguishedReproducingKernel.CarriedKernelReturn
 import Drk.Papers.DistinguishedReproducingKernel.CarriedKernelConvolution
+import Drk.Papers.DistinguishedReproducingKernel.ProductKernelRestriction
+import Drk.Papers.DistinguishedReproducingKernel.ProductConvolutionRestriction
 import Drk.Papers.DistinguishedReproducingKernel.KernelJetTransport

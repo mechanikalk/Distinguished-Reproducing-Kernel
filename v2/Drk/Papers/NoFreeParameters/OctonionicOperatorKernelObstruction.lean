@@ -17,6 +17,8 @@ sampling measure, flow, or primitive-line hypothesis.
 This is a calculation for the displayed literal kernel and multiplication
 order. It does not identify an arbitrary octonionic boundary construction with
 that kernel, and it does not make the nonassociative value fiber a scalar field.
+The explicit operator-composition defect also prevents replacing two native
+left operators by left multiplication with their coefficient product.
 -/
 noncomputable section
 namespace Drk.FPL.OctonionicOperatorKernelObstruction
@@ -68,6 +70,56 @@ theorem leftOperator_apply (q v : Horizontal) :
     ring
   · funext i
     fin_cases i <;> dsimp [OctonionicRelativePrimitive.leftGenerator, octMul, cross] <;> ring
+
+section CompositionDiagnostic
+
+attribute [local simp] Matrix.cons_val_two Matrix.cons_val_three Matrix.cons_val_four
+  Matrix.vecHead Matrix.vecTail
+
+-- Review role: SUPPORT | OctonionicOperatorKernelObstruction.vec_five
+@[local simp] private theorem vec_five {α : Type*} {n : ℕ}
+    (x : α) (v : Fin (n + 5) → α) : Matrix.vecCons x v 5 = v 4 := rfl
+
+-- Review role: SUPPORT | OctonionicOperatorKernelObstruction.vec_six
+@[local simp] private theorem vec_six {α : Type*} {n : ℕ}
+    (x : α) (v : Fin (n + 6) → α) : Matrix.vecCons x v 6 = v 5 := rfl
+
+-- Review role: SUPPORT | OctonionicOperatorKernelObstruction.vec_seven
+@[local simp] private theorem vec_seven {α : Type*} {n : ℕ}
+    (x : α) (v : Fin (n + 7) → α) : Matrix.vecCons x v 7 = v 6 := rfl
+
+/-- The native Fano associator survives on the full value fiber: composition
+and coefficient multiplication differ by twice the sixth imaginary axis. -/
+-- Review role: DIAGNOSTIC | OctonionicOperatorKernelObstruction.leftOperator_composition_defect
+theorem leftOperator_composition_defect :
+    (leftOperator (axis 1) ∘L leftOperator (axis 2)) (euclidean (axis 3)) -
+      leftOperator (octMul (axis 1) (axis 2)) (euclidean (axis 3)) =
+        (2 : ℝ) • euclidean (axis 6) := by
+  have hassoc : octMul (octMul (axis 1) (axis 2)) (axis 3) = -(axis 6) ∧
+      octMul (axis 1) (octMul (axis 2) (axis 3)) = axis 6 := by
+    constructor <;> apply Prod.ext
+    all_goals norm_num [axis, OctonionicCubicEndpoint.one, octMul, cross, gram,
+      Fin.sum_univ_succ, Matrix.vecHead, Matrix.vecTail]
+  rw [ContinuousLinearMap.comp_apply, leftOperator_apply, leftOperator_apply,
+    leftOperator_apply, hassoc.1, hassoc.2]
+  change coordinates (axis 6) - coordinates (-(axis 6)) =
+    (2 : ℝ) • coordinates (axis 6)
+  rw [map_neg]
+  module
+
+/-- Native left multiplication is not a representation of octonionic
+coefficient multiplication into the associative operator algebra. -/
+-- Review role: DIAGNOSTIC | OctonionicOperatorKernelObstruction.leftOperator_composition_ne_product
+theorem leftOperator_composition_ne_product :
+    leftOperator (axis 1) ∘L leftOperator (axis 2) ≠
+      leftOperator (octMul (axis 1) (axis 2)) := by
+  intro h
+  have hd := leftOperator_composition_defect
+  rw [h, sub_self] at hd
+  have hc := congrArg (fun v : Value => v 6) hd
+  norm_num [euclidean, coordinate, axis] at hc
+
+end CompositionDiagnostic
 
 /-- The literal cubic endpoint as an operator-valued kernel on strictly
 interior source labels. -/

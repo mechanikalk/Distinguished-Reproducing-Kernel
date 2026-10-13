@@ -1,0 +1,70 @@
+python3 scripts/verify_sources.py
+Verified 76 imported files and all three publication checksums.
+lake build
+✔ [3824/3829] Built Drk.Papers.NoFreeParameters.OctonionicCubicEndpoint (35s)
+✔ [3825/3829] Built Drk.Papers.NoFreeParameters.OctonionicCubicEndpointReproduction (17s)
+✔ [3826/3829] Built Drk.Papers.NoFreeParameters.OctonionicCubicEndpointMeasure (10s)
+✔ [3827/3829] Built Drk.Papers.NoFreeParameters (11s)
+✔ [3828/3829] Built Drk (25s)
+Build completed successfully (3829 jobs).
+python3 scripts/check_lean_axioms.py
+Lean checks: 301 targets; 4 Lake worker threads; incremental build.
+ℹ [4036/4041] Built checks.ClosureChecks (33s)
+ℹ [4037/4079] Built checks.OctonionicCubicEndpointReproductionChecks (37s)
+ℹ [4129/4131] Built checks.SelectionChecks (44s)
+error: checks/OctonionicCubicEndpointChecks.lean:20:12: Tactic `apply` failed: could not unify the conclusion of `@funext`
+error: checks/OctonionicCubicEndpointChecks.lean:20:12: Tactic `apply` failed: could not unify the conclusion of `@funext`
+error: checks/OctonionicCubicEndpointChecks.lean:17:59: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:16:0: (kernel) declaration has metavariables '_example'
+error: checks/OctonionicCubicEndpointChecks.lean:27:2: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:29:2: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:41:33: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:64:2: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:66:7: unsolved goals
+error: checks/OctonionicCubicEndpointChecks.lean:70:78: unsolved goals
+error: Lean exited with code 1
+error: checks/OctonionicCubicEndpointMeasureChecks.lean:37:63: unsolved goals
+error: Lean exited with code 1
+error: build failed
+Lake build failed (exit 1); log: /Users/socrates/projects/physics/fpl/v2/.lake/check-audit/lake-build.log
+info: checks/OctonionicCubicEndpointChecks.lean:105:0: 'Drk.FPL.OctonionicCubicEndpoint.sectionDifference_normSq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+✖ [4131/4131] Building checks.OctonionicCubicEndpointMeasureChecks (28s)
+trace: .> LEAN_PATH=/Users/socrates/projects/physics/fpl/v2/.lake/packages/Cli/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/batteries/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/Qq/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/aesop/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/importGraph/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/plausible/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/mathlib/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean /Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean -DwarningAsError=true -j1 /Users/socrates/projects/physics/fpl/v2/checks/OctonionicCubicEndpointMeasureChecks.lean -o /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/OctonionicCubicEndpointMeasureChecks.olean -i /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/checks/OctonionicCubicEndpointMeasureChecks.ilean -c /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/OctonionicCubicEndpointMeasureChecks.c --setup /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/checks/OctonionicCubicEndpointMeasureChecks.setup.json --json
+error: checks/OctonionicCubicEndpointMeasureChecks.lean:37:63: unsolved goals
+case «6»
+⊢ 1 / 8 *
+      (1 +
+        (1 + 8 * ![1, 0, 0, 0, 0, 0, 0] 5 ^ 2 +
+          (1 + 8 * ![0, 1, 0, 0, 0, 0, 0] 5 ^ 2 +
+            (1 + 8 * ![0, 0, 1, 0, 0, 0, 0] 5 ^ 2 +
+              (1 + 8 * ![0, 0, 0, 1, 0, 0, 0] 5 ^ 2 +
+                (1 + 8 * ![0, 0, 0, 0, 1, 0, 0] 5 ^ 2 +
+                  (1 + 8 * ![0, 0, 0, 0, 0, 1, 0] 5 ^ 2 + (1 + 8 * ![0, 0, 0, 0, 0, 0, 1] 5 ^ 2)))))))) =
+    2
+
+case «7»
+⊢ 1 / 8 *
+      (1 +
+        (1 + 8 * ![1, 0, 0, 0, 0, 0, 0] 6 ^ 2 +
+          (1 + 8 * ![0, 1, 0, 0, 0, 0, 0] 6 ^ 2 +
+            (1 + 8 * ![0, 0, 1, 0, 0, 0, 0] 6 ^ 2 +
+              (1 + 8 * ![0, 0, 0, 1, 0, 0, 0] 6 ^ 2 +
+                (1 + 8 * ![0, 0, 0, 0, 1, 0, 0] 6 ^ 2 +
+                  (1 + 8 * ![0, 0, 0, 0, 0, 1, 0] 6 ^ 2 + (1 + 8 * ![0, 0, 0, 0, 0, 0, 1] 6 ^ 2)))))))) =
+    2
+info: checks/OctonionicCubicEndpointMeasureChecks.lean:44:0: 'Drk.FPL.OctonionicCubicEndpointMeasure.radius_moment_of_eight_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCubicEndpointMeasureChecks.lean:45:0: 'Drk.FPL.OctonionicCubicEndpointMeasure.reproduction_forces_radius_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: checks/OctonionicCubicEndpointMeasureChecks.lean:46:0: 'Drk.FPL.OctonionicCubicEndpointMeasure.no_closed_ball_reproducing_measure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- checks.OctonionicCubicEndpointChecks
+- checks.OctonionicCubicEndpointMeasureChecks
+error: build failed
+make: *** [lean] Error 1

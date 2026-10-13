@@ -1,7 +1,9 @@
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Mathlib.Topology.Algebra.Module.LinearMap
 
 /-!
@@ -23,6 +25,7 @@ noncomputable section
 namespace Drk.DRK.KernelJetTransport
 
 open Filter Topology
+open scoped InnerProductSpace
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {I E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -136,5 +139,94 @@ theorem flow_generator_comp (j : E →L[𝕜] H)
   apply flow_generator_intertwining j U M Q q hU hM v
   filter_upwards [hflow] with t ht
   exact congrArg (fun T : E →L[𝕜] H => T v) ht
+
+section RealKernelEvaluation
+
+variable {S V X : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [RKHS ℝ S X V]
+
+/-- Point evaluation transports an already established derivative of a curve
+in the RKHS. The value carrier is any real inner product space, so this does
+not select a complex scalar field or exchange a derivative with a limit. -/
+-- Review role: BRIDGE | KernelJetTransport.evaluated_real_curve_hasDerivAt
+theorem evaluated_real_curve_hasDerivAt (f : ℝ → S) {χ : S} {t : ℝ}
+    (hf : HasDerivAt f χ t) (y : X) :
+    HasDerivAt (fun s => f s y) (χ y) t := by
+  let ev : S →L[ℝ] V := (ContinuousLinearMap.proj y).comp (RKHS.coeCLM ℝ)
+  exact ev.hasFDerivAt.comp_hasDerivAt t hf
+
+variable [CompleteSpace S] [CompleteSpace V]
+
+/-- The reproducing property identifies a scalar pairing of the evaluated
+response with the same kernel section at the chosen marker `y`. It does not
+identify the RKHS vector `χ` with a geometric tangent vector. -/
+-- Review role: BRIDGE | KernelJetTransport.paired_real_curve_hasDerivAt
+theorem paired_real_curve_hasDerivAt (f : ℝ → S) {χ : S} {t : ℝ}
+    (hf : HasDerivAt f χ t) (y : X) (v : V) :
+    HasDerivAt (fun s => ⟪v, f s y⟫_ℝ) ⟪RKHS.kerFun S y v, χ⟫_ℝ t := by
+  have h := (innerSL ℝ v).hasFDerivAt.comp_hasDerivAt t
+    (evaluated_real_curve_hasDerivAt f hf y)
+  simpa only [innerSL_apply_apply, RKHS.kerFun_inner] using h
+
+end RealKernelEvaluation
+
+section ComplexKernelEvaluation
+
+variable {S X : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [CompleteSpace S] [RKHS ℂ S X ℂ] [NormedSpace ℝ S]
+    [hTower : IsScalarTower ℝ ℂ S]
+include hTower
+
+/-- For a complex scalar RKHS the evaluated real-parameter response is the
+inner product with `k_y` in its first slot. Differentiating `k_(p t)` in this
+formula varies the second slot of the scalar kernel. -/
+-- Review role: BRIDGE | KernelJetTransport.evaluated_curve_hasDerivAt
+theorem evaluated_curve_hasDerivAt (f : ℝ → S) {χ : S} {t : ℝ}
+    (hf : HasDerivAt f χ t) (y : X) :
+    HasDerivAt (fun s => f s y) ⟪RKHS.kerFun S y 1, χ⟫_ℂ t := by
+  letI : LinearMap.CompatibleSMul S ℂ ℝ ℂ :=
+    LinearMap.IsScalarTower.compatibleSMul
+  let ev : S →L[ℂ] ℂ := (ContinuousLinearMap.proj y).comp (RKHS.coeCLM ℂ)
+  let evR : S →L[ℝ] ℂ :=
+    { toFun := ev
+      map_add' := ev.map_add
+      map_smul' := fun c v => ev.map_smul_of_tower c v
+      cont := ev.continuous }
+  have h := evR.hasFDerivAt.comp_hasDerivAt t hf
+  simpa [evR, ev] using h
+
+/-- Varying the first kernel argument conjugates the previous response.
+For `K(p t, 1/2)` the section paired with the derivative is `k_(1/2)`,
+not `k_0`. The section-vector derivative remains an explicit premise. -/
+-- Review role: BRIDGE | KernelJetTransport.kernel_curve_first_slot_hasDerivAt
+theorem kernel_curve_first_slot_hasDerivAt (p : ℝ → X) {χ : S} {t : ℝ}
+    (hp : HasDerivAt (fun s => RKHS.kerFun S (p s) 1) χ t) (y : X) :
+    HasDerivAt (fun s => RKHS.kernel S (p s) y 1) ⟪χ, RKHS.kerFun S y 1⟫_ℂ t := by
+  have h := (evaluated_curve_hasDerivAt (fun s => RKHS.kerFun S (p s) 1) hp y).star
+  have heq : (fun s => star (RKHS.kerFun S (p s) 1 y)) =
+      (fun s => RKHS.kernel S (p s) y 1) := by
+    funext s
+    rw [← show ⟪RKHS.kerFun S y 1, RKHS.kerFun S (p s) 1⟫_ℂ =
+      RKHS.kerFun S (p s) 1 y by
+      simp only [RKHS.kerFun_inner, RCLike.inner_apply, map_one, mul_one]]
+    rw [show star ⟪RKHS.kerFun S y 1, RKHS.kerFun S (p s) 1⟫_ℂ =
+      ⟪RKHS.kerFun S (p s) 1, RKHS.kerFun S y 1⟫_ℂ from inner_conj_symm _ _]
+    simp only [RKHS.kerFun_inner, RCLike.inner_apply, map_one, mul_one, RKHS.kerFun_apply]
+  rw [heq] at h
+  simpa only [show star ⟪RKHS.kerFun S y 1, χ⟫_ℂ =
+    ⟪χ, RKHS.kerFun S y 1⟫_ℂ from inner_conj_symm _ _] using h
+
+/-- If the chosen marker is a normalized origin, its pairing with every
+section-curve derivative vanishes. Origin normalization therefore cannot
+by itself supply the nonzero response at a different fixed marker. -/
+-- Review role: BRIDGE | KernelJetTransport.kernel_curve_derivative_zero_of_normalized_column
+theorem kernel_curve_derivative_zero_of_normalized_column (p : ℝ → X) {χ : S} {t : ℝ}
+    (hp : HasDerivAt (fun s => RKHS.kerFun S (p s) 1) χ t) (y : X)
+    (hnormalized : ∀ᶠ s in 𝓝 t, RKHS.kernel S (p s) y 1 = 1) :
+    ⟪χ, RKHS.kerFun S y 1⟫_ℂ = 0 := by
+  exact (kernel_curve_first_slot_hasDerivAt p hp y).unique
+    ((hasDerivAt_const t (1 : ℂ)).congr_of_eventuallyEq hnormalized)
+
+end ComplexKernelEvaluation
 
 end Drk.DRK.KernelJetTransport

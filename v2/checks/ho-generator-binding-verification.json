@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-12",
+  "scope": "Audit and formalize the correctly typed generator-to-kernel readout while testing vacuum normalization and the origin-versus-half-marker substitution",
+  "status": "passed",
+  "new_theorems": [
+    "KernelJetTransport.evaluated_real_curve_hasDerivAt",
+    "KernelJetTransport.paired_real_curve_hasDerivAt",
+    "KernelJetTransport.evaluated_curve_hasDerivAt",
+    "KernelJetTransport.kernel_curve_first_slot_hasDerivAt",
+    "KernelJetTransport.kernel_curve_derivative_zero_of_normalized_column",
+    "QuaternionicCompactRecentring.rho3_derivative_at_one",
+    "QuaternionicCompactRecentring.origin_column_derivative_of_recentring"
+  ],
+  "real_vector_valued_bridge": "An established RKHS-vector derivative chi evaluates to chi(y); pairing with v reproduces inner(kerFun(y,v),chi).",
+  "complex_first_slot_bridge": "d/dt K(p(t),y) = inner(chi,k_y), where chi is the actual real-parameter derivative of k_(p(t)).",
+  "origin_marker_result": "The same normalized-row/recentring assumptions give K(path(t),0)=1 for every path, hence derivative zero. The previously nonzero probe retains second label1/2.",
+  "weight_source": "D rho3(1)[h]=h+2Re(h); radial homogeneity3 and imaginary weight1, not a count of quaternionic imaginary directions.",
+  "existing_normalization_suppliers": {
+    "origin_value": "QuaternionicCubicSupplierConnection.origin_of_diagonal",
+    "whole_row": "QuaternionicCubicOriginClassification.constant_origin_of_energy_three",
+    "remaining_whole_row_inputs": [
+      "origin isotropy",
+      "real-axis polynomial restriction",
+      "same cubic diagonal",
+      "conjugate origin column",
+      "same section-difference energy limit3"
+    ]
+  },
+  "O_boundary": "Correct evaluation-adjoint composition gives nonnegative Gram. The associator correction alone does not identify this kernel with the literal cubic kernel used in the negative Gram certificate.",
+  "new_datum_premises": [],
+  "universal_HO_exclusion": false,
+  "unresolved_necessity": "The actual differentiated evaluation, its rho3 value transport, and the conflicting holomorphic shared-slice requirement must still be identified for the same hypothetical candidate; neither origin normalization nor the formal derivative binding supplies their numerical values.",
+  "focused_checks": {
+    "KernelJetTransportChecks.lean": {
+      "examples": 0,
+      "axiom_reports": 13
+    },
+    "QuaternionicCompactRecentringChecks.lean": {
+      "examples": 12,
+      "axiom_reports": 15
+    }
+  },
+  "expected_full_checks": {
+    "registered_checks": 363,
+    "axiom_reports": 3435
+  },
+  "independent_review": {
+    "origin_normalization_audit": "PASS root rho3 and origin-column derivations; existing source supplier scope checked",
+    "phase_weight_necessity_review": "PASS five generic RKHS bridges and documentation; scalar-kernel diagonal wording clarified"
+  },
+  "full_check_log": "checks/ho-generator-binding-make-check.log",
+  "hashes": {
+    "Drk/Papers/DistinguishedReproducingKernel/KernelJetTransport.lean": "4dc9ee4a47a23af8e3a43f54a46a1db94ee297536e1565d580436f8a9d77d7af",
+    "Drk/Papers/NoFreeParameters/QuaternionicCompactRecentring.lean": "b2af49dace41aac3c4f55c3326c394c2e89f4f0b479fb88f18b62a880643bf6c",
+    "checks/KernelJetTransportChecks.lean": "a1133a081cd2f45800ef129396db1bc3cf805c9b63a0ed70a0f676b62cd2f36d",
+    "checks/QuaternionicCompactRecentringChecks.lean": "ecb3716ecbbf2d3f4bc99a6e7039112d6a3fbd2114ec8390cd80827afd745180",
+    "scripts/check_lean_axioms.py": "1f71eccf3347268b22e8247db40d1943de2811805efe028e17743eab9df90e65",
+    "papers/no-free-parameters/lean.md": "2f7a6809e9c8ecf1d6568acc786ca13b4e114037356a8cc3e8df139f5d20b664"
+  },
+  "updated_at": "2026-10-13T01:38:02.229567+00:00",
+  "full_check": {
+    "command": "DRK_LEAN_CHECK_JOBS=4 make check",
+    "exit_code": 0,
+    "registered_checks": 363,
+    "compiled_checks": 12,
+    "cached_checks": 351,
+    "axiom_reports": 3435,
+    "axiom_check_seconds": 75.1,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_jobs": 3893,
+    "remaining_checks": "source provenance, candidate calculations and existing matrix diagnostics passed"
+  },
+  "weighted_transport_boundary": "The origin-zero theorem concerns unweighted label motion. A weighted readout a(t)*K(path(t),0)=a(t) may have nonzero derivative a\u2032(t); identifying that actual multiplier remains a separate calculation."
+}

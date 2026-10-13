@@ -27,9 +27,14 @@ open Filter Topology
 open Drk.DRK
 
 /-- The requested full-conjunction goal. The predicates must be instantiated
-on one actual realization. In the current interface C3/C6 are specifications,
-not yet concrete intrinsic-construction formulas. This defines an obligation;
-it neither proves it nor replaces C7 with the conjunction. -/
+on one actual realization. This generic interface does not supply their
+construction formulas. For the implemented specification,
+`SpecifiedPrimitiveResponse` now connects output uniqueness to the literal
+produced marker, its jet, and its nonzero primitive response;
+`RecursiveComplexCoverage` connects the same realized history to its kernel,
+jets and generator. Those suppliers do not identify an independently admitted
+response space with the generated channel. This definition records that
+remaining obligation; it neither proves C7 nor replaces it with the conjunction. -/
 -- Review role: OPTIONAL TARGET | ConjunctiveReturn.C7FromFullConjunction
 def C7FromFullConjunction {R : Type*} (requirements : JointResponse.Requirements R)
     (datum established : R → Prop) : Prop :=

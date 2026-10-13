@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-12",
+  "scope": "Derive the same unknown quaternionic kernel shared-slice response from normalized origin row and calculated recentering transport, then test complex differentiability",
+  "status": "passed",
+  "new_theorems": [
+    "QuaternionicWeightedCubicAudit.complexSlice_real_hasDerivAt",
+    "QuaternionicWeightedCubicAudit.complexSlice_imag_hasDerivAt",
+    "QuaternionicWeightedCubicAudit.not_differentiableAt_complexSlice",
+    "QuaternionicCompactRecentring.kernel_on_imaginary_real_rays",
+    "QuaternionicCompactRecentring.first_label_derivative_of_recentring",
+    "QuaternionicCompactRecentring.mixed_jet_of_recentring",
+    "QuaternionicCompactRecentring.not_differentiableAt_complexSlice_of_recentring"
+  ],
+  "unknown_kernel_inputs": [
+    "K(0,r)=1 for every r",
+    "Full specified rho3 recentering covariance on pairs with nonzero chart denominators"
+  ],
+  "value_cocycle": "rho3(d)=normSq(d) * d",
+  "derived_without": [
+    "Continuity of K",
+    "A derivative premise on K",
+    "Global equality with the norm-cubic",
+    "A supplied complex-cubic shared-slice value"
+  ],
+  "mixed_response": "u * star(v) + 2 Re(u * star(v))",
+  "interior_probe": {
+    "labels": "(i/2,1/2)",
+    "value": "17/16 + 17i/64"
+  },
+  "slice_test": {
+    "second_label": "1/2",
+    "real_direction_derivative": "3/2",
+    "imaginary_direction_derivative": "i/2",
+    "required_by_complex_differentiability": "3i/2",
+    "conclusion": "The slice readout of the same unknown K is not complex differentiable at zero."
+  },
+  "universal_HO_exclusion": false,
+  "scope_boundary": "The calculation excludes simultaneous specified rho3 transport and a holomorphic shared slice. Their necessity for an arbitrary full DRK candidate is not derived. Existing source holomorphic representation results concern the complex branch.",
+  "new_datum_premises": [],
+  "full_check_log": "checks/ho-shared-slice-response-make-check.log",
+  "focused_checks": {
+    "QuaternionicWeightedCubicAuditChecks": {
+      "examples": 13,
+      "axiom_reports": 14
+    },
+    "QuaternionicCompactRecentringChecks": {
+      "examples": 10,
+      "axiom_reports": 13
+    }
+  },
+  "expected_full_checks": {
+    "registered_checks": 363,
+    "axiom_reports": 3428
+  },
+  "independent_review": {
+    "reviewer": "commit_scope_audit",
+    "result": "PASS exact eventual-equality lift and source scope; no hidden K-continuity or universal exclusion claim"
+  },
+  "hashes": {
+    "Drk/Papers/NoFreeParameters/QuaternionicWeightedCubicAudit.lean": "1d05c18f2eeb23165f0b0af29ebe0659897293e67fae4a3bd9abf9f6e38c58d5",
+    "Drk/Papers/NoFreeParameters/QuaternionicCompactRecentring.lean": "3dab42b9a6d8219e47e60b884855256582e336c2f643eb538b53f40cf49f7e63",
+    "checks/QuaternionicWeightedCubicAuditChecks.lean": "b0c41541eab0d4c63a9453cf63882e80c250f87023ab87f6d90b55e6383f0813",
+    "checks/QuaternionicCompactRecentringChecks.lean": "521c526bb0acc8763a1b89034d06e3e96bc2c7b7683798f3299729cae60e0c75",
+    "scripts/check_lean_axioms.py": "c71c556560353811a5b5c1d949fd676e62fc8e5c152b4c86a8435b3c2d7917f8",
+    "papers/no-free-parameters/lean.md": "629544de670c22b95afa0dca1ad1ef62f2a66d4f2dfba3f5191c9bf92e3fcabf"
+  },
+  "updated_at": "2026-10-13T01:15:16.900581+00:00",
+  "full_check": {
+    "command": "DRK_LEAN_CHECK_JOBS=4 make check",
+    "exit_code": 0,
+    "registered_checks": 363,
+    "compiled_checks": 28,
+    "cached_checks": 335,
+    "axiom_reports": 3428,
+    "axiom_check_seconds": 201.1,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "build_jobs": 3893,
+    "remaining_checks": "source provenance, candidate calculations and existing matrix diagnostics passed"
+  }
+}

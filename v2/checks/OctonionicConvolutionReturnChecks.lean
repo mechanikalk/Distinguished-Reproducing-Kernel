@@ -10,6 +10,9 @@ open Drk.FPL.OctonionicConvolutionReturn
 #print axioms no_branch
 #print axioms no_interior_transition
 #print axioms no_interior_branch
+#print axioms no_compact_transition
+#print axioms compact_admitted_empty
+#print axioms no_compact_branch
 
 -- The endpoint applies directly to the existing generic constructor, with
 -- arbitrary carried state and successor, not just a separately defined action.
@@ -74,5 +77,38 @@ example : (kernel (marker 0 (1/2)) (marker 0 (1/2))).1 = (64/27 : ℝ) := by
 
 example : (Drk.FPL.OctonionicCubicEndpoint.one : Horizontal).1 ≠ (64/27 : ℝ) := by
   norm_num [Drk.FPL.OctonionicCubicEndpoint.one]
+
+-- The compact alternative applies to the same generic constructor. Its
+-- exact return and integrability are not supplied as independent hypotheses.
+example {Ω S : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (label : Ω → Horizontal)
+    (hK : Drk.FPL.OctonionicWeightedCubicMeasure.kernel ≠ 0)
+    (kernelIn : S → Horizontal → Horizontal → Horizontal)
+    (extra : S → Prop) (next : S → S)
+    (D : (CarriedKernelConvolution.proposal
+      Drk.FPL.OctonionicWeightedCubicMeasure.kernel hK μ label octMul
+      kernelIn extra next).AdmittedDomain) (s : S) : ¬ D.admitted s :=
+  compact_admitted_empty μ label kernelIn extra next D s
+
+-- A point mass yields a well-defined compact output and advances the whole
+-- state. The output is the unit kernel, so its marker diagonal disagrees
+-- with the maintained compact kernel.
+example (s : Bool) :
+    (compactProposal (Measure.dirac ()) (fun _ : Unit => (0 : Horizontal))
+      (fun _ : Bool => Drk.FPL.OctonionicWeightedCubicMeasure.kernel)
+      (fun _ => True) Bool.not).action s =
+        some ((fun _ _ => ((1, 0) : Horizontal)), !s) := by
+  simp [compactProposal, CarriedKernelConvolution.proposal,
+    CarriedKernelConvolution.IntegrableKernel]
+  funext p q
+  simp [CarriedKernelConvolution.convolution,
+    Drk.FPL.OctonionicWeightedCubicMeasure.kernel_zero_left,
+    Drk.FPL.OctonionicWeightedCubicMeasure.kernel_zero_right, octMul, gram, cross]
+
+example : (Drk.FPL.OctonionicWeightedCubicMeasure.kernel
+    Drk.FPL.OctonionicWeightedCubicMeasure.marker
+    Drk.FPL.OctonionicWeightedCubicMeasure.marker).1 ≠ 1 := by
+  rw [Drk.FPL.OctonionicWeightedCubicMeasure.marker_diagonal]
+  norm_num
 
 end

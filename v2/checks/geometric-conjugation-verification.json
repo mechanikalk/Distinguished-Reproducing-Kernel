@@ -1,0 +1,57 @@
+{
+  "scope": "Corrected coordinate-conjugation projection and actual boost/reflection audit",
+  "client_date": "2026-10-08",
+  "build": {
+    "command": "lake build",
+    "exit_code": 0,
+    "jobs": 3638,
+    "log": "checks/geometric-conjugation-build.log"
+  },
+  "targeted_checks": {
+    "command": "lake env lean -DwarningAsError=true checks/TrivialCharacterProjectionChecks.lean",
+    "exit_code": 0,
+    "axiom_reports": 28,
+    "dependencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "examples": 2,
+    "raw_log": "checks/geometric-conjugation-axioms.log",
+    "full_repository_axiom_suite_rerun": false
+  },
+  "diagnostics": {
+    "report": "checks/geometric-conjugation-diagnostics.json",
+    "total": 500,
+    "exact": 484,
+    "floating": 16,
+    "floating_interval_certified": false
+  },
+  "source_verification": "76 frozen imported files and all three publication checksums passed",
+  "manuscript": {
+    "path": "papers/no-free-parameters/revisions/boost-exploration-v1.tex",
+    "native_compile": "success",
+    "visual_pdf_inspection": false
+  },
+  "main_theorems": [
+    "galois_not_complex_linear",
+    "boost_commutes_galois",
+    "hamiltonian_anticommutes",
+    "actual_gamma_reflection_on_fixed"
+  ],
+  "scope_limits": [
+    "Lean constructs chart-function real projections and actual weighted-boost identities; completed RKHS and unbounded Stone-generator arguments remain analytic manuscript derivations.",
+    "Hamiltonian algebra assumes a real-linear generator commuting with conjugation.",
+    "The final readout assumes a conjugation-fixed spectral function and retains the full previously proved gamma product; no arithmetic-sector extraction or zero-spectrum identification is inferred."
+  ],
+  "sha256": {
+    "Drk/Papers/NoFreeParameters/TrivialCharacterProjection.lean": "d2b0a4da937e64a6ff91d3a39966843e100c6c750e6fe3a54358f4cda7e18a42",
+    "checks/TrivialCharacterProjectionChecks.lean": "9ad6821665ea0f31c28bb61c453e37b68365f03209b675738cd5c9728fbc287a",
+    "scripts/check_geometric_conjugation.py": "a4c2a78da9816e883680bf8e36e03773d80a766ff56a97c577d4a528bc1f3b32",
+    "checks/geometric-conjugation-diagnostics.json": "02b62ce14089594b9829109f42cd7f7a8d9e8d784c283f849b071eae113ec1ee",
+    "Drk/Papers/NoFreeParameters.lean": "d2f798eb5d0bcf0612e1521e7701a134d382ab1908d15a2798361cea2d41bb08",
+    "scripts/check_lean_axioms.py": "1e7c08d515524925aed92e1a08a5c2811fc783ca8f4366cb4b818f3263a51455",
+    "Makefile": "a97af99cb114c70971410d0e573ddd7402887cdfced5dd6739bdd458ffc93cca",
+    "papers/no-free-parameters/revisions/boost-exploration-v1.tex": "7be29a52885c14be51b4964f540c9208de43c47009545e6f7160169795457415"
+  }
+}

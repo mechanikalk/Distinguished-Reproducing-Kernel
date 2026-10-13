@@ -41,6 +41,14 @@ example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [RKHS ℝ H Ball Value] : RKHS.kernel H ≠ operatorKernel :=
   no_rkhs_kernel
 
+-- Operator composition keeps the actual parentheses on every value; the
+-- coefficient-product substitution loses this nonzero native response.
+example : leftOperator (axis 1) ∘L leftOperator (axis 2) ≠
+    leftOperator (octMul (axis 1) (axis 2)) :=
+  leftOperator_composition_ne_product
+
+#print axioms leftOperator_composition_defect
+#print axioms leftOperator_composition_ne_product
 #print axioms leftOperator_apply
 #print axioms operatorKernel_apply
 #print axioms operatorKernel_not_posSemidef

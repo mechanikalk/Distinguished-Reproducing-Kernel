@@ -7,6 +7,14 @@
   archived June 8 selection-state snapshot; not a deposited TeX source.
 - [Claims](claims.md), [Lean plan](lean.md), [C7 dimension theorem](c7-selection.md),
   [direct C1–C6 selection investigation](../../docs/c1-c6-selection.md).
+- [Current acceptance and elimination tests](lean.md#global-acceptance-and-elimination-tests),
+  with the [machine-readable candidate ledger](verification/candidate-tests.json)
+  and `make candidate-tests` verification command.
+- [Independent compact closure](../../Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean):
+  the CP² cubic-section model has its own recursive analytic branch, unique
+  specified history, nonzero response, and dimension selection. Its actual
+  successor is unitary on all ten cubic modes and preserves the homogeneous
+  cubic kernel in all three charts. No CH² state or projection is required.
 - [Full-conjunction attempt](full-conjunction.md): combined recursive return,
   balance and scalar closure; algebra dimension two and Euler return are
   derived, while full intrinsic boundary exhaustion remains open.
@@ -49,8 +57,12 @@
 - [Explicit matrices in complex dimensions 1, 2 and 3](matrix-examples.md),
   distinguishing homogeneous determinant, affine Jacobian and kernel covariance.
 
-The published manuscript is preserved as evidence. The existing dimension
-theorem includes C7 explicitly. Direct selection through the return invariant
-and the other datum constraints is also active, without requiring exhaustion
-or counting response copies. Full intrinsic realization, candidate exclusions,
-classification coverage and the derivation of C7 remain open.
+The published manuscript and historical investigation notes are preserved as
+evidence. The current Lean endpoints prove selection and specified-history
+uniqueness for the implemented complex constructors, calculated response
+exhaustion on their actual carriers, and the named candidate exclusions in the
+ledger. The compact certificate concerns the cubic section model, including
+homogeneous transport and chart transitions; a projective quotient topology,
+global line-bundle construction, and Fubini–Study integration theorem are
+separate from this result. Classification of all realizations beyond the
+tested constructions still requires a coverage theorem.

@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-11",
+  "kind": "Real evaluation quotient action, both compact isotropy factors, and fixed-measure trace balance",
+  "goal_thread_id": "01a0b62d-0797-71a0-a3d7-c90fbb3a6864",
+  "goal_turn_since_comprehensive_review": 3,
+  "status": "passed with open construction suppliers",
+  "turn_classification": "progress",
+  "completed_at": "2026-10-11T21:06:19.935252+00:00",
+  "new_work": [
+    {
+      "module": "EvaluationQuotientIsotropy",
+      "reports": 9,
+      "examples": 5
+    },
+    {
+      "module": "QuaternionicCompactIsotropy",
+      "reports": 13,
+      "examples": 9
+    },
+    {
+      "module": "CompactEvaluationTraceBalance",
+      "reports": 10,
+      "examples": 8
+    }
+  ],
+  "results": [
+    "EvaluationQuotientIsotropy derives E_o U E_o* as a surjective real isometry and an induced representation from the SAME normalized evaluation, adjoint and actual carrier action preserving its zero fiber in both directions. No faithful quotient, complex category, finite value dimension or full origin row is assumed.",
+    "QuaternionicCompactIsotropy calculates actual horizontal quaternionic commutators and their two diagonal factors. The same evaluation E_q(c0,c1)=c0+q c1 yields E_(a q star b)(diag(a,b)c)=a E_q(c). The second factor is invisible in the origin quotient but nontrivial on carried sections.",
+    "CompactEvaluationTraceBalance proves N=d integral(D) for exact adjoint reproduction of the SAME finite evaluator and measure with EE*=D I. For N=20 and integral(D)=5 the value dimension is four. A mixed rank-six evaluator has common frame bound3/2; exact return instead needs diagonal mass10/3."
+  ],
+  "exact_certificate": {
+    "script": "scripts/check_quaternionic_mixed_sectors.py",
+    "report": "checks/quaternionic-mixed-sectors-diagnostics.json",
+    "checks": 2846,
+    "integrated_gram_entries": 1600,
+    "diagonal_entries": 104,
+    "origin_projection_entries": 400,
+    "result": "All four actual compact Sym3(C4) sectors use one normalized twenty-dimensional source and one point measure. Pure sectors reproduce I20; mixed sectors reproduce (3/2)I20. Both compact isotropy circles, determinant-one quarter actions and the mixed origin-row value are tested.",
+    "evidence_category": "Exact rational polynomial and moment certificate, independently rerun; beta-integral moment formula remains an explicit analytic input, not a Lean result."
+  },
+  "source_audit": {
+    "path": "/Users/socrates/projects/physics/fpl/papers/distinguished-reproducing-kernel/tex/main.tex",
+    "finding": "The full rule jointly constructs kernel, state, operator and identifications. Exactness is required after those identifications; it does not require all candidate measures to equal the chosen compact Sym3 measure. Proper K subset Sigma is not strict state growth.",
+    "additional": "The published FPL exactness clause rejects residual cK in the returned component. The compact-dual exponent3/O3 calculation occurs after selecting complex dimension two and does not establish universal family coverage."
+  },
+  "scope_limits": [
+    "Universal H/O exclusion remains open. The evaluated construction, maintained measure and compatible compact/noncompact law still need identification.",
+    "The quotient representation consumes an actual carrier action preserving the evaluation zero fiber; these hypotheses are not inferred from abstract limit uniqueness.",
+    "The compact isotropy module computes the actual degree-one evaluation carrier, not the entire recursive closure.",
+    "Rescaling the mixed-sector measure by2/3 repairs exact reproduction. This lies outside the fixed-measure comparison and is not ruled out for an alternative jointly constructed candidate.",
+    "The actual mixed compact origin row is not constant; do not silently apply a pure-sector inverse formula to it.",
+    "The preliminary evaluation-jet metric distinction is recorded as a next calculation and is not counted among the verified Lean or certificate results.",
+    "No identification of the Euler algebra, spatial complex structure, relative phase operator and evaluation energy is assumed."
+  ],
+  "next_calculation": "Calculate the horizontal evaluation-jet metric of the same pure and mixed compact evaluators, then derive its relation to the maintained measure and compatible noncompact transport from the full reproductive construction. Do not prescribe a mixed inverse formula or identify the projector metric with the datum metric without sourcing that identification.",
+  "review": [
+    "Root fresh source/check and object-identity review: PASS.",
+    "Independent contact_datum_audit review of all three modules and checks: PASS.",
+    "Independent exact certificate reruns by contact_pullback_transfer and quaternionic_contact_slice: PASS."
+  ],
+  "verification": {
+    "command": "DRK_LEAN_CHECK_JOBS=4 make check",
+    "exit_code": 0,
+    "log": "checks/ho-evaluation-isotropy-make-check.log",
+    "log_sha256": "1e1b96e084155e9e0d46c8bb77ca40da58b43b961414a86414a775f2fc623f82",
+    "registered_checks": 291,
+    "standard_axiom_dependency_reports": 2846,
+    "compiled_checks": 4,
+    "cached_checks": 287,
+    "audit_seconds": 40.753,
+    "root_build_jobs": 3819,
+    "imported_source_files_verified": 76,
+    "publication_checksums_verified": 3,
+    "proof_hole_and_declaration_scan": {
+      "files": 591,
+      "findings": [],
+      "method": "Remove nested Lean block comments, line comments and string literals, then scan sorry/admit/axiom/opaque tokens.",
+      "root_note": "Includes the import-only root Drk.lean in addition to Drk/**/*.lean and all registered checks."
+    },
+    "existing_exact_and_numerical_diagnostics": "All make check diagnostics passed, including438 compact symmetric-cube and2846 mixed-sector exact checks, counted separately from Lean reports.",
+    "checker_tests": "Checker implementation unchanged; comprehensive-review tests not rerun."
+  },
+  "coverage": {
+    "local_modules": 300,
+    "root_reachable": 298,
+    "root_plus_registered_checks": 300,
+    "uncovered_modules": [],
+    "unregistered_check_files": []
+  },
+  "new_source_sha256": {
+    "Drk/Papers/NoFreeParameters/EvaluationQuotientIsotropy.lean": "f35d41b5014bb3f4cff1cd919d0471110cd622537850d0111ed9e342debac7ab",
+    "Drk/Papers/NoFreeParameters/QuaternionicCompactIsotropy.lean": "4f5a25ddca964da7ed5bd7c05f9641464f085ba73175b12a5056c1a578a669f6",
+    "Drk/Papers/NoFreeParameters/CompactEvaluationTraceBalance.lean": "eeab30c395015c5f337b151475fc992beafba6b91c49624ed9a89e2f1c7f533d",
+    "checks/EvaluationQuotientIsotropyChecks.lean": "9883024f2c64a32622aa904072eaa35225e308e309bc7ec0a9b6211421bd8493",
+    "checks/QuaternionicCompactIsotropyChecks.lean": "82952624743604eb3917ef0c3f506efc6327255891b72bcec18331b72b4ad700",
+    "checks/CompactEvaluationTraceBalanceChecks.lean": "dbf2bbcef9804342e2d12b2c682f0d1720b14c98c631d0b2e0f28c1207f66f4d"
+  },
+  "integration_sha256": {
+    "Drk/Papers/NoFreeParameters.lean": "1a4fbc2ea945082dfa90dc26ee724a0b33d3499938484b69cda1ef06b3b723d0",
+    "scripts/check_lean_axioms.py": "e0b197642342ead6804983dda77615fab1b0a62a0cf0249f6dbff496e6d97d63",
+    "Makefile": "e01501b49d6a675e313e12258548c96240e142a659e217e6f9430b8df37af2e0",
+    "scripts/check_quaternionic_mixed_sectors.py": "66ac6060d1237c161b12983cc9ba8987634a6ba040cb7284fd0319018d670e44",
+    "checks/quaternionic-mixed-sectors-diagnostics.json": "a08e9ed9edac59488a8d0e8d3abc5348575d54925c33708ce4143030c82c674a"
+  },
+  "documentation_sha256": {
+    "papers/no-free-parameters/lean.md": "6100d7952977f4ba6d1ad2435a46b85774a12a2a07bc94c58be87c92ba052f5c",
+    "papers/no-free-parameters/primitive-boundary-identification.md": "8bbc17ef02cb38704ab49aa6b44fd6e456b8d465f75f1f6c96d00a421886dc40"
+  }
+}

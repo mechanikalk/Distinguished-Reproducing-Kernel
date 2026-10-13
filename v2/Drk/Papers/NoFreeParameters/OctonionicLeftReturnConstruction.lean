@@ -18,6 +18,7 @@ The final proposal computes its actual first output from the kernel carried
 inside the same input state and this state's L_z. Proper carriage and an
 admitted transition therefore supply the forbidden exact return, excluding
 both a transition and a nonempty reproductive branch of this specified action.
+Admission's predecessor clause also excludes every admitted state.
 The coefficient z and all remaining successor content may vary with the state.
 
 L_z is also the quarter phase of the previously calculated left family. The
@@ -148,6 +149,18 @@ theorem no_transition {State : Type*}
   intro h
   apply no_exact_left_generator_return (z s)
   exact CarriedKernelReturn.exact_return_of_transition _ _ kernelIn extra _ next D h
+
+/-- Prior production would be a forbidden transition of the same pure-left
+carried-kernel action, so even one admitted state is impossible. -/
+-- Review role: MAIN | OctonionicLeftReturnConstruction.admitted_empty
+theorem admitted_empty {State : Type*}
+    (kernelIn : State → Horizontal → Horizontal → Horizontal)
+    (extra : State → Prop) (z : State → Vertical) (next : State → State)
+    (D : (proposal kernelIn extra z next).AdmittedDomain)
+    (s : State) : ¬ D.admitted s := by
+  intro hs
+  obtain ⟨p, hp, hout⟩ := D.prior hs
+  exact no_transition kernelIn extra z next D p s ⟨hp, hout, hs⟩
 
 /-- Arbitrary evolution of the remaining state content cannot supply a nonempty reproductive branch of this specified action. -/
 -- Review role: MAIN | OctonionicLeftReturnConstruction.no_branch

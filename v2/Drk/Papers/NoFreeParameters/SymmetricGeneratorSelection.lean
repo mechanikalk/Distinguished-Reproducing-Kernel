@@ -182,12 +182,11 @@ theorem diagonal_form (hn : 2 < n) (a : Fin n)
   ext r s
   by_cases hrs : r = s
   · subst s
-    rw [diagonal_apply_eq]
     by_cases hra : r = a
     · simp [hra]
-    · simp only [hra, if_false, add_zero]
-      exact complement_diagonal_equal a Q hQ r j hra hja
-  · rw [diagonal_apply_ne _ hrs]
+    · have h_diag := complement_diagonal_equal a Q hQ r j hra hja
+      simp [hra, h_diag]
+  · simp [hrs]
     exact offdiagonal_zero hn a Q hQ r s hrs
 
 /-- A generator invariant under the determinant-one coordinate-anchor

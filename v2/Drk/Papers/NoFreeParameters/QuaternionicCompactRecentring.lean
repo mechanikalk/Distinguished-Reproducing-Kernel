@@ -23,7 +23,9 @@ set_option backward.isDefEq.respectTransparency false
 namespace Drk.FPL.QuaternionicCompactRecentring
 
 open Quaternion MeasureTheory
+open Filter Topology
 open QuaternionicWeightedCubicAudit (kernel)
+open QuaternionicPhaseEmbedding (complexScalar)
 
 -- Review role: SUPPORT | QuaternionicCompactRecentring.radial
 def radial (a : ℍ) : ℝ := 1 + normSq a
@@ -44,6 +46,16 @@ def recentre (a q : ℍ) : ℍ := (denominator a q)⁻¹ * (q - a)
 
 -- Review role: SUPPORT | QuaternionicCompactRecentring.rho3
 def rho3 (d : ℍ) : ℍ := normSq d • d
+
+/-- The radial/imaginary weight split is the derivative of the calculated
+value multiplier itself. It does not count imaginary dimensions: the extra
+term comes from differentiating the squared norm. -/
+-- Review role: MAIN | QuaternionicCompactRecentring.rho3_derivative_at_one
+theorem rho3_derivative_at_one (h : ℍ) :
+    HasDerivAt (fun t : ℝ => rho3 (1 + t • h))
+      (h + ((2 * h.re : ℝ) : ℍ)) 0 := by
+  simpa [rho3, QuaternionicWeightedCubicAudit.kernel] using
+    QuaternionicWeightedCubicAudit.first_label_derivative h 1 1
 
 private theorem radial_pos (a : ℍ) : 0 < radial a := by
   have h := Quaternion.normSq_nonneg (a := a)
@@ -164,6 +176,116 @@ theorem kernel_eq_of_recentring_chart (K : ℍ → ℍ → ℍ)
   rw [recentre_self, hzero, mul_one, star_rho3_denominator,
     rho3_denominator_self, Quaternion.coe_mul_eq_smul] at h
   exact (smul_right_injective ℍ (pow_ne_zero 3 (ne_of_gt (radial_pos q))) h).symm
+
+/-- Evaluation against the origin section has zero first variation, even
+along an arbitrary label path. The nonzero shared-slice probe keeps its
+second label at `1/2`; it cannot be replaced by the origin section. -/
+-- Review role: MAIN | QuaternionicCompactRecentring.origin_column_derivative_of_recentring
+theorem origin_column_derivative_of_recentring (K : ℍ → ℍ → ℍ)
+    (hzero : ∀ r, K 0 r = 1)
+    (htransport : ∀ a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+          star (rho3 (denominator a r)) = radial a ^ 3 • K q r)
+    (path : ℝ → ℍ) (t₀ : ℝ) :
+    HasDerivAt (fun t => K (path t) 0) 0 t₀ := by
+  convert hasDerivAt_const t₀ (1 : ℍ) using 1
+  funext t
+  rw [kernel_eq_of_recentring_chart K hzero htransport (path t) 0
+    (by simp [denominator])]
+  simp [QuaternionicWeightedCubicAudit.kernel]
+
+/-- Every imaginary/real ray pair lies in the recentering chart: its
+denominator has real part one. Thus this whole slice is forced without
+assuming continuity of the initially unspecified kernel. -/
+-- Review role: BRIDGE | QuaternionicCompactRecentring.kernel_on_imaginary_real_rays
+theorem kernel_on_imaginary_real_rays (K : ℍ → ℍ → ℍ)
+    (hzero : ∀ r, K 0 r = 1)
+    (htransport : ∀ a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+          star (rho3 (denominator a r)) = radial a ^ 3 • K q r)
+    (s t : ℝ) :
+    K (s • QuaternionicGeneratorContraction.iUnit) (t • (1 : ℍ)) =
+      kernel (s • QuaternionicGeneratorContraction.iUnit) (t • (1 : ℍ)) := by
+  apply kernel_eq_of_recentring_chart K hzero htransport
+  intro h
+  have hre := congrArg (fun q : ℍ => q.re) h
+  norm_num [denominator, QuaternionicGeneratorContraction.iUnit] at hre
+
+/-- Near the origin in the second label, the denominator is nonzero in every
+direction. Exact recentering therefore forces this derivative of the same
+unknown kernel; no regularity hypothesis on that kernel is needed. -/
+-- Review role: BRIDGE | QuaternionicCompactRecentring.first_label_derivative_of_recentring
+theorem first_label_derivative_of_recentring (K : ℍ → ℍ → ℍ)
+    (hzero : ∀ r, K 0 r = 1)
+    (htransport : ∀ a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+          star (rho3 (denominator a r)) = radial a ^ 3 • K q r)
+    (u v : ℍ) (s : ℝ) :
+    HasDerivAt (fun t : ℝ => K (s • u) (t • v))
+      (s • (u * star v + ((2 * (u * star v).re : ℝ) : ℍ))) 0 := by
+  have hc : ContinuousAt (fun t : ℝ => denominator (s • u) (t • v)) 0 := by
+    exact (continuous_const.add
+      ((continuous_id.smul continuous_const).mul continuous_const)).continuousAt
+  have hn : ∀ᶠ t : ℝ in 𝓝 0, denominator (s • u) (t • v) ≠ 0 :=
+    hc.eventually_ne (by simp [denominator])
+  have he : (fun t : ℝ => K (s • u) (t • v)) =ᶠ[𝓝 0]
+      (fun t : ℝ => kernel (s • u) (t • v)) := by
+    filter_upwards [hn] with t ht
+    exact kernel_eq_of_recentring_chart K hzero htransport _ _ ht
+  exact (QuaternionicWeightedCubicAudit.first_label_derivative u v s).congr_of_eventuallyEq he
+
+/-- The complete mixed response is forced locally by the normalized origin
+row and the specified quaternionic value transport. Its real component has
+coefficient three and its imaginary components have coefficient one. -/
+-- Review role: MAIN | QuaternionicCompactRecentring.mixed_jet_of_recentring
+theorem mixed_jet_of_recentring (K : ℍ → ℍ → ℍ)
+    (hzero : ∀ r, K 0 r = 1)
+    (htransport : ∀ a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+          star (rho3 (denominator a r)) = radial a ^ 3 • K q r)
+    (u v : ℍ) :
+    HasDerivAt (fun s : ℝ => deriv (fun t : ℝ => K (s • u) (t • v)) 0)
+      (u * star v + ((2 * (u * star v).re : ℝ) : ℍ)) 0 := by
+  have h := (hasDerivAt_id (0 : ℝ)).smul_const
+    (u * star v + ((2 * (u * star v).re : ℝ) : ℍ))
+  convert h using 1
+  · funext s
+    exact (first_label_derivative_of_recentring K hzero htransport u v s).deriv
+  · simp
+
+/-- The same unknown kernel cannot have a complex-differentiable shared slice
+at the origin. Local recentering identifies that slice before differentiation;
+neither continuity of `K` nor a separately prescribed complex-cubic value is
+assumed. Necessity of the specified value cocycle for all candidates remains
+a separate construction obligation. -/
+-- Review role: MAIN | QuaternionicCompactRecentring.not_differentiableAt_complexSlice_of_recentring
+theorem not_differentiableAt_complexSlice_of_recentring (K : ℍ → ℍ → ℍ)
+    (hzero : ∀ r, K 0 r = 1)
+    (htransport : ∀ a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+          star (rho3 (denominator a r)) = radial a ^ 3 • K q r) :
+    ¬ DifferentiableAt ℂ (QuaternionicWeightedCubicAudit.complexSlice K) 0 := by
+  have hc : ContinuousAt (fun z : ℂ => 1 + z.re / 2) 0 := by fun_prop
+  have hn : ∀ᶠ z : ℂ in 𝓝 0, 1 + z.re / 2 ≠ 0 :=
+    hc.eventually_ne (by norm_num)
+  have hh : complexScalar (1 / 2) = (⟨1 / 2, 0, 0, 0⟩ : ℍ) := by
+    change (⟨(1 / 2 : ℂ).re, (1 / 2 : ℂ).im, 0, 0⟩ : ℍ) = _
+    apply Quaternion.ext <;> norm_num
+  have he : QuaternionicWeightedCubicAudit.complexSlice K =ᶠ[𝓝 0]
+      QuaternionicWeightedCubicAudit.complexSlice QuaternionicWeightedCubicAudit.kernel := by
+    filter_upwards [hn] with z hz
+    have hden : denominator (complexScalar z) (complexScalar (1 / 2)) ≠ 0 := by
+      intro hzero
+      apply hz
+      have h := congrArg (fun q : ℍ => q.re) hzero
+      rw [hh] at h
+      norm_num [denominator, complexScalar] at h
+      linarith
+    unfold QuaternionicWeightedCubicAudit.complexSlice
+    rw [kernel_eq_of_recentring_chart K hzero htransport _ _ hden]
+  intro hd
+  exact QuaternionicWeightedCubicAudit.not_differentiableAt_complexSlice
+    (he.differentiableAt_iff.mp hd)
 
 private theorem kernel_continuous (q : ℍ) : Continuous (kernel q) := by
   unfold kernel

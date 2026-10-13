@@ -1,5 +1,20 @@
 # Joint-test verification
 
+The current global index is [candidate-tests.json](candidate-tests.json), with
+its readable [acceptance and elimination table](../lean.md#global-acceptance-and-elimination-tests).
+It separates actual acceptance witnesses, closed constructor exclusions,
+conditional applications, reusable inheritance lemmas, and component controls.
+One contradictory subset is enough to eliminate the same candidate; other
+component successes cannot reverse that verdict.
+
+Run `make candidate-tests` to build the Lean development, audit its registered
+theorems and verify the ledger's evidence links and reviewed source hashes.
+`make check` includes the same target. The Python ledger checker verifies
+provenance and reporting consistency; the mathematics is checked by Lean.
+This index is not an exhaustive classification of all geometries, and its
+test groups do not add axioms to the datum. Older trial diagnostics below
+retain their original, narrower evidence status.
+
 The ball trial is defined in [joint-test.md](../joint-test.md). Trial B fails
 DRK as constructed because its domain and normalized pairing were independently
 supplied. This status is a construction-audit finding, not an inference from

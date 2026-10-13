@@ -1,5 +1,723 @@
 # FPL Lean map
 
+<!-- candidate-tests:start -->
+## Global acceptance and elimination tests
+
+The [candidate ledger](verification/candidate-tests.json) records the same kernel,
+action, state and response in every test. Acceptance requires an actual recursive
+analytic witness. One contradictory subset of necessary requirements eliminates
+a candidate in the stated scope; other successful component tests cannot undo it.
+Alternative exclusion routes are alternatives, not cumulative obligations.
+
+`Closed` means closed for the named constructor and parameter range. `Conditional`
+means the obstruction is proved but its listed application conditions must be supplied.
+`Supporting` entries are reusable lemmas or component checks, not candidate acceptance.
+The ledger is a catalogue of the current constructions, not a theorem that they exhaust
+all geometries. Full specifications and geometric families remain distinct scopes.
+
+| Candidate / route | Result | Application | Decisive test |
+| --- | --- | --- | --- |
+| [CH2 implemented noncompact branch](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean) | Acceptance | Closed | Constructed recursive analytic witness. |
+| [CP2 independent compact cubic branch](../../Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean) | Acceptance | Closed | Independent recursive closure; full cubic unitary and homogeneous return. |
+| [CH2 / CP2 full-specification uniqueness](../../Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean) | Uniqueness | Closed | Unique rule and history within that specification. |
+| [CHm / CPm, m > 2, vector-pair constructor](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean) | Exclusion | Closed | Exact event forces m <= 2. |
+| [Complex finite-jet coverage of actual outputs](../../Drk/Papers/NoFreeParameters/ActualReturnJetCoverage.lean) | Exclusion | Conditional | Finite basis jets suffice; no full return formula needed. |
+| [Complex dimension zero with a unit anchor](../../Drk/Papers/NoFreeParameters/QuadraticCommutatorSelection.lean) | Exclusion | Closed | A unit anchor cannot exist in dimension zero. |
+| [CH1 / CP1 with the same-return trace certificate](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean) | Exclusion | Closed | Same-generator trace zero contradicts its nonzero square. |
+| [Real rank-one boundary floor](../../Drk/Papers/DistinguishedReproducingKernel/PrimitiveBoundaryLayer.lean) | Exclusion | Conditional | Zero primitive layer versus a required nonzero response. |
+| [Complex algebra generated on a real Hilbert carrier](../../Drk/Papers/NoFreeParameters/MetricReturn.lean) | Component | Supporting | Generated scalar algebra; no base-family verdict. |
+| [H compact affine convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Finite probes force inconsistent reproduction. |
+| [H compact homogeneous convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Compact face alone gives empty admission. |
+| [H inverse convolution, dimension >= 2](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Coordinate moments contradict the total radius. |
+| [H actual evaluation-adjoint convolution](../../Drk/Papers/NoFreeParameters/QuaternionicEvaluationConvolution.lean) | Exclusion | Closed | Calculated evaluation contraction inherits the defect. |
+| [H represented evaluation family](../../Drk/Papers/NoFreeParameters/QuaternionicGeneratedEvaluationExclusion.lean) | Exclusion | Closed | Represented evaluations have empty admission. |
+| [H evaluation frames injective at nine probes](../../Drk/Papers/NoFreeParameters/QuaternionicFiniteProbeExclusion.lean) | Exclusion | Closed | Nine probe identifications suffice. |
+| [H same native pair on both dual faces](../../Drk/Papers/NoFreeParameters/QuaternionicRelativeConstruction.lean) | Exclusion | Closed | Actual inverse phase event fails compact return. |
+| [O compact norm-cubic convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Three probes give empty admission. |
+| [O inverse strict-interior convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Negative finite-packet energy gives empty admission. |
+| [O pure-left generated direct return](../../Drk/Papers/NoFreeParameters/OctonionicLeftReturnConstruction.lean) | Exclusion | Closed | Unit norm and zero multiplier conflict. |
+| [O literal full-value operator kernel](../../Drk/Papers/NoFreeParameters/OctonionicOperatorKernelObstruction.lean) | Exclusion | Closed | Finite Gram negativity prohibits an RKHS. |
+| [O literal kernel as an evaluated presentation limit](../../Drk/Papers/NoFreeParameters/OctonionicEvaluationPresentationExclusion.lean) | Exclusion | Closed | Finite-stage positivity survives the limit. |
+| [O arbitrary label maps with nonzero actual variation](../../Drk/Papers/NoFreeParameters/OctonionicQuadraticReturnRigidity.lean) | Exclusion | Conditional | Only two global signs; actual variation must vanish. |
+| [2x2 matrix ball with transplanted vector-pair return](../../Drk/Papers/NoFreeParameters/MatrixBallVectorPairObstruction.lean) | Exclusion | Closed | Exact determinant kernel rejects the flattened pair. |
+| [2x2 matrix ball native pair / output symmetry](../../Drk/Papers/NoFreeParameters/MatrixBallProducedAnchor.lean) | Exclusion | Conditional | Output symmetry forces an interior kernel defect. |
+| [2x2 matrix ball native trace / quadratic](../../Drk/Papers/NoFreeParameters/MatrixBallAnchorTrace.lean) | Exclusion | Conditional | Covariance and trace create a forbidden null direction. |
+| [2x2 matrix ball native trace / nonzero response](../../Drk/Papers/NoFreeParameters/MatrixBallAnchorTrace.lean) | Exclusion | Conditional | Covariance and trace forbid any nonzero response at E11. |
+| [2x2 matrix-ball native component calculation](../../Drk/Papers/NoFreeParameters/MatrixBallPairReturnAudit.lean) | Component | Supporting | Component checks; never an acceptance override. |
+| [CP1 x CP1 / bidisk native pair construction](../../Drk/Papers/NoFreeParameters/ProductReturnAdmission.lean) | Exclusion | Conditional | A reproductive branch cannot contain an axis packet. |
+| [Native product constructor with all anchors axial](../../Drk/Papers/NoFreeParameters/ProductReturnAdmission.lean) | Exclusion | Closed | Predecessor requirement gives empty admission. |
+| [Native products with a nonzero whole-carrier square](../../Drk/Papers/NoFreeParameters/ProductPairReturn.lean) | Exclusion | Conditional | Inactive second factor contradicts full scalar square. |
+| [Product inheritance of a kernel-return defect](../../Drk/Papers/DistinguishedReproducingKernel/ProductKernelRestriction.lean) | Inheritance | Supporting | A preserved slice retains the same defect. |
+| [Product inheritance of a convolution defect](../../Drk/Papers/DistinguishedReproducingKernel/ProductConvolutionRestriction.lean) | Inheritance | Supporting | Same-measure restriction; no Fubini or new pairing. |
+| [Linear / quadratic Taylor return trials](../../Drk/Papers/NoFreeParameters/PolynomialReturnAudit.lean) | Exclusion | Closed | Nonzero Taylor step has a Gram defect. |
+| [Three-term sector return](../../Drk/Papers/NoFreeParameters/PolynomialReturnAudit.lean) | Component | Supporting | Coefficient conditions certify component return. |
+| [Pair Cayley return](../../Drk/Papers/NoFreeParameters/CayleyPairReturn.lean) | Component | Supporting | Kernel, regeneration and covariance identities. |
+| [Whole-carrier two-term Euler with a spectator](../../Drk/Papers/NoFreeParameters/DeterminantEulerReturn.lean) | Exclusion | Closed | Two-term quarter event has zero volume. |
+| Finite signed-ball / alternative-return diagnostics | Component | Supporting | Exact finite diagnostics; no classification inference. |
+| Untested geometries and arbitrary couplings | Open | Unassessed | Requires an explicit candidate or coverage theorem. |
+
+Run `make candidate-tests` to recheck Lean evidence, axiom reports and ledger provenance.
+`make check` includes this target. `python3 scripts/check_candidate_tests.py --write-summary`
+refreshes this table from the reviewed ledger. Source changes require an explicit
+ledger review; successful arithmetic diagnostics alone cannot promote a candidate.
+<!-- candidate-tests:end -->
+
+## Independent CP² closure
+
+`CompactReproductiveClosure.compact_recursive_closure` instantiates the shared
+CH²/CP² proof at `compact = true`, with its own nonempty admitted domain,
+generated-presentation realization and unique full specified history. Every
+event returns the same compact kernel and has the calculated trace-zero,
+determinant-one, negative-square generator and nonzero phase derivative.
+`compact_recursive_response` supplies the same calculated horizontal C7 and
+primitive response as the noncompact construction. The compact response carrier
+is on the tangent-direction sphere, not a topological boundary of CP².
+
+The missing full-section connection is now proved in
+`CompactReproductiveHilbert`: the original kernel-derived multinomial metric
+reproduces evaluation on the entire ten-dimensional cubic section carrier,
+and the existing `sectionTransport` becomes a surjective linear isometry there.
+This is the action on every indexed section of the actual successor, with no
+new metric, operator-identification or surjectivity premise.
+
+`CompactHomogeneousReturn` identifies that same return with the existing full
+homogeneous carrier and proves exact cubic kernel return for all homogeneous
+coordinates, including the hyperplane omitted from the first affine chart.
+All three charts retain the appropriate cubic section multipliers. The
+homogeneous kernel is a section representative, not an unweighted scalar on
+projective equivalence classes. `compact_recursive_section_return` joins the
+Hilbert and homogeneous identities at every event of the actual compact history.
+
+`compact_dimension_selection` tests the dimension-variable compact constructor
+over every natural dimension and proves existence exactly at dimension two,
+with the unit-anchor and same-generator trace conditions explicit. No
+noncompact state or projection is needed for this compact acceptance result.
+The remaining global geometric constructions are a projective quotient
+topology, a line bundle on that quotient and its integration theorem; they are
+not silently assumed by the algebraic section certificate.
+
+## Primitive obstruction and product inheritance
+
+The product question is tested on the same kernel and generated action. A
+single inherited contradiction suffices; there is no requirement that every
+factor fail every clause.
+
+- `ProductKernelRestriction` calculates the exact return defect on a
+  preserved factor slice. For `K = K1 * K2`, the defect is the first-factor
+  defect multiplied by `K2(b,b)`. A nonzero spectator value cannot cancel it.
+  This only needs preservation of the tested slice, not factorization of the
+  action everywhere.
+- `ProductConvolutionRestriction` uses the stronger normalized-vacuum
+  identities `K2(b,y) = K2(y,b) = 1`. The composite convolution then restricts
+  to the first-factor convolution under the SAME sampling measure, with
+  projected labels. No independent product measure, support restriction,
+  replacement normalization, or Fubini argument is required. Actual composite
+  admission supplies integrability and exact reproduction via
+  `CarriedKernelConvolution.reproduction_of_transition`.
+- `ProductPairReturn` calculates the native product of the existing tangent
+  double commutators, separately from the CHn generator on a joined vector
+  carrier. At an entering displacement `(u,0)`, every second-factor vector
+  `(0,y)` is annihilated for every companion. Thus a nonzero scalar square
+  on the whole carrier is impossible. The calculation includes products of
+  arbitrary complex factor dimensions and any common normalization/sign.
+  In particular, it applies to the native CP1/CH1 pair in each factor.
+  For the degree-two product kernel, the strict bidisc probe `(0,1/2)`
+  gives compact diagonal value `25/16` or noncompact value `16/9`; returning
+  this probe by any common multiple of the axis-generated pair action gives
+  zero and hence diagonal kernel value `1`. This is a direct exact-return
+  contradiction with no trace, quadratic or symmetry premise.
+
+The existing standalone complex-dimension-one exclusion uses trace zero on
+that same one-dimensional generator. Total product trace zero does not imply
+trace zero separately on each factor, so that particular premise cannot be
+silently inherited. The native product null-direction calculation avoids it.
+Applying the native-pair exclusion to a proposed full reproductive rule still
+requires that this is its generated action and that the factor-supported
+test input belongs to its prescribed domain. These are not consequences of
+the product notation alone. An exponential or Cayley function of a generator
+can act as the identity on its nullspace; the whole-generator quadratic and
+exact return by the generator itself are distinct tests.
+
+`ProductReturnAdmission` makes this application precise as an actual
+state-dependent `CarriedKernelReturn.proposal`. Its maintained kernel and
+native return are definitions; the companion, common scale, extra content and
+successor remain arbitrary. `no_transition_at_axis` derives exact kernel
+return from an assumed transition and contradicts the calculated probe.
+`no_reproductive_branch_containing_axis` therefore requires exactly one
+admitted state whose second anchor coordinate is zero. A reproductive branch
+supplies its outgoing transition. The weaker `AdmittedDomain` interface only
+supplies predecessors; it does not alone exclude one isolated axis state.
+When the constructor has axial anchors at every state,
+`admitted_empty_of_all_axis` uses that predecessor clause to rule out all
+admission. None of these endpoints assumes trace, covariance or the quadratic.
+
+## Complex matrix-ball joint exclusion calculation
+
+The October 13 calculation tests the rank-two `2 × 2` complex matrix carrier
+against `det(I + ZWᴴ)^4` and `det(I - ZWᴴ)^(-4)`. Its native bracket is
+`Q(X) = (UVᴴ - VUᴴ)X - X(UᴴV - VᴴU)`. The contradiction concerns the
+intersection of requirements on this same action. Passing some requirements
+does not rescue a candidate that fails one necessary joint test.
+
+- `MatrixBallAnchorSymmetry`: the symmetry
+  `S(Z) = diag(1,-1) Z diag(1,-1)` preserves both kernels, `E11`, every
+  indexed axial section, and the tangent determinant phase. For arbitrary
+  `V`, `Q(E22)` is off-diagonal, so `QS = SQ` forces `Q(E22) = 0`.
+  At the strict interior probe `E22/2`, the compact and noncompact diagonal
+  kernels are `625/256` and `256/81`, whereas the returned value is `1`.
+  Thus exact kernel return and this symmetry are jointly incompatible.
+- `MatrixBallProducedAnchor` weakens the needed symmetry: fixedness of the
+  single produced anchor `Q(E11)` already forces `Q(E22) = 0`. Its adapters
+  reuse `SpecificationSymmetry.relation_output_fixed`; preservation,
+  uniqueness and identification of the actual anchor remain visible.
+  Whole-generator covariance and fixedness of `V` are unnecessary.
+- `MatrixBallAnchorTrace` represents the same action on all four tangent
+  coordinates. At `E11`, covariance and trace zero force the entire
+  generator to vanish, contradicting nonzero response without choosing
+  between a quarter event, exponential or Cayley return. For every real
+  diagonal anchor, including full-rank `I`, covariance and trace zero force
+  `Q(E12) = 0`, contradicting any nonzero scalar quadratic. This does not
+  claim a formalized SVD coverage theorem.
+- `MatrixBallVectorPairObstruction` independently excludes the transplanted
+  CHn vector-pair formula. It derives `4 * trace(ZWᴴ)` from the determinant
+  kernel's first jet and obtains the full Hilbert–Schmidt Gram identity.
+  This distinguishes that formula from the native block action above.
+
+`MatrixBallPairReturnAudit` supplies the native double-bracket calculation.
+Its test pair `U = E11`, `V = E21` verifies exact kernel/Gram return,
+pair regeneration, skew-adjointness, square `-I`, trace zero and determinant
+one. It fails the fixed-anchor symmetry required in the joint test. These
+component checks guard the identities and scope of the contradiction; they
+are not an alternative full-datum verdict or a DRK counterexample.
+
+The exclusion endpoints keep their actual symmetry inputs explicit. Fixed
+axial data do not prove that every full state is fixed, nor does limit
+uniqueness supply evaluated presentation transport. The native test pair
+includes the second displacement. The comparison proves a joint contradiction
+for a covariant native pair event on the symmetric input; applying it to an
+arbitrary proposed realization requires identifying that actual input and
+return with this calculation. The existing CHn dimension theorem is unchanged.
+
+## Closed admission routes: use the compact-face contradictions first
+
+The direct convolution routes already discharge their analytic requirements
+from an actual admitted transition. They should be used before the optional
+boost, boundary-line, phase-character, derivative or rank routes. None of
+those optional premises is a prerequisite of these exclusions.
+
+The common chain is
+`AdmittedDomain.prior` -> `CarriedKernelConvolution.reproduction_of_transition`
+-> integrability and exact reproduction for the same kernel and measure
+-> the calculated finite-probe contradiction -> empty admission.
+
+| Closed endpoint | Family quantified over | Inputs supplied by admission |
+| --- | --- | --- |
+| `ConstructedCandidateExclusion.quaternionic_compact_admitted_empty` | Norm-weighted compact affine H kernel in every positive dimension; arbitrary measure, samples, state, content and successor | Integrability and exact convolution reproduction |
+| `ConstructedCandidateExclusion.quaternionic_homogeneous_admitted_empty` | The corresponding homogeneous H kernel in at least two coordinates, retaining samples off the probe plane and at infinity | The same identities for the original measure; the proof supplies the weighted coordinate restriction |
+| `ConstructedCandidateExclusion.octonionic_compact_admitted_empty` | Norm-weighted compact O kernel with arbitrary samples in the full eight-dimensional carrier; arbitrary measure, state, content and successor | Integrability and exact convolution reproduction |
+| `ConstructedCandidateExclusion.octonionic_admitted_empty` | Literal ordered inverse O kernel with strictly interior sources and samples | Integrability and exact reproduction contradicted by the finite packet energy |
+
+The new compact O connection uses the existing
+`OctonionicWeightedCubicMeasure.no_positive_reproducing_measure` calculation.
+The origin and the two half-axis probes force measure mass one and the
+sample label to vanish almost everywhere. The marker diagonal would then
+reproduce as one, whereas the maintained kernel has diagonal `125/64`.
+The source probes are interior; samples remain arbitrary octonions. No
+support restriction, normalization, phase response or covariance premise is
+added. `OctonionicConvolutionReturn.no_compact_transition` supplies its
+analytic inputs directly from the same actual transition.
+
+`ConstructedCandidateExclusion.compact_candidate_exclusion_certificate`
+joins the homogeneous H and compact O empty-admission results with the
+existing positive CH2/CP2 recursive realization. A failed required compact
+face suffices to reject a joint candidate. These theorems quantify over the
+entire displayed kernel/action families, not isolated choices of measure or
+successor. Their kernel/action definitions specify that scope; classifying
+all other possible kernel laws on the same base is a separate question,
+not an outstanding analytic hypothesis inside these endpoints.
+
+## Eleventh review: exclusions use the intersection of requirements
+
+The exclusion target is a contradiction among requirements on one candidate.
+It is not necessary to make each requirement fail separately. A return that
+preserves a metric, or a positive evaluation kernel, is not a counterexample
+to the full datum unless it also satisfies the other requirements on that
+same kernel, return, evaluator and admitted state. Once a jointly necessary
+subset is inconsistent, adding further requirements cannot rescue it.
+
+In particular, if two conflicting identities have already been derived from
+the full datum for every member of a scalar family, their contradiction
+excludes that entire family. No further classification of its kernels or
+construction formulas is then required. A coordinate calculation can be a
+uniform proof; its use of an explicit formula does not by itself restrict its
+scope. The scope audit must instead inspect the actual hypotheses of the
+derivations, including whether a geometric identity is proved or supplied.
+
+The current proof graph already has the following independent paths. Their
+premises must not be accumulated into one larger checklist:
+
+| Path | Joint requirements on the same candidate | Established contradiction |
+| --- | --- | --- |
+| H actual pair return | Admission of the constructed inverse phase family and compact reproduction by its same generated returns | An admitted phase event has a nonzero compact-kernel defect |
+| H cubic evaluator | Compact cubic generator covariance, noncompact boost covariance, and the inverse-cubic evaluation diagonal | The boost and diagonal force value degree one; compact covariance forces the origin evaluator to vanish, while its diagonal is the identity |
+| H scalar convolution | The calculated quaternionic recentering law, origin-row identification, and exact reproduction by the same positive measure | The forced norm-cubic kernel cannot reproduce under that measure |
+| O actual left return | Exact return by the constructed left generator on the literal ordered kernel | Exactness itself supplies the norm and bracket conditions that contradict the calculated Fano defect |
+| O evaluation output | Positive evaluation-adjoint stages and the literal ordered endpoint as the same actual output | Its finite packet energy must be both nonnegative and strictly negative |
+
+The H endpoints are
+`QuaternionicRelativeConstruction.no_joint_phase_return`,
+`QuaternionicCubicSupplierConnection.no_cubic_evaluation_of_diagonal`, and
+`QuaternionicCubicSupplierConnection.admitted_empty_of_origin_energy`.
+The first is already connected through
+`ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate`;
+the second needs neither a reproducing measure nor an origin-row classifier;
+the third derives normalization and the conjugate origin column internally.
+None needs the optional shared-slice differentiability argument below.
+
+The direct O endpoint is
+`OctonionicLeftReturnConstruction.no_exact_left_generator_return_on_interior`.
+The evaluation endpoint is
+`OctonionicEvaluationPresentationExclusion.no_literal_output`.
+Neither requires primitive-line descent, a determinant character or C7.
+The arbitrary-function sign classification offers another route: exact
+return of the same literal kernel permits only the two global signs, so a
+nonzero local variation of that same return is incompatible with exactness.
+
+The new
+`OctonionicQuadraticReturnRigidity.response_zero_of_transition_family`
+derives exactness from actual admitted transitions and proves this last
+incompatibility. For any state curve `source(t)` with transitions near zero,
+if the actual label response `Q(source(t))(x)` has derivative `v`, then
+`v = 0`. The derivative supplies the continuity needed to choose locally
+between the two signs. There is no identity initial value, independent
+continuity premise, quadratic identity, exponential formula, or group law.
+The parameter need not represent time. Both stationary signs remain valid
+for exactness alone; either is excluded when the same response is required
+to be nonzero. The check file applies the result directly to `v != 0`.
+
+These are proper exclusions of their stated candidate classes. The narrower
+coverage question for a family-wide claim is whether every admitted H/O
+realization of this datum must satisfy at least one of these inconsistent
+subsets. This is not a demand to classify unrelated opaque proposals, nor a
+demand to disprove every isolated constraint. The source's enumeration of
+rank-one base geometries does not itself identify their kernel value laws or
+evaluation representations. The current formal family comparison specializes
+to the named constructions; it does not yet supply that remaining implication
+for every realization on an H/O base. The constructed CHn-to-CH2 selection is
+unaffected.
+
+## Generator binding and the origin-section audit
+
+`KernelJetTransport.evaluated_real_curve_hasDerivAt` and
+`paired_real_curve_hasDerivAt` retain both the section carrier and the
+evaluation marker. For a real-parameter curve of RKHS vectors with
+Hilbert-space derivative `chi`, continuous evaluation gives derivative
+`chi(y)`. In a real vector-valued RKHS its pairing with a value vector `v` is
+`inner (kerFun y v) chi`. This formulation allows a real value carrier; it
+does not first select the complex scalar field. For complex scalar kernels,
+the two slots have different inner-product order. With a differentiable
+section curve `k_(p(t))`, the second-slot derivative at fixed `y` is
+`inner k_y chi`, and the first-slot derivative is `inner chi k_y`.
+`kernel_curve_first_slot_hasDerivAt` establishes that slot-sensitive
+identity. These statements require the actual section-vector derivative. Pointwise
+`Realizes` convergence alone is not used to differentiate a limit.
+
+The nonzero shared-slice probe fixes `y=1/2`. Substituting the origin section
+changes that probe: the new
+`QuaternionicCompactRecentring.origin_column_derivative_of_recentring`
+proves that `K(path(t),0)` has derivative zero for every path, from the same
+whole-origin-row and recentering hypotheses. The chart identity first gives
+`K(q,0)=1`; no regularity of the path is needed for this constant readout.
+Consequently substituting `K_0` for the fixed marker cannot produce `3/2`
+or `i/2` for these unweighted label variations. This is not a vanishing
+result for all weighted section flows: the origin readout of
+`a(t) * K(path(t),0)` equals `a(t)` and can have derivative `a'(t)`.
+That multiplier and its derivative must be calculated for the actual
+transport; they are not determined by origin normalization.
+
+The coefficient ratio also has a precise source. The new
+`QuaternionicCompactRecentring.rho3_derivative_at_one` proves
+`D rho3(1)[h] = h + 2 Re(h)`. The extra term is the derivative of the
+squared-norm factor in `rho3(d)=normSq(d)*d`. It gives coefficient three on
+real directions and one on every imaginary direction, including on a single
+complex slice. It does not count the three quaternionic imaginary axes.
+
+Origin normalization has two different strengths. For scalar kernels, bare
+reproduction gives `K(0,0)=norm(k_0)^2`; it does not fix this norm to one or determine the whole
+row. `QuaternionicCubicSupplierConnection.origin_of_diagonal` obtains
+`K(0,0)=1` from the stated cubic diagonal.
+`QuaternionicCubicOriginClassification.constant_origin_of_energy_three`
+already obtains the whole row from isotropy, a degree-at-most-three real-axis
+polynomial, the cubic diagonal and conjugate column, and the same
+section-difference energy tending to three. It does not supply those inputs
+for every unknown kernel. In particular the recentering value law and a
+holomorphic shared-slice requirement remain construction identifications to
+derive from the same full datum; the differentiated evaluation identity
+alone sets neither numerical weight.
+
+For O, actual evaluation-adjoint composition still gives a nonnegative Gram
+kernel. The existing associator calculation measures the difference between
+operator composition and multiplication of octonionic coefficients. It
+cannot be substituted for the negative Gram certificate of the separate
+literal cubic kernel without identifying those same finite values.
+No new datum condition or universal H/O exclusion is asserted here.
+
+## Shared-slice response forced by quaternionic recentering
+
+The probe mismatch can exclude a candidate if both values are independently
+necessary for the **same** kernel. The new local calculation derives one side
+for an initially unspecified `K`: its normalized origin row and the existing
+full `rho3` recentering identity force
+
+```
+d_s d_t K(su,tv)|_(0,0) = u * star v + 2 Re(u * star v).
+```
+
+`QuaternionicCompactRecentring.first_label_derivative_of_recentring` and
+`mixed_jet_of_recentring` need no continuity or derivative premise for `K`.
+The explicit chart denominator is nonzero near the origin, so the chart
+identity first identifies the functions locally and only then differentiates.
+The real mixed coefficient is three; the imaginary mixed coefficient is one.
+The same two premises force the value `17/16 + (17/64)i` at `(i/2,1/2)`.
+
+There is a sharper local incompatibility. At the fixed second label `1/2`,
+the shared-slice readout of the norm-cubic is
+`F(z) = |1+z/2|^2 (1+z/2)`. Its real-axis derivative is `3/2`, while its
+imaginary-axis derivative is `i/2`. A complex derivative would require the
+latter to be `3i/2`.
+`QuaternionicWeightedCubicAudit.not_differentiableAt_complexSlice` proves
+that this readout is not complex differentiable at zero.
+`QuaternionicCompactRecentring.not_differentiableAt_complexSlice_of_recentring`
+transfers this conclusion to the same unknown `K` by local chart equality.
+No global classification or continuity of `K` is used in that transfer.
+
+This proves incompatibility of the specified quaternionic value transport
+with a holomorphic shared slice. It does not derive either requirement for
+every DRK realization. In particular, the `rho3` cocycle remains a calculated
+candidate value law, and the existing cubic holomorphic-section theorems
+apply to the implemented complex branch. The original DRK source's
+holomorphic representation discussion is conditional on that representation;
+it does not supply a field-neutral holomorphic-slice requirement for an
+unknown H kernel. The full-datum necessity of the conflicting conditions
+remains the unresolved connection. No new datum clause has been added.
+
+## Direct audit of the proposed phase and associator connections
+
+The complex compact-phase defect and the quaternionic norm-cubic return are
+different kernel calculations. At the SAME interior probes `(i/2,0)` and
+`(1/2,0)`, the complex cubic has value `13/16 + (47/64)i`, whereas
+`QuaternionicCoordinateRestriction.compactKernel` has value
+`17/16 + (17/64)i`. The compiled
+`QuaternionicCompactPhaseAudit.norm_cubic_probe_ne_complex_cubic` proves that
+the latter constructor cannot supply the former theorem's restriction.
+This does not undo either constructor exclusion. It rejects this particular
+identification between their kernel values.
+
+There is also an existing actual full-rule transport supplier:
+`ActualReproductiveConjugation.canonical_kernel_fixed`. Its kernel action
+conjugates the scalar fiber together with the labels. Its identity is
+`star (K (conj z) (conj w)) = K z w`, not the bare label invariance required
+by `QuaternionicCompactPhaseAudit.no_invariant_kernel_extension`.
+
+For O, `OctonionicEvaluationPresentationExclusion.no_literal_output` already
+connects calculated evaluation-adjoint stages through `Realizes` to the
+negative literal endpoint. The certificate uses seventeen labels and 289
+scalar pairings, with energy `-11177728/975375`. It does not use a three-point
+associator Gram calculation. The actual stage kernel is `E_x E_y*`, and
+operator composition cannot be replaced by multiplication of octonion
+coefficients: in the active Fano convention, `L_e1 L_e2 e3 = e6` while
+`L_(e1 e2) e3 = -e6`. The new operator-composition diagnostic checks this
+difference on the full value fiber. Identifying a different candidate's
+evaluations with the literal cubic coefficients remains a construction
+calculation; nonassociativity alone does not supply it.
+
+## Tenth review: constraints that actually give operator rigidity
+
+Exact kernel return constrains a geometric return only after the actual
+returned kernel is related to that same return. The field-neutral
+`CarriedKernelReturn.exact_return_of_transition` supplies
+`K (R s x) (R s y) = K x y` from an admitted event of its calculated action.
+Its return `R` may be an arbitrary state-dependent function. This connection
+does not prescribe a matrix or require an invariant primitive line.
+
+For the literal full octonion-valued endpoint kernel,
+`OctonionicQuadraticReturnRigidity.exact_return_iff_id_or_neg_id` classifies
+**all functions** satisfying that identity: they are globally `id` or `-id`.
+No linearity, square, trace, adjointness, or pure-left formula is assumed.
+The calculation first reconstructs `R = r I + L_z` from `R(1) = (r,z)`.
+Full ordered-product preservation supplies the bracket identity, which forces
+`z = 0`; the unit norm then gives `r = 1` or `r = -1`.
+`transition_return_eq_id_or_neg_id` applies this classification directly to
+the same proposal's admitted transition.
+
+Classification alone does not exclude its two survivors. Both signs really
+preserve this kernel. The existing negative-square-at-one theorem rules them
+out when the same return satisfies `R(R(1)) = -1`. Alternatively, a nonzero
+continuous flow starting at identity cannot take values only in these two
+signs. Merely requiring `R != id` is insufficient because `-id` survives.
+The complex RKHS scalar conclusion is not automatically a square or response
+on this full real octonionic label carrier.
+
+For H, the tested restrictions are weaker: the real coordinate quarter turn
+`quarter 1`, namely `(x0,x1) -> (-x1,x0)`, preserves **both** existing ordered
+kernels, is skew, and squares to `-id`. These are verified component
+properties, not a claim of satisfying the entire datum. They show that dual
+kernel return, skewness, and a negative square alone cannot exclude H. The
+existing H joint-face contradiction additionally uses the calculated
+state-dependent phase family of the pair constructor. Its formula is not
+yet an arbitrary-operator exhaustion theorem.
+
+A narrower H exhaustion target identified in this review is a real orthogonal
+coordinate action `A` on `H^m`. Mathematically, preservation of both full
+ordered overlaps yields left and right quaternionic linearity; their common
+matrix entries must then be real. This argument has been independently
+reviewed but is not yet a compiled Lean theorem. It would classify the
+operators without selecting a single-pair formula, and would still require
+the generated-response calculation to exclude the surviving rotations.
+
+The original DRK source leaves the analytic action to the realization and
+requires it to be generated jointly with the carried kernel. The original
+FPL source places its Euler conclusion after field selection. Consequently,
+an Euler property on every possible H/O full label carrier cannot be cited
+as a universal preselection premise from that argument.
+
+## Simpler direct return connections
+
+The evaluator, cubic-representation, and finite-packet conditions below are
+inputs to alternative proofs. They are not prerequisites for the direct
+return exclusions. Treating them as the mandatory remaining premise list
+was incorrect.
+
+`ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate`
+now joins the existing positive complex construction to two simpler paths:
+
+- **H:** `QuaternionicRelativeConstruction.inverse_event_compact_failure`
+  starts with only an admitted state of the implemented inverse constructor.
+  Its own domain admits the calculated phase family. One of those actual
+  events, with the internal kernel and every indexed content item retained,
+  has a generator that fails the compact kernel return. The phase-admission
+  premise of the older compact-only obstruction is therefore unnecessary
+  for this joint-face test. The proof does not transfer admission between
+  the inverse and compact domains.
+- **O:** `OctonionicLeftReturnConstruction.admitted_empty` connects the
+  already-calculated failure of the actual left return to the predecessor
+  clause. An admitted state would have a predecessor transition, which the
+  existing kernel calculation forbids. No primitive-line, evaluation-family,
+  or separate nonzero-response premise is needed.
+
+These are same-construction calculations. Their scope is the displayed
+quaternionic pair return and octonionic left return with their literal
+kernels. The earlier `candidate_exclusion_certificate` independently excludes
+the displayed convolution constructors. The separate arbitrary-function
+octonionic theorem `OctonionicQuadraticReturnRigidity.no_exact_return_square_at_one`
+also rules out a negative-square return without assuming a left-return
+formula; its square condition must concern that same operator.
+
+The CHn-to-CH2 dimension selection and the implemented complex history/carrier
+identifications remain closed. None is reopened by choosing among these H/O
+proofs, and no datum clause has been added.
+
+## Eighth review: redundant premises removed and alternate suppliers connected
+
+`ConstructedCandidateExclusion.evaluation_candidate_exclusion_certificate`
+now joins the positive CH2/CP2 recursive construction to broader H/O evaluation
+exclusions. It uses the already calculated objects; it does not add a datum
+clause or require the discarded invariant-line route to be completed first.
+
+| Former input | Current supplier or reason it is unnecessary |
+| --- | --- |
+| H origin normalization `h0` and kernel nonvanishing `hK` | `QuaternionicCubicSupplierConnection.origin_of_diagonal` and `nonzero_of_diagonal` derive both from the same cubic diagonal. |
+| H conjugate origin column `hstar` | `origin_star_of_recentring` derives it from the calculated radial origin row and ordered recentering. The reduced `admitted_empty_of_origin_energy` no longer accepts any of these three premises. |
+| H bundle degree one and nonzero origin evaluation | `degree_one_of_evaluation` connects the existing boost diagonal supplier; `no_cubic_evaluation` connects it to the compact cubic Casimir obstruction. Origin coisometry supplies nonvanishing. This alternative does not use the origin-energy classification. |
+| H globally invertible value frames or equality of every evaluation nullspace | `QuaternionicFiniteProbeExclusion.framed_admitted_empty` uses arbitrary real value maps, injective only at the origin and eight half-axis probes. Forward nullspace transport is computed; reverse inclusion is needed only to generate the two finite test sections. |
+| O separate finite-stage Gram formula `hstage` | `OctonionicEvaluationPresentationExclusion.unitReadout_evaluation` derives it by adjointness from the actual stage evaluations. |
+| O separate literal target values `hvalues` | `literal_packetEnergy` computes the target's negative value. `no_literal_output` excludes that target directly, for any action realizing the evaluation-generated stages. |
+| Implemented complex trace, quadratic, carrier equality, horizontal C7 and primitive single-channel premises | `RecursiveBoundaryCarrierConnection.realized_admitted_history` joins the existing suppliers on the same `P`, `D`, initial state and history. Prior production identifies `P.kernel`; `actual_admitted_history` supplies the constructor's realization and branch internally. |
+
+The H finite-probe check includes the smooth value map
+`B(q) = (normSq(q) - 1) id`. It is zero on the unit sphere but injective at
+all nine probes, so the new exclusion strictly weakens the earlier global
+invertibility requirement. The maintained feature metric and integration
+measure are unchanged.
+
+For O, only the real unit-column scalar pairings of the seventeen probes
+(289 pairings) must converge.
+`no_literal_rkhs_limits` even allows a different Hilbert carrier at each stage.
+The positive radial control has packet energy zero, whereas the literal
+endpoint has energy `-11177728/975375`. Thus that control is not a supplier
+of the literal endpoint's values, and no such substitution is made.
+
+The old `hsingle`, `hdetect`, boundary-descent, and whole-state symmetry-lift
+hypotheses belong to optional alternative theorems, not to these final
+exclusion paths. Those general lemmas remain available with valid signatures;
+the closed constructor exclusions do not inherit their premises.
+
+For this optional evaluation certificate, the inputs name the families tested: the H evaluator and
+its nine noncollapsed probes (or the displayed compact/boost representation),
+and the O literal kernel target with evaluation-generated stages. No theorem
+here replaces these by an assertion about every possible kernel on an H/O
+manifold. These evaluator-identification inputs do not belong to the separate
+direct-return or convolution certificates.
+
+## Existing suppliers connected to the same recursive construction
+
+The follow-up audit found genuine missing callers. The implemented complex
+family already supplies its evaluated identities, and the quaternionic origin
+classifier already supplies an origin row previously requested separately.
+The following connections now consume those results directly; they do not
+add datum clauses.
+
+- `RecursiveComplexCoverage.maintained_kernel_of_realized_prior` uses the
+  existing generated-presentation realization and the same admitted domain's
+  predecessor to identify `P.kernel` with the carried kernel.
+  `realized_admitted_recursive_certificate` then supplies the actual output,
+  finite first jets, unit anchor, trace zero, and scalar quadratic for the
+  same proposal and generator throughout its recursive history. These
+  identities are conclusions, not repeated hypotheses.
+- `SpecifiedPrimitiveResponse` applies `ConstructedUniqueness.rule_eq_actual`
+  before decoding or differentiating. It identifies the literal enriched
+  output marker and its spatial jet, and derives the nonzero phase derivative
+  for every rule satisfying the implemented full specification. The real
+  primitive response is single-channel and equals the calculated Levi layer.
+- `ActualHorizontalResponse` connects the existing marker-nullspace and
+  carried-pair calculations: the independently defined horizontal carrier at
+  the produced anchor is exactly the complex span of the entering anchor.
+  `boundaryResponse_c7` therefore supplies C7 for this actual kernel-horizontal
+  response without a carrier-equality or channel-containment premise. The
+  actual relative phase comparison acts as `exp(-it)` on this entire carrier;
+  its derivative, preservation, and evaluated-image equality are calculated.
+- `ActualPrimitiveCarrierIdentification` defines the primitive boundary
+  carrier from boundary tangency and metric orthogonality to the literal
+  marker's jet nullspace. Existing normal-plane and radial-orthogonality
+  theorems prove that it equals `responseLine` and the Levi-generated layer.
+  Real rank one and `SingleChannel` follow. The same carrier is identified
+  with the primitive readout of the actual presentation limit.
+- `RecursiveBoundaryCarrierConnection` propagates both identifications
+  through every event of any history realizing the implemented presentations
+  or satisfying the implemented complete specification. The literal recursive
+  output marker supplies the primitive line; no independent line-identification
+  or future-detection premise is added.
+- `RecursiveComplexCoverage.actual_generator_is_balanced` identifies every
+  admitted actual generator with the balanced `H1-H2` generator in its
+  calculated carried frame. `actual_flow_is_balanced` and
+  `realized_recursive_balanced_certificate` identify the exponential using
+  that same frame throughout the recursive history.
+- `QuaternionicGeneratedEvaluationExclusion` derives evaluation nullspaces
+  from actual adjoint-section transport. Its represented constructor allows
+  a common isometric change of feature carrier and arbitrary invertible real
+  value frames; `represented_admitted_empty` calculates all evaluator,
+  nullspace, kernel, and nonzero-kernel inputs internally.
+  `admitted_empty_of_origin_energy` connects the existing origin-energy
+  classification directly to the same convolution's predecessor clause,
+  without separately assuming the derived origin row or whole kernel formula.
+
+The fresh supplier search corrected the earlier blanket claim that the
+boundary-response identification was still missing. The existing results
+already supplied its geometric ingredients; the modules above connect them.
+The horizontal response and real primitive response each have their own
+calculated exhaustion statement.
+
+Their carriers must still be kept distinct.
+`actualPlane` is a real two-plane, whereas `responseLine` is a real line;
+`actualPlane_ne_responseLine` proves they cannot be identified. The complex
+normal line restricts to `actualPlane`, and is single-channel over C. Its
+tangential part, computed from the actual jet and metric, is the independently
+defined primitive boundary carrier identified above.
+For the implemented `gluedProposal` itself, the admitted input curve
+`u(t)=(cos t,sin t)`, with phase one, has produced anchor
+`q(t)=(sin t,-cos t)`. Its output velocity at zero is `(1,0)`, outside the
+normal phase plane at `q(0)`, while every later event returns the exact kernel.
+The new `rotatingState_*` lemmas verify this on both faces. This is horizontal
+anchor variation, not primitive-layer variation: it rules out treating all
+off-plane whole-state variation as a future kernel defect, and does not refute
+a correctly identified primitive response exhaustion claim.
+
+The two actual transports also have to be distinguished:
+`Qu=q` and `Qq=-u` exchange the orthogonal complex lines `C u` and `C q`.
+The one-step return transports the horizontal space at `q` to that at `-u`.
+The **relative phase comparison**, calculated from the same actual successor
+states, preserves the horizontal carrier at `q` and acts there by `exp(-it)`.
+It acts on the normal plane by `exp(it)`. The new connection uses this existing
+relative comparison to supply the stable carrier and absorber image. It does
+not identify this comparison with the frozen one-step matrix `Q`.
+
+H/O also have existing geometric identifications within their tested
+constructions. `QuaternionicRelativeConstruction.actual_horizontal_at_seed`
+identifies the actual horizontal carrier; `actual_primitive_zero` calculates
+the contraction of the actual relative generators on its full real basis.
+`OctonionicLeftReturnConstruction.ordered_pair_of_local_kernel_return` derives
+the full ordered bracket from the same literal kernel return, and
+`no_transition` consumes this without a separate bracket-transport premise.
+These are candidate-specific suppliers, not missing complex-to-H/O lifts.
+
+`JointResponse.Requirements` stores seven predicates, not proofs that the
+datum implies them. The concrete output/jet/response certificates above
+resolve implemented-family identification, including the boundary carriers;
+they do not certify an entire
+C1--C7 instance. In particular, generated constant presentation convergence
+is not itself a same-measure reproducing-integral proof, and cannot stand in
+for C4. Neither replacing the admitted response by its desired absorber nor
+using primitive rank one as ambient exhaustion is done here.
+
+The arbitrary-dimension transversality theorem has an explicit `2 ≤ m`
+premise, so it cannot by itself exclude dimension one. The existing
+unit-anchor plus same-generator trace endpoint supplies the noncircular
+dimension selection. The new
+`RecursiveComplexCoverage.actual_decoded_noncollinear_of_unit_trace_branch`
+first derives `m = 2`, then supplies that lower bound internally to the actual
+decoded-marker transversality theorem. The marker readout's identification
+with an allowed presentation remains explicit for an arbitrary presentation
+family; no separate output-kernel, jet, Gram or quadratic identity is added.
+A checked raw one-dimensional branch with unit anchor
+and nonzero trace guards this distinction; it is not asserted to satisfy the
+complete carried-frame specification or the full datum.
+
+## Coverage reductions after the candidate exclusion
+
+The seventh comprehensive review broadens the checked comparison without
+changing the datum. Full-datum selection remains open: the following are
+weaker, concrete identification targets, not automatically supplied
+consequences of `Analytic.Realizes`.
+
+- `ActualReturnJetCoverage` replaces equality with the complete constructed
+  action by only `m²` first derivatives of the actual returned kernel at
+  half-radius coordinate probes. Exact return gives the unitary Gram identity
+  for the same intrinsic pair generator, hence its scalar quadratic and
+  `m ≤ 2`. The existing unit-anchor and same-generator trace certificates
+  give `m = 2`. Higher-order corrections invisible to these probes are
+  explicitly allowed. The module calculates the probe law for the current
+  constructor; calculating it for another realization remains an obligation.
+- `QuaternionicEvaluationRadialObstruction` removes the scalar-diagonal and
+  orthogonal-value-frame requirements from the compact H evaluation
+  exclusion. Equal evaluation nullspaces on the same feature Hilbert space
+  suffice. Nine evaluated sections calculate a nonzero radial section
+  orthogonal to the constant section, with a nonnegative evaluation ratio.
+  Actual convolution under the same measure would force contradictory mixed
+  Gram and norm identities. An anisotropic value-map regression is excluded
+  even though its origin diagonal is not any scalar multiple of the identity.
+  Identification of those nullspaces and the feature metric is still explicit.
+- `FiniteKernelPresentationCoverage` permits an arbitrary proposal/action
+  in the O obstruction. It needs only the seventeen-point packet's scalar
+  pairings and an allowed presentation whose corresponding finite readouts
+  are Gram matrices. Positivity passes through scalar pointwise limits and
+  contradicts the calculated negative energy. There is no convolution-action
+  identification or spatial-derivative continuity premise in this endpoint.
+  The finite values and Gram-stage identification remain construction inputs.
+
+The eighth-review connections above discharge these identifications for the
+displayed generated evaluation families, or remove stronger intermediate
+identities entirely. The fresh source review found no theorem extending that
+coverage to arbitrary full-datum realizations; this is distinct from the
+implemented-family supplier obligations now connected.
+The DRK source (`distinguished-reproducing-kernel/tex/main.tex`, lines
+108–123 and 314–360) requires joint kernel generation while leaving concrete
+analytic forms and presentation choices to realizations. The published FPL
+rank-one Cartan comparison (`no-free-parameters-hybrid.tex`, lines 461–502)
+is conditional on the rank-one noncompact symmetric case. Therefore that
+candidate class's exhaustiveness is also a separate obligation for an
+unrestricted selection statement. This source finding is not a counterexample
+to the intended full datum and does not add an admission or response axiom.
+
 ## Completed exclusion for the specified H/O reproductive constructions
 
 `ConstructedCandidateExclusion.candidate_exclusion_certificate` now combines
@@ -38,10 +756,3429 @@ nor an independently supplied flow is needed.
 
 This completes the comparison of these reproductive constructions. The
 theorems keep their kernel and action constructors visible; they do not
-classify every possible kernel on an H/O geometry. Broader identification and primitive-response questions remain distinct
-from this completed candidate exclusion. Regression checks include the sharp
+classify every possible kernel on an H/O geometry. The broader identification
+and primitive-response questions documented below remain distinct from this
+completed candidate exclusion. Regression checks include the sharp
 one-coordinate homogeneous positive control, empty admission even for a
 length-zero history, both complex signs, and the strict-interior O endpoint.
+
+## Eliminating value-frame dependence in the H exclusion
+
+`QuaternionicEvaluationFrameReturn` now permits an arbitrary real orthogonal
+value frame `A(q)` on the full quaternionic fiber at each label. Evaluation
+and its actual adjoint calculate
+
+```
+K_A(p,q) = A(p) K(p,q) A(q)^(-1).
+```
+
+In the ordered reproducing integral the two frames at the sampled label
+cancel. Applying the fixed endpoint identifications commutes with the
+Bochner integral and recovers the original quaternionic convolution, under
+the same measure and labels. Consequently the existing guarded transition
+and branch are impossible in every such frame. This removes both a chosen
+value frame and a literal origin-row/cocycle normalization in that frame
+from this exclusion. Concrete checks include real quaternionic conjugation,
+which converts left multiplication into right multiplication, and a
+continuous moving frame that changes the origin row and the literal `rho3`
+law while retaining every evaluation nullspace and diagonal.
+
+The additional `EvaluationNullspaceTransport.unique_value_frame` theorem
+derives the frame itself. For real Hilbert evaluations with the same
+nullspace and `E E* = F F* = d I`, `d != 0`, the unique orthogonal factor is
+`A = d^(-1) F E*`, and `F = A E`. Applying it label by label gives
+`QuaternionicEvaluationFrameReturn.no_branch_of_nullspaces`. This endpoint
+excludes any evaluator on the same feature carrier with those nullspaces
+and the same cubic diagonal; neither a frame nor a full kernel formula is
+supplied. Identifying a hypothetical candidate with this evaluation class
+is still explicit and is not inferred from its scalar field alone.
+
+`OctonionicRadialEvaluationAudit` tests the other identification route. Its
+explicit real feature evaluation has the full eight-dimensional value fiber,
+the same inverse-cubic diagonal, the whole identity origin row, real
+adjointness, and reference isotropy covariance. Its seventeen-point Gram
+energy is zero, whereas the literal octonionic endpoint's energy is
+`-11177728/975375`. Thus these common identities do not determine the
+off-diagonal values needed by that endpoint's exclusion. This diagnostic is
+not asserted to satisfy the full DRK boundary or recursive specification.
+Its operator kernel also has an explicit reproducing measure: mass `9/13`
+at the origin and mass `1/52` at each of sixteen signed axes of squared
+radius `2/3`. Integrability and the full operator-valued Bochner identity
+are calculated under this same fixed measure for every pair of labels.
+That freely specified atomic measure is not identified with the maintained
+geometric measure; neither the full mixed-jet metric nor the primitive
+boundary geometry is identified by the equal diagonal weight.
+
+The original manuscript's primitive-line route remains a distinct possible
+route to field exclusion. Its passage from a single uniquely produced state
+to a rank-one first response is not supplied by output uniqueness. The
+existing `RealReproductiveScalar.readout_invariant_iff_variation_fixed`
+identifies the actual choice dependence, and
+`ScalarReadoutNaturality.output_line_of_specified_scalar_curve` records the
+precise sufficient construction: a scalar readout of the actual primitive
+output, with a nonzero first derivative and the calculated affine transport
+law. Neither the returned kernel's zero derivative nor a pairing against a
+freely selected variation supplies that intrinsic scalar readout. These are
+remaining construction questions, not new clauses added to the datum.
+
+## Connecting existing H/O evaluation and return suppliers
+
+The sixth five-turn review checks the complete active import/check graph and
+the source-to-exclusion premises. Three new modules connect existing results
+without changing the datum or adding a primitive-line condition.
+
+`QuaternionicEvaluationConvolution` starts with the actual real feature
+evaluation already constructed in `QuaternionicWeightedCubicEvaluation`.
+Its adjoint supplies the full operator kernel `E_p E_q*`, including every
+quaternionic value coefficient. Applying the ordered operator convolution
+to the quaternionic unit, using a continuous real-linear evaluation map,
+gives exactly the existing quaternion-valued convolution under the same
+measure and sampling labels. A genuine `CarriedKernelConvolution` transition
+supplies both integrability and reproduction. The existing three-probe
+obstruction then excludes the transition and the reproductive branch; no
+separate `hkernel`, `hInt`, or `hrep` premise is supplied at these endpoints.
+Finite Gram positivity remains valid and is tested as a positive control.
+
+The same module also starts with an **unspecified maintained quaternionic
+kernel**. `no_branch_of_recentring` combines the existing kernel classifier
+with that kernel's actual guarded convolution. Exactly three geometric
+proof inputs remain: continuity of each row, `K(0,r)=1` for the whole origin
+row, and the prescribed `rho3` recentering law. These derive the kernel
+formula and nonvanishing; the actual transition derives its analytic return
+identities. This is a class exclusion, not an assumption of the final formula.
+
+`OctonionicOperatorKernelObstruction` represents the literal endpoint kernel
+by real left-multiplication operators on its full eight-dimensional Euclidean
+value fiber. If this kernel were positive semidefinite, `RKHS.OfKernel` would
+supply its own sections and their exact Gram identity. The calculated
+seventeen-point negative Gram contradicts that identity. Consequently
+`operatorKernel_not_posSemidef` has no independently supplied evaluation map,
+Gram identity, measure, flow, or primitive-line hypothesis. In particular,
+`no_rkhs_kernel` excludes any real RKHS having this specified operator kernel.
+Testing its unit column does not restrict its value fiber to a scalar line.
+
+`OctonionicEulerReturnObstruction` connects the existing real Euler formula
+to the general quarter-return obstruction. For the same real label generator
+`Q` with `Q^2 = -w^2 I` and `w>0`, it calculates
+
+```
+exp((pi/(2*w)) Q) = Q/w.
+```
+
+That event cannot preserve the literal endpoint kernel, even if exactness is
+tested only on strictly interior source labels. The transition endpoint
+extracts kernel exactness from its own calculated exponential action.
+The square and quarter time remain explicit on that same real label carrier;
+the complex section-space `ScalarConclusions` is not substituted for them.
+
+The comprehensive audit separates these completed connections from remaining
+candidate identification. For H, the exact compact value cocycle and origin
+row still need sourcing for a candidate outside the specified constructor.
+For O, identifying the candidate's tested kernel values with the literal
+endpoint is sufficient; a global kernel classification is stronger than
+necessary. No theorem deriving these remaining identities for every H/O
+realization was found. The review records their precise types rather than
+counting already-derived analytic identities as additional assumptions.
+
+## Transferring the next CHn steps to actual H/O events
+
+The next steps in the CHn construction are now tested separately: regenerate
+the same return from the transported pair, derive admission of its phase
+family, extract exact return from the actual first output, and test the
+reproducing integral with the same measure and kernel. These steps do not
+require introducing a primitive-line axiom.
+
+`QuaternionicRelativeConstruction` proves that the full quaternionic pair
+generator is unchanged when its defining pair `(u,v)` becomes `(-v,u)`.
+An explicit state retains its internal kernel, unit phase, four-stage frame,
+and arbitrary indexed vector content. The calculated common return transports
+the pair and every content vector, regenerates at the next event, and supplies
+renewed carriage and predecessors. In the inverse-kernel branch, varying the
+stored phase along the unit quaternion curve is proved admitted, just as
+`IntrinsicPhaseSuccessor.phase_curve_admitted` does for the complex branch.
+The relative derivative is now identified with the actual state generators.
+At the seed stage its full horizontal primitive contraction is still zero
+although its produced-anchor velocity is nonzero; the horizontal space at
+that actual produced anchor is identified explicitly.
+
+For the compact kernel, a genuine transition forces the same pair phase to
+be `+1` or `-1`. Consequently a branch containing the specified imaginary
+phase family is impossible. The selected real-phase recursive sectors are
+explicit positive controls for the weaker closure API; their admission
+predicate is not asserted to be the full symmetry-defined DRK domain.
+Recursive regeneration alone therefore cannot be substituted for the next
+analytic test.
+
+That analytic test is connected by `QuaternionicInverseConvolutionReturn`.
+The action integrates the full ordered product of the internally carried
+inverse kernel against the same fixed positive measure. Closed-ball-valued
+sampling labels supply the geometric radius bound. A genuine transition
+supplies integrability and reproduction, whose already calculated coordinate
+moments give
+
+```
+integral 1 = 1,
+integral (sum_i normSq(label_i)) = m,
+sum_i normSq(label_i) <= 1 almost everywhere.
+```
+
+Thus `m >= 2` excludes even one transition of this convolution construction,
+including the H² carrier left by the pair-rank calculation. This rules out
+the specified analytic realization of the surviving inverse pair history;
+it does not turn its separate pullback branch into a full DRK solution.
+
+`OctonionicLeftReturnConstruction` removes the earlier independent boundary
+bracket-transport premise. Exact return of the literal full-valued endpoint
+kernel on strictly interior source labels decodes its full ordered product.
+For a real-linear return, scaling recovers this product identity on all
+inputs. For the same `L_z`, diagonal return gives `gram(z,z)=1`, while bracket
+return and its calculated square give
+
+```
+beta(L_z x,y) + beta(x,L_z y) = 0.
+```
+
+The existing Fano-coordinate calculation forces `z=0`, contradicting the
+diagonal. The state-dependent carried-kernel proposal consequently has no
+admitted transition or reproductive branch, with no additional nonzero,
+primitive-line, metric, quadratic or bracket-covariance premise.
+
+`OctonionicQuadraticReturnRigidity` then removes the left-generator ansatz.
+For an arbitrary function `Q` returning this same kernel, assume only
+`Q(Q(1))=-1` and put `a=Q(1)`. Decoding the kernel at `(x,a)` gives
+`-Q(x)=conj(a)*x`; at `x=1` this gives `conj(a)=-a`. Hence `Q(x)=a*x` with
+pure a, reducing to the proved contradiction. Therefore every exact return
+of this kernel fails the negative square already at the real unit. The
+strictly interior version assumes real linearity solely to extend the
+ordered-product identity by scaling. The actual-transition endpoint extracts
+kernel exactness itself; a branch exclusion retains its quarter-square
+supplier explicitly.
+
+These are exclusions for the displayed kernels and reproductive operations.
+Identifying another proposed H/O realization with those same kernels,
+integrals, or return identities remains a construction obligation. The
+abstract datum and analytic interfaces have not been strengthened.
+
+## Calculating the H/O relatives of the complex primitive response
+
+`QuaternionicRelativePrimitive` starts with the existing full tangent pair
+`u=(1,0)`, `v=(0,-a)`. Its right correction is calculated to vanish, and its
+return is `Q_a(x0,x1)=(-star(a)x1,a x0)`. For unit a the comparison with a
+second return is
+
+```
+Q_b Q_a^{-1}(x0,x1) = (star(b) a x0, b star(a) x1).
+```
+
+Along `b(t)=(cos(t)+sin(t) z)a`, with z a pure unit quaternion, the derivative
+on the horizontal coordinate at the produced anchor `(0,a)` is LEFT
+multiplication by `-star(a) z a`. Contracting the same ordered boundary
+bracket over all four real horizontal basis vectors gives **zero**. At
+`a=1,z=i`, the complex-slice contributions sum to `-2i`, while the j,k
+contributions sum to `+2i`. The produced-anchor derivative `(0,z a)` is
+nonzero, and varying z retains three independent primitive velocity
+directions at that same base anchor. Thus the nonzero output derivative is
+not recovered by this trace contraction. The earlier right-generator result
+`C(R_z)=4z` cannot be substituted for this actual relative generator.
+These reference brackets use `beta(x,y)=Im(star(x)y)`. On the complex slice,
+the existing geometric Levi convention contributes an additional factor
+`-2`, taking the slice value `-2i` to the implemented `+4iq`; the full
+quaternionic zero is independent of that convention.
+
+Every unit member of this same Q_a family preserves the full existing
+inverse kernel, with its original ordered overlap.
+`QuaternionicRelativeCompactRigidity` classifies exact return of the same
+pair on the opposite-order compact kernel: it holds **if and only if
+a=1 or a=-1**, without requiring a unit-norm premise. The proof recovers
+the ordered overlap from the norm-cubic value, then uses quaternionic
+conjugation on all probes. The i-return sends a tested value `2+2j` to
+`2-2j`. Every pure-direction phase family fails compact return already at
+one of the two times 0 and pi/2. These are exact quaternion-valued
+calculations, not diagonal, norm, or projective-return tests. The family is
+still a specified pair-return construction. Its whole-state recursive
+regeneration is supplied separately by `QuaternionicRelativeConstruction`
+above.
+
+`OctonionicRelativePrimitive` calculates the explicit real operator family
+`Phi_z(t)x=(cos(t)+sin(t) z)x` on all eight Fano coordinates. For unit z its
+parenthesized relative comparison has derivative `L_z`; its primitive
+contraction is `-4z`, whereas the earlier right-generator contraction was
+`8z`. The calculated primitive is nonzero and covariant when the selected z
+is also transported. Its line varies across axes even at the common actual
+initial point at base angle zero. No octonionic associativity or group
+structure on the unit sphere is used.
+
+`OctonionicLeftBoundaryDefect` then tests the stronger, full bracket law for
+that SAME derivative. On the pairs `(1,v)`, the infinitesimal bracket defect
+is zero, forcing any compatible vertical generator B to vanish. Seven
+coordinate probes force z itself to vanish. A unit z is therefore impossible
+under full infinitesimal bracket transport. The endpoint consumes the
+derivatives of the explicit relative family, not a separately supplied
+generator identification. A diagnostic also tests its left quarter phase
+against the literal endpoint kernel and finds an interior defect.
+
+These calculations distinguish three requirements: nonzero output motion,
+nonzero primitive contraction, and exact kernel/boundary transport. They
+establish concrete failures of the attempted H/O parallels; they do not
+identify every H/O reproductive construction with these operators. In
+particular, no new invariant-line, exhaustion, or datum clause is introduced.
+
+## Connecting the CHn return calculation to the H/O constructions
+
+`CarriedKernelReturn` extracts the existing CHn action without selecting a
+scalar field. It computes
+
+```
+action(s) = ( (x,y) ↦ kernelIn(s)(R_s x, R_s y), next(s) ).
+```
+
+Proper carriage identifies `kernelIn(s)` with the maintained K. The actual
+first output of an admitted transition must equal K, so
+`exact_return_of_transition` derives `K(R_s x,R_s y)=K(x,y)` at that event.
+The return may depend on the entire state; `next` and additional content are
+arbitrary. `ConstructedKernelReturnConnections.chn_is_carried_return` proves
+that the existing CHn proposal is definitionally this construction. No new
+clause is added to `ClosureProposal` or its admitted-domain interface.
+
+For H, `QuaternionicPairKernelReturn` now derives the full tangent quadratic
+from either existing compact/inverse kernel. Their diagonal identities force
+preservation of `radius(x)=sum normSq(x_i)`. Real skewness of the **same**
+calculated pair action `Qx=Ax-xd` is proved from both pair blocks; polarization
+then gives `Q(Qx)=-x`. The earlier pair-rank theorem consequently yields
+quaternionic dimension at most two. The constructed branch endpoints supply
+the kernel identity from the actual action, so no independent quadratic,
+metric preservation, trace balance, primitive line or kernel-return hypothesis
+is requested. The H^2 coordinate pair still preserves both complete kernels;
+this is a dimension bound, not an exclusion of that surviving pair.
+
+The separate reproduction requirement is now connected through
+`CarriedKernelConvolution`. Its action integrates the actual internal kernel's
+ordered products under the fixed sampling measure and is undefined when those
+products are not integrable. An admitted transition therefore supplies both
+integrability and exact reproduction of the maintained K.
+`QuaternionicConvolutionReturn.no_branch` applies this to the existing compact
+norm-cubic kernel on any nonempty finite quaternionic coordinate carrier.
+The earlier common-measure calculation then excludes a branch, including the
+H^2 carrier left open by pair rank, without independent `hInt` or `hrep`
+premises. Sampling labels keep all their ambient coordinates. The measure and
+normalization are not changed. Controls preserve a valid zero-coordinate
+branch and a generic constant-kernel branch with changing whole-state content.
+
+For O, `octonionic_no_transition` and `octonionic_no_branch` connect the
+literal full-valued endpoint to its state-dependent right-pure return. They
+derive the impossible interior kernel identity directly from actual carriage
+and output equality, with no separate `hreturn` or nonzero-response premise.
+
+`OctonionicEvaluationReproduction` gives an independent connection to actual
+RKHS evaluation adjoints on the full real eight-dimensional value fiber.
+The sections are `E_a.adjoint(1)`, and adjointness derives their Gram from
+`E_a ∘ E_b.adjoint`. The previously negative seventeen-point energy therefore
+excludes the literal endpoint as an evaluation-adjoint kernel on the open
+ball. Only its tested unit columns are needed; there is no invariant unit
+line, supplied Gram matrix, measure or convolution assumption.
+
+These connections remove previously independent supplier premises **for the
+specified constructions**. They do not show that every H/O solution of the
+full reproductive datum must have these kernel formulas or actions. The
+source audit still distinguishes that family-identification obligation from
+the now derived return, adjoint and convolution consequences. In particular,
+the positive quaternionic norm-cubic evaluation kernel is excluded here by
+its point-evaluation reproduction requirement, not by Gram positivity.
+
+## Further CHn transfer: quaternionic pair rank and octonionic Gram failure
+
+The fifth review follows the CHn construction calculations directly, retaining
+the full scalar carrier and the same ordered kernel. It does not add an
+invariant-line requirement to the datum.
+
+The quaternionic analogue of the calculated pair tangent is
+
+```
+A = u v* - v u*,    d = sum_i (conj(u_i) v_i - conj(v_i) u_i),
+Q x = A x - x d.
+```
+
+`QuaternionicPairReturn.double_commutator_tangent` obtains this expression
+from the noncompact displacement matrices. The right correction is retained
+as a quaternion; it is not replaced by a complex trace. The same module proves
+that a real scalar square `Q^2 = c I` forces `d = 0`. If `c != 0`, the
+calculated pair image then spans the carrier, so its **quaternionic** dimension
+is at most two. The proof uses coordinatewise conjugation to express that
+image in an ordinary left-quaternionic span. A checked real-coordinate pair
+in H^2 has `Q^2 = -I`, showing that this result is a dimension bound and does
+not exclude H^2. The quadratic still has to concern this full tangent action;
+it cannot be supplied solely on a boundary contact line or on the whole RKHS.
+
+The CHn finite Gram method also gives a stronger obstruction for the specified
+octonionic noncompact cubic endpoint. In
+`OctonionicCubicEndpointFiniteObstruction`, take the origin and the sixteen
+signed half-axis labels of the full eight-real-dimensional carrier, with
+coefficients `[-16,1,...,1]`. Their exact real Gram energy is
+
+```
+16*(64/27 + 64/125) + 224*(256/289) - 256
+  = -11177728/975375 < 0.
+```
+
+All seventeen labels are strictly interior. No real Hilbert section family can
+have these pairings. More strongly, exact ordered reproduction at these
+17-by-17 pairs is impossible under **any positive sampling measure**, with
+arbitrary sampling labels and no support condition. The integral proof keeps
+the full eight-component sections: conjugate symmetry converts the real part
+of each actual binary product into a Euclidean Gram pairing. Its finite sum
+would integrate a squared norm. No octonionic triple product is reassociated.
+This strengthens the earlier closed-ball measure obstruction for this kernel.
+
+Separately, `OctonionicCubicEndpoint.ordered_pair_eq_of_kernel_eq` reconstructs
+the full ordered product from equality of this kernel. Applying it to three
+half-radius labels proves
+`OctonionicScalarJetTransport.no_exact_right_generator_return`: no pure
+right-multiplication map `x -> x z` preserves this literal kernel even on the
+open ball. This concerns strict coefficient equality; a compensating
+value-frame transformation or cocycle is not silently identified with it.
+
+These are transfers of existing CHn mechanisms, with distinct conclusions:
+
+| Mechanism | H/O consequence | Remaining identification |
+| --- | --- | --- |
+| Same-return nonconstancy and bracket energy | Nonzero primitive contraction for the identified real bracket return | That bracket operator must be the same generated return |
+| Calculated pair tangent and scalar square | Quaternionic dimension at most two | The full tangent quadratic must come from this event |
+| Exact section Gram and common-measure reproduction | The named compact H/O kernels fail existing tests; the literal O noncompact endpoint now fails without a measure-support premise | The candidate's maintained kernel or its tested pairings must be identified |
+
+The new O Gram theorem does not classify every possible O-valued or
+operator-valued kernel. The remaining family-wide question is why the full
+reproductive construction forces the tested kernel/readouts. Likewise,
+quaternionic pair rank alone does not eliminate the surviving H^2 case.
+`ClosureProposal`, admission, and the published manuscripts are unchanged.
+
+## CHn exact-return argument translated to real primitive carriers
+
+The reusable nonvanishing argument now applies without choosing the complex
+field. If the **same** return `J` satisfies `K(Jx,Jy) = K(x,y)` and some
+`K(x,y)` differs from `K(0,0)`, then `J` cannot vanish. In
+`PrimitiveGeneratorContraction.contraction_nonzero_of_kernel_return`, `J` is
+the real metric bracket operator of the scalar readout. The existing positive
+bracket-energy identity then makes its primitive contraction nonzero.
+
+The concrete reference calculations use the same right-multiplication return
+in both the kernel arguments and the contraction:
+
+- `QuaternionicPrimitiveEnergyTransport.contraction_nonzero_of_kernel_return`
+  uses the already calculated `C(Q_z) = 4 z`.
+- `OctonionicScalarJetTransport.primitiveContraction_eq` calculates
+  `C(Q_z) = 8 z` on all eight real Fano directions. Its
+  `contraction_nonzero_of_kernel_return` uses exact return to discharge
+  nonvanishing, without assuming `z ≠ 0`.
+
+Thus these identified returns need no additional primitive-nonzero axiom.
+The checks connect both results to the existing invariant-line obstructions.
+They also distinguish a nonconstant kernel from a merely nonzero constant
+kernel, which does not rule out a zero return. The octonionic literal cubic
+kernel supplies a nonconstancy witness at a half-radius marker.
+
+This translates the exact-return step; it does not identify every proposed
+H/O action with the tested bracket return. The one-step return and relative
+phase generator must not be silently exchanged. Nor does covariance make a
+moving primitive line invariant. Actual return identification and dependence
+of the selected line on symmetry-preserved boundary data remain the precise
+construction obligations for universal H/O exclusion. No field has been
+selected, no response-space confinement imposed, and `ClosureProposal` is
+unchanged.
+
+Separately, `ProducedResponse.readout_nonzero_of_recursive_response` derives
+readout nonvanishing when a zero-preserving recovery map identifies it with
+the same nonzero recursively transported variation. Its differentiability,
+local metric preservation, and recovery identity remain explicit; it does not
+identify the primitive boundary readout by itself.
+
+
+## Premise audit: what remains after removing redundant requirements
+
+The fourth continuation after cycle 4 adds no Lean assumptions, interfaces,
+or proofs. Two independent source/dependency reviews confirm the shortest
+H/O route has **five property slots grouped into three construction tasks**:
+
+| Task | Endpoint slots | How to discharge them without a new restriction |
+| --- | --- | --- |
+| Actual primitive response | `hrank` | Calculate a nonzero primitive vector from the same field-neutral reproductive event; its real span then has rank one. This does not assert that the whole response is one-dimensional. |
+| Actual transport | `hpreserves`, `hreadout` | Transport the existing full defining equations and the calculated readout. Existing specification and limit lemmas then transfer those identities. |
+| Preserved-data dependence | `hbase`, `hdescent` | Identify the boundary data used by that readout and prove its line unchanged on the tested symmetry orbit. Complete-input fixedness is an alternative if actually established. |
+
+The critical distinction is between
+`L(g s) = g L(s)` (covariance) and `L(g s) = L(s)` (the additional equality
+needed for this invariant-line contradiction). The datum permits carried
+content to transform; presentation independence concerns equivalent
+presentations of one whole input. Neither alone supplies the second equality.
+
+Requirements removed from this route include C7, whole-state confinement to
+`actualPlane`, a global phase character, descent of the entire generator, and
+global descent across unrelated states. Basis independence, covariance of the
+primitive contraction, and rank of a nonzero singleton span are downstream
+results already available. The Hamiltonian's self-adjointness is not an
+independent selection condition once it is defined from the same
+skew-adjoint generator and complex structure, with the required domains.
+
+The original source's necessity argument still needs to justify why proper
+produced content gives a nonzero first-order primitive response, why a single
+produced state requires the relevant response line, and why that line depends
+only on the preserved boundary data. These are conclusions to derive, not new
+admission clauses. The existing compact cubic obstructions prove exclusions
+for identified candidates; they do not establish that identification for all
+H/O realizations.
+
+There is also a formal specification boundary: `ClosureProposal` does not
+encode complete kernel-generated co-determination, and its generic admitted
+predicate does not encode the intended symmetry-defined membership
+equivalence. Proving a universal statement over that partial interface would
+change the intended claim. The remaining source question is the existing
+equation or necessity argument that distinguishes a required invariant scalar
+response from intrinsically generated vector-valued content. The exact-return
+nonvanishing translation above addresses the identified primitive returns.
+No scalar-line condition is being added. Universal H/O exclusion remains open.
+
+See the [premise inventory](../../checks/ho-premise-map-cycle4.json) and
+[source necessity audit](../../checks/ho-source-necessity-audit.json).
+
+## Actual generator identification: the phase velocity is not the return
+
+The third continuation after cycle 4 keeps the same five-slot/three-task
+premise map. It adds three concrete facts to `ActualRelativeReturn`, with no
+new interface or datum restriction. For the actual axis packet, let
+`R_delta = sharedReturn delta [1,0]` and let `A = velocity` be the derivative
+of the calculated phase-relative comparison. Lean now proves
+`R_delta A = -A R_delta`, and, when the carried phase is nonzero,
+`not Commute R_delta A` and `A notin Algebra.adjoin R {R_delta}`.
+Admission already supplies the nonzero phase. Thus the actual primitive
+phase generator cannot be supplied merely by the real Euler algebra of the
+one-step return.
+
+The source trace distinguishes four objects:
+
+| Object | Actual meaning | Role in the contraction |
+| --- | --- | --- |
+| `WholeStateResponse.response P s` | Real derivative of the whole successor map | Does not itself identify a horizontal carrier or primitive bracket |
+| `stateGenerator s` | One-step label return `R`, sending `u` to produced `q` | Does not preserve the horizontal space at `q`: it sends `u` to radial `q` |
+| `ActualRelativePhaseGenerator.comparison` derivative | Relative velocity `A`, acting by `-i` on `u` and `+i` on `q` | Its horizontal restriction is used by `ActualPrimitiveContraction` |
+| Section transport | Induced action on the entire RKHS | Its operator and carrier must remain distinct from the label matrices |
+
+For an actual differentiable orthogonal return curve `R_t`, the relative
+velocity is determined as `dot(R)_0 R_0*`. No separately chosen exponential
+flow or generator is needed. With fixed entering `u`, it satisfies
+`A q_0 = dot(q)_0`; if `u` varies, the derivative additionally contains
+`R_0 dot(u)_0`. Horizontal restriction must then be calculated from that same
+event. The existing complex construction does calculate it, giving the
+primitive contraction `4 i q`. Its admitted variation explicitly uses the
+stored complex determinant phase.
+
+The field-neutral trace reaches `fderiv_R P.successor`, but currently has no
+construction identifying it with this relative horizontal generator and its
+boundary bracket before complex specialization. Consequently P1 still needs
+that actual response calculation; P2 must transport the same response; P3
+still concerns its line. An equality of the one-step return and relative
+velocity must not be added as a supplier premise: it is false in the verified
+construction. H/O exclusion remains open. See the
+[actual-generator audit](../../checks/ho-actual-generator-audit.json).
+
+## Evaluated trace: a smaller nonzero-response target
+
+The second continuation after cycle 4 still adds no Lean interface or
+restriction. The shortest H/O endpoint retains **five property slots grouped
+into three construction tasks** below. Two critical mathematical questions
+remain: nonzero response from the actual return, and preservation of that
+response's line under the required boundary symmetries. Identifying the
+actual presentation transport connects these two questions.
+
+The new calculation keeps the evaluation operator and its real adjoint.
+Write `Omega(x,y) = J_x J_y* - J_y J_x*`. On a finite-dimensional real value
+fiber its ordinary trace is zero; pairing it with a self-adjoint weight also
+gives zero. This trace is
+different from `pairing_contraction_trace`, which first scalarizes the
+primitive bracket and takes a trace on the horizontal carrier.
+
+For the existing degree-one quaternionic evaluator, the calculated coordinate
+identification `d(x) = -star(x)` gives
+`S(Q) = sum_i Omega(d(e_i),d(Q e_i)) = 2 L_(C_beta(Q))`.
+Consequently `trace(S(Q)* S(Q)) = 16 ||C_beta(Q)||^2`, using the same real
+adjoint. This tests the full primitive contraction without selecting an
+imaginary axis. Pairing the bracket with `C_beta(Q)` itself gives a scalar
+contraction equal to `||C_beta(Q)||^2`; an independently selected covector is
+unnecessary for this test once the actual generator is identified.
+
+This reduces a supplier obligation; it does not discharge nonvanishing.
+In the aligned calculation, left multiplication by `i` gives `S = 0`, while
+right multiplication gives `S = 8 L_i`. Both generators square to `-I`.
+These are diagnostics of the existing evaluator, not solutions of the full
+recursive datum. They also show why label, horizontal, value and section
+generators must not be identified merely by using the same symbol `Q`.
+
+The remaining calculation is the nonzero contraction of the **actual**
+evaluated return and its line on the required symmetry orbit. The whole
+generator need not descend; neither a chosen scalar axis nor response
+exhaustion needs to be added. H/O exclusion remains open. The aligned formulas
+are exact algebraic calculations from existing Lean identities, checked by
+integer arithmetic, not new Lean theorems. Eight existing Lean checks
+revalidated 83 theorem reports. See the
+[evaluated-trace audit](../../checks/ho-evaluated-trace-audit.json).
+
+## Supplier trace after the premise review
+
+The first continuation after cycle 4 keeps the construction freeze. No Lean
+source, admission predicate, interface, or registered check was added. The
+five endpoint slots still group into P1--P3, but their upstream dependencies
+are now located more precisely.
+
+The field-neutral readout already available is the contraction
+`C_beta(Q) = sum_i beta(e_i, Q e_i)` in `PrimitiveGeneratorContraction`.
+Its primitive membership, orthonormal-basis independence, transport, and
+scalar trace formula are existing theorems. Thus basis choice, contraction
+covariance, and rank one of a nonzero vector's span are not additional
+construction assumptions. They follow after identifying the actual bracket,
+generator, and their required transports on the same event.
+
+Two source claims remain upstream of the missing identification:
+
+1. A nonzero first-order primitive response must come from the full closure
+   calculation. The FPL source's Boundary Response and Primitive Absorber Line
+   arguments (companion TeX lines 268--302; published PDF page 4) do not
+   calculate that response. A single produced whole state is not itself a
+   one-dimensional differential response. The current complex supplier
+   calculates `primitiveVector = 4 i q` using the actual complex phase curve;
+   its transfer to a field-neutral candidate has not been derived.
+2. The resulting line must depend only on boundary data preserved by the
+   required isotropy. The FPL Exact-Closure Ceiling argument (companion TeX
+   lines 521--538; published PDF page 6) uses this invariance. DRK presentation
+   independence (working-source TeX lines 320--349) compares equivalent
+   presentations of one whole input; it does not identify readouts of
+   different whole inputs sharing a boundary point.
+
+The selected-covector calculation makes the dependence explicit. With
+`g(Q_ell x,y) = ell(beta(x,y))`, the quaternionic bracket gives
+`C_beta(Q_ell) = 4 ell^sharp` on one quaternionic horizontal coordinate and
+`4m ell^sharp` on `H^m`. The first identity and its nonzero energy are existing
+Lean results; the multi-coordinate formula is a block-additivity deduction.
+The literal octonionic Fano bracket gives `8 ell^sharp`, verified independently
+by exact integer coefficient arithmetic, not added as a Lean theorem.
+Consequently the contraction retains the entire selected covector up to
+scale. Its covariance follows from the covector pullback law; its line cannot
+forget that covector without a separate *derived* descent calculation.
+
+A stronger target can be removed: **the whole generator need not descend to
+boundary data**. The existing `pairing_contraction_trace` identity says
+`ell(C_beta(Q)) = trace(scalarMatrix beta ell * Q)`. For a fixed identified
+bracket, equality of contractions is equivalent to equality of these traces
+for every real covector (coordinate projections suffice). Equality of their
+nonzero real lines only needs a common nonzero proportionality factor for
+those traces. Parts of the generator invisible to this contraction need not
+be identified. If the bracket varies too, compare the traces using each
+event's bracket in the same identified vertical carrier; neither the bracket
+nor generator needs to descend separately. The exclusion tests only the
+required symmetry orbit, so global descent across unrelated inputs is stronger
+than necessary. This is an algebraic consequence of the existing identity,
+not a new datum clause or a newly registered theorem.
+
+The next calculation should therefore source the **nonzero primitive trace
+and its boundary dependence from the same evaluated reproductive event**.
+The existing tools then supply nonvanishing, transport, line rank and the
+H/O contradiction. A metric scalar indexed by an arbitrary variation does
+not substitute for this: `RealReproductiveScalar` already proves that its
+invariance depends on fixing the selected variation.
+
+H/O exclusion remains open. Eight relevant existing checks revalidated 83
+theorem reports using only standard axioms. The source trace, exact-arithmetic
+calculation and evidence distinctions are recorded in
+[the supplier audit](../../checks/ho-premise-supplier-trace.json).
+
+## Five-turn review: premise inventory and construction freeze
+
+The fourth comprehensive review leaves universal H/O exclusion **open**.
+The user requested a premise map before further construction. New experiments
+are therefore preserved outside the active import/check graph in
+`tmp/ho-cycle4-frozen-drafts`; no new restriction or admission clause was added.
+
+The shortest existing endpoint covering both H and O is
+`NoncomplexBoundarySelection`. Each endpoint has **five substantive property
+slots**, grouped into **three unresolved construction tasks**:
+
+| Slot | What must be supplied by the same candidate | Task |
+| --- | --- | --- |
+| `hrank` | A nonzero primitive readout whose real span is the specified line | P1: actual primitive readout |
+| `hpreserves` | Required symmetries transport the full reproductive specification | P2: actual transport |
+| `hreadout` | The decoded primitive transforms by the candidate's vertical action | P2: actual transport |
+| `hbase` | Those symmetries preserve the boundary data used by the decoder | P3: boundary descent |
+| `hdescent` | Equal such data determine the same line, even when full inputs move | P3: boundary descent |
+
+This counts supplier roles, not independent axioms or all Lean binders. P1--P3
+must be derived from the full datum. The existing complex construction supplies
+its own versions; it does not identify the corresponding H/O objects. The
+quaternionic and octonionic no-line contradictions are already proved.
+
+Several apparent extra premises are downstream: full operator-kernel covariance
+supplies Gram preservation, onto section transport and zero-fiber transport;
+section separation supplies density; the Hamiltonian's self-adjointness follows
+from the same generator's skew-adjointness. Trace zero requires the identified
+determinant-one differentiable flow. The scalar quadratic requires its actual
+return supplier. Neither should be independently postulated.
+
+The C7 route adds two tasks: identifying the complete response carrier and
+proving exhaustion on it. `hC7`, `hchannel`, `hdetect` and single-channel
+conditions represent versions of that exhaustion obligation, not four separate
+restrictions. This route is unnecessary for the H/O no-line endpoint.
+`actualPlane` is the radial/phase normal plane, perpendicular to the horizontal
+distribution; its intersection with the sphere tangent is the primitive line.
+Restricting all admitted variations to it does not prove response-domain equality.
+
+The alternative compact-dual route has eight construction groups, primarily
+the actual evaluator, common value action and representation identification.
+They are not extra premises to stack onto P1--P3. Further formula-specific
+exclusions are deferred until their candidate coverage is established.
+
+Next work is premise tracing: identify the actual primitive readout and exactly
+which boundary data determine it, then calculate transport of those same data.
+A moving family of lines is not an invariant line. No new descent, scalar-line,
+or exhaustion requirement is being added to the datum.
+
+Validation: the final active build revalidated all **327 checks and 3,106
+theorem reports**, covering all 336 local modules. The 663-file proof scan is
+clean; only standard axioms occur. The checker itself passed 19 unit tests and
+8 integration tests, and all required diagnostics and source provenance checks
+passed. The three frozen experiments are excluded from these active counts;
+their separate validation and incomplete controls are recorded in the manifest.
+
+See the [premise inventory](../../checks/ho-premise-map-cycle4.json) and
+[comprehensive review](../../checks/ho-comprehensive-review-2026-10-11-cycle4.json).
+
+## Full kernel transport and the compact/noncompact origin comparison
+
+The fourth goal turn after the third comprehensive review adds three calculated
+connections. `RealOperatorKernelTransport` constructs the real carrier action
+from full operator-valued kernel covariance and bijective label/orthogonal value
+transport. Exact section-image coverage, the all-content evaluation law, all
+zero fibers and the fixed-origin quotient are derived. The actual quaternionic
+degree-one evaluator supplies both isotropy factors and the tangent-reversal
+sign as controls. The full candidate kernel and its value maps still need an
+actual construction calculation.
+
+`CompactCubicEventPhaseAudit` tests the two-event phase in the existing
+ten-complex-dimensional compact section metric. A real hyperplane reflection
+fixes the complete origin insertion and preserves all real Gram pairings.
+Two literal admitted event pairs both have phase one, but their reflected
+phases are minus one and one. Thus origin and Gram preservation alone do not
+give phase-fiber descent. This reflection is not claimed to preserve the
+coherent-section family or the full reproductive rule.
+
+`QuaternionicCubicOriginCasimir` derives all six origin generators by literal
+polynomial substitution on homogeneous cubics in two complex coordinate pairs.
+The complete twenty-complex-dimensional carrier has Casimir values 15 on its
+pure sectors and 11 on its mixed sectors. The specified noncompact bundle
+multiplier, at the same cubic diagonal, forces degree one; that value action
+has Casimir 3. Every real-linear intertwiner of these full origin actions is
+therefore zero, including maps that are neither injective nor complex-linear.
+This rules out a nonzero origin evaluation for these identified actions.
+It does not establish that every candidate uses this compact carrier or
+noncompact bundle, and it does not impose the tangent quadratic on the entire
+section representation. The twenty-dimensional cubic here differs from the
+original ten-dimensional complex cubic.
+
+Universal H/O exclusion remains open. The best next calculation identifies the
+actual compact/noncompact value quotient under the same maintained evaluation,
+adjoint, kernel and measure. Full Cayley coverage needs its own origin-isotropy
+calculation or all-sample kernel restriction; a quaternionic subgroup or an
+eight-dimensional octonionic slice is insufficient by itself.
+
+Validation: all 327 registered checks and 3,106 theorem reports pass. The three
+new modules add 22 reports and 21 examples, with independent review. All 336
+local modules are covered; the 663-file proof scan is clean and only standard
+axioms occur. The comprehensive review is due on the next completed goal turn.
+
+Verification: [turn4 report](../../checks/ho-event-transport-casimir-verification.json)
+and [independent review](../../checks/ho-event-transport-casimir-independent-review.json).
+
+## Real section transport and the actual value-phase generator
+
+The third goal turn after the third comprehensive review constructs
+`RealGeneratedTransport` from the full real Gram identities of all evaluated
+adjoint sections. Source separation and dense target coverage yield the
+unique onto real isometry; actual origin-section range equality then derives
+zero-fiber preservation and the quotient action `v ↦ E_o ψ(o,v)`. No unknown
+carrier action or complex value representation is supplied. The calculated
+section images, their Gram identity, coverage, and origin range equality
+remain candidate-specific obligations.
+
+`EvaluationJetCommutator` calculates the full antisymmetric mixed jet as
+`(EA)(EB)* - (EB)(EA)* = -E[A,B]E*` for the SAME skew-adjoint carrier generators
+and evaluation. It identifies evaluated derivatives before applying this
+identity. The horizontal form retains explicit vertical-zero hypotheses;
+there is no discarded connection correction. The literal quaternionic
+linear evaluator supplies operator derivatives, contractions, and the exact
+horizontal-matrix sign convention as concrete controls.
+
+`QuaternionicCubicValuePhase` derives the complete cubic action on the
+quaternion unit circle. Its continuous value generator has weights
+`3i,i,-i,-3i` and square `diag(-9,-1,-1,-9)`. Its actual quarter action still
+is unitary, has determinant one, and squares to minus identity. Thus a finite
+quarter return cannot substitute for identifying the continuous generator
+that occurs in the required scalar quadratic. The real radial derivative
+of the SAME action is separately three. These are full-value representation
+calculations, not a universal identification with the primitive response.
+
+The independent source audit also separates bare origin evaluation from
+produced event phase: actual bare pullback fixes `f(0)`, while the two-event
+phase changes by `det U`. Their identification requires the correct
+weighted bundle or event observation, even in the implemented complex branch.
+The next construction calculation is the actual primitive event/phase
+readout under the SAME real section transport and horizontal jet action.
+H/O exclusion remains open. No extra C7 exhaustion, scalar value fiber,
+or phase-character premise has been inserted.
+
+Validation: full `make check` passed with 324 registered checks and 3,084
+theorem reports. The new modules add 21 reports and 20 examples, all
+independently reviewed. All 333 local modules are covered; the 657-file proof
+scan found no forbidden proof tokens. Only standard axioms occur.
+
+Verification for this turn is recorded in
+[the transport and jet report](../../checks/ho-origin-value-action-verification.json)
+and [its independent review](../../checks/ho-origin-value-action-independent-review.json).
+
+## Literal kernel convolution supplies compact Parseval
+
+The second goal turn after the third comprehensive review removes Parseval
+as a separate premise of the compact rank argument. Four modules extend the
+same-evaluation calculation:
+
+- `EvaluationKernelReproduction` starts with the actual real operator kernel
+  `K(a,b)=E_a E_b*`. Its ordered convolution under the maintained measure
+  yields integrable Gram identities on adjoint sections, then Parseval on
+  their finite real span. Neither an all-vector Gram law nor complex values
+  are assumed.
+- `GeneratedEvaluationParseval` extends those identities to the norm closure
+  by scalar dominated convergence. It retains the original evaluation and
+  measure; it does not interchange a spatial derivative with a limit.
+- `CompactKernelParseval` derives density from pointwise separation, finite
+  measure from integrable detecting adjoint sections, and a uniform bound
+  from compact section-energy continuity. Its actual RKHS corollary uses
+  the existing full-valued `RKHS.kernel` and native section extensionality.
+  For a finite nonzero value fiber and positive scalar diagonal, literal
+  convolution now gives finite section rank and
+  `dim_R(H)=dim_R(V) * integral(D)` without a separate Parseval, finite-measure,
+  finite-section-rank, or all-section integrability premise.
+- `QuaternionicCompactRankObstruction` tests the specified real Spin(5)/HP¹
+  half-spin sectors. Every finite sum with arbitrary natural multiplicities
+  has rank divisible by eight. Value dimension four and diagonal integral
+  five would force rank twenty, a contradiction. This removes the previous
+  multiplicity-one and energy-average-three requirements for this identified
+  representation family. A direct endpoint consumes the literal convolution
+  bridge rather than assuming Parseval again.
+
+The full datum must still identify the actual evaluator, value action,
+maintained metric and admitted sampling measure. The compact argument uses
+global fiber-norm energies, not unbounded raw affine coefficients. The
+half-spin rank test additionally requires identification of the complete
+real representation and the actual value dimension and diagonal integral;
+it does not classify all HPⁿ bundles or the Cayley plane.
+
+The next calculation is the actual origin-value isotropy and affine section
+law of this same finite carrier, including its maintained section metric
+and phase. An independently reviewed spherical component model has value
+dimension four, rank twenty, cubic raw diagonal and the same diagonal mass,
+but trivial origin-value action, zero spatial phase, section metric four
+rather than three, and nonpolynomial raw sections. It is not a full DRK
+counterexample. It shows why rank and diagonal data alone cannot select the
+half-spin representation. `EvaluationQuotientIsotropy` supplies the existing
+quotient-action calculation; its actual input transport must now be sourced.
+
+Validation: full `make check` passed with 321 registered checks and 3,063
+theorem reports, using only standard axioms. All 330 local modules are
+covered; the 651-file proof scan found no `sorry`, `admit`, custom axioms or
+opaque declarations. The four modules add 18 reports and 22 examples, all
+independently reviewed. See [verification](../../checks/ho-kernel-parseval-verification.json)
+and [independent review](../../checks/ho-kernel-parseval-independent-review.json).
+The review counter is two of five. Universal H/O exclusion remains open.
+
+## Compact section rank from the same evaluation return
+
+The first goal turn after the third comprehensive review removes several
+finite-carrier assumptions from the compact calculation. Five modules use
+real Hilbert spaces and the **same** evaluator, adjoint and sampling measure:
+
+- `CompactReproductionMeasure` derives finite measure from continuous,
+  integrable section energies that together detect every compact base point.
+  No one section must be nonzero everywhere.
+- `CompactEvaluationUniformBound` uses Banach--Steinhaus to derive a uniform
+  evaluation bound from continuity of each section's energy. It does not
+  require a continuous choice of value frame or finite-dimensional spaces.
+- `EvaluationTraceEnvelope` derives the full trace bound by Bessel's
+  inequality on every coordinate of a finite real value fiber. The dimension
+  factor is essential; the operator norm alone is not a trace bound.
+- `CompactEvaluationRank` bounds every finite orthonormal family by the
+  integral of a common envelope, then derives finite section dimension.
+  With an independently supplied envelope, its origin-coisometry endpoint
+  also derives finite value dimension.
+- `CompactEvaluationFiniteness` combines these calculations for a finite
+  nonzero value fiber and a positive scalar diagonal `E_x E_x*=D(x)I`.
+  Finite measure, an integrable trace envelope and finite section rank are
+  conclusions. It obtains the exact balance
+  `dim_R(H)=dim_R(V) * integral(D)` and derives continuity of `D` from the
+  resulting finite source energies, rather than requiring it upstream.
+
+The two finite-value routes must not be used circularly. The combined
+endpoint explicitly assumes the value fiber is finite. The more general
+rank theorem can derive value finiteness only from an envelope established
+without that assumption. All conclusions concern the compact generated
+section carrier, not the whole state or the infinite-dimensional noncompact
+RKHS. On a bundle, use actual global fiber-norm energies and their matching
+measure; raw affine coefficient energies need not extend continuously
+across infinity.
+
+Universal H/O exclusion remains open. The existing complex RKHS interface
+and its counting measure do not establish the field-neutral evaluator or
+the admitted-state measure used here. The next construction step derives
+SAME-measure Parseval from literal
+operator-valued kernel reproduction on the generated evaluation-adjoint
+sections. Compact energy bounds and dominated convergence then extend it
+to their closed carrier. This must precede the actual value action, sector
+multiplicity and same-metric response calculations. An alternative concrete
+target is an affine constant section
+with the actual unit norm: origin coisometry would then identify that
+section with the origin adjoint, deriving the constant origin kernel row.
+Its normalization cannot be imported from the selected complex line.
+
+Validation: full `make check` passed with 317 registered targets and 3,045
+theorem reports, standard axioms only. All 326 local modules are covered,
+and the 643-file proof scan found no `sorry`, `admit`, or custom axioms. The
+five modules add 28 reports and 27 examples; independent review passed.
+See [verification](../../checks/ho-compact-rank-verification.json) and
+[independent review](../../checks/ho-compact-rank-independent-review.json).
+The review counter is now one of five; universal H/O exclusion remains open.
+
+## Third comprehensive H/O review: kernel identification and dimensional coverage
+
+The scheduled fifth-turn review re-read the datum, the adjoint/covariance and
+phase chains, actual presentations and carrier exhaustion, and both the H
+and O obstruction routes. Automated coverage includes the entire active
+`Drk` root and all registered checks; the manual review follows their
+selection suppliers rather than claiming a new audit of mathlib itself.
+
+No hidden same-operator substitution was found. Universal H/O exclusion is
+still open. Two distinct coverage obligations were made explicit: the
+candidate's actual value representation and the dimension of its base.
+The existing complex pair-carrier theorem does not reduce arbitrary
+quaternionic or Cayley geometry to a one-coordinate test. Nor does restricting
+a kernel automatically restrict its reproducing measure.
+
+The ensuing calculations address concrete parts of these obligations:
+
+- `QuaternionicCubicOriginClassification` derives the entire origin row
+  `1+c normSq(q)` from full quaternionic value isotropy and a real-axis
+  polynomial of degree at most three. The same kernel's actual finite
+  section-difference energy has limit `3-2c`; energy three therefore gives
+  `c=0`. The previously calculated recentering law then identifies the full
+  affine kernel. The value law, polynomial degree, and energy still need to
+  come from the actual candidate. The log-diagonal Hessian cannot replace
+  this section energy.
+- `QuaternionicCoordinateRestriction` evaluates coordinate probes against
+  **all** ambient samples under the original measure. The literal compact
+  cubic fails in every nonempty affine quaternionic dimension. For the
+  literal inverse cubic, each coordinate's squared-norm moment is one, so
+  the total unit-ball bound excludes dimensions at least two, even with
+  boundary mass.
+- `QuaternionicCompactFrameRestriction` carries the same argument through
+  arbitrary homogeneous samples. The selected two-frame factors into an
+  affine or infinity frame and a quaternion multiplier; its product gives
+  a nonnegative sampling weight. Zero projected pairs contribute zero.
+  This extends the specified norm-cubic obstruction beyond a projective
+  line without imposing a slice-supported measure. Arbitrary real frame gauges
+  nonzero at the probes preserve this same-measure obstruction.
+
+These are stronger construction tests, not an unconditional field exclusion.
+The O inverse-kernel theorem still tests its explicit eight-real-coordinate
+model; it does not identify the full sixteen-real-dimensional Cayley-plane
+evaluator. A different compact ten-slot quaternionic evaluator remains an
+analytical control with exact reproduction and section energy five, despite
+the same cubic diagonal. Thus neither diagonal degree nor carrier counts can
+supply the missing identities.
+
+The best general next supplier is finite rank of the **compact generated
+section carrier**, derived from its own same-measure Parseval evaluation.
+An integrable bound on the sum of squared evaluations of every finite
+orthonormal family bounds their cardinalities. A mere operator-norm bound
+does not suffice when the value space is infinite-dimensional. Compactness
+and actual section detection can first supply finite measure, but detection
+alone is not a Parseval identity. This argument must not be transferred to
+the whole state or the noncompact RKHS: the constructed noncompact Bergman
+space is infinite-dimensional. The actual compact value isotropy and metric
+must then be calculated before applying spectral-sector selection. In
+parallel, the new origin-row theorem makes the finite-degree route more precise.
+
+Validation: full `make check` passed with 312 registered checks and 3,017
+theorem reports using only standard axioms. All 321 local modules are covered;
+the 633-file proof scan found no `sorry`, `admit`, or custom axiom declarations.
+The new modules add 27 reports and 23 examples. The checker regression suite
+passed 19 unit tests and eight integration tests.
+
+The [third comprehensive review](../../checks/ho-comprehensive-review-2026-10-11-cycle3.json)
+and [independent reviews](../../checks/ho-comprehensive-review-cycle3-independent-reviews.json)
+record the scope, source hashes and unresolved suppliers. The five-turn counter
+is reset to zero; the goal remains active.
+
+## Same-measure projection and the complete compact chart
+
+Fourth goal turn after the second five-turn review. Three new modules
+strengthen the construction test:
+
+- `QuaternionicCompactNormCubic` extends the actual norm-cubic quaternionic
+  kernel to both affine labels and the missing compact point at infinity.
+  Four probes exclude any positive scalar reproducing measure, even with
+  arbitrary nonnegative sampling weights. The result also covers nonzero
+  real frame gauges and the actual unit-normalized homogeneous frames.
+  Thus boundary mass cannot repair this specified compact kernel.
+- `SameMeasureProjectionCoefficients` calculates full real matrix-valued
+  convolution under ONE measure. Mutual sector reproduction and exact
+  reproduction of a finite combination force its coefficients to be zero
+  or one. The spectral-gap endpoint now consumes these derived coefficients;
+  their idempotence is not an extra assumption.
+- `EvaluationIsotropyParity` differentiates the actual reflected evaluation
+  covariance. Opposite evaluation/derivative parities under the same real
+  orthogonal transport force `J E*=0`, so the jet is already horizontal in
+  that equivariant frame. The quaternionic two-factor evaluator supplies
+  the required scalar-sign action on its entire value space.
+
+The new compact theorem concerns the norm-cubic kernel, not every possible
+quaternionic compact realization. A fresh source audit exhibits distinct
+higher-mode kernels with the same raw cubic diagonal, local metric, and
+phase. The global section bundle, complete spectral decomposition, and
+identification of the maintained metric with its evaluation metric remain
+construction obligations. Equal twenty-dimensional carrier counts do not
+identify the irreducible symmetric cube with the reducible half-spin sum.
+Universal H/O exclusion remains open.
+
+Validation: full `make check` passed; 309 registered checks and 2,990 theorem
+reports, using only standard axioms. All 318 local modules are covered by
+the root and registered checks. The three new modules add 25 reports and
+21 examples; independent review found no mathematical or scope defects.
+The 627-file proof scan found no `sorry`, `admit`, or custom axiom declarations.
+
+See [the derivation and remaining supplier](primitive-boundary-identification.md#same-measure-projection-and-complete-compact-frame-reproduction),
+[verification](../../checks/ho-compact-projection-verification.json), and
+[independent review](../../checks/ho-compact-projection-independent-reviews.json).
+A separate [analytical control](../../checks/ho-compact-ten-point-next-audit.json)
+constructs a different cubic kernel from ten quaternionic coefficient slots.
+Its square ten-point sampling matrix gives exact reproduction, while its
+actual metric coefficient is five rather than three. The calculation has
+592 exact rational controls but is not yet formalized in Lean, and does not
+claim a full reproductive realization.
+
+This completes review-cycle turn four; the next completed goal turn requires
+a fresh comprehensive review of the Lean and the best path forward.
+
+## Compact/noncompact jets: local control and global projection target
+
+Third goal turn after the second five-turn review. Five new modules calculate
+actual evaluation jets and test the next global obstruction:
+
+- `QuaternionicHardyMixedJet` differentiates the literal quaternionic cubic
+  endpoint: `M(u,v)=3 Re(conj(u)v)-Im(conj(u)v)`.
+- `QuaternionicEndpointOverlap` proves its normalized origin overlap is
+  `(1-N(q))^3`; the gauged compact tautological evaluator gives
+  `(1+N(q))^(-1)`. Their radial second derivatives have coefficients six and two.
+- `QuaternionicDualJetObstruction` proves no nonzero common normalization
+  and tangent relabeling can identify BOTH the metric and phase magnitude
+  of those two specified kernels. Their imaginary terms already have the
+  opposite signs required by the proposed Cartan-dual comparison.
+- `QuaternionicDualJetPositiveControl` constructs another real evaluation
+  and its actual adjoint, with positive full-quaternionic Gram form
+  `3 Re(conj(u)v)+Im(conj(u)v)`. It matches the endpoint metric and reverses
+  its phase exactly. Thus the preceding particular-pair obstruction cannot
+  be promoted to a general local exclusion.
+- `QuaternionicCompactSpectralGap` proves that a nonempty finite DISTINCT
+  collection with weights `d_k=4 choose(k+3,3)` and energies
+  `e_k=1+k(k+4)` cannot have weighted mean three. Controls show that arbitrary
+  weights or repeated ground sectors CAN have mean three.
+
+The last theorem is finite arithmetic. Identifying these sectors and their
+multiplicity with the actual compact value bundle, deriving their weights
+from the SAME reproducing measure, and identifying the resulting horizontal
+metric are separate obligations. Compact duality does not identify the two
+positive section Hilbert spaces. The next target is the actual compact
+section-L2 reproducing projection; positivity alone allows free mixtures.
+Universal H/O exclusion remains open.
+
+See [the calculation and supplier boundary](primitive-boundary-identification.md#compactnoncompact-jets-and-the-same-measure-projection-target),
+[verification](../../checks/ho-dual-jets-verification.json), and
+[independent reviews](../../checks/ho-dual-jets-independent-reviews.json).
+Validation: `make check` passed with 306 registered checks and 2,965
+standard-axiom reports; all 315 active local modules are covered. The five
+modules add 40 reports and 33 examples. The review counter is three of five; the next comprehensive review is due after two more
+completed goal turns.
+
+## Octonionic cubic endpoint: even closed-ball reproduction fails
+
+Second goal turn after the second five-turn review. The full octonionic
+version of the literal cubic inverse kernel is now tested with all eight
+sample coordinates and its actual parenthesized multiplication:
+
+- `OctonionicCubicEndpoint` calculates its finite section differences,
+  pointwise limits, summed norm `16 R`, and a uniform bound on the closed ball.
+- `OctonionicCubicEndpointReproduction` derives mass one and each finite norm
+  integral from those SAME full-valued reproducing products.
+- `OctonionicCubicEndpointMeasure` passes to the limit by dominated
+  convergence. Eight norm integrals equal three, forcing `integral R=3/2`.
+  Closed-ball support and mass one instead require `integral R<=1`.
+
+Thus this specified kernel has no positive point-pairing reproducing measure
+supported even on the closed octonionic unit ball. No quaternionic-slice
+sampling, radial density, assumed jet norms, or derivative-integral
+interchange is used. The scope is this kernel; universal H/O exclusion
+remains open because its necessity has not been derived for every candidate.
+
+The parallel source audit identifies the next useful calculation: compare
+the metric and phase of the SAME compact/noncompact evaluation maps. A
+separate gauged compact quaternionic evaluator has cubic raw diagonal,
+rank-two complex value fiber, and an analytically calculated positive
+reproducing measure, but its normalized overlap has exponent one. This
+component calculation has not yet been formalized as a measure theorem and
+is not a full recursive DRK counterexample. It shows why raw diagonal
+matching and value rank do not identify the required kernel.
+
+See [the proof and remaining identification](primitive-boundary-identification.md#octonionic-cubic-endpoint-closed-ball-reproduction-is-impossible),
+[verification](../../checks/ho-octonionic-endpoint-verification.json), and
+[independent review](../../checks/ho-octonionic-endpoint-independent-reviews.json).
+Validation: 301 registered checks and 2,925 standard-axiom reports; all 310
+active local modules are covered. The three modules add 29 reports and 18
+examples. The review counter is two of five; the next comprehensive review
+is due after three more completed goal turns.
+
+## Quaternionic endpoint: exact reproduction forces boundary support
+
+First goal turn after the second five-turn review. Three new modules now
+connect the literal cubic quaternionic endpoint kernel to its sampling
+measure without assuming spatial-jet norms:
+
+- `QuaternionicHardyEndpoint` calculates its full quaternion-valued
+  products, actual two-section differences, pointwise limits and a uniform
+  bound on the closed ball.
+- `QuaternionicHardyEndpointReproduction` derives integrability, mass one
+  and the finite-difference norm integral from the same reproducing
+  products at the origin and axis probes.
+- `QuaternionicHardyEndpointMeasure` applies dominated convergence to
+  those finite sections and proves integral(|q|²)=1. Positivity then forces
+  |q|²=1 almost everywhere. No positive interior-supported measure can
+  reproduce this kernel.
+
+No invariant density, separate probability assumption, label measurability,
+or interchange of spatial differentiation and integration is imposed.
+The source audit also confirms that the full datum does not itself require
+interior sampling: evaluation labels and sampling space can differ.
+Consequently this result constrains the specified endpoint realization;
+it does not exclude boundary reproduction or establish universal H/O
+exclusion.
+
+The next calculation is the octonionic version of the same full-valued
+kernel. Its calculated first-section energies predict mean squared radius
+3/2, contradicting even closed-ball support; that complete argument is
+not yet formalized. Separately, the frozen compact cubic fibers have
+complex ranks 4,6,6,4 whereas the quaternionic Hardy endpoint has rank 2.
+Their identification as one evaluation bundle is impossible, but the full
+datum has not yet made this compact family exhaustive.
+
+See the [endpoint proof and source boundaries](primitive-boundary-identification.md#exact-endpoint-reproduction-and-boundary-concentration)
+and [verification record](../../checks/ho-hardy-endpoint-verification.json).
+Full validation passed: 298 registered checks, 2,896 standard-axiom
+reports and all 307 local modules covered. The three modules add 24
+reports and 18 examples. Independent mathematical review passed. The
+review counter is one of five; universal H/O exclusion remains open.
+
+## Second five-turn review: the actual noncompact section multiplier
+
+October 11, scheduled comprehensive review, cycle two. Fresh import/check
+coverage, source-to-exclusion tracing, operator-identity review, full
+`make check`, and the incremental checker's regression tests were run.
+The audited chains have no identified proof or coverage defect. Their
+remaining candidate-identification premises remain explicit; universal
+H/O exclusion is still open.
+
+The review redirects the next calculation to an actual noncompact section
+action. Gimperlein--Goffeng, arXiv:2512.10018v2, section 7.2, displays the
+quaternionic multiplier |J|^-2 tau_l(J^-1). The extra norm factor matters.
+`QuaternionicDiscreteSeriesDiagonal` calculates the real radial boost,
+its inverse and its cocycle, then uses adjointness of the same evaluation
+maps and the same unitary section action to derive the normalized diagonal
+(1-t²)^(-(l+2)). Matching a cubic diagonal forces l=1, whereas the cited
+interior family requires l>=2 in quaternionic dimension one. Degree three
+in this noncompact action has diagonal exponent five.
+
+`QuaternionicEndpointMeasure` proves that the corresponding degree-one
+radial density (1-x)/x is not integrable on (0,1), even after nonzero
+constant scaling. Degree two is an integrable control. The module proves
+the one-dimensional integral statement: identifying the full polar
+measure and the required retained section remains separate. A joint check
+connects cubic diagonal matching directly to this divergence.
+
+The best next step is stronger than this specified-density test. An exact
+finite-difference calculation for the literal degree-one endpoint kernel
+suggests that any positive reproducing measure on the closed ball must be
+supported on its boundary. Its finite algebra is checked, but the full
+dominated-convergence and same-kernel reproduction argument is not yet in
+Lean. Identifying this kernel with a hypothetical candidate also remains
+necessary. Neither this calculation nor the cited discrete-series range
+classifies every mixed value bundle or octonionic realization.
+
+The detailed review, final validation counts, source conflict and next
+proof obligations are recorded in
+[cycle two](../../checks/ho-comprehensive-review-2026-10-11-cycle2.json)
+and the [boundary-identification notes](primitive-boundary-identification.md#second-five-turn-review-and-the-actual-noncompact-multiplier).
+Final validation passed: 295 registered checks, 2,872 standard-axiom
+reports, all 304 local modules covered, and 27 checker regression tests.
+Four checks compiled and 291 cached checks were revalidated. The fresh
+599-file scan found no `sorry`, `admit`, `axiom` or `opaque` declarations.
+The five-turn review counter is reset to zero.
+
+## Horizontal evaluation jets and the constant-section test
+
+October 11, fourth goal turn after the five-turn review:
+`EvaluationHorizontalJet` derives the positive operator
+J(I-E*E)J* from the same normalized real evaluation E and its actual
+first derivative J. Differentiating E E*=I supplies the vertical skew
+relation, and differentiating E*E identifies this operator with the
+energy of the evaluation projector's first response. An arbitrary moving
+orthogonal value frame contributes a term C E that cancels from the
+horizontal jet. No scalar Gram condition or complex value line is used.
+
+The actual four compact quaternionic cubic evaluators give different
+operator-valued metrics: pure sectors have value Gram 3I; mixed sectors
+have eigenvalues 1,1,7,7,7,7. Their normalized traced base metrics along
+q=t are respectively 3/(1+t²)² I and 5/(1+t²)² I. The exact coefficient
+certificate verifies all four real directions and projector identities;
+it uses no beta-integral moments. These finite arithmetic results are
+separate from the general Lean horizontal-jet theorem.
+
+A second exact certificate computes the constant-section spaces of the
+same evaluators. Their dimensions are 4,0,0,4. Both mixed sectors have
+injective first-and-second coefficient maps, witnessed by twenty equations
+with twenty-six nonzero entries each. `CompactMixedCoefficientJets`
+formalizes this injectivity for the mixed (1,2) sector by calculating
+coefficients of the literal six cubic substitutions. Its six checks
+distinguish a source direction invisible at first order from its nonzero
+second-order coefficient. This is a formal coefficient theorem; converting
+raw real-chart function constancy to those coefficient equations remains
+a separate bridge.
+
+Neither finding is an unconditional field exclusion. The source's metric
+identity is for scalar holomorphic kernels; it does not prescribe the
+normalized trace of an operator-valued jet. Its compact measure convention
+normalizes a constant coefficient section. The mixed sectors lack that
+section, so this convention cannot simply be transferred to them. A global
+metric scale also cancels when its volume is normalized to probability.
+The next source obligation is therefore the construction's required
+retained section or its actual compatible noncompact action, not an
+assumed scalar metric or universal normalization. See the
+[calculation and source audit](primitive-boundary-identification.md#horizontal-evaluation-jets-and-constant-sections).
+
+Validation: full `make check` passed with 293 registered checks and 2,859
+standard-axiom dependency reports. All 302 local modules are covered. The
+two new modules add 13 reports and 12 examples; the separate arithmetic
+certificates add 4,448 and 3,926 exact checks. Final coefficient-source
+compilation took 39 seconds in Lake after replacing repeated polynomial
+expansion with the proved finite coefficient algorithm. The final audit
+revalidated 292 cached checks and compiled the corrected coefficient checks.
+See the [verification record](../../checks/ho-evaluation-jets-verification.json).
+The review counter is four of five; the next goal turn begins with the
+scheduled comprehensive review. Universal H/O exclusion remains open.
+
+## Evaluation quotient isotropy and fixed-measure reproduction
+
+October 11, third goal turn after the five-turn review:
+`EvaluationQuotientIsotropy` derives the real value action E_o U E_o*
+from the same normalized evaluation and a carrier isometry preserving its
+zero fiber. It proves the insertion identity, norm, surjectivity,
+composition, adjoint and inverse laws, and constructs the induced group
+action. No complex scalar category, finite value rank or faithful quotient
+action is assumed.
+
+`QuaternionicCompactIsotropy` calculates both compact diagonal factors
+from the actual horizontal commutators and evaluates their action on the
+existing real quaternionic section carrier. The origin compression is
+left multiplication by the first quaternion; the second factor is invisible
+there but acts on the carrier and nearby labels. Origin compression alone
+therefore does not justify dropping that factor from the full construction.
+
+`CompactEvaluationTraceBalance` obtains the necessary finite trace law
+N = d integral(D) from exact adjoint reproduction and the same scalar
+kernel diagonal D. In the current twenty-dimensional compact cubic carrier,
+integral(D)=5 forces d=4. The two mixed six-dimensional sectors instead
+have frame bound 3/2. A new exact certificate checks all four sectors,
+including 1,600 integrated Gram entries and both isotropy circle actions.
+Its beta-integral moments remain explicit analytic inputs, separate from
+the Lean trace theorem.
+
+Changing the measure by 2/3 repairs mixed-sector reproduction; that change
+is outside this fixed-measure comparison. The full reproductive evaluator,
+its maintained measure and its compatible noncompact action must still be
+identified before this becomes universal H/O exclusion. See the
+[calculation and scope](primitive-boundary-identification.md#evaluation-quotient-isotropy-and-the-fixed-measure-mixed-sector-test).
+
+Validation: full `make check` passed with 291 registered checks and 2,846
+standard-axiom dependency reports; four checks compiled and 287 were
+revalidated from cache. All 300 local modules are covered. The three new
+modules add 32 reports and 22 examples. Independent reviews checked the
+evaluation quotient, both quaternionic factors and the finite trace law.
+See the [verification record](../../checks/ho-evaluation-isotropy-verification.json).
+The review counter is now three of five; the goal remains active.
+
+Next: calculate the horizontal evaluation-jet metric of these same sectors
+and identify its relation to the maintained measure. Preliminary exact
+coefficient calculations distinguish the pure and mixed local metrics even
+after the mixed measure is rescaled. This is a next calculation, not a
+verified universal metric supplier.
+
+## Radial symmetric powers and the remaining isotropy supplier
+
+October 11, second goal turn after the five-turn review:
+`CompactRadialCubicObstruction` proves that the literal scalar norm cubic
+has six-point Gram energy -1400. Its genuine octonionic norm counterpart
+fails on the same embedded real probes. Nonzero real endpoint gauges do
+not repair this obstruction. The signed polynomial cubic on that packet
+instead has positive energy 6700, so the distinction is tested explicitly.
+
+`RadialSymmetricPowerEnergy` calculates the second-order coefficient of
+the general inverse-kernel Gram test by differentiation and L'Hopital.
+`QuaternionicSymmetricPowerDual` derives that test from the actual
+quaternionic inverse and homogeneous degree-m coefficient, including an
+arbitrary pairwise radial factor. For the correction preserving the cubic
+diagonal, every m>1 has negative Gram energy at some strictly interior
+radius. No invariant scalar line or radius uniform over all degrees is
+assumed. The degree-one norm-weighted compact case remains covered by the
+previous full-valued measure obstruction.
+
+The source audit does not justify treating this family as all H/O
+candidates. `CompactMixedIsotropyAudit` calculates a mixed-sector
+coefficient of the same normalized cubic substitution: its gauged origin
+value is 1-2t², whereas the pure highest coefficient is 1. This preserves
+the distinction between K(0,0)=I and the whole row K(0,x)=I. The module
+proves the actual two-mode substitution and normalized column, not a full
+twenty-dimensional mixed-fiber reproducing kernel.
+
+The next supplier is the full two-factor compact isotropy action on the
+same real evaluation quotient, followed by its compact/noncompact
+identification. Universal H/O exclusion remains open. See the
+[calculation and scope](primitive-boundary-identification.md#radial-symmetric-power-family-and-mixed-isotropy-coverage).
+
+Validation: full `make check` passed with 288 registered checks and 2,814
+standard-axiom dependency reports; six checks compiled and 282 were
+revalidated from cache. All 297 local modules are covered. The four new
+modules add 39 reports and 31 examples, with independent review of the
+kernel calculation, calculus limit and mixed-sector scope. See the
+[verification record](../../checks/ho-symmetric-power-family-verification.json).
+The review counter is now two of five; the goal remains active.
+
+## Compact transport and the enlarged value-space dual test
+
+October 11, first completed goal turn after the five-turn review:
+`QuaternionicCompactRecentring` calculates the actual compact quaternionic
+recentring action, retaining the multiplication order of the pairing
+1+q conjugate(r). With the explicit degree-three value multiplier
+rho3(d)=|d|²d and the whole origin row K(0,r)=1, continuity and transport
+determine the full kernel K(q,r)=|1+q conjugate(r)|²(1+q conjugate(r)).
+The previously proved reproducing-measure contradiction therefore applies
+to an initially unspecified kernel with those properties. Neither the
+value multiplier nor the whole origin row is silently inferred from a
+cubic diagonal or K(0,0)=1.
+
+`QuaternionicWeightedCubicEvaluation` constructs real evaluations and their
+actual adjoints for this kernel. It is positive definite and has a
+four-real-dimensional evaluation quotient. Its failure is exact positive
+point-evaluation reproduction, despite positivity and compact covariance.
+`OctonionicWeightedCubicMeasure` proves the analogous measure obstruction
+with full octonionic products and sampling over all eight coordinates.
+
+A larger value representation gives a sharper compact/noncompact test.
+For F_q=Sym³([I₂ M(q)]), the four-complex-dimensional value space and
+20-complex-dimensional section space pass the compact reproducing identity:
+an analytic beta-integral calculation and 438 exact rational Python checks
+verify all 400 entries of the integrated feature Gram matrix. This is
+explicitly separate from Lean verification.
+`QuaternionicSymmetricCubeDualAudit` then proves in Lean that substituting
+the full quaternionic inverse (1-q conjugate(r))⁻¹ into the same symmetric
+cube has a negative nine-probe Gram energy, -56778688/16581375. Thus that
+noncompact partner cannot be a positive reproducing kernel. One fixed
+value vector suffices for this test; no invariant scalar line is assumed.
+
+Universal H/O exclusion remains open: the full datum must still determine
+the allowed value representations, radial factors and compact/noncompact
+identification. See the [calculation and scope](primitive-boundary-identification.md#compact-recentring-full-valued-positivity-and-the-enlarged-dual-test).
+
+Validation: full `make check` passed with 284 registered checks and 2,775
+standard-axiom dependency reports; six checks compiled and 278 were
+revalidated from cache. All 293 local modules are covered. The four new
+modules add 32 reports and 27 examples. See the
+[verification record](../../checks/ho-compact-dual-kernel-verification.json).
+The review counter is now one of five; the goal remains active.
+
+## H/O goal review cadence
+
+At the user's request, perform a fresh comprehensive Lean review after every
+five completed work turns on the H/O exclusion goal. The baseline review is
+October 11. Track the count in
+[`ho-goal-review-state.json`](../../checks/ho-goal-review-state.json), including
+automatic goal continuations; steering messages within a turn do not count
+again. Rebuild the dependency/check coverage map, audit the complete supplier
+chain and its hypotheses, run the registered checks, reassess the best route,
+and continue. Reset the counter only after completing the review. This is a
+turn-based checkpoint, not a scheduled reminder.
+
+The baseline covers all 272 active local `Drk` modules through the root build
+and registered checks. It found two alternative-route check files missing
+from the default registry; both are now included without changing the main
+import graph. The full check passed: 263 registered checks and 2,614
+standard-axiom dependency reports. The manual review found no proof defect
+in the inspected datum, return, presentation, and exclusion chains; it does
+not constitute a line-by-line reproof of every dependency.
+
+October 11, first five-turn comprehensive review:
+the fresh coverage map contains 289 active local `Drk` modules, all reached
+by the root build or registered checks. The review re-read the source datum,
+actual return/adjoint/volume chain, generated presentations, scalar and
+primitive identification, and compact cubic/H/O endpoints. No proof defect
+was found in those inspected chains. Their construction-identification
+premises remain explicit; neither limit uniqueness nor the Euler algebra
+supplies field selection by itself.
+
+`RealEvaluationLoopAlgebra` recovers the full value-operator kernel from
+the same real evaluation and adjoint energy operators under explicit
+cross-origin normalization. It also derives the common-commutant action on
+values. Actual quaternionic evaluations give two noncommuting interior
+loops, so this calculation retains all four value directions rather than
+presupposing a complex scalar plane.
+
+`QuaternionicWeightedCubicAudit` tests the stronger alternative
+K(q,r) = |1+q conjugate(r)|² (1+q conjugate(r)). Its diagonal and normalized
+overlap magnitude exactly match the cubic. Its real mixed coefficient is
+three, but its imaginary coefficient is one. Despite these stronger metric
+agreements and an algebraic weighted covariance law, it admits no positive
+point-evaluation reproducing measure: reproduction of its origin and even
+section forces the sampled labels to zero, contradicting the marker
+diagonal. The integral retains full quaternionic multiplication.
+
+The next route is to derive the allowable kernel/section class from the
+same full compact transport and reproduction construction, then apply these
+finite measure obstructions. No classification of all H/O candidates is
+claimed. See the [review record](../../checks/ho-comprehensive-review-2026-10-11-cycle1.json)
+and [calculation details](primitive-boundary-identification.md#evaluation-adjoint-loops-and-the-weighted-cubic-reproduction-test).
+
+Validation: full `make check` passed with 280 registered checks and 2,743
+standard-axiom dependency reports; four checks compiled and 276 were
+revalidated from cache. The two new modules add 20 reports and 16 examples.
+All 19 checker unit tests and eight incremental integration tests passed.
+The completed fifth-turn review resets the review counter to zero; the
+H/O exclusion goal remains active.
+
+October 11, mixed kernel phase and the spatial complex structure:
+`ActualGeneratorComplexStructureAudit` calculates that the actual return Q
+does not descend through the produced marker jet to any real-linear scalar
+action. Q²=-I still holds; the relative phase comparison, which acts by i
+on the produced plane, is a different operator. This rules out substituting
+the generated Euler algebra for the evaluator's spatial complex structure.
+
+`KernelMixedJetGauge` calculates the mixed logarithmic jet of both actual
+signed kernels as p times the complete Hermitian overlap. Arbitrary
+nonvanishing endpoint amplitude and phase gauges cancel. Real-linear
+transport preserving this jet respects the spatial complex structure;
+scalar conjugation reverses the imaginary part. The generic real-base jet
+and pullback definitions do not assume a complex structure on their labels.
+
+`QuaternionicRadialGaugeAudit` proves that the radial reweighting of the
+quaternionic tautological kernel has a cubic diagonal but retains a
+degree-one normalized overlap and mixed coefficient one, compared with
+three for the maintained cubic on its complex slice. The preceding
+analytical reproducing-measure calculation is not formalized by this module.
+
+`MixedPhaseIsotropyObstruction` uses the existing genuine H/O roots on one
+mixed pair. Their squares fix one direction and negate the other, forcing
+a scalar mixed response with ordinary-or-conjugating transport to vanish.
+This reduces the remaining target to the same nonzero mixed phase and its
+transport, without demanding a whole cubic restriction or a primitive line.
+Those construction identifications remain explicit. Universal H/O exclusion
+is still open. See the [calculation and scope](primitive-boundary-identification.md#mixed-kernel-phase-endpoint-gauges-and-the-two-complex-structures).
+
+Validation: full `make check` passed with 278 registered checks and 2,723
+standard-axiom dependency reports; six checks compiled and 272 were reused.
+The four modules add 32 reports and 25 examples, with independent review.
+See the [verification record](../../checks/ho-mixed-phase-verification.json).
+This was completed goal turn four since baseline, immediately before the
+comprehensive review recorded above.
+
+October 11, compact transport and maintained reproducing measure:
+`QuaternionicCompactTransportAudit` tests the positive comparison kernel
+with a genuine quaternionic-unitary homogeneous rotation. Its affine action
+q ↦ (1+2q)/(2−q) changes the normalized evaluation overlap from 64/125 to
+30976/53125. No single real Hilbert isometry transports the two evaluation
+fibers, even with arbitrary nonzero real value gauges.
+
+`QuaternionicCubicMeasureObstruction` excludes any positive point-evaluation
+reproducing measure for that same real kernel. Exact reproduction at
+0 and ±1/2 forces the measure onto the zero label, contradicting the
+125/64 marker diagonal. `not_fixed_measure_reproduces` connects this
+directly to the existing `FixedMeasure.ReproducesWith` interface for the
+complex coercion of this real kernel. It does not take real parts of an
+arbitrary quaternion-valued reproduction identity.
+
+`QuaternionicValuedMeasureObstruction` separately proves the corresponding
+failure for the full quaternion-valued alternative. Its integral retains
+quaternionic multiplication; real parts are taken only after simplifying
+the actual origin row. The contradiction returns to the quaternionic
+marker diagonal. Thus this extension is tested without an invalid
+replacement of its reproduction law by scalar convolution.
+
+`QuaternionicHarmonicMomentObstruction` supplies a broader finite algebra
+certificate with explicit scalar harmonic/moment premises. Even allowing
+radial mixing, positivity and the cubic diagonal conflict with those
+reproduction equations: the surviving block has return defect −3/16.
+The decomposition and measure moments still require their own suppliers.
+
+These results exclude the tested alternative using more of the same joint
+structure. Universal H/O exclusion remains open. The next identification
+is the maintained evaluator's compact-line law or equivalent phase/contrast
+compatibility; the source currently derives it after selecting a positive
+holomorphic representation.
+
+Validation: full `make check` passed with 274 registered check files and
+2,691 standard-axiom dependency reports. The four modules add 20 reports
+and 24 examples; all source/check pairs received independent review. See
+the [verification record](../../checks/ho-compact-measure-verification.json).
+The review cadence now stands at three completed goal turns since baseline.
+
+October 11, local coefficient and compact-line transport:
+`QuaternionicKernelJetPositivity` derives a2 ≤ 0 from the seven actual real
+Gram readouts with quadratic pairing coefficient a2 and o(t⁴) errors. This
+is fourth order along the shrinking spatial probes. The same obstruction
+can now consume pointwise scalar limits of finite section Gram evaluations;
+no spatial derivative or Hilbert-vector limit is required.
+
+`QuaternionicLineRestriction` propagates the commuting-line comparison,
+or just its local quadratic coefficient, through calculated quaternionic
+right-unit transports. Thus positivity, that actual pairing invariance,
+and a positive compact-line coefficient cannot coexist. The line comparison
+and same-kernel transport remain construction obligations.
+
+Two calculated controls isolate those obligations. The positive ordered
+cubic in `QuaternionicOrderedCubic` fails transport of even two complete
+evaluation fibers in the same real Hilbert metric. Its normalized overlaps
+are 4913/15625 and 8177/15625. Conversely,
+`QuaternionicCubicMetricAudit` has positivity, the cubic diagonal, real
+first-jet agreement, and right-unit covariance, but differs from the
+compact-line cubic by 3/8. It is a component diagnostic, not a full datum
+countermodel. Diagonal normalization is not the complete geometric metric.
+
+The best next supplier is the maintained compact-line mixed fourth-order
+response from the joint reproductive rule, before a global complex kernel
+is selected. Universal H/O exclusion remains open. See the
+[calculation and scope](primitive-boundary-identification.md#local-coefficient-compact-line-comparison-and-full-transport).
+Validation: full `make check` passed with 270 registered files and 2,671
+standard-axiom dependency reports. The four modules add 34 reports and
+29 examples, with independent review. See the
+[verification record](../../checks/ho-line-jet-transport-verification.json).
+
+October 11, full-coefficient evaluation and cubic positivity:
+`QuaternionicEvaluationPair` calculates the real adjoint of
+E_q(a,b)=a+qb. Its contraction is left multiplication by 1+q conjugate(r),
+its value quotient has real dimension four, and the genuine inverter root
+transports the complete evaluation naturally. The finite Gram identity is
+a squared norm for arbitrary quaternionic coefficients. This is a valid
+degree-one contraction, not a full reproductive candidate.
+
+`QuaternionicCubicPositivity` then tests the literal full-quaternionic
+pointwise cubic extension of the existing compact formula. Seven interior
+labels give Gram energy -9/4, excluding a positive Hilbert-space realization
+of those pairings. `OctonionicCubicPositivity` transfers the same obstruction
+through the verified Fano quaternion subalgebra. Checks also give a negative
+inverse-cubic quaternionic energy, while the existing complex cubic gives
++3/4 on the same real labels. The failure is in the full-coefficient power,
+not in the degree-one adjoint or its real metric.
+
+This closes these literal extensions. Universal H/O exclusion still requires
+deriving the necessary coefficient law from the joint reproductive datum.
+The source supplies the explicit signed cubic after selecting its complex
+representation; it does not yet derive a field-neutral rank-two evaluation
+quotient. The next target is to derive the local nonlinear coefficient law
+with the same metric, measure, determinant and return, rather than imposing
+the whole cubic as an identification hypothesis.
+
+See the [calculation and scope](primitive-boundary-identification.md#full-coefficient-cubic-positivity-test)
+and [verification record](../../checks/ho-cubic-positivity-verification.json).
+Validation: the full check passed with 266 registered files and 2,637
+standard-axiom dependency reports; the three modules add 23 public reports
+and 18 examples, with independent review.
+
+October 11, finite cancellation and off-diagonal evaluation metrics:
+`EvaluationFiberFiniteContent` derives full zero-fiber transport from two
+finite residual cancellations per generating label. `TwoEvaluationFiberMetric`
+needs only two transported evaluation fibers to preserve their normalized
+kernel overlap. `CanonicalKernelPairMetric` calculates unequal readings for
+the genuine H/O root probes on both canonical signed branches, at every
+positive degree. `EvaluationFiberPhaseVariation` supplies the alternative
+local derivative obstruction. These four modules add 16 public theorem
+reports and 23 examples, with independent review.
+
+The fresh review also checked the full quaternionic pairing at those probes:
+both squared norms equal 17/16. The complex chart has a different second
+reading. Thus real metric agreement alone does not identify the maintained
+kernel. The best next calculation is the candidate's own finite evaluation
+and adjoint at these probes, retaining every scalar coefficient and the
+same determinant/return constraints. Derive the two readings or the
+preserved real two-dimensional evaluation quotient; do not assume either.
+Universal H/O exclusion remains open.
+
+See the [calculation and scope](primitive-boundary-identification.md#finite-cancellation-and-off-diagonal-evaluation-metrics),
+[baseline review](../../checks/ho-comprehensive-review-2026-10-11.json), and
+[verification record](../../checks/finite-evaluation-metric-verification.json).
+
+October 11, exact scalar transport from evaluation fibers:
+`EvaluationNullspaceTransport` derives local evaluation-energy covariance
+from the same real metric and evaluation nullspaces. `KernelFiberExactTransport`
+calculates coherent weights and cancels them at a fixed normalized origin,
+giving literal kernel return. `ConnectedEvaluationFiberTransport` transfers
+this to continuous real transport on the whole RKHS, without an invariant
+finite section space.
+
+`NormalizedEvaluationFiberTransport` strengthens the fixed-origin route:
+one real O(2) scalar action is derived for every evaluation, even when the
+kernel has no nonreal values. `EvaluationFiberInverterObstruction` then
+needs only one real isometry: applying it twice restores complex orientation,
+whereas the genuine H/O root squares conjugate the actual compact reference
+kernel. This excludes those extensions without a phase multiplier, a lift
+group law, a continuous lift, or an invariant ten-dimensional carrier.
+The same scalar RKHS, its literal compact restriction and the transport of
+its complete evaluation fibers remain explicit identification obligations.
+Universal H/O exclusion remains open.
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 257 registered
+checks and 2,588 standard-axiom dependency reports. The five modules add
+25 public theorem reports and 19 examples; independent review passed.
+See the [calculation and scope](primitive-boundary-identification.md#exact-kernel-transport-from-evaluation-fibers)
+and [verification record](../../checks/evaluation-fiber-transport-verification.json).
+
+October 11, scalar rigidity and the same-return adjoint certificate:
+`KernelEvaluationCommutant` derives the real commutant of the complete local
+evaluation-adjoint family on a normalized scalar complex RKHS. The compact
+cubic instance uses its actual ten coefficients and kernel-derived metric.
+Normalizing that family forces a uniform complex or conjugate category;
+connected transport from the identity forces complex linearity, without an
+invariant finite slice. `CompactCubicWeightedQuarter` calculates the
+prescribed determinant-normalized input multiplier and excludes every
+constant nonzero twist under complex inverse conjugacy. The quaternionic
+connection and an explicit product-preserving octonionic inverter path
+supply concrete connected symmetry tests.
+
+`ActualEvaluationEnergyTransport` ties the same actual shared return to
+its full RKHS local energy covariance, with multiplier exactly one, forward
+and backward. Its joint certificate retains skew adjointness, unitarity,
+the tangent quadratic, determinant one, and literal kernel return. The
+ball label bijection is derived. These are results for the constructed
+action; identifying the same scalar evaluation family and its transport
+for required H/O symmetries remains open. The Hamiltonian is distinct from
+local evaluation energy, and the full section representation is not assigned
+the tangent quadratic.
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 252 registered
+checks and 2,563 standard-axiom dependency reports. The eleven modules add
+71 public theorem reports and 63 examples; independent review passed.
+See the [calculation and scope](primitive-boundary-identification.md#scalar-rigidity-from-the-same-evaluation-adjoint-family)
+and [verification record](../../checks/evaluation-scalar-transport-verification.json).
+
+October 11, evaluation quotients and real adjoint covariance:
+`CompactCubicEvaluationFiber` derives rank-two real value quotients from the
+full ten-dimensional compact section carrier, constructs the actual cubic
+overlap through equal evaluation nullspaces, and proves uniqueness even
+among real-linear transitions. `ReproductiveAdjointCovariance` derives
+quotient transport from local evaluation-Gram covariance over real Hilbert
+spaces. Differentiating fixed-evaluation covariance gives stationarity;
+skew-adjointness then gives commutation and nullspace preservation. This
+self-adjoint local Gram operator is distinct from the associated Hamiltonian.
+Determinant return, adjoint cancellation and exact unweighted kernel return
+remain requirements of the same joint construction. The H/O compact-base
+identification and universal exclusion are still open.
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 241 registered
+checks and 2,492 standard-axiom dependency reports. The additions have
+20 reports and 14 examples, with independent review. See
+[calculation and scope](primitive-boundary-identification.md#evaluation-quotients-and-adjoint-compatibility)
+and [verification record](../../checks/evaluation-adjoint-verification.json).
+
+October 11, compact-overlap obstruction from one actual section:
+`QuaternionicCircleContraction` calculates the contraction of the existing
+complex circle in the actual unit quaternions. `CubicTransitionNoExtension`
+uses exponential-covering homotopy lifting to rule out every nonzero integer
+scalar weight on that circle. `OctonionicCircleContraction` transports the
+same obstruction through the existing nonzero Fano slice.
+`CompactCubicOverlapObstruction` identifies the actual origin kernel section
+with the homogeneous cubic Z0^3 and excludes a continuous invertible real
+rank-two overlap transition carrying its coefficients. It requires no
+character, unitary, or complex-linearity premise. Deriving this same
+compact-base transition from the full reproductive datum remains open;
+the result does not exclude larger fibers or frame-space bundles.
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 239 registered
+checks and 2,472 standard-axiom dependency reports. These four modules add
+25 reports and 23 examples. See the
+[one-section obstruction and scope](primitive-boundary-identification.md#elementary-compact-overlap-obstruction-from-one-actual-section)
+and [verification record](../../checks/compact-cubic-overlap-verification.json).
+
+October 11, kernel-derived connection and relative scalar identification:
+`KernelPhaseConnection` derives the local phase coefficient from real
+directional derivatives of the actual kernel, then identifies its actual
+marker value with the nonzero normalized-triple phase derivative.
+`ActualRelativeScalarReadout` proves that the same actual phase-relative
+comparison acts as exp(it) on the entire produced radial/phase plane and on
+its raw jet readout. Its relative quarter is scalar i through the existing
+jet bijection. This is distinguished from the one-step return.
+`KernelTripleTransportReconstruction` recovers exact or conjugating scalar
+kernel transport from the full anchored triple observable in the normalized
+origin gauge. Preservation of that observable by required H/O transports,
+and compact-base descent of the same kernel bundle, remain open suppliers.
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 235 registered
+checks and 2,447 standard-axiom dependency reports; the three additions have
+21 theorem reports and 20 examples. No new axioms or `sorry`. See the
+[calculation and scope](primitive-boundary-identification.md#kernel-derived-connection-and-the-actual-relative-scalar-action)
+and [verification record](../../checks/kernel-connection-descent-verification.json).
+
+October 11, full-group phase tests and the compact-dual document review:
+the calculated H/O inverter roots now test a normalized three-section
+observable, for which endpoint line weights cancel. The actual renewed
+construction supplies nonzero imaginary derivatives on both signed branches.
+`PrimitivePhaseExtensionObstruction` reduces the remaining scalar comparison
+to one identified phase curve. `GeneratedScalarTransportSquare` proves that
+transport on the same real Euler-generated scalar algebra squares to the
+identity, while keeping preservation of that same algebra explicit.
+`CompactCubicQuaternionicObstruction` separately treats the full unweighted
+ten-dimensional quarter input, including conjugate-linear j transport.
+
+The supplied compact-dual frame-metric document suggests a global obstruction:
+its O(3) kernel line has an odd-degree restriction to a projective line,
+which cannot extend as a real rank-two bundle over either H/O compact base.
+`CompactKernelChartTransition` now calculates the cubic overlap multiplier
+for every section of the actual full compact carrier.
+`ActualKernelChernJet` identifies the explicit local connection coefficient
+with the actual normalized-triple phase derivative. These do not formalize
+characteristic classes or derive compact-base descent for every candidate.
+The ten-dimensional SU(2) return is distinct from the phase-changing input;
+the full kernel-line lift also carries scalar factors that must be retained.
+See the [document review and remaining supplier](primitive-boundary-identification.md#review-of-the-compact-dual-frame-metric-document).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 232 registered
+checks and 2,426 standard-axiom dependency reports. The document-driven
+additions contribute 14 public theorem reports and 12 examples, following
+69 reports and 50 examples for the full-group phase tests. Source checksum
+verification, independent review and existing diagnostics passed. See the
+[verification record](../../checks/compact-kernel-bundle-review-verification.json).
+
+October 11, the full-datum scalar transport audit:
+`CompactKernelTransportNormalization` derives exact scalar transport from a
+prescribed complex-line multiplier law at a fixed normalized base. All pair
+multipliers must be one, so arbitrary complex weights cannot compensate the
+compact conjugation defect. `CompactCubicSemilinearTransport` separately
+calculates a conjugate-linear inverter on the entire ten-dimensional cubic
+carrier. `ActualReproductiveConjugation` verifies its coordinate/fiber
+conjugation convention throughout the actual two-sign whole-state action,
+admitted domain, recursive history, finite presentations, and decoded phase.
+
+The manuscript requires exactness after prescribed identifications and does
+not yet derive the compact cubic restriction for every candidate. The new
+results distinguish ordinary complex multipliers from scalar conjugation;
+they do not establish universal H/O exclusion. See the
+[full-datum audit](primitive-boundary-identification.md#deriving-scalar-transport-from-the-full-datum-normalization-and-conjugation).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 222 registered
+checks and 2,343 standard-axiom dependency reports (5 compiled, 217 cached).
+The additions contain 31 public theorems and 21 examples; no new axioms or
+`sorry` were introduced. Publication checksums and all existing diagnostics
+passed, as did independent review of the claims and transport categories.
+See the [verification record](../../checks/full-datum-kernel-transport-verification.json)
+and [audit log](../../checks/full-datum-kernel-transport-make-check.log).
+
+October 10, compact presentation identification and direct H/O extension tests:
+`CompactCubicKernelLift` constructs the full ten-dimensional section action
+from exact symmetries of the same compact scalar kernel. Ten interior probe
+destinations identify the quarter action; no finite matrix or RKHS lift is
+supplied separately. `CompactCubicPhaseIdentification` derives full spanning
+for one actual packet and its produced content, identifies the outputs of
+the same realized presentation family, and reduces operator identification
+to ten explicit action comparisons. A quaternionic group representation
+passing those tests contradicts its own inversion relation.
+
+`QuaternionicCompactPhaseAudit` and `OctonionicCompactPhaseAudit` calculate
+real metric/bracket symmetries that invert the actual quarter on explicit
+complex slices. They conjugate the literal compact scalar kernel, yielding
+the exact interior defect 47i/32. Thus no scalar kernel extending this
+compact restriction can be exactly invariant under those symmetries.
+This is a direct nonexistence theorem for the specified extensions. To turn
+it into universal H/O exclusion, the same compact restriction and exact
+scalar transport still need to be derived for every candidate from the
+full datum. See the [identification calculation](primitive-boundary-identification.md#identifying-the-compact-phase-action-from-presentations)
+and [extension tests](primitive-boundary-identification.md#direct-compact-kernel-extension-tests-for-h-and-o).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 219 registered
+checks and 2,312 standard-axiom dependency reports. The additions contain
+46 public theorems and 25 examples, without new axioms or `sorry`.
+All 442 previously frozen files outside the two registration edits remained
+unchanged. Publication checksums and existing diagnostics passed; independent
+reviews checked the transport identification and extension scope. See the
+[verification record](../../checks/compact-phase-identification-verification.json)
+and [audit log](../../checks/compact-phase-identification-make-check.log).
+
+October 10, the full compact cubic section obstruction:
+`CompactCubicSections` derives the complete ten-dimensional compact
+section carrier from the literal cubic kernel. An exact rational
+interpolation certificate shows that ten interior kernel sections already
+span every cubic monomial. The span of all compact sections, including
+the existing `GlobalReturnSuccessor.sectionSpan true`, is this same space.
+
+`CompactCubicTransport` identifies the full-carrier operator and its
+inverse with the existing actual quarter-input `sectionTransport`.
+Their intrinsic traces are 2-2i and 2+2i. Consequently no complex-linear
+automorphism of the full compact section carrier can conjugate that input
+to its inverse. `no_actual_sectionTransport_inverter` exposes the result
+directly on the existing constructor's section carrier and action.
+Its dimension and invariance are calculated, not supplied as premises.
+
+This establishes the previously algebraic compact alternative without
+selecting a first-jet subspace or assuming a two-dimensional RKHS. It
+concerns the actual unweighted quarter-phase input; identification with a
+candidate's required phase symmetry remains a separate construction task.
+See the [full compact obstruction](primitive-boundary-identification.md#full-compact-cubic-section-obstruction).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 215 registered
+check files and 2,266 standard-axiom dependency reports (4 compiled, 211
+cached). The additions contain 24 theorems and 13 examples. All 446 frozen
+source/check/config files remained unchanged; independent review,
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/compact-cubic-verification.json)
+and [audit log](../../checks/compact-cubic-make-check.log).
+
+October 10, actual phase input limits and the section carrier:
+`ActualPhaseInputContinuity` proves joint continuity of the whole-state
+`phaseCurve`, convergence for varying states and phase parameters, and
+uniqueness for that same input sequence. Identifying an independently
+specified candidate symmetry with these inputs remains an explicit task.
+
+`KernelSectionCarrierAudit` proves that three actual degree-three sections
+with labels 0, e0/2, e1/2 are linearly independent even on the unit ball.
+Their exact Gram determinants are 3721/4096 (compact) and 1369/729
+(noncompact). Thus the two-coordinate label space cannot be used to declare
+the full section span two-dimensional. Restricting a candidate RKHS lift
+requires a genuinely invariant finite carrier, such as a proved first-jet
+sector. See the [carrier calculation and compact alternative](primitive-boundary-identification.md#phase-input-limits-and-the-section-carrier).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 213 registered
+check files and 2,242 standard-axiom dependency reports (4 compiled, 209
+cached). The additions contain 9 theorems and 7 examples. All 442 frozen
+source/check/config files remained unchanged; independent review,
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/phase-input-carrier-verification.json)
+and [audit log](../../checks/phase-input-carrier-make-check.log).
+
+October 10, rigidity of the actual phase input:
+`ActualPhaseInputRigidity` proves that the full-state orbit map of the actual
+U(2) transport group is injective at every valid carried frame. Fixing the
+coordinate anchor and multiplying its phase by zeta uniquely determines
+`axisEmbedding zeta`. Equivalently, mapping the complete axial packet to its
+specified phase-advanced packet is exactly that matrix identity.
+
+The quarter-input specialization excludes an actual finite unitary inverting
+pair once its action on that whole packet is identified. This formally
+connects phase tracking and transport uniqueness to the existing determinant
+obstruction. It does not infer the candidate input action from `Realizes`,
+nor identify an arbitrary RKHS unitary with an element of this finite group.
+See the [input-rigidity boundary](primitive-boundary-identification.md#actual-phase-input-rigidity).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 211
+registered check files and 2,233 standard-axiom dependency reports
+(3 compiled, 208 cached). The additions contain 4 theorems and 4 examples.
+All 438 frozen source/check/config files remained unchanged; independent
+review, publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/actual-phase-input-rigidity-verification.json)
+and [audit log](../../checks/actual-phase-input-rigidity-make-check.log).
+
+October 10, transported presentation limits and the four-marker comparison:
+`KernelAutomorphismPresentationLimits` calculates that coefficient-preserving
+reindexing by the SAME kernel automorphism is exactly its canonical RKHS
+lift on each finite expansion. Norm convergence therefore passes to that
+lift, including composed transports and pairs of markers.
+
+`PresentationMultiplierIdentification` wires `StableAt` and `Realizes`
+directly into the four scalar limits. Its actual-marker specialization
+supplies the finite product equation from `finite_readout_ratio`; only the
+four evaluated comparisons with the candidate stages remain explicit.
+Varying finite transports also have the required scalar limit when their
+evaluated values agree with the fixed candidate transport on the same
+approximating sequences.
+
+Status: same-label section transport is now identified directly. The
+remaining H/O calculation is the scalar readout of the SAME transported
+event pairs. The actual finite ratio concerns the constructed full-state
+transport; it is not yet a law for every kernel automorphism. Continuity
+on decoded label pairs does not assert continuity of spatial differentiation
+on pointwise-convergent raw sections. See the
+[transported-limit boundary](primitive-boundary-identification.md#transported-presentation-limits-and-the-four-marker-comparison).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 210
+registered check files and 2,229 standard-axiom dependency reports
+(1 compiled, 209 cached in the final frozen run). The additions contain
+10 theorems and 10 examples. All 436 frozen source/check/config files
+remained unchanged; independent review, publication checksums and existing
+diagnostics passed. See the
+[verification record](../../checks/presentation-multiplier-identification-verification.json)
+and [audit log](../../checks/presentation-multiplier-identification-make-check.log).
+
+October 10, phase-connection identification and a finite conjugator test:
+`PhaseConnectionIdentification` transfers the calculated quarter response to
+two candidate output limits using the same scalar decoder. For the actual
+generated presentation family, `realized_quarter_phase` supplies this weight
+and nonvanishing without additional comparison hypotheses. For a different
+family, the two evaluated phase comparisons and identification of the same
+candidate output transport remain explicit.
+
+`FinitePhaseOrbitObstruction` needs only four scalar observations. Quarter
+weights at x and Uj Ui x, inversion conjugacy, nonzero readouts at x and Uj x,
+and equality of the j-ratio at x and Ui x give the contradiction. The actual
+construction supplies this local ratio for all finite generated expansions.
+A separate lemma passes the cross-product comparison through scalar limits.
+No global character or determinant of an RKHS operator is required.
+
+`ScalarQuarterWeightAudit` proves why quarter transfer alone is insufficient:
+D(z)=z0 has global weight i under diag(i,-i), whose determinant is one. The
+quaternionic j-action does not descend through D. On an entire eight-point
+orbit all scalar observations have modulus one, while the two j-ratios are
++1 and -1. This audits a proposed implication, not the full reproductive datum.
+
+Status: the remaining H/O identification is the SAME candidate j-transport
+on the two observed marker pairs. See the
+[finite target](primitive-boundary-identification.md#phase-connection-identification-and-a-finite-conjugator-test).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 208
+registered check files and 2,219 standard-axiom dependency reports
+(5 compiled, 203 cached). The additions contain 18 theorems,
+1 definition and 12 examples. All 432 frozen source/check/config files
+remained unchanged; independent reviews, publication checksums and existing
+diagnostics passed. See the
+[verification record](../../checks/phase-connection-identification-verification.json)
+and [audit log](../../checks/phase-connection-identification-make-check.log).
+
+October 10, canonical RKHS lifts and cross-type scalar identification:
+`KernelAutomorphismLift` constructs the unique complex unitary from a bijective
+symmetry of the SAME scalar kernel, with no finite-dimensional chart. Its
+finite-expansion, composition, inverse, and quaternionic-conjugacy laws are
+proved on the full RKHS.
+
+`PresentationScalarIdentification` identifies the actual produced phase with
+a candidate scalar readout on a different output type from a calculated
+finite-stage comparison. The actual finite phase is evaluated before taking
+limits; only candidate scalar continuity is needed. `CandidateEventPhase`
+now proves that continuity for its constructed determinant on decoded event
+pairs, deriving finite dimension from the real chart equivalence.
+
+`QuaternionicKernelLiftAudit` verifies that genuine balanced quaternionic
+matrices preserve the literal signed kernels and the actual decoded phase,
+with determinant one. This distinguishes a kernel lift from the actual
+weight-i input phase. Checks include fixed-anchor 3-by-3 transports and a
+quaternionic eight-label RKHS representation.
+
+Status: these constructions do not yet identify H/O full transports with the
+SAME carried phase character. `Realizes` transfers calculated scalar stage
+identities; it does not supply them or a finite determinant for an RKHS
+unitary. See the [proof boundary](primitive-boundary-identification.md#rkhs-automorphism-lifts-and-candidate-scalar-limits).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 205 registered
+check files and 2,201 standard-axiom dependency reports (6 compiled,
+199 cached). The additions comprise 24 theorems, 3 definitions and 14
+examples, including one continuity theorem in the existing candidate module.
+All 426 frozen source/check/config files remained unchanged through the full
+audit. Publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/kernel-lift-phase-identification-verification.json)
+and [audit log](../../checks/kernel-lift-phase-identification-make-check.log).
+
+October 10, constructed phase factorization and kernel-derived real lifts:
+`ProducedPhaseFactorization` constructs the observation from the retained
+half-anchor section and its literal produced section. Its decoder reads both
+spatial labels and their signed cross determinant; no phase coordinate is
+copied. The actual, finite-stage and same-generated-family Realizes identities
+prove D = d composed with observation. The same unitary transports BOTH
+sections. Two actual admitted states with the same produced marker and
+opposite phases prove that an output-marker-only decoder cannot suffice.
+
+`RealKernelTransportLift` starts with a REAL-linear equivalence on any finite
+complex chart. Local preservation of the same complex scalar kernel recovers
+the full Hermitian pairing, forces complex linearity, and constructs the
+unique complex-unitary matrix from coordinate probes. For a candidate carrier,
+a supplied real chart equivalence identifying its scalar kernel constructs
+the real lift by conjugation; no complex-unitary lift is assumed.
+
+`CandidateEventPhase` connects these constructions using the SAME candidate
+chart for both decoded event labels, their inverse-chart determinant readout,
+and the unique kernel-derived matrix. The theorem supplies their simultaneous
+covariance and calculated determinant multiplier. The actual event decoder
+remains a nonlinear readout of whole states.
+
+`ScalarRelationPullback` proves target inversion conjugacy transfers to a
+factored scalar readout without injectivity of the identification. Together
+with global multipliers and a nonzero readout, it yields a squared multiplier
+of one and excludes the quarter weight i. The diagnostic three-cycle quotient
+shows why source matrix equality cannot be inferred from image equality.
+
+Status: actual phase factorization is proved; candidate lifts are constructed
+conditional on the real chart and literal kernel identification. Those chart
+hypotheses are NOT proved for arbitrary H/O realizations. Neither output
+uniqueness nor the absence of an abstract-interface supplier proves them or
+their impossibility. See the [construction and source audit](primitive-boundary-identification.md#constructed-phase-factorization-and-kernel-derived-real-lifts).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 202 registered
+check files and 2,177 standard-axiom dependency reports (6 compiled,
+196 cached). These four modules add 26 theorems, 7 definitions,
+1 abbreviation and 18 examples. All 420 frozen source/check/config hashes
+remained unchanged. Independent review, publication checksums, and existing
+diagnostics passed. See the [verification record](../../checks/candidate-lift-factorization-verification.json)
+and [audit log](../../checks/candidate-lift-factorization-make-check.log).
+
+October 10, actual phase fibers and the quaternionic extension obstruction:
+`ProducedPhaseFiberTransport` discharges scalar-fiber preservation for the
+ACTUAL complex-unitary input transports. Equal decoded phases remain equal,
+and unequal phases remain unequal, because the evaluated determinant
+multiplier is nonzero. The law holds for every allowed exact finite
+expansion, at arbitrary recursive event depths, and for any proposal
+realizing the SAME generated presentations. Thus the source construction's
+scalar-fiber calculation is no longer an outstanding hypothesis.
+
+`QuaternionicDeterminantExtension` proves a stronger finite obstruction:
+only two actual input transports Ui and Uj are needed. If
+Uj Ui Uj^{-1} = Ui^{-1}, their determinant character gives det(Ui)^2 = 1.
+If Ui agrees with the actual quarter-phase decoded response on just one
+admitted state, the nonzero readout instead gives det(Ui) = i. This is a
+contradiction. Global quaternionic lifts into the actual complex input group
+are consequently excluded even under agreement of just that one scalar
+orbit value; equality of entire states or matrices is unnecessary.
+
+The outstanding candidate identification is that the full datum requires
+these SAME input transports and scalar weight for H, or the corresponding
+readout descent for the genuine O boundary symmetries. The determinant law
+on U(2) does not construct those candidate lifts. Also, decodedPhase is a
+function on nonlinear states, not automatically the real-linear D in
+ScalarDecoderDescent; the direct determinant proof avoids that type mismatch.
+Phase-fiber preservation does not assert primitive-covector fixedness.
+See the [calculation](primitive-boundary-identification.md#actual-phase-fibers-and-the-quaternionic-extension-obstruction).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 198 registered
+check files and 2,151 standard-axiom dependency reports (4 compiled,
+194 cached). These two modules add 15 theorems, 1 definition and 8
+examples. All 412 frozen source/check/config hashes remained unchanged.
+Independent review, publication checksums, and existing diagnostics passed.
+See the [verification record](../../checks/phase-fiber-transport-verification.json)
+and [audit log](../../checks/phase-fiber-transport-make-check.log).
+
+October 10, full spatial decoder and scalar-fiber descent:
+`DecodedPresentationTransport` calculates that the decoded limit family's
+range is exactly range(F). A unitary F gives coverage of the same complex
+chart for a supplied all-label family. Finite nonzero-radius coordinate
+probes span that complex chart; axial probes yield only the line C(Fu).
+The Realizes wrapper identifies entire limit sections before decoding.
+Neither derivative continuity nor all-chart RKHS admission is inferred.
+
+`ScalarDecoderDescent` derives a UNIQUE scalar representation from a full
+real-linear transport representation and preservation of the scalar decoder's
+fibers. One nonzero quarter-phase orbit supplies scalar surjectivity, so no
+additional scalar coverage or character premise is needed. The actual-source
+wrapper computes the orbit weight from decodedPhase, while a presentation
+wrapper transfers calculated equalities of transported scalar readouts to
+the required fiber preservation. These equalities are a construction
+obligation, stronger than full-vector covariance.
+
+`QuaternionicDecodedCarrier` checks the domain distinction: on C2 the existing
+phase-one companion J anticommutes with uniform iI and squares to -I. It
+preserves the real metric and its label is fully decodable, but conjugates
+the same scalar kernel. This differs from exact scalar preservation on
+explicit interior probes. Its uniform iI is not the anchor-fixing input
+circle diag(1,i), and this J moves the anchor. It is a carrier diagnostic,
+not a full DRK realization or a lift of that same anchor stabilizer.
+
+The full spatial decoder is vector-valued; ratio_on_actual_circle concerns
+the scalar decodedPhase. The missing link is descent of this same scalar
+readout under every required candidate transport. Reindexing finite
+presentations and unique limits do not alone establish that descent. The
+quaternionic result does not automatically extend to octonions, whose genuine
+boundary automorphisms still require their own same-readout identification.
+See the [calculation](primitive-boundary-identification.md#full-spatial-decoding-and-scalar-fiber-descent).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 196 registered
+check files and 2,136 standard-axiom dependency reports (5 compiled,
+191 cached). These three modules add 21 theorems, 1 definition and 11
+examples. All 408 frozen source/check/config hashes remained unchanged.
+Independent review, publication checksums, and existing diagnostics passed.
+See the [verification record](../../checks/scalar-decoder-descent-verification.json)
+and [audit log](../../checks/scalar-decoder-descent-make-check.log).
+
+October 10, contact identification from evaluated presentations:
+`PresentationContactTransport` transfers an eventual evaluated readout identity
+through `Analytic.Realizes` to obtain A(Phi x) = Phi(U x). It uses the same
+proposal, presentations, filter, source family, and continuous readout. Actual
+inverse transports preserve the represented range, but do not enlarge it.
+`PresentationContactCoverage` derives coverage from calculated actual readouts
+of finitely many probes giving the candidate coordinate basis. Its
+`no_contact_model_of_realized_stages` supplies coverage and intertwining to
+`ContactScalarPullback` without separate hcover or hlift premises. The
+readout's identification with a real-linear Phi, the scalar bracket pullback,
+source energy invariance, nonzero energy, and those evaluated-stage identities
+remain explicit construction obligations.
+
+`ActualJetHorizontalAudit` evaluates the suggested Phi supplier: the literal
+marker's scalar directional jet is ZERO on the entire horizontal distribution,
+including every z times the entering anchor. Every real-linear postcomposition
+is likewise zero there and cannot cover a nontrivial candidate horizontal
+carrier. The complete coordinate-derivative decoder still recovers the
+nonzero produced marker label. These are different readouts; the latter does
+not turn the former into a horizontal covering map.
+
+This adds a presentation-based sufficient route to the H/O obstruction, not
+an unconditional H/O exclusion. Existing complex-unitary presentation
+reindexing does not supply lifts of all candidate real boundary symmetries.
+See the [calculation](primitive-boundary-identification.md#evaluated-presentations-coverage-and-the-directional-jet).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 193 registered
+check files and 2,115 standard-axiom dependency reports (5 compiled,
+188 cached). The three modules add 14 theorems and 9 examples. All 402
+frozen source/check/config hashes remained unchanged. Independent review,
+publication checksums, and existing diagnostics passed. See the
+[verification record](../../checks/presentation-contact-verification.json)
+and [audit log](../../checks/presentation-contact-make-check.log).
+
+October 10, contact pullback and full symmetry lifting:
+`ActualLeviPhaseEnergy` evaluates the actual scalar covector on its horizontal
+Levi bracket: scalarReadout_s(Levi_q(X,Y)) = -8 Im(overlap Y X). The entering
+pair has value -8. In real-linear horizontal coordinates z mapped to
+z times s.direction, the SAME readout is the bilinear form
+omega(z,w) = -8 Im(conj(z) w). The corresponding marker logarithmic phase
+energies are -2 on CH2 and -6/5 on CP2. Whole-state unitary transport preserves
+this source energy with its produced boundary point and horizontal vectors.
+
+`ContactScalarPullback` proves that an energy pullback and lifted
+readout-preserving source symmetries transfer scalar invariance to the image
+of Phi. Surjectivity upgrades this to all candidate horizontal pairs and
+derives contraction fixedness. A nonzero source value already supplies
+candidate nonzero contraction without coverage. The final no-line obstruction
+uses a covered pullback and lifts of every required candidate symmetry, not
+an assumed vertical J-intertwining equation.
+
+`QuaternionicContactPullback` calculates a nonzero contact-energy pullback
+that matches the actual source's exact factor -8 and preserves its real
+horizontal metric. This standard complex slice is not surjective. A genuine
+quaternionic boundary rotation sends i to -k outside the slice, so it has no
+lift through that Phi even as an arbitrary source function. The fixed scalar
+energy changes from 1 to 0 under this rotation. This local diagnostic shows
+why contact pullback alone cannot supply the required coverage and lifts;
+it is not a full DRK counterexample or a universal H/O exclusion.
+
+The goal remains to exclude H/O directly from the full datum. A covered
+contact model of the already constructed complex boundary is a sufficient
+route only if its modeling and full-symmetry lifting requirements follow
+from that same datum. Their necessity has not been supplied merely by calling
+the candidate a boundary limit. See the
+[calculation](primitive-boundary-identification.md#contact-pullback-horizontal-coverage-and-symmetry-lifting).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 190 registered
+check files and 2,101 standard-axiom dependency reports (5 compiled,
+185 cached). These three modules add 22 theorems, 3 definitions, and
+11 examples. All 396 audited source/check/config hashes remained unchanged.
+Independent review, publication checksums, and existing diagnostics passed.
+See the [verification record](../../checks/contact-pullback-verification.json).
+
+October 10, kernel-phase pinning and the candidate scalar bracket:
+`ActualKernelPhaseCovector` calculates the phase differential of the literal
+produced marker at the regular half-radius probe. Its probe differential is
+Im(actualJet/baseValue) = -scalarVelocity/(4 baseValue) times scalarReadout.
+The actual response has phase weight 1 on CH2 and 3/5 on CP2. Varying the
+conjugate-linear label slot reverses both signs. The logarithmic derivative
+is proved for every differentiable label curve through the produced anchor;
+the local log branch is justified by the positive interior base value.
+The input phase is identified with the existing weight-one character.
+
+Exact preservation of the SAME bare scalar kernel and the produced anchor
+pins this scalar covector even for real-linear transports, without a separate
+metric premise. This supplies actual-domain pinning, not an identification of
+H/O transports with that complex kernel's transports. `KernelPhaseGauge`
+calculates the extra Im(multiplier'/multiplier) term for weighted section
+transport; a real multiplier contributes zero, whereas a unit phase can
+contribute despite unchanged modulus. Diagonal preservation alone does not
+provide the required off-diagonal phase identity.
+
+`ScalarBracketPinning` replaces assumed carrier-map intertwining by an
+evaluated scalar identity on the candidate bracket: ell(beta(Ax,Ay)) =
+ell(beta(x,y)). Together with the same real metric and vector bracket
+transport, this derives generator commutation and B C = C. Candidate
+nonzero contraction energy then contradicts no-invariant-line isotropy.
+No bracket coverage premise is needed for that contradiction. Identification
+of the candidate scalar bracket with the pinned kernel-phase readout remains
+the construction obligation; it is not inferred from a U(1) fiber alone.
+See the [calculation](primitive-boundary-identification.md#kernel-phase-pinning-and-the-candidate-scalar-bracket).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 187 registered
+check files and 2,079 standard-axiom dependency reports (5 compiled,
+182 cached). These three modules add 21 theorems, 3 definitions, and
+9 examples. All 390 audited source/check/config hashes remained unchanged.
+Independent review, publication checksums, and existing diagnostics passed.
+See the [verification record](../../checks/kernel-phase-pinning-verification.json).
+
+October 10, the bracket-based primitive identification:
+`PrimitiveBracketIdentification` constructs the proposed real-linear map
+J(v) = scalarReadout_s(v) C / 16. The actual primitive vector r has
+scalarReadout_s(r) = 16, so J(r) = C. For C obtained by contracting a
+candidate real bracket with its scalar bracket operator, that operator's
+nonvanishing proves J(r) is nonzero. The literal actual presentation limit
+identifies the source readout before applying J. This supplies a map and
+target nonvanishing, but not their geometric intertwining.
+
+`BracketCovectorTransport` derives generator intertwining and contraction
+covariance from metric/bracket transport and covector pullback. The covector
+is transported too: ell' composed with B equals ell. Fixedness of the same
+covector remains an explicit stronger condition. The exact single-vector
+test is U r = a r implies (B J(r) = J(U r) iff B C = a C).
+
+`QuaternionicPrimitiveEnergyTransport` calculates positive candidate energy
+4 sum(z_i^2) for nonzero z and the same scalar-covector transport. A genuine
+unit-quaternion conjugation fixes the radial point and preserves the real
+metric/bracket but moves the selected contraction out of its unoriented
+line, changing the selected scalar nullspace. `OctonionicScalarJetTransport`
+calculates the analogous distinction using genuine Fano automorphisms:
+the vector-valued bracket nullspace is invariant, while the chosen scalar
+component's nullspace need not be. No group structure on S^7 is used.
+
+These are local construction calculations, not counterexamples to the full
+recursive DRK datum and not unconditional H/O exclusions. The remaining
+supplier must identify the SAME primitive scalar readout with preserved
+boundary data; nonzero energy alone cannot do this. See the
+[calculation](primitive-boundary-identification.md#bracket-identification-energy-and-the-same-scalar-nullspace).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 184 registered
+check files and 2,058 standard-axiom dependency reports (6 compiled,
+178 cached). These four modules add 31 theorems, 5 definitions, and
+16 examples. All 384 audited source/check/config hashes remained unchanged.
+Independent review, publication checksums, and existing diagnostics passed.
+See the [verification record](../../checks/primitive-bracket-transport-verification.json).
+
+October 10, identification through the full specification:
+`SpecifiedPresentationPrimitive` identifies the literal marker, its decoded
+probe center, its spatial jet, and its primitive contraction for every output
+satisfying the same complete reproductive specification. This no longer
+requires using the exact `GeneratedSectionPresentations` family. For an
+arbitrary family, one allowed presentation eventually satisfying those exact
+equations identifies any common limit, and `Realizes` connects that result to
+the actual action. Exact eventual specification is stronger than residuals
+merely tending to zero; it is an explicit construction hypothesis.
+
+The identified jet and primitive response inherit real-linear covariance
+under the maintained metric and the same complex-valued kernel.
+`PrimitiveLineFromBoundaryJet` further identifies the primitive line as the
+actual normal plane intersected with the radial orthogonal complement.
+Preserving the real metric, jet nullspace, and decoded radial point therefore
+preserves the line, allowing a sign reversal. This weaker route requires no
+complex-kernel equality. Its literal-output version reads both the jet and
+radial point from the produced section. The specification still contains the
+complex companion and two-column determinant; its satisfaction is not derived
+from `Realizes` alone.
+
+`ProducedPrimitiveIsotropyObstruction` connects this readout to the H/O
+no-invariant-line calculations through a proposed real-linear carrier map J.
+Only nonzeroness and intertwining on the single produced primitive vector
+are needed; whole-carrier injectivity is unnecessary. The contradiction
+excludes such an identification under the displayed transport conditions.
+The map J, its nonzero response, and identification of the candidate's
+required isotropy with transports preserving this same produced boundary datum
+remain unproved construction obligations. The normal plane's actual real
+rank two is not inferred for a field-neutral H/O candidate.
+See the [identification audit](primitive-boundary-identification.md#same-specification-identification-and-the-ho-carrier-map).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 180 registered
+check files and 2,027 standard-axiom dependency reports (5 compiled,
+175 cached). These three modules add 21 theorems, 1 definition, and
+12 examples. All 376 audited source/check/config hashes remained unchanged
+during validation. Independent review, publication checksums, and existing
+diagnostics passed. See the
+[verification record](../../checks/specified-primitive-identification-verification.json)
+and [audit log](../../checks/specified-primitive-identification-make-check.log).
+
+October 10, evaluated presentation and primitive transport identification:
+`ProducedPrimitivePresentationTransport` decodes the literal produced
+half-radius marker after identifying its presentation output. Every allowed
+finite expansion yields the actual primitive contraction 4iq; any common
+limit of the same family inherits it, its rank-one line, boundary descent,
+and its transport throughout the recursive history. The decoder reads the
+section itself, not the stored anchor or phase. No continuity of the spatial
+decoder or derivative/limit interchange is assumed.
+
+`ActualPrimitiveRealTransport` derives transport of the actual jet, primitive
+vector, line, and scalar readout from real-linear metric transport preserving
+the same bare kernel and transporting the produced boundary point. It does
+not assume complex linearity or fixedness of the complete input.
+
+`PairPresentationTransportObstruction` calculates the arbitrary-dimensional
+fixed-pair marker condition: reindexing allowed expansions has evaluated
+covariance exactly when U fixes Qu. For a noncollinear Qu in dimension above
+two, a determinant-one symmetry fixes the whole axial packet while violating
+this condition, independently of the chosen expansions. This is a test of
+an evaluator with an additional displacement parameter, not an admitted
+higher-dimensional reproductive branch. Transporting that displacement with
+the input remains essential.
+
+These identify the actual complex family's readout and transport. They do
+not identify unspecified DRK presentations or H/O primitive isotropy with
+that family. See the [calculation](primitive-boundary-identification.md#evaluated-presentation-and-primitive-transport-identification).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 177 registered
+check files and 2,006 standard-axiom dependency reports (5 compiled,
+172 cached). The three modules add 25 theorems, 3 definitions, and
+10 examples. All 370 audited source/check/config hashes remained unchanged
+during validation. Independent reviews, publication checksums, and existing
+diagnostics passed. See the
+[verification record](../../checks/primitive-presentation-identification-verification.json)
+and [audit log](../../checks/primitive-presentation-identification-make-check.log).
+
+October 10, scalar transport derived from the actual boundary plane:
+`QuaternionicInvariantPlaneObstruction` restricts an ambient real representation
+to a preserved plane and conjugates it through the plane decoder. The scalar
+representation is thereby calculated and unique. The same nonzero weight-one
+circle orbit is incompatible with extending this plane action to all unit
+quaternions.
+
+`ActualBoundaryPlaneExtension` supplies that decoder as the real-linear
+equivalence given by the literal produced-marker jet, retaining its scale.
+Preservation of the jet nullspace and the maintained metric supplies plane
+invariance, so the quaternionic extension test needs no separately supplied
+scalar representation, plane-invariance axiom, or global character. The actual
+ambient action, same-nullspace preservation, and same-circle identification
+remain explicit hypotheses. Exact bare-kernel symmetries fixing the produced
+anchor also fix its whole radial/phase plane pointwise.
+
+This does not establish universal H/O exclusion. The primitive-line descent
+endpoints have different carriers and still require their construction-level
+identification. The raw consecutive-frame Gram theorem is a C2 calculation;
+the independent arbitrary-m dimension bound remains the shared-Q-event result
+in `ActualGeneratedCarrier`. `ConstructedUniqueness` requires the full concrete
+generating specification, not just a field and dimension conclusion. See the
+[connection audit](primitive-boundary-identification.md#derived-scalar-transport-and-the-exclusion-boundary).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed: 174 registered
+checks and 1,981 standard-axiom dependency reports (4 compiled, 170 cached).
+The two modules add 7 theorems, 4 definitions, and 6 examples. All 364 audited
+source/check/config hashes remained unchanged during validation. Independent
+review, publication checksums, and existing diagnostics passed. See the
+[verification record](../../checks/phase-plane-extension-verification.json).
+
+October 9, actual phase-plane descent to boundary data:
+`ActualBoundaryPhasePlane` calculates the actual radial/phase plane as the
+real metric normal of the horizontal distribution. The same entering anchor
+determines the same plane for every admitted determinant phase and all extra
+content. The actual anchor-fixing unitary transports preserve it even when
+the full input moves. The real-metric transport theorem assumes neither
+complex linearity nor the desired plane invariance.
+
+`ActualBoundaryJetDescent` reads the spatial derivative of the literal
+indexed successor marker. Its zero directions recover the horizontal data;
+their real metric normal reconstructs the plane. The jet is bijective on that
+plane and explicitly linked, by calculated nonzero factors, to the existing
+signed determinant-phase decoder. Reconstruction holds at every recursive
+event. Exact bare-kernel transport supplies covariance of the nullspace.
+
+`BoundaryPhasePlaneObstruction` separates that descent from a rank claim:
+a radial-plus-single-primitive plane is invariant exactly when its primitive
+line is invariant. The H/O reference isotropies exclude that reduction while
+preserving their full normal carriers. Universal field-neutral rank-two
+necessity and general weighted projective transport remain open. See the
+[boundary-jet calculation](primitive-boundary-identification.md#phase-plane-descent-from-the-actual-boundary-jet).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 172 registered
+check files and 1,974 standard-axiom dependency reports (5 compiled, 167
+cached). The three modules add 38 theorems and 13 examples. All 360 audited
+source/check/config files remained unchanged during validation. Independent
+reviews, publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/boundary-phase-descent-verification.json)
+and [audit log](../../checks/boundary-phase-descent-make-check.log).
+
+October 9, recursive scalar planes and minimal symmetry closure:
+`RecursiveScalarPlane` proves that the actual discrete return algebra R[Q_s]
+and its identity/generator real plane are unchanged along every admitted
+history. Transporting the complete input conjugates the generator. The
+admitted phase seeds 1 and i of the same glued proposal have different
+embedded return algebras, and that difference persists under recursion.
+These algebras are distinct from the determinant decoder's scalar target
+and the primitive or relative phase response.
+
+`QuaternionicGeneratedCarrier` proves that the smallest real carrier of any
+nonzero quaternionic readout stable under left i and j is all H. Its orbit
+construction proves minimality as well as invariance, and the result applies
+to the same actual produced marker's nonzero decoded phase. Thus, if this
+quaternionic transport is required, its larger carrier is generated by the
+symmetry orbit itself; it is not arbitrary padding. No quaternionic
+reproductive candidate or universal field exclusion is claimed.
+
+The full-rule audit distinguishes evaluated response exhaustion from
+exhaustion by one phase orbit. Deriving closure of the same scalar phase
+plane from the primitive response, or proving that plane's descent to
+preserved boundary data, remains open. The primitive real line is not
+silently identified with the scalar real two-plane. See the
+[calculation and source audit](primitive-boundary-identification.md#recursive-preservation-versus-symmetry-closure).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 169 registered
+check files and 1,936 standard-axiom dependency reports (4 compiled, 165
+cached). The two modules add 22 theorems and 6 examples; all 354 audited
+source/check/config files remained unchanged during validation. Independent
+review, publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/recursive-scalar-carrier-verification.json)
+and [audit log](../../checks/recursive-scalar-carrier-make-check.log).
+
+October 9, quaternionic transport of the same produced scalar line:
+`QuaternionicProducedLineTransport` identifies the actual section decoder at
+the entering coordinate anchor with the quaternion-valued readout -v_1.
+Under diag(1,q) it transforms by left multiplication q. For a nonzero actual
+decoded phase, the value remains in the chosen complex line exactly when q
+belongs to that complex slice. The j-transport of the same literal produced
+marker leaves the line; projecting back to its real/i coordinates discards
+the entire value. This tests extension of the actual decoder, not a complete
+quaternionic reproductive successor.
+
+`InvariantPhaseLineCharacter` derives a unique character from a genuinely
+preserved complex line and a complex-linear group action, without a separate
+state-independent-ratio premise. Its specification bridge derives invariance
+from full-input fixedness, output uniqueness and covariant line readout.
+Fixing a nonzero representative instead makes the character trivial.
+
+`QuaternionicSemilinearObstruction` removes the need for complex linearity or
+a character altogether: a real-linear quaternionic action on the same complex
+phase plane cannot have the actual weight-one circle. Quaternionic j would
+act as z -> a conjugate(z), whose square cannot be -I. The actual decoded
+circle orbit supplies the needed weight from one nonzero phase; input/readout
+compatibility and real-linear transport on that same plane remain explicit.
+See the [line transport calculation](primitive-boundary-identification.md#transport-of-the-same-produced-scalar-line).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 167 registered
+check files and 1,914 standard-axiom dependency reports (5 compiled, 162
+cached). These three modules add 30 theorems and 10 examples; all 350 audited
+source/check files stayed fixed during validation. Independent review,
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/quaternionic-line-preservation-verification.json)
+and [audit log](../../checks/quaternionic-line-preservation-make-check.log).
+
+October 9, same-weight quaternionic restriction:
+`QuaternionicPhaseEmbedding` embeds the actual input circle diag(1,zeta)
+into the quaternionic action diag(1,q), preserving the full quaternionic
+Hermitian Gram form and fixing the coordinate anchor. Quaternionic j
+inverts the quarter phase and moves the chosen complex slice. This is a
+carrier calculation, not identification of complete reproductive candidates.
+
+`QuaternionicProducedPhaseConnection` derives the same weight from
+full-input circle intertwining and agreement with the literal produced
+scalar decoder. Any global character describing that readout must have
+chi(i)=i, which is impossible. `ProducedScalarCocycle` separates the
+state-dependent cocycle supplied by ratios from a character, which additionally
+requires state independence. These compatibility and scalar-line obligations
+remain explicit; the full reproductive rule has not yet supplied them for a
+quaternionic candidate. The source paper's primitive response line is not
+silently identified with the constructed determinant decoder. See the
+[same-weight calculation and source audit](primitive-boundary-identification.md#quaternionic-restriction-of-the-same-produced-weight).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 164 registered
+check files and 1,884 standard-axiom dependency reports (5 compiled, 159
+cached). The three modules add 29 theorems and 11 examples. All 344 audited
+source/check files remained unchanged during validation. Independent review,
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/quaternionic-weight-connection-verification.json)
+and [audit log](../../checks/quaternionic-weight-connection-make-check.log).
+
+October 9, extension of the actual phase character:
+`ActualPhaseCharacter` constructs the determinant character on the full U(2)
+input-transport group. Its restriction to diag(1,zeta) is zeta; this transport
+is exactly the existing phase variation on arbitrary indexed axial packets.
+`ProducedPhaseCharacter` reconstructs the phase from an actual produced
+half-anchor section and its entering anchor, with all prior content retained.
+The ratio of transported and original decoded phases is det U, and this
+uniquely determines the character. Its nonzero derivative and transport law
+hold throughout the actual recursive history and for any proposal realizing
+these same generated presentations.
+
+The relative return has opposite weights on entering and produced anchors
+and determinant one. Its eigenline phase is not its determinant character.
+The determinant-one circle diag(conj(zeta),zeta) has trivial determinant
+weight, whereas the input circle diag(1,zeta) has weight one. Consequently
+this extension to the implemented complex group does not supply a nontrivial
+character on the quaternionic unit group. See the
+[actual extension calculation](primitive-boundary-identification.md#actual-phase-extension-from-produced-content).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 161 registered
+check files and 1,855 standard-axiom dependency reports (4 compiled, 157
+cached). The two modules add 27 theorems, 9 examples and 27 reports. All
+338 audited source/check files remained unchanged during validation;
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/actual-phase-extension-verification.json)
+and [audit log](../../checks/actual-phase-extension-make-check.log).
+
+October 9, quaternionic phase and scalar-algebra audit:
+`QuaternionicPhaseCharacter` proves that a character from the unit quaternions
+to a commutative multiplicative target satisfies chi(i)^2=1. It therefore
+cannot extend the standard complex phase weight chi(i)=I. More generally,
+an identity-based curve conjugated to its inverse has zero differentiable
+character velocity. The trivial character still exists: the construction
+must supply the nontrivial circle restriction, not merely a line character.
+
+`QuaternionicScalarCentralizer` proves the exact scalar equality
+C_H(i)=R[i]. It also distinguishes this equality from commutation on a
+carrier: every left quaternionic scalar commutes with right multiplication
+by i, although this metric-preserving quadratic generator is not a left
+scalar and its generated orbit through 1 misses j. These are reduced
+operator diagnostics, not full reproductive counterexamples. The existing
+`GeneratedScalarDivision` endpoint already removes a separate commutation
+premise when Q belongs to the same scalar division algebra and R[Q]u
+exhausts the real response. Neither obligation follows from the existing
+two-vector complex carrier span. See the
+[phase and scalar audit](primitive-boundary-identification.md#quaternionic-phase-extension-and-scalar-centralizer).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 159 registered
+check files and 1,828 standard-axiom dependency reports (4 compiled, 155
+cached). The two modules add 18 theorems, 7 examples and 18 reports. All
+334 audited source/check files remained unchanged during validation;
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/quaternionic-scalar-routes-verification.json)
+and [audit log](../../checks/quaternionic-scalar-routes-make-check.log).
+
+October 9, primitive contraction and boundary descent:
+`ActualRelativePhaseGenerator` reads the comparison of two returns from the
+actual phase-varied successors of an arbitrary admitted state. It derives
+Gu=-iu and Gq=iq for entering and produced anchors. `ActualPrimitiveContraction`
+contracts those actual horizontal velocities with the calculated Levi bracket,
+obtaining z=4iq, a nonzero primitive vector. Its real metric readout is four
+times the contact covector and is the differential of the same section probe
+up to its calculated coefficient. The vector and readout descend to the
+produced boundary point q; complex unitaries fixing q preserve the primitive
+line even when they move the complete input.
+
+`PrimitiveGeneratorContraction` separately proves a field-neutral contraction's
+basis independence, transport and trace/positive-energy tests. It uses the
+existing primitive bracket span. `QuaternionicGeneratorContraction` identifies
+the corresponding actual quaternionic coordinate contraction: left action has
+zero contraction, while right action by b gives 4 Im(b), with exact metric and
+bracket transport. This tests primitive observability of a generator; it is
+not a full DRK counterexample. Field-neutral identification and nonvanishing
+of the generator supplied by the full reproductive rule, together with its
+required fixedness or boundary descent, remain open. See the
+[primitive contraction calculation](primitive-boundary-identification.md#primitive-contraction-and-boundary-descent).
+
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 157 registered
+check files and 1,810 standard-axiom dependency reports (5 compiled, 152
+cached). The four modules add 63 theorems, 21 examples and 63 reports. All
+330 audited source/check files remained unchanged during validation;
+publication checksums and existing diagnostics passed. See the
+[verification record](../../checks/primitive-contraction-verification.json)
+and [audit log](../../checks/primitive-contraction-make-check.log).
+
+October 9, real metric scalar reconstruction:
+`RealGeneratedScalarReadout` constructs the scalar from the real pairing with
+an actual velocity, without selecting the complex field. Its derivative is
+the squared norm of that velocity; metric transport is calculated, and fixed
+scalar invariance is equivalent to fixing the velocity. `RealReproductiveScalar`
+applies this to the derivative of the same nonlinear `P.successor`. A nonzero
+admitted input variation and actual local metric preservation supply the
+nonzero scalar response at every recursive event. The differentiable metric
+chart and primitive-layer identification remain construction obligations.
+
+`ActualGeneratorSector` proves that the existing shared-return Q is not a
+substitute for the primitive phase generator: Qu=q is radial at q, while
+Qq=-u is horizontal, and both associated real metric readouts annihilate the
+actual vertical phase response. The field-neutral scalar construction is
+proved; full-rule primitive descent and H/O exclusion are still open. See
+the [real reconstruction audit](primitive-boundary-identification.md#real-metric-reconstruction-before-scalar-field-selection).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 153 check files and
+1,747 standard-axiom dependency reports (4 compiled, 149 cached). The three
+modules add 33 theorems, 12 examples, and 33 reports. All 322 audited source
+and check files remained unchanged during validation; publication checksums
+and existing diagnostics passed. See the
+[verification record](../../checks/real-scalar-structure-verification.json)
+and [audit log](../../checks/real-scalar-structure-make-check.log).
+
+October 9, actual scalar response supplier:
+`ActualBoundaryMarker` retains all indexed content and adds the canonical
+half-anchor section. This enrichment commutes with the same successor, its
+full history and complete-state transport. `ActualBoundaryScalarReadout`
+differentiates this literal produced section along the actual admitted phase
+curve at the fixed base-event interior probe. Its real imaginary-part response
+is -64/27 for CH2 and -75/64 for CP2; nonvanishing is calculated from admission,
+not supplied. For arbitrary differentiable label curves through the produced
+unit anchor, the same scalar derivative is that constant times the contact
+covector. The exact scalar transport multiplier is one, and the witness recurs
+at every admitted event. The co-moving diagonal probe instead has zero
+imaginary part.
+
+This supplies the concrete complex candidate's readout, transport and nonzero
+response. The imaginary-part readout and phase curve already use its complex
+structure; neither a field-neutral scalar supplier nor H/O exclusion has been
+derived. See the [actual calculation and remaining field-selection boundary](primitive-boundary-identification.md#actual-produced-section-scalar-calculation).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 150 check files and
+1,714 standard-axiom dependency reports (4 compiled, 146 cached). The two new
+modules add 33 theorems, 11 examples, and 33 reports. All 316 audited source
+and check files remained unchanged during validation; frozen-source checksums
+and existing diagnostics passed. See the
+[verification record](../../checks/actual-boundary-scalar-verification.json)
+and [audit log](../../checks/actual-boundary-scalar-make-check.log).
+
+October 9, primitive-line necessity attempt:
+`ScalarReadoutNaturality` derives the scalar function identity from preservation
+of a unique output specification, differentiates it, and constructs the real
+Riesz line. A calculated nonzero scalar curve derivative supplies nonvanishing;
+rank one and line invariance are conclusions. Affine scalar transport permits
+orientation reversal. `PrimitiveLineFromPresentations` ties this calculation
+to the same actual `P.action` through `Realizes` and reversible transport of
+allowed presentations; no derivative is interchanged with a limit.
+
+The produced-line endpoint uses the derivative T of the actual decoded output,
+not an identification of input and output carriers. If r=ell composed with T
+and n is its Riesz normal, ell(T n)=inner(n,n) proves T n is nonzero. Its span
+is the invariant line in the produced carrier. The reproductive endpoint
+derives its output as `(P.kernel, P.successor(chart z))` from admission in the
+same branch. Metric-preserving input actions and the actual primitive decoder
+remain explicit geometric obligations.
+
+`BoundaryScalarObstruction` computes the corresponding obstruction on the
+actual H/O reference boundary representations: scalar naturality implies zero
+first derivative at the fixed origin. The finite coefficient calculation uses
+Euclidean pairings without confusing them with the ordinary Pi-space norm.
+Norm-square examples distinguish vanishing first order from no response.
+
+The full-rule invariant-line necessity remains open. Exact recursive K return
+supplies a zero derivative; produced-state response is retained without an
+intrinsic rank bound. A boundary conormal is not the tangential primitive
+line, and an equivariant chart at zero already fixes the complete input there.
+The remaining calculation is a nonzero, intrinsic scalar first variation on
+that same produced primitive carrier. See the
+[proof attempt and exact boundary](primitive-boundary-identification.md#full-rule-necessity-attempt-the-scalar-first-variation).
+
+Validation: `DRK_LEAN_CHECK_JOBS=4 make check` passed with 148 check files and
+1,681 standard-axiom dependency reports (5 compiled, 143 cached). These three
+modules add 27 theorems, 11 examples, and 27 reports. Frozen-source checksums
+and all existing diagnostics passed. See the
+[verification record](../../checks/primitive-line-derivation-verification.json)
+and [audit log](../../checks/primitive-line-derivation-make-check.log).
+
+October 9, quaternionic/octonionic boundary calculations:
+`QuaternionicBoundaryObstruction` uses actual quaternion multiplication to
+calculate boundary bracket and metric preservation, full vertical bracket
+range for nonzero horizontal dimension, and the zero-horizontal exception.
+Unit quaternion conjugations give two quarter-turns with no invariant real
+line. Simultaneous horizontal conjugation also fixes all real-coordinate
+labels. `OctonionicBoundaryObstruction` uses an explicit Fano product; a cyclic
+permutation and sign automorphism preserve product, bracket and Gram form,
+fix the real axis, and exclude every invariant real line. Its bracket range
+is the entire seven-dimensional vertical factor.
+
+`BoundaryReadoutDescent` proves that a primitive line descending to preserved
+boundary data is invariant even if the complete input moves.
+`NoncomplexBoundarySelection` instantiates the resulting contradiction with
+the calculated H/O symmetries. No successful return in either family is needed
+for this contradiction. These are reference-geometric and conditional results:
+the full reproductive rule's primitive rank-one identification, and complete
+input stabilization or readout descent, remain to be supplied. No C7 premise
+or new datum field was added. See the
+[calculation and source conventions](quaternionic-octonionic-boundary-obstructions.md).
+
+Validation: full `DRK_LEAN_CHECK_JOBS=4 make check` passed with 145 check files
+and 1,654 standard-axiom dependency reports (6 compiled, 139 cached).
+All frozen-source checksums and existing diagnostics passed. The four new
+modules add 66 proved theorems, 25 examples and 51 dependency reports.
+See the [verification record](../../checks/noncomplex-boundary-verification.json)
+and [audit log](../../checks/noncomplex-boundary-make-check.log).
+
+October 9, primitive boundary identification:
+`ProducedBoundaryResponse` locates the actual phase velocity at the produced
+anchor q: r=iq and its contact coordinate is one. `BoundaryLeviLayer`
+differentiates the maintained-pairing horizontal fields; the entering unit
+anchor supplies the bracket [X_u,X_iu](q)=-2r. Consequently the actual response
+line equals the calculated Levi-generated layer at every recursive event of
+the implemented CH2/CP2 successor. The same degree-three kernels detect this
+response with an interior half-radius probe. `ActualInputIsotropy` calculates
+the implemented full-input unitary stabilizer exactly: it is the identity.
+
+`ResponseIsotropy` transports actual admitted-curve response sets and spans in
+real charts. `PrimitiveBoundaryLayer` constructs the real bracket-generated
+layer and restricts its calculated transport to the full-input stabilizer.
+These are field-neutral transport interfaces, not a field-neutral derivation
+of the geometric readout from the opaque datum. The concrete identification
+already uses the complex C2 construction. Reference quaternionic/octonionic
+rotation models are not substituted for its trivial full-input stabilizer.
+See the [calculation and remaining supplier](primitive-boundary-identification.md).
+Validation: full `make check` passed with 141 check files and 1,603 standard-axiom
+dependency reports; seven affected checks compiled and 134 were reused.
+
+October 8, original-paper boundary-line route:
+`BoundaryInvariantLine` formalizes the real invariant-line obstruction from
+the original paper's Theorem 3.3 and Section 5. A line is preserved as a
+subspace; its vectors need not be fixed. Irreducibility in real dimension
+greater than one excludes such a line, and the zero space has no nonzero line.
+Intertwining real linear equivalences transport the obstruction to another
+presentation of the same response space.
+
+`VerticalRotationObstruction` avoids any quaternionic determinant or
+octonionic matrix algebra. A coordinate-plane quarter-turn through a nonzero
+coordinate moves its real line. The proof verifies the inverse and Euclidean
+Gram preservation, then excludes invariant lines in the three- and
+seven-dimensional real rotation models. More generally, the only dimension
+supporting a line invariant under all these rotations is one. A geometric
+symmetry family can use the theorem by exhibiting these rotations in its
+action on the same identified boundary space.
+
+The exclusion is the elementary real calculation
+`Rv = c v => c v_i = -v_j` and `c v_j = v_i`, hence
+`(c^2 + 1) v_i = 0`, contradicting `v_i != 0`. Choosing a nonzero coordinate
+and any other coordinate proves the result for every proposed real line.
+The real coefficient is essential; this is not an obstruction to complex
+eigenlines of a rotation.
+
+`BoundaryLineConnections` connects this obstruction to a unique output of a
+symmetry-preserved reproductive specification, or to `Analytic.Realizes` with
+reversible allowed-presentation transport and calculated stage covariance.
+Only after output equality is proved is the covariant line readout applied.
+No topology on submodules or differentiation through a limit is needed. The
+existing real `ScalarResponse` Riesz construction also supplies the line and
+its rank from a nonzero invariant scalar functional; rank one is a conclusion
+on that route.
+
+`ActualPhaseResponseLine` calculates a narrower actual supplier: for the
+implemented CH2/CP2 successor, the admitted phase-curve direction derivative
+is `-i companion(delta,u)`, is nonzero, and generates a real line. Complete-state
+unitary transport gives its covariance. This is already a C2 direction-response
+calculation, not an independent field-neutral identification with the primitive
+vertical boundary response.
+On this admitted C2 model the complete-input unitary stabilizer is already
+trivial: the phase and anchor determine a full frame. Its line covariance
+therefore does not independently supply a higher-dimensional isotropy test.
+
+This implements the linear-algebra part of the original 0/1/3/7 field test.
+For the geometric table, zero refers to the **second, commutator boundary
+layer** in the real case: its boundary nilpotent algebra is abelian, so its
+center is not zero. The low-dimensional coincidences require separate handling.
+The remaining supplier is the field-neutral primitive boundary response from
+the same full construction, with the relevant full-input isotropy action.
+A symmetry of the background kernel need not fix every carried field.
+Neither the abstract datum nor admission was strengthened, and the published
+manuscript is unchanged. This does not yet assert universal exclusion of the
+quaternionic or octonionic geometries.
+
+Validation: full `DRK_LEAN_CHECK_JOBS=4 make check` passed with 3,652 build jobs,
+136 check files and 1,551 declaration dependency reports. The new contribution
+has 32 theorems, seven definitions and 23 examples, with 39 dependency reports
+using only standard axioms. All 285 hashed Lean source, check and audit-script
+files stayed unchanged during the run. Existing diagnostics and
+all publication checksums passed. The refreshed source export includes 146
+Lean files. See the [verification record](../../checks/boundary-line-selection-verification.json)
+and [full audit log](../../checks/boundary-line-selection-make-check.log).
+
+October 8, generated scalar commutant:
+`GeneratedScalarCommutant` proves that a faithful action on a response exhausted
+by the orbit `Algebra.adjoin ℝ {Q} • u` has centralizer exactly
+`Algebra.adjoin ℝ {Q}`. If every ambient scalar commutes with Q, this generated
+algebra equals the ambient algebra. The existing nonzero negative quadratic
+then supplies an algebra equivalence with ℂ. The C7 wrapper uses the existing
+`C7Euler.generatedResponse` exhaustion theorem; it does not substitute the
+two-vector complex tangent span for this real generated orbit.
+
+`GeneratedScalarFlow` transfers calculated same-input presentation identities
+through `Analytic.Realizes` to the actual algebra-valued readout, then
+differentiates the actual readout curve to obtain commutation. Its combined endpoint
+connects these limits to the scalar-algebra equivalence, retaining faithful
+action, generated-response C7, and all-scalar stage transport explicitly.
+The implemented CH2/CP2 supplier establishes commutation for unitary transports
+fixing the complete input. It does not establish that every hypothetical
+ambient scalar is such a transport.
+
+`GeneratedScalarDivision` gives a shorter specialization for associative
+division algebras. If Q belongs to the same division algebra D acting on the
+response, u is nonzero, and R[Q]u exhausts that response, scalar cancellation
+already gives D = R[Q]. Neither commutation nor a separate faithful-action
+premise is needed. The nonzero negative quadratic then gives D ≃ₐ[ℝ] ℂ and
+real scalar dimension two. The C7 wrapper uses the same generated response;
+identifying that response and Q with a candidate geometry remains necessary.
+The checks include a complex instance and a conditional exclusion of real
+scalar dimension four. Octonions do not satisfy the associative division-ring
+interface and are not classified by this theorem.
+
+The distinction is checked on the actual seed return
+Q = [[0,1],[-1,0]] on ℂ²: the original scalar iI commutes with Q but is not
+aI+bQ for real a,b. Thus full tangent carrier exhaustion does not identify
+the original complex scalar image with the new return-generated complex image.
+No universal exclusion of quaternionic or octonionic geometries is claimed,
+and no abstract datum or admission field was changed.
+
+Validation: full `make check` passed with 131 check files and 1,508 theorem
+dependency reports. The division-algebra specialization was added during that
+audit and separately passed its four reports, with no warnings. The final
+integrated `lake build` passed with 3,648 jobs. Combined coverage is 132 check
+files and 1,512 reports, including 19 new reports, all using standard axioms
+only. Existing diagnostics and publication-source checks passed. See the
+[verification record](../../checks/generated-scalar-verification.json) and
+[full audit log](../../checks/generated-scalar-make-check.log).
+
+October 8, direct ambient-dimension indexing:
+`GlobalReturnSelection.Coordinate m` now means `Fin m → ℂ`, and the canonical
+kernel has degree `m+1`. The CH2/CP2 constructor is the `m=2` instance.
+`ActualGeneratedCarrier` derives the same carrier equality for arbitrary m,
+and `dimension_le_two_of_admitted_state` gives `m ≤ 2` from one admitted
+state. No positive-dimension condition is needed for this upper bound.
+
+The lower cases are handled explicitly. A unit carried anchor excludes m=0.
+For the same generated return, trace zero plus the derived nonzero quadratic
+excludes m=1; `dimension_two_of_admitted_state_of_euler_determinant` obtains
+that trace from the existing determinant-flow theorem. An independent
+pair supplies the alternative lower bound through
+`dimension_two_of_admitted_state_of_independent_pair`. These supplier
+identities remain visible: bare exact kernel return is not asserted to
+supply trace balance or pair independence. No admission axiom was changed.
+
+`ConstructedSelection.unit_trace_branch_iff_dimension_two` packages existence
+and necessity over every natural m with the unit-anchor and same-generator
+trace certificates explicit; the reverse direction constructs those certificates.
+
+Historical exact-dimension and transverse-response endpoints retain their
+original scope through an explicit `2 ≤ m` argument. The general carrier,
+quadratic, flow and upper-bound endpoints use m directly. Thus the earlier
+`m+2` indexing below describes the pre-refactor API, not a hidden lower bound
+in the current constructor. Publication sources are unchanged.
+
+Validation: full `lake build` passed with 3,645 jobs. All seven affected
+check files passed with warnings treated as errors: 63 theorem dependency
+reports use only `propext`, `Classical.choice`, and `Quot.sound`. The full
+axiom-check suite was not rerun. See the
+[verification record](../../checks/direct-dimension-verification.json) and
+[build log](../../checks/direct-dimension-build.log).
+
+October 7, noncompact boost exploration:
+[HyperbolicBoost.lean](../../Drk/Papers/NoFreeParameters/HyperbolicBoost.lean)
+adds 16 checked public theorems for the explicit CH2 carrier boost. They prove
+preservation of the indefinite pairing and determinant one, the group law and
+inverse, safe projective denominators, exact weighted kernel covariance,
+section-pullback composition, the raw scalar-kernel defect, and the vacuum
+readout. The return retains the prescribed geometric line factors:
+
+\[
+ d_t(z)^{-3}\overline{d_t(w)^{-3}}
+ K(\phi_tz,\phi_tw)=K(z,w),\qquad
+ K(\phi_t0,\phi_t0)=\cosh^6t.
+\]
+
+English: the full section transport has exact kernel covariance; its bare
+scalar chart representative changes under every nontrivial boost. This does
+not identify the boost with the existing unweighted scalar-return constructor.
+
+The same carried frame supplies a recursively regenerated candidate:
+G(B) = B X B-inverse, B' = B g(t), and G(B') = G(B). Both its frame determinant
+delta and the indefinite metric are preserved, while the transport determinant
+is one. These arbitrary-frame statements are derived analytically and tested
+exactly, not yet claimed as new Lean theorems. The tests use a nontrivial complex
+frame phase and the actual indefinite-frame inverse, not its adjoint.
+
+The [versioned working note](revisions/boost-exploration-v1.tex) derives the
+maintained Bergman-space Hamiltonian in the convention U(t) = exp(i t H).
+The vacuum coefficient sech(t)^3 yields the cyclic spectral measure
+
+\[
+ d\nu(\gamma)=\frac{1+\gamma^2}{4\cosh(\pi\gamma/2)}\,d\gamma.
+\]
+
+This spectral integral is an analytic calculation with numerical diagnostics,
+not a Lean spectral theorem, total operator trace, or Riemann-zero measure.
+The note also separates the CH2 Siegel-interior amplitude exp(3t) from the
+boundary-Haar amplitude exp(2t); a naive boundary restriction is not an
+intertwiner. No published source or datum requirement was changed.
+
+The cyclic comparison uses the same three-dimensional carrier for quarter and
+sixth events: diag(R(theta),1), with R(theta) = cos(theta) I + sin(theta) Q.
+The common twelfth event S satisfies S squared = R6 and S cubed = Q. The
+underlying positive-convention Hamiltonian is H0 = -i Q; assigning unit event
+duration gives H4 = (pi/2) H0 and H6 = (pi/3) H0. Full frame phase is preserved
+for both; the consecutive-anchor determinant equals -sin(theta) delta, so the
+quarter-specific decoder is not reused unchanged. A scratch audit separately
+checked 918 exact algebraic cases and four Lean wrappers for the existing
+sixth-step dimension-selection endpoints; these are not included in the
+production theorem count below.
+
+Validation: full `make check` passed with 3,186 build jobs, 119 check files and
+1,304 theorem dependency reports, using standard axioms only. The new diagnostic
+suite passes 1,518 exact rational checks in dimensions 2, 3 and 4, plus 39
+numerical checks of the derivative and spectral integral. All existing geometry
+suites and publication checksums passed; all 266 checked source hashes remained
+unchanged during verification. See the
+[verification record](../../checks/hyperbolic-boost-verification.json),
+[complete log](../../checks/hyperbolic-boost-make-check.log), and
+[diagnostics](../../checks/hyperbolic-boost-diagnostics.json).
+
+October 7, explicit backwards-return wiring:
+`GlobalReturnSelection.quadratic_of_reproductive_branch` now invokes
+`BackwardReturnSelection.quadratic_of_local_kernel_return` directly. In every
+candidate dimension m+2, the constructed finite return is literally
+
+\[
+ R=Q=0I+1Q,\qquad
+ K(Rz,Rw)=K(z,w),\qquad Q^\dagger=-Q.
+\]
+
+English: the actual kernel output and proper carriage supply exact return;
+the calculated coefficient b=1 supplies nonzero mixing in this two-term
+representation. The backwards theorem gives Q squared = -I and therefore
+Q is nonzero. No phase-variation derivative or precomputed Fin 2 quadratic
+is used in this dimension-variable necessity proof.
+
+The implemented `realized_recursive_return_certificate` now obtains its
+quarter-return square from that constructor endpoint through `ch2_branch`.
+Its existing history identification, trace, covariance and indexed-section
+action still concern the same `stateGenerator` at every event. Constructing
+the surviving Fin 2 branch uses the existing companion geometry; this
+integration does not claim a new independent existence proof.
+
+The phase derivative in `IntrinsicPhaseSuccessor` is a vector-valued
+variation of the produced anchor. It is not the coefficient b, and it is
+not the matrix derivative of the relative comparison used by
+`dimension_eq_two_of_actual_limits`. The discrete-quarter certificate
+continues to use the direct `dimension_eq_two_of_covariance` integration
+check. Those two readouts must not be identified without a proved equation.
+
+Scope remains the specified dimension-variable intrinsic-pair constructor,
+with n >= 2 and either kernel sign. `compact_jet_successor`, the companion
+formula, and `ReproductiveSpecificationSymmetry.specification_transport`
+are Fin 2 suppliers; they do not turn an arbitrary abstract `Realizes`
+instance into that constructor. No new datum field or axiom was added.
+
+Validation: full `make check` passed with 3,185 build jobs, 118 check files,
+1,288 dependency reports using standard axioms only, and all four exact
+calculation suites. The new coefficient / zero-return regression passed.
+No checked source changed during verification. See the
+[verification record](../../checks/backward-return-wiring-verification.json)
+and [full log](../../checks/backward-return-wiring-make-check.log).
+
+October 7, scope correction: dimension selection for the specified construction
+is already complete **among its complex dimensions n >= 2**. The main theorem is
+[ConstructedSelection.reproductive_branch_iff_dimension_two](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean):
+
+\[
+ \forall m\in\mathbb N,\qquad
+ \bigl(\exists\text{ nonempty reproductive branch of the specified constructor
+ in dimension }m+2\bigr)\ \Longleftrightarrow\ m+2=2.
+\]
+
+English: for either canonical kernel sign, some exact recursive realization
+of this intrinsic-pair construction exists in dimension two, and none exists
+in any higher dimension. The higher-dimensional exclusion permits arbitrary
+whole-state types, extra content and successor maps. It does not say that every
+dimension-two pair or update closes.
+
+The dimension-variable definition is `GlobalReturnSelection.proposal`.
+Its first output actually evaluates the carried kernel under the full
+intrinsic matrix Q = A + trace(A) I, with A = u v-adjoint - v u-adjoint.
+Proper carriage and one exact reproductive event give
+
+\[
+ K(Qz,Qw)=K(z,w)\ \Longrightarrow\ Q^\dagger Q=I,
+ \qquad Q^\dagger=-Q\ \Longrightarrow\ Q^2=-I
+ \ \Longrightarrow\ m+2=2.
+\]
+
+English: unitarity comes from exact return; the scalar quadratic follows
+because this same calculated intrinsic matrix is already proved skew-Hermitian.
+The quadratic selection theorem then excludes higher dimensions. No new jet
+readout, stabilizer covariance, determinant flow, or independently supplied
+quadratic is needed for this route. Limit uniqueness alone would not supply
+covariance, and unitarity alone would not supply a scalar square for an
+unidentified generator; the explicit construction avoids both shortcuts.
+
+`GlobalReturnSelection.higher_dimension_no_branch` is the contradiction
+endpoint. `GeneratedPresentationSelection.dimension_two_of_shared_constructor`
+also checks the presentation-limit formulation, deriving its scalar evaluation
+calculation from the actual constructed action. The surviving nonempty branch
+is provided by `ch2_branch`, and
+`ConstructedSelection.implemented_history_eq_selected_sector` identifies the
+full self-regenerating CH2/CP2 history with the selected constructor's sector.
+
+This is the active scoped result. Classification of unrelated abstract
+proposals or other geometric families is not required for it. The parameter
+range m+2 does not cover dimension one; any n=1 exclusion must retain its own
+stated premises. The existing theorem reports and examples were included in
+the successful full [verification](../../checks/unified-generator-verification.json).
+
+October 7, one actual reproductive matrix throughout the history:
+[ActualReproductiveSuppliers.realized_recursive_return_certificate](../../Drk/Papers/NoFreeParameters/ActualReproductiveSuppliers.lean)
+now packages the four selection properties for the **discrete return itself**.
+For any proposal realizing the implemented presentations, either kernel sign,
+any carried unit phase, and every recursive event k, put
+
+\[
+ s_k=P.\mathrm{successor}^{\,k}(s_0),\qquad Q_k=\mathrm{stateGenerator}(s_k).
+\]
+
+The certificate derives Q_k = Q_0, Q_k squared = -I, trace(Q_k) = 0,
+and conjugation invariance under every determinant-one unitary fixing the
+initial coordinate anchor. The nonzero scalar in the quadratic is -1.
+The same Q_k acts on every indexed section in the next actual whole state:
+its content is exactly the section pullback by Q_k. These statements use
+the existing recursive regeneration, presentation uniqueness, carried-frame
+calculation, and complete input transport. No new datum requirement or
+independent operator is introduced.
+
+The relative comparison remains a distinct readout. The new
+`matrixReadout_reconstructs_generator` proves the exact reversible relation
+
+\[
+ \mathrm{matrixReadout}_\delta(y)\,Q_\delta
+       =\mathrm{stateGenerator}(y.\mathrm{state}).
+\]
+
+English: multiplying the comparison by its base return recovers the actual
+produced state's return. Its comparison velocity diag(-i,i) is not the
+quarter-return matrix. The direct selection check now consumes the discrete
+Q_k certificate; the earlier relative-velocity integration remains intact.
+
+**Scope:** this supplier theorem and its State type are the implemented Fin 2
+CH2/CP2 construction, so its direct n=2 endpoint is an integration check.
+The dimension-variable exclusion for the specified construction is proved
+separately by the main theorem above. Extending the covariance route to
+unrelated abstract proposals remains outside that scoped result.
+
+Validation: full `make check` passed with 3,185 build jobs, 118 check files,
+1,288 theorem dependency reports, and all four exact calculation suites.
+Both new public theorems use only `propext`, `Classical.choice`, and `Quot.sound`.
+No checked source changed during the run. See the
+[verification record](../../checks/unified-generator-verification.json) and
+[full log](../../checks/unified-generator-make-check.log).
+
+October 7, exclusion by actual-section degeneracy:
+[StabilizerSectionDegeneracy](../../Drk/Papers/NoFreeParameters/StabilizerSectionDegeneracy.lean)
+and [PresentationDegeneracy](../../Drk/Papers/NoFreeParameters/PresentationDegeneracy.lean)
+implement the reversed argument in arbitrary dimension. For any raw produced
+section `f`, without assuming `f = k_w`, the geometric calculation is
+
+\[
+\begin{gathered}
+ n>2,\qquad
+ \forall U\in SU(n),\ Ue_a=e_a\ \Longrightarrow\ T_U f=f,\\
+ L_p(f)=L_p(f)_a e_a.
+\end{gathered}
+\]
+
+English: for each transverse coordinate, choose a diagonal unitary reversing
+that coordinate and one other transverse coordinate. The two reversals keep
+the determinant equal to one and fix the anchor. Invariance makes the section
+an even function along the chosen coordinate, so its spatial first derivative
+at the origin vanishes. Every decoded label therefore lies on the anchor line.
+No successor matrix F, commutator factorization, smoothness assumption, or
+independently supplied decoder covariance is used. This uses Lean's existing
+total derivative, which is zero at nondifferentiable points; it does not claim
+that differentiability has been derived.
+
+`actual_section_fixed` passes a calculated eventual section-stage identity
+through `Realizes`. The complete section limit is identified **before** its
+derivative is taken. Only the section readout is continuous; the derivative
+decoder need not be. `actual_label_eq_anchor` then obtains collinearity of the
+same actual readout. Applying it to the selected output sections gives
+
+\[
+ B_{ij}=\delta_{ia}\,L_p(f_j)_a,
+ \qquad \det B=0 \quad(n>2).
+\]
+
+English: all decoded columns are on the same anchor line. The theorem
+`actual_frame_det_zero` proves their determinant is zero. Consequently,
+`dimension_le_two_of_actual_frame` gives n <= 2 if that **same** actual frame
+is nondegenerate. Nondegeneracy alone does not exclude n = 1. This route
+does not assume a nonzero transverse successor and then try to construct it
+in higher dimension.
+
+There is also a calculated stage supplier. `axial_stage_fixed` derives
+symmetry of every recursive finite kernel contraction sampled at labels
+`c(k,i) e_a`, with arbitrary weights and every indexed sample retained.
+`actual_axial_label_eq_anchor` identifies the resulting actual decoded label
+when one allowed presentation readout is calculated by those stages. Tests
+include frames whose columns come from different recursive depths and
+different schedules. This supplies evaluated symmetry for that recipe;
+the identity between generic `A.value` and the recipe remains explicit.
+The recipe is not substituted for the full CH2 successor.
+
+For the actual whole-state history, the existing
+`RecursivePhaseWitness.successor_iterate_covariance` propagates one admitted-
+state covariance law through every iterate, using recursive admission.
+`SpecificationSymmetry.action_transport` supplies that law once global
+presentation transport and its evaluated-value identity are calculated.
+Symmetry proved only at an initial input is not silently extended to every
+later input.
+
+**Correction to the proposed rank contradiction:**
+`PresentationDecodedRank.evaluated_axial_frame_det_zero` applies already for
+n >= 2, including CH2. It concerns an output-only family of transported axial
+labels. The verified CH2 nondegenerate frame combines consecutive events.
+Those frames cannot be identified merely because both have been called a
+reconstructed frame. In arbitrary dimension, exact kernel return preserves
+the rank of an already supplied spatial probe frame; it does not create
+independent labels from an axial packet. A nondegenerate ambient metric or
+a preserved alternating volume does not choose a stabilizer-fixed ordered
+frame.
+
+Status: the arbitrary-dimensional degeneracy and its actual-limit connection
+are **proved-conditional**, with evaluated presentation symmetry and
+nondegeneracy of the same selected frame exposed. The finite recursive
+contraction supplier calculates symmetry without a matrix-intertwining
+premise. No existing theorem was found deriving both outstanding facts for
+an arbitrary generic realization. The identified single-pair construction
+still has its separate branch-derived noncollinearity theorem in
+`PairReturnTransversality`; it is not a supplier for an unidentified generic
+action. No datum field, new axiom, published source, or frozen manuscript was
+changed by this attempt.
+
+Validation: full `make check` passed with 3,185 build jobs, 118 check files,
+1,286 dependency reports, and all four exact calculation suites. The two new
+modules add 11 reports, all using only standard Lean axioms. No checked source
+changed during verification. See the
+[verification record](../../checks/section-degeneracy-verification.json)
+and [full log](../../checks/section-degeneracy-make-check.log).
+
+October 7, master presentation-symmetry selection bridge:
+[PresentationSymmetrySelection](../../Drk/Papers/NoFreeParameters/PresentationSymmetrySelection.lean)
+connects the proposed chain for **one actual output of the same realized
+presentation family**. Write `y` for that output, `r(y)` for its vector
+readout, and `e_a` for the input anchor. The full-output theorem proves
+
+\[
+\begin{gathered}
+ \operatorname{Realizes}(A,l,P),\quad P(s)=\operatorname{some}(y),\\
+ \forall U\in SU(n),\ Ue_a=e_a\ \Longrightarrow\
+ \left\{\begin{array}{l}
+ g_U\text{ is continuous},\\
+ \exists p,q\in A(s),\quad A(s,p,j)=g_U A(s,q,j)
+       \quad\text{eventually},\\
+ r(g_Uy)=U r(y),
+ \end{array}\right.\\
+ r(y)\notin\mathbb C e_a
+ \quad\Longrightarrow\quad n=2.
+\end{gathered}
+\]
+
+English: two allowed presentations of the same input have calculated
+transported values. Their common limit fixes the actual output under that
+transport. The readout therefore is fixed by every determinant-one unitary
+fixing the anchor. Its transverse part
+`w = r(y) - r(y)(a) e_a` is nonzero by noncollinearity and inherits that
+fixedness. The existing stabilizer obstruction excludes n > 2; the same
+nonzero transverse vector excludes n = 1. There is no separately supplied
+companion, orthogonality hypothesis, quadratic, or lower dimension bound.
+
+`dimension_two_of_actual_presentations` uses this full-output chain.
+`dimension_two_of_actual_readout_presentations` is a weaker analytic interface:
+it only requires a continuous vector readout and the calculated stage equation
+`r(A(s,p,j)) = U r(A(s,q,j))`. It needs neither whole-output Hausdorffness nor
+a separate output-transport map or readout-covariance input.
+
+Status: **proved-conditional bridge**. The evaluated presentation identity
+and noncollinearity are construction obligations concerning that same actual
+output. `Realizes` does not manufacture either. The existing determinant-to-
+noncollinearity results in `ProducedPhaseReconstruction` use `Fin 2` and
+cannot serve as arbitrary-dimensional suppliers. No datum axiom has changed;
+the frozen selection manuscript and source archive remain untouched.
+
+Validation: full `make check` passed with 3,183 build jobs, 116 check files,
+1,275 theorem dependency reports, and all four exact calculation suites.
+The three new reports use only standard Lean axioms. The integration example
+supplies the readout endpoint from the actual CH2/CP2 successor for both signs,
+every unit frame phase, and arbitrary indexed axial content. Since that
+constructor already uses `Fin 2`, this verifies the connections rather than
+supplying an arbitrary-dimensional necessity argument. No checked source
+changed during the run. See the
+[verification record](../../checks/master-presentation-selection-verification.json)
+and [full log](../../checks/master-presentation-selection-make-check.log).
+
+October 7, reversible presentation transport connected to actual readouts:
+[SectionPresentationTransport](../../Drk/Papers/NoFreeParameters/SectionPresentationTransport.lean)
+now makes the coefficient-preserving reindexing explicit. For every unitary
+matrix U, every allowed expansion e and every label w,
+
+\[
+ (U_*e)(Uw)=e(w),\qquad (U^\dagger)_*(U_*e)=e.
+\]
+
+English: transport changes the labels, retaining their complex coefficients.
+Allowedness follows from the transported section equation; the adjoint gives
+the inverse. No uniqueness of an expansion is required. The new
+`fixedPresentationEquiv` identifies the transported allowed family with the
+original family when the **whole packet** is fixed.
+`testPacketPresentationEquiv` discharges that fixedness for the symmetric
+packet using unitary, determinant-one, anchor-fixing transport. These results
+hold in arbitrary dimension and retain every indexed content slot.
+
+[IntrinsicPresentationTransport](../../Drk/Papers/NoFreeParameters/IntrinsicPresentationTransport.lean)
+connects this same-input reindexing to the calculated evaluation law:
+
+\[
+ F=Q(u,v),\quad G=Q(Uu,Uv)=UFU^\dagger,\qquad
+ \operatorname{Eval}_{G}(U_*e)=T_U\operatorname{Eval}_{F}(e).
+\]
+
+English: the moved matrix is recomputed from both moved displacements. Fixing
+the packet alone does not identify G with F, because the arbitrary second
+displacement v is not a field of that packet. This step does not replace that
+calculation by an assumed matrix identity.
+
+[ActualPresentationTransport](../../Drk/Papers/NoFreeParameters/ActualPresentationTransport.lean)
+supplies the connection for the implemented CH2/CP2 rule: the companion is
+calculated from the same carried anchor and frame phase. Its
+`stateGenerator_intertwines` proves GU = UF, with both matrices read from their
+respective carried states. `phaseAxisCandidate_reindexed_stage` constructs an
+explicit reindexed presentation of the same symmetric input and derives its
+evaluated matrix conjugacy.
+
+Finally, `SymmetricGeneratorConnections.readout_transport_of_presentations`
+passes a calculated eventual conjugacy between two allowed presentations
+through `Realizes`, using continuity of the readout and uniqueness of its
+matrix limit. The existing fixed-input theorem is its specialization.
+`phaseAxisCandidate_realized_readout_fixed` supplies the calculated stages,
+packet fixedness and readout continuity for the actual construction. Its
+conclusion holds for any proposal realizing **that same presentation family**;
+no covariance premise or freely chosen F/G pair is added.
+
+Scope: reindexing, fixed-packet allowedness, intrinsic-pair transport, and the
+limit bridge hold in arbitrary dimension. The state-derived companion and
+actual endpoint use the implemented Fin 2 construction. This does not assert
+that an opaque arbitrary-dimensional presentation family computes that return.
+No datum fields or axioms have changed.
+
+Validation: targeted checks and full `make check` passed: 3,182 build jobs,
+115 check files, 1,272 theorem dependency reports, and all four exact
+calculation suites. The four affected modules account for 41 reports (14
+added); all use only standard Lean axioms. No checked source changed during
+verification. See the [verification record](../../checks/fixed-input-presentation-transport-verification.json)
+and [full log](../../checks/fixed-input-presentation-transport-make-check.log).
+
+October 7, removing the prescribed-flow identification:
+[SymmetricGeneratorConnections](../../Drk/Papers/NoFreeParameters/SymmetricGeneratorConnections.lean)
+now has one canonical endpoint, `dimension_eq_two_of_actual_limits`. It uses
+the actual matrix readout directly. The former represented-flow endpoint,
+its `hmatrix` hypothesis, and the duplicate `dimension_eq_two_of_actual_readout`
+name have been removed from the live API. Existing exponential results in
+other modules remain available for constructions that need them.
+
+Write y(t) for the actual output and M(t) for its continuous matrix readout.
+The proof uses
+
+\[
+ M(0)=I,\qquad M'(0)=Q,\qquad Q^2=\kappa I,\quad\kappa\ne0.
+\]
+
+English: the base value, derivative and quadratic are calculated from the
+actual output family. No equality between M(t) and a separately defined
+exponential is needed. `generator_covariance_of_actual_limits` obtains
+\(UQU^\dagger=Q\) by differentiating the actual readout identity already
+established by common-limit uniqueness. Phase transport and return give
+\(\det M(t)=1\); differentiation at the identity supplies
+\(\operatorname{tr}Q=0\). The existing algebraic theorem then selects \(n=2\).
+
+The end-to-end construction check now calls this canonical endpoint using
+`actual_supplier_certificate`. Removing the stronger flow-identification
+premise does not remove the genuine calculation obligations: derivative,
+quadratic, stage covariance and phase transport still concern the same
+actual readout. They are supplied for the implemented Fin 2 construction;
+universal suppliers in arbitrary dimension are not claimed.
+
+Validation: targeted compilation and full `make check` passed: 3,181 build
+jobs, 114 check files, 1,258 theorem dependency reports, and all four exact
+calculation suites. The three refactored module reports use only standard
+Lean axioms; no checked source changed during verification. See the
+[verification record](../../checks/hmatrix-elimination-verification.json)
+and [full log](../../checks/hmatrix-elimination-make-check.log). Historical
+verification records below are preserved unchanged.
+
+October 7, actual-presentation and flow suppliers from the reproductive construction:
+[ActualReproductiveSuppliers](../../Drk/Papers/NoFreeParameters/ActualReproductiveSuppliers.lean)
+now connects the actual evaluated presentations, carried phase, recursive
+regeneration, and a differentiable matrix comparison from the **same implemented
+successor**. No datum fields, normalization, external label maps, or assumed
+stage-covariance laws are added.
+
+**The actual readout.** A one-step quarter return Q cannot itself be an
+identity-base flow: Q squared is -I, whereas the flow at parameter zero is I.
+Instead, vary the input frame phase by delta(t) = exp(it) delta, retain its
+anchor and every indexed axial section, and compare its actual regenerated
+return with the base return. Write y(t) for the actual kernel/state output.
+[ActualRelativeReturn](../../Drk/Papers/NoFreeParameters/ActualRelativeReturn.lean)
+calculates
+
+\[
+ F(t)=Q_{\delta(t)}Q_\delta^\dagger
+     =\operatorname{diag}(e^{-it},e^{it}),\qquad
+ F(0)=I,\qquad \det F(t)=1.
+\]
+
+English: F is obtained by reading the matrix reconstructed from y(t), then
+comparing it with the fixed base return. It is not a replacement successor.
+The phase parameter is not identified with discrete reproductive time. The
+relative comparison is not asserted to transport every source-state field;
+that role belongs to the original quarter return.
+
+Its calculated velocity, denoted J here to distinguish it from Q, satisfies
+
+\[
+ J=F'(0)=\operatorname{diag}(-i,i),\qquad
+ J^\dagger=-J,\qquad J^2=-I,\qquad J\ne0,\qquad \operatorname{tr}J=0.
+\]
+
+English: differentiate the explicit comparison of actual outputs. Trace zero
+is also derived by differentiating its determinant-one identity. The actual
+successor preserves the input frame phase delta(t); that phase is nonzero
+and is distinct from the transport determinant 1. The comparison satisfies
+this same phase-transport identity because its calculated determinant is 1.
+
+**Actual presentation covariance.**
+[ActualPresentationNaturality](../../Drk/Papers/NoFreeParameters/ActualPresentationNaturality.lean)
+proves that every expansion of every indexed section yields the regenerated
+input matrix. Transport of the complete specification supplies evaluated
+naturality. For unitary W fixing the anchor with determinant one, the full
+axial packet is fixed, including every indexed section. Both allowed
+presentations therefore belong to the same input family, and the relative
+readouts satisfy, at every stage j,
+
+\[
+ \mathcal R_\delta(A(s,p,j))
+   =W\mathcal R_\delta(A(s,q,j))W^\dagger.
+\]
+
+English: both the output return and the base return transform together in
+the comparison. The required stage identity is calculated; it is not inferred
+from determinism alone. Generator regeneration and the same-family identities
+remain valid at every recursive event. `relative_readout_at_future_event`
+proves the same F(t) is read from any later successor, without freezing its
+whole state or sections.
+
+**Continuity and the final interface.**
+[ActualStateTopology](../../Drk/Papers/NoFreeParameters/ActualStateTopology.lean)
+uses the ordinary product topology on all existing state fields. It is
+Hausdorff and makes the polynomial matrix readout continuous. Equal present
+sections with different frame phases remain distinct. This is a concrete
+topology calculation, not an assertion that pointwise presentation convergence
+implies continuous parameter dependence or continuous spatial differentiation.
+
+`actual_supplier_certificate` packages admission, actual outputs, Realizes,
+continuous readout, derivative, quadratic, trace, phase return/transport, and
+evaluated covariance. Its only construction inputs are the kernel sign, indexed
+axial labels, and a unit carried phase. The new reusable endpoint
+`SymmetricGeneratorConnections.dimension_eq_two_of_actual_limits` consumes
+these matrix-level facts directly; it does not require an identification with
+an abstract represented exponential or ScalarConclusions for a different Q.
+
+Status: **proved suppliers for the implemented Fin 2 construction**. The
+end-to-end regression instantiates the direct endpoint with those calculated
+suppliers; its conclusion is the already fixed constructor dimension. It checks
+that the interfaces connect, rather than proving arbitrary-dimensional
+necessity anew. The existing dimension-variable constructed-selection theorem
+remains the classification result for its intrinsic-pair family. Extending the
+new suppliers to a different dimension-variable construction remains open.
+
+Validation: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
+114 check files, 1,259 dependency reports, 3,183 build jobs, and all four
+exact-arithmetic suites. All 36 new theorem reports use only standard axioms.
+The end-to-end regression discharges every input of the direct matrix endpoint
+with these calculated suppliers. No proof sources changed during verification.
+See the [verification record](../../checks/actual-reproductive-suppliers-verification.json).
+
+October 7, unique rule, unique history, and carried-frame equivalence:
+[ConstructedUniqueness](../../Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean)
+and [CarriedFrameEquivalence](../../Drk/Papers/NoFreeParameters/CarriedFrameEquivalence.lean)
+extend the constructed selection result in the three requested directions.
+The full generating specification below remains the same; no datum fields or
+new selection assumptions are introduced. Fix a kernel sign and indexed-content
+type, write D for the admitted states, and C(s,y) for that specification.
+
+**Unique rule.** `exists_unique_rule` proves
+
+\[
+ \exists! F:D\longrightarrow(\mathcal K\times\mathcal S),\qquad
+ \forall s\in D,\ C(s,F(s)).
+\]
+
+English: there is exactly one complete output rule satisfying the defining
+equations on the admitted domain. `rule_eq_actual` identifies every such rule
+with the implemented output at each admitted input. This does not constrain
+how an arbitrary function is defined on non-admitted inputs.
+
+**Unique recursive history.** `history_eq_iterates`,
+`history_kernel_and_admission`, and `exists_unique_history` prove
+
+\[
+ \Sigma_0=s\ \land\
+ \forall r\in\mathbb N,\ C(\Sigma_r,(K_r,\Sigma_{r+1}))
+ \ \Longrightarrow\
+ \forall r,\quad K_r=K,\quad\Sigma_r\in D,\quad\Sigma_r=\operatorname{next}^{r}(s).
+\]
+
+For every admitted initial state, existence and uniqueness are packaged as
+
+\[
+ \forall s\in D,\quad \exists!\bigl((\Sigma_r)_{r\in\mathbb N},(K_r)_{r\in\mathbb N}\bigr),
+ \quad\Sigma_0=s\ \land\ \forall r,\ C(\Sigma_r,(K_r,\Sigma_{r+1})).
+\]
+
+English: both the whole-state sequence and every returned kernel are uniquely
+determined by the initial admitted state. The proposed sequence K_r is arbitrary
+in the hypotheses; its exactness is derived. No equality between successive
+whole states is imposed. Existence comes from the already proved reproductive
+branch, and uniqueness follows by induction using complete output uniqueness.
+
+**Unique coordinate change of the carried frames.** For unit anchors u_1,u_2
+and unit carried phases delta_1,delta_2, let
+
+\[
+ B_j=[u_j,\mu_{\delta_j}(u_j)],\qquad U=B_2B_1^\dagger.
+\]
+
+`existsUnique_coordinateChange` and `sharedReturn_coordinateChange` establish
+
+\[
+ U^\dagger U=I,\qquad Uu_1=u_2,\qquad \det(U)\delta_1=\delta_2,
+ \qquad Q_2=UQ_1U^\dagger.
+\]
+
+English: exactly one unitary matrix transports the anchor and its carried
+determinant phase between these frames; the companion need not be supplied
+independently. That same matrix conjugates the reproductive return. Its
+determinant transports the frame phase and need not equal one when the two
+frame phases differ. The reproductive return's determinant remains one.
+Identity and composition laws hold exactly, without a projective multiplier.
+
+`state_eq_frame_transport_iff` states the necessary whole-state comparison:
+for this calculated U, two admitted states coincide under coordinate transport
+if and only if every indexed section also matches under the same transport.
+For two histories satisfying C at every event, `histories_frame_equivalent`
+then proves
+
+\[
+ \Sigma^{(2)}_0=U\cdot\Sigma^{(1)}_0
+ \ \Longrightarrow\
+ \forall r,\quad\Sigma^{(2)}_r=U\cdot\Sigma^{(1)}_r.
+\]
+
+English: the same coordinate change identifies the complete histories, with
+all content retained. Different content on an identical frame is not erased
+by this theorem. Regression examples check both a genuinely changing state
+with exact kernel return and two identical-frame states whose different
+content prevents coordinate equivalence.
+
+Status: **proved for the existing complete constructed specification**, separately
+for each kernel sign. This strengthens uniqueness within that construction;
+it does not classify arbitrary abstract DRK rules, identify distinct initial
+contents, select one kernel sign, or add a dimension-one exclusion to the
+existing n >= 2 selection theorem.
+
+Validation: targeted compilation and `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4
+make check` passed: 110 check files, 1,223 dependency reports, all four
+exact-arithmetic suites, and 3,179 build jobs. All 19 new public theorems
+are audited and use only standard axioms. No proof sources changed during
+verification. See the
+[verification record](../../checks/constructed-uniqueness-verification.json).
 
 October 7, symmetry of the defining specification, then of its unique output:
 [ReproductiveSpecificationSymmetry](../../Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean)
@@ -293,20 +4430,23 @@ algebraic endpoint. Its group is the full one-anchor stabilizer, not merely
 the stabilizer of span{u,Qu}.
 
 [SymmetricGeneratorConnections](../../Drk/Papers/NoFreeParameters/SymmetricGeneratorConnections.lean)
-connects the endpoint to the existing scalar-return, determinant-derivative,
-and common-limit machinery for the same represented generator. Presentation
-covariance is first passed to the actual output flow; only that identified
-flow is differentiated. The nonzero frame phase is canceled from its actual
-transport-and-return equations to obtain determinant one. The existing
-scalar conclusions supply the represented quadratic and its nonzero
-coefficient without rescaling the return.
+now connects the endpoint directly to the matrix readout of actual outputs.
+Presentation covariance first passes to that readout through uniqueness of
+limits; differentiating the resulting equality gives covariance of its
+actual derivative. The nonzero frame phase is canceled from the same
+readout's transport-and-return equations to obtain determinant one, whose
+derivative supplies trace zero. The derivative's calculated nonzero scalar
+quadratic supplies the remaining algebraic restriction.
 
-The connected endpoint keeps the actual presentation-stage calculation,
-identification of the output matrix with that flow, and actual phase
-transport/return explicit. It does not obtain those construction identities
-from common-limit existence alone. This is a proved conditional selection
-route, not a declaration of unconditional full-DRK necessity. No core-datum
-field or custom axiom is added.
+The current canonical endpoint has no prescribed-flow identification,
+representation map, abstract operator algebra, or separate exponential.
+Its actual presentation-stage law, readout continuity, identity base value,
+derivative, nonzero quadratic, and phase transport/return remain explicit
+construction calculations. ActualReproductiveSuppliers supplies them for the
+implemented branch. This is a conditional arbitrary-dimensional endpoint;
+its concrete Fin 2 instance does not establish universal full-DRK necessity.
+No core-datum field or custom axiom is added. The verification below records
+the earlier version; the current refactor is recorded at the top of this map.
 
 Validation: `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check` passed:
 104 check files, 1,163 dependency reports, and all four exact-arithmetic
@@ -5324,6 +9464,11 @@ connected through its shared algebraic core; no new single-channel input is used
 
 | Claim | File / declarations | Actual scope |
 | --- | --- | --- |
+| Actual admitted carrier equals the generated carrier for the original Q-event | [ActualGeneratedCarrier.lean](../../Drk/Papers/NoFreeParameters/ActualGeneratedCarrier.lean): `pair_span_eq_top_of_admitted_state`, `homogeneous_eq_top_of_admitted_state` | In arbitrary starting dimension m, one admitted state supplies an exact predecessor event. The computed output K(Qz,Qw) supplies unitarity and Q²=-I; the existing shifted-quadratic lemma makes the pair block invertible, while its image is contained in span{u,v}. Thus this span equals the full tangent carrier, and the lifted pair plus distinguished line spans the full homogeneous carrier. No normalization, orthogonality, independent Gram identity, cycle, or carrier-minimality premise is added. This is the original Q-event constructor; the Cayley output K(Cz,Cw) is a different supplier. |
+| Recursive generation from the same carried pair | [RecursivePairCarrier.lean](../../Drk/Papers/NoFreeParameters/RecursivePairCarrier.lean): `wordPair_span`, `generatedCarrier_eq_activeCarrier`, `generated_limit_mem`, `cayley_pairStep`, `carried_cayley_recurrence` | The pair span is unchanged through arbitrary finite words of exact rotations, including Cayley events. The homogeneous line and all finite histories of the transported dual responses generate exactly the original minimal carrier, and limits of those carrier vectors stay there. This equality concerns recursively generated tangent data, not all RKHS content or every admitted realization. The concrete companion bridge is explicitly C². |
+| Calculated Cayley confinement and presentation limits | [CayleyCarrierConfinement.lean](../../Drk/Papers/NoFreeParameters/CayleyCarrierConfinement.lean): `event_displacement_active`, `input_increment_active_iff`, `evaluated_limit_complement`, `evaluated_limit_active_iff` | For every input label, the complete Cayley return retains the complementary projection. Its event displacement lies in the active plane, but its input increment does so iff the input variation does. The same identity holds after decoding the exact evaluated-section limit. This is an all-label construction calculation, not evidence that any larger carrier is admitted by the full datum. It prevents substituting event-motion confinement for the actual-successor increment hypothesis. |
+| Minimal carrier of a compact/noncompact pair | [JointDualResponse.lean](../../Drk/Papers/NoFreeParameters/JointDualResponse.lean): `jointResponse_kernel`, `no_inactive_iff_active_top`, `activeCarrier_minimal`, `activeSpace_finrank`, `activeCarrier_finrank`, `no_inactive_on_activeCarrier` | The common inactive space is the orthogonal complement of the two-vector span, with zero homogeneous-line coordinate. An orthonormal pair and the shared line generate a minimal invariant carrier of complex dimension three with a two-dimensional tangent span. This module alone does not derive ambient equality; ActualGeneratedCarrier now supplies it for the original Q-event construction. Equality with an arbitrary admitted Cayley carrier remains a separate construction obligation. |
+| Kernel observability of stationary directions | [KernelResponseObservability.lean](../../Drk/Papers/NoFreeParameters/KernelResponseObservability.lean): `spectator_curve_observable`, `cayley_spectator_iterate_fixed`, `response_injective_of_jet_factorization`, `dimension_le_two_of_response_factorization` | A generator-inactive direction is fixed by the Cayley successor and retains a nonzero kernel jet. The actual successor derivative must not be identified with the generator. Full-jet factorization through a two-component complex-linear response would force dimension at most two, but this factorization remains a construction obligation. See the joint-dual observability section of [the working manuscript](revisions/boost-exploration-v1.tex). |
 | Kernel, metric and measure through the same actual return | [KernelGeometryMeasure.lean](../../Drk/Papers/NoFreeParameters/KernelGeometryMeasure.lean): `recursive_maintained_geometry`, `state_eq_of_section_eq`, `scale_eq_one_after_measure_transport` | Exact comparisons and predecessors preserve the existing kernel-determined whole-state metric and its fixed diagonal-weighted Hausdorff measure at every actual iterate. No independent isometry or measure-preservation input is used by the main theorem. The section/action formula, full metric readout and intended measure identification remain explicit. See [the logical steps and input audit](kernel-metric-measure.md). |
 | FPL-T11: kernel-derived geometric factorization | [KernelBoundaryResponse.lean](../../Drk/Papers/NoFreeParameters/KernelBoundaryResponse.lean): `kernel_hasDerivAt`, `horizontal_iff_responses_zero`, `centered_two_return_real_factorization`, `centered_two_response_c7` | Calculates the endpoint jet, horizontal subspace, geometric flow and explicit u,Qu coefficients at every nonzero radius in the centered C² chart. C¹ and C³ calculations expose the scope without declaring retained state content a kernel defect. No full DRK identification or universal selection conclusion. |
 | Build on C7: complex response and n=2 | [C7Euler.lean](../../Drk/Papers/NoFreeParameters/C7Euler.lean): `generatedComplexEquiv`, `boundary_selection_of_return_c7`, `boundary_dimension_two_of_return_containment`, `recursive_boundary_dimension_two` | The established negative quadratic/Euler return constructs the complex action and generated absorber on a preserved boundary subspace. C7 gives one complex boundary dimension; the same geometric n−1 count gives n=2. A connector derives C7 via the original containment/inverse-identity proof. The boundary can be proper in the ambient RKHS. No complex-line rank or SingleChannel hypothesis is added. See [the argument and exact inputs](c7-euler-selection.md). |

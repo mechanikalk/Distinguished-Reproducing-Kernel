@@ -1,0 +1,146 @@
+{
+  "status": "all geometric conjugation diagnostics passed",
+  "total_checks": 500,
+  "counts": {
+    "exact_boost_inverse": 1,
+    "exact_complex_interior_point": 4,
+    "exact_real_weighted_chart_conjugation": 4,
+    "exact_conjugated_kernel_section_label": 16,
+    "exact_kernel_Gram_conjugation": 16,
+    "exact_actual_weighted_section_transport": 16,
+    "exact_conjugation_commutes_weighted_real_boost": 16,
+    "exact_section_antilinearity": 48,
+    "exact_scalar_weighted_boost_antilinear_commutation": 48,
+    "exact_nonreal_Gram_witness_value": 1,
+    "no_complex_linear_unitary_can_conjugate_all_labels": 1,
+    "exact_kernel_section_norm_preserved": 1,
+    "exact_C_involution": 31,
+    "exact_C_anti_complex_linearity": 31,
+    "exact_C_H_anticommutation": 31,
+    "exact_real_projection_decomposition": 31,
+    "exact_real_projection_idempotence": 31,
+    "exact_real_projection_complementarity": 31,
+    "exact_real_projection_eigenspaces": 31,
+    "exact_i_exchanges_real_projection_ranges": 31,
+    "exact_projection_real_orthogonality": 31,
+    "exact_polynomial_antiunitary_Gram": 31,
+    "real_projection_not_complex_linear": 1,
+    "real_projection_ranges_not_complex_orthogonal": 1,
+    "floating_Mellin_C_fixed_amplitude": 4,
+    "floating_full_geometric_phase_on_C_fixed_amplitude": 4,
+    "floating_geometric_reflection_preserves_C_real_form": 4,
+    "C_fixed_real_form_does_not_extract_Riemann_phase": 4
+  },
+  "evidence_categories": {
+    "exact": "Gaussian rational interior kernel values, actual weighted chart transport, and polynomial-core identities; no floating tolerances.",
+    "floating": "Four natural Mellin phase/amplitude probes using the existing standard-library Lanczos implementation.",
+    "analytic_scope": "Finite checks support the displayed algebraic formulas. Completed Hilbert-space statements and unbounded-operator domains are not formalized by these tests."
+  },
+  "provenance": {
+    "source_sha256": {
+      "scripts/check_geometric_conjugation.py": "a4c2a78da9816e883680bf8e36e03773d80a766ff56a97c577d4a528bc1f3b32",
+      "scripts/check_arithmetic_gamma_factorization.py": "b14fd54d93f99e60c70568274586a88b47fe2d30328381b5e65f790f9ba99591",
+      "scripts/check_zeta_gamma_transport.py": "e09c0a071b3132078373d13b438c7a2b484cfcdcb3bdde9846de5381e866eb45",
+      "scripts/check_ball_family.py": "7fe4eb12f03172d417fa88897a937ef70bc2794766e7e5f7f4c1580e60f76c34",
+      "scripts/check_carried_anchor_transport.py": "f2e82cb4de085bffd4cd35e337e09ce02ab98b8fb7ee327615004803d62e2efa",
+      "scripts/check_matrix_examples.py": "5d6be98c6bcf9c202d6b54716743a010db618222d471248f1f52353adbcc3063"
+    },
+    "floating_absolute_tolerance": 3e-12
+  },
+  "geometry": {
+    "kernel": "K3(z,w)=(1-z1 conjugate(w1)-z2 conjugate(w2))^(-3)",
+    "conjugation": "C f(z)=conjugate(f(conjugate(z))); C k_w=k_(conjugate(w))",
+    "linearity": "C(alpha f)=conjugate(alpha) C f; C is antiunitary and is not complex-linear.",
+    "real_boost": "B=[[5/4,0,3/4],[0,1,0],[3/4,0,5/4]]",
+    "actual_weighted_action": "U_B f(z)=j(B^-1,z)^(-3) f(B^-1.z); U_B k_w=conjugate(j(B,w))^(-3) k_(B.w)",
+    "boost_compatibility": "C U_B=U_B C for real B. For U_t=exp(itH), anti-linearity implies C H=-H C.",
+    "Hamiltonian": "H=-i[(z1^2-1) partial_z1+z1 z2 partial_z2+3 z1] on the polynomial core.",
+    "exact_point_count": 4,
+    "polynomial_inputs": 31
+  },
+  "nonreal_Gram_counterexample": {
+    "z": [
+      {
+        "real": "1/2",
+        "imag": "0"
+      },
+      {
+        "real": "0",
+        "imag": "0"
+      }
+    ],
+    "w": [
+      {
+        "real": "0",
+        "imag": "1/2"
+      },
+      {
+        "real": "0",
+        "imag": "0"
+      }
+    ],
+    "K3_z_w": {
+      "real": "3328/4913",
+      "imag": "-3008/4913"
+    },
+    "K3_conjugate_z_conjugate_w": {
+      "real": "3328/4913",
+      "imag": "3008/4913"
+    },
+    "conclusion": "A complex-linear unitary sending every k_w to k_(conjugate(w)) would preserve this Gram entry. The entry is conjugated and unequal, so no such complex-linear unitary exists."
+  },
+  "real_projections": {
+    "formula": "P_plus/minus=(I+/-C)/2 are projections on the underlying real Hilbert space.",
+    "ranges": "C f=f and C f=-f; multiplication by i exchanges these real ranges.",
+    "orthogonality": "The ranges are orthogonal for Re<.,.>, not for the complex inner product: <1,i>=i.",
+    "Hamiltonian": "The boost preserves each real range, while its complex Hamiltonian H exchanges them on its invariant core.",
+    "conclusion": "These are real forms, not complex Galois-character subspaces or complex-linear reducing projections."
+  },
+  "Mellin": {
+    "C_action": "C_hat psi(gamma)=conjugate(psi(-gamma))",
+    "fixed_condition": "C_hat psi=psi iff psi(-gamma)=conjugate(psi(gamma)).",
+    "actual_reflection_on_real_form": "W3 psi(gamma)=c3(gamma) conjugate(psi(gamma)); the complete geometric gamma phase remains.",
+    "amplitude": "psi(gamma)=(1+i gamma/3) exp(-gamma^2/16)",
+    "comparison_convention": "Compare geometric gamma=2t with arithmetic t, keeping the existing natural Mellin decoder fixed.",
+    "samples": [
+      {
+        "arithmetic_frequency_t": 0.25,
+        "geometric_frequency_gamma": 0.5,
+        "C_fixed_error": 0.0,
+        "geometric_reflection_C_fixed_error": 0.0,
+        "c3_2t_minus_cR_t_magnitude": 1.2039841024073745,
+        "actual_minus_proposed_amplitude_magnitude": 1.2016680459934814
+      },
+      {
+        "arithmetic_frequency_t": 0.5,
+        "geometric_frequency_gamma": 1.0,
+        "C_fixed_error": 0.0,
+        "geometric_reflection_C_fixed_error": 0.0,
+        "c3_2t_minus_cR_t_magnitude": 1.8333838555207913,
+        "actual_minus_proposed_amplitude_magnitude": 1.815468604292704
+      },
+      {
+        "arithmetic_frequency_t": 1.0,
+        "geometric_frequency_gamma": 2.0,
+        "C_fixed_error": 0.0,
+        "geometric_reflection_C_fixed_error": 0.0,
+        "c3_2t_minus_cR_t_magnitude": 1.8795037103070114,
+        "actual_minus_proposed_amplitude_magnitude": 1.7592193300497412
+      },
+      {
+        "arithmetic_frequency_t": 2.0,
+        "geometric_frequency_gamma": 4.0,
+        "C_fixed_error": 0.0,
+        "geometric_reflection_C_fixed_error": 0.0,
+        "c3_2t_minus_cR_t_magnitude": 0.23465615654026636,
+        "actual_minus_proposed_amplitude_magnitude": 0.14387529289245282
+      }
+    ]
+  },
+  "limits": [
+    "Coordinate conjugation is anti-holomorphic on labels and antiunitary on sections; it is not the supplied complex-linear Gal(Q(i)/Q) character involution from the arithmetic direct-sum model.",
+    "The exact real-structure compatibility with the boost does not isolate the Riemann arithmetic factor.",
+    "No claim excludes every possible geometric arithmetic observable or projection in the full boost commutant.",
+    "No arithmetic spectrum, Euler product, or conclusion about Riemann zeros is derived."
+  ]
+}

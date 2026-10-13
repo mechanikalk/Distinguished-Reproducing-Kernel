@@ -5,9 +5,10 @@ import Drk.Papers.NoFreeParameters.QuaternionicRelativeCompactRigidity
 /-!
 Connect the quaternionic relative-pair calculation to the SAME actual carried
 kernel proposal. An admitted compact transition forces its seed phase to be
-real ±1. A reproductive branch closed under the specified imaginary phase
-curve is impossible. Phase closure is explicit: unlike the CH2 implemented
-phase supplier, the generic quaternionic proposal does not supply it.
+real ±1. The constructed inverse branch supplies its imaginary phase curve's
+admission. An actual event of this curve necessarily fails compact return by
+the SAME generator, excluding joint return of these two specified faces.
+For an independently supplied compact domain, phase closure remains explicit.
 
 The positive control below retains the internally stored kernel, phase, a
 four-stage carried pair, and arbitrary indexed vector content. One calculated
@@ -280,6 +281,54 @@ theorem inverse_phase_transition {Index : Type*} {s : State Index}
     (domain false Index).Transition (phaseState s z r) (step (phaseState s z r)) := by
   have ht := inverse_phase_admitted hs z hz hn r
   exact ⟨ht,actual_output false ht,step_admitted false ht⟩
+
+/-- The inverse domain supplies an actual phase event whose SAME generated
+pair return fails the compact face. All indexed content and the internally
+carried inverse kernel remain in the phase-varied state; neither compact
+admission nor an independent phase-closure premise is supplied. -/
+-- Review role: MAIN | QuaternionicRelativeConstruction.inverse_phase_event_compact_failure
+theorem inverse_phase_event_compact_failure {Index : Type*} {s : State Index}
+    (hs : Admitted false s) (z : ℍ) (hz : z.re = 0) (hn : normSq z = 1) :
+    ∃ r : ℝ, ∃ x y : Vec,
+      (domain false Index).Transition (phaseState s z r) (step (phaseState s z r)) ∧
+      quaternionicKernel true (stateGenerator (phaseState s z r) x)
+        (stateGenerator (phaseState s z r) y) ≠ quaternionicKernel true x y := by
+  obtain ⟨r, hr⟩ := not_forall.mp (phase_compact_return_impossible z s.phase hz)
+  obtain ⟨x, hx⟩ := not_forall.mp hr
+  obtain ⟨y, hy⟩ := not_forall.mp hx
+  refine ⟨r, x, y, inverse_phase_transition hs z hz hn r, ?_⟩
+  simpa only [state_generator_formula, phaseState, quaternionicKernel] using hy
+
+/-- Fixing the actual quaternion-i direction removes even the choice and
+unit/purity proofs from the final joint-return witness. -/
+-- Review role: MAIN | QuaternionicRelativeConstruction.inverse_event_compact_failure
+theorem inverse_event_compact_failure {Index : Type*} {s : State Index}
+    (hs : Admitted false s) :
+    ∃ r : ℝ, ∃ x y : Vec,
+      (domain false Index).Transition
+        (phaseState s QuaternionicGeneratorContraction.iUnit r)
+        (step (phaseState s QuaternionicGeneratorContraction.iUnit r)) ∧
+      quaternionicKernel true
+        (stateGenerator (phaseState s QuaternionicGeneratorContraction.iUnit r) x)
+        (stateGenerator (phaseState s QuaternionicGeneratorContraction.iUnit r) y) ≠
+          quaternionicKernel true x y :=
+  inverse_phase_event_compact_failure hs QuaternionicGeneratorContraction.iUnit rfl
+    QuaternionicGeneratorContraction.iUnit_normSq
+
+/-- The already-admitted inverse phase family cannot also return the compact
+kernel under its same actual generators. This is a joint-face contradiction,
+not a transfer of admission between the two different kernel domains. -/
+-- Review role: MAIN | QuaternionicRelativeConstruction.no_joint_phase_return
+theorem no_joint_phase_return {Index : Type*} {s : State Index}
+    (hs : Admitted false s) :
+    ¬ ∀ r : ℝ, ∀ x y : Vec,
+      quaternionicKernel true
+        (stateGenerator (phaseState s QuaternionicGeneratorContraction.iUnit r) x)
+        (stateGenerator (phaseState s QuaternionicGeneratorContraction.iUnit r) y) =
+          quaternionicKernel true x y := by
+  obtain ⟨r, x, y, _, hbad⟩ := inverse_event_compact_failure hs
+  intro h
+  exact hbad (h r x y)
 
 /-- The earlier relative derivative is the comparison of ACTUAL generators on
 the full H² carrier. For unit z, the preceding theorem supplies admission of

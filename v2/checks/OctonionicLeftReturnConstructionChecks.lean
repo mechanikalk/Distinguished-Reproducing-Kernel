@@ -77,10 +77,8 @@ example {S : Type*}
 example {S : Type*}
     (ki : S → Horizontal → Horizontal → Horizontal) (extra : S → Prop)
     (z : S → Vertical) (next : S → S)
-    (D : (proposal ki extra z next).AdmittedDomain) (s : S) : ¬ D.admitted s := by
-  intro hs
-  obtain ⟨p, hp, hout⟩ := D.prior hs
-  exact no_transition ki extra z next D p s ⟨hp, hout, hs⟩
+    (D : (proposal ki extra z next).AdmittedDomain) (s : S) : ¬ D.admitted s :=
+  admitted_empty ki extra z next D s
 
 #print axioms ordered_pair_of_local_kernel_return
 #print axioms no_exact_left_generator_return_on_interior
@@ -88,4 +86,5 @@ example {S : Type*}
 #print axioms no_exact_quarter_phase_return
 #print axioms no_exact_phase_family_return
 #print axioms no_transition
+#print axioms admitted_empty
 #print axioms no_branch

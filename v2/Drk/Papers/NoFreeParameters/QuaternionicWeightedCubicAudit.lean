@@ -110,6 +110,73 @@ theorem mixed_jet (u v : ℍ) :
     exact (first_label_derivative u v s).deriv
   · simp
 
+/-- The same kernel read on the fixed complex slice, with real second label
+`1/2`. Both real and imaginary value coordinates are retained. -/
+-- Review role: SUPPORT | QuaternionicWeightedCubicAudit.complexSlice
+def complexSlice (K : ℍ → ℍ → ℍ) (z : ℂ) : ℂ :=
+  let v := K (QuaternionicPhaseEmbedding.complexScalar z)
+    (QuaternionicPhaseEmbedding.complexScalar (1 / 2))
+  ⟨v.re, v.imI⟩
+
+private theorem complexScalar_half :
+    QuaternionicPhaseEmbedding.complexScalar (1 / 2) = (⟨1 / 2, 0, 0, 0⟩ : ℍ) := by
+  change (⟨(1 / 2 : ℂ).re, (1 / 2 : ℂ).im, 0, 0⟩ : ℍ) = _
+  apply Quaternion.ext <;> norm_num
+
+/-- The actual slice has the compact cubic derivative on the real axis. -/
+-- Review role: MAIN | QuaternionicWeightedCubicAudit.complexSlice_real_hasDerivAt
+theorem complexSlice_real_hasDerivAt :
+    HasDerivAt (fun t : ℝ => complexSlice kernel (t : ℂ)) (3 / 2 : ℂ) 0 := by
+  have heq (t : ℝ) : complexSlice kernel (t : ℂ) = (1 + (t : ℂ) / 2) ^ 3 := by
+    simp only [complexSlice, complexScalar_half]
+    apply Complex.ext
+    · simp [kernel, QuaternionicPhaseEmbedding.complexScalar,
+        Quaternion.normSq_def', pow_succ]
+      ring
+    · simp [kernel, QuaternionicPhaseEmbedding.complexScalar,
+        Quaternion.normSq_def', pow_succ]
+  have h := ((((hasDerivAt_id (0 : ℂ)).div_const 2).const_add 1).pow 3).comp_ofReal
+  convert h using 1
+  · funext t
+    exact heq t
+  · norm_num
+
+/-- Its imaginary-axis derivative has coefficient one, in the same value
+coordinates and with the same second label. -/
+-- Review role: MAIN | QuaternionicWeightedCubicAudit.complexSlice_imag_hasDerivAt
+theorem complexSlice_imag_hasDerivAt :
+    HasDerivAt (fun t : ℝ => complexSlice kernel ((t : ℂ) * Complex.I))
+      (Complex.I / 2) 0 := by
+  have heq (t : ℝ) : complexSlice kernel ((t : ℂ) * Complex.I) =
+      (1 + ((t : ℂ) / 2) ^ 2) * (1 + (t : ℂ) / 2 * Complex.I) := by
+    simp only [complexSlice, complexScalar_half]
+    apply Complex.ext <;>
+      simp [kernel, QuaternionicPhaseEmbedding.complexScalar,
+        Quaternion.normSq_def', pow_succ] <;> ring
+  have ht := (hasDerivAt_id (0 : ℂ)).div_const 2
+  have h := (((ht.pow 2).const_add 1).mul ((ht.mul_const Complex.I).const_add 1)).comp_ofReal
+  convert h using 1
+  · funext t
+    exact heq t
+  · norm_num
+    ring
+
+/-- The full norm-cubic value law fails complex differentiability already
+on a shared complex slice at the origin; no global kernel equality is used. -/
+-- Review role: MAIN | QuaternionicWeightedCubicAudit.not_differentiableAt_complexSlice
+theorem not_differentiableAt_complexSlice :
+    ¬ DifferentiableAt ℂ (complexSlice kernel) 0 := by
+  intro hd
+  have hr := hd.hasDerivAt.comp_ofReal (z := (0 : ℝ))
+  have he : deriv (complexSlice kernel) 0 = (3 / 2 : ℂ) :=
+    hr.unique complexSlice_real_hasDerivAt
+  have hi := (hd.hasDerivAt.comp_of_eq (0 : ℂ)
+    ((hasDerivAt_id (0 : ℂ)).mul_const Complex.I) (by simp)).comp_ofReal
+  have hh := hi.unique complexSlice_imag_hasDerivAt
+  rw [he] at hh
+  have him := congrArg Complex.im hh
+  norm_num at him
+
 /-- The even section has a strictly nonnegative excess over its origin value. -/
 -- Review role: MAIN | QuaternionicWeightedCubicAudit.averaged_section
 theorem averaged_section (q : ℍ) :

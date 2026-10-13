@@ -43,6 +43,17 @@ example : rho3 ((2 : ℝ) : ℍ) = ((8 : ℝ) : ℍ) ∧
     rho3 (⟨0, 1, 0, 0⟩ : ℍ) = (⟨0, 1, 0, 0⟩ : ℍ) := by
   constructor <;> ext <;> norm_num [rho3, Quaternion.normSq_def']
 
+-- All imaginary directions have the same coefficient one; it is not a
+-- factor counting the number of quaternionic imaginary axes.
+example (h : ℍ) (hh : h.re = 0) :
+    HasDerivAt (fun t : ℝ => rho3 (1 + t • h)) h 0 := by
+  simpa [hh] using rho3_derivative_at_one h
+
+-- Radial homogeneity gives coefficient three in the same value multiplier.
+example : HasDerivAt (fun t : ℝ => rho3 (1 + t • (1 : ℍ))) ((3 : ℝ) : ℍ) 0 := by
+  convert rho3_derivative_at_one 1 using 1
+  apply Quaternion.ext <;> norm_num
+
 example (K : ℍ → ℍ → ℍ) (hc : ∀q, Continuous (K q))
     (h0 : ∀r, K 0 r = 1)
     (ht : ∀a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
@@ -51,6 +62,34 @@ example (K : ℍ → ℍ → ℍ) (hc : ∀q, Continuous (K q))
     K (⟨0, 1 / 2, 0, 0⟩ : ℍ) (⟨0, -2, 0, 0⟩ : ℍ) = 0 := by
   rw [kernel_eq_of_recentring K hc h0 ht]
   ext <;> norm_num [QuaternionicWeightedCubicAudit.kernel, Quaternion.normSq_def']
+
+-- The same unknown kernel has distinct real and imaginary mixed coefficients.
+-- Neither continuity nor a supplied derivative is assumed for K.
+example (K : ℍ → ℍ → ℍ) (h0 : ∀r, K 0 r = 1)
+    (ht : ∀a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+        star (rho3 (denominator a r)) = radial a ^ 3 • K q r) :
+    HasDerivAt (fun s : ℝ => deriv (fun t : ℝ => K (s • (1 : ℍ)) (t • (1 : ℍ))) 0)
+      ((3 : ℝ) : ℍ) 0 ∧
+    HasDerivAt (fun s : ℝ => deriv (fun t : ℝ =>
+      K (s • QuaternionicGeneratorContraction.iUnit) (t • (1 : ℍ))) 0)
+      QuaternionicGeneratorContraction.iUnit 0 := by
+  constructor
+  · convert mixed_jet_of_recentring K h0 ht 1 1 using 1
+    apply Quaternion.ext <;> norm_num
+  · simpa [QuaternionicGeneratorContraction.iUnit] using
+      mixed_jet_of_recentring K h0 ht QuaternionicGeneratorContraction.iUnit 1
+
+-- The fixed interior probe value is forced by the same two premises.
+example (K : ℍ → ℍ → ℍ) (h0 : ∀r, K 0 r = 1)
+    (ht : ∀a q r, denominator a q ≠ 0 → denominator a r ≠ 0 →
+      rho3 (denominator a q) * K (recentre a q) (recentre a r) *
+        star (rho3 (denominator a r)) = radial a ^ 3 • K q r) :
+    K ((1 / 2 : ℝ) • QuaternionicGeneratorContraction.iUnit) ((1 / 2 : ℝ) • (1 : ℍ)) =
+      (⟨17 / 16, 17 / 64, 0, 0⟩ : ℍ) := by
+  rw [kernel_on_imaginary_real_rays K h0 ht]
+  ext <;> norm_num [QuaternionicWeightedCubicAudit.kernel,
+    QuaternionicGeneratorContraction.iUnit, Quaternion.normSq_def']
 
 example (K : ℍ → ℍ → ℍ) (hc : ∀q, Continuous (K q))
     (h0 : ∀r, K 0 r = 1)
@@ -65,6 +104,8 @@ example (K : ℍ → ℍ → ℍ) (hc : ∀q, Continuous (K q))
     (fun a b => hrep (QuaternionicCubicMeasureObstruction.probe a)
       (QuaternionicCubicMeasureObstruction.probe b))
 
+#print axioms Drk.FPL.QuaternionicCompactRecentring.rho3_derivative_at_one
+#print axioms Drk.FPL.QuaternionicCompactRecentring.origin_column_derivative_of_recentring
 #print axioms Drk.FPL.QuaternionicCompactRecentring.homogeneous_gram
 #print axioms Drk.FPL.QuaternionicCompactRecentring.raw_left_linear
 #print axioms Drk.FPL.QuaternionicCompactRecentring.recentre_self
@@ -72,5 +113,9 @@ example (K : ℍ → ℍ → ℍ) (hc : ∀q, Continuous (K q))
 #print axioms Drk.FPL.QuaternionicCompactRecentring.pair_recentring
 #print axioms Drk.FPL.QuaternionicCompactRecentring.kernel_recentring
 #print axioms Drk.FPL.QuaternionicCompactRecentring.kernel_eq_of_recentring_chart
+#print axioms Drk.FPL.QuaternionicCompactRecentring.kernel_on_imaginary_real_rays
+#print axioms Drk.FPL.QuaternionicCompactRecentring.first_label_derivative_of_recentring
+#print axioms Drk.FPL.QuaternionicCompactRecentring.mixed_jet_of_recentring
+#print axioms Drk.FPL.QuaternionicCompactRecentring.not_differentiableAt_complexSlice_of_recentring
 #print axioms Drk.FPL.QuaternionicCompactRecentring.kernel_eq_of_recentring
 #print axioms Drk.FPL.QuaternionicCompactRecentring.no_reproducing_kernel

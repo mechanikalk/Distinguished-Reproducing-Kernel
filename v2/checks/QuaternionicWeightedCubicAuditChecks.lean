@@ -23,6 +23,15 @@ example : HasDerivAt (fun s : ℝ => deriv (fun t : ℝ =>
   convert mixed_jet (1 : ℍ) (1 : ℍ) using 1
   ext <;> norm_num
 
+example : HasDerivAt (fun t : ℝ => complexSlice kernel (t : ℂ))
+    (3 / 2 : ℂ) 0 := complexSlice_real_hasDerivAt
+
+example : HasDerivAt (fun t : ℝ => complexSlice kernel ((t : ℂ) * Complex.I))
+    (Complex.I / 2) 0 := complexSlice_imag_hasDerivAt
+
+example : ¬ DifferentiableAt ℂ (complexSlice kernel) 0 :=
+  not_differentiableAt_complexSlice
+
 example : HasDerivAt (fun s : ℝ => deriv (fun t : ℝ =>
     kernel (s • (1 : ℍ)) (t • (⟨0, 1, 0, 0⟩ : ℍ))) 0)
     (⟨0, -1, 0, 0⟩ : ℍ) 0 := by
@@ -83,3 +92,6 @@ example :
 #print axioms Drk.FPL.QuaternionicWeightedCubicAudit.normSq_kernel
 #print axioms Drk.FPL.QuaternionicWeightedCubicAudit.normalized_overlap_eq_cubic
 #print axioms Drk.FPL.QuaternionicWeightedCubicAudit.weighted_pair_covariance
+#print axioms Drk.FPL.QuaternionicWeightedCubicAudit.complexSlice_real_hasDerivAt
+#print axioms Drk.FPL.QuaternionicWeightedCubicAudit.complexSlice_imag_hasDerivAt
+#print axioms Drk.FPL.QuaternionicWeightedCubicAudit.not_differentiableAt_complexSlice
