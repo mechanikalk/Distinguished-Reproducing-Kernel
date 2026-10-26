@@ -1,0 +1,198 @@
+SIGNED MATCHING WITH THE ACTUAL FIRST-AXIS BOOST
+2026-10-25
+
+Scope and operators
+-------------------
+This computes the full Bergman-carrier signed trace after the specified
+first-axis boost and then computes the TRUE repetitions of that product.
+It uses the degree-three kernel, the already specified boost U1(u), the
+return-derived involution S, and the heat probe exp(-t H0). It introduces
+no arithmetic lattice, candidate zeta zeros, or new boundary condition.
+The boost is a geometric symmetry on the same carrier; it is not silently
+identified with a time of the discrete reproductive successor.
+
+Use the conventions of signed-trace-matching-characteristic.txt and
+four-cycle-full-trace.txt:
+
+  Q=[[0,1],[-1,0]],   (Rf)(z)=f(-z2,z1),
+  S=exp(-i*pi*(N1+N2)/2) R,   (Sf)(z)=f(i*z2,-i*z1),
+  H0=(N1+N2+2I)/2,   q=exp(-t/2),   t>0,
+  (exp(-t H0)f)(z)=q^2 f(qz),
+  (U1(u)f)(z)=(c-s*z1)^(-3) f((c*z1-s,z2)/(c-s*z1)),
+  c=cosh(u), s=sinh(u), u real.
+
+S is the bare kernel-section lift, with vacuum fixed. Its spatial
+Jacobian is -1, so substituting the Jacobian lift of S would introduce
+an erroneous overall minus sign in the trace below.
+
+Define the actual ordered product to be tested:
+
+  A_(t,u)=S exp(-t H0) U1(u).
+
+A is trace class; ||A||<=q^2. There is no claim that its factors commute.
+
+1. Exact coupled signed trace
+-----------------------------
+Its projective map has homogeneous matrix
+
+  B=g1(-u) diag(q*iQ,1)
+   =[[0,i*c*q,-s],[-i*q,0,0],[0,-i*s*q,c]],
+
+with det B=-q^2. The section multiplier is +q^2 divided by the third
+homogeneous coordinate cubed, namely MINUS the Jacobian of this map.
+The characteristic polynomial is
+
+  chi(x)=x^3-c*x^2-c*q^2*x+q^2.                       (1)
+
+The matrix is unitarily similar, by diag(1,-i,1), to the real matrix
+
+  B_real=[[0,c*q,-s],[q,0,0],[0,-s*q,c]].
+
+If u!=0, the three roots obey
+
+  -q<lambda_-<0<lambda_+<q<1<mu.                     (2)
+
+Indeed chi(-q)=(c-1)q^2(q-1)<0, chi(0)=q^2>0,
+chi(q)=(1-c)q^2(q+1)<0, chi(1)=(1-c)(1+q^2)<0,
+and chi(x) tends to +infinity. These three disjoint intervals contain
+all three roots of the cubic. At u=0 the roots are -q,q,1.
+The attracting root mu is therefore unambiguous.
+
+The weighted-composition map sends the ball relatively compactly into
+itself, since it is a strict radial contraction followed by an
+isometric projective automorphism. It has a unique interior fixed
+point. Conjugating that point to zero using a unitary Jacobian
+pullback preserves the trace and puts the homogeneous matrix in
+block form [[A0,0],[b,mu]]. On homogeneous polynomials of degree d,
+the diagonal block of the section operator is
+
+  q^2 mu^(-3) Sym^d(A0/mu).
+
+Put
+
+  nu=q^2/mu^3,  a=lambda_+/mu,  b=lambda_-/mu.
+
+Then 0<a<1 and -1<b<0. Absolute convergence of the diagonal block
+trace series gives the exact full-carrier trace
+
+  Tr(A_(t,u))=nu/((1-a)(1-b))
+             =q^2/[mu*chi'(mu)].                    (3)
+
+At u=0 this is q^2/(1-q^2)=1/(exp(t)-1), the previously obtained
+unsigned heat readout. At u!=0, lambda_++lambda_-=c-mu is nonzero:
+if mu=c, (1) would give q^2(1-c^2)=0, impossible. Thus the boost
+changes the pair geometry; it does not just preserve opposite
+geometric ratios a=-b or the old equal-energy cancellation.
+
+An independent section calculation gives
+
+  Tr(A_(t,u))=sum_(r>=0) q^(2r+2) <e_(r,r),U1(u)e_(r,r)>.
+
+U1 preserves the second monomial degree, while S exchanges the two
+degrees, so only the diagonal labels contribute to this TRACE.
+This is not a restriction of the state space to diagonal monomials.
+The rational coefficient calculation in the companion script checks
+this sum independently against (3).
+
+For fixed u!=0, the heat-regulator limit exists pointwise. Define
+
+  mu0=(c+1+sqrt((c+1)^2-4))/2.
+
+Then
+
+  lim_(t->0+) Tr(A_(t,u))
+    =1/[(mu0+1)*(mu0^2-1)].                         (4)
+
+At u=0 the trace diverges. Near zero, mu0=1+|u|/sqrt(2)+O(u^2),
+so (4) behaves as 1/(2*sqrt(2)*|u|). This pointwise limit is not an
+ordinary trace of the unregulated unitary, nor a prescribed
+renormalized distribution. At q->0, (3) is q^2 sech(u)^3+O(q^4),
+recovering the vacuum term only as the leading small-q contribution.
+
+2. True repetitions and their exact matching determinant
+--------------------------------------------------------
+Repeating the coupled transport means A_(t,u)^k, hence the projective
+matrix B^k. It does NOT mean replacing (t,u) by (kt,ku).
+The same fixed point has multiplier mu^k, and the transverse ratios
+are a^k,b^k. Consequently
+
+  Tr(A_(t,u)^k)=nu^k/[(1-a^k)*(1-b^k)],  k>=1.       (5)
+
+Equivalently, if chi_k(x)=det(xI-B^k),
+
+  Tr(A_(t,u)^k)=q^(2k)/[mu^k*chi_k'(mu^k)].         (6)
+
+The sign from det(B^k)=(-q^2)^k is canceled by the kth power of the
+bare-S/Jacobian discrepancy. Thus the numerator in (6) is positive
+q^(2k), not (-q^2)^k.
+
+The ordinary trace-class Fredholm determinant is therefore
+
+  D_(t,u)(w)=det(I-w A_(t,u))
+    =product_(m,n>=0)(1-w*nu*a^m*b^n),              (7)
+
+and, initially for |w|<q^(-2),
+
+  log D_(t,u)(w)
+    =-sum_(k>=1) w^k*nu^k/[k*(1-a^k)*(1-b^k)].     (8)
+
+The double product converges locally uniformly because
+sum_(m,n) |nu*a^m*b^n| is finite. Equality follows locally from
+(5) and the Fredholm logarithm, then everywhere by analytic
+continuation. It identifies the matching zeros exactly:
+
+  D_(t,u)(w)=0 iff w=(nu*a^m*b^n)^(-1)
+                    for some m,n>=0.               (9)
+
+These zeros are real with sign (-1)^n, with any coincident factors
+counted by their multiplicities. They are spectral matching zeros
+of THIS regulated signed product. No conclusion that A itself is
+self-adjoint is needed or made.
+
+All repetitions are retained. In particular,
+
+  product_(j=0)^3 D_(t,u)(i^j*w)
+    =det(I-w^4 A_(t,u)^4)
+    =product_(m,n)(1-w^4*nu^4*a^(4m)*b^(4n)).       (10)
+
+Equation (10) is a phase-product identity for this signed coupled
+operator. It does not identify S with the actual quarter-return R;
+R has its own coupled monodromy calculation.
+
+3. Why this is not the old relative determinant in disguise
+----------------------------------------------------------
+Even when u=0, the repetitions in (5) read
+
+  k odd:  Tr((S exp(-t H0))^k)=q^(2k)/(1-q^(2k)),
+  k even: Tr((S exp(-t H0))^k)=q^(2k)/(1-q^k)^2.
+
+By contrast, the relative characteristic C_t in the preceding note
+uses Tr(S exp(-kt H0))=q^(2k)/(1-q^(2k)) for EVERY k. That expression
+contains one S insertion, whereas the coupled product raised to k
+contains S^k and k boost factors. The two constructions agree at
+first order but have different higher logarithmic coefficients.
+
+For the actual first-axis boost, S U1(u) S is a boost in the rotated
+axis, so S does not commute with U1(u) when u!=0. The old S eigenspaces
+therefore do not furnish two invariant sectors of this coupled
+operator. A ratio of their restricted determinants cannot be assumed.
+Likewise exp Tr(S log(I-wV)) for V=exp(-tH0)U1(u), where the logarithm
+is defined, is not automatically a relative Fredholm determinant:
+S need not commute with V.
+
+Native length coordinate and direct series
+------------------------------------------
+The pointwise regulator limit has length a=log(mu0)>0 and equals
+
+ F_lim(a)=1/[(exp(a)-1)(exp(a)+1)^2]
+        =sum_(r>=0)(r+1)[exp(-(2r+3)a)-exp(-(2r+4)a)].
+
+This is the direct geometric-series expansion of the calculated limit.
+No transform of that series is used as a matching condition. The genuine
+regulated product determinant and its repetitions are equations (5)-(10).
+They belong to the specified diagnostic product A_(t,u); the heat probe
+is not elevated to a new reproductive requirement.
+
+The exact matrix and mode-count calculations are independently checked
+by scripts/check_coupled_signed_matching.py. Infinite trace identities
+and domains are analytic calculations, not claimed as Lean proofs.

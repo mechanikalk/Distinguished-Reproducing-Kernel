@@ -1,0 +1,33 @@
+import HilbertPolya.ConjugateAntipodalTransfer
+
+open HilbertPolya.ConjugateAntipodalTransfer
+
+#print axioms antipodalSwap_real
+#print axioms antipodal_cycleMatrix_linear
+#print axioms cycleMatrix_commutes_linear_iff
+#print axioms antipodal_cycleMatrix_conjugate
+#print axioms cycleMatrix_conjugate_invariant_iff
+#print axioms casimirCycleMatrix_conjugate_invariant_iff_critical_line
+#print axioms casimirCycleMatrix_critical_line_witness
+#print axioms gram_real
+#print axioms gram_transpose
+#print axioms conjugate_antipodal_diag_relation
+#print axioms pullback_conjugate_antipodal_invariant
+#print axioms hermitian_conjugate_antipodal_diag_eq
+#print axioms cycleMatrix_unitary_of_conjugate_balanced_metric
+#print axioms gram_isHermitian
+#print axioms casimirCycleMatrix_reflection
+#print axioms casimirCycleMatrix_conjugation
+#print axioms unitary_of_conjugate_balanced_zero_defect
+#print axioms critical_line_of_conjugate_balanced_zero_defect
+#print axioms parameterFrame_intertwines
+#print axioms star_eq_one_sub_iff
+#print axioms parameterFrame_conjugate_iff
+#print axioms parameterFrame_injective
+#print axioms gram_standard_cycle_invariant
+#print axioms native_parameterFrame_metric
+#print axioms native_parameterFrame_weight_ne_zero
+#print axioms parameterFrame_reflection
+#print axioms parameterFrame_conjugation
+#print axioms native_conjugate_frame_witness
+#print axioms parameterFrame_not_linear_at_nonzero_frequency

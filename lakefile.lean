@@ -16,3 +16,11 @@ lean_lib CheckSuite where
   roots := #[`checks]
   globs := #[.submodules `checks]
   moreLeanArgs := #["-j1"]
+
+-- Research additions are separate from the immutable paper namespace.
+lean_lib HilbertPolya where
+
+lean_lib HilbertPolyaChecks where
+  roots := #[`hp_checks]
+  globs := #[.submodules `hp_checks]
+  moreLeanArgs := #["-j1"]

@@ -1,0 +1,26 @@
+import HilbertPolya.CasimirFrameBalance
+
+open HilbertPolya.CasimirFrameBalance
+
+#print axioms partnerParam_involutive
+#print axioms partnerParam_eq_self_iff
+#print axioms parameterFrame_conjugate_antipodal_partner
+#print axioms parameterFrame_eq_iff
+#print axioms partnerFrame_eq_self_iff
+#print axioms casimir_partnerParam
+#print axioms casimir_im
+#print axioms casimir_partner_eq_self_iff_im_zero
+#print axioms casimir_im_zero_iff
+#print axioms casimir_partner_eq_self_iff
+#print axioms casimir_im_zero_iff_critical_line_of_im_ne_zero
+#print axioms nativePullbackGram_diag_zero
+#print axioms nativePullbackGram_diag_two
+#print axioms nativePullbackGram_channel_imbalance
+#print axioms native_gram_casimir_im_identity
+#print axioms gram_zero_zero_ne_zero
+#print axioms nativePullbackGram_balanced_iff_critical_line
+#print axioms real_axis_exception
+#print axioms nativePullbackGram_antipodal_defect_zero
+#print axioms nativePullbackGram_antipodal_defect_two
+#print axioms native_channel_balance_iff_conjugate_symmetry
+#print axioms nonreal_balance_equivalences

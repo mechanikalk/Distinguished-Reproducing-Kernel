@@ -1,0 +1,8 @@
+import HilbertPolya.BoostReadoutResidual
+#print axioms HilbertPolya.BoostReadoutResidual.numberReadout_basis
+#print axioms HilbertPolya.BoostReadoutResidual.residual_basis
+#print axioms HilbertPolya.BoostReadoutResidual.residual_vacuum
+#print axioms HilbertPolya.BoostReadoutResidual.evaluated_residual_vacuum
+#print axioms HilbertPolya.BoostReadoutResidual.residual_zero
+#print axioms HilbertPolya.BoostReadoutResidual.residual_two_vacuum
+#print axioms HilbertPolya.BoostReadoutResidual.residual_two_ne_zero

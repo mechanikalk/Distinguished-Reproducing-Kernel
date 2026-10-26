@@ -1,0 +1,155 @@
+FOUR-COMPONENT RETURN ALGEBRA AND ACTUAL SECTION HISTORIES
+2026-10-25
+
+Two constructions are kept explicit: a generic reciprocal weighted
+four-cycle matrix, and the actual four-slot history of full kernel sections.
+No spectral coefficient is assigned to the generic matrix weights.
+
+For arbitrary complex c,d define
+
+ M(c,d)=[0,1,0,0; 0,0,c,0; 0,0,0,1; d,0,0,0].
+
+When cd=1 and |c|=|d|=1 it is unitary. The algebra below describes this
+family. It does not derive a function c of a boost or arithmetic parameter.
+
+1. Calculate all four steps and the matching determinant
+--------------------------------------------------------
+For arbitrary complex c,d, before assuming reciprocity,
+
+  M^2 = [ 0  0  c  0 ]      M^3 = [ 0   0   0   c ]
+        [ 0  0  0  c ]            [ cd  0   0   0 ]
+        [ d  0  0  0 ]            [ 0   d   0   0 ]
+        [ 0  d  0  0 ],           [ 0   0   cd  0 ].
+
+Therefore
+
+  M^4=cd I,             det(lambda I-M)=lambda^4-cd.
+
+For reciprocal weights cd=1, the complete four-step return equals I, and
+the reduced matching polynomial is lambda^4-1. Each open phase occurs
+once around the cycle, with its inverse occurring on the reversed leg.
+
+The same calculation gives the explicit resolvent:
+
+  (lambda I-M)^(-1)
+     =(lambda^3 I+lambda^2 M+lambda M^2+M^3)/(lambda^4-cd)
+
+when the denominator is nonzero. The formula retains the unsquared phases
+in the numerator even though they cancel in the matching denominator.
+
+For a general weighted cycle with rows (a0*x1,a1*x2,a2*x3,a3*x0),
+
+  M_a^4=Omega I,        Omega=a0*a1*a2*a3,
+  det(lambda I-M_a)=lambda^4-Omega.
+
+Omega is the scalar accumulated around the complete loop (its holonomy).
+Exact closure requires Omega=1, not a0=a1=a2=a3=1. The weights (1,c,1,d) give Omega=1 precisely when cd=1.
+
+2. Fixed states, all eigenvectors, and the exact channel normalization
+--------------------------------------------------------------------
+The eigenmatching equation M X=lambda X consists of
+
+  x1=lambda*x0,     c*x2=lambda*x1,
+  x3=lambda*x2,     d*x0=lambda*x3.
+
+For reciprocal unit phases, cd=1 and |d|=1, and lambda^4=1,
+its normalized solution is
+
+  u_lambda=(1/2)(1,lambda,lambda^2*d,lambda^3*d)^t.
+
+The four u_lambda, for lambda=1,-1,i,-i, are orthonormal. Indeed, for two
+roots lambda and mu their inner product is
+
+  (1/4) sum_(j=0)^3 (conjugate(lambda)*mu)^j.
+
+It equals one for the same root and zero for different roots. Consequently
+
+  P_lambda=u_lambda u_lambda^dagger
+          =(1/4) sum_(j=0)^3 lambda^(-j) M^j,
+  sum_lambda P_lambda=I,        M=sum_lambda lambda P_lambda.
+
+For simultaneous fixedness lambda=1, X is proportional to (1,1,d,d).
+The complete four-component amplitude is fixed, while its component ratio is
+x2/x0=d=1/c. All component magnitudes in this normalized eigenvector are
+equal; their phases need not agree. Absolute amplitudes can be multiplied
+by a common scalar without changing matching.
+
+This can also be seen by a unitary change of channel normalization. Let
+
+  D=diag(1,1,d,d),     J=M(1,1).
+
+Then M=D J D^dagger. The unweighted cyclic eigenvector
+(1,lambda,lambda^2,lambda^3)/2 is mapped to u_lambda by D. In these normalized
+coordinates the channel weights are one, but the physical input and readout
+amplitudes have changed by D as well. Retaining a coefficient from a different normalization
+while identifying the new amplitudes would mix the two coordinate systems.
+
+3. A self-adjoint Hamiltonian for this matrix
+--------------------------------------------
+Choose one logarithm branch by assigning energies
+
+  lambda:       1     -1       i       -i
+  E_lambda:     0      pi     -pi/2     pi/2.
+
+The corresponding event Hamiltonian is
+
+  H_evt=pi P_(-1)-(pi/2)P_i+(pi/2)P_(-i)
+       =(pi/4)[ I+M^2-M-M^3+i(M-M^3) ].
+
+Since M^dagger=M^3, the bracket is Hermitian. Orthogonal spectral projections
+give the exact exponential, for every real t,
+
+  exp(-i t H_evt)
+     =P_1+exp(-i pi t)P_(-1)
+        +exp(i pi t/2)P_i+exp(-i pi t/2)P_(-i).
+
+Thus exp(-i H_evt)=M and exp(-4i H_evt)=I. No eigenvalue of this bounded
+event logarithm was identified with the noncompact dilation frequency.
+Other branches add 2*pi integer multiples on the respective projections.
+
+The trace of this particular logarithm is pi, and det(M)=-1. This agrees
+with det(exp(-i H_evt))=exp(-i trace(H_evt)). The four-channel matrix is a
+representation of section transport, not the original two-dimensional
+tangent generator Q, so their determinants and logarithms must not be
+identified. The same spectral polynomial in the full unitary R defines
+a bounded event logarithm there; it is not the unbounded boost Hamiltonian.
+
+4. Four entire events as one simultaneous fixed-point equation
+-------------------------------------------------------------
+This construction does not use spectral coordinates. On H^4 define
+
+  C = [ 0  0  0  R ]
+      [ R  0  0  0 ]
+      [ 0  R  0  0 ]
+      [ 0  0  R  0 ].
+
+Then C^4=diag(R^4,R^4,R^4,R^4)=I. Its fixed-point equations are
+
+  f1=R f0,    f2=R f1,    f3=R f2,    f0=R f3.
+
+They have exactly the solutions
+
+  Fix(C)={(f,Rf,R^2 f,R^3 f): f in H}.
+
+For unitary R the map
+
+  V f=(1/2)(f,Rf,R^2 f,R^3 f)
+
+is an isometry onto Fix(C), since the four summands have the same norm.
+Thus EVERY actual four-step reproductive history is a simultaneous fixed
+state of C. This does not require Rf=f. It packages the temporal matching
+into internal slots, preserving the original information and allowed content.
+
+For an event eigenvector Rf=lambda f, the history is
+(f,lambda f,lambda^2 f,lambda^3 f). C fixes this history whenever lambda^4=1.
+All four event phases therefore coexist with exact reproduction of the
+complete four-slot object. This is a direct statement about the actual
+section return, not an analogy based on the frequency matrix.
+
+Scope and verification
+-----------------------
+FourChannelReturn formalizes generic finite c,d matrix algebra.
+FourSlotHistory and MatchedHistoryTransport formalize the actual full
+section history, with admitted-state specializations. The history carrier
+is isometric to the original section space when R is unitary. The finite
+weighted matrix is not asserted as a global boost spectral decomposition.

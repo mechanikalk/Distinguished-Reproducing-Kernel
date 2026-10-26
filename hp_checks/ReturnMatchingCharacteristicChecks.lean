@@ -1,0 +1,12 @@
+import HilbertPolya.ReturnMatchingCharacteristic
+open HilbertPolya.ReturnMatchingCharacteristic
+
+#print axioms quarter_block_characteristic
+#print axioms signed_block_characteristic
+#print axioms four_cycle_characteristic
+#print axioms characteristic_zero_parameter
+#print axioms characteristic_zeros
+#print axioms characteristic_derivative_zero
+#print axioms trace_as_logarithmic_coefficient
+#print axioms relative_characteristic_cancel
+#print axioms diagonal_heat_trace_coefficient

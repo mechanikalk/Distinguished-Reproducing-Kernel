@@ -1,0 +1,267 @@
+FULL FOUR-CYCLE HEAT-REGULATED BOOST TRACE
+2026-10-25
+
+The heat factor is an explicitly specified diagnostic probe on the native
+section carrier. It is not a new reproductive admission condition. All four
+return insertions and every section mode are retained.
+
+1. Actual operators and an ordinary trace-class regulator
+--------------------------------------------------------
+The noncompact kernel is
+
+  K(z,w)=(1-z1*conj(w1)-z2*conj(w2))^(-3).
+
+Its orthonormal sections are
+
+  e_(m,l)=sqrt((m+l+2)!/(2*m!*l!))*z1^m*z2^l,    m,l>=0.
+
+Write Q(z1,z2)=(z2,-z1), and let
+
+  (Rf)(z)=f(Q^(-1)z)=f(-z2,z1),
+  E e_(m,l)=(m+l+2)e_(m,l).
+
+Then R^4=I, R commutes with E, and, for t>0 and q=exp(-t),
+
+  (exp(-tE)f)(z)=q^2 f(qz).
+
+The scalar q^2 is the complex Jacobian of z->qz. Thus this heat
+regularization uses the same Jacobian section convention as the boost.
+
+For real u put c=cosh(u), s=sinh(u) and
+
+  g1(-u)=[[c,0,-s],[0,1,0],[-s,0,c]].
+
+Its projective map and section pullback are
+
+  phi_(-u)(z)=((c*z1-s)/(c-s*z1), z2/(c-s*z1)),
+  (U1(u)f)(z)=(c-s*z1)^(-3) f(phi_(-u)(z))
+             =exp(i*u*Hb)f(z).
+
+For j=0,1,2,3 define the full-space twisted trace
+
+  T_j(t,u)=Tr_H(R^j exp(-tE) U1(u)).
+
+These are ordinary traces: exp(-tE) is trace class, while R and U1(u)
+are unitary. Their domain is t>0, u real. No truncation of the transverse
+degrees or duplication of the vacuum is made.
+
+2. Exact weighted-composition trace, with its justification
+----------------------------------------------------------
+The product inside T_j is explicitly
+
+  f(z) |-> q^2 [c-s*(q Q^(-j)z)_1]^(-3)
+                     f(phi_(-u)(q Q^(-j)z)).
+
+Let B_j be the homogeneous matrix of this projective map:
+
+  B_j=g1(-u)*diag(q Q^(-j),1),       det(B_j)=q^2.
+
+The multiplier is exactly the complex Jacobian of that map. Its image
+is relatively compact in the ball: q maps the ball into a smaller ball,
+and phi_(-u) is an automorphism. The ball metric makes the q contraction
+strict, so composition with the two isometries has a unique interior
+fixed point z_*. Equivalently one can obtain existence from the compact
+image and uniqueness from the equality case of Schwarz contraction.
+
+All coefficients are real. Uniqueness implies z_* is real. Consequently
+the homogeneous eigenvalue belonging to (z_*,1) is
+
+  mu_j=c-s*(q Q^(-j)z_*)_1 > c-|s| > 0.
+
+To compute the trace, conjugate the projective map by a ball automorphism
+taking z_* to zero, and conjugate the section operator by its unitary
+Jacobian pullback. The trace is unchanged. The conjugated homogeneous
+matrix has the form
+
+  B_tilde=[[A,0],[b*,mu_j]],       det(B_tilde)=q^2.
+
+Its section operator is
+
+  f(z) |-> q^2 (b*z+mu_j)^(-3) f(Az/(b*z+mu_j)).
+
+This supplies more than a formal change of Taylor center. At zero the
+Bergman homogeneous polynomial spaces are mutually orthogonal. The map
+cannot lower homogeneous degree, and its diagonal block on degree d is
+
+  q^2 mu_j^(-3) Sym^d(A/mu_j).
+
+Because the complete operator is trace class, the trace is the sum of
+these finite-dimensional diagonal block traces in the orthonormal
+homogeneous basis. The two eigenvalues r1,r2 of A/mu_j have modulus
+strictly less than one by strict Schwarz contraction at the fixed point.
+Therefore the block trace series also sums absolutely as
+
+  sum_(d>=0) Tr(Sym^d(A/mu_j))
+     =sum_(k,l>=0) r1^k*r2^l
+     =1/((1-r1)(1-r2)).
+
+This formula also holds for a nondiagonalizable A, since the traces of
+its symmetric powers depend only on its eigenvalues with multiplicity.
+
+If chi_j(x)=det(xI-B_j), the other two homogeneous eigenvalues are
+lambda_1,lambda_2, with r_i=lambda_i/mu_j. The attracting root is simple,
+and the resulting exact trace is
+
+  T_j(t,u)=q^2/[mu_j*(mu_j-lambda_1)*(mu_j-lambda_2)]
+          =q^2/[mu_j*chi_j'(mu_j)].                    (1)
+
+In the explicit real polynomials below, mu_j is the unique root in
+[1,infinity); it equals 1 at u=0 and is greater than 1 otherwise.
+The fixed-point characterization removes any branch ambiguity.
+
+3. All four insertions
+----------------------
+Direct 3-by-3 multiplication gives
+
+  chi_0(x)=(x-q)*(x^2-c*(1+q)*x+q),
+  chi_2(x)=(x+q)*(x^2-c*(1-q)*x-q),
+  chi_1(x)=chi_3(x)=x^3-c*x^2+c*q^2*x-q^2.
+
+Thus T_1=T_3. The even insertions have explicit square-root formulas:
+
+  mu_0=[c*(1+q)+sqrt(c^2*(1+q)^2-4*q)]/2,
+  T_0=q^2/[(mu_0-q)*(mu_0^2-q)],
+
+  mu_2=[c*(1-q)+sqrt(c^2*(1-q)^2+4*q)]/2,
+  T_2=q^2/[(mu_2+q)*(mu_2^2+q)].
+
+For either odd insertion, take the attracting root mu of chi_1 and use
+
+  T_1=T_3=q^2/[mu*(3*mu^2-2*c*mu+c*q^2)].
+
+At u=0 these recover the independent monomial counts:
+
+  T_0(t,0)=q^2/(1-q)^2,
+  T_2(t,0)=q^2/(1+q)^2,
+  T_1(t,0)=T_3(t,0)=q^2/(1+q^2).
+
+At q->0, every insertion has leading term q^2 sech(u)^3. The vacuum
+is therefore the leading small-q term of this calculation, rather than
+the complete trace.
+
+4. Positive Weyl functions of the genuine four return sectors
+-------------------------------------------------------------
+For m=0,1,2,3 let
+
+  P_m=(1/4)*sum_(j=0)^3 i^(m*j) R^j.
+
+These are the orthogonal spectral projectors of the actual R, with
+R-eigenvalue i^(-m). Since they commute with E,
+
+  rho_(m,t)=P_m exp(-tE)
+
+is positive and trace class. The boost need not preserve these sectors;
+positivity of this density and its Weyl function does not require such
+commutation. Each sector is nonzero in the full Bergman representation.
+
+Its exact time coefficient is
+
+  Phi_(m,t)(u)=Tr(rho_(m,t) U1(u))
+      =[T_0+(-1)^m*T_2+2*cos(m*pi/2)*T_1]/4.          (2)
+
+For Im(z)>0 define
+
+  m_(m,t)(z)=Tr(rho_(m,t)*(Hb-z)^(-1)).
+
+The resolvent identity gives the positive full-cycle formula
+
+  Im m_(m,t)(z)
+    =Im(z)*Tr[rho_(m,t)*(Hb-conj(z))^(-1)*(Hb-z)^(-1)]
+    >0.                                               (3)
+
+The product under the trace is understood using the bounded resolvents;
+equivalently the right side is the squared Hilbert-Schmidt norm of
+(Hb-z)^(-1) rho_(m,t)^(1/2), times Im(z). This also justifies strict
+positivity when rho_(m,t) is nonzero.
+
+The same quantity follows from the explicit transport coefficients:
+
+  m_(m,t)(z)=i*integral_0^infinity exp(i*z*u) Phi_(m,t)(-u) du.
+
+The integral converges absolutely because
+|Phi_(m,t)(u)|<=Tr(rho_(m,t)). Here Phi is even, so -u can be replaced
+by u. Equations (1)-(3) retain the full infinite set of section modes
+and all four return sectors.
+
+5. Removing the regulator is a separate analytic operation
+-----------------------------------------------------------
+At every fixed t>0, the positive spectral measure is finite and
+
+  m_(m,t)(i*y) ~ i*Tr(rho_(m,t))/y,       y->infinity.
+
+But its mass diverges as t->0. In fact all four masses have leading
+term q^2/[4*(1-q)^2]. One cannot interchange this infinite-mass limit
+with the preceding large-y limit. The large-y and small-t limits therefore cannot be interchanged from
+these estimates alone.
+
+The exact formulas exhibit this change directly. For fixed real u!=0,
+
+  lim_(q->1) T_0(t,u)
+       =1/[(exp(|u|)-1)*(exp(2|u|)-1)],
+
+whereas T_0(t,0) diverges. For every fixed real u,
+
+  lim_(q->1) T_2(t,u)=1/4.
+
+For the odd insertions there is a change at c=cosh(u)=3. If c<3,
+
+  lim_(q->1) T_1(t,u)=lim T_3(t,u)=1/(3-c).
+
+If c>3, put
+
+  mu=[c-1+sqrt((c-1)^2-4)]/2 >1.
+
+Then
+
+  lim_(q->1) T_1(t,u)=lim T_3(t,u)
+        =1/[(mu-1)*(mu^2-1)].
+
+At c=3 the odd traces diverge. At q=1 their characteristic polynomial
+is (x-1)*[x^2+(1-c)*x+1], which explains the attracting-root change.
+
+These are pointwise limits away from their stated singularities, NOT
+ordinary traces of unregulated unitary operators. The singularities at
+u=0 and u=+/-arcosh(3) mean that a distributional or renormalized Weyl
+construction needs its own definition and proof. No distributional
+limit or positivity-preserving subtraction is asserted in this note.
+
+6. Direct heat identities on the same carrier
+---------------------------------------------
+For the positive axial compact generator A=2N1+N2+3I and v=|u|>0,
+
+ lim_(t->0) T_0(t,u)=1/[(exp(v)-1)(exp(2v)-1)]
+                   =Tr(exp(-vA)).
+
+The left side is a pointwise regulated character limit; the right side is
+an ordinary heat trace. This is an equality of scalar observables, not an
+identification of the two generators. The same exact rational formulas give
+
+ T_0(v/2,0)-2 lim_(t->0)T_0(t,v/2)=1/(exp(v)-1),
+ exp(v)T_1(v,0)=1/(2cosh(v)).
+
+No integral transform or continuation of these readouts is used here.
+
+7. Independent basis check
+--------------------------------------------------------------------
+The diagonal boost coefficient has an elementary Taylor expansion:
+
+  <e_(m,l),U1(u)e_(m,l)>
+    =cosh(u)^(-l-3)*sum_(r=0)^m
+       binom(m,r)*binom(m+l+r+2,r)*[-tanh(u)^2]^r.
+
+Summing this with q^(m+l+2) gives T_0. Inserting (-1)^(m+l) gives T_2.
+For T_1 and T_3, only m=l contributes, with the weight (-1)^m. This
+checks (1) directly from the actual orthonormal kernel sections.
+
+The companion scripts/check_four_cycle_trace.py performs independent
+exact-rational total-degree sums. Its 24 comparisons use q=1/4,1/2 and
+cosh(u)=1,5/4,17/15. At degree cutoff 40 the largest discrepancy was
+9.78e-12, below the analytic tail bound. It also checks 20 positive sector masses and six exact rational
+instances of the Bose/beta extraction identities. These are diagnostics
+of the analytic formula, not a Lean proof.
+
+Scope
+-----
+The weighted-composition traces and regulator limits above are analytic
+calculations. They are not asserted as new Lean theorems or as required
+matching characteristics. The immutable paper baseline is unchanged.

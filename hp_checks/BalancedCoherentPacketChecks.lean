@@ -1,0 +1,20 @@
+import HilbertPolya.BalancedCoherentPacket
+#print axioms HilbertPolya.BalancedCoherentPacket.packet_specification
+#print axioms HilbertPolya.BalancedCoherentPacket.packet_return
+#print axioms HilbertPolya.BalancedCoherentPacket.origin_return
+#print axioms HilbertPolya.BalancedCoherentPacket.centered_return
+#print axioms HilbertPolya.BalancedCoherentPacket.evenX_return
+#print axioms HilbertPolya.BalancedCoherentPacket.evenY_return
+#print axioms HilbertPolya.BalancedCoherentPacket.oddX_return
+#print axioms HilbertPolya.BalancedCoherentPacket.oddY_return
+#print axioms HilbertPolya.BalancedCoherentPacket.centeredKernelGram_formula
+#print axioms HilbertPolya.BalancedCoherentPacket.contentKernelGram_formula
+#print axioms HilbertPolya.BalancedCoherentPacket.evenX_evaluation
+#print axioms HilbertPolya.BalancedCoherentPacket.oddX_evaluation
+#print axioms HilbertPolya.BalancedCoherentPacket.evenX_nonzero
+#print axioms HilbertPolya.BalancedCoherentPacket.oddX_nonzero
+#print axioms HilbertPolya.BalancedCoherentPacket.centeredMarker_split
+#print axioms HilbertPolya.BalancedCoherentPacket.content_coefficients
+#print axioms HilbertPolya.BalancedCoherentPacket.sector_return
+#print axioms HilbertPolya.BalancedCoherentPacket.sector_evaluation
+#print axioms HilbertPolya.BalancedCoherentPacket.sector_nonzero

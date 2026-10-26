@@ -1,0 +1,166 @@
+CASIMIR FRAME BALANCE AND THE ACTUAL COMPACT QUADRATIC FORM
+=========================================================
+2026-10-26
+
+This calculation starts from the existing native marker Gram, parameter
+frame, compact radial symbol matrix, and degree-power readouts. It adds no
+datum clause, arithmetic spectral identification, or imported transform.
+The original paper sources and manuscript are unchanged.
+
+1. Exact partner-frame and Gram identities
+------------------------------------------
+Write S=antipodalSwap, J_s=diag(1-s,1-s,s,s), and p(s)=1-conj(s).
+The already calculated frame family satisfies, for every complex s,
+
+  S conj(J_s) S = J_p(s),       p(p(s))=s,
+  mu(p(s))=conj(mu(s)),        mu(s)=4s(s-1).
+
+The parameter-to-frame map is injective. In particular,
+
+  J_p(s)=J_s  iff  Re(s)=1/2.
+
+For either actual marker Gram G=gram compact, let K_s=J_s^dagger G J_s.
+Its entries obey
+
+  (K_s)00 = |1-s|^2 G00,       (K_s)22 = |s|^2 G00,
+  (K_s)22-(K_s)00 = (2 Re(s)-1) G00,
+  4 Im(s) [(K_s)22-(K_s)00] = Im(mu(s)) G00.
+
+Here G00=125/64 on the compact marker carrier and G00=64/27 on the
+noncompact marker carrier. Both are nonzero. Consequently, for Im(s) != 0,
+
+  mu(p(s))=mu(s)
+    iff Im(mu(s))=0
+    iff (K_s)22=(K_s)00
+    iff J_p(s)=J_s
+    iff S conj(J_s)=J_s S
+    iff Re(s)=1/2.
+
+The Casimir reality statement without the non-real hypothesis is instead
+
+  Im(mu(s))=0 iff Re(s)=1/2 OR Im(s)=0.
+
+Thus two reflected real parameters can have the same Casimir value while
+their frames differ. CasimirFrameBalance.lean proves these identities and
+the opposite diagonal defects of S^dagger K_s S-K_s.
+
+These identities identify the condition that must be supplied at an
+arithmetic zero. They do not turn the condition into a consequence of
+scalar vanishing. In particular, membership of both frames in the same
+family does not imply their equality at the same parameter.
+
+2. Conjugate symmetry and self-adjointness
+-----------------------------------------
+The two properties perform different jobs. With the same pair-swap S,
+
+  A=diag(i,i,-i,-i)  satisfies  S conj(A) S=A,
+
+although its eigenvalues are i and -i. This finite matrix calculation shows
+that conjugate-antipodal reality pairs conjugate eigenvalues; it does not
+make each eigenvalue real. Positive-metric self-adjointness can force
+reality once a nonzero eigenmode belongs to that operator's domain.
+This example is an explicit algebraic calculation here, not a separate
+Lean theorem in the new modules.
+
+3. The compact Casimir quadratic calculated on its actual carrier
+----------------------------------------------------------------
+The four degree-projection symbols in NativeRadialSymbol have matrix
+
+          [ 6  -6   0   0 ]
+  C =     [-3   9  -6   0 ] ,    W=diag(1,2,3,4).
+          [ 0  -4   8  -4 ]
+          [ 0   0  -3   3 ]
+
+W is the existing projection-rank metric on these coefficient vectors.
+It is distinct from the marker Gram G in section 1 and is not identified
+here with an integral norm on arbitrary radial functions.
+
+Direct multiplication gives
+
+  q(v) = v^dagger W C v
+       = 6|v0-v1|^2 + 12|v1-v2|^2 + 12|v2-v3|^2 >= 0,
+
+  N(v) = v^dagger W v
+       = |v0|^2+2|v1|^2+3|v2|^2+4|v3|^2 > 0  for v != 0.
+
+Define the scalar weak residual
+
+  F(mu,v) = q(v)-mu N(v).
+
+Then, for every complex mu and every v,
+
+  Im F(mu,v) = -Im(mu) N(v).
+
+It follows that F(mu,v)=0 with v!=0 implies both Im(mu)=0 and Re(mu)>=0.
+The full eigen-equation C v=mu v implies this weak residual equation.
+Substituting mu=4s(s-1) yields
+
+  F(mu(s),v)=0 and v!=0
+    implies Im(s)=0 and [Re(s)<=0 or Re(s)>=1].
+
+For s=1/2+it the value mu(s)=-1-4t^2 is strictly negative, so this
+particular compact quadratic cannot realize that band even weakly.
+NativeCasimirQuadratic.lean verifies all these implications.
+
+This is a calculation on the finite compact cubic carrier. It does not
+exclude negative Casimir modes of a separately realized noncompact
+operator. A common differential expression on two faces does not by
+itself identify their Hilbert-space domains or their spectral modes.
+
+4. Testing the ordinary and alternating diagonal readouts
+---------------------------------------------------------
+Let V=radialEigenvectors. The established compact identities are
+
+  C V = V diag(0,3,8,15),
+  V^dagger W V = diag(10,5/2,70/27,35/4),
+
+and V is invertible. Denote its columns by e0,e1,e2,e3. The two diagonal
+modes inside the cubic carrier have total degrees 0 and 2. Their actual
+complex-power weights are
+
+  a=(1/2)^(-s),   b=(3/2)^(-s),
+
+and both are nonzero for every complex s. Apply the existing radial power
+readout to the two seeds e0+e2 and e0-e2. This gives v_+=a e0+b e2 and
+v_-=a e0-b e2, with exact residuals
+
+  (C-mu I)v_+ = -mu a e0 + (8-mu)b e2,
+  (C-mu I)v_- = -mu a e0 - (8-mu)b e2.
+
+Neither residual can vanish: its e0 coefficient would require mu=0 and
+its e2 coefficient mu=8. CasimirReadoutResidual.lean formalizes the
+coefficient residual, nonzero-vector property, native power-readout
+identification, and this contradiction for the actual power weights.
+A cancellation of the scalar readout
+a+b or a-b does not cancel the vector residual.
+
+The weights coincide with those in the diagonal section readout. The
+alternating sign here is a choice of seed coefficients. The normalized
+radial projection symbols are themselves invariant under quarter return;
+no intertwiner transferring the section return's sign to those symbols
+is asserted. This tests the proposed use of the same coefficients on the
+compact Casimir carrier without identifying two different actions.
+
+For completeness, the displayed weighted Gram gives the exact quotient
+
+  q(v_+)/N(v_+) = q(v_-)/N(v_-)
+    = [(560/27)|b|^2] / [10|a|^2+(70/27)|b|^2],
+
+which lies strictly between 0 and 8. This quotient calculation follows
+from the displayed diagonal Gram; it is recorded analytically here.
+Alternating the seed sign changes the coefficient sum but leaves this
+quadratic value unchanged.
+
+5. Result for the arithmetic identification
+-------------------------------------------
+The requested Gram-Casimir equivalence is established. The direct compact
+quadratic and even/odd readout calculations determine how far that
+equivalence currently transfers: the compact quadratic supplies real
+nonnegative Casimir values, and its ordinary/alternating readout states
+are not eigenstates at the readout exponent or at any other parameter.
+
+The remaining calculation is therefore a noncompact or coupled matching
+realization that turns the calculated arithmetic readout's vanishing into
+a nonzero mode with Casimir value 4s(s-1), on the domain of an operator
+whose positive-metric adjointness is established there. None of the new
+theorems assumes that identification or claims a proof about zeta zeros.

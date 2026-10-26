@@ -1,0 +1,195 @@
+Conjugate-antipodal transfer and native spectral residuals
+Date: 2026-10-26
+
+Source request:
+  /Users/socrates/.codex/attachments/0a8fc386-873b-4cd6-b967-4481db6a2824/Pasted text.txt
+
+This calculation implements the valid conjugate-linear revision and tests
+the two proposed sources of a parameter-dependent defect. All operator
+formulas start from the existing native matrices, polynomial core, and
+formal radial recurrence. No external spectral transform is used.
+
+1. The conjugate-linear revision has a constructive realization
+
+Write S for the antipodal block swap, R0=cycleMatrix(1,1), and
+
+  c(s)=s/(1-s), d(s)=(1-s)/s, M(s)=cycleMatrix(c(s),d(s)).
+
+Entrywise complex conjugation, denoted by a bar, is different from the
+Hermitian adjoint. The exact identities are
+
+  S cycleMatrix(c,d) S = cycleMatrix(d,c),
+  S bar(cycleMatrix(c,d)) S = cycleMatrix(bar d,bar c).
+
+Thus conjugate-antipodal invariance of M is equivalent to d=bar c.
+When cd=1, this is equivalent to standard metric preservation. For the
+Casimir ratio, s!=0,1, it is equivalent to Re(s)=1/2. This permits every
+nonzero imaginary part; it does not force s=1/2 as a complex equality.
+
+There is an explicit frame, with no square-root phase choice:
+
+  J_s=diag(1-s,1-s,s,s).
+
+For every s!=0,1 it is invertible and
+
+  R0 J_s = J_s M(s),
+  S J_s = J_(1-s) S,
+  bar(J_s)=J_(bar s).
+
+Consequently S bar(J_s)=J_(1-bar s) S for every s, whereas
+
+  S bar(J_s)=J_s S  iff  Re(s)=1/2.
+
+This explicitly realizes the proposed conjugate symmetry on the whole
+critical line. It also separates parameter-family covariance from a
+symmetry within the same parameter: reflection and conjugation of the
+family alone do not identify s with 1-bar s.
+
+R0 is the inverse orientation of the native forward marker cycle. Both
+orientations preserve the actual marker Gram, and both square to S. The
+frame identity is therefore on a native finite return representation.
+It does not identify the changing entry c(s) with a changing eigenvalue:
+M(s) always has characteristic polynomial z^4-1 when s!=0,1.
+
+The square remains the WEIGHTED SWAP
+
+  M(c,d)^2=[[0,0,c,0],[0,0,0,c],[d,0,0,0],[0,d,0,0]].
+
+It is not diag(c,c,d,d). When cd=1 its eigenvalues are +1 and -1, each
+twice. None of these identities permits replacing R0^2=S by -I on the
+four-marker carrier. The coefficient frame's conjugate relation replaces
+SJ=JS; the actual native return is unchanged.
+
+2. Pullback metric and exact scope of the transfer
+
+The native Gram G is real and Hermitian, with S* G S=G. For a frame
+satisfying S bar(J)=JS, the pulled-back Gram K=J* G J obeys
+
+  S* bar(K) S=K.
+
+Hermiticity makes K_00 real, so K_22=bar(K_00)=K_00. Together with
+M* K M=K and K_00!=0, this forces |c|=|d|=1 by the same diagonal-entry
+calculation as before. Diagonalization is unnecessary.
+
+The module proves the transfer and its conditional zero-defect version:
+
+  RJ-JM(s)=Xi(s) E, Xi(s)=0  ==>  RJ=JM(s),
+
+followed by metric preservation and the critical-line conclusion under
+the stated conjugate-frame and nonzero-norm conditions. The factorization
+is an explicit input, not a consequence of conjugate symmetry.
+
+For the explicit J_s the actual Gram pullback preserves M(s) for EVERY
+s!=0,1. Its two diagonal norm scales are
+
+  |1-s|^2 G_00 and |s|^2 G_00,
+
+since the native marker Gram has equal diagonal entries. The proposed
+same-parameter conjugate condition equates these norms exactly on the
+critical line. This construction proves compatibility there, but its
+intertwining defect is already zero at all parameters. It does not turn
+an arithmetic scalar zero into a newly available intertwiner.
+
+No physical time-reversal or modular-operator identification is asserted;
+the proved symmetry is the displayed finite conjugate-linear involution.
+
+3. What the native Casimir recurrence actually telescopes
+
+Write f_n for a formal power-series coefficient and mu for the Casimir.
+The existing differential expression gives
+
+  (Cf)_n=n(n+2)f_n-(n+1)(n+2)f_(n+1).
+
+Summing through N with unit weights leaves an interior term:
+
+  sum_(n=0)^N ((C-mu)f)_n
+    =sum_(n=0)^N (n-mu)f_n-(N+1)(N+2)f_(N+1).
+
+The fixed weights 1/(n+2) give the exact telescoping formula
+
+  sum_(n=0)^N ((C-mu)f)_n/(n+2)
+    =-mu sum_(n=0)^N f_n/(n+2)-(N+1)f_(N+1).
+
+On radialResponse(s), mu=4s(s-1), the left sides vanish coefficient by
+coefficient for every complex s. The formal eigen-equation alone therefore
+does not select zeros of a scalar arithmetic function.
+
+A genuine finite boundary residual is obtained by truncating the SAME
+normalized solution: F_N(y)=sum_(n=0)^N a_n y^n. Direct substitution gives
+
+  (C-mu)F_N = r_N(mu) y^N,
+  r_N(mu)=(N+1)(N+2)a_(N+1).
+
+All lower coefficients cancel; no derivative/limit interchange is used.
+The recurrence implies
+
+  r_N(mu)=prod_(k=0)^N (k(k+2)-mu)/(N! (N+1)!),
+
+and hence r_N(mu)=0 precisely when mu=k(k+2) for some 0<=k<=N.
+Equivalently, at mu=4s(s-1), these are the compact polynomial-termination
+labels s=-k/2 or s=(k+2)/2. The first residuals are
+
+  r_0=-mu,
+  r_1=mu(mu-3)/2,
+  r_2=-mu(mu-3)(mu-8)/12.
+
+The weighted boundary flux has an exact finite product
+
+  (N+1)a_(N+1)
+    =(-mu/2) prod_(k=1)^N (1-mu/[k(k+2)]).
+
+This is a native boundary product, derived from the response recurrence.
+It is not an inserted arithmetic determinant.
+
+An analytical consequence, separate from the finite Lean proofs, is useful
+for assessing a proposed infinite boundary condition. For real mu<0,
+every factor in this product is greater than one, and
+
+  -mu/2 <= (N+1)a_(N+1) <= (-mu/2) exp(-3mu/4),
+
+because sum_(k=1)^infinity 1/[k(k+2)]=3/4 and log(1+x)<=x for x>=0.
+The normalized flux therefore converges to a strictly positive value.
+In particular, for mu=4s(s-1)=-1-4 tau^2 on Re(s)=1/2 it cannot vanish.
+This evaluates THIS boundary flux; another boundary functional or coupled
+matching operator would need its own calculation.
+
+4. The boost gives an explicit, parameter-dependent readout defect
+
+Let W_s=numberReadout(s), B=boost, e_mn=basis(m,n), and
+lambda_mn=(m+n+1)/2. The existing boost action is
+
+  B e_mn=(m+n+3)e_(m+1,n)-m e_(m-1,n).
+
+It follows that
+
+  [B,W_s]e_mn
+    =(m+n+3)(lambda_mn^(-s)-lambda_(m+1,n)^(-s)) e_(m+1,n)
+     -m(lambda_mn^(-s)-lambda_(m-1,n)^(-s)) e_(m-1,n).
+
+At m=0 the second coefficient is zero, with natural subtraction used for
+the otherwise irrelevant lower index. At the vacuum,
+
+  [B,W_s]e_00=3((1/2)^(-s)-1)e_10.
+
+This vanishes at s=0 and equals 9 e_10 at s=2. It is a calculated dyadic
+factor, not a completed Xi function. It gives a concrete starting point
+for studying coupled return and boost readouts without pretending that
+the ordinary return commutator was nonzero.
+
+The boost's parity anticommutation exchanges even and odd degree sectors,
+but does not close on a four-dimensional packet merely because there are
+two parities. For example B e_00=3 e_10 and B^2 e_00=12 e_20-3 e_00.
+The existing coupled homogeneous boost/return matrix also has its own
+calculated characteristic and generally nontrivial fourth power. Neither
+is identified with M(s) solely by its block structure.
+
+5. Verification scope
+
+ConjugateAntipodalTransfer formalizes the finite conjugate symmetry,
+actual Gram properties, parameter frame, and conditional metric transfer.
+CasimirBoundaryResidual formalizes the finite sums, truncated residual,
+termination values, and normalized finite product. BoostReadoutResidual
+formalizes the native commutator. The infinite positive-product estimate
+above is an analytical calculation and is not presented as a new Lean
+theorem. No completed arithmetic residual or zero-to-spectrum identity
+is supplied by these finite calculations.

@@ -1,0 +1,312 @@
+SHIFTED NUMBER ENERGY ON THE FULL REPRODUCTIVE MATCHING SPACE
+2026-10-26
+
+Scope
+-----
+Use the maintained noncompact kernel, its actual quarter return, the shared
+compact isotropy, and the explicitly selected observable L=M-I/2. No boost
+or additional admission equation is used. We calculate the entire four-slot
+matching subspace and its traces before comparing spectral parameters with
+complex-power exponents. The compact radial operator and infinite section
+number operator are kept on their own carriers.
+
+1. Actual sections and the completion connection
+------------------------------------------------
+For K(z,w)=(1-z1*wbar1-z2*wbar2)^(-3), the normalized monomials are
+
+ e_(m,n)=sqrt(c_(m,n))*z1^m*z2^n,
+ c_(m,n)=(m+n+2)!/(2*m!*n!),               m,n>=0.
+
+The actual section return in the carried frame is
+
+ Rf(z1,z2)=f(-z2,z1),
+ R e_(m,n)=(-1)^m e_(n,m),
+ R^2 e_(m,n)=(-1)^(m+n)e_(m,n),   R^4=I.             (1)
+
+These monomials belong to the completed RKHS. They are not asserted to be
+finite linear combinations of noncompact kernel sections. The connection
+to the actual finite content is explicit: choose 0<a<1/sqrt(2) and average
+the actual sections k_(a exp(i theta),a exp(i phi)) over the two circles:
+
+ integral_T2 exp(i(m theta+n phi))
+       k_(a exp(i theta),a exp(i phi)) dtheta dphi/(2pi)^2
+   =c_(m,n)*a^(m+n)*z1^m*z2^n
+   =sqrt(c_(m,n))*a^(m+n)*e_(m,n).                    (2)
+
+The power series converges uniformly on smaller closed balls, and the
+RKHS-valued integrand is norm-continuous on this compact torus: its norm
+differences are calculated from K(w,w), K(v,v), and K(w,v). Thus the same
+integral is a norm limit of finite section sums. Its coefficient in (2)
+is nonzero. All polynomial modes, and then their Hilbert completion, are
+obtained from the actual kernel sections in this way. The isometric R
+action and its fourth-power identity pass to these norm limits.
+
+The copied Lean Specification is stated on finite sectionSpan content.
+Equation (2) supplies the analytic completion link; it does not silently
+change that formal State type or assert a new Lean completion theorem.
+NativeMatchingNecessity proves full specified four-event closure on the
+original type, including the kernel, phase, anchor, and retained content.
+
+2. The native diagonal carrier and its exact return-energy relation
+------------------------------------------------------------------
+The determinant-one relative circle acts with weight m-n. Its invariant
+closed subspace is
+
+ D=closed span{e_r:=e_(r,r): r>=0}.
+
+It reduces the actual R and total number N=N1+N2. The previously calculated
+central energy is E=N+2I, M=E/2. On D the selected shift is
+
+ L=M-I/2=(N+I)/2,
+ L e_r=(r+1/2)e_r,      R e_r=(-1)^r e_r.             (3)
+
+L is self-adjoint on its maximal weighted-l2 domain
+sum_r (r+1/2)^2 |f_r|^2<infinity. It has compact resolvent and a polynomial
+core. Functional calculus gives the exact bounded-operator equality
+
+ R|D=exp(i*pi*(L-I/2))=-i exp(i*pi*L),
+ exp(2pi*i*L)=-I,        exp(4pi*i*L)=I.              (4)
+
+This is an actual relation of the return to the selected energy, not only
+commutation. On D, R has two signs; the full section return still has all
+four fourth-root sectors. The relative-circle projection is an explicit
+part of selecting D, not an assertion that D is the full section space.
+
+3. Exact four-component reproductive matching
+----------------------------------------------
+On D^4 let
+
+ A(x0,x1,x2,x3)=(R x3,R x0,R x1,R x2),
+ V f=(f,Rf,R^2f,R^3f)/2=(f,Rf,f,Rf)/2.
+
+R's unitarity makes V an isometry. The four links in A x=x imply exactly
+x=V f for a unique f (with f=2x0), so
+
+ ran V=ker(A-I),
+ P_match=VV*=(I+A+A^2+A^3)/4.                         (5)
+
+Thus this calculation retains four simultaneous components and all four
+links, rather than requiring Rf=f at a single event. Define the consistently
+transported energy by Lcal=diag(L,L,L,L); this is also the general
+MatchedHistoryTransport lift because [R,L]=0. On its domain,
+
+ Lcal V=V L.                                         (6)
+
+It follows constructively that a nonzero simultaneously matched energy
+channel exists exactly at one of the native energies:
+
+ exists x!=0, A x=x, Lcal x=lambda x
+   iff exists r>=0, lambda=r+1/2.                    (7)
+
+For lambda=r+1/2 the channel is explicitly
+
+ V e_r=(e_r,(-1)^r e_r,e_r,(-1)^r e_r)/2.
+
+Conversely, the first slot and the diagonal expansion prove (7), using
+the same simultaneous matching and positive Hilbert norm. This is the
+completed-carrier version of MatchedHistoryTransport's existing exact
+history-eigenmatching equivalence. No energy equation is added to the
+datum here: (7) calculates the eigenmatching of the selected operator.
+
+4. The zeta readout is a trace on this complete matching space
+-------------------------------------------------------------
+For t>0 and Re(s)>1, respectively, (5)-(6) give ordinary traces
+
+ Tr_(D^4)(P_match exp(-t Lcal))
+   =Tr_D exp(-tL)=1/(2sinh(t/2)),
+
+ Tr_(D^4)(P_match Lcal^(-s))
+   =Tr_D L^(-s)=sum_(r>=0)(r+1/2)^(-s)
+   =(2^s-1)zeta(s)=:Z_D(s).                           (8)
+
+One can verify the first equality without discarding any slot: every
+nonidentity cyclic shift A^j has zero diagonal blocks for j=1,2,3, so
+the trace of (I+A+A^2+A^3)diag(T,T,T,T)/4 is Tr(T).
+Equivalently, V identifies the whole matching subspace isometrically
+with D. This is a direct readout of the four-component matching space.
+
+The power sum in (8) converges absolutely only for Re(s)>1. At a point
+outside that domain, (2^s-1)zeta(s) denotes the continued scalar function,
+not an ordinary trace of L^(-s). The operator L^(-s) itself is defined
+diagonally for every complex s on its natural domain, and is injective:
+each coefficient (r+1/2)^(-s) is nonzero. The same remains true after
+transport by V. Consequently the zero of a continued trace does not
+produce a nullvector of the traced operator.
+
+There is also an exact all-event signed comparison. On D,
+
+ (Tr(R^j exp(-tL)))_(j=0..3)
+  =(1/(2sinh(t/2)),1/(2cosh(t/2)),
+    1/(2sinh(t/2)),1/(2cosh(t/2))),
+
+ (Tr(R^j L^(-s)))_(j=0..3)
+  =(Z_D(s),2^s beta(s),Z_D(s),2^s beta(s)), Re(s)>1. (9)
+
+The two nonzero R-sector traces are (Z_D+2^s beta)/2 and
+(Z_D-2^s beta)/2. Thus a scalar arithmetic zero zeta(s)=0 imposes, upon
+continuation, opposite sector values +2^(s-1)beta(s) and
+-2^(s-1)beta(s). No disjointness of zeta and beta zeros is asserted: a
+zeta zero alone supplies no additional identity fixing beta(s).
+
+5. The full section carrier has different multiplicities
+--------------------------------------------------------
+On the whole noncompact RKHS, L=(N+I)/2 has degree-d energy (d+1)/2
+with multiplicity d+1. Writing q=exp(-t/2), the full four heat traces are
+
+ (Tr_H(R^j exp(-tL)))_(j=0..3)
+  =(q/(1-q)^2,q/(1+q^2),q/(1+q)^2,q/(1+q^2)).        (10)
+
+Their ordinary complex-power counterparts, for Re(s)>2, are
+
+ (Tr_H(R^j L^(-s)))_(j=0..3)
+  =2^s(zeta(s-1),beta(s),eta(s-1),beta(s)).            (11)
+
+Indeed, R exchanges unequal indices, so only m=n contributes to odd
+insertions. R^2 multiplies the degree-d block by (-1)^d. These facts give
+all four entries directly; eta(s-1)=sum_n (-1)^(n-1)n^(1-s) in its
+convergent domain. The finite Fourier transform of (11) gives every
+full return-sector trace. Neither (10) nor (11) replaces the actual
+noncompact carrier by just its relative-circle invariant subspace.
+
+The full four-history matching projection similarly retains exactly this
+whole-space multiplicity if H, rather than D, is put in (5). It does not
+change the full trace into (8). The arithmetic expression (2^s-1)zeta(s)
+specifically records the identified invariant diagonal carrier.
+
+6. An actual characteristic function of the selected L
+------------------------------------------------------
+On D, L^(-2) is trace class because sum_r(r+1/2)^(-2)<infinity.
+The following Fredholm determinant is therefore well-defined:
+
+ Delta_D(lambda)=det(I-lambda^2 L^(-2))
+    =product_(r>=0)[1-lambda^2/(r+1/2)^2]
+    =cos(pi*lambda).                                (12)
+
+The product converges locally uniformly; the final equality is the
+elementary cosine product (DLMF 4.22.E2,
+https://dlmf.nist.gov/4.22.E2). This reference identifies the already
+derived product and supplies no representation or matching hypothesis.
+
+Its zero condition is exactly the corresponding squared spectral pencil:
+
+ Delta_D(lambda)=0
+   iff exists f!=0, (L^2-lambda^2)f=0
+   iff lambda=+(r+1/2) or -(r+1/2) for some r>=0.     (13)
+
+The positive values are the spectrum of L; negative values result from
+using the squared pencil and do not introduce another section carrier.
+Replacing L by its restriction of Lcal to ran(P_match) leaves (12)-(13)
+unchanged through V. This is a genuine characteristic for the selected
+energy on the actual matched histories. It is a calculated spectral
+test, not a newly proposed admission clause.
+
+Most directly, the previously calculated zeta readout controls this
+characteristic through its even moment VALUES:
+
+ log Delta_D(lambda)
+   =-sum_(k>=1) lambda^(2k) Z_D(2k)/k, |lambda|<1/2. (14)
+
+Here the logarithm is the branch equal to zero at lambda=0. Absolute
+convergence justifies summing log(1-lambda^2/lambda_r^2) term by term.
+Thus the arithmetic readout really does determine the native spectral
+characteristic, but through (14). A zero in the exponent argument s of
+Z_D(s) is not a zero in the eigenvalue argument lambda of Delta_D(lambda).
+Equations (8) and (14), rather than an assumed equality of their arguments,
+are the explicit readout-to-characteristic connection.
+
+An associated trace-class resolvent identity is
+
+ -Delta_D'(lambda)/Delta_D(lambda)
+   =Tr_D[(L-lambda)^(-1)-(L+lambda)^(-1)]
+   =pi*tan(pi*lambda),                              (15)
+
+away from the half-integer poles. Each individual resolvent is compact
+but not trace class; their displayed difference is trace class. A
+scattering operator is not defined by the return alone: no pair of
+asymptotic comparison dynamics is supplied by these calculations.
+
+7. Compact comparison and exact scope of the half-shift
+-------------------------------------------------------
+The compact cubic SECTION space has ten modes, m+n<=3. Its relative-circle
+invariant section space has only e_(0,0),e_(1,1). The same specified L has
+energies 1/2 and 3/2 there, so its finite trace is
+
+ Z_D,compact(s)=2^s+(2/3)^s=2^s(1+3^(-s)).
+
+By contrast, NativeRadialSymbol's four compact degree-PROJECTOR symbols
+are operators on the ten sections. Their calculated radial response has
+rates 1/2,1,3/2,2 after the explicit finite spectral intertwiner. That
+four-dimensional operator-symbol calculation is not the infinite section
+space D and is not the two-dimensional compact section subspace above.
+Its positive half-shift identity does not supply an unmentioned isometry
+between these distinct carriers or convert the power exponent s into
+an eigenvalue lambda.
+
+8. Exact cancellation on a packet satisfying the full specification
+--------------------------------------------------------------------
+There is also a finite example inside the actual compact cubic section
+space, retaining degree zero and all four degree-three modes. On these
+five sections L has energies 1/2,2,2,2,2, and the actual return acts on
+the four cubic modes as the calculated signed index exchange. Hence
+
+ Z_5(s)=2^s+4*2^(-s),
+ Z_5(1+i*pi/(2log2))=0.
+
+At that exponent the power-readout weights are exactly
+
+ (2i,-i/2,-i/2,-i/2,-i/2).
+
+Their sum is zero but their product is i/8, which is nonzero. The same
+five actual sections are admitted together by the full Specification.
+The readout commutes with their actual return. The twenty-dimensional
+four-history space has a matching projector of rank five, with the
+positive metric unchanged. Its projected power trace is also zero.
+The native characteristic polynomials remain
+
+ det(L-lambda I)=(1/2-lambda)(2-lambda)^4,
+ det(I-zR)=(1-z)(1+z^2)^2,
+ det(I-z A_history)=(1-z^4)^5.
+
+This is a concrete example of trace cancellation and exact reproductive
+matching holding simultaneously, without a new nullvector of the traced
+operator. It tests the proposed inference from trace vanishing; it does
+not assert a fact about any particular zero of the infinite Riemann zeta
+function. The exact complex weights, literal section identification,
+full Specification, and transported readout are recorded in the new
+ShiftedNumberMatching module; the logarithmic exponent formula above is
+the elementary analytic evaluation producing those weights.
+
+Conclusion and verification
+---------------------------
+The complete reproductive history has an explicit isometric matching
+space. The shifted energy satisfies the native return law (4), and the
+zeta expression (8) is exactly its trace on that full matching space.
+The characteristic and resolvent of this same selected energy are
+calculated in (12)-(15), with actual half-integer channels (7).
+
+An arithmetic zero gives a zero of the continued scalar moment in (8),
+and the sector balance recorded in (9). These computations neither
+produce a new nonzero channel labelled by that exponent nor assume
+that none could be obtained from some further derived construction.
+They specify the exact parameter roles and the actual spectral relation
+already present in the full coupled return.
+
+The existing NativeMatchingNecessity, NativeReturnResolvent,
+FourSlotHistory, and MatchedHistoryTransport modules prove the native
+finite-content closure and algebraic history identities used above.
+The new HilbertPolya/ShiftedNumberMatching.lean records the number-energy
+identity, actual return commutation, coefficientwise eigenmatching,
+injectivity of every complex-power readout, and the same properties on
+four-component histories. It identifies the finite five-mode example
+with actual compact sections satisfying the full Specification.
+
+The completion argument, unbounded diagonal operator domains, ordinary
+traces, and infinite characteristic product here are analytic calculations,
+not claims of new Lean theorems about completed operator domains. The
+script scripts/check_shifted_number_matching.py passes 287 exact checks:
+degree-block identities for d=0..9, the literal five-mode and twenty-slot
+history matrices, and finite spectral/log-characteristic coefficients.
+Eight additional floating product comparisons use an analytically derived
+tail bound; these diagnostics are not interval-certified infinite proofs.
+The verification report is verification/shifted-number-matching-diagnostics.json.
+The paper baseline and manuscript remain unchanged.

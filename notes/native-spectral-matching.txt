@@ -1,0 +1,178 @@
+Spectral matching derived from reproductive section transport
+=============================================================
+2026-10-25
+
+Result
+------
+For the actual one-event section return R_s, the reduced matching function is
+
+  Delta(lambda)=lambda^4-1.
+
+Its vanishing characterizes the existence of a nonzero phase-matched section,
+R_s f=lambda f. The compact ten-section determinant retains multiplicities:
+
+  D_+(lambda)=(lambda^2-1)^2 (lambda^2+1)^3.
+
+The derivation below starts with the existing full reproductive specification.
+The variable lambda is the multiplier in a one-event eigencomponent equation;
+it is not the carried determinant phase or an assumed dilation frequency. Arbitrary content remains admitted and decomposes into
+the four matching sectors; admission is not replaced by an eigenvector clause.
+
+1. Extract the same operator at consecutive events
+-------------------------------------------------
+The finite expansion law in ReproductiveSpecificationSymmetry.Specification
+and its unique output identify the produced section as
+
+  R_s f(z)=f(Q_s^* z),    R_s k_w=k_(Q_s w),
+  Q_s=stateGenerator(s).
+
+The existing frame calculation gives Q_s^2=-I, and the successor regenerates
+Q_s. Thus R_(s_next)=R_s, R_s^2 f(z)=f(-z), and R_s^4=I on the entire retained
+section span. These facts are derived from admission and the implemented
+return; no polynomial relation is supplied as an extra spectral premise.
+
+NativeReturnResolvent.returnOperator is this actual sectionTransport linear
+map. returnOperator_content and returnOperator_regenerated bind it to the
+successive outputs. The specification-only endpoint
+specified_eigenmatching_polynomial_zero starts from Specification s (k,t)
+and identifies the actual content action by output uniqueness.
+
+2. Derive the matching function by eliminating the four events
+--------------------------------------------------------------
+For the spectral pencil L_s(lambda)=lambda I-R_s, define
+
+  N_s(lambda)=lambda^3 I+lambda^2 R_s+lambda R_s^2+R_s^3.
+
+Multiplication cancels every intermediate transport term:
+
+  L_s(lambda) N_s(lambda)=N_s(lambda) L_s(lambda)
+    =lambda^4 I-R_s^4=(lambda^4-1)I.
+
+Consequently the exact inverse off the roots is
+
+  (lambda I-R_s)^(-1)
+    =[lambda^3 I+lambda^2 R_s+lambda R_s^2+R_s^3]/(lambda^4-1).
+
+If f is nonzero and L_s(lambda)f=0, applying N_s yields
+(lambda^4-1)f=0, so Delta(lambda)=0. This proves necessity from the actual
+transport, not from a chosen trace. The two inverse identities also show
+that the spectral pencil has no unaccounted singularity away from these roots.
+
+The Lean theorem is algebraic on sectionSpan, whose labels range over all
+of C^2. For the noncompact Hilbert-space interpretation, first restrict the
+labels and evaluation points to the unit ball. Q_s preserves this ball, and
+exact kernel invariance makes R_s an isometry on its positive coherent-section
+span, with inverse R_s^3. This restricted action extends to a unitary on the
+Bergman RKHS completion. The compact positive kernel uses its cubic section
+space. The algebraic proof does not equip the larger noncompact label span
+with a positive inner product.
+The displayed inverse remains bounded there because it is a finite polynomial
+in a bounded operator divided by a nonzero scalar. No infinite determinant,
+trace-class property, or regularization is required for this resolvent.
+
+3. Sufficiency from actual retained sections
+--------------------------------------------
+Take a unit carried anchor u and the normalized section h at r u, 0<r<1.
+The constructed companion satisfies <u,Q_s u>=0. Put h_j=R_s^j h and x=r^2.
+Direct evaluation of the unchanged kernels gives the orbit Gram matrix
+
+  G=circ(1,a,b,a),
+  a_+=(1+x)^(-3),   a_-=(1-x)^3,
+  b=((1-x)/(1+x))^3.
+
+Its eigenvalues are 1+2a+b, 1-b, 1-2a+b, 1-b. They are positive since
+
+  1-b=2x(3+x^2)/(1+x)^3,
+  1-2a_++b=6x^2/(1+x)^3,
+  1-2a_-+b=2x^2(x^4-3x^2+6)/(1+x)^3,
+  x^4-3x^2+6=(x^2-3/2)^2+15/4.
+
+Hence these four actual sections are independent. For lambda^4=1, set
+
+  f_lambda=(1/4) sum_(j=0)^3 lambda^(-j) h_j.
+
+The cyclic transport gives R_s f_lambda=lambda f_lambda; independence gives
+f_lambda!=0. This proves sufficiency on both compact and noncompact carriers.
+Equivalently the four operators
+
+  P_lambda=(1/4) sum_(j=0)^3 lambda^(-j) R_s^j
+
+are mutually orthogonal projections, sum to I, and satisfy
+R_s P_lambda=lambda P_lambda. The monic minimal polynomial is therefore
+exactly Delta, not merely a polynomial that annihilates a smaller spectrum.
+
+In the canonical frame, the half-anchor orbit used for explicit Lean witnesses
+has labels (1/2,0),(0,-1/2),(-1/2,0),(0,1/2). Its unnormalized kernel Gram row is
+
+  compact:     (125/64,1,27/64,1),
+  noncompact:  (64/27,1,64/125,1).
+
+These evaluations exhibit nonzero eigenvectors without assuming a rank or
+nondegeneracy premise. The arbitrary-frame transfer is also formalized: the
+calculated unitary frame F_s=[u,companion] gives Q_s=F_s J F_s^*, and its
+section pullback intertwines the canonical and actual returns while preserving
+nonzeroness. actual_matching_iff_of_admitted covers every admitted state.
+
+4. Full compact carrier and full noncompact section space
+----------------------------------------------------------
+On all ten compact cubic sections, inverse pullback in label eigen-coordinates
+acts on z0^a z1^b by (-i)^a i^b for a+b<=3. The multiplicities of
+(1,-1,i,-i) are (2,2,3,3), respectively. Thus
+
+  D_+(lambda)=(lambda-1)^2(lambda+1)^2(lambda-i)^3(lambda+i)^3.
+
+CompactMatchingCriterion proves directly on sectionSpace that
+nonzero pointwise pullback matching is equivalent to D_+(lambda)=0,
+equivalently lambda^4=1. The result uses the derived ten-dimensional
+coefficient equivalence and all ten monomials.
+
+In the noncompact Bergman completion, the same pullback phases occur on
+all monomials with arbitrary nonnegative a,b, so each root has infinite
+multiplicity. The bounded return operator still has exactly four spectral
+values. Delta is its reduced spectral matching polynomial, not a purported
+ordinary determinant of an infinite-dimensional operator.
+
+5. The scalar evaluation of the resolvent is also native
+--------------------------------------------------------
+For the normalized retained marker at w=r u from section 3, use the linear
+evaluation functional ell_w(f)=f(w)/sqrt(K(w,w)). Then
+
+  ell_w((lambda I-R_s)^(-1)h)
+    =(lambda^3+a lambda^2+b lambda+a)/(lambda^4-1).
+
+This evaluation formulation avoids an inner-product convention choice.
+Every numerator coefficient is a maintained-kernel evaluation at an actual
+event. This differs from setting a trace to zero: the matching roots are
+singularities of the resolvent, equivalently zeros of its matching denominator.
+The positive orbit weights ensure that none of the four poles cancels.
+
+6. Interpretation for the Hamiltonian question
+----------------------------------------------
+If lambda=exp(-i E) labels a one-event phase, Delta=0 reads exp(-4i E)=1.
+It implies E in (pi/2) Z for real E and excludes nonreal E in this phase
+parameterization. The return fixes E only modulo 2pi. It does not select a
+unique self-adjoint logarithm, nor identify this E with the noncompact boost
+Hamiltonian. The latter has its separately calculated action.
+
+This is a derived spectral matching function for the actual reproductive
+event. The expression contains no arithmetic-zero identification. To pursue
+the arithmetic question, the next identity must connect a quantity generated
+by the full reproductive construction to the relevant matching pencil; a
+chosen scalar readout cannot substitute for that identity. The calculation
+does not claim to exhaust every possible construction from the full datum.
+
+Verification
+------------
+NativeReturnResolvent: actual state-generated linear map and regeneration,
+two/four-event identities, both polynomial products and inverse identities,
+nonzero eigenmatching necessity, and a full-specification wrapper.
+CompactMatchingCriterion: necessary-and-sufficient matching on the full
+compact cubic section space, including its actual pointwise pullback.
+NativeCoherentMatching: literal maintained-kernel evaluations, nonzero
+coherent-section witnesses, and matching equivalence for both signs and
+every admitted state via the calculated carried-frame intertwining.
+
+scripts/check_native_spectral_matching.py independently checks 368 identities
+over rational complex numbers, including literal kernel evaluations for
+both signs, nonzero witnesses, kernel-metric projectors and both inverse
+products. These finite diagnostics do not replace the general Lean proofs.

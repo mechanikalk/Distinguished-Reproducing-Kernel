@@ -1,0 +1,13 @@
+import HilbertPolya.CoupledBoostMatrix
+
+#print axioms HilbertPolya.CoupledBoostMatrix.coupled_entries
+#print axioms HilbertPolya.CoupledBoostMatrix.quarter_fourth
+#print axioms HilbertPolya.CoupledBoostMatrix.quarter_rotates_boost
+#print axioms HilbertPolya.CoupledBoostMatrix.coupled_fourth
+#print axioms HilbertPolya.CoupledBoostMatrix.boostOne_inverse
+#print axioms HilbertPolya.CoupledBoostMatrix.boostTwo_inverse
+#print axioms HilbertPolya.CoupledBoostMatrix.coupled_characteristic
+#print axioms HilbertPolya.CoupledBoostMatrix.coupled_det_one
+#print axioms HilbertPolya.CoupledBoostMatrix.coupled_fourth_trace
+#print axioms HilbertPolya.CoupledBoostMatrix.signedHeatBoost_characteristic
+#print axioms HilbertPolya.CoupledBoostMatrix.signedHeatBoost_det

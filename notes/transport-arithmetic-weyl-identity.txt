@@ -1,0 +1,107 @@
+NATIVE BOOST VACUUM RESOLVENT AND POSITIVITY
+2026-10-25
+
+The filename is retained for existing repository links. This note now
+records only the resolvent calculated from the actual kernel vacuum and
+its positive spectral measure. No arithmetic logarithmic derivative or
+additional operator coupling is part of the active calculation.
+
+1. Same-carrier input and domain
+--------------------------------
+Use the degree-three noncompact kernel and the already selected geometric
+boost U(t)=exp(i t H). On the normalized vacuum Omega=1,
+
+  <Omega,U(t)Omega>=sech^3(t),
+  dnu_3(gamma)=(1+gamma^2)/(4 cosh(pi gamma/2)) dgamma.
+
+The full boost is the direct sum of the transverse channels p=ell+3;
+the vacuum belongs to p=3. Its spectral domain consists of functions whose product with the real
+spectral coordinate is square integrable. Here z is the complex energy
+variable of this resolvent.
+
+The actual return R acts on the same full carrier. Its half-return
+P=R^2 satisfies P=P*=P^(-1), P Omega=Omega and P H P=-H, including
+domain invariance. The selected boost is a kernel symmetry; it has not
+been identified with a nonzero time step of the discrete successor.
+
+2. Exact boost resolvent from the kernel
+---------------------------------------
+For Im z>0 define
+
+  m_3(z)=<Omega,(H-z)^(-1)Omega>
+        =integral_R dnu_3(gamma)/(gamma-z).
+
+The scalar resolvent identity
+
+  1/(gamma-z)=i integral_0^infinity exp(i(z-gamma)t) dt
+
+and the vacuum coefficient give
+
+  m_3(z)=i integral_0^infinity exp(i z t) sech^3(t) dt.       (1)
+
+Fubini is justified by exp(-Im(z)t) and nu_3(R)=1. More generally,
+
+  m_p(z)=i 2^(p-1) B_(1/2)((p-i z)/2,(p+i z)/2),
+
+using the incomplete-beta integral over [0,1/2]. This follows by
+u=exp(-2t) and then v=u/(1+u). The time integral continues
+holomorphically to Im z>-p; this is continuation of the UPPER resolvent,
+not the physical lower-half-plane resolvent across its spectral cut.
+
+Let psi=Gamma'/Gamma. Expanding sech(t) and grouping consecutive
+terms, or evaluating its integral, gives
+
+  m_1(z)=(i/2)[psi((3-i z)/4)-psi((1-i z)/4)].
+
+Since (sech^p t)''=p^2 sech^p t-p(p+1)sech^(p+2)t,
+two integrations by parts give
+
+  p(p+1)m_(p+2)(z)=(p^2+z^2)m_p(z)+z.
+
+In particular the actual degree-three answer is
+
+  m_3(z)=z/2+(i(1+z^2)/4)
+                [psi((3-i z)/4)-psi((1-i z)/4)].            (2)
+
+All displayed formulas agree on Im z>0. Apparent singularities canceled
+by the recurrence are interpreted by analytic continuation.
+
+3. The positivity identity that actually follows from transport
+--------------------------------------------------------------
+Subtract the two Cauchy kernels in (1). For Im z, Im w>0,
+
+  [m_3(z)-conj(m_3(w))]/[z-conj(w)]
+    =integral_R dnu_3(gamma)/[(gamma-z)(gamma-conj(w))].      (3)
+
+The right side is a Gram kernel. Its matrices are positive semidefinite
+for every finite set of upper-half-plane points. At w=z this gives
+
+  Im m_3(z)=Im z ||(H-z)^(-1)Omega||^2 > 0.                 (4)
+
+This is the native Herglotz property. It is a genuine consequence of
+self-adjoint transport and the positive kernel measure.
+
+The physical upper boundary values are explicitly
+
+  Im m_3(x+i0)=pi(1+x^2)/(4 cosh(pi x/2))>0.                (5)
+
+They are smooth for every real x. The upper continuation is holomorphic
+through the real axis as far as Im z>-3. The physical lower resolvent
+is m_3^-(z)=conj(m_3^+(conj(z))); the two real boundary values differ by
+2 pi i dnu_3/dx. This is continuous spectrum, not a pole at each real
+frequency.
+
+4. Exact half-return conjugacy
+-------------------------------
+For P=R^2 the actual kernel action gives PHP=-H and P1=1. Thus
+
+ P U(t)P=U(-t),       (P U(t))^2=I.
+
+These are identities on the native Hilbert carrier with the generator
+domain transported by P. In vacuum-normalized spectral coordinates P
+is ordinary frequency reflection. No additional phase normalization or
+arithmetic spectral relation is imposed.
+
+The native vacuum resolvent has m_3(i)=i/2 and
+m_3(iy)=i/y-3i/y^3+O(y^(-5)), from the actual probability measure and
+its moments 3 and 33. These estimates concern this vacuum readout alone.

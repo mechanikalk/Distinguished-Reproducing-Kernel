@@ -1,0 +1,158 @@
+BOUNDARY DILATION: HILBERT MEASURE AND DOMAIN
+2026-10-25
+
+The operator under discussion is
+
+  H_N = -i (x partial_x + y partial_y + 2u partial_u + 2).
+
+Here x,y,u are the three real Heisenberg boundary coordinates. The symbol
+Y below denotes the positive interior height, so it is never confused with
+the horizontal boundary coordinate y. This note derives H_N on its natural
+Hilbert space. It does not identify it with the formal response-jet
+Hamiltonian or with the holomorphic Bergman boost without an intertwiner.
+
+1. The measure determines the constant term
+-------------------------------------------
+Let N=R^3 with Heisenberg Haar measure dmu=dx dy du. The dilations are
+
+  delta_t(x,y,u)=(e^t x,e^t y,e^(2t)u).
+
+Their Jacobian is e^(4t). Thus the homogeneous dimension is Q=1+1+2=4,
+even though the ordinary real manifold dimension of N is three.
+On L2(N,dmu), define
+
+  (V_t f)(x,y,u)=e^(2t)f(delta_t(x,y,u)).
+
+A direct change of variables gives ||V_t f||_2=||f||_2. The inverse is
+V_(-t), and V_t V_v=V_(t+v). Strong continuity follows first for compactly
+supported continuous functions by dominated convergence and then for L2
+by density and the isometry property.
+
+Write E=x partial_x+y partial_y+2u partial_u. Its divergence is four.
+Integration by parts on smooth compactly supported functions gives
+
+  E*=-E-4,              (E+2)*=-(E+2).
+
+The half-density correction is therefore +Q/2=+2. It is required by this
+measure and these dilation weights; it is not a free potential.
+
+The sign convention is explicit:
+
+  V_t=exp(i t H_N),       H_N=-i(E+2).
+
+If the convention U_t=exp(-i t H_N) is preferred, the same Hamiltonian
+instead generates
+
+  U_t f=e^(-2t)f(delta_(-t)(x,y,u)).
+
+Using exp(-itH_N) together with the positive-dilation formula for V_t would
+reverse the sign incorrectly.
+
+2. An explicit self-adjoint domain, not just formal symmetry
+-----------------------------------------------------------
+Choose the homogeneous radius
+
+  r(x,y,u)=((x^2+y^2)^2+u^2)^(1/4),
+  Sigma={r=1}.
+
+The origin has Haar measure zero. For n!=0 there are unique ell=log r(n)
+and omega in Sigma with n=delta_ell(omega). Define the angular measure
+sigma by the polar disintegration
+
+  dmu(n)=r^3 dr dsigma(omega)=e^(4ell) dell dsigma(omega).
+
+Then
+
+  (Wf)(ell,omega)=e^(2ell)f(delta_ell(omega))
+
+is a unitary map from L2(N,dmu) to L2(R x Sigma,dell dsigma). Direct
+differentiation shows
+
+  W V_t W^(-1) g(ell,omega)=g(ell+t,omega),
+  W H_N W^(-1)=-i partial_ell.
+
+Consequently the precise self-adjoint domain is
+
+  Dom(H_N)=W^(-1){g in L2(R;L2(Sigma)):
+                  partial_ell g exists weakly and belongs to L2}.
+
+Equivalently, under the Fourier transform in ell, the domain consists of
+g_hat for which lambda*g_hat is square-integrable, and H_N is real
+multiplication by lambda. Smooth compactly supported functions on
+R x Sigma form a core; their inverse images are smooth functions supported
+in compact annuli in N. Thus C_c^infinity(N\{0}) is an essential
+self-adjointness core. The origin is ell=-infinity, not a finite endpoint
+at which a boundary condition must be chosen.
+
+This realization has spectrum R, purely absolutely continuous, with
+angular multiplicity L2(Sigma). It has no nonzero L2 eigenvectors:
+(lambda-lambda0)g_hat=0 confines support to a Lebesgue-null singleton.
+The formal homogeneous eigenmodes
+
+  f_lambda(r,omega)=r^(-2+i lambda)h(omega)
+
+satisfy H_N f_lambda=lambda f_lambda, but are generalized eigenfunctions,
+not normalizable vectors. Self-adjointness is earned by the unitary map
+and domain above; it does not follow merely from bounded RKHS evaluation.
+
+3. Which measures this expression does and does not use
+-------------------------------------------------------
+Boundary Heisenberg Haar measure is ordinary dx dy du in these coordinates.
+It is not the invariant interior Bergman volume. With interior height
+Y>0, that invariant volume has the form
+
+  dvol_CH2 = c Y^(-3) dY dx dy du.
+
+The joint interior isometry acts as
+
+  (x,y,u,Y) -> (e^t x,e^t y,e^(2t)u,e^(2t)Y).
+
+Its Jacobian cancels the weight Y^(-3), so the full interior vector field
+E+2Y partial_Y is divergence-free. The unweighted scalar pullback on this
+interior L2 space therefore has infinitesimal generator
+-i(E+2Y partial_Y), with no additional +2. Freezing a horosphere is not
+restriction to a subspace invariant under that interior dilation.
+
+The invariant volume on CH2 is also different from the Euclidean d4z
+measure used to realize the standard holomorphic Bergman RKHS on the ball.
+Its degree-three automorphy multiplier produces the previously calculated
+holomorphic boost expression. A scalar boundary L2 representation and
+that holomorphic Hilbert representation cannot be identified solely from
+sharing the same base group.
+
+For a different boundary density w(n)dmu(n), the divergence is
+4+E(log w). The symmetric first-order expression is therefore
+
+  -i[E+2+(1/2)E(log w)].
+
+This includes the density obtained by a Cayley chart from a compact
+boundary sphere. Multiplication by sqrt(w) conjugates it to H_N. Dropping
+the density while keeping the same unweighted formula would change the
+Hilbert-space statement.
+
+4. What quadratic return and trace zero imply on their own
+----------------------------------------------------------
+For a complex n x n matrix Q with Q^2=-I, the minimal polynomial divides
+X^2+1, which has distinct roots. Thus Q is diagonalizable with eigenvalues
+i and -i. If their multiplicities are p and q, then
+
+  n=p+q,              tr Q=i(p-q).
+
+Trace zero forces p=q and therefore even n; it does not force n=2.
+The explicit matrix diag(i,i,-i,-i) is skew-adjoint, trace zero, and squares
+to -I in dimension four. The same balanced direct sum exists in every
+positive even dimension. For a real carrier, Q^2=-I already makes its real
+dimension even and forces trace zero.
+
+The existing dimension-two selection requires its other established
+conditions, such as the generated pair-carrier restriction or the full
+anchor-stabilizer covariance used by the corresponding selection theorem.
+This elementary audit does not reopen those results; it prevents using
+only adjointness, the quadratic, and trace zero as a replacement proof.
+
+Verification scope
+------------------
+The measure, conjugacy, domain, and finite-matrix calculations above are
+explicit analytic derivations, not newly verified Lean global-domain
+results. The boundary L2 carrier is not silently identified with the
+holomorphic Bergman carrier.

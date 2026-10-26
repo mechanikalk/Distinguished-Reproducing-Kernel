@@ -1,0 +1,268 @@
+NATIVE SECTION RETURN CHARACTERISTIC AND FINITE PERIODIZATION
+2026-10-25
+
+1. Diagonalize the actual two-dimensional label return
+=====================================================
+For the admitted constructed state, the same Q is skew-Hermitian, has Q^2=-I,
+and is traceless on its complex two-dimensional label carrier. Hence a unitary
+choice of eigenbasis gives
+
+  Q=diag(i,-i),
+  Q(t)=exp(t pi Q/2)=diag(exp(i theta),exp(-i theta)),
+  theta=pi t/2.
+
+This is a coordinate diagonalization, not a change of return. The homogeneous
+matrix diag(Q(t),1) lies in the shared origin-fixing subgroup. Its compact
+section action is the cubic symmetric-power action, with the dual convention
+appropriate to section functions. We fix that convention explicitly:
+
+  (R_3(t)f)(z)=f(Q(t)^(-1)z).
+
+The bare kernel identity makes this pullback unitary in the actual feature
+pairing, and the existing lift theorem gives R_3(t)k_w=k_(Q(t)w).
+
+For the monomial z_0^a z_1^b, with a+b<=3,
+
+  R_3(t)(z_0^a z_1^b)=exp(-i theta(a-b)) z_0^a z_1^b,
+  H_3(z_0^a z_1^b)=(pi/2)(a-b) z_0^a z_1^b.
+
+This H_3 is inherited by differentiating the same return interpolation.
+An arbitrary logarithm of the discrete matrix R_3 would not fix these integer
+weights; the existing Q(t) interpolation does fix them. Using the direct
+symmetric-power convention reverses all weights and leaves every multiplicity
+and characteristic polynomial below unchanged.
+
+The ten monomials are exactly the baseline's firstDegree/secondDegree list:
+
+  index       0  1  2  3  4  5  6  7  8  9
+  first a     0  1  2  3  0  1  2  0  1  0
+  second b    0  0  0  0  1  1  1  2  2  3
+  a-b         0  1  2  3 -1  0  1 -2 -1 -3
+
+The kernel coefficients are [1,3,3,1,3,6,3,3,3,1]. Dividing polynomial
+coefficients by their square roots gives the baseline's Euclidean feature
+coordinates. This positive diagonal normalization does not change the above
+diagonal action, so H_3 is self-adjoint in the actual calculated pairing.
+
+2. Exact compact characteristic polynomials and traces
+======================================================
+Let h_3=(2/pi)H_3. Its full eigenvalue multiplicity table is
+
+  k                 -3 -2 -1  0  1  2  3
+  multiplicity        1  1  2  2  2  1  1.
+
+Consequently
+
+  det(xI-h_3)=x^2(x^2-1)^2(x^2-4)(x^2-9)
+             =x^10-15x^8+63x^6-85x^4+36x^2.
+
+At one event, R_3=exp(-iH_3). Its eigenvalues and multiplicities are
+
+  eigenvalue          1  -1   i  -i
+  multiplicity        2   2   3   3,
+
+and hence
+
+  det(lambda I-R_3)=(lambda-1)^2(lambda+1)^2(lambda-i)^3(lambda+i)^3
+                   =(lambda^2-1)^2(lambda^2+1)^3,
+  det(I-zR_3)=(1-z^2)^2(1+z^2)^3,
+  det R_3=1.
+
+The four traces Tr(R_3^j), j=0,1,2,3, are exactly 10,0,-2,0. The continuous
+character of this same return interpolation is
+
+  Tr R_3(t)=2+4cos(theta)+2cos(2theta)+2cos(3theta), theta=pi t/2.
+
+In particular R_3^4=I but R_3^2 is NOT -I on all ten sections. It acts on a
+degree-n monomial by (-1)^n. The quadratic Q^2=-I is a label-carrier identity;
+applying the cubic functor retains the fourth-order return while producing
+the additional section weights calculated above. No inconsistency occurs.
+
+The spectrum of H_3^2 has 0 with multiplicity 2, pi^2/4 with multiplicity 4,
+pi^2 with multiplicity 2, and 9pi^2/4 with multiplicity 2. Therefore any finite
+characteristic construction using H_3^2 has these explicitly known factors.
+There is no arithmetic zero sequence hidden in this finite determinant.
+This last statement describes this computed finite operator, not a restriction
+on what the complete reproductive dynamics might supply in another sector.
+
+3. The actual 100-dimensional section-pair observables
+=====================================================
+The copied coherent-symbol module proves dim End(sectionSpace)=100. On this
+carrier the inherited return is conjugation A -> R_3 A R_3^(-1), and its
+Hamiltonian is the commutator A -> H_3 A-A H_3. The matrix units give integer
+weights k-l from the ten section weights. Their multiplicities are
+
+  weight          0  +/-1 +/-2 +/-3 +/-4 +/-5 +/-6
+  multiplicity   16    14   12    8    5    2    1  (for each sign).
+
+These add to 100. The one-event conjugation operator has eigenvalues
+1,-1,i,-i with multiplicities 26,26,24,24. Its exact characteristic polynomial
+is therefore
+
+  (lambda^2-1)^26(lambda^2+1)^24.
+
+Its character is |Tr R_3(t)|^2. The observable carrier is the operator space
+of the ten sections, as proved in the copied sources; it is not being renamed
+as either the ten section space or the full scalar L2 space of CP2.
+
+4. The same return on all noncompact holomorphic degrees
+========================================================
+The maintained noncompact kernel is
+
+  K_-(z,w)=(1-z_0 conjugate(w_0)-z_1 conjugate(w_1))^(-3).
+
+Its convergent Taylor expansion on the ball is
+
+  K_-(z,w)=sum_(a,b>=0) c^-_(a,b) z_0^a z_1^b conjugate(w_0^a w_1^b),
+  c^-_(a,b)=(a+b+2)!/(2 a! b!).
+
+The normalized monomials e^-_(a,b)=sqrt(c^-_(a,b)) z_0^a z_1^b are an
+orthonormal basis for this kernel Hilbert space. The same inverse pullback has
+
+  R_-(t)e^-_(a,b)=exp(-i theta(a-b))e^-_(a,b),
+  H_-^ell e^-_(a,b)=(pi/2)(a-b)e^-_(a,b).
+
+Its maximal diagonal domain is the set of coefficient sequences with
+sum_(a,b)(a-b)^2 |f_(a,b)|^2 finite. This gives a self-adjoint elliptic section
+Hamiltonian on the noncompact Bergman carrier. Its spectrum is (pi/2)Z, with
+infinite multiplicity at each weight: a-b=k permits all pairs
+(a,b)=(max(k,0)+j,max(-k,0)+j), j>=0.
+
+It still obeys R_-(4)=I. The noncompact base does not change an elliptic
+subgroup into a hyperbolic one. H_-^ell is the lifted actual quarter-event
+generator; the separate H_partial dilation in the previous work comes from a
+different Lie algebra element and has a different spectral problem.
+
+A natural diagnostic is to retain the monomial degree N=a+b and introduce
+0<r<1. The operator r^N is positive trace class, with trace (1-r)^(-2), and
+commutes with this return. This is an Abel regulator, not an additional datum
+coupling or a newly selected physical parameter. Absolute summation gives
+
+  Tr[r^N R_-(t)]
+    =sum_(a,b>=0) r^(a+b) exp(-i theta(a-b))
+    =1/[(1-r exp(-i theta))(1-r exp(i theta))]
+    =1/(1-2r cos(theta)+r^2).
+
+Equivalently, each weight k contributes r^|k|/(1-r^2). At successive event
+times j=1,2,3,4 these traces are
+
+  1/(1+r^2),  1/(1+r)^2,  1/(1+r^2),  1/(1-r)^2.
+
+Their r -> 1^- limits are 1/2,1/4,1/2,+infinity. The finite nonidentity
+limits are Abel values; they are not ordinary traces of the unitary operators.
+This exact character follows from the actual monomial section expansion. It
+contains no prime or Gaussian-lattice input and does not require a Fredholm
+ansatz.
+
+5. A concrete common compact/noncompact elliptic sector
+======================================================
+The degree<=3 polynomial subspace of the noncompact kernel space is reducing
+for Q(t). It has the same ten exponent pairs as the compact section carrier.
+The two metrics are already fixed by the respective kernels:
+
+  c^+_(a,b)=3!/[a! b! (3-a-b)!],
+  c^-_(a,b)=(a+b+2)!/[2a! b!].
+
+Mapping each normalized compact monomial to the corresponding normalized
+noncompact monomial gives an explicit unitary map S for these finite sectors.
+On raw homogeneous degree-n polynomials it is multiplication by
+
+  sqrt(c^-_(a,b)/c^+_(a,b))
+     =sqrt((n+2)!(3-n)!/12)
+     =1,1,sqrt(2),sqrt(10), respectively for n=0,1,2,3.
+
+This S intertwines the actual elliptic Q(t) pullbacks and their Hamiltonians.
+The multiplier depends only on total degree, so it also intertwines the full
+origin-fixing U(2) action on these finite polynomial sectors. It is derived
+from the two kernel expansions rather than from an arithmetic model.
+
+This is an equality of the indicated unitary representations after their
+calculated metric normalization. It is not equality of the bare compact and
+noncompact kernels or of their coherent vectors with the same labels. The
+degree<=3 noncompact subspace is also not claimed invariant under hyperbolic
+boosts: those weighted fractional transformations mix polynomial degrees.
+Consequently this explicit S supplies the common elliptic sector, with its
+exact finite determinant, without claiming a full compact/noncompact boost
+equivalence.
+
+6. The actual coherent marker orbit and its scalar resolvent
+===========================================================
+There is also a smaller characteristic problem intrinsic to a single actual
+marker. Take the carried unit anchor u and its companion return Qu, for which
+the constructed frame gives <u,Qu>=0 and Q^2u=-u. For a retained radius
+0<r<1, put x=r^2 and let h be the normalized kernel section at r u. Both
+maintained kernels give the four normalized sections h_j=R^j h, j=0,1,2,3.
+
+Their common circulant Gram pattern is (1,a,b,a), where
+
+  b=((1-x)/(1+x))^3,
+  a_+=(1+x)^(-3),
+  a_-=(1-x)^3.
+
+These values come directly from overlaps r^2,0,-r^2,0 of the four labels;
+there is no arithmetic seed. The spectral weights for eigenvalues 1,-i,-1,i
+are respectively
+
+  p_0=(1+2a+b)/4, p_1=(1-b)/4,
+  p_2=(1-2a+b)/4, p_3=(1-b)/4.
+
+They are all positive for 0<x<1. For example, p_2 is
+
+  p_2^+=3x^2/[2(1+x)^3],
+  p_2^-=x^2(6-3x^2+x^4)/[2(1+x)^3].
+
+Thus this coherent cyclic carrier has dimension four, its exact return
+characteristic polynomial is z^4-1, and its scalar resolvent is
+
+  <h,(zI-R)^(-1)h> = (z^3+a z^2+b z+a)/(z^4-1),  z^4 != 1.
+
+This is a resolvent calculated from the same kernel and marker. Its four
+weights vary with the marker radius and the compact sign, while the return
+eigenvalues are fixed. It is not the characteristic polynomial of the whole
+ten-dimensional compact carrier, whose multiplicities were calculated in
+section 2. At r=0 the orbit collapses to the constant section, which is why
+the nonzero-marker condition is stated explicitly.
+
+7. Periodization supplied by the actual reproductive event
+==========================================================
+The event operator itself satisfies R^4=I. Its native periodization is the
+finite cyclic Fourier decomposition. Define, for m=0,1,2,3,
+
+  P_m=(1/4) sum_(j=0)^3 i^(mj) R^j.
+
+These are the orthogonal spectral projections for eigenvalue i^(-m):
+
+  sum_m P_m=I,  P_m P_n=0 (m!=n),  R P_m=i^(-m)P_m.
+
+In particular, for every positive integer N,
+
+  sum_(j=0)^(4N-1) R^j=4N P_0.
+
+The normalized full-period average is exactly P_0, without a limiting argument.
+The unnormalized sum grows on the invariant component. This is the
+periodization that is directly supplied by iterating the established return.
+The same finite projections apply on the noncompact holomorphic carrier.
+Their ranges there have infinite multiplicities, consistently with the
+all-degree count in section 4. The Abel regulator records those multiplicities
+while the actual event periodization remains the same four-term operation.
+
+Validation and interpretation
+=============================
+The counts and integer polynomial products were independently evaluated from
+the ten actual firstDegree/secondDegree pairs using exact integer arithmetic.
+The kernel norm ratios were checked as exact rational squares. The infinite
+character formula is a product of two absolutely convergent geometric series
+for 0<r<1. No sampling of arithmetic zeros or fitted spectral spacing enters.
+
+The finite compact calculation is formalized directly against the copied
+baseline definitions in HilbertPolya/CompactReturnSpectrum.lean. This note states
+the analytic Hilbert-space interpretations and all-degree comparison; it does
+not claim those analytic extensions have already been formalized in Lean.
+
+The coherent-orbit Gram and resolvent follow by four exact kernel evaluations
+and the polynomial identity (zI-R)(z^3I+z^2R+zR^2+R^3)=(z^4-1)I. The cyclic
+projection identities follow by finite sums of fourth roots of unity.
+
+The retained outputs are the finite cubic determinant, positive coherent
+return Gram, finite event resolvent, native C4 projections and the
+all-degree holomorphic character. No external periodization is attached.

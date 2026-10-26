@@ -1,0 +1,194 @@
+ACTUAL RETURN SECTORS AND THE SIGNED HEAT PAIRING
+2026-10-25
+
+The normalized finite-carrier Hamiltonian iQ has a bare section lift S
+that is a Hermitian involution. Its exact eigenspace pairing gives the
+signed heat coefficient below. The paired modes remain part of the
+reproductive carrier even when their trace contributions cancel.
+
+1. Actual return matching on monomials
+--------------------------------------
+Use the orthonormal Bergman sections and operators already calculated:
+
+  e_(m,l)=sqrt((m+l+2)!/(2*m!*l!))*z1^m*z2^l,
+  R e_(m,l)=(-1)^m e_(l,m),
+  N e_(m,l)=(m+l)e_(m,l),       E=N+2I.
+
+Thus R^2=(-1)^N and R^4=I. Actual four-event return matching is
+satisfied by every vector of this section space. It is not the
+additional one-event condition Rf=f.
+
+For reference, the genuine one-event spectral projectors are
+
+  P_j=(1/4)*sum_(k=0)^3 i^(j*k) R^k,
+
+with R-eigenvalue i^(-j). On the homogeneous degree-N space their
+dimensions are
+
+  N=2k:   dim P_0=k+1_(k even),
+          dim P_2=k+1_(k odd),
+          dim P_1=dim P_3=0;
+
+  N=2k+1: dim P_1=dim P_3=k+1,
+          dim P_0=dim P_2=0.
+
+These follow by separating the diagonal monomial, when it exists,
+from the unordered pairs (m,l),(l,m). For even N an off-diagonal pair
+has R-eigenvalues +1 and -1. For odd N it has eigenvalues +i and -i.
+
+In particular, e_(2,0)+e_(0,2) is a nonzero R-fixed vector outside
+D=closed span{e_(r,r)}. Conversely e_(1,1) belongs to D but has
+R-eigenvalue -1. Therefore P_0 is not P_D. Even imposing Rf=f would
+not identify the actual matching space with D.
+
+The same distinction is present before Hilbert completion. For any
+0<r<1, the finite sum of the four kernel sections at
+(r,0),(0,-r),(-r,0),(0,r) is R-fixed and belongs to the construction's
+algebraic sectionSpan. Its degree-two term is
+12*r^2*(z1^2+z2^2), so it is not diagonal content. This gives a witness
+inside the actual admitted algebraic content, without treating an
+arbitrary polynomial as a finite sum of noncompact kernel sections.
+
+The precise formal sources in this copied baseline are:
+
+  Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean:27:
+    GluedAdmitted requires kernelIn=kernel compact 3 and ValidFrame;
+    neither clause restricts the indexed content.
+
+  Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean:18:
+    Specification transports every expansion of every indexed content
+    section with its original coefficients. It does not project onto D.
+
+  The same module, actual_output_satisfies (line 55),
+    specification_iff_actual_output (line 66), and
+    recursive_specification (line 93), proves unique exact output,
+    renewed admission, and a predecessor for these states.
+
+  Drk/Papers/NoFreeParameters/SuccessiveReturnEvaluation.lean:124:
+    actual_four_successors closes every admitted whole state.
+
+The added HilbertPolya/ReturnMatchingReadout.lean records this directly
+as admitted_replace_content and specification_for_any_content. This
+means arbitrary content WITHIN sectionSpan, not an assertion that
+every Hilbert-completed vector is already a finite presentation.
+
+2. Direct four-sector mode sums
+-------------------------------
+For M_full=(N+2)/2 and Re(s)>2, native degree multiplicities give
+
+ Tr(P_0 M_full^(-s))=zeta(s-1)-2^(-s)zeta(s),
+ Tr(P_2 M_full^(-s))=zeta(s-1)-(1-2^(-s))zeta(s),
+ Tr((P_0-P_2) M_full^(-s))=eta(s).
+
+These are ordinary convergent traces in the stated domain. The raw
+quarter-return heat trace is
+
+ Tr(R exp(-tE/2))=Tr((P_0-P_2)exp(-tE/2))=1/(exp(t)+1), t>0.
+
+No continuation of the power parameter or integral transformation is
+used. The remaining two sector counts are in four-sector-arithmetic-zero.txt.
+
+3. The canonical Hermitian return lift
+-------------------------------------------------------
+On the finite coordinate carrier, the normalized Hamiltonian iQ is
+a Hermitian unitary involution. Lift its bare kernel-section pullback
+to the same Bergman section space:
+
+  (Sf)(z)=f((iQ)^(-1)z).
+
+Since (iQ)^(-1)=-i Q^(-1), this is exactly
+
+  S=exp(-i*pi*N/2)*R=-exp(-i*pi*E/2)*R,
+  S e_(m,l)=i^(m-l)e_(l,m),
+  S*=S,        S^2=I,        [S,E]=0.                 (2)
+
+Here S is the section lift of the already constructed finite-carrier
+iQ; it is not the unbounded boost Hamiltonian Hb. Also det(iQ)=-1.
+The full complex-Jacobian pullback of this coordinate map is -S.
+Equation (2) uses the bare kernel pullback, normalized by S(1)=1,
+and displays the compensating scalar sign in the E convention.
+This avoids silently identifying the two phase conventions.
+
+Self-adjointness fixes this central correction within the indicated
+native family. Indeed, let S_theta=exp(i*theta*N)*R, which fixes the
+vacuum. It is unitary and
+
+  S_theta^2=exp(i*(2*theta+pi)*N).
+
+Because every nonnegative integer degree occurs, S_theta is
+self-adjoint if and only if theta=pi/2 modulo pi. Both possible
+corrections have the same signed heat trace below. Thus no continuous
+choice of central phase remains once this self-adjoint lift is chosen.
+
+4. Exact cancellation of the two paired contributions
+-----------------------------------------------------
+For r,d>=0 let m=r+d+1, l=r and alpha=i^(d+1). The vectors
+
+  v_(r,d)^+=[e_(m,l)+alpha*e_(l,m)]/sqrt(2),
+  v_(r,d)^-=[e_(m,l)-alpha*e_(l,m)]/sqrt(2)
+
+are orthonormal S-eigenvectors with eigenvalues +1 and -1. They
+have identical E-energy 2r+d+3. Every off-diagonal monomial occurs
+in exactly one such pair. Each diagonal e_(r,r) has S-eigenvalue
++1 and E-energy 2r+2.
+
+The positive and negative S-eigenspaces therefore decompose as
+
+  H_+(S)=D direct-sum span{v_(r,d)^+},
+  H_-(S)=span{v_(r,d)^-}.
+
+Both paired spaces have exactly the energy spectrum of the already
+calculated axial operator A=2N1+N2+3I. Sending e_(r,d) to v_(r,d)^+
+or v_(r,d)^- gives an isometric energy intertwiner. If M=(E/2)|D,
+then for every t>0
+
+  Tr_H(S exp(-tE/2))
+    =Tr_D(exp(-tM))
+    =sum_(r>=0) exp(-t*(r+1))
+    =1/(exp(t)-1).                                    (3)
+
+This is an ordinary trace of a trace-class operator. Its result is
+also the trace of a positive heat operator on the concrete carrier D.
+
+In particular the coefficient -2 is forced by the spectral identity
+S=I-2P_-(S), together with the exact energy identification above:
+
+  Tr_H(S exp(-tE/2))
+    =Tr_H(exp(-tE/2))-2 Tr_H(exp(-tA/2)).              (4)
+
+It is not necessary to posit an independent scalar cancellation to
+obtain (4). On each paired block it reads 1-2=-1 for the negative
+branch, canceling the positive branch at the same energy. The
+unpaired diagonal contribution remains positive.
+
+The relative charge L=N1-N2 also gives a useful exact description:
+S L S=-L and ker(L)=D. Thus S pairs every nonzero relative charge
+with its negative, while it is +1 on the zero-charge carrier. For
+any b>=0, inserting exp(-b*L^2) in (3) leaves the signed trace
+unchanged, because both members of each pair acquire the same factor.
+No assertion that the boost preserves D is made; it does not.
+
+5. The same full transport-trace family
+---------------------------------------------------------------------
+With T_j(t,u)=Tr(R^j exp(-tE)U1(u)) as in
+four-cycle-full-trace.txt, equation (3) can also be written
+
+  Tr(S exp(-tE/2))=-T_1(t/2+i*pi/2,0).               (5)
+
+For Re(w)>0 the heat trace is holomorphic in w and
+T_1(w,0)=exp(-2w)/(1+exp(-2w)), so (5) follows directly. The
+positive real part ensures trace class throughout this complex-time
+shift. The beta heat readout uses the same quarter-return family:
+
+  B(t)=exp(t)*T_1(t,0)=1/(2*cosh(t)).
+
+Scope
+-----
+The actual return and its Hermitian section lift supply the exact pairing
+and coefficient -2. This is an identity of native modes and heat probes.
+It does not restrict every reproduced section to the unpaired diagonal
+carrier: the full four-event relation holds for all retained sections.
+
+ReturnMatchingReadout formalizes arbitrary retained-content admission and
+finite signed mode calculations. Infinite heat traces
+are analytic calculations on the corresponding Hilbert completion.

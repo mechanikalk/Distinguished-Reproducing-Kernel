@@ -1,0 +1,117 @@
+TRACE BALANCE AND THE SPECTRAL READOUT ON THE SAME REPRODUCTIVE CARRIER
+2026-10-26
+
+Question
+--------
+Does the existing trace-zero requirement for the generated return become
+vanishing of the power readout once both are identified on the actual
+reproductive construction? This audit makes those identifications explicitly,
+without changing the datum, admission, operator definitions, or readout.
+
+1. What the original trace balance computes
+-------------------------------------------
+The parent TraceReturn.trace_zero_of_actual_determinant_return differentiates
+the same finite transport U(t) that appears in the determinant-return identity.
+With U(0)=I and U'(0)=Q, the determinant derivative is tr(Q). Exact return
+of the nonzero maintained kernel forces that derivative to vanish. The
+coupled-block version computes tr(A)+tr(D)=0 for the diagonal blocks of Q.
+
+The reduced paper baseline calculates this balance directly:
+
+ CarriedAnchorFrame.pairBlock_trace
+ CarriedAnchorFrame.tangentGenerator_eq_pairBlock
+
+give tr(stateGenerator s)=0. Its Hamiltonian is already defined as
+
+ H_kin=(pi/2)*i*stateGenerator s.
+
+Linearity of finite trace therefore gives tr(H_kin)=0. This is an exact
+connection between the actual skew generator and its self-adjoint form.
+No complex-power exponent appears in that derivative or equality.
+
+2. Full specification and both traces on one actual packet
+----------------------------------------------------------
+Use the pre-existing ShiftedNumberMatching.compactPacket. Its retained
+content consists of five literal compact kernel-span sections:
+
+ 1, z0^3, z0^2*z1, z0*z1^2, z1^3.
+
+The actual carried generator is Q=[[0,1],[-1,0]]. The new module
+TraceRequirementIdentification proves, in one theorem and with no premises:
+
+ * The packet and its actual successor satisfy the full Specification.
+ * tr(Q)=0.
+ * The existing H_kin is Hermitian and tr(H_kin)=0.
+ * Each retained section obeys all four simultaneous matching equations.
+ * Its native number readout intertwines with the actual section return.
+
+On these sections L=(N+1)/2 has eigenvalues (1/2,2,2,2,2). Evaluating the
+EXISTING complex-power readout, rather than defining another operator, gives
+
+ L^(-2)=diag(4,1/4,1/4,1/4,1/4),
+ tr(L^(-2))=5,                 det(L^(-2))=1/64.
+
+The same_packet_trace_requirements theorem retains the specification,
+generator/Hamiltonian trace balance, readout trace, and four matching links
+in the same conjunction. The theorem
+generator_trace_does_not_force_readout_trace formally negates the proposed
+implication for these already identified objects. The result is about the
+present power readout, not a claim that no other derived spectral matching
+construction is possible.
+
+3. The trace-zero connection that DOES extend to section readouts
+-----------------------------------------------------------------
+On the full ten-dimensional compact cubic section space, the existing
+CompactReturnSpectrum.sectionHamiltonian is represented in label
+eigen-coordinates by weights a-b on z0^a*z1^b, with a+b<=3. The existing
+coordinateEquiv identifies these with actual kernel-span sections.
+
+For any complex function f on total degrees, let W_f act by f(a+b) on that
+same monomial. The Hamiltonian and W_f commute. Pairing (a,b) with (b,a)
+at each degree yields
+
+ tr(H_sec W_f)=sum_(a+b<=3) (a-b)*f(a+b)=0.          (1)
+
+By comparison, the ordinary trace of the same readout is
+
+ tr(W_f)=f(0)+2*f(1)+3*f(2)+4*f(3).                (2)
+
+GeneratorWeightedTrace formalizes (1)-(2), their actual section-coordinate
+realization, and the native choice f_s(d)=((d+1)/2)^(-s). Thus generator
+balance persists after inserting the number readout, for EVERY s; it does
+not pick particular complex exponents. At s=2 the same full ten-section
+carrier gives
+
+ tr(H_sec W_2)=0,                 tr(W_2)=25/3.
+
+This supplies a genuine generator-to-readout trace identity. The generator
+insertion in (1) is essential; removing it changes the traced operator.
+
+4. Consequence for the previously calculated infinite readout
+--------------------------------------------------------------
+On the specified noncompact diagonal carrier, the earlier analytic result is
+
+ Z_D(s)=Tr(P_match Lcal^(-s))=(2^s-1)*zeta(s), Re(s)>1.
+
+The exact four-link matching is independent of this readout exponent. At
+s=2 the ordinary projected trace is pi^2/2, while matching still holds.
+In the critical strip the displayed arithmetic expression denotes its
+analytic continuation, not an ordinary trace. Its zero condition is not
+the generator-weighted identity (1).
+
+All new formal results concern existing finite carriers and their actual
+section maps. They introduce no new datum premise and no identification
+between an arithmetic exponent and an energy eigenvalue. The infinite
+trace formula remains the analytical calculation documented in
+shifted-number-reproductive-matching.txt.
+
+Sources and checks
+------------------
+HilbertPolya/TraceRequirementIdentification.lean
+hp_checks/TraceRequirementIdentificationChecks.lean
+HilbertPolya/GeneratorWeightedTrace.lean
+hp_checks/GeneratorWeightedTraceChecks.lean
+
+The aggregate audit is verification/combined-lean-audit.json; source hashes
+and immutable baseline checks are retained in verification/. The original
+paper sources and manuscript are unchanged.

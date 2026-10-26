@@ -1,0 +1,22 @@
+import HilbertPolya.DualFaceScaleIdentification
+
+open HilbertPolya.DualFaceScaleIdentification
+
+#print axioms synthesized_symbol_history
+#print axioms radialSynthesis_injective
+#print axioms radialSynthesis_casimir
+#print axioms compactRate_square_action
+#print axioms compactResponseGraph_injective
+#print axioms kernelScaleGenerator_compactGraph
+#print axioms compactRate_column
+#print axioms response_label_half_shift
+#print axioms response_label_casimir
+#print axioms radialEigenColumn_normalized
+#print axioms compactGraph_eq_kernelScaleJet
+#print axioms radialSynthesis_eq_radialResponse
+#print axioms compactRateValue_eq_numberValue
+#print axioms compact_powerWeight
+#print axioms native_powerWeight
+#print axioms radialPowerReadout_intertwining
+#print axioms radialPowerReadout_neg_one
+#print axioms radialPowerReadout_trace

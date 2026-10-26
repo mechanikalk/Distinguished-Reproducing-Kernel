@@ -1,0 +1,117 @@
+NATIVE HEAT/BOOST TRACE AND WARD IDENTITIES
+2026-10-25
+
+Let R be the actual quarter return, M=(N+2)/2, H the native boost
+Hamiltonian, and U(u)=exp(iuH). The inserted probe
+
+ F(t,u)=Tr(R exp(-tM)U(u)),  t>0,
+
+holds R and M fixed. By contrast, transporting all data gives
+
+ R_u=U R U*, M_u=U M U*,
+ Tr(R_u exp(-tM_u))=Tr(R exp(-tM)).
+
+Variation of the inserted probe is not a failure of full covariance or
+reproduction. Both operations are defined on the native section carrier.
+
+1. Exact inserted-boost trace
+----------------------------
+Write q=exp(-t), l=sqrt(q), c=cosh(u), b=sinh(u). For t>0 the heat factor is
+trace class and the boost/return are bounded unitaries, so F(t,u) exists.
+The native action on holomorphic functions is
+
+ U(u)f(z)=(c-b z1)^(-3)
+          f((c z1-b)/(c-b z1), z2/(c-b z1)),
+ Rf(z1,z2)=f(-z2,z1),
+ exp(-tM)f(z)=q f(l z).
+
+Consequently R exp(-tM) U(u) is the weighted projective composition with
+homogeneous matrix
+
+             [ 0   -c l   -b ]
+   g(t,u) =  [ l     0     0 ],    det g=q,
+             [ 0    b l    c ]
+
+and multiplier q/(c+b l z2)^3. Its characteristic polynomial is
+
+ p(X)=X^3-c X^2+c q X-q.
+
+Let k=k(t,u)>=1 be the distinguished positive eigenvalue associated with
+the interior fixed point; it is the largest real root of p, and k(t,0)=1.
+The map is the composition of a strict ball dilation, quarter rotation,
+and ball automorphism. It has an interior fixed point and contracting
+linearization. Conjugating that point to zero by the native kernel-unitary
+ball action reduces the trace to its homogeneous-degree diagonal blocks.
+If a,b are the remaining homogeneous eigenvalues, those blocks sum to
+
+ q k^(-3) / [(1-a/k)(1-b/k)].
+
+Here the diagonal degree-n block depends only on the constant multiplier
+and degree-one derivative: higher Taylor terms raise degree. The summation
+is valid because the conjugated operator remains trace class. This gives
+
+              F(t,u)=q/[k p'(k)].                         (1)
+
+This is a character/weighted-composition calculation in the native RKHS,
+not an arithmetic scattering coefficient introduced by analogy.
+
+For q<1 the root k>=1 is simple. One direct verification uses p(k)=0 to
+write c=(k^3-q)/(k(k-q)); then
+
+ p'(k) k(k-q)=k^4-2q k^3+2q k-q^2>0.
+
+The last expression is at least 1-q^2: its derivative with respect to k
+is nonnegative for k>=1 and 0<=q<=1. At q=1,c<3 the root is k=1 and
+p'(1)=3-c>0. Therefore (1) extends smoothly to q=0 and q=1 on any compact
+u interval with cosh(u)<3.
+
+2. The exact second Ward identity
+---------------------------------
+At u=0, c'=0, c''=1 and implicit differentiation gives
+
+ k'=0,  k''=(1-q)/(1+q).
+
+Differentiating (1) yields
+
+ F(t,0)=q/(1+q)=1/(exp(t)+1),
+ F_uu(t,0)=q(5q-3)/(1+q)^3
+          =-[4 F_tt(t,0)+F_t(t,0)].                     (2)
+
+An independent basis calculation gives the same result. For normalized
+modes e_(m,h),
+
+ H e_(m,h)=-i[sqrt((m+1)(m+h+3))e_(m+1,h)
+                    -sqrt(m(m+h+2))e_(m-1,h)].
+
+The boost preserves h, so only m=h=k contributes to the return trace.
+The diagonal squared-generator coefficient on e_(k,k) is
+
+ (k+1)(2k+3)+k(2k+2)=4k^2+7k+3.
+
+Thus F_uu(t,0)=-sum_(k>=0)(-1)^k q^(k+1)(4k^2+7k+3), which sums to (2).
+For fixed t>0, all series with these polynomial coefficient weights are
+absolutely convergent. This justifies the differentiated trace at fixed t.
+
+Uniform bound near the identity boost
+-------------------------------------
+For |u|<=u0 with cosh(u0)<3, the distinguished root and rational trace
+extend smoothly to q in [0,1], with their denominator bounded away from
+zero. Differentiation in u leaves the leading q factor. Hence
+
+ |F(t,u)|+|F_u(t,u)|+|F_uu(t,u)| <= C exp(-t).
+
+Large boost at fixed heat time
+------------------------------
+For c=cosh(u)>=12, 0<=q<=1, the distinguished root lies in (c-2,c]:
+
+ p(c)=q(c^2-1)>=0,   p(c-2)<=-(c-3)^2<0.
+
+On that interval p' is positive. Thus k/c ->1 and p'(k)/c^2 ->1
+uniformly as c->infinity. Moreover
+
+ k p'(k)>=(c-2)^2(c-6)>=25c^3/72,
+ c^3 F(t,u)<3q,
+ lim_(|u|->infinity)cosh(u)^3 F(t,u)=q.
+
+These are fixed-t trace identities and estimates. No arithmetic argument
+or additional state-producing transformation is attached to them.

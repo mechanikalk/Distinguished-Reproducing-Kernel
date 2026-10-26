@@ -1,0 +1,14 @@
+import HilbertPolya.TraceRequirementIdentification
+
+open HilbertPolya.TraceRequirementIdentification
+
+#print axioms compactPacket_admitted
+#print axioms compactPacket_generator
+#print axioms compactPacket_generator_trace
+#print axioms compactPacket_hamiltonian
+#print axioms packetReadout_two
+#print axioms packetReadout_two_trace_det
+#print axioms compactPacket_four_component_matching
+#print axioms packetReadout_two_on_actual_sections
+#print axioms same_packet_trace_requirements
+#print axioms generator_trace_does_not_force_readout_trace

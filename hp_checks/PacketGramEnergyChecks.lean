@@ -1,0 +1,13 @@
+import HilbertPolya.PacketGramEnergy
+
+#print axioms HilbertPolya.PacketGramEnergy.twoChannelGram_posDef_iff
+#print axioms HilbertPolya.PacketGramEnergy.twoChannelGram_normalized
+#print axioms HilbertPolya.PacketGramEnergy.fixed_gram_adjoint_iff
+#print axioms HilbertPolya.PacketGramEnergy.positive_energy_of_fixed_gram_adjoint
+#print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_formula
+#print axioms HilbertPolya.PacketGramEnergy.native_weights_pos
+#print axioms HilbertPolya.PacketGramEnergy.native_energy_weight_eq
+#print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_posDef
+#print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_adjoint_iff
+#print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_adjoint_iff_frequency
+#print axioms HilbertPolya.PacketGramEnergy.positive_energy_of_native_packet_gram_adjoint

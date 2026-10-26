@@ -1,0 +1,130 @@
+NATIVE DRK INPUTS AND SPECTRAL CALCULATION SCOPE
+2026-10-25
+
+1. Inputs already present in the clean paper construction
+--------------------------------------------------------
+K_-(z,w)=(1-z.bar(w))^(-3), K_+(z,w)=(1+z.bar(w))^3.
+The same carried unitary Q has Q^2=-I, Q*= -Q and trace Q=0.
+The actual section action is R f(z)=f(Q* z), so R k_w=k_(Qw).
+The carried anchor has norm one and u*Qu=0. The actual event advances u to Qu;
+it regenerates the same Q. Thus R^4=I on all maintained sections.
+
+Sources in the unchanged paper copy:
+  Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean
+  Drk/Papers/NoFreeParameters/SuccessiveReturnEvaluation.lean
+  Drk/Papers/NoFreeParameters/HamiltonianReturn.lean
+  Drk/Papers/NoFreeParameters/CompactCubicSections.lean
+  Drk/Papers/NoFreeParameters/CompactCubicQuotientMetric.lean
+
+These determine a finite cyclic return, its section Hamiltonian and normalized
+coherent-state comparisons. No arithmetic lattice is used in their proofs.
+
+2. Exact same-return Gram and scalar resolvent
+---------------------------------------------
+Choose an actual nonzero marker r u, 0<r<1, and put x=r^2. Define
+
+  h_j=k_(r Q^j u)/sqrt(K(r Q^j u,r Q^j u)), j=0,1,2,3.
+
+This normalizes vectors in the SAME RKHS, without rescaling its kernel or
+changing its pairing. R h_j=h_(j+1 mod 4). The kernel gives directly
+
+  G=(<h_j,h_k>) = circ(1,a,b,a),
+  a_-=(1-x)^3,                 a_+=(1+x)^(-3),
+  b=((1-x)/(1+x))^3          (the SAME b on both faces).
+
+Its eigenvalues, in the four Fourier sectors, are
+
+  1+2a+b, 1-b, 1-2a+b, 1-b.
+
+They are strictly positive for 0<x<1. Explicitly
+
+  1-b=2x(3+x^2)/(1+x)^3,
+  1-2a_++b=6x^2/(1+x)^3,
+  1-2a_-+b=2x^2(x^4-3x^2+6)/(1+x)^3.
+
+The last numerator is positive since x^4-3x^2+6=(x^2-3/2)^2+15/4.
+Hence the four actual sections are independent. Their span is a reducing
+four-dimensional subspace for R, and its return characteristic is
+
+  det(z I-R|span{h_j})=z^4-1.
+
+This is a finite determinant on a space derived from the retained sections;
+there is no compactness or trace-class condition on the infinite Hilbert space.
+The exact spectral weights of h_0 are the four Gram eigenvalues divided by 4.
+The scalar resolvent is consequently
+
+  <h_0,(z I-R)^(-1)h_0>
+       =(z^3+a z^2+b z+a)/(z^4-1),      z^4!=1.
+
+An independent derivation multiplies (z I-R) by
+z^3 I+z^2 R+z R^2+R^3, obtaining (z^4-1)I. The coefficients in the numerator
+are the actual kernel evaluations <h_0,R^j h_0>, not assigned residues.
+
+This identity calculates the event operator. It does not identify R with a
+nonzero-time dilation exponential. The latter identification is not in the
+actual successor formula.
+
+3. What periodization the same event actually supplies
+------------------------------------------------------
+The return group is C4. Its canonical projections are
+
+  P_m=(1/4) sum_(j=0)^3 i^(m j) R^j,    m=0,1,2,3,
+
+with R P_m=i^(-m)P_m. In particular,
+
+  sum_(j=0)^(4N-1) R^j=4N P_0.
+
+The normalized sum is P_0; an unnormalized infinite orbit sum repeats the
+same four sections. This is the periodization supplied by this return.
+It does not produce a sum over Gaussian integer triples or primitive
+isotropic lattice vectors. Such a sum may be investigated, but its source
+must be identified separately rather than inferred from the word return.
+
+4. The boost calculation and its actual interaction with the return
+------------------------------------------------------------------
+The chosen geometric boost is constructed from the same homogeneous kernel
+pairing. Its nonconstant section multiplier is required for unitarity.
+Its vacuum coefficient and cyclic measure are
+
+  <1,U_b(t)1>=sech(t)^3,
+  dnu_3(gamma)=(1+gamma^2)/(4 cosh(pi gamma/2)) dgamma.
+
+The measure follows by substituting y=exp(2t) into the Fourier integral,
+by direct evaluation. The beta integral evaluates
+that explicitly obtained scalar integral; it introduces no new dynamics.
+
+The quarter return rotates the boost axis from u to Qu. Its square reverses
+the original axis. Writing v_j(t)=R^j U_b(t)1 gives the exact joint readout
+
+  <v_j(t),v_k(s)>
+    =[cosh(t)cosh(s)-cos((j-k)pi/2)sinh(t)sinh(s)]^(-3).
+
+At t=s, this is the preceding noncompact Gram with r=tanh(t),
+a=sech(t)^6 and b=sech(2t)^3. Thus these calculations use the same section
+content and actual return. A quarter return is not a scalar multiplier
+within the single u-boost cyclic sector: it transports that sector to the
+companion-axis sector. Its square acts as frequency reflection, with the
+appropriate change of spectral normalization detailed in
+notes/drk-boost-spectral-calculation.txt.
+
+The selected boost is a kernel-preserving weighted geometric transport.
+The unchanged reproductive rule selects the quarter return Q; it does not
+identify that event with this hyperbolic boost. The calculation retains that
+distinction while determining their interaction explicitly.
+
+Retained scope
+--------------
+The actual kernels and return supply the positive orbit Gram matrix, finite
+event characteristic, scalar event resolvent, finite C4 projections, and
+compact cubic multiplicities. Their shared U(2) action and actual weighted
+boost supply the native continuous cyclic measure and joint matrix elements.
+
+Direct degree-counted heat and convergent mode sums are retained in
+native-arithmetic-traces.txt. They are explicitly specified readouts of
+these native operators. No external arithmetic quotient, chosen integral
+transform, continued scalar amplitude, or arithmetic spectral assignment
+is included in this active calculation.
+
+The finite formal response ODE/energy branch has its own parameter and
+carrier, documented in existing-hamiltonian.txt. Its local characteristic
+is not silently identified with the geometric boost.

@@ -1,0 +1,188 @@
+SHARED U(2), DETERMINANT CHARACTERS, AND FULL RETURN COVARIANCE
+2026-10-25
+
+The shared point stabilizer determines the central section weights on both
+faces and their actual return transport. The calculation below keeps those
+weights and generators on their specified carriers.
+
+1. The common stabilizer and its effective tangent action
+--------------------------------------------------------
+Both homogeneous descriptions in the paper have the same basepoint
+stabilizer:
+
+  CH2 = SU(2,1)/K,       CP2 = SU(3)/K,
+  K = S(U(2) x U(1)).
+
+Let A belong to U(2), put delta=det(A), and use the homogeneous coordinate
+ordering Z=(z1,z2,z0). An element of K is
+
+  g(A) = diag(A, delta^(-1)).
+
+It fixes the homogeneous line L=C e3. Its affine action and determinant are
+
+  z -> W z,              W=delta A,
+  det(W)=delta^3.
+
+In particular A and the effective tangent matrix W are different group
+parameters. The homomorphism A -> W is onto U(2) with kernel the three
+scalar matrices whose cubes are I. This kernel acts trivially on the
+degree-three section representations considered below.
+
+The intrinsic explanation of W is T_o=Hom_C(L,C^3/L): the quotient action
+is A, the line action is lambda=delta^(-1), and the tangent action is
+lambda^(-1) A. Its determinant character is
+
+  chi=det(W)=delta^3.
+
+This is the n+1 determinant weight at n=2, calculated in
+IntrinsicDeterminantLine.character_eq_det_power. It is the spatial
+homogeneous/determinant line, with its spatial representation meaning.
+
+2. Bare section transport versus the homogeneous weighted actions
+----------------------------------------------------------------
+Write
+
+  T_W f(z)=f(W^(-1)z).
+
+This is the common origin-fixing bare pullback in
+KernelSectionTransport.pullback. It is unitary for each of the two RKHS
+norms separately, and transports their kernel labels by w -> Ww.
+The paper's complete state transport is
+
+  u -> Wu,    phase -> det(W) phase,    f_a -> T_W f_a.
+
+The full homogeneous section representations also include their bundle
+characters. For g(A)^(-1), the projective denominator is delta. Applying
+ProjectiveKernelTransport.sectionMultiplier at degree three gives
+
+  pi_+(g(A)) f(z)=delta^3 f(W^(-1)z)=det(W) T_W f(z),
+  pi_-(g(A)) f(z)=delta^(-3) f(W^(-1)z)=det(W)^(-1) T_W f(z).
+
+Here + is compact and - is noncompact. These are inverse-pullback
+representation conventions. Using forward pullback reverses the displayed
+characters and group parameters together; it must not reverse only one.
+At K the multipliers have modulus one, so neither changes unitarity.
+
+For W=diag(exp(i phi1),exp(i phi2)), the degree-(m,h) monomial has weights
+
+  bare:         exp(-i(m phi1+h phi2)),
+  compact:      exp(i((1-m)phi1+(1-h)phi2)),
+  noncompact:   exp(-i((1+m)phi1+(1+h)phi2)).
+
+For the effective central circle W=exp(i theta) I, total degree d=m+h
+therefore gives
+
+  bare:         exp(-i d theta),
+  compact:      exp(i(2-d)theta),             0<=d<=3,
+  noncompact:   exp(-i(d+2)theta),            d>=0.
+
+Equivalently, with the convention pi(theta)=exp(-i theta Hcentral),
+
+  Hcentral,+ = N-2,          Hcentral,- = N+2 = E.
+
+For the homogeneous parameter A=exp(it)I one has theta=3t. In particular
+pi_-(g(A))=exp(-3it E), exactly the central action already calculated in
+native-arithmetic-traces.txt. The positive number observable on the whole
+noncompact space is M=(N+2)/2; its restriction to the relative-circle
+zero-weight sector has the simple eigenvalues 1,2,3,... .
+
+3. What is common to the ten compact modes
+-----------------------------------------
+The compact cubic section space has homogeneous degrees 0,1,2,3, with
+dimensions 1,2,3,4. Each occurs as a K-invariant degree subspace of the
+noncompact section space. Their orthonormal monomial coefficients are
+
+  cplus_(m,h)=3!/[m! h! (3-d)!],
+  cminus_(m,h)=(d+2)!/[2 m! h!].
+
+Sending each normalized compact monomial to the corresponding normalized
+noncompact monomial defines an isometry S. On raw degree-d polynomials its
+factor is
+
+  S_d=sqrt((d+2)!(3-d)!/12) = 1, 1, sqrt(2), sqrt(10).
+
+Because each factor depends only on total degree, S intertwines every
+bare T_W. It therefore intertwines the actual return R=T_Q, for which
+det(Q)=1. For the two natural WEIGHTED homogeneous representations the
+precise equation instead is
+
+  S pi_+(W) = det(W)^2 pi_-(W) S.
+
+The common K-types under bare pullback are Sym^d((C^2)^*). The compact
+weighted K-types are det tensor Sym^d, while the noncompact ones are
+det^(-1) tensor Sym^d. They agree on SU(2), and in particular on Q, but
+have the displayed determinant-square difference over all of U(2).
+The noncompact ten-mode subspace is K-invariant; it is not invariant under
+the boost, whose raising term takes degree three to degree four.
+
+The inverse determinant-line characters cancel under paired transport.
+IntrinsicDeterminantLine.signed_pair_cancel proves this in every dimension.
+Such cancellation has no arithmetic parameter and does not itself select
+an arithmetic line. The separate exact-return condition for a nonzero
+line representative is recorded by exact_signed_return_iff.
+
+4. Full U(2) covariance
+-----------------------
+Every bare T_W preserves total degree and commutes with N, E=N+2 and
+M=(N+2)/2 on their maximal domains. The determinant characters do not
+change this commutation. The carried return itself transports as
+
+ Q_(W Sigma)=W Q_Sigma W^(-1),   R_W=T_W R T_W^(-1).
+
+For V_R f=(f,Rf,R^2f,R^3f)/2,
+
+ (T_W direct-sum T_W direct-sum T_W direct-sum T_W)V_R
+      =V_(R_W)T_W.
+
+This retains the complete four-slot history and Hilbert norm. For t>0,
+trace-class covariance gives
+
+ Tr(R_W exp(-tM))=Tr(R exp(-tM))=1/(exp(t)+1).
+
+The last equality follows from R e_(m,h)=(-1)^m e_(h,m); only m=h
+contributes. All four return projectors transport in the same way.
+
+5. Native coupling to the boost
+-------------------------------
+On the common polynomial core the boost B and central E obey
+
+ [B,E]=-(Aplus+Aminus),   [B,E]1=-3z1.
+
+This is NativeHeatBoost.boost_energy. The boost does not act by scalar
+rescaling of E. Both belong to the same noncompact section representation.
+The half return P=R^2 is W=-I, with PBP^(-1)=-B. It reverses the native
+boost rate alpha. For U(t)=exp(tB)=exp(itH), self-adjoint H=-iB has real
+spectral coordinate gamma, with alpha=i gamma. This is the boost's own
+coordinate; no shifted arithmetic parameter is assigned to it.
+
+The homogeneous spatial line, its determinant character, and the boost
+spectral coordinate remain distinct. The shared U(2) action fixes the
+first two and supplies the exact central weights above.
+
+Source map
+----------
+Paper: papers/no-free-parameters/revisions/2026-10-19-fixed-point-law/main.tex,
+  subsections 'Dual spaces and section transport' and
+  'Covariance under the point stabilizer'.
+
+Full repository source modules (read, not newly imported into this copy):
+  Drk/Papers/NoFreeParameters/IntrinsicDeterminantLine.lean
+  Drk/Papers/NoFreeParameters/ProjectiveKernelTransport.lean
+  Drk/Papers/NoFreeParameters/ActualPhaseCharacter.lean
+
+Existing isolated source modules:
+  Drk/Papers/NoFreeParameters/KernelSectionTransport.lean
+  HilbertPolya/ReturnDilationCompatibility.lean
+  HilbertPolya/NativeHeatBoost.lean
+  HilbertPolya/MatchedHistoryTransport.lean
+
+Existing research calculations:
+  notes/native-arithmetic-traces.txt
+  notes/drk-return-characteristic.txt
+  notes/native-generalized-parameter.txt
+  notes/native-boost-trace-ward.txt
+  notes/boundary-dilation-normalization.txt
+
+The new representation and trace synthesis in this note is an analytic
+calculation. The cited Lean declarations establish their stated algebraic
+parts; this note does not claim a new formalized U(2) spectral theorem.
