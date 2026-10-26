@@ -1,0 +1,160 @@
+NATIVE FINITE MOMENT QUOTIENT AND POSITIVE RESIDUES
+2026-10-26
+
+Interior identity at an endpoint root
+------------------------------------
+Write v_d(mu)=projectorResponse mu d, w_d=d+1,
+M_N(mu)=sum_(d=0)^N w_d v_d(mu),
+E_N(mu)=sum_(d=0)^N w_d |v_d(mu)|^2,
+c_N=(N+1)(N+2)/2, q_N=(N+2)(N+3), and p_N=(N+1)q_N.
+Here E_N is the rank norm, not an endpoint function.
+
+At a finite root v_(N+1)(lambda)=0, the existing linear moment and confluent
+Christoffel-Darboux identities give
+
+  p_N v_N(lambda)=-lambda M_N(lambda),
+  p_N v_N(lambda) v'_(N+1)(lambda)=E_N(lambda).
+
+Their common boundary factor cancels, giving
+
+  -lambda M_N(lambda)v'_(N+1)(lambda)=E_N(lambda)>0.
+
+Every such lambda is real and below -1, and all response coefficients and
+their endpoint slope are real there. Consequently
+
+  M_N(lambda)v'_(N+1)(lambda)=E_N(lambda)/(-lambda)>0,
+  rho_lambda=M_N(lambda)/v'_(N+1)(lambda)
+            =(-lambda)M_N(lambda)^2/E_N(lambda)>0.
+
+NoncompactSpectralResidues proves these identities and positivity from the
+finite endpoint condition alone, reusing the existing root location and
+normalization. Removing the boundary factor from this equation does not
+remove the endpoint-zero hypothesis under which the equation holds.
+
+The sharp moment bound
+----------------------
+For every complex sequence u, weighted Cauchy-Schwarz gives
+
+  |sum_(d=0)^N (d+1)u_d|^2
+    <=c_N sum_(d=0)^N(d+1)|u_d|^2.
+
+NoncompactMomentBounds proves this for arbitrary u, not only response
+sequences or root parameters. Constant sequences attain equality. At an
+endpoint root this gives the useful residue bound
+
+  0<rho_lambda<=(-lambda)c_N.
+
+The inequality is distinct from the total residue mass p_N calculated below.
+
+The rational function and its actual pole coefficient
+----------------------------------------------------
+Define the native finite moment quotient
+
+  R_N(z)=M_N(z)/v_(N+1)(z).
+
+The numerator is a finite sum of differentiable response coefficients.
+At a root lambda, the endpoint has a nonzero derivative and the moment is
+nonzero. The local coefficient is therefore fixed by
+
+  lim_(z->lambda,z!=lambda) (z-lambda)R_N(z)
+    =M_N(lambda)/v'_(N+1)(lambda)=rho_lambda>0.
+
+NoncompactMomentResolvent proves this punctured-neighborhood limit using the
+endpoint derivative and numerator continuity. Thus the positive ratio is the
+coefficient of the actual simple pole of R_N, rather than a separately named
+positive number. The limit is local to a finite rational function; it is not
+a limit as N tends to infinity.
+
+Finite operator interpretation (calculation)
+-------------------------------------------
+Let A_N be the native three-term coefficient operator restricted to indices
+0,...,N, with zero exterior value at N+1. Equip this carrier with
+G_N=diag(1,2,...,N+1), and let e_N be the last coordinate vector. Direct
+evaluation gives
+
+  A_N 1=-q_N e_N,
+  (zI-A_N)v(z)=q_N v_(N+1)(z)e_N.
+
+For z outside the finite spectrum, these imply
+
+  R_N(z)=-<1,(zI-A_N)^(-1)A_N 1>_G
+        =c_N-z<1,(zI-A_N)^(-1)1>_G.
+
+Indeed, for z!=0 and v_(N+1)(z)!=0 the explicit solution to
+(zI-A_N)y=1 is
+
+  y_d(z)=[1-v_d(z)/v_(N+1)(z)]/z,
+  R_N(z)=c_N-z sum_(d=0)^N(d+1)y_d(z).
+
+NoncompactMomentResolvent proves the displayed forced recurrence, zero
+exterior value and weighted pairing directly. It does not assume an inverse
+or a complete eigenbasis.
+
+The real symmetric similarity G_N^(1/2)A_N G_N^(-1/2) is negative definite
+by the existing finite energy calculation. In an orthonormal eigenbasis,
+the preceding matrix-element formula is consequently
+
+  R_N(z)=sum_j rho_j/(z-lambda_j),
+  rho_j=(-lambda_j)|<e_j,1>_G|^2>0.
+
+The explicit moment nonvanishing rules out zero weights. Equivalently this
+is the scalar resolvent for the vector (-A_N)^(1/2)1. The finite matrix
+inverse and complete eigenbasis interpretation in this paragraph are
+analytical deductions; the directly checked pole limit does not depend on
+assuming this interpretation.
+
+Expansion at infinity gives
+
+  R_N(z)=p_N/z-p_N q_N/z^2+O(z^(-3)),
+  sum_j rho_j=p_N,  sum_j rho_j lambda_j=-p_N q_N.
+
+At zero, v_d(0)=1 gives R_N(0)=c_N, hence sum_j rho_j/(-lambda_j)=c_N.
+With the convention 1/(z-lambda), Im R_N(z)<0 in the upper half-plane.
+The normalized function R_N/p_N is the Cauchy transform of a finite positive
+probability measure. In fact its inverse-negative-coordinate moment is
+
+  sum_j (rho_j/p_N)/(-lambda_j)=c_N/p_N=1/[2(N+3)].
+
+Its mass on any fixed interval [-M,-1], M>=1, is therefore at most
+M/[2(N+3)] and tends to zero. This particular probability normalization
+escapes toward negative infinity on the fixed Casimir scale; a nontrivial
+limiting identification must specify any rescaling or different weighting.
+This estimate is an analytical consequence of the finite spectral expansion,
+not a Lean convergence theorem.
+
+Casimir coordinate and the direction of positivity
+--------------------------------------------------
+Let mu(s)=4s(s-1). At a root, s=1/2+i*tau with real tau!=0. Then
+
+  d/ds v_(N+1)(mu(s))=(8s-4)v'_(N+1)(mu(s))
+                     =8i*tau*v'_(N+1)(mu(s)).
+
+NoncompactSpectralResidues proves that this derivative is purely imaginary
+and nonzero. This is the ordinary derivative of the endpoint. Its logarithmic
+derivative v'/v is singular at a simple zero.
+
+Residues change under this coordinate substitution:
+
+  Res_(s=s_j) R_N(mu(s))=rho_j/(8s_j-4).
+
+Thus the positive residues are in the real Casimir spectral variable mu.
+The corresponding s-plane residues are purely imaginary, with conjugate
+roots carrying opposite signs. If the real parameter tau is used instead,
+dmu/dtau=-8tau and the residue is -rho_j/(8tau_j).
+
+Verification and next identification
+-----------------------------------
+The all-degree Lean checks cover the stated moment/slope identities, generic
+Cauchy bound, positive ratio and actual local pole limit. The rational
+diagnostic checks 515 identities/root counts through response degree 12,
+including the moment/slope energy identity with its retained boundary term,
+its endpoint reduction, R_N(0), and the first two infinity coefficients.
+
+This constructs a native finite rational observable with positive
+spectral residues. It supplies no identity of R_N or its limit with a zeta
+readout. Such an identification still requires a specified normalization,
+convergence, and an arithmetic matching identity derived from the reproductive
+transport. No such identity is inserted as a premise here.
+
+The global conjugate Green identity and the exact forced-energy half-plane
+signs are developed in notes/noncompact-resolvent-herglotz.txt.

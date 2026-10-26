@@ -78,9 +78,10 @@ The following independent calculations remain:
   including its returned alternating weights. DiagonalDirichletBridge
   proves the complex-power scaling for all exponents without an added
   scaling premise, and identifies the diagonal modes covered by the finite
-  compact graph. Its critical-line wrapper explicitly requires positive
-  response energy; scalar vanishing and reflection symmetry do not supply
-  that input. See notes/diagonal-dirichlet-bridge.txt.
+  compact graph. Its generic critical-line wrapper takes positive response
+  energy; CompletedReadoutBridge now supplies that certificate for the native
+  endpoint and exact binomial formulas. See notes/diagonal-dirichlet-bridge.txt
+  and notes/completed-readout-bridge.txt.
 * PacketGramEnergy identifies an actual even/odd principal kernel Gram
   matrix and derives its normalized positive weight. Adjointness in that
   fixed matrix forces Im(s)^2=1489/3136 and Re(s)=1/2. CasimirChannelMetric
@@ -127,6 +128,111 @@ The following independent calculations remain:
   finite compact calculations do not identify arithmetic zeros with
   noncompact modes.
   See notes/casimir-frame-balance-and-quadratic-form.txt.
+* SkewScaleQuadratic proves the negative Casimir quadratic for an arbitrary
+  finite positive metric and a skew-adjoint scale matrix. Nonstationary
+  weak matching forces a real Casimir below -1 and therefore the existing
+  critical-line/frame-balance conclusions. Its metric, skew-adjointness,
+  and matching hypotheses remain explicit.
+* BergmanMomentProduct combines the formal recurrence and boundary flux
+  into an exact finite moment/product identity, including zero Casimir.
+  These polynomial moments use the compact radial interval. Their product
+  has the compact termination roots and is positive for negative real
+  Casimir; no noncompact vacuum pairing is inferred from its name.
+* NoncompactProjectorQuadratic verifies a discrete Hardy factorization for
+  the noncompact projector coefficient recurrence recorded in the native
+  metric calculation. It places the finite-support quadratic strictly
+  below minus the rank norm. NoncompactRadialIdentification now verifies
+  its formal differential/symbol identification; an arithmetic zero is not
+  assumed to supply a mode.
+  See notes/skew-scale-and-radial-moment-product.txt for the scalar-volume
+  counterpart, the actual boost comparison, and verification scope.
+
+* NoncompactBoundaryZeros constructs the unique normalized response at every
+  complex Casimir, proves its weak residual is zero, and places every finite
+  endpoint zero on the nonreal critical line. Positive response energy and
+  native frame balance follow. At those endpoint zeros the rank-weighted
+  linear moment is nonzero; zero flux alone is weaker than a zero endpoint.
+* NoncompactRadialIdentification proves the exact cubic conjugation of the
+  native noncompact radial differential expression and its intertwining
+  with the weighted projector recurrence on formal power series. The symbol
+  map is injective and identifies the canonical response as a nonzero formal
+  radial eigenmode. The accompanying note derives the finite Jacobi
+  characteristic polynomials and a native Cayley/binomial coefficient change
+  from ResponseJet; 834 rational diagnostics check the polynomial identities
+  and root counts through degree 12. These endpoint functions are not yet
+  identified with an arithmetic readout or an infinite spectral boundary.
+  See notes/noncompact-boundary-polynomials.txt.
+
+* DualFaceBinomialBridge proves the exact all-degree binomial transform from
+  signed, projector-weighted radial coefficients to the noncompact response.
+  Its finite moment/product expansion therefore inherits the critical-line,
+  positive-energy and native frame-balance consequences at every endpoint
+  zero. DualFaceBinomialInversion proves the exact inverse by finite forward
+  differences. The transform requires no convergence or additional spectral
+  premise. See notes/dual-face-binomial-bridge.txt for the corrected factors
+  and a native threshold calculation relevant to any later infinite limit.
+
+* DualFaceGeneratingBridge identifies the Taylor coefficients of the actual
+  cubic normalized symbol with an invertible binomial transform of the
+  compact radial coefficients. Compact termination and a nonzero top forward
+  difference certify the exact Newton degree. The inverse recovers the finite
+  moment/product expressions with their Casimir factor, including at zero.
+* NoncompactChristoffelDarboux proves the discrete Green identity and the
+  resulting finite endpoint orthogonality. The differentiated recurrence
+  gives the confluent identity by finite telescoping; positive rank norm
+  proves every finite boundary root is simple and gives its endpoint
+  derivative sign relation. The Casimir chain rule preserves simplicity
+  after substituting mu=4s(s-1), because the only possible zero derivative
+  factor, s=1/2, is already excluded by the endpoint root-location theorem.
+  See notes/dual-face-generating-and-christoffel-darboux.txt for the formal
+  generating identities, compact examples, and the distinction between this
+  sign relation and a full root-order interlacing theorem.
+
+* NoncompactSpectralResidues eliminates the boundary factor between the
+  linear moment and confluent identities. At every finite endpoint root,
+  the moment/slope ratio is real and strictly positive. The ordinary
+  s-derivative is purely imaginary and nonzero after the Casimir substitution.
+* NoncompactMomentBounds proves the sharp weighted Cauchy-Schwarz bound for
+  every complex sequence, with equality for constant sequences.
+* NoncompactMomentResolvent proves that the positive ratio is the actual
+  punctured-limit pole coefficient of M_N/v_(N+1), including its Casimir
+  coordinate factor. An explicit forced sequence solves the recurrence
+  with a zero exterior endpoint and recovers the quotient through its
+  weighted pairing. The finite matrix inverse and spectral-measure
+  interpretation are calculated in notes/noncompact-spectral-residues.txt.
+  The 834 exact rational diagnostics include the retained-boundary energy
+  identity, zero-parameter value, and first two infinity coefficients.
+
+* NoncompactResolventHerglotz proves the exact residue upper bound, its
+  equality at the first endpoint root, and the forced Green pairing against
+  every finite boundary eigenmode. The corrected conjugate identity proves
+  that mu*R_N(mu) preserves half-planes. The quotient itself has the opposite
+  sign, calculated directly from the positive energy of its forced solution.
+  Complex differentiability off the real axis is proved separately. See
+  notes/noncompact-resolvent-herglotz.txt for the sign conventions, the sharp
+  first case, and the distinction between finite identities and a limiting
+  arithmetic identification.
+
+* CompletedReadoutBridge proves reflection/conjugation symmetry for the
+  native endpoint, moment and quotient. At a native endpoint zero, its unified
+  theorem derives positive energy, a real-eigenvalue formal response jet,
+  endpoint simplicity and four-marker Gram balance without a separate hpos
+  argument. The extended certificate supplies all pole/threshold exclusions,
+  four-channel unitarity and fourth-power identity directly from the same zero. The binomial formula inherits the same certificate by equality.
+  General readout wrappers connect the existing conjugate-balanced defect
+  and skew weak-match suppliers while retaining their explicit inputs. See
+  notes/completed-readout-bridge.txt for the complete premise flow.
+
+* NoncompactRegularResolvent removes the zero-Casimir division by summing
+  polynomial step quotients. Its forced recurrence and moment pairing hold
+  at every parameter away from genuine endpoint poles, including zero. The
+  zero value is an explicit finite harmonic sum, and complex differentiability
+  at zero is proved. Existing forced-response APIs remain available.
+* NoncompactEndpointCharacterization identifies endpoint vanishing exactly
+  with a nonzero solution of the finite recurrence and zero boundary condition.
+  Initial-value uniqueness also proves homogeneous Dirichlet uniqueness away
+  from the endpoint spectrum. See notes/noncompact-regular-resolvent.txt for
+  these identities, finite-index scope and the corrected step coefficient.
 
 Notes distinguish algebra proved in Lean, analytical calculations, and finite
 or numerical diagnostics. No arithmetic zero-to-spectrum theorem is supplied

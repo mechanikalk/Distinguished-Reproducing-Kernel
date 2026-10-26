@@ -1,0 +1,206 @@
+SKEW SCALE, FINITE RADIAL MOMENTS, AND THE NONCOMPACT QUADRATIC
+============================================================
+2026-10-26
+
+This calculation extends the native Casimir and frame-balance work. The
+supplied skew-adjoint implication and finite moment identity are retained
+with their exact scope. A separate calculation derives the negative
+quadratic directly from the noncompact projector recurrence. No arithmetic
+mode identification or new reproductive requirement is introduced.
+
+1. The finite skew-adjoint theorem
+----------------------------------
+For a positive-definite Hermitian matrix G and a matrix D satisfying
+
+  D^dagger G = -G D,
+
+define C_D=4D^2-I and <v,w>_G=v^dagger G w. Matrix adjointness gives
+
+  <v,C_D v>_G = -4<Dv,Dv>_G-<v,v>_G.
+
+Consequently the scalar weak residual F(mu,v)=<v,C_Dv>_G-mu<v,v>_G has
+
+  Re F = -4||Dv||_G^2-(1+Re mu)||v||_G^2,
+  Im F = -Im(mu)||v||_G^2.
+
+If Dv!=0 and F(mu,v)=0, then mu is real and mu<-1. For mu=4s(s-1),
+the existing energy theorem gives Re(s)=1/2 and Im(s)!=0. The existing
+frame equivalences then give native opposite-channel balance, partner
+coincidence, and conjugate-antipodal symmetry at that same parameter.
+For a nonzero matched vector the threshold mu=-1 occurs exactly when
+Dv=0. The full eigenvector equation implies the weak residual equation.
+
+SkewScaleQuadratic.lean verifies this finite matrix algebra. Positive
+metric, skew-adjointness, and weak matching are stated hypotheses, not
+properties inferred merely from the name of a noncompact geometry.
+The result supplies consequences of a matched mode; it does not supply
+such a mode at an arithmetic zero.
+
+2. Exact finite moment and product
+----------------------------------
+Let a_n(mu) be the existing normalized formal radial coefficients. Put
+
+  M_N(mu)=sum_{n=0}^N a_n(mu)/(n+2),
+  P_N(mu)=product_{k=0}^{N-1}[1-mu/((k+1)(k+3))].
+
+The coefficient recurrence and its weighted telescoping identity give
+
+  -mu M_N(mu) = (N+1)a_(N+1)(mu) = (-mu/2) P_N(mu).
+
+In fact the resulting identity
+
+  M_N(mu) = (1/2) P_N(mu)
+
+holds for every complex mu, including mu=0. At zero Casimir the normalized
+response is the constant series, M_N=1/2, and every product factor is one.
+There is therefore no need to exclude s=0 or s=1 in the specialization
+mu=4s(s-1).
+
+The correct denominator relation is
+
+  (k+1)(k+3)=(k+2)^2-1=4((k+2)/2)^2-1.
+
+The product roots are precisely mu=j(j+2), 1<=j<=N: 3,8,15,... . The
+zero compact mode has canceled in the moment formula. For real mu<0,
+each factor is greater than one and M_N(mu)>=1/2. In particular, these
+finite moments do not vanish on the critical line, where
+mu=-1-4(Im s)^2. BergmanMomentProduct.lean verifies the finite identities,
+their root set, and their negative-real positivity.
+
+This also gives an elementary finite determinant interpretation. If
+C_N=diag(j(j+2)) for j=1,...,N, then
+
+  P_N(mu)=det(C_N-mu I)/det(C_N).
+
+Where this determinant is nonzero, the usual diagonal resolvent has
+entries 1/(j(j+2)-mu). Its existence at negative real mu is compatible
+with the moment being nonzero there. The displayed determinant/resolvent
+interpretation is an analytical observation, not a new arithmetic
+scattering identity or an identification with a noncompact Green kernel.
+
+3. Which measure does the moment use?
+-------------------------------------
+Use the paper's x=|z|^2, epsilon=+1 on CP2 and -1 on CH2, and
+
+  y=epsilon*x/(1+epsilon*x).
+
+The maintained metric has radial volume proportional to
+
+  x/(1+epsilon*x)^3 dx.
+
+Changing variable gives the oriented density y dy. On the compact face
+the interval is 0<=y<1 and normalized geometric radial probability is
+2y dy. Thus M_N is the integral of y times the truncated formal response
+over [0,1], half its compact normalized scalar-volume moment.
+
+On the noncompact face y ranges from 0 down to -infinity. With increasing
+integration limits the positive geometric density is (-y)dy on
+(-infinity,0]. This is a different integration domain. The flat Bergman
+section measure on the ball, proportional to x dx, instead transforms
+to (-y)/(1-y)^3 dy on that negative interval. Neither measure identifies
+M_N with the noncompact vacuum pairing of the same formal response.
+
+These changes of variable are analytical calculations from the existing
+metric. BergmanMomentProduct formalizes the finite coefficient moments,
+not an interchange of differentiation, integration, or infinite limits.
+
+4. A direct native noncompact quadratic
+---------------------------------------
+The earlier metric calculation gives the actual noncompact projector
+symbols b_d(x)=binom(d+2,2)x^d(1-x)^3 and their differential recurrence
+
+  C b_d=(d+1)(d+2)b_(d-1)
+       -(2d+3)(d+2)b_d+(d+1)(d+3)b_(d+1),
+
+with b_(-1)=0. The degree projections have rank d+1. On coefficient
+vectors, the corresponding tridiagonal action is
+
+  (Cv)_d=d(d+2)v_(d-1)-(2d+3)(d+2)v_d
+                  +(d+2)(d+3)v_(d+1),
+
+where the first term is zero at d=0. Set
+
+  N(v)=sum_{d>=0}(d+1)|v_d|^2,
+  E(v)=sum_{d>=0}(d+1)(d+2)(d+3)|v_(d+1)-v_d|^2.
+
+For finite-support coefficients, direct summation gives
+
+  <v,Cv>_rank=-E(v),
+
+  E(v)=N(v)+2|v_0|^2
+       +sum_{d>=0}(d+3)|(d+2)v_(d+1)-(d+1)v_d|^2.
+
+The last expression is a discrete Hardy factorization. For a nonzero
+finite-support vector its remainder is strictly positive: otherwise
+v_0=0 and the successive transformed differences force every v_d=0.
+Therefore
+
+  <v,Cv>_rank < -N(v).
+
+For finite sums through d=N the same algebra includes the explicit final
+term -(N+2)(N+3)|v_(N+1)|^2 in the Hardy identity. It vanishes for the
+zero endpoint used in the finite-support calculation. That endpoint is
+kept explicit; no spectral boundary condition at infinity is inferred.
+
+NoncompactProjectorQuadratic.lean verifies this recurrence's finite
+coefficient algebra and the strict bound. The geometric derivation of
+the projector recurrence is the analytical calculation in
+notes/native-radial-response-calculation.txt, supported by its existing
+symbolic diagnostics. The new finite proof does not upgrade that
+derivation to a formal differential or Hilbert-space identification.
+
+5. The scalar-volume counterpart
+--------------------------------
+There is also a direct calculation in the actual noncompact scalar-volume
+metric, distinct from the projector rank norm. For y<0,
+
+  C F=-(1/y) d/dy[y^2(1-y)F'],   w(y)=-y.
+
+For smooth F compactly supported inside (-infinity,0), integration by
+parts has no endpoint term and gives
+
+  <F,CF>_w=-integral y^2(1-y)|F'|^2 dy.
+
+The positive function h=(1-y)^(-1) obeys C h=-h-h^2. Expanding F=h(F/h)
+and integrating the cross term yields the exact ground-state identity
+
+  integral y^2(1-y)|F'|^2 dy
+   = integral (-y)|F|^2 dy
+     + integral [(-y)/(1-y)]|F|^2 dy
+     + integral [y^2/(1-y)]|((1-y)F)'|^2 dy.
+
+For nonzero F this again places the quadratic strictly below minus the
+norm. This section is an analytical calculation, not a newly formalized
+integration or self-adjoint-extension theorem. Both native calculations
+show how the negative Casimir region arises without identifying C with
+the square of a single coordinate boost.
+
+6. Comparison with the actual section boost
+-------------------------------------------
+The polynomial section boost already implemented in
+ReturnDilationCompatibility is
+
+  B=(z0^2-1)partial_0+z0*z1*partial_1+3z0.
+
+On the actual constant section,
+
+  B1=3z0,  B^2 1=12z0^2-3,  (4B^2-I)1=48z0^2-13.
+
+The scalar radial differential instead annihilates the constant function.
+Thus C=4B^2-I is not an identity on those functions. ResponseJet.D is the
+formal two-component root of C+I, while the section boost acts on a
+different carrier. An explicit intertwiner would be needed to identify
+them. The three-dimensional homogeneous boost in CoupledBoostMatrix is
+different again: its infinitesimal eigenvalues are 1,0,-1 and its natural
+invariant form is indefinite. It cannot supply the positive metric in
+the finite skew-adjoint theorem.
+
+Result
+------
+The negative-Casimir quadratic is available both conditionally for an
+arbitrary positive-metric skew scale and directly in the native
+noncompact coefficient calculation. The moment/product identity is exact
+but uses the compact radial interval and has compact termination roots.
+The arithmetic step remains to derive a nonzero matched mode at
+mu=4s(s-1) from the actual arithmetic readout's vanishing. None of these
+identities assumes that step or introduces it as a datum condition.

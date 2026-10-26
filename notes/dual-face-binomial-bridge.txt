@@ -1,0 +1,151 @@
+EXACT DUAL-FACE BINOMIAL AND MOMENT BRIDGE
+2026-10-26
+
+The finite binomial bridge
+-------------------------
+Write a_k(mu)=ResponseJet.radialCoefficient mu k,
+c_k=projectorWeight k=(k+1)(k+2)/2, and
+v_d(mu)=NoncompactBoundaryZeros.projectorResponse mu d.
+
+The scaled coefficients b_k=(-1)^k a_k/c_k obey
+
+  (k+2)(k+3)b_(k+1)=(mu-k(k+2))b_k,  b_0=1.
+
+For an arbitrary sequence b, let (T b)_d=sum_(k=0)^d binom(d,k)b_k.
+The exact operator identity is
+
+  A T(b)=T(L b),
+  (L b)_k=(k+2)(k+3)b_(k+1)+k(k+2)b_k,
+
+where A is the native three-term noncompact projector recurrence. The plus
+sign in L is essential. The coefficient identity underlying it is
+
+  (d+2)(d+3)binom(d+1,k+1)
+  -(2d+3)(d+2)binom(d,k+1)+d(d+2)binom(d-1,k+1)
+  =(k+2)(k+3)binom(d,k)+(k+1)(k+3)binom(d,k+1).
+
+The attachment's minus sign on the right fails already at d=1,k=0:
+the left side is 9, while that version gives 3.
+
+The recurrence for b now gives A T(b)=mu T(b), and (T b)_0=1. Uniqueness
+of the normalized noncompact recurrence identifies T(b)=v. Therefore
+
+  v_d(mu)=sum_(k=0)^d (-1)^k binom(d,k) a_k(mu)/c_k.
+
+DualFaceBinomialBridge proves this for every complex mu and every degree d,
+not only the finite diagnostic range. The relation is the binomial form of
+the signed Cayley coefficient identity recorded in the previous note, since
+
+  binom(d+2,k+2)/binom(d+2,2)=binom(d,k)/binom(k+2,2).
+
+The previously formalized projectorSymbol intertwining consequently applies
+to the same response. No new coordinate, metric, or eigenmode hypothesis is
+introduced by this identification.
+
+The exact inverse
+-----------------
+The transform is triangular with diagonal coefficient 1 and is injective.
+The finite Gregory-Newton formula identifies its inverse with successive
+forward differences at zero. DualFaceBinomialInversion proves
+
+  b_k = Delta^k v(0)
+      = sum_(d=0)^k (-1)^(k-d) binom(k,d)v_d.
+
+Consequently the transform retains all finite response information. In terms
+of the unscaled radial coefficient,
+
+  a_k=c_k sum_(d=0)^k (-1)^d binom(k,d)v_d.
+
+This is an algebraic inverse between sequences; it does not require a
+convergent infinite series or an integral transform.
+
+Moment and product expansion
+----------------------------
+Let P_k(mu)=casimirMomentProduct mu k and M_k(mu)=bergmanMomentSum mu k.
+The already-proved identities are
+
+  (k+1)a_(k+1)=(-mu/2)P_k,     M_k=P_k/2.
+
+Thus
+
+  b_(k+1)=(-1)^k mu P_k/[(k+1)(k+2)(k+3)]
+         =(-1)^k 2mu M_k/[(k+1)(k+2)(k+3)].
+
+Substitution in the binomial bridge gives the exact matching amplitude
+
+  v_(N+1)(mu)=1+sum_(k=0)^N
+    (-1)^k binom(N+1,k+1) mu P_k(mu)/[(k+1)(k+2)(k+3)].
+
+Equivalently replace mu P_k by 2mu M_k. The constant 1 and all three
+successive denominator factors are necessary. These formulas hold at mu=0
+as well, giving v_d(0)=1 without dividing by mu.
+
+The individual P_k have positive compact roots. Their particular signed
+combination above is a different polynomial: the noncompact endpoint.
+Its roots are located using the proven identity with v_(N+1), rather than
+by transferring the root locations of separate summands.
+
+Critical-line consequence
+-------------------------
+At mu=4s(s-1), zero of this exact finite product sum gives
+
+  Re(s)=1/2,  Im(s)!=0,
+
+and supplies positive response-band energy, opposite native Gram balance,
+and the same-parameter conjugate-antipodal frame identity. The only premise
+in the wrapper is zero of the explicitly displayed finite sum. The recurrence,
+nonzero normalization and energy inequality are supplied by existing proofs.
+
+Corrections to intermediate formulas in the attachment
+------------------------------------------------------
+The correct coefficient product is
+
+  a_n=prod_(j<n)(j(j+2)-mu)/(n!(n+1)!),
+
+without an extra factor 2. The factor 2 belongs in the scaled coefficient
+
+  b_n=2 prod_(j<n)(mu-j(j+2))/((n+1)!(n+2)!).
+
+For k>=1, a_k/c_k=-mu P_(k-1)/[k(k+1)(k+2)]; omitting k changes the
+coefficient. The final product-sum formula in the attachment has the correct
+normalization. The shorter prose moment sum does not: it omits 1 and the
+necessary mu/(k+1) contribution.
+
+The signed coordinate y=-x/(1-x) takes 0<=x<1 to y<=0. It does not identify
+the compact positive radial domain with the noncompact ball.
+
+A native check before an infinite limit
+--------------------------------------
+At the threshold mu=-1, direct substitution into the recurrence gives
+
+  v_d(-1)=2 H_(d+1)/(d+1)-2/(d+2),
+  H_m=sum_(j=1)^m 1/j.
+
+One can verify the normalization and recurrence using H_(m+1)=H_m+1/(m+1),
+then apply normalized uniqueness. Every finite value is positive, whereas
+v_d(-1) tends to zero: H_m<=1+log(m) gives the limit directly. The harmonic
+formula and limiting argument are analytical calculations recorded here;
+the exact finite formula is tested through degree 12, not newly formalized
+as an all-degree Lean theorem.
+
+This demonstrates why a limiting matching function needs its normalization
+and convergence specified. Pointwise decay of the endpoints is not the same
+as an exact zero at a finite cutoff. The present binomial and inverse identities
+do not identify the limit with the Dirichlet readout. No arithmetic spectral
+identification or imported spectral transform is assumed.
+
+Validation
+----------
+DualFaceBinomialBridgeChecks audits the all-degree forward and moment/product
+identities and their critical-line consequence. DualFaceBinomialInversionChecks
+audits injectivity and the exact alternating inverse. The expanded rational
+polynomial diagnostic now performs 515 exact checks through response degree 12,
+including both moment expansions, the inverse, the normalized-symbol Taylor
+bridge, compact termination, Christoffel-Darboux identities, the differentiated
+recurrence, the Casimir chain rule, and the threshold harmonic formula.
+The further formal generating and root-simplicity results
+are recorded in notes/dual-face-generating-and-christoffel-darboux.txt.
+The frozen paper baseline is verified independently.
+
+The subsequent moment/slope elimination, sharp Cauchy bound and actual pole
+limit are recorded in notes/noncompact-spectral-residues.txt.

@@ -1,0 +1,12 @@
+import HilbertPolya.NoncompactProjectorQuadratic
+
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.hardy_identity
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.rankNorm_nonneg
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.shiftedEnergy_nonneg
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.rankNorm_pos
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.norm_lt_energy
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.quadratic_energy_boundary
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.quadratic_eq_neg_energy
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.weakResidual_parts
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.negative_region_of_weak_match
+#print axioms HilbertPolya.NoncompactProjectorQuadratic.critical_line_of_weak_match

@@ -1,0 +1,18 @@
+import HilbertPolya.DualFaceBinomialBridge
+
+open HilbertPolya.DualFaceBinomialBridge
+
+#print axioms scaledRadialCoeff_zero
+#print axioms scaledRadialCoeff_recurrence
+#print axioms binomialTransform_eq_sum
+#print axioms choose_three_term_identity
+#print axioms coefficient_binomialTransform
+#print axioms binomialProjectorSum_zero
+#print axioms binomialProjectorSum_recurrence
+#print axioms projectorResponse_eq_binomial_sum
+#print axioms projectorResponse_eq_radialCoefficient_sum
+#print axioms scaledRadialCoeff_succ_eq_momentProduct
+#print axioms scaledRadialCoeff_succ_eq_moment
+#print axioms projectorResponse_succ_eq_momentProduct_sum
+#print axioms projectorResponse_succ_eq_moment_sum
+#print axioms critical_line_of_momentProduct_binomial_zero

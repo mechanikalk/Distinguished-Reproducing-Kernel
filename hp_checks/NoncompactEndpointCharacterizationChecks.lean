@@ -1,0 +1,11 @@
+import HilbertPolya.NoncompactEndpointCharacterization
+
+open HilbertPolya.NoncompactEndpointCharacterization
+
+#print axioms finite_recurrence_eq_scaled_response
+#print axioms finite_recurrence_unique_normalized
+#print axioms initial_ne_zero_of_finite_recurrence
+#print axioms endpoint_zero_iff_finite_recurrence
+#print axioms endpoint_zero_iff_nonzero_finite_recurrence
+#print axioms finite_zero_endpoint_solution_eq_zero
+#print axioms critical_line_of_finite_boundary_mode

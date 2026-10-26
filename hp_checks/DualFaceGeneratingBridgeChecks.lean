@@ -1,0 +1,22 @@
+import HilbertPolya.DualFaceGeneratingBridge
+
+open HilbertPolya.DualFaceGeneratingBridge
+
+#print axioms projectorWeight_mul_choose
+#print axioms weighted_projectorResponse_eq_choose_sum
+#print axioms projectorResponse_compact_truncates
+#print axioms scaledRadialCoeff_compact_top_ne_zero
+#print axioms compact_forwardDifference_top_ne_zero
+#print axioms compact_forwardDifference_vanishes
+#print axioms shiftedBinomialSum_zero
+#print axioms shiftedBinomialSum_difference
+#print axioms normalization_factor_shiftedBinomialSum
+#print axioms binomialTransform_difference
+#print axioms coeff_normalization_mul_succ
+#print axioms weightedSeries_projectorResponse
+#print axioms normalizedResponse_eq_binomial_series
+#print axioms coeff_normalizedResponse_succ
+#print axioms radialCoefficient_succ_from_normalizedResponse
+#print axioms radialCoefficient_succ_recovered
+#print axioms mu_momentProduct_from_normalizedResponse
+#print axioms mu_moment_from_normalizedResponse

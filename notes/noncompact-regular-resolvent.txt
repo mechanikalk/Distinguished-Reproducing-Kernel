@@ -1,0 +1,79 @@
+REGULAR FORCED RESPONSE AND FINITE ENDPOINT CHARACTERIZATION
+2026-10-26
+
+Removing the zero-Casimir division
+---------------------------------
+Write v_d(mu)=projectorResponse(mu,d),
+M_m(mu)=sum_{k=0}^m (k+1)v_k(mu), and p_m=(m+1)(m+2)(m+3).
+The existing finite telescoping identity gives
+
+  v_(m+1)(mu)-v_m(mu)=mu t_m(mu),  t_m(mu)=M_m(mu)/p_m.
+
+The denominator p_m is a nonzero integer. Thus t_m has no division by mu.
+For d<=N+1, telescope the differences and define
+
+  u_d(mu)=[sum_{m=d}^N t_m(mu)]/v_(N+1)(mu).
+
+NoncompactRegularResolvent proves the exact telescoping and multiplication
+identities, its zero exterior endpoint, and agreement with the original
+forcedResponse for mu!=0 on 0..N+1, away from the endpoint roots. The new
+sequence is defined by an empty sum above the endpoint; agreement is therefore
+stated on the finite carrier, not on the old sequence's whole infinite tail.
+
+For every mu with v_(N+1)(mu)!=0, including mu=0, it satisfies
+
+  mu u_d-coefficient(u,d)=1       (0<=d<=N),
+  u_(N+1)=0,
+  M_N(mu)/v_(N+1)(mu)=sum_{d=0}^N(d+1)-mu sum_{d=0}^N(d+1)u_d.
+
+The corrected adjacent step balance is
+
+  (d+3)(d+4)t_(d+1)-(d+1)(d+3)t_d=v_(d+1).
+
+The supplied draft used (d+2)(d+3) for the first coefficient. At d=mu=0
+that expression is 1/4, whereas v_1(0)=1. The corrected coefficient follows
+directly by subtracting consecutive weighted moments.
+
+At mu=0 all v_d are one. Therefore
+
+  t_m(0)=1/[2(m+3)],
+  u_d(0)=sum_{m=d}^N 1/[2(m+3)].
+
+Complex differentiability is proved wherever the endpoint denominator is
+nonzero, in particular at mu=0. This is an actual removable-singularity
+extension of the old expression, not just a choice of totalized division.
+The previously proved positive-residue endpoint poles remain genuine poles.
+
+What the native zero condition means
+------------------------------------
+NoncompactEndpointCharacterization proves a finite recurrence solution is
+its initial value times the canonical response, on indices 0..N+1, using
+only the recurrence on 0..N. It follows that
+
+  v_(N+1)(mu)=0
+    iff a nonzero solution of coefficient(w,d)=mu w_d on 0..N
+        has w_(N+1)=0.
+
+Nonzero can be expressed either as w_0!=0 or as some w_d!=0 with d<=N;
+the recurrence makes these equivalent. Away from endpoint zeros, the only
+homogeneous solution with the zero boundary condition is zero on 0..N+1.
+This identifies the zero condition with the native finite boundary spectrum.
+
+CompletedReadoutBridge then supplies all pole exclusions, positive energy,
+critical-line location, root simplicity, conjugate/reflected roots, Gram
+balance, the nonzero real-eigenvalue response jet and unitary four-cycle
+closure at every such native zero. No independent positivity or excluded-
+parameter premise is needed for that endpoint theorem.
+
+The correct equivalence is with finite boundary eigenmodes. Critical-line
+location alone is not equivalent to being a root of a fixed finite endpoint
+polynomial. The arithmetic readouts retain their existing definitions;
+these finite identities do not identify their zeros with the native roots.
+
+Verification
+------------
+The new Lean modules and checks extend the research copy without modifying
+the frozen paper baseline. The rational diagnostic script independently
+checks the corrected step balance, denominator-cleared recurrence, finite
+tail agreement, harmonic zero values and quotient pairing through endpoint
+degree 12. No new axiom, datum clause or imported transform is introduced.

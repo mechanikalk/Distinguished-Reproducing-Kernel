@@ -8,20 +8,20 @@
   "research_source_hashes": "verification/research-manifest.json",
   "combined_lean": {
     "file": "verification/combined-lean-audit.json",
-    "reports": 618,
+    "reports": 837,
     "paper_roots": 38,
-    "research_reports": 580,
+    "research_reports": 799,
     "freshly_compiled_check_modules": 0,
-    "cached_check_modules": 40,
-    "check_targets": 40,
-    "seconds": 5.095,
+    "cached_check_modules": 56,
+    "check_targets": 56,
+    "seconds": 6.836,
     "allowed_axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ]
   },
-  "diagnostic_scripts_passed": 23,
+  "diagnostic_scripts_passed": 24,
   "diagnostics": {
     "balanced-coherent-u2": {
       "file": "verification/balanced-coherent-u2-diagnostics.json",
@@ -475,6 +475,54 @@
         "native_finite_paired_spectral_determinant": 36
       },
       "scope": "Degree-sector polynomial identities are exactly checked at more distinct rational points than their degree, for displayed degrees 0..9. The actual five-mode full-history identities are exact Gaussian-rational matrix calculations. Infinite formulas and the product tail bound are separately stated analytic derivations. Eight product comparisons use ordinary floating arithmetic, with their derived log-tail bounds calculated exactly as rational numbers; they are numerical diagnostics, not interval-certified proofs of the cosine identity."
+    },
+    "noncompact-boundary-polynomials": {
+      "file": "verification/noncompact-boundary-polynomials-diagnostics.json",
+      "status": "passed",
+      "sha256": "73ae5b06b2e4c5f30d95d06f989aedca4be1412e4539420697591b76c9f1d14c",
+      "exact_checks": 834,
+      "counts": {
+        "finite_cayley_coefficient_identity": 13,
+        "normalized_symbol_taylor_bridge": 13,
+        "monic_jacobi_continuant": 13,
+        "zero_casimir_constant_response": 13,
+        "boundary_polynomial_degree": 13,
+        "casimir_pullback_chain_rule": 13,
+        "inverse_binomial_transform": 13,
+        "threshold_harmonic_response": 13,
+        "scaled_coefficient_factorial_normalization": 13,
+        "inhomogeneous_response_derivative_recurrence": 12,
+        "linear_moment_boundary_identity": 12,
+        "christoffel_darboux_bivariate_identity": 12,
+        "corrected_conjugate_endpoint_moment_identity": 12,
+        "herglotz_numerator_independent_real_imaginary_parameters": 12,
+        "forced_response_green_pairing_cleared_denominators": 12,
+        "confluent_christoffel_darboux_identity": 12,
+        "moment_slope_energy_with_boundary_residual": 12,
+        "moment_slope_energy_at_endpoint_roots": 12,
+        "moment_quotient_zero_parameter": 12,
+        "moment_quotient_total_residue_coefficient": 12,
+        "moment_quotient_next_resolvent_coefficient": 12,
+        "normalized_symbol_taylor_inverse": 12,
+        "binomial_product_expansion": 12,
+        "binomial_moment_expansion": 12,
+        "simple_roots_exact_gcd": 12,
+        "simple_casimir_pullback_roots_exact_gcd": 12,
+        "all_roots_strictly_below_minus_one_sturm": 12,
+        "mu_free_step_difference_polynomial_identity": 12,
+        "mu_free_step_zero_parameter_harmonic_value": 12,
+        "mu_free_step_base_equation": 1,
+        "mu_free_step_corrected_successor_equation": 11,
+        "attachment_step_recurrence_exact_counterexample": 1,
+        "regular_forced_response_endpoint": 12,
+        "regular_forced_response_telescoping_and_agreement": 90,
+        "regular_forced_response_zero_parameter_harmonic_formula": 90,
+        "regular_forced_response_all_parameter_recurrence": 78,
+        "regular_forced_response_all_parameter_moment_pairing": 12,
+        "compact_mode_termination": 169,
+        "compact_top_binomial_coefficient": 13
+      },
+      "scope": "Exact rational-polynomial diagnostics through response degree 12 (Casimir pullback degree 24): coefficient and moment/product expansions, normalized-symbol Taylor transform and inverse, compact termination/top coefficient, bivariate and confluent Christoffel-Darboux identities, corrected conjugate Green identity, Herglotz numerator identity in independent real and imaginary parameters, forced Green pairing with denominators cleared, derivative recurrence, Casimir chain rule and square-freeness, moment-slope boundary identity, moment-quotient normalization and first two infinity coefficients, Sturm root counts, threshold harmonic formula, mu-free step quotients and corrected recurrence, regular forced-response endpoint/telescoping/away-zero agreement, zero-parameter harmonic values, all-parameter forced recurrence and moment pairing. No identification with an arithmetic readout. All-degree Lean identities are audited separately."
     }
   },
   "scope": "Retained native DRK calculations and independent formal response algebra after removing imported spectral-transform and scattering identifications. No arithmetic-zero spectral identification is asserted.",
@@ -499,9 +547,9 @@
     "new_axioms_or_datum_premises": false
   },
   "current_state": {
-    "research_modules": 40,
-    "research_check_modules": 39,
-    "notes": 33,
+    "research_modules": 56,
+    "research_check_modules": 55,
+    "notes": 41,
     "source_integrity": "verification/source-integrity.json"
   },
   "shifted_number_calculation": {
@@ -608,5 +656,164 @@
     "analytical_result": "Explicit conjugate-antipodal-real matrix with eigenvalues plus/minus i distinguishes that symmetry from self-adjointness. The existing weighted eigenbasis Gram gives the same Rayleigh quotient in (0,8) for the two nonzero power-weighted seeds.",
     "scope": "The native marker Gram and compact projection-rank metric are different carriers. A coefficient-sign test on radial symbols is not asserted to intertwine the section quarter return. The finite positive compact Casimir is not identified with a noncompact operator or a positive-energy arithmetic-zero channel. Scalar readout vanishing is not used as an unproved spectral admission premise.",
     "new_axioms_or_datum_premises": false
+  },
+  "skew_scale_and_radial_moment_product": {
+    "status": "passed",
+    "new_lean_reports": 35,
+    "module_reports": {
+      "SkewScaleQuadratic": 11,
+      "BergmanMomentProduct": 14,
+      "NoncompactProjectorQuadratic": 10
+    },
+    "modules": [
+      "HilbertPolya/SkewScaleQuadratic.lean",
+      "HilbertPolya/BergmanMomentProduct.lean",
+      "HilbertPolya/NoncompactProjectorQuadratic.lean"
+    ],
+    "note": "notes/skew-scale-and-radial-moment-product.txt",
+    "formal_result": "Finite positive-metric skew scale gives quadratic -4||Dv||^2-||v||^2; nonstationary weak matching forces real Casimir below -1, positive band energy, critical-line location and frame balance. Stationary matched modes have Casimir exactly -1. Finite radial moment equals half the recurrence product for every complex Casimir including zero, with exact compact termination roots and negative-real positivity. For the explicitly defined noncompact projector coefficient recurrence, discrete integration by parts and a Hardy factorization retain all endpoint terms; a nonzero finite vector with zero endpoint has quadratic strictly below minus its rank norm, so weak matching forces the same negative region and critical-line parameter.",
+    "analytical_result": "Signed-coordinate change identifies the polynomial moments with the compact radial interval, not the noncompact geometric or section measures. Independent scalar-volume integration by parts and ground-state transformation give the native noncompact bound below -1 on smooth compactly supported functions. Existing native section-boost vacuum and homogeneous boost calculations distinguish those generators from the formal response root. Finite diagonal determinant interpretation of the moment product is recorded without arithmetic identification.",
+    "scope": "The geometric derivation of the noncompact projector recurrence remains an analytical source calculation; the new Lean proof verifies its finite coefficient algebra. Neither a finite zero endpoint nor formal adjointness defines an infinite self-adjoint domain. Positive-energy weak matching is not derived from arithmetic readout vanishing. No Mellin transform, arithmetic scattering identity, or new datum premise is introduced.",
+    "new_axioms_or_datum_premises": false
+  },
+  "noncompact_boundary_polynomials": {
+    "status": "passed",
+    "new_lean_reports": 40,
+    "module_reports": {
+      "NoncompactBoundaryZeros": 23,
+      "NoncompactRadialIdentification": 17
+    },
+    "modules": [
+      "HilbertPolya/NoncompactBoundaryZeros.lean",
+      "HilbertPolya/NoncompactRadialIdentification.lean"
+    ],
+    "note": "notes/noncompact-boundary-polynomials.txt",
+    "formal_result": "Canonical normalized noncompact recurrence, uniqueness, zero weak residual and nonzero witness; every finite endpoint root forces real Casimir below -1 and the critical-line/energy/frame consequences. Linear telescoping identity, preceding-coefficient and moment nonvanishing at endpoint roots, and constant zero-Casimir zero-flux counterexample. Exact formal power-series cubic conjugation and weighted projector recurrence intertwining; injective symbol map, recurrence/eigenmode equivalence and normalized nonzero canonical radial eigenmode.",
+    "analytical_result": "Native signed-coordinate Cayley/binomial coefficient relation and terminating finite product formula; finite Jacobi determinant normalization, simple roots and strict interlacing. Rational-polynomial diagnostics check identities and exact Sturm counts through degree 12.",
+    "scope": "The corrected radial expression is x(1-x)^2 f''+(1-x)(2-x)f'. No infinite operator domain, arithmetic zero-to-endpoint identity, limiting spectral convergence, imported transform or new datum premise is introduced. Zero flux is weaker than zero endpoint, and the rank-weighted moment is nonzero at endpoint roots.",
+    "new_axioms_or_datum_premises": false
+  },
+  "dual_face_binomial_bridge": {
+    "status": "passed",
+    "new_lean_reports": 20,
+    "module_reports": {
+      "DualFaceBinomialBridge": 14,
+      "DualFaceBinomialInversion": 6
+    },
+    "modules": [
+      "HilbertPolya/DualFaceBinomialBridge.lean",
+      "HilbertPolya/DualFaceBinomialInversion.lean"
+    ],
+    "note": "notes/dual-face-binomial-bridge.txt",
+    "formal_result": "All-degree scaled radial recurrence and generic binomial operator conjugation; uniqueness identifies the normalized noncompact projector response with the exact binomial sum of scaled radial coefficients. Positive-index coefficients equal the existing compact finite moment/product expressions, yielding exact finite endpoint expansions including zero Casimir. A zero of this particular finite sum supplies critical-line location, positive band energy and native frame balance. Triangular injectivity and the finite Gregory-Newton formula yield an exact alternating inverse and forward-difference identification.",
+    "analytical_result": "Corrected factorial normalizations and signed radial domain; native threshold harmonic formula and its decay distinguish finite endpoint zeros from unnormalized infinite limits. Expanded rational-polynomial diagnostics verify forward/inverse and moment/product identities through degree 12.",
+    "scope": "All identities concern explicitly constructed finite combinations and formal recurrence sequences. No convergence or arithmetic readout identification is assumed, and no added positivity, eigenmode, transform, or datum premise is used. The threshold harmonic limiting calculation is documented analytically, not asserted as an all-degree Lean theorem.",
+    "new_axioms_or_datum_premises": false
+  },
+  "dual_face_generating_and_christoffel_darboux": {
+    "status": "passed",
+    "new_lean_reports": 33,
+    "module_reports": {
+      "DualFaceGeneratingBridge": 18,
+      "NoncompactChristoffelDarboux": 15
+    },
+    "modules": [
+      "HilbertPolya/DualFaceGeneratingBridge.lean",
+      "HilbertPolya/NoncompactChristoffelDarboux.lean"
+    ],
+    "note": "notes/dual-face-generating-and-christoffel-darboux.txt",
+    "formal_result": "Weight-free binomial absorption and compact termination; nonzero top and vanishing higher forward differences certify exact Newton degree. The actual cubic normalized formal symbol has an all-degree binomial coefficient transform with exact inverse, recovering parameter-weighted compact products and moments without division by the Casimir. Discrete Green and Christoffel-Darboux identities give rank-metric orthogonality. Complex parameter differentiability yields the confluent identity; positive native rank norm at every endpoint root proves nonzero real derivative and positive preceding-value/derivative product.",
+    "analytical_result": "Signed formal substitution interpretation, explicit compact factorial coefficients and rational examples. Exact polynomial diagnostics through degree 12 check forward/inverse normalized coefficients, bivariate and confluent identities, compact truncation and leading coefficient, and Sturm root counts.",
+    "scope": "The normalized formal power-series identity is proved coefficientwise. Finite endpoint root simplicity and its sign relation do not assert a completed all-degree interval-interlacing theorem, an infinite self-adjoint domain, convergence of a matching function, or arithmetic zero identification. Compact radial termination need not terminate the transformed Taylor series.",
+    "new_axioms_or_datum_premises": false
+  },
+  "noncompact_derivative_recurrence_and_casimir_simplicity": {
+    "status": "passed",
+    "new_lean_reports": 11,
+    "module_reports": {
+      "NoncompactChristoffelDarboux": 26
+    },
+    "added_module_reports": {
+      "NoncompactChristoffelDarboux": 11
+    },
+    "modules": [
+      "HilbertPolya/NoncompactChristoffelDarboux.lean"
+    ],
+    "note": "notes/dual-face-generating-and-christoffel-darboux.txt",
+    "formal_result": "Exact initial derivative values, inhomogeneous coefficient recurrence A vprime = mu vprime + v, and explicit two-step update for the existing complex derivative. The confluent identity follows by finite Lagrange telescoping. The real positive root sign product is packaged jointly. HasDerivAt for casimir and the composed endpoint yields its derivative; the strict Casimir root bound excludes the sole critical point s=1/2, proving every finite endpoint root remains simple in s.",
+    "analytical_result": "Finite polynomial differentiation uses no boundary limit or infinite-series convergence. Exact rational diagnostics additionally verify the inhomogeneous recurrence through response index 11, the chain rule through degree 12, and square-freeness of Casimir pullbacks through degree 24.",
+    "scope": "This extends finite endpoint root simplicity to the complex response coordinate s. The sign relation is on the real Casimir axis; no global interval-interlacing theorem or infinite arithmetic zero identification is asserted. All existing generating identities and inverse recovery theorems are preserved.",
+    "new_axioms_or_datum_premises": false
+  },
+  "noncompact_spectral_residues_and_moment_resolvent": {
+    "status": "passed",
+    "new_lean_reports": 23,
+    "module_reports": {
+      "NoncompactSpectralResidues": 8,
+      "NoncompactMomentBounds": 6,
+      "NoncompactMomentResolvent": 9
+    },
+    "modules": [
+      "HilbertPolya/NoncompactSpectralResidues.lean",
+      "HilbertPolya/NoncompactMomentBounds.lean",
+      "HilbertPolya/NoncompactMomentResolvent.lean"
+    ],
+    "note": "notes/noncompact-spectral-residues.txt",
+    "formal_result": "Endpoint moment and confluent identities eliminate the boundary factor, proving a real positive moment-to-slope ratio and its energy formula. Weighted Cauchy-Schwarz holds for every complex sequence and is sharp on constants. Complex differentiability gives the actual punctured-limit residue of the finite quotient and the Casimir coordinate factor. An explicit constant-forcing sequence satisfies the recurrence, zero exterior endpoint, and the weighted quotient pairing.",
+    "analytical_result": "The finite Jacobi inverse interpretation identifies positive spectral weights and the first two infinity coefficients. Its total-residue probability normalization has inverse-negative-coordinate moment 1/(2(N+3)), hence its mass escapes on the fixed Casimir scale. Rational diagnostics check the boundary-residual identity, endpoint reduction, zero-parameter value, and infinity coefficients through degree 12.",
+    "scope": "The finite residue and recurrence results introduce no new datum premise. The matrix-inverse spectral expansion, residue sum rules and normalization limit are analytical calculations, separately marked in the note. There is no infinite spectral domain or arithmetic matching identity. The endpoint s-derivative is ordinary, not logarithmic; Casimir-positive residues acquire the factor 1/(8s-4) in s.",
+    "new_axioms_or_datum_premises": false
+  },
+  "noncompact_resolvent_herglotz": {
+    "status": "passed",
+    "modules": [
+      "HilbertPolya/NoncompactResolventHerglotz.lean"
+    ],
+    "note": "notes/noncompact-resolvent-herglotz.txt",
+    "formal_result": "Finite endpoint residues satisfy the exact positive Cauchy upper bound, attained at N=0. Forced Green pairing retains the general boundary term and divides at endpoint eigenmodes. The corrected conjugate Green identity gives the exact imaginary part of mu*R_N, with strict half-plane preservation and explicit complex differentiability off the real axis. Pairing the forced response with itself gives its positive edge energy and the strict opposite half-plane sign for R_N.",
+    "analytical_result": "The weighted variance identity gives strict residue upper bounds for N>=1; this strengthening is documented analytically. Exact rational diagnostics verify the conjugate identity with correct orientation, explicit real/imaginary polynomial substitution and denominator-cleared forced Green pairing through endpoint degree 12.",
+    "scope": "All formal conclusions concern the native finite recurrence. Resolvent convention is (mu I-A)^(-1). The all-parameter algebraic quotient identity uses totalized division; analytic statements exclude poles. No infinite limit, arithmetic identification, imported transform, new axiom or datum premise is asserted.",
+    "new_axioms_or_datum_premises": false,
+    "new_lean_reports": 22,
+    "module_reports": {
+      "NoncompactResolventHerglotz": 22
+    }
+  },
+  "completed_readout_bridge": {
+    "status": "passed",
+    "new_lean_reports": 7,
+    "module_reports": {
+      "CompletedReadoutBridge": 7
+    },
+    "modules": [
+      "HilbertPolya/CompletedReadoutBridge.lean"
+    ],
+    "note": "notes/completed-readout-bridge.txt",
+    "formal_result": "Reflection and conjugation symmetries for response coefficients, finite moments and quotients composed with the Casimir. The native endpoint zero alone supplies a combined positive-energy, real-eigenvalue formal response-jet, simple-root and Gram-balance certificate. Exact binomial moment-product equality gives the same certificate. General completed readouts combine with the existing conjugate-balanced defect or skew weak-match suppliers without a separate positive-energy argument.",
+    "scope": "CompletedReadout states two symmetries, not equality with a completed zeta function. Only the native endpoint/binomial wrappers take a zero condition alone. General-readout wrappers retain the specified defect, frame/metric or weak-matching inputs. Quotient symmetry concerns totalized division; analytic poles remain poles. No new axioms or datum premises, arithmetic zero identification or infinite-domain result is introduced.",
+    "new_axioms_or_datum_premises": false
+  },
+  "noncompact_regular_resolvent_and_endpoint_characterization": {
+    "status": "passed",
+    "modules": [
+      "HilbertPolya/NoncompactRegularResolvent.lean",
+      "HilbertPolya/NoncompactEndpointCharacterization.lean",
+      "HilbertPolya/CompletedReadoutBridge.lean"
+    ],
+    "note": "notes/noncompact-regular-resolvent.txt",
+    "formal_result": "Cancelled step quotient and finite-tail forced response; exact forced recurrence and quotient pairing including zero Casimir; explicit harmonic zero-parameter values and complex differentiability away from endpoint poles and at zero. Finite recurrence uniqueness identifies endpoint vanishing iff a nonzero finite boundary eigenmode exists. Native endpoint roots supply all pole/threshold exclusions and unitary four-channel fourth-power closure, preserving the earlier full spectral certificate.",
+    "scope": "Statements are on the native finite carrier; old/new forced responses agree on indices 0..N+1 away from zero and endpoint poles. Zero Casimir is removable, while endpoint zeros remain genuine poles of the moment quotient. The root equivalence concerns the finite recurrence, not the whole critical line or arbitrary arithmetic zeros. Existing APIs and paper baseline are preserved; no new axiom or datum premise.",
+    "new_axioms_or_datum_premises": false,
+    "new_lean_reports": 28,
+    "module_reports": {
+      "NoncompactRegularResolvent": 17,
+      "NoncompactEndpointCharacterization": 7,
+      "CompletedReadoutBridge": 11
+    },
+    "added_module_reports": {
+      "NoncompactRegularResolvent": 17,
+      "NoncompactEndpointCharacterization": 7,
+      "CompletedReadoutBridge": 4
+    }
   }
 }
