@@ -55,6 +55,7 @@ import SelbergZeta.EisensteinCuspKernel
 import SelbergZeta.EisensteinResidues
 import SelbergZeta.EisensteinConstantTerm
 import SelbergZeta.ModularScatteringPole
+import SelbergZeta.ModularScatteringResonances
 import SelbergZeta.EisensteinHolomorphy
 import SelbergZeta.SphericalTransform
 import SelbergZeta.RadialEigenfunction
