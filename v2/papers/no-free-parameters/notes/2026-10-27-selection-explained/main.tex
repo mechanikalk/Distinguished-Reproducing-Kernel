@@ -1,0 +1,653 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{booktabs,tabularx,longtable,array,enumitem,xurl,needspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why Exact Return Selects the Complex Dual Pair},pdfauthor={Karl J. Kreder III},pdfsubject={An explanatory guide to the Distinguished Reproducing Kernel (DRK)}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\CH}{\mathbb{C}\mathrm H}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+% Break Lean names at semantic separators, never inside an identifier word.
+\newcommand{\decl}[1]{{\footnotesize
+  \def\UrlBreaks{\do\_}%
+  \def\UrlBigBreaks{\do\.}%
+  \nolinkurl{#1}}}
+\newenvironment{takeaway}{\begin{quote}\color{MidnightBlue}\bfseries}{\end{quote}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=3pt,topsep=4pt}
+\title{Why Exact Return Selects the Complex Dual Pair\\
+\large An explanatory guide to the Distinguished Reproducing Kernel (DRK)}
+\author{Karl J. Kreder III}
+\date{October 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{takeaway}
+The kernel must preserve every distinction that it measures. The constructed
+return produces combinations of two carried directions. Exact reproduction
+forces the measured carrier and the generated carrier to coincide.
+Its compact and noncompact realizations are two inseparable faces
+of one kernel object: either determines the other, and the same
+exact return acts on both.
+\end{takeaway}
+
+This note explains the selection argument behind the complex hyperbolic
+plane $\CH^2$ and complex projective plane $\CP^2$. It is intended for a
+reader comfortable with vectors, matrices, and basic calculus. A
+\emph{carrier} means the vector space on which an operator acts. Here the
+dimension being selected is the complex dimension of the tangent/label
+carrier $\C^n$. Thus $n=2$ means four real coordinates.
+
+The selection theorem compares specified real, complex, quaternionic,
+and octonionic kernel-and-return families. In that comparison class,
+the noncomplex families fail exact reproduction, while both complex
+signs have a reproductive branch exactly at $n=2$. The resulting
+$\CH^2/\CP^2$ pair is tied together by a reversible kernel duality
+and a shared stabilizer action. Section~\ref{sec:duals} explains
+how kernel duality and recursive transport force the same exact
+return on both faces.
+Appendix~\ref{app:scope} records the precise profiles and their Lean
+correspondence. The explanation below separates what exact return
+implies from what the construction supplies, then combines those
+requirements on the \emph{same event}.
+
+Two unit signals provide a question to carry through the guide.
+If their individual readings agree, will their sum agree as well?
+Sections~\ref{sec:spaces} and \ref{sec:comparisons} show how to
+measure the answer. Section~\ref{sec:exact} shows how one set of
+weights reconstructs a whole comparison table. In
+Section~\ref{sec:real} the same sum exposes a failed reconstruction
+in the real quadratic family.
+
+For the complex dimension argument, start with the missing direction
+in Section~\ref{sec:opening-missing-direction}, then follow the proof
+in Sections~\ref{sec:unitary}--\ref{sec:dimension}. The metric
+calculation in Section~\ref{sec:metric} and the illustrated matrix
+examples in Section~\ref{sec:notation} develop the tools used there.
+Sections~\ref{sec:euler} and \ref{sec:duals} follow the surviving
+return through an entire cycle on both faces.
+
+\clearpage
+\input{spaces-orientation}
+
+\input{comparison-basics}
+
+\section{One kernel and the pairing that reproduces it}
+\label{sec:exact}
+
+\subsection{What is carried, what changes, and what must return}
+
+The datum is a rule for producing a new state while returning a maintained
+kernel:
+\begin{equation}
+ T_K(\Sigma)=(K,\Sigma'),\qquad K\ne0,\qquad
+ \operatorname{Car}(K,\Sigma),\quad\operatorname{Car}(K,\Sigma').
+ \label{eq:datum-note}
+\end{equation}
+Here $\Sigma$ means the complete input state, and $\Sigma'$ the complete
+output state. The relation $\operatorname{Car}$ says that the state
+properly carries the kernel together with further content. It is often
+written $K\subsetneq\Sigma$; this is carriage notation, rather than an
+instruction to regard a function as an ordinary subset of a vector.
+In the constructed complex realization the further content includes
+a unit anchor, a determinant phase, and a collection of sections.
+
+As a preview of the selected two-dimensional realization developed in
+Section~\ref{sec:duals}, its four state slots and their update are
+\[
+ \underbrace{(K_{\rm in},\delta,u,(f_j)_{j\in\mathcal I})}_{\Sigma}
+ \ \longmapsto\ 
+ \underbrace{(K_{\rm out},\delta,Qu,(U_Qf_j)_{j\in\mathcal I})}_{\Sigma'}.
+\]
+Here $u\in\C^2$ is unit, $|\delta|=1$, and $\mathcal I$ indexes the
+carried algebraic section content. The compatible construction computes
+$Q$ from $u$ and $\delta$; $U_Qf$ denotes the transported function
+$z\mapsto f(Q^{-1}z)$. Exact return gives $K_{\rm out}=K_{\rm in}=K$,
+while the anchor moves and every function is transported. The regeneration
+calculation in Section~\ref{sec:dual-successor}
+shows that the next state computes this same $Q$, so $Q^4=I$ yields
+the four-event return of the complete state. This tuple describes the
+constructed realization, not an assumption of dimension two in the
+dimension-variable test.
+
+The two entries in the output have different jobs. The first says
+which comparison law has been returned. The second contains what that
+law has produced. Reproducing the law does not mean freezing the
+state. The readings change as the content moves; the rule that relates
+those readings must reproduce itself.
+
+The comparison record of Section~\ref{sec:comparisons} must reconstruct
+itself through the same pairing. In an integral realization, its kernel
+identity is
+\begin{equation}
+ \int K(x,z)K(z,y)\,\dd\mu(z)=K(x,y).
+ \label{eq:reproduction}
+\end{equation}
+The measure $\mu$ determines how intermediate labels are weighted.
+For finitely many samples $z_j$, the corresponding picture is
+\[
+ K(x,y)=\sum_j w_j K(x,z_j)K(z_j,y).
+\]
+Each term compares $x$ with an intermediate label and that label with
+$y$; $w_j$ weights its contribution. One set of weights and one sampling
+rule must work for \emph{every} pair $(x,y)$. Retuning the weights for
+each question would give separate recipes for separate readings instead
+of one reusable comparison law. The integral makes the same demand
+with a general sampling measure.
+
+Think of this as a measuring instrument that reconstructs its own
+comparison rule through intermediate measurements. The carried content
+can change; the rule used to compare that content returns unchanged:
+\[
+ \boxed{K_{\rm out}=K.}
+\]
+On a reproductive branch, the successor also carries that same kernel
+and the ingredients for another event. A reproductive branch has such
+events in both directions: every admitted state has a predecessor and a
+successor.
+
+\subsection{Admission turns a proposed state into an exact-event test}
+\label{sec:admission-test}
+
+The word \emph{admitted} has a concrete meaning. An admitted state
+must carry $K$, have a defined action, and have an admitted predecessor
+that produces it with exact kernel return. A reproductive branch also
+continues forward and is nonempty:
+\[
+ \cdots\longrightarrow\Sigma_{-1}
+ \xrightarrow{\ T_K:\,(K,\Sigma_0)\ }\Sigma_0
+ \xrightarrow{\ T_K:\,(K,\Sigma_1)\ }\Sigma_1
+ \longrightarrow\cdots.
+\]
+This makes the exclusion logic especially economical. To rule out an
+admitted state, it is enough to show that its required predecessor
+event cannot exist. We need not calculate an entire infinite history
+before finding a contradiction.
+
+For example, write $K_{\rm in}(\Sigma)$ for the kernel field read from a
+state. In the dimension-variable complex constructor, the kernel part
+of the output is calculated as
+\[
+ K_{\rm out}(z,w)=K_{\rm in}(\Sigma)(Qz,Qw).
+\]
+If $\Sigma$ properly carries $K$ and its event returns $K$, the two
+equalities combine to give
+\begin{equation}
+ \underbrace{K_{\rm in}(\Sigma)=K}_{\text{carriage}},
+ \quad
+ \underbrace{K_{\rm out}=K}_{\text{exact return}}
+ \quad\Longrightarrow\quad
+ \boxed{K(Qz,Qw)=K(z,w).}
+ \label{eq:carried-kernel-return}
+\end{equation}
+This is the first important connection to the matrices. The equation is
+an evaluation of the returned kernel, so the $Q$ in it must be the
+matrix actually calculated by that event.
+
+\subsection{Two evaluations of the same reproductive requirement}
+
+\emph{Reconstruction} sums over an intermediate label in
+Equation~\eqref{eq:reproduction}. \emph{Transport} moves the two
+endpoints together in Equation~\eqref{eq:carried-kernel-return}.
+We can perform both operations on the same small comparison table.
+Place three unit arrows $a_1,a_2,a_3$ in a plane at angles
+$0^\circ,120^\circ,240^\circ$ and let $G_{ij}=a_i\cdot a_j$. Then
+\[
+ G=\begin{pmatrix}
+ 1&-1/2&-1/2\\-1/2&1&-1/2\\-1/2&-1/2&1
+ \end{pmatrix}.
+\]
+To reconstruct $G_{ij}$, take a reading through each of the three
+arrows. For a diagonal entry the unweighted sum is
+$1+1/4+1/4=3/2$. For an off-diagonal entry it is
+$-1/2-1/2+1/4=-3/4$. Giving each intermediate arrow weight $2/3$
+recovers both kinds of entry. Now rotate the arrows by $120^\circ$.
+This cycles their labels and leaves every dot product unchanged. If
+$S$ is the matrix of that cyclic permutation, the two calculations are
+\begin{equation}
+ \underbrace{G\,(\tfrac23 I_3)\,G=G}_{\text{reconstruct through three arrows}},
+ \qquad
+ \underbrace{S^tGS=G}_{\text{move both endpoints}}.
+ \label{eq:three-arrow-checks}
+\end{equation}
+Here $S$ only describes the example. The selected complex construction
+supplies its own section pairing and its own event matrix $Q$. In the
+noncomplex comparison families the pairing already fails. In the complex
+family the requirement on $Q$ bounds the dimension.
+
+The comparison therefore has a common standard---return this same
+kernel---and family-specific formulas that implement it. The formulas
+are displayed where used and collected in Appendix~\ref{app:scope}.
+The abstract return notation alone does not specify a matrix formula;
+the construction is what makes that test calculable.
+
+\begin{takeaway}
+One kernel, one pairing, one event. All required evaluations must agree
+simultaneously. A contradiction between two of them is sufficient to
+exclude that event and hence an admitted state requiring it.
+\end{takeaway}
+
+\subsection*{Why the scale is not a free parameter of the return}
+
+Suppose \eqref{eq:reproduction} holds and replace $K$ by $\widetilde K=cK$
+for a positive real constant $c$, keeping the pairing fixed. Then
+\[
+ \int \widetilde K(x,z)\widetilde K(z,y)\,\dd\mu(z)
+ =c^2K(x,y),
+ \qquad
+ \widetilde K(x,y)=cK(x,y).
+\]
+Since $K$ is nonzero, reproduction of $\widetilde K$ requires $c^2=c$.
+The nonzero choice is $c=1$. Wherever $K(x,y)\ne0$, the ratio of the
+reconstructed reading to the direct reading would otherwise be $c$
+instead of $1$. Thus preserving the ratios among direct readings is
+only part of the test: the reconstructed readings must agree with them
+through the same weighting rule.
+
+For example, the normalized overlap
+\[
+ \widehat K(x,y)=\frac{K(x,y)}{\sqrt{K(x,x)K(y,y)}}
+\]
+is unchanged by this positive rescaling, because the factors of $c$
+cancel. Replacing $\dd\mu$ by $\dd\mu/c$ would repair the integral
+identity for $cK$, but its output would still be $cK$, not the maintained
+$K$. In the constructed complex branch, carriage requires the specified
+kernel with $K(0,0)=1$; the rescaled output has value $c$ there.
+The full return requirements therefore still force $c=1$.
+The measure is part of the reconstruction determined for this kernel,
+not an adjustable setting used to repair a failed event.
+Section~\ref{sec:measure-fixed} calculates its fixed multiplier in each
+selected geometric realization.
+
+\input{evaluation-geometry}
+
+\input{matrix-tutorial}
+
+\input{selection-chain}
+
+\input{dual-realization}
+
+\section{One archetypal exclusion: the real quadratic kernel}
+\label{sec:real}
+
+\subsection{Reading the two axes through one sampling rule}
+
+An exclusion needs one contradiction among requirements of the same
+event. It does not require every individual test to fail.
+Consider the real kernel
+\[
+ K(x,y)=(x\cdot y)^2,\qquad x,y\in\R^2.
+\]
+Suppose it reproduces through a common positive measure and arbitrary
+sample labels $(a(\omega),b(\omega))$. Integrability of the indicated
+products is part of reproduction.
+
+There is no chosen numerical quadrature here. The sampling space
+$\Omega$, its labels $a(\omega),b(\omega)$, and its measure may all vary.
+We suppose that one such choice succeeds, then show that two required
+evaluations demand incompatible values for the same integral.
+The contradiction therefore applies to every choice in this family.
+
+First compare $x=e_1$ with $y=e_2$. The required value is zero:
+\[
+ 0=K(e_1,e_2)=\int a^2b^2\,\dd\mu.
+\]
+Let $M=\int a^2b^2\,\dd\mu$, so $M=0$.
+
+Why this mixed fourth moment? At the first axis,
+$K(e_1,(a,b))=a^2$; at the second,
+$K((a,b),e_2)=b^2$. Their product is $a^2b^2$.
+The original axes have zero kernel comparison, so the sampled route
+between them must also give zero.
+
+\subsection{The individual readings agree and the sum fails}
+
+Return to the sum of two unit signals from Section~\ref{sec:internal-comparison}.
+Here the two signals are the coordinate labels $e_1,e_2$, and their
+sum is the label $s=e_1+e_2$. The return must also reproduce the
+self-comparison of each label. At the two axes this gives
+\[
+ \int a^4\,\dd\mu=K(e_1,e_1)=1,\qquad
+ \int b^4\,\dd\mu=K(e_2,e_2)=1.
+\]
+The cross-comparison already gave $\int a^2b^2\,\dd\mu=0$. Because the
+measure is positive and $a^2b^2\ge0$, we have $ab=0$ almost everywhere.
+Thus at every contributing sample except a set of measure zero, at
+least one coordinate vanishes and $(a+b)^4=a^4+b^4$.
+The two readings of this sum are
+\begin{equation}
+ \underbrace{\int K(s,(a,b))K((a,b),s)\,\dd\mu}_{\text{reconstructed}}
+   =\int(a+b)^4\,\dd\mu=2,\qquad
+ \underbrace{K(s,s)}_{\text{direct}}=(s\cdot s)^2=4.
+ \label{eq:real-sum-signal}
+\end{equation}
+The two individual strengths and their zero cross-comparison have
+used up precisely the mixed contribution that the sum needs. This is
+a test of the kernel at the sum of the \emph{labels}. For this
+quadratic kernel the section $k_{e_1+e_2}$ contains a cross term,
+as one can see directly from $(z_1+z_2)^2$.
+
+\subsection{Why this is not just a special quadratic example}
+\label{sec:real-general}
+
+One coefficient calculation extends this conflict to every natural
+degree $p\ge2$. Compare $e_1$ with $e_1+t e_2$, then compare
+$e_1+t e_2$ with itself. With $L$ the common linear evaluation, the
+two reproductions require
+\[
+ L\bigl(a^p(a+tb)^p\bigr)=1,\qquad
+ L\bigl((a+tb)^{2p}\bigr)=(1+t^2)^p.
+\]
+Their degree-two coefficients give
+\begin{equation}
+ \binom p2 M_p=0,\qquad \binom{2p}2 M_p=p,
+ \qquad M_p=L(a^{2p-2}b^2).
+ \label{eq:real-mixed-moment}
+\end{equation}
+The first equation forces $M_p=0$ and the second then forces $p=0$,
+contradicting $p\ge2$. At $p=2$ these equations read $M=0$ and
+$6M=2$. Linearity alone suffices for this coefficient proof.
+
+The quaternionic and octonionic examples in
+Appendices~\ref{app:H} and \ref{app:O} follow the same logic.
+Several evaluations first constrain the sampling; another evaluation
+then requires an incompatible number:
+\[
+ \HH:\quad \frac{65}{64}\ne\frac{125}{64},
+ \qquad
+ \OO:\quad 1\ne\frac{125}{64}.
+\]
+Those appendices keep the same measure throughout. Their contradictions
+apply to the specified norm-cubic profiles, with arbitrary common
+positive measures and sampling labels.
+
+The four-family comparison is summarized below. Each row tests all its
+readings on a single event and pairing.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{0.09\textwidth}X X@{}}
+\toprule
+Family & What the shared evaluations demand & Outcome\\
+\midrule
+$\R$ & For $(x\cdot y)^p$ with $p\ge2$, the $t^2$ coefficient in the mixed probe forces $M_p=0$. The diagonal requires
+$\binom{2p}{2}M_p=p$. &
+The same mixed moment cannot satisfy both. Section pairing fails.\\
+$\HH$ & Homogeneous norm-cubic profile: after the two-coordinate
+reduction, only the two axis labels contribute. &
+Those axes give $65/64$ where the diagonal requires $125/64$.
+Section pairing fails.\\
+$\OO$ & Affine norm-cubic profile: symmetric probes force all eight
+real coordinates to vanish for almost every sample. &
+The resulting diagonal is $1$ where $125/64$ is required.
+Section pairing fails.\\
+$\C$ & Both signed kernels allow unitary label changes in every finite
+dimension. The event must also be the calculated single-pair return
+with its carried unit anchor and trace balance. &
+The joint return conditions select $n=2$. Both $\CH^2$ and $\CP^2$
+have the reconstructed reproductive branch.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Needspace{15\baselineskip}
+\section{Reading the requirements as a single argument}
+\label{sec:ladder}
+
+Each row records what one part of the construction requires of the
+same event. The return has to pass all the comparisons made on it.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}X X@{}}
+\toprule
+Source in the datum or construction & Evaluated statement & What it controls\\
+\midrule
+Prior production and kernel carriage &
+An admitted predecessor returns its own carried $K$ exactly &
+One exact event must exist before a state can be admitted.\\
+Exact return of the complex comparison profile &
+$K(Qz,Qw)=K(z,w)$, hence $Q^\dagger Q=I$ &
+Every measured direction and every cross-comparison survive.\\
+The calculated carried pair &
+$Q=A+(\tr A)I$, $A=uv^\dagger-vu^\dagger$ &
+Fixes the event being tested and gives $Q^\dagger=-Q$.\\
+Tangent frame-phase balance &
+$\tr Q=0$, hence $Q=A$ &
+Removes the scalar correction in this dimension argument.\\
+The carried unit anchor &
+$\|u\|=1$ &
+Excludes the zero-dimensional carrier.\\
+The reconstructed successor and inverse &
+The next frame gives the same $Q$ &
+Establishes repeatable forward and backward events in the survivor.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The dimension bound and the existence proof answer two questions about
+the complex branch. The first begins with a hypothetical admitted
+state. The second starts with data we can choose explicitly.
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=MidnightBlue,rounded corners,align=center,
+ text width=5.55cm,inner sep=6pt,font=\small},
+ arr/.style={-{Latex[length=2mm]},thick,draw=MidnightBlue}]
+\node[box] (test) {An admitted state supplies an exact event\\
+ $Q^\dagger Q=I$, \quad $Q=uv^\dagger-vu^\dagger$};
+\node[box,right=0.65cm of test] (frame) {Choose a unit $u\in\C^2$ and phase $\delta$\\
+ Recover the companion and frame $F$};
+\node[box,below=0.5cm of test] (bound) {The pair spans the carrier\\
+ The unit anchor and trace exclude $n=0,1$};
+\node[box,below=0.5cm of frame] (next) {Set $Q=FJF^\dagger$ and transport the sections\\
+ The new frame $FJ$ reconstructs the same $Q$};
+\node[box,below=0.5cm of bound] (necessary)
+ {\textbf{Necessity}\\ An admitted complex candidate has $n=2$};
+\node[box,below=0.5cm of next] (sufficient)
+ {\textbf{Existence}\\ At $n=2$ both signs admit a recursive branch};
+\draw[arr] (test)--(bound);
+\draw[arr] (bound)--(necessary);
+\draw[arr] (frame)--(next);
+\draw[arr] (next)--(sufficient);
+\end{tikzpicture}
+\end{center}
+
+Within the stated four families, the real, quaternionic, and octonionic
+pairings each fail a required comparison at a single event. Both
+complex signs survive in dimension two. Their kernels determine one
+another by reciprocal reflection. At every subsequent event the
+reconstructed frame supplies one matrix, moving $w$ to $Qw$ in both
+families of sections.
+
+\appendix
+\input{noncomplex-examples}
+
+\section{Precise comparison class and Lean correspondence}
+\label{app:scope}
+
+The explanatory calculations concern the same profiles as the selection
+manuscript:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{0.09\textwidth}X X@{}}
+\toprule
+Family & Kernel & Return tested\\
+\midrule
+$\R$ & $(x\cdot y)^p$, $p\in\mathbb N$, $p\ge2$, at least two coordinates &
+Common point evaluation; the coefficient obstruction holds for every $p\ge2$.\\
+$\HH$ & $C(\sum_a x_a\overline y_a)$ on $\HH^d$, $d\ge2$;
+$C(q)=|q|^2q$ &
+Ordered point convolution with arbitrary common positive measure
+and sampling labels.\\
+$\OO$ & $C(1+x\overline y)$ on the full $\OO$ carrier &
+Ordered point convolution with arbitrary common positive measure
+and sampling labels.\\
+$\C$ & $(1+\epsilon z\cdot\overline w)^{\epsilon(n+1)}$, both signs &
+Calculated pair-generated pullback with a carried unit anchor
+and trace balance for the same return.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Within this class the first three families have empty admitted domains.
+For each complex sign the result is
+\begin{equation}
+ \text{a member of the specified family admits a reproductive branch}
+ \quad\Longleftrightarrow\quad n=2 .
+ \label{eq:branch-selection}
+\end{equation}
+The equivalence also holds for nonempty admission. Admission supplies a predecessor event,
+so a contradiction at one exact event already excludes admission.
+The dimension-two successor supplies the converse existence result.
+
+\subsection{The upper bound before trace balance}
+\label{app:trace-shift-upper}
+
+The shorter proof in Section~\ref{sec:dimension} uses trace balance
+to identify $Q$ with the pair block $A$. There is also a direct way
+to prove that $A$ reaches the whole carrier using $Q=A+tI$, with
+$t=\tr A$, and the already calculated $Q^2=-I$.
+Suppose $Ax=0$ for some $x\ne0$. Then $Qx=tx$, and $Q^2x=-x$
+forces $t^2=-1$. Expanding $Q^2$ on the entire carrier gives
+\[
+ A^2+2tA+t^2I=-I,\qquad A^2=-2tA.
+\]
+Since $t\ne0$, set $P=-A/(2t)$. Now $P^2=P$, yet
+$\tr P=-\tr A/(2t)=-1/2$. An idempotent acts as the identity on
+its image and as zero on its kernel. In a basis for these two
+subspaces its trace is its rank, a nonnegative integer. This
+contradiction proves $A$ is invertible. Every output of $A$ belongs
+to $\Span_\C\{u,v\}$, so $n\le2$. Trace balance still excludes
+dimension one in the four-family theorem.
+
+\subsection{From a printed result to its Lean declaration}
+
+The selection declarations in the following table are provided by the
+paper-support Lean sources under
+\code{research/hilbert-polya/Drk/Papers/NoFreeParameters/}.
+Names are relative to their modules. The accompanying \code{README.txt}
+records the source revisions and verification provenance.
+
+The distinction of spaces in Section~\ref{sec:spaces} follows the
+abstract \code{Closure.ClosureProposal} definition and the
+\code{KernelRealization} interface under
+\code{Drk/Papers/DistinguishedReproducingKernel/}.
+The latter identifies kernel values and section inner products through
+\code{KernelRealization.section_inner}; its \code{ofKernel} constructor
+builds the RKHS realization from the maintained positive kernel.
+The concrete configuration and algebraic content are defined by
+\code{GlobalReturnSuccessor.State} and
+\code{GlobalReturnSuccessor.sectionSpan}.
+\begingroup\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule Explanation & Supporting declaration\\\midrule
+\endfirsthead
+\toprule Explanation & Supporting declaration\\\midrule
+\endhead
+Admission supplies the predecessor \newline \S\ref{sec:admission-test} &
+\decl{ClosureProposal.AdmittedDomain.prior} (in the closure interface)\\[5pt]
+The constructor evaluates the carried kernel \newline \eqref{eq:carried-kernel-return} &
+\decl{GlobalReturnSelection.returnedKernel};
+\decl{ActualGeneratedCarrier.kernel_return_of_actual_output}\\[5pt]
+Exact event forces unitarity \newline \eqref{eq:unitary} &
+\decl{ActualGeneratedCarrier.unitary_of_actual_output}\\[5pt]
+The same event gives $Q^2=-I$ \newline \eqref{eq:selection-quadratic} &
+\decl{ActualGeneratedCarrier.quadratic_of_actual_output}\\[5pt]
+Trace removes the correction \newline \eqref{eq:balanced} &
+\decl{CommutatorSelection.balanced_generator_eq_pairBlock}\\[5pt]
+Pair block has two-vector range \newline \eqref{eq:range} &
+\decl{CommutatorSelection.pairBlock_image_mem}\\[5pt]
+Full generated carrier \newline \eqref{eq:span}, \S\ref{app:trace-shift-upper} &
+\decl{ActualGeneratedCarrier.pair_span_eq_top_of_actual_output}\\[5pt]
+Recovered generator and unique phase \newline \S\ref{sec:dual-companion-recovery} &
+\decl{SelectedGeneratorIdentification.selected_admitted_identification}\\[5pt]
+Dimension iff two \newline \eqref{eq:dimension-two}, \eqref{eq:branch-selection} &
+\decl{ConstructedSelection.unit_trace_admission_iff_dimension_two};
+\decl{ConstructedSelection.unit_trace_branch_iff_dimension_two}\\[5pt]
+Euler and the actual event \newline \eqref{eq:euler-event} &
+\decl{HamiltonianReturn.actual_exponential_formula};
+\decl{HamiltonianReturn.actual_exponential_return}\\[5pt]
+Return regenerated at the successor \newline \eqref{eq:dual-regeneration} &
+\decl{HamiltonianReturn.actual_hamiltonian_regenerated}\\[5pt]
+Real family \newline \eqref{eq:real-mixed-moment} &
+\decl{RealHomogeneousPowerObstruction.no_linear_reproduction};
+\decl{RealHomogeneousPowerReturn.admitted_empty}\\[5pt]
+Quaternionic weighted contradiction \newline \eqref{eq:H-common-reproduction}, App.~\ref{app:H} &
+\decl{QuaternionicCompactNormCubic.no_weighted_reproduction};
+\decl{QuaternionicCompactFrameRestriction.no_ambient_reproduction}\\[5pt]
+Octonionic measure contradiction \newline \eqref{eq:O-common-reproduction}, App.~\ref{app:O} &
+\decl{OctonionicWeightedCubicMeasure.no_positive_reproducing_measure}\\[5pt]
+Combined selection certificate \newline \S\ref{sec:ladder}, \eqref{eq:branch-selection} &
+\decl{ConstructedCandidateExclusion.compact_four_family_certificate}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\Needspace{9\baselineskip}
+The duality and simultaneous-return declarations are provided by the
+Lean modules under \code{Drk/Papers/NoFreeParameters/}.
+The following table identifies the results used in Section~\ref{sec:duals}.
+\begingroup\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule Explanation & Supporting declaration\\\midrule
+\endfirsthead
+\toprule Explanation & Supporting declaration\\\midrule
+\endhead
+Either kernel determines its dual \newline \eqref{eq:dual-involution} &
+\decl{KernelCompactDuality.dual_dual};
+\decl{KernelCompactDuality.dual_kernel};
+\decl{KernelCompactDuality.kernel_determined_by_dual}\\[5pt]
+Duality commutes with coordinate transport \newline \eqref{eq:dual-transport-commutes} &
+\decl{KernelCompactDuality.dual_coordinateTransport};
+\decl{KernelCompactDuality.dual_invariant_iff}\\[5pt]
+Common stabilizer; reversed tangent bracket \newline \eqref{eq:dual-stabilizer-action}, \eqref{eq:dual-tangent-sign} &
+\decl{CompactDualLieAlgebra.H_shared};
+\decl{CompactDualLieAlgebra.stabilizer_tangent_commutator};
+\decl{CompactDualLieAlgebra.tangent_commutator_sign}\\[5pt]
+One exact return forces both face actions \newline \eqref{eq:dual-return-propagation}, \eqref{eq:dual-face-representations} &
+\decl{ConstructedDualReturn.signed_matrixStabilizers_eq};
+\decl{ConstructedDualReturn.both_kernel_sections_of_one_return}\\[5pt]
+Admission supplies simultaneous return \newline \S\ref{sec:dual-return-propagation}, \eqref{eq:dual-regeneration} &
+\decl{ConstructedDualReturn.admitted_constructor_returns_both};
+\decl{ConstructedDualReturn.recursive_dual_return}\\[5pt]
+One specified output determines its dual and rule \newline \eqref{eq:dual-involution}, \S\ref{sec:dual-successor} &
+\decl{ConstructedDualUniqueness.specified_output_determines_dual};
+\decl{ConstructedDualUniqueness.dual_rule_exists_unique}\\[5pt]
+Unique family obeys the duality relation \newline \eqref{eq:dual-involution}, \S\ref{sec:dual-successor} &
+\decl{ConstructedDualUniqueness.exists_unique_specified_family};
+\decl{ConstructedDualUniqueness.specifiedFamily_dual}\\
+\bottomrule
+\end{longtable}
+\endgroup
+Source hashes and build-validation results are recorded in
+\code{checks/compact-dual-determination.json}. The simultaneous action
+proved here is the common matrix's preservation of both kernels and
+transport of their respective kernel sections; each face retains its
+own section carrier, as Equation~\eqref{eq:dual-face-representations}
+makes explicit.
+
+The source manuscript is \emph{Dimension selection and recurrent unitary
+dynamics in a reproducing-kernel model}, in
+\code{papers/no-free-parameters/revisions/2026-10-19-fixed-point-law/main.tex}.
+Its geometry section derives the comparison metric and measure
+relationship used in Section~\ref{sec:metric}; its exclusion appendix
+gives the integral calculations expanded here.
+The explanatory calculations use the hypotheses of the cited declarations.
+\end{document}

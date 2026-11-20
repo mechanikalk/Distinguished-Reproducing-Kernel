@@ -1,0 +1,101 @@
+ENDPOINT TRANSPORT: CONNECTED SUPPLIERS AND REMAINING GENERIC INPUTS
+2026-10-26
+
+1. The native endpoint package
+
+For mu(z)=4z(z-1), the single native endpoint equation is
+
+  projectorResponse(mu(z),N+1)=0.
+
+EndpointTransportSuppliers derives the following on the SAME response band:
+
+  v_z=(1,z-1/2),
+  D_z=[[0,1],[(mu(z)+1)/4,0]],
+  H_z=-i D_z,
+  G_z=diag(Im(z)^2,1).
+
+* positive_energy_of_native_endpoint supplies AdmitsPositiveEnergy(mu(z)).
+* canonical_energy_of_native_endpoint supplies Im(z)^2>0, G_z positive
+  definite, and H_z^* G_z=G_z H_z.
+* scale_skew_of_native_endpoint supplies D_z^* G_z=-G_z D_z.
+* nonstationary_of_native_endpoint supplies v_z!=0 and D_z v_z!=0.
+* responseBandVector_weak_match calculates the weak residual as zero.
+  This identity holds for every z, because 4D_z^2-I=mu(z)I; no endpoint
+  positivity or spectral-location premise is needed for that calculation.
+* four_channel_of_native_endpoint supplies fourth-power closure and
+  standard-metric unitarity of casimirCycleMatrix(z).
+* responseBandVector_embedding and responseBandVector_actual_hamiltonian
+  identify these coefficients and their Hamiltonian action with the existing
+  kernelScaleJet(z), rather than a separately postulated vector space.
+
+Thus hpos, hadj, hmetric and hmatch are OUTPUTS, not separate assumptions,
+of this native endpoint construction. The chain is not circular: the
+finite recurrence's Hardy estimate first gives real mu<-1; the band metric
+and transport identities follow. Matching is independently evaluated.
+
+The positive-stiffness nonreal deformed endpoint theorem derives the same
+package from positive stiffness, a nonreal parameter and its own endpoint
+zero. Those describe that broader profile class. SquareIncrementStiffness
+already supplies the growth conditions for the native-containing Hardy
+class; no new growth or metric requirement is introduced in this cleanup.
+
+2. Four retired wrappers
+
+Removed, together with their unused axiom-check roots:
+
+  DiagonalDirichletBridge.spectral_zero_of_native_packet_gram
+  DiagonalDirichletBridge.spectral_zero_of_four_channel_metric
+  CompletedReadoutBridge.spectral_zero_of_conjugate_balanced_defect
+  CompletedReadoutBridge.spectral_zero_of_skew_weak_match
+
+They had no callers in the active native or deformed endpoint proofs. They
+repackaged a zero of an arbitrary function Xi together with externally
+supplied adjointness, metric or matching data. Removing them neither changes
+the endpoint theorem statements nor weakens their conclusions.
+
+The fixed packet Gram is especially unsuitable as a general supplier:
+at the first endpoint mu=-6, adjointness needs weight 5/4, but the fixed
+packet has normalized weight 1489/3136. PacketGramEnergy now proves this
+incompatibility directly. Its existing positive-Gram and frequency audit
+lemmas remain valid; their assumption is about a different metric.
+
+3. Why some hypothesis names remain
+
+A hypothesis name is local to its theorem; it is not a project-wide axiom.
+
+* DiagonalDirichletBridge's admitted_response_real_eigenmode and
+  spectral_zero_on_critical_line retain hpos as internal assembly inputs.
+  Their native/deformed callers already prove it. Keeping these helpers
+  avoids repeating the eigenjet and reflection calculations.
+* CriticalLineEnergyNecessity retains hadj when studying an arbitrary
+  proposed metric. The actual canonical G_z satisfies it by construction.
+* SkewScaleQuadratic retains hmatch, positivity and skew-adjointness for
+  arbitrary G,D,v. Those cannot hold for arbitrary objects without inputs;
+  the native supplier explicitly provides all of them for its own objects.
+* CasimirChannelMetric retains hmetric for its reverse implication from
+  four-channel unitarity to energy. Native endpoints derive unitarity in
+  the forward direction and require no separately supplied hmetric.
+* AntipodalMetricTransfer and ConjugateAntipodalTransfer describe general
+  frames and transports. Their metric premises are not used as unresolved
+  native endpoint inputs.
+* NativeReturnResolvent and NativeCasimirQuadratic use hmatch for the
+  eigenmatching condition they characterize in distinct compact/return
+  problems. Concrete eigenvector calculations supply their special cases.
+* DeformedBinomialBridge uses hpos for positive affine stiffness, ensuring
+  recurrence denominators are nonzero. This is a condition on a general
+  deformation profile, not an additional native response energy premise.
+
+Local 'have hpos', 'have hmetric', etc. are proved intermediate facts, not
+assumptions. Renaming or deleting them would not remove a logical obligation.
+
+4. Scope
+
+The endpoint equation is for the actual finite native recurrence (or the
+specified deformed recurrence). The cleanup introduces no axiom, new datum
+clause, arithmetic zero admission, or infinite-dimensional domain assertion.
+An arithmetic function's zero is not substituted for that endpoint equation
+without an identification theorem. This distinction is separate from the
+four metric/matching suppliers, which are now explicit on the native band.
+
+The frozen paper baseline is unchanged. The complete Lean audit and source
+integrity verification are recorded in verification/summary.json.

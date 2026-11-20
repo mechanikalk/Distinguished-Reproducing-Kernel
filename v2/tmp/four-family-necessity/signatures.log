@@ -1,0 +1,109 @@
+Drk.FPL.QuaternionicCompactRecentring.kernel_eq_of_recentring : ∀ (K : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ),
+  (∀ (q : Quaternion ℝ), Continuous (K q)) →
+    (∀ (r : Quaternion ℝ), K 0 r = 1) →
+      (∀ (a q r : Quaternion ℝ),
+          Drk.FPL.QuaternionicCompactRecentring.denominator a q ≠ 0 →
+            Drk.FPL.QuaternionicCompactRecentring.denominator a r ≠ 0 →
+              Drk.FPL.QuaternionicCompactRecentring.rho3 (Drk.FPL.QuaternionicCompactRecentring.denominator a q) *
+                    K (Drk.FPL.QuaternionicCompactRecentring.recentre a q)
+                      (Drk.FPL.QuaternionicCompactRecentring.recentre a r) *
+                  star
+                    (Drk.FPL.QuaternionicCompactRecentring.rho3
+                      (Drk.FPL.QuaternionicCompactRecentring.denominator a r)) =
+                Drk.FPL.QuaternionicCompactRecentring.radial a ^ 3 • K q r) →
+        K = Drk.FPL.QuaternionicWeightedCubicAudit.kernel
+Drk.FPL.QuaternionicCubicOriginClassification.kernel_eq_of_energy_three : ∀
+  (K : Quaternion ℝ → Quaternion ℝ → Quaternion ℝ),
+  (∀ (q : Quaternion ℝ), Continuous (K q)) →
+    Drk.FPL.QuaternionicCubicOriginClassification.OriginIsotropy (K 0) →
+      K 0 0 = 1 →
+        ∀ (coeff : Fin 4 → Quaternion ℝ),
+          (∀ (t : ℝ), K 0 ↑t = Drk.FPL.QuaternionicCubicOriginClassification.axisPolynomial coeff t) →
+            (∀ (q : Quaternion ℝ), K q 0 = star (K 0 q)) →
+              (∀ (q : Quaternion ℝ), K q q = ↑((1 + Quaternion.normSq q) ^ 3)) →
+                Filter.Tendsto (Drk.FPL.QuaternionicCubicOriginClassification.differenceEnergy K) (nhdsWithin 0 {0}ᶜ)
+                    (nhds 3) →
+                  (∀ (a q r : Quaternion ℝ),
+                      Drk.FPL.QuaternionicCompactRecentring.denominator a q ≠ 0 →
+                        Drk.FPL.QuaternionicCompactRecentring.denominator a r ≠ 0 →
+                          Drk.FPL.QuaternionicCompactRecentring.rho3
+                                  (Drk.FPL.QuaternionicCompactRecentring.denominator a q) *
+                                K (Drk.FPL.QuaternionicCompactRecentring.recentre a q)
+                                  (Drk.FPL.QuaternionicCompactRecentring.recentre a r) *
+                              star
+                                (Drk.FPL.QuaternionicCompactRecentring.rho3
+                                  (Drk.FPL.QuaternionicCompactRecentring.denominator a r)) =
+                            Drk.FPL.QuaternionicCompactRecentring.radial a ^ 3 • K q r) →
+                    K = Drk.FPL.QuaternionicWeightedCubicAudit.kernel
+@Drk.DRK.CarriedKernelConvolution.reproduction_of_transition : ∀ {X : Type u_1} {Ω : Type u_2} {V : Type u_3}
+  {State : Type u_4} [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  [inst_3 : CompleteSpace V] (K : X → X → V) (hK : K ≠ 0) (μ : MeasureTheory.Measure Ω) (label : Ω → X)
+  (combine : V → V → V) (kernelIn : State → X → X → V) (extra : State → Prop) (next : State → State)
+  (D : (Drk.DRK.CarriedKernelConvolution.proposal K hK μ label combine kernelIn extra next).AdmittedDomain)
+  {s t : State},
+  D.Transition s t →
+    Drk.DRK.CarriedKernelConvolution.IntegrableKernel μ label combine K ∧
+      Drk.DRK.CarriedKernelConvolution.convolution μ label combine K = K
+@Drk.FPL.RealEvaluationReproduction.convolution_of_parseval : ∀ {Ω : Type u_1} {H : Type u_2} {X : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [inst_3 : CompleteSpace H]
+  (μ : MeasureTheory.Measure Ω) (label : Ω → X) (E : X → H →L[ℝ] ℝ),
+  (∀ (u : H), Drk.FPL.RealEvaluationReproduction.Energy μ (fun x => E (label x)) u) →
+    ∀ (a b : X),
+      MeasureTheory.Integrable
+          (fun x =>
+            Drk.FPL.RealEvaluationReproduction.scalarKernel E a (label x) *
+              Drk.FPL.RealEvaluationReproduction.scalarKernel E (label x) b)
+          μ ∧
+        ∫ (x : Ω),
+            Drk.FPL.RealEvaluationReproduction.scalarKernel E a (label x) *
+              Drk.FPL.RealEvaluationReproduction.scalarKernel E (label x) b ∂μ =
+          Drk.FPL.RealEvaluationReproduction.scalarKernel E a b
+@Drk.DRK.KernelRepresentation.generated_counting_representation : ∀ {X : Type u_1} (K : Matrix X X (ℂ →L[ℂ] ℂ))
+  [inst : Fact K.PosSemidef],
+  ∃ s b,
+    ∀ (z w : X),
+      MeasureTheory.Integrable (Drk.DRK.KernelRepresentation.integrand b z w) MeasureTheory.Measure.count ∧
+        ∫ (i : ↑s), Drk.DRK.KernelRepresentation.integrand b z w i ∂MeasureTheory.Measure.count = (K z w) 1
+Drk.FPL.RecursiveComplexCoverage.maintained_kernel_of_realized_prior : ∀ (compact : Bool) (Index : Type u_1)
+  (P :
+    Drk.DRK.ClosureProposal Drk.FPL.GlobalReturnSuccessor.Kernel (Drk.FPL.GlobalReturnSuccessor.State compact Index)),
+  Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Index) Filter.atTop P →
+    ∀ (D : P.AdmittedDomain) {s : Drk.FPL.GlobalReturnSuccessor.State compact Index},
+      D.admitted s → P.kernel = s.kernelIn
+@Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate : ∀ {ιR : Type u_1} {ιH : Type u_2}
+  {ΩR : Type u_3} {ΩH : Type u_4} {ΩO : Type u_5} {StateR : Type u_6} {StateH : Type u_7} {StateO : Type u_8}
+  [inst : Fintype ιR] [inst_1 : DecidableEq ιR] [inst_2 : Fintype ιH] [inst_3 : Nonempty ιH]
+  [inst_4 : MeasurableSpace ΩR] [inst_5 : MeasurableSpace ΩH] [inst_6 : MeasurableSpace ΩO] (i j : ιR),
+  i ≠ j →
+    ∀ (μR : MeasureTheory.Measure ΩR) (labelR : ΩR → ιR → ℝ) (kernelR : StateR → (ιR → ℝ) → (ιR → ℝ) → ℝ)
+      (extraR : StateR → Prop) (nextR : StateR → StateR)
+      (DR : (Drk.FPL.RealHomogeneousCubicObstruction.proposal i μR labelR kernelR extraR nextR).AdmittedDomain)
+      (μH : MeasureTheory.Measure ΩH) (labelH : ΩH → ιH → Quaternion ℝ)
+      (kernelH : StateH → (ιH → Quaternion ℝ) → (ιH → Quaternion ℝ) → Quaternion ℝ) (extraH : StateH → Prop)
+      (nextH : StateH → StateH),
+      2 ≤ Fintype.card ιH →
+        ∀
+          (DH :
+            (Drk.FPL.QuaternionicCandidateRuleExclusion.homogeneousProposal μH labelH kernelH extraH
+                nextH).AdmittedDomain)
+          (μO : MeasureTheory.Measure ΩO) (labelO : ΩO → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+          (kernelO :
+            StateO →
+              Drk.FPL.OctonionicBoundaryObstruction.Horizontal →
+                Drk.FPL.OctonionicBoundaryObstruction.Horizontal → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+          (extraO : StateO → Prop) (nextO : StateO → StateO)
+          (DO : (Drk.FPL.OctonionicConvolutionReturn.compactProposal μO labelO kernelO extraO nextO).AdmittedDomain),
+          (∀ (compact : Bool),
+              (Drk.FPL.IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+                Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Unit)
+                  Filter.atTop (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+            (∀ (s : StateR), ¬DR.admitted s) ∧
+              (∀ (s : StateH), ¬DH.admitted s) ∧
+                (∀ (s : StateO), ¬DO.admitted s) ∧
+                  ∀ (compact : Bool) (m : ℕ), (∃ State u v kernelIn extra next D, ⋯ ∧ ⋯) ↔ m = 2
+'Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,154 @@
+{
+  "date": "2026-10-28",
+  "question": "Does the implemented compact-only specification omit an existing datum requirement that forces both compact and noncompact faces?",
+  "conclusion": "No such implication was found in the traced Lean. The compact model satisfies the formal closure core and its complete constructed specification independently. Stronger integral and geometric-boundary identifications are not included in that certificate; none of the traced results derives mandatory joint presence of both faces from them.",
+  "constraints": [
+    "No premise added",
+    "No exclusion theorem reopened",
+    "No library definition or manuscript changed"
+  ],
+  "requirements": [
+    {
+      "requirement": "Exact nonzero kernel, internal carriage, predecessors, continuing admitted outputs",
+      "status": "proved for compact=true",
+      "sources": [
+        "Drk/Papers/DistinguishedReproducingKernel/Closure.lean",
+        "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean"
+      ],
+      "declarations": [
+        "ClosureProposal",
+        "AdmittedDomain",
+        "ReproductiveBranch",
+        "compact_recursive_closure"
+      ]
+    },
+    {
+      "requirement": "Action identified with evaluated presentations reading the internal kernel",
+      "status": "proved for compact=true, without assuming an independent action-identification equation",
+      "sources": [
+        "Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean",
+        "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean"
+      ],
+      "declarations": [
+        "construction",
+        "evaluated_kernel_components",
+        "proposal_eq_actual",
+        "reproductive_branch",
+        "presentations_realize"
+      ],
+      "scope": "Finite expansions of carried canonical sections; equal finite evaluations give constant approximation sequences. This is not a classification of every possible evaluator."
+    },
+    {
+      "requirement": "Complete section Hilbert pairing and unitary return",
+      "status": "proved for the full compact cubic carrier of dimension ten",
+      "sources": [
+        "Drk/Papers/NoFreeParameters/CompactReproductiveHilbert.lean",
+        "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean"
+      ],
+      "declarations": [
+        "carrier_reproducing",
+        "carrier_kernel_gram",
+        "successor_content_unitary",
+        "compact_recursive_section_return"
+      ]
+    },
+    {
+      "requirement": "Trace zero, square minus identity, determinant one, nonzero phase response and calculated response exhaustion",
+      "status": "proved along compact admitted histories",
+      "sources": [
+        "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean"
+      ],
+      "declarations": [
+        "compact_recursive_closure",
+        "compact_recursive_response"
+      ]
+    },
+    {
+      "requirement": "Reproduction by a fixed geometric measure over the actual label/admitted domain",
+      "status": "not a conclusion of the compact closure certificate",
+      "sources": [
+        "Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean",
+        "Drk/Papers/NoFreeParameters/ActualSectionPresentation.lean",
+        "Drk/Papers/DistinguishedReproducingKernel/KernelRepresentation.lean",
+        "Drk/Papers/NoFreeParameters/KernelGeometryMeasure.lean"
+      ],
+      "declarations": [
+        "ReproducesWith",
+        "actual_content_integral",
+        "generated_counting_representation",
+        "recursive_maintained_geometry"
+      ],
+      "scope": "actual_content_integral takes ReproducesWith as input. Generated counting representation integrates over Hilbert-basis indices. Measure preservation does not by itself prove reproduction under that measure. No traced theorem derives the need for an opposite face."
+    },
+    {
+      "requirement": "Geometric meaning of the primitive boundary response",
+      "status": "compact calculation uses the unit tangent-direction sphere",
+      "sources": [
+        "Drk/Papers/NoFreeParameters/ProducedBoundaryResponse.lean",
+        "Drk/Papers/NoFreeParameters/ActualPrimitiveCarrierIdentification.lean",
+        "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean"
+      ],
+      "scope": "The sources explicitly distinguish the compact tangent-direction sphere from an ideal boundary of CP2. No traced theorem identifies it with a noncompact integration-boundary residue or forces both faces."
+    }
+  ],
+  "dual_relationships": [
+    {
+      "declaration": "KernelReturnRigidity.kernel_return_iff_unitary",
+      "result": "Exact matrix return of either signed nonzero-degree kernel is equivalent to R^H R = I; the same R consequently returns both kernels.",
+      "does_not_conclude": "Both kernels are active fields in a single admitted state."
+    },
+    {
+      "declaration": "IntrinsicDeterminantLine.exact_signed_return_iff",
+      "result": "Each signed exact return separately imposes character = 1; signed_pair_cancel holds more generally.",
+      "does_not_conclude": "The opposite face is needed to cancel an unavoidable defect."
+    },
+    {
+      "declaration": "ConstructedDualUniqueness.SpecifiedFamily",
+      "result": "The family definition quantifies over both signs; unique per-sign constructions assemble to a unique family.",
+      "does_not_conclude": "Either face is inadmissible alone."
+    }
+  ],
+  "source_comparison": {
+    "current_drk": "Co-determination and whole-state return are stated for one maintained K; no explicit two-face clause occurs in the source datum.",
+    "older_fpl_compact_exclusion": "The hybrid source, compact projective appendix, argues via projective scalar identification [K]=[cK] and a claimed required noncompact radial response. It concludes compact exclusion, not mandatory coexistence.",
+    "current_model_difference": "State retains the actual kernel, determinant phase and cubic sections; homogeneous representative weights are retained. The old projective-scalar premise does not describe this compact state.",
+    "current_revision": "The October 19 manuscript explicitly says the compact realization independently supports its section pairing, frame reconstruction and complete return.",
+    "policy": "docs/formalization-policy.md explicitly distinguishes ClosureProposal from complete co-determination; optional Requirements/C7 bookkeeping need not be instantiated by the later direct route."
+  },
+  "validation": {
+    "trace_check": "tmp/compact-full-datum-audit/TraceChecks.lean",
+    "log": "tmp/compact-full-datum-audit/trace.log",
+    "status": "passed",
+    "command": "lake env lean tmp/compact-full-datum-audit/TraceChecks.lean",
+    "checked_examples": 2,
+    "checked_declaration_axiom_reports": 5,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "library_sources_changed": false
+  },
+  "source_sha256": {
+    "Drk/Papers/DistinguishedReproducingKernel/Closure.lean": "30359d1514b23e565577f4277b8de3301007d6f35eca5219f1680af7606542b3",
+    "Drk/Papers/DistinguishedReproducingKernel/FixedMeasure.lean": "12f2e43860c8a1ad3ca9225e12e1c6d689767faf43596718b661266e97e884d3",
+    "Drk/Papers/DistinguishedReproducingKernel/KernelRepresentation.lean": "cac11c709cc2a12282211a1a6cf27d32546274e2f3e12a17ed1ccd3b69c680c7",
+    "Drk/Papers/NoFreeParameters/ActualPrimitiveCarrierIdentification.lean": "e1c21664911d46352854ab534642b76384ec46e66f2767b6ec1b6b20e1ff3812",
+    "Drk/Papers/NoFreeParameters/ActualSectionPresentation.lean": "364b1093de9a51512e01b6a08b93ca174653bae0cb31c62f90f3baf45d24c622",
+    "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean": "a9b17f60facffee1d5f8a836bf9193ad8b7bc335239108f58ca384827595709a",
+    "Drk/Papers/NoFreeParameters/CompactReproductiveHilbert.lean": "802b06f8eb41101239fd3c1e76ab7f5b503182840f0636e1af43e7adfa9dea1c",
+    "Drk/Papers/NoFreeParameters/ConstructedDualUniqueness.lean": "66b8b7578f48f66175d816644e47d5606df8eed7fc817e2f14dcab423492b253",
+    "Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean": "53490bf31981852110097bb0be453ac07cf6833a19a5a2af2bd001591337f43d",
+    "Drk/Papers/NoFreeParameters/GeneratedSectionPresentations.lean": "11668bc7ac8b72ea642bec18659f914ab0c0dd027f6e2676a488d3bbafd3b065",
+    "Drk/Papers/NoFreeParameters/IntrinsicDeterminantLine.lean": "c1bfdebc991c6b526652f87a0621a36acee9b02c85c1e18a65e6f52b36189e73",
+    "Drk/Papers/NoFreeParameters/KernelGeometryMeasure.lean": "1494f0647c3519441c2d88b426a9dc6fe4b30634ba2afa7c4b46a7611d5aff66",
+    "Drk/Papers/NoFreeParameters/KernelReturnRigidity.lean": "765e8ee25773aca71f2f84c61632338e71a0980aa2945c9bf15b0897dfb4cc64",
+    "Drk/Papers/NoFreeParameters/ProducedBoundaryResponse.lean": "eb26cfdd9ef5f26d24ba0fee704071b94263771d4d352258d6e765b8a21f5e1d",
+    "Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean": "8d412c1e50aa00f69da779058578937a5340e6829439dbb08aaffddea62bb652",
+    "docs/formalization-policy.md": "233ead271171e0aba6f12df2a533e439fd15be83fbf3e2967ef43ce4f0e07ef4",
+    "papers/distinguished-reproducing-kernel/tex/main.tex": "5e50a06492ec4b503ac565c21bff87c35a0f0e94c6966c08e426eaadc79b23ea",
+    "papers/no-free-parameters/revisions/2026-10-19-fixed-point-law/main.tex": "06c18c08f462b549ba0c0fa158c49458b569bb5d4ec11ed4b96423e66e120d76",
+    "papers/no-free-parameters/tex/no-free-parameters-hybrid.tex": "826612b11619f033e1513d7e95a3e6b00546aeebeb719291467a270ea48cfe7b"
+  },
+  "git_head": "930f793ddf8c134de0d722d15ee9baaa28ec9742"
+}

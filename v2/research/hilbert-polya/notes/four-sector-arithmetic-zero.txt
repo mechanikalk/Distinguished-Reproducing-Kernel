@@ -1,0 +1,66 @@
+DIRECT CONVERGENT MODE SUMS OF ALL FOUR RETURN SECTORS
+2026-10-25
+
+The historical filename is retained for repository links. This active
+note contains direct mode sums only in the ordinary trace domain.
+No continuation to arithmetic zeros or spectral assignment is made.
+
+1. Native operators and their trace domain
+------------------------------------------
+Let e_(m,h) be the existing normalized noncompact kernel-section basis:
+
+ R e_(m,h)=(-1)^m e_(h,m),
+ M e_(m,h)=(m+h+2)/2 e_(m,h),
+ R^4=I, R*=R^(-1), and RM=MR.
+
+Define T_j(s)=Tr(R^j M^(-s)) for j=0,1,2,3. The operator M^(-s)
+is trace class for Re(s)>2, since degree n has multiplicity n+1.
+Every trace identity in this section is initially taken in that domain.
+
+Grouping by total degree n, or by the diagonal m=h, gives
+
+ T_0(s)=2^s [zeta(s-1)-zeta(s)],
+ T_1(s)=T_3(s)=eta(s),
+ T_2(s)=2^s [eta(s)-eta(s-1)],
+ eta(s)=(1-2^(1-s))zeta(s).                              (1)
+
+For example, T_0=2^s sum_(k>=1)(k-1)k^(-s), while R^2 has
+eigenvalue (-1)^(m+h), giving the alternating version for T_2.
+Only m=h contributes to T_1 and T_3, giving eta(s).
+
+2. Resolve every sector instead of retaining one signed trace
+-------------------------------------------------------------
+For r in {1,-1,i,-i}, the actual spectral projector is
+
+ P_r=(1/4) sum_(j=0)^3 r^(-j) R^j.
+
+Its sector trace is Z_r(s)=Tr(P_r M^(-s)). Substituting (1) yields
+
+ Z_1(s)=zeta(s-1)-2^(-s)zeta(s),
+ Z_(-1)(s)=zeta(s-1)+(2^(-s)-1)zeta(s),
+ Z_i(s)=Z_(-i)(s)
+       =(2^(s-1)-1)zeta(s-1)+(1/2-2^(s-1))zeta(s).      (2)
+
+These formulas are equivalent to the full set of four traces through
+the invertible finite Fourier transform; no sector has been discarded.
+
+For real s>2 each Z_r is strictly positive. This follows directly from
+the positive operator P_r M^(-s), and each return sector is nonzero.
+Only the domain Re(s)>2 is used for the operator trace identities here.
+
+3. The canonical coupled four-cycle matrix
+------------------------------------------
+Define the circulant readout matrix
+
+ A_s[a,b]=(1/4)T_(b-a mod 4)(s),    a,b in {0,1,2,3}.    (3)
+
+For real s>2 this is literally the Hilbert-Schmidt Gram matrix of the
+four operators h_a=(1/2)R^a M^(-s/2). It is preserved by simultaneously
+advancing a and b. Its Fourier eigenvalues are the four Z_r(s), with
+the order determined by the Fourier-sign convention. Therefore
+
+ det A_s=Z_1(s) Z_(-1)(s) Z_i(s) Z_(-i)(s).              (4)
+
+The Gram interpretation is made for real s>2, where all four weights
+are strictly positive. The variable s indexes this defined power readout;
+it is not identified with a native boost rate.

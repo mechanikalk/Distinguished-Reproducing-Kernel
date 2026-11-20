@@ -1,0 +1,12 @@
+import Drk.Papers.NoFreeParameters.HermitianVolumeConnections
+
+open Drk.FPL.HermitianVolumeConnections
+
+#print axioms determinant_pair_of_gram_return
+#print axioms gram_return_of_exact_output
+#print axioms determinant_pair_of_exact_output
+#print axioms determinant_pair_of_admitted_output
+#print axioms singular_output_excludes_admission
+#print axioms dimension_two_of_euler_gram_return
+#print axioms dimension_two_of_actual_euler_return
+#print axioms future_euler_defect_excludes_admission

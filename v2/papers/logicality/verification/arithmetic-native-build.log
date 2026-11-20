@@ -1,0 +1,46 @@
+✖ [3053/3053] Building Drk.Papers.Logicality.NativeArithmetic (31s)
+trace: .> LEAN_PATH=/Users/socrates/projects/physics/fpl/v2/.lake/packages/Cli/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/batteries/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/Qq/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/aesop/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/importGraph/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/plausible/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/mathlib/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean /Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean -DwarningAsError=true /Users/socrates/projects/physics/fpl/v2/Drk/Papers/Logicality/NativeArithmetic.lean -o /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/Drk/Papers/Logicality/NativeArithmetic.olean -i /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/Drk/Papers/Logicality/NativeArithmetic.ilean -c /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/Drk/Papers/Logicality/NativeArithmetic.c --setup /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/Drk/Papers/Logicality/NativeArithmetic.setup.json --json
+error: Drk/Papers/Logicality/NativeArithmetic.lean:69:39: unsolved goals
+compact : Bool
+a b : ℂ
+⊢ (readOrigin (a • originSection compact) * b) • originSection compact = (a * b) • originSection compact
+error: Drk/Papers/Logicality/NativeArithmetic.lean:70:29: This simp argument is unused:
+  readOrigin_scalarSection
+
+Hint: Omit it from the simp argument list.
+  simp only [sectionProduct, r̵e̵a̵d̵O̵r̵i̵g̵i̵n̵_̵s̵c̵a̵l̵a̵r̵S̵e̵c̵t̵i̵o̵n̵,̵ ̵scalarSection, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/NativeArithmetic.lean:97:0: Missing name after `end`: Expected the current scope name `NativeArithmetic`
+
+Hint: To end the current scope `NativeArithmetic`, specify its name:
+  end ̲N̲a̲t̲i̲v̲e̲A̲r̲i̲t̲h̲m̲e̲t̲i̲c̲
+error: Drk/Papers/Logicality/NativeArithmetic.lean:154:4: 'change' tactic failed, pattern
+  scalarSection compact ?m.45 = scalarSection compact (readOrigin (scalarSection compact ?m.47))
+is not definitionally equal to target
+  (readOrigin (denoteA s a) + readOrigin (denoteA s b)) • originSection compact =
+    readOrigin (denoteA s (a.plus b)) • originSection compact
+error: Drk/Papers/Logicality/NativeArithmetic.lean:158:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  readOrigin (scalarSection ?compact ?c)
+in the target expression
+  scalarSection compact (readOrigin (denoteA s a) * readOrigin (denoteA s b)) =
+    scalarSection compact (readOrigin (denoteA s (a.times b)))
+
+case times
+compact : Bool
+s : (datum compact).State
+a b : ATerm
+ha : denoteA s a = scalarSection compact (readOrigin (denoteA s a))
+hb : denoteA s b = scalarSection compact (readOrigin (denoteA s b))
+⊢ scalarSection compact (readOrigin (denoteA s a) * readOrigin (denoteA s b)) =
+    scalarSection compact (readOrigin (denoteA s (a.times b)))
+error: Drk/Papers/Logicality/NativeArithmetic.lean:167:13: Type mismatch: After simplification, term
+  h
+ has type
+  m = n
+but is expected to have type
+  denoteA s (ATerm.lit m) = naturalSection compact n
+error: Lean exited with code 1
+Some required targets logged failures:
+- Drk.Papers.Logicality.NativeArithmetic
+error: build failed

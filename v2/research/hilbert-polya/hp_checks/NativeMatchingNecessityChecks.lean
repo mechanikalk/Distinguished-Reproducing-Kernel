@@ -1,0 +1,11 @@
+import HilbertPolya.NativeMatchingNecessity
+open HilbertPolya.NativeMatchingNecessity
+
+#print axioms markerSection_nonzero
+#print axioms markerSection_nonconstant
+#print axioms glued_four_successors
+#print axioms exists_nonzero_specified_four_cycle
+#print axioms content_matching_defect_zero
+#print axioms kernel_matching_defect_zero
+#print axioms specified_four_events_close
+#print axioms specified_content_defect_zero

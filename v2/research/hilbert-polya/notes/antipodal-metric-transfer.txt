@@ -1,0 +1,170 @@
+Antipodal metric transfer and the native half-return
+Date: 2026-10-26
+
+Source request:
+  /Users/socrates/.codex/attachments/db2f7fb1-5354-4106-8ed3-92943c3fd112/Pasted text.txt
+
+The finite metric implication is valid. It can be strengthened by removing
+diagonalization. Identifying the fixed antipodal permutation with the same
+return's exact square, however, imposes a stronger restriction than metric
+balance: it forces the proposed parameter to s=1/2 itself. These are two
+different results, and neither calculates an arithmetic defect function.
+
+Follow-up: notes/conjugate-antipodal-and-native-residuals.txt constructs a
+conjugate-linear frame relation that permits nonzero frequencies. It does
+not assume the linear commutation used in the stronger collapse here.
+
+1. Native symmetry and coordinate conventions
+
+Let S swap slots 0 with 2 and 1 with 3. Then S*=S and S^2=I. In native
+marker coordinates the return advances each retained marker by one place,
+so R^2=S. The coefficient convention of cycleMatrix(1,1) uses the reverse
+quarter-cycle; its square is the same S. NativePersistentGram.gram_cyclic
+applied twice proves
+
+  S* G_native S = G_native
+
+for both the compact and noncompact maintained kernels. This exact native
+identity is formalized as gram_antipodal_invariant.
+
+The balanced even/odd packet uses a basis of the centered-marker span: its
+vectors combine marker_j minus originSection. This is not literally a basis
+change within the uncentered four-marker span. In the order
+(evenX, evenY, oddX, oddY), its actual return and half-return are
+
+  B=[[0,1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]],
+  B^2=diag(1,1,-1,-1).
+
+Its Gram is diag(a,a,b,b), with a=1489/3375 and b=3136/3375. Both B and
+B^2 preserve this Gram even though a!=b. The half-return is a parity sign
+in this basis, not the block swap S. A change of basis must change the
+half-return matrix along with the Gram and return matrices.
+
+2. The metric argument requires no diagonalization
+
+For any coefficient map J put K=J* G J. If
+
+  R* G R=G,  RJ=JM,
+
+then M* K M=K. If also S* G S=G and SJ=JS, then S* K S=K.
+The latter equality is a pullback calculation, not a consequence of
+Gram invariance alone for arbitrary J.
+
+For M=cycleMatrix(c,d), the diagonal entries of M* K M=K give
+
+  K_00 = star(d) K_33 d,   K_11 = K_00,
+  K_22 = star(c) K_11 c,   K_33 = K_22.
+
+Antipodal invariance gives K_22=K_00. Hence if K_00!=0, cancellation yields
+
+  star(c)c=1,  star(d)d=1,  M* M=I.
+
+No assumption on the off-diagonal entries is needed. In particular, a
+positive norm of J's first column suffices; one need not first prove
+J* G J=I or diagonalize the pullback metric. The requested diagonal version
+is also included: antipodal symmetry gives w0=w2 and w1=w3, and invariant
+unit-weight links then make all four diagonal weights equal.
+
+The conditional defect theorem uses the exact hypothesis
+
+  RJ - JM(s) = Xi(s) E.
+
+At a zero of Xi the right side vanishes, and the preceding transfer applies.
+For c(s)=s/(1-s), d(s)=(1-s)/s, s!=0,1, standard unitarity is equivalent to
+Re(s)=1/2 by CasimirChannelMetric. No new datum clause or arithmetic identity
+is asserted by this conditional implication. Xi is any supplied function.
+
+3. The SAME native half-return forces the stronger result s=1/2
+
+If S is literally R^2 and the same frame obeys SJ=JS and RJ=JM, then
+
+  JM^2 = R^2 J = SJ = JS.
+
+For injective J this implies M^2=S. The exact matrix square is
+
+  M(c,d)^2=[[0,0,c,0],[0,0,0,c],[d,0,0,0],[0,d,0,0]].
+
+Consequently c=d=1. For the proposed c(s), s/(1-s)=1 gives s=1/2.
+This is a complex equality, so its imaginary part is zero: this version of
+the proposed frame identification cannot accommodate any nonzero frequency.
+
+The diagonal positive pullback conditions proposed in the request already
+make J injective after the invariant weights have been shown equal. The
+combined theorem casimir_eq_half_of_native_zero_defect therefore derives
+s=1/2 without adding injectivity as another premise.
+
+The naturally transported half-return is M(c,d)^2, not the fixed unweighted
+permutation S. For cd=1 it is an involution, and it preserves the varying
+positive Gram G_c=diag(1,1,|c|^2,|c|^2), since M itself does. Thus conjugating
+the native return and its half-return together remains compatible with
+arbitrary nonzero c. Demanding that J additionally commute with the SAME
+bare permutation is a substantive coordinate identification.
+
+4. What the cited arithmetic and vacuum calculations actually establish
+
+ShiftedNumberMatching.return_numberReadout proves
+
+  returnMap o numberReadout(s) = numberReadout(s) o returnMap
+
+for EVERY complex exponent. packetReadout_return proves the corresponding
+law on every section of the actual five-section reproductive packet.
+Neither result has a trace-zero restriction.
+
+actual_packet_trace_cancellation proves that a particular scalar trace is
+zero while its operator determinant is i/8, hence nonzero. The following
+cancellationReadout_return transports that readout on the whole retained
+packet. It does not state that a failure of transport vanishes only on a
+traceless subspace.
+
+NativeRadialSymbol.same_carrier_vacuum_mismatch compares the left section
+energy polynomial with the differential action on its scalar symbol. One
+gives zero and the other's constant coefficient is six. No arithmetic s or
+Xi occurs in that comparison. It is not the claimed defect factorization.
+
+The existing CompletedReadout structure supplies reflection and conjugation
+identities. It does not construct a completed zeta function or identify its
+zeros with failures of an independently defined transport operator.
+
+Thus RJ-JM=Xi E still requires actual definitions and a calculation of R,J,
+M,E,Xi on one common carrier. Defining E by division by Xi away from its
+zeros does not establish a regular identity at the zeros. Also Xi!=0 alone
+does not imply nonzero leakage when E may vanish.
+
+5. Scope of possible larger-carrier work
+
+Core is a finite-support polynomial space. An infinite sum over diagonal
+modes belongs to a completion, not literally to Core. Normalization matters:
+for the noncompact degree-three kernel the raw monomial norm is
+
+  ||z0^m z1^m||^2 = 2(m!)^2/(2m+2)!.
+
+The series sum (m+1/2)^(-s) z0^m z1^m therefore converges in that Hilbert
+completion for every complex s, because successive squared-norm terms have
+ratio tending to 1/4. In orthonormal diagonal modes, the corresponding
+series instead has squared norm sum (m+1/2)^(-2 Re(s)), which is finite
+only for Re(s)>1/2. The functional assigning one to each raw monomial is
+unbounded in the kernel norm. These facts distinguish a convergent vector
+from a well-defined arithmetic trace or scalar evaluation.
+
+Moreover, on the diagonal modes the native return is (-1)^m, so its square
+is the identity. A faithful copy of a full four-cycle with M^2!=I cannot
+intertwine into this diagonal carrier alone. Adding off-diagonal boost
+modes requires a calculation of that enlarged carrier and its Gram.
+
+Varying the same marker radius also has a definite, limited effect. Writing
+x=r^2 in (0,1), the calculated even/odd norm ratio is
+
+  a(x)/b(x) = x(6-3x^2+x^4)/(3+x^2),
+  a(x)=((1-x)^(-3)+(1+x)^(-3)-2)/2,
+  b(x)=((1-x)^(-3)-(1+x)^(-3))/2.
+
+It lies strictly between zero and one: a=x^2(6-3x^2+x^4)/(1-x^2)^3>0
+and b-a=1-(1+x)^(-3)>0. At x=1/4 it
+recovers 1489/3136. This same raw two-channel adjointness model only gives
+|Im(s)|<1 as the radius varies; general superposition is another metric
+calculation, not supplied by this radius variation.
+
+Sections 1-3 have the named finite algebra theorems in
+HilbertPolya/AntipodalMetricTransfer.lean. Section 4 records inspected existing
+Lean statements. Section 5 records analytical calculations, not newly
+formalized Hilbert-completion or arithmetic-identification theorems.

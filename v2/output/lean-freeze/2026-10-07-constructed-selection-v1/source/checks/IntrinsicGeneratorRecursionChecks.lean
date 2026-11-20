@@ -1,0 +1,17 @@
+import Drk.Papers.NoFreeParameters.IntrinsicGeneratorRecursion
+
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairBlock_covariance
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.tangentGenerator_covariance
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.tangentGenerator_eq_of_commuting_unitary
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.flow_commutes_generator
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.flow_add
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_generator
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_zero
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_add
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_inverse
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_iterate
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.recursive_generator
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.pairStep_kernel
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.recursive_kernel
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.recursive_full_kernel_return
+#print axioms Drk.FPL.IntrinsicGeneratorRecursion.accumulated_full_kernel_return

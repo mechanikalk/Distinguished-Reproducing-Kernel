@@ -1,0 +1,195 @@
+DEFORMED NATIVE RANK RECURRENCES AND ARITHMETIC COMPATIBILITY
+2026-10-26
+
+The deformation class
+---------------------
+Use a_d for the real stiffness profile and z for the complex Casimir
+coordinate, mu=4z(z-1). The native profile is a_d=d+3. We retain the same
+rank metric w_d=d+1 and define
+
+  (A_a v)_d=(d+2)a_d(v_(d+1)-v_d)-d a_(d-1)(v_d-v_(d-1)).
+
+The coefficient of the previous value is zero at d=0, so no value at a
+negative index is required. Its edge conductance is c_d=(d+1)(d+2)a_d.
+The growth class considered here is
+
+  a_0>1,   a_(d+1)-a_d>=1 for all d.
+
+These are sufficient conditions on the proposed deformation. The native
+profile satisfies them. The extension does not assert that the DRK datum
+selects every profile, or that an arithmetic readout already specifies one.
+
+Exact finite energy calculation
+------------------------------
+With E_a=sum_{d=0}^N c_d |v_(d+1)-v_d|^2, the ground-state identity is
+
+  E_a = rankNorm_N(v) + (a_0-1)|v_0|^2
+      + sum_{d=1}^N (d+1)(a_d-a_(d-1)-1)|v_d|^2
+      + sum_{d=0}^N a_d |(d+2)v_(d+1)-(d+1)v_d|^2
+      - (N+2)a_N |v_(N+1)|^2.
+
+For a nonzero finite vector with v_(N+1)=0, the remainder is strictly
+positive: equality would force v_0=0 and then every successive coefficient
+to vanish. Therefore E_a>rankNorm_N(v). The companion Green identity is
+
+  sum_{d=0}^N conj(v_d)(d+1)(A_a v)_d
+    = -E_a+c_N conj(v_(N+1))(v_(N+1)-v_N).
+
+Consequently any zero-endpoint weak eigenmode has real mu<-1. Substituting
+mu=4z(z-1) gives Re(z)=1/2 and Im(z)!=0 and supplies positive band energy.
+The canonical recurrence starts with v_0=1 and v_1=1+mu/(2a_0), so its
+endpoint zeros need no independent nonzero-vector or positivity premise.
+
+DeformedProjectorHardy formalizes these identities, the canonical recurrence,
+the native specialization, the finite binomial expansion, and the resulting
+critical-line/Gram/parameter-frame statements. CompletedReadoutBridge connects
+the deformed endpoint to reflection/conjugation, the formal real-eigenvalue
+response jet, and unitary four-channel fourth-power closure.
+
+The attachment's discarded q,p identity is not used: its displayed expansion
+does not equal the proposed left side. The r_d ground-state identity and the
+resulting finite Hardy identity above are the valid calculation. Likewise the
+native potential is 3 at d=0 and d+1 thereafter; the earlier prose expression
+2d+3 used the wrong previous-edge factor.
+
+Newton coefficients: corrected exact calculation
+------------------------------------------------
+Define b_k(mu)=Delta^k v_0(mu). The invertible finite binomial identity gives
+
+  v_d(mu)=sum_{k=0}^d choose(d,k)b_k(mu).
+
+The first coefficients, proved in DeformedNewtonCoefficients, are
+
+  b_0=1,
+  b_1=mu/(2a_0),
+  b_2=mu[mu+3a_0-3a_1]/(6a_0 a_1),
+  b_3=mu[mu^2+(3a_0+5a_1-8a_2)mu
+              +12(a_0 a_1-2a_0 a_2+a_1 a_2)]/(24a_0 a_1 a_2).
+
+In particular the supplied formula mu[mu-2(a_0-1)]/(6a_0 a_1) for b_2
+is incorrect. Even the native profile gives mu(mu-3)/72, not mu(mu-4)/72.
+
+There is no common nested product formula for arbitrary growing profiles.
+Let r=3(a_1-a_0), the nonzero root of b_2. Direct substitution gives
+
+  b_3(r)=r(2a_1-a_0-a_2)/(2a_0 a_2).
+
+Under the growth conditions r>0, so the root persists in b_3 exactly when
+a_2=2a_1-a_0. As a concrete growing profile, take a_0=3 and a_d=d+5 for
+d>=1. Then
+
+  b_2=mu(mu-9)/108,
+  b_3=mu(mu^2-17mu+216)/3024.
+
+The quadratic factor has discriminant -575. These are Newton-coefficient
+zeros, not the endpoint zeros governed by the Hardy inequality. There is
+no conflict with the real-negative endpoint spectrum.
+
+General all-degree formula (analytical derivation)
+-------------------------------------------------
+Put D_0=1, D_k=(k+1)! product_{j=0}^{k-1} a_j, and define the monic
+continuants
+
+  P_0=1,  P_1=mu+2a_0,
+  P_(d+1)=[mu+d a_(d-1)+(d+2)a_d]P_d
+            -d(d+1)a_(d-1)^2 P_(d-1)    (d>=1).
+
+Multiplying the defining response recurrence by D_(d+1) proves v_k=P_k/D_k.
+Thus the exact general Newton formula is
+
+  b_k(mu)=sum_{j=0}^k (-1)^(k-j)choose(k,j)P_j(mu)/D_j.
+
+Its leading coefficient is 1/D_k; the smaller-index terms have smaller
+degree and cannot cancel it. This is a finite continuant formula, rather
+than the claimed nested product. The all-degree continuant statement is
+derived here analytically; the Lean statements and exact diagnostic samples
+are recorded separately in the check files and verification summary.
+
+The affine subfamily has a genuine product formula. If a_d=A+h d, the
+binomial-conjugated operator acts on Newton coefficients as
+
+  h k(k+2)b_k+(k+2)(A+h k)b_(k+1).
+
+To check this, write A_a=h A_native+(A-3h)A_constant. The existing native
+binomial identity gives the first term, while the constant-stiffness
+operator sends b to (k+2)b_(k+1), by Pascal's identity. Equivalently, for
+k>=1 its action on the binomial basis is
+
+  A_a choose(d,k)=h k(k+2)choose(d,k)
+                   +(k+1)[A+h(k-1)]choose(d,k-1),
+
+and the constant basis vector at k=0 is annihilated. Hence
+
+  b_(k+1)=[mu-h k(k+2)]b_k/[(k+2)(A+h k)],
+  b_k=product_{j=0}^{k-1}[mu-h j(j+2)] /
+          [(k+1)! product_{j=0}^{k-1}(A+h j)].
+
+This derivation uses positive denominators in the growth class A>1,h>=1.
+The native product is A=3,h=1. The subsequent DeformedBinomialBridge module
+formalizes this affine operator identity and product for all degrees and
+identifies it with the actual deformed Newton coefficients. See
+notes/deformed-binomial-bridge.txt. The general nonaffine continuant formula
+above remains an analytical calculation.
+
+Riccati and the actual profile-reconstruction test
+-------------------------------------------------
+Let r_d=v_(d+1)/v_d. Where both needed response values are nonzero,
+
+  r_(d+1)=[mu+(d+1)a_d+(d+3)a_(d+1)-(d+1)a_d/r_d]
+             /[(d+3)a_(d+1)].
+
+Equivalently, the scaled pivots q_d=(d+2)a_d r_d obey
+
+  q_0=mu+2a_0,
+  q_(d+1)=mu+(d+1)a_d+(d+3)a_(d+1)
+                  -(d+1)(d+2)a_d^2/q_d.
+
+The nonvanishing restrictions are the domains of these divided identities;
+they do not remove the original polynomial recurrence at a zero.
+
+The rank-weighted moment M_d=sum_{k=0}^d(k+1)v_k satisfies
+
+  mu M_d=(d+1)(d+2)a_d(v_(d+1)-v_d).
+
+The full sequence of these flux equations is equivalent to the three-term
+recurrence: subtract the equations at d and d-1, then cancel d+1. At d=0
+the initial flux equation is already the recurrence. This equivalence is
+formalized for arbitrary real profiles and sequences, with no positivity
+or normalization requirement.
+
+Therefore a proposed family V_d(mu) could arise from one fixed stiffness
+profile only if the reconstructed values
+
+  a_d = mu sum_{k=0}^d(k+1)V_k(mu) /
+             [(d+1)(d+2)(V_(d+1)(mu)-V_d(mu))]
+
+are independent of mu wherever this ratio is defined, are real, and satisfy
+the stated growth bounds. NoncompactRiccatiResolvent formalizes the native
+deformation's quotient identities and stiffness recovery.
+
+In Newton coordinates the complete flux condition is
+
+  mu sum_{k=0}^d (k+1)choose(d+2,k+2)b_k(mu)
+    = (d+1)(d+2)a_d sum_{k=0}^d choose(d,k)b_(k+1)(mu).
+
+DeformedNewtonFlux now formalizes this identity from Pascal's identity and
+the finite weighted hockey-stick sum, together with its equivalence to the
+recurrence and normalized coefficient uniqueness. If ell_k is the leading
+coefficient of b_k, comparison
+of the highest-degree terms forces
+
+  a_d=ell_d/[(d+2)ell_(d+1)].
+
+All lower coefficients must also satisfy the flux equation. For example,
+changing the native b_2 to b_2+mu/72 leaves every relevant leading
+coefficient unchanged, but the d=1 flux residual becomes -mu/3. Thus leading
+coefficient matching alone does not construct a recurrence-compatible family.
+
+This is a direct way to test a proposed arithmetic identification. The
+existing diagonal Dirichlet readouts are complex-power traces; they do not
+yet supply this sequence of endpoint polynomials V_d(mu). Choosing a Hardy
+profile alone does not identify its endpoint spectrum with their zeros.
+No such identification, infinite self-adjoint domain or de Branges space is
+postulated in this update. Native simplicity/residue theorems remain proved
+for the original profile; extending their all-degree Lean statements to
+every deformation is separate from the Hardy/root-location engine above.

@@ -1,0 +1,20 @@
+import HilbertPolya.SquareIncrementStiffness
+open HilbertPolya.SquareIncrementStiffness
+#print axioms unconstrainedStiffness_zero
+#print axioms unconstrainedStiffness_lower_bound
+#print axioms unconstrainedStiffness_zero_ge_two
+#print axioms unconstrainedStiffness_zero_gt_one
+#print axioms unconstrainedStiffness_step
+#print axioms unconstrainedStiffness_step_ge_one
+#print axioms unconstrainedStiffness_pos
+#print axioms unconstrainedStiffness_native
+#print axioms unconstrainedStiffness_squareCoordinates
+#print axioms exists_unconstrainedStiffness_iff
+#print axioms unconstrained_spectral_certificate_of_deformedResponse_zero
+#print axioms fullHardyStiffness_zero
+#print axioms fullHardyStiffness_zero_gt_one
+#print axioms fullHardyStiffness_step
+#print axioms fullHardyStiffness_step_ge_one
+#print axioms fullHardyStiffness_recovers
+#print axioms exists_fullHardyStiffness_iff
+#print axioms fullHardy_critical_line_of_deformedResponse_zero

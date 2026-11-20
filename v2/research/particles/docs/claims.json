@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-26",
+  "source": "sources/particles-june-2026.pdf",
+  "full_paper_proved": false,
+  "status_note": "proved-conditional applies only to the stated implemented component, not the whole grouped paper claim. See REVIEW.md for exact statements and PLAN.md for the construction strategy. Missing hypotheses are obligations, not new axioms.",
+  "claims": [
+    {
+      "id": "P01-SCOPE",
+      "paper_locators": [
+        "1.1",
+        "2.5",
+        "2.6",
+        "16"
+      ],
+      "pdf_pages": [
+        1,
+        3,
+        23
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.ModeReconstruction.stateEquiv",
+        "Particles.ModeOrbit.orbit_eq_range",
+        "Particles.FullModeCoordinates.readout_injective",
+        "Particles.FullModeSpan.generated_eq_top"
+      ],
+      "scope_and_remaining_obligations": "Normalized modes are equivalent to the original admitted state. Their comparison orbit is a separately proved proper extension. The full orbit now has a faithful placement/frame/content readout whose exact linear span and action are derived. Identification of this coordinate envelope with physical matter, or with all polynomial observables, is not asserted."
+    },
+    {
+      "id": "P02-KERNEL",
+      "paper_locators": [
+        "2.1"
+      ],
+      "pdf_pages": [
+        1,
+        2,
+        23
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.KernelAudit.compact_representatives_differ",
+        "Particles.KernelAudit.literal_compact_negative_gram",
+        "Particles.KernelAudit.literal_compact_gram_not_nonnegative"
+      ],
+      "scope_and_remaining_obligations": "Resolve inverse compact cubic versus positive section kernel; define any metric-weight or bundle interpretation explicitly."
+    },
+    {
+      "id": "P02-CARRIERS",
+      "paper_locators": [
+        "2.2",
+        "2.3"
+      ],
+      "pdf_pages": [
+        2
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.Foundation.carrier_dimensions",
+        "Particles.Foundation.dimension_bound_of_balanced_pair",
+        "Particles.Foundation.dimension_bound_of_pair",
+        "Particles.GeneratedPremiseCertificates.stateGenerator_trace_zero",
+        "Particles.GeneratedPremiseCertificates.admitted_generator_premises",
+        "Particles.GeneratedPremiseCertificates.tangentReturn_premises",
+        "Particles.DRKConstructionBridge.family_admission_iff_dimension_two",
+        "Particles.DRKConstructionBridge.actual_pair_spans_tangent",
+        "Particles.DRKConstructionBridge.selected_actual_identification",
+        "Particles.DRKConstructionBridge.actual_return_certificates",
+        "Particles.DRKConstructionBridge.compact_actual_history"
+      ],
+      "scope_and_remaining_obligations": "The distinct 3/2/10/4 carriers remain explicit. The October 23 selection/identification and recursive-closure proofs are now bundled with their exact scope. Actual-state wrappers identify the same constructor, recover the carried phase, derive pair span and return certificates, and connect all finite section evaluations and compact histories. Unit/trace certificates are supplied from the original state construction. Arbitrary-dimension selection remains within the specified candidate family, not every abstract closure law."
+    },
+    {
+      "id": "P02-DUALITY",
+      "paper_locators": [
+        "2.2",
+        "2.4"
+      ],
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "status": "open",
+      "lean_declarations": [
+        "Particles.Foundation.compact_section_return_four",
+        "Particles.Foundation.radial_response_quadratic"
+      ],
+      "scope_and_remaining_obligations": "Construct duality on actual carried data; distinguish its order from a proposed real reflection."
+    },
+    {
+      "id": "P03-GROUP",
+      "paper_locators": [
+        "3.1",
+        "3.2",
+        "7.1"
+      ],
+      "pdf_pages": [
+        3,
+        7
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.SharedCarrierFrame.act_mul",
+        "Particles.DeterminantComparison.in_shared_range_iff",
+        "Particles.ProductConvention.shared_not_surjective",
+        "Particles.ModeSymmetry.split_reconstruct_iff",
+        "Particles.ModeSymmetry.symmetry_eq_shared_range",
+        "Particles.ModeSymmetry.symmetryEquivU2",
+        "Particles.ModeSymmetry.rejected_everywhere",
+        "Particles.ModeOrbit.orbit_eq_range",
+        "Particles.ModeOrbit.orbit_strictly_larger",
+        "Particles.ModeOrbit.act_chart",
+        "Particles.ModeOrbit.act_content",
+        "Particles.ModeOrbit.kernel_in_chart",
+        "Particles.ModeOrbit.successor_unique",
+        "Particles.ModeActionDescent.action_faithful"
+      ],
+      "scope_and_remaining_obligations": "Under the specified component action the full normalized mode has exactly the shared U(2) symmetry. The minimal compact comparison orbit is a proper extension with a free action of the full comparison group, placed-chart kernel/content transport, and a unique equivariant extension of the original successor. Smooth bundle geometry, spacetime spin and physical mode selection remain open; independent placement is not assumed in the original normalized state."
+    },
+    {
+      "id": "P04-BOUNDARY",
+      "paper_locators": [
+        "4.1",
+        "4.2"
+      ],
+      "pdf_pages": [
+        4
+      ],
+      "status": "open",
+      "lean_declarations": [
+        "Particles.ConcretePremiseDischarge.sectionOrigin_invariant",
+        "Particles.ConcretePremiseDischarge.positiveBlockOrigin_zero",
+        "Particles.ConcretePremiseDischarge.color_fundamental_invariant_scalar_iff"
+      ],
+      "scope_and_remaining_obligations": "Origin evaluation is a specified invariant readout on the actual retained sections and vanishes on every positive-degree block, with irreducibility, nontriviality and invariance proved internally. Identify the intended physical boundary map and establish B1-B3; this origin readout is not declared to be that boundary functional."
+    },
+    {
+      "id": "P04-SCHUR",
+      "paper_locators": [
+        "4.3"
+      ],
+      "pdf_pages": [
+        4
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ScalarDescent.invariant_scalar_vanishes"
+      ],
+      "scope_and_remaining_obligations": "Irreducible nontrivial action is explicit; reducible cases need absence of trivial summands."
+    },
+    {
+      "id": "P04-CONFINEMENT",
+      "paper_locators": [
+        "4.4"
+      ],
+      "pdf_pages": [
+        4
+      ],
+      "status": "interpretation",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Identify B1-B3 with the intended physical source test before claiming physical confinement."
+    },
+    {
+      "id": "P04-HESSIAN",
+      "paper_locators": [
+        "4.5",
+        "4.6"
+      ],
+      "pdf_pages": [
+        5
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct carrier-to-geometry map and prove pullback Hessian/Casimir identity."
+    },
+    {
+      "id": "P04-GAP",
+      "paper_locators": [
+        "4.7",
+        "4.8"
+      ],
+      "pdf_pages": [
+        5,
+        6
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ColorCasimir.fundamental_value",
+        "Particles.ColorCasimir.conjugate_value",
+        "Particles.ColorCasimir.adjoint_value",
+        "Particles.ColorCasimir.nonsinglet_lower_bound",
+        "Particles.ColorCasimir.intrinsic_threshold"
+      ],
+      "scope_and_remaining_obligations": "Polynomial bound proved; actual representation Casimir and closed-response coercivity remain open."
+    },
+    {
+      "id": "P05-MULTIPLETS",
+      "paper_locators": [
+        "5.1",
+        "5.2"
+      ],
+      "pdf_pages": [
+        6
+      ],
+      "status": "open",
+      "lean_declarations": [
+        "Particles.ChargeArithmetic.multiplet_size"
+      ],
+      "scope_and_remaining_obligations": "The existing content now has a derived equivariant decomposition into inequivalent irreducible degree blocks of dimensions 1,2,3,4, each once per retained index (CONSTRUCTED-MATTER-CONTENT). This does not produce the physical 15-component list, its multiplicities, chirality or optional neutral singlet; carrier SU(3) is trivial on this particular content representation."
+    },
+    {
+      "id": "P06-SPIN",
+      "paper_locators": [
+        "6.1",
+        "6.2"
+      ],
+      "pdf_pages": [
+        7
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct independent spin/weak actions and the spacetime spin identification."
+    },
+    {
+      "id": "P07-LOCK",
+      "paper_locators": [
+        "7.2"
+      ],
+      "pdf_pages": [
+        7
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.SharedCarrierFrame.frame_covariance",
+        "Particles.SharedCarrierFrame.frame_det_character",
+        "Particles.SharedCarrierFrame.act_mul",
+        "Particles.SharedCarrierFrame.successor_equivariant",
+        "Particles.DeterminantComparison.fixes_comparison_iff",
+        "Particles.DeterminantComparison.shared",
+        "Particles.DeterminantComparison.dualEquiv",
+        "Particles.ProductConvention.shared_not_surjective",
+        "Particles.AdmittedAction.act_admitted_iff",
+        "Particles.AdmittedAction.admittedAction",
+        "Particles.ModeReconstruction.stateEquiv",
+        "Particles.ModeReconstruction.carrier_return_eq_existing",
+        "Particles.ModeSymmetry.preserves_iff_shared",
+        "Particles.ModeSymmetry.product_preserves_iff",
+        "Particles.ModeOrbit.orbit_eq_range",
+        "Particles.ModeOrbit.orbit_minimal",
+        "Particles.ModeOrbit.orbit_strictly_larger",
+        "Particles.ModeOrbit.successor_extends",
+        "Particles.ModeOrbit.successor_equivariant",
+        "Particles.ModeOrbit.successor_unique"
+      ],
+      "scope_and_remaining_obligations": "The determinant comparison is derived from the original shared covariance. Full normalized packets are reconstructed without new compatibility assumptions; exactly the shared image preserves them. The complete comparison group acts on the explicitly constructed minimal compact orbit, proved to be a proper extension, with chart/kernel/content covariance and a unique successor extension. Identifying this orbit as the physically selected mode space remains open."
+    },
+    {
+      "id": "P07-Z6",
+      "paper_locators": [
+        "7.3"
+      ],
+      "pdf_pages": [
+        8
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.RankPairQuotient.cover_surjective",
+        "Particles.RankPairQuotient.mem_cover_kernel",
+        "Particles.RankPairQuotient.kernelEquivZ6",
+        "Particles.RankPairQuotient.kernel_card",
+        "Particles.RankPairQuotient.quotientEquiv",
+        "Particles.ProductConvention.productCover_surjective",
+        "Particles.ProductConvention.mem_product_kernel",
+        "Particles.ProductConvention.product_kernel_eq",
+        "Particles.ProductConvention.standardQuotientEquiv",
+        "Particles.ProductConvention.kernel_commutes",
+        "Particles.ModeActionDescent.act_fixes_iff",
+        "Particles.ModeActionDescent.coverAct_fixes_iff",
+        "Particles.ModeActionDescent.productCoverAct_fixes_iff",
+        "Particles.ModeActionDescent.actionKernel_eq",
+        "Particles.ModeActionDescent.actionKernelEquivZ6",
+        "Particles.ModeActionDescent.quotientAct_mk",
+        "Particles.ModeActionDescent.quotientAct_fixes_iff"
+      ],
+      "scope_and_remaining_obligations": "The complete group quotient theorem holds in both determinant conventions. On the constructed compact orbit the comparison action is free, the covering action has exactly the computed Z/6Z kernel, and the quotient action is constructed. The orbit is a proper extension of normalized states. Smooth/topological equivalences and physical particle selection are not claimed."
+    },
+    {
+      "id": "P07-CHARGE",
+      "paper_locators": [
+        "7.4",
+        "7.5"
+      ],
+      "pdf_pages": [
+        8
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ChargeArithmetic.four_chosen_charges",
+        "Particles.ChargeArithmetic.texture_changes_charge",
+        "Particles.ChargeArithmetic.centralCongruence_shift",
+        "Particles.ChargeArithmetic.centralCongruence_not_unique",
+        "Particles.ChargeDescent.descends_iff",
+        "Particles.ChargeDescent.descend_apply",
+        "Particles.ChargeDescent.descent_unique",
+        "Particles.ChargeDescent.product_descends_iff",
+        "Particles.ChargeDescent.normalized_central_congruence",
+        "Particles.TensorCharge.weighted_descent",
+        "Particles.TensorCharge.bifundamental_weights",
+        "Particles.TensorCharge.basic_descent_classes",
+        "Particles.FullModeSectors.covering_tangent",
+        "Particles.FullModeSectors.tangent_scalar_weight",
+        "Particles.FullModeSectors.covering_distinguished",
+        "Particles.FullModeSectors.covering_frame"
+      ],
+      "scope_and_remaining_obligations": "Representation descent and its integer congruence are proved. The full-mode placement/frame coordinate action derives joint sectors with circle weights -1,2,3; retained content has weights -3d. These are equality-convention circle characters. The physical matter readout, electric-charge normalization and particle identities remain open."
+    },
+    {
+      "id": "P07-MIXING",
+      "paper_locators": [
+        "7.6"
+      ],
+      "pdf_pages": [
+        8
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ChargeArithmetic.charge_square_trace",
+        "Particles.ChargeArithmetic.paper_trace_ratio",
+        "Particles.ChargeArithmetic.all_doublets_trace_ratio"
+      ],
+      "scope_and_remaining_obligations": "Both arithmetic traces checked; define one representation and derive common kinetic/neutral forms."
+    },
+    {
+      "id": "P07-JET",
+      "paper_locators": [
+        "7.7",
+        "7.8",
+        "7.9"
+      ],
+      "pdf_pages": [
+        9
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct actual differentiated action, signs and fourth-order saturation on the same carrier and metric."
+    },
+    {
+      "id": "P07-SINGLE",
+      "paper_locators": [
+        "7.10"
+      ],
+      "pdf_pages": [
+        9
+      ],
+      "status": "interpretation",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Define physical propagation and mass; prove exact reproduction and charge winding."
+    },
+    {
+      "id": "P07-SCHUR",
+      "paper_locators": [
+        "7.11"
+      ],
+      "pdf_pages": [
+        10
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ResponseAlgebra.phaseSchur_strict",
+        "Particles.ResponseAlgebra.phaseSchur_zero_coupling"
+      ],
+      "scope_and_remaining_obligations": "Prove denominator positivity, nonzero coupling and bare-inertia conditions for actual modes."
+    },
+    {
+      "id": "P07-VECTORS",
+      "paper_locators": [
+        "7.12"
+      ],
+      "pdf_pages": [
+        10
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ResponseAlgebra.mixedCharacteristic_expansion",
+        "Particles.ResponseAlgebra.mixed_no_zero",
+        "Particles.ResponseAlgebra.decoupling_not_zero_eigenvalue"
+      ],
+      "scope_and_remaining_obligations": "No zero eigenvalue in displayed positive-rate 2x2 block even at zero mixing; construct the intended vector mass operator."
+    },
+    {
+      "id": "P07-ADMISSION",
+      "paper_locators": [
+        "7.13",
+        "7.14"
+      ],
+      "pdf_pages": [
+        10,
+        11
+      ],
+      "status": "definition",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct Dcd and distinguish finite-dimensional representations from finite sets of projective lines."
+    },
+    {
+      "id": "P07-HERMITIAN",
+      "paper_locators": [
+        "7.15"
+      ],
+      "pdf_pages": [
+        11
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.GenerationAudit.pairing_preservation_not_self_adjoint"
+      ],
+      "scope_and_remaining_obligations": "Pairing preservation is insufficient; prove actual self-adjointness or construct the intended generator."
+    },
+    {
+      "id": "P07-CHARPOLY",
+      "paper_locators": [
+        "7.16"
+      ],
+      "pdf_pages": [
+        11
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.GenerationAudit.characteristic_eq_cubic",
+        "Particles.GenerationAudit.cubic_roots",
+        "Particles.RadialSelection.positive_dimension",
+        "Particles.RadialSelection.positiveRadial_charpoly",
+        "Particles.RadialSelection.characteristic_is_actual",
+        "Particles.RadialSelection.three_positive_roots"
+      ],
+      "scope_and_remaining_obligations": "The restriction to range of the actual radial operator has dimension three and characteristic polynomial (X-3)(X-8)(X-15). Its real determinant is identified with that same characteristic polynomial, and all generic cubic premises are discharged for spectral positivity. Identification with any different paper lock function is not assumed. Here the actual radial operator is the defined ResponseJet.bandCasimir on kernel-derived symbol jets; its identification with the geometric kernel-metric Laplacian remains an analytic calculation rather than a formal Lean bridge."
+    },
+    {
+      "id": "P07-SIMPLE",
+      "paper_locators": [
+        "7.17"
+      ],
+      "pdf_pages": [
+        11
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.GenerationAudit.diagonalDepth_hermitian",
+        "Particles.GenerationAudit.repeated_example_invertible",
+        "Particles.GenerationAudit.repeated_example_only_one_simple_root",
+        "Particles.RadialSelection.every_root_positive_simple",
+        "Particles.RadialSelection.positive_eigenline",
+        "Particles.RadialSelection.spectralValue_injective"
+      ],
+      "scope_and_remaining_obligations": "Simple positive roots and one-dimensional eigenspaces are derived for the actual radial restriction. Generic Hermitian counterexamples are not used as evidence against this constructed spectrum or the full DRK theory."
+    },
+    {
+      "id": "P07-GENERATIONS",
+      "paper_locators": [
+        "7.18",
+        "7.19",
+        "10.1",
+        "10.2"
+      ],
+      "pdf_pages": [
+        12,
+        15
+      ],
+      "status": "open",
+      "lean_declarations": [
+        "Particles.GenerationAudit.three_admissible_roots",
+        "Particles.FourCycleSectors.dimensions",
+        "Particles.FourCycleSectors.nontrivial_phase_count",
+        "Particles.FourCycleSectors.nontrivial_not_uniform",
+        "Particles.FourCycleBridge.actual_decomposition_return",
+        "Particles.FullModeCycle.successor_fourth",
+        "Particles.PhaseMatterObstruction.intertwiner_zero",
+        "Particles.PhaseMatterObstruction.placed_imaginary_phases_inequivalent",
+        "Particles.ModePhaseCopies.copy_equivariant",
+        "Particles.ModePhaseCopies.successor_phase",
+        "Particles.ModePhaseCopies.combine_injective",
+        "Particles.ModePhaseAdjoint.phase_component_dimension",
+        "Particles.PhaseMatterObstruction.successor_eq_generated_action",
+        "Particles.PhaseMatterObstruction.invariant_nontrivial_phase_zero",
+        "Particles.PhaseMatterObstruction.original_matter_no_nontrivial_phase_embedding",
+        "Particles.MatterConstantQuotient.reduced_dimension",
+        "Particles.MatterConstantQuotient.invariant_vector_zero",
+        "Particles.ModeCycleParity.equivariant_map_successor_twice",
+        "Particles.ReducedMatterPhaseObstruction.not_realized_in_phase",
+        "Particles.ReducedCycleSectors.actual_decomposition_return",
+        "Particles.ReducedCycleSectors.dimensions",
+        "Particles.RadialSelection.positive_dimension",
+        "Particles.RadialSelection.three_positive_roots",
+        "Particles.RadialResponseBridge.eigenvector_graph"
+      ],
+      "scope_and_remaining_obligations": "The actual radial range now has proved dimension three, distinct positive simple roots 3/8/15, and an injective full response-jet identification. These are spectral channels, not a physical generation identification. The section four-cycle has phases 1,-1,i,-i with multiplicities 2,2,3,3. Distinct nontrivial frozen-coordinate fibers admit no nonzero intertwiner respecting the actual return-pair comparison symmetry. Separately, quadratic functions of the existing full carrier frame now give three explicit independent equivalent eight-dimensional observable subrepresentations with actual successor phases -1,i,-i. They carry the traceless carrier conjugation coefficient action, with trivial frame and covering-circle action. This proves existence of repeated symmetry content; it does not identify physical matter, select exactly three copies, prove exhaustion or canonical selection, or supply physical generations. No new premises were added. The complete existing ten-dimensional Matter carrier cannot equivariantly embed into any single nontrivial successor-character space of actual mode functions: its nonzero invariant constant section would have to vanish. Quotienting the invariant constant line gives the actual nine-dimensional degree1/2/3 representation. Its opposite surviving parities prevent any injective equivariant realization of the whole quotient by scalar functions with one uniform actual successor phase, for any complex phase. The quotient return spectrum is 1,2,3,3 on phases 1,-1,i,-i, so the three nontrivial dimensions remain unequal."
+    },
+    {
+      "id": "P08-PAIR",
+      "paper_locators": [
+        "8.1",
+        "8.2",
+        "8.3"
+      ],
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ResponseAlgebra.null_lines",
+        "Particles.ResponseAlgebra.reflection_preserves_form",
+        "Particles.ResponseAlgebra.reflection_swaps_null"
+      ],
+      "scope_and_remaining_obligations": "Specified real reflection swaps null lines; geometric duality identification is open."
+    },
+    {
+      "id": "P08-LOCK",
+      "paper_locators": [
+        "8.4",
+        "8.5",
+        "8.6",
+        "8.7",
+        "8.8"
+      ],
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ResponseAlgebra.locked_null_iff"
+      ],
+      "scope_and_remaining_obligations": "Scalar null equation checked; prove real-lock domain, charge conservation/nonvanishing and separate zero-lock case."
+    },
+    {
+      "id": "P08-REPRODUCTION",
+      "paper_locators": [
+        "8.9",
+        "8.10",
+        "Table 1"
+      ],
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Calculate the actual kernel variation under locked transport; nullness alone is not full reproduction."
+    },
+    {
+      "id": "P09-MASS",
+      "paper_locators": [
+        "9.1"
+      ],
+      "pdf_pages": [
+        15
+      ],
+      "status": "proved-component",
+      "lean_declarations": [
+        "Particles.DepthLaw.exponential_depth",
+        "Particles.DepthLaw.depth_zero",
+        "Particles.DepthLaw.massWeight_zero",
+        "Particles.DepthLaw.normalized_mass_positive",
+        "Particles.KernelDepthReadout.kernel_diagonal",
+        "Particles.KernelDepthReadout.readout_eq_kernel_sqrt",
+        "Particles.KernelDepthReadout.origin_readout"
+      ],
+      "scope_and_remaining_obligations": "The exponential depth expression equals the positive square root of the actual noncompact cubic-kernel diagonal on z(r)=(tanh(r/2),0), with positivity and origin normalization derived. No free m0 or physical mass identification is introduced, and r is not asserted to be a proved geometric distance."
+    },
+    {
+      "id": "P09-TOWER",
+      "paper_locators": [
+        "9.2"
+      ],
+      "pdf_pages": [
+        15
+      ],
+      "status": "interpretation",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Define spectral operator, domain and boundary conditions and derive n(2n-1); numerical comparisons remain diagnostics."
+    },
+    {
+      "id": "P10-BIFURCATION",
+      "paper_locators": [
+        "10.3",
+        "10.4"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ParameterAudit.crossover_at_boundary"
+      ],
+      "scope_and_remaining_obligations": "Critical-point formula reaches boundary; curvature denominator vanishes with nonzero numerator; develop boundary asymptotics."
+    },
+    {
+      "id": "P10-RATIO",
+      "paper_locators": [
+        "10.5"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ParameterAudit.mixing_substitution"
+      ],
+      "scope_and_remaining_obligations": "Exact tan-squared substitution differs from (5/4)^2; derive rate balance and y=1."
+    },
+    {
+      "id": "P11-MASSLESS",
+      "paper_locators": [
+        "11.1",
+        "11.2"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.DepthLaw.zero_depth_not_massless",
+        "Particles.KernelDepthReadout.origin_readout",
+        "Particles.RadialSelection.excessRate_zero_iff",
+        "Particles.RadialSelection.zero_mode_rate"
+      ],
+      "scope_and_remaining_obligations": "The normalized exponential/kernel readout is one at the origin. The calculated radial Casimir has a zero constant mode, while the compact rate there is 1/2 and its baseline-subtracted rate is zero. These distinguish existing zero and nonzero readouts without asserting a physical mass or fixed-locus identification."
+    },
+    {
+      "id": "P12-SPINCHAR",
+      "paper_locators": [
+        "12.1",
+        "12.14",
+        "13.3"
+      ],
+      "pdf_pages": [
+        17,
+        20,
+        21
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ParityAudit.spinor_minus_identity_det"
+      ],
+      "scope_and_remaining_obligations": "Spinor sign is not rank-two determinant; construct central spin character and exchange map separately."
+    },
+    {
+      "id": "P12-PARITY",
+      "paper_locators": [
+        "12.2",
+        "12.3",
+        "12.4"
+      ],
+      "pdf_pages": [
+        17
+      ],
+      "status": "divergence",
+      "lean_declarations": [
+        "Particles.ParityAudit.conjugation_not_negative_identity"
+      ],
+      "scope_and_remaining_obligations": "Separate real orientation line from complex determinant line and prove readout equivariance."
+    },
+    {
+      "id": "P12-RESIDUE",
+      "paper_locators": [
+        "12.5",
+        "12.6",
+        "12.7"
+      ],
+      "pdf_pages": [
+        17,
+        18
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct nonzero odd scalar residue and show it survives projection and threshold pairing."
+    },
+    {
+      "id": "P12-THRESHOLD",
+      "paper_locators": [
+        "12.8",
+        "12.9"
+      ],
+      "pdf_pages": [
+        18,
+        19
+      ],
+      "status": "proved-conditional",
+      "lean_declarations": [
+        "Particles.ParityAudit.exactly_one_threshold_below"
+      ],
+      "scope_and_remaining_obligations": "Exactly one branch below threshold for supplied nonzero coefficient; derive that coefficient."
+    },
+    {
+      "id": "P12-NODES",
+      "paper_locators": [
+        "12.10",
+        "12.11",
+        "12.12",
+        "12.13"
+      ],
+      "pdf_pages": [
+        19,
+        20
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct node functional, its Hessian, both readouts and stability; keep local node statement separate from abundance."
+    },
+    {
+      "id": "P13-RUNNING",
+      "paper_locators": [
+        "13.1",
+        "13.2"
+      ],
+      "pdf_pages": [
+        20
+      ],
+      "status": "interpretation",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Derive coupling evolution and observation-depth map; monotonic depth does not supply beta functions."
+    },
+    {
+      "id": "P14-FAITHFUL",
+      "paper_locators": [
+        "14.1",
+        "14.2"
+      ],
+      "pdf_pages": [
+        21
+      ],
+      "status": "open",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Construct faithful actual jet representation and all intertwiners; a sector list does not prove faithfulness."
+    },
+    {
+      "id": "P15-PHYSICS",
+      "paper_locators": [
+        "15 tables"
+      ],
+      "pdf_pages": [
+        22
+      ],
+      "status": "interpretation",
+      "lean_declarations": [],
+      "scope_and_remaining_obligations": "Complete physical operator/readout identifications before assigning Standard Model or dark-sector meanings."
+    },
+    {
+      "id": "CONSTRUCTED-MATTER-CONTENT",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.MatterRepresentation.contents_equivariant",
+        "Particles.MatterRepresentation.contents_surjective",
+        "Particles.MatterDecomposition.decomposition",
+        "Particles.MatterDecomposition.decomposition_equivariant",
+        "Particles.MatterDecomposition.block_dimensions",
+        "Particles.MatterIrreducibility.block_irreducible",
+        "Particles.MatterWeights.covering_color_trivial",
+        "Particles.MatterWeights.covering_block_action",
+        "Particles.MatterClassification.block_su_irreducible",
+        "Particles.MatterClassification.equivalent_blocks_iff",
+        "Particles.MatterClassification.multiplicity_one",
+        "Particles.MatterClassification.indexed_multiplicity",
+        "Particles.MatterClassification.existing_degree_filter",
+        "Particles.MatterClassification.modeDecomposition_surjective",
+        "Particles.MatterClassification.modeDecomposition_equivariant",
+        "Particles.MatterClassification.nextState_decomposition",
+        "Particles.MatterClassification.block_classification"
+      ],
+      "scope_and_remaining_obligations": "The actual kernel-generated linear content has four inequivalent irreducible degree blocks of dimensions 1,2,3,4, each occurring once per retained index; Index is not selected. Derived equality-convention weights are 0,-3,-6,-9 and carrier SU(3) acts trivially on this content. This is not the proposed physical particle table, a spacetime spin identification or a mass readout. The full geometric mode retains nontrivial carrier placement data."
+    },
+    {
+      "id": "MODE-FULL-COLOR-REPRESENTATION",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.FullModeCoordinates.readout_injective",
+        "Particles.FullModeCoordinates.readout_realize",
+        "Particles.FullModeCoordinates.readout_equivariant",
+        "Particles.FullModeSpan.generated_eq_top",
+        "Particles.FullModeSpan.linear_extension_unique",
+        "Particles.ColorMatrixSpan.special_span",
+        "Particles.ColorMatrixSpan.fundamental_irreducible",
+        "Particles.FullModeColor.decomposition",
+        "Particles.FullModeColor.decomposition_equivariant",
+        "Particles.FullModeColor.fundamental_multiplicity",
+        "Particles.FullModeColor.singlet_multiplicity",
+        "Particles.FullModeColor.total_dimension",
+        "Particles.FullModeColor.singlet_irreducible",
+        "Particles.FullModeSectors.placementDecomposition",
+        "Particles.FullModeSectors.tangent_action",
+        "Particles.FullModeSectors.distinguished_action"
+      ],
+      "scope_and_remaining_obligations": "The faithful placement/frame/content linear envelope of the existing full compact orbit has three fundamental SU(3) copies and 4+10N scalar singlets, with dimension 13+10N. All readouts, spanning, irreducibility and color multiplicities are proved. The joint placement action splits into a 3-by-2 dual-frame block and one carrier column; the three color copies are not three identical full-group representations. This is not a physical particle-table or three-generation theorem. See FULL_MODE_REPRESENTATION.md."
+    },
+    {
+      "id": "MODE-PHASE-OBSERVABLE-COPIES",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.ModePhaseGeometry.successor_fullFrame",
+        "Particles.ModePhaseGeometry.right_fullFrame",
+        "Particles.ModePhaseGeometry.right_act",
+        "Particles.ModePhaseGeometry.rightEquiv",
+        "Particles.ModePhaseMatrices.eigenphase",
+        "Particles.ModePhaseMatrices.phase_distinct",
+        "Particles.ModePhaseMatrices.phase_nontrivial",
+        "Particles.ModeMatrixCoefficients.coefficients_cover_action",
+        "Particles.ModePhaseCopies.copyEquiv",
+        "Particles.ModePhaseCopies.copy_equivariant",
+        "Particles.ModePhaseCopies.successor_phase",
+        "Particles.ModePhaseCopies.combine_injective",
+        "Particles.AdjointCarrier.orbitSpan_unit_eq_traceless",
+        "Particles.AdjointCarrier.traceless_dimension",
+        "Particles.ModePhaseAdjoint.dualEquiv",
+        "Particles.ModePhaseAdjoint.phase_component_dimension"
+      ],
+      "scope_and_remaining_obligations": "Actual full-mode functions L(H X_k H-adjoint) yield three independent equivalent comparison representations, with successor phases -1,i,-i. Their common dimension eight is derived from the exact SU(3) orbit span; the cover action factors through carrier SU(3). The right-translation intertwiners commute with comparison, but are not asserted to commute with successor. This is an explicit existence construction for all content index types, not a physical matter selection, exhaustive multiplicity theorem or identification with the previous linear coordinate carrier. See PHASE_LABELLED_COPIES.md."
+    },
+    {
+      "id": "MODE-CONSTANT-QUOTIENT-PHASE-TEST",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.MatterConstantQuotient.constantLine_invariant",
+        "Particles.MatterConstantQuotient.quotientMap_equivariant",
+        "Particles.MatterConstantQuotient.quotientMap_monomial_ne_zero",
+        "Particles.MatterConstantQuotient.positivePart_kernel",
+        "Particles.MatterConstantQuotient.decomposition",
+        "Particles.MatterConstantQuotient.decomposition_equivariant",
+        "Particles.MatterConstantQuotient.reduced_dimension",
+        "Particles.MatterConstantQuotient.invariant_vector_zero",
+        "Particles.ModeCycleParity.successor_twice_eq_generated_square",
+        "Particles.ModeCycleParity.generated_square_frame",
+        "Particles.ModeCycleParity.equivariant_map_successor_twice",
+        "Particles.ReducedMatterPhaseObstruction.degree_phase_selection",
+        "Particles.ReducedMatterPhaseObstruction.reduced_no_single_phase_embedding",
+        "Particles.ReducedMatterPhaseObstruction.not_realized_in_phase",
+        "Particles.ReducedCycleSectors.quotientCoordinates",
+        "Particles.ReducedCycleSectors.dimensions",
+        "Particles.ReducedCycleSectors.degree_phase_multiplicities",
+        "Particles.ReducedCycleSectors.actualReturn_quotientMap",
+        "Particles.ReducedCycleSectors.actual_decomposition_return"
+      ],
+      "scope_and_remaining_obligations": "The actual section-matter quotient by the invariant constant line has inherited comparison action, dimension nine, degrees1/2/3, and no nonzero comparison-invariant vectors. Actual successor squared induces section parity in every comparison-equivariant scalar observable realization. Opposite parities survive the quotient, so no whole quotient copy can embed with any uniform successor character. For phases -1 and ±i the annihilated degree dimensions are respectively six and three. The actual quotient return spectrum loses one fixed coordinate only, leaving dimensions 1,2,3,3. This rules out the specified generation-label route for this quotient and readout class; it is not a universal no-generation claim. The prior eight-dimensional color-conjugation observable copies are different representations and remain valid. See CONSTANT_QUOTIENT_PHASES.md."
+    },
+    {
+      "id": "MODE-FULL-FRAME-COLUMNS",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.FullFrameColumns.generated_eq_top",
+        "Particles.FullFrameColumns.decomposition_equivariant",
+        "Particles.FullFrameColumns.fundamental_irreducible",
+        "Particles.FullFrameColumns.observable_successor",
+        "Particles.FullFrameColumns.dualEquiv",
+        "Particles.FullFrameColumns.copy_equivariant",
+        "Particles.FullFrameColumns.component_dimension",
+        "Particles.FullFrameColumns.combineComponents_injective",
+        "Particles.FullFrameColumns.dual_covering",
+        "Particles.FullFrameColumns.phase_ne_negative_one"
+      ],
+      "scope_and_remaining_obligations": "Actual full frames span M3. Their forward column action is carrier fundamental with circle weight +2; scalar coefficient functions carry its dual with weight -2. Three independent equivalent three-dimensional coefficient copies have phases i,-i,1. Exact for this nine-dimensional readout, not a physical generation selection. No section-obstruction module is in the construction import closure."
+    },
+    {
+      "id": "MODE-RECTANGULAR-COEFFICIENTS",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "proved-construction",
+      "lean_declarations": [
+        "Particles.ModeFrameRight.right_act",
+        "Particles.ModeFrameRight.right_carrier",
+        "Particles.FullFrameBifundamental.observable_action",
+        "Particles.FullFrameBifundamental.decomposition_return",
+        "Particles.FullFrameBifundamental.phase_dimensions",
+        "Particles.FullFrameBifundamental.original_seed_one_zero_tangent",
+        "Particles.FullFrameBifundamental.original_seed_two_zero_tangent",
+        "Particles.RectangularCoefficients.bilinear_detect",
+        "Particles.RectangularCoefficients.coefficients_injective",
+        "Particles.RectangularCoefficients.combineCoefficients_injective",
+        "Particles.BifundamentalCopies.copy_equivariant",
+        "Particles.BifundamentalCopies.successor_phase",
+        "Particles.BifundamentalCopies.combine_injective",
+        "Particles.BifundamentalCopies.phase_component_dimension",
+        "Particles.BifundamentalCopies.dual_covering",
+        "Particles.BifundamentalEnvelope.envelope_eq_span",
+        "Particles.BifundamentalEnvelope.dimension",
+        "Particles.BifundamentalEnvelope.phase_dimensions",
+        "Particles.BifundamentalEnvelope.envelopeReturn_actual",
+        "Particles.BifundamentalEnvelope.decomposition_return"
+      ],
+      "scope_and_remaining_obligations": "The actual observable H Y F-adjoint has covariant rectangular action P Y B-adjoint and weight -1; scalar coefficients carry its dual, weight +1. All six seed copies are independent, each dimension six; this entire bilinear coefficient envelope has dimension 36 and phase dimensions 12,12,6,6 at 1,-1,i,-i. Three chosen copies with phases -1,i,-i are equivalent but do not exhaust the six-copy family or select physical generations. Existing square XPhase seeds instead split between one tangent sector and two distinguished sectors. No physical chirality, particle or mass identification is derived."
+    },
+    {
+      "id": "MODE-OBSTRUCTION-PROVENANCE",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "scope-audit",
+      "lean_declarations": [
+        "Particles.RightTranslationAudit.translate_stateFunction",
+        "Particles.RightTranslationAudit.combineConstants_not_injective",
+        "Particles.RightTranslationAudit.right_normalized_iff",
+        "Particles.PhaseMatterObstruction.successor_eq_generated_action",
+        "Particles.ModeCycleParity.equivariant_map_successor_twice"
+      ],
+      "scope_and_remaining_obligations": "Older section-phase obstructions are proved for specified section or quotient carriers, linear scalar-function realization, full comparison equivariance and a uniform successor phase. These are tests of candidate realizations, not imported no-go axioms or premises of the new full-frame representations. Current upstream exact selection and selected-generator identification exist; the old source header must not be used to deny those bridges. They do not classify arbitrary kernel families, event evaluators or physical matter. See OBSTRUCTION_PROVENANCE.md and PREMISE_INVENTORY.md."
+    },
+    {
+      "id": "PREMISE-INVENTORY",
+      "paper_locators": [],
+      "pdf_pages": [],
+      "status": "scope-audit",
+      "lean_declarations": [
+        "Particles.Foundation.dimension_bound_of_pair",
+        "Particles.GeneratedPremiseCertificates.admitted_generator_premises",
+        "Particles.GeneratedPremiseCertificates.tangentReturn_eq_stateGenerator",
+        "Particles.GeneratedPremiseCertificates.tangentReturn_premises",
+        "Particles.DRKConstructionBridge.selected_actual_identification",
+        "Particles.RadialSelection.three_positive_roots",
+        "Particles.ConcretePremiseDischarge.split_preserves_comparison_iff",
+        "Particles.ConcretePremiseDischarge.positiveBlockOrigin_zero"
+      ],
+      "scope_and_remaining_obligations": "October23 baseline pinned, missing source proofs connected, and actual matrix, radial, determinant, phase/seed and scalar-readout premises discharged as recorded in DRK_PREMISE_DISCHARGE.md. The full compiled inventory is regenerated; listed concrete certificates reject extra top-level proposition arguments. Generic necessary conditions, inherited domains and physical identifications remain explicit, not newly assumed. The deeper compiled type/proof dependency guard now checks source-to-claim bundles, reviewed conditional-helper callers and source bodies. Unbridged audit formulas and chosen particle-table arithmetic are excluded from these construction dependencies. INHERITED_DOMAIN_CONTRACTS.md records the remaining original domains and explicit operator choices."
+    }
+  ],
+  "milestone_note": "October 23 DRK construction connected; concrete premises discharged; actual positive radial restriction and response-jet/kernel-depth readouts derived without new premises.",
+  "updated_date": "2026-10-27"
+}

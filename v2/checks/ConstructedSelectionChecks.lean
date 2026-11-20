@@ -7,6 +7,7 @@ open Drk.FPL.ConstructedSelection Drk.FPL.GlobalReturnSelection
 #print axioms dimension_two_of_exact_event
 #print axioms reproductive_branch_iff_dimension_two
 #print axioms unit_trace_branch_iff_dimension_two
+#print axioms unit_trace_admission_iff_dimension_two
 #print axioms implemented_recursive_evaluation_certificate
 #print axioms implemented_history_eq_selected_sector
 
@@ -42,3 +43,15 @@ example (compact : Bool) (m : ℕ) (hm : m ≠ 2) :
         D.ReproductiveBranch := by
   intro h
   exact hm ((unit_trace_branch_iff_dimension_two compact m).mp h)
+
+-- Prior production alone rules out admission away from dimension two.
+-- Forward continuation is not an extra premise of the exclusion.
+example (compact : Bool) (m : ℕ) (hm : m ≠ 2) :
+    ¬ ∃ (State : Type) (u v : Coordinate m) (kernelIn : State → Kernel m)
+      (extra : State → Prop) (next : State → State)
+      (D : (proposal compact m u v kernelIn extra next).AdmittedDomain),
+        (∑ i, Complex.normSq (u i) = 1) ∧
+        (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0 ∧
+        ∃ s, D.admitted s := by
+  intro h
+  exact hm ((unit_trace_admission_iff_dimension_two compact m).mp h)

@@ -1,0 +1,80 @@
+Native matching before a spectral transform
+===========================================
+2026-10-25
+
+Start from the copied paper's full reproductive specification on its
+constructed complex two-dimensional carrier, for both compact signs.
+No additional spectral readout or boost schedule is part of this calculation.
+
+Required vanishing
+------------------
+Write s_j for successive whole states and f_{j,i} for their retained
+sections. Suppose each of four events satisfies the existing relation
+Specification(s_j,(k_{j+1},s_{j+1})). Its output uniqueness identifies
+each event with the actual glued successor. The calculated generator
+regenerates unchanged and its square is -I. Section transport R obeys
+
+  R^2 f(z)=f(-z),    R^4 f(z)=f(z).
+
+The carried kernel, phase and direction also close, giving s_4=s_0.
+The required evaluated defect is therefore
+
+  D_i(z) := f_{4,i}(z)-f_{0,i}(z)=0.
+
+This zero is derived, not assumed. The new endpoint
+specified_content_defect_zero takes the four Specification proofs and
+establishes D_i(z)=0. The companion specified_four_events_close establishes
+equality of entire states. An actual half-anchor kernel section k_(1/2,0)
+is proved nonzero and unequal to every constant, providing a nontrivial
+specified cycle.
+
+Scalar evaluation of the same orbit
+-----------------------------------
+For a unit anchor u and 0<r<1, normalize h=k_(r u)/||k_(r u)|| and set
+h_j=R^j h, x=r^2. The constructed companion gives <u,Qu>=0 and Q^2u=-u.
+Direct maintained-kernel evaluations give the periodic coefficients
+
+  <h,h_j>=(1,a,b,a),
+  a_compact=(1+x)^(-3),  a_noncompact=(1-x)^3,
+  b=((1-x)/(1+x))^3.
+
+Consequently ||h_4-h||^2=2-2 Re<h,h_4>=0 and
+
+  sum_(j>=0) <h,h_j> z^j=(1+a z+b z^2+a z^3)/(1-z^4), |z|<1.
+
+The variable z records the recurrence; it is not yet a dilation energy.
+For a nonzero one-event component R f=lambda f, closure implies
+(lambda^4-1)f=0. The orbit Gram eigenvalues are
+1+2a+b, 1-b, 1-2a+b, 1-b, all positive for 0<x<1. In particular,
+
+  (1-2a_compact+b)/4=3x^2/[2(1+x)^3],
+  (1-2a_noncompact+b)/4=x^2(6-3x^2+x^4)/[2(1+x)^3].
+
+Thus this cyclic carrier has dimension four and characteristic lambda^4-1.
+The finite identity
+
+  (lambda I-R)(lambda^3 I+lambda^2 R+lambda R^2+R^3)
+    =(lambda^4-1)I
+
+also gives its scalar resolvent
+
+  <h,(lambda I-R)^(-1)h>
+    =(lambda^3+a lambda^2+b lambda+a)/(lambda^4-1).
+
+These orbit calculations are analytic results already recorded in
+notes/drk-return-characteristic.txt, section 6. The new Lean module proves
+whole-state and evaluated-defect closure, not the infinite series or the
+orbit Gram proof.
+
+Scope
+-----
+The evaluated content defect and matching polynomial above follow from the
+actual reproductive equations. A scalar trace is a separate observable;
+its vanishing has not been identified with this content defect.
+
+Verification
+------------
+NativeMatchingNecessity.lean and NativeMatchingNecessityChecks.lean supply
+eight axiom reports: nonzero/nonconstant marker, glued whole-state closure,
+specified nonzero cycle, content/kernel defects, and the specification-only
+four-event endpoints. The copied paper sources and manuscript are unchanged.

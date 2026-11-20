@@ -1,0 +1,363 @@
+\section{Both sections varying: response fibers and geometric return}
+\label{sec:paired-response}
+
+We now test the carried-anchor action \eqref{eq:sec-carried-anchor}
+without suppressing either section's variation. This calculation yields
+an intrinsic foliation of the proposed state family by three-dimensional
+contact fibers. It also identifies the additional response retained by the
+same operator and distinguishes the geometric return from its action on
+whole sections.
+
+\subsection{The full pair differential and overlap readout}
+
+Let $\mathcal M_K$ be the product of the two coherent-circle families,
+with actual section content
+\begin{equation}
+ a=e^{i\theta}e_z,\qquad b=e^{i\phi}e_w,\qquad
+ \alpha_a=\dd\theta-A_z,\qquad \alpha_b=\dd\phi-A_w.
+ \label{eq:pair-family}
+\end{equation}
+Here $A_z$ and $A_w$ denote pullbacks from the respective endpoints.
+This is a real ten-dimensional family. Every nonempty subset is a
+predecessor and successor domain for the section action. On the ambient
+coefficient pair the produced-content differential is
+$(h,k)\mapsto(\mathsf P_Kh,\mathsf P_Kk)$; on $T\mathcal M_K$ it is
+the identity. The returned-kernel differential is zero since the
+maintained kernel is fixed. In particular, varying $b$ is part of the
+calculated response.
+
+Using the direct-sum Hilbert metric to record this response gives
+\begin{equation}
+ G_{\rm pair}=\alpha_a^2+\alpha_b^2+\tfrac34(g_z+g_w).
+ \label{eq:pair-metric}
+\end{equation}
+This follows by applying Theorem~\ref{thm:sec-coherent-response} to each
+component. It is positive definite; it is a diagnostic of the section
+embedding, not a new axiom or an asserted relative weighting of the datum.
+
+The intrinsic complex overlap, on its nonzero locus, is
+\begin{equation}
+ c(a,b):=\langle a,b\rangle_K
+   =e^{i(\theta-\phi)}\widehat\Phi_\varepsilon(w,z)
+   =e^{-\Theta+i\chi},\qquad
+ \chi=\theta-\phi-\vartheta_\varepsilon(z,w)\pmod{2\pi}.
+ \label{eq:pair-overlap}
+\end{equation}
+The order of the kernel arguments follows from the linear-first inner
+product. Both $c$ and its locally defined differential
+$\dd\log c=-\dd\Theta+i\dd\chi$ are invariant under passive frame
+changes. For arbitrary variations $(\xi,\tau;\eta,\sigma)$, put
+$s=1+\varepsilon\langle z,w\rangle$. Direct differentiation gives
+\begin{equation}
+ \dd\log c
+ =i(\tau-\sigma)
+ +3\varepsilon\frac{\overline{\dot s}}{\overline s}
+ -\frac{3\varepsilon}{2}
+       \left(\frac{\dot D_z}{D_z}+\frac{\dot D_w}{D_w}\right),
+ \quad
+ \begin{cases}
+ \dot s=\varepsilon(\langle\xi,w\rangle+\langle z,\eta\rangle),\\
+ \dot D_z=2\varepsilon\operatorname{Re}\langle\xi,z\rangle,\\
+ \dot D_w=2\varepsilon\operatorname{Re}\langle\eta,w\rangle.
+ \end{cases}
+ \label{eq:pair-log-response}
+\end{equation}
+No endpoint has been held fixed. Along any two $C^2$ section curves the
+second overlap response is also exact:
+\begin{equation}
+ \dot c=\langle\dot a,b\rangle_K+\langle a,\dot b\rangle_K,
+ \qquad
+ \ddot c=\langle\ddot a,b\rangle_K
+       +2\langle\dot a,\dot b\rangle_K+\langle a,\ddot b\rangle_K.
+ \label{eq:pair-second-response}
+\end{equation}
+The mixed term belongs to the overlap readout. The ambient produced-content
+action remains linear, with vanishing second derivative.
+
+\begin{proposition}[Information retained by the pair and by its overlap]
+\label{prop:pair-rank}
+On the regular locus
+$\mathcal M_K^*=\{(a,b)\in\mathcal M_K:0<|c(a,b)|<1\}$,
+the real differential of $c$ has rank two and kernel dimension eight.
+The full produced-content differential remains injective on all ten
+tangent directions. Thus the overlap alone does not encode that complete
+first response.
+\end{proposition}
+\begin{proof}
+Center a signed chart at $w$, and use its $U(2)$ isotropy to write
+$w=0$, $z=(\rho,0)$, with $D=1+\varepsilon\rho^2$.
+Regularity means $\rho>0$, with $\rho<1$ on the negative branch and
+finite $\rho$ on the compact branch. Equation~\eqref{eq:pair-log-response}
+becomes
+\begin{equation}
+ \dd\Theta=3\rho\left(\frac{\operatorname{Re}\xi_1}{D}
+                                 -\operatorname{Re}\eta_1\right),
+ \qquad
+ \dd\chi=\tau-\sigma+3\rho\operatorname{Im}\eta_1.
+ \label{eq:pair-normal-response}
+\end{equation}
+The radial $z$ variation and its section phase give two independent
+readout directions, including when $b$ is fixed. Hence $c$ has rank two.
+Immersion in \eqref{eq:pair-metric} and the identity update prove the
+full-response assertion.
+\end{proof}
+
+For example, common active phase gives $(\dot a,\dot b)=(ia,ib)$.
+It leaves $c$ unchanged but has squared pair norm two and is retained by
+the operator. A transverse variation $z(t)=(\rho,t)$ with $w=0$ and
+constant section phases has $\dot c(0)=0$, yet
+\begin{equation}
+ \frac{\ddot c(0)}{c(0)}=-\frac3D.
+ \label{eq:pair-transverse-second}
+\end{equation}
+Thus a vanishing scalar first response does not make that variation an
+equivalent presentation. At coincident base points $z=w$, the overlap
+differential has rank one; on the compact orthogonality divisor it has
+rank zero because the kernel vanishes to order three. The full pair
+immersion remains regular there. The following contact construction uses
+only $\mathcal M_K^*$.
+
+\subsection{Relative phase and passive presentation changes}
+
+The relative connection and its curvature are
+\begin{equation}
+ \beta:=\alpha_a-\alpha_b
+   =\dd\chi-\mathcal A_z^{(w)}+\mathcal A_w^{(z)},
+ \qquad
+ \dd\beta=-F_z+F_w,
+ \label{eq:pair-relative-connection}
+\end{equation}
+where
+$\mathcal A_z^{(w)}=A_z-\dd_z\vartheta(z,w)$ and
+$\mathcal A_w^{(z)}=A_w+\dd_w\vartheta(z,w)$.
+These formulas follow by differentiating \eqref{eq:pair-overlap} and using
+$\vartheta(w,z)=-\vartheta(z,w)$ locally modulo $2\pi$.
+In particular, $\dd\chi$ and the geometric connection $\beta$ are different
+one-forms: $\dd\chi$ is locally exact, whereas $\beta$ has the displayed
+nonzero curvature on the full pair family.
+
+Under a coefficient-frame change by a nowhere-zero holomorphic function
+$q$, the coordinates change by
+$\theta\mapsto\theta+\arg q(z)$,
+$\phi\mapsto\phi+\arg q(w)$, and
+$\vartheta(z,w)\mapsto\vartheta(z,w)+\arg q(z)-\arg q(w)$.
+The represented sections, $c$, $\alpha_a$, $\alpha_b$, and $\beta$ are
+unchanged. This is a passive presentation change. Multiplying the actual
+sections by phases in a fixed frame, moving an endpoint, or applying an
+isometry to the actual state is a state variation unless an intrinsic
+state equivalence has been established. Preservation of an overlap is
+insufficient to establish that equivalence.
+
+\subsection{Contact fibers determined by carried data}
+
+There is nevertheless a natural way to recover the pointed geometric
+response from the full pair calculation. Retain the anchor section and
+the computed complex overlap in one map:
+\begin{equation}
+ \mathfrak f:\mathcal M_K^*\longrightarrow
+       \mathscr C_K\times\{c\in\C:0<|c|<1\},
+ \qquad \mathfrak f(a,b)=(b,\langle a,b\rangle_K).
+ \label{eq:pair-fibration}
+\end{equation}
+Here $\mathscr C_K$ denotes the coherent-circle family. The ordered
+section roles are those of the candidate state format.
+
+\begin{theorem}[The response along fibers and the remaining response]
+\label{thm:pair-fibers}
+The map $\mathfrak f$ is a submersion of real rank seven. Its fibers have
+real dimension three. On a fiber with fixed $b=e^{i\phi}e_w$ and
+$c=e^{-E+i\chi}$, the one-form
+\begin{equation}
+ \lambda:=-\alpha_a\big|_{\ker D\mathfrak f}
+          =\mathcal A^{(w)}\big|_{\{\Theta(\cdot,w)=E\}}
+ \label{eq:pair-fiber-contact}
+\end{equation}
+is contact. Its tangent splits into the real geometric Reeb line and
+one complex horizontal line, as in \eqref{eq:sec-pointed-split}.
+The complete pair tangent fits into the exact sequence
+\begin{equation}
+ 0\longrightarrow \R\mathcal R\oplus\mathscr H
+ \longrightarrow T\mathcal M_K^*
+ \xrightarrow{D\mathfrak f}
+ \mathfrak f^*T\bigl(\mathscr C_K
+                  \times\{0<|c|<1\}\bigr)
+ \longrightarrow0.
+ \label{eq:pair-exact-sequence}
+\end{equation}
+The identity produced-content response retains both the three fiber
+directions and all seven quotient directions in this sequence.
+\end{theorem}
+\begin{proof}
+The second section has five independent tangent directions. With it
+fixed, the radial and relative-phase variations in
+\eqref{eq:pair-normal-response} give rank two for $c$. This proves
+submersion and the dimension statements. Fixing $b$ fixes $w$ and its
+actual section phase in the chosen frame. Fixing $c$ further imposes
+\[
+ \Theta(z,w)=E,\qquad
+ \theta=\phi+\chi+\vartheta(z,w)\pmod{2\pi}.
+\]
+Consequently $\alpha_a=\dd_z\vartheta-A_z=-\mathcal A^{(w)}$
+on the fiber. Proposition~\ref{prop:sec-pointed-level} proves the contact
+and splitting statements. The differential of a submersion gives
+\eqref{eq:pair-exact-sequence}; the section action is the identity on
+the entire family.
+\end{proof}
+
+These fibers use data already carried or calculated in each pair. Different
+states may have different anchors and contrasts; no universal numeric
+contrast or radius is imposed. Fixing $b$ and $c$ defines the vertical
+tangent of this particular map, while their variations remain present in
+the full response. Here ``vertical'' refers to $\mathfrak f$, not to the
+phase space $V_K$ of C5--C7. Nor does the exact sequence select a horizontal
+complement to its seven-dimensional quotient. Locally the quotient
+records four anchor-point directions, one common section phase, one
+relative phase, and one contrast direction. The last is a radial response
+and can have the role of $\R A$ in the earlier bulk decomposition; its
+presence is not itself a violation of boundary exhaustion.
+
+The pure section-phase variation $(ia,0)$ is not a fiber direction:
+$Dc(ia,0)=ic\ne0$. The geometric Reeb direction instead changes the
+base point while preserving the actual complex overlap. This gives a
+concrete distinction between the two phases using the same state pair.
+
+\subsection{A geometric return and its horizontal generator}
+
+In a chart centered at the carried anchor, a fiber has $|z|=\rho$ and
+constant $\theta$, with $\rho$ determined by $|c|$. Put
+\begin{equation}
+ \kappa=\frac{1+\varepsilon\rho^2}{3\rho^2},\qquad
+ \Phi_t(z)=e^{i\kappa t}z,\qquad
+ T_\rho=\frac{2\pi}{\kappa}.
+ \label{eq:pair-reeb-flow}
+\end{equation}
+This is the Reeb flow of \eqref{eq:pair-fiber-contact}; it returns the
+actual pair after the least positive period $T_\rho$. Throughout this
+nonconstant orbit, $c$ and its scalar phase $\chi$ remain constant. Its
+geometric phase is therefore not evolution of the overlap phase.
+For the geometric contact line
+$\mathscr H_z=\{\xi:\sum\overline z_j\xi_j=0\}$, its flow differential is
+\begin{equation}
+ D\Phi_t[\xi]=e^{i\kappa t}\xi,
+ \qquad \mathscr H_{\Phi_t(z)}=\mathscr H_z
+       \quad\hbox{as subspaces of the centered }\C^2.
+ \label{eq:pair-horizontal-flow}
+\end{equation}
+Along this orbit, identify these equal subspaces by the identity in the
+centered chart. Here centered charts are standard signed charts obtained by holomorphic
+isometries sending the anchor to the origin. Two such charts differ by a
+constant $U(2)$ transformation, which intertwines this identification and the flow.
+It therefore defines a transport along the orbit independent of that
+chart choice. It is not being identified with Levi--Civita transport.
+
+In this explicitly specified geometric transport, the horizontal
+generator is
+\begin{equation}
+ Q_{\rm geom}=\kappa J\big|_{\mathscr H_z},\qquad
+ Q_{\rm geom}^2=-\kappa^2 I,\qquad
+ e^{T_\rho Q_{\rm geom}}=I,
+ \qquad \R[I,Q_{\rm geom}]u=\mathscr H_z\quad(u\ne0).
+ \label{eq:pair-geometric-generator}
+\end{equation}
+The algebra is two-dimensional over $\R$ and the horizontal action is
+nonconstant and periodic. This constructs the desired algebra and cyclic
+line on each response fiber. It does not yet identify $Q_{\rm geom}$ with
+the scalar generator of the whole-state operator. In particular,
+$DT_K^{\mathrm{sec},2}=I$ on produced admitted content gives the identity
+return map but does not select a continuous flow having that return map.
+The geometric flow above uses the contact form obtained from the kernel
+and the carried pair.
+
+\subsection{The same return acts with several weights on sections}
+
+The geometric flow also has an exact lift in the reproducing space.
+In the same centered frame, $b=e^{i\phi}1$ and
+\begin{equation}
+ a_t(u)=a_0(e^{-i\kappa t}u),\qquad
+ U_t f(u)=f(e^{-i\kappa t}u),\qquad
+ \mathcal G f=-i\kappa\mathcal N f,\qquad
+ \mathcal N=\sum_{j=1}^2u_j\partial_{u_j}.
+ \label{eq:pair-section-flow}
+\end{equation}
+Indeed $K(u,e^{i\kappa t}z)=K(e^{-i\kappa t}u,z)$ and the normalization
+is constant along the orbit. Coordinate rotation preserves the section
+space and norm, fixes $b$, and preserves $c$. On the negative branch the
+infinitesimal generator has its natural dense domain
+$\{f=\sum f_m:\sum m^2\|f_m\|_K^2<\infty\}$, where $f_m$ is homogeneous
+of degree $m$. Every coherent vector with $|z|<1$ belongs to this domain
+by the homogeneous norm estimates in Section~\ref{sec:section-state}.
+
+\begin{proposition}[Geometric line action versus full section action]
+\label{prop:pair-weights}
+For every regular coherent pair, the lift of the fiber Reeb flow has
+homogeneous weights $m=0,1,2,3$ on the compact branch and all integers
+$m\ge0$ on the negative branch. Its generator obeys no real quadratic
+polynomial relation on the closed complex span of the coherent orbit.
+It is therefore different from the quadratic generator
+$Q_{\rm geom}$ on the geometric contact line.
+\end{proposition}
+\begin{proof}
+Writing $\ell_z(u)=\sum u_j\overline z_j$, the nonzero homogeneous
+components of a coherent vector are proportional to
+\[
+ \begin{cases}
+ \binom3m\ell_z^m,&\varepsilon=+1,\quad0\le m\le3,\\
+ \binom{m+2}{2}\ell_z^m,&\varepsilon=-1,\quad m\ge0.
+ \end{cases}
+\]
+Each has generator eigenvalue $-i\kappa m$. Each belongs to the closed
+complex orbit span, as is seen by taking its Fourier coefficient over
+one period of $a_t$. Already the four distinct eigenvalues for
+$m=0,1,2,3$ preclude a nonzero polynomial of degree at most two
+annihilating the generator. These eigenvectors lie in its domain on
+both branches.
+\end{proof}
+
+On the actual coherent section, the Reeb tangent is
+\begin{equation}
+ \dot a=e^{i\theta}\bigl(C_z(\mathcal R)-i e_z\bigr),
+ \qquad
+ \|C_z(\mathcal R)\|_K^2=\frac{1}{3\rho^2}>0.
+ \label{eq:pair-reeb-section-tangent}
+\end{equation}
+The norm follows from $\|C_z(\xi)\|_K^2=\tfrac34g(\xi,\xi)$ and
+\eqref{eq:sec-pointed-reeb}. Thus this motion is not pure scalar
+multiplication of the section. The section generator, the generator on
+the transported geometric line, and the identity differential of closure
+are three calculated actions on different spaces. A restriction about one
+cannot be transferred to another without the corresponding response map.
+
+\subsection{What the joint test requires of this candidate}
+
+The same projection candidate has exact kernel return, well-defined
+section action, admitted predecessor histories, and the nonzero full
+response calculated above. Its carried data determine a contact foliation
+and an explicit periodic geometric generator on each fiber. These are
+compatible constructions within the one candidate; they do not require
+each clause to select the state domain independently.
+
+Two specific identifications now have precise obstructions. Calling the
+three fiber directions the entire response of the unrestricted coherent
+pair family omits the seven active directions in
+\eqref{eq:pair-exact-sequence}. Calling the full lifted section generator
+the quadratic scalar generator contradicts
+Proposition~\ref{prop:pair-weights}. These statements exclude those
+identifications, not the signed kernel, a different intrinsically admitted
+domain, or the geometric line action in \eqref{eq:pair-geometric-generator}.
+The boundary response of the earlier geometric theorems must still be
+related to this state response; its definition is not replaced by a count
+of every bulk tangent direction.
+
+The next construction problem is consequently specific: identify the
+admitted state representation and its complete response map so that the
+roles of the anchor and overlap variations, the contact fiber, and the
+geometric return are established together. A restriction or equivalence
+used in that map must come from the same joint datum. Taking one fiber as
+an admitted domain would satisfy predecessor admission because the
+projection fixes it, but that fact alone would not select the domain or
+justify ignoring variations between fibers. The calculations establish a
+kernel-generated candidate for the geometric response and locate exactly
+what its identification with the full $\TK$ must still supply.
+Section~\ref{sec:anchor-transport} gives a complete response presentation
+and a canonical transport of the carried anchor, then tests which domains
+can retain that transport.

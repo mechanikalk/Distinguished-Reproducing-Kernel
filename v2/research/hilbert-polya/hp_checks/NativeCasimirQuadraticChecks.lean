@@ -1,0 +1,16 @@
+import HilbertPolya.NativeCasimirQuadratic
+
+#print axioms HilbertPolya.NativeCasimirQuadratic.rankNorm_formula
+#print axioms HilbertPolya.NativeCasimirQuadratic.rankNorm_nonneg
+#print axioms HilbertPolya.NativeCasimirQuadratic.rankNorm_eq_zero_iff
+#print axioms HilbertPolya.NativeCasimirQuadratic.rankNorm_pos
+#print axioms HilbertPolya.NativeCasimirQuadratic.quadratic_eq_differenceEnergy
+#print axioms HilbertPolya.NativeCasimirQuadratic.differenceEnergy_nonneg
+#print axioms HilbertPolya.NativeCasimirQuadratic.weakResidual_im
+#print axioms HilbertPolya.NativeCasimirQuadratic.weakResidual_re
+#print axioms HilbertPolya.NativeCasimirQuadratic.real_nonnegative_of_weak_match
+#print axioms HilbertPolya.NativeCasimirQuadratic.casimir_parameter_of_weak_match
+#print axioms HilbertPolya.NativeCasimirQuadratic.no_nonreal_casimir_weak_match
+#print axioms HilbertPolya.NativeCasimirQuadratic.no_critical_line_weak_match
+#print axioms HilbertPolya.NativeCasimirQuadratic.weak_match_of_eigenvector
+#print axioms HilbertPolya.NativeCasimirQuadratic.real_nonnegative_of_eigenvector

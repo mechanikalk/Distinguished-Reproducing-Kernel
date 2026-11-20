@@ -1,9 +1,13 @@
 # Paper-by-paper development
 
 Logicality's published June 15 paper is included as the conceptual foundation.
-Review its closure/co-determination definitions alongside the first DRK stage;
-its authority and metatheoretic claims require their own formal statements and
-are not silently imported as DRK assumptions.
+The [October 27 full-datum repair](../papers/logicality/review.md) removes the
+weakened closure API and identity-action examples. The independent module uses
+the complete current evaluated construction, including every indexed section,
+reproduction-selected admission, unique histories and existing unitary covariance.
+The established domain-selection proofs are connected directly. There is no
+growth condition. Internal logical authority, Gödel interpretation and paradox
+claims remain correspondence obligations and supply no assumptions to DRK/FPL.
 
 1. **DRK structural layer (started).** Definitions for technical well-posedness,
    proper carriage, prior admission, events and branches; exact-return

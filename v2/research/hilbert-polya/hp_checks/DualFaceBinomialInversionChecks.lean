@@ -1,0 +1,10 @@
+import HilbertPolya.DualFaceBinomialInversion
+
+open HilbertPolya.DualFaceBinomialInversion
+
+#print axioms binomialTransform_injective
+#print axioms binomialTransform_forwardDifferences
+#print axioms forwardDifferences_binomialTransform
+#print axioms inverse_binomialTransform
+#print axioms scaledRadialCoeff_eq_forwardDifference
+#print axioms scaledRadialCoeff_eq_inverse_projector_sum

@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\g}[1]{\mathfrak #1}
+\newcommand{\notone}{\not\mathbf 1}
+
+\title{\textbf{The Compact Dual Yang--Mills Mass Gap}\\
+\large Intrinsic Carrier Stiffness and the \(\SU(3)\) Casimir}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The compact dual object is \(\CH^2/\CP^2\).  It has a noncompact presentation
+and a compact presentation as two readings of the same object.  The compact
+presentation carries the rank-three carrier \(V\cong\C^3\), and the maintained
+kernel is represented by the single signed family
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\},
+\]
+with the two signs reading the two presentations of the same object.  At the
+fixed locus of the compact dual object, the contrast has intrinsic Hessian
+\(D^2\Theta(0)=\tfrac34 g_0\).  After removing the determinant scalar line, the
+carrier Hessian on the \(\SU(3)\) carrier sector is exactly
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\,\mathcal C_2,
+\]
+where \(\mathcal C_2\) is the positive quadratic \(\SU(3)\) Casimir.  Since
+\(\mathcal C_2\) is strictly positive on every non-singlet finite carrier row, the
+non-singlet color spectrum has a positive intrinsic gap:
+\[
+  \Delta_C\ge \frac34\min_{\rho\ne\mathbf1}C_2(\rho)>0.
+\]
+Thus the mass gap is a carrier theorem of the compact dual object.  It does not
+require a perturbative field expansion or an imported Yang--Mills Lagrangian.
+\end{abstract}
+
+\section{Scope}
+
+The theorem concerns the finite rank-three carrier sector of the compact dual
+object.  The term ``Yang--Mills'' names this non-abelian color sector after
+projection; it is not used as an imported field-theoretic premise.  The
+homogeneous-space and Lie-algebra notation is introduced only when it is needed
+for the carrier Hessian.
+
+\begin{principle}[Carrier inputs]
+The proof uses the kernel representatives of the compact dual object, the
+intrinsic contrast Hessian at the fixed locus, the rank-three carrier
+\(V\cong\C^3\), removal of the determinant scalar line, and the \(\SU(3)\)
+Casimir on non-singlet rows.
+\end{principle}
+
+\section{The Compact Dual Carrier}
+
+\begin{definition}[Compact dual object]
+The \emph{compact dual object} is the single object with noncompact presentation
+\[
+  \CH^2=\SU(2,1)/\Uu(2),
+\]
+and compact presentation
+\[
+  \CP^2=\SU(3)/\Uu(2),
+\]
+connected by the Cartan compact dual continuation \(\g p\to i\g p\).  The
+stabilizer \(\Uu(2)\) is shared by the two presentations.  The compact
+presentation carries the rank-three carrier \(V\cong\C^3\), with \(\SU(3)\)
+acting as the carrier isometry.
+\end{definition}
+
+\begin{definition}[Kernel representatives]
+The maintained kernel on the compact dual object is written in the signed form
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad
+  \varepsilon\in\{+1,-1\}.
+\]
+The sign \(\varepsilon=+1\) gives the noncompact presentation and
+\(\varepsilon=-1\) gives the compact presentation.  On the noncompact
+presentation,
+\[
+  K_{+1}(z,z)=(1-\|z\|^2)^{-3},
+  \qquad
+  \Theta(z)=\frac12\log K_{+1}(z,z)
+  =-\frac32\log(1-\|z\|^2).
+\]
+\end{definition}
+
+\begin{lemma}[Intrinsic stiffness]
+\label{lem:stiffness}
+At the fixed locus of the compact dual object, the contrast has Hessian
+\[
+  D^2\Theta(0)=\frac34\,g_0.
+\]
+\end{lemma}
+
+\begin{proof}
+Along radial geodesic distance \(r\) on the noncompact presentation,
+\[
+  \Theta(r)=3\log\cosh(r/2).
+\]
+Since
+\[
+  \log\cosh(r/2)=\frac{r^2}{8}+O(r^4),
+\]
+we have
+\[
+  \Theta(r)=\frac38 r^2+O(r^4).
+\]
+Therefore the quadratic form of the Hessian is \(\tfrac34 g_0\), because the
+coefficient of \(r^2\) is one half of the Hessian coefficient.
+\end{proof}
+
+\section{Carrier Hessian}
+
+\begin{definition}[Non-singlet carrier sector]
+Let \(\{T_a\}_{a=1}^8\) be an orthonormal anti-Hermitian basis of
+\(\g{su}(3)\), normalized by
+\[
+  \operatorname{tr}(T_aT_b)=-\frac12\delta_{ab}.
+\]
+For any finite carrier representation, define the positive quadratic Casimir
+\[
+  \mathcal C_2=-\sum_{a=1}^8T_a^2.
+\]
+Let \(\Pi_{\notone}\) denote projection away from the determinant scalar singlet
+line.  The \emph{non-singlet carrier sector} is the image of \(\Pi_{\notone}\).
+\end{definition}
+
+\begin{definition}[Compact dual carrier Hessian]
+The compact dual carrier Hessian \(H^{\mathrm{cd}}_{CC}\) is the second
+variation of the maintained-kernel contrast of the compact dual object in
+compact carrier directions after the determinant scalar line has been removed.
+Equivalently, it is the intrinsic quadratic stiffness form on infinitesimal
+carrier representation velocities.
+\end{definition}
+
+\begin{remark}[Not an orbit-distance calculation]
+The carrier Hessian is not the variation of a scalar function along an
+\(\SU(3)\)-isometry orbit of a point of \(\CP^2\).  It is the response of the
+maintained kernel in the carrier fiber after scalar normalization has been
+removed.  This distinction is essential: the scalar singlet has zero Casimir and
+is projected out; the non-singlet carrier directions carry the Casimir stiffness.
+\end{remark}
+
+\begin{theorem}[Carrier Hessian equals intrinsic stiffness times Casimir]
+\label{thm:carrier}
+On the finite carrier sector of the compact dual object,
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\,\mathcal C_2.
+\]
+Consequently,
+\[
+  \Pi_{\notone}H^{\mathrm{cd}}_{CC}\Pi_{\notone}
+  =
+  \frac34\,\Pi_{\notone}\mathcal C_2\Pi_{\notone}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:stiffness}, the fixed locus of the compact dual object has
+intrinsic quadratic stiffness \(\tfrac34 g_0\).  Let \(v\) be a normalized carrier vector
+and \(T\in\g{su}(3)\) be anti-Hermitian.  The corresponding infinitesimal carrier
+velocity is \(Tv\), with squared norm
+\[
+  \|Tv\|^2=-\langle v,T^2v\rangle .
+\]
+Therefore the second contrast variation in the carrier direction \(T\) is
+\[
+  \frac34\|Tv\|^2
+  =
+  \frac34\langle v,(-T^2)v\rangle .
+\]
+Summing over the orthonormal basis \(\{T_a\}\) gives
+\[
+  \sum_{a=1}^8 \frac34\|T_av\|^2
+  =
+  \frac34
+  \left\langle
+    v,\left(-\sum_{a=1}^8T_a^2\right)v
+  \right\rangle
+  =
+  \frac34\langle v,\mathcal C_2v\rangle .
+\]
+Both \(H^{\mathrm{cd}}_{CC}\) and \(\mathcal C_2\) are \(\SU(3)\)-equivariant
+endomorphisms of the finite carrier representation.  The equality of their
+quadratic forms therefore gives the operator identity
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\,\mathcal C_2.
+\]
+The determinant scalar line is the singlet and has \(\mathcal C_2=0\).  Applying
+\(\Pi_{\notone}\) removes that zero mode and leaves the displayed non-singlet
+identity.
+\end{proof}
+
+\section{The Gap}
+
+\begin{lemma}[Casimir positivity]
+\label{lem:casimirpositive}
+On every finite non-singlet \(\SU(3)\) carrier row \(\rho\), the Casimir acts as
+a strictly positive scalar \(C_2(\rho)>0\).
+\end{lemma}
+
+\begin{proof}
+The quadratic Casimir is a positive central operator on each finite irreducible
+\(\SU(3)\) representation.  It vanishes exactly on the trivial representation,
+because \(\mathcal C_2=0\) implies \(T_av=0\) for every generator \(T_a\), hence
+the representation is trivial on the connected group \(\SU(3)\).  All
+non-singlet rows are nontrivial, so \(C_2(\rho)>0\).
+\end{proof}
+
+\begin{theorem}[Compact dual Yang--Mills mass gap]
+\label{thm:gap}
+The non-singlet color sector of the compact dual object has a positive
+intrinsic gap:
+\[
+  \Delta_C
+  \ge
+  \frac34\min_{\rho\ne\mathbf1}C_2(\rho)
+  >0.
+\]
+For the fundamental carrier rows,
+\[
+  C_2(\mathbf3)=C_2(\overline{\mathbf3})=\frac43,
+\]
+so
+\[
+  \Delta_C\ge \frac34\cdot\frac43=1.
+\]
+For the adjoint row,
+\[
+  C_2(\mathbf8)=3,
+\]
+so
+\[
+  \Delta_C\ge \frac94.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:carrier}, the non-singlet carrier Hessian is
+\(\tfrac34\mathcal C_2\).  By Lemma~\ref{lem:casimirpositive}, \(\mathcal C_2\)
+is strictly positive on every non-singlet row.  Thus the infimum of the
+non-singlet carrier spectrum is bounded below by
+\[
+  \frac34\min_{\rho\ne\mathbf1}C_2(\rho)>0.
+\]
+The stated thresholds use the standard \(\SU(3)\) Casimir values in the
+normalization \(\operatorname{tr}(T_aT_b)=-\tfrac12\delta_{ab}\).
+\end{proof}
+
+\begin{corollary}[No massless colored source]
+After scalar descent, no non-singlet carrier row can appear as a massless
+boundary-visible source.  Color appears only as an interior non-singlet
+constituent label or as part of a reclosed singlet composite.
+\end{corollary}
+
+\begin{proof}
+A massless boundary-visible row must have a scalar singlet image.  The
+non-singlet carrier sector has no such scalar image, and Theorem~\ref{thm:gap}
+places it above a positive compact dual carrier threshold.  A colorless
+composite may reclose to the singlet, but the boundary-visible row is then the
+singlet composite rather than a colored source.
+\end{proof}
+
+\section{What Was Not Used}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Not used & Reason \\
+\midrule
+Perturbative expansion & The lower bound is a Casimir floor, not a perturbative mass correction. \\
+Imported Yang--Mills field equations & The non-abelian sector is the compact carrier \(\SU(3)\) action. \\
+Running or observation-scale calibration & The theorem is an intrinsic compact dual gap. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Relation to conventional Yang--Mills language]
+In conventional language, this result is the non-perturbative color gap because
+the non-singlet \(\SU(3)\) sector cannot approach zero energy after the scalar
+singlet has been removed.  The theorem is formulated natively in compact dual
+geometry.  A separate projection dictionary may translate the compact dual
+carrier sector into a field-theoretic Yang--Mills presentation, but that
+dictionary is not an input to the proof above.
+\end{remark}
+
+\section{Conclusion}
+
+The mass gap is forced by one line:
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\,\mathcal C_2.
+\]
+The coefficient \(\tfrac34\) is the intrinsic compact dual stiffness at the fixed
+locus; \(\mathcal C_2\) is the positive \(\SU(3)\) carrier Casimir; and the
+singlet is removed by scalar normalization.  Therefore every non-singlet color
+row has a positive lower bound.  The proof is internal to the compact dual
+object.
+
+\end{document}

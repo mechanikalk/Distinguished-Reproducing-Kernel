@@ -1,0 +1,26 @@
+import Drk.Papers.NoFreeParameters.ConstructedCandidateExclusion
+import Drk.Papers.NoFreeParameters.ReturnSupplierBridge
+import Drk.Papers.NoFreeParameters.ReturnObstructionUnion
+import Drk.Papers.NoFreeParameters.SymmetricGeneratorConnections
+
+-- Historical supplier and conjunction endpoints, checked against the live tree.
+#check @Drk.FPL.ReturnSupplierBridge.returned_gram_of_scalar_conclusions
+#check @Drk.FPL.ReturnObstructionUnion.unitary_iff_parts
+#check @Drk.FPL.ReturnObstructionUnion.dimension_two_of_local_return_and_selfPart_square
+#check @Drk.FPL.GlobalReturnSelection.quadratic_of_reproductive_branch
+#check @Drk.FPL.ActualGeneratedCarrier.dimension_two_of_admitted_state_of_trace
+#check @Drk.FPL.ConstructedSelection.unit_trace_branch_iff_dimension_two
+#check @Drk.FPL.SymmetricGeneratorConnections.dimension_eq_two_of_actual_limits
+#check @Drk.FPL.QuaternionicRelativeConstruction.no_joint_phase_return
+#check @Drk.FPL.OctonionicLeftReturnConstruction.no_exact_left_generator_return_on_interior
+#check @Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+#check @Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate
+
+#print axioms Drk.FPL.ReturnSupplierBridge.returned_gram_of_scalar_conclusions
+#print axioms Drk.FPL.ReturnObstructionUnion.unitary_iff_parts
+#print axioms Drk.FPL.GlobalReturnSelection.quadratic_of_reproductive_branch
+#print axioms Drk.FPL.ConstructedSelection.unit_trace_branch_iff_dimension_two
+#print axioms Drk.FPL.QuaternionicRelativeConstruction.no_joint_phase_return
+#print axioms Drk.FPL.OctonionicLeftReturnConstruction.no_exact_left_generator_return_on_interior
+#print axioms Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+#print axioms Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate

@@ -1,0 +1,2102 @@
+PAGE 1
+Why Exact Return Selects the Complex Dual Pair
+A worked guide to the requirements, matrices, and exclusions
+DRK explanatory notes
+October 28, 2026
+The kernel must preserve every distinction that it measures. The constructed
+return produces combinations of two carried directions. Exact reproduction
+forces the measured carrier and the generated carrier to coincide. Its compact
+and noncompact realizations are two inseparable faces of one kernel object:
+either determines the other, and the same exact return acts on both.
+This note explains the selection argument behind the complex hyperbolic planeCH2 and complex
+projective plane CP2. It is intended for a reader comfortable with vectors, matrices, and basic calculus.
+A carrier means the vector space on which an operator acts. Here the dimension being selected is the
+complex dimension of the tangent/label carrierCn. Thusn = 2 means four real coordinates.
+The selection theorem compares specified real, complex, quaternionic, and octonionic kernel-and-
+return families. In that comparison class, the noncomplex families fail exact reproduction, while both
+complex signs have a reproductive branch exactly atn = 2. The resultingCH2/CP2 pair is tied together
+by a reversible kernel duality and a shared stabilizer action. Section 9 explains why returning one
+face also returns its partner, using the new Lean duality and recursive transport results. Appendix C
+records the precise profiles and their Lean correspondence. The explanation below separates what
+exact return implies from what the construction supplies, then combines those requirements on the
+same event.
+The route begins with what must remain comparable and why: individual strengths, mutual overlap,
+and the interference of combinations. We then ask how one common reconstruction reproduces these
+comparisons, how those comparisons determine a metric, and what the resulting requirements mean
+for the event’s matrix. Generation and carried phase balance restrict that same matrix until its two
+output directions must cover the carrier.
+For orientation, Section 1 explains the comparison record with an interference example. Section 2
+gives the datum, reconstruction, and admission. Section 3 connects the comparisons to local geometry;
+Section 4 then develops the matrix language with pictures. Sections 5–7 combine the requirements
+to select the label carrier. Sections 8–9 construct its motion and the two inseparable geometric faces.
+Section 10 and Appendices A–B work through the excluded comparison families.
+1 What must remain comparable, and why?
+Imagine moving two signals through the same device. Their individual strengths matter, but so does
+what happens when we combine them. A device that preserves each signal separately while changing
+their interference has changed their relationship. A repeatable comparison rule must retain both kinds
+of information.
+1
+
+PAGE 2
+This is the first question to ask about a reproductive event: which relationships must survive when
+its content moves? The matrix conditions later in the note are precise answers to that question.
+1.1 A kernel records the comparison between two measuring states
+A labelx identifies a measuring state. Itskernel section kx is the functionkx(z) =K(z,x ). Think ofkx
+as the reference used to ask how much a signal agrees with the measurement atx. In the Hilbert-space
+realization, the bracket⟨f,g⟩denotes the inner product: a scalar comparison between two signals. The
+convention here makes it linear in the second entry. Reproduction says
+⟨kx,f⟩=f(x), ⟨kx,ky⟩=K(x,y ).
+Thus evaluating a signal atx is itself a comparison withkx. The kernel is the complete table of
+comparisons between these measuring states. We will develop the vector and matrix notation for that
+table in Section 4.
+For complex sections, three pieces of that record have immediate meaning:
+Recorded quantity Meaning Why a return must preserve it
+K(x,x ) =∥kx∥2 Self-comparison: the squared
+strength of one section
+Its reproduced strength must agree with its
+direct comparison.
+|K(x,y )| Magnitude of the overlap be-
+tween two sections
+Their correlation must not be increased,
+erased, or collapsed.
+Phase ofK(x,y ) Relative phase of a nonzero
+overlap
+The same combinations must reinforce and
+cancel in the same way.
+The symbol∥f∥2 means squared Hilbert-space length, called “strength” here. It is not an additional
+identification with a physical energy. A zero overlap also has content: the two measuring states are
+orthogonal, so there is no cross contribution to their combined strength.
+1.2 Worked example: unchanged strengths, changed interference
+Let f and g each have squared strength one. Combining them gives
+∥f +g∥2 =∥f∥2 +∥g∥2 + 2 Re⟨f,g⟩. (1)
+Here Re takes the real part of the complex overlap. If⟨f,g⟩= 1/2, the combination has squared
+strength 3. If a proposed transformation leaves both individual strengths at one but changes the
+overlap toi/2, the combination has squared strength2. The individual readings pass; the combined
+reading fails.
+Original comparison
+⟨f,g⟩= 1/2
+Changed overlap phase
+⟨f′,g′⟩=i/2
+1 1 1 1
+f g f +g f′ g′ f′+g′
+3
+2
+2
+
+PAGE 3
+Figure 1. Bar heights are squared strengths. Preserving the two individual readings does not preserve their sum.
+This is a diagnostic failure of the proposed transformation, not an allowed return.
+The imaginary part is equally testable. With a controlled relative phaseθin the combination,
+∥f +eiθg∥2 =∥f∥2 +∥g∥2 + 2 Re
+(
+eiθ⟨f,g⟩
+)
+.
+Choosing θ= 0 reads the real part; choosingθ=π/2 reads the negative imaginary part. Together
+these determine the full complex overlap. This is why an off-diagonal comparison matters even when
+the individual norms have already been checked.
+More generally, the same comparison table determines the strength of every finite combination:
+
+∑
+j
+ajkxj
+
+2
+=
+∑
+j,l
+ajalK(xj,xl).
+The coefficientsaj specify the combination. Preserving every table entry preserves all these combinations
+at once. Conversely, for a complex-linear transformation, preserving the norms ofall combinations
+recovers the inner product. The failure above concerns checking only the two individual signals.
+1.3 The content can move while its comparisons remain fixed
+WriteR for a proposed transport of labels. Exact comparison preservation means
+K(Rx,Ry ) =K(x,y ) for every pairx,y.
+Both entries move together. The comparison between a transported signal and a reference left behind,
+K(Rx,y ), can change. So can the sectionkRx itself. What returns unchanged is the complete rule for
+comparing the transported content.
+This is the useful intuition behind stability over repeated events: the next event receives a new
+state with the same comparison rule. Its readings can be compared with those of the previous event
+without quietly changing the rule. The reproductive requirement will also ask the successor to carry
+enough structure to calculate the next event.
+1.4 Relative comparisons and the carried frame phase
+The comparisons are relative: their meaning can be expressed through ratios to a common reference,
+including relative strengths and complex overlaps. Reproduction requires a direct reading and its
+reconstruction through intermediate readings to agree for the same maintained kernel. The integration
+weights must satisfy all of these comparisons together; they cannot be retuned between events to repair
+a discrepancy. Section 2 explains why a compensating rescaling does not return the maintained kernel,
+and Section 3.3 calculates the measure’s multiplier in the selected realizations.
+There is also a second phase to track in the complex construction. Anordered frame is a list of
+directions used together as a coordinate reference. Its complex determinant has a phase. Moving the
+whole frame can change that phase while preserving every pairwise overlap between its columns. Thus
+relative overlap phase and determinant frame phase answer different questions.
+Theconstructedstatecarriesthisframephasealongsideitsanchor. Itsprescribedbalancecontributes
+a further requirement on the same return. Later we calculate how the anchor and carried phase recover
+the companion direction, and how the successor recovers the same return. These are the generation
+and recurrence parts of the argument; pairwise comparison preservation supplies the metric part.
+3
+
+PAGE 4
+Reproduce every comparison through the same pairing, respect the carried
+frame phase, and leave a successor that can do the same again. The requirements
+must hold together for one event and one carried kernel.
+2 One kernel and the pairing that reproduces it
+2.1 What is carried, what changes, and what must return
+The datum is a rule for producing a new state while returning a maintained kernel:
+TK(Σ) = (K, Σ′), K ̸= 0, Car(K, Σ), Car(K, Σ′). (2)
+Here Σ means the complete input state, andΣ′the complete output state. The relationCar says that
+the state properly carries the kernel together with further content. It is often writtenK ⊊ Σ; this is
+carriage notation, rather than an instruction to regard a function as an ordinary subset of a vector. In
+the constructed complex realization the further content includes a unit anchor, a determinant phase,
+and a collection of sections.
+As a preview of the selected two-dimensional realization developed in Section 9, its four state slots
+and their update are
+(Kin,δ,u,(fj)j∈I)  
+Σ
+↦−→(Kout,δ,Qu,(UQfj)j∈I)  
+Σ′
+.
+Here u∈C2 is unit,|δ|= 1, andI indexes the carried algebraic section content. The compatible
+construction computesQ from u and δ; UQf denotes the transported functionz↦→f(Q−1z). Exact
+return givesKout =Kin =K, while the anchor moves and every function is transported. The later
+regeneration calculation shows that the next state computes this sameQ, soQ4 =I yields the four-event
+return of the complete state. This tuple describes the constructed realization, not an assumption of
+dimension two in the dimension-variable test.
+The two entries in the output have different jobs. The first says which comparison law has been
+returned. The second contains what that law has produced. Reproducing the law does not mean
+freezing the state. The readings change as the content moves; the rule that relates those readings must
+reproduce itself.
+The comparison record of Section 1 must reconstruct itself through the same pairing. In an integral
+realization, its kernel identity is
+∫
+K(x,z )K(z,y ) dµ(z) =K(x,y ). (3)
+The measureµdetermines how intermediate labels are weighted. For finitely many sampleszj, the
+corresponding picture is
+K(x,y ) =
+∑
+j
+wjK(x,zj)K(zj,y ).
+Each term comparesx with an intermediate label and that label withy; wj weights its contribution.
+One set of weights and one sampling rule must work forevery pair (x,y ). Retuning the weights for
+each question would give separate recipes for separate readings instead of one reusable comparison law.
+The integral makes the same demand with a general sampling measure.
+4
+
+PAGE 5
+Think of this as a measuring instrument that reconstructs its own comparison rule through
+intermediate measurements. The carried content can change; the rule used to compare that content
+returns unchanged:
+Kout =K.
+On a reproductive branch, the successor also carries that same kernel and the ingredients for another
+event. A reproductive branch has such events in both directions: every admitted state has a predecessor
+and a successor.
+2.2 Admission turns a proposed state into an exact-event test
+The word admitted has a concrete meaning. An admitted state must carryK, have a defined action,
+and have an admitted predecessor that produces it with exact kernel return. A reproductive branch
+also continues forward and is nonempty:
+···−→Σ−1
+TK: (K,Σ 0)
+−−−−−−−−→Σ 0
+TK: (K,Σ 1)
+−−−−−−−−→Σ 1−→···.
+This makes the exclusion logic especially economical. To rule out an admitted state, it is enough to
+show that its required predecessor event cannot exist. We need not calculate an entire infinite history
+before finding a contradiction.
+For example, writeKin(Σ) for the kernel field read from a state. In the dimension-variable complex
+constructor, the kernel part of the output is calculated as
+Kout(z,w ) =Kin(Σ)(Qz,Qw ).
+If Σ properly carriesK and its event returnsK, the two equalities combine to give
+Kin(Σ) = K  
+carriage
+, K out =K  
+exact return
+=⇒ K(Qz,Qw ) =K(z,w ).
+This is the first important connection to the matrices. The equation is an evaluation of the returned
+kernel, so theQ in it must be the matrix actually calculated by that event.
+2.3 Two evaluations of the same reproductive requirement
+Two formulas will appear repeatedly. Section integration reconstructs the kernel through intermediate
+labels:
+Kout(x,y ) =
+∫
+K(x,z )K(z,y ) dµ(z).
+The geometric event transports the labels:
+Kout(z,w ) =K(Qz,Qw ).
+These are distinct calculations. The selected complex realization supports both: its section pairing
+reproduces K, and its calculated return preservesK. In the real, quaternionic, and octonionic
+comparison families, the common point-pairing calculation already produces a contradiction. In the
+complex family the transported-label calculation gives the dimension restriction.
+The comparison therefore has a common standard—return this same kernel—and family-specific
+formulas that implement it. The formulas are displayed where used and collected in Appendix C. The
+abstract return notation alone does not specify a matrix formula; the construction is what makes that
+test calculable.
+5
+
+PAGE 6
+One kernel, one pairing, one event. All required evaluations must agree simul-
+taneously. A contradiction between two of them is sufficient to exclude that
+event and hence an admitted state requiring it.
+Why the scale is not a free parameter of the return
+Suppose (3) holds and replaceK by ˜K =cK for a positive real constantc, keeping the pairing fixed.
+Then ∫
+˜K(x,z )˜K(z,y ) dµ(z) =c2K(x,y ), ˜K(x,y ) =cK(x,y ).
+Since K is nonzero, reproduction of ˜K requires c2 = c. The nonzero choice is c = 1. Wherever
+K(x,y )̸= 0, the ratio of the reconstructed reading to the direct reading would otherwise bec instead of
+1. Thus preserving the ratios among direct readings is only part of the test: the reconstructed readings
+must agree with them through the same weighting rule.
+For example, the normalized overlap
+ˆK(x,y ) = K(x,y )√
+K(x,x )K(y,y )
+is unchanged by this positive rescaling, because the factors ofc cancel. Replacing dµby dµ/cwould
+repair the integral identity forcK, but its output would still becK, not the maintainedK. In the
+constructed complex branch, carriage requires the specified kernel withK(0, 0) = 1; the rescaled output
+has valuec there. The full return requirements therefore still forcec = 1. The measure is part of
+the reconstruction determined for this kernel, not an adjustable setting used to repair a failed event.
+Section 3.3 calculates its fixed multiplier in each selected geometric realization.
+3 From reconstructed comparisons to local geometry
+3.1 Three different meanings of measurement
+Before asking what a matrix must preserve, distinguish the objects being related. The kernelK(x,y ) is
+a comparison value. The integration measureµis a weighting rule for intermediate labels. The metric
+g is a local distance rule, obtained by comparing nearby normalized sections. Its geometric volume
+measure is writtendVg.
+The integral reconstruction in Section 2 links direct comparison to weighted intermediate comparison.
+The calculation below links those comparisons to local distinguishability. Neither link says that
+preserving an arbitrary volume is enough to preserve the kernel. A fixed amount of area can be
+redistributed into a longer, thinner shape; its lengths and angles then change. The matrix tutorial will
+calculate that failure explicitly.
+3.2 Nearby measuring vectors define a distance
+Normalize each nonzero section to unit length. When the squared magnitude of their overlap is close
+to one, the two normalized measuring states are nearly parallel up to phase. The leading loss of this
+squared overlap for nearby labels defines the local comparison metric.
+6
+
+PAGE 7
+For the complex kernels, the local comparison metric comes from the same kernel. In complex
+coordinates its Hermitian coefficients are
+ga¯b(z) = ∂2
+∂za∂zb
+logK(z,z ). (4)
+The symbols∂/∂za and ∂/∂zb package ordinary derivatives in the real and imaginary coordinates.
+The logarithm removes a constant multiplicative normalization; the second derivative measures local
+variation. For a displacementdz, the Hermitian expression∑
+a,bga¯bdzadzb gives its real, nonnegative
+squared line element in this convention. In the selected geometric realizations, the section measure also
+satisfies
+dµ∝K(z,z )−1 dVg,
+with its normalization fixed by reproduction. Thus section integration and local geometry are linked
+through kernel evaluation.
+For a concrete local check, preview the selected two-dimensional kernelsKϵof Section 9:ϵ=−1
+denotes CH2, andϵ= +1 denotes CP2. At their origins,Kϵ(z, 0) = 1 andKϵ(z,z ) = 1+3∥z∥2+O(∥z∥4).
+Hence
+|ˆKϵ(z, 0)|2 = 1−3∥z∥2 +O(∥z∥4).
+The leading loss of overlap reads the squared displacement in every direction. Equivalently, the
+Hermitian metric at the origin is3I2. The symbolO(∥z∥4) collects terms of fourth order or higher.
+3.3 Reproduction fixes the measure’s multiplier
+For the constructed geometric density profiles, the remaining scalar multiplier is determined by an
+evaluation. Write
+dµ−=A−d4z (∥z∥< 1), dµ+ =A+
+d4z
+(1 +∥z∥2)6 (z∈C2),
+where d4z is ordinary Lebesgue measure on the four real coordinates. The constantsA−and A+
+are unknowns to solve for, not free parameters of the solution. Since both kernels haveKϵ(0,z ) =
+Kϵ(z, 0) = 1, reproduction at the origin gives
+1 =Kϵ(0, 0) =
+∫
+Kϵ(0,z )Kϵ(z, 0) dµϵ(z) =
+∫
+dµϵ.
+The two density integrals are
+∫
+∥z∥<1
+d4z = π2
+2 ,
+∫
+C2
+d4z
+(1 +∥z∥2)6 = π2
+20.
+Consequently,
+A−= 2
+π2, A + = 20
+π2.
+The origin equation fixes these multipliers within the displayed density profiles. The remaining
+monomial integrals verify reproduction for the whole section space, as calculated in the source
+manuscript. Changing either multiplier alone already breaks the origin equation.
+The same kernel records the relative comparisons, participates in their integral
+reconstruction, and determines their local metric. The measure in these
+realizations has a calculated density and multiplier. A return must reproduce
+the kernel with those weights; there is no independent measure multiplier to
+adjust between events.
+7
+
+PAGE 8
+The matrix language now has a job: preserve comparisons in a completed step and throughout
+continuous motion, and respect the carried frame phase. The next section develops the tools for
+expressing these requirements, including how an operation moves from a signal to its measuring
+reference.
+4 What the matrices do, and why their properties matter
+A matrix is a rule for turning an input vector into an output vector. Its columns tell us what happens
+to the coordinate basis vectors. Section 1 has already identified the comparisons we want to keep:
+overlap strengths and the relative phases that determine interference. Section 3 then explained how
+the kernel supplies the local inner product. We now express those requirements in matrix language.
+The symbolI denotes the identity matrix, which leaves every vector unchanged;M 2 means applying
+M twice.
+The inner product writes a comparison in coordinates. The adjoint is bookkeeping for moving
+an operation across that comparison; it adds no preservation requirement. Unitarity says the same
+completed operation preserves all the comparisons. Skew-adjointness, and its equivalent self-adjoint
+Hamiltonian form, describe continuous motion that preserves them at every time.
+4.1 The inner product asks how much two vectors overlap
+Begin with ordinary real vectors. Their inner product, or dot product, is
+uTx =
+∑
+j
+ujxj =∥u∥∥x∥cosθ,
+where θis the angle between them. Ifu is a unit vector (∥u∥= 1), this is the signed length of the
+projection ofx onto theu direction. It is positive for alignment, zero for perpendicular directions, and
+negative for opposition.
+For example, letu = (1, 0)T and x = (3, 2)T. The inner product isuTx = 3. The component along
+u is (3, 0)T; the remainder(0, 2)T is perpendicular to it. The scalar comparison and the projected
+vector are different objects:
+uTx
+scalar reading
+= 3, u (uTx)  
+projected vector
+=
+(
+3
+0
+)
+.
+first coordinate
+second coordinate
+x = (3, 2)
+projection (3, 0)
+remainder (0, 2)
+unit referenceu
+θ
+Figure 2. The inner product with a unit reference reads a projection. The picture is in a real two-dimensional
+plane.
+8
+
+PAGE 9
+Comparing a vector with itself gives its squared length:xTx =∥x∥2. Comparing it with a different
+vector gives information about their alignment. AGram matrix collects these comparisons. For columns
+b1,b 2 of a matrixB,
+BTB =
+(
+bT
+1b1 bT
+1b2
+bT
+2b1 bT
+2b2
+)
+.
+The diagonal measures each column against itself. The off-diagonal measures how the two columns
+compare with each other. The kernel plays the analogous role for its sections: it records their mutual
+comparisons.
+4.2 Complex conjugation makes the comparison relative in phase
+A complex coordinate has an amplitude and a phase:z =reiϕ. It can be drawn as a rotating arrow, or
+phasor. Its conjugate ¯z =re−iϕreverses the phase. For unit phasorsu =eiϕand x =eiψ,
+¯ux =ei(ψ−ϕ).
+Conjugation subtracts the reference phase. Ordinary multiplicationux =ei(ψ+ϕ) would add the two
+phases instead. To comparex with u, we rotate the referenceu back to the positive real axis and ask
+where x then lies.
+Re
+Im
+u
+x
+ψ−ϕ
+Original phase references
+×¯u
+Re
+Im
+¯uu = 1
+¯ux
+The same relative phase
+Figure 3. Conjugation removes the reference phase. Each circle depicts one complex coordinate.
+For many complex coordinates, add the relative comparisons:
+⟨u,x⟩=
+∑
+j
+ujxj.
+We use the convention that this inner product is linear in the second argument. Its value can be
+complex: its magnitude and phase both matter. As the interference example in Section 1.2 showed, the
+phase controls how two contributions reinforce or cancel when combined; preserving separate intensities
+alone misses that comparison. In particular,
+⟨x,x⟩=
+∑
+j
+|xj|2
+is always a nonnegative real number, and is zero only for the zero vector.
+The distinction from a real-plane picture matters. InC, the phasors1 and i appear at right angles
+on paper, but their complex inner product isi, not zero. They differ by phase along the same complex
+direction. Complex orthogonality means the entire complex inner product is zero, not merely its real
+part.
+9
+
+PAGE 10
+For a unit complex vectoru, the projection formula remains
+x =u⟨u,x⟩+x⊥, ⟨u,x⊥⟩= 0.
+The coefficient is now a complex amplitude. For any nonzerou, the normalized projection is
+projux =uu†x
+u†u, u ̸= 0.
+4.3 The dagger turns a vector into a measurement
+Write vectors as columns. To apply the preceding comparison as matrix multiplication, turn the
+reference column into a row and conjugate its entries:
+u†=uT, ⟨u,x⟩=u†x.
+The columnu is a vector we can produce. The rowu†is a linear measurement we can apply to another
+vector. These are the two jobs connected by the dagger.
+For example,
+u =
+(
+1
+i
+)
+, u †=
+(
+1 −i
+)
+, u †u = 1 + (−i)i = 2.
+Without conjugation,uTu = 1 +i2 = 0: an ordinary transpose would report zero squared length for
+this nonzero vector.
+For a matrixM, conjugate transpose is theadjoint M†. Its defining job is to move an operation
+across the comparison:
+⟨y,Mx⟩=⟨M†y,x⟩. (5)
+On the left we transform the signalx and then measure against y. On the right we leave the
+signal alone and transform the measurement reference. Both routes give the same number. Indeed,
+y†Mx = (M†y)†x. Every matrix has this adjoint. The identity is a way to calculate with the chosen
+comparison, not an additional constraint on the event.
+Worked example: move a measurement through a shear
+Take
+S =
+(
+1 1
+0 1
+)
+, x =
+(
+3
+2
+)
+, y =e1 =
+(
+1
+0
+)
+.
+The transformation givesSx = (5, 2)T. Measuring its first coordinate gives⟨y,Sx⟩= 5. What
+measurement on the original input would give that same answer? It must readx1 +x2. The adjoint
+calculates exactly that reference:
+S†y =
+(
+1 0
+1 1
+) (
+1
+0
+)
+=
+(
+1
+1
+)
+, ⟨S†y,x⟩= 3 + 2 = 5.
+Input signal
+x = (3, 2)T
+Output signal
+Sx = (5, 2)T
+Input measurement
+S†y = (1, 1)T
+Output measurement
+y = (1, 0)T
+S
+S†
+pairing = 5 pairing = 5
+10
+
+PAGE 11
+Figure 4. The adjoint moves the measurement question backward. The dashed lines are comparisons, not
+transformations.
+An inverse does a different job:S−1 recovers the input signal from the output signal. Here
+S−1 =
+(
+1 −1
+0 1
+)
+̸=S†.
+Using S−1y =e1 as the input measurement would give3, not 5. So the adjoint is not generally an
+inverse. It is determined by the inner product we want to preserve.
+4.4 Unitarity means every comparison survives the completed step
+The preservation requirement concerns one completed operation acting on all probes and their com-
+binations. Suppose that sameU transforms both vectors in any comparison. The adjoint identity
+gives
+⟨Ux,Uy⟩=x†U†Uy.
+All comparisons stay unchanged precisely when
+U†U =I.
+Such a square matrix isunitary. In finite dimensions,U†=U−1: only now does moving the measurement
+backward coincide with undoing the signal transformation.
+On a real coordinate plane, a rotation supplies a familiar example. Take
+J =
+(
+0 1
+−1 0
+)
+.
+It turns vectors clockwise through a right angle. The triangle with vertices0,a = (2, 0)T, andb = (1, 1)T
+becomes the triangle with vertices0, Ja = (0,−2)T, andJb = (1,−1)T.
+0 a = (2, 0)
+b = (1, 1)
+Before
+J 0
+Ja
+Jb
+After
+Figure 5. The entire triangle survives a unitary rotation. Each triangle has side lengths2,
+√
+2,
+√
+2.
+The lengths and the comparisonaTb = 2 are preserved. A complex unitary matrix preserves the
+full complex inner product, including relative phase. The real triangle illustrates its length-and-angle
+content.
+Checking only the lengths of two coordinate vectors would not suffice: they could be tilted toward
+one another. Their cross-comparison would change, and so would the length of their sum. Preserving
+the norm ofevery vector under a complex-linear map does suffice; it is equivalent to preserving all
+inner products.
+11
+
+PAGE 12
+Counterexample: preserving area does not preserve the comparisons
+Return to the shear used in the adjoint example:
+S =
+(
+1 1
+0 1
+)
+, det
+R2
+S = 1, S TS =
+(
+1 1
+1 2
+)
+̸=I.
+The determinant is its signed area multiplier, so the shear preserves area. ButSe2 = (1, 1)T has length√
+2, wherease2 has length one. AlsoSe1·Se2 = 1, wherease1·e2 = 0. The unit square becomes a
+parallelogram of the same area with different lengths and angles. A single volume summary therefore
+cannot replace the individual comparisons supplied by the kernel.
+4.5 Self-adjointness means the same operator works on either side
+To describe continuous motion below, we will need one more use of the adjoint. This is a definition,
+not a new preservation axiom. An operatorH is self-adjoint, or Hermitian in these matrix coordinates,
+when
+H†=H.
+Equation (5) then says⟨y,Hx⟩=⟨Hy,x⟩. Moving the operation from the signal to the measurement
+uses the same matrix. In entries,Hjk =Hkj: reverse couplings are complex conjugates.
+This is not the assertion that applyingH preserves lengths. For a concrete example,
+H0 =
+(
+2 0
+0 1
+)
+, H †
+0 =H0.
+It doubles the first component and leaves the second unchanged. The vector(3, 2)T becomes (6, 2)T,
+whose squared length is40 instead of 13. Its adjoint isH0, whereas its inverse isdiag(1/2, 1).
+first coordinate
+second coordinate
+unit circle H0 image
+factor 2
+factor 1
+Figure 6. A self-adjoint matrix can stretch a circle into an ellipse. Self-adjointness and unitarity express different
+properties.
+The axes in this example are itseigenvectors: directions whose vectors are multiplied by a scalar.
+Those scalars,2and 1, are theeigenvalues. A finite-dimensional self-adjoint operator has an orthonormal
+eigenbasis and real eigenvalues. In that basis it scales each independent mode by a real amount, which
+can also be negative or zero in other examples.
+Why must the eigenvalues be real? Self-adjointness makesx†Hx real, because it equals its own
+complex conjugate. IfHx =λxwith x̸= 0, then
+λ= x†Hx
+x†x ∈R.
+This is why self-adjoint operators supply real-valued spectral quantities. It does not make every
+self-adjoint operator positive.
+12
+
+PAGE 13
+4.6 Skew-adjointness describes a velocity that does not change the norm
+A completed transformation and its infinitesimal generator have different roles. Write a continuous
+evolution as
+dx(t)
+dt =Gx(t).
+The matrixGgives the instantaneous velocity at each state. For the norm to remain fixed, differentiation
+gives
+d
+dt
+(
+x†x
+)
+=x†(G†+G)x = 0.
+This holds for every state precisely when
+G†=−G.
+That is skew-adjointness. The opposite signs cancel the two contributions to the change of the
+comparison. For two evolving probes the same calculation givesd
+dt⟨x,y⟩=x†(G†+G)y = 0. Thus
+their full complex comparison, including its relative phase, survives the motion.
+For the real matrixJ used above,J(a,b )T = (b,−a)T. The radius and velocity are perpendicular:
+(a,b )·(b,−a) = 0. The velocity moves a point around its circle without moving it inward or outward.
+state x
+velocityJx
+The arrows give a clockwise velocity field.
+Figure 7. The state is a radius; the generator supplies a tangent velocity. This is a real-plane picture ofJ.
+For complex vectors the precise statement isRe(x†Gx) = 0: the velocity is perpendicular in the
+underlying real geometry. The complex inner product itself need not vanish. For example,G =iI gives
+x†Gx =i∥x∥2.
+Accumulating the velocity gives the finite transformation
+U(t) =etG =I +tG + t2G2
+2! +···.
+For skew-adjointG, this exponential is unitary. The simple stepI+tGis only a first-order approximation.
+ForG =J,∥(I +tJ)x∥2 = (1 +t2)∥x∥2, so repeated approximate steps can drift in norm. The full
+exponential gives the exact rotation.
+Nor mustG itself be unitary. The generatorG = 2J is skew-adjoint, butG†G = 4I. It generates a
+rotation at twice the angular speed; applyingG as a single matrix operation would double lengths.
+This distinction will matter when the reproductive event itself is required to be the calculated matrix
+Q.
+13
+
+PAGE 14
+4.7 The Hamiltonian and the skew-adjoint generator describe the same flow
+Multiplication byi converts a skew-adjoint generator into a self-adjoint Hamiltonian:
+H =iG, H †= (−i)G†=iG =H, G =−iH.
+Thus the same evolution has two descriptions,
+˙x =Gx =−iHx, U (t) =etG =e−itH.
+Skew-adjointness exposes norm conservation; self-adjointness exposes real spectral rates. In this use,
+H†=H is precisely the reformulation ofG†=−G under H =iG, not an independent axiom imposed
+on the continuous motion.
+Return to the stretching matrixH0 = diag(2, 1). As a Hamiltonian it produces
+e−itH0 =
+(
+e−2it 0
+0 e−it
+)
+.
+Both factors have modulus one. The eigenvalues2 and 1 are phase rates, not growing amplitudes. For
+example,
+ψ(0) = 1√
+2
+(
+1
+1
+)
+, ψ (t) = 1√
+2
+(
+e−2it
+e−it
+)
+, ∥ψ(t)∥2 = 1.
+Applying H0 once stretches a vector. Evolving bye−itH0 rotates its mode phases and preserves its
+norm.
+For the return matrix used later,
+G =J =
+(
+0 1
+−1 0
+)
+, H =iJ =
+(
+0 i
+−i 0
+)
+.
+These are two descriptions of the same continuous motion. The properties are not mutually exclusive
+categories: J happens to be both skew-adjoint and unitary;iJ is both self-adjoint and unitary. The
+special reproductive construction will require these additional identities on its same generated event.
+4.8 Outer products assemble a return from measurements and directions
+We can now readuv†without treating it as an unexplained symbol. First measurex against v; then
+emit that scalar multiple ofu:
+x ↦−→v†x ↦−→u(v†x) = (uv†)x.
+The output always lies alongu, so this matrix has rank at most one. Hererank means the dimension
+of the image. Subtracting two such operations gives
+(uv†−vu†)x =u(v†x)−v(u†x).
+Every output lies inspanC{u,v}, the set of complex combinationsau+bv. This will connect the matrix
+tutorial to the dimension bound: the generated return has only these two output directions available.
+Two further scalar summaries will appear in the selection argument. Thetrace trCnQ is the sum
+of the diagonal entries ofQ on Cn. The determinant detCnQ describes its multiplier on an ordered
+frame’s volume element. For a real matrix it records signed volume scaling. For a complex matrix that
+14
+
+PAGE 15
+multiplier also carries phase. A zero determinant means that a direction has collapsed and the matrix
+cannot be inverted. The subscript specifies the space on which the matrix acts. For a two-by-two
+matrix these summaries are
+M =
+(
+a b
+c d
+)
+, trM =a +d, detM =ad−bc.
+In a real plane,|detM|is the factor by which every parallelogram’s area changes; the sign records
+whether orientation is reversed.
+Condition The question it answers
+U†U =I Does the completed step preserve every comparison?
+G†=−G Does the instantaneous motion preserve the norm?
+H†=H Can the same operator move across the comparison, giving real spectral
+values?
+H =iG How do the Hamiltonian and velocity descriptions express the same flow?
+imQ⊆spanC{u,v} Which directions can the constructed event actually produce?
+All these dagger formulas use the standard inner product in orthonormal carried coordinates. If
+the inner product has a positive metric matrixM, so⟨x,y⟩M =x†My, the corresponding conditions
+are U†MU =M, G†M +MG = 0, andH†M =MH. The meaning is the same: adjointness is always
+relative to a specified comparison rule.
+5 The first requirement on the return: lose no direction
+5.1 Read the inner product directly out of the kernel
+Before dimension selection, the complex family uses
+Kϵ,n(z,w ) = (1 +ϵz·w)ϵ(n+1), ϵ ∈{−1, +1}. (6)
+Here z·w = ∑
+jzjwj =w†z. The inner-product convention has not changed: this coordinate pairing is
+⟨w,z⟩, linear in the evaluation pointz and conjugate-linear in the section labelw. Thuskw(z) =K(z,w )
+is holomorphic inz, while the section depends antiholomorphically onw. The section-space identity
+⟨kx,ky⟩=K(x,y ) concerns different vectors, with the same convention. For example, for the simple
+kernelK(z,w ) =z ¯w on one coordinate,kx = ¯xk1 and⟨k1,k 1⟩= 1, so
+⟨kx,ky⟩=⟨¯xk1, ¯yk1⟩=x¯y =K(x,y ).
+In Equation(6), the negative sign is defined on the unit ball; the positive sign is the affine representative
+of a projective section kernel. The exponent’s magnitude isn + 1 in candidate dimensionn; it becomes
+three after selection.
+Put c =w†z. The first-order terms for the two signs are
+(1 +tc)n+1 = 1 + (n + 1)tc +O(t2), (1−tc)−(n+1) = 1 + (n + 1)tc +O(t2).
+The sign in the inner factor and the sign in the exponent cancel at this order. Both faces therefore
+detect the same inner product near the origin.
+15
+
+PAGE 16
+The finite return acts on labels byz↦→Qz. Exact return requires
+Kϵ,n(Qz,Qw ) =Kϵ,n(z,w ).
+For realt near zero, both signs have the same first derivative:
+d
+dtKϵ,n(z,tw )
+⏐⏐⏐⏐
+t=0
+= (n + 1)w†z.
+Differentiating the exact-return identity therefore gives
+(n + 1)w†Q†Qz = (n + 1)w†z.
+5.2 A scalar evaluation can read every matrix entry
+Let M =Q†Q−I. The identity holds for all sufficiently smallz,w, sow†Mz = 0. To read entry(j,k ),
+takew =rej, z =rek, withr> 0 small enough to stay in the chart:
+w†Mz =r2Mjk = 0.
+Thus every entry vanishes. Sincen + 1̸= 0,
+Q†Q =I. (7)
+In particular,∥Qx∥2 =x†Q†Qx =∥x∥2. A nonzero vector cannot be sent to zero. In finite dimensions
+Q is invertible, with inverseQ†, so its image is the whole carrier.
+For a two-column matrixQ = [q1 q2], the condition reads
+Q†Q =
+(
+∥q1∥2 q†
+1q2
+q†
+2q1 ∥q2∥2
+)
+=
+(
+1 0
+0 1
+)
+.
+The diagonal equations preserve the lengths of the coordinate directions; the off-diagonal equations
+preserve their orthogonality. The zero cross-terms are required by their original Gram matrix. They
+are not comparisons that may be dropped.
+For a diagnostic failure, letq1 =e1 and q2 = (e1 +e2)/
+√
+2. Both columns have unit length, but
+q†
+1q2 = 1/
+√
+2. Their sum has squared length2 +
+√
+2, whereas∥e1 +e2∥2 = 2. Separate length checks
+on the two columns would miss the failed comparison.
+This calculation is why exact return controlsevery tangent direction. The kernel’s first derivative
+detects the full inner product, including any direction not initially used to construct the return.
+5.3 A successful return must reach the whole carrier
+Unitarity supplies a preimage for every desired outputy:
+x =Q†y =⇒Qx =QQ†y =y.
+The image ofQ is all of Cn. This is the part of exact return that will confront the construction’s
+restriction on whatQ can produce.
+16
+
+PAGE 17
+6 Generation and trace balance restrict that same matrix
+6.1 Two carried directions give an oriented exchange
+The construction carries an entering unit directionu and a second carried displacementv. At this
+stagev is not assumed unit, orthogonal tou, or independent ofu. Its pair block and tangent action are
+A =uv†−vu†, Q =A + trCn(A)I. (8)
+The outer-product formula already explains a decisive restriction:
+Ax =u(v†x)−v(u†x) ∈spanC{u,v}. (9)
+Read this as two measurements and two output directions.uv†measures alongv and emits along
+u; vu†measures alongu and emits alongv. The scalar measurements can depend on all coordinates of
+x, but their difference can only produce a combination ofu and v.
+6.2 Calculate the homogeneous blocks and their tangent action
+The homogeneous description usesn+1 coordinates, with each tangent vector occupying an off-diagonal
+block. Write
+Xϵ(u) =
+(
+0 u
+−ϵu†0
+)
+, X ϵ(v) =
+(
+0 v
+−ϵv†0
+)
+.
+These are off-diagonal infinitesimal matrices for the two signatures. Thecommutator [X,Y ] =XY−YX
+compares the two orders of applying the changes. For example,(I +hX)(I +hY )−(I +hY )(I +hX) =
+h2[X,Y ] exactly. Multiplying the displayed blocks gives
+−ϵ[Xϵ(u),Xϵ(v)] =
+(
+uv†−vu† 0
+0 u†v−v†u
+)
+=
+(
+A 0
+0 −trA
+)
+  
+B
+.
+The sign fixes the orientation convention for the pair. The homogeneous stabilizer matrixB is traceless.
+Its tangent action is a further calculation. For the upper-right blockYx = ( 0 x
+0 0 ),
+[B,Yx] =
+(
+0 Ax +x trA
+0 0
+)
+.
+This is exactlyQx from (8). The scalar correction is not an adjustable repair term: it comes from the
+action of the bottom homogeneous coordinate on the tangent column.
+There is also a direct quotient-rule picture. Write a homogeneous coordinate as(Z,Z 0), with
+Z∈Cn andZ0̸= 0, and use the affine ratioz =Z/Z0. Under the infinitesimal block actionB, ˙Z =AZ
+and ˙Z0 =−(trA)Z0. Consequently,
+˙z =
+˙Z
+Z0
+−Z ˙Z0
+Z2
+0
+=Az + (trA)z =Qz.
+The reference coordinate changes too. Dividing by it supplies precisely the scalar correction in the
+tangent action. Also,B acts on Cn+1 whereas Q acts on Cn. Their traces are different questions.
+17
+
+PAGE 18
+6.3 Generation supplies skewness; exact return supplies the square
+Taking daggers reverses the two outer products:
+A†=vu†−uv†=−A.
+Its trace is purely imaginary, so the correction is also skew-adjoint. HenceQ†=−Q. Combining this
+calculated property with (7),
+I =Q†Q = (−Q)Q =−Q2, Q 2 =−I.
+Skew-adjointness is supplied by generation; unitarity is forced by exact kernel return. They constrain
+the sameQ.
+Here Q has two linked roles: it is the matrix applied at the discrete event, and its calculated form
+is skew-adjoint. A general skew-adjoint generator need not itself be unitary; its exponential is unitary.
+Requiring the event matrixQ itself to preserve the kernel supplies the stronger identityQ2 =−I.
+Why can the same matrix be a velocity and a finite step? For the scalar circle
+eit, the velocity multiplier isi, and the quarter-turn multiplier is alsoeiπ/2 =i.
+Here the constructed event must itself pass exact return; together with its
+skew-adjoint form this forcesQ2 =−I. It follows thate(π/2)Q =Q. The generated
+matrix is therefore its own quarter-turn step.
+Section 8 derives the exponential identity by separating the even and odd powers ofQ. A general
+skew-adjoint matrix does not have this additional quarter-turn property.
+6.4 Frame phase supplies a requirement lengths cannot see
+Section 1.4 distinguished two phase records: relative phase in pairwise overlaps, and the determinant
+phase of the carried frame. We can now calculate why preserving the first does not automatically
+balance the second.
+An ordered orthonormal frame has a complex determinant of modulus one. Its argument records a
+phase that ordinary lengths and real volumes do not see. A unitary transportU changes this phase by
+detCnU. For example,
+U =
+(
+eiθ 0
+0 1
+)
+preserves every complex inner product onC2, including its relative phase, but rotates the frame’s
+determinant phase byeiθ. The carried return requires determinant phase balance along its interpolation.
+Its infinitesimal condition is
+trCnQ = 0.
+This is the infinitesimal determinant-one condition:
+det
+Cn
+(etQ) =et trCnQ = 1 for every realt.
+It controls determinant phase as well as the real volume already preserved by unitarity.
+For a familiar example,Q = diag(i,−i) has eigenphase rates 1,−1. The determinant of its
+interpolation iseite−it = 1: the rates cancel. The generatordiag(i,i ) also gives a unitary interpolation,
+but its determinant ise2it: the rates add. Trace balance cancels the total infinitesimal frame phase.
+18
+
+PAGE 19
+The balance must concern the tangent matrixQ. The homogeneousB above is traceless even when
+Q is not. For example, inC3 let u =e1 and v = (i/2)e1. Then
+A = diag(−i, 0, 0), B = diag(−i, 0, 0,i ), Q = diag(−2i,−i,−i).
+Here trB = 0 but trQ =−4i. Keeping the carrier explicit prevents one trace identity from being
+substituted for the other.
+6.5 Balance removes the correction on every direction
+Since trCnI =n,
+0 = trCnQ = (n + 1) trCnA.
+It follows thattrCnA = 0 and therefore
+Q =A =uv†−vu†. (10)
+Before this step, the scalar correction could act on directions outside the pair span. After it, every
+output lies in that span. This is where phase balance enters the simple dimension argument used in
+this note.
+Unitarity alone does not force trace balance. For example,eitI is unitary but its complex determinant
+is eint. The trace condition belongs to the carried return specification; it is not inferred from the bare
+kernel identity alone. Requiring determinant one at one isolated time is also weaker than requiring it
+for everyt: a phase can wind around and return at one time.
+The constructed pair gives the matrix’s form and skew-adjointness. Exact
+kernel return gives its unitarity. Carried frame-phase balance removes the
+scalar correction. The three requirements meet on the same tangent matrix.
+7 Where dimension two becomes unavoidable
+7.1 A map that must reach everything can only produce two directions
+Equations (7), (9), and(10) now meet. Unitarity says the image ofQ is all ofCn. Pair generation says
+that image lies in the span ofu,v. Thus
+Cn = spanC{u,v}, n ≤2. (11)
+This is an equality of the measured carrier with the generated carrier, derived from exact return. It is
+not a decision to discard extra coordinates.
+Here is the argument for one arbitrary vector, without rank terminology. Choose anyy∈Cn. Its
+preimage isQ†y, so
+y =Q(Q†y) =u
+(
+v†Q†y
+)
+−v
+(
+u†Q†y
+)
+.
+The parenthesized quantities are scalars. This explicitly writes everyy as a combination ofu and v. A
+two-vector span cannot contain three independent complex directions.
+19
+
+PAGE 20
+Everyy ∈Cn
+must have a preimage
+Every output ofQ
+lies in spanC{u,v}
+Q(Q†y)
+The measured carrier and generated carrier must coincide.
+Equivalently, an extra directionx orthogonal to bothu and v would satisfyQx = 0. Unitarity
+simultaneously requires∥Qx∥=∥x∥. Thus such a nonzero direction cannot exist.
+A stronger upper bound, even before trace balance
+The Lean proof also obtains the same upper bound from the calculated formQ =A + (trA)I and its
+full quadraticQ2 =−I, before requiringtrQ = 0. Here is the algebra behind that stronger route. Set
+t = trA. IfA were singular, some nonzerox would satisfyAx = 0. ThenQx =tx andQ2x =t2x =−x,
+so t2 =−1 and t̸= 0. Expanding the same quadratic on the whole carrier gives
+A2 + 2tA +t2I =−I =⇒A2 =−2tA.
+Hence the matrixP =−A/(2t) would satisfy
+P 2 =P, trP =−trA
+2t =−1
+2.
+But an idempotent matrix (P 2 =P) is a projection onto its image along its kernel. In a basis adapted
+to those two subspaces, it has only ones and zeros on the diagonal. Its trace is therefore its nonnegative
+integer rank, never−1/2.
+ThusA is invertible. Since every output ofA lies in the pair span,Cn = imA⊆spanC{u,v}and
+again n≤2. This argument uses the same generated matrix and exact quadratic. The trace-balanced
+route above makes the range restriction visible directly onQ; trace balance also supplies the exclusion
+of dimension one below. Appendix C identifies the corresponding Lean declarations.
+7.2 Why zero and one do not survive either
+The lower dimensions are also excluded. A zero-dimensional carrier cannot contain a unit anchor. In one
+dimension a matrix is a single entry, so trace zero forcesQ = 0, contradictingQ2 =−I. Consequently
+n = 2.
+A nonzero kernel on a singleton is possible; the zero-dimensional candidate here fails specifically
+because it must contain a unit anchor. Likewise a unitary scalar alone could act in one complex
+dimension. For example,u = 1,v =−i/4 giveA =i/2 andQ =i. This satisfies unitarity andQ2 =−1,
+but its trace isi, not zero. It displays the role of the phase requirement in excluding dimension one.
+7.3 Worked solution: the entire return in two coordinates
+Takeu =e1 = (1, 0)T and v =e2 = (0, 1)T. Then
+uv†=
+(
+0 1
+0 0
+)
+, vu †=
+(
+0 0
+1 0
+)
+, Q =J =
+(
+0 1
+−1 0
+)
+.
+Direct multiplication verifies
+J†=−J, J †J =I2, J 2 =−I2, trC2J = 0, det
+C2
+J = 1.
+20
+
+PAGE 21
+The four successive labels are
+e1
+J− → −e2
+J− → −e1
+J− →e2
+J− →e1.
+Every condition is satisfied by this one matrix.
+7.4 Recover the companion without assuming the pair is orthonormal
+Set u =e1 and write the initially unrestricted displacement asv = (a,b )T. Direct multiplication gives
+A =
+(
+¯a−a ¯b
+−b 0
+)
+, Q =
+(
+2(¯a−a) ¯b
+−b ¯a−a
+)
+.
+Trace balance gives3(¯a−a) = 0, soa is real. Hence
+Q =
+(
+0 ¯b
+−b 0
+)
+, Q †Q =|b|2I2.
+Exact return forces|b|= 1. The real longitudinal componentae1 cancels from the pair block. The
+same return recovers the canonical companion and its determinant phase:
+˜v =−Qu =
+(
+0
+b
+)
+, det[u ˜v] =b.
+The original displacement can retain a real longitudinal component, while the reconstructed companion
+is unit and perpendicular tou. They generate the sameQ. Section 9 gives the formula in arbitrary
+coordinates and shows that the next event reconstructs it.
+Worked failure: adding a third complex direction
+The same pair inC3 produces
+Q3 =
+
+
+0 1 0
+−1 0 0
+0 0 0
+
+, Q †
+3Q3 = diag(1, 1, 0).
+It erases the third coordinate:Q3e3 = 0. Use the interior labelx = 1
+2e3. In candidate dimension three,
+the exponent in (6) is four:
+K+,3(x,x ) =
+(5
+4
+)4
+= 625
+256, K −,3(x,x ) =
+(3
+4
+)−4
+= 256
+81 .
+After the return, both values areK±,3(0, 0) = 1. Exact reproduction fails by direct evaluation.
+An additional direction is visible to the kernel but erased by this pair-generated
+event. That is the contradiction excluding it.
+21
+
+PAGE 22
+8 Euler explains the motion; the joint requirements select its carrier
+8.1 The quadratic creates the cosine and sine law
+Because Q2 =−I, even and odd powers in the exponential separate:
+etQ =
+(
+I−t2
+2!I + t4
+4!I−···
+)
++
+(
+t−t3
+3! +···
+)
+Q
+= costI + sintQ.
+This is Euler’s formula with the operatorQ playing the role ofi. Indeed, for real scalars,
+(aI +bQ)(cI +dQ) = (ac−bd)I + (ad +bc)Q.
+This is the multiplication rule fora +ib and c +id. It describes the two-dimensional real algebra
+generated byQ. The dimension being selected is instead that of the complex vector carrier on whichQ
+acts.
+ForJ above,
+etJ =
+(
+cost sint
+−sint cost
+)
+, e (π/2)J =J, J 4 =I.
+On real coordinate vectors this is the clockwise planar rotation. OnC2 it is the complex-linear extension
+of that matrix.
+8.2 The Hamiltonian describes the same motion by phase rates
+The self-adjoint version on thislabel carrier is
+H =iQ, H †=H, e −itH =etQ.
+If one event is to occur at time one, useHevent = (π/2)iQ. Its eigenvalues are±π/2. This finite label
+Hamiltonian is distinct from an operator on the Hilbert space of sections.
+For example,J(1,i )T =i(1,i )T and J(1,−i)T =−i(1,−i)T. ThereforeiJ has eigenvalues−1, +1.
+These are opposite phase rates, whose sum is zero. Multiplying byπ/2 changes the unit of the
+interpolation parameter so that one discrete event occurs at time one.
+Counterexample: Euler alone also works in four dimensions
+On C4 the block matrixQ4 = diag(J,J ) is unitary, skew-adjoint, traceless, and satisfiesQ2
+4 =−I4. It
+obeys exactly the same Euler formula. But its rank is four. A single pair blockuv†−vu†has rank at
+most two. ThusQ4 does not satisfy the single-pair generation requirement. This example identifies the
+role of that requirement.
+There are two different appearances of the number two. Euler uses two operator terms,I and
+Q, with real coefficients. Selection uses two carried vectors,u and v, with complex coefficients. A
+two-term operator formula can act on a larger space, asQ4 demonstrates. The carrier equality(11) is
+what fixes its dimension.
+22
+
+PAGE 23
+Why a stationary extra direction does not repair the failed event
+The exponential of the failed three-dimensional matrix is
+etQ3 = diag(etJ, 1).
+It is unitary: the third direction remains stationary. At a quarter turn, however,
+e(π/2)Q3 =
+
+
+0 1 0
+−1 0 0
+0 0 1
+
+̸=Q3.
+This preserves the kernel as a different coordinate transformation. The selection theorem tests the
+actual eventQ generated by the specified pair law. In the selected dimension the event and its
+quarter-turn exponential coincide; that equality fails forQ3.
+9 One kernel, two inseparable faces
+The selected construction has one kernel object with two inseparable faces:CH2 and CP2. Here “one
+object” means the duality-linked comparison structureK = (K+,K−;D) together with its common
+return. Either face determines the other, and an exact return on either face forces the same matrix to
+return both. These are the two precise senses of inseparability developed below: mutual determination
+of the kernels and simultaneous action on their kernel sections.
+The distinction between a labelw, its sectionkw, and the two-label comparison ruleK will make
+this concrete. A label and its section can move while the complete comparison rule is preserved.
+9.1 The same linear comparison, with different geometry
+Atn = 2, the unified kernel formula becomes
+Kϵ(z,w ) = (1 +ϵz·w)3ϵ, ϵ ∈{−1, +1}. (12)
+Thus the two expressions are
+K−(z,w ) = 1
+(1−z·w)3, K +(z,w ) = (1 +z·w)3.
+The negative sign gives the ball realization ofCH2, with∥z∥,∥w∥< 1. The positive sign gives an affine
+representative of the cubic section kernel onCP2. Projective space consists of complex lines inC3; the
+chart [1 :z1 :z2] uses two complex coordinates. The ball is noncompact and has negative curvature;
+projective space is compact and has positive curvature.
+Put s =z·w and vary the first label by a real parametert. Differentiating at the common origin
+gives
+d
+dtKϵ(tz,w )
+⏐⏐⏐⏐
+t=0
+= 3ϵ·ϵs= 3s.
+The signs cancel. Both kernels therefore expose the same Hermitian comparison at first order. If a
+linear return preserves the whole kernel, differentiating that identity recovers preservation of this same
+comparison, for either sign.
+23
+
+PAGE 24
+Equality at first order does not make the two kernels identical:
+K+(z,w ) = 1 + 3s + 3s2 +s3, K −(z,w ) = 1 + 3s + 6s2 + 10s3 +···.
+The second series converges for|s|< 1. Higher terms distinguish the two geometries. Nevertheless any
+unitary label matrixQ preservess, and hence preserves each complete kernel separately:
+Kϵ(Qz,Qw ) =Kϵ(z,w ). (13)
+This explains why the same selected pair return works on both faces.
+9.2 Either face determines the other
+The two formulas in Equation(12) are connected by an explicit operation: reflect the second label and
+take the reciprocal. Write
+(DK)(z,w ) = 1
+K(z,−w). (14)
+On the common regular chart domain, this gives
+DK+ =K−, DK−=K+, D2K =K. (15)
+The last equation says that dualization loses no information: doing it twice recovers the original
+comparison. In particular, there is exactly one dual of either specified face. On the ball the required
+denominators are nonzero because|z·w|< 1. The compact expression also determines the noncompact
+rational formula beyond this common domain; its poles delimit where that formula represents an
+analytic kernel.
+For a numerical example, takew = (1/2, 0)T. Then
+K+(w,−w) =
+(
+1−1
+4
+)3
+= 27
+64, K −(w,w ) =
+(
+1−1
+4
+)−3
+= 64
+27.
+Their product is one. Specifying the compact comparison at these reflected labels already fixes the
+noncompact comparison. The two entries ofK therefore cannot be varied independently while retaining
+the duality relation.
+9.3 The shared stabilizer carries the same motion on both faces
+A stabilizer consists of transformations that leave a chosen reference point fixed. At the reference
+origin, the effective linear label action shared by the two faces is
+U(2) ={W∈C2×2 :W†W =I2}.
+Such a matrix fixes0, preservesz·w, and hence acts on both signed kernels. The group name records
+two complex label directions; its elements include their rotations and phase changes. For example,
+Wθ= diag(eiθ, 1) rotates the first complex coordinate on both faces by exactly the same angle.
+The new Lean calculation also exhibits this common stabilizer inside the homogeneous three-by-three
+Lie matrices. A Lie matrix describes an infinitesimal motion. For a two-component columnu, define
+X−(u) =
+(
+02×2 u
+u† 0
+)
+, X +(u) =iX−(u), S (A) =
+(
+A 0
+0 −trA
+)
+, A †=−A. (16)
+24
+
+PAGE 25
+X−is the noncompact tangent block;X+ is its compact dual. Multiplication by−i recoversX−from
+X+. The sameS(A) belongs to both Lie matrix models. We useS here to keep the stabilizer matrix
+distinct from the self-adjoint HamiltonianH.
+Recall that the commutator[B,C ] = BC−CB measures the infinitesimal effect of performing
+motions in opposite orders. The proved identities are
+[S(A),X±(u)] =X±
+(
+(A + (trA)I2)u
+)
+, (17)
+[X+(u),X +(v)] =−[X−(u),X−(v)]. (18)
+Thus stabilizer motion acts on the tangent labels in the same way on both faces, while the tangent–
+tangent bracket reverses sign. That sign reversal is the algebraic compact/noncompact distinction. The
+trace term in Equation(17) accounts for the homogeneous third coordinate, as in the earlier tangent
+trace calculation. The shared label action remains unitary.
+9.4 Why returning one face also returns its dual
+Suppose the calculated linear matrixQ returns the compact kernel exactly. The noncompact return
+follows by calculation:
+K−(Qz,Qw ) = 1
+K+(Qz,−Qw) = 1
+K+(Qz,Q (−w))
+= 1
+K+(z,−w) =K−(z,w ). (19)
+The middle equality uses linearity:−Qw =Q(−w). Involution gives the converse. The same proof
+works for any common linear coordinate action. IfTQK denotes K(Qz,Qw ), then
+DTQK =TQDK. (20)
+Figure 8 shows the two routes.
+K+ K−=DK+
+TQK+ TQK−
+dualityD
+dualityD
+TQ TQ
+Figure 8: Dualizing the kernel and applying the common coordinate action commute. If the left action
+returns its kernel exactly, the right action must do so as well; the converse follows by dualizing again.
+The section labels still move, as the next example shows.
+There is also a metric formulation of the same implication. Exact return on either face forces
+Q†Q =I2. Consequently the linear matrix stabilizers of the two kernels are identical, namelyU(2).
+The reproductive matrix has both representations at once. The opposite-face return is a consequence
+of the first return, without a separate return premise.
+The faces participate together because duality and the shared stabilizer propa-
+gate one exact event to both. Choosing either kernel fixes its partner; choosing
+an admitted return fixes its action on both families of kernel sections.
+25
+
+PAGE 26
+9.5 A section changes even when the comparison rule returns
+A kernel sectionkw is the function obtained by fixing the second label:kw(z) =Kϵ(z,w ). Movingw
+usually produces a different function. For the reference frame, the return matrix is
+J =
+(
+0 1
+−1 0
+)
+, w =
+(
+r
+0
+)
+, Jw =
+(
+0
+−r
+)
+, r = 1
+2.
+On the compact face these two sections are
+kw(z) = (1 +rz1)3, k Jw(z) = (1−rz2)3.
+They differ, for example, atz = (r,0): the values are(5/4)3 and 1. On the ball face the corresponding
+section functions are(1−rz1)−3 and (1 +rz2)−3, also different.
+What stays fixed is the comparison whenboth labels move by the same return. In particular, the
+compact diagonal values atw and Jw are both (5/4)3; the ball diagonal values are both(3/4)−3.
+Equation (13) preserves the off-diagonal comparisons as well.
+To express this as transport of functions, define
+(UQf)(z) =f(Q−1z). (21)
+The inverse says which old input arrives at the new locationz. Using two-label invariance, we get the
+actual transported section:
+(UQkw)(z) =Kϵ(Q−1z,w ) =Kϵ(z,Qw ) =kQw(z).
+ThusUQkw =kQw is a statement about changing content; Equation(13) is a statement about retaining
+its comparison rule. Exact return requires the latter and allows the former.
+Putting the two section calculations side by side makes their joint participation visible:
+(
+k+
+w
+k−
+w
+)
+↦−→
+(
+k+
+Qw
+k−
+Qw
+)
+,
+(1 + 1
+2z1)3↦−→(1−1
+2z2)3,
+(1−1
+2z1)−3↦−→(1 + 1
+2z2)−3.
+(22)
+The explicit expressions useQ =J andw = (1/2, 0)T. Their reflected kernel comparisons remain27/64
+and 64/27 after this motion.
+We can now state precisely what it means toproject the common motion onto a face . Its two
+induced representations are
+(ρ±(Q)f)(z) =f(Q†z), ρ ±(Q)k±
+w =k±
+Qw. (23)
+Eachρ±(Q) acts on its own face’s section carrier, with the sameQ and the same moved label. Projection
+here means reading either component of Equation(22). The two carriers have different dimensions,
+described below; their common structure is the kernel duality and the induced return.
+9.6 Recovering the companion from one direction and its phase
+The construction carries a unit directionu = (u1,u 2)T and a unit determinant phaseδ, so that
+|u1|2 +|u2|2 = 1 and|δ|= 1. The phase specifies the complex determinant of the ordered frame. Here
+v denotes the canonical orthogonal companion. An earlier generating column may also contain a real
+multiple ofu; that component cancels fromuv†−vu†. The canonical second column is calculated as
+v =δ
+(
+−u2
+u1
+)
+, F = [u v]. (24)
+26
+
+PAGE 27
+Three short checks explain this formula. First, its squared length is
+v†v =|δ|2(
+|u2|2 +|u1|2)
+= 1.
+Second, its overlap with the first column cancels exactly:
+u†v =δ
+(
+−u1u2 +u2u1
+)
+= 0.
+Finally, expanding the determinant on the label carrier gives
+det
+C2
+F =u1δu1−(−δu2)u2 =δ
+(
+|u1|2 +|u2|2)
+=δ.
+These calculations giveF†F =I2 and the prescribed phase.
+They also identify the companion uniquely. If a columnxis orthogonal touand satisfiesdet[ux ] =δ,
+then (
+u1 u2
+−u2 u1
+)
+x =
+(
+0
+δ
+)
+.
+The matrix on the left has determinant1. Its inverse gives exactly Equation(24). No independent
+second direction has to be added to this carried state.
+9.7 The successor reconstructs the same return
+Express the reference quarter turn in the recovered frame:
+Q =FJF†=uv†−vu†.
+Orthogonality and unit length immediately give
+Qu =u(v†u)−v(u†u) =−v, Qv =u(v†v)−v(u†v) =u.
+After the event, the new anchor isu′=−v, whileδis carried unchanged. Apply the same companion
+formula again:
+u′=
+(
+δu2
+−δu1
+)
+, v ′=δ
+(
+−u′
+2
+u′
+1
+)
+=δδ
+(
+u1
+u2
+)
+=u.
+The successor therefore calculates
+Q′=u′v′†−v′u′†= (−v)u†−u(−v)†=uv†−vu†=Q. (25)
+Equivalently,F′=FJ and detJ = 1, so the new frame retains the determinant phase. It carries the
+ingredients for another event with the very same calculated operator.
+The anchor follows a four-event cycle,
+u ↦−→ −v ↦−→ −u ↦−→v ↦−→u, Q 2 =−I2, Q 4 =I2.
+The sections followkw↦→kQw, soU 4
+Q = I on their span as well. The kernel itself returns atevery
+event. Its content need not return until later, and particular content may have a shorter cycle. The
+inverse event supplies a predecessor by reversing this cycle.
+These are properties of the constructed compatible-frame branch. The copied Lean successor
+construction stores the kernel, phase, direction, and indexed algebraic section content, and proves that
+its shared return preserves admission and regenerates its generator. The continuous label interpolation
+27
+
+PAGE 28
+uses the sameQ: with one event as one time unit,H = (π/2)iQ givese−itH = cos(πt/2)I2 +sin(πt/2)Q.
+Att = 1 this is exactly the calculated discrete return.
+The new recursive dual-return theorem follows this same regeneratedQ through every event. At
+eventr, on each face,
+K±(Qz,Qw ) =K±(z,w ), ρ ±(Q)k±
+Qrw =k±
+Qr+1w.
+The coupling therefore persists throughout the history. The specification identification also fixes the
+opposite kernel from one specified output and supplies its unique constructed successor rule on the
+opposite face’s admitted states. Together these results give the duality-linked family its determined
+kernels and return rules.
+9.8 Two label coordinates do not mean two section modes
+The label carrier isC2 on both faces. The section carrier consists of functions of those two coordinates,
+and its dimension is a different question. For the compact kernel, expanding(1 +z·w)3 uses precisely
+the monomials
+1; z1,z 2; z2
+1,z 1z2,z 2
+2;
+z3
+1,z 2
+1z2,z 1z2
+2,z 3
+2.
+There are 1 + 2 + 3 + 4 = 10of them. This expansion first gives an upper bound. To establish equality,
+the copied Lean proof uses ten explicit labels and an invertible interpolation matrix to show that their
+actual kernel sections span all ten coefficients. Globally these polynomials are affine representatives of
+cubic line bundle sections onCP2, rather than global scalar coordinate functions on projective space.
+For the ball kernel the expansion continues indefinitely:
+K−(z,w ) =
+∞∑
+m=0
+(
+m + 2
+2
+)
+(z·w)m.
+Its positive monomial coefficients supply independent section-space modes of arbitrarily high degree
+in the analytic kernel realization. The corresponding reproducing-kernel Hilbert space is therefore
+infinite-dimensional.
+On either face, two-label invariance preserves the Gram pairings of finite section sums. For example,
+if f = ∑
+jajkwj, then
+∥UQf∥2 =
+∑
+i,j
+aiajKϵ(Qwi,Qwj) =
+∑
+i,j
+aiajKϵ(wi,wj) =∥f∥2.
+For the positive kernel Hilbert spaces, this isometry extends to a unitary map on the completion, with
+inverseUQ−1. That completion argument is distinct from the copied Lean successor theorem, whose
+content carrier is the algebraic section span.
+9.9 Covariance means the construction commutes with coordinates
+Let W be a unitary change of label coordinates. The transported frame is[Wu Wv] =WF , and its
+determinant phase isδ′= detC2(W )δ. The companion recovery just proved therefore reconstructsWv
+from Wu and δ′. The calculated return transforms consistently:
+˜Q = (Wu)(Wv )†−(Wv )(Wu )†=WQW†.
+28
+
+PAGE 29
+x Qx
+Wx WQx
+Q
+˜Q =WQW†
+W W
+Figure 9: Returning and then changing coordinates agrees with changing coordinates and applying the
+transported return.
+Since W†W =I2, we have ˜Q(Wx ) =W (Qx). Figure 9 displays these two equivalent routes.
+The complete event transforms with its frame phase and section content:f ↦→UWf. Indeed,
+UWUQ =U ˜QUW follows from the same square. Covariance is this agreement of the calculated event
+across coordinate choices. The shared stabilizer makes the square valid on both faces, and reciprocal
+reflection ties their kernels together. Thus the one kernel object has two geometric realizations and one
+common return, represented on each face’s own section space.
+10 One archetypal exclusion: the real quadratic kernel
+The four-family comparison can now be read at a glance. Each row tests the same exact-return standard
+through that family’s specified kernel and evaluation law; Appendix C records the precise profiles.
+The real example below shows the mechanism in full, and Appendices A–B give the other integral
+calculations.
+Family What the shared evaluations demand Outcome
+R Power kernels(x·y)p, p≥2: axis comparison
+forces Mp = 0; diagonal reproduction requires(2p
+2
+)
+Mp =p.
+The same mixed moment cannot satisfy both.
+Section pairing fails.
+H Homogeneous norm-cubic profile: after the two-
+coordinate reduction, only the two axis labels
+contribute.
+Those axes give 65/64 where the diagonal re-
+quires 125/64. Section pairing fails.
+O Affine norm-cubic profile: symmetric probes
+force all eight real coordinates to vanish for al-
+most every sample.
+The resulting diagonal is1 where 125/64 is re-
+quired. Section pairing fails.
+C Both signed kernels allow unitary label changes
+in every finite dimension. The event must also be
+the calculated single-pair return with its carried
+unit anchor and trace balance.
+The joint return conditions selectn = 2. Both
+CH2 and CP2 have the reconstructed reproduc-
+tive branch.
+10.1 Test two comparisons using the same unknown sampling
+An exclusion needs one contradiction among requirements of the same event. It does not require every
+individual test to fail. Consider the real kernel
+K(x,y ) = (x·y)2, x,y ∈R2.
+Suppose it reproduces through a common positive measure and arbitrary sample labels(a(ω),b (ω)).
+Integrability of the indicated products is part of reproduction.
+29
+
+PAGE 30
+There is no chosen numerical quadrature here. The sampling spaceΩ, its labelsa(ω),b (ω), and
+its measure may all vary. We suppose that one such choice succeeds, then show that two required
+evaluations demand incompatible values for the same integral. The contradiction therefore applies to
+every choice in this family.
+First comparex =e1 with y =e2. The required value is zero:
+0 =K(e1,e 2) =
+∫
+a2b2 dµ.
+Let M =
+∫
+a2b2 dµ, soM = 0.
+Whythismixedfourthmoment? At thefirstaxis, K(e1, (a,b )) =a2; atthesecond, K((a,b ),e 2) =b2.
+Their product isa2b2. The original axes have zero kernel comparison, so the sampled route between
+them must also give zero.
+10.2 A diagonal comparison needs precisely the missing contribution
+Now require reproduction at the diagonal labelx =y = (1,t ) for all realt:
+∫
+(a +tb)4 dµ= (1 +t2)2.
+Expand both sides:
+∫ (
+a4 + 4ta3b + 6t2a2b2 + 4t3ab3 +t4b4)
+dµ= 1 + 2t2 +t4.
+The coefficient oft2 requires 6M = 2. Together the two evaluations requireM = 0 and M = 1/3,
+which is impossible. The coordinate diagonal equations make
+∫
+a4 and
+∫
+b4 finite; standard product
+bounds then justify integrability of the mixed terms used in the expansion.
+The coefficient six counts the ways of choosing two factorsa and two factorstb from four factors in
+(a +tb)4. On the required diagonal,K((1,t ), (1,t )) = (1 +t2)2, the coefficient is two. Thus the ledger
+for this one unknown moment is
+Required comparison Equation it supplies Consequence
+First axis against second M = 0 No mixed contribution
+Norm of (1,t ) for everyt 6M = 2 M = 1/3
+Checking only one row would miss the conflict. The datum requires the same reproduction to satisfy
+both.
+The mixed moment has two jobs: it must vanish to preserve the comparison of the coordinate axes,
+yet it must be nonzero to reproduce the norm of their sums. The same pairing cannot do both.
+10.3 Why this is not just a special quadratic example
+For every natural degreep≥2, the repository proves a stronger coefficient version. WithL the common
+linear evaluation, two reproductions require
+L
+(
+ap(a +tb)p)
+= 1, L
+(
+(a +tb)2p)
+= (1 +t2)p.
+30
+
+PAGE 31
+Their degree-two coefficients give
+(
+p
+2
+)
+Mp = 0,
+(
+2p
+2
+)
+Mp =p, M p =L(a2p−2b2),
+The first equation forcesMp = 0 and the second then forcesp = 0, contradictingp≥2. Positivity is
+not needed for that general real argument.
+The quaternionic and octonionic examples in Appendices A and B follow the same logic. Several
+evaluations first constrain the sampling; another evaluation then requires an incompatible number:
+H : 65
+64̸= 125
+64 , O : 1 ̸= 125
+64 .
+Those appendices keep the same measure throughout. Their contradictions apply to the specified
+norm-cubic profiles, with arbitrary common positive measures and sampling labels.
+11 Reading the requirements as a single argument
+It is useful to read the result as an intersection of requirements. Passing one test gives a candidate
+permission to continue to the next test. A successful event must satisfy them all on the same carried
+kernel and the same tangent operator.
+Source in the datum or con-
+struction
+Evaluated statement What it controls
+Prior production and kernel
+carriage
+An admitted predecessor returns its
+own carriedK exactly
+One exact event must exist before a
+state can be admitted.
+Exact return of the complex
+comparison profile
+K(Qz,Qw ) = K(z,w ), henceQ†Q =
+I
+Every measured direction and every
+cross-comparison survive.
+The calculated carried pair Q =A + (trA)I, A =uv†−vu† Fixes the event being tested and gives
+Q†=−Q.
+Tangent frame-phase balance trQ = 0, henceQ =A Removes the scalar correction in this
+dimension argument.
+The carried unit anchor ∥u∥= 1 Excludes the zero-dimensional carrier.
+The reconstructed successor
+and inverse
+The next frame gives the sameQ Establishes repeatable forward and
+backward events in the survivor.
+The ladder has two strands. Exact evaluation controls what must be preserved. The construction
+determines the event that must preserve it. They meet at the same matrix and the same carrier.
+31
+
+PAGE 32
+Exact return of the complex profile
+Kϵ,n(Qz,Qw ) = Kϵ,n(z,w )
+Calculated pair return
+and carried trace balance
+Preserve the full Gram form
+Q†Q = I
+Q = uv†−vu†
+image contained inspanC{u,v}
+The full carrier equals the generated pair
+Cn = spanC{u,v}; the lower-dimensional checks given = 2
+One dual kernel object, with the return induced on both faces
+Q2 =−I, Euler interpolation, and recursive section transport
+The diagonal and off-diagonal equations, adjoint identities, trace balance, and pair formula are
+simultaneous requirements. Each excludes a different freedom. The worked counterexamples show what
+would remain if one were omitted. Within the specified four families, the surviving construction is one
+dual kernel object, withCH2 and CP2 as its two inseparable faces. Reciprocal reflection determines
+either kernel from the other. Their sharedU(2) stabilizer carries the same exact return on both faces
+at every recursive event.
+The examples distinguish the conditions: the shear fails metric return; the scalarQ =i fails trace
+balance; two rotation blocks fail single-pair generation; the stationary complementary exponential
+changes the calculated event. Passing the remaining tests does not repair any of these failures.
+Existence is constructive: in dimension two the recovered frame gives aQ preserving both signed
+kernels and regenerating itself at the successor. Exact return on one face already supplies the kernel
+and section return on both; there is no independent choice of the second face’s return matrix. The
+other comparison families cannot supply even the predecessor event required for admission. These two
+directions give selection within the specified four families.
+32
+
+PAGE 33
+A Quaternionic example: the missing mixed contribution
+The obstruction here is a short consistency test for one specified quaternion-valued kernel. A few
+reproduction equations first constrain which samples can contribute. A final equation then asks those
+same samples to produce a value they cannot produce.
+The arithmetic and the comparison rule
+A quaternion has four real components,
+q =a +bi +cj +dk, ¯q =a−bi−cj−dk, |q|2 =a2 +b2 +c2 +d2.
+Conjugation reverses the imaginary components. Multiplying a quaternion by its conjugate gives the
+nonnegative real numberq¯q = ¯qq =|q|2. Thus|q|2 = 0 forces all four components to vanish. Quaternion
+multiplication is associative, although its order matters: in generalpq̸=qp and pq = ¯q¯p.
+The profile to be tested is
+C(q) =|q|2q = (q¯q)q.
+Its squared-norm multiplier is real, so it scales each of the four components equally. This is not the
+ordinary quaternionic powerq3. For a real inputt, however,C(t) =t3.
+Multiplicativity and covariance. Norm multiplicativity and the real, central norm factors give
+C(ab) =|ab|2(ab) =|a|2|b|2(ab) = (|a|2a)(|b|2b) =C(a)C(b).
+In particular, if|a|= 1, thenC(a) =a, so
+C(aq) =aC(q), C (qa) =C(q)a.
+These left and right covariance identities make this cubic compatible with the homogeneous frame
+multipliers used below. They explain the choice within the stated kernel family; they do not establish
+uniqueness among all possible profiles. The ordinary power lacks this multiplicativity: withij =k,
+(ij)3 =k3 =−k, i 3j3 = (−i)(−j) =k.
+Even on complex inputs,|z|2z is notz3: atz =i their values arei and−i, respectively.
+Use homogeneous two-coordinate frames
+η(q) = (1,q ) ( q∈H), η (∞) = (0, 1), k (p,q ) =C
+
+
+1∑
+j=0
+η(p)jη(q)j
+
+.
+The label∞denotes the second homogeneous axis. It is an actual label included in the test, rather
+than a limit omitted from sampling. Writing out the two-term pairing gives
+k(p,q ) =C(1 +p¯q), p,q finite,
+k(p,∞) =C(p), k (∞,q ) =C(¯q),
+k(∞,∞) = 1.
+In particular,k(0,q ) =k(q, 0) = 1 for finiteq, whereask(0,∞) =k(∞, 0) = 0.
+33
+
+PAGE 34
+One sampling system must satisfy every probe equation
+Set h = 1/2 and choose the four probes
+(p0,p 1,p 2,p 3) = (0,h,−h,∞), P ab(q) =k(pa,q )k(q,pb).
+Here Pab is the actual quaternionic product in the displayed order. Letωrange over an arbitrary
+sampling spaceX, with positive measureµ, sample labelq(ω), and scalar weightw(ω)≥0. Suppose
+the weighted products are integrable and
+∫
+X
+w(ω)Pab(q(ω)) dµ(ω) =k(pa,pb) (0 ≤a,b≤3). (26)
+The sameX,µ,q, andw occur in every equation. Choosing a different weight or measure for each pair
+would remove the consistency condition being tested. No total mass is prescribed in advance.
+The proof uses only the following entries of this common system:
+Probe pair Required value Role in the calculation
+(0, 0) 1 Fixes the origin-channel integral.
+(0,h ), (0,−h) 1 , 1 Their sum removes odd terms.
+(∞,∞) 1 Fixes the second-axis integral.
+(h,h ) 125 /64 Tests the remaining diagonal.
+Taking real parts commutes with these integrals because it is a linear map on the four real components.
+We take the real part of each complete productPab; we do not replace it by the product of the real
+parts.
+Step 1: symmetric probes expose a nonnegative excess
+For a finite sample writea = Req and r2 =|q|2. Sinceh is real,q¯h =hq, and
+|1±hq|2 = 1±2ha +h2r2, ReC(1±hq) = (1±2ha +h2r2)(1±ha).
+For a general realt, the last expression expands as
+ReC(1 +tq) = 1 + 3ta +t2r2 + 2t2a2 +t3ar2.
+Replacing t by−t flips exactly the odd powers. Adding the two readings therefore cancels the linear
+and cubic terms without assuming that the sample distribution is symmetric:
+ReC(1 +hq) + ReC(1−hq) = 2 + 4h2a2 + 2h2r2 = 2 +a2 + 1
+2r2.
+For finite samples the origin factor inP01 and P02 is one. At infinity it is zero. Consequently, on the
+entire label set,
+ReP01(q) + ReP02(q)−2 ReP00(q) =e(q), e (q) =
+{
+(Req)2 + 1
+2|q|2, q ∈H,
+0, q =∞.
+For a finiteq =a +bi +cj +dk, this excess is explicitly
+e(q) = 3
+2a2 + 1
+2b2 + 1
+2c2 + 1
+2d2.
+The excess is nonnegative; among finite labels, only the origin makes it zero.
+34
+
+PAGE 35
+Step 2: zero total excess confines contributing samples
+Multiply the identity by the common weight and integrate. The three required values are all one, so
+∫
+X
+w(ω)e(q(ω)) dµ(ω) = 1 + 1−2 = 0.
+This integrand is integrable: it is the displayed linear combination of three integrable real parts. Thus
+no separate moment assumption has been inserted to justify the calculation.
+For intuition, a finite sampling rule would give∑
+jmjwje(qj) = 0, withmj,wj,e (qj)≥0. Every
+term with positive sampling mass and positive weight must then have zero excess. There is no negative
+term that can cancel it. The integral version says exactly thatwe(q) = 0 almost everywhere. Here
+“almost everywhere” allows an exceptional set ofµ-measure zero; changing an integrable function there
+does not change its integral.
+Therefore, except on such an exceptional set, eitherw = 0, or the sample label is0 or∞. Zero-weight
+samples may retain any label, but contribute nothing to every equation. This is the precise sense in
+which the weighted sampling is confined to two axes. It is an almost-everywhere statement, not a claim
+about topological support.
+Step 3: the surviving axes give an incompatible diagonal
+Evaluate the products at those two surviving labels:
+q ReP00(q) Re P11(q) Re P33(q)
+0 1 1 0
+∞ 0 1 /64 1
+The 1/64 entry isC(h)C(h) = (1/8)2, becausek(h,∞) =k(∞,h ) =C(h). Reading across either row
+gives ReP11 = ReP00 + ReP33/64. At a zero-weight sample the weighted version holds automatically.
+Hence almost everywhere,
+w ReP11 =w ReP00 + 1
+64w ReP33.
+Using the origin and infinity diagonal equations in the same system,
+∫
+X
+w ReP11 dµ= 1 + 1
+64 = 65
+64.
+But the required marker diagonal, evaluated directly from the kernel, is
+k(h,h ) =C(1 +h2) = (1 +h2)3 =
+(5
+4
+)3
+= 125
+64 .
+Thus the equations require65/64 = 125/64, an exact contradiction. The discrepancy is the missing
+mixed contribution:
+(1 +h2)3 = 1 + h6
+  
+two-axis
+contribution
++ 3 h2 + 3h4
+  
+missing mixed contribution
+60/64 at h=1/2
+.
+The earlier comparisons eliminate all contributing finite samples away from zero, while the last
+comparison still demands this mixed part.
+35
+
+PAGE 36
+Why arbitrary ambient samples cannot evade the test
+The preceding calculation also applies to the specified homogeneous kernel on any finite carrierHd
+with d≥2:
+K(u,v ) =C
+( d∑
+ℓ=1
+uℓ¯vℓ
+)
+.
+Insert η(p) into two distinct coordinate slots, putting zeros in the other slots, and call the resulting
+probe E(p). An arbitrary sampley∈Hd still has all its coordinates. These particular probes read only
+the two selected components(α,β). Factor that pair using aleft quaternionic multiplier:
+(α,β) =ση(q), (σ,q) =
+{
+(α,α−1β), α̸= 0,
+(β,∞), α = 0.
+When both components vanish, the second case givesσ= 0 and still represents the pair exactly. No
+sample is discarded.
+Quaternionic norm multiplicativity givesC(rs) =C(r)C(s), andC(¯s) =C(s). Conjugation reverses
+the order in the first contraction, so the two kernel factors are
+K(E(p),y ) =k(p,q )C(σ), K (y,E (r)) =C(σ)k(q,r ).
+Associativity now allows the adjacent scale factors to combine:
+K(E(p),y )K(y,E (r)) = [k(p,q )C(σ)] [C(σ)k(q,r )]
+=k(p,q )[C(σ)C(σ)]k(q,r )
+=|σ|6k(p,q )k(q,r ).
+HereC(σ)C(σ) =|C(σ)|2 =|σ|6 is a nonnegative real number. This reduction is an identity of complete
+quaternionic products, before any real-part readout.
+For every original sampley(ω), use its resultingq(ω) and w(ω) =|σ(ω)|6 in (26). The sampling
+space and measure remain exactly the original X and µ. The distinct insertion slots also give
+K(E(p),E (r)) = k(p,r ), so both sides reduce to the equations already contradicted. Transverse
+coordinates are unrestricted; the chosen probes have zero coefficients on them. This argument does not
+restrict a measure to a projective line. Its scope is the stated homogeneous norm-cubic kernel, not all
+possible quaternionic kernels.
+36
+
+PAGE 37
+B Octonionic example: all eight sampling coordinates are forced to
+zero
+Here a similar symmetric-probe calculation tests the specified affine octonion-valued kernel. The probes
+occupy a real line, but every sample is allowed to range through all eight real coordinates. Write
+q =a +
+7∑
+j=1
+vjej, ¯q =a−
+7∑
+j=1
+vjej, |q|2 =a2 +
+7∑
+j=1
+v2
+j.
+Thus the norm is zero precisely when all eight coordinates are zero. The comparison rule is
+K(x,y ) =|1 +xy|2(1 +xy).
+The real squared-norm factor scales the octonion componentwise. The norm-cubic explanation in
+Appendix A also givesC(ab) =C(a)C(b) for octonions: norm multiplicativity and real, central norm
+factors suffice for this binary identity. It requires no reassociation of octonion products. Octonion
+multiplication is not generally associative. We retain the stated binary product in the reproduction
+equation: ∫
+X
+[K(x,q (ω))K(q(ω),y )] dµ(ω) =K(x,y ). (27)
+One positive measureµand one sample mapq must serve every pair, with integrability of the indicated
+products. No symmetry of the samples or of the measure is assumed. The following four pairs suffice:
+(0, 0), (0,h ), (0,−h), (h,h ), whereh = 1/2.
+Step 1: the origin determines the total sampling mass
+For every octonionq, direct evaluation givesK(0,q ) =K(q, 0) = 1. The first three equations therefore
+become ∫
+X
+1 dµ= 1,
+∫
+X
+K(q,h ) dµ= 1,
+∫
+X
+K(q,−h) dµ= 1.
+The first identity fixes unit mass; this is a consequence of the origin equation, not a normalization
+assumed beforehand. In the next two equations the origin factor is the multiplicative identity, so the
+actual reproduction product reduces to the displayed section.
+Step 2: the two real probes expose every sample coordinate
+For realt, multiplication byt scales all eight coordinates, soq¯t =tq. Putr2 =|q|2. Directly in real
+coordinates,
+|1 +tq|2 = 1 + 2ta +t2r2, ReK(q,t ) = (1 + 2ta +t2r2)(1 +ta).
+Att =±h this reads
+ReK(q,±h) = 1±3
+2a + 1
+4r2 + 1
+2a2±1
+8ar2.
+Adding the two readings cancels the terms that change sign. After subtracting their common baseline
+of two, the remaining signal is
+ReK(q,h ) + ReK(q,−h)−2 = 1
+2r2 +a2 = 3
+2a2 + 1
+2
+7∑
+j=1
+v2
+j.
+Although the probes are real, their response contains the squares ofall seven imaginary components
+through r2. At fixeda, any nonzero imaginary component increases this nonnegative expression.
+37
+
+PAGE 38
+Taking real parts of the three integrated equations and combining them therefore gives
+∫
+X
+
+ 3
+2a2 + 1
+2
+7∑
+j=1
+v2
+j
+
+ dµ= 1 + 1−2 = 0.
+The expression is integrable because it is a linear combination of the integrable sections already used.
+As in the quaternionic example, a nonnegative integral can vanish only if its integrand vanishes almost
+everywhere. Every coefficient of every square is strictly positive, soa = v1 =···= v7 = 0 almost
+everywhere. Thusq(ω) = 0 almost everywhere with respect to this same measure.
+Step 3: the confined samples fail the marker diagonal
+On those almost-everywhere zero samples,K(h,q )K(q,h ) = K(h, 0)K(0,h ) = 1. Consequently the
+last equation in (27) requires
+K(h,h ) =
+∫
+X
+[K(h, 0)K(0,h )] dµ=
+∫
+X
+1 dµ= 1.
+Its direct value is instead
+K(h,h ) = (1 +h2)3 =
+(5
+4
+)3
+= 125
+64 .
+The same sampling system would have to satisfy1 = 125/64. The chain is therefore: the origin
+fixes mass, the symmetric probes confine samples to zero, and the marker diagonal contradicts that
+confinement.
+All eight sampling coordinates were retained throughout. No measure was restricted to a real line or
+a quaternionic subalgebra. Real parts were taken only after forming the actual reproduction equations;
+no step replaced a product’s real part by a product of real parts or reassociated a three-factor octonion
+product. The stated affine norm-weighted cubic profile fails because the same common pairing cannot
+satisfy these four reproduction equations together.
+C Precise comparison class and Lean correspondence
+The explanatory calculations concern the same profiles as the selection manuscript:
+Family Kernel Return tested
+R (x·y)p, p∈N, p≥2, at least two coordinates Common point evaluation; the coefficient ob-
+struction holds for everyp≥2.
+H C(∑
+axaya) on Hd, d≥2; C(q) =|q|2q Ordered point convolution with arbitrary com-
+mon positive measure and sampling labels.
+O C(1 +xy) on the fullO carrier Ordered point convolution with arbitrary com-
+mon positive measure and sampling labels.
+C (1 +ϵz·w)ϵ(n+1), both signs Calculated pair-generated pullback with a car-
+ried unit anchor and trace balance for the same
+return.
+Within this class the first three families have empty admitted domains. For each complex sign,
+nonempty admission and a reproductive branch are possible exactly atn = 2. Admission supplies a
+38
+
+PAGE 39
+predecessor event, so a contradiction at one exact event already excludes admission. The dimension-two
+successor supplies the converse existence result.
+The copied theorem ActualGeneratedCarrier.pair_span_eq_top_of_actual_output obtains full
+pair-span exhaustion without trace balance: the trace-shifted nonzero quadratic first forces the pair
+block A to be nonsingular. This note uses the shorter trace-balanced argument. Trace balance remains
+part of the exact dimension-two selection statement and excludes the one-dimensional candidate.
+The matrix examples in the main text explain the role of individual conditions. A shear, or a
+four-dimensional block rotation, passes some tests but not the full construction. These are diagnostic
+examples, not counterexamples to the full selection theorem.
+The selection sources in the first table below were checked against the copied geometric Lean tree
+under research/hilbert-polya/Drk/Papers/NoFreeParameters/. This is the October 23, 2026 reduced
+paper-support source, preserved in research baseline commitd581743 on October 24. The copied 54
+geometric modules match that clean snapshot. All 20 cited declaration or structure entries in that table
+also match their corresponding declaration or structure blocks in the fullfpl/v2 working tree checked
+on October 27, 2026 (HEAD930f793), after removing comments and normalizing whitespace. This
+checks source identity; the build provenance remains the copied baseline. Names below are relative to
+their modules.
+Explanation Supporting declaration
+Admission supplies the predecessor ClosureProposal.AdmittedDomain.prior (in the closure interface)
+The constructor evaluates the
+carried kernel
+GlobalReturnSelection.returnedKernel;
+ActualGeneratedCarrier.kernel_return_of_actual_output
+Exact event forces unitarity ActualGeneratedCarrier.unitary_of_actual_output
+The same event givesQ2 = −I ActualGeneratedCarrier.quadratic_of_actual_output
+Trace removes the correction CommutatorSelection.balanced_generator_eq_pairBlock
+Pair block has two-vector range CommutatorSelection.pairBlock_image_mem
+Full generated carrier ActualGeneratedCarrier.pair_span_eq_top_of_actual_output
+Recovered generator and unique
+phase
+SelectedGeneratorIdentification.selected_admitted_identification
+Dimension iff two ConstructedSelection.unit_trace_admission_iff_dimension_two;
+ConstructedSelection.unit_trace_branch_iff_dimension_two
+Euler and the actual event HamiltonianReturn.actual_exponential_formula;
+HamiltonianReturn.actual_exponential_return
+Return regenerated at the
+successor
+HamiltonianReturn.actual_hamiltonian_regenerated
+Real family RealHomogeneousPowerObstruction.no_linear_reproduction;
+RealHomogeneousPowerReturn.admitted_empty
+Quaternionic weighted
+contradiction
+QuaternionicCompactNormCubic.no_weighted_reproduction;
+QuaternionicCompactFrameRestriction.no_ambient_reproduction
+Octonionic measure contradiction OctonionicWeightedCubicMeasure.no_positive_reproducing_measure
+Combined selection certificate ConstructedCandidateExclusion.compact_four_family_certificate
+The duality and simultaneous-return explanation uses the additional current-tree modules under
+Drk/Papers/NoFreeParameters/ , verified on October 28, 2026. They are separate from the copied
+geometric baseline just described. The following table records the new connections used in Section 9.
+Explanation Supporting declaration
+Either kernel determines its dual KernelCompactDuality.dual_dual; KernelCompactDuality.dual_kernel;
+KernelCompactDuality.kernel_determined_by_dual
+Duality commutes with coordinate
+transport
+KernelCompactDuality.dual_coordinateTransport;
+KernelCompactDuality.dual_invariant_iff
+39
+
+PAGE 40
+Explanation Supporting declaration
+Common stabilizer; reversed
+tangent bracket
+CompactDualLieAlgebra.H_shared;
+CompactDualLieAlgebra.stabilizer_tangent_commutator;
+CompactDualLieAlgebra.tangent_commutator_sign
+One exact return forces both face
+actions
+ConstructedDualReturn.signed_matrixStabilizers_eq;
+ConstructedDualReturn.both_kernel_sections_of_one_return
+Admission supplies simultaneous
+return
+ConstructedDualReturn.admitted_constructor_returns_both;
+ConstructedDualReturn.recursive_dual_return
+One specified output determines
+its dual and rule
+ConstructedDualUniqueness.specified_output_determines_dual;
+ConstructedDualUniqueness.dual_rule_exists_unique
+Unique family obeys the duality
+relation
+ConstructedDualUniqueness.exists_unique_specified_family;
+ConstructedDualUniqueness.specifiedFamily_dual
+The recorded makecheck run passed all 410 check targets and revalidated 4,215 theorem reports
+using only the standard Lean axioms. Source hashes and validation details are recorded inchecks
+/compact-dual-determination.json . The simultaneous action proved here is the common matrix’s
+preservation of both kernels and transport of their respective kernel sections; each face retains its own
+section carrier, as Equation (23) makes explicit.
+The source manuscript isDimension selection and recurrent unitary dynamics in a reproducing-
+kernel model, in papers/no-free-parameters/revisions/2026-10-19-fixed-point-law/main.tex .
+Its geometry section derives the comparison metric and measure relationship used in Section 3; its
+exclusion appendix gives the integral calculations expanded here. This explanatory note adds no Lean
+assumptions or changes to the formalization.
+40

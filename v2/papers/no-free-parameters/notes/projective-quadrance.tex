@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.86in,top=.73in,bottom=.77in,footskip=.34in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,fancyhdr}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{tealtext}{HTML}{12645D}
+\definecolor{amber}{HTML}{985019}
+\definecolor{axis}{HTML}{9DADB5}
+\usepackage[colorlinks=true,urlcolor=tealtext]{hyperref}
+\hypersetup{pdftitle={What survives a projective quarter-turn?},pdfsubject={A worked example from the Distinguished Reproducing Kernel}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily\color{tealtext}Distinguished Reproducing Kernel}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\subhead}[1]{\par\medskip{\sffamily\bfseries\large\color{tealtext}#1}\par\nopagebreak}
+\newcommand{\pagetitle}[1]{{\sffamily\bfseries\fontsize{22}{27}\selectfont #1\par}}
+\newcommand{\CP}{\mathbb C\mathrm P}
+\newcommand{\CH}{\mathbb C\mathrm H}
+\newcommand{\chartaxes}{%
+  \path[use as bounding box] (-.96,-.88) rectangle (1.18,.60);
+  \draw[axis,->] (-.82,0)--(1.03,0);
+  \draw[axis,->] (0,-.78)--(0,.51);
+  \node[font=\scriptsize,tealtext,above left,inner sep=2pt] at (0,0) {$A$};
+  \fill[tealtext] (0,0) circle (2pt);}
+\newcommand{\oldmarker}{\draw[amber,thick,fill=white] (.72,0) circle (2.4pt);}
+\newcommand{\panel}[3]{\begin{minipage}[t]{.319\linewidth}\centering
+  {\small\sffamily\bfseries #1}\par\vspace{1pt}
+  \begin{tikzpicture}[x=1.65cm,y=1.65cm,>=Stealth]\chartaxes #2\end{tikzpicture}\par
+  {\small #3}\end{minipage}}
+\begin{document}
+\pagetitle{What survives a projective quarter-turn?}
+{\large A worked example in the complex projective plane \(\CP^2\)}
+
+Place two markers, \(A\) and \(B\). How can we tell when someone has rewritten
+their coordinates, when a motion carries their relationship intact, and when
+that relationship changes? One fraction lets us test all three cases.
+
+\subhead{Read the fraction directly from the coordinates}
+In \(\CP^2\) a point is a complex line through the origin in \(\mathbb C^3\).
+The brackets in \(B=[1:0:2]\) mean that any nonzero multiple of the vector
+\(b=(1,0,2)\) represents the same point. Take \(A=[0:0:1]\), the line along
+the third coordinate. How much of \(b\)'s squared length lies outside \(A\)?
+
+\begin{center}
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[x=1.30cm,y=1.30cm,>=Stealth]
+  \draw[axis,->] (0,-.1)--(0,2.65) node[above,ink,font=\small] {line \(A\)};
+  \draw[axis,->] (-.13,0)--(1.55,0);
+  \draw[tealtext,line width=1.8pt,->] (0,0)--(0,2);
+  \draw[amber,line width=1.8pt,->] (0,2)--(1,2);
+  \draw[ink,thick,->] (0,0)--(1,2);
+  \draw[axis] (0,1.83)--(.17,1.83)--(.17,2);
+  \node[tealtext,left] at (0,1) {\(2\)};
+  \node[amber,above] at (.55,2) {\(1\)};
+  \node[right,font=\small] at (1.02,2) {\(b\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.61\linewidth}
+The component along \(A\) has length \(2\). The perpendicular component
+has length \(1\). The total squared length is \(2^2+1^2=5\). The fraction
+outside \(A\) is therefore
+\[
+  q(A,B)=\frac{1^2}{2^2+1^2}=\frac15.
+\]
+This is the \emph{projective quadrance} between the two markers. The
+drawing shows the two real coordinate directions used by this representative.
+\end{minipage}
+\end{center}
+
+\subhead{Try three operations on the same starting pair}
+To draw the markers as points on a chart, divide the first two coordinates
+by the third. Now \(A\) sits at \((0,0)\) and \(B\) at \((1/2,0)\).
+The open circle marks \(B\)'s starting position in each panel.
+
+\begin{center}
+\panel{Rewrite the coordinates}{\oldmarker
+  \node[above,font=\scriptsize,amber] at (.72,.04) {$B$};}
+  {\([2:0:4]=[1:0:2]\)\\[2pt]\(q=4/20=1/5\)}
+\hfill
+\panel{Turn both markers}{\oldmarker
+  \draw[amber,thick,->] (.72,-.05) arc[start angle=-4,end angle=-83,radius=.72];
+  \fill[amber] (0,-.72) circle (2.5pt);}
+  {\(B\) goes to \([0:-1:2]\)\\[2pt]\(q=1/(4+1)=1/5\)}
+\hfill
+\panel{Move \(B\) onto \(A\)}{\oldmarker
+  \draw[amber,thick,->] (.62,-.12)--(.09,-.12);
+  \draw[amber,thick] (0,0) circle (3.7pt);}
+  {Both lie at \([0:0:1]\)\\[2pt]\(q=0/1=0\)}
+\end{center}
+
+In the middle panel the turn fixes \(A\) and swings \(B\)'s sideways
+component onto the other axis. The marker really moves. Its fraction
+outside \(A\) stays \(1/5\). In the last panel that fraction falls to zero.
+Rescaling the coordinates cannot turn that zero back into \(1/5\).
+
+\newpage
+\pagetitle{What the kernel reads}
+The first page measured the fraction \emph{outside} \(A\). The fraction
+\emph{along} \(A\) is \(1-q=4/5\). This is the quantity that enters the
+compact kernel.
+
+\subhead{From a projection to a cubic overlap}
+For representatives \(a,b\), write \(a^\dagger b=\sum_j\overline{a_j}b_j\)
+for their Hermitian inner product. The dagger conjugates the entries and
+turns a column into a row. The fraction of squared length along \(A\) is
+\[
+ 1-q(A,B)=\frac{|a^\dagger b|^2}{(a^\dagger a)(b^\dagger b)}.
+\]
+In our example \(a^\dagger b=2\), \(a^\dagger a=1\), and \(b^\dagger b=5\).
+Multiplying either representative by \(c\ne0\) multiplies the numerator
+and denominator by the same \(|c|^2\).
+
+The compact face of the Distinguished Reproducing Kernel (DRK) uses cubic
+sections. Its homogeneous kernel is \(K_+(a,b)=(b^\dagger a)^3\).
+Divide the squared magnitude of the comparison by the two self readings
+to obtain the squared normalized overlap
+\[
+ P_+(A,B)=
+ \frac{|K_+(a,b)|^2}{K_+(a,a)K_+(b,b)}
+ =(1-q(A,B))^3
+ =\left(\frac45\right)^3=\frac{64}{125}.
+\]
+This gives \(64/125\) in each of the first two panels.
+In the third panel the section is compared with itself, so the reading is \(1\).
+
+\subhead{One carried turn on the two faces}
+In the chosen frame the reproductive event acts on chart labels by
+\(J(z_1,z_2)=(z_2,-z_1)\). Thus \(w=(1/2,0)\) goes to \((0,-1/2)\),
+while the origin stays fixed. Both markers lie in the region shared by
+the compact projective chart and the complex hyperbolic ball.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{@{} l l c c @{}}
+\toprule
+Face & Squared overlap with the origin & Before & After\\
+\midrule
+Compact \(\CP^2\) & \((1+\|w\|^2)^{-3}\) & \(64/125\) & \(64/125\)\\
+Noncompact \(\CH^2\) & \((1-\|w\|^2)^3\) & \(27/64\) & \(27/64\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each face assigns its own reading. The same motion preserves both. In fact
+\((Jw)^\dagger(Jz)=w^\dagger z\) for every pair of chart labels in the
+domain. Substitution into \(K_\epsilon(z,w)=(1+\epsilon w^\dagger z)^{3\epsilon}\)
+gives the full complex identity
+\[
+ K_\epsilon(Jz,Jw)=K_\epsilon(z,w),\qquad \epsilon\in\{-1,+1\}.
+\]
+Quadrance gives one measurable check on the motion. Exact return preserves
+every kernel value, including its phase wherever the value is nonzero. The
+construction also carries the frame and sections used in the next event.
+
+\vfill
+{\footnotesize\textit{Geometric source.} N.\,J. Wildberger,
+\href{https://web.maths.unsw.edu.au/~norman/papers/AffineProjArXiV.pdf\#page=12}{\textit{Affine and Projective Universal Geometry}}, p.~12.
+His projective quadrance uses a symmetric bilinear form. Here its
+Hermitian analogue measures separation on the compact face.}
+
+\newpage
+\pagetitle{Why one and three dimensions fail}
+The \(1/5\) reading already fits inside a projective line: both original
+markers have zero second coordinate. The same pair also fits inside
+\(\CP^3\) by adjoining a zero coordinate. Measuring this pair alone leaves
+all three dimensions possible. What selects two is the rule that must act
+on \emph{every} tangent direction and produce the next event.
+
+\subhead{Three requirements on the same matrix}
+In \(\CP^n\), a chart label has \(n\) complex coordinates and the tangent
+matrix \(Q\) has size \(n\times n\). Exact return of nearby kernel
+comparisons requires \(Q^\dagger Q=I\): every direction must retain
+its length. Preserving the carried determinant phase gives
+\(\operatorname{tr}Q=0\), since the frame flow has determinant
+\(\det e^{tQ}=e^{t\operatorname{tr} Q}\) throughout the motion.
+With that balance, the two carried directions \(u,v\) generate the action
+\[
+ Qx=u(v^\dagger x)-v(u^\dagger x).
+\]
+The two parentheses are readings of the incoming direction \(x\).
+The only directions the rule can return are combinations of \(u\) and \(v\).
+
+\subhead{\(\CP^1\): one phase has no partner}
+A one-dimensional tangent matrix has one entry, \(Q=[a]\). Length
+preservation requires \(|a|=1\). Trace balance requires \(a=0\).
+For example, \(Q=[i]\) would make a perfect quarter-turn. But its
+interpolating frame has determinant \(e^{it}\), so its phase advances
+with no other entry to balance it.
+
+\subhead{\(\CP^3\): the third direction is measurable}
+Whatever the carried pair, choose a unit tangent vector \(x\) perpendicular
+to both. Then \(u^\dagger x=v^\dagger x=0\), so the rule sends \(x\)
+to zero. Its squared length would have to be both \(1\) and \(0\).
+For the coordinate pair \(u=e_1,v=e_2\), the action is
+\[
+ Q=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},
+ \qquad Qe_3=0 .
+\]
+We can see the loss with the fraction from page~1. Take the origin
+\([0:0:0:1]\) and a marker \([0:0:1:2]\), half a chart unit along the
+third axis. Their quadrance is \(1/5\). Applying this matrix to the chart
+labels sends both to the origin. Their quadrance becomes \(0\), exactly
+as in the last panel. Even an arbitrarily small displacement \(t e_3\)
+loses its positive quadrance \(t^2/(1+t^2)\) for real \(t\ne0\).
+
+Could the third direction simply stay still? Replacing the bottom-right
+zero by \(1\) would keep \(e_3\), but the pair formula gives exactly zero
+there. Such a replacement would introduce an additional action.
+
+\subhead{\(\CP^2\): the same pair reaches every direction}
+Take \(u=e_1,v=e_2\). The pair gives
+\(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+the turn on page~1. Its trace vanishes and \(J^\dagger J=I_2\).
+Its frame flow has determinant one. The carried frame advances from
+\(I_2\) to \(J\); computing the generator in that advanced frame gives
+\(J J J^\dagger=J\). The sections move with their labels, so the next
+event has the same rule available.
+
+\end{document}

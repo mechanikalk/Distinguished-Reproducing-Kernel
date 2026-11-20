@@ -5,6 +5,11 @@
   and deposited MD5 verified September 18, 2026.
 - [Local TeX companion](tex/no-free-parameters-hybrid.tex), recovered from the
   archived June 8 selection-state snapshot; not a deposited TeX source.
+- [Revised working paper](revisions/2026-10-19-fixed-point-law/main.tex),
+  rewritten October 20, 2026: the compact-dual DRK candidate, its complete
+  reproductive event, kernel-derived metric and connection, and the current
+  four-family selection theorem.
+  [Revision notes](revisions/2026-10-19-fixed-point-law/README.txt).
 - [Claims](claims.md), [Lean plan](lean.md), [C7 dimension theorem](c7-selection.md),
   [direct C1–C6 selection investigation](../../docs/c1-c6-selection.md).
 - [Current acceptance and elimination tests](lean.md#global-acceptance-and-elimination-tests),

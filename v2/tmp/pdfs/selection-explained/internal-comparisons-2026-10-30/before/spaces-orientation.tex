@@ -1,0 +1,273 @@
+\section{From consistent measurements to exact return}
+\label{sec:spaces}
+
+Evaluation must reproduce the relationships that define the configuration
+being evaluated. A directly measured volume must agree with the volume
+calculated from its edges. A reconstructed comparison must agree with
+the direct comparison. These agreements must hold together through one
+rule. Restoring one reading by an independently chosen correction does
+not establish that the other relationships have survived.
+
+\subsection{One region, several related measurements}
+
+Start with a cube of edge length $L$. Its face area $A$ and volume
+$V_{\rm cube}$ are related to that length by
+\[
+ A=L^2,\qquad V_{\rm cube}=L^3.
+\]
+These are three readings of one geometry. Measuring the volume directly
+must agree with calculating it from the edges. If a rule transports the
+cube while scaling every edge by a positive factor $r$, those readings
+must change together:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Reading & Before transport & After uniform scaling\\
+\midrule
+Edge length & $L$ & $rL$\\
+Face area & $L^2$ & $r^2L^2$\\
+Volume & $L^3$ & $r^3L^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, doubling every edge multiplies each face area by four and
+the volume by eight. A rule that instead reports twice the area and
+twice the volume disagrees with its own length measurements. The ratios
+$A/L^2$ and $V_{\rm cube}/L^3$ expose the disagreement without an
+external ruler.
+
+Writing the three original edges as $a=b=c=L$ also makes the
+relational requirement explicit:
+\[
+ \frac ab=\frac ac=\frac bc=1,\qquad abc=L^3.
+\]
+Evaluating that same cube must recover these relationships. A correct
+volume alone does not establish that the side ratios are correct.
+
+The cube is an elementary Euclidean example. In curved geometry, the
+metric supplies the local length rule and determines the corresponding
+area and volume elements. The same principle applies: these readings
+must describe one geometry. Consistent expansion satisfies this principle;
+it does not, by itself, establish exact return.
+
+\subsection{Preserving area does not preserve every comparison}
+
+Take a unit square. Stretch its horizontal direction by two and compress
+its vertical direction by one half:
+\[
+ (x,y)\longmapsto(2x,y/2),\qquad
+ R=\begin{pmatrix}2&0\\0&1/2\end{pmatrix}.
+\]
+The resulting rectangle still has area $2\times(1/2)=1$, but its two
+edge lengths are now $2$ and $1/2$. It passes the area test and fails
+the length test. Its edge ratio has changed from $1$ to $4$; if these
+are the evaluated lengths of the original square, the same
+configuration has not been recovered.
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,font=\small,>=Latex]
+ \draw[thick,fill=MidnightBlue!10] (0,0) rectangle (1,1);
+ \node[below] at (0.5,0) {$1$};
+ \node[left] at (0,0.5) {$1$};
+ \node[above] at (0.5,1.15) {Area $1$};
+ \draw[->,thick] (1.5,0.5)--(2.5,0.5);
+ \draw[thick,fill=BurntOrange!15] (3,0.25) rectangle (5,0.75);
+ \node[below] at (4,0.25) {$2$};
+ \node[right] at (5,0.5) {$1/2$};
+ \node[above] at (4,1.15) {Area $1$};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:opening-area}
+\small Figure~\thefigure. The same area can carry different lengths.
+One preserved quantity does not establish exact geometric return.
+\end{minipage}
+\end{center}
+In real coordinates, the absolute determinant of a matrix gives its
+volume factor, while inner-product preservation tests lengths and angles.
+This example explains why those conditions have different jobs and
+must be checked together.
+
+The same failure occurs in the cube when evaluation gives
+\[
+ (a',b',c')=(2L,L/2,L).
+\]
+Its volume is still $a'b'c'=L^3$, while its side ratios are
+\[
+ \frac{a'}{b'}=4,\qquad \frac{a'}{c'}=2,\qquad
+ \frac{b'}{c'}=\frac12.
+\]
+Multiplying all three readings by one positive normalization factor
+$r$ cannot restore the cube:
+\[
+ \frac{ra'}{rb'}=\frac{a'}{b'},\qquad
+ \frac{ra'}{rc'}=\frac{a'}{c'},\qquad
+ \frac{rb'}{rc'}=\frac{b'}{c'}.
+\]
+Scalar normalization leaves the distorted ratios intact. A correction
+would have to act differently in different directions, and must itself
+be accounted for by the evaluation rule.
+
+\subsection{Why exact return matters under repetition}
+
+Geometric consistency asks whether different readings agree with one
+another. Exact return also asks whether reconstructing the comparison
+rule recovers that same rule. Imagine that each completed reconstruction
+of a nonzero comparison reading leaves the same positive residual
+factor $q$. After $N$ repetitions, the reading would be
+\[
+ d_N=q^N d_0.
+\]
+For $q>1$ its magnitude grows without bound; for $0<q<1$ it tends to
+zero. A gain of just $1.01$ per reconstruction becomes approximately
+$2.70$ after one hundred repetitions. If the mismatched reading were
+a length, its inferred area and volume would drift by the second and
+third powers of that factor.
+
+Suppose that each completed evaluation leaves the same unequal stretch
+in its output and passes that output to the next evaluation. After $N$
+repetitions, the cube's reported edges become
+\[
+ (a_N,b_N,c_N)=(2^N L,2^{-N}L,L).
+\]
+Every volume check still gives $a_Nb_Nc_N=L^3$, but
+$a_N/b_N=4^N$. One direction grows without bound and another shrinks
+toward zero in the evaluated geometry. This is accumulating distortion
+despite a perfectly stable total volume.
+
+This is a failure to recover the same comparison, even though the
+underlying content need not have undergone any such expansion or
+contraction. Dividing out the discrepancy after every step introduces
+a compensating operation. Changes within a reconstruction may cancel
+exactly; the failure is a factor left over at its completion. Exact
+reproduction requires the carried rule and its pairing to perform the
+reconstruction correctly themselves.
+The integration weights must solve the common reproduction equations;
+their multiplier is not a free adjustment between events.
+
+Write $K$ for the kernel that records these comparisons. Exact return
+requires $K_{\rm out}=K$, while allowing the carried content to move.
+The repeated-gain example illustrates a fixed residual mismatch; it
+does not identify a change of units with physical growth. Nor does
+multiplying $K$ by a constant automatically rescale its local metric:
+Section~\ref{sec:metric} explains the distinct roles of comparison
+values, distance, and measure.
+
+\begin{takeaway}
+Different ways of reading the same content must agree. Reconstructing
+the comparison rule must recover that agreement without accumulating
+an extra factor. The content can change; the rule relating its readings
+must return.
+\end{takeaway}
+
+\subsection{Corrections must belong to the reproductive rule}
+
+A change of basis or a normalization can be part of a faithful
+calculation. Its effect on the complete evaluation must be specified
+and accounted for by the same rule. Choosing an extra adjustment after
+a failed return changes the operation being tested.
+
+For example, the stretched-square calculation has a different meaning
+if $x'=2x$ and $y'=y/2$ are merely new coordinates for the same
+displacement. The original squared length is then written
+\[
+ x^2+y^2=\frac{x'^2}{4}+4y'^2.
+\]
+The factors $1/4$ and $4$ are determined by the coordinate change.
+They keep every evaluated length unchanged. Using $x'^2+y'^2$ instead
+would assign a different geometry. Thus a consistent basis change
+transports the distance rule along with the coordinates; it does not
+give an independent freedom to choose a metric that conceals a failed
+comparison. The matrix tutorial makes this distinction explicit.
+
+Normalization has an equally concrete test. Dividing a signal by its
+norm retains its direction but removes its magnitude from that
+normalized signal. If the magnitude is among the required readings,
+the complete calculation must retain and recover it. Normalizing one
+output, or its volume, cannot establish that all required ratios,
+angles, overlaps, and amplitudes have returned correctly.
+
+\begin{takeaway}
+Evaluation must reproduce the relationships that define the
+configuration. Any required basis or normalization correction must
+come from the same reproductive rule. It cannot be added afterward
+to make a failed evaluation appear exact. All required comparisons
+must agree at the completion of that one rule.
+\end{takeaway}
+
+\subsection{The spaces needed to describe these comparisons}
+
+To express this requirement, we need to distinguish the configuration
+being transported, the labels at which it is measured, and the signals
+used to make those measurements. A complete state $\Sigma$ carries the
+kernel and the content needed for another event. The collection
+$\mathcal S$ of such states is abstract at the general level; it need
+not itself be a vector space or a Hilbert space. A realization specifies
+what each state carries and how its components are evaluated and
+transported.
+
+A label $x$ specifies where a comparison is evaluated. The value
+$K(x,w)$ compares two labels. Holding $w$ fixed gives the function
+$k_w(x)=K(x,w)$, called a \emph{kernel section}. It records how that
+one label compares with all the others. The spaces therefore have
+different, related jobs:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}p{0.29\textwidth}X@{}}
+\toprule
+Space & What belongs to it & Role in the construction\\
+\midrule
+Complete states $\mathcal S$ & A configuration $\Sigma$ carrying a kernel,
+frame data, and section content & The reproductive rule acts on this
+complete configuration.\\
+Label domain $X$ & Points $x,w$ at which comparisons are evaluated &
+$K(x,w)$ compares labels; fixing $w$ gives a function $k_w=K(\,\cdot\,,w)$.\\
+Tangent/label carrier $V$ & Direction vectors $u,v$; in the complex
+candidate, $V=\C^n$ & The finite matrix $Q$ acts here. Its complex
+dimension $n$ is the dimension being selected.\\
+Section Hilbert space $\mathcal H_K$ & Functions $f$ and kernel sections
+$k_w$ in a positive-kernel realization & Inner products compare
+section content; the label return induces its transport.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why the section space is an RKHS}
+
+A \emph{Hilbert space} is an inner-product space in which every Cauchy
+sequence has a limit in the space: signals approaching one another in
+norm have a well-defined limiting signal. A \emph{reproducing-kernel
+Hilbert space} (RKHS) is a Hilbert space of functions in which reading
+a function at a point is a continuous operation. The kernel represents
+that reading as an inner product:
+\[
+ k_x(z)=K(z,x),\qquad
+ \langle k_x,f\rangle_{\mathcal H_K}=f(x),\qquad
+ |f(x)|\le\sqrt{K(x,x)}\,\|f\|_{\mathcal H_K}.
+\]
+Thus norm-small changes in a signal give small changes in its reading
+at any fixed label. The inner product convention is linear in its
+second entry.
+
+For a complex positive kernel on its geometric domain, the finite
+linear combinations of $k_x$ carry the inner product specified by
+$\langle k_x,k_y\rangle=K(x,y)$. Completing this space in its kernel
+norm gives $\mathcal H_K$. Here ``positive'' means that every finite
+combination has nonnegative squared norm; individual off-diagonal
+kernel values can be complex.
+
+The complex candidate uses $n$ label coordinates before selection.
+At $n=2$, the ball realization uses $X=\{z\in\C^2:\|z\|<1\}$;
+the compact realization uses affine coordinates for projective
+sections. Their section spaces have, respectively, infinitely many
+modes and ten modes. The selected $\C^2$ therefore describes four
+real label directions, rather than the dimension of all section
+content or of the complete state.
+
+The Lean successor stores algebraic combinations of kernel sections.
+The analytic RKHS description uses the appropriate geometric label
+domain and its Hilbert completion. Section~\ref{sec:dual-section-dimensions}
+explains these carriers in detail. The immediate question is what a
+return must preserve in the individual readings and their combinations.

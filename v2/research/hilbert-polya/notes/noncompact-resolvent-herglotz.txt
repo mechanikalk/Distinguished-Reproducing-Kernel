@@ -1,0 +1,117 @@
+FINITE RESOLVENT ENERGY AND HALF-PLANE SIGNS
+2026-10-26
+
+Definitions and scope
+---------------------
+Let v_d(mu)=projectorResponse mu d, f_N(mu)=v_(N+1)(mu),
+M_N(mu)=sum_(d=0)^N(d+1)v_d(mu), E_N(mu)=sum_(d=0)^N(d+1)|v_d(mu)|^2,
+c_N=(N+1)(N+2)/2, and p_N=(N+1)(N+2)(N+3).
+The finite quotient is R_N(mu)=M_N(mu)/f_N(mu).
+
+All sums and boundary conditions here are finite. The identities use the
+native recurrence and its established positive rank energy. The new Lean
+module is HilbertPolya/NoncompactResolventHerglotz.lean.
+
+Residue bounds
+--------------
+At every root lambda of f_N, lambda is real and strictly below -1. The exact
+positive residue from the preceding module satisfies
+
+  rho_lambda=(-lambda)M_N(lambda)^2/E_N(lambda),
+  0<rho_lambda<=(-lambda)c_N.
+
+The upper bound follows directly from the weighted Cauchy-Schwarz theorem;
+no positivity hypothesis is added to the endpoint-root condition.
+For N=0, f_0(mu)=1+mu/6 and R_0(mu)=6/(mu+6). The only root is -6 and its
+residue is 6=(-lambda)c_0. The new module verifies this equality explicitly.
+
+For N>=1 the bound is strictly smaller. The analytical reason is the exact
+weighted variance identity
+
+  c_N E_N-|M_N|^2
+    =sum_(0<=i<j<=N)(i+1)(j+1)|v_i-v_j|^2
+    >=2|v_0-v_1|^2=|mu|^2/18.
+
+At a boundary root mu<-1 this is positive. This strict strengthening is an
+analytical calculation in this note; the Lean theorem currently proves the
+non-strict upper bound and the N=0 equality. The previous constant-sequence
+sharpness theorem alone did not state an equality-if-and-only-if criterion.
+
+Forced Green pairing
+--------------------
+For mu!=0 and f_N(mu)!=0, define
+
+  u_d(mu)=[1-v_d(mu)/f_N(mu)]/mu.
+
+Then (mu I-A_N)u=1 on 0,...,N with u_(N+1)=0. This fixes the inverse convention:
+the solution represents (mu I-A_N)^(-1)1, with no minus sign hidden in A_N.
+The finite Green identity gives, for every comparison parameter nu,
+
+  (mu-nu) sum_(d=0)^N(d+1)v_d(nu)u_d(mu)-M_N(nu)
+    =-p_N v_(N+1)(nu)u_N(mu).
+
+When f_N(nu)=0 the boundary term vanishes. Regularity of mu makes mu!=nu,
+so the exact pairing is M_N(nu)/(mu-nu). Both the residual identity and its
+divided endpoint specialization are proved in Lean. Because nu is real at
+an endpoint root, this bilinear pairing also equals the Hermitian pairing
+with that real eigenmode.
+
+Conjugate Green identity and holomorphicity
+------------------------------------------
+The conjugate response satisfies v_d(conj mu)=conj(v_d(mu)). Combining the
+finite Christoffel-Darboux identity with mu M_N=p_N(f_N-v_N) gives
+
+  (mu-conj mu)E_N
+    =conj(f_N)mu M_N-f_N conj(mu M_N).
+
+The order mu-conj mu is essential. Taking imaginary parts yields
+
+  Im(conj(f_N)mu M_N)=Im(mu)E_N,
+  Im(mu R_N(mu))=Im(mu)E_N(mu)/|f_N(mu)|^2.
+
+For nonreal mu the denominator cannot vanish, by the existing endpoint-root
+location theorem. E_N(mu)>0 follows from v_0(mu)=1. Thus mu R_N(mu) has the
+same strict imaginary-part sign as mu. It preserves both half-planes.
+
+The module separately proves complex differentiability of R_N at every
+regular point, and of both R_N and mu R_N on C minus the real axis. Therefore
+mu R_N is a holomorphic Herglotz function on the upper half-plane, with the
+reflected statement below the real axis. The sign identity alone would not
+prove holomorphicity.
+
+The quotient formula is algebraically valid even at poles under Lean's
+totalized division convention. This does not assign an analytic value at a
+pole: all holomorphic and half-plane conclusions use regular points.
+
+Forced energy and the sign of R_N itself
+---------------------------------------
+Pairing (mu I-A_N)u=1 with u and using the zero endpoint gives
+
+  mu sum_(d=0)^N(d+1)|u_d|^2+differenceEnergy_N(u)
+    =conj(sum_(d=0)^N(d+1)u_d).
+
+The forcing is nonzero, so u is nonzero on the finite carrier and its edge
+energy is strictly positive. Combining this with R_N=c_N-mu M_N(u) yields
+
+  Im R_N(mu)=-Im(mu) differenceEnergy_N(u).
+
+Consequently R_N is strictly anti-Herglotz: it sends the upper half-plane to
+the lower half-plane. The extra factor mu changes this to the positive
+Herglotz sign established above. These are compatible statements:
+R_N has positive residues rho at its negative poles lambda, while mu R_N
+has residues lambda*rho<0, the usual sign for a Herglotz function written
+with denominators mu-lambda.
+
+Verification and next limit
+---------------------------
+The new all-degree Lean identities are checked separately from the rational
+polynomial diagnostics. The latter now test 515 identities/root counts,
+including 12 corrected conjugate identities, 12 explicit two-real-variable
+Herglotz identities, and 12 forced Green identities with denominators cleared.
+
+These results identify genuine finite rational resolvent quantities and their
+positive-energy sign constraints. A normalization and limiting arithmetic
+identity are still required to identify any resulting function with a zeta
+readout. The finite residue-mass normalization and its escape estimate are
+recorded in notes/noncompact-spectral-residues.txt; no infinite convergence or
+arithmetic zero-to-spectrum identification is assumed here.

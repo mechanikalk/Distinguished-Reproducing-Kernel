@@ -1,0 +1,60 @@
+import YangMills
+import Drk.Papers.NoFreeParameters.ConstructedCandidateExclusion
+import HilbertPolya.CompletedReadoutBridge
+import HilbertPolya.CompactReturnSpectrum
+
+#print axioms YangMills.NativeRadialGap.radialOperator_coordinates
+#print axioms YangMills.NativeRadialGap.coefficientMatrix_trace
+#print axioms YangMills.NativeRadialGap.gap_remainder
+#print axioms YangMills.NativeRadialGap.trace_zero_gap
+#print axioms YangMills.NativeRadialGap.quadratic_gap
+#print axioms YangMills.NativeRadialGap.positive_energy
+#print axioms YangMills.NativeRadialGap.radial_kernel_iff_constant
+#print axioms YangMills.NativeRadialGap.gap_of_weak_match
+#print axioms YangMills.NativeRadialGap.gap_of_eigenvector
+#print axioms YangMills.NativeRadialGap.gap_attained
+#print axioms YangMills.NativeRadialGap.scaled_gap
+#print axioms YangMills.NativeRadialGap.three_quarters_gap
+#print axioms YangMills.NativeRateGap.rateQuadratic_real
+#print axioms YangMills.NativeRateGap.floor_remainder
+#print axioms YangMills.NativeRateGap.half_floor
+#print axioms YangMills.NativeRateGap.excited_remainder
+#print axioms YangMills.NativeRateGap.trace_zero_rate_floor
+#print axioms YangMills.NativeRateGap.half_excitation_gap
+#print axioms YangMills.NativeRateGap.excitation_quadratic
+#print axioms YangMills.NativeRateGap.rate_on_existing_eigenvector
+#print axioms YangMills.NativeRateGap.half_floor_attained
+#print axioms YangMills.NativeRateGap.half_excitation_gap_attained
+#print axioms YangMills.NativeRateGap.casimir_of_excitationRate
+#print axioms Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+#print axioms Drk.FPL.ConstructedSelection.unit_trace_admission_iff_dimension_two
+#print axioms Drk.FPL.KernelJetCarrier.kernel_first_derivative
+#print axioms Drk.FPL.CompactCubicSections.sectionSpace_finrank
+#print axioms HilbertPolya.NativeRadialSymbol.projection_symbol
+#print axioms HilbertPolya.NativeRadialSymbol.radialCasimir_matrix
+#print axioms HilbertPolya.NativeRadialSymbol.radial_eigen_intertwining
+#print axioms HilbertPolya.NativeRadialSymbol.radial_eigen_weighted_gram
+#print axioms HilbertPolya.NativeRadialSymbol.compactRate_square
+#print axioms HilbertPolya.NativeRadialSymbol.compactRate_intertwining
+#print axioms HilbertPolya.NativeRadialSymbol.compactRate_weighted_adjoint
+#print axioms HilbertPolya.NativeRadialSymbol.centralCoefficients_native_energy
+#print axioms HilbertPolya.NativeRadialSymbol.fullPacket_specification
+#print axioms HilbertPolya.NativeRadialSymbol.projection_symbol_history
+#print axioms HilbertPolya.NativeCasimirQuadratic.quadratic_eq_differenceEnergy
+#print axioms HilbertPolya.NativeCasimirQuadratic.no_critical_line_weak_match
+#print axioms HilbertPolya.CriticalLineEnergyNecessity.positive_energy_iff_critical_line
+#print axioms HilbertPolya.CompletedReadoutBridge.spectral_certificate_of_projectorResponse_zero
+
+#print axioms Drk.FPL.HamiltonianReturn.hamiltonian_isHermitian
+#print axioms Drk.FPL.HamiltonianReturn.actual_exponential_return
+#print axioms Drk.FPL.HamiltonianReturn.actual_hamiltonian_regenerated
+#print axioms HilbertPolya.CompactReturnSpectrum.weight_list
+#print axioms HilbertPolya.CompactReturnSpectrum.hamiltonian_characteristic
+#print axioms HilbertPolya.CompactReturnSpectrum.sectionQuarter_actual_pullback
+
+#print axioms YangMills.UpstreamTraceZero.radialTrace_eigenbasis
+#print axioms YangMills.UpstreamTraceZero.excitedRadial_trace_zero
+#print axioms YangMills.UpstreamTraceZero.excitedRadial_injective
+#print axioms YangMills.UpstreamTraceZero.exists_excitedRadial_iff
+#print axioms YangMills.UpstreamTraceZero.excitedRadial_half_gap
+#print axioms YangMills.UpstreamTraceZero.excitedRadial_casimir_gap

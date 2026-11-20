@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Current reproductive candidate acceptance and elimination tests",
-  "as_of": "2026-10-13",
+  "as_of": "2026-10-21",
   "scope": "All currently identified active candidate routes, plus component controls and explicit unassessed scope; not an exhaustive geometry classification.",
   "decision_policy": {
     "acceptance": "An actual nonempty recursive analytic witness for the named construction.",
@@ -221,6 +221,11 @@
           "source": "Drk/Papers/NoFreeParameters/ConstructedSelection.lean",
           "declaration": "Drk.FPL.ConstructedSelection.dimension_le_two_of_exact_event",
           "check": "checks/ConstructedSelectionChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/SelectedGeneratorIdentification.lean",
+          "declaration": "Drk.FPL.SelectedGeneratorIdentification.selected_admitted_identification",
+          "check": "checks/SelectedGeneratorIdentificationChecks.lean"
         }
       ],
       "application_conditions": []
@@ -300,7 +305,7 @@
       "proofs": [
         {
           "source": "Drk/Papers/NoFreeParameters/ConstructedSelection.lean",
-          "declaration": "Drk.FPL.ConstructedSelection.unit_trace_branch_iff_dimension_two",
+          "declaration": "Drk.FPL.ConstructedSelection.unit_trace_admission_iff_dimension_two",
           "check": "checks/ConstructedSelectionChecks.lean"
         }
       ],
@@ -308,31 +313,73 @@
     },
     {
       "id": "real-floor",
-      "label": "Real rank-one boundary floor",
+      "label": "Real radial-marker primitive carrier",
       "result": "exclusion",
       "application": "conditional",
-      "scope": "A candidate whose actual primitive response is required to be nonzero in a boundary layer with zero bracket.",
+      "scope": "The tangential metric-normal carrier of a real radial kernel marker, for either signed cubic kernel and more generally any real radial profile.",
       "tests": [
         "nonzero-response"
       ],
-      "same_objects": "The same maintained kernel, generated action and carried state.",
-      "reason": "The zero bracket generates the zero layer, which has no nonzero primitive line.",
-      "summary": "Zero primitive layer versus a required nonzero response.",
+      "same_objects": "The same evaluated marker section, its spatial first jet, and the primitive carrier defined by tangency and orthogonality to that jet nullspace.",
+      "reason": "The calculated real marker jet is radial, so every tangent vector lies in its nullspace. A tangential vector normal to this nullspace is orthogonal to itself and hence zero. A nonzero response in this same carrier is impossible.",
+      "summary": "Calculated radial jet gives zero carrier; same-carrier nonzero response still needs a supplier.",
       "proofs": [
         {
-          "source": "Drk/Papers/DistinguishedReproducingKernel/PrimitiveBoundaryLayer.lean",
-          "declaration": "Drk.DRK.PrimitiveBoundaryLayer.primitiveLayer_zero",
-          "check": "checks/PrimitiveBoundaryLayerChecks.lean"
+          "source": "Drk/Papers/NoFreeParameters/RealBoundaryResponse.lean",
+          "declaration": "Drk.FPL.RealBoundaryResponse.radial_carrier_eq_bot",
+          "check": "checks/RealBoundaryResponseChecks.lean"
         },
         {
-          "source": "Drk/Papers/NoFreeParameters/BoundaryInvariantLine.lean",
-          "declaration": "Drk.FPL.BoundaryInvariantLine.not_hasInvariantLine_of_subsingleton",
-          "check": "checks/BoundaryInvariantLineChecks.lean"
+          "source": "Drk/Papers/NoFreeParameters/RealBoundaryResponse.lean",
+          "declaration": "Drk.FPL.RealBoundaryResponse.evaluated_carrier_eq_bot",
+          "check": "checks/RealBoundaryResponseChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealBoundaryResponse.lean",
+          "declaration": "Drk.FPL.RealBoundaryResponse.realized_carrier_eq_bot",
+          "check": "checks/RealBoundaryResponseChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealPrimitiveCarrier.lean",
+          "declaration": "Drk.FPL.RealPrimitiveCarrier.no_nonzero_response_of_radial",
+          "check": "checks/RealPrimitiveCarrierChecks.lean"
         }
       ],
       "application_conditions": [
-        "Identify the real candidate actual response with its zero bracket-generated boundary layer and derive nonzero response there from its reproductive rule."
+        "For the same real reproductive candidate, derive a required nonzero actual primitive response in this calculated carrier. Realizes alone supplies neither this nonvanishing nor marker-stage identification."
       ]
+    },
+    {
+      "id": "real-marker-jet",
+      "label": "Real compact/noncompact marker calculation",
+      "result": "component",
+      "application": "supporting",
+      "scope": "Any real inner-product carrier with a unit marker direction; exact cubic and inverse-cubic kernels, no complex structure or fixed dimension.",
+      "tests": [
+        "native-generation",
+        "naturality"
+      ],
+      "same_objects": "The same literal half-marker section, spatial evaluation curve and real-linear derivative.",
+      "reason": "The unrescaled marker derivatives are (75/64) times the radial inner product on the compact sign and (64/27) times it on the noncompact sign. Their kernels are exactly the radial orthogonal subspace.",
+      "summary": "Exact real jets, radial nullspace, and real-metric covariance.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealMarkerJet.lean",
+          "declaration": "Drk.FPL.RealMarkerJet.markerCurve_hasDerivAt",
+          "check": "checks/RealMarkerJetChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealMarkerJet.lean",
+          "declaration": "Drk.FPL.RealMarkerJet.ker_markerJet_eq_radial_orthogonal",
+          "check": "checks/RealMarkerJetChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealMarkerJet.lean",
+          "declaration": "Drk.FPL.RealMarkerJet.markerJet_transport",
+          "check": "checks/RealMarkerJetChecks.lean"
+        }
+      ],
+      "application_conditions": []
     },
     {
       "id": "real-generated-algebra",
@@ -622,12 +669,17 @@
         "evaluation-positivity"
       ],
       "same_objects": "The same maintained kernel, generated action and carried state.",
-      "reason": "Evaluation-adjoint positivity passes to the scalar packet readout; the negative literal packet rules out that actual output and admitted kernel.",
+      "reason": "Prior admission forces nonnegative finite packet energy for the maintained evaluation-limit kernel; the literal O kernel has a calculated negative packet.",
       "summary": "Finite-stage positivity survives the limit.",
       "proofs": [
         {
           "source": "Drk/Papers/NoFreeParameters/OctonionicEvaluationPresentationExclusion.lean",
           "declaration": "Drk.FPL.OctonionicEvaluationPresentationExclusion.admitted_kernel_ne_literal",
+          "check": "checks/OctonionicEvaluationPresentationExclusionChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/OctonionicEvaluationPresentationExclusion.lean",
+          "declaration": "Drk.FPL.OctonionicEvaluationPresentationExclusion.admitted_packetEnergy_nonneg",
           "check": "checks/OctonionicEvaluationPresentationExclusionChecks.lean"
         }
       ],
@@ -1061,20 +1113,148 @@
       "application_conditions": [
         "Specify a candidate kernel/action and test the existing necessary intersections, or prove coverage by a tested constructor."
       ]
+    },
+    {
+      "id": "real-signed-cubic-convolution",
+      "label": "Real signed-cubic scalar point-convolution constructions",
+      "result": "exclusion",
+      "application": "closed",
+      "scope": "RealScalarConvolutionObstruction.proposal on the real unit ball of any nontrivial real inner-product carrier; either cubic sign; arbitrary positive sampling measure and labels within that ball, carried content and next-state map. This does not identify every RHn/RPn realization with the cubic point-convolution rule.",
+      "tests": [
+        "exact-return",
+        "native-generation"
+      ],
+      "same_objects": "The same carried signed-cubic kernel, sampling measure and scalar multiplication at the origin and one opposite pair of nonzero interior probes.",
+      "reason": "Origin reproduction forces a nonnegative even defect to integrate to zero, hence the probe coordinate vanishes almost everywhere. Diagonal reproduction contradicts this. The same predecessor/transition supplier used for H/O obtains these inputs and proves empty admission.",
+      "summary": "Same H/O admission argument excludes both signed real cubic constructors.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealScalarConvolutionObstruction.lean",
+          "declaration": "Drk.FPL.RealScalarConvolutionObstruction.no_branch_of_nontrivial",
+          "check": "checks/RealScalarConvolutionObstructionChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean",
+          "declaration": "Drk.FPL.ConstructedCandidateExclusion.real_signed_admitted_empty",
+          "check": "checks/ConstructedCandidateExclusionChecks.lean"
+        }
+      ],
+      "application_conditions": []
+    },
+    {
+      "id": "real-homogeneous-cubic-convolution",
+      "label": "Real homogeneous cubic point-convolution construction",
+      "result": "exclusion",
+      "application": "closed",
+      "scope": "RealHomogeneousCubicObstruction.proposal on any finite real coordinate carrier with two distinct coordinates; arbitrary sampling measure, full-dimensional labels, carried content and next-state map. Homogeneous section representatives, without a claimed scalar descent to projective points.",
+      "tests": [
+        "exact-return",
+        "native-generation"
+      ],
+      "same_objects": "The same homogeneous cubic kernel and one scalar point-integral evaluation of its products at four fixed probes.",
+      "reason": "A finite combination of section products is identically zero while exact reproduction gives12. The same actual predecessor/transition supplier used for H/O obtains integrability and reproduction and proves empty admission.",
+      "summary": "Real homogeneous cubic joins the same compiled H/O comparison.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealHomogeneousCubicObstruction.lean",
+          "declaration": "Drk.FPL.RealHomogeneousCubicObstruction.no_branch",
+          "check": "checks/RealHomogeneousCubicObstructionChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean",
+          "declaration": "Drk.FPL.ConstructedCandidateExclusion.real_homogeneous_admitted_empty",
+          "check": "checks/ConstructedCandidateExclusionChecks.lean"
+        }
+      ],
+      "application_conditions": []
+    },
+    {
+      "id": "real-signed-cubic-native-evaluation",
+      "label": "Real signed cubic with native evaluation energy",
+      "result": "exclusion",
+      "application": "closed",
+      "scope": "Real evaluation-adjoint kernels equal to either literal signed cubic on a nontrivial real unit ball, whose point evaluations have the same native L2 energy under one positive sampling measure. No whole-state convolution action formula is required. This is not a derivation of the native energy or cubic shape for every real datum.",
+      "tests": [
+        "exact-return",
+        "native-generation"
+      ],
+      "same_objects": "The same real evaluation maps, their adjoint sections, Hilbert metric, sampling measure and literal signed kernel.",
+      "reason": "Polarization of actual section energies gives scalar product convolution and integrability; the opposite-probe contradiction then applies.",
+      "summary": "Native section energy supplies the convolution law and hence the defect.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealEvaluationReproduction.lean",
+          "declaration": "Drk.FPL.RealEvaluationReproduction.no_signed_kernel_of_parseval",
+          "check": "checks/RealEvaluationReproductionChecks.lean"
+        }
+      ],
+      "application_conditions": []
+    },
+    {
+      "id": "real-homogeneous-cubic-linear-presentations",
+      "label": "Real homogeneous cubic as a linear evaluation limit",
+      "result": "exclusion",
+      "application": "closed",
+      "scope": "RealHomogeneousCubicObstruction.evaluationPresentations: one real-linear point-product functional per stage, arbitrary sampling labels, any nontrivial filter, and any finite real carrier with two coordinates. Maintained kernel is the literal homogeneous cubic. No limiting measure, positive stage weights, uncut integrability or separate stage-identity premise.",
+      "tests": [
+        "exact-return",
+        "native-generation"
+      ],
+      "same_objects": "The same cubic point-section products and common linear functional at each stage; exact maintained kernel obtained from an actual admitted predecessor.",
+      "reason": "The finite nine-term product relation is zero at every stage and remains zero at its limit, while the target cubic gives12. Realizes identifies the actual output with that limit.",
+      "summary": "Regularized linear presentations retain the zero-versus-12 contradiction.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealHomogeneousCubicObstruction.lean",
+          "declaration": "Drk.FPL.RealHomogeneousCubicObstruction.admitted_kernel_ne_literal",
+          "check": "checks/RealHomogeneousCubicObstructionChecks.lean"
+        }
+      ],
+      "application_conditions": []
+    },
+    {
+      "id": "real-homogeneous-power-convolution",
+      "label": "Real homogeneous powers of every natural degree at least two",
+      "result": "exclusion",
+      "application": "closed",
+      "scope": "RealHomogeneousPowerReturn.proposal p on any finite real coordinate carrier with two distinct coordinates, for every natural p >= 2; arbitrary measure, full-dimensional labels, carried content, and next-state map. Specialization p=n+1 on Fin(n+1) covers every n>=1. Homogeneous section representatives.",
+      "tests": [
+        "exact-return",
+        "native-generation"
+      ],
+      "same_objects": "The same degree-p real homogeneous kernel and common linear evaluation of its point-section products; actual point integrals are linear on their integrable subspace.",
+      "reason": "The degree-two coefficients of two reproduction identities force the same moment M to satisfy choose(p,2)M=0 and choose(2p,2)M=p. Since p>=2, this is contradictory. Admission supplies the same-kernel integrability and reproduction through its actual predecessor.",
+      "summary": "All natural degrees p>=2 are excluded; includes degree n+1 without fixing n=2.",
+      "proofs": [
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealHomogeneousPowerObstruction.lean",
+          "declaration": "Drk.FPL.RealHomogeneousPowerObstruction.no_ambient_linear_reproduction",
+          "check": "checks/RealHomogeneousPowerObstructionChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealHomogeneousPowerReturn.lean",
+          "declaration": "Drk.FPL.RealHomogeneousPowerReturn.admitted_empty",
+          "check": "checks/RealHomogeneousPowerReturnChecks.lean"
+        },
+        {
+          "source": "Drk/Papers/NoFreeParameters/RealHomogeneousPowerReturn.lean",
+          "declaration": "Drk.FPL.RealHomogeneousPowerReturn.dimension_degree_admitted_empty",
+          "check": "checks/RealHomogeneousPowerReturnChecks.lean"
+        }
+      ],
+      "application_conditions": []
     }
   ],
   "source_sha256": {
-    "Drk/Papers/DistinguishedReproducingKernel/PrimitiveBoundaryLayer.lean": "242d9d756271ae038b219864e4a3362c2f8635449ae2f7570c429dc88aba41e8",
     "Drk/Papers/DistinguishedReproducingKernel/ProductConvolutionRestriction.lean": "a0ced1e90cf5ca57e9c38afcdec162c735b9b96a4cf2c65adc2834af89d186cc",
     "Drk/Papers/DistinguishedReproducingKernel/ProductKernelRestriction.lean": "8b6715e15145138d03148c79a8060499e1ca087d889e1252c5df55b49b714fa0",
     "Drk/Papers/NoFreeParameters/ActualReturnJetCoverage.lean": "6b7fcc275d2dc98c93c634ac579e9281a8d278e01d3676cad568abc5ef84ade3",
-    "Drk/Papers/NoFreeParameters/BoundaryInvariantLine.lean": "879f61323210bcb9ac6691eea1534cb2b76282f602591aa7922a7a54766d3db5",
     "Drk/Papers/NoFreeParameters/CayleyPairReturn.lean": "d56abe4fa3c9729b8cf4373778194be2624df551ef0753342c55e847c6568274",
     "Drk/Papers/NoFreeParameters/CompactHomogeneousReturn.lean": "ba7e45052594a3c9522a1f8596cff062370404ed98faca9f4378b5f1bfc3d69c",
     "Drk/Papers/NoFreeParameters/CompactReproductiveClosure.lean": "a9b17f60facffee1d5f8a836bf9193ad8b7bc335239108f58ca384827595709a",
     "Drk/Papers/NoFreeParameters/CompactReproductiveHilbert.lean": "802b06f8eb41101239fd3c1e76ab7f5b503182840f0636e1af43e7adfa9dea1c",
-    "Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean": "f5a09857a06362a4d21fead76e95cb34f091c6e01c2040159f0a952531e71e7a",
-    "Drk/Papers/NoFreeParameters/ConstructedSelection.lean": "5396463016a4af4edd5ab78abe80496a87153e19d2970395454770836fa03500",
+    "Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean": "67692747e544a6bb46478220f991f4fb89c4f8e7625f454ad79b0fb3a6d3c589",
+    "Drk/Papers/NoFreeParameters/ConstructedSelection.lean": "0869a4705a40380f4b0cdf74a76d0d5e687d0bc6850b81b126c960f922c1c294",
     "Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean": "9e614d5e613faa935692787784665e1063bfbe4746ad21b272f97f98461d328a",
     "Drk/Papers/NoFreeParameters/DeterminantEulerReturn.lean": "f71d8f3b5cb2e01b0d8b2759413932bd837216e58c955b50b02c469593800731",
     "Drk/Papers/NoFreeParameters/MatrixBallAnchorTrace.lean": "4fee977e42ad8f93acd8f6b59f00c707ae54044de9e8bf70103f68d3ff9a069c",
@@ -1082,7 +1262,7 @@
     "Drk/Papers/NoFreeParameters/MatrixBallProducedAnchor.lean": "ecfe7c3f068983d6f6c7febb13f0ca2d3155ff56dcb2ac84e644073e110ac649",
     "Drk/Papers/NoFreeParameters/MatrixBallVectorPairObstruction.lean": "861740e3ac8cf3ea66235d4f3d81dab2f9aa70e2027393fc4363e800078b524f",
     "Drk/Papers/NoFreeParameters/MetricReturn.lean": "b1361a546b2ad0a223ea48f718be411fcbcddb4a2c8ed6ed636fd630626e4249",
-    "Drk/Papers/NoFreeParameters/OctonionicEvaluationPresentationExclusion.lean": "869866b436b7a0606c8500f27d909190127d2017c1b9459a53016ffbab40273d",
+    "Drk/Papers/NoFreeParameters/OctonionicEvaluationPresentationExclusion.lean": "84359d6985bd1e5faeaade73cd030626577cfa190d75d62e9988485fd2e89cdd",
     "Drk/Papers/NoFreeParameters/OctonionicLeftReturnConstruction.lean": "c533dc7e0e6c54552d7ed9a61d6baf6f44f411ed31fbbe90d153b7a0b17f9e18",
     "Drk/Papers/NoFreeParameters/OctonionicOperatorKernelObstruction.lean": "9a96b42aa1a4f52bd1869403f35b027ee8fe12eac2fea2c10ab6c0b12c6ce0a0",
     "Drk/Papers/NoFreeParameters/OctonionicQuadraticReturnRigidity.lean": "e5034ca7f629c5887f3f417ce71239878ab8fe80ed87915ceb1cf67a366c872e",
@@ -1093,6 +1273,15 @@
     "Drk/Papers/NoFreeParameters/QuaternionicEvaluationConvolution.lean": "3fcfe54bf5e0ae7ac7d2e410c2c02bc6fbb811864ad11e7a93f10d71b9543ba4",
     "Drk/Papers/NoFreeParameters/QuaternionicFiniteProbeExclusion.lean": "22480fc4dc2cb0fcbc8bf12e0f5e96cbfffad3c3a64134c0987d9b74009e6a91",
     "Drk/Papers/NoFreeParameters/QuaternionicGeneratedEvaluationExclusion.lean": "e23b94243e60189c572e2e58faa769f9900b3df95f0cf88f0d408b732bbe15c4",
-    "Drk/Papers/NoFreeParameters/QuaternionicRelativeConstruction.lean": "f036a34b41c2771d9fc4a09e81d279f8e154d054a985207da04c2d3b3cd59ba4"
+    "Drk/Papers/NoFreeParameters/QuaternionicRelativeConstruction.lean": "f036a34b41c2771d9fc4a09e81d279f8e154d054a985207da04c2d3b3cd59ba4",
+    "Drk/Papers/NoFreeParameters/RealMarkerJet.lean": "0b6f25148339f724301db8137d8a806d234d83b16b33104774aba586cc9783c0",
+    "Drk/Papers/NoFreeParameters/RealPrimitiveCarrier.lean": "ad08e7e350e0abed5a3b1daa8d952e86bb152b65c4ff409a903d5ba369746087",
+    "Drk/Papers/NoFreeParameters/RealBoundaryResponse.lean": "8236d29f9b35a2903b27cab1fdbcbbe92f03380512a309cb7bb6dd6bf0fc788e",
+    "Drk/Papers/NoFreeParameters/RealScalarConvolutionObstruction.lean": "70283437b918e734cee23b561855c3998d2d19a8b67f0018ebd91465551aa676",
+    "Drk/Papers/NoFreeParameters/RealHomogeneousCubicObstruction.lean": "d031205c59bc63ec3697d92d5aed6c5e8944c7fb1fb2224f08f61b2cee9fbc50",
+    "Drk/Papers/NoFreeParameters/RealEvaluationReproduction.lean": "b93398031f1b03c61d1c60e4c9e7563ed7d4909e617100ecf0288442906c8b87",
+    "Drk/Papers/NoFreeParameters/SelectedGeneratorIdentification.lean": "d882bb7f06fe9005e4589ecd4ebf36fb23c18bd64e81c703e702193c6747e4cb",
+    "Drk/Papers/NoFreeParameters/RealHomogeneousPowerObstruction.lean": "227b0a690ae043fdf7a849bb510d4c02e4d76405add68c38fb973388650eab74",
+    "Drk/Papers/NoFreeParameters/RealHomogeneousPowerReturn.lean": "a9ef7182c2af6d8764c303a609bdf6c5d7ffce5298833ad0d0b6cbcff1766f65"
   }
 }

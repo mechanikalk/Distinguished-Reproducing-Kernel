@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-23",
+  "scope": "Exact reflection/boost closure on natural Mellin amplitudes and the obstruction to discrete support in the existing atomless spectral measure.",
+  "status": "passed",
+  "normalization": {
+    "space": "L2(R, dgamma)",
+    "boost": "E_t f(gamma) = exp(i*t*gamma) f(gamma)",
+    "reflection": "S f(gamma) = c3(gamma) f(-gamma)",
+    "phase": "c3(gamma) = Gamma(3/2 - i*gamma/2) / Gamma(3/2 + i*gamma/2)",
+    "cyclic_coordinates": "After dividing by the vacuum Mellin amplitude, the reflection is bare frequency reversal on L2(nu3)."
+  },
+  "formal_results": [
+    {
+      "theorem": "BoostReflectionClosure.shiftedReflection_comp",
+      "result": "With S_t = E_t S, S_t S_u = E_(t-u)."
+    },
+    {
+      "theorem": "BoostReflectionClosure.every_frequency_has_fixed_band",
+      "result": "Every real frequency has a nonzero fixed formal paired amplitude (c3(gamma), 1); this is not an L2 eigenvector."
+    },
+    {
+      "theorem": "BoostAtomicSupport.exp_frequency_eq_one_iff",
+      "result": "For T != 0, exp(i*T*gamma)=1 iff gamma=2*pi*k/T for an integer k."
+    },
+    {
+      "theorem": "BoostReflectionClosure.ae_zero_of_double_return_ae",
+      "result": "An almost-everywhere double-return fixed amplitude at distinct reflection parameters is zero almost everywhere for any atomless spectral measure."
+    },
+    {
+      "theorem": "BoostAtomicSupport.ae_zero_of_frequency_eigenvalue",
+      "result": "Frequency multiplication has no nonzero eigenvectors for an atomless spectral measure."
+    },
+    {
+      "theorem": "BoostAtomicSupport.ae_zero_of_boost_period_of_absolutelyContinuous",
+      "result": "The recurrence obstruction applies to every spectral measure absolutely continuous with respect to Lebesgue measure."
+    }
+  ],
+  "identification_boundary": "The calculation uses the previously derived Mellin formula of the common-carrier geometric reflection. It does not identify that reflection with the complete four-event reproductive successor, formalize the full Laplace/Mellin unitary equivalence, or prove an arithmetic spectral identity.",
+  "conclusion": "Reflection compatibility alone supplies no frequency selection. Imposing a nonzero boost period inside the existing continuous spectral representation leaves only the zero class. Neither operation constructs a Hilbert-Polya operator.",
+  "new_audited_theorems": 26,
+  "new_axioms": false,
+  "new_datum_clauses": false,
+  "targeted_audit": {
+    "status": "passed",
+    "fresh": true,
+    "jobs": 4,
+    "selected": [
+      "checks/BoostAtomicSupportChecks.lean",
+      "checks/BoostReflectionClosureChecks.lean",
+      "checks/HyperbolicBoostChecks.lean",
+      "checks/ArithmeticGammaFactorizationChecks.lean"
+    ],
+    "results": [
+      {
+        "path": "checks/BoostAtomicSupportChecks.lean",
+        "status": "checked",
+        "reports": 8,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/BoostReflectionClosureChecks.lean",
+        "status": "checked",
+        "reports": 18,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/HyperbolicBoostChecks.lean",
+        "status": "checked",
+        "reports": 16,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "path": "checks/ArithmeticGammaFactorizationChecks.lean",
+        "status": "checked",
+        "reports": 23,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "checked": 4,
+    "cached": 0,
+    "reports": 65,
+    "seconds": 69.299
+  },
+  "source_sha256": {
+    "Drk/Papers/NoFreeParameters/BoostAtomicSupport.lean": "4c875716d36314b75df56206e85e77758ac162bb8f2a89398e65719659e43f49",
+    "Drk/Papers/NoFreeParameters/BoostReflectionClosure.lean": "c37f3207e1f78c4a6dfbbf715b1910f35c075ccb4b06237184eaf307a438c3b8",
+    "checks/BoostAtomicSupportChecks.lean": "250da59241fdf41a157ec733dd32d83dc10c84186abf0721b8b7b3320f343338",
+    "checks/BoostReflectionClosureChecks.lean": "2a8f64843fb1f0feea20647c8ed7c7a877032908a1a2ffab0469f2ec8696c002",
+    "Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean": "63443abf4a95dd9f857cf0209fbec33a615d67a1aeee34984ae34e257bf1f5ca",
+    "Drk/Papers/NoFreeParameters/HyperbolicBoost.lean": "3e299cba9a1ca04ce9138cc4b68ab89cb652b8c857e64cee178cb5fcfaa185b7",
+    "papers/no-free-parameters/revisions/boost-exploration-v1.tex": "46817c4e228878f91f83e8b8c24c1eea0c5f3d790d10009dd6cb8d34e0b0aa7c"
+  }
+}

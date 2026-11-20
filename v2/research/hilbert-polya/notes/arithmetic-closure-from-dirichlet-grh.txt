@@ -1,0 +1,93 @@
+Arithmetic closure of the compact-dual return equations
+2026-11-20
+
+Arithmetic input. Alpöge's release exports riemannHypothesis, of mathlib
+type RiemannHypothesis, and LFunction_eq_zero_re. The latter states that
+every zero of a Dirichlet L-function with 0 < Re(s) < 1 has Re(s) = 1/2.
+The two source files below give the proof entry points and their types.
+
+https://raw.githubusercontent.com/Deicyde/riemann-hypothesis/main/src/Main.lean
+https://raw.githubusercontent.com/Deicyde/riemann-hypothesis/main/src/Statements.lean
+
+Return at arithmetic roots
+--------------------------
+The earlier spectral-compatibility proof defines its roots using the
+completed Gaussian Dedekind zeta function. In the open strip its zeros
+are precisely those of Z(s) = zeta(s) L(chi_-4,s). For roots of the
+Riemann factor, TwoSidedClosure.lean establishes three equivalences with
+RH. Taking the reverse implications gives two-sided return at every
+nonzero time, reciprocal return at every positive base different from one,
+and vanishing of the compact reciprocal kernel's derivative at zero.
+
+For the entire Gaussian root set, apply Dirichlet GRH at modulus one to
+the Riemann factor and at modulus four to the beta factor. Then every
+arithmetic root has real part 1/2. The earlier jointScaleStep_loop_iff
+gives simultaneous kernel and response return at each nonzero time after
+every positive number of iterations. The input is uniform in the root.
+The code is in extensions/ArithmeticRootClosure.lean. The sibling
+check_arithmetic_root_closure.py rebuilds the required archived modules.
+
+In the present package, DirichletCriticalLineTransfer.lean proves that
+Gram balance at all Dirichlet strip zeros on either chosen face is
+equivalent to the published Dirichlet strip statement. At each Gaussian
+strip zero it gives balance on both faces. The two-component Casimir
+response admits positive energy exactly when the imaginary part is nonzero.
+For a positive first-edge stiffness k, the first endpoint at height t
+vanishes exactly for k = (1 + 4 t^2)/2. This fits one absolute height per
+fixed first edge. It leaves open the determination of all the ordinates
+from a single geometric construction.
+
+The zero-measure realization of the Gaussian Weil form
+-----------------------------------------------------
+The following argument is on paper. It uses the additive explicit formula
+and zero count in main-casimir-boundary-intertwiner.tex, Appendix A and the
+section defining the Gaussian Weil form Q. Take the set S of distinct
+signed ordinates of the nontrivial Gaussian zeros. Dirichlet GRH supplies
+rho = 1/2 + i gamma. Write m(gamma) for the multiplicity at rho, including
+the sum of the orders of both factors when a zero is shared.
+
+On H = l^2(S) with counting measure, define for h in C_c^infty(R; C)
+
+    hhat(gamma) = integral exp(-i gamma t) h(t) dt,
+    (D h)(gamma) = sqrt(m(gamma)) hhat(gamma),
+    (C v)(gamma) = -(1 + 4 gamma^2) v(gamma).
+
+Take the maximal diagonal domain, given by the finiteness of
+sum (1 + 4 gamma^2)^2 |v(gamma)|^2. The real multiplier C is symmetric.
+Testing an adjoint-domain vector on each coordinate basis vector forces
+its adjoint image to equal that same coordinatewise multiplier. This gives
+the maximal domain back, hence self-adjointness, and C <= -I follows
+coordinatewise. Repeated integration by parts gives rapid decay of hhat.
+With the multiplicity-weighted zero count O(T log(2+T)), summing on
+dyadic bands puts D h in the domain of every positive integer power of C.
+
+Set f(u) = <h, tau_u k> with tau_u k(t) = k(t-u). Its bilateral transform
+at i gamma equals conjugate(hhat(gamma)) khat(gamma). The explicit formula
+therefore gives both requested identities, the second by differentiation
+under the Fourier transform:
+
+    Q[h,k] = sum m(gamma) conjugate(hhat(gamma)) khat(gamma) = <D h,D k>,
+    C D h = D (4 h'' - h).
+
+In particular Q[h,h] is nonnegative. The weights recover multiplicities
+in the Weil form. The quadratic multiplier identifies the two signs of
+gamma at the operator eigenvalue level. This constructs the manuscript's
+abstract Gram and intertwining map from the arithmetic zero measure.
+The converse is the manuscript's corollary on critical-line confinement.
+
+Geometric obstruction. In the same manuscript, the proposition on the
+self-adjoint radial domain and the theorem “Exclusion of the unchanged
+radial realization” imply that the native scalar radial Casimir, including
+any countable orthogonal sum of copies, cannot support those identities.
+Its vector spectral measures are atomless. The Gaussian Weil form has a
+test with nonzero discrete spectral measure. A derivation of the ordinates
+from geometry requires an operator or coupling with the required atoms
+and a proof that its measure agrees with the arithmetic one.
+
+Verification scope. The Lean modules accept the arithmetic statements as
+explicit hypotheses. The local package uses Lean 4.29.1 and the external
+release uses 4.33.1. Checking the local implications and matching their
+premises to the published declarations gives the mathematical composition.
+A single Lean build containing the external proof and these corollaries
+would require a common toolchain. The diagonal Hilbert-space construction
+above is a separate analytic argument.

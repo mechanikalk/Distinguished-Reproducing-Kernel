@@ -1,0 +1,10 @@
+import HilbertPolya.ArithmeticReturnSupport
+
+open HilbertPolya.ArithmeticReturnSupport
+
+#print axioms return_even_basis
+#print axioms return_evenExpansion
+#print axioms return_fixed_on_span
+#print axioms boost_even_basis_coefficient
+#print axioms boost_evenExpansion_coefficient
+#print axioms identity_of_injective_fixed_realization

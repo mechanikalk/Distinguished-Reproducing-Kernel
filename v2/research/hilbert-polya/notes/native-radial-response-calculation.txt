@@ -1,0 +1,319 @@
+NATIVE RADIAL RESPONSE FROM BOTH KERNEL METRICS AND THE SHARED U(2)
+2026-10-25
+
+Scope
+-----
+This calculation starts with the paper's maintained kernels and metric,
+retains both compact signs, and compares the resulting radial differential
+with ResponseJet.bandCasimir. It constructs a scalar observable calculation;
+it does not identify scalar radial functions with holomorphic sections or
+with the weighted one-axis section boost. No arithmetic spectral assignment
+or additional reproductive requirement is introduced.
+
+1. Derive the radial operator in the paper's actual normalization
+----------------------------------------------------------------
+Write epsilon=+1 for CP2 and -1 for CH2, x=|z|^2, and b=1+epsilon*x.
+The maintained kernel and its comparison metric are
+
+ K_epsilon(z,w)=(1+epsilon*z.wbar)^(3epsilon),
+ g_K=3[b dz*dz-epsilon|z*dz|^2]/b^2,
+ dV_K=9 b^(-3) d^4z.
+
+Put rho=|z|. The radial inverse metric is b^2/3 and the radial volume
+factor, up to the constant angular normalization, is rho^3/b^3. Thus the
+real Laplace operator, with the convention Delta=div grad, acts by
+
+ Delta_gK f(rho)=b^3/(3rho^3) d/drho[rho^3/b * df/drho].
+
+For f(rho)=F(x), x=rho^2, this is
+
+ Delta_gK F=(4/3)b[x b F''+(2+epsilon*x)F'].              (1)
+
+The formula extends smoothly through the origin for smooth radial F.
+Now use the actual signed compact-dual coordinate
+
+ y=epsilon*x/(1+epsilon*x),
+ dy/dx=epsilon/b^2,  d^2y/dx^2=-2/b^3.
+
+Substitution into (1) gives the exact common differential expression
+
+ C F := -[y(1-y)F''+(2-3y)F'],
+ C = -(3epsilon/4) Delta_gK on radial functions.         (2)
+
+This is precisely ResponseJet.bandCasimir. Its normalization follows from
+the factor 3 in the maintained kernel metric: omitting that factor would
+change the coefficient relating C to the geometric Laplace operator.
+
+At epsilon=+1, rho=tan r and y=sin^2 r, with 0<=r<pi/2.
+At epsilon=-1, rho=tanh r and y=-sinh^2 r, with r>=0.
+Here physical radial distance in g_K is sqrt(3)*r. The radial operators are
+
+ 3 Delta_gK,+ = d_r^2+(3cot r-tan r)d_r,
+ 3 Delta_gK,- = d_r^2+(3coth r+tanh r)d_r.              (3)
+
+2. Calculate the shared U(2) differential, not one boost in isolation
+--------------------------------------------------------------------
+For each real unit direction v in {e1, i e1, e2, i e2}, the inverse
+projective chart action has scalar vector field
+
+ X_v z=-v-epsilon*z*<v,z>,
+
+with the conjugate action on zbar. Let a_v=2Re<v,z>; for a vector on the
+j-th complex axis put b_v=|z_j|^2. Direct differentiation gives
+
+ X_v x=-a_v b,
+ X_v a_v=-2-epsilon*(a_v^2-2b_v),
+ X_v^2 F(x)=a_v^2 b^2 F''
+              +b(2+2epsilon*a_v^2-2epsilon*b_v)F'.
+
+Because sum_v a_v^2=4x and sum_v b_v=2x,
+
+ (1/4)sum_v X_v^2 F(x)=b[xbF''+(2+epsilon*x)F'],
+ C F=-(epsilon/4)sum_v X_v^2 F.                        (4)
+
+Equation (4) is the exact joint differential on U(2)-radial scalar
+observables. The four real directions in this sum must not be confused
+with four event slots. A quarter-return orbit of e1 contains e1,-e2,-e1,e2;
+the phase-rotated axes i e1 and i e2 are supplied by the full shared U(2).
+The scalar chart fields in (4) differ from the weighted section generator.
+There is also an exact comparison with the actual four event axes. Put
+L_epsilon=b[xbF''+(2+epsilon*x)F']. Then their average satisfies
+
+ (X_e1^2+X_e2^2)F/2-L_epsilon F
+   =Re(z1^2+z2^2)[b^2F''+2epsilon*bF'].                (4a)
+
+The phase-rotated U(2) directions cancel this displayed remainder in (4).
+Thus the full shared-isotropy calculation genuinely adds the missing real
+phase directions; merely counting four successive events is not that sum.
+
+3. Native compact projector symbols and their actual response bands
+-------------------------------------------------------------------
+On the compact cubic carrier, let P_d project onto total degree d,
+0<=d<=3. Kernel normalization gives its diagonal coherent symbol exactly:
+
+ b_d(y)=binom(3,d)y^d(1-y)^(3-d).
+
+These are U(2)-invariant scalar observables of the actual ten sections.
+They span a four-dimensional subspace of the 100-dimensional operator-symbol
+carrier. No identification with all scalar functions on CP2 is needed.
+The shared differential preserves this subspace, with exact columns
+
+ C b_0= 6b_0-3b_1,
+ C b_1=-6b_0+9b_1-4b_2,
+ C b_2=       -6b_1+8b_2-3b_3,
+ C b_3=              -4b_2+3b_3.                      (5)
+
+Its normalized eigenpolynomials and eigenvalues are
+
+ F_0=1,                                      mu_0=0,
+ F_1=1-3y/2,                                 mu_1=3,
+ F_2=1-4y+10y^2/3,                           mu_2=8,
+ F_3=1-15y/2+15y^2-35y^3/4,                  mu_3=15.
+
+They are the terminating normalized responses at mu_k=k(k+2).
+For example, the actual vacuum projector symbol decomposes as
+
+ b_0=(1/10)F_0+(2/5)F_1+(27/70)F_2+(4/35)F_3.         (6)
+
+Thus the kernel supplies several response bands already in this finite
+radial observable subspace, with calculated coefficients. The vacuum
+projector itself is not a single C-eigenresponse.
+
+For the noncompact total-degree projectors the same kernel calculation gives
+
+ b_d(x)=binom(d+2,2)x^d(1-x)^3,   d>=0.
+
+Using (1)-(2) directly, with b_(-1)=0,
+
+ C b_d=(d+1)(d+2)b_(d-1)
+       -(2d+3)(d+2)b_d+(d+1)(d+3)b_(d+1).             (7)
+
+In particular C b_0=-6b_0+3b_1. Both faces therefore yield concrete native
+response calculations, including their coupling between degree projectors.
+On the compact operator carrier, the central action is conjugation. Each
+P_d is fixed, so its central adjoint generator is zero: the section's
+scalar bundle character cancels against its inverse. A separate legitimate
+observable is left multiplication by M=(N+2)/2, which gives
+
+ M_left(P_d)=((d+2)/2)P_d.
+
+Consequently 4M_left(M_left-I) is diagonal with eigenvalues 0,3,8,15 on
+these projectors. The radial C in (5) has the same eigenvalue list but is
+a different operator in the same symbol coordinates. At d=0 the former
+annihilates b_0, whereas C b_0=6b_0-3b_1. This is an exact comparison,
+not a claim that another specified intertwiner cannot exist. M here is
+the positive shifted number observable; the compact weighted central
+section generator itself is N-2.
+
+The actual finite same-carrier spectral intertwiner
+----------------------------------------------------
+The eigenpolynomials in (5)-(6) define an explicit invertible change of
+basis on the same compact projector-symbol space. In the ordered basis
+(b_0,b_1,b_2,b_3), its columns are
+
+ V=[1,    1,      1,       1;
+    1,  1/2,   -1/3,    -3/2;
+    1,    0,   -5/9,       1;
+    1, -1/2,    1/3,    -1/4].
+
+The exact identity is
+
+ C V=V diag(0,3,8,15)
+    =V [4M_left(M_left-I)].                            (7a)
+
+Thus the preceding difference between the operators in the original basis
+has a calculated intertwiner. It is not a claim that their isospectral
+relation cannot be implemented. For the positive square-root branch
+D_+=(1/2)sqrt(C+I), the same columns give
+
+ D_+ V=V diag(1/2,1,3/2,2)=V(M_left-I/2).              (7b)
+
+These are exact finite native response rates alpha_k=(k+1)/2=M_k-1/2.
+They are not assigned an arithmetic meaning or identified with real
+frequencies of the noncompact skew-adjoint section boost.
+
+The metric is also explicit. The actual P_d are mutually orthogonal
+projections of ranks d+1 on the ten-section Hilbert space. Their
+Hilbert-Schmidt Gram matrix is G_HS=diag(1,2,3,4). Direct multiplication gives
+
+ V* G_HS V=diag(10,5/2,70/27,35/4)=:G_F.               (7c)
+
+All entries are positive. The column rescaling
+
+ U=V diag(sqrt((k+1)/(G_F)_(k,k)))
+
+therefore gives U*G_HS U=G_HS, and (7a)-(7b) continue to hold with U.
+Consequently the positive square root and intertwining can be taken in
+this same induced finite Hilbert metric, with no chosen replacement metric.
+
+The scalar radial L2 metric is a different induced comparison. Normalizing
+the compact geometric volume to probability gives 2y dy on y in [0,1].
+In the same Bernstein basis its Gram entries are
+
+ (G_L2)_(i,j)=2 binom(3,i)binom(3,j)
+                *(i+j+1)!*(6-i-j)!/8!.
+
+This matrix is dense, and
+
+ V*G_L2 V=diag(1,1/8,1/27,1/64).
+
+The operators P_d and their diagonal scalar symbols are related by the
+calculated symbol map; that map is not asserted to be an isometry between
+the Hilbert-Schmidt and scalar-volume norms. Both orthogonality statements
+above have their own explicitly specified metrics.
+
+4. The geometric centering and the formal first-order response
+--------------------------------------------------------------
+In (3) the radial measure densities are
+
+ J_+(r)=sin^3 r cos r,       J_-(r)=sinh^3 r cosh r.
+
+Conjugation by J_epsilon^(1/2) sends -3Delta_gK to -d_r^2+V_epsilon,
+where direct differentiation of p=J'/J yields
+
+ V_+(r)=-4+3/(4sin^2 r)-1/(4cos^2 r),
+ V_-(r)= 4+3/(4sinh^2 r)+1/(4cosh^2 r).                (8)
+
+Consequently the noncompact differential C becomes
+
+ C_flat=(1/4)d_r^2-1-3/(16sinh^2 r)-1/(16cosh^2 r).   (9)
+
+The centering constant 1 in C+1 is therefore visible in the native radial
+metric calculation. If D denotes the existing FORMAL two-component response
+operator D(F,G)=(G,(C+1)F/4), then 4D^2-I=C on each component. Its associated
+formal H=-iD has, on this radial coordinate, squared expression
+
+ H^2=(1/16)[-d_r^2+3/(4sinh^2 r)+1/(4cosh^2 r)].      (10)
+
+Equation (10) is a differential expression. A self-adjoint domain and its
+identification with the section Hamiltonian are not supplied by writing it.
+In particular D's first-order jet normalization remains the one defined in
+ResponseJet; (8) identifies its centering, not an equality D=B of generators.
+
+For C F=mu F, the formal D-rate alpha obeys
+
+ 4alpha^2-1=mu.
+
+ResponseJet uses the formal Casimir coordinate sigma through
+mu=4sigma(sigma-1). Factoring the same polynomial now gives
+
+ alpha=+(sigma-1/2) or alpha=-(sigma-1/2).              (11)
+
+The positive branch requires the corresponding first-jet component; the
+radial scalar response alone is the same at sigma and 1-sigma. On compact
+bands mu_k=k(k+2), the formal coordinates are sigma=(k+2)/2 or -k/2 and
+the corresponding rates are +/- (k+1)/2.
+
+An equivalent native asymptotic calculation uses boundary powers. On CH2,
+let f=b^a=(1-y)^(-a). Its exact response is
+
+ C f/f=-a[2+(a-2)y]/(1-y) -> a(a-2) as y->-infinity.
+
+The geometric radial indicial roots therefore pair a with 2-a. The formal
+Casimir coordinate above corresponds to a=2sigma (or its reciprocal root).
+This is a normalization of a radial response coordinate. Neither this
+calculation nor the U(2) characters identifies sigma with an arithmetic
+argument in a separately defined degree-counting readout.
+
+5. Retain the full return and distinguish the section boost
+-----------------------------------------------------------
+The actual carried Q belongs to U(2). Each radial symbol b_d is therefore
+fixed under its scalar pullback, and its four-event observable history closes.
+For arbitrary sections the full history is V_R f=(f,Rf,R^2f,R^3f)/2; a
+covariant operator lift satisfies L(A)V_R=V_R A. Applying this lift preserves
+any established differential identity and its residual. Four matching slots
+do not silently change which operator acts on the initial carrier.
+
+A direct same-scalar-carrier check uses the actual noncompact vacuum
+projector symbol F=(1-x)^3. The two calculated operators obey
+
+ C F=(9x-6)F,
+ X_e1^2 F=[12(z1+zbar1)^2-6|z1|^2-6]F.
+
+At the origin this gives (4X_e1^2-I-C)F=-19. The corresponding compact
+vacuum symbol (1+x)^(-3) gives -31 there. Thus replacing the joint scalar
+Casimir by the square of one scalar geometric generator is not an identity
+of the actual coherent symbols. Each conjugated event carries the same
+residual through its isometric history lift.
+
+The actual weighted one-axis section boost is
+
+ B=(z1^2-1)partial_1+z1z2partial_2+3z1.
+
+On its actual vacuum section, B1=3z1 and B^2 1=12z1^2-3. It does not preserve
+the scalar radial subspace. In contrast C1=0 there. Thus the naive pointwise
+identification C=4B^2-I already fails on the common constant function:
+
+ (4B^2-I)1=48z1^2-13 !=0.                              (12)
+
+This tests that direct identification only. It does not preclude a separately
+constructed intertwiner on an appropriate carrier. The joint U(2) calculation
+(4), rather than a single weighted B, is what produces C from the metric.
+
+Result and verification scope
+-----------------------------
+The native metric and full isotropy give exactly the radial differential used
+by the formal response branch, its compact projector bands, noncompact degree
+coupling, and its geometric centering. The formal half-shift (11) follows on
+that response branch. It is not yet a derivation of an arithmetic zero's
+section-boost parameter. In particular no arithmetic correspondence is added
+as a hypothesis or inferred from shared notation.
+
+NativeRadialSymbol now verifies the actual compact projection symbols,
+the radial C matrix, its finite spectral intertwiner and weighted Gram
+certificate, the compact band half-shift, the native degree coefficients,
+the same-carrier vacuum mismatch, and the full packet specification and
+symbol histories. The finite square-root matrix, its square, its shifted
+energy intertwiner, and its weighted-adjoint identity are also verified.
+All eighteen targeted theorem checks passed with only propext,
+Classical.choice, and Quot.sound.
+
+The metric chain rule, the sum over the four real isotropy directions,
+the Liouville potentials, the separate scalar-volume Gram calculation,
+and the noncompact projector recurrence remain analytical calculations
+supported by exact symbolic diagnostics. They are not asserted to be
+formalized by the finite matrix certificate. ResponseJet already verifies
+the formal recurrence, normalization, uniqueness, quadratic rate
+factorization, and branch-specific first-order jet. No global operator
+domain or arithmetic spectral correspondence is supplied by these results.
+The paper, immutable Lean baseline, and metadata are unchanged by this note.

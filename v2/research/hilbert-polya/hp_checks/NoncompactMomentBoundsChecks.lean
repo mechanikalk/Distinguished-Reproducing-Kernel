@@ -1,0 +1,10 @@
+import HilbertPolya.NoncompactMomentBounds
+
+open HilbertPolya.NoncompactMomentBounds
+
+#print axioms rank_weight_sum
+#print axioms rank_weight_sum_eq_projectorWeight
+#print axioms projectorMomentSum_normSq_le
+#print axioms projectorMomentSum_normSq_le_projectorWeight
+#print axioms projectorMomentSum_re_sq_le
+#print axioms projectorMomentSum_constant_normSq

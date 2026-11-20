@@ -1,0 +1,14 @@
+import HilbertPolya.CompletedCasimirDescent
+
+open HilbertPolya.CompletedCasimirDescent
+
+#print axioms casimir_eq_iff
+#print axioms casimir_surjective
+#print axioms fiber_constancy_of_reflection
+#print axioms casimirReadout_factorization
+#print axioms casimirReadout_unique
+#print axioms reflection_iff_unique_casimir_factorization
+#print axioms completedReadout_casimir_factorization
+#print axioms completedReadout_casimir_conjugate
+#print axioms completedReadout_casimir_zero
+#print axioms completedReadout_normalized_offline_example

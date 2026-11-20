@@ -1,0 +1,890 @@
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:7:Casimir parameter. They identify finite native boundary polynomials, without
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:168:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:176:        casimirMomentProduct μ k := by
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:180:  have hp := CasimirBoundaryResidual.normalized_boundary_product μ k
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:182:    (-μ/2)*casimirMomentProduct μ k at hp
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:184:      ((-μ/2)*casimirMomentProduct μ k)/((k : ℂ)+1) := by
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:208:          (μ / (((k : ℂ)+1)*(k+2)*(k+3))) * casimirMomentProduct μ k := by
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:237:          (casimir s / (((k : ℂ)+1)*(k+2)*(k+3))) *
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:238:          casimirMomentProduct (casimir s) k = 0) :
+research/hilbert-polya/HilbertPolya/DualFaceBinomialBridge.lean:240:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/ResponseEnergyRealization.lean:5:Energy realization of the formal Casimir response band.
+research/hilbert-polya/HilbertPolya/ResponseEnergyRealization.lean:12:the final finite determinant identities is only the formal Casimir coordinate.
+research/hilbert-polya/HilbertPolya/ResponseEnergyRealization.lean:47:    (hC : kernelResponseCasimir f = (-1 - 4 * (tau : ℂ)^2) • f)
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:136:  !![44/35, -4/7, -9/70, -2/35;
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:137:    -2/7, 51/35, -39/70, -4/35;
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:174:theorem radialCasimir_matrix (j : Fin 4) :
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:175:    bandCasimir (radialJet j) = ∑ k : Fin 4, radialMatrix k j • radialJet k := by
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:177:  rw [coeff_bandCasimir]
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:185:theorem radialCasimir_vacuum :
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:186:    bandCasimir (radialJet 0) = (6 : ℂ) • radialJet 0 - (3 : ℂ) • radialJet 1 ∧
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:187:      PowerSeries.coeff 0 (bandCasimir (radialJet 0)) = 6 := by
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:189:  · rw [radialCasimir_matrix]
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:191:  · rw [coeff_bandCasimir]
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:244:      PowerSeries.coeff 0 (bandCasimir (radialJet 0)) ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NativeRadialSymbol.lean:252:  · rw [radialCasimir_vacuum.2]
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:4:The weak Casimir residual on the existing compact cubic radial carrier.
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:8:Casimir parameter. No arithmetic-zero or noncompact-carrier identification
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:13:namespace HilbertPolya.NativeCasimirQuadratic
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:93:/-- Weak scalar matching already forces a real nonnegative compact Casimir. -/
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:107:theorem casimir_parameter_of_weak_match (s : ℂ) (v : Fin 4 → ℂ)
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:108:    (hv : v ≠ 0) (hmatch : weakResidual (casimir s) v = 0) :
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:110:  obtain ⟨hi, hr⟩ := real_nonnegative_of_weak_match (casimir s) v hv hmatch
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:111:  norm_num [casimir, Complex.mul_im, Complex.mul_re] at hi hr
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:128:theorem no_nonreal_casimir_weak_match (s : ℂ) (hs : s.im ≠ 0)
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:129:    (v : Fin 4 → ℂ) (hv : v ≠ 0) : weakResidual (casimir s) v ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:131:  exact hs (casimir_parameter_of_weak_match s v hv h).1
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:134:    (v : Fin 4 → ℂ) (hv : v ≠ 0) : weakResidual (casimir s) v ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:136:  obtain ⟨_, hleft | hright⟩ := casimir_parameter_of_weak_match s v hv h <;>
+research/hilbert-polya/HilbertPolya/NativeCasimirQuadratic.lean:165:end HilbertPolya.NativeCasimirQuadratic
+research/hilbert-polya/HilbertPolya/NoncompactProjectorQuadratic.lean:1:import HilbertPolya.NativeCasimirQuadratic
+research/hilbert-polya/HilbertPolya/NoncompactProjectorQuadratic.lean:173:/-- Matching this explicit finite recurrence forces the negative Casimir
+research/hilbert-polya/HilbertPolya/NoncompactProjectorQuadratic.lean:187:    (hm : weakResidual N (casimir s) v = 0) : s.re = 1/2 ∧ s.im ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NoncompactProjectorQuadratic.lean:188:  obtain ⟨hi, hr⟩ := negative_region_of_weak_match N (casimir s) v hb hv hm
+research/hilbert-polya/HilbertPolya/NoncompactProjectorQuadratic.lean:189:  norm_num [casimir, Complex.mul_im, Complex.mul_re] at hi hr
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:8:Positive stiffness suffices for negative real finite Casimir roots and hence
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:13:energy from positive energy for the two-component Casimir response band.
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:25:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:28:open HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:37:    (hz : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:39:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:40:      deformedResponse s (casimir (1 - z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:41:      deformedResponse s (casimir (star z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:42:      casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:43:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:51:      (deformedResponse_casimir_is_completedReadout s (N + 1)) z hz hpos
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:61:    casimirCycleMatrix_fourth_eq_one z hz0 hz1,
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:62:    (casimirCycleMatrix_unitary_iff_critical_line z hz0 hz1).mpr hr,
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:69:    (hz : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:70:    AdmitsPositiveEnergy (casimir z) ↔ z.im ≠ 0 := by
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:82:    (hz : deformedResponse (inducedStiffness α) (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:83:    z.re = 1 / 2 ∧ AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:88:/-- The same positive-leading construction has negative real finite Casimir
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:98:the first endpoint at constant stiffness 3/8 has Casimir root -3/4. -/
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:101:      deformedResponse (fun _ => (3 / 8 : ℝ)) (casimir (1 / 4)) 1 = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:102:      deformedResponse (fun _ => (3 / 8 : ℝ)) (casimir (3 / 4)) 1 = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:103:      (1 / 4 : ℂ).re ≠ 1 / 2 ∧ (3 / 4 : ℂ).re ≠ 1 / 2 := by
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:104:  norm_num [deformedResponse_one, casimir]
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:109:    deformedResponse (fun _ => (3 / 8 : ℝ)) (casimir (1 / 4)) 1 = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:110:      ¬ AdmitsPositiveEnergy (casimir (1 / 4)) := by
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:112:  · norm_num [deformedResponse_one, casimir]
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:119:      deformedResponse (fun _ => (1 / 2 : ℝ)) (casimir (1 / 2)) 1 = 0 ∧
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:120:      ¬ AdmitsPositiveEnergy (casimir (1 / 2)) := by
+research/hilbert-polya/HilbertPolya/UnconditionalStiffnessHardy.lean:122:  norm_num [deformedResponse_one, casimir]
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:8:finite zero-endpoint match in the negative real Casimir region and hence each
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:9:Casimir-pullback endpoint zero on the critical line. The Newton expansion is
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:20:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:70:/-- Deformed weak Casimir residual. -/
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:244:lies strictly in the real negative hyperbolic Casimir region `μ.im = 0 ∧ μ.re < -1`. -/
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:346:/-- A deformed endpoint zero lies in the real negative Casimir region. -/
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:359:`deformedResponse s (casimir z) (N + 1) = 0`
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:365:    (hzero : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:367:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:372:  have hreg := negative_region_of_deformedResponse_zero s hs0 hstep N (casimir z) hzero
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:373:  have hpos : AdmitsPositiveEnergy (casimir z) :=
+research/hilbert-polya/HilbertPolya/DeformedProjectorHardy.lean:374:    (positive_energy_iff_casimir_region (casimir z)).mpr hreg
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:6:noncompact projector response. Differentiating in the Casimir parameter gives
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:41:/-- Christoffel--Darboux for arbitrary complex Casimir parameters. -/
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:79:/-- Real Casimir parameters have real response coefficients. -/
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:216:/-- Every finite zero-endpoint root is simple in the Casimir parameter. -/
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:271:/-- Derivative of the native quadratic Casimir coordinate. -/
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:272:theorem hasDerivAt_casimir (s : ℂ) :
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:273:    HasDerivAt casimir (8*s-4) s := by
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:274:  unfold casimir
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:281:theorem hasDerivAt_projectorResponse_casimir (s : ℂ) (d : ℕ) :
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:282:    HasDerivAt (fun z : ℂ => projectorResponse (casimir z) d)
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:283:      (responseDerivative (casimir s) d*(8*s-4)) s :=
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:284:  (hasDerivAt_projectorResponse (casimir s) d).comp s (hasDerivAt_casimir s)
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:286:theorem deriv_projectorResponse_casimir (s : ℂ) (d : ℕ) :
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:287:    deriv (fun z : ℂ => projectorResponse (casimir z) d) s =
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:288:      responseDerivative (casimir s) d*(8*s-4) :=
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:289:  (hasDerivAt_projectorResponse_casimir s d).deriv
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:291:/-- The Casimir coordinate map is unramified at every finite endpoint root:
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:292:its only ramification point has Casimir `-1`, outside the strict root region. -/
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:293:theorem casimir_derivative_ne_zero_of_boundary_zero (N : ℕ) (s : ℂ)
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:294:    (hz : projectorResponse (casimir s) (N+1) = 0) : 8*s-4 ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:297:  have hr := (negative_region_of_projectorResponse_zero N (casimir s) hz).2
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:299:  norm_num [casimir] at hr
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:301:/-- Every finite endpoint zero remains simple after the native Casimir
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:303:theorem boundary_root_casimir_derivative_ne_zero (N : ℕ) (s : ℂ)
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:304:    (hz : projectorResponse (casimir s) (N+1) = 0) :
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:305:    deriv (fun z : ℂ => projectorResponse (casimir z) (N+1)) s ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:306:  rw [deriv_projectorResponse_casimir]
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:307:  exact mul_ne_zero (boundary_root_derivative_ne_zero N (casimir s) hz)
+research/hilbert-polya/HilbertPolya/NoncompactChristoffelDarboux.lean:308:    (casimir_derivative_ne_zero_of_boundary_zero N s hz)
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:9:parameter with `casimir z`, the first nonconstant prefix already fails to
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:10:factor through that Casimir. Hence no fixed stiffness profile can produce
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:61:/-- The reflected parameters used in the obstruction have one Casimir value. -/
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:62:theorem casimir_two_eq_casimir_neg_one :
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:63:    casimir (2 : ℂ) = 8 ∧ casimir (-1 : ℂ) = 8 := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:64:  constructor <;> norm_num [casimir]
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:80:    reconstructedStiffness (normalizedOddPartial z) (casimir z) 0 =
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:81:      casimir z / (2 * (3 : ℂ) ^ (-z)) := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:86:    reconstructedStiffness (normalizedBetaPartial z) (casimir z) 0 =
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:87:      -(casimir z / (2 * (3 : ℂ) ^ (-z))) := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:90:/-- Exact reconstructed values despite identical Casimir parameter eight. -/
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:92:    reconstructedStiffness (normalizedOddPartial 2) (casimir 2) 0 = 36 ∧
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:93:      reconstructedStiffness (normalizedOddPartial (-1)) (casimir (-1)) 0 = 4 / 3 := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:95:    norm_num [casimir, Complex.cpow_neg, Complex.cpow_ofNat]
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:99:    reconstructedStiffness (normalizedBetaPartial 2) (casimir 2) 0 = -36 ∧
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:100:      reconstructedStiffness (normalizedBetaPartial (-1)) (casimir (-1)) 0 = -(4 / 3) := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:102:    norm_num [casimir, Complex.cpow_neg, Complex.cpow_ofNat]
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:108:      reconstructedStiffness (normalizedOddPartial z) (casimir z) 0 = a := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:118:      reconstructedStiffness (normalizedBetaPartial z) (casimir z) 0 = a := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:125:/-- Even the first odd prefix cannot be a function of the Casimir alone. -/
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:126:theorem odd_first_prefix_not_casimir_function :
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:127:    ¬ ∃ f : ℂ → ℂ, ∀ z : ℂ, f (casimir z) = normalizedOddPartial z 1 := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:129:  obtain ⟨hc2, hcm1⟩ := casimir_two_eq_casimir_neg_one
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:137:/-- The signed first prefix also fails Casimir factorization. -/
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:138:theorem beta_first_prefix_not_casimir_function :
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:139:    ¬ ∃ f : ℂ → ℂ, ∀ z : ℂ, f (casimir z) = normalizedBetaPartial z 1 := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:141:  obtain ⟨hc2, hcm1⟩ := casimir_two_eq_casimir_neg_one
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:149:/-- No canonical Casimir response with a fixed real stiffness profile can
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:152:    (¬ ∀ z : ℂ, deformedResponse s (casimir z) = normalizedOddPartial z) ∧
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:153:      (¬ ∀ z : ℂ, deformedResponse s (casimir z) = normalizedBetaPartial z) := by
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:156:    apply odd_first_prefix_not_casimir_function
+research/hilbert-polya/HilbertPolya/DirectArithmeticStiffness.lean:159:    apply beta_first_prefix_not_casimir_function
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:7:Their spectral weights belong to Casimir degrees zero and two. Applying the
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:9:into a single Casimir eigenvector. The exact two-coefficient residual below
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:10:holds for every exponent and every proposed Casimir eigenvalue. No scalar
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:15:namespace HilbertPolya.CasimirReadoutResidual
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:34:    · linear_combination (1 / 4 : ℂ) * h0 + (3 / 4 : ℂ) * h1
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:35:    · linear_combination (3 / 4 : ℂ) * h0 - (3 / 4 : ℂ) * h1
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:40:/-- The full vector residual retains the two different Casimir eigenvalues,
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:118:/-- In particular, using the readout exponent itself as a Casimir parameter
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:120:theorem diagonalReadoutVector_not_casimir_mode (alternating : Bool) (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:122:      ResponseJet.casimir s • diagonalReadoutVector alternating s :=
+research/hilbert-polya/HilbertPolya/CasimirReadoutResidual.lean:125:end HilbertPolya.CasimirReadoutResidual
+research/hilbert-polya/HilbertPolya/DiagonalDirichletBridge.lean:195:theorem casimir_is_completedReadout : CompletedReadout casimir where
+research/hilbert-polya/HilbertPolya/DiagonalDirichletBridge.lean:196:  functional s := by dsimp [casimir]; ring
+research/hilbert-polya/HilbertPolya/DiagonalDirichletBridge.lean:197:  conjugate s := by norm_num [casimir, Complex.star_def]
+research/hilbert-polya/HilbertPolya/DiagonalDirichletBridge.lean:209:    (hpos : AdmitsPositiveEnergy (casimir s)) :
+research/hilbert-polya/HilbertPolya/DiagonalDirichletBridge.lean:228:    (hpos : AdmitsPositiveEnergy (casimir s)) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:2:import HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:9:four-channel standard-metric preservation for the same Casimir parameter.
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:25:open HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:26:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:48:    (responseBandMatrix (casimir z)).mulVec (responseBandVector z) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:53:      Fin.sum_univ_two, casimir]
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:56:/-- The full two-component band's Casimir is the scalar used in its response. -/
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:57:theorem responseBandMatrix_scaleCasimir (μ : ℂ) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:58:    scaleCasimir (responseBandMatrix μ) = μ • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:61:    simp [scaleCasimir, responseBandMatrix] <;> ring
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:65:    skewWeakResidual (diagonalEnergy (z.im ^ 2)) (responseBandMatrix (casimir z))
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:66:      (casimir z) (responseBandVector z) = 0 := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:68:  rw [responseBandMatrix_scaleCasimir]
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:74:      (((generalHamiltonian (casimir z)).mulVec (responseBandVector z)) 0 • radialResponse z,
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:75:        ((generalHamiltonian (casimir z)).mulVec (responseBandVector z)) 1 • radialResponse z) := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:80:    (hpos : AdmitsPositiveEnergy (casimir z)) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:81:    0 < z.im ^ 2 ∧ EnergyAdjoint (casimir z) (z.im ^ 2) := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:88:    (hadj : EnergyAdjoint (casimir z) (z.im ^ 2)) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:89:    (responseBandMatrix (casimir z)).conjTranspose * diagonalEnergy (z.im ^ 2) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:90:      -(diagonalEnergy (z.im ^ 2) * responseBandMatrix (casimir z)) := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:91:  have hcoef := (energyAdjoint_iff (casimir z) (z.im ^ 2)).mp hadj
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:98:    (responseBandMatrix (casimir z)).mulVec (responseBandVector z) ≠ 0 := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:108:    casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:109:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:118:  exact ⟨casimirCycleMatrix_fourth_eq_one z hz0 hz1,
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:119:    (casimirCycleMatrix_unitary_iff_critical_line z hz0 hz1).mpr hr⟩
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:123:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:124:    AdmitsPositiveEnergy (casimir z) :=
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:125:  (positive_energy_iff_casimir_region (casimir z)).mpr
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:126:    (negative_region_of_projectorResponse_zero N (casimir z) hz)
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:130:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:132:      (generalHamiltonian (casimir z)).conjTranspose * diagonalEnergy (z.im ^ 2) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:133:        diagonalEnergy (z.im ^ 2) * generalHamiltonian (casimir z) := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:139:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:140:    (responseBandMatrix (casimir z)).conjTranspose * diagonalEnergy (z.im ^ 2) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:141:      -(diagonalEnergy (z.im ^ 2) * responseBandMatrix (casimir z)) :=
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:145:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:147:      (responseBandMatrix (casimir z)).mulVec (responseBandVector z) ≠ 0 := by
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:152:/-- The weak match uses the same metric, scale generator, vector, and Casimir. -/
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:154:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:156:      (responseBandMatrix (casimir z)).conjTranspose * diagonalEnergy (z.im ^ 2) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:157:        -(diagonalEnergy (z.im ^ 2) * responseBandMatrix (casimir z)) ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:158:      (responseBandMatrix (casimir z)).mulVec (responseBandVector z) ≠ 0 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:159:      skewWeakResidual (diagonalEnergy (z.im ^ 2)) (responseBandMatrix (casimir z))
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:160:        (casimir z) (responseBandVector z) = 0 :=
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:167:    (hz : projectorResponse (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:168:    casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:169:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 :=
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:177:    (hz : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:179:      EnergyAdjoint (casimir z) (z.im ^ 2) ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:180:      (responseBandMatrix (casimir z)).conjTranspose * diagonalEnergy (z.im ^ 2) =
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:181:        -(diagonalEnergy (z.im ^ 2) * responseBandMatrix (casimir z)) ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:183:      (responseBandMatrix (casimir z)).mulVec (responseBandVector z) ≠ 0 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:184:      skewWeakResidual (diagonalEnergy (z.im ^ 2)) (responseBandMatrix (casimir z))
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:185:        (casimir z) (responseBandVector z) = 0 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:186:      casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/EndpointTransportSuppliers.lean:187:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 := by
+research/hilbert-polya/HilbertPolya/NoncompactEndpointCharacterization.lean:17:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/NoncompactEndpointCharacterization.lean:110:    (hrec : ∀ d ≤ N, coefficient v d = casimir s * v d) :
+research/hilbert-polya/HilbertPolya/NoncompactEndpointCharacterization.lean:112:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/NoncompactEndpointCharacterization.lean:118:  exact (endpoint_zero_iff_nonzero_finite_recurrence N (casimir s)).mpr
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:7:real Casimir values. Casimir-pullback roots consequently lie in the open
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:19:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:88:/-- A finite weak match with positive edges has real, strictly negative Casimir. -/
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:169:/-- A negative real Casimir pulls back to the union of the middle vertical line
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:171:theorem critical_strip_of_casimir_real_negative (z : ℂ)
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:172:    (hi : (casimir z).im = 0) (hr : (casimir z).re < 0) :
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:174:  rcases (casimir_im_zero_iff z).mp hi with hz | hz
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:177:  · simp [casimir, Complex.mul_re, Complex.mul_im, hz] at hr
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:190:    (hzero : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:192:  obtain ⟨hi, hr⟩ := real_negative_of_deformedResponse_zero_of_pos_on s N hs (casimir z) hzero
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:193:  exact critical_strip_of_casimir_real_negative z hi hr
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:197:    (hzero : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:204:    (hzero : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:205:    z.re = 1 / 2 ∧ AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:207:  obtain ⟨hi, _⟩ := real_negative_of_deformedResponse_zero_of_pos_on s N hs (casimir z) hzero
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:209:    (casimir_im_zero_iff_critical_line_of_im_ne_zero z hzim).mp hi
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:215:    (hzero : deformedResponse s (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/PositiveStiffnessEnergy.lean:216:    z.re = 1 / 2 ∧ AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:43:def radialCasimir (f : PowerSeries ℂ) : PowerSeries ℂ :=
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:48:def projectorCasimir (f : PowerSeries ℂ) : PowerSeries ℂ :=
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:67:theorem projectorCasimir_differential (f : PowerSeries ℂ) :
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:68:    projectorCasimir f = X*(1-X)^2*derivative ℂ (derivative ℂ f) +
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:70:  simp only [projectorCasimir, eulerDerivative, Derivation.leibniz,
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:75:theorem radialCasimir_normalization (f : PowerSeries ℂ) :
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:76:    radialCasimir (normalization*f) = normalization*projectorCasimir f := by
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:77:  rw [projectorCasimir_differential]
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:80:  simp [radialCasimir, normalization, Derivation.leibniz, Derivation.leibniz_pow,
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:84:theorem coeff_projectorCasimir_zero (f : PowerSeries ℂ) :
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:85:    coeff 0 (projectorCasimir f) = 2*coeff 1 f - 6*coeff 0 f := by
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:86:  simp only [projectorCasimir, map_add, map_sub, map_smul, coeff_eulerDerivative,
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:91:theorem coeff_projectorCasimir_succ (f : PowerSeries ℂ) (d : ℕ) :
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:92:    coeff (d+1) (projectorCasimir f) =
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:95:  simp only [projectorCasimir, map_add, map_sub, map_smul, coeff_eulerDerivative,
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:102:    projectorCasimir (weightedSeries v) = weightedSeries (coefficient v) := by
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:106:      simp [coeff_projectorCasimir_zero, weightedSeries, projectorWeight, coefficient]
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:109:      simp only [coeff_projectorCasimir_succ, weightedSeries, coeff_mk,
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:116:    radialCasimir (projectorSymbol v) = projectorSymbol (coefficient v) := by
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:117:  rw [projectorSymbol, radialCasimir_normalization, weightedSeries_intertwining]
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:145:    radialCasimir (projectorSymbol v) = μ • projectorSymbol v ↔
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:158:theorem normalizedResponse_casimir (μ : ℂ) :
+research/hilbert-polya/HilbertPolya/NoncompactRadialIdentification.lean:159:    radialCasimir (normalizedResponse μ) = μ • normalizedResponse μ := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:8:collapsed `c = d = 1` and restricted `casimirCycleMatrix s` to the single threshold
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:16:   if and only if `d = star c`, which for `casimirCycleMatrix s` holds on the
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:31:  HilbertPolya.CasimirChannelMetric HilbertPolya.NativePersistentGram
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:83:/-- On the Casimir four-channel matrix, conjugate-antipodal invariance holds
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:85:theorem casimirCycleMatrix_conjugate_invariant_iff_critical_line
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:87:    antipodalSwap * conjMatrix (casimirCycleMatrix s) * antipodalSwap =
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:88:      casimirCycleMatrix s ↔ s.re = 1 / 2 := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:89:  unfold casimirCycleMatrix
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:91:    ← reciprocal_metric_iff_conjugate _ _ (casimirChannel_mul_reciprocal s hs0 hs1),
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:92:    ← casimirCycleMatrix, casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1]
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:96:theorem casimirCycleMatrix_critical_line_witness (τ : ℝ) :
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:98:    antipodalSwap * conjMatrix (casimirCycleMatrix s) * antipodalSwap =
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:99:      casimirCycleMatrix s := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:109:  apply (casimirCycleMatrix_conjugate_invariant_iff_critical_line s hs0 hs1).mpr
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:227:theorem casimirCycleMatrix_reflection (s : ℂ) :
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:228:    antipodalSwap * casimirCycleMatrix s * antipodalSwap = casimirCycleMatrix (1-s) := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:229:  rw [casimirCycleMatrix, antipodal_cycleMatrix_linear]
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:230:  simp [casimirCycleMatrix, casimirChannel, casimirReciprocalChannel]
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:233:theorem casimirCycleMatrix_conjugation (s : ℂ) :
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:234:    conjMatrix (casimirCycleMatrix s) = casimirCycleMatrix (star s) := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:237:    simp [conjMatrix, casimirCycleMatrix, casimirChannel, casimirReciprocalChannel,
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:267:    (hdefect : R * J - J * casimirCycleMatrix s = Xi s • E) (hzero : Xi s = 0) :
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:269:  apply (casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1).mp
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:271:    (casimirChannel s) (casimirReciprocalChannel s) (Xi s)
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:281:    cycleMatrix 1 1 * parameterFrame s = parameterFrame s * casimirCycleMatrix s := by
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:285:    simp [cycleMatrix, parameterFrame, casimirCycleMatrix, casimirChannel,
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:286:      casimirReciprocalChannel, Matrix.mul_apply,
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:338:    (casimirCycleMatrix s).conjTranspose *
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:340:        casimirCycleMatrix s =
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:380:    cycleMatrix 1 1 * parameterFrame s = parameterFrame s * casimirCycleMatrix s ∧
+research/hilbert-polya/HilbertPolya/ConjugateAntipodalTransfer.lean:404:  have hh := casimir_eq_half_of_exact_half_return (cycleMatrix 1 1) (parameterFrame s) s
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:19:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:307:`1 + ∑_{k=0}^N ((N+1).choose (k+1)) * affineNewtonCoeff σ₀ σ₁ (casimir z) (k+1) = 0`
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:314:          affineNewtonCoeff σ₀ σ₁ (casimir z) (k + 1) = 0) :
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:316:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:323:  have hsum := deformedResponse_affine_eq_binomial_sum σ₀ σ₁ hpos (casimir z) (N + 1)
+research/hilbert-polya/HilbertPolya/DeformedBinomialBridge.lean:326:  have hz : deformedResponse (affineStiffness σ₀ σ₁) (casimir z) (N + 1) = 0 := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:8:Casimir eigenresponse. Its characteristic factors are not defined from zeta zeros.
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:10:variable `s` is the formal Casimir coordinate from ResponseJet; none of the
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:19:/-- Restrict the already defined response generator to a Casimir eigenmode. -/
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:21:    (hC : kernelResponseCasimir f = mu • f) (a b : ℂ) :
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:37:    (hC : kernelResponseCasimir f = mu • f) (v : Fin 2 → ℂ) :
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:65:theorem responseBandCharacteristic_casimir (mu s : ℂ) :
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:66:    responseBandCharacteristic mu s = (casimir s - mu) / 4 := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:68:  dsimp [casimir]
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:72:    responseBandCharacteristic mu s = 0 ↔ casimir s = mu := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:73:  rw [responseBandCharacteristic_casimir, div_eq_zero_iff]
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:76:/-- Use a real coordinate on the already established Casimir axis. -/
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:125:      -(kernelResponseCasimir v.1 + v.1, kernelResponseCasimir v.2 + v.2) := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:133:theorem squared_frequency_casimir (s : ℂ) :
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:134:    -(casimir s + 1) / 4 = -(s - 1 / 2) ^ 2 := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:135:  unfold casimir
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:139:    -(casimir (1 / 2 + (tau : ℂ) * Complex.I) + 1) / 4 = (tau : ℂ) ^ 2 := by
+research/hilbert-polya/HilbertPolya/JointKernelCharacteristic.lean:140:  rw [squared_frequency_casimir]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:5:parameter frame. For non-real parameters, Casimir reality, partner-frame
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:7:have precisely the critical-line locus. On the real axis the Casimir remains
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:16:namespace HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:18:open Matrix HilbertPolya.ResponseJet HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:60:/-- Both reflections preserve the Casimir polynomial in their respective sense. -/
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:61:theorem casimir_partnerParam (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:62:    casimir (partnerParam s) = star (casimir s) := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:63:  simp only [partnerParam, casimir, StarMul.star_mul, star_sub, star_ofNat, star_one]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:66:theorem casimir_im (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:67:    (casimir s).im = 4 * (2 * s.re - 1) * s.im := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:68:  simp [casimir, Complex.mul_im, Complex.mul_re]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:71:theorem casimir_partner_eq_self_iff_im_zero (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:72:    casimir (partnerParam s) = casimir s ↔ (casimir s).im = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:73:  rw [casimir_partnerParam]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:76:/-- Real parameters are an additional, essential component of Casimir reality. -/
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:77:theorem casimir_im_zero_iff (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:78:    (casimir s).im = 0 ↔ s.re = 1 / 2 ∨ s.im = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:79:  rw [casimir_im, mul_eq_zero]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:91:theorem casimir_partner_eq_self_iff (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:92:    casimir (partnerParam s) = casimir s ↔ s.re = 1 / 2 ∨ s.im = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:93:  rw [casimir_partner_eq_self_iff_im_zero, casimir_im_zero_iff]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:95:theorem casimir_im_zero_iff_critical_line_of_im_ne_zero (s : ℂ) (hi : s.im ≠ 0) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:96:    (casimir s).im = 0 ↔ s.re = 1 / 2 := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:97:  rw [casimir_im_zero_iff, or_iff_left hi]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:128:theorem native_gram_casimir_im_identity (compact : Bool) (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:131:      ((casimir s).im : ℂ) * gram compact 0 0 := by
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:132:  rw [nativePullbackGram_channel_imbalance, casimir_im]
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:147:/-- A real parameter away from the midpoint has real Casimir and unequal norms. -/
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:150:    casimir (partnerParam s) = casimir s ∧
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:153:  exact ⟨(casimir_partner_eq_self_iff s).mpr (Or.inr hi),
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:182:coincidence and equality of the partner Casimir bands. -/
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:184:    (casimir (partnerParam s) = casimir s ↔ (casimir s).im = 0) ∧
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:185:    ((casimir s).im = 0 ↔
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:193:  refine ⟨casimir_partner_eq_self_iff_im_zero s, ?_, ?_, ?_,
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:195:  · rw [casimir_im_zero_iff_critical_line_of_im_ne_zero s hi,
+research/hilbert-polya/HilbertPolya/CasimirFrameBalance.lean:200:end HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:5:The proposed Casimir-root ratio inserted into the existing four-channel
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:13:namespace HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:18:def casimirChannel (s : ℂ) : ℂ := s / (1-s)
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:19:def casimirReciprocalChannel (s : ℂ) : ℂ := (1-s) / s
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:21:def casimirCycleMatrix (s : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:22:  cycleMatrix (casimirChannel s) (casimirReciprocalChannel s)
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:24:theorem casimirChannel_mul_reciprocal (s : ℂ) (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:25:    casimirChannel s * casimirReciprocalChannel s = 1 := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:27:  simp only [casimirChannel, casimirReciprocalChannel]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:30:theorem casimirCycleMatrix_fourth_eq_one (s : ℂ) (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:31:    casimirCycleMatrix s ^ 4 = 1 :=
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:32:  cycleMatrix_fourth_eq_one _ _ (casimirChannel_mul_reciprocal s hs0 hs1)
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:35:theorem casimirChannel_cayley (s : ℂ) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:36:    (casimirChannel s - 1) / (casimirChannel s + 1) = 2*(s-1/2) := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:38:  have hn : casimirChannel s - 1 = (2*s-1)/(1-s) := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:39:    dsimp [casimirChannel]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:42:  have hd : casimirChannel s + 1 = 1/(1-s) := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:43:    dsimp [casimirChannel]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:51:theorem casimirChannel_hamiltonian_cayley (s : ℂ) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:52:    casimirChannel s =
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:59:  dsimp [casimirChannel]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:62:theorem casimirChannel_cayley_square (s : ℂ) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:63:    ((casimirChannel s - 1) / (casimirChannel s + 1))^2 = casimir s + 1 := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:64:  rw [casimirChannel_cayley s hs1]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:65:  dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:73:theorem casimirChannel_normSq_eq_one_iff (s : ℂ) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:74:    Complex.normSq (casimirChannel s) = 1 ↔ s.re = 1/2 := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:78:  rw [casimirChannel, map_div₀, div_eq_iff hn, one_mul]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:82:theorem casimirCycleMatrix_unitary_iff_critical_line
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:84:    (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 ↔
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:86:  rw [casimirCycleMatrix, reciprocal_metric_iff_normSq _ _
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:87:    (casimirChannel_mul_reciprocal s hs0 hs1)]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:88:  exact casimirChannel_normSq_eq_one_iff s hs1
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:93:    (hmetric : (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:94:    AdmitsPositiveEnergy (casimir s) := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:95:  have hr := (casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1).mp hmetric
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:103:theorem casimirCycleMatrix_characteristic (s z : ℂ) (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:104:    (Matrix.diagonal (fun _ : Fin 4 => z) - casimirCycleMatrix s).det = z^4-1 := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:105:  rw [casimirCycleMatrix, cycleMatrix_characteristic,
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:106:    casimirChannel_mul_reciprocal s hs0 hs1]
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:144:theorem casimirCycleMatrix_has_positive_metric (s : ℂ) (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:146:      (casimirCycleMatrix s).conjTranspose * G * casimirCycleMatrix s = G := by
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:147:  have hc : casimirChannel s ≠ 0 :=
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:149:  exact ⟨reciprocalGram (casimirChannel s), reciprocalGram_posDef _ hc,
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:150:    cycleMatrix_reciprocalGram _ _ (casimirChannel_mul_reciprocal s hs0 hs1)⟩
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:178:    (htransport : R * J = J * casimirCycleMatrix s) :
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:179:    AdmitsPositiveEnergy (casimir s) :=
+research/hilbert-polya/HilbertPolya/CasimirChannelMetric.lean:183:end HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:1:import HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:5:Finite skew-adjoint scale-generator Casimir identities.
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:8:matrix D, the Casimir 4 D² - I has quadratic form -4 ‖Dv‖² - ‖v‖².
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:9:Weak matching on a nonstationary vector consequently selects a real Casimir
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:23:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:34:/-- The Casimir matrix `4 D^2 - 1` associated to a first-order scale generator `D`. -/
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:35:def scaleCasimir (D : Matrix n n ℂ) : Matrix n n ℂ :=
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:38:/-- Weak scalar Casimir residual `vᴴ G (4 D^2 - 1) v - μ (vᴴ G v)`. -/
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:40:  metricPairing G v ((scaleCasimir D).mulVec v) - μ * metricPairing G v v
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:61:`scaleCasimir D = 4 D^2 - 1` is `-4 * ‖D v‖_G^2 - ‖v‖_G^2`. -/
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:62:theorem skew_casimir_quadratic_identity (G D : Matrix n n ℂ)
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:64:    metricPairing G v ((scaleCasimir D).mulVec v) =
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:72:  have hscale : metricPairing G v ((scaleCasimir D).mulVec v) =
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:74:    simp only [metricPairing, scaleCasimir, Matrix.sub_mulVec, Matrix.smul_mulVec,
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:89:  rw [skew_casimir_quadratic_identity G D hskew v,
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:97:/-- Weak Casimir matching on any non-stationary vector (`D.mulVec v ≠ 0`) of a
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:99:theorem casimir_region_of_skew_weak_match (G D : Matrix n n ℂ) (hG : G.PosDef)
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:126:Whenever `casimir s` weakly matches a non-stationary mode (`D.mulVec v ≠ 0`) of
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:128:1. `AdmitsPositiveEnergy (casimir s)` follows from these hypotheses.
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:137:    (hmatch : skewWeakResidual G D (casimir s) v = 0) :
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:138:    AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:144:  have hreg := casimir_region_of_skew_weak_match G D hG hskew (casimir s) v hDv hmatch
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:145:  have hpos : AdmitsPositiveEnergy (casimir s) :=
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:146:    (positive_energy_iff_casimir_region (casimir s)).mpr hreg
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:157:    (heigen : (scaleCasimir D).mulVec v = μ • v) :
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:164:/-- The stationary sector has the exact threshold Casimir -1. -/
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:170:  rw [skew_casimir_quadratic_identity G D hskew v, hDv]
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:189:theorem casimir_closed_region_of_skew_weak_match (G D : Matrix n n ℂ)
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:197:  · obtain ⟨hi, hr⟩ := casimir_region_of_skew_weak_match G D hG hskew μ v hDv hmatch
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:200:/-- Equality in the upper Casimir bound detects stationarity on matched vectors. -/
+research/hilbert-polya/HilbertPolya/SkewScaleQuadratic.lean:209:    have hr := (casimir_region_of_skew_weak_match G D hG hskew μ v hDv hmatch).2
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:21:open HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:26:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:122:    (hz : deformedResponse (unconstrainedStiffness σ) (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:124:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:125:      deformedResponse (unconstrainedStiffness σ) (casimir (1 - z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:126:      deformedResponse (unconstrainedStiffness σ) (casimir (star z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:127:      casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:128:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 ∧
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:195:    (hz : deformedResponse (fullHardyStiffness c σ) (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/SquareIncrementStiffness.lean:196:    z.re = 1 / 2 ∧ z.im ≠ 0 ∧ AdmitsPositiveEnergy (casimir z) := by
+research/hilbert-polya/HilbertPolya/CompactCubicCoherentSymbols.lean:13:SU(3) covariance, and the scalar Casimir band decomposition are not asserted
+research/hilbert-polya/HilbertPolya/CompactCubicCoherentSymbols.lean:239:This does not identify its Casimir or prescribe its spectrum. -/
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:14:formal Casimir coordinate defined by `4*s*(s-1)`; no arithmetic parameter
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:22:/-- The formal coordinate for the Casimir polynomial. -/
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:23:def casimir (s : ℂ) : ℂ := 4 * s * (s - 1)
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:32:  mk (radialCoefficient (casimir s))
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:38:noncomputable def bandCasimir (f : PowerSeries ℂ) : PowerSeries ℂ :=
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:48:theorem coeff_bandCasimir (f : PowerSeries ℂ) (n : ℕ) :
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:49:    coeff n (bandCasimir f) = (n : ℂ) * (n + 2) * coeff n f -
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:51:  simp only [bandCasimir, map_sub, map_add, map_smul, coeff_eulerDerivative,
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:67:theorem radialResponse_casimir (s : ℂ) :
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:68:    bandCasimir (radialResponse s) = casimir s • radialResponse s := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:70:  simp only [coeff_bandCasimir, radialResponse, coeff_mk, map_smul, smul_eq_mul]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:84:    (h0 : coeff 0 f = 1) (hC : bandCasimir f = casimir s • f) :
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:91:    simp only [coeff_bandCasimir, map_smul, smul_eq_mul] at h
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:99:    coeff 1 (radialResponse s) = -casimir s / 2 := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:103:    coeff 2 (radialResponse s) = casimir s * (casimir s - 3) / 12 := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:109:  have h : casimir (1 - s) = casimir s := by dsimp [casimir]; ring
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:114:noncomputable def kernelResponseCasimir : PowerSeries ℂ →ₗ[ℂ] PowerSeries ℂ where
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:115:  toFun := bandCasimir
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:118:    simp only [coeff_bandCasimir, map_add]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:122:    simp only [coeff_bandCasimir, map_smul, smul_eq_mul, RingHom.id_apply]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:132:    ((1 / 4 : ℂ) • (kernelResponseCasimir + LinearMap.id).comp
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:136:    kernelScaleGenerator v = (v.2, (1 / 4 : ℂ) • (kernelResponseCasimir v.1 + v.1)) := rfl
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:140:      (kernelResponseCasimir v.1, kernelResponseCasimir v.2) := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:148:    4 * a ^ 2 - 1 = casimir s ↔ a = s - 1 / 2 ∨ a = -(s - 1 / 2) := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:149:  have hf : 4 * a ^ 2 - 1 - casimir s =
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:151:    dsimp [casimir]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:167:  · change (1 / 4 : ℂ) • (bandCasimir (radialResponse s) + radialResponse s) =
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:169:    rw [radialResponse_casimir]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:172:    simp only [map_add, map_smul, smul_eq_mul, casimir]
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:176:not merely its Casimir eigenvalue or its scalar component. -/
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:184:  change (1 / 4 : ℂ) • (kernelResponseCasimir v.1 + v.1) =
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:187:  have hC : kernelResponseCasimir v.1 = casimir s • v.1 := by
+research/hilbert-polya/HilbertPolya/ResponseJet.lean:191:    dsimp [casimir]
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:2:import HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:9:In `CasimirBoundaryResidual`, truncating the compact radial recurrence at degree
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:26:   `projectorResponse (casimir s) (N + 1) = 0`
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:27:   satisfies `s.re = 1 / 2 ∧ s.im ≠ 0`, `AdmitsPositiveEnergy (casimir s)`,
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:42:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:145:For EVERY `N : ℕ` and EVERY `s : ℂ`, if `projectorResponse (casimir s) (N + 1) = 0`,
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:148:2. `AdmitsPositiveEnergy (casimir s)`.
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:152:    (hzero : projectorResponse (casimir s) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:154:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:159:  have hreg := negative_region_of_projectorResponse_zero N (casimir s) hzero
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:160:  have hpos : AdmitsPositiveEnergy (casimir s) :=
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:161:    (positive_energy_iff_casimir_region (casimir s)).mpr hreg
+research/hilbert-polya/HilbertPolya/NoncompactBoundaryZeros.lean:234:/-- At zero Casimir the normalized sequence is constant. Its flux vanishes,
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:14:skew-adjointness is asserted for them. The polynomial action and its Casimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:21:to inverse pullbacks reverses their signs and leaves the Casimir unchanged.
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:28:namespace Drk.FPL.QuaternionicCubicOriginCasimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:31:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.Spin
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:34:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.polynomial
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:38:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.action
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:42:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.unit
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:45:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.generatorMatrix
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:55:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.generator
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:89:substitution, not introduced through their desired Casimir values. -/
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:90:-- Review role: MAIN | QuaternionicCubicOriginCasimir.generator_derivative
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:106:-- Review role: MAIN | QuaternionicCubicOriginCasimir.spin_casimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:107:theorem spin_casimir (n : ℕ) (hn : n ≤ 3) (c : Spin n) :
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:116:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.Cubic
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:119:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.cubicPolynomial
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:124:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.cubicGenerator
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:159:-- Review role: MAIN | QuaternionicCubicOriginCasimir.cubic_generator_derivative
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:178:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.cubicCasimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:179:def cubicCasimir (c : Cubic) : Cubic :=
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:182:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.weight
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:188:-- Review role: MAIN | QuaternionicCubicOriginCasimir.cubic_casimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:189:theorem cubic_casimir (c : Cubic) (d : Fin 4) :
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:190:    cubicCasimir c d = weight d • c d := by
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:192:  have hleft := congrFun (spin_casimir d.val (by omega) (fun k => c d k j)) i
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:193:  have hright := congrFun (spin_casimir (3 - d.val) (by omega) (c d i)) j
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:201:-- Review role: SUPPORT | QuaternionicCubicOriginCasimir.targetGenerator
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:205:/-- Either choice of the active compact factor has the same l=1 Casimir. -/
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:206:-- Review role: BRIDGE | QuaternionicCubicOriginCasimir.target_casimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:207:theorem target_casimir (active : Fin 2) (v : Spin 1) :
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:210:  have h := spin_casimir 1 (by omega) v
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:216:private theorem casimir_single (d : Fin 4) (v : Fin (d.val + 1) → Spin (3 - d.val)) :
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:217:    cubicCasimir (Pi.single d v) = weight d • (Pi.single d v : Cubic) := by
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:219:  rw [cubic_casimir]
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:228:-- Review role: MAIN | QuaternionicCubicOriginCasimir.intertwiner_eq_zero
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:232:  have hc (c : Cubic) : T (cubicCasimir c) = (3 : ℝ) • T c := by
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:233:    simp only [cubicCasimir, map_neg, map_sum, hT]
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:234:    exact target_casimir active (T c)
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:238:    rw [casimir_single, map_smul] at h
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:253:-- Review role: MAIN | QuaternionicCubicOriginCasimir.evaluation_eq_zero_of_cubic_diagonal
+Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean:263:end Drk.FPL.QuaternionicCubicOriginCasimir
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:1:import HilbertPolya.CasimirBoundaryResidual
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:4:Finite radial moments of the formal Casimir response and their exact product.
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:18:open HilbertPolya.ResponseJet HilbertPolya.CasimirBoundaryResidual
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:25:def casimirMomentProduct (mu : ℂ) (N : ℕ) : ℂ :=
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:54:      (-mu / 2) * casimirMomentProduct mu N := by
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:58:/-- The apparent division by the Casimir parameter has a removable zero case. -/
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:70:theorem casimirMomentProduct_zero (N : ℕ) : casimirMomentProduct 0 N = 1 := by
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:71:  simp [casimirMomentProduct]
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:75:    bergmanMomentSum mu N = (1 / 2 : ℂ) * casimirMomentProduct mu N := by
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:77:  · simp [hmu, bergmanMomentSum_zero, casimirMomentProduct_zero]
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:80:      -mu * bergmanMomentSum mu N = (-mu / 2) * casimirMomentProduct mu N :=
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:82:      _ = -mu * ((1 / 2 : ℂ) * casimirMomentProduct mu N) := by ring
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:85:    bergmanMomentSum (casimir s) N =
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:86:      (1 / 2 : ℂ) * casimirMomentProduct (casimir s) N :=
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:87:  bergmanMomentSum_eq_half_product (casimir s) N
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:109:theorem casimirMomentProduct_zero_iff (mu : ℂ) (N : ℕ) :
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:110:    casimirMomentProduct mu N = 0 ↔
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:112:  simp only [casimirMomentProduct, prod_eq_zero_iff, mem_range, moment_factor_zero_iff]
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:119:  exact casimirMomentProduct_zero_iff mu N
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:121:theorem casimirMomentProduct_ofReal (mu : ℝ) (N : ℕ) :
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:122:    casimirMomentProduct (mu : ℂ) N =
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:124:  simp [casimirMomentProduct]
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:126:/-- For a negative real Casimir every factor is greater than one. Thus the
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:139:  rw [bergmanMomentSum_eq_half_product, casimirMomentProduct_ofReal]
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:159:    bergmanMomentSum (casimir s) N ≠ 0 := by
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:160:  have hc : casimir s = ((-1 - 4 * s.im ^ 2 : ℝ) : ℂ) := by
+research/hilbert-polya/HilbertPolya/BergmanMomentProduct.lean:162:      simp [casimir, pow_two, Complex.mul_re, Complex.mul_im, hs] <;> ring
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:2:import HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:15:Casimir ratio. Native Gram symmetry alone does not construct such a frame.
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:22:  HilbertPolya.CasimirChannelMetric HilbertPolya.NativePersistentGram
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:204:    (hdefect : R * J - J * casimirCycleMatrix s = Xi s • E) (hzero : Xi s = 0) :
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:205:    (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 ∧ s.re = 1/2 := by
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:207:    (casimirChannel s) (casimirReciprocalChannel s) (Xi s)
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:209:  exact ⟨hu, (casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1).mp hu⟩
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:237:    (hdefect : R * J - J * casimirCycleMatrix s = Xi s • E) (hzero : Xi s = 0) :
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:238:    (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 ∧ s.re = 1/2 := by
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:240:    (casimirChannel s) (casimirReciprocalChannel s) (Xi s)
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:242:  exact ⟨hu, (casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1).mp hu⟩
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:272:theorem casimir_eq_half_of_exact_half_return
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:276:    (htransport : R * J = J * casimirCycleMatrix s) : s = 1/2 := by
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:286:theorem casimir_eq_half_of_native_zero_defect
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:294:    (hdefect : R * J - J * casimirCycleMatrix s = Xi s • E) (hzero : Xi s = 0) :
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:301:    (casimirChannel s) (casimirReciprocalChannel s) _ hbalance hmetric
+research/hilbert-polya/HilbertPolya/AntipodalMetricTransfer.lean:315:  exact casimir_eq_half_of_exact_half_return R J s hs1 hhalf hJ hinj htransport
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:5:Reflection-invariant scalar readouts descend uniquely to the Casimir
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:11:namespace HilbertPolya.CompletedCasimirDescent
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:16:/-- The two points of a Casimir fiber are related by reflection. -/
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:17:theorem casimir_eq_iff (z w : ℂ) :
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:18:    casimir z = casimir w ↔ z = w ∨ z = 1 - w := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:22:      dsimp [casimir] at h
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:31:      dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:34:/-- Every complex number has a preimage under the Casimir polynomial. -/
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:35:theorem casimir_surjective : Function.Surjective casimir := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:39:  dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:42:private def casimirSection (μ : ℂ) : ℂ :=
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:43:  Classical.choose (casimir_surjective μ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:45:private theorem casimirSection_spec (μ : ℂ) : casimir (casimirSection μ) = μ :=
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:46:  Classical.choose_spec (casimir_surjective μ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:51:    (h : casimir z = casimir w) : Xi z = Xi w := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:52:  rcases (casimir_eq_iff z w).mp h with he | he
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:58:def casimirReadout (Xi : ℂ → ℂ) (μ : ℂ) : ℂ := Xi (casimirSection μ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:60:theorem casimirReadout_factorization (Xi : ℂ → ℂ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:62:    casimirReadout Xi (casimir z) = Xi z := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:63:  exact fiber_constancy_of_reflection Xi href _ z (casimirSection_spec (casimir z))
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:65:theorem casimirReadout_unique (Xi F : ℂ → ℂ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:66:    (hF : ∀ z, F (casimir z) = Xi z) : F = casimirReadout Xi := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:68:  have h := hF (casimirSection μ)
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:69:  simpa only [casimirSection_spec, casimirReadout] using h
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:73:theorem reflection_iff_unique_casimir_factorization (Xi : ℂ → ℂ) :
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:74:    (∀ z, Xi (1 - z) = Xi z) ↔ ∃! F : ℂ → ℂ, ∀ z, F (casimir z) = Xi z := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:77:    refine ⟨casimirReadout Xi, casimirReadout_factorization Xi h, ?_⟩
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:79:    exact casimirReadout_unique Xi F hF
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:83:    dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:86:theorem completedReadout_casimir_factorization {Xi : ℂ → ℂ}
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:88:    casimirReadout Xi (casimir z) = Xi z :=
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:89:  casimirReadout_factorization Xi hXi.functional z
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:91:theorem completedReadout_casimir_conjugate {Xi : ℂ → ℂ}
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:93:    casimirReadout Xi (star μ) = star (casimirReadout Xi μ) := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:94:  obtain ⟨z, rfl⟩ := casimir_surjective μ
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:95:  have hc : casimir (star z) = star (casimir z) := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:96:    simp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:97:  rw [← hc, completedReadout_casimir_factorization hXi,
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:98:    completedReadout_casimir_factorization hXi, hXi.conjugate]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:101:theorem completedReadout_casimir_zero {Xi : ℂ → ℂ}
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:102:    (hXi : CompletedReadout Xi) : casimirReadout Xi 0 = Xi 0 := by
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:103:  simpa only [casimir, mul_zero, zero_mul] using
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:104:    completedReadout_casimir_factorization hXi 0
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:111:  refine ⟨fun z => 1 - casimir z / 8, ?_, ?_, ?_, ?_⟩
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:114:      dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:117:      simp [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:118:  · norm_num [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:119:  · norm_num [casimir]
+research/hilbert-polya/HilbertPolya/CompletedCasimirDescent.lean:122:end HilbertPolya.CompletedCasimirDescent
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:8:Casimir label. The degree rates agree exactly with the native section-readout
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:14:identify the arbitrary complex-power exponent with the response Casimir label.
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:62:/-- The differential Casimir and its calculated symbol matrix intertwine. -/
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:63:theorem radialSynthesis_casimir (c : Fin 4 → ℂ) :
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:64:    kernelResponseCasimir (radialSynthesis c) =
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:67:  change PowerSeries.coeff n (bandCasimir _) = _
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:68:  rw [coeff_bandCasimir]
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:106:  · change (1/4 : ℂ) • (kernelResponseCasimir (radialSynthesis c) + radialSynthesis c) =
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:108:    rw [radialSynthesis_casimir, ← map_add, ← map_smul, compactRate_square_action]
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:129:theorem response_label_casimir (k : Fin 4) :
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:130:    casimir (compactResponseLabel k) = (k.val : ℂ) * (k.val + 2) := by
+research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean:131:  simp only [compactResponseLabel, casimir, Nat.cast_add, Nat.cast_ofNat]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:13:Endpoint vanishing also excludes the zero Casimir, poles and threshold, and
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:34:open HilbertPolya.CasimirChannelMetric
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:38:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:50:`s ↦ projectorResponse (casimir s) d` is a `CompletedReadout`: it is invariant
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:52:theorem projectorResponse_casimir_is_completedReadout (d : ℕ) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:53:    CompletedReadout (fun s => projectorResponse (casimir s) d) where
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:55:    rw [casimir_is_completedReadout.functional s]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:57:    rw [casimir_is_completedReadout.conjugate s, projectorResponse_conj]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:59:/-- The rank-weighted moment sum `s ↦ projectorMomentSum N (projectorResponse (casimir s))`
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:61:theorem projectorMomentSum_casimir_is_completedReadout (N : ℕ) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:63:      (fun s => projectorMomentSum N (projectorResponse (casimir s))) where
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:65:    rw [casimir_is_completedReadout.functional s]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:67:    rw [casimir_is_completedReadout.conjugate s]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:78:theorem momentQuotient_casimir_is_completedReadout (N : ℕ) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:79:    CompletedReadout (fun s => momentQuotient N (casimir s)) where
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:81:    rw [casimir_is_completedReadout.functional s]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:85:      ← (projectorMomentSum_casimir_is_completedReadout N).conjugate s,
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:86:      ← (projectorResponse_casimir_is_completedReadout (N + 1)).conjugate s]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:89:At any root `projectorResponse (casimir s) (N + 1) = 0`, `AdmitsPositiveEnergy (casimir s)`
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:95:    (hzero : projectorResponse (casimir s) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:97:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:98:      projectorResponse (casimir (1 - s)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:99:      projectorResponse (casimir (star s)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:100:      deriv (fun z : ℂ => projectorResponse (casimir z) (N + 1)) s ≠ 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:108:      (projectorResponse_casimir_is_completedReadout (N + 1)) s hzero hpos
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:110:    boundary_root_casimir_derivative_ne_zero N s hzero,
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:113:/-- The native endpoint cannot vanish at zero Casimir. -/
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:124:    (hz : projectorResponse (casimir s) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:125:    casimir s ≠ 0 ∧ s ≠ 0 ∧ s ≠ 1 ∧ s ≠ 1 / 2 := by
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:128:  refine ⟨mu_ne_zero_of_projectorResponse_zero N (casimir s) hz, ?_, ?_, ?_⟩
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:142:    (hz : projectorResponse (casimir s) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:143:    casimirCycleMatrix s ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:144:      (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 :=
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:152:    (hzero : projectorResponse (casimir s) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:153:    casimir s ≠ 0 ∧ s ≠ 0 ∧ s ≠ 1 ∧ s ≠ 1 / 2 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:154:      casimirCycleMatrix s ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:155:      (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:157:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:158:      projectorResponse (casimir (1 - s)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:159:      projectorResponse (casimir (star s)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:160:      deriv (fun z : ℂ => projectorResponse (casimir z) (N + 1)) s ≠ 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:171:transform of the compact Euler-type moment products `casimirMomentProduct`. -/
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:176:          (casimir s / (((k : ℂ) + 1) * (k + 2) * (k + 3))) *
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:177:          casimirMomentProduct (casimir s) k = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:179:      AdmitsPositiveEnergy (casimir s) ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:180:      deriv (fun z : ℂ => projectorResponse (casimir z) (N + 1)) s ≠ 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:204:Casimir coordinate; it does not require the stiffness growth inequalities. -/
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:205:theorem deformedResponse_casimir_is_completedReadout (a : ℕ → ℝ) (d : ℕ) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:206:    CompletedReadout (fun z => deformedResponse a (casimir z) d) where
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:207:  functional z := by rw [casimir_is_completedReadout.functional z]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:209:    rw [casimir_is_completedReadout.conjugate z, deformedResponse_conj]
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:217:    (hz : deformedResponse a (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:219:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:220:      deformedResponse a (casimir (1 - z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:221:      deformedResponse a (casimir (star z)) (N + 1) = 0 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:222:      casimirCycleMatrix z ^ 4 = 1 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:223:      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 ∧
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:231:      (deformedResponse_casimir_is_completedReadout a (N + 1)) z hz hpos
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:241:    casimirCycleMatrix_fourth_eq_one z hz0 hz1,
+research/hilbert-polya/HilbertPolya/CompletedReadoutBridge.lean:242:    (casimirCycleMatrix_unitary_iff_critical_line z hz0 hz1).mpr hr,
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:117:theorem boundary_root_casimir_deriv_purely_imaginary (N : ℕ) (s : ℂ)
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:118:    (hz : projectorResponse (casimir s) (N+1) = 0) :
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:119:    (deriv (fun z : ℂ => projectorResponse (casimir z) (N+1)) s).re = 0 ∧
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:120:      (deriv (fun z : ℂ => projectorResponse (casimir z) (N+1)) s).im =
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:121:        8*s.im*(responseDerivative (casimir s) (N+1)).re ∧
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:122:      (deriv (fun z : ℂ => projectorResponse (casimir z) (N+1)) s).im ≠ 0 := by
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:125:  have hdi := boundary_root_derivative_real N (casimir s) hz
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:126:  rw [deriv_projectorResponse_casimir]
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:127:  have hre : (responseDerivative (casimir s) (N+1)*(8*s-4)).re = 0 := by
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:129:  have him : (responseDerivative (casimir s) (N+1)*(8*s-4)).im =
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:130:      8*s.im*(responseDerivative (casimir s) (N+1)).re := by
+research/hilbert-polya/HilbertPolya/NoncompactSpectralResidues.lean:136:  exact boundary_root_derivative_ne_zero N (casimir s) hz (Complex.ext hdr hdi)
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:92:/-- Exact fixed-metric constraint, using the existing Casimir-band Hamiltonian. -/
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:94:    (generalHamiltonian (casimir s)).conjTranspose * nativePacketGram =
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:95:        nativePacketGram * generalHamiltonian (casimir s) ↔
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:99:    native_energy_weight_eq, energyAdjoint_casimir_iff]
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:105:    (generalHamiltonian (casimir s)).conjTranspose * nativePacketGram =
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:106:        nativePacketGram * generalHamiltonian (casimir s) ↔
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:112:    have hadj : EnergyAdjoint (casimir s) (1489 / 3136) := by
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:113:      apply (energyAdjoint_casimir_iff s _).mpr
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:124:    (hadj : (generalHamiltonian (casimir s)).conjTranspose * nativePacketGram =
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:125:      nativePacketGram * generalHamiltonian (casimir s)) :
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:126:    AdmitsPositiveEnergy (casimir s) := by
+research/hilbert-polya/HilbertPolya/PacketGramEnergy.lean:131:/-- The first native endpoint has Casimir value `-6` (identified in
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:59:in the Casimir variable `μ`. -/
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:76:theorem boundary_root_casimir_momentQuotient_residue (N : ℕ) (s : ℂ)
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:77:    (hz : projectorResponse (casimir s) (N+1) = 0) :
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:78:    Tendsto (fun z => (z-s)*momentQuotient N (casimir z)) (𝓝[≠] s)
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:79:      (𝓝 ((projectorMomentSum N (projectorResponse (casimir s))/
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:80:        responseDerivative (casimir s) (N+1))/(8*s-4))) := by
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:82:    (hasDerivAt_projectorResponse_casimir s (N+1))
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:83:    ((responseMoment_continuous N).continuousAt.comp (hasDerivAt_casimir s).continuousAt)
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:84:    hz (mul_ne_zero (boundary_root_derivative_ne_zero N (casimir s) hz)
+research/hilbert-polya/HilbertPolya/NoncompactMomentResolvent.lean:85:      (casimir_derivative_ne_zero_of_boundary_zero N s hz))
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:5:Casimir. These calculations do not identify a residual with an arithmetic
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:6:function. In particular the untruncated formal response solves its Casimir
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:11:namespace HilbertPolya.CasimirBoundaryResidual
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:15:  bandCasimir f - mu • f
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:21:  simp [residual, coeff_bandCasimir]
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:60:    residual (casimir s) (radialResponse s) = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:61:  simp [residual, radialResponse_casimir]
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:65:      coeff n (residual (casimir s) (radialResponse s)) = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:70:      coeff n (residual (casimir s) (radialResponse s)) / (n + 2) = 0 := by
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:157:compact Casimir values. This statement is valid for every truncation degree. -/
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:218:/-- No finite native truncation has zero Casimir residual on the critical
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:222:    residual (casimir s) (truncated (casimir s) N) ≠ 0 := by
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:224:  obtain ⟨k, _, hk⟩ := (truncated_exact_iff_compact (casimir s) N).mp h
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:226:  simp [casimir, Complex.mul_re, Complex.mul_im, hs] at hr
+research/hilbert-polya/HilbertPolya/CasimirBoundaryResidual.lean:230:end HilbertPolya.CasimirBoundaryResidual
+research/hilbert-polya/HilbertPolya/DeformedLeadingStiffness.lean:20:open HilbertPolya.CasimirFrameBalance
+research/hilbert-polya/HilbertPolya/DeformedLeadingStiffness.lean:180:    (hzero : deformedResponse (inducedStiffness α) (casimir z) (N + 1) = 0) :
+research/hilbert-polya/HilbertPolya/DeformedLeadingStiffness.lean:182:      AdmitsPositiveEnergy (casimir z) ∧
+research/hilbert-polya/HilbertPolya/DualFaceGeneratingBridge.lean:15:open HilbertPolya.CasimirBoundaryResidual
+research/hilbert-polya/HilbertPolya/DualFaceGeneratingBridge.lean:260:    μ * casimirMomentProduct μ k = -2 * ((k : ℂ)+1) * (-1 : ℂ)^(k+1) *
+research/hilbert-polya/HilbertPolya/DualFaceGeneratingBridge.lean:265:    (-μ/2)*casimirMomentProduct μ k at hp
+research/hilbert-polya/HilbertPolya/DualFaceGeneratingBridge.lean:270:retaining the Casimir factor, without division by the parameter. -/
+Drk/Papers/NoFreeParameters/QuaternionicHarmonicMomentObstruction.lean:42:  1 + a * t + (2 * b + 3 / 4 * d) * t ^ 2 + (c + e / 2) * t ^ 3
+Drk/Papers/NoFreeParameters/QuaternionicHarmonicMomentObstruction.lean:48:    a = 3 ∧ 2 * b + 3 / 4 * d = 3 ∧ c + e / 2 = 1 := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:8:The Casimir parameter is arbitrary complex input. Energy adjointness forces
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:9:its band coefficient to be strictly negative real; in the Casimir coordinate
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:21:/-- The original response Hamiltonian, with no reality assumption on Casimir. -/
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:59:theorem positive_energy_iff_casimir_region (mu : ℂ) :
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:75:theorem positive_metric_iff_casimir_region (mu : ℂ) :
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:79:    positive_energy_iff_casimir_region mu
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:103:theorem energyAdjoint_casimir_iff (s : ℂ) (w : ℝ) :
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:104:    EnergyAdjoint (casimir s) w ↔ -(s - 1 / 2)^2 = (w : ℂ) := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:106:  have hid : (casimir s + 1) / 4 = (s - 1 / 2)^2 := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:107:    dsimp [casimir]
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:114:    AdmitsPositiveEnergy (casimir s) ↔ s.re = 1 / 2 ∧ s.im ≠ 0 := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:115:  simpa [AdmitsPositiveEnergy, energyAdjoint_casimir_iff] using
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:119:    (∃ w : ℝ, (diagonalEnergy w).PosDef ∧ EnergyAdjoint (casimir s) w) ↔
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:125:    (h : EnergyAdjoint (casimir s) w) : w = s.im^2 := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:127:  have he := congrArg Complex.re ((energyAdjoint_casimir_iff s w).mp h)
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:130:theorem threshold_no_positive_energy : ¬ AdmitsPositiveEnergy (casimir (1 / 2)) := by
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:145:    (hC : kernelResponseCasimir f = mu • f) (v : Fin 2 → ℂ) :
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:164:      (((generalHamiltonian (casimir s)).mulVec v) 0 • radialResponse s,
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:165:        ((generalHamiltonian (casimir s)).mulVec v) 1 • radialResponse s) :=
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:166:  generalHamiltonian_on_actual_response _ _ (radialResponse_casimir s) v
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:169:this band's permitted Casimir region. Its two diagonal energies already
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:198:theorem any_positive_metric_iff_casimir_region (mu : ℂ) :
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:204:    exact (positive_energy_iff_casimir_region mu).mp
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:207:    obtain ⟨w, hw, hadj⟩ := (positive_energy_iff_casimir_region mu).mpr h
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:212:      (generalHamiltonian (casimir s)).conjTranspose * G =
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:213:        G * generalHamiltonian (casimir s)) ↔
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:215:  rw [any_positive_metric_iff_casimir_region,
+research/hilbert-polya/HilbertPolya/CriticalLineEnergyNecessity.lean:216:    ← positive_energy_iff_casimir_region, positive_energy_iff_critical_line]
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:4710:  radialTangentialSignSplitGivesCoerciveChannel : Prop
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:5612:and the penalty-positivity reduction.  The actual coercivity theorem remains
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:5631:    penaltyReduction.radialTangentialSignSplitGivesCoerciveChannel
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6156:  coerciveChannelUsesSignedRadialTangentialSplit : Prop
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6159:  noPostProjectionCoerciveChannelSelection : Prop
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6180:    (noPostProjectionCoerciveChannelSelection : Prop)
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6196:  coerciveChannelUsesSignedRadialTangentialSplit :=
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6198:      penaltySign.penaltyReduction.radialTangentialSignSplitGivesCoerciveChannel
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6211:  noPostProjectionCoerciveChannelSelection :=
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6212:    noPostProjectionCoerciveChannelSelection ∧
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6232:    audit.coerciveChannelUsesSignedRadialTangentialSplit ∧
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:6235:    audit.noPostProjectionCoerciveChannelSelection ∧
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:11464:inheritance, exact-evolution monotonicity, channel coercivity, finite-interval
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:11475:  entropyOrFreeEnergyCoerciveForFluidConcentration : Prop
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:11494:    obligations.entropyOrFreeEnergyCoerciveForFluidConcentration ∧
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:15066:      obligations.assembly.projectedForcesReduction.signedPenaltyOrientationAudit.noPostProjectionCoerciveChannelSelection
+../Drk/Papers/NavierStokesDominantBalance/Basic.lean:23363:coercivity, eigenvalue relabeling, positive-part truncation, or integrated sign
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:204:/-- At the fixed geometric frequency the two shifts are `3 / 4` and `5 / 4`. -/
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:208:      (gammaPhase (3 / 4) (t / 2) * gammaPhase (5 / 4) (t / 2)) := by
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:218:        (2 : ℂ) ^ (-2 * I * t) * (gammaPhase (1 / 4) t * gammaPhase (3 / 4) t) := by
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:255:        ((Real.pi : ℂ) ^ (I * t) * gammaPhase (3 / 4) t) := by
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:269:          ((Real.pi : ℂ) ^ (I * t) * gammaPhase (3 / 4) t)) := by
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:288:        (gammaPhase (1 / 4) t * gammaPhase (3 / 4) t) := by
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:299:        (2 : ℂ) ^ (-2 * I * t) * (gammaPhase (1 / 4) t * gammaPhase (3 / 4) t) := by ring
+Drk/Papers/NoFreeParameters/ArithmeticGammaFactorization.lean:324:        (2 : ℂ) ^ (-2 * I * t) * (gammaPhase (1 / 4) t * gammaPhase (3 / 4) t) := by
+Drk/Papers/NoFreeParameters/MatrixBallAnchorSymmetry.lean:196:    (1 : Tangent) - probe.conjTranspose * probe = diagonal ![1, (3 / 4 : ℂ)] := by
+Drk/Papers/NoFreeParameters/QuaternionicCubicSupplierConnection.lean:1:import Drk.Papers.NoFreeParameters.QuaternionicCubicOriginCasimir
+Drk/Papers/NoFreeParameters/QuaternionicCubicSupplierConnection.lean:25:open QuaternionicCubicOriginCasimir
+Drk/Papers/NoFreeParameters/KernelBoundaryResponse.lean:240:    (1 : ℂ) - inner ℂ (point m) (point m) = 3 / 4 := by
+Drk/Papers/NoFreeParameters/ActualKernelChernJet.lean:59:/-- At a half-radius unit anchor the denominator is 5/4 or 3/4, independent
+Drk/Papers/NoFreeParameters/ActualKernelChernJet.lean:64:    diagonalBase compact ((1 / 2 : ℂ) • q) = if compact then 5 / 4 else 3 / 4 := by
+Drk/Papers/NoFreeParameters/CanonicalKernelPairMetric.lean:85:      1 - overlap z z = ((3 / 4 : ℝ) : ℂ) := by rw [hz]; norm_num
+Drk/Papers/NoFreeParameters/CanonicalKernelPairMetric.lean:88:  rw [angle_inv_pow _ _ _ (3 / 4) (diag _ hzz) (diag _ hww),
+Drk/Papers/NoFreeParameters/CanonicalKernelPairMetric.lean:89:    angle_inv_pow _ _ _ (3 / 4) (diag _ hzz') (diag _ hww), hzw, hzw']
+Drk/Papers/NoFreeParameters.lean:111:import Drk.Papers.NoFreeParameters.RadialCasimirScattering
+Drk/Papers/NoFreeParameters.lean:330:import Drk.Papers.NoFreeParameters.QuaternionicCompactSpectralGap
+Drk/Papers/NoFreeParameters.lean:351:import Drk.Papers.NoFreeParameters.QuaternionicCubicOriginCasimir
+Drk/Papers/NoFreeParameters/RealMarkerJet.lean:80:denominator is 3/4 at the event, so the inverse derivative is legitimate. -/
+Drk/Papers/NoFreeParameters/CompactCubicCoherentSymbols.lean:12:Casimir decomposition is assumed here. Covariance is proved for every exact
+Drk/Papers/NoFreeParameters/CompactCubicCoherentSymbols.lean:113:This does not identify its Casimir or prescribe its spectrum. -/
+Drk/Papers/NoFreeParameters/QuaternionicOrderedCubic.lean:160:    normSq (kernel firstProbe secondProbe) = 4913 / 4096 ∧
+Drk/Papers/NoFreeParameters/QuaternionicOrderedCubic.lean:210:      (4913 / 4096 : ℝ) • energy firstMoved (U v) =
+Drk/Papers/NoFreeParameters/CompactCubicSections.lean:74:     -44/3, 24, -12, 8/3, 0, 0, 0, 0, 0, 0;
+Drk/Papers/NoFreeParameters/CompactCubicSections.lean:77:     -44/3, 0, 0, 0, 24, 0, 0, -12, 0, 8/3;
+Drk/Papers/NoFreeParameters/SameMeasureProjectionCoefficients.lean:1:import Drk.Papers.NoFreeParameters.QuaternionicCompactSpectralGap
+Drk/Papers/NoFreeParameters/SameMeasureProjectionCoefficients.lean:173:    (∑ k ∈ S, a k * QuaternionicCompactSpectralGap.sectorDimension k *
+Drk/Papers/NoFreeParameters/SameMeasureProjectionCoefficients.lean:174:      QuaternionicCompactSpectralGap.sectorEnergy k) /
+Drk/Papers/NoFreeParameters/SameMeasureProjectionCoefficients.lean:175:      (∑ k ∈ S, a k * QuaternionicCompactSpectralGap.sectorDimension k) ≠ 3 := by
+Drk/Papers/NoFreeParameters/SameMeasureProjectionCoefficients.lean:186:  exact QuaternionicCompactSpectralGap.weighted_average_ne_three _ hT
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:21:namespace Drk.FPL.RadialCasimirScattering
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:27:-- Review role: SUPPORT | RadialCasimirScattering.outgoingCoefficient
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:31:-- Review role: SUPPORT | RadialCasimirScattering.incomingCoefficient
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:35:-- Review role: SUPPORT | RadialCasimirScattering.scatteringRatio
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:38:-- Review role: SUPPORT | RadialCasimirScattering.weyl
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:41:-- Review role: SUPPORT | RadialCasimirScattering.unitaryParameter
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:44:-- Review role: SUPPORT | RadialCasimirScattering.weyl_involutive
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:48:-- Review role: BRIDGE | RadialCasimirScattering.outgoing_weyl
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:55:-- Review role: BRIDGE | RadialCasimirScattering.incoming_weyl
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:59:-- Review role: BRIDGE | RadialCasimirScattering.scattering_reversal
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:66:-- Review role: SUPPORT | RadialCasimirScattering.unitary_neg
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:71:-- Review role: SUPPORT | RadialCasimirScattering.gamma_ne_zero_of_im_ne_zero
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:78:-- Review role: BRIDGE | RadialCasimirScattering.outgoing_unitary_ne_zero
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:88:-- Review role: BRIDGE | RadialCasimirScattering.incoming_unitary_ne_zero
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:94:-- Review role: BRIDGE | RadialCasimirScattering.scattering_unitary_reversal
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:101:-- Review role: BRIDGE | RadialCasimirScattering.outgoing_unitary_conj
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:114:-- Review role: BRIDGE | RadialCasimirScattering.scattering_unitary_norm
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:121:/-- The scalar radial Casimir spectral polynomial in the boundary exponent. -/
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:122:-- Review role: SUPPORT | RadialCasimirScattering.casimirValue
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:123:def casimirValue (ν : ℂ) : ℂ := ν * (ν + 2)
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:125:-- Review role: BRIDGE | RadialCasimirScattering.casimir_weyl
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:126:theorem casimir_weyl (ν : ℂ) : casimirValue (weyl ν) = casimirValue ν := by
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:127:  unfold casimirValue weyl
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:130:-- Review role: BRIDGE | RadialCasimirScattering.casimir_arithmetic_parameter
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:131:theorem casimir_arithmetic_parameter (s : ℂ) :
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:132:    casimirValue (2 * s - 2) = 4 * s * (s - 1) := by
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:133:  unfold casimirValue
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:136:-- Review role: BRIDGE | RadialCasimirScattering.weyl_arithmetic_parameter
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:142:-- Review role: BRIDGE | RadialCasimirScattering.casimir_unitary_value
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:143:theorem casimir_unitary_value (τ : ℝ) :
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:144:    casimirValue (unitaryParameter τ) = ((-1 - τ ^ 2 : ℝ) : ℂ) := by
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:145:  apply Complex.ext <;> simp [casimirValue, unitaryParameter, pow_two] <;> ring
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:151:-- Review role: BRIDGE | RadialCasimirScattering.critical_line_of_real_spectral_value
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:153:    (hell : ell ≤ -1) (hs : casimirValue (2 * s - 2) = (ell : ℂ)) : s.re = 1 / 2 := by
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:154:  rw [casimir_arithmetic_parameter] at hs
+Drk/Papers/NoFreeParameters/RadialCasimirScattering.lean:165:end Drk.FPL.RadialCasimirScattering
+Drk/Papers/NoFreeParameters/ArithmeticCharacterChannels.lean:16:functional equation, geometric transport, or equality of Casimirs.
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:19:namespace Drk.FPL.QuaternionicCompactSpectralGap
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:23:-- Review role: SUPPORT | QuaternionicCompactSpectralGap.sectorDimension
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:26:-- Review role: SUPPORT | QuaternionicCompactSpectralGap.sectorEnergy
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:29:-- Review role: SUPPORT | QuaternionicCompactSpectralGap.sectorDefect
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:32:-- Review role: SUPPORT | QuaternionicCompactSpectralGap.dimension_pos
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:39:-- Review role: BRIDGE | QuaternionicCompactSpectralGap.zero_defect
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:44:-- Review role: BRIDGE | QuaternionicCompactSpectralGap.positive_sector_defect
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:59:-- Review role: MAIN | QuaternionicCompactSpectralGap.finite_defect_dichotomy
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:94:-- Review role: MAIN | QuaternionicCompactSpectralGap.weighted_sum_ne_three
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:110:-- Review role: SUPPORT | QuaternionicCompactSpectralGap.dimension_sum_pos
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:116:-- Review role: MAIN | QuaternionicCompactSpectralGap.weighted_average_ne_three
+Drk/Papers/NoFreeParameters/QuaternionicCompactSpectralGap.lean:125:end Drk.FPL.QuaternionicCompactSpectralGap
+Drk/Papers/NoFreeParameters/QuaternionicCompactRankObstruction.lean:1:import Drk.Papers.NoFreeParameters.QuaternionicCompactSpectralGap
+Drk/Papers/NoFreeParameters/QuaternionicCompactRankObstruction.lean:36:      2 * QuaternionicCompactSpectralGap.sectorDimension k := by
+Drk/Papers/NoFreeParameters/QuaternionicCompactRankObstruction.lean:37:  simp only [realHalfSpinDimension, QuaternionicCompactSpectralGap.sectorDimension,
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:6:the nonzero response 3/4 at the half-coordinate probe. This is an ordinary
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:14:The two separate partial derivatives are 3/4 and -3/4, despite the zero native
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:85:    HasDerivAt (fun t : ℝ => restrictedMarker compact t halfProbe) (3 / 4) 0 := by
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:120:    HasDerivAt (fun t : ℝ => restrictedMarker compact 0 (movingProbe t)) (-3 / 4) 0 := by
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:127:      (3 / 4) (-(0 : ℝ)) := by simpa only [neg_zero] using actual_marker_response compact
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:136:    deriv (fun t : ℝ => restrictedMarker compact t halfProbe) 0 = 3 / 4 ∧
+Drk/Papers/NoFreeParameters/RealProducedMarkerResponse.lean:137:    deriv (fun t : ℝ => restrictedMarker compact 0 (movingProbe t)) 0 = -3 / 4 ∧

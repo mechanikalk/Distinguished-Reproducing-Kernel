@@ -1,0 +1,19 @@
+import Drk.Papers.NoFreeParameters.ConstructedCandidateExclusion
+import Drk.Papers.NoFreeParameters.QuaternionicCompactRecentring
+import Drk.Papers.NoFreeParameters.QuaternionicCubicOriginClassification
+import Drk.Papers.NoFreeParameters.RecursiveComplexCoverage
+import Drk.Papers.NoFreeParameters.RealEvaluationReproduction
+import Drk.Papers.DistinguishedReproducingKernel.KernelRepresentation
+
+-- Inspect complete elaborated input types, including section variables.
+#check @Drk.FPL.QuaternionicCompactRecentring.kernel_eq_of_recentring
+#check @Drk.FPL.QuaternionicCubicOriginClassification.kernel_eq_of_energy_three
+#check @Drk.DRK.CarriedKernelConvolution.reproduction_of_transition
+#check @Drk.FPL.RealEvaluationReproduction.convolution_of_parseval
+#check @Drk.DRK.KernelRepresentation.generated_counting_representation
+#check @Drk.FPL.RecursiveComplexCoverage.maintained_kernel_of_realized_prior
+#check @Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+
+-- The closed alternatives remain independent of the sought necessity bridge.
+#print axioms Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+#print axioms Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate

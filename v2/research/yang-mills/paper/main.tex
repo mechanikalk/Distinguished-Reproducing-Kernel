@@ -1,0 +1,570 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A Compact-Dual Route to the Yang--Mills Mass Gap},
+ pdfauthor={Karl J. Kreder III},
+ pdfsubject={Native radial energy and a sharp half-unit spectral gap}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\normW}[1]{\lVert #1\rVert_W^2}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\title{\textbf{A Compact-Dual Route to the Yang--Mills Mass Gap}\\[3pt]
+\large Native Radial Energy and a Sharp Half-Unit Gap}
+\author{Karl J. Kreder III}
+\date{28 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the radial response associated with the compact cubic
+reproducing kernel on \(\CP^2\). The degree projections of its
+ten-dimensional section space generate a four-dimensional operator
+space with a canonical projection-rank metric. On this space the radial
+Casimir \(C\) determines a positive rate \(A\) satisfying
+\(4A^2-I=C\), with spectrum \(1/2,1,3/2,2\).
+We prove that the ground-subtracted operator \(H=A-\tfrac12 I\) has
+kernel equal to the constant radial mode and a sharp spectral gap
+\(1/2\) on its orthogonal complement. Explicit sum-of-squares identities
+give the form bounds and their attaining vectors. The Casimir has sharp
+gap \(3\) on the same subspace and obeys \(C=4(H^2+H)\).
+The finite operator identities and inequalities are supported by Lean
+proofs. We relate this spectral structure to the DRK return generator
+and closure response, and formulate its role in a prospective
+Yang--Mills Hamiltonian construction.
+\end{abstract}
+
+\section{Introduction}
+The Yang--Mills mass-gap problem asks for a nontrivial quantum gauge
+theory on four-dimensional spacetime whose time-translation generator
+has a positive gap above the vacuum \cite{jaffe-witten}.
+A geometric approach to this problem must connect an energy operator
+to the underlying dynamics and control its spectrum on the physical
+state space. Compact-dual reproducing kernels offer a setting in which
+part of this spectral structure can be calculated exactly.
+
+The distinguished reproducing-kernel construction couples a maintained
+kernel to its generated action through the reproduction law
+\[
+ T_K(\Sigma)=(K,\Sigma').
+\]
+Within the constructed unit-anchor, trace-balanced realization, the
+selection result gives complex tangent dimension two and the paired
+geometries \(\CH^2\) and \(\CP^2\) \cite{selection}.
+The compact kernel has a ten-dimensional cubic section space.
+Its four total-degree projections provide a radial operator sector,
+and their coherent symbols carry a closed Casimir action.
+
+This paper establishes a sharp energy inequality on that radial
+sector. In its projection-rank inner product, the positive rate
+\(A\) and its ground-subtracted operator \(H=A-\tfrac12 I\) satisfy
+\begin{equation}
+ \min\operatorname{spec}(A)=\tfrac12,
+ \qquad
+ \ker H=\C e,
+ \qquad
+ H\big|_{e^\perp}\geq\tfrac12 I,
+ \label{eq:intro-gap}
+\end{equation}
+where \(e=(1,1,1,1)\). The gap is attained, and the associated
+radial Casimir obeys \(C=4(H^2+H)\).
+The proof uses an explicit weighted eigenbasis and exact remainder
+identities. These calculations also give a direct connection between
+the energy gap and the radial Casimir gap.
+
+The result concerns a finite sector of section operators. Its
+Yang--Mills interpretation requires a relation to the physical
+time-translation generator and an extension to the full vacuum
+complement. Section~\ref{sec:dynamics} develops that question using
+the DRK return and the closure-response construction.
+The algebraic results are accompanied by a Lean formalization,
+described in Appendix~\ref{sec:formal}.
+
+\section{The compact cubic carrier and its radial response}
+\subsection{Kernel, projections and metric}
+In affine coordinates, the compact and noncompact kernels are
+\begin{equation}
+ K_{\mathrm c}(z,w)=(1+\langle z,w\rangle)^3,
+ \qquad
+ K_{\mathrm n}(z,w)=(1-\langle z,w\rangle)^{-3}.
+ \label{eq:kernels}
+\end{equation}
+They correspond to the symmetric spaces
+\[
+ \CP^2=\SU(3)/S(U(2)\times U(1)),\qquad
+ \CH^2=\SU(2,1)/S(U(2)\times U(1)).
+\]
+Let \(\mathcal H_3\) denote the compact reproducing-kernel section
+space. The cubic expansion of \(K_{\mathrm c}\) gives the ten
+monomials \(z_0^az_1^b\) with \(a+b\leq3\), with inner product
+fixed by the kernel coefficients.
+For \(0\leq j\leq3\), let \(P_j\) be the orthogonal projection onto
+the monomials of total degree \(j\). Thus
+\[
+ P_jP_k=\delta_{jk}P_j,\qquad
+ \sum_{j=0}^3P_j=I_{\mathcal H_3},\qquad
+ \operatorname{rank}P_j=j+1.
+\]
+
+The radial operator space is
+\[
+ \mathcal R=\spn\{P_0,P_1,P_2,P_3\}
+ \subset\operatorname{End}(\mathcal H_3).
+\]
+A coefficient vector \(v\in\C^4\) represents
+\(B_v=\sum_jv_jP_j\). Its trace and Hilbert--Schmidt norm are
+\begin{align}
+ \tau(v)=\tr B_v&=v_0+2v_1+3v_2+4v_3,\label{eq:trace}\\
+ \normW v=\tr(B_v^*B_v)
+ &=|v_0|^2+2|v_1|^2+3|v_2|^2+4|v_3|^2.
+ \label{eq:metric}
+\end{align}
+We write \(W=\operatorname{diag}(1,2,3,4)\) and
+\(\langle u,v\rangle_W=u^*Wv\). This metric is induced by the
+operator realization of \(\mathcal R\); the scalar coherent-symbol
+space has its own \(L^2\) metric.
+The vector \(e=(1,1,1,1)\) represents the identity section operator,
+and
+\begin{equation}
+ e^\perp=\{v\in\C^4:\tau(v)=0\}.
+ \label{eq:complement}
+\end{equation}
+The dimensions of the section space, its endomorphism space and its
+radial subspace are respectively \(10\), \(100\) and \(4\).
+
+\subsection{Radial symbols and the Casimir matrix}
+Set
+\[
+ y=\frac{\lVert z\rVert^2}{1+\lVert z\rVert^2}.
+\]
+Normalizing the diagonal kernel readout of each \(P_j\) gives
+\begin{equation}
+ b_j(y)=\binom3j y^j(1-y)^{3-j},\qquad 0\leq j\leq3.
+ \label{eq:symbols}
+\end{equation}
+Indeed, the degree-\(j\) contribution to the kernel diagonal is
+\(\binom3j\lVert z\rVert^{2j}\); division by
+\((1+\lVert z\rVert^2)^3\) gives \eqref{eq:symbols}.
+Consequently the coherent symbol of \(B_v\) is
+\(\sum_jv_jb_j(y)\).
+
+The radial differential expression is
+\begin{equation}
+ \mathcal C F=-\bigl[y(1-y)F''+(2-3y)F'\bigr].
+ \label{eq:radial-differential}
+\end{equation}
+It preserves the span of the four polynomials \(b_j\).
+Writing \(\mathcal C b_j=\sum_kC_{kj}b_k\) gives
+\begin{equation}
+ C=
+ \begin{pmatrix}
+ 6&-6&0&0\\
+ -3&9&-6&0\\
+ 0&-4&8&-4\\
+ 0&0&-3&3
+ \end{pmatrix}.
+ \label{eq:casimir-matrix}
+\end{equation}
+For example, \(\mathcal C b_0=6b_0-3b_1\).
+The full matrix follows by applying
+\eqref{eq:radial-differential} to each polynomial in
+\eqref{eq:symbols}. These projection readouts and differential
+identities are established in the native radial construction
+\cite{native}.
+
+\subsection{The positive rate and its eigenbasis}
+The positive radial rate is
+\begin{equation}
+ A=\frac1{70}
+ \begin{pmatrix}
+ 88&-40&-9&-4\\
+ -20&102&-39&-8\\
+ -3&-26&96&-32\\
+ -1&-4&-24&64
+ \end{pmatrix}.
+ \label{eq:rate-matrix}
+\end{equation}
+Its relation to \(C\) is described by the weighted eigenbasis
+\begin{equation}
+ V=
+ \begin{pmatrix}
+ 1&1&1&1\\
+ 1&1/2&-1/3&-3/2\\
+ 1&0&-5/9&1\\
+ 1&-1/2&1/3&-1/4
+ \end{pmatrix}.
+ \label{eq:eigenbasis}
+\end{equation}
+Direct multiplication yields
+\begin{align}
+ CV&=V\operatorname{diag}(0,3,8,15),&
+ AV&=V\operatorname{diag}(1/2,1,3/2,2),\label{eq:spectra}\\
+ V^*WV&=\operatorname{diag}(10,5/2,70/27,35/4),&
+ A^*W&=WA,\qquad 4A^2-I=C.\label{eq:gram}
+\end{align}
+The positive diagonal Gram matrix proves that the columns of \(V\)
+are linearly independent and \(W\)-orthogonal. In particular, \(A\)
+is the positive square root \(\tfrac12(I+C)^{1/2}\) in this metric.
+For \(k=0,1,2,3\), the paired eigenvalues are
+\[
+ c_k=k(k+2),\qquad \alpha_k=\frac{k+1}{2}.
+\]
+The rate is related to the native degree-energy label
+\(M_k=(k+2)/2\) by \(\alpha_k=M_k-\tfrac12\)
+\cite{native}.
+
+\begin{proposition}[Trace balance of the excited sector]\label{prop:excited-sector}
+For \(c=(c_1,c_2,c_3)\in\C^3\), set
+\[
+ v(c)=V(0,c_1,c_2,c_3)^{\mathsf T}.
+\]
+Then \(\tau(v(c))=0\), and \(c\mapsto v(c)\) is a linear
+bijection onto \(e^\perp\).
+\end{proposition}
+\begin{proof}
+The first column of \(V\) is \(e\). The first row of the existing
+Gram identity \eqref{eq:gram} therefore gives
+\(\tau(Va)=e^*WVa=10a_0\) for every \(a\in\C^4\).
+Thus the three nonconstant modes have trace zero, as does every
+linear combination of them. Conversely, invertibility of \(V\)
+gives a unique \(a=V^{-1}v\); if \(\tau(v)=0\), then
+\(a_0=0\). This proves the asserted parametrization.
+\end{proof}
+
+\section{The sharp half-unit gap}
+Define
+\begin{equation}
+ H=A-\tfrac12 I,\qquad
+ E_A(v)=\langle v,Av\rangle_W,\qquad
+ E_H(v)=\langle v,Hv\rangle_W
+       =E_A(v)-\tfrac12\normW v.
+ \label{eq:energies}
+\end{equation}
+Weighted self-adjointness makes both quadratic forms real.
+The following identities isolate their positive contributions.
+
+\begin{lemma}[Exact remainders]\label{lem:remainders}
+For \(v\in\C^4\), put
+\[
+ \begin{split}
+ L_1(v)&=v_0+v_1-2v_3,\\
+ L_2(v)&=3v_0-2v_1-5v_2+4v_3,\\
+ L_3(v)&=v_0-3v_1+3v_2-v_3.
+ \end{split}
+\]
+Then
+\begin{align}
+ E_A(v)-\tfrac12\normW v
+ &=\tfrac15|L_1(v)|^2+\tfrac3{70}|L_2(v)|^2
+       +\tfrac6{35}|L_3(v)|^2,\label{eq:floor}\\
+ E_A(v)-\normW v+\tfrac1{20}|\tau(v)|^2
+ &=\tfrac3{140}|L_2(v)|^2+\tfrac4{35}|L_3(v)|^2.
+ \label{eq:excited}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let \(u_k\) be column \(k\) of \(V\), indexed from zero, and set
+\(d_k=\langle u_k,u_k\rangle_W\).
+By \eqref{eq:gram},
+\[
+ (d_0,d_1,d_2,d_3)=(10,5/2,70/27,35/4).
+\]
+The weighted pairings with \(v\) are
+\[
+ \langle u_0,v\rangle_W=\tau(v),\quad
+ \langle u_1,v\rangle_W=L_1(v),\quad
+ \langle u_2,v\rangle_W=\tfrac13L_2(v),\quad
+ \langle u_3,v\rangle_W=L_3(v).
+\]
+Orthogonal expansion in this basis gives
+\[
+ E_A(v)-a\normW v
+ =\sum_{k=0}^3(\alpha_k-a)
+   \frac{|\langle u_k,v\rangle_W|^2}{d_k}.
+\]
+Taking \(a=1/2\) and \(a=1\) gives the two identities.
+\end{proof}
+
+\begin{theorem}[Half-unit floor and excitation gap]\label{thm:half}
+For every \(v\in\C^4\),
+\[
+ E_A(v)\geq\tfrac12\normW v.
+\]
+The kernel of \(H\) is \(\C e\), and every \(v\in e^\perp\) satisfies
+\begin{equation}
+ E_A(v)\geq\normW v,\qquad
+ E_H(v)\geq\tfrac12\normW v.
+ \label{eq:half-gap}
+\end{equation}
+Both the floor and the excitation gap are sharp.
+In particular, \eqref{eq:half-gap} holds for \(v(c)\) for every
+\(c\in\C^3\); its trace balance follows from
+Proposition~\ref{prop:excited-sector}.
+\end{theorem}
+\begin{proof}
+The first identity in Lemma~\ref{lem:remainders} is a sum of
+nonnegative terms, so it gives the lower bound on \(E_A\).
+Since \(u_0=e\), \eqref{eq:spectra} gives
+\(Ae=\tfrac12e\) and \(He=0\).
+The other three eigenvalues of \(H\) are \(1/2,1,3/2\), proving
+\(\ker H=\C e\).
+
+For \(v\in e^\perp\), equation~\eqref{eq:complement} gives
+\(\tau(v)=0\). The second remainder identity then yields
+\(E_A(v)\geq\normW v\), and subtraction of
+\(\tfrac12\normW v\) proves \eqref{eq:half-gap}.
+Finally, the first nonconstant eigenvector
+\[
+ f=(1,\tfrac12,0,-\tfrac12)
+\]
+has \(\tau(f)=0\), \(\normW f=5/2\), \(Hf=\tfrac12f\), and
+\(E_H(f)=5/4\). It attains the excitation bound, while \(e\)
+attains the floor of \(A\).
+\end{proof}
+
+The constant radial mode therefore separates the positive baseline
+of \(A\) from the excitation energy of \(H\). The number \(1/2\)
+is dimensionless in the native rate convention. A physical energy
+scale is fixed only after the evolution parameter is identified.
+
+\section{Casimir energy and normalization}
+The Casimir quadratic form has the difference representation
+\begin{equation}
+ \langle v,Cv\rangle_W=D(v)
+ =6|v_0-v_1|^2+12|v_1-v_2|^2+12|v_2-v_3|^2.
+ \label{eq:difference}
+\end{equation}
+
+\begin{proposition}[Sharp radial Casimir gap]\label{prop:casimir}
+The kernel of \(C\) is \(\C e\). For \(v\in e^\perp\),
+\[
+ D(v)\geq3\normW v,
+\]
+with equality at \(v=f\). Moreover,
+\begin{equation}
+ C=4(H^2+H).
+ \label{eq:polynomial}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:difference} shows that \(D(v)=0\) exactly when
+all four coordinates agree. This identifies the kernel, since
+\(Ce=0\) and \(Cv=0\) implies \(D(v)=0\).
+For the lower bound, direct expansion gives
+\[
+ \begin{split}
+ D(v)-3\normW v+\tfrac3{10}|\tau(v)|^2
+ ={}&\tfrac3{110}|11v_0-18v_1+3v_2+4v_3|^2\\
+ &+\tfrac{48}{11}|v_1-2v_2+v_3|^2.
+ \end{split}
+\]
+The right-hand side is nonnegative. Setting \(\tau(v)=0\) proves
+the inequality, and substitution gives \(D(f)=15/2=3\normW f\).
+Finally, replacing \(A\) by \(H+\tfrac12 I\) in
+\(C=4A^2-I\) gives \eqref{eq:polynomial}.
+\end{proof}
+
+For any \(\kappa\geq0\), the quadratic form of \(\kappa C\)
+therefore has sharp gap \(3\kappa\) on \(e^\perp\).
+In particular, \(\tfrac34C=3(H^2+H)\) has gap \(9/4\).
+The polynomial relation specifies how this quadratic stiffness
+compares with the first-order rate energy.
+
+The normalization can also be compared with the standard \(\SU(3)\)
+Casimir label formula \cite{casimir},
+\[
+ C_2(p,q)=\frac{p^2+q^2+pq+3p+3q}{3}.
+\]
+For nonzero natural labels, \(C_2(p,q)\geq4/3\), while the
+adjoint value is \(C_2(1,1)=3\).
+The radial values \(k(k+2)\) agree numerically with \(C_2(k,k)\).
+A representation-theoretic extension would establish how the radial
+modes sit inside the full group action and calculate its entire
+invariant subspace. The bounds proved here apply to \(\mathcal R\)
+with the metric \eqref{eq:metric}.
+
+\section{Return dynamics and the Yang--Mills Hamiltonian}
+\label{sec:dynamics}
+\subsection{The event generator}
+For an admitted DRK state, the carried tangent return \(Q\) satisfies
+\(Q^*=-Q\) and \(Q^2=-I\). Taking one reproductive event as unit
+time gives the Hermitian generator
+\begin{equation}
+ H_Q=\frac{\pi}{2}iQ.
+ \label{eq:event-generator}
+\end{equation}
+The quadratic identity for \(Q\) yields
+\begin{equation}
+ e^{-itH_Q}=\cos\!\left(\frac{\pi t}{2}\right)I
+             +\sin\!\left(\frac{\pi t}{2}\right)Q,
+ \qquad e^{-iH_Q}=Q.
+ \label{eq:event}
+\end{equation}
+The successor state regenerates the same generator
+\cite{native}.
+
+In label eigen-coordinates \(Q=\operatorname{diag}(i,-i)\), the
+inverse pullback on cubic sections has Hamiltonian weights \(a-b\)
+on \(z_0^az_1^b\). In the section coordinate order these are
+\[
+ 0,\ 1,\ 2,\ 3,\ -1,\ 0,\ 1,\ -2,\ -1,\ -3.
+\]
+Multiplication by \(\pi/2\) gives the event-time normalization.
+This generator acts on \(\mathcal H_3\), whereas the positive
+radial rate acts on \(\mathcal R\subset\operatorname{End}(\mathcal H_3)\).
+Relating their dynamics requires a specified action between these
+spaces.
+
+\subsection{Closed response and physical energy}
+The closure-response construction describes dynamics through the
+second response of the reproduction map \cite{particles},
+\[
+ J_{ab}=D_bD_aT_K.
+\]
+Consider two coupled sectors with eigenmode equation
+\[
+ \begin{pmatrix}J_{aa}&J_{ab}\\J_{ba}&J_{bb}\end{pmatrix}
+ \begin{pmatrix}u\\w\end{pmatrix}
+ =\lambda\begin{pmatrix}u\\w\end{pmatrix}.
+\]
+Whenever \(J_{bb}-\lambda I\) is invertible on the chosen domain,
+eliminating \(w\) gives
+\begin{equation}
+ S_{a\mid b}(\lambda)u=\lambda u,\qquad
+ S_{a\mid b}(\lambda)
+ =J_{aa}-J_{ab}(J_{bb}-\lambda I)^{-1}J_{ba}.
+ \label{eq:schur}
+\end{equation}
+The mixed response blocks thus enter the effective mode equation
+explicitly.
+
+The Hamiltonian question is to derive the physical time evolution
+from this closed response and establish its relation to \(H\).
+Such a relation must specify the state space, inner product, time
+normalization and the passage from a response Hessian to a generator.
+Equation~\eqref{eq:polynomial} supplies one exact relation between
+a quadratic stiffness and the radial energy, while
+\eqref{eq:event} fixes the generator of the reproductive return.
+Together they provide concrete operators against which a physical
+identification can be tested.
+
+A four-dimensional Yang--Mills theory additionally requires control
+of the full physical vacuum complement, including gauge-invariant
+excitations. Extending the radial estimate to that space and
+preserving a positive bound through any continuum and infinite-volume
+limits are distinct analytic requirements. The present finite theorem
+determines the radial contribution without assuming those extensions.
+
+\section{Conclusion}
+The compact cubic kernel determines a radial operator space whose
+positive rate has minimum \(1/2\). Removing its constant mode and
+subtracting that baseline gives a sharp excitation gap of \(1/2\).
+The Casimir gap is \(3\), and the two energies are related by
+\(C=4(H^2+H)\). The weighted eigenbasis and sum-of-squares formulas
+make the metric, zero mode and sharpness explicit.
+
+This finite spectral structure supplies a precise starting point for
+the compact-dual Yang--Mills program. Its dynamical development is
+centered on connecting the closed response and the reproductive
+return to the physical energy operator. The resulting identification,
+together with an extension of the estimate beyond the radial sector,
+would determine whether the half-unit gap survives in the quantum
+field theory.
+
+\appendix
+\section{Formal verification}\label{sec:formal}
+The finite calculations are formalized in Lean~4.29.1 with
+mathlib~v4.29.1. The modules
+\lean{YangMills.\allowbreak NativeRateGap},
+\lean{YangMills.\allowbreak NativeRadialGap} and
+\lean{YangMills.\allowbreak UpstreamTraceZero}
+extend the DRK and Hilbert--Polya construction \cite{native}.
+They retain its kernel, degree projections, matrices and rank metric.
+The main correspondence is as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Radial matrix from symbols &
+\lean{NativeRadialSymbol.radialCasimir\_matrix}\\
+Rate and eigenbasis &
+\lean{NativeRadialSymbol.compactRate\_intertwining}\\
+Trace balance and full excited sector &
+\lean{UpstreamTraceZero.\allowbreak radialTrace\_eigenbasis},
+\lean{exists\_excitedRadial\_iff}\\
+Exact rate remainders &
+\lean{NativeRateGap.floor\_remainder},
+\lean{excited\_remainder}\\
+Half-unit floor &
+\lean{NativeRateGap.half\_floor}\\
+Half-unit excitation gap &
+\lean{UpstreamTraceZero.\allowbreak excitedRadial\_half\_gap}\\
+Sharpness &
+\lean{NativeRateGap.half\_excitation\_gap\_attained}\\
+Radial Casimir gap &
+\lean{NativeRadialGap.trace\_zero\_gap}\\
+Operator polynomial &
+\lean{NativeRateGap.casimir\_of\_excitationRate}\\
+Event generator &
+\lean{HamiltonianReturn.actual\_exponential\_return}\\
+Section spectrum &
+\lean{CompactReturnSpectrum.\allowbreak hamiltonian\_characteristic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The radial construction uses the namespace \lean{HilbertPolya},
+and the return generator uses \lean{Drk.FPL}.
+The accompanying source manifest fixes the imported files and
+library versions. Running \lean{make check} builds the proof modules,
+verifies source hashes and audits the theorem types and transitive axioms
+of all exported Yang--Mills results and selected upstream endpoints.
+The trace supplier and the gap on the parametrized excited sector have
+no separately supplied trace-zero hypothesis. The audit reports only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The formal verification covers the finite operator results; the
+physical identification discussed in Section~\ref{sec:dynamics}
+remains a research question.
+
+\begin{thebibliography}{9}
+\bibitem{selection}
+K.~J. Kreder III, \emph{A Compact-Dual Realization of the Distinguished
+Reproducing Kernel}, manuscript, October 2026.
+
+\bibitem{native}
+DRK/Hilbert--Polya Lean development, \emph{NativeRadialSymbol},
+\emph{NativeCasimirQuadratic}, \emph{HamiltonianReturn}, and
+\emph{CompactReturnSpectrum}. Formalization accompanying the
+compact-dual construction, source snapshot of 26 October 2026.
+
+\bibitem{particles}
+K.~J. Kreder III, \emph{Particles as Compact Dual Modes},
+manuscript, June 2026.
+
+\bibitem{casimir}
+J.-Y. Kim and H.-C. Kim, \emph{Improved pion mean fields and masses of
+singly heavy baryons}, Progress of Theoretical and Experimental Physics
+2020, 043D03.
+\href{https://doi.org/10.1093/ptep/ptaa037}{doi:10.1093/ptep/ptaa037}.
+
+\bibitem{jaffe-witten}
+A. Jaffe and E. Witten, \emph{Quantum Yang--Mills Theory},
+Clay Mathematics Institute.
+\url{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}.
+\end{thebibliography}
+\end{document}

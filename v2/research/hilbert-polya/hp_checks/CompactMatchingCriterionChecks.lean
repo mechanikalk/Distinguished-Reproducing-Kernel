@@ -1,0 +1,10 @@
+import HilbertPolya.CompactMatchingCriterion
+
+#print axioms HilbertPolya.CompactMatchingCriterion.matchingFunction_formula
+#print axioms HilbertPolya.CompactMatchingCriterion.matchingFunction_product
+#print axioms HilbertPolya.CompactMatchingCriterion.matches_iff_phase
+#print axioms HilbertPolya.CompactMatchingCriterion.matches_iff_matchingFunction_zero
+#print axioms HilbertPolya.CompactMatchingCriterion.matchingFunction_zero_iff_fourth
+#print axioms HilbertPolya.CompactMatchingCriterion.matches_iff_fourth
+#print axioms HilbertPolya.CompactMatchingCriterion.matches_iff_actual_pullback
+#print axioms HilbertPolya.CompactMatchingCriterion.actual_pullback_matching_iff_vanishing

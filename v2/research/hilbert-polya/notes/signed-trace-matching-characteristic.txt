@@ -1,0 +1,191 @@
+DIRECT SIGNED HEAT DETERMINANT AND FULL RETURN PRODUCT
+2026-10-25
+
+These are characteristics of specified heat-probed native operators.
+They are calculated from convergent mode products and are not asserted
+as an additional arithmetic compatibility condition of reproduction.
+
+1. The exact return grading and paired spectrum
+-----------------------------------------------
+Use the same full Bergman section carrier as in
+reproductive-matching-zeta.txt. To distinguish the operators, write
+
+  H0=E/2=(N1+N2+2I)/2,
+  S=exp(-i*pi*(N1+N2)/2)*R.
+
+S is the vacuum-normalized kernel-section lift of the finite-carrier
+Hermitian involution iQ. It commutes with H0 and has eigenvalues +/-1.
+H0 is the positive compact energy operator, not the boost Hamiltonian.
+Let H_+ and H_- denote H0 restricted to its S eigenspaces.
+
+The exact energy-preserving decomposition proved from the monomials is
+
+  H_+ is unitarily equivalent to M direct-sum B,
+  H_- is unitarily equivalent to B,
+
+where M e_r=(r+1)e_r on D=span{e_(r,r)}, and B=A/2 with
+A=2N1+N2+3I. The common B modes are the paired off-diagonal modes.
+They remain present in the full state space and in both eigensectors.
+
+This pairing also has a canonical operator expression. With
+L=N1-N2 and J=sign(L), where sign(0)=0, one has
+
+  J*=J,    J^2=I-P_D,    SJ=-JS,    [J,H0]=0.
+
+Thus J pairs the two graded sectors at equal energy away from D.
+Its kernel D is infinite dimensional, so the convergent expression
+below is a heat-weighted graded index, not a finite Fredholm index
+of J.
+
+Consequently, for t>0,
+
+  F(t)=Tr(exp(-tH_+))-Tr(exp(-tH_-))
+      =Tr(S exp(-tH0))
+      =Tr_D(exp(-tM))=1/(exp(t)-1).                  (1)
+
+All heat operators in (1) are trace class. The cancellation is an
+exact Hilbert-space decomposition, not subtraction of two unassigned
+divergent quantities.
+
+2. An ordinary Fredholm matching determinant at every positive t
+----------------------------------------------------------------
+Fix t>0 and define the two entire Fredholm determinants
+
+  D_(+,t)(w)=det(I-w exp(-tH_+)),
+  D_(-,t)(w)=det(I-w exp(-tH_-)).
+
+The decomposition gives the exact factorization
+
+  D_(+,t)(w)=C_t(w)*D_(-,t)(w),
+  C_t(w)=det_D(I-w exp(-tM))
+        =product_(n>=1)(1-w exp(-tn)).               (2)
+
+Thus the ratio D_(+,t)/D_(-,t), wherever initially defined, extends
+entirely to C_t. Common matching zeros are removed by the exact
+factorization, including their multiplicities. The product converges
+locally uniformly in w because sum_n exp(-tn) is finite.
+
+Equation (2) is a genuine matching characteristic for the unpaired
+sector:
+
+  C_t(w)=0
+    iff ker(I-w exp(-tM)) is nonzero
+    iff w=exp(tn) for one n=1,2,3,... .               (3)
+
+Each such zero is simple. At a common paired energy, the original
+two sector matching operators can both have kernels; cancellation
+means their NET contribution to the relative characteristic is zero.
+C_t is therefore an unpaired matching index, not a claim that the
+paired sections have stopped existing.
+
+Writing w=exp(tz), the zeros are z=n+2*pi*i*k/t. The nonreal copies
+are exponential-coordinate aliases, not nonreal eigenvalues of M.
+Inside a fundamental strip -pi/t<Im(z)<=pi/t only z=n remains.
+In the w coordinate all zeros already lie on the positive real axis.
+
+3. The signed trace is the logarithmic generator of this characteristic
+------------------------------------------------------------------------
+For |w|<exp(t), the logarithm normalized by log C_t(0)=0 is
+
+  log C_t(w)=-sum_(k>=1) w^k*F(kt)/k.                (4)
+
+Absolute convergence permits summing over both k and the integer
+energies. In particular
+
+  -d/dw log C_t(w) at w=0 = F(t),
+  -w*d/dw log C_t(w)=sum_(k>=1) w^k*F(kt).
+
+This is the exact link between the signed readout and a characteristic:
+the readout determines the logarithm of the determinant through all
+repetitions, rather than being the determinant itself.
+
+4. A direct regularized integer-mode product
+--------------------------------------------
+The inverse M^(-1) on D is Hilbert-Schmidt. Its convergent determinant is
+
+ Delta_2(z)=product_(n>=1)(1-z/n)exp(z/n)
+          =exp(gamma_E z)/Gamma(1-z).
+
+The equality is the Weierstrass product for Gamma, applied to the exact
+integer energies. The product converges locally uniformly, with simple
+zeros at positive integers. For |z|<1 its logarithm is
+
+ log Delta_2(z)=-sum_(k>=2) zeta(k)z^k/k.
+
+This is a direct product of native modes; no continued power trace or
+chosen integral transform is used to define it.
+
+5. A positive relative Weyl function and its actual poles
+---------------------------------------------------------
+The relative, once-subtracted resolvent is
+
+  m_rel(z)=Tr_D[(M-z)^(-1)-M^(-1)]
+          =sum_(n>=1)[1/(n-z)-1/n]
+          =-psi(1-z)-gamma_E
+          =-d/dz log Delta_2(z).                      (5)
+
+The difference on D is trace class and the series converges locally
+uniformly away from the positive integers. For Im(z)>0,
+
+  Im m_rel(z)=Im(z)*sum_(n>=1)1/|n-z|^2 >0.
+
+This is a genuine positive Weyl-type completion of the native signed
+heat index, with poles at the integer matching energies. Its
+holomorphy off those poles is derived, not imposed through arithmetic
+zero data.
+
+The subtraction and the carrier matter. The same once-subtracted
+expression on the entire two-dimensional section space is not an
+ordinary trace-class operator, because its total-degree multiplicity
+grows. Equation (5) is the trace after the justified paired relative
+cancellation, equivalently the ordinary trace on D. It is not an
+unlicensed trace of two divergent whole-space resolvents.
+
+6. The full quarter-cycle determinant, without signed cancellation
+------------------------------------------------------------------
+To retain the actual R in the matching operator, define separately
+
+  D_(R,t)(w)=det_H(I-w R exp(-tH0)),       t>0.
+
+This is entire in w. For |w|<exp(t),
+
+  log D_(R,t)(w)
+     =-sum_(k>=1) (w^k/k)*Tr(R^k exp(-ktH0)).         (6)
+
+All four return sectors occur in (6), according to k modulo four.
+Commutation of R and H0 and R^4=I give the exact full-cycle identity
+
+  product_(j=0)^3 D_(R,t)(i^j*w)
+        =det_H(I-w^4 exp(-4tH0)).                    (7)
+
+This follows either by multiplying the four commuting trace-class
+perturbations of I, or mode by mode. No mode is omitted.
+
+For q=exp(-t), its explicit product by total degree is
+
+  D_(R,t)(w)
+    =product_(k>=0) [(1-w^2*q^(2k+2))^k
+                     *(1-(-1)^k*w*q^(k+1))]
+       *product_(k>=0) (1+w^2*q^(2k+3))^(k+1).        (8)
+
+The first product contains even degrees, including the single
+diagonal mode in each, and the second contains odd degrees with
+their +/-i return eigenvalues. Both converge locally uniformly.
+In general its matching zeros are
+
+  w=r^(-1)*exp(t*lambda),
+
+where lambda is an actual H0 energy and r is its actual R eigenvalue.
+Thus the four phases change the matching coordinate, without changing
+the reality of the underlying compact energies.
+
+At first order in w, (6) gives
+
+  -d/dw log D_(R,t)(w) at w=0
+       =Tr(R exp(-tH0))=1/(exp(t)+1).
+
+The first logarithmic coefficient is the raw quarter-return heat trace.
+The full determinant uses every repeated return insertion as in (6)-(8).
+The ordinary reproductive specification still admits the complete content,
+including the paired modes canceled by a relative trace. These diagnostic
+products neither remove those sections nor impose an arithmetic equation.

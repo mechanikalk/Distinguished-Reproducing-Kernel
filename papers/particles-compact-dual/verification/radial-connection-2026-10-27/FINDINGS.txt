@@ -1,0 +1,195 @@
+CHECK OF THE EXISTING RADIAL / GENERATION / MASS CONNECTION
+October 27, 2026
+
+Outcome
+-------
+The existing Lean establishes a stronger connection than the revised particle
+paper currently states: the compact radial eigenchannels embed injectively in
+the existing first-order response-jet carrier, and the embedding intertwines
+its generator with the calculated compact rate A. The identified rates are
+1/2, 1, 3/2, 2; the three positive Casimir channels correspond to rates 1, 3/2, 2.
+
+This identifies actual formal responses and scale readouts. It does not yet
+identify three physical generations or a physical mass observable. A specific
+shortcut through the existing real-frequency Hamiltonian is excluded by an
+existing positive-metric theorem. This is a statement about that operator,
+not a proof that no physical interpretation can ever be derived.
+
+Scope and source provenance
+---------------------------
+The audit covers the standalone particle package, its actual state/action and
+return definitions, the current Hilbert-Polya response/readout/energy modules,
+and targeted searches of the main and legacy Drk source trees. Definitions and
+theorem hypotheses, not names containing "energy" or "generation", determine
+the scope of each result.
+
+The 32 upstream modules shared by research/particles and research/hilbert-polya
+were compared byte for byte: all match. The extra bridge and energy-classification
+modules are present in the spectral project but are not currently vendored in
+the standalone particle package. Their dependency graph reuses the same radial
+construction. No package source, dependency pin, or manuscript was changed.
+
+Two audit files accompany this note. They are checking harnesses, outside both
+packages, not an expanded standalone particle library. Their five small lemmas
+are consequences of existing results; they add no physical premise. One checks
+shared-action invariance, and one checks the obstruction to the particular
+real-frequency energy identification. See verification.json and the logs.
+
+1. Exact existing connection to the formal response
+--------------------------------------------------
+Source: v2/research/hilbert-polya/HilbertPolya/DualFaceScaleIdentification.lean
+
+Let P_j be the actual compact section-degree projections, b_j their coherent
+symbols, V the already calculated radial eigenvector matrix, and v_k its kth
+column. Define S(c) = sum_j c_j b_j, represented as its exact formal polynomial
+jet. The source constructs
+
+  J(c) = (S(c), S(Ac)).
+
+Theorems radialSynthesis_injective and compactResponseGraph_injective establish
+injectivity. kernelScaleGenerator_compactGraph (line 100) proves
+
+  D J(c) = J(Ac).
+
+compactGraph_eq_kernelScaleJet (line 142) proves the full identity
+
+  J(v_k) = kernelScaleJet(s_k),
+  s_k = (k+2)/2, alpha_k = s_k - 1/2 = (k+1)/2,
+  C F_k = k(k+2) F_k,  F_k = S(v_k),  k = 0,1,2,3.
+
+This identifies both jet components, including the sign of the scale rate.
+It is stronger than matching eigenvalue lists. The rate table is
+
+  k         Casimir mu_k       compact scale alpha_k       response label s_k
+  0              0                   1/2                        1
+  1              3                    1                         3/2
+  2              8                   3/2                        2
+  3             15                    2                         5/2
+
+radialSynthesis_eq_radialResponse identifies the scalar component too.
+compactRateValue_eq_numberValue links the rates to the native shifted-number
+readout bases. The exponent in the complex-power readout remains arbitrary;
+it is not selected as a physical mass parameter.
+
+2. What is connected to the symmetry and return
+----------------------------------------------
+The symbols b_j are calculated from projections on the ten-dimensional section
+carrier, inside its operator observables. They are not three vectors in a
+matter-state representation.
+
+projection_symbol_history and synthesized_symbol_history prove persistence of
+these observables through the actual quarter-return history. The additional
+StateReadoutCheck.lean consequences use the existing unitary norm identity to
+show b_j(Bz) = b_j(z), and hence F_k(Bz) = F_k(z), for every shared B in U(2).
+There is no independently postulated trivial action in this proof.
+
+The existing ModeOrbit.act_chart says j_W'(Bz) = P j_W(z). Combining this with
+the checked invariance gives scalar covariance in correspondingly moved charts.
+This is a reading on marked/placed charts; it does not assert invariance of a
+fixed-chart radial subspace under arbitrary U(3) substitutions.
+
+This supplies well-defined candidates for internal radial observables compatible
+with the shared action. It does not provide an equivariant identification of
+physical matter with three copies of a chosen representation. No such matter
+space or family-to-channel identification was located in the checked sources.
+
+3. Why the three channels do not yet prove three generations
+-----------------------------------------------------------
+The counted space is the positive part of a four-dimensional operator-symbol
+response space. The original section carrier instead has ten coordinates with
+degree-block dimensions 1,2,3,4. These are different spaces and counts.
+
+ReturnMatchingReadout.admitted_replace_content and specification_for_any_content
+(lines 132 and 138 in the standalone copy) explicitly allow arbitrary indexed
+section content while retaining the full original specification. The index type
+is arbitrary in GlobalReturnSuccessor.State. Thus admission and exact return
+alone do not supply a three-family selection rule. This is a concrete existing
+theorem about content freedom, not merely an unsuccessful keyword search.
+
+The quotient and charge-descent results constrain representations once supplied.
+They do not select a matter multiplet and repeat it exactly three times. The
+positive radial spectrum and charge descent have not been connected by a proved
+matter-state decomposition in the existing construction.
+
+The separate section Hamiltonian does have positive weights 1,2,3, but their
+multiplicities are 2,1,1. Its full spectrum is -3,-2,-1,0,1,2,3 with multiplicities
+1,1,2,2,2,1,1 (CompactReturnSpectrum.weight_multiplicities). This is not the
+radial spectrum 0,3,8,15 and does not furnish three identical representation
+copies by itself. Its unit convention is the section-generator convention;
+it must not be confused with the event-normalized two-dimensional label H.
+
+4. What is, and is not, a mass readout
+-------------------------------------
+The sources already distinguish several exact quantities:
+
+- Radial Casimir C: 0,3,8,15 in the four-symbol space.
+- Compact scale A: 1/2,1,3/2,2, with 4A^2-I=C and A*G=GA.
+- Section return Hamiltonian: weights a-b on ten sections.
+- Degree/heat energy: (j+2)/2 for centralEnergy, or j+2 for NativeHeatBoost.energy.
+- Local evaluation energy E_z*E_z and its normalized coherent symbol.
+- Depth weight exp(Theta)=cosh(r/2)^3, equal to one at zero depth.
+
+These operators, carriers, and normalizations are not interchangeable.
+NativeRadialSymbol.same_carrier_vacuum_mismatch is especially decisive:
+4(M^2-M) acting by left section energy gives zero on P_0, whereas the radial
+Casimir applied to its actual scalar symbol has constant coefficient six.
+An equal eigenvalue list after an intertwiner does not remove this mismatch.
+
+GeneratorWeightedTrace.readout_hamiltonian_commute allows EVERY degree-weight
+function f in a section readout commuting with the return Hamiltonian. Return
+compatibility alone therefore does not pick one such function as physical mass.
+NativeHeatBoost.no_scalar_energy_dilation also excludes a scalar boost-dilation
+law for the existing heat energy; the full boost commutator is retained.
+
+The exact scalar coherent readout is already provided by
+CompactCubicCoherentSymbols.symbol_inner. The remaining issue is identifying
+which constructed operator and physical role its expectation represents, not
+inventing a generic evaluator. No physical rest-mass/readout identification or
+matter dispersion relation is supplied by the examined Lean declarations.
+
+The zero Casimir channel is not a zero scale channel: alpha_0=1/2. Likewise,
+DepthLaw.zero_depth_not_massless rules out zero mass for m0*exp(Theta) with
+m0>0 at zero depth. No shifted exponential or new mass-squared law is proposed.
+
+5. A proved obstruction to a particular direct mass/energy shortcut
+------------------------------------------------------------------
+The existing real-frequency response Hamiltonian is H_resp = -i D. Its band
+matrix at Casimir mu is -i [[0,1],[(mu+1)/4,0]].
+
+CriticalLineEnergyNecessity.any_positive_metric_iff_casimir_region (line 198)
+proves that a positive-definite Hermitian metric making this matrix self-adjoint
+exists if and only if Im(mu)=0 and Re(mu)<-1. This covers every positive-definite
+2x2 metric, not just a chosen diagonal metric.
+
+For compact mu_k = 0,3,8,15 that condition fails. ConnectionCheck.lean derives
+this for every k in Fin 4 directly from the existing classification. Therefore
+the three positive compact channels cannot simply be identified with the
+positive-metric real-frequency bands of that SAME H_resp at the SAME Casimir.
+
+This does not contradict the existing G-self-adjointness of compact A. The two
+statements use different operators: A is self-adjoint, whereas multiplication
+by -i changes that property. Nor does this obstruction exclude other physical
+mass interpretations that might eventually be derived from the construction.
+
+The newer finite noncompact endpoint certificates do derive positive energy and
+simple roots from their endpoint-zero equation. Their theorems retain the
+endpoint condition and an arbitrary truncation N, and lie in the negative
+Casimir region. They do not select N from the particle construction, identify
+its roots with the three positive compact channels, or call the result mass.
+
+6. Consequence for the paper and next derivation boundary
+--------------------------------------------------------
+The paper can accurately be strengthened with the existing full response-jet
+intertwiner and shared-action invariance. It cannot yet replace its physical
+interpretation labels with claims that three physical generations or a physical
+mass readout have been derived.
+
+To cross that boundary without adding premises, one would need actual theorems
+constructing the physical matter/readout identification from the retained data,
+relating the chosen operator to its dynamics, and showing that the three radial
+channels supply the required repeated representation content. These are proof
+targets; this audit does not insert them as assumptions or assert impossibility
+of deriving them later.
+
+The open manuscript was not edited during this check. The standalone particle
+package remains byte-identical to its frozen source manifest.

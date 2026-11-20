@@ -98,6 +98,27 @@ theorem unit_trace_branch_iff_dimension_two (compact : Bool) (m : ℕ) :
     rw [CarriedAnchorFrame.tangentGenerator_eq_pairBlock,
       CarriedAnchorFrame.pairBlock_trace]
 
+/-- The datum's prior-production clause already supplies the exact event
+used by selection. A nonempty admitted domain, with the same unit anchor
+and trace certificate, is therefore possible exactly in dimension two.
+No separate forward-continuation premise is needed for this implication. -/
+-- Review role: MAIN | ConstructedSelection.unit_trace_admission_iff_dimension_two
+theorem unit_trace_admission_iff_dimension_two (compact : Bool) (m : ℕ) :
+    (∃ (State : Type) (u v : Coordinate m) (kernelIn : State → Kernel m)
+      (extra : State → Prop) (next : State → State)
+      (D : (proposal compact m u v kernelIn extra next).AdmittedDomain),
+        (∑ i, Complex.normSq (u i) = 1) ∧
+        (CommutatorSelection.tangentGenerator u v).trace = 0 ∧
+        ∃ s, D.admitted s) ↔ m = 2 := by
+  constructor
+  · rintro ⟨State, u, v, kernelIn, extra, next, D, hu, htrace, s, hs⟩
+    exact ActualGeneratedCarrier.dimension_two_of_admitted_state_of_trace
+      compact m u v kernelIn extra next D hs hu htrace
+  · intro hdim
+    obtain ⟨State, u, v, kernelIn, extra, next, D, hu, htrace, B⟩ :=
+      (unit_trace_branch_iff_dimension_two compact m).mpr hdim
+    exact ⟨State, u, v, kernelIn, extra, next, D, hu, htrace, B.nonempty⟩
+
 end DimensionVariable
 
 section ImplementedSuccessor

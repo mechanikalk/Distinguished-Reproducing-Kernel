@@ -1,0 +1,398 @@
+The Fixed Point Law
+Reproductive Closure and a Distinguished Kernel Candidate
+Karl J. Kreder III
+Revised working paper — October 19, 2026
+Abstract
+We consider a reproductive fixed-point problem in which a maintained kernel participates in
+producing a new state and must be returned exactly by the same event. The kernel is invariant,
+while the state carrying it may change. The problem is to identify constructions for which this
+process can continue on an admitted domain. We study four specified construction families over
+the real, complex, quaternionic and octonionic scalars. Their joint reproductive requirements
+yield concrete exclusion tests: finite evaluation identities contradict exact return in the three
+noncomplex families. In the complex family, exact return of a pair-generated operator forces its
+square to be minus the identity and confines the tangent carrier to two generating directions. The
+remaining carried-frame conditions select complex dimension two. Explicit successors realize both
+the noncompact and compact signs, with unique histories relative to their complete generating
+specification. These results lead to a proposed noncompact Distinguished Reproducing Kernel
+on the complex two-ball, accompanied by a compact cubic-section realization. The selection
+statement is made within the specified four-family search and is aligned with the current Lean
+formalization.
+1 A reproductive fixed-point question
+A reproducing kernel connects evaluation with the structure of a space of states. It can also determine
+a geometry through the way nearby evaluations compare. This suggests a further question: can a
+kernel participate in an operation that produces new state content while returning that same kernel
+as the basis for the next operation?
+The Distinguished Reproducing Kernel (DRK) formulation expresses this question through a
+pair-valued event [1]:
+TK(Σ) = (K, Σ′). (1)
+The first component records what is maintained; the second records what is produced. A fixed point
+in this sense need not be a stationary whole state. It is a reproducible kernel within an evolving
+construction.
+The Fixed Point Law is the proposed selection principle associated with this requirement [2].
+One seeks a compatible kernel, state space, evaluation prescription and recursive action. A candidate
+is assessed by their joint behavior. Agreement with one part of the construction is useful, but exact
+closure requires all its obligations to hold for the same event.
+This paper gives that question a concrete mathematical setting. We take four kernel-and-return
+families as the search input and ask which admit exact reproductive states. The resulting statement
+is:
+1
+Within the specified real, complex, quaternionic and octonionic reproductive
+construction families, onlyCH2 and CP2 satisfy the full joint reproductive
+requirements.
+The definitions below specify the scope of this statement. The proof uses finite evaluation contra-
+dictions for the noncomplex candidates and a pair-generated matrix calculation for the complex
+candidate. This route also supplies an explicit successor, so survival means that a recursive
+construction exists, rather than only that an obstruction has not been found.
+The discussion proceeds from the reproductive requirement to the selection calculation and then
+to the proposed kernel. The aim is to make clear which features are fixed by the search family,
+which are forced by exact return, and which interpretation is attached to the surviving construction.
+2 What is maintained and what is produced
+2.1 Exactness and carried content
+The maintained kernel is internal structure of both the input and output states. We write
+K ⊊ Σ, K ⊊ Σ′ (2)
+for this proper carriage. The notation means that each state contains content beyond its kernel. It
+does not assert an inclusionΣ ⊊ Σ′. In the constructions below, the successor transports a frame
+and indexed sections; those fields can change without the state becoming larger in a set-theoretic
+sense.
+Exactness refers to the first component of(1). Once a kernel representative has been fixed, a
+residual outputcK withc̸= 1 does not equalK. Prescribed coordinate and section-fiber changes are
+included in the construction before this equality is checked. They are distinct from an adjustment
+of the output chosen after a defect has been found.
+Definition 2.1(Reproductive domain). For a specified kernel-generated action, an admitted domain
+consists of states carrying the maintained kernel for which the action is well-defined and each
+admitted state has an admitted predecessor returning that kernel exactly. A reproductive branch is
+nonempty and also continues forward: every admitted state produces an admitted successor over the
+same kernel.
+Prior production is useful in the exclusion argument. If even one state is admitted, its predecessor
+supplies an exact reproductive event. A contradiction at such an event therefore proves that the
+admitted domain is empty. Conversely, an existence proof must provide both continued closure and
+the required predecessors.
+2.2 Evaluation and presentation independence
+The word “generated” calls for a calculation linking the carried content to the returned kernel and
+successor. In the families studied here this link is explicit: the noncomplex candidates evaluate
+ordered products of carried kernel sections, while the complex candidate evaluates a calculated
+intrinsic return on the carried kernel and its sections.
+Where evaluation is presented through approximations, all allowed presentations of a fixed input
+must give a common output. The Lean predicateAnalytic.Realizes records that common-limit
+identification. It allows a finite evaluation identity to determine the actual output when the relevant
+2
+convergence has been established. The presentation calculation supplies the identity; uniqueness of
+the limit transfers it.
+The pointwise equality of two resulting sections can be established before taking their spatial
+derivatives. This order is sufficient for the decoded section identities used here and avoids requiring
+a derivative to commute with an unspecified limit.
+2.3 Joint requirements
+Exact reproduction is a conjunction. In particular, the kernel return, the transport of carried content
+and renewed admission must refer to the same action. The logic of exclusion is correspondingly
+simple: if two necessary evaluations of that action are incompatible, there is no reproductive state
+in that family. It is unnecessary to show that every individual requirement fails.
+This also separates an invariant kernel from a complete reproductive solution. A symmetry of a
+kernel is one ingredient. A solution additionally specifies how the state is produced and why the
+resulting state can enter the same process again.
+3 The four construction families
+The real, complex, quaternionic and octonionic alternatives organize the search. Their scalar labels
+alone do not specify the problem: the following kernel profiles and return laws are part of the family
+definitions. The selection theorem quantifies over the remaining data within those families.
+3.1 The noncomplex evaluation families
+Let N(q) =|q|2 denote the real norm square. The maintained kernels are
+KR(x,y ) =
+( d∑
+a=1
+xaya
+)3
+, x,y ∈Rd, d ≥2, (3)
+KH(x,y ) = N(τ)τ, τ =
+d∑
+a=1
+xaya, x,y ∈Hd, d ≥2, (4)
+KO(x,y ) = N(σ)σ, σ = 1 +xy, x,y ∈O. (5)
+The first two use homogeneous coordinates;d counts those coordinates. The octonionic model uses
+the full eight-dimensional real affine carrier. In(4) and (5), N(q)q is the norm-cubic profile, not the
+literal noncommutative cubeq3.
+Let Kin(s) be the kernel actually carried by a state, letµbe a positive measure on a sampling
+space Ω, and letℓmap samples into the indicated carrier. The returned kernel is
+Kout(s;x,y ) =
+∫
+Ω
+Kin(s;x,ℓ(ω))Kin(s;ℓ(ω),y )dµ(ω). (6)
+The product has the indicated order. In the octonionic case it is a single binary product, with no
+reassociation understood. The formal action is defined when its integrability guard holds. Sampling
+data and the whole-state successor may otherwise vary. Proper carriage and an exact transition
+imply that(6) reproduces the same maintained kernel, using the same measure for all evaluation
+pairs.
+3
+3.2 The complex intrinsic-pair family
+Forz,w ∈Cn, write
+h(z,w ) =
+n∑
+a=1
+zawa, p =n + 1.
+The signed canonical chart profiles are
+K−,n(z,w ) = (1−h(z,w ))−p, K +,n(z,w ) = (1 +h(z,w ))p. (7)
+The noncompact analytic domain is the unit ball. The compact expression is a polynomial section
+kernel in an affine chart. The sign is not selected in advance by the dimension argument.
+For two carried tangent vectorsu,v∈Cn, define
+A =uv†−vu†, Q =A + tr(A)I. (8)
+The construction evaluates the same matrix on both arguments of the internal kernel:
+Kout(s;z,w ) =Kin(s;Qz,Qw ). (9)
+Its complex search family includes the carried-frame conditions
+n∑
+a=1
+|ua|2 = 1, trQ = 0. (10)
+The matrix in the trace condition is the matrix in the actual return. These conditions are explicit
+in the dimension-variable Lean theorem. They do not assume a two-dimensional carrier;n ranges
+over all natural numbers. The upper dimension bound will follow from exact kernel return, and(10)
+will supply the lower-dimensional exclusions.
+For this search family the return formula is fixed, while the whole-state type, its extra content
+and its successor map remain variable. The later existence construction specifies those fields and
+checks them together.
+4 Why the noncomplex families do not reproduce
+The exclusions use a few kernel evaluations. They do not depend on a failure to choose coordinates
+or on a general rejection of quaternionic or octonionic geometry.
+4.1 Real evaluations: one expression would be both zero and twelve
+In two real homogeneous coordinates take
+p0 = (1, 0), p 1 = (0, 1), p 2 = (1, 1), p 3 = (1,−1),
+and writeSab(z) =KR(pa,z )KR(z,pb). Direct polynomial expansion gives, for everyz,
+S22 +S33 + 4S11−2S23−4S21 + 4S31
+−6S02−6S03 + 12S00 = 0. (11)
+Any common linear evaluation of these products preserves the zero on the right. Exact reproduction
+would replace each evaluatedSab byKR(pa,pb). The same weighted sum of those values is12. Thus
+exact reproduction requires0 = 12.
+The four probes can be inserted in any two distinct homogeneous coordinates. Other sample
+coordinates remain unrestricted. The contradiction also survives common linear regularizations and
+their limits, since the finite identity is already zero at each stage.
+4
+4.2 Quaternionic evaluations: cross-return conflicts with the diagonal
+For the quaternionic norm-cubic, use the affine labels0,±1
+2 and the point at infinity in a two-
+coordinate homogeneous frame. On the affine part, the origin-row identities and the two opposite
+markers give the nonnegative excess
+e(q) = 1
+2 N(q) + (Req)2≥0. (12)
+Exact reproduction forces its weighted integral to be zero. Positivity therefore leaves only the
+contributions for which that weighted excess vanishes. Including the infinity contribution, the
+reproduced marker diagonal must then be
+1 + 1
+64 = 65
+64.
+The maintained kernel requires that same diagonal to be125/64, giving a contradiction.
+This computation retains every sample from the ambient carrier. Its projection onto the two
+probe coordinates factors into an affine frame or the infinity frame, with a nonnegative norm weight
+under the original measure. There is no assumption that the sampling measure itself is supported
+on the probe plane.
+4.3 Octonionic evaluations: reproduction would erase required content
+For the full octonionic carrier use0,±1
+2. The real components of the sections satisfy
+ReKO(q, 1
+2) + ReKO(q,−1
+2) = 2 + 1
+2 N(q) + (Req)2. (13)
+The origin-row return equations force the integral of the excess to vanish. Since the norm square is
+positive definite, the sampling label is zero almost everywhere. The reproduced marker diagonal
+would then be1. Its required value is125/64.
+All eight real coordinates are allowed in the samples. The calculation uses the actual or-
+dered octonionic products and takes real components only after evaluating the required identities.
+Nonassociativity is not used as a blanket objection to the family.
+Proposition 4.1(Noncomplex exclusion). Every admitted domain of the real, quaternionic and
+octonionic proposals in Section 3 is empty.
+Proof. An admitted state has an admitted predecessor. Its transition supplies integrability and
+exact same-measure reproduction of the maintained kernel. Each of the preceding finite calculations
+contradicts those requirements for its respective family.
+5 Why the complex return selects dimension two
+The complex calculation concerns the actual pair-generated matrix(8). Its conclusion is a bound
+on the full tangent carrier, not merely on the number of visible coordinates in one sample.
+Lemma 5.1(Kernel return determines the metric). LetR∈Mn(C) and p> 0. Exact return of
+either signed kernel near the origin,K(Rz,Rw ) =K(z,w ), impliesR†R =I.
+Proof. For realt, both signed profiles have first label derivative
+d
+dtK(z,tw )
+⏐⏐⏐⏐
+t=0
+=ph (z,w ).
+Differentiating the return identity gives equality of the Hermitian pairings. Scaling along real rays
+extends the local equality to all vectors, and cancellation ofp givesR†R =I.
+5
+Apply this lemma to the actual returnQ. The calculated pair formula also givesQ†=−Q.
+Hence
+Q†Q =I, Q 2 =−I. (14)
+The return cannot lose any tangent direction. The remaining issue is how many directions the pair
+block can supply.
+Lemma 5.2 (Nonsingularity of the pair block). If (A + tr(A)I)2 = κIwith κ̸= 0, then A is
+nonsingular.
+Proof. Suppose Ax = 0 with x̸= 0, and putt = trA. Applying the quadratic tox givesκ=t2, so
+t̸= 0. Expanding yieldsA2 + 2tA = 0. ThusP =−A/(2t) is idempotent and has trace−1/2. An
+idempotent complex matrix has trace equal to its rank, a nonnegative integer. This is impossible.
+For the actual block,
+Ax =u(v†x)−v(u†x)∈spanC{u,v}. (15)
+By Lemma 5.2, exact return makesA invertible. Its image is therefore the whole carrier, and(15)
+implies
+Cn = spanC{u,v}, n ≤2. (16)
+Carrier exhaustion is a conclusion of this return calculation. No separate single-channel exhaustion
+condition is used to obtain it.
+The unit anchor excludesn = 0. If n = 1, the trace condition in(10) makes Q the zero
+one-by-one matrix, which contradicts (14). Consequentlyn = 2.
+Proposition 5.3(Complex necessity). For either sign, a nonempty admitted domain in the complex
+search family requiresn = 2.
+Proof. The predecessor of an admitted state supplies an exact carried event. Equations(9) and
+(14), followed by (16) and the lower-dimensional exclusions, give the result.
+6 A successor that realizes the selected return
+Necessity alone does not establish closure. We now give the dimension-two construction that realizes
+both signs.
+Let u = (u1,u 2) have unit Hermitian norm and let|δ|= 1. Define
+v =µδ(u) = (−δu2,δu1), B = [u v]. (17)
+Then
+B†B =I, detB =δ, u †v = 0. (18)
+These equations uniquely determine the companionv fromu andδ. For this pair the trace correction
+vanishes, and the calculated return is
+Q =uv†−vu†, Qu =−v, Qv =u, Q 2 =−I, detQ = 1. (19)
+The frame determinantδand the transport determinant1 play different roles. The carried phase is
+preserved by a determinant-one transport; it need not be the determinant of that transport.
+6
+A state carries its internal kernel, phase, unit anchor and an indexed family(fa) in the algebraic
+span of the same kernel sections. WithTQf(z) =f(Q†z), the successor is
+K′
+in(z,w ) =Kin(Qz,Qw ), δ ′=δ,
+u′=Qu, f ′
+a =TQfa. (20)
+Unitarity gives exact kernel return for both signed profiles. It also transports kernel sections by
+their labels:
+TQkw =kQw, k w(z) =K(z,w ). (21)
+Thus a kernel-preserving event can still change the carried content. For example,u = (1, 0) and
+δ= 1 giveQu = (0,−1). For 0<|r|< 1, an axial sectionk(r,0) becomes k(0,−r). These are different
+sections of the same maintained kernel.
+Recomputing the generator from the produced anchor and the same phase gives the sameQ.
+The inverse return supplies a predecessor, and further iterations remain admitted. In this sector
+Q4 =I; recurrence is therefore compatible with reversible, periodic state transport. No strict growth
+of the whole state or identification of the phase parameter with physical time is needed for this
+closure result.
+The quadratic also gives the familiar Euler form
+etQ = costI + sintQ, t ∈R. (22)
+Here it is a consequence of the calculated return algebra. The dimension proof used the actual
+reproductive event, rather than an arbitrary exponential symmetry chosen independently of that
+event.
+7 Selection, covariance and uniqueness
+7.1 The four-family result
+Theorem 7.1(Four-family selection). Take the four kernel-and-return constructions in Section 3
+as the search class. Every real, quaternionic and octonionic member has an empty admitted domain.
+For either complex sign and everyn∈N, there exists a complex member with a nonempty admitted
+domain if and only ifn = 2. Both surviving signs have explicit recursive analytic realizations,
+associated with CH2 and CP2.
+Proof. Proposition 4.1 supplies the three exclusions and Proposition 5.3 supplies complex necessity.
+The construction in Section 6, with its admitted domain and evaluated section presentations, supplies
+existence and recursion for both signs.
+Appendix A identifies the corresponding Lean declarations. The action and kernel laws defining
+the four families are the search input. The result does not require a new classification of arbitrary
+kernels on all manifolds carrying the same scalar labels.
+7.2 Calculated covariance
+Let U∈U(2). Transform the anchor byu↦→Uu and the phase byδ↦→det(U)δ. The companion
+formula then gives
+µdet(U)δ(Uu) =Uµδ(u), Q ↦→UQU†.
+7
+For a finite section expansionf = ∑
+wcwkw, transport reindexesw to Uw while retainingcw. The
+inverse reindexing is supplied byU†. Thus allowed expansions are carried to allowed expansions,
+and their evaluated outputs have the calculated covariance of the same return matrix. The analytic
+realization identifies these evaluations with the produced sections.
+This covariance concerns all the carried fields. It permits content to transform under a symmetry;
+it does not require every indexed section to be fixed separately. Determinism and covariance have
+distinct roles: uniqueness fixes the output of a given input, while the transport calculation relates
+outputs at transformed inputs.
+7.3 What is unique
+For the implemented survivor, the full generating specification includes the companion equations,
+returned kernel, phase, anchor and all indexed section evaluations. Companion uniqueness fixesQ,
+and these field equations fix the whole successor. Induction then gives a unique history from each
+admitted initial state.
+The dimension-variable identification theorem further recovers the unique unit phase of an
+admitted complex member, its shared return and its finite section action. Whole-state history
+uniqueness is the result for the full implemented specification; it does not identify arbitrary successor
+maps that occur in a less specified family definition.
+7.4 The compact realization is an active survivor
+The compact sign has its own admitted states, analytic presentations and recursive successor.
+Its acceptance does not require a noncompact state or a projection from one. In homogeneous
+coordinates its cubic sections have ten monomials, corresponding to
+(5
+3
+)
+= 10 modes. The return
+acts unitarily on that section carrier and preserves the full homogeneous cubic kernel. The tangent
+dimension two, homogeneous coordinate dimension three and section-space dimension ten describe
+different objects.
+The compact result is a section-model result, including homogeneous transport and chart
+compatibility. A separate assertion about a global projective quotient measure would require its
+own construction. The accepted compact branch is sufficient for the existence claim in Theorem 7.1.
+8 The proposed distinguished kernel
+The selection calculation now fixesn = 2 in the canonical exponentp =n + 1. With the maintained
+normalization K(0, 0) = 1, the noncompact candidate is
+KDRK(z,w ) = 1
+(1−z1w1−z2w2)3, z,w ∈B2⊂C2. (23)
+Its compact companion is
+Kc(z,w ) = (1 +z1w1 +z2w2)3. (24)
+The latter is an affine representative of the homogeneous cubic-section kernel. In homogeneous
+coordinates Z,W ∈C3 it is represented by(Z·W )3, with the prescribed section transformation
+under changes of representative. This is why projective base coordinates do not by themselves entail
+a failure of exact kernel reproduction.
+8
+The diagonal kernels also display the associated local geometries. Settingr2 =|z1|2 +|z2|2, their
+logarithmic potentials are
+Φ−=−3 log(1−r2), Φ + = 3 log(1 +r2).
+Takinggi¯j =∂zi∂¯zjΦ gives
+g−
+i¯j = 3(1−r2)δij +zizj
+(1−r2)2 , g +
+i¯j = 3(1 +r2)δij−zizj
+(1 +r2)2 . (25)
+These are the complex hyperbolic and compact projective metric forms in the displayed normalization.
+The local differentiation provides their geometric interpretation; the selection certificate is the
+reproductive kernel-and-action theorem established above.
+We therefore propose(23) as the noncompact DRK realization within this search class, accom-
+panied by the compact realization(24). The proof retains both signs. Choosing one as the active
+geometry of an additional physical model would require a criterion that distinguishes them; the
+four-family selection alone makes no such choice.
+The fixed-point content of the proposal is explicit. The maintained kernel determines the section
+comparisons used by the construction, the calculated return produces a new admitted state, and
+that event returns the same kernel for subsequent evaluation. The selected dimension and cubic
+exponent are fixed within the construction, while initial frame and section content remain state
+data. This gives a concrete mathematical meaning to the selection principle without identifying a
+unique initial state or an unqualified parameter-free physical theory.
+A Correspondence with the current Lean development
+The selection section follows the active proof chain, replacing the older paper’s first-order absorber
+and exhaustion route. The proper-carriage statement is(2); strict inclusion of input in successor is
+not used. The compact cubic realization is retained as an independent survivor. No invariant-line
+premise from an alternative exclusion route is added to the four-family certificate.
+Table 1: Proof correspondences in the namespaceDrk.FPL.
+Statement Lean declaration
+Four-family selection ConstructedCandidateExclusion.compact_four_family_certificate
+Real contradiction RealHomogeneousCubicObstruction.no_transition
+Quaternionic contradiction QuaternionicCandidateRuleExclusion.no_transition
+Octonionic contradiction OctonionicConvolutionReturn.compact_admitted_empty
+Exact carrier exhaustion ActualGeneratedCarrier.pair_span_eq_top_of_actual_output
+All-natural-dimension selection ConstructedSelection.unit_trace_admission_iff_dimension_two
+Admitted generator
+identification
+SelectedGeneratorIdentification.selected_admitted_identification
+Unique specified history ConstructedUniqueness.exists_unique_history
+Independent compact recursion CompactReproductiveClosure.compact_recursive_closure
+Compact homogeneous section
+return
+CompactReproductiveClosure.compact_recursive_section_return
+The October 17 verification record reports 389 Lean check targets and 3,709 axiom-dependency
+reports, with onlyClassical.choice, Quot.sound and propext permitted. These are audit counts,
+9
+not counts of independent selection theorems. The current master and complex-identification source
+hashes were checked against that record while preparing this revision. This manuscript changes no
+Lean declarations. The local verification records are
+checks/datum-selection-dependency-trace.json
+checks/datum-selection-compiled-paths.json.
+They distinguish the connected source proofs from older archived versions. The current selection
+manuscript [3] gives a more detailed statement of the construction families and their verification
+provenance.
+References
+[1] K. J. Kreder III,The Distinguished Reproducing Kernel: Exact Closure, Admissibility, and Local
+Kernel Geometry, proposed revision, September 11, 2026. Source preserved in the DRK/FPL v2
+repository.
+[2] K. J. Kreder III,No Free Parameters: The Fixed Point Law, version 6, June 8, 2026. Zenodo
+record 20596855.
+[3] DRK/FPL v2,Exact Closure and Four-Family Selection, version 1.1, October 17, 2026. Selection
+manuscript and Lean correspondence,papers/no-free-parameters/revisions/2026-10-0
+7-constructed-selection/main.tex.
+10

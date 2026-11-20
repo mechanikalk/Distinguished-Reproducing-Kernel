@@ -1,0 +1,193 @@
+NATIVE NONCOMPACT RADIAL RESPONSE AND FINITE BOUNDARY ZEROS
+2026-10-26
+
+Result and scope
+----------------
+The normalized noncompact recurrence determines a nonzero formal radial
+response for every complex Casimir mu. At every finite truncation N, its
+endpoint equation v_(N+1)(mu)=0 forces mu to be real and strictly below -1.
+With mu=4s(s-1), all these finite boundary zeros have Re(s)=1/2 and Im(s) != 0.
+No separate positive-energy or nonzero-mode hypothesis is needed for this
+explicit sequence. This is a theorem about a specified endpoint polynomial.
+An arithmetic readout has not been identified with that polynomial or with a
+limit of it.
+
+1. The differential and coherent-symbol identification
+-----------------------------------------------------
+Put x=|z|^2, g(x)=(1-x)^3 and c_d=(d+1)(d+2)/2. The native noncompact
+coherent projector symbol is b_d(x)=c_d*x^d*g(x); its projector rank is d+1.
+The coefficient c_d and the rank d+1 are different quantities.
+
+The radial expression calculated from the maintained CH2 kernel metric is
+
+  C_hyp f = x(1-x)^2 f'' + (1-x)(2-x) f'.
+
+The factor multiplying f' is 2-x, not 2-3x. The latter coefficient occurs
+in the signed compact coordinate y, not directly in x. Differentiating the
+normalization gives
+
+  C_hyp(g f)=g L f,
+  L f=x(1-x)^2 f''+(1-x)(2-7x)f'+(9x-6)f.
+
+Thus the proposed conjugate in the attachment needs both its first-derivative
+and zeroth-order terms corrected. An equivalent expression is
+
+  L = derivative E + derivative - 2E^2 - 7E - 6
+      + x(E^2+6E+9),       E=x derivative.
+
+For T(v)=sum c_d v_d x^d, coefficient calculation gives
+
+  L T(v)=T(A v),
+  (A v)_d=d(d+2)v_(d-1)-(2d+3)(d+2)v_d+(d+2)(d+3)v_(d+1).
+
+The d=0 lower term is zero. NoncompactRadialIdentification proves this
+identity for arbitrary formal power series, the cubic conjugation, and
+
+  C_hyp(g T(v))=g T(A v).
+
+The symbol map v -> g T(v) is injective. Hence its radial eigenmode equation
+is equivalent to the coefficient recurrence, without differentiating an
+unspecified analytic limit. These are formal-series statements: a completed
+Hilbert-space domain or a boundary condition at infinity is a separate
+analytic construction.
+
+The radial symbol is an invariant observable of the section representation.
+A positive-degree holomorphic shell is not itself a U(2)-fixed section: its
+central U(1) action has nonzero weight. The present calculation therefore
+uses projector symbols, not a purported invariant sum of monomial vectors.
+Nor does it equate the radial Casimir to the square of one section boost.
+
+2. Canonical recurrence and finite matching
+------------------------------------------
+The endpoint sequence is uniquely determined by
+
+  v_0=1,  v_1=(mu+6)/6,
+  (d+2)(d+3)v_(d+1)
+    =((2d+3)(d+2)+mu)v_d-d(d+2)v_(d-1).
+
+NoncompactBoundaryZeros proves normalized uniqueness, A v=mu v at every d,
+and zero weak residual at every truncation. Its nonzero witness is v_0=1.
+Combining these identities with the discrete Hardy factorization proves
+
+  v_(N+1)(mu)=0  ==>  Im(mu)=0 and Re(mu)<-1.
+
+Consequently v_(N+1)(4s(s-1))=0 implies the critical-line location, positive
+response-band energy, equal opposite native Gram entries, and the existing
+same-parameter conjugate-antipodal frame identity. The strict imaginary-part
+condition follows from mu<-1, so the threshold s=1/2 is absent.
+
+Zero flux alone cannot replace this endpoint condition. At mu=0 the unique
+sequence is v_d=1, whose flux conjugate(v_(N+1))*(v_(N+1)-v_N) vanishes at
+every N while its endpoint is 1. Lean verifies this counterexample.
+
+3. Polynomial structure as the cutoff grows
+--------------------------------------------
+Define p_n(mu)=((n+1)!(n+2)!/2)*v_n(mu). Then p_n is monic of degree n and
+
+  p_0=1, p_1=mu+6,
+  p_(n+1)=(mu+(2n+3)(n+2))p_n-n(n+1)(n+2)^2 p_(n-1).
+
+The first polynomials are
+
+  p_1=mu+6,
+  p_2=mu^2+21mu+72,
+  p_3=mu^3+49mu^2+564mu+1440,
+  p_4=mu^4+94mu^3+2469mu^2+20520mu+43200.
+
+For n=N+1, let J_n be A restricted to coordinates 0,...,N with zero endpoint.
+It has diagonal -(2d+3)(d+2), upper (d+2)(d+3), and lower d(d+2).
+The tridiagonal determinant recurrence gives p_n(mu)=det(mu I-J_n).
+For G=diag(1,2,...,n), G^(1/2)J_n G^(-1/2) is real symmetric and has
+strictly positive off-diagonals (d+3)*sqrt((d+1)(d+2)). Its eigenvectors are
+determined by their first entry via the recurrence. That entry cannot vanish
+for a nonzero eigenvector, so its eigenspaces are one-dimensional; symmetry
+then gives simple roots. Principal-submatrix interlacing is strict because
+consecutive recurrence polynomials cannot have a common zero. The Hardy
+bound places every root below -1.
+
+The determinant interpretation and full interval-interlacing statement are
+analytic finite-matrix deductions here. Root location for every N is proved
+in Lean. NoncompactChristoffelDarboux now also proves root simplicity and the
+positive preceding-value/derivative product, by the finite confluent identity.
+See notes/dual-face-generating-and-christoffel-darboux.txt. The diagnostic
+script checks the monic recurrence and exact Sturm root counts through
+degree 12 using rational arithmetic.
+
+The first cutoff has mu=-6, hence s=1/2 +/- i sqrt(5)/2. The next has
+mu=(-21 +/- sqrt(153))/2. Each degree-n polynomial gives n conjugate pairs
+of nonreal critical-line parameters. Varying the cutoff varies this spectrum;
+interlacing alone does not select an infinite arithmetic spectrum.
+
+4. Exact coupling to the existing radial response
+-------------------------------------------------
+The signed coordinate change y=-x/(1-x) takes the compact-coordinate equation
+C_y F=mu F, where C_y=-[y(1-y)F''+(2-3y)F'], to C_hyp f=mu f. Let
+F_mu(y)=sum a_n(mu)y^n be ResponseJet's normalized formal response. Then
+
+  T(v)(x)=(1-x)^(-3) F_mu(-x/(1-x)).
+
+Normalization and recurrence uniqueness determine the same sequence. Expanding
+the integer power (1-x)^(-n-3) gives the finite coefficient identity
+
+  v_d(mu) = [sum_(n=0)^d (-1)^n binom(d+2,n+2) a_n(mu)] / binom(d+2,2).
+
+This is a direct coordinate/basis change of the native differential equation.
+It uses no imported spectral transform. The all-degree identity is now proved in the equivalent binomial form in
+DualFaceBinomialBridge, with its inverse in DualFaceBinomialInversion. See
+notes/dual-face-binomial-bridge.txt for the formal connection and the exact
+moment/product expansion. Polynomial equality through d=12 is also checked
+by the diagnostic script.
+
+For mu=4s(s-1), the recurrence itself gives
+
+  a_n(mu)=(2s)_n (2-2s)_n / ((2)_n n!),
+  v_d(mu)=sum_(n=0)^d
+    (-d)_n (2s)_n (2-2s)_n / ((2)_n (3)_n n!),
+
+where (a)_n=a(a+1)...(a+n-1). This is a terminating finite product sum,
+not a choice of scattering function. It displays the s <-> 1-s symmetry
+directly. Its dependence on s differs from the complex-power weights of
+the existing Dirichlet readout; their equality is not supplied by notation.
+
+5. The linear moment and the remaining arithmetic question
+----------------------------------------------------------
+For every sequence, exact summation telescopes:
+
+  sum_(d=0)^N (d+1)(A v)_d
+    =(N+1)(N+2)(N+3)(v_(N+1)-v_N).
+
+For the canonical response this becomes
+
+  mu M_N=(N+1)(N+2)(N+3)(v_(N+1)-v_N),
+  M_N=sum_(d=0)^N (d+1)v_d.
+
+At v_(N+1)=0 the preceding coefficient cannot vanish, since the recurrence
+would propagate zero backward to v_0=1. Therefore M_N != 0 at every endpoint
+root. NoncompactBoundaryZeros proves both facts. The native moment is not a
+vanishing spectral characteristic at these roots.
+
+The useful completed connection is therefore:
+
+  native radial expression -> projector recurrence -> normalized nonzero
+  solution -> finite endpoint matching -> critical-line parameter.
+
+To apply this to the already-calculated zeta readout, one still needs a
+calculated identity connecting that arithmetic readout to the endpoint
+amplitude or a rigorously specified limiting matching function. Defining
+Xi_N to mean v_(N+1) proves a statement about Xi_N, not about Riemann xi.
+No such arithmetic identity or boundary condition is introduced as a new
+premise here.
+
+Verification
+------------
+NoncompactBoundaryZerosChecks and NoncompactRadialIdentificationChecks audit
+the formal statements. check_noncompact_boundary_polynomials.py performs
+515 exact rational checks, including both moment/product expansions,
+forward/inverse binomial and normalized-symbol identities, compact termination,
+Christoffel-Darboux and confluent identities, the differentiated recurrence,
+the Casimir chain rule, threshold harmonic samples, monic continuants,
+square-freeness, and root counts below -1 through response degree 12.
+The immutable paper baseline is checked separately by verify_hilbert_polya.py.
+
+The subsequent moment/slope elimination, sharp Cauchy bound and actual pole
+limit are recorded in notes/noncompact-spectral-residues.txt.

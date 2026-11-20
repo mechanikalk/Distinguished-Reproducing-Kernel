@@ -123,6 +123,26 @@ realization formula, not a completeness or covering assertion. -/
 def MetricFromKernel (K : M → M → V) (readout : V → V → V → V → ℝ) : Prop :=
   ∀ x y, dist x y = readout (K x x) (K x y) (K y x) (K y y)
 
+/-- On a nontrivial point carrier, the same kernel values that determine
+the metric cannot all equal the origin value. No kernel profile, scalar
+field, derivative or primitive-response premise is needed. -/
+-- Review role: BRIDGE | KernelGeometryCover.kernel_nonconstant_of_metric
+theorem kernel_nonconstant_of_metric
+    {X V : Type*} [MetricSpace X] [Zero X] [Nontrivial X]
+    (K : X → X → V) (readout : V → V → V → V → ℝ)
+    (hmetric : MetricFromKernel K readout) :
+    ∃ x y, K x y ≠ K 0 0 := by
+  by_contra h
+  push Not at h
+  obtain ⟨x, hx⟩ := exists_ne (0 : X)
+  apply hx
+  apply dist_eq_zero.mp
+  calc
+    dist x 0 = readout (K 0 0) (K 0 0) (K 0 0) (K 0 0) := by
+      rw [hmetric x 0, h x x, h x 0, h 0 x]
+    _ = dist (0 : X) 0 := (hmetric 0 0).symm
+    _ = 0 := dist_self _
+
 /-- Exact kernel comparison gives the metric isometry, with no rescaling
 of the kernel, readout, or metric. -/
 -- Review role: SUPPORT | KernelGeometryCover.isometry_of_exact_kernel

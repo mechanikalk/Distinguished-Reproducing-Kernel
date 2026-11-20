@@ -1,0 +1,15 @@
+import HilbertPolya.SkewScaleQuadratic
+
+open HilbertPolya.SkewScaleQuadratic
+
+#print axioms metricPairing_self_real_pos
+#print axioms metricPairing_self_eq_re
+#print axioms skew_casimir_quadratic_identity
+#print axioms skewWeakResidual_re_im
+#print axioms casimir_region_of_skew_weak_match
+#print axioms critical_line_and_frame_balance_of_skew_weak_match
+#print axioms weak_match_of_eigenvector
+#print axioms skewWeakResidual_stationary
+#print axioms stationary_weak_match_iff
+#print axioms casimir_closed_region_of_skew_weak_match
+#print axioms weak_match_threshold_iff_stationary

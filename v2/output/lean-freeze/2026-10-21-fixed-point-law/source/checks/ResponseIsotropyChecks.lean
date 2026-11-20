@@ -1,0 +1,8 @@
+import Drk.Papers.DistinguishedReproducingKernel.ResponseIsotropy
+
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSet_transport
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSet_covariant
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSpan_covariant
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSpan_invariant
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSet_eq_derivative_image
+#print axioms Drk.DRK.ResponseIsotropy.actualResponseSpan_eq_derivative_span

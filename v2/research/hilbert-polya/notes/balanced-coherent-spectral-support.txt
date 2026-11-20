@@ -1,0 +1,258 @@
+A fully balanced native coherent packet and its actual boost spectrum
+2026-10-25
+
+Purpose and scope
+-----------------
+This calculation tests the implication from four-sector balance, exact
+return, and the inherited positive metric to a single boost frequency.
+The packet below uses only finite linear combinations of actual kernel
+sections. It does not rely on treating polynomial modes as finite kernel
+expansions. It is an admitted retained-content example for the existing
+constructed full specification.
+
+It is a retained coherent packet, without an arithmetic zero assignment.
+Thus it settles only the proposed general balance-to-
+frequency inference. It neither proves RH nor rules out a distinct,
+zero-specific arithmetic identification derived from the full rule.
+
+1. Construct the packet using actual finite kernel sections
+-----------------------------------------------------------
+Use the native noncompact degree-three kernel and quarter return:
+
+ k_w(z)=(1-z1 conjugate(w1)-z2 conjugate(w2))^(-3),
+ Rf(z1,z2)=f(-z2,z1),      R^4=I.
+
+Set r=1/2, k_r=k_(r,0), k_-r=k_(-r,0), and k_0=1. Define
+
+ fE=(k_r+k_-r)/2-k_0,
+ fO=(k_r-k_-r)/2.
+
+The first is even in z1 and has zero constant term; the second is odd.
+Using the reproducing inner product directly gives
+
+ NE=||fE||^2=[(1-r^2)^(-3)+(1+r^2)^(-3)]/2-1
+            =1489/3375>0,
+ NO=||fO||^2=[(1-r^2)^(-3)-(1+r^2)^(-3)]/2
+            =3136/3375>0,
+ <fE,fO>=0.
+
+Now set
+
+ psi=(fE/sqrt(NE)+fO/sqrt(NO))/sqrt(2).                  (1)
+
+This is explicitly a linear combination of k_r,k_-r,k_0. Its norm is one
+and psi(0)=0. Every R^j psi is again a finite expansion, using the four
+axis markers (r,0),(0,-r),(-r,0),(0,r), and the origin. These are the same
+actual kernel-section and coefficient-retaining operations already in
+ReturnMatchingReadout.specification_for_any_content; no scalar-readout
+constraint or new geometric carrier has been introduced.
+
+2. Every internal return sector has equal positive weight
+---------------------------------------------------------
+R^2 is parity, so R^2 fE=fE and R^2 fO=-fO. Their normalized contributions
+in (1) have equal norm, giving
+
+ <psi,R^2 psi>=0.
+
+The nonconstant first-axis and second-axis kernel combinations are
+orthogonal. This follows directly from K((a,0),(0,b))=1: subtraction of
+the constant section cancels that value. Since psi and Rpsi have zero
+constant term and occupy the different axes,
+
+ <psi,Rpsi>=<psi,R^3psi>=0.
+
+Therefore
+
+ <R^a psi,R^b psi>=delta_(a,b),    0<=a,b<=3.             (2)
+
+For the exact internal projectors
+
+ P_r=(1/4)sum_(j=0)^3 r^(-j)R^j,   r in {1,-1,i,-i},
+
+(2) gives
+
+                  ||P_r psi||^2=1/4.                  (3)
+
+This is positive four-sector balance of an actual pure section vector,
+with a nonsingular four-by-four orbit Gram matrix.
+
+3. Simultaneous four-component reproduction remains exact
+---------------------------------------------------------
+The full history embedding and advance are the existing ones:
+
+ Vf=(f,Rf,R^2f,R^3f)/2,
+ C(F0,F1,F2,F3)=(RF3,RF0,RF1,RF2).
+
+V is an isometry, CVf=Vf, and the full boost satisfies
+
+ Hhist V=VH,
+ exp(iuHhist)V=Vexp(iuH).
+
+Thus Vpsi satisfies all four matching links simultaneously, has positive
+norm one, and evolves unitarily in the matched-history space. Ordinary
+discrete reproduction advances the orbit in (2) and preserves its entire
+Gram matrix.
+
+The internal projectors P_r are distinct from the matched-history
+projector. The native boost need not preserve the individual P_r sectors.
+In particular, with R held fixed, equal sector weights need not persist
+under boosting psi alone. If all operator data are conjugated together,
+R_u=U(u)RU(u)^*, psi_u=U(u)psi, then
+
+ ||P_r(R_u)psi_u||^2=||P_r(R)psi||^2=1/4.
+
+This is the exact covariant balance statement; no commutation of R and H
+is assumed.
+
+4. The actual boost detects non-eigen behavior immediately
+----------------------------------------------------------
+On these coherent sections the native differential is
+
+ B=(z1^2-1)partial_1+z1 z2 partial_2+3z1,
+ H=-iB.
+
+At the origin, Hf(0)=i partial_1 f(0). Since
+
+ partial_1 fE(0)=0,    partial_1 fO(0)=3r,
+
+we obtain
+
+ Hpsi(0)=i*3r/[sqrt(2)*sqrt(NO)] !=0,
+ psi(0)=0.                                               (4)
+
+Consequently Hpsi cannot equal gamma psi for ANY complex gamma. This is
+an evaluation of the same actual generator on the same finite section
+packet. Its domain is justified also by the explicit spectral density
+below, which has finite moments of every order.
+
+5. Its native spectral measure has support on every real frequency
+------------------------------------------------------------------
+Let a=atanh(r)=log(3)/2 and c=cosh(a)=2/sqrt(3). With the established
+convention U(u)=exp(iuH),
+
+ U(a)1=(cosh(a)-sinh(a)z1)^(-3)=c^(-3)k_r,
+ k_r=c^3 U(a)1,     k_-r=c^3 U(-a)1.
+
+The vacuum boost spectral measure is the already calculated native one:
+
+ dnu_3(gamma)=(1+gamma^2)/[4 cosh(pi gamma/2)] dgamma.
+
+In its spectral representation the two sections have amplitudes
+
+ fE -> c^3 cos(a gamma)-1,
+ fO -> i c^3 sin(a gamma).
+
+Their normalized pure combination (1) therefore has the exact positive
+spectral measure
+
+ dmu_psi(gamma)=1/2 * {
+    [c^3 cos(a gamma)-1]^2/NE
+        +c^6 sin(a gamma)^2/NO } dnu_3(gamma).             (5)
+
+No arithmetic or spectral filter was inserted. Equation (5) follows from
+finite coherent translations of the actual vacuum.
+
+The multiplier in braces is strictly positive for EVERY real gamma.
+If the sine term vanishes, cos(a gamma)=+1 or -1; neither value can satisfy
+c^3 cos(a gamma)=1 because c^3>1. The multiplier is continuous, periodic,
+and bounded above and away from zero. Thus mu_psi is equivalent to nu_3,
+is absolutely continuous, and has support all of R. It has no point mass
+and does not select a frequency.
+
+The density is even, so <psi,Hpsi>=0. An independent exact kernel
+derivative calculation gives
+
+ ||H fE||^2=150679/28125,
+ ||H fO||^2=133696/28125,
+ ||Hpsi||^2=15740688/1824025>0.
+
+For instance, on real axis markers x,y,
+
+ <H k_x,H k_y>=(1-xy)^(-3)
+              *[3-12((x-y)/(1-xy))^2].
+
+This follows by differentiating the native sech(u)^3 vacuum overlap and
+also agrees with the second moment of (5). The nonzero variance gives
+another exact test against a single-frequency interpretation.
+
+This same measure belongs to Vpsi under Hhist, by the exact intertwining.
+Its exponential tails give finite moments of every order, so psi lies in
+the domain of every power of the native self-adjoint generator. This
+justifies (4) without inferring generator regularity from a presentation
+limit.
+
+6. Even balance for every inserted boost need not localize frequency
+--------------------------------------------------------------------
+There is a stronger diagnostic using finite coherent combinations on both
+axes. Put fE1=fE, fO1=fO and let fE2,fO2 be the same formulas in z2. Define
+
+ chi_1=(fE1+fE2)/sqrt(2NE),
+ chi_(-1)=(fE1-fE2)/sqrt(2NE),
+ chi_i=(fO1+i fO2)/sqrt(2NO),
+ chi_(-i)=(fO1-i fO2)/sqrt(2NO).
+
+They are four orthonormal, finite kernel-section combinations and satisfy
+R chi_r=r chi_r. Their full histories are matched just as in section 3.
+
+The actual boost preserves transverse degree. The first-axis functions
+have transverse degree zero; fE2,fO2 have strictly positive transverse
+degrees because their constant terms vanish. Therefore
+
+ <fE1,U(u)fE2>=<fE2,U(u)fE1>=0,
+ <fO1,U(u)fO2>=<fO2,U(u)fO1>=0.
+
+The same equalities hold with any native boost spectral projection in
+place of U(u). It follows that the positive spectral measures satisfy
+
+ mu_(chi_1)=mu_(chi_-1),
+ mu_(chi_i)=mu_(chi_-i),                                  (6)
+
+and hence the paired characteristic functions agree for EVERY real u.
+These equalities are between full measures, not merely their total mass.
+
+Each common measure has a positive density on every real interval. For
+example, fE2 contains the nonzero transverse vacuum e_(0,2), and fO2
+contains e_(0,1). Their boost measures include positive multiples of
+nu_5 and nu_4, respectively; different transverse degrees contribute
+orthogonally. Both Gamma densities are strictly positive on R.
+
+The finite positive packet operator
+
+ D=sum_(r in {1,-1,i,-i}) |chi_r><chi_r|
+
+therefore satisfies
+
+ Tr(D R U(u))=0    for every u.
+
+Since exp(-tM) also preserves transverse degree, the same cancellation
+holds for Tr(D R exp(-tM)U(u)) at every t>0. This D is a diagnostic retained-
+content packet, not a replacement for the whole native heat trace.
+
+For finite measures, equality of characteristic functions for all real u
+implies equality of measures by Fourier uniqueness. Such an equality
+matches positive spectral distributions; it does not make those common
+distributions into a delta measure. The explicit coherent packet (6)
+realizes this fact with the native boost and full return.
+
+7. Exact remaining distinction
+-------------------------------
+The constructions above satisfy finite section carriage, exact four-slot
+reproduction, and the same positive metric. They exhibit both pure-state
+four-sector balance and, separately, paired-sector balance of complete
+boost spectral measures. Neither property alone picks a boost rate.
+
+The native packet is an explicit test of the inference from sector balance
+to a unique boost frequency. It is not a construction assigning arithmetic
+zeros to channels and does not settle any possible such identification.
+
+Verification scope
+------------------
+The finite section formulas, kernel inner products, and origin derivative
+are exact algebraic calculations. The spectral-domain and measure claims
+are analytic deductions using the existing native vacuum realization.
+BalancedCoherentPacket.lean separately verifies the underlying finite
+packet's full specification, return action, literal kernel Gram, and
+nonzero section eigenvectors in all four return sectors (19 axiom reports).
+The normalized spectral measure and unbounded-generator results above
+remain analytic deductions, not new Lean theorems. No datum premise is
+added. The paper baseline and manuscript are unchanged.

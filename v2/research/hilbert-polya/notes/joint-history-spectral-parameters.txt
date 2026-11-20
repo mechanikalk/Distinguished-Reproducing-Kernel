@@ -1,0 +1,144 @@
+FULL HISTORY MATCHING AND NATIVE TRANSPORT TRACES
+2026-10-25
+
+This calculation imposes all four content-matching links before taking
+the native heat/return/boost probe. It preserves the existing kernel, phase,
+anchor and retained content requirements, without adding a matching clause.
+
+1. Simultaneous history matching, its metric, and its projection
+---------------------------------------------------------------
+Let Hsec be the actual noncompact section RKHS. On Hsec^4 write
+
+ C(x0,x1,x2,x3)=(R x3,R x0,R x1,R x2),
+ V f=(f,Rf,R^2f,R^3f)/2.
+
+R is unitary and R^4=I. Hence V is an isometry onto K=ker(C-I), and
+
+ P=VV^*=(I+C+C^2+C^3)/4
+
+is the orthogonal projection onto all four matching equations jointly.
+The operator at the successor regenerates unchanged, so these are the
+actual four reproductive links, not four independently assigned return
+matrices. The existence and identification of these histories are already
+formalized in FourSlotHistory and MatchedHistoryTransport.
+
+For an operator A on Hsec define its covariant history lift
+
+ L(A)=diag(A,R A R^(-1),R^2 A R^(-2),R^3 A R^(-3)).
+
+For unbounded self-adjoint A, this denotes the direct sum on the transported
+domains. Functional calculus and conjugation give the same lift for its
+bounded spectral functions. In particular,
+
+ Hhist=L(H), Mhist=L(M), Rhist=L(R)=diag(R,R,R,R),
+ L(A)V=VA,      [L(A),C]=0,
+ exp(iu Hhist)=L(exp(iuH)),
+ exp(-t Mhist)=L(exp(-tM)).
+
+Thus P commutes with all the displayed history operators and their bounded
+spectral functions. The positive history norm is preserved by the same
+unitary V, C, and exp(iuHhist). None of these identities is imposed on a
+new or adjustable metric.
+
+2. Exact projected coupled trace
+--------------------------------
+The unitary coordinate map
+
+ (Tx)_j=R^(-j)x_j
+
+takes C to the ordinary cyclic shift S4 on four copies of Hsec and takes
+every L(A) to diag(A,A,A,A). Under T, V is the constant-slot embedding
+f -> (f,f,f,f)/2 and
+
+ T P T^*=|e><e| tensor I,       e=(1,1,1,1)/2.
+
+Therefore for every trace-class A,
+
+ Tr_(Hsec^4)(P L(A))=Tr_Hsec(A).                        (1)
+
+Equivalently this is the trace of L(A) restricted to the physically matched
+history K, unitarily identified with Hsec by V. Applying (1) to the actual
+ordered product, t>0 and u real, gives
+
+ F_j^hist(t,u)
+  :=Tr_(Hsec^4)[P Rhist^j exp(-t Mhist) exp(iu Hhist)]
+   =Tr_Hsec[R^j exp(-tM) exp(iuH)]
+   =F_j(t,u),                    j=0,1,2,3.             (2)
+
+The factors need not commute on Hsec. Equation (2) follows from the
+homomorphic lift and its trace, preserving their order. In particular,
+projecting the native heat readout onto exact four-component
+matching leaves it unchanged:
+
+ F_1^hist(t,0)=F_1(t,0)=1/(exp(t)+1).
+
+The same identity applies to the fully covariant conjugation of every
+probe and to the inserted-boost readout of native-boost-trace-ward.txt.
+These two operations remain different after the history projection.
+
+3. All history eigenspaces versus internal return sectors
+---------------------------------------------------------
+Let
+
+ P_k^hist=(1/4) sum_(j=0)^3 i^(k j) C^j.
+
+Each is a rank-one projector in the four-slot index tensored with I after
+T conjugation. Accordingly
+
+ Tr(P_k^hist L(A))=Tr(A)                 for every k.    (3)
+
+Only k=0 is fixed-history matching. Formula (3) does not impose the other
+C eigenvalues on a reproduced history; it states their equal multiplicity
+in this auxiliary simultaneous-slot representation. Also,
+
+ Tr(C^j L(A))=0 for j=1,2,3,
+ Tr(L(A))=4 Tr(A).
+
+By contrast the INTERNAL return-sector projectors on Hsec are
+
+ Q_m=(1/4) sum_(j=0)^3 i^(m j) R^j,
+ R Q_m=i^(-m) Q_m.
+
+They distinguish actual section content. Their history lifts commute with
+P, and
+
+ Tr[P L(Q_m) exp(-tMhist) exp(iuHhist)]
+   =Tr[Q_m exp(-tM) exp(iuH)].                         (4)
+
+Thus the whole simultaneous history plus each internal return sector is
+retained exactly. The four internal sectors are not four new copies of
+an arithmetic condition. Their direct convergent mode sums are recorded in
+four-sector-arithmetic-zero.txt.
+
+4. Positive native heat-sector measures
+--------------------------------------
+For t>0 the operator rho_(m,t)=Q_m exp(-tM) is positive trace class.
+The boost spectral theorem therefore gives the finite positive measure
+
+ mu_(m,t)(J)=Tr(rho_(m,t) E_H(J)),
+ Tr(rho_(m,t)exp(iuH))=int exp(iu gamma)dmu_(m,t)(gamma).
+
+This retains every section mode. In transverse degree b the monomial
+e_(a,b) has density |p_a^(b+3)(gamma)|^2 dnu_(b+3)(gamma), where p_a are
+the real orthonormal Jacobi polynomials of the native boost and
+
+ dnu_p=2^(p-2)|Gamma((p-i gamma)/2)|^2/(pi Gamma(p)) dgamma.
+
+The degree weights from the internal return projectors are
+
+ w_m(a,b)=[1+(-1)^(m+a+b)
+            +2cos(m*pi/2)(-1)^a 1_(a=b)]/4 >=0.
+
+Thus the heat-sector measure is the absolutely convergent sum
+
+ sum_(a,b>=0) w_m(a,b) exp(-t(a+b+2)/2)
+                 |p_a^(b+3)(gamma)|^2 dnu_(b+3)(gamma).
+
+Every sector is nonzero and has positive measure on every nonempty real
+interval: one retained polynomial is nonzero except at finitely many
+points, and its native density is strictly positive. The full-history
+projection leaves this measure unchanged by the isometry V.
+
+The positive measure and trace identities are analytic calculations.
+FourSlotHistory and MatchedHistoryTransport formalize the corresponding
+finite history algebra on the actual retained section carrier.

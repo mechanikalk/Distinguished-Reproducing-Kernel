@@ -1,0 +1,132 @@
+Packet Gram and Casimir-channel metric calculation
+Date: 2026-10-26
+
+The user's proposed replacement for hpos is implemented as two exact metric
+implications. Neither implication is named unconditional: the positivity
+weights are calculated, while adjointness or standard-metric preservation
+of the identified parameter-dependent operator remains an input.
+
+1. Actual fixed packet Gram
+
+PacketGramEnergy.nativePacketGram is the principal submatrix on indices
+0 and 2 of BalancedCoherentPacket.contentKernelGram, corresponding to the
+actual evenX and oddX kernel-section combinations. It is not a freestanding
+matrix with numerically copied weights. The calculated formula is
+
+  G=diag(a,b), a=1489/3375, b=3136/3375, G>0.
+
+For H_s=-i [[0,1],[(s-1/2)^2,0]], the theorem is
+
+  H_s^* G=G H_s
+    iff -(s-1/2)^2=a/b=1489/3136
+    iff Re(s)=1/2 and Im(s)^2=1489/3136.
+
+Thus positivity does supply the weight w=a/b. It does not supply adjointness
+of H_s on this fixed section pair. In particular this fixed coefficient
+normalization permits just the frequency pair +/-sqrt(1489)/56. It is not a
+positive-energy realization of every critical-line parameter.
+
+The evenX/oddX pair is not by itself invariant under the actual section
+return: those two sections return to evenY/oddY. The full content return in
+the ordered basis (evenX,evenY,oddX,oddY) has matrix
+
+  B=[[0,1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]].
+
+Its content Gram is diag(a,a,b,b), which B preserves. These entries follow
+directly from the existing four section-return formulas and Gram formula.
+They do not identify the parameter-dependent H_s with its generator.
+
+2. Casimir ratio and correct Cayley convention
+
+Put z=s-1/2 and h=-i z, the formal Hamiltonian eigenvalue. The ratio is
+
+  c=s/(1-s)=(1/2+i h)/(1/2-i h),
+  d=(1-s)/s.
+
+The initial proposal instead inserted z where h belongs. The expression
+(1/2+i z)/(1/2-i z) has unit modulus exactly when Im(s)=0, wherever
+defined; it does not yield the critical line. The corrected expression is
+formalized in casimirChannel_hamiltonian_cayley.
+
+For s different from 0 and 1, c*d=1 and M=cycleMatrix(c,d) obeys M^4=I.
+The complete Cayley quotient is
+
+  (c-1)/(c+1)=2(s-1/2),
+  ((c-1)/(c+1))^2=casimir(s)+1.
+
+The parameterized matrix satisfies
+
+  M^* M=I iff |c|^2=1 iff Re(s)=1/2.
+
+After this condition is established, s!=1/2 implies Im(s)!=0, giving the
+positive energy certificate. Without the line condition, s!=1/2 does not
+imply nonreality. The formal theorem uses this implication in that order.
+
+3. Which metric is preserved
+
+The existing cycleMatrix_gauge gives, with S=diag(1,1,c,c),
+
+  M(c,1/c)=S^{-1} M(1,1) S.
+
+Consequently the positive matrix G_c=S^*S=diag(1,1,|c|^2,|c|^2) obeys
+
+  M^* G_c M=G_c
+
+for every nonzero c. This positive-metric existence and the explicit metric
+identity are now proved in Lean. Therefore positivity and four-cycle closure
+alone do not imply standard-metric unitarity of the chosen coefficients.
+
+For example, attaching the literal packet Gram diag(a,a,b,b) directly to M
+gives M^* G M=diag(b|d|^2,a,a|c|^2,b). With cd=1 this requires |c|^2=b/a,
+not |c|^2=1. This displayed multiplication is an analytical calculation;
+the general positive-metric calculation above is formally verified.
+
+4. Exact transfer interface
+
+For an actual return R preserving G, the new transfer theorem proves
+
+  R^* G R=G, J^* G J=I, R J=J M  ==>  M^* M=I.
+
+J is the coefficient map. The first identity is actual metric preservation;
+the second identifies the standard metric in the proposed coordinates; the
+third identifies the same transport operator. No inference from arbitrary
+similarity to metric-preserving equivalence is used.
+
+The cited CompactReproductiveHilbert.sectionTransport_inner acts on
+sectionSpan true and assumes its label matrix is unitary. The balanced
+packet here uses sectionSpan false. Its finite Gram and return calculations
+remain available, but that compact-carrier theorem cannot directly supply
+the noncompact packet's coefficient identification.
+
+5. Spectral and arithmetic scope
+
+The former spectral_zero_of_native_packet_gram and
+spectral_zero_of_four_channel_metric convenience wrappers have been retired.
+The native endpoint route derives these properties using its own response-
+band metric; it does not assume either wrapper's external input.
+
+The fixed packet Gram calculation is retained as a distinct audit. At the
+first native endpoint mu=-6, response-band adjointness requires weight 5/4,
+whereas this packet fixes the weight 1489/3136. The theorem
+nativePacketGram_not_adjoint_at_first_endpoint proves their incompatibility.
+This fixed packet metric therefore cannot supply adjointness for the entire
+native endpoint spectrum. The actual canonical metric is
+G_s=diag(Im(s)^2,1); see notes/endpoint-transport-premises.txt.
+
+M(c,1/c) has characteristic polynomial x^4-1 for all c!=0, now recorded as
+casimirCycleMatrix_characteristic. Its entry c is therefore not one of its
+varying spectral eigenvalues. The true two-component Cayley transform
+
+  (I+2iH_s)(I-2iH_s)^{-1}
+    =[[1+4z^2,4],[4z^2,1+4z^2]]/(1-4z^2)
+
+has eigenvalues c and 1/c instead. This last explicit two-by-two operator
+calculation is recorded analytically, not claimed as a new Lean theorem.
+Inserting those eigenvalues as four-cycle entries is not itself an operator
+intertwining with that Cayley transform.
+
+For arithmetic zeros, the task remains to derive the standard isometric
+coefficient identification and parameter binding from the reproductive
+construction. The remaining generic transfer lemmas state these requirements explicitly;
+the canonical endpoint suppliers derive their own metric and matching data.
+No transfer from an arbitrary arithmetic zero is asserted.

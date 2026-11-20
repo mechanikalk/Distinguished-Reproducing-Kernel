@@ -1,0 +1,386 @@
+\clearpage
+\section{Quaternionic example: the missing mixed contribution}
+\label{app:H}
+
+The obstruction here is a short consistency test for one specified
+quaternion-valued kernel. A few reproduction equations first constrain
+which samples can contribute. A final equation then asks those same
+samples to produce a value they cannot produce.
+
+\subsection*{The arithmetic and the comparison rule}
+
+A quaternion has four real components,
+\[
+ q=a+bi+cj+dk,\qquad
+ \bar q=a-bi-cj-dk,\qquad
+ |q|^2=a^2+b^2+c^2+d^2.
+\]
+Conjugation reverses the imaginary components. Multiplying a quaternion
+by its conjugate gives the nonnegative real number
+$q\bar q=\bar q q=|q|^2$. Thus $|q|^2=0$ forces all four components
+to vanish. Quaternion multiplication is associative, although its order
+matters: in general $pq\ne qp$ and $\overline{pq}=\bar q\bar p$.
+
+The profile to be tested is
+\[
+ C(q)=|q|^2q=(q\bar q)q.
+\]
+Its squared-norm multiplier is real, so it scales each of the four
+components equally. This is not the ordinary quaternionic power $q^3$.
+For a real input $t$, however, $C(t)=t^3$.
+
+\paragraph{Multiplicativity and covariance.}
+\phantomsection
+\label{app:norm-cubic-covariance}
+Norm multiplicativity and the real, central norm factors give
+\[
+ C(ab)=|ab|^2(ab)=|a|^2|b|^2(ab)
+       =(|a|^2a)(|b|^2b)=C(a)C(b).
+\]
+In particular, if $|a|=1$, then $C(a)=a$, so
+\[
+ C(aq)=aC(q),\qquad C(qa)=C(q)a.
+\]
+These identities make the profile compatible with the homogeneous
+frame multipliers used below. In fact two properties determine the
+profile on either $\HH$ or $\OO$. Suppose $F(r)=r^3$ for each real
+$r\ge0$ and $F(uq)=uF(q)$ for each unit $u$ and every $q$. Given a
+nonzero $q$, set $r=|q|$ and $u=q/r$, so $q=ur$. Then
+\begin{equation}
+ F(q)=F(ur)=uF(r)=ur^3=|q|^2q .
+ \label{eq:norm-cubic-characterization}
+\end{equation}
+At zero the real-axis rule gives $F(0)=0$. This proves uniqueness
+among profiles obeying those two requirements. For comparison, the
+ordinary quaternionic cube evaluated at $ij=k$ gives
+\[
+ (ij)^3=k^3=-k,\qquad i^3j^3=(-i)(-j)=k.
+\]
+Even on complex inputs, $|z|^2z$ is not $z^3$: at $z=i$ their values
+are $i$ and $-i$, respectively.
+
+Use homogeneous two-coordinate frames
+\[
+ \eta(q)=(1,q)\quad(q\in\HH),\qquad
+ \eta(\infty)=(0,1),\qquad
+ k(p,q)=C\!\left(\sum_{j=0}^1
+                   \eta(p)_j\overline{\eta(q)_j}\right).
+\]
+The label $\infty$ denotes the second homogeneous axis. It is an actual
+label included in the test, rather than a limit omitted from sampling.
+Writing out the two-term pairing gives
+\[
+ \begin{array}{ll}
+ k(p,q)=C(1+p\bar q),&p,q\text{ finite},\\
+ k(p,\infty)=C(p),&k(\infty,q)=C(\bar q),\\
+ k(\infty,\infty)=1.&
+ \end{array}
+\]
+In particular, $k(0,q)=k(q,0)=1$ for finite $q$, whereas
+$k(0,\infty)=k(\infty,0)=0$.
+
+\subsection*{One sampling system must satisfy every probe equation}
+
+Set $h=1/2$ and choose the four probes
+\[
+ (p_0,p_1,p_2,p_3)=(0,h,-h,\infty),\qquad
+ P_{ab}(q)=k(p_a,q)k(q,p_b).
+\]
+Here $P_{ab}$ is the actual quaternionic product in the displayed order.
+Let $\omega$ range over an arbitrary sampling space $X$, with positive
+measure $\mu$, sample label $q(\omega)$, and scalar weight
+$w(\omega)\ge0$. Suppose the weighted products are integrable and
+\begin{equation}
+ \int_X w(\omega)P_{ab}(q(\omega))\,\dd\mu(\omega)
+       =k(p_a,p_b)\qquad(0\le a,b\le3).
+ \label{eq:H-common-reproduction}
+\end{equation}
+The same $X$, $\mu$, $q$, and $w$ occur in every equation. Choosing a
+different weight or measure for each pair would remove the consistency
+condition being tested. No total mass is prescribed in advance.
+
+The proof uses only the following entries of this common system:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+Probe pair & Required value & Role in the calculation\\
+\midrule
+$(0,0)$ & $1$ & Fixes the origin-channel integral.\\
+$(0,h),(0,-h)$ & $1,1$ & Their sum removes odd terms.\\
+$(\infty,\infty)$ & $1$ & Fixes the second-axis integral.\\
+$(h,h)$ & $125/64$ & Tests the remaining diagonal.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Taking real parts commutes with these integrals because it is a linear
+map on the four real components. We take the real part of each complete
+product $P_{ab}$; we do not replace it by the product of the real parts.
+
+\subsection*{Step 1: symmetric probes expose a nonnegative excess}
+
+For a finite sample write $a=\Repart q$ and $r^2=|q|^2$.
+Since $h$ is real, $q\bar h=hq$, and
+\[
+ |1\pm hq|^2=1\pm2ha+h^2r^2,\qquad
+ \Repart C(1\pm hq)=(1\pm2ha+h^2r^2)(1\pm ha).
+\]
+For a general real $t$, the last expression expands as
+\[
+ \Repart C(1+tq)=1+3ta+t^2r^2+2t^2a^2+t^3ar^2.
+\]
+Replacing $t$ by $-t$ flips exactly the odd powers. Adding the two
+readings therefore cancels the linear and cubic terms without assuming
+that the sample distribution is symmetric:
+\[
+ \Repart C(1+hq)+\Repart C(1-hq)
+ =2+4h^2a^2+2h^2r^2
+ =2+a^2+\tfrac12r^2.
+\]
+For finite samples the origin factor in $P_{01}$ and $P_{02}$ is one.
+At infinity it is zero. Consequently, on the entire label set,
+\[
+ \Repart P_{01}(q)+\Repart P_{02}(q)-2\Repart P_{00}(q)=e(q),
+ \qquad
+ e(q)=
+ \begin{cases}
+ (\Repart q)^2+\tfrac12|q|^2,&q\in\HH,\\
+ 0,&q=\infty.
+ \end{cases}
+\]
+For a finite $q=a+bi+cj+dk$, this excess is explicitly
+\[
+ e(q)=\tfrac32a^2+\tfrac12b^2+\tfrac12c^2+\tfrac12d^2.
+\]
+The excess is nonnegative; among finite labels, only the origin makes
+it zero.
+
+\subsection*{Step 2: zero total excess confines contributing samples}
+
+Multiply the identity by the common weight and integrate. The three
+required values are all one, so
+\[
+ \int_X w(\omega)e(q(\omega))\,\dd\mu(\omega)=1+1-2=0.
+\]
+This integrand is integrable: it is the displayed linear combination
+of three integrable real parts. Thus no separate moment assumption
+has been inserted to justify the calculation.
+
+For intuition, a finite sampling rule would give
+$\sum_j m_jw_je(q_j)=0$, with $m_j,w_j,e(q_j)\ge0$.
+Every term with positive sampling mass and positive weight must then
+have zero excess. There is no negative term that can cancel it.
+The integral version says exactly that $we(q)=0$ almost everywhere.
+Here ``almost everywhere'' allows an exceptional set of $\mu$-measure
+zero; changing an integrable function there does not change its integral.
+
+Therefore, except on such an exceptional set, either $w=0$, or the
+sample label is $0$ or $\infty$. Zero-weight samples may retain any
+label, but contribute nothing to every equation. This is the precise
+sense in which the weighted sampling is confined to two axes. It is
+an almost-everywhere statement, not a claim about topological support.
+
+\subsection*{Step 3: the surviving axes give an incompatible diagonal}
+
+Evaluate the products at those two surviving labels:
+\[
+ \begin{array}{c|ccc}
+ q&\Repart P_{00}(q)&\Repart P_{11}(q)&\Repart P_{33}(q)\\\hline
+ 0&1&1&0\\
+ \infty&0&1/64&1
+ \end{array}
+\]
+The $1/64$ entry is $C(h)C(h)=(1/8)^2$, because
+$k(h,\infty)=k(\infty,h)=C(h)$. Reading across either row gives
+$\Repart P_{11}=\Repart P_{00}+\Repart P_{33}/64$.
+At a zero-weight sample the weighted version holds automatically.
+Hence almost everywhere,
+\[
+ w\Repart P_{11}=w\Repart P_{00}
+                 +\frac1{64}w\Repart P_{33}.
+\]
+Using the origin and infinity diagonal equations in the same system,
+\[
+ \int_X w\Repart P_{11}\,\dd\mu
+   =1+\frac1{64}=\frac{65}{64}.
+\]
+But the required marker diagonal, evaluated directly from the kernel, is
+\[
+ k(h,h)=C(1+h^2)=(1+h^2)^3
+       =\left(\frac54\right)^3=\frac{125}{64}.
+\]
+Thus the equations require $65/64=125/64$, an exact contradiction.
+The discrepancy is the missing mixed contribution:
+\[
+ (1+h^2)^3=
+ \underbrace{1+h^6}_{\substack{\text{two-axis}\\\text{contribution}}}
+ \quad+\quad
+ \underbrace{3h^2+3h^4}_{\substack{\text{missing mixed contribution}\\60/64\text{ at }h=1/2}}.
+\]
+The earlier comparisons eliminate all contributing finite samples away
+from zero, while the last comparison still demands this mixed part.
+
+\subsection*{Why arbitrary ambient samples cannot evade the test}
+
+The preceding calculation also applies to the specified homogeneous
+kernel on any finite carrier $\HH^d$ with $d\ge2$:
+\[
+ K(u,v)=C\!\left(\sum_{\ell=1}^d u_\ell\bar v_\ell\right).
+\]
+Insert $\eta(p)$ into two distinct coordinate slots, putting zeros in
+the other slots, and call the resulting probe $E(p)$. An arbitrary
+sample $y\in\HH^d$ still has all its coordinates. These particular
+probes read only the two selected components $(\alpha,\beta)$.
+Factor that pair using a \emph{left} quaternionic multiplier:
+\[
+ (\alpha,\beta)=\sigma\eta(q),\qquad
+ (\sigma,q)=
+ \begin{cases}
+ (\alpha,\alpha^{-1}\beta),&\alpha\ne0,\\
+ (\beta,\infty),&\alpha=0.
+ \end{cases}
+\]
+When both components vanish, the second case gives $\sigma=0$ and
+still represents the pair exactly. No sample is discarded.
+
+Quaternionic norm multiplicativity gives $C(rs)=C(r)C(s)$, and
+$C(\bar s)=\overline{C(s)}$. Conjugation reverses the order in the
+first contraction, so the two kernel factors are
+\[
+ K(E(p),y)=k(p,q)\overline{C(\sigma)},\qquad
+ K(y,E(r))=C(\sigma)k(q,r).
+\]
+Associativity now allows the adjacent scale factors to combine:
+\begin{align*}
+ K(E(p),y)K(y,E(r))
+ &=[k(p,q)\overline{C(\sigma)}]\,[C(\sigma)k(q,r)]\\
+ &=k(p,q)[\overline{C(\sigma)}C(\sigma)]k(q,r)\\
+ &=|\sigma|^6\,k(p,q)k(q,r).
+\end{align*}
+Here $\overline{C(\sigma)}C(\sigma)=|C(\sigma)|^2=|\sigma|^6$
+is a nonnegative real number. This reduction is an identity of complete
+quaternionic products, before any real-part readout.
+
+For every original sample $y(\omega)$, use its resulting $q(\omega)$
+and $w(\omega)=|\sigma(\omega)|^6$ in
+\eqref{eq:H-common-reproduction}. The sampling space and measure remain
+exactly the original $X$ and $\mu$. The distinct insertion slots also
+give $K(E(p),E(r))=k(p,r)$, so both sides reduce to the equations already
+contradicted. Transverse coordinates are unrestricted; the chosen probes
+have zero coefficients on them. This argument does not restrict a
+measure to a projective line. Its scope is the stated homogeneous
+norm-cubic kernel, not all possible quaternionic kernels.
+
+\clearpage
+\section{Octonionic example: all eight sampling coordinates are forced to zero}
+\label{app:O}
+
+Here a similar symmetric-probe calculation tests the specified affine
+octonion-valued kernel. The probes occupy a real line, but every sample
+is allowed to range through all eight real coordinates.
+Write
+\[
+ q=a+\sum_{j=1}^7v_je_j,\qquad
+ \bar q=a-\sum_{j=1}^7v_je_j,\qquad
+ |q|^2=a^2+\sum_{j=1}^7v_j^2.
+\]
+Thus the norm is zero precisely when all eight coordinates are zero.
+The comparison rule is
+\[
+ K(x,y)=|1+x\overline y|^2(1+x\overline y).
+\]
+The real squared-norm factor scales the octonion componentwise.
+Equation~\eqref{eq:norm-cubic-characterization} applies directly to
+this octonionic profile. Writing $q=ur$ uses a unit octonion and a real
+scalar, so the calculation also holds here. Norm multiplicativity gives
+$C(ab)=C(a)C(b)$ with the real norm factors taken outside the binary
+product $ab$. In the reproduction equation we keep the factors in the
+specified order,
+\begin{equation}
+ \int_X [K(x,q(\omega))K(q(\omega),y)]\,\dd\mu(\omega)=K(x,y).
+ \label{eq:O-common-reproduction}
+\end{equation}
+One positive measure $\mu$ and one sample map $q$ must serve every
+pair, with integrability of the indicated products. No symmetry of
+the samples or of the measure is assumed. The following four pairs
+suffice: $(0,0),(0,h),(0,-h),(h,h)$, where $h=1/2$.
+
+\subsection*{Step 1: the origin determines the total sampling mass}
+
+For every octonion $q$, direct evaluation gives
+$K(0,q)=K(q,0)=1$. The first three equations therefore become
+\[
+ \int_X1\,\dd\mu=1,\qquad
+ \int_X K(q,h)\,\dd\mu=1,\qquad
+ \int_X K(q,-h)\,\dd\mu=1.
+\]
+The first identity fixes unit mass; this is a consequence of the
+origin equation, not a normalization assumed beforehand. In the next
+two equations the origin factor is the multiplicative identity, so
+the actual reproduction product reduces to the displayed section.
+
+\subsection*{Step 2: the two real probes expose every sample coordinate}
+
+For real $t$, multiplication by $t$ scales all eight coordinates, so
+$q\bar t=tq$. Put $r^2=|q|^2$. Directly in real coordinates,
+\[
+ |1+tq|^2=1+2ta+t^2r^2,\qquad
+ \Repart K(q,t)=(1+2ta+t^2r^2)(1+ta).
+\]
+At $t=\pm h$ this reads
+\[
+ \Repart K(q,\pm h)
+ =1\pm\tfrac32a+\tfrac14r^2+\tfrac12a^2
+       \pm\tfrac18ar^2.
+\]
+Adding the two readings cancels the terms that change sign. After
+subtracting their common baseline of two, the remaining signal is
+\[
+ \Repart K(q,h)+\Repart K(q,-h)-2
+ =\tfrac12r^2+a^2
+ =\tfrac32a^2+\tfrac12\sum_{j=1}^7v_j^2.
+\]
+For example, take the purely imaginary sample $q=e_1$. Its real
+component is zero. The real part of each probe reading is $5/4$, giving
+a combined excess of $1/2$. Each of the seven imaginary coordinates enters the
+sum of squares in the same way.
+
+Taking real parts of the three integrated equations and combining them
+therefore gives
+\[
+ \int_X\left(\tfrac32a^2+\tfrac12\sum_{j=1}^7v_j^2\right)\dd\mu
+ =1+1-2=0.
+\]
+The expression is integrable because it is a linear combination of
+the integrable sections already used. As in the quaternionic example,
+a nonnegative integral can vanish only if its integrand vanishes
+almost everywhere. Every coefficient of every square is strictly
+positive, so $a=v_1=\cdots=v_7=0$ almost everywhere. Thus
+$q(\omega)=0$ almost everywhere with respect to this same measure.
+
+\subsection*{Step 3: the confined samples fail the marker diagonal}
+
+On those almost-everywhere zero samples,
+$K(h,q)K(q,h)=K(h,0)K(0,h)=1$. Consequently the last equation in
+\eqref{eq:O-common-reproduction} requires
+\[
+ K(h,h)=\int_X[K(h,0)K(0,h)]\,\dd\mu
+       =\int_X1\,\dd\mu=1.
+\]
+Its direct value is instead
+\[
+ K(h,h)=(1+h^2)^3=\left(\frac54\right)^3=\frac{125}{64}.
+\]
+The same sampling system would have to satisfy $1=125/64$.
+The chain is therefore: the origin fixes mass, the symmetric probes
+confine samples to zero, and the marker diagonal contradicts that
+confinement.
+
+All eight sampling coordinates were retained throughout. No measure
+was restricted to a real line or a quaternionic subalgebra. Real parts
+were taken only after forming the actual reproduction equations; no
+step replaced a product's real part by a product of real parts or
+reassociated a three-factor octonion product. The stated affine
+norm-weighted cubic profile fails because the same common pairing
+cannot satisfy these four reproduction equations together.

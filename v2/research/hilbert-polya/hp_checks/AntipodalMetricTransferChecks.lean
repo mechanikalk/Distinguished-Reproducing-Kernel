@@ -1,0 +1,25 @@
+import HilbertPolya.AntipodalMetricTransfer
+
+open HilbertPolya.AntipodalMetricTransfer
+
+#print axioms antipodalSwap_square
+#print axioms antipodalSwap_conjTranspose
+#print axioms standard_cycle_square
+#print axioms gram_antipodal
+#print axioms gram_antipodal_invariant
+#print axioms pullback_antipodal_invariant
+#print axioms diagonal_pullback_antipodal_weights
+#print axioms pullback_metric_preserved
+#print axioms cycleMatrix_weighted_gram
+#print axioms invariant_antipodal_weights_constant
+#print axioms cycleMatrix_unitary_of_balanced_metric
+#print axioms cycleMatrix_unitary_of_antipodal_metric
+#print axioms intertwining_of_zero_defect
+#print axioms unitary_of_balanced_zero_defect
+#print axioms critical_line_of_balanced_zero_defect
+#print axioms unitary_of_antipodal_zero_defect
+#print axioms critical_line_of_antipodal_zero_defect
+#print axioms square_eq_swap_of_exact_half_return
+#print axioms cycle_square_eq_swap_iff
+#print axioms casimir_eq_half_of_exact_half_return
+#print axioms casimir_eq_half_of_native_zero_defect

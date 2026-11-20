@@ -1,0 +1,643 @@
+{
+  "traceCoding_surjective": [
+    "encodeTraceProof",
+    "encodeTraceChildren",
+    "encodeNProof_surjective",
+    "encodeEquation_surjective",
+    "encodeATerm_surjective",
+    "encodeNFormula_surjective",
+    "Nat.pair_unpair",
+    "Nat.unpair_left_le",
+    "Nat.unpair_right_le"
+  ],
+  "encodeTraceProof_surjective": [
+    "traceCoding_surjective"
+  ],
+  "encodeTraceChildren_surjective": [
+    "traceCoding_surjective"
+  ],
+  "decodeTraceProof_total": [
+    "encodeTraceProof_surjective",
+    "decode_encodeTraceProof"
+  ],
+  "decodeTraceChildren_total": [
+    "encodeTraceChildren_surjective",
+    "decode_encodeTraceChildren"
+  ],
+  "encode_decodeTraceProof": [
+    "encodeTraceProof_surjective",
+    "decode_encodeTraceProof"
+  ],
+  "encode_decodeTraceChildren": [
+    "encodeTraceChildren_surjective",
+    "decode_encodeTraceChildren"
+  ],
+  "decodeTraceProof_iff": [
+    "encode_decodeTraceProof",
+    "decode_encodeTraceProof"
+  ],
+  "decodeTraceChildren_iff": [
+    "encode_decodeTraceChildren",
+    "decode_encodeTraceChildren"
+  ],
+  "traceProofCheckingCode": [
+    "decodeTraceProof",
+    "inferTraceProof",
+    "encodeNFormula"
+  ],
+  "traceProofCheckingCode_encode": [
+    "traceProofCheckingCode",
+    "decode_encodeTraceProof"
+  ],
+  "traceProofCheckingCode_eq_succ_iff": [
+    "encodeTraceProof_surjective",
+    "encodeNFormula_surjective",
+    "traceProofCheckingCode_encode",
+    "checkTraceProofCode_encode",
+    "encodeNFormula_injective"
+  ],
+  "checkTraceProofCode_encoded_iff": [
+    "checkTraceProofCode_iff",
+    "decodeTraceProof_iff",
+    "decodeNFormula_eq_some_iff"
+  ],
+  "encodeTraceProof_conj_left_lt": [
+    "encodeTraceProof",
+    "Nat.left_le_pair"
+  ],
+  "encodeTraceProof_conj_right_lt": [
+    "encodeTraceProof",
+    "Nat.right_le_pair"
+  ],
+  "encodeTraceProof_disjLeft_lt": [
+    "encodeTraceProof",
+    "Nat.left_le_pair"
+  ],
+  "encodeTraceProof_disjRight_lt": [
+    "encodeTraceProof",
+    "Nat.right_le_pair"
+  ],
+  "encodeTraceProof_existsIntro_lt": [
+    "encodeTraceProof",
+    "Nat.right_le_pair"
+  ],
+  "encodeTraceChildren_bounded_lt": [
+    "encodeTraceProof",
+    "Nat.right_le_pair"
+  ],
+  "encodeTraceProof_lt_encodeTraceChildren_of_mem": [
+    "encodeTraceChildren",
+    "Nat.left_le_pair",
+    "Nat.right_le_pair"
+  ],
+  "TraceChildrenChain": [
+    "Nat.beta",
+    "Nat.pair",
+    "formulaSubstitutionValue"
+  ],
+  "traceChildrenPath_reconstruct": [
+    "encodeTraceProof_surjective",
+    "encodeTraceChildren"
+  ],
+  "traceChildrenChain_sound": [
+    "traceChildrenPath_reconstruct",
+    "checkTraceChildren_iff",
+    "encodeTraceProof_lt_encodeTraceChildren_of_mem",
+    "formulaSubstitutionValue_encode",
+    "checkTraceProofCode_encode"
+  ],
+  "traceChildrenChain_exists": [
+    "traceSequence_exists",
+    "checkTraceChildren_iff",
+    "formulaSubstitutionValue_encode",
+    "encodeTraceChildren",
+    "List.drop_eq_getElem_cons"
+  ],
+  "traceProofBaseCall": [
+    "NFormula.existsReg",
+    "uniformNProofTraceFormula"
+  ],
+  "number_traceProofBaseCall": [
+    "traceProofBaseCall",
+    "number_uniformNProofTraceFormula",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply"
+  ],
+  "traceProofBaseRow": [
+    "traceProofBaseCall",
+    "NFormula.equal",
+    "NFormula.conj"
+  ],
+  "number_traceProofBaseRow": [
+    "traceProofBaseRow",
+    "number_traceProofBaseCall",
+    "numberFormula",
+    "evalNumber"
+  ],
+  "traceProofLessCodeCall": [
+    "lessAtCodeFormula",
+    "NFormula.existsReg",
+    "NFormula.equal",
+    "NFormula.conj"
+  ],
+  "number_traceProofLessCodeCall": [
+    "traceProofLessCodeCall",
+    "number_lessAtCodeFormula",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply"
+  ],
+  "traceProofBoundCodeCall": [
+    "boundedAtCodeFormula",
+    "NFormula.existsReg",
+    "NFormula.equal",
+    "NFormula.conj"
+  ],
+  "number_traceProofBoundCodeCall": [
+    "traceProofBoundCodeCall",
+    "number_boundedAtCodeFormula",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply"
+  ],
+  "traceProofChildSubstitutionCall": [
+    "formulaSubstitutionTraceFormula",
+    "NFormula.existsReg",
+    "NFormula.equal",
+    "NFormula.conj"
+  ],
+  "number_traceProofChildSubstitutionCall": [
+    "traceProofChildSubstitutionCall",
+    "number_formulaSubstitutionTraceFormula",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply"
+  ],
+  "traceProofNotLessRow": [
+    "pairFormula",
+    "traceProofLessCodeCall",
+    "proofClosedCall",
+    "lessFormula",
+    "NFormula.neg"
+  ],
+  "number_traceProofNotLessRow": [
+    "traceProofNotLessRow",
+    "number_pairFormula",
+    "number_traceProofLessCodeCall",
+    "number_proofClosedCall",
+    "number_lessFormula",
+    "numberFormula",
+    "evalNumber"
+  ],
+  "traceProofChainRow": [
+    "betaFormula",
+    "pairFormula",
+    "traceProofChildSubstitutionCall",
+    "NFormula.existsReg",
+    "NFormula.conj"
+  ],
+  "number_traceProofChainRow": [
+    "traceProofChainRow",
+    "number_betaFormula",
+    "number_pairFormula",
+    "number_traceProofChildSubstitutionCall",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply"
+  ],
+  "traceProofChainFormula": [
+    "betaFormula",
+    "lessFormula",
+    "traceProofChainRow",
+    "NFormula.neg",
+    "NFormula.existsReg",
+    "NFormula.conj"
+  ],
+  "number_traceProofChainFormula": [
+    "traceProofChainFormula",
+    "number_betaFormula",
+    "number_lessFormula",
+    "number_traceProofChainRow",
+    "numberFormula",
+    "evalNumber",
+    "Function.update_apply",
+    "Nat.not_lt"
+  ],
+  "traceProofBoundRow": [
+    "pairFormula",
+    "proofClosedCall",
+    "traceProofBoundCodeCall",
+    "traceProofChainFormula",
+    "NFormula.neg",
+    "NFormula.equal"
+  ],
+  "number_traceProofBoundRow": [
+    "traceProofBoundRow",
+    "number_pairFormula",
+    "number_traceProofBoundCodeCall",
+    "number_traceProofChainFormula",
+    "number_proofClosedCall",
+    "numberFormula",
+    "evalNumber"
+  ],
+  "traceProofRuleFormula": [
+    "traceProofBaseRow",
+    "traceProofNotLessRow",
+    "nProofConjRow",
+    "nProofDisjLeftRow",
+    "nProofDisjRightRow",
+    "nProofExistsRow",
+    "traceProofBoundRow"
+  ],
+  "traceProofRuleFormula_checked": [
+    "traceProofRuleFormula",
+    "number_traceProofBaseRow",
+    "number_traceProofNotLessRow",
+    "number_nProofConjRow",
+    "number_nProofDisjLeftRow",
+    "number_nProofDisjRightRow",
+    "number_nProofExistsRow",
+    "number_traceProofBoundRow",
+    "encodeNProof_surjective",
+    "encodeTraceProof_surjective",
+    "encodeATerm_surjective",
+    "encodeNFormula_surjective",
+    "checkNProof_encode",
+    "checkTraceProofCode_encode",
+    "inferTraceProof_base",
+    "inferTraceProof_closedNotLess",
+    "inferTraceProof",
+    "closedEvaluationCode_encode",
+    "encodeNFormula_lessAt",
+    "encodeNFormula_boundedAt",
+    "formulaSubstitutionValue_encode",
+    "TraceChildrenChain",
+    "traceChildrenChain_sound",
+    "Nat.left_le_pair",
+    "Nat.right_le_pair"
+  ],
+  "uniformTraceProofRowFormula": [
+    "betaFormula",
+    "existsBelow",
+    "traceProofRuleFormula"
+  ],
+  "uniformTraceProofFormula": [
+    "betaFormula",
+    "lessFormula",
+    "uniformTraceProofRowFormula",
+    "NFormula.existsReg",
+    "NFormula.neg"
+  ],
+  "UniformTraceProofTable": [
+    "numberFormula",
+    "uniformTraceProofRowFormula",
+    "Function.update"
+  ],
+  "number_uniformTraceProofFormula_table": [
+    "uniformTraceProofFormula",
+    "UniformTraceProofTable",
+    "numberFormula",
+    "number_betaFormula",
+    "number_lessFormula",
+    "evalNumber",
+    "Function.update_apply",
+    "Nat.not_lt"
+  ],
+  "uniformTraceProofTable_checked": [
+    "UniformTraceProofTable",
+    "uniformTraceProofRowFormula",
+    "Nat.strong_induction_on",
+    "number_existsBelow",
+    "number_betaFormula",
+    "traceProofRuleFormula_checked"
+  ],
+  "uniformTraceProofFormula_sound": [
+    "number_uniformTraceProofFormula_table",
+    "uniformTraceProofTable_checked"
+  ],
+  "traceProofRuleFormula_complete": [
+    "TraceProof",
+    "inferTraceProof",
+    "traceProofRuleFormula",
+    "proofRowEnvironment",
+    "proofRowEnvironment_agrees",
+    "number_traceProofBaseRow",
+    "number_traceProofNotLessRow",
+    "number_nProofConjRow",
+    "number_nProofDisjLeftRow",
+    "number_nProofDisjRightRow",
+    "number_nProofExistsRow",
+    "number_traceProofBoundRow",
+    "checkNProof_encode",
+    "closedEvaluationCode_encode",
+    "formulaSubstitutionValue_encode",
+    "traceChildrenChain_exists",
+    "encodeTraceProof_lt_encodeTraceChildren_of_mem",
+    "encodeTraceChildren_bounded_lt",
+    "Nat.left_le_pair",
+    "Nat.right_le_pair"
+  ],
+  "uniformTraceProofTable_exists": [
+    "UniformTraceProofTable",
+    "List.ofFn",
+    "traceSequenceCode",
+    "traceSequenceCode_lookup",
+    "traceProofCheckingCode",
+    "traceProofCheckingCode_encode",
+    "encodeTraceProof_surjective",
+    "traceProofRuleFormula_complete",
+    "number_existsBelow",
+    "number_betaFormula"
+  ],
+  "number_uniformTraceProofFormula": [
+    "uniformTraceProofFormula_sound",
+    "uniformTraceProofTable_exists",
+    "number_uniformTraceProofFormula_table",
+    "traceProofCheckingCode_eq_succ_iff"
+  ],
+  "native_uniformTraceProofFormula": [
+    "nativeFormula_prepare",
+    "number_uniformTraceProofFormula"
+  ],
+  "uniformTraceProofFormula_reproduction": [
+    "preparedFormula_reproduction",
+    "number_uniformTraceProofFormula"
+  ],
+  "orbit_validFrame_iff": [
+    "Datum.successor_validFrame_iff",
+    "Datum.orbit",
+    "Function.iterate_succ_apply'"
+  ],
+  "admissible_iff_kernelIn_eq_basis_of_validFrame": [
+    "Datum.admissible_iff",
+    "GlobalReturnSuccessor.GluedAdmitted",
+    "GlobalReturnSuccessor.ValidFrame"
+  ],
+  "successor_kernelIn_eq_basis_iff": [
+    "admissible_iff_kernelIn_eq_basis_of_validFrame",
+    "Datum.successor_validFrame_iff",
+    "Datum.successor_admissible_iff"
+  ],
+  "successor_kernelIn_ne_basis_iff": [
+    "successor_kernelIn_eq_basis_iff",
+    "not_congr"
+  ],
+  "orbit_kernelIn_eq_basis_iff": [
+    "admissible_iff_kernelIn_eq_basis_of_validFrame",
+    "orbit_validFrame_iff",
+    "Datum.orbit_admissible_iff"
+  ],
+  "orbit_kernelIn_ne_basis_iff": [
+    "orbit_kernelIn_eq_basis_iff",
+    "not_congr"
+  ],
+  "ReproductiveFormulaHolds": [
+    "Datum.Reproduces",
+    "NativeFormula"
+  ],
+  "reproductiveFormulaHolds_iff_admissible": [
+    "ReproductiveFormulaHolds",
+    "Datum.admissible_iff_reproduces"
+  ],
+  "reproductiveFormulaHolds_prepare_iff": [
+    "reproductiveFormulaHolds_iff_admissible",
+    "prepareRegisters_admissible_iff",
+    "nativeFormula_prepare"
+  ],
+  "reproductiveFormulaHolds_prepare_specification_iff": [
+    "reproductiveFormulaHolds_prepare_iff",
+    "Datum.admissible_iff"
+  ],
+  "reproductiveFormulaHolds_event_witness_iff": [
+    "ReproductiveFormulaHolds",
+    "Datum.Reproduces",
+    "nativeFormula_event"
+  ],
+  "reproductiveFormulaHolds_successor_iff": [
+    "reproductiveFormulaHolds_iff_admissible",
+    "Datum.successor_admissible_iff",
+    "nativeFormula_successor"
+  ],
+  "reproductiveFormulaHolds_event_iff": [
+    "Datum.event_endpoints",
+    "Datum.event_output_unique",
+    "Datum.successor_event",
+    "reproductiveFormulaHolds_successor_iff"
+  ],
+  "reproductiveFormulaHolds_orbit_iff": [
+    "reproductiveFormulaHolds_successor_iff",
+    "Datum.orbit"
+  ],
+  "reproductiveFormulaHolds_history": [
+    "Datum.orbit_event",
+    "reproductiveFormulaHolds_iff_admissible",
+    "reproductiveFormulaHolds_orbit_iff"
+  ],
+  "reproductiveFormulaHolds_prepare_full_source": [
+    "reproductiveFormulaHolds_prepare_iff",
+    "sourceView_prepare",
+    "preparedFormula_reproduction"
+  ],
+  "reproductiveFormulaHolds_prepare_no_promotion": [
+    "reproductiveFormulaHolds_orbit_iff",
+    "reproductiveFormulaHolds_prepare_iff"
+  ],
+  "wrongKernel_reproductiveFormula_no_promotion": [
+    "Datum.orbit_kernelIn_ne_basis_iff",
+    "reproductiveFormulaHolds_prepare_no_promotion",
+    "Datum.admitted_internal_basis"
+  ],
+  "ReproductiveStoredFormulaHolds": [
+    "Datum.Reproduces",
+    "StoredFormulaHolds"
+  ],
+  "reproductiveStoredFormulaHolds_iff_admissible": [
+    "ReproductiveStoredFormulaHolds",
+    "Datum.admissible_iff_reproduces"
+  ],
+  "reproductiveStoredFormulaHolds_packet_iff": [
+    "reproductiveStoredFormulaHolds_iff_admissible",
+    "formulaPacket_admissible_iff",
+    "storedFormulaHolds_packet_iff"
+  ],
+  "reproductiveStoredFormulaHolds_event_witness_iff": [
+    "ReproductiveStoredFormulaHolds",
+    "Datum.Reproduces",
+    "storedFormulaHolds_event_iff"
+  ],
+  "reproductiveStoredFormulaHolds_successor_iff": [
+    "reproductiveStoredFormulaHolds_iff_admissible",
+    "Datum.successor_admissible_iff",
+    "storedFormulaHolds_successor_iff"
+  ],
+  "reproductiveStoredFormulaHolds_event_iff": [
+    "Datum.event_endpoints",
+    "Datum.event_output_unique",
+    "Datum.successor_event",
+    "reproductiveStoredFormulaHolds_successor_iff"
+  ],
+  "reproductiveStoredFormulaHolds_orbit_iff": [
+    "reproductiveStoredFormulaHolds_successor_iff",
+    "Datum.orbit"
+  ],
+  "reproductiveStoredFormulaHolds_history": [
+    "Datum.orbit_event",
+    "reproductiveStoredFormulaHolds_iff_admissible",
+    "reproductiveStoredFormulaHolds_orbit_iff"
+  ],
+  "reproductiveStoredFormulaHolds_packet_no_promotion": [
+    "reproductiveStoredFormulaHolds_orbit_iff",
+    "reproductiveStoredFormulaHolds_packet_iff"
+  ],
+  "reproductiveStoredFormulaHolds_traceCertificatePacket_iff": [
+    "reproductiveStoredFormulaHolds_packet_iff",
+    "traceCertificatePacket"
+  ],
+  "reproductiveStoredFormulaHolds_checked_packet_iff": [
+    "reproductiveStoredFormulaHolds_iff_admissible",
+    "traceCertificatePacket_admissible_iff",
+    "traceCertificatePacket_checked"
+  ],
+  "reproductive_checkerInstance_certificate_iff": [
+    "reproductiveStoredFormulaHolds_checked_packet_iff",
+    "checkerInstance_codedTrace_iff"
+  ],
+  "reproductive_traceCertificatePacket_history": [
+    "reproductiveStoredFormulaHolds_checked_packet_iff",
+    "traceCertificatePacket_history",
+    "reproductiveStoredFormulaHolds_orbit_iff",
+    "traceCertificatePacket",
+    "orbit_formulaPacket",
+    "sourceView_formulaPacket"
+  ],
+  "lessAtCode": [
+    "Exact existing encodeNFormula/encodeATerm tags for lessAt with a retained binder"
+  ],
+  "boundedAtCode": [
+    "lessAtCode and exact existing negation/conjunction/existential formula tags"
+  ],
+  "encodeNFormula_lessAt": [
+    "Definitional equality with actual lessAt, encodeNFormula and encodeATerm"
+  ],
+  "encodeNFormula_boundedAt": [
+    "Definitional equality with actual boundedAt and existing formula/term tags"
+  ],
+  "lessAtCodeFormula": [
+    "Expanded pairFormula, arithmetic equality, conjunction and existential register binding"
+  ],
+  "number_lessAtCodeFormula": [
+    "number_pairFormula and actual register updates; exact lessAtCode"
+  ],
+  "boundedAtCodeFormula": [
+    "Expanded six-pair construction of exact boundedAt syntax with retained indices"
+  ],
+  "number_boundedAtCodeFormula": [
+    "number_pairFormula, explicit register updates, boundedAtCode and lessAtCode"
+  ],
+  "formulaRegisters_lessAtCodeFormula": [
+    "Kernel computation of actual expanded formula free registers"
+  ],
+  "formulaRegisters_boundedAtCodeFormula": [
+    "Kernel computation of actual expanded formula free registers"
+  ],
+  "traceSupported_lessAtCodeFormula": [
+    "Kernel recognition by unchanged syntactic traceSupported classifier"
+  ],
+  "traceSupported_boundedAtCodeFormula": [
+    "Kernel recognition by unchanged syntactic traceSupported classifier"
+  ],
+  "formulaRegisters_uniformTraceProofFormula": [
+    "Kernel computation of actual own-checker graph free registers"
+  ],
+  "traceSupported_uniformTraceProofFormula": [
+    "Kernel recognition of actual expanded own-checker graph in existing trace fragment"
+  ],
+  "traceCheckerInstance": [
+    "Exact bindNumeral wrappers applied to uniformTraceProofFormula"
+  ],
+  "number_traceCheckerInstance": [
+    "number_bindNumeral and exact number_uniformTraceProofFormula"
+  ],
+  "traceCheckerInstance_closed": [
+    "formulaRegisters_bindNumeral and actual own-checker graph scope"
+  ],
+  "traceSupported_traceCheckerInstance": [
+    "Exact support recognition preserved by bindNumeral wrappers"
+  ],
+  "traceCheckerInstance_coded_iff": [
+    "traceSupported_complete with closedness/support/truth discharged by actual own-checker graph; converse from checkTraceProofCode_sound_number; actual encodeTraceProof certificate"
+  ],
+  "native_traceCheckerInstance": [
+    "nativeFormula_prepare and number_traceCheckerInstance"
+  ],
+  "stored_traceCheckerInstance_iff": [
+    "storedFormulaHolds_packet_iff and number_traceCheckerInstance"
+  ],
+  "traceSelfRepresentation_reproductiveWitness": [
+    "traceCheckerInstance_coded_iff, sourceView_traceCertificatePacket, actual certificate section, full traceCertificatePacket_reproduction with original source admission"
+  ],
+  "traceSelfRepresentation_history": [
+    "traceCheckerInstance_coded_iff and actual traceCertificatePacket_history with original source admission"
+  ],
+  "unprovableTraceFormula": [
+    "Negated existential over the unchanged TraceProof checker arithmetic graph"
+  ],
+  "godelTraceFormula": [
+    "Existing diagonalFixedPoint applied to exact unprovableTraceFormula"
+  ],
+  "number_unprovableTraceFormula": [
+    "Derived number_uniformTraceProofFormula and literal native-number binder interpretation"
+  ],
+  "number_godelTraceFormula_iff": [
+    "Existing semantic number_diagonalFixedPoint and exact own-checker unprovability graph; retained environment updates"
+  ],
+  "godelTraceFormula_unprovable": [
+    "checkTraceProofCode_sound_number and number_godelTraceFormula_iff; no old-checker result or syntax rejection"
+  ],
+  "godelTraceFormula_true": [
+    "number_godelTraceFormula_iff and proved godelTraceFormula_unprovable"
+  ],
+  "godelTraceFormula_neg_unprovable": [
+    "checkTraceProofCode_sound_number and godelTraceFormula_true"
+  ],
+  "godelTraceFormula_no_inference": [
+    "Actual encodeTraceProof/checkTraceProofCode_encode and godelTraceFormula_unprovable"
+  ],
+  "formulaRegisters_unprovableTraceFormula": [
+    "formulaRegisters_uniformTraceProofFormula and actual quantifier scope"
+  ],
+  "godelTraceFormula_closed": [
+    "diagonalFixedPoint_closed and derived single-input support"
+  ],
+  "native_godelTraceFormula": [
+    "nativeFormula_prepare and proved godelTraceFormula_true"
+  ],
+  "StoredTraceFormulaUnprovable": [
+    "Read actual stored numeral sentence code and nonexistence of an accepted proof in checkTraceProofCode; not a status field"
+  ],
+  "storedTraceFormulaUnprovable_packet_iff": [
+    "Actual formulaPacket syntax readout and naturalSection_injective"
+  ],
+  "StoredTraceGodelWitness": [
+    "Actual own-checker sentence code, StoredFormulaHolds and StoredTraceFormulaUnprovable readouts"
+  ],
+  "storedTraceGodelWitness_packet": [
+    "Actual syntax section, storedFormulaHolds_packet_iff, godelTraceFormula_true and own-checker unprovability"
+  ],
+  "traceGodelWitness_reproduction": [
+    "Full formulaPacket_event_iff, original successor_event admission supplier and actual storedTraceGodelWitness_packet"
+  ],
+  "traceGodelWitness_history": [
+    "Full orbit_event, formulaPacket_admissible_iff and orbit_formulaPacket, actual stored witness and every valuation section"
+  ],
+  "traceGodelWitness_four_returns": [
+    "Original full-state formulaPacket_four_returns with source admission"
+  ],
+  "traceGodelWitness_no_promotion": [
+    "Actual storedTraceGodelWitness_packet, orbit_formulaPacket and original formulaPacket_orbit_admissible_iff"
+  ],
+  "reproductive_traceGodelWitness_iff": [
+    "reproductiveStoredFormulaHolds_packet_iff, proved godelTraceFormula_true and stored witness; source admission remains an explicit event conjunct"
+  ]
+}

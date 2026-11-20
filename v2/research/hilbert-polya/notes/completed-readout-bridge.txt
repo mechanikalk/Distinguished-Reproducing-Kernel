@@ -1,0 +1,96 @@
+COMPLETED-READOUT CERTIFICATES FROM THE NATIVE RESPONSE
+2026-10-26
+
+The connected finite theorem
+----------------------------
+Write mu(s)=4s(s-1) and Xi_N(s)=projectorResponse(mu(s),N+1).
+CompletedReadoutBridge connects the existing native endpoint theorem to the
+formal response-jet conclusions of DiagonalDirichletBridge.
+
+For every N and either compact flag, the single hypothesis Xi_N(s)=0 now
+supplies, in one theorem:
+
+  Re(s)=1/2, Im(s)!=0, 1-s=conj(s),
+  AdmitsPositiveEnergy(mu(s)),
+  Xi_N(1-s)=Xi_N(conj(s))=0,
+  Xi_N'(s)!=0,
+  nativePullbackGram(compact,s)[2,2]=nativePullbackGram(compact,s)[0,0],
+  kernelScaleJet(s)!=0,
+  responseHamiltonian(kernelScaleJet(s))=Im(s)*kernelScaleJet(s).
+
+There is no separate positive-energy hypothesis. Its proof flows through
+
+  endpoint zero
+    -> native finite Hardy inequality and negative real Casimir
+    -> positive energy of the formal response band
+    -> critical line and real-eigenvalue response jet.
+
+The differentiated endpoint theorem independently supplies simplicity.
+The exact finite binomial moment-product formula is already equal to Xi_N;
+rewriting by that equality gives the second zero-only wrapper.
+
+The extended spectral_certificate_of_projectorResponse_zero retains this
+entire certificate and also derives
+
+  mu(s)!=0, s!=0, s!=1, s!=1/2,
+  casimirCycleMatrix(s)^4=I,
+  casimirCycleMatrix(s)* casimirCycleMatrix(s)=I.
+
+The star in the last line denotes conjugate transpose. These conclusions
+have only the native endpoint-zero hypothesis. The original theorem's
+signature and all of its conclusions are preserved for existing callers.
+
+Reflection and conjugation
+--------------------------
+The existing CompletedReadout predicate records exactly two symmetries:
+
+  Xi(1-s)=Xi(s),  Xi(conj(s))=conj(Xi(s)).
+
+The new module proves these for each response coefficient composed with mu,
+its finite rank-weighted moment, and the finite moment quotient. The proofs
+use the quadratic Casimir symmetries, response conjugation, real integer
+weights, and compatibility of conjugation with division.
+
+For the quotient, this is a statement about the existing totalized Lean
+function. Its analytic interpretation excludes its poles, as in the
+NoncompactResolventHerglotz regularity theorems.
+
+CompletedReadout is a symmetry interface. Its name does not identify a
+function with the completed Riemann zeta function, nor does it imply positive
+energy for the zero set of an arbitrary function satisfying those symmetries.
+The endpoint wrapper succeeds because its argument is the specific Xi_N and
+its native zero supplies the energy certificate.
+
+Canonical transport suppliers and retired wrappers
+---------------------------------------------------
+EndpointTransportSuppliers now calculates the metric and matching data on
+exactly the response band used by the endpoint certificate:
+
+  v_s = (1, s-1/2), D_s = responseBandMatrix(mu(s)),
+  H_s = -i D_s, G_s = diag(Im(s)^2, 1).
+
+A native endpoint zero supplies G_s>0, H_s^*G_s=G_s H_s,
+D_s^*G_s=-G_s D_s, D_s v_s!=0, and the unitary four-channel
+identity. The weak Casimir residual vanishes by the exact identity
+4 D_s^2-I=mu(s)I, independently of positivity. The coefficient embedding
+is exactly kernelScaleJet(s), so these are properties of the same band.
+
+The unused general-readout wrappers taking separately supplied packet
+adjointness, four-channel metric preservation, a conjugate-balanced defect,
+or skew weak matching have been removed. Their core matrix lemmas remain
+available for general inputs. See notes/endpoint-transport-premises.txt for
+the distinction between supplied endpoint conclusions and generic premises.
+
+Verification scope
+------------------
+The bridge's active checks cover reflection/conjugation, the native and
+binomial endpoint certificates, pole/threshold exclusions, unitary four-cycle
+closure, and the deformed endpoint certificate. EndpointTransportSuppliers
+has its own axiom-check target. The finite recurrence equivalence and removal
+of the zero-Casimir singularity are described in
+notes/noncompact-regular-resolvent.txt.
+
+The older generic spectral_zero_on_critical_line remains a reusable consumer
+of an energy certificate. The new bridge supplies that certificate for the
+native endpoint and binomial formulas. It does not change the definition of
+an arithmetic readout or assert equality of that readout with Xi_N.

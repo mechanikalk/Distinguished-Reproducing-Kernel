@@ -1,0 +1,168 @@
+LOCAL MODES OF THE NATIVE BOOST AND THEIR FULL RETURN
+2026-10-25
+
+The native weighted kernel boost has a directly solvable first-order
+equation. Its local solutions, Hilbert norms, and actual return transport
+are calculated below without an arithmetic labeling of the parameter.
+
+1. Native differential and transverse channels
+----------------------------------------------
+On the noncompact maintained section space,
+
+ R f(z1,z2)=f(-z2,z1),
+ B1=(z1^2-1)partial_1+z1 z2 partial_2+3 z1,
+ H1=-i B1,             U1(t)=exp(i t H1)=exp(t B1).
+
+The monomial formula and actual R covariance are already recorded in
+ReturnDilationCompatibility.lean and notes/drk-boost-spectral-calculation.txt.
+Fix an integer ell>=0. On f(z1,z2)=z2^ell g(z1), set p=ell+3. Then
+
+ B1 f=z2^ell[(z1^2-1)g'(z1)+p z1 g(z1)].                 (1)
+
+The normalized Bergman norm reduces exactly to
+
+ ||z2^ell g(z1)||^2
+  =2/[pi(ell+1)] integral_(|z|<1)
+                |g(z)|^2(1-|z|^2)^(ell+1) dA(z).        (2)
+
+Here the original measure is 2/pi^2 times Lebesgue volume on B^2.
+Equation (2) follows by integrating |z2|^(2ell) over its disk of radius
+sqrt(1-|z1|^2). Thus the axial weight exponent is p-2=ell+1; it has
+not been changed to a one-dimensional unweighted L2 space.
+
+2. Solve the actual spectral equation at arbitrary native rate
+--------------------------------------------------------------
+Let alpha be any complex number and set eta(z)=(1+z)/(1-z). Define
+
+ g_(p,alpha)(z)=(1-z^2)^(-p/2) eta(z)^(-alpha/2),
+ F_(ell,alpha)(z1,z2)=z2^ell g_(p,alpha)(z1).              (3)
+
+All powers use the holomorphic logarithms of 1+z and 1-z, normalized
+at z=0. They exist on the unit disk. Equivalently,
+
+ g_(p,alpha)(z)
+  =(1-z)^(-(p-alpha)/2)(1+z)^(-(p+alpha)/2).              (4)
+
+In particular g_(p,alpha)(0)=1 and the function is nonzero. Its logarithmic
+derivative is
+
+ g'/g=(p z-alpha)/(1-z^2).
+
+Substitution into (1) gives the exact identities
+
+ B1 F_(ell,alpha)=alpha F_(ell,alpha),
+ H1 F_(ell,alpha)=-i alpha F_(ell,alpha).                 (5)
+
+This is an identity of holomorphic differential expressions; domain
+membership in the self-adjoint operator is checked separately below.
+Since the coefficient z^2-1 is nonzero on the disk, the first-order ODE
+and g(0)=1 uniquely determine (3). In the coordinate z=tanh x,
+
+ g_(p,alpha)(tanh x)=cosh(x)^p exp(-alpha x),
+ B1=cosh(x)^p (-partial_x) cosh(x)^(-p).
+
+The weighted pullback formula directly gives
+
+ U1(t) F_(ell,alpha)=exp(alpha t) F_(ell,alpha)            (6)
+
+as holomorphic functions, for every real t. Thus any nonzero positive-
+metric spectral mode of this rate would require Re(alpha)=0. For
+normalizable vectors this follows from norm preservation in (6). For
+actual generalized spectral channels it follows from the real spectral
+support of the same self-adjoint H1. No arithmetic parameter or 1/2
+shift was used to derive (3)-(6).
+
+3. Full four-component return and regenerated generator
+-------------------------------------------------------
+Define the other axial mode
+
+ G_(ell,alpha)(z1,z2)=z1^ell g_(p,alpha)(z2).
+
+The exact reciprocal identity g_(p,alpha)(-z)=g_(p,-alpha)(z) gives
+
+ R F_(ell,alpha) = G_(ell,-alpha),
+ R G_(ell,alpha) = (-1)^ell F_(ell,alpha),
+ R^2 F_(ell,alpha) = (-1)^ell F_(ell,-alpha),
+ R^3 F_(ell,alpha) = (-1)^ell G_(ell,alpha),
+ R^4 F_(ell,alpha) = F_(ell,alpha).                      (7)
+
+The half-return includes both sign changes of the original two coordinates;
+the factor (-1)^ell is retained. No phase normalization has removed it.
+The actual return operator is regenerated unchanged at the successor,
+as established by NativeReturnResolvent.returnOperator_regenerated.
+Thus the four slots in (7) are the actual consecutive algebraic transport.
+
+On the matched-history space use
+
+ V f=(f,Rf,R^2f,R^3f)/2,
+ C(F0,F1,F2,F3)=(R F3,R F0,R F1,R F2),
+ Hhist=direct_sum_(j=0)^3 R^j H1 R^(-j).
+
+Equations (5)-(7) imply
+
+ C V F_(ell,alpha)=V F_(ell,alpha),
+ Hhist V F_(ell,alpha)=-i alpha V F_(ell,alpha).          (8)
+
+For the displayed formal modes these are differential identities on a
+larger holomorphic function space. When f is in the Hilbert generator
+domain, the existing MatchedHistoryTransport history-intertwining theorem
+and the unitary map V give exactly the corresponding Hilbert identities.
+The formal four slots do not establish that F_(ell,alpha) has finite norm.
+The history norm is the sum of four nonnegative slot norms, so divergences
+cannot cancel between the slots.
+
+4. Endpoint norms of the native modes
+-------------------------------------
+Write delta=Re(alpha). Near z=+1, set q=1-z=r exp(i theta).
+Equation (4), the weight in (2), and planar area give radial norm behavior
+
+ |g|^2(1-|z|^2)^(p-2)dA  proportional to r^(delta-1) dr
+
+on every fixed interior angular wedge. The angular integral is finite
+and bounded above and below for sufficiently small r: the weight is
+(2r cos(theta)-r^2)^(p-2), and p-2>=1. The complex powers contribute
+bounded positive angular factors. Thus this endpoint is integrable iff
+
+ Re(alpha)>0.                                          (9)
+
+Near z=-1 the same calculation gives r^(-delta-1)dr, hence integrability
+iff
+
+ Re(alpha)<0.                                          (10)
+
+No alpha satisfies both. On Re(alpha)=0 both divergences are logarithmic.
+Therefore no nonzero normalized mode (3) is a Hilbert-space eigenvector.
+This is consistent with the already calculated purely absolutely
+continuous boost spectrum, not an exclusion of its generalized real-
+frequency channels. Off this axis one endpoint is integrable and the
+other has stronger divergence. Neither endpoint coefficient contains an
+arithmetic function; the coefficients in (4) are nonzero powers of 2.
+
+For ell=0 quarter transport relocates the endpoint singularities to the
+four axial boundary points. The direct-sum history cannot remove them
+by putting negative norm in another slot. For arbitrary ell the positive
+direct-sum history argument above suffices. No assertion is made that
+arbitrary non-eigenmode section content fails admission. The existing
+reproductive rule admits much broader content.
+
+5. Native cyclic spectral density
+---------------------------------
+In transverse degree ell the kernel vacuum coefficient is sech(t)^p,
+p=ell+3. Its Fourier transform is the probability spectral density
+
+ dnu_p(gamma)=2^(p-2)/(pi Gamma(p))
+                *|Gamma((p-i gamma)/2)|^2 dgamma.
+
+This follows directly by substituting y=exp(2t) in the Fourier integral
+of the native coefficient and evaluating the resulting beta integral.
+It is positive at every real gamma. In particular
+
+ dnu_3(gamma)=(1+gamma^2)/(4cosh(pi gamma/2)) dgamma.
+
+The generator is multiplication by gamma on the domain with
+int gamma^2 |h(gamma)|^2 dnu_p finite. In vacuum-normalized coordinates
+the half return is reflection h(gamma)->h(-gamma). No extra scalar phase
+or shifted arithmetic coordinate is selected by these identities.
+
+These are analytic domain and spectral calculations. The finite return
+and polynomial generator identities are separately formalized in Lean.

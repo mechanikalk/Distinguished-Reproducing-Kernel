@@ -1,0 +1,493 @@
+\section{The first requirement on the return: lose no direction}
+\label{sec:unitary}
+
+\subsection{A pair of small probes reads one matrix entry}
+
+Exact return compares two readings of the same pair of probes. In candidate
+dimension $n$ their direct comparison is
+\begin{equation}
+ K_{\epsilon,n}(z,w)=(1+\epsilon w^\dagger z)^{\epsilon(n+1)},
+ \qquad \epsilon\in\{-1,+1\}.
+ \label{eq:family}
+\end{equation}
+The exponent has magnitude $n+1$ before dimension selection. The negative
+profile is evaluated on the unit ball and the positive profile in a
+projective chart. The return moves both probes by $Q$, giving the other
+reading $K_{\epsilon,n}(Qz,Qw)$.
+
+To isolate what the two profiles measure near the origin, hold the
+evaluation point $z$ fixed and move the second label along the direction
+$w$ by a small real amount $t$. On both faces,
+\[
+ K_{\epsilon,n}(z,tw)
+   =1+(n+1)t\,w^\dagger z+O(t^2).
+\]
+The two factors of $\epsilon$ in the linear coefficient cancel. Moving
+both probes by $Q$ gives the same expansion with
+$w^\dagger Q^\dagger Qz$ in place of $w^\dagger z$.
+
+Now choose the two probe directions. Write $M=Q^\dagger Q-I$,
+take $z=r e_k$ and $w=r e_j$, and choose $r>0$ small enough that
+the probes and their images lie in the chart. The measured difference
+has slope
+\[
+ \left.\frac{\dd}{\dd t}
+ \big[K_{\epsilon,n}(Qz,tQw)-K_{\epsilon,n}(z,tw)\big]\right|_{t=0}
+   =(n+1) w^\dagger Mz=(n+1)r^2 M_{jk}.
+\]
+Every comparison returns exactly, so its difference has zero slope.
+The nonzero factor $(n+1)r^2$ lets this one scalar reading test entry
+$(j,k)$. Choosing each pair of coordinate directions in turn gives
+\begin{equation}
+ \boxed{Q^\dagger Q=I.}
+ \label{eq:unitary}
+\end{equation}
+
+For a two-column matrix $Q=[q_1\ q_2]$, the condition reads
+\[
+ Q^\dagger Q=
+ \begin{pmatrix}
+ \|q_1\|^2&q_1^\dagger q_2\\
+ q_2^\dagger q_1&\|q_2\|^2
+ \end{pmatrix}
+ =
+ \begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+The diagonal equations preserve the lengths of the coordinate
+directions; the off-diagonal equations preserve their orthogonality.
+The zero cross-terms are required by their original Gram matrix.
+They are not comparisons that may be dropped.
+
+For a diagnostic failure, let $q_1=e_1$ and
+$q_2=(e_1+e_2)/\sqrt2$. Both columns have unit length, but
+$q_1^\dagger q_2=1/\sqrt2$. Their sum has squared length $2+\sqrt2$,
+whereas $\|e_1+e_2\|^2=2$. Separate length checks on the two columns
+would miss the failed comparison.
+
+This calculation is why exact return controls \emph{every} tangent
+direction. The kernel's first derivative detects the full inner product,
+including any direction not initially used to construct the return.
+
+\subsection{A successful return must reach the whole carrier}
+
+For each $x$, the measured squared strength returns as
+$\|Qx\|^2=x^\dagger Q^\dagger Qx=\|x\|^2$. A square matrix on
+this finite-dimensional space with $Q^\dagger Q=I$ also satisfies
+$QQ^\dagger=I$. Thus every desired output $y$ has an explicit preimage,
+\[
+ x=Q^\dagger y\quad\Longrightarrow\quad Qx=QQ^\dagger y=y.
+\]
+The image of $Q$ is all of $\C^n$. This is the part of exact return
+that will confront the construction's restriction on what $Q$ can
+produce.
+
+\paragraph{Keeping the two inner products straight.}
+On coordinate vectors, $w^\dagger z=\langle w,z\rangle$ is linear in
+the evaluation point $z$. On sections the same convention gives
+$\langle k_x,k_y\rangle=K(x,y)$. A section $k_x$ depends holomorphically on its
+argument and antiholomorphically on its label $x$. For example, if
+$K(z,w)=z\bar w$, then
+$k_x=\bar x k_1$ and
+$\langle k_x,k_y\rangle=\langle\bar x k_1,\bar y k_1\rangle
+=x\bar y$.
+
+\section{Generation and trace balance restrict that same matrix}
+\label{sec:pair}
+
+\subsection{Two carried directions give an oriented exchange}
+
+The construction carries an entering unit direction $u$ and a second
+carried displacement $v$. At this stage $v$ is not assumed unit,
+orthogonal to $u$, or independent of $u$. Its pair block and tangent
+action are
+\begin{equation}
+ A=uv^\dagger-vu^\dagger,\qquad
+ Q=A+\tr_{\C^n}(A)I.
+ \label{eq:pair}
+\end{equation}
+The outer-product formula already explains a decisive restriction:
+\begin{equation}
+ Ax=u(v^\dagger x)-v(u^\dagger x)
+ \ \in\ \Span_{\C}\{u,v\}.
+ \label{eq:range}
+\end{equation}
+
+Read this as two measurements and two output directions.
+$uv^\dagger$ measures along $v$ and emits along $u$;
+$vu^\dagger$ measures along $u$ and emits along $v$.
+The scalar measurements can depend on all coordinates of $x$, but
+their difference can only produce a combination of $u$ and $v$.
+
+\subsection{Why the reference coordinate contributes a trace term}
+
+The affine coordinate $z=Z/Z_0$ is a ratio. Here $(Z,Z_0)$ is a
+homogeneous coordinate with $Z\in\C^n$ and $Z_0\ne0$. The pair
+produces the block matrix $B=\operatorname{diag}(A,-\tr A)$ calculated
+below. Its action gives $\dot Z=AZ$ and $\dot Z_0=-(\tr A)Z_0$.
+Differentiating the ratio yields
+\[
+ \dot z=\frac{\dot Z}{Z_0}-\frac{Z\dot Z_0}{Z_0^2}
+       =Az+(\tr A)z=Qz.
+\]
+Dividing by the moving reference coordinate contributes the scalar
+term to every component of $z$. The matrices $B$ and $Q$ act on
+$\C^{n+1}$ and $\C^n$, respectively.
+
+To obtain $B$ from the two displacements, write the infinitesimal
+homogeneous motion associated with a tangent vector $u$ as
+\[
+ X_\epsilon(u)=
+ \begin{pmatrix}0&u\\-\epsilon u^\dagger&0\end{pmatrix}.
+\]
+The \emph{commutator} $[X,Y]=XY-YX$ measures the effect of applying
+two changes in opposite orders. For example,
+$(I+hX)(I+hY)-(I+hY)(I+hX)=h^2[X,Y]$. With the sign fixing the
+orientation of the ordered pair, block multiplication gives
+\[
+ -\epsilon[X_\epsilon(u),X_\epsilon(v)]
+ =
+ \begin{pmatrix}
+ uv^\dagger-vu^\dagger&0\\
+ 0&u^\dagger v-v^\dagger u
+ \end{pmatrix}
+ =
+ \begin{pmatrix}A&0\\0&-\tr A\end{pmatrix}=B.
+\]
+The two diagonal blocks have opposite traces, so $\tr B=0$. On a
+tangent column $x$, the same matrix gives the quotient-rule calculation
+above. Indeed, for $Y_x=\left(\begin{smallmatrix}0&x\\0&0\end{smallmatrix}\right)$,
+\[
+ [B,Y_x]=\begin{pmatrix}0&Ax+(\tr A)x\\0&0\end{pmatrix}.
+\]
+
+\subsection{Generation supplies skewness; exact return supplies the square}
+
+Taking daggers reverses the two outer products:
+\[
+ A^\dagger=vu^\dagger-uv^\dagger=-A.
+\]
+Its trace is purely imaginary, so the correction is also skew-adjoint.
+Hence $Q^\dagger=-Q$. Combining this calculated property with
+\eqref{eq:unitary},
+\begin{equation}
+ I=Q^\dagger Q=(-Q)Q=-Q^2,
+ \qquad\boxed{Q^2=-I.}
+ \label{eq:selection-quadratic}
+\end{equation}
+Skew-adjointness is supplied by generation; unitarity is forced by exact
+kernel return. They constrain the same $Q$.
+
+Here $Q$ has two linked roles: it is the matrix applied at the discrete
+event, and its calculated form is skew-adjoint. A general skew-adjoint
+generator need not itself be unitary; its exponential is unitary.
+Requiring the event matrix $Q$ itself to preserve the kernel supplies
+the stronger identity $Q^2=-I$.
+
+\begin{takeaway}
+Why can the same matrix be a velocity and a finite step? For the scalar
+circle $e^{it}$, the velocity multiplier is $i$, and the quarter-turn
+multiplier is also $e^{i\pi/2}=i$. Here the constructed event must itself
+pass exact return; together with its skew-adjoint form this forces
+$Q^2=-I$. It follows that $e^{(\pi/2)Q}=Q$. The generated matrix is
+therefore its own quarter-turn step.
+\end{takeaway}
+Section~\ref{sec:euler} derives the exponential identity by separating
+the even and odd powers of $Q$. A general skew-adjoint matrix does not
+have this additional quarter-turn property.
+
+\subsection{Frame phase supplies a requirement lengths cannot see}
+\label{sec:carried-determinant-phase}
+
+Section~\ref{sec:relative-frame} distinguished two phase records:
+relative phase in pairwise overlaps, and the determinant phase of the
+carried frame. We can now calculate why preserving the first does not
+automatically balance the second.
+
+An ordered orthonormal frame has a complex determinant of modulus one.
+Its argument records a phase that ordinary lengths and real volumes do
+not see. A unitary transport $U$ changes this phase by
+$\det_{\C^n}U$. For example,
+\[
+ U=\begin{pmatrix}e^{i\theta}&0\\0&1\end{pmatrix}
+\]
+preserves every complex inner product on $\C^2$, including its relative
+phase, but rotates the frame's determinant
+phase by $e^{i\theta}$. The carried return requires determinant phase
+balance along its interpolation. Its infinitesimal condition is
+\[
+ \tr_{\C^n}Q=0.
+\]
+This is the infinitesimal complex determinant-one condition, since
+\[
+ \det_{\C^n}(e^{tQ})=e^{t\,\tr_{\C^n}Q}=1
+ \quad\hbox{for every real }t.
+\]
+Consider $Q=iI_2$. Its flow $U(t)=e^{it}I_2$ rotates each complex
+coordinate by angle $t$. Viewed in four real dimensions it rotates
+two perpendicular real planes. Both rotations preserve area, so the
+four-dimensional volume factor is one. The ordered complex frame
+records the sum of the two phase advances,
+\[
+ \det_{\R^4} U(t)=1,\qquad
+ \det_{\C^2} U(t)=e^{it}e^{it}=e^{2it}.
+\]
+At $t=\pi/2$ the frame determinant has changed sign while the real
+volume is exactly the same. For $Q=\diag(i,-i)$, the second complex
+coordinate rotates in the opposite sense. The frame determinant is
+$e^{it}e^{-it}=1$ throughout the motion. Trace balance expresses
+precisely this cancellation of phase rates.
+
+The balance must concern the tangent matrix $Q$.
+The homogeneous $B$ above is traceless even when $Q$ is not.
+For example, in $\C^3$ let $u=e_1$ and $v=(i/2)e_1$. Then
+\[
+ A=\diag(-i,0,0),\qquad
+ B=\diag(-i,0,0,i),\qquad Q=\diag(-2i,-i,-i).
+\]
+Here $\tr B=0$ but $\tr Q=-4i$. Keeping the carrier explicit prevents
+one trace identity from being substituted for the other.
+
+\subsection{Balance removes the correction on every direction}
+
+Since $\tr_{\C^n}I=n$,
+\[
+ 0=\tr_{\C^n}Q=(n+1)\tr_{\C^n}A.
+\]
+It follows that $\tr_{\C^n}A=0$ and therefore
+\begin{equation}
+ \boxed{Q=A=uv^\dagger-vu^\dagger.}
+ \label{eq:balanced}
+\end{equation}
+
+Before this step, the scalar correction could act on directions outside
+the pair span. After it, every output lies in that span.
+This is where phase balance enters the simple dimension argument used
+in this note.
+
+The trace condition belongs to the carried return specification.
+Checking the complex determinant only at a single time can miss a
+phase that winds around and returns to its starting value.
+
+\begin{takeaway}
+The constructed pair gives the matrix's form and skew-adjointness.
+Exact kernel return gives its unitarity. Carried frame-phase balance
+removes the scalar correction. The three requirements meet on the
+same tangent matrix.
+\end{takeaway}
+
+\section{Where dimension two becomes unavoidable}
+\label{sec:dimension}
+
+\subsection{A map that must reach everything can only produce two directions}
+
+Equations~\eqref{eq:unitary}, \eqref{eq:range}, and \eqref{eq:balanced}
+now meet. Unitarity says the image of $Q$ is all of $\C^n$.
+Pair generation says that image lies in the span of $u,v$. Thus
+\begin{equation}
+ \C^n=\Span_{\C}\{u,v\},\qquad n\le2.
+ \label{eq:span}
+\end{equation}
+This is an equality of the measured carrier with the generated carrier,
+derived from exact return. It is not a decision to discard extra
+coordinates.
+
+Here is the argument for one arbitrary vector, without rank terminology.
+Choose any $y\in\C^n$. Its preimage is $Q^\dagger y$, so
+\[
+ y=Q(Q^\dagger y)
+   =u\bigl(v^\dagger Q^\dagger y\bigr)
+    -v\bigl(u^\dagger Q^\dagger y\bigr).
+\]
+The parenthesized quantities are scalars. This explicitly writes every
+$y$ as a combination of $u$ and $v$. A two-vector span cannot contain
+three independent complex directions.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw=MidnightBlue,rounded corners,align=center,
+ text width=4.3cm,inner sep=7pt}]
+\node[box] (full) at (0,0) {Every $y\in\C^n$\\must have a preimage};
+\node[box] (pair) at (7,0) {Every output of $Q$\\lies in $\Span_\C\{u,v\}$};
+\draw[->,thick] (full)--(pair) node[midway,above] {$Q(Q^\dagger y)$};
+\node[align=center] at (3.5,-1.3) {The measured carrier and generated carrier must coincide.};
+\end{tikzpicture}
+\end{center}
+
+Equivalently, an extra direction $x$ orthogonal to both $u$ and $v$
+would satisfy $Qx=0$. Unitarity simultaneously requires
+$\|Qx\|=\|x\|$. Thus such a nonzero direction cannot exist.
+
+\subsection{Why zero and one do not survive either}
+
+The lower dimensions are also excluded. A zero-dimensional carrier
+cannot contain a unit anchor. In one dimension a matrix is a single
+entry, so trace zero forces $Q=0$, contradicting $Q^2=-I$.
+Together with the upper bound, these two exclusions give
+\begin{equation}
+ \boxed{n=2.}
+ \label{eq:dimension-two}
+\end{equation}
+
+A nonzero kernel on a singleton is possible; the zero-dimensional
+candidate here fails specifically because it must contain a unit anchor.
+Likewise a unitary scalar alone could act in one complex dimension.
+For example, $u=1$, $v=-i/4$ give $A=i/2$ and $Q=i$.
+This satisfies unitarity and $Q^2=-1$, but its trace is $i$, not zero.
+It displays the role of the phase requirement in excluding dimension one.
+
+\subsection{The return matrix in the surviving dimension}
+
+Take $u=e_1=(1,0)^T$ and $v=e_2=(0,1)^T$. Then
+\[
+ uv^\dagger=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \qquad
+ vu^\dagger=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+ \qquad
+ Q=J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Direct multiplication verifies
+\[
+ J^\dagger=-J,\qquad J^\dagger J=I_2,\qquad
+ J^2=-I_2,\qquad \tr_{\C^2}J=0,\qquad \det_{\C^2}J=1.
+\]
+The four successive labels are
+\[
+ e_1\ \xrightarrow{J}\ -e_2\ \xrightarrow{J}\ -e_1\
+ \xrightarrow{J}\ e_2\ \xrightarrow{J}\ e_1.
+\]
+This one matrix satisfies all the tangent-matrix conditions.
+Section~\ref{sec:dual-successor} completes the existence argument by
+showing that the frame and sections reproduce with this return.
+Section~\ref{app:trace-shift-upper} gives a stronger upper bound
+argument that uses the trace-shifted quadratic before frame-phase
+balance.
+
+\subsection{Recover the companion without assuming the pair is orthonormal}
+
+Set $u=e_1$ and write the initially unrestricted displacement as
+$v=(a,b)^T$. Direct multiplication gives
+\[
+ A=\begin{pmatrix}\bar a-a&\bar b\\-b&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}2(\bar a-a)&\bar b\\-b&\bar a-a\end{pmatrix}.
+\]
+Trace balance gives $3(\bar a-a)=0$, so $a$ is real. Hence
+\[
+ Q=\begin{pmatrix}0&\bar b\\-b&0\end{pmatrix},\qquad
+ Q^\dagger Q=|b|^2 I_2.
+\]
+Exact return forces $|b|=1$. The real longitudinal component $a e_1$
+cancels from the pair block. The same return recovers the canonical
+companion and its determinant phase:
+\[
+ \widetilde v=-Qu=\begin{pmatrix}0\\b\end{pmatrix},\qquad
+ \det[u\ \widetilde v]=b.
+\]
+The original displacement can retain a real longitudinal component,
+while the reconstructed companion is unit and perpendicular to $u$.
+They generate the same $Q$. Section~\ref{sec:duals} gives the formula
+in arbitrary coordinates and shows that the next event reconstructs it.
+
+\subsection*{Worked failure: adding a third complex direction}
+
+The same pair in $\C^3$ produces
+\[
+ Q_3=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},
+ \qquad Q_3^\dagger Q_3=\diag(1,1,0).
+\]
+It erases the third coordinate: $Q_3e_3=0$.
+Use the interior label $x=\tfrac12e_3$. In candidate dimension three,
+the exponent in \eqref{eq:family} is four:
+\[
+ K_{+,3}(x,x)=\left(\frac54\right)^4=\frac{625}{256},
+ \qquad
+ K_{-,3}(x,x)=\left(\frac34\right)^{-4}=\frac{256}{81}.
+\]
+After the return, both values are $K_{\pm,3}(0,0)=1$.
+Exact reproduction fails by direct evaluation.
+
+\begin{takeaway}
+An additional direction is visible to the kernel but erased by this
+pair-generated event. That is the contradiction excluding it.
+\end{takeaway}
+
+\section{Euler explains the motion; the joint requirements select its carrier}
+\label{sec:euler}
+
+\subsection{The quadratic creates the cosine and sine law}
+
+Because $Q^2=-I$, even and odd powers in the exponential separate:
+\[
+ e^{tQ}=\left(I-\frac{t^2}{2!}I+\frac{t^4}{4!}I-\cdots\right)
+       +\left(t-\frac{t^3}{3!}+\cdots\right)Q.
+\]
+Thus the continuous interpolation passes through the calculated event:
+\begin{equation}
+ e^{tQ}=\cos t\,I+\sin t\,Q,\qquad e^{(\pi/2)Q}=Q.
+ \label{eq:euler-event}
+\end{equation}
+This is Euler's formula with the operator $Q$ playing the role of $i$.
+Indeed, for real scalars,
+\[
+ (aI+bQ)(cI+dQ)=(ac-bd)I+(ad+bc)Q.
+\]
+This is the multiplication rule for $a+ib$ and $c+id$. It describes
+the two-dimensional real algebra generated by $Q$. The dimension being
+selected is instead that of the complex vector carrier on which $Q$ acts.
+
+For $J$ above,
+\[
+ e^{tJ}=\begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix},
+ \qquad e^{(\pi/2)J}=J,\qquad J^4=I.
+\]
+On real coordinate vectors this is the clockwise planar rotation.
+On $\C^2$ it is the complex-linear extension of that matrix.
+
+\subsection*{Counterexample: Euler alone also works in four dimensions}
+
+On $\C^4$ the block matrix $Q_4=J\oplus J=\diag(J,J)$ is unitary, skew-adjoint,
+traceless, and satisfies $Q_4^2=-I_4$. It obeys exactly the same Euler
+formula. But its rank is four. A single pair block
+$uv^\dagger-vu^\dagger$ has rank at most two.
+Thus $Q_4$ does not satisfy the single-pair generation requirement.
+This example identifies the role of that requirement.
+
+There are two different appearances of the number two. Euler uses two
+operator terms, $I$ and $Q$, with real coefficients. Selection uses two
+carried vectors, $u$ and $v$, with complex coefficients. A two-term
+operator formula can act on a larger space, as $Q_4$ demonstrates.
+The carrier equality \eqref{eq:span} is what fixes its dimension.
+
+\subsection{The Hamiltonian describes the same motion by phase rates}
+
+Let $t$ denote the continuous angle in radians and $j$ the number
+of completed events. The two are related by $t=j\pi/2$ at the
+event points. On the label carrier the self-adjoint Hamiltonian is
+\[
+ H=iQ,\qquad H^\dagger=H,\qquad e^{-itH}=e^{tQ}.
+\]
+For example, $J(1,i)^T=i(1,i)^T$ and $J(1,-i)^T=-i(1,-i)^T$.
+Thus $iJ$ has the two eigenvalues $-1,+1$. The corresponding phase
+rates are opposite, keeping their sum zero. In units of one event the
+same label Hamiltonian is $H_{\rm event}=(\pi/2)H$, with eigenvalues
+$\pm\pi/2$, and $Q^j=e^{-ijH_{\rm event}}$. The induced action on
+functions of the labels appears in Section~\ref{sec:dual-section-change}.
+
+\subsection*{Why a stationary extra direction does not repair the failed event}
+
+The exponential of the failed three-dimensional matrix is
+\[
+ e^{tQ_3}=\diag(e^{tJ},1).
+\]
+It is unitary: the third direction remains stationary. At a quarter turn,
+however,
+\[
+ e^{(\pi/2)Q_3}=
+ \begin{pmatrix}0&1&0\\-1&0&0\\0&0&1\end{pmatrix}
+ \ne
+ Q_3.
+\]
+This preserves the kernel as a different coordinate transformation.
+The selection theorem tests the actual event $Q$ generated by the
+specified pair law. In the selected dimension the event and its
+quarter-turn exponential coincide; that equality fails for $Q_3$.
+

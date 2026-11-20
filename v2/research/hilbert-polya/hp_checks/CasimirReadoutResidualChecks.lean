@@ -1,0 +1,11 @@
+import HilbertPolya.CasimirReadoutResidual
+#print axioms HilbertPolya.CasimirReadoutResidual.spectralPair_eq_zero_iff
+#print axioms HilbertPolya.CasimirReadoutResidual.spectralPair_residual
+#print axioms HilbertPolya.CasimirReadoutResidual.spectralPair_eigen_iff
+#print axioms HilbertPolya.CasimirReadoutResidual.spectralPair_not_eigen
+#print axioms HilbertPolya.CasimirReadoutResidual.radialPowerReadout_spectralPair
+#print axioms HilbertPolya.CasimirReadoutResidual.diagonalReadoutVector_from_native
+#print axioms HilbertPolya.CasimirReadoutResidual.diagonal_weights
+#print axioms HilbertPolya.CasimirReadoutResidual.diagonalReadoutVector_residual
+#print axioms HilbertPolya.CasimirReadoutResidual.diagonalReadoutVector_not_eigen
+#print axioms HilbertPolya.CasimirReadoutResidual.diagonalReadoutVector_not_casimir_mode

@@ -1,0 +1,170 @@
+LEADING COEFFICIENTS, CASIMIR DESCENT, AND FULL RECURRENCE COMPATIBILITY
+2026-10-26
+
+What is reconstructed
+----------------------
+Let a_d be a real stiffness profile and let v_d(mu) be the canonical response
+of DeformedProjectorHardy. Its Newton sequence is
+
+  b_k(mu)=sum_{d=0}^k (-1)^(k-d)choose(k,d)v_d(mu).
+
+DeformedResponsePolynomial constructs these as actual polynomials over C,
+proves that polynomial evaluation equals the existing response/decoder
+functions, and identifies the degree-k coefficient of BOTH v_k and b_k as
+
+  alpha_k=1/[(k+1)! product_{j=0}^{k-1} a_j].
+
+The top-coefficient identity is valid with totalized scalar division. When
+every a_j is nonzero, alpha_k is nonzero, both polynomials have exact degree
+k, and alpha_k is their actual leading coefficient. Under positive stiffness,
+v_k(0)=1 and b_k(0)=0 for k>0.
+
+DeformedLeadingStiffness proves the exact inverse laws
+
+  a_k=alpha_k/[(k+2)alpha_(k+1)],
+  alpha_(k+1)=alpha_k/[(k+2)a_k].
+
+There is a genuine bijection between positive stiffness profiles and positive
+scalar sequences normalized by alpha_0=1. Its Lean definition is
+positiveStiffnessEquiv. The polynomial module connects this scalar bijection
+to the coefficients of the actual constructed polynomials; merely naming
+the reciprocal product "leadingNewtonCoeff" would not establish that link.
+
+The Hardy growth class is equivalently
+
+  alpha_1<1/2,
+  alpha_(k+1)/[(k+3)alpha_(k+2)]
+       -alpha_k/[(k+2)alpha_(k+1)] >= 1 for every k.
+
+For positive alpha, the latter inequality can also be written
+
+  (k+2)alpha_(k+1)^2-(k+3)alpha_k alpha_(k+2)
+    >=(k+2)(k+3)alpha_(k+1)alpha_(k+2).
+
+This is an explicit ratio-growth inequality. It includes more information
+than ordinary log-concavity. The ratio form and the induced finite-endpoint
+critical-line implication are formalized; the cleared form is the elementary
+positive-denominator rewrite and is covered by exact diagnostics.
+
+What leading data do not determine in an arbitrary target
+---------------------------------------------------------
+The opening claim in the attachment that degree-k polynomial structure is
+equivalent to membership in this recurrence class is false. For a fixed
+profile, the full flux equations determine the lower coefficients as well.
+The existing normalized_flux_iff_actual_coefficients theorem requires those
+equations, not just polynomial degrees and leading coefficients.
+
+A particularly strong counterexample preserves the complete native leading
+sequence and every degree and constant term. Start with the native Newton
+sequence for a_d=d+3, and change only
+
+  b_2 -> b_2+mu/72.
+
+The inferred profile from the leading ratios is still a_d=d+3 and still
+satisfies every Hardy growth inequality. Nevertheless at N=1,
+
+  mu(3b_0+2b_1)-24(b_1+b_2)=-mu/3,
+
+which is a nonzero polynomial. Thus extracting parameter-independent
+leading data constructs a profile, but does not identify an arbitrary
+target polynomial family with that profile's response. This counterexample
+is an exact finite algebra calculation in the diagnostic script.
+
+Even a single degree-two target has restrictions beyond positive Taylor
+coefficients. If
+
+  P_2(mu)=1+c_1 mu+c_2 mu^2=v_2(mu),
+
+then c_1=(a_0+a_1)/(2a_0a_1), c_2=1/(6a_0a_1), and
+
+  c_1^2-6c_2=(a_0-a_1)^2/(4a_0^2 a_1^2)>=0.
+
+For c_1,c_2>0 this inequality is necessary and sufficient for two positive
+real stiffness values, up to order: their reciprocals are the roots of
+t^2-2c_1 t+6c_2. The Hardy growth class imposes further restrictions.
+For example
+
+  (1+mu/2)(1+mu/3)=1+5mu/6+mu^2/6
+
+has two simple roots -2 and -3, but c_1^2-6c_2=-11/36. It is not the second
+response polynomial of any real nonzero profile. These are statements about
+this fixed-rank recurrence class, not about all Jacobi operators.
+
+Direct Taylor truncations also fail this compatibility test. For c_1,c_2>0,
+taking
+
+  V_0=1, V_1=1+c_1 mu, V_2=1+c_1 mu+c_2 mu^2
+
+gives b_0=1, b_1=c_1 mu, b_2=-c_1 mu+c_2 mu^2. Their leading coefficients
+infer a_1=c_1/(3c_2), but the N=1 flux residual is exactly 3mu. Consequently
+forming Taylor truncations of a completed readout does not by itself produce
+the required response family. Other approximation constructions would need
+their own exact recurrence identity.
+
+The direct odd/beta obstruction is now formal
+---------------------------------------------
+DirectArithmeticStiffness defines the actual normalized prefixes
+
+  O_d(z)=sum_{m=0}^d (2m+1)^(-z),
+  B_d(z)=sum_{m=0}^d (-1)^m(2m+1)^(-z),
+
+and connects them to the existing diagonal readouts with their 2^z factor.
+At z=2 and z=-1 the Casimir is 8 in both cases. However
+
+  O_1(2)=10/9, O_1(-1)=4,
+  B_1(2)=8/9,  B_1(-1)=-2.
+
+Thus neither first prefix is any function of the Casimir alone. The theorem
+no_fixed_stiffness_for_direct_odd_or_beta consequently excludes their direct
+identification with deformedResponse for every fixed profile, without even
+requiring positivity or nonzero stiffness.
+
+The reconstructed first stiffnesses are also verified in Lean:
+
+  odd: 36 and 4/3; beta: -36 and -4/3.
+
+The result concerns direct uncompleted prefixes. It neither rejects every
+possible arithmetic construction nor asserts a spectral identification.
+
+The valid completed-readout descent
+------------------------------------
+CompletedCasimirDescent proves the exact algebraic fiber identity
+
+  casimir(z)=casimir(w) iff z=w or z=1-w,
+
+and surjectivity of casimir:C->C. Hence reflection invariance is equivalent
+to existence of a unique FUNCTION F:C->C with
+
+  Xi(z)=F(4z(z-1)).
+
+For a CompletedReadout, the descended function also obeys
+F(conj(mu))=conj(F(mu)), and F(0)=Xi(0). This formalizes the valid symmetry
+step in the attachment with no analytic assumption or root-location input.
+
+CompletedReadout itself contains only reflection and conjugation identities.
+It does not assert analyticity, Xi(0)!=0, a convergent product over zeros,
+positive Taylor coefficients, or a positive-energy recurrence. The explicit
+Lean example Xi(z)=1-casimir(z)/8 satisfies both symmetries and Xi(0)=1,
+but vanishes at z=2. Therefore symmetry and normalization alone cannot
+provide the Hardy ratio inequalities or a critical-line conclusion.
+
+There is also a sign distinction in the proposed product discussion. If
+the Casimir roots are mu_rho=-lambda_rho with lambda_rho>0, the finite
+factors are 1+mu/lambda_rho. Their expansion has positive coefficients;
+writing (-1)^n e_n with e_n>0 instead corresponds to positive reciprocal
+roots, not these negative Casimir roots. No such product representation is
+assumed or needed by the new Lean results.
+
+The precise matching task
+-------------------------
+Given an arithmetic readout, Casimir descent first produces a function F.
+A proposed polynomial family representing F must then satisfy the FULL
+Newton flux equations. Leading ratios determine the only possible profile
+when their coefficients are nonzero. If those ratios satisfy the Hardy
+conditions, the constructed finite endpoint roots have the existing
+critical-line certificate. Identifying F or its zeros with those endpoints
+or a controlled infinite limit remains a separate mathematical identity.
+
+The current additions establish the coefficient extraction, inverse profile,
+symmetry descent and direct-prefix obstruction. They do not add an arithmetic
+zero-admission premise, a convergence assertion, or a new DRK requirement.

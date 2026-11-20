@@ -1,0 +1,172 @@
+@Drk.FPL.ReturnSupplierBridge.returned_gram_of_scalar_conclusions : ∀ {X : Type u_1} {H : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] [inst_3 : RKHS ℂ H X ℂ]
+  {Kernel : Type u_3} {State : Type u_4} [inst_4 : Zero Kernel] (P : Drk.DRK.ClosureProposal Kernel State)
+  (D : P.AdmittedDomain) (R : Drk.DRK.KernelRealization P H X) {Q : H →L[ℂ] H} {u : H} {a b : ℝ},
+  Drk.FPL.ConjunctiveReturn.ScalarConclusions Q u a b →
+    ∀ {state next : State} {k : Kernel},
+      P.action state = some (k, next) →
+        D.Transition state next →
+          ∀ (z w : X),
+            R.evaluate k z w =
+              inner ℂ ((Drk.DRK.ReturnInvariant.twoTerm Q a b) (R.sectionAt z))
+                ((Drk.DRK.ReturnInvariant.twoTerm Q a b) (R.sectionAt w))
+@Drk.FPL.ReturnObstructionUnion.unitary_iff_parts : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n]
+  (R : Matrix n n ℂ),
+  R.conjTranspose * R = 1 ↔
+    Drk.FPL.ReturnReconstruction.selfPart R * Drk.FPL.ReturnReconstruction.skewPart R =
+        Drk.FPL.ReturnReconstruction.skewPart R * Drk.FPL.ReturnReconstruction.selfPart R ∧
+      Drk.FPL.ReturnReconstruction.selfPart R * Drk.FPL.ReturnReconstruction.selfPart R -
+          Drk.FPL.ReturnReconstruction.skewPart R * Drk.FPL.ReturnReconstruction.skewPart R =
+        1
+Drk.FPL.ReturnObstructionUnion.dimension_two_of_local_return_and_selfPart_square : ∀ (compact : Bool) (p : ℕ),
+  p ≠ 0 →
+    ∀ {m : ℕ} (R : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ) (u v : Fin (m + 2) → ℂ) (a b : ℝ),
+      a ≠ 1 →
+        b ≠ 0 →
+          (∀ᶠ (z : Fin (m + 2) → ℂ) (w : Fin (m + 2) → ℂ) in nhds 0,
+              Drk.FPL.KernelJetCarrier.kernel compact p (R.mulVec z) (R.mulVec w) =
+                Drk.FPL.KernelJetCarrier.kernel compact p z w) →
+            Drk.FPL.ReturnReconstruction.skewPart R = ↑b • Drk.FPL.CommutatorSelection.tangentGenerator u v →
+              Drk.FPL.ReturnReconstruction.selfPart R * Drk.FPL.ReturnReconstruction.selfPart R = ↑a • 1 → m + 2 = 2
+Drk.FPL.GlobalReturnSelection.quadratic_of_reproductive_branch : ∀ (compact : Bool) (m : ℕ)
+  (u v : Drk.FPL.GlobalReturnSelection.Coordinate m) {State : Type u_1}
+  (kernelIn : State → Drk.FPL.GlobalReturnSelection.Kernel m) (extra : State → Prop) (next : State → State)
+  (D : (Drk.FPL.GlobalReturnSelection.proposal compact m u v kernelIn extra next).AdmittedDomain),
+  D.ReproductiveBranch →
+    Drk.FPL.CommutatorSelection.tangentGenerator u v * Drk.FPL.CommutatorSelection.tangentGenerator u v = -1
+Drk.FPL.ActualGeneratedCarrier.dimension_two_of_admitted_state_of_trace : ∀ (compact : Bool) (m : ℕ)
+  (u v : Drk.FPL.GlobalReturnSelection.Coordinate m) {State : Type u_1}
+  (kernelIn : State → Drk.FPL.GlobalReturnSelection.Kernel m) (extra : State → Prop) (next : State → State)
+  (D : (Drk.FPL.GlobalReturnSelection.proposal compact m u v kernelIn extra next).AdmittedDomain) {s : State},
+  D.admitted s → ∑ i, Complex.normSq (u i) = 1 → (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0 → m = 2
+Drk.FPL.ConstructedSelection.unit_trace_branch_iff_dimension_two : ∀ (compact : Bool) (m : ℕ),
+  (∃ State u v kernelIn extra next D,
+      ∑ i, Complex.normSq (u i) = 1 ∧
+        (Drk.FPL.CommutatorSelection.tangentGenerator u v).trace = 0 ∧ D.ReproductiveBranch) ↔
+    m = 2
+@Drk.FPL.SymmetricGeneratorConnections.dimension_eq_two_of_actual_limits : ∀ {n : ℕ} {Kernel : Type u_1}
+  {State : Type u_2} {I : Type u_3} [inst : Zero Kernel] [inst_1 : TopologicalSpace (Kernel × State)] (anchor : Fin n)
+  (A : Drk.DRK.Analytic.Presentations State (Kernel × State) I) (l : Filter I) [l.NeBot]
+  (P : Drk.DRK.ClosureProposal Kernel State),
+  Drk.DRK.Analytic.Realizes A l P →
+    ∀ (source : ℝ → State) (output : ℝ → Kernel × State),
+      (∀ᶠ (t : ℝ) in nhds 0, P.action (source t) = some (output t)) →
+        ∀ (readout : Kernel × State → Matrix (Fin n) (Fin n) ℂ),
+          Continuous readout →
+            ∀ (Q : Matrix (Fin n) (Fin n) ℂ),
+              readout (output 0) = 1 →
+                HasDerivAt (fun t => readout (output t)) Q 0 →
+                  ∀ (κ : ℂ),
+                    κ ≠ 0 →
+                      Q * Q = κ • 1 →
+                        ∀ (phase : State → ℂ),
+                          (∀ᶠ (t : ℝ) in nhds 0, phase (source t) ≠ 0) →
+                            (∀ᶠ (t : ℝ) in nhds 0, phase (output t).2 = (readout (output t)).det * phase (source t)) →
+                              (∀ᶠ (t : ℝ) in nhds 0, phase (output t).2 = phase (source t)) →
+                                (∀ (U : Matrix (Fin n) (Fin n) ℂ),
+                                    U.conjTranspose * U = 1 →
+                                      U.det = 1 →
+                                        U.mulVec (Pi.single anchor 1) = Pi.single anchor 1 →
+                                          ∀ᶠ (t : ℝ) in nhds 0,
+                                            ∃ p q,
+                                              ∀ᶠ (j : I) in l,
+                                                readout (A.value (source t) p j) =
+                                                  U * readout (A.value (source t) q j) * U.conjTranspose) →
+                                  n = 2
+@Drk.FPL.QuaternionicRelativeConstruction.no_joint_phase_return : ∀ {Index : Type u_1}
+  {s : Drk.FPL.QuaternionicRelativeConstruction.State Index},
+  Drk.FPL.QuaternionicRelativeConstruction.Admitted false s →
+    ¬∀ (r : ℝ) (x y : Drk.FPL.QuaternionicRelativePrimitive.Vec),
+        Drk.FPL.ConstructedKernelReturnConnections.quaternionicKernel true
+            (Drk.FPL.QuaternionicRelativeConstruction.stateGenerator
+              (Drk.FPL.QuaternionicRelativeConstruction.phaseState s Drk.FPL.QuaternionicGeneratorContraction.iUnit r)
+              x)
+            (Drk.FPL.QuaternionicRelativeConstruction.stateGenerator
+              (Drk.FPL.QuaternionicRelativeConstruction.phaseState s Drk.FPL.QuaternionicGeneratorContraction.iUnit r)
+              y) =
+          Drk.FPL.ConstructedKernelReturnConnections.quaternionicKernel true x y
+Drk.FPL.OctonionicLeftReturnConstruction.no_exact_left_generator_return_on_interior : ∀
+  (z : Drk.FPL.OctonionicBoundaryObstruction.Vertical),
+  ¬∀ (p q : Drk.FPL.OctonionicBoundaryObstruction.Horizontal),
+      Drk.FPL.OctonionicCubicEndpoint.normSq p < 1 →
+        Drk.FPL.OctonionicCubicEndpoint.normSq q < 1 →
+          Drk.FPL.OctonionicCubicEndpoint.kernel ((Drk.FPL.OctonionicRelativePrimitive.leftGenerator z) p)
+              ((Drk.FPL.OctonionicRelativePrimitive.leftGenerator z) q) =
+            Drk.FPL.OctonionicCubicEndpoint.kernel p q
+@Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate : ∀ {ιR : Type u_1} {ιH : Type u_2}
+  {ΩR : Type u_3} {ΩH : Type u_4} {ΩO : Type u_5} {StateR : Type u_6} {StateH : Type u_7} {StateO : Type u_8}
+  [inst : Fintype ιR] [inst_1 : DecidableEq ιR] [inst_2 : Fintype ιH] [inst_3 : Nonempty ιH]
+  [inst_4 : MeasurableSpace ΩR] [inst_5 : MeasurableSpace ΩH] [inst_6 : MeasurableSpace ΩO] (i j : ιR),
+  i ≠ j →
+    ∀ (μR : MeasureTheory.Measure ΩR) (labelR : ΩR → ιR → ℝ) (kernelR : StateR → (ιR → ℝ) → (ιR → ℝ) → ℝ)
+      (extraR : StateR → Prop) (nextR : StateR → StateR)
+      (DR : (Drk.FPL.RealHomogeneousCubicObstruction.proposal i μR labelR kernelR extraR nextR).AdmittedDomain)
+      (μH : MeasureTheory.Measure ΩH) (labelH : ΩH → ιH → Quaternion ℝ)
+      (kernelH : StateH → (ιH → Quaternion ℝ) → (ιH → Quaternion ℝ) → Quaternion ℝ) (extraH : StateH → Prop)
+      (nextH : StateH → StateH),
+      2 ≤ Fintype.card ιH →
+        ∀
+          (DH :
+            (Drk.FPL.QuaternionicCandidateRuleExclusion.homogeneousProposal μH labelH kernelH extraH
+                nextH).AdmittedDomain)
+          (μO : MeasureTheory.Measure ΩO) (labelO : ΩO → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+          (kernelO :
+            StateO →
+              Drk.FPL.OctonionicBoundaryObstruction.Horizontal →
+                Drk.FPL.OctonionicBoundaryObstruction.Horizontal → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+          (extraO : StateO → Prop) (nextO : StateO → StateO)
+          (DO : (Drk.FPL.OctonionicConvolutionReturn.compactProposal μO labelO kernelO extraO nextO).AdmittedDomain),
+          (∀ (compact : Bool),
+              (Drk.FPL.IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+                Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Unit)
+                  Filter.atTop (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+            (∀ (s : StateR), ¬DR.admitted s) ∧
+              (∀ (s : StateH), ¬DH.admitted s) ∧
+                (∀ (s : StateO), ¬DO.admitted s) ∧
+                  ∀ (compact : Bool) (m : ℕ), (∃ State u v kernelIn extra next D, ⋯ ∧ ⋯) ↔ m = 2
+@Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate : ∀ {Index : Type u_1}
+  {StateO : Type u_2}
+  (kernelIn :
+    StateO →
+      Drk.FPL.OctonionicBoundaryObstruction.Horizontal →
+        Drk.FPL.OctonionicBoundaryObstruction.Horizontal → Drk.FPL.OctonionicBoundaryObstruction.Horizontal)
+  (extra : StateO → Prop) (z : StateO → Drk.FPL.OctonionicBoundaryObstruction.Vertical) (next : StateO → StateO)
+  (DO : (Drk.FPL.OctonionicLeftReturnConstruction.proposal kernelIn extra z next).AdmittedDomain),
+  (∀ (compact : Bool),
+      (Drk.FPL.IntrinsicPhaseSuccessor.gluedDomain compact Unit).ReproductiveBranch ∧
+        Drk.DRK.Analytic.Realizes (Drk.FPL.GeneratedSectionPresentations.presentations compact Unit) Filter.atTop
+          (Drk.FPL.IntrinsicPhaseSuccessor.gluedProposal compact Unit)) ∧
+    (∀ (s : Drk.FPL.QuaternionicRelativeConstruction.State Index),
+        Drk.FPL.QuaternionicRelativeConstruction.Admitted false s →
+          ∃ r x y,
+            have t :=
+              Drk.FPL.QuaternionicRelativeConstruction.phaseState s Drk.FPL.QuaternionicGeneratorContraction.iUnit r;
+            (Drk.FPL.QuaternionicRelativeConstruction.domain false Index).Transition t
+                (Drk.FPL.QuaternionicRelativeConstruction.step t) ∧
+              Drk.FPL.ConstructedKernelReturnConnections.quaternionicKernel true
+                  (Drk.FPL.QuaternionicRelativeConstruction.stateGenerator t x)
+                  (Drk.FPL.QuaternionicRelativeConstruction.stateGenerator t y) ≠
+                Drk.FPL.ConstructedKernelReturnConnections.quaternionicKernel true x y) ∧
+      ∀ (s : StateO), ¬DO.admitted s
+'Drk.FPL.ReturnSupplierBridge.returned_gram_of_scalar_conclusions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ReturnObstructionUnion.unitary_iff_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drk.FPL.GlobalReturnSelection.quadratic_of_reproductive_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ConstructedSelection.unit_trace_branch_iff_dimension_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.QuaternionicRelativeConstruction.no_joint_phase_return' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.OctonionicLeftReturnConstruction.no_exact_left_generator_return_on_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Drk.FPL.ConstructedCandidateExclusion.direct_return_candidate_exclusion_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

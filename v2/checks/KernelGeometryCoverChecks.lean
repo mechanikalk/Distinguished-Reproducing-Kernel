@@ -72,6 +72,7 @@ example (n : ℕ) : IsCoveringMap ((admittedReturn P D B)^[n]) := by
 #print axioms surjective_of_complete_isometry
 #print axioms completeCopyHomeomorph
 #print axioms isometry_of_exact_kernel
+#print axioms kernel_nonconstant_of_metric
 #print axioms covering_of_exact_kernel
 #print axioms surjective_covering_of_exact_kernel
 #print axioms point_kernel_return_of_scalar_conclusions

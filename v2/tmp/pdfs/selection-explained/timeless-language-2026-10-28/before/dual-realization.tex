@@ -1,0 +1,459 @@
+\section{One kernel, two inseparable faces}
+\label{sec:duals}
+
+The selected construction has one kernel object with two inseparable
+faces: $\CH^2$ and $\CP^2$. Here ``one object'' means the
+duality-linked comparison structure
+$\mathcal K=(K_+,K_-;\mathcal D)$ together with its common return.
+Either face determines the other, and an exact return on either face
+forces the same matrix to return both. These are the two precise
+senses of inseparability developed below: mutual determination of the
+kernels and simultaneous action on their kernel sections.
+
+The distinction between a label $w$, its section $k_w$, and the
+two-label comparison rule $K$ will make this concrete. A label and
+its section can move while the complete comparison rule is preserved.
+
+\subsection{The same linear comparison, with different geometry}
+\label{sec:dual-linear-comparison}
+
+At $n=2$, the unified kernel formula becomes
+\begin{equation}
+ \boxed{K_\epsilon(z,w)=(1+\epsilon z\cdot\overline w)^{3\epsilon},
+ \qquad \epsilon\in\{-1,+1\}.}
+ \label{eq:dual-kernels}
+\end{equation}
+Thus the two expressions are
+\[
+ K_-(z,w)=\frac1{(1-z\cdot\overline w)^3},\qquad
+ K_+(z,w)=(1+z\cdot\overline w)^3.
+\]
+The negative sign gives the ball realization of $\CH^2$, with
+$\|z\|,\|w\|<1$. The positive sign gives an affine representative of
+the cubic section kernel on $\CP^2$. Projective space consists of
+complex lines in $\C^3$; the chart $[1:z_1:z_2]$ uses two complex
+coordinates. The ball is noncompact and has negative curvature;
+projective space is compact and has positive curvature.
+
+Put $s=z\cdot\overline w$ and vary the first label by a real parameter
+$t$. Differentiating at the common origin gives
+\[
+ \left.\frac{\dd}{\dd t}K_\epsilon(tz,w)\right|_{t=0}
+ =3\epsilon\cdot\epsilon s=3s.
+\]
+The signs cancel. Both kernels therefore expose the same Hermitian
+comparison at first order. If a linear return preserves the whole
+kernel, differentiating that identity recovers preservation of this
+same comparison, for either sign.
+
+Equality at first order does not make the two kernels identical:
+\[
+ K_+(z,w)=1+3s+3s^2+s^3,\qquad
+ K_-(z,w)=1+3s+6s^2+10s^3+\cdots.
+\]
+The second series converges for $|s|<1$. Higher terms distinguish the
+two geometries. Nevertheless any unitary label matrix $Q$ preserves
+$s$, and hence preserves each complete kernel separately:
+\begin{equation}
+ K_\epsilon(Qz,Qw)=K_\epsilon(z,w).
+ \label{eq:dual-two-slot}
+\end{equation}
+This explains why the same selected pair return works on both faces.
+
+\subsection{Either face determines the other}
+\label{sec:dual-determination}
+
+The two formulas in Equation~\eqref{eq:dual-kernels} are connected by
+an explicit operation: reflect the second label and take the
+reciprocal. Write
+\begin{equation}
+ (\mathcal D K)(z,w)=\frac{1}{K(z,-w)}.
+ \label{eq:dual-operation}
+\end{equation}
+On the common regular chart domain, this gives
+\begin{equation}
+ \boxed{\mathcal D K_+=K_-,\qquad
+        \mathcal D K_-=K_+,\qquad \mathcal D^2K=K.}
+ \label{eq:dual-involution}
+\end{equation}
+The last equation says that dualization loses no information: doing
+it twice recovers the original comparison. In particular, there is
+exactly one dual of either specified face. On the ball the required
+denominators are nonzero because $|z\cdot\overline w|<1$.
+The compact expression also determines the noncompact rational
+continuation beyond this common domain; its poles are the singularities
+of that continuation. The positive ball-kernel realization uses
+$\|z\|,\|w\|<1$.
+
+For a numerical example, take $w=(1/2,0)^T$. Then
+\[
+ K_+(w,-w)=\left(1-\frac14\right)^3=\frac{27}{64},
+ \qquad
+ K_-(w,w)=\left(1-\frac14\right)^{-3}=\frac{64}{27}.
+\]
+Their product is one. Specifying the compact comparison at these
+reflected labels already fixes the noncompact comparison. The two
+entries of $\mathcal K$ therefore cannot be varied independently
+while retaining the duality relation.
+
+\subsection{The shared stabilizer carries the same motion on both faces}
+\label{sec:dual-shared-stabilizer}
+
+A \emph{stabilizer} consists of transformations that leave a chosen
+reference point fixed. At the reference origin, the effective linear
+label action shared by the two faces is
+\[
+ U(2)=\{W\in\C^{2\times2}:W^\dagger W=I_2\}.
+\]
+Such a matrix fixes $0$, preserves $z\cdot\overline w$, and hence
+acts on both signed kernels. The group name records two complex
+label directions; its elements include their rotations and phase
+changes. For example,
+$W_\theta=\diag(e^{i\theta},1)$ rotates the first complex coordinate
+on both faces by exactly the same angle.
+
+The new Lean calculation also exhibits this common stabilizer inside
+the homogeneous three-by-three Lie matrices. A Lie matrix describes
+an infinitesimal motion. For a two-component column $u$, define
+\begin{equation}
+ X_-(u)=\begin{pmatrix}0_{2\times2}&u\\u^\dagger&0\end{pmatrix},
+ \qquad X_+(u)=iX_-(u),\qquad
+ S(A)=\begin{pmatrix}A&0\\0&-\tr A\end{pmatrix},
+ \quad A^\dagger=-A.
+ \label{eq:dual-lie-blocks}
+\end{equation}
+$X_-$ is the noncompact tangent block; $X_+$ is its compact dual.
+Multiplication by $-i$ recovers $X_-$ from $X_+$. The same $S(A)$
+belongs to both Lie matrix models. We use $S$ here to keep the
+stabilizer matrix distinct from the self-adjoint Hamiltonian $H$.
+
+Recall that the commutator $[B,C]=BC-CB$ measures the infinitesimal
+effect of performing motions in opposite orders. The proved identities
+are
+\begin{align}
+ [S(A),X_\pm(u)]
+   &=X_\pm\bigl((A+(\tr A)I_2)u\bigr),
+       \label{eq:dual-stabilizer-action}\\
+ [X_+(u),X_+(v)]&=-[X_-(u),X_-(v)].
+       \label{eq:dual-tangent-sign}
+\end{align}
+Thus stabilizer motion acts on the tangent labels in the same way
+on both faces, while the tangent--tangent bracket reverses sign.
+That sign reversal is the algebraic compact/noncompact distinction.
+The trace term in Equation~\eqref{eq:dual-stabilizer-action} accounts
+for the homogeneous third coordinate, as in the earlier tangent
+trace calculation. The shared label action remains unitary.
+
+\subsection{Why returning one face also returns its dual}
+\label{sec:dual-return-propagation}
+
+Suppose the calculated linear matrix $Q$ returns the compact kernel
+exactly. The noncompact return follows by calculation:
+\begin{align}
+ K_-(Qz,Qw)
+ &=\frac{1}{K_+(Qz,-Qw)}
+  =\frac{1}{K_+(Qz,Q(-w))}\notag\\
+ &=\frac{1}{K_+(z,-w)}=K_-(z,w).
+ \label{eq:dual-return-propagation}
+\end{align}
+The middle equality uses linearity: $-Qw=Q(-w)$. Involution gives
+the converse. The same proof works for any common linear coordinate
+action. If $\mathcal T_QK$ denotes $K(Qz,Qw)$, then
+\begin{equation}
+ \mathcal D\mathcal T_QK=\mathcal T_Q\mathcal DK.
+ \label{eq:dual-transport-commutes}
+\end{equation}
+Figure~\ref{fig:dual-transport} shows the two routes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw,rounded corners,minimum width=3.1cm,minimum height=0.9cm}]
+\node[box,draw=MidnightBlue] (kp) at (0,0) {$K_+$};
+\node[box,draw=ForestGreen] (km) at (7,0) {$K_-=\mathcal D K_+$};
+\node[box,draw=MidnightBlue] (tkp) at (0,-2) {$\mathcal T_Q K_+$};
+\node[box,draw=ForestGreen] (tkm) at (7,-2) {$\mathcal T_Q K_-$};
+\draw[->,thick] (kp)--node[above] {duality $\mathcal D$} (km);
+\draw[->,thick] (tkp)--node[below] {duality $\mathcal D$} (tkm);
+\draw[->,thick] (kp)--node[left] {$\mathcal T_Q$} (tkp);
+\draw[->,thick] (km)--node[right] {$\mathcal T_Q$} (tkm);
+\end{tikzpicture}
+\caption{Dualizing the kernel and applying the common coordinate
+action commute. If the left action returns its kernel exactly, the
+right action must do so as well; the converse follows by dualizing
+again. The section labels still move, as the next example shows.}
+\label{fig:dual-transport}
+\end{figure}
+
+There is also a metric formulation of the same implication. Exact
+return on either face forces $Q^\dagger Q=I_2$. Consequently the
+linear matrix stabilizers of the two kernels are identical, namely
+$U(2)$. The reproductive matrix has both representations at once.
+The opposite-face return is a consequence of the first return,
+without a separate return premise.
+
+\begin{takeaway}
+The faces participate together because duality and the shared
+stabilizer propagate one exact event to both. Choosing either kernel
+fixes its partner; choosing an admitted return fixes its action on
+both families of kernel sections.
+\end{takeaway}
+
+\subsection{A section changes even when the comparison rule returns}
+\label{sec:dual-section-change}
+
+A kernel section $k_w$ is the function obtained by fixing the second
+label: $k_w(z)=K_\epsilon(z,w)$. Moving $w$ usually produces a different
+function. For the reference frame, the return matrix is
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ w=\begin{pmatrix}r\\0\end{pmatrix},\qquad
+ Jw=\begin{pmatrix}0\\-r\end{pmatrix},\qquad r=\tfrac12.
+\]
+On the compact face these two sections are
+\[
+ k_w(z)=(1+rz_1)^3,\qquad k_{Jw}(z)=(1-rz_2)^3.
+\]
+They differ, for example, at $z=(r,0)$: the values are $(5/4)^3$
+and $1$. On the ball face the corresponding section functions are
+$(1-rz_1)^{-3}$ and $(1+rz_2)^{-3}$, also different.
+
+What stays fixed is the comparison when \emph{both} labels move by
+the same return. In particular, the compact diagonal values at $w$
+and $Jw$ are both $(5/4)^3$; the ball diagonal values are both
+$(3/4)^{-3}$. Equation~\eqref{eq:dual-two-slot} preserves the
+off-diagonal comparisons as well.
+
+To express this as transport of functions, define
+\begin{equation}
+ (U_Qf)(z)=f(Q^{-1}z).
+ \label{eq:dual-pullback}
+\end{equation}
+The inverse says which old input arrives at the new location $z$.
+Using two-label invariance, we get the actual transported section:
+\[
+ (U_Qk_w)(z)=K_\epsilon(Q^{-1}z,w)
+            =K_\epsilon(z,Qw)=k_{Qw}(z).
+\]
+Thus $U_Qk_w=k_{Qw}$ is a statement about changing content;
+Equation~\eqref{eq:dual-two-slot} is a statement about retaining its
+comparison rule. Exact return requires the latter and allows the former.
+
+Putting the two section calculations side by side makes their joint
+participation visible:
+\begin{equation}
+ \begin{pmatrix}k_w^+\\k_w^-\end{pmatrix}
+ \longmapsto
+ \begin{pmatrix}k_{Qw}^+\\k_{Qw}^-\end{pmatrix},
+ \qquad
+ \begin{aligned}
+  (1+\tfrac12 z_1)^3&\longmapsto(1-\tfrac12 z_2)^3,\\
+  (1-\tfrac12 z_1)^{-3}&\longmapsto(1+\tfrac12 z_2)^{-3}.
+ \end{aligned}
+ \label{eq:dual-paired-sections}
+\end{equation}
+The explicit expressions use $Q=J$ and $w=(1/2,0)^T$. Their reflected
+kernel comparisons remain $27/64$ and $64/27$ after this motion.
+
+We can now state precisely what it means to \emph{project the common
+motion onto a face}. Its two induced representations are
+\begin{equation}
+ (\rho_\pm(Q)f)(z)=f(Q^\dagger z),\qquad
+ \rho_\pm(Q)k_w^\pm=k_{Qw}^\pm.
+ \label{eq:dual-face-representations}
+\end{equation}
+Each $\rho_\pm(Q)$ acts on its own face's section carrier, with the
+same $Q$ and the same moved label. Projection here means reading
+either component of Equation~\eqref{eq:dual-paired-sections}.
+The two carriers have different dimensions, described below; their
+common structure is the kernel duality and the induced return.
+
+\subsection{Recovering the companion from one direction and its phase}
+\label{sec:dual-companion-recovery}
+
+The construction carries a unit direction $u=(u_1,u_2)^T$ and a unit
+determinant phase $\delta$, so that
+$|u_1|^2+|u_2|^2=1$ and $|\delta|=1$. The phase specifies the complex
+determinant of the ordered frame. Here $v$ denotes the canonical
+orthogonal companion. An earlier generating column may also contain a
+real multiple of $u$; that component cancels from $uv^\dagger-vu^\dagger$.
+The canonical second column is calculated as
+\begin{equation}
+ v=\delta\begin{pmatrix}-\overline u_2\\\overline u_1\end{pmatrix},
+ \qquad F=[u\ v].
+ \label{eq:dual-companion}
+\end{equation}
+Three short checks explain this formula. First, its squared length is
+\[
+ v^\dagger v=|\delta|^2\bigl(|u_2|^2+|u_1|^2\bigr)=1.
+\]
+Second, its overlap with the first column cancels exactly:
+\[
+ u^\dagger v
+ =\delta\bigl(-\overline u_1\overline u_2
+                  +\overline u_2\overline u_1\bigr)=0.
+\]
+Finally, expanding the determinant on the label carrier gives
+\[
+ \det_{\C^2}F
+ =u_1\delta\overline u_1-(-\delta\overline u_2)u_2
+ =\delta\bigl(|u_1|^2+|u_2|^2\bigr)=\delta.
+\]
+These calculations give $F^\dagger F=I_2$ and the prescribed phase.
+
+They also identify the companion uniquely. If a column $x$ is
+orthogonal to $u$ and satisfies $\det[u\ x]=\delta$, then
+\[
+ \begin{pmatrix}\overline u_1&\overline u_2\\-u_2&u_1\end{pmatrix}x
+ =\begin{pmatrix}0\\\delta\end{pmatrix}.
+\]
+The matrix on the left has determinant $1$. Its inverse gives exactly
+Equation~\eqref{eq:dual-companion}. No independent second direction
+has to be added to this carried state.
+
+\subsection{The successor reconstructs the same return}
+\label{sec:dual-successor}
+
+Express the reference quarter turn in the recovered frame:
+\[
+ Q=FJF^\dagger=uv^\dagger-vu^\dagger.
+\]
+Orthogonality and unit length immediately give
+\[
+ Qu=u(v^\dagger u)-v(u^\dagger u)=-v,\qquad
+ Qv=u(v^\dagger v)-v(u^\dagger v)=u.
+\]
+After the event, the new anchor is $u'=-v$, while $\delta$ is carried
+unchanged. Apply the same companion formula again:
+\[
+ u'=\begin{pmatrix}\delta\overline u_2\\-\delta\overline u_1\end{pmatrix},
+ \qquad
+ v'=\delta\begin{pmatrix}-\overline{u'_2}\\\overline{u'_1}\end{pmatrix}
+    =\delta\overline\delta\begin{pmatrix}u_1\\u_2\end{pmatrix}=u.
+\]
+The successor therefore calculates
+\begin{equation}
+ Q'=u'v'^\dagger-v'u'^\dagger
+    =(-v)u^\dagger-u(-v)^\dagger
+    =uv^\dagger-vu^\dagger=Q.
+ \label{eq:dual-regeneration}
+\end{equation}
+Equivalently, $F'=FJ$ and $\det J=1$, so the new frame retains
+the determinant phase. It carries the ingredients for another event
+with the very same calculated operator.
+
+The anchor follows a four-event cycle,
+\[
+ u\ \longmapsto\ -v\ \longmapsto\ -u\ \longmapsto\ v
+ \ \longmapsto\ u,
+ \qquad Q^2=-I_2,\qquad Q^4=I_2.
+\]
+The sections follow $k_w\mapsto k_{Qw}$, so $U_Q^4=I$ on their span
+as well. The kernel itself returns at \emph{every} event. Its content
+need not return until later, and particular content may have a shorter
+cycle. The inverse event supplies a predecessor by reversing this cycle.
+
+These are properties of the constructed compatible-frame branch.
+The copied Lean successor construction stores the kernel, phase,
+direction, and indexed algebraic section content, and proves that its
+shared return preserves admission and regenerates its generator.
+The continuous label interpolation uses the same $Q$: with one event
+as one time unit, $H=(\pi/2)iQ$ gives
+$e^{-itH}=\cos(\pi t/2)I_2+\sin(\pi t/2)Q$.
+At $t=1$ this is exactly the calculated discrete return.
+
+The new recursive dual-return theorem follows this same regenerated
+$Q$ through every event. At event $r$, on each face,
+\[
+ K_\pm(Qz,Qw)=K_\pm(z,w),\qquad
+ \rho_\pm(Q)k_{Q^r w}^\pm=k_{Q^{r+1}w}^\pm.
+\]
+The coupling therefore persists throughout the history. The
+specification identification also fixes the opposite kernel from one
+specified output and supplies its unique constructed successor rule
+on the opposite face's admitted states. Together these results give
+the duality-linked family its determined kernels and return rules.
+
+\subsection{Two label coordinates do not mean two section modes}
+\label{sec:dual-section-dimensions}
+
+The label carrier is $\C^2$ on both faces. The section carrier consists
+of functions of those two coordinates, and its dimension is a different
+question. For the compact kernel, expanding $(1+z\cdot\overline w)^3$
+uses precisely the monomials
+\[
+ \begin{gathered}
+ 1;\qquad z_1,z_2;\qquad z_1^2,z_1z_2,z_2^2;\\
+ z_1^3,z_1^2z_2,z_1z_2^2,z_2^3.
+ \end{gathered}
+\]
+There are $1+2+3+4=10$ of them. This expansion first gives an upper
+bound. To establish equality, the copied Lean proof uses ten explicit
+labels and an invertible interpolation matrix to show that their
+actual kernel sections span all ten coefficients.
+Globally these polynomials are affine representatives of cubic line
+bundle sections on $\CP^2$, rather than global scalar coordinate
+functions on projective space.
+
+For the ball kernel the expansion continues indefinitely:
+\[
+ K_-(z,w)=\sum_{m=0}^{\infty}\binom{m+2}{2}
+                   (z\cdot\overline w)^m.
+\]
+Its positive monomial coefficients supply independent section-space
+modes of arbitrarily high degree in the analytic kernel realization.
+The corresponding reproducing-kernel Hilbert space is therefore
+infinite-dimensional.
+
+On either face, two-label invariance preserves the Gram pairings of
+finite section sums. For example, if $f=\sum_j a_jk_{w_j}$, then
+\[
+ \|U_Qf\|^2
+ =\sum_{i,j}\overline a_i a_jK_\epsilon(Qw_i,Qw_j)
+ =\sum_{i,j}\overline a_i a_jK_\epsilon(w_i,w_j)=\|f\|^2.
+\]
+For the positive kernel Hilbert spaces, this isometry extends to a
+unitary map on the completion, with inverse $U_{Q^{-1}}$.
+That completion argument is distinct from the copied Lean successor
+theorem, whose content carrier is the algebraic section span.
+
+\subsection{Covariance means the construction commutes with coordinates}
+\label{sec:dual-covariance}
+
+Let $W$ be a unitary change of label coordinates. The transported
+frame is $[Wu\ Wv]=WF$, and its determinant phase is
+$\delta'=\det_{\C^2}(W)\delta$. The companion recovery just proved
+therefore reconstructs $Wv$ from $Wu$ and $\delta'$.
+The calculated return transforms consistently:
+\[
+ \widetilde Q=(Wu)(Wv)^\dagger-(Wv)(Wu)^\dagger
+             =WQW^\dagger.
+\]
+Since $W^\dagger W=I_2$, we have $\widetilde Q(Wx)=W(Qx)$.
+Figure~\ref{fig:dual-covariance} displays these two equivalent routes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,
+ box/.style={draw,rounded corners,minimum width=2.5cm,minimum height=0.8cm}]
+\node[box,draw=MidnightBlue] (x) at (0,0) {$x$};
+\node[box,draw=MidnightBlue] (qx) at (7,0) {$Qx$};
+\node[box,draw=ForestGreen] (wx) at (0,-2) {$Wx$};
+\node[box,draw=ForestGreen] (wqx) at (7,-2) {$WQx$};
+\draw[->,thick] (x)--node[above] {$Q$} (qx);
+\draw[->,thick] (wx)--node[below] {$\widetilde Q=WQW^\dagger$} (wqx);
+\draw[->,thick] (x)--node[left] {$W$} (wx);
+\draw[->,thick] (qx)--node[right] {$W$} (wqx);
+\end{tikzpicture}
+\caption{Returning and then changing coordinates agrees with changing
+coordinates and applying the transported return.}
+\label{fig:dual-covariance}
+\end{figure}
+
+The complete event transforms with its frame phase and section content:
+$f\mapsto U_Wf$. Indeed, $U_WU_Q=U_{\widetilde Q}U_W$ follows from
+the same square. Covariance is this agreement of the calculated event
+across coordinate choices. The shared stabilizer makes the square
+valid on both faces, and reciprocal reflection ties their kernels
+together. Thus the one kernel object has two geometric realizations
+and one common return, represented on each face's own section space.

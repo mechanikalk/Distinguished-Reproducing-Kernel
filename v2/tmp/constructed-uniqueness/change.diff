@@ -1,0 +1,617 @@
+--- a/Drk/Papers/NoFreeParameters/CarriedFrameEquivalence.lean
++++ b/Drk/Papers/NoFreeParameters/CarriedFrameEquivalence.lean
+@@ -0,0 +1,145 @@
++import Drk.Papers.NoFreeParameters.ActualSuccessorCovariance
++
++/-!
++Unique change of coordinates between carried frames in the constructed C2 model.
++
++A unit anchor and unit determinant phase calculate a whole unitary frame. Two
++such carried frames therefore determine exactly one unitary coordinate change
++mapping the anchor and its determinant phase. The shared return transforms by
++conjugation under that same change of coordinates.
++
++The carried phase is the determinant of the frame. It is not the determinant of
++the shared return, whose determinant is already proved to equal one. This result
++compares two C2 carried frames; it neither selects dimension two nor identifies
++all solutions of the complete DRK datum with this construction.
++-/
++
++noncomputable section
++set_option backward.isDefEq.respectTransparency false
++namespace Drk.FPL.CarriedFrameEquivalence
++
++open Matrix CarriedAnchorFrame GlobalReturnSuccessor ActualSuccessorCovariance
++open KernelJetCarrier
++
++/-- The target frame composed with the inverse of the source frame. -/
++-- Review role: SUPPORT | CarriedFrameEquivalence.coordinateChange
++def coordinateChange (δ : ℂ) (u : Vec) (δ' : ℂ) (u' : Vec) :
++    Matrix (Fin 2) (Fin 2) ℂ :=
++  frame δ' u' * (frame δ u).conjTranspose
++
++/-- The coordinate change maps the complete calculated frame. -/
++-- Review role: BRIDGE | CarriedFrameEquivalence.coordinateChange_frame
++theorem coordinateChange_frame {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1) :
++    coordinateChange δ u δ' u' * frame δ u = frame δ' u' := by
++  rw [coordinateChange, mul_assoc, frame_unitary hδ hu, mul_one]
++
++/-- Unit carried frames give a unitary coordinate change. -/
++-- Review role: BRIDGE | CarriedFrameEquivalence.coordinateChange_unitary
++theorem coordinateChange_unitary {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hδ' : ‖δ'‖ = 1) (hu' : ∑ i, Complex.normSq (u' i) = 1) :
++    (coordinateChange δ u δ' u').conjTranspose * coordinateChange δ u δ' u' = 1 := by
++  rw [coordinateChange, conjTranspose_mul, conjTranspose_conjTranspose]
++  calc
++    _ = frame δ u * ((frame δ' u').conjTranspose * frame δ' u') *
++        (frame δ u).conjTranspose := by noncomm_ring
++    _ = 1 := by
++      rw [frame_unitary hδ' hu', mul_one, mul_eq_one_comm.mp (frame_unitary hδ hu)]
++
++private theorem frame_anchor (δ : ℂ) (u : Vec) :
++    (frame δ u).mulVec (![1, 0] : Vec) = u := by
++  ext i
++  fin_cases i <;> simp [frame, mulVec, dotProduct, Fin.sum_univ_two]
++
++/-- The first column is transported to the target anchor. -/
++-- Review role: BRIDGE | CarriedFrameEquivalence.coordinateChange_anchor
++theorem coordinateChange_anchor {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1) :
++    (coordinateChange δ u δ' u').mulVec u = u' := by
++  have h := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ =>
++    M.mulVec (![1, 0] : Vec)) (coordinateChange_frame (δ' := δ') (u' := u') hδ hu)
++  simpa only [← mulVec_mulVec, frame_anchor] using h
++
++/-- The determinant of the coordinate change transports the carried phase. -/
++-- Review role: BRIDGE | CarriedFrameEquivalence.coordinateChange_det
++theorem coordinateChange_det {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hu' : ∑ i, Complex.normSq (u' i) = 1) :
++    (coordinateChange δ u δ' u').det * δ = δ' := by
++  have h := congrArg Matrix.det
++    (coordinateChange_frame (δ' := δ') (u' := u') hδ hu)
++  simpa only [det_mul, frame_det δ hu, frame_det δ' hu'] using h
++
++/-- Companion uniqueness, already proved in the covariance theorem, transports
++the second column as soon as the anchor and determinant phase are transported. -/
++-- Review role: SUPPORT | CarriedFrameEquivalence.frame_unitary_covariance
++theorem frame_unitary_covariance (U : Matrix (Fin 2) (Fin 2) ℂ)
++    (hU : U.conjTranspose * U = 1) (δ : ℂ) (u : Vec)
++    (hu : ∑ i, Complex.normSq (u i) = 1) :
++    frame (U.det * δ) (U.mulVec u) = U * frame δ u := by
++  have hc := companion_unitary_covariance U hU δ u hu
++  ext i j
++  fin_cases i <;> fin_cases j <;>
++    simp [frame, hc, mul_apply, mulVec, dotProduct, Fin.sum_univ_two]
++
++/-- The anchor and carried phase determine the unitary coordinate change
++uniquely; the companion is not an independent transport hypothesis. -/
++-- Review role: MAIN | CarriedFrameEquivalence.coordinateChange_unique
++theorem coordinateChange_unique {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1)
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    (hanchor : U.mulVec u = u') (hphase : U.det * δ = δ') :
++    U = coordinateChange δ u δ' u' := by
++  have hframe : U * frame δ u = frame δ' u' := by
++    rw [← frame_unitary_covariance U hU δ u hu, hphase, hanchor]
++  calc
++    U = U * (frame δ u * (frame δ u).conjTranspose) := by
++      rw [mul_eq_one_comm.mp (frame_unitary hδ hu), mul_one]
++    _ = (U * frame δ u) * (frame δ u).conjTranspose := by rw [mul_assoc]
++    _ = coordinateChange δ u δ' u' := by rw [hframe]; rfl
++
++/-- Existence and uniqueness hold for every pair of unit carried frames. -/
++-- Review role: MAIN | CarriedFrameEquivalence.existsUnique_coordinateChange
++theorem existsUnique_coordinateChange {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hδ' : ‖δ'‖ = 1) (hu' : ∑ i, Complex.normSq (u' i) = 1) :
++    ∃! U : Matrix (Fin 2) (Fin 2) ℂ,
++      U.conjTranspose * U = 1 ∧ U.mulVec u = u' ∧ U.det * δ = δ' := by
++  refine ⟨coordinateChange δ u δ' u',
++    ⟨coordinateChange_unitary hδ hu hδ' hu', coordinateChange_anchor hδ hu,
++      coordinateChange_det hδ hu hu'⟩, ?_⟩
++  intro U hU
++  exact coordinateChange_unique hδ hu U hU.1 hU.2.1 hU.2.2
++
++/-- The same change of coordinates conjugates the regenerated shared return. -/
++-- Review role: BRIDGE | CarriedFrameEquivalence.sharedReturn_coordinateChange
++theorem sharedReturn_coordinateChange {δ δ' : ℂ} {u u' : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hδ' : ‖δ'‖ = 1) (hu' : ∑ i, Complex.normSq (u' i) = 1) :
++    sharedReturn δ' u' = coordinateChange δ u δ' u' * sharedReturn δ u *
++      (coordinateChange δ u δ' u').conjTranspose := by
++  have h := sharedReturn_covariance (coordinateChange δ u δ' u')
++    (coordinateChange_unitary hδ hu hδ' hu') δ u hu
++  rwa [coordinateChange_det hδ hu hu', coordinateChange_anchor hδ hu] at h
++
++/-- Changing from a unit carried frame to itself is the identity. -/
++-- Review role: SUPPORT | CarriedFrameEquivalence.coordinateChange_self
++theorem coordinateChange_self {δ : ℂ} {u : Vec}
++    (hδ : ‖δ‖ = 1) (hu : ∑ i, Complex.normSq (u i) = 1) :
++    coordinateChange δ u δ u = 1 :=
++  mul_eq_one_comm.mp (frame_unitary hδ hu)
++
++/-- Consecutive coordinate changes compose, with no residual phase multiplier. -/
++-- Review role: SUPPORT | CarriedFrameEquivalence.coordinateChange_comp
++theorem coordinateChange_comp (δ δ' δ'' : ℂ) (u u' u'' : Vec)
++    (hδ' : ‖δ'‖ = 1) (hu' : ∑ i, Complex.normSq (u' i) = 1) :
++    coordinateChange δ' u' δ'' u'' * coordinateChange δ u δ' u' =
++      coordinateChange δ u δ'' u'' := by
++  unfold coordinateChange
++  calc
++    _ = frame δ'' u'' * ((frame δ' u').conjTranspose * frame δ' u') *
++        (frame δ u).conjTranspose := by noncomm_ring
++    _ = _ := by rw [frame_unitary hδ' hu', mul_one]
++
++end Drk.FPL.CarriedFrameEquivalence
+--- a/Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean
++++ b/Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean
+@@ -0,0 +1,178 @@
++import Drk.Papers.NoFreeParameters.ReproductiveSpecificationSymmetry
++import Drk.Papers.NoFreeParameters.CarriedFrameEquivalence
++
++/-!
++Uniqueness of the implemented reproductive rule on its admitted states, and
++of its whole history from a fixed input. These statements use the complete
++generating specification, including every indexed section. They do not assert
++that arbitrary proposals with a reproductive branch have the same successor.
++
++The comparison histories initially have arbitrary returned kernels. Exact
++kernel return and renewed admission are conclusions of the specification;
++the whole state is allowed to evolve. All results retain the kernel sign.
++-/
++
++noncomputable section
++set_option backward.isDefEq.respectTransparency false
++namespace Drk.FPL.ConstructedUniqueness
++
++open GlobalReturnSuccessor IntrinsicPhaseSuccessor KernelJetCarrier
++open ReproductiveSpecificationSymmetry ActualSuccessorCovariance
++open CarriedFrameEquivalence
++
++/-- Any rule satisfying the full specification agrees with the actual whole
++output at every admitted input. Nothing is asserted off the admitted domain. -/
++-- Review role: MAIN | ConstructedUniqueness.rule_eq_actual
++theorem rule_eq_actual {compact : Bool} {Index : Type*}
++    (F : State compact Index → Kernel × State compact Index)
++    (hF : ∀ s, GluedAdmitted compact Index s → Specification s (F s))
++    {s : State compact Index} (hs : GluedAdmitted compact Index s) :
++    F s = (gluedKernel compact Index s, (gluedProposal compact Index).successor s) :=
++  output_unique (hF s hs) (actual_output_satisfies hs)
++
++/-- Existence and uniqueness of the complete reproductive rule on the same
++admitted subtype. This is not uniqueness of a chosen presentation expansion. -/
++-- Review role: MAIN | ConstructedUniqueness.exists_unique_rule
++theorem exists_unique_rule (compact : Bool) (Index : Type*) :
++    ∃! F : {s : State compact Index // GluedAdmitted compact Index s} →
++        Kernel × State compact Index,
++      ∀ s, Specification s.val (F s) := by
++  refine ⟨fun s => (gluedKernel compact Index s.val,
++    (gluedProposal compact Index).successor s.val), ?_, ?_⟩
++  · intro s
++    exact actual_output_satisfies s.property
++  · intro F hF
++    funext s
++    exact output_unique (hF s) (actual_output_satisfies s.property)
++
++/-- Any specified history has the maintained kernel at every event, and all
++of its states remain admitted. Neither conclusion is an extra history input. -/
++-- Review role: BRIDGE | ConstructedUniqueness.history_kernel_and_admission
++theorem history_kernel_and_admission {compact : Bool} {Index : Type*}
++    (history : ℕ → State compact Index) (returned : ℕ → Kernel)
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1))) (n : ℕ) :
++    returned n = kernel compact 3 ∧ GluedAdmitted compact Index (history n) :=
++  ⟨(exact_return_and_admission (hstep n)).1, (hstep n).1⟩
++
++/-- Successive whole outputs, not merely kernel readouts, are forced by
++recursion. The proposed returned-kernel sequence is allowed to be arbitrary. -/
++-- Review role: MAIN | ConstructedUniqueness.history_eq_iterates
++theorem history_eq_iterates {compact : Bool} {Index : Type*}
++    {s : State compact Index} (history : ℕ → State compact Index)
++    (returned : ℕ → Kernel) (hzero : history 0 = s)
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1)))
++    (n : ℕ) : history n = ((gluedProposal compact Index).successor^[n]) s := by
++  induction n with
++  | zero => exact hzero
++  | succ n ih =>
++    have hout := congrArg Prod.snd
++      (output_unique (hstep n) (actual_output_satisfies (hstep n).1))
++    change history (n + 1) = _
++    rw [Function.iterate_succ_apply', ← ih]
++    exact hout
++
++/-- Two specified histories with the same initial state agree in both the
++entire state sequence and every returned kernel. -/
++-- Review role: MAIN | ConstructedUniqueness.histories_unique
++theorem histories_unique {compact : Bool} {Index : Type*}
++    (history other : ℕ → State compact Index) (returned otherReturned : ℕ → Kernel)
++    (hzero : history 0 = other 0)
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1)))
++    (hother : ∀ n, Specification (other n) (otherReturned n, other (n + 1))) :
++    history = other ∧ returned = otherReturned := by
++  constructor
++  · funext n
++    exact (history_eq_iterates history returned hzero hstep n).trans
++      (history_eq_iterates other otherReturned rfl hother n).symm
++  · funext n
++    exact (history_kernel_and_admission history returned hstep n).1.trans
++      (history_kernel_and_admission other otherReturned hother n).1.symm
++
++/-- The full recursive solution consists of its state history and returned
++kernel history. There is exactly one such solution for each admitted input. -/
++-- Review role: MAIN | ConstructedUniqueness.exists_unique_history
++theorem exists_unique_history {compact : Bool} {Index : Type*}
++    (s : State compact Index) (hs : GluedAdmitted compact Index s) :
++    ∃! h : (ℕ → State compact Index) × (ℕ → Kernel),
++      h.1 0 = s ∧ ∀ n, Specification (h.1 n) (h.2 n, h.1 (n + 1)) := by
++  let history := fun n => ((gluedProposal compact Index).successor^[n]) s
++  have hstep : ∀ n, Specification (history n) (kernel compact 3, history (n + 1)) := by
++    intro n
++    apply (specification_iff_actual_output _ _).mpr
++    exact ⟨DRK.RecursiveResponse.orbit_admitted (gluedProposal compact Index)
++      (gluedDomain compact Index) (glued_branch compact Index) hs n,
++      DRK.RecursiveResponse.orbit_output (gluedProposal compact Index)
++        (gluedDomain compact Index) (glued_branch compact Index) hs n⟩
++  refine ⟨(history, fun _ => kernel compact 3), ⟨rfl, hstep⟩, ?_⟩
++  intro h hh
++  have he := histories_unique h.1 history h.2 (fun _ => kernel compact 3) hh.1 hh.2 hstep
++  exact Prod.ext he.1 he.2
++
++/-- Coordinate transport of the complete initial state determines transport
++of every later specified state. Matching only anchors would not suffice. -/
++-- Review role: MAIN | ConstructedUniqueness.histories_transport
++theorem histories_transport {compact : Bool} {Index : Type*}
++    (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    (history other : ℕ → State compact Index) (returned otherReturned : ℕ → Kernel)
++    (hzero : other 0 = transportState compact Index U (history 0))
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1)))
++    (hother : ∀ n, Specification (other n) (otherReturned n, other (n + 1))) (n : ℕ) :
++    other n = transportState compact Index U (history n) := by
++  rw [history_eq_iterates other otherReturned hzero hother n,
++    history_covariant_of_specification U hU (hstep 0).1 n,
++    ← history_eq_iterates history returned rfl hstep n]
++
++private theorem state_eq {compact : Bool} {Index : Type*} {s t : State compact Index}
++    (hk : s.kernelIn = t.kernelIn) (hp : s.phase = t.phase)
++    (hd : s.direction = t.direction) (hc : s.content = t.content) : s = t := by
++  cases s
++  cases t
++  cases hk
++  cases hp
++  cases hd
++  cases hc
++  rfl
++
++/-- The uniquely computed frame change identifies whole admitted states
++exactly when it also transports every indexed section. Frame data alone do
++not erase or identify different carried section content. -/
++-- Review role: MAIN | ConstructedUniqueness.state_eq_frame_transport_iff
++theorem state_eq_frame_transport_iff {compact : Bool} {Index : Type*}
++    {s t : State compact Index} (hs : GluedAdmitted compact Index s)
++    (ht : GluedAdmitted compact Index t) :
++    let U := coordinateChange s.phase s.direction t.phase t.direction
++    t = transportState compact Index U s ↔
++      ∀ i, t.content i = sectionTransport compact U (s.content i) := by
++  dsimp only
++  constructor
++  · intro he i
++    exact congrArg (fun x : State compact Index => x.content i) he
++  · intro hc
++    have hU := coordinateChange_unitary hs.2.1 hs.2.2 ht.2.1 ht.2.2
++    have ha := transportState_admitted compact Index _ hU hs
++    apply state_eq (ht.1.trans ha.1.symm)
++    · exact (coordinateChange_det hs.2.1 hs.2.2 ht.2.2).symm
++    · exact (coordinateChange_anchor hs.2.1 hs.2.2).symm
++    · exact funext hc
++
++/-- Two specified histories whose input sections match under the unique
++carried-frame change agree under that SAME matrix at every later event.
++The returned kernels and renewed admission are supplied by the specification. -/
++-- Review role: MAIN | ConstructedUniqueness.histories_frame_equivalent
++theorem histories_frame_equivalent {compact : Bool} {Index : Type*}
++    (history other : ℕ → State compact Index) (returned otherReturned : ℕ → Kernel)
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1)))
++    (hother : ∀ n, Specification (other n) (otherReturned n, other (n + 1)))
++    (hcontent : ∀ i, (other 0).content i = sectionTransport compact
++      (coordinateChange (history 0).phase (history 0).direction
++        (other 0).phase (other 0).direction) ((history 0).content i)) (n : ℕ) :
++    other n = transportState compact Index
++      (coordinateChange (history 0).phase (history 0).direction
++        (other 0).phase (other 0).direction) (history n) := by
++  have hs := (hstep 0).1
++  have ht := (hother 0).1
++  exact histories_transport _ (coordinateChange_unitary hs.2.1 hs.2.2 ht.2.1 ht.2.2)
++    history other returned otherReturned
++    ((state_eq_frame_transport_iff hs ht).mpr hcontent) hstep hother n
++
++end Drk.FPL.ConstructedUniqueness
+--- a/Drk/Papers/NoFreeParameters.lean
++++ b/Drk/Papers/NoFreeParameters.lean
+@@ -89,3 +89,5 @@
+ import Drk.Papers.NoFreeParameters.KernelEvaluationNaturality
+ import Drk.Papers.NoFreeParameters.ConstructedSelection
+ import Drk.Papers.NoFreeParameters.ReproductiveSpecificationSymmetry
++import Drk.Papers.NoFreeParameters.CarriedFrameEquivalence
++import Drk.Papers.NoFreeParameters.ConstructedUniqueness
+--- a/checks/CarriedFrameEquivalenceChecks.lean
++++ b/checks/CarriedFrameEquivalenceChecks.lean
+@@ -0,0 +1,47 @@
++import Drk.Papers.NoFreeParameters.CarriedFrameEquivalence
++
++noncomputable section
++open Drk.FPL Drk.FPL.CarriedFrameEquivalence
++open CarriedAnchorFrame GlobalReturnSuccessor
++
++#print axioms coordinateChange_frame
++#print axioms coordinateChange_unitary
++#print axioms coordinateChange_anchor
++#print axioms coordinateChange_det
++#print axioms frame_unitary_covariance
++#print axioms coordinateChange_unique
++#print axioms existsUnique_coordinateChange
++#print axioms sharedReturn_coordinateChange
++#print axioms coordinateChange_self
++#print axioms coordinateChange_comp
++
++-- Equal carried determinant phases make this coordinate change determinant
++-- one. A differing frame phase is transported by det(U), not confused with
++-- the determinant of the reproductive return.
++example {δ : ℂ} {u v : Vec} (hδ : ‖δ‖ = 1)
++    (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hv : ∑ i, Complex.normSq (v i) = 1) :
++    (coordinateChange δ u δ v).det = 1 := by
++  have hδ0 : δ ≠ 0 := by
++    intro hz
++    simp [hz] at hδ
++  exact mul_right_cancel₀ hδ0
++    ((coordinateChange_det hδ hu hv).trans (one_mul δ).symm)
++
++-- Phase changes with the same anchor are still a definite frame change.
++-- The source and target return matrices transform under exactly that U.
++example {δ η : ℂ} {u : Vec} (hδ : ‖δ‖ = 1) (hη : ‖η‖ = 1)
++    (hu : ∑ i, Complex.normSq (u i) = 1) :
++    (coordinateChange δ u η u).mulVec u = u ∧
++      (coordinateChange δ u η u).det * δ = η ∧
++      sharedReturn η u = coordinateChange δ u η u * sharedReturn δ u *
++        (coordinateChange δ u η u).conjTranspose :=
++  ⟨coordinateChange_anchor hδ hu, coordinateChange_det hδ hu hu,
++    sharedReturn_coordinateChange hδ hu hη hu⟩
++
++-- A change of frames and its reverse cancel without a projective scalar.
++example {δ η : ℂ} {u v : Vec} (hδ : ‖δ‖ = 1) (hη : ‖η‖ = 1)
++    (hu : ∑ i, Complex.normSq (u i) = 1)
++    (hv : ∑ i, Complex.normSq (v i) = 1) :
++    coordinateChange η v δ u * coordinateChange δ u η v = 1 := by
++  rw [coordinateChange_comp δ η δ u v u hη hv, coordinateChange_self hδ hu]
+--- a/checks/ConstructedUniquenessChecks.lean
++++ b/checks/ConstructedUniquenessChecks.lean
+@@ -0,0 +1,112 @@
++import Drk.Papers.NoFreeParameters.ConstructedUniqueness
++
++noncomputable section
++open Drk.FPL Drk.FPL.ConstructedUniqueness
++open GlobalReturnSuccessor IntrinsicPhaseSuccessor ReproductiveSpecificationSymmetry
++open ActualSuccessorCovariance KernelJetCarrier CarriedAnchorFrame
++open CarriedFrameEquivalence
++
++#print axioms rule_eq_actual
++#print axioms exists_unique_rule
++#print axioms history_kernel_and_admission
++#print axioms history_eq_iterates
++#print axioms histories_unique
++#print axioms exists_unique_history
++#print axioms histories_transport
++#print axioms state_eq_frame_transport_iff
++#print axioms histories_frame_equivalent
++
++private theorem nonreal_frame_change :
++    coordinateChange 1 (![1, 0] : Vec) Complex.I (![0, 1] : Vec) =
++      !![0, -Complex.I; 1, 0] := by
++  ext i j
++  fin_cases i <;> fin_cases j <;>
++    norm_num [coordinateChange, frame, companion, Matrix.mul_apply, Fin.sum_univ_two]
++
++-- The uniquely determined coordinate change must retain a non-real carried
++-- phase. It cannot silently restrict all frame changes to determinant one.
++example (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.conjTranspose * U = 1)
++    (hanchor : U.mulVec (![1, 0] : Vec) = ![0, 1]) (hphase : U.det = Complex.I) :
++    U = !![0, -Complex.I; 1, 0] := by
++  have h := coordinateChange_unique (δ := (1 : ℂ))
++    (u := (![1, 0] : Vec)) (by norm_num)
++    (by norm_num [Fin.sum_univ_two]) U hU hanchor (by simpa using hphase)
++  exact h.trans nonreal_frame_change
++
++private def zeroContentSeed (compact : Bool) : State compact Unit :=
++  seedState compact Unit 1 ![1, 0]
++
++private theorem zeroContentSeed_admitted (compact : Bool) :
++    GluedAdmitted compact Unit (zeroContentSeed compact) := by
++  refine ⟨rfl, ?_, ?_⟩
++  · norm_num [zeroContentSeed, seedState]
++  · norm_num [zeroContentSeed, seedState, Fin.sum_univ_two]
++
++-- Complete zero-content seeds with different anchors and carried phases have
++-- histories related by one fixed, explicitly non-real coordinate change.
++example (compact : Bool) (history other : ℕ → State compact Unit)
++    (returned otherReturned : ℕ → Kernel)
++    (hzero : history 0 = zeroContentSeed compact)
++    (hotherzero : other 0 = seedState compact Unit Complex.I ![0, 1])
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1)))
++    (hother : ∀ n, Specification (other n) (otherReturned n, other (n + 1)))
++    (n : ℕ) :
++    other n = transportState compact Unit !![0, -Complex.I; 1, 0] (history n) := by
++  have hcontent : ∀ i, (other 0).content i = sectionTransport compact
++      (coordinateChange (history 0).phase (history 0).direction
++        (other 0).phase (other 0).direction) ((history 0).content i) := by
++    intro i
++    rw [hzero, hotherzero]
++    apply Subtype.ext
++    rfl
++  have he := histories_frame_equivalent history other returned otherReturned
++    hstep hother hcontent n
++  simpa only [hzero, hotherzero, zeroContentSeed, seedState, nonreal_frame_change] using he
++
++-- Any proposed history of this seed must move the complete state, while both
++-- its returned kernel and its successor's internal kernel remain exactly K.
++-- The returned-kernel sequence is arbitrary in the hypotheses, on both signs.
++example (compact : Bool) (history : ℕ → State compact Unit) (returned : ℕ → Kernel)
++    (hzero : history 0 = zeroContentSeed compact)
++    (hstep : ∀ n, Specification (history n) (returned n, history (n + 1))) :
++    (history 1).direction = ![0, -1] ∧ history 1 ≠ history 0 ∧
++      returned 0 = kernel compact 3 ∧ (history 1).kernelIn = kernel compact 3 := by
++  have hd : (history 1).direction = ![0, -1] := by
++    rw [history_eq_iterates history returned hzero hstep 1]
++    change (sharedReturn (1 : ℂ) (![1, 0] : Vec)).mulVec ![1, 0] = _
++    rw [own_direction (by norm_num [Fin.sum_univ_two])]
++    funext i
++    fin_cases i <;> norm_num [companion]
++  refine ⟨hd, ?_, (history_kernel_and_admission history returned hstep 0).1,
++    (history_kernel_and_admission history returned hstep 1).2.1⟩
++  intro he
++  have hcoordinate := congrArg (fun s : State compact Unit => s.direction 0) he
++  rw [hzero] at hcoordinate
++  change (history 1).direction 0 = 1 at hcoordinate
++  rw [hd] at hcoordinate
++  norm_num at hcoordinate
++
++private def originSection (compact : Bool) : sectionSpan compact :=
++  ⟨kernelSection compact 3 (0 : Vec), Submodule.subset_span ⟨0, rfl⟩⟩
++
++private def markedSeed (compact : Bool) : State compact Unit :=
++  { zeroContentSeed compact with content := fun _ => originSection compact }
++
++private theorem markedSeed_admitted (compact : Bool) :
++    GluedAdmitted compact Unit (markedSeed compact) :=
++  zeroContentSeed_admitted compact
++
++-- The same valid frame does not erase arbitrary section content. These two
++-- admitted states are never coordinate-equivalent, even for arbitrary U.
++example (compact : Bool) :
++    GluedAdmitted compact Unit (zeroContentSeed compact) ∧
++    GluedAdmitted compact Unit (markedSeed compact) ∧
++    (zeroContentSeed compact).phase = (markedSeed compact).phase ∧
++    (zeroContentSeed compact).direction = (markedSeed compact).direction ∧
++    ∀ U : Matrix (Fin 2) (Fin 2) ℂ,
++      transportState compact Unit U (zeroContentSeed compact) ≠ markedSeed compact := by
++  refine ⟨zeroContentSeed_admitted compact, markedSeed_admitted compact, rfl, rfl, ?_⟩
++  intro U he
++  have hc := congrArg (fun s : State compact Unit => (s.content () : Section) 0) he
++  change (0 : ℂ) = kernel compact 3 0 0 at hc
++  cases compact <;> norm_num [kernel, overlap] at hc
+--- a/scripts/check_lean_axioms.py
++++ b/scripts/check_lean_axioms.py
+@@ -114,7 +114,9 @@
+                        ("checks/KernelEvaluationNaturalityChecks.lean", 17),
+                        ("checks/ConstructedSelectionChecks.lean", 4),
+                        ("checks/SpecificationSymmetryChecks.lean", 8),
+-                       ("checks/ReproductiveSpecificationSymmetryChecks.lean", 12)]
++                       ("checks/ReproductiveSpecificationSymmetryChecks.lean", 12),
++                       ("checks/CarriedFrameEquivalenceChecks.lean", 10),
++                       ("checks/ConstructedUniquenessChecks.lean", 9)]
+ 
+ 
+ def check_one(check):
+--- a/papers/no-free-parameters/lean.md
++++ b/papers/no-free-parameters/lean.md
+@@ -1,4 +1,99 @@
+ # FPL Lean map
++
++October 7, unique rule, unique history, and carried-frame equivalence:
++[ConstructedUniqueness](../../Drk/Papers/NoFreeParameters/ConstructedUniqueness.lean)
++and [CarriedFrameEquivalence](../../Drk/Papers/NoFreeParameters/CarriedFrameEquivalence.lean)
++extend the constructed selection result in the three requested directions.
++The full generating specification below remains the same; no datum fields or
++new selection assumptions are introduced. Fix a kernel sign and indexed-content
++type, write D for the admitted states, and C(s,y) for that specification.
++
++**Unique rule.** `exists_unique_rule` proves
++
++\[
++ \exists! F:D\longrightarrow(\mathcal K\times\mathcal S),\qquad
++ \forall s\in D,\ C(s,F(s)).
++\]
++
++English: there is exactly one complete output rule satisfying the defining
++equations on the admitted domain. `rule_eq_actual` identifies every such rule
++with the implemented output at each admitted input. This does not constrain
++how an arbitrary function is defined on non-admitted inputs.
++
++**Unique recursive history.** `history_eq_iterates`,
++`history_kernel_and_admission`, and `exists_unique_history` prove
++
++\[
++ \Sigma_0=s\ \land\
++ \forall r\in\mathbb N,\ C(\Sigma_r,(K_r,\Sigma_{r+1}))
++ \ \Longrightarrow\
++ \forall r,\quad K_r=K,\quad\Sigma_r\in D,\quad\Sigma_r=\operatorname{next}^{r}(s).
++\]
++
++For every admitted initial state, existence and uniqueness are packaged as
++
++\[
++ \forall s\in D,\quad \exists!\bigl((\Sigma_r)_{r\in\mathbb N},(K_r)_{r\in\mathbb N}\bigr),
++ \quad\Sigma_0=s\ \land\ \forall r,\ C(\Sigma_r,(K_r,\Sigma_{r+1})).
++\]
++
++English: both the whole-state sequence and every returned kernel are uniquely
++determined by the initial admitted state. The proposed sequence K_r is arbitrary
++in the hypotheses; its exactness is derived. No equality between successive
++whole states is imposed. Existence comes from the already proved reproductive
++branch, and uniqueness follows by induction using complete output uniqueness.
++
++**Unique coordinate change of the carried frames.** For unit anchors u_1,u_2
++and unit carried phases delta_1,delta_2, let
++
++\[
++ B_j=[u_j,\mu_{\delta_j}(u_j)],\qquad U=B_2B_1^\dagger.
++\]
++
++`existsUnique_coordinateChange` and `sharedReturn_coordinateChange` establish
++
++\[
++ U^\dagger U=I,\qquad Uu_1=u_2,\qquad \det(U)\delta_1=\delta_2,
++ \qquad Q_2=UQ_1U^\dagger.
++\]
++
++English: exactly one unitary matrix transports the anchor and its carried
++determinant phase between these frames; the companion need not be supplied
++independently. That same matrix conjugates the reproductive return. Its
++determinant transports the frame phase and need not equal one when the two
++frame phases differ. The reproductive return's determinant remains one.
++Identity and composition laws hold exactly, without a projective multiplier.
++
++`state_eq_frame_transport_iff` states the necessary whole-state comparison:
++for this calculated U, two admitted states coincide under coordinate transport
++if and only if every indexed section also matches under the same transport.
++For two histories satisfying C at every event, `histories_frame_equivalent`
++then proves
++
++\[
++ \Sigma^{(2)}_0=U\cdot\Sigma^{(1)}_0
++ \ \Longrightarrow\
++ \forall r,\quad\Sigma^{(2)}_r=U\cdot\Sigma^{(1)}_r.
++\]
++
++English: the same coordinate change identifies the complete histories, with
++all content retained. Different content on an identical frame is not erased
++by this theorem. Regression examples check both a genuinely changing state
++with exact kernel return and two identical-frame states whose different
++content prevents coordinate equivalence.
++
++Status: **proved for the existing complete constructed specification**, separately
++for each kernel sign. This strengthens uniqueness within that construction;
++it does not classify arbitrary abstract DRK rules, identify distinct initial
++contents, select one kernel sign, or add a dimension-one exclusion to the
++existing n >= 2 selection theorem.
++
++Validation: targeted compilation and `PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4
++make check` passed: 110 check files, 1,223 dependency reports, all four
++exact-arithmetic suites, and 3,179 build jobs. All 19 new public theorems
++are audited and use only standard axioms. No proof sources changed during
++verification. See the
++[verification record](../../checks/constructed-uniqueness-verification.json).
+ 
+ October 7, symmetry of the defining specification, then of its unique output:
+ [ReproductiveSpecificationSymmetry](../../Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean)

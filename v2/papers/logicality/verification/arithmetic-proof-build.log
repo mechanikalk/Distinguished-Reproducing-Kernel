@@ -1,0 +1,120 @@
+✔ [3053/3055] Built Drk.Papers.Logicality.NativeArithmetic (25s)
+✔ [3054/3055] Built Drk.Papers.Logicality.ArithmeticCoding (47s)
+✖ [3055/3055] Building Drk.Papers.Logicality.ArithmeticProofChecking (40s)
+trace: .> LEAN_PATH=/Users/socrates/projects/physics/fpl/v2/.lake/packages/Cli/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/batteries/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/Qq/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/aesop/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/importGraph/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/plausible/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/packages/mathlib/.lake/build/lib/lean:/Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean /Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean -DwarningAsError=true /Users/socrates/projects/physics/fpl/v2/Drk/Papers/Logicality/ArithmeticProofChecking.lean -o /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/Drk/Papers/Logicality/ArithmeticProofChecking.olean -i /Users/socrates/projects/physics/fpl/v2/.lake/build/lib/lean/Drk/Papers/Logicality/ArithmeticProofChecking.ilean -c /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/Drk/Papers/Logicality/ArithmeticProofChecking.c --setup /Users/socrates/projects/physics/fpl/v2/.lake/build/ir/Drk/Papers/Logicality/ArithmeticProofChecking.setup.json --json
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:89:11: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  some e =
+    match inferAProof p, fun e => pure (e.2, e.1) with
+    | none, x => none
+    | some a, f => f a
+at case `Eq.refl`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:95:11: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  some e =
+    match inferAProof p, fun e => do
+      let f ← inferAProof q
+      if e.2 = f.1 then some (e.1, f.2) else none with
+    | none, x => none
+    | some a, f => f a
+at case `Eq.refl`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:105:11: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  some e =
+    match inferAProof p, fun e => do
+      let f ← inferAProof q
+      pure (e.1.plus f.1, e.2.plus f.2) with
+    | none, x => none
+    | some a, f => f a
+at case `Eq.refl`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:111:11: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  some e =
+    match inferAProof p, fun e => do
+      let f ← inferAProof q
+      pure (e.1.times f.1, e.2.times f.2) with
+    | none, x => none
+    | some a, f => f a
+at case `Eq.refl`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:117:11: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  some e =
+    match inferAProof p, fun e => pure (substituteEquation i a e) with
+    | none, x => none
+    | some a, f => f a
+at case `Eq.refl`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:88:28: This simp argument is unused:
+  Option.bind_eq_some_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵e̵q̵_̵s̵o̵m̵e̵_̵i̵f̵f̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:88:53: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, Option.bind_eq_some_iff,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:94:28: This simp argument is unused:
+  Option.bind_eq_some_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof,̵ ̵O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵e̵q̵_̵s̵o̵m̵e̵_̵i̵f̵f̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:104:28: This simp argument is unused:
+  Option.bind_eq_some_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵e̵q̵_̵s̵o̵m̵e̵_̵i̵f̵f̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:104:53: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, Option.bind_eq_some_iff,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:110:28: This simp argument is unused:
+  Option.bind_eq_some_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵e̵q̵_̵s̵o̵m̵e̵_̵i̵f̵f̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:110:53: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, Option.bind_eq_some_iff,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:116:28: This simp argument is unused:
+  Option.bind_eq_some_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵e̵q̵_̵s̵o̵m̵e̵_̵i̵f̵f̵,̵ ̵Option.some.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:116:53: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [inferAProof, Option.bind_eq_some_iff,̵ ̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Drk/Papers/Logicality/ArithmeticProofChecking.lean:223:16: Application type mismatch: The argument
+  he
+has type
+  decodeEquation eCode = some e
+but is expected to have type
+  some e = some e
+in the application
+  And.intro he
+error: Lean exited with code 1
+Some required targets logged failures:
+- Drk.Papers.Logicality.ArithmeticProofChecking
+error: build failed

@@ -1,0 +1,141 @@
+COUPLED REPRODUCTIVE TRANSPORT ON THE ACTUAL SECTION CARRIER
+2026-10-25
+
+1. Sources and operator conventions
+-----------------------------------
+The unchanged paper copy contains:
+
+  Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean
+    Specification; specification_iff_actual_output;
+    specification_iff_presentation_limit.
+
+  Drk/Papers/NoFreeParameters/SuccessiveReturnEvaluation.lean
+    actual_two_content; actual_four_successors.
+
+Specification gives the unique companion, retains the coefficients of each
+finite section expansion, and sends each label through the same Q. The
+same Q regenerates at the successor. It supplies R^4=I for arbitrary
+admitted section content. The common-limit clause is equivalent to that
+same output, and does not add a boost-duration or spectral-fixedness law.
+
+In coordinates choose
+
+  Q=[[0,1],[-1,0]],    r=diag(Q,1),
+  Rf(z)=f(Q^(-1)z),
+  g1(t)=[[c,0,s],[0,1,0],[s,0,c]], c=cosh t, s=sinh t,
+  U1(t)=pi(g1(t))=exp(i t Hb).
+
+The representation pi is the holomorphic Jacobian pullback of the inverse
+projective map. It is a homomorphism, so pi(g h)=pi(g)pi(h). In particular
+pi(r)=R and the following finite matrix products give operator identities
+on the whole section space. All boosts considered below are the previously
+specified geometric kernel symmetries. No arithmetic lattice is used.
+
+2. Covariant frame transport closes by a telescope
+-------------------------------------------------
+Let V_j be unitary identifications of a reference carrier with the carrier
+at event j. The covariant event map between these carriers is
+
+  T_j=V_(j+1) R V_j^(-1).
+
+All intermediate identifications cancel in chronological composition:
+
+  T_3 T_2 T_1 T_0 = V_4 R^4 V_0^(-1) = V_4 V_0^(-1).  (2)
+
+When V_4=V_0, every section returns. These V_j may be chosen from the
+boost group, but (2) is simply change-of-frame covariance; it is not four
+additional physical boost advances. Simultaneously conjugating the
+signed return S and the energy H0 by V also preserves the signed trace:
+
+  Tr[(V S V^(-1)) exp(-t V H0 V^(-1))]
+       =Tr[S exp(-t H0)].                              (3)
+
+For t>0, trace class and unitary invariance justify (3). It preserves the
+native heat readout with no additional spectral equation.
+
+3. Advance along the actual carried axis
+----------------------------------------
+The entering anchor at event j is Q^j u. A boost along that axis is
+
+  U_j(t_j)=R^j U1(t_j) R^(-j).
+
+For the specified order 'boost, then return', the step is
+
+  B_j=R U_j(t_j)=R^(j+1) U1(t_j) R^(-j).
+
+Consequently the full four-event transport is
+
+  M_t=B_3 B_2 B_1 B_0
+     =R^4 U1(t3) U1(t2) U1(t1) U1(t0)
+     =U1(T),          T=t0+t1+t2+t3.                  (4)
+
+For four equal durations, M_t=U1(4t). The rotations have not been omitted:
+they cancel exactly between successive carried-axis identifications.
+
+The native boost spectral representation sends Hb to multiplication
+by gamma in the channels l=0,1,..., with measures
+
+  dnu_(l+3)(gamma)=2^(l+1)/(pi Gamma(l+3))
+                     |Gamma((l+3-i gamma)/2)|^2 dgamma.
+
+Each is absolutely continuous. Fixedness of (4) is exactly
+
+  (exp(i T gamma)-1)h_l(gamma)=0 almost everywhere.
+
+If T=0, all sections match. If T!=0, the scalar factor vanishes only
+on gamma=2pi k/T, k an integer. This is a measure-zero set in every channel,
+so there is no nonzero Hilbert-space fixed section. Generalized frequency
+states are different: their matching grid is exactly the displayed grid.
+
+This is a statement about the specified added boost schedule, not a failure
+of the original reproductive construction. The actual R-only successor has
+nonzero admitted content and closes after four events. To replace it by (4)
+as a physical law would require identifying that schedule with its data.
+
+4. Repeating a fixed-axis boost produces a commutator
+-----------------------------------------------------
+For comparison keep the same laboratory boost axis at all four steps:
+
+  W(t)=R U1(t).
+
+Set g2(t)=[[1,0,0],[0,c,s],[0,s,c]], U2(t)=pi(g2(t)). The exact conjugacies
+are r g1(t) r^(-1)=g2(-t) and r^2 g1(t) r^(-2)=g1(-t). Expanding the
+fourth power gives the noncommuting loop
+
+  W(t)^4=U2(-t) U1(-t) U2(t) U1(t).                   (5)
+
+The order in (5) matters. Opposite boosts cannot be canceled across the
+intervening boost on the other axis.
+
+The homogeneous one-step matrix is
+
+  A(t)=r g1(t)=[[0,1,0],[-c,0,-s],[s,0,c]],
+  det(x I-A)=(x-1)[x^2+(1-c)x+1],
+  tr(A^4)=(c-1)^4-4(c-1)^2+3.                        (6)
+
+For 1<=c<3 its eigenvalues are 1, exp(i theta), exp(-i theta), where
+2cos(theta)=c-1. The eigenvector for eigenvalue 1 has negative signature
+for diag(1,1,-1): one may take (s,s,-(c+1)), whose squared signature is
+(c+1)(c-3). Thus A is conjugate in SU(2,1) to a compact rotation fixing an
+interior point. On the corresponding Bergman monomials, W^4 has phases
+exp(+-4i theta(m-n)); the sign depends on which eigenvector labels the
+first coordinate. In particular the modes m=n are fixed for every t in
+this interval. Fixed-mode existence does not select isolated t values.
+
+For c>3 the two roots are exp(a),exp(-a), with 2cosh a=c-1. The 1-eigenvector
+now has positive signature. The operator is conjugate to a nonzero boost;
+its fourth power has the absolutely continuous boost realization and no
+nonzero L2 fixed section. At c=3, A has a nontrivial unipotent degeneration;
+the present calculation records that endpoint without inferring its
+Hilbert fixed-space structure from the repeated eigenvalue alone.
+
+These are matching calculations for an explicitly specified product on
+the same carrier. Neither composition (4) nor (5) inserts a zeta zero list.
+
+Scope
+-----
+These products keep the full kernel action and distinguish covariant frame
+transport, transport along the carried axis, and a repeated fixed lab axis.
+Their differences are calculated from the native matrices. They do not
+add an admission condition or an arithmetic matching parameter. The exact
+heat-probed signed product is retained in coupled-signed-matching.txt.

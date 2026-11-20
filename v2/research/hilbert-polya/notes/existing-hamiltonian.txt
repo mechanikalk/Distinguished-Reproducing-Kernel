@@ -1,0 +1,62 @@
+FORMAL RESPONSE GENERATOR AND NATIVE EVENT HAMILTONIAN
+2026-10-25
+
+1. The existing formal response generator, retained by this port
+
+Original source root:
+/Users/socrates/projects/physics/fpl/papers/riemann-hypothesis/
+
+root-packet-proof/lean/KernelRootConstruction.lean defines the Euler derivative,
+bandCasimir, and the recursively calculated normalized radial response.
+spectral-compatibility-proof/AlgebraicClosure.lean:192-257 packages that actual
+differential expression as kernelResponseCasimir and defines
+
+  D(F,G) = (G,(C F + F)/4),     4 D^2 - I = C direct-sum C.
+
+Here s is the formal response coordinate in the differential equation.
+The response jet is (F_s,(s-1/2)F_s), and its D-eigenvalue is s-1/2.
+This coordinate has not been identified with an arithmetic argument.
+The source proves normalized uniqueness, recursive response, and distinguishability
+of the reciprocal labels. This port preserves these definitions and proofs in
+HilbertPolya/ResponseJet.lean, with only namespace/import changes and extraction
+of the Casimir polynomial 4s(s-1) from SpectralCompatibility.lean.
+
+spectral-compatibility-proof/JointKernelCharacteristic.lean restricts D to an
+actual Casimir eigenresponse. The port in HilbertPolya/JointKernelCharacteristic.lean
+retains its action identification and the injective normalized response embedding:
+
+  D_mu = [[0,1],[(mu+1)/4,0]],
+  det((s-1/2)I-D_mu) = (s-1/2)^2-(mu+1)/4.
+
+For mu=-1-4 tau^2 this is (s-1/2)^2+tau^2. The corresponding formal
+Hamiltonian convention H=-iD gives H^2=-(C+I)/4. These facts already existed;
+there is no need to invent another operator expression for that target.
+
+Scope: PowerSeries identities and finite-dimensional band determinants, not a
+Hilbert completion or a self-adjoint domain. In particular D_mu is not generally
+skew-Hermitian for the unweighted standard inner product. The finite frequencies
+in the product theorem remain explicit inputs. The port deliberately omits the
+large arithmetic-root-indexed import chain, while retaining the actual radial
+differential expression and its unique normalized solution.
+
+2. Independent energy realization
+----------------------------------
+ResponseEnergyRealization retains the finite-band energy inner product and
+its Hermitian first-order matrix. Its spectral values come from the supplied
+Casimir band. This is an independent ODE/energy calculation; it does not
+identify that band with the spectrum of the kernel's geometric boost.
+
+3. Operators supplied by the maintained kernel
+-----------------------------------------------
+The finite carried return has Q*=-Q and Q^2=-I. Thus H_evt=(pi/2)iQ is
+Hermitian and exp(-i H_evt)=Q. Its square is (pi^2/4)I.
+
+The noncompact kernel also carries its weighted geometric boost U(t), with
+H_b=-i[(z1^2-1)partial_1+z1 z2 partial_2+3z1]. Its vacuum coefficient is
+sech(t)^3 and its cyclic spectral measure is
+
+ dnu_3(gamma)=(1+gamma^2)/(4 cosh(pi gamma/2)) dgamma.
+
+These are different operators on stated carriers. The formal response jet,
+finite event logarithm, and geometric boost are retained with those exact
+scopes. No equality of their global realizations is asserted.

@@ -1,0 +1,13 @@
+import HilbertPolya.NoncompactMomentResolvent
+
+open HilbertPolya.NoncompactMomentResolvent
+
+#print axioms responseMoment_differentiable
+#print axioms responseMoment_continuous
+#print axioms simple_zero_quotient_limit
+#print axioms boundary_root_momentQuotient_residue
+#print axioms boundary_root_positive_residue
+#print axioms boundary_root_casimir_momentQuotient_residue
+#print axioms forcedResponse_endpoint
+#print axioms forcedResponse_equation
+#print axioms momentQuotient_eq_forcedResponse_pairing

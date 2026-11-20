@@ -1,0 +1,192 @@
+ACTUAL RETURN IN THE NATIVE BOOST REALIZATION
+2026-10-25
+
+The actual return and weighted kernel boost act on the same section
+Hilbert space. The following calculation gives their full channel action
+in the native vacuum-normalized spectral representation, without changing
+that normalization to introduce a scalar reflection phase.
+
+1. Start with the maintained kernel and actual return
+----------------------------------------------------
+Use K(z,w)=(1-z dot conjugate(w))^(-3) on the unit ball in C^2 and the
+canonical carried frame Q(z1,z2)=(z2,-z1). The actual section return is
+
+  R f(z1,z2)=f(-z2,z1),     R k_w=k_(Qw),     R^4=I.
+
+For another admitted carried frame, conjugate this calculation by its
+calculated unitary frame. The prior Lean endpoints identify this section
+return with the specified reproductive event, including regeneration of Q.
+
+Choose the geometric boost along the carried first axis. With c=cosh(t),
+s=sinh(t), its label action and automorphy factor are
+
+  phi_t(z)=((c z1+s)/(s z1+c), z2/(s z1+c)),
+  d_t(z)=s z1+c.
+
+Direct substitution in K gives
+
+  K(phi_t(z),phi_t(w))=d_t(z)^3 conjugate(d_t(w))^3 K(z,w).
+
+Consequently the same-kernel unitary group is
+
+  U1(t)f(z)=d_(-t)(z)^(-3) f(phi_(-t)(z)),
+  U1(t)k_w=conjugate(d_t(w))^(-3) k_(phi_t(w)).
+
+This is a calculated noncompact symmetry along a carried axis; the discrete
+successor R is not being redefined to equal U1(t). Differentiation on the
+polynomial core yields
+
+  B1=(z1^2-1) partial_1+z1 z2 partial_2+3 z1,
+  H1=-i B1,                  U1(t)=exp(i t H1).
+
+The representation uses the normalized Bergman kernel, so the coefficient
+3 is its degree. No arithmetic scaling parameter was inserted.
+
+2. The native conjugacy fixes how the two operators fit together
+---------------------------------------------------------------
+Let U2 be the boost along the second axis with the analogous convention.
+The actual coordinate rotation gives
+
+  R U1(t) R^(-1)=U2(-t),
+  R^2 U1(t) R^(-2)=U1(-t).
+
+Differentiating the latter group identity, with its inherited domain
+preservation, gives R^2 H1=-H1 R^2. The operators are already distinct on
+the vacuum:
+
+  R H1(1)=3 i z2,       H1 R(1)=-3 i z1.
+
+Thus this R cannot be a scalar spectral function of this H1, such as
+exp(i t0 H1). Scalar functional calculus would commute with H1 and preserve
+its domain. This conclusion concerns these two explicitly calculated
+operators; it is not an exclusion of DRK reproduction or of another
+arithmetic construction.
+
+3. Full dilation coordinates, derived from the same monomials
+------------------------------------------------------------
+The kernel gives the normalized monomial basis
+
+  e_(m,ell)=sqrt((m+ell+2)!/(2 m! ell!)) z1^m z2^ell,
+  f_(m,ell)=(-i)^m e_(m,ell).
+
+For each transverse degree ell put p=ell+3. The boost Hamiltonian has the
+Jacobi action
+
+  H1 f_(m,ell)=sqrt((m+1)(m+p)) f_(m+1,ell)
+                +sqrt(m(m+p-1)) f_(m-1,ell).
+
+The reciprocal off-diagonal coefficients have divergent sum, giving
+essential self-adjointness on finite sequences. The cyclic coefficient
+of f_(0,ell) is sech^p(t). Its Fourier spectral measure is
+
+  dnu_p(gamma)=2^(p-2)/(pi Gamma(p))
+                |Gamma((p-i gamma)/2)|^2 dgamma.
+
+Let p_m^(p) be the real orthonormal polynomials for this measure, fixed by
+p_0=1, p_(-1)=0 and the displayed Jacobi recurrence. The unitary transform
+S sends f_(m,ell) to p_m^(ell+3) in channel ell. In these coordinates
+
+  H1 h_ell(gamma)=gamma h_ell(gamma),
+  domain(H1)={h: sum_ell integral gamma^2 |h_ell|^2 dnu_(ell+3)<infinity}.
+
+Every original monomial occurs once. In particular there is one vacuum,
+not a separate copy for each of the two geometric axes.
+
+The actual quarter pullback exchanges the two indices:
+
+  R f_(m,ell)=i^(m+ell) f_(ell,m).
+
+It follows that the complete return in dilation coordinates is
+
+  (Rhat h)_k(gamma)=sum_(ell>=0) i^(k+ell) p_ell^(k+3)(gamma)
+      integral p_k^(ell+3)(eta) h_ell(eta) dnu_(ell+3)(eta).
+
+The expression is first proved on finite monomial sums and then extended
+by the unitary coefficient permutation. The sum converges in Hilbert norm;
+no pointwise convergence of the infinite kernel sum is asserted.
+
+The full spectral matching equation is therefore lambda h=Rhat h. For
+general Hilbert-space amplitudes the component identities hold almost
+everywhere, or equivalently as equalities of L^2 classes.
+Its square is particularly simple, because p_m^p(-gamma)=(-1)^m p_m^p(gamma):
+
+  (Rhat^2 h)_ell(gamma)=(-1)^ell h_ell(-gamma),
+  (-1)^ell h_ell(-gamma)=lambda^2 h_ell(gamma).
+
+The second equation is necessary half-return matching. The full quarter
+equation above additionally couples channels and distinguishes lambda
+from -lambda. It must not be replaced by its square alone.
+
+4. Explicit dilation-generated sections in all four matching sectors
+--------------------------------------------------------------------
+Put r=tanh(t), m=sech^3(t). The actual boosted vacuum is exactly
+
+  h_t=U1(t)1=m k_(r,0).
+
+For lambda^4=1 define the return projector and its applied section by
+
+  Pi_lambda=(1/4) sum_(j=0)^3 lambda^(-j) R^j,
+  f_(lambda,t)=Pi_lambda U1(t)1.
+
+This is a sum of four original kernel sections, with no new closure
+condition. For t!=0 each f_(lambda,t) is nonzero and R f=lambda f.
+
+The coherent spectral transform, obtained from the monomial generating
+function, is
+
+  (S k_w)_ell(gamma)=C_ell conjugate(w2)^ell
+    (1+conjugate(w1))^(-p/2+i gamma/2)
+    (1-conjugate(w1))^(-p/2-i gamma/2),
+  C_ell=sqrt((ell+1)(ell+2)/2), p=ell+3.
+
+Powers use the holomorphic logarithms on |w1|<1. Substituting the four
+labels (r,0),(0,-r),(-r,0),(0,r) gives the explicit full amplitudes
+
+  (S f_(lambda,t))_ell(gamma)=(1/4) [
+    delta_(ell,0)(exp(i gamma t)+lambda^(-2)exp(-i gamma t))
+    +m C_ell r^ell(lambda^(-1)(-1)^ell+lambda^(-3)) ].
+
+In channel zero these reduce to
+
+  h_(1,t,0)=(cos(gamma t)+m)/2,
+  h_(-1,t,0)=(cos(gamma t)-m)/2,
+  h_(i,t,0)=h_(-i,t,0)=i sin(gamma t)/2.
+
+The i and -i sectors differ in their odd transverse channels. These are
+continuous spectral amplitudes of normalizable vectors, not eigenvectors
+of H1 at a single frequency.
+
+For an independent norm check set a=sech^6(t), b=sech^3(2t). The exact
+norms from the original four-section Gram matrix are
+
+  ||f_(1,t)||^2=(1+2a+b)/4,
+  ||f_(-1,t)||^2=(1-2a+b)/4,
+  ||f_(i,t)||^2=||f_(-i,t)||^2=(1-b)/4.
+
+They are strictly positive for t!=0 by the kernel orbit independence
+calculation. Integrating the displayed spectral amplitudes and summing
+all transverse channels gives these same norms. Thus all four return
+eigenvalues occur inside the dilation realization at every nonzero boost
+time; none selects a single dilation frequency.
+
+There is a precise connection to the prior Lean half-anchor witness:
+
+  t0=artanh(1/2)=(log 3)/2,      m0=sech^3(t0)=3 sqrt(3)/8,
+  Pi_lambda U1(t0)1
+    =(m0 lambda/4) NativeCoherentMatching.matchedSection(false,lambda).
+
+The factor lambda is fixed by the existing witness's ordering of the four
+section coefficients. This identifies the already verified event eigenvector
+with a projection of an actual noncompact dilation orbit.
+
+Scope
+-----
+The return multiplier lambda governs the full channel-exchange equation
+and its opposite-frequency square. It is not identified with the boost
+frequency gamma. The normalizable projected sections above realize every
+return sector using actual finite coherent content.
+
+ReturnDilationCompatibility verifies the polynomial-core identities and
+actual half-return anticommutation. The Hilbert-space transform, its domain
+and projected spectral amplitudes are analytic calculations. No arithmetic
+zero parameter or added admission condition is present.

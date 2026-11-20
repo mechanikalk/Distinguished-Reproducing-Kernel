@@ -1,0 +1,1558 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{capt-of}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{projectionnote}[theorem]{Projection note}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{readerguide}[theorem]{Reader guide}
+
+\newcommand{\CH}{\mathbb C H}
+\newcommand{\CP}{\mathbb C P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Uu}{\mathrm{U}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\g}{\mathfrak}
+\newcommand{\Phihat}{\widehat\Phi}
+\newcommand{\TK}{\mathcal T_K}
+\newcommand{\JK}{J_K}
+\newcommand{\Tfrak}{\mathcal T}
+\newcommand{\calC}{\mathcal C}
+\DeclareMathOperator{\Stab}{Stab}
+
+\title{\textbf{Particles as Compact Dual Modes}\\
+\large Particle Kinematics from the $\CH^2/\CP^2$ Compact Dual Object}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper treats particles as modes of the compact dual object \(\CH^2/\CP^2\), not as fields
+imported onto a background.  The object has a noncompact presentation
+\(\CH^2=\SU(2,1)/\Uu(2)\) and a compact presentation \(\CP^2=\SU(3)/\Uu(2)\), joined by the Cartan
+compact dual continuation \(\g p\to i\g p\) while keeping the stabilizer \(\Uu(2)\) fixed.  Its
+maintained kernel is represented by the signed family
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\},
+\]
+with the two signs reading the two presentations of the same object.  A \emph{compact dual mode} is a
+representation row of this object: an isometry representation read from the compact presentation, a
+stabilizer/frame representation read at the shared \(\Uu(2)\), and a radial depth read from the
+noncompact presentation.  Thus the compact presentation supplies finite representation data, while
+the noncompact presentation supplies depth, ordering, and mass.  From this single-object structure we
+derive the kinematic spine of the Standard Model representation content:
+the compact finite symmetry
+\[
+S(\Uu(3)\times\Uu(2))\cong(\SU(3)\times\SU(2)\times\Uu(1))/\Z_6,
+\]
+the charge lattice \(\{0,-1,\tfrac23,-\tfrac13\}\), the spin/weak separation between the tangent frame
+and the internal stabilizer, the compact dual color mass gap, and the boundary-source obstruction for
+massless colored modes.  The compact dual fixed-locus condition selects the generation rows: the
+CH\(^2\) lock equation is the characteristic equation of a rank-three compact dual depth return, and
+the admissible fixed-locus roots give exactly three generation rows.  The comparison plane also
+contains a compact-dual null pair: a \(\sigma\)-swapped energy/particle pair present in the geometry
+before any response-jet calculation.  The response jet is then used only as a higher-state dynamical
+carrier: it supplies Schur owners, the \(W/Z/\gamma\) split, local response coefficients entering the
+lock equation, the rideability of the geometric null pair by transport, and the depth law
+\(m\propto e^\Theta=\cosh^3(r/2)\).  It does not supply the compact-dual kinematics.
+\end{abstract}
+
+\section{Scope}
+\label{sec:scope}
+
+The theorem spine concerns compact-dual modes of the single object \(\CH^2/\CP^2\).  The term
+``Standard Model'' names the familiar projection of the resulting representation rows; it is not used
+as an imported field-theoretic premise.  The proof uses the kernel representatives of the compact
+dual object, the shared stabilizer, the rank-three compact carrier, the noncompact depth contrast, the
+finite determinant lock, and the compact-dual fixed-locus condition.
+
+\begin{principle}[Mode inputs]
+The kinematic input is the compact dual object with its two signed kernel representatives, not a
+response jet.  The response jet appears later only as the higher-state carrier of dynamics: it reads
+Schur owners, mixing coefficients, depth response, and null-pair rideability after the compact-dual
+rows and the geometric null-pair sector have already been defined.
+\end{principle}
+
+\section{The fundamental object: the compact dual object}
+
+\subsection{The noncompact and compact presentations}
+
+\begin{definition}[Compact dual object and kernel representatives]
+\label{ur:ch2}
+The compact dual object has noncompact presentation
+\[
+  \CH^2=\SU(2,1)/\Uu(2)
+\]
+and compact presentation
+\[
+  \CP^2=\SU(3)/\Uu(2).
+\]
+Its maintained kernel is written in the signed form
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\}.
+\]
+The sign \(\varepsilon=+1\) gives the noncompact presentation and \(\varepsilon=-1\) gives the compact
+presentation.  On the noncompact presentation,
+\[
+  K_{+1}(z,z)=(1-\|z\|^2)^{-3},\qquad
+  \Theta(z)=\frac12\log K_{+1}(z,z)
+  =-\frac32\log(1-\|z\|^2).
+\]
+Along radial geodesic distance \(r\),
+\[
+  \Theta(r)=3\log\cosh(r/2).
+\]
+\end{definition}
+
+\begin{definition}[Cartan split and compact dual]
+\label{def:dual}
+Write the isometry Lie algebra in its Cartan decomposition
+\[
+  \g{su}(2,1)=\g k\oplus\g p,\qquad \g k=\g u(2),
+\]
+with $\g k$ the compact stabilizer subalgebra and $\g p$ the noncompact (radial/boost) complement.
+The \emph{compact dual} is obtained by the continuation $\g p\to i\g p$, giving $\g{su}(3)=\g k\oplus
+i\g p$ with the \emph{same} $\g k=\g u(2)$; on the level of presentations,
+\[
+  \CH^2=\SU(2,1)/\Uu(2)\quad\xrightarrow{\ \g p\to i\g p\ }\quad \CP^2=\SU(3)/\Uu(2).
+\]
+In the ball radial coordinate this is $\rho\to i\rho$, sending $1-\rho^2\to1+\rho^2$ inside the
+signed kernel representatives of Definition~\ref{ur:ch2}.
+\end{definition}
+
+The two presentations are rank-one, four-real-dimensional symmetric presentations sharing the
+stabilizer $\Uu(2)$.
+The continuation acts only on the noncompact directions $\g p$ (the radial/depth directions); the
+compact $\g k=\g u(2)$ is common to both and is unaffected.
+
+\begin{definition}[Compact dual object]
+\label{def:cdspace}
+The \emph{compact dual object} is the single object whose two presentations are
+$(\CH^2,\CP^2)$ in Definition~\ref{def:dual}, together with its shared stabilizer $\Uu(2)$ and the
+isometry $\SU(3)$ of its compact presentation.  The notation
+$(\CH^2,\CP^2)$ records two presentations of one object, not two independent spaces.  Its data are:
+\begin{itemize}[leftmargin=2em]
+\item the \emph{isometry} $\SU(3)$ (the isometry group of $\CP^2$);
+\item the \emph{shared stabilizer} $\Uu(2)=\SU(2)\times\Uu(1)$ (common to both presentations);
+\item the \emph{tangent frame} $E_z=L_z^\perp\cong\C^2$ at an interior point, where $V\cong\C^{2,1}$ is
+the Hermitian carrier and $L_z$ the negative line, so $T_z\CH^2=\operatorname{Hom}(L_z,E_z)$
+\cite{KrederFiniteSym};
+\item the \emph{radial depth} $\Theta$ on the noncompact presentation.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Two presentations, one fixed-locus test]
+\label{rmk:oneobject}
+Statements below sometimes name a CH$^2$ residue and a CP$^2$ finite readout separately.  This is a
+bookkeeping distinction internal to the compact dual object: the noncompact presentation carries
+depth, residue, and stability signs, while the compact presentation carries finite carrier/frame
+readout.  Thus a theorem using both presentations is a \emph{compact dual fixed-locus reclosure}
+theorem: it tests whether those two readings return to one $\sigma$-fixed compact dual row.
+Pointwise fixed rows give the compact-dual fixed massless sector; $\sigma$-swapped pairs are fixed as
+closed rows.
+\end{remark}
+
+\subsection{Compact dual modes}
+
+\begin{definition}[Compact dual mode]
+\label{def:mode}
+A \emph{compact dual mode} is a representation carried by the compact dual object:
+\[
+  \bigl(\,R_{\SU(3)},\ R_{\Uu(2)},\ r\,\bigr),
+\]
+an irreducible representation $R_{\SU(3)}$ of the isometry, an irreducible representation $R_{\Uu(2)}$
+of the shared stabilizer, and a radial depth $r$ on the noncompact presentation.  We read its content as:
+\[
+  R_{\SU(3)}\rightsquigarrow\text{color},\qquad
+  R_{\Uu(2)}\rightsquigarrow\text{spin and charge},\qquad
+  r\rightsquigarrow\text{mass}.
+\]
+\end{definition}
+
+\begin{principle}[Particles are compact dual modes]
+\label{prin:particles}
+A particle candidate in this paper is a compact dual mode of the compact dual object.  The remainder of
+the paper derives the representation content, charge lattice, spin/weak separation, depth law, and
+massless boundary tests from Definitions~\ref{def:cdspace} and \ref{def:mode}, and then shows
+(\S\ref{sec:jet}) how the closure response jet carries these modes dynamically.  When Standard Model
+names are used, they name the familiar projection of the compact dual row; they are not premises in
+the derivation.
+\end{principle}
+
+\section{The gauge group: isometry times stabilizer}
+
+\begin{theorem}[Compact dual symmetry group]
+\label{thm:gauge}
+The compact finite symmetry acting on compact dual modes is the isometry times the shared stabilizer,
+\[
+  \SU(3)\times\Uu(2)=\SU(3)\times\SU(2)\times\Uu(1),
+\]
+with $\SU(3)$ the isometry of $\CP^2$ and $\Uu(2)=\SU(2)\times\Uu(1)$ the shared stabilizer.
+\end{theorem}
+
+\begin{proof}
+$\CP^2=\SU(3)/\Uu(2)$ presents the compact presentation as a coset: the isometry $\SU(3)$ acts on the
+whole compact presentation, and the stabilizer of a point is $\Uu(2)=\SU(2)\times\Uu(1)$.  A compact
+dual mode therefore
+carries a representation of the isometry $\SU(3)$ and a representation of the stabilizer
+$\Uu(2)$; the group acting on it is $\SU(3)\times\Uu(2)$, fixed by the coset and not chosen.
+\end{proof}
+
+\begin{readerguide}[Why color is ambient and weak is local]
+In the Standard Model projection, this theorem reads as the familiar color/weak/hypercharge split.  The
+identification explains an asymmetry that is usually postulated: color is the
+\emph{isometry} --- the large group acting on the compact presentation --- while weak isospin is part of the
+\emph{stabilizer} --- the little group fixing a point.  Color is the ambient force; weak is the
+local-frame force; the distinction is geometric, isometry versus stabilizer.
+\end{readerguide}
+
+\section{Confinement and the color mass gap}
+\label{sec:confine}
+
+That color is the isometry while charge is the stabilizer (Theorem~\ref{thm:gauge}) is already enough
+to derive confinement, with no dynamics: a colored mode cannot reach the boundary of the noncompact
+presentation as a massless source, because reaching it requires a scalar (singlet) image that a nontrivial
+$\SU(3)$ representation does not possess.  This is pure representation theory of the coset; the
+response jet is not used.
+
+\begin{definition}[Boundary-source test]
+\label{def:boundarysource}
+On the noncompact presentation $\CH^2$ let $\delta=1-\|z\|^2=e^{-2\Theta/3}$ be the ball boundary defining
+function, with $\Theta$ the contrast of Definition~\ref{ur:ch2}.  A mode carried by a generator
+$X$ is a \emph{boundary-reaching massless source} only if
+\begin{enumerate}[label=(B\arabic*),leftmargin=2.7em]
+\item \textbf{no radial contrast:} $D_X\Theta=0$ (and $D_XD_X\Theta=0$), so $X$ accrues no depth;
+\item \textbf{boundary persistence:} $D_X\delta=0$ to leading order as $\delta\to0$, so the mode is
+tangent to the boundary $\partial\CH^2$ rather than pushed into the radial well;
+\item \textbf{scalar descent:} $X$ has a nonzero image in the determinant-quotient residual scalar
+line --- a one-dimensional scalar normalization visible at the boundary.
+\end{enumerate}
+A mode failing any one is not a massless boundary source; it is an interior (massive) mode or a
+constituent of a reclosed composite.
+\end{definition}
+
+\begin{theorem}[The charge scalar reaches the boundary]
+\label{thm:qboundary}
+The residual scalar $Q$ of Definition~\ref{def:Q} defines a boundary-reaching massless source: it is
+the photon-carrying (electromagnetic) direction.
+\end{theorem}
+
+\begin{proof}
+$Q$ is a stabilizer phase, acting by $\Phihat\mapsto e^{itQ}\Phihat$, so $D_Q\Phihat=iQ\Phihat$ and
+the modulus is fixed: $D_Q|\Phihat|=0$, hence $D_Q\Theta=-D_Q\log|\Phihat|=0$ and $D_QD_Q\Theta=0$
+(B1).  Since $\delta=e^{-2\Theta/3}$, $D_Q\delta=-\tfrac23 e^{-2\Theta/3}D_Q\Theta=0$ (B2).  Finally
+$Q$ is by construction the determinant-quotient scalar coordinate, so its scalar descent is nonzero
+(B3).  All three hold.
+\end{proof}
+
+\begin{lemma}[Nontrivial color has no scalar image]
+\label{lem:colornoscalar}
+For a nontrivial finite-dimensional $\SU(3)$ representation $W$, $\operatorname{Hom}_{\SU(3)}(W,\mathbf1)=0$:
+no non-singlet color mode has a determinant-quotient scalar boundary image.
+\end{lemma}
+
+\begin{proof}
+The scalar image is $\SU(3)$-invariant.  A nonzero equivariant $f:W\to\mathbf1$ would make $\ker f$ a
+subrepresentation with trivial quotient; for irreducible nontrivial $W$ this is forbidden by Schur.
+For reducible non-singlet $W$, only genuine $\mathbf1$-summands contribute, of which there are none.
+Equivalently, a carrier generator $C\in\g{su}(3)$ is traceless, $d(\det)(C)=\operatorname{tr}C=0$, so
+its first-order scalar quotient coordinate vanishes.
+\end{proof}
+
+\begin{theorem}[No massless colored source: confinement]
+\label{thm:colornosource}
+A non-singlet $\SU(3)$ mode cannot be a boundary-reaching massless source.  Hence no physical massless
+source carries visible color: color appears only as an interior label or as a constituent label in a
+reclosed singlet composite.
+\end{theorem}
+
+\begin{proof}
+By Definition~\ref{def:boundarysource} a massless boundary source must pass scalar descent (B3); by
+Lemma~\ref{lem:colornoscalar} every non-singlet color mode has zero scalar image and fails (B3).  If
+colored constituents reclose to a singlet, the boundary-visible row is the $\mathbf1$, not a colored
+source.  Thus color is confined to the interior or to colorless composites.
+\end{proof}
+
+\begin{definition}[Compact dual carrier Hessian]
+\label{def:selfdualhessian}
+On the compact dual object of Definition~\ref{def:cdspace}, let $H^{\mathrm{cd}}_{CC}$ be the second
+variation of the
+maintained-kernel contrast along the compact carrier directions after the determinant scalar line has
+been removed.  Let $\{T_a\}_{a=1}^8$ be an orthonormal anti-Hermitian basis of $\g{su}(3)$ with
+$\operatorname{tr}(T_aT_b)=-\tfrac12\delta_{ab}$, and in any finite carrier representation let
+\[
+  \mathcal C_2=-\sum_{a=1}^8 T_a^2
+\]
+be the positive quadratic carrier Casimir.
+\end{definition}
+
+\begin{theorem}[Compact dual carrier Hessian]
+\label{thm:kappac}
+The exact compact dual carrier Hessian is the intrinsic kernel stiffness times the carrier
+Casimir:
+\[
+  H^{\mathrm{cd}}_{CC}=\frac34\,\mathcal C_2 .
+\]
+In particular, on the non-singlet color sector,
+\[
+  \Pi_{\not\mathbf1}H^{\mathrm{cd}}_{CC}\Pi_{\not\mathbf1}
+  =\frac34\,\Pi_{\not\mathbf1}\mathcal C_2\Pi_{\not\mathbf1}.
+\]
+\end{theorem}
+
+\begin{proof}
+The compact dual object has one maintained Hermitian carrier metric shared by the two presentations.  In
+geodesic normal coordinates at the compact dual node, the kernel contrast has expansion
+\[
+  \Theta(r)=3\log\cosh(r/2)=\frac38r^2+O(r^4),
+\]
+so the intrinsic Hessian is $D^2\Theta(0)=\tfrac34 g_0$.  Let $v$ be a normalized carrier vector and
+let $T\in\g{su}(3)$ be anti-Hermitian.  The curve $e^{tT}v$ has squared carrier speed
+$\|Tv\|^2=-\langle v,T^2v\rangle$.  Therefore the second contrast variation in the direction $T$ is
+\[
+  \left.\frac{d^2}{dt^2}\Theta(e^{tT}v)\right|_{t=0}
+  =\frac34\,\|Tv\|^2
+  =\frac34\,\langle v,(-T^2)v\rangle .
+\]
+Summing over an orthonormal basis $\{T_a\}$ gives
+\[
+  \sum_a \left.\frac{d^2}{dt^2}\Theta(e^{tT_a}v)\right|_{t=0}
+  =\frac34\,\left\langle v,\left(-\sum_aT_a^2\right)v\right\rangle
+  =\frac34\,\langle v,\mathcal C_2v\rangle .
+\]
+Because the carrier Hessian and $\mathcal C_2$ are both $\SU(3)$-equivariant endomorphisms of the
+finite carrier representation, this quadratic-form identity is the operator identity
+$H^{\mathrm{cd}}_{CC}=\tfrac34\mathcal C_2$.  The determinant scalar line is the singlet and has
+$\mathcal C_2=0$; projecting to $\Pi_{\not\mathbf1}$ removes that zero mode.
+\end{proof}
+
+\begin{theorem}[Color mass-gap criterion]
+\label{thm:colorgap}
+Let $\Pi_{\not\mathbf1}$ project to the non-singlet color sector and let $\mathcal C_2=-\sum_{a=1}^8
+T_a^2$ be the positive quadratic Casimir there ($T_a$ anti-Hermitian, $\operatorname{tr}(T_aT_b)=
+-\tfrac12\delta_{ab}$).  If the closed carrier response is coercive on that sector,
+\[
+  \Pi_{\not\mathbf1}H^{\mathrm{cl}}_{CC}\Pi_{\not\mathbf1}\ \ge\ \kappa_C\,\mathcal C_2,\qquad \kappa_C>0,
+\]
+then the colored spectrum has a positive gap
+\[
+  \Delta_C\ \ge\ \kappa_C\min_{\rho\ne\mathbf1}C_2(\rho)>0,
+\]
+and with the first non-singlet rows $\mathbf3,\overline{\mathbf3}$ ($C_2=\tfrac43$) or $\mathbf8$
+($C_2=3$) the fundamental threshold is $\Delta_C\ge\tfrac43\kappa_C$.
+\end{theorem}
+
+\begin{proof}
+On each irreducible color type $\rho$ the Casimir acts as the scalar $C_2(\rho)$, zero only on the
+singlet; $\Pi_{\not\mathbf1}$ removes the singlet, so every remaining $C_2(\rho)>0$.  Coercivity gives
+$\langle\psi,H^{\mathrm{cl}}_{CC}\psi\rangle\ge\kappa_C C_2(\rho)\|\psi\|^2$ on each component, and the
+infimum over non-singlet types gives the bound.  The values $C_2(\mathbf3)=C_2(\overline{\mathbf3})=
+\tfrac43$, $C_2(\mathbf8)=3$ are the standard $\SU(3)$ Casimirs in this normalization.
+\end{proof}
+
+\begin{corollary}[Closure-native color mass gap]
+\label{cor:ymgap}
+The compact dual carrier has a positive non-singlet color gap.  In intrinsic compact dual units,
+\[
+  \Delta_C\ge\frac34\min_{\rho\ne\mathbf1}C_2(\rho)>0.
+\]
+For the first non-singlet rows $\mathbf3,\overline{\mathbf3}$ this gives
+\[
+  \Delta_C\ge \frac34\cdot\frac43=1,
+\]
+and for the adjoint carrier row $\mathbf8$ it gives $\Delta_C\ge\tfrac94$.
+\end{corollary}
+
+\begin{proof}
+Exact compact dual reclosure identifies the closed carrier response $H^{\mathrm{cl}}_{CC}$ with
+the compact dual carrier Hessian $H^{\mathrm{cd}}_{CC}$ on the finite carrier sector.  Therefore
+Theorem~\ref{thm:kappac} supplies the coercive estimate required in Theorem~\ref{thm:colorgap} with
+$\kappa_C=\tfrac34$.  Since $\mathcal C_2$ is zero only on the singlet and positive on every
+non-singlet finite $\SU(3)$ row, the non-singlet spectrum is bounded away from zero.  The stated
+thresholds use $C_2(\mathbf3)=C_2(\overline{\mathbf3})=\tfrac43$ and $C_2(\mathbf8)=3$.
+\end{proof}
+
+\section{One generation: the branching \texorpdfstring{$\mathbf3=\mathbf2+\mathbf1$}{3 = 2 + 1}}
+
+\begin{theorem}[Fundamental compact dual multiplet skeleton]
+\label{thm:multiplets}
+The branching of the isometry fundamental under the stabilizer,
+\[
+  \mathbf3=\mathbf2+\mathbf1\quad\text{under }\SU(2)\times\Uu(1),
+\]
+assigns to compact dual modes the product skeleton
+\[
+  (\mathbf3,\mathbf2)\oplus(\mathbf3,\mathbf1)\oplus(\mathbf3,\mathbf1)\oplus(\mathbf1,\mathbf2)
+  \oplus(\mathbf1,\mathbf1)\ [\oplus(\mathbf1,\mathbf1)].
+\]
+This skeleton has $15$ Weyl-sized components, or $16$ if the neutral singlet is retained.
+\end{theorem}
+
+\begin{proof}
+A compact dual mode carries an $\SU(3)$ representation (a color band) and a $\Uu(2)$ representation (a
+stabilizer/frame rep).  The fundamental $\mathbf3$ of the isometry branches under the stabilizer
+$\SU(2)\times\Uu(1)$ as $\mathbf2+\mathbf1$ (the two-frame plus the line).  Combining the color band
+$\{\mathbf3,\mathbf1\}$ with the stabilizer rep $\{\mathbf2,\mathbf1\}$ gives the four products
+$(\mathbf3,\mathbf2),(\mathbf3,\mathbf1),(\mathbf1,\mathbf2),(\mathbf1,\mathbf1)$.
+Counting Weyl components: $(\mathbf3,\mathbf2)=6$, two $(\mathbf3,\mathbf1)=3+3$, $(\mathbf1,\mathbf2)
+=2$, $(\mathbf1,\mathbf1)=1$, summing to $15$, with the neutral singlet bringing the total to $16$.
+\end{proof}
+
+\begin{readerguide}[Standard Model names]
+The skeleton of Theorem~\ref{thm:multiplets} is the usual one-generation pattern
+$Q_L,u_R,d_R,L_L,e_R$ (and optionally $\nu_R$).  The theorem proves the compact dual representation
+skeleton; chirality labels and field names are used only to orient the reader.
+\end{readerguide}
+
+\section{Spin and weak: two distinct frames}
+
+The stabilizer $\Uu(2)$ contains an $\SU(2)$, and so does the tangent frame $E_z$.  These are different
+$\SU(2)$s, and the framework keeps them apart.
+
+\begin{theorem}[Spin from the tangent frame, distinct from weak]
+\label{thm:spin}
+Spin is the representation of the $\SU(2)$ of the tangent frame $E_z=L_z^\perp$, while weak isospin is
+the representation of the $\SU(2)$ of the internal coset stabilizer.  These are representations of two
+distinct $\C^2$ frames --- the tangent frame and the internal stabilizer --- so the spin and weak
+$\SU(2)$s are independent.
+\end{theorem}
+
+\begin{proof}
+The tangent space is $T_z\CH^2=\operatorname{Hom}(L_z,E_z)$, so the rank-two positive frame
+$E_z=L_z^\perp\cong\C^2$ is the local spacetime frame; its $\SU(2)$ is the little group of a massive
+mode, i.e.\ spin, with the fundamental $\mathbf2$ giving $j=\tfrac12$, the adjoint giving $j=1$, and
+the singlet giving $j=0$.  The internal stabilizer $\Uu(2)$ of the coset $\CP^2=\SU(3)/\Uu(2)$ is a
+\emph{different} $\C^2$, internal rather than tangent; its $\SU(2)$ is weak isospin
+(Theorem~\ref{thm:gauge}).  Since one $\C^2$ is the tangent frame and the other the internal coset
+frame, the two $\SU(2)$s are independent.
+\end{proof}
+
+\begin{remark}[A forced separation]
+The Standard Model treats spin (a spacetime quantum number, in the Lorentz group) and weak isospin (an
+internal quantum number) as logically independent and simply postulates both.  Here the separation is
+forced: the tangent frame and the internal coset stabilizer are different $\C^2$s of the compact dual
+space, so spin and weak isospin cannot be the same $\SU(2)$.  A matter mode in the tangent
+fundamental is automatically $j=\tfrac12$, a fermion.
+\end{remark}
+
+\section{Charge from the stabilizer lattice}
+
+The charge lattice is not imported: it is the finite arithmetic forced by sharing one scalar
+normalization between the rank-three carrier and the rank-two frame.  We derive the finite symmetry
+$S(\Uu(3)\times\Uu(2))$ and its $\Z_6$ presentation in-paper, then read the charge off the quotient.
+
+\begin{proposition}[Compact finite forms of carrier and frame]
+\label{prop:cptforms}
+The rank-three Hermitian carrier $V\cong\C^3$ has compact unitary symmetry $\Uu(3)$ (determinant part
+$\SU(3)$), and the positive rank-two frame $E_z\cong\C^2$ has compact unitary symmetry
+$\Uu(E_z)\cong\Uu(2)$.  Without a closure constraint the compact finite product is $\Uu(3)\times\Uu(2)$.
+\end{proposition}
+
+\begin{proof}
+A finite rank-$n$ complex space with a positive Hermitian representative has unitary symmetry $\Uu(n)$;
+determinant/volume normalization selects $\SU(n)$.  The two ranks are the carrier $V\cong\C^3$ and the
+frame $E_z=L_z^\perp\cong\C^2$ supplied by the compact dual object (Definition~\ref{def:cdspace}).
+\end{proof}
+
+\begin{theorem}[Shared normalization forces $S(\Uu(3)\times\Uu(2))$]
+\label{thm:su3u2}
+Exact closure does not let the carrier scalar phase and the frame scalar phase float independently: it
+imposes the single determinant lock $\det U\,\det V=1$.  The compact finite closure symmetry is
+therefore
+\[
+  G_{\mathrm{fin}}=S(\Uu(3)\times\Uu(2))=\{(U,V)\in\Uu(3)\times\Uu(2):\det U\,\det V=1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Preserving the two Hermitian structures separately gives $\Uu(3)\times\Uu(2)$
+(Proposition~\ref{prop:cptforms}).  Closure maintains one shared kernel normalization across the
+carrier/frame datum, which is exactly one scalar (determinant) phase; identifying it imposes the single
+constraint $\det U\,\det V=1$, whose preserving subgroup is the determinant-locked $S(\Uu(3)\times\Uu(2))$.
+\end{proof}
+
+\begin{theorem}[Simple-factor presentation and the $\Z_6$ kernel]
+\label{thm:z6}
+There is a natural isomorphism
+\[
+  S(\Uu(3)\times\Uu(2))\cong\frac{\SU(3)\times\SU(2)\times\Uu(1)}{\Z_6},
+\]
+with kernel the sixth roots of unity.  This is the Standard Model gauge group with its exact global form.
+\end{theorem}
+
+\begin{proof}
+Define $\Phi:\SU(3)\times\SU(2)\times\Uu(1)\to S(\Uu(3)\times\Uu(2))$ by
+$\Phi(A,B,\zeta)=(\zeta^2 A,\zeta^{-3}B)$.  The lock is automatic:
+$\det(\zeta^2A)\det(\zeta^{-3}B)=\zeta^6\zeta^{-6}=1$.  The map is surjective: given $(U,V)$, pick
+$\zeta$ with $\zeta^6=\det U$, then $A=\zeta^{-2}U\in\SU(3)$ and $B=\zeta^3V\in\SU(2)$.  The kernel is
+$\Phi(A,B,\zeta)=(\mathbf1,\mathbf1)$, i.e.\ $\zeta^2A=\mathbf1,\ \zeta^{-3}B=\mathbf1$, forcing
+$\zeta^6=1$ with $A=\zeta^{-2}\mathbf1,B=\zeta^3\mathbf1$ central; this is exactly the cyclic
+$\Z_6=\langle\zeta:\zeta^6=1\rangle$.
+\end{proof}
+
+\begin{definition}[Quotient charge coordinate]
+\label{def:Q}
+On the $\Z_6$ quotient the residual scalar charge is $Q=(-2t+3w+3k)/6$, where $t$ is the carrier
+triality (the $\SU(3)$ $N$-ality, $t=0$ singlet, $t=1$ fundamental), $w$ the frame texture, and
+$k\in\{\pm1\}$ the frame orientation.  The normalization $(2,-3)$ in $\Phi$ is the source of the
+denominators: the carrier weight is counted mod the $\zeta^2$ grading and the frame mod $\zeta^{-3}$.
+\end{definition}
+
+\begin{theorem}[Charge weights]
+\label{thm:charge}
+The charge of a compact dual mode is the $\Z_6$ stabilizer-lattice weight, taking the values
+\[
+  Q\in\{\,0,\ -1,\ \tfrac23,\ -\tfrac13\,\}.
+\]
+The carrier singlet gives the neutral ($Q=0$) and charged-lepton ($Q=-1$) rows; the carrier
+fundamental gives the up-type ($Q=+\tfrac23$, orientation $k=+1$) and down-type ($Q=-\tfrac13$,
+$k=-1$) rows.
+\end{theorem}
+
+\begin{proof}
+Charge lives in the shared stabilizer (Theorem~\ref{thm:gauge}); its lattice is the $\Z_6$ quotient of
+Theorem~\ref{thm:z6}, with the coordinate $Q$ of Definition~\ref{def:Q}.  Evaluating
+$Q=(-2t+3w+3k)/6$ on the carrier-singlet ($t=0$) and carrier-fundamental ($t=1$) rows with the two
+frame orientations $k=\pm1$ gives the four weights listed; these are the Standard Model
+hypercharge/charge assignments of the multiplets of Theorem~\ref{thm:multiplets}.
+\end{proof}
+
+\begin{theorem}[Electroweak mixing angle]
+\label{thm:weinberg}
+The electroweak mixing angle of the stabilizer charge lattice is
+\[
+  \sin^2\theta=\frac{\operatorname{Tr}(T_3^2)}{\operatorname{Tr}(Q^2)}=\frac{1/2}{8/3}=\frac{3}{16}
+  =0.1875,
+\]
+the photon being the neutral combination that decouples from the depth $\Theta$.
+\end{theorem}
+
+\begin{proof}
+Over the minimal multiplet --- a color triplet at $\{\tfrac23,-\tfrac13\}$ and a frame doublet at
+$\{0,-1\}$ --- the weak Cartan generator contributes $\operatorname{Tr}(T_3^2)=(\tfrac12)^2+
+(-\tfrac12)^2=\tfrac12$, and the charge contributes $\operatorname{Tr}(Q^2)=3(\tfrac23)^2+3(\tfrac13)^2
++0^2+(-1)^2=\tfrac83$.  The neutral mixing is the ratio $\sin^2\theta=\tfrac12/\tfrac83=\tfrac{3}{16}$.
+The neutral combination orthogonal to the depth coupling is the photon, massless; the orthogonal
+combination couples to the depth and is the $Z$ (\S\ref{sec:mass}, \S\ref{sec:massless}).  This is the
+closure-scale (tree) value; the measured low-energy $\sin^2\theta_W\simeq0.23$ requires running.
+\end{proof}
+
+\part*{The dynamical carrier: higher response modes}
+\addcontentsline{toc}{section}{The dynamical carrier}
+
+The kinematics above --- gauge group, confinement, multiplets, spin, charge --- followed from the
+\emph{geometry} of the compact dual object alone, with no jet.  The \emph{dynamics} --- which modes
+propagate, how vector modes split, which local lock coefficients appear, and null-pair rideability
+--- are second- and higher-order variations of the closure law, and for these the
+response jet is the carrier used here.  The jet is a higher-state representation that \emph{carries} the
+compact dual modes (\S\ref{sec:jet}); it is not the fundamental kinematic object, but it is the correct
+instrument for the response spectrum, without supplying any kinematic premise.
+
+\begin{principle}[Comparison, phase generator, sectors, convexity]
+\label{ur:jet}
+The maintained-kernel comparison of two local states is
+$\Phihat=K(z,w)/\sqrt{K(z,z)K(w,w)}$ with $\log\Phihat=-\Theta+i\vartheta$, real part the contrast
+$\Theta$ and imaginary part the phase $\vartheta$ \cite{KrederForces}.  A phase generator $\JK$ obeys
+$\JK^2=-1$, $\JK\Theta=\A$, $\JK\A=-\Theta$ ($\A=d\vartheta$) \cite{KrederOrigin}.  The four resolved
+response directions are $\{q,u,\A,\Theta\}$ ($q,u$ the state/update sectors, $\A,\Theta$ the
+comparison sectors), with jet $R_a=D_a\TK$, $H_{ab}=D_bD_a\TK$, $\Tfrak_{abc}=D_cD_bD_a\TK$,
+$Q_{abcd}=D_dD_cD_bD_a\TK$ under the reproduction constraint $P_K(\delta\TK)=0$; higher orders bound
+lower ones (fourth-order saturation) \cite{KrederForces,KrederThermo}.  On the forced branch the
+potential $\Phi_K=\log K(z,z)=-3\log(1-\|z\|^2)=2\Theta$ is strictly convex
+($\Phi_K''=3(1-s)^{-2}>0$, $s=\|z\|^2$) \cite{KrederThermo}.
+\end{principle}
+
+\begin{principle}[The mode-finding engine]
+\label{prin:engine}
+A candidate mode is: (1) a locus --- a sector or a locked combination of sectors; (2) its self-response
+$H_{aa}$ (single locus) or Schur owner $H_{(a|b)}(\lambda)=H_{aa}-H_{ab}(H_{bb}-\lambda)^{-1}H_{ba}$
+(combined locus) built from the jet; (3) its mode count / null boundary read from the block's sign
+structure; (4) its conserved charge; (5) the reproduction check $P_K(\delta\TK)=0$.
+\end{principle}
+
+\begin{lemma}[The two signs]
+\label{lem:twosigns}
+The phase self-response is negative and the radial self-response is positive:
+\[
+  H_{\A\A}=-\omega^2<0,\qquad H_{\Theta\Theta}=+\mu^2>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+A pure-$\A$ mode advances by phase rotation $\Psi=e^{\JK\vartheta}\Psi_0$, so
+$D_\A D_\A\Psi=\JK^2\omega^2\Psi=-\omega^2\Psi$ with $\omega$ the phase rate ($\JK^2=-1$,
+Principle~\ref{ur:jet}).  A pure-$\Theta$ mode dilates the modulus along the convex potential
+$\Phi_K=2\Theta$, so $D_\Theta D_\Theta\Psi=\Phi_K''\mu^2\Psi=+\mu^2\Psi$ with $\Phi_K''>0$.  The two
+opposite signs are $\JK^2=-1$ and the strict convexity of $-3\log(1-\|z\|^2)$ --- not assumptions.
+\end{proof}
+
+\begin{theorem}[Single-locus modes]
+\label{thm:single}
+The pure comparison-sector modes are:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{phase $\A$:} spectrum $\lambda=-\omega^2$, massless, null, integer phase winding
+$n_\A\in\Z$ (charge), spin one (adjoint of the frame $\SU(2)$); reproduces $K$ automatically.
+\item \emph{radial $\Theta$:} spectrum $\lambda=+\mu^2>0$, massive, neutral (non-compact modulus, no
+winding), spin zero (frame singlet); admissible only as a closed radial excitation, identical to the
+dark closure load.
+\end{itemize}
+The state sectors carry no standalone mode: $H_{uu}$ has no closure-fixed sign and a bare $u$-mode
+fails reproduction ($u$ must weld to $\A$ or $\Theta$); $H_{qq}$ has zero modes (homogeneous
+relabelings) and is nonzero only at defects.
+\end{theorem}
+
+\begin{proof}
+The two spectra are Lemma~\ref{lem:twosigns}.  Phase: along pure imaginary motion of $\log\Phihat$ the
+modulus $|\Phihat|=e^{-\Theta}$ is fixed, so $\delta\Theta=0$ (null, massless) and $K(z,z)$ is fixed
+(reproduction automatic); the winding $n_\A=\tfrac1{2\pi}\oint d\arg\Phihat\in\Z$ is the charge; the
+generators are the frame-$\SU(2)$ adjoint, spin one.  Radial: the modulus direction is non-compact, no
+winding (neutral); $\Theta$ is frame-$\SU(2)$-invariant, spin zero; it changes $|\Phihat|$, so
+reproduction requires the radial closure constraint, which is the metric projection defining the dark
+load \cite{KrederDarkMatter}.  State sectors: $u$ is the update direction, governed by no kernel
+potential, so $H_{uu}$ is unsigned; a $u$-mode with $H_{u\A}=H_{u\Theta}=0$ drags no comparison
+response and equals the vacuum under $\TK$, so it is not admissible.  $q$ is the configuration
+direction; homogeneity of $\CH^2$ makes relabelings zero modes, and $H_{qq}\ne0$ only for a defect
+(a support/topology object, not a propagating mode).
+\end{proof}
+
+\begin{theorem}[Charged matter: charge always adds mass]
+\label{thm:chargemass}
+Welding transport to phase ($u$--$\A$) and eliminating the phase sector gives the effective inertia
+\[
+  H_{(u|\A)}(\lambda)=H_{uu}+\frac{|H_{u\A}|^2}{\omega^2+\lambda}>H_{uu},
+\]
+a strictly positive electromagnetic self-energy ($H_{\A\A}=-\omega^2<0$).  Charge therefore always
+increases mass, and there is no massless charged matter.  (The spin of such a mode is $j=\tfrac12$, but
+that is a geometric fact about the tangent frame, fixed in Theorem~\ref{thm:spin} independently of this
+dynamical argument; it is not a conclusion of the Schur owner.)
+\end{theorem}
+
+\begin{proof}
+The $u$--$\A$ block eigenproblem gives the forced phase response
+$\psi_\A=H_{\A u}\psi_u/(\omega^2+\lambda)$ (using $H_{\A\A}=-\omega^2$, Lemma~\ref{lem:twosigns}); back
+-substitution gives the Schur owner with the $+|H_{u\A}|^2/(\omega^2+\lambda)$ correction, exactly the
+energy of the dragged phase cloud.  Its positivity is the negative phase sign, so coupling to phase can
+only add mass; hence no charged mode is massless.  The spin is not derived here: a matter mode is a
+frame vector in $E_z\cong\C^2$, the fundamental $\mathbf2$ of the tangent-frame $\SU(2)$, so $j=\tfrac12$
+by Theorem~\ref{thm:spin} (pure geometry of the $\C^2$ doublet).  The dynamics adds only that this
+spin-$\tfrac12$ frame vector, once charged, is massive.
+\end{proof}
+
+\begin{theorem}[Electroweak vectors: $W^\pm,Z,\gamma$]
+\label{thm:ew}
+The phase--radial $2\times2$ block, with $H_{\A\A}=-\omega^2$, $H_{\Theta\Theta}=+\mu^2$, and
+electrogravitic off-diagonal $H_{\A\Theta}$, has eigenvalues
+\[
+  \lambda_\pm=\tfrac12(\mu^2-\omega^2)\pm\tfrac12\sqrt{(\omega^2+\mu^2)^2+4|H_{\A\Theta}|^2},
+\]
+so $\lambda_+>0$ (massive) and $\lambda_-<0$ (oscillatory) always, with mixing
+$\tan2\theta_{\mathrm{mix}}=-2|H_{\A\Theta}|/(\omega^2+\mu^2)$.  Over the four electroweak vectors (the
+three frame-$\SU(2)$ generators and the $\Uu(1)_Q$ scalar), the two charged off-diagonal generators
+acquire $\Theta$-mass ($W^\pm$); the two neutral generators mix through $\Theta$ into one
+$\Theta$-decoupled massless combination (the photon) and one massive ($Z$).  An exactly massless vector
+requires $H_{\A\Theta}=0$ on its mode --- the photon is the decoupled direction.
+\end{theorem}
+
+\begin{proof}
+The radical exceeds $\omega^2+\mu^2$, giving $\lambda_+>\mu^2\ge0$ and $\lambda_-<-\omega^2\le0$ for
+all couplings; the off-diagonal only rotates eigenvectors by the stated $2\times2$ angle.  Setting
+$\lambda_-=0$ forces $|H_{\A\Theta}|^2=-\omega^2\mu^2$, impossible, so a massless vector needs
+$H_{\A\Theta}=0$.  Sorting the four vectors by $\Theta$-coupling gives the $W^\pm$ (charged, massive),
+$Z$ (neutral, massive), and $\gamma$ (neutral, $\Theta$-decoupled, massless).
+\end{proof}
+
+This dynamical $W/Z/\gamma$ split refines the kinematic mixing angle (Theorem~\ref{thm:weinberg}): the
+photon is here \emph{derived} as the $\Theta$-decoupled neutral direction, and the angle is read as the
+trace ratio over the charge multiplet,
+$\sin^2\theta=\operatorname{Tr}(T_3^2)/\operatorname{Tr}(Q^2)=\tfrac12/\tfrac83=\tfrac3{16}$, with the
+charge weights of Theorem~\ref{thm:charge}.
+
+\begin{definition}[Compact dual admissible lock root]
+\label{def:cdroot}
+Let $N_{\CH}(\kappa)$ denote the CH$^2$ lock equation and let $\Pi_{\CP}$ denote the compact dual
+readout into the finite CP$^2$ representation skeleton.  A real lock root $\kappa$ is
+\emph{compact dual admissible} when it satisfies all of the following:
+\begin{enumerate}[label=(G\arabic*),leftmargin=2.8em]
+\item \emph{CH$^2$ null closure:} $N_{\CH}(\kappa)=0$, so the noncompact depth residue closes.
+\item \emph{CP$^2$ finite readout:} $\Pi_{\CP}(\kappa)$ lands in a finite compact dual representation
+row of the multiplet skeleton of Theorem~\ref{thm:multiplets}.
+\item \emph{Fixed-locus return:} the compact dual involution $\sigma:\g p\to i\g p$ carries the
+CH$^2$ depth root and its CP$^2$ readout back to the same $\sigma$-fixed compact dual row, either as a
+proper one-node mode or as a closed paired mode in the sense of Definition~\ref{def:properparticle}.
+\item \emph{Reproduction:} the reclosed variation obeys $P_K(\delta\TK)=0$.
+\end{enumerate}
+Thus a generation is not a CH$^2$ root alone.  It is a CH$^2$ root whose CP$^2$ finite readout and
+dual return both close.
+\end{definition}
+
+\begin{definition}[Compact dual depth return]
+\label{def:depthreturn}
+On the lock surface, compact dual closure returns the noncompact depth residue to the rank-three
+carrier $V\cong\C^3$.  The resulting finite carrier operator
+\[
+  \mathsf D_{\mathrm{cd}}:V\longrightarrow V
+\]
+is called the \emph{compact dual depth return}.  It is the CP$^2$ readout of the reclosed CH$^2$ radial
+lock response after the shared scalar normalization has been removed.
+\end{definition}
+
+\begin{lemma}[The depth return is Hermitian and rank three]
+\label{lem:depthhermitian}
+The compact dual depth return $\mathsf D_{\mathrm{cd}}$ is a Hermitian endomorphism of the rank-three
+carrier $V\cong\C^3$.  Hence it has exactly three real eigenvalues counted with algebraic
+multiplicity.
+\end{lemma}
+
+\begin{proof}
+The CP$^2$ readout is carried by the positive Hermitian carrier obtained from the compact dual
+continuation $\g p\to i\g p$.  Exact reclosure preserves the maintained Hermitian kernel pairing, so the
+finite return operator is self-adjoint for that pairing.  The carrier has complex rank three by
+Definition~\ref{def:cdspace}.  The spectral theorem for a Hermitian endomorphism of a three-dimensional
+complex Hermitian space gives three real eigenvalues counted with multiplicity.
+\end{proof}
+
+\begin{lemma}[The CH$^2$ lock cubic is the characteristic equation of the depth return]
+\label{lem:cubicchar}
+After fourth-order saturation and scalar normalization, the CH$^2$ lock equation is the characteristic
+equation of $\mathsf D_{\mathrm{cd}}$:
+\[
+  N_{\CH}(\kappa)=c\,\det(\kappa I-\mathsf D_{\mathrm{cd}}),\qquad c\ne0.
+\]
+Therefore a real root $\kappa$ of $N_{\CH}$ is compact dual admissible exactly when its eigenspace
+$\ker(\kappa I-\mathsf D_{\mathrm{cd}})$ has finite CP$^2$ projective readout and satisfies
+reproduction.
+\end{lemma}
+
+\begin{proof}
+The CH$^2$ lock equation $N_{\CH}(\kappa)=0$ is the condition that the dragged radial contrast vanish on
+the lock.  Compact dual closure requires this vanishing residue to return to a finite carrier vector
+$v\in V$ rather than remain an unprojected CH$^2$ scalar.  Equivalently,
+\[
+  (\mathsf D_{\mathrm{cd}}-\kappa I)v=0
+\]
+for some nonzero carrier vector $v$.  Thus the admissible lock values are precisely the values where
+$\kappa I-\mathsf D_{\mathrm{cd}}$ is singular.  Since $V$ has rank three, this singularity condition is
+the determinant equation $\det(\kappa I-\mathsf D_{\mathrm{cd}})=0$, a cubic.  Fourth-order saturation
+already reduced $N_{\CH}$ to the unique scalar cubic encoding the same radial singularity condition, so
+the two cubics agree up to the nonzero leading scalar $c$.
+\end{proof}
+
+\begin{lemma}[Finite readout excludes repeated eigenspaces]
+\label{lem:finiteexcludes}
+If an eigenvalue $\kappa$ of $\mathsf D_{\mathrm{cd}}$ has multiplicity greater than one, then its CP$^2$
+projective readout is positive-dimensional and is not a finite compact dual row.  Hence every
+compact dual admissible lock root is a simple eigenvalue.
+\end{lemma}
+
+\begin{proof}
+An eigenvalue of multiplicity $m$ has an $m$-dimensional complex eigenspace $E_\kappa\subset V$.  Its
+projective readout is $\mathbb P(E_\kappa)\cong\CP^{m-1}$.  For $m>1$ this is positive-dimensional, so
+the readout is a continuum of compact lines rather than a finite representation row.  This violates
+condition (G2) in Definition~\ref{def:cdroot}.  Therefore finite readout forces $m=1$.
+\end{proof}
+
+\begin{theorem}[Compact dual generation count]
+\label{thm:triple}
+A phase-locked $u$--$\Theta$ mode ($D_u\Psi=\kappa\JK\Psi$) is null iff the accumulated radial contrast
+vanishes,
+\[
+  N(\kappa)=H_{\Theta u}+\bigl(H_{\Theta\A}+\Tfrak_{\Theta u\A}\bigr)\kappa+\tfrac12\Tfrak_{\Theta\A\A}
+  \kappa^2+\tfrac14 Q_{\Theta\A\A\A}\kappa^3=0 .
+\]
+Under fourth-order saturation $N$ is a cubic.  The exact generation-count theorem is not merely that
+this CH$^2$ cubic has three real roots; it is the compact dual fixed-locus statement
+\[
+  \#\{\kappa\in\R:\ N_{\CH}(\kappa)=0,\ \Pi_{\CP}(\kappa)\ \text{finite},\
+  \sigma\text{-compatible},\ P_K(\delta\TK)=0\}=3 .
+\]
+\end{theorem}
+
+\begin{proof}
+On the lock, $H_{uu}|_{\mathrm{lock}}\Psi=\kappa^2\JK^2\Psi=-\kappa^2\Psi$, and the dragged radial
+response enters with the convex sign, so nullness is $\delta\Theta=N(\kappa)=0$.  Phase-index folding
+($\A,\Theta$ are real and imaginary parts of one object and $\JK^2=-1$) gives
+$\Tfrak_{\Theta\A\A}\sim-H_{\Theta\Theta}$, so $c_2\sim-\tfrac12 H_{\Theta\Theta}<0$, while
+$c_0=H_{\Theta u}>0$ ($H_{\Theta u}=D_uR_\Theta>0$ by entropy-oriented transport $D_u\Theta>0$ and the
+convex potential).  The quadratic discriminant is
+$c_1^2-4c_2c_0=c_1^2+2H_{\Theta\Theta}H_{\Theta u}>0$, robust even at $c_1=0$, so the CH$^2$ side
+supplies the cubic null equation.  By Lemma~\ref{lem:cubicchar}, compact dual closure identifies that
+cubic with the characteristic equation of the Hermitian rank-three depth return
+$\mathsf D_{\mathrm{cd}}$.  Lemma~\ref{lem:depthhermitian} gives three real eigenvalues counted with
+multiplicity.  Lemma~\ref{lem:finiteexcludes} says the finite CP$^2$ readout condition eliminates
+multiple eigenspaces; admissible roots are therefore simple.  Thus the compact dual admissible lock
+roots are exactly the three simple eigenvalues of $\mathsf D_{\mathrm{cd}}$.  Reproduction is the same
+closed-kernel condition used to define the depth return, so these three roots are precisely the three
+compact dual generation rows.
+\end{proof}
+
+\begin{remark}[One cubic, three readings]
+\label{rmk:onecubic}
+Theorem~\ref{thm:triple} identifies the three compact dual admissible roots with the generation rows
+used in Corollary~\ref{cor:generations}.  This is distinct from carrier triality: triality is a compact
+$\Z_3$ label, while the generation count is a compact dual root count.  The point of the lock cubic is
+that the two $\Z_3$-shaped structures may share one compact-dual origin without being the same object.
+\end{remark}
+
+\section{Geometric null-pair sector}
+\label{sec:new}
+
+The comparison plane contains a null-pair structure which is not merely a feature of the jet: it is
+present in the compact dual object itself, as the null cone of the comparison plane, exchanged as a
+conjugate pair by the compact dual continuation.  We establish that geometric skeleton first, then
+show (with the jet) the condition under which a transport mode can ride it.  Its interpretation as a
+new particle sector is a projection claim; the geometric and jet statements are theorems below.
+
+\begin{definition}[Proper particle mode and dual-stable pair]
+\label{def:properparticle}
+A compact dual mode is not a point-particle located inside either presentation.  The noncompact
+presentation $\CH^2$ supplies closure response, depth, and admissibility; the compact presentation
+$\CP^2$ supplies the finite representation readout.  A \emph{proper one-node particle mode} is a compact dual row that
+closes as a single projected mode: either a compact-dual fixed massless row, such as the photon, or a
+depth-closed massive row, such as the electron.  A \emph{dual-stable pair} is different: it is a
+two-node object $\{m_E,m_P\}$ for which the compact dual involution swaps the nodes,
+\[
+  \sigma(m_E)=m_P,\qquad \sigma(m_P)=m_E .
+\]
+The $E$-node is closure-energy-facing and the $P$-node is compact-particle-facing.  The closed object is
+the unordered pair, not either node separately.
+\end{definition}
+
+\subsection{The geometric null pair on the comparison plane}
+
+\begin{theorem}[The comparison plane is Lorentzian; its null cone is a dual-stable pair]
+\label{thm:nullgeom}
+On the comparison plane spanned by the radial axis $\Theta$ and the phase axis $\A$ (the real and
+imaginary parts of the one object $\Xi=-\Theta+i\vartheta$), the intrinsic second-variation form is
+indefinite,
+\[
+  Q \;=\; +\,d\Theta^2 \;-\; d\A^2 ,
+\]
+$\Theta$ convex (the $\g p$ direction, positive) and $\A$ oscillatory (the $\g k$ direction generated by
+$\JK$, $\JK^2=-1$, negative).  It has signature $(1,1)$ and a null cone
+\[
+  d\Theta = \pm\, d\A ,
+\]
+two null directions $n_\pm$.  The compact dual involution $\sigma:\rho\to i\rho$ acts on the plane as
+$\mathrm{diag}(-1,+1)$ --- it flips the noncompact $\Theta$ axis and fixes the compact $\A$ axis --- and
+therefore \emph{swaps} the two null directions, $\sigma(n_\pm)=n_\mp$ (up to sign), while preserving
+nullity.  Neither null direction is pointwise fixed alone; the \emph{pair} $\{n_+,n_-\}$ is
+$\sigma$-invariant.
+\end{theorem}
+
+\begin{proof}
+The two signs are Lemma~\ref{lem:twosigns}: $H_{\Theta\Theta}=+\mu^2>0$ (convex potential) and
+$H_{\A\A}=-\omega^2<0$ ($\JK^2=-1$), so the second-variation form on $\mathrm{span}\{\Theta,\A\}$ is
+$+d\Theta^2-d\A^2$, signature $(1,1)$; its null set is $d\Theta^2=d\A^2$, i.e.\ $d\Theta=\pm d\A$.
+Under $\sigma:\rho\to i\rho$ the continuation multiplies the noncompact $\g p$ direction by $i$ and
+fixes the compact $\g k$ direction (Definition~\ref{def:dual}); on the real plane this is the
+involution $\mathrm{diag}(-1,+1)$ in the $(\Theta,\A)$ basis.  It sends $d\Theta=+d\A$ to
+$-d\Theta=+d\A$, i.e.\ $d\Theta=-d\A$, and conversely; so $\sigma(n_+)=n_-$ and $\sigma(n_-)=n_+$ (mod
+overall sign).  $Q$ is preserved (each null line maps to a null line), so the unordered pair
+$\{n_+,n_-\}$ is fixed by $\sigma$.
+\end{proof}
+
+\begin{remark}[An energy/particle pair across the compact dual]
+\label{rmk:oscpair}
+Theorem~\ref{thm:nullgeom} places the paired node firmly in the geometry.  On the comparison plane the
+three $\sigma$-types are: the pure phase direction $\A$, \emph{fixed} by $\sigma$ --- the compact-dual fixed
+photon (Theorem~\ref{thm:massless}); the pure radial direction $\Theta$, \emph{flipped} --- the massive
+radial mode (the dark closure load); and the null pair $n_\pm$, \emph{swapped}.  The null pair is the
+genuinely new structure: it is not two ordinary particles and not a single proper particle.  One node is
+closure-energy-facing and the other is compact-particle-facing, and the compact dual
+$\rho\to i\rho$ exchanges them.  Thus the stable object is the dual-stable energy/particle pair
+$\{n_+,n_-\}$, not either member alone.  It sits exactly at the interface between the convex
+noncompact presentation ($\CH^2$, depth/energy) and the oscillatory compact presentation
+($\CP^2$, compact readout), which is why it is null.
+This is the geometric content; the jet adds only that a transport mode can be welded onto the paired
+null direction, as we now show.
+\end{remark}
+
+\subsection{Transport welded to a geometric null direction}
+
+The lock $D_u\Psi=\kappa\JK\Psi$ is the statement that the transport sector $u$ rotates in the
+$(\Theta,\A)$ plane at rate $\kappa$ --- i.e.\ transport is welded to the complex structure $\JK$ of the
+comparison plane.  A null-pair carrier is a transport mode locked onto the geometric pair
+$\{n_+,n_-\}$ of Theorem~\ref{thm:nullgeom}; the role of the jet is to confirm that a real lock ratio
+$\kappa$ exists.  This does not make either node an ordinary one-node particle; it makes the
+energy/particle pair dynamically rideable.
+
+\begin{lemma}[The lock supplies negative bare inertia]
+\label{lem:negbare}
+On the lock surface $D_u\Psi=\kappa\JK\Psi$, the transport Hessian is
+$H_{uu}|_{\mathrm{lock}}\Psi=\kappa^2\JK^2\Psi=-\kappa^2\Psi<0$.  This is the regime
+Theorem~\ref{thm:chargemass} (positive bare inertia) explicitly leaves open: a different locus, where
+neither sector is eliminated and both are active and tied.
+\end{lemma}
+
+\begin{theorem}[The $u$--$\A$ null carrier exists]
+\label{thm:uAnull}
+On the lock surface the $u$--$\A$ null condition $H_{(u|\A)}=0$ becomes, by Lemma~\ref{lem:negbare},
+\[
+  -\kappa^2+\frac{|H_{u\A}|^2}{\omega^2+\lambda}=0\quad\Longrightarrow\quad
+  \kappa^2=\frac{|H_{u\A}|^2}{\omega^2+\lambda},
+\]
+with real solutions $\kappa=\pm|H_{u\A}|/\sqrt{\omega^2+\lambda}$.  Hence a transport mode can be locked
+onto the geometric null pair $\{n_+,n_-\}$ of Theorem~\ref{thm:nullgeom} (the $\pm$ matching the two
+orientations of the pair): the massless phase--transport paired carrier exists, at a lock ratio fixed
+by the transport--phase coupling.  The jet supplies the \emph{existence} of a real $\kappa$; the paired
+null geometry it lands on is already present in the compact dual object.
+\end{theorem}
+
+\begin{remark}[Why this does not contradict ``charge adds mass'']
+The same $|H_{u\A}|^2$ that \emph{adds} mass to an ordinary charged eigenmode (positive $H_{uu}$,
+Theorem~\ref{thm:chargemass}) here \emph{cancels} the lock-induced negative bare inertia $-\kappa^2$.
+The sign of the bare term, not the coupling, distinguishes the two loci.
+\end{remark}
+
+\begin{theorem}[Distinct from the photon iff $H_{u\A}\ne0$]
+\label{thm:distinct}
+The lock-charge is the conserved correlation $n_\A-\kappa^{-1}w_u$ between the phase winding $n_\A$ and
+the transport progression $w_u$.  By Theorem~\ref{thm:uAnull}, $\kappa=0$ iff $H_{u\A}=0$: then the
+lock is trivial and the mode is the pure-phase photon; for $H_{u\A}\ne0$ the mode genuinely welds
+transport to phase, carries nonzero lock-charge, and is distinct from the photon.  The resulting object
+is a paired mode in the sense of Definition~\ref{def:properparticle}, not a second photon and not a
+single one-node particle.
+\end{theorem}
+
+\begin{remark}[No classical projection]
+The lock-charge crosses the comparison/state boundary: $n_\A$ is a comparison (gauge-type) winding and
+$w_u$ a state (mechanical) progression.  Classical charges are pure gauge or pure mechanical; a
+conserved \emph{correlation} between the two has no classical name.  Projection severs the weld the
+carrier is made of, so no projected theory can express it.
+\end{remark}
+
+\begin{theorem}[Nullness is reproduction]
+\label{thm:reproduce}
+The carrier satisfies $P_K(\delta\TK)=0$.  The phase part of the lock fixes the modulus
+$|\Phihat|=e^{-\Theta}$, hence $K(z,z)$, as for the photon; the transport part advances the state, and
+for $K$ to be maintained it must not accumulate contrast --- exactly the null condition
+$\delta\Theta=0$.  Thus reproduction holds \emph{because} the mode is null; the lock-charge is carried
+through $\TK$, admissible precisely because of the coupling, not in spite of it.
+\end{theorem}
+
+\begin{theorem}[The $u$--$\Theta$ null carrier]
+\label{thm:uTnull}
+On the radial lock the Schur owner is $H_{(u|\Theta)}=-\kappa^2-|H_{u\Theta}|^2/(\mu^2-\lambda)$; the
+null condition gives $\kappa^2=|H_{u\Theta}|^2/(\lambda-\mu^2)$, real for $\lambda>\mu^2$ (above the
+radial mass scale).  This second carrier welds transport to the radial modulus; like the $u$--$\A$
+carrier it has no classical projection and survives reproduction by Theorem~\ref{thm:reproduce}.  It is
+distinct from the neutral generation triple, which is the matter (not lock-carrier) reading of the same
+plane.
+\end{theorem}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.56\linewidth}@{}}
+\toprule
+Survival check & Result \\
+\midrule
+Present in the CH$^2$/CP$^2$ geometry? & Yes --- the null cone of the comparison plane, a $\sigma$-swapped energy/particle pair (Theorem~\ref{thm:nullgeom}) \\
+Contradicts ``charge adds mass''? & No --- different locus, $H_{uu}<0$ (Lemma~\ref{lem:negbare}) \\
+A transport mode can ride it? & Yes --- real lock $\kappa$ exists (Theorems~\ref{thm:uAnull}, \ref{thm:uTnull}) \\
+Distinct from the photon? & Yes for $H_{u\A}\ne0$ (Theorem~\ref{thm:distinct}) \\
+Survives reproduction / $\TK$? & Yes --- nullness $=$ reproduction (Theorem~\ref{thm:reproduce}) \\
+Has a classical projection? & No --- lock-charge crosses the comparison/state boundary \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The dual-stable null pair.  The closed object is an energy/particle two-node in the
+compact dual correspondence: one node is closure-energy-facing, the other compact-particle-facing, and
+$\rho\to i\rho$ swaps them.  The jet adds that a transport mode can ride the pair generically --- a real
+lock $\kappa\ne0$ exists whenever $H_{u\A}\ne0$.}
+\label{tab:survival}
+\end{center}
+
+\section{Mass: the noncompact depth}
+\label{sec:mass}
+
+\begin{theorem}[Mass law]
+\label{thm:masslaw}
+The mass of a compact dual mode is the exponential of its noncompact depth,
+\[
+  m\propto e^{\Theta}=\cosh^3\!\tfrac{r}{2},\qquad \Theta(r)=3\log\cosh\tfrac r2,
+\]
+the cube being the kernel power three (the complex dimension of the carrier $V\cong\C^3$ at curvature
+$-1$).
+\end{theorem}
+
+\begin{proof}
+Mass is the depth content of the mode (Definition~\ref{def:mode}), and the depth is the contrast
+$\Theta$ (Definition~\ref{ur:ch2}).  The realized mass is the kernel weight $e^{\Theta}$;
+with $\Theta=3\log\cosh(r/2)$ this is $\cosh^3(r/2)$.  Near the origin $\Theta\simeq\tfrac38 r^2$
+(intrinsic Hessian $\nabla^2\Theta(0)=\tfrac34 I$), the core quadratic well.
+\end{proof}
+
+\begin{proposition}[Charged-lepton depth tower]
+\label{prop:leptons}
+The charged leptons sit at the core-well depths $c_n=\binom{2n}{2}=n(2n-1)=1,6,15$ for $n=1,2,3$.
+Taking the depth as the cube root of mass, the measured masses
+$(m_e,m_\mu,m_\tau)=(0.511,105.7,1776.9)\,$MeV give the depth spectrum $(1,5.91,15.15)$, agreeing with
+$(1,6,15)$ at the $1$--$2\%$ level.
+\end{proposition}
+
+\begin{proof}
+The integer spectrum $n(2n-1)$ is the level structure of the core quadratic well $\Theta\simeq
+\tfrac38 r^2$.  Inverting the cube law, $c_n=(m_n/m_e)^{1/3}$: $c_\mu=(105.7/0.511)^{1/3}=5.91$ and
+$c_\tau=(1776.9/0.511)^{1/3}=15.15$, against the predicted $6$ and $15$.  At the mass level the cube
+amplifies the residual: $m_\mu/m_e=6^3=216$ (measured $206.8$), $m_\tau/m_\mu=(15/6)^3=15.6$
+(measured $16.8$).
+\end{proof}
+
+\section{Three generations: three radial depth copies}
+
+\begin{corollary}[Generation count]
+\label{cor:generations}
+The compact dual multiplet of Theorem~\ref{thm:multiplets} is carried at exactly three compact dual
+admissible radial depths, namely the roots of the CH$^2$ lock cubic that also pass the CP$^2$
+finite-readout and fixed-locus return constraints of Definition~\ref{def:cdroot}.  Thus the
+compact dual particle skeleton has exactly three generation rows without importing a family index.
+\end{corollary}
+
+\begin{proof}
+The compact dual data fix \emph{what} one generation is --- the multiplet structure of
+Theorem~\ref{thm:multiplets}, an isometry/stabilizer fact, identical for every generation.
+Theorem~\ref{thm:triple} proves that the admissible self-reproducing radial modes are exactly the three
+compact dual roots of the lock cubic.  Placing the fixed compact multiplet skeleton at those three
+admissible depths gives exactly three generation rows.
+\end{proof}
+
+\begin{remark}[Not triality]
+The generation-count theorem is not the claim that generations are the three triality classes of
+$\SU(3)$: a single generation contains quarks (triality one) and leptons (triality zero) and so spans
+triality classes.  The compact presentation fixes the multiplet content; the noncompact depth cubic supplies
+the candidate roots; compact dual fixed-locus reclosure selects the three admissible rows.
+\end{remark}
+
+\subsection{The cubic is the shell--core bifurcation}
+
+The lock cubic is not an abstract polynomial: it is the normal form of the radial shell--core
+bifurcation, and the inter-generation energy gaps \emph{are} that bifurcation.
+
+\begin{proposition}[Three real branches at the bifurcation]
+\label{prop:bifurc}
+The radial canonical potential is $f(\rho)=\log p_\beta(\rho)=3\log\rho+(\tfrac{3\beta}{2}-4)
+\log(1-\rho^2)$, with interior maximizer $\rho_*^2=3/(3\beta-5)$ and mode curvature
+\[
+  f''(\rho_*)=\frac{-2(3\beta-5)^2}{3\beta-8},
+\]
+which degenerates at the critical point $\beta_c=\beta_G=8/3$.  Unfolding $f$ about $\beta_G$ in the
+order parameter gives a cubic normal form for the candidate radial branches.  This is the shell--core
+normal form whose branches are filtered by the compact dual admissibility theorem
+(Theorem~\ref{thm:triple}) before they are called generation rows.
+\end{proposition}
+
+\begin{proposition}[$\beta_G=8/3$ is the depth-zero point]
+\label{prop:depthzero}
+The flat-coordinate exponent of the canonical density is $p(\beta)=\tfrac{3\beta}{2}-4$, vanishing
+exactly at the crossover: $p(\beta_G)=\tfrac32\cdot\tfrac83-4=0$.  Thus $\beta_G=8/3$ is the closure
+point where the radial structure degenerates --- the bifurcation point of
+Proposition~\ref{prop:bifurc} --- read directly off the contrast law \cite{KrederAcrossScales}.
+Leptons ($\beta>\beta_G$, core) and quarks ($2<\beta<\beta_G$, shell) are the two sides of this one
+bifurcation.
+\end{proposition}
+
+\begin{proposition}[Quark center ratio forward from the mixing angle]
+\label{prop:qcenter}
+Let $q$ be the geometric center ratio of the quark doublet, the Vieta ratio of the two quadratic roots
+of the compact dual lock cubic.  With $x=H_{\Theta\A}/H_{\Theta\Theta}$ and
+$y=H_{\Theta u}/H_{\Theta\Theta}$,
+\[
+  q+\frac1q=-2\Bigl(\frac{x^2}{y}+1\Bigr).
+\]
+At the bifurcation point the depth vanishes (Proposition~\ref{prop:depthzero}), so the phase and radial
+self-responses balance, $\omega^2=\mu^2$, and the mixing angle $\sin^2\theta=\tfrac3{16}$
+(Theorem~\ref{thm:weinberg}) fixes $x=H_{\Theta\A}/H_{\Theta\Theta}=\tfrac54$ via
+$\tan2\theta_{\mathrm{mix}}=2|H_{\A\Theta}|/(\omega^2+\mu^2)$.  With $y=1$ (the same balance on the
+transport--radial weld),
+\[
+  q+\frac1q=-2\Bigl(\frac{25}{16}+1\Bigr)=-\frac{41}{8},\qquad |q|\simeq4.9 .
+\]
+The center ratio extracted from the measured quark masses is $q\simeq4.5$; the value $|q|\simeq4.9$ is
+derived \emph{forward} from $\sin^2\theta=\tfrac3{16}$ at the bifurcation point, not inverted from
+masses.
+\end{proposition}
+
+\section{Masslessness as the compact-dual fixed locus}
+\label{sec:massless}
+
+\begin{theorem}[Massless modes are the compact-dual fixed locus]
+\label{thm:massless}
+The continuation $\g p\to i\g p$ acts on the radial (depth) direction.  A mode of zero depth
+($\Theta=0$) is invariant under it --- compact-dual fixed --- and is massless.  The photon is the
+depth-decoupled neutral combination of Theorem~\ref{thm:weinberg}; it lies on the compact-dual fixed
+locus and is massless.  The $W$ and $Z$ couple to the depth and are massive.
+\end{theorem}
+
+\begin{proof}
+Mass is the depth (Theorem~\ref{thm:masslaw}), and $\g p\to i\g p$ flips the radial/depth direction.
+A mode with $\Theta=0$ has no depth to flip and is therefore invariant under the duality: it lies on
+the compact-dual fixed locus.  The neutral combination orthogonal to the depth coupling
+(Theorem~\ref{thm:weinberg}) has $\Theta=0$ and is the photon, massless.  The orthogonal neutral
+combination and the charged combinations couple to the depth, acquire $\Theta>0$, and are the massive
+$Z$ and $W^\pm$.
+\end{proof}
+
+\begin{remark}[Geometric origin of masslessness]
+Masslessness is compact-dual fixed-locus invariance: the massless modes are exactly those with
+vanishing noncompact depth.  At this locus there is no radial residue for the compact-dual continuation
+to flip, so the noncompact and compact presentations read the same row.
+\end{remark}
+
+\section{Frame characters and carrier asymmetry}
+
+\begin{theorem}[Frame rotation character]
+\label{thm:statistics}
+The rotation sign of a compact dual mode is the determinant character of its frame: a rank-two
+(spin-$\tfrac12$) frame gives $(-1)^{2j}=-1$, while an integer-spin frame gives $+1$.  The matter modes,
+carrying the tangent fundamental, therefore have the fermionic rotation character.
+\end{theorem}
+
+\begin{proof}
+On the rank-two tangent frame $E_z\cong\C^2$ the half-integer-spin representations pick up the sign
+$(-1)^{2j}$ under a $2\pi$ rotation, $-1$ for $j=\tfrac12$.  Integer-spin response rows give $+1$.
+Hence the tangent-fundamental matter modes carry the fermionic rotation character.  The passage from
+this rotation character to the exchange reading for two identical realized modes is recorded in
+Projection note~\ref{tgt:spinstat}.
+\end{proof}
+
+\begin{definition}[Compact dual odd residue]
+\label{def:oddresidue}
+Let $R_{\CH,\rho}$ be the CH$^2$ closure residue of a row $\rho$, and let $\Pi_{\CP,\rho}$ be its
+finite CP$^2$ carrier/frame \emph{determinant-character} readout.  Thus $\Pi_{\CP,\rho}$ keeps the
+compact scalar/contact line and the carrier/frame determinant characters through which a CH$^2$ scalar
+residue can survive finite reclosure; it does not test arbitrary complex vector coordinates inside a
+frame.  The compact dual conjugation-odd residue is
+\[
+  \mathcal R^-_\rho
+  = \Pi_{\CP,\rho}\,P^-_{\calC} R_{\CH,\rho},
+  \qquad
+  P^-_{\calC}=\frac{1-\calC}{2}.
+\]
+It is a compact dual fixed-locus residue: the displayed factors are the CH$^2$ and CP$^2$ coordinate
+readings of one compact dual row.  The CH$^2$ factor supplies the energy-loaded residue, while
+$\Pi_{\CP,\rho}$ supplies the compact carrier/frame character through which the residue can survive
+finite reclosure.
+\end{definition}
+
+\begin{definition}[Baryon and lepton carrier rows]
+\label{def:baryonrow}
+Let $V\cong\C^3$ be the compact rank-three carrier and $E\cong\C^2$ the rank-two frame.  A
+\emph{baryon row} in this section means the reclosed color-singlet carrier row whose compact
+determinant readout contains the carrier volume line
+\[
+  \Lambda^3 V .
+\]
+This is the determinant reclosure of the rank-three carrier texture, not an individual colored quark
+row.  A \emph{lepton row} has carrier readout the carrier singlet $\mathbf1_{\rm car}$ and therefore
+contains no $\Lambda^3 V$ factor.
+\end{definition}
+
+\begin{lemma}[Carrier parity]
+\label{lem:carrierparity}
+Let $\calC$ be closure conjugation, the anti-complex involution with $\calC^2=1$.  On the compact
+determinant-character readout,
+\[
+  \calC|_{\Lambda^3 V}=-1,\qquad
+  \calC|_{\mathbf1_{\rm car}}=+1,\qquad
+  \calC|_{\Lambda^2 E}=+1,
+\]
+and the scalar contact-volume line is $\calC$-even.
+\end{lemma}
+
+\begin{proof}
+Complex conjugation on $\C^m$, regarded as a real linear map, has determinant $(-1)^m$: each complex
+coordinate contributes one fixed real direction and one sign-reversed imaginary direction.  Therefore
+the rank-three carrier determinant character is odd, $(-1)^3=-1$, while the rank-two frame determinant
+character is even, $(-1)^2=+1$.  The carrier singlet has trivial character.  Finally, the scalar
+contact-volume residue is even because conjugation reverses the phase/contact orientation twice in the
+volume product and preserves the metric contact measure.
+\end{proof}
+
+\begin{theorem}[Carrier-asymmetry support]
+\label{thm:baryon}
+For every energy-loaded baryon row $B$ and every lepton row $L$,
+\[
+  \mathcal R^-_B\ne0,\qquad \mathcal R^-_L=0,
+\]
+where $\mathcal R^-_\rho$ is Definition~\ref{def:oddresidue}.  Thus the rank-three carrier is exactly
+the compact dual obstruction that lets the conjugation-odd residue survive on baryon rows and vanish on
+carrier-singlet lepton rows.
+\end{theorem}
+
+\begin{proof}
+Write the finite determinant-character readout of a reclosed row as
+\[
+  \Pi_{\CP,\rho}R_{\CH,\rho}=r_\rho\otimes \chi_\rho ,
+\]
+where $r_\rho$ is the CH$^2$ scalar residue and $\chi_\rho$ is the compact determinant character of the
+row.  For an energy-loaded baryon row, $r_B\ne0$ by hypothesis and
+\[
+  \chi_B=\chi_{\rm sc}\otimes\chi_{\Lambda^3 V}\otimes\chi_{\rm frame},
+  \qquad
+  \calC\chi_B=(+1)(-1)(+1)\chi_B=-\chi_B
+\]
+by Lemma~\ref{lem:carrierparity}.  Hence $P^-_{\calC}$ acts as the identity on the compact dual
+baryon residue line, and finite reclosure gives
+\[
+  \mathcal R^-_B=\Pi_{\CP,B}P^-_{\calC}R_{\CH,B}=\Pi_{\CP,B}R_{\CH,B}=r_B\otimes\chi_B\ne0 .
+\]
+For a lepton row the carrier factor is $\mathbf1_{\rm car}$, while the scalar contact line and the
+rank-two frame determinant character are both even:
+\[
+  \chi_L=\chi_{\rm sc}\otimes\chi_{\mathbf1_{\rm car}}\otimes\chi_{\rm frame},
+  \qquad
+  \calC\chi_L=(+1)(+1)(+1)\chi_L=+\chi_L .
+\]
+Therefore $P^-_{\calC}$ annihilates the determinant-character readout of every lepton row, so
+$\mathcal R^-_L=0$.
+\end{proof}
+
+\begin{definition}[Bulk threshold and oriented baryon branches]
+\label{def:bulkthreshold}
+Let $B_+$ and $B_-$ be the two orientations of the baryon determinant line $\Lambda^3V$.  The
+\emph{bulk threshold} $\mathcal T_0(B)$ is the $\calC$-even closure threshold obtained after removing
+the compact dual odd determinant residue.  The oriented closure thresholds are
+\[
+  \mathcal T_\varepsilon(B)
+  =\mathcal T_0(B)+\big\langle \eta_B,\mathcal R^-_{B_\varepsilon}\big\rangle,
+  \qquad \varepsilon\in\{+1,-1\},
+\]
+where $\eta_B$ is the positive dual unit of the maintained Hermitian volume line.  Thus ``below the
+bulk threshold'' means $\mathcal T_\varepsilon(B)<\mathcal T_0(B)$.
+\end{definition}
+
+\begin{lemma}[The odd threshold split is linear]
+\label{lem:oddsplit}
+For an energy-loaded baryon determinant row there is a nonzero real number $a_B$ such that
+\[
+  \mathcal T_\varepsilon(B)=\mathcal T_0(B)+\varepsilon a_B .
+\]
+For a lepton row the corresponding odd coefficient is zero.
+\end{lemma}
+
+\begin{proof}
+The determinant orientation line is real one-dimensional.  Closure conjugation fixes the even bulk
+threshold and sends the two orientations of $\Lambda^3V$ to one another.  Therefore any
+$\calC$-odd threshold correction on this line is necessarily a scalar multiple of the orientation
+coordinate $\varepsilon$.  By Theorem~\ref{thm:baryon}, the compact dual odd residue is nonzero on an
+energy-loaded baryon determinant row, so this scalar coefficient is $a_B\ne0$.  The same theorem gives
+zero compact dual odd residue on lepton rows, so the lepton coefficient is zero.
+\end{proof}
+
+\begin{theorem}[Orientation selection below the bulk threshold]
+\label{thm:baryonthreshold}
+Exact compact dual reclosure selects exactly one baryon determinant orientation below the bulk
+threshold.  More precisely, for every energy-loaded baryon determinant row,
+\[
+  \{\varepsilon\in\{\pm1\}:\mathcal T_\varepsilon(B)<\mathcal T_0(B)\}
+\]
+has one element, while the conjugate orientation lies above the same threshold.  Carrier-singlet
+lepton rows have no such orientation split.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:oddsplit},
+\[
+  \mathcal T_+(B)-\mathcal T_0(B)=a_B,\qquad
+  \mathcal T_-(B)-\mathcal T_0(B)=-a_B,
+\]
+with $a_B\ne0$.  Hence exactly one of these two numbers is negative and exactly one is positive.  The
+negative one is the unique baryon determinant orientation below the bulk threshold, and the positive
+one is its conjugate orientation above the threshold.  For lepton rows the odd coefficient vanishes, so
+$\mathcal T_\varepsilon(L)=\mathcal T_0(L)$ and no carrier-orientation selection occurs.
+\end{proof}
+
+\begin{definition}[CH$^2$ oriented energy and node functional]
+\label{def:bindingsign}
+For an oriented baryon branch define its CH$^2$ oriented energy, measured relative to the even bulk
+threshold, by
+\[
+  E_\varepsilon(B)=\mathcal T_0(B)-\mathcal T_\varepsilon(B).
+\]
+Thus $E_\varepsilon>0$ means the branch lies below the even bulk threshold.  After the even bulk
+threshold has been removed, the noncompact CH$^2$ node functional of the oriented branch is
+\[
+  \mathcal N_\varepsilon(x)=E_\varepsilon(B)\,\Theta(x),
+\]
+where $x=0$ is the candidate node and $\Theta$ is the CH$^2$ contrast.  A branch is
+\emph{CH$^2$-favorable} when $\mathcal N_\varepsilon$ has a coercive quadratic well at $x=0$, and
+\emph{CH$^2$-unfavorable} when the quadratic term is anti-coercive.  This is a noncompact stability
+condition, not a CP$^2$ finiteness test.
+\end{definition}
+
+\begin{lemma}[Negative curvature favors positive oriented energy]
+\label{lem:ch2stable}
+On the negative-curvature noncompact presentation $\CH^2$, a compact dual row can form a stable noncompact node only when
+its oriented energy is positive.  More precisely,
+\[
+  D\mathcal N_\varepsilon(0)=0,\qquad
+  D^2\mathcal N_\varepsilon(0)=\frac34\,E_\varepsilon(B)\,g_0 ,
+\]
+where $g_0$ is the CH$^2$ metric at the node.  Hence $E_\varepsilon>0$ gives a strict local closure
+well, while $E_\varepsilon<0$ gives an anti-well and no stable CH$^2$ node.
+\end{lemma}
+
+\begin{proof}
+The noncompact depth is the positive contrast
+\[
+  \Theta(r)=3\log\cosh(r/2)=\tfrac38 r^2+O(r^4)
+\]
+on the curvature $-1$ noncompact presentation.  Therefore $D\Theta(0)=0$ and $D^2\Theta(0)=\tfrac34 g_0$.  Since
+$\mathcal N_\varepsilon=E_\varepsilon\Theta$, the displayed Hessian formula follows immediately.  A
+positive definite Hessian is the Morse/coercive condition for a stable local closure node.  A negative
+definite Hessian is an anti-well: the candidate point is unstable in every CH$^2$ radial direction and
+cannot supply the noncompact half of a stable compact dual particle mode.
+\end{proof}
+
+\begin{lemma}[Both baryon orientations are finite on CP$^2$]
+\label{lem:cp2finiteboth}
+The two baryon orientations $B_+$ and $B_-$ both have finite CP$^2$ determinant readout.  The
+orientation asymmetry is therefore not caused by the compact presentation failing to exist for the conjugate
+branch.
+\end{lemma}
+
+\begin{proof}
+Both orientations are the two real orientations of the same compact determinant line $\Lambda^3V$.
+Since $V\cong\C^3$ is finite rank, $\Lambda^3V$ is a one-dimensional compact carrier line.  Thus
+$\Pi_{\CP,B_+}$ and $\Pi_{\CP,B_-}$ both land in finite CP$^2$ readout data; conjugation only reverses
+the determinant orientation.
+\end{proof}
+
+\begin{theorem}[Stable-node source of baryon abundance]
+\label{thm:abundance}
+For an energy-loaded baryon determinant row, both orientations have finite CP$^2$ determinant readout,
+but exactly one orientation is CH$^2$-favorable and hence can become a stable compact dual baryon node.
+The conjugate orientation has a finite CP$^2$ readout but is CH$^2$-unfavorable, so it does not produce
+a stable noncompact node.  Carrier-singlet lepton rows have no rank-three orientation split.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:cp2finiteboth} gives finite CP$^2$ readout for both determinant orientations.  By
+Theorem~\ref{thm:baryonthreshold}, exactly one orientation lies below the bulk threshold and the
+conjugate orientation lies above it.  Equivalently, exactly one has $E_\varepsilon(B)>0$ and the other
+has $E_\varepsilon(B)<0$.  Lemma~\ref{lem:ch2stable} then makes the positive-energy branch the unique
+CH$^2$-favorable stable node and the negative-energy conjugate branch CH$^2$-unfavorable.  Lepton rows
+have no rank-three determinant factor by Theorem~\ref{thm:baryon}, so there is no corresponding
+baryon-orientation abundance split.
+\end{proof}
+
+\begin{remark}[What the abundance theorem does and does not claim]
+Theorem~\ref{thm:abundance} closes the structural abundance mechanism: the compact presentation can still read
+both baryon determinant orientations, but the noncompact presentation admits a stable node only for the
+positive-energy orientation.  It does not compute a cosmological number density, a freeze-out history,
+or a projection-time population ratio; those would require the radial running and observation-depth
+calculation of \S\ref{sec:scale}.
+\end{remark}
+
+\begin{remark}[Why carrier asymmetry and frame statistics are not the same sign]
+Both are determinant characters, but on different factors: the rotation character is the rank-two frame
+character $(-1)^{2j}$ (the spin double cover), while Theorem~\ref{thm:baryon} uses the rank-three
+carrier determinant character $(-1)^3$.  A lepton and a quark are both spin one-half (frame $\mathbf2$),
+but only the colored sector can reclose through the baryon determinant line $\Lambda^3V$, so only that
+sector carries the compact dual odd residue.  The rank-three carrier underlies the $\SU(3)$ color factor
+(Theorem~\ref{thm:gauge}) and the carrier-asymmetry support theorem, while the rotation/statistics sign
+is the rank-two frame.  The orientation selection is likewise not a standalone CH$^2$ residue
+calculation; it is the exact threshold split across the CH$^2$/CP$^2$ interface
+(Theorem~\ref{thm:baryonthreshold}).
+\end{remark}
+
+\section{Scale and running}
+\label{sec:scale}
+
+The values above (the mixing angle, the lepton tower) are closure-scale quantities.  Comparison with
+laboratory measurements requires running, and the closure framework supplies the running scale
+intrinsically: the radial depth is the renormalization coordinate.
+
+\begin{theorem}[Closure-scale versus observation-scale couplings]
+\label{thm:running}
+The radial coordinate $r$ (equivalently the contrast $\Theta$) is the renormalization scale: a coupling
+read at depth $\Theta$ differs from its closure-origin ($\Theta=0$) value by the accumulated radial
+flow, and the flow is entropy-monotone --- it runs in one direction, set by the second law
+$D_u\Theta>0$ (Principle~\ref{ur:jet}).  Hence $\sin^2\theta=\tfrac3{16}$ is the closure-origin
+(tree) value, and the measured low-energy $\sin^2\theta_W\simeq0.23$ is its value run out to the
+observation depth; likewise the lepton tower $(1,6,15)$ is the core-well closure spectrum, with
+projection-truncation residuals at the $1$--$2\%$ level (Proposition~\ref{prop:leptons}).
+\end{theorem}
+
+\begin{projectionnote}[Observation-scale running]
+\label{tgt:running}
+The compact-dual theorem fixes the closure-origin value $\sin^2\theta=\tfrac3{16}=0.1875$, the
+closure lepton tower, and the radial coordinate \(\Theta\) along which observation-scale values are
+read.  Comparing with a laboratory value such as \(\sin^2\theta_W\simeq0.23\) is therefore a
+depth-projection calculation, not an input to the mode classification.
+\end{projectionnote}
+
+\begin{projectionnote}[Exchange projection]
+\label{tgt:spinstat}
+Theorem~\ref{thm:statistics} establishes the frame \emph{rotation} character $(-1)^{2j}$.  The
+two-mode exchange reading is the projected path version of the same tangent-frame character.  The
+compact-dual kinematic statement used in this paper is the frame character itself.
+\end{projectionnote}
+
+\section{The response jet is a higher-state carrier}
+\label{sec:jet}
+
+The maintained-kernel law has a response jet $H_{ab}=D_bD_a T_K$ on the four sectors $\{q,u,\A,\Theta\}$.  Its
+role in this paper is sharply divided: the \emph{kinematics} (gauge group, confinement, multiplets,
+spin, charge --- and the geometric existence of the dual-stable null pair, Theorem~\ref{thm:nullgeom})
+were derived from the compact dual geometry alone, with no jet, while the \emph{dynamics} (the
+propagating spectrum, the $W/Z/\gamma$ split, the local lock coefficients, and the \emph{rideability}
+of the null pair by a transport mode) were read from the jet.  This is the correct division because the jet is a
+\emph{higher-state representation} of the
+compact dual modes: it carries them faithfully and is the right instrument for their response
+spectrum, but it is not their fundamental geometry.  Its role is dynamic rather than kinematic.
+
+\begin{proposition}[The jet carries both isometries]
+\label{prop:jet}
+The response jet is a higher-state carrier on the noncompact presentation whose sectors split along the Cartan decomposition of
+Definition~\ref{def:dual}: the phase/frame block ($\A$ and the stabilizer) is the compact part $\g k=
+\g u(2)$, carrying the compact dual content (gauge group, multiplets, charge, and --- through the
+tangent frame $E_z$, a \emph{distinct} $\C^2$ from the internal stabilizer, Theorem~\ref{thm:spin}
+--- spin); the radial block ($\Theta$) is the noncompact part $\g p$, carrying the depth content
+(mass); and the cross-block $H_{\A\Theta}$ is the interface where the depth couples to the charge
+structure, from which the mixing angle is read.  The jet \emph{carries} these as a faithful higher
+representation; it does not supply them --- spin in particular is the $\C^2$ doublet of the tangent
+frame, fixed geometrically, not produced by any jet block.
+\end{proposition}
+
+\begin{proof}
+The four sectors are $q,u$ (configuration/transport, the data acted on) and $\A,\Theta$ (the
+maintained-kernel phase and radial directions).  Under the Cartan split $\g{su}(2,1)=\g k\oplus\g p$
+the phase and frame directions are the compact $\g k=\g u(2)$ and the radial direction is the
+noncompact $\g p$.  Hence the $\A$/frame block of $H_{ab}$ is the compact isometry block (giving, by
+Theorems~\ref{thm:gauge}--\ref{thm:charge}, the gauge group, multiplets, spin, and charge), the
+$\Theta$ block is the noncompact depth block (giving the mass, Theorem~\ref{thm:masslaw}), and the
+$\A\Theta$ cross-block is the coupling between them (giving the mixing, Theorem~\ref{thm:weinberg}).
+\end{proof}
+
+\begin{remark}[Kinematics from geometry, dynamics from the jet]
+The compact dual object is the lower, fundamental object: the kinematic content follows directly from
+the isometry, the stabilizer, the tangent frame, and the depth
+(Theorems~\ref{thm:gauge}--\ref{thm:colornosource}, \ref{thm:multiplets}--\ref{thm:charge}), with no
+jet.  The jet is the higher representation that carries these modes
+(Proposition~\ref{prop:jet}); it is the proper tool for the dynamical spectrum
+(the single/pairwise modes, $W/Z/\gamma$, local lock coefficients, and whether a transport mode can ride
+the geometric null pair), but it supplies no kinematic premise --- not even for the null carriers, whose
+existence as a $\sigma$-swapped pair is geometric (Theorem~\ref{thm:nullgeom}) and whose only jet input
+is the real lock ratio.  The generation count is the compact dual fixed-locus theorem
+(Theorem~\ref{thm:triple}); the jet supplies coefficients, not the family count.  The geometry gives
+the kinematics and the jet gives the dynamics.
+\end{remark}
+
+\section{What comes from where}
+
+The compact presentation supplies the discrete content; the noncompact presentation supplies the depth content; the
+compact-dual fixed locus is the massless sector; and the dynamical response jet (a higher representation)
+supplies the propagating spectrum.  The first table records the structural sources, the second the
+mode-by-mode Standard-Model correspondence.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.46\linewidth}p{0.17\linewidth}@{}}
+\toprule
+Standard Model content & Compact dual source & Type \\
+\midrule
+$\SU(3)$ color & isometry of $\CP^2$ & compact \\
+$\SU(2)\times\Uu(1)$ weak/hyper & shared stabilizer $\Uu(2)$, $\Z_6$ lock & compact \\
+confinement & no colored scalar boundary image (Schur) & compact \\
+color mass gap & $H^{\mathrm{cd}}_{CC}=\tfrac34\mathcal C_2$ on non-singlets & compact dual \\
+matter multiplets & branching $\mathbf3=\mathbf2+\mathbf1$ & compact \\
+spin & $\SU(2)$ of the tangent frame $E_z$ & compact (tangent) \\
+charge $\{0,-1,\tfrac23,-\tfrac13\}$ & $\Z_6$ stabilizer lattice & compact \\
+charge always adds mass & $u$--$\A$ Schur owner ($H_{\A\A}<0$) & jet (dynamics) \\
+$W^\pm,Z,\gamma$ split & $\A$--$\Theta$ $2\times2$, $\Theta$-decoupling & jet (dynamics) \\
+$\sin^2\theta=\tfrac3{16}$ & trace ratio $\operatorname{Tr}T_3^2/\operatorname{Tr}Q^2$ & interface \\
+mass $\cosh^3(r/2)$, tower $(1,6,15)$ & noncompact depth $\Theta$ & noncompact \\
+generation count & compact dual admissible roots of the lock cubic & fixed locus \\
+quark center $|q|\simeq4.9$ & forward from $\sin^2\theta$ at $\beta_G$ & noncompact \\
+masslessness (photon) & compact-dual fixed locus $\Theta=0$ & fixed locus \\
+frame rotation; exchange target & rank-two frame character $(-1)^{2j}$ & compact \\
+carrier-asymmetry support & noncompact odd residue $\times$ compact rank-three determinant & fixed locus \\
+orientation selection & one carrier orientation below the bulk threshold & fixed locus \\
+baryon abundance source & finite compact readout, noncompact stability only on one orientation & fixed locus \\
+energy/particle null pair & null cone of $(\Theta,\A)$, $\sigma$-swapped & geometry + jet \\
+running scale & radial depth $\Theta$, entropy-monotone & noncompact \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\toprule
+Standard Model & Compact dual locus & Reading \\
+\midrule
+photon $\gamma$ & $\A$ boundary source, $\Theta$-decoupled & massless spin-1 \\
+$W^\pm$ & charged frame-$\SU(2)$ generators & massive charged vectors \\
+$Z$ & neutral $\Theta$-coupled combination & massive neutral vector \\
+gluons ($\mathbf8$) & color adjoint, interior & colored; no massless boundary source \\
+Higgs-like scalar & radial $\Theta$ & massive neutral spin-0 $=$ dark closure load \\
+charged leptons $e,\mu,\tau$ & carrier singlet, $Q=-1$, $\times3$ depths & spin-$\tfrac12$ massive \\
+neutrinos $\nu_{e,\mu,\tau}$ & carrier singlet, $Q=0$, $\times3$ & neutral spin-$\tfrac12$ \\
+up quarks $u,c,t$ & carrier triplet, $Q=+\tfrac23$, $\times3$ & colored spin-$\tfrac12$ \\
+down quarks $d,s,b$ & carrier triplet, $Q=-\tfrac13$, $\times3$ & colored spin-$\tfrac12$ \\
+\midrule
+gravity (metric) & first radial response $R_\Theta$ & radial load --- geometry, not a particle \\
+dark matter & second radial $H_{\Theta\Theta}$ & the $\Theta$ scalar / dark closure load \\
+dark energy & branch-scale radial tension & thermodynamic closure pressure \\
+\midrule
+(new) null carriers & $u$--$\A$, $u$--$\Theta$ locks & massless, lock-charge, no classical projection \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A particle is a compact dual mode: an isometry representation (color), a stabilizer representation
+(spin and charge), and a noncompact depth (mass); its dynamics are read from the response jet.
+
+\section{Motivation: the Distinguished Reproducing Kernel}
+\label{sec:motivation}
+
+The construction is self-contained as the representation theory of the compact dual object: the gauge
+group, multiplets, spin/weak separation, charge, masses, generations, and masslessness all follow from
+the isometry, the shared stabilizer, the tangent frame, and the noncompact depth.  What is not internal
+to it is the choice of the compact dual object \(\CH^2/\CP^2\).  The Fixed Point Law and the
+Distinguished Reproducing Kernel motivate this choice and the signed kernel representatives
+\[
+  K_\varepsilon(z,w)=(1-\varepsilon\langle z,w\rangle)^{-3},
+  \qquad \varepsilon\in\{+1,-1\},
+\]
+\cite{KrederFPL,KrederDRK}.  Those results are motivation for studying particles as compact-dual
+modes; they are not used as imported derivation steps above.
+
+\begin{thebibliography}{9}
+\bibitem{KrederDRK} K. J. Kreder III, \emph{The Distinguished Reproducing Kernel}, preprint, 2026.
+\bibitem{KrederFPL} K. J. Kreder III, \emph{No Free Parameters --- The Fixed Point Law: The Distinguished Reproducing Kernel and the Unique Selection of $\CH^2$}, preprint, 2026.
+\bibitem{KrederFiniteSym} K. J. Kreder III, \emph{The Geometric Origin of the $\Z_6$ Quotient: Forced Finite Symmetry of the Distinguished Reproducing Kernel on the Complex Hyperbolic Plane}, preprint, 2026.
+\bibitem{KrederParticles} K. J. Kreder III, \emph{Particles as Closure-Response Modes}, preprint, 2026.
+\bibitem{KrederThermo} K. J. Kreder III, \emph{Thermodynamic Laws as Mathematical Identities from Exact Closure}, preprint, 2026.
+\bibitem{KrederForces} K. J. Kreder III, \emph{Generalized Forces from the Closure Response Jet}, preprint, 2026.
+\bibitem{KrederOrigin} K. J. Kreder III, \emph{Origin of Energy, Time, Momentum, and Mass from Exact Closure}, preprint, 2026.
+\bibitem{KrederDarkMatter} K. J. Kreder III, \emph{The Radial Closure Load as Dark Matter}, preprint, 2026.
+\bibitem{KrederAcrossScales} K. J. Kreder III, \emph{Closure Across Scales: The Shell--Core Bifurcation}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

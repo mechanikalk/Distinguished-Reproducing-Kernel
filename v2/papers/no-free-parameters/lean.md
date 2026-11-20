@@ -24,7 +24,8 @@ all geometries. Full specifications and geometric families remain distinct scope
 | [Complex finite-jet coverage of actual outputs](../../Drk/Papers/NoFreeParameters/ActualReturnJetCoverage.lean) | Exclusion | Conditional | Finite basis jets suffice; no full return formula needed. |
 | [Complex dimension zero with a unit anchor](../../Drk/Papers/NoFreeParameters/QuadraticCommutatorSelection.lean) | Exclusion | Closed | A unit anchor cannot exist in dimension zero. |
 | [CH1 / CP1 with the same-return trace certificate](../../Drk/Papers/NoFreeParameters/ConstructedSelection.lean) | Exclusion | Closed | Same-generator trace zero contradicts its nonzero square. |
-| [Real rank-one boundary floor](../../Drk/Papers/DistinguishedReproducingKernel/PrimitiveBoundaryLayer.lean) | Exclusion | Conditional | Zero primitive layer versus a required nonzero response. |
+| [Real radial-marker primitive carrier](../../Drk/Papers/NoFreeParameters/RealBoundaryResponse.lean) | Exclusion | Conditional | Calculated radial jet gives zero carrier; same-carrier nonzero response still needs a supplier. |
+| [Real compact/noncompact marker calculation](../../Drk/Papers/NoFreeParameters/RealMarkerJet.lean) | Component | Supporting | Exact real jets, radial nullspace, and real-metric covariance. |
 | [Complex algebra generated on a real Hilbert carrier](../../Drk/Papers/NoFreeParameters/MetricReturn.lean) | Component | Supporting | Generated scalar algebra; no base-family verdict. |
 | [H compact affine convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Finite probes force inconsistent reproduction. |
 | [H compact homogeneous convolution](../../Drk/Papers/NoFreeParameters/ConstructedCandidateExclusion.lean) | Exclusion | Closed | Compact face alone gives empty admission. |
@@ -55,12 +56,110 @@ all geometries. Full specifications and geometric families remain distinct scope
 | [Whole-carrier two-term Euler with a spectator](../../Drk/Papers/NoFreeParameters/DeterminantEulerReturn.lean) | Exclusion | Closed | Two-term quarter event has zero volume. |
 | Finite signed-ball / alternative-return diagnostics | Component | Supporting | Exact finite diagnostics; no classification inference. |
 | Untested geometries and arbitrary couplings | Open | Unassessed | Requires an explicit candidate or coverage theorem. |
+| [Real signed-cubic scalar point-convolution constructions](../../Drk/Papers/NoFreeParameters/RealScalarConvolutionObstruction.lean) | Exclusion | Closed | Same H/O admission argument excludes both signed real cubic constructors. |
+| [Real homogeneous cubic point-convolution construction](../../Drk/Papers/NoFreeParameters/RealHomogeneousCubicObstruction.lean) | Exclusion | Closed | Real homogeneous cubic joins the same compiled H/O comparison. |
+| [Real signed cubic with native evaluation energy](../../Drk/Papers/NoFreeParameters/RealEvaluationReproduction.lean) | Exclusion | Closed | Native section energy supplies the convolution law and hence the defect. |
+| [Real homogeneous cubic as a linear evaluation limit](../../Drk/Papers/NoFreeParameters/RealHomogeneousCubicObstruction.lean) | Exclusion | Closed | Regularized linear presentations retain the zero-versus-12 contradiction. |
+| [Real homogeneous powers of every natural degree at least two](../../Drk/Papers/NoFreeParameters/RealHomogeneousPowerObstruction.lean) | Exclusion | Closed | All natural degrees p>=2 are excluded; includes degree n+1 without fixing n=2. |
 
 Run `make candidate-tests` to recheck Lean evidence, axiom reports and ledger provenance.
 `make check` includes this target. `python3 scripts/check_candidate_tests.py --write-summary`
 refreshes this table from the reviewed ledger. Source changes require an explicit
 ledger review; successful arithmetic diagnostics alone cannot promote a candidate.
 <!-- candidate-tests:end -->
+
+## Connected exclusion routes
+
+`ConstructedCandidateExclusion.compact_four_family_certificate` now combines
+the existing R/H/O empty-admission theorems, the actual CH²/CP² recursive
+evaluation witnesses, and `ConstructedSelection.unit_trace_admission_iff_dimension_two`
+in one conclusion. Its real family now ranges over every natural degree
+`p >= 2`, independently of coordinate dimension. The specialization
+`p = n + 1` on `Fin (n + 1)` covers every positive projective dimension.
+The H/O and complex clauses are unchanged. Integrability and exact
+reproduction in the compact exclusions are supplied by the same admitted
+predecessor transition, not independent analytic assumptions.
+
+The survivor clause now includes its complete output specification, canonical
+returned kernel, and unique specified history from each admitted input through
+`complex_identification_certificate`. These are conclusions about the selected
+semantic witness; no new specification premise is added to the certificate.
+
+`SelectedGeneratorIdentification.selected_admitted_identification` also connects
+the dimension-variable selection to the actual shared-return formula. Starting
+with one admitted state for the same unit-anchor, trace-balanced return, it derives
+`m = 2`, recovers the companion as `-Q u` and its phase as `det[u, -Q u]`, and
+proves that this unique unit phase gives `Q = sharedReturn δ u`. Its required predecessor
+supplies the canonical carried and returned kernel and the shared-return
+pullback for every finite section expansion. This conclusion is included in
+`compact_four_family_certificate`. Arbitrary auxiliary `next` fields in the
+dimension-variable constructor are retained; whole-state history uniqueness
+comes from the selected semantic witness's complete specification.
+
+The 2026-10-17 dependency trace removed the redundant forward-branch premise
+from both complex necessity clauses. The previous branch theorem remains as
+a specialization. The converse still constructs the actual recursive CH²/CP²
+survivor. No unit-anchor or trace premise was silently removed.
+
+The R/H/O exclusion chains were already connected: `AdmittedDomain.prior`
+supplies a predecessor transition, and
+`CarriedKernelConvolution.reproduction_of_transition` derives both integrability
+and exact reproduction of the same carried kernel. The existing finite
+contradictions consume those conclusions directly. Their proofs are unchanged;
+none requires the unresolved premises of alternative evaluator or invariant-line
+routes. The trace is recorded in
+[`datum-selection-dependency-trace.json`](../../checks/datum-selection-dependency-trace.json).
+
+`GeneratedConstructionIdentification` now builds that selected action from the
+finite evaluated presentations, using the field-neutral `EvaluatedConstruction`
+layer. Its construction record has no independent action field: the common limit
+defines the whole output. The concrete evaluator uses the input's carried kernel
+in both output kernel fields, and `proposal_eq_actual` identifies the resulting
+proposal with `gluedProposal`. Any proposal realizing those same evaluations
+therefore has the calculated action and recursively satisfies the full output
+specification, without a separate action or specification agreement hypothesis.
+This is a connection from prescribed evaluations to their action; identifying
+every possible intrinsic evaluation rule with this rule is a distinct claim.
+
+The separate `direct_return_candidate_exclusion_certificate` already connects
+two other closed paths. For H, `inverse_event_compact_failure` derives phase
+admission internally and produces an actual inverse event whose same generator
+fails compact return. For O, `OctonionicLeftReturnConstruction.admitted_empty`
+derives both unit norm and a zero coefficient from the same exact return.
+Neither certificate depends on the open compact/noncompact evaluator
+identifications in `QuaternionicCubicSupplierConnection`. Those alternative
+supplier obligations do not reopen these exclusions. The quantified
+kernel/action constructors remain visible in the theorem statements.
+
+## Necessary requirements without full evaluator identification
+
+The 2026-10-17 audit traces weaker requirements that suffice for exclusion.
+A complete formula for the evaluator is not necessary if two independently
+derived requirements contradict for the same candidate.
+
+| Family | Requirement collision already proved | Remaining supplier for an unrestricted family claim |
+| --- | --- | --- |
+| R | `RealPrimitiveReturn.no_native_return_of_kernel_metric`: a metric-producing kernel is nonconstant, while the native real primitive bracket and its return vanish. | The actual return must be induced by that native bracket. The endpoint does not require a canonical kernel profile. |
+| H | `EvaluationRadialObstruction.no_convolution_of_radial_section`: nonnegative proportional evaluations of two orthogonal sections conflict with exact mixed and norm reproduction. | The two sections and their proportional evaluation relation must belong to the candidate. The native H evaluation construction calculates them; generic admission does not supply them. |
+| O | Adjoint evaluation and admitted prior production imply nonnegative maintained packet energy; the literal O endpoint has energy `-11177728/975375`. | The negative finite packet, or an equivalent incompatible finite requirement, must follow for the candidate. No complete kernel or evaluator formula is needed. |
+| C | The same pair-generated return has a nonzero scalar square, forcing its pair span to exhaust the carrier; unit anchor and trace balance exclude dimensions zero and one. | The existing dimension-variable branch supplies these conclusions within its constructed return class. |
+
+The O admission connection is now explicit in
+`OctonionicEvaluationPresentationExclusion.admitted_packetEnergy_nonneg`.
+It uses the predecessor required by `AdmittedDomain`, identifies its returned
+kernel with the maintained kernel, and applies the positivity already derived
+from the evaluated adjoint sections. `admitted_kernel_ne_literal` now composes
+this necessary inequality with the calculated negative packet.
+`evaluation_candidate_exclusion_certificate` also exports the inequality for
+every admitted maintained kernel, using exactly its existing inputs.
+
+No selection premise or axiom was added. The theorem still uses realization
+of the evaluation-generated presentations. This connection does not derive
+the opposing negative packet for every octonionic candidate, nor the missing
+R/H structural suppliers. The present target is those weaker necessary
+requirements, not uniqueness of the entire evaluator. See
+[`requirement-conflict-connections.json`](../../checks/requirement-conflict-connections.json)
+for the current source and verification record.
 
 ## Independent CP² closure
 
@@ -95,6 +194,211 @@ noncompact state or projection is needed for this compact acceptance result.
 The remaining global geometric constructions are a projective quotient
 topology, a line bundle on that quotient and its integration theorem; they are
 not silently assumed by the algebraic section certificate.
+
+## Real marker and primitive carrier
+
+`RealMarkerJet` calculates the literal real half-marker section on both signs:
+its derivative is `(75/64) * inner q v` for the compact cubic and
+`(64/27) * inner q v` for the inverse cubic. Its nullspace is exactly `q`'s
+real orthogonal complement, and real metric transport preserves the calculation.
+
+`RealPrimitiveCarrier` uses the same two geometric tests as the complex
+primitive-carrier definition: tangency at the direction and metric orthogonality
+to the marker jet's nullspace. `RealBoundaryResponse.evaluated_carrier_eq_bot`
+combines those tests with the actual real jet and proves the carrier is zero.
+The stronger `radial_carrier_eq_bot` applies to every real radial profile,
+without an exponent, differentiability, or nonzero coefficient assumption.
+
+`realized_carrier_eq_bot` transfers calculated pointwise marker limits to the
+same realized output before spatial differentiation. It requires continuity
+only of the scalar point evaluations. It does not differentiate an unspecified
+limit sequence or assume continuity of the spatial decoder.
+
+The remaining real-family application is a nonzero **primitive** response in
+this same carrier. A nonzero whole-state variation does not identify that
+response. In the complex construction, the primitive contraction is generated
+by phase-relative horizontal velocity; it is not the one-step `sharedReturn`.
+`RealPrimitiveReturn` records the separate algebraic fact that the zero real
+alternating bracket's operator cannot itself return a kernel that determines
+a nontrivial metric. `KernelGeometryCover.kernel_nonconstant_of_metric` supplies
+nonconstancy without a cubic profile or a separate primitive-response premise.
+Using that alternative for a proposal requires identifying its actual
+event operator with the bracket operator; that identity has not been inferred
+from bare kernel preservation. No new datum clause is added here.
+
+`RealSliceResponseAudit` tests the missing supplier on the implemented
+successor itself. On `rotatingState compact t`, the actual produced anchor is
+`(sin t, -cos t)`, and the actual indexed marker restricts exactly to the
+native real marker above. Its real primitive carrier is zero, although the
+ordinary produced-anchor derivative at zero is `(1,0)` and every later actual
+event returns the kernel. The known primitive phase derivative is `(0,-i)`;
+it leaves the real label slice. This is a diagnostic on the actual complex
+construction, not a claim that its real slice satisfies the full real datum.
+
+`RealScalarPhase` supplies the corresponding real section-fiber calculation:
+preserving the norm of a fixed nonzero real section forces a scalar multiplier
+to satisfy `delta^2 = 1`, so a differentiable scalar orbit has zero derivative.
+It does not prohibit operator rotations that move the section outside that
+fixed real line.
+
+The field-neutral metric supplier `RealReproductiveScalar.admitted_scalar_witness`
+does prove a positive scalar response from a nonzero admitted velocity and
+preservation of the actual chart metric. To place its output velocity `r` in
+this primitive carrier still requires tangency and the evaluated identity
+`jet w = 0 -> inner r w = 0`. No generic supplier of that identity was found.
+For the radial real marker, tangency gives `jet r = 0`; the identity would
+then force `inner r r = 0`. This is the precise remaining collision to derive,
+rather than an additional nonzero-response assumption.
+
+`RealProducedMarkerResponse` now differentiates the literal produced section
+along that same actual input curve, keeping the spatial probe fixed. At
+`x=(1/2,0)`, the compact section is `(1+sin(t)/4)^3` and the noncompact section
+is `(1-sin(t)/4)^(-3)`. Both have derivative `3/4` at zero. Thus nonzero real
+section response is calculated directly from actual output content. The same
+ordinary velocity `r=(1,0)` is tangent and satisfies `jet r=0`, while
+`inner r r=1`. Consequently this particular actual response explicitly fails
+the jet-nullspace annihilation condition; it cannot provide the primitive
+witness. Varying a section's label and taking the spatial jet of one fixed
+marker are different operations. The real-family primitive-response
+necessity remains a separate derivation, not a missing application of metric
+nonvanishing.
+
+The same section calculation now tests the reverse joint-balance argument.
+For `movingProbe(t)=(cos(t),sin(t))/2`, simultaneous evaluation gives
+`restrictedMarker compact t (movingProbe t)=1`. The produced-marker partial
+at the fixed probe is `3/4`, while the spatial-probe partial at the fixed
+marker is `-3/4`, for both kernel signs. Thus the two nonzero contributions
+cancel with zero native primitive carrier. Applying
+`balanced_contributions_nonzero_iff` cannot identify either contribution as
+primitive phase response; that identification must come from the construction.
+
+`RealRelativeReturn` calculates the actual state-generated matrix on the real
+slice, rather than substituting the primitive bracket for the finite return.
+For any real unit direction `u` and real carried phase `delta`,
+`sharedReturn delta u = delta * J`, where `J=[[0,1],[-1,0]]`. Direction
+dependence cancels. Along any locally admitted family with real direction and
+phase, continuity of the phase makes its unit sign locally constant. The
+relative matrix read from the actual produced states is then locally the
+identity and has zero derivative, even if the direction and indexed content
+vary. This is a calculation on the real restriction of the existing complex
+constructor, not an independent real realization or a universal exclusion.
+
+The actual complex phase curve has a nonzero relative derivative because it
+leaves that real slice. The remaining necessity question is why an arbitrary
+real candidate must admit a nontrivial primitive-generating variation of this
+kind. The current abstract admission and pointwise realization clauses do not
+supply phase saturation; the implemented complex domain supplies it through
+its explicit unit-complex-phase field. No such condition has been added to the
+datum in these calculations.
+
+The original-source audit confirms that this implication is not supplied by
+a missed derivative calculation. Published FPL Theorems 3.2--3.3 infer a
+boundary contribution from proper carriage and then assert a first-order
+primitive line; the exact-closure floor invokes that C5 line. The original
+DRK clauses separately require proper carriage before and after the event,
+not strict growth from one state to the next. None of these statements
+calculates the missing first variation. This is a limitation of that proposed
+derivation, not a proof that no stronger consequence of the full rule exists.
+
+### Direct real scalar-convolution obstruction
+
+`RealScalarConvolutionObstruction` instead tests the literal kernels
+`(1+inner x y)^3` and `(1-inner x y)^(-3)` by their own scalar point
+convolution on a real unit ball. Origin return forces the integrals of both
+opposite-probe sections to equal one. Their even defect is `6*t^2` in the
+compact case and
+`2*t^2*(t^4-3*t^2+6)/(1-t^2)^3` in the noncompact case. Each is nonnegative
+and vanishes only at zero. Consequently the probe coordinate is zero almost
+everywhere, contradicting the nonconstant diagonal return. Every positive
+sampling measure and every nontrivial real inner-product carrier are covered;
+no density, differentiation, primitive response or complex field is used.
+
+`RealHomogeneousCubicObstruction` gives an independent algebraic test for
+`K(x,y)=(sum x_i*y_i)^3` on any real carrier with two coordinates. Four
+evaluation probes give a nine-term combination of section products that
+vanishes pointwise, but exact reproduction makes the same combination equal
+to `12`. Equivalently, one repeated degree-six monomial receives incompatible
+moment values. Only integral linearity and the relevant product integrability
+are used, with unrestricted sampling labels.
+
+Both modules contain actual `no_transition` and `no_branch` endpoints.
+`CarriedKernelConvolution.reproduction_of_transition` supplies integrability
+and exact return from the same calculated action; those are not additional
+premises of the endpoints. This closes these real cubic point-convolution
+constructions. It does not identify every abstract real realization with that
+evaluation rule or derive its cubic exponent. In particular, it does not
+deny the cubic kernel's abstract finite-feature RKHS or its orthogonal
+pullback symmetries. The requested field-neutral necessity of nonzero
+primitive phase response remains separate.
+
+### Native real evaluation and regularized presentations
+
+`RealEvaluationReproduction` now derives point convolution from the native
+real section metric. If evaluation is `E_x`, its representing section is
+`k_x = E_x.adjoint 1`. Three energy identities, for `k_a`, `k_b` and
+`k_a + k_b`, give by real polarization
+
+`integral (E_x k_a * E_x k_b) = inner k_a k_b = K(a,b)`.
+
+Thus the scalar product integrand is calculated from adjoint evaluation and
+the same native metric; the whole-state action need not be assumed equal to
+a separately defined convolution. An actual real L² isometry supplies these
+energies when its represented functions agree almost everywhere with these
+point evaluations. `no_signed_kernel_of_parseval` applies the signed-kernel
+contradiction directly to this realization. No complex field or primitive
+response premise occurs.
+
+The original datum also permits normalized limits, so absolute convergence
+of the uncut point integral cannot be imposed on every candidate.
+`RealHomogeneousCubicObstruction.no_ambient_linear_reproduction_limits`
+handles the homogeneous cubic without that requirement. Each finite stage
+applies one real-linear functional to all section products, with arbitrary
+sampling labels. Its nine-term relation remains zero through signed weights,
+cutoffs, common scalar normalizations and nontrivial-filter limits. The
+required returned kernel still gives `12`. The generated
+`evaluationPresentations` and `admitted_kernel_ne_literal` connect this
+calculation directly to `Analytic.Realizes` and an actual admitted predecessor.
+No separate evaluated-stage identity or limiting measure is assumed.
+`no_regularized_integral_reproduction_limits` also handles actual cutoff
+integrals directly, with stage-varying measures and arbitrary real common
+normalizations. It verifies integrability for the tested products at each
+stage, avoiding any claim that the totalized Bochner integral is linear on
+all functions.
+
+The comprehensive review leaves the exact necessity boundary visible. The
+literal cubic exponent is defined in `RealMarkerJet`; it has not been derived
+for all real geometries from the field-neutral datum. Likewise,
+`KernelRepresentation.generated_counting_representation` integrates over
+Hilbert-basis modes, which are not identified with geometric point sections.
+`KernelGeometryMeasure` transports a supplied fixed metric measure; it does
+not show that this measure is a native evaluation Parseval measure.
+Consequently these new results remove the convolution-action premise and
+the uncut-integral premise in their respective routes, but do not yet prove
+that every real realization enters either excluded class.
+
+### Reuse of the H/O admission argument for R
+
+`ConstructedCandidateExclusion` now includes R in the same constructor
+comparison already used for H and O. Admission supplies an exact predecessor;
+`CarriedKernelConvolution.reproduction_of_transition` supplies the actual
+integrability and kernel return; the calculated finite defect gives a
+contradiction. This is the existing H/O proof chain, without a new real-only
+primitive-response, Parseval, or kernel-identification premise.
+
+`real_signed_admitted_empty` excludes both signed real cubic ball
+constructors on every nontrivial real inner-product carrier.
+`real_homogeneous_admitted_empty` excludes the real homogeneous cubic
+constructor with two distinct coordinates and unrestricted sampling labels.
+Both conclusions are stronger than absence of a forward branch: no admitted
+state, and hence no history of any length, exists for those constructors.
+
+`compact_four_family_certificate` combines the R/H/O compact exclusions with
+the actual CH² and CP² recursive evaluation witnesses. The existing
+`ConstructedSelection.unit_trace_branch_iff_dimension_two` continues to give
+the dimension selection for the same complex pair-constructor class. No
+new analytic condition was added to that comparison. Exhaustiveness over
+arbitrary kernel/action laws is a separate question for all families; it is
+not an additional requirement imposed only on R.
 
 ## Primitive obstruction and product inheritance
 
@@ -9530,3 +9834,20 @@ See [c7-selection.md](c7-selection.md).
 The [joint metric follow-up](joint-datum-results.md) removes positive periodicity
 and cyclic exhaustion from the premises of its stronger route. It does not yet
 derive intrinsic quadratic generation or channel containment from the datum.
+
+## Real homogeneous degree generalization (2026-10-21)
+
+`RealHomogeneousPowerObstruction.no_linear_reproduction` excludes every natural
+degree `p >= 2`, using two polynomial coefficient identities and one common
+linear evaluation. For `M = L(a^(2p-2) b^2)`, the identities force
+`choose(p,2) M = 0` and `choose(2p,2) M = p`. Two distinct coordinates
+embed this contradiction in every larger finite carrier.
+
+`RealHomogeneousPowerReturn.admitted_empty` obtains all integral requirements
+from the same admitted predecessor, through `CarriedKernelConvolution`.
+`dimension_degree_admitted_empty` specializes the result to degree `n+1` on
+`n+1` homogeneous coordinates for every `n >= 1`. The four-family certificate
+now consumes this degree-general real constructor. The original cubic APIs
+and their regularized-limit theorem remain available. Degree zero, degree one,
+and a one-coordinate carrier have explicit reproducing checks; these establish
+why the new theorem retains its stated degree and coordinate restrictions.

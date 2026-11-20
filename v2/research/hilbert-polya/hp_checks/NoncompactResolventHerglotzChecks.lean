@@ -1,0 +1,26 @@
+import HilbertPolya.NoncompactResolventHerglotz
+
+open HilbertPolya.NoncompactResolventHerglotz
+
+#print axioms boundary_root_residue_ratio_re_eq
+#print axioms boundary_root_residue_ratio_bounds
+#print axioms boundary_root_residue_ratio_zero_attained
+#print axioms forcedResponse_green_identity
+#print axioms forcedResponse_pairing_at_boundary_root
+#print axioms forcedResponse_pairing_eq_div
+#print axioms rankBilinear_conj_self
+#print axioms conj_endpoint_moment_identity
+#print axioms herglotz_numerator_im
+#print axioms mu_mul_momentQuotient_im
+#print axioms endpoint_ne_zero_of_im_ne_zero
+#print axioms mu_mul_momentQuotient_im_mul_im_pos
+#print axioms mu_mul_momentQuotient_upper_half_plane
+#print axioms mu_mul_momentQuotient_lower_half_plane
+#print axioms momentQuotient_differentiableAt
+#print axioms momentQuotient_differentiableOn_nonreal
+#print axioms mu_mul_momentQuotient_differentiableOn_nonreal
+#print axioms forcedResponse_energy_identity
+#print axioms momentQuotient_im_eq_neg_energy
+#print axioms forcedResponse_nonzero
+#print axioms forcedResponse_energy_pos
+#print axioms momentQuotient_im_mul_im_neg

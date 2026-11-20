@@ -1,14 +1,14 @@
-Exact Closure in an Intrinsic-Pair Kernel Construction
-Version 1.0 -- October 7, 2026
+Exact Closure and Four-Family Selection
+Version 1.1 -- October 17, 2026
 
 This is a separate selection manuscript synchronized to the verified v2 Lean
 development. The imported published paper and its source are unchanged.
 
 Editable standalone source: main.tex
-Verified PDF (relative to the v2 root):
-  output/pdf/constructed-selection-v1/constructed-selection-v1.pdf
+Current PDF export (relative to the v2 root):
+  output/pdf/constructed-selection-v1.1/constructed-selection-v1.1.pdf
 
-Lean source freeze:
+Historical version 1.0 Lean source freeze (unchanged):
   output/lean-freeze/2026-10-07-constructed-selection-v1/source.tar.gz
 Archive SHA-256:
   947697576e72f87bbcdb256ac0ae57934058dd0707024452b61adb09e24b768d
@@ -18,27 +18,38 @@ checked working tree, including uncommitted files, without claiming a new
 Git commit or an archived binary build cache.
 
 Central result:
-For either signed canonical chart kernel and n=m+2 >= 2, the specified
-trace-corrected intrinsic-pair construction has a nonempty reproductive
-branch if and only if n=2. The return formula defines the family being
-classified. Exact kernel return derives the quadratic; covariance does not
-independently force that formula. Rule/history uniqueness is relative to
-the complete implemented generating specification and an initial state.
-Universal classification of arbitrary DRK realizations remains open.
+Within the specified R, C, H and O reproductive construction families,
+only CH2 and CP2 satisfy the full joint reproductive requirements.
+The manuscript defines all four kernel-and-return families explicitly.
+The R/H/O admitted domains are empty. In the complex family, nonempty
+admission is possible exactly at n=2, with n any natural number. The unit
+anchor and same-generator trace conditions remain explicit in that family
+definition. Both signs have recursive analytic realizations. Rule/history
+uniqueness is relative to the complete implemented generating specification
+and an initial state. Families are the search input, not a classification
+of arbitrary kernels and actions on every manifold with those scalar labels.
 
 Verification:
-115 Lean check files, 1,272 dependency reports, 3,182 build jobs, and four
-exact-calculation suites passed in the associated verification record.
-The counts are dependency reports, not 1,272 new independent theorems.
+October 17: 389 Lean check targets, 3,709 axiom-dependency reports and 3,919
+build jobs passed, together with the candidate ledger, its eight tests and
+the exact calculation checks. Four targets were rechecked and 385 used
+validated incremental results. The counts are audit reports, not counts
+of new independent theorems.
 Only Classical.choice, Quot.sound and propext are permitted by that audit.
+Current record and compiled dependency paths:
+  checks/datum-selection-dependency-trace.json
+  checks/datum-selection-compiled-paths.json
+  checks/datum-selection-connections-make-check.log
+The source hashes in that record identify the current proof connections.
+Version 1.0's 115-check / 1,272-report freeze remains historical; no new
+Lean source archive or clean Git commit is claimed by this manuscript edit.
 
-The source was requested in the built-in LaTeX editor. Its native compiler
-request did not return a result during this task. The delivered PDF was
-instead exported with installed pdfLaTeX, compiled twice and visually
-inspected page by page; see the PDF verification JSON for the checked hashes.
+The source is editable in the built-in LaTeX editor. The current PDF export
+and its verification record are kept separately from the preserved version
+1.0 export. See output/pdf/constructed-selection-v1.1/verification.json.
 
 Re-export from the v2 root using an existing TeX installation:
-  mkdir -p tmp/pdfs/constructed-selection-v1
-  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=tmp/pdfs/constructed-selection-v1 papers/no-free-parameters/revisions/2026-10-07-constructed-selection/main.tex
-  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=tmp/pdfs/constructed-selection-v1 papers/no-free-parameters/revisions/2026-10-07-constructed-selection/main.tex
+  mkdir -p tmp/pdfs/constructed-selection-v1.1
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=tmp/pdfs/constructed-selection-v1.1 papers/no-free-parameters/revisions/2026-10-07-constructed-selection/main.tex
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=tmp/pdfs/constructed-selection-v1.1 papers/no-free-parameters/revisions/2026-10-07-constructed-selection/main.tex
 Inspect the PDF and log before replacing the verified exported copy.

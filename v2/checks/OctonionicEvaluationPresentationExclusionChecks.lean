@@ -51,6 +51,16 @@ example {S I H : Type*} [TopologicalSpace S]
     (s t : S) : P.action s ≠ some (OctonionicOperatorKernelObstruction.operatorKernel, t) :=
   no_literal_output P A l hreal s t
 
+-- The same route first derives a necessary inequality for any maintained
+-- kernel, before any octonionic target values are inserted.
+example {S I H : Type*} [TopologicalSpace S]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (P : ClosureProposal Kernel S) (D : P.AdmittedDomain)
+    (A : Analytic.Presentations S ((Ball → H →L[ℝ] Value) × S) I)
+    (l : Filter I) [NeBot l] (hreal : Analytic.Realizes (evaluationPresentations A) l P)
+    {s : S} (hs : D.admitted s) : 0 ≤ packetEnergy P.kernel :=
+  admitted_packetEnergy_nonneg P D A l hreal hs
+
 -- Prior production suffices to reject admission when the maintained kernel
 -- is the literal candidate; no forward branch or convolution formula occurs.
 example {S I H : Type*} [TopologicalSpace S]
@@ -92,4 +102,5 @@ example : packetEnergy (fun p q : Ball =>
 #print axioms no_literal_rkhs_limits
 #print axioms actual_output_packetEnergy_nonneg
 #print axioms no_literal_output
+#print axioms admitted_packetEnergy_nonneg
 #print axioms admitted_kernel_ne_literal

@@ -1,0 +1,10 @@
+import Drk.Papers.NoFreeParameters.ReturnConstructionConnections
+
+open Drk.FPL.ReturnConstructionConnections
+
+#print axioms representedFlow_formula
+#print axioms representedFlow_zero
+#print axioms representedFlow_hasDerivAt_zero
+#print axioms represented_quadratic_of_scalar_conclusions
+#print axioms dimension_two_of_positive_commutator
+#print axioms dimension_two_of_actual_represented_return

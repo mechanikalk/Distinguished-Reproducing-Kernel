@@ -1,0 +1,66 @@
+Diagonal Dirichlet bridge
+Date: 2026-10-26
+
+This module adapts the supplied DiagonalDirichletBridge proposal to the
+current verified APIs. It preserves the isolated research-copy boundary.
+
+Exact finite arithmetic
+-----------------------
+For the existing monomial basis mode (m,m), the native shifted number is
+m+1/2 and the actual quarter-return weight is (-1)^m. The module proves
+for every complex exponent t that
+
+  (m+1/2)^(-t) = 2^t (2m+1)^(-t).
+
+All bases are positive real. The complex-power product law therefore applies
+without any branch-cut assumption. The dyadic inverse factors cancel for
+every t, including t=0. If A_d(t) denotes the first d diagonal weights and
+Z_d(t)=sum_{n=1}^d n^(-t), the exact finite identity is
+
+  A_d(t)=2^t Z_{2d}(t)-Z_d(t).
+
+The returned sum is exactly 2^t times the first d Dirichlet beta terms.
+The actual complex-power scaling hypotheses in the supplied generic lemma
+are now discharged, rather than passed as assumptions. These finite
+identities make no convergence or analytic-continuation claim. In Re(t)>1,
+their absolutely convergent limits give (2^t-1) zeta(t) and 2^t beta(t);
+this note states that elementary analytic consequence, not a new Lean
+theorem identifying completed arithmetic functions.
+
+The compact overlap
+-------------------
+The existing compact graph contains four radial symbol modes of degrees
+k=0,1,2,3. A diagonal section (m,m) has total degree 2m, so the overlap is
+m=0,1. The new compact_diagonal_graph theorem gives
+
+  compactRateValue(2m)=numberValue(m,m)=m+1/2,
+  J(v_{2m})=kernelScaleJet(m+1).
+
+This connects the actual finite graph to the corresponding diagonal weights.
+The response label is m+1; the power exponent t remains arbitrary. No
+infinite compact spectrum or equality between t and m+1 is asserted.
+
+Energy implication and its exact input
+-------------------------------------
+The supplied module referred to four names absent from the current source:
+generalEnergy, generalEnergyMetric, complexBandHamiltonian, and
+critical_line_iff_positive_energy_adjoint. The corrected theorem uses
+AdmitsPositiveEnergy(casimir(s)) and positive_energy_iff_critical_line.
+
+admitted_response_real_eigenmode derives
+
+  Re(s)=1/2, Im(s) nonzero, 1-s=conjugate(s),
+  kernelScaleJet(s) nonzero,
+  H kernelScaleJet(s)=Im(s) kernelScaleJet(s).
+
+spectral_zero_on_critical_line packages these conclusions with a supplied
+zero Xi(s)=0 and both readout symmetries. It proves that the reflected and
+conjugated readouts also vanish. Its energy input is explicit and conditional;
+it is not inferred from the zero or the finite dyadic identities.
+
+CompletedReadout records reflection and conjugation only. It neither
+identifies Xi with the completed zeta function nor asserts that zeros
+produce positive-energy bands. The remaining mathematical target is a
+construction-derived implication from each nontrivial arithmetic zero to
+admission of a response at that same parameter. No such implication is
+introduced as an axiom or new reproductive requirement here.

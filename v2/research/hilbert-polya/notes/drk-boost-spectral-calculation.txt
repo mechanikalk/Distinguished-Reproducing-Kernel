@@ -1,0 +1,238 @@
+NATIVE KERNEL BOOST, SPECTRAL MEASURE, AND COMPACT RETURN
+2026-10-25
+
+This calculation uses the maintained degree-three kernel, its weighted
+geometric boost, and the actual quarter return on the same section carrier.
+The spectral measure below comes from the Fourier transform of the actual
+unitary vacuum coefficient. No additional arithmetic representation is used.
+
+1. Exact weighted boost from the maintained kernel
+-------------------------------------------------
+Write c=cosh t, b=sinh t, and use the homogeneous matrix
+
+  g_1(t)=[[c,0,b],[0,1,0],[b,0,c]],
+  phi_t(z)=((c z1+b)/(b z1+c),z2/(b z1+c)),
+  d_t(z)=b z1+c.
+
+The algebraic kernel identity is
+
+  d_t(z)^(-3) conjugate(d_t(w)^(-3))
+      K_-(phi_t z,phi_t w)=K_-(z,w).
+
+Its inverse weighted pullback is therefore unitary:
+
+  U_1(t)f(z)=d_(-t)(z)^(-3) f(phi_(-t)(z)).
+
+This also follows by the Jacobian det_C Dphi_t=d_t^(-3) and the
+normalized Bergman volume dV. The coherent-section law is
+
+  U_1(t)k_w=conjugate(d_t(w))^(-3) k_(phi_t(w)).
+
+Differentiation on polynomial vectors gives
+
+  L_1=(z1^2-1)partial_1+z1 z2 partial_2+3z1,
+  H_b=-iL_1,                      U_1(t)=exp(i t H_b).
+
+The self-adjoint operator is the Stone generator of this strongly
+continuous unitary group. On each fixed z2-degree ell its polynomial
+restriction is a Jacobi operator with coefficients
+sqrt((m+1)(m+ell+3)); their reciprocal sum diverges, providing an
+essential-self-adjointness core. No finite-dimensional carrier matrix
+is treated as the full Hilbert-space Hamiltonian here.
+
+2. The cyclic vacuum sector and its exact spectral measure
+---------------------------------------------------------
+The normalized vacuum is k0=1. The section law gives
+
+  U_1(t)1=sech^3(t) k_(tanh(t)e1),
+  m(t)=<1,U_1(t)1>=sech^3(t).
+
+Its closed cyclic space is exactly
+
+  H_axis1={f in H_-:f depends only on z1}.
+
+To see that the coherent orbit is total there, a vector orthogonal to
+all k_(r e1), -1<r<1, vanishes on a real interval and hence identically
+by the one-variable holomorphic identity theorem. This sector is
+reducing for the boost. Its orthonormal monomials are
+
+  e_m=sqrt((m+1)(m+2)/2) z1^m.
+
+With f_m=(-i)^m e_m, the Hamiltonian is the real Jacobi matrix
+
+  H_b f_m=sqrt((m+1)(m+3)) f_(m+1)
+            +sqrt(m(m+2)) f_(m-1).
+
+The cyclic spectral transform S:H_axis1 -> L2(R,dnu), normalized by
+S1=1, sends H_b to multiplication by gamma. Fourier inversion of the
+calculated vacuum coefficient determines dnu, without guessing a
+spectral density. For p>0,
+
+  integral_R e^(-i gamma t)sech^p(t)dt
+   =2^(p-1)/Gamma(p)
+      Gamma((p-i gamma)/2) Gamma((p+i gamma)/2),
+
+by y=e^(2t) and Euler's beta integral. For the actual degree p=3,
+
+  dnu(gamma)=(1+gamma^2)/(4 cosh(pi gamma/2)) dgamma.
+
+This is a probability measure with second and fourth moments 3 and 33.
+It is positive on all R and has no atoms. The Hamiltonian on this
+sector has purely absolutely continuous spectrum R and no L2 eigenvectors.
+The exact spectral domain is {h:gamma h belongs to L2(dnu)}. This is
+a normalized vector's spectral measure, not an operator trace or a
+counting density.
+
+For every real t,
+
+  S[U_1(t)1](gamma)=exp(i gamma t),
+  S[k_(r e1)](gamma)=(1-r^2)^(-3/2)
+                       exp(i gamma arctanh r),   -1<r<1.
+
+These identify the observable whose spectral density was calculated.
+
+3. What the ACTUAL four-step return does to this sector
+------------------------------------------------------
+In the same frame,
+
+  T_Q f(z1,z2)=f(-z2,z1),
+  T_Q(z1^m)=(-1)^m z2^m,
+  T_Q(z2^m)=z1^m.
+
+Consequently T_Q sends H_axis1 to H_axis2. A complete quarter event
+does not act within a single axial boost sector. The two sectors
+intersect only in the constants. Their sum is invariant under T_Q,
+but is not invariant under both boost groups: boosting z2^m produces
+z1-dependent coefficients for m>0. The full Bergman RKHS already
+contains the required joint action.
+
+Let U_2(t) be the analogous boost along e2. Conjugation of the exact
+homogeneous matrices gives
+
+  T_Q U_1(t) T_Q^(-1)=U_2(-t),
+  T_Q^2 U_1(t) T_Q^(-2)=U_1(-t).
+
+The square P=T_Q^2 restricts to H_axis1 as
+
+  P f(z1)=f(-z1),           P^2=I,
+  P H_b P=-H_b.
+
+Since P1=1, in the vacuum-normalized cyclic spectral representation
+this is exactly
+
+  (S P S^-1 h)(gamma)=h(-gamma).
+
+It follows on the monomial core by parity, or from the cyclic orbit
+U_1(t)1 and its reflected orbit. This is an actual DRK return relation,
+not a newly imposed fixed-state condition.
+
+In particular, T_Q^4=I does NOT say U_1(T)=I for any nonzero boost
+time T. It rotates boost axes and reverses the boost after two events.
+The finite return acts on sections, not just on their two-dimensional
+labels; T_Q^2 is parity on all degrees, not scalar -I on H_-.
+
+4. A direct JOINT boost/return observable
+----------------------------------------
+For j=0,1,2,3 define actual normalized sections in the same RKHS
+
+  v_j(t)=T_Q^j U_1(t)1
+        =sech^3(t) k_(tanh(t) Q^j u).
+
+Because u*Q u=0 and Q^2=-I, their complete mixed Gram matrix follows
+from the original kernel with no spectral ansatz:
+
+  <v_j(t),v_k(s)>
+    =[cosh t cosh s
+       -cos((j-k)pi/2)sinh t sinh s]^(-3).
+
+(The value is real, so the displayed inner-product convention does not
+change it.) At equal t this is the circulant matrix with first row
+
+  (1,a,b,a),       a=sech^6 t,       b=sech^3(2t).
+
+Its eigenvalues under the discrete four-event Fourier transform are
+
+  1+2a+b,       1-b,       1-2a+b,       1-b.
+
+For q=tanh^2 t in (0,1),
+
+  1-b=2q(q^2+3)/(1+q)^3 >0,
+  1-2a+b=2q^2(q^4-3q^2+6)/(1+q)^3 >0.
+
+Hence all four orbit sections are independent for t!=0; at t=0 all
+are the same vacuum. The Gram determinant is
+
+  (1+2a+b)(1-b)^2(1-2a+b).
+
+This is a finite determinant genuinely generated by the actual return
+and the chosen boost together. It measures independence of four coherent
+sections; it is not a spectral characteristic determinant of H_b.
+There is no defect in the recurrence: the sections are transported
+cyclically, rather than required individually to be fixed at each event.
+
+5. The compact dual supplies a definite but different calculation
+---------------------------------------------------------------
+The selected compact kernel is K_+(z,w)=(1+z dot conjugate(w))^3 on
+the ten-dimensional space of affine polynomials of degree at most three,
+equivalently homogeneous cubic sections on CP^2. The same T_Q acts there
+by the same unweighted linear pullback and satisfies T_Q^4=I.
+
+For the paired compact axial generator use k_1(t)=exp(i t X_1), where
+X_1 is the homogeneous real boost matrix. Its weighted cubic pullback
+is finite-dimensional and unitary. At the vacuum,
+
+  U_c(t)1=(cos t-i sin t z1)^3,
+  <1,U_c(t)1>=cos^3 t.
+
+The cyclic compact sector is span{1,z1,z1^2,z1^3}; its vacuum spectral
+measure in U_c(t)=exp(i t H_c) is
+
+  nu_c=(1/8)(delta_(-3)+delta_3)
+          +(3/8)(delta_(-1)+delta_1).
+
+Thus the compact degree-three cyclic representation has four frequency
+atoms, while the noncompact degree-three cyclic representation has the
+continuous density above. They share a fixed bundle degree and common
+return, not a unitary equivalence of these two spectral measures.
+For the corresponding compact return orbit, the mixed Gram identity is
+
+  <T_Q^j U_c(t)1,T_Q^k U_c(s)1>
+    =[cos t cos s+cos((j-k)pi/2)sin t sin s]^3.
+
+This homogeneous polynomial identity is valid through chart poles; it
+does not require treating a singular affine coordinate as a section.
+
+There is also a joint infinitesimal relation on the common polynomial
+core. With the two noncompact boost differential operators L_1,L_2,
+
+  [L_1,L_2]=-z2 partial_1+z1 partial_2=L_Q.
+
+The actual section return Hamiltonian in the paper is
+
+  H_Q=-i(z2 partial_1-z1 partial_2),
+  T_Q=exp(-i pi H_Q/2),             L_Q=-iH_Q.
+
+Consequently, for H_bj=-iL_j,
+
+  [H_b1,H_b2]=iH_Q.
+
+The paired compact displacement generators have the opposite bracket,
+so their positive-exponential Hamiltonians satisfy
+
+  [H_c1,H_c2]=-iH_Q.
+
+These are identities on a common invariant core, not assertions about
+every product of unbounded-operator domains. They explicitly exhibit
+how the same return arises in the Lie algebra of both real forms.
+The bracket sign, fixed cubic weight, four-event rotation, and actual
+Gram identities are the further relations directly supplied by this
+calculation. They do not impose a boost period or a second independent
+reflection-fixedness equation on section states.
+
+Scope
+-----
+The weighted boost is a kernel-preserving geometric transport. The discrete
+reproductive successor is the quarter return. The calculations determine
+their interaction and do not identify the boost with a nonzero event time.
+These analytic Hilbert-space calculations are distinct from the finite
+algebraic identities formalized in Lean.

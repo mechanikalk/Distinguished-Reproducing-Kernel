@@ -1,0 +1,173 @@
+DUAL-FACE GENERATING COEFFICIENTS AND FINITE SPECTRAL ORTHOGONALITY
+2026-10-26
+
+Notation and the generating bridge
+---------------------------------
+Let a_k(mu)=ResponseJet.radialCoefficient mu k,
+c_k=(k+1)(k+2)/2, b_k(mu)=(-1)^k a_k(mu)/c_k, and
+v_d(mu)=NoncompactBoundaryZeros.projectorResponse mu d.
+The existing binomial bridge is v_d=sum_(k=0)^d binom(d,k)b_k.
+
+The elementary absorption identity
+
+  c_d binom(d,k)=c_k binom(d+2,k+2)
+
+gives the division-free coefficient formula
+
+  c_d v_d(mu)=sum_(k=0)^d (-1)^k binom(d+2,k+2)a_k(mu).
+
+For the actual formal symbol already defined in NoncompactRadialIdentification,
+
+  F_nc,mu(X)=(1-X)^3 sum_(d>=0) c_d v_d(mu) X^d,
+
+the constant coefficient is 1 and, for n>=0,
+
+  [X^(n+1)]F_nc,mu=sum_(k=0)^n (-1)^(k+1) binom(n,k)a_(k+1)(mu).
+
+DualFaceGeneratingBridge proves this all-degree coefficient identity. It is
+the precise formal-series content of the signed substitution
+
+  F_nc,mu(X)=F_mu(-X/(1-X)),  F_mu(Y)=sum_(k>=0) a_k(mu)Y^k.
+
+The Lean endpoint is coefficientwise equality, not an analytic convergence
+or boundary-value theorem for either infinite series. The argument applies
+the three differences from (1-X)^3 to the shifted binomial sums. These are
+backward differences in the coefficient index with zero extension below 0.
+
+The existing binomial inverse now gives
+
+  (-1)^(k+1)a_(k+1)(mu)
+    =sum_(n=0)^k (-1)^(k-n)binom(k,n)[X^(n+1)]F_nc,mu.
+
+Thus the normalized symbol retains every compact radial coefficient. Combined
+with (k+1)a_(k+1)=-(mu/2)P_k and M_k=P_k/2, it also recovers mu P_k and
+mu M_k without division by mu. Recovering P_k by division is valid when
+mu!=0; at mu=0 its defining product gives P_k(0)=1 directly.
+
+The first coefficients are
+
+  F_nc,mu=1+(mu/2)X+mu(mu+3)X^2/12+... .
+
+In particular F_nc,0=1, although v_d(0)=1 for every d. The cubic normalization
+is essential to this distinction.
+
+Compact eigenvalues
+-------------------
+At mu=m(m+2), compact termination gives a_k=0 for k>m. Consequently
+
+  v_d(m(m+2))=sum_(k=0)^m binom(d,k)b_k(m(m+2))
+
+for every d, including d<m because binom(d,k)=0 when k>d. The top coefficient
+is nonzero. Iterating the compact recurrence gives the explicit formula
+
+  a_m(m(m+2))=(-1)^m (2m+1)!/((m+1)!)^2,
+  b_m(m(m+2))=2(2m+1)!/[((m+1)!)^2(m+1)(m+2)]>0.
+
+Hence the interpolating polynomial in the shell variable d has degree exactly
+m and leading coefficient b_m/m!. Lean certifies the exact Newton degree by
+nonvanishing of the m-th forward difference at zero and vanishing of all higher
+ones. The displayed factorial expression is an analytical calculation checked
+independently with exact rational arithmetic. Truncation and top-coefficient
+nonvanishing, rather than truncation alone, justify the degree statement.
+
+For example, m=0 gives v_d=1. For m=1, mu=3 gives v_d=1+d/2 and
+F_nc,3=1+3X/[2(1-X)]. Finite compact radial termination therefore need not
+terminate the noncompact Taylor series: the signed substitution produces a
+rational formal expression with a pole at X=1.
+
+Lagrange and Christoffel-Darboux identities
+----------------------------------------
+Write A for the native three-term coefficient operator and
+p_N=(N+1)(N+2)(N+3). Its exact discrete Green identity is
+
+  sum_(d=0)^N (d+1)[u_d(Av)_d-(Au)_d v_d]
+    =p_N[u_N v_(N+1)-u_(N+1)v_N].
+
+For the local telescoping form use
+
+  W_d=d(d+1)(d+2)[u_(d-1)v_d-u_d v_(d-1)].
+
+Then the summand is W_(d+1)-W_d, with W_0=0. The attachment's intermediate
+definition of W_d has the opposite sign; the final displayed endpoint formula
+has the correct orientation and is the one used here.
+
+Since A v(mu)=mu v(mu), the identity becomes
+
+  (nu-mu) sum_(d=0)^N (d+1)v_d(mu)v_d(nu)
+    =p_N[v_N(mu)v_(N+1)(nu)-v_(N+1)(mu)v_N(nu)].
+
+At distinct zeros of the same endpoint v_(N+1), the pairing vanishes. Existing
+energy estimates put every such zero on the real axis below -1. The recurrence
+has real coefficients, so the responses at these parameters are real. Thus the
+bilinear orthogonality is also orthogonality for the positive rank metric.
+
+Confluent identity and simple roots
+----------------------------------
+Each v_d is complex differentiable in mu, as follows inductively from its
+recurrence: all denominators depend only on d and are nonzero. The existing
+responseDerivative is used throughout; no second derivative sequence is needed.
+Its initial values and recurrence are
+
+  v'_0=0,  v'_1=1/6,  v'_2=(2mu+21)/72,
+  A v'(mu)=mu v'(mu)+v(mu).
+
+The differentiated second-order update is
+
+  v'_(d+2)={[(2d+5)(d+3)+mu]v'_(d+1)+v_(d+1)
+             -(d+1)(d+3)v'_d}/[(d+3)(d+4)].
+
+Apply the finite Green identity to u=v(mu) and v=v'(mu). Every summand reduces
+to (d+1)v_d(mu)^2, since the two mu*v_d*v'_d terms cancel. This gives
+
+  p_N[v_N(mu)v'_(N+1)(mu)-v'_N(mu)v_(N+1)(mu)]
+    =sum_(d=0)^N(d+1)v_d(mu)^2.
+
+At a boundary root, mu is real and v_0=1, so the right side is the strictly
+positive rankNorm. Therefore
+
+  p_N v_N(mu)v'_(N+1)(mu)=rankNorm_N(v(mu))>0.
+
+In particular v'_(N+1)(mu)!=0: every finite boundary root is simple. The
+preceding value and the endpoint derivative are real with the same nonzero
+sign. This is the root-sign relation used in Sturm interlacing arguments.
+It is distinct from a separate all-degree theorem counting and ordering every
+root in adjacent intervals.
+
+Simple roots after Casimir substitution
+--------------------------------------
+Set E_N(s)=v_(N+1)(casimir(s)) with casimir(s)=4s(s-1). The chain rule gives
+
+  E'_N(s)=(8s-4)v'_(N+1)(casimir(s)).
+
+At a zero of E_N, the second factor is nonzero by the finite endpoint
+simplicity theorem. If 8s-4=0, then s=1/2 and casimir(s)=-1, contradicting
+the already-proved strict location mu<-1. Thus E'_N(s)!=0 at every zero.
+This extends simple-root certification from the Casimir variable mu to the
+complex response parameter s, using the same finite endpoint condition.
+
+The preceding-value/derivative sign relation is on the real mu-axis. After
+the substitution, a root s=1/2+i*tau has E'_N(s)=8i*tau*v'_(N+1)(mu), which
+is nonzero and purely imaginary. No real-sign assertion for this s-derivative
+is needed. The finite differentiation and telescoping argument uses no
+boundary limit or infinite-series convergence step; HasDerivAt is the usual
+complex derivative, not a replacement definition of differentiation.
+
+Scope and validation
+--------------------
+These results apply to the canonical response and cubic symbol already
+constructed in Lean. No extra datum clause, positivity hypothesis or imported
+spectral transform is used. At mu=4s(s-1), the existing endpoint-zero theorem
+still supplies Re(s)=1/2 and Im(s)!=0. The new identities describe that finite
+spectral problem and its exact compact/noncompact coefficient correspondence;
+they do not identify an infinite arithmetic readout with its endpoint limit.
+
+The independent rational-polynomial diagnostic now checks 515 identities and
+root counts through response degree 12 (degree 24 after Casimir substitution),
+including the normalized Taylor transform and inverse, compact termination
+and top coefficient, bivariate and confluent Christoffel-Darboux identities,
+the inhomogeneous derivative recurrence, chain rule, square-freeness after
+Casimir substitution, and exact Sturm root counts. General Lean theorems and
+axiom reports are audited separately.
+
+The subsequent moment/slope elimination, sharp Cauchy bound and actual pole
+limit are recorded in notes/noncompact-spectral-residues.txt.

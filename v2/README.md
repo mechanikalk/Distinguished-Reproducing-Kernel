@@ -7,7 +7,7 @@ are evidence to examine; their claims are not automatically Lean premises.
 | Starting source | Selected version | Intake |
 | --- | --- | --- |
 | [DRK](papers/distinguished-reproducing-kernel/README.md) | September 11, 2026 proposed revision, 9 pages; latest working DRK in fpl | Active first paper |
-| [Logicality](papers/logicality/README.md) | Published June 15, 2026, 12 pages | Conceptual foundation; formal bridge pending |
+| [Logicality](papers/logicality/README.md) | Published June 15, 2026; October 26 working revision removes state growth | Independent module over the complete current reproductive construction; weak substitutes removed; internal authority interpretation open |
 | [No Free Parameters](papers/no-free-parameters/README.md) | Published v6, June 8, 2026, 12 pages | C7 included; conditional dimension theorem checked |
 | [Algebraic folder](algebraic/IMPORT.md) | Snapshot of fpl/algebraic, including CH², CP², compact-dual work and historical Lean | Reference library |
 | [Thermodynamics](papers/thermodynamics/README.md) | Published v2, April 18, 2026, 17 pages | Queued |

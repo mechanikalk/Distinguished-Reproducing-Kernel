@@ -49,6 +49,39 @@ core closure and finite-history proofs use no axioms; the analytic results use s
 foundations. DRK-009–013 remain documentation targets. See the
 [derivation report](../no-free-parameters/c4-c6-derivation.md) for exact scope.
 
+## Action constructed from evaluated presentations
+
+The paper's requirement of kernel-generated reproduction is part of the datum;
+the partial `ClosureProposal` record does not itself formalize that requirement.
+[EvaluatedConstruction.lean](../../Drk/Papers/DistinguishedReproducingKernel/EvaluatedConstruction.lean)
+now separates independently prescribed evaluated data from the resulting action.
+Its data contain no action field. Every stage reads the input's internal kernel,
+and `evaluate_at_maintained` proves that this is the maintained kernel on admitted
+inputs. The action is defined precisely when the allowed presentations have a
+common limit, with that limit as its complete kernel/state output.
+
+`realizes` proves the analytic realization equation for this constructed action.
+`action_eq_of_realizes` then identifies every proposal realizing those same
+evaluations, including its undefined inputs, without an action-equality premise.
+The admission and branch transfer lemmas retain the same admitted states. Their
+kernel and carriage comparisons are explicit; `Realizes` alone does not inspect
+those independent fields of an arbitrary proposal.
+
+[GeneratedConstructionIdentification.lean](../../Drk/Papers/NoFreeParameters/GeneratedConstructionIdentification.lean)
+instantiates this layer with the existing finite section evaluations for both
+kernel signs. The evaluator actually consumes its kernel argument in both output
+kernel fields. Its unique-limit proposal equals `gluedProposal`, and any realization
+of the same evaluations supplies the full output specification and the same
+successor history. All comparisons for the implemented instance are proved.
+
+This formalizes action generation **from a given evaluated construction**. It
+does not certify that an arbitrary function is intrinsically generated merely
+because it accepts a kernel argument, or identify every possible evaluation rule
+with this one. No new field, dimension, kernel-profile, or response-exhaustion
+axiom is introduced. The exact guarded convolution construction remains in
+`CarriedKernelConvolution`; no artificial analytic stages are added outside its
+integrability domain, and its existing R/H/O contradictions retain their scope.
+
 ## Internal kernel and symmetry connection
 
 [KernelCarriage.lean](../../Drk/Papers/DistinguishedReproducingKernel/KernelCarriage.lean)

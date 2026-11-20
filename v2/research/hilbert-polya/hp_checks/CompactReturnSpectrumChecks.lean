@@ -1,0 +1,25 @@
+import HilbertPolya.CompactReturnSpectrum
+/-! Axiom audit of the actual compact cubic return. -/
+#print axioms HilbertPolya.CompactReturnSpectrum.homogeneous_degree_three
+#print axioms HilbertPolya.CompactReturnSpectrum.multiindices_complete
+#print axioms HilbertPolya.CompactReturnSpectrum.weight_list
+#print axioms HilbertPolya.CompactReturnSpectrum.weight_multiplicities
+#print axioms HilbertPolya.CompactReturnSpectrum.weight_bound
+#print axioms HilbertPolya.CompactReturnSpectrum.sectionHamiltonian_on_coefficients
+#print axioms HilbertPolya.CompactReturnSpectrum.hamiltonianMatrix_action
+#print axioms HilbertPolya.CompactReturnSpectrum.feature_hamiltonian
+#print axioms HilbertPolya.CompactReturnSpectrum.hamiltonianMatrix_hermitian
+#print axioms HilbertPolya.CompactReturnSpectrum.hamiltonian_characteristic
+#print axioms HilbertPolya.CompactReturnSpectrum.monomial_quarter_pullback
+#print axioms HilbertPolya.CompactReturnSpectrum.synthesis_quarter_pullback
+#print axioms HilbertPolya.CompactReturnSpectrum.sectionQuarter_on_coefficients
+#print axioms HilbertPolya.CompactReturnSpectrum.sectionQuarter_actual_pullback
+#print axioms HilbertPolya.CompactReturnSpectrum.quarterPhase_four
+#print axioms HilbertPolya.CompactReturnSpectrum.coefficientQuarter_four
+#print axioms HilbertPolya.CompactReturnSpectrum.sectionQuarter_four
+#print axioms HilbertPolya.CompactReturnSpectrum.returnAverage_fixed
+#print axioms HilbertPolya.CompactReturnSpectrum.returnAverage_of_fixed
+#print axioms HilbertPolya.CompactReturnSpectrum.returnAverage_idempotent
+#print axioms HilbertPolya.CompactReturnSpectrum.returnAverage_eq_iff_fixed
+#print axioms HilbertPolya.CompactReturnSpectrum.quarterMatrix_action
+#print axioms HilbertPolya.CompactReturnSpectrum.quarter_characteristic

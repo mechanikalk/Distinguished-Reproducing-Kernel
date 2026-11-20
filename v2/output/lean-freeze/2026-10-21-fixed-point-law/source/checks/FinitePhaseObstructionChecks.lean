@@ -1,0 +1,7 @@
+import Drk.Papers.NoFreeParameters.FinitePhaseObstruction
+
+#print axioms Drk.FPL.FinitePhaseObstruction.phaseWitness_eq_zero_of_common_multiplier
+#print axioms Drk.FPL.FinitePhaseObstruction.phaseWitness_weighted
+#print axioms Drk.FPL.FinitePhaseObstruction.exists_unitary_fixing_two_coordinates
+#print axioms Drk.FPL.FinitePhaseObstruction.phaseWitness_eq_zero_of_two_lt
+#print axioms Drk.FPL.FinitePhaseObstruction.dimension_two_of_phaseWitness

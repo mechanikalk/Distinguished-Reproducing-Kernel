@@ -1,0 +1,34 @@
+import HilbertPolya.JointKernelCharacteristic
+/-! Axiom audit for the ported, existing formal response construction. -/
+#print axioms HilbertPolya.ResponseJet.coeff_eulerDerivative
+#print axioms HilbertPolya.ResponseJet.coeff_bandCasimir
+#print axioms HilbertPolya.ResponseJet.radialCoefficient_recurrence
+#print axioms HilbertPolya.ResponseJet.radialResponse_casimir
+#print axioms HilbertPolya.ResponseJet.radialResponse_normalized
+#print axioms HilbertPolya.ResponseJet.radialResponse_ne_zero
+#print axioms HilbertPolya.ResponseJet.radialResponse_unique
+#print axioms HilbertPolya.ResponseJet.radialResponse_first
+#print axioms HilbertPolya.ResponseJet.radialResponse_second
+#print axioms HilbertPolya.ResponseJet.radialResponse_reciprocal
+#print axioms HilbertPolya.ResponseJet.kernelScaleGenerator_apply
+#print axioms HilbertPolya.ResponseJet.kernelScaleGenerator_square
+#print axioms HilbertPolya.ResponseJet.kernelScaleRate_iff
+#print axioms HilbertPolya.ResponseJet.kernelScaleJet_eigen
+#print axioms HilbertPolya.ResponseJet.kernelScaleJet_unique
+#print axioms HilbertPolya.ResponseJet.kernelScaleJet_recursive_response
+#print axioms HilbertPolya.ResponseJet.kernelScaleJet_eq_iff
+#print axioms HilbertPolya.JointKernelCharacteristic.kernelScaleGenerator_on_band
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandMatrix_action
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBand_embedding_injective
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_formula
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_casimir
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_zero_iff
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_real_axis
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_factorization
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_roots
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_finite_roots
+#print axioms HilbertPolya.JointKernelCharacteristic.responseBandCharacteristic_every_real_frequency
+#print axioms HilbertPolya.JointKernelCharacteristic.responseHamiltonian_eigen
+#print axioms HilbertPolya.JointKernelCharacteristic.responseHamiltonian_square
+#print axioms HilbertPolya.JointKernelCharacteristic.squared_frequency_casimir
+#print axioms HilbertPolya.JointKernelCharacteristic.squared_frequency_on_line

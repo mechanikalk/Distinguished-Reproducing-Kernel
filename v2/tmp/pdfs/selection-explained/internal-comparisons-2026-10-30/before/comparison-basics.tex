@@ -1,0 +1,171 @@
+\section{What must remain comparable, and why?}
+\label{sec:comparisons}
+
+Imagine moving two signals through the same device. Their individual
+strengths matter, but so does what happens when we combine them. A device
+that preserves each signal separately while changing their interference
+has changed their relationship. A repeatable comparison rule must retain
+both kinds of information.
+
+This is the first question to ask about a reproductive event: which
+relationships must survive when its content moves? The matrix conditions
+later in the note are precise answers to that question.
+
+\subsection{A kernel records the comparison between two measuring states}
+
+A label $x$ identifies a measuring state. Its \emph{kernel section}
+$k_x$ is the function $k_x(z)=K(z,x)$. Think of $k_x$ as the reference
+used to ask how much a signal agrees with the measurement at $x$.
+In the Hilbert-space realization, the bracket $\langle f,g\rangle$
+denotes the inner product: a scalar comparison between two signals.
+The convention here makes it linear in the second entry. Reproduction
+says
+\[
+ \langle k_x,f\rangle=f(x),\qquad
+ \langle k_x,k_y\rangle=K(x,y).
+\]
+Thus evaluating a signal at $x$ is itself a comparison with $k_x$.
+The kernel is the complete table of comparisons between these measuring
+states. We will develop the vector and matrix notation for that table
+in Section~\ref{sec:notation}.
+
+For complex sections, three pieces of that record have immediate meaning:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}p{0.29\textwidth}X@{}}
+\toprule
+Recorded quantity & Meaning & Why a return must preserve it\\
+\midrule
+$K(x,x)=\|k_x\|^2$ & Self-comparison: the squared strength of one section &
+Its reproduced strength must agree with its direct comparison.\\
+$|K(x,y)|$ & Magnitude of the overlap between two sections &
+Their correlation must not be increased, erased, or collapsed.\\
+Phase of $K(x,y)$ & Relative phase of a nonzero overlap &
+The same combinations must reinforce and cancel in the same way.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The symbol $\|f\|^2$ means squared Hilbert-space length, called
+``strength'' here. It is not an additional identification with a physical
+energy. A zero overlap also has content: the two measuring states are
+orthogonal, so there is no cross contribution to their combined strength.
+
+\subsection{Worked example: unchanged strengths, changed interference}
+\label{sec:interference}
+
+Let $f$ and $g$ each have squared strength one. Combining them gives
+\begin{equation}
+ \|f+g\|^2=\|f\|^2+\|g\|^2+2\Repart\langle f,g\rangle.
+ \label{eq:interference-strength}
+\end{equation}
+Here $\Repart$ takes the real part of the complex overlap. If
+$\langle f,g\rangle=1/2$, the combination has squared strength $3$.
+If a proposed transformation leaves both individual strengths at one
+but changes the overlap to $i/2$, the combination has squared strength
+$2$. The individual readings pass; the combined reading fails.
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.68cm,font=\small,>=Latex]
+\node[align=center] at (1.65,4.15) {Original comparison\\$\langle f,g\rangle=1/2$};
+\node[align=center] at (7.65,4.15) {Changed overlap phase\\$\langle f',g'\rangle=i/2$};
+\foreach \offset in {0,6} {
+  \draw[->,gray] (\offset-0.1,0)--(\offset-0.1,3.4);
+  \draw[gray] (\offset-0.1,0)--(\offset+3.6,0);
+  \fill[MidnightBlue!70] (\offset+0.2,0) rectangle (\offset+0.8,1);
+  \fill[ForestGreen!70] (\offset+1.2,0) rectangle (\offset+1.8,1);
+  \node at (\offset+0.5,1.3) {$1$};
+  \node at (\offset+1.5,1.3) {$1$};
+}
+\node at (0.5,-0.4) {$f$};
+\node at (1.5,-0.4) {$g$};
+\node at (2.8,-0.4) {$f+g$};
+\node at (6.5,-0.4) {$f'$};
+\node at (7.5,-0.4) {$g'$};
+\node at (8.8,-0.4) {$f'+g'$};
+\fill[BurntOrange!75] (2.4,0) rectangle (3.2,3);
+\fill[BurntOrange!75] (8.4,0) rectangle (9.2,2);
+\node at (2.8,3.3) {$3$};
+\node at (8.8,2.3) {$2$};
+\draw[->,thick] (4.1,1.7)--(5.3,1.7);
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:comparison-interference}
+\small Figure~\thefigure. Bar heights are squared strengths. Preserving
+the two individual readings does not preserve their sum. This is a
+diagnostic failure of the proposed transformation, not an allowed return.
+\end{center}
+
+The imaginary part is equally testable. With a controlled relative phase
+$\theta$ in the combination,
+\[
+ \|f+e^{i\theta}g\|^2
+ =\|f\|^2+\|g\|^2+
+ 2\Repart\!\left(e^{i\theta}\langle f,g\rangle\right).
+\]
+Choosing $\theta=0$ reads the real part; choosing $\theta=\pi/2$
+reads the negative imaginary part. Together these determine the full
+complex overlap. This is why an off-diagonal comparison matters even
+when the individual norms have already been checked.
+
+More generally, the same comparison table determines the strength of
+every finite combination:
+\[
+ \left\|\sum_j a_j k_{x_j}\right\|^2
+ =\sum_{j,l}\overline{a_j}a_l K(x_j,x_l).
+\]
+The coefficients $a_j$ specify the combination. Preserving every table
+entry preserves all these combinations at once. Conversely, for a
+complex-linear transformation, preserving the norms of \emph{all}
+combinations recovers the inner product. The failure above concerns
+checking only the two individual signals.
+
+\subsection{The content can move while its comparisons remain fixed}
+
+Write $R$ for a proposed transport of labels. Exact comparison preservation
+means
+\[
+ K(Rx,Ry)=K(x,y)\quad\text{for every pair $x,y$.}
+\]
+Both entries move together. The comparison between a transported signal
+and a reference left behind, $K(Rx,y)$, can change. So can the section
+$k_{Rx}$ itself. What returns unchanged is the complete rule for comparing
+the transported content.
+
+This is the useful intuition behind stability over repeated events:
+the next event receives a new state with the same comparison rule.
+Its readings can be compared with those of the previous event without
+quietly changing the rule. The reproductive requirement will also ask
+the successor to carry enough structure to calculate the next event.
+
+\subsection{Relative comparisons and the carried frame phase}
+\label{sec:relative-frame}
+
+The comparisons are relative: their meaning can be expressed through
+ratios to a common reference, including relative strengths and complex
+overlaps. Reproduction requires a direct reading and its reconstruction
+through intermediate readings to agree for the same maintained kernel.
+The integration weights must satisfy all of these comparisons together;
+they cannot be retuned between events to repair a discrepancy.
+Section~\ref{sec:exact} explains why a compensating rescaling does not
+return the maintained kernel, and Section~\ref{sec:measure-fixed}
+calculates the measure's multiplier in the selected realizations.
+
+There is also a second phase to track in the complex construction.
+An \emph{ordered frame} is a list of directions used together as a
+coordinate reference. Its complex determinant has a phase. Moving the
+whole frame can change that phase while preserving every pairwise
+overlap between its columns. Thus relative overlap phase and determinant
+frame phase answer different questions.
+
+The constructed state carries this frame phase alongside its anchor.
+Its prescribed balance contributes a further requirement on the same
+return. Later we calculate how the anchor and carried phase recover the
+companion direction, and how the successor recovers the same return.
+These are the generation and recurrence parts of the argument; pairwise
+comparison preservation supplies the metric part.
+
+\begin{takeaway}
+Reproduce every comparison through the same pairing, respect the carried frame
+phase, and leave a successor that can do the same again. The requirements
+must hold together for one event and one carried kernel.
+\end{takeaway}

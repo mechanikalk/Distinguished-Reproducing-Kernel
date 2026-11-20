@@ -1,0 +1,13 @@
+import HilbertPolya.FourChannelMetric
+open HilbertPolya.FourChannelMetric
+
+#print axioms cycleMatrix_gram
+#print axioms cycleMatrix_metric_defect
+#print axioms cycleMatrix_metric_iff
+#print axioms conjugate_of_reciprocal_unit
+#print axioms reciprocal_metric_iff_conjugate
+#print axioms reciprocal_metric_iff_unit
+#print axioms reciprocal_metric_iff_normSq
+#print axioms cycleMatrix_fourth_iff
+#print axioms return_and_metric_iff
+#print axioms reciprocal_cycle_without_metric

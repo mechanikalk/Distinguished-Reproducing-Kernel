@@ -1,0 +1,240 @@
+NATIVE HEAT AND CONVERGENT MODE SUMS OF THE DRK CARRIER
+2026-10-25
+
+The maintained kernel supplies explicit degree energies and return
+weights. This note records their direct heat sums and convergent Dirichlet
+series, with their operator trace domains. These are specified observables,
+not additional admission requirements or arithmetic matching functions.
+
+1. The actual Hilbert space and carried return
+--------------------------------------------
+Use K_-(z,w)=(1-z1*conj(w1)-z2*conj(w2))^(-3). Its orthonormal monomials
+are
+
+  e_(m,l)(z)=sqrt((m+l+2)!/(2*m!*l!))*z1^m*z2^l,    m,l>=0.
+
+The coordinates are the actual carried orthonormal pair (u,v). The return
+is Q(z1,z2)=(z2,-z1), and the section action is
+
+  (Rf)(z1,z2)=f(-z2,z1),
+  R e_(m,l)=(-1)^m e_(l,m),
+  R^2 e_(m,l)=(-1)^(m+l)e_(m,l),    R^4=I.
+
+Let N1 e_(m,l)=m e_(m,l), N2 e_(m,l)=l e_(m,l), N=N1+N2.
+All number operators below are the self-adjoint diagonal operators on
+their maximal weighted-l2 domains. Polynomial sections form a common core.
+
+2. Two positive generators fixed by the Bergman Jacobian
+---------------------------------------------------------
+The homogeneous SU(2,1) central compact subgroup is
+
+  g_c(t)=diag(exp(it),exp(it),exp(-2it)).
+
+Its projective action is z -> exp(3it)z. With the same degree-three
+Bergman automorphy factor as the weighted boost, the inverse action on
+sections is
+
+  U_c(t)f(z)=exp(-6it) f(exp(-3it)z)
+           =exp(-3it E)f(z),      E=N+2I.
+
+The +2 shift is the complex Jacobian of the base rotation, not a
+freely chosen zero-point correction. Here the factor 3 in the group
+parameter has been displayed rather than absorbed without notice.
+
+The axial compact subgroup associated with the first-axis boost is
+
+  g_a(t)=diag(exp(it),1,exp(-it)).
+
+Its weighted section action is
+
+  U_a(t)f(z)=exp(-3it)f(exp(-2it)z1,exp(-it)z2)
+           =exp(-it A)f(z),      A=2N1+N2+3I.
+
+Thus E and A are positive compact generators in the SAME noncompact
+holomorphic representation as the selected boost. They commute with
+each other. The actual R commutes with E, but interchanges A with its
+second-axis counterpart; R^2 commutes with A.
+
+The boost generator is a different Lie-algebra element. None of the
+following statements identifies E, A, or a shift of E with that boost.
+
+3. Exact whole-space heat and complex-power traces
+-------------------------------------------------
+For t>0 put q=exp(-t). Summing the orthonormal monomials gives ordinary
+trace-class heat traces
+
+  Z_E(t)=Tr(exp(-tE))=q^2/(1-q)^2,
+  Z_A(t)=Tr(exp(-tA))=q^3/((1-q^2)(1-q)),
+  T_A(t)=Tr(R^2 exp(-tA))=q^3/((1+q^2)(1+q))
+        =(q^3-q^4)/(1-q^4).
+
+For Re(s)>2, the corresponding ordinary complex-power traces are
+
+  Tr(E^(-s))=zeta(s-1)-zeta(s),
+  Tr(A^(-s))=1/2*zeta(s-1)-1/2*(1+2^(-s))*zeta(s),
+  Tr(R^2 A^(-s))=
+    [(1-2^(-s))/2-2^(-2s)]*zeta(s)-1/2*beta(s).
+
+For the last formula, the multiplicity at A-energy k>=3 is
+floor((k-1)/2). Its R^2-weighted multiplicity is +1 when k=3 mod 4,
+-1 when k=0 mod 4, and zero otherwise. Consequently
+
+  T_A(s)=sum_(r>=0) [(4r+3)^(-s)-(4r+4)^(-s)]
+
+where that scalar series converges for Re(s)>0. Beyond Re(s)>2 this
+convergent, grouped scalar series is NOT an ordinary trace of R^2 A^(-s).
+The singular values of that operator are those of A^(-s).
+
+In particular the exact cancellation
+
+  Z_E(t)-2 Z_A(t)=1/(exp(2t)-1)
+
+already gives the Bose denominator without inserting arithmetic data.
+Section 4 identifies it as a positive subspace trace, not merely a
+difference of unrelated traces.
+
+4. The diagonal carrier is a geometric zero-weight space
+--------------------------------------------------------
+Consider the relative circle of the carried axes,
+
+  C(theta)f(z1,z2)=f(exp(-i theta)z1,exp(i theta)z2).
+
+It has determinant one and eigenweight m-l. Its Haar-average projection
+
+  P_D=(1/(2*pi))*integral_0^(2*pi) C(theta) dtheta
+
+has range
+
+  D=closed span{e_(r,r): r>=0}=ker(N1-N2).
+
+Since R C(theta) R^(-1)=C(-theta), the projection commutes with R.
+It also commutes with E and A. On D one has
+
+  E e_(r,r)=2(r+1)e_(r,r),
+  R e_(r,r)=(-1)^r e_(r,r),
+  R^2|D=I.
+
+There is a direct explanation of the heat cancellation. Decompose the
+orthonormal basis into its diagonal and the two strict triangles:
+
+  diagonal:        (r,r),
+  upper triangle:  (r+d+1,r),
+  lower triangle:  (r,r+d+1),                  r,d>=0.
+
+On either triangle E has eigenvalue 2r+d+3, exactly the eigenvalue of
+A on e_(r,d). Sending normalized monomials to normalized monomials
+therefore gives two genuine isometries intertwining E with A. With
+M=(E/2)|D this proves the Hilbert-space diagonal decomposition
+
+  E  is unitarily equivalent to  (2M) direct-sum A direct-sum A.
+
+In particular
+
+  F(t):=Z_E(t/2)-2 Z_A(t/2)
+      =Tr_D(exp(-tM))
+      =sum_(r>=0) exp(-t(r+1))
+      =1/(exp(t)-1).
+
+Thus M is a positive self-adjoint operator with eigenvalues 1,2,3,...,
+each with multiplicity one, on a concretely identified DRK subspace.
+
+5. Direct diagonal-carrier mode sums
+------------------------------------
+On D the native positive number observable M has energies r+1. Hence
+
+ Tr_D(M^(-s))=sum_(r>=0)(r+1)^(-s)=zeta(s), Re(s)>1.
+
+For the explicitly shifted number observable J=(E-I)|D=2M-I,
+
+ Tr_D(R exp(-tJ))=sum_(r>=0)(-1)^r exp(-(2r+1)t)
+                =1/(2cosh(t)), t>0,
+ Tr_D(R J^(-s))=sum_(r>=0)(-1)^r/(2r+1)^s=beta(s), Re(s)>1.
+
+The last two power sums are ordinary traces in the displayed domain.
+No integral transform or continuation is applied to them. The shifted J
+is a specified number observable, not the native boost Hamiltonian.
+
+The same heat identity holds on the full carrier:
+
+ Tr_H(R exp(-t(E-I)))=1/(2cosh(t)),
+ B(t)=F(t)-F(2t)-2F(4t)-2T_A(t).
+
+Only diagonal labels contribute to the first trace because R exchanges
+the two indices. Its whole-space complex-power operator is trace class
+only for Re(s)>2; scalar regrouping does not change that threshold.
+
+6. Where the four-cycle and its open transport enter
+---------------------------------------------------
+The beta sign is the actual quarter-return eigenvalue (-1)^r on D.
+Closing four steps replaces it by +1. Thus closing the cycle discards
+this particular signed readout. The open quarter return and the
+closed four-step product are different observables.
+
+The restriction R|D is an involution, although R has order four on the
+full section carrier. On the strict triangles R exchanges the two
+copies rather than preserving either one:
+
+  R e_(r+d+1,r)=(-1)^(r+d+1)e_(r,r+d+1),
+  R e_(r,r+d+1)=(-1)^r e_(r+d+1,r).
+
+Their two-step product is (-1)^(d+1), and four steps give +1. The
+diagonal projection therefore retains a precise part of the open return;
+it is not a claim that the complete return has only two spectral values.
+
+The whole-space central-energy C4 traces supply a useful cross-check:
+
+  Tr(R exp(-tE))=Tr(R^3 exp(-tE))=q^2/(1+q^2),
+  Tr(R^2 exp(-tE))=q^2/(1+q)^2.
+
+For Re(s)>2, with eta(s)=(1-2^(1-s))*zeta(s),
+
+  Tr(R E^(-s))=Tr(R^3 E^(-s))=2^(-s)*eta(s),
+  Tr(R^2 E^(-s))=-eta(s-1)+eta(s).
+
+For P_m=(1/4)*sum_(j=0)^3 i^(mj)R^j, m=0,1,2,3,
+
+  Tr(P_m E^(-s))=
+    [Tr(E^(-s))+(-1)^m Tr(R^2 E^(-s))
+       +2*cos(m*pi/2)*Tr(R E^(-s))]/4.
+
+These are the genuine four return sectors, obtained directly by the
+finite Fourier transform of the actual order-four operator.
+
+7. Compact dual and the distinct central line-bundle weight
+----------------------------------------------------------
+The compact degree-three section space has monomials with m+l<=3.
+The same determinant-one quarter-return acts on their normalized basis.
+Its relative-circle fixed space has just e_(0,0) and e_(1,1).
+
+On this finite space, applying the positive number observables
+M=(N/2+I)|D and J=(N+I)|D gives only
+
+  Tr_D(M^(-s))=1+2^(-s),
+  Tr_D(R J^(-s))=1-3^(-s).
+
+The infinite arithmetic functions above use the full noncompact Bergman
+section carrier. They do not arise by treating the compact cubic space
+as infinite-dimensional.
+
+There is also a representation distinction worth making explicit. For
+compact O(3) sections the homogeneous multiplier is d_(g^(-1))^(+3),
+whereas the Bergman multiplier is d_(g^(-1))^(-3). Consequently the same
+central and axial homogeneous subgroups have compact generators
+
+  E_compact=N-2I,       A_compact=2N1+N2-3I,
+
+with the same group-parameter conventions as section 2. Thus the
+positive M and J in this finite comparison are explicit shifts of the
+compact generators. The common determinant-one quarter-return needs no
+such change. We do not identify the two central weights silently.
+
+8. Relation to the boost
+------------------------
+The native skew generator B=(z1^2-1)partial_1+z1z2partial_2+3z1 gives
+
+ B(z1^r z2^r)=(2r+3)z1^(r+1)z2^r-r z1^(r-1)z2^r.
+
+In particular B1=3z1 leaves D. The diagonal carrier reduces the return
+and number operators; it does not reduce the boost. The convergent sums
+above are exact scalar identities on explicitly defined observables.
+They do not identify a zeta zero with a boost spectral value.

@@ -1,0 +1,106 @@
+\section{From reconstructed comparisons to local geometry}
+\label{sec:metric}
+
+\subsection{Three different meanings of measurement}
+
+Before asking what a matrix must preserve, distinguish the objects
+being related. The kernel $K(x,y)$ is a \emph{comparison value}.
+The integration measure $\mu$ is a \emph{weighting rule} for intermediate
+labels. The metric $g$ is a \emph{local distance rule}, obtained by comparing
+nearby normalized sections. Its geometric volume measure is written
+$\mathrm dV_g$.
+
+The integral reconstruction in Section~\ref{sec:exact} links direct
+comparison to weighted intermediate comparison. The calculation below
+links those comparisons to local distinguishability. Neither link says
+that preserving an arbitrary volume is enough to preserve the kernel.
+A fixed amount of area can be redistributed into a longer, thinner shape;
+its lengths and angles then change. The matrix tutorial will calculate
+that failure explicitly.
+
+\subsection{Nearby measuring vectors define a distance}
+
+Normalize each nonzero section to unit length. When the squared magnitude
+of their overlap is close to one, the two normalized measuring states
+are nearly parallel up to phase. The leading loss of this squared
+overlap for nearby labels defines the local comparison metric.
+
+For the complex kernels, the local comparison metric comes from the same
+kernel. In complex coordinates its Hermitian coefficients are
+\begin{equation}
+ g_{a\bar b}(z)=
+ \frac{\partial^2}{\partial z_a\,\partial\overline z_b}\log K(z,z).
+ \label{eq:metric}
+\end{equation}
+The symbols $\partial/\partial z_a$ and
+$\partial/\partial\overline z_b$ package ordinary derivatives in the real
+and imaginary coordinates. The logarithm removes a constant multiplicative
+normalization; the second derivative measures local variation.
+For a displacement $\dd z$, the Hermitian expression
+$\sum_{a,b}g_{a\bar b}\dd z_a\overline{\dd z_b}$ gives its real,
+nonnegative squared line element in this convention.
+In the selected geometric realizations, the
+section measure also satisfies
+\[
+ \dd\mu\ \propto\ K(z,z)^{-1}\,\dd V_g,
+\]
+with its normalization fixed by reproduction. Thus section integration
+and local geometry are linked through kernel evaluation.
+
+For a concrete local check, preview the selected two-dimensional kernels
+$K_\epsilon$ of Section~\ref{sec:duals}: $\epsilon=-1$ denotes $\CH^2$,
+and $\epsilon=+1$ denotes $\CP^2$. At their origins, $K_\epsilon(z,0)=1$ and
+$K_\epsilon(z,z)=1+3\|z\|^2+O(\|z\|^4)$. Hence
+\[
+ |\widehat K_\epsilon(z,0)|^2
+ =1-3\|z\|^2+O(\|z\|^4).
+\]
+The leading loss of overlap reads the squared displacement in every
+direction. Equivalently, the Hermitian metric at the origin is $3I_2$.
+The symbol $O(\|z\|^4)$ collects terms of fourth order or higher.
+
+\subsection{Reproduction fixes the measure's multiplier}
+\label{sec:measure-fixed}
+
+For the constructed geometric density profiles, the remaining scalar
+multiplier is determined by an evaluation. Write
+\[
+ \dd\mu_-=A_-\,\dd^4z\quad(\|z\|<1),\qquad
+ \dd\mu_+=A_+\frac{\dd^4z}{(1+\|z\|^2)^6}\quad(z\in\C^2),
+\]
+where $\dd^4z$ is ordinary Lebesgue measure on the four real coordinates.
+The constants $A_-$ and $A_+$ are unknowns to solve for, not free
+parameters of the solution. Since both kernels have
+$K_\epsilon(0,z)=K_\epsilon(z,0)=1$, reproduction at the origin gives
+\[
+ 1=K_\epsilon(0,0)
+   =\int K_\epsilon(0,z)K_\epsilon(z,0)\,\dd\mu_\epsilon(z)
+   =\int\dd\mu_\epsilon.
+\]
+The two density integrals are
+\[
+ \int_{\|z\|<1}\dd^4z=\frac{\pi^2}{2},\qquad
+ \int_{\C^2}\frac{\dd^4z}{(1+\|z\|^2)^6}=\frac{\pi^2}{20}.
+\]
+Consequently,
+\[
+ \boxed{A_-=\frac{2}{\pi^2},\qquad A_+=\frac{20}{\pi^2}.}
+\]
+The origin equation fixes these multipliers within the displayed
+density profiles. The remaining monomial integrals verify reproduction
+for the whole section space, as calculated in the source manuscript.
+Changing either multiplier alone already breaks the origin equation.
+
+\begin{takeaway}
+The same kernel records the relative comparisons, participates in their
+integral reconstruction, and determines their local metric. The measure
+in these realizations has a calculated density and multiplier. A return
+must reproduce the kernel with those weights; there is no independent
+measure multiplier to adjust between events.
+\end{takeaway}
+
+The matrix language now has a job: preserve comparisons in a completed
+step and throughout continuous motion, and respect the carried frame
+phase. The next section develops the tools for expressing these
+requirements, including how an operation moves from a signal to its
+measuring reference.

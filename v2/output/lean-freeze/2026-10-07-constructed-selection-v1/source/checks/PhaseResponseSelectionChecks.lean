@@ -1,0 +1,9 @@
+import Drk.Papers.NoFreeParameters.PhaseResponseSelection
+
+#print axioms Drk.FPL.PhaseResponseSelection.unitary_det_norm
+#print axioms Drk.FPL.PhaseResponseSelection.exists_phase_transport_fixing_anchor
+#print axioms Drk.FPL.PhaseResponseSelection.phase_longitudinal_eq
+#print axioms Drk.FPL.PhaseResponseSelection.phase_difference_transverse
+#print axioms Drk.FPL.PhaseResponseSelection.phase_difference_fixed
+#print axioms Drk.FPL.PhaseResponseSelection.dimension_two_of_nonconstant_phase
+#print axioms Drk.FPL.PhaseResponseSelection.phase_independent_of_two_lt

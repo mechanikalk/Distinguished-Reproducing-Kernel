@@ -198,8 +198,22 @@ theorem no_literal_output {S I H : Type*} [TopologicalSpace S]
   rw [literal_packetEnergy] at h
   norm_num at h
 
-/-- Admission's actual predecessor supplies the exact maintained output,
-so its kernel cannot be the literal endpoint. No forward-branch premise is needed. -/
+/-- Admission's actual predecessor forces a necessary inequality on the
+maintained kernel itself. No formula for that kernel or for the proposal's
+whole-state action is supplied. The evaluations' adjointness already gives
+the nonnegative stage energies used by the actual-output theorem. -/
+-- Review role: MAIN | OctonionicEvaluationPresentationExclusion.admitted_packetEnergy_nonneg
+theorem admitted_packetEnergy_nonneg {S I H : Type*} [TopologicalSpace S]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (P : ClosureProposal Kernel S) (D : P.AdmittedDomain)
+    (A : Analytic.Presentations S ((Ball → H →L[ℝ] Value) × S) I)
+    (l : Filter I) [NeBot l] (hreal : Analytic.Realizes (evaluationPresentations A) l P)
+    {s : S} (hs : D.admitted s) : 0 ≤ packetEnergy P.kernel := by
+  obtain ⟨p, _, hout⟩ := D.prior hs
+  exact actual_output_packetEnergy_nonneg P A l hreal hout
+
+/-- The calculated negative packet conflicts with the generic maintained-
+kernel inequality. No forward-branch or action-form premise is needed. -/
 -- Review role: MAIN | OctonionicEvaluationPresentationExclusion.admitted_kernel_ne_literal
 theorem admitted_kernel_ne_literal {S I H : Type*} [TopologicalSpace S]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -209,9 +223,8 @@ theorem admitted_kernel_ne_literal {S I H : Type*} [TopologicalSpace S]
     {s : S} (hs : D.admitted s) :
     P.kernel ≠ OctonionicOperatorKernelObstruction.operatorKernel := by
   intro hkernel
-  obtain ⟨p, _, hout⟩ := D.prior hs
-  change P.action p = some (P.kernel, s) at hout
-  rw [hkernel] at hout
-  exact no_literal_output P A l hreal p s hout
+  have hnonneg := admitted_packetEnergy_nonneg P D A l hreal hs
+  rw [hkernel, literal_packetEnergy] at hnonneg
+  norm_num at hnonneg
 
 end Drk.FPL.OctonionicEvaluationPresentationExclusion

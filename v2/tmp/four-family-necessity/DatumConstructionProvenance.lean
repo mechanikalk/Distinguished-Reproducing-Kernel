@@ -1,0 +1,25 @@
+import Drk.Papers.NoFreeParameters
+
+-- Audit existing signatures; this file introduces no theorem or premise.
+#check Drk.FPL.SelectedGeneratorIdentification.selected_branch_identification
+#check Drk.FPL.RecursiveComplexCoverage.maintained_kernel_of_realized_prior
+#check Drk.FPL.ActualReturnJetCoverage.dimension_two_of_actual_output_basis_jets
+#check Drk.FPL.GeneratedPresentationSelection.presentation_limit_iff_quadratic
+#check Drk.FPL.GeneratedPresentationSelection.exists_future_presentation_iff_dimension_two
+#check Drk.FPL.QuaternionicCubicSupplierConnection.admitted_empty_of_origin_energy
+#check Drk.DRK.CarriedKernelConvolution.reproduction_of_transition
+#check Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
+
+#print Drk.DRK.Analytic.Realizes
+#print Drk.FPL.GlobalReturnSelection.proposal
+#print Drk.FPL.ReproductiveSpecificationSymmetry.Specification
+#print Drk.FPL.JointResponse.Requirements
+
+#print axioms Drk.FPL.SelectedGeneratorIdentification.selected_branch_identification
+#print axioms Drk.FPL.RecursiveComplexCoverage.maintained_kernel_of_realized_prior
+#print axioms Drk.FPL.ActualReturnJetCoverage.dimension_two_of_actual_output_basis_jets
+#print axioms Drk.FPL.GeneratedPresentationSelection.presentation_limit_iff_quadratic
+#print axioms Drk.FPL.GeneratedPresentationSelection.exists_future_presentation_iff_dimension_two
+#print axioms Drk.FPL.QuaternionicCubicSupplierConnection.admitted_empty_of_origin_energy
+#print axioms Drk.DRK.CarriedKernelConvolution.reproduction_of_transition
+#print axioms Drk.FPL.ConstructedCandidateExclusion.compact_four_family_certificate
