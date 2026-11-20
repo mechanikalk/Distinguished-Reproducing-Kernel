@@ -112,16 +112,25 @@
     "HilbertPolya/CompactCubicCoherentSymbols.lean",
     "HilbertPolya/CompactMatchingCriterion.lean",
     "HilbertPolya/CompactReturnSpectrum.lean",
+    "HilbertPolya/CompletedCasimirDescent.lean",
     "HilbertPolya/CompletedReadoutBridge.lean",
     "HilbertPolya/ConjugateAntipodalTransfer.lean",
     "HilbertPolya/CoupledBoostMatrix.lean",
     "HilbertPolya/CoupledReturnTransport.lean",
     "HilbertPolya/CriticalLineEnergyNecessity.lean",
+    "HilbertPolya/DeformedBinomialBridge.lean",
+    "HilbertPolya/DeformedLeadingStiffness.lean",
+    "HilbertPolya/DeformedNewtonCoefficients.lean",
+    "HilbertPolya/DeformedNewtonFlux.lean",
+    "HilbertPolya/DeformedProjectorHardy.lean",
+    "HilbertPolya/DeformedResponsePolynomial.lean",
     "HilbertPolya/DiagonalDirichletBridge.lean",
+    "HilbertPolya/DirectArithmeticStiffness.lean",
     "HilbertPolya/DualFaceBinomialBridge.lean",
     "HilbertPolya/DualFaceBinomialInversion.lean",
     "HilbertPolya/DualFaceGeneratingBridge.lean",
     "HilbertPolya/DualFaceScaleIdentification.lean",
+    "HilbertPolya/EndpointTransportSuppliers.lean",
     "HilbertPolya/FourChannelMetric.lean",
     "HilbertPolya/FourChannelReturn.lean",
     "HilbertPolya/FourSlotHistory.lean",
@@ -145,8 +154,10 @@
     "HilbertPolya/NoncompactRadialIdentification.lean",
     "HilbertPolya/NoncompactRegularResolvent.lean",
     "HilbertPolya/NoncompactResolventHerglotz.lean",
+    "HilbertPolya/NoncompactRiccatiResolvent.lean",
     "HilbertPolya/NoncompactSpectralResidues.lean",
     "HilbertPolya/PacketGramEnergy.lean",
+    "HilbertPolya/PositiveStiffnessEnergy.lean",
     "HilbertPolya/ResponseEnergyRealization.lean",
     "HilbertPolya/ResponseJet.lean",
     "HilbertPolya/ReturnDilationCompatibility.lean",
@@ -154,7 +165,9 @@
     "HilbertPolya/ReturnMatchingReadout.lean",
     "HilbertPolya/ShiftedNumberMatching.lean",
     "HilbertPolya/SkewScaleQuadratic.lean",
-    "HilbertPolya/TraceRequirementIdentification.lean"
+    "HilbertPolya/SquareIncrementStiffness.lean",
+    "HilbertPolya/TraceRequirementIdentification.lean",
+    "HilbertPolya/UnconditionalStiffnessHardy.lean"
   ],
   "check_modules": [
     "hp_checks/AntipodalMetricTransferChecks.lean",
@@ -170,16 +183,25 @@
     "hp_checks/CompactCubicCoherentSymbolsChecks.lean",
     "hp_checks/CompactMatchingCriterionChecks.lean",
     "hp_checks/CompactReturnSpectrumChecks.lean",
+    "hp_checks/CompletedCasimirDescentChecks.lean",
     "hp_checks/CompletedReadoutBridgeChecks.lean",
     "hp_checks/ConjugateAntipodalTransferChecks.lean",
     "hp_checks/CoupledBoostMatrixChecks.lean",
     "hp_checks/CoupledReturnTransportChecks.lean",
     "hp_checks/CriticalLineEnergyNecessityChecks.lean",
+    "hp_checks/DeformedBinomialBridgeChecks.lean",
+    "hp_checks/DeformedLeadingStiffnessChecks.lean",
+    "hp_checks/DeformedNewtonCoefficientsChecks.lean",
+    "hp_checks/DeformedNewtonFluxChecks.lean",
+    "hp_checks/DeformedProjectorHardyChecks.lean",
+    "hp_checks/DeformedResponsePolynomialChecks.lean",
     "hp_checks/DiagonalDirichletBridgeChecks.lean",
+    "hp_checks/DirectArithmeticStiffnessChecks.lean",
     "hp_checks/DualFaceBinomialBridgeChecks.lean",
     "hp_checks/DualFaceBinomialInversionChecks.lean",
     "hp_checks/DualFaceGeneratingBridgeChecks.lean",
     "hp_checks/DualFaceScaleIdentificationChecks.lean",
+    "hp_checks/EndpointTransportSuppliersChecks.lean",
     "hp_checks/FourChannelMetricChecks.lean",
     "hp_checks/FourChannelReturnChecks.lean",
     "hp_checks/FourSlotHistoryChecks.lean",
@@ -203,15 +225,19 @@
     "hp_checks/NoncompactRadialIdentificationChecks.lean",
     "hp_checks/NoncompactRegularResolventChecks.lean",
     "hp_checks/NoncompactResolventHerglotzChecks.lean",
+    "hp_checks/NoncompactRiccatiResolventChecks.lean",
     "hp_checks/NoncompactSpectralResiduesChecks.lean",
     "hp_checks/PacketGramEnergyChecks.lean",
+    "hp_checks/PositiveStiffnessEnergyChecks.lean",
     "hp_checks/ResponseEnergyRealizationChecks.lean",
     "hp_checks/ReturnDilationCompatibilityChecks.lean",
     "hp_checks/ReturnMatchingCharacteristicChecks.lean",
     "hp_checks/ReturnMatchingReadoutChecks.lean",
     "hp_checks/ShiftedNumberMatchingChecks.lean",
     "hp_checks/SkewScaleQuadraticChecks.lean",
-    "hp_checks/TraceRequirementIdentificationChecks.lean"
+    "hp_checks/SquareIncrementStiffnessChecks.lean",
+    "hp_checks/TraceRequirementIdentificationChecks.lean",
+    "hp_checks/UnconditionalStiffnessHardyChecks.lean"
   ],
   "native_radial_response": {
     "date": "2026-10-25",
@@ -639,7 +665,8 @@
     ],
     "formal": "Reflection and conjugation symmetries for response coefficients, finite moments and quotients composed with the Casimir. The native endpoint zero alone supplies a combined positive-energy, real-eigenvalue formal response-jet, simple-root and Gram-balance certificate. Exact binomial moment-product equality gives the same certificate. General completed readouts combine with the existing conjugate-balanced defect or skew weak-match suppliers without a separate positive-energy argument.",
     "boundary": "CompletedReadout states two symmetries, not equality with a completed zeta function. Only the native endpoint/binomial wrappers take a zero condition alone. General-readout wrappers retain the specified defect, frame/metric or weak-matching inputs. Quotient symmetry concerns totalized division; analytic poles remain poles. No new axioms or datum premises, arithmetic zero identification or infinite-domain result is introduced.",
-    "new_axioms_or_datum_premises": false
+    "new_axioms_or_datum_premises": false,
+    "subsequent_cleanup": "Four unused generic readout wrappers were retired in endpoint_transport_premise_cleanup; canonical endpoint certificates and shared internal assembly are retained."
   },
   "noncompact_regular_resolvent_and_endpoint_characterization": {
     "date": "2026-10-26",
@@ -668,6 +695,169 @@
     ],
     "formal": "Cancelled step quotient and finite-tail forced response; exact forced recurrence and quotient pairing including zero Casimir; explicit harmonic zero-parameter values and complex differentiability away from endpoint poles and at zero. Finite recurrence uniqueness identifies endpoint vanishing iff a nonzero finite boundary eigenmode exists. Native endpoint roots supply all pole/threshold exclusions and unitary four-channel fourth-power closure, preserving the earlier full spectral certificate.",
     "boundary": "Statements are on the native finite carrier; old/new forced responses agree on indices 0..N+1 away from zero and endpoint poles. Zero Casimir is removable, while endpoint zeros remain genuine poles of the moment quotient. The root equivalence concerns the finite recurrence, not the whole critical line or arbitrary arithmetic zeros. Existing APIs and paper baseline are preserved; no new axiom or datum premise.",
+    "new_axioms_or_datum_premises": false
+  },
+  "deformed_hardy_newton_and_riccati": {
+    "date": "2026-10-26",
+    "lean_modules": [
+      "HilbertPolya/DeformedProjectorHardy.lean",
+      "HilbertPolya/DeformedNewtonCoefficients.lean",
+      "HilbertPolya/NoncompactRiccatiResolvent.lean",
+      "HilbertPolya/CompletedReadoutBridge.lean"
+    ],
+    "check_modules": [
+      "hp_checks/DeformedProjectorHardyChecks.lean",
+      "hp_checks/DeformedNewtonCoefficientsChecks.lean",
+      "hp_checks/NoncompactRiccatiResolventChecks.lean",
+      "hp_checks/CompletedReadoutBridgeChecks.lean"
+    ],
+    "calculation": "notes/deformed-projector-hardy.txt",
+    "source": {
+      "path": "/Users/socrates/.codex/attachments/8e3ea82f-f3cd-49ac-ad86-a0a593796b76/Pasted text.txt",
+      "sha256": "3ca16d6af486fe2e279dd27f7368532013815db640f5d8a507fd3480d851b961",
+      "adaptation": "Repaired and compiled the valid ground-state identity and growth-class theorem. Discarded the false intermediate q,p identity and corrected the first Newton coefficients. Kept native reduction and added exact profile recovery, finite Riccati identities and completed-readout transport certificates. Separated general continuants from the special affine nested product and preserved finite versus arithmetic scope."
+    },
+    "inputs": [
+      "HilbertPolya/NoncompactProjectorQuadratic.lean",
+      "HilbertPolya/DualFaceBinomialInversion.lean",
+      "HilbertPolya/NoncompactBoundaryZeros.lean",
+      "HilbertPolya/CompletedReadoutBridge.lean (previous version)"
+    ],
+    "formal": "Native-rank deformed coefficient and exact Hardy/Green/flux identities; the explicit stiffness-growth class gives strict finite Hardy domination and real Casimir below -1 at canonical endpoint zeros. Canonical recurrence, native specialization and binomial reconstruction. Corrected first Newton coefficients and a nontrivial shared-root criterion. Finite Riccati ratio/pivot identities, arbitrary-sequence moment-flux equivalence with the full recurrence, and exact parameter-independent stiffness reconstruction. Reflection/conjugation and formal eigenjet/unitary four-cycle certificates extend to deformed endpoint zeros.",
+    "analytic": "All-degree continuant normalization, leading Newton coefficient and affine stiffness product derived in the note. Exact rational diagnostics through degree 8 validate six profiles, matrix energy identities, Hardy positivity, Sturm root location/simplicity, binomial inversion, Newton coefficients, affine products and profile-reconstruction constraints.",
+    "boundary": "Stiffness growth is an explicit sufficient condition on the deformation class, not a new DRK axiom or an arithmetic profile derived from the datum. General Newton coefficients need not have nested products; the general continuant formula remains analytical, while the affine all-degree product is now formalized by DeformedBinomialBridge. Divided Riccati laws state nonzero denominator conditions; the underlying polynomial recurrence remains valid at zeros. No arithmetic zero identification, infinite spectral limit or de Branges Hilbert space is asserted.",
+    "new_axioms_or_datum_premises": false
+  },
+  "affine_binomial_and_newton_flux": {
+    "date": "2026-10-26",
+    "lean_modules": [
+      "HilbertPolya/DeformedBinomialBridge.lean",
+      "HilbertPolya/DeformedNewtonFlux.lean"
+    ],
+    "check_modules": [
+      "hp_checks/DeformedBinomialBridgeChecks.lean",
+      "hp_checks/DeformedNewtonFluxChecks.lean"
+    ],
+    "calculation": "notes/deformed-binomial-bridge.txt",
+    "source": {
+      "path": "/Users/socrates/.codex/attachments/f9ec2abf-13a1-4fa9-a9dc-78b88b5513d3/Pasted text.txt",
+      "sha256": "93cc2d3948ecd3a53f6b131f25b01b329271d22ea60a9315c6ebf53cc74666af",
+      "adaptation": "Reused existing low-degree formulas. Corrected the proposed weighted moment identity, factorial-normalized product and nonlinear mode support; retained necessary nonzero-stiffness guards. Formalized the valid affine and triangular identities and checked the direct raw arithmetic-prefix substitution."
+    },
+    "inputs": [
+      "HilbertPolya/DeformedProjectorHardy.lean",
+      "HilbertPolya/DeformedNewtonCoefficients.lean",
+      "HilbertPolya/NoncompactRiccatiResolvent.lean",
+      "HilbertPolya/DualFaceBinomialBridge.lean",
+      "HilbertPolya/DualFaceBinomialInversion.lean"
+    ],
+    "formal": "All-degree affine binomial operator conjugacy, normalized response uniqueness, factorial product and identification with the actual deformed Newton coefficients, native recovery and endpoint critical-line certificate. General weighted binomial sum and difference identities, exact triangular flux equivalence to the recurrence, next-coefficient recovery, full coefficient uniqueness and normalized identification, and inverse stiffness formula.",
+    "analytic": "Corrected Euler-normalized product and general stiffness-mode support. Complete symbolic fourth Newton coefficient. Direct odd/beta prefix test computes parameter-dependent first stiffness, including unequal values at the same Casimir under reflection.",
+    "boundary": "Finite recurrences and endpoint polynomials with explicit stiffness conditions. The affine all-degree product and corrected triangular laws are Lean theorems. General mode support, Euler rewrite and raw arithmetic-prefix test are separately documented calculations and exact diagnostics. No arithmetic zero admission, new DRK axiom or infinite de Branges realization is asserted.",
+    "new_axioms_or_datum_premises": false
+  },
+  "leading_stiffness_polynomial_and_casimir_descent": {
+    "date": "2026-10-26",
+    "lean_modules": [
+      "HilbertPolya/DeformedLeadingStiffness.lean",
+      "HilbertPolya/DeformedResponsePolynomial.lean",
+      "HilbertPolya/DirectArithmeticStiffness.lean",
+      "HilbertPolya/CompletedCasimirDescent.lean"
+    ],
+    "check_modules": [
+      "hp_checks/DeformedLeadingStiffnessChecks.lean",
+      "hp_checks/DeformedResponsePolynomialChecks.lean",
+      "hp_checks/DirectArithmeticStiffnessChecks.lean",
+      "hp_checks/CompletedCasimirDescentChecks.lean"
+    ],
+    "calculation": "notes/deformed-leading-stiffness.txt",
+    "source": {
+      "path": "/Users/socrates/.codex/attachments/a6f0636a-0846-4f38-82a8-89b0311da855/Pasted text.txt",
+      "sha256": "5230dc1704b7a7f7568165961db21c5e649cd09233e9d25c85bf9624e791414d",
+      "adaptation": "Formalized the valid scalar ratio inverse and direct-prefix counterexample. Added actual all-degree polynomial coefficient identification, rather than relying on a defined product name. Corrected the degree-only iff and arbitrary positive-quadratic realizability claims. Formalized function-level completed-readout Casimir descent without inferring analyticity or positivity."
+    },
+    "inputs": [
+      "HilbertPolya/DeformedBinomialBridge.lean",
+      "HilbertPolya/DeformedNewtonFlux.lean",
+      "HilbertPolya/DeformedNewtonCoefficients.lean",
+      "HilbertPolya/DiagonalDirichletBridge.lean",
+      "HilbertPolya/NoncompactRiccatiResolvent.lean"
+    ],
+    "formal": "Actual response and Newton polynomial evaluation, degree bounds, exact top coefficient, exact degree and leadingCoeff under nonzero stiffness, normalization and stiffness recovery. Bijection between positive stiffness profiles and normalized positive leading sequences, equivalent Hardy ratio conditions and induced finite-endpoint critical-line certificate. Exact direct odd/beta prefix obstruction without positivity. Unique function-level Casimir descent from reflection, with conjugation and normalization preservation.",
+    "analytic": "Exact diagnostics check degree and leading ratios, positive-sequence inverses, cleared growth inequality, coefficient-preserving flux failure, failure of direct Taylor truncations and the positive real stiffness condition for a degree-two target. No product over arithmetic zeros is used.",
+    "boundary": "Leading ratios determine a candidate profile; the lower-coefficient flux equations remain necessary for identification with a given target family. CompletedReadout descent is at function level and supplies no analytic regularity, zero location or positivity. Direct prefix exclusion tests only the specified odd/beta identification. No new datum requirement, arithmetic zero admission or infinite spectral limit is introduced.",
+    "new_axioms_or_datum_premises": false
+  },
+  "positive_stiffness_and_square_coordinates": {
+    "date": "2026-10-26",
+    "lean_modules": [
+      "HilbertPolya/PositiveStiffnessEnergy.lean",
+      "HilbertPolya/SquareIncrementStiffness.lean",
+      "HilbertPolya/UnconditionalStiffnessHardy.lean"
+    ],
+    "check_modules": [
+      "hp_checks/PositiveStiffnessEnergyChecks.lean",
+      "hp_checks/SquareIncrementStiffnessChecks.lean",
+      "hp_checks/UnconditionalStiffnessHardyChecks.lean"
+    ],
+    "calculation": "notes/positive-stiffness-energy.txt",
+    "source": {
+      "path": "/Users/socrates/.codex/attachments/6ad8ab7b-2ddf-49a7-9652-6bbd9b80e378/Pasted text.txt",
+      "sha256": "cbee5ea8297d1ba773e45e68acefb8f53f1f7c8b6eb23905ecef3ff980b11ff0",
+      "adaptation": "Formalized both proposed routes, strengthened positivity to the finite edges actually used, added exact coverage of both square-coordinate classes, and kept real interior and threshold roots explicit. Connected positive leading data and full spectral certificates without growth premises at nonreal endpoint roots."
+    },
+    "inputs": [
+      "HilbertPolya/DeformedProjectorHardy.lean",
+      "HilbertPolya/CompletedReadoutBridge.lean",
+      "HilbertPolya/DeformedLeadingStiffness.lean",
+      "HilbertPolya/CriticalLineEnergyNecessity.lean"
+    ],
+    "formal": "Finite edge positivity gives strict zero-boundary energy, negative real Casimir endpoint roots, open critical strip and nonreal critical-line location with no stiffness growth premise. Local finite positivity suffices. Full spectral certificate and positive-leading wrappers for nonreal endpoints; exact real-root and threshold counterexamples. Square-increment parameterization, native specialization and exact image characterization for the base-at-least-two subclass; exponential base covers the full strict Hardy class.",
+    "analytic": "Exact rational matrix and polynomial diagnostics for ten profiles through degree eight check anchored energy positivity, weighted self-adjointness, Green identities, Sturm negative-root counts, square-increment reconstruction and the gap below minus one for that subclass.",
+    "boundary": "All endpoints belong to the canonical finite recurrence. Positive Jacobi edge energy only gives real Casimir below zero; the response-band positive metric additionally requires Casimir below minus one and, at these endpoints, is equivalent to a nonreal pullback parameter. Square coordinates encode the stated profile classes, not arbitrary positive profiles. No arithmetic matching, infinite limit, new axiom or DRK requirement is asserted.",
+    "new_axioms_or_datum_premises": false
+  },
+  "endpoint_transport_premise_cleanup": {
+    "date": "2026-10-26",
+    "lean_modules": [
+      "HilbertPolya/EndpointTransportSuppliers.lean",
+      "HilbertPolya/PacketGramEnergy.lean",
+      "HilbertPolya/CompletedReadoutBridge.lean",
+      "HilbertPolya/DiagonalDirichletBridge.lean"
+    ],
+    "check_modules": [
+      "hp_checks/EndpointTransportSuppliersChecks.lean",
+      "hp_checks/PacketGramEnergyChecks.lean",
+      "hp_checks/CompletedReadoutBridgeChecks.lean",
+      "hp_checks/DiagonalDirichletBridgeChecks.lean"
+    ],
+    "note": "notes/endpoint-transport-premises.txt",
+    "retired_unused_wrappers": [
+      "DiagonalDirichletBridge.spectral_zero_of_native_packet_gram",
+      "DiagonalDirichletBridge.spectral_zero_of_four_channel_metric",
+      "CompletedReadoutBridge.spectral_zero_of_conjugate_balanced_defect",
+      "CompletedReadoutBridge.spectral_zero_of_skew_weak_match"
+    ],
+    "formal_result": "Explicit responseBandVector embeds as kernelScaleJet and its finite Hamiltonian action. The native endpoint supplies canonical diag(Im(z)^2,1) positive energy, Hamiltonian adjointness, scale skew-adjointness, nonstationarity and unitary four-channel closure. The same-band Casimir identity supplies weak matching for every parameter. Positive-stiffness nonreal endpoints inherit the package. Fixed native packet Gram is proved incompatible with the first native endpoint mu=-6.",
+    "scope": "The four properties are derived for the canonical finite endpoint. Generic arbitrary-object lemmas retain their necessary inputs; the fixed packet metric is a distinct audit. No arithmetic-zero identification, infinite operator-domain construction, new axiom or datum premise is asserted.",
+    "new_axioms_or_datum_premises": false,
+    "added_lean_reports": 14,
+    "removed_lean_reports": 4
+  },
+  "number_readout_automorphisms": {
+    "date": "2026-10-26",
+    "modules": [
+      "HilbertPolya/ShiftedNumberMatching.lean"
+    ],
+    "checks": [
+      "hp_checks/ShiftedNumberMatchingChecks.lean"
+    ],
+    "note": "notes/shifted-number-reproductive-matching.txt",
+    "paper_outline": "notes/paper-outline.txt",
+    "formal_result": "Opposite complex exponents are explicit two-sided inverses on the finite-support polynomial core and on all four-slot histories. Both maps are linear equivalences and bijections. The history readout preserves and reflects fixed-history matching and gives a unique matched preimage.",
+    "new_lean_reports": 10,
+    "module_reports": 34,
+    "scope": "Algebraic Core and History Core. The inverse requires no additional hypotheses. The matched-preimage theorem assumes the target is matched. No bounded inverse on a completed Hilbert space or arithmetic zero identification is inferred.",
     "new_axioms_or_datum_premises": false
   }
 }

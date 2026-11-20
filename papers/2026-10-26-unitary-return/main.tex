@@ -1,0 +1,1116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage{booktabs,longtable,array,xurl,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Unitary Return and Finite Boundary Spectra in a Reproducing-Kernel Model},pdfauthor={Karl J. Kreder III}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\CH}{\mathbb{C}\mathrm H}
+\newcommand{\CP}{\mathbb{C}\mathrm P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\A}{\mathsf A}
+\newcommand{\J}{\mathsf J}
+\newcommand{\D}{\mathsf D}
+\newcommand{\W}{\mathsf W}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{Unitary Return and Finite Boundary Spectra\\in a Reproducing-Kernel Model}
+\author{Karl J. Kreder III}
+\date{October 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study arithmetic readouts and finite boundary spectra associated with
+the complex hyperbolic and projective reproducing kernels
+$K_-(z,w)=(1-z\cdot\bar w)^{-3}$ and
+$K_+(z,w)=(1+z\cdot\bar w)^3$.
+Their carried unitary return has period four. On the polynomial section
+carrier, the shifted number operator $L=(N+I)/2$ defines complex-power
+readouts $W_s=L^{-s}$ with explicit inverse $W_{-s}$. The corresponding
+maps on all four-component histories are also bijective and preserve
+matching in both directions. Finite diagonal traces give exact Dirichlet
+and beta sums, while an admitted compact packet exhibits zero scalar trace
+with an invertible readout. The noncompact degree-projector symbols yield
+a second, explicitly calculated spectral problem: a rank-weighted
+three-term recurrence with a finite zero-endpoint condition. An exact
+discrete Hardy identity places every endpoint Casimir eigenvalue strictly
+below $-1$. With $\mu=4z(z-1)$, every endpoint zero is simple and satisfies
+$\Repart z=1/2$ and $\Impart z\ne0$. These zeros supply a positive metric,
+a self-adjoint two-component response Hamiltonian, and a unitary
+four-channel return. We derive orthogonality and positive resolvent
+residues, extend the location result to a class of deformed recurrences,
+and give an invertible binomial transform and exact coefficient conditions
+for comparing boundary responses with arithmetic readouts. The finite
+algebraic and spectral identities are supported by a Lean formalization.
+\end{abstract}
+
+\section{Introduction}
+An exact return law preserves the data used to compare states while
+transporting their content. A scalar observable of that transport can
+encode useful spectral information, but it records only a specified
+contraction of the underlying operator. This distinction becomes concrete
+when a reproducing kernel supplies both a unitary return and a family of
+complex-power readouts. The operator can remain reversible at parameters
+where its scalar trace vanishes. A boundary matching equation, in turn,
+can select a nonzero mode and its positive energy directly.
+
+We develop these two constructions for the compact-dual pair
+$\CH^2$ and $\CP^2$. The geometric construction is described in
+Ref.~\cite{kreder-selection}. Its Distinguished Reproducing Kernel
+(DRK) datum requires a state $\Sigma$ properly carrying a nonzero kernel
+$K$, together with a kernel-generated transformation
+\begin{equation}
+ T_K(\Sigma)=(K,\Sigma'),\qquad
+ K\subsetneq\Sigma,\quad K\subsetneq\Sigma'.
+ \label{eq:datum}
+\end{equation}
+Admission includes continued reproduction and an admitted predecessor.
+Here we take the explicit complex two-dimensional realizations as the
+geometric input and calculate their section and response operators. Both
+spaces have symmetric-space rank one. Reproducing-kernel Hilbert spaces
+provide the evaluation pairing used throughout~\cite{aronszajn,paulsen}.
+
+Two results organize the paper. First, the complex-power number readout
+is an algebraic automorphism for every exponent, with the explicit inverse
+obtained by changing the sign of that exponent. This inverse extends to
+the entire four-slot history carrier and restricts to a bijection of
+matched histories. Second, the noncompact projector response gives a
+finite boundary spectral problem with an exact characteristic condition.
+Every zero of that condition produces a nonzero mode, a real Casimir
+eigenvalue below $-1$, and a positive-energy Hamiltonian realization.
+The normalized parameter $z$ therefore lies on $\Repart z=1/2$.
+
+The calculations use three related carriers: holomorphic sections,
+radial symbols of degree projectors, and coefficient sequences of those
+symbols. Their comparison maps are explicit. The degree readout acts on
+sections; the three-term recurrence acts on projector coefficients. The
+four history slots represent the same content in successive carried
+frames. This bookkeeping preserves the complete return while making the
+meaning of each spectral parameter visible.
+
+We write $s$ for a complex-power exponent and $z$ for the parameter of a
+Casimir response, with $\mu=4z(z-1)$. The finite endpoint polynomial is
+denoted $E_N(z)$. Section~\ref{sec:readout} proves the inverse and history
+identities. Section~\ref{sec:trace} calculates the arithmetic traces and
+their relation to eigenmatching. Sections~\ref{sec:boundary} and
+\ref{sec:resolvent} establish the boundary spectrum, Hamiltonian, and
+resolvent identities. Section~\ref{sec:deformation} gives deformations and
+exact coefficient reconstruction. The proofs are presented explicitly;
+Appendix~\ref{app:lean} records their correspondence with Lean.
+
+\section{Unitary return and invertible number readouts}
+\label{sec:readout}
+\subsection{Kernel sections and the polynomial carrier}
+The two maintained kernels, in their affine charts, are
+\begin{equation}
+ K_\epsilon(z,w)=(1+\epsilon z\cdot\bar w)^{3\epsilon},
+ \qquad \epsilon\in\{-1,+1\}.
+ \label{eq:kernels}
+\end{equation}
+For $\epsilon=-1$ the domain is the unit ball in $\C^2$. For
+$\epsilon=+1$ the expression is the local representative of the cubic
+section kernel on $\CP^2$. Write $\cH_-$ and $\cH_+$ for the respective
+kernel Hilbert spaces. The noncompact space $\cH_-$ is infinite-dimensional;
+in the affine chart, $\cH_+=\cP_{\le3}$ consists of polynomials of total
+degree at most three and has dimension ten. Each space carries the inner
+product determined by its own kernel.
+In a carried frame the return is the pullback
+\begin{equation}
+ (Rf)(z_1,z_2)=f(-z_2,z_1),\qquad R^4=I.
+ \label{eq:return}
+\end{equation}
+Here $R:\cH_\epsilon\to\cH_\epsilon$. The coordinate map is unitary and preserves each kernel in
+\eqref{eq:kernels}. Consequently $R$ preserves the corresponding section
+inner product. It acts on monomials by
+\begin{equation}
+ R(z_1^m z_2^n)=(-1)^m z_1^n z_2^m,\qquad
+ R^2(z_1^m z_2^n)=(-1)^{m+n}z_1^m z_2^n.
+ \label{eq:monomial-return}
+\end{equation}
+
+Let $\cP=\C[z_1,z_2]$, identified with finitely supported coefficient
+families on $\N^2$. This is a dense polynomial core in the noncompact
+space $\cH_-$. The same polynomial formulas restrict to $\cP_{\le3}$;
+on that compact carrier they are equipped with the $\cH_+$ metric.
+With $N:\cP\to\cP$ the total-degree operator, define
+\begin{equation}
+ L=\frac{N+I}{2},\qquad
+ L(z_1^m z_2^n)=\lambda_{m,n}z_1^m z_2^n,\qquad
+ \lambda_{m,n}=\frac{m+n+1}{2}>0.
+ \label{eq:number}
+\end{equation}
+Total degree is preserved by $R$, so $[R,L]=0$.
+For $s\in\C$, positive real powers define
+\begin{equation}
+ W_s(z_1^m z_2^n)=\lambda_{m,n}^{-s}z_1^m z_2^n,\qquad
+ \lambda^{-s}=\exp(-s\log\lambda).
+ \label{eq:readout}
+\end{equation}
+Thus $L,W_s:\cP\to\cP$, with finite-dimensional restrictions to
+$\cP_{\le3}$. Below, $\tr_E$ and $\det_E$ mean the trace and determinant
+of an endomorphism of the specified space $E$; restriction to $E$ is
+understood in this notation. Infinite-dimensional traces are used only
+where convergence or finite rank is stated. Each identity operator acts
+on the space of the adjacent operator.
+
+\begin{theorem}[Explicit inverse]\label{thm:inverse}
+For every $s\in\C$, $W_s:\cP\to\cP$ is a complex-linear bijection and
+\begin{equation}
+ W_{-s}W_s=I=W_sW_{-s}.
+ \label{eq:inverse}
+\end{equation}
+It commutes with the actual return $R$.
+\end{theorem}
+\begin{proof}
+Every weight $\lambda_{m,n}$ is positive. Thus
+$\lambda_{m,n}^{s}\lambda_{m,n}^{-s}=1$, and neither multiplier changes
+the support of a polynomial. Applying these identities coefficientwise
+gives both compositions in \eqref{eq:inverse}. The return exchanges
+$(m,n)$ and $(n,m)$, whose number weights agree.
+\end{proof}
+
+\subsection{Adjoints and imaginary powers}
+The orthogonal monomial decomposition also distinguishes invertibility
+from unitarity. Use the $\cH_-$ inner product on $\cP$ in this subsection.
+For $f,g\in\cP$, coefficient comparison gives
+\begin{equation}
+ \langle W_sf,g\rangle=\langle f,W_{\bar s}g\rangle,\qquad
+ \|W_sf\|^2=\langle f,L^{-2\Repart s}f\rangle.
+ \label{eq:adjoint}
+\end{equation}
+For an orthonormal monomial expansion $f=\sum f_{m,n}e_{m,n}\in\cH_-$,
+the maximal diagonal extension is an operator
+$W_s:\mathcal D(W_s)\subset\cH_-\to\cH_-$, with domain
+\[
+ \mathcal D(W_s)=\left\{f\in\cH_-:
+ \sum_{m,n}\lambda_{m,n}^{-2\Repart s}|f_{m,n}|^2<\infty\right\}.
+\]
+These maximal extensions satisfy $W_s^*=W_{\bar s}$; the core pairing
+identity in \eqref{eq:adjoint} does not itself assert equality of domains.
+Because the carrier includes weights other than one, $W_s$ preserves
+its norm exactly when $\Repart s=0$. For
+$s=\sigma+i\tau$,
+\begin{equation}
+ W_s=L^{-\sigma}L^{-i\tau}.
+ \label{eq:polar}
+\end{equation}
+The second factor extends to a unitary operator on the noncompact Hilbert
+completion. These imaginary powers form the strongly continuous group
+$\exp(-i\tau\log L)$, with the diagonal self-adjoint generator $\log L$ on the domain
+$\{f\in\cH_-:\sum_{m,n}|\log\lambda_{m,n}|^2|f_{m,n}|^2<\infty\}$.
+Strong continuity follows from dominated convergence in the orthogonal
+coefficient expansion. The first factor changes amplitudes. For
+$\sigma>0$, its inverse grows on high-degree modes, although
+\eqref{eq:inverse} remains valid on $\cP$. The formal Lean inverse is
+stated on this algebraic carrier; \eqref{eq:adjoint}--\eqref{eq:polar}
+are the corresponding Hilbert-space calculations.
+The restrictions to $\cH_+$ are everywhere-defined finite-dimensional
+operators and obey the same pairing identities in the compact kernel metric.
+
+\subsection{All four components and the matching subspace}
+Let $\mathscr H_4^{\mathrm{alg}}=\cP^4$ be the algebraic history space.
+Define $h_R:\cP\to\mathscr H_4^{\mathrm{alg}}$ and
+$\A:\mathscr H_4^{\mathrm{alg}}\to\mathscr H_4^{\mathrm{alg}}$ by
+\begin{equation}
+ h_R(f)=(f,Rf,R^2f,R^3f),\qquad
+ \A(x_0,x_1,x_2,x_3)=(Rx_3,Rx_0,Rx_1,Rx_2).
+ \label{eq:history}
+\end{equation}
+A history is matched when $\A x=x$. Write
+$\mathscr M_4^{\mathrm{alg}}=\ker(\A-I)\subset\cP^4$ for this
+matching subspace. Its four equations imply
+$x_j=R^j x_0$, so every matched history is $h_R(f)$ for exactly one $f$.
+For a linear map $T:\cP\to\cP$, its carried lift
+$\widehat T:\cP^4\to\cP^4$ is
+\begin{equation}
+ (\widehat T x)_j=R^j T R^{-j}x_j,\qquad j=0,1,2,3,
+ \label{eq:lift}
+\end{equation}
+where negative powers use $R^{-1}=R^3$. Direct multiplication gives
+\begin{equation}
+ \widehat{ST}=\widehat S\widehat T,\qquad
+ \widehat I=I,\qquad
+ \A\widehat T=\widehat T\A,\qquad
+ \widehat T h_R(f)=h_R(Tf).
+ \label{eq:lift-laws}
+\end{equation}
+The third equality includes the link from slot three back to slot zero.
+
+\begin{theorem}[History bijection]\label{thm:history}
+For every complex $s$, the map $\widehat W_s:\cP^4\to\cP^4$ is a linear bijection of
+\emph{all} four-slot histories, with inverse $\widehat W_{-s}$. Moreover,
+\begin{equation}
+ \A\widehat W_s x=\widehat W_s x
+ \quad\Longleftrightarrow\quad \A x=x.
+ \label{eq:matching-iff}
+\end{equation}
+Every matched target $x$ has the unique matched preimage
+$\widehat W_{-s}x$.
+\end{theorem}
+\begin{proof}
+Apply the composition and identity laws in \eqref{eq:lift-laws} to
+Theorem~\ref{thm:inverse}. Commutation with $\A$ proves the forward and
+backward matching statements after applying the inverse. Bijectivity
+then proves uniqueness of the displayed preimage.
+\end{proof}
+
+Since $[W_s,R]=0$, this particular lift has four identical blocks $W_s$.
+The carried formula \eqref{eq:lift} explains why this simplification
+retains all links. For either kernel Hilbert space, the bounded maps are
+$V=h_R/2:\cH_\epsilon\to\cH_\epsilon^{\oplus4}$ and
+$\A:\cH_\epsilon^{\oplus4}\to\cH_\epsilon^{\oplus4}$.
+Unitarity of $R$ gives
+\[
+ \|Vf\|^2=\frac14\sum_{j=0}^3\|R^jf\|^2=\|f\|^2,\qquad
+ V^*x=\frac12\sum_{j=0}^3R^{-j}x_j.
+\]
+The four matching equations identify the range, and multiplication gives
+\begin{equation}
+ \operatorname{ran}V=\ker(\A-I),\qquad
+ P_{\mathrm{match}}=VV^*=\frac14(I+\A+\A^2+\A^3).
+ \label{eq:projection}
+\end{equation}
+Here $P_{\mathrm{match}}$ is the orthogonal projection on
+$\cH_\epsilon^{\oplus4}$ onto its closed matching subspace.
+For imaginary powers, the history lift is unitary in the direct-sum
+metric and restricts to a unitary map on this matching subspace.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=1.9cm and 3.5cm,
+ every node/.style={font=\small},box/.style={draw,rounded corners,align=center,minimum width=3.1cm,minimum height=0.9cm}]
+\node[box] (p) {$\cP$\\polynomial content};
+\node[box,right=of p] (q) {$\cP$\\weighted content};
+\node[box,below=of p] (h) {$\mathscr M_4^{\mathrm{alg}}\subset\cP^4$\\matched histories};
+\node[box,below=of q] (k) {$\mathscr M_4^{\mathrm{alg}}\subset\cP^4$\\matched histories};
+\draw[->] (p.north east) to[bend left=15] node[above] {$W_s$} (q.north west);
+\draw[->] (q.south west) to[bend left=10] node[below] {$W_{-s}$} (p.south east);
+\draw[->] (p) -- node[left] {$h_R$} (h);
+\draw[->] (q) -- node[right] {$h_R$} (k);
+\draw[->] (h.north east) to[bend left=10] node[above] {$\widehat W_s$} (k.north west);
+\draw[->] (k.south west) to[bend left=15] node[below] {$\widehat W_{-s}$} (h.south east);
+\end{tikzpicture}
+\caption{The explicit inverse is compatible with the complete four-link
+history on $\cP^4$. The lifted maps are also bijections on histories outside the
+matching subspace. Traces of the finite restrictions considered below are
+additional scalar readouts; a zero trace leaves the inverse identities intact.}
+\label{fig:history}
+\end{figure}
+
+\section{Arithmetic traces and spectral eigenmatching}
+\label{sec:trace}
+\subsection{Exact diagonal sums}
+In $\cP$, let
+$\mathcal D_d=\Span\{e_m=z_1^m z_2^m:0\le m<d\}$.
+This $d$-dimensional subspace is invariant under $R$, $L$, and $W_s$.
+On its basis,
+\begin{equation}
+ Le_m=(m+\tfrac12)e_m,\qquad Re_m=(-1)^m e_m.
+\end{equation}
+Write $D_d(s)=\sum_{n=1}^d n^{-s}$ for the scalar Dirichlet sum, and
+$S_d(s)=\tr_{\mathcal D_d}W_s$,
+$T_d(s)=\tr_{\mathcal D_d}(RW_s)$ for the two restricted traces.
+Splitting the integers into odd and even terms gives the finite identities
+\begin{align}
+ S_d(s)&:=\sum_{m=0}^{d-1}(m+\tfrac12)^{-s}
+       =2^sD_{2d}(s)-D_d(s),\label{eq:dyadic}\\
+ T_d(s)&:=\sum_{m=0}^{d-1}(-1)^m(m+\tfrac12)^{-s}
+       =2^s\sum_{m=0}^{d-1}(-1)^m(2m+1)^{-s}.
+       \label{eq:beta-finite}
+\end{align}
+They hold for every complex $s$, without an infinite-series hypothesis.
+Let $\mathcal D_\infty$ be the closure of
+$\bigcup_d\mathcal D_d$ in $\cH_-$. For $\Repart s>1$ the restrictions
+of $W_s$ and $RW_s$ to $\mathcal D_\infty$ are trace class, and
+absolute convergence gives their traces
+\begin{equation}
+ \begin{aligned}
+ S_\infty(s)&=\tr_{\mathcal D_\infty}W_s=(2^s-1)\zeta(s),\\
+ T_\infty(s)&=\tr_{\mathcal D_\infty}(RW_s)=2^s\beta(s).
+ \end{aligned}
+ \label{eq:arithmetic}
+\end{equation}
+where $\beta(s)=\sum_{m\ge0}(-1)^m(2m+1)^{-s}$. Analytic continuation
+extends these scalar functions beyond that trace-convergence region.
+These traces count one diagonal monomial per $m$. The full section
+space $\cH_-$ has all $m,n$ modes and a different multiplicity count.
+Arbitrarily large $d$ uses the noncompact carrier; $\cH_+$ contains
+only the diagonal modes $e_0$ and $e_1$.
+
+The same finite trace is obtained after lifting to the matched histories.
+Let $E\subset\cP$ be a finite-dimensional subspace invariant under both
+$R$ and $L$, hence under $W_s$, and let
+$\mathscr M_4(E)=h_R(E)\subset E^4$. Equip $E$ with the inherited
+$\cH_-$ metric and $E^4$ with its direct-sum metric.
+Subscripts $E$ on the history maps denote their restrictions to these spaces.
+Restricting the history maps gives
+$V_E^*\widehat W_{s,E}V_E=W_s|_E$.
+Equivalently, in \eqref{eq:projection} the three nonidentity cyclic shifts
+have zero diagonal blocks, so
+\begin{equation}
+ \tr_{E^4}(P_{\mathrm{match},E}\widehat W_{s,E})
+ =\tr_{\mathscr M_4(E)}\widehat W_{s,E}
+ =\tr_E W_s.
+ \label{eq:history-trace}
+\end{equation}
+The factor $1/4$ in the projection compensates for the four slots.
+Thus the left trace is on the full $4\dim E$ history space after projection,
+and the middle trace is on its $\dim E$ matched subspace.
+
+\subsection{A zero trace with an exact inverse}
+The compact cubic carrier contains the five actual sections
+\begin{equation}
+ 1,\quad z_1^3,\quad z_1^2z_2,\quad z_1z_2^2,\quad z_2^3.
+ \label{eq:packet}
+\end{equation}
+They form a return-invariant packet satisfying the full constructed
+reproductive specification. Denote their five-dimensional span by
+$\mathcal Q_5\subset\cH_+$ and put $W_{s,5}=W_s|_{\mathcal Q_5}$.
+On $\mathcal Q_5$, $L$ has eigenvalues $(1/2,2,2,2,2)$. Therefore
+\begin{equation}
+ \tr_{\mathcal Q_5}W_{s,5}=2^s+4\,2^{-s},\qquad
+ \det_{\mathcal Q_5}W_{s,5}=2^{-3s}\ne0.
+\end{equation}
+At $s_*=1+i\pi/(2\log2)$ the weights are
+\begin{equation}
+ \begin{gathered}
+ W_{s_*,5}=\diag(2i,-i/2,-i/2,-i/2,-i/2),\\
+ \tr_{\mathcal Q_5}W_{s_*,5}=0,\qquad
+ \det_{\mathcal Q_5}W_{s_*,5}=i/8.
+ \end{gathered}
+ \label{eq:cancellation}
+\end{equation}
+The complex weights, their trace and determinant, and their section-return
+identification are exact Lean calculations. The displayed value of $s_*$
+follows by elementary exponentiation. The packet return is unitary in
+its kernel metric, and $W_{s_*,5}$ commutes with it. The readout itself
+changes norms, consistently with \eqref{eq:adjoint}.
+
+Thus scalar cancellation and full history matching hold simultaneously.
+Returning to $L:\cP\to\cP$ and $f\in\cP$, the eigenmatching equation is
+\begin{equation}
+ \widehat L h_R(f)=\lambda h_R(f)
+ \quad\Longleftrightarrow\quad
+ (\lambda_{m,n}-\lambda)f_{m,n}=0
+ \quad\hbox{for every }(m,n).
+ \label{eq:eigenmatching}
+\end{equation}
+It follows from the first slot and \eqref{eq:lift-laws}. Theorems
+\ref{thm:inverse}--\ref{thm:history} imply that $W_s$ and its lift have
+no nonzero nullvector for any exponent. A zero of their scalar trace is
+therefore a different equation from \eqref{eq:eigenmatching}.
+
+\subsection{Casimir components and the boost residual}
+Let $\mathcal S_+$ be the four-dimensional span of the compact
+degree-projector symbols. The radial Casimir
+$C_+:\mathcal S_+\to\mathcal S_+$, defined in \eqref{eq:radial},
+has eigenvalues $k(k+2)$, $k=0,1,2,3$. Equip $\mathcal S_+$ with
+the projector-rank metric $\diag(1,2,3,4)$ in degree-symbol coordinates.
+Its positive self-adjoint rate $D_+$ has eigenvalues $(k+1)/2$ and
+satisfies $4D_+^2-I=C_+$.
+The symbol readout $W_s^{\mathrm{rad}}=D_+^{-s}$ acts on
+$\mathcal S_+$, with one eigenvector per degree; the section readout
+$W_s$ acts on $\cH_+$ with degree multiplicities $1,2,3,4$.
+The symbol readout preserves the $C_+$ eigenspaces.
+If a vector in $\mathcal S_+$ has nonzero components at both $0$ and $8$, all
+nonzero power weights retain those components. That vector is not an
+eigenvector of a single Casimir value, even though the weighting commutes
+with the Casimir. This is the content of the explicit two-mode residual
+calculation recorded in Appendix~\ref{app:lean}.
+
+The noncompact section boost gives a separate comparison. Its calculated
+differential $B:\cP\to\cP$ is
+\begin{equation}
+ B=(z_1^2-1)\partial_{z_1}+z_1z_2\partial_{z_2}+3z_1.
+\end{equation}
+It raises and lowers total degree. In the following commutator, $W_s$
+is again the section readout on $\cP$. At the vacuum,
+\begin{equation}
+ (BW_s-W_sB)1=3(2^s-1)z_1.
+ \label{eq:boost-residual}
+\end{equation}
+This is zero at $s=0$ and equals $9z_1$ at $s=2$. Its general monomial
+formula compares adjacent number weights. Both the Casimir comparison
+and \eqref{eq:boost-residual} concern operators before taking a trace.
+They provide explicit transport identities against which a proposed
+spectral interpretation of a scalar readout can be checked.
+
+\section{The finite boundary problem and its Hamiltonian}
+\label{sec:boundary}
+\subsection{From kernel geometry to projector coefficients}
+The comparison metric derived from \eqref{eq:kernels} is
+\begin{equation}
+ g_\epsilon=3\frac{b\,\dd z^*\dd z-\epsilon|z^*\dd z|^2}{b^2},
+ \qquad b=1+\epsilon|z|^2.
+ \label{eq:metric}
+\end{equation}
+For radial functions of $x=|z|^2$, direct differentiation of the radial
+volume density gives
+\begin{equation}
+ \Delta_{g_\epsilon}F=\frac43 b
+       \big[xbF''+(2+\epsilon x)F'\big].
+\end{equation}
+In the signed coordinate $y=\epsilon x/(1+\epsilon x)$, the common
+normalized radial expression is
+\begin{equation}
+ C=-\big[y(1-y)\partial_y^2+(2-3y)\partial_y\big]
+   =-\frac{3\epsilon}{4}\Delta_{g_\epsilon}.
+ \label{eq:radial}
+\end{equation}
+The shared $U(2)$ action fixes these radial observables. They are symbols
+of operators on sections, rather than holomorphic radial sections.
+
+On the noncompact face, let $P_d:\cH_-\to\cH_-$ be the orthogonal
+projection onto the span of the monomials with total degree $d$.
+Its coherent symbol is
+\begin{equation}
+ b_d(x)=c_dx^d(1-x)^3,\qquad
+ c_d=\binom{d+2}{2},\qquad \operatorname{rank}P_d=d+1.
+ \label{eq:projectors}
+\end{equation}
+The symbol coefficient $c_d$ and the projector rank $d+1$ play different
+roles. Set $\mathscr C=\C^{\N}$, the algebraic space of all coefficient
+sequences, and $\mathscr F=\C[[x]]$, the space of formal power series.
+Define the linear symbol map $\mathscr S:\mathscr C\to\mathscr F$ by
+\begin{equation}
+ \mathscr S(v)(x)=(1-x)^3\sum_{d\ge0}c_dv_dx^d.
+\end{equation}
+Every coefficient of this expression is a finite sum.
+The formal differential $C_{\mathrm{hyp}}:\mathscr F\to\mathscr F$
+and the sequence operator $\J:\mathscr C\to\mathscr C$ satisfy
+\begin{align}
+ C_{\mathrm{hyp}}\mathscr S(v)&=\mathscr S(\J v),
+ \label{eq:symbol-intertwiner}\\
+ C_{\mathrm{hyp}}&=x(1-x)^2\partial_x^2+(1-x)(2-x)\partial_x,\\
+ (\J v)_d&=d(d+2)v_{d-1}-(2d+3)(d+2)v_d
+             +(d+2)(d+3)v_{d+1}.
+ \label{eq:jacobi}
+\end{align}
+The lower term vanishes at $d=0$. Multiplication by $(1-x)^3$ is
+invertible as a formal series and $c_d\ne0$, so $\mathscr S$ is injective.
+This proves the equivalence of the formal radial eigen-equation and the
+coefficient recurrence. The finite spectral argument below uses only
+these exact coefficients and finite sums.
+
+\subsection{Normalized response and endpoint matching}
+There is a unique sequence $v_d(\mu)$ satisfying
+\begin{equation}
+ v_0=1,\quad v_1=1+\frac\mu6,\quad \J v=\mu v.
+ \label{eq:normalized}
+\end{equation}
+The recurrence solves successively for every $v_{d+1}$ because its
+coefficient $(d+2)(d+3)$ is nonzero. Each $v_d$ is a polynomial in $\mu$.
+For $N\ge0$, set
+\begin{equation}
+ F_N(\mu)=v_{N+1}(\mu),\qquad
+ E_N(z)=F_N(4z(z-1)).
+ \label{eq:endpoints}
+\end{equation}
+Let $\mathcal V_N=\C^{N+1}$, with coordinates $0,\ldots,N$.
+Define $\J_N:\mathcal V_N\to\mathcal V_N$ by extending a vector by
+zero to $\mathscr C$, applying $\J$, and retaining coordinates
+$0,\ldots,N$. This finite compression implements $u_{N+1}=0$ in
+the last row. Give $\mathcal V_N$ the rank inner product
+\[
+ \langle u,v\rangle_N=\sum_{d=0}^N(d+1)\bar u_dv_d,\qquad
+ \Gamma_N=\diag(1,2,\ldots,N+1).
+\]
+The sequence operator $\J$ and its finite compression $\J_N$ have
+different domains; the subspace of sequences supported in $0,\ldots,N$
+is not $\J$-invariant.
+
+\begin{theorem}[Exact finite spectral matching]\label{thm:endpoint}
+For every $N\ge0$ and $\mu\in\C$,
+\begin{equation}
+ F_N(\mu)=0
+ \quad\Longleftrightarrow\quad
+ \exists\,u\in\mathcal V_N\setminus\{0\}:\ \J_Nu=\mu u.
+ \label{eq:endpoint-iff}
+\end{equation}
+Every such vector is a scalar multiple of
+$(v_0(\mu),\ldots,v_N(\mu))$.
+\end{theorem}
+\begin{proof}
+The normalized response supplies the forward implication and is nonzero
+because $v_0=1$. For $N=0$, a nonzero eigenvector has $u_0\ne0$. For $N\ge1$, an
+eigenvector with $u_0=0$ must have $u_1=0$ by the first recurrence
+equation; induction then makes every component zero. Divide a nonzero eigenvector by $u_0$ and apply normalized
+recurrence uniqueness, including the final endpoint equation.
+\end{proof}
+
+For the following identities first take a coefficient string
+$(u_0,\ldots,u_{N+1})\in\C^{N+2}$. Evaluate $(\J u)_d$ for $d\le N$
+using any extension to $\mathscr C$; those entries depend only on this
+string. For a vector in $\mathcal V_N$,
+append $u_{N+1}=0$. The quadratic rank norm and edge energy are
+\begin{align}
+ M_N(u)&=\sum_{d=0}^N(d+1)|u_d|^2,\label{eq:rank-norm}\\
+ \mathcal E_N(u)&=\sum_{d=0}^N(d+1)(d+2)(d+3)|u_{d+1}-u_d|^2.
+ \label{eq:edge-energy}
+\end{align}
+Summation by parts retains the endpoint flux:
+\begin{equation}
+ \sum_{d=0}^N(d+1)\bar u_d(\J u)_d
+ =-\mathcal E_N(u)+p_N\bar u_{N+1}(u_{N+1}-u_N),
+ \quad p_N=(N+1)(N+2)(N+3).
+ \label{eq:green-energy}
+\end{equation}
+The key strict estimate is an exact identity:
+\begin{align}
+ \mathcal E_N(u)={}&M_N(u)+2|u_0|^2
+ +\sum_{d=0}^N(d+3)|(d+2)u_{d+1}-(d+1)u_d|^2\notag\\
+ &-(N+2)(N+3)|u_{N+1}|^2.
+ \label{eq:hardy}
+\end{align}
+It follows by expanding one edge and telescoping. For a nonzero vector
+with zero endpoint, \eqref{eq:hardy} gives
+$\mathcal E_N(u)>M_N(u)$: equality would force $u_0=0$ and all successive
+weighted differences to vanish.
+
+\begin{theorem}[Location and positive energy]\label{thm:location}
+Every root of $F_N$ is real and strictly below $-1$. Every root of $E_N$
+satisfies
+\begin{equation}
+ \Repart z=\frac12,\qquad \Impart z\ne0.
+ \label{eq:critical-line}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For the nonzero endpoint response, \eqref{eq:green-energy} gives
+\begin{equation}
+ \mu M_N(v)=-\mathcal E_N(v).
+ \label{eq:energy-ratio}
+\end{equation}
+The denominator $M_N(v)$ is positive and \eqref{eq:hardy} is strict,
+so $\mu<-1$. Write $z=a+it$. The imaginary part of $4z(z-1)$ is
+$4t(2a-1)$. A real $z$ would give $4z(z-1)\ge-1$, so $t\ne0$ and
+$a=1/2$. Then $\mu=-1-4t^2$.
+\end{proof}
+
+The endpoint condition in this theorem is explicit. A zero flux alone
+is weaker: at $\mu=0$, the normalized solution is $v_d=1$, with zero
+flux and no zero endpoint. Thus the characteristic condition in
+\eqref{eq:endpoint-iff} is the finite boundary equation itself.
+
+\subsection{Self-adjoint response and unitary four-channel return}
+On $\mathscr F\oplus\mathscr F$, the formal first-order response is
+$\D(F,G)=(G,(C_{\mathrm{hyp}}+I)F/4)$; hence
+$4\D^2-I=C_{\mathrm{hyp}}\oplus C_{\mathrm{hyp}}$.
+The full normalized sequence determines the nonzero formal symbol
+$\Phi_\mu=\mathscr S(v(\mu))$, with
+$C_{\mathrm{hyp}}\Phi_\mu=\mu\Phi_\mu$.
+Its two-component band
+\[
+ \mathscr B_\mu=\{(a\Phi_\mu,b\Phi_\mu):a,b\in\C\}
+ \subset\mathscr F\oplus\mathscr F
+\]
+is identified with $\C^2$ by the coordinates $(a,b)$.
+On this invariant band, $\D$ and $-i\D$ have the matrices
+\begin{equation}
+ D_\mu=\begin{pmatrix}0&1\\(\mu+1)/4&0\end{pmatrix},\qquad
+ H_\mu=-iD_\mu.
+ \label{eq:hamiltonian}
+\end{equation}
+For $\mu=4z(z-1)$, define
+$\psi_z=(1,z-1/2)^t$. Direct multiplication gives
+\begin{equation}
+ D_\mu\psi_z=(z-\tfrac12)\psi_z.
+\end{equation}
+At an endpoint root write $z=1/2+i\tau$. Theorem~\ref{thm:location}
+supplies the positive metric
+\begin{equation}
+ G_z=\diag(\tau^2,1)>0,\quad
+ H_\mu^*G_z=G_zH_\mu,\quad H_\mu\psi_z=\tau\psi_z.
+ \label{eq:positive-hamiltonian}
+\end{equation}
+Here $D_\mu,H_\mu:\C^2\to\C^2$, and the band inner product is
+$\langle\xi,\eta\rangle_{G_z}=\xi^*G_z\eta$.
+The star in \eqref{eq:positive-hamiltonian} denotes ordinary conjugate
+transpose; the equation asserts self-adjointness in this band metric.
+The vector $\psi_z$ is nonzero and nonstationary.
+This two-dimensional band is distinct from the
+$(N+1)$-dimensional boundary coefficient space $\mathcal V_N$.
+Positivity of $G_z$ and self-adjointness of $H_\mu$ in this metric
+are consequences of the endpoint equation.
+
+The same parameter supplies the reciprocal phase
+\begin{equation}
+ c(z)=\frac{z}{1-z}=\frac{1/2+i\tau}{1/2-i\tau},\qquad |c(z)|=1,
+\end{equation}
+and the four-channel operator $U_z:\C^4\to\C^4$, with the standard
+Hermitian inner product,
+\begin{equation}
+ U_z=\begin{pmatrix}
+ 0&1&0&0\\0&0&c(z)&0\\0&0&0&1\\c(z)^{-1}&0&0&0
+ \end{pmatrix},\qquad U_z^4=I,\quad U_z^*U_z=I.
+ \label{eq:four-channel}
+\end{equation}
+Its Cayley variable satisfies
+$(c-1)/(c+1)=2(z-1/2)$. Its characteristic determinant is
+$\det_{\C^4}(\lambda I_4-U_z)=\lambda^4-1$.
+The continuous response frequency is carried by the
+band Hamiltonian and the channel entries, while the return retains its
+fourth-order closure. Here the four coordinates are scalar channel
+amplitudes. The history advance $\A$ in \eqref{eq:history} acts instead
+on four copies of a section space, with a section in each slot.
+
+\subsection{Finite examples}
+The first two endpoint polynomials are
+\begin{equation}
+ F_0(\mu)=\frac{\mu+6}{6},\qquad
+ F_1(\mu)=\frac{\mu^2+21\mu+72}{72}.
+ \label{eq:small-endpoints}
+\end{equation}
+For $N=0$, the spectral value is $\mu=-6$, giving
+$z=1/2\pm i\sqrt5/2$ and $G_z=\diag(5/4,1)$.
+For $N=1$, $\J_1:\mathcal V_1\to\mathcal V_1$ is the
+rank-metric self-adjoint matrix
+\begin{equation}
+ \J_1=\begin{pmatrix}-6&6\\3&-15\end{pmatrix},\qquad
+ \Gamma_1=\diag(1,2),\qquad
+ \mu_\pm=\frac{-21\pm3\sqrt{17}}2.
+\end{equation}
+Figure~\ref{fig:spectra} displays further finite cutoffs. Each cutoff is
+a specified boundary problem; its endpoints determine its spectrum.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/finite-boundary-spectra.pdf}
+\caption{Native finite endpoint spectra for $N=0,\ldots,5$.
+Left: the Casimir eigenvalues of the rank-metric symmetric realization
+of $\J_N$, all below the dashed threshold $-1$. Right: their two
+preimages $z=1/2\pm\tfrac i2\sqrt{-1-\mu}$, all on the vertical line
+$\Repart z=1/2$. Marker colors identify the cutoff. The plotted values
+are numerical illustrations; Theorem~\ref{thm:location} proves the
+location for every finite $N$.}
+\label{fig:spectra}
+\end{figure}
+
+\section{Orthogonality, simple roots, and resolvent energy}
+\label{sec:resolvent}
+\subsection{Christoffel--Darboux identity}
+The rank-weighted recurrence is a finite Jacobi problem; standard
+spectral theory provides context for this structure~\cite{teschl}.
+Here all identities follow from the displayed coefficients. For two
+normalized solutions, telescoping yields
+\begin{align}
+ (\nu-\mu)\sum_{d=0}^N(d+1)v_d(\mu)v_d(\nu)
+ =p_N\big[v_N(\mu)F_N(\nu)-F_N(\mu)v_N(\nu)\big].
+ \label{eq:cd}
+\end{align}
+Distinct endpoint roots are real by Theorem~\ref{thm:location}, so
+\eqref{eq:cd} gives their Hermitian orthogonality. Letting $\nu\to\mu$
+in this polynomial identity gives
+\begin{equation}
+ \sum_{d=0}^N(d+1)v_d(\mu)^2
+ =p_N\big[v_N(\mu)F_N'(\mu)-F_N(\mu)v_N'(\mu)\big].
+ \label{eq:confluent}
+\end{equation}
+At an endpoint root $\lambda$, all coefficients are real and the left
+side is positive because $v_0=1$. Thus
+\begin{equation}
+ p_Nv_N(\lambda)F_N'(\lambda)=M_N(v(\lambda))>0.
+ \label{eq:simplicity}
+\end{equation}
+In particular, $F_N'(\lambda)\ne0$. Since
+$\frac{\dd}{\dd z}[4z(z-1)]=8(z-1/2)$ is nonzero at a root of $E_N$,
+the zeros of $E_N$ are simple as well.
+
+For completeness, $\J_N$ is self-adjoint on
+$(\mathcal V_N,\langle\cdot,\cdot\rangle_N)$:
+$\J_N^*\Gamma_N=\Gamma_N\J_N$.
+The conjugate $\Gamma_N^{1/2}\J_N\Gamma_N^{-1/2}$ is real symmetric
+on standard $\C^{N+1}$ and has positive
+off-diagonals $(d+3)\sqrt{(d+1)(d+2)}$. The polynomial
+\begin{equation}
+ \pi_n(\mu)=\frac{(n+1)!(n+2)!}{2}v_n(\mu)
+\end{equation}
+is monic of degree $n$, with $\pi_0=1$ and $\pi_1=\mu+6$, and obeys for $n\ge1$
+\begin{equation}
+ \pi_{n+1}=[\mu+(2n+3)(n+2)]\pi_n
+          -n(n+1)(n+2)^2\pi_{n-1}.
+\end{equation}
+The finite determinant recurrence identifies
+$\pi_{N+1}(\mu)=\det_{\mathcal V_N}(\mu I_{\mathcal V_N}-\J_N)$.
+This is an $(N+1)\times(N+1)$ determinant.
+Thus there are $N+1$ distinct negative
+Casimir roots and $N+1$ conjugate pairs of zeros of $E_N$.
+The determinant count is a direct finite-matrix deduction; the formal
+root-simplicity proof uses \eqref{eq:confluent}.
+
+\subsection{Linear moments and positive residues}
+The following are scalar functions of $\mu$, obtained from the
+normalized sequence, rather than traces of a section operator.
+Distinguish the linear moment from the quadratic rank norm:
+\begin{equation}
+ m_N(\mu)=\sum_{d=0}^N(d+1)v_d(\mu),\qquad
+ \mathcal R_N(\mu)=\frac{m_N(\mu)}{F_N(\mu)}.
+ \label{eq:moment}
+\end{equation}
+Summing the recurrence with weights $d+1$ gives
+\begin{equation}
+ \mu m_N(\mu)=p_N[F_N(\mu)-v_N(\mu)].
+ \label{eq:flux}
+\end{equation}
+At a root $\lambda$ of $F_N$, $v_N(\lambda)\ne0$ by recurrence
+uniqueness. Hence $m_N(\lambda)\ne0$, and \eqref{eq:simplicity} gives
+the positive residue
+\begin{equation}
+ \rho_\lambda=\frac{m_N(\lambda)}{F_N'(\lambda)}
+ =\frac{(-\lambda)m_N(\lambda)^2}{M_N(v(\lambda))}>0.
+ \label{eq:residue}
+\end{equation}
+Weighted Cauchy--Schwarz further yields
+\begin{equation}
+ 0<\rho_\lambda\le(-\lambda)\frac{(N+1)(N+2)}2.
+\end{equation}
+For $N=0$, $\mathcal R_0(\mu)=6/(\mu+6)$ and the residue is six.
+For $N=1$,
+\begin{equation}
+ \mathcal R_1(\mu)=\frac{24(\mu+9)}{\mu^2+21\mu+72},\qquad
+ \rho_{\mu_\pm}=12\left(1\mp\frac1{\sqrt{17}}\right).
+\end{equation}
+
+\subsection{Forced response and half-plane signs}
+At $\mu\ne0$ and $F_N(\mu)\ne0$, define
+\begin{equation}
+ u_d(\mu)=\frac{1-v_d(\mu)/F_N(\mu)}{\mu}.
+ \label{eq:forced}
+\end{equation}
+Its first $N+1$ entries give a vector in $\mathcal V_N$, with the
+appended endpoint $u_{N+1}=0$, satisfying
+$(\mu I_{\mathcal V_N}-\J_N)u=\mathbf1$, where
+$\mathbf1=(1,\ldots,1)^t\in\mathcal V_N$.
+Thus $u=(\mu I_{\mathcal V_N}-\J_N)^{-1}\mathbf1$.
+The inverse here is the matrix resolvent on $\mathcal V_N$;
+$\mathcal R_N$ in \eqref{eq:moment} is the associated scalar rational
+readout. The numerator has a removable factor at
+$\mu=0$; a polynomial step-quotient construction extends this response
+regularly there. The endpoint roots remain genuine poles.
+
+Conjugating \eqref{eq:cd} and using \eqref{eq:flux} gives, for nonreal
+$\mu$,
+\begin{equation}
+ \Impart\big[\mu\mathcal R_N(\mu)\big]
+ =\Impart\mu\,\frac{M_N(v(\mu))}{|F_N(\mu)|^2}.
+ \label{eq:herglotz}
+\end{equation}
+Both $M_N(v(\mu))$ and $|F_N(\mu)|^2$ are positive, so the imaginary
+parts have the same sign. The rational
+function $\mu\mathcal R_N$ is therefore Herglotz: it is holomorphic on
+the upper half-plane and maps it into itself. In contrast, pairing the
+forced equation with $u$ gives
+\begin{equation}
+ \Impart\mathcal R_N(\mu)=-\Impart\mu\,\mathcal E_N(u(\mu)).
+ \label{eq:anti-herglotz}
+\end{equation}
+The forced vector is nonzero and its zero-endpoint edge energy is
+positive. Thus $\mathcal R_N$ is strictly anti-Herglotz. These signs agree
+with \eqref{eq:residue}: positive residues written as
+$\rho_\lambda/(\mu-\lambda)$ give a negative imaginary part above the
+real axis. Multiplication by the negative pole $\lambda$ reverses the
+residue sign for $\mu\mathcal R_N$.
+
+\section{Deformations and exact coefficient compatibility}
+\label{sec:deformation}
+\subsection{Positive stiffness and the strict Hardy class}
+Retain the rank weight $d+1$ and replace the native stiffness $d+3$ by
+a real sequence $a_d>0$. The deformed operator
+$\J_a:\mathscr C\to\mathscr C$ is
+\begin{equation}
+ (\J_a v)_d=d a_{d-1}(v_{d-1}-v_d)
+            +(d+2)a_d(v_{d+1}-v_d).
+ \label{eq:deformed}
+\end{equation}
+The initial equation is $v_0=1$, $v_1=1+\mu/(2a_0)$.
+Its finite compression $\J_{a,N}:\mathcal V_N\to\mathcal V_N$
+uses the same zero extension and truncation as $\J_N$, with the same
+rank metric $\Gamma_N$.
+Define
+\begin{equation}
+ \mathcal E_{a,N}(u)=\sum_{d=0}^N(d+1)(d+2)a_d|u_{d+1}-u_d|^2.
+\end{equation}
+For eigenvectors of $\J_{a,N}$, appending the zero endpoint and summing
+by parts gives
+$\mu M_N(u)=-\mathcal E_{a,N}(u)$. Positivity of the coefficients alone
+therefore forces $\mu$ to be real and strictly negative.
+
+The stronger class
+\begin{equation}
+ a_0>1,\qquad a_{d+1}-a_d\ge1\quad(d\ge0)
+ \label{eq:hardy-class}
+\end{equation}
+has an exact factorization
+\begin{align}
+ \mathcal E_{a,N}(u)={}&M_N(u)+(a_0-1)|u_0|^2
+ +\sum_{d=1}^N(d+1)(a_d-a_{d-1}-1)|u_d|^2\notag\\
+ &+\sum_{d=0}^Na_d|(d+2)u_{d+1}-(d+1)u_d|^2
+ -(N+2)a_N|u_{N+1}|^2.
+ \label{eq:deformed-hardy}
+\end{align}
+At a nonzero zero-endpoint vector the inequality is strict. The proof is
+the same zero-propagation argument as for \eqref{eq:hardy}. Consequently
+every endpoint root in the class \eqref{eq:hardy-class} has $\mu<-1$
+and supplies the energy and return identities of
+\eqref{eq:positive-hamiltonian}--\eqref{eq:four-channel}.
+
+The class can be generated explicitly rather than checked separately
+for each profile:
+\begin{equation}
+ a_d=d+1+e^c+\sum_{j=0}^{d-1}\sigma_j^2,\qquad
+ c\in\R,\quad\sigma_j\in\R.
+ \label{eq:square-profile}
+\end{equation}
+Every profile in \eqref{eq:hardy-class} has this form, by taking
+$c=\log(a_0-1)$ and $\sigma_j=\sqrt{a_{j+1}-a_j-1}$.
+The sequence of free coordinates is infinite; each spectral assertion
+is a finite endpoint theorem, uniform in those coordinates and in $N$.
+
+For a general positive profile, a nonreal pullback root still lies on
+$\Repart z=1/2$, since $\mu=4z(z-1)$ is real. Real roots can occur when
+$-1\le\mu<0$. For example, $a_0=3/8$ at $N=0$ gives $\mu=-3/4$ and
+$z=1/4,3/4$. The strict class \eqref{eq:hardy-class} removes these real
+and threshold cases. The general deformation results used here concern
+location and energy; the root-simplicity and residue package in
+Section~\ref{sec:resolvent} is stated for the native sequence.
+
+\subsection{The invertible binomial transform}
+On the algebraic sequence space $\mathscr C=\C^\N$, define
+$T,T^{-1}:\mathscr C\to\mathscr C$ by
+\begin{equation}
+ (Tb)_d=\sum_{k=0}^d\binom dk b_k,\qquad
+ (T^{-1}v)_k=\sum_{d=0}^k(-1)^{k-d}\binom kd v_d.
+ \label{eq:binomial}
+\end{equation}
+Both compositions are identities, coefficient by coefficient; all sums
+are finite. The native sequence operator is conjugated to
+$\mathcal B:\mathscr C\to\mathscr C$:
+\begin{equation}
+ \J T=T\mathcal B,\qquad
+ (\mathcal B b)_k=k(k+2)b_k+(k+2)(k+3)b_{k+1}.
+ \label{eq:binomial-conjugacy}
+\end{equation}
+The normalized eigen-equation consequently has
+\begin{equation}
+ b_k(\mu)=\frac{2\prod_{j=0}^{k-1}[\mu-j(j+2)]}{(k+1)!(k+2)!},\qquad
+ v_d(\mu)=\sum_{k=0}^d\binom dk b_k(\mu).
+ \label{eq:native-product}
+\end{equation}
+Empty products have value one. These are exact transformations of the
+native differential coefficients. At cutoff $N$, the boundary condition
+becomes $(Tb)_{N+1}=\sum_{k=0}^{N+1}\binom{N+1}{k}b_k=0$ in the
+binomial coordinates. The conjugacy in \eqref{eq:binomial-conjugacy}
+is an algebraic identity on all sequences, with this boundary condition
+transported separately. The compact radial termination values
+$\mu=k(k+2)$ enter the product; the noncompact endpoint is the binomial
+combination. The transform is invertible on sequences, and is not an
+assertion that the products and their binomial sums have identical zeros.
+
+For the affine profile $a_d=A+hd$, the corresponding sequence operator
+$\mathcal B_{A,h}:\mathscr C\to\mathscr C$ and its coefficients are
+\begin{align}
+ (\mathcal B_{A,h}b)_k&=h k(k+2)b_k+(k+2)(A+hk)b_{k+1},\\
+ b_k^{A,h}(\mu)&=
+ \frac{\prod_{j=0}^{k-1}[\mu-hj(j+2)]}
+ {(k+1)!\prod_{j=0}^{k-1}(A+hj)}.
+ \label{eq:affine-product}
+\end{align}
+They apply whenever the denominators are nonzero. The range
+$A>1$, $h\ge1$ belongs to \eqref{eq:hardy-class}; the native profile is
+$A=3$, $h=1$.
+
+\subsection{The full flux test for a target readout}
+For a stiffness sequence $a$ and a coefficient sequence $b\in\mathscr C$, put
+\begin{equation}
+ \delta_N(b)=\sum_{k=0}^N\binom Nk b_{k+1},\qquad
+ m_N^b=\sum_{k=0}^N(k+1)\binom{N+2}{k+2}b_k.
+\end{equation}
+Finite binomial summation identifies these with
+$(Tb)_{N+1}-(Tb)_N$ and $\sum_{d=0}^N(d+1)(Tb)_d$, respectively.
+The exact criterion is
+\begin{equation}
+ \J_a(Tb)=\mu(Tb)
+ \quad\Longleftrightarrow\quad
+ (N+1)(N+2)a_N\delta_N(b)=\mu m_N^b
+ \quad\text{for every }N\ge0.
+ \label{eq:newton-flux}
+\end{equation}
+The forward implication is telescoping. Conversely, subtract consecutive
+flux equations; the result is the recurrence at the new degree, including
+the initial equation at $N=0$. If every $a_d\ne0$, the condition $b_0=1$
+and these identities uniquely determine every subsequent coefficient.
+They therefore give an exact identification test for a proposed response.
+
+A scalar function $\Xi$ satisfying $\Xi(1-z)=\Xi(z)$ already factors
+through $\mu=4z(z-1)$: two parameters have the same Casimir exactly when
+they are equal or reflected. This function-level descent is distinct
+from the flux equations \eqref{eq:newton-flux}. The latter determine
+the entire normalized response sequence and its finite boundary values.
+For an arithmetic target such as the completed Riemann function, the
+spectral identification task is to establish these response identities
+and a justified limiting relation to the target function. The finite
+trace equations \eqref{eq:dyadic}--\eqref{eq:arithmetic} and the boundary
+equations \eqref{eq:endpoint-iff} and \eqref{eq:newton-flux} specify
+exactly which quantities such an identification must relate.
+
+\section{Discussion}
+The same reproducing-kernel construction provides a unitary return,
+invertible number readouts, and an explicit finite boundary spectrum.
+The inverse formulas retain complete four-component histories. Traces
+on the diagonal section subspaces give arithmetic sums, while endpoint matching gives
+nonzero response modes and a Hamiltonian self-adjoint in a positive metric. The
+distinction is visible in exact calculations: a zero trace can accompany
+an invertible operator, and a zero endpoint instead satisfies a precise
+eigenmode equivalence.
+
+The boundary result is constructive at every cutoff. Its energy identity
+places the Casimir spectrum below $-1$, the quadratic parameterization
+places the endpoint zeros on $\Repart z=1/2$, and the confluent identity
+proves their simplicity. The deformation and coefficient results make
+the dependence on the recurrence explicit. They permit comparison with
+other readouts through identities that can be checked at every degree,
+while keeping the operator, metric, boundary condition, and parameter
+on the same specified carrier.
+
+\appendix
+\section{Normalization and finite-matrix reconstruction}
+\label{app:normalization}
+For the noncompact kernel, the squared monomial feature coefficients are
+\begin{equation}
+ c_{m,n}=\frac{(m+n+2)!}{2m!n!}.
+\end{equation}
+The binomial identity gives
+\begin{equation}
+ \sum_{m+n=d}c_{m,n}|z_1|^{2m}|z_2|^{2n}
+ =\binom{d+2}{2}(|z_1|^2+|z_2|^2)^d,
+\end{equation}
+which proves \eqref{eq:projectors} after dividing
+by $K_-(z,z)=(1-x)^{-3}$. The projector rank is the number of monomials,
+$d+1$. For $u\in\mathcal V_N$, the operator
+$A_u=\sum_{d=0}^N u_dP_d:\cH_-\to\cH_-$ has finite rank. Consequently
+the rank norm in \eqref{eq:rank-norm} satisfies
+\[
+ M_N(u)=\|A_u\|_{\mathrm{HS}(\cH_-)}^2
+       =\tr_{\cH_-}(A_u^*A_u).
+\]
+This full-Hilbert-space trace is well-defined because $A_u^*A_u$ has
+finite rank.
+
+For the compact cubic kernel the corresponding degree symbols span
+$\mathcal S_+$ and are
+$\binom3d y^d(1-y)^{3-d}$, $0\le d\le3$. The radial expression
+\eqref{eq:radial} has eigenvalues $0,3,8,15$ on their span. The
+positive square-root rates $(k+1)/2$ satisfy
+$4[(k+1)/2]^2-1=k(k+2)$. This finite relation explains the number
+normalization appearing in the comparison; the functions and operators
+remain on the carriers specified in the main text.
+
+To reconstruct $\det_{\mathcal V_N}(\mu I_{\mathcal V_N}-\J_N)$, take
+$q_n=(n+1)!(n+2)!/2$. The forward coefficient in \eqref{eq:jacobi}
+is canceled by $q_{n+1}/q_n=(n+2)(n+3)$, giving the monic recurrence in
+Section~\ref{sec:resolvent}. The lower determinant coefficient is
+$[n(n+2)][(n+1)(n+2)]=n(n+1)(n+2)^2$. This verifies the characteristic
+normalization directly.
+
+\section{Formal verification and source correspondence}
+\label{app:lean}
+The accompanying research checkout uses Lean~4.29.1 and retains the
+geometric paper's frozen source baseline. The combined audit associated
+with this draft contains 1,031 declaration-axiom reports across 69 check
+targets, including the 38 paper-root reports. The only reported axioms
+are \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+These counts describe audited declarations, including definitions and
+bridge results, rather than a count of independent mathematical theorems.
+Source hashes and the baseline integrity result are recorded under
+\path{verification/} in the research checkout~\cite{lean-source}.
+
+The correspondence below distinguishes the formal identities from their
+Hilbert-space interpretation. Explicit core inverses and finite history
+identities are Lean results. The adjoint and imaginary-power completion
+arguments in Section~\ref{sec:readout}, the convergent infinite traces,
+and the finite determinant interpretation are mathematical derivations
+given in the text. The plot is a numerical illustration. No imported
+spectral transform is used to identify the arithmetic exponent with the
+boundary parameter.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule
+Result & Lean source and representative declaration\\
+\midrule\endhead
+Actual polynomial return & \code{ReturnDilationCompatibility}: \code{evaluate_return}, \code{return_twice}, \code{halfReturn_twice}.\\[3pt]
+Core inverse and bijection & \code{ShiftedNumberMatching}: \code{numberReadout_neg_comp}, \code{numberReadout_comp_neg}, \code{numberReadoutEquiv}, \code{numberReadout_bijective}.\\[3pt]
+All-history inverse & \code{ShiftedNumberMatching}: \code{historyReadoutEquiv}, \code{historyReadout_bijective}, \code{history_readout_matching_iff}, \code{history_readout_unique_matched_preimage}.\\[3pt]
+Finite arithmetic traces & \code{DiagonalDirichletBridge}: \code{diagonalReadoutSum_eq_dyadic_sieve}, \code{diagonalReturnReadoutSum_eq_beta_partial}.\\[3pt]
+Exact compact cancellation & \code{ShiftedNumberMatching}: \code{compactPacket_specification}, \code{actual_packet_trace_cancellation}.\\[3pt]
+Operator residuals & \code{CasimirReadoutResidual}; \code{BoostReadoutResidual.residual_vacuum}.\\[3pt]
+Formal symbol identification & \code{NoncompactRadialIdentification}, with the metric calculation recorded in \path{notes/native-radial-response-calculation.txt}.\\[3pt]
+Green and strict Hardy identities & \code{NoncompactProjectorQuadratic}: \code{quadratic_energy_boundary}, \code{hardy_identity}, \code{norm_lt_energy}.\\[3pt]
+Endpoint matching and location & \code{NoncompactEndpointCharacterization}; \code{NoncompactBoundaryZeros}: \code{negative_region_of_projectorResponse_zero}.\\[3pt]
+Derived metric and return & \code{EndpointTransportSuppliers}: \code{canonical_energy_of_native_endpoint}, \code{skew_match_suppliers_of_native_endpoint}, \code{four_channel_of_native_endpoint}.\\[3pt]
+Orthogonality and simple roots & \code{NoncompactChristoffelDarboux}: \code{christoffel_darboux_confluent}, \code{boundary_root_derivative_ne_zero}.\\[3pt]
+Residues and half-plane signs & \code{NoncompactSpectralResidues}, \code{NoncompactResolventHerglotz}, \code{NoncompactRegularResolvent}.\\[3pt]
+Deformations and profiles & \code{DeformedProjectorHardy}, \code{PositiveStiffnessEnergy}, \code{SquareIncrementStiffness}.\\[3pt]
+Binomial inverse and products & \code{DualFaceBinomialInversion}, \code{DeformedBinomialBridge}.\\[3pt]
+Exact target coefficient test & \code{DeformedNewtonFlux}: \code{newtonFlux_iff_recurrence}, \code{normalized_flux_iff_actual_coefficients}.\\[3pt]
+Completed scalar descent & \code{CompletedCasimirDescent}: \code{reflection_iff_unique_casimir_factorization}.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The research checks can be reproduced from the checkout root with
+\begin{quote}\small\ttfamily
+env -u LEAN\_PATH -u LEAN\_SRC\_PATH python3\\
+scripts/check\_hilbert\_polya.py --jobs 4
+\end{quote}
+on one shell command line. Source integrity is checked with
+\path{scripts/verify_hilbert_polya.py}. The independent checks do not
+require rebuilding the immutable baseline sources from a different
+version. The figure-generation script accompanies this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{kreder-selection}
+K.~J. Kreder III, \emph{Dimension selection and recurrent unitary dynamics
+in a reproducing-kernel model}, companion manuscript, October 21, 2026.
+Source revision: \path{2026-10-19-fixed-point-law/main.tex} in the DRK v2 repository.
+\bibitem{aronszajn}
+N.~Aronszajn, Theory of reproducing kernels,
+Trans. Am. Math. Soc. \textbf{68}, 337--404 (1950),
+\href{https://doi.org/10.1090/S0002-9947-1950-0051437-7}{doi:10.1090/S0002-9947-1950-0051437-7}.
+\bibitem{paulsen}
+V.~I. Paulsen and M.~Raghupathi,
+\emph{An Introduction to the Theory of Reproducing Kernel Hilbert Spaces}
+(Cambridge University Press, 2016),
+\href{https://doi.org/10.1017/CBO9781316219232}{doi:10.1017/CBO9781316219232}.
+\bibitem{teschl}
+G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear
+Lattices}, Mathematical Surveys and Monographs, Vol.~72
+(American Mathematical Society, Providence, 2000),
+\url{https://www.mat.univie.ac.at/~gerald/ftp/book-jac/}.
+\bibitem{lean-source}
+DRK v2, \emph{Hilbert--P\'olya research source and verification records},
+October 26, 2026. Accompanying source directory
+\path{research/hilbert-polya}; branch \code{codex/hilbert-polya}.
+The baseline commit is
+\path{d58174362948d287aaf5e491420a15162820ad9b}; research source identities
+are recorded in \path{verification/research-manifest.json}.
+\end{thebibliography}
+\end{document}

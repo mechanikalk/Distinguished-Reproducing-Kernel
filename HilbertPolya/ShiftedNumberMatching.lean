@@ -14,6 +14,9 @@ the corresponding readout operator remains invertible.
 Arbitrary noncompact monomials are used only in the existing polynomial core.
 They are not silently declared to be finite kernel-span content. No boost
 condition, transform, or arithmetic-zero-to-eigenvector premise is added.
+The power readout is an algebraic automorphism on this core and on all four
+history slots, with the opposite exponent as inverse. This makes no boundedness
+or domain assertion about a completed Hilbert space.
 -/
 
 noncomputable section
@@ -170,6 +173,33 @@ theorem numberReadout_eq_zero_iff (s : ℂ) (f : Core) :
   · rintro rfl
     exact map_zero _
 
+/-- Opposite complex exponents give an explicit left inverse on finite-support
+sections; every positive number weight is nonzero. -/
+theorem numberReadout_neg_comp (s : ℂ) :
+    (numberReadout (-s)).comp (numberReadout s) = LinearMap.id := by
+  ext f p
+  simp only [LinearMap.comp_apply, numberReadout_coefficient,
+    LinearMap.id_apply, neg_neg]
+  rw [← mul_assoc, ← Complex.cpow_add _ _ (numberValue_ne_zero p)]
+  simp
+
+/-- The same explicit inverse is also a right inverse. -/
+theorem numberReadout_comp_neg (s : ℂ) :
+    (numberReadout s).comp (numberReadout (-s)) = LinearMap.id := by
+  simpa only [neg_neg] using numberReadout_neg_comp (-s)
+
+/-- Algebraic equivalence of the polynomial core for every complex exponent.
+The inverse is exactly `numberReadout (-s)`, without a completion or boundedness
+claim. -/
+def numberReadoutEquiv (s : ℂ) : Core ≃ₗ[ℂ] Core :=
+  { numberReadout s with
+    invFun := numberReadout (-s)
+    left_inv := fun f => LinearMap.congr_fun (numberReadout_neg_comp s) f
+    right_inv := fun f => LinearMap.congr_fun (numberReadout_comp_neg s) f }
+
+theorem numberReadout_bijective (s : ℂ) : Function.Bijective (numberReadout s) :=
+  (numberReadoutEquiv s).bijective
+
 theorem return_numberReadout (s : ℂ) :
     returnMap.comp (numberReadout s) = (numberReadout s).comp returnMap := by
   apply Finsupp.lhom_ext
@@ -190,6 +220,51 @@ theorem history_readout_zero_iff (s : ℂ) (f : Core) :
   have h := history_eigenmatching_iff returnMap (numberReadout s) return_fourth 0 f
   simp only [zero_smul] at h
   exact h.trans (numberReadout_eq_zero_iff s f)
+
+/-- The negative-exponent history readout inverts the positive-exponent
+readout on ALL four-slot histories, including histories not yet matched. -/
+theorem historyReadout_neg_comp (s : ℂ) :
+    (lift returnMap (numberReadout (-s))).comp
+      (lift returnMap (numberReadout s)) = LinearMap.id := by
+  rw [← lift_comp _ _ _ return_fourth, numberReadout_neg_comp,
+    lift_id _ return_fourth]
+
+theorem historyReadout_comp_neg (s : ℂ) :
+    (lift returnMap (numberReadout s)).comp
+      (lift returnMap (numberReadout (-s))) = LinearMap.id := by
+  simpa only [neg_neg] using historyReadout_neg_comp (-s)
+
+/-- Explicit algebraic automorphism of the entire four-slot history carrier. -/
+def historyReadoutEquiv (s : ℂ) : History Core ≃ₗ[ℂ] History Core :=
+  { lift returnMap (numberReadout s) with
+    invFun := lift returnMap (numberReadout (-s))
+    left_inv := fun x => LinearMap.congr_fun (historyReadout_neg_comp s) x
+    right_inv := fun x => LinearMap.congr_fun (historyReadout_comp_neg s) x }
+
+theorem historyReadout_bijective (s : ℂ) :
+    Function.Bijective (lift returnMap (numberReadout s)) :=
+  (historyReadoutEquiv s).bijective
+
+/-- The readout both preserves and reflects four-link reproductive matching.
+Applying the same theorem at `-s` gives preservation by its explicit inverse. -/
+theorem history_readout_matching_iff (s : ℂ) (x : History Core) :
+    advance returnMap (lift returnMap (numberReadout s) x) =
+      lift returnMap (numberReadout s) x ↔ advance returnMap x = x := by
+  rw [advance_lift _ _ return_fourth]
+  exact (historyReadout_bijective s).injective.eq_iff
+
+/-- Every matched history has a unique matched preimage, supplied explicitly
+by the opposite-exponent readout. -/
+theorem history_readout_unique_matched_preimage (s : ℂ) (x : History Core)
+    (hx : advance returnMap x = x) :
+    ∃! y : History Core, advance returnMap y = y ∧
+      lift returnMap (numberReadout s) y = x := by
+  refine ⟨lift returnMap (numberReadout (-s)) x, ?_, ?_⟩
+  · exact ⟨(history_readout_matching_iff (-s) x).mpr hx,
+      LinearMap.congr_fun (historyReadout_comp_neg s) x⟩
+  · intro y hy
+    apply (historyReadout_bijective s).injective
+    exact hy.2.trans (LinearMap.congr_fun (historyReadout_comp_neg s) x).symm
 
 open Matrix Drk.FPL.CompactCubicSections Drk.FPL.KernelJetCarrier
 open Drk.FPL.GlobalReturnSuccessor Drk.FPL.IntrinsicPhaseSuccessor

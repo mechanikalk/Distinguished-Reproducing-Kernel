@@ -1,0 +1,246 @@
+{
+  "status": "passed",
+  "arithmetic": "exact integers and rational polynomial coefficients only",
+  "total_checks": 1526,
+  "checks": {
+    "affine_basis_conjugacy_constant_component": 99,
+    "affine_basis_conjugacy_linear_component": 99,
+    "affine_correct_euler_product_normalization": 24,
+    "affine_correct_normalized_denominator_product": 24,
+    "affine_denominator_normalization_identity": 24,
+    "affine_finite_pochhammer_identity": 24,
+    "affine_first_order_newton_coefficient_recurrence": 24,
+    "affine_newton_primary_product_formula": 27,
+    "all_tested_newton_leading_coefficient_formula": 48,
+    "arbitrary_newton_step_coefficient_identity": 104,
+    "binomial_product_basis_expansion": 324,
+    "canonical_moment_newton_reconstruction": 48,
+    "canonical_step_newton_reconstruction": 48,
+    "correct_low_degree_moment_rows": 1,
+    "correct_triangular_flux_polynomial_identity": 48,
+    "direct_arithmetic_prefix_recovered_initial_stiffness": 6,
+    "direct_arithmetic_prefix_same_casimir_distinct_stiffness": 2,
+    "direct_arithmetic_prefix_stiffness_parameter_dependence": 2,
+    "direct_signed_arithmetic_prefix_not_positive_stiffness": 1,
+    "forward_triangular_coefficient_reconstruction": 48,
+    "fourth_newton_coefficient_rational_profiles": 6,
+    "generic_symbolic_fourth_newton_coefficient": 1,
+    "incorrect_euler_normalization_counterexample": 1,
+    "nonaffine_nested_product_counterexample": 1,
+    "nonlinear_degree_support_counterexample": 1,
+    "nonlinear_stiffness_exact_basis_action": 324,
+    "stiffness_recovered_from_leading_coefficients": 48,
+    "subtractive_moment_formula_counterexample": 1,
+    "weighted_binomial_moment_identity": 117,
+    "zero_stiffness_totalized_division_guard_counterexample": 1
+  },
+  "bounds": {
+    "canonical_response_degree": 8,
+    "weighted_binomial_n": 12,
+    "nonlinear_basis_m_and_k": 5
+  },
+  "profiles": [
+    {
+      "name": "native",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "name": "affine_rational",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "3/2",
+        "11/4",
+        "4",
+        "21/4",
+        "13/2",
+        "31/4",
+        "9",
+        "41/4"
+      ]
+    },
+    {
+      "name": "affine_slope_two",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ]
+    },
+    {
+      "name": "quadratic",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "2",
+        "4",
+        "8",
+        "14",
+        "22",
+        "32",
+        "44",
+        "58"
+      ]
+    },
+    {
+      "name": "front_step",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "3",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "name": "staircase",
+      "degree_bound": 8,
+      "stiffness_prefix": [
+        "2",
+        "3",
+        "5",
+        "6",
+        "8",
+        "9",
+        "11",
+        "12"
+      ]
+    }
+  ],
+  "correct_moment_rows": [
+    [
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      6,
+      8,
+      3
+    ],
+    [
+      10,
+      20,
+      15,
+      4
+    ]
+  ],
+  "generic_b4": "mu*(mu^3+(3a+5b+7c-15d)*mu^2+(12ab+21ac+27bc-45ad-75bd+60cd)*mu+60*(abc-3abd+3acd-bcd))/(120abcd)",
+  "nonlinear_mode_formula": "L_choose(d,m) choose(d,k+1) = sum_{j=max(m,k)}^{m+k} (j+2)*choose(j,m)*choose(m,j-k)*choose(d,j)",
+  "correct_euler_normalization": "b_(k+1)=(-1)^k*mu*h^k*k!*E_k/(2*D_k)=(-1)^k*mu*h^k*E_k/(2*(k+1)*P_k), D_k=prod_{j=0}^k(A+jh), P_k=D_k/(k+1)!",
+  "counterexamples": {
+    "subtractive_moment_formula": {
+      "N": 1,
+      "k": 1,
+      "actual": 2,
+      "proposed": 1
+    },
+    "nonlinear_mode_support": {
+      "m": 2,
+      "k": 2,
+      "actual_coefficients": [
+        {
+          "degree": 2,
+          "coefficient": 4
+        },
+        {
+          "degree": 3,
+          "coefficient": 30
+        },
+        {
+          "degree": 4,
+          "coefficient": 36
+        }
+      ]
+    },
+    "incorrect_euler_normalization": {
+      "A": 3,
+      "h": 1,
+      "k": 1,
+      "mu": 1,
+      "actual": "-1/36",
+      "proposed": "-1/108"
+    },
+    "nonaffine_nested_product": {
+      "stiffness_prefix": [
+        2,
+        4,
+        8
+      ],
+      "mu": 6,
+      "b2": "0",
+      "b3": "-3/8"
+    },
+    "zero_stiffness": {
+      "a0": 0,
+      "totalized_v1": 0,
+      "actual_b1": -1,
+      "unguarded_mu_div_2a0": 0
+    }
+  },
+  "direct_arithmetic_prefix_tests": [
+    {
+      "epsilon": 1,
+      "z": 2,
+      "casimir": "8",
+      "recovered_a0": "36"
+    },
+    {
+      "epsilon": 1,
+      "z": 3,
+      "casimir": "24",
+      "recovered_a0": "324"
+    },
+    {
+      "epsilon": 1,
+      "z": -1,
+      "casimir": "8",
+      "recovered_a0": "4/3"
+    },
+    {
+      "epsilon": -1,
+      "z": 2,
+      "casimir": "8",
+      "recovered_a0": "-36"
+    },
+    {
+      "epsilon": -1,
+      "z": 3,
+      "casimir": "24",
+      "recovered_a0": "-324"
+    },
+    {
+      "epsilon": -1,
+      "z": -1,
+      "casimir": "8",
+      "recovered_a0": "-4/3"
+    }
+  ],
+  "scope": [
+    "The generic b4 identity is checked symbolically after clearing stiffness denominators.",
+    "Affine basis identities are checked separately in the A and h coefficients; the primary and normalized product formulas are exact polynomial identities through the stated degree for the three rational affine profiles.",
+    "Nonlinear basis action tests certify the displayed finite degree cases; the all-degree identity has a separate combinatorial derivation.",
+    "The raw odd/beta prefix test rejects only direct prefix identification with one parameter-independent stiffness after the explicitly provisional mu=4z(z-1) substitution. It does not derive that substitution, an arithmetic endpoint condition, or an exclusion of all arithmetic realizations.",
+    "These diagnostics do not assert that deformed stiffness is selected by the DRK."
+  ]
+}

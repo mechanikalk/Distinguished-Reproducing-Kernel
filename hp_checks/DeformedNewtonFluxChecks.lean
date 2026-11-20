@@ -1,0 +1,12 @@
+import HilbertPolya.DeformedNewtonFlux
+open HilbertPolya.DeformedNewtonFlux
+#print axioms weighted_choose_sum
+#print axioms binomialTransform_difference
+#print axioms projectorMomentSum_binomialTransform
+#print axioms newtonFlux_iff_recurrence
+#print axioms deformedNewtonCoeff_flux
+#print axioms newtonDifference_split
+#print axioms next_coefficient_of_flux
+#print axioms newtonFlux_unique
+#print axioms normalized_flux_iff_actual_coefficients
+#print axioms stiffness_of_newtonFlux

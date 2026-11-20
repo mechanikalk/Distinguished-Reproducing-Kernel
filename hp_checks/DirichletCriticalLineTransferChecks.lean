@@ -1,0 +1,12 @@
+import HilbertPolya.DirichletCriticalLineTransfer
+
+open HilbertPolya.DirichletCriticalLineTransfer HilbertPolya.OneEdgeArithmeticFit
+
+#print axioms dirichletStrip_iff_gramBalance
+#print axioms gaussianZetaProduct_zero_re
+#print axioms gaussianZetaProduct_zero_geometry
+#print axioms gaussianZetaProduct_zero_one_edge_iff
+#print axioms gaussianZetaProduct_zero_unique_one_edge_fit
+#print axioms one_edge_zero_iff_stiffness
+#print axioms existsUnique_positive_one_edge_fit
+#print axioms fixed_one_edge_zero_iff_abs_height

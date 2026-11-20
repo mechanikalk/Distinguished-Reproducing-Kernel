@@ -1,0 +1,20 @@
+import HilbertPolya.DirectArithmeticStiffness
+open HilbertPolya.DirectArithmeticStiffness
+#print axioms normalizedOddPartial_zero
+#print axioms normalizedBetaPartial_zero
+#print axioms normalizedOddPartial_one
+#print axioms normalizedBetaPartial_one
+#print axioms diagonalReadoutSum_eq_normalizedOdd
+#print axioms diagonalReturnReadoutSum_eq_normalizedBeta
+#print axioms casimir_two_eq_casimir_neg_one
+#print axioms normalizedOddPartial_one_values
+#print axioms normalizedBetaPartial_one_values
+#print axioms direct_odd_stiffness_formula
+#print axioms direct_beta_stiffness_formula
+#print axioms direct_odd_stiffness_at_two_and_neg_one
+#print axioms direct_beta_stiffness_at_two_and_neg_one
+#print axioms direct_odd_stiffness_not_parameter_independent
+#print axioms direct_beta_stiffness_not_parameter_independent
+#print axioms odd_first_prefix_not_casimir_function
+#print axioms beta_first_prefix_not_casimir_function
+#print axioms no_fixed_stiffness_for_direct_odd_or_beta

@@ -1,7 +1,8 @@
 import HilbertPolya.DiagonalDirichletBridge
 import HilbertPolya.DualFaceBinomialBridge
 import HilbertPolya.NoncompactMomentResolvent
-import HilbertPolya.SkewScaleQuadratic
+import HilbertPolya.DeformedProjectorHardy
+import HilbertPolya.EndpointTransportSuppliers
 
 /-!
 Native completed-readout certificates and the existing spectral interfaces.
@@ -14,10 +15,12 @@ supplies unitary four-channel transport with fourth power equal to identity.
 The moment and quotient also satisfy the reflection/conjugation predicate;
 these symmetries alone do not assert energy admission at their zeros.
 
-The general completed-readout wrappers retain their explicit balanced-defect
-or positive-metric skew-matching inputs. They derive energy from those inputs,
-not from a scalar zero or the completed-readout symmetries alone. No arithmetic
-readout is identified with the native endpoint functions here.
+The endpoint certificates derive their energy and transport properties from
+the calculated endpoint equation. Obsolete wrappers with independently supplied
+packet adjointness, cycle unitarity or weak matching have been removed. The
+shared algebraic assembly in DiagonalDirichletBridge receives energy proved
+inside these endpoint theorems. No arithmetic readout is identified with the
+native endpoint functions here.
 -/
 
 noncomputable section
@@ -41,7 +44,7 @@ open HilbertPolya.DualFaceBinomialBridge
 open HilbertPolya.NoncompactChristoffelDarboux
 open HilbertPolya.NoncompactSpectralResidues
 open HilbertPolya.NoncompactMomentResolvent
-open HilbertPolya.SkewScaleQuadratic
+open HilbertPolya.DeformedProjectorHardy
 
 /-- For every degree `d : ℕ`, the composite noncompact response
 `s ↦ projectorResponse (casimir s) d` is a `CompletedReadout`: it is invariant
@@ -138,12 +141,8 @@ fourth power equal to the identity. -/
 theorem four_channel_of_projectorResponse_zero (N : ℕ) (s : ℂ)
     (hz : projectorResponse (casimir s) (N + 1) = 0) :
     casimirCycleMatrix s ^ 4 = 1 ∧
-      (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 := by
-  obtain ⟨_, hs0, hs1, _⟩ :=
-    pole_and_threshold_free_of_projectorResponse_zero N s hz
-  have hr := (critical_line_of_projectorResponse_zero true N s hz).1
-  exact ⟨casimirCycleMatrix_fourth_eq_one s hs0 hs1,
-    (casimirCycleMatrix_unitary_iff_critical_line s hs0 hs1).mpr hr⟩
+      (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 :=
+  EndpointTransportSuppliers.four_channel_of_native_endpoint N s hz
 
 /-- Complete finite endpoint certificate, extending the existing spectral
 package with pole exclusions and unitary four-cycle closure while preserving
@@ -187,56 +186,61 @@ theorem spectral_zero_of_momentProduct_binomial_zero
     spectral_zero_of_projectorResponse_zero compact N s hzero
   exact ⟨hr, hi, href, hpos, hderiv, hbal, hjet_ne, hjet_eig⟩
 
-/-- The explicit conjugate-balanced defect data supply the energy certificate:
-if `Xi` is a `CompletedReadout` and `R * J - J * casimirCycleMatrix s = Xi s • E`
-for a conjugate-antipodal balanced frame `J`, then `Xi s = 0` (away from the
-poles `0, 1` and threshold `1/2`) internally supplies four-channel unitarity
-and `AdmitsPositiveEnergy (casimir s)`. -/
-theorem spectral_zero_of_conjugate_balanced_defect {Xi : ℂ → ℂ}
-    (hXi : CompletedReadout Xi)
-    (G R J E : Matrix (Fin 4) (Fin 4) ℂ)
-    (s : ℂ) (hs0 : s ≠ 0) (hs1 : s ≠ 1) (hthreshold : s ≠ 1 / 2)
-    (hHerm : G.IsHermitian)
-    (hG : antipodalSwap.conjTranspose * G * antipodalSwap = G)
-    (hreal : conjMatrix G = G)
-    (hJ : antipodalSwap * conjMatrix J = J * antipodalSwap)
-    (hweight : (J.conjTranspose * G * J) 0 0 ≠ 0)
-    (hR : R.conjTranspose * G * R = G)
-    (hdefect : R * J - J * casimirCycleMatrix s = Xi s • E)
-    (hzero : Xi s = 0) :
-    s.re = 1 / 2 ∧ s.im ≠ 0 ∧ 1 - s = star s ∧ Xi (1 - s) = 0 ∧
-      Xi (star s) = 0 ∧ kernelScaleJet s ≠ 0 ∧
-      responseHamiltonian (kernelScaleJet s) = (s.im : ℂ) • kernelScaleJet s := by
-  have hmetric : (casimirCycleMatrix s).conjTranspose * casimirCycleMatrix s = 1 :=
-    unitary_of_conjugate_balanced_zero_defect G R J E
-      (casimirChannel s) (casimirReciprocalChannel s) (Xi s)
-      hHerm hG hreal hJ hweight hR hdefect hzero
-  exact spectral_zero_of_four_channel_metric hXi s hzero hs0 hs1 hthreshold hmetric
+private theorem deformedPair_conj (a : ℕ → ℝ) (μ : ℂ) (d : ℕ) :
+    deformedPair a (star μ) d = star (deformedPair a μ d) := by
+  induction d with
+  | zero => simp [deformedPair, Prod.star_def]
+  | succ d ih =>
+    simp only [deformedPair]
+    rw [ih]
+    simp [deformedStep, Prod.star_def]
 
-/-- The explicit positive metric, skew-adjointness and weak-match data supply
-the energy certificate: if `Xi` is a `CompletedReadout` and at `Xi s = 0` the Casimir parameter `casimir s`
-weakly matches a non-stationary vector `v` (`D.mulVec v ≠ 0`) of a `G`-skew-adjoint
-scale generator `D`, then `AdmitsPositiveEnergy (casimir s)` is derived internally
-and `s` lies strictly on the critical line with real eigenmode `s.im`. -/
-theorem spectral_zero_of_skew_weak_match
-    {n : Type*} [Fintype n] [DecidableEq n] {Xi : ℂ → ℂ}
-    (compact : Bool) (hXi : CompletedReadout Xi)
-    (G D : Matrix n n ℂ) (hG : G.PosDef)
-    (hskew : D.conjTranspose * G = -(G * D))
-    (s : ℂ) (v : n → ℂ) (hDv : D.mulVec v ≠ 0)
-    (hzero : Xi s = 0)
-    (hmatch : skewWeakResidual G D (casimir s) v = 0) :
-    s.re = 1 / 2 ∧ s.im ≠ 0 ∧ 1 - s = star s ∧ Xi (1 - s) = 0 ∧
-      Xi (star s) = 0 ∧
-      AdmitsPositiveEnergy (casimir s) ∧
-      nativePullbackGram compact s 2 2 = nativePullbackGram compact s 0 0 ∧
-      kernelScaleJet s ≠ 0 ∧
-      responseHamiltonian (kernelScaleJet s) = (s.im : ℂ) • kernelScaleJet s := by
-  obtain ⟨hpos, _, _, hbal, _, _⟩ :=
-    critical_line_and_frame_balance_of_skew_weak_match compact G D hG hskew s v hDv hmatch
-  obtain ⟨hr, hi, href, hz1, hz2, hjet_ne, hjet_eig⟩ :=
-    spectral_zero_on_critical_line hXi s hzero hpos
-  exact ⟨hr, hi, href, hz1, hz2, hpos, hbal, hjet_ne, hjet_eig⟩
+/-- Real stiffness profiles preserve complex conjugation coefficientwise. -/
+theorem deformedResponse_conj (a : ℕ → ℝ) (μ : ℂ) (d : ℕ) :
+    deformedResponse a (star μ) d = star (deformedResponse a μ d) := by
+  exact congrArg Prod.fst (deformedPair_conj a μ d)
+
+/-- Reflection/conjugation of the deformed endpoint follows from the same
+Casimir coordinate; it does not require the stiffness growth inequalities. -/
+theorem deformedResponse_casimir_is_completedReadout (a : ℕ → ℝ) (d : ℕ) :
+    CompletedReadout (fun z => deformedResponse a (casimir z) d) where
+  functional z := by rw [casimir_is_completedReadout.functional z]
+  conjugate z := by
+    rw [casimir_is_completedReadout.conjugate z, deformedResponse_conj]
+
+/-- A zero of a deformed endpoint in the specified Hardy growth class
+supplies positive energy and the unitary four-channel certificate. The
+growth conditions describe the deformation class, not a new DRK axiom. -/
+theorem spectral_certificate_of_deformedResponse_zero
+    (compact : Bool) (a : ℕ → ℝ) (ha0 : 1 < a 0)
+    (hstep : ∀ d, 1 ≤ a (d + 1) - a d) (N : ℕ) (z : ℂ)
+    (hz : deformedResponse a (casimir z) (N + 1) = 0) :
+    z.re = 1 / 2 ∧ z.im ≠ 0 ∧ 1 - z = star z ∧
+      AdmitsPositiveEnergy (casimir z) ∧
+      deformedResponse a (casimir (1 - z)) (N + 1) = 0 ∧
+      deformedResponse a (casimir (star z)) (N + 1) = 0 ∧
+      casimirCycleMatrix z ^ 4 = 1 ∧
+      (casimirCycleMatrix z).conjTranspose * casimirCycleMatrix z = 1 ∧
+      nativePullbackGram compact z 2 2 = nativePullbackGram compact z 0 0 ∧
+      kernelScaleJet z ≠ 0 ∧
+      responseHamiltonian (kernelScaleJet z) = (z.im : ℂ) • kernelScaleJet z := by
+  obtain ⟨hr, _, hpos, hbal, _, _⟩ :=
+    critical_line_of_deformedResponse_zero compact a ha0 hstep N z hz
+  obtain ⟨_, hi, href, hreflect, hconj, hjet, heigen⟩ :=
+    spectral_zero_on_critical_line
+      (deformedResponse_casimir_is_completedReadout a (N + 1)) z hz hpos
+  have hz0 : z ≠ 0 := by
+    intro h
+    rw [h] at hr
+    norm_num at hr
+  have hz1 : z ≠ 1 := by
+    intro h
+    rw [h] at hr
+    norm_num at hr
+  exact ⟨hr, hi, href, hpos, hreflect, hconj,
+    casimirCycleMatrix_fourth_eq_one z hz0 hz1,
+    (casimirCycleMatrix_unitary_iff_critical_line z hz0 hz1).mpr hr,
+    hbal, hjet, heigen⟩
 
 end HilbertPolya.CompletedReadoutBridge
 

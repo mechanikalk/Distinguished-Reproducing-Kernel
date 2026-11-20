@@ -1,0 +1,11 @@
+import HilbertPolya.DeformedNewtonCoefficients
+open HilbertPolya.DeformedNewtonCoefficients
+#print axioms deformedNewtonCoeff_eq_inverse_sum
+#print axioms deformedNewtonCoeff_zero
+#print axioms deformedNewtonCoeff_one
+#print axioms deformedResponse_two
+#print axioms deformedNewtonCoeff_two
+#print axioms deformedResponse_three
+#print axioms deformedNewtonCoeff_three
+#print axioms third_coefficient_at_second_root
+#print axioms third_shares_second_root_iff

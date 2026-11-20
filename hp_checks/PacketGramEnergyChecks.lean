@@ -11,3 +11,4 @@ import HilbertPolya.PacketGramEnergy
 #print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_adjoint_iff
 #print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_adjoint_iff_frequency
 #print axioms HilbertPolya.PacketGramEnergy.positive_energy_of_native_packet_gram_adjoint
+#print axioms HilbertPolya.PacketGramEnergy.nativePacketGram_not_adjoint_at_first_endpoint

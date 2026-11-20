@@ -128,4 +128,18 @@ theorem positive_energy_of_native_packet_gram_adjoint (s : ℂ)
   exact positive_energy_of_fixed_gram_adjoint _ _ _
     native_weights_pos.1 native_weights_pos.2 hadj
 
+/-- The first native endpoint has Casimir value `-6` (identified in
+`NoncompactBoundaryZeros.projectorResponse_one_zero_iff`). Its required
+energy weight is `5/4`, which differs from this fixed packet's `1489/3136`.
+Thus native endpoint admission cannot universally supply adjointness in
+this particular fixed Gram matrix. No endpoint-module import is needed
+for the exact matrix obstruction. -/
+theorem nativePacketGram_not_adjoint_at_first_endpoint :
+    ¬ (generalHamiltonian (-6)).conjTranspose * nativePacketGram =
+      nativePacketGram * generalHamiltonian (-6) := by
+  rw [nativePacketGram_formula,
+    fixed_gram_adjoint_iff _ _ _ (ne_of_gt native_weights_pos.2),
+    native_energy_weight_eq, energyAdjoint_iff]
+  norm_num
+
 end HilbertPolya.PacketGramEnergy

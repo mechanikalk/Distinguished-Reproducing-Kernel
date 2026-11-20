@@ -4,6 +4,8 @@ HILBERT-POLYA RESEARCH COPY
 This checkout keeps the final paper's Lean sources intact and places research
 extensions in HilbertPolya/, with their checks in hp_checks/ and calculations
 in notes/. The manuscript and the parent Lean tree are not changed here.
+The companion paper outline is notes/paper-outline.txt; it maps the main
+results to their Lean declarations and includes the explicit readout inverses.
 
 Baseline
 --------
@@ -34,9 +36,12 @@ The following independent calculations remain:
   calculated without assigning a spectral formula to those entries.
 * Full four-slot histories, history projections, changing-frame transport,
   and exact finite coupled return/boost matrices.
-* Shifted number energy on those same histories. Its complex-power readout
-  remains injective, while an actual compact packet has an exactly zero
-  scalar trace and an invertible readout operator. The completed diagonal
+* Shifted number energy on those same histories. For every complex s, its
+  power readout W_s is an algebraic automorphism of the polynomial core,
+  with explicit inverse W_(-s). Its four-slot history lift is also an
+  automorphism; it preserves and reflects matching, and supplies the unique
+  matched preimage. An actual compact packet has an exactly zero scalar
+  trace and an invertible readout operator. The completed diagonal
   carrier gives a cosine spectral characteristic whose logarithmic
   coefficients are the even values of the zeta readout; the analytic
   calculation is in notes/shifted-number-reproductive-matching.txt.
@@ -219,8 +224,8 @@ The following independent calculations remain:
   endpoint simplicity and four-marker Gram balance without a separate hpos
   argument. The extended certificate supplies all pole/threshold exclusions,
   four-channel unitarity and fourth-power identity directly from the same zero. The binomial formula inherits the same certificate by equality.
-  General readout wrappers connect the existing conjugate-balanced defect
-  and skew weak-match suppliers while retaining their explicit inputs. See
+  Unused generic-readout wrappers with external adjointness, cycle-metric,
+  balanced-defect or weak-matching inputs have been removed. See
   notes/completed-readout-bridge.txt for the complete premise flow.
 
 * NoncompactRegularResolvent removes the zero-Casimir division by summing
@@ -233,6 +238,74 @@ The following independent calculations remain:
   Initial-value uniqueness also proves homogeneous Dirichlet uniqueness away
   from the endpoint spectrum. See notes/noncompact-regular-resolvent.txt for
   these identities, finite-index scope and the corrected step coefficient.
+
+* DeformedProjectorHardy retains the native rank metric while allowing real
+  stiffness profiles a_0>1 and a_(d+1)-a_d>=1. Exact finite Hardy and Green
+  identities place every deformed endpoint root in real Casimir mu<-1,
+  giving critical-line location and positive response energy. The native
+  profile and Newton coefficients are recovered exactly. These inequalities
+  define a sufficient deformation class; they do not select an arithmetic
+  profile from the datum.
+* DeformedNewtonCoefficients calculates the corrected first Newton
+  coefficients and the first root-sharing constraint. Arbitrary profiles
+  do not retain the native nested product. The general continuant formula
+  is derived analytically in notes/deformed-projector-hardy.txt.
+* NoncompactRiccatiResolvent derives finite response-ratio, pivot and
+  reciprocal-pivot recurrences, together with recovery of stiffness from
+  the response's moment/flux ratio. One fixed profile requires that ratio
+  to be independent of the spectral parameter. CompletedReadoutBridge now
+  supplies the unitary four-cycle and formal eigenjet certificate at the
+  deformed endpoint zeros. The new diagnostic script has 909 exact checks
+  across six profiles through endpoint degree 8.
+* DeformedBinomialBridge formalizes the affine-stiffness binomial operator
+  conjugacy and all-degree product formula, identifies the product with
+  the actual deformed Newton coefficients, and transfers the finite
+  endpoint critical-line theorem. DeformedNewtonFlux gives the exact
+  triangular Newton moment system, retaining the correct coefficient
+  (k+1)*choose(N+2,k+2). The full flux equations characterize the response.
+  See notes/deformed-binomial-bridge.txt for the formal results, corrected
+  factorial normalization, general mode calculations and a direct test of
+  raw odd/beta partial sums as proposed response endpoints.
+* DeformedLeadingStiffness gives a bijection between positive profiles and
+  normalized positive leading-coefficient sequences, with exact Hardy ratio
+  conditions. DeformedResponsePolynomial identifies those scalars with the
+  genuine all-degree polynomial coefficients of the existing responses and
+  Newton functions, including degree, evaluation and normalization laws.
+  These leading data do not replace the full lower-coefficient flux equations.
+* DirectArithmeticStiffness formally rules out the direct odd/beta prefix
+  identification: equal Casimir values at z=2 and z=-1 produce unequal
+  prefixes and reconstructed stiffnesses. CompletedCasimirDescent proves
+  that reflection symmetry gives a unique function of the Casimir, preserving
+  conjugation and normalization. It assumes no analyticity or positivity.
+  See notes/deformed-leading-stiffness.txt for the precise matching boundary
+  and exact counterexamples to degree-only or Taylor-truncation identification.
+* PositiveStiffnessEnergy removes the growth premise for strict finite edge
+  energy, negative real Casimir roots and critical-line location of nonreal
+  pullback roots. Positivity is needed only on the finite edges being used.
+  SquareIncrementStiffness supplies unrestricted real coordinates for the
+  base-at-least-two Hardy subclass and, with an exponential base, the entire
+  strict Hardy class. Both coverage statements are exact equivalences.
+  UnconditionalStiffnessHardy collects the full nonreal spectral certificate,
+  positive-leading-sequence wrappers and exact real-root/threshold examples.
+  See notes/positive-stiffness-energy.txt for the two distinct conclusions
+  and the difference between finite edge energy and response-band energy.
+
+* EndpointTransportSuppliers calculates G_s=diag(Im(s)^2,1), Hamiltonian
+  adjointness, scale skew-adjointness, nonstationarity, weak Casimir matching
+  and unitary four-channel transport from the same native endpoint zero.
+  Its coefficient vector embeds as the already defined kernelScaleJet.
+  Positive-stiffness nonreal endpoints inherit the same construction. The
+  fixed packet Gram is separately proved incompatible with the first native
+  endpoint, clarifying why its old adjointness wrapper was retired. See
+  notes/endpoint-transport-premises.txt for the remaining generic hypotheses.
+
+* DirichletCriticalLineTransfer proves Gram balance on both faces at all
+  strip zeros of the Gaussian product from Dirichlet GRH. OneEdgeArithmeticFit
+  determines the unique first stiffness at each height. The companion file
+  extensions/ArithmeticRootClosure.lean applies the released RH and Dirichlet
+  GRH statements as explicit hypotheses in the earlier paper's root model.
+  See notes/arithmetic-closure-from-dirichlet-grh.txt for the Weil form and
+  the obstruction for the fixed radial Casimir.
 
 Notes distinguish algebra proved in Lean, analytical calculations, and finite
 or numerical diagnostics. No arithmetic zero-to-spectrum theorem is supplied

@@ -1,0 +1,20 @@
+import HilbertPolya.DeformedResponsePolynomial
+open HilbertPolya.DeformedResponsePolynomial
+#print axioms responsePolynomial_zero
+#print axioms responsePolynomial_one
+#print axioms responsePolynomial_succ_succ
+#print axioms eval_responsePolynomial
+#print axioms natDegree_responsePolynomial_le
+#print axioms coeff_responsePolynomial_top
+#print axioms newtonPolynomial_zero
+#print axioms eval_newtonPolynomial
+#print axioms natDegree_newtonPolynomial_le
+#print axioms coeff_newtonPolynomial_top
+#print axioms natDegree_responsePolynomial
+#print axioms natDegree_newtonPolynomial
+#print axioms leadingCoeff_responsePolynomial
+#print axioms leadingCoeff_newtonPolynomial
+#print axioms stiffness_from_actual_leadingCoeff
+#print axioms responsePolynomial_eval_zero
+#print axioms newtonPolynomial_eval_zero
+#print axioms coeff_newtonPolynomial_zero

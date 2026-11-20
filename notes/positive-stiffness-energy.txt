@@ -1,0 +1,136 @@
+POSITIVE STIFFNESS WITHOUT GROWTH, AND SQUARE COORDINATES FOR HARDY PROFILES
+2026-10-26
+
+The two proposed results
+------------------------
+Both routes in the attachment have valid finite versions. The first removes
+the growth requirement by weakening the conclusion to negative real Casimir,
+then restores the critical-line conclusion for nonreal pullback parameters.
+The second gives unrestricted real coordinates for a class that already
+satisfies the stronger Hardy inequalities. They are different statements,
+and neither changes the native recurrence or its finite endpoint condition.
+
+1. Positive stiffness alone
+----------------------------
+For N>=0, take a real profile a with a_d>0 for 0<=d<=N. Define
+
+  E_a(v)=sum_{d=0}^N (d+1)(d+2)a_d |v_(d+1)-v_d|^2,
+  M(v)=sum_{d=0}^N (d+1)|v_d|^2.
+
+If v_(N+1)=0 and v is nonzero on 0..N, then E_a(v)>0. Indeed zero energy
+would force every edge difference to vanish, so all entries equal the zero
+exterior entry. No assumption on a_0 relative to one and no condition on
+a_(d+1)-a_d occurs in this argument.
+
+The exact integration-by-parts identity for a weak Casimir match is
+
+  -E_a(v)-mu M(v)=0.
+
+Since M(v)>0, it follows that mu=-E_a(v)/M(v) is real and negative. The
+canonical endpoint response has v_0=1 and satisfies the weak match, so every
+zero of deformedResponse a mu (N+1) has mu.im=0 and mu.re<0.
+
+PositiveStiffnessEnergy proves these statements both with local positivity
+on d<=N and with global positivity. It also proves the canonical recurrence
+and weak residual with only local positivity; coefficients beyond the
+finite interval need satisfy no condition.
+
+2. Pulling back by the Casimir
+------------------------------
+Write z=x+iy and mu=4z(z-1). Reality of mu says
+
+  4(2x-1)y=0.
+
+If y is nonzero, then x=1/2. If y=0, negativity of mu says 0<x<1.
+Consequently every endpoint pullback root lies in the open critical strip,
+and every nonreal one lies on its middle line. No Hardy growth premise is
+needed for either assertion.
+
+At the nonreal roots, mu=-1-4y^2<-1. The existing positive response-band
+energy, conjugate-reflection, unitary four-channel cycle, native Gram
+balance and formal Hamiltonian eigenjet results therefore all apply.
+UnconditionalStiffnessHardy supplies their combined finite certificate.
+It also applies the positive-only theorem to inducedStiffness alpha for
+any positive leading sequence alpha, without Hardy ratio inequalities.
+
+The distinction between the two positive energies is essential:
+
+  positive finite Jacobi edge energy -> mu<0;
+  positive two-component response-band metric <-> mu<-1 (mu real).
+
+At an endpoint of a positive profile, the response-band positive metric
+exists exactly when z is nonreal. This equivalence is proved in Lean.
+
+An exact boundary example is the constant profile a_d=3/8 at N=0:
+
+  v_1(mu)=1+mu/(2a_0)=1+4mu/3,
+  mu=-3/4,
+  z=1/4 or 3/4.
+
+Both pullback roots are real, in the strip, and off its middle line. The
+profile has strictly positive stiffness, but the response-band positive
+metric does not exist there. The constant profile a_d=1/2 gives the
+threshold mu=-1 and z=1/2, also without a positive response-band metric.
+Both examples are Lean theorems. They explain exactly why nonrealness
+cannot simply be deleted from the positive-only theorem.
+
+3. Square coordinates with no inequalities on their inputs
+----------------------------------------------------------
+For any real sequence sigma define
+
+  S_sigma(d)=d+2+sum_{j=0}^d sigma_j^2.
+
+Then S_sigma(0)=2+sigma_0^2>1 and
+
+  S_sigma(d+1)-S_sigma(d)=1+sigma_(d+1)^2>=1.
+
+Thus every finite endpoint zero for S_sigma has x=1/2 and y!=0 and carries
+the full existing spectral certificate. There is no positivity, initial
+bound, growth or nonrealness hypothesis on sigma; the endpoint-zero
+condition remains the input to the certificate.
+
+SquareIncrementStiffness proves the exact image of this construction:
+
+  exists sigma, S_sigma=a
+    iff a_0>=2 and every a_(d+1)-a_d>=1.
+
+An inverse is sigma_0=sqrt(a_0-2) and
+sigma_(d+1)=sqrt(a_(d+1)-a_d-1). Sign choices of sigma do not affect S.
+The coordinate sequence (1,0,0,...) recovers the native profile d+3.
+
+To cover the entire strict Hardy class, including 1<a_0<2, the same module
+also defines
+
+  T_(c,sigma)(d)=d+1+exp(c)+sum_{j=0}^{d-1} sigma_j^2.
+
+For arbitrary real c and sigma it satisfies the strict initial bound and
+unit increment bound. Conversely every profile in that full class is
+recovered using c=log(a_0-1) and sigma_d=sqrt(a_(d+1)-a_d-1).
+This coverage equivalence and the corresponding finite critical-line
+certificate are formalized.
+
+These parameterizations remove inequality hypotheses on their coordinates.
+They do not say that every positive profile has Hardy growth. The
+positive-only theorem above covers those other profiles with its precise
+nonreal qualification.
+
+4. Relation to the arithmetic matching task
+-------------------------------------------
+The new results broaden the finite recurrence class and simplify the
+stiffness conditions. They do not change which function is being tested:
+the zero hypothesis is still a zero of the constructed endpoint response.
+Reflection-invariant arithmetic readouts descend to the Casimir coordinate
+by CompletedCasimirDescent. Identifying such a readout with this recurrence
+still requires the full coefficient/flux equations and the applicable
+limit identity. Leading ratios or square coordinates alone do not provide
+that identification. No new DRK premise, arithmetic admission clause or
+transform representation is introduced here.
+
+Validation
+-----------
+The three modules are PositiveStiffnessEnergy, SquareIncrementStiffness and
+UnconditionalStiffnessHardy. Their axiom reports are checked by the existing
+incremental runner. scripts/check_positive_stiffness_energy.py supplies
+separate exact rational energy, polynomial and Sturm diagnostics for
+positive decreasing, constant, oscillating, native and square-coordinate
+profiles. verification/summary.json records the final counts and scope.

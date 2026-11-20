@@ -18,5 +18,3 @@ import HilbertPolya.DiagonalDirichletBridge
 #print axioms HilbertPolya.DiagonalDirichletBridge.reflection_eq_star_iff_critical_line
 #print axioms HilbertPolya.DiagonalDirichletBridge.admitted_response_real_eigenmode
 #print axioms HilbertPolya.DiagonalDirichletBridge.spectral_zero_on_critical_line
-#print axioms HilbertPolya.DiagonalDirichletBridge.spectral_zero_of_native_packet_gram
-#print axioms HilbertPolya.DiagonalDirichletBridge.spectral_zero_of_four_channel_metric

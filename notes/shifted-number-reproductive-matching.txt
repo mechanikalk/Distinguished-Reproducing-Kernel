@@ -108,6 +108,44 @@ completed-carrier version of MatchedHistoryTransport's existing exact
 history-eigenmatching equivalence. No energy equation is added to the
 datum here: (7) calculates the eigenmatching of the selected operator.
 
+3a. Explicit algebraic inverse on all four-component histories
+-------------------------------------------------------------
+On Core, the finitely supported polynomial carrier, write W_s for
+numberReadout s. Its coefficient at p=(m,n) is multiplied by
+lambda_p^(-s), where lambda_p=(m+n+1)/2>0. Hence, for every complex s,
+
+ W_(-s) W_s = I = W_s W_(-s).
+
+Both maps preserve finite support. Thus W_s is an algebraic linear
+equivalence with inverse W_(-s), not merely an injection. This identity
+is now explicit in numberReadout_neg_comp, numberReadout_comp_neg,
+numberReadoutEquiv, and numberReadout_bijective.
+
+For any four-slot x in Core^4, let Wcal_s=lift R W_s. The general lift
+has slot j given by R^j W_s R^(-j), with R^(-j) represented using R^4=I.
+Its composition and identity laws give
+
+ Wcal_(-s) Wcal_s = I = Wcal_s Wcal_(-s)
+
+on ALL histories, whether initially matched or not. Furthermore,
+
+ A(Wcal_s x)=Wcal_s x  iff  A x=x.
+
+For any matched x, its unique matched preimage is explicitly
+y=Wcal_(-s) x. These results are historyReadout_neg_comp,
+historyReadout_comp_neg, historyReadoutEquiv,
+historyReadout_bijective, history_readout_matching_iff, and
+history_readout_unique_matched_preimage. The proof uses the existing
+fourth-return identity and lift algebra; it adds no matching premise to
+the inverse theorem. The unique-matched-preimage theorem takes precisely
+the assertion that the target history is matched.
+
+This is an algebraic theorem on Core and Core^4. Bounded invertibility
+on a Hilbert completion is a separate domain question. For example, when
+Re(s)>0 the inverse weights grow without bound on the infinite diagonal
+carrier. No bounded inverse or unitarity claim is included in these Lean
+equivalences.
+
 4. The zeta readout is a trace on this complete matching space
 -------------------------------------------------------------
 For t>0 and Re(s)>1, respectively, (5)-(6) give ordinary traces
@@ -296,8 +334,10 @@ FourSlotHistory, and MatchedHistoryTransport modules prove the native
 finite-content closure and algebraic history identities used above.
 The new HilbertPolya/ShiftedNumberMatching.lean records the number-energy
 identity, actual return commutation, coefficientwise eigenmatching,
-injectivity of every complex-power readout, and the same properties on
-four-component histories. It identifies the finite five-mode example
+bijectivity of every complex-power readout with explicit opposite-exponent
+inverse, and the same properties on all four-component histories. Matching
+is preserved and reflected, with a unique matched preimage. It identifies
+the finite five-mode example
 with actual compact sections satisfying the full Specification.
 
 The completion argument, unbounded diagonal operator domains, ordinary

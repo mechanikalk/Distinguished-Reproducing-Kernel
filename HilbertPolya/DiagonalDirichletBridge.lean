@@ -1,7 +1,5 @@
 import HilbertPolya.CriticalLineEnergyNecessity
 import HilbertPolya.DualFaceScaleIdentification
-import HilbertPolya.PacketGramEnergy
-import HilbertPolya.CasimirChannelMetric
 import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
@@ -235,32 +233,5 @@ theorem spectral_zero_on_critical_line {Xi : ℂ → ℂ}
   refine ⟨hr, hi, href, ?_, ?_, hn, he⟩
   · rw [hXi.functional, hzero]
   · rw [hXi.conjugate, hzero, star_zero]
-
-/-- Packet Gram positivity is calculated from the kernel; the required
-adjointness of this response Hamiltonian remains the exact transport input. -/
-theorem spectral_zero_of_native_packet_gram {Xi : ℂ → ℂ}
-    (hXi : CompletedReadout Xi) (s : ℂ) (hzero : Xi s = 0)
-    (hadj : (generalHamiltonian (casimir s)).conjTranspose *
-        PacketGramEnergy.nativePacketGram =
-      PacketGramEnergy.nativePacketGram * generalHamiltonian (casimir s)) :
-    s.re = 1/2 ∧ s.im ≠ 0 ∧ 1-s = star s ∧ Xi (1-s) = 0 ∧
-      Xi (star s) = 0 ∧ kernelScaleJet s ≠ 0 ∧
-      responseHamiltonian (kernelScaleJet s) = (s.im : ℂ) • kernelScaleJet s :=
-  spectral_zero_on_critical_line hXi s hzero
-    (PacketGramEnergy.positive_energy_of_native_packet_gram_adjoint s hadj)
-
-/-- This interface takes standard-metric preservation of the specified
-Casimir-ratio cycle instead of a separately supplied energy certificate. -/
-theorem spectral_zero_of_four_channel_metric {Xi : ℂ → ℂ}
-    (hXi : CompletedReadout Xi) (s : ℂ) (hzero : Xi s = 0)
-    (hs0 : s ≠ 0) (hs1 : s ≠ 1) (hthreshold : s ≠ 1/2)
-    (hmetric : (CasimirChannelMetric.casimirCycleMatrix s).conjTranspose *
-      CasimirChannelMetric.casimirCycleMatrix s = 1) :
-    s.re = 1/2 ∧ s.im ≠ 0 ∧ 1-s = star s ∧ Xi (1-s) = 0 ∧
-      Xi (star s) = 0 ∧ kernelScaleJet s ≠ 0 ∧
-      responseHamiltonian (kernelScaleJet s) = (s.im : ℂ) • kernelScaleJet s :=
-  spectral_zero_on_critical_line hXi s hzero
-    (CasimirChannelMetric.positive_energy_of_four_channel_metric
-      s hs0 hs1 hthreshold hmetric)
 
 end HilbertPolya.DiagonalDirichletBridge

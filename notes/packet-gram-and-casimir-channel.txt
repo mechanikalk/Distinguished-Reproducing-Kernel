@@ -100,10 +100,18 @@ the noncompact packet's coefficient identification.
 
 5. Spectral and arithmetic scope
 
-The new spectral_zero_of_native_packet_gram wrapper takes the actual fixed
-Gram adjointness instead of hpos. spectral_zero_of_four_channel_metric takes
-the specified ratio cycle's standard-metric identity instead. Each derives
-hpos and then invokes the existing critical-line response theorem.
+The former spectral_zero_of_native_packet_gram and
+spectral_zero_of_four_channel_metric convenience wrappers have been retired.
+The native endpoint route derives these properties using its own response-
+band metric; it does not assume either wrapper's external input.
+
+The fixed packet Gram calculation is retained as a distinct audit. At the
+first native endpoint mu=-6, response-band adjointness requires weight 5/4,
+whereas this packet fixes the weight 1489/3136. The theorem
+nativePacketGram_not_adjoint_at_first_endpoint proves their incompatibility.
+This fixed packet metric therefore cannot supply adjointness for the entire
+native endpoint spectrum. The actual canonical metric is
+G_s=diag(Im(s)^2,1); see notes/endpoint-transport-premises.txt.
 
 M(c,1/c) has characteristic polynomial x^4-1 for all c!=0, now recorded as
 casimirCycleMatrix_characteristic. Its entry c is therefore not one of its
@@ -119,5 +127,6 @@ intertwining with that Cayley transform.
 
 For arithmetic zeros, the task remains to derive the standard isometric
 coefficient identification and parameter binding from the reproductive
-construction. The new wrappers expose these exact requirements. They do
-not assert them as additional datum clauses or consequences of Xi(s)=0.
+construction. The remaining generic transfer lemmas state these requirements explicitly;
+the canonical endpoint suppliers derive their own metric and matching data.
+No transfer from an arbitrary arithmetic zero is asserted.
