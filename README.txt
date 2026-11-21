@@ -304,6 +304,9 @@ The following independent calculations remain:
   determines the unique first stiffness at each height. The companion file
   extensions/ArithmeticRootClosure.lean applies the released RH and Dirichlet
   GRH statements as explicit hypotheses in the earlier paper's root model.
+  JointOrbitBoundedness and ScatteringJointFixedPoint in the same directory
+  characterize simultaneous return by two forward-orbit bounds and connect
+  it to the poles of the explicit modular scattering coefficient.
   See notes/arithmetic-closure-from-dirichlet-grh.txt for the Weil form and
   the obstruction for the fixed radial Casimir.
 
@@ -323,11 +326,14 @@ From this directory:
 
   env -u LEAN_PATH -u LEAN_SRC_PATH python3 scripts/check_hilbert_polya.py --jobs 4
   python3 scripts/verify_hilbert_polya.py
+  python3 extensions/check_arithmetic_root_closure.py
 
 The first command compiles changed dependencies and audits all active check
 roots, accepting only propext, Classical.choice, and Quot.sound. The second
 checks baseline hashes, the research manifest, and complete local import
-coverage. scripts/check_*.py contain the separately scoped diagnostic checks;
+coverage. The third rebuilds the archived spectral-compatibility sources
+and checks the arithmetic and scattering extensions in this workspace.
+scripts/check_*.py contain the separately scoped diagnostic checks;
 they are not substitutes for Lean proofs or infinite-dimensional arguments.
 
 verification/summary.json records the current validation results.
