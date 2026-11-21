@@ -75,6 +75,31 @@ both components with the same fixed rho and t; its definition is a product
 of two maps. A proposed update that reconstructs the next kernel from the
 returned response would need its own formula and identification proof.
 
+Geometric bounds without assuming RH
+------------------------------------
+For the mixed affine point [1:1:1], ChartOrbitGeometry.lean computes the
+squared radius of its n-th iterate as m^n + m^(-n). At a nonzero scale
+the closure of this orbit in the affine chart is compact precisely when
+Re(rho) = 1/2. At each actual arithmetic root this compactness is
+equivalent to the two requested bounds. At the strip parameter 3/4+i
+and scale 1 the affine orbit escapes every compact subset.
+
+ReciprocalPacketGeometry.lean checks the manuscript's Hermitian form
+J with J01 = J10 = J22 = 1 and all other entries zero. For every
+parameter and scale, each power W^n of the actual packet satisfies
+(W^n)* J W^n = J and det(W^n) = 1. At 3/4+i, the constant coefficient
+of a normalized response grows as exp(n/2) at scale 1. This example
+tests the geometric identities on their stated domain. Applying the
+estimate to zeta zeros requires a further consequence of zeta vanishing.
+
+ReflectedRootBounds.lean proves that on each root orbit at least one
+bound holds for all n with its initial constant, either 1 for the
+response or 8 for the kernel diagonal. For the Riemann zeta factor the
+functional equation gives K_n(rho) = (1 + R_n(1-rho))^3. Consequently an
+estimate for the response alone at every Riemann zero would give both
+bounds, and the same holds for an estimate on all the kernel diagonals.
+Each global estimate is itself equivalent to RH at any fixed nonzero scale.
+
 The zero-measure realization of the Gaussian Weil form
 -----------------------------------------------------
 The following argument is on paper. It uses the additive explicit formula

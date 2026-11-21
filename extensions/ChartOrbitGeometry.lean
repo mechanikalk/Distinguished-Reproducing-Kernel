@@ -19,12 +19,12 @@ theorem mixedChartOrbit_radius (s : ℂ) (t : ℝ) (n : ℕ) :
   have ha : Complex.normSq a = arithmeticScaleReturn s (-t) := by
     have h := arithmeticChartAction_overlap s t (1, 0) (1, 0)
     simp only [arithmeticChartAction, chartOverlap, mul_one, mul_zero, star_zero,
-      star_one, zero_mul, zero_add, add_zero, Complex.star_def, Complex.mul_conj] at h
+      star_one, add_zero, Complex.star_def, Complex.mul_conj] at h
     exact_mod_cast h
   have hb : Complex.normSq b = arithmeticScaleReturn s t := by
     have h := arithmeticChartAction_overlap s t (0, 1) (0, 1)
     simp only [arithmeticChartAction, chartOverlap, mul_one, mul_zero, star_zero,
-      star_one, zero_mul, zero_add, add_zero, Complex.star_def, Complex.mul_conj] at h
+      star_one, zero_add, Complex.star_def, Complex.mul_conj] at h
     exact_mod_cast h
   rw [mixedChartOrbit, arithmeticChartAction_iterate]
   change Complex.normSq (a ^ n * 1) + Complex.normSq (b ^ n * 1) = _
