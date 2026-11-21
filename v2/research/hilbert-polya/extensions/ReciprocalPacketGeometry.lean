@@ -45,16 +45,16 @@ theorem reciprocal_form_allows_unbounded_response :
       (∀ (t : ℝ) (n : ℕ), ((arithmeticPacketFrame s t) ^ n).conjTranspose *
           reciprocalHermitianForm * (arithmeticPacketFrame s t) ^ n = reciprocalHermitianForm ∧
         ((arithmeticPacketFrame s t) ^ n).det = 1) ∧
-      ∀ B : ℝ, ∃ n : ℕ, B <
-        (PowerSeries.coeff 0 ((twoSidedStep s 1)^[n] (1 : PowerSeries ℂ))).re := by
+      ∀ F : PowerSeries ℂ, PowerSeries.coeff 0 F = 1 → ∀ B : ℝ, ∃ n : ℕ, B <
+        (PowerSeries.coeff 0 ((twoSidedStep s 1)^[n] F)).re := by
   refine ⟨3 / 4 + Complex.I, by norm_num [criticalStrip],
     arithmeticPacketFrame_pow_preserves_reciprocal_form _, ?_⟩
-  intro B
+  intro F hF B
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt B
     (show 1 < Real.exp (1 / 2) by rw [Real.one_lt_exp_iff]; norm_num)
   use n
   rw [twoSidedStep_iterate, scaleCharacter_normSq]
-  simp only [map_smul, smul_eq_mul, PowerSeries.coeff_zero_one, mul_one, Complex.ofReal_re]
+  simp only [map_smul, smul_eq_mul, hF, mul_one, Complex.ofReal_re]
   rw [show 2 * (3 / 4 + Complex.I).re - 1 = 1 / 2 by norm_num]
   exact hn
 

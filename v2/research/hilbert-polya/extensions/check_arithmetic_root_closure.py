@@ -21,7 +21,13 @@ SOURCES = [
     )),
     EXTENSIONS / 'ArithmeticRootClosure.lean',
 ]
-JOINT_EXTENSIONS = [EXTENSIONS / 'JointOrbitBoundedness.lean', EXTENSIONS / 'ScatteringJointFixedPoint.lean']
+JOINT_EXTENSIONS = [
+    EXTENSIONS / 'JointOrbitBoundedness.lean',
+    EXTENSIONS / 'ReciprocalPacketGeometry.lean',
+    EXTENSIONS / 'ChartOrbitGeometry.lean',
+    EXTENSIONS / 'ReflectedRootBounds.lean',
+    EXTENSIONS / 'ScatteringJointFixedPoint.lean',
+]
 
 
 def check_roots(source, output):
