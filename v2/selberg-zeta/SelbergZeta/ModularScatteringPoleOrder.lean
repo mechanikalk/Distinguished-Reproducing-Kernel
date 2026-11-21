@@ -18,7 +18,7 @@ theorem completedZeta_order_eq_zeta_of_re_pos {ρ : ℂ} (hρ : 0 < ρ.re) :
   have hγ : AnalyticAt ℂ (fun z : ℂ ↦ (Gammaℝ z)⁻¹) ρ :=
     differentiable_Gammaℝ_inv.analyticAt ρ
   have he : riemannZeta =ᶠ[𝓝[≠] ρ] (fun z : ℂ ↦ (Gammaℝ z)⁻¹) * completedRiemannZeta := by
-    have hρ0 : ρ ≠ 0 := by rintro rfl; simpa using hρ
+    have hρ0 : ρ ≠ 0 := by rintro rfl; simp at hρ
     filter_upwards [(eventually_ne_nhds hρ0).filter_mono nhdsWithin_le_nhds] with z hz
     rw [riemannZeta_def_of_ne_zero hz, Pi.mul_apply, div_eq_mul_inv, mul_comm]
   exact ((meromorphicOrderAt_congr he).trans
@@ -48,12 +48,16 @@ theorem modularScattering_order_half_strip (ρ : ℂ) (hlo : 0 < ρ.re) (hhi : �
   have hann : AnalyticAt ℂ completedRiemannZeta (2 - 2 * (ρ / 2)) := by
     rw [h2]
     exact (meromorphic_completedZeta _).analyticAt (differentiableAt_completedZeta ha hb).continuousAt
-  have hn : AnalyticAt ℂ n (ρ / 2) := hann.comp (by fun_prop : AnalyticAt ℂ (fun z : ℂ ↦ 2 - 2 * z) (ρ / 2))
+  have hn : AnalyticAt ℂ n (ρ / 2) := hann.comp (f := fun z : ℂ ↦ 2 - 2 * z) (by fun_prop : AnalyticAt ℂ (fun z : ℂ ↦ 2 - 2 * z) (ρ / 2))
   have hnv : n (ρ / 2) ≠ 0 := by simpa only [n, h2] using completedZeta_ne_zero_right_halfPlane hre
   have hn0 := (tendsto_ne_zero_iff_meromorphicOrderAt_eq_zero hn.meromorphicAt).mp
     ⟨_, hnv, hn.continuousAt.tendsto.mono_left nhdsWithin_le_nhds⟩
   have hA : AnalyticAt ℂ (fun z : ℂ ↦ 2 * z) (ρ / 2) := by fun_prop
-  have hD : deriv (fun z : ℂ ↦ 2 * z) (ρ / 2) ≠ 0 := by simp
+  have hD : deriv (fun z : ℂ ↦ 2 * z) (ρ / 2) ≠ 0 := by
+    have h := (hasDerivAt_id (ρ / 2)).const_mul (2 : ℂ)
+    change deriv (fun z : ℂ ↦ 2 * id z) (ρ / 2) ≠ 0
+    rw [h.deriv]
+    norm_num
   have hd : MeromorphicAt d (ρ / 2) := (meromorphic_completedZeta _).comp_analyticAt hA
   have hd0 : meromorphicOrderAt d (ρ / 2) = meromorphicOrderAt completedRiemannZeta ρ :=
     (meromorphicOrderAt_comp_of_deriv_ne_zero (f := completedRiemannZeta) hA hD).trans (by rw [h2])
@@ -70,17 +74,18 @@ theorem modularScattering_pole_half_iff (ρ : ℂ) (hlo : 0 < ρ.re) (hhi : ρ.r
     rw [← completedZeta_order_eq_zeta_of_re_pos hlo]
     exact completedZeta_order_ne_top ρ
   obtain ⟨k, hk⟩ := WithTop.ne_top_iff_exists.mp hfin
-  have hreg : ρ ≠ 1 := by rintro rfl; simpa using hhi
-  have hc := (differentiableAt_riemannZeta hreg).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hreg : ρ ≠ 1 := by rintro rfl; simp at hhi
+  have hc : Tendsto riemannZeta (𝓝[≠] ρ) (𝓝 (riemannZeta ρ)) :=
+    (differentiableAt_riemannZeta hreg).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hM : MeromorphicAt riemannZeta ρ := by
-    have hρ0 : ρ ≠ 0 := by rintro rfl; simpa using hlo
+    have hρ0 : ρ ≠ 0 := by rintro rfl; simp at hlo
     apply ((meromorphic_completedZeta ρ).mul (differentiable_Gammaℝ_inv.analyticAt ρ).meromorphicAt).congr
     filter_upwards [(eventually_ne_nhds hρ0).filter_mono nhdsWithin_le_nhds] with z hz
     rw [Pi.mul_apply, riemannZeta_def_of_ne_zero hz, div_eq_mul_inv]
   have hsign : -meromorphicOrderAt riemannZeta ρ < 0 ↔ 0 < meromorphicOrderAt riemannZeta ρ := by
     rw [← hk]
     change ((-k : ℤ) : WithTop ℤ) < (0 : ℤ) ↔ ((0 : ℤ) : WithTop ℤ) < (k : WithTop ℤ)
-    simpa only [WithTop.coe_lt_coe, neg_lt_zero]
+    simp only [WithTop.coe_lt_coe, neg_lt_zero]
   rw [hsign, ← tendsto_zero_iff_meromorphicOrderAt_pos hM]
   exact ⟨fun h ↦ tendsto_nhds_unique hc h, fun h ↦ h ▸ hc⟩
 

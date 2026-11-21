@@ -44,6 +44,37 @@ vanishes exactly for k = (1 + 4 t^2)/2. This fits one absolute height per
 fixed first edge. It leaves open the determination of all the ordinates
 from a single geometric construction.
 
+What simultaneous recursion forces
+----------------------------------
+Use rho for the parameter of the compact-dual step and s = rho/2 for
+the modular scattering argument. Pole abscissa 1/4 and root abscissa 1/2
+are the same requirement in these two coordinates. At a pole in the open
+half-strip 0 < Re(s) < 1/2, the modular scattering divisor supplies a unique
+lift with rho = 2s. For fixed nonzero logarithmic scale t and any positive
+integer n, RH is equivalent to joint return after n steps at every such
+lift. ScatteringJointFixedPoint.lean combines the two original actions with
+the proved modular divisor, including this reverse implication. A zero of
+the beta factor alone need not give a pole of this modular coefficient.
+
+There is a way to test the joint fixed point without first assuming return.
+Write m = exp((2 Re(rho)-1)t). After n forward/adjoint iterations the
+real constant coefficient of the normalized response is m^n. On that same
+orbit the real kernel diagonal at (0,1) is (1+m^(-n))^3. If m>1 the first
+observable grows without bound. If 0<m<1 the second does. At m=1 both
+are constant, with respective values 1 and 8, and the full pair is fixed.
+Hence boundedness of both observables for all n already suffices. Each
+bound may depend on the root and scale. JointOrbitBoundedness.lean tests
+the two requirements on the actual iterates.
+
+The independent geometric obligation is now precise: starting from an
+arithmetic zero, bound the two observables along its orbit without using
+its real part. Compactness of the underlying projective space alone cannot
+give this estimate. The affine diagonal (1+|z|^2)^3 grows without bound as
+the chart coordinate grows. Also, the implemented jointScaleStep acts on
+both components with the same fixed rho and t; its definition is a product
+of two maps. A proposed update that reconstructs the next kernel from the
+returned response would need its own formula and identification proof.
+
 The zero-measure realization of the Gaussian Weil form
 -----------------------------------------------------
 The following argument is on paper. It uses the additive explicit formula

@@ -455,6 +455,14 @@ import SelbergZeta
 #print axioms SelbergZeta.completedZeta_two
 #print axioms SelbergZeta.modularScattering_residue_one
 #print axioms SelbergZeta.modularScattering_order_one
+#print axioms SelbergZeta.completedZeta_order_eq_zeta_of_re_pos
+#print axioms SelbergZeta.completedZeta_order_ne_top
+#print axioms SelbergZeta.modularScattering_order_half_strip
+#print axioms SelbergZeta.modularScattering_pole_half_iff
+#print axioms SelbergZeta.modularScattering_regular_of_RH
+#print axioms SelbergZeta.riemannHypothesis_of_modularScattering_ne_zero
+#print axioms SelbergZeta.riemannHypothesis_iff_modularScattering_regular
+#print axioms SelbergZeta.riemannHypothesis_iff_modularScattering_poles_on_quarter_line
 #print axioms SelbergZeta.complexDifferentialPairingRight
 #print axioms SelbergZeta.summable_periodized_test_differential
 #print axioms SelbergZeta.hyperbolicBilinearDensity

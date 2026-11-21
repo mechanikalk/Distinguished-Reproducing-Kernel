@@ -302,6 +302,18 @@ Canad. Math. Bull. 56(4) (2013), equations (2.1)–(2.2), pp. 817–818
 ([primary publication](https://doi.org/10.4153/CMB-2011-200-2)). This source identifies
 the intended expression; the identification on `Re(s)>1` is now proved in Lean.
 
+**Modular scattering poles and classical RH (November 2026).** For every
+complex `ρ` in the open critical strip, the order of the explicit modular
+coefficient at `ρ/2` equals the negative of the order of the ordinary Riemann
+zeta function at `ρ`. The reflected numerator is regular and nonzero there.
+This multiplicity identity uses mathlib and the local quotient formula.
+Consequently classical RH is equivalent to all poles of the coefficient in
+`0 < Re(s) < 1/2` lying on `Re(s)=1/4`. Under RH the coefficient is
+holomorphic and nonzero for `1/4 < Re(s) < 1/2`. The Lean statements keep
+RH explicit. Alpöge's published declaration supplies it as an external
+mathematical input. The relevant modules are `ModularScatteringPoleOrder`,
+`ModularScatteringRH`, and `ModularScatteringResonances`.
+
 No trace formula, spectral correspondence or analytic continuation may be added as
 an axiom or bundled into a structure field and then counted as proved. Auxiliary
 conditional theorems are allowed only when their mathematical premises remain

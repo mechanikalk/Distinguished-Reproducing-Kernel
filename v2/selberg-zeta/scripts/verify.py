@@ -102,6 +102,10 @@ status = {
         "SelbergZeta.differentiableAt_modularEisenstein" in audited,
     "modular_scattering_simple_pole_proved":
         "SelbergZeta.modularScattering_order_one" in audited,
+    "modular_scattering_order_at_half_zeta_argument_proved":
+        "SelbergZeta.modularScattering_order_half_strip" in audited,
+    "rh_iff_modular_scattering_poles_on_quarter_line_proved":
+        "SelbergZeta.riemannHypothesis_iff_modularScattering_poles_on_quarter_line" in audited,
     "radial_height_power_multiplier_proved":
         "SelbergZeta.radial_heightPower_eigenfunction" in audited,
     "abstract_energy_spectral_theory_proved": all(name in audited for name in (
