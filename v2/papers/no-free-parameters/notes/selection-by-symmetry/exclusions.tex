@@ -1,0 +1,108 @@
+\appendixpage{D}{Three kernels that fail reconstruction}{app:exclusions}
+\running{Appendix D\enspace /\enspace Independent tests}
+
+These tests are independent of the dimension proof. In each proposal
+the first output must be computed by one positive measure $\mu$ and
+one sample map $s$ for all pairs in its domain. Exact return requires
+\[
+  \int K(x,s(\omega))\,K(s(\omega),y)\,d\mu(\omega)=K(x,y)
+  \qquad\text{for all }x,y.
+\]
+The two labels and the sample belong to the same domain. Keep the
+factors in the displayed order and assume the products are integrable.
+If no such rule exists, no state can have an exact predecessor under
+that proposal.
+
+\topic{Real powers require two values for the same moment}
+Take $K(x,y)=(x\cdot y)^p$ for an integer $p\ge 2$ in at least two
+real coordinates. Write $a,b$ for the first two components of $s$.
+Compare $e_1+t e_2$ first with $e_1$ and then with itself. For every
+real $t$ the same integral must give
+\[
+  \int a^p(a+tb)^p\,d\mu=1,\qquad
+  \int (a+tb)^{2p}\,d\mu=(1+t^2)^p.
+\]
+Both coefficients of $t^2$ involve the same moment
+$M=\int a^{2p-2}b^2\,d\mu$. Comparing coefficients gives
+\[
+  \binom{p}{2}M=0,\qquad \binom{2p}{2}M=p.
+\]
+The first equality forces $M=0$. The second requires $M>0$.
+Coefficient comparison uses only linearity. Interpolation at $2p+1$
+distinct values of $t$ expresses each coefficient as a finite linear
+combination of integrable products, so all the needed integrals exist.
+
+\topic{Two opposite probes detect every nonzero sample}
+The quaternions $\HH$ and octonions $\OO$ have four and eight real
+coordinates, respectively. In either system, $|q|^2=q\bar q$.
+The map $C(q)=|q|^2q$ cubes the length and keeps the direction of a
+nonzero input. Write $a=\operatorname{Re}q$ for its real coordinate.
+For real $t$ we have
+\[
+  \operatorname{Re} C(1+tq)=(1+2ta+t^2|q|^2)(1+ta).
+\]
+Add the readings at $h=1/2$ and $-h$. The odd powers cancel at each
+sample, leaving the excess above the two readings at zero,
+\[
+ E(q)=\operatorname{Re}\bigl(C(1+hq)+C(1-hq)-2\bigr)
+      =a^2+\tfrac12|q|^2.
+\]
+Every nonzero $q$ contributes a strictly positive excess. If the
+required comparisons give a total excess of zero, positivity forces
+$q=0$ almost everywhere among samples with positive weight. The next
+two tests differ in which samples remain available after this step.
+
+\appendixpage{D}{The two norm-cubic tests}{app:cubics}
+\running{Appendix D\enspace /\enspace Independent tests}
+
+\topic{Octonions leave only the origin}
+For $K(x,y)=C(1+x\overline y)$ on $\OO$, let $q$ denote the sample.
+Because $K(0,q)=1$, the comparisons $(0,0)$ and $(0,\pm h)$ require
+\[
+   \int 1\,d\mu=1,\qquad \int C(1\pm hq)\,d\mu=1.
+\]
+Taking real parts gives $\int E(q)\,d\mu=1+1-2=0$. All eight
+coordinates therefore vanish almost everywhere. At $(h,h)$ the
+samples give $K(h,0)K(0,h)=1$ with total mass one. The direct value
+is $(1+h^2)^3=125/64$. This argument uses only the ordered products
+in the reconstruction equation.
+
+\topic{Quaternions leave one further axis}
+For $K(x,y)=C(\sum_j x_j\overline{y_j})$ on $\HH^d$, $d\ge2$, use
+the pairs $\eta(t)=(1,t)$ for $t\in\HH$ and $\eta(\infty)=(0,1)$.
+Pad them with zeros whenever they serve as inputs to $K$.
+Write $k(t,r)=K(\eta(t),\eta(r))$. At finite labels this is
+$C(1+t\overline r)$. Factor the first two components of any sample
+$s$ on the left as $(\alpha,\beta)=\sigma\eta(q)$, taking
+\[
+  (\sigma,q)=
+  \begin{cases}
+    (\alpha,\alpha^{-1}\beta),&\alpha\ne0,\\
+    (\beta,\infty),&\alpha=0.
+  \end{cases}
+\]
+The probes ignore all other coordinates. Norm multiplicativity gives
+$C(ab)=C(a)C(b)$. Conjugation reverses order, so associativity gives
+\[
+ \begin{aligned}
+ K(\eta(t),s)K(s,\eta(r))
+ &=\bigl[k(t,q)\overline{C(\sigma)}\bigr]\bigl[C(\sigma)k(q,r)\bigr]\\
+ &=|\sigma|^6 k(t,q)k(q,r).
+ \end{aligned}
+\]
+Thus every comparison uses the same weight $|\sigma|^6$. For the
+three origin comparisons, finite $q$ gives the previous excess $E(q)$
+and $q=\infty$ contributes zero since $k(0,\infty)=0$. The weighted
+excess again integrates to zero. Only $0$ and $\infty$ can contribute
+up to a set of measure zero.
+
+Write $P_t=K(\eta(t),s)K(s,\eta(t))$. On the two remaining axes
+$P_h=P_0+h^6P_\infty$ since $C(h)^2=h^6$. This holds also at zero weight.
+Both axis diagonals must integrate to one. Hence the reconstruction and
+the direct comparison at $h$ disagree,
+\[
+  \int P_h\,d\mu=1+h^6=\frac{65}{64}\ne
+                     \frac{125}{64}=(1+h^2)^3=k(h,h).
+\]
+These contradictions exclude the stated profiles under the specified
+sampling rule. They give no classification of all possible kernels.

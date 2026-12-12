@@ -1,0 +1,54 @@
+{
+  "status": "passed-independent-source-scope-review",
+  "unresolved": [],
+  "review_helper_sha256": "ce1b13ed3e61d9108f5805b343bd04180116047d9b8d1b9ce9c2308b08014e19",
+  "cohort_sha256": "0fda7c0730a6df8bec5263efdbcf9b30d03fcd49a318db88ac6673f022184c18",
+  "modules": {
+    "NativeJointElaboration": {
+      "source_sha256": "f803e14b0e9d0e18a98e118f0ee5a61ee2e2b308a5cc0cb1063a0681345c69f7",
+      "artifact_sha256": "9094d5fcfd936d97b2c8dedbc8e6c48af98902eca80270bdf5ddca83465d7f59",
+      "strict_result": "verification/work-native-joint-specification/elaboration/NativeJointElaboration-build-4/result.json",
+      "result_sha256": "57f76e535dd2917a934035419fc8cb4b6ae0be081492af48bdd1e3e6fd17a736",
+      "inputs_sha256": "d314a34281bff84e37c40da32f5ed686d8826fdcd7334818a38553e1400695fb",
+      "historical_nonproof_input_changes": [],
+      "seconds": 1.1629637500009267
+    },
+    "NativeJointElaborationCorrect": {
+      "source_sha256": "5992819a392f0fb7606b735c26d51ec8c57f435f65441b1657942c2b67bd8587",
+      "artifact_sha256": "5c9bd595b95cc2b408ef2f8302cfd2cf63689c6d4b156851e3bf881480f1a199",
+      "strict_result": "verification/work-native-joint-specification/elaboration/NativeJointElaborationCorrect-build-11/result.json",
+      "result_sha256": "3fd41b44957ca8e7f825d2ef7f3daea5e2c9c778960770a602d7b7ce33ba3aab",
+      "inputs_sha256": "1846916767a218acb4eba9da54ed2f1e5f7cb1a5f8846e0c3af9c35b4db4e10a",
+      "historical_nonproof_input_changes": [],
+      "seconds": 5.090794499999902
+    },
+    "NativeJointTypedMeaning": {
+      "source_sha256": "ba80963bbbe8bb2193455423d134fd4ba57ed18e7e95352463704dc46847e7a8",
+      "artifact_sha256": "083cca13f4e26ce8a54cddd3646ce39c8a794c2be7d13b11328c81d19bbb1046",
+      "strict_result": "verification/work-native-joint-specification/elaboration/NativeJointTypedMeaning-build-2/result.json",
+      "result_sha256": "7ad29bfd0ec29e203a50466cbe7a780d62348bdeb4dea630abafff5995f5dac4",
+      "inputs_sha256": "d9a187d0bd2e11ade22e28e3a79029bd8f3696e8fe95b8ac3755b8d7f42979b4",
+      "historical_nonproof_input_changes": [],
+      "seconds": 0.3349544999982754
+    },
+    "NativeJointCheckedMeaning": {
+      "source_sha256": "2a1a24bce8bb26fd6e3922fc5a9a6e960c5f1aef66eb6ca66527468ea788cea0",
+      "artifact_sha256": "167da848061ad1f96d8ad89525dc5408c169ed294f8f1971f9995ff2a5eeb63c",
+      "strict_result": "verification/work-native-joint-specification/elaboration/NativeJointCheckedMeaning-build-1/result.json",
+      "result_sha256": "7b6263c0f1c9839905550fdcdf6290b48e5465dafc16df26e18c717fb9981b86",
+      "inputs_sha256": "091fc0bd7df33c794b0544821bf76f699d6f1227d764c08cc158a4dcb0ae927d",
+      "historical_nonproof_input_changes": [],
+      "seconds": 0.2302290420011559
+    }
+  },
+  "findings": [
+    "Intrinsic Var and TypedTerm prevent malformed index/type inhabitants; raw free variables are rejected and every raw bound index uses exact lookup.",
+    "Every raw syntax constructor has matching type inference/elaboration; equality and application require exact type equality, and ite branches must match.",
+    "Lambda/all/ex bind one variable; map/sum bind only in body, never in the input list.",
+    "infer_iff_elaborates and wellFormed_iff_elaborates are exact unconditional equivalences, and successful elaboration erases back to the original complete raw syntax.",
+    "ofWellFormed uses Option.get with proved success, with no fallback/default term.",
+    "The evaluator is total on typed syntax with actual products/functions/lists and arbitrary ScalarOps/Index, including empty Index.",
+    "RawHolds/interpretFormula relate actual elaborated truth; formation alone is not acceptance or a theorem."
+  ],
+  "axiom_scope": "Only the existing eleven focused builtin queries were supplied by this package. This review makes no all-owned AX claim; the separate generic collector is running. Correspondence proofs may retain propext and Quot.sound."
+}

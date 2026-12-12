@@ -1,0 +1,20 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/rows/NativeSectionRows.lean:100:50: error: Application type mismatch: The argument
+  Eq.symm hz
+has type
+  evalRows compact rows z = (fun z => f (pointOf z)) (pairOf z)
+but is expected to have type
+  evalRows compact rows z = f z
+in the application
+  Eq.trans (rowSection_apply compact rows z) (Eq.symm hz)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/rows/NativeSectionRows.lean:103:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rowSection ?compact ?rows ?z
+in the target expression
+  (fun z => rowSection compact rows (pointOf z)) z = evalRows compact rows (pointOf z)
+
+case mpr
+compact : Bool
+f : Section
+rows : List Row
+h : rowSection compact rows = f
+z : Point
+⊢ (fun z => rowSection compact rows (pointOf z)) z = evalRows compact rows (pointOf z)

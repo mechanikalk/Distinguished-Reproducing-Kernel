@@ -1,0 +1,12 @@
+import Lean
+import Concise.ConstructiveCompleteness
+set_option pp.width 120
+set_option pp.universes true
+#check @Concise.ConstructiveCompleteness.infer_closed_of_values
+#print axioms Concise.ConstructiveCompleteness.infer_closed_of_values
+#check @Concise.ConstructiveCompleteness.children_from_derivations
+#print axioms Concise.ConstructiveCompleteness.children_from_derivations
+#check @Concise.ConstructiveCompleteness.traceSupported_derivation
+#print axioms Concise.ConstructiveCompleteness.traceSupported_derivation
+#check @Concise.ConstructiveCompleteness.traceSupported_complete
+#print axioms Concise.ConstructiveCompleteness.traceSupported_complete

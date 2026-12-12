@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "count": 12,
+  "rows": [
+    {
+      "name": "Concise.FrameCompletion.numberLine",
+      "kind": "def",
+      "line": 24,
+      "source_header": "def numberLine : H",
+      "source_header_sha256": "91a4bd31bf487765a3b59ea3105be572397a0c141de64a5710faec821e569ab3"
+    },
+    {
+      "name": "Concise.FrameCompletion.completion",
+      "kind": "def",
+      "line": 27,
+      "source_header": "def completion (E : H \u2243\u2097[\u2102] H) (p q : H) : Atom \u2192 H",
+      "source_header_sha256": "611b1a16f6c391d4ee3c3eeb8b1ba30574d9493198c58412de7cd8b6eade7b27"
+    },
+    {
+      "name": "Concise.FrameCompletion.completion_atoms",
+      "kind": "theorem",
+      "line": 32,
+      "source_header": "theorem completion_atoms (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine) :\n    \u2200 a, Equivalent (E (frame p q a)) (completion E p q a)",
+      "source_header_sha256": "5e70c06b6f1f6e678c6f284f8d08aba1f748640082260f164c94d5126a027798"
+    },
+    {
+      "name": "Concise.FrameCompletion.completion_independent",
+      "kind": "theorem",
+      "line": 45,
+      "source_header": "theorem completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (e : Construction .point) (hv : Valid (frame p q) e)\n    (hout : Incident (eval (frame p q) e) numberLine) :\n    Valid (completion E p q) e \u2227\n      Equivalent (eval (frame p q) e) (eval (completion E p q) e)",
+      "source_header_sha256": "d53fb0f4106b615404074edafabac0028f0677ea39d2f53e61ac83043a2c6391"
+    },
+    {
+      "name": "Concise.FrameCompletion.meet_axis_left",
+      "kind": "theorem",
+      "line": 56,
+      "source_header": "theorem meet_axis_left (p q : H) (l : Construction .line) :\n    Incident (eval (frame p q) (.meet xAxis l)) numberLine",
+      "source_header_sha256": "07f127f13ae3527d4d0898c563c5f8aafc8c7aaf37da822f85a5d61afff2e7c2"
+    },
+    {
+      "name": "Concise.FrameCompletion.meet_axis_right",
+      "kind": "theorem",
+      "line": 60,
+      "source_header": "theorem meet_axis_right (p q : H) (l : Construction .line) :\n    Incident (eval (frame p q) (.meet l xAxis)) numberLine",
+      "source_header_sha256": "268e909125a7ee1a29ae418cbe230544e80f7aa984a04f5247e50e0ad45534c5"
+    },
+    {
+      "name": "Concise.FrameCompletion.add_completion_independent",
+      "kind": "theorem",
+      "line": 66,
+      "source_header": "theorem add_completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (hv : Valid (frame p q) addConstruction) :\n    Valid (completion E p q) addConstruction \u2227\n      Equivalent (eval (frame p q) addConstruction)\n        (eval (completion E p q) addConstruction)",
+      "source_header_sha256": "041998d19ce5d415649d5a843c470466e51d509fa01e3833130f62d1fc66e986"
+    },
+    {
+      "name": "Concise.FrameCompletion.neg_completion_independent",
+      "kind": "theorem",
+      "line": 76,
+      "source_header": "theorem neg_completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (hv : Valid (frame p q) negConstruction) :\n    Valid (completion E p q) negConstruction \u2227\n      Equivalent (eval (frame p q) negConstruction)\n        (eval (completion E p q) negConstruction)",
+      "source_header_sha256": "00614247747e52725182469f027a8ab75b8e3fe3dcdf668c4fca56a66bd12118"
+    },
+    {
+      "name": "Concise.FrameCompletion.sub_completion_independent",
+      "kind": "theorem",
+      "line": 86,
+      "source_header": "theorem sub_completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (hv : Valid (frame p q) subConstruction) :\n    Valid (completion E p q) subConstruction \u2227\n      Equivalent (eval (frame p q) subConstruction)\n        (eval (completion E p q) subConstruction)",
+      "source_header_sha256": "4932cf208b201a8613c642422f493cb94313f1aa11c5f5e080c25be8f80d71d1"
+    },
+    {
+      "name": "Concise.FrameCompletion.mul_completion_independent",
+      "kind": "theorem",
+      "line": 96,
+      "source_header": "theorem mul_completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (hv : Valid (frame p q) mulConstruction) :\n    Valid (completion E p q) mulConstruction \u2227\n      Equivalent (eval (frame p q) mulConstruction)\n        (eval (completion E p q) mulConstruction)",
+      "source_header_sha256": "918141b221540a2ea3eb804e3f8fc954f7075b07bcb3ae96165b50c7bbabf1b1"
+    },
+    {
+      "name": "Concise.FrameCompletion.power_returns_to_axis",
+      "kind": "theorem",
+      "line": 106,
+      "source_header": "theorem power_returns_to_axis (p q : H) (n : Nat) :\n    Incident (eval (frame p q) (PowerCertificateSemantics.powerConstruction n)) numberLine",
+      "source_header_sha256": "87b86195aa8c17ba7741c80903938f7347c5144120e9fad43fbd0aceef40df4f"
+    },
+    {
+      "name": "Concise.FrameCompletion.power_completion_independent",
+      "kind": "theorem",
+      "line": 112,
+      "source_header": "theorem power_completion_independent (E : H \u2243\u2097[\u2102] H)\n    (hfix : \u2200 v, Incident v numberLine \u2192 E v = v)\n    (p q : H) (hp : Incident p numberLine) (hq : Incident q numberLine)\n    (n : Nat) (hv : Valid (frame p q) (PowerCertificateSemantics.powerConstruction n)) :\n    Valid (completion E p q) (PowerCertificateSemantics.powerConstruction n) \u2227\n      Equivalent (eval (frame p q) (PowerCertificateSemantics.powerConstruction n))\n        (eval (completion E p q) (PowerCertificateSemantics.powerConstruction n))",
+      "source_header_sha256": "b600244bdcc7adb6cf91c34e23bb592d4139db31e05c3e92b54b34f5503b393b"
+    }
+  ]
+}

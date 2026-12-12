@@ -1,0 +1,197 @@
+{
+  "status": "passed-independent-generic-logic-source-scope-review",
+  "unresolved": [],
+  "modules": {
+    "NativeJointSubstitution": {
+      "source_sha256": "e2aff5c5ffd5a6eedaed4f0c9a580739043651925355d635dafcc355dddd7491",
+      "artifact_sha256": "f1121c14b27207fa6062a33376cef074dde223f6bda2fe83fe099692451e080a",
+      "result_sha256": "3948ef807612f53df0942499365c02cddd6abf440bbb896a84651c540adb22a2",
+      "inputs_sha256": "415f739ecbc024c01dbb8a1e1c5b74ed1a7a1ca5147464eb5aa67b6b63105f24"
+    },
+    "NativeJointDerivation": {
+      "source_sha256": "8c767529410c15ccf2e04b860a99686bad8edc8c0cf234023051bdacf3911d42",
+      "artifact_sha256": "f84fadec86635bd8c30ba581918060b14c8a52b7144426611f4e52a87a48eb94",
+      "result_sha256": "7cf77ee3daacb1938bb88cdb72424cdc31ae2384b7dd635e47da6c50176c2248",
+      "inputs_sha256": "da09bf0e505bc0b5856fcea03cf769e272513b75cf392b78ee7082570d3e83ac"
+    },
+    "NativeJointDecidable": {
+      "source_sha256": "f5ac3f79c7f67ab3504df7b4a826009da03bd9c42263d045711f858e992a82ff",
+      "artifact_sha256": "646e0dea7793d2fa6727fa2b12c8fb1339095c15ce8910300f43463f3737c020",
+      "result_sha256": "f531632711ca1f2101877e6f053dc8676a22af614aa4fde1b3a1160f95c080c5",
+      "inputs_sha256": "56ce1107306f4d569ff4950ad2b3b46b83f3915f9879986862acbfe0f9974d63"
+    },
+    "NativeJointProofChecker": {
+      "source_sha256": "af0598123287ba42abb2c01ebb6011f1862ea67f3a965c2fd45a622f99050dbe",
+      "artifact_sha256": "f940ed9c840ad941e4e13ec608a57b1411bb1edbd1c51f776fca99be5cc9f390",
+      "result_sha256": "1223752024cb19d49ea2fb9f1b6aca76ed4bf0e9fcbd899e3583c054d4af91f6",
+      "inputs_sha256": "7c8fb0210247d735d315a3640312070939919bc6d6ba1bc192c57767a3a8aab7"
+    }
+  },
+  "intrinsic_derivation_rules": [
+    "hyp",
+    "weaken",
+    "truth",
+    "absurd",
+    "conjIntro",
+    "conjLeft",
+    "conjRight",
+    "impIntro",
+    "impElim",
+    "allIntro",
+    "allElim",
+    "exIntro",
+    "exElim",
+    "eqRefl",
+    "eqSymm",
+    "eqTrans",
+    "eqSubst",
+    "beta",
+    "fstPair",
+    "sndPair",
+    "prodExt",
+    "funExt"
+  ],
+  "raw_proof_tags": [
+    "hyp",
+    "truth",
+    "absurd",
+    "conjIntro",
+    "conjLeft",
+    "conjRight",
+    "impIntro",
+    "impElim",
+    "allIntro",
+    "allElim",
+    "exIntro",
+    "exElim",
+    "eqRefl",
+    "eqSymm",
+    "eqTrans",
+    "eqSubst",
+    "beta",
+    "fstPair",
+    "sndPair",
+    "prodExt",
+    "funExt"
+  ],
+  "capture_and_freshness_review": [
+    {
+      "source": "logic/NativeJointSubstitution.lean",
+      "lines": [
+        13,
+        15
+      ],
+      "finding": "liftRenaming keeps the new zero variable fixed and shifts every outer renamed variable."
+    },
+    {
+      "source": "logic/NativeJointSubstitution.lean",
+      "lines": [
+        49,
+        51
+      ],
+      "finding": "liftSubstitution keeps zero bound and weakens each outer replacement term before descending under a binder; nested free occurrences cannot be captured."
+    },
+    {
+      "source": "logic/NativeJointSubstitution.lean",
+      "lines": [
+        17,
+        81
+      ],
+      "finding": "Lambda, forall, exists, map-body and sum-body all lift; map/sum input lists stay in the outer context. Every intrinsic term/formula constructor is covered."
+    },
+    {
+      "source": "logic/NativeJointSubstitution.lean",
+      "lines": [
+        83,
+        85
+      ],
+      "finding": "single replaces the innermost variable and removes one outer context level exactly; its semantic lemmas compare the corresponding extended environment."
+    },
+    {
+      "source": "logic/NativeJointDerivation.lean",
+      "lines": [
+        26,
+        33
+      ],
+      "finding": "allIntro shifts every undischarged hypothesis; exElim checks the branch under p plus shifted old hypotheses and requires shifted old-context conclusion. The witness cannot escape into conclusion or old assumptions."
+    },
+    {
+      "source": "logic/NativeJointDerivation.lean",
+      "lines": [
+        46,
+        50
+      ],
+      "finding": "funExt evaluates both weakened functions at the same fresh bound variable under only shifted old hypotheses. Empty argument carriers remain legal."
+    }
+  ],
+  "checker_review": [
+    "lookupHyp bounds-checks the Nat index, constructs weaken/hyp derivations, and exact castProof prevents a differently shaped conclusion.",
+    "All auxiliary raw formulas/terms are elaborated in the precise outer or extended binder context before checking. Ill-typed terms and escaped raw free variables fail.",
+    "Every recursive success returns an intrinsic Derivation of the exact requested typed conclusion. Arbitrary proof tags carry syntax only, never a Lean truth field or a target theorem-name opcode.",
+    "allElim/exIntro and equality substitution compute the same capture-avoiding single substitution whose semantic law was proved. exElim enforces the eigenvariable condition intrinsically.",
+    "Closed check first elaborates the exact raw formula in empty context, then checks with no hypotheses. check_sound extracts only the returned derivation and generic closed_sound.",
+    "DecidableEq compares finite intrinsic syntax, not semantic functions or truth. Numeric Proof encoding/decoding is not present in these four modules."
+  ],
+  "semantics_boundary": {
+    "scalar_ops": "Arbitrary seven-operation ScalarOps data, with no field, involution, inverse, associativity or distributivity laws assumed.",
+    "index": "Arbitrary Index at the common carrier universe, including empty Index.",
+    "logic": "Intuitionistic conjunction/implication/forall/exists plus equality, product/function extensionality, beta and pair projections. No excluded-middle rule is introduced.",
+    "axiom_scope": "No Mathlib/Drk source import appears in the local syntax/elaboration/logic forest. Strict build success is verified; a complete all-owned axiom/dependency audit of the new four modules is not claimed by this review."
+  },
+  "missing_for_full_sentence": [
+    {
+      "rule_family": "Generic list elimination/induction and computation",
+      "reason": "The current Derivation has no list induction, map nil/cons or sum nil/cons equations. Full all-finite-presentations reasoning needs these or an equivalent independently sound generic finite-sum proof rule."
+    },
+    {
+      "rule_family": "Boolean elimination and ite computation",
+      "reason": "The sentence quantifies its Bool face, but the current proof calculus lacks two-case Bool elimination and true/false ite reductions. These can be proved for arbitrary ScalarOps."
+    },
+    {
+      "rule_family": "Model-scoped scalar reflection",
+      "reason": "Ring/star/inverse identities cannot follow from arbitrary uninterpreted operations. Use generically checked algebraic certificates with explicit model laws and prove their semantic interpretation; do not insert a target-specific datum axiom."
+    },
+    {
+      "rule_family": "Numeral proof codec and actual reproductive member",
+      "reason": "The new raw Proof still needs complete total numerical codecs and exact roundtrip/checkCode semantics, followed by the full joint proof and actual packet membership."
+    }
+  ],
+  "countermodel_scope": {
+    "path": "verification/work-native-joint-specification/countermodels/NativeJointBooleanCountermodel.lean",
+    "sha256": "8e51bdc5c0998432a4118f240752ed00940416e6410b3137535ed29fe11d5c8b",
+    "strict_build_result_sha256": "6109d0e8f44bb33639d770e1cb826d229c2eb00a94e29f23b0fb0cfd94cae580",
+    "finding": "A separately authored and strictly compiled Bool model refutes both companion fragment and the actual elaborated NativeJointSentence.sentence, hence no current generic Proof checks the full sentence. This confirms need for model laws; it is not a counterexample to the complex datum or primitive fixed-point target.",
+    "independent_countermodel_review": "Pending; this reviewer authored that separate source and does not label its own countermodel independently reviewed."
+  },
+  "evidence_sha256": {
+    "verification/work-native-joint-specification/logic/NativeJointSubstitution.lean": "e2aff5c5ffd5a6eedaed4f0c9a580739043651925355d635dafcc355dddd7491",
+    "verification/work-native-joint-specification/logic/NativeJointSubstitution.olean": "f1121c14b27207fa6062a33376cef074dde223f6bda2fe83fe099692451e080a",
+    "verification/work-native-joint-specification/logic/substitution-build-4/result.json": "3948ef807612f53df0942499365c02cddd6abf440bbb896a84651c540adb22a2",
+    "verification/work-native-joint-specification/logic/substitution-build-4/inputs.json": "415f739ecbc024c01dbb8a1e1c5b74ed1a7a1ca5147464eb5aa67b6b63105f24",
+    "verification/work-native-joint-specification/logic/substitution-build-4/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/work-native-joint-specification/logic/NativeJointDerivation.lean": "8c767529410c15ccf2e04b860a99686bad8edc8c0cf234023051bdacf3911d42",
+    "verification/work-native-joint-specification/logic/NativeJointDerivation.olean": "f84fadec86635bd8c30ba581918060b14c8a52b7144426611f4e52a87a48eb94",
+    "verification/work-native-joint-specification/logic/derivation-build-1/result.json": "7cf77ee3daacb1938bb88cdb72424cdc31ae2384b7dd635e47da6c50176c2248",
+    "verification/work-native-joint-specification/logic/derivation-build-1/inputs.json": "da09bf0e505bc0b5856fcea03cf769e272513b75cf392b78ee7082570d3e83ac",
+    "verification/work-native-joint-specification/logic/derivation-build-1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/work-native-joint-specification/logic/NativeJointDecidable.lean": "f5ac3f79c7f67ab3504df7b4a826009da03bd9c42263d045711f858e992a82ff",
+    "verification/work-native-joint-specification/logic/NativeJointDecidable.olean": "646e0dea7793d2fa6727fa2b12c8fb1339095c15ce8910300f43463f3737c020",
+    "verification/work-native-joint-specification/logic/decidable-build-1/result.json": "f531632711ca1f2101877e6f053dc8676a22af614aa4fde1b3a1160f95c080c5",
+    "verification/work-native-joint-specification/logic/decidable-build-1/inputs.json": "56ce1107306f4d569ff4950ad2b3b46b83f3915f9879986862acbfe0f9974d63",
+    "verification/work-native-joint-specification/logic/decidable-build-1/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/work-native-joint-specification/logic/NativeJointProofChecker.lean": "af0598123287ba42abb2c01ebb6011f1862ea67f3a965c2fd45a622f99050dbe",
+    "verification/work-native-joint-specification/logic/NativeJointProofChecker.olean": "f940ed9c840ad941e4e13ec608a57b1411bb1edbd1c51f776fca99be5cc9f390",
+    "verification/work-native-joint-specification/logic/checker-build-5/result.json": "1223752024cb19d49ea2fb9f1b6aca76ed4bf0e9fcbd899e3583c054d4af91f6",
+    "verification/work-native-joint-specification/logic/checker-build-5/inputs.json": "7c8fb0210247d735d315a3640312070939919bc6d6ba1bc192c57767a3a8aab7",
+    "verification/work-native-joint-specification/logic/checker-build-5/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/work-native-joint-specification/NativeJointSentence.lean": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e",
+    "verification/work-native-joint-specification/elaboration/NativeJointElaboration.lean": "f803e14b0e9d0e18a98e118f0ee5a61ee2e2b308a5cc0cb1063a0681345c69f7",
+    "verification/work-native-joint-specification/elaboration/NativeJointTypedMeaning.lean": "ba80963bbbe8bb2193455423d134fd4ba57ed18e7e95352463704dc46847e7a8",
+    "verification/work-native-joint-specification/countermodels/NativeJointBooleanCountermodel.lean": "8e51bdc5c0998432a4118f240752ed00940416e6410b3137535ed29fe11d5c8b",
+    "verification/work-native-joint-specification/countermodels/build-1/result.json": "6109d0e8f44bb33639d770e1cb826d229c2eb00a94e29f23b0fb0cfd94cae580"
+  },
+  "review_helper_sha256": "6b6b6fdfa4433fb12b535d63ef7261ada793dd754d76b9a7e6d08fb62130cc7a",
+  "no_duplicate_Lean_run": true,
+  "main_or_original_files_written": false,
+  "fixed_logic_sources_edited": false
+}

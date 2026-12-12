@@ -1,5 +1,4 @@
-import TwoSidedClosure
-import JointOrbitBoundedness
+import ReflectedRootBounds
 import SelbergZeta.ModularScatteringResonances
 
 /-!
@@ -99,6 +98,73 @@ theorem riemannHypothesis_iff_modularScattering_pole_orbit_bounded
     obtain ⟨r, hr, hbounds⟩ := h s hlo hhi hpole
     exact ⟨r, hr, (jointOrbit_bounded_iff_return r ht (k := 1) one_ne_zero).mp hbounds⟩
 
+open scoped Topology
+open Filter
+
+/-- In the open strip the scattering value factors as the reciprocal of ordinary
+zeta times an explicit nonvanishing factor. This uses the reflected numerator
+in the exterior half-plane and also holds for Lean's totalized values. -/
+theorem scattering_half_eq_weight_mul_zeta_inv (w : ℂ) (hlo : 0 < w.re) (hhi : w.re < 1) :
+    let weight := completedRiemannZeta (2 - w) / Complex.Gammaℝ w
+    weight ≠ 0 ∧ SelbergZeta.modularScattering (w / 2) = weight * (riemannZeta w)⁻¹ := by
+  dsimp only
+  have hext : 1 < (2 - w).re := by simp [Complex.sub_re]; linarith
+  have hγ := Complex.Gammaℝ_ne_zero_of_re_pos hlo
+  have hw : w ≠ 0 := by rintro rfl; simp at hlo
+  refine ⟨div_ne_zero (SelbergZeta.completedZeta_ne_zero_right_halfPlane hext) hγ, ?_⟩
+  rw [SelbergZeta.modularScattering_eq_reflected_quotient, show 2 * (w / 2) = w by ring,
+    riemannZeta_def_of_ne_zero hw, inv_div]
+  exact (div_mul_div_cancel₀ hγ).symm
+
+/-- A noncompact orbit forces a common obstruction at a zero or its reflection.
+Every probe with two nonzero coordinates escapes there. Both analytic norms
+diverge on the respective punctured neighborhoods. -/
+theorem simultaneous_escape_of_noncompact_zeta_zero {s : ℂ} (hz : riemannZeta s = 0)
+    (hnt : ¬ ∃ n : ℕ, s = -2 * (n + 1)) {t : ℝ} (ht : t ≠ 0)
+    (hnc : ¬ IsCompact (closure (Set.range (mixedChartOrbit s t)))) :
+    ∃ w : ℂ, (w = s ∨ w = 1 - s) ∧ 1 / 2 < w.re ∧ w.re < 1 ∧ riemannZeta w = 0 ∧
+      (∀ z : CompactChart, z.1 ≠ 0 → z.2 ≠ 0 →
+        Tendsto (fun n : ℕ ↦ chartRadius ((arithmeticChartAction w t)^[n] z)) atTop atTop) ∧
+      Tendsto (fun v : ℂ ↦ ‖(riemannZeta v)⁻¹‖) (𝓝[≠] w) atTop ∧
+      Tendsto (fun p : ℂ ↦ ‖SelbergZeta.modularScattering p‖) (𝓝[≠] (w / 2)) atTop := by
+  obtain ⟨w, hw, hlo, hhi, hzero⟩ := right_strip_zero_of_noncompact hz hnt ht hnc
+  have hpos : 0 < w.re := by linarith
+  have hp := (SelbergZeta.modularScattering_pole_half_iff w hpos hhi).mpr hzero
+  have hi : meromorphicOrderAt riemannZeta⁻¹ w < 0 := by
+    rwa [meromorphicOrderAt_inv, ← SelbergZeta.modularScattering_order_half_strip w hpos hhi]
+  refine ⟨w, hw, hlo, hhi, hzero, ?_, tendsto_norm_atTop_iff_cobounded.mpr
+    (tendsto_cobounded_of_meromorphicOrderAt_neg hi), tendsto_norm_atTop_iff_cobounded.mpr
+    (tendsto_cobounded_of_meromorphicOrderAt_neg hp)⟩
+  intro z hu hv
+  have hm := lt_min (Complex.normSq_pos.mpr hu) (Complex.normSq_pos.mpr hv)
+  have he := mixedChartOrbit_radius_tendsto_atTop w ht (ne_of_gt hlo)
+  apply tendsto_atTop.mpr
+  intro B
+  filter_upwards [he.eventually_ge_atTop (B / min (Complex.normSq z.1) (Complex.normSq z.2))] with n hn
+  exact ((div_le_iff₀ hm).mp hn).trans (mixedChartOrbit_radius_le_probe w t n z)
+
+/-- The bounded observable may change with the candidate zero. For an arithmetic
+probe it suffices to return below a finite bound infinitely often. For either
+meromorphic function bounded values arbitrarily near the candidate suffice. -/
+theorem mixedChartOrbit_compact_of_alternative_bounds {s : ℂ} (hz : riemannZeta s = 0)
+    (hnt : ¬ ∃ n : ℕ, s = -2 * (n + 1)) {t : ℝ} (ht : t ≠ 0)
+    (hb : ∀ w : ℂ, (w = s ∨ w = 1 - s) → 1 / 2 < w.re → w.re < 1 → riemannZeta w = 0 →
+      (∃ (z : CompactChart) (B : ℝ), z.1 ≠ 0 ∧ z.2 ≠ 0 ∧
+        ∃ᶠ n : ℕ in atTop, chartRadius ((arithmeticChartAction w t)^[n] z) ≤ B) ∨
+      (∃ B : ℝ, ∃ᶠ v in 𝓝[≠] w, ‖(riemannZeta v)⁻¹‖ ≤ B) ∨
+      (∃ B : ℝ, ∃ᶠ p in 𝓝[≠] (w / 2), ‖SelbergZeta.modularScattering p‖ ≤ B)) :
+    IsCompact (closure (Set.range (mixedChartOrbit s t))) := by
+  by_contra hnc
+  obtain ⟨w, hw, hlo, hhi, hwz, hprobe, hζ, hφ⟩ :=
+    simultaneous_escape_of_noncompact_zeta_zero hz hnt ht hnc
+  have contradicts_escape {α : Type} {l : Filter α} {f : α → ℝ} {B : ℝ}
+      (he : Tendsto f l atTop) (hbdd : ∃ᶠ x in l, f x ≤ B) : False := by
+    exact hbdd (he.eventually_gt_atTop B |>.mono fun _ hx ↦ not_le.mpr hx)
+  rcases hb w hw hlo hhi hwz with ⟨z, B, hu, hv, hbdd⟩ | ⟨B, hbdd⟩ | ⟨B, hbdd⟩
+  · exact contradicts_escape (hprobe z hu hv) hbdd
+  · exact contradicts_escape hζ hbdd
+  · exact contradicts_escape hφ hbdd
+
 end CompactDualSpectrum
 
 #print axioms CompactDualSpectrum.kernel_response_iterate_return_iff
@@ -106,3 +172,6 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.modularScattering_pole_lifts_to_unique_zeta_root
 #print axioms CompactDualSpectrum.riemannHypothesis_iff_modularScattering_pole_joint_return
 #print axioms CompactDualSpectrum.riemannHypothesis_iff_modularScattering_pole_orbit_bounded
+#print axioms CompactDualSpectrum.scattering_half_eq_weight_mul_zeta_inv
+#print axioms CompactDualSpectrum.simultaneous_escape_of_noncompact_zeta_zero
+#print axioms CompactDualSpectrum.mixedChartOrbit_compact_of_alternative_bounds

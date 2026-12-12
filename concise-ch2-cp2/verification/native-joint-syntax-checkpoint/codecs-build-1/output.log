@@ -1,0 +1,262 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:48:73: error: unsolved goals
+case prod
+a✝¹ a✝ : Ty
+a_ih✝¹ : tyFromWire (tyToWire a✝¹) = some a✝¹
+a_ih✝ : tyFromWire (tyToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.prod a1)) =
+    some (a✝¹.prod a✝)
+
+case arrow
+a✝¹ a✝ : Ty
+a_ih✝¹ : tyFromWire (tyToWire a✝¹) = some a✝¹
+a_ih✝ : tyFromWire (tyToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.arrow a1)) =
+    some (a✝¹.arrow a✝)
+
+case list
+a✝ : Ty
+a_ih✝ : tyFromWire (tyToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.list) =
+    some a✝.list
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:49:51: error: This simp argument is unused:
+  bool_wire_roundtrip
+
+Hint: Omit it from the simp argument list.
+  simp only [tyToWire, tyFromWire, b̵o̵o̵l̵_̵w̵i̵r̵e̵_̵r̵o̵u̵n̵d̵t̵r̵i̵p̵,̵ ̵Option.bind_some, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:49:72: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [tyToWire, tyFromWire, bool_wire_roundtrip, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵,̵ ̵*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:162:81: error: unsolved goals
+case boolean
+a✝ : Bool
+⊢ (do
+      let a0 ← some a✝
+      pure (Term.boolean a0)) =
+    some (Term.boolean a✝)
+
+case neg
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.neg) =
+    some a✝.neg
+
+case add
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.add a1)) =
+    some (a✝¹.add a✝)
+
+case mul
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.mul a1)) =
+    some (a✝¹.mul a✝)
+
+case inv
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.inv) =
+    some a✝.inv
+
+case star
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.star) =
+    some a✝.star
+
+case pair
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.pair a1)) =
+    some (a✝¹.pair a✝)
+
+case fst
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.fst) =
+    some a✝.fst
+
+case snd
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝
+      pure a0.snd) =
+    some a✝.snd
+
+case lam
+a✝¹ : Ty
+a✝ : Term
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (Term.lam a0 a1)) =
+    some (Term.lam a✝¹ a✝)
+
+case app
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.app a1)) =
+    some (a✝¹.app a✝)
+
+case nil
+a✝ : Ty
+⊢ (do
+      let a0 ← some a✝
+      pure (Term.nil a0)) =
+    some (Term.nil a✝)
+
+case cons
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.cons a1)) =
+    some (a✝¹.cons a✝)
+
+case map
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.map a1)) =
+    some (a✝¹.map a✝)
+
+case sum
+a✝¹ a✝ : Term
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.sum a1)) =
+    some (a✝¹.sum a✝)
+
+case ite
+a✝² a✝¹ a✝ : Term
+a_ih✝² : termFromWire (termToWire a✝²) = some a✝²
+a_ih✝¹ : termFromWire (termToWire a✝¹) = some a✝¹
+a_ih✝ : termFromWire (termToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝²
+      let a1 ← some a✝¹
+      let a2 ← some a✝
+      pure (a0.ite a1 a2)) =
+    some (a✝².ite a✝¹ a✝)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:163:95: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [termToWire, termFromWire, bool_wire_roundtrip, ty_wire_roundtrip, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵,̵ ̵*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:223:93: error: unsolved goals
+case eq
+a✝¹ a✝ : Term
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (Formula.eq a0 a1)) =
+    some (Formula.eq a✝¹ a✝)
+
+case conj
+a✝¹ a✝ : Formula
+a_ih✝¹ : formulaFromWire (formulaToWire a✝¹) = some a✝¹
+a_ih✝ : formulaFromWire (formulaToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.conj a1)) =
+    some (a✝¹.conj a✝)
+
+case imp
+a✝¹ a✝ : Formula
+a_ih✝¹ : formulaFromWire (formulaToWire a✝¹) = some a✝¹
+a_ih✝ : formulaFromWire (formulaToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (a0.imp a1)) =
+    some (a✝¹.imp a✝)
+
+case all
+a✝¹ : Ty
+a✝ : Formula
+a_ih✝ : formulaFromWire (formulaToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (Formula.all a0 a1)) =
+    some (Formula.all a✝¹ a✝)
+
+case ex
+a✝¹ : Ty
+a✝ : Formula
+a_ih✝ : formulaFromWire (formulaToWire a✝) = some a✝
+⊢ (do
+      let a0 ← some a✝¹
+      let a1 ← some a✝
+      pure (Formula.ex a0 a1)) =
+    some (Formula.ex a✝¹ a✝)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:224:61: error: This simp argument is unused:
+  bool_wire_roundtrip
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaToWire, formulaFromWire, b̵o̵o̵l̵_̵w̵i̵r̵e̵_̵r̵o̵u̵n̵d̵t̵r̵i̵p̵,̵ ̵ty_wire_roundtrip, term_wire_roundtrip,
+  ̲  ̲ ̲ ̲Option.bind_some, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:224:122: error: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaToWire, formulaFromWire, bool_wire_roundtrip, ty_wire_roundtrip,
+  ̲  ̲ ̲ ̲term_wire_roundtrip, O̵p̵t̵i̵o̵n̵.̵b̵i̵n̵d̵_̵s̵o̵m̵e̵,̵ ̵*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/NativeJointCodecs.lean:242:61: error: Tactic `decide` proved that the proposition
+  15 < 15
+is false

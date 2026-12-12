@@ -1,0 +1,40 @@
+All 6 owned declarations standard-three-only; builtin/memo exact; 4 routes passed
+Concise.GuardedModulusDraft.overlap_norm_sq : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v)) 2)
+        (ite.{1} (Eq.{1} compact true) (HPow.hPow.{0, 0, 0} (Concise.LogDomainDraft.pairModulus compact u v) 3)
+          (Inv.inv.{0} (HPow.hPow.{0, 0, 0} (Concise.LogDomainDraft.pairModulus compact u v) 3)))
+Concise.GuardedModulusDraft.pairModulus_nonneg : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v → LE.le.{0} 0 (Concise.LogDomainDraft.pairModulus compact u v)
+Concise.GuardedModulusDraft.overlap_modulus : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v))
+        (HPow.hPow.{0, 0, 0} (Concise.LogDomainDraft.pairModulus compact u v)
+          (ite.{1} (Eq.{1} compact true) (3 / 2) (Neg.neg.{0} (3 / 2))))
+Concise.GuardedModulusDraft.guarded_logarithm : ∀ (compact : Bool) (u v : Concise.HermitianCycles.Affine),
+  Concise.AffineStabilizerMoment.Physical compact u →
+    Concise.AffineStabilizerMoment.Physical compact v →
+      Ne.{1} (Concise.HermitianCycles.signedDenominator compact u v) 0 →
+        Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap compact u v))))
+          (HMul.hMul.{0, 0, 0}
+            (Neg.neg.{0}
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 (Concise.AffineStabilizerMoment.realSign compact)) 2))
+            (Real.log (Concise.LogDomainDraft.pairModulus compact u v)))
+Concise.GuardedModulusDraft.source_modulus_pair : And
+  (∀ (u v : Concise.HermitianCycles.Affine),
+    Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u v))
+      (HPow.hPow.{0, 0, 0} (Concise.LogDomainDraft.pairModulus true u v) (3 / 2)))
+  (∀ (u v : Concise.SignedMetricReadout.Ball),
+    Eq.{1} (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v))
+      (HPow.hPow.{0, 0, 0} (Concise.LogDomainDraft.pairModulus false ↑u ↑v) (Neg.neg.{0} (3 / 2))))
+Concise.GuardedModulusDraft.source_guarded_log_pair : And
+  (∀ (u v : Concise.HermitianCycles.Affine),
+    Ne.{1} (Concise.HermitianCycles.signedDenominator true u v) 0 →
+      Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap true u v))))
+        (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (3 / 2)) (Real.log (Concise.LogDomainDraft.pairModulus true u v))))
+  (∀ (u v : Concise.SignedMetricReadout.Ball),
+    Eq.{1} (Neg.neg.{0} (Real.log (norm.{0} (Concise.RadialLogReadouts.normalizedOverlap false ↑u ↑v))))
+      (HMul.hMul.{0, 0, 0} (3 / 2) (Real.log (Concise.LogDomainDraft.pairModulus false ↑u ↑v))))

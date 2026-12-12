@@ -1,0 +1,54 @@
+{
+  "routes": [
+    {
+      "root": "Concise.BisectorDescent.polynomial_rescaling",
+      "required": [
+        "Concise.BisectorDescent.normSq_pairing_smul",
+        "Concise.BisectorDescent.diagonal_smul",
+        "Concise.HermitianCycles.signedHermitian_smul",
+        "Concise.HermitianCycles.signedHermitian",
+        "Complex.normSq_mul"
+      ],
+      "forbidden": []
+    },
+    {
+      "root": "Concise.BisectorDescent.polynomial_zero_rescaling",
+      "required": [
+        "Concise.BisectorDescent.scale_factor_pos",
+        "Concise.BisectorDescent.polynomial_rescaling"
+      ],
+      "forbidden": []
+    },
+    {
+      "root": "Concise.BisectorDescent.zero_iff_of_projective_eq",
+      "required": [
+        "Projectivization.mk_eq_mk_iff",
+        "Concise.BisectorDescent.polynomial_zero_rescaling"
+      ],
+      "forbidden": []
+    },
+    {
+      "root": "Concise.BisectorDescent.bisector_mk",
+      "required": [
+        "Concise.BisectorDescent.zeroLocus_eq_of_projective_eq",
+        "Projectivization.rep",
+        "Projectivization.mk_rep"
+      ],
+      "forbidden": []
+    },
+    {
+      "root": "Concise.BisectorDescent.projective_descent",
+      "required": [
+        "Concise.BisectorDescent.bisector_mk",
+        "Concise.BisectorDescent.mem_zeroLocus_mk",
+        "Concise.BisectorDescent.zero_iff_of_projective_eq",
+        "Concise.BisectorDescent.FocusDomain",
+        "Concise.BisectorDescent.polynomial"
+      ],
+      "forbidden": [
+        "Concise.QuadranceSpread.quadrance_gram_formula",
+        "Concise.HermitianCycles.projective_cancellation_entries"
+      ]
+    }
+  ]
+}

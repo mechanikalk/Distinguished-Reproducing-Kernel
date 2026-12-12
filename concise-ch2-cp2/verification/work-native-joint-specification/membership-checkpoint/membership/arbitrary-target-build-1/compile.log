@@ -1,0 +1,16 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/membership/NativeJointSpecificationMembership.lean:23:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NativeJointCodecs.decodeFormula (NativeJointCodecs.encodeFormula ?x)
+in the target expression
+  NativeJointCodecs.decodeFormula formulaCode = some formula
+
+q : ℕ
+h : checkCode q formulaCode = true
+proof : NativeJointExtensible.Proof (NativeJointCombinedCore.RuleCode ⊕ NativeJointFiniteInference.RuleCode)
+formula : NativeJointSyntax.Formula
+hp : NativeJointExtendedCodecs.decodeProof NativeJointRuleCodecs.finiteCombinedCodec q = some proof
+hf : NativeJointCodecs.decodeFormula formulaCode = some formula
+hc : NativeJointBooleanChecker.check NativeJointSectionInterpretation.inferRule proof formula = true
+⊢ ∃ proof,
+    NativeJointExtendedCodecs.decodeProof NativeJointRuleCodecs.finiteCombinedCodec q = some proof ∧
+      NativeJointBooleanChecker.check NativeJointSectionInterpretation.inferRule proof NativeJointSentence.sentence =
+        true

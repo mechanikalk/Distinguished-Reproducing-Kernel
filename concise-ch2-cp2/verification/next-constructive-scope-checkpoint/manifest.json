@@ -1,0 +1,266 @@
+{
+  "status": "private-frozen-checked-checkpoint",
+  "scope": "Future-only constructive free-register/list data and exact full inherited trace-fragment recognizer. No canonical membership/checker/completeness caller changed.",
+  "source_sha256": {
+    "ScopeCore.lean": "67f2bb353bd46d16beca29eb83d9014f8c262b65c279451c77aa07906708131e",
+    "ScopeLegacyBridge.lean": "38cd41c584d0f83e055dbebb8e1690147f803e6e42b9b99f197cb5bd4fe98a9f"
+  },
+  "namespace": "Concise.ConstructiveScopeDraft",
+  "source_imports": {
+    "ScopeCore": [
+      "Drk.Papers.Logicality.NativeQuantifiers"
+    ],
+    "ScopeLegacyBridge": [
+      "ScopeCore",
+      "Drk.Papers.Logicality.TraceFormulaDerivations"
+    ]
+  },
+  "source_public_declarations": 23,
+  "source_public_theorems": 16,
+  "module_owned": {
+    "ScopeCore": {
+      "declarations": 35,
+      "theorems": 13,
+      "definitions": 22,
+      "axiom_histogram": {
+        "[]": 35
+      }
+    },
+    "ScopeLegacyBridge": {
+      "declarations": 68,
+      "theorems": 57,
+      "definitions": 11,
+      "axiom_histogram": {
+        "Classical.choice,Quot.sound,propext": 12,
+        "[]": 38,
+        "propext": 16,
+        "Quot.sound,propext": 2
+      }
+    }
+  },
+  "owned_total": 103,
+  "owned_theorems": 70,
+  "core_executable_source_definitions": [
+    "Concise.ConstructiveScopeDraft.removeRegister",
+    "Concise.ConstructiveScopeDraft.member",
+    "Concise.ConstructiveScopeDraft.termRegisters",
+    "Concise.ConstructiveScopeDraft.formulaRegisters",
+    "Concise.ConstructiveScopeDraft.termClosed",
+    "Concise.ConstructiveScopeDraft.formulaClosed",
+    "Concise.ConstructiveScopeDraft.traceSupported"
+  ],
+  "core_all_owned_axioms": [],
+  "core_pure_source_theorems": [
+    "Concise.ConstructiveScopeDraft.or_true_iff",
+    "Concise.ConstructiveScopeDraft.mem_cons_iff",
+    "Concise.ConstructiveScopeDraft.member_iff",
+    "Concise.ConstructiveScopeDraft.not_member_iff",
+    "Concise.ConstructiveScopeDraft.mem_removeRegister",
+    "Concise.ConstructiveScopeDraft.isEmpty_iff",
+    "Concise.ConstructiveScopeDraft.termClosed_iff",
+    "Concise.ConstructiveScopeDraft.formulaClosed_iff"
+  ],
+  "legacy_public_interfaces": [
+    "Concise.ConstructiveScopeDraft.term_mem_legacy",
+    "Concise.ConstructiveScopeDraft.formula_mem_legacy",
+    "Concise.ConstructiveScopeDraft.member_term_legacy",
+    "Concise.ConstructiveScopeDraft.member_formula_legacy",
+    "Concise.ConstructiveScopeDraft.termClosed_legacy",
+    "Concise.ConstructiveScopeDraft.formulaClosed_legacy",
+    "Concise.ConstructiveScopeDraft.traceSupported_legacy",
+    "Concise.ConstructiveScopeDraft.recognized_legacy"
+  ],
+  "legacy_scope": "All-input membership, Boolean membership, exact closedness, Bool recognizer equality including rejection, and exact recognized inductive fragment. Finset implementation dependencies are retained by those interface statements and separately audited; no empty-axiom claim for the bridge.",
+  "full_graph_audit": {
+    "status": "passed",
+    "owned_count": 103,
+    "graph_nodes": 1391,
+    "graph_edges": 17606,
+    "failures": [],
+    "builtin_memo_all_owned_equal": true
+  },
+  "required_route_roots": 6,
+  "forbidden_all_owned": [
+    "Drk.Logicality.NativeArithmetic.traceSupported_complete",
+    "Drk.Logicality.NativeArithmetic.traceSupported_derivation",
+    "Drk.Logicality.NativeArithmetic.number_boundedAt",
+    "Drk.Logicality.NativeArithmetic.inferTraceProof",
+    "Drk.Logicality.NativeArithmetic.checkTraceProofCode",
+    "Drk.Logicality.NativeArithmetic.decodeNFormula",
+    "sorryAx"
+  ],
+  "additional_core_forbidden": [
+    "Drk.Logicality.NativeArithmetic.termRegisters",
+    "Drk.Logicality.NativeArithmetic.formulaRegisters",
+    "Drk.Logicality.NativeArithmetic.traceSupported",
+    "Drk.Logicality.NativeArithmetic.TraceSupported",
+    "Drk.Logicality.NativeArithmetic.numberFormula",
+    "Drk.Logicality.NativeArithmetic.NativeFormula",
+    "Classical.choice",
+    "propext",
+    "Quot.sound"
+  ],
+  "native_runtime": {
+    "command_kind": "pinned lean -DwarningAsError=true --run Runtime.lean",
+    "term_memberships": 63,
+    "formulas": 2566,
+    "per_formula_checks": [
+      "exact recognizer Bool",
+      "closedness Bool",
+      "membership at seven indices"
+    ],
+    "explicit_probes": [
+      "duplicate occurrence preservation",
+      "remove all binder occurrences",
+      "unbounded existential row remains recognized"
+    ],
+    "scope": "Finite executable regression corpus, separate from the universal Lean proofs."
+  },
+  "matcher_elaboration": {
+    "setting": "backward.match.sparseCases=false locally for traceSupported",
+    "evidence": "matcher-provenance.json",
+    "original_failed_core_owned": 43,
+    "preserved_diagnostic": "sparse-first-pass/core-owned-axioms.json",
+    "removed_actual_dependency": "Generated sparse-case helper \u2192 Nat.land \u2192 Nat.bitwise \u2192 proof helper \u2192 propext",
+    "semantic_preservation": "Same literal clauses; unconditional legacy Bool equality proved and source-reviewed."
+  },
+  "checks": {
+    "ScopeCore": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "/private/tmp/CH2ConstructiveScopeDraft/ScopeCore.olean",
+        "/private/tmp/CH2ConstructiveScopeDraft/ScopeCore.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 23.044886112213135
+    },
+    "ScopeLegacyBridge": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "/private/tmp/CH2ConstructiveScopeDraft/ScopeLegacyBridge.olean",
+        "/private/tmp/CH2ConstructiveScopeDraft/ScopeLegacyBridge.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 28.326954126358032
+    },
+    "CoreAudit": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "/private/tmp/CH2ConstructiveScopeDraft/CoreAudit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 92.71514987945557
+    },
+    "Audit": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "/private/tmp/CH2ConstructiveScopeDraft/Audit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 96.71836590766907
+    },
+    "Signatures": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "/private/tmp/CH2ConstructiveScopeDraft/Signatures.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 31.20489001274109
+    },
+    "Runtime": {
+      "command": [
+        "/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean",
+        "-DwarningAsError=true",
+        "--run",
+        "/private/tmp/CH2ConstructiveScopeDraft/Runtime.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 42.78572106361389
+    }
+  },
+  "baseline_manifest_sha256": "c9250500ae3b0614a6aac9d8aa4591ed8dc91a3e464b271181613e4b495ad4ce",
+  "baseline_freshness": {
+    "status": "passed",
+    "baseline_manifest_sha256": "c9250500ae3b0614a6aac9d8aa4591ed8dc91a3e464b271181613e4b495ad4ce",
+    "source_and_evidence_files_rehashed": 150,
+    "physical_compiled_files_rehashed": 198,
+    "original_and_main_mutations": "none by this work; main is independently controlled by root"
+  },
+  "dependency_use": "Private sources/outputs; physical DomainFrameBaseline Concise artifacts linked read-only, unchanged copied Drk/Mathlib imports. No dependency or artifact writes into main cache.",
+  "independent_source_review_sha256": "75b400ae429a001341c6b6ebd3f92e8877ff9d7c1c3edce129c591419cbd8cc4",
+  "retained_foundations": [
+    "Lean kernel/type theory and inductive Nat/list/Bool",
+    "Original full syntax datatypes and their transitive Mathlib/geometric imports",
+    "Measured legacy Finset interface axiom closures",
+    "Separate arbitrary-row bounded semantic double-negation obligation, untouched"
+  ],
+  "not_claimed": [
+    "Mathlib-free source imports",
+    "axiom-free full completeness",
+    "total proof search",
+    "internal proof of all geometric propositions",
+    "replacement of the current raw-code checker or SolutionMembership"
+  ],
+  "files": {
+    "Audit-result.json": "e12b14b384b7788ccf44cc871cc0747e6f33ada1491a598bcf143217ecc66a72",
+    "Audit.lean": "aa023ce24d481e54ed847becb2da319541949a5b490f2d0c3c7cf8bc312a722c",
+    "Audit.log": "a0747c7648637ddec1c347da88b7c8f9e554ad71d397b18ded45b5b677189347",
+    "CoreAudit-result.json": "95f722f1c0735beab5b55d0210d5bd6c6ccd9479dcaf31d69da9ea594c6ff719",
+    "CoreAudit.lean": "11a70852b80f01dafa75b49c1d9a0ba9422cd5b59c9f07c6dc9e30bb1f74da96",
+    "CoreAudit.log": "b9d72059b4442866b099076acf991450f97a88f6aeb09c115d1749ee33e81633",
+    "LEAN_PATH": "d8ac2e54136b0c8e69f41fa477ff1c98acaeca9ad145bfb29fb4561baee27cf8",
+    "Probe-result.json": "8006cc03972d0a5158d945bc327515d4a91da69605a86714dfb17f502dbad031",
+    "Probe.lean": "324a7b6d6e5309c7828958c194bbdbd86bd6e4d71253d80f2d2548aa31a57826",
+    "Probe.log": "0bd1a1b0985f4335af7f3927148c5df2114e728000214046886dae8f09e98bd9",
+    "Runtime-result.json": "72eec1d25642cff4a2c1d014e3e75328a73d6aa68b7a7b7e358ec110834ce3eb",
+    "Runtime.lean": "d697be9b72805f365df9826b98e768cc1af29a21a22b3d553d6b5869f8841bcc",
+    "Runtime.log": "e68ee7d92358fd87b35b8033aa72c7fe1832a128ae6e56c21e1628b7ec960a4c",
+    "ScopeCore-result.json": "e3365a839712e57ff8dda555ff942f21969f92567c81ef9775bbf0712fbbe3df",
+    "ScopeCore.lean": "67f2bb353bd46d16beca29eb83d9014f8c262b65c279451c77aa07906708131e",
+    "ScopeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScopeCore.olean": "a5a5624bec2f1468344fa713661181370e46388a9cd8d6a623df65fc96581822",
+    "ScopeLegacyBridge-result.json": "0a3d00f9345db8edaaee4f37f376b520931e0edef7c650cb5fdabfc3e3b1d37f",
+    "ScopeLegacyBridge.lean": "38cd41c584d0f83e055dbebb8e1690147f803e6e42b9b99f197cb5bd4fe98a9f",
+    "ScopeLegacyBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScopeLegacyBridge.olean": "64c33543e027a829545e3499fce8f3904d626bc7ca34565ee50f4f53fddd90f9",
+    "Signatures-result.json": "e91a679d4251c72cfd13e76d279256525678fe50af88b210bf232a6d6dfee348",
+    "Signatures.lean": "9d78ba22907536c73fef12062f72c4473f9969cfa5b7418ac0eb0003a92a9f2b",
+    "Signatures.log": "fb1775476b393fa63e320d9001cd47049849b1726fb121336af5d34eefe66b58",
+    "audit-missing-reference/Audit-result.json": "bdd48e6141c90dc8362f1eefb22649a5f1070a0b85325c7f0001227c968bb91f",
+    "audit-missing-reference/Audit.lean": "3867cf059d510baecba2169f422c4d5c3b4238ccee243e4d89cba719ebca917b",
+    "audit-missing-reference/Audit.log": "908b67bbaf10cd3fe74e90b8aa78e9f3ad5a9f050663764bb322c1d9bf74de82",
+    "audit-summary.json": "b5099f8359dcb0c94a157ccf36985ef3e1ce5b3de67cbf1c256e55e25e343609",
+    "baseline-freshness.json": "53c0dd9ea2b94c6a61b6e058304309273ce41813551d8fea593311198025b7fb",
+    "core-owned-axioms.json": "aa7106c3f0c8ce72cba99daaa91f4b01330363e5b7902ca57cc30c1d3d8bff6e",
+    "future-integration.md": "066185af6350a1d6b025781d49d0002afd31104e5b14c016bb43855197a7e1ff",
+    "independent-source-review.json": "75b400ae429a001341c6b6ebd3f92e8877ff9d7c1c3edce129c591419cbd8cc4",
+    "matcher-provenance.json": "c6258233fd2b4d99053327a7002e1bb02b3366463b86caeb4b811270f346491d",
+    "owned-axioms.json": "b90489af02d7224dd03c2d8fe45099326f16dfb30c4a9fe2cfebefb442f956e3",
+    "owned-contract.json": "8996fb0ef5a2bb2b778bfda10bdb29bca0bb8f96edf3189e4732e5f13e3391d2",
+    "routes.json": "03717c9888d0ca5aec9082e80aa694ea262dbdafd1131036e40bc364de3ba69a",
+    "run.py": "26f34e863380710cdb41b8d15a606ee606d1da3398eec64e7b9472d35e5669cb",
+    "scope.md": "b9394290ca5d315d97d5948904dd8db9436f8f7e39d9317f1cc1c2b1c4a8fa0a",
+    "signature-format-failure/Signatures-result.json": "8b61e4f212f72ddbf16cb5cf366e5b5870c59fb3170d5a73070e079da682c36f",
+    "signature-format-failure/Signatures.lean": "f2c4955733638f122cdeef93bdcae1e9da6f012cf8a57adac4ab9fb5c33396be",
+    "signature-format-failure/Signatures.log": "709550172de4b2ae2a2aefc1eff3a4cdfdb94d763e2ed42d6cb4634da5511bc4",
+    "source-inventory.json": "c20da379baaea327527fcb224c67b85a3c7cd821749034d2ce9f79234da63c05",
+    "sparse-first-pass/CoreAudit.lean": "11a70852b80f01dafa75b49c1d9a0ba9422cd5b59c9f07c6dc9e30bb1f74da96",
+    "sparse-first-pass/CoreAudit.log": "a6298289d5c5b92a8ef0eac758a82c29e0fd5986fcb1443eda5a0ee98b1927d2",
+    "sparse-first-pass/ScopeCore-result.json": "58711aae4e8093772d1b3004de8e165585adabfbebd9eb4915f3b350b312f1ab",
+    "sparse-first-pass/ScopeCore.lean": "3beb42d1eb8a2be485bf5fb8592c1e7bddc21f608e5126fe57c3d80e437e2e81",
+    "sparse-first-pass/ScopeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sparse-first-pass/ScopeCore.olean": "7ae251038368a1368ca8215a0b3823cd2893f10447ed6db33519f5edc251f2f8",
+    "sparse-first-pass/ScopeLegacyBridge-result.json": "8fe7c6f1a21c2fc9ddd6424da7b8d07a73f7e0d1ac5f7bc5cc525c4689a171ee",
+    "sparse-first-pass/ScopeLegacyBridge.lean": "38cd41c584d0f83e055dbebb8e1690147f803e6e42b9b99f197cb5bd4fe98a9f",
+    "sparse-first-pass/ScopeLegacyBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sparse-first-pass/ScopeLegacyBridge.olean": "20e7dee3a4e373634f006191c2466449db15183381f94860f87d54ea6448e17c",
+    "sparse-first-pass/core-owned-axioms.json": "2a33310ced3d49b5b258caf26ece9d8b8e2978f3e8ddb61f6b0f3da8f2824b4c"
+  }
+}

@@ -1,0 +1,75 @@
+CompactProjectionOptimalityDraft.pairing_eq_inner : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HermitianCycles.signedHermitian true x y)
+    (inner.{0, 0} Complex (CompactProjectionOptimalityDraft.feature y) (CompactProjectionOptimalityDraft.feature x))
+CompactProjectionOptimalityDraft.compact_cauchy : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  LE.le.{0} (Complex.normSq (Concise.HermitianCycles.signedHermitian true x y))
+    (HMul.hMul.{0, 0, 0} (CompactProjectionOptimalityDraft.energy x) (CompactProjectionOptimalityDraft.energy y))
+CompactProjectionOptimalityDraft.compact_projection_optimal : ∀ (x p y : Concise.HermitianCycles.Homogeneous),
+  Ne.{1} x 0 →
+    Ne.{1} p 0 →
+      Ne.{1} y 0 →
+        Ne.{1} (Concise.QuadranceSpread.projected true x p) 0 →
+          Eq.{1} (Concise.HermitianCycles.signedHermitian true y p) 0 →
+            LE.le.{0} (Complex.re (Concise.GramTriangle.pairEta true x y))
+              (Complex.re (Concise.GramTriangle.pairEta true x (Concise.QuadranceSpread.projected true x p)))
+CompactProjectionOptimalityDraft.zero_projection_incident_pairings : ∀ (x p : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.QuadranceSpread.projected true x p) 0 →
+    ∀ (y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian true y p) 0 →
+        And (Eq.{1} (Concise.HermitianCycles.signedHermitian true x y) 0)
+          (Eq.{1} (Concise.GramTriangle.pairEta true x y) 0)
+CompactProjectionOptimalityDraft.compact_projection_cases : ∀ (x p : Concise.HermitianCycles.Homogeneous),
+  Ne.{1} x 0 →
+    Ne.{1} p 0 →
+      And
+        (Eq.{1} (Concise.QuadranceSpread.projected true x p) 0 →
+          ∀ (y : Concise.HermitianCycles.Homogeneous),
+            Eq.{1} (Concise.HermitianCycles.signedHermitian true y p) 0 →
+              And (Eq.{1} (Concise.HermitianCycles.signedHermitian true x y) 0)
+                (Eq.{1} (Concise.GramTriangle.pairEta true x y) 0))
+        (Ne.{1} (Concise.QuadranceSpread.projected true x p) 0 →
+          And (Eq.{1} (Concise.HermitianCycles.signedHermitian true (Concise.QuadranceSpread.projected true x p) p) 0)
+            (∀ (y : Concise.HermitianCycles.Homogeneous),
+              Ne.{1} y 0 →
+                Eq.{1} (Concise.HermitianCycles.signedHermitian true y p) 0 →
+                  LE.le.{0} (Complex.re (Concise.GramTriangle.pairEta true x y))
+                    (Complex.re (Concise.GramTriangle.pairEta true x (Concise.QuadranceSpread.projected true x p)))))
+CompactProjectionOptimalityDraft.compact_pairEta_range : ∀ (x y : Concise.HermitianCycles.Homogeneous),
+  Ne.{1} x 0 →
+    Ne.{1} y 0 →
+      And (LE.le.{0} 0 (Complex.re (Concise.GramTriangle.pairEta true x y)))
+        (LE.le.{0} (Complex.re (Concise.GramTriangle.pairEta true x y)) 1)
+'CompactProjectionOptimalityDraft.feature' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.feature_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.energy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.energy_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.pairing_eq_inner' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.diagonal_eq_energy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.diagonal_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.compact_cauchy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.realPair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.pairEta_eq_realPair' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.pairing_projected_incident' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.incident_pair_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.projected_pair_attains' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.compact_projection_optimal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.zero_projection_incident_pairings' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.compact_projection_cases' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.realPair_range' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CompactProjectionOptimalityDraft.compact_pairEta_range' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

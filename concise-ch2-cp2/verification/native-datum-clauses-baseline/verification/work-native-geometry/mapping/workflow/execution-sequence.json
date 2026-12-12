@@ -1,0 +1,117 @@
+{
+  "ready": true,
+  "pending": [],
+  "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+  "owner": "root only",
+  "sequence": [
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/seal_inputs.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/seal-preview.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/seal_inputs.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+        "--apply"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/seal-apply.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/refresh_source_evidence.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+        "--show-changes"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/refresh-preview.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/refresh_source_evidence.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+        "--apply",
+        "--show-changes"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/refresh-apply.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_source_ledger.py"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/source-ledger-check.log",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/finalize_checkpoint.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/finalize-preview.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/finalize_checkpoint.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+        "--apply"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/finalize-apply.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/check_final_freshness.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/freshness-preview.json",
+      "requires_previous_terminal_zero": true
+    },
+    {
+      "command": [
+        "python3",
+        "verification/work-native-geometry/mapping/workflow/check_final_freshness.py",
+        "--review-sha256",
+        "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+        "--apply"
+      ],
+      "stdout": "verification/work-native-geometry/mapping/workflow/freshness-apply.json",
+      "requires_previous_terminal_zero": true
+    }
+  ],
+  "expected_private_outputs": [
+    "inputs.json",
+    "pre-finalization-staged-drafts.json"
+  ],
+  "expected_main_outputs": [
+    "provenance/compact-dual-source-ledger.json",
+    "verification/source-ledger-audit.json",
+    "verification/integration-native-geometry-reconciliation.json",
+    "verification/integration-native-geometry-final-freshness.json"
+  ],
+  "finalizer_metadata_outputs": 49,
+  "main_or_original_execution_performed": false,
+  "required_precondition": "Fresh full main130 audit and isolatedfoundation14 audit terminal0. The independent workflow guard rechecks exact source/evidence before every operation.",
+  "workflow_review_sha256": "d7fa5fbdcfb77ddb64ba1bb568584448c1662045759b0028f0380792723211d6",
+  "workflow_contract_sha256": "257f8b46c5a8d5badbeb6db19526172d428fa20bf9b7268e04a3e0db5da1fe2c"
+}

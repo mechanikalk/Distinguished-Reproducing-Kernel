@@ -1,0 +1,363 @@
+--- README.md
++++ preview/README.md
+@@ -306,16 +306,16 @@
+ All 1,830 original snapshot files and all 461 copied Drk source files match
+ their hashes. The local dependency map identifies 4,129 reachable theorem
+ constants in 197 local modules; external library bodies are outside that map's
+-scope. Twenty-nine of the 198 named manuscript assertions now have full checked
+-correspondences: twenty-seven CDI assertions and two FPL assertions, including the
++scope. Thirty of the 198 named manuscript assertions now have full checked
++correspondences: twenty-eight CDI assertions and two FPL assertions, including the
+ full specified four-family selection theorem. All 695 exact source records,
+-29 whole mappings and 124 component records pass the source-ledger check.
++30 whole mappings and 127 component records pass the source-ledger check.
+ The projective factor, incidence, projection-reduction, compatible-expression
+ and finite power-plan components have internal certificates; the complete
+ geometric statements and other foundational obligations remain open. The goal
+ is active.
+ 
+-The 57 historical drafts with integrated successors under `staging/` retain their original hashes
++The 73 historical drafts with integrated successors under `staging/` retain their original hashes
+ and direct-check manifests. Their integrated successors are the main modules
+ listed above; `verification/staged-drafts.json` links the two without counting
+ historical drafts twice. Later integration checks, including preserved public
+@@ -351,7 +351,7 @@
+ via the global ball chart. Independent Riemannian tensor/path-length comparison
+ and whole-geometric internal certification remain separate.
+ 
+-All 57 historical staging records now have integrated successors. The complete
++All 73 historical staging records now have integrated successors. The complete
+ Trace/list structural encoders supply actual certificate-code generators and the
+ supported-membership existence witness. Exact-code theorems preserve the previous
+ syntax and code values for every input; soundness and semantic bridges retain
+@@ -385,24 +385,37 @@
+ of the actual decoded formula at every Nat valuation; no semantic premise,
+ closedness restriction or narrowed syntax was added.
+ 
+-`ConstructiveFormulaRoundtrip` proves the direct encoding inverse for every
+-term, equation and formula, including arbitrary bounded binders. Its 58 owned
+-theorems use only `propext` and `Quot.sound`; classical choice and legacy
+-inverse/soundness proofs are excluded. `ConstructiveCertifiedSoundness`
+-combines these results for the exact designated formula. Twelve semantic
+-consumers now use this chain, including actual `ProofMember` soundness.
+-All 436 existing owned types and universes in the eleven affected modules
+-are preserved. Public legacy-checker hypotheses retain an explicit comparison
+-adapter and its foundations; actual member soundness uses the structural check
+-directly. The combined audit checks five soundness, three inverse, two interface
+-and twelve consumer routes. Lean/Nat, Mathlib-using imports, geometric semantics,
+-completeness and full internal geometric certification remain separate.
+-
+-All 57 historical staging records have integrated successors; drafts are never
+-counted as additional main declarations. Evidence is preserved in
+-`verification/integration-constructive-soundness.json`,
+-`verification/integration-constructive-formula-roundtrip.json` and
+-`verification/integration-soundness-consumers.json`.
++`ConstructiveFormulaRoundtrip` now has 60 owned declarations (58 theorems),
++all with empty declared-axiom closures. The full term/equation/formula inverse
++retains arbitrary binders and exactly the existing encodings and decoders.
++All 20 previous public statement types and universes are preserved; proof
++bodies are replaced, and historical proof-body evidence remains separately pinned.
++The unchanged `ConstructiveCertifiedSoundness.encoded_sound` now also has an
++empty axiom closure. Its legacy-checker adapter retains the three audited axioms.
++
++`ConstructiveWitness` now proves full AProof, NProof, TraceProof and arbitrary
++child-list encoding inverses directly, including invalid inference trees.
++Ten of its twelve owned declarations have empty axiom closures. The two
++preserved legacy interfaces retain the three audited axioms because their
++types still mention the inherited inference/checker. All five previous public
++statement types and universes and all computational code values are preserved.
++Structural acceptance is a separate empty-axiom interface, without an added
++truth, closedness, binder-distinctness or accepted-proof premise.
++
++Twelve semantic consumers continue to use the direct soundness chain, including
++actual `ProofMember` soundness. Their source files are unchanged in this
++checkpoint; the earlier 436-type preservation result remains historical
++evidence. The current numeric audit checks five soundness, seven inverse, two
++interface and twelve consumer routes, alongside ten direct witness routes.
++Lean/Nat, Mathlib-using imports, legacy compatibility, supported completeness,
++geometric semantics and full internal geometric certification remain separate.
++
++All 73 historical staging records have integrated successors; drafts are never
++counted as additional main declarations. Current replacement evidence is in
++`verification/integration-empty-formula-inverse.json` and
++`verification/integration-direct-witness.json`. Prior formula, witness and
++consumer manifests retain their original proof claims with explicit successor
++or dependency-refresh notes; they do not claim unchanged replacement bodies.
+ 
+ `AffineStabilizerMoment` maps the complete two-clause affine stabilizer moment
+ readout at CDI3462–3481: the actual block-operator moment ratio and its central
+@@ -412,3 +425,14 @@
+ later homogeneous form. This adds one whole source correspondence and two
+ components, without assuming the Hamiltonian identity. Internal certification
+ of the whole assertion and elimination of scalar/module foundations remain open.
++
++`RadialMoment` maps the complete three-clause radial moment corollary at
++CDI3510–3529. The actual central projective moment is expressed using the
++Euclidean feature radius, the doubled compact angular distance and the actual
++noncompact distance. Constructed isometric radial curves establish the sine
++and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
++The doubled compact scale is explicit; it is not silently identified with the
++undoubled local-distance convention. The earlier radial/log-kernel assertion,
++independent Riemannian tensor/path-length comparison, Hamiltonian identity and
++whole-geometric internal certification remain open. Evidence is preserved in
++`verification/integration-radial-moment.json`.
+--- docs/foundations-audit.md
++++ preview/docs/foundations-audit.md
+@@ -378,8 +378,9 @@
+ implementations, and checks five compatibility routes. Full geometric membership
+ is not claimed to have an empty axiom set. The integrated structural Trace/list
+ encoders now supply actual certificate witnesses. The direct numeric soundness layer now has empty declared-axiom closures.
+-Reducing the remaining encoding-inverse and external scalar foundations remains
+-a further obligation. Evidence is
++Full encoding inverses now have empty declared-axiom closures. Legacy
++compatibility, supported completeness and external scalar foundations remain
++further obligations. Evidence is
+ preserved in `verification/integration-constructive-codecs.json` and
+ `verification/integration-membership.json`.
+ 
+@@ -469,21 +470,45 @@
+ of the actual decoded formula at every Nat valuation; no semantic premise,
+ closedness restriction or narrowed syntax was added.
+ 
+-`ConstructiveFormulaRoundtrip` proves the direct encoding inverse for every
+-term, equation and formula, including arbitrary bounded binders. Its 58 owned
+-theorems use only `propext` and `Quot.sound`; classical choice and legacy
+-inverse/soundness proofs are excluded. `ConstructiveCertifiedSoundness`
+-combines these results for the exact designated formula. Twelve semantic
+-consumers now use this chain, including actual `ProofMember` soundness.
+-All 436 existing owned types and universes in the eleven affected modules
+-are preserved. Public legacy-checker hypotheses retain an explicit comparison
+-adapter and its foundations; actual member soundness uses the structural check
+-directly. The combined audit checks five soundness, three inverse, two interface
+-and twelve consumer routes. Lean/Nat, Mathlib-using imports, geometric semantics,
+-completeness and full internal geometric certification remain separate.
+-
+-All 57 historical staging records have integrated successors; drafts are never
+-counted as additional main declarations. Evidence is preserved in
+-`verification/integration-constructive-soundness.json`,
+-`verification/integration-constructive-formula-roundtrip.json` and
+-`verification/integration-soundness-consumers.json`.
++`ConstructiveFormulaRoundtrip` now has 60 owned declarations (58 theorems),
++all with empty declared-axiom closures. The full term/equation/formula inverse
++retains arbitrary binders and exactly the existing encodings and decoders.
++All 20 previous public statement types and universes are preserved; proof
++bodies are replaced, and historical proof-body evidence remains separately pinned.
++The unchanged `ConstructiveCertifiedSoundness.encoded_sound` now also has an
++empty axiom closure. Its legacy-checker adapter retains the three audited axioms.
++
++`ConstructiveWitness` now proves full AProof, NProof, TraceProof and arbitrary
++child-list encoding inverses directly, including invalid inference trees.
++Ten of its twelve owned declarations have empty axiom closures. The two
++preserved legacy interfaces retain the three audited axioms because their
++types still mention the inherited inference/checker. All five previous public
++statement types and universes and all computational code values are preserved.
++Structural acceptance is a separate empty-axiom interface, without an added
++truth, closedness, binder-distinctness or accepted-proof premise.
++
++Twelve semantic consumers continue to use the direct soundness chain, including
++actual `ProofMember` soundness. Their source files are unchanged in this
++checkpoint; the earlier 436-type preservation result remains historical
++evidence. The current numeric audit checks five soundness, seven inverse, two
++interface and twelve consumer routes, alongside ten direct witness routes.
++Lean/Nat, Mathlib-using imports, legacy compatibility, supported completeness,
++geometric semantics and full internal geometric certification remain separate.
++
++All 73 historical staging records have integrated successors; drafts are never
++counted as additional main declarations. Current replacement evidence is in
++`verification/integration-empty-formula-inverse.json` and
++`verification/integration-direct-witness.json`. Prior formula, witness and
++consumer manifests retain their original proof claims with explicit successor
++or dependency-refresh notes; they do not claim unchanged replacement bodies.
++
++`RadialMoment` maps the complete three-clause radial moment corollary at
++CDI3510–3529. The actual central projective moment is expressed using the
++Euclidean feature radius, the doubled compact angular distance and the actual
++noncompact distance. Constructed isometric radial curves establish the sine
++and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
++The doubled compact scale is explicit; it is not silently identified with the
++undoubled local-distance convention. The earlier radial/log-kernel assertion,
++independent Riemannian tensor/path-length comparison, Hamiltonian identity and
++whole-geometric internal certification remain open. Evidence is preserved in
++`verification/integration-radial-moment.json`.
+--- docs/concise-obligations.md
++++ preview/docs/concise-obligations.md
+@@ -83,7 +83,7 @@
+ 
+ | ID | Remaining obligation | Required evidence |
+ | --- | --- | --- |
+-| O01 | Exhaustive proposition inventory | The source ledger inventories 198 named assertions and 107 definitions in the two selected manuscripts, with twenty-nine full checked assertion mappings. A further 89 FPL and 301 CDI unnumbered items are inventoried. Every CDI display outside named/proof environments is covered; prose coverage remains nonexhaustive. Preserve assumptions, domains and the recorded source-convention issues. |
++| O01 | Exhaustive proposition inventory | The source ledger inventories 198 named assertions and 107 definitions in the two selected manuscripts, with thirty full checked assertion mappings. A further 89 FPL and 301 CDI unnumbered items are inventoried. Every CDI display outside named/proof environments is covered; prose coverage remains nonexhaustive. Preserve assumptions, domains and the recorded source-convention issues. |
+ | O02 | Coverage beyond the implemented specification | Derive the specification/actual-output identities for the full intended datum, or delimit the class precisely. `ActualReturnJetCoverage` supplies conditional finite first-jet reductions, not arbitrary coverage. |
+ | O03 | Selection inputs from the same intended datum | Derive unit-anchor, trace or alternative lower-bound suppliers where needed for arbitrary candidates. Do not add them silently as selection axioms. |
+ | O04 | Global compact/noncompact geometric interpretation | The angular compact metric and positive-ray hyperbolic metric, their natural quotient/subspace topologies and the global noncompact ball chart pass the full audit. Both local pair-distance readouts (CDI300–310) and the complete normalized compact-distance/noncompact-residual corollary are mapped. Global line-bundle, independently specified Riemannian tensor/path-length compatibility, and Fubini–Study integration remain separate where target propositions require them. The homogeneous polynomial model alone does not prove these. |
+@@ -99,10 +99,13 @@
+ No open item may be closed by a new `axiom`, `sorry`, unchecked computation,
+ or an assumed field asserting its conclusion.
+ 
+-The full direct numeric soundness chain now has 19 owned theorems with empty
+-axiom sets. Direct formula encoding inverses retain `propext` and `Quot.sound`.
+-Twelve existing semantic consumers use the new soundness proof with unchanged
+-types. This does not discharge the Lean/Nat or geometric foundations.
++The full direct numeric soundness chain has 19 owned theorems with empty
++axiom closures. All 60 owned direct formula-inverse declarations and designated
++formula soundness now also have empty closures. Ten direct witness inverse/check
++theorems have empty closures; the two unchanged legacy interfaces retain the
++three audited axioms. Twelve semantic consumers keep their existing statements.
++The remaining dependencies of supported completeness, Lean/Nat and geometric
++semantics are not eliminated by these reductions.
+ 
+ `AffineStabilizerMoment` maps the complete two-clause affine stabilizer moment
+ readout at CDI3462–3481: the actual block-operator moment ratio and its central
+@@ -112,3 +115,14 @@
+ later homogeneous form. This adds one whole source correspondence and two
+ components, without assuming the Hamiltonian identity. Internal certification
+ of the whole assertion and elimination of scalar/module foundations remain open.
++
++`RadialMoment` maps the complete three-clause radial moment corollary at
++CDI3510–3529. The actual central projective moment is expressed using the
++Euclidean feature radius, the doubled compact angular distance and the actual
++noncompact distance. Constructed isometric radial curves establish the sine
++and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
++The doubled compact scale is explicit; it is not silently identified with the
++undoubled local-distance convention. The earlier radial/log-kernel assertion,
++independent Riemannian tensor/path-length comparison, Hamiltonian identity and
++whole-geometric internal certification remain open. Evidence is preserved in
++`verification/integration-radial-moment.json`.
+--- docs/compact-dual-source-ledger.md
++++ preview/docs/compact-dual-source-ledger.md
+@@ -25,7 +25,7 @@
+ 
+ ## Compact-dual invariant families
+ 
+-The family rows below are an inventory, not whole-family proof claims. Twenty-seven exact CDI assertions have checked source-facing correspondences marked **proved-in-concise**, including the diagonal-packet, pair/projection, five exterior-packet assertions and general exterior/polar corollary below. The remaining 167 CDI assertions remain **open-to-map**. Counts are asserted theorem/proposition/lemma/corollary environments, with definitions shown separately. The JSON provides each statement’s stable ID and exact lines; these rows group them without dropping any environment.
++The family rows below are an inventory, not whole-family proof claims. Twenty-eight exact CDI assertions have checked source-facing correspondences marked **proved-in-concise**, including the diagonal-packet, pair/projection, five exterior-packet assertions and general exterior/polar corollary below. The remaining 166 CDI assertions remain **open-to-map**. Counts are asserted theorem/proposition/lemma/corollary environments, with definitions shown separately. The JSON provides each statement’s stable ID and exact lines; these rows group them without dropping any environment.
+ 
+ | Family / source section | Lines | Assertions | Definitions |
+ | --- | --- | ---: | ---: |
+@@ -259,9 +259,9 @@
+ 
+ Complete the remaining FPL return/recursive-realization mappings, including Hilbert extensions and all-power section formulas. Then audit CDI families in dependency order: Hermitian/projective pair algebra; normalization/automorphy and cycles; Gram/projector/Schur/finite spectral algebra; differential/measure geometry; representation theory; finite-field specialization. For each stable ID, record its precise Lean statement, retained hypotheses, supplier and axiom report before changing `open-to-map` to a proved status. Continue the inventory outside the reviewed FPL analytic ranges and complete the remaining CDI prose/inline scope; align the historical UHC stages with the same objects. Resolve the recorded source conventions before mapping their affected formulas. The foundational axiom audit and arithmetic completeness boundary remain separate from this source-coverage obligation.
+ 
+-Verification update: twenty-seven CDI assertions and the FPL nonsingularity and
++Verification update: twenty-eight CDI assertions and the FPL nonsingularity and
+ full four-family selection assertions have complete checked correspondences,
+-giving twenty-nine proved named assertions. This includes the local signed
++giving thirty proved named assertions. This includes the local signed
+ metric-readout proposition, five contextual exterior-packet propositions and
+ arbitrary-carrier exterior/polar corollary. Projector descent, pair modulus as
+ projector trace and arbitrary nonempty closed-cycle trace now also have complete
+@@ -270,7 +270,7 @@
+ thirteen scoped components and its universal-fiber wording issue.
+ `scripts/check_source_ledger.py` passed on all 695 exact source records, full CDI
+ display coverage, and current report/source hashes and compiled locators for
+-all 29 whole mappings, 124 component records and the separate cross-pole and
++all 30 whole mappings, 127 component records and the separate cross-pole and
+ Hamiltonian scalar correction records. Whole-geometric internal certification remains open;
+ finite factor, incidence, projection, compatible-expression and power-plan
+ claims are certified separately.
+@@ -305,3 +305,14 @@
+ The whole Hamiltonian proposition remains open with no promoted components.
+ This is recorded as separate corrected evidence, not transferred to the
+ original assertion's proof status.
++
++`RadialMoment` maps the complete three-clause radial moment corollary at
++CDI3510–3529. The actual central projective moment is expressed using the
++Euclidean feature radius, the doubled compact angular distance and the actual
++noncompact distance. Constructed isometric radial curves establish the sine
++and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
++The doubled compact scale is explicit; it is not silently identified with the
++undoubled local-distance convention. The earlier radial/log-kernel assertion,
++independent Riemannian tensor/path-length comparison, Hamiltonian identity and
++whole-geometric internal certification remain open. Evidence is preserved in
++`verification/integration-radial-moment.json`.
+--- docs/next-algebraic-mappings.md
++++ preview/docs/next-algebraic-mappings.md
+@@ -276,7 +276,7 @@
+ certificate and maps the full commutator/spread assertion CDI3264–3290. Earlier
+ checkpoint paragraphs above are historical. The remaining foundation work
+ at that checkpoint included Trace/list witness encoders. The current remaining work
+-includes reduction of the remaining encoding-inverse axioms and scalar/module foundations;
++includes reduction of legacy compatibility, supported completeness and scalar/module foundations;
+ whole geometric internal syntax and certificates are still open.
+ 
+ The next scoped source assessment is preserved in
+@@ -294,7 +294,7 @@
+ 17 empty axiom sets, two empty-axiom executable roots and exact old-code
+ equalities for every tree/list. Its canonical successor and actual witness
+ callers now pass the combined audit, with ten empty-axiom code generators.
+-All 57 historical staging records have integrated successors. These implementation
++All 73 historical staging records have integrated successors. These implementation
+ changes do not encode the entire geometric source language internally.
+ 
+ `HamiltonianNormalization` is included in the full audit. It proves the
+@@ -310,24 +310,37 @@
+ of the actual decoded formula at every Nat valuation; no semantic premise,
+ closedness restriction or narrowed syntax was added.
+ 
+-`ConstructiveFormulaRoundtrip` proves the direct encoding inverse for every
+-term, equation and formula, including arbitrary bounded binders. Its 58 owned
+-theorems use only `propext` and `Quot.sound`; classical choice and legacy
+-inverse/soundness proofs are excluded. `ConstructiveCertifiedSoundness`
+-combines these results for the exact designated formula. Twelve semantic
+-consumers now use this chain, including actual `ProofMember` soundness.
+-All 436 existing owned types and universes in the eleven affected modules
+-are preserved. Public legacy-checker hypotheses retain an explicit comparison
+-adapter and its foundations; actual member soundness uses the structural check
+-directly. The combined audit checks five soundness, three inverse, two interface
+-and twelve consumer routes. Lean/Nat, Mathlib-using imports, geometric semantics,
+-completeness and full internal geometric certification remain separate.
+-
+-All 57 historical staging records have integrated successors; drafts are never
+-counted as additional main declarations. Evidence is preserved in
+-`verification/integration-constructive-soundness.json`,
+-`verification/integration-constructive-formula-roundtrip.json` and
+-`verification/integration-soundness-consumers.json`.
++`ConstructiveFormulaRoundtrip` now has 60 owned declarations (58 theorems),
++all with empty declared-axiom closures. The full term/equation/formula inverse
++retains arbitrary binders and exactly the existing encodings and decoders.
++All 20 previous public statement types and universes are preserved; proof
++bodies are replaced, and historical proof-body evidence remains separately pinned.
++The unchanged `ConstructiveCertifiedSoundness.encoded_sound` now also has an
++empty axiom closure. Its legacy-checker adapter retains the three audited axioms.
++
++`ConstructiveWitness` now proves full AProof, NProof, TraceProof and arbitrary
++child-list encoding inverses directly, including invalid inference trees.
++Ten of its twelve owned declarations have empty axiom closures. The two
++preserved legacy interfaces retain the three audited axioms because their
++types still mention the inherited inference/checker. All five previous public
++statement types and universes and all computational code values are preserved.
++Structural acceptance is a separate empty-axiom interface, without an added
++truth, closedness, binder-distinctness or accepted-proof premise.
++
++Twelve semantic consumers continue to use the direct soundness chain, including
++actual `ProofMember` soundness. Their source files are unchanged in this
++checkpoint; the earlier 436-type preservation result remains historical
++evidence. The current numeric audit checks five soundness, seven inverse, two
++interface and twelve consumer routes, alongside ten direct witness routes.
++Lean/Nat, Mathlib-using imports, legacy compatibility, supported completeness,
++geometric semantics and full internal geometric certification remain separate.
++
++All 73 historical staging records have integrated successors; drafts are never
++counted as additional main declarations. Current replacement evidence is in
++`verification/integration-empty-formula-inverse.json` and
++`verification/integration-direct-witness.json`. Prior formula, witness and
++consumer manifests retain their original proof claims with explicit successor
++or dependency-refresh notes; they do not claim unchanged replacement bodies.
+ 
+ `AffineStabilizerMoment` maps the complete two-clause affine stabilizer moment
+ readout at CDI3462–3481: the actual block-operator moment ratio and its central
+@@ -337,3 +350,14 @@
+ later homogeneous form. This adds one whole source correspondence and two
+ components, without assuming the Hamiltonian identity. Internal certification
+ of the whole assertion and elimination of scalar/module foundations remain open.
++
++`RadialMoment` maps the complete three-clause radial moment corollary at
++CDI3510–3529. The actual central projective moment is expressed using the
++Euclidean feature radius, the doubled compact angular distance and the actual
++noncompact distance. Constructed isometric radial curves establish the sine
++and hyperbolic-sine readouts, with the exact open-ball domain and zero included.
++The doubled compact scale is explicit; it is not silently identified with the
++undoubled local-distance convention. The earlier radial/log-kernel assertion,
++independent Riemannian tensor/path-length comparison, Hamiltonian identity and
++whole-geometric internal certification remain open. Evidence is preserved in
++`verification/integration-radial-moment.json`.

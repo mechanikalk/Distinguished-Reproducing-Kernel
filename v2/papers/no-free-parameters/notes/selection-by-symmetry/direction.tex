@@ -1,0 +1,210 @@
+% The question, the extra information available to the event, and the proof.
+\running{1\enspace /\enspace The datum}
+\anchorpage{1. What must return?}{sec:datum}
+{\sffamily\bfseries\fontsize{25.5}{29}\selectfont \thetitle\par}
+{\sffamily\large\color{slate}How symmetry fixes the dimension and reconstruction fixes the power\par}
+{\sffamily\color{slate}Karl J. Kreder III\enspace\textperiodcentered\enspace
+Working paper\enspace\textperiodcentered\enspace December 11, 2026\par}
+\vspace{4pt}
+
+\topic{What must return?}
+Suppose a state carries a signal and a rule for comparing signals. The signal
+may change at each step. The rule must come back exactly.
+
+Write $K(x,y)$ for the comparison of two inputs. All these values together
+make up the \emph{kernel} $K$. Write $\Sigma$ for the whole state and $T_K$
+for one step, or \emph{event}. The starting requirement is the datum
+\begin{equation}\label{eq:datum}
+  \boxed{\displaystyle T_K(\Sigma)=(K,\Sigma'),\qquad K\ne 0.}
+\end{equation}
+The first output agrees with $K$ on every pair. The second is a new state
+that still carries $K$. We seek a continuing history. Each state in it
+must have an exact predecessor and must be able to produce a successor.
+
+\topic{A return that works in every dimension}
+Compare arrows by their dot product, $K(x,y)=x\cdot y$. Let the state
+carry an arrow $u$ and reverse it at each event. Moving both inputs this
+way preserves every comparison,
+\[
+                     K(-x,-y)=(-x)\cdot(-y)=x\cdot y.
+\]
+We can even recover the rule from separate readings against the coordinate
+axes $e_1,\ldots,e_m$. Multiply the two readings at each axis and add,
+\[
+          \sum_{j=1}^{m}K(x,e_j)K(e_j,y)
+             =\sum_{j=1}^{m}x_jy_j=K(x,y).
+\]
+The history alternates between $u$ and $-u$. Each state produces the
+other. This works for every positive $m$, so exact return leaves the
+dimension open.
+
+\topic{What would make the problem harder?}
+The arrow has reversed, but it still lies on the same line. Suppose the
+next arrow must leave that line. If the state carries one arrow, where
+can it find a second direction? A choice made by someone drawing the
+coordinate axes would give the event information from outside the state.
+
+We will give the state one more piece of information, the phase of a
+frame. In a complex inner product space the state can leave its line
+while respecting all the symmetries of these data in exactly two
+dimensions. Recovering every holomorphic polynomial from uniform
+samples on the unit ball then gives a power of three.
+
+\conclusion{Two separate questions drive the argument. What can the state
+determine from its own data? Which comparisons can it recover from samples?}
+
+\par\smallskip
+\captiontext{The argument runs through \hyperref[sec:result]{page~\pageref*{sec:result}}.
+The \hyperref[sec:dimension]{dimension proof},
+\hyperref[sec:cubic]{calculation of the power} and
+\hyperref[sec:dual]{compact dual construction} can also be read separately.}
+
+\paperpage{2}{The information in a state}{What can the state use to move?}{sec:input}
+Draw an arrow pointing to the right. The instruction ``turn upward''
+works because the page supplies a second direction. To get the same
+answer in any coordinates, we must specify what the state itself supplies.
+
+\topic{A length and a phase}
+We now assume a finite-dimensional complex inner product space. This
+adds a common meaning for length and phase. A vector on the line
+through $u$ has the form $a u$ for a complex number $a$. Multiplying $u$
+by $i$ changes its phase by a quarter turn but still leaves it on this
+complex line. Let $n$ count independent complex directions.
+
+For two columns $z,w$, write $w^\dagger z=\sum_j\overline{w_j}z_j$ for
+their inner product. The dagger conjugates the entries and turns a column
+into a row. The squared length is $z^\dagger z=\norm z^2$.
+
+Suppose one event moves both inputs by a complex-linear map $Q$. For
+the comparisons to return we require
+\begin{equation}\label{eq:transport}
+                     K(Qz,Qw)=K(z,w).
+\end{equation}
+We require that comparing a small input with itself reveals its length.
+Setting $z=w=rx$ for small $r>0$ in~\eqref{eq:transport} then gives
+$\norm{Qx}=\norm x$. A complex-linear map preserving every length is
+called \emph{unitary}. It preserves inner products too, as we can check
+by expanding the squared lengths of $x+y$ and $x+iy$.
+
+\topic{Which information can choose the next arrow?}
+Give the event a unit vector $u$, the \emph{anchor}. This is a direction
+of motion at the origin. It need never be a point where we sample $K$.
+
+An ordered list of $n$ mutually perpendicular unit vectors is a
+\emph{frame}. Put these vectors into the columns of a matrix. Its
+determinant is a complex number $\delta$ of magnitude one. We call it
+the frame phase. Let the state retain the first column $u$ and this
+one number $\delta$. The other columns are unavailable.
+
+Reversing one column multiplies the determinant by $-1$. Reversing two
+columns leaves it unchanged. These two facts will do most of the work.
+
+\topic{A test for an outside choice}
+Require a definite new anchor $v=Qu$ outside the line through
+$u$. The rule for choosing it may use $u$ and $\delta$. Other content may travel
+with the state, but it cannot supply another preferred direction.
+
+If a unitary change $U$ leaves both inputs fixed, doing the calculation
+in the changed coordinates must give the same answer. In symbols,
+\begin{equation}\label{eq:fixed}
+               Uu=u,\qquad \det U=1
+                 \qquad\Longrightarrow\qquad Uv=v .
+\end{equation}
+The determinant condition keeps the phase fixed because applying $U$ to
+all frame columns multiplies their determinant by $\det U$.
+
+\conclusion{Any symmetry that leaves the information used for the choice
+unchanged must also leave the chosen vector unchanged.}
+
+\paperpage{3}{Dimension}{Why exactly two complex directions?}{sec:dimension}
+Remove from the proposed next vector $v$ the part along $u$,
+\[
+                   p=v-u(u^\dagger v).
+\]
+The remainder $p$ is perpendicular to $u$. It is nonzero precisely
+because the next vector has to leave the original line. Every symmetry
+in~\eqref{eq:fixed} must fix $p$ as well. We can now count dimensions.
+
+\topic{One direction gives no way out}
+On a single complex line, every vector is a multiple of $u$. Removing
+that multiple leaves zero. A unit anchor already rules out dimension zero.
+
+\topic{A third direction lets us reverse the answer}
+Suppose there are at least three complex directions. Take $a=p/\norm p$.
+Choose a unit vector $c$ perpendicular to both $u$ and $a$.
+Reverse $a$ and $c$ together, leaving every other axis fixed.
+\figureline{double-reversal}{Figure 1. The two reversals have determinant
+$(-1)(-1)=1$. The anchor and phase stay fixed. The proposed perpendicular
+component points the other way.}
+
+\smallskip
+This change preserves lengths. It keeps $u$ and the determinant phase
+exactly as they were. By~\eqref{eq:fixed} it must keep $p$ fixed, yet
+it sends $p$ to $-p$. Only the zero vector could pass both tests.
+
+\topic{Two directions let the phase decide}
+In dimension two, reversing the perpendicular direction would change
+the determinant. There is no third direction to reverse with it.
+
+Here $u$ has a single perpendicular complex line. Take any unit vector
+$b_0$ on it. Every unit vector there is $b=\eta b_0$ for some $|\eta|=1$.
+To complete the frame with the given phase, require
+\[
+               \det[u\ \ b]=\eta\,\det[u\ \ b_0]=\delta .
+\]
+Exactly one value of $\eta$ works. For example, if $u=(1,0)$ and the
+phase is $1$, then $b=(0,1)$. If the phase is $i$, then $b=(0,i)$.
+Any symmetry fixing $u$ and the phase must preserve this unique answer.
+
+Without the frame phase, even in two dimensions a single reversal
+would leave all the input information unchanged. The same obstruction
+would return.
+
+\conclusion{Only in dimension two can the state determine a nonzero
+perpendicular vector in this way. Matching the frame phase fixes the
+unit vector on that line.}
+
+\paperpage{4}{The event}{Can the next state do it again?}{sec:cycle}
+In two dimensions we can write the answer without ever picking a trial
+vector. For $u=(u_1,u_2)^{\mathsf T}$, its \emph{companion} is
+\begin{equation}\label{eq:companion}
+  b=\delta\begin{pmatrix}-\overline{u_2}\\\overline{u_1}\end{pmatrix}.
+\end{equation}
+The two terms in $u^\dagger b$ cancel. The squared length of $b$ is
+$|u_2|^2+|u_1|^2=1$, and the determinant of $[u\ \ b]$ is
+$\delta(|u_1|^2+|u_2|^2)=\delta$.
+
+\topic{One motion that works}
+We choose the next anchor to be $-b$. This fixes the sense of the turn.
+To keep the same frame phase, the new companion must be $u$, since
+$\det[-b\ \ u]=\delta$. The linear map carrying the old frame to the
+new one is therefore
+\begin{equation}\label{eq:turn}
+          Qu=-b,\qquad Qb=u,\qquad Q=ub^\dagger-bu^\dagger.
+\end{equation}
+It exchanges two perpendicular unit vectors and changes one sign.
+It preserves inner products and has determinant one. In this frame it
+is a quarter turn. A continuous rotation through the same angle also
+has determinant one at every intermediate step.
+
+\figureline{frame-cycle}{Figure 2. The green arrow is the anchor and
+the orange arrow is its calculated companion. The diagram shows their real
+span. After four steps both return to their original positions.}
+
+\topic{The successor can calculate the same motion}
+The successor knows its anchor $-b$ and the unchanged phase $\delta$.
+Equation~\eqref{eq:companion} recovers $u$ as its companion. Substituting
+the successor's own two vectors into~\eqref{eq:turn} gives
+\[
+              Q'=(-b)u^\dagger-u(-b)^\dagger=Q.
+\]
+The same calculation works at each step. Since $Q^2=-I$, four steps
+give the identity. Every position in the cycle has a predecessor.
+
+\topic{Why the information restriction matters}
+If the state could supply $b$ independently, we could rotate $u,b$ in
+three dimensions and leave the third direction alone. The double reversal
+would then change an input, $b$, and the contradiction would disappear.
+
+\conclusion{Symmetry fixes the dimension. The quarter turn gives an
+explicit continuing motion. Many comparison rules can survive that motion.}

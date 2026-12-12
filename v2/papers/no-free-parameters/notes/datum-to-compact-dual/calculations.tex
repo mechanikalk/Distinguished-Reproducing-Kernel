@@ -1,0 +1,178 @@
+\appendixpage{B}{How a pair produces the step}{app:matrix}
+
+\topic{Why the reference coordinate contributes}
+Use homogeneous columns $(Z,s)$ with $Z\in\C^n$ and $s\in\C$.
+The label in the chart is $x=Z/s$ for $s\ne0$. The construction represents
+a displacement $u$ at the origin by the infinitesimal matrix
+\[
+ X_\eps(u)=\begin{pmatrix}0&u\\-\eps u^\dagger&0\end{pmatrix}.
+\]
+This matrix sends the reference column $(0,1)$ to $(u,0)$.
+For $D_\eps=\operatorname{diag}(I_n,\eps)$ it satisfies
+$X_\eps(u)^\dagger D_\eps+D_\eps X_\eps(u)=0$, the condition for
+preserving the signed form to first order.
+
+The commutator $[X,Y]=XY-YX$ compares the two orders of two changes.
+Indeed $(I+hX)(I+hY)-(I+hY)(I+hX)=h^2[X,Y]$. Fixing the orientation
+with the factor $-\eps$, direct multiplication gives
+\[
+ -\eps[X_\eps(u),X_\eps(v)]
+  =\begin{pmatrix}A&0\\0&-\lambda\end{pmatrix},
+ \qquad A=uv^\dagger-vu^\dagger,\qquad
+ \lambda=\tr A=v^\dagger u-u^\dagger v .
+\]
+The homogeneous motion has $\dot Z=AZ$ and $\dot s=-\lambda s$.
+The quotient rule now gives the full tangent action
+\[
+      \dot x=\frac{\dot Z}{s}-\frac{Z\dot s}{s^2}
+             =Ax+\lambda x=Qx .
+\]
+The homogeneous block always has trace zero. The trace of the tangent
+matrix is $(n+1)\lambda$. It is this latter trace that enters~\eqref{eq:balance}.
+
+This calculation also displays compact duality. In the complexified
+matrix algebra, $iX_-(u)=X_+(iu)$. Replacing the noncompact tangent
+matrices by $i$ times those matrices keeps the block diagonal
+stabilizer and reverses the tangent bracket, since $[iX,iY]=-[X,Y]$.
+
+\topic{Why applying the generator is a restriction}
+The dagger transposes a matrix and conjugates its entries. It reverses
+the two products in $A$, giving $A^\dagger=-A$. Since $\lambda$ is
+purely imaginary, $Q^\dagger=-Q$ too. Every such generator has a unitary
+flow, because the derivative of $(e^{tQ})^\dagger e^{tQ}$ vanishes.
+
+The event uses $Q$ itself. Preservation of all lengths implies
+$Q^\dagger Q=I$ by testing $x+y$ and $x+iy$ to recover the real and
+imaginary cross terms. Thus $I=-Q^2$. Grouping even and odd powers gives
+\[
+        e^{tQ}=I\cos t+Q\sin t,\qquad e^{(\pi/2)Q}=Q .
+\]
+Equivalently $H=iQ$ is self-adjoint and $e^{-itH}=e^{tQ}$. Diagonalizing
+$H$ also gives $\det(e^{tQ})=e^{t\,\tr Q}$, the product of its phase factors.
+
+\topic{Two ways to change the question}
+For $u=e_1,v=e_2$ in $\C^3$ the formula gives $Q=J\oplus0$.
+Applying $Q$ erases the third direction. Using $e^{(\pi/2)Q}=J\oplus1$
+instead would preserve it. The two operations coincide only after the
+generated step passes the length test.
+
+In $\C^4$, two independent pairs give $J\oplus J$, which preserves
+lengths and frame phase. Thus allowing two generators would reopen a
+dimension excluded by the single-pair rule.
+
+\appendixpage{C}{One measure for every comparison}{app:weights}
+
+Write $\alpha=(a,b)$ with $a,b$ nonnegative integers, $k=a+b$,
+$\alpha!=a!b!$ and $z^\alpha=z_1^az_2^b$. In the coordinates of
+\eqref{eq:two}, expand
+\[
+ K_\pm(z,w)=\sum_\alpha c^\pm_\alpha z^\alpha\overline{w^\alpha},
+ \qquad
+ c^+_\alpha=\frac{3!}{\alpha!(3-k)!}\quad(k\le3),\quad
+ c^-_\alpha=\frac{(k+2)!}{2\alpha!}\quad(k\ge0).
+\]
+The binomial theorem gives the first formula. Expanding
+$(1-s)^{-3}=\sum_{k\ge0}\binom{k+2}{2}s^k$ gives the second.
+There are $1+2+3+4=10$ monomials on the compact chart. They represent
+homogeneous cubics after restoring the last coordinate. On the ball
+there are monomials of arbitrarily high degree.
+
+\topic{Choosing the weights}
+Use Lebesgue measure $d^4x$ in two complex coordinates. Take
+\[
+ d\mu_+(x)=\frac{20}{\pi^2}\frac{d^4x}{(1+\norm x^2)^6}
+       \quad(x\in\C^2),\qquad
+ d\mu_-(x)=\frac{2}{\pi^2}d^4x
+       \quad(\norm x<1).
+\]
+For either sign the origin section is the constant one. Reproduction at
+the origin therefore requires unit total mass. The calculation below
+checks the constants and the other moments together.
+
+Individual coordinate rotations preserve each measure. Integrating
+$\overline{x^\alpha}x^\beta$ gives zero whenever $\alpha\ne\beta$
+because at least one coordinate retains a nonzero angular frequency.
+For matching powers, put $s=|x_1|^2$, $t=|x_2|^2$. Integrating the two
+angles gives $\pi^2\,ds\,dt$. Substitute $r=s+t$ and $y=s/r$.
+The common factor from $y$ is $\int_0^1 y^a(1-y)^b\,dy=\alpha!/(k+1)!$.
+The remaining integrals are
+\[
+ \int_0^\infty \frac{r^{k+1}\,dr}{(1+r)^6}
+      =\frac{(k+1)!(3-k)!}{5!}\quad(k\le3),\qquad
+ \int_0^1r^{k+1}\,dr=\frac1{k+2}.
+\]
+The first follows by changing variables to $r/(1+r)$ and integrating by
+parts. Multiplying by the respective constants gives
+$\int |x^\alpha|^2\,d\mu_\pm=1/c^\pm_\alpha$.
+
+\topic{Reconstructing the full kernel}
+For fixed $z,w$ the resulting pairing is
+\[
+ \int K_\pm(z,x)K_\pm(x,w)\,d\mu_\pm(x)
+    =\sum_\alpha (c^\pm_\alpha)^2
+      \frac{z^\alpha\overline{w^\alpha}}{c^\pm_\alpha}=K_\pm(z,w).
+\]
+On the ball, $\sum_j|z_j\overline{x_j}|\le\norm z<1$ uniformly in $x$,
+and likewise for $w$. The series are absolutely and uniformly convergent
+in the integration variable, justifying the termwise calculation.
+Taking $\alpha=(1,0)$ gives the $1/3$ used on \pageof{sec:result}.
+
+The same pairing recovers every monomial in the expansion. If a finite
+linear combination were perpendicular to every kernel section, all its
+values would vanish. On the compact chart this proves that the sections
+span all ten monomials. On the ball the same argument applies through
+each finite degree, giving arbitrarily many independent modes.
+
+\appendixpage{D}{How the two geometries differ}{app:geometry}
+The same quarter turn preserves both kernels. To see a difference, leave
+one reference at the origin and move just the other input. The squared
+overlap of the two normalized sections is
+\[
+    P_\eps(z,0)=\frac{|K_\eps(z,0)|^2}{K_\eps(z,z)K_\eps(0,0)}
+              =(1+\eps\norm z^2)^{-3\eps}.
+\]
+Both lose $3\norm z^2$ to leading order. At order $\norm z^4$ the positive
+sign adds $6\norm z^4$ and the negative sign adds $3\norm z^4$.
+The agreement at small distances coexists with different finite readings.
+
+\topic{The metric and the sign of curvature}
+To separate the role of the power from dimension selection, temporarily
+allow any positive integer $p$ in place of 3, in dimension $n\ge1$.
+Write $d=1+\eps\norm z^2$ and $\Phi=\eps p\log d=\log K(z,z)$.
+The local comparison metric in the convention used here is
+\[
+ g_{a\bar b}=\partial_{z_a}\partial_{\bar z_b}\Phi
+         =p\left(\frac{\delta_{ab}}d-
+                 \frac{\eps\,\bar z_a z_b}{d^2}\right).
+\]
+It is the quadratic loss of normalized squared overlap between $z$ and
+$z+dz$. This follows by taking the logarithm of that overlap. Terms
+involving only $dz$ or only $d\bar z$ cancel, leaving the mixed derivatives.
+
+At zero, $g=pI$ and its first derivatives vanish. With the curvature
+convention $R_{a\bar b c\bar d}(0)=-\partial_{z_c}\partial_{\bar z_d}
+g_{a\bar b}(0)$ at such a point, the quadratic terms give
+\[
+    R_{a\bar b c\bar d}(0)
+    =\eps p\,(\delta_{ab}\delta_{cd}+\delta_{ad}\delta_{cb}) .
+\]
+The same sign holds at every point. A unitary transformation of the
+underlying signed form can move any chosen line of the given type to
+the reference line by extending normalized representatives to orthogonal
+frames. In the new chart $\Phi$ changes by a multiple of the logarithm of
+the squared modulus of a nonvanishing holomorphic coordinate factor.
+Its mixed derivatives vanish. Thus this change of frame preserves $g$.
+
+\topic{Why the proposed degree is natural}
+The $n-1$ directions perpendicular to $z$ have metric factor $p/d$ and
+the radial complex line has factor $p/d^2$. Hence
+\[
+     \det g=\frac{p^n}{d^{n+1}},\qquad
+     \frac{\det g}{K(z,z)}=p^n d^{-(n+1+\eps p)} .
+\]
+For a section density proportional to geometric volume divided by
+$K(z,z)$, the ball density is constant exactly at $p=n+1$. Using that
+degree for the dual gives $d^{-6}$ on the compact chart at $n=2$,
+as in \appref{app:weights}{C}. This motivates the profiles under the
+stated density convention. The length test on \pageof{sec:readings}
+works for every positive $p$ and cannot by itself determine this degree.

@@ -1,0 +1,25 @@
+import AnchorBound
+import Drk.Papers.NoFreeParameters.ConstructedCandidateExclusion
+import Drk.Papers.NoFreeParameters.ConstructedDualReturn
+import Drk.Papers.NoFreeParameters.SuccessiveReturnEvaluation
+import Drk.Papers.NoFreeParameters.SelectedGeneratorIdentification
+import Drk.Papers.NoFreeParameters.KernelCompactDuality
+
+/- Check the public statements used in the paper against the local library. -/
+#print axioms Drk.DRK.ClosureProposal.AdmittedDomain.prior
+open Drk.FPL
+#print axioms ConstructedCandidateExclusion.compact_four_family_certificate
+#print axioms CommutatorSelection.double_commutator_tangent
+#print axioms ActualGeneratedCarrier.unitary_of_actual_output
+#print axioms AnchorBound.anchor_reading
+#print axioms AnchorBound.shift_le_half
+#print axioms AnchorBound.no_perpendicular_unit
+#print axioms AnchorBound.of_admitted_state
+#print axioms AnchorBound.dimension_of_no_perpendicular_unit
+#print axioms AnchorBound.dimension_le_two
+#print axioms ConstructedSelection.dimension_le_two_of_exact_event
+#print axioms ConstructedSelection.unit_trace_branch_iff_dimension_two
+#print axioms SelectedGeneratorIdentification.selected_admitted_identification
+#print axioms SuccessiveReturnEvaluation.actual_four_successors
+#print axioms KernelCompactDuality.dual_kernel
+#print axioms ConstructedDualReturn.recursive_dual_return

@@ -1,0 +1,654 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{linkblue}{RGB}{24,64,105}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={The Distinguished Reproducing Kernel},
+ pdfauthor={Karl J. Kreder III},
+ pdfsubject={Exact closure, admissibility, and local kernel geometry; proposed revision},
+ pdfkeywords={distinguished reproducing kernel, exact closure, admissibility, normalized overlap, kernel geometry}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TK}{T_K}
+\newcommand{\RK}{R_K}
+\newcommand{\DK}{D_K}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ov}{\widehat\Phi}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{The Distinguished Reproducing Kernel\\
+\large Exact closure, admissibility, and local kernel geometry}
+\author{Karl J. Kreder III}
+\date{September 11, 2026\\[3pt]\small Proposed revision}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Distinguished Reproducing Kernel (DRK) is formulated as a joint closure
+requirement on a maintained kernel, a whole candidate state, and the closure operator
+generated with them. Its primitive equation is pair-valued:
+$T_K(\Sigma)=(K,\Sigma')$, with $K\subsetneq\Sigma$ and
+$K\subsetneq\Sigma'$. Exactness preserves the maintained kernel itself;
+nondegeneracy requires state content beyond that kernel. Reproduction further
+requires the produced state to be admissible for the same closure
+operator. Admission includes standing as a state produced by prior
+closure over that kernel. We distinguish these requirements from their consequences and
+derive necessary restrictions on kernel return, continued closure, and
+dependence on equivalent presentations. In an analytic realization, a stable
+regularized value determines where the operator can act; the existence
+of that value is a realization problem. Analytic well-posedness alone does
+not establish closure-produced admission. We explore a candidate positive
+holomorphic kernel representation and derive its conditional consequences:
+finite nonzero kernel states, normalized
+overlaps, a phase--contrast relation, and the local metric identity
+$g_{\widehat\Phi}=\tfrac12g_K$. These results provide a foundation for using
+exact closure to constrain admissible constructions and recover local
+comparison geometry. The construction and identification of an admissible
+solution is left for future work.
+\end{abstract}
+\noindent\textbf{Keywords:} distinguished reproducing kernel; exact closure;
+admissibility; regularized realization; normalized overlap; kernel geometry.
+
+\section{Introduction}
+
+A reproducing kernel relates evaluation, state comparison, and geometry.
+Classical theory permits both directions of construction: a Hilbert space
+with continuous evaluations determines a kernel, while a positive kernel
+determines its reproducing-kernel Hilbert space
+\cite{Aronszajn,PaulsenRaghupathi}. The
+additional question considered here concerns the simultaneous realization of
+a maintained kernel, a whole state carrying it, and the operator through
+which that state closes.
+
+The Distinguished Reproducing Kernel (DRK) expresses this question through
+the pair-valued law
+\begin{equation}
+ \TK(\Sigma)=(K,\Sigma'),\qquad
+ K\subsetneq\Sigma,\quad K\subsetneq\Sigma'.
+ \label{eq:primitive}
+\end{equation}
+The first component records the maintained kernel. The second records the
+produced state, including its content beyond the kernel. Keeping both
+components makes it possible to distinguish exact kernel return from the
+further requirement that the produced state support closure again.
+
+The present paper develops the foundation and its necessary restrictions.
+It separates three levels: the closure requirements themselves, their
+structural consequences, and the local geometry of a proposed positive
+holomorphic realization. The analytic properties explored in the latter
+specify a candidate form of solution. In particular, a requirement
+of representative-independent closure is distinct from a proof that a
+particular regularized construction converges. This distinction lets the
+framework impose a meaningful test while leaving its realization to further
+analysis.
+
+Section~\ref{sec:codetermination} develops reproductive co-determination.
+Sections~\ref{sec:datum}--\ref{sec:analytic} formulate admissibility,
+reproduction, and the restrictions on exact analytic closure.
+Sections~\ref{sec:states}--\ref{sec:geometry} establish conditional local
+kernel geometry. The final section explains how these results support the
+construction and identification questions assigned to the Fixed Point paper
+\cite{FixedPoint}. No particular domain, dimension, or kernel formula is
+selected here.
+
+\section{Reproductive co-determination}\label{sec:codetermination}
+
+The maintained kernel $K$, the whole state $\Sigma$, and the
+kernel-generated closure operator $\TK$ acquire standing through the same
+closure datum. The kernel supplies the maintained basis, the state carries
+that basis together with its realized content, and the operator expresses
+the closure action of that kernel on the whole state. The word
+\emph{operator} refers here to the state-to-pair action in
+\eqref{eq:primitive}; its concrete analytic form belongs to a realization.
+
+Co-determination concerns how these objects are admitted together. The
+operator's action and its admissible domain must be supported by the same
+kernel-generated construction. A realization must therefore explain how
+the maintained kernel participates in generating the closure prescription
+and the states on which it has standing. Merely assigning an independently
+chosen map the name $T_K$ does not establish that relationship. This is the
+kernel formulation of the connection between admissibility and
+reproduction developed in \emph{Logicality}~\cite{Logicality}.
+
+The pair-valued output is essential to this interpretation. Its first
+component preserves the maintained kernel exactly. Its second component
+$\Sigma'$ carries the produced whole state: the response, residue,
+transition, and other state content that a realization supplies beyond
+$K$. A calculation that records only return of the kernel leaves this
+second component unresolved. Ordinary reproducing-kernel identities thus
+supply one part of the comparison, while whole-state closure requires the
+produced state and its admission to be accounted for as well.
+
+Admission has a prior-closure meaning. A state has standing as an input
+because it has been produced by closure over the same kernel. Reproduction
+requires that the operator's next action again preserve $K$ and produce
+an admitted state. These are the input and output sides of one continuing
+closure relation. Their joint realization is what allows the admitted
+domain and the operator's action to be considered together.
+
+This viewpoint makes geometry a question about what an admissible closure
+realization carries. If the maintained kernel admits an analytic
+representation, its sections can be compared and their local geometry
+examined. The later sections explore one possible form of that
+representation. The conceptual role of the datum is to specify the closure
+criterion against which such a proposal must be tested.
+
+\section{The closure datum and generated admissibility}\label{sec:datum}
+
+The notation $K\subsetneq\Sigma$ means that the state properly carries the
+maintained kernel: the kernel occurs as a substructure, and the state is not
+exhausted by it. The concrete meaning of this relation belongs to a
+realization. It is not an inclusion between a function and a set of its
+arguments. Equation~\eqref{eq:primitive} contains two separate proper-substate
+conditions, both involving $K$.
+
+\begin{samepage}
+\begin{definition}[Joint closure proposal]
+A DRK closure proposal seeks a simultaneous realization of a nonzero
+maintained kernel $K$, whole candidate and produced states $\Sigma$ and
+$\Sigma'$, and a kernel-generated closure operator $\TK$, satisfying
+\eqref{eq:primitive}. The proposal includes the identifications required to
+recognize the same kernel and the same states in equivalent presentations.
+\end{definition}
+\end{samepage}
+
+A proposal supplies the data to be tested. Write $W_K$ for the technical
+domain on which its operator has a single well-defined value. Analytic
+well-posedness is necessary for an input, but admission also requires its
+standing as a state produced by closure. The admitted domain $\DK$ is
+realized with the kernel and its operator, subject to the following
+conditions. Section~\ref{sec:analytic} describes $W_K$ for a regularized
+analytic construction.
+
+\begin{definition}[Admissibility over the maintained kernel]
+An admitted domain $\DK$ consists of states with both of the following
+properties:
+\begin{enumerate}
+ \item Every $\Sigma\in\DK$ lies in $W_K$ and properly carries $K$.
+ \item Every $\Sigma\in\DK$ has a predecessor $\Sigma_-\in\DK$ under
+       the same closure operator, satisfying
+       \begin{equation}
+        \TK(\Sigma_-)=(K,\Sigma).
+        \label{eq:prior-closure}
+       \end{equation}
+\end{enumerate}
+Relative to this jointly realized domain, write
+\begin{equation}
+ \Adm_K(\Sigma)
+ \quad\Longleftrightarrow\quad
+ \Sigma\in\DK.
+ \label{eq:admission}
+\end{equation}
+Thus an admissible input is a closure-produced state over $K$, properly
+carries that kernel, and supports a well-defined action of its operator.
+\end{definition}
+
+The predecessor condition gives admission its prior-closure meaning.
+These conditions are imposed simultaneously on a realization; they are not
+an admission procedure beginning with a separately stipulated initial
+state. A proposed further transition and admission of its output must still
+be tested.
+
+\begin{definition}[Reproductive closure]
+A realized action on $\Sigma$ is reproductive over $K$ when
+\begin{equation}
+ \Rep_K(\TK;\Sigma)\quad\Longleftrightarrow\quad
+ \Adm_K(\Sigma)\ \text{and}\quad
+ \exists\Sigma'\in\DK:\ \TK(\Sigma)=(K,\Sigma').
+ \label{eq:reproduction}
+\end{equation}
+A reproductive branch has a nonempty admitted domain $\DK$ for which,
+at every $\Sigma\in\DK$,
+\begin{equation}
+ \TK(\Sigma)=(K,\RK\Sigma),\qquad
+ \RK\Sigma\in\DK.
+ \label{eq:branch}
+\end{equation}
+Here $\RK$ denotes the produced-state component of $\TK$ on the branch.
+\end{definition}
+
+These definitions specify what a realization must achieve. They assert
+neither a nonempty admitted domain nor the existence of a reproductive
+branch. Admission records prior production, while reproduction requires the
+proposed next event to preserve $K$ and yield another admitted state.
+
+\begin{proposition}[Prior and further closure over the same kernel]
+On a reproductive branch, fix $\Sigma_0\in\DK$. For every pair of
+nonnegative integers $m,n$, there is a finite sequence of admitted states
+$\Sigma_{-m},\ldots,\Sigma_0,\ldots,\Sigma_n$ satisfying
+\[
+ \TK(\Sigma_j)=(K,\Sigma_{j+1})\quad(-m\le j<n),
+ \qquad K\subsetneq\Sigma_j\quad(-m\le j\le n).
+\]
+\end{proposition}
+\begin{proof}
+Starting at $\Sigma_0$, apply the predecessor condition
+\eqref{eq:prior-closure} finitely many times to obtain the states with
+negative indices. Apply \eqref{eq:branch} finitely many times to obtain
+those with positive indices. Every state obtained lies in $\DK$ and
+therefore properly carries $K$.
+\end{proof}
+
+\section{Necessary restrictions on closure}\label{sec:restrictions}
+
+The following restrictions make explicit the content of the closure law.
+Their role is to identify what would invalidate a proposed realization, and
+which parts of an argument still need to be supplied.
+
+\subsection{Exact kernel return and state nondegeneracy}
+
+\begin{proposition}[Unabsorbed kernel drift]
+Fix a nonzero maintained kernel representative $K$. An output whose first
+component is $\widetilde K\ne K$ does not satisfy exact closure over that
+representative. In a real or complex linear kernel realization, this includes
+an unabsorbed scalar return $cK$ with $c\ne1$.
+\end{proposition}
+\begin{proof}
+Equality of the ordered pairs in \eqref{eq:primitive} requires equality of
+their first components. For a nonzero real or complex kernel,
+$(c-1)K=0$ implies $c=1$.
+\end{proof}
+
+Exactness is tested after the normalizations and representation
+identifications specified by the candidate construction have been carried
+out. A permitted treatment of a residue as produced-state content must be
+part of that construction. Dividing a failed output by a newly chosen
+factor does not prove that the original proposal returned $K$.
+
+The second component has its own restriction. An output $(K,K)$ fails
+\eqref{eq:primitive}, because its state component does not properly carry
+$K$. Thus agreement of the kernel component does not settle state
+nondegeneracy. Likewise, the ordinary kernel reproduction identity alone
+does not specify the produced whole state or establish its admissibility.
+
+\subsection{State admission and transition admission}
+
+For a fixed realized closure operator, a proposed transition
+$\Sigma\rightsquigarrow\Sigma'$ passes reproductive closure precisely
+when
+\begin{equation}
+ \Adm_K(\Sigma),\qquad
+ \TK(\Sigma)=(K,\Sigma'),\qquad
+ \Adm_K(\Sigma').
+ \label{eq:transition}
+\end{equation}
+There are consequently distinct places at which a proposal can fail: the
+input may fail admission, the proposed pair may not be the closure value,
+or the produced state may fail admission for another event. Verifying one
+of these conditions does not verify the other two.
+
+A failed condition should also be distinguished from a condition whose
+status has not been established. An incomplete specification of a whole
+state leaves its admission unresolved. It is not by itself a proof that
+every completion would fail.
+
+\begin{proposition}[Kernel agreement does not establish reproduction]
+Suppose an admissible input has realized output $\TK(\Sigma)=(K,\Sigma')$.
+This event satisfies reproductive closure if and only if
+$\Adm_K(\Sigma')$ holds.
+\end{proposition}
+\begin{proof}
+Under the stated hypotheses, the input and pair-equality conditions of
+\eqref{eq:reproduction} are satisfied. The remaining condition is exactly
+admissibility of the produced state.
+\end{proof}
+
+This separation gives the pair-valued law its practical role. A
+kernel-return calculation, a well-defined action on the input, and closure
+of the output are distinct obligations of a full realization.
+
+\section{Analytic realization and presentation independence}\label{sec:analytic}
+
+In an analytic proposal, the closure operator may first be represented by
+a regularized family. The candidate must specify the regularization, the
+normalization, the topology in which a limit is sought, and the changes of
+presentation that describe the same candidate event. These data are supplied
+with the construction generated by $K$.
+
+Let $\alpha$ index presentations of a fixed whole input $\Sigma$. Suppose
+the candidate provides normalized and transported outputs
+\begin{equation}
+ V^{\alpha}_{K,\epsilon}(\Sigma)
+ =\mathcal N^{\alpha}_{K,\epsilon}
+   \bigl(\mathcal T^{\alpha}_{K,\epsilon}(\Sigma)\bigr)
+ \in Y_K,\qquad \epsilon>0,
+ \label{eq:regularized}
+\end{equation}
+in a common Hausdorff output space $Y_K$. The map
+$\mathcal N^{\alpha}_{K,\epsilon}$ includes the specified normalization and
+the identification with that output space. Its meaning is part of the
+candidate; it need not be scalar multiplication of a whole state.
+
+The equivalence of two presentations must be established from the candidate
+data independently of agreement of their limits. For example, a realization
+may specify how a chart change or cutoff change represents the same event
+and how its output is transported. Independence is required for those
+equivalent presentations, rather than for arbitrary unrelated
+regularization schemes.
+
+\begin{definition}[Stable analytic closure value]
+The analytic value at $\Sigma$ is realized when
+\begin{equation}
+ L_K(\Sigma)=\lim_{\epsilon\downarrow0}
+                  V^{\alpha}_{K,\epsilon}(\Sigma)
+ \label{eq:limit}
+\end{equation}
+exists in $Y_K$ for every allowed presentation of the event and is the same
+after the specified identifications. On the resulting technical domain
+$W_K$, set
+$\TK(\Sigma)=L_K(\Sigma)$.
+\end{definition}
+
+The Hausdorff condition makes the limit of any one convergent family unique.
+Agreement between equivalent families is an additional requirement.
+Existence of the common value determines membership in $W_K$.
+Closure-produced standing additionally requires an admitted domain
+$\DK\subseteq W_K$ satisfying the predecessor and proper-carriage
+conditions. Exact kernel return and further reproduction are then tested
+through \eqref{eq:reproduction}.
+
+\begin{proposition}[Presentation obstruction]\label{prop:presentation}
+Suppose two equivalent presentations of $\Sigma$ have limits $L_1,L_2$ in
+the common output representation. If $L_1\ne L_2$, the candidate does not
+define a realized closure value at $\Sigma$. The same conclusion holds if
+one of the presentations required by the candidate has no limit.
+\end{proposition}
+\begin{proof}
+A realized value must agree with the limit of every allowed presentation
+in \eqref{eq:limit}. Unequal limits cannot both equal that value, and the
+absence of a required limit fails the existence clause of the definition.
+\end{proof}
+
+\begin{corollary}[Necessary analytic conditions]
+If an analytic candidate realizes a reproductive event, its input is
+closure-produced over $K$ and properly carries $K$, its required
+regularized presentations have a common limit
+$(K,\Sigma')$, and its output $\Sigma'$ is again admissible for the same
+operator.
+\end{corollary}
+\begin{proof}
+The common limit is required to realize the action. The predecessor,
+proper-carriage, and domain conditions follow from admission of the input
+and output in \eqref{eq:reproduction}.
+\end{proof}
+
+Proposition~\ref{prop:presentation} is a restriction on candidate
+constructions, not a convergence theorem for an unspecified family. A
+concrete realization must prove the limits, establish their independence,
+and verify the returned pair. These are precisely the analytic obligations
+that the abstract closure law isolates.
+
+\section{Kernel states in a candidate analytic realization}\label{sec:states}
+
+We now examine a possible analytic realization of the DRK datum. If an
+admissible solution admits the positive holomorphic kernel representation
+described below, the following local comparison geometry follows. The
+analytic conditions specify the candidate being explored; they are not
+additional axioms of the DRK. Whether this candidate form occurs in an
+admissible solution remains to be established.
+
+\begin{definition}[Candidate positive holomorphic representation]
+Let $U$ be a complex manifold with a finite-valued smooth Hermitian kernel
+$K:U\times U\to\C$, holomorphic in the first variable and antiholomorphic
+in the second. Assume that $K$ is positive semidefinite: for each finite
+choice of points $z_1,\ldots,z_m$ and scalars $c_1,\ldots,c_m$,
+\[
+ \sum_{i,j=1}^m \overline{c_i}K(z_i,z_j)c_j\ge0.
+\]
+Write $\mathcal H_K$ for its reproducing-kernel Hilbert space and
+$k_z=K(\,\cdot\,,z)$ for its kernel sections. Work on the open set
+\begin{equation}
+ U_+=\{z\in U:K(z,z)>0\}.
+ \label{eq:positive-set}
+\end{equation}
+For this representation to describe an admissible DRK solution, its sections
+and comparisons must be identified with those of the maintained kernel in
+the realized state, and the full closure datum must be satisfied.
+\end{definition}
+
+The existence and uniqueness of $\mathcal H_K$ for the stated positive
+kernel are classical \cite{Aronszajn,PaulsenRaghupathi}. Throughout these sections, inner
+products are linear in their first entry. Thus
+\begin{equation}
+ f(z)=\langle f,k_z\rangle,\qquad
+ K(z,w)=\langle k_w,k_z\rangle,\qquad
+ K(z,z)=\lVert k_z\rVert^2.
+ \label{eq:sections}
+\end{equation}
+
+\begin{proposition}[Finite nonzero sections and positive diagonal]
+In the candidate positive holomorphic representation, $k_z\ne0$ if and only if
+$K(z,z)>0$. Each such section has finite norm and a well-defined unit
+normalization $k_z/\sqrt{K(z,z)}$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:sections} identifies the diagonal with the squared
+Hilbert norm. A nonzero vector has strictly positive norm, and finite kernel
+values make that norm finite. The normalization follows.
+\end{proof}
+
+This conclusion uses the positive pairing of the candidate representation. A
+nonzero section alone does not imply nonzero self-pairing in an indefinite
+realization; such a realization would need its own non-isotropy condition
+to support these normalized comparisons.
+On $U_+$, positivity gives canonical real choices for the diagonal logarithm
+and square root used below.
+
+\begin{definition}[Normalized kernel overlap]
+For $z,w\in U_+$, put
+\begin{equation}
+ \ov(z,w)=\frac{K(z,w)}{\sqrt{K(z,z)K(w,w)}}.
+ \label{eq:overlap}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Normalization and comparison bound]
+The normalized overlap satisfies
+\begin{equation}
+ \ov(z,z)=1,\qquad |\ov(z,w)|\le1.
+ \label{eq:overlap-bound}
+\end{equation}
+For fixed $w\in U_+$, it is nonzero in a neighborhood of $z=w$.
+\end{proposition}
+\begin{proof}
+The positive square root gives the diagonal identity. Cauchy--Schwarz in
+\eqref{eq:sections} gives
+$|K(z,w)|^2\le K(z,z)K(w,w)$, yielding the bound. Finally,
+$K(w,w)>0$ and continuity give a neighborhood on which $K(z,w)\ne0$.
+\end{proof}
+
+The raw kernel and its normalized overlap serve different purposes. In a
+DRK application, the raw kernel would occupy the maintained component of
+the closure law, while the overlap compares its normalized sections.
+Forming the comparison does not replace the kernel component of the
+closure equation.
+
+\section{Local potential, contrast, and metric}\label{sec:geometry}
+
+On $U_+$ define
+\begin{equation}
+ \Phi_K(z)=\log K(z,z),\qquad
+ g^K_{\mu\bar\nu}=\partial_\mu\partial_{\bar\nu}\Phi_K,
+ \qquad \omega_K=i\partial\dbar\Phi_K.
+ \label{eq:potential}
+\end{equation}
+The diagonal is positive and smooth, so $\Phi_K$ is a smooth real local
+potential. Complex derivatives and holomorphic logarithms are used in their
+standard sense \cite{Krantz}.
+
+Fix $w\in U_+$. On a simply connected neighborhood of $w$ where
+$K(z,w)\ne0$, choose a logarithm of the holomorphic raw section and write
+\begin{equation}
+ \log\ov(z,w)=-D_w(z)+iS_w(z),\qquad
+ D_w(z)=-\log|\ov(z,w)|.
+ \label{eq:contrast}
+\end{equation}
+The phase is defined modulo a constant multiple of $2\pi$.
+Equation~\eqref{eq:overlap-bound} gives $D_w\ge0$ and $D_w(w)=0$.
+
+\begin{proposition}[Phase--contrast relation]\label{prop:phase}
+With the convention $\dc=i(\dbar-\partial)$ on real functions,
+\begin{equation}
+ \dd S_w=-\dc D_w+\tfrac12\dc\Phi_K.
+ \label{eq:phase}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $\log K(z,w)=u(z)+iS_w(z)$. The positive denominator in
+\eqref{eq:overlap} changes the amplitude but not the phase, and
+\[
+ u(z)=-D_w(z)+\tfrac12\Phi_K(z)+\tfrac12\Phi_K(w).
+\]
+For a holomorphic logarithm, the Cauchy--Riemann equations give
+$\dd S_w=\dc u$. The last term is constant in $z$, which yields
+\eqref{eq:phase}.
+\end{proof}
+
+The normalization in \eqref{eq:overlap} generally introduces dependence on
+both $z$ and $\bar z$. Proposition~\ref{prop:phase} therefore applies
+holomorphicity to the raw section and retains the diagonal-potential term.
+It requires no choice of a metric to express the phase relation.
+
+The logarithmic comparison satisfies
+\[
+ 2D_w(z)=\log\frac{K(z,z)K(w,w)}{|K(z,w)|^2}.
+\]
+Wherever $g_K$ is nondegenerate, this is the local Calabi diastasis for the
+potential $\Phi_K$ \cite{Calabi}. The next identity records the corresponding
+normalization of the complex Hessian and remains valid when that Hessian
+is degenerate.
+
+\begin{theorem}[Normalized metric identity]\label{thm:metric}
+Define the normalized comparison Hessian at $w$ by
+\begin{equation}
+ g^{\ov}_{\mu\bar\nu}(w)
+ =-\partial_\mu\partial_{\bar\nu}
+       \log|\ov(z,w)|\big|_{z=w}.
+ \label{eq:comparison-hessian}
+\end{equation}
+Then
+\begin{equation}
+ g^{\ov}_{\mu\bar\nu}(w)=\tfrac12g^K_{\mu\bar\nu}(w).
+ \label{eq:half-metric}
+\end{equation}
+More generally, $\partial\dbar D_w=\tfrac12\partial\dbar\Phi_K$
+throughout the chosen zero-free neighborhood.
+\end{theorem}
+\begin{proof}
+The overlap formula gives
+\[
+ D_w(z)=-\log|K(z,w)|
+          +\tfrac12\Phi_K(z)+\tfrac12\Phi_K(w).
+\]
+The first term is pluriharmonic because $K(\,\cdot\,,w)$ is holomorphic
+and nonvanishing on the neighborhood. The last term is independent of $z$.
+Taking the mixed complex Hessian proves the neighborhood identity and then
+\eqref{eq:half-metric}.
+\end{proof}
+
+\begin{corollary}[Semipositive kernel geometry]\label{cor:kahler}
+The Hermitian form $g_K$ is positive semidefinite on $U_+$ and
+$\omega_K$ is a real closed $(1,1)$-form. Wherever $g_K$ is
+nondegenerate, it defines a K\"ahler metric.
+\end{corollary}
+\begin{proof}
+For any complex tangent direction $v$ at $w$, use local coordinates to
+restrict $D_w$ to the complex line $z=w+tv$. This real function has a
+minimum at $t=0$, so its real Laplacian there is nonnegative. Hence
+\[
+ \sum_{\mu,\nu}v^\mu\overline{v^\nu}
+      g^{\ov}_{\mu\bar\nu}(w)
+ =\tfrac14\Delta_t D_w(w+tv)\big|_{t=0}\ge0.
+\]
+Theorem~\ref{thm:metric} proves semipositivity of $g_K$. Reality of
+$\Phi_K$ makes $\omega_K$ real, while
+\[
+ \dd\omega_K
+ =i(\partial+\dbar)\partial\dbar\Phi_K=0
+\]
+by the complex differential identities. A nondegenerate positive
+semidefinite Hermitian form is positive definite, and its closed associated
+form is K\"ahler \cite{GriffithsHarris}.
+\end{proof}
+
+Nonzero kernel states and a positive diagonal thus support normalized
+comparison, while nondegeneracy of the Hessian is the further condition for
+a metric. The local comparison identity follows from the analytic kernel
+hypotheses and is available to every realization that meets them. It
+provides geometric information without identifying which realization
+satisfies the full closure law.
+
+\section{The role of the foundation}
+
+The pair-valued DRK law distinguishes three obligations: the operator
+must act on a whole state with prior closure-produced standing, it must return the maintained kernel
+exactly, and its produced state must remain available to the same
+operator. Analytic realization adds a precise test of
+presentation-independent well-posedness. These obligations restrict a
+proposal even before a realized branch has been identified.
+
+The local analytic results explore what a candidate form of solution would
+make available for geometry. If an admissible solution has the stated
+positive holomorphic representation, it supplies normalized state comparisons, a real contrast,
+a phase relation, and a closed semipositive Hermitian form. Nondegeneracy
+then yields a local K\"ahler metric. These objects are calculated from the
+kernel itself and can be used to examine the geometry carried by a
+realization. Establishing these conditional consequences does not by itself
+establish that the candidate satisfies the datum.
+
+The next task is constructive: exhibit a jointly generated closure
+prescription, prove that its admissible states and reproductive branch
+exist, and determine what further restrictions identify the realized
+kernel and geometry. That is the role of the Fixed Point analysis
+\cite{FixedPoint}. The present foundation supplies the closure criterion,
+its necessary restrictions, and the conditional local consequences against
+which that analysis can be tested.
+
+\begin{thebibliography}{9}
+\bibitem{Aronszajn}
+N. Aronszajn, \emph{Theory of reproducing kernels}, Transactions of the
+American Mathematical Society \textbf{68} (1950), 337--404.
+\href{https://doi.org/10.1090/S0002-9947-1950-0051437-7}{doi:10.1090/S0002-9947-1950-0051437-7}.
+
+\bibitem{PaulsenRaghupathi}
+V. I. Paulsen and M. Raghupathi, \emph{An Introduction to the Theory of
+Reproducing Kernel Hilbert Spaces}, Cambridge Studies in Advanced
+Mathematics \textbf{152}, Cambridge University Press, 2016.
+\href{https://doi.org/10.1017/CBO9781316219232}{doi:10.1017/CBO9781316219232}.
+
+\bibitem{Logicality}
+K. J. Kreder III, \emph{Logicality: The Boundary Between Formal Syntax and
+Logical Authority}, Zenodo, June 15, 2026.
+\href{https://doi.org/10.5281/zenodo.20703221}{doi:10.5281/zenodo.20703221}.
+
+\bibitem{FixedPoint}
+K. J. Kreder III, \emph{No Free Parameters---The Fixed Point Law},
+Zenodo, June 8, 2026.
+\href{https://doi.org/10.5281/zenodo.20596855}{doi:10.5281/zenodo.20596855}.
+
+\bibitem{Krantz}
+S. G. Krantz, \emph{Function Theory of Several Complex Variables},
+2nd ed., AMS Chelsea Publishing, 2001.
+
+\bibitem{Calabi}
+E. Calabi, \emph{Isometric imbedding of complex manifolds}, Annals of
+Mathematics, Second Series, \textbf{58} (1953), no.~1, 1--23.
+\href{https://doi.org/10.2307/1969817}{doi:10.2307/1969817}.
+
+\bibitem{GriffithsHarris}
+P. Griffiths and J. Harris, \emph{Principles of Algebraic Geometry},
+Wiley, 1978.
+\end{thebibliography}
+\end{document}

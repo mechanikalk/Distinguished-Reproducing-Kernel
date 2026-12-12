@@ -1,0 +1,47 @@
+{
+  "status": "passed_and_frozen",
+  "checked_utc": "2026-12-08T06:03:14.000203+00:00",
+  "toolchain": "Lean4.29.1 f72c35b3f637c8c6571d353742168ab66cc22c00",
+  "files": {
+    "/private/tmp/CH2ProjectionCoefficientCore/Concise/ProjectionCoefficientCoreDraft.lean": {
+      "sha256": "5b42fbf9f12dd0d28882a845223c0111bab35b7d3f56c412ee455b823dc07b81",
+      "olean_sha256": "d35a2f7f56161b64fb9f949d3ea0120416903c6597ad665f28dd58c9a5e68c98"
+    },
+    "/private/tmp/CH2ProjectionCoefficientBridge/Concise/ProjectionCoefficientBridgeDraft.lean": {
+      "sha256": "4362ec37cca05c29432b0460f64837a1ab3ab08c4829f035f432c2fb5801c1dd",
+      "olean_sha256": "b29c11704e9061d5ffe28253088391f51fe4fafb3d458175cd9e1780f6e84986"
+    }
+  },
+  "warning_strict_compilation": "passed_core_and_bridge",
+  "core_audit": "/private/tmp/CH2ProjectionCoefficientCore/audit.json",
+  "bridge_audit": "/private/tmp/CH2ProjectionCoefficientBridge/audit.json",
+  "dependencies": {
+    "IncidenceCertificateCore": "8599a9efb9a988f32381d74e152f60bf35503a055fda57e83a97d279b94f1cc9",
+    "IncidenceCoordinates": "7882487f01c0a07d9630bf3e3976c182c619ada018e5da1f251cae2a31bca7b5",
+    "QuadranceSpread": "a6f7504a6917da00d94244ad15404fd5a2070d6f866066fb40566c46061a072f",
+    "GeometricNormalization": "c572137171d8ab33c4f0c58b570e212188ede9f357f5b0d8162cb1d6a409017f",
+    "CarriedInterpretation": "8be7f956846e69dea51837034f6b9efeb78e14abbadfe848bee7a2cb66fd61a3",
+    "ProjectiveReciprocal": "32eb4445d405afb2f6f1468a55912e739fda32d62328630587550b6d466dc348",
+    "CarriedCertificate": "67e92e58f0df414d35acaf8696a84a8fb463dc4f24aefe7e241b88e9d2347372"
+  },
+  "scope": [
+    "Scratch only, no canonical/main changes or Lake target writes.",
+    "Finite internal claims reduce E=((A\u2212B)\u2212B)+B to A\u2212B and E+B to A; A=hxx*hpp, B=hxp*hpx are external semantic substitutions.",
+    "Hermitian projection expansion and discarded norm clearing remain separately proved using actual vectors, sesquilinearity, conjugation, field_simp and ring. The core certificate is not an internal proof of those geometric laws.",
+    "Arbitrary accepted inherited code supplies formula truth; no decoding into a chosen core proof and no concrete acceptance are used by generic geometric endpoints.",
+    "Nonnull pole norm is required for Gram residual norm; both point and pole norms are nonzero for q+s=1. Both signed faces are supported without positivity claims.",
+    "Carried q+s uses existing literal actual-state incidence division and its complex interpretation; unverified reciprocal scratch is not imported.",
+    "The same proof member supplies its actual admitted frame; x,p are external semantic vector arguments, not encoded registers of the closed coefficient formula.",
+    "This internalizes a small scalar reduction used in an actual solution member. Nat/kernel, Hermitian/module, complex-field and incidence normalization foundations remain."
+  ],
+  "commands": {
+    "core": "LEAN_PATH=/private/tmp/CH2ProjectionCoefficientCore LEAN_SRC_PATH empty, LEAN_NUM_THREADS=4: pinned lean -DwarningAsError=true -R /private/tmp/CH2ProjectionCoefficientCore -o .../Concise/ProjectionCoefficientCoreDraft.olean .../Concise/ProjectionCoefficientCoreDraft.lean; then Audit.lean.",
+    "bridge": "Existing lake env LEAN_PATH prefixed /private/tmp/CH2ProjectionCoefficientBridge, LEAN_NUM_THREADS=4: pinned lean -DwarningAsError=true -R /private/tmp/CH2ProjectionCoefficientBridge -o .../Concise/ProjectionCoefficientBridgeDraft.olean .../Concise/ProjectionCoefficientBridgeDraft.lean; then Audit.lean; python3 check_reports.py."
+  },
+  "integration_plan": "Split scratch into Init core; scalar geometric semantics (no GN/CC imports) above QuadranceSpread and IncidenceCoordinates; optional GN proof replacement calling that semantics; native member layer above CarriedCertificate. This can route GN q+s through the certificate while retaining QS APIs. Replacing QS own norm proofs would need a further definitions/expansion split. No integration performed.",
+  "independent_review": {
+    "reviewer": "polynomial_semantics",
+    "status": "read-only scope and proof-route review passed; frozen source hashes verified",
+    "scope": "Actual Gram entries and Hermitian slots, exact nonnull domains, arbitrary-code soundness, actual carried incidence division, and external-vector versus internal-coefficient distinction; no additional compile claimed."
+  }
+}

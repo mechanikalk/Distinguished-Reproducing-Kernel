@@ -1,0 +1,67 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/field-universality/NativeGaussianEndomorphisms.lean:48:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f.toFun ↑n
+in the target expression
+  add (f.toFun (natValue n)) (f.toFun one) = add (natValue n) one
+
+case succ
+f : Endomorphism
+n : Nat
+hn : f.toFun ↑n = ↑n
+⊢ add (f.toFun (natValue n)) (f.toFun one) = add (natValue n) one
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/field-universality/NativeGaussianEndomorphisms.lean:105:19: error: `grind` failed
+case grind
+f : Endomorphism
+hs : f.toFun imag * f.toFun imag = -1
+hi : imag * imag = -1
+hz : (f.toFun imag - imag) * (f.toFun imag + imag) = 0
+h : f.toFun imag - imag = zero
+h_1 : ¬f.toFun imag = imag
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] f.toFun imag * f.toFun imag = -1
+    [prop] imag * imag = -1
+    [prop] (f.toFun imag - imag) * (f.toFun imag + imag) = 0
+    [prop] f.toFun imag - imag = zero
+    [prop] ¬f.toFun imag = imag
+  [eqc] False propositions
+    [prop] f.toFun imag = imag
+  [eqc] Equivalence classes
+    [eqc] {zero, f.toFun imag - imag}
+    [eqc] {-1, imag * imag, f.toFun imag * f.toFun imag}
+    [eqc] {0, (f.toFun imag - imag) * (f.toFun imag + imag)}
+    [eqc] {1, (f.toFun imag - imag) * (f.toFun imag - imag)⁻¹}
+  [ring] Ring `Scalar`
+    [basis] Basis
+      [_] 4 * (f.toFun imag - imag)⁻¹ ^ 2 + 1 = 0
+      [_] f.toFun imag + imag = 0
+      [_] imag + -2 * (f.toFun imag - imag)⁻¹ = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/field-universality/NativeGaussianEndomorphisms.lean:106:43: error: `grind` failed
+case grind
+f : Endomorphism
+hs : f.toFun imag * f.toFun imag = -1
+hi : imag * imag = -1
+hz : (f.toFun imag - imag) * (f.toFun imag + imag) = 0
+h : f.toFun imag + imag = zero
+h_1 : ¬f.toFun imag = -imag
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] f.toFun imag * f.toFun imag = -1
+    [prop] imag * imag = -1
+    [prop] (f.toFun imag - imag) * (f.toFun imag + imag) = 0
+    [prop] f.toFun imag + imag = zero
+    [prop] ¬f.toFun imag = -imag
+  [eqc] False propositions
+    [prop] f.toFun imag = -imag
+  [eqc] Equivalence classes
+    [eqc] {imag, f.toFun imag}
+    [eqc] {zero, f.toFun imag + imag, f.toFun imag - -imag}
+    [eqc] {-1, imag * imag, f.toFun imag * f.toFun imag}
+    [eqc] {0, (f.toFun imag - imag) * (f.toFun imag + imag)}
+    [eqc] {1, (f.toFun imag - -imag) * (f.toFun imag - -imag)⁻¹}
+  [ring] Ring `Scalar`
+    [basis] Basis
+      [_] 4 * (f.toFun imag - -imag)⁻¹ ^ 2 + 1 = 0
+      [_] f.toFun imag + -1 * imag = 0
+      [_] imag + 2 * (f.toFun imag - -imag)⁻¹ = 0

@@ -1,0 +1,89 @@
+Audited 41 owned declarations
+Concise.TraceProjectorDraft.Operator : Type
+Concise.TraceProjectorDraft.dualRow (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.HermitianCycles.Homogeneous
+Concise.TraceProjectorDraft.rankOne (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.Operator
+Concise.TraceProjectorDraft.projector (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.Operator
+Concise.TraceProjectorDraft.centered (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.Operator
+Concise.TraceProjectorDraft.SelfAdjoint (compact : Bool) (A : Concise.TraceProjectorDraft.Operator) : Prop
+Concise.TraceProjectorDraft.SpecialUnitaryCondition (compact : Bool) (A : Concise.TraceProjectorDraft.Operator) : Prop
+Concise.TraceProjectorDraft.dualRow_dot (compact : Bool) (x z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.dualRow compact z ⬝ᵥ x = Concise.HermitianCycles.signedHermitian compact x z
+Concise.TraceProjectorDraft.dot_dualRow (compact : Bool) (x z : Concise.HermitianCycles.Homogeneous) :
+  x ⬝ᵥ Concise.TraceProjectorDraft.dualRow compact z = Concise.HermitianCycles.signedHermitian compact x z
+Concise.TraceProjectorDraft.rankOne_action (compact : Bool) (z w x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectorDraft.rankOne compact z w) x =
+    Concise.HermitianCycles.signedHermitian compact x w • z
+Concise.TraceProjectorDraft.rankOne_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  Matrix.trace (Concise.TraceProjectorDraft.rankOne compact z w) = Concise.HermitianCycles.signedHermitian compact z w
+Concise.TraceProjectorDraft.rankOne_mul (compact : Bool) (z w u v : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.rankOne compact z w * Concise.TraceProjectorDraft.rankOne compact u v =
+    Concise.HermitianCycles.signedHermitian compact u w • Concise.TraceProjectorDraft.rankOne compact z v
+Concise.TraceProjectorDraft.projector_action (compact : Bool) (z x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectorDraft.projector compact z) x =
+    (Concise.HermitianCycles.signedHermitian compact x z / Concise.HermitianCycles.signedHermitian compact z z) • z
+Concise.TraceProjectorDraft.projector_discarded (compact : Bool) (z x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectorDraft.projector compact z) x = Concise.QuadranceSpread.discarded compact x z
+Concise.TraceProjectorDraft.projector_idempotent (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectorDraft.projector compact z * Concise.TraceProjectorDraft.projector compact z =
+    Concise.TraceProjectorDraft.projector compact z
+Concise.TraceProjectorDraft.projector_trace (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Matrix.trace (Concise.TraceProjectorDraft.projector compact z) = 1
+Concise.TraceProjectorDraft.centered_trace (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Matrix.trace (Concise.TraceProjectorDraft.centered compact z) = 0
+Concise.TraceProjectorDraft.projector_scale (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) (a : ℂ)
+  (ha : a ≠ 0) (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectorDraft.projector compact (a • z) = Concise.TraceProjectorDraft.projector compact z
+Concise.TraceProjectorDraft.projector_selfAdjoint (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.SelfAdjoint compact (Concise.TraceProjectorDraft.projector compact z)
+Concise.TraceProjectorDraft.centered_selfAdjoint (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectorDraft.SelfAdjoint compact (Concise.TraceProjectorDraft.centered compact z)
+Concise.TraceProjectorDraft.imaginary_centered_specialUnitary (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectorDraft.SpecialUnitaryCondition compact
+    (Complex.I • Concise.TraceProjectorDraft.centered compact z)
+Concise.TraceProjectorDraft.projector_pair_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  (Concise.TraceProjectorDraft.projector compact z * Concise.TraceProjectorDraft.projector compact w).trace =
+    Concise.GramTriangle.pairEta compact z w
+Concise.TraceProjectorDraft.centered_pair_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0) :
+  (Concise.TraceProjectorDraft.centered compact z * Concise.TraceProjectorDraft.centered compact w).trace =
+    Concise.GramTriangle.pairEta compact z w - 1 / 3
+Concise.TraceProjectorDraft.nonisotropic_ne_zero (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) : z ≠ 0
+Concise.TraceProjectorDraft.projector_of_same_ray (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0)
+  (h : Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯) :
+  Concise.TraceProjectorDraft.projector compact z = Concise.TraceProjectorDraft.projector compact w
+Concise.TraceProjectorDraft.projector_descent (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  (∀ (w : Concise.HermitianCycles.Homogeneous) (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0),
+      Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯ →
+        Concise.TraceProjectorDraft.projector compact z = Concise.TraceProjectorDraft.projector compact w) ∧
+    Concise.TraceProjectorDraft.projector compact z * Concise.TraceProjectorDraft.projector compact z =
+        Concise.TraceProjectorDraft.projector compact z ∧
+      Matrix.trace (Concise.TraceProjectorDraft.projector compact z) = 1 ∧
+        Matrix.trace (Concise.TraceProjectorDraft.centered compact z) = 0 ∧
+          Concise.TraceProjectorDraft.SelfAdjoint compact (Concise.TraceProjectorDraft.projector compact z) ∧
+            Concise.TraceProjectorDraft.SelfAdjoint compact (Concise.TraceProjectorDraft.centered compact z) ∧
+              Concise.TraceProjectorDraft.SpecialUnitaryCondition compact
+                (Complex.I • Concise.TraceProjectorDraft.centered compact z)
+Concise.TraceProjectorDraft.pair_modulus_as_projector_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0) :
+  (Concise.TraceProjectorDraft.projector compact z * Concise.TraceProjectorDraft.projector compact w).trace =
+      Concise.GramTriangle.pairEta compact z w ∧
+    (Concise.TraceProjectorDraft.centered compact z * Concise.TraceProjectorDraft.centered compact w).trace =
+      Concise.GramTriangle.pairEta compact z w - 1 / 3
+Concise.TraceProjectorDraft.triangle_projector_trace (compact : Bool) (x y z : Concise.HermitianCycles.Homogeneous) :
+  (Concise.TraceProjectorDraft.projector compact z * Concise.TraceProjectorDraft.projector compact y *
+        Concise.TraceProjectorDraft.projector compact x).trace =
+    Concise.HermitianCycles.omega compact x y z

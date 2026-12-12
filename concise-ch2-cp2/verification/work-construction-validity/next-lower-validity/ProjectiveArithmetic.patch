@@ -1,0 +1,29 @@
+--- baseline/Concise/ProjectiveArithmetic.lean
++++ candidate/Concise/ProjectiveArithmetic.lean
+@@ -2,6 +2,7 @@
+ import Concise.ProjectiveConstruction
+ import Concise.IncidenceCoordinates
+ import Concise.IncidenceNegSubCoordinates
++import Concise.IncidenceValidityBase
+ 
+ /-!
+ Arithmetic recovered by framed incidence in the projective extension of the
+@@ -135,10 +136,14 @@
+     Valid (frame p.val p.val) negConstruction ∧
+     Valid (frame p.val q.val) subConstruction ∧
+     Valid (frame p.val q.val) mulConstruction :=
+-  ⟨valid_representatives p q _ (add_valid _ _),
+-    valid_representatives p p _ (neg_valid _ _),
+-    valid_representatives p q _ (sub_valid _ _),
+-    valid_representatives p q _ (mul_valid _ _)⟩
++  ⟨valid_representatives p q _ (IncidenceValidity.addition_of_accepted _ _
++      IncidenceCertificateCore.additionCertificate IncidenceCertificateCore.addition_accepted),
++    valid_representatives p p _ (IncidenceValidity.negation_of_accepted _ _
++      IncidenceNegSubCore.negationCertificate IncidenceNegSubCore.negation_accepted),
++    valid_representatives p q _ (IncidenceValidity.subtraction_of_accepted _ _
++      IncidenceNegSubCore.subtractionCertificate IncidenceNegSubCore.subtraction_accepted),
++    valid_representatives p q _ (IncidenceValidity.multiplication_of_accepted _ _
++      IncidenceCertificateCore.multiplicationCertificate IncidenceCertificateCore.multiplication_accepted)⟩
+ 
+ theorem add_readout (p q : Number) : readout (add p q) = readout p + readout q :=
+   readout_of_equivalent (model_representatives p q _ (add_coordinates _ _))

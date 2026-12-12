@@ -1,0 +1,109 @@
+{
+  "status": "passed-independent-codec-and-countermodel-source-review",
+  "unresolved": [],
+  "scope": "Independent mathematical/source review plus existing fresh strict audit evidence; no duplicate Lean execution. Extends the earlier four-module logical source review only to the exact numeric proof codec, executable examples and independently authored Boolean countermodel.",
+  "source_pins": {
+    "logic/NativeJointProofChecks.lean": "db4b27715266fd0ce4242c9193245054a99c9fb563dde77f0eb7a463ccb48ab7",
+    "countermodels/NativeJointBooleanCountermodel.lean": "8e51bdc5c0998432a4118f240752ed00940416e6410b3137535ed29fe11d5c8b",
+    "logic/NativeJointProofCodecs.lean": "3c1500398ad89c601322d14f063575ef224d21f63d44d6f5d557a6c06f7c7175",
+    "logic/NativeJointProofChecker.lean": "af0598123287ba42abb2c01ebb6011f1862ea67f3a965c2fd45a622f99050dbe",
+    "NativeJointSentence.lean": "1bae4dd28657639123d8fe449c1d7d8d789097242bd00078094650f44506435e"
+  },
+  "audit_pins": {
+    "result.json": "fac61465f7efee80d698db66943a578cb0277eb77828dfd6d416004a9c8c0bae",
+    "owned-axioms.json": "38cf593b7a229c61f87a4819da4b5e7101750c045e4c8ba2773c76defdca8a7d",
+    "full-graph.json": "c789b28292fe951119c29a3aebffc6c0d67655d27168b25ab3abb481a0e1a012",
+    "routes.json": "884935c71d008f8743377ef4648ee1e357755fabc154679b8a60ede3267edb0b"
+  },
+  "proof_constructors": [
+    "hyp",
+    "truth",
+    "absurd",
+    "conjIntro",
+    "conjLeft",
+    "conjRight",
+    "impIntro",
+    "impElim",
+    "allIntro",
+    "allElim",
+    "exIntro",
+    "exElim",
+    "eqRefl",
+    "eqSymm",
+    "eqTrans",
+    "eqSubst",
+    "beta",
+    "fstPair",
+    "sndPair",
+    "prodExt",
+    "funExt"
+  ],
+  "wire_tags": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "bool_companion_truth_table": [
+    {
+      "left": false,
+      "right": false,
+      "orthogonality": true,
+      "determinant_phase": false
+    },
+    {
+      "left": false,
+      "right": true,
+      "orthogonality": false,
+      "determinant_phase": true
+    },
+    {
+      "left": true,
+      "right": false,
+      "orthogonality": false,
+      "determinant_phase": true
+    },
+    {
+      "left": true,
+      "right": true,
+      "orthogonality": false,
+      "determinant_phase": true
+    }
+  ],
+  "findings": [
+    "Every one of21 raw proof constructors and each of its syntax/proof payloads is encoded and decoded structurally. Recursive roundtrip covers all constructors; numerical encode/decode and injectivity are unconditional and have AX[].",
+    "rawCheck decodes both numerical proof and formula, then invokes the generic logical checker on the exact decoded values. Neither target code, theorem-name case nor truth-carrying certificate is present.",
+    "Boolean operations are explicit lawless model data: zero=false,one=true,neg/inv/star=id,add=or,mul=and. This does not satisfy field laws and is not presented as a compact-dual geometry.",
+    "Unit phase=true and direction=(true,true) hold in this model. Orthogonality requires a or b=false, whereas determinant phase requires b or a=true; the complete four-case truth table has no companion.",
+    "For Index=PEmpty, Generated input sections are vacuous; the constant-true compact kernel, true phase and direction satisfy the exact raw sentence admission. Any satisfying output would supply the same impossible shared companion.",
+    "sentenceTyped uses getD falsity only as a total definition. The separately kernel-computed sentence_elaborates proves the actual frozen raw sentence elaborates to some sentenceTyped, so rejection does not rely on an elaboration fallback.",
+    "raw_sentence_false is transferred through this exact successful elaboration, and no_checked_sentence uses the previously proved generic check_sound. The theorem concerns all finite Proof values of the present checker, not every conceivable future calculus.",
+    "The executable examples distinguish binder-safe acceptance from captured hypotheses/beta, escaping existential conclusions, out-of-scope witnesses, missing hypotheses and unequal reflexivity. Empty Index remains legal; its no-closed-witness theorem uses generic soundness."
+  ],
+  "boundaries": [
+    "No counterexample to the complex-valued datum, primitive fixed-point uniqueness or user reality claim is asserted.",
+    "The result shows scalar algebraic laws are necessary beyond pure logical rules interpreted under arbitrary operations. How those laws themselves arise from the datum remains open.",
+    "Semantic soundness and rejection use propext and Quot.sound; no blanket axiom-free logical-foundation claim.",
+    "No checked proof or reproductive member of the full joint Specification is supplied; numerical syntax and proof coding alone do not prove that sentence.",
+    "Later NativeJointComputationRules is outside this fixed11 audit and cannot alter the meaning of the reported present-calculus rejection."
+  ],
+  "main_or_original_files_written": false,
+  "review_helper_sha256": "3a1417ee9c72174d480d8029b5f8e0f3370eb4676ae8161b3b64bc0f223e38c1"
+}

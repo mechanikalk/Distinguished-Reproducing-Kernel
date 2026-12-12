@@ -1,0 +1,73 @@
+Bridge: 61 owned declarations; all five checker roots []; semantics/old-checker paths excluded
+CheckerConstructiveBridge.inferAProof_eq (p : Drk.Logicality.NativeArithmetic.AProof) :
+  CheckerConstructiveBridge.inferAProofConstructive p = Drk.Logicality.NativeArithmetic.inferAProof p
+CheckerConstructiveBridge.inferNProof_eq (p : Drk.Logicality.NativeArithmetic.NProof) :
+  CheckerConstructiveBridge.inferNProofConstructive p = Drk.Logicality.NativeArithmetic.inferNProof p
+CheckerConstructiveBridge.accepted_exactly (p : Drk.Logicality.NativeArithmetic.NProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula) :
+  CheckerConstructiveBridge.checkNProofTreeConstructive p φ = true ↔
+    Drk.Logicality.NativeArithmetic.inferNProof p = some φ
+Drk.Logicality.NativeArithmetic.TraceProof.rec.{u} {motive_1 : Drk.Logicality.NativeArithmetic.TraceProof → Sort u}
+  {motive_2 : List Drk.Logicality.NativeArithmetic.TraceProof → Sort u}
+  (base : (p : Drk.Logicality.NativeArithmetic.NProof) → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.base p))
+  (closedNotLess :
+    (k : ℕ) →
+      (a b : Drk.Logicality.NativeArithmetic.ATerm) →
+        motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+  (conj : (p q : Drk.Logicality.NativeArithmetic.TraceProof) → motive_1 p → motive_1 q → motive_1 (p.conj q))
+  (disjLeft :
+    (p : Drk.Logicality.NativeArithmetic.TraceProof) →
+      (ψ : Drk.Logicality.NativeArithmetic.NFormula) → motive_1 p → motive_1 (p.disjLeft ψ))
+  (disjRight :
+    (φ : Drk.Logicality.NativeArithmetic.NFormula) →
+      (q : Drk.Logicality.NativeArithmetic.TraceProof) →
+        motive_1 q → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.disjRight φ q))
+  (existsIntro :
+    (i n : ℕ) →
+      (body : Drk.Logicality.NativeArithmetic.NFormula) →
+        (p : Drk.Logicality.NativeArithmetic.TraceProof) →
+          motive_1 p → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.existsIntro i n body p))
+  (bounded :
+    (i k : ℕ) →
+      (bound : Drk.Logicality.NativeArithmetic.ATerm) →
+        (row : Drk.Logicality.NativeArithmetic.NFormula) →
+          (children : List Drk.Logicality.NativeArithmetic.TraceProof) →
+            motive_2 children → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.bounded i k bound row children))
+  (nil : motive_2 [])
+  (cons :
+    (head : Drk.Logicality.NativeArithmetic.TraceProof) →
+      (tail : List Drk.Logicality.NativeArithmetic.TraceProof) →
+        motive_1 head → motive_2 tail → motive_2 (head :: tail))
+  (t : Drk.Logicality.NativeArithmetic.TraceProof) : motive_1 t
+Drk.Logicality.NativeArithmetic.TraceProof.rec_1.{u} {motive_1 : Drk.Logicality.NativeArithmetic.TraceProof → Sort u}
+  {motive_2 : List Drk.Logicality.NativeArithmetic.TraceProof → Sort u}
+  (base : (p : Drk.Logicality.NativeArithmetic.NProof) → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.base p))
+  (closedNotLess :
+    (k : ℕ) →
+      (a b : Drk.Logicality.NativeArithmetic.ATerm) →
+        motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+  (conj : (p q : Drk.Logicality.NativeArithmetic.TraceProof) → motive_1 p → motive_1 q → motive_1 (p.conj q))
+  (disjLeft :
+    (p : Drk.Logicality.NativeArithmetic.TraceProof) →
+      (ψ : Drk.Logicality.NativeArithmetic.NFormula) → motive_1 p → motive_1 (p.disjLeft ψ))
+  (disjRight :
+    (φ : Drk.Logicality.NativeArithmetic.NFormula) →
+      (q : Drk.Logicality.NativeArithmetic.TraceProof) →
+        motive_1 q → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.disjRight φ q))
+  (existsIntro :
+    (i n : ℕ) →
+      (body : Drk.Logicality.NativeArithmetic.NFormula) →
+        (p : Drk.Logicality.NativeArithmetic.TraceProof) →
+          motive_1 p → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.existsIntro i n body p))
+  (bounded :
+    (i k : ℕ) →
+      (bound : Drk.Logicality.NativeArithmetic.ATerm) →
+        (row : Drk.Logicality.NativeArithmetic.NFormula) →
+          (children : List Drk.Logicality.NativeArithmetic.TraceProof) →
+            motive_2 children → motive_1 (Drk.Logicality.NativeArithmetic.TraceProof.bounded i k bound row children))
+  (nil : motive_2 [])
+  (cons :
+    (head : Drk.Logicality.NativeArithmetic.TraceProof) →
+      (tail : List Drk.Logicality.NativeArithmetic.TraceProof) →
+        motive_1 head → motive_2 tail → motive_2 (head :: tail))
+  (t : List Drk.Logicality.NativeArithmetic.TraceProof) : motive_2 t

@@ -1,0 +1,18 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/NativeFrameKernelMembership.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (packet s ρ q (encodeProblem (problem compact))).kernelIn
+in the target expression
+  (fun z w => s.kernelIn ((stateGenerator s).mulVec z) ((stateGenerator s).mulVec w)) = s.kernelIn
+
+compact : Bool
+s : (datum compact).State
+ρ : ℕ → ℂ
+q : ℕ
+h : Member s ρ q (problem compact)
+t : (executionDatum compact).State
+ht : (executionDatum compact).Event (packet s ρ q (encodeProblem (problem compact))) t
+hk :
+  (fun z w =>
+      Drk.FPL.KernelJetCarrier.kernel compact 3 ((returnMatrix s.phase s.direction).mulVec z)
+        ((returnMatrix s.phase s.direction).mulVec w)) =
+    Drk.FPL.KernelJetCarrier.kernel compact 3
+⊢ (fun z w => s.kernelIn ((stateGenerator s).mulVec z) ((stateGenerator s).mulVec w)) = s.kernelIn

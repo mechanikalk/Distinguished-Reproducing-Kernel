@@ -1,0 +1,498 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactSectionCore.lean:73:2: error: `grind` failed
+case grind
+z w : Point
+h :
+  ¬(1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+          (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+        (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) =
+      NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                      3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                    NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                  3 * NativeGaussianRational.star w.snd * z.snd +
+                6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+              3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+            3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+          3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+        NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)
+fst snd : Scalar
+h_1 : (fst, snd) = w
+fst_1 snd_1 : Scalar
+h_2 : (fst_1, snd_1) = z
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬(1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+              (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) =
+            NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                            3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                          NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                        3 * NativeGaussianRational.star w.snd * z.snd +
+                      6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                    3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                  3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+              NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)
+    [prop] (fst, snd) = w
+    [prop] (fst_1, snd_1) = z
+  [eqc] False propositions
+    [prop] (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+              (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+            (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) =
+          NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                          3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                        NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                      3 * NativeGaussianRational.star w.snd * z.snd +
+                    6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                  3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+              3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+            NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)
+  [eqc] Equivalence classes
+    [eqc] {z, (fst_1, snd_1), (z.fst, z.snd)}
+    [eqc] {w, (fst, snd), (w.fst, w.snd)}
+    [eqc] {fst, w.fst}
+      [eqc] {(w.fst, w.snd).fst}
+    [eqc] {snd, w.snd}
+      [eqc] {(w.fst, w.snd).snd}
+    [eqc] {fst_1, z.fst}
+      [eqc] {(z.fst, z.snd).fst}
+    [eqc] {snd_1, z.snd}
+      [eqc] {(z.fst, z.snd).snd}
+    [eqc] {1,
+        ((1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+              (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) -
+            (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                            3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                          NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                        3 * NativeGaussianRational.star w.snd * z.snd +
+                      6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                    3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                  3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+              NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd))) *
+          ((1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                  (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) -
+              (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                              3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                            NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                          3 * NativeGaussianRational.star w.snd * z.snd +
+                        6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                      3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                    3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                  3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+                NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹}
+  [cases] Case analyses
+    [cases] [1/1]: w
+      [cases] source: Initial goal
+    [cases] [1/1]: z
+      [cases] source: Initial goal
+  [ring] Ring `Scalar`
+    [basis] Basis
+      [_] z.fst ^ 3 * NativeGaussianRational.star w.fst ^ 3 *
+                                              ((1 +
+                                                        (z.fst * NativeGaussianRational.star w.fst +
+                                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                                      (1 +
+                                                        (z.fst * NativeGaussianRational.star w.fst +
+                                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                                    (1 +
+                                                      (z.fst * NativeGaussianRational.star w.fst +
+                                                        z.snd * NativeGaussianRational.star w.snd)) -
+                                                  (NativeGaussianRational.star 1 +
+                                                                    3 * NativeGaussianRational.star w.fst * z.fst +
+                                                                  3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                                    (z.fst * z.fst) +
+                                                                NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                                  (z.fst * z.fst * z.fst) +
+                                                              3 * NativeGaussianRational.star w.snd * z.snd +
+                                                            6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                              (z.fst * z.snd) +
+                                                          3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                            (z.fst * z.fst * z.snd) +
+                                                        3 * NativeGaussianRational.star (w.snd * w.snd) *
+                                                          (z.snd * z.snd) +
+                                                      3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                        (z.fst * (z.snd * z.snd)) +
+                                                    NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                      (z.snd * z.snd * z.snd)))⁻¹ +
+                                            3 *
+                                              (z.fst ^ 2 * NativeGaussianRational.star w.fst ^ 2 * z.snd *
+                                                  NativeGaussianRational.star w.snd *
+                                                ((1 +
+                                                          (z.fst * NativeGaussianRational.star w.fst +
+                                                            z.snd * NativeGaussianRational.star w.snd)) *
+                                                        (1 +
+                                                          (z.fst * NativeGaussianRational.star w.fst +
+                                                            z.snd * NativeGaussianRational.star w.snd)) *
+                                                      (1 +
+                                                        (z.fst * NativeGaussianRational.star w.fst +
+                                                          z.snd * NativeGaussianRational.star w.snd)) -
+                                                    (NativeGaussianRational.star 1 +
+                                                                      3 * NativeGaussianRational.star w.fst * z.fst +
+                                                                    3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                                      (z.fst * z.fst) +
+                                                                  NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                                    (z.fst * z.fst * z.fst) +
+                                                                3 * NativeGaussianRational.star w.snd * z.snd +
+                                                              6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                                (z.fst * z.snd) +
+                                                            3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                              (z.fst * z.fst * z.snd) +
+                                                          3 * NativeGaussianRational.star (w.snd * w.snd) *
+                                                            (z.snd * z.snd) +
+                                                        3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                          (z.fst * (z.snd * z.snd)) +
+                                                      NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                        (z.snd * z.snd * z.snd)))⁻¹) +
+                                          3 *
+                                            (z.fst * NativeGaussianRational.star w.fst * z.snd ^ 2 *
+                                                NativeGaussianRational.star w.snd ^ 2 *
+                                              ((1 +
+                                                        (z.fst * NativeGaussianRational.star w.fst +
+                                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                                      (1 +
+                                                        (z.fst * NativeGaussianRational.star w.fst +
+                                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                                    (1 +
+                                                      (z.fst * NativeGaussianRational.star w.fst +
+                                                        z.snd * NativeGaussianRational.star w.snd)) -
+                                                  (NativeGaussianRational.star 1 +
+                                                                    3 * NativeGaussianRational.star w.fst * z.fst +
+                                                                  3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                                    (z.fst * z.fst) +
+                                                                NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                                  (z.fst * z.fst * z.fst) +
+                                                              3 * NativeGaussianRational.star w.snd * z.snd +
+                                                            6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                              (z.fst * z.snd) +
+                                                          3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                            (z.fst * z.fst * z.snd) +
+                                                        3 * NativeGaussianRational.star (w.snd * w.snd) *
+                                                          (z.snd * z.snd) +
+                                                      3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                        (z.fst * (z.snd * z.snd)) +
+                                                    NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                      (z.snd * z.snd * z.snd)))⁻¹) +
+                                        z.snd ^ 3 * NativeGaussianRational.star w.snd ^ 3 *
+                                          ((1 +
+                                                    (z.fst * NativeGaussianRational.star w.fst +
+                                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                                  (1 +
+                                                    (z.fst * NativeGaussianRational.star w.fst +
+                                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                                (1 +
+                                                  (z.fst * NativeGaussianRational.star w.fst +
+                                                    z.snd * NativeGaussianRational.star w.snd)) -
+                                              (NativeGaussianRational.star 1 +
+                                                                3 * NativeGaussianRational.star w.fst * z.fst +
+                                                              3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                                (z.fst * z.fst) +
+                                                            NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                              (z.fst * z.fst * z.fst) +
+                                                          3 * NativeGaussianRational.star w.snd * z.snd +
+                                                        6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                          (z.fst * z.snd) +
+                                                      3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                        (z.fst * z.fst * z.snd) +
+                                                    3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                                  3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                    (z.fst * (z.snd * z.snd)) +
+                                                NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                  (z.snd * z.snd * z.snd)))⁻¹ +
+                                      3 *
+                                        (z.fst ^ 2 * NativeGaussianRational.star w.fst ^ 2 *
+                                          ((1 +
+                                                    (z.fst * NativeGaussianRational.star w.fst +
+                                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                                  (1 +
+                                                    (z.fst * NativeGaussianRational.star w.fst +
+                                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                                (1 +
+                                                  (z.fst * NativeGaussianRational.star w.fst +
+                                                    z.snd * NativeGaussianRational.star w.snd)) -
+                                              (NativeGaussianRational.star 1 +
+                                                                3 * NativeGaussianRational.star w.fst * z.fst +
+                                                              3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                                (z.fst * z.fst) +
+                                                            NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                              (z.fst * z.fst * z.fst) +
+                                                          3 * NativeGaussianRational.star w.snd * z.snd +
+                                                        6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                          (z.fst * z.snd) +
+                                                      3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                        (z.fst * z.fst * z.snd) +
+                                                    3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                                  3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                    (z.fst * (z.snd * z.snd)) +
+                                                NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                  (z.snd * z.snd * z.snd)))⁻¹) +
+                                    6 *
+                                      (z.fst * NativeGaussianRational.star w.fst * z.snd *
+                                          NativeGaussianRational.star w.snd *
+                                        ((1 +
+                                                  (z.fst * NativeGaussianRational.star w.fst +
+                                                    z.snd * NativeGaussianRational.star w.snd)) *
+                                                (1 +
+                                                  (z.fst * NativeGaussianRational.star w.fst +
+                                                    z.snd * NativeGaussianRational.star w.snd)) *
+                                              (1 +
+                                                (z.fst * NativeGaussianRational.star w.fst +
+                                                  z.snd * NativeGaussianRational.star w.snd)) -
+                                            (NativeGaussianRational.star 1 +
+                                                              3 * NativeGaussianRational.star w.fst * z.fst +
+                                                            3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                              (z.fst * z.fst) +
+                                                          NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                            (z.fst * z.fst * z.fst) +
+                                                        3 * NativeGaussianRational.star w.snd * z.snd +
+                                                      6 * NativeGaussianRational.star (w.fst * w.snd) *
+                                                        (z.fst * z.snd) +
+                                                    3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                      (z.fst * z.fst * z.snd) +
+                                                  3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                                3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                  (z.fst * (z.snd * z.snd)) +
+                                              NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                                (z.snd * z.snd * z.snd)))⁻¹) +
+                                  3 *
+                                    (z.snd ^ 2 * NativeGaussianRational.star w.snd ^ 2 *
+                                      ((1 +
+                                                (z.fst * NativeGaussianRational.star w.fst +
+                                                  z.snd * NativeGaussianRational.star w.snd)) *
+                                              (1 +
+                                                (z.fst * NativeGaussianRational.star w.fst +
+                                                  z.snd * NativeGaussianRational.star w.snd)) *
+                                            (1 +
+                                              (z.fst * NativeGaussianRational.star w.fst +
+                                                z.snd * NativeGaussianRational.star w.snd)) -
+                                          (NativeGaussianRational.star 1 +
+                                                            3 * NativeGaussianRational.star w.fst * z.fst +
+                                                          3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                            (z.fst * z.fst) +
+                                                        NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                          (z.fst * z.fst * z.fst) +
+                                                      3 * NativeGaussianRational.star w.snd * z.snd +
+                                                    6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                                  3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                    (z.fst * z.fst * z.snd) +
+                                                3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                              3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                                (z.fst * (z.snd * z.snd)) +
+                                            NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                              (z.snd * z.snd * z.snd)))⁻¹) +
+                                -1 *
+                                  (z.fst ^ 3 * NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                    ((1 +
+                                              (z.fst * NativeGaussianRational.star w.fst +
+                                                z.snd * NativeGaussianRational.star w.snd)) *
+                                            (1 +
+                                              (z.fst * NativeGaussianRational.star w.fst +
+                                                z.snd * NativeGaussianRational.star w.snd)) *
+                                          (1 +
+                                            (z.fst * NativeGaussianRational.star w.fst +
+                                              z.snd * NativeGaussianRational.star w.snd)) -
+                                        (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                                        3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                          (z.fst * z.fst) +
+                                                      NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                        (z.fst * z.fst * z.fst) +
+                                                    3 * NativeGaussianRational.star w.snd * z.snd +
+                                                  6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                                3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                  (z.fst * z.fst * z.snd) +
+                                              3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                            3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                              (z.fst * (z.snd * z.snd)) +
+                                          NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                            (z.snd * z.snd * z.snd)))⁻¹) +
+                              -3 *
+                                (z.fst ^ 2 * z.snd * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                  ((1 +
+                                            (z.fst * NativeGaussianRational.star w.fst +
+                                              z.snd * NativeGaussianRational.star w.snd)) *
+                                          (1 +
+                                            (z.fst * NativeGaussianRational.star w.fst +
+                                              z.snd * NativeGaussianRational.star w.snd)) *
+                                        (1 +
+                                          (z.fst * NativeGaussianRational.star w.fst +
+                                            z.snd * NativeGaussianRational.star w.snd)) -
+                                      (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                                      3 * NativeGaussianRational.star (w.fst * w.fst) *
+                                                        (z.fst * z.fst) +
+                                                    NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                      (z.fst * z.fst * z.fst) +
+                                                  3 * NativeGaussianRational.star w.snd * z.snd +
+                                                6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                              3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                                (z.fst * z.fst * z.snd) +
+                                            3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                          3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                            (z.fst * (z.snd * z.snd)) +
+                                        NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                          (z.snd * z.snd * z.snd)))⁻¹) +
+                            -3 *
+                              (z.fst * z.snd ^ 2 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                ((1 +
+                                          (z.fst * NativeGaussianRational.star w.fst +
+                                            z.snd * NativeGaussianRational.star w.snd)) *
+                                        (1 +
+                                          (z.fst * NativeGaussianRational.star w.fst +
+                                            z.snd * NativeGaussianRational.star w.snd)) *
+                                      (1 +
+                                        (z.fst * NativeGaussianRational.star w.fst +
+                                          z.snd * NativeGaussianRational.star w.snd)) -
+                                    (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                                    3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                                  NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                    (z.fst * z.fst * z.fst) +
+                                                3 * NativeGaussianRational.star w.snd * z.snd +
+                                              6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                            3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                              (z.fst * z.fst * z.snd) +
+                                          3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                        3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                          (z.fst * (z.snd * z.snd)) +
+                                      NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                                        (z.snd * z.snd * z.snd)))⁻¹) +
+                          -1 *
+                            (z.snd ^ 3 * NativeGaussianRational.star (w.snd * w.snd * w.snd) *
+                              ((1 +
+                                        (z.fst * NativeGaussianRational.star w.fst +
+                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                      (1 +
+                                        (z.fst * NativeGaussianRational.star w.fst +
+                                          z.snd * NativeGaussianRational.star w.snd)) *
+                                    (1 +
+                                      (z.fst * NativeGaussianRational.star w.fst +
+                                        z.snd * NativeGaussianRational.star w.snd)) -
+                                  (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                                  3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                                NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                  (z.fst * z.fst * z.fst) +
+                                              3 * NativeGaussianRational.star w.snd * z.snd +
+                                            6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                          3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                            (z.fst * z.fst * z.snd) +
+                                        3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                      3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                        (z.fst * (z.snd * z.snd)) +
+                                    NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹) +
+                        -3 *
+                          (z.fst ^ 2 * NativeGaussianRational.star (w.fst * w.fst) *
+                            ((1 +
+                                      (z.fst * NativeGaussianRational.star w.fst +
+                                        z.snd * NativeGaussianRational.star w.snd)) *
+                                    (1 +
+                                      (z.fst * NativeGaussianRational.star w.fst +
+                                        z.snd * NativeGaussianRational.star w.snd)) *
+                                  (1 +
+                                    (z.fst * NativeGaussianRational.star w.fst +
+                                      z.snd * NativeGaussianRational.star w.snd)) -
+                                (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                                3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                              NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                                (z.fst * z.fst * z.fst) +
+                                            3 * NativeGaussianRational.star w.snd * z.snd +
+                                          6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                        3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                          (z.fst * z.fst * z.snd) +
+                                      3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                    3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                      (z.fst * (z.snd * z.snd)) +
+                                  NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹) +
+                      -6 *
+                        (z.fst * z.snd * NativeGaussianRational.star (w.fst * w.snd) *
+                          ((1 +
+                                    (z.fst * NativeGaussianRational.star w.fst +
+                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                  (1 +
+                                    (z.fst * NativeGaussianRational.star w.fst +
+                                      z.snd * NativeGaussianRational.star w.snd)) *
+                                (1 +
+                                  (z.fst * NativeGaussianRational.star w.fst +
+                                    z.snd * NativeGaussianRational.star w.snd)) -
+                              (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                              3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                            NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                              (z.fst * z.fst * z.fst) +
+                                          3 * NativeGaussianRational.star w.snd * z.snd +
+                                        6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                      3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) *
+                                        (z.fst * z.fst * z.snd) +
+                                    3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                  3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) *
+                                    (z.fst * (z.snd * z.snd)) +
+                                NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹) +
+                    -3 *
+                      (z.snd ^ 2 * NativeGaussianRational.star (w.snd * w.snd) *
+                        ((1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                                (1 +
+                                  (z.fst * NativeGaussianRational.star w.fst +
+                                    z.snd * NativeGaussianRational.star w.snd)) *
+                              (1 +
+                                (z.fst * NativeGaussianRational.star w.fst +
+                                  z.snd * NativeGaussianRational.star w.snd)) -
+                            (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                            3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                          NativeGaussianRational.star (w.fst * w.fst * w.fst) *
+                                            (z.fst * z.fst * z.fst) +
+                                        3 * NativeGaussianRational.star w.snd * z.snd +
+                                      6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                    3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                                  3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                                3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+                              NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹) +
+                  -1 *
+                    (NativeGaussianRational.star 1 *
+                      ((1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                              (1 +
+                                (z.fst * NativeGaussianRational.star w.fst +
+                                  z.snd * NativeGaussianRational.star w.snd)) *
+                            (1 +
+                              (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) -
+                          (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                          3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                        NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                                      3 * NativeGaussianRational.star w.snd * z.snd +
+                                    6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                                  3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                                3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                              3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+                            NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹) +
+                ((1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                        (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) *
+                      (1 + (z.fst * NativeGaussianRational.star w.fst + z.snd * NativeGaussianRational.star w.snd)) -
+                    (NativeGaussianRational.star 1 + 3 * NativeGaussianRational.star w.fst * z.fst +
+                                    3 * NativeGaussianRational.star (w.fst * w.fst) * (z.fst * z.fst) +
+                                  NativeGaussianRational.star (w.fst * w.fst * w.fst) * (z.fst * z.fst * z.fst) +
+                                3 * NativeGaussianRational.star w.snd * z.snd +
+                              6 * NativeGaussianRational.star (w.fst * w.snd) * (z.fst * z.snd) +
+                            3 * NativeGaussianRational.star (w.fst * w.fst * w.snd) * (z.fst * z.fst * z.snd) +
+                          3 * NativeGaussianRational.star (w.snd * w.snd) * (z.snd * z.snd) +
+                        3 * NativeGaussianRational.star (w.fst * (w.snd * w.snd)) * (z.fst * (z.snd * z.snd)) +
+                      NativeGaussianRational.star (w.snd * w.snd * w.snd) * (z.snd * z.snd * z.snd)))⁻¹ +
+              -1 =
+            0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactSectionCore.lean:72:4: error: This simp argument is unused:
+  NativeGaussianRational.star_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [synthesis, sum10, kernelCoefficients, monomial, weights, vec10,
+      N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵s̵t̵a̵r̵_̵m̵u̵l̵,̵ ̵NativeGaussianRational.star_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactSectionCore.lean:72:37: error: This simp argument is unused:
+  NativeGaussianRational.star_one
+
+Hint: Omit it from the simp argument list.
+  simp only [synthesis, sum10, kernelCoefficients, monomial, weights, vec10,
+      NativeGaussianRational.star_mul,̵ ̵N̵a̵t̵i̵v̵e̵G̵a̵u̵s̵s̵i̵a̵n̵R̵a̵t̵i̵o̵n̵a̵l̵.̵s̵t̵a̵r̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactSectionCore.lean:88:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd Scalar (NativeJointTypedMeaning.Carrier Scalar Unit NativeJointSyntax.Ty.scalar) ?m.33
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

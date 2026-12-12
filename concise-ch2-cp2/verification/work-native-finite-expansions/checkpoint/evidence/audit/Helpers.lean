@@ -1,0 +1,6 @@
+import NativeExpansionMembership
+import NativeSpecificationAssembly
+#print Drk.FPL.KernelSectionTransport.pullback._proof_1
+#print Drk.FPL.KernelSectionTransport.pullback._proof_2
+#print Drk.FPL.ReproductiveSpecificationSymmetry.Specification._proof_1
+#check Drk.FPL.GeneratedSectionPresentations.expansion_nonempty

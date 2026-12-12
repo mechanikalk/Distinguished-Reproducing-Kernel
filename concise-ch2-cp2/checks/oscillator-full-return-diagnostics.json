@@ -1,0 +1,1454 @@
+{
+  "status": "all exact full oscillator return diagnostics passed",
+  "arithmetic": "Python Fraction rational and Gaussian rational; no numerical tolerances",
+  "evidence_category": "finite exact diagnostics, accompanied by general algebraic derivations; not Lean theorems",
+  "dimensions_tested": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "max_spatial_degree": {
+    "kernel_coefficients": 4,
+    "commutator_inputs": 3,
+    "complete_compact_sectors": 4
+  },
+  "commutator_sample_count": 46311,
+  "complete_compact_sector_basis_count": 246,
+  "general_algebraic_identities": {
+    "charge_model": "|m1,...,mn,|m|+n>; Nb-sum Na_i=n",
+    "coherent_expansion": "exp(sum z_i Xi)|0,...,0,n> = sum_m sqrt((|m|+n)!/(n! product(m_i!))) z^m |m,|m|+n>",
+    "kernel": "K(z,w)=(1-sum z_i conjugate(w_i))^(-(n+1))",
+    "kernel_derivation": "In each degree d, the negative-binomial coefficient binom(n+d,d) times the multinomial coefficient d!/product(m_i!) equals the coherent coefficient square. The infinite series converges for ||z||,||w||<1; the finite script checks coefficients through degree 4, not convergence/completeness.",
+    "operators": "Eij=xi partial_j; Xi=xi y; Yi=partial_y partial_i; Nb=y partial_y",
+    "commutator_XY": "[Xi,Yj]=-Eij-delta_ij(Nb+1)",
+    "compact_and_mixed_commutators": "[Eij,Ekl]=delta_jk Eil-delta_il Ekj; [Eij,Xk]=delta_jk Xi; [Eij,Yk]=-delta_ik Yj",
+    "commutator_XY_derivation": "Apply the product rule twice to partial_y partial_j(xi y f); subtract xi y partial_y partial_j f. The surviving terms are delta_ij f + delta_ij y partial_y f + xi partial_j f, with the minus sign from [Xi,Yj].",
+    "commutator_boosts": "For Bi=Xi-Yi, [Bi,Bj]=Eij-Eji; for Hi=Xi+Yi, [Hi,Hj]=-Eij+Eji.",
+    "directional_boosts": "B(u)=sum_i(u_i Xi-conjugate(u_i) Yi). For A=u v*-v u*, [B(u),B(v)]=dGamma(A)+tr(A)(Nb+1). On charge n, writing p=n+1 and Q=A+tr(A)I gives dGamma(Q)+p tr(A).",
+    "compact_generator": "Q=u mu* - mu u*, Q^2=-Pi, Pi=uu*+mu mu*; dGamma(Q)=sum Qij Eij",
+    "actual_return": "R(theta)=exp(theta Q)=cos(theta) Pi+sin(theta) Q+(I-Pi)",
+    "literal_prescribed_quarter_return": "If the prescribed label successor is Q itself, its section lift is Gamma(conjugate(Q)), not Gamma(conjugate(exp(pi Q/2))). Since Q*Q=Pi, Gamma(conjugate(Q))* Gamma(conjugate(Q))=Gamma(conjugate(Pi)). Its full scalar-section action is isometric iff Pi=I, hence iff n=2 for this rank-two Q. A spectator one-particle state has positive norm and is annihilated for n>2.",
+    "literal_quarter_identity_derivation": "Second quantization respects composition and adjoints in the bosonic factorial inner product. Thus the Gram operator of Gamma(conjugate(Q)) is Gamma(conjugate(Q*Q))=Gamma(conjugate(Pi)). The degree-one subspace detects Pi!=I. The script checks the operator identity and every Gram pairing in complete degree sectors 0 through 4.",
+    "return_derivation": "Q vanishes on Pi_perp and squares to -I on the carried pair. The exponential therefore rotates the pair and fixes every spectator.",
+    "coherent_covariance": "For forward coherent kets, Gamma(R)|z;n>=|Rz;n>; constant coherent coefficient is 1 and first normalized Fock coefficients are sqrt(n+1) z_i, so equality of coherent states fixes the label exactly.",
+    "kernel_section_conjugation": "For holomorphic sections k_w(z)=K(z,w) and the linear coefficient-basis unitary V, V k_w=|conjugate(w);n>. Thus inverse pullback U_R f(z)=f(R^-1 z), for this trace-free carried return, obeys V U_R V^-1=Gamma(conjugate(R)); U_R k_w=k_(Rw).",
+    "general_compact_section_generator": "For anti-Hermitian A=u v*-v u*, Q=A+tr(A)I, and p=n+1, differentiate U_t f(z)=exp(-p t tr(A)) f(exp(-t Q) z). Since -Q^T=conjugate(Q), V dU V^-1=dGamma(conjugate(Q))-p tr(A). This is the conjugate directional-boost bracket, rather than the forward-ket formula dGamma(Q)+p tr(A).",
+    "recursion": "u'=Ru, mu'=Rmu implies Q'=R Q R*=Q and u' wedge mu'=u wedge mu; det(R F)=det(F). The same statement holds with spectator modes.",
+    "lift_not_Euler_formula": "Gamma(R) is not cos(theta) I+sin(theta) dGamma(Q): the vacuum is fixed by Gamma(R) and annihilated by dGamma(Q). At cos(theta)=3/5, no a,b can satisfy Gamma(R)=aI+b dGamma(Q) on all degrees, because degree 0 forces a=1 while the degree-1 e1 coefficient forces a=3/5.",
+    "quarter_return_square": "In two spatial modes, Gamma(Q)^2=(-1)^d on degree d. For n>2 the actual quarter return is S=Q+Pi_perp, and Gamma(S)^2=(-1)^(m1+m2) in an adapted occupation basis, not total spatial parity."
+  },
+  "scope_limits": [
+    "The fixed-charge construction realizes an algebraic scalar Bergman representation. It does not derive physical oscillator degrees of freedom from the carried return.",
+    "Kernel covariance of the actual exponential holds with spectator modes; it does not establish the full non-projective DRK reproductive identity or a dimension-selection theorem.",
+    "Failure of cos(theta) I+sin(theta) Q in n>2 excludes that specified label map, not the actual full oscillator return, which fixes spectators.",
+    "The positive n=2 endpoint for the literal prescribed Q successor is conditional on requiring that specific successor and full scalar-section isometry. The natural exponential gives a different successor when spectators exist and must not silently replace the prescribed one.",
+    "The two-dimensional first-jet label relation must not be substituted for an operator quadratic identity on the full section/Fock space.",
+    "General analytic convergence, completed Hilbert spaces, unbounded-operator domains, and equality with the repository's full nonlinear successor are not tested."
+  ],
+  "rows": [
+    {
+      "complex_dimension": 2,
+      "bosonic_modes": 3,
+      "charge": 2,
+      "kernel_exponent": 3,
+      "kernel_coefficients_checked": 15,
+      "lie_commutators_checked": 416,
+      "nonorthogonal_complex_boost_checks": {
+        "u": "e1",
+        "v": "i e1+e2",
+        "trace_A": {
+          "real": "0",
+          "imag": "-2"
+        },
+        "A": [
+          [
+            {
+              "real": "0",
+              "imag": "-2"
+            },
+            {
+              "real": "1",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "-1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ]
+        ],
+        "complete_spatial_monomial_inputs": 10,
+        "trace_term_and_inverse_pullback_conjugation_verified": true
+      },
+      "frames": [
+        {
+          "frame": "coordinate frame",
+          "determinant_phase": {
+            "real": "1",
+            "imag": "0"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "1",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": true,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": true,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        },
+        {
+          "frame": "Gaussian rational mixed frame",
+          "determinant_phase": {
+            "real": "-4/5",
+            "imag": "3/5"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "4/5",
+                "imag": "-3/5"
+              }
+            ],
+            [
+              {
+                "real": "-4/5",
+                "imag": "-3/5"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": true,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": true,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        }
+      ],
+      "complete_degree_sectors": [
+        {
+          "spatial_degree": 0,
+          "complete_sector_dimension": 1,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 1,
+          "complete_sector_dimension": 2,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 2,
+          "complete_sector_dimension": 3,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 3,
+          "complete_sector_dimension": 4,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 4,
+          "complete_sector_dimension": 5,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        }
+      ],
+      "vacuum_generator": "0",
+      "vacuum_finite_return": "identity",
+      "dGamma_Q_squared_on_x1_squared": [
+        {
+          "occupation": [
+            0,
+            2,
+            4
+          ],
+          "coefficient": {
+            "real": "2",
+            "imag": "0"
+          }
+        },
+        {
+          "occupation": [
+            2,
+            0,
+            4
+          ],
+          "coefficient": {
+            "real": "-2",
+            "imag": "0"
+          }
+        }
+      ],
+      "spectator_counterexample": null
+    },
+    {
+      "complex_dimension": 3,
+      "bosonic_modes": 4,
+      "charge": 3,
+      "kernel_exponent": 4,
+      "kernel_coefficients_checked": 35,
+      "lie_commutators_checked": 2610,
+      "nonorthogonal_complex_boost_checks": {
+        "u": "e1",
+        "v": "i e1+e2",
+        "trace_A": {
+          "real": "0",
+          "imag": "-2"
+        },
+        "A": [
+          [
+            {
+              "real": "0",
+              "imag": "-2"
+            },
+            {
+              "real": "1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "-1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ]
+        ],
+        "complete_spatial_monomial_inputs": 20,
+        "trace_term_and_inverse_pullback_conjugation_verified": true
+      },
+      "frames": [
+        {
+          "frame": "coordinate frame",
+          "determinant_phase": {
+            "real": "1",
+            "imag": "0"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        },
+        {
+          "frame": "Gaussian rational mixed frame",
+          "determinant_phase": {
+            "real": "-24/25",
+            "imag": "-7/25"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "12/25",
+                "imag": "-9/25"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-12/25",
+                "imag": "-9/25"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "16/25",
+                "imag": "12/25"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-16/25",
+                "imag": "12/25"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        }
+      ],
+      "complete_degree_sectors": [
+        {
+          "spatial_degree": 0,
+          "complete_sector_dimension": 1,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 1,
+          "complete_sector_dimension": 3,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 2,
+          "complete_sector_dimension": 6,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 3,
+          "complete_sector_dimension": 10,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 4,
+          "complete_sector_dimension": 15,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        }
+      ],
+      "vacuum_generator": "0",
+      "vacuum_finite_return": "identity",
+      "dGamma_Q_squared_on_x1_squared": [
+        {
+          "occupation": [
+            0,
+            2,
+            0,
+            5
+          ],
+          "coefficient": {
+            "real": "2",
+            "imag": "0"
+          }
+        },
+        {
+          "occupation": [
+            2,
+            0,
+            0,
+            5
+          ],
+          "coefficient": {
+            "real": "-2",
+            "imag": "0"
+          }
+        }
+      ],
+      "spectator_counterexample": {
+        "point": "z=w=(1/2)e3",
+        "actual_return": "z unchanged",
+        "kernel_before_and_after_actual_return": "256/81",
+        "kernel_after_two_term_quarter_map": "1",
+        "literal_Q_kills_spectator_one_particle_state": true,
+        "spectator_one_particle_input_norm_squared": "24",
+        "spectator_one_particle_output_norm_squared": "0",
+        "total_degree_parity_is_not_pair_parity": true
+      }
+    },
+    {
+      "complex_dimension": 4,
+      "bosonic_modes": 5,
+      "charge": 4,
+      "kernel_exponent": 5,
+      "kernel_coefficients_checked": 70,
+      "lie_commutators_checked": 10560,
+      "nonorthogonal_complex_boost_checks": {
+        "u": "e1",
+        "v": "i e1+e2",
+        "trace_A": {
+          "real": "0",
+          "imag": "-2"
+        },
+        "A": [
+          [
+            {
+              "real": "0",
+              "imag": "-2"
+            },
+            {
+              "real": "1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "-1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ]
+        ],
+        "complete_spatial_monomial_inputs": 35,
+        "trace_term_and_inverse_pullback_conjugation_verified": true
+      },
+      "frames": [
+        {
+          "frame": "coordinate frame",
+          "determinant_phase": {
+            "real": "1",
+            "imag": "0"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        },
+        {
+          "frame": "Gaussian rational mixed frame",
+          "determinant_phase": {
+            "real": "7/25",
+            "imag": "-24/25"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "36/125",
+                "imag": "-27/125"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-36/125",
+                "imag": "-27/125"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "16/25",
+                "imag": "12/25"
+              },
+              {
+                "real": "12/25",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-16/25",
+                "imag": "12/25"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-12/25",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        }
+      ],
+      "complete_degree_sectors": [
+        {
+          "spatial_degree": 0,
+          "complete_sector_dimension": 1,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 1,
+          "complete_sector_dimension": 4,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 2,
+          "complete_sector_dimension": 10,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 3,
+          "complete_sector_dimension": 20,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 4,
+          "complete_sector_dimension": 35,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        }
+      ],
+      "vacuum_generator": "0",
+      "vacuum_finite_return": "identity",
+      "dGamma_Q_squared_on_x1_squared": [
+        {
+          "occupation": [
+            0,
+            2,
+            0,
+            0,
+            6
+          ],
+          "coefficient": {
+            "real": "2",
+            "imag": "0"
+          }
+        },
+        {
+          "occupation": [
+            2,
+            0,
+            0,
+            0,
+            6
+          ],
+          "coefficient": {
+            "real": "-2",
+            "imag": "0"
+          }
+        }
+      ],
+      "spectator_counterexample": {
+        "point": "z=w=(1/2)e3",
+        "actual_return": "z unchanged",
+        "kernel_before_and_after_actual_return": "1024/243",
+        "kernel_after_two_term_quarter_map": "1",
+        "literal_Q_kills_spectator_one_particle_state": true,
+        "spectator_one_particle_input_norm_squared": "120",
+        "spectator_one_particle_output_norm_squared": "0",
+        "total_degree_parity_is_not_pair_parity": true
+      }
+    },
+    {
+      "complex_dimension": 5,
+      "bosonic_modes": 6,
+      "charge": 5,
+      "kernel_exponent": 6,
+      "kernel_coefficients_checked": 126,
+      "lie_commutators_checked": 32725,
+      "nonorthogonal_complex_boost_checks": {
+        "u": "e1",
+        "v": "i e1+e2",
+        "trace_A": {
+          "real": "0",
+          "imag": "-2"
+        },
+        "A": [
+          [
+            {
+              "real": "0",
+              "imag": "-2"
+            },
+            {
+              "real": "1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "-1",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ],
+          [
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            },
+            {
+              "real": "0",
+              "imag": "0"
+            }
+          ]
+        ],
+        "complete_spatial_monomial_inputs": 56,
+        "trace_term_and_inverse_pullback_conjugation_verified": true
+      },
+      "frames": [
+        {
+          "frame": "coordinate frame",
+          "determinant_phase": {
+            "real": "1",
+            "imag": "0"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-1",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        },
+        {
+          "frame": "Gaussian rational mixed frame",
+          "determinant_phase": {
+            "real": "117/125",
+            "imag": "-44/125"
+          },
+          "Q": [
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "108/625",
+                "imag": "-81/625"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "-108/625",
+                "imag": "-81/625"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "16/25",
+                "imag": "12/25"
+              },
+              {
+                "real": "12/25",
+                "imag": "0"
+              },
+              {
+                "real": "144/625",
+                "imag": "108/625"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-16/25",
+                "imag": "12/25"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-12/25",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ],
+            [
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "-144/625",
+                "imag": "108/625"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              },
+              {
+                "real": "0",
+                "imag": "0"
+              }
+            ]
+          ],
+          "angles": [
+            {
+              "cosine": "3/5",
+              "sine": "4/5",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            },
+            {
+              "cosine": "0",
+              "sine": "1",
+              "actual_return_unitary": true,
+              "two_term_return_is_actual": false,
+              "pair_generator_recurs_to_itself": true,
+              "full_frame_determinant_phase_preserved": true,
+              "kernel_covariance_and_first_jet_reconstruction": true,
+              "inverse_pullback_uses_conjugate_R_on_kernel_kets": true
+            }
+          ]
+        }
+      ],
+      "complete_degree_sectors": [
+        {
+          "spatial_degree": 0,
+          "complete_sector_dimension": 1,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": true,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 1,
+          "complete_sector_dimension": 5,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 2,
+          "complete_sector_dimension": 15,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 3,
+          "complete_sector_dimension": 35,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        },
+        {
+          "spatial_degree": 4,
+          "complete_sector_dimension": 70,
+          "unitarity_in_bosonic_factorial_norm": true,
+          "literal_Q_return_Gram_identity": "<Gamma(Q) f,Gamma(Q) g>=<f,Gamma(Pi) g>",
+          "literal_Q_return_isometry_on_this_sector": false,
+          "quarter_return_square": "(-1)^(m1+m2) on each occupation monomial",
+          "group_composition_and_generator_covariance": true
+        }
+      ],
+      "vacuum_generator": "0",
+      "vacuum_finite_return": "identity",
+      "dGamma_Q_squared_on_x1_squared": [
+        {
+          "occupation": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            7
+          ],
+          "coefficient": {
+            "real": "2",
+            "imag": "0"
+          }
+        },
+        {
+          "occupation": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "coefficient": {
+            "real": "-2",
+            "imag": "0"
+          }
+        }
+      ],
+      "spectator_counterexample": {
+        "point": "z=w=(1/2)e3",
+        "actual_return": "z unchanged",
+        "kernel_before_and_after_actual_return": "4096/729",
+        "kernel_after_two_term_quarter_map": "1",
+        "literal_Q_kills_spectator_one_particle_state": true,
+        "spectator_one_particle_input_norm_squared": "720",
+        "spectator_one_particle_output_norm_squared": "0",
+        "total_degree_parity_is_not_pair_parity": true
+      }
+    }
+  ]
+}

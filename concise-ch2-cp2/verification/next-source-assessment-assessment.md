@@ -1,0 +1,21 @@
+# Next complete source target after commutator spread
+
+Recommend **Projector and coadjoint covariance**, CDI3410–3423, statement SHA `6716e53f601de44d22cad300dbf290c1cc262c6f28558cdad67dc28f02cee423`. Its three clauses are actual projector conjugation, centered-projector conjugation, and the moment-component identity with inverse conjugation `g⁻¹Ag`. All are algebraic on the existing arbitrary Hermitian carrier and can be proved without a signature classification or a new geometric conclusion premise.
+
+Chronologically, the next named item is the trace-projector packet definition (3318–3329), followed by the moment-component definition (3337–3359). Neither is a new proved compatibility result. The first subsequent proposition is the Hamiltonian identity (3361–3366); that is not the smallest clean algebraic continuation. It needs actual differential forms, fundamental vector fields, connection invariance, curvature and Cartan's identity, and its printed normalization chain has the discrepancy described below. The covariance proposition is independent of that analytic identification because the moment is already explicitly defined by a scalar ratio.
+
+Use the existing `GenericTraceProjectors.projector` and `centered`, with a complex-linear equivalence `g` preserving the form. Derive preservation of the diagonal and the mixed-pairing identity rather than assume projector covariance. Endomorphism extensionality, `projector_action` and `LinearEquiv.conj_apply_apply` give the first clause; preservation of subtraction, scalar action and identity gives the second. Define the moment by `i*h(Az,z)/h(z,z)` and prove its equality to `i*trace(A*Pz)` from actual rank-one composition and `rankOne_trace`. The third clause then follows from form preservation, or from trace cyclicity after the actual conjugation equality. The pinned Mathlib `LinearMap.trace_conj'` and `trace_comp_cycle` APIs are available in local primary sources.
+
+Keep the original skew-adjoint defining locus for `A`, derive that `g⁻¹Ag` remains in it, and prove the moment is real. Retain the exact nonzero self-pairing guard and derive it for `gz`; there is no need for positivity, an affine chart, a unit-ball condition, distinctness or a nonzero mixed pairing. Use the actual projectivization map and prove representative/lift independence to cover the source's projective wording. A unitary lift means complex-linear here; an antiunitary extension would change the role of `i` and is outside the statement. Global nonzero rescaling of the form cancels in both projector and moment, so the canonical noncompact overall-sign convention is harmless for these algebraic claims.
+
+The existing `signed_matrix_projector` and `signed_matrix_centered` supply literal matrix-to-endomorphism bridges. As a bounded optional application, `LogicTransport.eventEquiv`, `eventLinear` and `CarriedTransport.event_pairing` provide the actual admitted-state event as a form-preserving equivalence; preserve its original admission and inverse. This would be true operator covariance, unlike the existing projector-certificate history theorem, which only carries algebra along the original packet history.
+
+## Hamiltonian convention issue
+
+CDI1774–1791 specifies `h(s,s)=εB` and `n=B^(-1/2)s`, hence `h(n,n)=ε`. Therefore
+
+`h(Az,z)/h(z,z) = ε*h(An,n)`.
+
+The equality at CDI3403–3405 omits that `ε`. With the printed connection evaluation `α(X)=ε*h(An,n)` and curvature `dα=iεω`, the printed Cartan calculation gives `ι_Xω=i*d h(An,n)=ε*dμ` for the ratio-defined moment, rather than the asserted `dμ` on the noncompact face. This is an inconsistency of the combined printed normalization/proof chain, independently confirmed by source_mapping; this assessment does not supply a formal global counterexample. The Hamiltonian assertion should not be silently repaired by changing the lift, moment, curvature or fundamental-field convention and then counted as the unchanged source theorem.
+
+No Lean draft, proof, compile, source promotion or cache write was made. `assessment.json` records the exact proposed obligations, `source-spans.json` preserves the manuscript text and line hashes, and `source-inventory.json` records the inspected canonical and pinned-primary source hashes. Ordinary algebraic covariance would still not be a whole geometric native certificate or proof member.

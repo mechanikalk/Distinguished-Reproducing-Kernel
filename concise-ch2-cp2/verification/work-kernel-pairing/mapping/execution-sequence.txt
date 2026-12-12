@@ -1,0 +1,40 @@
+Run only after the root-owned full main audit exits zero and verification/concise-audit.json is passed for all119 current sources. Review each dry-run output before its corresponding --apply. Stop on any nonzero exit; preserve both stdout and stderr. Do not edit the frozen helpers or contract to bypass a guard.
+
+Shell setup (task-specific variable names):
+set -e
+kernel_pairing_root=/Users/socrates/projects/physics/fpl/concise-ch2-cp2
+kernel_pairing_mapping="$kernel_pairing_root/verification/work-kernel-pairing/mapping"
+kernel_pairing_logs="$kernel_pairing_root/verification/work-kernel-pairing/finalization-run"
+kernel_pairing_review=56027e2d4b7c386bb706fd344177e4a7e651b6367c6e4e8ad3e84fac8b0994e3
+mkdir -p "$kernel_pairing_logs"
+cd "$kernel_pairing_root"
+
+1. Seal preview, then private input creation:
+python3 "$kernel_pairing_mapping/seal_inputs.py" --review-sha256 "$kernel_pairing_review" > "$kernel_pairing_logs/01-seal-preview.json" 2> "$kernel_pairing_logs/01-seal-preview.stderr.log"
+python3 "$kernel_pairing_mapping/seal_inputs.py" --review-sha256 "$kernel_pairing_review" --apply > "$kernel_pairing_logs/02-seal-applied.json" 2> "$kernel_pairing_logs/02-seal-applied.stderr.log"
+
+2. Existing source evidence preview, then metadata-only ledger write:
+python3 "$kernel_pairing_mapping/refresh_source_evidence.py" --review-sha256 "$kernel_pairing_review" --show-changes > "$kernel_pairing_logs/03-ledger-preview.json" 2> "$kernel_pairing_logs/03-ledger-preview.stderr.log"
+python3 "$kernel_pairing_mapping/refresh_source_evidence.py" --review-sha256 "$kernel_pairing_review" --show-changes --apply > "$kernel_pairing_logs/04-ledger-applied.json" 2> "$kernel_pairing_logs/04-ledger-applied.stderr.log"
+
+3. Source checker (no CLI flags; it writes its report automatically):
+python3 scripts/check_source_ledger.py > "$kernel_pairing_logs/05-source-check.log" 2> "$kernel_pairing_logs/05-source-check.stderr.log"
+
+4. Finalizer preview, then exactly48 main metadata outputs:
+python3 "$kernel_pairing_mapping/finalize_checkpoint.py" --review-sha256 "$kernel_pairing_review" > "$kernel_pairing_logs/06-finalizer-preview.json" 2> "$kernel_pairing_logs/06-finalizer-preview.stderr.log"
+python3 "$kernel_pairing_mapping/finalize_checkpoint.py" --review-sha256 "$kernel_pairing_review" --apply > "$kernel_pairing_logs/07-finalizer-applied.json" 2> "$kernel_pairing_logs/07-finalizer-applied.stderr.log"
+
+5. Exact final replay preview, then one freshness report:
+python3 "$kernel_pairing_mapping/check_final_freshness.py" --review-sha256 "$kernel_pairing_review" > "$kernel_pairing_logs/08-freshness-preview.json" 2> "$kernel_pairing_logs/08-freshness-preview.stderr.log"
+python3 "$kernel_pairing_mapping/check_final_freshness.py" --review-sha256 "$kernel_pairing_review" --apply > "$kernel_pairing_logs/09-freshness-applied.json" 2> "$kernel_pairing_logs/09-freshness-applied.stderr.log"
+
+Preserve the exit status for every invocation through the execution tool/wrapper. No shell pipeline is needed. Sealer preview/apply and freshness preview/apply can have different generation timestamps; final applied files are authoritative. The metadata finalizer is deterministic from sealed_utc.
+
+Actual write outputs:
+- Seal: mapping/inputs.json and mapping/pre-finalization-staged-drafts.json (private).
+- Refresh: provenance/compact-dual-source-ledger.json only.
+- Source checker: verification/source-ledger-audit.json only.
+- Finalizer: verification/staged-drafts.json; the40 baseline current top manifests plus verification/integration-kernel-pairing.json; README.md and four docs; verification/integration-kernel-pairing-reconciliation.json (48 total).
+- Freshness: verification/integration-kernel-pairing-final-freshness.json only.
+
+Do not rerun the source checker after finalization: it replaces its report timestamp/hash and would invalidate the already-linked reconciliation/freshness. The independent final review is read-only. Keep the main audit reports, ledger and metadata frozen until that review finishes. If any guard fails, preserve the failed stdout/stderr and ask mapping for a bounded reviewed correction; do not overwrite reviewed helper bytes.

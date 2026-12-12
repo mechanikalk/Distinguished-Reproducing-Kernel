@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "unresolved": [],
+  "review_type": "Independent static auditor review and read-only evidence rehash/replay; no duplicate Lean execution",
+  "reviewed_helpers": {
+    "verification/work-native-datum-clauses/root-module-audit/Audit.lean": "19606fb23e8ad383398d7a5465eeb0646cb220134c7602d148a6e699ea2e464f",
+    "verification/work-native-datum-clauses/root-module-audit/run_audit.py": "51f47e08f3838d9858470415798834f29ac87ccaec8816d2431ac47ecf413914"
+  },
+  "reviewed_evidence": {
+    "verification/work-native-datum-clauses/root-module-audit/inputs.json": "9a94a0a524e903d9cf6016cce2e9e0b0203f7981449609cf40014f37aeafe79a",
+    "verification/work-native-datum-clauses/root-module-audit/Audit-result.json": "b92519cff1dca9ad96a9d4b40c7f2ade036516b44e4432ccc86127b8e5fb0305",
+    "verification/work-native-datum-clauses/root-module-audit/owned-axioms.json": "d8ac2df80e3d2312b8e3925ae1b105459d8f9bca134f5b9c9ff3c8f17ea18fa8",
+    "verification/work-native-datum-clauses/root-module-audit/compiled-inventory.json": "56130d571d859e0ec305f7eacae4f77ee5b411ae2e49478e3f62b8bb298f16e3",
+    "verification/work-native-datum-clauses/root-module-audit/full-graph.json": "f53b89098b62f0fee7f72cfcd0931ea3e29daa9bf0f3b6a240ec42496bb048e0",
+    "verification/work-native-datum-clauses/root-module-audit/old-frame-theorems.json": "f2b6d67d5bc345100fd1d3247e5d98bda8c1a564ade9b63dbd659f53a23ed80c"
+  },
+  "counts": {
+    "owned_declarations": 106,
+    "owned_by_module": {
+      "NativeCompanionCore": 25,
+      "NativeCompanionMeaning": 27,
+      "NativeCompanionMembership": 11,
+      "NativeUniquePairInterpretation": 28,
+      "NativeUniquePairMembership": 15
+    },
+    "graph_nodes": 21277,
+    "historical_frame_theorems": 16
+  },
+  "checks": [
+    "The module-owner filter explicitly selects all five intended root modules; actual resulting inventory contains every one with the recorded nonzero count, rather than a namespace-prefix approximation.",
+    "Direct graph collection reads checked declaration types and values, opaque bodies and constructor types; inductive nodes include constructor dependencies. Full graph has no missing declarations and every edge endpoint is present.",
+    "A reverse reachability fixed-point computes transitive axiom sets independently; each106 owner is compared with builtin collectAxioms. CompanionCore25 owners are all empty; other owners use only standard3.",
+    "The separate historical-frame inventory selects exactly16 actual theorem owners from CarriedAnchorFrame. Its presence in the graph does not itself establish any future route exclusion or exemption; those policies remain separately reviewed.",
+    "Strict terminal0 run is bound to exact audit/source/artifact/LEAN_PATH inputs; the runner rehashes every bound file afterward, including all130 current main sources and frozen imported130 source/artifact cohort.",
+    "All bound input hashes were independently rechecked currently; audit evidence is coherent with unchanged source/artifact bytes."
+  ],
+  "limits": [
+    "This review covers inventory/axiom audit mechanics and evidence. Final supplier-route policies, canonical140 preservation and fresh full main audit are separate required checks."
+  ],
+  "main_files_written": false,
+  "original_files_written": false
+}

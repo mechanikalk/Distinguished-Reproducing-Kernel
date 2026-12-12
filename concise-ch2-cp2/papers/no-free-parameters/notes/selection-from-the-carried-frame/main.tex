@@ -1,0 +1,220 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.84in,right=.84in,top=.72in,bottom=.80in,footskip=.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,tabularx,array}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{leaf}{HTML}{12645D}
+\usepackage[colorlinks=true,urlcolor=leaf]{hyperref}
+\hypersetup{pdftitle={Why does the carried frame select two complex dimensions?},
+ pdfsubject={Two explanations of selection for the Distinguished Reproducing Kernel}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{leaf}Distinguished Reproducing Kernel \enspace|\enspace Two explanations of selection}
+\fancyfoot[R]{\sffamily\small\thepage}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\CP}{\mathbb C\mathrm P}\newcommand{\CH}{\mathbb C\mathrm H}
+\newcommand{\pagehead}[2]{{\sffamily\bfseries\color{leaf}\small #1\par}\vspace{2pt}%
+ {\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\large\color{leaf}#1}\par\nopagebreak}
+\begin{document}
+\pagehead{EXAMPLE A \quad Comparing states}{What must the next state still be able to distinguish?}
+A state carries a kernel \(K\) that tells it how to make comparisons,
+along with the content it compares. An evaluation produces a successor
+carrying the same \(K\). The content can change. What must survive is
+a distinction the kernel can detect.
+
+This gives the kernel a role often assigned to an external background.
+An observer can choose coordinates to label two inputs \(x\) and \(y\).
+The state supplies the standard for comparing them. If its return \(Q\)
+acts on both inputs, exact return requires \(K(Qx,Qy)=K(x,y)\).
+
+Try two different signals in the same frame. If a reference distinguishes
+them before evaluation, the returned reference must give the same two
+readings afterward.
+
+\subhead{What does one evaluation record?}
+Call the entering unit response \(u\) and the response produced by one
+application of the rule \(w=Qu\). Both are represented in the same complex
+tangent space. A reading against \(u\) gives a complex amplitude
+\(u^\dagger x\), where the dagger means complex conjugate transpose.
+For example, \(u^\dagger(iu)=i\), so the original reading detects a change
+of phase. The table shows what each reading gives when the test signal
+is first \(u\) and then \(w\).
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Entering response \(u\) & Produced response \(w\)\\
+\midrule
+Read against \(u\) & \(1\) & \(0\)\\
+Read against \(w\) & \(0\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entering response reads zero on \(w\), while \(w\)'s own reading
+registers unit strength. This is what orthogonality means here. Page~3
+derives both identities before the dimension is known.
+
+\subhead{Which reading tells the two inputs apart?}
+Prepare two test signals \(x_+=2u+iw\) and \(x_-=2u-iw\).
+They differ in the phase of the second component relative to the first.
+Read each against the same pair.
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Signal \(x\) & Reading \(u^\dagger x\) & Reading \(w^\dagger x\) & Squared strength \(\|x\|^2\)\\
+\midrule
+\(2u+iw\) & \(2\) & \(i\) & \(4+1=5\)\\
+\(2u-iw\) & \(2\) & \(-i\) & \(4+1=5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first reading is identical in both cases. The second gives \(i\) for
+one input and \(-i\) for the other. Reading the outputs against the
+returned reference gives \((Qw)^\dagger Qx_\pm=w^\dagger x_\pm=\pm i\).
+The common squared strength of \(5\) alone cannot tell us which signal
+was present.
+
+\subhead{Try the same test in different dimensions}
+\textbf{One.} On a complex line every possible output is \(w=c u\).
+The entering reading gives \(u^\dagger w=c\). A zero reading forces
+\(c=0\), which conflicts with the required unit strength.
+
+\textbf{Two.} The two complex readings \(a=u^\dagger x\) and
+\(b=w^\dagger x\) recover every signal as \(x=au+bw\). If two signals
+differ, at least one reading distinguishes them.
+
+\textbf{Three or more.} Choose a unit signal \(e\) with \(u^\dagger e=
+w^\dagger e=0\). Its two readings agree with those of the zero signal,
+yet its squared strength is \(1\). Example~B tests what the event
+actually returns on this input.
+
+\newpage
+\pagehead{EXAMPLE B \quad Specifying the return}{What happens to a signal both readings miss?}
+Suppose the carrier admits the unit signal \(e\) from Example~A. An
+observer suggests keeping its amplitude unchanged at each evaluation.
+That is a perfectly definite operation. We can compare it with the
+operation the carried pair actually generates.
+
+\subhead{Give both rules the same input}
+Write a test signal as \(x=au+bw+ce\). The pair-generated event gives
+\(Qx=-b\,u+a\,w\). The proposed extension gives
+\(\widetilde Qx=-b\,u+a\,w+c\,e\). The two prescriptions agree whenever
+\(c=0\), as in the first row below.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input & Pair-generated \(Q\) & Extension \(\widetilde Q\)\\
+\midrule
+\(2u+iw\) & \(-i u+2w\) & \(-i u+2w\)\\
+\(e\) & \(0\) & \(e\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row decides the test. The pair sends both \(e\) and the zero
+signal to zero. The kernel metric distinguishes those inputs by
+their squared strengths \(1\) and \(0\). No comparison of the identical
+outputs can recover that distinction. The extension retains it by adding the term
+\((e^\dagger x)e\) on the three-component test space. Both rules can be
+written in any basis. Their predictions still differ.
+
+\subhead{Can the kernel detect that difference?}
+Use the compact projective chart in complex dimension three and give only
+the \(e\)-component a nonzero amplitude \(t\). In homogeneous coordinates
+the marker is \(Z=(0,0,t,1)^{\mathsf T}\) and the origin is \(O=(0,0,0,1)^{\mathsf T}\).
+Their normalized projective comparison gives the following defect from
+complete overlap,
+\[
+ p(Z)=1-\frac{|O^\dagger Z|^2}{(O^\dagger O)(Z^\dagger Z)}
+     =\frac{|t|^2}{1+|t|^2}.
+\]
+For \(t=1/2\) the incoming reading is \(1/5\). The same comparison on the
+two outputs gives
+\[
+  p_{\rm pair}=\frac{0}{1+0}=0,\qquad
+  p_{\rm extension}=\frac{1/4}{1+1/4}=\frac15 .
+\]
+For the compact cubic kernel the squared normalized overlap with the
+origin is \((1-p)^3\). It changes from \((4/5)^3\) to \(1\) under \(Q\).
+The extension retains \((4/5)^3\). The kernel detects the lost component
+for every nonzero \(t\), however small.
+
+\subhead{What makes the frame internal?}
+The state supplies \(u\), its return supplies \(w\), and those two
+responses determine the action on every admitted signal in the selected
+carrier. They also supply the next frame \((w,-u)\). An observer is free
+to rename the components. Whether the state itself supplies a term
+that retains \(e\) is settled by the return formula on page~3.
+
+\newpage
+\pagehead{COMPARISON \quad The calculation behind both tests}{What does the datum count?}
+An evaluation takes an admitted state \(\Sigma_k\) to a successor
+\(\Sigma_{k+1}\) over the same kernel \(K\). The index \(k\) counts
+applications of the rule. The dimension \(n\) counts independent
+complex responses in the tangent space used to represent the event.
+Successive responses are compared in that common space.
+
+\subhead{Why does the entering reading vanish on the output?}
+The complex geometric construction can be tested in any dimension \(n\).
+It takes two trial displacements \(u,v\), with \(u^\dagger u=1\).
+They may initially lie on the same complex line. Here
+\(u^\dagger v=\sum_j\bar u_jv_j\) reads \(v\) against \(u\) by conjugating
+the entries of \(u\) before summing the products. Comparing the two orders of the
+displacement operators gives the block \(A=uv^\dagger-vu^\dagger\)
+and the tangent action \(Q=A+(\operatorname{tr}A)I\).
+The two slots enter through this construction. Independence has to be proved.
+
+Preserving the frame phase throughout its interpolation gives
+\(\det(\exp(tQ))=\exp(t\operatorname{tr}Q)=1\) for all real \(t\).
+Thus \(\operatorname{tr}Q=(n+1)\operatorname{tr}A=0\), so \(Q=A\) and
+\(\alpha=u^\dagger v\) is real. Write \(v=\alpha u+b\) with
+\(u^\dagger b=0\). Evaluating the return on \(u\) gives
+\[
+  w=Qu=u(v^\dagger u)-v(u^\dagger u)=\alpha u-v=-b .
+\]
+The component along \(u\) cancels. Exact kernel return gives \(Q^\dagger Q=I\),
+so \(w^\dagger w=1\). Together these calculations force a second independent
+response. Substituting \(v=\alpha u-w\) into \(A\) gives the rule used
+in both examples,
+\[
+   Qx=w(u^\dagger x)-u(w^\dagger x), \qquad
+   \|x\|^2=\|Qx\|^2=|u^\dagger x|^2+|w^\dagger x|^2 .
+\]
+This strength identity leaves room for exactly two complex components.
+
+\subhead{What repeats after four evaluations?}
+The formula gives \(Qu=w\) and \(Qw=-u\). In the original pair of
+readings the update is \((a,b)\mapsto(-b,a)\). Follow the first signal
+from Example~A through four evaluations.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Applications of \(Q\) & 0 & 1 & 2 & 3 & 4\\
+\midrule
+First reading & \(2\) & \(-i\) & \(-2\) & \(i\) & \(2\)\\
+Second reading & \(i\) & \(2\) & \(-i\) & \(-2\) & \(i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strength stays at \(5\) throughout. Both complex readings return to
+their starting values at the fourth event. The first successor carries
+the pair \((w,-u)\). Using it to generate the
+next return gives \((-u)w^\dagger-w(-u)^\dagger=Q\). This explains
+why the same rule can be applied at every step.
+
+\subhead{The same test on both faces}
+The common chart has kernel \(K_\epsilon(z,y)=(1+\epsilon y^\dagger z)^{3\epsilon}\),
+with \(\epsilon=+1\) for \(\CP^2\) and \(-1\) for \(\CH^2\).
+Since \(Q^\dagger Q=I\), both satisfy \(K_\epsilon(Qz,Qy)=K_\epsilon(z,y)\).
+
+{\footnotesize\raggedright The Lean derivations in \texttt{Drk/Papers/NoFreeParameters} use
+\texttt{CommutatorSelection}, \texttt{ActualGeneratedCarrier},
+\texttt{ConstructedSelection}, \texttt{IntrinsicPhaseSuccessor},
+\texttt{ActualSuccessorCovariance}, and \texttt{ConstructedDualReturn}.
+For the distinction between covariance and background independence, see
+\href{https://arxiv.org/abs/gr-qc/0603087}{D. Giulini (2006)}.\par}
+\end{document}

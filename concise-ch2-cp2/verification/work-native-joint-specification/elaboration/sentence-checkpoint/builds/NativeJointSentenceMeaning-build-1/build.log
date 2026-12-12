@@ -1,0 +1,22 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointSentenceMeaning.lean:62:0: error: declaration `Concise.NativeJointSentenceMeaning.literalRows` contains universe level metavariables at the expression
+  ULift.down.{?u.2098, 0} (literalKernel.{u, ?u.2098} face z row.2)
+in the declaration body
+  fun {Index} face rows z =>
+    List.foldr
+      (fun row acc =>
+        { down := row.1.down * ULift.down.{?u.2098, 0} (literalKernel.{u, ?u.2098} face z row.2) + acc.down })
+      { down := 0 } rows
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointSentenceMeaning.lean:73:46: error: Invalid `⟨...⟩` notation: The expected type
+  Carrier LiftedScalar Index ?m.10
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointSentenceMeaning.lean:79:2: error: Tactic `rfl` failed: The left-hand side
+  generatedMeaning face s
+is not definitionally equal to the right-hand side
+  ∀ (i : Carrier LiftedScalar Index Ty.index), ∃ rows, s.2.2.2 i = literalRows face rows
+
+Index : Type u
+face : Bool
+s : LiftedState Index
+⊢ generatedMeaning face s ↔ ∀ (i : Carrier LiftedScalar Index Ty.index), ∃ rows, s.2.2.2 i = literalRows face rows

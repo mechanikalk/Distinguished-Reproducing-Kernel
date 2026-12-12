@@ -1,0 +1,24 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarOperatorRing.lean:72:16: error: unsolved goals
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+n : Nat
+⊢ NativeJointOperatorScalarsQuotient.add G J (natValue G J n) (NativeJointOperatorScalarsQuotient.one G J) =
+    NativeJointOperatorScalarsQuotient.add G J (OfNat.ofNat n) (NativeJointOperatorScalarsQuotient.one G J)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarOperatorRing.lean:106:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star G J K (natValue G J n)
+in the target expression
+  NativeJointOperatorScalarsQuotient.add G J (NativeJointOperatorReflectionQuotient.star G J K (natValue G J n))
+      (NativeJointOperatorReflectionQuotient.star G J K (NativeJointOperatorScalarsQuotient.one G J)) =
+    natValue G J (n + 1)
+
+case succ
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+n : Nat
+ih : star G J K (natValue G J n) = natValue G J n
+⊢ NativeJointOperatorScalarsQuotient.add G J (NativeJointOperatorReflectionQuotient.star G J K (natValue G J n))
+      (NativeJointOperatorReflectionQuotient.star G J K (NativeJointOperatorScalarsQuotient.one G J)) =
+    natValue G J (n + 1)

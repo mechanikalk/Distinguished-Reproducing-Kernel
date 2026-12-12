@@ -1,0 +1,18 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-scalar-identification/compact-sections/NativeCompactSectionPositive.lean:14:88: error: Tactic `decide` failed for proposition
+  ∀ (i : Fin 10), (weights i)⁻¹ = ofRat (rationalWeights i)⁻¹
+because its `Decidable` instance
+  Nat.decidableForallFin fun i => (weights i)⁻¹ = ofRat (rationalWeights i)⁻¹
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `decidable_of_iff`, `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decidableBallLT`, `Nat.decidableForallFin`, `instDecidableEqRat.decEq`, `NativeGaussianRational.instDecidableEqScalar`, and `NativeGaussianRational.instDecidableEqScalar.decEq`, reduction got stuck at the `Decidable` instance
+  match ((weights ⟨0, ⋯⟩).re.mul (norm (weights ⟨0, ⋯⟩))⁻¹).num, (rationalWeights ⟨0, ⋯⟩).inv.num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯

@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "promotion": "private, unpromoted; no main119 source or artifact changes",
+  "source_modules": {
+    "NativeGeometryCore": [
+      "Init"
+    ],
+    "NativeQuadranceCore": [
+      "NativeGeometryCore"
+    ]
+  },
+  "owned_inventory": {
+    "total": 379,
+    "by_module": {
+      "NativeGeometryCore": 347,
+      "NativeQuadranceCore": 32
+    },
+    "by_kind": {
+      "inductive": 5,
+      "definition": 209,
+      "theorem": 144,
+      "constructor": 16,
+      "recursor": 5
+    },
+    "builtin_and_memo_axiom_union": []
+  },
+  "literal_sentence": {
+    "binders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "compact_and_noncompact": true,
+    "premises": [
+      "h(x,x) != 0",
+      "h(p,p) != 0"
+    ],
+    "alpha": "h(x,p) / h(p,p)",
+    "retained": "x - alpha*p",
+    "discarded": "x - retained",
+    "conclusion": "h(retained,retained)/h(x,x) + h(discarded,discarded)/h(x,x) = 1"
+  },
+  "checked_corruptions": {
+    "both_pairing_signs": [
+      "replace output one with zero",
+      "omit h(p,p) nonzero premise",
+      "omit h(x,x) nonzero premise",
+      "replace x-alpha*p with x+alpha*p and recompute discarded"
+    ]
+  },
+  "checker_scope": [
+    "Arbitrary scalar ASTs with variables, zero, one, negation, addition, multiplication, inverse and conjugation.",
+    "Sparse commutative polynomials with integer coefficients over original and conjugated variables.",
+    "Each inverse retains its original child nonzero obligation, together with every recursive obligation.",
+    "Conjugation preserves original inverse obligations.",
+    "Equal-denominator addition optimization preserves the shared denominator.",
+    "Implication accepts only syntactic nonzero atoms and conjunctions as premises.",
+    "Universal binders are accepted only when current nonzero context terms are independent of the bound index.",
+    "The proof constructor carries the formula and reruns the generic checker; no target theorem name or truth oracle is accepted."
+  ],
+  "incompleteness": [
+    "Guard matching is syntactic; an available nonzero x premise alone does not authorize a distinct explicit inv(conj x) expression.",
+    "No completeness or decision procedure for all mathematics is claimed."
+  ],
+  "foundational_boundary": [
+    "The empty list records Lean declared-axiom dependencies for this compiled core/target cohort, not an elimination of the Lean kernel or inductive foundations.",
+    "The implementation still uses Init Nat, Int, lists, equality and inductive syntax.",
+    "Generic complex interpretation, its soundness proof, numeral codecs and actual solution-member integration are separate work packages and are not certified by this core AX[] report.",
+    "No claim that the full existing development is Mathlib-free, topology-free or axiomatic-free is made."
+  ],
+  "initial_failure": {
+    "path": "initial-propext-diagnostic/diagnostic-scope.json",
+    "sha256": "8e543af1cd026744307638b48651945b02880ce08b59ee0410d3bccd362912b7",
+    "finding": "The first Init-only draft had 21 owners with propext via sparse-case Nat bitwise lemmas and the optional RationalNF Repr instance.",
+    "correction": "Disable generated sparse cases and remove only the optional RationalNF Repr instance; recompute both strict builds and every owned axiom query."
+  },
+  "evidence": {
+    "NativeGeometryCore.lean": "30d72a17a3d3fc6f2201c926d5e132f89953d9ddafa392bc1e9752f0e10bf819",
+    "NativeGeometryCore.olean": "c37f27f76227ed62625a56a1c383f18e5f0a1885c76d71b23b50f0959f3542e2",
+    "NativeQuadranceCore.lean": "f77d0092efe6e757906f9cbbbb3f3aa170c38f38dd84ab93aebbde19b4097f46",
+    "NativeQuadranceCore.olean": "43a4fef81a4bf71c2de1de78bf6881a072a5b4f554f97e50fd1005a760279061",
+    "NativeGeometryCore-compile-3-result.json": "4d0a296b99132b3b349cc36b9ad93ff39ee4aab0d1b1bd44c21c7a8bef071537",
+    "NativeQuadranceCore-compile-2-result.json": "4e60b57639bc32f2f5a93bfc95b48760dd8671f4385c77bd632240307e29a5a9",
+    "Audit-result.json": "c87b3f4d23b71c54e0738b9127c6db82427ccda196bb7feafc618786af495c2e",
+    "audit-inputs.json": "dd758b3f0d77803b5e762a31c27756e792d48655387b0b120b3871bb38c450b9",
+    "owned-axioms.json": "e7e5c5fded561ab767735355b4aacd5a94ac307b24ed9bab2de969c3db4b3e5f",
+    "imported-modules.json": "d4b7171c94634d1ea244320b4618cf2cc91b712c3f2db73595bbea99e37524d0",
+    "full-axiom-graph.json": "342e6681da5c495c3edc80a04d1297325853e6bb1f682af9e90c54fe457d7334"
+  }
+}

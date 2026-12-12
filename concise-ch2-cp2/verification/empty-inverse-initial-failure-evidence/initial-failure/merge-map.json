@@ -1,0 +1,184 @@
+{
+  "operation": "explicit merge of eleven frozen source bodies, remove import/frontend print commands, deduplicate base imports, rename namespace",
+  "sources": [
+    {
+      "module": "PointwiseSqrt",
+      "path": "/private/tmp/CH2RoundtripReduction/PointwiseSqrt.lean",
+      "sha256": "bf374dbba054ac8417ef29445d445d57c752cddca806d85e8936dca728828c07",
+      "declarations": [
+        "newtonBody",
+        "newton_go_congr",
+        "newton_go_eq_iter",
+        "sqrt_iter_unroll"
+      ],
+      "imports": [
+        "Batteries.Data.Nat.Basic"
+      ]
+    },
+    {
+      "module": "ConstructiveDivision",
+      "path": "/private/tmp/CH2RoundtripReduction/ConstructiveDivision.lean",
+      "sha256": "163a88b18479f1b70dc9376b9da42dedc104d1ac41a1e83fe6ff18fa83ef7fab",
+      "declarations": [
+        "sub_added_right",
+        "div_go_congr",
+        "div_unroll",
+        "div_small",
+        "mod_go_congr",
+        "modcore_unroll",
+        "modcore_small",
+        "modcore_eq_mod",
+        "mod_unroll",
+        "mod_small",
+        "tagged_div",
+        "tagged_mod"
+      ],
+      "imports": [
+        "PointwiseSqrt"
+      ]
+    },
+    {
+      "module": "ConstructiveBounds",
+      "path": "/private/tmp/CH2RoundtripReduction/ConstructiveBounds.lean",
+      "sha256": "d856c5cabf60750395932e62ca0feeb20c9cdf0ca9aabb6788a5b540f294e462",
+      "declarations": [
+        "add_mul",
+        "mul_assoc",
+        "pow_add",
+        "le_add_witness",
+        "sub_add_of_le",
+        "division_decomposition",
+        "mul_le_from_div"
+      ],
+      "imports": [
+        "ConstructiveDivision"
+      ]
+    },
+    {
+      "module": "Amgm",
+      "path": "/private/tmp/CH2RoundtripReduction/Amgm.lean",
+      "sha256": "7bea2b17e722bba2ca214afcd07a6cd7238138bb686c747e93c297f01371c498",
+      "declarations": [
+        "amgm_left_expand",
+        "square_add_two",
+        "amgm_right_expand",
+        "arithmetic_amgm"
+      ],
+      "imports": [
+        "ConstructiveBounds"
+      ]
+    },
+    {
+      "module": "ConstructiveSqrt",
+      "path": "/private/tmp/CH2RoundtripReduction/ConstructiveSqrt.lean",
+      "sha256": "c051ddd7173fbe9107c73b3ab75abe1642850168b1039e5d796d3dce4ed58300",
+      "declarations": [
+        "quotient_upper",
+        "half_upper",
+        "mul_self_strict",
+        "square_mul",
+        "newton_upper",
+        "two_mul",
+        "sqrt_iter_lower",
+        "sqrt_iter_upper"
+      ],
+      "imports": [
+        "Amgm"
+      ]
+    },
+    {
+      "module": "SqrtEntry",
+      "path": "/private/tmp/CH2RoundtripReduction/SqrtEntry.lean",
+      "sha256": "d628d869124de58f6d1edf7af0d2d4de52a7394ed46e956fd4fd48d6b38f17d7",
+      "declarations": [
+        "sqrt_lower",
+        "sqrt_upper_of_initial",
+        "sqrt_unique_of_upper"
+      ],
+      "imports": [
+        "ConstructiveSqrt"
+      ]
+    },
+    {
+      "module": "ConstructiveShift",
+      "path": "/private/tmp/CH2RoundtripReduction/ConstructiveShift.lean",
+      "sha256": "61afc3392bc7ecd4c3a863c7dda7ca2703c2048e0b734261c4486a9dd47ed93d",
+      "declarations": [
+        "shift_left_eq",
+        "one_shiftLeft"
+      ],
+      "imports": [
+        "ConstructiveBounds"
+      ]
+    },
+    {
+      "module": "ConstructiveLog2",
+      "path": "/private/tmp/CH2RoundtripReduction/ConstructiveLog2.lean",
+      "sha256": "31e0ae73355282677383fd7eb21d4bb50f491799a563924c4d63222df10e144e",
+      "declarations": [
+        "logFuel",
+        "half_lt",
+        "log_fuel_upper",
+        "log2_upper",
+        "initial_sqrt_guess_upper"
+      ],
+      "imports": [
+        "ConstructiveSqrt",
+        "ConstructiveShift"
+      ]
+    },
+    {
+      "module": "PairingBounds",
+      "path": "/private/tmp/CH2RoundtripReduction/PairingBounds.lean",
+      "sha256": "9e69b4d877c468200568633897abdb3df13f95d9cd99b98db3007cf3f048e38b",
+      "declarations": [
+        "pair_left_le",
+        "self_le_square",
+        "pair_right_le",
+        "code_child_lt",
+        "square_add_one"
+      ],
+      "imports": [
+        "SqrtEntry",
+        "Mathlib.Data.Nat.Pairing"
+      ]
+    },
+    {
+      "module": "PairingInverse",
+      "path": "/private/tmp/CH2RoundtripReduction/PairingInverse.lean",
+      "sha256": "de44927623f05eb36f0e73d4230ccb50ea8e030793e61dbea37eb71eae56e45a",
+      "declarations": [
+        "sqrt_upper",
+        "sqrt_unique",
+        "sqrt_square_band",
+        "sub_added_left",
+        "unpair_pair"
+      ],
+      "imports": [
+        "PairingBounds",
+        "ConstructiveLog2"
+      ]
+    },
+    {
+      "module": "FullRoundtrip",
+      "path": "/private/tmp/CH2RoundtripReduction/FullRoundtrip.lean",
+      "sha256": "4cf9627da1413113913ad17ff7fdeb97d7d6091285fff49825ebe9288027eeb8",
+      "declarations": [
+        "decodeATermFuel_encode",
+        "decodeATerm_encode",
+        "decodeEquation_encode",
+        "decodeNFormulaFuel_encode",
+        "decodeNFormula_encode"
+      ],
+      "imports": [
+        "PairingInverse",
+        "Concise.ConstructiveFormulaDecoder"
+      ]
+    }
+  ],
+  "candidate": "/private/tmp/CH2RoundtripCanonical/Concise/ConstructiveFormulaRoundtrip.lean",
+  "candidate_sha256": "cafe2e4d0c7807c26b492aad7473d69f9b0386b01cf4273f1a0f26ac934c10c9",
+  "namespace_from": "Concise.RoundtripReductionDraft",
+  "namespace_to": "Concise.ConstructiveRoundtrip",
+  "main_source_changed": false
+}

@@ -1,0 +1,3059 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CH}{\mathbb C\mathrm H}
+\newcommand{\CP}{\mathbb C\mathrm P}
+\newcommand{\RP}{\mathbb R\mathrm P}
+\newcommand{\PH}{\mathbb P}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\argg}{\operatorname{arg}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\FS}{\mathrm{FS}}
+
+\title{Universal Hermitian Projective Calculus for \(\CP^2\)\\
+\large Pair, Phase, Polarity, Kernel, and Finite Hermitian Invariants}
+\author{Karl J. Kreder III}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manuscript develops a compact Hermitian projective calculus for
+\(\CP^2\).  The starting point is a three-dimensional positive-definite
+Hermitian vector space \(V\cong\C^3\), and \(\CP^2=\PH(V)\) is the space of
+complex lines in \(V\).  The basic invariants are projective quotients and
+denominator-cleared polynomials formed from the Hermitian pairing: pair
+modulus, determinant quadrance, polar spread, triple-product phase, cross
+ratios on projective lines, compact bisectors, homogeneous kernel overlaps,
+and finite Hermitian polarity data.  The Fubini--Study distance, Kähler
+potential, and geodesic readouts are recovered analytically from these
+algebraic invariants rather than used as definitions.  The result is a
+positive-definite analogue of a universal Hermitian projective trigonometry:
+compact, projective-unitary covariant, and compatible with finite fields with
+involution.
+\end{abstract}
+
+\section*{Preface}
+
+Complex projective two-space is a positive-definite Hermitian projective
+geometry built from a three-dimensional complex vector space.  Every
+projective point has positive norm, every projective line has a Hermitian
+pole, and the analytic metric readout is the Fubini--Study metric.
+
+The compact case is algebraically clean but not trivial.  A single real
+quadrance does not capture the full Hermitian geometry of triples.  Pair
+moduli recover distance, while cyclic triple products carry a projective phase.
+Line geometry is naturally dual to point geometry through unitary polarity.
+The same formulas also have finite Hermitian specializations, where the
+positive-definite analytic interpretation is replaced by unitary polarity and
+norm-fiber incidence.
+
+This manuscript is written as a calculus.  Each object is introduced by its
+homogeneous formula, its scaling law, and the polynomial identity that makes it
+usable without transcendental functions.  The Fubini--Study metric, compact
+geodesics, and kernel formulas then appear as analytic readouts of projective
+Hermitian algebra.
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+The complex projective plane
+\[
+  \CP^2=\PH(\C^3)
+\]
+is usually introduced through homogeneous coordinates, complex manifolds, and
+the Fubini--Study metric.  This paper uses the same classical object, but
+organizes it in a projective algebraic way.  The datum is
+\[
+  (V,h),\qquad V\cong\C^3,
+\]
+where \(h\) is a positive-definite Hermitian form, linear in the first
+variable and conjugate-linear in the second.  A point of \(\CP^2\) is a
+complex line \([z]=\C z\) with \(z\ne0\).
+
+The guiding analogy is rational or universal projective geometry in the sense
+of Wildberger's algebraic treatment of metrical geometry
+\cite{wildberger-affine-projective,wildberger-one-dimensional,wildberger-uhg}.
+The Hermitian setting requires additional invariants.  Pair data give compact
+quadrance, but triangle data also contain a cyclic phase.  That phase is the
+same algebraic object known elsewhere as a Bargmann invariant
+\cite{chien-waldron-projective-unitary,akhilesh-bargmann,zhang-xie-bargmann-survey}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.35\textwidth}
+                >{\raggedright\arraybackslash}p{0.51\textwidth}}
+\hline
+Classical analytic object & Algebraic projective readout\\
+\hline
+Fubini--Study distance & Pair modulus
+\(\eta([z],[w])=|h(z,w)|^2/(h(z,z)h(w,w))\)\\
+Squared sine of distance & Determinant quadrance \(q=1-\eta\)\\
+Complex projective line & Two-dimensional subspace \(W\subset V\)\\
+Hyperplane polarity & Hermitian pole \(p_L\in\PH(W^\perp)\)\\
+Triangle phase & Triple product \(h(z_1,z_2)h(z_2,z_3)h(z_3,z_1)\)\\
+Line cross-ratio & Alternating determinant ratio on a two-dimensional
+subspace\\
+Equidistant hypersurface & Denominator-cleared compact bisector polynomial\\
+Compact kernel & Homogeneous kernel \(K_k(z,w)=h(z,w)^k\)\\
+Finite unitary polarity & Hermitian polarity on \(\PH^2(\F_{q^2})\)\\
+\hline
+\end{tabular}
+\caption{Dictionary for the compact Hermitian projective calculus.}
+\end{table}
+
+The main purpose is not to claim that these ingredients are individually new.
+The Fubini--Study metric, unitary polarity, complex projective lines,
+Bargmann invariants, and finite Hermitian unitals are standard.  The point is
+to assemble them into a single denominator-controlled calculus for
+\(\CP^2\), parallel in spirit to algebraic trigonometry but native to
+positive-definite Hermitian projective geometry.  The references above locate
+the surrounding literature; the definitions and identities below are developed
+directly from the Hermitian projective datum \((V,h)\).
+
+\section{Hermitian Projective Model}
+
+\begin{definition}[Positive Hermitian carrier]
+Let \(V\) be a three-dimensional complex vector space equipped with a
+positive-definite Hermitian form
+\[
+  h:V\times V\longrightarrow\C,
+  \qquad
+  h(\lambda z,\mu w)=\lambda\overline{\mu}\,h(z,w).
+\]
+The compact Hermitian projective plane is
+\[
+  \CP^2=\PH(V)=\{\,\C z:z\in V\setminus\{0\}\,\}.
+\]
+\end{definition}
+
+\begin{definition}[Standard model]
+In the standard model \(V=\C^3\),
+\[
+  h(z,w)=z_0\overline w_0+z_1\overline w_1+z_2\overline w_2.
+\]
+The affine chart \(U_0=\{[Z_0:Z_1:Z_2]:Z_0\ne0\}\) has coordinate
+\[
+  u=(u_1,u_2)=\left(\frac{Z_1}{Z_0},\frac{Z_2}{Z_0}\right),
+\]
+with section
+\[
+  s(u)=(1,u_1,u_2).
+\]
+In this chart,
+\[
+  h(s(u),s(v))=1+u_1\overline v_1+u_2\overline v_2
+  =
+  1+\langle u,v\rangle.
+\]
+\end{definition}
+
+\begin{proposition}[Projective descent]
+Any expression homogeneous of weight \((1,1)\) in each projective argument
+descends to \(\CP^2\) after division by the matching diagonal Hermitian
+weights.  In particular, if \(z\mapsto\lambda z\) and \(w\mapsto\mu w\), then
+\[
+  |h(\lambda z,\mu w)|^2
+  =
+  |\lambda|^2|\mu|^2|h(z,w)|^2,
+\]
+while
+\[
+  h(\lambda z,\lambda z)h(\mu w,\mu w)
+  =
+  |\lambda|^2|\mu|^2h(z,z)h(w,w).
+\]
+\end{proposition}
+
+\begin{proof}
+Both identities follow immediately from Hermitian scaling.  Their quotient is
+therefore unchanged under independent nonzero rescalings of \(z\) and \(w\).
+\end{proof}
+
+\begin{definition}[Projective-unitary group]
+The unitary group of \((V,h)\) is
+\[
+  U(V,h)=\{g\in GL(V):h(gz,gw)=h(z,w)\}.
+\]
+Its projectivization is
+\[
+  PU(V,h)=U(V,h)/U(1).
+\]
+In the standard model this is \(PU(3)\).
+\end{definition}
+
+\begin{proposition}[Homogeneous compact symmetric space]
+The action of \(PU(3)\) on \(\CP^2\) is transitive.  The stabilizer of the
+point \([e_0]\) is the projectivization of \(U(1)\times U(2)\).  Hence
+\[
+  \CP^2\cong U(3)/(U(1)\times U(2))
+  \cong
+  SU(3)/S(U(1)\times U(2)).
+\]
+\end{proposition}
+
+\begin{proof}
+Every nonzero vector can be normalized and extended to an orthonormal basis.
+Thus a unitary map carries \(e_0\) to any chosen unit representative of any
+projective point.  The stabilizer of the line \(\C e_0\) preserves its
+orthogonal complement, giving block form \(U(1)\times U(2)\), modulo scalar
+projectivization.  The \(SU(3)\) description is the corresponding determinant
+one form of the same homogeneous space.
+\end{proof}
+
+\section{Pair Invariant and Compact Quadrance}
+
+\begin{definition}[Pair modulus and determinant quadrance]
+For nonzero \(z,w\in V\), define the pair modulus
+\[
+  \eta(z,w)
+  =
+  \frac{|h(z,w)|^2}{h(z,z)h(w,w)}
+\]
+and the compact determinant quadrance
+\[
+  q(z,w)
+  =
+  1-\eta(z,w)
+  =
+  \frac{h(z,z)h(w,w)-|h(z,w)|^2}{h(z,z)h(w,w)}.
+\]
+Equivalently, if
+\[
+  G(z,w)=
+  \begin{pmatrix}
+    h(z,z) & h(z,w)\\
+    h(w,z) & h(w,w)
+  \end{pmatrix},
+\]
+then
+\[
+  q(z,w)=\frac{\det G(z,w)}{h(z,z)h(w,w)}.
+\]
+\end{definition}
+
+\begin{proposition}[Range and equality cases]
+For all projective points \([z],[w]\in\CP^2\),
+\[
+  0\le \eta(z,w)\le 1,
+  \qquad
+  0\le q(z,w)\le 1.
+\]
+Moreover,
+\[
+  q(z,w)=0\quad\Longleftrightarrow\quad [z]=[w],
+\]
+and
+\[
+  q(z,w)=1\quad\Longleftrightarrow\quad h(z,w)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Cauchy--Schwarz gives
+\[
+  |h(z,w)|^2\le h(z,z)h(w,w),
+\]
+with equality exactly when \(z\) and \(w\) are linearly dependent.  Since
+\(h\) is positive definite, the denominator is positive.  This proves the
+range and the equality case \(q=0\).  The identity \(q=1-\eta\) shows that
+\(q=1\) exactly when \(\eta=0\), equivalently \(h(z,w)=0\).
+\end{proof}
+
+\begin{proposition}[Fubini--Study recovery]
+For the standard Fubini--Study metric normalized so that orthogonal lines are
+at distance \(\pi/2\),
+\[
+  \cos^2 d_{\FS}([z],[w])=\eta(z,w),
+  \qquad
+  \sin^2 d_{\FS}([z],[w])=q(z,w).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose unit representatives \(u,v\) of the two lines.  The unitary group acts
+transitively on ordered pairs with fixed \(|h(u,v)|\), so the pair lies in the
+two-dimensional subspace spanned by \(u\) and \(v\).  Choose an orthonormal
+basis \(e_0,e_1\) of that subspace with
+\[
+  u=e_0,\qquad
+  v=\cos\theta\,e_0+e^{i\phi}\sin\theta\,e_1,
+  \qquad 0\le\theta\le\frac{\pi}{2}.
+\]
+The Fubini--Study distance between the corresponding lines is \(\theta\).
+Furthermore,
+\[
+  |h(u,v)|^2=\cos^2\theta.
+\]
+Thus \(\eta=\cos^2 d_{\FS}\), and the identity \(q=1-\eta\) gives the
+second formula.
+\end{proof}
+
+\begin{definition}[Denominator-cleared pair determinant]
+Set
+\[
+  P(z,w)=|h(z,w)|^2,
+  \qquad
+  D(z,w)=h(z,z)h(w,w),
+\]
+and
+\[
+  \Delta(z,w)=D(z,w)-P(z,w).
+\]
+Then
+\[
+  \eta=\frac{P}{D},
+  \qquad
+  q=\frac{\Delta}{D}.
+\]
+\end{definition}
+
+\begin{proposition}[Pair polynomial identity]
+For any two nonzero vectors,
+\[
+  P(z,w)+\Delta(z,w)=D(z,w).
+\]
+This identity is homogeneous of weight \((1,1)\) in each projective argument.
+\end{proposition}
+
+\begin{proof}
+The displayed equality is the definition of \(\Delta\).  Each term scales by
+\[
+  |\lambda|^2|\mu|^2
+\]
+under \(z\mapsto\lambda z\), \(w\mapsto\mu w\), so the relation is projective
+after division by \(D(z,w)\).
+\end{proof}
+
+\section{Projective Lines and Hermitian Polarity}
+
+\begin{definition}[Projective line]
+A projective line in \(\CP^2\) is
+\[
+  L=\PH(W),
+  \qquad
+  W\subset V,\quad \dim_\C W=2.
+\]
+Since \(h\) is positive definite, \(W^\perp\) is a one-dimensional subspace.
+The Hermitian pole of \(L\) is
+\[
+  p_L=\PH(W^\perp)\in\CP^2.
+\]
+\end{definition}
+
+\begin{proposition}[Incidence by the pole]
+Let \(L=\PH(W)\) and let \(p\) be any nonzero vector spanning \(W^\perp\).
+Then
+\[
+  [z]\in L
+  \quad\Longleftrightarrow\quad
+  h(z,p)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+The condition \([z]\in L\) means \(z\in W\).  Since \(p\) spans \(W^\perp\),
+this is equivalent to \(h(z,p)=0\).
+\end{proof}
+
+\begin{definition}[Point-line spread]
+Let \(L\) have pole \(p_L=[p]\).  Define the point-line spread
+\[
+  s([z],L)
+  =
+  \eta(z,p)
+  =
+  \frac{|h(z,p)|^2}{h(z,z)h(p,p)}.
+\]
+\end{definition}
+
+\begin{proposition}[Point-line distance recovery]
+Let \(d_{\FS}([z],L)\) be the Fubini--Study distance from \([z]\) to the
+projective line \(L\).  Then
+\[
+  \sin^2 d_{\FS}([z],L)=s([z],L).
+\]
+In particular,
+\[
+  s([z],L)=0\quad\Longleftrightarrow\quad [z]\in L,
+\]
+and
+\[
+  s([z],L)=1\quad\Longleftrightarrow\quad [z]=p_L.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(p\) unit and decompose a unit representative \(z\) as
+\[
+  z=z_W+\alpha p,
+  \qquad z_W\in W.
+\]
+Then
+\[
+  |\alpha|^2=|h(z,p)|^2=s([z],L),
+  \qquad
+  \|z_W\|^2=1-|\alpha|^2.
+\]
+The nearest point of \(L\) is represented by \(z_W\) when \(z_W\ne0\), and
+\[
+  \cos^2 d_{\FS}([z],L)=\|z_W\|^2.
+\]
+Thus
+\[
+  \sin^2 d_{\FS}([z],L)=|\alpha|^2=s([z],L).
+\]
+The equality cases follow from the decomposition.
+\end{proof}
+
+\begin{definition}[Polar spread of lines]
+For two projective lines \(L,M\), define their polar spread by applying
+compact quadrance to their poles:
+\[
+  S(L,M)=q(p_L,p_M).
+\]
+\end{definition}
+
+\begin{proposition}[Line covariance]
+For \(g\in U(V,h)\),
+\[
+  p_{gL}=g p_L,
+  \qquad
+  S(gL,gM)=S(L,M),
+  \qquad
+  s(g[z],gL)=s([z],L).
+\]
+\end{proposition}
+
+\begin{proof}
+If \(L=\PH(W)\), then \(gL=\PH(gW)\).  Since \(g\) preserves \(h\),
+\[
+  (gW)^\perp=g(W^\perp).
+\]
+Thus \(p_{gL}=g p_L\).  The invariance of \(S\) and \(s\) follows from
+unitary invariance of the pair modulus.
+\end{proof}
+
+\section{Join, Projection, and Dual Line Calculus}
+
+\begin{definition}[Hermitian cross-pole]
+Fix a nonzero complex volume form
+\[
+  \operatorname{vol}:\wedge^3 V\longrightarrow\C.
+\]
+For \(a,b\in V\), define the Hermitian cross-pole \(a\boxtimes b\in V\) by
+\[
+  h(x,a\boxtimes b)=\operatorname{vol}(x,a,b)
+  \qquad (x\in V).
+\]
+The vector \(a\boxtimes b\) is uniquely determined by positive definiteness
+of \(h\).
+\end{definition}
+
+\begin{proposition}[Join-pole formula]
+If \(a,b\) are linearly independent, then \(a\boxtimes b\ne0\), and the
+projective line
+\[
+  [a]\vee[b]=\PH(\Span(a,b))
+\]
+has Hermitian pole
+\[
+  p_{[a]\vee[b]}=[a\boxtimes b].
+\]
+Equivalently,
+\[
+  [x]\in [a]\vee[b]
+  \quad\Longleftrightarrow\quad
+  h(x,a\boxtimes b)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+  h(a,a\boxtimes b)=\operatorname{vol}(a,a,b)=0
+\]
+and
+\[
+  h(b,a\boxtimes b)=\operatorname{vol}(b,a,b)=0.
+\]
+Thus \(a\boxtimes b\in\Span(a,b)^\perp\).  Since \(a,b\) are independent,
+\(\Span(a,b)^\perp\) is one-dimensional.  The functional
+\(x\mapsto\operatorname{vol}(x,a,b)\) is not identically zero, so
+\(a\boxtimes b\ne0\).  Therefore \(a\boxtimes b\) spans the orthogonal
+complement of \(\Span(a,b)\), which is exactly the pole of the join line.
+The incidence criterion is the pole incidence criterion.
+\end{proof}
+
+\begin{proposition}[Cross-pole norm]
+For linearly independent \(a,b\),
+\[
+  h(a\boxtimes b,a\boxtimes b)
+  =
+  c_{\operatorname{vol}}\,
+  \det
+  \begin{pmatrix}
+    h(a,a) & h(a,b)\\
+    h(b,a) & h(b,b)
+  \end{pmatrix},
+\]
+where \(c_{\operatorname{vol}}>0\) depends only on the normalization of
+\(\operatorname{vol}\).  If \(\operatorname{vol}\) has unit norm relative to
+an orthonormal basis, then \(c_{\operatorname{vol}}=1\).
+\end{proposition}
+
+\begin{proof}
+Both sides scale by the same positive factor under \(a\mapsto\lambda a\) and
+\(b\mapsto\mu b\), and both are invariant under unitary changes of
+orthonormal basis when the volume normalization is fixed.  Hence it suffices
+to check the normal form
+\[
+  a=\alpha e_0,
+  \qquad
+  b=\beta(\cos\theta\,e_0+\sin\theta\,e_1),
+  \qquad
+  0<\theta\le\frac{\pi}{2},
+\]
+in an orthonormal basis.  For unit volume form, the defining equation gives
+\[
+  a\boxtimes b=\overline{\alpha\beta\sin\theta}\,e_2
+\]
+up to the sign determined by the chosen orientation.  Therefore
+\[
+  h(a\boxtimes b,a\boxtimes b)
+  =
+  |\alpha|^2|\beta|^2\sin^2\theta.
+\]
+The \(2\times2\) Gram determinant of \(a,b\) is the same number:
+\[
+  |\alpha|^2|\beta|^2
+  -
+  |\alpha|^2|\beta|^2\cos^2\theta
+  =
+  |\alpha|^2|\beta|^2\sin^2\theta.
+\]
+Changing the volume form by a nonzero scalar multiplies the left side by the
+positive square modulus of that scalar, giving the constant
+\(c_{\operatorname{vol}}\).
+\end{proof}
+
+\begin{proposition}[Hermitian Lagrange identity]
+For all \(a,b,c,d\in V\),
+\[
+  h(a\boxtimes b,c\boxtimes d)
+  =
+  c_{\operatorname{vol}}\,
+  \det
+  \begin{pmatrix}
+    h(a,c) & h(a,d)\\
+    h(b,c) & h(b,d)
+  \end{pmatrix},
+\]
+where \(c_{\operatorname{vol}}>0\) is the same volume-normalization constant
+as in the cross-pole norm identity.  For a unit volume form,
+\(c_{\operatorname{vol}}=1\).
+\end{proposition}
+
+\begin{proof}
+Both sides are linear in \(a\) and \(b\), conjugate-linear in \(c\) and \(d\),
+and alternating in the pairs \((a,b)\) and \((c,d)\).  It is therefore enough
+to check the identity on an orthonormal basis \(e_0,e_1,e_2\).  With unit
+volume form,
+\[
+  e_i\boxtimes e_j=\varepsilon_{kij}e_k,
+\]
+where \(\varepsilon_{kij}\) is the alternating symbol.  Hence
+\[
+  h(e_i\boxtimes e_j,e_m\boxtimes e_n)
+  =
+  \sum_k \varepsilon_{kij}\varepsilon_{kmn}.
+\]
+The standard alternating-symbol contraction gives
+\[
+  \sum_k \varepsilon_{kij}\varepsilon_{kmn}
+  =
+  \delta_{im}\delta_{jn}-\delta_{in}\delta_{jm},
+\]
+which is exactly
+\[
+  \det
+  \begin{pmatrix}
+    h(e_i,e_m) & h(e_i,e_n)\\
+    h(e_j,e_m) & h(e_j,e_n)
+  \end{pmatrix}.
+\]
+Scaling the volume form changes every cross-pole by the conjugate scalar and
+therefore multiplies the left side by a fixed positive square modulus.  This
+is \(c_{\operatorname{vol}}\).
+\end{proof}
+
+\begin{definition}[Orthogonal projection onto a projective line]
+Let \(L=\PH(W)\) have unit pole \(p\), so \(W=p^\perp\).  The linear
+orthogonal projection onto \(W\) is
+\[
+  \Pi_L z=z-h(z,p)p.
+\]
+\end{definition}
+
+\begin{proposition}[Projection quadrance formula]
+Let \(L\) have unit pole \(p\).  If \([z]\ne[p]\), then
+\[
+  \Pi_L z\ne0,
+  \qquad
+  [\Pi_L z]\in L,
+\]
+and
+\[
+  q(z,\Pi_L z)=s([z],L)=\eta(z,p).
+\]
+Equivalently,
+\[
+  \eta(z,\Pi_L z)=1-\eta(z,p).
+\]
+\end{proposition}
+
+\begin{proof}
+First,
+\[
+  h(\Pi_L z,p)
+  =
+  h(z,p)-h(z,p)h(p,p)
+  =
+  0,
+\]
+so \(\Pi_L z\in W\).  If \(\Pi_L z=0\), then \(z=h(z,p)p\), so \([z]=[p]\).
+Thus \(\Pi_Lz\ne0\) for \([z]\ne[p]\).
+
+Write
+\[
+  z=z_W+\alpha p,
+  \qquad
+  z_W=\Pi_Lz,\quad \alpha=h(z,p).
+\]
+Then
+\[
+  h(z,z)=h(z_W,z_W)+|\alpha|^2
+\]
+and
+\[
+  h(z,z_W)=h(z_W,z_W).
+\]
+Therefore
+\[
+\begin{aligned}
+\eta(z,z_W)
+&=
+\frac{|h(z,z_W)|^2}{h(z,z)h(z_W,z_W)}\\
+&=
+\frac{h(z_W,z_W)}{h(z,z)}
+ =
+1-\frac{|\alpha|^2}{h(z,z)}\\
+&=
+1-\eta(z,p).
+\end{aligned}
+\]
+Taking \(q=1-\eta\) gives
+\[
+  q(z,\Pi_Lz)=\eta(z,p)=s([z],L).
+\]
+\end{proof}
+
+\begin{proposition}[Line-line intersection by poles]
+Let \(L=p^\perp\) and \(M=r^\perp\) be distinct projective lines, with
+linearly independent pole representatives \(p,r\).  Then
+\[
+  L\cap M=[p\boxtimes r].
+\]
+Moreover the polar spread of the two lines is
+\[
+  S(L,M)
+  =
+  \frac{h(p,p)h(r,r)-|h(p,r)|^2}{h(p,p)h(r,r)}.
+\]
+\end{proposition}
+
+\begin{proof}
+The intersection \(L\cap M\) consists of the projectivization of
+\[
+  p^\perp\cap r^\perp=(\Span(p,r))^\perp.
+\]
+By the join-pole formula, \(p\boxtimes r\) spans this one-dimensional
+orthogonal complement.  Therefore
+\[
+  L\cap M=[p\boxtimes r].
+\]
+The displayed formula for \(S(L,M)\) is simply the determinant quadrance
+\(q(p,r)\) applied to the two poles.
+\end{proof}
+
+\section{Complex Geodesic Calculus}
+
+\begin{definition}[Complex geodesic]
+A complex geodesic in \(\CP^2\) is a projective line
+\[
+  L=\PH(W),\qquad \dim_\C W=2,
+\]
+equipped with the Fubini--Study metric induced from \(\CP^2\).
+\end{definition}
+
+\begin{proposition}[Two-point geodesic normal form]
+Let \([a]\ne[b]\), and choose unit representatives \(u,v\) with
+\[
+  h(u,v)=\cos\theta\ge0,
+  \qquad
+  0<\theta\le\frac{\pi}{2}.
+\]
+Then there is a unit vector \(e_1\perp u\) in \(\Span(u,v)\) such that
+\[
+  v=\cos\theta\,u+\sin\theta\,e_1.
+\]
+If \(0<\theta<\pi/2\), this \(e_1\) is uniquely determined.  The curve
+\[
+  \gamma_{u,e_1}(t)
+  =
+  [\cos t\,u+\sin t\,e_1],
+  \qquad
+  0\le t\le\theta,
+\]
+joins \([u]\) to \([v]\) inside \(\PH(\Span(u,v))\).
+\end{proposition}
+
+\begin{proof}
+Start with any unit representatives.  If \(h(a,b)\ne0\), multiply \(b\) by
+\[
+  \frac{h(a,b)}{|h(a,b)|}
+\]
+so that the new value of \(h(a,b)\) is real and nonnegative; if
+\(h(a,b)=0\), no phase choice is needed.  Denote the resulting unit
+representatives by \(u,v\), and write \(h(u,v)=\cos\theta\).
+
+For \(\theta>0\), define
+\[
+  e_1=\frac{v-\cos\theta\,u}{\sin\theta}.
+\]
+Then
+\[
+  h(e_1,u)
+  =
+  \frac{h(v,u)-\cos\theta\,h(u,u)}{\sin\theta}=0,
+\]
+and
+\[
+  h(e_1,e_1)
+  =
+  \frac{1-\cos^2\theta}{\sin^2\theta}=1.
+\]
+Thus \(v=\cos\theta\,u+\sin\theta\,e_1\).  When
+\(0<\theta<\pi/2\), the displayed formula determines \(e_1\) uniquely.  The
+curve formula has endpoint \([u]\) at \(t=0\) and \([v]\) at \(t=\theta\).
+\end{proof}
+
+\begin{theorem}[Algebraic geodesic readouts]
+For the geodesic segment
+\[
+  \gamma(t)=[\cos t\,u+\sin t\,e_1],
+  \qquad 0\le t\le\theta,
+\]
+in the two-point normal form,
+\[
+  \eta(\gamma(s),\gamma(t))=\cos^2(t-s),
+  \qquad
+  q(\gamma(s),\gamma(t))=\sin^2(t-s).
+\]
+In particular,
+\[
+  q([u],\gamma(t))=\sin^2t,
+  \qquad
+  q([v],\gamma(t))=\sin^2(\theta-t),
+\]
+and
+\[
+  d_{\FS}(\gamma(s),\gamma(t))=|t-s|.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  x(t)=\cos t\,u+\sin t\,e_1.
+\]
+Since \(u,e_1\) are orthonormal,
+\[
+  h(x(s),x(t))
+  =
+  \cos s\cos t+\sin s\sin t
+  =
+  \cos(t-s),
+\]
+and
+\[
+  h(x(t),x(t))=1.
+\]
+Therefore
+\[
+  \eta(\gamma(s),\gamma(t))=\cos^2(t-s),
+  \qquad
+  q(\gamma(s),\gamma(t))=1-\cos^2(t-s)=\sin^2(t-s).
+\]
+The endpoint formulas are the special cases \(s=0\) and \(s=\theta\).  Since
+\(|t-s|\le\pi/2\) on the displayed interval, Fubini--Study recovery gives
+\[
+  d_{\FS}(\gamma(s),\gamma(t))=|t-s|.
+\]
+\end{proof}
+
+\begin{proposition}[Orthogonal endpoint family]
+If \(u\perp v\) are unit representatives, then for each phase
+\(\lambda\in U(1)\),
+\[
+  \gamma_\lambda(t)=[\cos t\,u+\lambda\sin t\,v],
+  \qquad
+  0\le t\le\frac{\pi}{2},
+\]
+is a minimizing geodesic from \([u]\) to \([v]\).  These are exactly the
+geodesics of the above normal form inside \(\PH(\Span(u,v))\) with those
+endpoints.
+\end{proposition}
+
+\begin{proof}
+For every \(\lambda\in U(1)\), the pair \(u,\lambda v\) is orthonormal, so
+the algebraic geodesic readouts give
+\[
+  d_{\FS}(\gamma_\lambda(s),\gamma_\lambda(t))=|t-s|.
+\]
+The endpoints are \([u]\) and \([\lambda v]=[v]\), hence the length is
+\(\pi/2=d_{\FS}([u],[v])\).  Conversely, in the two-point normal form with
+\(\theta=\pi/2\), the orthogonal unit vector \(e_1\in\Span(u,v)\) must be
+\(\lambda v\) for some \(\lambda\in U(1)\).
+\end{proof}
+
+\begin{corollary}[Projective-line containment]
+Every minimizing segment produced by the two-point normal form is contained
+in the join line
+\[
+  [a]\vee[b]=\PH(\Span(a,b)).
+\]
+Conversely, the Fubini--Study distance between two points is completely
+recovered by the restriction of the pair calculus to this projective line.
+\end{corollary}
+
+\begin{proof}
+The normal form uses only the two-dimensional subspace \(\Span(u,v)\), so the
+curve is contained in its projectivization.  The distance formula along the
+segment is exactly the pair-invariant recovery
+\[
+  \cos^2 d_{\FS}=\eta,\qquad \sin^2 d_{\FS}=q
+\]
+restricted to that line.
+\end{proof}
+
+\section{Triple Product and Compact Gram Identity}
+
+\begin{definition}[Triple product]
+For nonzero \(z_1,z_2,z_3\in V\), define
+\[
+  T(z_1,z_2,z_3)
+  =
+  h(z_1,z_2)h(z_2,z_3)h(z_3,z_1).
+\]
+The normalized triple product is
+\[
+  \Omega_{123}
+  =
+  \frac{T(z_1,z_2,z_3)}
+       {h(z_1,z_1)h(z_2,z_2)h(z_3,z_3)}.
+\]
+\end{definition}
+
+\begin{proposition}[Projective phase]
+Under independent rescalings \(z_i\mapsto\lambda_i z_i\),
+\[
+  T(\lambda_1z_1,\lambda_2z_2,\lambda_3z_3)
+  =
+  |\lambda_1|^2|\lambda_2|^2|\lambda_3|^2T(z_1,z_2,z_3).
+\]
+Therefore \(\Omega_{123}\) and its phase are projective invariants.
+\end{proposition}
+
+\begin{proof}
+The three factors scale as
+\[
+  h(\lambda_1z_1,\lambda_2z_2)=\lambda_1\overline{\lambda_2}h(z_1,z_2),
+\]
+\[
+  h(\lambda_2z_2,\lambda_3z_3)=\lambda_2\overline{\lambda_3}h(z_2,z_3),
+\]
+and
+\[
+  h(\lambda_3z_3,\lambda_1z_1)=\lambda_3\overline{\lambda_1}h(z_3,z_1).
+\]
+Their product is
+\[
+  |\lambda_1|^2|\lambda_2|^2|\lambda_3|^2T(z_1,z_2,z_3).
+\]
+The denominator of \(\Omega_{123}\) has the same scaling factor.
+\end{proof}
+
+\begin{definition}[Three-point Gram determinant]
+Let
+\[
+  G_{123}=(h(z_i,z_j))_{i,j=1}^3.
+\]
+Define the normalized Gram determinant
+\[
+  \Delta_{123}
+  =
+  \frac{\det G_{123}}
+       {h(z_1,z_1)h(z_2,z_2)h(z_3,z_3)}.
+\]
+\end{definition}
+
+\begin{theorem}[Compact three-point Gram identity]
+For any three nonzero vectors,
+\[
+  \Delta_{123}
+  =
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +
+  \Omega_{123}+\overline{\Omega}_{123},
+\]
+where
+\[
+  \eta_{ij}
+  =
+  \frac{|h(z_i,z_j)|^2}{h(z_i,z_i)h(z_j,z_j)}.
+\]
+Also
+\[
+  \Omega_{123}\overline{\Omega}_{123}
+  =
+  \eta_{12}\eta_{23}\eta_{31}.
+\]
+\end{theorem}
+
+\begin{proof}
+Expanding the determinant gives
+\[
+\begin{aligned}
+\det G_{123}
+&=
+h_{11}h_{22}h_{33}
+-h_{11}h_{23}h_{32}
+-h_{22}h_{13}h_{31}
+-h_{33}h_{12}h_{21} \\
+&\quad
++h_{12}h_{23}h_{31}
++h_{13}h_{21}h_{32},
+\end{aligned}
+\]
+where \(h_{ij}=h(z_i,z_j)\).  Since \(h_{ji}=\overline{h_{ij}}\), the last
+two terms are \(T+\overline T\).  Dividing by
+\[
+  h_{11}h_{22}h_{33}
+\]
+gives the displayed identity.  The modulus identity follows from
+\[
+  T\overline T
+  =
+  |h_{12}|^2|h_{23}|^2|h_{31}|^2
+\]
+and division by the square of \(h_{11}h_{22}h_{33}\).
+\end{proof}
+
+\begin{corollary}[Compact phase constraint]
+The positive semidefiniteness of \(G_{123}\) gives
+\[
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +2\operatorname{Re}\Omega_{123}
+  \ge0.
+\]
+If the three points lie on a common projective line, then
+\[
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +2\operatorname{Re}\Omega_{123}
+  =0.
+\]
+\end{corollary}
+
+\begin{proof}
+The Gram matrix is positive semidefinite, so \(\det G_{123}\ge0\).  This is
+the first inequality after normalization.  The three points lie on a common
+projective line precisely when their representatives span a vector subspace of
+dimension at most \(2\), which is equivalent to \(\det G_{123}=0\).
+\end{proof}
+
+\begin{theorem}[Gram realization and triangle classification]
+Let
+\[
+  G=
+  \begin{pmatrix}
+    1 & \alpha & \overline{\gamma}\\
+    \overline{\alpha} & 1 & \beta\\
+    \gamma & \overline{\beta} & 1
+  \end{pmatrix}
+\]
+be a Hermitian matrix.  There exist unit vectors \(z_1,z_2,z_3\in V\) with
+\[
+  h(z_i,z_j)=G_{ij}
+\]
+if and only if \(G\) is positive semidefinite.  Equivalently,
+\[
+  |\alpha|^2\le1,\qquad |\beta|^2\le1,\qquad |\gamma|^2\le1,
+\]
+and
+\[
+  1-|\alpha|^2-|\beta|^2-|\gamma|^2
+  +\alpha\beta\gamma+\overline{\alpha\beta\gamma}
+  \ge0.
+\]
+For such a realization,
+\[
+  \eta_{12}=|\alpha|^2,\qquad
+  \eta_{23}=|\beta|^2,\qquad
+  \eta_{31}=|\gamma|^2,
+  \qquad
+  \Omega_{123}=\alpha\beta\gamma.
+\]
+The rank of \(G\) is the vector-space dimension of
+\(\Span(z_1,z_2,z_3)\).  In particular, rank \(2\) is exactly the
+projective-line case, and rank \(3\) is exactly the noncollinear case.
+
+If two triples of unit representatives have the same Gram matrix, then they
+are carried to one another by a unitary map of \(V\).  Thus normalized Gram
+matrices classify ordered triples up to \(U(3)\), and their diagonal
+unitary conjugacy classes classify ordered projective triples up to \(PU(3)\).
+\end{theorem}
+
+\begin{proof}
+If unit vectors \(z_i\) exist, then \(G\) is their Gram matrix.  Hence for
+any \(c=(c_1,c_2,c_3)\in\C^3\),
+\[
+  c^\ast Gc
+  =
+  h\left(\sum_i \overline{c_i} z_i,\sum_j \overline{c_j} z_j\right)
+  \ge0.
+\]
+Thus \(G\) is positive semidefinite.
+
+Conversely, suppose \(G\) is positive semidefinite.  Since \(G\) is a
+\(3\times3\) positive semidefinite Hermitian matrix, there is a matrix
+\(A\) with
+\[
+  \overline G=A^\ast A.
+\]
+Let \(z_i\) be the \(i\)-th column of \(A\), regarded as a vector in the
+standard \(\C^3\).  Then
+\[
+  h(z_i,z_j)=G_{ij}.
+\]
+The diagonal entries of \(G\) are \(1\), so each \(z_i\) is unit.
+
+For a \(3\times3\) Hermitian matrix with diagonal entries \(1\), positive
+semidefiniteness is equivalent to nonnegativity of all principal minors.
+The \(2\times2\) principal minors give
+\[
+  1-|\alpha|^2\ge0,\qquad
+  1-|\beta|^2\ge0,\qquad
+  1-|\gamma|^2\ge0.
+\]
+The \(3\times3\) determinant is
+\[
+  \det G
+  =
+  1-|\alpha|^2-|\beta|^2-|\gamma|^2
+  +\alpha\beta\gamma+\overline{\alpha\beta\gamma}.
+\]
+This proves the stated inequalities.
+
+The formulas for \(\eta_{ij}\) and \(\Omega_{123}\) follow directly from the
+definitions and the fact that the diagonal entries are \(1\).  The rank of a
+Gram matrix is the dimension of the span of any realizing vectors, because
+the nullspace of \(G\) consists exactly of the coefficient vectors
+\((c_i)\) for which \(\sum_i c_i z_i=0\).
+
+Finally, suppose \(z_i\) and \(w_i\) are two unit triples with the same Gram
+matrix.  The rule
+\[
+  \sum_i c_i z_i \longmapsto \sum_i c_i w_i
+\]
+is well-defined: every linear relation among the \(z_i\) is detected by the
+Gram nullspace, which is the same for the \(w_i\).  It preserves Hermitian
+inner products on the spans because the two Gram matrices agree.  Therefore
+it is a unitary isomorphism between the spans, and it extends to a unitary
+map of \(V\) by choosing orthonormal bases of the orthogonal complements.
+Changing projective representatives by unit phases conjugates \(G\) by a
+diagonal unitary matrix, and this is the only additional freedom for ordered
+projective triples.
+\end{proof}
+
+\begin{corollary}[Realization from pair moduli and phase]
+Let \(\eta_{12},\eta_{23},\eta_{31}\in[0,1]\) and
+\(\Omega\in\C\).  Suppose
+\[
+  \Omega\overline{\Omega}
+  =
+  \eta_{12}\eta_{23}\eta_{31},
+\]
+and
+\[
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +\Omega+\overline{\Omega}
+  \ge0.
+\]
+Then there is a triangle in \(\CP^2\) whose pair moduli and normalized triple
+product are the prescribed data.  On the locus
+\[
+  \eta_{12}\eta_{23}\eta_{31}\ne0,
+\]
+these data determine the ordered projective triangle uniquely up to
+\(PU(3)\).
+\end{corollary}
+
+\begin{proof}
+Choose \(\alpha,\beta,\gamma\in\C\) with
+\[
+  |\alpha|^2=\eta_{12},\qquad
+  |\beta|^2=\eta_{23},\qquad
+  |\gamma|^2=\eta_{31},
+  \qquad
+  \alpha\beta\gamma=\Omega.
+\]
+This is possible because the modulus condition gives the correct absolute
+value for \(\Omega\).  For instance, when all three \(\eta\)'s are nonzero,
+choose any \(\alpha,\beta\) with the prescribed moduli and set
+\(\gamma=\Omega/(\alpha\beta)\).  If one of the \(\eta\)'s is zero, then
+\(\Omega=0\), and the corresponding parameter may be taken to be zero.
+
+The matrix \(G\) from the theorem has nonnegative principal minors by the
+two displayed assumptions, so it is positive semidefinite and is realized by
+unit vectors.  The resulting triangle has the required invariants.
+
+For uniqueness on the nonorthogonal locus, let two normalized Gram matrices
+have the same \(\eta\)'s and the same \(\Omega\).  Write their off-diagonal
+parameters as \((\alpha,\beta,\gamma)\) and
+\((\alpha',\beta',\gamma')\), with all entries nonzero and
+\[
+  \alpha\beta\gamma=\alpha'\beta'\gamma'.
+\]
+Choose phases \(\lambda_1,\lambda_2,\lambda_3\) with \(\lambda_1=1\),
+\[
+  \lambda_1\overline{\lambda_2}\alpha=\alpha',
+  \qquad
+  \lambda_3\overline{\lambda_1}\gamma=\gamma'.
+\]
+The equality of the triple products then forces
+\[
+  \lambda_2\overline{\lambda_3}\beta=\beta'.
+\]
+Thus the two Gram matrices are related by diagonal unitary conjugation, so
+the previous theorem gives the same ordered projective triangle up to
+\(PU(3)\).
+\end{proof}
+
+\section{Compact Triangle Trigonometry}
+
+\begin{definition}[Side quadrances and phase coordinates]
+For a triangle \(([z_1],[z_2],[z_3])\), write
+\[
+  q_{ij}=1-\eta_{ij},
+  \qquad
+  \Omega=\Omega_{123}.
+\]
+Define the real and skew phase coordinates
+\[
+  \tau=\Omega+\overline\Omega,
+  \qquad
+  \pi=i(\overline\Omega-\Omega).
+\]
+Thus \(\tau=2\operatorname{Re}\Omega\) and \(\pi=2\operatorname{Im}\Omega\).
+\end{definition}
+
+\begin{theorem}[Compact Hermitian cross law]
+For any three projective points in \(\CP^2\),
+\[
+  \Delta_{123}
+  =
+  q_{12}+q_{23}+q_{31}-2+\tau,
+\]
+and
+\[
+  \tau^2+\pi^2
+  =
+  4(1-q_{12})(1-q_{23})(1-q_{31}).
+\]
+Equivalently,
+\[
+  \bigl(\Delta_{123}-q_{12}-q_{23}-q_{31}+2\bigr)^2+\pi^2
+  =
+  4(1-q_{12})(1-q_{23})(1-q_{31}).
+\]
+\end{theorem}
+
+\begin{proof}
+Substitute \(\eta_{ij}=1-q_{ij}\) into the Gram identity:
+\[
+\begin{aligned}
+\Delta_{123}
+&=
+1-(1-q_{12})-(1-q_{23})-(1-q_{31})+\tau\\
+&=
+q_{12}+q_{23}+q_{31}-2+\tau.
+\end{aligned}
+\]
+For the second identity, use
+\[
+  \Omega\overline\Omega
+  =
+  \eta_{12}\eta_{23}\eta_{31}
+  =
+  (1-q_{12})(1-q_{23})(1-q_{31}).
+\]
+Since \(\tau=\Omega+\overline\Omega\) and
+\(\pi=i(\overline\Omega-\Omega)\),
+\[
+  \tau^2+\pi^2
+  =
+  (\Omega+\overline\Omega)^2
+  -
+  (\overline\Omega-\Omega)^2
+  =
+  4\Omega\overline\Omega.
+\]
+The final displayed formula follows by replacing \(\tau\) with
+\[
+  \Delta_{123}-q_{12}-q_{23}-q_{31}+2.
+\]
+\end{proof}
+
+\begin{theorem}[Compact Hermitian Pythagoras]
+Suppose \(h(z_1,z_2)=0\).  Then \(\Omega=0\) and
+\[
+  \Delta_{123}=q_{13}+q_{23}-1.
+\]
+In particular, if \([z_3]\) lies on the projective line joining
+\([z_1]\) and \([z_2]\), then
+\[
+  q_{13}+q_{23}=1.
+\]
+\end{theorem}
+
+\begin{proof}
+The condition \(h(z_1,z_2)=0\) gives \(\eta_{12}=0\), hence \(q_{12}=1\).
+It also gives \(\Omega=0\).  The compact cross law becomes
+\[
+  \Delta_{123}
+  =
+  1+q_{23}+q_{31}-2
+  =
+  q_{13}+q_{23}-1.
+\]
+If \([z_3]\) lies on the line \(\PH(\Span(z_1,z_2))\), then the three
+representatives span dimension at most \(2\), so \(\Delta_{123}=0\).  Thus
+\[
+  q_{13}+q_{23}=1.
+\]
+\end{proof}
+
+\begin{definition}[Vertex spreads]
+Assume the three vertices are pairwise distinct.  Let
+\[
+  p_{ij}=z_i\boxtimes z_j
+\]
+be a pole representative for the side line \([z_i]\vee[z_j]\).  The compact
+vertex spreads are
+\[
+  s_1=q(p_{12},p_{13}),\qquad
+  s_2=q(p_{21},p_{23}),\qquad
+  s_3=q(p_{31},p_{32}).
+\]
+Thus \(s_i\) is the polar spread between the two side lines through
+\([z_i]\).
+\end{definition}
+
+\begin{theorem}[Compact spread law]
+For a pairwise distinct triangle in \(\CP^2\),
+\[
+  s_1=\frac{\Delta_{123}}{q_{12}q_{13}},
+  \qquad
+  s_2=\frac{\Delta_{123}}{q_{12}q_{23}},
+  \qquad
+  s_3=\frac{\Delta_{123}}{q_{13}q_{23}}.
+\]
+Equivalently,
+\[
+  s_1q_{12}q_{13}
+  =
+  s_2q_{12}q_{23}
+  =
+  s_3q_{13}q_{23}
+  =
+  \Delta_{123},
+\]
+and, when \(q_{12}q_{13}q_{23}\ne0\),
+\[
+  \frac{s_1}{q_{23}}
+  =
+  \frac{s_2}{q_{13}}
+  =
+  \frac{s_3}{q_{12}}.
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the formula for \(s_1\); the other two are obtained by
+cyclic permutation.  By projective normalization, take
+\[
+  h(z_i,z_i)=1.
+\]
+Write
+\[
+  \alpha=h(z_1,z_2),\qquad
+  \beta=h(z_2,z_3),\qquad
+  \gamma=h(z_3,z_1).
+\]
+Then
+\[
+  q_{12}=1-|\alpha|^2,
+  \qquad
+  q_{13}=1-|\gamma|^2.
+\]
+The poles of the two side lines through \([z_1]\) are
+\[
+  p_{12}=z_1\boxtimes z_2,
+  \qquad
+  p_{13}=z_1\boxtimes z_3.
+\]
+The cross-pole norm identity gives
+\[
+  h(p_{12},p_{12})=q_{12},
+  \qquad
+  h(p_{13},p_{13})=q_{13}.
+\]
+The Hermitian Lagrange identity gives
+\[
+\begin{aligned}
+h(p_{12},p_{13})
+&=
+\det
+\begin{pmatrix}
+  h(z_1,z_1) & h(z_1,z_3)\\
+  h(z_2,z_1) & h(z_2,z_3)
+\end{pmatrix} \\
+&=
+\beta-\overline{\gamma}\,\overline{\alpha}.
+\end{aligned}
+\]
+Therefore
+\[
+  \eta(p_{12},p_{13})
+  =
+  \frac{|\beta-\overline{\alpha\gamma}|^2}{q_{12}q_{13}}.
+\]
+Since \(s_1=1-\eta(p_{12},p_{13})\),
+\[
+\begin{aligned}
+s_1
+&=
+\frac{q_{12}q_{13}-|\beta-\overline{\alpha\gamma}|^2}
+     {q_{12}q_{13}}.
+\end{aligned}
+\]
+The numerator is
+\[
+\begin{aligned}
+&(1-|\alpha|^2)(1-|\gamma|^2)
+-
+|\beta-\overline{\alpha\gamma}|^2\\
+&=
+1-|\alpha|^2-|\beta|^2-|\gamma|^2
+  +\alpha\beta\gamma+\overline{\alpha\beta\gamma}\\
+&=
+\Delta_{123}.
+\end{aligned}
+\]
+This proves
+\[
+  s_1=\frac{\Delta_{123}}{q_{12}q_{13}}.
+\]
+Multiplying by the adjacent side quadrances gives the first common-product
+form.  Dividing that common-product form by
+\(q_{12}q_{13}q_{23}\) gives the final ratio form.
+\end{proof}
+
+\begin{corollary}[Line-triangle identity]
+If three projective points lie on a common projective line, then
+\[
+  q_{12}+q_{23}+q_{31}-2+\tau=0,
+\]
+and
+\[
+  \tau^2+\pi^2
+  =
+  4(1-q_{12})(1-q_{23})(1-q_{31}).
+\]
+\end{corollary}
+
+\begin{proof}
+Collinearity gives \(\Delta_{123}=0\).  The two identities are the compact
+cross law with this specialization.
+\end{proof}
+
+\subsection{Real Locus and Elliptic Reduction}
+
+\begin{definition}[Real form]
+A real form of \((V,h)\) is a real three-dimensional subspace
+\[
+  V_{\R}\subset V
+\]
+such that \(V=V_{\R}\oplus iV_{\R}\) and \(h(x,y)\in\R\) for
+\(x,y\in V_{\R}\).  Its projectivization is the real locus
+\[
+  \RP^2=\PH(V_{\R})\subset\CP^2.
+\]
+\end{definition}
+
+\begin{proposition}[Elliptic distance readout]
+For nonzero \(x,y\in V_{\R}\),
+\[
+  \eta(x,y)=
+  \frac{h(x,y)^2}{h(x,x)h(y,y)},
+  \qquad
+  q(x,y)=1-\frac{h(x,y)^2}{h(x,x)h(y,y)}.
+\]
+The Fubini--Study distance restricted to \(\RP^2\) is the real elliptic
+distance
+\[
+  d_{\FS}([x],[y])
+  =
+  \arccos
+  \frac{|h(x,y)|}{\sqrt{h(x,x)h(y,y)}}.
+\]
+\end{proposition}
+
+\begin{proof}
+On \(V_{\R}\), the Hermitian form is real-valued and positive definite, so
+\[
+  |h(x,y)|^2=h(x,y)^2.
+\]
+The pair formulas are therefore the restrictions of the complex formulas.
+Since \(d_{\FS}\in[0,\pi/2]\) and
+\[
+  \cos^2 d_{\FS}([x],[y])=\eta(x,y),
+\]
+taking the nonnegative square root gives
+\[
+  \cos d_{\FS}([x],[y])
+  =
+  \frac{|h(x,y)|}{\sqrt{h(x,x)h(y,y)}}.
+\]
+This is exactly the round spherical distance on the unit sphere after
+identifying antipodal representatives.
+\end{proof}
+
+\begin{proposition}[Real triple phase]
+Let \(x_1,x_2,x_3\in V_{\R}\setminus\{0\}\).  Then
+\[
+  \Omega_{123}\in\R,
+  \qquad
+  \pi=i(\overline{\Omega}_{123}-\Omega_{123})=0,
+\]
+and
+\[
+  \Omega_{123}^2=\eta_{12}\eta_{23}\eta_{31}.
+\]
+If no pair is orthogonal, then
+\[
+  \Omega_{123}
+  =
+  \sigma\sqrt{\eta_{12}\eta_{23}\eta_{31}},
+\]
+where
+\[
+  \sigma=
+  \operatorname{sgn}
+  \bigl(h(x_1,x_2)h(x_2,x_3)h(x_3,x_1)\bigr)
+  \in\{\pm1\}.
+\]
+Consequently the compact Gram identity reduces on the real locus to
+\[
+  \Delta_{123}
+  =
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +
+  2\Omega_{123}.
+\]
+\end{proposition}
+
+\begin{proof}
+All pairings \(h(x_i,x_j)\) are real.  Hence the triple product and its
+normalized quotient are real, giving
+\[
+  \overline{\Omega}_{123}=\Omega_{123}
+  \qquad\text{and}\qquad
+  \pi=0.
+\]
+The general modulus identity
+\[
+  \Omega_{123}\overline{\Omega}_{123}
+  =
+  \eta_{12}\eta_{23}\eta_{31}
+\]
+therefore becomes
+\[
+  \Omega_{123}^2=\eta_{12}\eta_{23}\eta_{31}.
+\]
+When no pair is orthogonal, the sign of \(\Omega_{123}\) is the sign of the
+real triple product.  Substituting
+\(\overline{\Omega}_{123}=\Omega_{123}\) into the compact Gram identity gives
+the displayed real formula.
+\end{proof}
+
+\begin{corollary}[Real elliptic spread law]
+For a pairwise distinct triangle in the real locus, the compact vertex
+spreads are the ordinary real elliptic spreads between the side lines, and
+\[
+  s_1q_{12}q_{13}
+  =
+  s_2q_{12}q_{23}
+  =
+  s_3q_{13}q_{23}
+  =
+  \Delta_{123}.
+\]
+If \(q_{12}q_{13}q_{23}\ne0\), then
+\[
+  \frac{s_1}{q_{23}}
+  =
+  \frac{s_2}{q_{13}}
+  =
+  \frac{s_3}{q_{12}}.
+\]
+\end{corollary}
+
+\begin{proof}
+For real representatives, the cross-poles \(x_i\boxtimes x_j\) may be chosen
+in \(V_{\R}\).  Thus
+\[
+  s_i=q(p_{ij},p_{ik})
+\]
+is the squared sine of the real angle between the two side lines through the
+vertex \([x_i]\).  The identities are exactly the compact spread law restricted
+to \(V_{\R}\).
+\end{proof}
+
+\section{Cross-Ratio Calculus on Lines}
+
+\begin{definition}[Alternating bracket on a projective line]
+Let \(W\subset V\) be two-dimensional.  Choose a nonzero alternating form
+\[
+  [\,\cdot,\cdot\,]_W:\wedge^2 W\longrightarrow\C.
+\]
+For nonzero \(a,b,c,d\in W\), define the cross-ratio
+\[
+  X_W(a,b;c,d)
+  =
+  \frac{[c,a]_W[d,b]_W}{[c,b]_W[d,a]_W},
+\]
+provided the denominator is nonzero.
+\end{definition}
+
+\begin{proposition}[Projective descent of the line cross-ratio]
+The value \(X_W(a,b;c,d)\) is independent of the nonzero representatives of
+the four points and independent of the choice of nonzero alternating form on
+ \(W\).
+\end{proposition}
+
+\begin{proof}
+If \(a,b,c,d\) are rescaled by \(\alpha,\beta,\gamma,\delta\), then the
+numerator and denominator are both multiplied by
+\[
+  \alpha\beta\gamma\delta.
+\]
+If the alternating form is replaced by \(\lambda[\,\cdot,\cdot\,]_W\), both
+numerator and denominator are multiplied by \(\lambda^2\).  Therefore the
+quotient is unchanged.
+\end{proof}
+
+\begin{proposition}[Unitary covariance of line cross-ratio]
+For \(g\in GL(V)\),
+\[
+  X_{gW}(ga,gb;gc,gd)=X_W(a,b;c,d).
+\]
+In particular the cross-ratio is \(PU(3)\)-covariant.
+\end{proposition}
+
+\begin{proof}
+An alternating form on \(gW\) pulls back to an alternating form on \(W\) by
+\[
+  [gx,gy]_{gW}=[x,y]_W'.
+\]
+The cross-ratio computed with the pulled-back bracket is exactly the original
+cross-ratio.  Independence of the bracket completes the proof.
+\end{proof}
+
+\begin{definition}[Pencil cross-ratio]
+Let \(p\in\CP^2\).  Four projective lines through \(p\) determine four points
+on the projective line of one-dimensional subspaces in \(V/L_p\), where
+\(L_p\subset V\) is the line representing \(p\).  Their pencil cross-ratio is
+the line cross-ratio in \(\PH(V/L_p)\).
+\end{definition}
+
+\begin{definition}[Hermitian complement map on a line]
+Let \(W\subset V\) be two-dimensional, and choose a nonzero alternating form
+\[
+  [\,\cdot,\cdot\,]_W:\wedge^2 W\to\C.
+\]
+Define \(\rho_W:W\to W\) by
+\[
+  [x,\rho_W(a)]_W=h(x,a)
+  \qquad (x\in W).
+\]
+The map \(\rho_W\) is anti-linear in \(a\).
+\end{definition}
+
+\begin{proposition}[Complement and bracket conjugation]
+For nonzero \(a\in W\),
+\[
+  a^\perp\cap W=\Span(\rho_W(a)).
+\]
+Moreover there exists a nonzero constant \(\kappa_W\), depending only on
+\([\,\cdot,\cdot\,]_W\) and \(h|_W\), such that
+\[
+  [\rho_W(u),\rho_W(v)]_W
+  =
+  \kappa_W\,\overline{[u,v]_W}
+  \qquad (u,v\in W).
+\]
+\end{proposition}
+
+\begin{proof}
+The defining equation gives
+\[
+  h(\rho_W(a),a)=[\rho_W(a),\rho_W(a)]_W=0,
+\]
+so \(\rho_W(a)\in a^\perp\cap W\).  Since \(h|_W\) is positive definite,
+\(a^\perp\cap W\) is one-dimensional.  Also \(\rho_W(a)\ne0\), because
+otherwise \(h(x,a)=0\) for all \(x\in W\), which would imply \(a=0\).
+Thus \(\rho_W(a)\) spans \(a^\perp\cap W\).
+
+For the bracket identity, both sides are anti-linear in \(u\), anti-linear in
+\(v\), and alternating.  Hence their ratio is constant on linearly
+independent pairs.  To compute the constant, choose an orthonormal basis
+\(e_0,e_1\) of \(W\) and first take
+\[
+  [x,y]_0=x_0y_1-x_1y_0.
+\]
+If \(a=a_0e_0+a_1e_1\), then
+\[
+  \rho_0(a)=-\overline{a_1}e_0+\overline{a_0}e_1,
+\]
+because
+\[
+  [x,\rho_0(a)]_0=x_0\overline{a_0}+x_1\overline{a_1}=h(x,a).
+\]
+Therefore
+\[
+  [\rho_0(u),\rho_0(v)]_0=\overline{[u,v]_0}.
+\]
+Replacing the alternating form by \(\lambda[\,\cdot,\cdot\,]_0\) changes
+\(\rho_0\) by \(\lambda^{-1}\) and changes the bracket by \(\lambda\), so the
+same relation holds with a nonzero constant \(\kappa_W\).
+\end{proof}
+
+\begin{theorem}[Polarity and cross-ratio]
+Let \(L=\PH(W)\) have Hermitian pole \(p=[p_0]\).  For four points
+\([a],[b],[c],[d]\in L\), let
+\[
+  a^\perp,\ b^\perp,\ c^\perp,\ d^\perp
+\]
+be their polar lines.  These four lines pass through \(p\).  Whenever the
+cross-ratios are defined,
+\[
+  X_p(a^\perp,b^\perp;c^\perp,d^\perp)
+  =
+  \overline{X_W(a,b;c,d)},
+\]
+where \(X_p\) denotes the pencil cross-ratio at \(p\).
+\end{theorem}
+
+\begin{proof}
+Since \(a,b,c,d\in W=p_0^\perp\), each polar line contains \(p\):
+\[
+  h(p_0,a)=h(p_0,b)=h(p_0,c)=h(p_0,d)=0.
+\]
+The quotient \(V/\C p_0\) is naturally identified with \(W\) by the
+orthogonal splitting
+\[
+  V=W\oplus \C p_0.
+\]
+Under this identification, the line \(a^\perp\) through \(p\) determines the
+point
+\[
+  \PH(a^\perp\cap W)= [\rho_W(a)]
+\]
+of \(\PH(W)\), and similarly for \(b,c,d\).  Hence
+\[
+  X_p(a^\perp,b^\perp;c^\perp,d^\perp)
+  =
+  X_W(\rho_W(a),\rho_W(b);\rho_W(c),\rho_W(d)).
+\]
+Using the bracket conjugation identity,
+\[
+\begin{aligned}
+X_W(\rho_W(a),\rho_W(b);\rho_W(c),\rho_W(d))
+&=
+\frac{
+[\rho_W(c),\rho_W(a)]_W[\rho_W(d),\rho_W(b)]_W}
+{[\rho_W(c),\rho_W(b)]_W[\rho_W(d),\rho_W(a)]_W}\\
+&=
+\frac{
+\overline{[c,a]_W}\,\overline{[d,b]_W}}
+{\overline{[c,b]_W}\,\overline{[d,a]_W}}\\
+&=
+\overline{X_W(a,b;c,d)}.
+\end{aligned}
+\]
+The constants \(\kappa_W\) cancel between numerator and denominator.
+\end{proof}
+
+\section{Projective-Unitary Covariance}
+
+\begin{theorem}[Covariance package]
+Let \(g\in U(V,h)\).  Then
+\[
+  \eta(gz,gw)=\eta(z,w),
+  \qquad
+  q(gz,gw)=q(z,w),
+\]
+\[
+  \Omega(gz_1,gz_2,gz_3)=\Omega(z_1,z_2,z_3),
+  \qquad
+  \Delta_{g1,g2,g3}=\Delta_{123}.
+\]
+Moreover, \(g\) carries projective lines to projective lines, preserves
+Hermitian poles, preserves point-line spread, and preserves cross-ratios on
+lines and pencils.
+\end{theorem}
+
+\begin{proof}
+The pair and triple identities follow directly from
+\[
+  h(gz,gw)=h(z,w).
+\]
+The Gram determinant is unchanged because the entire Gram matrix is unchanged.
+The line and pole assertions were proved in the line covariance proposition.
+The cross-ratio assertion follows from the general projective covariance of
+alternating-bracket cross-ratios.
+\end{proof}
+
+\begin{proposition}[Antiunitary conjugation]
+Let \(A:V\to V\) be antiunitary:
+\[
+  h(Az,Aw)=\overline{h(z,w)}.
+\]
+Then
+\[
+  \eta(Az,Aw)=\eta(z,w),
+  \qquad
+  q(Az,Aw)=q(z,w),
+\]
+and
+\[
+  \Omega(Az_1,Az_2,Az_3)=\overline{\Omega(z_1,z_2,z_3)}.
+\]
+Thus antiunitary conjugation preserves pair geometry and reverses triple
+phase.
+\end{proposition}
+
+\begin{proof}
+The pair formulas use absolute values and diagonal norms, so conjugation has
+no effect.  For the triple product,
+\[
+\begin{aligned}
+T(Az_1,Az_2,Az_3)
+&=
+\overline{h(z_1,z_2)}
+\overline{h(z_2,z_3)}
+\overline{h(z_3,z_1)}\\
+&=
+\overline{T(z_1,z_2,z_3)}.
+\end{aligned}
+\]
+The diagonal normalization is real and unchanged.
+\end{proof}
+
+\section{Compact Bisectors}
+
+\begin{definition}[Compact Hermitian bisector polynomial]
+For nonzero focus vectors \(a,b\in V\), define
+\[
+  \mathcal B_{a,b}(x)
+  =
+  |h(x,a)|^2h(b,b)-|h(x,b)|^2h(a,a).
+\]
+The compact bisector is the projective locus
+\[
+  \operatorname{Bis}(a,b)
+  =
+  \{[x]\in\CP^2:\mathcal B_{a,b}(x)=0\}.
+\]
+\end{definition}
+
+\begin{proposition}[Projective descent and equidistance]
+The equation \(\mathcal B_{a,b}(x)=0\) is independent of nonzero rescalings of
+\(a\), \(b\), and \(x\).  It is equivalent to
+\[
+  \eta(x,a)=\eta(x,b),
+\]
+and therefore to
+\[
+  d_{\FS}([x],[a])=d_{\FS}([x],[b]).
+\]
+\end{proposition}
+
+\begin{proof}
+Under \(x\mapsto\lambda x\), both terms scale by \(|\lambda|^2\).  Under
+\(a\mapsto\alpha a\), the first term and the second term's factor \(h(a,a)\)
+both scale by \(|\alpha|^2\), and similarly for \(b\).  Dividing the equation
+by
+\[
+  h(x,x)h(a,a)h(b,b)
+\]
+gives \(\eta(x,a)=\eta(x,b)\).  Fubini--Study recovery converts this into
+equality of distances.
+\end{proof}
+
+\begin{proposition}[Two-focus normal form]
+If \([a]\ne[b]\), then a unitary coordinate system may be chosen with
+\[
+  a=e_0,
+  \qquad
+  b=\cos\alpha\,e_0+\sin\alpha\,e_1,
+  \qquad
+  0<\alpha\le\frac{\pi}{2}.
+\]
+For \(x=x_0e_0+x_1e_1+x_2e_2\), the bisector equation becomes
+\[
+  |x_0|^2
+  =
+  |\cos\alpha\,x_0+\sin\alpha\,x_1|^2.
+\]
+If \(a\perp b\), this reduces to
+\[
+  |x_0|^2=|x_1|^2.
+\]
+\end{proposition}
+
+\begin{proof}
+Normalize \(a,b\).  A unitary map sends \(a\) to \(e_0\), and then the
+remaining phase of \(b\) may be absorbed so that its component in the
+orthogonal direction is nonnegative real.  This gives the displayed form.
+Substituting \(h(x,a)=x_0\) and
+\[
+  h(x,b)=x_0\cos\alpha+x_1\sin\alpha
+\]
+into \(\mathcal B_{a,b}=0\) gives the normal equation.  Orthogonality is
+\(\alpha=\pi/2\).
+\end{proof}
+
+\begin{proposition}[Restriction to a projective line]
+Let \(L=\PH(W)\) have unit pole \(p\), and let
+\[
+  A=\frac{\Pi_La}{\sqrt{h(a,a)}},
+  \qquad
+  B=\frac{\Pi_Lb}{\sqrt{h(b,b)}}.
+\]
+For \([x]\in L\),
+\[
+  [x]\in \operatorname{Bis}(a,b)
+  \quad\Longleftrightarrow\quad
+  |h(x,A)|^2=|h(x,B)|^2.
+\]
+Equivalently,
+\[
+  \operatorname{Bis}(a,b)\cap L
+  =
+  \{[x]\in \PH(W):|h(x,A)|^2-|h(x,B)|^2=0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(x\in W=p^\perp\),
+\[
+  h(x,\Pi_La)=h(x,a-h(a,p)p)=h(x,a),
+\]
+because \(h(x,p)=0\).  Similarly,
+\[
+  h(x,\Pi_Lb)=h(x,b).
+\]
+Therefore
+\[
+  |h(x,A)|^2
+  =
+  \frac{|h(x,a)|^2}{h(a,a)},
+  \qquad
+  |h(x,B)|^2
+  =
+  \frac{|h(x,b)|^2}{h(b,b)}.
+\]
+The equality of these two quantities is precisely
+\[
+  |h(x,a)|^2h(b,b)=|h(x,b)|^2h(a,a),
+\]
+which is \(\mathcal B_{a,b}(x)=0\).
+\end{proof}
+
+\begin{theorem}[Line-section normal form]
+Assume that the restricted focus vectors \(A,B\in W\) are linearly
+independent.  Then an orthonormal basis \(e_0,e_1\) of \(W\) can be chosen
+such that
+\[
+  A=\alpha e_0,
+  \qquad
+  B=\beta(\cos\theta\,e_0+\sin\theta\,e_1),
+  \qquad
+  \alpha,\beta>0,\quad 0<\theta\le\frac{\pi}{2}.
+\]
+In the affine coordinate \(\zeta=x_1/x_0\) on \(\PH(W)\), the line section of
+the bisector is
+\[
+  \alpha^2
+  =
+  \beta^2|\cos\theta+\sin\theta\,\zeta|^2,
+\]
+or equivalently
+\[
+  |\zeta+\cot\theta|^2
+  =
+  \frac{\alpha^2}{\beta^2\sin^2\theta}.
+\]
+Thus a generic projective-line section of a compact bisector is a Euclidean
+circle in an affine chart of \(L\cong\CP^1\).
+\end{theorem}
+
+\begin{proof}
+Normalize \(A\) to the first basis vector and then write the unit direction
+of \(B\) in the real two-plane spanned by \(e_0\) and a second unit vector;
+the remaining phase is absorbed into \(e_1\).  This gives the displayed
+normal form.  For \(x=x_0e_0+x_1e_1\),
+\[
+  h(x,A)=\alpha x_0,
+  \qquad
+  h(x,B)=\beta(\cos\theta\,x_0+\sin\theta\,x_1).
+\]
+The line-restriction equation becomes
+\[
+  \alpha^2|x_0|^2
+  =
+  \beta^2|\cos\theta\,x_0+\sin\theta\,x_1|^2.
+\]
+Since \(A\) and \(B\) are independent, \(\sin\theta\ne0\), and the point
+\(x_0=0\) does not satisfy the equation.  Dividing by \(|x_0|^2\) gives
+\[
+  \alpha^2
+  =
+  \beta^2|\cos\theta+\sin\theta\,\zeta|^2.
+\]
+Dividing by \(\beta^2\sin^2\theta\) gives the circle equation.
+\end{proof}
+
+\begin{proposition}[Dependent line-section cases]
+With \(A,B\in W\) as above, suppose \([a]\ne[b]\) and \(A\) and \(B\) are
+linearly dependent.  Then exactly one of the following occurs.
+
+If \(A=0\) and \(B\ne0\), then
+\[
+  \operatorname{Bis}(a,b)\cap L=\PH(B^\perp\cap W).
+\]
+If \(B=0\) and \(A\ne0\), then
+\[
+  \operatorname{Bis}(a,b)\cap L=\PH(A^\perp\cap W).
+\]
+If \(A\ne0\), \(B=\lambda A\), and \(|\lambda|=1\), then
+\[
+  L\subset \operatorname{Bis}(a,b).
+\]
+If \(A\ne0\), \(B=\lambda A\), and \(|\lambda|\ne1\), then
+\[
+  \operatorname{Bis}(a,b)\cap L=\PH(A^\perp\cap W).
+\]
+\end{proposition}
+
+\begin{proof}
+The line-section equation is
+\[
+  |h(x,A)|^2=|h(x,B)|^2.
+\]
+If \(A=0\) and \(B\ne0\), this is \(h(x,B)=0\), which cuts out the single
+projective point \(\PH(B^\perp\cap W)\) in \(L\).  The case \(B=0\) is
+identical with \(A\) and \(B\) exchanged.
+
+Now assume \(A\ne0\) and \(B=\lambda A\).  The equation becomes
+\[
+  (1-|\lambda|^2)|h(x,A)|^2=0.
+\]
+If \(|\lambda|=1\), it holds for every \([x]\in L\).  If
+\(|\lambda|\ne1\), it is equivalent to \(h(x,A)=0\), which gives
+\(\PH(A^\perp\cap W)\).
+\end{proof}
+
+\begin{proposition}[Orthogonal-focus Hopf lift]
+For the orthogonal-focus normal form \(a=e_0\), \(b=e_1\), the Hopf lift of
+the bisector to the unit sphere
+\[
+  S^5=\{x\in\C^3:h(x,x)=1\}
+\]
+is
+\[
+  \{x\in S^5:|x_0|=|x_1|\}.
+\]
+Equivalently, it is parametrized by
+\[
+  x_0=re^{i\theta_0},
+  \qquad
+  x_1=re^{i\theta_1},
+  \qquad
+  x_2=\sqrt{1-2r^2}\,e^{i\theta_2},
+  \qquad
+  0\le r\le\frac{1}{\sqrt2},
+\]
+with the projective bisector obtained by quotienting by the common phase.
+\end{proposition}
+
+\begin{proof}
+For \(a=e_0\) and \(b=e_1\), the bisector equation is
+\[
+  |x_0|^2=|x_1|^2.
+\]
+Intersecting with \(S^5\) adds
+\[
+  |x_0|^2+|x_1|^2+|x_2|^2=1.
+\]
+Writing \(|x_0|=|x_1|=r\) gives
+\[
+  |x_2|^2=1-2r^2,
+\]
+so \(0\le r\le1/\sqrt2\), and the displayed parametrization follows.  The
+Hopf map \(S^5\to\CP^2\) quotients by the common scalar phase, so its image is
+exactly the projective bisector.
+\end{proof}
+
+\section{Homogeneous Kernel Calculus}
+
+\begin{definition}[Degree \(k\) homogeneous kernel]
+For an integer \(k\ge1\), define
+\[
+  K_k(z,w)=h(z,w)^k.
+\]
+Its absolute normalized overlap is
+\[
+  \Phi_k([z],[w])
+  =
+  \frac{|h(z,w)|^k}
+       {h(z,z)^{k/2}h(w,w)^{k/2}}
+  =
+  \eta(z,w)^{k/2}.
+\]
+\end{definition}
+
+\begin{proposition}[Kernel distance readout]
+For the Fubini--Study distance,
+\[
+  \Phi_k([z],[w])=\cos^k d_{\FS}([z],[w]).
+\]
+Equivalently,
+\[
+  -\frac{2}{k}\log \Phi_k([z],[w])
+  =
+  -\log\eta(z,w)
+\]
+where the logarithm is taken on the open locus \(\eta>0\).
+\end{proposition}
+
+\begin{proof}
+The first identity follows from
+\[
+  \eta=\cos^2 d_{\FS}.
+\]
+The logarithmic identity is immediate from \(\Phi_k=\eta^{k/2}\).
+\end{proof}
+
+\begin{definition}[Normalized kernel amplitude]
+For nonzero representatives \(z,w\), define
+\[
+  \psi(z,w)
+  =
+  \frac{h(z,w)}{\sqrt{h(z,z)h(w,w)}}.
+\]
+For degree \(k\),
+\[
+  \psi_k(z,w)=\psi(z,w)^k.
+\]
+\end{definition}
+
+\begin{proposition}[Amplitude phase-scaling law]
+Under representative changes \(z\mapsto\lambda z\) and \(w\mapsto\mu w\),
+\[
+  \psi(\lambda z,\mu w)
+  =
+  \frac{\lambda}{|\lambda|}
+  \frac{\overline{\mu}}{|\mu|}
+  \psi(z,w).
+\]
+Therefore \(|\psi(z,w)|^2=\eta(z,w)\), while the complex phase of
+\(\psi(z,w)\) depends on the chosen phases of the two representatives.
+\end{proposition}
+
+\begin{proof}
+Hermitian scaling gives
+\[
+  h(\lambda z,\mu w)=\lambda\overline{\mu}\,h(z,w),
+\]
+and
+\[
+  h(\lambda z,\lambda z)h(\mu w,\mu w)
+  =
+  |\lambda|^2|\mu|^2h(z,z)h(w,w).
+\]
+Taking the positive square root of the denominator gives the displayed
+phase-scaling law.  Taking absolute squares cancels the phase factors and gives
+\[
+  |\psi(z,w)|^2
+  =
+  \frac{|h(z,w)|^2}{h(z,z)h(w,w)}
+  =
+  \eta(z,w).
+\]
+\end{proof}
+
+\begin{definition}[Closed kernel chains]
+For \(m\ge2\) and nonzero vectors \(z_1,\dots,z_m\), with
+\(z_{m+1}=z_1\), define
+\[
+  C_m(z_1,\dots,z_m)
+  =
+  \prod_{i=1}^m
+  \frac{h(z_i,z_{i+1})}{h(z_i,z_i)}.
+\]
+Equivalently,
+\[
+  C_m(z_1,\dots,z_m)
+  =
+  \prod_{i=1}^m\psi(z_i,z_{i+1}).
+\]
+\end{definition}
+
+\begin{theorem}[Kernel chain descent]
+The closed chain \(C_m\) is a projective invariant.  Its first two cases are
+\[
+  C_2(z_1,z_2)=\eta(z_1,z_2),
+\]
+and
+\[
+  C_3(z_1,z_2,z_3)=\Omega_{123}.
+\]
+For the degree \(k\) homogeneous kernel,
+\[
+  \prod_{i=1}^m
+  \frac{K_k(z_i,z_{i+1})}
+       {h(z_i,z_i)^{k/2}h(z_{i+1},z_{i+1})^{k/2}}
+  =
+  C_m(z_1,\dots,z_m)^k.
+\]
+\end{theorem}
+
+\begin{proof}
+Under \(z_i\mapsto\lambda_i z_i\), the factor
+\[
+  \frac{h(z_i,z_{i+1})}{h(z_i,z_i)}
+\]
+is multiplied by
+\[
+  \frac{\lambda_i\overline{\lambda}_{i+1}}{|\lambda_i|^2}
+  =
+  \frac{\overline{\lambda}_{i+1}}{\overline{\lambda}_i}.
+\]
+The product over the closed cycle telescopes:
+\[
+  \prod_{i=1}^m
+  \frac{\overline{\lambda}_{i+1}}{\overline{\lambda}_i}
+  =
+  1.
+\]
+Thus \(C_m\) descends to projective points.
+
+For \(m=2\),
+\[
+  C_2(z_1,z_2)
+  =
+  \frac{h(z_1,z_2)h(z_2,z_1)}
+       {h(z_1,z_1)h(z_2,z_2)}
+  =
+  \eta(z_1,z_2).
+\]
+For \(m=3\),
+\[
+  C_3(z_1,z_2,z_3)
+  =
+  \frac{h(z_1,z_2)h(z_2,z_3)h(z_3,z_1)}
+       {h(z_1,z_1)h(z_2,z_2)h(z_3,z_3)}
+  =
+  \Omega_{123}.
+\]
+The final identity follows from \(K_k(z,w)=h(z,w)^k\) and collecting the
+diagonal factors around the closed cycle.
+\end{proof}
+
+\begin{corollary}[Triple phase as kernel holonomy]
+The phase-sensitive part of the three-point kernel chain is exactly the
+triple-product phase:
+\[
+  \argg C_3(z_1,z_2,z_3)=\argg \Omega_{123}
+\]
+on the locus where the product is nonzero.  In particular, pair data determine
+\[
+  |C_3|^2=\eta_{12}\eta_{23}\eta_{31},
+\]
+but not the phase of \(C_3\).
+\end{corollary}
+
+\begin{proof}
+The first identity is \(C_3=\Omega_{123}\).  Taking absolute squares and using
+the three-point modulus identity gives
+\[
+  |C_3|^2
+  =
+  \Omega_{123}\overline{\Omega}_{123}
+  =
+  \eta_{12}\eta_{23}\eta_{31}.
+\]
+The compact Gram identity depends on
+\(\Omega_{123}+\overline{\Omega}_{123}\), so the phase is the remaining
+triangle datum beyond the three pair moduli.
+\end{proof}
+
+\begin{proposition}[Affine Fubini--Study potential]
+In the affine chart \(s(u)=(1,u_1,u_2)\),
+\[
+  D(u)=h(s(u),s(u))=1+\|u\|^2.
+\]
+The Fubini--Study Kähler potential is
+\[
+  \phi(u)=\log D(u)=\log(1+\|u\|^2),
+\]
+and the metric components are
+\[
+  g_{i\overline j}
+  =
+  \frac{\partial^2\phi}{\partial u_i\,\partial\overline u_j}
+  =
+  \frac{(1+\|u\|^2)\delta_{ij}-\overline u_i u_j}
+       {(1+\|u\|^2)^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiate
+\[
+  \phi=\log(1+u_1\overline u_1+u_2\overline u_2).
+\]
+First,
+\[
+  \frac{\partial\phi}{\partial u_i}
+  =
+  \frac{\overline u_i}{1+\|u\|^2}.
+\]
+Then
+\[
+  \frac{\partial}{\partial\overline u_j}
+  \left(\frac{\overline u_i}{1+\|u\|^2}\right)
+  =
+  \frac{\delta_{ij}(1+\|u\|^2)-\overline u_i u_j}
+       {(1+\|u\|^2)^2}.
+\]
+\end{proof}
+
+\begin{proposition}[Affine Fubini--Study form]
+In the same affine chart, the Fubini--Study Kähler form is
+\[
+  \omega_{\FS}=i\,\partial\bar\partial\phi
+  =
+  i\sum_{i,j=1}^2
+  \frac{(1+\|u\|^2)\delta_{ij}-\overline u_i u_j}
+       {(1+\|u\|^2)^2}
+  \,du_i\wedge d\overline u_j.
+\]
+It is independent of the chosen affine section and is therefore a global
+\((1,1)\)-form on \(\CP^2\).
+\end{proposition}
+
+\begin{proof}
+The coordinate expression follows by substituting the metric components
+\[
+  g_{i\overline j}
+  =
+  \frac{\partial^2\phi}{\partial u_i\,\partial\overline u_j}
+\]
+into
+\[
+  \omega_{\FS}
+  =
+  i\sum_{i,j}g_{i\overline j}\,du_i\wedge d\overline u_j.
+\]
+If \(s_j=\lambda_{ij}s_i\) on an overlap, then
+\[
+  \phi_j=\phi_i+\log|\lambda_{ij}|^2.
+\]
+The function \(\lambda_{ij}\) is holomorphic and nowhere zero, hence
+\[
+  \partial\bar\partial\log|\lambda_{ij}|^2=0.
+\]
+Therefore \(i\partial\bar\partial\phi_j=i\partial\bar\partial\phi_i\) on the
+overlap, so the local forms glue to a global form.
+\end{proof}
+
+\begin{proposition}[Affine kernel and transition law]
+Let \(U_i=\{Z_i\ne0\}\) be a standard affine chart with local section
+\[
+  s_i([Z])=\frac{Z}{Z_i}.
+\]
+On \(U_i\cap U_j\), write
+\[
+  s_j=\lambda_{ij}s_i,
+  \qquad
+  \lambda_{ij}=\frac{Z_i}{Z_j}.
+\]
+Then
+\[
+  h(s_j(u),s_j(v))
+  =
+  \lambda_{ij}(u)\overline{\lambda_{ij}(v)}\,h(s_i(u),s_i(v)),
+\]
+and
+\[
+  K_{k,j}(u,v)
+  =
+  \lambda_{ij}(u)^k\overline{\lambda_{ij}(v)}^kK_{k,i}(u,v).
+\]
+The local Kähler potentials satisfy
+\[
+  \phi_j=\phi_i+\log|\lambda_{ij}|^2,
+\]
+so \(\partial\bar\partial\phi_j=\partial\bar\partial\phi_i\) on
+overlaps.
+\end{proposition}
+
+\begin{proof}
+The relation \(s_j=\lambda_{ij}s_i\) follows directly from
+\[
+  \frac{Z}{Z_j}
+  =
+  \frac{Z_i}{Z_j}\frac{Z}{Z_i}.
+\]
+Hermitian scaling gives
+\[
+  h(s_j(u),s_j(v))
+  =
+  \lambda_{ij}(u)\overline{\lambda_{ij}(v)}\,h(s_i(u),s_i(v)).
+\]
+Raising to the \(k\)-th power gives the kernel transition law.  For the
+potential,
+\[
+  \phi_j=\log h(s_j,s_j)
+  =
+  \log\bigl(|\lambda_{ij}|^2h(s_i,s_i)\bigr)
+  =
+  \phi_i+\log|\lambda_{ij}|^2.
+\]
+Since \(\lambda_{ij}\) is holomorphic and nowhere zero on the overlap,
+\(\log|\lambda_{ij}|^2\) is pluriharmonic there, so its
+\(\partial\bar\partial\) vanishes.
+\end{proof}
+
+\begin{proposition}[Standard affine kernel formulas]
+In the affine chart \(s(u)=(1,u_1,u_2)\),
+\[
+  \psi(u,v)
+  =
+  \frac{1+\langle u,v\rangle}
+       {\sqrt{(1+\|u\|^2)(1+\|v\|^2)}}.
+\]
+Consequently
+\[
+  \eta(u,v)
+  =
+  \frac{|1+\langle u,v\rangle|^2}
+       {(1+\|u\|^2)(1+\|v\|^2)},
+\]
+and
+\[
+  \Omega(u,v,w)
+  =
+  \frac{
+  (1+\langle u,v\rangle)
+  (1+\langle v,w\rangle)
+  (1+\langle w,u\rangle)}
+  {(1+\|u\|^2)(1+\|v\|^2)(1+\|w\|^2)}.
+\]
+\end{proposition}
+
+\begin{proof}
+The section \(s(u)=(1,u_1,u_2)\) satisfies
+\[
+  h(s(u),s(v))=1+\langle u,v\rangle,
+  \qquad
+  h(s(u),s(u))=1+\|u\|^2.
+\]
+Substituting these expressions into the definitions of \(\psi\), \(\eta\),
+and \(\Omega=C_3\) gives the three displayed formulas.
+\end{proof}
+
+\section{Finite Hermitian Polarity}
+
+\begin{definition}[Finite Hermitian plane]
+Let \(K=\F_{q^2}\), let \(F=\F_q\), and let
+\[
+  \lambda^\ast=\lambda^q
+\]
+be the Frobenius involution.  On \(V=K^3\), take a nondegenerate Hermitian
+form
+\[
+  h(z,w)=z_0w_0^\ast+z_1w_1^\ast+z_2w_2^\ast.
+\]
+The finite projective plane is
+\[
+  \PH^2(K)=\PH(V).
+\]
+\end{definition}
+
+\begin{definition}[Unitary polarity and absolute points]
+The Hermitian form defines a unitary polarity by
+\[
+  [z]^\perp=\{[x]\in\PH^2(K):h(x,z)=0\}.
+\]
+A point \([z]\) is absolute if
+\[
+  h(z,z)=0.
+\]
+The absolute points form the Hermitian unital.
+\end{definition}
+
+\begin{theorem}[Finite Hermitian unital incidence]
+In \(\PH^2(\F_{q^2})\), the absolute points of a nondegenerate unitary
+polarity form a unital:
+\[
+  |\mathcal U|=q^3+1,
+\]
+and every projective line meets \(\mathcal U\) in either \(1\) point or
+\(q+1\) points.
+\end{theorem}
+
+\begin{proof}
+All nondegenerate Hermitian forms on \(K^3\) are equivalent, so use the
+diagonal form
+\[
+  h(z,z)=z_0z_0^q+z_1z_1^q+z_2z_2^q.
+\]
+Let \(N:K\to F\) be the norm \(N(a)=a^{q+1}\).  Then
+\[
+  |N^{-1}(0)|=1,
+  \qquad
+  |N^{-1}(u)|=q+1\quad(u\in F^\times),
+\]
+because \(K^\times\) is cyclic and the norm map \(K^\times\to F^\times\) is
+surjective with kernel of order \(q+1\).
+
+The number \(S\) of vectors \(z\in K^3\) satisfying
+\[
+  N(z_0)+N(z_1)+N(z_2)=0
+\]
+is computed by first choosing the three norm values in \(F\).  There is one
+all-zero norm triple.  There are \(3(q-1)\) norm triples with exactly two
+nonzero entries, since the nonzero entries must be \(u\) and \(-u\).  There
+are
+\[
+  (q-1)^2-(q-1)=(q-1)(q-2)
+\]
+norm triples with all three entries nonzero: choose the first two nonzero
+entries and exclude the \(q-1\) choices for which their sum is zero.  Hence
+\[
+\begin{aligned}
+S
+&=
+1
++3(q-1)(q+1)^2
++(q-1)(q-2)(q+1)^3.
+\end{aligned}
+\]
+Therefore the number of nonzero isotropic vectors is
+\[
+\begin{aligned}
+S-1
+&=
+(q-1)(q+1)^2\bigl(3+(q-2)(q+1)\bigr)\\
+&=
+(q-1)(q+1)^2(q^2-q+1)\\
+&=
+(q^2-1)(q^3+1).
+\end{aligned}
+\]
+Each projective point has \(q^2-1\) nonzero representatives, so
+\[
+  |\mathcal U|=\frac{S-1}{q^2-1}=q^3+1.
+\]
+
+It remains to count the intersections with a projective line.  Every line is
+of the form
+\[
+  L=p^\perp
+\]
+for a unique pole \([p]\).  If \(p\) is absolute, then \(p\in p^\perp\), and
+the restricted Hermitian form on \(p^\perp\) has radical \(Kp\).  On a
+complementary one-dimensional quotient it is nonzero, so in coordinates
+\[
+  x p+y r\in p^\perp
+  \qquad\Longrightarrow\qquad
+  h(xp+yr,xp+yr)=yy^q h(r,r).
+\]
+Thus the only absolute point on \(L\) is \([p]\).
+
+If \(p\) is nonabsolute, then \(p^\perp\) is a nondegenerate two-dimensional
+Hermitian space.  In diagonal coordinates on \(p^\perp\), the absolute
+equation is
+\[
+  N(x)+N(y)=0.
+\]
+There are no solutions with \(y=0\).  For \(y\ne0\), the projective coordinate
+\(t=x/y\) satisfies
+\[
+  N(t)=-1.
+\]
+The norm fiber \(N^{-1}(-1)\) has \(q+1\) elements.  Therefore a non-tangent
+line meets \(\mathcal U\) in \(q+1\) points.
+
+Thus every line meets \(\mathcal U\) in either \(1\) or \(q+1\) points, and
+the absolute points form a unital.
+\end{proof}
+
+\begin{definition}[Finite tangent and secant lines]
+A projective line in \(\PH^2(K)\) is tangent to the Hermitian unital if it
+meets \(\mathcal U\) in one point.  It is secant if it meets \(\mathcal U\)
+in \(q+1\) points.
+\end{definition}
+
+\begin{theorem}[Finite polarity count package]
+The finite plane \(\PH^2(\F_{q^2})\) has
+\[
+  q^4+q^2+1
+\]
+points and the same number of lines.  The Hermitian unital has
+\[
+  q^3+1
+\]
+absolute points, and hence there are
+\[
+  q^4-q^3+q^2
+\]
+nonabsolute points.
+
+Under unitary polarity, absolute points correspond exactly to tangent lines,
+and nonabsolute points correspond exactly to secant lines.  Therefore the
+number of tangent lines is
+\[
+  q^3+1,
+\]
+and the number of secant lines is
+\[
+  q^4-q^3+q^2.
+\]
+Moreover each absolute point lies on one tangent line and \(q^2\) secant
+lines.
+\end{theorem}
+
+\begin{proof}
+The number of one-dimensional subspaces of \(K^3\), with \(|K|=q^2\), is
+\[
+  \frac{q^6-1}{q^2-1}=q^4+q^2+1.
+\]
+The same formula counts projective lines, either by duality or by counting
+two-dimensional subspaces of \(K^3\).  The preceding theorem gives
+\[
+  |\mathcal U|=q^3+1,
+\]
+so the number of nonabsolute points is
+\[
+  q^4+q^2+1-(q^3+1)=q^4-q^3+q^2.
+\]
+
+Every line has a unique pole: it is of the form \(p^\perp\).  The proof of
+the unital incidence theorem shows that if \(p\) is absolute, then
+\(p^\perp\) contains exactly the absolute point \([p]\), while if \(p\) is
+nonabsolute, then \(p^\perp\) contains \(q+1\) absolute points.  Thus polarity
+identifies absolute points with tangent lines and nonabsolute points with
+secant lines.  The line counts follow from the corresponding point counts.
+
+Finally, a projective plane of order \(q^2\) has \(q^2+1\) lines through each
+point.  At an absolute point, the polar line is the unique tangent line
+through that point.  Indeed, if a tangent line through an absolute point
+\([p]\) has absolute pole \([r]\), then \(p\in r^\perp\), so
+\[
+  h(p,r)=0.
+\]
+Thus \(r\in p^\perp\).  But \(p^\perp\) is tangent and contains only the
+absolute point \([p]\), hence \([r]=[p]\).  The tangent line is therefore
+\(p^\perp\).  The remaining \(q^2\) lines through the point are secants.
+\end{proof}
+
+\begin{definition}[Finite pair invariant]
+Let \([z]\) and \([w]\) be nonabsolute points, so
+\[
+  h(z,z)\ne0,\qquad h(w,w)\ne0.
+\]
+Define
+\[
+  \eta_F([z],[w])
+  =
+  \frac{h(z,w)h(w,z)}{h(z,z)h(w,w)}
+  \in F,
+  \qquad
+  q_F([z],[w])=1-\eta_F([z],[w]).
+\]
+\end{definition}
+
+\begin{proposition}[Finite projective descent]
+The invariant \(\eta_F\) is independent of the chosen nonzero representatives
+of \([z]\) and \([w]\).
+\end{proposition}
+
+\begin{proof}
+If \(z\mapsto \lambda z\) and \(w\mapsto\mu w\), then
+\[
+  h(\lambda z,\mu w)h(\mu w,\lambda z)
+  =
+  N(\lambda)N(\mu)h(z,w)h(w,z),
+\]
+while
+\[
+  h(\lambda z,\lambda z)h(\mu w,\mu w)
+  =
+  N(\lambda)N(\mu)h(z,z)h(w,w).
+\]
+The quotient is therefore unchanged.  Since \(h(w,z)=h(z,w)^q\), the numerator
+lies in \(F\), and the diagonal factors also lie in \(F\).
+\end{proof}
+
+\begin{theorem}[Norm-fiber distribution of the finite pair invariant]
+Fix a nonabsolute point \(p\in\PH^2(K)\).  For \(t\in F\), let
+\[
+  N_p(t)=
+  \#\{[z]\in \PH^2(K)\setminus\mathcal U:\eta_F(p,[z])=t\}.
+\]
+Then
+\[
+  N_p(t)=
+  \begin{cases}
+    q(q-1), & t=0,\\
+    q(q^2-1), & t\in F^\times,\ t\ne1,\\
+    q(q^2+q-1), & t=1.
+  \end{cases}
+\]
+Consequently
+\[
+  \sum_{t\in F}N_p(t)
+  =
+  q^4-q^3+q^2,
+\]
+the number of nonabsolute points.
+\end{theorem}
+
+\begin{proof}
+By unitary covariance, take \(p=[e_0]\) and use the diagonal Hermitian form.
+Every nonabsolute projective point has exactly \(q+1\) representatives
+normalized by
+\[
+  h(z,z)=1,
+\]
+because the norm map \(N:K^\times\to F^\times\) is onto and each nonzero norm
+fiber has size \(q+1\).  For such a unit representative,
+\[
+  \eta_F([e_0],[z])=N(z_0).
+\]
+Thus it suffices to count unit vectors satisfying \(N(z_0)=t\), and then
+divide by \(q+1\).
+
+Let
+\[
+  m(u)=\#\{x\in K:N(x)=u\}.
+\]
+Then
+\[
+  m(0)=1,\qquad m(u)=q+1\quad(u\ne0).
+\]
+For \(s\in F\), set
+\[
+  M(s)=\#\{(x,y)\in K^2:N(x)+N(y)=s\}.
+\]
+If \(s=0\), the norm-value pairs are \((0,0)\) and \((u,-u)\) with
+\(u\in F^\times\), so
+\[
+  M(0)=1+(q-1)(q+1)^2
+  =
+  q^3+q^2-q.
+\]
+If \(s\ne0\), the norm-value pairs with one zero entry contribute
+\[
+  2(q+1),
+\]
+and the pairs with both entries nonzero contribute
+\[
+  (q-2)(q+1)^2.
+\]
+Therefore
+\[
+  M(s)=2(q+1)+(q-2)(q+1)^2=q(q^2-1)
+  \qquad(s\ne0).
+\]
+
+For fixed \(t\), the number of unit vectors with \(N(z_0)=t\) is
+\[
+  m(t)M(1-t).
+\]
+Dividing by \(q+1\) gives
+\[
+  N_p(0)=\frac{M(1)}{q+1}=q(q-1),
+\]
+\[
+  N_p(t)=M(1-t)=q(q^2-1)
+  \qquad(t\in F^\times,\ t\ne1),
+\]
+and
+\[
+  N_p(1)=M(0)=q^3+q^2-q=q(q^2+q-1).
+\]
+Summing these values gives
+\[
+\begin{aligned}
+&q(q-1)+(q-2)q(q^2-1)+q(q^2+q-1)\\
+&\qquad =
+q^4-q^3+q^2.
+\end{aligned}
+\]
+Since \(\PH^2(K)\) has \(q^4+q^2+1\) points and \(\mathcal U\) has
+\(q^3+1\), this is exactly the number of nonabsolute points.
+\end{proof}
+
+\begin{remark}[Relation to the compact complex calculus]
+Over \(\C\), positive definiteness eliminates absolute points.  Over
+\(\F_{q^2}\), the norm map and Frobenius involution replace positivity, and
+absolute points become a finite Hermitian curve.  Thus the finite unital is
+not an analytic boundary of \(\CP^2\); it is the finite-field specialization of
+the same Hermitian polarity algebra.
+\end{remark}
+
+\section{Polynomial Identity Catalogue}
+
+The main denominator-cleared identities of the calculus are:
+\[
+  |h(z,w)|^2+\Delta(z,w)=h(z,z)h(w,w),
+\]
+\[
+  q(z,w)=\frac{\Delta(z,w)}{h(z,z)h(w,w)},
+\]
+\[
+  \cos^2 d_{\FS}([z],[w])=\eta(z,w),
+  \qquad
+  \sin^2 d_{\FS}([z],[w])=q(z,w),
+\]
+for a two-point geodesic normal form
+\[
+  \gamma(t)=[\cos t\,u+\sin t\,e_1],
+\]
+\[
+  \eta(\gamma(s),\gamma(t))=\cos^2(t-s),
+  \qquad
+  q(\gamma(s),\gamma(t))=\sin^2(t-s),
+\]
+in affine coordinates,
+\[
+  \omega_{\FS}
+  =
+  i\sum_{i,j=1}^2
+  \frac{(1+\|u\|^2)\delta_{ij}-\overline u_i u_j}
+       {(1+\|u\|^2)^2}
+  \,du_i\wedge d\overline u_j,
+\]
+\[
+  [z]\in L
+  \quad\Longleftrightarrow\quad
+  h(z,p_L)=0,
+\]
+\[
+  p_{[a]\vee[b]}=[a\boxtimes b],
+  \qquad
+  L=p^\perp,\ M=r^\perp
+  \quad\Longrightarrow\quad
+  L\cap M=[p\boxtimes r],
+\]
+\[
+  h(a\boxtimes b,c\boxtimes d)
+  =
+  c_{\operatorname{vol}}\,
+  \det
+  \begin{pmatrix}
+    h(a,c) & h(a,d)\\
+    h(b,c) & h(b,d)
+  \end{pmatrix},
+\]
+\[
+  \sin^2 d_{\FS}([z],L)=\eta(z,p_L),
+\]
+\[
+  q(z,\Pi_Lz)=s([z],L)=\eta(z,p_L),
+\]
+for four points on \(L=\PH(W)\) and their polar lines through \(p_L\),
+\[
+  X_{p_L}(a^\perp,b^\perp;c^\perp,d^\perp)
+  =
+  \overline{X_W(a,b;c,d)},
+\]
+\[
+  \Delta_{123}
+  =
+  1-\eta_{12}-\eta_{23}-\eta_{31}
+  +
+  \Omega_{123}+\overline{\Omega}_{123},
+\]
+\[
+  \Omega_{123}\overline{\Omega}_{123}
+  =
+  \eta_{12}\eta_{23}\eta_{31},
+\]
+normalized triangle data are realized precisely when the Hermitian matrix
+\[
+  G(\alpha,\beta,\gamma)
+  =
+  \begin{pmatrix}
+    1 & \alpha & \overline{\gamma}\\
+    \overline{\alpha} & 1 & \beta\\
+    \gamma & \overline{\beta} & 1
+  \end{pmatrix}
+\]
+is positive semidefinite, equivalently
+\[
+  |\alpha|,|\beta|,|\gamma|\le1,
+  \qquad
+  1-|\alpha|^2-|\beta|^2-|\gamma|^2
+  +\alpha\beta\gamma+\overline{\alpha\beta\gamma}\ge0,
+\]
+\[
+  \Delta_{123}
+  =
+  q_{12}+q_{23}+q_{31}-2+\tau,
+\]
+\[
+  \tau^2+\pi^2
+  =
+  4(1-q_{12})(1-q_{23})(1-q_{31}),
+\]
+\[
+  h(z_1,z_2)=0,\ [z_3]\in\PH(\Span(z_1,z_2))
+  \quad\Longrightarrow\quad
+  q_{13}+q_{23}=1,
+\]
+\[
+  s_1q_{12}q_{13}
+  =
+  s_2q_{12}q_{23}
+  =
+  s_3q_{13}q_{23}
+  =
+  \Delta_{123},
+\]
+\[
+  q_{12}q_{13}q_{23}\ne0
+  \quad\Longrightarrow\quad
+  \frac{s_1}{q_{23}}
+  =
+  \frac{s_2}{q_{13}}
+  =
+  \frac{s_3}{q_{12}},
+\]
+on the real locus \(V_{\R}\),
+\[
+  \pi=0,
+  \qquad
+  \Omega_{123}^2=\eta_{12}\eta_{23}\eta_{31},
+\]
+for closed kernel chains,
+\[
+  C_m(z_1,\dots,z_m)
+  =
+  \prod_{i=1}^m
+  \frac{h(z_i,z_{i+1})}{h(z_i,z_i)},
+  \qquad z_{m+1}=z_1,
+\]
+\[
+  C_2=\eta,
+  \qquad
+  C_3=\Omega_{123},
+\]
+and in the standard affine chart,
+\[
+  \psi(u,v)
+  =
+  \frac{1+\langle u,v\rangle}
+       {\sqrt{(1+\|u\|^2)(1+\|v\|^2)}}.
+\]
+\[
+  \mathcal B_{a,b}(x)
+  =
+  |h(x,a)|^2h(b,b)-|h(x,b)|^2h(a,a).
+\]
+For \(L=\PH(W)\) with unit pole \(p\), set
+\[
+  A=\frac{\Pi_La}{\sqrt{h(a,a)}},
+  \qquad
+  B=\frac{\Pi_Lb}{\sqrt{h(b,b)}}.
+\]
+Then
+\[
+  \operatorname{Bis}(a,b)\cap L
+  =
+  \{[x]\in \PH(W):|h(x,A)|^2=|h(x,B)|^2\}.
+\]
+If \(A=\alpha e_0\) and
+\(B=\beta(\cos\theta\,e_0+\sin\theta\,e_1)\) with
+\(0<\theta\le\pi/2\), then in the affine coordinate
+\(\zeta=x_1/x_0\),
+\[
+  |\zeta+\cot\theta|^2
+  =
+  \frac{\alpha^2}{\beta^2\sin^2\theta}.
+\]
+Over \(K=\F_{q^2}\),
+\[
+  |\PH^2(K)|=q^4+q^2+1,
+  \qquad
+  |\mathcal U|=q^3+1,
+\]
+\[
+  \#\{\text{nonabsolute points}\}
+  =
+  \#\{\text{secant lines}\}
+  =
+  q^4-q^3+q^2,
+\]
+\[
+  \#\{\text{tangent lines}\}=q^3+1,
+\]
+and, for nonabsolute points,
+\[
+  \eta_F([z],[w])
+  =
+  \frac{h(z,w)h(w,z)}{h(z,z)h(w,w)}
+  \in\F_q,
+\]
+and, for a fixed nonabsolute point \(p\),
+\[
+  N_p(t)=
+  \begin{cases}
+    q(q-1), & t=0,\\
+    q(q^2-1), & t\in \F_q^\times,\ t\ne1,\\
+    q(q^2+q-1), & t=1.
+  \end{cases}
+\]
+
+\section{Conclusion}
+
+The compact Hermitian projective plane admits a natural algebraic calculus.
+Distance, line incidence, polarity, triangle phase, cross-ratio, bisectors,
+kernels, and finite unitary incidence are all controlled by Hermitian pairings
+and their projective scaling laws.
+
+The central lesson is that \(\CP^2\) is not merely a metric space with a
+convenient projective model.  It is a Hermitian projective algebra whose
+analytic geometry is recovered from pair, triple, and determinant identities.
+The pair modulus gives Fubini--Study distance.  The determinant quadrance gives
+the compact analogue of squared sine distance.  The triple product supplies
+the first phase-sensitive triangle invariant.  Hermitian polarity turns
+projective lines into points, making polar spread and point-line distance
+part of the same pair calculus.  The homogeneous kernel and finite unitary
+polarity specializations show that the construction is not tied to a single
+analytic model.
+
+\begin{thebibliography}{9}
+
+\bibitem{wildberger-affine-projective}
+Norman J. Wildberger.
+\newblock Affine and projective universal geometry.
+\newblock \textit{arXiv:math/0612499}, 2006.
+
+\bibitem{wildberger-one-dimensional}
+N. J. Wildberger.
+\newblock One dimensional metrical geometry.
+\newblock \textit{arXiv:math/0701338}, 2007.
+
+\bibitem{wildberger-uhg}
+N. J. Wildberger.
+\newblock Universal Hyperbolic Geometry I: Trigonometry.
+\newblock \textit{arXiv:0909.1377}, 2009.
+
+\bibitem{chien-waldron-projective-unitary}
+Tuan-Yow Chien and Shayne Waldron.
+\newblock A characterisation of projective unitary equivalence of finite frames.
+\newblock \textit{arXiv:1312.5393}, 2013.
+
+\bibitem{akhilesh-bargmann}
+K. S. Akhilesh, Arvind, S. Chaturvedi, K. S. Mallesh, and N. Mukunda.
+\newblock Geometric phases for finite-dimensional systems: the roles of
+Bargmann invariants, null phase curves, and the Schwinger Majorana
+\(SU(2)\) framework.
+\newblock \textit{arXiv:1908.03325}, 2019.
+
+\bibitem{zhang-xie-bargmann-survey}
+Lin Zhang and Bing Xie.
+\newblock A survey of Bargmann invariants: geometric foundations and
+applications.
+\newblock \textit{arXiv:2601.01858}, 2026.
+
+\bibitem{kirwin-coherent-states}
+William D. Kirwin.
+\newblock Coherent states in geometric quantization.
+\newblock \textit{Journal of Geometry and Physics}, 57(2):531--548, 2007.
+\newblock \textit{arXiv:math/0502026}.
+
+\bibitem{durante-siciliano-unitals}
+N. Durante and A. Siciliano.
+\newblock Unitals of \(\mathrm{PG}(2,q^2)\) containing conics.
+\newblock \textit{arXiv:1203.1766}, 2012.
+
+\bibitem{mattheus-pavese-unitary-polarity-graph}
+Sam Mattheus and Francesco Pavese.
+\newblock Triangle-free induced subgraphs of the unitary polarity graph.
+\newblock \textit{European Journal of Combinatorics}, 2018.
+\newblock \textit{arXiv:1710.09131}.
+
+\end{thebibliography}
+
+\end{document}

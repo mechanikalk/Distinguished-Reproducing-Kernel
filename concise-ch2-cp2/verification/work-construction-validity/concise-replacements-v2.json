@@ -1,0 +1,74 @@
+{
+  "status": "prepared-not-compiled",
+  "changes": {
+    "IncidenceSolution": {
+      "baseline_source_sha256": "eb61eed84d3081e14af1dac565c323dccc986bd0a3f101eaafed2828d5297b61",
+      "candidate_source_sha256": "d2abad83bfc23ab799a5c6b9278c45ba6b351f2934dc4de2e0abf4cfc335a0e9",
+      "exact_replacements": [
+        [
+          "import Concise.IncidenceCoordinates\n",
+          "import Concise.IncidenceCoordinates\nimport Concise.IncidenceValidity\n"
+        ],
+        [
+          "(ProjectiveArithmetic.add_valid x y)",
+          "(IncidenceValidity.addition_of_formula x y ha)"
+        ],
+        [
+          "(ProjectiveArithmetic.mul_valid x y)",
+          "(IncidenceValidity.multiplication_of_formula x y hm)"
+        ]
+      ]
+    },
+    "SignedIncidenceSolution": {
+      "baseline_source_sha256": "d81667fcadf8d29b57f58656a0b9ccfa099ff0200cfdb374bc41b67b79cb1df3",
+      "candidate_source_sha256": "066ce50405048df4203d8a7c0add89035750aee8988ce584ef6bc43aec953862",
+      "exact_replacements": [
+        [
+          "import Concise.IncidenceNegSubCoordinates\n",
+          "import Concise.IncidenceNegSubCoordinates\nimport Concise.IncidenceValidity\n"
+        ],
+        [
+          "(ProjectiveArithmetic.neg_valid x x)",
+          "(IncidenceValidity.negation_of_formula x x hn)"
+        ],
+        [
+          "(ProjectiveArithmetic.sub_valid x y)",
+          "(IncidenceValidity.subtraction_of_formula x y hd)"
+        ]
+      ]
+    },
+    "FieldIncidenceSolution": {
+      "baseline_source_sha256": "cc71cd7f0919442ff99c82a9cc01efd4bdc91aa943b78fdc4c9bc86cc51b398b",
+      "candidate_source_sha256": "bd5d779d98dc4bb6f6bb5a818e33c9110b7dbb78531cd7e01b0b2a6de053144f",
+      "exact_replacements": [
+        [
+          "import Concise.IncidenceReciprocalCoordinates\n",
+          "import Concise.IncidenceReciprocalCoordinates\nimport Concise.IncidenceValidity\n"
+        ],
+        [
+          "(ProjectiveReciprocal.reciprocal_valid x x)",
+          "(IncidenceValidity.reciprocal_of_formula x x h)"
+        ],
+        [
+          "(ProjectiveReciprocal.division_valid x y hy)",
+          "(IncidenceValidity.division_of_formula x y hy h)"
+        ]
+      ]
+    },
+    "PowerCertificateSemantics": {
+      "baseline_source_sha256": "5e3254ae133cf1fa176032ac73eb222bd5658cd4ef860455f77f8f88488f960f",
+      "candidate_source_sha256": "361e6688707db46850ec8b00510897942fd0694e2dca35ab6660f5d902dd2ac6",
+      "exact_replacements": [
+        [
+          "import Concise.IncidenceCoordinates\n",
+          "import Concise.IncidenceCoordinates\nimport Concise.IncidenceValidity\n"
+        ],
+        [
+          "  induction n with\n  | zero =>\n    simp [powerConstruction, I, xAxis, O, X, Y, S, Valid, eval, frame,\n      cross_apply, Matrix.cons_eq_zero_iff]\n  | succ n ih =>\n    apply valid_mulRecipe _ _ _ (ih h.1)\n    rw [power_of_formula n x y h.1]\n    exact mul_valid (x ^ n) x\n",
+          "  apply IncidenceValidity.valid_of_nonzero\n  rw [power_of_formula n x y h]\n  exact numberPoint_ne_zero _\n"
+        ]
+      ]
+    }
+  },
+  "scope": "Four import additions, six direct validity-proof substitutions, and one natural-power validity proof-body replacement. No public statement, coefficient formula, code, arithmetic data, domain, or other proof source changed."
+}

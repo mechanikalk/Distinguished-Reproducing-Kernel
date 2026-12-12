@@ -1,0 +1,69 @@
+{
+  "status": "passed-independent-mathematical-source-and-scope-review",
+  "unresolved": [],
+  "source": {
+    "path": "verification/work-construction-validity/pairing-recovery/PairingRecovery.lean",
+    "sha256": "27657a4667df73eb5e25ae5375b7f37f27b77ceb47aa64c936d84e19232d1f9c"
+  },
+  "artifact": {
+    "path": "verification/work-construction-validity/pairing-recovery/PairingRecovery.olean",
+    "sha256": "8ab22475d7b9fd78565ea560c989d0c20cbaf3061d97bbb1865adc191bba07c1"
+  },
+  "strict_compile": {
+    "path": "verification/work-construction-validity/pairing-recovery/compile-5-result.json",
+    "sha256": "fb6309a7b0eb4b995a19da647485cf7442156cc1b3b77aaffbee5cc87f86c7f6",
+    "exit_code": 0,
+    "review_did_not_rerun_compile": true
+  },
+  "named_source_theorems": [
+    "real_cube_injective",
+    "form_eq_of_diagonal",
+    "form_eq_of_diagonal_cubes",
+    "signed_form_unique",
+    "form_eq_of_affine_diagonal",
+    "compact_kernel_pairing_unique",
+    "compact_kernel_pairing_exists_unique",
+    "compact_kernel_projection_exists_unique",
+    "compact_kernel_quadrance_spread"
+  ],
+  "mathematical_findings": [
+    {
+      "theorem": "real_cube_injective",
+      "finding": "Hermitian symmetry makes diagonal values fixed by conjugation and therefore real. Odd-cube injectivity on the real scalar values removes complex cube-root phases. No independent positivity, normalization or nondegeneracy premise is introduced."
+    },
+    {
+      "theorem": "form_eq_of_diagonal",
+      "finding": "The comparisons at x+y and x+I*y isolate the two mixed sesquilinear terms. The displayed complex polarization works for arbitrary complex sesquilinear forms, not only Hermitian forms."
+    },
+    {
+      "theorem": "form_eq_of_affine_diagonal",
+      "finding": "For x, set a=(1,0,0), v=(0,x1,x2). The affine evaluations at0, tail, -tail and I*tail determine Baa, Bvv, Bav and Bva. The identity x=x0*a+v then determines Bxx for every homogeneous vector, including x0=0. There is no division by x0, hidden chart-nonzero premise, continuity or density argument."
+    },
+    {
+      "theorem": "compact_kernel_pairing_exists_unique",
+      "finding": "The input is precisely the existing compact affine diagonal kernel kernel true3 u u for every affine u. Arbitrary Hermitian sesquilinear B satisfying its diagonal cubic response equals the existing signedForm true, and that form supplies existence. This removes an independently selectable pairing within the fixed complex-carrier/form class, rather than only restating the canonical form formula."
+    },
+    {
+      "theorem": "compact_kernel_projection_exists_unique",
+      "finding": "The conclusion is the existing geometric incidence-plus-displacement characterization of projection. Its necessary B(p,p)!=0 condition is retained explicitly; no null-pole projection uniqueness is asserted."
+    },
+    {
+      "theorem": "compact_kernel_quadrance_spread",
+      "finding": "The actual kernel-compatible form gives the existing retained/discarded projector norm readouts. The equality is an equality of totalized scalar expressions; ordinary normalization and geometric laws still require their existing nonnull domains. It does not assert unguarded geometric division at zero."
+    }
+  ],
+  "foundation_and_scope_boundaries": [
+    "Complex field operations, conjugation, real cube injectivity, scalar division by2, module structure and sesquilinearity remain inherited foundations.",
+    "The affine chart, homogeneous carrier, exponent3 and actual scalar-valued kernel are already specified; no reconstruction of the scalar field or incidence-to-field axioms is established.",
+    "The compact-kernel uniqueness theorem covers the compact signed form. signed_form_unique covers either sign only from the respective homogeneous diagonal-cube hypothesis; it does not derive the noncompact form from the compact kernel alone.",
+    "Existence uses the implemented signedForm as witness; uniqueness makes that witness forced by the stated kernel/class, but an abstract kernel has not separately been constructed into a field or form.",
+    "No native encoding or internal ProofMember certification of these geometric statements is claimed.",
+    "Source review and terminal strict compilation are checked here. Exhaustive compiled owned-declaration AX census and dependency-route evidence remain separate pending root work."
+  ],
+  "imports_reviewed": {
+    "Concise.GenericTraceProjectors": "Provides the established HermitianForm/projector/signedForm and QuadranceSpread bridge; this is not an Init-only or Mathlib-free candidate."
+  },
+  "main_files_written": false,
+  "original_files_written": false,
+  "candidate_source_modified_by_review": false
+}

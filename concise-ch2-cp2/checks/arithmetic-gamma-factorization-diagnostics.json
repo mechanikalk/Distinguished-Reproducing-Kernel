@@ -1,0 +1,2821 @@
+{
+  "status": "all arithmetic gamma factorization diagnostics passed",
+  "total_checks": 1180,
+  "counts": {
+    "Lanczos_real_log_gamma": 8,
+    "Lanczos_complex_recurrence": 4,
+    "normalized_archimedean_duplication": 15,
+    "geometric_phase_reconstruction": 12,
+    "existing_R_phase_normalization": 12,
+    "existing_geometric_phase_normalization": 12,
+    "normalized_archimedean_reflection_ratio": 36,
+    "archimedean_unit_modulus": 12,
+    "archimedean_reciprocal_phase": 12,
+    "archimedean_conjugate_phase": 12,
+    "exact_local_formal_coefficient": 225,
+    "exact_local_rational_factorization": 75,
+    "exact_finite_Euler_product": 6,
+    "floating_finite_Euler_product": 36,
+    "finite_arithmetic_phase_reconstruction": 36,
+    "finite_arithmetic_unitary_phase": 36,
+    "exact_finite_Gaussian_norm_count": 512,
+    "exact_shared_parity_carrier_determinant": 1,
+    "exact_shared_parity_preserves_both_forms": 2,
+    "exact_shared_parity_commutes_axial_boost": 1,
+    "exact_shared_parity_projective_action": 1,
+    "exact_degree_three_line_character": 1,
+    "exact_transverse_kernel_coefficient": 36,
+    "natural_even_transverse_sector_not_Riemann_phase": 4,
+    "natural_odd_transverse_sector_not_beta_phase": 4,
+    "finite_spectral_reflection_projection": 15,
+    "two_reflections_give_ratio_multiplier": 1,
+    "three_reflection_geometric_reconstruction": 1,
+    "exact_character_involution": 1,
+    "exact_character_projection": 3,
+    "supplied_character_R_factor_compression": 12,
+    "supplied_character_beta_factor_compression": 12,
+    "supplied_character_commutes_with_direct_sum": 12,
+    "direct_sum_determinant_factor_product": 12
+  },
+  "provenance": {
+    "python": "3.13.7",
+    "dependencies": "Python standard library only",
+    "gamma_implementation": "Imported log_gamma from check_zeta_gamma_transport.py; Lanczos g=7 with reflection",
+    "source_sha256": {
+      "scripts/check_arithmetic_gamma_factorization.py": "b14fd54d93f99e60c70568274586a88b47fe2d30328381b5e65f790f9ba99591",
+      "scripts/check_zeta_gamma_transport.py": "e09c0a071b3132078373d13b438c7a2b484cfcdcb3bdde9846de5381e866eb45"
+    }
+  },
+  "evidence_categories": {
+    "exact": "Integer local coefficients, Fraction finite Euler products, and finite lattice norm counts.",
+    "floating": "Lanczos archimedean factors, complex finite Euler products, and finite-grid operator probes.",
+    "analytic_formulas": "General identities recorded below follow gamma recurrence/duplication and finite factor algebra; these numerical checks are not interval certificates or Lean proofs."
+  },
+  "tolerances": {
+    "archimedean_factor_relative": 3e-12,
+    "phase_absolute": 3e-12,
+    "finite_Euler_relative_and_phase_absolute": 2e-13,
+    "finite_operator_absolute": 1e-12
+  },
+  "normalizations": {
+    "A_R": "A_R(s)=pi^(-s/2) Gamma(s/2)",
+    "Gamma_R": "Gamma_R(s)=pi^(-s/2) Gamma(s/2)",
+    "Gamma_C": "Gamma_C(s)=2(2pi)^(-s) Gamma(s)",
+    "A_beta": "A_beta(s)=2^s Gamma_R(s+1)=2^s pi^(-(s+1)/2) Gamma((s+1)/2)",
+    "A_Gaussian": "A_G(s)=2^s Gamma_C(s)=2 pi^(-s) Gamma(s)",
+    "duplication": "A_R(s) A_beta(s)=A_G(s), exactly with the manuscript normalization.",
+    "conventional_beta_normalization": "A_beta is one half of (4/pi)^((s+1)/2) Gamma((s+1)/2). This constant has no effect on its reflection phase.",
+    "c_R": "c_R(t)=A_R(1/2-it)/A_R(1/2+it)=pi^(it) Gamma(1/4-it/2)/Gamma(1/4+it/2)",
+    "c_beta": "c_beta(t)=A_beta(1/2-it)/A_beta(1/2+it)=(pi/4)^(it) Gamma(3/4-it/2)/Gamma(3/4+it/2)",
+    "c_geom": "c_geom(gamma)=Gamma(3/2-i gamma/2)/Gamma(3/2+i gamma/2)",
+    "reconstruction": "c_geom(2t)=((1/2-it)/(1/2+it))*pi^(-2it)*c_R(t)*c_beta(t)",
+    "derivation": "Gamma(3/2-it)=(1/2-it)Gamma(1/2-it); apply duplication with z=1/4-it/2 and divide by its conjugate. Powers of 2 combine with (pi/4)^(it), leaving the stated pi^(-2it).",
+    "reciprocal_identity": "Every displayed real-t factor has c(-t)=conjugate(c(t))=1/c(t), and c(0)=1."
+  },
+  "Lanczos_accuracy_checks": [
+    {
+      "argument": 0.25,
+      "absolute_log_error": 2.220446049250313e-16
+    },
+    {
+      "argument": 0.5,
+      "absolute_log_error": 8.881784197001252e-16
+    },
+    {
+      "argument": 0.75,
+      "absolute_log_error": 8.881784197001252e-16
+    },
+    {
+      "argument": 1.0,
+      "absolute_log_error": 8.881784197001252e-16
+    },
+    {
+      "argument": 1.5,
+      "absolute_log_error": 4.440892098500626e-16
+    },
+    {
+      "argument": 3.0,
+      "absolute_log_error": 1.3322676295501878e-15
+    },
+    {
+      "argument": 7.5,
+      "absolute_log_error": 0.0
+    },
+    {
+      "argument": 12.0,
+      "absolute_log_error": 0.0
+    },
+    {
+      "argument": {
+        "real": 0.25,
+        "imag": 0.1
+      },
+      "recurrence_relative_error": 5.5643006883128535e-16
+    },
+    {
+      "argument": {
+        "real": 0.75,
+        "imag": 1.3
+      },
+      "recurrence_relative_error": 6.887040075636802e-16
+    },
+    {
+      "argument": {
+        "real": 1.5,
+        "imag": 8.0
+      },
+      "recurrence_relative_error": 1.4328995754914584e-14
+    },
+    {
+      "argument": {
+        "real": 0.5,
+        "imag": 20.0
+      },
+      "recurrence_relative_error": 3.553326815669258e-14
+    }
+  ],
+  "normalized_archimedean_duplication_checks": [
+    {
+      "s": {
+        "real": 0.5,
+        "imag": 0.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000007,
+        "imag": 0.0
+      },
+      "relative_error_from_one": 6.661338147750939e-16
+    },
+    {
+      "s": {
+        "real": 0.5,
+        "imag": 0.5
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000002,
+        "imag": 4.440892098500627e-16
+      },
+      "relative_error_from_one": 4.965068306494547e-16
+    },
+    {
+      "s": {
+        "real": 0.5,
+        "imag": 2.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999991,
+        "imag": 1.7763568394002489e-15
+      },
+      "relative_error_from_one": 1.986027322597817e-15
+    },
+    {
+      "s": {
+        "real": 0.5,
+        "imag": 8.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0,
+        "imag": -4.4853010194856324e-14
+      },
+      "relative_error_from_one": 4.4853010194856324e-14
+    },
+    {
+      "s": {
+        "real": 0.5,
+        "imag": 20.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000497,
+        "imag": -1.5631940186722982e-13
+      },
+      "relative_error_from_one": 1.6404152888491862e-13
+    },
+    {
+      "s": {
+        "real": 1.25,
+        "imag": 0.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999998,
+        "imag": 0.0
+      },
+      "relative_error_from_one": 2.220446049250313e-16
+    },
+    {
+      "s": {
+        "real": 1.25,
+        "imag": 0.5
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999989,
+        "imag": -2.2204460492503106e-16
+      },
+      "relative_error_from_one": 1.1322097734007351e-15
+    },
+    {
+      "s": {
+        "real": 1.25,
+        "imag": 2.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999996,
+        "imag": 1.3322676295501873e-15
+      },
+      "relative_error_from_one": 1.4043333874306799e-15
+    },
+    {
+      "s": {
+        "real": 1.25,
+        "imag": 8.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000018,
+        "imag": -1.865174681370266e-14
+      },
+      "relative_error_from_one": 1.8736144289136742e-14
+    },
+    {
+      "s": {
+        "real": 1.25,
+        "imag": 20.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000001492,
+        "imag": -1.4210854715204124e-13
+      },
+      "relative_error_from_one": 2.0605739337044367e-13
+    },
+    {
+      "s": {
+        "real": 2.0,
+        "imag": 0.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999991,
+        "imag": 0.0
+      },
+      "relative_error_from_one": 8.881784197001252e-16
+    },
+    {
+      "s": {
+        "real": 2.0,
+        "imag": 0.5
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 0.9999999999999991,
+        "imag": -1.1102230246251556e-16
+      },
+      "relative_error_from_one": 8.95090418262362e-16
+    },
+    {
+      "s": {
+        "real": 2.0,
+        "imag": 2.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000009,
+        "imag": -2.220446049250315e-16
+      },
+      "relative_error_from_one": 9.155133597044475e-16
+    },
+    {
+      "s": {
+        "real": 2.0,
+        "imag": 8.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000000018,
+        "imag": -7.105427357601014e-15
+      },
+      "relative_error_from_one": 7.324106877635593e-15
+    },
+    {
+      "s": {
+        "real": 2.0,
+        "imag": 20.0
+      },
+      "A_R_A_beta_over_A_Gaussian": {
+        "real": 1.0000000000001208,
+        "imag": -1.172395514004307e-13
+      },
+      "relative_error_from_one": 1.6833265789959496e-13
+    }
+  ],
+  "archimedean_phase_checks": [
+    {
+      "t": -20.0,
+      "factors": {
+        "R": {
+          "real": -0.7194383194009,
+          "imag": 0.6945563365038206
+        },
+        "beta": {
+          "real": 0.9677775566904434,
+          "imag": 0.2518066733950384
+        },
+        "geometric_twice": {
+          "real": 0.32133984844638924,
+          "imag": 0.9469639390179816
+        },
+        "finite_shift": {
+          "real": -0.9987507807620238,
+          "imag": 0.0499687695190506
+        },
+        "normalization": {
+          "real": -0.2339145128359914,
+          "imag": 0.9722571679780514
+        }
+      },
+      "geometric_reconstruction_error": 2.499396103117519e-13,
+      "normalized_factor_ratio_errors": {
+        "R": 1.1102230246251565e-16,
+        "beta": 5.551115123125783e-17,
+        "Gaussian": 3.090109743804095e-13
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.2205030631570316e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": -8.0,
+      "factors": {
+        "R": {
+          "real": 0.8448647894014816,
+          "imag": -0.5349798946031433
+        },
+        "beta": {
+          "real": 0.8917025984011399,
+          "imag": -0.4526217803029984
+        },
+        "geometric_twice": {
+          "real": 0.12180313205905459,
+          "imag": 0.9925542791306703
+        },
+        "finite_shift": {
+          "real": -0.9922178988326849,
+          "imag": 0.1245136186770428
+        },
+        "normalization": {
+          "real": 0.8608402575747005,
+          "imag": -0.5088752803376513
+        }
+      },
+      "geometric_reconstruction_error": 1.7668778476691247e-14,
+      "normalized_factor_ratio_errors": {
+        "R": 1.1102230246251565e-16,
+        "beta": 6.684427777288335e-16,
+        "Gaussian": 8.922242943127088e-14
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.225683490597764e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": -2.0,
+      "factors": {
+        "R": {
+          "real": 0.33295236206039774,
+          "imag": 0.9429436486866019
+        },
+        "beta": {
+          "real": 0.7569445211673282,
+          "imag": -0.6534791441773519
+        },
+        "geometric_twice": {
+          "real": 0.10404631503617734,
+          "imag": 0.994572453030644
+        },
+        "finite_shift": {
+          "real": -0.8823529411764706,
+          "imag": 0.47058823529411764
+        },
+        "normalization": {
+          "real": -0.13307351702535647,
+          "imag": -0.9911061694220766
+        }
+      },
+      "geometric_reconstruction_error": 9.915579844919225e-16,
+      "normalized_factor_ratio_errors": {
+        "R": 4.47545209131181e-16,
+        "beta": 1.5700924586837752e-16,
+        "Gaussian": 2.8951074449790722e-15
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.2345907726197173e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": -1.0,
+      "factors": {
+        "R": {
+          "real": -0.9235714911482664,
+          "imag": 0.3834262650603995
+        },
+        "beta": {
+          "real": 0.7872996330202181,
+          "imag": -0.616570586264241
+        },
+        "geometric_twice": {
+          "real": 0.9540623211074706,
+          "imag": 0.2996082232566819
+        },
+        "finite_shift": {
+          "real": -0.6,
+          "imag": 0.8
+        },
+        "normalization": {
+          "real": -0.6583792535365325,
+          "imag": 0.752686361317035
+        }
+      },
+      "geometric_reconstruction_error": 1.457101633618084e-15,
+      "normalized_factor_ratio_errors": {
+        "R": 2.220446049250313e-16,
+        "beta": 1.1102230246251565e-16,
+        "Gaussian": 7.947987303456224e-16
+      },
+      "maximum_unit_modulus_error": 0.0,
+      "maximum_reciprocal_error": 1.139246080038482e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": -0.25,
+      "factors": {
+        "R": {
+          "real": 0.2967766355123892,
+          "imag": -0.9549469245010145
+        },
+        "beta": {
+          "real": 0.9785133213272692,
+          "imag": -0.2061836074596535
+        },
+        "geometric_twice": {
+          "real": 0.9997467479733777,
+          "imag": 0.02250421997438922
+        },
+        "finite_shift": {
+          "real": 0.6,
+          "imag": 0.8
+        },
+        "normalization": {
+          "real": 0.8406224230002416,
+          "imag": 0.5416215855643152
+        }
+      },
+      "geometric_reconstruction_error": 2.4672134748494927e-16,
+      "normalized_factor_ratio_errors": {
+        "R": 1.2412670766236366e-16,
+        "beta": 5.551115123125783e-17,
+        "Gaussian": 4.236704743275018e-16
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.2302379893396362e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 0.0,
+      "factors": {
+        "R": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "beta": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "geometric_twice": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "finite_shift": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "normalization": {
+          "real": 1.0,
+          "imag": 0.0
+        }
+      },
+      "geometric_reconstruction_error": 0.0,
+      "normalized_factor_ratio_errors": {
+        "R": 0.0,
+        "beta": 0.0,
+        "Gaussian": 0.0
+      },
+      "maximum_unit_modulus_error": 0.0,
+      "maximum_reciprocal_error": 0.0,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 0.125,
+      "factors": {
+        "R": {
+          "real": 0.7891500862714539,
+          "imag": 0.6142004081224277
+        },
+        "beta": {
+          "real": 0.9944813272465403,
+          "imag": 0.1049137253077953
+        },
+        "geometric_twice": {
+          "real": 0.9999533395128865,
+          "imag": -0.009660165476120123
+        },
+        "finite_shift": {
+          "real": 0.8823529411764706,
+          "imag": -0.47058823529411764
+        },
+        "normalization": {
+          "real": 0.9593285211543128,
+          "imag": -0.2822920269860259
+        }
+      },
+      "geometric_reconstruction_error": 4.813537258315727e-16,
+      "normalized_factor_ratio_errors": {
+        "R": 1.1102230246251565e-16,
+        "beta": 1.1102230246251565e-16,
+        "Gaussian": 1.1102230246251565e-16
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.220902871883368e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 0.5,
+      "factors": {
+        "R": {
+          "real": -0.6282556521195689,
+          "imag": 0.7780069637090757
+        },
+        "beta": {
+          "real": 0.922579330179814,
+          "imag": 0.3858074384002542
+        },
+        "geometric_twice": {
+          "real": 0.9975970891953407,
+          "imag": -0.06928237603448281
+        },
+        "finite_shift": {
+          "real": 0.0,
+          "imag": -1.0
+        },
+        "normalization": {
+          "real": 0.41329211610159433,
+          "imag": -0.9105984992126147
+        }
+      },
+      "geometric_reconstruction_error": 4.982493048981751e-16,
+      "normalized_factor_ratio_errors": {
+        "R": 1.5700924586837752e-16,
+        "beta": 1.1102230246251565e-16,
+        "Gaussian": 8.455206652451151e-16
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.230107103338255e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 1.0,
+      "factors": {
+        "R": {
+          "real": -0.9235714911482664,
+          "imag": -0.3834262650603995
+        },
+        "beta": {
+          "real": 0.7872996330202181,
+          "imag": 0.616570586264241
+        },
+        "geometric_twice": {
+          "real": 0.9540623211074706,
+          "imag": -0.2996082232566819
+        },
+        "finite_shift": {
+          "real": -0.6,
+          "imag": -0.8
+        },
+        "normalization": {
+          "real": -0.6583792535365325,
+          "imag": -0.752686361317035
+        }
+      },
+      "geometric_reconstruction_error": 1.457101633618084e-15,
+      "normalized_factor_ratio_errors": {
+        "R": 2.220446049250313e-16,
+        "beta": 1.1102230246251565e-16,
+        "Gaussian": 7.947987303456224e-16
+      },
+      "maximum_unit_modulus_error": 0.0,
+      "maximum_reciprocal_error": 1.139246080038482e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 2.0,
+      "factors": {
+        "R": {
+          "real": 0.33295236206039774,
+          "imag": -0.9429436486866019
+        },
+        "beta": {
+          "real": 0.7569445211673282,
+          "imag": 0.6534791441773519
+        },
+        "geometric_twice": {
+          "real": 0.10404631503617734,
+          "imag": -0.994572453030644
+        },
+        "finite_shift": {
+          "real": -0.8823529411764706,
+          "imag": -0.47058823529411764
+        },
+        "normalization": {
+          "real": -0.13307351702535647,
+          "imag": 0.9911061694220766
+        }
+      },
+      "geometric_reconstruction_error": 9.915579844919225e-16,
+      "normalized_factor_ratio_errors": {
+        "R": 4.47545209131181e-16,
+        "beta": 1.5700924586837752e-16,
+        "Gaussian": 2.8951074449790722e-15
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.2345907726197173e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 8.0,
+      "factors": {
+        "R": {
+          "real": 0.8448647894014816,
+          "imag": 0.5349798946031433
+        },
+        "beta": {
+          "real": 0.8917025984011399,
+          "imag": 0.4526217803029984
+        },
+        "geometric_twice": {
+          "real": 0.12180313205905459,
+          "imag": -0.9925542791306703
+        },
+        "finite_shift": {
+          "real": -0.9922178988326849,
+          "imag": -0.1245136186770428
+        },
+        "normalization": {
+          "real": 0.8608402575747005,
+          "imag": 0.5088752803376513
+        }
+      },
+      "geometric_reconstruction_error": 1.7668778476691247e-14,
+      "normalized_factor_ratio_errors": {
+        "R": 1.1102230246251565e-16,
+        "beta": 6.684427777288335e-16,
+        "Gaussian": 8.922242943127088e-14
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.225683490597764e-16,
+      "maximum_conjugation_error": 0.0
+    },
+    {
+      "t": 20.0,
+      "factors": {
+        "R": {
+          "real": -0.7194383194009,
+          "imag": -0.6945563365038206
+        },
+        "beta": {
+          "real": 0.9677775566904434,
+          "imag": -0.2518066733950384
+        },
+        "geometric_twice": {
+          "real": 0.32133984844638924,
+          "imag": -0.9469639390179816
+        },
+        "finite_shift": {
+          "real": -0.9987507807620238,
+          "imag": -0.0499687695190506
+        },
+        "normalization": {
+          "real": -0.2339145128359914,
+          "imag": -0.9722571679780514
+        }
+      },
+      "geometric_reconstruction_error": 2.499396103117519e-13,
+      "normalized_factor_ratio_errors": {
+        "R": 1.1102230246251565e-16,
+        "beta": 5.551115123125783e-17,
+        "Gaussian": 3.090109743804095e-13
+      },
+      "maximum_unit_modulus_error": 1.1102230246251565e-16,
+      "maximum_reciprocal_error": 2.2205030631570316e-16,
+      "maximum_conjugation_error": 0.0
+    }
+  ],
+  "arithmetic_identity": {
+    "character": "chi4(p)=0 for p=2; +1 for p=1 mod 4; -1 for p=3 mod 4",
+    "local": "(1-p^(-s))^(-1)(1-chi4(p)p^(-s))^(-1) equals (1-2^(-s))^(-1), (1-p^(-s))^(-2), or (1-p^(-2s))^(-1), respectively.",
+    "finite_scope": "Products include every Gaussian prime ideal over each rational prime p<=cutoff. An inert norm p^2 can exceed cutoff; this is a rational-prime cutoff, not a prime-ideal-norm cutoff.",
+    "global_interpretation": "The formal local factors are those of zeta(s) beta(s) and the Gaussian norm Euler product. The script tests finite identities; it does not evaluate an infinite Euler product or analytic continuation on Re(s)=1/2.",
+    "norm_coefficients": "r2(m)=4 sum_(d|m) chi4(d), checked by independent finite lattice enumeration for 1<=m<=512."
+  },
+  "local_Euler_checks": [
+    {
+      "prime": 2,
+      "chi4": 0,
+      "type": "ramified",
+      "Gaussian_prime_ideal_norms": [
+        2
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "4/3",
+          "beta_local": "1",
+          "Gaussian_local": "4/3"
+        },
+        {
+          "s": 3,
+          "zeta_local": "8/7",
+          "beta_local": "1",
+          "Gaussian_local": "8/7"
+        },
+        {
+          "s": 4,
+          "zeta_local": "16/15",
+          "beta_local": "1",
+          "Gaussian_local": "16/15"
+        }
+      ]
+    },
+    {
+      "prime": 3,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        9
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "9/8",
+          "beta_local": "9/10",
+          "Gaussian_local": "81/80"
+        },
+        {
+          "s": 3,
+          "zeta_local": "27/26",
+          "beta_local": "27/28",
+          "Gaussian_local": "729/728"
+        },
+        {
+          "s": 4,
+          "zeta_local": "81/80",
+          "beta_local": "81/82",
+          "Gaussian_local": "6561/6560"
+        }
+      ]
+    },
+    {
+      "prime": 5,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        5,
+        5
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "25/24",
+          "beta_local": "25/24",
+          "Gaussian_local": "625/576"
+        },
+        {
+          "s": 3,
+          "zeta_local": "125/124",
+          "beta_local": "125/124",
+          "Gaussian_local": "15625/15376"
+        },
+        {
+          "s": 4,
+          "zeta_local": "625/624",
+          "beta_local": "625/624",
+          "Gaussian_local": "390625/389376"
+        }
+      ]
+    },
+    {
+      "prime": 7,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        49
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "49/48",
+          "beta_local": "49/50",
+          "Gaussian_local": "2401/2400"
+        },
+        {
+          "s": 3,
+          "zeta_local": "343/342",
+          "beta_local": "343/344",
+          "Gaussian_local": "117649/117648"
+        },
+        {
+          "s": 4,
+          "zeta_local": "2401/2400",
+          "beta_local": "2401/2402",
+          "Gaussian_local": "5764801/5764800"
+        }
+      ]
+    },
+    {
+      "prime": 11,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        121
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "121/120",
+          "beta_local": "121/122",
+          "Gaussian_local": "14641/14640"
+        },
+        {
+          "s": 3,
+          "zeta_local": "1331/1330",
+          "beta_local": "1331/1332",
+          "Gaussian_local": "1771561/1771560"
+        },
+        {
+          "s": 4,
+          "zeta_local": "14641/14640",
+          "beta_local": "14641/14642",
+          "Gaussian_local": "214358881/214358880"
+        }
+      ]
+    },
+    {
+      "prime": 13,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        13,
+        13
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "169/168",
+          "beta_local": "169/168",
+          "Gaussian_local": "28561/28224"
+        },
+        {
+          "s": 3,
+          "zeta_local": "2197/2196",
+          "beta_local": "2197/2196",
+          "Gaussian_local": "4826809/4822416"
+        },
+        {
+          "s": 4,
+          "zeta_local": "28561/28560",
+          "beta_local": "28561/28560",
+          "Gaussian_local": "815730721/815673600"
+        }
+      ]
+    },
+    {
+      "prime": 17,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        17,
+        17
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "289/288",
+          "beta_local": "289/288",
+          "Gaussian_local": "83521/82944"
+        },
+        {
+          "s": 3,
+          "zeta_local": "4913/4912",
+          "beta_local": "4913/4912",
+          "Gaussian_local": "24137569/24127744"
+        },
+        {
+          "s": 4,
+          "zeta_local": "83521/83520",
+          "beta_local": "83521/83520",
+          "Gaussian_local": "6975757441/6975590400"
+        }
+      ]
+    },
+    {
+      "prime": 19,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        361
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "361/360",
+          "beta_local": "361/362",
+          "Gaussian_local": "130321/130320"
+        },
+        {
+          "s": 3,
+          "zeta_local": "6859/6858",
+          "beta_local": "6859/6860",
+          "Gaussian_local": "47045881/47045880"
+        },
+        {
+          "s": 4,
+          "zeta_local": "130321/130320",
+          "beta_local": "130321/130322",
+          "Gaussian_local": "16983563041/16983563040"
+        }
+      ]
+    },
+    {
+      "prime": 23,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        529
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "529/528",
+          "beta_local": "529/530",
+          "Gaussian_local": "279841/279840"
+        },
+        {
+          "s": 3,
+          "zeta_local": "12167/12166",
+          "beta_local": "12167/12168",
+          "Gaussian_local": "148035889/148035888"
+        },
+        {
+          "s": 4,
+          "zeta_local": "279841/279840",
+          "beta_local": "279841/279842",
+          "Gaussian_local": "78310985281/78310985280"
+        }
+      ]
+    },
+    {
+      "prime": 29,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        29,
+        29
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "841/840",
+          "beta_local": "841/840",
+          "Gaussian_local": "707281/705600"
+        },
+        {
+          "s": 3,
+          "zeta_local": "24389/24388",
+          "beta_local": "24389/24388",
+          "Gaussian_local": "594823321/594774544"
+        },
+        {
+          "s": 4,
+          "zeta_local": "707281/707280",
+          "beta_local": "707281/707280",
+          "Gaussian_local": "500246412961/500244998400"
+        }
+      ]
+    },
+    {
+      "prime": 31,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        961
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "961/960",
+          "beta_local": "961/962",
+          "Gaussian_local": "923521/923520"
+        },
+        {
+          "s": 3,
+          "zeta_local": "29791/29790",
+          "beta_local": "29791/29792",
+          "Gaussian_local": "887503681/887503680"
+        },
+        {
+          "s": 4,
+          "zeta_local": "923521/923520",
+          "beta_local": "923521/923522",
+          "Gaussian_local": "852891037441/852891037440"
+        }
+      ]
+    },
+    {
+      "prime": 37,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        37,
+        37
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "1369/1368",
+          "beta_local": "1369/1368",
+          "Gaussian_local": "1874161/1871424"
+        },
+        {
+          "s": 3,
+          "zeta_local": "50653/50652",
+          "beta_local": "50653/50652",
+          "Gaussian_local": "2565726409/2565625104"
+        },
+        {
+          "s": 4,
+          "zeta_local": "1874161/1874160",
+          "beta_local": "1874161/1874160",
+          "Gaussian_local": "3512479453921/3512475705600"
+        }
+      ]
+    },
+    {
+      "prime": 41,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        41,
+        41
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "1681/1680",
+          "beta_local": "1681/1680",
+          "Gaussian_local": "2825761/2822400"
+        },
+        {
+          "s": 3,
+          "zeta_local": "68921/68920",
+          "beta_local": "68921/68920",
+          "Gaussian_local": "4750104241/4749966400"
+        },
+        {
+          "s": 4,
+          "zeta_local": "2825761/2825760",
+          "beta_local": "2825761/2825760",
+          "Gaussian_local": "7984925229121/7984919577600"
+        }
+      ]
+    },
+    {
+      "prime": 43,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        1849
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "1849/1848",
+          "beta_local": "1849/1850",
+          "Gaussian_local": "3418801/3418800"
+        },
+        {
+          "s": 3,
+          "zeta_local": "79507/79506",
+          "beta_local": "79507/79508",
+          "Gaussian_local": "6321363049/6321363048"
+        },
+        {
+          "s": 4,
+          "zeta_local": "3418801/3418800",
+          "beta_local": "3418801/3418802",
+          "Gaussian_local": "11688200277601/11688200277600"
+        }
+      ]
+    },
+    {
+      "prime": 47,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        2209
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "2209/2208",
+          "beta_local": "2209/2210",
+          "Gaussian_local": "4879681/4879680"
+        },
+        {
+          "s": 3,
+          "zeta_local": "103823/103822",
+          "beta_local": "103823/103824",
+          "Gaussian_local": "10779215329/10779215328"
+        },
+        {
+          "s": 4,
+          "zeta_local": "4879681/4879680",
+          "beta_local": "4879681/4879682",
+          "Gaussian_local": "23811286661761/23811286661760"
+        }
+      ]
+    },
+    {
+      "prime": 53,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        53,
+        53
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "2809/2808",
+          "beta_local": "2809/2808",
+          "Gaussian_local": "7890481/7884864"
+        },
+        {
+          "s": 3,
+          "zeta_local": "148877/148876",
+          "beta_local": "148877/148876",
+          "Gaussian_local": "22164361129/22164063376"
+        },
+        {
+          "s": 4,
+          "zeta_local": "7890481/7890480",
+          "beta_local": "7890481/7890480",
+          "Gaussian_local": "62259690411361/62259674630400"
+        }
+      ]
+    },
+    {
+      "prime": 59,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        3481
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "3481/3480",
+          "beta_local": "3481/3482",
+          "Gaussian_local": "12117361/12117360"
+        },
+        {
+          "s": 3,
+          "zeta_local": "205379/205378",
+          "beta_local": "205379/205380",
+          "Gaussian_local": "42180533641/42180533640"
+        },
+        {
+          "s": 4,
+          "zeta_local": "12117361/12117360",
+          "beta_local": "12117361/12117362",
+          "Gaussian_local": "146830437604321/146830437604320"
+        }
+      ]
+    },
+    {
+      "prime": 61,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        61,
+        61
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "3721/3720",
+          "beta_local": "3721/3720",
+          "Gaussian_local": "13845841/13838400"
+        },
+        {
+          "s": 3,
+          "zeta_local": "226981/226980",
+          "beta_local": "226981/226980",
+          "Gaussian_local": "51520374361/51519920400"
+        },
+        {
+          "s": 4,
+          "zeta_local": "13845841/13845840",
+          "beta_local": "13845841/13845840",
+          "Gaussian_local": "191707312997281/191707285305600"
+        }
+      ]
+    },
+    {
+      "prime": 67,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        4489
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "4489/4488",
+          "beta_local": "4489/4490",
+          "Gaussian_local": "20151121/20151120"
+        },
+        {
+          "s": 3,
+          "zeta_local": "300763/300762",
+          "beta_local": "300763/300764",
+          "Gaussian_local": "90458382169/90458382168"
+        },
+        {
+          "s": 4,
+          "zeta_local": "20151121/20151120",
+          "beta_local": "20151121/20151122",
+          "Gaussian_local": "406067677556641/406067677556640"
+        }
+      ]
+    },
+    {
+      "prime": 71,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        5041
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "5041/5040",
+          "beta_local": "5041/5042",
+          "Gaussian_local": "25411681/25411680"
+        },
+        {
+          "s": 3,
+          "zeta_local": "357911/357910",
+          "beta_local": "357911/357912",
+          "Gaussian_local": "128100283921/128100283920"
+        },
+        {
+          "s": 4,
+          "zeta_local": "25411681/25411680",
+          "beta_local": "25411681/25411682",
+          "Gaussian_local": "645753531245761/645753531245760"
+        }
+      ]
+    },
+    {
+      "prime": 73,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        73,
+        73
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "5329/5328",
+          "beta_local": "5329/5328",
+          "Gaussian_local": "28398241/28387584"
+        },
+        {
+          "s": 3,
+          "zeta_local": "389017/389016",
+          "beta_local": "389017/389016",
+          "Gaussian_local": "151334226289/151333448256"
+        },
+        {
+          "s": 4,
+          "zeta_local": "28398241/28398240",
+          "beta_local": "28398241/28398240",
+          "Gaussian_local": "806460091894081/806460035097600"
+        }
+      ]
+    },
+    {
+      "prime": 79,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        6241
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "6241/6240",
+          "beta_local": "6241/6242",
+          "Gaussian_local": "38950081/38950080"
+        },
+        {
+          "s": 3,
+          "zeta_local": "493039/493038",
+          "beta_local": "493039/493040",
+          "Gaussian_local": "243087455521/243087455520"
+        },
+        {
+          "s": 4,
+          "zeta_local": "38950081/38950080",
+          "beta_local": "38950081/38950082",
+          "Gaussian_local": "1517108809906561/1517108809906560"
+        }
+      ]
+    },
+    {
+      "prime": 83,
+      "chi4": -1,
+      "type": "inert",
+      "Gaussian_prime_ideal_norms": [
+        6889
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "6889/6888",
+          "beta_local": "6889/6890",
+          "Gaussian_local": "47458321/47458320"
+        },
+        {
+          "s": 3,
+          "zeta_local": "571787/571786",
+          "beta_local": "571787/571788",
+          "Gaussian_local": "326940373369/326940373368"
+        },
+        {
+          "s": 4,
+          "zeta_local": "47458321/47458320",
+          "beta_local": "47458321/47458322",
+          "Gaussian_local": "2252292232139041/2252292232139040"
+        }
+      ]
+    },
+    {
+      "prime": 89,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        89,
+        89
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "7921/7920",
+          "beta_local": "7921/7920",
+          "Gaussian_local": "62742241/62726400"
+        },
+        {
+          "s": 3,
+          "zeta_local": "704969/704968",
+          "beta_local": "704969/704968",
+          "Gaussian_local": "496981290961/496979881024"
+        },
+        {
+          "s": 4,
+          "zeta_local": "62742241/62742240",
+          "beta_local": "62742241/62742240",
+          "Gaussian_local": "3936588805702081/3936588680217600"
+        }
+      ]
+    },
+    {
+      "prime": 97,
+      "chi4": 1,
+      "type": "split",
+      "Gaussian_prime_ideal_norms": [
+        97,
+        97
+      ],
+      "coefficients_through_degree_8": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "exact_positive_integer_s_factors": [
+        {
+          "s": 2,
+          "zeta_local": "9409/9408",
+          "beta_local": "9409/9408",
+          "Gaussian_local": "88529281/88510464"
+        },
+        {
+          "s": 3,
+          "zeta_local": "912673/912672",
+          "beta_local": "912673/912672",
+          "Gaussian_local": "832972004929/832970179584"
+        },
+        {
+          "s": 4,
+          "zeta_local": "88529281/88529280",
+          "beta_local": "88529281/88529280",
+          "Gaussian_local": "7837433594376961/7837433417318400"
+        }
+      ]
+    }
+  ],
+  "exact_finite_Euler_products": [
+    {
+      "prime_cutoff": 7,
+      "s": 2,
+      "zeta_finite": "1225/768",
+      "beta_finite": "147/160",
+      "Gaussian_norm_finite": "12005/8192",
+      "exact_identity": true
+    },
+    {
+      "prime_cutoff": 7,
+      "s": 3,
+      "zeta_finite": "18375/15314",
+      "beta_finite": "165375/170624",
+      "Gaussian_norm_finite": "3038765625/2612935936",
+      "exact_identity": true
+    },
+    {
+      "prime_cutoff": 31,
+      "s": 2,
+      "zeta_finite": "82920037520482019/50722704772300800",
+      "beta_finite": "70163108671177093/76623095660544000",
+      "Gaussian_norm_finite": "5817927603567661845603101471190767/3886530659929535868090659635200000",
+      "exact_identity": true
+    },
+    {
+      "prime_cutoff": 31,
+      "s": 3,
+      "zeta_finite": "209363023479599225665/174187638420315512832",
+      "beta_finite": "16829566118167783909225/17369167366519535960064",
+      "Gaussian_norm_finite": "3523488846349429338997292638588356650259625/3025494244901248738863108152832965631541248",
+      "exact_identity": true
+    },
+    {
+      "prime_cutoff": 97,
+      "s": 2,
+      "zeta_finite": "581794434785964256617068789470829781421076248163495923/354332432034401958894780328258357204174346649600000000",
+      "beta_finite": "27605056487211955397933186471525177452394676984336907/30135713917776446438013120449231982270873600000000000",
+      "Gaussian_norm_finite": "39460609916983035699305945507363505138039770707166914029137294188693764211986193263100645801783673594423/26236021630414505872636685435093440666922423037963344195998784207828297138839832494080000000000000000000",
+      "exact_identity": true
+    },
+    {
+      "prime_cutoff": 97,
+      "s": 3,
+      "zeta_finite": "12328085237644720401619480464147628847198929670197993444086115370483189/10255929013147992944986820489544828702936521025068535765825444485529600",
+      "beta_finite": "11764538760531431279552357425598325072263471671155982577179887350598827489496843481/12141577849711054691643348399327886643785239340741535437218139674547599673865011200",
+      "Gaussian_norm_finite": "145034236621406654386487206826579757425910931302091420260053230711208113915527876774711538857781232935711249936850716884964445477804827210020893274740909/124523160534246627341620271827793805268580555079054156452918514741554199013271363730652383110524061059735612299581653477088306841745648916782141931520000",
+      "exact_identity": true
+    }
+  ],
+  "finite_arithmetic_phase_checks": [
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 0.5,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 2.220446049250313e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 0.5,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 2.220901608859885e-16,
+      "phase_product_error": 1.1102230246251565e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": -0.7143545828580043,
+        "imag": -0.6997839166126688
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 0.5,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 3.181001968281626e-16,
+      "phase_product_error": 3.510833468576701e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.5571543740585194,
+        "imag": 0.8304089374925221
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 0.5,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 1.1820267165695405e-16,
+      "phase_product_error": 3.2487068343022356e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 0.16163664309271264,
+        "imag": -0.9868503410394704
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 1.25,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 3.3306690738754696e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 1.25,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 2.230551135529654e-16,
+      "phase_product_error": 2.482534153247273e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.5240558431226248,
+        "imag": 0.8516839045614486
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 1.25,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 4.546110102737596e-16,
+      "phase_product_error": 2.482534153247273e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.7637056451305491,
+        "imag": 0.6455646269706323
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 1.25,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 2.2216152048384046e-16,
+      "phase_product_error": 2.220446049250313e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.7505148130707726,
+        "imag": -0.6608536262753979
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 2.0,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 3.3306690738754696e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 2.0,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 2.524591356797022e-16,
+      "phase_product_error": 2.482534153247273e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9349818483954444,
+        "imag": 0.35469556407014535
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 2.0,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 1.2113820178815969e-16,
+      "phase_product_error": 2.0014830212433605e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.8916721401310487,
+        "imag": 0.4526817806297436
+      }
+    },
+    {
+      "prime_cutoff": 7,
+      "s": {
+        "real": 2.0,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 8.313486775747207e-18,
+      "phase_product_error": 2.482534153247273e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9285380482371489,
+        "imag": -0.3712372462131815
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 0.5,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 2.220446049250313e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 0.5,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 3.7311496440024587e-16,
+      "phase_product_error": 2.482534153247273e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.8440320587181422,
+        "imag": 0.5362927221732685
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 0.5,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 3.4436926396069947e-16,
+      "phase_product_error": 1.5700924586837752e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 0.8846133558158547,
+        "imag": -0.46632521989724307
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 0.5,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 2.468352058665557e-16,
+      "phase_product_error": 2.0014830212433605e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 0.9914640665661214,
+        "imag": -0.1303802312782485
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 1.25,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 1.1102230246251565e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 1.25,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 8.930582748555827e-16,
+      "phase_product_error": 3.775166431889533e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.2153682767628833,
+        "imag": 0.9765329002978783
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 1.25,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 7.322455675125518e-16,
+      "phase_product_error": 6.106226635438361e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.8739745935667107,
+        "imag": 0.48597161419151114
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 1.25,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 2.224933577554723e-16,
+      "phase_product_error": 1.1102230246251565e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.8408501358924112,
+        "imag": -0.5412680010583607
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 2.0,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 4.440892098500626e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 2.0,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 1.6180126414434982e-16,
+      "phase_product_error": 1.6653345369377348e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9195658361733892,
+        "imag": 0.3929359654482336
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 2.0,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 5.566095034843972e-16,
+      "phase_product_error": 1.5700924586837752e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9038549951311745,
+        "imag": 0.42783892737387097
+      }
+    },
+    {
+      "prime_cutoff": 31,
+      "s": {
+        "real": 2.0,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 2.2238561280602207e-16,
+      "phase_product_error": 3.510833468576701e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9356437388524019,
+        "imag": -0.3529458796278801
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 0.5,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 8.881784197001252e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 0.5,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 5.577653543251796e-16,
+      "phase_product_error": 8.473409486550036e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": -0.9574030098238955,
+        "imag": -0.28875504632845134
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 0.5,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 4.499745482085507e-16,
+      "phase_product_error": 1.5700924586837752e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": -0.5939092623566331,
+        "imag": 0.8045320304916392
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 0.5,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 9.152615494936202e-16,
+      "phase_product_error": 4.041272810440265e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 0.4801150355313549,
+        "imag": -0.8772055361525746
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 1.25,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 4.440892098500626e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 1.25,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 1.6789800143718949e-15,
+      "phase_product_error": 3.677613769070831e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.054795171818380915,
+        "imag": 0.998497615993846
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 1.25,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 7.188094993032063e-16,
+      "phase_product_error": 5.661048867003676e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.7950074467865896,
+        "imag": 0.6065996699256175
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 1.25,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 2.453577237929778e-16,
+      "phase_product_error": 3.3306690738754696e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.8115298922876703,
+        "imag": -0.5843109051896623
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 2.0,
+        "imag": 0.0
+      },
+      "finite_product_relative_error": 6.661338147750939e-16,
+      "phase_product_error": 0.0,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 1.0,
+        "imag": 0.0
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 2.0,
+        "imag": 0.5
+      },
+      "finite_product_relative_error": 4.737893747179411e-16,
+      "phase_product_error": 2.9893669801409083e-16,
+      "unit_modulus_error": 1.1102230246251565e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9161035238411606,
+        "imag": 0.4009418082537766
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 2.0,
+        "imag": 2.0
+      },
+      "finite_product_relative_error": 4.560242199892687e-16,
+      "phase_product_error": 2.9893669801409083e-16,
+      "unit_modulus_error": 0.0,
+      "finite_Gaussian_phase": {
+        "real": 0.9004723694295043,
+        "imag": 0.43491322340670946
+      }
+    },
+    {
+      "prime_cutoff": 97,
+      "s": {
+        "real": 2.0,
+        "imag": 8.0
+      },
+      "finite_product_relative_error": 6.666988519576111e-16,
+      "phase_product_error": 2.220446049250313e-16,
+      "unit_modulus_error": 2.220446049250313e-16,
+      "finite_Gaussian_phase": {
+        "real": 0.9345156824471715,
+        "imag": -0.3559219566987929
+      }
+    }
+  ],
+  "Gaussian_norm_checks": {
+    "all_norms_through": 512,
+    "selected_rows": [
+      {
+        "norm": 1,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 2,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 3,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 4,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 5,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 6,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 7,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 8,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 9,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 10,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 11,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 12,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 13,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 14,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 15,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 16,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 17,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 18,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 19,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 20,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 21,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 22,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 23,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 24,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 25,
+        "integer_lattice_points": 12,
+        "divisor_character_sum": 3
+      },
+      {
+        "norm": 26,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 27,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 28,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 29,
+        "integer_lattice_points": 8,
+        "divisor_character_sum": 2
+      },
+      {
+        "norm": 30,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 31,
+        "integer_lattice_points": 0,
+        "divisor_character_sum": 0
+      },
+      {
+        "norm": 32,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 64,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 128,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 256,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      },
+      {
+        "norm": 512,
+        "integer_lattice_points": 4,
+        "divisor_character_sum": 1
+      }
+    ]
+  },
+  "genuine_transverse_parity_test": {
+    "carrier": "g_perp=diag(-1,1,-1), determinant 1; preserves both carrier forms and commutes with the axial boost.",
+    "projective_action": "(z1,z2)->(z1,-z2); the degree-three line multiplier is -1, so the actual section action is -J_perp.",
+    "carried_phase": "The tangent determinant is -1. The carrier need not fix the carried determinant phase delta; shared carrier determinant 1 does not imply tangent determinant 1.",
+    "kernel_decomposition": "K3(z,w)=sum_ell ((3)_ell/ell!) (z2 conjugate(w2))^ell K_(3+ell)(z1,w1)",
+    "unitary_sector_embedding": "f(z1)->sqrt((3)_ell/ell!) z2^ell f(z1), from the axial degree-(3+ell) RKHS into the transverse-degree-ell sector.",
+    "effective_boost": "On z2^ell f(z1), the generator is (z1^2-1)f'(z1)+(3+ell)z1 f(z1), preserving ell.",
+    "shared_total_reflection": "The carrier diag(-1,-1,1) gives (-1)^ell c_(3+ell)(gamma) P in each sector's natural Mellin coordinates.",
+    "multiplicity": "The ell=0 vacuum-cyclic axial sector has simple boost spectrum. The full two-variable Bergman boost is the countable direct sum over ell and has infinite spectral multiplicity.",
+    "conclusion": "Even/odd transverse parity gives genuine reducing sectors for the axial group. In the fixed natural Mellin decoder, already ell=0 and ell=1 give c3(2t) and -c4(2t), different from c_R(t) and c_beta(t). This natural parity therefore does not isolate the arithmetic factors.",
+    "limit": "This does not exclude other projections in the full boost commutant. The multiplicity-one projection restriction applies only to the vacuum-cyclic sector.",
+    "kernel_coefficient_scope": "Exact coefficients for transverse and axial degrees 0 through 5, not a substituted proof of the full series identity.",
+    "transverse_sectors": [
+      {
+        "transverse_degree": 0,
+        "axial_kernel_degree": 3,
+        "kernel_coefficient": "1",
+        "J_perp_eigenvalue": 1,
+        "actual_g_perp_section_eigenvalue": -1,
+        "total_reflection_phase": "1 * c_3(gamma)"
+      },
+      {
+        "transverse_degree": 1,
+        "axial_kernel_degree": 4,
+        "kernel_coefficient": "3",
+        "J_perp_eigenvalue": -1,
+        "actual_g_perp_section_eigenvalue": 1,
+        "total_reflection_phase": "-1 * c_4(gamma)"
+      },
+      {
+        "transverse_degree": 2,
+        "axial_kernel_degree": 5,
+        "kernel_coefficient": "6",
+        "J_perp_eigenvalue": 1,
+        "actual_g_perp_section_eigenvalue": -1,
+        "total_reflection_phase": "1 * c_5(gamma)"
+      },
+      {
+        "transverse_degree": 3,
+        "axial_kernel_degree": 6,
+        "kernel_coefficient": "10",
+        "J_perp_eigenvalue": -1,
+        "actual_g_perp_section_eigenvalue": 1,
+        "total_reflection_phase": "-1 * c_6(gamma)"
+      },
+      {
+        "transverse_degree": 4,
+        "axial_kernel_degree": 7,
+        "kernel_coefficient": "15",
+        "J_perp_eigenvalue": 1,
+        "actual_g_perp_section_eigenvalue": -1,
+        "total_reflection_phase": "1 * c_7(gamma)"
+      },
+      {
+        "transverse_degree": 5,
+        "axial_kernel_degree": 8,
+        "kernel_coefficient": "21",
+        "J_perp_eigenvalue": -1,
+        "actual_g_perp_section_eigenvalue": 1,
+        "total_reflection_phase": "-1 * c_8(gamma)"
+      }
+    ],
+    "phase_comparisons": [
+      {
+        "arithmetic_t": 0.25,
+        "geometric_gamma": 0.5,
+        "ell_zero_phase_c3_2t": {
+          "real": 0.9997467479733777,
+          "imag": -0.02250421997438922
+        },
+        "ell_one_phase_minus_c4_2t": {
+          "real": -0.9772989929854409,
+          "imag": 0.21186476420028683
+        },
+        "even_Riemann_absolute_defect": 1.2039841024073745,
+        "odd_beta_absolute_defect": 1.955820565481187
+      },
+      {
+        "arithmetic_t": 0.5,
+        "geometric_gamma": 1.0,
+        "ell_zero_phase_c3_2t": {
+          "real": 0.9975970891953407,
+          "imag": -0.06928237603448281
+        },
+        "ell_one_phase_minus_c4_2t": {
+          "real": -0.9051012160551601,
+          "imag": 0.425196176717842
+        },
+        "even_Riemann_absolute_defect": 1.8333838555207913,
+        "odd_beta_absolute_defect": 1.8281049345680418
+      },
+      {
+        "arithmetic_t": 1.0,
+        "geometric_gamma": 2.0,
+        "ell_zero_phase_c3_2t": {
+          "real": 0.9540623211074706,
+          "imag": -0.2996082232566819
+        },
+        "ell_one_phase_minus_c4_2t": {
+          "real": -0.5673470598324067,
+          "imag": 0.8234787876439341
+        },
+        "even_Riemann_absolute_defect": 1.8795037103070114,
+        "odd_beta_absolute_defect": 1.3703571309168765
+      },
+      {
+        "arithmetic_t": 2.0,
+        "geometric_gamma": 4.0,
+        "ell_zero_phase_c3_2t": {
+          "real": 0.10404631503617734,
+          "imag": -0.994572453030644
+        },
+        "ell_one_phase_minus_c4_2t": {
+          "real": 0.7850604679516586,
+          "imag": 0.6194191324616336
+        },
+        "even_Riemann_absolute_defect": 0.23465615654026636,
+        "odd_beta_absolute_defect": 0.04416549401573771
+      }
+    ]
+  },
+  "finite_operator_toy": {
+    "scope": "Seven symmetric spectral points with the Euclidean norm; not a model construction of a DRK operator or arithmetic Hilbert sector.",
+    "grid": [
+      -2.0,
+      -1.0,
+      -0.25,
+      0.0,
+      0.25,
+      1.0,
+      2.0
+    ],
+    "reflection": "P f(t)=f(-t); S_a=M_a P",
+    "two_reflections": "S_a S_b=M_(a/b), not S_(ab)",
+    "geometric_reconstruction": "S_geom=M_shift M_(pi^(-2it)) S_R P S_beta",
+    "reconstruction_error": 2.5918417478740246e-15,
+    "projections": "E_plus/minus=(I+/-S_a)/2; these are reflection eigenspace projections and do not extract a Riemann factor from a Gaussian arithmetic sector.",
+    "checks": [
+      {
+        "factor": "R",
+        "involution_error": 4.47545209131181e-16,
+        "norm_squared_error": 3.552713678800501e-15,
+        "plus_projection_eigenspace_error": 2.237726045655905e-16,
+        "minus_projection_eigenspace_error": 2.2887833992611187e-16,
+        "projection_orthogonality_error": 1.5700924586837752e-16
+      },
+      {
+        "factor": "beta",
+        "involution_error": 2.2887833992611187e-16,
+        "norm_squared_error": 1.7763568394002505e-15,
+        "plus_projection_eigenspace_error": 2.220446049250313e-16,
+        "minus_projection_eigenspace_error": 1.2412670766236366e-16,
+        "projection_orthogonality_error": 2.482534153247273e-16
+      },
+      {
+        "factor": "geometric_twice",
+        "involution_error": 2.220446049250313e-16,
+        "norm_squared_error": 0.0,
+        "plus_projection_eigenspace_error": 2.2887833992611187e-16,
+        "minus_projection_eigenspace_error": 1.1102230246251565e-16,
+        "projection_orthogonality_error": 3.1401849173675503e-16
+      }
+    ]
+  },
+  "supplied_character_direct_sum": {
+    "scope": "Additional C^2 character bookkeeping; not a recovered decomposition of the scalar geometric representation.",
+    "operator": "D(t)=diag(c_R(t),c_beta(t)); det D(t)=c_R(t)c_beta(t)",
+    "character": "C=diag(1,-1); P_R=(I+C)/2; P_beta=(I-C)/2",
+    "compression": "P_R D P_R=c_R P_R and P_beta D P_beta=c_beta P_beta",
+    "limits": "The character involution and direct-sum sector structure are supplied. The scalar determinant alone neither reconstructs these summands nor provides an intrinsic factor-selection projection.",
+    "checks": [
+      {
+        "t": -20.0,
+        "determinant": {
+          "real": -0.8711501795197538,
+          "imag": 0.4910166644042752
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": -0.7194383194009,
+          "imag": 0.6945563365038206
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.9677775566904434,
+          "imag": 0.2518066733950384
+        }
+      },
+      {
+        "t": -8.0,
+        "determinant": {
+          "real": 0.5112245756853477,
+          "imag": -0.8594471672042072
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.8448647894014816,
+          "imag": -0.5349798946031433
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.8917025984011399,
+          "imag": -0.4526217803029984
+        }
+      },
+      {
+        "t": -2.0,
+        "determinant": {
+          "real": 0.8682204748225287,
+          "imag": 0.49617860403179675
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.33295236206039774,
+          "imag": 0.9429436486866019
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.7569445211673282,
+          "imag": -0.6534791441773519
+        }
+      },
+      {
+        "t": -1.0,
+        "determinant": {
+          "real": -0.49071813901156697,
+          "imag": 0.8713183735265912
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": -0.9235714911482664,
+          "imag": 0.3834262650603995
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.7872996330202181,
+          "imag": -0.616570586264241
+        }
+      },
+      {
+        "t": -0.25,
+        "determinant": {
+          "real": 0.09350548948143982,
+          "imag": -0.9956187641044317
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.2967766355123892,
+          "imag": -0.9549469245010145
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.9785133213272692,
+          "imag": -0.2061836074596535
+        }
+      },
+      {
+        "t": 0.0,
+        "determinant": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 1.0,
+          "imag": 0.0
+        },
+        "beta_character_compressed_factor": {
+          "real": 1.0,
+          "imag": 0.0
+        }
+      },
+      {
+        "t": 0.125,
+        "determinant": {
+          "real": 0.7203569722902651,
+          "imag": 0.6936035124426649
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.7891500862714539,
+          "imag": 0.6142004081224277
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.9944813272465403,
+          "imag": 0.1049137253077953
+        }
+      },
+      {
+        "t": 0.5,
+        "determinant": {
+          "real": -0.8797765524403122,
+          "imag": 0.4753874396492178
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": -0.6282556521195689,
+          "imag": 0.7780069637090757
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.922579330179814,
+          "imag": 0.3858074384002542
+        }
+      },
+      {
+        "t": 1.0,
+        "determinant": {
+          "real": -0.49071813901156697,
+          "imag": -0.8713183735265912
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": -0.9235714911482664,
+          "imag": -0.3834262650603995
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.7872996330202181,
+          "imag": 0.616570586264241
+        }
+      },
+      {
+        "t": 2.0,
+        "determinant": {
+          "real": 0.8682204748225287,
+          "imag": -0.49617860403179675
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.33295236206039774,
+          "imag": -0.9429436486866019
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.7569445211673282,
+          "imag": 0.6534791441773519
+        }
+      },
+      {
+        "t": 8.0,
+        "determinant": {
+          "real": 0.5112245756853477,
+          "imag": 0.8594471672042072
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": 0.8448647894014816,
+          "imag": 0.5349798946031433
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.8917025984011399,
+          "imag": 0.4526217803029984
+        }
+      },
+      {
+        "t": 20.0,
+        "determinant": {
+          "real": -0.8711501795197538,
+          "imag": -0.4910166644042752
+        },
+        "determinant_product_error": 0.0,
+        "R_character_compressed_factor": {
+          "real": -0.7194383194009,
+          "imag": -0.6945563365038206
+        },
+        "beta_character_compressed_factor": {
+          "real": 0.9677775566904434,
+          "imag": -0.2518066733950384
+        }
+      }
+    ]
+  },
+  "limits": [
+    "The gamma identity factors the existing geometric phase into Riemann and beta archimedean phases plus explicit elementary phases. It does not intrinsically select or remove the beta factor.",
+    "The arithmetic factors require separately supplied prime/norm data; this script does not derive that data from the geometric return.",
+    "No infinite Euler-product convergence is inferred from finite checks, especially from the formal finite phases on Re(s)=1/2.",
+    "Unit-modulus factors and reflection projections alone do not establish coherent-section transport, a positive arithmetic quotient, self-adjoint spectral realization, or a result about zeros."
+  ]
+}

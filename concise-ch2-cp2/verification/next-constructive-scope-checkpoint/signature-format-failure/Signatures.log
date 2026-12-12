@@ -1,0 +1,76 @@
+/private/tmp/CH2ConstructiveScopeDraft/Signatures.lean:2:0: error: Unknown option `pp.width`
+Concise.ConstructiveScopeDraft.removeRegister : Nat → List.{0} Nat → List.{0} Nat
+'Concise.ConstructiveScopeDraft.removeRegister' does not depend on any axioms
+Concise.ConstructiveScopeDraft.member : Nat → List.{0} Nat → Bool
+'Concise.ConstructiveScopeDraft.member' does not depend on any axioms
+Concise.ConstructiveScopeDraft.termRegisters : Drk.Logicality.NativeArithmetic.ATerm → List.{0} Nat
+'Concise.ConstructiveScopeDraft.termRegisters' does not depend on any axioms
+Concise.ConstructiveScopeDraft.formulaRegisters : Drk.Logicality.NativeArithmetic.NFormula → List.{0} Nat
+'Concise.ConstructiveScopeDraft.formulaRegisters' does not depend on any axioms
+Concise.ConstructiveScopeDraft.termClosed : Drk.Logicality.NativeArithmetic.ATerm → Bool
+'Concise.ConstructiveScopeDraft.termClosed' does not depend on any axioms
+Concise.ConstructiveScopeDraft.formulaClosed : Drk.Logicality.NativeArithmetic.NFormula → Bool
+'Concise.ConstructiveScopeDraft.formulaClosed' does not depend on any axioms
+Concise.ConstructiveScopeDraft.traceSupported : Drk.Logicality.NativeArithmetic.NFormula → Bool
+'Concise.ConstructiveScopeDraft.traceSupported' does not depend on any axioms
+Concise.ConstructiveScopeDraft.or_true_iff : ∀ (a b : Bool),
+  Iff (Eq.{1} (or a b) true) (Or (Eq.{1} a true) (Eq.{1} b true))
+'Concise.ConstructiveScopeDraft.or_true_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.mem_cons_iff : ∀ (i j : Nat) (xs : List.{0} Nat),
+  Iff (Membership.mem.{0, 0} (List.cons.{0} j xs) i) (Or (Eq.{1} i j) (Membership.mem.{0, 0} xs i))
+'Concise.ConstructiveScopeDraft.mem_cons_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.member_iff : ∀ (i : Nat) (xs : List.{0} Nat),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.member i xs) true) (Membership.mem.{0, 0} xs i)
+'Concise.ConstructiveScopeDraft.member_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.not_member_iff : ∀ (i : Nat) (xs : List.{0} Nat),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.member i xs) false) (i ∉ xs)
+'Concise.ConstructiveScopeDraft.not_member_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.mem_removeRegister : ∀ (i j : Nat) (xs : List.{0} Nat),
+  Iff (Membership.mem.{0, 0} (Concise.ConstructiveScopeDraft.removeRegister i xs) j)
+    (And (Ne.{1} j i) (Membership.mem.{0, 0} xs j))
+'Concise.ConstructiveScopeDraft.mem_removeRegister' does not depend on any axioms
+Concise.ConstructiveScopeDraft.isEmpty_iff : ∀ (xs : List.{0} Nat),
+  Iff (Eq.{1} (List.isEmpty.{0} xs) true) (∀ (i : Nat), i ∉ xs)
+'Concise.ConstructiveScopeDraft.isEmpty_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.termClosed_iff : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.termClosed a) true)
+    (∀ (i : Nat), i ∉ Concise.ConstructiveScopeDraft.termRegisters a)
+'Concise.ConstructiveScopeDraft.termClosed_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.formulaClosed_iff : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.formulaClosed φ) true)
+    (∀ (i : Nat), i ∉ Concise.ConstructiveScopeDraft.formulaRegisters φ)
+'Concise.ConstructiveScopeDraft.formulaClosed_iff' does not depend on any axioms
+Concise.ConstructiveScopeDraft.term_mem_legacy : ∀ (i : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Iff (Membership.mem.{0, 0} (Concise.ConstructiveScopeDraft.termRegisters a) i)
+    (Membership.mem.{0, 0} (Drk.Logicality.NativeArithmetic.termRegisters a) i)
+'Concise.ConstructiveScopeDraft.term_mem_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.formula_mem_legacy : ∀ (i : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Membership.mem.{0, 0} (Concise.ConstructiveScopeDraft.formulaRegisters φ) i)
+    (Membership.mem.{0, 0} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) i)
+'Concise.ConstructiveScopeDraft.formula_mem_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.member_term_legacy : ∀ (i : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveScopeDraft.member i (Concise.ConstructiveScopeDraft.termRegisters a))
+    (decide (Membership.mem.{0, 0} (Drk.Logicality.NativeArithmetic.termRegisters a) i))
+'Concise.ConstructiveScopeDraft.member_term_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.member_formula_legacy : ∀ (i : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScopeDraft.member i (Concise.ConstructiveScopeDraft.formulaRegisters φ))
+    (decide (Membership.mem.{0, 0} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) i))
+'Concise.ConstructiveScopeDraft.member_formula_legacy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.termClosed_legacy : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.termClosed a) true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.termRegisters a) EmptyCollection.emptyCollection.{0})
+'Concise.ConstructiveScopeDraft.termClosed_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.formulaClosed_legacy : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.formulaClosed φ) true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) EmptyCollection.emptyCollection.{0})
+'Concise.ConstructiveScopeDraft.formulaClosed_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.traceSupported_legacy : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScopeDraft.traceSupported φ) (Drk.Logicality.NativeArithmetic.traceSupported φ)
+'Concise.ConstructiveScopeDraft.traceSupported_legacy' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.ConstructiveScopeDraft.recognized_legacy : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Eq.{1} (Concise.ConstructiveScopeDraft.traceSupported φ) true) (Drk.Logicality.NativeArithmetic.TraceSupported φ)
+'Concise.ConstructiveScopeDraft.recognized_legacy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

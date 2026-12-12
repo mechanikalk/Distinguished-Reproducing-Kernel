@@ -1,0 +1,7 @@
+import Drk.Papers.NoFreeParameters.IntrinsicCompanionSelection
+
+#print axioms Drk.FPL.IntrinsicCompanionSelection.exists_det_one_unitary_fixing_coordinate_moving_vector
+#print axioms Drk.FPL.IntrinsicCompanionSelection.dimension_le_two_of_equivariant_transverse_response
+#print axioms Drk.FPL.IntrinsicCompanionSelection.dimension_eq_two_of_equivariant_transverse_response
+#print axioms Drk.FPL.IntrinsicCompanionSelection.output_fixed_of_allowed_presentation_symmetry
+#print axioms Drk.FPL.IntrinsicCompanionSelection.moved_response_excludes_actual_output

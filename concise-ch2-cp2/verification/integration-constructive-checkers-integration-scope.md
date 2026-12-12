@@ -1,0 +1,27 @@
+# Canonical constructive checker integration
+
+The three canonical sources are exact namespace/import rewrites of their frozen staging sources. Declaration syntax and proof bodies were not intentionally changed. `preservation-map.json` records the textual rewrite and source hashes; `compiled-preservation.json` independently compares every compiled owned declaration type and body after reversing those namespace changes and removing nonsemantic expression metadata symmetrically.
+
+- `CheckerLeafCore` becomes `Concise.OptionLeafCore` in `Concise/OptionLeafCore.lean`.
+- `CheckerConstructiveBridge` becomes `Concise.ConstructiveTreeChecker` in `Concise/ConstructiveTreeChecker.lean`.
+- `TraceInferenceConstructive` becomes `Concise.ConstructiveTraceChecker` in `Concise/ConstructiveTraceChecker.lean`.
+
+The Option leaf source imports only Init, compiles with LEAN_PATH unset, and is independently audited using only the private compiled core and pinned Lean. The tree and Trace modules deliberately continue to use the exact existing native syntax types. They import inherited modules and thereby Mathlib; empty axiom lists for executable definitions do not claim import independence. The universal equivalence proofs refer to the inherited implementations and retain the reported axioms.
+
+The new APIs preserve every AProof, NProof and TraceProof constructor, exact inferred Option result, exact substituted-body tests, and bounded proof guards. The list equality theorem quantifies arbitrary starting numerals. No accepted-fragment restriction, semantic truth premise or changed rejection behavior is introduced. `route-config.json` gives eleven per-entry-point executable dependency requirements/exclusions and empty axiom requirements. Public signatures and owned declaration inventory are separate so private/generated declarations are audited too.
+
+This integration does not modify `Drk` sources, `SolutionMembership.ProofMember`, any numeric checker, or any raw-code decoder. `ProofMember` still calls `checkTraceProofCode` at Concise/SolutionMembership.lean:22–25. Existing membership routes therefore retain their previous foundations. The new functions are verified equivalent tree-checking implementations awaiting a separately verified numeric interface. Nat, finite inductive syntax, structural recursion and Lean's kernel remain the substrate; this is not foundation-free mathematics.
+
+# Next exact numeric-codec step (plan only)
+
+Start at the lowest recursive decoder, `Drk/Papers/Logicality/ArithmeticCoding.lean:19–35`: the four literal/ref/add/multiply tags of `decodeATerm`. Its current executable closure reaches the standard three axioms through well-founded decrease proofs using `Nat.unpair_left_le`, `Nat.unpair_right_le` and their current sqrt/pairing support. The frozen dependency audit already found `Nat.pair` and `Nat.unpair` themselves have empty axiom lists. Replacing those numerical algorithms would be unnecessary for this first step.
+
+A bounded next module can define a structurally recursive `decodeATermFuel : Nat → Nat → Option ATerm` with exhaustion at zero, the exact existing tags/payloads at successor fuel, and a total wrapper `decodeATermConstructive n := decodeATermFuel (n + 1) n`. Prove the stronger universal equality `n < fuel → decodeATermFuel fuel n = decodeATerm n`, hence equality for every natural input. The recursive add/multiply payloads are strictly smaller than the parent when their tag occurs. Use the old numerical-bound lemmas initially only in this external compatibility proof; the executable decoder must have an independently empty axiom set and exclude the old decoder from its actual dependency graph. This reduces executable dependencies without pretending the compatibility proof is axiom-free.
+
+Then define `decodeEquationConstructive` with two independently total term wrappers and prove exact equality for every input (`ArithmeticCoding.lean:54–57`). This is the minimal useful leaf-codec checkpoint; it is not a full raw checker replacement.
+
+Subsequent layers are the unchanged five formula tags (`FormulaCoding.lean:22–45`), eight arithmetic-proof tags (`ArithmeticProofChecking.lean:157–186`), seven quantified-proof tags, and seven Trace tags plus trace-child lists (`TraceProofCoding.lean:36–80`). Every layer must preserve all natural inputs, including rejection, not merely prove decoding of its own encodings. Each lower syntactic layer must call its own total wrapper: code zero traverses Trace base → quantified equality proof → arithmetic reflexivity → literal zero without decreasing the code across those different types. One blindly decremented global fuel would reject valid zero codes.
+
+The current Trace encoder also has avoidable size-decrease dependencies (`TraceProofCoding.lean:15–32`); the demonstrated explicit structural-recursion annotations are the precise low-risk route to an equal encoder, but an encoder rewrite alone does not change raw-code acceptance. After all required decoder layers, compose nested exhaustive option cases with `Concise.ConstructiveTraceChecker.check` and prove Boolean equality to `checkTraceProofCode proofCode formulaCode` for both arbitrary numerical inputs. Only then can a separately verified membership bridge use the constructive raw checker without changing accepted formulas/proofs. Semantic soundness and geometric interpretation remain independent obligations.
+
+No numeric codec implementation is included in this checkpoint.

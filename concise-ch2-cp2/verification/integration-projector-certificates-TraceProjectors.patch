@@ -1,0 +1,66 @@
+--- TraceProjectors.before.lean
++++ Concise/TraceProjectors.lean
+@@ -1,4 +1,6 @@
+ import Concise.QuadranceSpread
++import Concise.TraceProjectorData
++import Concise.ProjectorCertificateSemantics
+ import Mathlib.LinearAlgebra.Matrix.Trace
+ import Mathlib.LinearAlgebra.Projectivization.Basic
+ 
+@@ -17,18 +19,6 @@
+ open HermitianCycles
+ open scoped Matrix
+ 
+-abbrev Operator := Matrix (Fin 3) (Fin 3) ℂ
+-
+-def dualRow (compact : Bool) (z : Homogeneous) : Homogeneous :=
+-  ![star (z 0), (if compact then 1 else -1) * star (z 1),
+-    (if compact then 1 else -1) * star (z 2)]
+-
+-def rankOne (compact : Bool) (z w : Homogeneous) : Operator :=
+-  Matrix.vecMulVec z (dualRow compact w)
+-
+-def projector (compact : Bool) (z : Homogeneous) : Operator :=
+-  (signedHermitian compact z z)⁻¹ • rankOne compact z z
+-
+ def centered (compact : Bool) (z : Homogeneous) : Operator :=
+   projector compact z - (1 / 3 : ℂ) • (1 : Operator)
+ 
+@@ -39,10 +29,6 @@
+ def SpecialUnitaryCondition (compact : Bool) (A : Operator) : Prop :=
+   Matrix.trace A = 0 ∧ ∀ x y : Homogeneous,
+     signedHermitian compact (A *ᵥ x) y + signedHermitian compact x (A *ᵥ y) = 0
+-
+-theorem dualRow_dot (compact : Bool) (x z : Homogeneous) :
+-    dualRow compact z ⬝ᵥ x = signedHermitian compact x z := by
+-  cases compact <;> simp [dualRow, dotProduct, Fin.sum_univ_three, signedHermitian] <;> ring
+ 
+ theorem dot_dualRow (compact : Bool) (x z : Homogeneous) :
+     x ⬝ᵥ dualRow compact z = signedHermitian compact x z := by
+@@ -61,9 +47,9 @@
+ theorem rankOne_mul (compact : Bool) (z w u v : Homogeneous) :
+     rankOne compact z w * rankOne compact u v =
+       signedHermitian compact u w • rankOne compact z v := by
+-  rw [rankOne, rankOne, Matrix.vecMulVec_mul_vecMulVec, dualRow_dot,
+-    Matrix.vecMulVec_smul]
+-  rfl
++  exact ProjectorCertificateSemantics.rankOne_of_accepted
++    ProjectorCertificateSemantics.code ProjectorCertificateSemantics.code_accepted
++    compact z w u v
+ 
+ theorem projector_action (compact : Bool) (z x : Homogeneous) :
+     projector compact z *ᵥ x =
+@@ -80,10 +66,9 @@
+ theorem projector_idempotent (compact : Bool) (z : Homogeneous)
+     (hz : signedHermitian compact z z ≠ 0) :
+     projector compact z * projector compact z = projector compact z := by
+-  apply Matrix.mulVec_injective
+-  funext x
+-  rw [← Matrix.mulVec_mulVec, projector_action, projector_action,
+-    QuadranceSpread.pairing_smul_left, div_mul_cancel₀ _ hz]
++  exact ProjectorCertificateSemantics.projector_idempotent_of_accepted
++    ProjectorCertificateSemantics.code ProjectorCertificateSemantics.code_accepted
++    compact z hz
+ 
+ theorem projector_trace (compact : Bool) (z : Homogeneous)
+     (hz : signedHermitian compact z z ≠ 0) :

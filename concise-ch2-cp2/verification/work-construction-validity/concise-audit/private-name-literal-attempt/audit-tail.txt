@@ -1,0 +1,123 @@
+end ConciseValidityAudit
+
+open Lean Elab Command ConciseValidityAudit in
+run_cmd do
+  unless Lean.versionString == "4.29.1" && Lean.githash == "f72c35b3f637c8c6571d353742168ab66cc22c00" do
+    throwError "Wrong validated toolchain"
+  let directory : System.FilePath := "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-construction-validity/concise-audit"
+  let env ← getEnv
+  let localModule (m : Name) :=
+    m.toString == "Concise" || m.toString.startsWith "Concise." ||
+    m.toString == "Drk" || m.toString.startsWith "Drk."
+  let mut names : Array Name := #[]
+  let mut localRows : Array Json := #[]
+  let mut inventory : Array Json := #[]
+  let mut allOwned : Array String := #[]
+  for (n,info) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    let mod := env.header.moduleNames[idx]!
+    if mod.toString == "Concise" || mod.toString.startsWith "Concise." then
+      allOwned := allOwned.push n.toString
+    if modules.contains mod then
+      names := names.push n
+      inventory := inventory.push <| Json.mkObj [("name",toJson n.toString),
+        ("module",toJson mod.toString),("kind",toJson (direct env n).kind)]
+    unless localModule mod do continue
+    let deps (e : Expr) := e.getUsedConstants.filterMap fun d => do
+      let i ← env.getModuleIdxFor? d
+      if localModule env.header.moduleNames[i]! then some d.toString else none
+    let body := info.value? (allowOpaque := true)
+    let bodyDeps := match body with | some e => deps e | none => #[]
+    localRows := localRows.push <| Json.mkObj [("name",toJson n.toString),("module",toJson mod.toString),
+      ("kind",toJson (direct env n).kind),("body_available",toJson body.isSome),
+      ("type_references",toJson (deps info.type)),("body_references",toJson bodyDeps)]
+  names := names.qsort Name.lt
+  unless names.size == 269 do throwError "Wrong nine-module owned count {names.size}"
+  unless allOwned.size == 4270 do throwError "Wrong complete candidate owned count {allOwned.size}"
+  for (n,m,k) in headers do
+    unless names.contains n do throwError "Missing source header {n}"
+    let some idx := env.getModuleIdxFor? n | throwError "Source owner missing {n}"
+    unless env.header.moduleNames[idx]! == m && (direct env n).kind == k do
+      throwError "Source header ownership/kind mismatch {n}"
+  for (root,required,forbidden,_,_) in specs do
+    unless names.contains root do throwError "Route root not owned {root}"
+    for n in required ++ forbidden do
+      unless env.contains n do throwError "Unresolved route constant {n}"
+  for (n,_,_) in headers do
+    if n.toString.startsWith "_private." then
+      let some info := env.find? n | throwError "Private signature missing"
+      logInfo m!"PRIVATE_SIGNATURE {n} : {info.type}"
+  IO.FS.writeFile (directory / "compiled-inventory.json") (Json.arr inventory).pretty
+  IO.FS.writeFile (directory / "local-references-raw.json") (Json.arr localRows).pretty
+  IO.FS.writeFile (directory / "all-owned-names.json") (Json.pretty <| toJson allOwned)
+  IO.FS.writeFile (directory / "imported-modules.json")
+    (Json.pretty <| toJson (env.header.moduleNames.map Name.toString))
+  let graph := buildGraph env names
+  let memo := collectAll graph
+  let mut rows : Array Json := #[]
+  for n in names do
+    let some idx := env.getModuleIdxFor? n | throwError "Missing owner {n}"
+    let moduleName := env.header.moduleNames[idx]!
+    let builtin := (← collectAxioms n).qsort Name.lt
+    let cached := sorted memo n
+    unless builtin == cached do throwError "Built-in/memo mismatch at {n}"
+    for ax in builtin do
+      unless #[``propext,``Classical.choice,``Quot.sound].contains ax do
+        throwError "Unexpected axiom {n}:{ax}"
+    let closure := reachable graph n
+    let oldReached := oldSuppliers.filter closure.contains
+    if moduleName == `Concise.IncidenceValidity then
+      unless oldReached.isEmpty do throwError "Old recipe validity in new bridge {n}:{oldReached}"
+      for fixed in fixedSuppliers do
+        if closure.contains fixed then throwError "Fixed coefficient certificate in generic bridge {n}:{fixed}"
+    let some info := env.find? n | throwError "Owned declaration missing"
+    let bodyRefs := match info.value? (allowOpaque := true) with
+      | some body => body.getUsedConstants.map Name.toString
+      | none => #[]
+    rows := rows.push <| Json.mkObj [("name",toJson n.toString),("module",toJson moduleName.toString),
+      ("kind",toJson (direct env n).kind),("builtin_axioms",toJson (builtin.map Name.toString)),
+      ("memoized_axioms",toJson (cached.map Name.toString)),("equal",toJson true),
+      ("type_references",toJson (info.type.getUsedConstants.map Name.toString)),("body_references",toJson bodyRefs),
+      ("full_imported_closure_count",toJson closure.size),("old_validity_suppliers_reached",toJson (oldReached.map Name.toString))]
+    IO.FS.writeFile (directory / "owned-audit-progress.json") (Json.arr rows).pretty
+  IO.FS.writeFile (directory / "owned-axioms.json") (Json.pretty <| Json.mkObj [
+    ("status",toJson "passed"),("owned_count",toJson names.size),("source_headers_checked",toJson headers.size),
+    ("full_graph_nodes",toJson graph.names.size),("full_graph_edges",toJson graph.edgeCount),
+    ("lean_version",toJson Lean.versionString),("lean_githash",toJson Lean.githash),
+    ("scope",toJson "Every declaration owned by the new bridge and eight affected modules, including private/generated; every root compared with built-in collectAxioms; full imported dependency policy. Old suppliers in preserved data-wrapper types/bodies are explicitly reported, not silently excluded."),
+    ("rows",Json.arr rows)])
+  let mut routes : Array Json := #[]
+  let mut allPassed := true
+  let mut enforced := 0
+  for (root,required,forbidden,group,diagnostic) in specs do
+    let closure := reachable graph root
+    let mut missing : Array String := #[]
+    let mut violations : Array Json := #[]
+    let mut paths : Array Json := #[]
+    for n in required do
+      let path := pathTo graph root n
+      if path.isEmpty then missing := missing.push n.toString
+      paths := paths.push <| Json.mkObj [("target",toJson n.toString),("path",toJson (path.map Name.toString))]
+    for n in forbidden do
+      if closure.contains n then
+        violations := violations.push <| Json.mkObj [("target",toJson n.toString),
+          ("path",toJson ((pathTo graph root n).map Name.toString))]
+    let passed := missing.isEmpty && violations.isEmpty
+    if !diagnostic then
+      allPassed := allPassed && passed
+      enforced := enforced + 1
+    routes := routes.push <| Json.mkObj [("root",toJson root.toString),("group",toJson group),
+      ("diagnostic_only",toJson diagnostic),("full_imported_closure_count",toJson closure.size),
+      ("required_paths",Json.arr paths),("required_missing",toJson missing),
+      ("forbidden",toJson (forbidden.map Name.toString)),("forbidden_found",Json.arr violations),
+      ("all_listed_suppliers_absent",toJson passed)]
+  IO.FS.writeFile (directory / "routes.json") (Json.pretty <| Json.mkObj [
+    ("status",toJson (if allPassed then "passed" else "failed")),("route_count",toJson routes.size),
+    ("enforced_route_count",toJson enforced),("diagnostic_route_count",toJson (routes.size-enforced)),
+    ("scope",toJson "Full imported checked-kernel type/body dependencies; every old affected main-gate exclusion retained. Conditional frame transports retain their Valid premise. Seven data wrappers are diagnostic and cannot be reported as supplier-free unless their explicit lists are empty."),
+    ("rows",Json.arr routes)])
+  unless allPassed do throwError "Full imported enforced route audit failed; see routes.json"
+  logInfo m!"All {names.size} owned declarations builtin/memo audited; {headers.size} source signatures; {enforced} enforced full imported routes and {routes.size-enforced} diagnostics checked"
+
+set_option pp.universes true
+set_option format.width 140

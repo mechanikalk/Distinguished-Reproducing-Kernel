@@ -1,0 +1,199 @@
+/private/tmp/CH2RadialMomentIntegration/Audit.lean:88:0: error: Incomplete owned inventory
+Concise.RadialMoment.rho : Concise.HermitianCycles.Affine → Real
+Concise.RadialMoment.moment : Bool → Concise.HermitianCycles.Affine → Complex
+Concise.RadialMoment.compactRadius : Concise.HermitianCycles.Affine → Real
+Concise.RadialMoment.origin : Concise.SignedMetricReadout.Ball
+Concise.RadialMoment.noncompactRadius : Concise.SignedMetricReadout.Ball → Real
+Concise.RadialMoment.energy_eq : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy u) (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)
+Concise.RadialMoment.energy_coordinates : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy u) (HAdd.hAdd.{0, 0, 0} (Complex.normSq (u 0)) (Complex.normSq (u 1)))
+Concise.RadialMoment.origin_modulus : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.SignedMetricReadout.affineModulus compact 0 u)
+    ↑(HDiv.hDiv.{0, 0, 0} 1
+        (HAdd.hAdd.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMoment.realSign compact)
+            (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2))))
+Concise.RadialMoment.radial_affine_formula : ∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialMoment.moment compact u)
+    ↑(HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)
+        (HAdd.hAdd.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMoment.realSign compact)
+            (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2))))
+Concise.RadialMoment.compact_radial_cos_sq : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Real.cos (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)) 2)
+    (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)))
+Concise.RadialMoment.compact_radial_moment : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialMoment.moment true u)
+    ↑(HPow.hPow.{0, 0, 0} (Real.sin (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)) 2)
+Concise.RadialMoment.noncompact_radial_cosh_sq : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Real.cosh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2)) 2)
+    (HDiv.hDiv.{0, 0, 0} 1 (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho ↑u) 2)))
+Concise.RadialMoment.noncompact_radial_moment : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1} (Concise.RadialMoment.moment false ↑u)
+    ↑(HPow.hPow.{0, 0, 0} (Real.sinh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2)) 2)
+Concise.RadialMoment.compactRadius_eq_arctan : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialMoment.compactRadius u) (HMul.hMul.{0, 0, 0} 2 (Real.arctan (Concise.RadialMoment.rho u)))
+Concise.RadialMoment.rho_eq_tan_radius : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.RadialMoment.rho u) (Real.tan (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2))
+Concise.RadialMoment.noncompactRadius_nonneg : ∀ (u : Concise.SignedMetricReadout.Ball),
+  LE.le.{0} 0 (Concise.RadialMoment.noncompactRadius u)
+Concise.RadialMoment.rho_eq_tanh_radius : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1} (Concise.RadialMoment.rho ↑u) (Real.tanh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2))
+Concise.RadialMoment.compactRadialMetric : MetricSpace.{0} Concise.CompactProjectionOptimality.Ray
+Concise.RadialMoment.compactRadius_actual_dist : ∀ (u : Concise.HermitianCycles.Affine),
+  Eq.{1} (dist.{0} (Concise.SignedMetricReadout.compactPoint 0) (Concise.SignedMetricReadout.compactPoint u))
+    (Concise.RadialMoment.compactRadius u)
+Concise.RadialMoment.noncompactRadius_actual_dist : ∀ (u : Concise.SignedMetricReadout.Ball),
+  Eq.{1}
+    (dist.{0} (Concise.HyperbolicMetric.affinePoint ↑Concise.RadialMoment.origin ⋯)
+      (Concise.HyperbolicMetric.affinePoint ↑u ⋯))
+    (Concise.RadialMoment.noncompactRadius u)
+Concise.RadialMoment.radialLift : Concise.HermitianCycles.Affine → Real → Real → Concise.HermitianCycles.Homogeneous
+Concise.RadialMoment.radialLift_pairing : ∀ (compact : Bool) (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (a b c d : Real),
+      Eq.{1}
+        (Concise.HermitianCycles.signedHermitian compact (Concise.RadialMoment.radialLift v a b)
+          (Concise.RadialMoment.radialLift v c d))
+        ↑(HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a c)
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMoment.realSign compact) b) d))
+Concise.RadialMoment.compactLift : Concise.HermitianCycles.Affine → Real → Concise.HermitianCycles.Homogeneous
+Concise.RadialMoment.hyperbolicLift : Concise.HermitianCycles.Affine → Real → Concise.HermitianCycles.Homogeneous
+Concise.RadialMoment.compactLift_pairing : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (s t : Real),
+      Eq.{1}
+        (Concise.HermitianCycles.signedHermitian true (Concise.RadialMoment.compactLift v s)
+          (Concise.RadialMoment.compactLift v t))
+        ↑(Real.cos (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} s t) 2))
+Concise.RadialMoment.hyperbolicLift_pairing : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (s t : Real),
+      Eq.{1}
+        (Concise.HermitianCycles.signedHermitian false (Concise.RadialMoment.hyperbolicLift v s)
+          (Concise.RadialMoment.hyperbolicLift v t))
+        ↑(Real.cosh (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} s t) 2))
+Concise.RadialMoment.compactLift_unit : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real),
+      Eq.{1}
+        (Concise.HermitianCycles.signedHermitian true (Concise.RadialMoment.compactLift v t)
+          (Concise.RadialMoment.compactLift v t))
+        1
+Concise.RadialMoment.hyperbolicLift_unit : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real),
+      Eq.{1}
+        (Concise.HermitianCycles.signedHermitian false (Concise.RadialMoment.hyperbolicLift v t)
+          (Concise.RadialMoment.hyperbolicLift v t))
+        1
+Concise.RadialMoment.compactLift_nonzero : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 → ∀ (t : Real), Ne.{1} (Concise.RadialMoment.compactLift v t) 0
+Concise.RadialMoment.hyperbolicLift_positive : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real), Concise.HyperbolicPositiveCone.Positive (Concise.RadialMoment.hyperbolicLift v t)
+Concise.RadialMoment.compactCurve : (v : Concise.HermitianCycles.Affine) →
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 → Real → Concise.CompactProjectionOptimality.Ray
+Concise.RadialMoment.hyperbolicCurve : (v : Concise.HermitianCycles.Affine) →
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 → Real → Concise.HyperbolicMetric.PositiveRay
+Concise.RadialMoment.compactLift_energy : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real), Eq.{1} (Concise.CompactProjectionOptimality.energy (Concise.RadialMoment.compactLift v t)) 1
+Concise.RadialMoment.hyperbolicLift_energy : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real), Eq.{1} (Concise.HyperbolicPositiveCone.energy (Concise.RadialMoment.hyperbolicLift v t)) 1
+Concise.RadialMoment.compactCurve_overlap : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (s t : Real),
+  Eq.{1}
+    (Concise.CompactProjectionOptimality.overlap (Concise.RadialMoment.compactCurve v hv s)
+      (Concise.RadialMoment.compactCurve v hv t))
+    (HPow.hPow.{0, 0, 0} (Real.cos (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} s t) 2)) 2)
+Concise.RadialMoment.hyperbolicCurve_overlap : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (s t : Real),
+  Eq.{1}
+    (Concise.HyperbolicMetric.rayOverlap ↑(Concise.RadialMoment.hyperbolicCurve v hv s)
+      ↑(Concise.RadialMoment.hyperbolicCurve v hv t))
+    (HPow.hPow.{0, 0, 0} (Real.cosh (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} s t) 2)) 2)
+Concise.RadialMoment.compactCurve_distance : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (s t : Real),
+  Membership.mem.{0, 0} (Set.Icc.{0} 0 Real.pi) s →
+    Membership.mem.{0, 0} (Set.Icc.{0} 0 Real.pi) t →
+      Eq.{1} (dist.{0} (Concise.RadialMoment.compactCurve v hv s) (Concise.RadialMoment.compactCurve v hv t))
+        (abs.{0} (HSub.hSub.{0, 0, 0} s t))
+Concise.RadialMoment.hyperbolicCurve_distance : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (s t : Real),
+  Eq.{1} (dist.{0} (Concise.RadialMoment.hyperbolicCurve v hv s) (Concise.RadialMoment.hyperbolicCurve v hv t))
+    (abs.{0} (HSub.hSub.{0, 0, 0} s t))
+Concise.RadialMoment.energy_smul : ∀ (a : Complex) (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy (HSMul.hSMul.{0, 0, 0} a v))
+    (HMul.hMul.{0, 0, 0} (Complex.normSq a) (Concise.AffineStabilizerMoment.energy v))
+Concise.RadialMoment.compactCurve_affine : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (t : Real),
+  Membership.mem.{0, 0} (Set.Ico.{0} 0 Real.pi) t →
+    Eq.{1} (Concise.RadialMoment.compactCurve v hv t)
+      (Concise.SignedMetricReadout.compactPoint (HSMul.hSMul.{0, 0, 0} (↑(Real.tan (HDiv.hDiv.{0, 0, 0} t 2))) v))
+Concise.RadialMoment.hyperbolicCurve_ball : ∀ (v : Concise.HermitianCycles.Affine),
+  Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1 →
+    ∀ (t : Real),
+      LT.lt.{0}
+        (HAdd.hAdd.{0, 0, 0} (Complex.normSq (HSMul.hSMul.{0, 0, 0} (↑(Real.tanh (HDiv.hDiv.{0, 0, 0} t 2))) v 0))
+          (Complex.normSq (HSMul.hSMul.{0, 0, 0} (↑(Real.tanh (HDiv.hDiv.{0, 0, 0} t 2))) v 1)))
+        1
+Concise.RadialMoment.hyperbolicCurve_affine : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1) (t : Real),
+  Eq.{1} (Concise.RadialMoment.hyperbolicCurve v hv t)
+    (Concise.HyperbolicMetric.affinePoint (HSMul.hSMul.{0, 0, 0} (↑(Real.tanh (HDiv.hDiv.{0, 0, 0} t 2))) v) ⋯)
+Concise.RadialMoment.exists_unit_direction : ∀ (u : Concise.HermitianCycles.Affine),
+  ∃ v,
+    And (Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1)
+      (Eq.{1} u (HSMul.hSMul.{0, 0, 0} (↑(Concise.RadialMoment.rho u)) v))
+Concise.RadialMoment.compactRadius_mem : ∀ (u : Concise.HermitianCycles.Affine),
+  Membership.mem.{0, 0} (Set.Ico.{0} 0 Real.pi) (Concise.RadialMoment.compactRadius u)
+Concise.RadialMoment.compactCurve_zero : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1),
+  Eq.{1} (Concise.RadialMoment.compactCurve v hv 0) (Concise.SignedMetricReadout.compactPoint 0)
+Concise.RadialMoment.hyperbolicCurve_zero : ∀ (v : Concise.HermitianCycles.Affine)
+  (hv : Eq.{1} (Concise.AffineStabilizerMoment.energy v) 1),
+  Eq.{1} (Concise.RadialMoment.hyperbolicCurve v hv 0)
+    (Concise.HyperbolicMetric.affinePoint ↑Concise.RadialMoment.origin ⋯)
+Concise.RadialMoment.compact_radial_geodesic : ∀ (u : Concise.HermitianCycles.Affine),
+  ∃ γ,
+    And (Eq.{1} (γ 0) (Concise.SignedMetricReadout.compactPoint 0))
+      (And (Eq.{1} (γ (Concise.RadialMoment.compactRadius u)) (Concise.SignedMetricReadout.compactPoint u))
+        (Isometry.{0, 0} fun t => γ ↑t))
+Concise.RadialMoment.hyperbolic_radial_geodesic : ∀ (u : Concise.SignedMetricReadout.Ball),
+  ∃ γ,
+    And (Eq.{1} (γ 0) (Concise.HyperbolicMetric.affinePoint ↑Concise.RadialMoment.origin ⋯))
+      (And (Eq.{1} (γ (Concise.RadialMoment.noncompactRadius u)) (Concise.HyperbolicMetric.affinePoint ↑u ⋯))
+        (Isometry.{0, 0} γ))
+Concise.RadialMoment.radial_moment_forms : And
+  (∀ (compact : Bool) (u : Concise.HermitianCycles.Affine),
+    Concise.AffineStabilizerMoment.Physical compact u →
+      Eq.{1} (Concise.RadialMoment.moment compact u)
+        ↑(HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)
+            (HAdd.hAdd.{0, 0, 0} 1
+              (HMul.hMul.{0, 0, 0} (Concise.AffineStabilizerMoment.realSign compact)
+                (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)))))
+  (And
+    (∀ (u : Concise.HermitianCycles.Affine),
+      And
+        (Eq.{1} (Concise.RadialMoment.moment true u)
+          ↑(HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2)
+              (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho u) 2))))
+        (And
+          (Eq.{1} (Concise.RadialMoment.moment true u)
+            ↑(HPow.hPow.{0, 0, 0} (Real.sin (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)) 2))
+          (Eq.{1} (Concise.RadialMoment.rho u)
+            (Real.tan (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.compactRadius u) 2)))))
+    (∀ (u : Concise.SignedMetricReadout.Ball),
+      And
+        (Eq.{1} (Concise.RadialMoment.moment false ↑u)
+          ↑(HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho ↑u) 2)
+              (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Concise.RadialMoment.rho ↑u) 2))))
+        (And
+          (Eq.{1} (Concise.RadialMoment.moment false ↑u)
+            ↑(HPow.hPow.{0, 0, 0} (Real.sinh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2)) 2))
+          (Eq.{1} (Concise.RadialMoment.rho ↑u)
+            (Real.tanh (HDiv.hDiv.{0, 0, 0} (Concise.RadialMoment.noncompactRadius u) 2))))))
+Exported 75 declarations

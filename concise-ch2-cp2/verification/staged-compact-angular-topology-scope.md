@@ -1,0 +1,31 @@
+Read-only scope review of `/private/tmp/CompactAngularDistance.lean`, SHA256 `39fd6f403f748c3ae1ae8207cf18842b9f2aa8c3a31390596afd4624f45e87cc`.
+
+No mathematical defect was found in the stated angular metric or attained-distance results. Phase alignment uses the actual compact Hermitian pairing with its correct linear slot; the real inner-product angle triangle inequality then proves the quotient triangle inequality. Complex Cauchy–Schwarz equality proves separation of actual projective rays. The phase-minimum theorem really minimizes over unit complex representative phases. The point-to-line infimum is an actual `Metric.infDist`, with nonemptiness proved for the actual polar projective subspace. The zero-projection case is retained: every incident ray has overlap zero and attains angular distance π/2. Neither uniqueness of the minimizer nor a nonzero projected vector is silently required.
+
+The metric's topology is supplied by its constructor. Under the current `CompactProjectionOptimality` imports, `#synth TopologicalSpace CompactProjectionOptimality.Ray` fails: `Projectivization` is a definition wrapping a quotient, and no dedicated projectivization topology instance was found in pinned Mathlib. Evidence is `/private/tmp/AngularTopologyProbe.lean` and `/private/tmp/AngularTopologyProbe.log`. Thus the local `MetricSpace Ray := angularMetric` does not silently replace an already inferred Ray topology here. It provides the angular metric topology. A natural coinduced topology exists after explicitly unfolding the quotient representation, but equality with this topology has not been proved. The current `Metric.infDist` theorems are correctly about the supplied angular metric on the underlying ray quotient.
+
+The next bounded topology bridge is viable without defining a Riemannian metric:
+
+1. Keep the two topologies explicit, preferably on separate type aliases. Define the natural topology from the quotient of nonzero homogeneous vectors by nonzero complex scaling.
+2. Prove continuity of the nonzero-vector projection into the angular metric. The pulled-back distance is `arccos (‖h(x,y)‖ / (‖feature x‖ * ‖feature y‖))`; its denominator is nonzero on this domain. Continuous pair distances suffice for continuity of the projection.
+3. Map the Euclidean unit sphere continuously and surjectively to the natural projective quotient. Normalization of each nonzero representative proves surjectivity. Finite-dimensional sphere compactness makes the natural quotient compact.
+4. Quotient continuity gives a continuous identity from the natural compact quotient to the angular Hausdorff metric space. The compact-to-Hausdorff homeomorphism theorem identifies the two topologies. Only then use `MetricSpace.replaceTopology` or `MetricSpace.ofDistTopology` to preserve the intended topology definitionally.
+
+A separate useful metric-geodesic step is explicit: normalize and phase-align endpoint lifts to unit vectors u,v with inner product cos θ, where 0≤θ≤π/2. For θ>0 set w=(v−cos θ·u)/sin θ and prove w unit and orthogonal to u. The ray path γ(t)=[cos t·u+sin t·w], 0≤t≤θ, has overlap cos²(s−t), hence angular distance |s−t|. This constructs an isometric interval; θ=0 uses the constant path. These calculations would establish a minimizing path for the constructed metric. They would still not identify the source's normalized Riemannian Fubini–Study metric.
+
+That final identification requires actual projective charts/tangent data, the normalized FS tangent norm, and equality of angular distance with the infimum of C¹ path lengths. The normalization must match the affine tensor from ∂∂̄log(1+‖u‖²), with no unnoticed factor of 2. A concrete route is to prove that the horizontal unit-lift norm equals that affine tensor, prove the length lower bound for arbitrary C¹ paths, and show the explicit aligned great-circle path attains it. Pinned Mathlib defines the required `Manifold.riemannianEDist`/`IsRiemannianManifold` interface but no dedicated FS/projective Riemannian implementation was found. Consequently CDI's Riemannian FS claims are not yet whole-statement consequences of the angular draft.
+
+Primary local sources were inspected at Mathlib revision `5e932f97dd25535344f80f9dd8da3aab83df0fe6` (`v4.29.1` in the separate copy's `lake-manifest.json`). Paths below are relative to `/Users/socrates/projects/physics/fpl/concise-ch2-cp2/.lake/packages/mathlib/`:
+
+- `Mathlib/LinearAlgebra/Projectivization/Basic.lean:42–65`: actual setoid, quotient definition, and representative map.
+- `Mathlib/Topology/Constructions.lean:53–59,680–705`: coinduced quotient topology, quotient-map property, and continuous quotient lifts.
+- `Mathlib/Topology/MetricSpace/Pseudo/Defs.lean:126–140`: default metric uniformity/topology is `UniformSpace.ofDist`.
+- `Mathlib/Topology/MetricSpace/Defs.lean:70–79,156–162`: compatible preexisting topology constructors.
+- `Mathlib/Analysis/Normed/Lp/PiLp.lean:501–519`: continuity and homeomorphism between finite PiLp and coordinate functions.
+- `Mathlib/Topology/MetricSpace/Pseudo/Constructions.lean:241–245`: `continuous_iff_continuous_dist`.
+- `Mathlib/Topology/MetricSpace/ProperSpace.lean:45–58` and `Mathlib/Analysis/Normed/Module/FiniteDimension.lean:566–578`: compact spheres and finite-dimensional properness.
+- `Mathlib/Topology/Homeomorph/Lemmas.lean:492–495` and `Mathlib/Topology/Separation/Hausdorff.lean:673–676`: compact-to-Hausdorff homeomorphism/quotient criteria.
+- `Mathlib/Geometry/Manifold/Riemannian/Basic.lean:15–27,73–85`: exact Riemannian manifold distance requirement.
+- `Mathlib/Geometry/Manifold/Riemannian/PathELength.lean:206–218`: path-length infimum and upper bound by an explicit C¹ path.
+
+The selected manuscript comparison is `/Users/socrates/projects/physics/fpl/concise-ch2-cp2/algebraic/compact-dual-invariants/tex/main.tex:300–327` (normalized FS distance readout), `:347–361` (affine metric tensor), and `:4189–4237` (point-to-polar-line FS sine-square corollary). The angular draft supplies the metric analogue with an attained minimum; the topology and Riemannian identification above remain explicit missing bridges. No main sources, Lake artifacts, or ledgers were modified by this review.

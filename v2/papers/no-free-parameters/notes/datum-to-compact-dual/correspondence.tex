@@ -1,0 +1,58 @@
+\appendixpage{E}{Proofs and source correspondence}{app:lean}
+\running{Appendix E\enspace /\enspace Verification}
+
+\topic{The short proof on \pageof{sec:pair}}
+The companion file \checkname{AnchorBound.lean} uses the matrix
+\checkname{CommutatorSelection.tangentGenerator} from the DRK library.
+It takes $\lambda$ to be the trace of the pair block and proves the
+following statements in the namespace \checkname{Drk.FPL.AnchorBound}.
+
+{\small\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+\thead{Declaration} & \thead{What it establishes}\\
+\midrule
+\checkname{anchor_reading} & $u^\dagger Qu=2\lambda$ for a unit anchor.\\
+\checkname{shift_le_half} & If $Q^\dagger Q=I$, then $|\lambda|\le 1/2$.\\
+\checkname{no_perpendicular_unit} & A unit vector missed by both readings is impossible.\\
+\checkname{of_admitted_state} & Admission supplies the exact event for those tests.\\
+\checkname{dimension_of_no_perpendicular_unit} & The two readings together are injective, so $n\le2$.\\
+\checkname{dimension_le_two} & The upper bound follows from admission and a unit anchor in the specified family.\\
+\bottomrule
+\end{tabularx}\par}
+This proof leaves frame phase unrestricted. A separate proof by the
+trace-shifted quadratic also dispenses with the unit anchor, in
+\checkname{ConstructedSelection.dimension_le_two_of_exact_event}.
+
+\topic{Related results in the DRK library}
+The first entry below is in \checkname{Drk.DRK}. The remaining entries
+are in \checkname{Drk.FPL}. The files live under \checkname{Drk/Papers}
+in the \checkname{v2} tree.
+
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{.235\linewidth}L@{}}
+\toprule
+\thead{Step} & \thead{Declaration}\\
+\midrule
+Predecessor & \checkname{ClosureProposal.AdmittedDomain.prior}\\
+Four families & \checkname{ConstructedCandidateExclusion.compact_four_family_certificate}\\
+Pair action & \checkname{CommutatorSelection.double_commutator_tangent}\\
+Unitary return & \checkname{ActualGeneratedCarrier.unitary_of_actual_output}\\
+Branch iff $n=2$ & \checkname{ConstructedSelection.unit_trace_branch_iff_dimension_two}\\
+Recovered frame & \checkname{SelectedGeneratorIdentification.selected_admitted_identification}\\
+Four steps & \checkname{SuccessiveReturnEvaluation.actual_four_successors}\\
+Dual identity & \checkname{KernelCompactDuality.dual_kernel}\\
+Iterated transport & \checkname{ConstructedDualReturn.recursive_dual_return}\\
+\bottomrule
+\end{tabularx}\par}
+The checks concern these declarations. Appendices C and D give separate
+analytic arguments. Dual transport preserves the two kernels and acts
+on each section family. Each state retains its own content.
+
+\topic{Sources and reproducibility}
+K.~J. Kreder III, \emph{Dimension selection and recurrent unitary dynamics in a
+reproducing-kernel model}, working manuscript, 2026, Sections 2--5 and
+Appendices A--C. See also the earlier explanatory note by the same author,
+\emph{Why Exact Return Selects the Complex Dual Pair}, 2026.
+
+The build guide explains how to check the proofs against the local Lean library.

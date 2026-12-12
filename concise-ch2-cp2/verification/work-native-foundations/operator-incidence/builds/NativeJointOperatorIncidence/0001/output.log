@@ -1,0 +1,130 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/operator-incidence/NativeJointOperatorIncidence.lean:72:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (scalarGroup G J).add ((scalarGroup G J).add ?a ?b) ((scalarGroup G J).add ?c ?d)
+in the target expression
+  add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))) =
+    add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+x y : Scalar G J
+p q : SignedPolynomial
+⊢ add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))) =
+    add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/operator-incidence/NativeJointOperatorIncidence.lean:81:69: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  neg ?G ?J (neg ?G ?J ?a)
+in the target expression
+  add G J
+      (add G J
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+      (add G J
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst)))) =
+    add G J
+      (add G J
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))))
+      (add G J
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))))
+
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+x y : Scalar G J
+p q : SignedPolynomial
+⊢ add G J
+      (add G J
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+      (add G J
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst)))) =
+    add G J
+      (add G J
+        (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+          (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))))
+      (add G J
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+            (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+        (neg G J
+          (mul G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+            (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/operator-incidence/NativeJointOperatorIncidence.lean:150:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (scalarGroup G J).add ((scalarGroup G J).add ?a ?b) ((scalarGroup G J).add ?c ?d)
+in the target expression
+  add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))) =
+    add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+x y : Scalar G J
+p q : SignedPolynomial
+h :
+  (NativeJointOperatorCubic.interpretation G J).add
+      (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+      (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd) =
+    (NativeJointOperatorCubic.interpretation G J).add
+      (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+      (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst)
+he :
+  add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.fst)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd))) =
+    add G J
+      (add G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd)
+        (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.fst))
+      (add G J (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y p.snd))
+        (neg G J (PolynomialSemanticsCore.evaluate (NativeJointOperatorCubic.interpretation G J) x y q.snd)))
+⊢ value G J x y p = value G J x y q

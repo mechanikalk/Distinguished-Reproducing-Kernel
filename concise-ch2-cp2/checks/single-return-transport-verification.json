@@ -1,0 +1,34 @@
+{
+  "verified_at_utc": "2026-10-04T23:26:13.152073+00:00",
+  "command": "python3 scripts/check_carried_anchor_transport.py",
+  "exit_code": 0,
+  "lean_files_changed_this_correction": false,
+  "unchanged_lean_baseline": "checks/carried-anchor-transport-verification.json",
+  "unchanged_baseline_checks": {
+    "check_files": 63,
+    "theorem_dependency_reports": 777
+  },
+  "focused_regression": {
+    "frames": 2,
+    "full_carrier_returns": 6,
+    "chart_changes": 6,
+    "weighted_kernel_pairs": 216,
+    "section_values": 216,
+    "fixed_anchor_values": 36,
+    "rejected_reseeding_mismatch": 1,
+    "shared_return_cases": 8,
+    "shared_kernel_pairs": 16,
+    "passive_frame_cases": 4
+  },
+  "correction": "Construct the represented return once, apply it to every section and carried component, and transport local source/successor frames. Do not reseed a new physical return from every input item.",
+  "calculated_fix": "One shared quarter return sends e1 to -e2 and i e1 to -i e2, preserving the nonreal kernel comparison that independent reseeding conjugated.",
+  "local_return": "L_w(G)=C_(phi_G(w)) G C_w^(-1), reassembling to the same G at every anchor.",
+  "formal_scope": "Existing Lean already supplies a common function/section action, all-pairs covariance, and composition. The general projective formula is not yet packaged as a canonical-RKHS continuous linear equivalence. No new conditional wrapper or datum axiom was added.",
+  "remaining_scope": "Identification with the complete reproductive successor and unconditional dimension selection are not established by this correction.",
+  "sha256": {
+    "scripts/check_carried_anchor_transport.py": "f2e82cb4de085bffd4cd35e337e09ce02ab98b8fb7ee327615004803d62e2efa",
+    "papers/no-free-parameters/lean.md": "c1434634dd939764a91b1456f3b1c54c94c7d4b8368b80476ff9b48fc44e39a8",
+    "docs/formalization-policy.md": "55816c3d7beecd609f617ad5bc9e96ca92e37f65d4ce3aee4c202c3ca19c842e",
+    "checks/single-return-transport-check.log": "4badd96f07a2631d145142d5ada29008d0fb0c308fd0b268f9d9435ec98daf97"
+  }
+}

@@ -1,0 +1,66 @@
+theorem Concise.NativeJointScalarReflectionCore.reify.induct : ∀ {Γ : List Concise.NativeJointSyntax.Ty}
+  (motive : Concise.NativeJointScalarReflectionCore.ScalarTerm Γ → Prop),
+  motive Concise.NativeJointElaboration.TypedTerm.zero →
+    motive Concise.NativeJointElaboration.TypedTerm.one →
+      (∀ (t : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+          motive t → motive t.neg) →
+        (∀ (s t : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+            motive s → motive t → motive (s.add t)) →
+          (∀ (s t : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+              motive s → motive t → motive (s.mul t)) →
+            (∀ (t : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                motive t → motive t.inv) →
+              (∀ (t : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                  motive t → motive t.star) →
+                (∀ (t : Concise.NativeJointScalarReflectionCore.ScalarTerm Γ),
+                    (t = Concise.NativeJointElaboration.TypedTerm.zero → False) →
+                      (t = Concise.NativeJointElaboration.TypedTerm.one → False) →
+                        (∀ (t_1 : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                            t = t_1.neg → False) →
+                          (∀ (s t_1 : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                              t = s.add t_1 → False) →
+                            (∀ (s t_1 : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                                t = s.mul t_1 → False) →
+                              (∀ (t_1 : Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                                  t = t_1.inv → False) →
+                                (∀
+                                    (t_1 :
+                                      Concise.NativeJointElaboration.TypedTerm Γ Concise.NativeJointSyntax.Ty.scalar),
+                                    t = t_1.star → False) →
+                                  motive t) →
+                  ∀ (a : Concise.NativeJointScalarReflectionCore.ScalarTerm Γ), motive a :=
+fun {Γ} motive case1 case2 case3 case4 case5 case6 case7 case8 a =>
+  WellFounded.fix Concise.NativeJointScalarReflectionCore.reify._proof_1
+    (fun x a =>
+      Eq.mpr (Eq.refl (motive x))
+        (Concise.NativeJointScalarReflectionCore.reify.match_1.splitter
+          (fun x_1 =>
+            x = x_1 →
+              (∀ (y : Concise.NativeJointScalarReflectionCore.ScalarTerm Γ),
+                  (invImage (fun x => x) sizeOfWFRel).1 y x_1 → motive y) →
+                motive x_1)
+          x
+          (Function.const Unit fun x x_1 =>
+            Eq.mpr (Eq.refl (motive Concise.NativeJointElaboration.TypedTerm.zero)) case1)
+          (Function.const Unit fun x x_1 =>
+            Eq.mpr (Eq.refl (motive Concise.NativeJointElaboration.TypedTerm.one)) case2)
+          (fun t x x_1 =>
+            Eq.mpr (Eq.refl (motive t.neg))
+              (case3 t (id (x_1 t (Concise.NativeJointScalarReflectionCore.reify._proof_2 t)))))
+          (fun s t x x_1 =>
+            Eq.mpr (Eq.refl (motive (s.add t)))
+              (case4 s t (id (x_1 s (Concise.NativeJointScalarReflectionCore.reify._proof_3 s t)))
+                (id (x_1 t (Concise.NativeJointScalarReflectionCore.reify._proof_4 s t)))))
+          (fun s t x x_1 =>
+            Eq.mpr (Eq.refl (motive (s.mul t)))
+              (case5 s t (id (x_1 s (Concise.NativeJointScalarReflectionCore.reify._proof_5 s t)))
+                (id (x_1 t (Concise.NativeJointScalarReflectionCore.reify._proof_6 s t)))))
+          (fun t x x_1 =>
+            Eq.mpr (Eq.refl (motive t.inv))
+              (case6 t (id (x_1 t (Concise.NativeJointScalarReflectionCore.reify._proof_7 t)))))
+          (fun t x x_1 =>
+            Eq.mpr (Eq.refl (motive t.star))
+              (case7 t (id (x_1 t (Concise.NativeJointScalarReflectionCore.reify._proof_8 t)))))
+          (fun t x_1 x_2 x_3 x_4 x_5 x_6 x_7 x x_8 => Eq.mpr (Eq.refl (motive t)) (case8 t x_1 x_2 x_3 x_4 x_5 x_6 x_7))
+          (Eq.refl x) a))
+    a

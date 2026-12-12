@@ -1,0 +1,9 @@
+/-- The exact literal AST expresses the whole original defining specification. -/
+theorem sentenceMeaning_iff_source (Index : Type u) : sentenceMeaning Index ↔
+    ∀ (compact : Bool) (s : Drk.FPL.GlobalReturnSuccessor.State compact Index),
+      Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s →
+        ∃! y, Drk.FPL.ReproductiveSpecificationSymmetry.Specification s y := by
+  exact (sentenceMeaning_literal Index).trans
+    ((literalSentence_iff Index).trans (NativeJointRelationModel.sentence_iff Index))
+
+end Concise.NativeJointSentenceMeaning

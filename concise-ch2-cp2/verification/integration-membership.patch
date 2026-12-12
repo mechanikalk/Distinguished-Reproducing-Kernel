@@ -1,0 +1,259 @@
+--- before/Concise/ConstructiveStoredFormula.lean
++++ after/Concise/ConstructiveStoredFormula.lean
+@@ -0,0 +1,33 @@
++import Concise.ConstructiveFormulaDecoder
++import Drk.Papers.Logicality.ReproductiveSatisfaction
++
++/-!
++Stored syntax uses the constructive formula decoder on the actual numeral
++section. The complete original packet view, native interpretation and
++reproductive condition are retained. Universal decoder equality proves exact
++equivalence to the inherited predicates; no truth bit or new admission rule is
++introduced. These geometric predicates still use their existing semantic
++foundations, even though the decoder executable has an empty axiom list.
++-/
++noncomputable section
++namespace Concise.ConstructiveStoredFormula
++open Drk.Logicality Drk.Logicality.NativeEquations Drk.Logicality.NativeArithmetic
++
++def storedHolds {compact : Bool} (t : (executionDatum compact).State) : Prop :=
++  ∃ n φ, t.content (.inr 0) = naturalSection compact n ∧
++    ConstructiveCodecs.decodeNFormula n = some φ ∧ NativeFormula (formulaPacketView t) φ
++
++def reproductiveHolds {compact : Bool} (t : (executionDatum compact).State) : Prop :=
++  (executionDatum compact).Reproduces t ∧ storedHolds t
++
++/-- The actual stored section and its full interpretation are unchanged. -/
++theorem storedHolds_iff {compact : Bool} (t : (executionDatum compact).State) :
++    storedHolds t ↔ StoredFormulaHolds t := by
++  simp only [storedHolds, StoredFormulaHolds, ConstructiveCodecs.decodeNFormula_eq]
++
++/-- The same complete reproductive event is required on both sides. -/
++theorem reproductiveHolds_iff {compact : Bool} (t : (executionDatum compact).State) :
++    reproductiveHolds t ↔ ReproductiveStoredFormulaHolds t := by
++  simp only [reproductiveHolds, ReproductiveStoredFormulaHolds, storedHolds_iff]
++
++end Concise.ConstructiveStoredFormula
+--- before/Concise/SolutionMembership.lean
++++ after/Concise/SolutionMembership.lean
+@@ -1,5 +1,7 @@
+ import Drk.Papers.Logicality.ReproductiveSatisfaction
+ import Drk.Papers.Logicality.TraceSelfRepresentation
++import Concise.ConstructiveCodeChecker
++import Concise.ConstructiveStoredFormula
+ 
+ /-!
+ Proof-carrying propositions in the existing CH²/CP² solution.
+@@ -10,6 +12,12 @@
+ is proved only for the existing closed, recognized trace fragment. These are
+ Lean metatheorems about that checker, not an assertion that it proves every
+ arithmetic truth or that Lean's logical foundations have been eliminated.
++
++Actual acceptance and stored-syntax decoding now use the constructive numeric
++implementations. Exact equivalence preserves every original code, formula,
++packet and reproduction condition. The semantic compatibility proofs retain
++the inherited foundations; they are separate from the executable dependency
++reduction.
+ -/
+ 
+ noncomputable section
+@@ -21,14 +29,35 @@
+ /-- The actual certificate is checked and its complete packet reproduces. -/
+ def ProofMember {compact : Bool} (s : (datum compact).State) (ρ : ℕ → ℕ)
+     (q : ℕ) (φ : NFormula) : Prop :=
+-  checkTraceProofCode q (encodeNFormula φ) = true ∧
+-    ReproductiveStoredFormulaHolds (traceCertificatePacket s ρ q φ)
++  ConstructiveCodecs.checkTraceProofCode q (encodeNFormula φ) = true ∧
++    ConstructiveStoredFormula.reproductiveHolds (traceCertificatePacket s ρ q φ)
++
++/-- Exact original membership, with every source, valuation and code retained. -/
++theorem proofMember_legacy_iff {compact : Bool} (s : (datum compact).State) (ρ : ℕ → ℕ)
++    (q : ℕ) (φ : NFormula) :
++    ProofMember s ρ q φ ↔ checkTraceProofCode q (encodeNFormula φ) = true ∧
++      ReproductiveStoredFormulaHolds (traceCertificatePacket s ρ q φ) := by
++  simp only [ProofMember, ConstructiveCodecs.checkTraceProofCode_eq,
++    ConstructiveStoredFormula.reproductiveHolds_iff]
++
++/-- Compatibility with the inherited soundness and arithmetic interfaces. -/
++theorem proofMember_checked {compact : Bool} {s : (datum compact).State} {ρ : ℕ → ℕ}
++    {q : ℕ} {φ : NFormula} (h : ProofMember s ρ q φ) :
++    checkTraceProofCode q (encodeNFormula φ) = true :=
++  ((proofMember_legacy_iff s ρ q φ).1 h).1
++
++/-- The exact inherited reproductive predicate, for existing history APIs. -/
++theorem proofMember_reproduces {compact : Bool} {s : (datum compact).State} {ρ : ℕ → ℕ}
++    {q : ℕ} {φ : NFormula} (h : ProofMember s ρ q φ) :
++    ReproductiveStoredFormulaHolds (traceCertificatePacket s ρ q φ) :=
++  ((proofMember_legacy_iff s ρ q φ).1 h).2
+ 
+ /-- Certificate acceptance supplies truth; source admission remains exact. -/
+ theorem proofMember_iff {compact : Bool} (s : (datum compact).State) (ρ : ℕ → ℕ)
+     (q : ℕ) (φ : NFormula) :
+     ProofMember s ρ q φ ↔
+       (datum compact).Admissible s ∧ checkTraceProofCode q (encodeNFormula φ) = true := by
++  rw [proofMember_legacy_iff]
+   constructor
+   · rintro ⟨hq, hm⟩
+     exact ⟨(reproductiveStoredFormulaHolds_checked_packet_iff s ρ q φ hq).1 hm, hq⟩
+@@ -39,7 +68,7 @@
+ is sound at every numerical valuation. -/
+ theorem proofMember_sound {compact : Bool} {s : (datum compact).State} {ρ : ℕ → ℕ}
+     {q : ℕ} {φ : NFormula} (h : ProofMember s ρ q φ) (σ : ℕ → ℕ) :
+-    numberFormula σ φ := checkTraceProofCode_sound_number q φ h.1 σ
++    numberFormula σ φ := checkTraceProofCode_sound_number q φ (proofMember_checked h) σ
+ 
+ /-- For any original full source, the recognized closed fragment has exactly
+ the proof-carrying members described by original admission and arithmetic truth.
+@@ -89,7 +118,7 @@
+     (∀ j, ((executionDatum compact).orbit n (traceCertificatePacket s ρ q φ)).content
+       (.inr (j + 2)) = naturalSection compact (ρ j)) :=
+   reproductive_traceCertificatePacket_history s ((proofMember_iff s ρ q φ).1 h).1
+-    ρ q φ h.1 n
++    ρ q φ (proofMember_checked h) n
+ 
+ /-- In particular every original indexed section is preserved as source
+ content, transported by exactly the original source history. -/
+--- before/Concise/MemberGeometry.lean
++++ after/Concise/MemberGeometry.lean
+@@ -23,7 +23,7 @@
+       Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact (ℕ ⊕ ℕ) t} :=
+   ⟨traceCertificatePacket s ρ q φ,
+     ((executionDatum compact).admissible_iff _).1
+-      ((reproductiveStoredFormulaHolds_iff_admissible _).1 h.2).1⟩
++      ((reproductiveStoredFormulaHolds_iff_admissible _).1 (SolutionMembership.proofMember_reproduces h)).1⟩
+ 
+ /-- The certified geometric solution computes exactly the packet's Logicality
+ kernel and full successor, including the same source and certificate code. -/
+--- before/Concise/CarriedCertificate.lean
++++ after/Concise/CarriedCertificate.lean
+@@ -48,7 +48,7 @@
+     (values : Nat → PacketPoint h) :
+     ProductCertificateCore.evaluate (packetInterpretation h) values p =
+       ProductCertificateCore.evaluate (packetInterpretation h) values q :=
+-  ProductSolution.product_of_accepted (packetInterpretation h) values p q code h.1
++  ProductSolution.product_of_accepted (packetInterpretation h) values p q code (SolutionMembership.proofMember_checked h)
+ 
+ /-- The same stored conjunction supplies both actual carried product claims. -/
+ theorem joint_products_of_member (h : ProofMember s ρ code ProductSolution.jointFormula)
+@@ -57,7 +57,7 @@
+         ProductCertificateCore.evaluate (packetInterpretation h) values ProductCertificateCore.collected ∧
+       ProductCertificateCore.evaluate (packetInterpretation h) values ProductCertificateCore.denominator =
+         ProductCertificateCore.evaluate (packetInterpretation h) values ProductCertificateCore.collected := by
+-  have ht := ProductSolution.joint_formulas_of_accepted code h.1
++  have ht := ProductSolution.joint_formulas_of_accepted code (SolutionMembership.proofMember_checked h)
+   exact ⟨ProductCertificateCore.product_of_formula (packetInterpretation h) values _ _ ht.1,
+     ProductCertificateCore.product_of_formula (packetInterpretation h) values _ _ ht.2⟩
+ 
+@@ -65,7 +65,7 @@
+ theorem member_at (h : ProofMember s ρ code φ) (n : Nat) :
+     ProofMember ((datum compact).orbit n s) ρ code φ :=
+   (proofMember_iff _ _ _ _).mpr
+-    ⟨(datum compact).orbit_admissible ((proofMember_iff _ _ _ _).mp h).1 n, h.1⟩
++    ⟨(datum compact).orbit_admissible ((proofMember_iff _ _ _ _).mp h).1 n, SolutionMembership.proofMember_checked h⟩
+ 
+ /-- This is the original execution orbit, not a different family of packets. -/
+ theorem packet_at_eq_orbit (h : ProofMember s ρ code φ) (n : Nat) :
+--- before/Concise/IncidenceSolution.lean
++++ after/Concise/IncidenceSolution.lean
+@@ -158,7 +158,7 @@
+     CarriedCoordinates (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+       (storedCoordinate h i) (storedCoordinate h j) :=
+   carried_coordinates_of_accepted (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+-    code h.1 (storedCoordinate h i) (storedCoordinate h j)
++    code (SolutionMembership.proofMember_checked h) (storedCoordinate h i) (storedCoordinate h j)
+ 
+ /-- The same accepted coefficient code is interpreted at each packet in the
+ original execution orbit, with its original valuation register entries. -/
+--- before/Concise/SignedIncidenceSolution.lean
++++ after/Concise/SignedIncidenceSolution.lean
+@@ -177,7 +177,7 @@
+     CarriedCoordinates (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+       (storedCoordinate h i) (storedCoordinate h j) :=
+   carried_coordinates_of_accepted (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+-    code h.1 (storedCoordinate h i) (storedCoordinate h j)
++    code (SolutionMembership.proofMember_checked h) (storedCoordinate h i) (storedCoordinate h j)
+ 
+ /-- Exact orbit, actual stored sections and readouts, and all four coordinate
+ claims at this packet. The original valuation is retained at every time. -/
+--- before/Concise/FieldIncidenceSolution.lean
++++ after/Concise/FieldIncidenceSolution.lean
+@@ -284,7 +284,7 @@
+     CarriedCoordinates (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+       (storedCoordinate h i) (storedCoordinate h j) :=
+   carried_coordinates_of_accepted (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+-    code h.1 (storedCoordinate h i) (storedCoordinate h j)
++    code (SolutionMembership.proofMember_checked h) (storedCoordinate h i) (storedCoordinate h j)
+ 
+ /-- Exact orbit, actual stored sections and readouts, and all six coordinate
+ claims at this packet. The original valuation is retained at every time. -/
+--- before/Concise/ProjectionSolution.lean
++++ after/Concise/ProjectionSolution.lean
+@@ -91,7 +91,7 @@
+ theorem projection_of_member (h : ProofMember source ρ q formula)
+     (x p : Homogeneous) (hd : QuadranceSpread.PairDomain compact x p) :
+     ProjectionClaims (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h) x p hd :=
+-  projection_of_accepted _ _ x p hd q h.1
++  projection_of_accepted _ _ x p hd q (SolutionMembership.proofMember_checked h)
+ 
+ /-- The original orbit carries the unchanged coefficient sentence and code;
+ external vector parameters can be interpreted in each actual admitted frame. -/
+--- before/Concise/FoundationBoundary.lean
++++ after/Concise/FoundationBoundary.lean
+@@ -26,7 +26,7 @@
+       ¬ ∃ (s : (datum compact).State) (q : ℕ), ProofMember s ρ q φ := by
+   refine ⟨godelTraceFormula, godelTraceFormula_closed, godelTraceFormula_true ρ, ?_⟩
+   rintro ⟨s, q, h⟩
+-  exact godelTraceFormula_unprovable ⟨q, h.1⟩
++  exact godelTraceFormula_unprovable ⟨q, SolutionMembership.proofMember_checked h⟩
+ 
+ /-- The supported-fragment boundary follows from its proved completeness
+ and the concrete unprovability theorem, rather than an imposed exclusion. -/
+@@ -34,7 +34,7 @@
+   intro hf
+   obtain ⟨s, q, h⟩ := (supported_solution_iff false (fun _ => 0) godelTraceFormula
+     godelTraceFormula_closed hf).2 (godelTraceFormula_true (fun _ => 0))
+-  exact godelTraceFormula_unprovable ⟨q, h.1⟩
++  exact godelTraceFormula_unprovable ⟨q, SolutionMembership.proofMember_checked h⟩
+ 
+ /-- Universal certification of closed truth is false for this exact calculus.
+ This does not decide the open identification with the paper's intended theory. -/
+--- before/Concise/PowerCertificateSolution.lean
++++ after/Concise/PowerCertificateSolution.lean
+@@ -90,7 +90,7 @@
+     CarriedInterpretation.readout (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+       (CarriedInterpretation.classOf (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+         (checkedRepresentative (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+-          (storedCoordinate h j) n (formula_of_accepted n q h.1))) = (ρ j : ℂ) ^ n := by
++          (storedCoordinate h j) n (formula_of_accepted n q (SolutionMembership.proofMember_checked h)))) = (ρ j : ℂ) ^ n := by
+   rw [checkedRepresentative_readout, stored_nat]
+ 
+ /-- The separate data comparison identifies this same constructed point with
+@@ -98,7 +98,7 @@
+ theorem power_member_data (h : ProofMember source ρ q (formula n)) (j : Nat) :
+     CarriedInterpretation.classOf (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+       (checkedRepresentative (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+-        (storedCoordinate h j) n (formula_of_accepted n q h.1)) =
++        (storedCoordinate h j) n (formula_of_accepted n q (SolutionMembership.proofMember_checked h))) =
+       pointPower (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h)
+         (StoredFactorTransport.packetValues h j) n := by
+   rw [checked_pointPower, stored_point_class]
+@@ -112,7 +112,7 @@
+     CarriedInterpretation.readout (CarriedCertificate.packetState ht) (CarriedCertificate.packet_admitted ht)
+       (CarriedInterpretation.classOf (CarriedCertificate.packetState ht) (CarriedCertificate.packet_admitted ht)
+         (checkedRepresentative (CarriedCertificate.packetState ht) (CarriedCertificate.packet_admitted ht)
+-          (storedCoordinate ht j) n (formula_of_accepted n q ht.1))) = (ρ j : ℂ) ^ n
++          (storedCoordinate ht j) n (formula_of_accepted n q (SolutionMembership.proofMember_checked ht)))) = (ρ j : ℂ) ^ n
+ 
+ theorem power_in_history (h : ProofMember source ρ q (formula n)) (t j : Nat) : HistoryPower h t j :=
+   ⟨CarriedCertificate.packet_at_eq_orbit h t, stored_section (CarriedCertificate.member_at h t) j,
+--- before/Concise/CompatibleCertificate.lean
++++ after/Concise/CompatibleCertificate.lean
+@@ -260,7 +260,7 @@
+ theorem geometric_of_member (a b : Expr) (h : ProofMember source ρ q (equalityFormula a b)) :
+     geometric (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h) a =
+       geometric (CarriedCertificate.packetState h) (CarriedCertificate.packet_admitted h) b :=
+-  geometric_of_accepted _ _ a b q h.1
++  geometric_of_accepted _ _ a b q (SolutionMembership.proofMember_checked h)
+ 
+ theorem member_history (a b : Expr) (h : ProofMember source ρ q (equalityFormula a b)) (n : Nat) :
+     CarriedCertificate.packetState (CarriedCertificate.member_at h n) =

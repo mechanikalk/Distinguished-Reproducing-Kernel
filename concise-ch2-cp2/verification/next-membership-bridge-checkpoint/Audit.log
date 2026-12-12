@@ -1,0 +1,30 @@
+All 4 owned axioms/memo checks and 3 routes passed; numeric encoded_sound []; old-check closure excluded
+'Concise.MembershipStructuralBridgeDraft.storedHolds_constructive_packet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.MembershipStructuralBridgeDraft.reproductiveHolds_constructive_packet_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Concise.MembershipStructuralBridgeDraft.proofMember_constructive_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Concise.MembershipStructuralBridgeDraft.storedHolds_constructive_packet : ∀ {compact : Bool}
+  (s : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)) (ρ : Nat → Nat) (q : Nat)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode q (Drk.Logicality.NativeArithmetic.encodeNFormula φ)) true →
+    Concise.ConstructiveStoredFormula.storedHolds (Drk.Logicality.NativeArithmetic.traceCertificatePacket s ρ q φ)
+@Concise.MembershipStructuralBridgeDraft.reproductiveHolds_constructive_packet_iff : ∀ {compact : Bool}
+  (s : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)) (ρ : Nat → Nat) (q : Nat)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode q (Drk.Logicality.NativeArithmetic.encodeNFormula φ)) true →
+    Iff
+      (Concise.ConstructiveStoredFormula.reproductiveHolds
+        (Drk.Logicality.NativeArithmetic.traceCertificatePacket s ρ q φ))
+      (Drk.Logicality.Datum.Admissible.{0} (Drk.Logicality.NativeEquations.datum compact) s)
+@Concise.MembershipStructuralBridgeDraft.proofMember_constructive_iff : ∀ {compact : Bool}
+  (s : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)) (ρ : Nat → Nat) (q : Nat)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Concise.SolutionMembership.ProofMember s ρ q φ)
+    (And (Drk.Logicality.Datum.Admissible.{0} (Drk.Logicality.NativeEquations.datum compact) s)
+      (Eq.{1} (Concise.ConstructiveCodecs.checkTraceProofCode q (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+        true))

@@ -1,0 +1,219 @@
+{
+  "status": "canonical-source-frozen-direct-compile-and-axiom-audit-pass",
+  "source": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/CompactProjectionOptimality.lean",
+  "source_sha256": "a09658e7669fd9e27dd9f914fc61d1498b8fe391e7c25b6cf33c8e8b4a0aae78",
+  "source_lines": 292,
+  "declarations": 37,
+  "theorems": 29,
+  "signatures": 11,
+  "axiom_queries": 37,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "nonstandard_axioms": [],
+  "compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "warning_strict": true,
+  "only_compiled_output": "/private/tmp/compact-projection-lib/Concise/CompactProjectionOptimality.olean",
+  "only_compiled_output_sha256": "9175a8699766cb92db92bdd95a3b85c178cfb77168241ce21ff76d1fb710bb90",
+  "lake_build_invoked": false,
+  "declaration_locators": {
+    "feature": 15,
+    "feature_ne_zero": 17,
+    "energy": 20,
+    "energy_pos": 22,
+    "pairing_eq_inner": 26,
+    "diagonal_eq_energy": 32,
+    "diagonal_ne_zero": 37,
+    "compact_cauchy": 43,
+    "realPair": 52,
+    "pairEta_eq_realPair": 55,
+    "pairing_projected_incident": 62,
+    "incident_pair_bound": 71,
+    "projected_pair_attains": 84,
+    "compact_projection_optimal": 95,
+    "zero_projection_incident_pairings": 106,
+    "compact_projection_cases": 118,
+    "realPair_range": 134,
+    "compact_pairEta_range": 141,
+    "Ray": 147,
+    "realPair_rescaling": 149,
+    "overlap": 157,
+    "overlap_mk": 165,
+    "overlap_range": 168,
+    "polarFunctional": 175,
+    "polarLine": 181,
+    "mk_mem_polarLine": 184,
+    "exists_nonzero_incident": 189,
+    "polarLine_nonempty": 205,
+    "polarLine_rescaling": 209,
+    "projectivePolarLine": 218,
+    "projectivePolarLine_mk": 230,
+    "projectivePolarLine_nonempty": 233,
+    "overlap_incident_bound": 238,
+    "zero_projection_overlap": 244,
+    "retained_ratio_eq": 254,
+    "polarLine_attained_overlap": 263,
+    "projective_polarLine_attained_overlap": 284
+  },
+  "source_components": [
+    {
+      "source_lines": [
+        4196,
+        4202
+      ],
+      "scope": "exact signed residual quotient, no noncompact metric or positivity assertion",
+      "declaration": "Concise.QuadranceSpread.pointLineSpread_eq_pairEta",
+      "assumptions": "PairDomain compact x p: both original self-pairings nonzero"
+    },
+    {
+      "source_lines": [
+        4203,
+        4209
+      ],
+      "scope": "exact normalized retained norm and actual 2x2 Gram determinant; no projected-vector nonzero guard",
+      "declaration": "Concise.QuadranceSpread.quadrance_gram_formula",
+      "support": [
+        "Concise.QuadranceSpread.quadrance_add_spread",
+        "Concise.QuadranceSpread.gramDet2_eq_det"
+      ],
+      "assumptions": "PairDomain compact x p"
+    },
+    {
+      "source_lines": [
+        4218,
+        4219
+      ],
+      "scope": "actual nonempty compact polar projective subspace, a prerequisite for global closest-point infimum; no FS assertion",
+      "declaration": "Concise.CompactProjectionOptimality.projectivePolarLine_nonempty",
+      "assumptions": "P : actual Ray, hence nonzero representative"
+    },
+    {
+      "source_lines": [
+        4218,
+        4225
+      ],
+      "scope": "actual attained normalized-overlap maximum value1-overlap(X,P), including zero projection; prerequisite to metric closest-point interpretation",
+      "declaration": "Concise.CompactProjectionOptimality.projective_polarLine_attained_overlap",
+      "assumptions": "X P : actual compact projective rays; no metric law or nonzero projection premise"
+    }
+  ],
+  "whole_source_metric_assertion_open": true,
+  "source_issues": [
+    {
+      "description": "factor-two compact distance convention conflict",
+      "locations": [
+        [
+          300,
+          310
+        ],
+        [
+          4190,
+          4195
+        ],
+        [
+          8439,
+          8440
+        ]
+      ],
+      "manuscript_unchanged": true
+    }
+  ],
+  "dependency_route_status": "source-inspected; root closure audit pending",
+  "dependency_routes": {
+    "Concise.CompactProjectionOptimality.compact_pairEta_range": [
+      "Concise.CompactProjectionOptimality.realPair_range",
+      "Concise.CompactProjectionOptimality.compact_cauchy",
+      "Concise.CompactProjectionOptimality.pairing_eq_inner",
+      "Concise.CompactProjectionOptimality.feature",
+      "Concise.CompactProjectionOptimality.pairEta_eq_realPair"
+    ],
+    "Concise.CompactProjectionOptimality.overlap": [
+      "Concise.CompactProjectionOptimality.realPair_rescaling",
+      "Concise.CompactProjectionOptimality.pairEta_eq_realPair",
+      "Concise.CompactProjectionOptimality.diagonal_ne_zero",
+      "Concise.QuadranceSpread.pairEta_rescaling"
+    ],
+    "Concise.CompactProjectionOptimality.projectivePolarLine_nonempty": [
+      "Concise.CompactProjectionOptimality.projectivePolarLine",
+      "Concise.CompactProjectionOptimality.polarLine_nonempty",
+      "Concise.CompactProjectionOptimality.exists_nonzero_incident",
+      "Concise.CompactProjectionOptimality.polarLine",
+      "Concise.CompactProjectionOptimality.polarFunctional"
+    ],
+    "Concise.CompactProjectionOptimality.projective_polarLine_attained_overlap": [
+      "Concise.CompactProjectionOptimality.polarLine_attained_overlap",
+      "Concise.CompactProjectionOptimality.overlap_incident_bound",
+      "Concise.CompactProjectionOptimality.incident_pair_bound",
+      "Concise.CompactProjectionOptimality.compact_cauchy",
+      "Concise.CompactProjectionOptimality.projected_pair_attains",
+      "Concise.CompactProjectionOptimality.retained_ratio_eq",
+      "Concise.CompactProjectionOptimality.zero_projection_overlap",
+      "Concise.CompactProjectionOptimality.zero_projection_incident_pairings",
+      "Concise.CompactProjectionOptimality.polarLine_nonempty",
+      "Concise.QuadranceSpread.pairEta_projection",
+      "Concise.QuadranceSpread.projection_incident",
+      "Concise.QuadranceSpread.quadrance_eq_one_sub_pairEta"
+    ],
+    "Concise.CompactProjectionOptimality.zero_projection_incident_pairings": [
+      "Concise.CompactProjectionOptimality.pairing_projected_incident"
+    ]
+  },
+  "files": {
+    "/private/tmp/CompactProjectionOptimality.integrated.audit.lean": "eac1b89040be81fec14bd80396f78c069904e9d83f4cc3c96fd5789d47ab5996",
+    "/private/tmp/CompactProjectionOptimality.integrated.audit.log": "9214830120891c5acec30cd108f4129ecba35addb999ca6f17a721b4317da3a4",
+    "/private/tmp/CompactProjectionOptimality.integrated.check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/CompactProjectionOptimality.integrated.declarations.json": "d49dfced77dfead7ba953ad0e3581012e23bfd41a1847413b633cef844fae874",
+    "/private/tmp/CompactProjectionOptimality.integrated.axioms.json": "291954ba70adedafdd34d94c8d85d94f19d8da9590f5ce7de60576383d8002a6",
+    "/private/tmp/CompactProjectionOptimality.integrated.verified-source.lean": "a09658e7669fd9e27dd9f914fc61d1498b8fe391e7c25b6cf33c8e8b4a0aae78",
+    "/private/tmp/CompactProjectionOptimality.integrated.routes.json": "d047e390535e2bf190b735d563b355e2e9d58f46e92ddb173025e8abd3a1d229",
+    "/private/tmp/CompactProjectionOptimality.integrated.report.md": "05564d58f45e470ca78b27165c49d46c4db489be4909741e6acc91ed386ee1e1"
+  },
+  "source_target_sha256": "2fe3196984eeed755b40253b3261dbb35f9bd9e7bf370bb430d9b15fa86d4873",
+  "mathlib_revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+  "remaining_boundaries": [
+    "Fubini\u2013Study Riemannian/geodesic identification is not a main theorem.",
+    "No internal ProofMember certification claimed.",
+    "Root final whole-repository build/closure audit pending."
+  ],
+  "main_integration_audit": {
+    "status": "full-build-signature-and-exhaustive-module-owned-axiom-audit-passed",
+    "report": "verification/concise-audit.json",
+    "report_sha256": "d58069f63a62e32b7bd07bd4bfe8c7cf1fa0e28197b2a82cba807ed850731d7c",
+    "source_sha256": {
+      "Concise/CompactProjectionOptimality.lean": "a09658e7669fd9e27dd9f914fc61d1498b8fe391e7c25b6cf33c8e8b4a0aae78",
+      "Concise/CompatibleCertificate.lean": "ce870d9e0af80529da1e2d8089550bc6afa7cc2529239c55917d3d6bf55e23c6",
+      "Concise/IncidenceNegSubCoordinates.lean": "22e2df219fdea747a787ea8ad9926b01191d94a63e0a043cb810f62bef1bdef9",
+      "Concise/IncidenceNegSubCore.lean": "69b1dde122bb9f91fd48e0ce714ed3eb37256aab235a704c653e5da7b106a37d",
+      "Concise/ProjectiveArithmetic.lean": "c1fcbb7bb81991a0b45a07d4f9c8f9fa0ac125c16d0f60af83abad3b830f5062",
+      "Concise/SignedIncidenceSolution.lean": "d81667fcadf8d29b57f58656a0b9ccfa099ff0200cfdb374bc41b67b79cb1df3"
+    }
+  },
+  "subsequent_source_scope_review": {
+    "path": "verification/compact-distance-source-scope.md",
+    "sha256": "1215d825ed8b9c82a58675a60eae30d863578f1c90231cf03acec4d2169d2fc8",
+    "assessment": "A constructive natural-topology-compatible unit-phase projective quotient metric supplies the local angle-normalized corollary presentation. Main integration and exact compact/noncompact clause assembly remain pending. A separate Riemannian path-length theorem is required for the stronger independently specified tensor comparison, not unconditionally for this local corollary. No source assertion promoted."
+  },
+  "historical_main_integration_audits": [
+    {
+      "status": "full-build-signature-and-exhaustive-module-owned-axiom-audit-passed",
+      "report": "verification/concise-audit.json",
+      "report_sha256": "416af3bf0d7ad9aea115bb21b15a3c21a2002dc772331cb88b3cd038a7d7d76f",
+      "source_sha256": {
+        "Concise/CompactProjectionOptimality.lean": "a09658e7669fd9e27dd9f914fc61d1498b8fe391e7c25b6cf33c8e8b4a0aae78",
+        "Concise/CompatibleCertificate.lean": "ce870d9e0af80529da1e2d8089550bc6afa7cc2529239c55917d3d6bf55e23c6",
+        "Concise/IncidenceNegSubCoordinates.lean": "22e2df219fdea747a787ea8ad9926b01191d94a63e0a043cb810f62bef1bdef9",
+        "Concise/IncidenceNegSubCore.lean": "69b1dde122bb9f91fd48e0ce714ed3eb37256aab235a704c653e5da7b106a37d",
+        "Concise/ProjectiveArithmetic.lean": "c1fcbb7bb81991a0b45a07d4f9c8f9fa0ac125c16d0f60af83abad3b830f5062",
+        "Concise/SignedIncidenceSolution.lean": "d81667fcadf8d29b57f58656a0b9ccfa099ff0200cfdb374bc41b67b79cb1df3"
+      }
+    }
+  ],
+  "preserved_predecessor_manifest": {
+    "original_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/integration-compact-projection-optimality.json",
+    "path": "verification/pre-empty-inverse-integration-manifests/integration-compact-projection-optimality.json",
+    "sha256": "4c773b3d7f9aa8591279e27e482ab19ddbcfb880f9da9e940a774cdf25af2e00"
+  }
+}

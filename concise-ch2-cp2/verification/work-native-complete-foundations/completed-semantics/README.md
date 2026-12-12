@@ -1,0 +1,15 @@
+# Completed scalar certificate semantics
+
+These eleven new modules interpret the exact native calculus and existing certificates in the actual constructed Cauchy quotient field. They import no Mathlib, Drk application, or `ComplexInterpretation`. All work is in this separate verification directory; earlier packages are unchanged.
+
+`NativeCompletedGuardedReflection.rules_sound` proves soundness of every original scalar-reflection payload. Successful guarded rational normalization supplies nonzero denominators and cross-multiplication identities using the actual quotient inverse. The inverse-free helper theorems remain intermediate tools; the final rule theorem has no inverse-free or empty-guard restriction.
+
+`NativeCompletedCheckerSoundness.ops` is definitionally `NativeCompletedDatumBridge.scalarOps`. Its original finite-combined and positive-checker soundness theorems have no assumed algebraic laws: the field, star laws, characteristic zero, and two-component anisotropy are already proved for this quotient. The positive checker remains the previously introduced stronger checker, preserving old accepted proofs with separately proved model soundness. This is not a proof-theoretic conservativity claim.
+
+`NativeCompletedPositiveConclusions` uses the existing exact numeric codes to derive unconditional two-coordinate anisotropy and the stated additive halving map commuting with the native phase-one companion. `NativeCompletedInverseConclusions` derives two-sided nonzero inverse laws and inverse uniqueness from both the original combined-checker codes and their positive-checker translations. Each has an arbitrary-code soundness boundary; no fixed target theorem is installed as a rule.
+
+`NativeCompletedJointMeaning.completed_datum_sentence` uses the actual original accepted full joint proof. Its statement is the exact conditional `GenericSentence.Sentence` for the completed datum operations, retaining the native Generated and Admitted antecedents. It requires neither a syntactic guard-free scan nor a complex interpretation. It does not establish that these antecedents follow from a carrier-free primitive datum, original full complex-carrier identification, or execution-solution membership for this completed carrier.
+
+The constructions still use Lean's measured foundational dependencies, including quotient soundness, propositional extensionality and classical choice. The completed scalar carrier itself was constructed in the prior package; rational uniform-space completeness is a separate theorem in the sibling `scalar-completeness` package and is not assumed by these semantic proofs.
+
+Verification is strict direct Lean compilation with `-DwarningAsError=true -o`, pinned source snapshots, artifacts, compiler and direct imported artifacts. `CompletedSemanticsAxioms` inventories every declaration owned by the eleven modules with Lean's builtin transitive axiom collector, rejects owned axioms and unexpected axioms, and rejects Mathlib/Drk import names. This is a bounded ownership inventory, not a new full physical import-forest or type/body-graph audit.

@@ -1,0 +1,115 @@
+All 20 owned declarations standard-three-only; builtin/memo exact; 5 routes passed
+Concise.BisectorDescentDraft.Ray : Type
+'Concise.BisectorDescentDraft.Ray' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.FocusDomain : Bool →
+  Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous → Prop
+'Concise.BisectorDescentDraft.FocusDomain' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.polynomial : Bool →
+  Concise.HermitianCycles.Homogeneous →
+    Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous → Complex
+'Concise.BisectorDescentDraft.polynomial' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.normSq_pairing_smul : ∀ (compact : Bool) (u v : Complex)
+  (x y : Concise.HermitianCycles.Homogeneous),
+  Eq.{1}
+    (Complex.normSq
+      (Concise.HermitianCycles.signedHermitian compact (HSMul.hSMul.{0, 0, 0} u x) (HSMul.hSMul.{0, 0, 0} v y)))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Complex.normSq u) (Complex.normSq v))
+      (Complex.normSq (Concise.HermitianCycles.signedHermitian compact x y)))
+'Concise.BisectorDescentDraft.normSq_pairing_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.diagonal_smul : ∀ (compact : Bool) (u : Complex) (x : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HermitianCycles.signedHermitian compact (HSMul.hSMul.{0, 0, 0} u x) (HSMul.hSMul.{0, 0, 0} u x))
+    (HMul.hMul.{0, 0, 0} (↑(Complex.normSq u)) (Concise.HermitianCycles.signedHermitian compact x x))
+'Concise.BisectorDescentDraft.diagonal_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.polynomial_rescaling : ∀ (compact : Bool) (a b x : Concise.HermitianCycles.Homogeneous)
+  (u v w : Complex),
+  Eq.{1}
+    (Concise.BisectorDescentDraft.polynomial compact (HSMul.hSMul.{0, 0, 0} u a) (HSMul.hSMul.{0, 0, 0} v b)
+      (HSMul.hSMul.{0, 0, 0} w x))
+    (HMul.hMul.{0, 0, 0}
+      (↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Complex.normSq w) (Complex.normSq u)) (Complex.normSq v)))
+      (Concise.BisectorDescentDraft.polynomial compact a b x))
+'Concise.BisectorDescentDraft.polynomial_rescaling' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.scale_factor_pos : ∀ (u v w : Complex),
+  Ne.{1} u 0 →
+    Ne.{1} v 0 →
+      Ne.{1} w 0 →
+        LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Complex.normSq w) (Complex.normSq u)) (Complex.normSq v))
+'Concise.BisectorDescentDraft.scale_factor_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.polynomial_zero_rescaling : ∀ (compact : Bool)
+  (a b x : Concise.HermitianCycles.Homogeneous) (u v w : Complex),
+  Ne.{1} u 0 →
+    Ne.{1} v 0 →
+      Ne.{1} w 0 →
+        Iff
+          (Eq.{1}
+            (Concise.BisectorDescentDraft.polynomial compact (HSMul.hSMul.{0, 0, 0} u a) (HSMul.hSMul.{0, 0, 0} v b)
+              (HSMul.hSMul.{0, 0, 0} w x))
+            0)
+          (Eq.{1} (Concise.BisectorDescentDraft.polynomial compact a b x) 0)
+'Concise.BisectorDescentDraft.polynomial_zero_rescaling' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.BisectorDescentDraft.focusDomain_rescaling : ∀ (compact : Bool) (a b : Concise.HermitianCycles.Homogeneous)
+  (u v : Complex),
+  Ne.{1} u 0 →
+    Ne.{1} v 0 →
+      Iff (Concise.BisectorDescentDraft.FocusDomain compact (HSMul.hSMul.{0, 0, 0} u a) (HSMul.hSMul.{0, 0, 0} v b))
+        (Concise.BisectorDescentDraft.FocusDomain compact a b)
+'Concise.BisectorDescentDraft.focusDomain_rescaling' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.zero_iff_of_projective_eq : ∀ (compact : Bool)
+  (a b x a' b' x' : Concise.HermitianCycles.Homogeneous) (ha : Ne.{1} a 0) (hb : Ne.{1} b 0) (hx : Ne.{1} x 0)
+  (ha' : Ne.{1} a' 0) (hb' : Ne.{1} b' 0) (hx' : Ne.{1} x' 0),
+  Eq.{1} (Projectivization.mk.{0, 0} Complex a' ha') (Projectivization.mk.{0, 0} Complex a ha) →
+    Eq.{1} (Projectivization.mk.{0, 0} Complex b' hb') (Projectivization.mk.{0, 0} Complex b hb) →
+      Eq.{1} (Projectivization.mk.{0, 0} Complex x' hx') (Projectivization.mk.{0, 0} Complex x hx) →
+        Iff (Eq.{1} (Concise.BisectorDescentDraft.polynomial compact a' b' x') 0)
+          (Eq.{1} (Concise.BisectorDescentDraft.polynomial compact a b x) 0)
+'Concise.BisectorDescentDraft.zero_iff_of_projective_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.BisectorDescentDraft.zeroLocus : Bool →
+  Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous → Set.{0} Concise.BisectorDescentDraft.Ray
+'Concise.BisectorDescentDraft.zeroLocus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.mem_zeroLocus_mk : ∀ (compact : Bool) (a b x : Concise.HermitianCycles.Homogeneous),
+  Ne.{1} a 0 →
+    Ne.{1} b 0 →
+      ∀ (hx : Ne.{1} x 0),
+        Iff
+          (Membership.mem.{0, 0} (Concise.BisectorDescentDraft.zeroLocus compact a b)
+            (Projectivization.mk.{0, 0} Complex x hx))
+          (Eq.{1} (Concise.BisectorDescentDraft.polynomial compact a b x) 0)
+'Concise.BisectorDescentDraft.mem_zeroLocus_mk' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.zeroLocus_eq_of_projective_eq : ∀ (compact : Bool)
+  (a b a' b' : Concise.HermitianCycles.Homogeneous) (ha : Ne.{1} a 0) (hb : Ne.{1} b 0) (ha' : Ne.{1} a' 0)
+  (hb' : Ne.{1} b' 0),
+  Eq.{1} (Projectivization.mk.{0, 0} Complex a' ha') (Projectivization.mk.{0, 0} Complex a ha) →
+    Eq.{1} (Projectivization.mk.{0, 0} Complex b' hb') (Projectivization.mk.{0, 0} Complex b hb) →
+      Eq.{1} (Concise.BisectorDescentDraft.zeroLocus compact a' b') (Concise.BisectorDescentDraft.zeroLocus compact a b)
+'Concise.BisectorDescentDraft.zeroLocus_eq_of_projective_eq' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.BisectorDescentDraft.bisector : Bool →
+  Concise.BisectorDescentDraft.Ray → Concise.BisectorDescentDraft.Ray → Set.{0} Concise.BisectorDescentDraft.Ray
+'Concise.BisectorDescentDraft.bisector' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.bisector_mk : ∀ (compact : Bool) (a b : Concise.HermitianCycles.Homogeneous)
+  (ha : Ne.{1} a 0) (hb : Ne.{1} b 0),
+  Eq.{1}
+    (Concise.BisectorDescentDraft.bisector compact (Projectivization.mk.{0, 0} Complex a ha)
+      (Projectivization.mk.{0, 0} Complex b hb))
+    (Concise.BisectorDescentDraft.zeroLocus compact a b)
+'Concise.BisectorDescentDraft.bisector_mk' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.BisectorDescentDraft.projective_descent : ∀ (compact : Bool) (a b x : Concise.HermitianCycles.Homogeneous),
+  Concise.BisectorDescentDraft.FocusDomain compact a b →
+    ∀ (ha : Ne.{1} a 0) (hb : Ne.{1} b 0) (hx : Ne.{1} x 0),
+      And
+        (Eq.{1}
+          (Concise.BisectorDescentDraft.bisector compact (Projectivization.mk.{0, 0} Complex a ha)
+            (Projectivization.mk.{0, 0} Complex b hb))
+          (Concise.BisectorDescentDraft.zeroLocus compact a b))
+        (Iff
+          (Membership.mem.{0, 0}
+            (Concise.BisectorDescentDraft.bisector compact (Projectivization.mk.{0, 0} Complex a ha)
+              (Projectivization.mk.{0, 0} Complex b hb))
+            (Projectivization.mk.{0, 0} Complex x hx))
+          (Eq.{1} (Concise.BisectorDescentDraft.polynomial compact a b x) 0))
+'Concise.BisectorDescentDraft.projective_descent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

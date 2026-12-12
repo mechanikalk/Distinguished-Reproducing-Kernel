@@ -1,0 +1,41 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-replay/NativeReplayStorage.lean:111:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  { dimension := 2, relation := Q, report := b, e := (p 0).e, f := (p 0).f, firstSign := s, nextSign := t }.relation
+in the target expression
+  Runs k j d Q b s t q
+
+X I J : Type
+Q : X → X → Prop
+b : Nat → Bool
+s t : Bool
+k j : X → X → X
+cells : I → X → X
+p : Nat → PointState X I
+h : Runs k j cells Q b s t p
+code : J → Nat
+l : Relabel NativeRelationSelection.orthogonal Q
+C : NativeIncidencePlane.ChartMap Q
+he : C.E = (p 0).e
+hf : C.F = (p 0).f
+d : I ⊕ J → X → X := Sum.elim cells fun z x => C.axisPoint ↑(code z)
+a g : Bool
+q : Nat → PointState X (I ⊕ J)
+hu : Runs k j d (Incidence k) NativeIncidenceClaims.fullBits a g q
+right✝ :
+  ∀ (Q : X → X → Prop) (b : Nat → Bool) (a_1 g_1 : Bool) (q_1 : Nat → PointState X (I ⊕ J)),
+    Runs k j d Q b a_1 g_1 q_1 → Q = Incidence k ∧ b = NativeIncidenceClaims.fullBits ∧ a_1 = a ∧ g_1 = g ∧ q_1 = q
+hd :
+  { dimension := 2, relation := Q, report := b, e := (p 0).e, f := (p 0).f, firstSign := s, nextSign := t } =
+    { dimension := 2, relation := Incidence k, report := NativeIncidenceClaims.fullBits, e := (q 0).e, f := (q 0).f,
+      firstSign := a, nextSign := g }
+he' : (p 0).e = (q 0).e
+hf' : (p 0).f = (q 0).f
+ha : s = a
+hg : t = g
+⊢ Runs k j d Q b s t q
+'Concise.NativeIncidenceDiagram.Replay.Stored' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.Replay.Stored.original' does not depend on any axioms
+'Concise.NativeIncidenceDiagram.Replay.Stored.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.Replay.Stored.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.Replay.Stored.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.Replay.Stored.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.Replay.store' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

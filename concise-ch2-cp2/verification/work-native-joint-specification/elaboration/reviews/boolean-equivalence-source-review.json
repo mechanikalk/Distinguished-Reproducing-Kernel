@@ -1,0 +1,24 @@
+{
+  "status": "passed-independent-checker-equivalence-source-review",
+  "unresolved": [],
+  "review_helper_sha256": "6310254cd5d48244ca72733ffceb41784961b9520db3d07dec526562d98b6da2",
+  "reviewed_files": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean": "3a814ac18ed779afc907ba4691424ce2668731afe6eb029fdfd0d4773ad7d102",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.olean": "5d3e23178a363380685972bb7e8819f2c16b765181eea1a845d877f123170bbd",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/equivalence-build-5/result.json": "97d74430caed09c5b8e5477e65455ea76a491fa796e4b935faf6587e16bcbb04",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/equivalence-build-5/inputs.json": "47eebd1eb01ef31922596fed0b8c8d8892c0a613de9ec061e8a61f69d84df52a",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanChecker.lean": "a69700fee0a4d69352399bfd0ecfdc7d4ac7b4ff5b7ebcbcd55472f135c15c55",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanChecker.olean": "ec72783a74905b4d0242e49a5dd1aa3c0554ece3fdb733db97a76f93150c7d5d",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/NativeJointExtensibleChecker.lean": "f8fe70438e93bcc2bcdb056586d69356a23c251e77d2749f4ea9d55c1cdd7729",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/reviews/boolean-checker-source-review.json": "aa5548235dc62baa1ca207828313bc135bde3d577574a57770c1bf415693a957"
+  },
+  "checks": [
+    "checkTyped_eq_old is unconditional for every RuleInference, binder context, typed hypothesis context, typed goal and all22 raw Proof constructors. It equates old Option.isSome with the new Boolean evaluator; no RuleSound or target-specific assumption is needed for evaluator correspondence.",
+    "bind_isSome and provided_const erase only Option success structure; castProof_isSome retains the exact q=p comparison. lookupHyp_formula preserves the selected formula through each weakening, including missing hypotheses.",
+    "Every logical constructor is handled by induction over the actual proof. Context shifts, typed argument elaboration, capture-avoiding substitutions, extensionality and exact conclusion comparisons remain those of both fixed evaluators.",
+    "The dependent rule branch splits its actual inference result and uses castProof_isSome; this avoids changing or dropping the stored inference equality proof. It covers arbitrary successful and failed inference procedures.",
+    "check_eq_old handles failed/successful whole-formula elaboration and applies the typed theorem, proving exact top-level Boolean equality for arbitrary raw proof and formula.",
+    "The local unusedSimpArgs suppression affects only lint for exhaustive case simplification. All declarations remain kernel checked under the strict warning-as-error build. Fixed checker/core/soundness modules were not edited."
+  ],
+  "scope": "Independent source/equivalence review with exact successful strict build pins; this now strengthens the earlier source review to a formal all-input acceptance equality. It adds no proof rule, no accepted target proof, and no semantic model law. Focused fresh AX/dependency audit is separately owned by the author."
+}

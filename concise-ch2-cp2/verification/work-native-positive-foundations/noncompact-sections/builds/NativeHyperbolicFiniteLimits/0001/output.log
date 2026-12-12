@@ -1,0 +1,89 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteLimits.lean:57:8: error(lean.unknownIdentifier): Unknown constant `Rat.lt_of_le_of_lt`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteLimits.lean:68:36: error: `grind` failed
+case grind
+f : Nat → Scalar
+a : Scalar
+hf : Converges f a
+hp : ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+hz : ¬a.im = 0
+hi : 0 ≤ a.im * a.im
+h : ¬0 < a.im * a.im
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Converges f a
+    [prop] ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+    [prop] ¬a.im = 0
+    [prop] 0 ≤ a.im * a.im
+    [prop] ¬0 < a.im * a.im
+  [eqc] True propositions
+    [prop] Converges f a
+    [prop] 0 ≤ a.im * a.im
+    [prop] ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+  [eqc] False propositions
+    [prop] a.im = 0
+    [prop] 0 < a.im * a.im
+  [eqc] Equivalence classes
+    [eqc] {0, a.im ^ 2}
+    [eqc] {1, a.im * a.im⁻¹}
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [linarith] Linarith assignment for `Rat`
+    [assign] a.im := 2
+    [assign] 「a.im ^ 2」 := 0
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] a.im * a.im⁻¹ + -1 = 0
+[grind] Issues
+  [issue] failed to create E-match local theorem for
+        ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteLimits.lean:74:6: error: 'change' tactic failed, pattern
+  (e - a.re) * (e - a.re) + (0 - a.im) * (0 - a.im) < a.im * a.im
+is not definitionally equal to target
+  norm (ofRat e - a) < a.im * a.im
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteLimits.lean:81:36: error: `grind` failed
+case grind
+f : Nat → Scalar
+a : Scalar
+hf : Converges f a
+hp : ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+him : a.im = 0
+hz : ¬0 ≤ a.re
+hr : a.re < 0
+hi : 0 ≤ a.re * a.re
+h : ¬0 < a.re * a.re
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Converges f a
+    [prop] ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+    [prop] a.im = 0
+    [prop] ¬0 ≤ a.re
+    [prop] a.re < 0
+    [prop] 0 ≤ a.re * a.re
+    [prop] ¬0 < a.re * a.re
+  [eqc] True propositions
+    [prop] Converges f a
+    [prop] 0 ≤ a.re * a.re
+    [prop] a.re < 0
+    [prop] ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+  [eqc] False propositions
+    [prop] 0 ≤ a.re
+    [prop] 0 < a.re * a.re
+  [eqc] Equivalence classes
+    [eqc] {a.im, 0, a.re ^ 2}
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [linarith] Linarith assignment for `Rat`
+    [assign] a.im := 0
+    [assign] a.re := -1
+    [assign] 「a.re ^ 2」 := 0
+[grind] Issues
+  [issue] failed to create E-match local theorem for
+        ∀ (n : Nat), ∃ e, 0 ≤ e ∧ f n = ofRat e
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteLimits.lean:88:6: error: 'change' tactic failed, pattern
+  (e - a.re) * (e - a.re) + (0 - a.im) * (0 - a.im) < a.re * a.re
+is not definitionally equal to target
+  norm (ofRat e - a) < a.re * a.re

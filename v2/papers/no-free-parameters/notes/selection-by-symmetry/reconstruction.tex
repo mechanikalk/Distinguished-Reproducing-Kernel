@@ -1,0 +1,103 @@
+% The function space, the measure, and the exponent.
+\paperpage{5}{Reconstruction}{Which comparisons must we recover?}{sec:tests}
+The quarter turn preserves $s=w^\dagger z$. It therefore preserves
+$1+s$, $1+3s$, and any other function of $s$. Knowing how the state
+moves has left us with a very large choice of kernels.
+
+To narrow that choice, ask the same kernel to recover the value of a
+signal at $z$ from its values at sample points $x$.
+
+\topic{Where can we sample?}
+Take a connected open region of $\C^2$ around the origin. Require that
+all directions be equivalent under unitary changes of coordinates
+and that the region have finite ordinary volume.
+
+If one point at distance $r$ is allowed, rotating it gives every point
+at that distance. Connectedness fills all radii from zero to $r$.
+Finite volume rules out arbitrarily large radii, and openness leaves
+the outer edge out. The region is a ball. Choose its radius as the unit
+of length and call it $B$.
+
+We make a further choice about sampling. Equal volumes have equal
+weight, with total weight one. Write $d\mu(x)$ for this normalized volume.
+Rotational symmetry alone would also allow greater weight near the center.
+
+\topic{Which signals count?}
+Start with the constant signal $1$. Allow sums, scalar multiples and
+multiplication by either coordinate $x_1$ or $x_2$, as often as we like.
+We can now form $x_1$, $x_2$, $x_1^2$, $x_1x_2$, and eventually every
+polynomial in the coordinates. These are \emph{holomorphic polynomials}.
+We use the coordinates themselves, with no conjugates in the signal.
+
+Require one kernel to recover every such signal $f$ by the same rule,
+\begin{equation}\label{eq:reproduce}
+             \boxed{\displaystyle f(z)=\int_B K(z,x)f(x)\,d\mu(x).}
+\end{equation}
+We look for a kernel analytic in $z$ and in the conjugate coordinates
+$\bar x_1,\bar x_2$, with finite mean square in $x$ for each fixed $z$.
+The conjugates let a term in the kernel cancel the phase of a matching
+term in the signal.
+
+\topic{Why require every degree?}
+A kernel can reconstruct itself and still miss a simple signal.
+Try $L(z,x)=1+3x^\dagger z$. On this ball the average of each $x_j$
+is zero by symmetry. The average of $|x_j|^2$ is $1/3$, as we will
+calculate next. Hence $L$ recovers constants and linear functions,
+including $x\mapsto L(x,w)$ for every $w$.
+
+Now feed it $f(x)=x_1^2$. The three terms of the integrand are
+\[
+             x_1^2,\qquad 3z_1\bar x_1 x_1^2,\qquad
+                    3z_2\bar x_2 x_1^2 .
+\]
+All three average to zero as we rotate $x_1$. At $z=(1/2,0)$ the
+signal should have returned $1/4$. To recover it the kernel needs a
+term containing $\bar x_1^2$.
+
+\conclusion{Allowing repeated multiplication by the coordinates rules out
+every cutoff in degree. Each new power now demands its own coefficient.}
+
+\paperpage{6}{The power}{Where does the three come from?}{sec:cubic}
+Try $f(x)=x_1^k$. Rotating $x_1$ and $x_2$ independently leaves our
+sampling rule unchanged. Of all terms in $K(z,x)$, only the one with
+$\bar x_1^k$ survives averaging against $x_1^k$. The others rotate away.
+If the coefficient of $\bar x_1^k$ is $A_k(z)$, then
+\[
+             z_1^k=A_k(z)\,\underbrace{\int_B |x_1|^{2k}\,d\mu(x)}_
+                        {\text{average of the $k$th power of } |x_1|^2}.
+\]
+We can find every coefficient by computing the average on the right.
+
+\topic{A four-dimensional average in a triangle}
+Set $t=|x_1|^2$ and $q=|x_2|^2$. The ball condition is $t+q<1$.
+In each complex coordinate, a disk of squared radius $t$ has area $\pi t$.
+Equal increments of squared radius therefore cover equal areas.
+After averaging over angles, the points $(t,q)$ spread uniformly over
+the triangle below.
+
+\figureline{moments}{Figure 3. For fixed $t$, the second squared coordinate $q$ runs
+from $0$ to $1-t$. The triangle has area $1/2$, so the weight
+is $2(1-t)\,dt$. The reciprocal of each average gives a coefficient.}
+\[
+       \int_B |x_1|^{2k}\,d\mu(x)
+        =2\int_0^1 t^k(1-t)\,dt
+        =\frac{2}{(k+1)(k+2)} .
+\]
+Thus $A_k(z)=\binom{k+2}{2}z_1^k$. For example, recovering $x_1$
+requires a factor of $3$ because the average of $|x_1|^2$ is $1/3$.
+
+\topic{Put the powers back together}
+For any second input $w$, choose orthonormal coordinates in which
+$w=(r,0)$. Volume is unchanged and polynomials remain polynomials.
+Every term containing $\bar w_2$ vanishes. Write $s=w^\dagger z=r z_1$.
+Since $|s|<1$,
+\begin{equation}\label{eq:ball}
+          K_-(z,w)=1+3s+6s^2+10s^3+\cdots
+                    =\boxed{\displaystyle\frac{1}{(1-s)^3}} .
+\end{equation}
+Indeed, in three copies of $1+s+s^2+\cdots$, the coefficient of $s^k$
+counts the ways three nonnegative powers can sum to $k$. There are
+$\binom{k+2}{2}$ such ways. \appref{app:moments}{A} checks every mixed power.
+
+\conclusion{The inverse cube comes from the moments of ordinary volume
+in two complex dimensions. We never had to specify a power in advance.}

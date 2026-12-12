@@ -1,0 +1,284 @@
+Checked 15 routes
+Audited 74 owned declarations
+Concise.ProjectorCovarianceDraft.SkewAdjoint.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) : Prop
+Concise.ProjectorCovarianceDraft.Preserves.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V) : Prop
+Concise.ProjectorCovarianceDraft.moment.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z : V) : ℂ
+Concise.ProjectorCovarianceDraft.nonnull_transport.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (z : V) (hz : (B z) z ≠ 0) : (B (g z)) (g z) ≠ 0
+Concise.ProjectorCovarianceDraft.pairing_pullback.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (x z : V) : (B x) (g z) = (B (g.symm x)) z
+Concise.ProjectorCovarianceDraft.projector_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (z : V) :
+  Concise.GenericTraceProjectors.projector B (g z) = g.conj (Concise.GenericTraceProjectors.projector B z)
+Concise.ProjectorCovarianceDraft.conj_one.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V] (g : V ≃ₗ[ℂ] V) :
+  g.conj 1 = 1
+Concise.ProjectorCovarianceDraft.centered_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (z : V) :
+  Concise.GenericTraceProjectors.centered B (g z) = g.conj (Concise.GenericTraceProjectors.centered B z)
+Concise.ProjectorCovarianceDraft.skew_conjugate.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (A : Module.End ℂ V)
+  (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) :
+  Concise.ProjectorCovarianceDraft.SkewAdjoint B (g.symm.conj A)
+Concise.ProjectorCovarianceDraft.moment_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (A : Module.End ℂ V) (z : V) :
+  Concise.ProjectorCovarianceDraft.moment B A (g z) = Concise.ProjectorCovarianceDraft.moment B (g.symm.conj A) z
+Concise.ProjectorCovarianceDraft.moment_star.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hB : ∀ (x y : V), (B y) x = star ((B x) y))
+  (A : Module.End ℂ V) (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) (z : V) :
+  star (Concise.ProjectorCovarianceDraft.moment B A z) = Concise.ProjectorCovarianceDraft.moment B A z
+Concise.ProjectorCovarianceDraft.moment_real.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hB : ∀ (x y : V), (B y) x = star ((B x) y))
+  (A : Module.End ℂ V) (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) (z : V) :
+  ↑(Concise.ProjectorCovarianceDraft.moment B A z).re = Concise.ProjectorCovarianceDraft.moment B A z
+Concise.ProjectorCovarianceDraft.moment_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (A : Module.End ℂ V) (z : V) :
+  Concise.ProjectorCovarianceDraft.moment (c • B) A z = Concise.ProjectorCovarianceDraft.moment B A z
+Concise.ProjectorCovarianceDraft.centered_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (z : V) :
+  Concise.GenericTraceProjectors.centered (c • B) z = Concise.GenericTraceProjectors.centered B z
+Concise.ProjectorCovarianceDraft.projector_coadjoint_covariance.{u_1} {V : Type u_1} [AddCommGroup V]
+  [_root_.Module ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (A : Module.End ℂ V) (z : V) :
+  Concise.GenericTraceProjectors.projector B (g z) = g.conj (Concise.GenericTraceProjectors.projector B z) ∧
+    Concise.GenericTraceProjectors.centered B (g z) = g.conj (Concise.GenericTraceProjectors.centered B z) ∧
+      Concise.ProjectorCovarianceDraft.moment B A (g z) = Concise.ProjectorCovarianceDraft.moment B (g.symm.conj A) z
+Concise.ProjectorCovarianceDraft.source_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (A : Module.End ℂ V)
+  (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) (z : V) (hz : (B z) z ≠ 0) :
+  (B (g z)) (g z) ≠ 0 ∧
+    Concise.ProjectorCovarianceDraft.SkewAdjoint B (g.symm.conj A) ∧
+      ↑(Concise.ProjectorCovarianceDraft.moment B A (g z)).re = Concise.ProjectorCovarianceDraft.moment B A (g z) ∧
+        ↑(Concise.ProjectorCovarianceDraft.moment B (g.symm.conj A) z).re =
+            Concise.ProjectorCovarianceDraft.moment B (g.symm.conj A) z ∧
+          Concise.GenericTraceProjectors.projector B (g z) = g.conj (Concise.GenericTraceProjectors.projector B z) ∧
+            Concise.GenericTraceProjectors.centered B (g z) = g.conj (Concise.GenericTraceProjectors.centered B z) ∧
+              Concise.ProjectorCovarianceDraft.moment B A (g z) =
+                Concise.ProjectorCovarianceDraft.moment B (g.symm.conj A) z
+Concise.ProjectorCovarianceDraft.end_mul_rankOne.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z w : V) :
+  A * Concise.GenericTraceProjectors.rankOne B z w = Concise.GenericTraceProjectors.rankOne B (A z) w
+Concise.ProjectorCovarianceDraft.trace_end_projector.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z : V) :
+  (LinearMap.trace ℂ V) (A * Concise.GenericTraceProjectors.projector B z) = (B (A z)) z / (B z) z
+Concise.ProjectorCovarianceDraft.moment_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z : V) :
+  Concise.ProjectorCovarianceDraft.moment B A z =
+    Complex.I * (LinearMap.trace ℂ V) (A * Concise.GenericTraceProjectors.projector B z)
+Concise.ProjectorCovarianceDraft.pairing_smul.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (a b : ℂ) (x y : V) :
+  (B (a • x)) (b • y) = a * star b * (B x) y
+Concise.ProjectorCovarianceDraft.nonnull_scale_iff.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (a : ℂ) (ha : a ≠ 0) :
+  (B (a • z)) (a • z) ≠ 0 ↔ (B z) z ≠ 0
+Concise.ProjectorCovarianceDraft.projector_scale_total.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (a : ℂ) (ha : a ≠ 0) :
+  Concise.GenericTraceProjectors.projector B (a • z) = Concise.GenericTraceProjectors.projector B z
+Concise.ProjectorCovarianceDraft.rayProjector.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) : Projectivization ℂ V → Module.End ℂ V
+Concise.ProjectorCovarianceDraft.rayProjector_mk.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : z ≠ 0) :
+  Concise.ProjectorCovarianceDraft.rayProjector B (Projectivization.mk ℂ z hz) =
+    Concise.GenericTraceProjectors.projector B z
+Concise.ProjectorCovarianceDraft.RayNonNull.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (p : Projectivization ℂ V) : Prop
+Concise.ProjectorCovarianceDraft.rayNonNull_mk_iff.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : z ≠ 0) :
+  Concise.ProjectorCovarianceDraft.RayNonNull B (Projectivization.mk ℂ z hz) ↔ (B z) z ≠ 0
+Concise.ProjectorCovarianceDraft.rayAction.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V] (g : V ≃ₗ[ℂ] V) :
+  Projectivization ℂ V → Projectivization ℂ V
+Concise.ProjectorCovarianceDraft.rayAction_mk.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V] (g : V ≃ₗ[ℂ] V)
+  (z : V) (hz : z ≠ 0) :
+  Concise.ProjectorCovarianceDraft.rayAction g (Projectivization.mk ℂ z hz) = Projectivization.mk ℂ (g z) ⋯
+Concise.ProjectorCovarianceDraft.ray_nonnull_transport.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (p : Projectivization ℂ V)
+  (hp : Concise.ProjectorCovarianceDraft.RayNonNull B p) :
+  Concise.ProjectorCovarianceDraft.RayNonNull B (Concise.ProjectorCovarianceDraft.rayAction g p)
+Concise.ProjectorCovarianceDraft.rayCentered.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (p : Projectivization ℂ V) : Module.End ℂ V
+Concise.ProjectorCovarianceDraft.rayCentered_mk.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : z ≠ 0) :
+  Concise.ProjectorCovarianceDraft.rayCentered B (Projectivization.mk ℂ z hz) =
+    Concise.GenericTraceProjectors.centered B z
+Concise.ProjectorCovarianceDraft.rayProjector_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.rayProjector B (Concise.ProjectorCovarianceDraft.rayAction g p) =
+    g.conj (Concise.ProjectorCovarianceDraft.rayProjector B p)
+Concise.ProjectorCovarianceDraft.rayCentered_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.rayCentered B (Concise.ProjectorCovarianceDraft.rayAction g p) =
+    g.conj (Concise.ProjectorCovarianceDraft.rayCentered B p)
+Concise.ProjectorCovarianceDraft.rayProjector_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.rayProjector (c • B) p = Concise.ProjectorCovarianceDraft.rayProjector B p
+Concise.ProjectorCovarianceDraft.scaledLift.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V] (a : ℂˣ)
+  (g : V ≃ₗ[ℂ] V) : V ≃ₗ[ℂ] V
+Concise.ProjectorCovarianceDraft.scaledLift_apply.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V] (a : ℂˣ)
+  (g : V ≃ₗ[ℂ] V) (x : V) : (Concise.ProjectorCovarianceDraft.scaledLift a g) x = ↑a • g x
+Concise.ProjectorCovarianceDraft.scaledLift_symm_apply.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (a : ℂˣ) (g : V ≃ₗ[ℂ] V) (x : V) : (Concise.ProjectorCovarianceDraft.scaledLift a g).symm x = g.symm (↑a⁻¹ • x)
+Concise.ProjectorCovarianceDraft.rayAction_lift_independent.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (a : ℂˣ) (g : V ≃ₗ[ℂ] V) :
+  Concise.ProjectorCovarianceDraft.rayAction (Concise.ProjectorCovarianceDraft.scaledLift a g) =
+    Concise.ProjectorCovarianceDraft.rayAction g
+Concise.ProjectorCovarianceDraft.conjugation_lift_independent.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (a : ℂˣ) (g : V ≃ₗ[ℂ] V) (A : Module.End ℂ V) : (Concise.ProjectorCovarianceDraft.scaledLift a g).conj A = g.conj A
+Concise.ProjectorCovarianceDraft.coadjoint_lift_independent.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (a : ℂˣ) (g : V ≃ₗ[ℂ] V) (A : Module.End ℂ V) :
+  (Concise.ProjectorCovarianceDraft.scaledLift a g).symm.conj A = g.symm.conj A
+Concise.ProjectorCovarianceDraft.unitary_lift_phase.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (a : ℂˣ) (ha : ↑a * star ↑a = 1) :
+  Concise.ProjectorCovarianceDraft.Preserves B (Concise.ProjectorCovarianceDraft.scaledLift a g)
+Concise.ProjectorCovarianceDraft.rayMoment.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (p : Projectivization ℂ V) : ℂ
+Concise.ProjectorCovarianceDraft.rayMoment_mk.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z : V)
+  (hz : z ≠ 0) :
+  Concise.ProjectorCovarianceDraft.rayMoment B A (Projectivization.mk ℂ z hz) =
+    Concise.ProjectorCovarianceDraft.moment B A z
+Concise.ProjectorCovarianceDraft.moment_of_same_ray.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) (z w : V)
+  (hz : z ≠ 0) (hw : w ≠ 0) (h : Projectivization.mk ℂ z hz = Projectivization.mk ℂ w hw) :
+  Concise.ProjectorCovarianceDraft.moment B A z = Concise.ProjectorCovarianceDraft.moment B A w
+Concise.ProjectorCovarianceDraft.rayMoment_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (g : V ≃ₗ[ℂ] V)
+  (hg : Concise.ProjectorCovarianceDraft.Preserves B g) (A : Module.End ℂ V) (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.rayMoment B A (Concise.ProjectorCovarianceDraft.rayAction g p) =
+    Concise.ProjectorCovarianceDraft.rayMoment B (g.symm.conj A) p
+Concise.ProjectorCovarianceDraft.rayMoment_real.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (A : Module.End ℂ V)
+  (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) (p : Projectivization ℂ V) :
+  ↑(Concise.ProjectorCovarianceDraft.rayMoment B A p).re = Concise.ProjectorCovarianceDraft.rayMoment B A p
+Concise.ProjectorCovarianceDraft.rayMoment_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (A : Module.End ℂ V)
+  (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.rayMoment (c • B) A p = Concise.ProjectorCovarianceDraft.rayMoment B A p
+Concise.ProjectorCovarianceDraft.projective_source_covariance.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (g : V ≃ₗ[ℂ] V) (hg : Concise.ProjectorCovarianceDraft.Preserves B g)
+  (A : Module.End ℂ V) (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint B A) (p : Projectivization ℂ V)
+  (hp : Concise.ProjectorCovarianceDraft.RayNonNull B p) :
+  Concise.ProjectorCovarianceDraft.RayNonNull B (Concise.ProjectorCovarianceDraft.rayAction g p) ∧
+    Concise.ProjectorCovarianceDraft.SkewAdjoint B (g.symm.conj A) ∧
+      ↑(Concise.ProjectorCovarianceDraft.rayMoment B A (Concise.ProjectorCovarianceDraft.rayAction g p)).re =
+          Concise.ProjectorCovarianceDraft.rayMoment B A (Concise.ProjectorCovarianceDraft.rayAction g p) ∧
+        Concise.ProjectorCovarianceDraft.rayProjector B (Concise.ProjectorCovarianceDraft.rayAction g p) =
+            g.conj (Concise.ProjectorCovarianceDraft.rayProjector B p) ∧
+          Concise.ProjectorCovarianceDraft.rayCentered B (Concise.ProjectorCovarianceDraft.rayAction g p) =
+              g.conj (Concise.ProjectorCovarianceDraft.rayCentered B p) ∧
+            Concise.ProjectorCovarianceDraft.rayMoment B A (Concise.ProjectorCovarianceDraft.rayAction g p) =
+              Concise.ProjectorCovarianceDraft.rayMoment B (g.symm.conj A) p
+Concise.ProjectorCovarianceDraft.rayNonNull_form_scale_iff.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (p : Projectivization ℂ V) :
+  Concise.ProjectorCovarianceDraft.RayNonNull (c • B) p ↔ Concise.ProjectorCovarianceDraft.RayNonNull B p
+Concise.ProjectorCovarianceDraft.skew_form_scale_iff.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (A : Module.End ℂ V) :
+  Concise.ProjectorCovarianceDraft.SkewAdjoint (c • B) A ↔ Concise.ProjectorCovarianceDraft.SkewAdjoint B A
+Concise.ProjectorCovarianceDraft.matrixMoment (compact : Bool) (A : Concise.TraceProjectors.Operator)
+  (z : Concise.HermitianCycles.Homogeneous) : ℂ
+Concise.ProjectorCovarianceDraft.matrixMoment_eq_moment (compact : Bool) (A : Concise.TraceProjectors.Operator)
+  (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.ProjectorCovarianceDraft.matrixMoment compact A z =
+    Concise.ProjectorCovarianceDraft.moment (Concise.GenericTraceProjectors.signedForm compact) (Matrix.toLin' A) z
+Concise.ProjectorCovarianceDraft.matrixMoment_ratio (compact : Bool) (A : Concise.TraceProjectors.Operator)
+  (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.ProjectorCovarianceDraft.matrixMoment compact A z =
+    Complex.I *
+      (Concise.HermitianCycles.signedHermitian compact (Matrix.mulVec A z) z /
+        Concise.HermitianCycles.signedHermitian compact z z)
+Concise.ProjectorCovarianceDraft.signed_preserves (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous ≃ₗ[ℂ] Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Concise.HermitianCycles.signedHermitian compact (g x) (g y) =
+        Concise.HermitianCycles.signedHermitian compact x y) :
+  Concise.ProjectorCovarianceDraft.Preserves (Concise.GenericTraceProjectors.signedForm compact) g
+Concise.ProjectorCovarianceDraft.matrix_projector_covariance (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous ≃ₗ[ℂ] Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Concise.HermitianCycles.signedHermitian compact (g x) (g y) = Concise.HermitianCycles.signedHermitian compact x y)
+  (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.projector compact (g z) =
+    LinearMap.toMatrix' ↑g * Concise.TraceProjectors.projector compact z * LinearMap.toMatrix' ↑g.symm
+Concise.ProjectorCovarianceDraft.matrix_centered_covariance (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous ≃ₗ[ℂ] Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Concise.HermitianCycles.signedHermitian compact (g x) (g y) = Concise.HermitianCycles.signedHermitian compact x y)
+  (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.centered compact (g z) =
+    LinearMap.toMatrix' ↑g * Concise.TraceProjectors.centered compact z * LinearMap.toMatrix' ↑g.symm
+Concise.ProjectorCovarianceDraft.matrix_moment_covariance (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous ≃ₗ[ℂ] Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Concise.HermitianCycles.signedHermitian compact (g x) (g y) = Concise.HermitianCycles.signedHermitian compact x y)
+  (A : Concise.TraceProjectors.Operator) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.ProjectorCovarianceDraft.matrixMoment compact A (g z) =
+    Concise.ProjectorCovarianceDraft.matrixMoment compact (LinearMap.toMatrix' ↑g.symm * A * LinearMap.toMatrix' ↑g) z
+Concise.ProjectorCovarianceDraft.signed_source_covariance (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous ≃ₗ[ℂ] Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Concise.HermitianCycles.signedHermitian compact (g x) (g y) = Concise.HermitianCycles.signedHermitian compact x y)
+  (A : Concise.TraceProjectors.Operator)
+  (hA :
+    Concise.ProjectorCovarianceDraft.SkewAdjoint (Concise.GenericTraceProjectors.signedForm compact) (Matrix.toLin' A))
+  (z : Concise.HermitianCycles.Homogeneous) (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.HermitianCycles.signedHermitian compact (g z) (g z) ≠ 0 ∧
+    ↑(Concise.ProjectorCovarianceDraft.matrixMoment compact A (g z)).re =
+        Concise.ProjectorCovarianceDraft.matrixMoment compact A (g z) ∧
+      Concise.TraceProjectors.projector compact (g z) =
+          LinearMap.toMatrix' ↑g * Concise.TraceProjectors.projector compact z * LinearMap.toMatrix' ↑g.symm ∧
+        Concise.TraceProjectors.centered compact (g z) =
+            LinearMap.toMatrix' ↑g * Concise.TraceProjectors.centered compact z * LinearMap.toMatrix' ↑g.symm ∧
+          Concise.ProjectorCovarianceDraft.matrixMoment compact A (g z) =
+            Concise.ProjectorCovarianceDraft.matrixMoment compact
+              (LinearMap.toMatrix' ↑g.symm * A * LinearMap.toMatrix' ↑g) z
+Concise.ProjectorCovarianceDraft.event_preserves.{u_2} {compact : Bool} {Index : Type u_2}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s) :
+  Concise.ProjectorCovarianceDraft.Preserves (Concise.GenericTraceProjectors.signedForm compact)
+    (Concise.LogicTransport.eventEquiv s hs)
+Concise.ProjectorCovarianceDraft.actual_event_covariance.{u_2} {compact : Bool} {Index : Type u_2}
+  (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)
+  (A : Module.End ℂ Concise.HermitianCycles.Homogeneous)
+  (hA : Concise.ProjectorCovarianceDraft.SkewAdjoint (Concise.GenericTraceProjectors.signedForm compact) A)
+  (p : Projectivization ℂ Concise.HermitianCycles.Homogeneous)
+  (hp : Concise.ProjectorCovarianceDraft.RayNonNull (Concise.GenericTraceProjectors.signedForm compact) p) :
+  Concise.ProjectorCovarianceDraft.RayNonNull (Concise.GenericTraceProjectors.signedForm compact)
+      (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p) ∧
+    Concise.ProjectorCovarianceDraft.SkewAdjoint (Concise.GenericTraceProjectors.signedForm compact)
+        ((Concise.LogicTransport.eventEquiv s hs).symm.conj A) ∧
+      ↑(Concise.ProjectorCovarianceDraft.rayMoment (Concise.GenericTraceProjectors.signedForm compact) A
+                (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p)).re =
+          Concise.ProjectorCovarianceDraft.rayMoment (Concise.GenericTraceProjectors.signedForm compact) A
+            (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p) ∧
+        Concise.ProjectorCovarianceDraft.rayProjector (Concise.GenericTraceProjectors.signedForm compact)
+              (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p) =
+            (Concise.LogicTransport.eventEquiv s hs).conj
+              (Concise.ProjectorCovarianceDraft.rayProjector (Concise.GenericTraceProjectors.signedForm compact) p) ∧
+          Concise.ProjectorCovarianceDraft.rayCentered (Concise.GenericTraceProjectors.signedForm compact)
+                (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p) =
+              (Concise.LogicTransport.eventEquiv s hs).conj
+                (Concise.ProjectorCovarianceDraft.rayCentered (Concise.GenericTraceProjectors.signedForm compact) p) ∧
+            Concise.ProjectorCovarianceDraft.rayMoment (Concise.GenericTraceProjectors.signedForm compact) A
+                (Concise.ProjectorCovarianceDraft.rayAction (Concise.LogicTransport.eventEquiv s hs) p) =
+              Concise.ProjectorCovarianceDraft.rayMoment (Concise.GenericTraceProjectors.signedForm compact)
+                ((Concise.LogicTransport.eventEquiv s hs).symm.conj A) p

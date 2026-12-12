@@ -1,0 +1,569 @@
+{
+  "status": "passed",
+  "scope": "Independent source-derived requirements, exact context categories to be bound by combined policy; this is not a new Lean audit.",
+  "sources": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumCore.lean": "a961aee3517cb303418ed45a577e315fb5bf2f4e93c46ea3a7d90e976a0644e5",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumSemantics.lean": "6253c6cffb269466dcbbfd86ace861477979c90c31e30e6d3824de0535fb6ce1",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumInterpretation.lean": "dadea6780623f73ca594a76e7f570bb3300ebe1bcb57c4e112747ec6b76bb783",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumMembership.lean": "c151f6644449b86d846d7a0c496c6d0938f40cf6cad5a1695f1ffa3c1f49ff74",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionCore.lean": "b07f8c69b3bf920d3267f41d975e427949f27d6aceb75e7705c2370c2f8a9bde",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMeaning.lean": "4d8d6575b829521c8fd1962f2aa25313702c40964f328156f201bcbb4fb92de4",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeExpansionMembership.lean": "f914c95b70f431daa2d96e736432e25ecd1770b2982df1aa3b39eb697f5a76b3",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-specification-assembly/NativeSpecificationAssembly.lean": "89749c0197db4bd8968e37a49201ed73fc561ad39a796ef55ebf0977b10746b1"
+  },
+  "graph_sha256": "319d232a69103e23870299d99884e5e564de3a8a15caf2570a88f81a26b557c4",
+  "route_count": 36,
+  "routes": {
+    "Concise.NativeFiniteSumInterpretation.scalarValues_writeRow": {
+      "group": "native-finite-rows",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.row_section",
+        "Concise.NativeGeometryInterpretation.scalarValues_write"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.row_section",
+        "Concise.NativeGeometryInterpretation.scalarValues_write"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumInterpretation.sum_meaning": {
+      "group": "native-finite-rows",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.scalarValues_writeRow",
+        "Concise.NativeGeometryInterpretation.term_meaning"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.scalarValues_writeRow",
+        "Concise.NativeGeometryInterpretation.term_meaning"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumInterpretation.matrix_meaning": {
+      "group": "native-finite-rows",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.readRow_nativeRow",
+        "Concise.NativeFiniteSumInterpretation.sum_meaning",
+        "Drk.Logicality.NativeArithmetic.scalarSection_injective"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.readRow_nativeRow",
+        "Concise.NativeFiniteSumInterpretation.sum_meaning",
+        "Drk.Logicality.NativeArithmetic.scalarSection_injective"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumInterpretation.problem_meaning": {
+      "group": "native-finite-rows",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.matrix_meaning",
+        "Concise.NativeUniquePairInterpretation.parameters_meaning"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.matrix_meaning",
+        "Concise.NativeUniquePairInterpretation.parameters_meaning"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumInterpretation.problem_packet_view": {
+      "group": "native-finite-rows",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.problem_meaning",
+        "Concise.NativeGeometryInterpretation.scalarValues_prepare",
+        "Concise.NativeGeometryPacket.valuationView_packet"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.problem_meaning",
+        "Concise.NativeGeometryInterpretation.scalarValues_prepare",
+        "Concise.NativeGeometryPacket.valuationView_packet"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMeaning.problem_iff_kernel": {
+      "group": "whole-expansion-equivalence",
+      "required": [
+        "Concise.NativeExpansionMeaning.eval_left",
+        "Concise.NativeExpansionMeaning.eval_right",
+        "Concise.NativeFiniteSumSemantics.evalSum_congr",
+        "Concise.NativeFiniteSumSemantics.holds_iff_matrices"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMeaning.eval_left",
+        "Concise.NativeExpansionMeaning.eval_right",
+        "Concise.NativeFiniteSumSemantics.evalSum_congr",
+        "Concise.NativeFiniteSumSemantics.holds_iff_matrices"
+      ],
+      "historical_context_policy": "clean",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMeaning.full_of_kernel": {
+      "group": "whole-expansion-equivalence",
+      "required": [
+        "Finset.sum_apply",
+        "Finset.sum_congr",
+        "Finsupp.linearCombination_apply",
+        "Finsupp.sum"
+      ],
+      "direct_body": [
+        "Finset.sum_apply",
+        "Finset.sum_congr",
+        "Finsupp.linearCombination_apply",
+        "Finsupp.sum"
+      ],
+      "historical_context_policy": "pullback-definition-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMeaning.kernel_of_full": {
+      "group": "whole-expansion-equivalence",
+      "required": [
+        "Finsupp.linearCombination_single"
+      ],
+      "direct_body": [
+        "Finsupp.linearCombination_single"
+      ],
+      "historical_context_policy": "pullback-definition-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMeaning.problem_iff_full": {
+      "group": "whole-expansion-equivalence",
+      "required": [
+        "Concise.NativeExpansionMeaning.full_of_kernel",
+        "Concise.NativeExpansionMeaning.kernel_of_full",
+        "Concise.NativeExpansionMeaning.problem_iff_kernel"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMeaning.full_of_kernel",
+        "Concise.NativeExpansionMeaning.kernel_of_full",
+        "Concise.NativeExpansionMeaning.problem_iff_kernel"
+      ],
+      "historical_context_policy": "pullback-definition-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMeaning.full_of_accepted": {
+      "group": "arbitrary-expansion-proof",
+      "required": [
+        "Concise.NativeExpansionMeaning.problem_iff_full",
+        "Concise.NativeFiniteSumSemantics.check_sound"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMeaning.problem_iff_full",
+        "Concise.NativeFiniteSumSemantics.check_sound"
+      ],
+      "historical_context_policy": "pullback-definition-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.stored_packet_iff": {
+      "group": "native-stored-problem",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode",
+        "Concise.NativeFiniteSumInterpretation.problem_packet_view",
+        "Drk.Logicality.NativeArithmetic.naturalSection_injective"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.decodeProblem_encode",
+        "Concise.NativeFiniteSumInterpretation.problem_packet_view",
+        "Drk.Logicality.NativeArithmetic.naturalSection_injective"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.accepted_sound": {
+      "group": "arbitrary-numeric-proof",
+      "required": [
+        "Concise.NativeFiniteSumCodecs.checkCode_problem",
+        "Concise.NativeFiniteSumSemantics.check_sound"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumCodecs.checkCode_problem",
+        "Concise.NativeFiniteSumSemantics.check_sound"
+      ],
+      "historical_context_policy": "clean",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.stored_of_accepted": {
+      "group": "arbitrary-numeric-proof",
+      "required": [
+        "Concise.NativeFiniteSumMembership.accepted_sound",
+        "Concise.NativeFiniteSumMembership.stored_packet_iff"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.accepted_sound",
+        "Concise.NativeFiniteSumMembership.stored_packet_iff"
+      ],
+      "historical_context_policy": "origin-normalization",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_sound": {
+      "group": "arbitrary-native-member",
+      "required": [
+        "Concise.NativeFiniteSumMembership.accepted_sound"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.accepted_sound"
+      ],
+      "historical_context_policy": "inherited-member-basis",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_native": {
+      "group": "arbitrary-native-member",
+      "required": [
+        "Concise.NativeFiniteSumInterpretation.problem_packet_view",
+        "Concise.NativeFiniteSumMembership.member_sound"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumInterpretation.problem_packet_view",
+        "Concise.NativeFiniteSumMembership.member_sound"
+      ],
+      "historical_context_policy": "inherited-member-basis-and-origin",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_iff": {
+      "group": "source-admission",
+      "required": [
+        "Concise.NativeFiniteSumMembership.stored_of_accepted",
+        "Concise.NativeGeometryPacket.packet_admissible_iff"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.stored_of_accepted",
+        "Concise.NativeGeometryPacket.packet_admissible_iff"
+      ],
+      "historical_context_policy": "predecessor-member_iff",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_at": {
+      "group": "source-history",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_iff"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_iff"
+      ],
+      "historical_context_policy": "predecessor-member_at",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_history": {
+      "group": "source-history",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_at",
+        "Concise.NativeFiniteSumMembership.member_iff",
+        "Concise.NativeGeometryPacket.formula_section",
+        "Concise.NativeGeometryPacket.orbit_packet",
+        "Concise.NativeGeometryPacket.packet_admissible_iff",
+        "Concise.NativeGeometryPacket.proof_section",
+        "Concise.NativeGeometryPacket.sourceView_packet",
+        "Concise.NativeGeometryPacket.valuation_section"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_at",
+        "Concise.NativeFiniteSumMembership.member_iff",
+        "Concise.NativeGeometryPacket.formula_section",
+        "Concise.NativeGeometryPacket.orbit_packet",
+        "Concise.NativeGeometryPacket.packet_admissible_iff",
+        "Concise.NativeGeometryPacket.proof_section",
+        "Concise.NativeGeometryPacket.sourceView_packet",
+        "Concise.NativeGeometryPacket.valuation_section"
+      ],
+      "historical_context_policy": "predecessor-member_history",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_source_sections": {
+      "group": "source-history",
+      "required": [
+        "Concise.NativeGeometryPacket.packet_source_history"
+      ],
+      "direct_body": [
+        "Concise.NativeGeometryPacket.packet_source_history"
+      ],
+      "historical_context_policy": "inherited-member-basis-and-origin",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_four_returns": {
+      "group": "source-history",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_iff",
+        "Concise.NativeGeometryPacket.packet_four_returns"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_iff",
+        "Concise.NativeGeometryPacket.packet_four_returns"
+      ],
+      "historical_context_policy": "predecessor-member_four_returns",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_exists_of_source": {
+      "group": "source-admission",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_iff"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_iff"
+      ],
+      "historical_context_policy": "predecessor-member_exists_of_source",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeFiniteSumMembership.member_exists": {
+      "group": "source-admission",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_exists_of_source"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_exists_of_source"
+      ],
+      "historical_context_policy": "predecessor-member_exists",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMembership.full_statement_of_member": {
+      "group": "whole-expansion-native-member",
+      "required": [
+        "Concise.NativeExpansionMeaning.problem_iff_full",
+        "Concise.NativeFiniteSumMembership.member_sound"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMeaning.problem_iff_full",
+        "Concise.NativeFiniteSumMembership.member_sound"
+      ],
+      "historical_context_policy": "inherited-member-basis",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMembership.native_statement_of_member": {
+      "group": "whole-expansion-native-member",
+      "required": [
+        "Concise.NativeFiniteSumMembership.member_native"
+      ],
+      "direct_body": [
+        "Concise.NativeFiniteSumMembership.member_native"
+      ],
+      "historical_context_policy": "inherited-member-basis-and-origin",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMembership.expansion_of_member": {
+      "group": "whole-expansion-native-member",
+      "required": [
+        "Concise.NativeExpansionMembership.full_statement_of_member"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMembership.full_statement_of_member"
+      ],
+      "historical_context_policy": "inherited-member-basis",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeExpansionMembership.code_accepted": {
+      "group": "fixed-expansion-constructor",
+      "required": [
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeFiniteSumCodecs.checkCode_encoded"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeFiniteSumCodecs.checkCode_encoded"
+      ],
+      "historical_context_policy": "clean",
+      "fixed_certificate_independence": false,
+      "observed_fixed_suppliers": [
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.overlapProof",
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeExpansionCore.certificate",
+        "Concise.NativeExpansionMembership.code",
+        "Concise.NativeExpansionMembership.code_accepted"
+      ]
+    },
+    "Concise.NativeExpansionMembership.solution_member_of_source": {
+      "group": "fixed-expansion-constructor",
+      "required": [
+        "Concise.NativeExpansionMembership.code_accepted",
+        "Concise.NativeFiniteSumMembership.member_exists_of_source"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMembership.code_accepted",
+        "Concise.NativeFiniteSumMembership.member_exists_of_source"
+      ],
+      "historical_context_policy": "predecessor-solution_member_of_source",
+      "fixed_certificate_independence": false,
+      "observed_fixed_suppliers": [
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.overlapProof",
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeExpansionCore.certificate",
+        "Concise.NativeExpansionMembership.code",
+        "Concise.NativeExpansionMembership.code_accepted"
+      ]
+    },
+    "Concise.NativeExpansionMembership.solution_member": {
+      "group": "fixed-expansion-constructor",
+      "required": [
+        "Concise.NativeExpansionMembership.code_accepted",
+        "Concise.NativeFiniteSumMembership.member_exists"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMembership.code_accepted",
+        "Concise.NativeFiniteSumMembership.member_exists"
+      ],
+      "historical_context_policy": "predecessor-solution_member",
+      "fixed_certificate_independence": false,
+      "observed_fixed_suppliers": [
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.overlapProof",
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeExpansionCore.certificate",
+        "Concise.NativeExpansionMembership.code",
+        "Concise.NativeExpansionMembership.code_accepted"
+      ]
+    },
+    "Concise.NativeExpansionMembership.solution_member_history": {
+      "group": "fixed-expansion-constructor",
+      "required": [
+        "Concise.NativeExpansionMembership.full_statement_of_member",
+        "Concise.NativeExpansionMembership.native_statement_of_member",
+        "Concise.NativeExpansionMembership.solution_member",
+        "Concise.NativeFiniteSumMembership.member_at",
+        "Concise.NativeFiniteSumMembership.member_history",
+        "Concise.NativeGeometryPacket.orbit_packet"
+      ],
+      "direct_body": [
+        "Concise.NativeExpansionMembership.full_statement_of_member",
+        "Concise.NativeExpansionMembership.native_statement_of_member",
+        "Concise.NativeExpansionMembership.solution_member",
+        "Concise.NativeFiniteSumMembership.member_at",
+        "Concise.NativeFiniteSumMembership.member_history",
+        "Concise.NativeGeometryPacket.orbit_packet"
+      ],
+      "historical_context_policy": "predecessor-solution_member_history",
+      "fixed_certificate_independence": false,
+      "observed_fixed_suppliers": [
+        "Concise.NativeAdjointKernelCore.certificate",
+        "Concise.NativeAdjointKernelCore.overlapProof",
+        "Concise.NativeExpansionCore.accepted",
+        "Concise.NativeExpansionCore.certificate",
+        "Concise.NativeExpansionMembership.code",
+        "Concise.NativeExpansionMembership.code_accepted"
+      ]
+    },
+    "Concise.NativeSpecificationAssembly.pullback_mem": {
+      "group": "external-shared-specification",
+      "required": [
+        "Drk.FPL.GeneratedSectionPresentations.expansion_nonempty"
+      ],
+      "direct_body": [
+        "Drk.FPL.GeneratedSectionPresentations.expansion_nonempty"
+      ],
+      "historical_context_policy": "expansion-existence-and-pullback-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.transportedSection": {
+      "group": "external-shared-specification",
+      "required": [
+        "Concise.NativeSpecificationAssembly.pullback_mem"
+      ],
+      "direct_body": [
+        "Concise.NativeSpecificationAssembly.pullback_mem"
+      ],
+      "historical_context_policy": "expansion-existence-and-pullback-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.output": {
+      "group": "external-shared-specification",
+      "required": [
+        "Concise.NativeSpecificationAssembly.transportedSection",
+        "Drk.FPL.CommutatorSelection.tangentGenerator"
+      ],
+      "direct_body": [
+        "Concise.NativeSpecificationAssembly.transportedSection",
+        "Drk.FPL.CommutatorSelection.tangentGenerator"
+      ],
+      "historical_context_policy": "expansion-existence-and-pullback-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.output_satisfies": {
+      "group": "external-shared-specification",
+      "required": [
+        "Concise.NativeSpecificationAssembly.output"
+      ],
+      "direct_body": [
+        "Concise.NativeSpecificationAssembly.output"
+      ],
+      "historical_context_policy": "specification-and-expansion-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.unique_output": {
+      "group": "external-shared-specification",
+      "required": [
+        "Concise.NativeSpecificationAssembly.state_ext",
+        "Drk.FPL.GeneratedSectionPresentations.expansion_nonempty"
+      ],
+      "direct_body": [
+        "Concise.NativeSpecificationAssembly.state_ext",
+        "Drk.FPL.GeneratedSectionPresentations.expansion_nonempty"
+      ],
+      "historical_context_policy": "specification-and-expansion-existence",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.exists_unique": {
+      "group": "external-shared-specification",
+      "required": [
+        "Concise.NativeSpecificationAssembly.output",
+        "Concise.NativeSpecificationAssembly.output_satisfies",
+        "Concise.NativeSpecificationAssembly.unique_output"
+      ],
+      "direct_body": [
+        "Concise.NativeSpecificationAssembly.output",
+        "Concise.NativeSpecificationAssembly.output_satisfies",
+        "Concise.NativeSpecificationAssembly.unique_output"
+      ],
+      "historical_context_policy": "specification-and-expansion-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    },
+    "Concise.NativeSpecificationAssembly.exists_unique_of_accepted": {
+      "group": "external-arbitrary-accepted-assembly",
+      "required": [
+        "Concise.NativeCompanionMeaning.full_of_accepted",
+        "Concise.NativeExpansionMeaning.full_of_accepted",
+        "Concise.NativeSpecificationAssembly.exists_unique"
+      ],
+      "direct_body": [
+        "Concise.NativeCompanionMeaning.full_of_accepted",
+        "Concise.NativeExpansionMeaning.full_of_accepted",
+        "Concise.NativeSpecificationAssembly.exists_unique"
+      ],
+      "historical_context_policy": "specification-and-expansion-support",
+      "fixed_certificate_independence": true,
+      "observed_fixed_suppliers": []
+    }
+  },
+  "failures": []
+}

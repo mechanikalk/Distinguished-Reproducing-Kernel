@@ -1,0 +1,109 @@
+def kernel_pairing_specs(by_name):
+    """Expand fixed canonical route contracts over the current local graph."""
+    specs = {}
+    for root, source in KERNEL_PAIRING_ROUTE_SPECS.items():
+        config = {key: list(value) if isinstance(value, list) else value
+                  for key, value in source.items()}
+        unknown = ({root} | set(config["required"]) | set(config["direct_body"])) - by_name.keys()
+        if unknown:
+            raise AuditError(f"Unknown kernel-pairing route names for {root}: {sorted(unknown)}")
+        # sorryAx is checked through the fresh AX audit, not a nonexistent local vertex.
+        unknown_forbidden = set(config["forbidden"]) - by_name.keys() - {"sorryAx"}
+        if unknown_forbidden:
+            raise AuditError(f"Unknown kernel-pairing exclusions for {root}: {sorted(unknown_forbidden)}")
+        config["forbidden_expanded"] = (set(config["forbidden"]) & by_name.keys()) | {
+            name for name in by_name
+            if any(name.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+        config["axiom_exclusions"] = sorted(set(config["forbidden"]) & {"sorryAx"})
+        specs[root] = config
+    return specs
+
+
+def kernel_pairing_audit(rows, construction, source_paths):
+    """Exact new owners and current local type/body routes, with fresh owned AX."""
+    if FINAL_SOURCE_COHORT is None or set(source_paths) != set(FINAL_SOURCE_COHORT):
+        raise AuditError("Kernel-pairing source cohort is unsealed or differs")
+    by_name = {row["name"]: row for row in rows}
+    if len(by_name) != len(rows):
+        raise AuditError("Duplicate kernel-pairing graph names")
+    all_owned = [row for row in rows
+                 if row["module"] == "Concise" or row["module"].startswith("Concise.")]
+    actual_census = {
+        "source_count": len(source_paths), "local_graph_rows": len(rows),
+        "owned_declarations": len(all_owned),
+        "owned_theorems": sum(row["kind"] == "theorem" for row in all_owned),
+        "namespace_theorems": sum(row["kind"] == "theorem" and row["name"].startswith("Concise.")
+                                   for row in rows)}
+    if actual_census != KERNEL_PAIRING_CENSUS:
+        raise AuditError(f"Kernel-pairing compiled census differs: {actual_census}")
+    modules = {spec["module"] for spec in KERNEL_PAIRING_OWNED.values()}
+    owned = {name: row for name, row in by_name.items() if row["module"] in modules}
+    if owned.keys() != KERNEL_PAIRING_OWNED.keys():
+        raise AuditError("Kernel-pairing exact module-owned inventory differs")
+    for name, spec in KERNEL_PAIRING_OWNED.items():
+        row = owned[name]
+        if (row["module"] != spec["module"] or row["kind"] != spec["kind"] or
+                not row["axioms_audited"] or sorted(row["axioms"]) != spec["axioms"]):
+            raise AuditError(f"Kernel-pairing owned kind/axiom contract differs: {name}")
+    specs = kernel_pairing_specs(by_name)
+    results, diagnostics = {}, {}
+    for root, config in specs.items():
+        row = by_name[root]
+        if root not in owned:
+            raise AuditError(f"Kernel-pairing route is not an audited new declaration: {root}")
+        reached, pending = set(), [root]
+        while pending:
+            name = pending.pop()
+            if name in reached:
+                continue
+            if name not in by_name:
+                raise AuditError(f"Missing kernel-pairing dependency: {name}")
+            reached.add(name)
+            pending.extend(by_name[name]["type_references"])
+            pending.extend(by_name[name]["body_references"])
+        required = set(config["required"])
+        forbidden = config["forbidden_expanded"]
+        direct = set(config["direct_body"])
+        expected_hits = set(config.get("diagnostic_expected_present", []))
+        if expected_hits and not config["diagnostic_only"]:
+            raise AuditError(f"Ordinary kernel-pairing gate has a diagnostic exception: {root}")
+        if not expected_hits <= forbidden:
+            raise AuditError(f"Kernel-pairing diagnostic is outside its explicit exclusions: {root}")
+        if (required - reached or forbidden & reached != expected_hits or
+                direct - set(row["body_references"]) or
+                set(config["axiom_exclusions"]) & set(row["axioms"])):
+            raise AuditError(f"Wrong kernel-pairing route {root}: missing={sorted(required-reached)}, "
+                             f"forbidden={sorted(forbidden & reached)}, "
+                             f"direct_missing={sorted(direct-set(row['body_references']))}")
+        if not config["diagnostic_only"]:
+            geometric = construction["routes"].get(root)
+            if (geometric is None or geometric["required_present"] != sorted(required) or
+                    geometric["forbidden_absent"] != sorted(forbidden)):
+                raise AuditError(f"Kernel-pairing geometric gate differs: {root}")
+        elif root in construction["routes"]:
+            raise AuditError(f"Diagnostic kernel-pairing route presented as an exclusion gate: {root}")
+        result = {
+            "group": config["group"], "kind": row["kind"], "axioms": sorted(row["axioms"]),
+            "local_dependency_count": len(reached), "required_present": sorted(required),
+            "forbidden_absent": sorted(forbidden - expected_hits), "direct_body_required_present": sorted(direct),
+            "forbidden_prefixes": config["forbidden_prefixes"],
+            "axiom_exclusions_absent": config["axiom_exclusions"],
+            "external_requirements_outside_local_graph": config["external_required"]}
+        if config["diagnostic_only"]:
+            result["diagnostic_suppliers_reached"] = sorted(expected_hits)
+            result["scope"] = "Required/body routes and the exact recorded dependency are enforced; this is not whole-history supplier independence."
+            diagnostics[root] = result
+        else:
+            results[root] = result
+    owned_modules = {
+        module: {"declaration_count": sum(row["module"] == module for row in owned.values()),
+                 "theorem_count": sum(row["module"] == module and row["kind"] == "theorem"
+                                      for row in owned.values()),
+                 "axiom_union": sorted({a for row in owned.values() if row["module"] == module
+                                        for a in row["axioms"]})}
+        for module in sorted(modules)}
+    return {"compiled_census": actual_census, "owned_modules": owned_modules,
+            "owned_declaration_count": len(owned), "route_count": len(results), "routes": results,
+            "diagnostic_route_count": len(diagnostics), "diagnostics": diagnostics,
+            "frozen_full_imported_route_evidence": KERNEL_PAIRING_IMPORTED_EVIDENCE,
+            "scope": KERNEL_PAIRING_SCOPE}

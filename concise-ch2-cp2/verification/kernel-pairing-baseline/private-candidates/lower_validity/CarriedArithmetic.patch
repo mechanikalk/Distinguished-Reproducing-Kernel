@@ -1,0 +1,61 @@
+--- baseline/Concise/CarriedArithmetic.lean
++++ candidate/Concise/CarriedArithmetic.lean
+@@ -178,7 +178,8 @@
+     Equivalent (stateEquiv s hs (numberPoint (a + b)))
+       (stateAdd s hs (stateEquiv s hs (numberPoint a)) (stateEquiv s hs (numberPoint b))) := by
+   have h := (carried_construction s hs (numberPoint a) (numberPoint b)
+-    addConstruction (add_valid a b)).2
++    addConstruction (IncidenceValidity.addition_of_accepted a b
++      IncidenceCertificateCore.additionCertificate IncidenceCertificateCore.addition_accepted)).2
+   change Equivalent (stateEquiv s hs (eval (coordinates a b) addConstruction)) _ at h
+   rw [add_coordinates] at h
+   exact h
+@@ -187,7 +188,8 @@
+     Equivalent (stateEquiv s hs (numberPoint (a * b)))
+       (stateMul s hs (stateEquiv s hs (numberPoint a)) (stateEquiv s hs (numberPoint b))) := by
+   have h := (carried_construction s hs (numberPoint a) (numberPoint b)
+-    mulConstruction (mul_valid a b)).2
++    mulConstruction (IncidenceValidity.multiplication_of_accepted a b
++      IncidenceCertificateCore.multiplicationCertificate IncidenceCertificateCore.multiplication_accepted)).2
+   change Equivalent (stateEquiv s hs (eval (coordinates a b) mulConstruction)) _ at h
+   rw [mul_coordinates] at h
+   exact h
+@@ -196,7 +198,8 @@
+     Equivalent (stateEquiv s hs (numberPoint (-a)))
+       (stateNeg s hs (stateEquiv s hs (numberPoint a))) := by
+   have h := (carried_construction s hs (numberPoint a) (numberPoint a)
+-    negConstruction (neg_valid a a)).2
++    negConstruction (IncidenceValidity.negation_of_accepted a a
++      IncidenceNegSubCore.negationCertificate IncidenceNegSubCore.negation_accepted)).2
+   change Equivalent (stateEquiv s hs (eval (coordinates a a) negConstruction)) _ at h
+   rw [neg_coordinates] at h
+   exact h
+@@ -205,7 +208,8 @@
+     Equivalent (stateEquiv s hs (numberPoint (a - b)))
+       (stateSub s hs (stateEquiv s hs (numberPoint a)) (stateEquiv s hs (numberPoint b))) := by
+   have h := (carried_construction s hs (numberPoint a) (numberPoint b)
+-    subConstruction (sub_valid a b)).2
++    subConstruction (IncidenceValidity.subtraction_of_accepted a b
++      IncidenceNegSubCore.subtractionCertificate IncidenceNegSubCore.subtraction_accepted)).2
+   change Equivalent (stateEquiv s hs (eval (coordinates a b) subConstruction)) _ at h
+   rw [sub_coordinates] at h
+   exact h
+@@ -220,10 +224,14 @@
+       subConstruction ∧
+     Valid (stateFrame s hs (stateEquiv s hs (numberPoint a)) (stateEquiv s hs (numberPoint b)))
+       mulConstruction :=
+-  ⟨(carried_construction s hs _ _ _ (add_valid a b)).1,
+-    (carried_construction s hs _ _ _ (neg_valid a a)).1,
+-    (carried_construction s hs _ _ _ (sub_valid a b)).1,
+-    (carried_construction s hs _ _ _ (mul_valid a b)).1⟩
++  ⟨(carried_construction s hs _ _ _ (IncidenceValidity.addition_of_accepted a b
++      IncidenceCertificateCore.additionCertificate IncidenceCertificateCore.addition_accepted)).1,
++    (carried_construction s hs _ _ _ (IncidenceValidity.negation_of_accepted a a
++      IncidenceNegSubCore.negationCertificate IncidenceNegSubCore.negation_accepted)).1,
++    (carried_construction s hs _ _ _ (IncidenceValidity.subtraction_of_accepted a b
++      IncidenceNegSubCore.subtractionCertificate IncidenceNegSubCore.subtraction_accepted)).1,
++    (carried_construction s hs _ _ _ (IncidenceValidity.multiplication_of_accepted a b
++      IncidenceCertificateCore.multiplicationCertificate IncidenceCertificateCore.multiplication_accepted)).1⟩
+ 
+ /-- Each atom of the new calibration is the actual event image of the old one. -/
+ theorem event_frame (s : State compact Index) (hs : GluedAdmitted compact Index s)

@@ -1,0 +1,95 @@
+open Lean Elab Command CanonicalPairingAudit in
+run_cmd do
+  unless Lean.versionString == "4.29.1" && Lean.githash == "f72c35b3f637c8c6571d353742168ab66cc22c00" do
+    throwError "Unexpected toolchain"
+  let directory : System.FilePath := "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/canonical-audit"
+  let env ← getEnv
+  let conciseModule (m : Name) := m.toString == "Concise" || m.toString.startsWith "Concise."
+  let localModule (m : Name) := conciseModule m || m.toString == "Drk" || m.toString.startsWith "Drk."
+  let mut names : Array Name := #[]
+  let mut localRows : Array Json := #[]
+  let mut inventory : Array Json := #[]
+  let mut allOwned : Array Json := #[]
+  let mut ownedTheorems : Nat := 0
+  let mut namespaceTheorems : Nat := 0
+  for (n, info) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    let moduleName := env.header.moduleNames[idx]!
+    let kind := (direct env n).kind
+    let isTheorem :=  match info with | .thmInfo _ => true | _ => false
+    if isTheorem && n.toString.startsWith "Concise." then
+      namespaceTheorems := namespaceTheorems + 1
+    if conciseModule moduleName then
+      allOwned := allOwned.push <| Json.mkObj [("name", toJson n.toString),
+        ("module", toJson moduleName.toString), ("kind", toJson kind)]
+      if isTheorem then ownedTheorems := ownedTheorems + 1
+    if modules.contains moduleName || changes.contains n then
+      names := names.push n
+      inventory := inventory.push <| Json.mkObj [("name", toJson n.toString),
+        ("module", toJson moduleName.toString), ("kind", toJson kind)]
+    unless localModule moduleName do continue
+    let deps (e : Expr) := e.getUsedConstants.filterMap fun dep => do
+      let i ← env.getModuleIdxFor? dep
+      if localModule env.header.moduleNames[i]! then some dep.toString else none
+    let body := info.value? (allowOpaque := true)
+    let bodyDeps := match body with | some e => deps e | none => #[]
+    localRows := localRows.push <| Json.mkObj [("name", toJson n.toString),
+      ("module", toJson moduleName.toString), ("kind", toJson kind),
+      ("body_available", toJson body.isSome), ("type_references", toJson (deps info.type)),
+      ("body_references", toJson bodyDeps)]
+  names := names.qsort Name.lt
+  unless names.size == 91 && names == (expected.map (fun (n, _, _) => n)).qsort Name.lt do
+    throwError "Focused declaration inventory differs: {names.size}"
+  for (n, m, k) in expected do
+    let some idx := env.getModuleIdxFor? n | throwError "Missing expected owner {n}"
+    unless env.header.moduleNames[idx]! == m && (direct env n).kind == k do
+      throwError "Unexpected owner or kind {n}"
+  unless allOwned.size == 4339 && localRows.size == 10982 &&
+      namespaceTheorems == 2925 && ownedTheorems == 3132 do
+    throwError "Global census differs: {allOwned.size}/{localRows.size}/{namespaceTheorems}/{ownedTheorems}"
+  let conciseModules := env.header.moduleNames.filter conciseModule
+  unless conciseModules.size == 119 do throwError "Wrong source module count {conciseModules.size}"
+  IO.FS.writeFile (directory / "compiled-inventory.json") (Json.arr inventory).pretty
+  IO.FS.writeFile (directory / "all-owned-inventory.json") (Json.arr allOwned).pretty
+  IO.FS.writeFile (directory / "local-references-raw.json") (Json.arr localRows).pretty
+  IO.FS.writeFile (directory / "imported-modules.json")
+    (Json.pretty <| toJson (env.header.moduleNames.map Name.toString))
+  IO.FS.writeFile (directory / "census.json") (Json.pretty <| Json.mkObj [
+    ("status", toJson "passed"), ("concise_modules", toJson conciseModules.size),
+    ("owned_declarations", toJson allOwned.size), ("local_graph_rows", toJson localRows.size),
+    ("namespace_theorems", toJson namespaceTheorems), ("owned_theorems", toJson ownedTheorems),
+    ("fresh_axiom_queries_planned", toJson names.size),
+    ("full_main_axiom_audit_claimed", toJson false)])
+  let graph := buildGraph env names
+  let memo := collectAll graph
+  let mut graphRows : Array Json := #[]
+  for n in graph.names do
+    let node := (graph.nodes.find? n).getD ⟨#[], false, "missing"⟩
+    unless node.kind != "missing" do throwError "Missing checked constant {n}"
+    let info := env.checked.get.find? n
+    let typeRefs := (info.map fun i => i.type.getUsedConstants).getD #[]
+    let bodyRefs := ((info.bind fun i => i.value? (allowOpaque := true)).map Expr.getUsedConstants).getD #[]
+    graphRows := graphRows.push <| Json.mkObj [("name", toJson n.toString),
+      ("kind", toJson node.kind), ("dependencies", toJson (node.dependencies.map Name.toString)),
+      ("type_references", toJson (typeRefs.map Name.toString)),
+      ("body_references", toJson (bodyRefs.map Name.toString))]
+  IO.FS.writeFile (directory / "full-imported-graph.json") (Json.arr graphRows).pretty
+  let mut rows : Array Json := #[]
+  for n in names do
+    let some idx := env.getModuleIdxFor? n | throwError "Missing queried owner {n}"
+    let builtin := (← collectAxioms n).qsort Name.lt
+    let cached := sorted memo n
+    unless builtin == cached do throwError "Builtin/memo mismatch {n}"
+    unless builtin.all (#[`propext, `Quot.sound, `Classical.choice].contains ·) do
+      throwError "Unexpected axiom {n}: {builtin}"
+    rows := rows.push <| Json.mkObj [("name", toJson n.toString),
+      ("module", toJson env.header.moduleNames[idx]!.toString), ("kind", toJson (direct env n).kind),
+      ("builtin_axioms", toJson (builtin.map Name.toString)),
+      ("memoized_axioms", toJson (cached.map Name.toString)), ("equal", toJson true)]
+    IO.FS.writeFile (directory / "owned-progress.json") (Json.arr rows).pretty
+  IO.FS.writeFile (directory / "owned-axioms.json") (Json.pretty <| Json.mkObj [
+    ("status", toJson "passed"), ("owned_count", toJson names.size), ("rows", Json.arr rows),
+    ("full_graph_nodes", toJson graph.names.size), ("full_graph_edges", toJson graph.edgeCount),
+    ("lean_version", toJson Lean.versionString), ("lean_githash", toJson Lean.githash),
+    ("scope", toJson "Fresh builtin/memo equality for all69 owners of six new math modules, all16 owners of the split incidence bridge, and six changed public arithmetic/carried roots. The global4339 declaration census and full local graph are fresh, but no all4339 builtin AX audit is claimed here.")])
+  logInfo m!"Fresh119-module census/local graph; all {names.size} focused builtin/memo queries passed"

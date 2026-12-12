@@ -73,6 +73,89 @@ theorem mixedChartOrbit_isCompact_iff_joint_bounds (r : ArithmeticRoot) {t : ℝ
   rw [mixedChartOrbit_isCompact_closure_iff _ ht, jointOrbit_bounded_iff_return r ht
     (k := 1) one_ne_zero, jointScaleStep_loop_iff r ht one_ne_zero]
 
+/-- An exact fixed point for the arithmetic pullback of the original compact
+kernel forces zero growth. Its mixed affine orbit has compact closure and
+squared radius two at every iterate. -/
+theorem admitted_pullback_geometry {s : ℂ} {t : ℝ} (ht : t ≠ 0)
+    (h : Drk.ExactFixedPoint (compactKernelClosureProblem (arithmeticCoordinatePullback 1 s t))) :
+    s.re = 1 / 2 ∧ (2 * s.re - 1) * t = 0 ∧
+      IsCompact (closure (Set.range (mixedChartOrbit s t))) ∧
+      ∀ n, chartRadius (mixedChartOrbit s t n) = 2 := by
+  have hs := compactClosure_coordinate_pullback_forces_line s ht h.data
+  refine ⟨hs, ?_, (mixedChartOrbit_isCompact_closure_iff s ht).mpr hs, ?_⟩
+  · norm_num [hs]
+  · intro n
+    norm_num [mixedChartOrbit_radius, hs]
+
+/-- At an admitted arithmetic root every joint iterate returns the original
+kernel and response, with their observables at their initial values. -/
+theorem admitted_root_joint_iterate {r : ArithmeticRoot} {t : ℝ} (ht : t ≠ 0)
+    (h : Drk.ExactFixedPoint (compactKernelClosureProblem (arithmeticCoordinatePullback 1 r.val t)))
+    (n : ℕ) :
+    (jointScaleStep r.val t)^[n] (signedKernel 1, arithmeticKernelReadout (rootVector r)) =
+        (signedKernel 1, arithmeticKernelReadout (rootVector r)) ∧
+      jointResponseCoefficient r t n = 1 ∧ jointKernelDiagonal r t n = 8 := by
+  have hs := (admitted_pullback_geometry ht h).1
+  constructor
+  · cases n with
+    | zero => rfl
+    | succ k => exact (jointScaleStep_loop_iff r ht (Nat.succ_ne_zero k)).mpr hs
+  · norm_num [jointResponseCoefficient_eq, jointKernelDiagonal_eq, hs]
+
+/-- Zeta reflection exchanges the two summands of the radius at each iterate. -/
+theorem mixedChartOrbit_radius_one_sub (s : ℂ) (t : ℝ) (n : ℕ) :
+    chartRadius (mixedChartOrbit (1 - s) t n) = chartRadius (mixedChartOrbit s t n) := by
+  rw [mixedChartOrbit_radius, mixedChartOrbit_radius, Complex.sub_re, Complex.one_re,
+    show 2 * (1 - s.re) - 1 = 1 - 2 * s.re by ring,
+    show 1 - 2 * (1 - s.re) = 2 * s.re - 1 by ring, add_comm]
+
+/-- At any nonzero scale, a parameter off the critical line escapes every
+given radius in this affine chart, eventually and permanently. -/
+theorem mixedChartOrbit_radius_tendsto_atTop (s : ℂ) {t : ℝ} (ht : t ≠ 0)
+    (hs : s.re ≠ 1 / 2) :
+    Filter.Tendsto (fun n ↦ chartRadius (mixedChartOrbit s t n)) Filter.atTop Filter.atTop := by
+  have hrate : (2 * s.re - 1) * t ≠ 0 := mul_ne_zero (by intro h; apply hs; linarith) ht
+  simp only [mixedChartOrbit_radius]
+  rcases lt_or_gt_of_ne hrate with hneg | hpos
+  · have h : 0 < (1 - 2 * s.re) * t := by nlinarith
+    exact Filter.tendsto_atTop_mono (fun n ↦ le_add_of_nonneg_left (pow_nonneg (Real.exp_pos _).le n))
+      (tendsto_pow_atTop_atTop_of_one_lt (Real.one_lt_exp_iff.mpr h))
+  · exact Filter.tendsto_atTop_mono (fun n ↦ le_add_of_nonneg_right (pow_nonneg (Real.exp_pos _).le n))
+      (tendsto_pow_atTop_atTop_of_one_lt (Real.one_lt_exp_iff.mpr hpos))
+
+/-- On the same arithmetic action, the smaller of the two squared coordinates
+of a probe gives a lower bound for its radius relative to the mixed orbit. -/
+theorem mixedChartOrbit_radius_le_probe (s : ℂ) (t : ℝ) (n : ℕ) (z : CompactChart) :
+    chartRadius (mixedChartOrbit s t n) * min (Complex.normSq z.1) (Complex.normSq z.2) ≤
+      chartRadius ((arithmeticChartAction s t)^[n] z) := by
+  simp only [mixedChartOrbit, arithmeticChartAction_iterate, chartRadius, mul_one, map_mul, add_mul]
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left (min_le_left _ _) (Complex.normSq_nonneg _))
+    (mul_le_mul_of_nonneg_left (min_le_right _ _) (Complex.normSq_nonneg _))
+
+/-- A bound uniform in the iterate at any one probe with nonzero coordinates
+implies compact closure of the mixed orbit, even when the probe is elsewhere. -/
+theorem mixedChartOrbit_isCompact_of_probe_bound (s : ℂ) {t : ℝ} (ht : t ≠ 0)
+    (z : CompactChart) (hu : z.1 ≠ 0) (hv : z.2 ≠ 0) {B : ℝ}
+    (hb : ∀ n : ℕ, chartRadius ((arithmeticChartAction s t)^[n] z) ≤ B) :
+    IsCompact (closure (Set.range (mixedChartOrbit s t))) := by
+  have hm := lt_min (Complex.normSq_pos.mpr hu) (Complex.normSq_pos.mpr hv)
+  apply (mixedChartOrbit_isCompact_closure_iff s ht).mpr
+  by_contra hs
+  have he := mixedChartOrbit_radius_tendsto_atTop s ht hs
+  obtain ⟨n, hn⟩ := ((Filter.tendsto_atTop.mp he)
+    (B / min (Complex.normSq z.1) (Complex.normSq z.2) + 1)).exists
+  have hbound := (le_div_iff₀ hm).mpr ((mixedChartOrbit_radius_le_probe s t n z).trans (hb n))
+  linarith
+
+/-- Compact closure in the specified affine chart, quantified directly over
+all nontrivial Riemann zeta zeros, has exactly mathlib's RH as its content. -/
+theorem riemannHypothesis_iff_zeta_zero_affine_compact_closure {t : ℝ} (ht : t ≠ 0) :
+    RiemannHypothesis ↔ ∀ s : ℂ, riemannZeta s = 0 →
+      (¬ ∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 →
+      IsCompact (closure (Set.range (mixedChartOrbit s t))) := by
+  simp only [RiemannHypothesis, mixedChartOrbit_isCompact_closure_iff _ ht]
+
 /-- The same projective packet acts at this strip parameter. Its orbit has
 no compact closure in the affine chart. No arithmetic root is asserted. -/
 theorem mixedChartOrbit_three_quarters_noncompact :
@@ -85,4 +168,11 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.mixedChartOrbit_radius
 #print axioms CompactDualSpectrum.mixedChartOrbit_isCompact_closure_iff
 #print axioms CompactDualSpectrum.mixedChartOrbit_isCompact_iff_joint_bounds
+#print axioms CompactDualSpectrum.admitted_pullback_geometry
+#print axioms CompactDualSpectrum.admitted_root_joint_iterate
+#print axioms CompactDualSpectrum.mixedChartOrbit_radius_one_sub
+#print axioms CompactDualSpectrum.mixedChartOrbit_radius_tendsto_atTop
+#print axioms CompactDualSpectrum.riemannHypothesis_iff_zeta_zero_affine_compact_closure
 #print axioms CompactDualSpectrum.mixedChartOrbit_three_quarters_noncompact
+#print axioms CompactDualSpectrum.mixedChartOrbit_radius_le_probe
+#print axioms CompactDualSpectrum.mixedChartOrbit_isCompact_of_probe_bound

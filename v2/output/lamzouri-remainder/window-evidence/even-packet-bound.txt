@@ -1,0 +1,278 @@
+The even translated packet and the independent compact-dual proof
+November 21, 2026
+
+Arithmetic input and the proposed finish
+----------------------------------------
+Use the Gaussian Weil form Q and the fixed real, even, smooth packet g of
+support [-1/4,1/4] in main-faithful-packet-cancellation.tex. This choice
+preserves the arithmetic coefficients already used in the compact-window
+construction. Its zeta function is Z(s) = zeta(s) L(s,chi_-4). An
+independent proof on this carrier would put the strip zeros of both
+factors on the line. The affine compactness theorem then applies to the
+Riemann factor.
+
+Let tau_a be translation by a. Set
+
+    C(t) = Q[g, tau_t g],
+    h_t = tau_(t/2) g + tau_(-t/2) g.
+
+Reflection and translation symmetry give real C(t) and
+
+    Q[h_t,h_t] = 2 C(0) + 2 C(t).
+
+It suffices to prove the following one-sided arithmetic estimate for the
+single family of tests h_t. For each epsilon > 0 find finite A_epsilon
+and T_epsilon such that
+
+    Q[h_t,h_t] >= -A_epsilon exp(epsilon t)   for t >= T_epsilon.       (1)
+
+The constants can depend on the packet and epsilon. The estimate allows
+negative values of the form. The all-width proof of (1) remains open
+in this development.
+
+Why one sign suffices
+---------------------
+The manuscript's explicit formula expresses C(t) as a sum of
+M(z_rho)^2 exp(z_rho t), with multiplicities, for z_rho = rho-1/2.
+The transform M is nonzero throughout the arithmetic strip. The Laplace
+transform H of C, initially on Re(z)>1/2, continues meromorphically with
+a genuine pole at each z_rho. At a distinct zero of multiplicity m its
+residue is m M(z_rho)^2. Normal convergence away from the poles and the
+decay of M are the analytic inputs from the faithful-packet manuscript.
+
+There are no poles on the positive real axis. For real 0<s<1 the
+alternating eta series is strictly positive, and 1-2^(1-s)<0, so
+zeta(s)<0. The alternating odd-denominator series for L(s,chi_-4)
+is strictly positive there. Pairing consecutive terms proves positivity
+of both series. The earlier project proof RealZeroExclusion.lean
+also proves the Riemann factor assertion using a theta integral.
+For Re(s)>1 the Euler product is nonzero. The pole expansion uses
+only nontrivial zeros.
+
+Fix epsilon > 0. Estimate (1) implies that for suitable B,T the function
+F(t) = C(t) + B exp(epsilon t) is nonnegative for t >= T. Extend F by
+zero on [0,T). Its Laplace transform differs from H by an entire
+finite-interval term and B exp(-(z-epsilon)T)/(z-epsilon). It is
+therefore regular on the real interval (epsilon,infinity).
+
+For completeness, suppose the abscissa c of convergence of this
+nonnegative integral exceeded epsilon. It is finite from above by the
+known exponential bound on C. Choose a real s0 just above c so that
+the Taylor disk about s0 extends strictly to the left of c. This is
+possible by regularity at c. On its convergence side, differentiating
+the Laplace integral at s0 gives the moments of t^k F(t) exp(-s0 t).
+Differentiation is dominated by an exponential at a point strictly
+between c and s0. For a real h>0 with s0-h<c inside this disk, the
+Taylor series to the left has nonnegative terms and converges to a
+finite value. Tonelli identifies this value with the integral of
+F(t) exp(-(s0-h)t). This contradicts
+the definition of c. Thus the transform converges and is holomorphic
+throughout Re(z)>epsilon. The pole expansion excludes every z_rho
+there. Taking all epsilon>0 and using rho -> 1-rho gives the critical
+line. PositiveLaplaceMoments.lean checks the Taylor–Tonelli step.
+The full analytic continuation and this one-sided implication are
+paper-level arguments here.
+
+Quantitatively, put E(t)=max(0,P_g(t)-M(1/2)^2 exp(t/2)) for t>1/2.
+Its upper exponential growth rate limsup log(1+E(t))/t equals
+b=sup_rho |Re(rho)-1/2|. The separated formula below and the absolute
+zero expansion bound the growth rate by b. If it were smaller, choose
+a positive epsilon strictly between the two numbers. The same Landau
+argument forces every pole to satisfy Re(z_rho)<=epsilon, contradicting
+the definition of b and the functional symmetry. This also covers b=0
+by nonnegativity of the growth rate.
+
+The arithmetic inequality to attack
+-----------------------------------
+For t>1/2 the separated-support formula in that manuscript is
+
+    C(t) = M(1/2)^2 exp(t/2) - P_g(t) - T_g(t),
+    P_g(t) = sum_e l_e exp(-d_e/2) R_g(t-d_e),
+
+where d_e = m log N(p), l_e = log N(p), R_g is the autocorrelation of g,
+and T_g is the positive Gamma tail. Writing u=t-1/2>0, the manuscript
+bounds it by exp(-3u/2)/(1-exp(-u)), which decays as t tends to infinity.
+Hence (1) asks for an upper bound on the excess of the smoothed prime
+sum over M(1/2)^2 exp(t/2). In x=exp(t) variables the permitted error
+for the sum multiplied by sqrt(x) is O_epsilon(x^(1/2+epsilon)).
+The sign comes from the negative prime term in Q. An absolute upper
+bound with a larger leading coefficient leaves an error of order x
+in these variables.
+
+One can remove every higher prime power from the large-t problem. Set
+x=exp(t), c=exp(1/2), Y=cx, W(y)=y^(-1/2)R_g(log y) for y>0 and
+W(0)=0. Then W is bounded, nonnegative and supported in [1/c,c].
+Multiplying P_g(t) by sqrt(x) gives the Gaussian prime-power sum with
+weight W(N(p)^m/x). The Gaussian splitting rule gives coefficient
+2 log p at each rational prime p congruent to 1 modulo 4, coefficient
+log 2 at 2, and zero at every prime congruent to 3 modulo 4. Each
+composite norm n contributes at most 2 Lambda(n), including inert
+primes of norm p^2. Thus for x>2c the whole remainder after removing
+the split primes is nonnegative and at most
+
+    2 ||W||_infinity (psi(Y)-theta(Y)) = O_g(sqrt(x) log x).
+
+Here psi and theta are the ordinary Chebyshev functions. The bound
+follows by summing log p over p^k<=Y, k>=2, and using the elementary
+Chebyshev bound on theta. GaussianPrimePowerTail.lean verifies the
+weighted comparison, including the mod-four coefficient, with explicit
+upper bound 4 ||W||_infinity sqrt(Y) log Y. The coefficient comes from
+the negative logarithmic derivative of the two Euler factors. The same
+Lean file proves on Re(s)>1 that the Dirichlet series with coefficients
+(1+chi_-4(n))Lambda(n) equals -Z'(s)/Z(s). Thus the outstanding estimate involves only
+ordinary primes in one residue class.
+
+    2 sum_(p prime, p=1 mod 4) log p W(p/x)
+      <= x integral_0^infty W(y)dy + O_(g,epsilon)(x^(1/2+epsilon)).
+
+The coefficient is exact. Substitution y=exp(u) and the autocorrelation
+identity give integral W = integral exp(u/2)R_g(u)du = M(1/2)^2.
+Both reductions allow every epsilon>0. No prime number theorem or
+zero-location hypothesis is needed to discard the higher powers.
+
+The recursive estimate with the main term cancelled
+--------------------------------------------------
+Let S(x) denote the weighted split-prime sum on the left above, and
+I=integral W. The unconditional normalization is S(x)/x -> I. To see
+this directly from the same packet, divide its absolutely convergent
+zero expansion by exp(t/2). Every summand tends to zero by the
+classical nonvanishing of both factors on Re(s)=1. Summability of
+|M(z_rho)|^2 supplies a dominating sequence. The separated formula
+now gives the normalization for all Gaussian prime powers, and the
+Chebyshev estimate transfers it to S.
+
+At scale x compare the two actual prime sums through
+
+    D(x) = 2 S(x) - S(2x)
+         = 2 sum_(p prime, p=1 mod 4) log p V(p/x),
+    V(y) = 2 W(y) - W(y/2),       integral V = 0.
+
+For every 0<epsilon<1/2 it suffices to bound D(x) above by
+C_epsilon x^(1/2+epsilon) at all sufficiently large x. The sign and
+direction of recursion matter. For j>=0 multiply D(2^j x) by
+2^(-j-1) and sum through j=N-1. The finite sum is exactly
+S(x)-2^(-N)S(2^N x). Its limit is S(x)-xI. The assumed upper bounds
+form a geometric series, giving
+
+    S(x)-xI <= C_epsilon x^(1/2+epsilon)/(2-2^(1/2+epsilon)).
+
+This uses the known limit at infinity as the boundary value. The
+estimate compares adjacent arithmetic scales directly. Its Mellin
+transform is integral V(y)y^(s-1)dy=(2-2^s) M(s-1/2)^2. The dilation
+factor kills the main pole at s=1 and has no zeros for Re(s)<1.
+The packet factor is nonzero throughout the critical strip. Thus
+this difference retains the nontrivial resonances. The unbounded signed estimate for V remains
+the step to prove from the geometry. DyadicSignedRecursion.lean verifies
+the normalized exponential-series limit and the backwards telescoping
+argument for an arbitrary arithmetic sum with the stated hypotheses.
+
+Using the exterior Gaussian lattice estimate
+-------------------------------------------
+The subsequent compact-prime-comparison.txt derives an exact parity
+correction which absorbs the small-divisor main term computed below.
+It also gives a sharper cutoff for this same packet.
+
+There is an unconditional way to transfer a strong exterior estimate
+to part of the prime sum at every scale. Write a(n) for the number
+of Gaussian ideals of norm n, so 4a(n) counts points of Z^2 of
+squared norm n. Let b(n) be the sum of the ideal Möbius function at
+norm n. Then |b(n)|<=a(n), and b is the Dirichlet convolution inverse
+of a. The identity (a log)*b = Lambda_K follows from the Euler product
+in Re(s)>1, equivalently by summing prime divisors over each ideal.
+Put I=integral W and J=integral W(u)log(u)du on the positive real line.
+
+    L(y) = sum_n a(n) log(n) W(n/y),
+    L_0(y) = (pi/4) y (I log y + J).
+
+For y>=1 one has L(y)=L_0(y)+O_(W,N)(y^(-N)) for every N. Indeed,
+F(v)=W(|v|^2) and H(v)=log(|v|^2)W(|v|^2) extend by zero to smooth
+functions of compact support on R^2. Poisson summation on Z^2 at scale
+sqrt(y) expresses 4L(y) as the zero frequency plus the nonzero dual
+lattice frequencies of (log y)F+H, with a factor y. Polar coordinates
+give the displayed zero frequency. Rapid Fourier decay makes the
+nonzero sum O_N(y^(-N)), also absorbing the factor log y.
+
+For 0<eta<1 and D=x^(1-eta), the resulting prime sum satisfies, for
+every A>0 as x grows,
+
+    sqrt(x)P_g(log x)
+      = sum_(d<=D) b(d)L_0(x/d)
+        + sum_(D<d<=exp(1/2)x) b(d)L(x/d) + O_(W,eta,A)(x^(-A)).
+
+This follows by finite convolution and the bound
+sum_(d<=D)|b(d)| <= sum_(d<=D) a(d) = O(D), by enclosing the lattice
+disk in a square. On the first range y>=x^eta, so choosing eta N>A+1
+suffices. This uses the strong lattice estimate at all x and at all
+divisors through x^(1-eta). The first term still has signed Möbius
+coefficients, and the second samples the lattice
+at smaller scales. The missing bound compares their combined value to
+x I with the permitted upper error. This is an explicit place to test
+a compact-dual estimate which controls the arithmetic weights together.
+
+For the adjacent-scale test V the first integral vanishes exactly and
+integral V(u) log(u)du = -2 log(2) I. Its smooth lattice main term is
+therefore -(pi/2) log(2) I y. Applying the same argument with V gives
+the following expression for the dyadic difference of the full Gaussian
+sum, where L_V uses V in place of W:
+
+    -(pi/2) log(2) I x sum_(d<=D) b(d)/d
+      + sum_(D<d<=2 exp(1/2)x) b(d) L_V(x/d) + O_(W,eta,A)(x^(-A)).
+
+The difference between this expression and the split-prime D(x) is
+O_W(sqrt(x) log x), by the two Chebyshev estimates at x and 2x.
+This gives a signed geometric expression for the outstanding adjacent-
+scale estimate, with no growing logarithm in its small-divisor main term.
+
+The midpoint geometry
+---------------------
+
+Here is how the compact geometry can contribute directly. Put a test
+f on the right half-window (0,X), extend it by zero, and place f(-x)
+on the left. The new cross entry for shift d>0 is the integral of
+conj(f(x)) f(d-x) over
+
+    I_d = (max(0,d-X), min(X,d)).
+
+The second orientation vanishes. Only shifts 0<d<2X contribute.
+Reflection preserves I_d. Writing E_d for the integral of |f|^2 on
+I_d and J_d for the real cross entry, the exact identities are
+
+    integral_(I_d) |f(x) +/- f(d-x)|^2 dx = 2 E_d +/- 2 J_d.
+
+ReflectedPrimeWindow.lean verifies the localization, the identities and
+|J_d| <= E_d. On smooth tests supported away from the midpoint, the
+off-diagonal archimedean and endpoint kernel depends on u=x+y>0 and is
+
+    exp(u/2) - sum_(j>=1) exp(-(j+1/2)u).
+
+This follows by adding the two reciprocal endpoint kernels to the
+off-origin Gamma kernel -1/(2 sinh(u/2)). Prime shifts contribute the
+reflections above with coefficients -l_e exp(-d_e/2). In particular
+for t>1/2 the two translates in h_t are separated by the midpoint and
+this computation applies directly. The target is cancellation between
+the positive endpoint term and precisely these weighted prime entries
+as t grows. The loss in bounding each edge separately can be computed.
+Put I=[-1/4,1/4]. For d=t+u the autocorrelation R_g(u) has the
+Cauchy–Schwarz envelope E(u)=integral_(I intersect (u-I)) g(v)^2 dv.
+With the continuous prime main density, that envelope has coefficient
+
+    integral exp(u/2) E(u)du
+      = (integral_I exp(v/2) g(v)^2 dv)(integral_I exp(v/2)dv)
+      > M(1/2)^2.
+
+Fubini gives the equality and strict weighted Cauchy–Schwarz gives
+the inequality since g is nonconstant on I. Even the continuous
+main-density model therefore incurs a positive multiple of exp(t/2)
+in the termwise estimate. The proposed bound needs an estimate for
+the weighted sum of the actual overlaps.
+
+Relevant sources in the adjacent paper project are
+papers/riemann-hypothesis/tex/main-faithful-packet-cancellation.tex
+(explicit formula, pole expansion, separated packet),
+papers/riemann-hypothesis/tex/main-width-exhaustion-kernel-transport.tex
+(the form on windows and the tail estimates) and
+papers/riemann-hypothesis/tex/main-compact-kernel-local-orbits.tex
+(the local compact realization). For comparison, the rational Weil form
+also has a semilocal Schur approach, with hypotheses on the positive
+complement in the general case. It uses a different arithmetic form.
+Andrews, Connes and La Gatta (https://arxiv.org/abs/2611.13129).

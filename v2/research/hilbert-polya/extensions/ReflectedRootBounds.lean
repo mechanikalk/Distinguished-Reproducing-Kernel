@@ -1,4 +1,4 @@
-import JointOrbitBoundedness
+import ChartOrbitGeometry
 
 /-! The functional equation pairs each Riemann zeta root with its reflected
 root. Along these two orbits, the kernel diagonal at one root is determined
@@ -95,6 +95,39 @@ theorem riemannHypothesis_iff_allZetaKernelBounds {t : ℝ} (ht : t ≠ 0) :
       ∃ C : ℝ, ∀ n, jointKernelDiagonal r t n ≤ C :=
   (riemannHypothesis_iff_allZetaResponseBounds ht).trans (allZetaResponseBounds_iff_allZetaKernelBounds t)
 
+/-- Failure of compactness at an actual nontrivial zero supplies a right-half-strip
+zero, either the original zero or its functional-equation partner. -/
+theorem right_strip_zero_of_noncompact {s : ℂ} (hz : riemannZeta s = 0)
+    (hnt : ¬ ∃ n : ℕ, s = -2 * (n + 1)) {t : ℝ} (ht : t ≠ 0)
+    (h : ¬ IsCompact (closure (Set.range (mixedChartOrbit s t)))) :
+    ∃ w : ℂ, (w = s ∨ w = 1 - s) ∧ 1 / 2 < w.re ∧ w.re < 1 ∧ riemannZeta w = 0 := by
+  let r : ArithmeticRoot := ⟨s, arithmetic_coverage hz hnt⟩
+  have hs := (mixedChartOrbit_isCompact_closure_iff s ht).not.mp h
+  rcases lt_or_gt_of_ne hs with hlo | hhi
+  · obtain ⟨q, hq, hzero⟩ := exists_reflected_zeta_root r hz
+    have hqr : q.val.re = 1 - s.re := by simp [hq, r]
+    exact ⟨q.val, Or.inr hq, by linarith, q.property.1.2, hzero⟩
+  · exact ⟨s, Or.inl rfl, hhi, r.property.1.2, hz⟩
+
+/-- The zero equation alone places the radius strictly below the boundary
+exponential scale, in the sense of a ratio tending to zero. -/
+theorem zeta_zero_radius_over_strip_scale {s : ℂ} (hz : riemannZeta s = 0)
+    (hnt : ¬ ∃ n : ℕ, s = -2 * (n + 1)) {t : ℝ} (ht : t ≠ 0) :
+    Filter.Tendsto (fun n : ℕ => chartRadius (mixedChartOrbit s t n) / (Real.exp |t|) ^ n)
+      Filter.atTop (nhds 0) := by
+  have hstrip := nontrivial_zero_mem_strip hz hnt
+  have hcoef : |2 * s.re - 1| < 1 := abs_lt.mpr ⟨by linarith [hstrip.1], by linarith [hstrip.2]⟩
+  have ha : |(2 * s.re - 1) * t| < |t| := by
+    rw [abs_mul]
+    simpa using mul_lt_mul_of_pos_right hcoef (abs_pos.mpr ht)
+  have hle := abs_lt.mp ha
+  have hpow {x : ℝ} (hx : x < |t|) :
+      Filter.Tendsto (fun n : ℕ => (Real.exp x / Real.exp |t|) ^ n) Filter.atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity)
+      ((div_lt_one (Real.exp_pos _)).mpr (Real.exp_lt_exp.mpr hx))
+  have h := (hpow hle.2).add (hpow (show (1 - 2 * s.re) * t < |t| by linarith [hle.1]))
+  simpa only [mixedChartOrbit_radius, add_div, div_pow, add_zero] using h
+
 end CompactDualSpectrum
 
 #print axioms CompactDualSpectrum.response_le_one_or_kernel_le_eight
@@ -103,3 +136,5 @@ end CompactDualSpectrum
 #print axioms CompactDualSpectrum.allZetaResponseBounds_iff_allZetaKernelBounds
 #print axioms CompactDualSpectrum.riemannHypothesis_iff_allZetaResponseBounds
 #print axioms CompactDualSpectrum.riemannHypothesis_iff_allZetaKernelBounds
+#print axioms CompactDualSpectrum.right_strip_zero_of_noncompact
+#print axioms CompactDualSpectrum.zeta_zero_radius_over_strip_scale

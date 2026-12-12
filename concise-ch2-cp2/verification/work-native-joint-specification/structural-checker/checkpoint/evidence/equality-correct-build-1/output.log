@@ -1,0 +1,145 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/structural-checker/NativeJointStructuralEqualityCorrect.lean:27:69: error: unsolved goals
+case bound.bound
+a✝¹ a✝ : Nat
+⊢ a✝¹ = a✝ ↔ Term.bound a✝¹ = Term.bound a✝
+
+case free.free
+a✝¹ a✝ : Nat
+⊢ a✝¹ = a✝ ↔ Term.free a✝¹ = Term.free a✝
+
+case boolean.boolean
+a✝¹ a✝ : Bool
+⊢ a✝¹ = a✝ ↔ Term.boolean a✝¹ = Term.boolean a✝
+
+case neg.neg
+a✝¹ : Term
+a_ih✝ : ∀ (b : Term), termEq a✝¹ b = true ↔ a✝¹ = b
+a✝ : Term
+⊢ a✝¹ = a✝ ↔ a✝¹.neg = a✝.neg
+
+case add.add
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.add a✝² = a✝¹.add a✝
+
+case mul.mul
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.mul a✝² = a✝¹.mul a✝
+
+case inv.inv
+a✝¹ : Term
+a_ih✝ : ∀ (b : Term), termEq a✝¹ b = true ↔ a✝¹ = b
+a✝ : Term
+⊢ a✝¹ = a✝ ↔ a✝¹.inv = a✝.inv
+
+case star.star
+a✝¹ : Term
+a_ih✝ : ∀ (b : Term), termEq a✝¹ b = true ↔ a✝¹ = b
+a✝ : Term
+⊢ a✝¹ = a✝ ↔ a✝¹.star = a✝.star
+
+case pair.pair
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.pair a✝² = a✝¹.pair a✝
+
+case fst.fst
+a✝¹ : Term
+a_ih✝ : ∀ (b : Term), termEq a✝¹ b = true ↔ a✝¹ = b
+a✝ : Term
+⊢ a✝¹ = a✝ ↔ a✝¹.fst = a✝.fst
+
+case snd.snd
+a✝¹ : Term
+a_ih✝ : ∀ (b : Term), termEq a✝¹ b = true ↔ a✝¹ = b
+a✝ : Term
+⊢ a✝¹ = a✝ ↔ a✝¹.snd = a✝.snd
+
+case lam.lam
+a✝³ : Ty
+a✝² : Term
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ : Ty
+a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ Term.lam a✝³ a✝² = Term.lam a✝¹ a✝
+
+case app.app
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.app a✝² = a✝¹.app a✝
+
+case nil.nil
+a✝¹ a✝ : Ty
+⊢ a✝¹ = a✝ ↔ Term.nil a✝¹ = Term.nil a✝
+
+case cons.cons
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.cons a✝² = a✝¹.cons a✝
+
+case map.map
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.map a✝² = a✝¹.map a✝
+
+case sum.sum
+a✝³ a✝² : Term
+a_ih✝¹ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a_ih✝ : ∀ (b : Term), termEq a✝² b = true ↔ a✝² = b
+a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.sum a✝² = a✝¹.sum a✝
+
+case ite.ite
+a✝⁵ a✝⁴ a✝³ : Term
+a_ih✝² : ∀ (b : Term), termEq a✝⁵ b = true ↔ a✝⁵ = b
+a_ih✝¹ : ∀ (b : Term), termEq a✝⁴ b = true ↔ a✝⁴ = b
+a_ih✝ : ∀ (b : Term), termEq a✝³ b = true ↔ a✝³ = b
+a✝² a✝¹ a✝ : Term
+⊢ (a✝⁵ = a✝² ∧ a✝⁴ = a✝¹) ∧ a✝³ = a✝ ↔ a✝⁵.ite a✝⁴ a✝³ = a✝².ite a✝¹ a✝
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/structural-checker/NativeJointStructuralEqualityCorrect.lean:30:78: error: unsolved goals
+case eq.eq
+a✝³ a✝² a✝¹ a✝ : Term
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ Formula.eq a✝³ a✝² = Formula.eq a✝¹ a✝
+
+case conj.conj
+a✝³ a✝² : Formula
+a_ih✝¹ : ∀ (q : Formula), formulaEq a✝³ q = true ↔ a✝³ = q
+a_ih✝ : ∀ (q : Formula), formulaEq a✝² q = true ↔ a✝² = q
+a✝¹ a✝ : Formula
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.conj a✝² = a✝¹.conj a✝
+
+case imp.imp
+a✝³ a✝² : Formula
+a_ih✝¹ : ∀ (q : Formula), formulaEq a✝³ q = true ↔ a✝³ = q
+a_ih✝ : ∀ (q : Formula), formulaEq a✝² q = true ↔ a✝² = q
+a✝¹ a✝ : Formula
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ a✝³.imp a✝² = a✝¹.imp a✝
+
+case all.all
+a✝³ : Ty
+a✝² : Formula
+a_ih✝ : ∀ (q : Formula), formulaEq a✝² q = true ↔ a✝² = q
+a✝¹ : Ty
+a✝ : Formula
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ Formula.all a✝³ a✝² = Formula.all a✝¹ a✝
+
+case ex.ex
+a✝³ : Ty
+a✝² : Formula
+a_ih✝ : ∀ (q : Formula), formulaEq a✝² q = true ↔ a✝² = q
+a✝¹ : Ty
+a✝ : Formula
+⊢ a✝³ = a✝¹ ∧ a✝² = a✝ ↔ Formula.ex a✝³ a✝² = Formula.ex a✝¹ a✝

@@ -1,0 +1,17 @@
+# Future-only concise compatibility derivation
+
+This unpromoted package replaces only the body of `Concise.ConstructiveCompleteness.traceSupported_derivation` with a wrapper through `ScopeCompletenessLegacy.complete_with_legacy_inputs`, transporting the exact inherited recognition premise through the already-proved equivalence. Source length falls from 161 to 66 lines (9514 to 3692 bytes). Existing imports, all four source declarations, helper bodies and complete endpoint body are unchanged.
+
+The wrapper uses the current canonical direct scope proof, not the separate future Nat order experiment. Its seven recognized constructor cases, arbitrary bounded rows including unbounded existentials, truth premise and full public statement remain unchanged. This is a proof-text consolidation, not a smaller supported fragment or a newly axiom-free completeness claim.
+
+Strict compilation passed for the candidate and the byte-identical SolutionMembership source compiled afresh against it. Independent imported-environment comparison verifies exact raw types, universe parameters, kinds and metadata for all four retained completeness declarations and all 18 consumer declarations. Only the derivation body changes; the other 21 bodies match modulo binder names and Expr metadata. Ownership drops from ten to four in ConstructiveCompleteness, retiring precisely six generated proof auxiliaries.
+
+Both import-order exhaustive builtin/memoized axiom audits pass with identical 22-owner rows. Every survivor retains its old axiom set. The two public witness helpers remain empty-axiom theorems; derivation and complete retain propext, Classical.choice and Quot.sound. The full bounded-semantic and inherited compatibility-statement boundaries are not removed.
+
+The frozen current main preflight contains 10,898 project-local declaration records across 322 modules, with no unresolved local references. Its reverse graph shows that each of the six retired generated names is referenced only by the replaced derivation; none has an outside type or body reference. `check_retired_uses.py` pins that preflight and the unchanged applied 111-source cohort. This reference result is explicitly separate from the new Lean axiom audit.
+
+All seven pre-existing canonical/consumer routes pass, as does the new wrapper route. A stricter wrapper gate preserves all 30 old forbidden dependencies, adds exclusion of the two duplicate compatibility helper calls, requires their canonical counterparts, and verifies the wrapper's direct canonical endpoint call. The two zero-axiom public helpers remain separately audited. `future-checker-gate-delta.json` records the narrowly proposed gate and 10-to-4 ownership census change without modifying the main checker.
+
+All work uses private physical copies of frozen dependencies. The 105 artifacts other than the two freshly compiled modules remain unchanged, including the canonical scope artifact. Main sources, caches, audits, source ledger and the original v2 checkout are untouched. Future promotion would require an explicit reviewed census/gate update, fresh whole-project verification and provenance successors. This package is not part of the current checkpoint.
+
+Primary evidence: `source.patch`, `preservation.json`, `owned-audit.json`, `reverse-import/owned-audit.json`, `retired-use.json`, `routes.json`, `wrapper-routes.json`, and `comparison-summary.json`. The separately requested metadata-aware finalizer review is also preserved here as an unrelated review artifact; it is not a premise of the Lean proof.

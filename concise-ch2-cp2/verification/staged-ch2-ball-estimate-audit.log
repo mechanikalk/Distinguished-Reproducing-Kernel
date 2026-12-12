@@ -1,0 +1,34 @@
+All 9 compiled owned declarations audited
+All 2 actual-dependency routes passed
+Concise.BallEstimateDraft.coordinateGap : Concise.HermitianCycles.Affine → Concise.HermitianCycles.Affine → ℝ
+Concise.BallEstimateDraft.affine_pair_remainder : ∀ (u v : Concise.HermitianCycles.Affine),
+  Complex.normSq
+        (Concise.HermitianCycles.signedHermitian false (Concise.HermitianCycles.affineLift u)
+          (Concise.HermitianCycles.affineLift v)) -
+      Concise.PositiveConeDraft.energy (Concise.HermitianCycles.affineLift u) *
+        Concise.PositiveConeDraft.energy (Concise.HermitianCycles.affineLift v) =
+    Concise.PositiveConeDraft.energy (Concise.HermitianCycles.affineLift u) *
+        Concise.BallEstimateDraft.coordinateGap u v +
+      Complex.normSq
+        (Concise.PositiveConeDraft.tailPair (Concise.HermitianCycles.affineLift u)
+          (Concise.HermitianCycles.affineLift v - Concise.HermitianCycles.affineLift u))
+Concise.BallEstimateDraft.affine_energy_le_one : ∀ (v : Concise.HermitianCycles.Affine),
+  Concise.PositiveConeDraft.energy (Concise.HermitianCycles.affineLift v) ≤ 1
+Concise.BallEstimateDraft.coordinateGap_nonneg : ∀ (u v : Concise.HermitianCycles.Affine),
+  0 ≤ Concise.BallEstimateDraft.coordinateGap u v
+Concise.BallEstimateDraft.coordinateGap_le_pair_sub_one : ∀ (u v : Concise.HermitianCycles.Affine),
+  Complex.normSq (u 0) + Complex.normSq (u 1) < 1 →
+    Complex.normSq (v 0) + Complex.normSq (v 1) < 1 →
+      Concise.BallEstimateDraft.coordinateGap u v ≤
+        Concise.PositiveConeDraft.realPair (Concise.HermitianCycles.affineLift u)
+            (Concise.HermitianCycles.affineLift v) -
+          1
+Concise.BallEstimateDraft.coordinate_norm_le_sqrt_gap : ∀ (u v : Concise.HermitianCycles.Affine),
+  ‖v - u‖ ≤ √(Concise.BallEstimateDraft.coordinateGap u v)
+Concise.BallEstimateDraft.coordinate_norm_le_sinh_distance : ∀ (u v : Concise.HermitianCycles.Affine)
+  (hu : Complex.normSq (u 0) + Complex.normSq (u 1) < 1) (hv : Complex.normSq (v 0) + Complex.normSq (v 1) < 1),
+  ‖v - u‖ ≤
+    Real.sinh
+      (Concise.PositiveRayMetricDraft.distance (Concise.PositiveRayMetricDraft.affinePoint u hu)
+          (Concise.PositiveRayMetricDraft.affinePoint v hv) /
+        2)

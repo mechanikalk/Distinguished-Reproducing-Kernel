@@ -1,0 +1,43 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-positive-foundations/noncompact-sections/NativeHyperbolicFiniteFeatures.lean:75:38: error: `grind` failed
+case grind
+n : Nat
+ih : ∀ (c : Coefficients n), energy n c = 0 → c = zero n
+c : Coefficients (n + 1)
+hc : 0 < coefficientRat n
+h1 : 0 ≤ energy n c.fst
+h2 : 0 ≤ NativeHyperbolicWordFeatures.energy n c.snd
+h : energy n c.fst + coefficientRat n * NativeHyperbolicWordFeatures.energy n c.snd = 0
+h_1 : ¬energy n c.fst = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (c : Coefficients n), energy n c = 0 → c = zero n
+    [prop] 0 < coefficientRat n
+    [prop] 0 ≤ energy n c.fst
+    [prop] 0 ≤ NativeHyperbolicWordFeatures.energy n c.snd
+    [prop] energy n c.fst + coefficientRat n * NativeHyperbolicWordFeatures.energy n c.snd = 0
+    [prop] ¬energy n c.fst = 0
+    [prop] energy n c.fst = 0 → c.fst = zero n
+  [eqc] True propositions
+    [prop] 0 ≤ energy n c.fst
+    [prop] 0 ≤ NativeHyperbolicWordFeatures.energy n c.snd
+    [prop] 0 < coefficientRat n
+    [prop] ∀ (c : Coefficients n), energy n c = 0 → c = zero n
+    [prop] energy n c.fst = 0 → c.fst = zero n
+  [eqc] False propositions
+    [prop] energy n c.fst = 0
+  [eqc] Equivalence classes
+    [eqc] {0, energy n c.fst + coefficientRat n * NativeHyperbolicWordFeatures.energy n c.snd}
+    [eqc] {1, energy n c.fst * (energy n c.fst)⁻¹}
+  [ematch] E-matching patterns
+    [thm] ih: [energy `[n] #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 2
+  [linarith] Linarith assignment for `Rat`
+    [assign] coefficientRat n := 1
+    [assign] energy n c.fst := 1
+    [assign] NativeHyperbolicWordFeatures.energy n c.snd := 1
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] coefficientRat n * NativeHyperbolicWordFeatures.energy n c.snd + energy n c.fst = 0
+      [_] energy n c.fst * (energy n c.fst)⁻¹ + -1 = 0

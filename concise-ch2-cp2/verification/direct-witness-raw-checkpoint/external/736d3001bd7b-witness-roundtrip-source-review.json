@@ -1,0 +1,18 @@
+{
+  "status": "independent-read-only-source-scope-review-passed",
+  "time_utc": "2026-12-08T11:35:53.590389+00:00",
+  "sources": {
+    "/private/tmp/CH2WitnessRoundtrip/ProofRoundtrip.lean": "d68fb183d63a5edc9dc0974f514e0bbc176b30f227c8986720d1289b61a9451d",
+    "/private/tmp/CH2WitnessRoundtrip/TraceRoundtrip.lean": "1eb5755911c2a3c2c8295f3dc77ab85f4843719c698499be273af9d13497c5c0"
+  },
+  "review": "Read both complete sources and canonical AProof/NProof/Trace decoders and exact structural Trace/list encoder equations. No compilation or source mutation.",
+  "findings": [
+    "All eight AProof constructors preserve ordered term/equation/proof payloads, including inst index/term/proof nesting and addComm terms. All seven NProof constructors retain arbitrary binder/witness/body data, including disj left/right payload order and existsIntro/allIntro.",
+    "All seven Trace constructors and arbitrary child lists are handled by the actual nested TraceProof induction. bounded retains both indices, raw term bound, full formula row and exact child list. No distinct-register, matching-child-count, substituted-body or accepted-inference guard is introduced.",
+    "Fuel hypotheses exist only in auxiliary lemmas; public wrappers use encoded natural+1. Positive recursive tags and pair bounds justify decreasing children. Zero-tag base->NProof.eq->AProof.refl->term uses independent total wrappers, not a false global strict-code decrement. Empty children and successor pair codes are explicit.",
+    "check_encoded is unconditional Boolean equality for every tree/formula pair, preserving rejection as well as acceptance. accepted_encoded_structural adds the exact structural inference iff and assumes no semantic truth. Parsing invalid inference trees is distinct from claiming arbitrary raw-code inversion.",
+    "No encoder, decoder, checker, syntax constructor or numerical code definition is changed by these proof-only sources. This review does not assert full raw-code bijection, accepted-code existence or geometric internal certification. Existing legacy-inference public interfaces and their necessary dependencies remain a separate canonical compatibility obligation."
+  ],
+  "blocking_findings": [],
+  "axiom_audit_boundary": "All-owned empty-axiom claims must come from the separately running compiled audit; source review itself neither establishes nor broadens that claim."
+}

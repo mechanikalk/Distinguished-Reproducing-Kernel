@@ -1,0 +1,104 @@
+Concise.ConstructiveScope.Supported : Drk.Logicality.NativeArithmetic.NFormula → Prop
+Concise.ConstructiveScope.supported_of_check : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true → Concise.ConstructiveScope.Supported φ
+@Concise.ConstructiveScope.check_of_supported : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},
+  Concise.ConstructiveScope.Supported φ → Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true
+Concise.ConstructiveScope.remove_append : ∀ (i : Nat) (xs ys : List.{0} Nat),
+  Eq.{1} (Concise.ConstructiveScope.removeRegister i (HAppend.hAppend.{0, 0, 0} xs ys))
+    (HAppend.hAppend.{0, 0, 0} (Concise.ConstructiveScope.removeRegister i xs)
+      (Concise.ConstructiveScope.removeRegister i ys))
+Concise.ConstructiveScope.remove_absent : ∀ (i : Nat) (xs : List.{0} Nat),
+  i ∉ xs → Eq.{1} (Concise.ConstructiveScope.removeRegister i xs) xs
+Concise.ConstructiveScope.remove_idempotent : ∀ (i : Nat) (xs : List.{0} Nat),
+  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister i xs))
+    (Concise.ConstructiveScope.removeRegister i xs)
+Concise.ConstructiveScope.remove_commute : ∀ (i j : Nat) (xs : List.{0} Nat),
+  Eq.{1} (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.removeRegister j xs))
+    (Concise.ConstructiveScope.removeRegister j (Concise.ConstructiveScope.removeRegister i xs))
+Concise.ConstructiveScope.termRegisters_substitute : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1}
+    (Concise.ConstructiveScope.termRegisters
+      (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a))
+    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.termRegisters a))
+Concise.ConstructiveScope.formulaRegisters_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScope.formulaRegisters (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))
+    (Concise.ConstructiveScope.removeRegister i (Concise.ConstructiveScope.formulaRegisters φ))
+Concise.ConstructiveScope.substituteA_of_not_mem : ∀ (i n : Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),
+  i ∉ Concise.ConstructiveScope.termRegisters a →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.substituteA i (Drk.Logicality.NativeArithmetic.ATerm.lit n) a) a
+@Concise.ConstructiveScope.supported_substitute : ∀ {φ : Drk.Logicality.NativeArithmetic.NFormula},
+  Concise.ConstructiveScope.Supported φ →
+    ∀ (j n : Nat), Concise.ConstructiveScope.Supported (Drk.Logicality.NativeArithmetic.substituteNFormula j n φ)
+Concise.ConstructiveScope.formulaNodes : Drk.Logicality.NativeArithmetic.NFormula → Nat
+Concise.ConstructiveScope.formulaNodes_substitute : ∀ (i n : Nat) (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScope.formulaNodes (Drk.Logicality.NativeArithmetic.substituteNFormula i n φ))
+    (Concise.ConstructiveScope.formulaNodes φ)
+Concise.ConstructiveScope.closedValue_of_registers_nil : ∀ (ρ : Nat → Nat) (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveScope.termRegisters a) List.nil.{0} →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue a) (some.{0} (Drk.Logicality.NativeArithmetic.evalNumber ρ a))
+Concise.ConstructiveScope.infer_closed_of_values : ∀ (k : Nat) (a b : Drk.Logicality.NativeArithmetic.ATerm)
+  (m n : Nat),
+  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue a) (some.{0} m) →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue b) (some.{0} n) →
+      LE.le.{0} n m →
+        Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+          (some.{0} (Drk.Logicality.NativeArithmetic.NFormula.neg (Drk.Logicality.NativeArithmetic.lessAt k a b)))
+Concise.ConstructiveScope.children_from_derivations : ∀ (i : Nat) (row : Drk.Logicality.NativeArithmetic.NFormula)
+  (start count : Nat),
+  (∀ (j : Nat),
+      LT.lt.{0} j count →
+        ∃ p,
+          Eq.{1} (Concise.ConstructiveTraceChecker.infer p)
+            (some.{0} (Drk.Logicality.NativeArithmetic.substituteNFormula i (HAdd.hAdd.{0, 0, 0} start j) row))) →
+    ∃ ps,
+      And (Eq.{1} (List.length.{0} ps) count)
+        (Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row start ps) true)
+Concise.ConstructiveScope.derivation : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Concise.ConstructiveScope.Supported φ →
+    Eq.{1} (Concise.ConstructiveScope.formulaRegisters φ) List.nil.{0} →
+      ∀ (ρ : Nat → Nat),
+        Drk.Logicality.NativeArithmetic.numberFormula ρ φ →
+          ∃ p, Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (some.{0} φ)
+Concise.ConstructiveScope.complete : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveScope.formulaClosed φ) true →
+    Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true →
+      ∀ (ρ : Nat → Nat),
+        Drk.Logicality.NativeArithmetic.numberFormula ρ φ →
+          ∃ p, Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (some.{0} φ)
+'Concise.ConstructiveScope.supported_of_check' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.ConstructiveScope.check_of_supported' depends on axioms: [propext]
+'Concise.ConstructiveScope.remove_append' depends on axioms: [propext]
+'Concise.ConstructiveScope.remove_absent' depends on axioms: [propext]
+'Concise.ConstructiveScope.remove_idempotent' depends on axioms: [propext]
+'Concise.ConstructiveScope.remove_commute' depends on axioms: [propext]
+'Concise.ConstructiveScope.termRegisters_substitute' depends on axioms: [propext]
+'Concise.ConstructiveScope.formulaRegisters_substitute' depends on axioms: [propext]
+'Concise.ConstructiveScope.substituteA_of_not_mem' depends on axioms: [propext]
+'Concise.ConstructiveScope.supported_substitute' depends on axioms: [propext]
+'Concise.ConstructiveScope.formulaNodes_substitute' depends on axioms: [propext]
+'Concise.ConstructiveScope.closedValue_of_registers_nil' depends on axioms: [propext, Quot.sound.{u}]
+'Concise.ConstructiveScope.infer_closed_of_values' does not depend on any axioms
+'Concise.ConstructiveScope.children_from_derivations' does not depend on any axioms
+'Concise.ConstructiveScope.derivation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Concise.ConstructiveScope.complete' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ScopeCompletenessLegacyDraft.supported_iff : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Concise.ConstructiveScope.Supported φ) (Drk.Logicality.NativeArithmetic.TraceSupported φ)
+'Concise.ScopeCompletenessLegacyDraft.supported_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ScopeCompletenessLegacyDraft.input_iff : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula) (ρ : Nat → Nat),
+  Iff
+    (And (Eq.{1} (Concise.ConstructiveScope.formulaClosed φ) true)
+      (And (Eq.{1} (Concise.ConstructiveScope.traceSupported φ) true)
+        (Drk.Logicality.NativeArithmetic.numberFormula ρ φ)))
+    (And (Eq.{1} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) EmptyCollection.emptyCollection.{0})
+      (And (Eq.{1} (Drk.Logicality.NativeArithmetic.traceSupported φ) true)
+        (Drk.Logicality.NativeArithmetic.numberFormula ρ φ)))
+'Concise.ScopeCompletenessLegacyDraft.input_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Concise.ScopeCompletenessLegacyDraft.complete_with_legacy_inputs : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) EmptyCollection.emptyCollection.{0} →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.traceSupported φ) true →
+      ∀ (ρ : Nat → Nat),
+        Drk.Logicality.NativeArithmetic.numberFormula ρ φ →
+          ∃ p, Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (some.{0} φ)
+'Concise.ScopeCompletenessLegacyDraft.complete_with_legacy_inputs' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,0 +1,272 @@
+{
+  "status": "passed-bounded-runner-smoke",
+  "whole_datum_compiled": false,
+  "original_or_generated_emitter_sources_written": false,
+  "runner_sha256": "97abf460ebb38ef0ba089fe1d783a4ee8b3955ce823da24574206c6f30d888d4",
+  "cases": [
+    {
+      "label": "01_inspect",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "inspect",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "3f997577101cb2f1a4f54bdcc0421eea8ecd79e5769e61ac7ed79bb94e530654",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "02_compile_prefix",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--stop-after",
+        "2"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "2f365f4b1d7d2bcf8fb507a9517ec09a529d53a39faf15e7787f6de9d2ab303e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "03_reuse_prefix",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume",
+        "--stop-after",
+        "2"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "6a6c32ac30f37b5aa3bb309b8d1a823321c544c72a7b24956171281b5d6c21d0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "04_preserve_lean_failure",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "59cc86a00c866abb6fddb264cbe37e6db3937bf9317720cd07141dcd175918b0",
+      "stderr_sha256": "d5d0c06b1d62dad06f2d95899aa6ca86c15b9d47dc8cf8e0a01bbca80f4195d1"
+    },
+    {
+      "label": "05_no_implicit_failed_retry",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "d875dcb61a2b4beb40266261576f4c891dbea1c916787429d9093720fc7f678a",
+      "stderr_sha256": "86550b26bf6d161be739e023447c4e20f339946ecf5923069cffe5c824055230"
+    },
+    {
+      "label": "06_explicit_corrected_retry",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume",
+        "--retry-failed"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "a3a53130366268c185ff66595fbf36f6a4a8e59b57eece47fbe725892811b5bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "07_reject_stale_artifact",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "95c655db4cbbbfcc20f1bce5c6759fe7f0fc426c982ac7d4208457bc4dbaba4e",
+      "stderr_sha256": "294a4b68b860c417e2991cd4c323c2a4fff5a978b678312c4b11c21dc69b5531"
+    },
+    {
+      "label": "08_reject_source_hash_drift",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "335d7d72cf3f06a347fb280d64c89e0d55e37c2df82aa007b7bb37d14311cfe3"
+    },
+    {
+      "label": "09_exact_final_reuse",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "b71d54f3de5915b0961cbc4ee79b7939f94be1568f4fee77f7ca31863c83dede",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "10_reject_historical_catalog_drift",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "4fdee6c03d03024a6d38530f217d63e775db3c9972e22bb8af2719207d87bdb0",
+      "stderr_sha256": "44093f41b59067d7540189a97d93eb3b312b28923a11e2c54fcb7729aa6ee1d8"
+    },
+    {
+      "label": "11_reject_dependency_artifact_drift",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "9888a4442289304372fa772ed283ab23fd457f9bf3e28c7645c578380bcb3e29",
+      "stderr_sha256": "cc4fc6e3d9c67b750bf60c4d3c836be1c62d1862fc7a4424948809a3a97a0cae"
+    },
+    {
+      "label": "12_reject_original_literal_pin_drift",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "inspect",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0af4258b206ded03cc204f2cb42852c5b0f508b493d2eeb7638fbd8f037e9fd5"
+    },
+    {
+      "label": "13_final_exact_reuse",
+      "command": [
+        "/Users/socrates/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/runner.py",
+        "build",
+        "--plan",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/plan.json",
+        "--run-id",
+        "smoke_v2",
+        "--lean-path-file",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/compositional-build/smoke_v2/LEAN_PATH",
+        "--resume"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout_sha256": "3269d22916426fa3541cc0a9646a574a924434a0a743267c0be86e27cf9eb894",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "failed_attempt_preserved": {
+    "result.json": "2c33932a4ebac501b0e350bc47e6369d1c1b8be8c35c953eb031e4e904989d1a",
+    "output.log": "7586d1868774ebfff40fcdc3352ab24cda54ce00db1b00bac132c8f9a6b265ce",
+    "deps.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inputs.json": "23352b7f0f889bd9ef9c8b66f57364734ac7d94cd12c28736cc672bd2cbc4d63",
+    "process.json": "db7c3da6cee36838172981071f658f216b07d28559d50472aea2658cf379ebc0",
+    "stage.json": "9d8e51fbf981337c849fe869b5170797d54b8e5cf66dc2c3a67351b0e2c10c3e",
+    "deps.stdout": "44882e1572b48c9899b63d2c1ebe9b73999b070efe0ebbb392efc8cb3cf82cf0",
+    "source-root/NativeCompositionalRunnerFailure.lean": "a3aa0adce348572c07895bf78521e348ff68683872044dea1c22d8488d35bc74"
+  },
+  "checks": [
+    "strict compile of copied existing generic/demo modules",
+    "exact successful prefix reuse with zero recompilation",
+    "deliberate Lean error retained",
+    "failed retry requires explicit flag",
+    "corrected failed source retried while successful prefix reused",
+    "stale published olean rejected",
+    "changed generated source hash rejected",
+    "restored exact state reuses all three successful stages",
+    "historical external catalog tampering rejected",
+    "dependency artifact tampering rejected",
+    "original literal expected pin mismatch rejected"
+  ]
+}

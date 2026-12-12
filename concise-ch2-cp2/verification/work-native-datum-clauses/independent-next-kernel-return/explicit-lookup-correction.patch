@@ -1,0 +1,48 @@
+--- before/NativeEqualityCore.lean
++++ after/NativeEqualityCore.lean
+@@ -32,8 +32,15 @@
+   | some e, some d => if e.2 = d.1 then some (e.1, d.2) else none
+   | _, _ => none
+ 
++/-- Explicit recursion avoids the standard indexed lookup's generated sparse
++case eliminator in the executable core's axiom dependency graph. -/
++def lookup : Nat → List Equation → Option Equation
++  | _, [] => none
++  | 0, e :: _ => some e
++  | i + 1, _ :: es => lookup i es
++
+ def infer (guards : Context) (equations : List Equation) : Proof → Option Equation
+-  | .premise i => equations[i]?
++  | .premise i => lookup i equations
+   | .ideal a b multipliers =>
+       if NativeIdealCore.check guards equations multipliers a b then some (a, b) else none
+   | .refl t => some (t, t)
+--- before/NativeEqualitySemantics.lean
++++ after/NativeEqualitySemantics.lean
+@@ -10,6 +10,17 @@
+ 
+ def ResultHolds (ρ : Nat → ℂ) (result : Option Equation) : Prop :=
+   ∀ e, result = some e → evalTerm ρ e.1 = evalTerm ρ e.2
++
++theorem lookup_mem (i : Nat) (es : List Equation) (e : Equation)
++    (h : lookup i es = some e) : e ∈ es := by
++  induction es generalizing i with
++  | nil => cases i <;> cases h
++  | cons a es ih =>
++    cases i with
++    | zero =>
++      cases Option.some.inj h
++      exact List.Mem.head _
++    | succ i => exact List.Mem.tail _ (ih i h)
+ 
+ theorem unary_sound (ρ : Nat → ℂ) (f : Term → Term) (F : ℂ → ℂ)
+     (hf : ∀ t, evalTerm ρ (f t) = F (evalTerm ρ t))
+@@ -59,7 +70,7 @@
+   induction p with
+   | premise i =>
+     intro e h
+-    exact he e (List.mem_of_getElem? h)
++    exact he e (lookup_mem i equations e h)
+   | ideal a b m =>
+     intro e h
+     simp only [NativeEqualityCore.infer] at h

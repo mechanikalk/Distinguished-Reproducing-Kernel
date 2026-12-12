@@ -1,0 +1,38 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/scalar-reconstruction/NativeJointOperatorReflectionMeaning.lean:23:23: error: Application type mismatch: The argument
+  PointGroup.neg_add_eq (pointGroup ops I) x y
+has type
+  (pointGroup ops I).neg ((pointGroup ops I).add x y) =
+    (pointGroup ops I).add ((pointGroup ops I).neg x) ((pointGroup ops I).neg y)
+but is expected to have type
+  pointReflection ops ((pointGroup ops I).add x y) =
+    (pointGroup ops I).add (pointReflection ops x) (pointReflection ops y)
+in the application
+  congrArg Prod.snd (PointGroup.neg_add_eq (pointGroup ops I) x y)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/scalar-reconstruction/NativeJointOperatorReflectionMeaning.lean:24:57: error: Application type mismatch: The argument
+  PointGroup.neg_neg (pointGroup ops I) x
+has type
+  (pointGroup ops I).neg ((pointGroup ops I).neg x) = x
+but is expected to have type
+  pointReflection ops (pointReflection ops x) = x
+in the application
+  congrArg Prod.snd (PointGroup.neg_neg (pointGroup ops I) x)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/scalar-reconstruction/NativeJointOperatorReflectionMeaning.lean:28:4: error: unsolved goals
+case fst
+Scalar : Type u
+ops : ScalarOps Scalar
+I : ComplexInterpretation ops
+delta : Scalar
+hdelta : ops.mul delta (ops.star delta) = ops.one
+x : Scalar × Scalar
+⊢ ops.neg (ops.mul delta (ops.star x.2)) = ops.neg (ops.neg (ops.mul delta (ops.star (ops.neg x.2))))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/scalar-reconstruction/NativeJointOperatorReflectionMeaning.lean:25:18: error: unsolved goals
+case snd
+Scalar : Type u
+ops : ScalarOps Scalar
+I : ComplexInterpretation ops
+delta : Scalar
+hdelta : ops.mul delta (ops.star delta) = ops.one
+x : Scalar × Scalar
+⊢ (pointReflection ops ((actualQuarterTurn ops I delta hdelta).act x)).2 =
+    ((pointGroup ops I).neg ((actualQuarterTurn ops I delta hdelta).act (pointReflection ops x))).2
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/scalar-reconstruction/NativeJointOperatorReflectionMeaning.lean:29:66: error: unexpected token ')'; expected command

@@ -1,0 +1,128 @@
+def native_geometry_specs(by_name):
+    """Expand reviewed native formula routes over the actual local TYPE/BODY graph."""
+    if NATIVE_GEOMETRY_ROUTE_SPECS is None:
+        raise AuditError("Native geometry route contract is unsealed")
+    specs = {}
+    for root, source in NATIVE_GEOMETRY_ROUTE_SPECS.items():
+        config = {key: list(value) if isinstance(value, list) else value
+                  for key, value in source.items()}
+        unknown = ({root} | set(config["required"]) | set(config["direct_body"])) - by_name.keys()
+        if unknown:
+            raise AuditError(f"Unknown native geometry route names for {root}: {sorted(unknown)}")
+        unknown_forbidden = set(config["forbidden"]) - by_name.keys() - {"sorryAx"}
+        if unknown_forbidden:
+            raise AuditError(f"Unknown native geometry exclusions for {root}: {sorted(unknown_forbidden)}")
+        for prefix in config["forbidden_prefixes"]:
+            if not any(name.startswith(prefix) for name in by_name):
+                raise AuditError(f"Empty native geometry exclusion prefix for {root}: {prefix}")
+        config["forbidden_expanded"] = (set(config["forbidden"]) & by_name.keys()) | {
+            name for name in by_name
+            if any(name.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+        config["axiom_exclusions"] = sorted(set(config["forbidden"]) & {"sorryAx"})
+        specs[root] = config
+    return specs
+
+
+def native_geometry_audit(rows, construction, source_paths):
+    """Exact new owners, fresh declared AX, and full-formula local proof directions."""
+    if (NATIVE_GEOMETRY_OWNED is None or NATIVE_GEOMETRY_MODULE_EXCLUSIONS is None or
+            NATIVE_GEOMETRY_CENSUS is None or FINAL_SOURCE_COHORT is None or
+            set(source_paths) != set(FINAL_SOURCE_COHORT)):
+        raise AuditError("Native geometry source/ownership contract is unsealed or differs")
+    by_name = {row["name"]: row for row in rows}
+    if len(by_name) != len(rows):
+        raise AuditError("Duplicate native geometry graph names")
+    all_owned = [row for row in rows
+                 if row["module"] == "Concise" or row["module"].startswith("Concise.")]
+    actual_census = {
+        "source_count": len(source_paths), "local_graph_rows": len(rows),
+        "owned_declarations": len(all_owned),
+        "owned_theorems": sum(row["kind"] == "theorem" for row in all_owned),
+        "namespace_theorems": sum(row["kind"] == "theorem" and row["name"].startswith("Concise.")
+                                   for row in rows)}
+    if actual_census != NATIVE_GEOMETRY_CENSUS:
+        raise AuditError(f"Native geometry compiled census differs: {actual_census}")
+    modules = {spec["module"] for spec in NATIVE_GEOMETRY_OWNED.values()}
+    if modules != set(NATIVE_GEOMETRY_MODULE_EXCLUSIONS):
+        raise AuditError("Native geometry module inventory/exclusion contracts differ")
+    owned = {name: row for name, row in by_name.items() if row["module"] in modules}
+    if owned.keys() != NATIVE_GEOMETRY_OWNED.keys():
+        raise AuditError("Native geometry exact module-owned inventory differs")
+    for name, spec in NATIVE_GEOMETRY_OWNED.items():
+        row = owned[name]
+        if (row["module"] != spec["module"] or row["kind"] != spec["kind"] or
+                not row["axioms_audited"] or sorted(row["axioms"]) != spec["axioms"]):
+            raise AuditError(f"Native geometry owned kind/axiom contract differs: {name}")
+        if row["module"] + "." in CORE_PREFIXES and row["axioms"]:
+            raise AuditError(f"Native geometry core declaration has axioms: {name}")
+    cache = {}
+    def closure(root):
+        if root not in cache:
+            reached, pending = set(), [root]
+            while pending:
+                name = pending.pop()
+                if name in reached:
+                    continue
+                if name not in by_name:
+                    raise AuditError(f"Missing native geometry dependency: {name}")
+                reached.add(name)
+                pending.extend(by_name[name]["type_references"])
+                pending.extend(by_name[name]["body_references"])
+            cache[root] = reached
+        return cache[root]
+    module_exclusions = {}
+    for module, config in NATIVE_GEOMETRY_MODULE_EXCLUSIONS.items():
+        unknown = set(config["forbidden"]) - by_name.keys() - {"sorryAx"}
+        if unknown:
+            raise AuditError(f"Unknown native module exclusion names: {module}: {sorted(unknown)}")
+        for prefix in config["forbidden_prefixes"]:
+            if not any(name.startswith(prefix) for name in by_name):
+                raise AuditError(f"Empty native module exclusion prefix: {module}: {prefix}")
+        forbidden = (set(config["forbidden"]) & by_name.keys()) | {
+            name for name in by_name
+            if any(name.startswith(prefix) for prefix in config["forbidden_prefixes"])}
+        axiom_exclusions = set(config["forbidden"]) & {"sorryAx"}
+        for name, row in owned.items():
+            if row["module"] != module:
+                continue
+            if forbidden & closure(name) or axiom_exclusions & set(row["axioms"]):
+                raise AuditError(f"Forbidden native geometry module supplier: {name}: "
+                                 f"{sorted(forbidden & closure(name))}")
+        module_exclusions[module] = sorted(forbidden)
+    results = {}
+    for root, config in native_geometry_specs(by_name).items():
+        if root not in owned:
+            raise AuditError(f"Native geometry route is not an audited new declaration: {root}")
+        row, reached = by_name[root], closure(root)
+        required, forbidden = set(config["required"]), config["forbidden_expanded"]
+        direct = set(config["direct_body"])
+        if (required - reached or forbidden & reached or
+                direct - set(row["body_references"]) or
+                set(config["axiom_exclusions"]) & set(row["axioms"])):
+            raise AuditError(f"Wrong native geometry route {root}: missing={sorted(required-reached)}, "
+                             f"forbidden={sorted(forbidden & reached)}, "
+                             f"direct_missing={sorted(direct-set(row['body_references']))}")
+        geometric = construction["routes"].get(root)
+        if (geometric is None or geometric["required_present"] != sorted(required) or
+                geometric["forbidden_absent"] != sorted(forbidden)):
+            raise AuditError(f"Native geometry construction gate differs: {root}")
+        results[root] = {
+            "group": config["group"], "kind": row["kind"], "axioms": sorted(row["axioms"]),
+            "local_dependency_count": len(reached), "required_present": sorted(required),
+            "forbidden_absent": sorted(forbidden), "direct_body_required_present": sorted(direct),
+            "forbidden_prefixes": config["forbidden_prefixes"],
+            "axiom_exclusions_absent": config["axiom_exclusions"],
+            "external_requirements_outside_local_graph": config["external_required"]}
+    owned_modules = {
+        module: {"declaration_count": sum(row["module"] == module for row in owned.values()),
+                 "theorem_count": sum(row["module"] == module and row["kind"] == "theorem"
+                                      for row in owned.values()),
+                 "axiom_union": sorted({a for row in owned.values() if row["module"] == module
+                                        for a in row["axioms"]}),
+                 "all_owned_forbidden_absent": module_exclusions[module]}
+        for module in sorted(modules)}
+    return {"compiled_census": actual_census, "owned_modules": owned_modules,
+            "owned_declaration_count": len(owned), "route_count": len(results), "routes": results,
+            "route_counts": dict(Counter(config["group"] for config in NATIVE_GEOMETRY_ROUTE_SPECS.values())),
+            "frozen_full_imported_route_evidence": NATIVE_GEOMETRY_IMPORTED_EVIDENCE,
+            "scope": NATIVE_GEOMETRY_SCOPE}

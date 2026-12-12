@@ -1,0 +1,5 @@
+import Drk.Papers.NoFreeParameters.BoundaryReadoutDescent
+
+#print axioms Drk.FPL.BoundaryReadoutDescent.invariant_of_base_descent
+#print axioms Drk.FPL.BoundaryReadoutDescent.specified_line_excluded_of_base_descent
+#print axioms Drk.FPL.BoundaryReadoutDescent.exists_same_base_different_readout

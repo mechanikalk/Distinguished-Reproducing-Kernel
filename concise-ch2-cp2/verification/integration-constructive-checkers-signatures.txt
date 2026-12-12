@@ -1,0 +1,102 @@
+Concise.OptionLeafCore.checkPair : (Nat → Nat → Bool) → Option.{0} Nat → Option.{0} Nat → Bool
+Concise.OptionLeafCore.checkEq : Option.{0} Nat → Option.{0} Nat → Bool
+Concise.OptionLeafCore.checkNe : Option.{0} Nat → Option.{0} Nat → Bool
+Concise.OptionLeafCore.checkPair_none_left : ∀ (test : Nat → Nat → Bool) (y : Option.{0} Nat),
+  Eq.{1} (Concise.OptionLeafCore.checkPair test none.{0} y) false
+Concise.OptionLeafCore.checkPair_none_right : ∀ (test : Nat → Nat → Bool) (x : Option.{0} Nat),
+  Eq.{1} (Concise.OptionLeafCore.checkPair test x none.{0}) false
+Concise.OptionLeafCore.checkPair_some : ∀ (test : Nat → Nat → Bool) (m n : Nat),
+  Eq.{1} (Concise.OptionLeafCore.checkPair test (some.{0} m) (some.{0} n)) (test m n)
+Concise.OptionLeafCore.checkEq_sound : ∀ (m n : Nat),
+  Eq.{1} (Concise.OptionLeafCore.checkEq (some.{0} m) (some.{0} n)) true → Eq.{1} m n
+Concise.OptionLeafCore.checkNe_sound : ∀ (m n : Nat),
+  Eq.{1} (Concise.OptionLeafCore.checkNe (some.{0} m) (some.{0} n)) true → Ne.{1} m n
+Concise.ConstructiveTreeChecker.checkClosedConstructive : Drk.Logicality.NativeArithmetic.Equation → Bool
+Concise.ConstructiveTreeChecker.checkClosedNeConstructive : Drk.Logicality.NativeArithmetic.ATerm →
+  Drk.Logicality.NativeArithmetic.ATerm → Bool
+Concise.ConstructiveTreeChecker.inferAProofConstructive : Drk.Logicality.NativeArithmetic.AProof →
+  Option.{0} Drk.Logicality.NativeArithmetic.Equation
+Concise.ConstructiveTreeChecker.inferNProofConstructive : Drk.Logicality.NativeArithmetic.NProof →
+  Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveTreeChecker.checkClosed_eq : ∀ (e : Drk.Logicality.NativeArithmetic.Equation),
+  Eq.{1} (Concise.ConstructiveTreeChecker.checkClosedConstructive e) (Drk.Logicality.NativeArithmetic.checkClosed e)
+Concise.ConstructiveTreeChecker.checkClosedNe_eq : ∀ (a b : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveTreeChecker.checkClosedNeConstructive a b)
+    (Drk.Logicality.NativeArithmetic.checkClosedNe a b)
+Concise.ConstructiveTreeChecker.inferAProof_eq : ∀ (p : Drk.Logicality.NativeArithmetic.AProof),
+  Eq.{1} (Concise.ConstructiveTreeChecker.inferAProofConstructive p) (Drk.Logicality.NativeArithmetic.inferAProof p)
+Concise.ConstructiveTreeChecker.inferNProof_eq : ∀ (p : Drk.Logicality.NativeArithmetic.NProof),
+  Eq.{1} (Concise.ConstructiveTreeChecker.inferNProofConstructive p) (Drk.Logicality.NativeArithmetic.inferNProof p)
+Concise.ConstructiveTreeChecker.checkNProofTreeConstructive : Drk.Logicality.NativeArithmetic.NProof →
+  Drk.Logicality.NativeArithmetic.NFormula → Bool
+Concise.ConstructiveTreeChecker.accepted_exactly : ∀ (p : Drk.Logicality.NativeArithmetic.NProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Eq.{1} (Concise.ConstructiveTreeChecker.checkNProofTreeConstructive p φ) true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.inferNProof p) (some.{0} φ))
+Concise.ConstructiveTraceChecker.infer : Drk.Logicality.NativeArithmetic.TraceProof →
+  Option.{0} Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructiveTraceChecker.checkChildren : Nat →
+  Drk.Logicality.NativeArithmetic.NFormula → Nat → List.{0} Drk.Logicality.NativeArithmetic.TraceProof → Bool
+Concise.ConstructiveTraceChecker.infer_base : ∀ (p : Drk.Logicality.NativeArithmetic.NProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.base p))
+    (Concise.ConstructiveTreeChecker.inferNProofConstructive p)
+Concise.ConstructiveTraceChecker.infer_closed : ∀ (k : Nat) (a b : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+    (Concise.ConstructiveTraceChecker.closedCase✝ k a b)
+Concise.ConstructiveTraceChecker.infer_conj : ∀ (p q : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.conj p q)) do
+    let __do_lift ← Concise.ConstructiveTraceChecker.infer p
+    let __do_lift_1 ← Concise.ConstructiveTraceChecker.infer q
+    pure.{0, 0} (Drk.Logicality.NativeArithmetic.NFormula.conj __do_lift __do_lift_1)
+Concise.ConstructiveTraceChecker.infer_left : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (ψ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.disjLeft p ψ)) do
+    let __do_lift ← Concise.ConstructiveTraceChecker.infer p
+    pure.{0, 0} (Drk.Logicality.NativeArithmetic.NFormula.disj __do_lift ψ)
+Concise.ConstructiveTraceChecker.infer_right : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula)
+  (q : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.disjRight φ q)) do
+    let __do_lift ← Concise.ConstructiveTraceChecker.infer q
+    pure.{0, 0} (Drk.Logicality.NativeArithmetic.NFormula.disj φ __do_lift)
+Concise.ConstructiveTraceChecker.infer_exists : ∀ (i n : Nat) (body : Drk.Logicality.NativeArithmetic.NFormula)
+  (p : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.existsIntro i n body p)) do
+    let φ ← Concise.ConstructiveTraceChecker.infer p
+    ite.{1} (Eq.{1} φ (Drk.Logicality.NativeArithmetic.substituteNFormula i n body))
+        (some.{0} (Drk.Logicality.NativeArithmetic.NFormula.existsReg i body)) none.{0}
+Concise.ConstructiveTraceChecker.infer_bounded : ∀ (i k : Nat) (bound : Drk.Logicality.NativeArithmetic.ATerm)
+  (row : Drk.Logicality.NativeArithmetic.NFormula) (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.bounded i k bound row ps))
+    do
+    let B ← Drk.Logicality.NativeArithmetic.closedValue bound
+    ite.{1}
+        (And (Ne.{1} k i)
+          (And (Eq.{1} (List.length.{0} ps) (HAdd.hAdd.{0, 0, 0} B 1))
+            (Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row 0 ps) true)))
+        (some.{0} (Drk.Logicality.NativeArithmetic.boundedAt i k bound row)) none.{0}
+Concise.ConstructiveTraceChecker.children_nil : ∀ (i : Nat) (row : Drk.Logicality.NativeArithmetic.NFormula)
+  (start : Nat), Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row start List.nil.{0}) true
+Concise.ConstructiveTraceChecker.children_cons : ∀ (i : Nat) (row : Drk.Logicality.NativeArithmetic.NFormula)
+  (start : Nat) (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row start (List.cons.{0} p ps))
+    (and
+      (decide
+        (Eq.{1} (Concise.ConstructiveTraceChecker.infer p)
+          (some.{0} (Drk.Logicality.NativeArithmetic.substituteNFormula i start row))))
+      (Concise.ConstructiveTraceChecker.checkChildren i row (HAdd.hAdd.{0, 0, 0} start 1) ps))
+Concise.ConstructiveTraceChecker.infer_eq : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (Drk.Logicality.NativeArithmetic.inferTraceProof p)
+Concise.ConstructiveTraceChecker.children_eq : ∀ (i : Nat) (row : Drk.Logicality.NativeArithmetic.NFormula)
+  (start : Nat) (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row start ps)
+    (Drk.Logicality.NativeArithmetic.checkTraceChildren i row start ps)
+Concise.ConstructiveTraceChecker.check : Drk.Logicality.NativeArithmetic.TraceProof →
+  Drk.Logicality.NativeArithmetic.NFormula → Bool
+Concise.ConstructiveTraceChecker.check_eq : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveTraceChecker.check p φ) (Drk.Logicality.NativeArithmetic.checkTraceProof p φ)
+Concise.ConstructiveTraceChecker.accepted_exactly : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff (Eq.{1} (Concise.ConstructiveTraceChecker.check p φ) true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.inferTraceProof p) (some.{0} φ))

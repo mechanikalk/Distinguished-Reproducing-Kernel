@@ -1,0 +1,677 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:48:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Option (TypedFormula Γ)),
+    (match hi : x with
+        | none => none
+        | some q => NativeJointExtensible.castProof inferRule p q (Derivation.rule code hi)).isSome =
+      provided x fun q => decide (q = p)
+
+case rule
+RuleCode : Type
+inferRule : RuleInference RuleCode
+code : RuleCode
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ (match hi : inferRule Γ Δ code with
+      | none => none
+      | some q => NativeJointExtensible.castProof inferRule p q (Derivation.rule code hi)).isSome =
+    provided (inferRule Γ Δ code) fun q => decide (q = p)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:59:16: error: unsolved goals
+case absurd
+RuleCode : Type
+inferRule : RuleInference RuleCode
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((NativeJointExtensible.checkTyped inferRule Γ Δ TypedFormula.falsity d).bind fun __do_lift =>
+        some __do_lift.absurd).isSome =
+    checkTyped inferRule Γ Δ TypedFormula.falsity d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:60:28: error: unsolved goals
+case conjIntro.conj
+RuleCode : Type
+inferRule : RuleInference RuleCode
+dp dq : Proof RuleCode
+ihp :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dp).isSome = checkTyped inferRule Γ Δ p dp
+ihq :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dq).isSome = checkTyped inferRule Γ Δ p dq
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝¹ a✝ : TypedFormula Γ
+⊢ ((NativeJointExtensible.checkTyped inferRule Γ Δ a✝¹ dp).bind fun __do_lift =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ a✝ dq).bind fun __do_lift_1 =>
+          some (__do_lift.conjIntro __do_lift_1)).isSome =
+    (checkTyped inferRule Γ Δ a✝¹ dp && checkTyped inferRule Γ Δ a✝ dq)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:62:24: error: unsolved goals
+case conjLeft
+RuleCode : Type
+inferRule : RuleInference RuleCode
+other : Formula
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula Γ other).bind fun q =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ (p.conj q) d).bind fun __do_lift =>
+          some __do_lift.conjLeft).isSome =
+    provided (elaborateFormula Γ other) fun q => checkTyped inferRule Γ Δ (p.conj q) d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:64:25: error: unsolved goals
+case conjRight
+RuleCode : Type
+inferRule : RuleInference RuleCode
+other : Formula
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula Γ other).bind fun q =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ (q.conj p) d).bind fun __do_lift =>
+          some __do_lift.conjRight).isSome =
+    provided (elaborateFormula Γ other) fun q => checkTyped inferRule Γ Δ (q.conj p) d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:66:18: error: unsolved goals
+case impIntro.imp
+RuleCode : Type
+inferRule : RuleInference RuleCode
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝¹ a✝ : TypedFormula Γ
+⊢ ((NativeJointExtensible.checkTyped inferRule Γ (a✝¹ :: Δ) a✝ d).bind fun __do_lift =>
+        some __do_lift.impIntro).isSome =
+    checkTyped inferRule Γ (a✝¹ :: Δ) a✝ d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:68:34: error: unsolved goals
+case impElim
+RuleCode : Type
+inferRule : RuleInference RuleCode
+premise : Formula
+di dp : Proof RuleCode
+ihi :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p di).isSome = checkTyped inferRule Γ Δ p di
+ihp :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dp).isSome = checkTyped inferRule Γ Δ p dp
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula Γ premise).bind fun q =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ (q.imp p) di).bind fun __do_lift =>
+          (NativeJointExtensible.checkTyped inferRule Γ Δ q dp).bind fun __do_lift_1 =>
+            some (__do_lift.impElim __do_lift_1)).isSome =
+    provided (elaborateFormula Γ premise) fun q =>
+      checkTyped inferRule Γ Δ (q.imp p) di && checkTyped inferRule Γ Δ q dp
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:70:18: error: unsolved goals
+case allIntro.all
+RuleCode : Type
+inferRule : RuleInference RuleCode
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝¹ : Ty
+a✝ : TypedFormula (a✝¹ :: Γ)
+⊢ ((NativeJointExtensible.checkTyped inferRule (a✝¹ :: Γ) (NativeJointDerivation.shiftContext Δ) a✝ d).bind
+        fun __do_lift => some __do_lift.allIntro).isSome =
+    checkTyped inferRule (a✝¹ :: Γ) (NativeJointDerivation.shiftContext Δ) a✝ d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:72:33: error: unsolved goals
+case allElim
+RuleCode : Type
+inferRule : RuleInference RuleCode
+a : Ty
+body : Formula
+argument : Term
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula (a :: Γ) body).bind fun q =>
+        (elaborate Γ argument).bind fun __do_lift =>
+          (expect a __do_lift).bind fun t =>
+            (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.all a q) d).bind fun proof =>
+              NativeJointExtensible.castProof inferRule p (substFormula (fun {a_1} => single t) q)
+                (Derivation.allElim t proof)).isSome =
+    provided (elaborateFormula (a :: Γ) body) fun q =>
+      provided (elaborate Γ argument) fun raw =>
+        provided (expect a raw) fun t =>
+          checkTyped inferRule Γ Δ (TypedFormula.all a q) d && decide (substFormula (fun {a_1} => single t) q = p)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:74:26: error: unsolved goals
+case exIntro.ex
+RuleCode : Type
+inferRule : RuleInference RuleCode
+argument : Term
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝¹ : Ty
+a✝ : TypedFormula (a✝¹ :: Γ)
+⊢ ((elaborate Γ argument).bind fun __do_lift =>
+        (expect a✝¹ __do_lift).bind fun t =>
+          (NativeJointExtensible.checkTyped inferRule Γ Δ (substFormula (fun {a} => single t) a✝) d).bind
+            fun __do_lift => some (Derivation.exIntro t __do_lift)).isSome =
+    provided (elaborate Γ argument) fun raw =>
+      provided (expect a✝¹ raw) fun t => checkTyped inferRule Γ Δ (substFormula (fun {a} => single t) a✝) d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:76:32: error: unsolved goals
+case exElim
+RuleCode : Type
+inferRule : RuleInference RuleCode
+a : Ty
+body : Formula
+de db : Proof RuleCode
+ihe :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p de).isSome = checkTyped inferRule Γ Δ p de
+ihb :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p db).isSome = checkTyped inferRule Γ Δ p db
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula (a :: Γ) body).bind fun q =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.ex a q) de).bind fun __do_lift =>
+          (NativeJointExtensible.checkTyped inferRule (a :: Γ) (q :: NativeJointDerivation.shiftContext Δ)
+                (renameFormula (fun {a_1} v => v.succ) p) db).bind
+            fun __do_lift_1 => some (__do_lift.exElim __do_lift_1)).isSome =
+    provided (elaborateFormula (a :: Γ) body) fun q =>
+      checkTyped inferRule Γ Δ (TypedFormula.ex a q) de &&
+        checkTyped inferRule (a :: Γ) (q :: NativeJointDerivation.shiftContext Δ)
+          (renameFormula (fun {a_1} v => v.succ) p) db
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:80:16: error: unsolved goals
+case eqSymm.eq
+RuleCode : Type
+inferRule : RuleInference RuleCode
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝² : Ty
+a✝¹ a✝ : TypedTerm Γ a✝²
+⊢ ((NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq a✝ a✝¹) d).bind fun __do_lift =>
+        some __do_lift.eqSymm).isSome =
+    checkTyped inferRule Γ Δ (TypedFormula.eq a✝ a✝¹) d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:82:33: error: unsolved goals
+case eqTrans.eq
+RuleCode : Type
+inferRule : RuleInference RuleCode
+middle : Term
+ds dt : Proof RuleCode
+ihs :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p ds).isSome = checkTyped inferRule Γ Δ p ds
+iht :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dt).isSome = checkTyped inferRule Γ Δ p dt
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+a✝² : Ty
+a✝¹ a✝ : TypedTerm Γ a✝²
+⊢ ((elaborate Γ middle).bind fun __do_lift =>
+        (expect a✝² __do_lift).bind fun m =>
+          (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq a✝¹ m) ds).bind fun __do_lift =>
+            (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq m a✝) dt).bind fun __do_lift_1 =>
+              some (__do_lift.eqTrans __do_lift_1)).isSome =
+    provided (elaborate Γ middle) fun raw =>
+      provided (expect a✝² raw) fun m =>
+        checkTyped inferRule Γ Δ (TypedFormula.eq a✝¹ m) ds && checkTyped inferRule Γ Δ (TypedFormula.eq m a✝) dt
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:84:44: error: unsolved goals
+case eqSubst
+RuleCode : Type
+inferRule : RuleInference RuleCode
+a : Ty
+body : Formula
+left right : Term
+de dp : Proof RuleCode
+ihe :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p de).isSome = checkTyped inferRule Γ Δ p de
+ihp :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dp).isSome = checkTyped inferRule Γ Δ p dp
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+⊢ ((elaborateFormula (a :: Γ) body).bind fun q =>
+        (elaborate Γ left).bind fun __do_lift =>
+          (expect a __do_lift).bind fun s =>
+            (elaborate Γ right).bind fun __do_lift =>
+              (expect a __do_lift).bind fun t =>
+                (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq s t) de).bind fun equality =>
+                  (NativeJointExtensible.checkTyped inferRule Γ Δ (substFormula (fun {a_1} => single s) q) dp).bind
+                    fun premise =>
+                    NativeJointExtensible.castProof inferRule p (substFormula (fun {a_1} => single t) q)
+                      (Derivation.eqSubst q equality premise)).isSome =
+    provided (elaborateFormula (a :: Γ) body) fun q =>
+      provided (elaborate Γ left) fun rawS =>
+        provided (expect a rawS) fun s =>
+          provided (elaborate Γ right) fun rawT =>
+            provided (expect a rawT) fun t =>
+              checkTyped inferRule Γ Δ (TypedFormula.eq s t) de &&
+                (checkTyped inferRule Γ Δ (substFormula (fun {a_1} => single s) q) dp &&
+                  decide (substFormula (fun {a_1} => single t) q = p))
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:95:26: error: unsolved goals
+case h_1
+RuleCode : Type
+inferRule : RuleInference RuleCode
+ds dt : Proof RuleCode
+ihs :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p ds).isSome = checkTyped inferRule Γ Δ p ds
+iht :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p dt).isSome = checkTyped inferRule Γ Δ p dt
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p✝ : TypedFormula Γ
+a✝¹ a✝ : Ty
+s✝ t✝ : TypedTerm Γ (a✝¹.prod a✝)
+⊢ ((NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq s✝.fst t✝.fst) ds).bind fun __do_lift =>
+        (NativeJointExtensible.checkTyped inferRule Γ Δ (TypedFormula.eq s✝.snd t✝.snd) dt).bind fun __do_lift_1 =>
+          some (__do_lift.prodExt __do_lift_1)).isSome =
+    (checkTyped inferRule Γ Δ (TypedFormula.eq s✝.fst t✝.fst) ds &&
+      checkTyped inferRule Γ Δ (TypedFormula.eq s✝.snd t✝.snd) dt)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:98:16: error: unsolved goals
+case h_1
+RuleCode : Type
+inferRule : RuleInference RuleCode
+d : Proof RuleCode
+ih :
+  ∀ (Γ : List Ty) (Δ : List (TypedFormula Γ)) (p : TypedFormula Γ),
+    (NativeJointExtensible.checkTyped inferRule Γ Δ p d).isSome = checkTyped inferRule Γ Δ p d
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p✝ : TypedFormula Γ
+a✝¹ a✝ : Ty
+s✝ t✝ : TypedTerm Γ (a✝¹.arrow a✝)
+⊢ ((NativeJointExtensible.checkTyped inferRule (a✝¹ :: Γ) (NativeJointDerivation.shiftContext Δ)
+            (TypedFormula.eq ((renameTerm (fun {a} v => v.succ) s✝).app (TypedTerm.bound Var.zero))
+              ((renameTerm (fun {a} v => v.succ) t✝).app (TypedTerm.bound Var.zero)))
+            d).bind
+        fun __do_lift => some __do_lift.funExt).isSome =
+    checkTyped inferRule (a✝¹ :: Γ) (NativeJointDerivation.shiftContext Δ)
+      (TypedFormula.eq ((renameTerm (fun {a} v => v.succ) s✝).app (TypedTerm.bound Var.zero))
+        ((renameTerm (fun {a} v => v.succ) t✝).app (TypedTerm.bound Var.zero)))
+      d
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:59:71: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:59:84: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:59:100: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:61:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ihp, ihq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:61:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ihp, ihq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:61:97: error: This simp argument is unused:
+  ihp
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲ i̵h̵p̵,̵  ̲ ̲ ̲ ̲ihq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:61:102: error: This simp argument is unused:
+  ihq
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲  ̲ ̲ ̲ ̲ ̲ihp,̵ ̵i̵h̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:63:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:63:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:63:85: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:65:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:65:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:65:85: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:67:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:67:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:67:97: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:69:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ihi, ihp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:69:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ihi, ihp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:69:85: error: This simp argument is unused:
+  ihi
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, ihi̵,̵ ̵i̵h̵p]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:69:90: error: This simp argument is unused:
+  ihp
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, ihi,̵ ̵i̵h̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:71:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:71:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:71:97: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:73:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, castProof_isSome, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:73:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵co̵n̵s̵t̵,̵ ̵c̵astProof_isSome, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:73:85: error: This simp argument is unused:
+  castProof_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, c̵a̵s̵t̵P̵r̵o̵o̵f̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:73:103: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲  ̲ ̲ ̲ ̲ ̲castProof_isSome,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:75:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:75:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:75:97: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:77:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ihe, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:77:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ihe, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:77:85: error: This simp argument is unused:
+  ihe
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, ihe̵,̵ ̵i̵h̵b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:77:90: error: This simp argument is unused:
+  ihb
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, ihe,̵ ̵i̵h̵b̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:81:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:81:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:81:97: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,̵ ̵i̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:83:68: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, ihs, iht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:83:81: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵ihs, iht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:83:97: error: This simp argument is unused:
+  ihs
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲ i̵h̵s̵,̵  ̲ ̲ ̲ ̲iht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:83:102: error: This simp argument is unused:
+  iht
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲  ̲ ̲ ̲ ̲ ̲ihs,̵ ̵i̵h̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:85:56: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const, castProof_isSome, ihe, ihp,
+  ̲  ̲ ̲ ̲ ̲ ̲and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:85:69: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵,̵ ̵castProof_isSome, ihe, ihp,
+  ̲  ̲ ̲ ̲ ̲ ̲and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:85:85: error: This simp argument is unused:
+  castProof_isSome
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const, c̵a̵s̵t̵P̵r̵o̵o̵f̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵ihe, ihp,
+  ̲  ̲ ̲ ̲ ̲ ̲and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:85:103: error: This simp argument is unused:
+  ihe
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲  ̲ ̲ ̲ ̲ ̲castProof_isSome, ihe̵,̵ ̵i̵h̵p, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:85:108: error: This simp argument is unused:
+  ihp
+
+Hint: Omit it from the simp argument list.
+  simp [NativeJointExtensible.checkTyped, checkTyped, bind_isSome, provided_const,
+  ̲  ̲ ̲ ̲ ̲ ̲castProof_isSome, ihe, i̵h̵p̵,̵ ̵and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:97:24: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp_all [b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:97:37: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp_all [bind_isSome,̵ ̵p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:100:24: error: This simp argument is unused:
+  bind_isSome
+
+Hint: Omit it from the simp argument list.
+  simp_all [b̵i̵n̵d̵_̵i̵s̵S̵o̵m̵e̵,̵ ̵provided_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:100:37: error: This simp argument is unused:
+  provided_const
+
+Hint: Omit it from the simp argument list.
+  simp_all [bind_isSome,̵ ̵p̵r̵o̵v̵i̵d̵e̵d̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

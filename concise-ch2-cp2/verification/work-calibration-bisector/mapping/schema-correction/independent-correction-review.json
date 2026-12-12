@@ -1,0 +1,47 @@
+{
+  "status": "passed-independent-mapping-schema-and-refresh-correction-review",
+  "unresolved": [],
+  "reviewed_sha256": {
+    "apply_bisector_readouts_mapping.py": "399ca2251395049d696118186e90357969f3178b8016d0db551aa645f94fbdd5",
+    "refresh_source_evidence.py": "17e2073f1955847d608f382edf383f2f0500feb9c61f9828408ab8c30f58a1ef",
+    "correction_guards.py": "0fbe797718541fd978bb4a4ca38a7d4797b85a2b0561aa65d92e323a36331c5f"
+  },
+  "scope": "Independent static review of three corrective helpers and exact predecessor diffs, plus independently executed full no-write mapper preparation and in-memory post-mapping refresher preparation against actual fresh main schema. No CLI application, ledger mutation or finalizer execution claimed.",
+  "unchanged_predecessor_functions": {
+    "apply_bisector_readouts_mapping.py": [
+      "counts",
+      "load",
+      "require",
+      "sha"
+    ],
+    "refresh_source_evidence.py": [
+      "at",
+      "dictionaries",
+      "evidence_counts",
+      "read",
+      "require",
+      "sha"
+    ]
+  },
+  "predecessor_pins": {
+    "metadata_aware_review_sha256": "3409eceeccbb1417383d9ba6087ff2857be3a1db6505afe9b02a9d5ec1c13c85",
+    "old_mapper_sha256": "8f4477f6f9ef8c81532d214640a5e633659f93d1fc603fc5f88296e68f04a785",
+    "old_refresher_path": "verification/empty-inverse-finalizer/refresh_source_evidence.py",
+    "old_refresher_sha256": "73b73bc858f63c258d76161e9c37dee992e1ae2c3f9c9e704a6ba7c3cb0db1ed",
+    "source_checker_sha256": "3ead0404b5138dbbd547928c6dc66ad55076f6c58cc72b3fcc2f240e1fb2710e",
+    "ready_plan_path": "verification/work-calibration-bisector/mapping/metadata-aware/mapping-plan.json",
+    "ready_plan_sha256": "08838e5576e76f32f06bc99f0f4d45eddb3607b477cc332b239b2d27ab585b98",
+    "main_report_sha256": "04b6c8df022ac43ce95c0e1b453a16589b54664d5f72ad4ab0669b2d99745e5f"
+  },
+  "full_prepare_probe": {
+    "path": "verification/work-calibration-bisector/direct-schema-review/prepare-probe.json",
+    "sha256": "fe0fbe792cb3107aafec391c332fd357b4bd855a97aa3eed6735e9eed17b6cc4"
+  },
+  "findings": [
+    "All twelve actual sealed route records omit only optional forbidden_prefixes. Allowed schema is now explicit, list fields are validated, absent prefixes mean empty, and every required/forbidden/fragment check remains.",
+    "The new refresher uses the already reviewed exact original-source/metadata classification and pins its applied checker/source/snapshot lineage. Strict nonmetadata and copied-Drk checks remain.",
+    "The predecessor eight-helper review, exact source-checker hash and old refresher are independently hash-verified. New CLI entry points require a separate review pin covering exactly the two new entry points and correction_guards.",
+    "All prior mutation/replay logic remains unchanged. The actual prospective two-row mapping yields35/136/3, and the prospective refresh changes only207 verification report/time metadata fields with statuses, statement text and counts unchanged.",
+    "Current main ledger bytes stayed unchanged before and after both complete prepare paths. This review authorizes no broader mapping or semantic change."
+  ]
+}

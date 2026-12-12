@@ -1,0 +1,129 @@
+{
+  "status": "passed-independent-read-only-source-scope-review",
+  "reviewed_at_utc": "2026-12-08T10:04:40.442169+00:00",
+  "source": "/private/tmp/CH2HamiltonianNormalization/HamiltonianNormalization.lean",
+  "source_sha256": "38fc60b25e3c362b9d8ebbcb1a0aceb4e9f0d9e202342079e95ab8ee792c13bf",
+  "manifest": "/private/tmp/CH2HamiltonianNormalization/manifest.json",
+  "manifest_sha256": "f761da57d4eaaf5c16a052efb7da48825540b94a835c003e622fd909662ee75e",
+  "source_scope_sha256": "df53b0315c0dadbcf5c007d641209e8b92aeab3270f704f614462eb93345b163",
+  "manuscript_sha256": "2fe3196984eeed755b40253b3261dbb35f9bd9e7bf370bb430d9b15fa86d4873",
+  "declaration_locators": {
+    "normalized_scalar_ratio": 17,
+    "normalized_lift_ratio": 36,
+    "sign": 48,
+    "sourceForm": 50,
+    "sign_sq": 53,
+    "sourceForm_coordinates": 56,
+    "sourceForm_affine": 61,
+    "sourceForm_smul": 66,
+    "source_normalized_lift_ratio": 72,
+    "SourceSkewAdjoint": 81,
+    "central": 84,
+    "central_vertical": 87,
+    "central_left_pairing": 89,
+    "central_skewAdjoint": 94,
+    "central_residual_zero": 104,
+    "base": 109,
+    "base_affine": 111,
+    "base_denominator": 113,
+    "base_is_normalized_lift": 117,
+    "base_legal": 123,
+    "base_normalized": 127,
+    "base_pairing": 130,
+    "base_ratio": 134,
+    "printed_scalar_equality_false": 141,
+    "normalized_counterexample": 150
+  },
+  "verified_recorded_checks": {
+    "strict_compile_returncode": 0,
+    "strict_audit_returncode": 0,
+    "owned_declarations": 29,
+    "theorem_constants": 24,
+    "routes": 7,
+    "only_standard_axioms": true
+  },
+  "source_correspondence": [
+    {
+      "source_lines": [
+        1511,
+        1516
+      ],
+      "claim": "Local source affine form has h(s(u),s(v))=epsilon B(u,v).",
+      "evidence": [
+        "sourceForm_coordinates",
+        "sourceForm_affine"
+      ],
+      "assessment": "sourceForm explicitly multiplies the later diag(1,epsilon,epsilon) model by epsilon, obtaining diag(epsilon,1,1). The two manuscript conventions are not silently equated."
+    },
+    {
+      "source_lines": [
+        1774,
+        1791
+      ],
+      "claim": "n=B^(-1/2)s on B>0 and h(n,n)=epsilon.",
+      "evidence": [
+        "normalized_lift_ratio",
+        "source_normalized_lift_ratio",
+        "base_is_normalized_lift",
+        "base_legal",
+        "base_normalized"
+      ],
+      "assessment": "Generic correction retains actual scalar rescaling and normalization hypotheses. The concrete example discharges the exact positive-B and inverse-square-root lift conditions at the legal affine origin."
+    },
+    {
+      "source_lines": [
+        3338,
+        3345
+      ],
+      "claim": "A lies in the full signed unitary skew-adjoint locus.",
+      "evidence": [
+        "SourceSkewAdjoint",
+        "central_skewAdjoint"
+      ],
+      "assessment": "A=i Id satisfies the full forall x,y condition. The source does not impose tracelessness, so the central generator is permitted."
+    },
+    {
+      "source_lines": [
+        3403,
+        3405
+      ],
+      "claim": "Printed intermediate scalar equality h(An,n)=h(Az,z)/h(z,z).",
+      "evidence": [
+        "normalized_scalar_ratio",
+        "normalized_lift_ratio",
+        "base_pairing",
+        "base_ratio",
+        "printed_scalar_equality_false",
+        "normalized_counterexample"
+      ],
+      "assessment": "Correction is ratio=epsilon*h(An,n), equivalently h(An,n)=epsilon*ratio. The epsilon=-1 example has raw value -i and ratio +i, so the printed intermediate equality fails."
+    },
+    {
+      "source_lines": [
+        3854,
+        3873
+      ],
+      "claim": "Later form convention diag(1,epsilon,epsilon) and its noncompact global sign remark.",
+      "evidence": [
+        "sourceForm",
+        "sourceForm_coordinates",
+        "sourceForm_affine"
+      ],
+      "assessment": "The earlier local convention is represented by the explicitly rescaled actual form. No normalization repair is silently applied to the manuscript."
+    }
+  ],
+  "proof_scope": [
+    "normalized_scalar_ratio derives d != 0 from s*d=epsilon and epsilon^2=1; no nonzero denominator is smuggled in or lost under total division.",
+    "normalized_lift_ratio uses complex linearity of A and simultaneous Hermitian scaling; source_normalized_lift_ratio supplies that scaling law for the actual signed rank-three form. The desired ratio identity is a proved conclusion, not a premise.",
+    "The counterexample uses actual Homogeneous=e0, actual affine origin, B=1>0, exact prescribed normalized lift and actual complex-linear i Id. It is not based on an isotropic vector, illegal chart point, omitted generator domain or presumed acceptance.",
+    "central_vertical and central_residual_zero formally prove the algebraic vertical/residual-zero facts. Identifying these with a zero projective fundamental vector field is mathematical interpretation, not a separately formalized differential/tangent theorem."
+  ],
+  "nonclaims": [
+    "No proof or refutation of the whole Hamiltonian identity CDI3361\u20133366. The central example alone cannot supply such a refutation.",
+    "No sign repair or proof-status promotion of any manuscript theorem; no differential forms, Cartan identity, connection invariance, global moment-map theorem or derivative calculation has been formalized here.",
+    "No new axiom, assumed covariance, internal whole-geometric sentence/certificate, ProofMember, Mathlib-free or empty-axiom claim. Complex/module/signed-form foundations remain explicit.",
+    "Private copied dependency directories were cleaned after terminal audits with provenance preserved; this review did not recompile or require them."
+  ],
+  "findings": [],
+  "actions": "Read-only source, exact source-convention and recorded-evidence review plus this temporary JSON only; no canonical/maincache/staging/ledger edit or promotion."
+}

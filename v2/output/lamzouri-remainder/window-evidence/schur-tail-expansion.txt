@@ -1,0 +1,63 @@
+Two asymptotic columns per parity for the Gaussian explicit-formula Schur bound
+
+Use the exact sine-basis formulas of main-width-exhaustion-kernel-transport.tex,
+equations (Gamma), (endpoints), (trans), (leading), (weights), and its
+weighted-remainder theorem. Let X>0, N≥2, K≥2N, k_m=mπ/X, a_j=j+1/2,
+p_m=(-1)^m, α_e=ℓ_e exp(-x_e/2), A=Σ_{x_e<X}α_e and E_0=Σ_{j≥0}exp(-a_jX)
+=exp(-X/2)/(1-exp(-X)). Let s_m=π tanh(π k_m)/(2 k_m),
+E_m^(exp)=Σ exp(-a_j X)/(a_j²+k_m²). For σ=±1 put
+e_{σ,p}=sqrt(2/X)exp(-σX/4)(1-p exp(σX/2)) and
+a_{σ,m}=e_{σ,p_m} k_m/(k_m²+1/4). Let F_m = a_{+,m}e_{-,p_m}+a_{-,m}e_{+,p_m}.
+Within a parity block the first asymptotic vector is
+v_m=4k_m[-s_m+p_m E_m^(exp)]/π + X F_m/π − 4Σ_e α_e sin(k_m x_e)/π.
+Opposite-parity entries vanish identically.
+
+For m≤N, n>K of the same parity define
+h_n = X[2π tanh(π k_n)+4Σ_e α_e sin(k_n x_e)]/π²,
+H   = X(2π+4A)/π²,
+d_m = (X/π)³{[(4π+8A)k_m²+4k_m E_0]/X+|F_m|/4}.
+Then |h_n|≤H and
+    Q_mn = v_m/n + k_m h_n/n² + r_mn,       |r_mn| ≤ d_m/n³.
+
+Proof. Write k=k_m, z=k_n, so z≥2k and k²/(z²−k²)≤4k²/(3z²).
+All bounds below are per entry before replacing z by nπ/X.
+1. The unweighted Gamma contribution is −4kz(s_m−s_n)/(X(z²−k²)).
+   This is [−4k s_m/(Xz)+2πk tanh(πz)/(Xz²)] times z²/(z²−k²).
+   Replacing the last factor by 1 changes the result by at most
+   (2π/(Xz)+π/(Xz))·4k²/(3z²)=4π k²/(Xz³).
+2. The Gamma contribution with factor exp(−a_jX) is
+   4p_m k/X times Σ_j exp(−a_jX) z/[(a_j²+k²)(a_j²+z²)].
+   Replacing z/(a_j²+z²) by 1/z changes the result by at most
+   (4k/(Xz))Σ_j exp(−a_jX) a_j²/[(a_j²+k²)(a_j²+z²)] ≤ 4k E_0/(Xz³).
+3. The endpoint contribution F_m z/(z²+1/4) differs from F_m/z by at
+   most |F_m|/(4z³).
+4. Each prime contribution is −4α_e/X times
+   [sin(k x_e)/z−k sin(z x_e)/z²]·z²/(z²−k²).
+   Dropping the last factor costs at most
+   (4α_e/X)(3/(2z))4k²/(3z²)=8α_e k²/(Xz³).
+The surviving 1/z terms give v_m/n. The surviving 1/z² terms give
+k_m h_n/n². Adding the four remainder estimates proves the claim.
+
+Let λ_n be the monotone high-mode lower weights used by the original
+certificate, with λ_(N+1)>0, and put λ=λ_(K+1). For a given parity let
+v=(v_m) and k=(k_m) over its low rows. The omitted weighted Gram tail satisfies
+ B_tail Λ_tail^(-1) B_tail* ≤
+    3 vv*/(Kλ) + H² kk*/(K³λ) + ε I,   ε=3Σ_m d_m²/(5K⁵λ).
+Indeed for any low coefficient vector, Cauchy–Schwarz in ℂ³ gives
+|a+b+c|² ≤3(|a|²+|b|²+|c|²) for the three contributions of each tail
+column. Bound the remainder inner product by ||u|| (Σ_m d_m²)^(1/2)/n³.
+Use λ_n≥λ and Σ_{n>K}n^(−r)≤K^(1−r)/(r−1) for r=2,4,6. Summing
+over all n is an upper bound for either parity. These estimates allow
+all phases and include every omitted column and every Gamma term.
+
+Implementation. certify_window_tail.py imports the unchanged window matrix,
+high weights, v_m and interval LDL routine from the archived certificate.
+Its explicit high columns through K, the two rank-one subtractions per
+parity, the scalar tail and the rational margin are evaluated with Arb.
+Positive lower endpoints for all interval LDL pivots imply a Schur lower
+bound δI, where δ is the subtracted input margin. With the inherited
+h=1/100 reserve on the high block, the quadratic form satisfies
+Q_X≥min(δ,1/100)I on all modes at this width. The minimum pivot itself
+is a factorization diagnostic. The finite arithmetic edge list used
+here is complete for 0<X<log(13). The proof combines the analytic
+estimates above with interval arithmetic at each of the stated widths.

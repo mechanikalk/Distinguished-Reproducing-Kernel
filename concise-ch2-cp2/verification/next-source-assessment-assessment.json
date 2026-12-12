@@ -1,0 +1,142 @@
+{
+  "status": "read-only source assessment; no draft, proof, compilation or ledger promotion",
+  "recommended_target": {
+    "id": "CDI:signed-moment-map-packets:proposition:projector-and-coadjoint-covariance",
+    "title": "Projector and coadjoint covariance",
+    "line_start": 3410,
+    "line_end": 3423,
+    "statement_sha256": "6716e53f601de44d22cad300dbf290c1cc262c6f28558cdad67dc28f02cee423",
+    "concise_status": "open-to-map"
+  },
+  "chronological_boundary": [
+    {
+      "span": [
+        3318,
+        3329
+      ],
+      "kind": "definition",
+      "name": "Trace-projector packet",
+      "assessment": "A compatibility definition, not a new finite-algebra theorem. A Prop field merely requiring matching traces would not prove compatibility; actual declared packet invariants and their original domains would need to be connected."
+    },
+    {
+      "span": [
+        3337,
+        3359
+      ],
+      "kind": "definition",
+      "name": "Signed moment-map component",
+      "assessment": "Defines the skew-adjoint matrix locus, fundamental field/convention, and scalar/trace moment. The scalar/trace equality is a suitable prerequisite for the bounded covariance target; it does not establish a Hamiltonian identity."
+    },
+    {
+      "span": [
+        3361,
+        3366
+      ],
+      "kind": "proposition",
+      "name": "Hamiltonian identity",
+      "assessment": "The first subsequent proposition, but not a bounded algebraic continuation: actual projective differential forms, fundamental field, connection/curvature and Cartan identity are needed, and the printed normalization proof has a noncompact epsilon discrepancy."
+    },
+    {
+      "span": [
+        3410,
+        3423
+      ],
+      "kind": "proposition",
+      "name": "Projector and coadjoint covariance",
+      "assessment": "Earliest subsequent complete algebraic proposition: all three clauses can be derived on an arbitrary Hermitian carrier from literal linear conjugation and the ratio-defined moment, independently of Hamiltonian identification."
+    }
+  ],
+  "proposed_inputs": [
+    "Arbitrary complex AddCommGroup/Module carrier V and the existing ArbitraryHermitianGeometry.HermitianForm V; explicit defining Hermitian symmetry where reality/skew-adjoint closure uses it.",
+    "A complex-linear equivalence g:V equiv_L[Complex] V with B(gx,gy)=B(x,y). This is a unitary lift of the source projective-unitary transformation, not an assumed projector-covariance law.",
+    "The actual skew-adjoint locus from CDI3340-3344: forall x y, B(Ax,y)+B(x,Ay)=0. Preserve this for the source-facing moment theorem and derive it for g^(-1) A g.",
+    "Exact source nonnull guard B(z,z)!=0. Derive the transformed guard from the isometry; no ball, positivity, mixed-pairing, coordinate-chart or distinctness assumption is required.",
+    "Finite dimensionality for the trace identification; retain source dimension three for the complete source-facing presentation if desired. Covariance of centered P-(1/3)I itself is algebraic in any dimension."
+  ],
+  "proof_obligations": [
+    {
+      "id": "moment_data",
+      "claim": "Define mu(B,A,z)=i*(B(Az,z)/B(z,z)), retaining the existing projector data; prove tr(A*Pz)=B(Az,z)/B(z,z).",
+      "route": "Show A*rankOne(B,z,z)=rankOne(B,A z,z) by actual endomorphism extensionality and map_smul, then apply existing rankOne_trace and trace_smul. Do not define mu through the desired covariance."
+    },
+    {
+      "id": "real_and_projective",
+      "claim": "For Hermitian B and skew-adjoint A, the moment is real on the nonnull locus; it is unchanged by nonzero scaling of z and by actual equal-ray representatives.",
+      "route": "Use the diagonal skew identity plus Hermitian symmetry; use existing projector_scale/projector_of_same_ray and the trace equality for descent. A complex-valued expression with a proved realness statement is sufficient to identify the real component; do not merely assume realness."
+    },
+    {
+      "id": "pairing_and_domain",
+      "claim": "B(x,gz)=B(g^(-1)x,z), B(gz,gz)=B(z,z), and nonnullness is preserved.",
+      "route": "Specialize form preservation at g^(-1)x,z, and use inverse cancellation. These are derived input-geometry facts."
+    },
+    {
+      "id": "projector_covariance",
+      "claim": "P_(gz)=g.conj(P_z), as complete Module.End equality.",
+      "route": "Use LinearEquiv.conj_apply_apply and GenericTraceProjectors.projector_action, then the mixed-pairing identity and linear scalar transport."
+    },
+    {
+      "id": "centered_covariance",
+      "claim": "M_(gz)=g.conj(M_z), preserving the literal 1/3 identity centering.",
+      "route": "Conjugation preserves subtraction, scalar action and the identity endomorphism; do not infer this solely from a trace equality."
+    },
+    {
+      "id": "skew_conjugate",
+      "claim": "g^(-1) A g belongs to the same B-skew-adjoint locus when A does.",
+      "route": "Rewrite both pairings with g and apply A skew-adjointness to g x,g y. No LieSubalgebra or tangent-group identification is needed for the defining locus."
+    },
+    {
+      "id": "moment_covariance",
+      "claim": "mu(B,A,gz)=mu(B,g.symm.conj A,z), with exactly the inverse conjugation order in CDI3421.",
+      "route": "Either apply the ratio formula and form preservation directly, or prove the corresponding trace cyclicity identity after actual projector conjugation. Use the pinned trace_conj/trace_comp_cycle API as support, not a supplied moment-covariance law."
+    },
+    {
+      "id": "projective_transformation_descent",
+      "claim": "Connect g to the actual Projectivization.map action and prove independence of its allowed nonzero scalar/phase lift.",
+      "route": "Use Projectivization.map/map_mk and existing projector ray descent; scalar phases cancel in conjugation and the moment ratio. Source projective-unitary transformations are complex-linear unitary lifts; do not silently include antiunitary maps."
+    },
+    {
+      "id": "whole_bundle",
+      "claim": "Bundle all three CDI3413,3415,3419-3421 equalities with their exact source domains.",
+      "route": "Generic carrier theorem plus literal signed-matrix identification; no signature classification required. The existing signed_matrix_projector/signed_matrix_centered lemmas supply the actual data bridge."
+    }
+  ],
+  "optional_actual_event_specialization": {
+    "inputs": "An actual state s and original GluedAdmitted compact Index s.",
+    "existing_data": [
+      "Concise.LogicTransport.eventEquiv",
+      "Concise.LogicTransport.eventLinear",
+      "Concise.CarriedTransport.event_pairing",
+      "Concise.CarriedTransport.event_nonnull"
+    ],
+    "conclusion": "Specialize generic conjugation to the actual homogeneous event, keeping its inverse and original admission. This is an additional application, not necessary to close the three-clause generic source proposition."
+  },
+  "hamiltonian_sign_issue": {
+    "source_spans": [
+      [
+        1774,
+        1801
+      ],
+      [
+        1862,
+        1878
+      ],
+      [
+        3371,
+        3399
+      ],
+      [
+        3403,
+        3405
+      ]
+    ],
+    "calculation": "With n=B_epsilon(z,z)^(-1/2) z and h(z,z)=epsilon*B_epsilon(z,z), h(An,n)=h(Az,z)/B_epsilon(z,z), so h(Az,z)/h(z,z)=epsilon*h(An,n). The equality at3405 omits epsilon when epsilon=-1. With the printed alpha(X)=epsilon*h(An,n) and d alpha=i epsilon omega, the printed Cartan derivation yields i_X omega=i d h(An,n)=epsilon d mu for the ratio-defined mu.",
+    "scope": "This diagnoses the combined displayed normalization/proof chain, not a newly formalized global counterexample. Do not silently change mu, omega, fundamental-field sign, or normalized-lift convention to count the current Hamiltonian assertion proved. Covariance of the explicit ratio is unaffected.",
+    "independent_review": "source_mapping independently confirmed this exact discrepancy from the same local spans."
+  },
+  "explicit_nonclaims": [
+    "No differential-geometric Hamiltonian identity, actual symplectic/manifold construction or coadjoint-orbit identification follows merely from the scalar covariance.",
+    "No complete trace-projector packet compatibility follows by putting the desired trace equalities into a structure field.",
+    "No whole-native sentence or ProofMember for covariance is supplied by this source assessment or by ordinary Lean algebraic proofs.",
+    "No change to canonical code, source ledger, manuscript or main cache was made."
+  ]
+}

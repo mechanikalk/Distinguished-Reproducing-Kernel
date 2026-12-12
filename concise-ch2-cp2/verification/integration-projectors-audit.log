@@ -1,0 +1,264 @@
+Compared 75 raw compiled signatures
+Audited 110 owned declarations
+Concise.TraceProjectors.Operator : Type
+Concise.TraceProjectors.dualRow (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.HermitianCycles.Homogeneous
+Concise.TraceProjectors.rankOne (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.Operator
+Concise.TraceProjectors.projector (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.Operator
+Concise.TraceProjectors.centered (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.Operator
+Concise.TraceProjectors.SelfAdjoint (compact : Bool) (A : Concise.TraceProjectors.Operator) : Prop
+Concise.TraceProjectors.SpecialUnitaryCondition (compact : Bool) (A : Concise.TraceProjectors.Operator) : Prop
+Concise.TraceProjectors.dualRow_dot (compact : Bool) (x z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.dualRow compact z ⬝ᵥ x = Concise.HermitianCycles.signedHermitian compact x z
+Concise.TraceProjectors.dot_dualRow (compact : Bool) (x z : Concise.HermitianCycles.Homogeneous) :
+  x ⬝ᵥ Concise.TraceProjectors.dualRow compact z = Concise.HermitianCycles.signedHermitian compact x z
+Concise.TraceProjectors.rankOne_action (compact : Bool) (z w x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectors.rankOne compact z w) x =
+    Concise.HermitianCycles.signedHermitian compact x w • z
+Concise.TraceProjectors.rankOne_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  Matrix.trace (Concise.TraceProjectors.rankOne compact z w) = Concise.HermitianCycles.signedHermitian compact z w
+Concise.TraceProjectors.rankOne_mul (compact : Bool) (z w u v : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.rankOne compact z w * Concise.TraceProjectors.rankOne compact u v =
+    Concise.HermitianCycles.signedHermitian compact u w • Concise.TraceProjectors.rankOne compact z v
+Concise.TraceProjectors.projector_action (compact : Bool) (z x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectors.projector compact z) x =
+    (Concise.HermitianCycles.signedHermitian compact x z / Concise.HermitianCycles.signedHermitian compact z z) • z
+Concise.TraceProjectors.projector_discarded (compact : Bool) (z x : Concise.HermitianCycles.Homogeneous) :
+  Matrix.mulVec (Concise.TraceProjectors.projector compact z) x = Concise.QuadranceSpread.discarded compact x z
+Concise.TraceProjectors.projector_idempotent (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact z =
+    Concise.TraceProjectors.projector compact z
+Concise.TraceProjectors.projector_trace (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Matrix.trace (Concise.TraceProjectors.projector compact z) = 1
+Concise.TraceProjectors.centered_trace (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Matrix.trace (Concise.TraceProjectors.centered compact z) = 0
+Concise.TraceProjectors.projector_scale (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) (a : ℂ) (ha : a ≠ 0)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.projector compact (a • z) = Concise.TraceProjectors.projector compact z
+Concise.TraceProjectors.projector_selfAdjoint (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.SelfAdjoint compact (Concise.TraceProjectors.projector compact z)
+Concise.TraceProjectors.centered_selfAdjoint (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Concise.TraceProjectors.SelfAdjoint compact (Concise.TraceProjectors.centered compact z)
+Concise.TraceProjectors.imaginary_centered_specialUnitary (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  Concise.TraceProjectors.SpecialUnitaryCondition compact (Complex.I • Concise.TraceProjectors.centered compact z)
+Concise.TraceProjectors.projector_pair_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous) :
+  (Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact w).trace =
+    Concise.GramTriangle.pairEta compact z w
+Concise.TraceProjectors.centered_pair_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0) :
+  (Concise.TraceProjectors.centered compact z * Concise.TraceProjectors.centered compact w).trace =
+    Concise.GramTriangle.pairEta compact z w - 1 / 3
+Concise.TraceProjectors.nonisotropic_ne_zero (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) : z ≠ 0
+Concise.TraceProjectors.projector_of_same_ray (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0)
+  (h : Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯) :
+  Concise.TraceProjectors.projector compact z = Concise.TraceProjectors.projector compact w
+Concise.TraceProjectors.projector_descent (compact : Bool) (z : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0) :
+  (∀ (w : Concise.HermitianCycles.Homogeneous) (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0),
+      Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯ →
+        Concise.TraceProjectors.projector compact z = Concise.TraceProjectors.projector compact w) ∧
+    Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact z =
+        Concise.TraceProjectors.projector compact z ∧
+      Matrix.trace (Concise.TraceProjectors.projector compact z) = 1 ∧
+        Matrix.trace (Concise.TraceProjectors.centered compact z) = 0 ∧
+          Concise.TraceProjectors.SelfAdjoint compact (Concise.TraceProjectors.projector compact z) ∧
+            Concise.TraceProjectors.SelfAdjoint compact (Concise.TraceProjectors.centered compact z) ∧
+              Concise.TraceProjectors.SpecialUnitaryCondition compact
+                (Complex.I • Concise.TraceProjectors.centered compact z)
+Concise.TraceProjectors.pair_modulus_as_projector_trace (compact : Bool) (z w : Concise.HermitianCycles.Homogeneous)
+  (hz : Concise.HermitianCycles.signedHermitian compact z z ≠ 0)
+  (hw : Concise.HermitianCycles.signedHermitian compact w w ≠ 0) :
+  (Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact w).trace =
+      Concise.GramTriangle.pairEta compact z w ∧
+    (Concise.TraceProjectors.centered compact z * Concise.TraceProjectors.centered compact w).trace =
+      Concise.GramTriangle.pairEta compact z w - 1 / 3
+Concise.TraceProjectors.triangle_projector_trace (compact : Bool) (x y z : Concise.HermitianCycles.Homogeneous) :
+  (Concise.TraceProjectors.projector compact z * Concise.TraceProjectors.projector compact y *
+        Concise.TraceProjectors.projector compact x).trace =
+    Concise.HermitianCycles.omega compact x y z
+Concise.GenericTraceProjectors.functional.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) : V →ₗ[ℂ] ℂ
+Concise.GenericTraceProjectors.rankOne.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z w : V) : Module.End ℂ V
+Concise.GenericTraceProjectors.projector.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) : Module.End ℂ V
+Concise.GenericTraceProjectors.centered.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) : Module.End ℂ V
+Concise.GenericTraceProjectors.SelfAdjoint.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) : Prop
+Concise.GenericTraceProjectors.SpecialUnitaryCondition.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (A : Module.End ℂ V) : Prop
+Concise.GenericTraceProjectors.rankOne_action.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z w x : V) :
+  (Concise.GenericTraceProjectors.rankOne B z w) x = (B x) w • z
+Concise.GenericTraceProjectors.projector_action.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z x : V) :
+  (Concise.GenericTraceProjectors.projector B z) x = ((B x) z / (B z) z) • z
+Concise.GenericTraceProjectors.rankOne_mul.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z w u v : V) :
+  Concise.GenericTraceProjectors.rankOne B z w * Concise.GenericTraceProjectors.rankOne B u v =
+    (B u) w • Concise.GenericTraceProjectors.rankOne B z v
+Concise.GenericTraceProjectors.projector_idempotent.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : (B z) z ≠ 0) :
+  Concise.GenericTraceProjectors.projector B z * Concise.GenericTraceProjectors.projector B z =
+    Concise.GenericTraceProjectors.projector B z
+Concise.GenericTraceProjectors.projector_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (a : ℂ) (ha : a ≠ 0) (hz : (B z) z ≠ 0) :
+  Concise.GenericTraceProjectors.projector B (a • z) = Concise.GenericTraceProjectors.projector B z
+Concise.GenericTraceProjectors.projector_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) (z : V) :
+  Concise.GenericTraceProjectors.projector (c • B) z = Concise.GenericTraceProjectors.projector B z
+Concise.GenericTraceProjectors.nonisotropic_ne_zero.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : (B z) z ≠ 0) : z ≠ 0
+Concise.GenericTraceProjectors.projector_of_same_ray.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z w : V) (hz : (B z) z ≠ 0) (hw : (B w) w ≠ 0)
+  (h : Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯) :
+  Concise.GenericTraceProjectors.projector B z = Concise.GenericTraceProjectors.projector B w
+Concise.GenericTraceProjectors.projector_selfAdjoint.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (z : V) :
+  Concise.GenericTraceProjectors.SelfAdjoint B (Concise.GenericTraceProjectors.projector B z)
+Concise.GenericTraceProjectors.centered_selfAdjoint.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (z : V) :
+  Concise.GenericTraceProjectors.SelfAdjoint B (Concise.GenericTraceProjectors.centered B z)
+Concise.GenericTraceProjectors.rankOne_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z w : V) :
+  (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.rankOne B z w) = (B z) w
+Concise.GenericTraceProjectors.projector_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (z : V) (hz : (B z) z ≠ 0) :
+  (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.projector B z) = 1
+Concise.GenericTraceProjectors.centered_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (hdim : Module.finrank ℂ V = 3)
+  (z : V) (hz : (B z) z ≠ 0) : (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.centered B z) = 0
+Concise.GenericTraceProjectors.imaginary_centered_specialUnitary.{u_1} {V : Type u_1} [AddCommGroup V]
+  [_root_.Module ℂ V] [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (hdim : Module.finrank ℂ V = 3) (z : V) (hz : (B z) z ≠ 0) :
+  Concise.GenericTraceProjectors.SpecialUnitaryCondition B (Complex.I • Concise.GenericTraceProjectors.centered B z)
+Concise.GenericTraceProjectors.projector_pair_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (z w : V) :
+  (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.projector B z * Concise.GenericTraceProjectors.projector B w) =
+    Concise.ArbitraryHermitianGeometry.pairModulus B z w
+Concise.GenericTraceProjectors.centered_pair_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (hdim : Module.finrank ℂ V = 3) (z w : V) (hz : (B z) z ≠ 0)
+  (hw : (B w) w ≠ 0) :
+  (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.centered B z * Concise.GenericTraceProjectors.centered B w) =
+    Concise.ArbitraryHermitianGeometry.pairModulus B z w - 1 / 3
+Concise.GenericTraceProjectors.projector_descent.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (hdim : Module.finrank ℂ V = 3) (z : V) (hz : (B z) z ≠ 0) :
+  (∀ (w : V) (hw : (B w) w ≠ 0),
+      Projectivization.mk ℂ z ⋯ = Projectivization.mk ℂ w ⋯ →
+        Concise.GenericTraceProjectors.projector B z = Concise.GenericTraceProjectors.projector B w) ∧
+    Concise.GenericTraceProjectors.projector B z * Concise.GenericTraceProjectors.projector B z =
+        Concise.GenericTraceProjectors.projector B z ∧
+      (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.projector B z) = 1 ∧
+        (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.centered B z) = 0 ∧
+          Concise.GenericTraceProjectors.SelfAdjoint B (Concise.GenericTraceProjectors.projector B z) ∧
+            Concise.GenericTraceProjectors.SelfAdjoint B (Concise.GenericTraceProjectors.centered B z) ∧
+              Concise.GenericTraceProjectors.SpecialUnitaryCondition B
+                (Complex.I • Concise.GenericTraceProjectors.centered B z)
+Concise.GenericTraceProjectors.pair_modulus_as_projector_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V)
+  (hB : ∀ (x y : V), (B y) x = star ((B x) y)) (hdim : Module.finrank ℂ V = 3) (z w : V) (hz : (B z) z ≠ 0)
+  (hw : (B w) w ≠ 0) :
+  (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.projector B z * Concise.GenericTraceProjectors.projector B w) =
+      Concise.ArbitraryHermitianGeometry.pairModulus B z w ∧
+    (LinearMap.trace ℂ V) (Concise.GenericTraceProjectors.centered B z * Concise.GenericTraceProjectors.centered B w) =
+      Concise.ArbitraryHermitianGeometry.pairModulus B z w - 1 / 3
+Concise.GenericTraceProjectors.signedForm (compact : Bool) :
+  Concise.ArbitraryHermitianGeometry.HermitianForm Concise.HermitianCycles.Homogeneous
+Concise.GenericTraceProjectors.signedForm_apply (compact : Bool) (x y : Concise.HermitianCycles.Homogeneous) :
+  ((Concise.GenericTraceProjectors.signedForm compact) x) y = Concise.HermitianCycles.signedHermitian compact x y
+Concise.GenericTraceProjectors.signedForm_hermitian (compact : Bool) (x y : Concise.HermitianCycles.Homogeneous) :
+  ((Concise.GenericTraceProjectors.signedForm compact) y) x =
+    star (((Concise.GenericTraceProjectors.signedForm compact) x) y)
+Concise.GenericTraceProjectors.signed_matrix_projector (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Matrix.toLin' (Concise.TraceProjectors.projector compact z) =
+    Concise.GenericTraceProjectors.projector (Concise.GenericTraceProjectors.signedForm compact) z
+Concise.GenericTraceProjectors.signed_matrix_centered (compact : Bool) (z : Concise.HermitianCycles.Homogeneous) :
+  Matrix.toLin' (Concise.TraceProjectors.centered compact z) =
+    Concise.GenericTraceProjectors.centered (Concise.GenericTraceProjectors.signedForm compact) z
+Concise.ClosedProjectorCycles.reverseProduct.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : Module.End ℂ V
+Concise.ClosedProjectorCycles.openEdges.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 1) → V) : ℂ
+Concise.ClosedProjectorCycles.diagonals.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : ℂ
+Concise.ClosedProjectorCycles.closedCycle.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin m → V) : ℂ
+Concise.ClosedProjectorCycles.reverseProduct_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin (m + 1) → V) :
+  Concise.ClosedProjectorCycles.reverseProduct B x =
+    (Concise.ClosedProjectorCycles.reverseProduct B fun i => x i.succ) *
+      Concise.GenericTraceProjectors.projector B (x 0)
+Concise.ClosedProjectorCycles.openEdges_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 2) → V) :
+  Concise.ClosedProjectorCycles.openEdges B x =
+    (B (x 0)) (x 1) * Concise.ClosedProjectorCycles.openEdges B fun i => x i.succ
+Concise.ClosedProjectorCycles.diagonals_succ.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (x : Fin (m + 1) → V) :
+  Concise.ClosedProjectorCycles.diagonals B x =
+    (B (x 0)) (x 0) * Concise.ClosedProjectorCycles.diagonals B fun i => x i.succ
+Concise.ClosedProjectorCycles.reverseProduct_rankOne.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (n : ℕ) (x : Fin (n + 1) → V) :
+  Concise.ClosedProjectorCycles.reverseProduct B x =
+    (Concise.ClosedProjectorCycles.openEdges B x / Concise.ClosedProjectorCycles.diagonals B x) •
+      Concise.GenericTraceProjectors.rankOne B (x (Fin.last n)) (x 0)
+Concise.ClosedProjectorCycles.closedCycle_eq_close.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {n : ℕ} (x : Fin (n + 1) → V) :
+  Concise.ClosedProjectorCycles.closedCycle B x =
+    Concise.ClosedProjectorCycles.openEdges B x * (B (x (Fin.last n))) (x 0) /
+      Concise.ClosedProjectorCycles.diagonals B x
+Concise.ClosedProjectorCycles.closedCycle_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) {m : ℕ} (x : Fin m → V) :
+  Concise.ClosedProjectorCycles.closedCycle (c • B) x = Concise.ClosedProjectorCycles.closedCycle B x
+Concise.ClosedProjectorCycles.reverseProduct_form_scale.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (c : ℂ) (hc : c ≠ 0) {m : ℕ} (x : Fin m → V) :
+  Concise.ClosedProjectorCycles.reverseProduct (c • B) x = Concise.ClosedProjectorCycles.reverseProduct B x
+Concise.ClosedProjectorCycles.trace_reverseProduct.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) (n : ℕ) (x : Fin (n + 1) → V) :
+  (LinearMap.trace ℂ V) (Concise.ClosedProjectorCycles.reverseProduct B x) =
+    Concise.ClosedProjectorCycles.closedCycle B x
+Concise.ClosedProjectorCycles.closed_cycle_projector_trace.{u_1} {V : Type u_1} [AddCommGroup V] [_root_.Module ℂ V]
+  [FiniteDimensional ℂ V] (B : Concise.ArbitraryHermitianGeometry.HermitianForm V) {m : ℕ} (hm : 0 < m) (x : Fin m → V)
+  (_hd : ∀ (i : Fin m), (B (x i)) (x i) ≠ 0) :
+  Concise.ClosedProjectorCycles.closedCycle B x =
+    (LinearMap.trace ℂ V) (Concise.ClosedProjectorCycles.reverseProduct B x)
+Concise.ClosedProjectorCycles.reverseMatrixProduct (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) : Concise.TraceProjectors.Operator
+Concise.ClosedProjectorCycles.reverseMatrixProduct_toLin (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) :
+  Matrix.toLin' (Concise.ClosedProjectorCycles.reverseMatrixProduct compact x) =
+    Concise.ClosedProjectorCycles.reverseProduct (Concise.GenericTraceProjectors.signedForm compact) x
+Concise.ClosedProjectorCycles.actual_cycle_eq_generic (compact : Bool) {m : ℕ}
+  (x : Fin m → Concise.HermitianCycles.Homogeneous) :
+  Concise.ClosedCycles.closedCycle compact x =
+    Concise.ClosedProjectorCycles.closedCycle (Concise.GenericTraceProjectors.signedForm compact) x
+Concise.ClosedProjectorCycles.matrix_cycle_trace (compact : Bool) {m : ℕ} (hm : 0 < m)
+  (x : Fin m → Concise.HermitianCycles.Homogeneous)
+  (hd : ∀ (i : Fin m), Concise.HermitianCycles.signedHermitian compact (x i) (x i) ≠ 0) :
+  Concise.ClosedCycles.closedCycle compact x =
+    Matrix.trace (Concise.ClosedProjectorCycles.reverseMatrixProduct compact x)
+Concise.ClosedProjectorCycles.affine_closed_cycle_projector_trace (compact : Bool) {m : ℕ}
+  (u : Fin m → Concise.HermitianCycles.Affine)
+  (hd : Concise.ClosedCycles.ClosedCycleDomain compact fun i => Concise.HermitianCycles.affineLift (u i)) :
+  (Concise.ClosedCycles.closedCycle compact fun i => Concise.HermitianCycles.affineLift (u i)) =
+      Matrix.trace
+        (Concise.ClosedProjectorCycles.reverseMatrixProduct compact fun i => Concise.HermitianCycles.affineLift (u i)) ∧
+    ∏ i,
+        Concise.HermitianCycles.signedDenominator compact (u i) (u ((finRotate m) i)) /
+          Concise.HermitianCycles.signedDenominator compact (u i) (u i) =
+      Matrix.trace
+        (Concise.ClosedProjectorCycles.reverseMatrixProduct compact fun i => Concise.HermitianCycles.affineLift (u i))

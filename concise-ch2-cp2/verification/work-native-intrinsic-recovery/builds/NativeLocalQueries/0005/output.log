@@ -1,0 +1,48 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-recovery/NativeLocalQueries.lean:82:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LocalCheck.fetch T i
+in the target expression
+  (match
+      match some r with
+      | none => none
+      | some r =>
+        if LocalCheck.includes (zs, ys).fst r.fst = true then LocalCheck.run T (r.snd :: (zs, ys).fst) is else none with
+    | none => false
+    | some ys_1 => LocalCheck.includes ys_1 (zs, ys).snd) =
+    true
+
+case cons.some
+T : Table
+ys : List Nat
+i : Nat
+is : List Nat
+ih : ∀ {xs zs : List Nat}, xs ⊆ zs → LocalCheck.check T (xs, ys) is = true → LocalCheck.check T (zs, ys) is = true
+xs zs : List Nat
+sub : xs ⊆ zs
+r : Rule
+h :
+  (match
+      match some r with
+      | none => none
+      | some r =>
+        if LocalCheck.includes (xs, ys).fst r.fst = true then LocalCheck.run T (r.snd :: (xs, ys).fst) is else none with
+    | none => false
+    | some ys_1 => LocalCheck.includes ys_1 (xs, ys).snd) =
+    true
+he : LocalCheck.fetch T i = some r
+⊢ (match
+      match some r with
+      | none => none
+      | some r =>
+        if LocalCheck.includes (zs, ys).fst r.fst = true then LocalCheck.run T (r.snd :: (zs, ys).fst) is else none with
+    | none => false
+    | some ys_1 => LocalCheck.includes ys_1 (zs, ys).snd) =
+    true
+'Concise.NativeIncidenceDiagram.LocalBook.omit_iff' depends on axioms: [propext, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.build' depends on axioms: [propext, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.restores' depends on axioms: [propext, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.accepted' depends on axioms: [propext, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.consequence' depends on axioms: [propext, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.replay_mono' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.local_proof_iff' depends on axioms: [sorryAx]
+'Concise.NativeIncidenceDiagram.LocalBook.ground_proof_iff' depends on axioms: [propext, sorryAx, Quot.sound]
+'Concise.NativeIncidenceDiagram.LocalBook.chart_proof_iff' depends on axioms: [propext, sorryAx, Quot.sound]

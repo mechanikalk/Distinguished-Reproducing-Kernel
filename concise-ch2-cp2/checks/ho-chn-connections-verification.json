@@ -1,0 +1,114 @@
+{
+  "generated_at_utc": "2026-10-12T04:28:01.932215+00:00",
+  "task": "Connect the existing CHn construction mechanisms to the specified H/O kernel and return calculations",
+  "status": "proved and fully checked for the specified construction families; universal H/O kernel identification remains open",
+  "full_validation": {
+    "command": "DRK_LEAN_CHECK_JOBS=4 make check",
+    "exit_code": 0,
+    "log": "checks/ho-chn-connections-make-check.log",
+    "registered_check_files": 335,
+    "axiom_reports": 3165,
+    "compiled_checks": 2,
+    "cached_checks": 333,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_integrity": "76 imported files and all three publication checksums verified",
+    "required_diagnostics": "All 15 existing candidate/matrix diagnostics passed; exact and numerical results retain their respective evidence categories."
+  },
+  "active_coverage": {
+    "modules": 344,
+    "covered_modules": 344,
+    "proof_scan_files": 679,
+    "proof_scan_findings": [],
+    "missing_checks": [],
+    "unregistered_checks": [],
+    "count_mismatches": [],
+    "record": "checks/ho-chn-connections-coverage.json"
+  },
+  "connections": [
+    {
+      "endpoint": "CarriedKernelReturn.exact_return_of_transition",
+      "status": "proved",
+      "inputs": "Specified actual action s -> some ((x,y)->kernelIn(s)(R_s x,R_s y),next(s)); proper carriage and actual admitted transition.",
+      "derived": "Literal same-K invariance for this actual state-dependent return.",
+      "existing_construction_identification": "ConstructedKernelReturnConnections.chn_is_carried_return is definitional equality with GlobalReturnSelection.proposal.",
+      "removed_separate_premises": [
+        "kernel-return identity"
+      ],
+      "scope": "Field-neutral construction pattern; does not force every opaque proposal to use this action."
+    },
+    {
+      "endpoint": "ConstructedKernelReturnConnections.quaternionic_quadratic_of_transition / quaternionic_dimension_le_two_of_branch",
+      "status": "proved",
+      "inputs": "Same carried compact/inverse kernel, actual full pair Q=A-R_d, actual admitted transition/branch.",
+      "derived": "Diagonal return -> radius preservation; calculated real skewness -> Q\u00b2=-I; full quaternionic tangent dimension <=2.",
+      "removed_separate_premises": [
+        "kernel return",
+        "norm preservation",
+        "skewness",
+        "nonzero scalar quadratic",
+        "pair rank"
+      ],
+      "scope": "Existing two specified quaternionic kernels on full H^m; H\u00b2 coordinate pair passes both kernel-return controls."
+    },
+    {
+      "endpoint": "ConstructedKernelReturnConnections.octonionic_no_transition / octonionic_no_branch",
+      "status": "proved",
+      "inputs": "Literal full O endpoint; actual state-dependent right-pure return on same input kernel; admitted transition/branch.",
+      "derived": "No such actual transition or reproductive branch.",
+      "removed_separate_premises": [
+        "kernel return",
+        "nonzero primitive response",
+        "invariant scalar line"
+      ],
+      "scope": "Strict full-valued kernel equality, without compensating value-frame factors or cocycle."
+    },
+    {
+      "endpoint": "OctonionicEvaluationReproduction.no_evaluation_adjoint_kernel",
+      "status": "proved",
+      "inputs": "Actual bounded real evaluation maps into full Euclidean R8; identification of their E_p E_q* action with the literal ordered kernel on the open ball.",
+      "derived": "Adjointness forces the 17-point Gram, whose energy is -11177728/975375; no such evaluation-adjoint kernel exists.",
+      "removed_separate_premises": [
+        "Gram identity",
+        "measure",
+        "integrability",
+        "convolution reproduction",
+        "invariant primitive line"
+      ],
+      "scope": "It already suffices to identify the 17 tested unit columns; that identification is not asserted for every O candidate."
+    },
+    {
+      "endpoint": "CarriedKernelConvolution.reproduction_of_transition / QuaternionicConvolutionReturn.no_branch",
+      "status": "proved",
+      "inputs": "Actual guarded convolution of same carried K under fixed positive measure, same ambient labels and ordered binary product; admitted transition/branch.",
+      "derived": "Integrability and exact same-K convolution from the actual action; the existing compact norm-cubic H kernel has no branch in any nonempty finite coordinate carrier, including H\u00b2.",
+      "removed_separate_premises": [
+        "integrability of products",
+        "exact integral reproduction",
+        "external normalization",
+        "primitive response/line"
+      ],
+      "scope": "Specified compact kernel/action family. Empty-coordinate constant-kernel branch is a checked positive control."
+    }
+  ],
+  "independent_review": "checks/ho-chn-connections-independent-reviews.json",
+  "remaining_obligation": "Identify these tested kernels, or enough of their tested full-valued pairings, and the relevant actual action from the full reproductive construction for every proposed H/O family member. Neither pointwise Realizes nor the opaque ClosureProposal alone proves that identity.",
+  "datum_changes": "None: existing ClosureProposal, AdmittedDomain and published sources unchanged; explicit construction definitions and derived bridges added.",
+  "source_sha256": {
+    "Drk/Papers/DistinguishedReproducingKernel/CarriedKernelReturn.lean": "7bb007c708e51f703aa78995cd26987aaac9990b3ae21cb9cbdeacfd4960f9fe",
+    "Drk/Papers/DistinguishedReproducingKernel/CarriedKernelConvolution.lean": "aedcd914b7df8bc060b7982a75b1c2ccd642f8600137b18ce03cb320519603b5",
+    "Drk/Papers/NoFreeParameters/ConstructedKernelReturnConnections.lean": "d7136f8b6f5d4400d7d5d49230f1f5a21c26f3922110e4f0b25afd18c3371b4a",
+    "Drk/Papers/NoFreeParameters/QuaternionicPairKernelReturn.lean": "5d92e3e2b635294803dbf924639f3a43db6ef0132100f0829274480c0b975108",
+    "Drk/Papers/NoFreeParameters/OctonionicEvaluationReproduction.lean": "e682add36524224ded79f6a9862134d9b0bb3c7823d817396b0ae481fc1de325",
+    "Drk/Papers/NoFreeParameters/QuaternionicConvolutionReturn.lean": "0290c5af744903169cabbd06dba652bca744df0968bd8046c350537692f3096c",
+    "checks/CarriedKernelReturnChecks.lean": "f8baf6917ddeb45ab1febdfaf08120827fe254b5b7726733902ee6e56051c5f5",
+    "checks/CarriedKernelConvolutionChecks.lean": "3503507a61e7f91fab349682fade05f8602126817a3ed0b010dd6da7920465e8",
+    "checks/ConstructedKernelReturnConnectionsChecks.lean": "7f9b6f49d69c8e6bef76d8688cc830304bcd792c724b5db85d1d934989b234fb",
+    "checks/QuaternionicPairKernelReturnChecks.lean": "d72c81f8d76fd963ea36a55c5103e45c863cd970220649955289ec6c8303d4d1",
+    "checks/OctonionicEvaluationReproductionChecks.lean": "9e3c2fb6183ed57dcc801746e78299ff6c865f8088ae5b4fea5494a2780947e1",
+    "checks/QuaternionicConvolutionReturnChecks.lean": "ecc72fe9035507c174c111f6cac59dfed774b718225d344e5b82e7348a8000a4"
+  }
+}

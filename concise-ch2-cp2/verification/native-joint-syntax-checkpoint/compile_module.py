@@ -1,0 +1,6 @@
+from pathlib import Path
+import hashlib,json,os,subprocess,time,sys
+p=Path(__file__).resolve().parent;name=sys.argv[1];d=p/sys.argv[2];d.mkdir(exist_ok=False);src=p/(name+'.lean');lean='/Users/socrates/.elan/manual-toolchains/lean-4.29.1-direct/bin/lean';lp=str(p)+':'+str(p/'codec-dependencies')
+cmd=[lean,'-DwarningAsError=true','-o',str(src.with_suffix('.olean')),str(src)]
+inputs={'command':cmd,'LEAN_PATH':lp,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'local_imports':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.glob('*.olean')}}
+(d/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n');(d/src.name).write_bytes(src.read_bytes());t=time.time();r=subprocess.run(cmd,cwd=p,env={**os.environ,'LEAN_PATH':lp},text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(d/'output.log').write_text(r.stdout);result={'status':'passed' if r.returncode==0 else 'failed','returncode':r.returncode,'elapsed_seconds':time.time()-t,'inputs_sha256':hashlib.sha256((d/'inputs.json').read_bytes()).hexdigest(),'source_unchanged':inputs['source_sha256']==hashlib.sha256(src.read_bytes()).hexdigest(),'output_sha256':hashlib.sha256(src.with_suffix('.olean').read_bytes()).hexdigest() if r.returncode==0 else None};(d/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));print(r.stdout)

@@ -1,0 +1,296 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:85:45: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵s̵e̵r̵t̵C̵o̵e̵f̵f̵,̵h̵c̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵h̵z̵,̵i̵f̵_̵p̵o̵s̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵]̵[̲i̲n̲s̲e̲r̲t̲C̲o̲e̲f̲f̲,̲ ̲h̲c̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲,̲ ̲h̲z̲,̲ ̲i̲f̲_̲p̲o̲s̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:137:42: error(lean.unknownIdentifier): Unknown identifier `forall_mem_or`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:136:69: error: unsolved goals
+ρ : ℕ → ℂ
+Γ Δ : Context
+⊢ (∀ (a : Term), a ∈ Γ ∨ a ∈ Δ → evalTerm ρ a ≠ 0) ↔ (∀ a ∈ Γ, evalTerm ρ a ≠ 0) ∧ ∀ a ∈ Δ, evalTerm ρ a ≠ 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:19: error: Invalid simp theorem: Expected a proposition, but found
+  Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:10: error: unsolved goals
+case var
+ρ : ℕ → ℂ
+i : ℕ
+h : ContextHolds ρ (NativeGeometryCore.normalize (Term.var i)).guards
+⊢ ¬evalPolynomial ρ (NativeGeometryCore.normalize (Term.var i)).den = 0 ∧
+    ρ i =
+      evalPolynomial ρ (NativeGeometryCore.normalize (Term.var i)).num /
+        evalPolynomial ρ (NativeGeometryCore.normalize (Term.var i)).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:18: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.38 →*₀ ?m.38
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:9: error: unsolved goals
+case zero
+ρ : ℕ → ℂ
+h : ContextHolds ρ (NativeGeometryCore.normalize Term.zero).guards
+⊢ ¬evalPolynomial ρ (NativeGeometryCore.normalize Term.zero).den = 0 ∧
+    0 =
+      evalPolynomial ρ (NativeGeometryCore.normalize Term.zero).num /
+        evalPolynomial ρ (NativeGeometryCore.normalize Term.zero).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:153:17: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.42 →*₀ ?m.42
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:153:8: error: unsolved goals
+case one
+ρ : ℕ → ℂ
+h : ContextHolds ρ (NativeGeometryCore.normalize Term.one).guards
+⊢ ¬evalPolynomial ρ (NativeGeometryCore.normalize Term.one).den = 0 ∧
+    1 =
+      evalPolynomial ρ (NativeGeometryCore.normalize Term.one).num /
+        evalPolynomial ρ (NativeGeometryCore.normalize Term.one).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:156:29: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.61 →*₀ ?m.61
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:156:17: error: Type mismatch: After simplification, term
+  congrArg Neg.neg he
+ has type
+  -evalTerm ρ a =
+    -(evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den)
+but is expected to have type
+  -evalTerm ρ a =
+    evalPolynomial ρ (NativeGeometryCore.normalize a.neg).num /
+      evalPolynomial ρ (NativeGeometryCore.normalize a.neg).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:159:18: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.85 →*₀ ?m.85
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:159:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  ContextHolds ρ (NativeGeometryCore.normalize (a.add b)).guards
+but is expected to have type
+  ContextHolds ρ ((NativeGeometryCore.normalize a).guards ++ (NativeGeometryCore.normalize b).guards)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:163:15: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.125 →*₀ ?m.125
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:163:4: error: `simp` made no progress
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:177:26: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.169 →*₀ ?m.169
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:177:14: error: Type mismatch: After simplification, term
+  mul_ne_zero hda hdb
+ has type
+  evalPolynomial ρ (NativeGeometryCore.normalize a).den * evalPolynomial ρ (NativeGeometryCore.normalize b).den ≠ 0
+but is expected to have type
+  evalPolynomial ρ (NativeGeometryCore.normalize (a.mul b)).den ≠ 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:178:20: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.180 →*₀ ?m.180
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:178:6: error: unsolved goals
+ρ : ℕ → ℂ
+a b : Term
+iha :
+  ContextHolds ρ (NativeGeometryCore.normalize a).guards →
+    evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0 ∧
+      evalTerm ρ a =
+        evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+ihb :
+  ContextHolds ρ (NativeGeometryCore.normalize b).guards →
+    evalPolynomial ρ (NativeGeometryCore.normalize b).den ≠ 0 ∧
+      evalTerm ρ b =
+        evalPolynomial ρ (NativeGeometryCore.normalize b).num / evalPolynomial ρ (NativeGeometryCore.normalize b).den
+h : ContextHolds ρ (NativeGeometryCore.normalize (a.mul b)).guards
+ha : ContextHolds ρ (NativeGeometryCore.normalize a).guards
+hb : ContextHolds ρ (NativeGeometryCore.normalize b).guards
+hda : evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0
+hea :
+  evalTerm ρ a =
+    evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+hdb : evalPolynomial ρ (NativeGeometryCore.normalize b).den ≠ 0
+heb :
+  evalTerm ρ b =
+    evalPolynomial ρ (NativeGeometryCore.normalize b).num / evalPolynomial ρ (NativeGeometryCore.normalize b).den
+⊢ evalPolynomial ρ (NativeGeometryCore.normalize a).num * evalPolynomial ρ (NativeGeometryCore.normalize b).num /
+      (evalPolynomial ρ (NativeGeometryCore.normalize a).den * evalPolynomial ρ (NativeGeometryCore.normalize b).den) =
+    evalPolynomial ρ (NativeGeometryCore.normalize (a.mul b)).num /
+      evalPolynomial ρ (NativeGeometryCore.normalize (a.mul b)).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:186:28: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.232 →*₀ ?m.232
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:186:14: error: unsolved goals
+ρ : ℕ → ℂ
+a : Term
+ih :
+  ContextHolds ρ (NativeGeometryCore.normalize a).guards →
+    evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0 ∧
+      evalTerm ρ a =
+        evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+h : ContextHolds ρ (NativeGeometryCore.normalize a.inv).guards
+ha : ContextHolds ρ (NativeGeometryCore.normalize a).guards
+hself : ContextHolds ρ [a]
+hd : evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0
+he :
+  evalTerm ρ a =
+    evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+hn : evalPolynomial ρ (NativeGeometryCore.normalize a).num ≠ 0
+⊢ evalPolynomial ρ (NativeGeometryCore.normalize a).den / evalPolynomial ρ (NativeGeometryCore.normalize a).num =
+    evalPolynomial ρ (NativeGeometryCore.normalize a.inv).num /
+      evalPolynomial ρ (NativeGeometryCore.normalize a.inv).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:189:26: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.252 →*₀ ?m.252
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:189:14: error: Type mismatch: After simplification, term
+  star_ne_zero.mpr hd
+ has type
+  star (evalPolynomial ρ (NativeGeometryCore.normalize a).den) ≠ 0
+but is expected to have type
+  evalPolynomial ρ (NativeGeometryCore.normalize a.conj).den ≠ 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:190:20: error: Ambiguous term
+  normalize
+Possible interpretations:
+  _root_.normalize : ?m.263 →*₀ ?m.263
+  
+  NativeGeometryCore.normalize : Term → RationalNF
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:190:6: error: unsolved goals
+ρ : ℕ → ℂ
+a : Term
+ih :
+  ContextHolds ρ (NativeGeometryCore.normalize a).guards →
+    evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0 ∧
+      evalTerm ρ a =
+        evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+h : ContextHolds ρ (NativeGeometryCore.normalize a.conj).guards
+hd : evalPolynomial ρ (NativeGeometryCore.normalize a).den ≠ 0
+he :
+  evalTerm ρ a =
+    evalPolynomial ρ (NativeGeometryCore.normalize a).num / evalPolynomial ρ (NativeGeometryCore.normalize a).den
+⊢ star (evalPolynomial ρ (NativeGeometryCore.normalize a).num) /
+      star (evalPolynomial ρ (NativeGeometryCore.normalize a).den) =
+    evalPolynomial ρ (NativeGeometryCore.normalize a.conj).num /
+      evalPolynomial ρ (NativeGeometryCore.normalize a.conj).den
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:29: error: This simp argument is unused:
+  polyAtom
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyA̵t̵o̵m̵,̵p̵o̵l̵y̵One, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:38: error: This simp argument is unused:
+  polyOne
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyAtom,p̵o̵l̵y̵O̵n̵ ̲e,̵e̵valTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:55: error: This simp argument is unused:
+  evalPolynomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵A̵t̵o̵m̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵A̵t̵o̵m̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲A̲t̲o̲m̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲M̲o̲n̲o̲m̲i̲a̲l̲,̲ ̲e̲v̲a̲l̲A̲t̲o̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:70: error: This simp argument is unused:
+  evalMonomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵A̵t̵o̵m̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵A̵t̵o̵m̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲A̲t̲o̲m̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲,̲ ̲e̲v̲a̲l̲A̲t̲o̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:151:83: error: This simp argument is unused:
+  evalAtom
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyAtom, ̲polyOne, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial,̵e̵v̵a̵l̵A̵t̵o̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:28: error: This simp argument is unused:
+  polyZero
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyZ̵e̵r̵o̵,̵p̵o̵l̵y̵One, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:37: error: This simp argument is unused:
+  polyOne
+
+Hint: Omit it from the simp argument list.
+  simp [normalize, ̲polyZero,p̵o̵l̵y̵O̵n̵ ̲e,̵e̵valTerm, ̲evalPolynomial, ̲evalMonomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:54: error: This simp argument is unused:
+  evalPolynomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵Z̵e̵r̵o̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲Z̲e̲r̲o̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲M̲o̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:152:69: error: This simp argument is unused:
+  evalMonomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵Z̵e̵r̵o̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲Z̲e̲r̲o̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:153:27: error: This simp argument is unused:
+  polyOne
+
+Hint: Omit it from the simp argument list.
+  simp [normalize,p̵o̵l̵y̵O̵n̵ ̲e,̵e̵valTerm, ̲evalPolynomial, ̲evalMonomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:153:44: error: This simp argument is unused:
+  evalPolynomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲M̲o̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:153:59: error: This simp argument is unused:
+  evalMonomial
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵p̵o̵l̵y̵O̵n̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵e̵v̵a̵l̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵,̵e̵v̵a̵l̵M̵o̵n̵o̵m̵i̵a̵l̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲p̲o̲l̲y̲O̲n̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲e̲v̲a̲l̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:178:30: error: This simp argument is unused:
+  rationalMul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵r̵a̵t̵i̵o̵n̵a̵l̵M̵u̵l̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵h̵e̵a̵,̵h̵e̵b̵,̵e̵v̵a̵l̵_̵p̵o̵l̵y̵M̵u̵l̵,̵d̵i̵v̵_̵m̵u̵l̵_̵d̵i̵v̵_̵c̵o̵m̵m̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲h̲e̲a̲,̲ ̲h̲e̲b̲,̲ ̲e̲v̲a̲l̲_̲p̲o̲l̲y̲M̲u̲l̲,̲ ̲d̲i̲v̲_̲m̲u̲l̲_̲d̲i̲v̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:178:59: error: This simp argument is unused:
+  eval_polyMul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵r̵a̵t̵i̵o̵n̵a̵l̵M̵u̵l̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵h̵e̵a̵,̵h̵e̵b̵,̵e̵v̵a̵l̵_̵p̵o̵l̵y̵M̵u̵l̵,̵d̵i̵v̵_̵m̵u̵l̵_̵d̵i̵v̵_̵c̵o̵m̵m̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲r̲a̲t̲i̲o̲n̲a̲l̲M̲u̲l̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲h̲e̲a̲,̲ ̲h̲e̲b̲,̲ ̲d̲i̲v̲_̲m̲u̲l̲_̲d̲i̲v̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/semantics/NativeGeometrySemantics.lean:190:42: error: This simp argument is unused:
+  eval_polyConj
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵o̵r̵m̵a̵l̵i̵z̵e̵,̵e̵v̵a̵l̵T̵e̵r̵m̵,̵h̵e̵,̵e̵v̵a̵l̵_̵p̵o̵l̵y̵C̵o̵n̵j̵,̵s̵t̵a̵r̵_̵d̵i̵v̵₀̵]̵[̲n̲o̲r̲m̲a̲l̲i̲z̲e̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲,̲ ̲h̲e̲,̲ ̲s̲t̲a̲r̲_̲d̲i̲v̲₀̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

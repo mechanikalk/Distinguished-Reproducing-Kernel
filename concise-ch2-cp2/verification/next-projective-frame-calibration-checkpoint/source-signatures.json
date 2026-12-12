@@ -1,0 +1,173 @@
+{
+  "count": 24,
+  "rows": [
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.unitPoint",
+      "kind": "def",
+      "line": 19,
+      "source_header": "def unitPoint : H",
+      "source_header_sha256": "391190015970a843569191c38140be6aa193102afec9dee2dcff2121076054a5"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.Calibrated",
+      "kind": "def",
+      "line": 21,
+      "source_header": "def Calibrated (y s : H) : Prop",
+      "source_header_sha256": "85e9f6e48f257d4d79c8abede172e7c50be834dde5430c0296d5e24823fb8e58"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.heightCoefficient",
+      "kind": "def",
+      "line": 26,
+      "source_header": "def heightCoefficient (y s : H) : \u2102",
+      "source_header_sha256": "86fa0737fc9a25bec3fb0f2aba93a837a0d8284d3dd3933574a92a77824d5324"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.unitCoefficient",
+      "kind": "def",
+      "line": 28,
+      "source_header": "def unitCoefficient (y s : H) : \u2102",
+      "source_header_sha256": "4ebb16e0664b53cbde3e704d87a9903c2261fceb4993cb365452b7e291612708"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.normalizedAuxiliary",
+      "kind": "def",
+      "line": 30,
+      "source_header": "def normalizedAuxiliary (y s : H) : H",
+      "source_header_sha256": "78ce6dc15a5fc66f26ea1802c62995b885224c5321cc704e45110102df9a0935"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.transverse_coordinates",
+      "kind": "theorem",
+      "line": 33,
+      "source_header": "theorem transverse_coordinates {y s : H} (h : Calibrated y s) :\n    y 2 \u2260 0 \u2227 s 2 \u2260 0",
+      "source_header_sha256": "2ad50502853261f2b436195fddb54021e110f93cf3943195d3904fbe64e81e10"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.calibration_decomposition",
+      "kind": "theorem",
+      "line": 38,
+      "source_header": "theorem calibration_decomposition {y s : H} (h : Calibrated y s) :\n    s = unitCoefficient y s \u2022 unitPoint + heightCoefficient y s \u2022 y",
+      "source_header_sha256": "fa088e293c24f80ac7a0b4d7e3a4de2846652b0be56d2bc524e8483689815080"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.coefficients_nonzero",
+      "kind": "theorem",
+      "line": 55,
+      "source_header": "theorem coefficients_nonzero {y s : H} (h : Calibrated y s) :\n    heightCoefficient y s \u2260 0 \u2227 unitCoefficient y s \u2260 0",
+      "source_header_sha256": "62952874a79a5f224ac144dc6d0791e6b98ac4ccc543b3f1180dad089f676e6a"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.normalized_transverse",
+      "kind": "theorem",
+      "line": 65,
+      "source_header": "theorem normalized_transverse {y s : H} (h : Calibrated y s) :\n    normalizedAuxiliary y s 2 \u2260 0",
+      "source_header_sha256": "bfdc4ba0abd89a19583a347063a27f7fe71921fb6d866c7e7ef2f28bb08b756f"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.normalize_fourth_point",
+      "kind": "theorem",
+      "line": 70,
+      "source_header": "theorem normalize_fourth_point {y s : H} (h : Calibrated y s) :\n    (unitCoefficient y s)\u207b\u00b9 \u2022 s = unitPoint + normalizedAuxiliary y s",
+      "source_header_sha256": "372a3c925fdc3bea3e669f6514031ae78a0e4ac3add4378c5702ca3a5b225c28"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.calibrated_iff_of_equivalent",
+      "kind": "theorem",
+      "line": 80,
+      "source_header": "theorem calibrated_iff_of_equivalent {y s y' s' : H}\n    (hy : Equivalent y y') (hs : Equivalent s s') :\n    Calibrated y s \u2194 Calibrated y' s'",
+      "source_header_sha256": "8b41d6d5eeffe4e05dfc7faa0acb550aa29bc3707f3ae89265d9922794dcdeed"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.projectiveFrame",
+      "kind": "def",
+      "line": 91,
+      "source_header": "def projectiveFrame (y s p q : H) : Atom \u2192 H\n  | .origin => ![1,0,0]\n  | .xInfinity => ![0,1,0]\n  | .yInfinity => y\n  | .calibration => s\n  | .left => p\n  | .right => q\n\ntheorem normalization_atoms {y s : H} (h : Calibrated y s) (p q : H) :\n    \u2200 a, Equivalent (projectiveFrame y s p q a)\n      (FrameCompletionExtension.auxiliaryFrame (normalizedAuxiliary y s) p q a)",
+      "source_header_sha256": "89d60cd487033217b1673e12fc46ee9edb56746feff9522e0e4b356c8d256b9d"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.normalization_atoms",
+      "kind": "theorem",
+      "line": 99,
+      "source_header": "theorem normalization_atoms {y s : H} (h : Calibrated y s) (p q : H) :\n    \u2200 a, Equivalent (projectiveFrame y s p q a)\n      (FrameCompletionExtension.auxiliaryFrame (normalizedAuxiliary y s) p q a)",
+      "source_header_sha256": "2362afbca1e0214483d1df64be59d3656c55a44004294f6a2a91e0c6390c3d01"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.linear_equivalent",
+      "kind": "theorem",
+      "line": 114,
+      "source_header": "theorem linear_equivalent (E : H \u2243\u2097[\u2102] H) {v w : H} (h : Equivalent v w) :\n    Equivalent (E v) (E w)",
+      "source_header_sha256": "7b8e350b3eb2ddcf8c8e36ec07aa4198c6495d566660b317b45009b52e2bbf34"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.calibrated_equivalence_exists",
+      "kind": "theorem",
+      "line": 121,
+      "source_header": "theorem calibrated_equivalence_exists {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine) :\n    \u2203 E : H \u2243\u2097[\u2102] H,\n      (\u2200 v, Incident v FrameCompletion.numberLine \u2192 E v = v) \u2227\n      \u2200 a, Equivalent (E (projectiveFrame y s p q a)) (projectiveFrame y' s' p q a)",
+      "source_header_sha256": "b5a1a4251c6ff03887c807fba88744118baa89bc9f2986dc222319aeef6edb81"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.construction_independent",
+      "kind": "theorem",
+      "line": 143,
+      "source_header": "theorem construction_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (e : Construction .point) (hv : Valid (projectiveFrame y s p q) e)\n    (hout : Incident (eval (projectiveFrame y s p q) e) FrameCompletion.numberLine) :\n    Valid (projectiveFrame y' s' p q) e \u2227\n      Equivalent (eval (projectiveFrame y s p q) e) (eval (projectiveFrame y' s' p q) e)",
+      "source_header_sha256": "c77cb3d2ff0be7bae00828cb7fae7e4364c5459b8586f5a2e25d15368adaf782"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.meet_axis_left",
+      "kind": "theorem",
+      "line": 155,
+      "source_header": "theorem meet_axis_left (y s p q : H) (l : Construction .line) :\n    Incident (eval (projectiveFrame y s p q) (.meet xAxis l)) FrameCompletion.numberLine",
+      "source_header_sha256": "a7ec4425987caa50a4ea2d0a1a8b7f19d127cadded29cd2af0f7ea922eeb2b58"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.meet_axis_right",
+      "kind": "theorem",
+      "line": 159,
+      "source_header": "theorem meet_axis_right (y s p q : H) (l : Construction .line) :\n    Incident (eval (projectiveFrame y s p q) (.meet l xAxis)) FrameCompletion.numberLine",
+      "source_header_sha256": "734dc49ea9caaaee5faaf9969d46b8921ea3a497cdd1d6b6b3c5a9d9c9b7f7fe"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.add_independent",
+      "kind": "theorem",
+      "line": 163,
+      "source_header": "theorem add_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (projectiveFrame y s p q) addConstruction) :\n    Valid (projectiveFrame y' s' p q) addConstruction \u2227\n      Equivalent (eval (projectiveFrame y s p q) addConstruction)\n        (eval (projectiveFrame y' s' p q) addConstruction)",
+      "source_header_sha256": "1c7a6006c4e189aadc212662eb03433203b1ca17f53d94d87a078018a914fce5"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.neg_independent",
+      "kind": "theorem",
+      "line": 173,
+      "source_header": "theorem neg_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (projectiveFrame y s p q) negConstruction) :\n    Valid (projectiveFrame y' s' p q) negConstruction \u2227\n      Equivalent (eval (projectiveFrame y s p q) negConstruction)\n        (eval (projectiveFrame y' s' p q) negConstruction)",
+      "source_header_sha256": "e27768ba171a23d68d3e126af1956d0e22ab1f42f392624dd79bb848a6a9a7c2"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.sub_independent",
+      "kind": "theorem",
+      "line": 183,
+      "source_header": "theorem sub_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (projectiveFrame y s p q) subConstruction) :\n    Valid (projectiveFrame y' s' p q) subConstruction \u2227\n      Equivalent (eval (projectiveFrame y s p q) subConstruction)\n        (eval (projectiveFrame y' s' p q) subConstruction)",
+      "source_header_sha256": "d797131dc2ebfbbde2156a3576ce751f6e31c01caef60bca6382538fd8ce0092"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.mul_independent",
+      "kind": "theorem",
+      "line": 193,
+      "source_header": "theorem mul_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine)\n    (hv : Valid (projectiveFrame y s p q) mulConstruction) :\n    Valid (projectiveFrame y' s' p q) mulConstruction \u2227\n      Equivalent (eval (projectiveFrame y s p q) mulConstruction)\n        (eval (projectiveFrame y' s' p q) mulConstruction)",
+      "source_header_sha256": "e4614b786714282080458d8c800754d8767aebd9c86d5bde525e3614df8f7c52"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.power_returns_to_axis",
+      "kind": "theorem",
+      "line": 203,
+      "source_header": "theorem power_returns_to_axis (y s p q : H) (n : Nat) :\n    Incident (eval (projectiveFrame y s p q) (PowerCertificateSemantics.powerConstruction n))\n      FrameCompletion.numberLine",
+      "source_header_sha256": "af462a2b1cd32fae49681341a2edf12ee50f48d2ee97462e8f0bf2b87a240477"
+    },
+    {
+      "name": "Concise.ProjectiveFrameCalibrationDraft.power_independent",
+      "kind": "theorem",
+      "line": 210,
+      "source_header": "theorem power_independent {y s y' s' : H}\n    (h : Calibrated y s) (h' : Calibrated y' s')\n    (p q : H) (hp : Incident p FrameCompletion.numberLine)\n    (hq : Incident q FrameCompletion.numberLine) (n : Nat)\n    (hv : Valid (projectiveFrame y s p q) (PowerCertificateSemantics.powerConstruction n)) :\n    Valid (projectiveFrame y' s' p q) (PowerCertificateSemantics.powerConstruction n) \u2227\n      Equivalent (eval (projectiveFrame y s p q) (PowerCertificateSemantics.powerConstruction n))\n        (eval (projectiveFrame y' s' p q) (PowerCertificateSemantics.powerConstruction n))",
+      "source_header_sha256": "413d7c60b802236b736fcf76672f2ffc91b60ce65daaf069988413324f23f191"
+    }
+  ]
+}

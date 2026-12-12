@@ -1,0 +1,152 @@
+{
+  "status": "reviewed-command-sequence-not-executed",
+  "workflow_contract_sha256": "40059a8fc5ff522c8d726087edb9db0ed3e97a5b1772e5986151cc6c98d1104c",
+  "workflow_review_sha256": "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab",
+  "preconditions": [
+    "Root actual main-audit/result.json passed terminal0 with unchanged155 source pins",
+    "Root actual foundation-audit/result.json passed terminal0 with unchanged155 source pins",
+    "No metadata step proceeds after any predecessor failure"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "label": "seal-preview",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/seal_inputs.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/01-seal-preview.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 2,
+      "label": "seal-apply",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/seal_inputs.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab",
+        "--apply"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/02-seal-apply.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 3,
+      "label": "ledger-preview",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/refresh_source_evidence.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/03-ledger-preview.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 4,
+      "label": "ledger-apply",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/refresh_source_evidence.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab",
+        "--apply"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/04-ledger-apply.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 5,
+      "label": "source-check",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/scripts/check_source_ledger.py"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/05-source-check.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 6,
+      "label": "finalize-preview",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/finalize_checkpoint.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/06-finalize-preview.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 7,
+      "label": "finalize-apply",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/finalize_checkpoint.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab",
+        "--apply"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/07-finalize-apply.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 8,
+      "label": "freshness-preview",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/check_final_freshness.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/08-freshness-preview.log",
+      "require_exit_code": 0
+    },
+    {
+      "step": 9,
+      "label": "freshness-apply",
+      "argv": [
+        "python3",
+        "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow/check_final_freshness.py",
+        "--review-sha256",
+        "7a16a36cbe8fef79bc2e4f742404d976292065a336d9ba51fabb9a735ac4fbab",
+        "--apply"
+      ],
+      "cwd": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2",
+      "stdout_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/mapping/workflow-execution/09-freshness-apply.log",
+      "require_exit_code": 0
+    }
+  ],
+  "preserve_outputs": [
+    "mapping/workflow/inputs.json",
+    "mapping/workflow/pre-finalization-staged-drafts.json",
+    "all nine stdout logs",
+    "verification/source-ledger-audit.json",
+    "verification/integration-native-kernel-return-reconciliation.json",
+    "verification/integration-native-kernel-return-final-freshness.json"
+  ],
+  "independent_final_review": {
+    "owner": "direct_scope",
+    "script": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-kernel-return/independent-final-state/review_final_state.py",
+    "argument": "--main-report-sha256",
+    "value": "Exact root observed successful fresh main SHA; not the140 baseline SHA",
+    "when": "After all nine steps pass; reviewer-inputs must first be sealed and independently reviewed"
+  },
+  "main_execution_claimed": false,
+  "expected_finalizer_outputs": 51,
+  "expected_stages": 141,
+  "expected_top_links": 44,
+  "application_result_sha256": "f9c82c47ba44188b12889724f0decf3dfbf077f4f6b81db52c4d6ec18f88a0e4",
+  "foundation_report_observed_sha256": "0e50d328ad157e38a74800febb935425a1be666095fef003c5f77cb11576f929"
+}

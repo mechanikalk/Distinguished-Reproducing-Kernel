@@ -1,0 +1,11 @@
+import Drk.Papers.NoFreeParameters.DeterminantConnections
+
+open Drk.FPL.DeterminantConnections
+
+#print axioms scalar_one_of_exact_output
+#print axioms determinant_one_of_exact_output
+#print axioms determinant_one_of_admitted_output
+#print axioms determinant_defect_excludes_admission
+#print axioms orbit_determinant_one
+#print axioms future_determinant_defect_excludes_admission
+#print axioms future_computed_output_excludes_admission

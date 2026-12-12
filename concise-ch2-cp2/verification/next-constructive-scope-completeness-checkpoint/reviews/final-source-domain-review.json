@@ -1,0 +1,31 @@
+{
+  "status": "passed-independent-read-only-source-domain-review",
+  "time_utc": "2026-12-08T14:48:22.908938+00:00",
+  "sources": {
+    "/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean": "073a0df3b0fca3179165065db81d6dc19ae944ee7311c4f63589f8b46ee49871",
+    "/private/tmp/CH2ConstructiveCompletenessScope/LegacyDomain.lean": "8ce4da45eee40c9cf6defde43fbb3c3792940a74600204c813ce969282f06f89"
+  },
+  "findings": [],
+  "scope_checks": [
+    "The seven Supported constructors match the original TraceSupported fragment: equality, disequality, captured-order-negation with both freshness guards, conjunction, disjunction, unrestricted existential, and bounded expansion with k\u2260i and both bound freshness guards. They use unchanged ATerm/NFormula/TraceProof syntax.",
+    "Own list register data retains duplicates and removes every occurrence at a binder. Substitution handles equal binders and the bounded auxiliary-binder case explicitly; absence guards are proved preserved. No new numeral-size, row-shape or decidability premise is added.",
+    "The recognizer-to-Supported proof covers the exact literal bound/order encodings, index equalities, the literal1 payload and rejected fallback. The new explicit decreasing_by block changes termination elaboration only; it does not add a public hypothesis or change any recognized branch.",
+    "Direct derivation preserves formulaRegisters=[] and numberFormula rho phi as premises for every rho. Equality/disequality leaves use evaluated closed terms; closed order uses actual closedNotLess checking. Conjunction/disjunction and unbounded existential construct the original proof constructors with unchanged payloads.",
+    "Bounded rows remain arbitrary supported formulas, including existential rows. B is the actual closed bound value; the proof constructs exactly B+1 children for indices0 through B, using finite list induction with arbitrary starting offset. It does not replace bounded semantics by an assumed checker result.",
+    "The retained number_boundedAt semantic theorem is the explicit classical double-negation boundary. Semantic truth remains an external completeness premise, not an executable checker branch or claimed complete proof-search procedure.",
+    "complete uses own formulaClosed and own traceSupported. Separate LegacyDomain.input_iff is unconditional for every formula and valuation, preserving unsupported/open/false cases; the wrapper retains the old full input conjunction. The direct draft does not import LegacyDomain or call inherited completeness/inference-equivalence bridges.",
+    "Private rfl equations and exhaustive constructor unfolding avoid resolving lazy inherited equation names. The result is source-level direct completeness, while exact compiled dependency exclusion and updated axiom totals belong to the producer audit."
+  ],
+  "boundaries": [
+    "No empty-axiom completeness claim; classical bounded semantic interpretation remains.",
+    "No Mathlib-free foundation or extracted total proof-search claim.",
+    "No changes to current main completeness, SolutionMembership, checker, source ledger or 106-source checkpoint."
+  ],
+  "execution_scope": "Source/domain review only. Reviewer ran no Lean compilation, axiom collection or build. Producer confirmed073a0 as final candidate but its refreshed full compile/owned/mixed-import audits are pending; existing93-owned artifacts were predecessor evidence and are not claimed for this source.",
+  "owning_sources_read": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/ConstructiveScope.lean": "7439123765cd8ebd854965bc36c53285bee669a088a42187a99d61e1c7ec15f9",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Concise/ConstructiveTraceChecker.lean": "ad32d551f0d79493b0872e286cb77d480c2b91c17b54d945365b064ae700469f",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Drk/Papers/Logicality/TraceFormulaDerivations.lean": "714de50c4df58a1379013d7c88c41a1a78da00db21b6e1c6e6d70b9712d9acd9",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Drk/Papers/Logicality/BoundedProofChecking.lean": "6876ecca712f6ba15abcc1b6b67be96306bea395797d117935a27b9dd23b1f3f"
+  }
+}

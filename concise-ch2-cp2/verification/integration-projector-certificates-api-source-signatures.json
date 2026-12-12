@@ -1,0 +1,464 @@
+[
+  {
+    "name": "Concise.TraceProjectors.Operator",
+    "module": "Concise.TraceProjectorData",
+    "kind": "abbrev",
+    "line": 16,
+    "source_header": "abbrev Operator"
+  },
+  {
+    "name": "Concise.TraceProjectors.dualRow",
+    "module": "Concise.TraceProjectorData",
+    "kind": "def",
+    "line": 18,
+    "source_header": "def dualRow (compact : Bool) (z : Homogeneous) : Homogeneous"
+  },
+  {
+    "name": "Concise.TraceProjectors.rankOne",
+    "module": "Concise.TraceProjectorData",
+    "kind": "def",
+    "line": 22,
+    "source_header": "def rankOne (compact : Bool) (z w : Homogeneous) : Operator"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector",
+    "module": "Concise.TraceProjectorData",
+    "kind": "def",
+    "line": 25,
+    "source_header": "def projector (compact : Bool) (z : Homogeneous) : Operator"
+  },
+  {
+    "name": "Concise.TraceProjectors.dualRow_dot",
+    "module": "Concise.TraceProjectorData",
+    "kind": "theorem",
+    "line": 28,
+    "source_header": "theorem dualRow_dot (compact : Bool) (x z : Homogeneous) :\n    dualRow compact z \u2b1d\u1d65 x = signedHermitian compact x z"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.inputFactors",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "def",
+    "line": 13,
+    "source_header": "def inputFactors : ProductCertificateCore.Word"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.outputFactors",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "def",
+    "line": 14,
+    "source_header": "def outputFactors : ProductCertificateCore.Word"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.formula",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "def",
+    "line": 15,
+    "source_header": "def formula : CubicCheckerCore.Formula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.certificate",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "def",
+    "line": 17,
+    "source_header": "def certificate : CubicCheckerCore.Proof"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.certificate_infers",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "theorem",
+    "line": 20,
+    "source_header": "theorem certificate_infers : CubicCheckerCore.infer certificate = some formula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.accepted",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "theorem",
+    "line": 23,
+    "source_header": "theorem accepted : CubicCheckerCore.check certificate formula = true"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.corrupted_rejected",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "theorem",
+    "line": 27,
+    "source_header": "theorem corrupted_rejected :\n    CubicCheckerCore.check\n      (ProductCertificateCore.certificateFor inputFactors [1, 2, 0, 0])\n      (ProductCertificateCore.formulaFor inputFactors [1, 2, 0, 0]) = false"
+  },
+  {
+    "name": "Concise.ProjectorCertificateCore.permutation_of_truth",
+    "module": "Concise.ProjectorCertificateCore",
+    "kind": "theorem",
+    "line": 34,
+    "source_header": "theorem permutation_of_truth (h : CubicCheckerCore.Holds formula) :\n    inputFactors.Perm outputFactors"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.coreFormula",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "abbrev",
+    "line": 23,
+    "source_header": "abbrev coreFormula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.formula",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "def",
+    "line": 25,
+    "source_header": "def formula : NFormula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.code",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "def",
+    "line": 28,
+    "source_header": "def code : Nat"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.code_accepted",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 30,
+    "source_header": "theorem code_accepted : checkTraceProofCode code (encodeNFormula formula) = true"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.formula_of_accepted",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 35,
+    "source_header": "theorem formula_of_accepted (certificate : Nat)\n    (h : checkTraceProofCode certificate (encodeNFormula formula) = true) :\n    CubicCheckerCore.Holds coreFormula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.fourValues",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "def",
+    "line": 41,
+    "source_header": "def fourValues (a b c d : \u2102) : Nat \u2192 \u2102\n  | 0 => a\n  | 1 => b\n  | 2 => c\n  | 3 => d\n  | _ => 0\n\n/-- The certificate supplies precisely the summand reordering. -/\ntheorem factor_of_formula (h : CubicCheckerCore.Holds coreFormula) (a b c d : \u2102) :\n    (a * b) * (c * d) = (b * c) * (a * d)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.factor_of_formula",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 49,
+    "source_header": "theorem factor_of_formula (h : CubicCheckerCore.Holds coreFormula) (a b c d : \u2102) :\n    (a * b) * (c * d) = (b * c) * (a * d)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.factor_in_state",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 58,
+    "source_header": "theorem factor_in_state {compact : Bool} {Index : Type*}\n    (s : Drk.FPL.GlobalReturnSuccessor.State compact Index)\n    (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted compact Index s)\n    (h : CubicCheckerCore.Holds coreFormula) (a b c d : \u2102) :\n    (a * b) * (c * d) = (b * c) * (a * d)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.outer_product_from_factors",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 71,
+    "source_header": "theorem outer_product_from_factors\n    (hf : \u2200 a b c d : \u2102, (a * b) * (c * d) = (b * c) * (a * d))\n    (z r u v : Homogeneous) :\n    Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r \u2b1d\u1d65 u) \u2022 Matrix.vecMulVec z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.outer_product_of_formula",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 82,
+    "source_header": "theorem outer_product_of_formula (h : CubicCheckerCore.Holds coreFormula)\n    (z r u v : Homogeneous) :\n    Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r \u2b1d\u1d65 u) \u2022 Matrix.vecMulVec z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.outer_product_of_accepted",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 87,
+    "source_header": "theorem outer_product_of_accepted (certificate : Nat)\n    (h : checkTraceProofCode certificate (encodeNFormula formula) = true)\n    (z r u v : Homogeneous) :\n    Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r \u2b1d\u1d65 u) \u2022 Matrix.vecMulVec z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.rankOne_from_factors",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 93,
+    "source_header": "theorem rankOne_from_factors\n    (hf : \u2200 a b c d : \u2102, (a * b) * (c * d) = (b * c) * (a * d))\n    (compact : Bool) (z w u v : Homogeneous) :\n    TraceProjectors.rankOne compact z w * TraceProjectors.rankOne compact u v =\n      signedHermitian compact u w \u2022 TraceProjectors.rankOne compact z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.rankOne_of_accepted",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 102,
+    "source_header": "theorem rankOne_of_accepted (certificate : Nat)\n    (h : checkTraceProofCode certificate (encodeNFormula formula) = true)\n    (compact : Bool) (z w u v : Homogeneous) :\n    TraceProjectors.rankOne compact z w * TraceProjectors.rankOne compact u v =\n      signedHermitian compact u w \u2022 TraceProjectors.rankOne compact z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.projector_product_from_factors",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 109,
+    "source_header": "theorem projector_product_from_factors\n    (hf : \u2200 a b c d : \u2102, (a * b) * (c * d) = (b * c) * (a * d))\n    (compact : Bool) (z w : Homogeneous) :\n    TraceProjectors.projector compact z * TraceProjectors.projector compact w =\n      (signedHermitian compact w z /\n        (signedHermitian compact z z * signedHermitian compact w w)) \u2022\n        TraceProjectors.rankOne compact z w"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.projector_idempotent_from_factors",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 121,
+    "source_header": "theorem projector_idempotent_from_factors\n    (hf : \u2200 a b c d : \u2102, (a * b) * (c * d) = (b * c) * (a * d))\n    (compact : Bool) (z : Homogeneous) (hz : signedHermitian compact z z \u2260 0) :\n    TraceProjectors.projector compact z * TraceProjectors.projector compact z =\n      TraceProjectors.projector compact z"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSemantics.projector_idempotent_of_accepted",
+    "module": "Concise.ProjectorCertificateSemantics",
+    "kind": "theorem",
+    "line": 130,
+    "source_header": "theorem projector_idempotent_of_accepted (certificate : Nat)\n    (h : checkTraceProofCode certificate (encodeNFormula formula) = true)\n    (compact : Bool) (z : Homogeneous) (hz : signedHermitian compact z z \u2260 0) :\n    TraceProjectors.projector compact z * TraceProjectors.projector compact z =\n      TraceProjectors.projector compact z"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.packet_products",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 26,
+    "source_header": "theorem packet_products (h : ProofMember source \u03c1 certificate formula)\n    (values : Nat \u2192 CarriedCertificate.PacketPoint h) :\n    ProductCertificateCore.evaluate (CarriedCertificate.packetInterpretation h) values\n      ProjectorCertificateCore.inputFactors =\n    ProductCertificateCore.evaluate (CarriedCertificate.packetInterpretation h) values\n      ProjectorCertificateCore.outputFactors"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.factor_of_member",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 34,
+    "source_header": "theorem factor_of_member (h : ProofMember source \u03c1 certificate formula) (a b c d : \u2102) :\n    (a * b) * (c * d) = (b * c) * (a * d)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.outer_product_of_member",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 47,
+    "source_header": "theorem outer_product_of_member (h : ProofMember source \u03c1 certificate formula)\n    (z r u v : Homogeneous) :\n    Matrix.vecMulVec z r * Matrix.vecMulVec u v = (r \u2b1d\u1d65 u) \u2022 Matrix.vecMulVec z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.rankOne_of_member",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 52,
+    "source_header": "theorem rankOne_of_member (h : ProofMember source \u03c1 certificate formula)\n    (z w u v : Homogeneous) :\n    TraceProjectors.rankOne compact z w * TraceProjectors.rankOne compact u v =\n      signedHermitian compact u w \u2022 TraceProjectors.rankOne compact z v"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.projector_idempotent_of_member",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 58,
+    "source_header": "theorem projector_idempotent_of_member (h : ProofMember source \u03c1 certificate formula)\n    (z : Homogeneous) (hz : signedHermitian compact z z \u2260 0) :\n    TraceProjectors.projector compact z * TraceProjectors.projector compact z =\n      TraceProjectors.projector compact z"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.storedVector",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "def",
+    "line": 65,
+    "source_header": "def storedVector (h : ProofMember source \u03c1 certificate formula) (offset : Nat) : Homogeneous"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.storedVector_origin",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 69,
+    "source_header": "theorem storedVector_origin (h : ProofMember source \u03c1 certificate formula) (offset : Nat) (i : Fin 3) :\n    storedVector h offset i =\n      readOrigin ((CarriedCertificate.packetState h).content (.inr (offset + i.val + 2)))"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.storedVector_nat",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 75,
+    "source_header": "theorem storedVector_nat (h : ProofMember source \u03c1 certificate formula) (offset : Nat) (i : Fin 3) :\n    storedVector h offset i = (\u03c1 (offset + i.val) : \u2102)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.stored_section",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 79,
+    "source_header": "theorem stored_section (h : ProofMember source \u03c1 certificate formula) (j : Nat) :\n    (CarriedCertificate.packetState h).content (.inr (j + 2)) = naturalSection compact (\u03c1 j)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.stored_rankOne",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 83,
+    "source_header": "theorem stored_rankOne (h : ProofMember source \u03c1 certificate formula) (a b c d : Nat) :\n    TraceProjectors.rankOne compact (storedVector h a) (storedVector h b) *\n        TraceProjectors.rankOne compact (storedVector h c) (storedVector h d) =\n      signedHermitian compact (storedVector h c) (storedVector h b) \u2022\n        TraceProjectors.rankOne compact (storedVector h a) (storedVector h d)"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.HistoryAlgebra",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "def",
+    "line": 91,
+    "source_header": "def HistoryAlgebra (h : ProofMember source \u03c1 certificate formula) (n : Nat) : Prop"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.algebra_in_history",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 108,
+    "source_header": "theorem algebra_in_history (h : ProofMember source \u03c1 certificate formula) (n : Nat) :\n    HistoryAlgebra h n"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.solution_member",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 118,
+    "source_header": "theorem solution_member (compact : Bool) (\u03c1 : Nat \u2192 Nat) :\n    \u2203 source : (datum compact).State, ProofMember source \u03c1 code formula"
+  },
+  {
+    "name": "Concise.ProjectorCertificateSolution.solution_member_history",
+    "module": "Concise.ProjectorCertificateSolution",
+    "kind": "theorem",
+    "line": 123,
+    "source_header": "theorem solution_member_history (compact : Bool) (\u03c1 : Nat \u2192 Nat) :\n    \u2203 (source : (datum compact).State) (h : ProofMember source \u03c1 code formula),\n      Geometry.History (traceCertificatePacket source \u03c1 code formula)\n        ((fun n => (executionDatum compact).orbit n (traceCertificatePacket source \u03c1 code formula)),\n          fun _ => (Geometry.solution (Nat \u2295 Nat)).val.1 compact) \u2227\n      \u2200 n, HistoryAlgebra h n"
+  },
+  {
+    "name": "Concise.TraceProjectors.centered",
+    "module": "Concise.TraceProjectors",
+    "kind": "def",
+    "line": 22,
+    "source_header": "def centered (compact : Bool) (z : Homogeneous) : Operator"
+  },
+  {
+    "name": "Concise.TraceProjectors.SelfAdjoint",
+    "module": "Concise.TraceProjectors",
+    "kind": "def",
+    "line": 25,
+    "source_header": "def SelfAdjoint (compact : Bool) (A : Operator) : Prop"
+  },
+  {
+    "name": "Concise.TraceProjectors.SpecialUnitaryCondition",
+    "module": "Concise.TraceProjectors",
+    "kind": "def",
+    "line": 29,
+    "source_header": "def SpecialUnitaryCondition (compact : Bool) (A : Operator) : Prop"
+  },
+  {
+    "name": "Concise.TraceProjectors.dot_dualRow",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 33,
+    "source_header": "theorem dot_dualRow (compact : Bool) (x z : Homogeneous) :\n    x \u2b1d\u1d65 dualRow compact z = signedHermitian compact x z"
+  },
+  {
+    "name": "Concise.TraceProjectors.rankOne_action",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 37,
+    "source_header": "theorem rankOne_action (compact : Bool) (z w x : Homogeneous) :\n    rankOne compact z w *\u1d65 x = signedHermitian compact x w \u2022 z"
+  },
+  {
+    "name": "Concise.TraceProjectors.rankOne_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 43,
+    "source_header": "theorem rankOne_trace (compact : Bool) (z w : Homogeneous) :\n    Matrix.trace (rankOne compact z w) = signedHermitian compact z w"
+  },
+  {
+    "name": "Concise.TraceProjectors.rankOne_mul",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 47,
+    "source_header": "theorem rankOne_mul (compact : Bool) (z w u v : Homogeneous) :\n    rankOne compact z w * rankOne compact u v =\n      signedHermitian compact u w \u2022 rankOne compact z v"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_action",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 54,
+    "source_header": "theorem projector_action (compact : Bool) (z x : Homogeneous) :\n    projector compact z *\u1d65 x =\n      (signedHermitian compact x z / signedHermitian compact z z) \u2022 z"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_discarded",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 62,
+    "source_header": "theorem projector_discarded (compact : Bool) (z x : Homogeneous) :\n    projector compact z *\u1d65 x = QuadranceSpread.discarded compact x z"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_idempotent",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 66,
+    "source_header": "theorem projector_idempotent (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) :\n    projector compact z * projector compact z = projector compact z"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 73,
+    "source_header": "theorem projector_trace (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) :\n    Matrix.trace (projector compact z) = 1"
+  },
+  {
+    "name": "Concise.TraceProjectors.centered_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 78,
+    "source_header": "theorem centered_trace (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) :\n    Matrix.trace (centered compact z) = 0"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_scale",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 85,
+    "source_header": "theorem projector_scale (compact : Bool) (z : Homogeneous) (a : \u2102)\n    (ha : a \u2260 0) (hz : signedHermitian compact z z \u2260 0) :\n    projector compact (a \u2022 z) = projector compact z"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_selfAdjoint",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 96,
+    "source_header": "theorem projector_selfAdjoint (compact : Bool) (z : Homogeneous) :\n    SelfAdjoint compact (projector compact z)"
+  },
+  {
+    "name": "Concise.TraceProjectors.centered_selfAdjoint",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 104,
+    "source_header": "theorem centered_selfAdjoint (compact : Bool) (z : Homogeneous) :\n    SelfAdjoint compact (centered compact z)"
+  },
+  {
+    "name": "Concise.TraceProjectors.imaginary_centered_specialUnitary",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 113,
+    "source_header": "theorem imaginary_centered_specialUnitary (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) :\n    SpecialUnitaryCondition compact (Complex.I \u2022 centered compact z)"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_pair_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 123,
+    "source_header": "theorem projector_pair_trace (compact : Bool) (z w : Homogeneous) :\n    Matrix.trace (projector compact z * projector compact w) =\n      GramTriangle.pairEta compact z w"
+  },
+  {
+    "name": "Concise.TraceProjectors.centered_pair_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 132,
+    "source_header": "theorem centered_pair_trace (compact : Bool) (z w : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) (hw : signedHermitian compact w w \u2260 0) :\n    Matrix.trace (centered compact z * centered compact w) =\n      GramTriangle.pairEta compact z w - 1 / 3"
+  },
+  {
+    "name": "Concise.TraceProjectors.nonisotropic_ne_zero",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 142,
+    "source_header": "theorem nonisotropic_ne_zero (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) : z \u2260 0"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_of_same_ray",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 149,
+    "source_header": "theorem projector_of_same_ray (compact : Bool) (z w : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) (hw : signedHermitian compact w w \u2260 0)\n    (h : Projectivization.mk \u2102 z (nonisotropic_ne_zero compact z hz) =\n      Projectivization.mk \u2102 w (nonisotropic_ne_zero compact w hw)) :\n    projector compact z = projector compact w"
+  },
+  {
+    "name": "Concise.TraceProjectors.projector_descent",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 161,
+    "source_header": "theorem projector_descent (compact : Bool) (z : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) :\n    (\u2200 w (hw : signedHermitian compact w w \u2260 0),\n      Projectivization.mk \u2102 z (nonisotropic_ne_zero compact z hz) =\n        Projectivization.mk \u2102 w (nonisotropic_ne_zero compact w hw) \u2192\n      projector compact z = projector compact w) \u2227\n    projector compact z * projector compact z = projector compact z \u2227\n    Matrix.trace (projector compact z) = 1 \u2227\n    Matrix.trace (centered compact z) = 0 \u2227\n    SelfAdjoint compact (projector compact z) \u2227\n    SelfAdjoint compact (centered compact z) \u2227\n    SpecialUnitaryCondition compact (Complex.I \u2022 centered compact z)"
+  },
+  {
+    "name": "Concise.TraceProjectors.pair_modulus_as_projector_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 180,
+    "source_header": "theorem pair_modulus_as_projector_trace (compact : Bool) (z w : Homogeneous)\n    (hz : signedHermitian compact z z \u2260 0) (hw : signedHermitian compact w w \u2260 0) :\n    Matrix.trace (projector compact z * projector compact w) =\n      GramTriangle.pairEta compact z w \u2227\n    Matrix.trace (centered compact z * centered compact w) =\n      GramTriangle.pairEta compact z w - 1 / 3"
+  },
+  {
+    "name": "Concise.TraceProjectors.triangle_projector_trace",
+    "module": "Concise.TraceProjectors",
+    "kind": "theorem",
+    "line": 190,
+    "source_header": "theorem triangle_projector_trace (compact : Bool) (x y z : Homogeneous) :\n    Matrix.trace (projector compact z * projector compact y * projector compact x) =\n      omega compact x y z"
+  }
+]

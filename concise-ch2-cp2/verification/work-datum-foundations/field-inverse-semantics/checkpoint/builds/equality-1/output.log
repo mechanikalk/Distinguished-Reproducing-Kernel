@@ -1,0 +1,17 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/field-inverse-semantics/NativeGaussianGuardedEquality.lean:24:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  evalTerm NativeGaussianRational.inv ρ (combination equations multipliers)
+in the target expression
+  E ρ (difference a b) = E ρ (combination equations multipliers)
+
+ρ : Nat → Carrier
+guards : Context
+equations : List Equation
+multipliers : List Term
+a b : Term
+hg : ContextHolds ρ guards
+he : EqHolds ρ equations
+h :
+  decide (equations.length = multipliers.length) = true ∧
+    checkEq guards (difference a b) (combination equations multipliers) = true
+hc : E ρ (difference a b) = E ρ (combination equations multipliers)
+⊢ E ρ a = E ρ b

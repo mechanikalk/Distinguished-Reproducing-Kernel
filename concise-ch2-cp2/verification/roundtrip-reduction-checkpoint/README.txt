@@ -1,0 +1,1 @@
+Separately checked future roundtrip reduction; not imported or counted in the current main checkpoint. Sources and evidence preserve the private manifest bytes. See manifest.json for exact ownership, scope, normalized type comparison and remaining Lean/Nat/geometry foundations.

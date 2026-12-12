@@ -1,0 +1,74 @@
+Concise.ConstructiveRoundtripDraft.pair_left_le : ∀ (a b : Nat), LE.le.{0} a (Nat.pair a b)
+'Concise.ConstructiveRoundtripDraft.pair_left_le' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.pair_right_le : ∀ (a b : Nat), LE.le.{0} b (Nat.pair a b)
+'Concise.ConstructiveRoundtripDraft.pair_right_le' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.arithmetic_amgm : ∀ (a b : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 a) b)
+    (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) (HAdd.hAdd.{0, 0, 0} a b))
+'Concise.ConstructiveRoundtripDraft.arithmetic_amgm' depends on axioms: [propext]
+Concise.ConstructiveRoundtripDraft.quotient_upper : ∀ (n g : Nat),
+  LT.lt.{0} 0 g → LT.lt.{0} n (HMul.hMul.{0, 0, 0} g (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} n g) 1))
+'Concise.ConstructiveRoundtripDraft.quotient_upper' depends on axioms: [propext]
+Concise.ConstructiveRoundtripDraft.newton_upper : ∀ (n g : Nat),
+  LT.lt.{0} 0 g →
+    LT.lt.{0} n
+      (HMul.hMul.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g (HDiv.hDiv.{0, 0, 0} n g)) 2) 1)
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g (HDiv.hDiv.{0, 0, 0} n g)) 2) 1))
+'Concise.ConstructiveRoundtripDraft.newton_upper' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_iter_lower : ∀ (n g : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (Nat.sqrt.iter n g) (Nat.sqrt.iter n g)) n
+'Concise.ConstructiveRoundtripDraft.sqrt_iter_lower' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_iter_upper : ∀ (n g : Nat),
+  LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g 1) (HAdd.hAdd.{0, 0, 0} g 1)) →
+    LT.lt.{0} n
+      (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt.iter n g) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt.iter n g) 1))
+'Concise.ConstructiveRoundtripDraft.sqrt_iter_upper' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.initial_sqrt_guess_upper : ∀ (n : Nat),
+  LT.lt.{0} n
+    (HMul.hMul.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1)
+      (HAdd.hAdd.{0, 0, 0}
+        (HShiftLeft.hShiftLeft.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (Nat.log2 n) 2) 1)) 1))
+'Concise.ConstructiveRoundtripDraft.initial_sqrt_guess_upper' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_lower : ∀ (n : Nat), LE.le.{0} (HMul.hMul.{0, 0, 0} (Nat.sqrt n) (Nat.sqrt n)) n
+'Concise.ConstructiveRoundtripDraft.sqrt_lower' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_upper : ∀ (n : Nat),
+  LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1) (HAdd.hAdd.{0, 0, 0} (Nat.sqrt n) 1))
+'Concise.ConstructiveRoundtripDraft.sqrt_upper' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_unique : ∀ (n q : Nat),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} q q) n →
+    LT.lt.{0} n (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q 1) (HAdd.hAdd.{0, 0, 0} q 1)) → Eq.{1} (Nat.sqrt n) q
+'Concise.ConstructiveRoundtripDraft.sqrt_unique' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.sqrt_square_band : ∀ (q a : Nat),
+  LE.le.{0} a (HAdd.hAdd.{0, 0, 0} q q) → Eq.{1} (Nat.sqrt (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} q q) a)) q
+'Concise.ConstructiveRoundtripDraft.sqrt_square_band' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.unpair_pair : ∀ (a b : Nat), Eq.{1} (Nat.unpair (Nat.pair a b)) (Prod.mk.{0, 0} a b)
+'Concise.ConstructiveRoundtripDraft.unpair_pair' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.tagged_div : ∀ (k n r : Nat),
+  LT.lt.{0} 0 k → LT.lt.{0} r k → Eq.{1} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k n) r) k) n
+'Concise.ConstructiveRoundtripDraft.tagged_div' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.tagged_mod : ∀ (k n r : Nat),
+  LT.lt.{0} r k → Eq.{1} (HMod.hMod.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} k n) r) k) r
+'Concise.ConstructiveRoundtripDraft.tagged_mod' depends on axioms: [propext]
+Concise.ConstructiveRoundtripDraft.decodeATermFuel_encode : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm) (fuel : Nat),
+  LT.lt.{0} (Drk.Logicality.NativeArithmetic.encodeATerm a) fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeATermFuel fuel (Drk.Logicality.NativeArithmetic.encodeATerm a))
+      (some.{0} a)
+'Concise.ConstructiveRoundtripDraft.decodeATermFuel_encode' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.decodeATerm_encode : ∀ (a : Drk.Logicality.NativeArithmetic.ATerm),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeATerm (Drk.Logicality.NativeArithmetic.encodeATerm a)) (some.{0} a)
+'Concise.ConstructiveRoundtripDraft.decodeATerm_encode' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.decodeEquation_encode : ∀ (e : Drk.Logicality.NativeArithmetic.Equation),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeEquation (Drk.Logicality.NativeArithmetic.encodeEquation e)) (some.{0} e)
+'Concise.ConstructiveRoundtripDraft.decodeEquation_encode' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.decodeNFormulaFuel_encode : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula)
+  (fuel : Nat),
+  LT.lt.{0} (Drk.Logicality.NativeArithmetic.encodeNFormula φ) fuel →
+    Eq.{1} (Concise.ConstructiveCodecs.decodeNFormulaFuel fuel (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+      (some.{0} φ)
+'Concise.ConstructiveRoundtripDraft.decodeNFormulaFuel_encode' depends on axioms: [propext, Quot.sound.{u}]
+Concise.ConstructiveRoundtripDraft.decodeNFormula_encode : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeNFormula (Drk.Logicality.NativeArithmetic.encodeNFormula φ)) (some.{0} φ)
+'Concise.ConstructiveRoundtripDraft.decodeNFormula_encode' depends on axioms: [propext, Quot.sound.{u}]

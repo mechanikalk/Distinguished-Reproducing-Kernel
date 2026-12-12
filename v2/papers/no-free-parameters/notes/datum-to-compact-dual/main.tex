@@ -1,0 +1,74 @@
+% Build instructions and the scope of the verification are in README.md.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.87in,right=.87in,top=.94in,bottom=.86in,
+            headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,amsmath,newpxmath}
+\usepackage[semibold]{sourcesanspro}
+\usepackage{microtype,booktabs,array,tabularx,graphicx,xcolor,fancyhdr}
+\usepackage{mathtools,xurl}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{sea}{HTML}{00675D}
+\definecolor{rust}{HTML}{A24820}
+\definecolor{slate}{HTML}{455E70}
+\definecolor{pale}{HTML}{AFC6C8}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered=true,
+  pdfauthor={Karl J. Kreder III},pdftitle={From the datum to the compact dual},
+  pdfsubject={Dimension selection and exact return in a reproducing-kernel model}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\CP}{\mathbb C\mathrm P}
+\newcommand{\CH}{\mathbb C\mathrm H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Car}{\operatorname{Car}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pageof}[1]{p.~\pageref{#1}}
+\newcommand{\appref}[2]{\hyperref[#1]{Appendix~#2}}
+\newcommand{\sectref}[2]{\hyperref[#1]{Section~#2}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\thetitle}{From the datum to the compact dual}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}DISTINGUISHED REPRODUCING KERNEL}
+\renewcommand{\headrule}{\color{pale}\hrule height .5pt}
+\fancyfoot[L]{\sffamily\small\color{slate}\hyperref[sec:datum]{\thetitle}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\newcommand{\running}[1]{\fancyhead[R]{\sffamily\small\color{slate}#1}}
+\newcommand{\anchorpage}[2]{\phantomsection\label{#2}\pdfbookmark[0]{#1}{mark.#2}}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright #1\par}\vspace{3pt}}
+\newcommand{\paperpage}[4]{\clearpage\running{#1\enspace /\enspace #2}%
+  \anchorpage{#1. #3}{#4}\heading{#3}}
+\newcommand{\appendixpage}[3]{\clearpage\running{Appendix #1\enspace /\enspace Supporting calculations}%
+  \anchorpage{#1. #2}{#3}\heading{#2}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\large\bfseries\color{sea}#1\par}\nopagebreak}
+\linespread{1.07}
+\newcommand{\conclusion}[1]{\par\addvspace{9pt}\noindent
+  \begin{minipage}{\linewidth}{\color{pale}\hrule height .65pt}\vspace{6pt}
+  \sffamily\bfseries\color{sea}\raggedright\fontsize{12}{14.4}\selectfont #1\par\end{minipage}\par}
+\newcommand{\captiontext}[1]{{\small\sffamily\color{slate}\raggedright #1\par}}
+\newcommand{\figureline}[2]{\par\addvspace{4pt}\noindent
+  \begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \vspace{2pt}\captiontext{#2}\end{minipage}\par}
+\newcommand{\thead}[1]{\leavevmode{\sffamily\bfseries\color{slate}#1}}
+\newcommand{\checkname}[1]{{\small\urlstyle{tt}\nolinkurl{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\input{datum}
+\input{selection}
+\input{dual}
+\input{exclusions}
+\input{calculations}
+\input{correspondence}
+\end{document}

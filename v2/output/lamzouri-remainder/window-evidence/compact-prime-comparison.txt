@@ -1,0 +1,294 @@
+Compact-dual comparison for the signed dyadic prime sum
+November 21, 2026
+
+The requested point and the compact section
+-----------------------------------------
+Keep the faithful packet g of the earlier paper, with r=1/4, its
+autocorrelation R and W(y)=y^(-1/2)R(log y) for positive y. Extend W
+by zero at and below zero. Write c=exp(1/2). The support is [1/c,c].
+For V(y)=2W(y)-W(y/2) the remaining prime sum is
+    D(x)=2 sum_(p prime, p=1 mod 4) log(p) V(p/x).
+An eventual upper bound D(x)<=C_e x^(1/2+e) for every 0<e<1/2 would
+close the independent arithmetic step by the recursion in even-packet-bound.txt.
+
+There is an explicit evaluation of D on the compact dual. Choose any
+integer N>=2cx. Put d_p=2 log(p)V(p/x) and form the homogeneous polynomial
+    P(U,Y,Z)=sum_(p<=N, p prime, p=1 mod 4) d_p U^(3N-p)(Y+iZ)^p.
+It defines a section of O(3N) on CP². In the chart U=1 its value at
+[1:1:0] is exactly D(x). Under the quarter rotation (Y,Z)->(-Z,Y)
+the section acquires the scalar i since p=1 mod 4. The coefficients
+are prescribed by the arithmetic packet. This evaluation identity
+does not assert that the native compact kernel selects those coefficients.
+
+The section on [1:exp(2 pi i theta):0] has value
+    F_x(theta)=sum_p d_p exp(2 pi i p theta).
+CompactPrimeTorus.lean verifies the homogeneity, the quarter rotation,
+the evaluation at zero and the exact circle Parseval identity for every N.
+In normalized Haar measure,
+    integral |F_x(theta)|² dtheta = sum_p |d_p|²
+      <= 36 ||W||_infinity² (log N) (log 4) N.
+The last inequality uses the elementary Chebyshev estimate.
+For x=2^j the cutoff N=4x contains both windows. Markov's inequality
+bounds the measure of {|F_x|>=x^(1/2+e)} by O_W(j 2^(-2ej)).
+Borel–Cantelli, followed by a countable intersection of rates, gives
+one full-measure set of fixed phases satisfying every such bound
+eventually at every dyadic scale. CompactPrimeAlmostEvery.lean checks
+this for the actual d_p.
+
+For this smooth W the same conclusion for every sufficiently large
+real x follows on paper. On each log-scale interval [j log 2,(j+1)log 2]
+the derivative of F with respect to log x is the same circle sum with
+W replaced by -y W'(y). The cutoff may be held fixed throughout
+the interval because W is smooth and compactly supported. The one-
+dimensional Sobolev inequality bounds the squared supremum on the
+interval by a fixed constant times the integral of |F|²+|dF/dlog x|².
+Integrating in theta, the last display for the two weights gives
+O_W((j+1)2^j). The same summable exceptional-measure bound applies.
+
+What happens near the arithmetic point
+--------------------------------------
+Point evaluation on this quarter-rotation eigenspace can lose a factor
+equal to the square root of the number of prime modes. Taking all
+coefficients equal to one attains the factor exactly. Lean verifies
+this on the same prime frequencies. For the actual coefficients, there
+is a further reason a bound uniform in nearby angles cannot work.
+
+For any fixed real u, partial summation in the unconditional fixed-
+modulus prime number theorem gives
+    F_x(u/x)/x -> J(u)=integral V(y) exp(2 pi i u y)dy.
+Indeed twice the log-weighted counting measure of primes 1 mod 4,
+at arguments scaled by x and divided by x, converges against any fixed
+smooth compactly supported test on the positive line to dy. Apply this
+to V(y)exp(2 pi i u y). Substitution gives J(0)=0 and
+    J'(0)=2 pi i integral y V(y)dy = -4 pi i integral y W(y)dy ≠ 0.
+The last integral is positive since R(0)>0 and W is continuous and
+nonnegative. Thus for every sufficiently small fixed u≠0 the actual
+sections have |F_x(u/x)| of order x, at points tending to the
+arithmetic point. This uses the ordinary prime number theorem at fixed
+modulus with its qualitative error only. It gives no rate at u=0.
+For the prime number theorem used here see K. Kedlaya,
+https://kskedlaya.org/ant/chap-primes-in-ap.html (section 4.4).
+
+An unconditional rate at the arithmetic phase
+---------------------------------------------
+The same packet gives a quantitative estimate at theta=0 for every
+large x, using the classical logarithmic zero-free region. In the
+notation above there are positive constants C and kappa such that
+    |D(x)| <= C x exp(-kappa (log x)^(2/3)).
+Here is a derivation for the original packet, with fixed r=1/4.
+
+Write z=sigma+i gamma with |sigma|<=1/2 and G=3+|gamma|. In the
+tilted-box formula for M(z), each pair of normalized sinhc factors
+has modulus <=C/(h_j |gamma|)^2 when h_j |gamma|>=1. Indeed
+|sinh(a+ib)|^2=sinh(a)^2+sin(b)^2, the real parts of the arguments
+are bounded, and sinhc(h_j)>=1. For large G take the first
+floor(log(G)/(2log 2)) pairs. Each h_j |gamma| is at least a fixed
+positive multiple of sqrt(G), so their product is <=exp(-c log² G).
+Every remaining pair has modulus <=exp(2h_j |sigma|) by the positive
+probability density v_j. Multiplying them costs at most exp(r/2).
+Adjusting constants covers bounded heights. Thus uniformly
+    |M(sigma+i gamma)|² <= C_1 exp(-d log²(3+|gamma|)).
+
+Every nontrivial zero rho=beta+i gamma of Z satisfies
+    1-beta >= a / log(3+|gamma|)
+for a fixed a>0. This follows at modulus four from the classical
+zero-free region. The mod-four principal L-function is
+(1-2^(-s))zeta(s), and the real nonprincipal L-function is beta.
+A possible exceptional real zero is already covered by decreasing a
+for this fixed modulus. See D. Koukoulopoulos, The Distribution of
+Prime Numbers, Theorem 12.3 and the zero counts in Lemmas 8.2 and 11.4.
+https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf
+
+Put L=log x, h=L^(1/3), u=log(3+|gamma|). For u<=h one has
+aL/u>=a h². For u>=h one has (d/2)u²>=(d/2)h². Consequently
+    x^beta exp(-d u²)
+      <= x exp(-min(a,d/2) h²) exp(-(d/2)u²).
+The last Gaussian in u is summable over all zeros with multiplicity,
+by the zero count O(T log T). The manuscript's separated explicit
+formula gives P_K(x) as x integral W minus the sum of
+x^rho M(rho-1/2)^2 over nontrivial zeros, with a Gamma tail O(1/x).
+In 2P_K(x)-P_K(2x) the x term cancels and the new multiplier
+2-2^rho has bounded modulus throughout the strip. Summing the last
+inequality proves the asserted estimate for the full Gaussian sum.
+The Chebyshev error O(sqrt(x) log x) gives the same bound for D(x).
+ResonanceDecay.lean proves the frequency split and the bound for a
+summable complex zero series. The packet product, classical zero-free
+region and manuscript explicit formula enter this estimate at paper
+level. For each fixed 0<epsilon<1/2 the ratio of
+this upper envelope to x^(1/2+epsilon) still tends to infinity.
+
+A consequence for all affine iterates at an individual Riemann zero
+follows from the same zero-free region. Reflection applies the bound
+to both rho and 1-rho. With u=log(3+|Im rho|) this gives
+    |2 Re(rho)-1| <= 1-2a/u.
+The exact mixedChartOrbit_radius formula in ChartOrbitGeometry.lean
+then bounds the squared affine radius, for n>=0 and fixed real t, by
+    2 exp((1-2a/u)|t|n).
+This is a height-dependent improvement in the exponential growth
+rate. Compact closure in the chart requires a finite bound uniform
+in n at that zero.
+
+The original compact orbit gives a pointwise estimate on its verified
+window. Let C be its arithmetic covariance and h=log 2. For the compact
+unitary group U and the faithful packet vector v, the combination
+2C(t)-sqrt(2)C(t+h) is a single matrix coefficient against
+(2I-sqrt(2)U(h))v wherever both covariances agree. Cauchy–Schwarz gives
+    |2C(t)-sqrt(2)C(t+h)|² <= C(0)[6C(0)-4sqrt(2) Re C(h)].
+CompactFilteredCovariance.lean verifies the operator inequality. The
+certified interval gives the arithmetic comparison for |t| and |t+h|
+both <37/20. Its separated prime formula applies when t>1/2. If the
+filtered covariances agreed at all positive times with a fixed compact
+extension, their difference would obey f(t)=2^(-1/2)f(t+h). The known
+boundary value exp(-t/2)f(t)->0 then forces f=0 by iteration. This
+would give the full covariance identity ruled out for a single fixed
+window by the frequency count in main-global-orbit-identification-audit.tex.
+This exclusion concerns exact matching. A signed upper estimate would
+still suffice.
+
+The norm-two action and exact Möbius inversion
+---------------------------------------------
+On the affine chart [1:z_1:z_2], the compact projective correspondence
+[Z_0:Z_1:Z_2]->[qZ_0:Z_1:Z_2] scales both coordinates by 1/q.
+CompactPrimeJacobian.lean constructs the projective map and computes
+the complex determinant of its actual chart derivative. In the mth
+iterate its norm at the fixed point is |q|^(-2m). Taking q=1+i
+gives negative log determinant norm log 2, exactly the dyadic step.
+
+The same multiplier sends (a,b) in the integer lattice to (a-b,a+b).
+This is a bijection onto the sublattice with even coordinate sum and
+doubles the squared norm. Put a(n)=sum_(d|n) chi_-4(d) for n>=1.
+Then 4a(n) is the number of lattice points of squared norm n, since
+every Gaussian ideal is principal with four generators and the
+splitting rule gives these divisor-sum coefficients. Put b=a^(-1)
+for Dirichlet convolution and define
+    A(y)=sum_n a(n)W(n/y),     L(y)=sum_n a(n)log(n)W(n/y),
+    B(y)=2L(y)-L(2y)+2log(2)A(y).
+Writing w=(u,v), multiplication by 1+i gives the exact checkerboard
+formula
+    B(y)=(1/4) sum_(w in Z², w≠0) (-1)^(u+v)
+                  log(|w|²) W(|w|²/(2y)).
+Indeed twice the even-sublattice sum minus the full sum inserts the
+parity sign. On the even sublattice log(2|z|²)=log(2)+log(|z|²).
+This accounts for the correction 2log(2)A rather than changing any
+prime weights.
+
+Let P_K(x)=sum_n (1+chi_-4(n))Lambda(n)W(n/x).
+Convolution with b transforms A into exactly W(1/x) and L into P_K.
+Consequently, for x>c the original full adjacent-scale difference equals
+    2P_K(x)-P_K(2x)=sum_d b(d)B(x/d).
+All sums for a fixed x are finite. RamifiedGaussianWindow.lean proves
+the lattice bijection and parity reindexing, a(2n)=a(n), b*a=1, the
+exact adjacent-scale identity for the actual Mangoldt coefficients,
+and the signs at split primes. The identification 4a(n)=r_2(n)
+above and the Poisson estimates below are used at paper level.
+
+How far the outside estimate reaches
+------------------------------------
+The checkerboard is the nontrivial character of Z² with frequency
+(1/2,1/2). For smooth compact weights its Poisson sum has frequencies
+sqrt(2y)(k+(1/2,1/2)), k in Z². In particular there is no zero
+frequency. There is no small-divisor main term to estimate after
+Möbius inversion. For the original packet one can quantify the decay.
+
+The packet's tilted boxes u_j are probability densities proportional
+to exp(t) on [-h_j,h_j], h_j=r 2^(-j-1). The distributional derivative
+of u_j has total variation at most 1+coth(h_j)<=C/h_j. Differentiate
+k distinct factors of the infinite convolution for g, keeping another
+undifferentiated box in L-infinity. All remaining factors have mass one.
+Thus ||g^(k)||_infinity <= exp(C_0(k+1)^2), and convolution gives
+the same bound for R. The radial functions W(|v|²) and log(|v|²)W(|v|²)
+on R² are supported on a fixed annulus. The product and chain rules
+give exp(C_1(k+1)^2) bounds for their kth coordinate derivatives.
+The logs and powers on the annulus have analytic derivative bounds
+C^k k!, and the combinatorial factors contribute exp(O(k log(k+2))).
+
+Integrate by parts k times in a largest frequency coordinate and choose
+k a sufficiently small fixed multiple of log(2+|xi|), rounded down.
+Both Fourier transforms are bounded by C exp(-c_1 log²(2+|xi|)).
+For each shifted dual frequency above, |k+(1/2,1/2)|>=1/sqrt(2).
+The squared log decay can be split into a fixed positive multiple of
+(log y)^2 and a term dominating 4log(2+|k|) up to an additive constant.
+Summing over k and absorbing the Poisson prefactor y(1+log y) yields
+    |B(y)|<=C exp(-c_2(log y)^2),   y>=2.
+For each A_0>0 choose K sufficiently large and put
+    D_0(x)=x exp(-K sqrt(log x)).
+Since sum_(d<=D)|b(d)|<=sum_(d<=D)a(d)=O(D), all d<=D_0(x)
+together contribute O_(A_0)(x^(-A_0)). For the remaining d,
+the ideal cofactor n in B(x/d) is at most 2c exp(K sqrt(log x)).
+The previous signed small-divisor main term has disappeared exactly.
+
+The remaining sum needs its signs
+---------------------------------
+At y=1, the only nonzero log-weighted lattice coefficient in B is
+the positive contribution from norm 2. Norm 1 has zero logarithm,
+norm 3 is absent and norms >=4 exceed the support. Hence B(1)=
+log(2)W(1)>0. The same single-norm formula B(y)=log(2)W(1/y)
+holds in a neighborhood of 1. At a split prime p, b(p)=-2.
+
+In particular an absolute estimate for the remaining large-divisor
+sum cannot be O(x^alpha) for any fixed alpha<1. For r_0>1 sufficiently
+close to 1, split primes p in [x,r_0 x] have |b(p)B(x/p)| bounded
+below uniformly. Any proposed absolute estimate would bound their
+number by O(x^alpha). Summing (log p)/p on successive intervals
+[r_0^j,r_0^(j+1)) would then converge by geometric decay, contrary
+to the unconditional divergence in this residue class. This argument
+concerns absolute values. The desired upper estimate permits the
+negative terms from these primes to cancel other terms. The divergence
+used here is ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+in Mathlib/NumberTheory/LSeries/PrimesInAP.lean.
+
+What the zero equation gives after inversion
+--------------------------------------------
+Write Z(s)=zeta(s)L(s,chi_-4), A_2(s)=2^(1-s)-1 and
+H(s)=-(A_2 Z)'(s)/Z(s). GaussianParityLSeries.lean identifies H on
+Re(s)>1 with the absolutely convergent Dirichlet series of the actual
+inverted checkerboard coefficients b*parityLog. RamificationMultiplier.lean
+starts with zeta(rho)=0 and derives a finite positive integer k, the
+order of Z at rho. It proves that H has order -1 there and that
+    lim_(s->rho, s≠rho) (s-rho) H(s) = -k(2^(1-rho)-1) ≠ 0.
+This uses the classical nonvanishing theorem on Re(s)>=1. It includes
+any additional multiplicity from L at the same zero.
+
+The same pole can be read directly in the weighted prime difference.
+Set W_hat(s)=integral_0^infty y^(s-1)W(y)dy. Integrating in x and
+substituting y=n/x gives, initially on Re(s)>1,
+    integral_0^infty x^(-s-1) [2P_K(x)-P_K(2x)]dx
+      = W_hat(s)(2-2^s)(-Z'(s)/Z(s))
+      = W_hat(s)[2^s H(s)-2log(2)].
+The constant accounts for the norm-two atom before smoothing.
+PrimeWindowMellin.lean verifies the sum-integral interchange and
+GaussianPrimeWindowMellin.lean proves the first equality for the actual
+coefficients and any continuous weight on its compact positive annulus.
+For this packet W_hat(s)=M(s-1/2)^2 by the even autocorrelation
+identity. Its nonvanishing throughout the open arithmetic strip
+follows from the tilted-box product in main-faithful-packet-cancellation.tex.
+The pole at 1 of the logarithmic derivative cancels. At every strip
+zero rho of Z the residue is -k(2-2^rho)M(rho-1/2)^2, which is nonzero.
+For Riemann zeros RamificationMultiplier.lean verifies the punctured
+limit explicitly for every multiplier continuous and nonzero at rho.
+The tilted-box identification and nonvanishing of this particular
+packet are inputs from the manuscript.
+
+This gives a second derivation of the one-sided criterion. Suppose
+D_K(x)=2P_K(x)-P_K(2x)<=C x^alpha eventually, with alpha=1/2+epsilon<1.
+On a sufficiently large tail [X,infty) the function C x^alpha-D_K(x)
+is nonnegative. Its Mellin integral with weight x^(-s-1) has a
+meromorphic continuation regular on the entire real interval (alpha,infty).
+Indeed the tail cutoff changes the transform of D_K by an entire
+function since D_K vanishes near x=0. Its candidate pole at 1 has
+cancelled, and the real values of zeta and L(chi_-4) are nonzero on
+(0,1). DirichletBetaPositive.lean proves positivity of the real part
+of the actual beta L-function for all real s>0 by Mellin continuation
+of its bounded mod-four partial sums. RealZeroExclusion.lean supplies
+the Riemann assertion as in even-packet-bound.txt. After x=exp(t), the positive
+Laplace-moment argument there implies convergence on Re(s)>alpha.
+The resulting holomorphic transform excludes all the displayed poles
+in that half-plane. Taking every epsilon and using reflection would
+place all the nontrivial zeros of both factors on the critical line.
+
+The remaining assertion for this construction is
+    sum_(d>D_0(x)) b(d) B(x/d) <= C_e x^(1/2+e)   for all large x.
+The split-prime version differs by O(sqrt(x)log x) by the previous
+Lean Chebyshev estimate. The compact-dual circle proves the rate for
+almost every fixed angle. The RH argument needs the particular value
+F_x(0), or equivalently this signed estimate for the original lattice.

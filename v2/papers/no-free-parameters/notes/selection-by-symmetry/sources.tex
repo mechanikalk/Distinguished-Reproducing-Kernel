@@ -1,0 +1,55 @@
+\appendixpage{C}{What the formal proofs check}{app:checks}
+\running{Appendix C\enspace /\enspace Verification}
+The paper uses the symmetry of the information available to the event.
+The formal statements below say exactly which information must stay fixed
+for that argument to work.
+
+\topic{A precise test at one anchor}
+Choose coordinates with $u=e_1$. Consider every unitary matrix $U$
+with $Ue_1=e_1$ and $\det U=1$. The following two statements are
+equivalent.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item There is a nonzero vector perpendicular to $e_1$ that every such $U$ fixes.
+\item The complex dimension is two.
+\end{itemize}
+The forward direction uses two sign changes. The reverse direction
+constructs the companion with phase one. In dimension two, prescribing
+the determinant of the completed frame also fixes the companion's phase.
+In particular the invariance test by itself allows unit multiples of the
+companion.
+
+\topic{Proofs supplied with this paper}
+The file \checkname{Check.lean} proves four results in the namespace
+\checkname{Drk.FPL.SelectionBySymmetry} using the existing DRK library.
+
+{\small\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+\thead{Declaration} & \thead{Statement}\\
+\midrule
+\checkname{fixed_companion_iff_two} & The equivalence above, allowing any coordinate anchor.\\
+\checkname{unique_companion} & For a unit anchor in $\C^2$, orthogonality and the specified determinant have exactly one solution.\\
+\checkname{companion_square} & Applying the companion operation twice sends $u$ to $-u$ for a unit phase.\\
+\checkname{renewed_frame} & The return sends the anchor to $-b$ and its newly computed companion is $u$.\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{How to check the scope}
+The same file reports axiom dependencies for 18 declarations in all.
+The checks cover the two sign changes, covariance of the companion,
+regeneration of the motion, iteration in the library construction and
+reciprocal reflection of the signed formulas. The archive includes the
+command and its recorded output in \checkname{verify.sh} and
+\checkname{axioms.txt}.
+
+The moment calculation, analytic uniqueness and curvature computation
+are mathematical arguments in Appendices A and B. The formal checks
+assume the indicated complex structure and symmetries. They leave the
+origin of those hypotheses open.
+
+\topic{Related manuscripts}
+K.~J. Kreder III, \emph{Dimension selection and recurrent unitary
+dynamics in a reproducing-kernel model} and \emph{From the datum to the
+compact dual}, working manuscripts, 2026. The latter gives a separate
+dimension argument using a specified pair of displacements. The next
+appendix preserves independent reconstruction tests from that account.

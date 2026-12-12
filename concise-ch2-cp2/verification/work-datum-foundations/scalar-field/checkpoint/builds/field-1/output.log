@@ -1,0 +1,180 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:43:50: error: unsolved goals
+case hr
+a : Scalar
+⊢ 0 + a.re = a.re
+
+case hi
+a : Scalar
+⊢ 0 + a.im = a.im
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:49:55: error: unsolved goals
+case hr
+a : Scalar
+⊢ -a.re + a.re = 0
+
+case hi
+a : Scalar
+⊢ -a.im + a.im = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:68:48: error: unsolved goals
+case hr
+a : Scalar
+⊢ a.re - 0 = a.re
+
+case hi
+a : Scalar
+⊢ a.im + 0 = a.im
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:73:53: error: unsolved goals
+case hr
+a : Scalar
+⊢ 0 - 0 = 0
+
+case hi
+a : Scalar
+⊢ 0 + 0 = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:93:52: error: Tactic `decide` failed for proposition
+  mul imag imag = neg one
+because its `Decidable` instance
+  instDecidableEqScalar (mul imag imag) (neg one)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `instDecidableEqRat.decEq`, `instDecidableEqScalar`, and `instDecidableEqScalar.decEq`, reduction got stuck at the `Decidable` instance
+  match ((imag.re * imag.re).sub (imag.im * imag.im)).num, -one.re.num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:132:22: error: Tactic `rfl` failed: The left-hand side
+  norm zero
+is not definitionally equal to the right-hand side
+  0
+
+case mpr
+⊢ norm zero = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:137:41: error: Tactic `decide` failed for proposition
+  inv zero = zero
+because its `Decidable` instance
+  instDecidableEqScalar (inv zero) zero
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `instDecidableEqRat.decEq`, `instDecidableEqScalar`, and `instDecidableEqScalar.decEq`, reduction got stuck at the `Decidable` instance
+  match (zero.re.mul (norm zero)⁻¹).num, ↑0 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:165:58: error: `grind` failed
+case grind.1.2
+a : Scalar
+h : ¬a.re * (norm a)⁻¹ = a.re * (norm { re := a.re, im := -a.im })⁻¹
+h_1 : norm a = 0
+h_2 : ¬norm { re := a.re, im := -a.im } = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬a.re * (norm a)⁻¹ = a.re * (norm { re := a.re, im := -a.im })⁻¹
+    [prop] if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+    [prop] if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+    [prop] norm a = 0
+    [prop] ¬norm { re := a.re, im := -a.im } = 0
+  [eqc] True propositions
+    [prop] norm a = 0
+    [prop] (norm a)⁻¹ = 0
+    [prop] norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+    [prop] if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+    [prop] if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+  [eqc] False propositions
+    [prop] norm { re := a.re, im := -a.im } = 0
+    [prop] a.re * (norm a)⁻¹ = a.re * (norm { re := a.re, im := -a.im })⁻¹
+  [eqc] Equivalence classes
+    [eqc] {norm a, (norm a)⁻¹, 0, a.re * (norm a)⁻¹}
+    [eqc] {1,
+        norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹,
+        (a.re * (norm a)⁻¹ - a.re * (norm { re := a.re, im := -a.im })⁻¹) *
+          (a.re * (norm a)⁻¹ - a.re * (norm { re := a.re, im := -a.im })⁻¹)⁻¹}
+  [cases] Case analyses
+    [cases] [1/2]: if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+      [cases] source: Initial goal
+    [cases] [2/2]: if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+      [cases] source: Initial goal
+  [linarith] Linarith assignment for `Rat`
+    [assign] a.im := 0
+    [assign] a.re := 2
+    [assign] norm a := 0
+    [assign] norm { re := a.re, im := -a.im } := 5
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] a.re * (a.re * (norm a)⁻¹ - a.re * (norm { re := a.re, im := -a.im })⁻¹)⁻¹ +
+              norm { re := a.re, im := -a.im } =
+            0
+      [_] (norm { re := a.re, im := -a.im })⁻¹ * norm { re := a.re, im := -a.im } + -1 = 0
+      [_] (norm a)⁻¹ = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:165:58: error: `grind` failed
+case grind.1.2
+a : Scalar
+h : ¬-(-a.im * (norm a)⁻¹) = - -a.im * (norm { re := a.re, im := -a.im })⁻¹
+h_1 : norm a = 0
+h_2 : ¬norm { re := a.re, im := -a.im } = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬-(-a.im * (norm a)⁻¹) = - -a.im * (norm { re := a.re, im := -a.im })⁻¹
+    [prop] if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+    [prop] if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+    [prop] norm a = 0
+    [prop] ¬norm { re := a.re, im := -a.im } = 0
+  [eqc] True propositions
+    [prop] norm a = 0
+    [prop] (norm a)⁻¹ = 0
+    [prop] norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+    [prop] if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+    [prop] if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+  [eqc] False propositions
+    [prop] norm { re := a.re, im := -a.im } = 0
+    [prop] -(-a.im * (norm a)⁻¹) = - -a.im * (norm { re := a.re, im := -a.im })⁻¹
+  [eqc] Equivalence classes
+    [eqc] {norm a, (norm a)⁻¹, -(-a.im * (norm a)⁻¹), 0}
+    [eqc] {1,
+        norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹,
+        (-(-a.im * (norm a)⁻¹) - - -a.im * (norm { re := a.re, im := -a.im })⁻¹) *
+          (-(-a.im * (norm a)⁻¹) - - -a.im * (norm { re := a.re, im := -a.im })⁻¹)⁻¹}
+  [cases] Case analyses
+    [cases] [1/2]: if norm a = 0 then (norm a)⁻¹ = 0 else norm a * (norm a)⁻¹ = 1
+      [cases] source: Initial goal
+    [cases] [2/2]: if norm { re := a.re, im := -a.im } = 0 then (norm { re := a.re, im := -a.im })⁻¹ = 0
+        else norm { re := a.re, im := -a.im } * (norm { re := a.re, im := -a.im })⁻¹ = 1
+      [cases] source: Initial goal
+  [linarith] Linarith assignment for `Rat`
+    [assign] a.im := 0
+    [assign] a.re := 6
+    [assign] norm a := 0
+    [assign] norm { re := a.re, im := -a.im } := 5
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] a.im * (-(-a.im * (norm a)⁻¹) - - -a.im * (norm { re := a.re, im := -a.im })⁻¹)⁻¹ +
+              norm { re := a.re, im := -a.im } =
+            0
+      [_] (norm { re := a.re, im := -a.im })⁻¹ * norm { re := a.re, im := -a.im } + -1 = 0
+      [_] (norm a)⁻¹ = 0
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-datum-foundations/scalar-field/NativeGaussianRational.lean:165:43: error: This simp argument is unused:
+  norm_star
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵t̵a̵r̵,̵i̵n̵v̵,̵n̵o̵r̵m̵_̵s̵t̵a̵r̵]̵[̲s̲t̲a̲r̲,̲ ̲i̲n̲v̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,26 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/boolean-checker/NativeJointBooleanCheckerEquivalence.lean:47:14: error: unsolved goals
+case rule.none
+RuleCode : Type
+inferRule : RuleInference RuleCode
+code : RuleCode
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p : TypedFormula Γ
+hi : inferRule Γ Δ code = none
+⊢ (match hi : inferRule Γ Δ code with
+    | none => none
+    | some q => NativeJointExtensible.castProof inferRule p q (Derivation.rule code hi)) =
+    none
+
+case rule.some
+RuleCode : Type
+inferRule : RuleInference RuleCode
+code : RuleCode
+Γ : List Ty
+Δ : List (TypedFormula Γ)
+p val✝ : TypedFormula Γ
+hi : inferRule Γ Δ code = some val✝
+⊢ (match hi : inferRule Γ Δ code with
+      | none => none
+      | some q => NativeJointExtensible.castProof inferRule p q (Derivation.rule code hi)).isSome =
+    decide (val✝ = p)

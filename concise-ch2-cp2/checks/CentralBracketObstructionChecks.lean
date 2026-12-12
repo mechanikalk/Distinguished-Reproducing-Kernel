@@ -1,0 +1,7 @@
+import Drk.Papers.NoFreeParameters.CentralBracketObstruction
+
+#print axioms Drk.FPL.CentralBracketObstruction.pairBlock_scalar_zero_two
+#print axioms Drk.FPL.CentralBracketObstruction.tangentGenerator_scalar_zero_two
+#print axioms Drk.FPL.CentralBracketObstruction.tangentGenerator_ne_nonzero_scalar
+#print axioms Drk.FPL.CentralBracketObstruction.central_phase_ne_tangentGenerator
+#print axioms Drk.FPL.CentralBracketObstruction.central_CH2_ne_tangentGenerator

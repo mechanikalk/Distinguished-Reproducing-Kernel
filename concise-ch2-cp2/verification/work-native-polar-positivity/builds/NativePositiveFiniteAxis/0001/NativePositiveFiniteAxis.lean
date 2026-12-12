@@ -1,0 +1,129 @@
+import NativePolarLawSolution
+
+/-! Natural marks and signed literals on the radial. All output
+numerals are built by the successor drawing. No evaluation of integer
+syntax, or addition or multiplication on indices, is needed. -/
+set_option genInjectivity false
+set_option maxHeartbeats 3100000
+namespace Concise.NativeIncidenceDiagram
+open NativeIncidencePlane (Origin Radial Plus Times Conjugate Opposite Numeral)
+open PencilMoves (product_axis zero_axis numeral_axis literal_axis)
+variable {X : Type} {Q : X → X → Prop} {e f i x y z o t u a b c : X}
+
+def PositiveMark (Q : X → X → Prop) (e f x : X) :=
+  ∃ n : Nat, Numeral Q e f n.succ x
+
+def PositiveRatio (Q : X → X → Prop) (e f x : X) :=
+  ∃ d a, PositiveMark Q e f d ∧ PositiveMark Q e f a ∧ Times Q e f d x a
+
+def NonnegRatio (Q : X → X → Prop) (e f x : X) := Origin Q x ∨ PositiveRatio Q e f x
+
+def FiniteReal (Q : X → X → Prop) (e f x : X) :=
+  ∃ d a, PositiveMark Q e f d ∧ LiteralPoint Q e f a ∧ Times Q e f d x a
+
+namespace PositiveMark
+
+theorem axis (h : PositiveMark Q e f x) : Radial Q e x := by
+  obtain ⟨_,g⟩ := h
+  exact numeral_axis g
+
+theorem literal (h : PositiveMark Q e f x) : LiteralPoint Q e f x := by
+  obtain ⟨n,g⟩ := h
+  exact ⟨.ofNat n.succ,g⟩
+
+theorem step (h : PositiveMark Q e f x) (u : Plus Q e f x e y) : PositiveMark Q e f y := by
+  obtain ⟨n,g⟩ := h
+  exact ⟨n.succ,x,g,u⟩
+
+end PositiveMark
+
+namespace LocalBook.Three
+variable (h : Three Q e f i)
+include h
+
+theorem positive_unit : PositiveMark Q e f e := by
+  obtain ⟨_,p,r,_,_⟩ := h.ground
+  obtain ⟨o,ho⟩ := r.origin
+  exact ⟨0,o,ho,p.commute ho (p.plus_zero (.inl rfl) ho)⟩
+
+theorem mark_nonzero (hx : PositiveMark Q e f x) : ¬ Origin Q x := by
+  obtain ⟨n,g⟩ := hx
+  have b := h.ground.2
+  exact b.sparse.apart b.moves h.point.finite h.point.units n x g
+
+theorem mark_sum (hx : PositiveMark Q e f x) (hy : PositiveMark Q e f y)
+    (g : Plus Q e f x y z) : PositiveMark Q e f z := by
+  obtain ⟨_,p,r,_,_⟩ := h.ground
+  obtain ⟨_,ho⟩ := r.origin
+  obtain ⟨n,hn⟩ := hy
+  refine Nat.rec (motive := fun m => ∀ {a b}, Numeral Q e f m a →
+    Plus Q e f x a b → PositiveMark Q e f b) ?_ ?_ n.succ hn g
+  · intro a b hz u
+    exact p.single ho (p.plus_zero hx.axis hz) u ▸ hx
+  · intro m ih a b ha u
+    obtain ⟨j,hj,s⟩ := ha
+    obtain ⟨_,t⟩ := p.sum_exists ho hx.axis (numeral_axis hj)
+    obtain ⟨_,v⟩ := p.sum_exists ho t.1 (.inl rfl)
+    exact p.single ho (p.transport ho t s v) u ▸ (ih hj t).step v
+
+theorem mark_product (hx : PositiveMark Q e f x) (hy : PositiveMark Q e f y)
+    (g : Times Q e f x y z) : PositiveMark Q e f z := by
+  obtain ⟨_,p,r,s,_⟩ := h.ground
+  obtain ⟨_,ho⟩ := r.origin
+  obtain ⟨n,hn⟩ := hy
+  refine Nat.rec (motive := fun m => ∀ {a b}, Numeral Q e f m.succ a →
+    Times Q e f x a b → PositiveMark Q e f b) ?_ ?_ n hn g
+  · intro a b ha u
+    obtain ⟨o,ho',k⟩ := ha
+    obtain rfl := p.single ho (p.commute ho (p.plus_zero (.inl rfl) ho')) k
+    exact (p.full_rays r s).single (p.times_one r hx.axis) u ▸ hx
+  · intro m ih a b ha u
+    obtain ⟨j,hj,k⟩ := ha
+    obtain ⟨_,t⟩ := p.product_exists r s hx.axis (numeral_axis hj)
+    exact h.mark_sum (ih hj t) hx (p.left_dist r s h.no_box k t (p.times_one r hx.axis) u)
+
+theorem mark_conj (hx : PositiveMark Q e f x) : Conjugate Q e f x x := by
+  obtain ⟨_,p,r,s,_⟩ := h.ground
+  obtain ⟨_,ho⟩ := r.origin
+  obtain ⟨n,hn⟩ := hx
+  refine Nat.rec (motive := fun m => ∀ {a}, Numeral Q e f m a → Conjugate Q e f a a)
+    (fun _ g => h.point.finite.fixZero _ g) ?_ n.succ hn
+  · intro m ih a ha
+    obtain ⟨_,hb,k⟩ := ha
+    obtain ⟨_,ca⟩ := p.conjugate_exists r k.1
+    exact p.single ho ((p.conj_plus r (ih hb) (p.conj_unit r) ca).mp k) k ▸ ca
+
+theorem ratio_unit : PositiveRatio Q e f e := by
+  obtain ⟨_,p,r,_,_⟩ := h.ground
+  exact ⟨e,e,h.positive_unit,h.positive_unit,p.times_one r (.inl rfl)⟩
+
+theorem ratio_nonzero (hx : PositiveRatio Q e f x) : ¬ Origin Q x := by
+  obtain ⟨_,p,r,s,_⟩ := h.ground
+  obtain ⟨_,_,_,m,t⟩ := hx
+  exact (p.factors_nonzero r s t (h.mark_nonzero m)).2
+
+theorem real_one : FiniteReal Q e f e := by
+  obtain ⟨d,a,b,c,t⟩ := h.ratio_unit
+  exact ⟨d,a,b,c.literal,t⟩
+
+theorem real_zero (ho : Origin Q o) : FiniteReal Q e f o :=
+  ⟨e,o,h.positive_unit,⟨.ofNat 0,ho⟩,h.ground.2.moves.one_times (zero_axis ho)⟩
+
+theorem real_axis (hx : FiniteReal Q e f x) : Radial Q e x := by
+  obtain ⟨_,_,_,_,t⟩ := hx
+  have q := h.drawing_comm t
+  obtain ⟨_,_,g,_⟩ := q
+  exact g.1
+
+#print axioms positive_unit
+#print axioms mark_nonzero
+#print axioms mark_sum
+#print axioms mark_product
+#print axioms mark_conj
+#print axioms ratio_unit
+#print axioms ratio_nonzero
+#print axioms real_one
+#print axioms real_zero
+#print axioms real_axis
+end LocalBook.Three
+end Concise.NativeIncidenceDiagram

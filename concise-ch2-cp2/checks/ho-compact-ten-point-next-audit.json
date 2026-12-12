@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-11",
+  "reviewer": "/root/quaternionic_contact_slice",
+  "mode": "Analytical next-step record; no repository source edits or Lean builds. Exact rational arithmetic controls executed in-memory.",
+  "verdict": "The proposed compact projector control has an explicit ten-quaternion-slot evaluation with an exactly unitary ten-point sampling matrix. It therefore reproduces globally under one positive scalar point measure, using its same finite Hilbert metric. This is a direct construction, without Spin(5) spectral decomposition. Its horizontal metric coefficient is5, not the coefficient3 of the excluded norm-cubic kernel.",
+  "definitions": {
+    "labels": "HP1 representatives: finite q in H and infinity. Finite frame f(q)=(1,q), infinity frame f(infinity)=(0,1).",
+    "notation": "Nq=normSq(q); Dq=1+Nq; tau(q,r)=1+q*star(r). All quaternion products retain this order.",
+    "raw_kernel": "Kproj(q,r)=tau(q,r)*(2*normSq(tau(q,r))-Dq*Dr)=tau(q,r)*((1-Nq)*(1-Nr)+4*Re(q*star(r))). The second factor is real, hence it commutes with tau.",
+    "homogeneous_kernel": "For arbitrary two-component quaternion rows u,v, pair(u,v)=sum_i u_i*star(v_i), R(u)=sum_i normSq(u_i). Kproj(u,v)=(2*normSq(pair(u,v))-R(u)*R(v))*pair(u,v).",
+    "infinity_column": "Kproj(q,infinity)=(Nq-1)*q; Kproj(infinity,q)=(Nq-1)*star(q); Kproj(infinity,infinity)=1.",
+    "raw_diagonal_and_origin": "Kproj(q,q)=Dq^3; Kproj(0,q)=1-Nq. Thus it shares the cubic diagonal and origin value1, but not the entire constant origin row of the norm-cubic kernel.",
+    "normalized": "u(q)=(1,q)/sqrt(Dq), u(infinity)=(0,1). Let n(q)=((1-Nq),2q.re,2q.i,2q.j,2q.k)/Dq and n(infinity)=(-1,0,0,0,0). Then ||n||=1, K0(p,q)=pair(u(p),u(q)), t(p,q)=dot(n(p),n(q))=2*normSq(K0(p,q))-1, and Kproj_normalized=K0*t.",
+    "comparison": "The excluded norm-cubic normalized kernel is Kmid_normalized=K0*normSq(K0)=K0*(1+t)/2. Hence Kproj_normalized=2*Kmid_normalized-K0. This linear identity by itself is not the positivity proof; the actual features below supply positivity."
+  },
+  "same_finite_evaluation": {
+    "carrier": "H^10 with its standard real sum Hilbert metric, indexed by Fin5 x Fin2. No complex scalar structure is assumed.",
+    "raw_features": "F(q)=[(1-Nq),2q.re,2q.i,2q.j,2q.k] tensor (1,q). At infinity F=(0,-1,0,...,0).",
+    "unit_features": "Fnorm(p)=n(p) tensor u(p). On finite labels Fnorm(q)=Dq^(-3/2)*F(q), and at infinity Fnorm=F.",
+    "evaluation": "E_p(v)=sum_(j,i) Fnorm(p)_(j,i)*v_(j,i). Its actual real adjoint is E_p^*(w)_(j,i)=star(Fnorm(p)_(j,i))*w.",
+    "contraction": "E_p E_q^*=left multiplication by Kproj_normalized(p,q). Consequently finite full-quaternion Gram energies are norm squares in this SAME carrier.",
+    "diagonal": "E_p E_p^*=I_H for every unit-frame label. All four real value directions are retained."
+  },
+  "ten_point_reproduction": {
+    "ordered_labels": [
+      "0",
+      "infinity",
+      "1",
+      "-1",
+      "i",
+      "-i",
+      "j",
+      "-j",
+      "k",
+      "-k"
+    ],
+    "normalized_sampling_matrix": "Put these ten evaluation rows into a10x10 quaternion matrix R. With coefficient blocks ordered as the five scalar features, R is block diagonal. Block0 is diag(1,-1). For a=1,i,j,k the corresponding block is (1/sqrt2)*[[1,a],[-1,a]].",
+    "unitarity": "Each block satisfies B*B^*=B^*B=I2 because normSq(a)=1. Thus R*R^*=R^*R=I10 over the associative quaternion algebra. This also proves real orthogonality of the40x40 matrix.",
+    "normalized_measure": "Counting measure of mass1 at each of the ten points, total mass10.",
+    "identity_resolution": "sum_a E_a^* E_a=I_(H^10). The analysis map v -> (E_a v)_a is a real unitary isomorphism, and its inverse is synthesis (w_a)->sum_a E_a^* w_a.",
+    "all_label_kernel_reproduction": "For ALL labels p,q, sum_a Kproj_normalized(p,a)*Kproj_normalized(a,q)=Kproj_normalized(p,q). Proof is E_p (sum_a E_a^*E_a) E_q^*=E_pE_q^*. No extension from only tested numeric pairs is required.",
+    "rank": "The ten rows form a complete unitary basis. The actual generated section carrier therefore has quaternion rank10 and real dimension40. Giving the right-H module an auxiliary right-i complex structure yields complex dimension20. This is a derived dimension of this explicit model, not an identification with irreducible Sym3(C4).",
+    "raw_measure": "For raw affine frames, the SAME identity is sum_a w_a Kproj(p,a)*Kproj(a,q)=Kproj(p,q), with weights[1,1,1/8,1/8,1/8,1/8,1/8,1/8,1/8,1/8]. Its total mass is3. The different mass is exactly the inverse-square frame-gauge conversion, not a free kernel normalization.",
+    "raw_trace_balance": "The weighted sum of the raw diagonal D(a)^3 (with diagonal1 at infinity) is10, matching real carrier dimension40 divided by value dimension4.",
+    "point_measure_scope": "The ten-point measure is not invariant under all compact motions. It establishes exact same-pairing point reproduction. An invariant reproducing measure can be obtained by the separate compact averaging or moment argument below; no full reproductive-datum pass is inferred from either."
+  },
+  "invariant_measure_analytical": {
+    "direct_moments": "On unit S4 with probability measure nu, integral n_j*n_l=delta_jl/5 and every cubic moment is0. The rank-one frame projector u^*u=(I+Gamma(n))/2 is affine-linear in n. Therefore integral Fnorm^*Fnorm=(1/10)I10.",
+    "normalization": "The same unit-frame kernel reproduces under mu=10*nu, total mass10. This follows directly from actual finite evaluation moments, without classifying irreducible sectors.",
+    "affine_density": "The unit S4 probability measure in stereographic quaternion coordinates has density6/pi^2*(1+Nq)^(-4)d4q. The raw cubic-gauge section measure is therefore60/pi^2*(1+Nq)^(-7)d4q.",
+    "mass_control": "The invariant raw affine measure has mass2, since integral_H (1+Nq)^(-7)d4q=pi^2/30. This differs from the discrete raw mass3 without contradiction: only the same-kernel quadratic sampling form, not total affine measure mass, is fixed.",
+    "evidence_status": "Analytical spherical moment and polar integral calculation. Not newly formalized in Lean, and no global quotient measure construction is claimed in this record."
+  },
+  "actual_local_jet": {
+    "at_origin": "E_0 is the first coefficient slot. The raw and unit-normalized feature derivatives at0 agree because derivative of D^(-3/2) vanishes there.",
+    "row_derivative": "J_u has block0=(0,u), and the four remaining blocks=(2*u_a,0), where u_a are the four real quaternion coordinates.",
+    "vertical": "J_u E_0^*=0 directly from the slots. Thus this is already the horizontal evaluation derivative at the origin.",
+    "mixed_contraction": "J_u J_v^*=left multiplication by u*star(v)+4*Re(u*star(v))=5*Re(u*star(v))+Im(u*star(v)).",
+    "metric": "For u=v this is5*normSq(u) times the identity on H. The trace-normalized base metric coefficient in the q coordinate is5.",
+    "phase": "The antisymmetric part is u*star(v)-v*star(u), with imaginary coefficient1. It agrees with the corresponding phase coefficient of the norm-cubic positive model in this SAME left-frame coordinate convention.",
+    "orientation_caution": "The Hardy mixed-jet module uses the ordered tensor star(u)*v. Matching its phase sign to this compact tensor requires the explicit coordinate/frame identification; real metric agreement alone does not supply that identification.",
+    "comparison": "The excluded Kmid has actual local coefficient3*Re(u*star(v))+Im(u*star(v)). The projector control has coefficient5 while keeping the same phase coefficient1 and cubic diagonal. Thus cubic diagonal alone does not determine the maintained evaluation metric."
+  },
+  "covariance": {
+    "homogeneous": "For quaternionic unitary U on H2 acting on rows on the right, pair(uU,vU)=pair(u,v) and R(uU)=R(u), so the displayed homogeneous Kproj is exactly invariant.",
+    "frame_law": "If u_p U=h_p u_(g p) with unit quaternions h_p, then Kproj_normalized(gp,gq)=star(h_p)*Kproj_normalized(p,q)*h_q. These are actual orthogonal maps of the full real value fiber.",
+    "nonunit_frame_law": "Under u->a*u, v->b*v, the homogeneous kernel acquires normSq(a)*normSq(b) times a*Kproj(u,v)*star(b), the same cubic rho3 law as the norm-cubic pairing.",
+    "scope": "These identities establish covariance of this concrete kernel and its generated finite section metric. They do not identify it with every hypothetical H candidate or with the recursively maintained compact/noncompact pair."
+  },
+  "exact_arithmetic_control": {
+    "status": "PASS",
+    "arithmetic": "Python Fraction rational quaternion arithmetic, executed in memory; no floating point, no unsafe Lean evaluation, no repository script changes.",
+    "checks": 592,
+    "breakdown": "100 entries of sum_a w_a F(a)^*F(a)=I10;100 entries of F(a)F(b)^*=delta_ab/w_a;196 actual feature/kernel equalities on14 rational labels including infinity and noncommuting generic points;196 literal weighted kernel convolution equalities on the same pairs.",
+    "qualification": "Finite controls corroborate signs and weights. The all-label conclusion is the explicit feature identity plus the exact square sampling-matrix resolution, not extrapolation from finitely many pair tests."
+  },
+  "lean_provenance": [
+    "QuaternionicWeightedCubicEvaluation.lean already supplies the real evaluation/adjoint template and full quaternion feature-contraction conventions.",
+    "QuaternionicCompactNormCubic.lean now formally excludes the different Kmid norm-cubic kernel on the whole affine-plus-infinity label set, including arbitrary nonnegative sampling weights and unit-frame normalization.",
+    "The ten-slot projector construction and its ten-point completeness are analytical here, not yet a new Lean module."
+  ],
+  "recommended_next_formalization": "Build the actual ten-slot real evaluation and its adjoint, prove the ten-row quaternionic matrix is unitary block by block, then derive all-label reproduction and the metric5/phase1 jet from that SAME evaluation. This removes the need for a spectral existence assertion for this control. Keep the identification of the maintained compact/noncompact datum and its required metric explicit.",
+  "not_claimed": [
+    "No universal H/O exclusion",
+    "No proof that this projector satisfies the full DRK datum",
+    "No automatic identification with an irreducible Sym3(C4) carrier or its rank6 mixed isotropy fibers",
+    "No newly formalized Spin5 spectrum, global bundle classification, or invariant measure theorem",
+    "No Lean source edits or builds in this audit"
+  ]
+}

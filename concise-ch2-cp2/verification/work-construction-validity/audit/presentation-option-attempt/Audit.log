@@ -1,0 +1,319 @@
+All 144 owned declarations builtin/memo audited; 78 source headers and 47 full imported routes passed
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-construction-validity/audit/Audit.lean:332:0: error: Unknown option `pp.width`
+Concise.ConstructionValidityCore.UnitWitness : Type
+@Concise.ConstructionValidityCore.coordinate.{u_1} : {α : Type u_1} →
+  Concise.ConstructionValidityCore.UnitWitness → Concise.IncidenceCertificateCore.Triple.{u_1} α → α
+Concise.ConstructionValidityCore.unitPolynomial : Concise.ConstructionValidityCore.UnitWitness →
+  Concise.IncidenceCertificateCore.SignedPolynomial
+Concise.ConstructionValidityCore.witnessFormula : Concise.IncidenceCertificateCore.Triple.{0}
+    Concise.IncidenceCertificateCore.SignedPolynomial →
+  Concise.ConstructionValidityCore.UnitWitness → Concise.CubicCheckerCore.Formula
+Concise.ConstructionValidityCore.witnessCertificate : Concise.IncidenceCertificateCore.Triple.{0}
+    Concise.IncidenceCertificateCore.SignedPolynomial →
+  Concise.ConstructionValidityCore.UnitWitness → Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.witnessAccepted : Concise.IncidenceCertificateCore.Triple.{0}
+    Concise.IncidenceCertificateCore.SignedPolynomial →
+  Concise.ConstructionValidityCore.UnitWitness → Bool
+Concise.ConstructionValidityCore.chooseWitness : Concise.IncidenceCertificateCore.Triple.{0}
+    Concise.IncidenceCertificateCore.SignedPolynomial →
+  Concise.ConstructionValidityCore.UnitWitness
+@Concise.ConstructionValidityCore.witness : {k : Concise.IncidenceCertificateCore.Kind} →
+  Concise.IncidenceCertificateCore.Construction k → Concise.ConstructionValidityCore.UnitWitness
+@Concise.ConstructionValidityCore.nodeFormula : {k : Concise.IncidenceCertificateCore.Kind} →
+  Concise.IncidenceCertificateCore.Construction k → Concise.CubicCheckerCore.Formula
+@Concise.ConstructionValidityCore.nodeCertificate : {k : Concise.IncidenceCertificateCore.Kind} →
+  Concise.IncidenceCertificateCore.Construction k → Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.AllNodes : ({k : Concise.IncidenceCertificateCore.Kind} →
+    Concise.IncidenceCertificateCore.Construction k → Prop) →
+  {k : Concise.IncidenceCertificateCore.Kind} → Concise.IncidenceCertificateCore.Construction k → Prop
+@Concise.ConstructionValidityCore.formula : {k : Concise.IncidenceCertificateCore.Kind} →
+  Concise.IncidenceCertificateCore.Construction k → Concise.CubicCheckerCore.Formula
+@Concise.ConstructionValidityCore.certificate : {k : Concise.IncidenceCertificateCore.Kind} →
+  Concise.IncidenceCertificateCore.Construction k → Concise.CubicCheckerCore.Proof
+@Concise.ConstructionValidityCore.formula_meaning : ∀ {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k),
+  Iff (Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.formula e))
+    (Concise.ConstructionValidityCore.AllNodes
+      (fun {k} e => Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e)) e)
+@Concise.ConstructionValidityCore.allNodes_mono : ∀
+  {P Q : {k : Concise.IncidenceCertificateCore.Kind} → Concise.IncidenceCertificateCore.Construction k → Prop},
+  (∀ {k : Concise.IncidenceCertificateCore.Kind} (e : Concise.IncidenceCertificateCore.Construction k), P e → Q e) →
+    ∀ {k : Concise.IncidenceCertificateCore.Kind} (e : Concise.IncidenceCertificateCore.Construction k),
+      Concise.ConstructionValidityCore.AllNodes (fun {k} => P) e →
+        Concise.ConstructionValidityCore.AllNodes (fun {k} => Q) e
+@Concise.ConstructionValidityCore.check_sound : ∀ {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k) (proof : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check proof (Concise.ConstructionValidityCore.formula e)) true →
+    Concise.ConstructionValidityCore.AllNodes
+      (fun {k} e => Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e)) e
+@Concise.ConstructionValidityCore.all_nodes_of_accepted : ∀ {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k) (proof : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check proof (Concise.ConstructionValidityCore.formula e)) true →
+    Concise.ConstructionValidityCore.AllNodes
+      (fun {k} e => Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e)) e
+@Concise.ConstructionValidityCore.node_of_formula.{u_1} : ∀ {α : Type u_1}
+  (J : Concise.PolynomialSemanticsCore.Interpretation.{u_1} α) (x y : α) {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e) →
+    Concise.IncidenceCertificateCore.Balanced.{u_1} J x y
+      (Concise.ConstructionValidityCore.coordinate.{0} (Concise.ConstructionValidityCore.witness e)
+        (Concise.IncidenceCertificateCore.eval Concise.IncidenceCertificateCore.symbolicFrame e))
+      (Concise.ConstructionValidityCore.unitPolynomial (Concise.ConstructionValidityCore.witness e))
+@Concise.ConstructionValidityCore.all_balanced_of_formula.{u_1} : ∀ {α : Type u_1}
+  (J : Concise.PolynomialSemanticsCore.Interpretation.{u_1} α) (x y : α) {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.formula e) →
+    Concise.ConstructionValidityCore.AllNodes
+      (fun {k} e =>
+        Concise.IncidenceCertificateCore.Balanced.{u_1} J x y
+          (Concise.ConstructionValidityCore.coordinate.{0} (Concise.ConstructionValidityCore.witness e)
+            (Concise.IncidenceCertificateCore.eval Concise.IncidenceCertificateCore.symbolicFrame e))
+          (Concise.ConstructionValidityCore.unitPolynomial (Concise.ConstructionValidityCore.witness e)))
+      e
+Concise.ConstructionValidityCore.additionFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValidityCore.additionCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.negationFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValidityCore.negationCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.subtractionFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValidityCore.subtractionCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.multiplicationFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValidityCore.multiplicationCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValidityCore.addition_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValidityCore.additionCertificate
+    Concise.ConstructionValidityCore.additionFormula)
+  true
+Concise.ConstructionValidityCore.negation_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValidityCore.negationCertificate
+    Concise.ConstructionValidityCore.negationFormula)
+  true
+Concise.ConstructionValidityCore.subtraction_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValidityCore.subtractionCertificate
+    Concise.ConstructionValidityCore.subtractionFormula)
+  true
+Concise.ConstructionValidityCore.multiplication_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValidityCore.multiplicationCertificate
+    Concise.ConstructionValidityCore.multiplicationFormula)
+  true
+Concise.ConstructionValidityCore.degenerate_join_rejected : Eq.{1}
+  (Concise.CubicCheckerCore.check
+    (Concise.ConstructionValidityCore.certificate
+      (Concise.IncidenceCertificateCore.Construction.join Concise.IncidenceCertificateCore.O
+        Concise.IncidenceCertificateCore.O))
+    (Concise.ConstructionValidityCore.formula
+      (Concise.IncidenceCertificateCore.Construction.join Concise.IncidenceCertificateCore.O
+        Concise.IncidenceCertificateCore.O)))
+  false
+Concise.ConstructionValiditySemantics.unit_value_ne_zero : ∀ (x y : Complex)
+  (w : Concise.ConstructionValidityCore.UnitWitness),
+  Ne.{1} (Concise.IncidenceCoordinates.value x y (Concise.ConstructionValidityCore.unitPolynomial w)) 0
+Concise.ConstructionValiditySemantics.coordinate_zero_of_vector_zero : ∀ (x y : Complex)
+  (w : Concise.ConstructionValidityCore.UnitWitness)
+  (v : Concise.IncidenceCertificateCore.Triple.{0} Concise.IncidenceCertificateCore.SignedPolynomial),
+  Eq.{1} (Concise.IncidenceCoordinates.vectorValue x y v) 0 →
+    Eq.{1} (Concise.IncidenceCoordinates.value x y (Concise.ConstructionValidityCore.coordinate.{0} w v)) 0
+Concise.ConstructionValiditySemantics.node_nonzero_of_formula : ∀ (x y : Complex)
+  {k : Concise.IncidenceCertificateCore.Kind} (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e) →
+    Ne.{1}
+      (Concise.ProjectiveArithmetic.Construction.eval (Concise.ProjectiveArithmetic.coordinates x y)
+        (Concise.IncidenceCoordinates.geometryConstruction e))
+      0
+Concise.ConstructionValiditySemantics.valid_of_all_nodes : ∀ (x y : Complex) {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.ConstructionValidityCore.AllNodes
+      (fun {x} e => Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.nodeFormula e)) e →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      (Concise.IncidenceCoordinates.geometryConstruction e)
+Concise.ConstructionValiditySemantics.valid_of_formula : ∀ (x y : Complex) {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.formula e) →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      (Concise.IncidenceCoordinates.geometryConstruction e)
+Concise.ConstructionValiditySemantics.valid_of_accepted : ∀ (x y : Complex) {k : Concise.IncidenceCertificateCore.Kind}
+  (e : Concise.IncidenceCertificateCore.Construction k) (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate (Concise.ConstructionValidityCore.formula e)) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      (Concise.IncidenceCoordinates.geometryConstruction e)
+Concise.ConstructionValiditySemantics.addition_of_formula : ∀ (x y : Complex),
+  Concise.CubicCheckerCore.Holds Concise.ConstructionValidityCore.additionFormula →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.addConstruction
+Concise.ConstructionValiditySemantics.negation_of_formula : ∀ (x y : Complex),
+  Concise.CubicCheckerCore.Holds Concise.ConstructionValidityCore.negationFormula →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.negConstruction
+Concise.ConstructionValiditySemantics.subtraction_of_formula : ∀ (x y : Complex),
+  Concise.CubicCheckerCore.Holds Concise.ConstructionValidityCore.subtractionFormula →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.subConstruction
+Concise.ConstructionValiditySemantics.multiplication_of_formula : ∀ (x y : Complex),
+  Concise.CubicCheckerCore.Holds Concise.ConstructionValidityCore.multiplicationFormula →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.mulConstruction
+Concise.ConstructionValiditySemantics.addition_of_accepted : ∀ (x y : Complex)
+  (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate Concise.ConstructionValidityCore.additionFormula) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.addConstruction
+Concise.ConstructionValiditySemantics.negation_of_accepted : ∀ (x y : Complex)
+  (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate Concise.ConstructionValidityCore.negationFormula) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.negConstruction
+Concise.ConstructionValiditySemantics.subtraction_of_accepted : ∀ (x y : Complex)
+  (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate Concise.ConstructionValidityCore.subtractionFormula) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.subConstruction
+Concise.ConstructionValiditySemantics.multiplication_of_accepted : ∀ (x y : Complex)
+  (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate Concise.ConstructionValidityCore.multiplicationFormula) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+      Concise.ProjectiveArithmetic.mulConstruction
+Concise.ConstructionValiditySemantics.addition_certified : ∀ (x y : Complex),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.addConstruction
+Concise.ConstructionValiditySemantics.negation_certified : ∀ (x y : Complex),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.negConstruction
+Concise.ConstructionValiditySemantics.subtraction_certified : ∀ (x y : Complex),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.subConstruction
+Concise.ConstructionValiditySemantics.multiplication_certified : ∀ (x y : Complex),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.coordinates x y)
+    Concise.ProjectiveArithmetic.mulConstruction
+Concise.ConstructionValiditySemantics.valid_representatives_of_formula : ∀ (p q : Concise.ProjectiveArithmetic.Number)
+  {k : Concise.IncidenceCertificateCore.Kind} (e : Concise.IncidenceCertificateCore.Construction k),
+  Concise.CubicCheckerCore.Holds (Concise.ConstructionValidityCore.formula e) →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+      (Concise.IncidenceCoordinates.geometryConstruction e)
+Concise.ConstructionValiditySemantics.valid_representatives_of_accepted : ∀ (p q : Concise.ProjectiveArithmetic.Number)
+  {k : Concise.IncidenceCertificateCore.Kind} (e : Concise.IncidenceCertificateCore.Construction k)
+  (certificate : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.CubicCheckerCore.check certificate (Concise.ConstructionValidityCore.formula e)) true →
+    Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+      (Concise.IncidenceCoordinates.geometryConstruction e)
+Concise.ConstructionValiditySemantics.addition_representatives : ∀ (p q : Concise.ProjectiveArithmetic.Number),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+    Concise.ProjectiveArithmetic.addConstruction
+Concise.ConstructionValiditySemantics.negation_representatives : ∀ (p : Concise.ProjectiveArithmetic.Number),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑p)
+    Concise.ProjectiveArithmetic.negConstruction
+Concise.ConstructionValiditySemantics.subtraction_representatives : ∀ (p q : Concise.ProjectiveArithmetic.Number),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+    Concise.ProjectiveArithmetic.subConstruction
+Concise.ConstructionValiditySemantics.multiplication_representatives : ∀ (p q : Concise.ProjectiveArithmetic.Number),
+  Concise.ProjectiveArithmetic.Construction.Valid (Concise.ProjectiveArithmetic.frame ↑p ↑q)
+    Concise.ProjectiveArithmetic.mulConstruction
+Concise.ConstructionValiditySolution.validityCoreFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValiditySolution.validityCoreCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValiditySolution.validityCore_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValiditySolution.validityCoreCertificate
+    Concise.ConstructionValiditySolution.validityCoreFormula)
+  true
+Concise.ConstructionValiditySolution.jointCoreFormula : Concise.CubicCheckerCore.Formula
+Concise.ConstructionValiditySolution.jointCoreCertificate : Concise.CubicCheckerCore.Proof
+Concise.ConstructionValiditySolution.jointFormula : Drk.Logicality.NativeArithmetic.NFormula
+Concise.ConstructionValiditySolution.jointCode : Nat
+Concise.ConstructionValiditySolution.jointCore_accepted : Eq.{1}
+  (Concise.CubicCheckerCore.check Concise.ConstructionValiditySolution.jointCoreCertificate
+    Concise.ConstructionValiditySolution.jointCoreFormula)
+  true
+Concise.ConstructionValiditySolution.jointCode_accepted : Eq.{1}
+  (Drk.Logicality.NativeArithmetic.checkTraceProofCode Concise.ConstructionValiditySolution.jointCode
+    (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ConstructionValiditySolution.jointFormula))
+  true
+Concise.ConstructionValiditySolution.joint_formulas_of_accepted : ∀ (code : Nat),
+  Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ConstructionValiditySolution.jointFormula))
+      true →
+    And (Concise.CubicCheckerCore.Holds Concise.SignedIncidenceSolution.jointCoreFormula)
+      (Concise.CubicCheckerCore.Holds Concise.ConstructionValiditySolution.validityCoreFormula)
+@Concise.ConstructionValiditySolution.carried_coordinates_of_formulas.{u_1} : ∀ {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (x y : Complex),
+  Concise.CubicCheckerCore.Holds Concise.SignedIncidenceSolution.jointCoreFormula →
+    Concise.CubicCheckerCore.Holds Concise.ConstructionValiditySolution.validityCoreFormula →
+      Concise.SignedIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+@Concise.ConstructionValiditySolution.carried_coordinates_of_accepted.{u_1} : ∀ {compact : Bool} {Index : Type u_1}
+  (s : Drk.FPL.GlobalReturnSuccessor.State.{u_1} compact Index)
+  (hs : Drk.FPL.IntrinsicPhaseSuccessor.GluedAdmitted.{u_1} compact Index s) (code : Nat),
+  Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode code
+        (Drk.Logicality.NativeArithmetic.encodeNFormula Concise.ConstructionValiditySolution.jointFormula))
+      true →
+    ∀ (x y : Complex), Concise.SignedIncidenceSolution.CarriedCoordinates.{u_1} s hs x y
+@Concise.ConstructionValiditySolution.storedCoordinate : {compact : Bool} →
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} →
+    {ρ : Nat → Nat} →
+      {code : Nat} →
+        Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula →
+          Nat → Complex
+@Concise.ConstructionValiditySolution.storedCoordinate_eq_origin : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (j : Nat),
+  Eq.{1} (Concise.ConstructionValiditySolution.storedCoordinate h j)
+    (Drk.Logicality.NativeArithmetic.readOrigin
+      (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+        (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2))))
+@Concise.ConstructionValiditySolution.storedCoordinate_eq_nat : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (j : Nat), Eq.{1} (Concise.ConstructionValiditySolution.storedCoordinate h j) ↑(ρ j)
+@Concise.ConstructionValiditySolution.stored_section : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (j : Nat),
+  Eq.{1}
+    (Drk.FPL.GlobalReturnSuccessor.State.content.{0} (Concise.CarriedCertificate.packetState h)
+      (Sum.inr.{0, 0} (HAdd.hAdd.{0, 0, 0} j 2)))
+    (Drk.Logicality.NativeArithmetic.naturalSection compact (ρ j))
+@Concise.ConstructionValiditySolution.stored_point_class : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (j : Nat),
+  Eq.{1}
+    (Concise.CarriedInterpretation.classOf.{0} (Concise.CarriedCertificate.packetState h) ⋯
+      (Concise.CarriedInterpretation.fromNumber.{0} (Concise.CarriedCertificate.packetState h) ⋯
+        (Subtype.mk.{1}
+          (Concise.ProjectiveArithmetic.numberPoint (Concise.ConstructionValiditySolution.storedCoordinate h j)) ⋯)))
+    (Concise.StoredFactorTransport.packetValues h j)
+@Concise.ConstructionValiditySolution.coordinates_of_member : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (i j : Nat),
+  Concise.SignedIncidenceSolution.CarriedCoordinates.{0} (Concise.CarriedCertificate.packetState h) ⋯
+    (Concise.ConstructionValiditySolution.storedCoordinate h i)
+    (Concise.ConstructionValiditySolution.storedCoordinate h j)
+@Concise.ConstructionValiditySolution.HistoryCoordinates : {compact : Bool} →
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} →
+    {ρ : Nat → Nat} →
+      {code : Nat} →
+        Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula →
+          Nat → Nat → Nat → Prop
+@Concise.ConstructionValiditySolution.coordinates_in_history : ∀ {compact : Bool}
+  {source : Drk.Logicality.Datum.State.{0} (Drk.Logicality.NativeEquations.datum compact)} {ρ : Nat → Nat} {code : Nat}
+  (h : Concise.SolutionMembership.ProofMember source ρ code Concise.ConstructionValiditySolution.jointFormula)
+  (n i j : Nat), Concise.ConstructionValiditySolution.HistoryCoordinates h n i j
+Concise.ConstructionValiditySolution.solution_member : ∀ (compact : Bool) (ρ : Nat → Nat),
+  ∃ source,
+    Concise.SolutionMembership.ProofMember source ρ Concise.ConstructionValiditySolution.jointCode
+      Concise.ConstructionValiditySolution.jointFormula
+Concise.ConstructionValiditySolution.solution_member_history : ∀ (compact : Bool) (ρ : Nat → Nat),
+  ∃ source,
+    ∃ (h :
+      Concise.SolutionMembership.ProofMember source ρ Concise.ConstructionValiditySolution.jointCode
+        Concise.ConstructionValiditySolution.jointFormula),
+      And
+        (Concise.Geometry.History.{0}
+          (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+            Concise.ConstructionValiditySolution.jointCode Concise.ConstructionValiditySolution.jointFormula)
+          (Prod.mk.{0, 0}
+            (fun n =>
+              Drk.Logicality.Datum.orbit.{0} (Drk.Logicality.NativeArithmetic.executionDatum compact) n
+                (Drk.Logicality.NativeArithmetic.traceCertificatePacket source ρ
+                  Concise.ConstructionValiditySolution.jointCode Concise.ConstructionValiditySolution.jointFormula))
+            fun x => (↑(Concise.Geometry.solution.{0} (Sum.{0, 0} Nat Nat))).1 compact))
+        (∀ (n i j : Nat), Concise.ConstructionValiditySolution.HistoryCoordinates h n i j)

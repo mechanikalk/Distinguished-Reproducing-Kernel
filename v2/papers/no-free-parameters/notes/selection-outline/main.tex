@@ -1,0 +1,280 @@
+% Standalone editorial proposal. Compile with pdflatex, twice for the links.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.87in,right=.87in,top=.94in,bottom=.85in,
+            headheight=15pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,amsmath,newpxmath}
+\usepackage[semibold]{sourcesanspro}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{1C3044}
+\definecolor{teal}{HTML}{07665D}
+\definecolor{slate}{HTML}{4F6170}
+\definecolor{rulegray}{HTML}{B4C8C8}
+\usepackage[hidelinks,pdfauthor={},pdftitle={From the datum to the compact dual},
+  pdfsubject={An editorial outline and three sample pages on exact return}]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CP}{\mathbb C\mathrm P}
+\newcommand{\CH}{\mathbb C\mathrm H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\changeheader}[1]{\fancyhead[R]{\sffamily\small\color{slate}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}DISTINGUISHED REPRODUCING KERNEL}
+\renewcommand{\headrule}{\color{rulegray}\hrule height .55pt}
+\fancyfoot[L]{\sffamily\small\color{slate}From the datum to the compact dual}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{24}{27}\selectfont#1\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\addvspace{8pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\stage}[4]{\par\addvspace{8pt}\noindent
+  \begin{minipage}[t]{.062\linewidth}\sffamily\large\bfseries\color{teal}#1\end{minipage}%
+  \begin{minipage}[t]{.938\linewidth}\raggedright
+  {\sffamily\bfseries\large #2}\hfill{\small\sffamily\color{slate}#3}\par\vspace{1.7pt}#4\end{minipage}\par}
+\newcommand{\divider}{\par\addvspace{10pt}{\color{rulegray}\hrule height .55pt}\vspace{4pt}}
+\newcommand{\note}[1]{{\small\color{slate}#1\par}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\changeheader{Editorial review \enspace / \enspace Proposed outline}
+\pdfbookmark[0]{Proposed outline}{outline}
+\titleline{From the datum to the compact dual}
+Page 3 asks what happens to a third direction before the reader knows where the
+first two came from. The datum appears on page 10. The opening question about
+adding two signals pays off on page 36. The clearest map of the argument is on page 38.
+
+\textbf{Start with a return that works in every dimension.} Then ask what each
+additional requirement rules out. The page references below point to material worth
+keeping from \emph{Why Exact Return Selects the Complex Dual Pair}.
+
+\stage{01}{What must one event return?}{pp.~10--11}{
+State the datum. The kernel survives while content can move. Every admitted state
+needs an exact predecessor. If no step can return the kernel, no history can start.}
+\stage{02}{Does that select a dimension yet?}{New example}{
+Reconstruct a dot product through the coordinate axes and reverse both inputs.
+This works in every positive dimension. Now the reader has a reason to ask which
+kernels and events the paper will test.}
+\stage{03}{Which proposals fail to reproduce their own readings?}{pp.~12, 36--44}{
+Introduce the four proposals as choices of kernel and return rule. Square the dot
+product and use the same axes. Reconstruction gives 2 where the kernel demands 4.
+Summarize the other two failures. Both complex signs remain, with $n$ still open.}
+\stage{04}{What must the complex event preserve?}{pp.~23--24}{
+Compare a small displacement with itself. For either sign the reading increases
+with its length. Every direction must keep its length, in any dimension.}
+\stage{05}{Can one pair preserve a third direction?}{New proof from pp.~24--25}{
+Introduce the actual event, including the correction from the reference coordinate.
+The unit anchor excludes zero dimensions. A third direction would need a multiplier
+of magnitude 1 where the anchor allows at most $1/2$. One or two remain.}
+\stage{06}{Why does a complex line still fail?}{pp.~26--28}{
+Show the working scalar $Q=i$ first. Then require the carried frame to keep its
+determinant phase throughout the motion. A line fails this extra test. Two is the
+only dimension left to try.}
+\stage{07}{Can the two-dimensional state do it again?}{pp.~28, 33--34}{
+Build a quarter turn. Recover it from the next frame. Close the cycle to supply
+both a predecessor and a successor. This proves that two actually works.}
+\stage{08}{Why do both faces survive?}{pp.~30--32}{
+The prescribed power $n+1$ becomes three. Reflecting one input and taking the
+reciprocal exchanges the kernels. The same return acts on both.}
+\divider
+\note{\textbf{Editing plan.} Use the next three pages as a model for the main text.
+Keep one short explanation of how the pair generates the event. Move the metric,
+matrix tutorial, Hamiltonian, integral proofs and Lean references to appendices.
+Cut the cube, stretch and drift examples. They introduce no new exclusion.}
+
+\newpage
+\changeheader{Sample opening \enspace / \enspace The datum and the candidates}
+\pdfbookmark[0]{What does the datum require?}{datum}
+\titleline{What does the datum require?}
+A state $\Sigma$ carries a rule $K$ for comparing inputs, together with content
+that can change. One evaluation must return that rule and a new state carrying it,
+\[
+             T_K(\Sigma)=(K,\Sigma'),\qquad K\ne 0.
+\]
+Each admitted state must have an admitted predecessor that produced it exactly.
+If no step can meet that requirement, the proposal fails. To show that a proposal
+works, we must also build a successor that can take the next step.
+
+\topic{A return that works in any positive dimension}
+Take $K(x,y)=x\cdot y$ on $\R^m$. We can compare two vectors directly or
+reconstruct their dot product from readings against the coordinate axes $e_j$,
+\[
+  \sum_{j=1}^{m} K(x,e_j)K(e_j,y)
+     =\sum_{j=1}^{m}x_j y_j=K(x,y).
+\]
+Let the state carry a vector $c$ and send it to $-c$. This step reverses itself
+and preserves comparisons since $K(-x,-y)=K(x,y)$. Reconstructing the rule and
+preserving it while moving both inputs are different checks. Both work for every $m$.
+
+\topic{Change just the comparison rule}
+Square the dot product, so $K(x,y)=(x\cdot y)^2$. Reversing both inputs still
+works. Could one positive sampling measure $\mu$ reconstruct every pair?
+For a sample $z$ with first coordinates $a,b$, the two factors
+$K(e_1,z)$ and $K(z,e_2)$ are $a^2$ and $b^2$. Comparing the axes requires
+\[
+       0=K(e_1,e_2)=\int a^2b^2\,d\mu .
+\]
+The integrand is nonnegative, so almost every sample has $a=0$ or $b=0$.
+Each axis compared with itself requires $\int a^4\,d\mu=\int b^4\,d\mu=1$.
+Try their sum $s=e_1+e_2$ with those same samples.
+\[
+ \underbrace{\int(a+b)^4\,d\mu=\int(a^4+b^4)\,d\mu=2}_{\text{reconstruction}}
+ \qquad\qquad
+ \underbrace{K(s,s)=(s\cdot s)^2=4}_{\text{direct reading}}
+\]
+The cross-comparison has already ruled out the mixed contribution the sum needs.
+
+\topic{Which candidates does this test eliminate?}
+The paper tests four families of kernels and return rules. The linear example
+sits outside that list. Three families fail when one sampling rule must serve all
+inputs (guide, pp.~36--44).
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+\sffamily\bfseries Tested profile & \sffamily\bfseries Reconstructed & \sffamily\bfseries Required\\
+\midrule
+Real powers $p\ge 2$, coefficient of $t^2$ at $x=y=e_1+te_2$
+& $0$ & $p$\\
+Quaternionic homogeneous norm-cubic, marker $1/2$ & $65/64$ & $125/64$\\
+Octonionic affine norm-cubic, marker $1/2$ & $1$ & $125/64$\\
+\bottomrule
+\end{tabularx}\par}
+The complex proposal gives two kernels in each dimension. Can the step generated
+by the state preserve their comparisons?
+
+\newpage
+\changeheader{Sample argument \enspace / \enspace Dimension selection}
+\pdfbookmark[0]{Why exactly two complex directions?}{dimension}
+\titleline{Why exactly two complex directions?}
+Let $n$ count the complex directions in which we can move an input. The complex
+proposal supplies two comparison rules, one for each sign. It also supplies a
+linear step $Q$. Exact return demands
+\[
+ K_{\epsilon,n}(z,w)=(1+\epsilon\,w^\dagger z)^{\epsilon(n+1)},
+ \quad \epsilon=\pm1,\qquad
+ K_{\epsilon,n}(Qz,Qw)=K_{\epsilon,n}(z,w).
+\]
+Here $w^\dagger z$ is the inner product, the component of $z$ along $w$ when $w$ is a unit vector.
+The negative sign uses the unit ball. The positive sign uses a projective chart.
+
+\topic{First ask what the kernel can detect}
+Compare a small displacement $rx$ with itself. Choose $r>0$ small enough that
+both $rx$ and $rQx$ lie in the chart. The two possible readings are
+\[
+        (1+r^2\norm{x}^2)^{n+1}
+          \qquad\text{and}\qquad
+        \frac{1}{(1-r^2\norm{x}^2)^{n+1}}.
+\]
+Each increases strictly with length. If the reading stays the same, so must
+the length. That goes for \emph{every} input $x$. We will use only this much
+of exact return to rule dimensions out.
+
+\topic{Now ask what the state can produce}
+The construction starts with a unit direction $u$, called the anchor, and a displacement $v$.
+They may lie on the same complex line. Comparing the two orders of these
+displacements gives the first two terms below. Dividing by the moving reference
+coordinate adds the last term (guide, pp.~24--25).
+\[
+    Qx=u(v^\dagger x)-v(u^\dagger x)+\lambda x,
+    \qquad \lambda=v^\dagger u-u^\dagger v.
+\]
+The construction uses this very $Q$ as the step. We could imagine rotating two
+directions and leaving every other direction untouched. Such a motion would
+preserve the kernel. Can this formula actually produce it? The same $\lambda$
+acts on every direction, so we can decide by testing two inputs.
+
+\textbf{Try the anchor $u$.} Read its output along $u$. Because $u^\dagger u=1$,
+\[
+    u^\dagger Qu=v^\dagger u-u^\dagger v+\lambda=2\lambda .
+\]
+The component of a unit vector along a unit reference has magnitude at most one.
+Since $Qu$ has unit length, \textbf{$|\lambda|\le 1/2$}.
+
+\textbf{Try a third direction.} In three or more dimensions there is a unit
+vector $e$ perpendicular to both $u$ and $v$. The first two readings vanish,
+so $Qe=\lambda e$. Keeping its length would require \textbf{$|\lambda|=1$}.
+The same number cannot do both jobs. The anchor itself rules out dimension zero.
+
+\topic{One or two directions remain. What rules out one?}
+On a line, $u=1$ and $v=-i/4$ give $Q=i$. Multiplying both inputs by $i$ leaves
+their inner product unchanged. Yet the reference direction itself turns. The
+state also carries the phase of its ordered frame, recorded by the complex
+determinant. Keeping that phase fixed throughout the motion is a separate
+requirement. It gives
+\[
+       \det(e^{tQ})=e^{t\,\tr Q}=1\quad\text{for all real }t
+       \quad\Longrightarrow\quad \tr Q=0 .
+\]
+The trace is the sum of the diagonal entries. On a line there is just one entry,
+so the step would have to be zero. That erases the anchor. Only dimension two
+remains. We still owe an example that works.
+
+\newpage
+\changeheader{Sample conclusion \enspace / \enspace Existence and duality}
+\pdfbookmark[0]{One step, two kernel formulas}{duality}
+\titleline{Can the successor take the same step?}
+Choose the first two coordinate directions $u=e_1$ and $v=e_2$. They are
+perpendicular, so $\lambda=0$. The proposed rule now acts by a quarter turn,
+\[
+       Q(x_1,x_2)=(x_2,-x_1),\qquad Qu=-v,\qquad Qv=u.
+\]
+It preserves every complex inner product and has trace zero. This verifies the
+full two-input comparison and the frame condition. To repeat it we must recover
+the same rule from the new state.
+
+\topic{The new frame rebuilds the step}
+The state carries a unit direction and a determinant phase. In two dimensions
+the perpendicular directions form a complex line. The determinant fixes the
+phase of the unit companion on that line. Here the phase is 1. The new first
+column is $-v$, so its companion is $u$. Substitution gives
+\[
+        Q'=(-v)u^\dagger-u(-v)^\dagger
+           =uv^\dagger-vu^\dagger=Q.
+\]
+\IfFileExists{frame-cycle.pdf}{%
+\noindent\includegraphics[width=\linewidth]{frame-cycle.pdf}\par
+}{%
+\[
+   (u,v)\longrightarrow(-v,u)\longrightarrow(-u,-v)
+       \longrightarrow(v,-u)\longrightarrow(u,v).
+\]
+}
+The two arrows track the frame columns in a real slice of $\C^2$.
+Each function $K(\,\cdot\,,w)$ moves to $K(\,\cdot\,,Qw)$. Since $Q^4=I$, the
+frame and carried functions come back after four steps. The preceding state
+is one step back around the same cycle. The kernel returns at \emph{every} step.
+
+\topic{Why does the compact dual come with it?}
+Both signs have passed the same tests. Substituting $n=2$ into the prescribed
+power $n+1$ gives the two kernels of the complex projective plane $\CP^2$ and
+the complex hyperbolic plane $\CH^2$,
+\[
+  K_+(z,w)=(1+w^\dagger z)^3,
+  \qquad
+  K_-(z,w)=\frac{1}{(1-w^\dagger z)^3}.
+\]
+On their common ball, reflecting the second input and taking the reciprocal gives
+\[
+          K_-(z,w)=\frac{1}{K_+(z,-w)} .
+\]
+Doing it twice recovers the starting formula. Because $Q(-w)=-Qw$, any linear
+step preserving one formula preserves the other. This link holds at every $n$.
+
+\textbf{What about reconstruction?} Each face has its own fixed integration
+weight. Different monomials are orthogonal and each squared norm cancels its
+kernel coefficient. This gives reconstruction for every pair of inputs. The
+guide discusses the weights on pages 13--14 and points to the monomial integrals
+in the technical paper.
+
+\divider
+\note{\textbf{Scope.} Among the four specified proposals, the two complex signs
+admit a continuing history exactly at $n=2$. A derivation from the bare datum
+alone would also have to explain why these families exhaust the possibilities,
+why a single pair generates the step, and why the frame phase must be preserved.}
+\end{document}

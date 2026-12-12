@@ -1,0 +1,48 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointElaborationCorrect.lean:128:16: error: unsolved goals
+case app.some.some.arrow
+f t : Term
+ihf : ∀ (Γ : List Ty), infer Γ f = Option.map Sigma.fst (elaborate Γ f)
+iht : ∀ (Γ : List Ty), infer Γ t = Option.map Sigma.fst (elaborate Γ t)
+Γ : List Ty
+tt : Ty
+vt : TypedTerm Γ tt
+et : elaborate Γ t = some ⟨tt, vt⟩
+a✝¹ a✝ : Ty
+vf : TypedTerm Γ (a✝¹.arrow a✝)
+ef : elaborate Γ f = some ⟨a✝¹.arrow a✝, vf⟩
+⊢ (if a✝¹ = tt then some a✝ else none) =
+    (if h : tt = a✝¹ then some (⋯ ▸ vt) else none).bind
+      (Option.map Sigma.fst ∘ fun __do_lift => some ⟨a✝, vf.app __do_lift⟩)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointElaborationCorrect.lean:140:17: error: unsolved goals
+case cons.some.some.list
+a xs : Term
+iha : ∀ (Γ : List Ty), infer Γ a = Option.map Sigma.fst (elaborate Γ a)
+ihxs : ∀ (Γ : List Ty), infer Γ xs = Option.map Sigma.fst (elaborate Γ xs)
+Γ : List Ty
+ta : Ty
+va : TypedTerm Γ ta
+ea : elaborate Γ a = some ⟨ta, va⟩
+a✝ : Ty
+vxs : TypedTerm Γ a✝.list
+exs : elaborate Γ xs = some ⟨a✝.list, vxs⟩
+⊢ (if ta = a✝ then some a✝.list else none) =
+    (if h : a✝.list = ta.list then some (⋯ ▸ vxs) else none).bind
+      (Option.map Sigma.fst ∘ fun __do_lift => some ⟨ta.list, va.cons __do_lift⟩)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/elaboration/NativeJointElaborationCorrect.lean:182:18: error: unsolved goals
+case ite.some.boolean.some.some
+c a b : Term
+ihc : ∀ (Γ : List Ty), infer Γ c = Option.map Sigma.fst (elaborate Γ c)
+iha : ∀ (Γ : List Ty), infer Γ a = Option.map Sigma.fst (elaborate Γ a)
+ihb : ∀ (Γ : List Ty), infer Γ b = Option.map Sigma.fst (elaborate Γ b)
+Γ : List Ty
+vc : TypedTerm Γ Ty.boolean
+ec : elaborate Γ c = some ⟨Ty.boolean, vc⟩
+ta : Ty
+va : TypedTerm Γ ta
+ea : elaborate Γ a = some ⟨ta, va⟩
+tb : Ty
+vb : TypedTerm Γ tb
+eb : elaborate Γ b = some ⟨tb, vb⟩
+⊢ (if ta = tb then some tb else none) =
+    (if h : tb = ta then some (⋯ ▸ vb) else none).bind
+      (Option.map Sigma.fst ∘ fun __do_lift => some ⟨ta, vc.ite va __do_lift⟩)

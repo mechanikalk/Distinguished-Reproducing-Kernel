@@ -1,0 +1,67 @@
+{
+  "global_forbidden_name_fragments": [
+    "MetricFromKernel",
+    "CH2Distance"
+  ],
+  "routes": [
+    {
+      "root": "Concise.GuardedModulusDraft.overlap_norm_sq",
+      "required": [
+        "Concise.RadialLogReadouts.rawKernel_signed",
+        "Concise.RadialLogReadouts.rawKernel_diagonal",
+        "Concise.RadialLogReadouts.diagonal_positive",
+        "Drk.FPL.KernelJetCarrier.kernel",
+        "Real.sq_sqrt"
+      ],
+      "forbidden": [
+        "Concise.RadialLogReadouts.radial_contrast_pair",
+        "Concise.RadialLogReadouts.radial_geodesic_readouts",
+        "Concise.RadialLogReadouts.compact_log_readout",
+        "Concise.RadialLogReadouts.noncompact_log_readout"
+      ]
+    },
+    {
+      "root": "Concise.GuardedModulusDraft.source_modulus_pair",
+      "required": [
+        "Concise.GuardedModulusDraft.overlap_modulus",
+        "Concise.GuardedModulusDraft.overlap_norm_sq",
+        "Concise.RadialLogReadouts.rawKernel_signed",
+        "Drk.FPL.KernelJetCarrier.kernel"
+      ],
+      "forbidden": [
+        "Concise.RadialLogReadouts.radial_contrast_pair",
+        "Concise.RadialLogReadouts.radial_geodesic_readouts",
+        "Concise.RadialLogReadouts.compact_log_readout",
+        "Concise.RadialLogReadouts.noncompact_log_readout"
+      ]
+    },
+    {
+      "root": "Concise.GuardedModulusDraft.guarded_logarithm",
+      "required": [
+        "Concise.GuardedModulusDraft.overlap_modulus",
+        "Concise.LogDomainDraft.pair_log_domain_iff",
+        "Real.log_rpow"
+      ],
+      "forbidden": [
+        "Concise.RadialLogReadouts.radial_contrast_pair",
+        "Concise.RadialLogReadouts.radial_geodesic_readouts",
+        "Concise.RadialLogReadouts.compact_log_readout",
+        "Concise.RadialLogReadouts.noncompact_log_readout"
+      ]
+    },
+    {
+      "root": "Concise.GuardedModulusDraft.source_guarded_log_pair",
+      "required": [
+        "Concise.GuardedModulusDraft.guarded_logarithm",
+        "Concise.LogDomainDraft.noncompact_denominator_nonzero",
+        "Concise.SignedMetricReadout.noncompact_metric_readout"
+      ],
+      "forbidden": [
+        "Concise.RadialLogReadouts.radial_contrast_pair",
+        "Concise.RadialLogReadouts.radial_geodesic_readouts",
+        "Concise.RadialLogReadouts.compact_log_readout",
+        "Concise.RadialLogReadouts.noncompact_log_readout"
+      ]
+    }
+  ]
+}

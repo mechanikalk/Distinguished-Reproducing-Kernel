@@ -1,0 +1,41 @@
+{
+  "status": "passed-independent-source-scope-review",
+  "unresolved": [],
+  "review_helper_sha256": "ce1b13ed3e61d9108f5805b343bd04180116047d9b8d1b9ce9c2308b08014e19",
+  "prior_four_module_review": {
+    "path": "verification/work-native-expansion-integration/mapping/next-joint-logic-review/source-scope-review.json",
+    "sha256": "6136531ee2bed339938d893559f1b618eaf226a1170fbf96478db63362098ea9"
+  },
+  "modules": {
+    "NativeJointProofChecks": {
+      "source_sha256": "db4b27715266fd0ce4242c9193245054a99c9fb563dde77f0eb7a463ccb48ab7",
+      "artifact_sha256": "e332862e893e0e1de2c23753530b165f18ff62def48b662927829f3cacc584bc",
+      "strict_result": "verification/work-native-joint-specification/logic/proofchecks-build-1/result.json",
+      "result_sha256": "406856d0defba63f16d6167f1ed555c7fa141c19ad80bac56da1396f61c061b5",
+      "inputs_sha256": "1e9c33153ba335f649e58bb3bf89f6ddd4ba8b2437b8f231ec0f32a0eb04c05d",
+      "historical_nonproof_input_changes": [],
+      "seconds": 0.3422659579991887
+    },
+    "NativeJointProofCodecs": {
+      "source_sha256": "3c1500398ad89c601322d14f063575ef224d21f63d44d6f5d557a6c06f7c7175",
+      "artifact_sha256": "dee27e9edbb63df3a3565f9b4d871604f99d2d938f13bf69e42f4278c1a4bbb5",
+      "strict_result": "verification/work-native-joint-specification/logic/proofcodecs-build-3/result.json",
+      "result_sha256": "2489a92b4f78149ecd31c2cab000b36db209c023fa1d0ec01d119d53f1f9096a",
+      "inputs_sha256": "d42a7275f65cd3c06c24dbecbac33cc4d705a4cf3f0d57a90bc15537095aaba6",
+      "historical_nonproof_input_changes": [],
+      "seconds": 0.5301390420027019
+    }
+  },
+  "findings": [
+    "All21 raw tags and every payload field are serialized through a structural Wire term; numeric tags15 through20 are variable payloads, not out-of-range base16 token digits.",
+    "Proof numeral header uses two legal14 token tags; inherited generic bounded prefix codecs reject malformed or trailing payload.",
+    "Unconditional all-proof wire and numeral roundtrip plus injectivity hold, not just tests on selected proofs.",
+    "rawCheck decodes both actual proof and formula then runs the generic logical checker; arbitrary accepted numerals entail RawHolds for the actual decoded formula.",
+    "Twelve proof-check theorems exercise exact scope, capture rejection, beta and function extensionality; no_closed_index_witness is a generic PEmpty countermodel, not a finite test."
+  ],
+  "remaining_boundary": "No native proof of the geometric joint sentence, no model algebraic laws, no computation rule tags in this frozen six-module checker. Fresh all-owned AX audit is separate and not claimed here.",
+  "historical_failed_codec_attempts_preserved": [
+    "proofcodecs-build-1",
+    "proofcodecs-build-2"
+  ]
+}

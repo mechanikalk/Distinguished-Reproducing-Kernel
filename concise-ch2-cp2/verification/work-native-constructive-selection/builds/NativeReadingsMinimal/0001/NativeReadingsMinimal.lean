@@ -1,0 +1,47 @@
+import NativeSevenReadings
+import NativeDimensionOmissions
+
+/-! Within these seven readings, every single omission permits a fixed
+assignment and a chart that agree on the remaining six but fail to agree
+everywhere. Minimality here is under inclusion. -/
+set_option genInjectivity false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 6000
+namespace Concise.NativeReadingsMinimal
+open NativeIncidenceClaims
+open NativeSelection (Vec)
+open NativeRelationSelection (Relation orthogonal)
+open NativeIncidence (line)
+open NativeDirectUpdate (Fixed)
+open NativeIndependentChecks
+open NativeGeometricClaims (Represents)
+open NativeConstructiveBridge (Seven seven_iff)
+variable {m : Nat} {u v : Vec m} {P : Relation m} {b : Nat → Bool}
+
+def slots : List Nat := [11,12,15,25,3,0,2]
+
+def Agrees (xs : List Nat) (u v : Vec m) (P : Relation m) (b : Nat → Bool) :=
+  ∀ j, j ∈ xs → (b j=true ↔ holds u v P j)
+
+theorem sufficient (hf : Fixed b) : Agrees slots u v P b ↔ Represents u v P b := by
+  constructor
+  · intro h
+    exact (seven_iff hf).mp ⟨⟨h 11 (by decide),h 12 (by decide),h 15 (by decide),
+      h 25 (by decide),h 3 (by decide)⟩,h 0 (by decide),h 2 (by decide)⟩
+  · exact fun h j _ => h j
+
+def Omission (i : Nat) := ∃ (m : Nat) (u v : Vec m) (P : Relation m) (b : Nat → Bool),
+  Fixed b ∧ ∀ j, j ∈ slots → ((b j=true ↔ holds u v P j) ↔ j≠i)
+
+private theorem missing11 : Omission 11 := by
+  obtain ⟨u,v,P,hm,hr,hl⟩ := NativeDimensionOmissions.one
+  have hz : ¬ ∀ t, orthogonal (line u v t) u := fun h => hl (h 1)
+  change holds u v P 0 at hm
+  change holds u v P 2 at hr
+  change ¬ holds u v P 3 at hl
+  change ¬ holds u v P 25 at hz
+  refine ⟨1,u,v,P,withoutA,fixedA,?_⟩
+  simp [slots,or_imp,forall_and,hm,hr,hl,hz]
+  all_goals decide
+
+end Concise.NativeReadingsMinimal

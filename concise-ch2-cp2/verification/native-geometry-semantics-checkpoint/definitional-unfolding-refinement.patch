@@ -1,0 +1,13 @@
+--- initial/NativeQuadranceMeaning.lean
++++ final/NativeQuadranceMeaning.lean
+@@ -53,7 +53,9 @@
+ 
+ theorem discarded_meaning (compact : Bool) (ρ : Nat → ℂ) :
+     evalVec ρ (discarded compact) = QuadranceSpread.discarded compact (evalVec ρ x) (evalVec ρ p) := by
+-  rw [QuadranceSpread.discarded,← retained_meaning]
++  change evalVec ρ (discarded compact) =
++    evalVec ρ x - QuadranceSpread.projected compact (evalVec ρ x) (evalVec ρ p)
++  rw [← retained_meaning]
+   change ![evalTerm ρ x.1 + -(evalTerm ρ (retained compact).1),
+     evalTerm ρ x.2.1 + -(evalTerm ρ (retained compact).2.1),
+     evalTerm ρ x.2.2 + -(evalTerm ρ (retained compact).2.2)] = _

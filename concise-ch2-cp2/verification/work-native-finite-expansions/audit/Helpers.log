@@ -1,0 +1,13 @@
+theorem Drk.FPL.KernelSectionTransport.pullback._proof_1.{u_1} : ∀ {n : Type u_1} [inst : Fintype n] (U : Matrix n n ℂ)
+  (x x_1 : (n → ℂ) → ℂ),
+  (fun z => (x + x_1) (U.conjTranspose.mulVec z)) = fun z => (x + x_1) (U.conjTranspose.mulVec z) :=
+fun {n} [Fintype n] U x x_1 => rfl
+theorem Drk.FPL.KernelSectionTransport.pullback._proof_2.{u_1} : ∀ {n : Type u_1} [inst : Fintype n] (U : Matrix n n ℂ)
+  (x : ℂ) (x_1 : (n → ℂ) → ℂ),
+  (fun z => (x • x_1) (U.conjTranspose.mulVec z)) = fun z => (x • x_1) (U.conjTranspose.mulVec z) :=
+fun {n} [Fintype n] U x x_1 => rfl
+theorem Drk.FPL.ReproductiveSpecificationSymmetry.Specification._proof_1 : NeZero (1 + 1) :=
+Nat.instNeZeroSucc
+Drk.FPL.GeneratedSectionPresentations.expansion_nonempty (compact : Bool)
+  (f : ↥(Drk.FPL.GlobalReturnSuccessor.sectionSpan compact)) :
+  Nonempty (Drk.FPL.GeneratedSectionPresentations.Expansion compact f)

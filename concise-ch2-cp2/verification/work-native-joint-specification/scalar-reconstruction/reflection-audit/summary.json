@@ -1,0 +1,172 @@
+{
+  "status": "passed",
+  "owned_count": 56,
+  "owned_theorems": 33,
+  "graph_nodes": 15351,
+  "complete_union_edges": 239998,
+  "audit_result_sha256": "a7f8d3fda22312304db2df7ef8602991961e8057cabaa4c16cf93bc0dedb3a2b",
+  "audit_inputs_sha256": "11ff60ca410778832a287f104be88b0e8ea703d9bcbda214ef3c0fa1712b4a49",
+  "actual_imported_modules": 5355,
+  "sidecar_present_count": 21272,
+  "sidecar_absent_count": 148,
+  "modules": {
+    "NativeJointOperatorFieldBoundary": {
+      "owners": 5,
+      "theorems": 4,
+      "axiom_distribution": {
+        "propext,Quot.sound": 2,
+        "propext": 3
+      }
+    },
+    "NativeJointOperatorReflectionCore": {
+      "owners": 30,
+      "theorems": 13,
+      "axiom_distribution": {
+        "[]": 30
+      }
+    },
+    "NativeJointOperatorReflectionMeaning": {
+      "owners": 11,
+      "theorems": 7,
+      "axiom_distribution": {
+        "propext,Classical.choice,Quot.sound": 10,
+        "[]": 1
+      }
+    },
+    "NativeJointOperatorReflectionQuotient": {
+      "owners": 10,
+      "theorems": 9,
+      "axiom_distribution": {
+        "Quot.sound": 10
+      }
+    }
+  },
+  "routes": {
+    "Concise.NativeJointOperatorReflectionCore.conjugate_respects": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_action",
+        "Concise.NativeJointOperatorReflectionCore.Reflection.anti_commute"
+      ],
+      "axioms": [],
+      "dependency_count": 65
+    },
+    "Concise.NativeJointOperatorReflectionCore.conjugate_involutive": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_action",
+        "Concise.NativeJointOperatorReflectionCore.Reflection.involutive"
+      ],
+      "axioms": [],
+      "dependency_count": 65
+    },
+    "Concise.NativeJointOperatorReflectionQuotient.star": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_respects"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "dependency_count": 91
+    },
+    "Concise.NativeJointOperatorReflectionQuotient.star_action": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_action"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "dependency_count": 100
+    },
+    "Concise.NativeJointOperatorReflectionQuotient.star_involutive": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_involutive"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "dependency_count": 96
+    },
+    "Concise.NativeJointOperatorReflectionQuotient.star_mul": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_mul",
+        "Concise.NativeJointOperatorReflectionCore.conjugate_respects"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "dependency_count": 105
+    },
+    "Concise.NativeJointOperatorReflectionQuotient.star_imag": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionCore.conjugate_imag"
+      ],
+      "axioms": [
+        "Quot.sound"
+      ],
+      "dependency_count": 97
+    },
+    "Concise.NativeJointOperatorReflectionMeaning.actual_reflection_anticommutes": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionMeaning.actualReflection",
+        "Concise.NativeJointOperatorReflectionMeaning.pointReflection"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "dependency_count": 15250
+    },
+    "Concise.NativeJointOperatorReflectionMeaning.operator_conjugate_action": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionQuotient.star_action",
+        "Concise.NativeJointOperatorReflectionMeaning.actualReflection",
+        "Concise.NativeJointOperatorScalarsMeaning.actualQuarterTurn",
+        "Concise.NativeJointQuarterTurnMeaning.square",
+        "Concise.NativeJointQuarterTurnMeaning.additive"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "dependency_count": 15292
+    },
+    "Concise.NativeJointOperatorReflectionMeaning.operator_conjugate_imag": {
+      "required_present": [
+        "Concise.NativeJointOperatorReflectionQuotient.star_imag",
+        "Concise.NativeJointOperatorReflectionMeaning.actualReflection"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "dependency_count": 15295
+    },
+    "Concise.NativeJointOperatorFieldBoundary.quotient_two_has_no_inverse": {
+      "required_present": [
+        "Concise.NativeJointOperatorScalarsCounterexample.two_has_no_generated_inverse",
+        "Concise.NativeJointOperatorScalarsCounterexample.doubling_has_no_right_inverse"
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "dependency_count": 1401
+    },
+    "Concise.NativeJointOperatorFieldBoundary.nonzero_nonunit_exists": {
+      "required_present": [
+        "Concise.NativeJointOperatorFieldBoundary.quotient_two_ne_zero",
+        "Concise.NativeJointOperatorFieldBoundary.quotient_two_has_no_inverse"
+      ],
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "dependency_count": 1405
+    }
+  },
+  "scope": "Conjugation is constructed by reflecting generated point actions (KAK). Additive involutive K with KJ=-JK suffices to descend conjugation to the actual operator quotient and derive all star-ring laws. Exact companion K(x,y)=(x,-y) bridge proved, retaining ComplexInterpretation and point-group premises. Separate actual quotient countermodel contains nonzero2 with no inverse. No field/completeness, removal of point laws, or root-of-minus-one theorem in the original scalar syntax is claimed.",
+  "main_written": false,
+  "original_written": false
+}

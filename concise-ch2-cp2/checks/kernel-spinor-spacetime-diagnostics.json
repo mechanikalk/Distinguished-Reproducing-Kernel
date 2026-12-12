@@ -1,0 +1,141 @@
+{
+  "status": "all exact component checks passed; fixed-kernel soldering obstructed, moving-frame Wick route locally compatible",
+  "evidence_category": "Exact finite rational diagnostics plus separately stated mathematical deductions; no new Lean proof",
+  "checks": {
+    "abstract_boost_moves_time": 1,
+    "abstract_lorentz_boost": 1,
+    "actual_frame_transport": 3,
+    "actual_generator_regeneration": 3,
+    "actual_quarter_square": 3,
+    "actual_return_fixes_timelike_identity": 3,
+    "actual_return_two_real_planes": 1,
+    "actual_update_not_zero_mode_heat": 1,
+    "all_compact_section_degrees": 12,
+    "bilinear_minkowski_invariance": 3,
+    "bilinear_return_square": 3,
+    "canonical_spin_generator_square": 3,
+    "canonical_spin_return": 3,
+    "carried_frame_unitary": 3,
+    "ch2_boost_chart_factor_retained": 1,
+    "ch2_boost_not_fiber_lorentz_boost": 1,
+    "ch2_boost_riemannian_tangent_transport": 1,
+    "compact_kernel_rank": 1,
+    "complete_cubic_expansion": 100,
+    "distinct_covariant_time_choices": 3,
+    "exact_kernel_return": 12,
+    "fixed_linear_soldering_nullity_zero": 3,
+    "kernel_metric_covariance": 12,
+    "linear_lorentz_boost_changes_scalar_kernel": 2,
+    "lorentz_flip_breaks_original_hermitian_compatibility": 1,
+    "moving_soldering_covariance": 3,
+    "moving_soldering_metric": 3,
+    "moving_soldering_nondegenerate": 3,
+    "original_complex_rotation_preserves_positive_metric": 1,
+    "scalar_spinor_component_fixed": 3,
+    "separate_plane_continuation_changes_actual_quadratic": 1,
+    "separate_plane_continuation_lorentz_algebra": 1,
+    "separate_plane_continuation_real": 1,
+    "state_lorentz_metric_covariance": 24,
+    "state_lorentz_metric_volume": 24,
+    "whole_complex_line_flip_has_split_signature": 1,
+    "wick_actual_return_complex_orthogonal": 1,
+    "wick_actual_return_mixed_real_imaginary": 1,
+    "wick_actual_return_not_real_lorentz": 1,
+    "wick_one_axis_lorentz_form": 1,
+    "wick_uses_bilinear_not_hermitian_form": 1,
+    "zero_mode_has_no_odd_doublet": 1,
+    "zero_mode_vector_bilinear_vanishes": 4
+  },
+  "total_checks": 255,
+  "computed_results": {
+    "compact_kernel_rank": 10,
+    "compact_su2_degrees": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compact_su2_dimensions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "canonical_spinor_fiber_dimensions": [
+      1,
+      2,
+      1
+    ],
+    "fixed_soldering_linear_system_ranks": [
+      16,
+      16,
+      16
+    ],
+    "fixed_soldering_unknown_count": 16,
+    "moving_soldering_rank": 4
+  },
+  "general_deductions": [
+    {
+      "claim": "No fixed real-linear soldering intertwines this tangent quarter and its Hermitian bilinear action",
+      "proof": "Q^2=-I, whereas Ad_Q^2=Ad_{-I}=I. If E Q=Ad_Q E, then -E=E, hence E=0 over R.",
+      "scope": "Fixed map at the same fiber, including a kernel-only natural soldering at the fixed origin. Does NOT exclude e_{Sigma'} Q=Ad_Q e_Sigma for moving states."
+    },
+    {
+      "claim": "No fixed Lorentzian form on the tangent carrier is invariant under Q",
+      "proof": "Q-invariance and Q^2=-I give g(v,Qv)=0 and g(Qv,Qv)=g(v,v). A timelike v would give two orthogonal timelike directions. Thus the positive and negative indices are even."
+    },
+    {
+      "claim": "Dirac zero modes do not supply the odd spinor doublet",
+      "analytic_input": "For the canonical Spin-c operator twisted by O(3), H^(0,q)(CP2,O(3))=0 for q>0, so every zero mode is locally (f,0,0,0).",
+      "deduction": "P_odd psi=0 and psi* gamma_a psi=0 for the Euclidean Clifford vector current. This is not a statement about a separately postulated Lorentz Dirac current or derivative bilinears."
+    },
+    {
+      "claim": "A carried nonzero direction gives a local Lorentzian candidate with the same absolute metric volume",
+      "formula": "gamma_N=2 G(N,.) tensor G(N,.)/G(N,N)-G",
+      "proof": "In a G-orthonormal frame beginning with N/||N||, gamma=diag(1,-1,-1,-1). Under simultaneous transport of G and N it is covariant. det(gamma)=-det(G).",
+      "scope": "An interpretation of carried state content. Selection of the timelike direction and a spacetime field is unproved. The choices N=nu and N=mu both pass covariance but disagree; this is not a counterexample to full DRK uniqueness."
+    },
+    {
+      "claim": "The maintained Riemannian connection is not the new Lorentzian metric connection",
+      "proof": "Writing n=N/||N|| and alpha=G(n,.), nabla^G gamma=2[(nabla alpha) tensor alpha+alpha tensor (nabla alpha)]. Contracting with n shows vanishing iff nabla^G n=0. A parallel nonzero n implies Ric_G(n,n)=0, contradicting Ric_G=lambda G with lambda nonzero on CH2/CP2.",
+      "scope": "For a smooth unit direction on an open set with the standard nonzero-curvature metric. A new Levi-Civita/spin connection must be constructed from the Lorentzian candidate; it is not D3's existing connection."
+    },
+    {
+      "claim": "CP2 cannot itself be a smooth globally Lorentzian spacetime",
+      "proof": "Its cells have dimensions 0,2,4, so chi(CP2)=3. A closed manifold carrying a Lorentzian metric has chi=0 (use its time-orientation double cover and Poincare-Hopf).",
+      "scope": "Does not exclude an open patch, a different emergent base, or a Lorentzian metric on the pullback tangent bundle over a space of carried frames. That pullback is not the tangent bundle of the higher-dimensional frame space."
+    }
+  ],
+  "operator_bridge": {
+    "status": "analytic compatibility, not generator equality",
+    "argument": "The quarter action is a holomorphic isometry with its induced unitary O(3) lift. Naturality of dbar and unitarity give U D3 = D3 U and preservation of ker(D3). On that kernel exp(-t D3^2)=I, whereas the actual orbital quarter acts nontrivially on degree-one monomials. Thus D3 and its heat flow do not generate the actual successor."
+  },
+  "wick_rotation_test": {
+    "local_result": "In a real G-orthonormal tangent frame, W=diag(i,1,1,1) gives W^T W=diag(-1,1,1,1). Its real orthogonal frame group is O(1,3), with oriented subgroup SO(1,3). This is the negative of the earlier gamma_N convention and has the same Lorentz group.",
+    "complex_structure_distinction": "Multiplication by the original complex structure J preserves the positive metric. Changing the sign of one entire complex line gives signature (2,2). A one-real-axis Lorentz flip is not compatible with the original Kahler Hermitian structure.",
+    "same_action_test": "For the actual real quarter Q, W^-1 Q W preserves the complexified Lorentz form but has both real and imaginary entries. No nonzero common scalar makes it real. Continuing the angle in just one of Q's two real rotation planes yields a real Lorentz generator but changes its Q^2=-I identity.",
+    "moving_state_escape": "The state-dependent flip gamma_N is covariant when N moves with Q. The transformation relates different metrics gamma_Sigma and gamma_Sigma', rather than preserving a single fixed gamma. This passes the existing local return-covariance test without identifying the original quarter with a Lorentz boost.",
+    "global_scope": "A choice of a smooth time line on all of CP2 is obstructed by chi=3. A changing real slice, an open region, or a different emergent base must be distinguished from globally changing signature on the same compact manifold."
+  },
+  "open_obligations": [
+    "Select a physical time direction, or another causal structure, from the same full DRK event; covariance alone does not select it.",
+    "Construct a four-dimensional event manifold and a smooth carried-state field, with a globally nondegenerate soldering on that manifold.",
+    "Relate the Lorentzian Levi-Civita/spin connection to the actual recursive dynamics; the canonical compact Dirac connection is different.",
+    "Derive dynamics for that metric and any Einstein-like field equation from the actual update or an independently justified action."
+  ],
+  "local_sources": [
+    "Drk/Papers/NoFreeParameters/CarriedAnchorFrame.lean",
+    "Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean",
+    "Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean",
+    "Drk/Papers/NoFreeParameters/HyperbolicBoost.lean",
+    "../papers/ch2-cp2-common-origin/tex/quantum-kernel.tex",
+    "../papers/ch2-cp2-common-origin/tex/dirac-and-paths.tex",
+    "papers/no-free-parameters/revisions/boost-exploration-v1.tex"
+  ],
+  "external_sources": [
+    "https://web.math.ucsb.edu/~dai/book.pdf",
+    "https://gigda.ugr.es/sanchezm/pdf/B_Libro%20Apuntes%20Lorentz.pdf",
+    "https://arxiv.org/abs/1510.07365",
+    "https://arxiv.org/abs/1702.05572"
+  ]
+}

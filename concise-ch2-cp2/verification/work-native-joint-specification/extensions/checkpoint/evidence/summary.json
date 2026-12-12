@@ -1,0 +1,86 @@
+{
+  "status": "strict-compiled-private-extensible-prototype",
+  "modules": {
+    "NativeJointExtensible": {
+      "source_sha256": "9e25025a9cbc975ce25b50839985c56b4b1936c2c223ef8171ca58427096bce4",
+      "artifact_sha256": "452c72de26cc464ace7cb7e91da0e6289bc85322a05399b90d6c1ed1eed95d44",
+      "result_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/derivation-build-3/result.json",
+      "result_sha256": "e1c8f7a461a9940469c4afe95c0d5f63b17ce00c86801cbc7df19cbabe2b12d9",
+      "inputs_sha256": "ad01555274b57e857a881da64fe56bb1ad1560f264fb7022149ece337379ba38"
+    },
+    "NativeJointExtensibleChecker": {
+      "source_sha256": "f8fe70438e93bcc2bcdb056586d69356a23c251e77d2749f4ea9d55c1cdd7729",
+      "artifact_sha256": "83be49110209cd075f05aa74f9e23fd457624d5de79d45585cbf03be3ee24c05",
+      "result_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/checker-build-6/result.json",
+      "result_sha256": "5ad89bdc93e4683ab0367d0ccdb212c2870ab3b2a77238c6a4fa9ba88b21a23f",
+      "inputs_sha256": "ae5ca51006679a9f7d3b1ef10a0c6c7a281e19eaeb25b70459e14a8bdf28af77"
+    },
+    "NativeJointExtensibleChecks": {
+      "source_sha256": "f9635e5895fa69f063ff5c3972e661da35f339c504e13205ea0f2b2c8eacbf94",
+      "artifact_sha256": "5bd1df23018990434004cb17b5fa0575d56ac58c46c7f708f590eace9c5b32d5",
+      "result_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/extensions/checks-build-1/result.json",
+      "result_sha256": "258b4cc4eca659823edf26695ef29e9699828a5cb0bcac0fb93b577895f74b65",
+      "inputs_sha256": "47525b8f3cb2ca18991643d83e846baa80717a65d5ce354b46a15757f04078d3"
+    }
+  },
+  "all22_logical_constructor_types_literal_preserved_mod_parameter": true,
+  "all21_raw_tag_payload_types_literal_preserved_mod_parameter": true,
+  "logical_constructor_names": [
+    "hyp",
+    "weaken",
+    "truth",
+    "absurd",
+    "conjIntro",
+    "conjLeft",
+    "conjRight",
+    "impIntro",
+    "impElim",
+    "allIntro",
+    "allElim",
+    "exIntro",
+    "exElim",
+    "eqRefl",
+    "eqSymm",
+    "eqTrans",
+    "eqSubst",
+    "beta",
+    "fstPair",
+    "sndPair",
+    "prodExt",
+    "funExt"
+  ],
+  "fixed_logic_source_sha256": {
+    "NativeJointDecidable.lean": "f5ac3f79c7f67ab3504df7b4a826009da03bd9c42263d045711f858e992a82ff",
+    "NativeJointDerivation.lean": "8c767529410c15ccf2e04b860a99686bad8edc8c0cf234023051bdacf3911d42",
+    "NativeJointProofChecks.lean": "db4b27715266fd0ce4242c9193245054a99c9fb563dde77f0eb7a463ccb48ab7",
+    "NativeJointSubstitution.lean": "e2aff5c5ffd5a6eedaed4f0c9a580739043651925355d635dafcc355dddd7491",
+    "NativeJointProofCodecs.lean": "3c1500398ad89c601322d14f063575ef224d21f63d44d6f5d557a6c06f7c7175",
+    "NativeJointProofChecker.lean": "af0598123287ba42abb2c01ebb6011f1862ea67f3a965c2fd45a622f99050dbe"
+  },
+  "interfaces": {
+    "RuleInference": "RuleCode : Type; (\u0393 : List Ty) \u2192 List (TypedFormula \u0393) \u2192 RuleCode \u2192 Option (TypedFormula \u0393)",
+    "RuleSound": "For a specified ScalarOps/Index model, every successful inferred formula holds under every environment satisfying the supplied current hypotheses.",
+    "checkTyped": "inferRule \u2192 \u0393 \u2192 \u0394 \u2192 targetTypedFormula \u2192 Proof RuleCode \u2192 Option (Derivation inferRule \u0393 \u0394 target)",
+    "check": "inferRule \u2192 Proof RuleCode \u2192 rawFormula \u2192 Bool",
+    "check_sound": "RuleSound ops inferRule \u2192 check inferRule proof formula = true \u2192 RawHolds ops nil formula"
+  },
+  "scope": [
+    "Every nested logical branch recursively uses the same inference procedure at its actual shifted binder/hypothesis context.",
+    "Rule leaves store only RuleCode and receive no arbitrary semantic theorem. Exact inference equality and exact formula equality govern acceptance.",
+    "No model-specific algebraic rules or full joint certificate is supplied. RuleSound is an explicit theorem obligation for each future rule system.",
+    "RuleCode is small Type syntax, compatible with future finite/numeric certificate codes; scalar and index model universes remain general.",
+    "Separate fixtureRules are truth/hypothesis inference only; malformed target, missing hypotheses, nested capture and escaping witnesses are rejected.",
+    "Unsound inference fixture accepts falsity but is formally proved to have no RuleSound witness, making the conditional contract explicit."
+  ],
+  "failed_attempts": [
+    "checker-build-1",
+    "checker-build-2",
+    "checker-build-3",
+    "checker-build-4",
+    "checker-build-5"
+  ],
+  "failure_scope": "Universe-polymorphic RuleCode elaboration probes; final syntax codes use Type. Earlier sources/results/logs remain preserved. The first draft generator prepare.py is historical, not the final source authority.",
+  "all_owned_axiom_audit": "pending; no AX[] claim",
+  "main_sources_modified": false,
+  "independent_review": "pending"
+}

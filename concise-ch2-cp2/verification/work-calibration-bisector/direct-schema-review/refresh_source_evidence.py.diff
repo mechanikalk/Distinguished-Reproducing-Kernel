@@ -1,0 +1,44 @@
+--- /Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/empty-inverse-finalizer/refresh_source_evidence.py
++++ /Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-calibration-bisector/mapping/schema-correction/refresh_source_evidence.py
+@@ -14,6 +14,8 @@
+ import hashlib
+ import json
+ import re
++from correction_guards import ROOT as CORRECTION_ROOT, verify_predecessors, check_correction_review
++from correction_guards import check_original_snapshot, check_metadata_adjustment
+ 
+ ROOT = Path('/Users/socrates/projects/physics/fpl/concise-ch2-cp2')
+ REPORT = 'verification/concise-audit.json'
+@@ -71,6 +73,7 @@
+ 
+ 
+ def prepare():
++    verify_predecessors()
+     report_path, ledger_path = ROOT / REPORT, ROOT / LEDGER
+     report, before = read(report_path), read(ledger_path)
+     report_hash, ledger_hash = sha(report_path), sha(ledger_path)
+@@ -81,8 +84,11 @@
+     require(sha(ROOT / 'scripts/check_concise.py') == report['audit_script_sha256'], 'Stale audit script')
+     for path, digest in report['audit_helpers_sha256'].items():
+         require(sha(ROOT / path) == digest, 'Stale audit helper: ' + path)
+-    require(report['original_snapshot']['unchanged'] and report['copied_drk_snapshot']['unchanged'],
+-            'Original and copied Drk preservation must pass')
++    require(ROOT == CORRECTION_ROOT and len(current) == 111, 'Wrong reviewed source cohort')
++    check_original_snapshot(report, ROOT)
++    adjustment_path = ROOT / 'verification/work-calibration-bisector/metadata-audit-adjustment.json'
++    check_metadata_adjustment(report, ROOT,
++        {'path': str(adjustment_path.relative_to(ROOT)), 'sha256': sha(adjustment_path)}, current)
+     require(set(report['axiom_union']) <= ALLOWED_AXIOMS and
+             set(report['owned_declaration_audit']['axiom_union']) <= ALLOWED_AXIOMS,
+             'Unreviewed main axiom dependency')
+@@ -263,8 +269,10 @@
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--apply', action='store_true')
++    parser.add_argument('--correction-review-sha256', required=True)
+     parser.add_argument('--show-changes', action='store_true')
+     args = parser.parse_args()
++    check_correction_review(args.correction_review_sha256)
+     path, ledger, summary, updates = prepare()
+     if args.apply:
+         path.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + '\n')

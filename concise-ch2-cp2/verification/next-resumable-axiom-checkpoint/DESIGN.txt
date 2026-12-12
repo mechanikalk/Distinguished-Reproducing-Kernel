@@ -1,0 +1,81 @@
+Unapplied resumable public-axiom audit prototype
+
+Scope
+This directory is independent of the current main checker, proof sources and reports.
+It does not claim a new full audit. The full plan covers all 2,848 compiled public
+Concise theorems and is inventory-only / execution_authorized=false. Executed
+checks use three explicitly labelled sample theorems. No future Nat-order source
+is imported or counted. None of this removes Mathlib or foundational axioms.
+
+Transport and persistence
+Lean run_cmd buffers IO.getStdout even after flush, so merely streaming a Python
+subprocess pipe does not work. The direct /dev/stdout probe was denied. These
+failed attempts are preserved. The verified transport therefore uses private
+filesystem events rather than stdout or stdin.
+
+One worker imports Concise and Lean once per resume. The worker computes the same
+public inventory predicate used by check_concise.py, verifies the requested full
+inventory exactly, and builds the existing memo graph for the pending roots. For
+each pending theorem it runs Lean.collectAxioms (not a substitute collector),
+sorts by Name.lt, compares the exact memo set, writes one private JSON event
+through a temporary file plus atomic rename, then waits for an ACK. Python polls
+these sequential event files, validates each record, and writes a new
+record file via write/flush/fsync/atomic rename/directory fsync, and only then
+acknowledges it using a private atomic acknowledgement file. The worker waits
+up to 30 seconds for each acknowledgement. Python never accumulates the entire query output in memory.
+
+A process or session interruption loses at most an uncommitted theorem query.
+The next run checks every completed record and requests only missing names.
+Interrupted temporary files never count. A truncated/corrupt final record fails
+closed; it is not silently treated as complete. A lock prevents concurrent state
+writers. An interruption after the last durable record but before the terminal
+marker is recoverable: one worker import verifies the inventory and returns a
+zero-query completion marker, without repeating accepted theorem queries.
+
+Bindings and trust
+Both plans bind the complete inventory, selection and scope; the exact Lean path;
+Lean version and git hash; checker, exporter and worker/runner/store source hashes;
+all 111 proof sources; package metadata; Lean executable/shared libraries and
+collector source; and every imported .olean plus existing .olean.private/.server.
+This cohort includes 5,853 imported modules. The runner hashes all pinned files
+before every launch/resume and again after the process, checks resolved paths and
+fresh compiled inventory, and rejects any mismatch. Prior plans are preserved.
+Records carry the complete binding digest, exact theorem name, both independently
+obtained axiom arrays, equality flag and a canonical-content checksum. The state
+manifest must equal the plan exactly. Checksums detect corruption, not adversarial
+forgery by someone able to rewrite code and hashes. Like the current audit, this
+assumes normal trusted local filesystem/toolchain operation; it is not a signed
+remote attestation system. Python and the operating system remain trusted host
+components, as in the current checker. It cannot detect an adversary restoring bytes between
+observations. Durable artifacts are hash-bound rather than filesystem-immutable.
+
+Audit semantics preservation
+Lean/Elab/Print.lean:237-242 implements #print axioms by calling collectAxioms and
+sorting the resulting display by Name.lt. Worker.lean calls that very same
+function in the checked imported environment and transports the name/array
+without parsing a human-formatted message. Its direct/buildGraph/collectAll/sorted
+memo definitions are byte-identical extracts from the existing exporter; only
+the enclosing namespace differs. The public inventory predicate is identical.
+The Python allowed-axiom set and core prefixes are extracted from the current
+checker, and the same empty-core and allowed-set guards remain. Full-scope
+completion requires exact selected==full inventory and exact durable coverage;
+partial sample completion has a different explicit status. No query is replaced
+by a memo result: every accepted theorem record includes its built-in query and
+fresh same-worker memo agreement. Previously accepted built-in results may be
+reused only for the identical hash-bound cohort. Such reports must say resumable
+cohort-bound queries, not all queried anew in the final invocation.
+
+Future integration boundary (not applied)
+Replace only the monolithic #print-axioms transport in check_concise.py, after the
+existing build/signature checks. Obtain full compiled inventory, create/reuse a
+cohort-bound state, run the worker for pending names, and return the same
+axiom_reports mapping, theorem_count, union and core counts. Keep the existing
+separate all-owned exporter, all-nine-kind built-in samples, public/memo agreement,
+route exclusions, statement-only checks, source snapshot guards and final hashes.
+The current full-owned and imported dependency audits must not be narrowed.
+Do not publish a passed main report from this public-sweep result alone.
+
+The prototype currently rejects an invalid state rather than repairing it. A
+future repair command would have to preserve rejected evidence and explicitly
+requery affected names. Test plans and checksum fixtures do not provide theorem
+axiom evidence. Actual sample records come exclusively from the Lean worker.

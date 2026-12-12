@@ -1,0 +1,36 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeRealizedRotation.lean:42:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  k (l.send ?x)
+in the target expression
+  l.send (g (g (Classical.choose ⋯))) = l.send u
+
+X : Type
+Q : X → X → Prop
+l : Relabel orthogonal Q
+a b : Vec 2
+h : Frame Q (l.send a) (l.send b)
+hab : Frame orthogonal a b
+g : Vec 2 → Vec 2 := generator a b
+k : X → X := fun x => l.send (g (Classical.choose ⋯))
+carry : ∀ (x : Vec 2), l.send (g x) = k (l.send x)
+u : Vec 2
+⊢ l.send (g (g (Classical.choose ⋯))) = l.send u
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-intrinsic-incidence/NativeRealizedRotation.lean:58:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  k (l.send ?x)
+in the target expression
+  l.send (g (g (Classical.choose ⋯))) ≠ l.send a
+
+X : Type
+Q : X → X → Prop
+l : Relabel orthogonal Q
+a b : Vec 2
+h : Frame Q (l.send a) (l.send b)
+hab : Frame orthogonal a b
+g : Vec 2 → Vec 2 := generator a b
+k : X → X := fun x => l.send (g (Classical.choose ⋯))
+carry : ∀ (x : Vec 2), l.send (g x) = k (l.send x)
+four : ∀ (x : X), k (k (k (k x))) = x
+r : Relabel Q Q := { send := k, inj := ⋯, onto := ⋯, respects := ⋯ }
+⊢ l.send (g (g (Classical.choose ⋯))) ≠ l.send a
+'Concise.NativeIncidenceDiagram.chart_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.rotation_of_frame' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Concise.NativeIncidenceDiagram.readout_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

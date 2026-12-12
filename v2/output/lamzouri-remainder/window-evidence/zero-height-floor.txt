@@ -1,0 +1,352 @@
+Using the verified low zeros in the compact-dual prime window
+November 21, 2026
+
+Let Z(s)=zeta(s)L(s,chi_-4), let g be the project's even tilted-box
+packet of radius r=1/4, and let M(z)=integral exp(zt)g(t)dt. Use W
+and the prime sums of compact-prime-comparison.txt. Write
+    D_K(x)=2P_K(x)-P_K(2x),     D(x)=2S(x)-S(2x).
+P_K includes Gaussian prime powers. S includes the ordinary primes
+congruent to 1 modulo 4 with their weights 2log(p)W(p/x).
+
+Applying a floor in height
+--------------------------
+There is an independent qualitative floor in Lean.
+GaussianZeroOrdinateFloor.lean proves for each a>0 that some h>0
+excludes zeros of the actual product whenever a<=Re(s)<=1 and
+|Im(s)|<=h. Taking a=1/2 covers the right half of the strip.
+The proof obtains a zero-free neighborhood of each point of the real
+segment and uses compactness. It also handles the pole at 1. Its
+inputs are the real nonvanishing proofs of the two factors and
+mathlib. It supplies no numerical value for h.
+
+For an independent explicit floor on paper, take 1/2<=sigma<1 and
+|gamma|<=1/4. Both Dirichlet eta and beta have an Abel integral
+F(s)/s=integral_1^infty A(t)t^(-s-1)dt. Each A is the partial sum
+of the corresponding coefficients up to floor(t), takes values 0 and
+1, and is 1 on [1,2). The representation follows by partial summation
+for Re(s)>1 and continuation by absolute convergence of the integral
+for Re(s)>0. Up to t=64 one has |gamma log t|<=6 log(2)/4<pi/2,
+so the real integrand is nonnegative. On [1,2] the cosine is at least
+7/8 by cos(v)>=1-v²/2. This interval contributes at least
+(7/8) integral_1^2 t^(-2)dt=7/16. The absolute tail after 64 is at
+most integral_64^infty t^(-3/2)dt=1/4. Thus Re(F(s)/s)>=3/16.
+Since eta(s)=(1-2^(1-s))zeta(s), both factors of Z are nonzero
+there. Reflection for the Gaussian completion covers 0<sigma<1/2.
+This gives a two-sided open-strip floor |Im(s)|<=1/4 without tables.
+
+The first positive ordinate of a zero of Z is approximately 6.0209489.
+It belongs to the Dirichlet beta factor. There is a much larger height
+below which all the nontrivial zeros are known to lie on the line.
+Platt's Theorem 7.1 with primitive modulus q=4 verifies the beta factor
+through height 25,000,000. Platt and Trudgian's Theorem 1 covers zeta
+through height 3,000,175,332,800. Both factors are real under conjugation.
+The numerical instance below uses H=2^24=16,777,216, strictly inside
+both certified ranges. The ordinate computations are external inputs.
+https://arxiv.org/pdf/1305.3087#page=14
+https://arxiv.org/pdf/2004.09765#page=2
+https://www.lmfdb.org/L/1/2e2/4.3/r1/0/0
+https://www.lmfdb.org/L/1/2e2/4.3/r1/0/0/Reliability
+
+For the affine orbit itself the Riemann factor alone suffices. The
+existing mixedChartOrbit_isCompact_closure_iff theorem identifies
+compact closure at every fixed nonzero scale with Re(rho)=1/2.
+Together with the published zeta verification this gives compact
+orbit closure, including arbitrarily many iterations, for every
+nontrivial Riemann zero through the Platt--Trudgian height.
+Substituting Re(rho)=1/2 into mixedChartOrbit_radius,
+jointResponseCoefficient_eq and jointKernelDiagonal_eq gives
+squared chart radius 2, response coefficient 1 and kernel diagonal
+8 at each of those iterates.
+
+At a zero rho=beta+i gamma the separated explicit formula has term
+    -(2-2^rho) x^rho M(rho-1/2)^2
+in D_K. The bounded low-height terms cost only sqrt(x) because the
+certified zeros have beta=1/2. We estimate every higher term without
+assuming a value for beta beyond 0<beta<1.
+
+Height damping from the actual tilted boxes
+-------------------------------------------
+For j=1,2,... put h_j=2^(-j-3). For |Re z|<=1/2 either individual
+tilt factor of the transform at scale h is
+    sinh(h(1+z))/((1+z)sinh(h)), or its value at -z.
+For gamma=Im z nonzero, each has modulus <=2/(h |gamma|).
+Indeed |sinh(a+ib)|<=cosh(a), cosh(3/32)<2, sinh(h)>=h,
+and |1+z| and |1-z| are at least |gamma|. The product of the
+remaining paired factors is the transform of a probability measure
+on [-r,r], hence has modulus <=exp(r/2), and <=1 on the imaginary
+axis. Keeping k paired factors gives
+    |M(z)|² <= exp(r) 2^(2k(k+1)+16k) |gamma|^(-4k).
+For H=2^m and k>=1, the high part |gamma|>=H therefore satisfies
+    |M(z)|² <= exp(r) 2^(2k(k+1)+16k+(2-4k)m) |gamma|^(-2).
+Taking m=24 and k=19 gives exactly 2^(-712) in this formula.
+The bound uses the same packet at every x.
+
+An explicit zero-sum constant
+-----------------------------
+Let Xi(s)=s(s-1)pi^(-s)Gamma(s)Z(s). This is the entire
+order-one Gaussian completion with Xi(s)=Xi(1-s). At s=2 put
+    J=sum_rho Re(1/(2-rho)) = Xi'(2)/Xi(2).
+To see the equality, subtract the logarithmic derivatives of the
+Hadamard product at 2 and -1. The constant term and 1/rho terms
+cancel. Functional symmetry gives 2Xi'(2)/Xi(2) on the left.
+Taking real parts and reindexing the second part by rho -> 1-rho
+gives 2J on the right. The zero count O(T log T) ensures absolute
+convergence of both real-part series. All zeros count with multiplicity.
+The displayed completion gives
+    J=5/2-EulerGamma-log(pi)+Z'(2)/Z(2) < 5/2.
+The negative logarithmic derivative has nonnegative coefficients.
+For 0<beta<1 one has Re(1/(2-rho)) >= 1/(4+gamma²).
+In particular sum_(|gamma|>=1) |gamma|^(-2) <=5J <25/2.
+
+For an on-line zero, |M(i gamma)|²<=min(1,(32/|gamma|)^4) from
+the first pair h_1=1/16 and the probability bound. The value at
+gamma=0 is 1. Multiplying the last minimum by (4+gamma²) gives at
+most 1028, by splitting at |gamma|=32. Thus the sum of |M|² over
+the low zeros is <=1028 J<2570.
+
+On every height |2-2^rho|<=4. The low part contributes at most
+10280 sqrt(x). Using exp(r)<2 and the estimate for high ordinates,
+the high part contributes at most 100 times 2^(-712) x.
+For x>=4 the gamma tail for a single P_K(x) is bounded by
+sqrt(x)exp(-3(log x-1/2)/2)/(1-exp(-(log x-1/2))) <= 6/x.
+Its contribution to 2P_K(x)-P_K(2x) is <=15/x. Altogether
+    |D_K(x)| <= 10280 sqrt(x) + 100 * 2^(-712) x + 15/x    (x>=4).
+For 4<=x<=2^1424, one has 2^(-712)x<=sqrt(x). Put
+w_rho=Re(1/(2-rho)). After dividing by sqrt(x), each low summand
+is bounded by 4112 w_rho, and each high summand by 40 w_rho. Both
+parts share the single total weight J<5/2. Also 15/x<=2 sqrt(x).
+This gives the bound
+    |D_K(x)| <= 10282 sqrt(x)            (4<=x<=2^1424).
+The Lean theorem explicit_floor_finite_scale proves this assembly,
+given the two per-zero estimates, the total weight bound and the
+explicit formula remainder. TiltedPacketHeight.lean proves convergence
+and nonvanishing of the packet's infinite product on the strip and
+bounds its squared norm by 2^(-712)/|gamma|² above 2^24. Its
+identification with the Mellin integral of the physical W is now proved
+in ManuscriptSmoothWindow.lean for the whole closed strip.
+
+Using the full published common height improves this finite scale.
+At H=25,000,000 the bound for the actual infinite product is
+    |M(z)|² <= 2^(-790) / |Im(z)|²    (|Re(z)|<=1/2, |Im(z)|>=H).
+The Lean theorem boxResponse_height_twenty_five_million obtains this
+from the first 20 box pairs and bounds the product of all later pairs.
+With the same zero expansion, mass, low-zero weights and gamma remainder
+as above, signed_window_at_twenty_five_million therefore gives
+    |D_K(x)| <= 10282 sqrt(x)           (4<=x<=2^1580).
+The external zero count enters separately as OpenHeightFloor 25000000.
+The new endpoint in x equals the reach of dyadic stage 1. Its ordinate
+cutoff 2^25=33,554,432 still exceeds the common published input.
+
+For the ordinary split primes, ||W||_infinity<=32. Indeed
+||g||_infinity<=||u_1||_infinity<=exp(1/16)/(2sinh(1/16))<16
+and convolution with a probability measure preserves that upper bound.
+Also y^(-1/2)<=exp(1/4)<2 on the support. The Chebyshev tail bound
+in GaussianPrimePowerTail.lean gives 0<=P_K(x)-S(x) and
+P_K(2x)-S(2x)<=256 sqrt(x) log(4x) for x>=4. Consequently
+    D(x) <= [10282+256 log(4x)] sqrt(x)  (4<=x<=2^1424).
+These explicit constants use the project manuscript's separated
+formula and the classical Gaussian completion at paper level.
+
+What a fixed floor gives at unbounded scales
+--------------------------------------------
+There is also an all-scale bound that combines the floor with the
+logarithmic zero-free region in compact-prime-comparison.txt. For
+u=log(3+|gamma|) and U=log(3+H), keep an extra e>0 from the
+packet's exp(-d u²) envelope for the high ordinates. With L=log x,
+their contribution divided by x is bounded by a constant times
+    exp(-kappa L^(2/3)-e U²).
+ResonanceDecay.lean proves the split, the summation estimate and
+the sufficient square-root-plus-epsilon criterion
+    (1/2-epsilon)L <= kappa L^(2/3)+e U².
+As L grows this criterion requires U of order at least sqrt(L).
+A fixed verified floor can suppress an individual off-line term
+by a very small factor. For a fixed rho with beta>1/2 the factor
+|M(rho-1/2)|² is nonzero, and the ratio x^beta/sqrt(x) is unbounded.
+Inferring a higher verified zero floor from a finite range of prime
+scales would require a separate quantitative zero-detection theorem.
+
+Can the finite bound advance its own height?
+--------------------------------------------
+Write F(H) for the assertion that every nontrivial zero of the actual
+Gaussian zeta function with |Im rho|<=H lies on the critical line.
+Lean proves that F(H) implies F(H+delta) for some delta>0. The proof
+uses isolation of the zeros, including control near the pole at 1.
+If an off-line zero exists, Lean also proves that there is a least
+absolute ordinate B of such a zero. Then F(H) holds exactly for H<B.
+For example, the positive increment (B-H)/2 stays within the valid
+heights indefinitely. At their limit every zero strictly below B is
+on the line. The first bad zero is at B itself. See FloorLocalExtension.lean.
+
+There is a sufficient progress condition with no lower bound on the
+increments. Each certified slab (H_n,H_(n+1)] can cross one new absolute
+ordinate. The distinct zeros encountered would then leave every bounded
+rectangle. Lean proves both this implication and a single-step counting
+criterion: a list of distinct on-line zeros in the next slab exhausts it
+if its size meets an independent upper bound on the total distinct zeros.
+The fixed-height packet itself has finite suppression. At any H>0, a
+uniform b-bit bound implies 2^b <= 1/(H² |M(iH)|²), a finite number
+because the actual packet is nonzero there.
+
+The arithmetic induction uses the same weight and constant throughout.
+At stage n its height is H_n=2^(24+n). Keeping 19+n tilted pairs
+yields b_n=2n²+76n+712 bits of suppression. The resulting scale
+interval runs through X_n=2^(2b_n). The estimate on this interval
+even allows a zero at the boundary ordinate H_n to be counted in the
+high tail. The forward Lean theorem states its explicit-formula and
+zero-weight inputs. Its initial height certificate is a separate input.
+
+The required converse is precise. For a hypothetical off-line zero
+with H_n<|Im rho|<=H_(n+1), show that at some 4<=x<=X_n the actual
+Gaussian prime-power difference exceeds 10282 sqrt(x) in absolute
+value. FloorIteration.lean checks the resulting induction, coverage
+of unbounded heights and all large real scales, and the reduction
+to mathlib's RiemannHypothesis. Given the seed and forward estimates,
+this converse is equivalent to the critical-line assertion for the
+Gaussian product. A global bound on ordinary Riemann zeros alone
+would leave the separate beta factor in the prime sum.
+
+FloorQuartet.lean tests this converse in the compact-dual formula at
+every stage. Given any proposed H'>H_n, take a gamma between the two
+heights and the four parameters 1/4 +/- i gamma, 3/4 +/- i gamma.
+They obey reflection and conjugation. Using the original infinite
+box response and the dyadic multiplier, the resulting real signed
+sum has magnitude <=16 sqrt(x) throughout 4<=x<=X_n. All four
+coefficients are nonzero. Along phase-aligned scales its positive
+values exceed C x^(5/8) at arbitrarily large x for every C.
+Retaining the |gamma|^(-2) factor lowers the quartet cost to
+sqrt(x)/8 on the whole stage. The same counterexample therefore
+allows a nonempty low-frequency contribution bounded by 10280 sqrt(x)
+and a gamma error bounded by 15/x. Together they meet the original
+10282 sqrt(x) threshold. Any such globally bounded background also
+preserves the arbitrarily late positive excursions.
+This proves that the packet estimates and these symmetries alone
+admit spectra for which the proposed inverse implication fails.
+The four parameters are model points. No claim about zeros of the
+actual Gaussian product follows from treating them as spectral data.
+
+There is a complementary calculation for the actual arithmetic
+coefficients. If W is supported on [a,b] and N>=2bX, discard all
+coefficients with norm <=N. The remaining signed sum is identically
+zero on 0<x<=X. On Re(s)>1 its Mellin transform is exactly
+    (2-2^s) W_hat(s) [-Z'(s)/Z(s)-P_N(s)],
+where P_N is the Dirichlet polynomial of the discarded coefficients.
+P_N is entire. At every actual Riemann zero where W_hat is nonzero,
+the continued tail expression has exactly the residue of the full
+expression. FinitePrimeWindowTail.lean checks both statements. Thus
+analytic continuation of the finite Dirichlet polynomial cannot
+extract this residue. The infinite arithmetic tail carries it.
+
+What a genuine off-line zero forces for the actual prime sum
+------------------------------------------------------------
+FloorArithmeticDetection.lean proves an inverse implication about
+the arithmetic sum itself. Suppose rho is a strip zero of the actual
+Gaussian product, beta=Re(rho), W is continuous with support in a
+compact positive annulus, and W_hat(rho) is nonzero. Then for every
+alpha<beta and every pair of real constants C,X there exists
+    x>max(4,X)  with  |D_K(x)|>C x^alpha.
+The proof assumes neither a critical-line statement nor an explicit
+formula expansion over a list of zeros. An eventual upper bound in
+magnitude would make the defining Mellin integral holomorphic on
+Re(s)>alpha. On its convergent half-plane it equals the known
+Gaussian logarithmic derivative times (2-2^s)W_hat(s).
+FloorPoleDetection.lean multiplies the identity by Z and continues
+it analytically to the zero. If Z has order m>0 there, the product
+on the integral side vanishes to order at least m. The weighted
+derivative on the other side vanishes to order m-1. This
+contradiction proves the assertion, allowing repeated zeros.
+For the manuscript packet, ManuscriptSmoothWindow.lean proves the
+equality of its Mellin integral with the shifted squared box response.
+ManuscriptFrequencyOne.lean applies this to the actual split primes.
+
+The conclusion also applies to the original split-prime difference D.
+For a continuous real weight 0<=W<=B supported in (1/2,2], the
+absolute difference between D_K and D is at most 16 B sqrt(x) log(4x)
+for x>=4. For each 1/2<alpha<beta this error is bounded by K x^alpha,
+where K=16 B 4^(alpha-1/2)/(alpha-1/2). Applying the Gaussian result
+with C+K gives |D(x)|>C x^alpha at some x>max(4,X) for every C,X,
+provided W_hat(rho) is nonzero. See FloorSplitDetection.lean.
+
+CompletedPrimePowerError.lean also proves the endpoint alpha=1/2.
+Bounding the total higher-prime-power weight by 14 sqrt(Y) gives
+|D_K(x)-D(x)| <= 112 B sqrt(x) for every x>=4. A detected zero
+with beta>1/2 therefore forces |D(x)|>C sqrt(x) at arbitrarily
+large scales. At each such scale for D_K the finite Euler evaluation
+agrees with D_K for every cutoff N>2x. See CompletedCutoffDetection.lean.
+
+This proof puts the violating scale *above* any prescribed X. The
+height induction needs a violating scale *at or below* X_n whenever
+the next slab contains an off-line zero. There is no bound on the
+first violating scale in the analytic argument. The theorem concerns
+magnitude; a prescribed positive sign for the actual prime sum
+requires a separate oscillation or positivity argument.
+
+A different probe can remove the suppression of a *chosen* ordinate.
+In FloorFrequencyShift.lean the packet centered at gamma satisfies
+|M(rho-1/2-i gamma)|>=1 when gamma=Im rho. The corresponding
+arithmetic transform uses W(y)y^(-i gamma) with unchanged norm at
+each y>0. The original high-frequency estimate already fails at the
+center for this new packet. Bounding the oscillating prime sum and
+separating a candidate zero from the other terms would require a
+new arithmetic argument.
+
+The adjacent denominator equation in the June 2026 manuscript
+--------------------------------------------------------------
+Section 12.3 on p. 14 of primes_sriram.pdf advances [q] to [q pi].
+For pi=1+i this doubles the norm. Write R(x) for the part of the
+actual Gaussian prime-power sum at norms 2^j, j>=1. Its coefficient
+is log 2 at every such norm. Every other even norm has coefficient
+zero. Thus R(2x)=R(x)+(log 2) W(1/x). For support in [1/2,2]
+and x>2, R(2^k x)=R(x) for every k. At every positive x at most
+three powers meet the closed support, giving |R(x)|<=3 B log 2
+and |2R(x)-R(2x)|<=4 B log 2 when |W|<=B.
+
+Let O(x) be the actual prime-power sum over odd norms. For x>2 and
+y=2^k x the full difference satisfies the exact equation
+    D_K(y)=2O(y)-O(2y)+R(x).
+These are theorems in GaussianOddWindow.lean, GaussianEvenPrimePowers.lean
+and RamifiedPrimeRecursion.lean. The identity a(2n)=a(n) for Gaussian
+ideal counts does not hold for the logged prime-power coefficients:
+Lambda_K(5)=2 log 5 and Lambda_K(10)=0.
+
+Page 18 gives an arithmetic description of the signs. The first
+Fourier coefficient c_n(1) of the coprimality indicator is mu(n).
+SriramRamanujanModes.lean derives this from the sum of primitive roots
+and proves that the inverse ideal coefficient at d is
+    b(d)=sum_(uv=d) chi_-4(v) c_u(1)c_v(1).
+The theorem gaussian_dyadic_range_eq_firstMode_sum inserts these
+actual Fourier coefficients into the finite signed Gaussian difference
+when its weight vanishes at norm 2. For the original annular packet this
+condition is W(1/x)=0 for x>2, and each of its sums is finite. In the
+lattice formulation the resulting sum is weighted by the checkerboard
+profile B(x/(uv)) of compact-prime-comparison.txt. The exterior decay
+controls small uv. A uniform estimate of signed cancellation among the
+large uv terms is the additional arithmetic input for this approach.
+
+The recurrence also admits every rational prime, using its local inverse
+Euler factor. Let F_empty(y) be the Gaussian lattice parity-log window
+at y, and let F_S use the inverse Euler factors for the finite prime
+set S. With chi=chi_-4(p), adding p outside S gives
+    F_(S union {p})(y) = F_S(y) - (1+chi) F_S(y/p) + chi F_S(y/p²).
+In particular a split prime gives the second difference with
+coefficients (1,-2,1). An inert prime gives F_S(y)-F_S(y/p²), and 2
+gives F_S(y)-F_S(y/2). These expressions use the actual norm windows.
+For any positive x and integer N>max(1,2x), take all primes p<=2N.
+Every real weight supported in [1/2,2] satisfies
+    D_K(x) = F_S(2x) - 2 log(2) W(1/x).
+For x>2 the correction vanishes and D_K(x)=F_S(2x). A coefficient at
+n has already stabilized when S contains every prime dividing n. This
+is why exact evaluation at each fixed x requires only finitely many
+steps, even though the collection of allowed x is unbounded.
+GaussianEulerRecursion.lean, GaussianEulerCutoff.lean, GaussianEulerScale.lean
+and GaussianEulerSignedSum.lean check the local factors, stabilization,
+action on real scales and final equality.
+
+To prove a square-root estimate using this family one must control its
+values with a constant independent of x at the cutoff used for x.
+If one only knows |F_S(y)|<=C sqrt(y), the triangle inequality for a
+split prime has multiplier 1+2/sqrt(p)+1/p. The sign and correlations
+of the parity-log window at the three dilations matter. Already at p=5,
+the test input sqrt(y) cos(pi log(y)/log(5)) obeys the envelope sqrt(y)
+but its split-prime second difference at y=1 exceeds 1. This example
+tests propagation of the envelope alone, with the arithmetic input
+specified separately by the parity-log window.

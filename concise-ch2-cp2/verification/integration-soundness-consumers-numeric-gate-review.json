@@ -1,0 +1,31 @@
+{
+  "status": "read_only_source_review_passed",
+  "checker_path": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/scripts/check_concise.py",
+  "checker_sha256": "8c34cdab818046fba3ffa75e793045df861f35f31075c0fdf8078617083ed733",
+  "function": "numeric_soundness_audit",
+  "function_sha256": "95e487a55dfd715b4c8245e985948a13ec52df80a070b4f31e5e3db770354eb6",
+  "owned_counts": {
+    "Concise.ConstructiveCertifiedSoundness": 2,
+    "Concise.ConstructiveFormulaRoundtrip": 58,
+    "Concise.ConstructiveSoundness": 19
+  },
+  "route_count": 22,
+  "strengths": [
+    "Exact compiled module ownership, including private/generated declarations, not name-prefix filtering",
+    "All 19 soundness declaration axiom sets empty; all 58 inverse declarations exclude choice; two bridge declarations have explicit allowed sets",
+    "Missing local route nodes/configuration fail closed",
+    "All twelve consumer bodies must directly mention the expected new bridge",
+    "SM full local closure excludes legacy adapter/getter/legacy iff/checker conversion",
+    "Encoded bridge excludes old formula inverse/comparison and legacy semantic proof routes"
+  ],
+  "scope_limits": [
+    "Required/forbidden routes traverse exported Concise/Drk type/body references; this is explicitly a local expression graph, not an unpruned whole-environment dependency graph",
+    "Complete axiom closures come independently from the exact unpruned collector, with full private closure evidence preserved for this source checkpoint",
+    "Direct constant occurrence is a dependency condition, not general proof-term dataflow analysis; actual h.1 use was independently source-reviewed and compiled in the consumer review"
+  ],
+  "resolved_findings": [
+    "Added three SM getter/comparison exclusions",
+    "Added two encoded-formula old-inverse/comparison exclusions"
+  ],
+  "execution": "No full checker execution, main edit or build performed by reviewer."
+}

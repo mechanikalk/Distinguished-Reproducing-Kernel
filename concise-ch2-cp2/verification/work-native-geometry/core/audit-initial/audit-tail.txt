@@ -1,0 +1,35 @@
+open Lean Elab Command NativeGeometryCoreAudit in
+run_cmd do
+  unless Lean.versionString == "4.29.1" && Lean.githash == "f72c35b3f637c8c6571d353742168ab66cc22c00" do
+    throwError "Unexpected Lean version"
+  let env ← getEnv
+  let directory : System.FilePath := "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometry/core"
+  let mut owned : Array Name := #[]
+  for (name, _) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    if env.header.moduleNames[idx]! == `NativeGeometryCore then owned := owned.push name
+  owned := owned.qsort Name.lt
+  unless !owned.isEmpty do throwError "Empty core inventory"
+  let graph := buildGraph env owned
+  let memo := collectAll graph
+  let mut rows : Array Json := #[]
+  for name in owned do
+    let builtin := (← collectAxioms name).qsort Name.lt
+    let cached := sorted memo name
+    unless builtin == cached && builtin.isEmpty do
+      throwError "Core axiom dependency {name}: builtin={builtin}, memo={cached}"
+    rows := rows.push <| Json.mkObj [("name", toJson name.toString),
+      ("module", toJson "NativeGeometryCore"), ("kind", toJson (direct env name).kind),
+      ("builtin_axioms", toJson (builtin.map Name.toString)),
+      ("memoized_axioms", toJson (cached.map Name.toString)), ("equal", toJson true)]
+  let imported := env.header.moduleNames.map Name.toString
+  unless imported.all (fun name => !name.startsWith "Mathlib" && !name.startsWith "Concise.") do
+    throwError "Unexpected mathematical imports"
+  IO.FS.writeFile (directory / "owned-axioms.json") (Json.pretty <| Json.mkObj [
+    ("status", toJson "passed"), ("owned_count", toJson owned.size), ("rows", Json.arr rows),
+    ("axiom_union", toJson (#[] : Array String)), ("full_graph_nodes", toJson graph.names.size),
+    ("full_graph_edges", toJson graph.edgeCount), ("lean_version", toJson Lean.versionString),
+    ("lean_githash", toJson Lean.githash),
+    ("scope", toJson "Every declaration owned by the Init-only NativeGeometryCore module, including generated declarations, has an empty builtin axiom set agreeing with the independent memo collector. The complex geometric interpretation is outside this core audit.")])
+  IO.FS.writeFile (directory / "imported-modules.json") (toJson imported).pretty
+  logInfo m!"Every {owned.size} core owner has builtin=memo=[]; no Mathlib/Concise module imports"

@@ -1,0 +1,56 @@
+{
+  "verified_at_utc": "2026-10-04T15:29:02.990341+00:00",
+  "check_files": 58,
+  "theorem_axiom_reports": 728,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "validation": [
+    {
+      "command": "PYTHONUNBUFFERED=1 DRK_LEAN_CHECK_JOBS=4 make check",
+      "exit_code": 0,
+      "log": "checks/obstruction-union-make-check.log",
+      "scope": "56 check files including the obstruction union and recursive defect bridges; source verification and numerical checks"
+    },
+    {
+      "command": "lake env lean -DwarningAsError=true checks/RecursiveConstraintLoopChecks.lean",
+      "exit_code": 0,
+      "log": "checks/recursive-constraint-loop-axioms.log",
+      "scope": "Additional two-stage recursive constraint module"
+    },
+    {
+      "command": "lake env lean -DwarningAsError=true checks/KernelMixedResponseChecks.lean",
+      "exit_code": 0,
+      "log": "checks/kernel-mixed-response-axioms.log",
+      "scope": "Additional explicit signed-kernel derivative module"
+    },
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "log": "checks/kernel-mixed-response-build.log",
+      "scope": "Final integrated project, 3120 jobs"
+    }
+  ],
+  "proof_scope": {
+    "gram_obstruction_union": "proved",
+    "recursive_constraint_unfolding": "proved",
+    "explicit_signed_kernel_first_and_mixed_derivatives": "proved",
+    "full_datum_forces_finite_scalar_pair_return": "not proved",
+    "unconditional_ch2_selection": "not proved"
+  },
+  "sha256": {
+    "Drk/Papers/NoFreeParameters.lean": "e05933ce09f25178bcbc99cb4afdf986fd88ea257125ed2a1ca758d0a39c704d",
+    "Drk/Papers/NoFreeParameters/ReturnObstructionUnion.lean": "dda733f89800db3704d64db5111eb23ecfcaf4d09e407cea0a43b9c01e1703dd",
+    "Drk/Papers/NoFreeParameters/RecursiveDefectSelection.lean": "f986fd547e7c84b4296ddeb8e8d8a3b290eeccd077edeb1f6f6671bd96f857fe",
+    "Drk/Papers/NoFreeParameters/RecursiveConstraintLoop.lean": "8f729e013de49062d59eefbbcf32aa1c1a6a4f7c20369884597a9f48015479c2",
+    "Drk/Papers/NoFreeParameters/KernelMixedResponse.lean": "11e53d59a4d0142ac3f85240e66fb188a8d46ccf8de0eefd124871f346b5830c",
+    "checks/ReturnObstructionUnionChecks.lean": "22fec8dfec7b08b2544439b3f54be9fda1264550cfe94e6464fe41ecd8df6112",
+    "checks/RecursiveDefectSelectionChecks.lean": "0a4006d35a8e1bc9ad78bf619f961cc86e0de511865c706843941daaeadbd9a2",
+    "checks/RecursiveConstraintLoopChecks.lean": "cd5584e789e002133c254c5386e0634e1e40b6548ce7ec71ebe0d5caa3552a19",
+    "checks/KernelMixedResponseChecks.lean": "8b7cca1bb7090b62638b66a2ea6e54d42e8ba1752d4addc6f49199185038c4eb",
+    "scripts/check_lean_axioms.py": "3da5f7e9736b73ef4faf40243f10f90bf5e0a6466b2f05658fb16a3a30f1c113",
+    "papers/no-free-parameters/lean.md": "8cbb70747a1a5fa84be9c9714c298941ddb80c4f5e0dabd00be1b1e3a31041cc"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "status": "passed-independent-read-only-source-scope-review",
+  "reviewed_at_utc": "2026-12-08T09:12:11.631429+00:00",
+  "source": "/private/tmp/CH2ConstructiveEncoders/TraceEncoder.lean",
+  "source_sha256": "99f3c1c6c12e0550a14c278d4ea8e059b5521051128e4c5180dc7ffa6e19f46d",
+  "namespace": "Concise.ConstructiveEncodersDraft",
+  "inherited_source": "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/Drk/Papers/Logicality/TraceProofCoding.lean",
+  "inherited_source_sha256": "fc01b6930d8433b38aec66102d2fc03f7bb1807f85ce093d40c14eba7e252ce6",
+  "reviewed_evidence_sha256": {
+    "compile.json": "9a542d524e98afc27a69fe0195f1a482bce965064dad10c7e86bea8ef011d71c",
+    "route-config.json": "6b401d0d1aaeac286b251bb5e898425fd53c6564982d8da0df72db96fee107b7",
+    "Runtime.lean": "4805eb6893cfe7ef93015df5b8f8f373cb085ed14ca3b67f1850475946e939b9",
+    "dependency-snapshot.json": "1ae2bb5736affbc81dbac4e24c608a157b166c3efcb1aad57d428b8c474c0bcb"
+  },
+  "declaration_locators": {
+    "encodeTraceProof": 14,
+    "encodeTraceChildren": 27,
+    "encode_base": 33,
+    "encode_closed": 34,
+    "encode_conj": 36,
+    "encode_left": 38,
+    "encode_right": 40,
+    "encode_exists": 42,
+    "encode_bounded": 45,
+    "children_nil": 49,
+    "children_cons": 50,
+    "encodeTraceProof_eq": 54,
+    "encodeTraceChildren_eq": 80
+  },
+  "mechanical_source_comparison": {
+    "encodeTraceProof": {
+      "equation_branches_byte_identical": true,
+      "branch_block_sha256": "b7521bb7859d807ee89b006d00b4064289da61d2a0ddc13c76d1b29e0229be6c"
+    },
+    "encodeTraceChildren": {
+      "equation_branches_byte_identical": true,
+      "branch_block_sha256": "7a4ab7e50420d42ef38b75ff06fa4392fd74e54c7d14f44f44d251becd4477b8"
+    }
+  },
+  "full_input_contracts": [
+    "encodeTraceProof_eq (p : TraceProof) states exact equality of new and inherited natural codes for every original tree, with no validity, admission, inference, closedness, support or decoder premise.",
+    "encodeTraceChildren_eq (ps : List TraceProof) states exact equality for every list, with no generated-list, fixed-length, bound or start-index premise.",
+    "Trace equality uses the actual TraceProof nested recursor with both tree and list motives and all nine corresponding branches; list equality uses ordinary list induction and the universal tree equality.",
+    "Both implementations use the existing TraceProof/List types and unchanged lower encoders/Nat.pair. The only substantial executable change from the inherited equations is explicit structural termination rather than sizeOf-based well-founded termination."
+  ],
+  "constructor_checklist": {
+    "base": "7 * encodeNProof p; tag 0",
+    "closedNotLess": "7 * pair k (encodeEquation (a,b)) + 1; retains k and both terms",
+    "conj": "7 * pair (code p) (code q) + 2; proof order retained",
+    "disjLeft": "7 * pair (code p) (encodeNFormula psi) + 3",
+    "disjRight": "7 * pair (encodeNFormula phi) (code q) + 4",
+    "existsIntro": "7 * pair i (pair n (pair (encodeNFormula body) (code p))) + 5; every binder/witness/body/proof payload retained",
+    "bounded": "7 * pair i (pair k (pair (encodeATerm bound) (pair (encodeNFormula row) (children ps)))) + 6; no bound evaluation, binder test or child-count test during encoding",
+    "list_nil": "0",
+    "list_cons": "pair (code head) (children tail) + 1; list order and repetitions retained"
+  },
+  "audit_scope": {
+    "private_strict_compile_record_returncode": 0,
+    "owned_axiom_routes_runtime_final_status": "Pending audit_runner final artifacts at review time; not independently rerun here.",
+    "configured_executable_routes": "Two encoder roots require unchanged term/equation/formula/NProof encoders and Nat.pair and forbid inherited Trace/list encoders, decoders, inference, checkers and semantic shortcuts.",
+    "configured_equality_routes": "Both exact equality roots require actual old and new implementations; their dependencies on the old implementation are expected and must not be confused with executable closures.",
+    "runtime_source": "Includes all seven tag checks, nil/cons lengths, rich payloads, arbitrary references, equal bounded binders, empty/nested/reversed/repeated lists. These probes supplement universal proofs; this review does not certify their future execution outcome."
+  },
+  "remaining_boundaries": [
+    "Scratch only. No existing witness constructor, canonical encoder, numeric checker or ProofMember definition has been rewired.",
+    "ProofMember receives q : Nat and reaches only already-empty term/equation/formula/pair encoders. The new Trace/list pair is relevant to separate witness-code constructors such as supported_source_iff; callers must be changed and separately audited before claiming their dependency reduction.",
+    "Exact code equality permits preservation of stored certificate identity, packet content and history when a caller is later changed; this source does not itself prove or perform those caller rewrites.",
+    "Expected empty executable axiom closures do not imply Mathlib-free imports or eliminate Lean/Nat foundations, semantic soundness, NativeFormula, actual reproduction or geometric foundations.",
+    "No constructor, binder or payload is omitted, no syntax class is narrowed, and no numeric size/performance or runtime classical-choice claim is made."
+  ],
+  "findings": [],
+  "reviewer_actions": "Read-only source/evidence inspection plus this review JSON only. No Lean execution, implementation edits, main cache writes, source ledger/status promotion, canonical or staging edits."
+}

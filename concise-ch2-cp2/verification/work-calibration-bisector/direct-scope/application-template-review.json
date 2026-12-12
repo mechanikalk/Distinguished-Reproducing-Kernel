@@ -1,0 +1,29 @@
+{
+  "status": "static-template-reviewed-inputs-not-yet-available",
+  "reviewed_application_sha256": "597aa463bc196fb5b1b7e4fd4983420bb8bedb5085e47287f180a7dba705f9b4",
+  "guarded_scope": {
+    "new_modules": 5,
+    "existing_proof_replacement": 1,
+    "old_source_files": 106,
+    "new_source_files": 111,
+    "old_stages": 84,
+    "new_stages": 90,
+    "new_tops": 3,
+    "expected_total_tops": 39
+  },
+  "positive_checks": [
+    "Current106source cohort must exactly match baseline report",
+    "New source target set is exact; replacement target and old hash pinned",
+    "Currentreport/checker/exporter/stages and all evidence pins validated before changes",
+    "Reviewer must bind candidate checker and exporter hashes",
+    "Defaultdryrun writes preparation record only; main mutations require explicit --apply",
+    "Changes constrained inside working root; existing target symlinks excluded",
+    "Postapplication exactold-source delta is entrypoint plus completeness module; newsource/stage totals enforced"
+  ],
+  "suggested_guard_additions": [
+    "Require six unique draft target paths, disjoint from canonicalnewsource/replacement/core change paths; restrict to verification staged .lean files",
+    "Require three unique top-manifest target paths under verification/integration-*.json, disjoint from other changes",
+    "Check every draft intended_successor is one of five new modules or exact replaced module and its manifest is pinned by hash"
+  ],
+  "unresolved": "Exact applicationinputs and generatedchecker are not yet present; their hashes/targets/preservation evidence still need review. Counts alone do not prevent duplicate draft/top targets or draft overwrites of an as-yet absent new source."
+}

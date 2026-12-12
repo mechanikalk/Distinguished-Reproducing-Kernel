@@ -1,0 +1,247 @@
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:294:16: error: unsolved goals
+case var.succ
+i : Nat
+rest : List Nat
+fuel : Nat
+hf : (termTokens (Term.var i)).length ≤ fuel + 1
+⊢ (do
+      let __discr ← some (i, rest)
+      pure (Term.var __discr.fst, __discr.snd)) =
+    some (Term.var i, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:306:16: error: unsolved goals
+case neg.succ
+a : Term
+ih :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens a).length ≤ fuel → parseTerm fuel (termTokens a ++ rest) = some (a, rest)
+rest : List Nat
+fuel : Nat
+hf✝ : (termTokens a).length + 1 ≤ fuel + 1
+hf : (termTokens a).length ≤ fuel
+⊢ (do
+      let __discr ← some (a, rest)
+      pure (__discr.fst.neg, __discr.snd)) =
+    some (a.neg, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:313:16: error: unsolved goals
+case inv.succ
+a : Term
+ih :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens a).length ≤ fuel → parseTerm fuel (termTokens a ++ rest) = some (a, rest)
+rest : List Nat
+fuel : Nat
+hf✝ : (termTokens a).length + 1 ≤ fuel + 1
+hf : (termTokens a).length ≤ fuel
+⊢ (do
+      let __discr ← some (a, rest)
+      pure (__discr.fst.inv, __discr.snd)) =
+    some (a.inv, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:320:16: error: unsolved goals
+case conj.succ
+a : Term
+ih :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens a).length ≤ fuel → parseTerm fuel (termTokens a ++ rest) = some (a, rest)
+rest : List Nat
+fuel : Nat
+hf✝ : (termTokens a).length + 1 ≤ fuel + 1
+hf : (termTokens a).length ≤ fuel
+⊢ (do
+      let __discr ← some (a, rest)
+      pure (__discr.fst.conj, __discr.snd)) =
+    some (a.conj, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:327:16: error: unsolved goals
+case add.succ
+a b : Term
+ia :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens a).length ≤ fuel → parseTerm fuel (termTokens a ++ rest) = some (a, rest)
+ib :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens b).length ≤ fuel → parseTerm fuel (termTokens b ++ rest) = some (b, rest)
+rest : List Nat
+fuel : Nat
+hf : (termTokens a).length + (termTokens b).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (a, termTokens b ++ rest)
+      let __discr_1 ← parseTerm fuel __discr.snd
+      pure (__discr.fst.add __discr_1.fst, __discr_1.snd)) =
+    some (a.add b, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:333:16: error: unsolved goals
+case mul.succ
+a b : Term
+ia :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens a).length ≤ fuel → parseTerm fuel (termTokens a ++ rest) = some (a, rest)
+ib :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (termTokens b).length ≤ fuel → parseTerm fuel (termTokens b ++ rest) = some (b, rest)
+rest : List Nat
+fuel : Nat
+hf : (termTokens a).length + (termTokens b).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (a, termTokens b ++ rest)
+      let __discr_1 ← parseTerm fuel __discr.snd
+      pure (__discr.fst.mul __discr_1.fst, __discr_1.snd)) =
+    some (a.mul b, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:329:120: error: This simp argument is unused:
+  ib fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [termTokens, List.cons_append, parseTerm, append_assoc,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ia fuel (termTokens b ++ rest) (left_bound h̵f̵)̵,̵ ̵i̵b̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵hf)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:335:120: error: This simp argument is unused:
+  ib fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [termTokens, List.cons_append, parseTerm, append_assoc,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ia fuel (termTokens b ++ rest) (left_bound h̵f̵)̵,̵ ̵i̵b̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵hf)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:387:16: error: unsolved goals
+case eq.succ
+a b : Term
+rest : List Nat
+fuel : Nat
+hf : (termTokens a).length + (termTokens b).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (a, termTokens b ++ rest)
+      let __discr_1 ← parseTerm fuel __discr.snd
+      pure (Formula.eq __discr.fst __discr_1.fst, __discr_1.snd)) =
+    some (Formula.eq a b, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:394:16: error: unsolved goals
+case nonzero.succ
+a : Term
+rest : List Nat
+fuel : Nat
+hf✝ : (termTokens a).length + 1 ≤ fuel + 1
+hf : (termTokens a).length ≤ fuel
+⊢ (do
+      let __discr ← some (a, rest)
+      pure (Formula.nonzero __discr.fst, __discr.snd)) =
+    some (Formula.nonzero a, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:401:16: error: unsolved goals
+case conj.succ
+a b : Formula
+ia :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (formulaTokens a).length ≤ fuel → parseFormula fuel (formulaTokens a ++ rest) = some (a, rest)
+ib :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (formulaTokens b).length ≤ fuel → parseFormula fuel (formulaTokens b ++ rest) = some (b, rest)
+rest : List Nat
+fuel : Nat
+hf : (formulaTokens a).length + (formulaTokens b).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (a, formulaTokens b ++ rest)
+      let __discr_1 ← parseFormula fuel __discr.snd
+      pure (__discr.fst.conj __discr_1.fst, __discr_1.snd)) =
+    some (a.conj b, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:407:16: error: unsolved goals
+case imp.succ
+a b : Formula
+ia :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (formulaTokens a).length ≤ fuel → parseFormula fuel (formulaTokens a ++ rest) = some (a, rest)
+ib :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (formulaTokens b).length ≤ fuel → parseFormula fuel (formulaTokens b ++ rest) = some (b, rest)
+rest : List Nat
+fuel : Nat
+hf : (formulaTokens a).length + (formulaTokens b).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (a, formulaTokens b ++ rest)
+      let __discr_1 ← parseFormula fuel __discr.snd
+      pure (__discr.fst.imp __discr_1.fst, __discr_1.snd)) =
+    some (a.imp b, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:413:16: error: unsolved goals
+case all.succ
+i : Nat
+body : Formula
+ih :
+  ∀ (fuel : Nat) (rest : List Nat),
+    (formulaTokens body).length ≤ fuel → parseFormula fuel (formulaTokens body ++ rest) = some (body, rest)
+rest : List Nat
+fuel : Nat
+hf : (indexTokens i).length + (formulaTokens body).length + 1 ≤ fuel + 1
+⊢ (do
+      let __discr ← some (i, formulaTokens body ++ rest)
+      let __discr_1 ← parseFormula fuel __discr.snd
+      pure (Formula.all __discr.fst __discr_1.fst, __discr_1.snd)) =
+    some (Formula.all i body, rest)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:390:72: error: This simp argument is unused:
+  parseTerm_tokens b fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaTokens, List.cons_append, parseFormula, append_assoc,
+          parseTerm_tokens a fuel (termTokens b ++ rest) (left_bound hf),̵ ̵p̵a̵r̵s̵e̵T̵e̵r̵m̵_̵t̵o̵k̵e̵n̵s̵ ̵b̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵h̵f̵)̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:403:129: error: This simp argument is unused:
+  ib fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaTokens, List.cons_append, parseFormula, append_assoc,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ia fuel (formulaTokens b ++ rest) (left_bound h̵f̵)̵,̵ ̵i̵b̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵hf)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:409:129: error: This simp argument is unused:
+  ib fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaTokens, List.cons_append, parseFormula, append_assoc,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ia fuel (formulaTokens b ++ rest) (left_bound h̵f̵)̵,̵ ̵i̵b̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵hf)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:416:8: error: This simp argument is unused:
+  ih fuel rest (right_bound hf)
+
+Hint: Omit it from the simp argument list.
+  simp only [formulaTokens, List.cons_append, parseFormula, append_assoc, parseIndex_tokens,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵i̵h̵ ̵f̵u̵e̵l̵ ̵r̵e̵s̵t̵ ̵(̵r̵i̵g̵h̵t̵_̵b̵o̵u̵n̵d̵ ̵h̵f̵)̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:457:16: error: unsolved goals
+case normalize
+f : Formula
+hb : DigitsBounded (0 :: formulaTokens f)
+h : parseFormula (formulaTokens f).length (formulaTokens f) = some (f, [])
+⊢ (do
+      let ts ← some (0 :: formulaTokens f)
+      match ts with
+        | 0 :: rest => do
+          let f ←
+            match parseFormula rest.length rest with
+              | some (a, []) => some a
+              | x => none
+          pure (Proof.normalize f)
+        | x => none) =
+    some (Proof.normalize f)
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:462:15: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵,̵ ̵finish]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:496:11: error: unsolved goals
+case some.none
+q n : Nat
+p : Proof
+hp : decodeProof q = some p
+hf : decodeFormula n = none
+h :
+  (match decodeProof q, none with
+    | some p, some f => check p f
+    | x, x_1 => false) =
+    true
+⊢ ∃ p_1 f, some p = some p_1 ∧ none = some f ∧ check p_1 f = true
+verification/work-native-geometry/codecs/NativeGeometryCodecs.lean:496:40: error: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  simp only [checkCode, hf,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵e̵q̵_̵t̵r̵u̵e̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

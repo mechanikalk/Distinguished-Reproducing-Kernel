@@ -1,0 +1,156 @@
+% 4. What the kernels measure
+\paperpage{4}{The complex family}{What must the motion preserve?}{sec:readings}
+We are looking for the number $n$ of independent complex directions in which
+an input can move. A coordinate can have both magnitude and phase. On one
+complex line, for example, $1$ and $i$ differ by a quarter turn, yet each is
+a complex multiple of the other. Together they still give only one complex
+direction.
+
+For columns $z,w$ with $n$ entries, the dagger transposes and conjugates.
+The inner product is $w^\dagger z=\sum_j\overline{w_j}z_j$ and $z^\dagger z=\norm{z}^2$.
+The two proposals in this family compare the same inputs by
+\begin{equation}\label{eq:profiles}
+ K_{+,n}(z,w)=(1+w^\dagger z)^{n+1},\qquad
+ K_{-,n}(z,w)=\frac{1}{(1-w^\dagger z)^{n+1}} .
+\end{equation}
+For the positive sign we use a projective coordinate chart. For the
+negative sign both inputs belong to the open unit ball. Both formulas
+apply near zero. The power $n+1$ is specified before we know $n$.
+\appref{app:geometry}{D} explains its connection to the volume measure.
+
+\topic{Compare one input with itself}
+The event applies a complex-linear map $Q$ to both inputs. Its output
+kernel is $K_{\rm out}(z,w)=K_{\rm in}(Qz,Qw)$. Since the state carries $K$
+and the event must return it, we need
+\begin{equation}\label{eq:transport}
+                    K(Qz,Qw)=K(z,w).
+\end{equation}
+Choose any direction $x$. Take $r>0$ small enough that $rx$ and $rQx$
+are both inside the ball. The two possible readings at $z=w=rx$ are
+\[
+       (1+r^2\norm{x}^2)^{n+1}
+       \qquad\text{and}\qquad
+       (1-r^2\norm{x}^2)^{-(n+1)}.
+\]
+\figureline{readings}{Figure 1. On a complex line ($n=1$), the two readings at radius
+$1/2$ differ. Within either curve the reading determines the radius uniquely.}
+
+Each expression increases strictly with $\norm{x}$ for every $n$. Substituting
+$Qx$ must leave the reading unchanged. Therefore $\norm{Qx}=\norm{x}$.
+We used a small input so every direction could be tested, even on the ball.
+For a complex-linear map, preserving all lengths also preserves every inner
+product. Such a map on $\C^n$ is called \emph{unitary}.
+
+\conclusion{Every direction must keep its length. Any unitary motion does that
+in any dimension. Which motion can the state itself generate?}
+
+% 5. The anchor argument
+\paperpage{5}{The generated step}{Can one pair preserve a third direction?}{sec:pair}
+Suppose we rotate two directions and leave all other directions alone.
+That motion preserves every inner product. It would pass the kernel test
+in any dimension large enough to contain the pair. We now ask whether
+the proposed event can actually do this.
+
+\topic{How one pair generates the step}
+The state supplies a unit direction $u$, called the \emph{anchor}, and a
+second displacement $v$. The two may lie on the same line. The anchor
+already rules out dimension zero.
+
+Think of two small displacements. Apply them in one order, then start
+again and apply them in the opposite order. The construction uses the
+first term in which the two orders differ. One part reads $x$ against $v$
+and sends the result along $u$. The other interchanges their roles.
+
+There is a third contribution. Each coordinate is a ratio to a common
+reference coordinate. A change of that reference affects every component
+of $x$ by the same factor.
+\appref{app:matrix}{B} derives the resulting formula,
+\begin{equation}\label{eq:pair}
+ \boxed{Qx=u(v^\dagger x)-v(u^\dagger x)+\lambda x, \qquad
+                 \lambda=v^\dagger u-u^\dagger v.}
+\end{equation}
+The complex proposal uses this single map $Q$ as the completed step.
+Once $u$ and $v$ are given, the formula fixes the action even outside
+their span. Only the term $\lambda x$ can carry a direction that both
+readings miss.
+
+\topic{Test the anchor}
+Set $x=u$ and read the output against $u$. Since $u^\dagger u=1$,
+\[
+ u^\dagger Qu
+    =\underbrace{v^\dagger u-u^\dagger v}_{\lambda}+\lambda
+    =2\lambda .
+\]
+The component of a unit vector along a unit reference has magnitude at
+most one. Both $u$ and $Qu$ are unit vectors, so $2|\lambda|\le 1$.
+
+\topic{Test a direction that both readings miss}
+If $n\ge 3$, there is a unit vector $e$ perpendicular to both $u$ and $v$.
+We have $u^\dagger e=v^\dagger e=0$. Equation~\eqref{eq:pair} then gives
+$Qe=\lambda e$. Keeping this vector at unit length would require
+$|\lambda|=1$.
+\figureline{bounds}{Figure 2. Both tests concern the same number $|\lambda|$.
+A value that preserves the third direction would give the anchor a component of
+length 2 in a unit output.}
+
+\conclusion{One or two complex directions remain. The upper bound used the
+generated step and length preservation. We have yet to impose any condition on
+the phase of a frame.}
+
+% 6. Lower bound and the actual motion
+\paperpage{6}{The phase of a frame}{Why does a complex line fail?}{sec:phase}
+On a complex line take $u=1$ and $v=-i/4$. The scalar correction is
+$\lambda=i/2$, and the first two terms of~\eqref{eq:pair} contribute
+another $i/2$ times the input. Thus $Qx=ix$. For any two inputs,
+\[
+                       \overline{iw}\,(iz)=\bar w z .
+\]
+All the kernel comparisons return exactly. To see why one dimension fails
+the full proposal, we need to identify what these comparisons cannot see.
+
+\topic{A frame records an additional phase}
+A \emph{frame} in $\C^n$ is an ordered list of $n$ mutually perpendicular
+unit vectors. Put them in the columns of a matrix $F$.
+The determinant $\delta=\det F$ has magnitude one. Its angle is the phase
+of the frame. These two frames illustrate the distinction,
+\[
+    F=[e_1\ \ e_2],\qquad \widetilde F=[e_1\ \ i e_2],\qquad
+    F^\dagger F=\widetilde F^\dagger\widetilde F=I,\qquad
+    \det F=1,\quad \det\widetilde F=i.
+\]
+The columns have identical pairwise comparisons, yet their frames have
+different phases. The complex construction requires that the carried
+frame retain its phase throughout the motion.
+
+\topic{Why the condition applies throughout the turn}
+The construction uses $Q$ also as the velocity rule $\dot x=Qx$.
+Its continuous motion is $U(t)=e^{tQ}$. The formula for $Q$ gives
+$Q^\dagger=-Q$, and length preservation gives $Q^\dagger Q=I$.
+Together these give $Q^2=-I$, so $U(t)=I\cos t+Q\sin t$. At $t=\pi/2$
+we reach the required step $Q$ itself. See \appref{app:matrix}{B}.
+
+The frame evolves to $U(t)F$. Write $\tr Q$ for the sum of the diagonal
+entries of $Q$. The phase of the frame stays fixed exactly when
+\begin{equation}\label{eq:balance}
+  \det U(t)=e^{t\,\tr Q}=1\ \text{for every real }t
+                 \qquad\Longleftrightarrow\qquad \tr Q=0.
+\end{equation}
+Returning to the starting phase after a full cycle is too weak. For
+$Q=i$, the phase $e^{it}$ comes back to one at $2\pi$ but changes along
+the way. On any complex line the trace is the only entry. A scalar with
+zero trace would erase the anchor. This rules out all of dimension one.
+
+\topic{What remains of the generating pair?}
+The first two terms of~\eqref{eq:pair} contribute $\lambda$ to the trace.
+The last contributes $n\lambda$. Thus $(n+1)\lambda=0$ and $\lambda=0$.
+The two conjugate numbers $v^\dagger u$ and $u^\dagger v$ agree, so
+$\alpha=u^\dagger v$ is real. Remove the component of $v$ along $u$ by
+writing $b=v-\alpha u$. Substitution gives
+\[
+     u^\dagger b=0,\qquad Qu=-b,\qquad
+     Q=ub^\dagger-bu^\dagger .
+\]
+Since $Qu$ is unit, $b$ is unit too, and consequently $Qb=u$.
+
+\conclusion{Two complex directions are necessary. The calculation also
+gives the motion. It sends $u$ to $-b$ and $b$ to $u$, a quarter turn.}

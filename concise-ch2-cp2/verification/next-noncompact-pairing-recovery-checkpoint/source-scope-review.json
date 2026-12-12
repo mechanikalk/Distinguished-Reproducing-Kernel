@@ -1,0 +1,69 @@
+{
+  "status": "passed-independent-noncompact-pairing-source-scope-review",
+  "unresolved": [],
+  "source": {
+    "path": "verification/work-kernel-pairing/noncompact/NoncompactPairing.lean",
+    "sha256": "fd20781d395bdb7f775161798e5b1422798b1669f93ff97a22355710b6ea22bc"
+  },
+  "artifact": {
+    "path": "verification/work-kernel-pairing/noncompact/NoncompactPairing.olean",
+    "sha256": "e5db8e21898c1639316d03d234eaaaa3409578a7b6732d5e4c7e66f9c2b2c85b"
+  },
+  "strict_compile": {
+    "path": "verification/work-kernel-pairing/noncompact/compile-5-result.json",
+    "sha256": "454e9bc6ac2579328cfc24ac70212311c36b6fd78cba2fec63782a10b9d3a229",
+    "exit_code": 0,
+    "review_reran_compiler": false
+  },
+  "source_declarations": [
+    "anchor",
+    "tail",
+    "affine_diagonal_expand",
+    "opposite_scales_in_ball",
+    "form_eq_of_ball_diagonal",
+    "noncompact_kernel_pairing_unique",
+    "noncompact_kernel_pairing_exists_unique",
+    "noncompact_kernel_projection_exists_unique",
+    "noncompact_kernel_quadrance_spread"
+  ],
+  "findings": [
+    {
+      "endpoint": "affine_diagonal_expand",
+      "finding": "For any complex sesquilinear form, the diagonal along a real affine ray is quadratic: constant B(anchor,anchor), linear mixed sum, quadratic B(tail,tail). Real scalars have conjugate equal to themselves. No Hermitian symmetry is needed for this expansion."
+    },
+    {
+      "endpoint": "opposite_scales_in_ball",
+      "finding": "For e=normSq(u0)+normSq(u1)>=0, t=1/(e+1) is nonzero and t^2*e<1. Thus both opposite scaled points belong to the exact physical open ball, including the zero direction. No kernel premise outside the ball is introduced."
+    },
+    {
+      "endpoint": "form_eq_of_ball_diagonal",
+      "finding": "Agreement at0,t*u,-t*u fixes constant, quadratic and linear terms by cancellation of nonzero t and t^2. It therefore yields diagonal agreement at every affine u, and the previously checked affine polarization supplies equality of full homogeneous forms, including the hyperplane at infinity. No continuity or density premise is hidden."
+    },
+    {
+      "endpoint": "noncompact_kernel_pairing_unique",
+      "finding": "The input is the actual inverse-cubic diagonal kernel restricted to HyperbolicTopology.Ball. Inversion is injective even with the field inverse totalized at0. Hermitian symmetry makes each form diagonal real, and real cubic injectivity then supplies ball diagonal equality. The conclusion is the unique signedForm false within this given Hermitian sesquilinear class."
+    },
+    {
+      "endpoint": "noncompact_kernel_pairing_exists_unique",
+      "finding": "The implemented signedForm false is a witness and satisfies the exact physical-ball kernel equation. The uniqueness proof uses that same equation and explicit Hermitian symmetry, without adding positivity, nondegeneracy or a separately chosen normalization."
+    },
+    {
+      "endpoint": "noncompact_kernel_projection_exists_unique",
+      "finding": "Projection uniqueness retains the explicit B(p,p)!=0 pole condition. Replacing B by its forced canonical form then invokes the established incidence-plus-displacement characterization."
+    },
+    {
+      "endpoint": "noncompact_kernel_quadrance_spread",
+      "finding": "Both actual discarded and retained projector norm ratios are identified with the existing noncompact quadrance/spread expressions. These are equalities of totalized scalar expressions; ordinary geometric normalization and interpretation retain their existing nonnull domains."
+    }
+  ],
+  "boundaries": [
+    "The complex field, real subfield, conjugation, module structure, sesquilinear-form class, affine chart, physical open-ball domain, cubic exponent and scalar-valued kernel are given. This is not a construction of those foundations from an unstructured primitive datum.",
+    "Hermitian symmetry hB remains an explicit premise for exact form uniqueness. Without it, multiplying a sesquilinear form by a nonreal cube root of1 preserves diagonal cubes and inverse cubes, so arbitrary-form uniqueness is not established.",
+    "The scalar normalization is forced within that class by the kernel at the origin; a separate normalization premise is not required. The zero form cannot match the nonzero origin kernel.",
+    "No direct internal ProofMember encoding or certification of these geometric conclusions is asserted.",
+    "Exhaustive module-owned axiom and dependency-route audits are separate root work; this review covers proof source, exact domain and successful strict compilation only."
+  ],
+  "main_files_written": false,
+  "original_files_written": false,
+  "candidate_source_modified": false
+}

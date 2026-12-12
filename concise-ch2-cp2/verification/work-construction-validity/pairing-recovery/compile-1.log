@@ -1,0 +1,17 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-construction-validity/pairing-recovery/PairingRecovery.lean:31:2: error: ring failed, ring expressions not equal
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+B C : HermitianForm V
+h : ∀ (x : V), (B x) x = (C x) x
+x y : V
+hsum : (C x) x + (B y) x + ((B x) y + (C y) y) = (C x) x + (C y) x + ((C x) y + (C y) y)
+hmix :
+  (C x) x + Complex.I * (B y) x + -(Complex.I * ((B x) y + Complex.I * (C y) y)) =
+    (C x) x + Complex.I * (C y) x + -(Complex.I * ((C x) y + Complex.I * (C y) y))
+⊢ (B x) y * (1 / 2) + (B x) y * Complex.I ^ 2 * (1 / 2) + (C y) x * (1 / 2) + (C y) x * Complex.I ^ 2 * (1 / 2) +
+            (C x) y * (-1 / 2) +
+          (C x) y * Complex.I ^ 2 * (-1 / 2) +
+        Complex.I ^ 2 * (B y) x * (-1 / 2) +
+      (B y) x * (-1 / 2) =
+    0

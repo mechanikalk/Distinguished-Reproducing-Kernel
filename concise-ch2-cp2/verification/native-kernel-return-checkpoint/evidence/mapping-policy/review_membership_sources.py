@@ -1,0 +1,31 @@
+from pathlib import Path
+import hashlib,json,re
+R=Path('/Users/socrates/projects/physics/fpl/concise-ch2-cp2');Y=R/'verification/work-native-kernel-return';D=Path(__file__).resolve().parent;sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text());rel=lambda p:str(p.relative_to(R))
+cohort=Y/'prototype-source-cohort.json';assert sha(cohort)=='a38f43cdf3c29d6bb8e0fb2e5dcbabc701517edc7856e44d24d8f548315ba7b2';c=read(cohort);assert c['module_count']==len(c['modules'])==15
+for row in c['modules']:assert sha(R/row['source'])==row['source_sha256'] and sha(R/row['artifact'])==row['artifact_sha256']
+files={rel(cohort):sha(cohort)};snap=D/'reviewed-membership-sources';snap.mkdir();locations={};attempts={'NativeEqualityProblemMembership':'problem-membership-build-1','NativeKernelReturnMembership':'kernel-membership-build-1','NativeFrameKernelMembership':'frame-membership-build-2'}
+for name,attempt in attempts.items():
+ s=Y/(name+'.lean');b=Y/attempt;r=read(b/'result.json');assert r['exit_code']==0 and r['bound_sources_artifacts_unchanged'] and '-DwarningAsError=true' in r['command']
+ assert r['source_sha256']==sha(s) and r['artifact_sha256']==sha(s.with_suffix('.olean')) and r['inputs_sha256']==sha(b/'inputs.json')
+ for p,h in read(b/'inputs.json').items():assert sha(R/p)==h,p
+ for p in [s,s.with_suffix('.olean'),b/'inputs.json',b/'result.json']:files[rel(p)]=sha(p)
+ (snap/s.name).write_bytes(s.read_bytes());locations[name]={m.group(2):i for i,line in enumerate(s.read_text().splitlines(),1) if (m:=re.match(r'(def|theorem)\s+(\w+)',line))}
+for p in [Y/'codecs/NativeEqualityCodecs.lean',Y/'codecs/routes.json',Y/'codecs/Audit-result.json',Y/'NativeEqualityProblemInterpretation.lean',Y/'NativeKernelReturnProblemMeaning.lean',Y/'frame/NativeFrameKernelMeaning.lean',R/'Concise/NativeGeometryPacket.lean',R/'Drk/Papers/Logicality/Core.lean',R/'Drk/Papers/NoFreeParameters/ReproductiveSpecificationSymmetry.lean',R/'Drk/Papers/NoFreeParameters/IntrinsicPhaseSuccessor.lean',R/'Drk/Papers/NoFreeParameters/GlobalReturnSuccessor.lean',Path(__file__)]:files[rel(p)]=sha(p)
+main=read(R/'verification/work-native-datum-clauses/canonical-source-cohort.json')['sources'];assert len(main)==140 and all(sha(R/p)==h for p,h in main.items())
+o={'status':'passed-three-membership-source-review','unresolved':[],'prototype_source_cohort_sha256':sha(cohort),'reviewed_files':files,'declaration_line_locations':locations,'findings':[
+ 'StoredProblemHolds binds actual natural sections at header registers0/1 to a successfully decoded complete Problem and accepted proof code, then interprets the exact decoded Problem in the shifted scalar valuation view. stored_packet_iff uses section injectivity and unconditional decoder roundtrip, preventing substitution of different syntax or codes.',
+ 'accepted_sound extracts an actual decoded Proof through checkCode_problem, then invokes generic equality Problem soundness. All arbitrary-q member entailment endpoints use this route; the distinguished kernel/frame certificates are selected only by explicit code_accepted and solution construction endpoints.',
+ 'Member includes original reproduction and the encoded native proposition. member_iff characterizes it by original source admission plus generic code acceptance, deriving stored truth by soundness. It does not weaken datum admission or add a truth-valued payload.',
+ 'History preserves complete source sections, actual formula/proof sections, every scalar register, exact events and four returns. The source-section preservation endpoint is independent of the proof payload; its unused Member argument does not establish a separate soundness route.',
+ 'The generic unitary target obtains the entire kernel FullStatement by exact problem_iff_full; whole_kernel_of_member retains arbitrary proof code and arbitrary externally supplied unitary U. Its explicit solution constructors legitimately use the fixed accepted target certificate.',
+ 'The actual-frame kernel_at_source obtains an Event witness directly from Member.reproduction. Specification starts with GluedAdmitted, definitionally kernelIn=kernel and ValidFrame; ht.1.1,ht.1.2.1,ht.1.2.2 extract exactly kernel carriage, unit phase, unit direction. It then applies arbitrary-code full_statement_of_member and rewrites kernelIn. It does not invoke admissible_iff, admissible_iff_reproduces, old frame unitarity or old kernel return to infer the source endpoint.',
+ 'kernel_at_packet is definitional because packet preserves kernelIn/phase/direction. kernel_in_history uses orbit_packet and member_at before the same endpoint, so arbitrary-code truth remains available along the orbit while original orbit/admission construction dependencies are retained.',
+ 'The three strict build logs bind their actual current source/artifacts and all input hashes. Existing codec report44AX[] is referenced, not rerun. No all15 dependency absence or all-owned axiom result is claimed by this source review.'
+],
+'boundaries':[
+ 'Reproduction/admission is still the original full Specification. Extracting its two unit premises and kernel carriage is conditional reasoning from an existing Member, not a construction of those premises from an axiom-free origin.',
+ 'Arbitrary-code entailment and distinguished-code existence are separately classified. History/admission/existence wrappers may retain old datum construction laws; the upcoming full TYPE/BODY audit must record exact intersections instead of implying global independence.',
+ 'The noncompact kernel uses total inverse at poles; analytic domain claims are unchanged. Scalar, matrix, section and Lean logical foundations remain.',
+ 'These membership proofs complete the two encoded kernel statements inside the current reproductive model, not every clause of the full Specification or primitive-realization uniqueness. No155 integration is prepared by this review.'
+],'fixed140_sources_rehashed_unchanged':True,'full_imported_dependency_absence_claimed':False,'fresh_all_owned_axiom_queries_claimed':False,'main_files_written':False,'original_files_written':False}
+p=D/'three-membership-source-review.json';assert not p.exists();p.write_text(json.dumps(o,indent=2)+'\n');print(sha(p))

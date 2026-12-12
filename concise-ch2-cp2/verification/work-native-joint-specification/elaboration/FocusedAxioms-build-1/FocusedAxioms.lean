@@ -1,0 +1,12 @@
+import NativeJointCheckedMeaning
+#print axioms Concise.NativeJointElaboration.elaborate
+#print axioms Concise.NativeJointElaboration.elaborateFormula
+#print axioms Concise.NativeJointElaboration.elaborate_type
+#print axioms Concise.NativeJointElaboration.wellFormed_iff_elaborates
+#print axioms Concise.NativeJointElaboration.elaborate_erases
+#print axioms Concise.NativeJointElaboration.elaborateFormula_erases
+#print axioms Concise.NativeJointTypedMeaning.evalTerm
+#print axioms Concise.NativeJointTypedMeaning.evalFormula
+#print axioms Concise.NativeJointTypedMeaning.empty_index_universal
+#print axioms Concise.NativeJointTypedMeaning.empty_index_no_witness
+#print axioms Concise.NativeJointTypedMeaning.rawHolds_iff_interpret

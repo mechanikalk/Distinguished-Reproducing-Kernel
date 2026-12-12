@@ -1,0 +1,11 @@
+# Exact Trace/list decoding and raw numerical checking
+
+TraceDecoder retains all seven Trace tags, complete exists/bounded payloads and the zero/cons list encoding. Structural fuel is shared only by mutually recursive Trace/list calls. Every lower NProof, formula, equation and term payload uses its independent total wrapper. Generic adequacy and unconditional Option equality cover every Trace code and every list code; parsing adds no bounded-rule length, binder, row, closedness or acceptance condition.
+
+RawCodeChecker uses nested exhaustive option matches, then the actual canonical ConstructiveTraceChecker.check. Its Boolean equality theorem quantifies both arbitrary proofCode and formulaCode, preserving acceptance and rejection including inference failure and wrong conclusions. This is a full raw numerical checker implementation equivalence, not merely an encoded-certificate embedding. No source membership or semantic definition is modified by these scratch files.
+
+All five executable definitions and full dependency closures have empty axiom lists. External equivalence proofs retain the original implementation/bound-lemma axioms. Existing Mathlib-based syntax imports, Nat, the inductive data and Lean kernel remain foundations. Numeric encoders are unchanged; in particular their implementation foundations are not claimed removed. Logical/geometric soundness and reproductive semantics remain external obligations.
+
+Runtime checks cover all Trace tags, empty/singleton/two-child lists, arbitrary-input comparison for both decoders, raw code zero, wrong claimed formula, failed base inference, invalid bounded syntax, actual accepted/rejected two-row bounded proofs, valid/mismatched existential proofs, a rectangular grid of arbitrary raw checker input pairs, and private zero-fuel boundaries. Trace/list syntax comparisons use their unchanged encoders because TraceProof does not derive DecidableEq; universal Option equality is the proof-level contract. These runtime probes do not replace the universal theorems.
+
+Independent review by source_mapping passed the exact frozen hashes and all constructor/payload/budget/equality scopes without edits or compilation. Prior four decoder checkpoints are byte-for-byte unchanged. Canonical integration will be a separate namespace/import rewrite with its own audit.

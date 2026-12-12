@@ -1,0 +1,178 @@
+% 1. The datum
+\running{1\enspace /\enspace The datum}
+\anchorpage{1. What must one event return?}{sec:datum}
+{\sffamily\bfseries\fontsize{27}{30}\selectfont\thetitle\par}
+{\sffamily\large\color{slate}Dimension selection in a reproducing-kernel model\par}
+{\sffamily\color{slate}Karl J. Kreder III\enspace\textperiodcentered\enspace
+Working paper\enspace\textperiodcentered\enspace December 11, 2026\par}
+\vspace{5pt}
+
+\topic{What must one event return?}
+Suppose a state carries both a signal and the rule it uses to compare signals.
+When the signal changes, how can the next state still make the same comparisons?
+Write $K(x,y)$ for the comparison of two inputs. The whole table of answers,
+one for each pair, is the \emph{kernel} $K$.
+
+Let $\Sigma$ denote the whole state and $T_K$ its rule for taking a step.
+The starting requirement, or \emph{datum}, is
+\begin{equation}\label{eq:datum}
+  \boxed{\displaystyle T_K(\Sigma)=(K,\Sigma'),\qquad K\ne 0.}
+\end{equation}
+Both states carry $K$ and further content. We call one application of $T_K$
+an \emph{event}. Its first output must agree with the original rule on
+\emph{every} pair of inputs. Its second output is a state that can carry
+different content. This is how the rule can persist while something moves.
+
+\topic{Why a single failed comparison matters}
+Consider a collection of states that carry $K$ and for which $T_K$ is
+defined. Each state must have been produced by an exact event from a
+member of the collection, possibly itself. We call the states in such a
+collection \emph{admitted}. If the collection is nonempty and every member
+also produces a successor in it by an exact event, we have a
+\emph{reproductive branch}.
+\[
+ \cdots \longrightarrow \Sigma_{-1}
+       \xrightarrow{\;K\;} \Sigma_0
+       \xrightarrow{\;K\;} \Sigma_1 \longrightarrow \cdots
+\]
+Each arrow returns $K$. Even one admitted state therefore requires at least
+one successful event. If every proposed event would have to give two
+different answers to the same question, we can rule out the entire family.
+To establish that a family works, we will build a cycle and check every arrow.
+
+\topic{Where could a dimension enter?}
+Equation~\eqref{eq:datum} contains no dimension. A proposal must tell us
+what inputs the kernel compares and how the state generates the event.
+Only then can we test whether the event returns the kernel. We will first
+give a return that works in arbitrarily many dimensions.
+
+We then compare four specific proposals. Three fail when asked to reconstruct
+their own comparison tables. In the fourth, a pair of displacements generates
+the step. Preserving the comparisons and the phase of a carried frame leaves
+exactly two complex directions. The same step works on the complex hyperbolic
+plane $\CH^2$ and on its compact dual, the complex projective plane $\CP^2$.
+
+\conclusion{The datum sets the test. The choice of a kernel and a rule for
+generating the event makes the test restrictive.}
+
+\par\smallskip
+\captiontext{The argument runs through \hyperref[sec:result]{page~\pageref*{sec:result}}.
+The appendices give the \hyperref[app:exclusions]{exclusion proofs},
+\hyperref[app:matrix]{matrix calculation}, \hyperref[app:weights]{measures},
+\hyperref[app:geometry]{geometry} and \hyperref[app:lean]{Lean correspondence}.}
+
+% 2. The counterexample and the first restriction
+\paperpage{2}{An example in any dimension}{Does exact return select a dimension?}{sec:toy}
+Take two real vectors and compare them by their dot product,
+$K(x,y)=x\cdot y$. Let the state carry this kernel and a vector $c$.
+The successor carries the same kernel and the reversed vector $-c$.
+A second step returns $c$, so every state in this cycle has a predecessor
+and a successor. Let us check the comparisons in two ways.
+
+\topic{Move both inputs}
+If we reverse both vectors, the two minus signs cancel,
+\[
+               K(-x,-y)=(-x)\cdot(-y)=x\cdot y.
+\]
+This is \emph{transport}. Reversing $x$ alone can change the sign of the
+reading. When the reference $y$ moves too, the original comparison returns.
+
+\topic{Reconstruct the comparison through intermediate inputs}
+In $m$ dimensions let $e_j$ be the unit vector along axis $j$.
+Reading $x$ against $e_j$ gives $x_j$. Combine the two readings at each
+axis and add,
+\begin{equation}\label{eq:axes}
+ \sum_{j=1}^{m}K(x,e_j)K(e_j,y)=\sum_{j=1}^{m} x_j y_j=K(x,y).
+\end{equation}
+This is \emph{reconstruction}. The same readings even give the new vector,
+$-\sum_j K(c,e_j)e_j=-c$. The action can return the sum in~\eqref{eq:axes}
+as its first output and $(K,-c)$ as its second. Both checks work in every
+positive dimension.
+
+\topic{What happens if we square the dot product?}
+Change the kernel to $K(x,y)=(x\cdot y)^2$. Reversing both inputs still
+works. Now use two of the axes and their sum $s=e_1+e_2$. Even if we can
+choose new samples and weights, can one choice reproduce all three labels?
+
+Let $a,b$ be the first two coordinates of a sample $z$. Its contribution
+between the axes is $K(e_1,z)K(z,e_2)=a^2b^2$. Add such contributions
+with positive weights, written as an integral to allow continuous sampling.
+The comparison of the two axes and their individual strengths demand
+\[
+  \int a^2b^2\,d\mu=0,\qquad
+  \int a^4\,d\mu=1,\qquad
+  \int b^4\,d\mu=1 .
+\]
+The first integrand is nonnegative. Almost every sample must have $a=0$
+or $b=0$. That fixes what the same samples will say about the sum.
+\[
+ \underbrace{\int(a+b)^4\,d\mu=\int(a^4+b^4)\,d\mu=2}_{\text{reconstruction}}
+ \qquad\qquad
+ \underbrace{K(s,s)=(s\cdot s)^2=4}_{\text{direct comparison}}
+\]
+The zero comparison between the axes eliminated every mixed term needed by the sum.
+
+\conclusion{A motion can preserve every comparison while the proposed
+sampling rule fails to reproduce them. These are separate tests.}
+
+% 3. Candidates
+\paperpage{3}{The four proposals}{Which comparisons can reproduce themselves?}{sec:families}
+The dot product gives us a useful control. It works, so a failure of the
+squared dot product says something specific about the power and the
+reconstruction rule. We now state the limits of the search.
+
+\topic{Four ways to build a comparison}
+Start with a scalar overlap. The real proposal raises it to an integer
+power. The quaternionic and octonionic proposals keep the direction of the
+overlap $q$ and cube its magnitude using $C(q)=|q|^2q$. The multiplier
+$|q|^2$ is real, so the order in that product is unambiguous.
+The complex proposal compares lines in two geometries. Their formulas
+differ by a sign and a reciprocal.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}L p{.289\linewidth}@{}}
+\toprule
+\thead{Proposal} & \thead{Kernel} & \thead{Inputs}\\
+\midrule
+Real & $(x\cdot y)^p$, integer $p\ge 2$ & $\R^m$, $m\ge 2$\\
+Quaternionic & $C(\sum_j x_j\overline{y_j})$ & $\HH^d$, $d\ge 2$\\
+Octonionic & $C(1+x\overline y)$ & All of $\OO$\\
+Complex & $(1+\eps\, w^\dagger z)^{\eps(n+1)}$, $\eps=\pm1$ &
+Projective chart or unit ball in $\C^n$\\
+\bottomrule
+\end{tabularx}\par}
+The symbols $\HH$ and $\OO$ denote the quaternions and octonions.
+These choices define the search. The linear dot product on \pageof{sec:toy}
+is one example outside it.
+
+\topic{One set of samples must answer every question}
+In the first three proposals the event calculates its kernel output by
+reconstruction. Allow any sample map $\ell$ and positive measure $\mu$
+for which the indicated products are integrable. Exact return requires
+\begin{equation}\label{eq:reproduce}
+  \int K(x,\ell(\omega))\,K(\ell(\omega),y)\,d\mu(\omega)=K(x,y)
+   \quad\text{for every }x,y .
+\end{equation}
+Changing the weights when the question changes would give a different
+rule for each question. Keep the factors in the displayed order throughout.
+
+The real contradiction on \pageof{sec:toy} extends to every listed power.
+For the quaternionic and octonionic profiles, use labels $t=0,\pm1/2$.
+They represent
+$(1,t,0,\ldots)$ for quaternions and $t$ for octonions. Comparing the zero
+label with the other two forces a sum of squares to vanish. Too few samples
+remain to reproduce the comparison of $1/2$ with itself.
+\appref{app:exclusions}{A} gives the calculations.
+
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+\thead{What the earlier comparisons leave available} & \thead{Reconstructed} & \thead{Required}\\
+\midrule
+Real, coefficient of $t^2$ at $x=y=e_1+te_2$ & $0$ & $p$\\
+Quaternionic, only two axes contribute & $65/64$ & $125/64$\\
+Octonionic, only the origin contributes & $1$ & $125/64$\\
+\bottomrule
+\end{tabularx}\par}
+\conclusion{The complex proposal remains to be tested. It specifies a motion
+of both inputs. We will test that motion first, then verify reconstruction.}

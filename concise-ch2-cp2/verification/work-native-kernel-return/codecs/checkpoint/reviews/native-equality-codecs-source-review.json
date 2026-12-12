@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "unresolved": [],
+  "review_kind": "independent source, statement and strict-build lineage review; no fresh AX success claim",
+  "reviewed_files": {
+    "verification/work-native-kernel-return/codecs/NativeEqualityCodecs.lean": "999d2e34cf1e2ec003fd2740a63a88c60a487e114d9de551969eb06b37300606",
+    "verification/work-native-kernel-return/codecs/NativeEqualityCodecs.olean": "5302d4e1cc698743e8ba0ee932cc56149019f7e36e83f200da8b7f6c1aa91dee",
+    "verification/work-native-kernel-return/NativeEqualityCore.lean": "f280c545fc5bb3d0d199e6872831969fc3cbcac0b9b8051c7ffc50208fcaf29a",
+    "verification/work-native-kernel-return/NativeEqualityProblemCore.lean": "76acb99a12f19d937ff788006e5731df55f35ead6e2e9db5e11e3e34526470ae",
+    "verification/work-native-kernel-return/codecs/build-2/result.json": "92ee1dfab7fa1b67726c8d5026fb61d7b38ab756feb6ec3f394b9e21b7676f63",
+    "verification/work-native-kernel-return/codecs/build-2/inputs.json": "4b19b931ed6dc294e62da577ef62339b54eafe2aa8d823f52a04a0c32cc821e9",
+    "verification/native-datum-clauses-canonical-checkpoint/candidate/Concise/NativeUniquePairCodecs.lean": "278e325d3c63f77d5056b7d7a8d82193eaadfc4d503fc9868dbcae8218a5ee71"
+  },
+  "constructor_census": 10,
+  "problem_fields": [
+    "parameters",
+    "guards",
+    "premises",
+    "left",
+    "right"
+  ],
+  "findings": [
+    "Distinct tags0..9 cover every Proof constructor and all fields. Recursive malformed child or multiplier-list payloads propagate none; no branch supplies a default proof.",
+    "Term-list wire uses zero for nil and add for cons; its unconditional structural roundtrip preserves arbitrary finite multiplier lists.",
+    "proof_wire_roundtrip follows all10 constructors; no assumption on indices, term sizes, list lengths, or accepted checker values.",
+    "Problem wire stores all5 fields without dropping parameter indices, nonzero guards, equality premises, or target sides; problem roundtrip is constructor equality.",
+    "Proof outer tag10 and problem tag11 are distinct bounded digits. Generic Tokens.term/list/pair infrastructure preserves suffixes; Tokens.decode calls finish so nonempty trailing payload cannot be accepted as a complete object.",
+    "decode_encode and injectivity are unconditional for arbitrary Proof and Problem objects; they concern exact encodings, not semantic equality or a claim that every numeral is canonical.",
+    "checkCode decodes both entire objects and invokes NativeEqualityProblemCore.check on them. checkCode_decoded and checkCode_problem expose that exact accepted derivation and problem; no fixed target theorem or certificate is selected.",
+    "Only generic core and codec sources are imported by this module; no frame/kernel interpretation or target acceptance import is required."
+  ],
+  "strict_build": {
+    "passed": true,
+    "source_unchanged": true,
+    "result": "verification/work-native-kernel-return/codecs/build-2/result.json"
+  },
+  "axiom_boundary": {
+    "empty_axioms_claimed": false,
+    "reason": "Fresh dependent AX audit found inherited List.get?Internal sparse-case propext through generic EqualityCore.infer premise lookup. Failure/path are preserved by codec audit owner. Root is handling a separate bounded lookup correction; this source review does not waive that guard."
+  },
+  "scope": "Static codec correctness and successful kernel compilation only. Final all-owned AX and execution probes remain separate; no fixed140 changes, no codec-source changes, no whole-datum or foundation-closure claim.",
+  "main_files_written": false,
+  "codec_files_written": false
+}

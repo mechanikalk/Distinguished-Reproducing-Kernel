@@ -1,0 +1,4 @@
+import Drk.Papers.NoFreeParameters.NoncomplexBoundarySelection
+
+#print axioms Drk.FPL.NoncomplexBoundarySelection.quaternionic_excluded_of_descent
+#print axioms Drk.FPL.NoncomplexBoundarySelection.octonionic_excluded_of_descent

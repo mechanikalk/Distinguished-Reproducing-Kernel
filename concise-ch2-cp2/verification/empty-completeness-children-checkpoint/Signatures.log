@@ -1,0 +1,37 @@
+Concise.ConstructiveCompleteness.children_from_derivations : ∀ (i : Nat)
+  (row : Drk.Logicality.NativeArithmetic.NFormula) (start count : Nat),
+  (∀ (j : Nat),
+      LT.lt.{0} j count →
+        ∃ p,
+          Eq.{1} (Concise.ConstructiveTraceChecker.infer p)
+            (some.{0} (Drk.Logicality.NativeArithmetic.substituteNFormula i (HAdd.hAdd.{0, 0, 0} start j) row))) →
+    ∃ ps,
+      And (Eq.{1} (List.length.{0} ps) count)
+        (Eq.{1} (Concise.ConstructiveTraceChecker.checkChildren i row start ps) true)
+'Concise.ConstructiveCompleteness.children_from_derivations' does not depend on any axioms
+Concise.ConstructiveCompleteness.traceSupported_complete : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) EmptyCollection.emptyCollection.{0} →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.traceSupported φ) true →
+      ∀ (ρ : Nat → Nat),
+        Drk.Logicality.NativeArithmetic.numberFormula ρ φ →
+          ∃ p, Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (some.{0} φ)
+'Concise.ConstructiveCompleteness.traceSupported_complete' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+Concise.ConstructiveCompleteness.infer_closed_of_values : ∀ (k : Nat) (a b : Drk.Logicality.NativeArithmetic.ATerm)
+  (m n : Nat),
+  Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue a) (some.{0} m) →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.closedValue b) (some.{0} n) →
+      LE.le.{0} n m →
+        Eq.{1} (Concise.ConstructiveTraceChecker.infer (Drk.Logicality.NativeArithmetic.TraceProof.closedNotLess k a b))
+          (some.{0} (Drk.Logicality.NativeArithmetic.NFormula.neg (Drk.Logicality.NativeArithmetic.lessAt k a b)))
+'Concise.ConstructiveCompleteness.infer_closed_of_values' does not depend on any axioms
+Concise.ConstructiveCompleteness.traceSupported_derivation : ∀ (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Drk.Logicality.NativeArithmetic.TraceSupported φ →
+    Eq.{1} (Drk.Logicality.NativeArithmetic.formulaRegisters φ) EmptyCollection.emptyCollection.{0} →
+      ∀ (ρ : Nat → Nat),
+        Drk.Logicality.NativeArithmetic.numberFormula ρ φ →
+          ∃ p, Eq.{1} (Concise.ConstructiveTraceChecker.infer p) (some.{0} φ)
+'Concise.ConstructiveCompleteness.traceSupported_derivation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

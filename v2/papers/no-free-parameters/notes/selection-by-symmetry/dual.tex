@@ -1,0 +1,120 @@
+% The compact partner and a complete event.
+\paperpage{7}{Duality}{How does the compact dual appear?}{sec:dual}
+The formula on the ball has a boundary. When $z=w$ approaches the unit
+sphere, $1-w^\dagger z$ tends to zero. To see what lies behind this
+denominator, add one reference coordinate.
+
+\topic{Two ways to measure a line}
+Represent $z=(z_1,z_2)$ by the line through $Z=(z_1,z_2,1)$ in $\C^3$.
+Multiplying all three entries by the same nonzero number gives the same
+line. With the signed squared length
+\[
+                      |Z_1|^2+|Z_2|^2-|Z_3|^2 ,
+\]
+the lines of negative squared length are exactly the ball. Indeed, their
+last coordinate cannot vanish. Dividing by it makes that entry one and
+leaves $\norm z^2<1$. The corresponding signed inner product of two
+representatives is $w^\dagger z-1$. This accounts for the expression
+$1-w^\dagger z$ in the denominator, up to sign.
+
+Change the minus in the signed length to a plus. The ordinary inner product
+of the same representatives is now $1+w^\dagger z$. Every line is
+allowed, including those with last coordinate zero. The set of all lines
+is compact because each has a representative on the compact unit sphere
+in $\C^3$, and the map taking a unit vector to its line is continuous.
+
+\topic{What should happen to the kernel?}
+Write $s=w^\dagger z$. Reflecting $w$ to $-w$ changes $1-s$ to $1+s$.
+Could we simply take $H(z,w)=K_-(z,-w)$? It would give $H(z,0)=1$,
+yet $H(z,z)=(1+\norm z^2)^{-3}<1$ for every nonzero $z$ in the ball.
+
+That is impossible for a reproducing kernel with these real diagonal
+values and conjugate symmetry. The Cauchy--Schwarz inequality for the
+two signals compared at $z$ and $0$ requires
+\[
+             1=|H(z,0)|^2\le H(z,z)H(0,0)=H(z,z).
+\]
+Taking the reciprocal after reflection restores the initial increase
+$1+3s+\cdots$ and gives the duality rule we use,
+\begin{equation}\label{eq:dual}
+             K_+(z,w)=\frac{1}{K_-(z,-w)}
+                     =\boxed{\displaystyle(1+w^\dagger z)^3}.
+\end{equation}
+We choose this operation to pass to the dual. The inequality alone
+does not single it out. Applying it twice recovers the original kernel
+on the ball, where $|s|<1$.
+
+The polynomial extends to all $z,w\in\C^2$. In three coordinates it
+is $(W^\dagger Z)^3$. If we rescale $Z$ by $\lambda$, the comparison
+scales by $\lambda^3$. That is why we keep track of the representative
+when comparing projective lines.
+
+\topic{Now we can name the two spaces}
+The negative lines form the complex hyperbolic plane $\CH^2$. All the
+lines with the positive form give the complex projective plane $\CP^2$.
+The two metrics agree at the origin and have opposite curvature.
+\appref{app:geometry}{B} shows why fixing the dual metric and the
+normalization $K_+(z,0)=1$ singles out the cubic.
+
+\conclusion{The compact dual is the projective plane with its cubic
+comparison. Its power comes from the ball calculation and survives duality.}
+
+\paperpage{8}{Conclusion}{Does the whole state return?}{sec:result}
+Take either kernel. It depends on $w^\dagger z$, so the quarter turn
+preserves it. Each self-comparison also reveals the length of the input,
+\[
+            K_-(z,z)=(1-\norm z^2)^{-3},\qquad
+            K_+(z,z)=(1+\norm z^2)^3 .
+\]
+Both readings increase strictly with length on their respective domains.
+This checks the length requirement on \pageof{sec:input}.
+
+\topic{Follow one signal through the event}
+For a fixed label $w$, the signal $f(z)=K(z,w)$ records the comparisons
+with $w$. We call it a \emph{section}. A moving label $w$ goes to $Qw$,
+so its signal becomes
+\[
+              K(z,Qw)=K(Q^{-1}z,w)=f(Q^{-1}z).
+\]
+The same rule works for any finite sum of sections with complex
+coefficients. Take this signal as the changing content of the state.
+
+The ball supports every polynomial degree. The compact kernel ends at
+degree three and reproduces all ten monomials through that degree.
+Each uses its own measure, calculated in \appref{app:moments}{A}.
+Compute the first output by combining two readings at each sample $x$,
+\[
+  \widehat K(z,w)=\int K(Qz,x)K(x,Qw)\,d\mu(x)=K(Qz,Qw)=K(z,w).
+\]
+We have built a complete event,
+\[
+ \boxed{\displaystyle T_K(K,u,\delta,f)
+        =\bigl(K,\,(K,Qu,\delta,f\circ Q^{-1})\bigr).}
+\]
+The new anchor and phase regenerate $Q$. Four steps return every part
+of the state. Going back one position in that cycle gives an exact
+predecessor. Thus the construction supplies the continuing history
+required on the first page.
+
+\topic{Which requirements did the work?}
+{\renewcommand{\arraystretch}{1.28}\small
+\begin{tabularx}{\linewidth}{@{}L L r@{}}
+\toprule
+\thead{What we require} & \thead{What follows} & \thead{Page}\\
+\midrule
+An exact return with a successor & No dimension bound by itself & \pageref{sec:datum}\\
+A vector off the original line determined by the anchor and frame phase alone,
+respecting their symmetries & Exactly two complex directions.
+Completing the frame fixes a unique companion & \pageref{sec:dimension}\\
+A connected open region around zero, finite in volume with equivalent directions
+& A ball, with the radius setting the unit of length & \pageref{sec:tests}\\
+Uniform volume and analytic recovery of every holomorphic polynomial &
+The inverse-cubic kernel on the ball & \pageref{sec:cubic}\\
+Reciprocal reflection & The projective cubic on the compact dual & \pageref{sec:dual}\\
+\bottomrule
+\end{tabularx}\par}
+
+\smallskip
+The result is conditional. To obtain it from the datum alone, one would
+have to derive the shared complex structure, the rule for choosing the
+next vector, and the sampling and duality requirements.

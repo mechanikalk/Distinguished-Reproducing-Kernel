@@ -1,0 +1,49 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/phase-recovery/PhaseRecovery.lean:36:69: error: `fun_prop` was unable to prove `Continuous fun t => Complex.normSq ((t • u) 0) + Complex.normSq ((t • u) 1)`
+
+Issues:
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/phase-recovery/PhaseRecovery.lean:54:35: error: Type mismatch: After simplification, term
+  htp
+ has type
+  dist t 0 < ε
+but is expected to have type
+  dist (-t) 0 < ε
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/phase-recovery/PhaseRecovery.lean:55:16: error: Application type mismatch: The argument
+  t
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  dist ?m.2059 0 < ε
+of sort `Prop` in the application
+  he t
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/phase-recovery/PhaseRecovery.lean:18:66: error: unsolved goals
+case h
+B C : HermitianForm Homogeneous
+ha : (B anchor) anchor = (C anchor) anchor
+hc : (C anchor) anchor ≠ 0
+h : ∀ (u : HyperbolicTopology.Ball), (B (affineLift ↑u)) (affineLift ↑u) ^ 3 = (C (affineLift ↑u)) (affineLift ↑u) ^ 3
+u : Affine
+q : ℝ → ℂ :=
+  fun t => (B anchor) anchor + ↑t * ((B (tail u)) anchor + (B anchor) (tail u)) + ↑t ^ 2 * (B (tail u)) (tail u)
+r : ℝ → ℂ :=
+  fun t => (C anchor) anchor + ↑t * ((C (tail u)) anchor + (C anchor) (tail u)) + ↑t ^ 2 * (C (tail u)) (tail u)
+hfcont : Continuous fun t => q t ^ 2 + q t * r t + r t ^ 2
+hfzero : q 0 ^ 2 + q 0 * r 0 + r 0 ^ 2 ≠ 0
+hfnear : ∀ᶠ (z : ℝ) in 𝓝 0, q z ^ 2 + q z * r z + r z ^ 2 ≠ 0
+hbcont : Continuous fun t => Complex.normSq ((t • u) 0) + Complex.normSq ((t • u) 1)
+hbnear : ∀ᶠ (t : ℝ) in 𝓝 0, Complex.normSq ((t • u) 0) + Complex.normSq ((t • u) 1) < 1
+heq : ∀ᶠ (t : ℝ) in 𝓝 0, q t = r t
+ε : ℝ
+hε : ε > 0
+he : ∀ ⦃y : ℝ⦄, dist y 0 < ε → q y = r y
+t : ℝ := ε / 2
+ht : 0 < t
+htp : dist t 0 < ε
+htn : dist (-t) 0 < ε
+⊢ (B (affineLift u)) (affineLift u) = (C (affineLift u)) (affineLift u)
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-kernel-pairing/phase-recovery/PhaseRecovery.lean:30:54: error: This simp argument is unused:
+  zero_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [q, r, Complex.ofReal_zero, zero_mul, z̵e̵r̵o̵_̵p̵o̵w̵,̵ ̵add_zero, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

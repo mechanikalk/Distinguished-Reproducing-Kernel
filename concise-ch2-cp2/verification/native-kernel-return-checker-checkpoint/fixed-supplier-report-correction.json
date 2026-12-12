@@ -1,0 +1,17 @@
+{
+  "status": "bounded-report-only-correction",
+  "previous_template_sha256": "213928245aac8cebda55af134dd7033222a10b40ca5a8182fd42772e14c0c1f6",
+  "corrected_template_sha256": "7c07ac78988b47532fa02160d253dade3fbd5ec29e251a5a3ca802f27a827bc8",
+  "old_checker_sha256": "6f0cea430805669824dc93a62c1ab338b462fcfb3a1bd8984ed615b2e1155d7b",
+  "old_contract_sha256": "0327e58d3008e12720d24cf299982c74abccf76e774ebb446e3611a966776b23",
+  "old_preflight_sha256": "e75423380204312c6a13ce2e6eb44c8f97379dd4e6527f118cbfeccbf5103d3a",
+  "old_review_sha256": "d839c4f79c49e38a61c9c456264035a077df63886584b33e20aecf44ba9b9413",
+  "source_change": {
+    "old": "            \"fixed_suppliers_reached\": sorted(fixed),\n            \"fixed_certificate_independence\": config[\"fixed_certificate_independence\"],",
+    "new": "            \"fixed_suppliers_reached\": sorted(fixed_suppliers & reached),\n            \"fixed_suppliers_monitored_expected\": sorted(fixed),\n            \"fixed_certificate_independence\": config[\"fixed_certificate_independence\"],"
+  },
+  "guards_changed": false,
+  "exclusions_changed": false,
+  "owner_gates_changed": false,
+  "reason": "Selected membership routes may omit permitted own fixed providers from forbidden. Report actual local fixed-provider intersection, separately retain monitored expected exceptions; all-owner gates already check exact full fixed-provider policy."
+}

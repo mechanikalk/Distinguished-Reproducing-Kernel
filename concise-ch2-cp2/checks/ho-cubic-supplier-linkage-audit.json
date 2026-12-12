@@ -1,0 +1,72 @@
+{
+  "request": "Find existing Lean derivations supplying the H cubic exclusion restrictions and connect them without adding premises.",
+  "updated_utc": "2026-10-15T03:11:19.058856+00:00",
+  "target": "QuaternionicCubicSupplierConnection.no_cubic_evaluation_of_diagonal",
+  "status": "No complete compatible upstream composition found; requested universal connection remains unfinished.",
+  "semantic_rule": "A contradiction between two requirements derived for every member of a family excludes the family. No independent exhaustive classification is necessary if those necessity implications are proved.",
+  "searched": [
+    "Active v2 Drk modules, check call sites and source papers",
+    "Older parent Drk/Papers proof suppliers, read-only"
+  ],
+  "premise_links": [
+    {
+      "premise": "hsource: surjective real-linear Cubic -> H",
+      "existing": "CompactCubicSections.coordinateEquiv and probe_sections_span_eq",
+      "finding": "These cover the 10-complex-dimensional CH2 cubic carrier. The H Casimir source is 20 complex dimensions; no same-source identification found."
+    },
+    {
+      "premise": "hcompact: covariance of E 0 through cubicGenerator and targetGenerator",
+      "existing": "RealOperatorKernelTransport.transport_evaluation; quaternionic_transport; QuaternionicCompactIsotropy.origin_evaluation",
+      "finding": "The generic lift consumes covariance of the same operator kernel. Its concrete quaternionic instantiation is the degree-one H^2 evaluator. No identification with the 20-complex-dimensional cubic action was located."
+    },
+    {
+      "premise": "htransport: E_t (U f) = bundleWeight l t smul E_0 f",
+      "existing": "QuaternionicDiscreteSeriesDiagonal.bundleWeight_sq and evaluation_diagonal",
+      "finding": "The first calculates the specified scalar cocycle; the second takes this evaluation transport as an argument. No implemented noncompact section action supplying the premise was found."
+    },
+    {
+      "premise": "hdiag: E_t E_t* = (1-t^2)^(-3) I",
+      "existing": "QuaternionicWeightedCubicEvaluation.evaluation_diagonal; QuaternionicHardyEndpoint.axis_diagonal; QuaternionicEndpointOverlap.endpoint_diagonal",
+      "finding": "The actual compact evaluator gives (1+normSq q)^3 I. Hardy endpoints give a quaternion-valued inverse-cubic kernel diagonal but no identification with this same E_t E_t*. At t=sqrt(1/2), the compact coefficient is 27/8 rather than 8."
+    }
+  ],
+  "already_closed_connections": [
+    "degree_one_of_evaluation derives l=1 from the same supplied boost and coisometry identities.",
+    "no_cubic_evaluation_of_diagonal derives nonzero origin evaluation and the half-radius coisometry coefficient from its diagonal input.",
+    "intertwiner_eq_zero supplies the compact Casimir contradiction on the same supplied cubic action.",
+    "admitted_empty_of_origin_energy derives origin normalization, kernel nonvanishing and conjugate origin column from its geometric inputs.",
+    "represented_admitted_empty already derives evaluation naturality and kernel nonvanishing for arbitrary invertible value frames/common isometric representations of the compact norm-cubic evaluator."
+  ],
+  "parent_audit": "Older kernel-power, boundary-factorization and exhaustion suppliers store the relevant identities as fields; they do not discharge this target from the current datum.",
+  "not_claimed": [
+    "That an arbitrary opaque ClosureProposal is a counterexample to the intended full datum.",
+    "That every requirement must fail separately.",
+    "That finite-probe arguments are non-universal within their stated hypotheses.",
+    "That the current failure to find a connection proves no such derivation can exist."
+  ],
+  "lean_library_changed": false,
+  "new_premises": false,
+  "new_axioms": false,
+  "diagnostic_check": {
+    "path": "tmp/ho-cubic-supplier-linkage/SupplierChecks.lean",
+    "command": "lake env lean tmp/ho-cubic-supplier-linkage/SupplierChecks.lean",
+    "exit_code": 0,
+    "claims": [
+      "The actual compact evaluation has coefficient 27/8 at squared radius 1/2.",
+      "The full H cubic Casimir source has complex dimension 20."
+    ],
+    "log": "checks/ho-cubic-supplier-linkage-lean.log"
+  },
+  "source_sha256": {
+    "Drk/Papers/NoFreeParameters/QuaternionicCubicSupplierConnection.lean": "427d89a83970fda863ca87148010d6a912618d64d568a2a3e308cc7e2601b793",
+    "Drk/Papers/NoFreeParameters/QuaternionicCubicOriginCasimir.lean": "aec7f853d4a98c4c1563518a0b2a4fd30edf90b7f8d11e018df3740fe389d9ed",
+    "Drk/Papers/NoFreeParameters/QuaternionicWeightedCubicEvaluation.lean": "554daf3b2356d542963cf47a3fe6f27fd405e78ab785c5659b0a42da2166f257",
+    "Drk/Papers/NoFreeParameters/QuaternionicDiscreteSeriesDiagonal.lean": "6af1e44ae218826525f24b8027ebceee6b3c2257cf0c11498da421fe237f2ffb",
+    "Drk/Papers/NoFreeParameters/QuaternionicGeneratedEvaluationExclusion.lean": "e23b94243e60189c572e2e58faa769f9900b3df95f0cf88f0d408b732bbe15c4",
+    "Drk/Papers/NoFreeParameters/RealOperatorKernelTransport.lean": "9e1f174b3f4b6eb692dc0496671f9d6cf73064c5ff95bac8261d293e1f2976fb",
+    "Drk/Papers/NoFreeParameters/QuaternionicCompactIsotropy.lean": "4f5a25ddca964da7ed5bd7c05f9641464f085ba73175b12a5056c1a578a669f6",
+    "Drk/Papers/NoFreeParameters/CompactCubicSections.lean": "4df1d52e18f37222bed833d19a962a03cb7ac142333d76c5bf67decf4882a4ed",
+    "Drk/Papers/NoFreeParameters/QuaternionicHardyEndpoint.lean": "7a4ff64bc70b78f31ef895e42a12a1ed5c62f90fcbe0235dba67cdfcaf477bd3",
+    "tmp/ho-cubic-supplier-linkage/SupplierChecks.lean": "5519781a604b44e1ddfef54752faf12eac2a020c3abbdcaf0f1d954bc6229363"
+  }
+}

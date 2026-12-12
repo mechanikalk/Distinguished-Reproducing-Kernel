@@ -1,0 +1,65 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-symmetry/NativeKernelCenterRecovery.lean:97:41: error: Tactic `decide` failed for proposition
+  1 / 4 * (1 / 4) < 1
+because its `Decidable` instance
+  (1 / 4 * (1 / 4)).instDecidableLt 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (1 / 4 * (1 / 4)).blt 1, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-symmetry/NativeKernelCenterRecovery.lean:98:41: error: Tactic `decide` failed for proposition
+  1 / 2 * (1 / 2) < 1
+because its `Decidable` instance
+  (1 / 2 * (1 / 2)).instDecidableLt 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (1 / 2 * (1 / 2)).blt 1, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-symmetry/NativeKernelCenterRecovery.lean:107:29: error: Tactic `decide` failed for proposition
+  ofRat (1 / 2) = 2 * ofRat (1 / 4)
+because its `Decidable` instance
+  NativeGaussianRational.instDecidableEqScalar (ofRat (1 / 2)) (2 * ofRat (1 / 4))
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `instDecidableEqRat.decEq`, `NativeGaussianRational.instDecidableEqScalar`, and `NativeGaussianRational.instDecidableEqScalar.decEq`, reduction got stuck at the `Decidable` instance
+  match (Rat.mul 1 (Rat.inv 2)).num,
+    ((NativeGaussianRational.Scalar.re 2 * (ofRat (1 / 4)).re).sub
+        (NativeGaussianRational.Scalar.im 2 * (ofRat (1 / 4)).im)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-symmetry/NativeKernelCenterRecovery.lean:111:88: error: Tactic `decide` failed for proposition
+  4 * ofRat (1 / 4) = 1
+because its `Decidable` instance
+  NativeGaussianRational.instDecidableEqScalar (4 * ofRat (1 / 4)) 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `instDecidableEqRat.decEq`, `NativeGaussianRational.instDecidableEqScalar`, and `NativeGaussianRational.instDecidableEqScalar.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    ((NativeGaussianRational.Scalar.re 4 * (ofRat (1 / 4)).re).sub
+        (NativeGaussianRational.Scalar.im 4 * (ofRat (1 / 4)).im)).num,
+    ↑1 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯

@@ -1,0 +1,56 @@
+Concise.CubicCertificate.certificateCode : Nat
+Concise.ProductSolution.code : Concise.CubicCheckerCore.Proof → Nat
+Concise.ProductSolution.jointCode : Nat
+Concise.CompatibleCertificate.code : Concise.CompatibleCertificate.Expr → Concise.CompatibleCertificate.Expr → Nat
+Concise.IncidenceSolution.jointCode : Nat
+Concise.SignedIncidenceSolution.jointCode : Nat
+Concise.FieldIncidenceSolution.jointCode : Nat
+Concise.ProjectionSolution.code : Nat
+Concise.PowerCertificateSemantics.code : Nat → Nat
+Concise.ProjectorCertificateSemantics.code : Nat
+Concise.ConstructiveWitness.decode_encoded : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeTraceProof (Concise.ConstructiveEncoders.encodeTraceProof p)) (some.{0} p)
+Concise.ConstructiveWitness.decode_children_encoded : ∀ (ps : List.{0} Drk.Logicality.NativeArithmetic.TraceProof),
+  Eq.{1} (Concise.ConstructiveCodecs.decodeTraceChildren (Concise.ConstructiveEncoders.encodeTraceChildren ps))
+    (some.{0} ps)
+Concise.ConstructiveWitness.check_encoded : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Eq.{1}
+    (Concise.ConstructiveCodecs.checkTraceProofCode (Concise.ConstructiveEncoders.encodeTraceProof p)
+      (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+    (Concise.ConstructiveTraceChecker.check p φ)
+Concise.ConstructiveWitness.accepted_encoded : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff
+    (Eq.{1}
+      (Concise.ConstructiveCodecs.checkTraceProofCode (Concise.ConstructiveEncoders.encodeTraceProof p)
+        (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+      true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.inferTraceProof p) (some.{0} φ))
+Concise.ConstructiveWitness.legacy_accepts_encoded : ∀ (p : Drk.Logicality.NativeArithmetic.TraceProof)
+  (φ : Drk.Logicality.NativeArithmetic.NFormula),
+  Iff
+    (Eq.{1}
+      (Drk.Logicality.NativeArithmetic.checkTraceProofCode (Concise.ConstructiveEncoders.encodeTraceProof p)
+        (Drk.Logicality.NativeArithmetic.encodeNFormula φ))
+      true)
+    (Eq.{1} (Drk.Logicality.NativeArithmetic.inferTraceProof p) (some.{0} φ))
+Concise.CubicCertificate.certificateCode_eq_legacy : Eq.{1} Concise.CubicCertificate.certificateCode
+  (Drk.Logicality.NativeArithmetic.encodeTraceProof Concise.CubicCertificate.certificate)
+Concise.ProductSolution.code_eq_legacy : ∀ (p : Concise.CubicCheckerCore.Proof),
+  Eq.{1} (Concise.ProductSolution.code p)
+    (Drk.Logicality.NativeArithmetic.encodeTraceProof (Concise.CubicCheckerBridge.proof p))
+Concise.CompatibleCertificate.code_eq_legacy : ∀ (a b : Concise.CompatibleCertificate.Expr),
+  Eq.{1} (Concise.CompatibleCertificate.code a b)
+    (Drk.Logicality.NativeArithmetic.encodeTraceProof (Concise.CompatibleCertificate.certificate a b))
+Concise.CompatibleCertificate.equalityFormula_indices : ∀ (a b : Concise.CompatibleCertificate.Expr),
+  Eq.{1} (Concise.CompatibleCertificate.equalityFormula a b)
+    (Drk.Logicality.NativeArithmetic.NFormula.conj (Concise.CompatibleCertificate.atomEquality a b 0)
+      (Drk.Logicality.NativeArithmetic.NFormula.conj (Concise.CompatibleCertificate.atomEquality a b 1)
+        (Concise.CompatibleCertificate.atomEquality a b 2)))
+Concise.CompatibleCertificate.certificate_indices : ∀ (a b : Concise.CompatibleCertificate.Expr),
+  Eq.{1} (Concise.CompatibleCertificate.certificate a b)
+    (Drk.Logicality.NativeArithmetic.TraceProof.base
+      (Drk.Logicality.NativeArithmetic.NProof.conj (Concise.CompatibleCertificate.atomCertificate a b 0)
+        (Drk.Logicality.NativeArithmetic.NProof.conj (Concise.CompatibleCertificate.atomCertificate a b 1)
+          (Concise.CompatibleCertificate.atomCertificate a b 2))))

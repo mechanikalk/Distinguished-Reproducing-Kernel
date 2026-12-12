@@ -1,0 +1,1058 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:45:2: error: Tactic `decide` failed for proposition
+  (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:53:2: error: Tactic `decide` failed for proposition
+  ((((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.arrow b, f⟩ =>
+                      ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨b, f.app __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.arrow b, f⟩ =>
+                        ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                            some ⟨b, f.app __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.arrow b, f⟩ =>
+                          ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                              some ⟨b, f.app __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    ((((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.arrow b, f⟩ =>
+                      ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨b, f.app __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.arrow b, f⟩ =>
+                        ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                            some ⟨b, f.app __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.arrow b, f⟩ =>
+                          ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                              some ⟨b, f.app __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    ((((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.arrow b, f⟩ =>
+                      ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨b, f.app __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.arrow b, f⟩ =>
+                        ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                            some ⟨b, f.app __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.arrow b, f⟩ =>
+                          ((lookupVar [Ty.scalar.arrow Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = a then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                              some ⟨b, f.app __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:61:2: error: Tactic `decide` failed for proposition
+  ((((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.list, xs⟩ =>
+                      ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨Ty.scalar, xs.sum __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.list, xs⟩ =>
+                        ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.list, xs⟩ =>
+                          ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                              fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    ((((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.list, xs⟩ =>
+                      ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨Ty.scalar, xs.sum __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.list, xs⟩ =>
+                        ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.list, xs⟩ =>
+                          ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                              fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    ((((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __discr =>
+                    match __discr with
+                    | ⟨a.list, xs⟩ =>
+                      ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                            some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __do_lift =>
+                        (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                          some ⟨Ty.scalar, xs.sum __do_lift⟩
+                    | x => none).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __discr =>
+                      match __discr with
+                      | ⟨a.list, xs⟩ =>
+                        ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                      | x => none).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (((((lookupVar [Ty.scalar.list] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                        fun __discr =>
+                        match __discr with
+                        | ⟨a.list, xs⟩ =>
+                          ((lookupVar [a, Ty.scalar.list] 0).bind fun __discr =>
+                                some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                            fun __do_lift =>
+                            (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                              fun __do_lift => some ⟨Ty.scalar, xs.sum __do_lift⟩
+                        | x => none).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                if
+                    NativeEqualityCore.check [] []
+                        (NativeEqualityCore.Proof.ideal
+                          ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                          (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                        a b =
+                      true then
+                  some (TypedFormula.eq s t)
+                else none).isSome,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:68:2: error: Tactic `decide` failed for proposition
+  ∀ (a : ScalarTerm [Ty.scalar]),
+    ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift =>
+              (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar]),
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ArithmeticTerm),
+            reify [] a = some a_4 →
+              ∀ (a : ArithmeticTerm),
+                reify [] a_2 = some a →
+                  NativeEqualityCore.check [] []
+                      (NativeEqualityCore.Proof.ideal ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                        (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                      a_4 a =
+                    false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift =>
+          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+            some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+      fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify []
+      (⋯ ▸
+        ⟨Ty.scalar,
+            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).add
+              TypedTerm.one⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            ∀ (a_1 : ArithmeticTerm),
+              reify []
+                    (⋯ ▸
+                      ⟨Ty.scalar,
+                          TypedTerm.one.add
+                            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd)⟩.snd) =
+                  some a_1 →
+                NativeEqualityCore.check [] []
+                    (NativeEqualityCore.Proof.ideal ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                      (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                    a a_1 =
+                  false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:76:2: error: Tactic `decide` failed for proposition
+  ∀ (a : List (ScalarTerm [Ty.scalar, Ty.scalar])),
+    ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun __do_lift => some [__do_lift]) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar, Ty.scalar]),
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ScalarTerm [Ty.scalar, Ty.scalar]),
+            ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __do_lift =>
+                      (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                        some ⟨Ty.scalar, TypedTerm.one.add __do_lift⟩).bind
+                  fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+                some a_4 →
+              ∀ (a_6 : ArithmeticTerm),
+                reify a a_2 = some a_6 →
+                  ∀ (a_8 : ArithmeticTerm),
+                    reify a a_4 = some a_8 →
+                      NativeEqualityCore.check [] []
+                          (NativeEqualityCore.Proof.ideal
+                            ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                            (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                          a_6 a_8 =
+                        false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+      fun __do_lift => some [__do_lift]).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify [⋯ ▸ ⟨⟨Ty.scalar, Var.zero.succ⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd]
+      (⋯ ▸
+        ⟨Ty.scalar,
+            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).add
+              TypedTerm.one⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            ∀ (a_1 : ArithmeticTerm),
+              reify [⋯ ▸ ⟨⟨Ty.scalar, Var.zero.succ⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd]
+                    (⋯ ▸
+                      ⟨Ty.scalar,
+                          TypedTerm.one.add
+                            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd)⟩.snd) =
+                  some a_1 →
+                NativeEqualityCore.check [] []
+                    (NativeEqualityCore.Proof.ideal ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                      (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                    a a_1 =
+                  false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:90:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:97:2: error: Tactic `decide` failed for proposition
+  (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    (((lookupVar [Ty.scalar] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                      fun __do_lift_1 =>
+                      (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind
+                        fun __do_lift_2 => some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (reify atoms s).bind fun a =>
+            ((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind fun a =>
+                  some [a]).bind
+              fun guards =>
+              if
+                  NativeEqualityCore.check guards []
+                      (NativeEqualityCore.Proof.ideal
+                        ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                        NativeGeometryCore.Term.one [])
+                      a NativeGeometryCore.Term.one =
+                    true then
+                some (TypedFormula.eq s TypedTerm.one)
+              else none).isSome =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    (((lookupVar [Ty.scalar] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                      fun __do_lift_1 =>
+                      (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind
+                        fun __do_lift_2 => some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (reify atoms s).bind fun a =>
+            ((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind fun a =>
+                  some [a]).bind
+              fun guards =>
+              if
+                  NativeEqualityCore.check guards []
+                      (NativeEqualityCore.Proof.ideal
+                        ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                        NativeGeometryCore.Term.one [])
+                      a NativeGeometryCore.Term.one =
+                    true then
+                some (TypedFormula.eq s TypedTerm.one)
+              else none).isSome
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    (((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    (((lookupVar [Ty.scalar] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                      fun __do_lift_1 =>
+                      (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind
+                        fun __do_lift_2 => some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          (reify atoms s).bind fun a =>
+            ((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind fun a =>
+                  some [a]).bind
+              fun guards =>
+              if
+                  NativeEqualityCore.check guards []
+                      (NativeEqualityCore.Proof.ideal
+                        ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                        NativeGeometryCore.Term.one [])
+                      a NativeGeometryCore.Term.one =
+                    true then
+                some (TypedFormula.eq s TypedTerm.one)
+              else none).isSome,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:104:2: error: Tactic `decide` failed for proposition
+  ∀ (a : List (ScalarTerm [Ty.scalar])),
+    ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun __do_lift => some [__do_lift]) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar]),
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    (((lookupVar [Ty.scalar] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                      fun __do_lift_1 =>
+                      (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind
+                        fun __do_lift_2 => some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ArithmeticTerm),
+            reify a a_2 = some a_4 →
+              NativeEqualityCore.check [] []
+                  (NativeEqualityCore.Proof.ideal
+                    ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                    NativeGeometryCore.Term.one [])
+                  a_4 NativeGeometryCore.Term.one =
+                false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+      fun __do_lift => some [__do_lift]).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd]
+      (⋯ ▸
+        ⟨Ty.scalar,
+            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).mul
+              (⋯ ▸
+                ⟨Ty.scalar,
+                    (⋯ ▸
+                        ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).inv⟩.snd)⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            NativeEqualityCore.check [] []
+                (NativeEqualityCore.Proof.ideal
+                  ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv) NativeGeometryCore.Term.one
+                  [])
+                a NativeGeometryCore.Term.one =
+              false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:111:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:118:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:125:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:134:2: error: Tactic `decide` failed for proposition
+  ∀ (a : List (ScalarTerm [Ty.scalar, Ty.scalar])),
+    ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun __do_lift =>
+          ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                fun __do_lift => some [__do_lift]).bind
+            fun __do_lift_1 => some (__do_lift :: __do_lift_1)) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar, Ty.scalar]),
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    (((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                              some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                          fun __do_lift =>
+                          (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                            fun __do_lift => some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                      fun __do_lift_1 =>
+                      (if h : __do_lift_1.fst = Ty.scalar then some (h ▸ __do_lift_1.snd) else none).bind
+                        fun __do_lift_2 => some ⟨Ty.scalar, __do_lift.mul __do_lift_2⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ArithmeticTerm),
+            reify a a_2 = some a_4 →
+              ∀ (a_6 : List ArithmeticTerm),
+                ((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero.succ) a)).bind fun a =>
+                      some [a]) =
+                    some a_6 →
+                  NativeEqualityCore.check a_6 []
+                      (NativeEqualityCore.Proof.ideal
+                        ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                        NativeGeometryCore.Term.one [])
+                      a_4 NativeGeometryCore.Term.one =
+                    false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+      fun __do_lift =>
+      ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun __do_lift_1 => some (__do_lift :: __do_lift_1)).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify
+      [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd,
+        ⋯ ▸ ⟨⟨Ty.scalar, Var.zero.succ⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd]
+      (⋯ ▸
+        ⟨Ty.scalar,
+            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).mul
+              (⋯ ▸
+                ⟨Ty.scalar,
+                    (⋯ ▸
+                        ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).inv⟩.snd)⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            ∀ (a_1 : List ArithmeticTerm),
+              ((Option.map NativeGeometryCore.Term.var
+                        (atomIndex (TypedTerm.bound Var.zero.succ)
+                          [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd,
+                            ⋯ ▸
+                              ⟨⟨Ty.scalar, Var.zero.succ⟩.fst,
+                                  TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd])).bind
+                    fun a => some [a]) =
+                  some a_1 →
+                NativeEqualityCore.check a_1 []
+                    (NativeEqualityCore.Proof.ideal
+                      ((NativeGeometryCore.Term.var 0).mul (NativeGeometryCore.Term.var 0).inv)
+                      NativeGeometryCore.Term.one [])
+                    a NativeGeometryCore.Term.one =
+                  false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:142:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:150:2: error: Tactic `decide` failed for proposition
+  (((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift =>
+            ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                  fun __do_lift => some [__do_lift]).bind
+              fun __do_lift_1 => some (__do_lift :: __do_lift_1)).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.inv⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                (((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind
+                          fun __do_lift =>
+                          (Option.map NativeGeometryCore.Term.var
+                                (atomIndex (TypedTerm.bound Var.zero.succ) atoms)).bind
+                            fun __do_lift_1 => some (__do_lift, __do_lift_1)).bind
+                      fun a => some [a]).bind
+                  fun equations =>
+                  if NativeEqualityCore.check [] equations (NativeEqualityCore.Proof.premise 0).inv a b = true then
+                    some (TypedFormula.eq s t)
+                  else none).isSome =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift =>
+            ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                  fun __do_lift => some [__do_lift]).bind
+              fun __do_lift_1 => some (__do_lift :: __do_lift_1)).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.inv⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                (((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind
+                          fun __do_lift =>
+                          (Option.map NativeGeometryCore.Term.var
+                                (atomIndex (TypedTerm.bound Var.zero.succ) atoms)).bind
+                            fun __do_lift_1 => some (__do_lift, __do_lift_1)).bind
+                      fun a => some [a]).bind
+                  fun equations =>
+                  if NativeEqualityCore.check [] equations (NativeEqualityCore.Proof.premise 0).inv a b = true then
+                    some (TypedFormula.eq s t)
+                  else none).isSome
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    (((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift =>
+            ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                  fun __do_lift => some [__do_lift]).bind
+              fun __do_lift_1 => some (__do_lift :: __do_lift_1)).bind
+        fun atoms =>
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.inv⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun s =>
+          ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift =>
+                    (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                      some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun t =>
+            (reify atoms s).bind fun a =>
+              (reify atoms t).bind fun b =>
+                (((Option.map NativeGeometryCore.Term.var (atomIndex (TypedTerm.bound Var.zero) atoms)).bind
+                          fun __do_lift =>
+                          (Option.map NativeGeometryCore.Term.var
+                                (atomIndex (TypedTerm.bound Var.zero.succ) atoms)).bind
+                            fun __do_lift_1 => some (__do_lift, __do_lift_1)).bind
+                      fun a => some [a]).bind
+                  fun equations =>
+                  if NativeEqualityCore.check [] equations (NativeEqualityCore.Proof.premise 0).inv a b = true then
+                    some (TypedFormula.eq s t)
+                  else none).isSome,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:157:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:165:2: error: Tactic `decide` failed for proposition
+  ∀ (a : List (ScalarTerm [Ty.scalar, Ty.scalar])),
+    ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun __do_lift =>
+          ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                        some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                    fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+                fun __do_lift => some [__do_lift]).bind
+            fun __do_lift_1 => some (__do_lift :: __do_lift_1)) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar, Ty.scalar]),
+        ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr =>
+                      some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.inv⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ScalarTerm [Ty.scalar, Ty.scalar]),
+            ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr =>
+                          some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                      fun __do_lift =>
+                      (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                        some ⟨Ty.scalar, __do_lift.inv⟩).bind
+                  fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+                some a_4 →
+              ∀ (a_6 : ArithmeticTerm),
+                reify a a_2 = some a_6 →
+                  ∀ (a_8 : ArithmeticTerm),
+                    reify a a_4 = some a_8 →
+                      NativeEqualityCore.check [] [] (NativeEqualityCore.Proof.premise 0).inv a_6 a_8 = false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar, Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+      fun __do_lift =>
+      ((((lookupVar [Ty.scalar, Ty.scalar] 1).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+            fun __do_lift => some [__do_lift]).bind
+        fun __do_lift_1 => some (__do_lift :: __do_lift_1)).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify
+      [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd,
+        ⋯ ▸ ⟨⟨Ty.scalar, Var.zero.succ⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd]
+      (⋯ ▸ ⟨Ty.scalar, (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).inv⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            ∀ (a_1 : ArithmeticTerm),
+              reify
+                    [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd,
+                      ⋯ ▸ ⟨⟨Ty.scalar, Var.zero.succ⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd]
+                    (⋯ ▸
+                      ⟨Ty.scalar,
+                          (⋯ ▸
+                              ⟨⟨Ty.scalar, Var.zero.succ⟩.fst,
+                                  TypedTerm.bound ⟨Ty.scalar, Var.zero.succ⟩.snd⟩.snd).inv⟩.snd) =
+                  some a_1 →
+                NativeEqualityCore.check [] [] (NativeEqualityCore.Proof.premise 0).inv a a_1 = false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:173:2: error: No goals to be solved
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean:180:2: error: Tactic `decide` failed for proposition
+  ∀ (a : List (ScalarTerm [Ty.scalar])),
+    ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+          fun __do_lift => some [__do_lift]) =
+        some a →
+      ∀ (a_2 : ScalarTerm [Ty.scalar]),
+        ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+                  fun __do_lift =>
+                  (if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind fun __do_lift =>
+                    some ⟨Ty.scalar, __do_lift.add TypedTerm.one⟩).bind
+              fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none) =
+            some a_2 →
+          ∀ (a_4 : ArithmeticTerm),
+            reify a a_2 = some a_4 →
+              NativeEqualityCore.check [] []
+                  (NativeEqualityCore.Proof.ideal ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                    (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                  a_4 NativeGeometryCore.Term.zero =
+                false
+because its `Decidable` instance
+  ((((lookupVar [Ty.scalar] 0).bind fun __discr => some ⟨__discr.fst, TypedTerm.bound __discr.snd⟩).bind
+          fun __do_lift => if h : __do_lift.fst = Ty.scalar then some (h ▸ __do_lift.snd) else none).bind
+      fun __do_lift => some [__do_lift]).decidableForallMem
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Option.decidableForallMem`, `instDecidableEqTy_nativeJointElaboration`, and `instDecidableEqTy_nativeJointElaboration.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    reify [⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd]
+      (⋯ ▸
+        ⟨Ty.scalar,
+            (⋯ ▸ ⟨⟨Ty.scalar, Var.zero⟩.fst, TypedTerm.bound ⟨Ty.scalar, Var.zero⟩.snd⟩.snd).add
+              TypedTerm.one⟩.snd) with
+  | none => isTrue ⋯
+  | some a =>
+    if h :
+        (fun a =>
+            NativeEqualityCore.check [] []
+                (NativeEqualityCore.Proof.ideal ((NativeGeometryCore.Term.var 0).add NativeGeometryCore.Term.one)
+                  (NativeGeometryCore.Term.one.add (NativeGeometryCore.Term.var 0)) [])
+                a NativeGeometryCore.Term.zero =
+              false)
+          a then
+      isTrue ⋯
+    else isFalse ⋯

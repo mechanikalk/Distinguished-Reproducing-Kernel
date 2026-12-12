@@ -1,0 +1,36 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-geometric-recovery/section-faithfulness/NativeJointSignedTransport.lean:135:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.map ?m.94 (?m.95 :: ?m.96)
+in the target expression
+  List.map (move s) (List.map (move s) (List.map (move s) (List.map (move s) (r :: rs)))) = r :: rs
+
+case cons
+I : Type
+face : Bool
+s : Input face I
+i : I
+r : NativeJointGenericSentence.Row
+rs : List NativeJointGenericSentence.Row
+ih :
+  s.val.snd.snd.snd i = NativeJointGenericSentence.rowsSection scalarOps face rs →
+    content (successor s) i = rows face (List.map (move s) rs) →
+      content (successor (successor s)) i = rows face (List.map (move (successor s)) (List.map (move s) rs)) →
+        content (successor (successor (successor s))) i =
+            rows face
+              (List.map (move (successor (successor s))) (List.map (move (successor s)) (List.map (move s) rs))) →
+          content (successor (successor (successor (successor s)))) i =
+              rows face
+                (List.map (move (successor (successor (successor s))))
+                  (List.map (move (successor (successor s))) (List.map (move (successor s)) (List.map (move s) rs)))) →
+            List.map (move s) (List.map (move s) (List.map (move s) (List.map (move s) rs))) = rs
+hr : s.val.snd.snd.snd i = NativeJointGenericSentence.rowsSection scalarOps face (r :: rs)
+h1 : content (successor s) i = rows face (List.map (move s) (r :: rs))
+h2 : content (successor (successor s)) i = rows face (List.map (move (successor s)) (List.map (move s) (r :: rs)))
+h3 :
+  content (successor (successor (successor s))) i =
+    rows face (List.map (move (successor (successor s))) (List.map (move (successor s)) (List.map (move s) (r :: rs))))
+h4 :
+  content (successor (successor (successor (successor s)))) i =
+    rows face
+      (List.map (move (successor (successor (successor s))))
+        (List.map (move (successor (successor s))) (List.map (move (successor s)) (List.map (move s) (r :: rs)))))
+⊢ List.map (move s) (List.map (move s) (List.map (move s) (List.map (move s) (r :: rs)))) = r :: rs

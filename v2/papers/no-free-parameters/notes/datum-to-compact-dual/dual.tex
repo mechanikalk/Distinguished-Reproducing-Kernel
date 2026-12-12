@@ -1,0 +1,163 @@
+% 7. A witness and the whole state
+\paperpage{7}{Existence}{Can the successor take the same step?}{sec:cycle}
+Choose $u=e_1$ and $b=e_2$ in $\C^2$. In this frame the calculated step is
+\[
+       J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+       J(x_1,x_2)=(x_2,-x_1).
+\]
+Swapping the coordinates and changing one sign preserves every complex
+inner product. The trace is zero, and $e^{tJ}$ is a rotation with determinant
+one. So there is a step that passes both tests. We still have to show where
+the \emph{next} step comes from.
+
+\topic{Recovering the second direction}
+In two dimensions a unit vector $u$ has just one complex line perpendicular
+to it. The carried determinant phase $\delta$ fixes a unique unit companion
+on that line. For $u=(u_1,u_2)^T$, take
+\[
+   b=\delta\begin{pmatrix}-\overline{u_2}\\\overline{u_1}\end{pmatrix},
+   \qquad u^\dagger b=0,\qquad \norm b=1,\qquad \det[u\ \ b]=\delta .
+\]
+Any other perpendicular unit vector is a unit scalar times $b$. That scalar
+would also multiply the determinant, so the given phase fixes it to one.
+
+The event takes the frame $(u,b)$ to $(-b,u)$. Its determinant is still
+$\delta$. Thus the new anchor $-b$ and the same $\delta$ recover $u$ as
+the new companion. Calculating the event again gives
+\begin{equation}\label{eq:renew}
+       Q'=(-b)u^\dagger-u(-b)^\dagger=ub^\dagger-bu^\dagger=Q .
+\end{equation}
+\figureline{frame-cycle}{Figure 3. The first and second columns turn together in a
+real slice of $\C^2$. Each new frame computes the same $Q$ from its own data.}
+
+\topic{Following the rest of the state}
+For a label $w$, the function $k_w(z)=K(z,w)$ records all comparisons
+with $w$. Call it a \emph{section}. Carry any collection of finite linear
+combinations of sections as content. In the notation of~\eqref{eq:datum},
+the whole event is
+\[
+  T_K\big((K,\delta,u,(f_j)_j)\big)
+      =\big(K,\underbrace{(K,\delta,Qu,(f_j\circ Q^{-1})_j)}_{\Sigma'}\big).
+\]
+Indeed $k_w(Q^{-1}z)=K(z,Qw)$ by~\eqref{eq:transport}, so this carries each
+section to $k_{Qw}$ and stays within the specified content.
+Equation~\eqref{eq:renew} lets us apply the same $Q$ four times.
+Since $Q^4=I$, the whole state comes back. Its predecessor lies one
+step back around the cycle.
+
+\conclusion{The rule returns at every step. The frame and its content return
+after four. This supplies an actual continuing history for either sign.}
+
+% 8. Link the two signs and explain the geometry
+\paperpage{8}{Compact duality}{Why do both geometries survive?}{sec:dual}
+A comparison can be preserved by the same motion in two geometries
+even though the geometries assign different values to it. The two signs
+in~\eqref{eq:profiles} let us see exactly how this happens.
+
+\topic{The two kinds of lines}
+Represent a complex line through zero in $\C^3$ by any nonzero vector
+on it. Multiplying that vector by a nonzero scalar leaves the line
+unchanged. If its last coordinate is nonzero, scale it to one and
+write the representative as $(z_1,z_2,1)$.
+
+\textbf{Positive sign.} The ordinary squared length is $1+\norm{z}^2$.
+Every $z\in\C^2$ is allowed. Including the lines whose last coordinate
+is zero gives the compact complex projective plane $\CP^2$.
+
+\textbf{Negative sign.} Use instead the form $|Z_1|^2+|Z_2|^2-|Z_0|^2$
+and keep the lines on which it is negative. Now $Z_0$ must be nonzero,
+and setting it to one gives $\norm z<1$. These lines give the ball model
+of the complex hyperbolic plane $\CH^2$.
+
+Why is the first space compact? Every complex line has a unit representative.
+The unit sphere in $\C^3$ is compact, and the map from it onto the space of
+lines is continuous. In the ball, a sequence tending to the boundary
+has no limit inside. The two planes are compact and noncompact duals.
+They share the same unitary changes of frame at zero and have opposite
+curvature signs (\appref{app:matrix}{B} and \appref{app:geometry}{D}).
+
+The ordinary pairing of $(z,1)$ with $(w,1)$ gives $1+w^\dagger z$.
+Negating the indefinite pairing gives $1-w^\dagger z$. In these chart
+representatives the prescribed power $n+1$ has become three,
+\begin{equation}\label{eq:two}
+       K_+(z,w)=(1+w^\dagger z)^3,\qquad
+       K_-(z,w)=\frac{1}{(1-w^\dagger z)^3}.
+\end{equation}
+
+\topic{One formula determines the other}
+For $w=e_1/2$, the direct comparisons $K_+(w,w)=125/64$ and
+$K_-(w,w)=64/27$ differ. Reflect the second input of the first reading.
+We get $K_+(w,-w)=27/64$, exactly the reciprocal of the second reading.
+For all $z,w$ in the common ball,
+\[
+       K_-(z,w)=\frac{1}{K_+(z,-w)},\qquad
+       K_+(z,w)=\frac{1}{K_-(z,-w)} .
+\]
+The denominators are nonzero since $|w^\dagger z|<1$.
+Because $Q(-w)=-Qw$, a return of the positive kernel gives
+\[
+   K_-(Qz,Qw)=\frac{1}{K_+(Qz,Q(-w))}
+             =\frac{1}{K_+(z,-w)}=K_-(z,w).
+\]
+The reverse argument works on the same ball. A linear return there
+preserves lengths in every direction, hence preserves the positive
+formula on its whole chart. The two section spaces can still have
+different dimensions, as we will see next.
+
+\conclusion{The dimension test leaves both signs. Reciprocal reflection
+links them at every dimension. It explains why one event preserves both
+kernels while each retains its own measurements.}
+
+% 9. The reconstruction check and the scope of selection
+\paperpage{9}{The result}{Do the comparisons reconstruct?}{sec:result}
+There is one question left from the squared dot product. We have shown
+that the motion preserves the two complex kernels. Can each also be
+reconstructed from intermediate comparisons with one fixed set of weights?
+
+\topic{Follow a single term}
+Put $s=w^\dagger z$. Both kernels begin with $1+3s$, so each contains
+the term $3z_1\overline{w_1}$. Reconstruct it through a sample $x$. The
+corresponding factors in $K(z,x)K(x,w)$ give
+\[
+     (3z_1\overline{x_1})(3x_1\overline{w_1})
+                  = 9|x_1|^2 z_1\overline{w_1}.
+\]
+We need the average of $|x_1|^2$ to be $1/3$ to recover the coefficient
+3. That is exactly what each of the two measures in
+\appref{app:weights}{C} gives. They are different measures on different
+domains. Each works for every pair on its own domain.
+
+The same calculation works for each monomial, a product of powers of
+the coordinates. Distinct monomials have zero overlap under the measure.
+For a matching monomial with coefficient $c$,
+its integrated squared magnitude is $1/c$. The two copies of the coefficient
+therefore give $c^2(1/c)=c$. The same rule reproduces all ten compact
+monomials and every term of the infinite ball expansion.
+
+\topic{What the tests have selected}
+\textbf{Within the four families on \pageof{sec:families}, a reproductive
+branch exists precisely for the two complex signs at $n=2$.}
+Here $n$ counts complex input directions. The number of functions carried
+by a state is a different question.
+
+{\small\renewcommand{\arraystretch}{1.30}
+\begin{tabularx}{\linewidth}{@{}L p{.38\linewidth}r@{}}
+\toprule
+\thead{Condition applied} & \thead{What remains possible} & \thead{Page}\\
+\midrule
+Exact return and continuing states & Arbitrarily many dimensions & \pageref{sec:toy}\\
+Reconstruction in the three noncomplex proposals & Only the complex proposal remains to test & \pageref{sec:families}\\
+Exact transport of either complex profile & Length-preserving maps in any $n$ & \pageref{sec:readings}\\
+A single generated step with a unit anchor & $n=1$ or $n=2$ & \pageref{sec:pair}\\
+Fixed phase of the frame & $n=2$ is necessary & \pageref{sec:phase}\\
+Reconstruction of the next frame & A cycle in dimension two & \pageref{sec:cycle}\\
+Duality and the section pairings & Both $\CP^2$ and $\CH^2$ work & \pageref{sec:dual}--\pageref{sec:result}\\
+\bottomrule
+\end{tabularx}\par}
+
+\topic{Where the conclusion stops}
+The datum permits the dot-product example. To derive a unique geometry from
+the datum alone would require a reason to restrict the comparison class,
+generate the step from one pair, and preserve the frame phase. Here those
+choices define the problem. The dimension, the recovered companion and
+the recurring motion follow from testing them together.

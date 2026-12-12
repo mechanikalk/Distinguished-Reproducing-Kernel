@@ -1,0 +1,427 @@
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:66:14: error: Tactic `rfl` failed: The left-hand side
+  traceSupported a✝.neg
+is not definitionally equal to the right-hand side
+  match a✝.neg with
+  | NFormula.equal a b => true
+  | a.conj b => traceSupported a && traceSupported b
+  | a.disj b => traceSupported a && traceSupported b
+  | NFormula.existsReg i body => traceSupported body
+  | (NFormula.equal a b).neg => true
+  |
+  (NFormula.existsReg i
+        ((NFormula.existsReg k (NFormula.equal ((bound.plus (ATerm.ref r)).plus (ATerm.lit 1)) (ATerm.ref s))).neg.conj
+          row.neg)).neg =>
+    decide (r = k) && decide (s = i) && decide (k ≠ i) && !member i (termRegisters bound) &&
+        !member k (termRegisters bound) &&
+      traceSupported row
+  | (NFormula.existsReg k (NFormula.equal ((a.plus (ATerm.ref r)).plus (ATerm.lit 1)) b)).neg =>
+    decide (r = k) && !member k (termRegisters a) && !member k (termRegisters b)
+  | x => false
+
+case neg
+a✝ : NFormula
+⊢ traceSupported a✝.neg =
+    match a✝.neg with
+    | NFormula.equal a b => true
+    | a.conj b => traceSupported a && traceSupported b
+    | a.disj b => traceSupported a && traceSupported b
+    | NFormula.existsReg i body => traceSupported body
+    | (NFormula.equal a b).neg => true
+    |
+    (NFormula.existsReg i
+          ((NFormula.existsReg k
+                  (NFormula.equal ((bound.plus (ATerm.ref r)).plus (ATerm.lit 1)) (ATerm.ref s))).neg.conj
+            row.neg)).neg =>
+      decide (r = k) && decide (s = i) && decide (k ≠ i) && !member i (termRegisters bound) &&
+          !member k (termRegisters bound) &&
+        traceSupported row
+    | (NFormula.existsReg k (NFormula.equal ((a.plus (ATerm.ref r)).plus (ATerm.lit 1)) b)).neg =>
+      decide (r = k) && !member k (termRegisters a) && !member k (termRegisters b)
+    | x => false
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:18: error: This simp argument is unused:
+  ts_equal
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_e̵q̵u̵a̵l̵,̵ ̵t̵s̵_̵conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:28: error: This simp argument is unused:
+  ts_conj
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_equal, ts_c̵o̵n̵j̵,̵ ̵t̵s̵_̵disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:37: error: This simp argument is unused:
+  ts_disj
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_equal, ts_conj, ts_d̵i̵s̵j̵,̵ ̵t̵s̵_̵exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:46: error: This simp argument is unused:
+  ts_exists
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_equal, ts_conj, ts_disj, ts_e̵x̵i̵s̵t̵s̵,̵ ̵t̵s̵_̵notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:57: error: This simp argument is unused:
+  ts_notEqual
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_equal, ts_conj, ts_disj, ts_exists, ts_n̵o̵t̵E̵q̵u̵a̵l̵,̵ ̵t̵s̵_̵bounded, ts_notLess,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:100:70: error: This simp argument is unused:
+  ts_bounded
+
+Hint: Omit it from the simp argument list.
+  simp [lessAt, ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_b̵o̵u̵nd̵o̲t̲L̲ed̵s̲s̲,
+  ̲ t̵s̵_̵n̵o̵t̵L̵e̵s̵s̵,̵  ̲ ̲ ̲ ̲(not_member_iff k _).2 ha, (not_member_iff k _).2 hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:32: error: This simp argument is unused:
+  ts_equal
+
+Hint: Omit it from the simp argument list.
+  simp [ts_e̵q̵u̵a̵l̵,̵ ̵t̵s̵_̵conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:51: error: This simp argument is unused:
+  ts_disj
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_d̵i̵s̵j̵,̵ ̵t̵s̵_̵exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:60: error: This simp argument is unused:
+  ts_exists
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_e̵x̵i̵s̵t̵s̵,̵ ̵t̵s̵_̵notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:71: error: This simp argument is unused:
+  ts_notEqual
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, t̵s̵_̵n̵o̵t̵E̵q̵u̵a̵l̵,̵ ̵ts_bounded, ts_notLess, iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:84: error: This simp argument is unused:
+  ts_bounded
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_b̵o̵u̵nd̵e̵d̵,̵ ̵t̵s̵_̵n̵otLess, iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:101:96: error: This simp argument is unused:
+  ts_notLess
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, t̵s̵_̵n̵o̵t̵L̵e̵s̵s̵,̵ ̵iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:32: error: This simp argument is unused:
+  ts_equal
+
+Hint: Omit it from the simp argument list.
+  simp [ts_e̵q̵u̵a̵l̵,̵ ̵t̵s̵_̵conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:42: error: This simp argument is unused:
+  ts_conj
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_c̵o̵n̵j̵,̵ ̵t̵s̵_̵disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:60: error: This simp argument is unused:
+  ts_exists
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_e̵x̵i̵s̵t̵s̵,̵ ̵t̵s̵_̵notEqual, ts_bounded, ts_notLess,
+  ̲  ̲ ̲ ̲iha, ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:71: error: This simp argument is unused:
+  ts_notEqual
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, t̵s̵_̵n̵o̵t̵E̵q̵u̵a̵l̵,̵ ̵ts_bounded, ts_notLess, iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:84: error: This simp argument is unused:
+  ts_bounded
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_b̵o̵u̵nd̵e̵d̵,̵ ̵t̵s̵_̵n̵otLess, iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:102:96: error: This simp argument is unused:
+  ts_notLess
+
+Hint: Omit it from the simp argument list.
+  simp [ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, t̵s̵_̵n̵o̵t̵L̵e̵s̵s̵,̵ ̵iha,
+  ̲  ̲ ̲ ̲ihb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:29: error: This simp argument is unused:
+  ts_equal
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_e̵q̵u̵a̵l̵,̵ ̵t̵s̵_̵conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess, hik,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff i _).2 hi,
+  ̵  ̵ ̵ ̵ ̵ ̵(not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:39: error: This simp argument is unused:
+  ts_conj
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_equal, ts_c̵o̵n̵j̵,̵ ̵t̵s̵_̵disj, ts_exists, ts_notEqual, ts_bounded, ts_notLess, hik,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff i _).2 hi,
+  ̵  ̵ ̵ ̵ ̵ ̵(not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:48: error: This simp argument is unused:
+  ts_disj
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_equal, ts_conj, ts_d̵i̵s̵j̵,̵ ̵t̵s̵_̵exists, ts_notEqual, ts_bounded, ts_notLess, hik,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff i _).2 hi,
+  ̵  ̵ ̵ ̵ ̵ ̵(not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:57: error: This simp argument is unused:
+  ts_exists
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_equal, ts_conj, ts_disj, ts_e̵x̵i̵s̵t̵s̵,̵ ̵t̵s̵_̵notEqual, ts_bounded, ts_notLess, hik,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff i _).2 hi,
+  ̵  ̵ ̵ ̵ ̵ ̵(not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:68: error: This simp argument is unused:
+  ts_notEqual
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_equal, ts_conj, ts_disj, ts_exists, t̵s̵_̵n̵o̵t̵E̵q̵u̵a̵l̵,̵ ̵ts_bounded, ts_notLess, hik,
+  ̲  ̲ ̲ ̲ ̲ ̲(not_member_iff i _).2 hi, (not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:105:93: error: This simp argument is unused:
+  ts_notLess
+
+Hint: Omit it from the simp argument list.
+  simp [boundedAt, lessAt, ts_equal, ts_conj, ts_disj, ts_exists, ts_notEqual, ts_bounded, t̵s̵_̵n̵o̵t̵L̵e̵s̵s̵h̲i̲k̲,
+  ̲ h̵i̵k̵,̵  ̲ ̲ ̲ ̲(not_member_iff i _).2 hi,
+  ̵  ̵ ̵ ̵ ̵ ̵(not_member_iff k _).2 hk, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:142:62: error: This simp argument is unused:
+  tr_plus
+
+Hint: Omit it from the simp argument list.
+  simp [substituteA, tr_lit, tr_ref, tr_p̵l̵u̵s̵,̵ ̵tr̵_̵t̵imes, removeRegister, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:142:71: error: This simp argument is unused:
+  tr_times
+
+Hint: Omit it from the simp argument list.
+  simp [substituteA, tr_lit, tr_ref, tr_plus, t̵r_̵t̵i̵m̵es̵,̵ ̵r̵e̵moveRegister, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:144:28: error: This simp argument is unused:
+  tr_lit
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteA, tr_l̵i̵t̵,̵ ̵t̵r_̵r̵ef, tr_plus, tr_times, ha, hb, remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:144:36: error: This simp argument is unused:
+  tr_ref
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteA, tr_lit, tr_r̵e̵f̵,̵ ̵t̵r̵_̵plus, tr_times, ha, hb, remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:150:45: error: This simp argument is unused:
+  fr_conj
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_c̵o̵n̵j̵,̵ ̵f̵r̵_̵disj, fr_neg, fr_exists, termRegisters_substitute,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:150:54: error: This simp argument is unused:
+  fr_disj
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_conj, fr_d̵i̵s̵j̵,̵ ̵f̵r̵_̵neg, fr_exists, termRegisters_substitute,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:150:63: error: This simp argument is unused:
+  fr_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_conj, fr_disj, fr_n̵eg̵,̵ ̵f̵r̵_̵e̵xists, termRegisters_substitute,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:150:71: error: This simp argument is unused:
+  fr_exists
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_conj, fr_disj, fr_neg, f̵r̵_̵e̵x̵i̵s̵t̵s̵,̵ ̵termRegisters_substitute,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:152:35: error: This simp argument is unused:
+  fr_equal
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_e̵q̵u̵a̵l̵,̵ ̵f̵r̵_̵conj, fr_disj, fr_neg, fr_exists, ha, hb, remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:152:63: error: This simp argument is unused:
+  fr_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_conj, fr_disj, fr_n̵eg̵,̵ ̵f̵r̵_̵e̵xists, ha, hb, remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:152:71: error: This simp argument is unused:
+  fr_exists
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, fr_equal, fr_conj, fr_disj, fr_neg, f̵r̵_̵e̵x̵i̵s̵t̵s̵,̵ ̵ha, hb, remove_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:157:32: error: This simp argument is unused:
+  fr_equal
+
+Hint: Omit it from the simp argument list.
+  simp [substituteNFormula, fr_e̵q̵u̵a̵l̵,̵ ̵f̵r̵_̵conj, fr_disj, fr_neg, fr_exists, remove_idempotent]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:157:42: error: This simp argument is unused:
+  fr_conj
+
+Hint: Omit it from the simp argument list.
+  simp [substituteNFormula, fr_equal, fr_c̵o̵n̵j̵,̵ ̵f̵r̵_̵disj, fr_neg, fr_exists, remove_idempotent]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:157:51: error: This simp argument is unused:
+  fr_disj
+
+Hint: Omit it from the simp argument list.
+  simp [substituteNFormula, fr_equal, fr_conj, fr_d̵i̵s̵j̵,̵ ̵f̵r̵_̵neg, fr_exists, remove_idempotent]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:157:60: error: This simp argument is unused:
+  fr_neg
+
+Hint: Omit it from the simp argument list.
+  simp [substituteNFormula, fr_equal, fr_conj, fr_disj, fr_n̵eg̵,̵ ̵f̵r̵_̵e̵xists, remove_idempotent]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:158:50: error: This simp argument is unused:
+  fr_equal
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, h, if_false, fr_e̵q̵u̵a̵l̵,̵ ̵f̵r̵_̵conj, fr_disj, fr_neg, fr_exists, ih,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_commute]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:158:60: error: This simp argument is unused:
+  fr_conj
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, h, if_false, fr_equal, fr_c̵o̵n̵j̵,̵ ̵f̵r̵_̵disj, fr_neg, fr_exists, ih,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_commute]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:158:69: error: This simp argument is unused:
+  fr_disj
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, h, if_false, fr_equal, fr_conj, fr_d̵i̵s̵j̵,̵ ̵f̵r̵_̵neg, fr_exists, ih,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_commute]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:158:78: error: This simp argument is unused:
+  fr_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [substituteNFormula, h, if_false, fr_equal, fr_conj, fr_disj, fr_n̵eg̵,̵ ̵f̵r̵_̵e̵xists, ih,
+  ̲  ̲ ̲ ̲ ̲ ̲remove_commute]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:168:15: error: This simp argument is unused:
+  tr_lit
+
+Hint: Omit it from the simp argument list.
+  simp only [tr_l̵i̵t̵,̵ ̵t̵r_̵r̵ef, tr_plus, tr_times, List.mem_append, not_or] at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:168:23: error: This simp argument is unused:
+  tr_ref
+
+Hint: Omit it from the simp argument list.
+  simp only [tr_lit, tr_r̵e̵f̵,̵ ̵t̵r̵_̵plus, tr_times, List.mem_append, not_or] at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:231:19: error: This simp argument is unused:
+  tr_lit
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵r̵_̵l̵i̵t̵,̵ ̵t̵r̵_̵r̵e̵f̵,̵[̲t̲r̲_̲r̲e̲f̲,̲ tr_plus, tr_times] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:231:35: error: This simp argument is unused:
+  tr_plus
+
+Hint: Omit it from the simp argument list.
+  simp [tr_lit, tr_ref, t̵r̵_̵p̵l̵u̵s̵,̵ ̵tr_times] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:231:44: error: This simp argument is unused:
+  tr_times
+
+Hint: Omit it from the simp argument list.
+  simp [tr_lit, tr_ref, tr_plus,̵ ̵t̵r̵_̵t̵i̵m̵e̵s̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:233:15: error: This simp argument is unused:
+  tr_lit
+
+Hint: Omit it from the simp argument list.
+  simp only [tr_l̵i̵t̵,̵ ̵t̵r_̵r̵ef, tr_plus, tr_times, List.append_eq_nil_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/CH2ConstructiveCompletenessScope/ScopeCompletenessDraft.lean:233:23: error: This simp argument is unused:
+  tr_ref
+
+Hint: Omit it from the simp argument list.
+  simp only [tr_lit, tr_r̵e̵f̵,̵ ̵t̵r̵_̵plus, tr_times, List.append_eq_nil_iff] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

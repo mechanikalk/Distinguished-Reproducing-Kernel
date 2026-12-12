@@ -1,0 +1,67 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:169:10: error: unsolved goals
+case var
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : Carrier G J → Carrier G J
+ρ : Nat → Carrier G J
+i : Nat
+h : InverseFree (Term.var i)
+⊢ (if false = true then star G J K (ρ i) else ρ i) = ρ i
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:173:20: error: unsolved goals
+case add
+Point : Type u
+G : PointGroup Point
+J : QuarterTurn G
+K : Reflection G J
+inverse : Carrier G J → Carrier G J
+ρ : Nat → Carrier G J
+a b : Term
+iha : InverseFree a → evalPolynomial G J K ρ (normalize a).num = evalTerm G J K inverse ρ a
+ihb : InverseFree b → evalPolynomial G J K ρ (normalize b).num = evalTerm G J K inverse ρ b
+h : InverseFree (a.add b)
+⊢ evalPolynomial G J K ρ
+      (if True then
+          { num := polyAdd (normalize a).num (normalize b).num, den := polyOne,
+            guards := (normalize a).guards ++ (normalize b).guards }
+        else
+          { num := polyAdd (polyMul (normalize a).num polyOne) (polyMul (normalize b).num polyOne),
+            den := polyMul polyOne polyOne, guards := (normalize a).guards ++ (normalize b).guards }).num =
+    evalTerm G J K inverse ρ a + evalTerm G J K inverse ρ b
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:169:89: error: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [normalize, ̲polyAtom, ̲evalTerm, ̲evalPolynomial, ̲evalMonomial, ̲evalAtom,
+  ̲ ̲ ̲ ̲ ̲if̵_̵f̵a̵l̵s̵e̵,̵i̵ntCast_one, ̲mul_one, ̲one_mul, ̲add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:177:15: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵e̵v̵a̵l̵_̵p̵o̵l̵y̵A̵d̵d̵,̵i̵h̵a̵ ̵h̵.̵1̵,̵i̵h̵b̵ ̵h̵.̵2̵,̵e̵v̵a̵l̵T̵e̵r̵m̵]̵[̲e̲v̲a̲l̲_̲p̲o̲l̲y̲A̲d̲d̲,̲ ̲i̲h̲a̲ ̲h̲.̲1̲,̲ ̲i̲h̲b̲ ̲h̲.̲2̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:177:26: error: This simp argument is unused:
+  eval_polyAdd
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos r̵f̵l̵,̵e̵v̵a̵l̵_̵p̵o̵l̵y̵A̵d̵d̵,̵i̵h̵a̵ ̵h̵.̵1̵,̵i̵h̵b̵ ̵h̵.̵2̵,̵e̵v̵a̵l̵T̵e̵r̵m̵]̵r̲f̲l̲,̲ ̲i̲h̲a̲ ̲h̲.̲1̲,̲ ̲i̲h̲b̲ ̲h̲.̲2̲,̲ ̲e̲v̲a̲l̲T̲e̲r̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:177:39: error: This simp argument is unused:
+  iha h.1
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos rfl, ̲eval_polyAdd,i̵h̵a̵ h̵.̵1̵,̵ihb h.2, ̲evalTerm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-foundations/scalar-semantics/NativeScalarPolynomialMeaning.lean:177:47: error: This simp argument is unused:
+  ihb h.2
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos rfl, ̲eval_polyAdd, ̲iha h.1,i̵h̵b̵ h̵.̵2̵,̵evalTerm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

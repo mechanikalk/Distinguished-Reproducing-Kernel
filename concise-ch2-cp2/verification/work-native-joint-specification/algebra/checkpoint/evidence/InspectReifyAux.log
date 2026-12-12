@@ -1,0 +1,136 @@
+theorem Concise.NativeJointScalarReflectionCore.reifyAux.induct : ∀
+  (motive :
+    {Γ : List Concise.NativeJointSyntax.Ty} →
+      List (Concise.NativeJointScalarReflectionCore.ScalarTerm Γ) →
+        {a : Concise.NativeJointSyntax.Ty} → Concise.NativeJointElaboration.TypedTerm Γ a → Prop),
+  (∀ (a : List Concise.NativeJointSyntax.Ty) (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a)),
+      motive atoms Concise.NativeJointElaboration.TypedTerm.zero) →
+    (∀ (a : List Concise.NativeJointSyntax.Ty) (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a)),
+        motive atoms Concise.NativeJointElaboration.TypedTerm.one) →
+      (∀ (a : List Concise.NativeJointSyntax.Ty) (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+          (t : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+          motive atoms t → motive atoms t.neg) →
+        (∀ (a : List Concise.NativeJointSyntax.Ty) (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+            (s t : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+            motive atoms s → motive atoms t → motive atoms (s.add t)) →
+          (∀ (a : List Concise.NativeJointSyntax.Ty)
+              (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+              (s t : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+              motive atoms s → motive atoms t → motive atoms (s.mul t)) →
+            (∀ (a : List Concise.NativeJointSyntax.Ty)
+                (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+                (t : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                motive atoms t → motive atoms t.inv) →
+              (∀ (a : List Concise.NativeJointSyntax.Ty)
+                  (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+                  (t : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                  motive atoms t → motive atoms t.star) →
+                (∀ (a : List Concise.NativeJointSyntax.Ty)
+                    (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm a))
+                    (x : Concise.NativeJointSyntax.Ty) (t : Concise.NativeJointElaboration.TypedTerm a x),
+                    (x = Concise.NativeJointSyntax.Ty.scalar →
+                        t ≍ Concise.NativeJointElaboration.TypedTerm.zero → False) →
+                      (x = Concise.NativeJointSyntax.Ty.scalar →
+                          t ≍ Concise.NativeJointElaboration.TypedTerm.one → False) →
+                        (∀ (t_1 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                            x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_1.neg → False) →
+                          (∀ (s t_1 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                              x = Concise.NativeJointSyntax.Ty.scalar → t ≍ s.add t_1 → False) →
+                            (∀ (s t_1 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                                x = Concise.NativeJointSyntax.Ty.scalar → t ≍ s.mul t_1 → False) →
+                              (∀ (t_1 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                                  x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_1.inv → False) →
+                                (∀
+                                    (t_1 :
+                                      Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                                    x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_1.star → False) →
+                                  motive atoms t) →
+                  ∀ {Γ : List Concise.NativeJointSyntax.Ty}
+                    (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm Γ))
+                    {a : Concise.NativeJointSyntax.Ty} (a_1 : Concise.NativeJointElaboration.TypedTerm Γ a),
+                    motive atoms a_1 :=
+fun motive case1 case2 case3 case4 case5 case6 case7 case8 =>
+  let minor := fun a a_1 t f atoms =>
+    Eq.mpr (Eq.refl (motive atoms t))
+      (Concise.NativeJointScalarReflectionCore.reifyAux.match_1.splitter
+        (fun x x_1 =>
+          t ≍ x_1 →
+            a_1 = x →
+              ∀
+                (x_4 :
+                  Concise.NativeJointElaboration.TypedTerm.below (motive := fun {Γ} {a} a_2 =>
+                    ∀ (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm Γ)), motive atoms a_2) x_1),
+                motive atoms x_1)
+        a_1 t
+        (Function.const Unit fun x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms Concise.NativeJointElaboration.TypedTerm.zero))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ Concise.NativeJointElaboration.TypedTerm.zero →
+                  motive atoms Concise.NativeJointElaboration.TypedTerm.zero)
+              (fun t x => case1 a atoms) (Eq.symm x_1) t x))
+        (Function.const Unit fun x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms Concise.NativeJointElaboration.TypedTerm.one))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ Concise.NativeJointElaboration.TypedTerm.one →
+                  motive atoms Concise.NativeJointElaboration.TypedTerm.one)
+              (fun t x => case2 a atoms) (Eq.symm x_1) t x))
+        (fun t_1 x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms t_1.neg))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ t_1.neg → motive atoms t_1 → motive atoms t_1.neg)
+              (fun t x => case3 a atoms t_1) (Eq.symm x_1) t x (id (x_2.1 atoms))))
+        (fun s t_1 x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms (s.add t_1)))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ s.add t_1 → motive atoms s → motive atoms t_1 → motive atoms (s.add t_1))
+              (fun t x => case4 a atoms s t_1) (Eq.symm x_1) t x (id (x_2.1.1 atoms)) (id (x_2.2.1 atoms))))
+        (fun s t_1 x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms (s.mul t_1)))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ s.mul t_1 → motive atoms s → motive atoms t_1 → motive atoms (s.mul t_1))
+              (fun t x => case5 a atoms s t_1) (Eq.symm x_1) t x (id (x_2.1.1 atoms)) (id (x_2.2.1 atoms))))
+        (fun t_1 x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms t_1.inv))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ t_1.inv → motive atoms t_1 → motive atoms t_1.inv)
+              (fun t x => case6 a atoms t_1) (Eq.symm x_1) t x (id (x_2.1 atoms))))
+        (fun t_1 x x_1 x_2 =>
+          Eq.mpr (Eq.refl (motive atoms t_1.star))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2),
+                t ≍ t_1.star → motive atoms t_1 → motive atoms t_1.star)
+              (fun t x => case7 a atoms t_1) (Eq.symm x_1) t x (id (x_2.1 atoms))))
+        (fun x t_1 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9 x_10 =>
+          Eq.mpr (Eq.refl (motive atoms t_1))
+            (Eq.ndrec (motive := fun a_2 =>
+              ∀ (t : Concise.NativeJointElaboration.TypedTerm a a_2), t ≍ t_1 → motive atoms t_1)
+              (fun t x_11 =>
+                Eq.ndrec (motive := fun t =>
+                  (x = Concise.NativeJointSyntax.Ty.scalar →
+                      t ≍ Concise.NativeJointElaboration.TypedTerm.zero → False) →
+                    (x = Concise.NativeJointSyntax.Ty.scalar →
+                        t ≍ Concise.NativeJointElaboration.TypedTerm.one → False) →
+                      (∀ (t_2 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                          x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_2.neg → False) →
+                        (∀ (s t_2 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                            x = Concise.NativeJointSyntax.Ty.scalar → t ≍ s.add t_2 → False) →
+                          (∀ (s t_2 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                              x = Concise.NativeJointSyntax.Ty.scalar → t ≍ s.mul t_2 → False) →
+                            (∀ (t_2 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                                x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_2.inv → False) →
+                              (∀ (t_2 : Concise.NativeJointElaboration.TypedTerm a Concise.NativeJointSyntax.Ty.scalar),
+                                  x = Concise.NativeJointSyntax.Ty.scalar → t ≍ t_2.star → False) →
+                                motive atoms t)
+                  (fun x_12 x_13 x_14 x_15 x_16 x_17 x_18 => case8 a atoms x t x_12 x_13 x_14 x_15 x_16 x_17 x_18)
+                  (eq_of_heq x_11) x_1 x_2 x_3 x_4 x_5 x_6 x_7)
+              (Eq.symm x_9) t x_8))
+        (HEq.refl t) (Eq.refl a_1) f);
+  fun {Γ} atoms {a} a_1 =>
+  Concise.NativeJointElaboration.TypedTerm.brecOn (motive := fun {Γ} {a} a_2 =>
+    ∀ (atoms : List (Concise.NativeJointScalarReflectionCore.ScalarTerm Γ)), motive atoms a_2) a_1 minor atoms

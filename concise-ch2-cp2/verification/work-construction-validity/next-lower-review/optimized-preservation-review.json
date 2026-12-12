@@ -1,0 +1,22 @@
+{
+  "status": "passed-independent-optimized-preservation-helper-review",
+  "unresolved": [],
+  "reviewed_files": {
+    "generated-head.txt": "098ef916f2e2de5f7ace64f44450c3088d5b7d312725f3c0c91227907745158f",
+    "preservation-tail.txt": "63394c0bd4b3854063bc068ac850f5bf65f4b8ce8c8a3c87b38b58354bb16a81",
+    "run_preservation.py": "2d6121749c766edb1a96cff841aea554c3129415b506b2b9c387817784e87463"
+  },
+  "predecessor_review_sha256": "ee2451650bd32e87034502dd50cade6782621e482d66b44d78d4b741e64a8b78",
+  "preserved_eager_tail_sha256": "793e99d147e5fac2591be8ebbce433d1b70dbd63370d5518f9a839ab962b62eb",
+  "scope": "Static bounded-delta review only. Successor execution and final declaration/AX results remain separate; the stopped eager attempt is preserved and is not a candidate proof failure.",
+  "findings": [
+    "Exact raw Expr equality implies equality under each deterministic normalizer and under the raw/renamed constant-reference functions, so the new short-circuits preserve the claimed equalities.",
+    "Only the six intended proof replacements and the one explicitly named generic helper-reference relocation can normalize a differing raw body. Any other raw body difference now fails: this is a stricter acceptance condition, not a relaxed preservation claim.",
+    "Unexpected unnormalized differences are written as null normalized fields and explicit failure, avoiding a false normalized-inequality/equality observation.",
+    "All exact raw type, universe, kind, metadata, declaration census, ownership-transfer and six builtin AX checks remain in place. Header and runner are byte-identical to the previously reviewed versions.",
+    "Progress output labels itself running with no final preservation claim and does not alter proof comparison outcomes."
+  ],
+  "main_files_written": false,
+  "original_files_written": false,
+  "candidate_source_modified": false
+}

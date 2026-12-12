@@ -1,0 +1,65 @@
+All 17 owned declarations builtin/memo audited; 6 routes passed
+Concise.BisectorReadouts.sign : Bool → Complex
+Concise.BisectorReadouts.recovery : Bool →
+  (Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous) →
+    Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous
+Concise.BisectorReadouts.pairing_add_left : ∀ (compact : Bool) (x y p : Concise.HermitianCycles.Homogeneous),
+  Eq.{1} (Concise.HermitianCycles.signedHermitian compact (HAdd.hAdd.{0, 0, 0} x y) p)
+    (HAdd.hAdd.{0, 0, 0} (Concise.HermitianCycles.signedHermitian compact x p)
+      (Concise.HermitianCycles.signedHermitian compact y p))
+Concise.BisectorReadouts.recoveryLinear : Bool →
+  (Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous) →
+    LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+      Concise.HermitianCycles.Homogeneous
+Concise.BisectorReadouts.recovery_leftInverse : ∀ (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    ∀ (x : Concise.HermitianCycles.Homogeneous), Eq.{1} ((Concise.BisectorReadouts.recoveryLinear compact g) (g x)) x
+Concise.BisectorReadouts.recovery_injective : ∀ (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    Function.Injective.{1, 1} ⇑(Concise.BisectorReadouts.recoveryLinear compact g)
+Concise.BisectorReadouts.preservingLinear : (compact : Bool) →
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous) →
+    (∀ (x y : Concise.HermitianCycles.Homogeneous),
+        Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+          (Concise.HermitianCycles.signedHermitian compact x y)) →
+      LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+        Concise.HermitianCycles.Homogeneous
+Concise.BisectorReadouts.preserving_bijective : ∀ (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous),
+  (∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y)) →
+    Function.Bijective.{1, 1} g
+Concise.BisectorReadouts.preservingEquiv : (compact : Bool) →
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous) →
+    (∀ (x y : Concise.HermitianCycles.Homogeneous),
+        Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+          (Concise.HermitianCycles.signedHermitian compact x y)) →
+      LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex) Concise.HermitianCycles.Homogeneous
+        Concise.HermitianCycles.Homogeneous
+Concise.BisectorReadouts.preservingEquiv_apply : ∀ (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y))
+  (x : Concise.HermitianCycles.Homogeneous), Eq.{1} ((Concise.BisectorReadouts.preservingEquiv compact g hg) x) (g x)
+Concise.BisectorReadouts.bisector_pairing_preserving_image : ∀ (compact : Bool)
+  (g : Concise.HermitianCycles.Homogeneous → Concise.HermitianCycles.Homogeneous)
+  (hg :
+    ∀ (x y : Concise.HermitianCycles.Homogeneous),
+      Eq.{1} (Concise.HermitianCycles.signedHermitian compact (g x) (g y))
+        (Concise.HermitianCycles.signedHermitian compact x y))
+  (A B : Concise.BisectorDescent.Ray),
+  Eq.{1}
+    (Set.image.{0, 0} (Concise.BisectorReadouts.rayMap (Concise.BisectorReadouts.preservingEquiv compact g hg))
+      (Concise.BisectorDescent.bisector compact A B))
+    (Concise.BisectorDescent.bisector compact
+      (Concise.BisectorReadouts.rayMap (Concise.BisectorReadouts.preservingEquiv compact g hg) A)
+      (Concise.BisectorReadouts.rayMap (Concise.BisectorReadouts.preservingEquiv compact g hg) B))

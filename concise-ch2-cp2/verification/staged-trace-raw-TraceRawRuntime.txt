@@ -1,0 +1,42 @@
+
+open Drk.Logicality.NativeArithmetic
+private def sameTrace (x y : Option TraceProof) : Bool := x.map encodeTraceProof == y.map encodeTraceProof
+private def sameChildren (x y : Option (List TraceProof)) : Bool :=
+  x.map encodeTraceChildren == y.map encodeTraceChildren
+private def base0 : TraceProof := .base (.eq (.refl (.lit 0)))
+private def base1 : TraceProof := .base (.eq (.refl (.lit 1)))
+private def eq0 : NFormula := .equal (.lit 0) (.lit 0)
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 0) (some base0)
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 1) (some (.closedNotLess 0 (.lit 0) (.lit 0)))
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 2) (some (.conj base0 base0))
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 3) (some (.disjLeft base0 eq0))
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 4) (some (.disjRight eq0 base0))
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 5) (some (.existsIntro 0 0 eq0 base0))
+#eval sameTrace (Concise.ConstructiveCodecsDraft.decodeTraceProof 6) (some (.bounded 0 0 (.lit 0) eq0 []))
+#eval sameChildren (Concise.ConstructiveCodecsDraft.decodeTraceChildren 0) (some [])
+#eval sameChildren (Concise.ConstructiveCodecsDraft.decodeTraceChildren 1) (some [base0])
+#eval sameChildren (Concise.ConstructiveCodecsDraft.decodeTraceChildren 2) (some [base0,base0])
+#eval (List.range 128).all fun n => sameTrace
+  (Concise.ConstructiveCodecsDraft.decodeTraceProof n) (decodeTraceProof n)
+#eval (List.range 128).all fun n => sameChildren
+  (Concise.ConstructiveCodecsDraft.decodeTraceChildren n) (decodeTraceChildren n)
+#eval Concise.ConstructiveCodecsDraft.checkTraceProofCode 0 0
+#eval !Concise.ConstructiveCodecsDraft.checkTraceProofCode 0 1
+#eval !Concise.ConstructiveCodecsDraft.checkTraceProofCode 7 0
+#eval !Concise.ConstructiveCodecsDraft.checkTraceProofCode 6 0
+private def row : NFormula := .equal (.ref 0) (.ref 0)
+private def goodBounded : TraceProof := .bounded 0 1 (.lit 1) row [base0,base1]
+private def badBounded : TraceProof := .bounded 0 1 (.lit 1) row [base0,base0]
+#eval Concise.ConstructiveCodecsDraft.checkTraceProofCode (encodeTraceProof goodBounded)
+  (encodeNFormula (boundedAt 0 1 (.lit 1) row))
+#eval !Concise.ConstructiveCodecsDraft.checkTraceProofCode (encodeTraceProof badBounded)
+  (encodeNFormula (boundedAt 0 1 (.lit 1) row))
+private def body : NFormula := .equal (.ref 0) (.lit 1)
+#eval Concise.ConstructiveCodecsDraft.checkTraceProofCode
+  (encodeTraceProof (.existsIntro 0 1 body base1)) (encodeNFormula (.existsReg 0 body))
+#eval !Concise.ConstructiveCodecsDraft.checkTraceProofCode
+  (encodeTraceProof (.existsIntro 0 1 body base0)) (encodeNFormula (.existsReg 0 body))
+#eval (List.range 32).all fun p => (List.range 16).all fun f =>
+  Concise.ConstructiveCodecsDraft.checkTraceProofCode p f == checkTraceProofCode p f
+#eval (Concise.ConstructiveCodecsDraft.decodeTraceProofFuel 0 0).isNone
+#eval (Concise.ConstructiveCodecsDraft.decodeTraceChildrenFuel 0 0).isNone

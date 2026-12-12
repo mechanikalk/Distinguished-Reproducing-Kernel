@@ -1,0 +1,7 @@
+# Independent read-only review of the first codec checkpoint
+
+Reviewed `/private/tmp/CH2ConstructiveCodecs/ArithmeticDecoder.lean`, SHA-256 `4a74b0a401a56ee5427aac22d72128a1cbf60e0fe13849edd7c5832c4c925709`. No edits or compilation were performed by this reviewer.
+
+The source implements exactly the bounded next checkpoint in `assessment.md`. All four term tags, full natural payloads, register references, pairing order, and returned constructors match the inherited implementation. `decodeATermFuel_eq` quantifies every fuel and code with the explicit adequacy inequality; the two public total-wrapper equalities quantify every natural input without parsing, closedness, proof validity, or generated-code hypotheses. Equation terms independently receive their own complete budget. Structural fuel exhaustion is confined to the auxiliary function and cannot alter the proved total-wrapper result.
+
+The induction uses the inherited unpair bounds only in the external equality proof. No term decoder definition invokes the old decoder, a chosen preimage, or a proof of decoding totality. Comments correctly retain existing imports and compatibility-proof dependencies and explicitly leave current raw checkers unchanged. No scope defect or omitted branch found. The implementer's separate strict compile reportedly passed; owned-axiom, route, signature, and runtime audits remain separate evidence and are not asserted from this read-only review.

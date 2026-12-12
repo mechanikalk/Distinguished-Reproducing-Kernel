@@ -1,0 +1,26 @@
+import Lean
+#print axioms Nat.div_eq_of_lt
+#print axioms Nat.mod_eq_of_lt
+#print axioms Nat.add_mul_div_left
+#print axioms Nat.add_mul_mod_self_left
+#print axioms Nat.le_add_right
+#print axioms Nat.le_add_left
+#print axioms Nat.le_add_left
+#print axioms Nat.le_mul_of_pos_left
+#print axioms Nat.le_trans
+#print axioms List.mem_cons
+#print axioms List.mem_cons.mp
+#print axioms List.mem_append
+#print axioms Nat.succ_le_succ_iff
+#print axioms Nat.le_of_succ_le_succ
+#print axioms Nat.not_succ_le_zero
+#print axioms Nat.lt_of_lt_of_le
+#print axioms Nat.le_succ_of_le
+#print axioms List.length_append
+#print axioms List.append_assoc
+#print axioms List.append_nil
+#print axioms Nat.lt_succ_of_le
+#print axioms Nat.add_sub_cancel
+#print axioms Nat.succ_ne_zero
+#print axioms Nat.add_lt_add_right
+#print axioms Option.some.inj

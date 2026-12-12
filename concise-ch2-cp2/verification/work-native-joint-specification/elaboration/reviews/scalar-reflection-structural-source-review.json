@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "unresolved": [],
+  "reviewed_files": {
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionCore.lean": "b3f0c23760c6da2b972716f418ada4987d83c392fe20376cec25f588ba9ae77e",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionCore.olean": "fac72756b6129818be012a5b5bc3e3614eceedf329d47eb2809a873f58b1d439",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/core-build-3/result.json": "9366395f63c89148d05d6ef8fa09ce38629ee1cb92f3f2fa3ecd7bffbb09473d",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/core-build-3/inputs.json": "ce6139379da97e0918382f48df54f3d9eb60452a43d65ed736fb37cd32462f8a",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.lean": "17c20dc3420ff1ca5e6bc201a166ddcd1c0577e5773b322869c6f22044f695cb",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionSemantics.olean": "4d308f1d11169d1f0464f73f03cef59992c6452284cc4edd73cff7fb2372302a",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/semantics-build-8/result.json": "77f4a8af8a3a99802245c0dd72a4a3c30b748dbdaedfb83e123f3a330b5347d0",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/semantics-build-8/inputs.json": "c9423e9f962aa5888cc4a4c522ef435b30e5eefd682495d21652fcfb627dfc7c",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.lean": "34ed185e4150b38cd96f5c0700e60bfc409e56ec143f1b2e708b076c65e0d64c",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/NativeJointScalarReflectionChecks.olean": "ebde5858be71a79658bb22b109e44acba18c7bd80d3dfabbca5b1c14dc5a79ff",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/checks-build-3/result.json": "cfa832a6bba8f66dfc3daa1f63d202bab2313823581212de636b7649471a90d6",
+    "/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-joint-specification/algebra/checks-build-3/inputs.json": "9401474e607840b72424e41fb94342990e0a0ca42f30c2404ecf06bf3647b6af"
+  },
+  "reviewer_helper_sha256": "dc80a5d5658217912d4d3c972686a9a532bca04e7e5d87546f6f45e8d8b3171d",
+  "prior_source_review_sha256": "eafea13dbe410c27319667b5dbbacde3b299a9c51e39ae62d2d8e346a2ca1304",
+  "prior_snapshot_manifest_sha256": "26cb19cb0f0f0fb22184921dd66c05f7141fff6fee6a3e1dd94a6580178113c9",
+  "exact_unchanged_source_regions": [
+    "Core prefix through atomIndex",
+    "Core entire tail from formulaAt, including all extraction and inference",
+    "Semantics prefix through atomIndex_sound",
+    "Semantics entire tail from formulaAt_sound, including all extraction/inference/rule soundness",
+    "reify_sound public statement text"
+  ],
+  "checks": [
+    "New reifyAux is structurally recursive on arbitrary indexed TypedTerm, and the public reify wrapper remains restricted to ScalarTerm.",
+    "atomTerm returns an atom only after checked type equality a=scalar; its dependent cast is justified by that equality, and every non-scalar fallback returns none.",
+    "The generalized semantic theorem carries explicit ty=scalar and interprets the correspondingly cast term. Each recursive arithmetic child has scalar type; fallback eliminates the equality before applying the existing exact atom-index theorem.",
+    "No extra model law, target-specific operation, hypothesis-index relaxation or default term interpretation was introduced. Existing guard/equation extraction and inference soundness are byte-identical.",
+    "All nineteen supplied runtime checks are kernel decide/rfl theorems and strictly compile against the new structural reifier. They cover arbitrary application/sum atoms, exact atom matching, binder escape, non-scalar rejection, guarded cancellation, checked equation indices, guard mismatches and altered conclusions."
+  ],
+  "kernel_computed_checks": [
+    "polynomial_accepted",
+    "function_application_atom_accepted",
+    "finite_sum_atom_accepted",
+    "missing_atom_rejected",
+    "different_atom_rejected",
+    "escaping_atom_rejected",
+    "nonscalar_atom_rejected",
+    "guarded_cancellation_accepted",
+    "unsupplied_guard_rejected",
+    "missing_guard_index_rejected",
+    "out_of_range_guard_rejected",
+    "wrong_guard_formula_rejected",
+    "different_guard_term_rejected",
+    "nonscalar_guard_rejected",
+    "inverse_congruence_without_guard_accepted",
+    "missing_equation_rejected",
+    "unsupplied_equation_rejected",
+    "nonscalar_equation_rejected",
+    "altered_conclusion_rejected"
+  ],
+  "scope": "Bounded successor source/soundness review and exact strict build/source/artifact bindings. Earlier source review and failed kernel-computation attempts remain historical. No duplicate build, raw compiled-body preservation assertion or fresh AX/full-closure claim; those belong to the separately owned final audit."
+}

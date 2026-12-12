@@ -1,0 +1,24 @@
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumInterpretation.lean:80:67: error: unsolved goals
+compact : Bool
+p : Problem
+t : (executionDatum compact).State
+a✝ :
+  NativeGeometrySemantics.ContextHolds (scalarValues t) p.guards ∧
+    NativeIdealSemantics.EqHolds (scalarValues t) p.premises
+h : ∀ (rows : List (NativeRow compact)), evalNativeSum p.binders t p.left rows = evalNativeSum p.binders t p.right rows
+rows : List (ℕ → ℂ)
+he :
+  scalarSection compact
+      (NativeFiniteSumSemantics.evalSum p.binders (scalarValues t) p.left
+        (List.map readRow (List.map (nativeRow compact) rows))) =
+    scalarSection compact
+      (NativeFiniteSumSemantics.evalSum p.binders (scalarValues t) p.right
+        (List.map readRow (List.map (nativeRow compact) rows)))
+⊢ List.map (fun x => x) rows = rows
+/Users/socrates/projects/physics/fpl/concise-ch2-cp2/verification/work-native-finite-expansions/NativeFiniteSumInterpretation.lean:81:69: error: This simp argument is unused:
+  List.map_id_fun
+
+Hint: Omit it from the simp argument list.
+  simp only [List.map_map, Function.comp_def, readRow_nativeRow,̵ ̵L̵i̵s̵t̵.̵m̵a̵p̵_̵i̵d̵_̵f̵u̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
